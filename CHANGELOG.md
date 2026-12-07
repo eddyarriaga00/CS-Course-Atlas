@@ -2,6 +2,12 @@
 
 All notable changes to **CS Course Atlas** are documented in this file.
 
+## 2026-12-07
+
+### Answers for every beginner self-check question
+- The "Check yourself" questions in all 34 beginner-path modules open to a written answer in English and Spanish (102 answers), instead of only telling learners to re-read the lesson.
+- Answers live in `data/self-check-answers.json`; `scripts/build-atlas-data.js` fails if a module's answer count does not match its questions or a beginner module has none.
+
 ## 2026-11-09
 
 ### Data Structures & Algorithms course published
