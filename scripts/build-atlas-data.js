@@ -137,6 +137,18 @@ for (const id of tracks.filter((t) => t.status === 'available').flatMap((t) => t
     examples: { main: strip(e.main), sets: e.sets.map((s) => ({ topic: s.topic, title: s.title, description: s.description, explanation: s.explanation, ...strip(s) })) }
   };
 }
+// Written answers to each module's "Check yourself" questions, in the same order as selfCheck.
+const selfAnswers = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/self-check-answers.json'), 'utf8'));
+for (const [id, list] of Object.entries(selfAnswers)) {
+  if (id.startsWith('_')) continue;
+  if (!cur.modules[id]) throw new Error(`self-check-answers.json: unknown module ${id}`);
+  const qs = cur.modules[id].selfCheck;
+  if (list.length !== qs.en.length || list.length !== qs.es.length) throw new Error(`self-check-answers.json: ${id} has ${list.length} answers for ${qs.en.length} questions`);
+  list.forEach((a, i) => { if (!a.en?.trim() || !a.es?.trim()) throw new Error(`self-check-answers.json: ${id}[${i}] needs en and es`); });
+  if (full[id]) full[id].selfCheckAnswers = list;
+}
+// Every beginner-path course must have answers for all its modules.
+for (const st of PATH) for (const u of cur.tracks[st.id] || []) for (const id of u.modules) if (full[id] && !full[id].selfCheckAnswers) throw new Error(`self-check-answers.json: missing answers for ${id}`);
 const videos = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/course-videos.json'), 'utf8'));
 // Auto-graded challenges (verified by scripts/verify_challenges.js) ride along with their module's lessons.
 const challenges = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/challenges.json'), 'utf8'));

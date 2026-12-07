@@ -1263,3 +1263,11 @@ h1 { font-size: clamp(36px, 4vw, 61px); line-height: 1.02; letter-spacing: -.055
 @media print { .primary-links,.reader-toolbar,.sort-lab { display: none; } }
 .focus-reading .lesson-studio .prose { max-width: 65ch; font-size: clamp(17px, 1.5vw, 19px); line-height: 1.8; }
 .focus-reading .reader-heading { background: transparent; padding-inline: 0; border-width: 0 0 1px; border-radius: 0; }
+
+/* Self-check answers */
+.check-lead { margin: -4px 0 12px; color: var(--text-2); font-size: 14px; }
+details.check summary::marker { color: var(--accent); }
+details.check[open] summary { color: var(--text); }
+.check-answer { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); border-left: 3px solid var(--accent); }
+.check-label { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 3px; }
+details.check .check-answer p { margin: 0; color: var(--text); font-size: 14px; line-height: 1.55; }
