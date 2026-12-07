@@ -36,7 +36,7 @@ const UI = {
     topics: 'topics', examples4: 'Examples in 4 languages', examples2: 'Examples in Java and Python', overview: 'Overview', examples: 'Examples', terms: 'Terms', quiz: 'Quiz',
     why: 'Why it matters', objectives: 'By the end you can', before: 'Before you start', pitfalls: 'Common mistakes', takeaways: 'Key takeaways', resources: 'Further reading',
     prereq: 'Builds on', seeExamples: 'See the examples →', fullProgram: 'Full program', output: 'Output', copy: 'Copy', copied: 'Copied', explanation: 'What’s happening',
-    practiceProblems: 'Practice problems', selfCheck: 'Check yourself', selfCheckHint: 'Answer out loud first, then check the lesson and examples.',
+    practiceProblems: 'Practice problems', selfCheck: 'Check yourself', selfCheckHint: 'Answer out loud first, then check the lesson and examples.', selfCheckLead: 'Answer each one in your head first, then open it to compare with the answer.', answerLabel: 'Answer',
     markDone: 'Mark module complete', marked: 'Completed ✓', unmarked: 'Marked as not complete', prev: '← Previous', next: 'Next →', nextCourse: (c) => `Next course: ${c} →`, reviewBtn: 'Review', wholePath: 'Whole beginner path (9 courses)', courseFinished: (c) => `🎉 You finished ${c}! Every module is complete.`,
     question: (a, b) => `Question ${a} of ${b}`, correct: 'Correct.', notQuite: 'Not quite.', nextQ: 'Next question', finish: 'See score', retry: 'Try again',
     scoreText: (a, b) => `${a} of ${b} correct`, again: 'Still learning', gotIt: 'I know it', tapFlip: 'Tap to see the definition', cardOf: (a, b) => `Card ${a} of ${b}`,
@@ -106,7 +106,7 @@ const UI = {
     topics: 'temas', examples4: 'Ejemplos en 4 lenguajes', examples2: 'Ejemplos en Java y Python', overview: 'Resumen', examples: 'Ejemplos', terms: 'Términos', quiz: 'Cuestionario',
     why: 'Por qué importa', objectives: 'Al terminar podrás', before: 'Antes de empezar', pitfalls: 'Errores comunes', takeaways: 'Ideas clave', resources: 'Lecturas recomendadas',
     prereq: 'Se basa en', seeExamples: 'Ver los ejemplos →', fullProgram: 'Programa completo', output: 'Salida', copy: 'Copiar', copied: 'Copiado', explanation: 'Qué está pasando',
-    practiceProblems: 'Ejercicios', selfCheck: 'Ponte a prueba', selfCheckHint: 'Responde primero en voz alta y luego revisa la lección y los ejemplos.',
+    practiceProblems: 'Ejercicios', selfCheck: 'Ponte a prueba', selfCheckHint: 'Responde primero en voz alta y luego revisa la lección y los ejemplos.', selfCheckLead: 'Responde cada una mentalmente primero y luego ábrela para comparar con la respuesta.', answerLabel: 'Respuesta',
     markDone: 'Marcar módulo como completado', marked: 'Completado ✓', unmarked: 'Marcado como no completado', prev: '← Anterior', next: 'Siguiente →', nextCourse: (c) => `Siguiente curso: ${c} →`, reviewBtn: 'Repasar', wholePath: 'Toda la ruta para principiantes (9 cursos)', courseFinished: (c) => `🎉 ¡Terminaste ${c}! Completaste todos los módulos.`,
     question: (a, b) => `Pregunta ${a} de ${b}`, correct: 'Correcto.', notQuite: 'No exactamente.', nextQ: 'Siguiente pregunta', finish: 'Ver resultado', retry: 'Intentar de nuevo',
     scoreText: (a, b) => `${a} de ${b} correctas`, again: 'Aún aprendiendo', gotIt: 'La sé', tapFlip: 'Toca para ver la definición', cardOf: (a, b) => `Tarjeta ${a} de ${b}`,
@@ -550,8 +550,10 @@ function viewHome() {
     <div class="hero"><div class="studio-stage"><div class="hero-text"><h1>${t('studioTitle')} <em>${t('studioEm')}</em></h1><p class="lead">${t('heroLead')}</p>
       <div class="hero-actions">${started && next ? `<a class="btn" href="#m-${next}">${t('continueCourse', esc(L(started.title)))}</a>` : `<a class="btn" href="#course-${first}">${t('startPython')}</a>`}<a class="btn btn-ghost" href="#courses">${t('browse')}</a></div>
       ${started ? '' : `<p class="hero-note">${t('noExperience')}</p>`}
+      </div>
+      ${sortLab()}</div>
       <div class="hero-facts">${[[liveTracks().length, t('coursesReady')], [live.length, t('modules')], [live.reduce((n, id) => n + (DATA.modules[id].counts?.examples || 0), 0), t('examples').toLowerCase()], [live.reduce((n, id) => n + (DATA.modules[id].counts?.challenges || 0), 0), t('challenges').toLowerCase()], ['EN · ES', t('heroLangs')]].map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></div>
-      ${heroArt()}</div>
+
     ${started ? `<a class="card continue" href="${next ? '#m-' + next : '#course-' + started.id}"><div class="info"><div class="muted">${t('continueTitle')}</div>
       <h3 style="margin-top:2px">${next ? esc(L(started.title)) + ' · ' + esc(moduleTitle(next)) : t('courseDone')}</h3>
       <div class="progress"><span style="width:${pct(s.done, s.count)}%"></span></div><div class="muted" style="margin-top:6px">${t('ofModules', s.done, s.count)}</div></div>
@@ -701,7 +703,8 @@ function viewModule(id) {
     body = `<div class="terms">${(c.definitions || []).map((d) => `<div class="card term"><h2 class="h3">${esc(L(d.term))}</h2><p>${fmt(L(d.definition))}</p></div>`).join('')}</div>`;
   } else if (state.tab === 'practice') {
     body = `<div class="block"><h2>${t('practiceProblems')}</h2><ol class="numbered">${LL(c.practice).map((x) => `<li class="card"><span>${fmt(x)}</span></li>`).join('')}</ol></div>
-      <div class="block"><h2>${t('selfCheck')}</h2>${LL(c.selfCheck).map((q) => `<details class="card check"><summary>${fmt(q)}</summary><p>${t('selfCheckHint')}</p></details>`).join('')}</div>`;
+      <div class="block"><h2>${t('selfCheck')}</h2>${c.selfCheckAnswers ? `<p class="check-lead">${t('selfCheckLead')}</p>` : ''}${LL(c.selfCheck).map((q, i) => { const ans = c.selfCheckAnswers?.[i];
+        return `<details class="card check"><summary>${fmt(q)}</summary>${ans ? `<div class="check-answer"><span class="check-label">${t('answerLabel')}</span><p>${fmt(L(ans))}</p></div>` : `<p>${t('selfCheckHint')}</p>`}</details>`; }).join('')}</div>`;
   } else if (state.tab === 'challenges' && (c.challenges || []).length) {
     state.chModule = id;
     const solvedN = c.challenges.filter((ch) => state.solved.has(chKey(id, ch))).length;

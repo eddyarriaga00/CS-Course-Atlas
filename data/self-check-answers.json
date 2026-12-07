@@ -1,0 +1,275 @@
+{
+  "_about": "Answers to each module's selfCheck questions (js/course-curriculum.js), same order. Shown on the Practice tab when a learner opens a question. scripts/build-atlas-data.js checks the counts match.",
+  "python-first-programs": [
+    { "en": "It prints `3.5 3 1`. `/` is true division and always gives a float, `//` divides and drops the fraction, and `%` gives what is left over after dividing (7 = 2 × 3 + 1).",
+      "es": "Imprime `3.5 3 1`. `/` es la división real y siempre da un float, `//` divide y descarta la parte decimal, y `%` da lo que sobra al dividir (7 = 2 × 3 + 1)." },
+    { "en": "`input()` always returns text, so `\"20\" + 1` mixes a string and a number and raises `TypeError`. Convert first: `int(input(\"Age? \")) + 1`.",
+      "es": "`input()` siempre devuelve texto, así que `\"20\" + 1` mezcla un string con un número y lanza `TypeError`. Convierte primero: `int(input(\"Edad? \")) + 1`." },
+    { "en": "`name` is a variable: Python looks up the value stored under that name (and fails with `NameError` if there is none). `\"name\"` is just the four letters n-a-m-e as text.",
+      "es": "`name` es una variable: Python busca el valor guardado con ese nombre (y falla con `NameError` si no existe). `\"name\"` es solo el texto de cuatro letras n-a-m-e." }
+  ],
+  "python-decisions-loops": [
+    { "en": "`False`. `3 > 2` is `True` but `2 > 5` is `False`, and `and` is only `True` when both sides are.",
+      "es": "`False`. `3 > 2` es `True` pero `2 > 5` es `False`, y `and` solo es `True` cuando ambos lados lo son." },
+    { "en": "Python runs only the first branch whose condition is true and skips the rest. If `score >= 60` comes before `score >= 90`, a 95 gets the lower grade. Check the highest thresholds first.",
+      "es": "Python ejecuta solo la primera rama cuya condición es verdadera y salta el resto. Si `score >= 60` va antes que `score >= 90`, un 95 recibe la nota más baja. Revisa primero los umbrales más altos." },
+    { "en": "Three times: 2, 5 and 8. `range(2, 10, 3)` starts at 2, adds 3 each step and stops before 10.",
+      "es": "Tres veces: 2, 5 y 8. `range(2, 10, 3)` empieza en 2, suma 3 en cada paso y se detiene antes de 10." }
+  ],
+  "python-functions": [
+    { "en": "Printing only shows the value on the screen; the function still returns `None`, so the caller cannot use the result. `return` hands the value back, so you can store it, do math with it or print it later.",
+      "es": "Imprimir solo muestra el valor en pantalla; la función igual devuelve `None`, así que quien la llama no puede usar el resultado. `return` entrega el valor, para guardarlo, calcular con él o imprimirlo después." },
+    { "en": "Only the function's own `x`. Assigning inside a function creates a local variable, so the main program's `x` keeps its value (unless you use `global`, which is rarely a good idea).",
+      "es": "Solo la `x` propia de la función. Asignar dentro de una función crea una variable local, así que la `x` del programa principal conserva su valor (salvo que uses `global`, que casi nunca es buena idea)." },
+    { "en": "`math.sqrt` is already written, tested and fast, and it handles the tricky cases for you. Less code of your own means fewer bugs. (It prints `4.0`.)",
+      "es": "`math.sqrt` ya está escrita, probada y es rápida, y maneja los casos difíciles por ti. Menos código propio significa menos errores. (Imprime `4.0`.)" }
+  ],
+  "python-collections": [
+    { "en": "`items.sort()` sorts that list in place and returns `None`. `sorted(items)` leaves the original alone and returns a new sorted list; it also works on tuples, strings and other collections.",
+      "es": "`items.sort()` ordena esa misma lista y devuelve `None`. `sorted(items)` deja la original intacta y devuelve una lista nueva ordenada; también sirve con tuplas, strings y otras colecciones." },
+    { "en": "When you look things up by a name instead of a position: a phone book, word counts, a student's grade by name. A dictionary finds a key directly instead of searching the whole list.",
+      "es": "Cuando buscas por un nombre en vez de por posición: una agenda, conteo de palabras, la nota de un alumno por su nombre. Un diccionario encuentra la clave directamente en vez de recorrer toda la lista." },
+    { "en": "`b = a` does not copy the list; it gives the same list a second name, so a change through either name shows in both. Make a real copy with `b = a.copy()`, `list(a)` or `a[:]`.",
+      "es": "`b = a` no copia la lista; le da un segundo nombre a la misma lista, así que un cambio por cualquiera de los dos nombres se ve en ambos. Haz una copia real con `b = a.copy()`, `list(a)` o `a[:]`." }
+  ],
+  "cli-files-folders": [
+    { "en": "`/home/ana`. Each `cd ..` goes up one folder: `math` → `school` → `ana`.",
+      "es": "`/home/ana`. Cada `cd ..` sube una carpeta: `math` → `school` → `ana`." },
+    { "en": "`>` creates the file or replaces everything in it. `>>` adds the new line to the end and keeps what was already there.",
+      "es": "`>` crea el archivo o reemplaza todo su contenido. `>>` agrega la línea nueva al final y conserva lo que ya había." },
+    { "en": "`rm` deletes files and refuses folders by default, to protect you from deleting a lot by mistake. Use `rm -r photos` to delete the folder and everything inside, or empty it and then use `rmdir photos`.",
+      "es": "`rm` borra archivos y por defecto se niega con carpetas, para protegerte de borrar mucho por error. Usa `rm -r photos` para borrar la carpeta con todo lo que contiene, o vacíala y luego usa `rmdir photos`." }
+  ],
+  "cli-text-pipes": [
+    { "en": "Every line that does not start with `#`: the file without its comment lines. `-v` inverts the match and `^` means \"at the start of the line\". Handy for seeing only the settings that are really active.",
+      "es": "Cada línea que no empieza con `#`: el archivo sin sus líneas de comentario. `-v` invierte la búsqueda y `^` significa \"al inicio de la línea\". Útil para ver solo los ajustes que de verdad están activos." },
+    { "en": "`uniq` only merges duplicate lines that sit next to each other. `sort` puts identical lines together first, so `uniq -c` can count each one once in total.",
+      "es": "`uniq` solo junta líneas repetidas que están una al lado de la otra. `sort` agrupa primero las líneas iguales, así `uniq -c` puede contar cada una una sola vez en total." },
+    { "en": "On the screen, not in `out.txt`. `>` redirects only standard output; errors go to standard error (stream 2). Use `2> errors.txt` to save errors, or `> out.txt 2>&1` to save both.",
+      "es": "En la pantalla, no en `out.txt`. `>` redirige solo la salida estándar; los errores van a la salida de error (flujo 2). Usa `2> errores.txt` para guardarlos, o `> out.txt 2>&1` para guardar ambos." }
+  ],
+  "cli-permissions-env": [
+    { "en": "Owner `6` = read and write, group `4` = read only, everyone else `0` = nothing. Each digit adds read (4), write (2) and execute (1).",
+      "es": "Dueño `6` = leer y escribir, grupo `4` = solo leer, los demás `0` = nada. Cada dígito suma leer (4), escribir (2) y ejecutar (1)." },
+    { "en": "`./tool.sh` asks the system to run the file itself, which needs the execute permission. `bash tool.sh` runs `bash`, which only needs to read the file. Fix it with `chmod +x tool.sh`.",
+      "es": "`./tool.sh` le pide al sistema que ejecute el archivo directamente, y eso requiere permiso de ejecución. `bash tool.sh` ejecuta `bash`, que solo necesita leer el archivo. Arréglalo con `chmod +x tool.sh`." },
+    { "en": "When `mkdir out` fails (then `cd` is skipped) or when `cd out` fails. If both succeed, nothing is printed.",
+      "es": "Cuando `mkdir out` falla (y entonces se salta el `cd`) o cuando `cd out` falla. Si ambos funcionan, no se imprime nada." }
+  ],
+  "cli-shell-scripts": [
+    { "en": "With spaces, the shell reads `name` as a command and `=` and `\"Ana\"` as its arguments, so you get \"command not found\". An assignment must have no spaces around `=`.",
+      "es": "Con espacios, la shell lee `name` como un comando y `=` y `\"Ana\"` como sus argumentos, así que obtienes \"command not found\". Una asignación no lleva espacios alrededor del `=`." },
+    { "en": "`$0` is `./copy.sh` (the script itself), `$1` is `a.txt`, `$2` is `b.txt` and `$#` is `2`, the number of arguments.",
+      "es": "`$0` es `./copy.sh` (el propio script), `$1` es `a.txt`, `$2` es `b.txt` y `$#` es `2`, la cantidad de argumentos." },
+    { "en": "`$(ls)` turns the listing into text that is split at every space, so `my notes.txt` becomes two items. `for f in *` gives each file name as one item. Use `for f in *` and write `\"$f\"` in quotes.",
+      "es": "`$(ls)` convierte el listado en texto que se separa en cada espacio, así que `mis notas.txt` se vuelve dos elementos. `for f in *` entrega cada nombre como un solo elemento. Usa `for f in *` y escribe `\"$f\"` entre comillas." }
+  ],
+  "git-basics-workflow": [
+    { "en": "The version you staged with `git add`. Edits made after that stay as unstaged changes until you `git add` them again.",
+      "es": "La versión que preparaste con `git add`. Los cambios hechos después quedan sin preparar hasta que vuelvas a hacer `git add`." },
+    { "en": "`git fetch` downloads new commits and updates `origin/main`, but leaves your own branch and files alone. `git pull` is fetch plus a merge (or rebase) into your current branch.",
+      "es": "`git fetch` descarga commits nuevos y actualiza `origin/main`, pero no toca tu rama ni tus archivos. `git pull` es fetch más un merge (o rebase) en tu rama actual." },
+    { "en": "`git revert` adds a new commit that undoes the change, so history only grows and teammates' copies still match. `git reset --hard` moves the branch back and throws commits away; pushing it rewrites history that others already have.",
+      "es": "`git revert` agrega un commit nuevo que deshace el cambio, así el historial solo crece y las copias del equipo siguen coincidiendo. `git reset --hard` mueve la rama hacia atrás y descarta commits; publicarlo reescribe historial que otros ya tienen." }
+  ],
+  "git-branching-merging": [
+    { "en": "When your branch has no commits of its own since the other branch split off, so its tip is an ancestor of the branch you merge. Git just moves the pointer forward; there is nothing to combine.",
+      "es": "Cuando tu rama no tiene commits propios desde que la otra se separó, así que su punta es un ancestro de la rama que fusionas. Git solo mueve el puntero hacia adelante; no hay nada que combinar." },
+    { "en": "A commit's hash covers its parent, so replaying it on a new base makes a new commit with a new hash. Teammates who already have the old commits now have a different history, so only rebase commits you have not shared.",
+      "es": "El hash de un commit incluye a su padre, así que reaplicarlo sobre otra base crea un commit nuevo con otro hash. Quien ya tenía los commits viejos ahora tiene un historial distinto, así que solo haz rebase de commits que no hayas compartido." },
+    { "en": "`--force` overwrites the remote branch no matter what is there, deleting any commits teammates pushed since your last fetch. `--force-with-lease` refuses if the remote branch moved since you last saw it.",
+      "es": "`--force` sobrescribe la rama remota sin importar lo que haya, borrando commits que tus compañeros subieron desde tu último fetch. `--force-with-lease` se niega si la rama remota cambió desde la última vez que la viste." }
+  ],
+  "web-html": [
+    { "en": "The whole thing is an element. `<a>` and `</a>` are its opening and closing tags. `href=\"/home\"` is an attribute: a name and value that add information, here where the link goes.",
+      "es": "Todo el conjunto es un elemento. `<a>` y `</a>` son su etiqueta de apertura y de cierre. `href=\"/home\"` es un atributo: un nombre y un valor que agregan información, aquí adónde lleva el enlace." },
+    { "en": "The `<h1>` names what the page is about, which screen readers and search engines rely on. `<head>` holds information about the page that is not shown in it: `<title>`, `<meta charset>`, the viewport and links to stylesheets.",
+      "es": "El `<h1>` dice de qué trata la página, y en eso se apoyan los lectores de pantalla y los buscadores. `<head>` guarda información sobre la página que no se muestra en ella: `<title>`, `<meta charset>`, el viewport y los enlaces a hojas de estilo." },
+    { "en": "The field with `id=\"email\"` gets focus (a checkbox would toggle). It makes a bigger target to click or tap, and screen readers read the label aloud with the field.",
+      "es": "El campo con `id=\"email\"` recibe el foco (una casilla se marcaría). Así hay un área más grande para hacer clic o tocar, y los lectores de pantalla leen la etiqueta junto con el campo." }
+  ],
+  "web-css": [
+    { "en": "Red. An id selector is more specific than a class selector, so `#first` wins no matter which rule comes later in the file.",
+      "es": "Rojo. Un selector de id es más específico que uno de clase, así que `#first` gana sin importar qué regla aparece después en el archivo." },
+    { "en": "Without `border-box` it is 250px wide: 200 of content + 2 × 20 padding + 2 × 5 border. With `border-box` it is exactly 200px and the content shrinks to 150px.",
+      "es": "Sin `border-box` mide 250px de ancho: 200 de contenido + 2 × 20 de padding + 2 × 5 de borde. Con `border-box` mide exactamente 200px y el contenido se reduce a 150px." },
+    { "en": "In a row, `justify-content` places items along the row (left to right) and `align-items` places them across it (top to bottom).",
+      "es": "En una fila, `justify-content` ubica los elementos a lo largo de la fila (de izquierda a derecha) y `align-items` los ubica a lo ancho (de arriba abajo)." }
+  ],
+  "web-javascript": [
+    { "en": "It returns `null`. Using it anyway, for example `.textContent = \"5\"`, throws a `TypeError` such as \"Cannot set properties of null\". Check the id, and that the script runs after the element exists.",
+      "es": "Devuelve `null`. Si lo usas igual, por ejemplo `.textContent = \"5\"`, lanza un `TypeError` como \"Cannot set properties of null\". Revisa el id y que el script se ejecute cuando el elemento ya existe." },
+    { "en": "It keeps the look in CSS: JavaScript only says the element is open, and CSS decides what that means (several properties, transitions, dark mode). You also do not have to remember the old `display` value.",
+      "es": "Deja la apariencia en el CSS: JavaScript solo dice que el elemento está abierto, y el CSS decide qué significa eso (varias propiedades, transiciones, modo oscuro). Además no tienes que recordar el valor anterior de `display`." },
+    { "en": "The browser does its default action: it sends the form and loads a new page, so the page reloads and anything your script showed disappears.",
+      "es": "El navegador hace su acción por defecto: envía el formulario y carga una página nueva, así que la página se recarga y lo que mostró tu script desaparece." }
+  ],
+  "web-project": [
+    { "en": "`<section>` is a themed part of a page, usually with its own heading. `<article>` is a self-contained piece that would make sense on its own, like a post or a comment. `<div>` has no meaning and is only for styling or layout when nothing else fits.",
+      "es": "`<section>` es una parte temática de la página, normalmente con su propio título. `<article>` es una pieza independiente que tendría sentido sola, como una entrada o un comentario. `<div>` no tiene significado y solo sirve para estilo o diseño cuando nada más encaja." },
+    { "en": "Any three of: every image has useful `alt` text; you can reach every link and button with Tab and see where the focus is; text has enough contrast; every form field has a label; there is one `<h1>` and headings go in order.",
+      "es": "Tres de estas: cada imagen tiene un `alt` útil; puedes llegar a cada enlace y botón con Tab y ver dónde está el foco; el texto tiene suficiente contraste; cada campo tiene su etiqueta; hay un solo `<h1>` y los títulos siguen un orden." },
+    { "en": "The text `'{\"a\":1}'`. Its type is `string`; `JSON.parse` turns it back into an object.",
+      "es": "El texto `'{\"a\":1}'`. Su tipo es `string`; `JSON.parse` lo vuelve a convertir en objeto." }
+  ],
+  "sql-first-queries": [
+    { "en": "A column whose value is different for every row and never empty, so it points to exactly one row. Names repeat in real life, so the id is what tells two students apart, and the database rejects a duplicate id.",
+      "es": "Una columna cuyo valor es distinto en cada fila y nunca está vacío, así que señala exactamente una fila. Los nombres se repiten en la vida real, así que el id es lo que distingue a dos alumnos, y la base de datos rechaza un id repetido." },
+    { "en": "`WHERE` first keeps the matching rows, then `ORDER BY` sorts them, then `LIMIT` keeps the first few. That is why `LIMIT 3` after `ORDER BY score DESC` gives the top three.",
+      "es": "Primero `WHERE` se queda con las filas que cumplen, luego `ORDER BY` las ordena y al final `LIMIT` se queda con las primeras. Por eso `LIMIT 3` después de `ORDER BY score DESC` da los tres mejores." },
+    { "en": "Without quotes, `Austin` is read as a column name, and there is no such column. Text values go in single quotes: `WHERE city = 'Austin'`.",
+      "es": "Sin comillas, `Austin` se lee como el nombre de una columna, y esa columna no existe. Los valores de texto van entre comillas simples: `WHERE city = 'Austin'`." }
+  ],
+  "sql-summarizing": [
+    { "en": "`COUNT(*)` counts every row. `COUNT(phone)` counts only the rows where `phone` is not `NULL`.",
+      "es": "`COUNT(*)` cuenta todas las filas. `COUNT(phone)` cuenta solo las filas donde `phone` no es `NULL`." },
+    { "en": "`WHERE` filters single rows before they are grouped, so the counts do not exist yet. Filter groups after `GROUP BY` with `HAVING COUNT(*) > 2`.",
+      "es": "`WHERE` filtra filas sueltas antes de agruparlas, así que los conteos todavía no existen. Filtra grupos después de `GROUP BY` con `HAVING COUNT(*) > 2`." },
+    { "en": "`SUM` is 30, `AVG` is 15 and `COUNT` of the column is 2: aggregates skip `NULL`, so the average is 30 / 2. (`COUNT(*)` would be 3.)",
+      "es": "`SUM` es 30, `AVG` es 15 y el `COUNT` de la columna es 2: las funciones de agregado ignoran `NULL`, así que el promedio es 30 / 2. (`COUNT(*)` daría 3.)" }
+  ],
+  "sql-joins": [
+    { "en": "Names repeat and change; an id is unique and stable. Storing the id means a name lives in one place only, so fixing it updates every enrollment, and a foreign key can check the student really exists.",
+      "es": "Los nombres se repiten y cambian; un id es único y estable. Guardar el id hace que el nombre viva en un solo lugar, así corregirlo actualiza todas las inscripciones, y una clave foránea puede verificar que el alumno existe." },
+    { "en": "Not in the `INNER JOIN`, which keeps only rows that match on both sides. In the `LEFT JOIN` she appears once, with `NULL` in the enrollment columns.",
+      "es": "No aparece en el `INNER JOIN`, que solo conserva filas con coincidencia en ambos lados. En el `LEFT JOIN` aparece una vez, con `NULL` en las columnas de inscripción." },
+    { "en": "You get every student paired with every course (students × courses rows), almost all of them meaningless pairs. That is a cross join.",
+      "es": "Obtienes cada alumno emparejado con cada curso (alumnos × cursos filas), casi todos pares sin sentido. Eso es un cross join." }
+  ],
+  "sql-design": [
+    { "en": "With no `WHERE`, it sets the price of every product to 0. There is no undo unless you have a backup or were inside a transaction. Run the same `WHERE` as a `SELECT` first.",
+      "es": "Sin `WHERE`, pone en 0 el precio de todos los productos. No hay forma de deshacerlo salvo un respaldo o una transacción. Ejecuta primero el mismo `WHERE` como `SELECT`." },
+    { "en": "Any three of: `NOT NULL` stops required values from being missing; `UNIQUE` stops duplicates such as two accounts with one email; `CHECK (price >= 0)` stops impossible values; `PRIMARY KEY` stops missing or repeated ids; `FOREIGN KEY` stops references to rows that do not exist.",
+      "es": "Tres de estas: `NOT NULL` evita que falten valores obligatorios; `UNIQUE` evita duplicados como dos cuentas con el mismo correo; `CHECK (price >= 0)` evita valores imposibles; `PRIMARY KEY` evita ids vacíos o repetidos; `FOREIGN KEY` evita referencias a filas que no existen." },
+    { "en": "The same facts are copied onto many rows. When a customer moves you must update every one of their orders, and if you miss one the data contradicts itself. Keep customers in their own table and store only `customer_id` in orders.",
+      "es": "Los mismos datos se copian en muchas filas. Si un cliente se muda hay que actualizar cada uno de sus pedidos, y si se olvida uno los datos se contradicen. Guarda los clientes en su propia tabla y en los pedidos solo `customer_id`." }
+  ],
+  "hcw-binary": [
+    { "en": "2¹⁰ = 1024 values (0 to 1023). Memory comes in powers of two, and 1024 is close to 1000, so it was called a \"kilo\". Today 1024 bytes is properly a kibibyte (KiB) and a kilobyte (kB) is 1000.",
+      "es": "2¹⁰ = 1024 valores (de 0 a 1023). La memoria viene en potencias de dos, y 1024 está cerca de 1000, por eso se le llamó \"kilo\". Hoy 1024 bytes es propiamente un kibibyte (KiB) y un kilobyte (kB) son 1000." },
+    { "en": "1011 = 8 + 0 + 2 + 1 = 11. `0xA` is 10, which is `1010` in binary.",
+      "es": "1011 = 8 + 0 + 2 + 1 = 11. `0xA` es 10, que en binario es `1010`." },
+    { "en": "In two's complement the top bit is worth −128 instead of +128, so 11111111 = −128 + 127 = −1. Check: adding 1 gives 00000000 once the extra carry is dropped.",
+      "es": "En complemento a dos el bit más alto vale −128 en vez de +128, así que 11111111 = −128 + 127 = −1. Compruébalo: sumarle 1 da 00000000 al descartar el acarreo sobrante." }
+  ],
+  "hcw-data": [
+    { "en": "A character is the symbol you see, like `é`. Its code point is the number Unicode gives it (U+00E9, 233). Bytes are how that number is stored in an encoding; in UTF-8, `é` takes two bytes.",
+      "es": "Un carácter es el símbolo que ves, como `é`. Su punto de código es el número que le da Unicode (U+00E9, 233). Los bytes son cómo se guarda ese número en una codificación; en UTF-8, `é` ocupa dos bytes." },
+    { "en": "0.1 and 0.2 have no exact binary form, just as 1/3 has no exact decimal form, so each is stored slightly off. The tiny errors add up and show when the sum is printed in full.",
+      "es": "0.1 y 0.2 no tienen una forma binaria exacta, igual que 1/3 no tiene una forma decimal exacta, así que cada uno se guarda un poco desviado. Los pequeños errores se suman y se notan al imprimir el resultado completo." },
+    { "en": "Run-length encoding stores each run as a count plus a character. `aaaaabbb` has two long runs, so it shrinks to `5a3b` (8 → 4 characters). In `abcdef` every run has length 1, so it becomes `1a1b1c1d1e1f` (6 → 12): each letter gains a count.",
+      "es": "La codificación por longitud de racha guarda cada racha como un conteo más un carácter. `aaaaabbb` tiene dos rachas largas, así que se reduce a `5a3b` (de 8 a 4 caracteres). En `abcdef` cada racha mide 1, así que se vuelve `1a1b1c1d1e1f` (de 6 a 12): cada letra suma un conteo." }
+  ],
+  "hcw-hardware": [
+    { "en": "0 XOR 0 = 0, 0 XOR 1 = 1, 1 XOR 0 = 1, 1 XOR 1 = 0. Adding two bits gives a 1 in the sum column exactly when one of them is 1, and 1 + 1 = 10 leaves 0 in that column with a carry (the carry is the AND).",
+      "es": "0 XOR 0 = 0, 0 XOR 1 = 1, 1 XOR 0 = 1, 1 XOR 1 = 0. Al sumar dos bits, la columna de la suma vale 1 justo cuando uno de ellos es 1, y 1 + 1 = 10 deja 0 en esa columna con acarreo (el acarreo es el AND)." },
+    { "en": "RAM is fast but forgets everything when the power goes off, and it is smaller and more expensive. A disk keeps data without power and holds far more, but is much slower. Programs run from RAM; files live on the disk.",
+      "es": "La RAM es rápida pero olvida todo al apagarse, y es más pequeña y cara. Un disco guarda los datos sin energía y almacena mucho más, pero es mucho más lento. Los programas se ejecutan desde la RAM; los archivos viven en el disco." },
+    { "en": "The address of the next instruction to run. It normally moves to the following instruction; a jump puts a different address in it, which is how loops and `if` statements work.",
+      "es": "La dirección de la siguiente instrucción a ejecutar. Normalmente avanza a la instrucción siguiente; un salto pone otra dirección en él, y así funcionan los bucles y los `if`." }
+  ],
+  "hcw-software": [
+    { "en": "A compiler turns C into machine code for one kind of CPU (and operating system), so an x86 program will not run on ARM. A Python script is run by the Python interpreter, which is itself compiled for each CPU, so the same script runs wherever Python is installed.",
+      "es": "Un compilador convierte C en código máquina para un tipo de CPU (y sistema operativo), así que un programa para x86 no corre en ARM. Un script de Python lo ejecuta el intérprete de Python, que ya está compilado para cada CPU, así que el mismo script corre donde haya Python instalado." },
+    { "en": "A request from a program to the operating system to do something it is not allowed to do directly. Examples: reading and writing files, opening a network connection, getting more memory, starting another program.",
+      "es": "Una petición de un programa al sistema operativo para hacer algo que no puede hacer directamente. Ejemplos: leer y escribir archivos, abrir una conexión de red, pedir más memoria, iniciar otro programa." },
+    { "en": "The browser looks up the name with DNS to get an IP address, opens a connection to that server (with a TLS handshake for https), sends an HTTP request, gets back HTML, then downloads the CSS, scripts and images it mentions and draws the page.",
+      "es": "El navegador busca el nombre con DNS para obtener una dirección IP, abre una conexión con ese servidor (con un intercambio TLS si es https), envía una petición HTTP, recibe HTML, y luego descarga el CSS, los scripts y las imágenes que menciona y dibuja la página." }
+  ],
+  "sec-passwords": [
+    { "en": "It keeps passwords in plain text or in a reversible form instead of hashing them. If its database leaks, everyone's password leaks with it. A site that hashes properly can only let you reset a password, never send it.",
+      "es": "Guarda las contraseñas en texto plano o de forma reversible en vez de usar un hash. Si su base de datos se filtra, se filtran las contraseñas de todos. Un sitio que usa hash correctamente solo puede dejarte restablecerla, nunca enviártela." },
+    { "en": "Without salts, an attacker hashes each guess once and compares it with every user, and precomputed tables work. With a different salt per user, every guess must be hashed again for each user, so cracking many accounts costs many times more.",
+      "es": "Sin sal, el atacante calcula el hash de cada intento una vez y lo compara con todos los usuarios, y las tablas precalculadas funcionan. Con una sal distinta por usuario, cada intento hay que calcularlo de nuevo para cada usuario, así que romper muchas cuentas cuesta muchas veces más." },
+    { "en": "Something you know: a password or PIN. Something you have: a phone with an authenticator app, or a security key. Something you are: a fingerprint or your face.",
+      "es": "Algo que sabes: una contraseña o un PIN. Algo que tienes: un teléfono con una app de autenticación, o una llave de seguridad. Algo que eres: tu huella o tu rostro." }
+  ],
+  "sec-crypto": [
+    { "en": "There are only 25 possible shifts, so you can simply try them all and read which one makes sense. Letter frequencies also survive the shift, so the most common letter usually stands for `e`.",
+      "es": "Solo hay 25 desplazamientos posibles, así que basta con probarlos todos y ver cuál tiene sentido. Además la frecuencia de las letras se mantiene, así que la letra más común suele ser la `e`." },
+    { "en": "Ben's public key. Only Ben can read it, because only his private key decrypts it; not even Ana can once it is encrypted.",
+      "es": "La clave pública de Ben. Solo Ben puede leerlo, porque solo su clave privada lo descifra; ni siquiera Ana puede una vez cifrado." },
+    { "en": "It guarantees the connection is encrypted and that the server holds a valid certificate for the name in the address bar. It does not guarantee the site is honest or that it is the site you meant: phishing sites get certificates too.",
+      "es": "Garantiza que la conexión está cifrada y que el servidor tiene un certificado válido para el nombre de la barra de direcciones. No garantiza que el sitio sea honesto ni que sea el que querías: los sitios de phishing también tienen certificado." }
+  ],
+  "sec-attacks": [
+    { "en": "Whoever owns `secure-login.net`. The real domain is the part just before the first single `/`; `paypal.com` is only a label its owner chose to put in front.",
+      "es": "Quien sea dueño de `secure-login.net`. El dominio real es la parte justo antes de la primera `/` sola; `paypal.com` es solo una etiqueta que su dueño eligió poner delante." },
+    { "en": "The query and the values travel separately: the database reads the SQL first, then plugs the input in purely as data. Quotes and keywords in the input are just characters in a string and are never run as SQL.",
+      "es": "La consulta y los valores viajan por separado: la base de datos lee primero el SQL y luego coloca la entrada solo como dato. Las comillas y palabras clave de la entrada son simples caracteres de un texto y nunca se ejecutan como SQL." },
+    { "en": "Brute force tries many guesses, often common passwords, against accounts. Credential stuffing tries real username and password pairs leaked from other sites. Multi-factor authentication (with rate limiting) defends against both; unique passwords stop stuffing.",
+      "es": "La fuerza bruta prueba muchos intentos, a menudo contraseñas comunes, contra las cuentas. El relleno de credenciales prueba pares reales de usuario y contraseña filtrados de otros sitios. La autenticación de varios factores (con límite de intentos) protege contra ambos; las contraseñas únicas frenan el relleno." }
+  ],
+  "sec-defense": [
+    { "en": "If an attacker finds one hole, such as SQL injection, they can destroy all the data. The app's account should only read and write rows in its own tables; changing the schema should need a separate admin account (least privilege).",
+      "es": "Si un atacante encuentra un solo hueco, como una inyección SQL, puede destruir todos los datos. La cuenta de la app solo debería leer y escribir filas en sus propias tablas; cambiar el esquema debería requerir otra cuenta de administración (mínimo privilegio)." },
+    { "en": "An allow-list says exactly what is accepted and rejects everything else, so a new trick is blocked by default. A deny-list has to predict every bad input, and attackers look for the one it missed.",
+      "es": "Una lista de permitidos dice exactamente qué se acepta y rechaza todo lo demás, así que un truco nuevo queda bloqueado por defecto. Una lista de prohibidos tiene que prever cada entrada mala, y los atacantes buscan la que se le escapó." },
+    { "en": "Keep 3 copies of your data, on 2 different kinds of storage, with 1 somewhere else. An offline copy cannot be encrypted by ransomware or deleted by a mistake or attacker that reaches the connected copies.",
+      "es": "Ten 3 copias de tus datos, en 2 tipos de almacenamiento distintos, con 1 en otro lugar. Una copia desconectada no puede ser cifrada por ransomware ni borrada por un error o un atacante que alcance las copias conectadas." }
+  ],
+  "ai-what": [
+    { "en": "No: a person wrote that rule. It becomes machine learning when the program works out what signals spam by itself from many emails labeled spam or not spam, and gets better with more examples.",
+      "es": "No: esa regla la escribió una persona. Se vuelve aprendizaje automático cuando el programa descubre por sí mismo qué indica spam a partir de muchos correos etiquetados como spam o no spam, y mejora con más ejemplos." },
+    { "en": "Features are the inputs that describe each house: size, number of bedrooms, location, age. The label is what you want to predict: the price.",
+      "es": "Las características son los datos que describen cada casa: tamaño, número de habitaciones, ubicación, antigüedad. La etiqueta es lo que quieres predecir: el precio." },
+    { "en": "It may have memorized the training examples instead of learning a general pattern (overfitting). What matters is how it does on new data it has never seen, which is why you keep a separate test set.",
+      "es": "Puede haber memorizado los ejemplos de entrenamiento en vez de aprender un patrón general (sobreajuste). Lo que importa es cómo le va con datos nuevos que nunca vio, por eso se guarda un conjunto de prueba aparte." }
+  ],
+  "ai-first-models": [
+    { "en": "Distance adds up the differences in each feature, so a feature with big numbers (salary in dollars) drowns out one with small numbers (age in years). Scale the features to similar ranges first, for example 0 to 1.",
+      "es": "La distancia suma las diferencias de cada característica, así que una con números grandes (salario en dólares) opaca a una con números pequeños (edad en años). Escala primero las características a rangos parecidos, por ejemplo de 0 a 1." },
+    { "en": "The size of each step downhill. Too big and it overshoots, bounces around or blows up; too small and it creeps along and needs a huge number of steps.",
+      "es": "El tamaño de cada paso cuesta abajo. Si es muy grande se pasa, rebota o se dispara; si es muy pequeño avanza muy lento y necesita muchísimos pasos." },
+    { "en": "A \"test\" that always says \"healthy\" is also 99% accurate and finds nobody who is sick. With a rare condition, look at recall (how many sick people it catches) and precision (how many alarms are real).",
+      "es": "Una \"prueba\" que siempre dice \"sano\" también acierta el 99% y no encuentra a ningún enfermo. Con una condición rara, mira la sensibilidad (cuántos enfermos detecta) y la precisión (cuántas alarmas son reales)." }
+  ],
+  "ai-neural": [
+    { "en": "Each weight controls how much an input matters and in which direction. The bias shifts the threshold: how easily the neuron fires whatever the inputs are.",
+      "es": "Cada peso controla cuánto importa una entrada y en qué dirección. El sesgo mueve el umbral: qué tan fácil se activa la neurona sin importar las entradas." },
+    { "en": "A single neuron can only draw one straight line between yes and no. AND's one true point can be cut off with a line, but XOR's true points (0, 1) and (1, 0) sit on opposite corners, so no single line separates them. A hidden layer is needed.",
+      "es": "Una sola neurona solo puede trazar una línea recta entre sí y no. El único punto verdadero de AND se puede separar con una línea, pero los puntos verdaderos de XOR, (0, 1) y (1, 0), están en esquinas opuestas, así que ninguna línea sola los separa. Hace falta una capa oculta." },
+    { "en": "Forward pass: the inputs flow through the layers to produce a prediction. Backpropagation: work backwards from the error to find how much each weight caused it, then nudge each weight to reduce it.",
+      "es": "Paso hacia adelante: las entradas recorren las capas para producir una predicción. Retropropagación: ir hacia atrás desde el error para saber cuánto contribuyó cada peso, y ajustar cada uno para reducirlo." }
+  ],
+  "ai-language": [
+    { "en": "The model reads tokens, chunks of several characters, not single letters. A word like \"strawberry\" may be one or two tokens, so the individual letters are not directly in front of it.",
+      "es": "El modelo lee tokens, trozos de varios caracteres, no letras sueltas. Una palabra como \"strawberry\" puede ser uno o dos tokens, así que las letras individuales no están directamente frente a él." },
+    { "en": "It makes the model pick the most likely next tokens more often, so the text gets more predictable and focused, and more repetitive. Higher temperatures give more varied text and more mistakes.",
+      "es": "Hace que el modelo elija más seguido los tokens siguientes más probables, así el texto es más predecible y enfocado, y más repetitivo. Temperaturas altas dan texto más variado y más errores." },
+    { "en": "Never paste passwords or API keys, or private data such as ID numbers, health records or a company's customer data. Check answers by confirming facts in reliable sources, running and testing any code, and opening every cited source to see it exists and says that.",
+      "es": "Nunca pegues contraseñas o claves de API, ni datos privados como números de identificación, historias clínicas o datos de clientes de una empresa. Revisa las respuestas confirmando los datos en fuentes confiables, ejecutando y probando el código, y abriendo cada fuente citada para ver que existe y dice eso." }
+  ],
+  "propositional-logic-proofs": [
+    { "en": "When p is true and q is false. A promise \"if p then q\" is only broken when p happens and q does not.",
+      "es": "Cuando p es verdadero y q es falso. Una promesa \"si p entonces q\" solo se rompe cuando p ocurre y q no." },
+    { "en": "Converse: q → p. Contrapositive: ¬q → ¬p. The contrapositive is equivalent to p → q; the converse is not.",
+      "es": "Recíproca: q → p. Contrapositiva: ¬q → ¬p. La contrapositiva es equivalente a p → q; la recíproca no." },
+    { "en": "2⁵ = 32 rows: each variable doubles the number of combinations.",
+      "es": "2⁵ = 32 filas: cada variable duplica la cantidad de combinaciones." }
+  ],
+  "sets-relations-functions": [
+    { "en": "|A × B| = 4 × 6 = 24. A relation is any subset of A × B, so there are 2²⁴ = 16,777,216 relations.",
+      "es": "|A × B| = 4 × 6 = 24. Una relación es cualquier subconjunto de A × B, así que hay 2²⁴ = 16 777 216 relaciones." },
+    { "en": "Reflexive, symmetric and transitive. It splits the set into disjoint equivalence classes (a partition).",
+      "es": "Reflexiva, simétrica y transitiva. Divide el conjunto en clases de equivalencia disjuntas (una partición)." },
+    { "en": "Pigeonhole principle: 10 inputs land on only 9 outputs, so at least two inputs share an output.",
+      "es": "Principio del palomar: 10 entradas caen en solo 9 salidas, así que al menos dos entradas comparten una salida." }
+  ],
+  "discrete-graph-theory": [
+    { "en": "The degrees add up to 2 × (number of edges), which is even (handshake lemma). The even degrees add to an even number, so the odd degrees must too, and that needs an even count of them.",
+      "es": "Los grados suman 2 × (número de aristas), que es par (lema del apretón de manos). Los grados pares suman un número par, así que los impares también deben hacerlo, y eso exige que haya una cantidad par de ellos." },
+    { "en": "49 edges (n − 1). One more edge creates exactly one cycle, so it is no longer a tree.",
+      "es": "49 aristas (n − 1). Una arista más crea exactamente un ciclo, así que deja de ser un árbol." },
+    { "en": "BFS visits vertices layer by layer in order of distance, so the first time it reaches a vertex it came by a shortest path. DFS dives deep first and may reach a vertex along a long route.",
+      "es": "BFS visita los vértices capa por capa en orden de distancia, así que la primera vez que llega a un vértice lo hizo por un camino más corto. DFS se adentra primero y puede llegar a un vértice por una ruta larga." }
+  ],
+  "combinatorics-discrete-probability": [
+    { "en": "Ask whether order matters and whether items can repeat. Order matters, no repeats: P(n, k). Order does not matter, no repeats: C(n, k). Each of k positions can be any of n choices, repeats allowed: nᵏ.",
+      "es": "Pregúntate si importa el orden y si se pueden repetir elementos. Importa el orden, sin repetir: P(n, k). No importa el orden, sin repetir: C(n, k). Cada una de k posiciones puede ser cualquiera de n opciones, con repetición: nᵏ." },
+    { "en": "Choosing the k items you take is the same as choosing the n − k items you leave behind; each choice matches exactly one of the other.",
+      "es": "Elegir los k elementos que tomas es lo mismo que elegir los n − k que dejas; cada elección corresponde exactamente a una de la otra." },
+    { "en": "Use the complement: P(at least one) = 1 − P(none) = 1 − (1 − p)ⁿ.",
+      "es": "Usa el complemento: P(al menos uno) = 1 − P(ninguno) = 1 − (1 − p)ⁿ." }
+  ]
+}

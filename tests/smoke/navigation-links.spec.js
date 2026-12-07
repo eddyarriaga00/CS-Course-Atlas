@@ -292,6 +292,16 @@ test.describe('Navigation', () => {
         await expect(page.locator('#note-text')).toHaveValue('return ends the function');
     });
 
+    test('self-check questions open to a written answer', async ({ page }) => {
+        await mockApi(page);
+        await page.goto('/index.html#m-python-first-programs');
+        await page.locator('.tab[data-tab="practice"]').click();
+        await expect(page.locator('details.check')).toHaveCount(3);
+        await expect(page.locator('.check-lead')).toBeVisible();
+        await page.locator('details.check summary').first().click();
+        await expect(page.locator('details.check .check-answer').first()).toContainText('3.5 3 1');
+    });
+
     test('guess first hides example output until revealed', async ({ page }) => {
         await mockApi(page);
         await page.goto('/index.html#m-java-basics');
