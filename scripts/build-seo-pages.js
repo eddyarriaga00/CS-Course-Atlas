@@ -421,7 +421,7 @@ function headTemplate({ title, description, canonicalPath, assetPrefix = '' }) {
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="${cssPrefix}css/theme.css?v=mono1">
+        <link rel="stylesheet" href="${cssPrefix}css/theme.css?v=calm1">
         <script>try { const th = JSON.parse(localStorage.getItem('atlas-theme')); if (th === 'light' || th === 'dark') document.documentElement.dataset.theme = th; } catch {}</script>
         <style>${baseStyles()}</style>
     </head>`;
@@ -904,7 +904,7 @@ function generateSitemapXsl() {
                 <meta charset="UTF-8" />
                 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
                 <title>CS Course Atlas XML Sitemap</title>
-                <link rel="stylesheet" href="css/theme.css?v=mono1" />
+                <link rel="stylesheet" href="css/theme.css?v=calm1" />
                 <style>
                     * { box-sizing: border-box; }
                     body { margin: 0; font: 16px/1.6 var(--font-ui); background: var(--bg); color: var(--text); }

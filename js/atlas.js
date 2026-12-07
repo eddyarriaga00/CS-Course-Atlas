@@ -8,7 +8,7 @@ const UI = {
     sortLab: 'Algorithm lab', sortTitle: 'Selection sort', sortStep: 'Step through', sortReset: 'Replay', sortIntro: 'Find the smallest value and move it to the front.', sortMove: (v, n) => `Place ${v} in position ${n}. The first ${n} values are sorted.`, sortFinish: 'Sorted. Every value is in ascending order.',
     readerFocus: 'Focus mode', readerExit: 'Exit focus', trackPosition: (i, n) => `Module ${i} of ${n}`, browsePath: 'View beginner path',
     startPython: 'Start with Python', noExperience: 'No experience needed. Free, no account required.', continueCourse: (c) => `Continue ${c}`,
-    startFrom: 'Where are you starting from?', catalogTitle: 'All courses by subject', catalogLead: 'Every course, grouped by what it teaches. Pick a subject to see its courses in detail.', catAll: 'All subjects', nCourses: (n) => `${n} course${n === 1 ? '' : 's'}`, nSoon: (n) => `${n} coming soon`, catShowAll: 'Show all subjects', catMore: (n) => `${n} more`, catAvail: 'Availability', catAny: (n) => `All (${n})`, catLive: (n) => `Available now (${n})`, catSoonN: (n) => `Coming soon (${n})`, catAnyLevel: 'Any level', catEmpty: 'No courses match these filters.', catClear: 'Clear filters',
+    startFrom: 'Where are you starting from?', catalogTitle: 'All courses by subject', catalogLead: 'Every course, grouped by what it teaches. Pick a subject to see its courses in detail.', catAll: 'All subjects', nCourses: (n) => `${n} course${n === 1 ? '' : 's'}`, nLive: (n) => `${n} ready`, subjectsTitle: 'Explore by subject', nSoon: (n) => `${n} coming soon`, catShowAll: 'Show all subjects', catMore: (n) => `${n} more`, catAvail: 'Availability', catAny: (n) => `All (${n})`, catLive: (n) => `Available now (${n})`, catSoonN: (n) => `Coming soon (${n})`, catAnyLevel: 'Any level', catEmpty: 'No courses match these filters.', catClear: 'Clear filters',
     s1Title: 'I’m brand new', s1Text: 'Never written a line of code? Start with Python. The first lesson is one line long.', s1Cta: 'Start Python',
     s2Title: 'I know a little code', s2Text: 'Comfortable with variables and loops? Pick up the tools every programmer uses: the command line, Git and building real websites.', s2Cta: 'Open Command Line',
     s3Title: 'I’m taking a CS class', s3Text: 'Study Java, Data Structures & Algorithms and Discrete Math alongside your class: auto-graded Java challenges, a quiz for every module and a video for every topic.', s3Cta: 'Open Java',
@@ -78,7 +78,7 @@ const UI = {
     sortLab: 'Laboratorio de algoritmos', sortTitle: 'Ordenación por selección', sortStep: 'Avanzar', sortReset: 'Repetir', sortIntro: 'Busca el valor más pequeño y muévelo al principio.', sortMove: (v, n) => `Coloca ${v} en la posición ${n}. Los primeros ${n} valores están ordenados.`, sortFinish: 'Listo. Todos los valores están en orden ascendente.',
     readerFocus: 'Modo de lectura', readerExit: 'Salir del modo de lectura', trackPosition: (i, n) => `Módulo ${i} de ${n}`, browsePath: 'Ver la ruta para principiantes',
     startPython: 'Empieza con Python', noExperience: 'No necesitas experiencia. Gratis y sin cuenta.', continueCourse: (c) => `Continuar ${c}`,
-    startFrom: '¿Desde dónde empiezas?', catalogTitle: 'Todos los cursos por tema', catalogLead: 'Todos los cursos, agrupados por lo que enseñan. Elige un tema para ver sus cursos en detalle.', catAll: 'Todos los temas', nCourses: (n) => `${n} curso${n === 1 ? '' : 's'}`, nSoon: (n) => `${n} próximamente`, catShowAll: 'Ver todos los temas', catMore: (n) => `${n} más`, catAvail: 'Disponibilidad', catAny: (n) => `Todos (${n})`, catLive: (n) => `Disponibles ya (${n})`, catSoonN: (n) => `Próximamente (${n})`, catAnyLevel: 'Cualquier nivel', catEmpty: 'Ningún curso coincide con estos filtros.', catClear: 'Quitar filtros',
+    startFrom: '¿Desde dónde empiezas?', catalogTitle: 'Todos los cursos por tema', catalogLead: 'Todos los cursos, agrupados por lo que enseñan. Elige un tema para ver sus cursos en detalle.', catAll: 'Todos los temas', nCourses: (n) => `${n} curso${n === 1 ? '' : 's'}`, nLive: (n) => `${n} ${n === 1 ? 'disponible' : 'disponibles'}`, subjectsTitle: 'Explora por tema', nSoon: (n) => `${n} próximamente`, catShowAll: 'Ver todos los temas', catMore: (n) => `${n} más`, catAvail: 'Disponibilidad', catAny: (n) => `Todos (${n})`, catLive: (n) => `Disponibles ya (${n})`, catSoonN: (n) => `Próximamente (${n})`, catAnyLevel: 'Cualquier nivel', catEmpty: 'Ningún curso coincide con estos filtros.', catClear: 'Quitar filtros',
     s1Title: 'Soy completamente nuevo', s1Text: '¿Nunca has escrito código? Empieza con Python. La primera lección es de una sola línea.', s1Cta: 'Empezar Python',
     s2Title: 'Sé un poco de código', s2Text: '¿Ya manejas variables y ciclos? Aprende las herramientas que usa todo programador: la línea de comandos, Git y crear sitios web reales.', s2Cta: 'Abrir Línea de comandos',
     s3Title: 'Estoy en una clase de CS', s3Text: 'Estudia Java, Estructuras de datos y algoritmos y Matemáticas discretas junto a tu clase: retos de Java con calificación automática, un cuestionario por módulo y un video por tema.', s3Cta: 'Abrir Java',
@@ -534,6 +534,13 @@ function courseCatalog(full) {
     <div class="chips cat-chips" role="group" aria-label="${t('catalogTitle')}">${chip('all', t('catAll'), shown)}${cats.map((c) => chip(c.id, L(c.title), c.list.length)).join('')}</div>
     ${body}`;
 }
+// Home shows one tile per subject; the full catalog with its filters lives on the Courses page.
+function subjectGrid() {
+  const cats = DATA.categories.map((c) => ({ ...c, list: c.courses.filter(anyCourse) })).filter((c) => c.list.length);
+  return `<div class="section-head" id="subjects"><h2>${t('subjectsTitle')}</h2><a class="section-link" href="#courses">${t('allCourses')} →</a></div>
+    <div class="subject-grid">${cats.map((c) => { const live = c.list.filter((id) => track(id)?.status === 'available').length;
+      return `<button class="subject-tile" data-action="go-subject" data-v="${c.id}"><span class="subject-ico" aria-hidden="true">${esc(c.icon)}</span><b>${esc(L(c.title))}</b><span class="subject-n">${t('nCourses', c.list.length)}${live ? ' · ' + t('nLive', live) : ''}</span></button>`; }).join('')}</div>`;
+}
 function viewHome() {
   const live = liveIds(), started = DATA.tracks.find((tr) => tr.id === currentTrack() && trackStats(tr).done) || liveTracks().find((tr) => trackStats(tr).done);
   const s = started ? trackStats(started) : null, next = started ? nextModule(started.id) : null;
@@ -567,7 +574,7 @@ function viewHome() {
     <div class="section-head"><h2>${t('pathTitle')}</h2></div>
     <p class="muted section-lead">${t('pathLead')}</p>
     ${pathStepper()}
-    ${courseCatalog(false)}
+    ${subjectGrid()}
     <div class="section-head"><h2>${t('howTitle')}</h2></div>
     <div class="how-grid">${how(1, '¶')}${how(2, '▶')}${how(3, '✓')}${how(4, '◉')}</div>
     </section>`;
@@ -2177,7 +2184,7 @@ function render(keepScroll) {
     route = lastRoute && lastRoute !== 'profile' ? lastRoute : 'home';
     history.replaceState(null, '', '#' + route);
   }
-  if (route !== lastRoute) { state.homeCat = 'all'; state.tab = state.pendingTab || 'overview'; state.pendingTab = null; state.exIndex = 0; state.sideCollapsed.clear(); }
+  if (route !== lastRoute) { state.homeCat = state.pendingCat || 'all'; state.pendingCat = null; state.tab = state.pendingTab || 'overview'; state.pendingTab = null; state.exIndex = 0; state.sideCollapsed.clear(); }
   const needTracks = lessonsFor(route);   // also picks the default quiz/flashcard module
   const onePick = route === 'quizzes' ? state.quizModule : route === 'flashcards' ? state.flashModule : null;
   // A single module (its page, or one picked in Quizzes/Flashcards) needs only its own small lesson file.
@@ -2229,6 +2236,7 @@ document.addEventListener('click', (e) => {
   }
   if (a === 'reload') { location.reload(); return; }
   if (a === 'cat-filter') { const k = el.dataset.k; if (k === 'clear') { state.catStatus = 'all'; state.catLevel = 'all'; } else state[k === 'status' ? 'catStatus' : 'catLevel'] = el.dataset.v; render(true); const again = document.querySelector(`[data-action="cat-filter"][data-k="${k}"][data-v="${el.dataset.v}"]`); if (again) again.focus(); return; }
+  if (a === 'go-subject') { state.pendingCat = el.dataset.v; location.hash = '#courses'; return; }
   if (a === 'home-cat') { state.homeCat = el.dataset.v; render(true); const head = document.querySelector('#catalog'); if (el.classList.contains('cat-more') && head) head.scrollIntoView({ block: 'start' }); const again = document.querySelector(`[data-action="home-cat"][data-v="${el.dataset.v}"]`); if (again) again.focus(); return; }
   if (a === 'jump-step') { e.preventDefault(); $('#ch-' + el.dataset.i)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   if (a === 'cf-resend') { resendConfirm(); return; }

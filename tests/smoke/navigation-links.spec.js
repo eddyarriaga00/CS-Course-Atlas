@@ -49,16 +49,19 @@ test.describe('Navigation', () => {
         await expect(page.locator('.path-stage')).toHaveCount(3);
         await expect(page.locator('.path-tile')).toHaveCount(9);
         await expect(page.locator('.path-tile').first()).toContainText('Python');
-        // The catalog groups every course by subject; picking a subject shows its courses as full cards.
+        // Home shows one tile per subject; a tile opens the Courses page filtered to that subject.
+        await expect(page.locator('.subject-tile')).toHaveCount(7);
+        await expect(page.locator('.cat-group')).toHaveCount(0);
+        await page.locator('.subject-tile[data-v="languages"]').click();
+        await expect(page).toHaveURL(/#courses$/);
+        await expect(page.locator('.chip[data-action="home-cat"][data-v="languages"]')).toHaveAttribute('aria-pressed', 'true');
+        await expect(page.locator('#catalog ~ .courses .card').first()).toContainText('Python');
+        // The Courses page groups every course by subject, with availability and level filters.
+        await page.locator('.chip[data-action="home-cat"][data-v="all"]').click();
         await expect(page.locator('.cat-group')).toHaveCount(7);
         const total = Number(await page.locator('.chip[data-action="home-cat"][data-v="all"] .chip-n').textContent());
         expect(total).toBeGreaterThan(20);
-        await page.locator('.chip[data-action="home-cat"][data-v="languages"]').click();
-        await expect(page.locator('.cat-group')).toHaveCount(0);
-        await expect(page.locator('#catalog ~ .courses .card').first()).toContainText('Python');
-        await page.locator('.chip[data-action="home-cat"][data-v="all"]').click();
-        await expect(page.locator('.cat-group')).toHaveCount(7);
-        // Filters narrow every subject; a combination with no courses offers a way back.
+        await expect(page.locator('.cat-tile')).toHaveCount(total);
         await page.locator('[data-action="cat-filter"][data-k="status"][data-v="live"]').click();
         await expect(page.locator('.cat-tile.soon')).toHaveCount(0);
         await expect(page.locator('.cat-tile').first()).toBeVisible();
@@ -66,11 +69,6 @@ test.describe('Navigation', () => {
         await expect(page.locator('.cat-empty')).toBeVisible();
         await page.locator('.cat-empty [data-k="clear"]').click();
         await expect(page.locator('.cat-group')).toHaveCount(7);
-        // Long subjects show a few courses and a link to the rest; the Courses page lists everything.
-        await expect(page.locator('.cat-more').first()).toBeVisible();
-        await page.goto('/index.html#courses');
-        await expect(page.locator('.cat-more')).toHaveCount(0);
-        await expect(page.locator('.cat-tile')).toHaveCount(total);
         await page.goto('/index.html#home');
         await page.locator('.hero-actions .btn').first().click();
         await expect(page).toHaveURL(/#course-python$/);

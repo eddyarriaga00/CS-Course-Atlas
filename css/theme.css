@@ -1,38 +1,41 @@
-/* One palette for the interactive campus, static course pages and help center. */
+/* One palette for the interactive campus, static course pages and help center.
+   Quiet neutrals, one blue accent, system type, large soft radii. */
 :root {
   color-scheme: light;
-  --bg: light-dark(#fff, #09080b);
-  --surface: light-dark(#fff, #141117);
-  --surface-2: light-dark(#f2f2f2, #211b28);
-  --border: light-dark(#d6d6d6, #39313f);
-  --text: light-dark(#121212, #faf7ff);
-  --text-2: light-dark(#424242, #d3cbd9);
-  --text-3: light-dark(#5d5d5d, #b5a7c0);
-  --accent: light-dark(#171717, #cf9aff);
-  --accent-soft: light-dark(#ececec, #30203f);
-  --accent-text: light-dark(#171717, #e3c5ff);
-  --on-accent: light-dark(#fff, #1c0c27);
-  --ink-panel: light-dark(#171717, #1f132a);
-  --ink-rule: light-dark(#474747, #513561);
-  --ink-title: light-dark(#fff, #ead2ff);
-  --ink-detail: light-dark(#d2d2d2, #cdbad9);
+  --bg: light-dark(#f5f5f7, #000);
+  --surface: light-dark(#fff, #1c1c1e);
+  --surface-2: light-dark(#f0f0f2, #2c2c2e);
+  --border: light-dark(#e2e2e7, #38383a);
+  --text: light-dark(#1d1d1f, #f5f5f7);
+  --text-2: light-dark(#424245, #d1d1d6);
+  --text-3: light-dark(#6e6e73, #a1a1a6);
+  --accent: #0071e3;
+  --accent-soft: light-dark(#e8f2fd, #0b2a4a);
+  --accent-text: light-dark(#0066cc, #4fa8ff);
+  --on-accent: #fff;
+  --ink-panel: var(--surface);
+  --ink-rule: var(--border);
+  --ink-title: var(--text);
+  --ink-detail: var(--text-3);
   --track: var(--accent);
-  --success: var(--accent); --success-soft: var(--accent-soft);
-  --danger: var(--text); --danger-soft: var(--surface-2);
-  --warn: var(--text-2); --warn-soft: var(--surface-2);
-  --code-bg: light-dark(#161616, #100c15);
-  --code-line: light-dark(#393939, #382a43);
-  --code-text: light-dark(#f5f5f5, #f5e9ff);
-  --code-muted: light-dark(#b4b4b4, #c4b3cf);
-  --hl-key: light-dark(#fff, #d799ff);
-  --hl-str: light-dark(#dbdbdb, #ecd1ff);
-  --hl-com: var(--code-muted);
-  --hl-num: light-dark(#c6c6c6, #c5a4ff);
-  --hl-fn: var(--code-text); --hl-type: var(--hl-key);
-  --radius: 6px; --shadow: none;
-  --font-ui: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-code: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  --sidebar: 244px; --topbar: 64px;
+  --success: light-dark(#1a7f37, #32d74b); --success-soft: light-dark(#e7f6ec, #0f2e18);
+  --danger: light-dark(#d70015, #ff6961); --danger-soft: light-dark(#fdecee, #3a1113);
+  --warn: light-dark(#a64b00, #ffb340); --warn-soft: light-dark(#fff4e5, #3a2508);
+  --code-bg: light-dark(#1d1d1f, #161618);
+  --code-line: light-dark(#3a3a3c, #2c2c2e);
+  --code-text: #f5f5f7;
+  --code-muted: #a1a1a6;
+  --hl-key: #ff7ab2;
+  --hl-str: #ff8170;
+  --hl-com: #8e9aa6;
+  --hl-num: #d9c97c;
+  --hl-fn: #78c2b3; --hl-type: #6bdfff;
+  --radius: 14px;
+  --shadow: 0 1px 2px light-dark(rgb(0 0 0 / .05), transparent), 0 8px 24px light-dark(rgb(0 0 0 / .04), transparent);
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --font-code: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --sidebar: 260px; --topbar: 56px;
 }
 :root[data-theme="dark"] { color-scheme: dark; }
 @media (prefers-color-scheme: dark) {
