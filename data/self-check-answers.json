@@ -271,5 +271,37 @@
       "es": "Elegir los k elementos que tomas es lo mismo que elegir los n − k que dejas; cada elección corresponde exactamente a una de la otra." },
     { "en": "Use the complement: P(at least one) = 1 − P(none) = 1 − (1 − p)ⁿ.",
       "es": "Usa el complemento: P(al menos uno) = 1 − P(ninguno) = 1 − (1 − p)ⁿ." }
+  ],
+  "js-foundations": [
+    { "en": "`+` is both addition and string joining: if either side is a string, JavaScript converts the other side to a string and joins them, so you get `'53'`. `-` only means subtraction, so both sides are converted to numbers and the result is `2`.",
+      "es": "`+` sirve tanto para sumar como para unir cadenas: si alguno de los lados es una cadena, JavaScript convierte el otro lado en cadena y los une, así que obtienes `'53'`. `-` solo significa resta, así que ambos lados se convierten en números y el resultado es `2`." },
+    { "en": "`0` is falsy, so a user who picks volume 0 gets 5 instead. `||` replaces every falsy value. Write `volume ?? 5`, which only falls back when `volume` is `null` or `undefined`.",
+      "es": "`0` es falso, así que quien elige volumen 0 recibe 5. `||` reemplaza cualquier valor falso. Escribe `volume ?? 5`, que solo usa el valor alternativo cuando `volume` es `null` o `undefined`." },
+    { "en": "`const` prevents reassigning the variable: after `const s = {...}`, the line `s = other` is a `TypeError`. The object itself is not frozen, so `s.theme = 'light'` changes it, because the variable still points to the same object. (`Object.freeze` is what makes an object read-only.)",
+      "es": "`const` impide reasignar la variable: después de `const s = {...}`, la línea `s = other` es un `TypeError`. El objeto en sí no queda congelado, así que `s.theme = 'light'` lo cambia, porque la variable sigue apuntando al mismo objeto. (`Object.freeze` es lo que vuelve un objeto de solo lectura.)" }
+  ],
+  "js-data": [
+    { "en": "Without a comparator, `sort` converts each element to a string and compares character by character: `'100'` comes before `'25'` because `'1'` is less than `'2'`. Pass a comparator: `[25, 100, 3].sort((a, b) => a - b)` gives `[3, 25, 100]`.",
+      "es": "Sin comparador, `sort` convierte cada elemento en cadena y compara carácter por carácter: `'100'` va antes que `'25'` porque `'1'` es menor que `'2'`. Pasa un comparador: `[25, 100, 3].sort((a, b) => a - b)` da `[3, 25, 100]`." },
+    { "en": "Yes. Spread makes a shallow copy: `copy` is a new object, but its `address` field holds the same nested object as `user.address`. Changing a property of that shared object is visible through both. Use `structuredClone(user)` or copy the nested level too: `{ ...user, address: { ...user.address } }`.",
+      "es": "Sí. Spread hace una copia superficial: `copy` es un objeto nuevo, pero su campo `address` contiene el mismo objeto anidado que `user.address`. Cambiar una propiedad de ese objeto compartido se ve desde ambos. Usa `structuredClone(user)` o copia también el nivel anidado: `{ ...user, address: { ...user.address } }`." },
+    { "en": "It is a string, because JSON has no date type. Convert it yourself with `new Date(data.placed)`, or pass a reviver to `JSON.parse` that turns that key back into a `Date` while parsing.",
+      "es": "Es una cadena, porque JSON no tiene un tipo fecha. Conviértela tú con `new Date(data.placed)`, o pásale a `JSON.parse` una función reviver que convierta esa clave en un `Date` mientras lee el texto." }
+  ],
+  "js-functions-scope": [
+    { "en": "`var` creates one variable for the whole loop. The callbacks run after the loop has finished, when that single `i` is 3, and each closure reads the same variable. Change `var` to `let`: each iteration then gets its own `i`, captured separately, so the output is `0 1 2`.",
+      "es": "`var` crea una sola variable para todo el ciclo. Los callbacks se ejecutan cuando el ciclo ya terminó y ese único `i` vale 3, y cada closure lee la misma variable. Cambia `var` por `let`: así cada vuelta tiene su propio `i`, capturado por separado, y la salida es `0 1 2`." },
+    { "en": "Only the function is passed, not the object. When the browser later calls it, there is no `counter.` before it, so `this` is not `counter` (it is the button for event listeners, or `undefined` in strict code). Fix it with an arrow wrapper, `() => counter.increment()`, or with `counter.increment.bind(counter)`.",
+      "es": "Solo se pasa la función, no el objeto. Cuando el navegador la llama después, no hay un `counter.` delante, así que `this` no es `counter` (es el botón en los detectores de eventos, o `undefined` en código estricto). Corrígelo con una función flecha, `() => counter.increment()`, o con `counter.increment.bind(counter)`." },
+    { "en": "None: `finally` runs in both cases. With `throw`, `finally` runs and then the error keeps propagating to the next `catch`. With `return`, `finally` runs and then the function returns the value. That is what makes `finally` the right place for cleanup.",
+      "es": "Ninguna: `finally` se ejecuta en ambos casos. Con `throw`, se ejecuta `finally` y luego el error sigue propagándose hasta el siguiente `catch`. Con `return`, se ejecuta `finally` y luego la función devuelve el valor. Por eso `finally` es el lugar indicado para la limpieza." }
+  ],
+  "js-async": [
+    { "en": "`3`, then `2`, then `1`. `log(3)` is synchronous and runs first. When the stack is empty the microtask queue runs, so the promise callback logs `2`. Only then does the event loop take the next task, the timer, which logs `1`.",
+      "es": "`3`, luego `2` y luego `1`. `log(3)` es síncrono y se ejecuta primero. Cuando la pila queda vacía se ejecuta la cola de microtareas, así que el callback de la promesa registra `2`. Solo entonces el ciclo de eventos toma la siguiente tarea, el temporizador, que registra `1`." },
+    { "en": "The `try` block finishes as soon as the timer is scheduled, so when the callback throws 10 ms later there is no `try` on the stack around it. With `await`, the async function is paused inside the `try` block and resumed there when the promise rejects, so the rejection is thrown at that point and caught.",
+      "es": "El bloque `try` termina en cuanto se programa el temporizador, así que cuando el callback lanza el error 10 ms después no hay ningún `try` en la pila que lo rodee. Con `await`, la función async queda pausada dentro del bloque `try` y se reanuda ahí cuando la promesa se rechaza, así que el rechazo se lanza en ese punto y se atrapa." },
+    { "en": "Sequential awaits take about 900 ms (300 + 300 + 300); `Promise.all` takes about 300 ms, the slowest of the three. If notifications may fail without breaking the page, use `Promise.allSettled` and show whatever succeeded; `Promise.all` would reject and lose the profile and feed too.",
+      "es": "Los `await` secuenciales tardan unos 900 ms (300 + 300 + 300); `Promise.all` tarda unos 300 ms, lo que tarda el más lento. Si las notificaciones pueden fallar sin romper la página, usa `Promise.allSettled` y muestra lo que haya salido bien; `Promise.all` se rechazaría y también perderías el perfil y el muro." }
   ]
 }

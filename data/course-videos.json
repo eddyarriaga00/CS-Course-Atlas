@@ -82,6 +82,12 @@
    "title": "Computer Networks",
    "channel": "Neso Academy",
    "count": "135"
+  },
+  "javascript": {
+   "id": "PL4cUxeGkcC9haFPT7J25Q9GRB_ZkFrQAc",
+   "type": "playlist",
+   "title": "Modern JavaScript Tutorial",
+   "channel": "Net Ninja"
   }
  },
  "modules": {
@@ -3320,6 +3326,166 @@
      "title": "What is a REST API?",
      "channel": "IBM Technology",
      "length": "9:12"
+    }
+   }
+  },
+  "js-foundations": {
+   "series": {
+    "id": "PL4cUxeGkcC9haFPT7J25Q9GRB_ZkFrQAc",
+    "type": "playlist",
+    "title": "Modern JavaScript Tutorial",
+    "channel": "Net Ninja"
+   },
+   "topics": {
+    "Values, Types and Variables": {
+     "id": "808eYu9B9Yw",
+     "type": "video",
+     "title": "Data Types - Beau teaches JavaScript",
+     "channel": "freeCodeCamp.org"
+    },
+    "Operators, Equality and Truthiness": {
+     "id": "C5ZVC4HHgIg",
+     "type": "video",
+     "title": "JavaScript == VS ===",
+     "channel": "Web Dev Simplified"
+    },
+    "Strings and Template Literals": {
+     "id": "NgF9-pdTDGs",
+     "type": "video",
+     "title": "JavaScript Template Literals",
+     "channel": "Programming with Mosh"
+    },
+    "Control Flow": {
+     "id": "IsG4Xd6LlsM",
+     "type": "video",
+     "title": "JavaScript if else (tutorial)",
+     "channel": "Programming with Mosh"
+    },
+    "Functions and Arrow Functions": {
+     "id": "h33Srr5J9nY",
+     "type": "video",
+     "title": "JavaScript ES6 Arrow Functions Tutorial",
+     "channel": "Web Dev Simplified"
+    }
+   }
+  },
+  "js-data": {
+   "series": {
+    "id": "PLZlA0Gpn_vH-0FlQnruw2rd1HuiYJHHkm",
+    "type": "playlist",
+    "title": "ES6 Tutorials",
+    "channel": "Web Dev Simplified"
+   },
+   "topics": {
+    "Arrays": {
+     "id": "0SyTDl4pb4w",
+     "type": "video",
+     "title": "Arrays in Javascript | Arrays Tutorial for Beginners",
+     "channel": "Dave Gray"
+    },
+    "Array Methods": {
+     "id": "R8rmfD9Y5-c",
+     "type": "video",
+     "title": "8 Must Know JavaScript Array Methods",
+     "channel": "Web Dev Simplified"
+    },
+    "Objects": {
+     "id": "rLPwCAqyCAE",
+     "type": "video",
+     "title": "Javascript Objects Explained | Javascript Objects Tutorial",
+     "channel": "Dave Gray"
+    },
+    "Destructuring, Spread and Rest": {
+     "id": "NIq3qLaHCIs",
+     "type": "video",
+     "title": "Why Is Array/Object Destructuring So Useful And How To Use It",
+     "channel": "Web Dev Simplified"
+    },
+    "JSON": {
+     "id": "iiADhChRriM",
+     "type": "video",
+     "title": "Learn JSON in 10 Minutes",
+     "channel": "Web Dev Simplified"
+    }
+   }
+  },
+  "js-functions-scope": {
+   "series": {
+    "id": "PLlasXeu85E9cQ32gLCvAvr9vNaUccPVNP",
+    "type": "playlist",
+    "title": "Namaste 🙏 JavaScript",
+    "channel": "Akshay Saini"
+   },
+   "topics": {
+    "Scope and Hoisting": {
+     "id": "Fnlnw8uY6jo",
+     "type": "video",
+     "title": "Hoisting in JavaScript 🔥(variables & functions) | Namaste JavaScript Ep. 3",
+     "channel": "Akshay Saini"
+    },
+    "Closures": {
+     "id": "3a0I8ICR1Vg",
+     "type": "video",
+     "title": "Learn Closures In 7 Minutes",
+     "channel": "Web Dev Simplified"
+    },
+    "The this Keyword": {
+     "id": "9T4z98JcHR0",
+     "type": "video",
+     "title": "this keyword in JavaScript  🔥 |  Ep.06 - Namaste JavaScript Season 2 🙏",
+     "channel": "Akshay Saini"
+    },
+    "Prototypes and Classes": {
+     "id": "wstwjQ1yqWQ",
+     "type": "video",
+     "title": "Prototype and Prototypal Inheritance in Javascript | Frontend Interview Question",
+     "channel": "Akshay Saini"
+    },
+    "Errors and Exceptions": {
+     "id": "cFTFtuEQ-10",
+     "type": "video",
+     "title": "try, catch, finally, throw - error handling in JavaScript",
+     "channel": "freeCodeCamp.org"
+    }
+   }
+  },
+  "js-async": {
+   "series": {
+    "id": "PLlasXeu85E9cQ32gLCvAvr9vNaUccPVNP",
+    "type": "playlist",
+    "title": "Namaste 🙏 JavaScript",
+    "channel": "Akshay Saini"
+   },
+   "topics": {
+    "The Event Loop": {
+     "id": "8aGhZQkoFbQ",
+     "type": "video",
+     "title": "What the heck is the event loop anyway? | Philip Roberts | JSConf EU",
+     "channel": "JSConf"
+    },
+    "Callbacks and Timers": {
+     "id": "nqsPmuicJJc",
+     "type": "video",
+     "title": "TRUST ISSUES with setTimeout() | Namaste JavaScript Ep.17",
+     "channel": "Akshay Saini"
+    },
+    "Promises": {
+     "id": "DHvZLI7Db8E",
+     "type": "video",
+     "title": "JavaScript Promises In 10 Minutes",
+     "channel": "Web Dev Simplified"
+    },
+    "Async and Await": {
+     "id": "vn3tm0quoqE",
+     "type": "video",
+     "title": "The Async Await Episode I Promised",
+     "channel": "Fireship"
+    },
+    "Running Tasks in Parallel": {
+     "id": "DlTVt1rZjIo",
+     "type": "video",
+     "title": "Promise APIs + Interview Questions 🔥 | S.02 Ep.05 - Namaste JavaScript  | all, allSettled, race, any",
+     "channel": "Akshay Saini"
     }
    }
   }

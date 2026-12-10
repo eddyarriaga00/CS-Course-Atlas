@@ -35,10 +35,12 @@ const TRACK_META = {
     blurb: { en: 'How Git really stores your work, and the branching workflow teams use every day.', es: 'Cómo Git guarda realmente tu trabajo y el flujo de ramas que los equipos usan a diario.' } },
   networks: { title: { en: 'Computer Networks', es: 'Redes de computadoras' }, icon: '⇄', level: 'intermediate',
     blurb: { en: 'From packets to the web: IP addresses and routing, TCP and UDP, DNS, HTTP and HTTPS, and what happens when you open a website, all simulated in runnable Python.', es: 'De los paquetes a la web: direcciones IP y enrutamiento, TCP y UDP, DNS, HTTP y HTTPS, y qué pasa cuando abres un sitio web, todo simulado en Python ejecutable.' } },
+  javascript: { title: { en: 'JavaScript in Depth', es: 'JavaScript a fondo' }, icon: 'JS', level: 'beginner',
+    blurb: { en: 'The language itself, run with Node: types and equality, arrays, objects and JSON, scope, closures, this and classes, and asynchronous code with the event loop, promises and async/await.', es: 'El lenguaje en sí, ejecutado con Node: tipos e igualdad, arreglos, objetos y JSON, alcance, closures, this y clases, y código asíncrono con el ciclo de eventos, las promesas y async/await.' } },
   assembly: { title: { en: 'x86-64 Assembly', es: 'Ensamblador x86-64' }, icon: '⚙', level: 'intermediate',
     blurb: { en: 'Registers, memory, calls and the stack: what your high-level code turns into.', es: 'Registros, memoria, llamadas y la pila: en qué se convierte tu código de alto nivel.' } }
 };
-const ORDER = ['python', 'cli', 'web', 'sql', 'how-computers-work', 'cybersecurity', 'ai', 'java', 'discrete', 'git', 'dsa', 'networks', 'assembly'];
+const ORDER = ['python', 'cli', 'web', 'sql', 'how-computers-work', 'cybersecurity', 'ai', 'java', 'discrete', 'git', 'dsa', 'networks', 'javascript', 'assembly'];
 // Courses not written yet, beginner-friendly first. Shown as cards on the Courses page.
 const P = (id, icon, level, en, es, blurbEn, blurbEs) => ({ id, icon, level, title: { en, es }, blurb: { en: blurbEn, es: blurbEs } });
 const PLANNED = [
@@ -48,7 +50,6 @@ const PLANNED = [
   P('statistics', 'σ', 'intermediate', 'Statistics for CS', 'Estadística para computación', 'Distributions, sampling, testing and the statistics behind experiments and machine learning.', 'Distribuciones, muestreo, pruebas y la estadística detrás de los experimentos y el aprendizaje automático.'),
   P('theory', 'λ', 'advanced', 'Theory of Computation', 'Teoría de la computación', 'Automata, grammars, Turing machines and the limits of what computers can solve.', 'Autómatas, gramáticas, máquinas de Turing y los límites de lo que las computadoras pueden resolver.'),
   P('c', 'C', 'intermediate', 'C Programming', 'Programación en C', 'The language underneath everything: pointers, arrays, structs, manual memory and how programs really use the machine.', 'El lenguaje que está debajo de todo: punteros, arreglos, structs, memoria manual y cómo los programas usan realmente la máquina.'),
-  P('javascript', 'JS', 'beginner', 'JavaScript in Depth', 'JavaScript a fondo', 'Beyond the basics: functions and closures, objects and classes, async code with promises, modules and the DOM.', 'Más allá de lo básico: funciones y closures, objetos y clases, código asíncrono con promesas, módulos y el DOM.'),
   P('backend', 'API', 'intermediate', 'Backend & APIs', 'Backend y APIs', 'Build the server side of an app: HTTP routes, REST APIs, a database behind them, logins and deploying it.', 'Construye el lado del servidor de una app: rutas HTTP, APIs REST, una base de datos detrás, inicios de sesión y despliegue.'),
   P('data-analysis', 'DA', 'beginner', 'Data Analysis with Python', 'Análisis de datos con Python', 'Load, clean and explore real datasets, summarise them, and turn them into clear charts.', 'Carga, limpia y explora conjuntos de datos reales, resúmelos y conviértelos en gráficas claras.'),
   P('software-engineering', 'SE', 'intermediate', 'Software Engineering', 'Ingeniería de software', 'How teams build software that lasts: testing, debugging, code review, clean design and working from requirements.', 'Cómo los equipos construyen software que perdura: pruebas, depuración, revisión de código, diseño limpio y trabajo a partir de requisitos.'),

@@ -7138,5 +7138,569 @@
     "es": "Cada evento se envía a todos los oyentes registrados, en orden; quien publica no necesita saber qué hace cada uno."
    }
   }
+ ],
+ "js-foundations": [
+  {
+   "id": "real-type",
+   "lang": "js",
+   "title": {
+    "en": "A typeof that tells the truth",
+    "es": "Un typeof que dice la verdad"
+   },
+   "prompt": {
+    "en": "Write `realType(value)` that returns the same string as `typeof`, except that it returns `\"null\"` for `null` and `\"array\"` for arrays.",
+    "es": "Escribe `realType(value)` que devuelva la misma cadena que `typeof`, salvo que devuelva `\"null\"` para `null` y `\"array\"` para los arreglos."
+   },
+   "starter": "function realType(value) {\n  return typeof value;\n}\n",
+   "solution": "function realType(value) {\n  if (value === null) return 'null';\n  if (Array.isArray(value)) return 'array';\n  return typeof value;\n}\n",
+   "hint": {
+    "en": "Check the two special cases first: `value === null` and `Array.isArray(value)`. Everything else can fall through to `typeof`.",
+    "es": "Revisa primero los dos casos especiales: `value === null` y `Array.isArray(value)`. Todo lo demás puede seguir a `typeof`."
+   },
+   "tests": [
+    [
+     "realType(42)",
+     "\"number\""
+    ],
+    [
+     "realType('hi')",
+     "\"string\""
+    ],
+    [
+     "realType(null)",
+     "\"null\""
+    ],
+    [
+     "realType([1, 2])",
+     "\"array\""
+    ],
+    [
+     "realType({})",
+     "\"object\""
+    ],
+    [
+     "realType(undefined)",
+     "\"undefined\""
+    ]
+   ]
+  },
+  {
+   "id": "keep-zero",
+   "lang": "js",
+   "title": {
+    "en": "Defaults that keep zero",
+    "es": "Valores por defecto que respetan el cero"
+   },
+   "prompt": {
+    "en": "Write `withDefaults(settings)` that returns an object `{ volume, name }` taken from `settings`. Use `5` when `volume` is missing (`null` or `undefined`) and `\"guest\"` when `name` is missing, but keep real values like `0` and `\"\"`. `settings` itself may be `undefined`.",
+    "es": "Escribe `withDefaults(settings)` que devuelva un objeto `{ volume, name }` tomado de `settings`. Usa `5` cuando falte `volume` (`null` o `undefined`) y `\"guest\"` cuando falte `name`, pero conserva valores reales como `0` y `\"\"`. `settings` mismo puede ser `undefined`."
+   },
+   "starter": "function withDefaults(settings) {\n  return { volume: settings.volume || 5, name: settings.name || 'guest' };\n}\n",
+   "solution": "function withDefaults(settings) {\n  return { volume: settings?.volume ?? 5, name: settings?.name ?? 'guest' };\n}\n",
+   "hint": {
+    "en": "`||` replaces every falsy value, including `0`. `??` only replaces `null` and `undefined`, and `settings?.volume` does not crash when `settings` is missing.",
+    "es": "`||` reemplaza cualquier valor falso, incluido `0`. `??` solo reemplaza `null` y `undefined`, y `settings?.volume` no falla cuando falta `settings`."
+   },
+   "tests": [
+    [
+     "withDefaults({ volume: 8, name: 'Ana' })",
+     "{\"volume\":8,\"name\":\"Ana\"}"
+    ],
+    [
+     "withDefaults({ volume: 0, name: '' })",
+     "{\"volume\":0,\"name\":\"\"}"
+    ],
+    [
+     "withDefaults({})",
+     "{\"volume\":5,\"name\":\"guest\"}"
+    ],
+    [
+     "withDefaults(undefined)",
+     "{\"volume\":5,\"name\":\"guest\"}"
+    ]
+   ]
+  },
+  {
+   "id": "format-duration",
+   "lang": "js",
+   "title": {
+    "en": "Format a duration",
+    "es": "Da formato a una duración"
+   },
+   "prompt": {
+    "en": "Write `formatDuration(seconds)` that returns a whole number of seconds as `\"m:ss\"`: minutes without padding, seconds always with two digits. For example `75` becomes `\"1:15\"` and `5` becomes `\"0:05\"`.",
+    "es": "Escribe `formatDuration(seconds)` que devuelva un número entero de segundos como `\"m:ss\"`: los minutos sin relleno y los segundos siempre con dos dígitos. Por ejemplo, `75` se convierte en `\"1:15\"` y `5` en `\"0:05\"`."
+   },
+   "starter": "function formatDuration(seconds) {\n  const minutes = Math.floor(seconds / 60);\n  const rest = seconds % 60;\n  return `${minutes}:${rest}`;\n}\n",
+   "solution": "function formatDuration(seconds) {\n  const minutes = Math.floor(seconds / 60);\n  const rest = seconds % 60;\n  return `${minutes}:${String(rest).padStart(2, '0')}`;\n}\n",
+   "hint": {
+    "en": "Turn the seconds into a string and pad it: `String(rest).padStart(2, '0')`.",
+    "es": "Convierte los segundos en cadena y rellénala: `String(rest).padStart(2, '0')`."
+   },
+   "tests": [
+    [
+     "formatDuration(75)",
+     "\"1:15\""
+    ],
+    [
+     "formatDuration(5)",
+     "\"0:05\""
+    ],
+    [
+     "formatDuration(600)",
+     "\"10:00\""
+    ],
+    [
+     "formatDuration(0)",
+     "\"0:00\""
+    ]
+   ]
+  },
+  {
+   "id": "grade-letter",
+   "lang": "js",
+   "title": {
+    "en": "Letter grades",
+    "es": "Notas con letra"
+   },
+   "prompt": {
+    "en": "Write `letterGrades(scores)` that returns an array with a letter for each score: `\"A\"` for 90 and up, `\"B\"` for 80 to 89, `\"C\"` for 70 to 79, `\"D\"` for 60 to 69 and `\"F\"` below 60. A score that is not a number (`typeof` is not `\"number\"`, or it is `NaN`) becomes `\"?\"`.",
+    "es": "Escribe `letterGrades(scores)` que devuelva un arreglo con una letra para cada calificación: `\"A\"` desde 90, `\"B\"` de 80 a 89, `\"C\"` de 70 a 79, `\"D\"` de 60 a 69 y `\"F\"` por debajo de 60. Una calificación que no sea un número (su `typeof` no es `\"number\"`, o es `NaN`) se convierte en `\"?\"`."
+   },
+   "starter": "function letterGrades(scores) {\n  const result = [];\n  for (const s of scores) {\n    if (s >= 60) result.push('D');\n    else if (s >= 70) result.push('C');\n    else if (s >= 80) result.push('B');\n    else if (s >= 90) result.push('A');\n    else result.push('F');\n  }\n  return result;\n}\n",
+   "solution": "function letterGrades(scores) {\n  const result = [];\n  for (const s of scores) {\n    if (typeof s !== 'number' || Number.isNaN(s)) result.push('?');\n    else if (s >= 90) result.push('A');\n    else if (s >= 80) result.push('B');\n    else if (s >= 70) result.push('C');\n    else if (s >= 60) result.push('D');\n    else result.push('F');\n  }\n  return result;\n}\n",
+   "hint": {
+    "en": "Only the first true branch of an `if`/`else if` chain runs, so test the highest grade first. Check for non-numbers before anything else.",
+    "es": "Solo se ejecuta la primera rama verdadera de una cadena `if`/`else if`, así que prueba primero la nota más alta. Revisa los valores que no son números antes que todo."
+   },
+   "tests": [
+    [
+     "letterGrades([95, 85, 75, 65, 55])",
+     "[\"A\",\"B\",\"C\",\"D\",\"F\"]"
+    ],
+    [
+     "letterGrades([90, 89.5, 60])",
+     "[\"A\",\"B\",\"D\"]"
+    ],
+    [
+     "letterGrades(['90', NaN, 100])",
+     "[\"?\",\"?\",\"A\"]"
+    ],
+    [
+     "letterGrades([])",
+     "[]"
+    ]
+   ]
+  }
+ ],
+ "js-data": [
+  {
+   "id": "count-by",
+   "lang": "js",
+   "title": {
+    "en": "Count by a field",
+    "es": "Cuenta según un campo"
+   },
+   "prompt": {
+    "en": "Write `countBy(items, key)` that returns an object mapping each value of `item[key]` to how many items have it. For example, counting `[{ type: 'fruit' }, { type: 'veg' }, { type: 'fruit' }]` by `'type'` gives `{ fruit: 2, veg: 1 }`.",
+    "es": "Escribe `countBy(items, key)` que devuelva un objeto que asocie cada valor de `item[key]` con cuántos elementos lo tienen. Por ejemplo, contar `[{ type: 'fruit' }, { type: 'veg' }, { type: 'fruit' }]` según `'type'` da `{ fruit: 2, veg: 1 }`."
+   },
+   "starter": "function countBy(items, key) {\n  const counts = {};\n  for (const item of items) {\n    counts[item[key]] = 1;\n  }\n  return counts;\n}\n",
+   "solution": "function countBy(items, key) {\n  return items.reduce((counts, item) => {\n    counts[item[key]] = (counts[item[key]] ?? 0) + 1;\n    return counts;\n  }, {});\n}\n",
+   "hint": {
+    "en": "Start from `{}` and add one to the right key each time: `counts[k] = (counts[k] ?? 0) + 1`.",
+    "es": "Empieza con `{}` y suma uno a la clave correcta cada vez: `counts[k] = (counts[k] ?? 0) + 1`."
+   },
+   "tests": [
+    [
+     "countBy([{ type: 'fruit' }, { type: 'veg' }, { type: 'fruit' }], 'type')",
+     "{\"fruit\":2,\"veg\":1}"
+    ],
+    [
+     "countBy([{ c: 'red' }, { c: 'red' }, { c: 'red' }], 'c')",
+     "{\"red\":3}"
+    ],
+    [
+     "countBy([], 'type')",
+     "{}"
+    ]
+   ]
+  },
+  {
+   "id": "sort-people",
+   "lang": "js",
+   "title": {
+    "en": "Sort without touching the original",
+    "es": "Ordena sin tocar el original"
+   },
+   "prompt": {
+    "en": "Write `sortPeople(people)` that returns a NEW array of `{ name, age }` objects sorted by age from youngest to oldest, with people of the same age in alphabetical order by name. The array you receive must not change.",
+    "es": "Escribe `sortPeople(people)` que devuelva un arreglo NUEVO de objetos `{ name, age }` ordenado por edad, de menor a mayor, y con las personas de la misma edad en orden alfabético por nombre. El arreglo que recibes no debe cambiar."
+   },
+   "starter": "function sortPeople(people) {\n  return people.sort((a, b) => a.age - b.age);\n}\n",
+   "solution": "function sortPeople(people) {\n  return [...people].sort((a, b) => a.age - b.age || a.name.localeCompare(b.name));\n}\n",
+   "hint": {
+    "en": "Copy first with `[...people]`, then sort. `a.age - b.age || a.name.localeCompare(b.name)` uses the name only when the ages are equal (the difference is 0).",
+    "es": "Copia primero con `[...people]` y luego ordena. `a.age - b.age || a.name.localeCompare(b.name)` usa el nombre solo cuando las edades son iguales (la diferencia es 0)."
+   },
+   "tests": [
+    [
+     "sortPeople([{ name: 'Cy', age: 30 }, { name: 'Ana', age: 25 }, { name: 'Bo', age: 30 }]).map((p) => p.name)",
+     "[\"Ana\",\"Bo\",\"Cy\"]"
+    ],
+    [
+     "(() => { const list = [{ name: 'Zed', age: 40 }, { name: 'Amy', age: 20 }]; sortPeople(list); return list.map((p) => p.name); })()",
+     "[\"Zed\",\"Amy\"]"
+    ],
+    [
+     "sortPeople([{ name: 'X', age: 9 }, { name: 'Y', age: 10 }, { name: 'W', age: 100 }]).map((p) => p.age)",
+     "[9,10,100]"
+    ],
+    [
+     "sortPeople([])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "merge-settings",
+   "lang": "js",
+   "title": {
+    "en": "Merge settings",
+    "es": "Combina configuraciones"
+   },
+   "prompt": {
+    "en": "Write `mergeSettings(defaults, overrides)` that returns a new object with every key from `defaults`, replaced by the value in `overrides` when that value is not `undefined`. Neither input may be changed. Nested objects in `defaults` called `colors` must be merged the same way, one level deep.",
+    "es": "Escribe `mergeSettings(defaults, overrides)` que devuelva un objeto nuevo con todas las claves de `defaults`, reemplazadas por el valor de `overrides` cuando ese valor no sea `undefined`. Ninguna de las dos entradas puede cambiar. El objeto anidado `colors` de `defaults` debe combinarse de la misma forma, un nivel de profundidad."
+   },
+   "starter": "function mergeSettings(defaults, overrides) {\n  return { ...defaults, ...overrides };\n}\n",
+   "solution": "function mergeSettings(defaults, overrides) {\n  const pick = (base, extra = {}) => {\n    const out = { ...base };\n    for (const [key, value] of Object.entries(extra)) {\n      if (value !== undefined && key !== 'colors') out[key] = value;\n    }\n    return out;\n  };\n  const merged = pick(defaults, overrides);\n  if (defaults.colors) merged.colors = pick(defaults.colors, overrides.colors);\n  return merged;\n}\n",
+   "hint": {
+    "en": "Start from `{ ...defaults }` and copy only the entries of `overrides` whose value is not `undefined`. Do the same for `colors` with `{ ...defaults.colors }`, so the original nested object is not shared.",
+    "es": "Empieza con `{ ...defaults }` y copia solo las entradas de `overrides` cuyo valor no sea `undefined`. Haz lo mismo con `colors` usando `{ ...defaults.colors }`, para que el objeto anidado original no quede compartido."
+   },
+   "tests": [
+    [
+     "mergeSettings({ size: 12, theme: 'light' }, { size: 16 })",
+     "{\"size\":16,\"theme\":\"light\"}"
+    ],
+    [
+     "mergeSettings({ size: 12, theme: 'light' }, { theme: undefined })",
+     "{\"size\":12,\"theme\":\"light\"}"
+    ],
+    [
+     "mergeSettings({ size: 12, colors: { bg: 'white', fg: 'black' } }, { colors: { fg: 'navy' } })",
+     "{\"size\":12,\"colors\":{\"bg\":\"white\",\"fg\":\"navy\"}}"
+    ],
+    [
+     "(() => { const d = { size: 1, colors: { bg: 'white' } }; mergeSettings(d, { size: 2, colors: { bg: 'black' } }); return d; })()",
+     "{\"size\":1,\"colors\":{\"bg\":\"white\"}}"
+    ]
+   ]
+  },
+  {
+   "id": "parse-json-safe",
+   "lang": "js",
+   "title": {
+    "en": "Read JSON safely",
+    "es": "Lee JSON de forma segura"
+   },
+   "prompt": {
+    "en": "Write `parseOr(text, fallback)` that returns the value parsed from the JSON `text`, or `fallback` if the text is not valid JSON.",
+    "es": "Escribe `parseOr(text, fallback)` que devuelva el valor leído del texto JSON `text`, o `fallback` si el texto no es JSON válido."
+   },
+   "starter": "function parseOr(text, fallback) {\n  return JSON.parse(text);\n}\n",
+   "solution": "function parseOr(text, fallback) {\n  try {\n    return JSON.parse(text);\n  } catch {\n    return fallback;\n  }\n}\n",
+   "hint": {
+    "en": "`JSON.parse` throws a `SyntaxError` on bad input. Put it in `try { ... } catch { return fallback; }`.",
+    "es": "`JSON.parse` lanza un `SyntaxError` ante una entrada inválida. Ponlo dentro de `try { ... } catch { return fallback; }`."
+   },
+   "tests": [
+    [
+     "parseOr('{\"a\": [1, 2]}', null)",
+     "{\"a\":[1,2]}"
+    ],
+    [
+     "parseOr(\"{'a': 1}\", {})",
+     "{}"
+    ],
+    [
+     "parseOr('[1, 2,]', [])",
+     "[]"
+    ],
+    [
+     "parseOr('0', 5)",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "js-functions-scope": [
+  {
+   "id": "private-counter",
+   "lang": "js",
+   "title": {
+    "en": "Independent counters",
+    "es": "Contadores independientes"
+   },
+   "prompt": {
+    "en": "Write `makeCounter(step = 1)` that returns a function. Each call to that function adds `step` to a private count, starting at 0, and returns the new count. Two counters must not share their count.",
+    "es": "Escribe `makeCounter(step = 1)` que devuelva una función. Cada llamada a esa función suma `step` a un contador privado, que empieza en 0, y devuelve el nuevo valor. Dos contadores no deben compartir su cuenta."
+   },
+   "starter": "let count = 0;\nfunction makeCounter(step = 1) {\n  return () => {\n    count += step;\n    return count;\n  };\n}\n",
+   "solution": "function makeCounter(step = 1) {\n  let count = 0;\n  return () => {\n    count += step;\n    return count;\n  };\n}\n",
+   "hint": {
+    "en": "Declare `let count = 0` INSIDE `makeCounter`, so every call creates a new variable for its returned function to close over.",
+    "es": "Declara `let count = 0` DENTRO de `makeCounter`, para que cada llamada cree una variable nueva que la función devuelta capture."
+   },
+   "tests": [
+    [
+     "(() => { const c = makeCounter(); c(); return c(); })()",
+     "2"
+    ],
+    [
+     "(() => { const c = makeCounter(5); c(); c(); return c(); })()",
+     "15"
+    ],
+    [
+     "(() => { const a = makeCounter(); const b = makeCounter(); a(); a(); a(); return [a(), b()]; })()",
+     "[4,1]"
+    ]
+   ]
+  },
+  {
+   "id": "once",
+   "lang": "js",
+   "title": {
+    "en": "Run only once",
+    "es": "Ejecutar una sola vez"
+   },
+   "prompt": {
+    "en": "Write `once(fn)` that returns a new function. The first time it is called it calls `fn` with the same arguments and returns its result; every later call returns that same first result without calling `fn` again.",
+    "es": "Escribe `once(fn)` que devuelva una función nueva. La primera vez que se llama, llama a `fn` con los mismos argumentos y devuelve su resultado; cada llamada posterior devuelve ese mismo primer resultado sin volver a llamar a `fn`."
+   },
+   "starter": "function once(fn) {\n  return fn;\n}\n",
+   "solution": "function once(fn) {\n  let called = false;\n  let result;\n  return (...args) => {\n    if (!called) {\n      called = true;\n      result = fn(...args);\n    }\n    return result;\n  };\n}\n",
+   "hint": {
+    "en": "Keep two variables in the closure: whether it has run, and the result. Use `(...args) => fn(...args)` to pass the arguments through.",
+    "es": "Guarda dos variables en el closure: si ya se ejecutó y el resultado. Usa `(...args) => fn(...args)` para pasar los argumentos."
+   },
+   "tests": [
+    [
+     "(() => { let calls = 0; const f = once(() => ++calls); f(); f(); f(); return calls; })()",
+     "1"
+    ],
+    [
+     "(() => { const add = once((a, b) => a + b); return [add(2, 3), add(10, 10)]; })()",
+     "[5,5]"
+    ],
+    [
+     "(() => { const f = once(() => undefined); let n = 0; const g = once(() => { n++; return 0; }); g(); g(); return n; })()",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "stack-class",
+   "lang": "js",
+   "title": {
+    "en": "A Stack class",
+    "es": "Una clase Stack"
+   },
+   "prompt": {
+    "en": "Write a class `Stack` with a private `#items` array and: `push(x)` (adds on top and returns the stack, so calls can chain), `pop()` (removes and returns the top item, or `undefined` if empty), `peek()` (returns the top item without removing it) and a getter `size`.",
+    "es": "Escribe una clase `Stack` con un arreglo privado `#items` y: `push(x)` (agrega arriba y devuelve la pila, para poder encadenar llamadas), `pop()` (quita y devuelve el elemento de arriba, o `undefined` si está vacía), `peek()` (devuelve el elemento de arriba sin quitarlo) y un getter `size`."
+   },
+   "starter": "class Stack {\n  #items = [];\n  push(x) {\n    this.#items.push(x);\n  }\n  pop() {\n    return this.#items.shift();\n  }\n  peek() {\n    return this.#items[0];\n  }\n  size() {\n    return this.#items.length;\n  }\n}\n",
+   "solution": "class Stack {\n  #items = [];\n  push(x) {\n    this.#items.push(x);\n    return this;\n  }\n  pop() {\n    return this.#items.pop();\n  }\n  peek() {\n    return this.#items.at(-1);\n  }\n  get size() {\n    return this.#items.length;\n  }\n}\n",
+   "hint": {
+    "en": "The top of the stack is the END of the array: use `pop()` and `at(-1)`. Return `this` from `push`, and write `get size()` so it is read without parentheses.",
+    "es": "La cima de la pila es el FINAL del arreglo: usa `pop()` y `at(-1)`. Devuelve `this` desde `push` y escribe `get size()` para que se lea sin paréntesis."
+   },
+   "tests": [
+    [
+     "(() => { const s = new Stack(); s.push(1).push(2).push(3); return [s.pop(), s.peek(), s.size]; })()",
+     "[3,2,2]"
+    ],
+    [
+     "(() => { const s = new Stack(); return [s.pop(), s.size]; })()",
+     "[null,0]"
+    ],
+    [
+     "Object.keys(new Stack().push('a'))",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "safe-divide",
+   "lang": "js",
+   "title": {
+    "en": "Throw, then catch",
+    "es": "Lanza y luego atrapa"
+   },
+   "prompt": {
+    "en": "Write `divide(a, b)` that returns `a / b` but throws a `RangeError` with the message `\"division by zero\"` when `b` is 0. Then write `tryDivide(a, b)` that calls `divide` and returns `{ ok: true, value }` on success or `{ ok: false, error: message }` when a `RangeError` is thrown.",
+    "es": "Escribe `divide(a, b)` que devuelva `a / b` pero lance un `RangeError` con el mensaje `\"division by zero\"` cuando `b` sea 0. Luego escribe `tryDivide(a, b)` que llame a `divide` y devuelva `{ ok: true, value }` si todo sale bien o `{ ok: false, error: message }` cuando se lance un `RangeError`."
+   },
+   "starter": "function divide(a, b) {\n  return a / b;\n}\n\nfunction tryDivide(a, b) {\n  return { ok: true, value: divide(a, b) };\n}\n",
+   "solution": "function divide(a, b) {\n  if (b === 0) throw new RangeError('division by zero');\n  return a / b;\n}\n\nfunction tryDivide(a, b) {\n  try {\n    return { ok: true, value: divide(a, b) };\n  } catch (err) {\n    if (err instanceof RangeError) return { ok: false, error: err.message };\n    throw err;\n  }\n}\n",
+   "hint": {
+    "en": "`throw new RangeError('division by zero')` in `divide`; in `tryDivide`, put the call in `try` and build the failure object in `catch (err)` from `err.message`.",
+    "es": "`throw new RangeError('division by zero')` en `divide`; en `tryDivide`, pon la llamada dentro de `try` y arma el objeto de falla en `catch (err)` a partir de `err.message`."
+   },
+   "tests": [
+    [
+     "tryDivide(6, 3)",
+     "{\"ok\":true,\"value\":2}"
+    ],
+    [
+     "tryDivide(1, 0)",
+     "{\"ok\":false,\"error\":\"division by zero\"}"
+    ],
+    [
+     "(() => { try { divide(1, 0); return 'no error'; } catch (e) { return e instanceof RangeError ? e.message : 'wrong type'; } })()",
+     "\"division by zero\""
+    ]
+   ]
+  }
+ ],
+ "js-async": [
+  {
+   "id": "loop-order",
+   "lang": "js",
+   "title": {
+    "en": "Simulate the event loop",
+    "es": "Simula el ciclo de eventos"
+   },
+   "prompt": {
+    "en": "Write `runOrder(steps)`. Each step is `{ kind, name }` where `kind` is `\"sync\"`, `\"micro\"` (a promise callback) or `\"task\"` (a `setTimeout(..., 0)` callback), listed in the order the code registers them. Return the names in the order the event loop runs them: all sync steps, then all micro steps, then all task steps, each group keeping its original order.",
+    "es": "Escribe `runOrder(steps)`. Cada paso es `{ kind, name }`, donde `kind` es `\"sync\"`, `\"micro\"` (un callback de promesa) o `\"task\"` (un callback de `setTimeout(..., 0)`), en el orden en que el código los registra. Devuelve los nombres en el orden en que los ejecuta el ciclo de eventos: todos los pasos sync, luego todos los micro y después todos los task, manteniendo en cada grupo el orden original."
+   },
+   "starter": "function runOrder(steps) {\n  return steps.map((s) => s.name);\n}\n",
+   "solution": "function runOrder(steps) {\n  const of = (kind) => steps.filter((s) => s.kind === kind).map((s) => s.name);\n  return [...of('sync'), ...of('micro'), ...of('task')];\n}\n",
+   "hint": {
+    "en": "Filter the steps three times, once per kind, and join the results with spread: `[...sync, ...micro, ...task]`.",
+    "es": "Filtra los pasos tres veces, una por tipo, y une los resultados con spread: `[...sync, ...micro, ...task]`."
+   },
+   "tests": [
+    [
+     "runOrder([{ kind: 'sync', name: 'A' }, { kind: 'task', name: 'B' }, { kind: 'micro', name: 'C' }, { kind: 'sync', name: 'D' }])",
+     "[\"A\",\"D\",\"C\",\"B\"]"
+    ],
+    [
+     "runOrder([{ kind: 'task', name: 't1' }, { kind: 'task', name: 't2' }, { kind: 'micro', name: 'm1' }])",
+     "[\"m1\",\"t1\",\"t2\"]"
+    ],
+    [
+     "runOrder([])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "settled-summary",
+   "lang": "js",
+   "title": {
+    "en": "Summarize allSettled",
+    "es": "Resume allSettled"
+   },
+   "prompt": {
+    "en": "Write `summarize(results)` that takes an array shaped like the result of `Promise.allSettled` (each item is `{ status: \"fulfilled\", value }` or `{ status: \"rejected\", reason }`, where `reason` is a string) and returns `{ values, errors }`: the fulfilled values and the rejection reasons, each in their original order.",
+    "es": "Escribe `summarize(results)` que reciba un arreglo con la forma del resultado de `Promise.allSettled` (cada elemento es `{ status: \"fulfilled\", value }` o `{ status: \"rejected\", reason }`, donde `reason` es una cadena) y devuelva `{ values, errors }`: los valores cumplidos y los motivos de rechazo, cada uno en su orden original."
+   },
+   "starter": "function summarize(results) {\n  return { values: results.map((r) => r.value), errors: [] };\n}\n",
+   "solution": "function summarize(results) {\n  const values = [];\n  const errors = [];\n  for (const r of results) {\n    if (r.status === 'fulfilled') values.push(r.value);\n    else errors.push(r.reason);\n  }\n  return { values, errors };\n}\n",
+   "hint": {
+    "en": "Check `r.status === 'fulfilled'` for each result and push `r.value` or `r.reason` into the right list.",
+    "es": "Revisa `r.status === 'fulfilled'` en cada resultado y agrega `r.value` o `r.reason` a la lista correcta."
+   },
+   "tests": [
+    [
+     "summarize([{ status: 'fulfilled', value: 1 }, { status: 'rejected', reason: 'timeout' }, { status: 'fulfilled', value: 3 }])",
+     "{\"values\":[1,3],\"errors\":[\"timeout\"]}"
+    ],
+    [
+     "summarize([{ status: 'rejected', reason: 'a' }, { status: 'rejected', reason: 'b' }])",
+     "{\"values\":[],\"errors\":[\"a\",\"b\"]}"
+    ],
+    [
+     "summarize([])",
+     "{\"values\":[],\"errors\":[]}"
+    ]
+   ]
+  },
+  {
+   "id": "backoff",
+   "lang": "js",
+   "title": {
+    "en": "Retry delays with backoff",
+    "es": "Retrasos de reintento con backoff"
+   },
+   "prompt": {
+    "en": "Retrying a failed request immediately can overload a server, so clients wait longer after each failure. Write `backoffDelays(attempts, base, max)` that returns the list of waits before each retry: `base`, then double the previous wait each time, but never more than `max`. For example `backoffDelays(5, 100, 500)` is `[100, 200, 400, 500, 500]`.",
+    "es": "Reintentar de inmediato una petición fallida puede saturar un servidor, así que los clientes esperan más después de cada falla. Escribe `backoffDelays(attempts, base, max)` que devuelva la lista de esperas antes de cada reintento: `base`, y luego el doble de la espera anterior cada vez, pero nunca más de `max`. Por ejemplo, `backoffDelays(5, 100, 500)` es `[100, 200, 400, 500, 500]`."
+   },
+   "starter": "function backoffDelays(attempts, base, max) {\n  const delays = [];\n  for (let i = 1; i <= attempts; i++) delays.push(base * i);\n  return delays;\n}\n",
+   "solution": "function backoffDelays(attempts, base, max) {\n  const delays = [];\n  for (let i = 0; i < attempts; i++) delays.push(Math.min(base * 2 ** i, max));\n  return delays;\n}\n",
+   "hint": {
+    "en": "The wait for retry number `i` (starting at 0) is `base * 2 ** i`; cap it with `Math.min(..., max)`.",
+    "es": "La espera del reintento número `i` (empezando en 0) es `base * 2 ** i`; limítala con `Math.min(..., max)`."
+   },
+   "tests": [
+    [
+     "backoffDelays(5, 100, 500)",
+     "[100,200,400,500,500]"
+    ],
+    [
+     "backoffDelays(3, 50, 10000)",
+     "[50,100,200]"
+    ],
+    [
+     "backoffDelays(0, 100, 500)",
+     "[]"
+    ],
+    [
+     "backoffDelays(4, 1000, 1000)",
+     "[1000,1000,1000,1000]"
+    ]
+   ]
+  },
+  {
+   "id": "total-time",
+   "lang": "js",
+   "title": {
+    "en": "Sequential or parallel?",
+    "es": "¿Secuencial o en paralelo?"
+   },
+   "prompt": {
+    "en": "Write `totalTime(durations, mode)` that returns how many milliseconds a list of independent jobs takes. With `mode` `\"sequential\"` (awaiting one after another) the times add up; with `\"parallel\"` (started together and awaited with `Promise.all`) only the slowest counts. An empty list takes 0 ms.",
+    "es": "Escribe `totalTime(durations, mode)` que devuelva cuántos milisegundos tarda una lista de trabajos independientes. Con `mode` igual a `\"sequential\"` (esperando uno después de otro) los tiempos se suman; con `\"parallel\"` (iniciados juntos y esperados con `Promise.all`) solo cuenta el más lento. Una lista vacía tarda 0 ms."
+   },
+   "starter": "function totalTime(durations, mode) {\n  return durations.reduce((a, b) => a + b, 0);\n}\n",
+   "solution": "function totalTime(durations, mode) {\n  if (mode === 'parallel') return Math.max(0, ...durations);\n  return durations.reduce((a, b) => a + b, 0);\n}\n",
+   "hint": {
+    "en": "Sequential is a sum (`reduce`); parallel is a maximum: `Math.max(0, ...durations)` also handles the empty list.",
+    "es": "Secuencial es una suma (`reduce`); en paralelo es un máximo: `Math.max(0, ...durations)` también resuelve la lista vacía."
+   },
+   "tests": [
+    [
+     "totalTime([300, 100, 200], 'sequential')",
+     "600"
+    ],
+    [
+     "totalTime([300, 100, 200], 'parallel')",
+     "300"
+    ],
+    [
+     "totalTime([], 'parallel')",
+     "0"
+    ],
+    [
+     "totalTime([50], 'parallel')",
+     "50"
+    ]
+   ]
+  }
  ]
 }

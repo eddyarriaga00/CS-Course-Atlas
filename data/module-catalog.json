@@ -11,7 +11,8 @@
   "discrete",
   "git",
   "dsa",
-  "networks"
+  "networks",
+  "javascript"
  ],
  "sequence": [
   "python-first-programs",
@@ -89,7 +90,11 @@
   "binary-indexed-trees",
   "advanced-trees",
   "string-algorithms",
-  "design-patterns"
+  "design-patterns",
+  "js-foundations",
+  "js-data",
+  "js-functions-scope",
+  "js-async"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -167,7 +172,11 @@
   "net-basics": "networks",
   "net-ip": "networks",
   "net-transport": "networks",
-  "net-web": "networks"
+  "net-web": "networks",
+  "js-foundations": "javascript",
+  "js-data": "javascript",
+  "js-functions-scope": "javascript",
+  "js-async": "javascript"
  },
  "modules": [
   {
@@ -1455,6 +1464,74 @@
    "es": {
     "title": "La web y sus protocolos",
     "description": "La capa de aplicación que usas todos los días: DNS convirtiendo nombres en direcciones, peticiones y respuestas HTTP, qué protegen HTTPS y TLS, cada paso de abrir un sitio web, y las API REST que hablan JSON."
+   }
+  },
+  {
+   "id": "js-foundations",
+   "title": "Values, Types and Functions",
+   "description": "The core of the language without the browser: values and their types, operators and the difference between == and ===, truthy and falsy values with ?? and ?., strings and template literals, control flow, and functions written three ways.",
+   "difficulty": "beginner",
+   "topics": [
+    "Values, Types and Variables",
+    "Operators, Equality and Truthiness",
+    "Strings and Template Literals",
+    "Control Flow",
+    "Functions and Arrow Functions"
+   ],
+   "es": {
+    "title": "Valores, tipos y funciones",
+    "description": "El núcleo del lenguaje sin el navegador: los valores y sus tipos, los operadores y la diferencia entre == y ===, los valores verdaderos y falsos con ?? y ?., las cadenas y las plantillas literales, el control de flujo y las funciones escritas de tres maneras."
+   }
+  },
+  {
+   "id": "js-data",
+   "title": "Arrays, Objects and JSON",
+   "description": "Work with real data: arrays and the methods that replace most loops (map, filter, reduce, find, some, sort with a comparator), objects as records and lookup tables, destructuring with spread and rest, and JSON for sending data between programs.",
+   "difficulty": "beginner",
+   "topics": [
+    "Arrays",
+    "Array Methods",
+    "Objects",
+    "Destructuring, Spread and Rest",
+    "JSON"
+   ],
+   "es": {
+    "title": "Arreglos, objetos y JSON",
+    "description": "Trabaja con datos reales: arreglos y los métodos que reemplazan a la mayoría de los ciclos (map, filter, reduce, find, some, sort con comparador), objetos como registros y tablas de búsqueda, desestructuración con spread y rest, y JSON para enviar datos entre programas."
+   }
+  },
+  {
+   "id": "js-functions-scope",
+   "title": "Scope, Closures and Classes",
+   "description": "How JavaScript really runs your functions: block scope, hoisting and the temporal dead zone, closures that remember their variables, what `this` means in each kind of call, prototypes and the classes built on them, and errors with try/catch/finally and custom error types.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Scope and Hoisting",
+    "Closures",
+    "The this Keyword",
+    "Prototypes and Classes",
+    "Errors and Exceptions"
+   ],
+   "es": {
+    "title": "Alcance, closures y clases",
+    "description": "Cómo ejecuta realmente JavaScript tus funciones: alcance de bloque, hoisting y la zona muerta temporal, closures que recuerdan sus variables, qué significa `this` en cada tipo de llamada, los prototipos y las clases construidas sobre ellos, y los errores con try/catch/finally y tipos de error propios."
+   }
+  },
+  {
+   "id": "js-async",
+   "title": "Asynchronous JavaScript",
+   "description": "How one thread handles many waits at once: the call stack, task queue and microtask queue of the event loop, callbacks and timers, promises and their chains, async/await with try/catch, and running work in parallel with Promise.all, allSettled, race and any.",
+   "difficulty": "intermediate",
+   "topics": [
+    "The Event Loop",
+    "Callbacks and Timers",
+    "Promises",
+    "Async and Await",
+    "Running Tasks in Parallel"
+   ],
+   "es": {
+    "title": "JavaScript asíncrono",
+    "description": "Cómo un solo hilo atiende muchas esperas a la vez: la pila de llamadas, la cola de tareas y la cola de microtareas del ciclo de eventos, los callbacks y temporizadores, las promesas y sus cadenas, async/await con try/catch, y el trabajo en paralelo con Promise.all, allSettled, race y any."
    }
   }
  ]

@@ -574,6 +574,30 @@ window.COURSE_CURRICULUM = {
           "net-web"
         ]
       }
+    ],
+    "javascript": [
+      {
+        "id": "js-language",
+        "title": {
+          "en": "The Language Core",
+          "es": "El núcleo del lenguaje"
+        },
+        "modules": [
+          "js-foundations",
+          "js-data"
+        ]
+      },
+      {
+        "id": "js-runtime",
+        "title": {
+          "en": "How JavaScript Runs",
+          "es": "Cómo se ejecuta JavaScript"
+        },
+        "modules": [
+          "js-functions-scope",
+          "js-async"
+        ]
+      }
     ]
   },
   "modules": {
@@ -22540,6 +22564,1310 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "201 Created says a new resource exists, usually returned with the new item in the body and its URL in a `Location` header.",
             "es": "201 Created indica que existe un recurso nuevo; normalmente se devuelve con el elemento nuevo en el cuerpo y su URL en el encabezado `Location`."
+          }
+        }
+      ]
+    },
+    "js-foundations": {
+      "minutes": 90,
+      "prerequisites": [
+        "web-javascript"
+      ],
+      "whyItMatters": {
+        "en": "In Web Basics you used JavaScript to change a page. To build anything bigger you need to understand the language itself, and JavaScript has a few rules that surprise everyone the first time: `'5' + 3` is `'53'`, `0 == ''` is true, `typeof null` is `\"object\"`, and `count || 10` silently throws away a real zero. None of this is random. Once you know how types, equality and truthiness work, these stop being bugs you chase for an hour and become things you see at a glance. This module runs JavaScript outside the browser with Node, so you can focus on the language: values, operators, strings, loops and functions, the pieces every later module and every framework is built from.",
+        "es": "En Web básica usaste JavaScript para cambiar una página. Para construir algo más grande necesitas entender el lenguaje en sí, y JavaScript tiene algunas reglas que sorprenden a todos la primera vez: `'5' + 3` es `'53'`, `0 == ''` es verdadero, `typeof null` es `\"object\"` y `count || 10` descarta en silencio un cero real. Nada de esto es azar. Cuando sabes cómo funcionan los tipos, la igualdad y los valores verdaderos y falsos, dejan de ser errores que persigues durante una hora y pasan a ser cosas que ves de un vistazo. Este módulo ejecuta JavaScript fuera del navegador con Node, para que te concentres en el lenguaje: valores, operadores, cadenas, ciclos y funciones, las piezas con las que se construyen los módulos siguientes y cualquier framework."
+      },
+      "objectives": {
+        "en": [
+          "Name JavaScript's value types, inspect them with `typeof`, and choose between `const` and `let`.",
+          "Predict the result of `===`, `==`, `&&`, `||`, `??` and `?.` on everyday values, including the eight falsy values.",
+          "Build and transform text with template literals and string methods, remembering that strings never change in place.",
+          "Write `if`/`else`, `switch`, `for`, `for...of` and `while` code that stops when it should.",
+          "Write functions as declarations, expressions and arrow functions, with default and rest parameters."
+        ],
+        "es": [
+          "Nombrar los tipos de valor de JavaScript, inspeccionarlos con `typeof` y elegir entre `const` y `let`.",
+          "Predecir el resultado de `===`, `==`, `&&`, `||`, `??` y `?.` con valores cotidianos, incluidos los ocho valores falsos.",
+          "Construir y transformar texto con plantillas literales y métodos de cadena, recordando que las cadenas nunca cambian en su lugar.",
+          "Escribir código con `if`/`else`, `switch`, `for`, `for...of` y `while` que se detenga cuando debe.",
+          "Escribir funciones como declaraciones, expresiones y funciones flecha, con parámetros por defecto y rest."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Basic DOM scripting from Web Basics (variables, `if`, simple functions)",
+          "Running a command in a terminal (to try the examples with `node`)"
+        ],
+        "es": [
+          "Programación básica del DOM de Web básica (variables, `if`, funciones simples)",
+          "Ejecutar un comando en una terminal (para probar los ejemplos con `node`)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Values have types, variables do not. There is one `number` type (a 64-bit float), and `typeof` reports a value's type, with the historical quirk that `typeof null` is `\"object\"`.",
+          "Use `===` and `!==`. Loose `==` converts types first and gives results that are hard to predict.",
+          "Only eight values are falsy: `false`, `0`, `-0`, `0n`, `''`, `null`, `undefined` and `NaN`. Use `??` for defaults so a real `0` or empty string survives, and `?.` to read through something that may be missing.",
+          "Strings are immutable; every method returns a new string. Template literals with `${...}` are the clearest way to build text.",
+          "Functions are values. Declarations are hoisted, arrow functions are short and return their single expression implicitly, defaults apply only to `undefined`, and `...rest` collects extra arguments into an array."
+        ],
+        "es": [
+          "Los valores tienen tipo; las variables no. Hay un solo tipo `number` (un flotante de 64 bits), y `typeof` informa el tipo de un valor, con la rareza histórica de que `typeof null` da `\"object\"`.",
+          "Usa `===` y `!==`. El `==` flexible convierte los tipos primero y da resultados difíciles de predecir.",
+          "Solo ocho valores son falsos: `false`, `0`, `-0`, `0n`, `''`, `null`, `undefined` y `NaN`. Usa `??` para los valores por defecto, así un `0` real o una cadena vacía se conservan, y `?.` para leer a través de algo que puede faltar.",
+          "Las cadenas son inmutables; cada método devuelve una cadena nueva. Las plantillas literales con `${...}` son la forma más clara de construir texto.",
+          "Las funciones son valores. Las declaraciones se elevan, las funciones flecha son cortas y devuelven implícitamente su única expresión, los valores por defecto solo se aplican a `undefined`, y `...rest` reúne los argumentos sobrantes en un arreglo."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Adding a number to a string read from a form: `'20' + 1` is `'201'`. Convert first with `Number(text)` and check the result with `Number.isNaN`.",
+          "Using `||` for defaults: `0`, `''` and `false` are replaced too. Use `??` when only a missing value should be replaced.",
+          "Comparing with `=== NaN` or comparing arrays and objects with `===`: `NaN` equals nothing, and two separate arrays are never `===` even with the same contents.",
+          "Writing `(x) => { x * 2 }` and getting `undefined`: braces start a function body, which needs an explicit `return`."
+        ],
+        "es": [
+          "Sumar un número a una cadena leída de un formulario: `'20' + 1` es `'201'`. Convierte primero con `Number(text)` y revisa el resultado con `Number.isNaN`.",
+          "Usar `||` para valores por defecto: también se reemplazan `0`, `''` y `false`. Usa `??` cuando solo un valor ausente deba reemplazarse.",
+          "Comparar con `=== NaN` o comparar arreglos y objetos con `===`: `NaN` no es igual a nada, y dos arreglos distintos nunca son `===` aunque tengan el mismo contenido.",
+          "Escribir `(x) => { x * 2 }` y obtener `undefined`: las llaves abren un cuerpo de función, que necesita un `return` explícito."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: predict the output of `typeof` for `42`, `'42'`, `null`, `[]`, `undefined` and `() => 1`, then check in Node.",
+          "Core: add a coupon `{ percent: 10 }` to the checkout example and a line with `qty: '0'`. Decide whether `0` should mean 1 or 0, and use `||` or `??` accordingly.",
+          "Core: write `initials(fullName)` that turns `'  grace brewster hopper '` into `'G.B.H.'` using `trim`, `split`, a loop and a template literal.",
+          "Stretch: write `fizzBuzz(n)` three times, with a `for` loop, a `while` loop and a `switch (true)`, and decide which reads best."
+        ],
+        "es": [
+          "Calentamiento: predice la salida de `typeof` para `42`, `'42'`, `null`, `[]`, `undefined` y `() => 1`, y luego compruébalo en Node.",
+          "Núcleo: agrega un cupón `{ percent: 10 }` al ejemplo de la compra y una línea con `qty: '0'`. Decide si `0` debe significar 1 o 0, y usa `||` o `??` según corresponda.",
+          "Núcleo: escribe `initials(fullName)` que convierta `'  grace brewster hopper '` en `'G.B.H.'` usando `trim`, `split`, un ciclo y una plantilla literal.",
+          "Extensión: escribe `fizzBuzz(n)` tres veces, con un ciclo `for`, un ciclo `while` y un `switch (true)`, y decide cuál se lee mejor."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does `'5' + 3` give `'53'` but `'5' - 3` give `2`?",
+          "A settings form lets users choose a volume from 0 to 10. Why is `volume || 5` a bug, and what should you write instead?",
+          "What does `const` prevent, and why can you still change a property of an object declared with `const`?"
+        ],
+        "es": [
+          "¿Por qué `'5' + 3` da `'53'` pero `'5' - 3` da `2`?",
+          "Un formulario de configuración permite elegir un volumen de 0 a 10. ¿Por qué `volume || 5` es un error y qué deberías escribir en su lugar?",
+          "¿Qué impide `const`, y por qué igual puedes cambiar una propiedad de un objeto declarado con `const`?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Values, Types and Variables",
+            "es": "Valores, tipos y variables"
+          },
+          "definition": {
+            "en": "JavaScript values are primitives (`string`, `number`, `boolean`, `undefined`, `null`, `bigint`, `symbol`) or objects (including arrays and functions). `typeof` reports the type of a value. Variables are declared with `const` (cannot be reassigned) or `let` (can be); the older `var` has looser scoping rules.",
+            "es": "Los valores de JavaScript son primitivos (`string`, `number`, `boolean`, `undefined`, `null`, `bigint`, `symbol`) u objetos (incluidos arreglos y funciones). `typeof` informa el tipo de un valor. Las variables se declaran con `const` (no se puede reasignar) o `let` (sí se puede); el antiguo `var` tiene reglas de alcance más flexibles."
+          }
+        },
+        {
+          "term": {
+            "en": "Operators, Equality and Truthiness",
+            "es": "Operadores, igualdad y valores verdaderos y falsos"
+          },
+          "definition": {
+            "en": "`===` compares type and value without conversion; `==` converts types first. Every value is truthy or falsy in a condition; the falsy ones are `false`, `0`, `-0`, `0n`, `''`, `null`, `undefined` and `NaN`. `a ?? b` gives `b` only when `a` is `null` or `undefined`, and `a?.b` reads `b` only when `a` exists.",
+            "es": "`===` compara tipo y valor sin convertir; `==` convierte los tipos primero. En una condición todo valor es verdadero o falso; los falsos son `false`, `0`, `-0`, `0n`, `''`, `null`, `undefined` y `NaN`. `a ?? b` da `b` solo cuando `a` es `null` o `undefined`, y `a?.b` lee `b` solo cuando `a` existe."
+          }
+        },
+        {
+          "term": {
+            "en": "Strings and Template Literals",
+            "es": "Cadenas y plantillas literales"
+          },
+          "definition": {
+            "en": "A string is an immutable sequence of characters; methods like `trim`, `slice`, `split` and `toUpperCase` return new strings. A template literal is written with backticks, can span lines, and inserts the value of any expression placed in `${...}`.",
+            "es": "Una cadena es una secuencia inmutable de caracteres; métodos como `trim`, `slice`, `split` y `toUpperCase` devuelven cadenas nuevas. Una plantilla literal se escribe con comillas invertidas, puede ocupar varias líneas e inserta el valor de cualquier expresión puesta en `${...}`."
+          }
+        },
+        {
+          "term": {
+            "en": "Control Flow",
+            "es": "Control de flujo"
+          },
+          "definition": {
+            "en": "The statements that decide which code runs and how often: `if`/`else` and `switch` choose a branch; `for`, `for...of`, `for...in`, `while` and `do...while` repeat; `break` leaves a loop and `continue` skips to its next round.",
+            "es": "Las instrucciones que deciden qué código se ejecuta y cuántas veces: `if`/`else` y `switch` eligen una rama; `for`, `for...of`, `for...in`, `while` y `do...while` repiten; `break` sale de un ciclo y `continue` salta a su siguiente vuelta."
+          }
+        },
+        {
+          "term": {
+            "en": "Functions and Arrow Functions",
+            "es": "Funciones y funciones flecha"
+          },
+          "definition": {
+            "en": "A function takes parameters and returns a value (or `undefined`). It can be a hoisted declaration (`function f() {}`), a function expression stored in a variable, or an arrow function (`(x) => x * 2`), which is shorter, returns a single expression implicitly and has no `this` of its own.",
+            "es": "Una función recibe parámetros y devuelve un valor (o `undefined`). Puede ser una declaración elevada (`function f() {}`), una expresión de función guardada en una variable o una función flecha (`(x) => x * 2`), que es más corta, devuelve implícitamente una sola expresión y no tiene `this` propio."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MDN: JavaScript Guide, Grammar and types",
+            "es": "MDN: Guía de JavaScript, gramática y tipos"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types"
+        },
+        {
+          "label": {
+            "en": "MDN: Equality comparisons and sameness",
+            "es": "MDN: Comparaciones de igualdad e identidad"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness"
+        },
+        {
+          "label": {
+            "en": "javascript.info: The JavaScript language, fundamentals",
+            "es": "javascript.info: El lenguaje JavaScript, fundamentos"
+          },
+          "url": "https://javascript.info/first-steps"
+        },
+        {
+          "label": {
+            "en": "Eloquent JavaScript, chapters 1 to 3 (free online book)",
+            "es": "Eloquent JavaScript, capítulos 1 a 3 (libro gratuito en línea)"
+          },
+          "url": "https://eloquentjavascript.net/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does `console.log(typeof null)` print?",
+            "es": "¿Qué imprime `console.log(typeof null)`?"
+          },
+          "options": {
+            "en": [
+              "`\"null\"`",
+              "`\"undefined\"`",
+              "`\"object\"`",
+              "`\"boolean\"`"
+            ],
+            "es": [
+              "`\"null\"`",
+              "`\"undefined\"`",
+              "`\"object\"`",
+              "`\"boolean\"`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`typeof null` is `\"object\"`, a bug from the first version of JavaScript that can never be fixed without breaking old sites. To test for null, write `value === null`.",
+            "es": "`typeof null` es `\"object\"`, un error de la primera versión de JavaScript que no se puede corregir sin romper sitios antiguos. Para comprobar si algo es null, escribe `value === null`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these values is truthy?",
+            "es": "¿Cuál de estos valores es verdadero (truthy)?"
+          },
+          "options": {
+            "en": [
+              "`0`",
+              "`''` (empty string)",
+              "`'0'` (the string zero)",
+              "`NaN`"
+            ],
+            "es": [
+              "`0`",
+              "`''` (cadena vacía)",
+              "`'0'` (la cadena cero)",
+              "`NaN`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Only eight values are falsy, and the empty string is one of them. A non-empty string is always truthy, even `'0'` or `'false'`.",
+            "es": "Solo hay ocho valores falsos, y la cadena vacía es uno de ellos. Una cadena no vacía siempre es verdadera, incluso `'0'` o `'false'`."
+          }
+        },
+        {
+          "question": {
+            "en": "With `const count = 0;`, what is `count ?? 10`?",
+            "es": "Con `const count = 0;`, ¿cuánto vale `count ?? 10`?"
+          },
+          "options": {
+            "en": [
+              "`10`",
+              "`0`",
+              "`undefined`",
+              "It throws an error"
+            ],
+            "es": [
+              "`10`",
+              "`0`",
+              "`undefined`",
+              "Lanza un error"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`??` only falls back when the left side is `null` or `undefined`. `0` is a real value, so it is kept. `count || 10` would have given 10.",
+            "es": "`??` solo usa el valor alternativo cuando el lado izquierdo es `null` o `undefined`. `0` es un valor real, así que se conserva. `count || 10` habría dado 10."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `[1, 2] === [1, 2]` evaluate to, and why?",
+            "es": "¿Qué da `[1, 2] === [1, 2]` y por qué?"
+          },
+          "options": {
+            "en": [
+              "`true`, because the elements are equal",
+              "`false`, because they are two different array objects",
+              "`true`, because `===` converts arrays to strings",
+              "It throws a `TypeError`"
+            ],
+            "es": [
+              "`true`, porque los elementos son iguales",
+              "`false`, porque son dos objetos arreglo distintos",
+              "`true`, porque `===` convierte los arreglos en cadenas",
+              "Lanza un `TypeError`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Objects and arrays are compared by identity: `===` asks \"is this the same object?\", not \"do they look the same?\". Each literal creates a new array.",
+            "es": "Los objetos y arreglos se comparan por identidad: `===` pregunta \"¿es el mismo objeto?\", no \"¿se ven iguales?\". Cada literal crea un arreglo nuevo."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `const sq = (n) => { n * n }; sq(4)` return?",
+            "es": "¿Qué devuelve `const sq = (n) => { n * n }; sq(4)`?"
+          },
+          "options": {
+            "en": [
+              "`16`",
+              "`undefined`",
+              "`NaN`",
+              "A syntax error"
+            ],
+            "es": [
+              "`16`",
+              "`undefined`",
+              "`NaN`",
+              "Un error de sintaxis"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The braces make a function body, and a body without `return` returns `undefined`. Write `(n) => n * n` or `(n) => { return n * n; }`.",
+            "es": "Las llaves crean un cuerpo de función, y un cuerpo sin `return` devuelve `undefined`. Escribe `(n) => n * n` o `(n) => { return n * n; }`."
+          }
+        },
+        {
+          "question": {
+            "en": "Given `let s = '  hi  '; s.trim();`, what is `s` afterwards?",
+            "es": "Dado `let s = '  hi  '; s.trim();`, ¿cuánto vale `s` después?"
+          },
+          "options": {
+            "en": [
+              "`'hi'`",
+              "`'  hi  '` (unchanged)",
+              "`undefined`",
+              "`'hi  '`"
+            ],
+            "es": [
+              "`'hi'`",
+              "`'  hi  '` (sin cambios)",
+              "`undefined`",
+              "`'hi  '`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Strings are immutable. `trim()` returns a new string, which this code throws away. Write `s = s.trim();` to keep it.",
+            "es": "Las cadenas son inmutables. `trim()` devuelve una cadena nueva, que este código descarta. Escribe `s = s.trim();` para conservarla."
+          }
+        }
+      ]
+    },
+    "js-data": {
+      "minutes": 100,
+      "prerequisites": [
+        "js-foundations"
+      ],
+      "whyItMatters": {
+        "en": "Almost every program is about data: a list of products, a user profile, a response from an API. In JavaScript that data is made of arrays and objects, and it travels between programs as JSON. Professional code rarely uses index-based `for` loops for this; it uses `map`, `filter` and `reduce`, destructuring and spread, because they say what you want in one line and avoid accidental changes to shared data. This module teaches those tools together with the traps that come with them: `sort()` putting 100 before 25, copies that are not really copies, and JSON that silently drops your dates and functions. They are also exactly the tools React and every other framework expect you to know.",
+        "es": "Casi todo programa trata sobre datos: una lista de productos, un perfil de usuario, la respuesta de una API. En JavaScript esos datos están hechos de arreglos y objetos, y viajan entre programas como JSON. El código profesional rara vez usa ciclos `for` con índices para esto; usa `map`, `filter` y `reduce`, la desestructuración y spread, porque dicen lo que quieres en una línea y evitan cambios accidentales en datos compartidos. Este módulo enseña esas herramientas junto con las trampas que traen: `sort()` poniendo 100 antes que 25, copias que en realidad no son copias, y JSON que descarta en silencio tus fechas y funciones. Además, son justamente las herramientas que React y cualquier otro framework esperan que conozcas."
+      },
+      "objectives": {
+        "en": [
+          "Add, remove, copy and search array elements, knowing which methods change the array and which return a new one.",
+          "Transform and summarize arrays with `map`, `filter`, `reduce`, `find`, `some`, `every` and `sort` with a comparator.",
+          "Use objects as records and as lookup tables, and iterate them with `Object.keys`, `Object.values` and `Object.entries`.",
+          "Unpack data with destructuring and copy or update it without mutation using spread and rest, aware of shallow copies.",
+          "Convert data to and from JSON safely, including handling invalid input and types JSON cannot represent."
+        ],
+        "es": [
+          "Agregar, quitar, copiar y buscar elementos de un arreglo, sabiendo qué métodos modifican el arreglo y cuáles devuelven uno nuevo.",
+          "Transformar y resumir arreglos con `map`, `filter`, `reduce`, `find`, `some`, `every` y `sort` con comparador.",
+          "Usar objetos como registros y como tablas de búsqueda, y recorrerlos con `Object.keys`, `Object.values` y `Object.entries`.",
+          "Desarmar datos con desestructuración y copiarlos o actualizarlos sin mutarlos usando spread y rest, teniendo en cuenta las copias superficiales.",
+          "Convertir datos a JSON y desde JSON de forma segura, incluido el manejo de entradas inválidas y de tipos que JSON no puede representar."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Values, operators, loops and arrow functions (module 1)",
+          "Comfort reading short callbacks such as `(x) => x * 2`"
+        ],
+        "es": [
+          "Valores, operadores, ciclos y funciones flecha (módulo 1)",
+          "Soltura para leer callbacks cortos como `(x) => x * 2`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Arrays and objects are reference values: assigning one to another variable shares it, and `===` compares identity, not contents.",
+          "`push`, `pop`, `shift`, `unshift`, `splice`, `sort` and `reverse` mutate; `slice`, `map`, `filter`, `concat`, `toSorted` and spread return new arrays.",
+          "`map` transforms, `filter` selects, `reduce` summarizes, `find` locates and `some`/`every` answer yes-or-no questions. Give `reduce` an initial value and give `sort` a comparator for numbers.",
+          "Destructuring unpacks by name (objects) or position (arrays); `{ ...obj, key: value }` copies and overrides; all of these copies are shallow.",
+          "JSON is text with double-quoted keys and no functions, `undefined` or dates. `JSON.parse` throws `SyntaxError` on bad input, so wrap it in `try/catch`."
+        ],
+        "es": [
+          "Los arreglos y objetos son valores por referencia: asignar uno a otra variable lo comparte, y `===` compara identidad, no contenido.",
+          "`push`, `pop`, `shift`, `unshift`, `splice`, `sort` y `reverse` modifican; `slice`, `map`, `filter`, `concat`, `toSorted` y spread devuelven arreglos nuevos.",
+          "`map` transforma, `filter` selecciona, `reduce` resume, `find` localiza y `some`/`every` responden preguntas de sí o no. Dale a `reduce` un valor inicial y a `sort` un comparador para los números.",
+          "La desestructuración desarma por nombre (objetos) o por posición (arreglos); `{ ...obj, key: value }` copia y sobrescribe; todas estas copias son superficiales.",
+          "JSON es texto con claves entre comillas dobles y sin funciones, `undefined` ni fechas. `JSON.parse` lanza `SyntaxError` ante una entrada inválida, así que envuélvelo en `try/catch`."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Sorting numbers with `sort()` and no comparator: elements are compared as strings, so `[10, 9, 100].sort()` gives `[10, 100, 9]`.",
+          "Sorting or splicing an array that was passed in and changing the caller's data. Sort a copy: `[...list].sort(...)` or `list.toSorted(...)`.",
+          "Expecting spread or `Object.assign` to copy nested objects: they copy one level, so inner objects are still shared.",
+          "Calling `reduce` without an initial value: it throws on an empty array and uses the first element as the accumulator otherwise."
+        ],
+        "es": [
+          "Ordenar números con `sort()` sin comparador: los elementos se comparan como cadenas, así que `[10, 9, 100].sort()` da `[10, 100, 9]`.",
+          "Ordenar o aplicar `splice` a un arreglo recibido como parámetro y cambiar los datos de quien llamó. Ordena una copia: `[...list].sort(...)` o `list.toSorted(...)`.",
+          "Esperar que spread u `Object.assign` copien objetos anidados: copian un solo nivel, así que los objetos internos siguen compartidos.",
+          "Llamar a `reduce` sin valor inicial: lanza un error con un arreglo vacío y, en otro caso, usa el primer elemento como acumulador."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: given `[3, 8, 1, 9, 4]`, produce the doubled list, the even numbers, the sum and the largest value, each in one line.",
+          "Core: extend the gradebook to print each group's best student, using `reduce` or `sort` on a filtered copy.",
+          "Core: write `groupBy(items, key)` that returns an object mapping each value of `item[key]` to the list of matching items.",
+          "Stretch: write `updateIn(obj, path, value)` that returns a copy of a nested object with one deep field changed (for example `['address', 'city']`) without mutating the original."
+        ],
+        "es": [
+          "Calentamiento: dado `[3, 8, 1, 9, 4]`, obtén la lista con cada número al doble, los números pares, la suma y el valor más grande, cada uno en una línea.",
+          "Núcleo: amplía el libro de calificaciones para que imprima el mejor estudiante de cada grupo, usando `reduce` o `sort` sobre una copia filtrada.",
+          "Núcleo: escribe `groupBy(items, key)` que devuelva un objeto que asocie cada valor de `item[key]` con la lista de elementos que coinciden.",
+          "Extensión: escribe `updateIn(obj, path, value)` que devuelva una copia de un objeto anidado con un campo profundo cambiado (por ejemplo `['address', 'city']`) sin modificar el original."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does `[25, 100, 3].sort()` return `[100, 25, 3]`, and how do you get numeric order?",
+          "After `const copy = { ...user }; copy.address.city = 'Cusco';`, does `user.address.city` change? Why?",
+          "A server sends `{\"placed\": \"2026-01-15T09:30:00.000Z\"}`. After `JSON.parse`, what type is `placed`, and how can you get a `Date` back?"
+        ],
+        "es": [
+          "¿Por qué `[25, 100, 3].sort()` devuelve `[100, 25, 3]` y cómo obtienes el orden numérico?",
+          "Después de `const copy = { ...user }; copy.address.city = 'Cusco';`, ¿cambia `user.address.city`? ¿Por qué?",
+          "Un servidor envía `{\"placed\": \"2026-01-15T09:30:00.000Z\"}`. Después de `JSON.parse`, ¿de qué tipo es `placed` y cómo puedes recuperar un `Date`?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Arrays",
+            "es": "Arreglos"
+          },
+          "definition": {
+            "en": "An ordered, zero-indexed list that can grow and shrink and hold values of any type. `push`/`pop` work at the end, `unshift`/`shift` at the start, `splice` edits in place and `slice` copies a range. `Array.isArray` tests whether a value is an array.",
+            "es": "Una lista ordenada, con índices desde cero, que puede crecer y achicarse y contener valores de cualquier tipo. `push`/`pop` trabajan al final, `unshift`/`shift` al principio, `splice` edita en su lugar y `slice` copia un rango. `Array.isArray` comprueba si un valor es un arreglo."
+          }
+        },
+        {
+          "term": {
+            "en": "Array Methods",
+            "es": "Métodos de arreglo"
+          },
+          "definition": {
+            "en": "Built-in methods that take a callback and loop for you: `map` (transform each element), `filter` (keep some), `reduce` (combine into one value), `find`/`findIndex` (first match), `some`/`every` (any or all pass) and `sort` (order, using a comparator that returns a negative, zero or positive number).",
+            "es": "Métodos incorporados que reciben un callback y recorren el arreglo por ti: `map` (transforma cada elemento), `filter` (conserva algunos), `reduce` (combina en un solo valor), `find`/`findIndex` (primera coincidencia), `some`/`every` (alguno o todos cumplen) y `sort` (ordena, usando un comparador que devuelve un número negativo, cero o positivo)."
+          }
+        },
+        {
+          "term": {
+            "en": "Objects",
+            "es": "Objetos"
+          },
+          "definition": {
+            "en": "A collection of key/value pairs. Properties are read with `obj.key` or `obj[expression]`, added by assignment and removed with `delete`. Objects are passed and assigned by reference. `Object.keys`, `Object.values` and `Object.entries` list their contents as arrays.",
+            "es": "Una colección de pares clave/valor. Las propiedades se leen con `obj.key` u `obj[expresión]`, se agregan asignándolas y se quitan con `delete`. Los objetos se pasan y se asignan por referencia. `Object.keys`, `Object.values` y `Object.entries` listan su contenido como arreglos."
+          }
+        },
+        {
+          "term": {
+            "en": "Destructuring, Spread and Rest",
+            "es": "Desestructuración, spread y rest"
+          },
+          "definition": {
+            "en": "Destructuring assigns parts of an object (by name) or array (by position) to variables, with optional renaming and defaults. The spread syntax `...x` expands an array or object in place; the rest syntax `...x` in a pattern or parameter list collects the remaining items.",
+            "es": "La desestructuración asigna partes de un objeto (por nombre) o de un arreglo (por posición) a variables, con cambio de nombre y valores por defecto opcionales. La sintaxis spread `...x` expande un arreglo u objeto en su lugar; la sintaxis rest `...x` en un patrón o una lista de parámetros reúne los elementos restantes."
+          }
+        },
+        {
+          "term": {
+            "en": "JSON",
+            "es": "JSON"
+          },
+          "definition": {
+            "en": "JavaScript Object Notation: a text format for data made of objects, arrays, strings, numbers, booleans and `null`, with double-quoted keys. `JSON.stringify` converts a value to JSON text and `JSON.parse` converts JSON text back into new values, throwing `SyntaxError` if the text is invalid.",
+            "es": "JavaScript Object Notation: un formato de texto para datos formado por objetos, arreglos, cadenas, números, booleanos y `null`, con claves entre comillas dobles. `JSON.stringify` convierte un valor en texto JSON y `JSON.parse` convierte texto JSON otra vez en valores nuevos, y lanza `SyntaxError` si el texto no es válido."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MDN: Array (reference with every method)",
+            "es": "MDN: Array (referencia con todos los métodos)"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array"
+        },
+        {
+          "label": {
+            "en": "MDN: Destructuring",
+            "es": "MDN: Desestructuración"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring"
+        },
+        {
+          "label": {
+            "en": "MDN: Working with JSON",
+            "es": "MDN: Trabajar con JSON"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON"
+        },
+        {
+          "label": {
+            "en": "javascript.info: Data types (arrays, objects, JSON)",
+            "es": "javascript.info: Tipos de datos (arreglos, objetos, JSON)"
+          },
+          "url": "https://javascript.info/data-types"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does `[1, 2, 3, 4].filter((n) => n % 2 === 0).map((n) => n * 10)` return?",
+            "es": "¿Qué devuelve `[1, 2, 3, 4].filter((n) => n % 2 === 0).map((n) => n * 10)`?"
+          },
+          "options": {
+            "en": [
+              "`[10, 30]`",
+              "`[20, 40]`",
+              "`[false, true, false, true]`",
+              "`60`"
+            ],
+            "es": [
+              "`[10, 30]`",
+              "`[20, 40]`",
+              "`[false, true, false, true]`",
+              "`60`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`filter` keeps the even numbers `[2, 4]`, then `map` multiplies each by 10.",
+            "es": "`filter` conserva los números pares `[2, 4]` y luego `map` multiplica cada uno por 10."
+          }
+        },
+        {
+          "question": {
+            "en": "Which method changes the original array?",
+            "es": "¿Qué método modifica el arreglo original?"
+          },
+          "options": {
+            "en": [
+              "`slice`",
+              "`map`",
+              "`sort`",
+              "`filter`"
+            ],
+            "es": [
+              "`slice`",
+              "`map`",
+              "`sort`",
+              "`filter`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`sort` reorders the array in place (and also returns it). `slice`, `map` and `filter` always return a new array. Use `[...arr].sort()` or `arr.toSorted()` to keep the original.",
+            "es": "`sort` reordena el arreglo en su lugar (y además lo devuelve). `slice`, `map` y `filter` siempre devuelven un arreglo nuevo. Usa `[...arr].sort()` o `arr.toSorted()` para conservar el original."
+          }
+        },
+        {
+          "question": {
+            "en": "Which comparator sorts people from oldest to youngest?",
+            "es": "¿Qué comparador ordena a las personas de la mayor a la menor edad?"
+          },
+          "options": {
+            "en": [
+              "`(a, b) => a.age - b.age`",
+              "`(a, b) => b.age - a.age`",
+              "`(a, b) => a.age > b.age`",
+              "`(a, b) => a.age === b.age`"
+            ],
+            "es": [
+              "`(a, b) => a.age - b.age`",
+              "`(a, b) => b.age - a.age`",
+              "`(a, b) => a.age > b.age`",
+              "`(a, b) => a.age === b.age`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A comparator must return a negative number when `a` should come first. `b.age - a.age` is negative when `a` is older, so older people come first. Returning a boolean does not sort reliably.",
+            "es": "Un comparador debe devolver un número negativo cuando `a` debe ir primero. `b.age - a.age` es negativo cuando `a` es mayor, así que las personas mayores van primero. Devolver un booleano no ordena de forma confiable."
+          }
+        },
+        {
+          "question": {
+            "en": "After `const { name, ...rest } = { id: 1, name: 'Ana', role: 'admin' }`, what is `rest`?",
+            "es": "Después de `const { name, ...rest } = { id: 1, name: 'Ana', role: 'admin' }`, ¿qué es `rest`?"
+          },
+          "options": {
+            "en": [
+              "`['id', 'role']`",
+              "`{ id: 1, role: 'admin' }`",
+              "`{ id: 1, name: 'Ana', role: 'admin' }`",
+              "`'Ana'`"
+            ],
+            "es": [
+              "`['id', 'role']`",
+              "`{ id: 1, role: 'admin' }`",
+              "`{ id: 1, name: 'Ana', role: 'admin' }`",
+              "`'Ana'`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The rest pattern collects every property not already taken, into a new object. `name` went into its own variable.",
+            "es": "El patrón rest reúne en un objeto nuevo todas las propiedades que no se tomaron antes. `name` quedó en su propia variable."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `JSON.stringify({ a: 1, b: undefined, c: () => 2 })` produce?",
+            "es": "¿Qué produce `JSON.stringify({ a: 1, b: undefined, c: () => 2 })`?"
+          },
+          "options": {
+            "en": [
+              "`'{\"a\":1,\"b\":null,\"c\":null}'`",
+              "`'{\"a\":1}'`",
+              "`'{\"a\":1,\"b\":undefined,\"c\":\"() => 2\"}'`",
+              "It throws a `TypeError`"
+            ],
+            "es": [
+              "`'{\"a\":1,\"b\":null,\"c\":null}'`",
+              "`'{\"a\":1}'`",
+              "`'{\"a\":1,\"b\":undefined,\"c\":\"() => 2\"}'`",
+              "Lanza un `TypeError`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "JSON has no `undefined` or functions, so object properties holding them are skipped entirely. (Inside an array they would become `null`.)",
+            "es": "JSON no tiene `undefined` ni funciones, así que las propiedades de objeto que los contienen se omiten por completo. (Dentro de un arreglo se convertirían en `null`.)"
+          }
+        },
+        {
+          "question": {
+            "en": "What is `[].reduce((sum, n) => sum + n)` (no initial value)?",
+            "es": "¿Qué resulta de `[].reduce((sum, n) => sum + n)` (sin valor inicial)?"
+          },
+          "options": {
+            "en": [
+              "`0`",
+              "`undefined`",
+              "`NaN`",
+              "A `TypeError` is thrown"
+            ],
+            "es": [
+              "`0`",
+              "`undefined`",
+              "`NaN`",
+              "Se lanza un `TypeError`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Without an initial value, `reduce` uses the first element as the starting accumulator, and an empty array has none, so it throws \"Reduce of empty array with no initial value\". Pass `0` as the second argument.",
+            "es": "Sin valor inicial, `reduce` usa el primer elemento como acumulador inicial, y un arreglo vacío no tiene ninguno, así que lanza \"Reduce of empty array with no initial value\". Pasa `0` como segundo argumento."
+          }
+        }
+      ]
+    },
+    "js-functions-scope": {
+      "minutes": 110,
+      "prerequisites": [
+        "js-data"
+      ],
+      "whyItMatters": {
+        "en": "Most confusing JavaScript bugs are not about syntax; they are about **which variable** a function sees and **which object** `this` points to. A click handler that logs `undefined`, a loop where every callback prints the same number, a method that works until you pass it to `setTimeout`: all of these come from scope, closures and `this`. This module explains the rules behind them, then shows how JavaScript builds objects that share behavior through prototypes and the `class` syntax on top of them, and how to fail well with exceptions. These ideas are the foundation of every library you will use: React hooks are closures, Node streams are classes, and every API call can throw.",
+        "es": "La mayoría de los errores confusos de JavaScript no tienen que ver con la sintaxis; tienen que ver con **qué variable** ve una función y a **qué objeto** apunta `this`. Un manejador de clics que muestra `undefined`, un ciclo donde todos los callbacks imprimen el mismo número, un método que funciona hasta que lo pasas a `setTimeout`: todo eso viene del alcance, los closures y `this`. Este módulo explica las reglas detrás de ellos, luego muestra cómo JavaScript construye objetos que comparten comportamiento mediante prototipos y la sintaxis `class` montada sobre ellos, y cómo fallar bien con excepciones. Estas ideas son la base de todas las bibliotecas que vas a usar: los hooks de React son closures, los streams de Node son clases y cualquier llamada a una API puede lanzar un error."
+      },
+      "objectives": {
+        "en": [
+          "Predict where a variable is visible and when it can be used, including block scope, hoisting and the temporal dead zone.",
+          "Use closures to keep private state and to build factories, caches and one-time functions.",
+          "Determine `this` for method calls, plain calls, callbacks, arrow functions, `call`/`apply`/`bind` and `new`.",
+          "Write classes with constructors, methods, getters, static members, private fields and inheritance, and explain the prototype chain underneath.",
+          "Throw meaningful errors, catch only what you can handle, clean up with `finally` and define custom error types."
+        ],
+        "es": [
+          "Predecir dónde es visible una variable y cuándo se puede usar, incluidos el alcance de bloque, el hoisting y la zona muerta temporal.",
+          "Usar closures para mantener estado privado y para construir fábricas, cachés y funciones de un solo uso.",
+          "Determinar `this` en llamadas a métodos, llamadas simples, callbacks, funciones flecha, `call`/`apply`/`bind` y `new`.",
+          "Escribir clases con constructores, métodos, getters, miembros estáticos, campos privados y herencia, y explicar la cadena de prototipos que hay debajo.",
+          "Lanzar errores con significado, atrapar solo lo que puedes manejar, limpiar con `finally` y definir tipos de error propios."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Functions, arrow functions, objects and array methods (modules 1 and 2)",
+          "Reading a stack trace and an error message in the terminal"
+        ],
+        "es": [
+          "Funciones, funciones flecha, objetos y métodos de arreglo (módulos 1 y 2)",
+          "Leer un rastro de la pila y un mensaje de error en la terminal"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Scope is lexical: a function sees the variables where it was written. `let` and `const` are block scoped and unusable before their line (the temporal dead zone); `var` is function scoped and hoisted as `undefined`.",
+          "A closure is a function plus the variables it captured. It keeps them alive and private, which is how counters, caches and configured functions work. Closures see the current value of a variable, not a snapshot.",
+          "`this` is set by the call: `obj.f()` gives `obj`, a plain `f()` gives `undefined` in strict code, `call`/`apply`/`bind` set it explicitly, `new` gives the new object, and arrow functions take `this` from the surrounding code.",
+          "Objects inherit through the prototype chain. `class`, `extends` and `super` are syntax for that chain; methods are shared on the prototype and `#private` fields are truly hidden.",
+          "Throw `Error` objects, catch where you can recover, rethrow the rest, and put cleanup in `finally`. Subclass `Error` to carry extra information."
+        ],
+        "es": [
+          "El alcance es léxico: una función ve las variables del lugar donde se escribió. `let` y `const` tienen alcance de bloque y no se pueden usar antes de su línea (la zona muerta temporal); `var` tiene alcance de función y se eleva con valor `undefined`.",
+          "Un closure es una función más las variables que capturó. Las mantiene vivas y privadas, y así funcionan los contadores, las cachés y las funciones configuradas. Los closures ven el valor actual de una variable, no una foto.",
+          "La llamada fija `this`: `obj.f()` da `obj`, un `f()` simple da `undefined` en código estricto, `call`/`apply`/`bind` lo fijan explícitamente, `new` da el objeto nuevo, y las funciones flecha toman `this` del código que las rodea.",
+          "Los objetos heredan mediante la cadena de prototipos. `class`, `extends` y `super` son sintaxis para esa cadena; los métodos se comparten en el prototipo y los campos `#privados` quedan realmente ocultos.",
+          "Lanza objetos `Error`, atrapa donde puedas recuperarte, vuelve a lanzar el resto y pon la limpieza en `finally`. Crea subclases de `Error` para llevar información adicional."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Passing a method as a callback (`setTimeout(user.greet, 100)`) and losing `this`. Wrap it in an arrow function or use `bind`.",
+          "Writing object methods as arrow functions: they do not get the object as `this`.",
+          "Using `var` in loops that create callbacks: every callback shares one variable. Use `let`.",
+          "Catching every error and ignoring it (`catch {}`), which turns a clear crash into silent wrong behavior."
+        ],
+        "es": [
+          "Pasar un método como callback (`setTimeout(user.greet, 100)`) y perder `this`. Envuélvelo en una función flecha o usa `bind`.",
+          "Escribir métodos de objeto como funciones flecha: no reciben el objeto como `this`.",
+          "Usar `var` en ciclos que crean callbacks: todos los callbacks comparten una sola variable. Usa `let`.",
+          "Atrapar cualquier error e ignorarlo (`catch {}`), lo que convierte una falla clara en un comportamiento incorrecto y silencioso."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: predict, then run, `console.log(x); var x = 1;` and `console.log(y); let y = 1;`. Explain each result in one sentence.",
+          "Core: write `makeRateLimiter(limit)` that returns a function which returns `true` for the first `limit` calls and `false` after that, using a closure.",
+          "Core: add a `transfer(to, amount)` method to the `Account` class that withdraws and deposits as one step and leaves both balances unchanged if anything throws.",
+          "Stretch: implement a `Stack` class twice, once with `class` and `#items`, once with a factory function and a closure, and compare what code outside can see."
+        ],
+        "es": [
+          "Calentamiento: predice y luego ejecuta `console.log(x); var x = 1;` y `console.log(y); let y = 1;`. Explica cada resultado en una oración.",
+          "Núcleo: escribe `makeRateLimiter(limit)` que devuelva una función que dé `true` en las primeras `limit` llamadas y `false` después, usando un closure.",
+          "Núcleo: agrega a la clase `Account` un método `transfer(to, amount)` que retire y deposite como un solo paso, y que deje ambos saldos sin cambios si algo lanza un error.",
+          "Extensión: implementa una clase `Stack` dos veces, una con `class` y `#items` y otra con una función fábrica y un closure, y compara qué puede ver el código de afuera."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does `for (var i = 0; i < 3; i++) setTimeout(() => console.log(i));` print `3 3 3`, and what one-word change prints `0 1 2`?",
+          "In `button.addEventListener('click', counter.increment)`, why is `this` not `counter` inside `increment`? Give two fixes.",
+          "What is the difference between `throw new Error('x')` inside `try` with a `finally` block, and the same code with a `return` instead of the `throw`, as far as `finally` is concerned?"
+        ],
+        "es": [
+          "¿Por qué `for (var i = 0; i < 3; i++) setTimeout(() => console.log(i));` imprime `3 3 3`, y qué cambio de una palabra imprime `0 1 2`?",
+          "En `button.addEventListener('click', counter.increment)`, ¿por qué `this` no es `counter` dentro de `increment`? Da dos soluciones.",
+          "¿Qué diferencia hay, en lo que respecta a `finally`, entre un `throw new Error('x')` dentro de un `try` que tiene un bloque `finally`, y el mismo código con un `return` en lugar del `throw`?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Scope and Hoisting",
+            "es": "Alcance y hoisting"
+          },
+          "definition": {
+            "en": "Scope is where a name is visible: `let` and `const` are block scoped, `var` is function scoped, and inner scopes can see outer ones (lexical scope). Hoisting means declarations are registered before code runs: function declarations are usable early, `var` reads as `undefined`, and `let`/`const` throw a `ReferenceError` until declared (the temporal dead zone).",
+            "es": "El alcance es dónde es visible un nombre: `let` y `const` tienen alcance de bloque, `var` tiene alcance de función, y los alcances internos ven a los externos (alcance léxico). El hoisting significa que las declaraciones se registran antes de ejecutar el código: las declaraciones de función se pueden usar antes, `var` se lee como `undefined`, y `let`/`const` lanzan un `ReferenceError` hasta ser declaradas (la zona muerta temporal)."
+          }
+        },
+        {
+          "term": {
+            "en": "Closures",
+            "es": "Closures"
+          },
+          "definition": {
+            "en": "A function bundled with the variables of the scope where it was created. The function can keep reading and changing those variables after the outer function has returned, which gives private, persistent state.",
+            "es": "Una función unida a las variables del alcance donde se creó. La función puede seguir leyendo y cambiando esas variables después de que la función externa terminó, lo que da un estado privado y persistente."
+          }
+        },
+        {
+          "term": {
+            "en": "The this Keyword",
+            "es": "La palabra clave this"
+          },
+          "definition": {
+            "en": "A special value set when a function is called: the object before the dot in `obj.method()`, `undefined` in a plain call in strict mode, the new object with `new`, or the value passed to `call`, `apply` or `bind`. Arrow functions have no `this` of their own and use the enclosing one.",
+            "es": "Un valor especial que se fija cuando se llama una función: el objeto antes del punto en `obj.method()`, `undefined` en una llamada simple en modo estricto, el objeto nuevo con `new`, o el valor pasado a `call`, `apply` o `bind`. Las funciones flecha no tienen `this` propio y usan el del código que las rodea."
+          }
+        },
+        {
+          "term": {
+            "en": "Prototypes and Classes",
+            "es": "Prototipos y clases"
+          },
+          "definition": {
+            "en": "Every object links to a prototype object, and property lookups follow this chain. A `class` declares a constructor and methods stored on its prototype; `extends` links a subclass to a parent, `super` calls the parent, `static` members belong to the class, and `#name` fields are private.",
+            "es": "Todo objeto está enlazado a un objeto prototipo, y la búsqueda de propiedades sigue esa cadena. Una `class` declara un constructor y métodos guardados en su prototipo; `extends` enlaza una subclase con un padre, `super` llama al padre, los miembros `static` pertenecen a la clase y los campos `#nombre` son privados."
+          }
+        },
+        {
+          "term": {
+            "en": "Errors and Exceptions",
+            "es": "Errores y excepciones"
+          },
+          "definition": {
+            "en": "`throw` stops normal execution with an error object (usually an `Error` or a subclass such as `TypeError`). `try` runs code that might fail, `catch` handles the error, and `finally` runs afterwards in every case. Uncaught errors stop the program.",
+            "es": "`throw` detiene la ejecución normal con un objeto de error (normalmente un `Error` o una subclase como `TypeError`). `try` ejecuta código que podría fallar, `catch` maneja el error y `finally` se ejecuta después en todos los casos. Los errores no atrapados detienen el programa."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MDN: Closures",
+            "es": "MDN: Closures"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures"
+        },
+        {
+          "label": {
+            "en": "MDN: this",
+            "es": "MDN: this"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this"
+        },
+        {
+          "label": {
+            "en": "MDN: Inheritance and the prototype chain",
+            "es": "MDN: Herencia y la cadena de prototipos"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain"
+        },
+        {
+          "label": {
+            "en": "javascript.info: Error handling, try...catch",
+            "es": "javascript.info: Manejo de errores, try...catch"
+          },
+          "url": "https://javascript.info/try-catch"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What happens when this runs: `console.log(total); let total = 5;`?",
+            "es": "¿Qué pasa al ejecutar esto: `console.log(total); let total = 5;`?"
+          },
+          "options": {
+            "en": [
+              "It prints `5`",
+              "It prints `undefined`",
+              "It throws a `ReferenceError`",
+              "It prints `null`"
+            ],
+            "es": [
+              "Imprime `5`",
+              "Imprime `undefined`",
+              "Lanza un `ReferenceError`",
+              "Imprime `null`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`let` is hoisted but stays in the temporal dead zone until its declaration runs, so reading it earlier throws. With `var` it would print `undefined`.",
+            "es": "`let` se eleva pero queda en la zona muerta temporal hasta que se ejecuta su declaración, así que leerlo antes lanza un error. Con `var` imprimiría `undefined`."
+          }
+        },
+        {
+          "question": {
+            "en": "What does this print? `function make() { let n = 0; return () => ++n; } const a = make(); const b = make(); a(); a(); console.log(a(), b());`",
+            "es": "¿Qué imprime esto? `function make() { let n = 0; return () => ++n; } const a = make(); const b = make(); a(); a(); console.log(a(), b());`"
+          },
+          "options": {
+            "en": [
+              "`3 1`",
+              "`3 4`",
+              "`1 1`",
+              "`3 3`"
+            ],
+            "es": [
+              "`3 1`",
+              "`3 4`",
+              "`1 1`",
+              "`3 3`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each call to `make` creates its own `n`. `a` has been called three times, `b` once; their counters are independent.",
+            "es": "Cada llamada a `make` crea su propio `n`. `a` se llamó tres veces y `b` una; sus contadores son independientes."
+          }
+        },
+        {
+          "question": {
+            "en": "Inside a method, `this.items.map(function (x) { return this.prefix + x; })` fails. What is the simplest fix?",
+            "es": "Dentro de un método, `this.items.map(function (x) { return this.prefix + x; })` falla. ¿Cuál es la solución más simple?"
+          },
+          "options": {
+            "en": [
+              "Replace the callback with an arrow function: `(x) => this.prefix + x`",
+              "Declare `prefix` with `var`",
+              "Call `map` with `new`",
+              "Use `forEach` instead of `map`"
+            ],
+            "es": [
+              "Reemplazar el callback por una función flecha: `(x) => this.prefix + x`",
+              "Declarar `prefix` con `var`",
+              "Llamar a `map` con `new`",
+              "Usar `forEach` en lugar de `map`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A regular function used as a callback gets its own `this` (undefined). An arrow function has no `this` of its own and uses the method's.",
+            "es": "Una función normal usada como callback recibe su propio `this` (undefined). Una función flecha no tiene `this` propio y usa el del método."
+          }
+        },
+        {
+          "question": {
+            "en": "In a subclass constructor, what must happen before you use `this`?",
+            "es": "En el constructor de una subclase, ¿qué debe ocurrir antes de usar `this`?"
+          },
+          "options": {
+            "en": [
+              "Call `super(...)`",
+              "Call `Object.create(this)`",
+              "Declare every field with `#`",
+              "Nothing, `this` is always ready"
+            ],
+            "es": [
+              "Llamar a `super(...)`",
+              "Llamar a `Object.create(this)`",
+              "Declarar cada campo con `#`",
+              "Nada, `this` siempre está listo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "In a derived class the parent constructor creates the object, so `this` does not exist until `super(...)` has run. Using it earlier throws a `ReferenceError`.",
+            "es": "En una clase derivada el constructor del padre crea el objeto, así que `this` no existe hasta que se ejecuta `super(...)`. Usarlo antes lanza un `ReferenceError`."
+          }
+        },
+        {
+          "question": {
+            "en": "Where are the methods of a class stored?",
+            "es": "¿Dónde se guardan los métodos de una clase?"
+          },
+          "options": {
+            "en": [
+              "Copied into every instance",
+              "Once, on the class's prototype, shared by all instances",
+              "In a global variable",
+              "In the private `#methods` field"
+            ],
+            "es": [
+              "Copiados en cada instancia",
+              "Una sola vez, en el prototipo de la clase, compartidos por todas las instancias",
+              "En una variable global",
+              "En el campo privado `#methods`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Instances hold only their own data. Method lookups go up the prototype chain to `ClassName.prototype`, so `a.method === b.method`.",
+            "es": "Las instancias guardan solo sus propios datos. La búsqueda de métodos sube por la cadena de prototipos hasta `ClassName.prototype`, por eso `a.method === b.method`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which `catch` block is the best practice?",
+            "es": "¿Qué bloque `catch` es la mejor práctica?"
+          },
+          "options": {
+            "en": [
+              "`catch {}` so the program never crashes",
+              "`catch (e) { if (e instanceof ValidationError) showMessage(e); else throw e; }`",
+              "`catch (e) { return null; }` for every error",
+              "`catch (e) { console.log('error'); }` and continue"
+            ],
+            "es": [
+              "`catch {}` para que el programa nunca se caiga",
+              "`catch (e) { if (e instanceof ValidationError) showMessage(e); else throw e; }`",
+              "`catch (e) { return null; }` para cualquier error",
+              "`catch (e) { console.log('error'); }` y continuar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Handle the errors you understand and rethrow the rest. Swallowing every error hides real bugs behind silent wrong behavior.",
+            "es": "Maneja los errores que entiendes y vuelve a lanzar el resto. Tragarse cualquier error esconde fallas reales detrás de un comportamiento incorrecto y silencioso."
+          }
+        }
+      ]
+    },
+    "js-async": {
+      "minutes": 115,
+      "prerequisites": [
+        "js-functions-scope"
+      ],
+      "whyItMatters": {
+        "en": "Real programs spend most of their time waiting: for a server to answer, a file to load, a user to click. JavaScript handles all of that on a single thread without freezing, and the mechanism behind it, the event loop, explains the most puzzling behavior in the language: why `setTimeout(fn, 0)` is not immediate, why a log line appears \"too early\", why an error escapes your `try/catch`. Every `fetch`, database query and file read you will write returns a promise, and modern code consumes them with `async`/`await`. This module builds the mental model first, then the tools: callbacks, promises, `async`/`await`, and the combinators that make independent work run in parallel and fail gracefully.",
+        "es": "Los programas reales pasan la mayor parte del tiempo esperando: que un servidor responda, que cargue un archivo, que alguien haga clic. JavaScript maneja todo eso en un solo hilo sin congelarse, y el mecanismo que lo hace posible, el ciclo de eventos, explica el comportamiento más desconcertante del lenguaje: por qué `setTimeout(fn, 0)` no es inmediato, por qué una línea de registro aparece \"demasiado pronto\", por qué un error se escapa de tu `try/catch`. Cada `fetch`, consulta a una base de datos y lectura de archivo que escribas devuelve una promesa, y el código moderno las consume con `async`/`await`. Este módulo construye primero el modelo mental y luego las herramientas: callbacks, promesas, `async`/`await` y los combinadores que hacen que el trabajo independiente se ejecute en paralelo y falle con elegancia."
+      },
+      "objectives": {
+        "en": [
+          "Explain the call stack, the task queue and the microtask queue, and predict the output order of code that mixes them.",
+          "Use timers and error-first callbacks, and explain why nested callbacks become hard to manage.",
+          "Create promises, chain `then`/`catch`/`finally` correctly, and propagate and recover from errors.",
+          "Rewrite promise chains with `async`/`await` and handle errors with `try/catch`, avoiding forgotten `await`s.",
+          "Choose between sequential and parallel execution and between `Promise.all`, `allSettled`, `race` and `any`."
+        ],
+        "es": [
+          "Explicar la pila de llamadas, la cola de tareas y la cola de microtareas, y predecir el orden de salida de código que las mezcla.",
+          "Usar temporizadores y callbacks con el error primero, y explicar por qué los callbacks anidados se vuelven difíciles de manejar.",
+          "Crear promesas, encadenar `then`/`catch`/`finally` correctamente, y propagar errores y recuperarse de ellos.",
+          "Reescribir cadenas de promesas con `async`/`await` y manejar errores con `try/catch`, evitando los `await` olvidados.",
+          "Elegir entre ejecución secuencial y en paralelo, y entre `Promise.all`, `allSettled`, `race` y `any`."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Functions, closures, callbacks passed to array methods, and try/catch (modules 1 to 3)",
+          "Arrays of objects and destructuring (module 2)"
+        ],
+        "es": [
+          "Funciones, closures, callbacks pasados a métodos de arreglo y try/catch (módulos 1 a 3)",
+          "Arreglos de objetos y desestructuración (módulo 2)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "JavaScript runs one piece of code at a time. Waiting happens outside the language; finished work queues a callback, and the event loop runs it only when the call stack is empty.",
+          "Microtasks (promise callbacks, `queueMicrotask`) all run before the next task (`setTimeout`, I/O events). A timer's delay is a minimum, never a promise of exact timing.",
+          "A promise settles once, as fulfilled or rejected. `then` returns a new promise, returning a promise from a handler makes the chain wait, and a `throw` anywhere jumps to the next `catch`.",
+          "`async` functions return promises; `await` pauses only the current function. Wrap awaits in `try/catch`, and never forget the `await` (or the `return`) on a promise you depend on.",
+          "Start independent work first and await it together: `Promise.all` for all-or-nothing, `allSettled` for partial results, `race` for timeouts and `any` for the first success."
+        ],
+        "es": [
+          "JavaScript ejecuta un fragmento de código a la vez. Las esperas ocurren fuera del lenguaje; el trabajo terminado pone un callback en una cola, y el ciclo de eventos lo ejecuta solo cuando la pila de llamadas está vacía.",
+          "Las microtareas (callbacks de promesas, `queueMicrotask`) se ejecutan todas antes de la siguiente tarea (`setTimeout`, eventos de E/S). El retraso de un temporizador es un mínimo, nunca una garantía de tiempo exacto.",
+          "Una promesa se resuelve una sola vez, cumplida o rechazada. `then` devuelve una promesa nueva, devolver una promesa desde un manejador hace que la cadena espere, y un `throw` en cualquier punto salta al siguiente `catch`.",
+          "Las funciones `async` devuelven promesas; `await` pausa solo la función actual. Envuelve los `await` en `try/catch` y nunca olvides el `await` (ni el `return`) en una promesa de la que dependes.",
+          "Inicia primero el trabajo independiente y espéralo junto: `Promise.all` para todo o nada, `allSettled` para resultados parciales, `race` para tiempos límite y `any` para el primer éxito."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Forgetting `await` (or `return` inside `then`): the code moves on before the work finishes, and its errors escape `try/catch` as unhandled rejections.",
+          "Using `await` inside `forEach`: `forEach` does not wait for async callbacks. Use `for...of` or `Promise.all(array.map(...))`.",
+          "Awaiting independent requests one after another and making a page several times slower than it needs to be.",
+          "Expecting `setTimeout(fn, 0)` to run right away, or blocking the thread with a long loop and freezing every timer and click."
+        ],
+        "es": [
+          "Olvidar `await` (o el `return` dentro de `then`): el código sigue antes de que termine el trabajo, y sus errores se escapan del `try/catch` como rechazos no manejados.",
+          "Usar `await` dentro de `forEach`: `forEach` no espera a los callbacks asíncronos. Usa `for...of` o `Promise.all(array.map(...))`.",
+          "Esperar peticiones independientes una después de otra y hacer que una página sea varias veces más lenta de lo necesario.",
+          "Esperar que `setTimeout(fn, 0)` se ejecute de inmediato, o bloquear el hilo con un ciclo largo y congelar todos los temporizadores y clics."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: before running it, write down the order in which `console.log('A'); setTimeout(() => console.log('B')); Promise.resolve().then(() => console.log('C')); console.log('D');` prints, then check.",
+          "Core: write `sleep(ms)` and `timeout(promise, ms)` from memory, and use them to make a \"request\" that fails after 50 ms if it has not answered.",
+          "Core: rewrite the promise chain in the Promises example with `async`/`await` and one `try/catch`, keeping the same output.",
+          "Stretch: write `mapLimit(items, limit, asyncFn)` that runs at most `limit` calls at once (not in fixed batches) and returns the results in input order."
+        ],
+        "es": [
+          "Calentamiento: antes de ejecutarlo, anota en qué orden imprime `console.log('A'); setTimeout(() => console.log('B')); Promise.resolve().then(() => console.log('C')); console.log('D');` y luego compruébalo.",
+          "Núcleo: escribe de memoria `sleep(ms)` y `timeout(promise, ms)`, y úsalos para hacer una \"petición\" que falle a los 50 ms si no ha respondido.",
+          "Núcleo: reescribe la cadena de promesas del ejemplo de Promesas con `async`/`await` y un solo `try/catch`, manteniendo la misma salida.",
+          "Extensión: escribe `mapLimit(items, limit, asyncFn)` que ejecute como máximo `limit` llamadas a la vez (no en lotes fijos) y devuelva los resultados en el orden de entrada."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In what order does `setTimeout(() => log(1), 0); Promise.resolve().then(() => log(2)); log(3);` log, and why?",
+          "Why does wrapping `setTimeout(() => { throw new Error('x'); }, 10)` in `try/catch` not catch the error, while `try { await somePromise; } catch {}` does catch a rejection?",
+          "A page loads a profile, a feed and notifications, which do not depend on each other. Each takes about 300 ms. How long do sequential `await`s take versus `Promise.all`, and which combinator would you use if the notifications are allowed to fail?"
+        ],
+        "es": [
+          "¿En qué orden registra `setTimeout(() => log(1), 0); Promise.resolve().then(() => log(2)); log(3);` y por qué?",
+          "¿Por qué envolver `setTimeout(() => { throw new Error('x'); }, 10)` en un `try/catch` no atrapa el error, mientras que `try { await somePromise; } catch {}` sí atrapa un rechazo?",
+          "Una página carga un perfil, un muro de publicaciones y notificaciones, que no dependen entre sí. Cada uno tarda unos 300 ms. ¿Cuánto tardan los `await` secuenciales frente a `Promise.all`, y qué combinador usarías si las notificaciones pueden fallar?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "The Event Loop",
+            "es": "El ciclo de eventos"
+          },
+          "definition": {
+            "en": "The mechanism that lets single-threaded JavaScript handle asynchronous work. Code runs on the call stack; finished timers and I/O put callbacks in the task queue, and promise reactions go to the microtask queue. When the stack is empty, the loop runs all microtasks, then the next task, and repeats.",
+            "es": "El mecanismo que permite a JavaScript, con un solo hilo, manejar trabajo asíncrono. El código se ejecuta en la pila de llamadas; los temporizadores y la E/S terminados ponen callbacks en la cola de tareas, y las reacciones de las promesas van a la cola de microtareas. Cuando la pila está vacía, el ciclo ejecuta todas las microtareas, luego la siguiente tarea, y repite."
+          }
+        },
+        {
+          "term": {
+            "en": "Callbacks and Timers",
+            "es": "Callbacks y temporizadores"
+          },
+          "definition": {
+            "en": "A callback is a function passed to other code to be called later, for example when a timer fires or an operation completes. `setTimeout` runs a callback once after a minimum delay, `setInterval` repeats it, and `clearTimeout`/`clearInterval` cancel them. Node-style callbacks receive `(error, result)`.",
+            "es": "Un callback es una función que se pasa a otro código para que la llame después, por ejemplo cuando se dispara un temporizador o termina una operación. `setTimeout` ejecuta un callback una vez después de un retraso mínimo, `setInterval` lo repite, y `clearTimeout`/`clearInterval` los cancelan. Los callbacks al estilo de Node reciben `(error, result)`."
+          }
+        },
+        {
+          "term": {
+            "en": "Promises",
+            "es": "Promesas"
+          },
+          "definition": {
+            "en": "An object representing the eventual result of an asynchronous operation. It is pending until it settles once, fulfilled with a value or rejected with a reason. `then` registers success handlers and returns a new promise, `catch` handles rejections and `finally` runs in both cases.",
+            "es": "Un objeto que representa el resultado futuro de una operación asíncrona. Está pendiente hasta que se resuelve una sola vez, cumplido con un valor o rechazado con un motivo. `then` registra manejadores de éxito y devuelve una promesa nueva, `catch` maneja los rechazos y `finally` se ejecuta en ambos casos."
+          }
+        },
+        {
+          "term": {
+            "en": "Async and Await",
+            "es": "Async y await"
+          },
+          "definition": {
+            "en": "An `async` function always returns a promise. Inside it, `await` pauses the function until a promise settles and then returns its value or throws its rejection, so asynchronous code can use ordinary control flow and `try/catch`.",
+            "es": "Una función `async` siempre devuelve una promesa. Dentro de ella, `await` pausa la función hasta que una promesa se resuelve y luego devuelve su valor o lanza su rechazo, de modo que el código asíncrono puede usar el control de flujo normal y `try/catch`."
+          }
+        },
+        {
+          "term": {
+            "en": "Running Tasks in Parallel",
+            "es": "Ejecutar tareas en paralelo"
+          },
+          "definition": {
+            "en": "Starting several independent asynchronous operations before awaiting any of them, so their waits overlap. `Promise.all` waits for all (and rejects on the first failure), `Promise.allSettled` reports every outcome, `Promise.race` follows the first to settle and `Promise.any` takes the first success.",
+            "es": "Iniciar varias operaciones asíncronas independientes antes de esperar cualquiera de ellas, para que sus esperas se superpongan. `Promise.all` espera a todas (y se rechaza con la primera falla), `Promise.allSettled` informa cada resultado, `Promise.race` sigue a la primera en terminar y `Promise.any` toma el primer éxito."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MDN: The event loop and the JavaScript execution model",
+            "es": "MDN: El ciclo de eventos y el modelo de ejecución de JavaScript"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model"
+        },
+        {
+          "label": {
+            "en": "MDN: Using promises",
+            "es": "MDN: Usar promesas"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises"
+        },
+        {
+          "label": {
+            "en": "javascript.info: Promises, async/await",
+            "es": "javascript.info: Promesas, async/await"
+          },
+          "url": "https://javascript.info/async"
+        },
+        {
+          "label": {
+            "en": "Node.js docs: The Node.js event loop",
+            "es": "Documentación de Node.js: El ciclo de eventos de Node.js"
+          },
+          "url": "https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does `console.log('A'); setTimeout(() => console.log('B'), 0); Promise.resolve().then(() => console.log('C')); console.log('D');` print?",
+            "es": "¿Qué imprime `console.log('A'); setTimeout(() => console.log('B'), 0); Promise.resolve().then(() => console.log('C')); console.log('D');`?"
+          },
+          "options": {
+            "en": [
+              "A B C D",
+              "A D C B",
+              "A D B C",
+              "A C D B"
+            ],
+            "es": [
+              "A B C D",
+              "A D C B",
+              "A D B C",
+              "A C D B"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Synchronous code first (A, D). Then the microtask queue (the promise callback, C). Then the next task (the timer, B).",
+            "es": "Primero el código síncrono (A, D). Luego la cola de microtareas (el callback de la promesa, C). Después la siguiente tarea (el temporizador, B)."
+          }
+        },
+        {
+          "question": {
+            "en": "What does an `async` function return when its body says `return 5`?",
+            "es": "¿Qué devuelve una función `async` cuando su cuerpo dice `return 5`?"
+          },
+          "options": {
+            "en": [
+              "The number 5",
+              "A promise that fulfills with 5",
+              "`undefined`",
+              "A promise that rejects with 5"
+            ],
+            "es": [
+              "El número 5",
+              "Una promesa que se cumple con 5",
+              "`undefined`",
+              "Una promesa que se rechaza con 5"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An async function always returns a promise. The caller gets 5 with `await` or `.then`.",
+            "es": "Una función async siempre devuelve una promesa. Quien la llama obtiene 5 con `await` o `.then`."
+          }
+        },
+        {
+          "question": {
+            "en": "Three independent requests take 100 ms, 200 ms and 300 ms. Roughly how long does `await Promise.all([r1(), r2(), r3()])` take?",
+            "es": "Tres peticiones independientes tardan 100 ms, 200 ms y 300 ms. ¿Cuánto tarda aproximadamente `await Promise.all([r1(), r2(), r3()])`?"
+          },
+          "options": {
+            "en": [
+              "100 ms",
+              "300 ms",
+              "600 ms",
+              "200 ms"
+            ],
+            "es": [
+              "100 ms",
+              "300 ms",
+              "600 ms",
+              "200 ms"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "All three start at once and wait in parallel, so the total is about the slowest one. Awaiting them one by one would take about 600 ms.",
+            "es": "Las tres empiezan a la vez y esperan en paralelo, así que el total es más o menos lo que tarda la más lenta. Esperarlas una por una tardaría unos 600 ms."
+          }
+        },
+        {
+          "question": {
+            "en": "You want results from every request even if some fail. Which combinator fits?",
+            "es": "Quieres los resultados de todas las peticiones aunque algunas fallen. ¿Qué combinador sirve?"
+          },
+          "options": {
+            "en": [
+              "`Promise.all`",
+              "`Promise.race`",
+              "`Promise.allSettled`",
+              "`Promise.any`"
+            ],
+            "es": [
+              "`Promise.all`",
+              "`Promise.race`",
+              "`Promise.allSettled`",
+              "`Promise.any`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`allSettled` waits for every promise and reports each as fulfilled or rejected. `all` rejects on the first failure, `race` takes the first to settle, `any` the first success.",
+            "es": "`allSettled` espera todas las promesas e informa cada una como cumplida o rechazada. `all` se rechaza con la primera falla, `race` toma la primera en terminar y `any` el primer éxito."
+          }
+        },
+        {
+          "question": {
+            "en": "In `.then((user) => { loadOrders(user.id); }).then((orders) => ...)`, why is `orders` `undefined`?",
+            "es": "En `.then((user) => { loadOrders(user.id); }).then((orders) => ...)`, ¿por qué `orders` es `undefined`?"
+          },
+          "options": {
+            "en": [
+              "`loadOrders` is too slow",
+              "The first handler does not `return` the promise, so the chain does not wait for it",
+              "`then` cannot be chained twice",
+              "Promises cannot return arrays"
+            ],
+            "es": [
+              "`loadOrders` es demasiado lento",
+              "El primer manejador no hace `return` de la promesa, así que la cadena no espera por ella",
+              "`then` no se puede encadenar dos veces",
+              "Las promesas no pueden devolver arreglos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With braces and no `return`, the handler returns `undefined`, which becomes the next value immediately. Write `(user) => loadOrders(user.id)` or add `return`.",
+            "es": "Con llaves y sin `return`, el manejador devuelve `undefined`, que pasa de inmediato como siguiente valor. Escribe `(user) => loadOrders(user.id)` o agrega `return`."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does `ids.forEach(async (id) => { await save(id); }); console.log('all saved');` log too early?",
+            "es": "¿Por qué `ids.forEach(async (id) => { await save(id); }); console.log('all saved');` registra el mensaje demasiado pronto?"
+          },
+          "options": {
+            "en": [
+              "`forEach` ignores the promises its callback returns, so nothing waits for the saves",
+              "`await` does not work inside arrow functions",
+              "`save` must be called with `new`",
+              "`console.log` is asynchronous"
+            ],
+            "es": [
+              "`forEach` ignora las promesas que devuelve su callback, así que nada espera a que terminen los guardados",
+              "`await` no funciona dentro de funciones flecha",
+              "`save` debe llamarse con `new`",
+              "`console.log` es asíncrono"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each async callback returns a promise that `forEach` throws away. Use `for (const id of ids) await save(id);` or `await Promise.all(ids.map(save));`.",
+            "es": "Cada callback async devuelve una promesa que `forEach` descarta. Usa `for (const id of ids) await save(id);` o `await Promise.all(ids.map(save));`."
           }
         }
       ]
