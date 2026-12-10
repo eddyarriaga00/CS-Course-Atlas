@@ -598,6 +598,30 @@ window.COURSE_CURRICULUM = {
           "js-async"
         ]
       }
+    ],
+    "data-analysis": [
+      {
+        "id": "da-prepare",
+        "title": {
+          "en": "Preparing Data",
+          "es": "Preparar los datos"
+        },
+        "modules": [
+          "da-loading",
+          "da-cleaning"
+        ]
+      },
+      {
+        "id": "da-explore",
+        "title": {
+          "en": "Exploring and Communicating",
+          "es": "Explorar y comunicar"
+        },
+        "modules": [
+          "da-summarising",
+          "da-telling"
+        ]
+      }
     ]
   },
   "modules": {
@@ -23868,6 +23892,1310 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Each async callback returns a promise that `forEach` throws away. Use `for (const id of ids) await save(id);` or `await Promise.all(ids.map(save));`.",
             "es": "Cada callback async devuelve una promesa que `forEach` descarta. Usa `for (const id of ids) await save(id);` o `await Promise.all(ids.map(save));`."
+          }
+        }
+      ]
+    },
+    "da-loading": {
+      "minutes": 90,
+      "prerequisites": [
+        "python-collections"
+      ],
+      "whyItMatters": {
+        "en": "Every analysis starts the same way: getting the data into your program and checking what you actually have. Spreadsheets, exports from apps and web APIs hand you CSV or JSON, and every value in a CSV arrives as text. If you skip converting and inspecting, you get answers that look right and are wrong: prices compared as strings, totals that ignore empty cells, duplicate rows counted twice. The few minutes spent here save hours later.",
+        "es": "Todo análisis empieza igual: llevar los datos a tu programa y revisar qué tienes realmente. Las hojas de cálculo, las exportaciones de aplicaciones y las APIs web te entregan CSV o JSON, y en un CSV cada valor llega como texto. Si te saltas la conversión y la inspección, obtienes respuestas que parecen correctas y no lo son: precios comparados como cadenas, totales que ignoran celdas vacías, filas duplicadas contadas dos veces. Los pocos minutos que inviertes aquí te ahorran horas después."
+      },
+      "objectives": {
+        "en": [
+          "Describe a dataset as rows (records) and columns (fields) and store it as a list of dictionaries.",
+          "Read CSV text with `csv.reader` and `csv.DictReader`, and explain why `split(\",\")` breaks on quoted values.",
+          "Convert text columns to `int`, `float` and `bool` right after loading, and handle values that cannot be converted.",
+          "Inspect a new dataset: its shape, first rows, columns, unique values, empty cells and the range of numeric columns.",
+          "Parse JSON with `json.loads`, flatten nested records into rows, and write results with `json.dumps`."
+        ],
+        "es": [
+          "Describir un conjunto de datos como filas (registros) y columnas (campos) y guardarlo como una lista de diccionarios.",
+          "Leer texto CSV con `csv.reader` y `csv.DictReader`, y explicar por qué `split(\",\")` falla con valores entre comillas.",
+          "Convertir columnas de texto a `int`, `float` y `bool` justo después de cargarlas, y manejar valores que no se pueden convertir.",
+          "Inspeccionar un conjunto de datos nuevo: su forma, primeras filas, columnas, valores únicos, celdas vacías y el rango de las columnas numéricas.",
+          "Interpretar JSON con `json.loads`, aplanar registros anidados en filas y escribir resultados con `json.dumps`."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Lists, dictionaries, loops and functions from Intro to Programming with Python",
+          "Formatting output with f-strings"
+        ],
+        "es": [
+          "Listas, diccionarios, ciclos y funciones de Introducción a la programación con Python",
+          "Dar formato a la salida con f-strings"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A table is a list of records: each row is one thing (a sale, a student) and each column is one property of it. In Python, a list of dicts keeps every value labelled by its column name.",
+          "`csv.DictReader` turns each CSV line into a dict keyed by the header, and it handles quotes and commas inside values correctly.",
+          "Everything read from a CSV is a string. Convert numeric and yes/no columns once, right after loading, before any comparison or arithmetic.",
+          "Look before you analyse: shape, first rows, unique values and empty cells reveal typos, missing data and duplicates in seconds.",
+          "JSON already has numbers, lists and nested objects; `json.loads` reads it and `json.dumps` writes it, and nested data usually needs flattening into rows."
+        ],
+        "es": [
+          "Una tabla es una lista de registros: cada fila es una cosa (una venta, un estudiante) y cada columna es una propiedad de esa cosa. En Python, una lista de diccionarios mantiene cada valor etiquetado con el nombre de su columna.",
+          "`csv.DictReader` convierte cada línea del CSV en un diccionario cuyas claves son el encabezado, y maneja correctamente las comillas y las comas dentro de los valores.",
+          "Todo lo que se lee de un CSV es una cadena. Convierte las columnas numéricas y de sí/no una sola vez, justo después de cargarlas, antes de cualquier comparación o cálculo.",
+          "Mira antes de analizar: la forma, las primeras filas, los valores únicos y las celdas vacías revelan errores de tipeo, datos faltantes y duplicados en segundos.",
+          "JSON ya trae números, listas y objetos anidados; `json.loads` lo lee y `json.dumps` lo escribe, y los datos anidados normalmente hay que aplanarlos en filas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Comparing or sorting numbers that are still strings: `\"9\" > \"10\"` is `True`, and `sorted([\"10\", \"9\"])` puts `\"10\"` first. Convert with `int` or `float` first.",
+          "Splitting CSV lines with `line.split(\",\")`, which breaks a quoted value like `\"Lopez, Carla\"` into two columns. Use the `csv` module.",
+          "Converting yes/no text with `bool(text)`: every non-empty string is `True`, so `bool(\"no\")` is `True`. Compare instead: `text == \"yes\"`.",
+          "Starting calculations without looking at the data, and missing empty cells or repeated rows that change every result."
+        ],
+        "es": [
+          "Comparar u ordenar números que todavía son cadenas: `\"9\" > \"10\"` es `True`, y `sorted([\"10\", \"9\"])` pone `\"10\"` primero. Convierte primero con `int` o `float`.",
+          "Separar líneas de CSV con `linea.split(\",\")`, que parte un valor entre comillas como `\"Lopez, Carla\"` en dos columnas. Usa el módulo `csv`.",
+          "Convertir texto sí/no con `bool(texto)`: toda cadena no vacía es `True`, así que `bool(\"no\")` es `True`. Compara en su lugar: `texto == \"yes\"`.",
+          "Empezar los cálculos sin mirar los datos, y pasar por alto celdas vacías o filas repetidas que cambian todos los resultados."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write a CSV string with five of your favourite songs (title, artist, minutes) and load it with `csv.DictReader`. Print the shape and the first two rows.",
+          "Core: convert the minutes column to `float` and print the total listening time and the longest song.",
+          "Core: write an `inspect(rows)` function that prints the shape, each column's number of unique values and how many cells are empty.",
+          "Stretch: take a JSON string with a list of orders, each with a nested list of items, and flatten it into one row per item with the order id repeated. Print the result as a table and as JSON."
+        ],
+        "es": [
+          "Calentamiento: escribe una cadena CSV con cinco de tus canciones favoritas (título, artista, minutos) y cárgala con `csv.DictReader`. Imprime la forma y las dos primeras filas.",
+          "Núcleo: convierte la columna de minutos a `float` e imprime el tiempo total de escucha y la canción más larga.",
+          "Núcleo: escribe una función `inspect(rows)` que imprima la forma, la cantidad de valores únicos de cada columna y cuántas celdas están vacías.",
+          "Extensión: toma una cadena JSON con una lista de pedidos, cada uno con una lista anidada de artículos, y aplánala en una fila por artículo con el id del pedido repetido. Imprime el resultado como tabla y como JSON."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is `\"25\" > \"100\"` true, and what must you do before comparing CSV values as numbers?",
+          "What does `csv.DictReader` give you that `line.split(\",\")` does not?",
+          "Name three things you check when you open a dataset for the first time, and what problem each one can reveal."
+        ],
+        "es": [
+          "¿Por qué `\"25\" > \"100\"` es verdadero, y qué debes hacer antes de comparar valores de un CSV como números?",
+          "¿Qué te da `csv.DictReader` que `linea.split(\",\")` no te da?",
+          "Nombra tres cosas que revisas cuando abres un conjunto de datos por primera vez y qué problema puede revelar cada una."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Tabular Data",
+            "es": "Datos tabulares"
+          },
+          "definition": {
+            "en": "Data arranged as a table: each row is one record (a sale, a person, a day) and each column is one field that every record has (date, name, price). The shape of a table is its number of rows by its number of columns. In plain Python a table is usually a list of dictionaries, one per row.",
+            "es": "Datos organizados como tabla: cada fila es un registro (una venta, una persona, un día) y cada columna es un campo que tienen todos los registros (fecha, nombre, precio). La forma de una tabla es su número de filas por su número de columnas. En Python puro una tabla suele ser una lista de diccionarios, uno por fila."
+          }
+        },
+        {
+          "term": {
+            "en": "Reading CSV Files",
+            "es": "Leer archivos CSV"
+          },
+          "definition": {
+            "en": "CSV (comma-separated values) stores a table as plain text, one row per line with values separated by commas and an optional header line. Python's `csv` module reads it correctly, including quoted values that contain commas: `csv.reader` gives each row as a list and `csv.DictReader` as a dict keyed by the header.",
+            "es": "CSV (valores separados por comas) guarda una tabla como texto plano, una fila por línea con los valores separados por comas y una línea de encabezado opcional. El módulo `csv` de Python lo lee correctamente, incluso los valores entre comillas que contienen comas: `csv.reader` da cada fila como lista y `csv.DictReader` como diccionario con las claves del encabezado."
+          }
+        },
+        {
+          "term": {
+            "en": "Data Types and Conversion",
+            "es": "Tipos de datos y conversión"
+          },
+          "definition": {
+            "en": "Each column has a real type: whole numbers (`int`), decimals (`float`), text (`str`), yes/no (`bool`) or dates. Values read from text files arrive as strings, so you convert them with `int()`, `float()` or a comparison like `value == \"yes\"`. A value that cannot be converted raises `ValueError`.",
+            "es": "Cada columna tiene un tipo real: números enteros (`int`), decimales (`float`), texto (`str`), sí/no (`bool`) o fechas. Los valores leídos de archivos de texto llegan como cadenas, así que los conviertes con `int()`, `float()` o una comparación como `valor == \"yes\"`. Un valor que no se puede convertir lanza `ValueError`."
+          }
+        },
+        {
+          "term": {
+            "en": "Inspecting a Dataset",
+            "es": "Inspeccionar un conjunto de datos"
+          },
+          "definition": {
+            "en": "The first look at new data, before any analysis: its shape, its column names, the first few rows, the unique values in each column, how many cells are empty and the minimum and maximum of numeric columns. Inspection finds typos, missing values, duplicates and wrong types early.",
+            "es": "La primera mirada a datos nuevos, antes de cualquier análisis: su forma, los nombres de sus columnas, las primeras filas, los valores únicos de cada columna, cuántas celdas están vacías y el mínimo y el máximo de las columnas numéricas. La inspección encuentra errores de tipeo, valores faltantes, duplicados y tipos incorrectos desde el principio."
+          }
+        },
+        {
+          "term": {
+            "en": "JSON Data",
+            "es": "Datos JSON"
+          },
+          "definition": {
+            "en": "JSON (JavaScript Object Notation) is a text format for structured data made of objects `{...}`, arrays `[...]`, strings, numbers, `true`, `false` and `null`. Web APIs and many apps use it. In Python, `json.loads(text)` turns it into dicts and lists, and `json.dumps(data)` turns Python data back into JSON text.",
+            "es": "JSON (JavaScript Object Notation) es un formato de texto para datos estructurados hecho de objetos `{...}`, arreglos `[...]`, cadenas, números, `true`, `false` y `null`. Lo usan las APIs web y muchas aplicaciones. En Python, `json.loads(texto)` lo convierte en diccionarios y listas, y `json.dumps(datos)` convierte datos de Python de nuevo en texto JSON."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Python docs: csv — CSV file reading and writing",
+            "es": "Documentación de Python: csv, lectura y escritura de archivos CSV"
+          },
+          "url": "https://docs.python.org/3/library/csv.html"
+        },
+        {
+          "label": {
+            "en": "Python docs: json — JSON encoder and decoder",
+            "es": "Documentación de Python: json, codificador y decodificador de JSON"
+          },
+          "url": "https://docs.python.org/3/library/json.html"
+        },
+        {
+          "label": {
+            "en": "Python for Everybody: Using Web Services (JSON lesson)",
+            "es": "Python para todos: usar servicios web (lección de JSON)"
+          },
+          "url": "https://www.py4e.com/lessons/servces"
+        },
+        {
+          "label": {
+            "en": "Hadley Wickham: Tidy Data (the classic paper on rows and columns)",
+            "es": "Hadley Wickham: Tidy Data (el artículo clásico sobre filas y columnas)"
+          },
+          "url": "https://vita.had.co.nz/papers/tidy-data.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A CSV row is read with `csv.DictReader`. What is the type of `row[\"price\"]` when the file contains `3.50`?",
+            "es": "Se lee una fila de CSV con `csv.DictReader`. ¿De qué tipo es `row[\"price\"]` cuando el archivo contiene `3.50`?"
+          },
+          "options": {
+            "en": [
+              "`float`",
+              "`str`",
+              "`int`",
+              "`Decimal`"
+            ],
+            "es": [
+              "`float`",
+              "`str`",
+              "`int`",
+              "`Decimal`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The `csv` module never guesses types: every value is a string, so you convert it yourself with `float(row[\"price\"])`.",
+            "es": "El módulo `csv` nunca adivina tipos: cada valor es una cadena, así que lo conviertes tú con `float(row[\"price\"])`."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `'\"Lopez, Carla\",math,85'.split(\",\")` return?",
+            "es": "¿Qué devuelve `'\"Lopez, Carla\",math,85'.split(\",\")`?"
+          },
+          "options": {
+            "en": [
+              "`['Lopez, Carla', 'math', '85']`",
+              "`['\"Lopez', ' Carla\"', 'math', '85']`",
+              "`['Lopez Carla', 'math', '85']`",
+              "An error"
+            ],
+            "es": [
+              "`['Lopez, Carla', 'math', '85']`",
+              "`['\"Lopez', ' Carla\"', 'math', '85']`",
+              "`['Lopez Carla', 'math', '85']`",
+              "Un error"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`split` knows nothing about quotes, so the comma inside the name splits it in two. The `csv` module respects the quotes and returns three fields.",
+            "es": "`split` no sabe nada de comillas, así que la coma dentro del nombre lo parte en dos. El módulo `csv` respeta las comillas y devuelve tres campos."
+          }
+        },
+        {
+          "question": {
+            "en": "A column holds `\"yes\"` and `\"no\"`. Which line converts it to a boolean correctly?",
+            "es": "Una columna contiene `\"yes\"` y `\"no\"`. ¿Qué línea la convierte correctamente a booleano?"
+          },
+          "options": {
+            "en": [
+              "`bool(value)`",
+              "`value == \"yes\"`",
+              "`int(value)`",
+              "`value is True`"
+            ],
+            "es": [
+              "`bool(value)`",
+              "`value == \"yes\"`",
+              "`int(value)`",
+              "`value is True`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`bool` of any non-empty string is `True`, including `\"no\"`. Comparing with `\"yes\"` gives `True` only for yes.",
+            "es": "`bool` de cualquier cadena no vacía es `True`, incluso `\"no\"`. Comparar con `\"yes\"` da `True` solo para yes."
+          }
+        },
+        {
+          "question": {
+            "en": "A dataset has 120 rows and 7 columns. How is its shape usually written?",
+            "es": "Un conjunto de datos tiene 120 filas y 7 columnas. ¿Cómo se escribe normalmente su forma?"
+          },
+          "options": {
+            "en": [
+              "7 x 120",
+              "120 x 7",
+              "840",
+              "120 + 7"
+            ],
+            "es": [
+              "7 x 120",
+              "120 x 7",
+              "840",
+              "120 + 7"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Shape is rows by columns: 120 x 7. It is the first thing to check, because a wrong number of rows often means a bad load or duplicates.",
+            "es": "La forma es filas por columnas: 120 x 7. Es lo primero que se revisa, porque un número incorrecto de filas suele indicar una mala carga o duplicados."
+          }
+        },
+        {
+          "question": {
+            "en": "Why print the unique values of a text column like `city` before analysing it?",
+            "es": "¿Por qué imprimir los valores únicos de una columna de texto como `city` antes de analizarla?"
+          },
+          "options": {
+            "en": [
+              "To sort the rows faster",
+              "To spot spellings like `Lima`, `lima` and `Lima ` that should be one category",
+              "Because `csv` requires it",
+              "To convert it to numbers"
+            ],
+            "es": [
+              "Para ordenar las filas más rápido",
+              "Para detectar escrituras como `Lima`, `lima` y `Lima ` que deberían ser una sola categoría",
+              "Porque `csv` lo exige",
+              "Para convertirla en números"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Unique values show every distinct spelling at once. Variants of the same category would otherwise be counted as different groups.",
+            "es": "Los valores únicos muestran todas las escrituras distintas a la vez. Si no, las variantes de una misma categoría se contarían como grupos diferentes."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `json.loads('{\"temp\": 17.5, \"tags\": []}')[\"temp\"]` return?",
+            "es": "¿Qué devuelve `json.loads('{\"temp\": 17.5, \"tags\": []}')[\"temp\"]`?"
+          },
+          "options": {
+            "en": [
+              "The string `\"17.5\"`",
+              "The float `17.5`",
+              "The int `17`",
+              "A `KeyError`"
+            ],
+            "es": [
+              "La cadena `\"17.5\"`",
+              "El float `17.5`",
+              "El int `17`",
+              "Un `KeyError`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Unlike CSV, JSON has number types, so `json.loads` gives back a real `float` with no conversion needed.",
+            "es": "A diferencia de CSV, JSON tiene tipos numéricos, así que `json.loads` devuelve un `float` real sin necesidad de convertir."
+          }
+        }
+      ]
+    },
+    "da-cleaning": {
+      "minutes": 100,
+      "prerequisites": [
+        "da-loading"
+      ],
+      "whyItMatters": {
+        "en": "Real data is typed by people and exported by different systems, so it arrives with empty cells, prices like `$1,250.00`, dates in two formats, the same sign-up entered twice and `Lima`, `lima` and `LIMA ` as three different cities. Analysts often say most of their time goes into cleaning, and it is time well spent: every chart and average after this point is only as good as the rows behind it.",
+        "es": "Los datos reales los escriben personas y los exportan sistemas distintos, así que llegan con celdas vacías, precios como `$1,250.00`, fechas en dos formatos, la misma inscripción registrada dos veces y `Lima`, `lima` y `LIMA ` como tres ciudades distintas. Los analistas suelen decir que la mayor parte de su tiempo se va en limpiar, y es tiempo bien invertido: cada gráfica y cada promedio después de este punto vale lo mismo que las filas que tiene detrás."
+      },
+      "objectives": {
+        "en": [
+          "Detect missing values in their different spellings, represent them as `None`, and choose between dropping, skipping and filling them.",
+          "Parse numbers that contain currency symbols, thousands separators or suffixes, and parse dates with `datetime.strptime` and an explicit format.",
+          "Remove exact duplicate rows and duplicates by key, keeping the first record and reporting conflicts.",
+          "Normalise text with `strip`, `lower`, collapsing inner spaces and a mapping of known typos, so each category has one spelling.",
+          "Validate rows against range and allowed-value rules and flag outliers with the 1.5 x IQR rule."
+        ],
+        "es": [
+          "Detectar valores faltantes en sus distintas formas de escribirse, representarlos como `None` y elegir entre descartarlos, omitirlos o rellenarlos.",
+          "Interpretar números que contienen símbolos de moneda, separadores de miles o sufijos, e interpretar fechas con `datetime.strptime` y un formato explícito.",
+          "Eliminar filas duplicadas exactas y duplicados por clave, conservando el primer registro e informando los conflictos.",
+          "Normalizar texto con `strip`, `lower`, colapsando espacios internos y con un mapa de errores conocidos, para que cada categoría tenga una sola escritura.",
+          "Validar filas con reglas de rango y de valores permitidos y señalar valores atípicos con la regla de 1.5 x IQR."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Loading CSV data into a list of dicts (Loading and Inspecting Data)",
+          "String methods such as `strip`, `lower` and `replace`"
+        ],
+        "es": [
+          "Cargar datos CSV en una lista de diccionarios (Cargar e inspeccionar datos)",
+          "Métodos de cadenas como `strip`, `lower` y `replace`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Represent \"no value\" as `None`, never as `0` or an empty string, so it cannot be mistaken for a real measurement; then decide per analysis whether to drop, skip or fill.",
+          "Strip symbols before converting numbers (`$`, `,`, `%`), and always give `strptime` the exact date format, especially when day and month could be swapped.",
+          "Decide what makes two rows \"the same\" (the whole row, or a key like an order id) before removing duplicates, and report conflicts rather than silently picking one.",
+          "Normalise categories with one function (`strip`, `lower`, collapse spaces, map known typos) and apply it to every row.",
+          "Write validation rules as small functions and keep the rejected rows with a reason; an outlier is a question to investigate, not an automatic delete."
+        ],
+        "es": [
+          "Representa \"sin valor\" como `None`, nunca como `0` ni como cadena vacía, para que no se confunda con una medición real; luego decide en cada análisis si descartar, omitir o rellenar.",
+          "Quita los símbolos antes de convertir números (`$`, `,`, `%`), y dale siempre a `strptime` el formato exacto de la fecha, sobre todo cuando el día y el mes podrían estar invertidos.",
+          "Decide qué hace que dos filas sean \"la misma\" (la fila completa o una clave como el id del pedido) antes de quitar duplicados, e informa los conflictos en vez de elegir uno en silencio.",
+          "Normaliza las categorías con una sola función (`strip`, `lower`, colapsar espacios, mapear errores conocidos) y aplícala a todas las filas.",
+          "Escribe las reglas de validación como funciones pequeñas y guarda las filas rechazadas con un motivo; un valor atípico es una pregunta para investigar, no algo que se borra automáticamente."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Replacing missing values with `0`, which drags averages down and turns \"unknown\" into a real-looking measurement.",
+          "Parsing `03/02/2024` without knowing whether it is March 2 or February 3; the wrong format gives valid but wrong dates, with no error.",
+          "Cleaning text with `strip()` alone and expecting `\"New   York\"` to match `\"New York\"`: `strip` only removes spaces at the ends.",
+          "Deleting every outlier automatically, which can throw away the most important rows (a real record sale, a real cold day)."
+        ],
+        "es": [
+          "Reemplazar los valores faltantes por `0`, lo que baja los promedios y convierte \"desconocido\" en una medición que parece real.",
+          "Interpretar `03/02/2024` sin saber si es 2 de marzo o 3 de febrero; el formato equivocado da fechas válidas pero incorrectas, sin ningún error.",
+          "Limpiar texto solo con `strip()` y esperar que `\"New   York\"` coincida con `\"New York\"`: `strip` solo quita los espacios de los extremos.",
+          "Borrar automáticamente todos los valores atípicos, lo que puede eliminar las filas más importantes (una venta récord real, un día frío real)."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: given a list of scores as strings with some `\"\"` and `\"N/A\"`, convert it to a list of ints with `None` for missing values and print how many are missing.",
+          "Core: write `parse_price(text)` that handles `\"$1,250.00\"`, `\"980\"` and `\" 12.50 \"`, and use it to total a price column.",
+          "Core: clean a list of city names typed by users so that every spelling of the same city becomes one title-case name, then count each city.",
+          "Stretch: build a `clean(rows)` function for a small sign-up CSV that fixes names and dates, removes duplicate sign-ups by email, rejects ages outside 5-100 and returns the clean rows plus a list of problems."
+        ],
+        "es": [
+          "Calentamiento: dada una lista de calificaciones como cadenas con algunos `\"\"` y `\"N/A\"`, conviértela en una lista de enteros con `None` para los faltantes e imprime cuántos faltan.",
+          "Núcleo: escribe `parse_price(texto)` que maneje `\"$1,250.00\"`, `\"980\"` y `\" 12.50 \"`, y úsala para totalizar una columna de precios.",
+          "Núcleo: limpia una lista de nombres de ciudades escritos por usuarios para que todas las escrituras de la misma ciudad se vuelvan un solo nombre con mayúscula inicial, y luego cuenta cada ciudad.",
+          "Extensión: construye una función `clean(rows)` para un pequeño CSV de inscripciones que arregle nombres y fechas, quite inscripciones duplicadas por correo, rechace edades fuera de 5-100 y devuelva las filas limpias junto con una lista de problemas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is `None` a better marker for a missing score than `0`?",
+          "A date column contains `04/05/2024`. What do you need to know before parsing it, and why does Python not warn you if you guess wrong?",
+          "What is the difference between removing exact duplicates and removing duplicates by key, and when does it matter?"
+        ],
+        "es": [
+          "¿Por qué `None` es mejor marca que `0` para una calificación faltante?",
+          "Una columna de fechas contiene `04/05/2024`. ¿Qué necesitas saber antes de interpretarla, y por qué Python no te avisa si adivinas mal?",
+          "¿Cuál es la diferencia entre quitar duplicados exactos y quitar duplicados por clave, y cuándo importa?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Missing Values",
+            "es": "Valores faltantes"
+          },
+          "definition": {
+            "en": "Cells with no real value, which appear as empty strings, `N/A`, `null`, `-` and similar. In Python they are best stored as `None`. You then either drop the incomplete rows, skip the missing values in each calculation, or fill (impute) them with a value such as the column median, and say which you did.",
+            "es": "Celdas sin un valor real, que aparecen como cadenas vacías, `N/A`, `null`, `-` y similares. En Python conviene guardarlas como `None`. Luego descartas las filas incompletas, omites los valores faltantes en cada cálculo o los rellenas (imputas) con un valor como la mediana de la columna, y dices cuál de las tres hiciste."
+          }
+        },
+        {
+          "term": {
+            "en": "Fixing Types and Formats",
+            "es": "Corregir tipos y formatos"
+          },
+          "definition": {
+            "en": "Turning text that humans wrote into real values: removing currency symbols, thousands separators and units before `float()`, and parsing dates with `datetime.strptime(text, format)` where the format (like `%d/%m/%Y`) says exactly where the day, month and year are.",
+            "es": "Convertir el texto que escribieron personas en valores reales: quitar símbolos de moneda, separadores de miles y unidades antes de `float()`, e interpretar fechas con `datetime.strptime(texto, formato)`, donde el formato (como `%d/%m/%Y`) dice exactamente dónde están el día, el mes y el año."
+          }
+        },
+        {
+          "term": {
+            "en": "Duplicates",
+            "es": "Duplicados"
+          },
+          "definition": {
+            "en": "Rows that describe the same record more than once. Exact duplicates are identical in every column; duplicates by key share an identifier (an order id, an email) even if other columns differ. Removing them keeps each record once so counts and totals are not inflated.",
+            "es": "Filas que describen el mismo registro más de una vez. Los duplicados exactos son idénticos en todas las columnas; los duplicados por clave comparten un identificador (un id de pedido, un correo) aunque otras columnas difieran. Quitarlos deja cada registro una sola vez para que los conteos y totales no se inflen."
+          }
+        },
+        {
+          "term": {
+            "en": "Text Cleanup",
+            "es": "Limpieza de texto"
+          },
+          "definition": {
+            "en": "Making text values consistent so that equal things compare equal: trimming outer spaces with `strip`, using one case with `lower`, collapsing repeated inner spaces, removing unwanted characters and mapping known typos or synonyms to one standard label.",
+            "es": "Hacer que los valores de texto sean consistentes para que las cosas iguales se comparen como iguales: recortar los espacios exteriores con `strip`, usar un solo tipo de letra con `lower`, colapsar espacios internos repetidos, quitar caracteres no deseados y mapear errores conocidos o sinónimos a una etiqueta estándar."
+          }
+        },
+        {
+          "term": {
+            "en": "Validating Data",
+            "es": "Validar datos"
+          },
+          "definition": {
+            "en": "Checking each row against rules that real data must follow, such as a value inside a range, a category from an allowed list or a required field present, and keeping the failures with a reason. Outliers are values far from the rest; the 1.5 x IQR rule flags values below Q1 - 1.5 x IQR or above Q3 + 1.5 x IQR.",
+            "es": "Revisar cada fila con reglas que los datos reales deben cumplir, como un valor dentro de un rango, una categoría de una lista permitida o un campo obligatorio presente, y guardar los fallos con un motivo. Los valores atípicos son valores lejanos al resto; la regla de 1.5 x IQR señala los valores menores que Q1 - 1.5 x IQR o mayores que Q3 + 1.5 x IQR."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Python docs: datetime — strftime and strptime format codes",
+            "es": "Documentación de Python: datetime, códigos de formato de strftime y strptime"
+          },
+          "url": "https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes"
+        },
+        {
+          "label": {
+            "en": "Python docs: String methods",
+            "es": "Documentación de Python: métodos de cadenas"
+          },
+          "url": "https://docs.python.org/3/library/stdtypes.html#string-methods"
+        },
+        {
+          "label": {
+            "en": "Python docs: statistics.quantiles",
+            "es": "Documentación de Python: statistics.quantiles"
+          },
+          "url": "https://docs.python.org/3/library/statistics.html#statistics.quantiles"
+        },
+        {
+          "label": {
+            "en": "Khan Academy: Identifying outliers with the 1.5 x IQR rule",
+            "es": "Khan Academy: identificar valores atípicos con la regla de 1.5 x IQR"
+          },
+          "url": "https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data/box-whisker-plots/a/identifying-outliers-iqr-rule"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Quiz scores are `[8, None, 6]` where `None` is a missing score. What is the most honest average to report?",
+            "es": "Las calificaciones son `[8, None, 6]`, donde `None` es una calificación faltante. ¿Cuál es el promedio más honesto para informar?"
+          },
+          "options": {
+            "en": [
+              "4.67, counting the missing score as 0",
+              "7.0 from the two known scores, saying one is missing",
+              "8, the first score",
+              "You cannot compute any average"
+            ],
+            "es": [
+              "4.67, contando la faltante como 0",
+              "7.0 con las dos conocidas, diciendo que falta una",
+              "8, la primera calificación",
+              "No se puede calcular ningún promedio"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Treating missing as 0 invents a terrible score. Averaging the known values and reporting that one is missing is accurate and transparent.",
+            "es": "Tratar el faltante como 0 inventa una calificación pésima. Promediar los valores conocidos e informar que falta uno es exacto y transparente."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `float(\"$1,250.00\".replace(\"$\", \"\").replace(\",\", \"\"))` return?",
+            "es": "¿Qué devuelve `float(\"$1,250.00\".replace(\"$\", \"\").replace(\",\", \"\"))`?"
+          },
+          "options": {
+            "en": [
+              "`1.25`",
+              "`1250.0`",
+              "`125000.0`",
+              "A `ValueError`"
+            ],
+            "es": [
+              "`1.25`",
+              "`1250.0`",
+              "`125000.0`",
+              "Un `ValueError`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Removing `$` and the thousands separator leaves `\"1250.00\"`, which `float` reads as `1250.0`.",
+            "es": "Al quitar `$` y el separador de miles queda `\"1250.00\"`, que `float` lee como `1250.0`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which format parses `\"09/03/2024\"` as 9 March 2024?",
+            "es": "¿Qué formato interpreta `\"09/03/2024\"` como 9 de marzo de 2024?"
+          },
+          "options": {
+            "en": [
+              "`%m/%d/%Y`",
+              "`%d/%m/%Y`",
+              "`%Y-%m-%d`",
+              "`%d-%m-%y`"
+            ],
+            "es": [
+              "`%m/%d/%Y`",
+              "`%d/%m/%Y`",
+              "`%Y-%m-%d`",
+              "`%d-%m-%y`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`%d` is the day and `%m` the month, in the order they appear. `%m/%d/%Y` would also succeed but give 3 September, with no error.",
+            "es": "`%d` es el día y `%m` el mes, en el orden en que aparecen. `%m/%d/%Y` también funcionaría, pero daría 3 de septiembre, sin ningún error."
+          }
+        },
+        {
+          "question": {
+            "en": "Two rows have order id 102 with totals 14.5 and 15.0. What is the best cleaning step?",
+            "es": "Dos filas tienen el id de pedido 102 con totales 14.5 y 15.0. ¿Cuál es el mejor paso de limpieza?"
+          },
+          "options": {
+            "en": [
+              "Keep both, they are different rows",
+              "Add them to 29.5",
+              "Keep one by a clear rule and report the conflict so someone can check it",
+              "Delete both silently"
+            ],
+            "es": [
+              "Conservar ambas, son filas distintas",
+              "Sumarlas en 29.5",
+              "Conservar una con una regla clara e informar el conflicto para que alguien lo revise",
+              "Borrar ambas en silencio"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "They are a duplicate by key that disagrees. Keeping one by a stated rule avoids double counting, and reporting the conflict keeps the data honest.",
+            "es": "Son un duplicado por clave que no coincide. Conservar una con una regla declarada evita contar doble, e informar el conflicto mantiene la honestidad de los datos."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `\" Hot  Chocolate \".strip().lower()` give?",
+            "es": "¿Qué da `\" Hot  Chocolate \".strip().lower()`?"
+          },
+          "options": {
+            "en": [
+              "`'hot chocolate'`",
+              "`'hot  chocolate'`",
+              "`'Hot Chocolate'`",
+              "`'hotchocolate'`"
+            ],
+            "es": [
+              "`'hot chocolate'`",
+              "`'hot  chocolate'`",
+              "`'Hot Chocolate'`",
+              "`'hotchocolate'`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`strip` removes only the outer spaces, so the double space inside stays. `\" \".join(text.split())` collapses it.",
+            "es": "`strip` solo quita los espacios exteriores, así que el doble espacio interno se queda. `\" \".join(texto.split())` lo colapsa."
+          }
+        },
+        {
+          "question": {
+            "en": "With Q1 = 20 and Q3 = 30, which values does the 1.5 x IQR rule flag as outliers?",
+            "es": "Con Q1 = 20 y Q3 = 30, ¿qué valores señala como atípicos la regla de 1.5 x IQR?"
+          },
+          "options": {
+            "en": [
+              "Below 20 or above 30",
+              "Below 5 or above 45",
+              "Below 15 or above 35",
+              "Only negative values"
+            ],
+            "es": [
+              "Menores que 20 o mayores que 30",
+              "Menores que 5 o mayores que 45",
+              "Menores que 15 o mayores que 35",
+              "Solo los valores negativos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "IQR = 30 - 20 = 10, so the fences are 20 - 15 = 5 and 30 + 15 = 45. Values outside 5..45 are flagged for a closer look.",
+            "es": "IQR = 30 - 20 = 10, así que los límites son 20 - 15 = 5 y 30 + 15 = 45. Los valores fuera de 5..45 se señalan para revisarlos con más cuidado."
+          }
+        }
+      ]
+    },
+    "da-summarising": {
+      "minutes": 110,
+      "prerequisites": [
+        "da-cleaning"
+      ],
+      "whyItMatters": {
+        "en": "Nobody reads ten thousand rows. People ask questions: what is a typical order, which product sells most, which region is growing, who is in the top five. Summaries answer those questions in a few numbers, and grouping answers them for every category at once. These same ideas are what SQL's `GROUP BY`, spreadsheet pivot tables and pandas' `groupby` do, so learning them in plain Python means you understand what those tools compute.",
+        "es": "Nadie lee diez mil filas. Las personas hacen preguntas: cuál es un pedido típico, qué producto se vende más, qué región está creciendo, quiénes están entre los cinco mejores. Los resúmenes responden esas preguntas con pocos números, y agrupar las responde para todas las categorías a la vez. Estas mismas ideas son lo que hacen el `GROUP BY` de SQL, las tablas dinámicas de las hojas de cálculo y el `groupby` de pandas, así que aprenderlas en Python puro significa entender qué calculan esas herramientas."
+      },
+      "objectives": {
+        "en": [
+          "Compute and interpret mean, median, mode, range, standard deviation and quartiles with the `statistics` module, and choose median over mean when outliers are present.",
+          "Count values with `collections.Counter`, find the most common ones and turn counts into shares.",
+          "Group rows by one or two keys with `defaultdict(list)` or `defaultdict(int)` and summarise each group.",
+          "Sort records with `sorted(key=...)`, break ties with a tuple key, take top-N and bottom-N slices and assign ranks that handle ties.",
+          "Build a pivot table of counts or means and use row percentages and percentage points to compare groups of different sizes."
+        ],
+        "es": [
+          "Calcular e interpretar la media, la mediana, la moda, el rango, la desviación estándar y los cuartiles con el módulo `statistics`, y elegir la mediana en lugar de la media cuando hay valores atípicos.",
+          "Contar valores con `collections.Counter`, encontrar los más comunes y convertir conteos en proporciones.",
+          "Agrupar filas por una o dos claves con `defaultdict(list)` o `defaultdict(int)` y resumir cada grupo.",
+          "Ordenar registros con `sorted(key=...)`, desempatar con una clave de tupla, tomar los N primeros y los N últimos y asignar posiciones que manejen empates.",
+          "Construir una tabla dinámica de conteos o promedios y usar porcentajes por fila y puntos porcentuales para comparar grupos de distinto tamaño."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Clean data as a list of dicts with converted types (Cleaning Data)",
+          "Dictionaries, `sorted` and f-string number formatting"
+        ],
+        "es": [
+          "Datos limpios como lista de diccionarios con tipos convertidos (Limpiar datos)",
+          "Diccionarios, `sorted` y formato de números con f-strings"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The mean is pulled by extreme values and the median is not; report the median (or both) for skewed data like prices, salaries and wait times.",
+          "Standard deviation measures spread: two groups can share a mean and be completely different in how consistent they are.",
+          "Grouping is split, apply, combine: put each row in its group (`defaultdict(list)`), apply a summary to each list, then combine the results into a table.",
+          "`sorted(rows, key=lambda r: (-r[\"score\"], r[\"name\"]))` ranks high to low and breaks ties alphabetically; slicing `[:n]` gives the top N.",
+          "Compare groups of different sizes with percentages, not raw counts, and say \"percentage points\" for a difference between two percentages."
+        ],
+        "es": [
+          "La media se deja arrastrar por los valores extremos y la mediana no; informa la mediana (o ambas) con datos sesgados como precios, salarios y tiempos de espera.",
+          "La desviación estándar mide la dispersión: dos grupos pueden tener la misma media y ser completamente distintos en qué tan consistentes son.",
+          "Agrupar es dividir, aplicar y combinar: pon cada fila en su grupo (`defaultdict(list)`), aplica un resumen a cada lista y combina los resultados en una tabla.",
+          "`sorted(rows, key=lambda r: (-r[\"score\"], r[\"name\"]))` ordena de mayor a menor y desempata alfabéticamente; la rebanada `[:n]` da los N primeros.",
+          "Compara grupos de distinto tamaño con porcentajes, no con conteos crudos, y di \"puntos porcentuales\" para la diferencia entre dos porcentajes."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reporting only the mean of skewed data: one 71-minute delivery makes the \"average\" delivery look slow even though most took about 25 minutes.",
+          "Calling `statistics.mean` or `max` on an empty group, which raises an error; check that each group has values first.",
+          "Comparing raw counts between groups of different sizes, so the biggest group always looks \"best\".",
+          "Using `list.sort()` and then trying to use its return value: it returns `None`. Use `sorted(...)` when you need the result."
+        ],
+        "es": [
+          "Informar solo la media de datos sesgados: una entrega de 71 minutos hace que la entrega \"promedio\" parezca lenta aunque la mayoría tardó unos 25 minutos.",
+          "Llamar a `statistics.mean` o a `max` sobre un grupo vacío, lo que lanza un error; revisa primero que cada grupo tenga valores.",
+          "Comparar conteos crudos entre grupos de distinto tamaño, de modo que el grupo más grande siempre parece \"el mejor\".",
+          "Usar `list.sort()` y luego intentar usar lo que devuelve: devuelve `None`. Usa `sorted(...)` cuando necesites el resultado."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for a list of 10 daily step counts, print the mean, median, minimum, maximum and standard deviation, and say in one sentence what is typical.",
+          "Core: use `Counter` to find the three most common words in a paragraph, ignoring case, and print each with its share of all words.",
+          "Core: given sales rows with `region` and `amount`, print a table with the count, total and average per region, sorted by total.",
+          "Stretch: build a pivot table of average score by class (rows) and subject (columns) from a small results CSV, then add a row-percentage table of grades A-D per class."
+        ],
+        "es": [
+          "Calentamiento: para una lista de 10 conteos diarios de pasos, imprime la media, la mediana, el mínimo, el máximo y la desviación estándar, y di en una oración qué es lo típico.",
+          "Núcleo: usa `Counter` para encontrar las tres palabras más comunes de un párrafo, sin distinguir mayúsculas, e imprime cada una con su proporción sobre el total de palabras.",
+          "Núcleo: dadas filas de ventas con `region` y `amount`, imprime una tabla con la cantidad, el total y el promedio por región, ordenada por total.",
+          "Extensión: construye una tabla dinámica del promedio de calificaciones por clase (filas) y materia (columnas) a partir de un pequeño CSV de resultados, y luego agrega una tabla de porcentajes por fila de las notas A-D de cada clase."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "When would you report the median instead of the mean, and why?",
+          "What do the three steps of split, apply, combine mean when you group rows by region?",
+          "A class went from 20% to 25% passing. Why is it wrong to call that a 5% increase?"
+        ],
+        "es": [
+          "¿Cuándo informarías la mediana en lugar de la media, y por qué?",
+          "¿Qué significan los tres pasos de dividir, aplicar y combinar cuando agrupas filas por región?",
+          "Una clase pasó de 20% a 25% de aprobados. ¿Por qué está mal decir que fue un aumento del 5%?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Descriptive Statistics",
+            "es": "Estadística descriptiva"
+          },
+          "definition": {
+            "en": "Numbers that summarise a list of values. Centre: the mean (sum divided by count), the median (middle value when sorted) and the mode (most common value). Spread: the range (min to max), the standard deviation (typical distance from the mean) and quartiles, which split sorted data into four equal parts.",
+            "es": "Números que resumen una lista de valores. Centro: la media (suma dividida entre la cantidad), la mediana (valor del medio al ordenar) y la moda (valor más común). Dispersión: el rango (del mínimo al máximo), la desviación estándar (distancia típica a la media) y los cuartiles, que dividen los datos ordenados en cuatro partes iguales."
+          }
+        },
+        {
+          "term": {
+            "en": "Counting with Counter",
+            "es": "Contar con Counter"
+          },
+          "definition": {
+            "en": "`collections.Counter` is a dictionary that counts how many times each value appears: `Counter([\"a\", \"b\", \"a\"])` gives `{\"a\": 2, \"b\": 1}`. Missing keys count as 0, `most_common(n)` returns the n largest counts, `total()` the sum of all counts, and two Counters can be added.",
+            "es": "`collections.Counter` es un diccionario que cuenta cuántas veces aparece cada valor: `Counter([\"a\", \"b\", \"a\"])` da `{\"a\": 2, \"b\": 1}`. Las claves inexistentes cuentan 0, `most_common(n)` devuelve los n conteos mayores, `total()` la suma de todos los conteos, y dos Counter se pueden sumar."
+          }
+        },
+        {
+          "term": {
+            "en": "Grouping Data",
+            "es": "Agrupar datos"
+          },
+          "definition": {
+            "en": "Splitting rows into groups that share a key (a region, a subject), applying a summary to each group (count, total, mean) and combining the results into one table. In plain Python, `collections.defaultdict(list)` collects each group's values without having to create the empty list first.",
+            "es": "Dividir las filas en grupos que comparten una clave (una región, una materia), aplicar un resumen a cada grupo (cantidad, total, promedio) y combinar los resultados en una tabla. En Python puro, `collections.defaultdict(list)` reúne los valores de cada grupo sin tener que crear antes la lista vacía."
+          }
+        },
+        {
+          "term": {
+            "en": "Sorting and Ranking",
+            "es": "Ordenar y clasificar"
+          },
+          "definition": {
+            "en": "Putting records in order by a value with `sorted(rows, key=...)`, highest first with `reverse=True`, and taking the first N for a top-N list. Ties are broken with a tuple key such as `(-score, name)`, and ranks can let tied records share a place (1, 1, 3).",
+            "es": "Poner los registros en orden según un valor con `sorted(rows, key=...)`, de mayor a menor con `reverse=True`, y tomar los N primeros para una lista de los N mejores. Los empates se resuelven con una clave de tupla como `(-puntaje, nombre)`, y las posiciones pueden permitir que los empatados compartan lugar (1, 1, 3)."
+          }
+        },
+        {
+          "term": {
+            "en": "Percentages and Pivot Tables",
+            "es": "Porcentajes y tablas dinámicas"
+          },
+          "definition": {
+            "en": "A pivot table summarises data with one category as rows and another as columns, with a count or average in each cell. Converting counts to percentages of each row (or of the total) makes groups of different sizes comparable. The difference between two percentages is measured in percentage points.",
+            "es": "Una tabla dinámica resume los datos con una categoría como filas y otra como columnas, con un conteo o un promedio en cada celda. Convertir los conteos en porcentajes de cada fila (o del total) hace comparables grupos de distinto tamaño. La diferencia entre dos porcentajes se mide en puntos porcentuales."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Python docs: statistics — Mathematical statistics functions",
+            "es": "Documentación de Python: statistics, funciones de estadística matemática"
+          },
+          "url": "https://docs.python.org/3/library/statistics.html"
+        },
+        {
+          "label": {
+            "en": "Python docs: collections (Counter and defaultdict)",
+            "es": "Documentación de Python: collections (Counter y defaultdict)"
+          },
+          "url": "https://docs.python.org/3/library/collections.html"
+        },
+        {
+          "label": {
+            "en": "Python docs: Sorting Techniques",
+            "es": "Documentación de Python: técnicas de ordenamiento"
+          },
+          "url": "https://docs.python.org/3/howto/sorting.html"
+        },
+        {
+          "label": {
+            "en": "Khan Academy: Summarizing quantitative data",
+            "es": "Khan Academy: resumir datos cuantitativos"
+          },
+          "url": "https://www.khanacademy.org/math/statistics-probability/summarizing-quantitative-data"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Delivery times are `[22, 24, 25, 25, 26, 71]`. Which statement is true?",
+            "es": "Los tiempos de entrega son `[22, 24, 25, 25, 26, 71]`. ¿Qué afirmación es verdadera?"
+          },
+          "options": {
+            "en": [
+              "The mean and the median are equal",
+              "The mean is above the median because of the 71",
+              "The median is above the mean",
+              "The mode is 71"
+            ],
+            "es": [
+              "La media y la mediana son iguales",
+              "La media está por encima de la mediana por el 71",
+              "La mediana está por encima de la media",
+              "La moda es 71"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The median is 25 and the mean is about 32.2: one slow delivery pulls the mean up, while the median only looks at the middle values.",
+            "es": "La mediana es 25 y la media es cerca de 32.2: una entrega lenta arrastra la media hacia arriba, mientras que la mediana solo mira los valores del medio."
+          }
+        },
+        {
+          "question": {
+            "en": "Shop A's waits are `[30, 31, 29, 30, 30]` and shop B's are `[10, 50, 20, 40, 30]`. What differs?",
+            "es": "Las esperas de la tienda A son `[30, 31, 29, 30, 30]` y las de la B son `[10, 50, 20, 40, 30]`. ¿Qué cambia?"
+          },
+          "options": {
+            "en": [
+              "The mean",
+              "The standard deviation",
+              "The number of values",
+              "Nothing"
+            ],
+            "es": [
+              "La media",
+              "La desviación estándar",
+              "La cantidad de valores",
+              "Nada"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Both means are 30, but B's values are far more spread out, so its standard deviation is much larger: B is less predictable.",
+            "es": "Ambas medias son 30, pero los valores de B están mucho más dispersos, así que su desviación estándar es mucho mayor: B es menos predecible."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `Counter([\"tea\", \"latte\", \"tea\"])[\"mocha\"]` return?",
+            "es": "¿Qué devuelve `Counter([\"tea\", \"latte\", \"tea\"])[\"mocha\"]`?"
+          },
+          "options": {
+            "en": [
+              "`None`",
+              "`0`",
+              "A `KeyError`",
+              "`1`"
+            ],
+            "es": [
+              "`None`",
+              "`0`",
+              "Un `KeyError`",
+              "`1`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A Counter treats missing keys as a count of 0 instead of raising `KeyError`, which makes counting code simpler.",
+            "es": "Un Counter trata las claves inexistentes como un conteo de 0 en vez de lanzar `KeyError`, lo que simplifica el código que cuenta."
+          }
+        },
+        {
+          "question": {
+            "en": "Why use `defaultdict(list)` when grouping?",
+            "es": "¿Por qué usar `defaultdict(list)` al agrupar?"
+          },
+          "options": {
+            "en": [
+              "It sorts the groups",
+              "It creates an empty list the first time a key is used, so `groups[key].append(x)` always works",
+              "It removes duplicates",
+              "It is required by `statistics`"
+            ],
+            "es": [
+              "Ordena los grupos",
+              "Crea una lista vacía la primera vez que se usa una clave, así `groups[key].append(x)` siempre funciona",
+              "Quita duplicados",
+              "Lo exige `statistics`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With a plain dict you must check whether the key exists and create the list first; `defaultdict(list)` does it for you.",
+            "es": "Con un diccionario común debes revisar si la clave existe y crear la lista primero; `defaultdict(list)` lo hace por ti."
+          }
+        },
+        {
+          "question": {
+            "en": "Which key sorts players by score from highest to lowest and breaks ties by name A to Z?",
+            "es": "¿Qué clave ordena a los jugadores por puntaje de mayor a menor y desempata por nombre de la A a la Z?"
+          },
+          "options": {
+            "en": [
+              "`key=lambda p: (p[\"score\"], p[\"name\"])`",
+              "`key=lambda p: (-p[\"score\"], p[\"name\"])`",
+              "`key=lambda p: p[\"name\"]`",
+              "`key=lambda p: -p[\"name\"]`"
+            ],
+            "es": [
+              "`key=lambda p: (p[\"score\"], p[\"name\"])`",
+              "`key=lambda p: (-p[\"score\"], p[\"name\"])`",
+              "`key=lambda p: p[\"name\"]`",
+              "`key=lambda p: -p[\"name\"]`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Tuples compare element by element. Negating the score puts high scores first, and the name breaks ties in normal alphabetical order.",
+            "es": "Las tuplas se comparan elemento por elemento. Negar el puntaje pone primero los más altos, y el nombre desempata en orden alfabético normal."
+          }
+        },
+        {
+          "question": {
+            "en": "Group A has 3 of 4 people using phones and group B has 30 of 100. Which comparison is fair?",
+            "es": "En el grupo A, 3 de 4 personas usan teléfono, y en el grupo B, 30 de 100. ¿Qué comparación es justa?"
+          },
+          "options": {
+            "en": [
+              "B uses phones more, 30 > 3",
+              "A uses phones more, 75% vs 30%",
+              "They are the same",
+              "You cannot compare groups of different sizes"
+            ],
+            "es": [
+              "B usa más el teléfono, 30 > 3",
+              "A usa más el teléfono, 75% contra 30%",
+              "Son iguales",
+              "No se pueden comparar grupos de distinto tamaño"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Raw counts reflect group size. Percentages of each group (75% vs 30%) compare the behaviour itself, though a group of 4 is a very small sample.",
+            "es": "Los conteos crudos reflejan el tamaño del grupo. Los porcentajes de cada grupo (75% contra 30%) comparan el comportamiento en sí, aunque un grupo de 4 es una muestra muy pequeña."
+          }
+        }
+      ]
+    },
+    "da-telling": {
+      "minutes": 110,
+      "prerequisites": [
+        "da-summarising"
+      ],
+      "whyItMatters": {
+        "en": "An analysis is only useful if someone else understands it and can act on it. A well-chosen chart shows in a second what a table hides, and a clear written conclusion says what the numbers mean and how far to trust them. This module draws charts with characters so every example runs anywhere and prints the same result, and explains how the same chart is made in matplotlib, the library you will meet next. The habits matter more than the tool: match the chart to the question, look at the shape of the data, and never let a correlation pass for a cause.",
+        "es": "Un análisis solo es útil si otra persona lo entiende y puede actuar a partir de él. Una gráfica bien elegida muestra en un segundo lo que una tabla esconde, y una conclusión escrita con claridad dice qué significan los números y cuánto confiar en ellos. Este módulo dibuja las gráficas con caracteres para que cada ejemplo corra en cualquier lugar e imprima el mismo resultado, y explica cómo se hace la misma gráfica en matplotlib, la biblioteca que conocerás después. Los hábitos importan más que la herramienta: adapta la gráfica a la pregunta, mira la forma de los datos y nunca dejes que una correlación pase por una causa."
+      },
+      "objectives": {
+        "en": [
+          "Choose a bar chart, line chart, histogram, scatter plot or pie chart from the question being asked.",
+          "Draw a scaled, sorted text bar chart with labels and values, and write the equivalent matplotlib call.",
+          "Bin a numeric column into a histogram, read its shape (peak, spread, skew, gaps) and explain why the mean and median differ for skewed data.",
+          "Compute Pearson's correlation coefficient by hand, interpret its sign and size, and explain why correlation does not prove causation.",
+          "Write a short report with a headline, evidence, a small chart, caveats and a recommended next step."
+        ],
+        "es": [
+          "Elegir una gráfica de barras, de líneas, un histograma, un diagrama de dispersión o una gráfica circular según la pregunta que se hace.",
+          "Dibujar una gráfica de barras de texto escalada y ordenada, con etiquetas y valores, y escribir la llamada equivalente en matplotlib.",
+          "Agrupar una columna numérica en intervalos para un histograma, leer su forma (pico, dispersión, sesgo, huecos) y explicar por qué la media y la mediana difieren en datos sesgados.",
+          "Calcular a mano el coeficiente de correlación de Pearson, interpretar su signo y su tamaño y explicar por qué la correlación no prueba causalidad.",
+          "Escribir un informe breve con un titular, evidencia, una gráfica pequeña, advertencias y un siguiente paso recomendado."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Descriptive statistics and grouping (Summarising and Grouping)",
+          "String repetition (`\"#\" * n`) and f-string alignment"
+        ],
+        "es": [
+          "Estadística descriptiva y agrupación (Resumir y agrupar)",
+          "Repetición de cadenas (`\"#\" * n`) y alineación con f-strings"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Start from the question: compare categories with bars, show change over time with a line, show one variable's distribution with a histogram, and show two numbers' relationship with a scatter plot.",
+          "Scale bars to a fixed width (`value / largest * width`), sort them, and print the value next to each bar so readers do not have to estimate.",
+          "A histogram counts values in equal-width bins; its shape shows the typical range, the spread, skew and outliers that a single average hides.",
+          "Pearson's r runs from -1 to +1 and measures straight-line relationships only. A strong r says two things move together, not that one causes the other.",
+          "A good report leads with the answer, shows the evidence, states the limits honestly and says what to do next."
+        ],
+        "es": [
+          "Parte de la pregunta: compara categorías con barras, muestra cambios en el tiempo con una línea, muestra la distribución de una variable con un histograma y la relación entre dos números con un diagrama de dispersión.",
+          "Escala las barras a un ancho fijo (`valor / mayor * ancho`), ordénalas e imprime el valor junto a cada barra para que nadie tenga que estimarlo.",
+          "Un histograma cuenta los valores en intervalos de igual ancho; su forma muestra el rango típico, la dispersión, el sesgo y los valores atípicos que un solo promedio esconde.",
+          "La r de Pearson va de -1 a +1 y solo mide relaciones en línea recta. Una r fuerte dice que dos cosas se mueven juntas, no que una cause la otra.",
+          "Un buen informe empieza con la respuesta, muestra la evidencia, reconoce con honestidad los límites y dice qué hacer después."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using a pie chart with many slices, or a line chart for categories that have no order; both make the reader work harder for less.",
+          "Drawing bars without scaling them, so a value of 4200 prints 4200 characters, or scaling them without printing the numbers.",
+          "Choosing histogram bins so wide that the shape disappears, or skipping empty bins, which hides gaps and outliers.",
+          "Reading a high correlation as proof of cause, ignoring a third variable (like hot weather) that drives both."
+        ],
+        "es": [
+          "Usar una gráfica circular con muchas porciones, o una gráfica de líneas para categorías que no tienen orden; ambas hacen que el lector trabaje más para entender menos.",
+          "Dibujar barras sin escalarlas, de modo que un valor de 4200 imprime 4200 caracteres, o escalarlas sin imprimir los números.",
+          "Elegir intervalos de histograma tan anchos que la forma desaparece, u omitir los intervalos vacíos, lo que esconde huecos y valores atípicos.",
+          "Leer una correlación alta como prueba de causa, ignorando una tercera variable (como el calor) que impulsa a ambas."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for five questions about a dataset you know (your phone's screen time, a sports team, a shop), write which chart you would use and why.",
+          "Core: write `bar_chart(data, width)` that draws a sorted, scaled text bar chart with aligned labels and the value at the end of each bar.",
+          "Core: generate 50 seeded test scores with `random.Random(1)`, draw a histogram with bins of 10 points and describe its shape in two sentences.",
+          "Stretch: take two columns from any small dataset, compute Pearson's r by hand, draw a text scatter plot and write a five-line report with a headline, evidence, one caveat about causation and a next step."
+        ],
+        "es": [
+          "Calentamiento: para cinco preguntas sobre un conjunto de datos que conozcas (el tiempo de pantalla de tu teléfono, un equipo deportivo, una tienda), escribe qué gráfica usarías y por qué.",
+          "Núcleo: escribe `bar_chart(data, width)` que dibuje una gráfica de barras de texto ordenada y escalada, con etiquetas alineadas y el valor al final de cada barra.",
+          "Núcleo: genera 50 calificaciones con semilla usando `random.Random(1)`, dibuja un histograma con intervalos de 10 puntos y describe su forma en dos oraciones.",
+          "Extensión: toma dos columnas de cualquier conjunto de datos pequeño, calcula a mano la r de Pearson, dibuja un diagrama de dispersión de texto y escribe un informe de cinco líneas con un titular, la evidencia, una advertencia sobre la causalidad y un siguiente paso."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Which chart would you use to show how monthly visitors changed over a year, and which to show the share of visitors per country? Why?",
+          "Ice-cream sales and sunburn cases have a correlation of 0.9. What can and can't you conclude?",
+          "What are the parts of a short data report, and why do caveats belong in it?"
+        ],
+        "es": [
+          "¿Qué gráfica usarías para mostrar cómo cambiaron las visitas mensuales durante un año, y cuál para mostrar la proporción de visitantes por país? ¿Por qué?",
+          "Las ventas de helado y los casos de quemaduras de sol tienen una correlación de 0.9. ¿Qué puedes concluir y qué no?",
+          "¿Cuáles son las partes de un informe de datos breve, y por qué deben incluirse las advertencias?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Choosing a Chart",
+            "es": "Elegir una gráfica"
+          },
+          "definition": {
+            "en": "Matching the chart to the question: a bar chart compares categories, a line chart shows change over time, a histogram shows how one numeric variable is distributed, a scatter plot shows the relationship between two numeric variables, and a pie or stacked bar shows parts of a whole when there are only a few parts.",
+            "es": "Adaptar la gráfica a la pregunta: una gráfica de barras compara categorías, una de líneas muestra cambios en el tiempo, un histograma muestra cómo se distribuye una variable numérica, un diagrama de dispersión muestra la relación entre dos variables numéricas, y una gráfica circular o de barras apiladas muestra partes de un todo cuando hay pocas partes."
+          }
+        },
+        {
+          "term": {
+            "en": "Text Bar Charts",
+            "es": "Gráficas de barras de texto"
+          },
+          "definition": {
+            "en": "A bar chart drawn with characters in the console: each category gets a label and a bar of repeated characters whose length is proportional to its value, scaled with `round(value / largest * width)`. In matplotlib the same chart is `plt.bar(labels, values)` or `plt.barh(...)` for horizontal bars.",
+            "es": "Una gráfica de barras dibujada con caracteres en la consola: cada categoría tiene una etiqueta y una barra de caracteres repetidos cuyo largo es proporcional a su valor, escalado con `round(valor / mayor * ancho)`. En matplotlib la misma gráfica es `plt.bar(etiquetas, valores)` o `plt.barh(...)` para barras horizontales."
+          }
+        },
+        {
+          "term": {
+            "en": "Histograms and Distributions",
+            "es": "Histogramas y distribuciones"
+          },
+          "definition": {
+            "en": "A distribution describes how often each value of a variable occurs. A histogram shows it by splitting the range into equal-width bins and drawing the count in each bin. Its shape reveals the centre, the spread, skew (a long tail on one side) and outliers. In matplotlib: `plt.hist(values, bins=...)`.",
+            "es": "Una distribución describe con qué frecuencia aparece cada valor de una variable. Un histograma la muestra dividiendo el rango en intervalos de igual ancho y dibujando el conteo de cada intervalo. Su forma revela el centro, la dispersión, el sesgo (una cola larga hacia un lado) y los valores atípicos. En matplotlib: `plt.hist(valores, bins=...)`."
+          }
+        },
+        {
+          "term": {
+            "en": "Correlation",
+            "es": "Correlación"
+          },
+          "definition": {
+            "en": "A measure of how two numeric variables move together. Pearson's r is the sum of the products of each pair's distances from the means, divided by the square root of the product of the summed squared distances. It ranges from -1 (perfect downward line) through 0 (no straight-line relationship) to +1 (perfect upward line). Correlation is not causation: a third variable can drive both.",
+            "es": "Una medida de cómo se mueven juntas dos variables numéricas. La r de Pearson es la suma de los productos de las distancias de cada par a sus medias, dividida entre la raíz cuadrada del producto de las sumas de las distancias al cuadrado. Va de -1 (línea perfecta hacia abajo), pasando por 0 (sin relación en línea recta), hasta +1 (línea perfecta hacia arriba). Correlación no es causalidad: una tercera variable puede impulsar a ambas."
+          }
+        },
+        {
+          "term": {
+            "en": "Reporting Findings",
+            "es": "Informar hallazgos"
+          },
+          "definition": {
+            "en": "Turning an analysis into a short message others can act on: a headline that answers the question, the key numbers as evidence, a simple chart, the caveats that limit how far the result can be trusted (sample size, missing data, confounding factors) and a recommended next step.",
+            "es": "Convertir un análisis en un mensaje breve a partir del cual otros puedan actuar: un titular que responde la pregunta, los números clave como evidencia, una gráfica sencilla, las advertencias que limitan cuánto se puede confiar en el resultado (tamaño de la muestra, datos faltantes, factores de confusión) y un siguiente paso recomendado."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Matplotlib: Quick start guide",
+            "es": "Matplotlib: guía de inicio rápido"
+          },
+          "url": "https://matplotlib.org/stable/users/explain/quick_start.html"
+        },
+        {
+          "label": {
+            "en": "From Data to Viz: find the right chart for your data",
+            "es": "From Data to Viz: encuentra la gráfica adecuada para tus datos"
+          },
+          "url": "https://www.data-to-viz.com/"
+        },
+        {
+          "label": {
+            "en": "Khan Academy: Correlation and causality",
+            "es": "Khan Academy: correlación y causalidad"
+          },
+          "url": "https://www.khanacademy.org/math/statistics-probability/designing-studies/sampling-methods-stats/v/correlation-and-causality"
+        },
+        {
+          "label": {
+            "en": "Python docs: statistics.correlation",
+            "es": "Documentación de Python: statistics.correlation"
+          },
+          "url": "https://docs.python.org/3/library/statistics.html#statistics.correlation"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "You want to show how a website's monthly visitors changed over two years. Which chart fits best?",
+            "es": "Quieres mostrar cómo cambiaron las visitas mensuales de un sitio web durante dos años. ¿Qué gráfica es la más adecuada?"
+          },
+          "options": {
+            "en": [
+              "Pie chart",
+              "Line chart",
+              "Histogram",
+              "Scatter plot"
+            ],
+            "es": [
+              "Gráfica circular",
+              "Gráfica de líneas",
+              "Histograma",
+              "Diagrama de dispersión"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Change over time is what line charts are for: time runs along the x-axis and the line shows the trend between months.",
+            "es": "Los cambios en el tiempo son justo para lo que sirven las gráficas de líneas: el tiempo va en el eje x y la línea muestra la tendencia entre meses."
+          }
+        },
+        {
+          "question": {
+            "en": "In a text bar chart with `width = 30` and a largest value of 60, how many characters long is the bar for 20?",
+            "es": "En una gráfica de barras de texto con `width = 30` y un valor máximo de 60, ¿cuántos caracteres mide la barra de 20?"
+          },
+          "options": {
+            "en": [
+              "20",
+              "10",
+              "30",
+              "6"
+            ],
+            "es": [
+              "20",
+              "10",
+              "30",
+              "6"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`round(20 / 60 * 30)` is 10: every bar is scaled by the same factor so the largest one is exactly 30 characters.",
+            "es": "`round(20 / 60 * 30)` es 10: todas las barras se escalan por el mismo factor para que la más grande mida exactamente 30 caracteres."
+          }
+        },
+        {
+          "question": {
+            "en": "A histogram of reaction times has one peak around 250 ms and a long tail to the right. What is most likely true?",
+            "es": "Un histograma de tiempos de reacción tiene un pico cerca de 250 ms y una cola larga hacia la derecha. ¿Qué es lo más probable?"
+          },
+          "options": {
+            "en": [
+              "The mean is below the median",
+              "The mean is above the median",
+              "Mean and median are equal",
+              "There are no outliers"
+            ],
+            "es": [
+              "La media está por debajo de la mediana",
+              "La media está por encima de la mediana",
+              "La media y la mediana son iguales",
+              "No hay valores atípicos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A right tail of slow responses pulls the mean up, while the median stays with the bulk of the data: the data is right-skewed.",
+            "es": "Una cola derecha de respuestas lentas arrastra la media hacia arriba, mientras la mediana se queda con la mayoría de los datos: los datos tienen sesgo a la derecha."
+          }
+        },
+        {
+          "question": {
+            "en": "Pearson's r between hours studied and phone time is -0.99. What does it mean?",
+            "es": "La r de Pearson entre las horas de estudio y el tiempo de teléfono es -0.99. ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "No relationship",
+              "A very strong relationship where one goes up as the other goes down",
+              "A weak positive relationship",
+              "Studying causes less phone time"
+            ],
+            "es": [
+              "No hay relación",
+              "Una relación muy fuerte en la que uno sube cuando el otro baja",
+              "Una relación positiva débil",
+              "Estudiar causa menos tiempo de teléfono"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The sign gives the direction (negative: opposite directions) and the size gives the strength (close to 1 is very strong). It still says nothing about cause.",
+            "es": "El signo da la dirección (negativo: direcciones opuestas) y el tamaño da la fuerza (cerca de 1 es muy fuerte). Aun así no dice nada sobre la causa."
+          }
+        },
+        {
+          "question": {
+            "en": "For `y = x * x` with x from -3 to 3, Pearson's r is 0. Why?",
+            "es": "Para `y = x * x` con x de -3 a 3, la r de Pearson es 0. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "There is no relationship between x and y",
+              "r only measures straight-line relationships, and this one is a U-shaped curve",
+              "The calculation has a bug",
+              "There are too few points"
+            ],
+            "es": [
+              "No hay relación entre x e y",
+              "r solo mide relaciones en línea recta, y esta es una curva en forma de U",
+              "El cálculo tiene un error",
+              "Hay muy pocos puntos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "y is completely determined by x, but the curve goes down then up symmetrically, so no straight line fits it. Always plot the data as well as computing r.",
+            "es": "y está completamente determinada por x, pero la curva baja y luego sube de forma simétrica, así que ninguna línea recta se ajusta. Siempre grafica los datos además de calcular r."
+          }
+        },
+        {
+          "question": {
+            "en": "Orders rose 9% in the two weeks after a new checkout page launched. Which report sentence is most honest?",
+            "es": "Los pedidos subieron un 9% en las dos semanas posteriores al lanzamiento de una nueva página de pago. ¿Qué oración del informe es la más honesta?"
+          },
+          "options": {
+            "en": [
+              "The new page caused a 9% rise in orders.",
+              "Orders rose 9% after the launch; other changes in those weeks could explain part of it, so an A/B test would confirm it.",
+              "The new page did nothing.",
+              "Orders always rise in spring."
+            ],
+            "es": [
+              "La nueva página causó un aumento del 9% en los pedidos.",
+              "Los pedidos subieron un 9% después del lanzamiento; otros cambios en esas semanas podrían explicar una parte, así que una prueba A/B lo confirmaría.",
+              "La nueva página no hizo nada.",
+              "Los pedidos siempre suben en primavera."
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Comparing two different periods cannot rule out other causes. The honest report states the result, its limits and how to test it properly.",
+            "es": "Comparar dos periodos distintos no puede descartar otras causas. El informe honesto presenta el resultado, sus límites y cómo probarlo correctamente."
           }
         }
       ]

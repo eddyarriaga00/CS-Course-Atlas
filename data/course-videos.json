@@ -88,6 +88,12 @@
    "type": "playlist",
    "title": "Modern JavaScript Tutorial",
    "channel": "Net Ninja"
+  },
+  "data-analysis": {
+   "id": "PL5-da3qGB5ICCsgW1MxlZ0Hq8LL5U3u9y",
+   "type": "playlist",
+   "title": "Data analysis in Python with pandas",
+   "channel": "Data School"
   }
  },
  "modules": {
@@ -3486,6 +3492,170 @@
      "type": "video",
      "title": "Promise APIs + Interview Questions 🔥 | S.02 Ep.05 - Namaste JavaScript  | all, allSettled, race, any",
      "channel": "Akshay Saini"
+    }
+   }
+  },
+  "da-loading": {
+   "series": {
+    "id": "PL-osiE80TeTt2d9bfVyTiXJA-UTHn6WwU",
+    "type": "playlist",
+    "title": "Python Tutorials",
+    "channel": "Corey Schafer",
+    "count": ""
+   },
+   "topics": {
+    "Tabular Data": {
+     "id": "r8V8Q5EaU5Y",
+     "type": "video",
+     "title": "Tidy Data Explained: The Spreadsheet Mistake Most Students Make",
+     "channel": "DataClassroom"
+    },
+    "Reading CSV Files": {
+     "id": "q5uM4VKywbA",
+     "type": "video",
+     "title": "Python Tutorial: CSV Module - How to Read, Parse, and Write CSV Files",
+     "channel": "Corey Schafer"
+    },
+    "Data Types and Conversion": {
+     "id": "VWpLjdbVfOs",
+     "type": "video",
+     "title": "Type Conversion in Python (int, float, str, bool) Explained | Python Basics Tutorial | CodeChef",
+     "channel": "Learn to Code with CodeChef"
+    },
+    "Inspecting a Dataset": {
+     "id": "Liv6eeb1VfE",
+     "type": "video",
+     "title": "Exploratory Data Analysis in Pandas | Python Pandas Tutorials",
+     "channel": "Alex The Analyst"
+    },
+    "JSON Data": {
+     "id": "9N6a-VLBa2I",
+     "type": "video",
+     "title": "Python Tutorial: Working with JSON Data using the json Module",
+     "channel": "Corey Schafer"
+    }
+   }
+  },
+  "da-cleaning": {
+   "series": {
+    "id": "PL-osiE80TeTsWmV9i9c58mdDCSskIFdDS",
+    "type": "playlist",
+    "title": "Pandas Tutorials",
+    "channel": "Corey Schafer",
+    "count": ""
+   },
+   "topics": {
+    "Missing Values": {
+     "id": "KdmPHEnPJPs",
+     "type": "video",
+     "title": "Python Pandas Tutorial (Part 9): Cleaning Data - Casting Datatypes and Handling Missing Values",
+     "channel": "Corey Schafer"
+    },
+    "Fixing Types and Formats": {
+     "id": "eirjjyP2qcQ",
+     "type": "video",
+     "title": "Python Tutorial: Datetime Module - How to work with Dates, Times, Timedeltas, and Timezones",
+     "channel": "Corey Schafer"
+    },
+    "Duplicates": {
+     "id": "42GYIhRKyJY",
+     "type": "video",
+     "title": "How To Remove Duplicates From A List (Python Recipes)",
+     "channel": "Indently"
+    },
+    "Text Cleanup": {
+     "id": "k9TUPpGqYTo",
+     "type": "video",
+     "title": "Python Tutorial for Beginners 2: Strings - Working with Textual Data",
+     "channel": "Corey Schafer"
+    },
+    "Validating Data": {
+     "id": "STSP8gTSdT8",
+     "type": "video",
+     "title": "How To Find The Interquartile Range & any Outliers - Descriptive Statistics",
+     "channel": "The Organic Chemistry Tutor"
+    }
+   }
+  },
+  "da-summarising": {
+   "series": {
+    "id": "PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9",
+    "type": "playlist",
+    "title": "Statistics Fundamentals",
+    "channel": "StatQuest with Josh Starmer",
+    "count": ""
+   },
+   "topics": {
+    "Descriptive Statistics": {
+     "id": "SzZ6GpcfoQY",
+     "type": "video",
+     "title": "Calculating the Mean, Variance and Standard Deviation, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Counting with Counter": {
+     "id": "LrNnZb_nOpU",
+     "type": "video",
+     "title": "Python Collections - Counter and defaultdict",
+     "channel": "BugBytes"
+    },
+    "Grouping Data": {
+     "id": "txMdrV1Ut64",
+     "type": "video",
+     "title": "Python Pandas Tutorial (Part 8): Grouping and Aggregating - Analyzing and Exploring Your Data",
+     "channel": "Corey Schafer"
+    },
+    "Sorting and Ranking": {
+     "id": "D3JvDWO-BY4",
+     "type": "video",
+     "title": "Python Tutorial: Sorting Lists, Tuples, and Objects",
+     "channel": "Corey Schafer"
+    },
+    "Percentages and Pivot Tables": {
+     "id": "w0W5SKI_FOs",
+     "type": "video",
+     "title": "What Actually IS a Pivot Table?",
+     "channel": "Leila Gharani"
+    }
+   }
+  },
+  "da-telling": {
+   "series": {
+    "id": "PL-osiE80TeTvipOqomVEeZ1HRrcEvtZB_",
+    "type": "playlist",
+    "title": "Matplotlib Tutorials",
+    "channel": "Corey Schafer",
+    "count": ""
+   },
+   "topics": {
+    "Choosing a Chart": {
+     "id": "fBgk_cNCnsk",
+     "type": "video",
+     "title": "How to Choose the Best Chart for Your Data Visualization: Ask Yourself These 3 Key Questions",
+     "channel": "Maven Analytics"
+    },
+    "Text Bar Charts": {
+     "id": "nKxLfUrkLE8",
+     "type": "video",
+     "title": "Matplotlib Tutorial (Part 2): Bar Charts and Analyzing Data from CSVs",
+     "channel": "Corey Schafer"
+    },
+    "Histograms and Distributions": {
+     "id": "qBigTkBLU6g",
+     "type": "video",
+     "title": "StatQuest: Histograms, Clearly Explained",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Correlation": {
+     "id": "xZ_z8KWkhXE",
+     "type": "video",
+     "title": "Pearson's Correlation, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Reporting Findings": {
+     "id": "r5_34YnCmMY",
+     "type": "video",
+     "title": "Telling Stories with Data in 3 Steps (Quick Study)",
+     "channel": "Harvard Business Review"
     }
    }
   }

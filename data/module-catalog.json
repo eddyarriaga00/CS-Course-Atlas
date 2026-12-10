@@ -12,7 +12,8 @@
   "git",
   "dsa",
   "networks",
-  "javascript"
+  "javascript",
+  "data-analysis"
  ],
  "sequence": [
   "python-first-programs",
@@ -94,7 +95,11 @@
   "js-foundations",
   "js-data",
   "js-functions-scope",
-  "js-async"
+  "js-async",
+  "da-loading",
+  "da-cleaning",
+  "da-summarising",
+  "da-telling"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -176,7 +181,11 @@
   "js-foundations": "javascript",
   "js-data": "javascript",
   "js-functions-scope": "javascript",
-  "js-async": "javascript"
+  "js-async": "javascript",
+  "da-loading": "data-analysis",
+  "da-cleaning": "data-analysis",
+  "da-summarising": "data-analysis",
+  "da-telling": "data-analysis"
  },
  "modules": [
   {
@@ -1532,6 +1541,74 @@
    "es": {
     "title": "JavaScript asíncrono",
     "description": "Cómo un solo hilo atiende muchas esperas a la vez: la pila de llamadas, la cola de tareas y la cola de microtareas del ciclo de eventos, los callbacks y temporizadores, las promesas y sus cadenas, async/await con try/catch, y el trabajo en paralelo con Promise.all, allSettled, race y any."
+   }
+  },
+  {
+   "id": "da-loading",
+   "title": "Loading and Inspecting Data",
+   "description": "Get a real dataset into Python and look at it before you analyse it: tables as rows and columns, reading CSV with the csv module, converting text to numbers and booleans, checking shape, first rows and unique values, and reading and writing JSON.",
+   "difficulty": "beginner",
+   "topics": [
+    "Tabular Data",
+    "Reading CSV Files",
+    "Data Types and Conversion",
+    "Inspecting a Dataset",
+    "JSON Data"
+   ],
+   "es": {
+    "title": "Cargar e inspeccionar datos",
+    "description": "Lleva un conjunto de datos real a Python y míralo antes de analizarlo: tablas como filas y columnas, leer CSV con el módulo csv, convertir texto a números y booleanos, revisar la forma, las primeras filas y los valores únicos, y leer y escribir JSON."
+   }
+  },
+  {
+   "id": "da-cleaning",
+   "title": "Cleaning Data",
+   "description": "Turn messy real-world data into something you can trust: find and handle missing values, parse numbers with symbols and dates with datetime, remove duplicate records, normalise text categories, and check rows against rules and flag outliers.",
+   "difficulty": "beginner",
+   "topics": [
+    "Missing Values",
+    "Fixing Types and Formats",
+    "Duplicates",
+    "Text Cleanup",
+    "Validating Data"
+   ],
+   "es": {
+    "title": "Limpiar datos",
+    "description": "Convierte datos reales desordenados en algo confiable: encuentra y maneja valores faltantes, interpreta números con símbolos y fechas con datetime, elimina registros duplicados, normaliza categorías de texto y revisa las filas con reglas para señalar valores atípicos."
+   }
+  },
+  {
+   "id": "da-summarising",
+   "title": "Summarising and Grouping",
+   "description": "Turn rows into answers: mean, median, mode and standard deviation with the statistics module, counting with Counter, grouping rows with dicts and defaultdict, sorting and ranking top-N lists with ties, and percentages and pivot tables that compare groups fairly.",
+   "difficulty": "beginner",
+   "topics": [
+    "Descriptive Statistics",
+    "Counting with Counter",
+    "Grouping Data",
+    "Sorting and Ranking",
+    "Percentages and Pivot Tables"
+   ],
+   "es": {
+    "title": "Resumir y agrupar",
+    "description": "Convierte filas en respuestas: media, mediana, moda y desviación estándar con el módulo statistics, contar con Counter, agrupar filas con diccionarios y defaultdict, ordenar y armar rankings de los N mejores con empates, y porcentajes y tablas dinámicas que comparan grupos de forma justa."
+   }
+  },
+  {
+   "id": "da-telling",
+   "title": "Charts and Insights",
+   "description": "Show and explain what the data says: pick the chart that fits the question, draw bar charts and histograms as text, read the shape of a distribution, measure correlation with Pearson's r computed by hand without confusing it with causation, and write a short, honest report of your findings.",
+   "difficulty": "beginner",
+   "topics": [
+    "Choosing a Chart",
+    "Text Bar Charts",
+    "Histograms and Distributions",
+    "Correlation",
+    "Reporting Findings"
+   ],
+   "es": {
+    "title": "Gráficas y conclusiones",
+    "description": "Muestra y explica lo que dicen los datos: elige la gráfica que corresponde a la pregunta, dibuja gráficas de barras e histogramas como texto, lee la forma de una distribución, mide la correlación con la r de Pearson calculada a mano sin confundirla con causalidad, y escribe un informe breve y honesto de tus hallazgos."
    }
   }
  ]

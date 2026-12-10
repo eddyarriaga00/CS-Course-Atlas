@@ -44,7 +44,9 @@ const CATEGORY_ROUTE_MAP = {
     'how-computers-work': '/how-computers-work',
     cybersecurity: '/cybersecurity',
     ai: '/ai',
-    networks: '/networks'
+    networks: '/networks',
+    javascript: '/javascript',
+    'data-analysis': '/data-analysis'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -60,7 +62,9 @@ const CATEGORY_LABEL_MAP = {
     'how-computers-work': 'How Computers Work',
     cybersecurity: 'Cybersecurity Fundamentals',
     ai: 'AI Fundamentals',
-    networks: 'Computer Networks'
+    networks: 'Computer Networks',
+    javascript: 'JavaScript in Depth',
+    'data-analysis': 'Data Analysis with Python'
 };
 
 const ROUTE_PAGES = [
@@ -198,6 +202,24 @@ const ROUTE_PAGES = [
         heading: 'Computer Networks',
         lead: 'From packets to the web.',
         moduleCategory: 'networks'
+    },
+    {
+        route: '/javascript',
+        filename: 'javascript.html',
+        title: 'JavaScript in Depth | CS Course Atlas',
+        description: 'Learn the JavaScript language itself, run with Node: types and equality, arrays, objects and JSON, scope and closures, this and classes, and asynchronous code with the event loop, promises and async/await.',
+        heading: 'JavaScript in Depth',
+        lead: 'The language behind the web, from values to async/await.',
+        moduleCategory: 'javascript'
+    },
+    {
+        route: '/data-analysis',
+        filename: 'data-analysis.html',
+        title: 'Data Analysis with Python | CS Course Atlas',
+        description: 'Learn data analysis in plain, runnable Python: load CSV and JSON, clean missing values, duplicates and messy text, summarise and group with statistics and Counter, draw text charts, measure correlation and write up your findings.',
+        heading: 'Data Analysis with Python',
+        lead: 'From raw rows to a clear conclusion.',
+        moduleCategory: 'data-analysis'
     },
     {
         route: '/flashcards',
@@ -464,7 +486,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

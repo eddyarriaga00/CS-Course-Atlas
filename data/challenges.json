@@ -7702,5 +7702,529 @@
     ]
    ]
   }
+ ],
+ "da-loading": [
+  {
+   "id": "csv-column-total",
+   "title": {
+    "en": "Total of a CSV column",
+    "es": "Total de una columna CSV"
+   },
+   "prompt": {
+    "en": "Write `column_total(csv_text, column)` that reads CSV text (with a header line) and returns the sum of that column as a float. Use the `csv` module: values may be quoted. `column_total(\"item,price\\nTea,2.5\\nCake,4\\n\", \"price\")` is `6.5`.",
+    "es": "Escribe `column_total(csv_text, column)` que lea texto CSV (con línea de encabezado) y devuelva la suma de esa columna como float. Usa el módulo `csv`: los valores pueden ir entre comillas. `column_total(\"item,price\\nTea,2.5\\nCake,4\\n\", \"price\")` es `6.5`."
+   },
+   "starter": "import csv\nimport io\n\ndef column_total(csv_text, column):\n    total = 0.0\n    # read the rows with csv.DictReader and add float(row[column])\n    return total\n",
+   "solution": "import csv\nimport io\n\ndef column_total(csv_text, column):\n    total = 0.0\n    for row in csv.DictReader(io.StringIO(csv_text)):\n        total += float(row[column])\n    return total\n",
+   "hint": {
+    "en": "`csv.DictReader(io.StringIO(csv_text))` gives one dict per row; every value is a string, so wrap it in `float(...)` before adding.",
+    "es": "`csv.DictReader(io.StringIO(csv_text))` da un diccionario por fila; cada valor es una cadena, así que envuélvelo en `float(...)` antes de sumar."
+   },
+   "tests": [
+    [
+     "column_total('item,price\\nTea,2.5\\nCake,4\\n', 'price')",
+     "6.5"
+    ],
+    [
+     "column_total('name,qty\\n\"Lopez, Carla\",3\\nBen,2\\n', 'qty')",
+     "5.0"
+    ],
+    [
+     "column_total('a,b\\n', 'a')",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "shape-of-table",
+   "title": {
+    "en": "Shape of a table",
+    "es": "Forma de una tabla"
+   },
+   "prompt": {
+    "en": "Write `shape(rows)` that takes a list of dicts (one per row) and returns a tuple `(number_of_rows, number_of_columns)`. Columns are the keys of the first row. An empty list has shape `(0, 0)`.",
+    "es": "Escribe `shape(rows)` que reciba una lista de diccionarios (uno por fila) y devuelva una tupla `(numero_de_filas, numero_de_columnas)`. Las columnas son las claves de la primera fila. Una lista vacía tiene forma `(0, 0)`."
+   },
+   "starter": "def shape(rows):\n    return (0, 0)\n",
+   "solution": "def shape(rows):\n    if not rows:\n        return (0, 0)\n    return (len(rows), len(rows[0]))\n",
+   "hint": {
+    "en": "`len(rows)` is the number of rows and `len(rows[0])` the number of keys in the first row. Check for an empty list first so `rows[0]` does not fail.",
+    "es": "`len(rows)` es el número de filas y `len(rows[0])` el número de claves de la primera fila. Revisa primero si la lista está vacía para que `rows[0]` no falle."
+   },
+   "tests": [
+    [
+     "shape([{'a': 1, 'b': 2}, {'a': 3, 'b': 4}, {'a': 5, 'b': 6}])",
+     "(3, 2)"
+    ],
+    [
+     "shape([{'x': 1}])",
+     "(1, 1)"
+    ],
+    [
+     "shape([])",
+     "(0, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "convert-row",
+   "title": {
+    "en": "Convert a CSV row",
+    "es": "Convierte una fila CSV"
+   },
+   "prompt": {
+    "en": "Write `convert(row)` that takes a dict of strings with keys `name`, `qty`, `price` and `paid` and returns a NEW dict where `qty` is an `int`, `price` a `float` and `paid` is `True` only when the text is `\"yes\"` (any case). `name` stays a string.",
+    "es": "Escribe `convert(row)` que reciba un diccionario de cadenas con las claves `name`, `qty`, `price` y `paid` y devuelva un diccionario NUEVO donde `qty` sea `int`, `price` sea `float` y `paid` sea `True` solo cuando el texto es `\"yes\"` (en mayúsculas o minúsculas). `name` sigue siendo cadena."
+   },
+   "starter": "def convert(row):\n    return {\n        \"name\": row[\"name\"],\n        \"qty\": row[\"qty\"],\n        \"price\": row[\"price\"],\n        \"paid\": bool(row[\"paid\"]),\n    }\n",
+   "solution": "def convert(row):\n    return {\n        \"name\": row[\"name\"],\n        \"qty\": int(row[\"qty\"]),\n        \"price\": float(row[\"price\"]),\n        \"paid\": row[\"paid\"].lower() == \"yes\",\n    }\n",
+   "hint": {
+    "en": "Use `int(...)` and `float(...)` for the numbers. For `paid`, `bool(\"no\")` is `True`, so compare instead: `row[\"paid\"].lower() == \"yes\"`.",
+    "es": "Usa `int(...)` y `float(...)` para los números. Para `paid`, `bool(\"no\")` es `True`, así que compara: `row[\"paid\"].lower() == \"yes\"`."
+   },
+   "tests": [
+    [
+     "convert({'name': 'Pen', 'qty': '3', 'price': '0.80', 'paid': 'yes'})",
+     "{'name': 'Pen', 'qty': 3, 'price': 0.8, 'paid': True}"
+    ],
+    [
+     "convert({'name': 'Bag', 'qty': '1', 'price': '24.9', 'paid': 'no'})",
+     "{'name': 'Bag', 'qty': 1, 'price': 24.9, 'paid': False}"
+    ],
+    [
+     "convert({'name': 'Ink', 'qty': '10', 'price': '2', 'paid': 'YES'})['paid']",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "flatten-orders",
+   "title": {
+    "en": "Flatten nested JSON",
+    "es": "Aplana JSON anidado"
+   },
+   "prompt": {
+    "en": "Write `flatten(json_text)` that parses JSON like `{\"orders\": [{\"id\": 1, \"items\": [\"tea\", \"cake\"]}]}` and returns a list of `(order_id, item)` tuples, one per item, in order. Orders with no items add nothing.",
+    "es": "Escribe `flatten(json_text)` que interprete JSON como `{\"orders\": [{\"id\": 1, \"items\": [\"tea\", \"cake\"]}]}` y devuelva una lista de tuplas `(id_pedido, articulo)`, una por artículo, en orden. Los pedidos sin artículos no agregan nada."
+   },
+   "starter": "import json\n\ndef flatten(json_text):\n    rows = []\n    return rows\n",
+   "solution": "import json\n\ndef flatten(json_text):\n    data = json.loads(json_text)\n    rows = []\n    for order in data[\"orders\"]:\n        for item in order[\"items\"]:\n            rows.append((order[\"id\"], item))\n    return rows\n",
+   "hint": {
+    "en": "`json.loads` gives a dict; loop over `data[\"orders\"]`, then over each order's `items`, appending `(order[\"id\"], item)`.",
+    "es": "`json.loads` da un diccionario; recorre `data[\"orders\"]` y luego los `items` de cada pedido, agregando `(order[\"id\"], item)`."
+   },
+   "tests": [
+    [
+     "flatten('{\"orders\": [{\"id\": 1, \"items\": [\"tea\", \"cake\"]}, {\"id\": 2, \"items\": [\"pie\"]}]}')",
+     "[(1, 'tea'), (1, 'cake'), (2, 'pie')]"
+    ],
+    [
+     "flatten('{\"orders\": [{\"id\": 7, \"items\": []}]}')",
+     "[]"
+    ],
+    [
+     "len(flatten('{\"orders\": [{\"id\": 1, \"items\": [\"a\", \"b\", \"c\"]}]}'))",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "da-cleaning": [
+  {
+   "id": "mean-ignoring-missing",
+   "title": {
+    "en": "Average without the gaps",
+    "es": "Promedio sin los huecos"
+   },
+   "prompt": {
+    "en": "Write `mean_known(values)` that takes a list of strings such as `[\"8\", \"\", \"N/A\", \"6\"]` and returns the average of the values that are numbers, as a float. Treat `\"\"`, `\"N/A\"` and `\"-\"` (after stripping spaces) as missing. If nothing is known, return `None`.",
+    "es": "Escribe `mean_known(values)` que reciba una lista de cadenas como `[\"8\", \"\", \"N/A\", \"6\"]` y devuelva el promedio de los valores que son números, como float. Trata `\"\"`, `\"N/A\"` y `\"-\"` (después de quitar espacios) como faltantes. Si no se conoce ninguno, devuelve `None`."
+   },
+   "starter": "def mean_known(values):\n    numbers = []\n    for v in values:\n        numbers.append(float(v or 0))\n    return sum(numbers) / len(numbers)\n",
+   "solution": "def mean_known(values):\n    missing = {\"\", \"N/A\", \"-\"}\n    numbers = [float(v) for v in values if v.strip() not in missing]\n    if not numbers:\n        return None\n    return sum(numbers) / len(numbers)\n",
+   "hint": {
+    "en": "Skip a value when `v.strip()` is in `{\"\", \"N/A\", \"-\"}`; convert the rest with `float`. Check for an empty list before dividing.",
+    "es": "Omite un valor cuando `v.strip()` esté en `{\"\", \"N/A\", \"-\"}`; convierte el resto con `float`. Revisa si la lista está vacía antes de dividir."
+   },
+   "tests": [
+    [
+     "mean_known(['8', '', 'N/A', '6'])",
+     "7.0"
+    ],
+    [
+     "mean_known([' 10 ', '-', '5'])",
+     "7.5"
+    ],
+    [
+     "mean_known(['', 'N/A'])",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "parse-money",
+   "title": {
+    "en": "Parse money text",
+    "es": "Interpreta texto de dinero"
+   },
+   "prompt": {
+    "en": "Write `parse_money(text)` that turns strings like `\"$1,250.00\"`, `\" 980 \"` and `\"$0.99\"` into floats. Remove spaces, `$` and thousands commas. An empty string (after stripping) returns `None`.",
+    "es": "Escribe `parse_money(text)` que convierta cadenas como `\"$1,250.00\"`, `\" 980 \"` y `\"$0.99\"` en floats. Quita los espacios, el `$` y las comas de miles. Una cadena vacía (después de quitar espacios) devuelve `None`."
+   },
+   "starter": "def parse_money(text):\n    return float(text)\n",
+   "solution": "def parse_money(text):\n    t = text.strip().replace(\"$\", \"\").replace(\",\", \"\")\n    if not t:\n        return None\n    return float(t)\n",
+   "hint": {
+    "en": "Chain `strip()`, `replace(\"$\", \"\")` and `replace(\",\", \"\")`, then check for an empty string before calling `float`.",
+    "es": "Encadena `strip()`, `replace(\"$\", \"\")` y `replace(\",\", \"\")`, y luego revisa si la cadena quedó vacía antes de llamar a `float`."
+   },
+   "tests": [
+    [
+     "parse_money('$1,250.00')",
+     "1250.0"
+    ],
+    [
+     "parse_money(' 980 ')",
+     "980.0"
+    ],
+    [
+     "parse_money('$0.99')",
+     "0.99"
+    ],
+    [
+     "parse_money('  ')",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "dedupe-by-key",
+   "title": {
+    "en": "Deduplicate by key",
+    "es": "Quita duplicados por clave"
+   },
+   "prompt": {
+    "en": "Write `dedupe(rows, key)` that returns a new list with only the FIRST row for each value of `rows[i][key]`, in the original order. `dedupe([{\"id\": 1, \"v\": \"a\"}, {\"id\": 1, \"v\": \"b\"}], \"id\")` is `[{\"id\": 1, \"v\": \"a\"}]`.",
+    "es": "Escribe `dedupe(rows, key)` que devuelva una lista nueva solo con la PRIMERA fila para cada valor de `rows[i][key]`, en el orden original. `dedupe([{\"id\": 1, \"v\": \"a\"}, {\"id\": 1, \"v\": \"b\"}], \"id\")` es `[{\"id\": 1, \"v\": \"a\"}]`."
+   },
+   "starter": "def dedupe(rows, key):\n    return rows\n",
+   "solution": "def dedupe(rows, key):\n    seen = set()\n    result = []\n    for row in rows:\n        if row[key] not in seen:\n            seen.add(row[key])\n            result.append(row)\n    return result\n",
+   "hint": {
+    "en": "Keep a `seen` set of key values. Append a row only when its key is not in `seen` yet, and add the key at the same time.",
+    "es": "Guarda un conjunto `seen` con los valores de la clave. Agrega una fila solo cuando su clave todavía no está en `seen`, y agrega la clave al mismo tiempo."
+   },
+   "tests": [
+    [
+     "dedupe([{'id': 1, 'v': 'a'}, {'id': 1, 'v': 'b'}], 'id')",
+     "[{'id': 1, 'v': 'a'}]"
+    ],
+    [
+     "[r['email'] for r in dedupe([{'email': 'a@x'}, {'email': 'b@x'}, {'email': 'a@x'}, {'email': 'c@x'}], 'email')]",
+     "['a@x', 'b@x', 'c@x']"
+    ],
+    [
+     "dedupe([], 'id')",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "clean-category",
+   "title": {
+    "en": "Clean a category",
+    "es": "Limpia una categoría"
+   },
+   "prompt": {
+    "en": "Write `clean_category(text)` that strips the ends, lower-cases, collapses runs of inner spaces into one space, and then maps the typos `\"cofee\"` → `\"coffee\"` and `\"te\"` → `\"tea\"`. `clean_category(\"  Hot   CHOCOLATE \")` is `\"hot chocolate\"`.",
+    "es": "Escribe `clean_category(text)` que quite los espacios de los extremos, pase a minúsculas, colapse los grupos de espacios internos en uno solo y luego mapee los errores `\"cofee\"` → `\"coffee\"` y `\"te\"` → `\"tea\"`. `clean_category(\"  Hot   CHOCOLATE \")` es `\"hot chocolate\"`."
+   },
+   "starter": "def clean_category(text):\n    return text.strip()\n",
+   "solution": "def clean_category(text):\n    fixes = {\"cofee\": \"coffee\", \"te\": \"tea\"}\n    clean = \" \".join(text.strip().lower().split())\n    return fixes.get(clean, clean)\n",
+   "hint": {
+    "en": "`\" \".join(text.lower().split())` trims and collapses spaces in one step. Then use a dict of fixes with `.get(clean, clean)`.",
+    "es": "`\" \".join(text.lower().split())` recorta y colapsa los espacios en un solo paso. Luego usa un diccionario de correcciones con `.get(clean, clean)`."
+   },
+   "tests": [
+    [
+     "clean_category('  Hot   CHOCOLATE ')",
+     "'hot chocolate'"
+    ],
+    [
+     "clean_category('Cofee')",
+     "'coffee'"
+    ],
+    [
+     "clean_category(' TE ')",
+     "'tea'"
+    ],
+    [
+     "clean_category('latte')",
+     "'latte'"
+    ]
+   ]
+  }
+ ],
+ "da-summarising": [
+  {
+   "id": "median-of-list",
+   "title": {
+    "en": "Median by hand",
+    "es": "Mediana a mano"
+   },
+   "prompt": {
+    "en": "Write `median(values)` WITHOUT the statistics module: sort a copy of the list and return the middle value, or the average of the two middle values when the length is even (as a float in that case). `median([3, 1, 2])` is `2` and `median([4, 1, 3, 2])` is `2.5`.",
+    "es": "Escribe `median(values)` SIN el módulo statistics: ordena una copia de la lista y devuelve el valor del medio, o el promedio de los dos valores del medio cuando la longitud es par (como float en ese caso). `median([3, 1, 2])` es `2` y `median([4, 1, 3, 2])` es `2.5`."
+   },
+   "starter": "def median(values):\n    # sort first, then pick the middle\n    return values[len(values) // 2]\n",
+   "solution": "def median(values):\n    s = sorted(values)\n    n = len(s)\n    mid = n // 2\n    if n % 2 == 1:\n        return s[mid]\n    return (s[mid - 1] + s[mid]) / 2\n",
+   "hint": {
+    "en": "Sort first with `sorted(values)`. With `n` values the middle index is `n // 2`; for an even `n` average `s[mid - 1]` and `s[mid]`.",
+    "es": "Ordena primero con `sorted(values)`. Con `n` valores, el índice del medio es `n // 2`; si `n` es par, promedia `s[mid - 1]` y `s[mid]`."
+   },
+   "tests": [
+    [
+     "median([3, 1, 2])",
+     "2"
+    ],
+    [
+     "median([4, 1, 3, 2])",
+     "2.5"
+    ],
+    [
+     "median([22, 25, 24, 27, 23, 26, 25, 25, 71])",
+     "25"
+    ],
+    [
+     "median([5])",
+     "5"
+    ]
+   ]
+  },
+  {
+   "id": "top-n-counts",
+   "title": {
+    "en": "Most common items",
+    "es": "Los artículos más comunes"
+   },
+   "prompt": {
+    "en": "Write `top_items(orders, n)` that returns the `n` most common items as a list of `(item, count)` pairs, most common first. Use `collections.Counter`. `top_items([\"tea\", \"latte\", \"tea\"], 1)` is `[(\"tea\", 2)]`.",
+    "es": "Escribe `top_items(orders, n)` que devuelva los `n` artículos más comunes como una lista de pares `(articulo, conteo)`, del más común al menos común. Usa `collections.Counter`. `top_items([\"tea\", \"latte\", \"tea\"], 1)` es `[(\"tea\", 2)]`."
+   },
+   "starter": "from collections import Counter\n\ndef top_items(orders, n):\n    return []\n",
+   "solution": "from collections import Counter\n\ndef top_items(orders, n):\n    return Counter(orders).most_common(n)\n",
+   "hint": {
+    "en": "`Counter(orders)` counts everything; its `most_common(n)` method returns exactly the list of pairs you need.",
+    "es": "`Counter(orders)` lo cuenta todo; su método `most_common(n)` devuelve exactamente la lista de pares que necesitas."
+   },
+   "tests": [
+    [
+     "top_items(['tea', 'latte', 'tea'], 1)",
+     "[('tea', 2)]"
+    ],
+    [
+     "top_items(['a', 'b', 'a', 'c', 'b', 'a'], 2)",
+     "[('a', 3), ('b', 2)]"
+    ],
+    [
+     "top_items([], 3)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "group-totals",
+   "title": {
+    "en": "Totals per group",
+    "es": "Totales por grupo"
+   },
+   "prompt": {
+    "en": "Write `totals_by(rows, key, value)` that returns a dict mapping each value of `row[key]` to the sum of `row[value]` for that group. `totals_by([{\"r\": \"N\", \"a\": 5}, {\"r\": \"S\", \"a\": 2}, {\"r\": \"N\", \"a\": 1}], \"r\", \"a\")` is `{\"N\": 6, \"S\": 2}`.",
+    "es": "Escribe `totals_by(rows, key, value)` que devuelva un diccionario que asocie cada valor de `row[key]` con la suma de `row[value]` de ese grupo. `totals_by([{\"r\": \"N\", \"a\": 5}, {\"r\": \"S\", \"a\": 2}, {\"r\": \"N\", \"a\": 1}], \"r\", \"a\")` es `{\"N\": 6, \"S\": 2}`."
+   },
+   "starter": "def totals_by(rows, key, value):\n    totals = {}\n    for row in rows:\n        totals[row[key]] = row[value]\n    return totals\n",
+   "solution": "from collections import defaultdict\n\ndef totals_by(rows, key, value):\n    totals = defaultdict(int)\n    for row in rows:\n        totals[row[key]] += row[value]\n    return dict(totals)\n",
+   "hint": {
+    "en": "Assigning replaces the previous value; you need to add to it. `defaultdict(int)` lets you write `totals[row[key]] += row[value]` directly.",
+    "es": "Asignar reemplaza el valor anterior; necesitas sumarle. `defaultdict(int)` te deja escribir directamente `totals[row[key]] += row[value]`."
+   },
+   "tests": [
+    [
+     "totals_by([{'r': 'N', 'a': 5}, {'r': 'S', 'a': 2}, {'r': 'N', 'a': 1}], 'r', 'a')",
+     "{'N': 6, 'S': 2}"
+    ],
+    [
+     "totals_by([{'rep': 'Ana', 'amt': 1200}, {'rep': 'Ana', 'amt': 300}], 'rep', 'amt')",
+     "{'Ana': 1500}"
+    ],
+    [
+     "totals_by([], 'r', 'a')",
+     "{}"
+    ]
+   ]
+  },
+  {
+   "id": "rank-scores",
+   "title": {
+    "en": "Leaderboard with ties",
+    "es": "Tabla de posiciones con empates"
+   },
+   "prompt": {
+    "en": "Write `leaderboard(scores)` that takes a dict of name → score and returns a list of names sorted by score from highest to lowest, with ties broken alphabetically. `leaderboard({\"Ben\": 8, \"Ana\": 8, \"Cy\": 9})` is `[\"Cy\", \"Ana\", \"Ben\"]`.",
+    "es": "Escribe `leaderboard(scores)` que reciba un diccionario de nombre → puntaje y devuelva una lista de nombres ordenada por puntaje de mayor a menor, desempatando alfabéticamente. `leaderboard({\"Ben\": 8, \"Ana\": 8, \"Cy\": 9})` es `[\"Cy\", \"Ana\", \"Ben\"]`."
+   },
+   "starter": "def leaderboard(scores):\n    return sorted(scores, key=scores.get, reverse=True)\n",
+   "solution": "def leaderboard(scores):\n    return sorted(scores, key=lambda name: (-scores[name], name))\n",
+   "hint": {
+    "en": "Use a tuple key: `(-scores[name], name)`. The minus sign puts high scores first and the name breaks ties A to Z.",
+    "es": "Usa una clave de tupla: `(-scores[name], name)`. El signo menos pone primero los puntajes altos y el nombre desempata de la A a la Z."
+   },
+   "tests": [
+    [
+     "leaderboard({'Ben': 8, 'Ana': 8, 'Cy': 9})",
+     "['Cy', 'Ana', 'Ben']"
+    ],
+    [
+     "leaderboard({'Zoe': 5, 'Yan': 5, 'Xia': 5})",
+     "['Xia', 'Yan', 'Zoe']"
+    ],
+    [
+     "leaderboard({})",
+     "[]"
+    ]
+   ]
+  }
+ ],
+ "da-telling": [
+  {
+   "id": "scale-bar",
+   "title": {
+    "en": "Scaled bar",
+    "es": "Barra escalada"
+   },
+   "prompt": {
+    "en": "Write `bar(value, largest, width)` that returns a string of `#` characters whose length is `round(value / largest * width)`. `bar(20, 60, 30)` is ten `#`. If `largest` is 0, return an empty string.",
+    "es": "Escribe `bar(value, largest, width)` que devuelva una cadena de caracteres `#` cuyo largo sea `round(value / largest * width)`. `bar(20, 60, 30)` son diez `#`. Si `largest` es 0, devuelve una cadena vacía."
+   },
+   "starter": "def bar(value, largest, width):\n    return \"#\" * value\n",
+   "solution": "def bar(value, largest, width):\n    if largest == 0:\n        return \"\"\n    return \"#\" * round(value / largest * width)\n",
+   "hint": {
+    "en": "Multiply a string by a number to repeat it: `\"#\" * 3` is `\"###\"`. Scale first with `round(value / largest * width)`, and handle `largest == 0` before dividing.",
+    "es": "Multiplica una cadena por un número para repetirla: `\"#\" * 3` es `\"###\"`. Escala primero con `round(value / largest * width)`, y maneja `largest == 0` antes de dividir."
+   },
+   "tests": [
+    [
+     "bar(20, 60, 30)",
+     "'#' * 10"
+    ],
+    [
+     "bar(60, 60, 30)",
+     "'#' * 30"
+    ],
+    [
+     "bar(4200, 8400, 20)",
+     "'#' * 10"
+    ],
+    [
+     "bar(5, 0, 10)",
+     "''"
+    ]
+   ]
+  },
+  {
+   "id": "histogram-bins",
+   "title": {
+    "en": "Count values per bin",
+    "es": "Cuenta valores por intervalo"
+   },
+   "prompt": {
+    "en": "Write `histogram(values, width)` that returns a dict mapping the lower edge of each bin to how many values fall in it, where a value `v` belongs to the bin starting at `v // width * width`. Only bins with values appear. `histogram([3, 7, 12, 18, 19], 10)` is `{0: 2, 10: 3}`.",
+    "es": "Escribe `histogram(values, width)` que devuelva un diccionario que asocie el borde inferior de cada intervalo con cuántos valores caen en él, donde un valor `v` pertenece al intervalo que empieza en `v // width * width`. Solo aparecen los intervalos con valores. `histogram([3, 7, 12, 18, 19], 10)` es `{0: 2, 10: 3}`."
+   },
+   "starter": "def histogram(values, width):\n    counts = {}\n    for v in values:\n        counts[v] = counts.get(v, 0) + 1\n    return counts\n",
+   "solution": "def histogram(values, width):\n    counts = {}\n    for v in values:\n        low = v // width * width\n        counts[low] = counts.get(low, 0) + 1\n    return counts\n",
+   "hint": {
+    "en": "Compute the bin first: `low = v // width * width` rounds down to a multiple of `width`. Then count `low`, not `v`.",
+    "es": "Calcula primero el intervalo: `low = v // width * width` redondea hacia abajo a un múltiplo de `width`. Luego cuenta `low`, no `v`."
+   },
+   "tests": [
+    [
+     "histogram([3, 7, 12, 18, 19], 10)",
+     "{0: 2, 10: 3}"
+    ],
+    [
+     "histogram([250, 255, 274, 275, 420], 25)",
+     "{250: 3, 275: 1, 400: 1}"
+    ],
+    [
+     "histogram([], 5)",
+     "{}"
+    ]
+   ]
+  },
+  {
+   "id": "pearson-r",
+   "title": {
+    "en": "Pearson's r by hand",
+    "es": "La r de Pearson a mano"
+   },
+   "prompt": {
+    "en": "Write `pearson(xs, ys)` that returns Pearson's correlation coefficient of two equal-length lists, rounded to 2 decimals. Do not use `statistics.correlation`. `pearson([1, 2, 3], [2, 4, 6])` is `1.0`.",
+    "es": "Escribe `pearson(xs, ys)` que devuelva el coeficiente de correlación de Pearson de dos listas del mismo largo, redondeado a 2 decimales. No uses `statistics.correlation`. `pearson([1, 2, 3], [2, 4, 6])` es `1.0`."
+   },
+   "starter": "import math\n\ndef pearson(xs, ys):\n    mx = sum(xs) / len(xs)\n    my = sum(ys) / len(ys)\n    cov = sum((x - mx) * (y - my) for x, y in zip(xs, ys))\n    return round(cov, 2)\n",
+   "solution": "import math\n\ndef pearson(xs, ys):\n    mx = sum(xs) / len(xs)\n    my = sum(ys) / len(ys)\n    cov = sum((x - mx) * (y - my) for x, y in zip(xs, ys))\n    sx = math.sqrt(sum((x - mx) ** 2 for x in xs))\n    sy = math.sqrt(sum((y - my) ** 2 for y in ys))\n    return round(cov / (sx * sy), 2)\n",
+   "hint": {
+    "en": "The starter already has the top of the formula (`cov`). Divide it by `sqrt(sum((x - mx) ** 2)) * sqrt(sum((y - my) ** 2))` so the result lies between -1 and 1.",
+    "es": "El código inicial ya tiene la parte de arriba de la fórmula (`cov`). Divídela entre `sqrt(sum((x - mx) ** 2)) * sqrt(sum((y - my) ** 2))` para que el resultado quede entre -1 y 1."
+   },
+   "tests": [
+    [
+     "pearson([1, 2, 3], [2, 4, 6])",
+     "1.0"
+    ],
+    [
+     "pearson([1, 2, 3, 4], [8, 6, 4, 2])",
+     "-1.0"
+    ],
+    [
+     "pearson([-3, -2, -1, 0, 1, 2, 3], [9, 4, 1, 0, 1, 4, 9])",
+     "0.0"
+    ],
+    [
+     "pearson([1, 2, 3, 4, 5], [2, 1, 4, 3, 5])",
+     "0.8"
+    ]
+   ]
+  },
+  {
+   "id": "headline",
+   "title": {
+    "en": "Write the headline",
+    "es": "Escribe el titular"
+   },
+   "prompt": {
+    "en": "Write `headline(metric, before, after)` that returns a sentence like `\"orders rose 9% (43.9 -> 48.0)\"`: use `rose` when `after > before`, `fell` when lower and `stayed flat` when equal (then without a percentage: `\"orders stayed flat (40.0 -> 40.0)\"`). The percentage is the absolute relative change rounded to a whole number; values use one decimal.",
+    "es": "Escribe `headline(metric, before, after)` que devuelva una oración como `\"orders rose 9% (43.9 -> 48.0)\"`: usa `rose` cuando `after > before`, `fell` cuando es menor y `stayed flat` cuando son iguales (en ese caso sin porcentaje: `\"orders stayed flat (40.0 -> 40.0)\"`). El porcentaje es el cambio relativo en valor absoluto redondeado a un entero; los valores van con un decimal."
+   },
+   "starter": "def headline(metric, before, after):\n    change = after - before\n    return f\"{metric} rose {change}%\"\n",
+   "solution": "def headline(metric, before, after):\n    values = f\"({before:.1f} -> {after:.1f})\"\n    if after == before:\n        return f\"{metric} stayed flat {values}\"\n    word = \"rose\" if after > before else \"fell\"\n    pct = abs(after - before) / before\n    return f\"{metric} {word} {pct:.0%} {values}\"\n",
+   "hint": {
+    "en": "The relative change is `abs(after - before) / before`; the f-string format `:.0%` turns `0.093` into `9%`. Format the values with `:.1f`.",
+    "es": "El cambio relativo es `abs(after - before) / before`; el formato `:.0%` de las f-strings convierte `0.093` en `9%`. Da formato a los valores con `:.1f`."
+   },
+   "tests": [
+    [
+     "headline('orders', 43.9, 48.0)",
+     "'orders rose 9% (43.9 -> 48.0)'"
+    ],
+    [
+     "headline('visits', 200, 150)",
+     "'visits fell 25% (200.0 -> 150.0)'"
+    ],
+    [
+     "headline('orders', 40, 40)",
+     "'orders stayed flat (40.0 -> 40.0)'"
+    ]
+   ]
+  }
  ]
 }
