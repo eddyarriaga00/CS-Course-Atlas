@@ -50,7 +50,7 @@ test.describe('Navigation', () => {
         await expect(page.locator('.path-tile')).toHaveCount(9);
         await expect(page.locator('.path-tile').first()).toContainText('Python');
         // Home shows one tile per subject; a tile opens the Courses page filtered to that subject.
-        await expect(page.locator('.subject-tile')).toHaveCount(7);
+        await expect(page.locator('.subject-tile')).toHaveCount(8);
         await expect(page.locator('.cat-group')).toHaveCount(0);
         await page.locator('.subject-tile[data-v="languages"]').click();
         await expect(page).toHaveURL(/#courses$/);
@@ -58,7 +58,7 @@ test.describe('Navigation', () => {
         await expect(page.locator('#catalog ~ .courses .card').first()).toContainText('Python');
         // The Courses page groups every course by subject, with availability and level filters.
         await page.locator('.chip[data-action="home-cat"][data-v="all"]').click();
-        await expect(page.locator('.cat-group')).toHaveCount(7);
+        await expect(page.locator('.cat-group')).toHaveCount(8);
         const total = Number(await page.locator('.chip[data-action="home-cat"][data-v="all"] .chip-n').textContent());
         expect(total).toBeGreaterThan(20);
         await expect(page.locator('.cat-tile')).toHaveCount(total);
@@ -68,7 +68,7 @@ test.describe('Navigation', () => {
         await page.locator('[data-action="cat-filter"][data-k="level"][data-v="advanced"]').click();
         await expect(page.locator('.cat-empty')).toBeVisible();
         await page.locator('.cat-empty [data-k="clear"]').click();
-        await expect(page.locator('.cat-group')).toHaveCount(7);
+        await expect(page.locator('.cat-group')).toHaveCount(8);
         await page.goto('/index.html#home');
         await page.locator('.hero-actions .btn').first().click();
         await expect(page).toHaveURL(/#course-python$/);
