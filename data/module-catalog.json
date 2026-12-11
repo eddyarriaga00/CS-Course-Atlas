@@ -13,7 +13,8 @@
   "dsa",
   "networks",
   "javascript",
-  "data-analysis"
+  "data-analysis",
+  "c"
  ],
  "sequence": [
   "python-first-programs",
@@ -99,7 +100,11 @@
   "da-loading",
   "da-cleaning",
   "da-summarising",
-  "da-telling"
+  "da-telling",
+  "c-basics",
+  "c-arrays-strings",
+  "c-pointers",
+  "c-structs-files"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -185,7 +190,11 @@
   "da-loading": "data-analysis",
   "da-cleaning": "data-analysis",
   "da-summarising": "data-analysis",
-  "da-telling": "data-analysis"
+  "da-telling": "data-analysis",
+  "c-basics": "c",
+  "c-arrays-strings": "c",
+  "c-pointers": "c",
+  "c-structs-files": "c"
  },
  "modules": [
   {
@@ -1609,6 +1618,74 @@
    "es": {
     "title": "Gráficas y conclusiones",
     "description": "Muestra y explica lo que dicen los datos: elige la gráfica que corresponde a la pregunta, dibuja gráficas de barras e histogramas como texto, lee la forma de una distribución, mide la correlación con la r de Pearson calculada a mano sin confundirla con causalidad, y escribe un informe breve y honesto de tus hallazgos."
+   }
+  },
+  {
+   "id": "c-basics",
+   "title": "C Basics",
+   "description": "Your first compiled language without a safety net: compiling with gcc, main and #include, printf format specifiers, the sizes and limits of int, char and double, unsigned wrap-around, integer division and operator precedence, control flow with switch, and functions declared by prototypes.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Compiling and printf",
+    "Types and Sizes",
+    "Operators and Integer Division",
+    "Control Flow",
+    "Functions and Prototypes"
+   ],
+   "es": {
+    "title": "Fundamentos de C",
+    "description": "Tu primer lenguaje compilado sin red de seguridad: compilar con gcc, main e #include, los especificadores de formato de printf, el tamaño y los límites de int, char y double, el desbordamiento circular de unsigned, la división entera y la precedencia de operadores, el control de flujo con switch, y las funciones declaradas con prototipos."
+   }
+  },
+  {
+   "id": "c-arrays-strings",
+   "title": "Arrays and Strings",
+   "description": "Fixed-size arrays and how to measure them with sizeof, strings as char arrays ending in the null character, the string.h functions and how to copy text without overflowing a buffer (strncpy, snprintf), 2D arrays in row-major order, and what really happens when you pass an array to a function.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Arrays",
+    "Strings and the Null Terminator",
+    "String Functions",
+    "2D Arrays",
+    "Passing Arrays to Functions"
+   ],
+   "es": {
+    "title": "Arreglos y cadenas",
+    "description": "Los arreglos de tamaño fijo y cómo medirlos con sizeof, las cadenas como arreglos de char que terminan en el carácter nulo, las funciones de string.h y cómo copiar texto sin desbordar un búfer (strncpy, snprintf), los arreglos 2D en orden por filas, y lo que pasa realmente cuando le pasas un arreglo a una función."
+   }
+  },
+  {
+   "id": "c-pointers",
+   "title": "Pointers and Memory",
+   "description": "The idea that makes C what it is: addresses and pointers with & and *, pointer arithmetic and how it relates to arrays, passing by pointer so a function can change its caller's variables, the heap with malloc, calloc, realloc and free, and the memory bugs (leaks, dangling pointers, double frees, overflows) along with the tools that find them.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Addresses and Pointers",
+    "Pointer Arithmetic",
+    "Passing by Pointer",
+    "Dynamic Memory",
+    "Memory Bugs"
+   ],
+   "es": {
+    "title": "Punteros y memoria",
+    "description": "La idea que hace que C sea C: direcciones y punteros con & y *, la aritmética de punteros y su relación con los arreglos, el paso por puntero para que una función cambie las variables de quien la llama, el heap con malloc, calloc, realloc y free, y los errores de memoria (fugas, punteros colgantes, liberaciones dobles, desbordamientos) junto con las herramientas que los encuentran."
+   }
+  },
+  {
+   "id": "c-structs-files",
+   "title": "Structs and Real Programs",
+   "description": "Putting it together: structs and typedef to model records, arrays of structs sorted with qsort and searched with bsearch, a linked list built from malloc'd nodes, enums with switch for states and commands, and a complete program that parses text with sscanf, validates it and writes a report through a FILE *.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Structs and typedef",
+    "Arrays of Structs and qsort",
+    "Linked Lists",
+    "Enums and switch",
+    "A Complete Program"
+   ],
+   "es": {
+    "title": "Structs y programas reales",
+    "description": "Todo junto: structs y typedef para modelar registros, arreglos de structs ordenados con qsort y buscados con bsearch, una lista enlazada construida con nodos reservados con malloc, enums con switch para estados y comandos, y un programa completo que interpreta texto con sscanf, lo valida y escribe un reporte a través de un FILE *."
    }
   }
  ]

@@ -4,7 +4,7 @@
  *
  * Data: js/course-examples.js (window.COURSE_EXAMPLES) or a JSON file with the
  * same `modules` shape. For each module: `main` and every entry of `sets` has
- * `code` (java/cpp/python/javascript and, for the assembly track, assembly)
+ * `code` (java/cpp/python/javascript, c for the C track and, for the assembly track, assembly)
  * and `output` (expected stdout per language, recorded with --write). The Git track uses
  * `bash` instead: a terminal session run with real git in an empty folder, recorded as a
  * transcript ("$ command" then its output).
@@ -19,7 +19,7 @@
  * Checks: every program compiles, exits 0 within the timeout and prints something;
  * recorded outputs match; java/cpp/python/javascript print the same thing unless the
  * example sets `outputsMayDiffer` (e.g. hash iteration order).
- * Toolchain: java (17+), g++, python3, node, nasm + ld/gcc, bash + git, and Playwright's
+ * Toolchain: java (17+), g++, gcc, python3, node, nasm + ld/gcc, bash + git, and Playwright's
  * Chromium for the html examples.
  */
 const fs = require('fs');
@@ -30,7 +30,7 @@ const { spawnSync, spawn } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const DEFAULT_DATA = path.join(ROOT, 'js', 'course-examples.js');
-const RUNNABLE = ['java', 'cpp', 'python', 'javascript', 'assembly', 'bash', 'html', 'sql'];
+const RUNNABLE = ['java', 'cpp', 'c', 'python', 'javascript', 'assembly', 'bash', 'html', 'sql'];
 const PARITY_LANGS = ['java', 'cpp', 'python', 'javascript'];
 const TIMEOUT_MS = 30000;
 
@@ -105,6 +105,15 @@ async function runProgram(language, source, workDir) {
         const binary = path.join(workDir, 'main');
         fs.writeFileSync(file, source);
         const compiled = await run('g++', ['-std=c++17', '-O1', '-Wall', '-o', binary, file], { cwd: workDir });
+        if (compiled.code !== 0) return { ...compiled, phase: 'compile' };
+        return run(binary, [], { cwd: workDir });
+    }
+    if (language === 'c') {
+        // The C track: strict C17 with every warning treated as an error.
+        const file = path.join(workDir, 'prog.c');
+        const binary = path.join(workDir, 'prog');
+        fs.writeFileSync(file, source);
+        const compiled = await run('gcc', ['-std=c17', '-O0', '-Wall', '-Wextra', '-Werror', '-o', binary, file, '-lm'], { cwd: workDir });
         if (compiled.code !== 0) return { ...compiled, phase: 'compile' };
         return run(binary, [], { cwd: workDir });
     }
@@ -275,7 +284,7 @@ function collectJobs(data, selectedModules) {
 
 async function main() {
     const args = parseArgs(process.argv.slice(2));
-    for (const [tool, flag] of [['java', '-version'], ['g++', '--version'], ['python3', '--version'], ['node', '--version'], ['nasm', '-v'], ['git', '--version']]) {
+    for (const [tool, flag] of [['java', '-version'], ['g++', '--version'], ['gcc', '--version'], ['python3', '--version'], ['node', '--version'], ['nasm', '-v'], ['git', '--version']]) {
         if (spawnSync(tool, [flag]).status !== 0) {
             console.error(`Missing required tool: ${tool}`);
             process.exit(2);

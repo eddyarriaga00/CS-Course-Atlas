@@ -94,6 +94,12 @@
    "type": "playlist",
    "title": "Data analysis in Python with pandas",
    "channel": "Data School"
+  },
+  "c": {
+   "id": "PLBlnK6fEyqRggZZgYpPMUxdY1CYkZtARR",
+   "type": "playlist",
+   "title": "C Programming",
+   "channel": "Neso Academy"
   }
  },
  "modules": {
@@ -3656,6 +3662,166 @@
      "type": "video",
      "title": "Telling Stories with Data in 3 Steps (Quick Study)",
      "channel": "Harvard Business Review"
+    }
+   }
+  },
+  "c-basics": {
+   "series": {
+    "id": "PLA1FTfKBAEX4hblYoH6mnq0zsie2w6Wif",
+    "type": "playlist",
+    "title": "C Programming Tutorials",
+    "channel": "Portfolio Courses"
+   },
+   "topics": {
+    "Compiling and printf": {
+     "id": "ycKZKDCMMzM",
+     "type": "video",
+     "title": "printf Basics | C Programming Tutorial",
+     "channel": "Portfolio Courses"
+    },
+    "Types and Sizes": {
+     "id": "2wNc15926X4",
+     "type": "video",
+     "title": "sizeof Operator | C Programming Tutorial",
+     "channel": "Portfolio Courses"
+    },
+    "Operators and Integer Division": {
+     "id": "5JXcX0IqRUo",
+     "type": "video",
+     "title": "Arithmetic Operators in C",
+     "channel": "Neso Academy"
+    },
+    "Control Flow": {
+     "id": "Ceq7Cq1I0sc",
+     "type": "video",
+     "title": "while loop C | Programming Tutorial",
+     "channel": "Portfolio Courses"
+    },
+    "Functions and Prototypes": {
+     "id": "2YfM-HxQd_8",
+     "type": "video",
+     "title": "Compiling C programs with Multiple Files",
+     "channel": "Jacob Sorber"
+    }
+   }
+  },
+  "c-arrays-strings": {
+   "series": {
+    "id": "PLBlnK6fEyqRhU6vNrQ-6ndkcbM7D7q-U8",
+    "type": "playlist",
+    "title": "Arrays in C | Chapter 8 | C Programming",
+    "channel": "Neso Academy"
+   },
+   "topics": {
+    "Arrays": {
+     "id": "SqOphaInWOs",
+     "type": "video",
+     "title": "Array Basics | C Programming Tutorial",
+     "channel": "Portfolio Courses"
+    },
+    "Strings and the Null Terminator": {
+     "id": "2C-PSQCcDDo",
+     "type": "video",
+     "title": "Null Terminator | C Programming Tutorial",
+     "channel": "Portfolio Courses"
+    },
+    "String Functions": {
+     "id": "RQ8O13utXQw",
+     "type": "video",
+     "title": "strcpy() and strncpy() functions | C Programming Tutorial",
+     "channel": "Portfolio Courses"
+    },
+    "2D Arrays": {
+     "id": "ZUPfWzTlPbE",
+     "type": "video",
+     "title": "2D Array Basics | C Programming Tutorial",
+     "channel": "Portfolio Courses"
+    },
+    "Passing Arrays to Functions": {
+     "id": "oe2bZKjiWrg",
+     "type": "video",
+     "title": "Passing an Array to a Function | C Programming Tutorial",
+     "channel": "Portfolio Courses"
+    }
+   }
+  },
+  "c-pointers": {
+   "series": {
+    "id": "PLfqABt5AS4FkIiyvV8mnZmf3p6PxbAtc8",
+    "type": "playlist",
+    "title": "Pointers and Memory Management in C",
+    "channel": "CodeVault"
+   },
+   "topics": {
+    "Addresses and Pointers": {
+     "id": "2GDiXG5RfNE",
+     "type": "video",
+     "title": "Introduction to Pointers | C Programming Tutorial",
+     "channel": "Portfolio Courses"
+    },
+    "Pointer Arithmetic": {
+     "id": "gwqbYnxQGR8",
+     "type": "video",
+     "title": "Pointer Arithmetic (Increment & Decrement)",
+     "channel": "Neso Academy"
+    },
+    "Passing by Pointer": {
+     "id": "ow5BZ0pZaUY",
+     "type": "video",
+     "title": "Swap Two Variables Using Pointers | C Programming Example",
+     "channel": "Portfolio Courses"
+    },
+    "Dynamic Memory": {
+     "id": "P6oqhAxV0dA",
+     "type": "video",
+     "title": "Allocating memory with malloc, calloc, realloc, and free",
+     "channel": "Jacob Sorber"
+    },
+    "Memory Bugs": {
+     "id": "Sddn1UjzSAo",
+     "type": "video",
+     "title": "Finding memory errors with Valgrind",
+     "channel": "Jacob Sorber"
+    }
+   }
+  },
+  "c-structs-files": {
+   "series": {
+    "id": "PL9IEJIKnBJjG5H0ylFAzpzs9gSmW_eICB",
+    "type": "playlist",
+    "title": "Beginner C Videos",
+    "channel": "Jacob Sorber"
+   },
+   "topics": {
+    "Structs and typedef": {
+     "id": "dqa0KMSMx2w",
+     "type": "video",
+     "title": "struct Basics | C Programming Tutorial",
+     "channel": "Portfolio Courses"
+    },
+    "Arrays of Structs and qsort": {
+     "id": "rHoOWG6Ihs4",
+     "type": "video",
+     "title": "Using qsort() To Sort An Array | C Programming Example",
+     "channel": "Portfolio Courses"
+    },
+    "Linked Lists": {
+     "id": "VOpjAHCee7c",
+     "type": "video",
+     "title": "Understanding and implementing a Linked List in C and Java",
+     "channel": "Jacob Sorber"
+    },
+    "Enums and switch": {
+     "id": "oQFN_oi7k3E",
+     "type": "video",
+     "title": "enum | C Programming Tutorial",
+     "channel": "Portfolio Courses"
+    },
+    "A Complete Program": {
+     "id": "HQNsriyMhtY",
+     "type": "video",
+     "title": "File Access Basics | C Programming Tutorial",
+     "channel": "Portfolio Courses"
     }
    }
   }

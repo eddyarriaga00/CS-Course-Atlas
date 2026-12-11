@@ -132,12 +132,20 @@ for (const [moduleId, list] of Object.entries(data)) {
     if (ch.lang === 'predict') {
       // Predict-the-output: the recorded answer must be exactly what the program prints when really run.
       if (!ch.code || !ch.solution) { errors.push(`${where}: needs code and solution`); continue; }
-      if (ch.codeLang !== 'java') { errors.push(`${where}: unsupported codeLang ${ch.codeLang}`); continue; }
-      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-java-'));
-      fs.writeFileSync(path.join(dir, 'Main.java'), ch.code);
-      const r = spawnSync('java', ['Main.java'], { cwd: dir, encoding: 'utf8', timeout: 60000 });
+      if (ch.codeLang !== 'java' && ch.codeLang !== 'c') { errors.push(`${where}: unsupported codeLang ${ch.codeLang}`); continue; }
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), `atlas-${ch.codeLang}-`));
+      let r;
+      if (ch.codeLang === 'java') {
+        fs.writeFileSync(path.join(dir, 'Main.java'), ch.code);
+        r = spawnSync('java', ['Main.java'], { cwd: dir, encoding: 'utf8', timeout: 60000 });
+      } else {
+        // C: the same strict build as the course examples (C17, warnings are errors), then run it.
+        fs.writeFileSync(path.join(dir, 'prog.c'), ch.code);
+        r = spawnSync('gcc', ['-std=c17', '-O0', '-Wall', '-Wextra', '-Werror', '-o', 'prog', 'prog.c', '-lm'], { cwd: dir, encoding: 'utf8', timeout: 60000 });
+        if (!r.error && r.status === 0) r = spawnSync(path.join(dir, 'prog'), [], { cwd: dir, encoding: 'utf8', timeout: 60000 });
+      }
       fs.rmSync(dir, { recursive: true, force: true });
-      if (r.error || r.status !== 0) errors.push(`${where}: java failed: ${(r.error && r.error.message) || r.stderr.slice(-300)}`);
+      if (r.error || r.status !== 0) errors.push(`${where}: ${ch.codeLang} failed: ${(r.error && r.error.message) || r.stderr.slice(-300)}`);
       else if (r.stdout !== ch.solution) errors.push(`${where}: recorded answer differs from the real output: ${JSON.stringify(r.stdout)}`);
       if (MiniShellPredictMatch(ch.starter || '', ch.solution)) errors.push(`${where}: starter already matches`);
       continue;

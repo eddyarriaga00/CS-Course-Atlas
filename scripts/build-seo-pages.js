@@ -46,7 +46,8 @@ const CATEGORY_ROUTE_MAP = {
     ai: '/ai',
     networks: '/networks',
     javascript: '/javascript',
-    'data-analysis': '/data-analysis'
+    'data-analysis': '/data-analysis',
+    c: '/c'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -64,7 +65,8 @@ const CATEGORY_LABEL_MAP = {
     ai: 'AI Fundamentals',
     networks: 'Computer Networks',
     javascript: 'JavaScript in Depth',
-    'data-analysis': 'Data Analysis with Python'
+    'data-analysis': 'Data Analysis with Python',
+    c: 'C Programming'
 };
 
 const ROUTE_PAGES = [
@@ -220,6 +222,15 @@ const ROUTE_PAGES = [
         heading: 'Data Analysis with Python',
         lead: 'From raw rows to a clear conclusion.',
         moduleCategory: 'data-analysis'
+    },
+    {
+        route: '/c',
+        filename: 'c.html',
+        title: 'C Programming | CS Course Atlas',
+        description: 'Learn C from the ground up in strict, warning-free C17: printf and types, integer division, arrays and null-terminated strings, pointers and pointer arithmetic, malloc, realloc and free, memory bugs, structs, qsort and a linked list.',
+        heading: 'C Programming',
+        lead: 'The language underneath everything.',
+        moduleCategory: 'c'
     },
     {
         route: '/flashcards',
@@ -486,7 +497,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

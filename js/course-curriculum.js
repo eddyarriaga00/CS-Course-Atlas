@@ -622,6 +622,30 @@ window.COURSE_CURRICULUM = {
           "da-telling"
         ]
       }
+    ],
+    "c": [
+      {
+        "id": "c-foundations",
+        "title": {
+          "en": "Language Foundations",
+          "es": "Fundamentos del lenguaje"
+        },
+        "modules": [
+          "c-basics",
+          "c-arrays-strings"
+        ]
+      },
+      {
+        "id": "c-memory",
+        "title": {
+          "en": "Memory and Data",
+          "es": "Memoria y datos"
+        },
+        "modules": [
+          "c-pointers",
+          "c-structs-files"
+        ]
+      }
     ]
   },
   "modules": {
@@ -25196,6 +25220,1310 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Comparing two different periods cannot rule out other causes. The honest report states the result, its limits and how to test it properly.",
             "es": "Comparar dos periodos distintos no puede descartar otras causas. El informe honesto presenta el resultado, sus límites y cómo probarlo correctamente."
+          }
+        }
+      ]
+    },
+    "c-basics": {
+      "minutes": 110,
+      "prerequisites": [
+        "python-functions"
+      ],
+      "whyItMatters": {
+        "en": "Python, Java and JavaScript all run on top of programs written in C: the CPython interpreter, the JVM's core, Linux, Git, SQLite and most of the libraries your phone uses. Learning C shows you what those languages do for you: decide how big a number can be, check your array indexes, and manage memory. This first module is the part of C that looks familiar, with the details that are **not** like Python: you compile before you run, every variable has a fixed type and size, `7 / 2` is `3`, and functions must be declared before use. Getting these right now prevents the silent wrong answers that make C feel hard later.",
+        "es": "Python, Java y JavaScript se ejecutan sobre programas escritos en C: el intérprete CPython, el núcleo de la JVM, Linux, Git, SQLite y la mayoría de las bibliotecas que usa tu teléfono. Aprender C te muestra lo que esos lenguajes hacen por ti: decidir qué tan grande puede ser un número, revisar los índices de tus arreglos y administrar la memoria. Este primer módulo es la parte de C que se ve familiar, con los detalles que **no** son como en Python: compilas antes de ejecutar, cada variable tiene un tipo y un tamaño fijos, `7 / 2` es `3` y las funciones se declaran antes de usarse. Dominar esto ahora evita las respuestas equivocadas silenciosas que luego hacen que C parezca difícil."
+      },
+      "objectives": {
+        "en": [
+          "Compile and run a C program with `gcc -std=c17 -Wall -Wextra`, and read the compiler's errors and warnings.",
+          "Print values with the right `printf` specifier (`%d`, `%u`, `%zu`, `%f`, `%c`, `%s`) and control width and decimals.",
+          "Explain the sizes and limits of `char`, `int`, `unsigned` and `double`, and why unsigned wraps but signed overflow is undefined.",
+          "Predict the result of integer division, `%`, casts and mixed expressions, including operator precedence and `x++` versus `++x`.",
+          "Write functions with prototypes, explain pass-by-value, and organise declarations the way a header file would."
+        ],
+        "es": [
+          "Compilar y ejecutar un programa en C con `gcc -std=c17 -Wall -Wextra`, y leer los errores y advertencias del compilador.",
+          "Imprimir valores con el especificador correcto de `printf` (`%d`, `%u`, `%zu`, `%f`, `%c`, `%s`) y controlar el ancho y los decimales.",
+          "Explicar el tamaño y los límites de `char`, `int`, `unsigned` y `double`, y por qué unsigned da la vuelta pero el desbordamiento con signo es indefinido.",
+          "Predecir el resultado de la división entera, `%`, las conversiones y las expresiones mixtas, incluida la precedencia de operadores y `x++` frente a `++x`.",
+          "Escribir funciones con prototipos, explicar el paso por valor y organizar las declaraciones como lo haría un archivo de encabezado."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Variables, loops, conditionals and functions in Python (the Python course)",
+          "Running a command in a terminal"
+        ],
+        "es": [
+          "Variables, ciclos, condicionales y funciones en Python (el curso de Python)",
+          "Ejecutar un comando en una terminal"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "C is compiled: `gcc` turns source into an executable first. Always compile with `-Wall -Wextra` and treat warnings as bugs.",
+          "`printf` trusts the format string. Match each specifier to its argument's type: `%d` int, `%u` unsigned, `%zu` size_t, `%f` double, `%s` string.",
+          "Every type has a fixed size and range. Unsigned arithmetic wraps around; signed overflow is undefined behaviour.",
+          "Two integers divide as integers: the remainder is dropped and the result truncates toward zero. Cast one operand to `double` before dividing to keep decimals.",
+          "Functions need a prototype before use, receive copies of their arguments, and are usually declared in a `.h` header and defined in a `.c` file."
+        ],
+        "es": [
+          "C se compila: `gcc` convierte el código fuente en un ejecutable primero. Compila siempre con `-Wall -Wextra` y trata las advertencias como errores.",
+          "`printf` confía en la cadena de formato. Haz coincidir cada especificador con el tipo de su argumento: `%d` int, `%u` unsigned, `%zu` size_t, `%f` double, `%s` cadena.",
+          "Cada tipo tiene un tamaño y un rango fijos. La aritmética unsigned da la vuelta; el desbordamiento con signo es comportamiento indefinido.",
+          "Dos enteros se dividen como enteros: el residuo se descarta y el resultado se trunca hacia cero. Convierte un operando a `double` antes de dividir para conservar los decimales.",
+          "Las funciones necesitan un prototipo antes de usarse, reciben copias de sus argumentos y suelen declararse en un encabezado `.h` y definirse en un archivo `.c`."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing `double avg = total / count;` with two ints: the division is already truncated. Write `(double) total / count`.",
+          "Using the wrong `printf` specifier, such as `%d` for a `double` or `%d` for `sizeof`. It compiles, then prints garbage; `-Wall` catches it.",
+          "Forgetting `break` in a `switch`, so execution falls into the next case.",
+          "Assuming `int` behaves like a Python int: adding past `INT_MAX` is undefined behaviour, not a bigger number."
+        ],
+        "es": [
+          "Escribir `double promedio = total / cantidad;` con dos ints: la división ya quedó truncada. Escribe `(double) total / cantidad`.",
+          "Usar el especificador equivocado en `printf`, como `%d` para un `double` o `%d` para `sizeof`. Compila y luego imprime basura; `-Wall` lo detecta.",
+          "Olvidar `break` en un `switch`, de modo que la ejecución cae en el siguiente caso.",
+          "Suponer que `int` se comporta como un int de Python: sumar más allá de `INT_MAX` es comportamiento indefinido, no un número más grande."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write `hello.c` that prints your name, your age with `%d` and your height in metres with `%.2f`. Compile it with `gcc -Wall -Wextra -std=c17 hello.c -o hello` and run it.",
+          "Write a temperature table from 0 to 100 °C in steps of 10, printing Fahrenheit with one decimal (`F = C * 9 / 5 + 32`). First write it with only ints and see what goes wrong with `9 / 5`, then fix it.",
+          "Write `int digit_sum(int n)` and `int count_digits(int n)` with prototypes above `main`. Test them on 0, 7, 1234 and 90210.",
+          "Challenge: write a program that prints `UINT_MAX`, then adds 1 and prints the result. Then explain in a comment why doing the same with `INT_MAX` is not allowed, and how you would check before adding."
+        ],
+        "es": [
+          "Calentamiento: escribe `hola.c` que imprima tu nombre, tu edad con `%d` y tu estatura en metros con `%.2f`. Compílalo con `gcc -Wall -Wextra -std=c17 hola.c -o hola` y ejecútalo.",
+          "Escribe una tabla de temperaturas de 0 a 100 °C en pasos de 10, imprimiendo Fahrenheit con un decimal (`F = C * 9 / 5 + 32`). Primero escríbela solo con ints y observa qué falla con `9 / 5`; luego corrígela.",
+          "Escribe `int digit_sum(int n)` e `int count_digits(int n)` con prototipos arriba de `main`. Pruébalas con 0, 7, 1234 y 90210.",
+          "Reto: escribe un programa que imprima `UINT_MAX`, luego le sume 1 e imprima el resultado. Después explica en un comentario por qué no se permite hacer lo mismo con `INT_MAX` y cómo lo revisarías antes de sumar."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What do `7 / 2`, `7 / 2.0`, `(double) 7 / 2` and `(double) (7 / 2)` evaluate to, and why are the last two different?",
+          "Why is `UINT_MAX + 1` a well-defined 0 while `INT_MAX + 1` is a bug?",
+          "A function `void reset(int n) { n = 0; }` is called as `reset(count);`. What is `count` afterwards, and why?"
+        ],
+        "es": [
+          "¿Qué dan `7 / 2`, `7 / 2.0`, `(double) 7 / 2` y `(double) (7 / 2)`, y por qué las dos últimas son distintas?",
+          "¿Por qué `UINT_MAX + 1` es un 0 bien definido mientras que `INT_MAX + 1` es un error?",
+          "Una función `void reset(int n) { n = 0; }` se llama como `reset(count);`. ¿Cuánto vale `count` después y por qué?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Compiling and printf",
+            "es": "Compilar y printf"
+          },
+          "definition": {
+            "en": "`gcc` compiles a `.c` file into an executable before it runs. `#include <stdio.h>` declares `printf`, whose format string (`%d`, `%f`, `%s`, `%zu`) says how to print each argument.",
+            "es": "`gcc` compila un archivo `.c` en un ejecutable antes de ejecutarlo. `#include <stdio.h>` declara `printf`, cuya cadena de formato (`%d`, `%f`, `%s`, `%zu`) dice cómo imprimir cada argumento."
+          }
+        },
+        {
+          "term": {
+            "en": "Types and Sizes",
+            "es": "Tipos y tamaños"
+          },
+          "definition": {
+            "en": "Every C type has a fixed size in bytes (`sizeof`) and range (`INT_MAX`, `UINT_MAX`). Unsigned values wrap around; signed overflow is undefined behaviour.",
+            "es": "Cada tipo de C tiene un tamaño fijo en bytes (`sizeof`) y un rango (`INT_MAX`, `UINT_MAX`). Los valores unsigned dan la vuelta; el desbordamiento con signo es comportamiento indefinido."
+          }
+        },
+        {
+          "term": {
+            "en": "Operators and Integer Division",
+            "es": "Operadores y división entera"
+          },
+          "definition": {
+            "en": "Dividing two integers gives an integer, truncated toward zero, and `%` gives the remainder. Casting one operand to `double` before dividing keeps the decimals.",
+            "es": "Dividir dos enteros da un entero truncado hacia cero, y `%` da el residuo. Convertir un operando a `double` antes de dividir conserva los decimales."
+          }
+        },
+        {
+          "term": {
+            "en": "Control Flow",
+            "es": "Control de flujo"
+          },
+          "definition": {
+            "en": "`if`/`else`, `for`, `while`, `do-while` and `switch` choose and repeat code. Any non-zero value is true, and `switch` cases fall through unless they end in `break`.",
+            "es": "`if`/`else`, `for`, `while`, `do-while` y `switch` eligen y repiten código. Cualquier valor distinto de cero es verdadero, y los casos de `switch` caen al siguiente a menos que terminen en `break`."
+          }
+        },
+        {
+          "term": {
+            "en": "Functions and Prototypes",
+            "es": "Funciones y prototipos"
+          },
+          "definition": {
+            "en": "A prototype declares a function's return and parameter types before use, usually in a header. Arguments are passed by value: the function works on copies.",
+            "es": "Un prototipo declara los tipos de retorno y de parámetros de una función antes de usarla, normalmente en un encabezado. Los argumentos se pasan por valor: la función trabaja con copias."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "cppreference: printf format specifiers",
+            "es": "cppreference: especificadores de formato de printf"
+          },
+          "url": "https://en.cppreference.com/w/c/io/fprintf"
+        },
+        {
+          "label": {
+            "en": "cppreference: Arithmetic types",
+            "es": "cppreference: Tipos aritméticos"
+          },
+          "url": "https://en.cppreference.com/w/c/language/arithmetic_types"
+        },
+        {
+          "label": {
+            "en": "cppreference: C operator precedence",
+            "es": "cppreference: Precedencia de operadores en C"
+          },
+          "url": "https://en.cppreference.com/w/c/language/operator_precedence"
+        },
+        {
+          "label": {
+            "en": "Beej's Guide to C Programming",
+            "es": "Guía de Beej para programar en C (en inglés)"
+          },
+          "url": "https://beej.us/guide/bgc/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does `printf(\"%d\\n\", 9 / 4);` print?",
+            "es": "¿Qué imprime `printf(\"%d\\n\", 9 / 4);`?"
+          },
+          "options": {
+            "en": [
+              "2",
+              "2.25",
+              "3",
+              "1"
+            ],
+            "es": [
+              "2",
+              "2.25",
+              "3",
+              "1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Both operands are ints, so the division is integer division and the remainder (1) is discarded: 9 / 4 is 2.",
+            "es": "Los dos operandos son ints, así que la división es entera y el residuo (1) se descarta: 9 / 4 es 2."
+          }
+        },
+        {
+          "question": {
+            "en": "Which line computes 3.5 from `int a = 7, b = 2;`?",
+            "es": "¿Qué línea calcula 3.5 a partir de `int a = 7, b = 2;`?"
+          },
+          "options": {
+            "en": [
+              "`double r = a / b;`",
+              "`double r = (double) (a / b);`",
+              "`double r = (double) a / b;`",
+              "`double r = a / b * 1.0;`"
+            ],
+            "es": [
+              "`double r = a / b;`",
+              "`double r = (double) (a / b);`",
+              "`double r = (double) a / b;`",
+              "`double r = a / b * 1.0;`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The cast must apply to an operand before the division. In the other three, `a / b` is computed in integers first (giving 3), and only the result is converted.",
+            "es": "La conversión debe aplicarse a un operando antes de la división. En las otras tres, `a / b` se calcula primero en enteros (da 3) y solo se convierte el resultado."
+          }
+        },
+        {
+          "question": {
+            "en": "What is `UINT_MAX + 1u`?",
+            "es": "¿Cuánto es `UINT_MAX + 1u`?"
+          },
+          "options": {
+            "en": [
+              "0, because unsigned arithmetic wraps around",
+              "A larger number, like in Python",
+              "Undefined behaviour",
+              "-1"
+            ],
+            "es": [
+              "0, porque la aritmética unsigned da la vuelta",
+              "Un número más grande, como en Python",
+              "Comportamiento indefinido",
+              "-1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Unsigned arithmetic is defined modulo 2^N, so one past the maximum is 0. Only signed overflow is undefined.",
+            "es": "La aritmética unsigned está definida módulo 2^N, así que uno más que el máximo es 0. Solo el desbordamiento con signo es indefinido."
+          }
+        },
+        {
+          "question": {
+            "en": "Which `printf` specifier is correct for the value of `sizeof(int)`?",
+            "es": "¿Qué especificador de `printf` es correcto para el valor de `sizeof(int)`?"
+          },
+          "options": {
+            "en": [
+              "`%d`",
+              "`%zu`",
+              "`%f`",
+              "`%s`"
+            ],
+            "es": [
+              "`%d`",
+              "`%zu`",
+              "`%f`",
+              "`%s`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`sizeof` produces a `size_t`, an unsigned type whose size depends on the machine. `%zu` is its specifier; `%d` is a mismatch that `-Wall` reports.",
+            "es": "`sizeof` produce un `size_t`, un tipo unsigned cuyo tamaño depende de la máquina. `%zu` es su especificador; `%d` no coincide y `-Wall` lo reporta."
+          }
+        },
+        {
+          "question": {
+            "en": "After `int x = 4; int y = x++ + 1;`, what are `x` and `y`?",
+            "es": "Después de `int x = 4; int y = x++ + 1;`, ¿cuánto valen `x` y `y`?"
+          },
+          "options": {
+            "en": [
+              "x = 5, y = 5",
+              "x = 5, y = 6",
+              "x = 4, y = 5",
+              "x = 6, y = 6"
+            ],
+            "es": [
+              "x = 5, y = 5",
+              "x = 5, y = 6",
+              "x = 4, y = 5",
+              "x = 6, y = 6"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`x++` gives the old value (4) to the expression and then increments x to 5. So y = 4 + 1 = 5.",
+            "es": "`x++` entrega el valor viejo (4) a la expresión y luego incrementa x a 5. Así que y = 4 + 1 = 5."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do C files list function prototypes above `main` or include a header?",
+            "es": "¿Por qué los archivos de C listan prototipos de funciones arriba de `main` o incluyen un encabezado?"
+          },
+          "options": {
+            "en": [
+              "The compiler reads top to bottom and must know a function's signature before a call",
+              "Prototypes make the program run faster",
+              "Without them the function bodies are ignored",
+              "They are only comments for other programmers"
+            ],
+            "es": [
+              "El compilador lee de arriba hacia abajo y debe conocer la firma de una función antes de una llamada",
+              "Los prototipos hacen que el programa corra más rápido",
+              "Sin ellos se ignoran los cuerpos de las funciones",
+              "Son solo comentarios para otros programadores"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A prototype tells the compiler the return and parameter types so it can check the call and convert the arguments. Without it, C17 compilers reject or warn about the call.",
+            "es": "Un prototipo le dice al compilador los tipos de retorno y de parámetros para que revise la llamada y convierta los argumentos. Sin él, los compiladores de C17 rechazan la llamada o avisan."
+          }
+        }
+      ]
+    },
+    "c-arrays-strings": {
+      "minutes": 115,
+      "prerequisites": [
+        "c-basics"
+      ],
+      "whyItMatters": {
+        "en": "Arrays and strings are where C stops looking like Python. There is no `len()`, no bounds checking and no string type: just bytes in a row, a length you keep track of, and a `'\\0'` that marks where text ends. Getting this wrong does not raise an exception; it reads or overwrites whatever memory comes next, which is how buffer overflows, the most famous class of security bugs, happen. This module teaches the habits that keep you safe: measure arrays with `sizeof` where they are declared, pass lengths explicitly, always leave room for the terminator, and build text with `snprintf` instead of `strcpy`.",
+        "es": "Los arreglos y las cadenas son donde C deja de parecerse a Python. No hay `len()`, no se revisan los límites y no hay tipo cadena: solo bytes en fila, una longitud que tú llevas y un `'\\0'` que marca dónde termina el texto. Equivocarse aquí no lanza una excepción; lee o sobrescribe la memoria que sigue, y así ocurren los desbordamientos de búfer, la clase de errores de seguridad más famosa. Este módulo enseña los hábitos que te protegen: medir los arreglos con `sizeof` donde se declaran, pasar las longitudes de forma explícita, dejar siempre espacio para el terminador y construir texto con `snprintf` en vez de `strcpy`."
+      },
+      "objectives": {
+        "en": [
+          "Declare, initialise, loop over and copy arrays, and compute their length with `sizeof` where they are declared.",
+          "Explain how a C string is stored, the difference between `sizeof` and `strlen`, and why the `'\\0'` terminator needs a byte.",
+          "Use `strlen`, `strcmp`, `strchr`, `strstr`, `strncpy`, `strncat` and `snprintf` without writing past the end of a buffer.",
+          "Work with 2D arrays, including row and column loops and the row-major formula `r * COLS + c`.",
+          "Pass arrays to functions with an explicit length and `const`, and explain array-to-pointer decay."
+        ],
+        "es": [
+          "Declarar, inicializar, recorrer y copiar arreglos, y calcular su longitud con `sizeof` donde se declaran.",
+          "Explicar cómo se guarda una cadena en C, la diferencia entre `sizeof` y `strlen`, y por qué el terminador `'\\0'` necesita un byte.",
+          "Usar `strlen`, `strcmp`, `strchr`, `strstr`, `strncpy`, `strncat` y `snprintf` sin escribir más allá del final de un búfer.",
+          "Trabajar con arreglos 2D, incluidos los ciclos por filas y columnas y la fórmula por filas `r * COLS + c`.",
+          "Pasar arreglos a funciones con una longitud explícita y `const`, y explicar la conversión de arreglo a puntero."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "C types, loops, printf and functions (module 1)",
+          "Python lists and strings, for comparison"
+        ],
+        "es": [
+          "Tipos, ciclos, printf y funciones de C (módulo 1)",
+          "Listas y cadenas de Python, para comparar"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "An array is a fixed block of same-type elements. Valid indexes are `0` to `n - 1`, and C never checks them.",
+          "`sizeof arr / sizeof arr[0]` gives the element count only where `arr` is declared as an array.",
+          "A string is a `char` array ending in `'\\0'`. `strlen` counts characters before it; the array needs one more byte.",
+          "Prefer `snprintf(buf, sizeof buf, ...)` to build text; terminate `strncpy` yourself; compare with `strcmp`, never `==`.",
+          "Arrays passed to functions decay to pointers: the function can modify them, and the length must be passed separately."
+        ],
+        "es": [
+          "Un arreglo es un bloque fijo de elementos del mismo tipo. Los índices válidos van de `0` a `n - 1`, y C nunca los revisa.",
+          "`sizeof arr / sizeof arr[0]` da la cantidad de elementos solo donde `arr` está declarado como arreglo.",
+          "Una cadena es un arreglo de `char` que termina en `'\\0'`. `strlen` cuenta los caracteres antes de él; el arreglo necesita un byte más.",
+          "Prefiere `snprintf(buf, sizeof buf, ...)` para construir texto; termina tú mismo lo que copie `strncpy`; compara con `strcmp`, nunca con `==`.",
+          "Los arreglos que se pasan a funciones decaen a punteros: la función puede modificarlos, y la longitud debe pasarse aparte."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Looping with `i <= n` and touching `arr[n]`, one element past the end.",
+          "Sizing a buffer for the text but not the terminator: `\"hello\"` needs `char[6]`.",
+          "Calling `sizeof` on an array parameter inside a function and getting the size of a pointer.",
+          "Comparing strings with `==`, which compares addresses, instead of `strcmp(a, b) == 0`."
+        ],
+        "es": [
+          "Recorrer con `i <= n` y tocar `arr[n]`, un elemento más allá del final.",
+          "Dimensionar un búfer para el texto pero no para el terminador: `\"hello\"` necesita `char[6]`.",
+          "Usar `sizeof` con un parámetro arreglo dentro de una función y obtener el tamaño de un puntero.",
+          "Comparar cadenas con `==`, que compara direcciones, en lugar de `strcmp(a, b) == 0`."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: declare `int marks[] = {...}` with 8 values, compute its length with `sizeof`, and print the minimum, maximum and how many are above the average.",
+          "Write `int my_strlen(const char *s)` and `void my_reverse(char s[])` without using `<string.h>`, and test them on `\"\"`, `\"a\"` and `\"stressed\"`.",
+          "Write `void initials(const char *full, char out[], size_t size)` that turns `\"Grace Brewster Hopper\"` into `\"GBH\"` using `snprintf` or careful indexing, and never writes past `size` bytes.",
+          "Challenge: store a 5x5 grid of 0s and 1s and print, for each cell, how many of its 8 neighbours are 1 (one step of Conway's Game of Life). Be careful at the edges."
+        ],
+        "es": [
+          "Calentamiento: declara `int marks[] = {...}` con 8 valores, calcula su longitud con `sizeof` e imprime el mínimo, el máximo y cuántos están por encima del promedio.",
+          "Escribe `int my_strlen(const char *s)` y `void my_reverse(char s[])` sin usar `<string.h>`, y pruébalas con `\"\"`, `\"a\"` y `\"stressed\"`.",
+          "Escribe `void initials(const char *full, char out[], size_t size)` que convierta `\"Grace Brewster Hopper\"` en `\"GBH\"` usando `snprintf` o índices con cuidado, y que nunca escriba más de `size` bytes.",
+          "Reto: guarda una cuadrícula de 5x5 de ceros y unos e imprime, para cada celda, cuántos de sus 8 vecinos valen 1 (un paso del Juego de la vida de Conway). Ten cuidado en los bordes."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "For `char s[20] = \"hi\";`, what are `sizeof s` and `strlen(s)`, and why do they differ?",
+          "Why does `strncpy(dest, src, sizeof dest)` sometimes leave `dest` without a terminator, and how do you fix it?",
+          "A function `int total(int a[])` computes `sizeof a / sizeof a[0]` to get the length. Why is this wrong, and what should it do instead?"
+        ],
+        "es": [
+          "Para `char s[20] = \"hi\";`, ¿cuánto valen `sizeof s` y `strlen(s)`, y por qué son distintos?",
+          "¿Por qué `strncpy(dest, src, sizeof dest)` a veces deja `dest` sin terminador, y cómo lo arreglas?",
+          "Una función `int total(int a[])` calcula `sizeof a / sizeof a[0]` para obtener la longitud. ¿Por qué está mal y qué debería hacer en su lugar?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Arrays",
+            "es": "Arreglos"
+          },
+          "definition": {
+            "en": "A fixed-size block of elements of one type, indexed from 0 to n - 1. C does not check indexes; `sizeof arr / sizeof arr[0]` gives the count where the array is declared.",
+            "es": "Un bloque de tamaño fijo de elementos de un solo tipo, con índices de 0 a n - 1. C no revisa los índices; `sizeof arr / sizeof arr[0]` da la cantidad donde se declara el arreglo."
+          }
+        },
+        {
+          "term": {
+            "en": "Strings and the Null Terminator",
+            "es": "Cadenas y el terminador nulo"
+          },
+          "definition": {
+            "en": "A C string is a `char` array whose text ends at the null character `'\\0'`. `strlen` counts the characters before it, so the array needs one extra byte.",
+            "es": "Una cadena de C es un arreglo de `char` cuyo texto termina en el carácter nulo `'\\0'`. `strlen` cuenta los caracteres antes de él, así que el arreglo necesita un byte extra."
+          }
+        },
+        {
+          "term": {
+            "en": "String Functions",
+            "es": "Funciones de cadenas"
+          },
+          "definition": {
+            "en": "The `<string.h>` functions (`strlen`, `strcmp`, `strcpy`, `strncpy`, `strcat`, `strchr`, `strstr`) work on null-terminated strings and trust you about buffer sizes; `snprintf` builds text without overflowing.",
+            "es": "Las funciones de `<string.h>` (`strlen`, `strcmp`, `strcpy`, `strncpy`, `strcat`, `strchr`, `strstr`) trabajan con cadenas terminadas en nulo y confían en ti sobre el tamaño de los búferes; `snprintf` construye texto sin desbordarse."
+          }
+        },
+        {
+          "term": {
+            "en": "2D Arrays",
+            "es": "Arreglos 2D"
+          },
+          "definition": {
+            "en": "An array of arrays, `type a[ROWS][COLS]`, stored row after row (row-major), so element `[r][c]` is `r * COLS + c` elements from the start.",
+            "es": "Un arreglo de arreglos, `tipo a[FILAS][COLS]`, guardado fila tras fila (orden por filas), así que el elemento `[r][c]` está a `r * COLS + c` elementos del inicio."
+          }
+        },
+        {
+          "term": {
+            "en": "Passing Arrays to Functions",
+            "es": "Pasar arreglos a funciones"
+          },
+          "definition": {
+            "en": "An array argument decays to a pointer to its first element: the function can modify the caller's array but does not know its length, so the length is passed as another parameter.",
+            "es": "Un arreglo como argumento decae a un puntero a su primer elemento: la función puede modificar el arreglo de quien llama pero no conoce su longitud, así que la longitud se pasa como otro parámetro."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "cppreference: Array declaration",
+            "es": "cppreference: Declaración de arreglos"
+          },
+          "url": "https://en.cppreference.com/w/c/language/array"
+        },
+        {
+          "label": {
+            "en": "cppreference: Null-terminated byte strings",
+            "es": "cppreference: Cadenas de bytes terminadas en nulo"
+          },
+          "url": "https://en.cppreference.com/w/c/string/byte"
+        },
+        {
+          "label": {
+            "en": "cppreference: snprintf",
+            "es": "cppreference: snprintf"
+          },
+          "url": "https://en.cppreference.com/w/c/io/fprintf"
+        },
+        {
+          "label": {
+            "en": "SEI CERT C: Strings (STR) rules",
+            "es": "SEI CERT C: reglas de cadenas (STR)"
+          },
+          "url": "https://wiki.sei.cmu.edu/confluence/pages/viewpage.action?pageId=87152060"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What do `sizeof s` and `strlen(s)` give for `char s[] = \"hello\";`?",
+            "es": "¿Qué dan `sizeof s` y `strlen(s)` para `char s[] = \"hello\";`?"
+          },
+          "options": {
+            "en": [
+              "6 and 5",
+              "5 and 5",
+              "5 and 6",
+              "8 and 5"
+            ],
+            "es": [
+              "6 y 5",
+              "5 y 5",
+              "5 y 6",
+              "8 y 5"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The array holds the five letters plus the `'\\0'` terminator, so it is 6 bytes. `strlen` counts only the characters before the terminator: 5.",
+            "es": "El arreglo guarda las cinco letras más el terminador `'\\0'`, así que mide 6 bytes. `strlen` cuenta solo los caracteres antes del terminador: 5."
+          }
+        },
+        {
+          "question": {
+            "en": "What happens when a C program reads `a[10]` from `int a[10]`?",
+            "es": "¿Qué pasa cuando un programa en C lee `a[10]` de `int a[10]`?"
+          },
+          "options": {
+            "en": [
+              "Undefined behaviour: C does not check, so it may print garbage, crash or seem to work",
+              "An IndexError is raised",
+              "It returns 0",
+              "It wraps around to `a[0]`"
+            ],
+            "es": [
+              "Comportamiento indefinido: C no revisa, así que puede imprimir basura, fallar o parecer que funciona",
+              "Se lanza un IndexError",
+              "Devuelve 0",
+              "Da la vuelta a `a[0]`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Valid indexes are 0 to 9. C has no bounds checking, so reading index 10 is undefined behaviour. Tools like AddressSanitizer catch it during testing.",
+            "es": "Los índices válidos van de 0 a 9. C no revisa límites, así que leer el índice 10 es comportamiento indefinido. Herramientas como AddressSanitizer lo detectan durante las pruebas."
+          }
+        },
+        {
+          "question": {
+            "en": "How should you check whether two C strings `a` and `b` contain the same text?",
+            "es": "¿Cómo debes revisar si dos cadenas de C `a` y `b` contienen el mismo texto?"
+          },
+          "options": {
+            "en": [
+              "`strcmp(a, b) == 0`",
+              "`a == b`",
+              "`strlen(a) == strlen(b)`",
+              "`*a == *b`"
+            ],
+            "es": [
+              "`strcmp(a, b) == 0`",
+              "`a == b`",
+              "`strlen(a) == strlen(b)`",
+              "`*a == *b`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`a == b` compares addresses, `strlen` compares only lengths and `*a == *b` only the first characters. `strcmp` compares character by character and returns 0 when they match.",
+            "es": "`a == b` compara direcciones, `strlen` solo compara longitudes y `*a == *b` solo los primeros caracteres. `strcmp` compara carácter por carácter y devuelve 0 cuando coinciden."
+          }
+        },
+        {
+          "question": {
+            "en": "Which call always leaves `buf` (a `char[8]`) as a valid, terminated string?",
+            "es": "¿Qué llamada siempre deja `buf` (un `char[8]`) como una cadena válida y terminada?"
+          },
+          "options": {
+            "en": [
+              "`snprintf(buf, sizeof buf, \"%s\", src);`",
+              "`strcpy(buf, src);`",
+              "`strncpy(buf, src, sizeof buf);`",
+              "`strcat(buf, src);`"
+            ],
+            "es": [
+              "`snprintf(buf, sizeof buf, \"%s\", src);`",
+              "`strcpy(buf, src);`",
+              "`strncpy(buf, src, sizeof buf);`",
+              "`strcat(buf, src);`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`snprintf` never writes more than the size given and always adds `'\\0'`. `strcpy` and `strcat` can overflow, and `strncpy` skips the terminator when the source is too long.",
+            "es": "`snprintf` nunca escribe más del tamaño indicado y siempre agrega `'\\0'`. `strcpy` y `strcat` pueden desbordarse, y `strncpy` omite el terminador cuando el origen es demasiado largo."
+          }
+        },
+        {
+          "question": {
+            "en": "In `int g[3][4]`, how many elements from the start of memory is `g[2][1]`?",
+            "es": "En `int g[3][4]`, ¿a cuántos elementos del inicio de la memoria está `g[2][1]`?"
+          },
+          "options": {
+            "en": [
+              "9",
+              "7",
+              "6",
+              "11"
+            ],
+            "es": [
+              "9",
+              "7",
+              "6",
+              "11"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Rows are stored one after another, each with 4 elements: row 2 starts at 2 * 4 = 8, and column 1 adds 1, giving 9.",
+            "es": "Las filas se guardan una tras otra, cada una con 4 elementos: la fila 2 empieza en 2 * 4 = 8, y la columna 1 suma 1, lo que da 9."
+          }
+        },
+        {
+          "question": {
+            "en": "A function `void zero(int a[], int n)` sets every element to 0. What happens to the caller's array?",
+            "es": "Una función `void zero(int a[], int n)` pone cada elemento en 0. ¿Qué le pasa al arreglo de quien llama?"
+          },
+          "options": {
+            "en": [
+              "It becomes all zeros, because the function received a pointer to it",
+              "Nothing, because arguments are copied",
+              "Only the first element changes",
+              "It does not compile without `&`"
+            ],
+            "es": [
+              "Queda todo en ceros, porque la función recibió un puntero a él",
+              "Nada, porque los argumentos se copian",
+              "Solo cambia el primer elemento",
+              "No compila sin `&`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The array decays to a pointer to its first element, and the pointer is copied, not the array. Writing `a[i]` writes into the caller's memory.",
+            "es": "El arreglo decae a un puntero a su primer elemento, y lo que se copia es el puntero, no el arreglo. Escribir `a[i]` escribe en la memoria de quien llama."
+          }
+        }
+      ]
+    },
+    "c-pointers": {
+      "minutes": 125,
+      "prerequisites": [
+        "c-arrays-strings"
+      ],
+      "whyItMatters": {
+        "en": "Pointers are the reason C is used to write operating systems, databases and language runtimes: they let a program work directly with memory, share data without copying it and build structures whose size is decided at run time. They are also why C has a reputation for crashes and security bugs. Every Python list is a C array of pointers that CPython grows with `realloc`; every Java object lives on a heap the JVM manages. In this module you do that work yourself, with `&`, `*`, `malloc` and `free`, and learn the discipline and the tools (AddressSanitizer, Valgrind) that professional C programmers rely on.",
+        "es": "Los punteros son la razón por la que C se usa para escribir sistemas operativos, bases de datos y entornos de ejecución de lenguajes: permiten que un programa trabaje directamente con la memoria, comparta datos sin copiarlos y construya estructuras cuyo tamaño se decide en tiempo de ejecución. También son la razón por la que C tiene fama de fallos y errores de seguridad. Cada lista de Python es un arreglo de punteros en C que CPython agranda con `realloc`; cada objeto de Java vive en un heap que administra la JVM. En este módulo haces ese trabajo tú mismo, con `&`, `*`, `malloc` y `free`, y aprendes la disciplina y las herramientas (AddressSanitizer, Valgrind) en las que confían los programadores profesionales de C."
+      },
+      "objectives": {
+        "en": [
+          "Declare, initialise and dereference pointers, and explain what `&`, `*` and `NULL` mean.",
+          "Use pointer arithmetic to walk arrays and strings, and explain why `p[i]` equals `*(p + i)`.",
+          "Write functions that change their caller's variables or return several results through pointer parameters.",
+          "Allocate, resize and free heap memory with `malloc`, `calloc`, `realloc` and `free`, checking every result for `NULL`.",
+          "Recognise leaks, dangling pointers, double frees and buffer overflows, and find them with AddressSanitizer and Valgrind."
+        ],
+        "es": [
+          "Declarar, inicializar y desreferenciar punteros, y explicar qué significan `&`, `*` y `NULL`.",
+          "Usar aritmética de punteros para recorrer arreglos y cadenas, y explicar por qué `p[i]` es igual a `*(p + i)`.",
+          "Escribir funciones que cambien las variables de quien las llama o devuelvan varios resultados mediante parámetros puntero.",
+          "Reservar, redimensionar y liberar memoria del heap con `malloc`, `calloc`, `realloc` y `free`, revisando cada resultado contra `NULL`.",
+          "Reconocer fugas, punteros colgantes, liberaciones dobles y desbordamientos de búfer, y encontrarlos con AddressSanitizer y Valgrind."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Arrays, strings and functions in C (modules 1 and 2)",
+          "The idea that Python variables refer to objects"
+        ],
+        "es": [
+          "Arreglos, cadenas y funciones en C (módulos 1 y 2)",
+          "La idea de que las variables de Python hacen referencia a objetos"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A pointer holds an address. `&x` takes the address of `x`; `*p` reads or writes the value at the address in `p`.",
+          "Pointer arithmetic moves by whole elements, and `p[i]` means `*(p + i)`. Stay between the start of an array and one past its end.",
+          "To let a function change your variable, pass its address. Out-parameters are how C returns more than one result.",
+          "Heap memory comes from `malloc`/`calloc`/`realloc`, may be `NULL`, and must be freed exactly once by whoever owns it.",
+          "Memory bugs are undefined behaviour, so testing alone cannot prove their absence. Compile with `-fsanitize=address,undefined` and run Valgrind."
+        ],
+        "es": [
+          "Un puntero guarda una dirección. `&x` toma la dirección de `x`; `*p` lee o escribe el valor en la dirección guardada en `p`.",
+          "La aritmética de punteros avanza elementos completos, y `p[i]` significa `*(p + i)`. Quédate entre el inicio de un arreglo y una posición después de su final.",
+          "Para que una función cambie tu variable, pásale su dirección. Los parámetros de salida son la forma en que C devuelve más de un resultado.",
+          "La memoria del heap viene de `malloc`/`calloc`/`realloc`, puede ser `NULL` y debe liberarla exactamente una vez quien sea su dueño.",
+          "Los errores de memoria son comportamiento indefinido, así que las pruebas solas no demuestran que no existan. Compila con `-fsanitize=address,undefined` y usa Valgrind."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Dereferencing a pointer that was never initialised or is `NULL`.",
+          "Returning the address of a local variable, which dies when the function returns.",
+          "Writing `p = realloc(p, n)` and losing the original block when `realloc` fails.",
+          "Using memory after `free`, or freeing it twice. Set the pointer to `NULL` right after `free`."
+        ],
+        "es": [
+          "Desreferenciar un puntero que nunca se inicializó o que es `NULL`.",
+          "Devolver la dirección de una variable local, que muere cuando la función regresa.",
+          "Escribir `p = realloc(p, n)` y perder el bloque original cuando `realloc` falla.",
+          "Usar memoria después de `free` o liberarla dos veces. Pon el puntero en `NULL` justo después de `free`."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: declare `int a = 1, b = 2, *p = &a;`. Predict, then check, the values after `*p = 10; p = &b; *p += a;`.",
+          "Write `void min_max(const int *a, int n, int *min, int *max)` and `void rotate_left(int *a, int n)` using only pointer arithmetic (no `[]`).",
+          "Write `char *repeat(const char *s, int times)` that returns a new heap string with `s` repeated, and a `main` that prints and frees it. Run it under `-fsanitize=address` to confirm there are no errors or leaks.",
+          "Challenge: write a growable array of doubles (`push`, `get`, `free`) that doubles its capacity with `realloc`, handles allocation failure without leaking, and passes a test that pushes 1000 values."
+        ],
+        "es": [
+          "Calentamiento: declara `int a = 1, b = 2, *p = &a;`. Predice y luego comprueba los valores después de `*p = 10; p = &b; *p += a;`.",
+          "Escribe `void min_max(const int *a, int n, int *min, int *max)` y `void rotate_left(int *a, int n)` usando solo aritmética de punteros (sin `[]`).",
+          "Escribe `char *repeat(const char *s, int times)` que devuelva una cadena nueva en el heap con `s` repetida, y un `main` que la imprima y la libere. Ejecútalo con `-fsanitize=address` para confirmar que no hay errores ni fugas.",
+          "Reto: escribe un arreglo creciente de doubles (`push`, `get`, `free`) que duplique su capacidad con `realloc`, maneje la falla de reserva sin fugas y pase una prueba que agregue 1000 valores."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does `void swap(int a, int b)` fail to swap the caller's variables, and what has to change in the function and in the call?",
+          "If `int *p` points to `arr[1]` in `int arr[5]`, what is `p + 2` and how many bytes further on is it than `p`?",
+          "Why should you write `int *tmp = realloc(p, n); if (tmp) p = tmp;` instead of `p = realloc(p, n);`?"
+        ],
+        "es": [
+          "¿Por qué `void swap(int a, int b)` no intercambia las variables de quien la llama, y qué debe cambiar en la función y en la llamada?",
+          "Si `int *p` apunta a `arr[1]` en `int arr[5]`, ¿qué es `p + 2` y cuántos bytes más adelante está que `p`?",
+          "¿Por qué conviene escribir `int *tmp = realloc(p, n); if (tmp) p = tmp;` en vez de `p = realloc(p, n);`?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Addresses and Pointers",
+            "es": "Direcciones y punteros"
+          },
+          "definition": {
+            "en": "A pointer is a variable holding the address of another value. `&x` gives the address of `x`, `*p` reads or writes the value it points to, and `NULL` points to nothing.",
+            "es": "Un puntero es una variable que guarda la dirección de otro valor. `&x` da la dirección de `x`, `*p` lee o escribe el valor al que apunta y `NULL` no apunta a nada."
+          }
+        },
+        {
+          "term": {
+            "en": "Pointer Arithmetic",
+            "es": "Aritmética de punteros"
+          },
+          "definition": {
+            "en": "Adding n to a pointer moves it n elements (n * sizeof(element) bytes). `p[i]` is `*(p + i)`, and subtracting two pointers into one array gives the distance in elements.",
+            "es": "Sumar n a un puntero lo mueve n elementos (n * sizeof(elemento) bytes). `p[i]` es `*(p + i)`, y restar dos punteros a un mismo arreglo da la distancia en elementos."
+          }
+        },
+        {
+          "term": {
+            "en": "Passing by Pointer",
+            "es": "Paso por puntero"
+          },
+          "definition": {
+            "en": "Passing a variable's address so a function can change it through the pointer. It is how C swaps values and returns extra results through out-parameters.",
+            "es": "Pasar la dirección de una variable para que una función la cambie a través del puntero. Así es como C intercambia valores y devuelve resultados extra por parámetros de salida."
+          }
+        },
+        {
+          "term": {
+            "en": "Dynamic Memory",
+            "es": "Memoria dinámica"
+          },
+          "definition": {
+            "en": "Heap memory requested at run time with `malloc`, `calloc` or `realloc`, which can return `NULL`, and returned with `free` exactly once when it is no longer needed.",
+            "es": "Memoria del heap pedida en tiempo de ejecución con `malloc`, `calloc` o `realloc`, que pueden devolver `NULL`, y devuelta con `free` exactamente una vez cuando ya no se necesita."
+          }
+        },
+        {
+          "term": {
+            "en": "Memory Bugs",
+            "es": "Errores de memoria"
+          },
+          "definition": {
+            "en": "Leaks, dangling pointers, use-after-free, double frees and buffer overflows: undefined behaviour that AddressSanitizer (`-fsanitize=address`) and Valgrind detect.",
+            "es": "Fugas, punteros colgantes, uso después de liberar, liberaciones dobles y desbordamientos de búfer: comportamiento indefinido que AddressSanitizer (`-fsanitize=address`) y Valgrind detectan."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "cppreference: Pointer declaration",
+            "es": "cppreference: Declaración de punteros"
+          },
+          "url": "https://en.cppreference.com/w/c/language/pointer"
+        },
+        {
+          "label": {
+            "en": "cppreference: Dynamic memory management",
+            "es": "cppreference: Gestión dinámica de memoria"
+          },
+          "url": "https://en.cppreference.com/w/c/memory"
+        },
+        {
+          "label": {
+            "en": "Clang: AddressSanitizer",
+            "es": "Clang: AddressSanitizer"
+          },
+          "url": "https://clang.llvm.org/docs/AddressSanitizer.html"
+        },
+        {
+          "label": {
+            "en": "Valgrind Quick Start Guide",
+            "es": "Guía rápida de Valgrind (en inglés)"
+          },
+          "url": "https://valgrind.org/docs/manual/quick-start.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "After `int x = 3; int *p = &x; *p = 8;`, what is `x`?",
+            "es": "Después de `int x = 3; int *p = &x; *p = 8;`, ¿cuánto vale `x`?"
+          },
+          "options": {
+            "en": [
+              "8",
+              "3",
+              "The address of x",
+              "It does not compile"
+            ],
+            "es": [
+              "8",
+              "3",
+              "La dirección de x",
+              "No compila"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`p` holds the address of `x`, so `*p = 8` writes 8 into `x` itself.",
+            "es": "`p` guarda la dirección de `x`, así que `*p = 8` escribe 8 en la misma `x`."
+          }
+        },
+        {
+          "question": {
+            "en": "For `int a[4] = {2, 4, 6, 8}; int *p = a;`, what is `*(p + 2)`?",
+            "es": "Para `int a[4] = {2, 4, 6, 8}; int *p = a;`, ¿cuánto vale `*(p + 2)`?"
+          },
+          "options": {
+            "en": [
+              "6",
+              "4",
+              "2 + 2 = 4",
+              "The byte at offset 2"
+            ],
+            "es": [
+              "6",
+              "4",
+              "2 + 2 = 4",
+              "El byte en el desplazamiento 2"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Pointer arithmetic moves by elements: `p + 2` points to `a[2]`, which is 6. `*p + 2` (without parentheses) would be 4.",
+            "es": "La aritmética de punteros avanza por elementos: `p + 2` apunta a `a[2]`, que vale 6. `*p + 2` (sin paréntesis) daría 4."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `*p++` do?",
+            "es": "¿Qué hace `*p++`?"
+          },
+          "options": {
+            "en": [
+              "Reads the value `p` points to, then moves `p` to the next element",
+              "Increments the value `p` points to",
+              "Moves `p` first, then reads",
+              "It is undefined behaviour"
+            ],
+            "es": [
+              "Lee el valor al que apunta `p` y luego mueve `p` al siguiente elemento",
+              "Incrementa el valor al que apunta `p`",
+              "Mueve `p` primero y luego lee",
+              "Es comportamiento indefinido"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Postfix `++` applies to `p` and yields its old value, which `*` then dereferences. To increment the value instead, write `(*p)++`.",
+            "es": "El `++` posfijo se aplica a `p` y entrega su valor viejo, que luego `*` desreferencia. Para incrementar el valor, escribe `(*p)++`."
+          }
+        },
+        {
+          "question": {
+            "en": "What must your code do right after `int *a = malloc(n * sizeof *a);`?",
+            "es": "¿Qué debe hacer tu código justo después de `int *a = malloc(n * sizeof *a);`?"
+          },
+          "options": {
+            "en": [
+              "Check whether `a` is `NULL` before using it",
+              "Call `free(a)` immediately",
+              "Set every element to zero, because malloc requires it",
+              "Nothing: malloc never fails"
+            ],
+            "es": [
+              "Revisar si `a` es `NULL` antes de usarlo",
+              "Llamar a `free(a)` de inmediato",
+              "Poner cada elemento en cero, porque malloc lo exige",
+              "Nada: malloc nunca falla"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`malloc` returns `NULL` when it cannot allocate, and dereferencing `NULL` is undefined behaviour. The memory is uninitialised, but you only need to set what you read.",
+            "es": "`malloc` devuelve `NULL` cuando no puede reservar, y desreferenciar `NULL` es comportamiento indefinido. La memoria no está inicializada, pero solo necesitas asignar lo que vayas a leer."
+          }
+        },
+        {
+          "question": {
+            "en": "What is wrong with `int *make(void) { int n = 5; return &n; }`?",
+            "es": "¿Qué está mal en `int *make(void) { int n = 5; return &n; }`?"
+          },
+          "options": {
+            "en": [
+              "It returns a dangling pointer: `n` stops existing when `make` returns",
+              "Nothing, the caller gets 5",
+              "It leaks memory",
+              "It frees `n` twice"
+            ],
+            "es": [
+              "Devuelve un puntero colgante: `n` deja de existir cuando `make` regresa",
+              "Nada, quien llama obtiene 5",
+              "Tiene una fuga de memoria",
+              "Libera `n` dos veces"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Local variables live on the stack only while their function runs. Return the value, or memory from `malloc` that the caller will free.",
+            "es": "Las variables locales viven en la pila solo mientras su función se ejecuta. Devuelve el valor, o memoria de `malloc` que liberará quien llama."
+          }
+        },
+        {
+          "question": {
+            "en": "Which tool stops at the exact line of a heap buffer overflow or use-after-free when you run the program?",
+            "es": "¿Qué herramienta se detiene en la línea exacta de un desbordamiento en el heap o de un uso después de liberar cuando ejecutas el programa?"
+          },
+          "options": {
+            "en": [
+              "AddressSanitizer, enabled with `-fsanitize=address`",
+              "The `-O2` optimisation flag",
+              "`printf` debugging",
+              "`-std=c17`"
+            ],
+            "es": [
+              "AddressSanitizer, activado con `-fsanitize=address`",
+              "La bandera de optimización `-O2`",
+              "Depurar con `printf`",
+              "`-std=c17`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "AddressSanitizer instruments every memory access and reports the faulting line plus where the memory was allocated and freed. Valgrind finds similar errors without recompiling.",
+            "es": "AddressSanitizer instrumenta cada acceso a memoria y reporta la línea del error, además de dónde se reservó y liberó la memoria. Valgrind encuentra errores parecidos sin recompilar."
+          }
+        }
+      ]
+    },
+    "c-structs-files": {
+      "minutes": 125,
+      "prerequisites": [
+        "c-pointers"
+      ],
+      "whyItMatters": {
+        "en": "Structs are how C models the world: a file in the Linux kernel, a row in SQLite, a packet in a network stack and an object in CPython are all structs connected by pointers. This module combines everything from the course into the patterns real C code uses every day: records with `typedef struct`, tables sorted with `qsort` and a function pointer, dynamic structures like linked lists built from `malloc`, states and error codes as enums handled by `switch`, and programs that parse and validate input and write output through `FILE *`. After it you can read real-world C, and you will understand what higher-level languages are doing underneath their classes and lists.",
+        "es": "Los structs son la forma en que C modela el mundo: un archivo en el kernel de Linux, una fila en SQLite, un paquete en una pila de red y un objeto en CPython son todos structs conectados por punteros. Este módulo combina todo el curso en los patrones que el código real en C usa a diario: registros con `typedef struct`, tablas ordenadas con `qsort` y un puntero a función, estructuras dinámicas como listas enlazadas hechas con `malloc`, estados y códigos de error como enums manejados con `switch`, y programas que interpretan y validan la entrada y escriben la salida a través de `FILE *`. Al terminar podrás leer C del mundo real y entenderás lo que hacen los lenguajes de alto nivel debajo de sus clases y listas."
+      },
+      "objectives": {
+        "en": [
+          "Define structs with `typedef`, initialise them, and explain when a struct is copied and when a pointer with `->` is needed.",
+          "Sort and search arrays of structs with `qsort` and `bsearch`, writing correct, overflow-free comparison functions.",
+          "Build, traverse, modify and free a singly linked list, including functions that take `Node **`.",
+          "Model states and commands with enums and handle them with `switch`, using compiler warnings to catch missing cases.",
+          "Structure a program as parse, validate, compute and report steps, checking `sscanf` results and writing output through `FILE *`."
+        ],
+        "es": [
+          "Definir structs con `typedef`, inicializarlos y explicar cuándo se copia un struct y cuándo hace falta un puntero con `->`.",
+          "Ordenar y buscar en arreglos de structs con `qsort` y `bsearch`, escribiendo funciones de comparación correctas y sin desbordamiento.",
+          "Construir, recorrer, modificar y liberar una lista enlazada simple, incluidas funciones que reciben `Node **`.",
+          "Modelar estados y comandos con enums y manejarlos con `switch`, usando las advertencias del compilador para detectar casos faltantes.",
+          "Estructurar un programa en pasos de interpretar, validar, calcular y reportar, revisando los resultados de `sscanf` y escribiendo la salida a través de `FILE *`."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Pointers, `malloc` and `free` (module 3)",
+          "Arrays and strings in C (module 2)"
+        ],
+        "es": [
+          "Punteros, `malloc` y `free` (módulo 3)",
+          "Arreglos y cadenas en C (módulo 2)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A struct groups fields; assigning or passing it copies every field. Pass a pointer and use `->` to change the original or avoid big copies.",
+          "`qsort` sorts any array given the count, the element size and a comparator returning negative, zero or positive. Use `(a > b) - (a < b)`, not `a - b`.",
+          "A linked list is nodes pointing to nodes; functions that change the head take `Node **`, and freeing must save `next` before `free`.",
+          "Enums name integer constants; `switch` over an enum without `default` lets the compiler warn about unhandled values.",
+          "Robust C programs check every return value (`sscanf`, `fopen`, `malloc`) and report errors as values, writing output through a `FILE *`."
+        ],
+        "es": [
+          "Un struct agrupa campos; asignarlo o pasarlo copia cada campo. Pasa un puntero y usa `->` para cambiar el original o evitar copias grandes.",
+          "`qsort` ordena cualquier arreglo si le das la cantidad, el tamaño del elemento y un comparador que devuelva negativo, cero o positivo. Usa `(a > b) - (a < b)`, no `a - b`.",
+          "Una lista enlazada son nodos que apuntan a nodos; las funciones que cambian la cabeza reciben `Node **`, y al liberar hay que guardar `next` antes de `free`.",
+          "Los enums nombran constantes enteras; un `switch` sobre un enum sin `default` permite que el compilador avise de valores sin manejar.",
+          "Los programas robustos en C revisan cada valor de retorno (`sscanf`, `fopen`, `malloc`) y reportan los errores como valores, escribiendo la salida a través de un `FILE *`."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Passing a struct by value to a function that is supposed to modify it.",
+          "Writing a comparator as `return a - b;`, which can overflow and sort incorrectly.",
+          "Freeing a list node and then reading its `next` field.",
+          "Ignoring the return value of `sscanf` or `fopen` and using fields or files that were never filled or opened."
+        ],
+        "es": [
+          "Pasar un struct por valor a una función que se supone debe modificarlo.",
+          "Escribir un comparador como `return a - b;`, que puede desbordarse y ordenar mal.",
+          "Liberar un nodo de la lista y después leer su campo `next`.",
+          "Ignorar el valor de retorno de `sscanf` o de `fopen` y usar campos o archivos que nunca se llenaron o abrieron."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: define `typedef struct { char name[20]; int age; } Person;`, fill an array of 4, and print the oldest using a function that takes `const Person *` and a count.",
+          "Sort the `Person` array by age and then by name for equal ages with one `qsort` comparator. Test it with two people of the same age.",
+          "Add `int list_insert_sorted(Node **head, int value)` and `void list_reverse(Node **head)` to the linked list example, and check with `-fsanitize=address` that `free_list` still frees everything.",
+          "Challenge: write a gradebook that parses lines like `\"ana 92 88 95\"` with `sscanf`, rejects bad lines with a reason, sorts by average, and writes the report to a `FILE *`. Call it with `stdout`, then, on your own machine, with a file from `fopen`."
+        ],
+        "es": [
+          "Calentamiento: define `typedef struct { char name[20]; int age; } Person;`, llena un arreglo de 4 e imprime a la persona de mayor edad con una función que reciba `const Person *` y una cantidad.",
+          "Ordena el arreglo de `Person` por edad y luego por nombre cuando las edades sean iguales, con un solo comparador para `qsort`. Pruébalo con dos personas de la misma edad.",
+          "Agrega `int list_insert_sorted(Node **head, int value)` y `void list_reverse(Node **head)` al ejemplo de la lista enlazada, y comprueba con `-fsanitize=address` que `free_list` todavía libera todo.",
+          "Reto: escribe un registro de calificaciones que interprete líneas como `\"ana 92 88 95\"` con `sscanf`, rechace las líneas inválidas con una razón, ordene por promedio y escriba el reporte en un `FILE *`. Llámalo con `stdout` y luego, en tu propia máquina, con un archivo de `fopen`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a function `void rename(Movie m, const char *t)` not change the caller's movie, and what is the fix?",
+          "Why is `return *(const int *) a - *(const int *) b;` a risky `qsort` comparator, and what should you write instead?",
+          "Why do `push_front` and `remove_value` take `Node **head` instead of `Node *head`?"
+        ],
+        "es": [
+          "¿Por qué una función `void rename(Movie m, const char *t)` no cambia la película de quien la llama, y cómo se arregla?",
+          "¿Por qué `return *(const int *) a - *(const int *) b;` es un comparador arriesgado para `qsort`, y qué deberías escribir en su lugar?",
+          "¿Por qué `push_front` y `remove_value` reciben `Node **head` en lugar de `Node *head`?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Structs and typedef",
+            "es": "Structs y typedef"
+          },
+          "definition": {
+            "en": "A struct groups named fields into one type, and `typedef` gives it a short name. Structs are copied on assignment and when passed; use a pointer and `->` to work on the original.",
+            "es": "Un struct agrupa campos con nombre en un solo tipo, y `typedef` le da un nombre corto. Los structs se copian al asignarlos y al pasarlos; usa un puntero y `->` para trabajar con el original."
+          }
+        },
+        {
+          "term": {
+            "en": "Arrays of Structs and qsort",
+            "es": "Arreglos de structs y qsort"
+          },
+          "definition": {
+            "en": "An array of structs is a table of records. `qsort` sorts it with a comparator function receiving two `const void *` pointers, and `bsearch` finds an element in an array sorted the same way.",
+            "es": "Un arreglo de structs es una tabla de registros. `qsort` lo ordena con una función comparadora que recibe dos punteros `const void *`, y `bsearch` encuentra un elemento en un arreglo ordenado de la misma forma."
+          }
+        },
+        {
+          "term": {
+            "en": "Linked Lists",
+            "es": "Listas enlazadas"
+          },
+          "definition": {
+            "en": "A chain of heap-allocated nodes, each with a value and a pointer to the next node; `NULL` ends the list. Functions that change the head take a `Node **`.",
+            "es": "Una cadena de nodos reservados en el heap, cada uno con un valor y un puntero al siguiente nodo; `NULL` termina la lista. Las funciones que cambian la cabeza reciben un `Node **`."
+          }
+        },
+        {
+          "term": {
+            "en": "Enums and switch",
+            "es": "Enums y switch"
+          },
+          "definition": {
+            "en": "An enum names a set of integer constants, numbered from 0 unless given values. `switch` picks a branch per value, falling through without `break`, and the compiler can warn about missing cases.",
+            "es": "Un enum nombra un conjunto de constantes enteras, numeradas desde 0 a menos que se les dé valor. `switch` elige una rama por valor, cae al siguiente caso sin `break`, y el compilador puede avisar de casos faltantes."
+          }
+        },
+        {
+          "term": {
+            "en": "A Complete Program",
+            "es": "Un programa completo"
+          },
+          "definition": {
+            "en": "A program built from small functions that parse input (`sscanf`), validate it, compute results and write them through a `FILE *` (`stdout` or a file from `fopen`), checking every return value.",
+            "es": "Un programa hecho de funciones pequeñas que interpretan la entrada (`sscanf`), la validan, calculan resultados y los escriben a través de un `FILE *` (`stdout` o un archivo de `fopen`), revisando cada valor de retorno."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "cppreference: Struct declaration",
+            "es": "cppreference: Declaración de structs"
+          },
+          "url": "https://en.cppreference.com/w/c/language/struct"
+        },
+        {
+          "label": {
+            "en": "cppreference: qsort",
+            "es": "cppreference: qsort"
+          },
+          "url": "https://en.cppreference.com/w/c/algorithm/qsort"
+        },
+        {
+          "label": {
+            "en": "cppreference: File input/output",
+            "es": "cppreference: Entrada y salida de archivos"
+          },
+          "url": "https://en.cppreference.com/w/c/io"
+        },
+        {
+          "label": {
+            "en": "cppreference: Enumerations",
+            "es": "cppreference: Enumeraciones"
+          },
+          "url": "https://en.cppreference.com/w/c/language/enum"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Given `Movie a = {\"Up\", 2009, 8.2}; Movie b = a; b.year = 2010;`, what is `a.year`?",
+            "es": "Dado `Movie a = {\"Up\", 2009, 8.2}; Movie b = a; b.year = 2010;`, ¿cuánto vale `a.year`?"
+          },
+          "options": {
+            "en": [
+              "2009, because assignment copied the struct",
+              "2010, because b refers to a",
+              "It does not compile",
+              "0"
+            ],
+            "es": [
+              "2009, porque la asignación copió el struct",
+              "2010, porque b hace referencia a a",
+              "No compila",
+              "0"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Struct assignment copies every field. `b` is an independent copy, unlike two Python variables naming the same object.",
+            "es": "Asignar un struct copia cada campo. `b` es una copia independiente, a diferencia de dos variables de Python que nombran el mismo objeto."
+          }
+        },
+        {
+          "question": {
+            "en": "If `Movie *m` points to a movie, which expression reads its rating?",
+            "es": "Si `Movie *m` apunta a una película, ¿qué expresión lee su calificación?"
+          },
+          "options": {
+            "en": [
+              "`m->rating`",
+              "`m.rating`",
+              "`*m.rating`",
+              "`&m->rating`"
+            ],
+            "es": [
+              "`m->rating`",
+              "`m.rating`",
+              "`*m.rating`",
+              "`&m->rating`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`m->rating` means `(*m).rating`. `*m.rating` parses as `*(m.rating)` because `.` binds tighter than `*`, and `m.rating` is invalid on a pointer.",
+            "es": "`m->rating` significa `(*m).rating`. `*m.rating` se interpreta como `*(m.rating)` porque `.` se aplica antes que `*`, y `m.rating` no es válido sobre un puntero."
+          }
+        },
+        {
+          "question": {
+            "en": "What must a `qsort` comparator return when the first element should come before the second?",
+            "es": "¿Qué debe devolver un comparador de `qsort` cuando el primer elemento debe ir antes que el segundo?"
+          },
+          "options": {
+            "en": [
+              "A negative number",
+              "A positive number",
+              "0",
+              "`true`"
+            ],
+            "es": [
+              "Un número negativo",
+              "Un número positivo",
+              "0",
+              "`true`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Negative means \"first goes first\", positive means \"second goes first\", 0 means equal, just like `strcmp`.",
+            "es": "Negativo significa \"el primero va antes\", positivo \"el segundo va antes\" y 0 significa iguales, igual que `strcmp`."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the bug in `for (Node *p = head; p != NULL; p = p->next) free(p);`?",
+            "es": "¿Cuál es el error en `for (Node *p = head; p != NULL; p = p->next) free(p);`?"
+          },
+          "options": {
+            "en": [
+              "`p->next` is read after `p` was freed (use-after-free)",
+              "It frees only the first node",
+              "It leaks the last node",
+              "Nothing, it frees the whole list correctly"
+            ],
+            "es": [
+              "Se lee `p->next` después de liberar `p` (uso después de liberar)",
+              "Solo libera el primer nodo",
+              "Pierde el último nodo",
+              "Nada, libera toda la lista correctamente"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The loop step runs after the body, so it reads a field of freed memory. Save `next` in a variable before calling `free`.",
+            "es": "El paso del ciclo se ejecuta después del cuerpo, así que lee un campo de memoria ya liberada. Guarda `next` en una variable antes de llamar a `free`."
+          }
+        },
+        {
+          "question": {
+            "en": "Given `enum { A, B = 4, C, D };`, what is the value of `D`?",
+            "es": "Dado `enum { A, B = 4, C, D };`, ¿cuánto vale `D`?"
+          },
+          "options": {
+            "en": [
+              "6",
+              "3",
+              "4",
+              "5"
+            ],
+            "es": [
+              "6",
+              "3",
+              "4",
+              "5"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A is 0 and B is set to 4. Each later enumerator is the previous value plus 1, so C is 5 and D is 6.",
+            "es": "A vale 0 y B se fija en 4. Cada enumerador posterior es el valor anterior más 1, así que C vale 5 y D vale 6."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `sscanf(line, \"%7s %d %d\", sku, &q, &p)` return for the line `\"A1 x 5\"`?",
+            "es": "¿Qué devuelve `sscanf(line, \"%7s %d %d\", sku, &q, &p)` para la línea `\"A1 x 5\"`?"
+          },
+          "options": {
+            "en": [
+              "1, the number of fields it converted before failing",
+              "3",
+              "0",
+              "-1"
+            ],
+            "es": [
+              "1, la cantidad de campos que convirtió antes de fallar",
+              "3",
+              "0",
+              "-1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`sscanf` returns how many conversions succeeded. `%7s` reads `A1`, then `%d` fails on `x`, so it returns 1 and `q` and `p` are left unchanged. Always compare the result with the number you expected.",
+            "es": "`sscanf` devuelve cuántas conversiones tuvieron éxito. `%7s` lee `A1`, luego `%d` falla con `x`, así que devuelve 1 y `q` y `p` quedan sin cambios. Compara siempre el resultado con el número que esperabas."
           }
         }
       ]
