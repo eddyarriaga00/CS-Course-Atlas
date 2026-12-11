@@ -15,7 +15,8 @@
   "javascript",
   "data-analysis",
   "c",
-  "cpp"
+  "cpp",
+  "backend"
  ],
  "sequence": [
   "python-first-programs",
@@ -109,7 +110,11 @@
   "cpp-basics",
   "cpp-classes",
   "cpp-memory",
-  "cpp-stl"
+  "cpp-stl",
+  "be-http",
+  "be-rest",
+  "be-data-auth",
+  "be-production"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -203,7 +208,11 @@
   "cpp-basics": "cpp",
   "cpp-classes": "cpp",
   "cpp-memory": "cpp",
-  "cpp-stl": "cpp"
+  "cpp-stl": "cpp",
+  "be-http": "backend",
+  "be-rest": "backend",
+  "be-data-auth": "backend",
+  "be-production": "backend"
  },
  "modules": [
   {
@@ -1763,6 +1772,74 @@
    "es": {
     "title": "La biblioteca estándar",
     "description": "Las herramientas que hacen productivo a C++: std::vector y cómo crece, los contenedores ordenados std::map y std::set, los iteradores y la biblioteca <algorithm> (sort, find_if, count_if, accumulate, transform), las lambdas con capturas por valor y por referencia, y las plantillas de funciones y de clases que permiten que un mismo código sirva para muchos tipos."
+   }
+  },
+  {
+   "id": "be-http",
+   "title": "How HTTP Works",
+   "description": "The protocol every backend speaks: requests and responses as plain text, methods and which ones are safe or idempotent, status codes, headers and content types for JSON, and URLs with paths and query strings, all simulated in runnable JavaScript.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Requests and Responses",
+    "HTTP Methods",
+    "Status Codes",
+    "Headers and Content Types",
+    "URLs and Query Strings"
+   ],
+   "es": {
+    "title": "Cómo funciona HTTP",
+    "description": "El protocolo que habla todo backend: peticiones y respuestas como texto plano, los métodos y cuáles son seguros o idempotentes, los códigos de estado, los encabezados y tipos de contenido para JSON, y las URL con rutas y cadenas de consulta, todo simulado en JavaScript ejecutable."
+   }
+  },
+  {
+   "id": "be-rest",
+   "title": "Designing REST APIs",
+   "description": "Design and build a REST API from scratch: resources named by nouns, a router with path parameters, create-read-update-delete on an in-memory store, validation with clear 400, 404, 409 and 422 errors in one consistent shape, and pagination, filtering and sorting from the query string.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Resources and Routes",
+    "Path Parameters and Routers",
+    "CRUD Operations",
+    "Validation and Errors",
+    "Pagination, Filtering and Sorting"
+   ],
+   "es": {
+    "title": "Diseño de APIs REST",
+    "description": "Diseña y construye una API REST desde cero: recursos nombrados con sustantivos, un enrutador con parámetros de ruta, crear, leer, actualizar y eliminar sobre un almacén en memoria, validación con errores 400, 404, 409 y 422 claros en un formato único, y paginación, filtrado y ordenamiento desde la cadena de consulta."
+   }
+  },
+  {
+   "id": "be-data-auth",
+   "title": "Data and Authentication",
+   "description": "Give an API a real structure and real users: routes, services and repositories in separate layers, relations and the SQL that replaces an in-memory store, salted password hashing, sessions versus signed tokens like JWT, and authorization with roles, ownership checks and 401 versus 403.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Layers and Repositories",
+    "Relations and SQL",
+    "Password Hashing",
+    "Sessions and Tokens",
+    "Authorization"
+   ],
+   "es": {
+    "title": "Datos y autenticación",
+    "description": "Dale a una API una estructura real y usuarios reales: rutas, servicios y repositorios en capas separadas, relaciones y el SQL que reemplaza a un almacén en memoria, hash de contraseñas con sal, sesiones frente a tokens firmados como JWT, y autorización con roles, comprobación de propiedad y 401 frente a 403."
+   }
+  },
+  {
+   "id": "be-production",
+   "title": "Building for Production",
+   "description": "What turns a working API into one you can run for real users: middleware for logging, auth and error handling, rate limiting with fixed windows and token buckets, caching with ETags and a TTL cache, automated tests that call your handlers, and deploying with environment variables, config validation and health checks.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Middleware",
+    "Rate Limiting",
+    "Caching",
+    "Testing an API",
+    "Deploying and Configuration"
+   ],
+   "es": {
+    "title": "Preparar para producción",
+    "description": "Lo que convierte una API que funciona en una que puedes poner frente a usuarios reales: middleware para registros, autenticación y manejo de errores, limitación de peticiones con ventanas fijas y cubetas de fichas, caché con ETags y una caché con TTL, pruebas automáticas que llaman a tus manejadores, y despliegue con variables de entorno, validación de la configuración y chequeos de salud."
    }
   }
  ]

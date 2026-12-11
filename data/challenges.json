@@ -8882,5 +8882,637 @@
     "es": "Un set elimina duplicados y ordena. `twice` se instancia para `int` y para `double`. `*s.begin()` es el elemento más pequeño y `*s.rbegin()` el más grande."
    }
   }
+ ],
+ "be-http": [
+  {
+   "id": "status-class",
+   "lang": "js",
+   "title": {
+    "en": "Status code classes",
+    "es": "Clases de códigos de estado"
+   },
+   "prompt": {
+    "en": "Write `statusClass(status)` that returns `\"informational\"` for 100-199, `\"success\"` for 200-299, `\"redirection\"` for 300-399, `\"client error\"` for 400-499, `\"server error\"` for 500-599 and `\"invalid\"` for anything else (including non-integers).",
+    "es": "Escribe `statusClass(status)` que devuelva `\"informational\"` para 100-199, `\"success\"` para 200-299, `\"redirection\"` para 300-399, `\"client error\"` para 400-499, `\"server error\"` para 500-599 e `\"invalid\"` para cualquier otro valor (incluidos los no enteros)."
+   },
+   "starter": "function statusClass(status) {\n  if (status === 200) return 'success';\n  if (status === 404) return 'client error';\n  return 'server error';\n}\n",
+   "solution": "function statusClass(status) {\n  if (!Number.isInteger(status) || status < 100 || status > 599) return 'invalid';\n  const names = ['informational', 'success', 'redirection', 'client error', 'server error'];\n  return names[Math.floor(status / 100) - 1];\n}\n",
+   "hint": {
+    "en": "Reject non-integers and out-of-range numbers first, then use `Math.floor(status / 100)` to get the first digit.",
+    "es": "Primero rechaza los no enteros y los números fuera de rango, y luego usa `Math.floor(status / 100)` para obtener el primer dígito."
+   },
+   "tests": [
+    [
+     "statusClass(201)",
+     "\"success\""
+    ],
+    [
+     "statusClass(304)",
+     "\"redirection\""
+    ],
+    [
+     "statusClass(422)",
+     "\"client error\""
+    ],
+    [
+     "statusClass(503)",
+     "\"server error\""
+    ],
+    [
+     "[statusClass(101), statusClass(600), statusClass(99), statusClass(200.5)]",
+     "[\"informational\",\"invalid\",\"invalid\",\"invalid\"]"
+    ]
+   ]
+  },
+  {
+   "id": "idempotent-methods",
+   "lang": "js",
+   "title": {
+    "en": "Safe to retry?",
+    "es": "¿Se puede reintentar?"
+   },
+   "prompt": {
+    "en": "Write `canRetry(method)` that returns `true` for idempotent methods (`GET`, `HEAD`, `OPTIONS`, `PUT`, `DELETE`) and `false` for everything else. Method names may arrive in any letter case.",
+    "es": "Escribe `canRetry(method)` que devuelva `true` para los métodos idempotentes (`GET`, `HEAD`, `OPTIONS`, `PUT`, `DELETE`) y `false` para todos los demás. Los nombres pueden llegar con cualquier combinación de mayúsculas y minúsculas."
+   },
+   "starter": "function canRetry(method) {\n  return method === 'GET';\n}\n",
+   "solution": "function canRetry(method) {\n  return ['GET', 'HEAD', 'OPTIONS', 'PUT', 'DELETE'].includes(String(method).toUpperCase());\n}\n",
+   "hint": {
+    "en": "Normalise with `toUpperCase()` and check membership in a list with `includes`.",
+    "es": "Normaliza con `toUpperCase()` y revisa si está en una lista con `includes`."
+   },
+   "tests": [
+    [
+     "canRetry('GET')",
+     "true"
+    ],
+    [
+     "canRetry('put')",
+     "true"
+    ],
+    [
+     "canRetry('Delete')",
+     "true"
+    ],
+    [
+     "[canRetry('POST'), canRetry('patch'), canRetry('TRACE')]",
+     "[false,false,false]"
+    ]
+   ]
+  },
+  {
+   "id": "parse-query",
+   "lang": "js",
+   "title": {
+    "en": "Parse a query string",
+    "es": "Analiza una cadena de consulta"
+   },
+   "prompt": {
+    "en": "Write `parseQuery(qs)` that turns a query string (with or without a leading `?`) into an object. Decode values with `decodeURIComponent` after turning `+` into a space. A key without `=` gets `\"\"`. A repeated key becomes an array of its values in order.",
+    "es": "Escribe `parseQuery(qs)` que convierta una cadena de consulta (con o sin `?` al inicio) en un objeto. Decodifica los valores con `decodeURIComponent` después de convertir `+` en espacio. Una clave sin `=` recibe `\"\"`. Una clave repetida se convierte en un arreglo con sus valores en orden."
+   },
+   "starter": "function parseQuery(qs) {\n  const result = {};\n  for (const pair of qs.split('&')) {\n    const [key, value] = pair.split('=');\n    result[key] = value;\n  }\n  return result;\n}\n",
+   "solution": "function parseQuery(qs) {\n  const result = {};\n  const decode = (s) => decodeURIComponent(s.replaceAll('+', ' '));\n  for (const pair of qs.replace(/^\\?/, '').split('&')) {\n    if (!pair) continue;\n    const i = pair.indexOf('=');\n    const key = decode(i === -1 ? pair : pair.slice(0, i));\n    const value = i === -1 ? '' : decode(pair.slice(i + 1));\n    if (key in result) result[key] = [].concat(result[key], value);\n    else result[key] = value;\n  }\n  return result;\n}\n",
+   "hint": {
+    "en": "Strip a leading `?`, split on `&`, skip empty pieces, split each piece at the FIRST `=`, and use `[].concat(old, value)` to grow repeated keys.",
+    "es": "Quita un `?` inicial, divide por `&`, salta las partes vacías, divide cada parte en el PRIMER `=`, y usa `[].concat(viejo, valor)` para acumular claves repetidas."
+   },
+   "tests": [
+    [
+     "parseQuery('?q=hello+world&page=2')",
+     "{\"q\":\"hello world\",\"page\":\"2\"}"
+    ],
+    [
+     "parseQuery('city=S%C3%A3o%20Paulo')",
+     "{\"city\":\"São Paulo\"}"
+    ],
+    [
+     "parseQuery('tag=a&tag=b&tag=c&flag')",
+     "{\"tag\":[\"a\",\"b\",\"c\"],\"flag\":\"\"}"
+    ],
+    [
+     "parseQuery('')",
+     "{}"
+    ],
+    [
+     "parseQuery('eq=a%3Db=c')",
+     "{\"eq\":\"a=b=c\"}"
+    ]
+   ]
+  },
+  {
+   "id": "parse-request",
+   "lang": "js",
+   "title": {
+    "en": "Parse a raw HTTP request",
+    "es": "Analiza una petición HTTP en crudo"
+   },
+   "prompt": {
+    "en": "Write `parseRequest(raw)` for a request whose lines end in `\\r\\n`. Return `{ method, path, headers, body }`, where `path` excludes the query string, header names are lowercased and values trimmed, and `body` is everything after the first blank line (`\"\"` if none).",
+    "es": "Escribe `parseRequest(raw)` para una petición cuyas líneas terminan en `\\r\\n`. Devuelve `{ method, path, headers, body }`, donde `path` no incluye la cadena de consulta, los nombres de los encabezados van en minúsculas y los valores sin espacios sobrantes, y `body` es todo lo que sigue a la primera línea en blanco (`\"\"` si no hay)."
+   },
+   "starter": "function parseRequest(raw) {\n  const lines = raw.split('\\r\\n');\n  const [method, path] = lines[0].split(' ');\n  return { method, path, headers: {}, body: '' };\n}\n",
+   "solution": "function parseRequest(raw) {\n  const split = raw.indexOf('\\r\\n\\r\\n');\n  const head = split === -1 ? raw : raw.slice(0, split);\n  const body = split === -1 ? '' : raw.slice(split + 4);\n  const [requestLine, ...lines] = head.split('\\r\\n');\n  const [method, target] = requestLine.split(' ');\n  const headers = {};\n  for (const line of lines) {\n    const colon = line.indexOf(':');\n    if (colon === -1) continue;\n    headers[line.slice(0, colon).trim().toLowerCase()] = line.slice(colon + 1).trim();\n  }\n  return { method, path: target.split('?')[0], headers, body };\n}\n",
+   "hint": {
+    "en": "Find the first `\\r\\n\\r\\n` with `indexOf` to separate head and body (the body may itself contain blank lines). Split each header at its first `:` only, because values like `Host: a:8080` contain colons.",
+    "es": "Busca el primer `\\r\\n\\r\\n` con `indexOf` para separar la cabecera del cuerpo (el cuerpo puede contener líneas en blanco). Divide cada encabezado solo en su primer `:`, porque valores como `Host: a:8080` contienen dos puntos."
+   },
+   "tests": [
+    [
+     "parseRequest('GET /books?page=2 HTTP/1.1\\r\\nHost: a.example:8080\\r\\nAccept:  application/json \\r\\n\\r\\n')",
+     "{\"method\":\"GET\",\"path\":\"/books\",\"headers\":{\"host\":\"a.example:8080\",\"accept\":\"application/json\"},\"body\":\"\"}"
+    ],
+    [
+     "parseRequest('POST /notes HTTP/1.1\\r\\nContent-Type: application/json\\r\\n\\r\\n{\"text\":\"hi\"}').body",
+     "\"{\\\"text\\\":\\\"hi\\\"}\""
+    ],
+    [
+     "parseRequest('PUT /x HTTP/1.1\\r\\nX-A: 1\\r\\n\\r\\nline1\\r\\n\\r\\nline2').body",
+     "\"line1\\r\\n\\r\\nline2\""
+    ],
+    [
+     "parseRequest('DELETE /notes/3 HTTP/1.1').headers",
+     "{}"
+    ]
+   ]
+  }
+ ],
+ "be-rest": [
+  {
+   "id": "match-route",
+   "lang": "js",
+   "title": {
+    "en": "Match a route pattern",
+    "es": "Reconoce un patrón de ruta"
+   },
+   "prompt": {
+    "en": "Write `matchRoute(pattern, path)` that returns an object of path parameters when `path` matches `pattern`, or `null` when it does not. Segments starting with `:` capture the decoded value (`decodeURIComponent`); other segments must be equal. Ignore empty segments, so a trailing slash does not matter.",
+    "es": "Escribe `matchRoute(pattern, path)` que devuelva un objeto con los parámetros de ruta cuando `path` coincide con `pattern`, o `null` cuando no. Los segmentos que empiezan con `:` capturan el valor decodificado (`decodeURIComponent`); los demás segmentos deben ser iguales. Ignora los segmentos vacíos, así una barra final no importa."
+   },
+   "starter": "function matchRoute(pattern, path) {\n  return pattern === path ? {} : null;\n}\n",
+   "solution": "function matchRoute(pattern, path) {\n  const parts = pattern.split('/').filter(Boolean);\n  const segments = path.split('/').filter(Boolean);\n  if (parts.length !== segments.length) return null;\n  const params = {};\n  for (let i = 0; i < parts.length; i++) {\n    if (parts[i].startsWith(':')) params[parts[i].slice(1)] = decodeURIComponent(segments[i]);\n    else if (parts[i] !== segments[i]) return null;\n  }\n  return params;\n}\n",
+   "hint": {
+    "en": "Split both strings on `/` and drop empty pieces with `filter(Boolean)`. Different lengths never match. Then walk both arrays together.",
+    "es": "Divide ambas cadenas por `/` y descarta las partes vacías con `filter(Boolean)`. Longitudes distintas nunca coinciden. Luego recorre ambos arreglos a la vez."
+   },
+   "tests": [
+    [
+     "matchRoute('/books/:id', '/books/42')",
+     "{\"id\":\"42\"}"
+    ],
+    [
+     "matchRoute('/users/:u/posts/:p', '/users/ana/posts/7/')",
+     "{\"u\":\"ana\",\"p\":\"7\"}"
+    ],
+    [
+     "matchRoute('/books/:id', '/authors/42')",
+     "null"
+    ],
+    [
+     "matchRoute('/books/:id', '/books/42/reviews')",
+     "null"
+    ],
+    [
+     "matchRoute('/tags/:tag', '/tags/caf%C3%A9')",
+     "{\"tag\":\"café\"}"
+    ],
+    [
+     "matchRoute('/health', '/health')",
+     "{}"
+    ]
+   ]
+  },
+  {
+   "id": "validate-todo",
+   "lang": "js",
+   "title": {
+    "en": "Validate a todo body",
+    "es": "Valida el cuerpo de una tarea"
+   },
+   "prompt": {
+    "en": "Write `validateTodo(body)` that returns an array of error strings (empty when valid). Rules, checked in this order: `title` must be a string with 1 to 100 characters after trimming (`\"title is required\"` or `\"title is too long\"`); `priority`, if present, must be `\"low\"`, `\"medium\"` or `\"high\"` (`\"priority is invalid\"`); `done`, if present, must be a boolean (`\"done must be a boolean\"`). If `body` is not a plain object, return `[\"body must be an object\"]`.",
+    "es": "Escribe `validateTodo(body)` que devuelva un arreglo de mensajes de error (vacío si es válido). Reglas, en este orden: `title` debe ser una cadena de 1 a 100 caracteres después de quitar espacios (`\"title is required\"` o `\"title is too long\"`); `priority`, si viene, debe ser `\"low\"`, `\"medium\"` o `\"high\"` (`\"priority is invalid\"`); `done`, si viene, debe ser booleano (`\"done must be a boolean\"`). Si `body` no es un objeto simple, devuelve `[\"body must be an object\"]`."
+   },
+   "starter": "function validateTodo(body) {\n  if (!body.title) return ['title is required'];\n  return [];\n}\n",
+   "solution": "function validateTodo(body) {\n  if (typeof body !== 'object' || body === null || Array.isArray(body)) return ['body must be an object'];\n  const errors = [];\n  const title = typeof body.title === 'string' ? body.title.trim() : '';\n  if (!title) errors.push('title is required');\n  else if (title.length > 100) errors.push('title is too long');\n  if ('priority' in body && !['low', 'medium', 'high'].includes(body.priority)) errors.push('priority is invalid');\n  if ('done' in body && typeof body.done !== 'boolean') errors.push('done must be a boolean');\n  return errors;\n}\n",
+   "hint": {
+    "en": "Guard the type of `body` first. Then push each problem into an array instead of returning early, so all of them are reported.",
+    "es": "Primero revisa el tipo de `body`. Luego agrega cada problema a un arreglo en lugar de salir antes, para informar todos."
+   },
+   "tests": [
+    [
+     "validateTodo({ title: 'Buy milk', priority: 'high', done: false })",
+     "[]"
+    ],
+    [
+     "validateTodo({ title: '   ', priority: 'urgent', done: 'no' })",
+     "[\"title is required\",\"priority is invalid\",\"done must be a boolean\"]"
+    ],
+    [
+     "validateTodo({ title: 'x'.repeat(101) })",
+     "[\"title is too long\"]"
+    ],
+    [
+     "[validateTodo(null), validateTodo([1])]",
+     "[[\"body must be an object\"],[\"body must be an object\"]]"
+    ],
+    [
+     "validateTodo({ title: 42 })",
+     "[\"title is required\"]"
+    ]
+   ]
+  },
+  {
+   "id": "paginate",
+   "lang": "js",
+   "title": {
+    "en": "Paginate a list",
+    "es": "Pagina una lista"
+   },
+   "prompt": {
+    "en": "Write `paginate(items, page, limit)` that returns `{ data, page, limit, total, pages }`. Treat `page` and `limit` as possibly strings or missing: default `page` to 1 and `limit` to 10, clamp `limit` between 1 and 50, compute `pages` as at least 1, and clamp `page` between 1 and `pages`.",
+    "es": "Escribe `paginate(items, page, limit)` que devuelva `{ data, page, limit, total, pages }`. Considera que `page` y `limit` pueden ser cadenas o faltar: `page` vale 1 por defecto y `limit` 10, acota `limit` entre 1 y 50, calcula `pages` como mínimo 1 y acota `page` entre 1 y `pages`."
+   },
+   "starter": "function paginate(items, page, limit) {\n  return { data: items.slice(page * limit, page * limit + limit), page, limit, total: items.length, pages: items.length / limit };\n}\n",
+   "solution": "function paginate(items, page, limit) {\n  const size = Math.min(Math.max(parseInt(limit, 10) || 10, 1), 50);\n  const total = items.length;\n  const pages = Math.max(Math.ceil(total / size), 1);\n  const current = Math.min(Math.max(parseInt(page, 10) || 1, 1), pages);\n  return { data: items.slice((current - 1) * size, current * size), page: current, limit: size, total, pages };\n}\n",
+   "hint": {
+    "en": "`parseInt(x, 10) || fallback` handles strings and missing values. Clamp with `Math.min(Math.max(value, low), high)`. Page `p` starts at index `(p - 1) * limit`.",
+    "es": "`parseInt(x, 10) || valorPorDefecto` maneja cadenas y valores ausentes. Acota con `Math.min(Math.max(valor, bajo), alto)`. La página `p` empieza en el índice `(p - 1) * limit`."
+   },
+   "tests": [
+    [
+     "paginate([1,2,3,4,5,6,7], 2, 3)",
+     "{\"data\":[4,5,6],\"page\":2,\"limit\":3,\"total\":7,\"pages\":3}"
+    ],
+    [
+     "paginate([1,2,3,4,5,6,7], '3', '3')",
+     "{\"data\":[7],\"page\":3,\"limit\":3,\"total\":7,\"pages\":3}"
+    ],
+    [
+     "paginate([1,2,3], 99, 2).page",
+     "2"
+    ],
+    [
+     "paginate([], undefined, undefined)",
+     "{\"data\":[],\"page\":1,\"limit\":10,\"total\":0,\"pages\":1}"
+    ],
+    [
+     "paginate([1,2,3], 1, 1000).limit",
+     "50"
+    ]
+   ]
+  },
+  {
+   "id": "sort-by-param",
+   "lang": "js",
+   "title": {
+    "en": "Sort from a query parameter",
+    "es": "Ordena desde un parámetro de consulta"
+   },
+   "prompt": {
+    "en": "Write `sortBy(items, sortParam)` that returns a NEW sorted array (do not change `items`). `sortParam` is a comma-separated list of field names; a leading `-` means descending. Compare strings with `localeCompare` and numbers with subtraction; later fields break ties.",
+    "es": "Escribe `sortBy(items, sortParam)` que devuelva un arreglo NUEVO ordenado (no cambies `items`). `sortParam` es una lista de nombres de campos separados por comas; un `-` al inicio significa descendente. Compara las cadenas con `localeCompare` y los números con una resta; los campos siguientes desempatan."
+   },
+   "starter": "function sortBy(items, sortParam) {\n  return items.sort((a, b) => a[sortParam] - b[sortParam]);\n}\n",
+   "solution": "function sortBy(items, sortParam) {\n  const keys = sortParam.split(',').map((k) => ({ field: k.replace(/^-/, ''), dir: k.startsWith('-') ? -1 : 1 }));\n  return [...items].sort((a, b) => {\n    for (const { field, dir } of keys) {\n      const cmp = typeof a[field] === 'string' ? a[field].localeCompare(b[field]) : a[field] - b[field];\n      if (cmp !== 0) return cmp * dir;\n    }\n    return 0;\n  });\n}\n",
+   "hint": {
+    "en": "Turn the parameter into a list of `{ field, dir }`, copy the array with `[...items]`, and in the comparator return the first non-zero comparison multiplied by its direction.",
+    "es": "Convierte el parámetro en una lista de `{ field, dir }`, copia el arreglo con `[...items]` y, en el comparador, devuelve la primera comparación distinta de cero multiplicada por su dirección."
+   },
+   "tests": [
+    [
+     "sortBy([{t:'b',y:2},{t:'a',y:2},{t:'c',y:1}], '-y,t').map((m) => m.t)",
+     "[\"a\",\"b\",\"c\"]"
+    ],
+    [
+     "sortBy([{t:'b',y:2},{t:'a',y:2},{t:'c',y:1}], 'y,-t').map((m) => m.t)",
+     "[\"c\",\"b\",\"a\"]"
+    ],
+    [
+     "sortBy([{n:3},{n:1},{n:2}], 'n').map((m) => m.n)",
+     "[1,2,3]"
+    ],
+    [
+     "(() => { const list = [{n:2},{n:1}]; sortBy(list, 'n'); return list.map((m) => m.n); })()",
+     "[2,1]"
+    ]
+   ]
+  }
+ ],
+ "be-data-auth": [
+  {
+   "id": "authorize",
+   "lang": "js",
+   "title": {
+    "en": "401, 403 or 200?",
+    "es": "¿401, 403 o 200?"
+   },
+   "prompt": {
+    "en": "Write `authorize(user, action, doc)` returning a status number. `user` is `null` when not logged in (401). Admins (`role: \"admin\"`) may do anything (200). Anyone logged in may `\"read\"` a doc with `public: true`. Otherwise only the owner (`doc.ownerId === user.id`) may `\"read\"`, `\"edit\"` or `\"delete\"`. Any other action, or a non-owner, gets 403.",
+    "es": "Escribe `authorize(user, action, doc)` que devuelva un código numérico. `user` es `null` cuando no hay sesión (401). Los administradores (`role: \"admin\"`) pueden hacer todo (200). Cualquiera con sesión puede hacer `\"read\"` de un documento con `public: true`. Si no, solo el dueño (`doc.ownerId === user.id`) puede hacer `\"read\"`, `\"edit\"` o `\"delete\"`. Cualquier otra acción, o quien no sea dueño, recibe 403."
+   },
+   "starter": "function authorize(user, action, doc) {\n  if (!user) return 403;\n  return 200;\n}\n",
+   "solution": "function authorize(user, action, doc) {\n  if (!user) return 401;\n  if (user.role === 'admin') return 200;\n  if (action === 'read' && doc.public) return 200;\n  if (['read', 'edit', 'delete'].includes(action) && doc.ownerId === user.id) return 200;\n  return 403;\n}\n",
+   "hint": {
+    "en": "Check identity first (401), then the broad role, then the public-read rule, then ownership, and deny by default.",
+    "es": "Revisa primero la identidad (401), luego el rol amplio, luego la regla de lectura pública, luego la propiedad, y niega por defecto."
+   },
+   "tests": [
+    [
+     "authorize(null, 'read', { ownerId: 1, public: true })",
+     "401"
+    ],
+    [
+     "authorize({ id: 2, role: 'member' }, 'read', { ownerId: 1, public: true })",
+     "200"
+    ],
+    [
+     "authorize({ id: 2, role: 'member' }, 'edit', { ownerId: 1, public: true })",
+     "403"
+    ],
+    [
+     "authorize({ id: 1, role: 'member' }, 'delete', { ownerId: 1, public: false })",
+     "200"
+    ],
+    [
+     "[authorize({ id: 9, role: 'admin' }, 'delete', { ownerId: 1 }), authorize({ id: 1, role: 'member' }, 'publish', { ownerId: 1 })]",
+     "[200,403]"
+    ]
+   ]
+  },
+  {
+   "id": "salted-hash",
+   "lang": "js",
+   "title": {
+    "en": "Salt and verify a password",
+    "es": "Agrega sal y verifica una contraseña"
+   },
+   "prompt": {
+    "en": "A (toy, insecure) `toyHash` is provided. Write `hashPassword(password, salt)` that returns `\"salt$hash\"`, where `hash` is computed by starting with `toyHash(salt + password)` and then applying `h = toyHash(salt + h)` 99 more times (100 rounds in total). Then write `verifyPassword(attempt, stored)` that reads the salt from `stored` and returns `true` only if hashing the attempt gives exactly `stored`.",
+    "es": "Se da un `toyHash` (de juguete e inseguro). Escribe `hashPassword(password, salt)` que devuelva `\"salt$hash\"`, donde `hash` se calcula empezando con `toyHash(salt + password)` y aplicando luego `h = toyHash(salt + h)` 99 veces más (100 rondas en total). Después escribe `verifyPassword(attempt, stored)` que lea la sal de `stored` y devuelva `true` solo si el hash del intento da exactamente `stored`."
+   },
+   "starter": "function toyHash(text) {\n  let h = 0x811c9dc5;\n  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }\n  return h.toString(16).padStart(8, '0');\n}\nfunction hashPassword(password, salt) {\n  return salt + '$' + toyHash(password);\n}\nfunction verifyPassword(attempt, stored) {\n  return stored.endsWith(toyHash(attempt));\n}\n",
+   "solution": "function toyHash(text) {\n  let h = 0x811c9dc5;\n  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }\n  return h.toString(16).padStart(8, '0');\n}\nfunction hashPassword(password, salt) {\n  let h = toyHash(salt + password);\n  for (let i = 1; i < 100; i++) h = toyHash(salt + h);\n  return `${salt}$${h}`;\n}\nfunction verifyPassword(attempt, stored) {\n  const salt = stored.split('$')[0];\n  return hashPassword(attempt, salt) === stored;\n}\n",
+   "hint": {
+    "en": "Mix the salt into every round. To verify, split `stored` at `$`, re-hash the attempt with that salt and compare the whole strings.",
+    "es": "Mezcla la sal en cada ronda. Para verificar, divide `stored` en `$`, vuelve a calcular el hash del intento con esa sal y compara las cadenas completas."
+   },
+   "tests": [
+    [
+     "hashPassword('hunter22', 'ab12').startsWith('ab12$')",
+     "true"
+    ],
+    [
+     "hashPassword('hunter22', 'ab12') !== hashPassword('hunter22', 'cd34')",
+     "true"
+    ],
+    [
+     "verifyPassword('hunter22', hashPassword('hunter22', 'ab12'))",
+     "true"
+    ],
+    [
+     "verifyPassword('Hunter22', hashPassword('hunter22', 'ab12'))",
+     "false"
+    ],
+    [
+     "hashPassword('x', 's') === hashPassword('x', 's')",
+     "true"
+    ],
+    [
+     "hashPassword('pw', 'salt').split('$')[1].length",
+     "8"
+    ],
+    [
+     "verifyPassword('pw', 'salt$' + (() => { let h = toyHash('saltpw'); for (let i = 1; i < 100; i++) h = toyHash('salt' + h); return h; })())",
+     "true"
+    ]
+   ]
+  },
+  {
+   "id": "verify-token",
+   "lang": "js",
+   "title": {
+    "en": "Verify a signed token",
+    "es": "Verifica un token firmado"
+   },
+   "prompt": {
+    "en": "Tokens look like `payload.signature`, where `payload` is a JSON string encoded with `encodeURIComponent` (a simple stand-in for base64url) and `signature` is `sign(payload, secret)` (provided). Write `verifyToken(token, secret, now)` that returns the decoded payload object when the token has two parts, the signature matches, and `now < payload.exp`; otherwise it returns `null`.",
+    "es": "Los tokens tienen la forma `payload.signature`, donde `payload` es una cadena JSON codificada con `encodeURIComponent` (un sustituto simple de base64url) y `signature` es `sign(payload, secret)` (dada). Escribe `verifyToken(token, secret, now)` que devuelva el objeto del contenido decodificado cuando el token tiene dos partes, la firma coincide y `now < payload.exp`; en cualquier otro caso devuelve `null`."
+   },
+   "starter": "function sign(data, secret) {\n  let h = 0x811c9dc5;\n  const text = secret + ':' + data;\n  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }\n  return h.toString(16);\n}\nfunction verifyToken(token, secret, now) {\n  return JSON.parse(decodeURIComponent(token.split('.')[0]));\n}\n",
+   "solution": "function sign(data, secret) {\n  let h = 0x811c9dc5;\n  const text = secret + ':' + data;\n  for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }\n  return h.toString(16);\n}\nfunction verifyToken(token, secret, now) {\n  const parts = String(token).split('.');\n  if (parts.length !== 2) return null;\n  const [payload, signature] = parts;\n  if (sign(payload, secret) !== signature) return null;\n  const claims = JSON.parse(decodeURIComponent(payload));\n  return now < claims.exp ? claims : null;\n}\n",
+   "hint": {
+    "en": "Check the shape, then the signature, and only then decode with `JSON.parse(decodeURIComponent(payload))` and compare `exp` with `now`. Never trust the payload before the signature is checked.",
+    "es": "Revisa la forma, luego la firma, y solo después decodifica con `JSON.parse(decodeURIComponent(payload))` y compara `exp` con `now`. Nunca confíes en el contenido antes de revisar la firma."
+   },
+   "tests": [
+    [
+     "(() => { const p = encodeURIComponent(JSON.stringify({ sub: 7, exp: 100 })); return verifyToken(p + '.' + sign(p, 'k'), 'k', 50); })()",
+     "{\"sub\":7,\"exp\":100}"
+    ],
+    [
+     "(() => { const p = encodeURIComponent(JSON.stringify({ sub: 7, exp: 100 })); return verifyToken(p + '.' + sign(p, 'k'), 'k', 100); })()",
+     "null"
+    ],
+    [
+     "(() => { const p = encodeURIComponent(JSON.stringify({ sub: 7, exp: 100 })); const q = encodeURIComponent(JSON.stringify({ sub: 1, exp: 100 })); return verifyToken(q + '.' + sign(p, 'k'), 'k', 50); })()",
+     "null"
+    ],
+    [
+     "(() => { const p = encodeURIComponent(JSON.stringify({ sub: 7, exp: 100 })); return verifyToken(p + '.' + sign(p, 'other'), 'k', 50); })()",
+     "null"
+    ],
+    [
+     "verifyToken('garbage', 'k', 0)",
+     "null"
+    ]
+   ]
+  },
+  {
+   "id": "open-count-join",
+   "lang": "js",
+   "title": {
+    "en": "A LEFT JOIN in JavaScript",
+    "es": "Un LEFT JOIN en JavaScript"
+   },
+   "prompt": {
+    "en": "Write `openTodosPerUser(users, todos)` that returns an object mapping every user's `name` to the number of their todos with `done: false` (the result of `SELECT u.name, COUNT(t.id) FROM users u LEFT JOIN todos t ON t.user_id = u.id AND NOT t.done GROUP BY u.id`). Users with no open todos get `0`; todos whose `user_id` matches no user are ignored.",
+    "es": "Escribe `openTodosPerUser(users, todos)` que devuelva un objeto que asocie el `name` de cada usuario con la cantidad de sus tareas con `done: false` (el resultado de `SELECT u.name, COUNT(t.id) FROM users u LEFT JOIN todos t ON t.user_id = u.id AND NOT t.done GROUP BY u.id`). Los usuarios sin tareas abiertas reciben `0`; las tareas cuyo `user_id` no coincide con ningún usuario se ignoran."
+   },
+   "starter": "function openTodosPerUser(users, todos) {\n  const result = {};\n  for (const t of todos) result[t.user_id] = (result[t.user_id] || 0) + 1;\n  return result;\n}\n",
+   "solution": "function openTodosPerUser(users, todos) {\n  const counts = new Map(users.map((u) => [u.id, 0]));\n  for (const t of todos) {\n    if (!t.done && counts.has(t.user_id)) counts.set(t.user_id, counts.get(t.user_id) + 1);\n  }\n  const result = {};\n  for (const u of users) result[u.name] = counts.get(u.id);\n  return result;\n}\n",
+   "hint": {
+    "en": "Start every user at 0 in a Map keyed by id (that is the LEFT part), count only open todos of known users, then build the result by name.",
+    "es": "Empieza a cada usuario en 0 en un Map con el id como clave (esa es la parte LEFT), cuenta solo las tareas abiertas de usuarios conocidos y luego arma el resultado por nombre."
+   },
+   "tests": [
+    [
+     "openTodosPerUser([{ id: 1, name: 'Ana' }, { id: 2, name: 'Ben' }], [{ user_id: 1, done: false }, { user_id: 1, done: true }, { user_id: 1, done: false }])",
+     "{\"Ana\":2,\"Ben\":0}"
+    ],
+    [
+     "openTodosPerUser([{ id: 5, name: 'Eva' }], [{ user_id: 9, done: false }, { user_id: 5, done: false }])",
+     "{\"Eva\":1}"
+    ],
+    [
+     "openTodosPerUser([], [{ user_id: 1, done: false }])",
+     "{}"
+    ],
+    [
+     "openTodosPerUser([{ id: 1, name: 'Ana' }], [])",
+     "{\"Ana\":0}"
+    ]
+   ]
+  }
+ ],
+ "be-production": [
+  {
+   "id": "run-middleware",
+   "lang": "js",
+   "title": {
+    "en": "Run a middleware chain",
+    "es": "Ejecuta una cadena de middleware"
+   },
+   "prompt": {
+    "en": "Write `runMiddleware(stack, req)` that creates `res = { status: 404, body: null, log: [] }`, runs the functions in `stack` in order as `fn(req, res, next)`, and returns `res`. A function continues the chain only by calling `next()`; if it does not, later functions must not run.",
+    "es": "Escribe `runMiddleware(stack, req)` que cree `res = { status: 404, body: null, log: [] }`, ejecute en orden las funciones de `stack` como `fn(req, res, next)` y devuelva `res`. Una función continúa la cadena solo si llama a `next()`; si no lo hace, las funciones siguientes no deben ejecutarse."
+   },
+   "starter": "function runMiddleware(stack, req) {\n  const res = { status: 404, body: null, log: [] };\n  for (const fn of stack) fn(req, res, () => {});\n  return res;\n}\n",
+   "solution": "function runMiddleware(stack, req) {\n  const res = { status: 404, body: null, log: [] };\n  let i = 0;\n  const next = () => {\n    const fn = stack[i++];\n    if (fn) fn(req, res, next);\n  };\n  next();\n  return res;\n}\n",
+   "hint": {
+    "en": "Keep an index in a closure. `next` takes the function at the current index, advances the index, and calls the function with `next` itself.",
+    "es": "Guarda un índice en un closure. `next` toma la función del índice actual, avanza el índice y llama a la función pasándole el propio `next`."
+   },
+   "tests": [
+    [
+     "runMiddleware([(q, r, n) => { r.log.push('a'); n(); }, (q, r, n) => { r.log.push('b'); r.status = 200; }], {}).log",
+     "[\"a\",\"b\"]"
+    ],
+    [
+     "runMiddleware([(q, r, n) => { r.status = 401; }, (q, r, n) => { r.status = 200; }], {}).status",
+     "401"
+    ],
+    [
+     "runMiddleware([], {}).status",
+     "404"
+    ],
+    [
+     "runMiddleware([(q, r, n) => { q.user = 'ana'; n(); }, (q, r, n) => { r.status = 200; r.body = q.user; }], {}).body",
+     "\"ana\""
+    ],
+    [
+     "runMiddleware([(q, r, n) => { r.log.push(1); n(); r.log.push(3); }, (q, r, n) => { r.log.push(2); }], {}).log",
+     "[1,2,3]"
+    ]
+   ]
+  },
+  {
+   "id": "fixed-window-limiter",
+   "lang": "js",
+   "title": {
+    "en": "A rate limiter with an injected clock",
+    "es": "Un limitador de peticiones con reloj inyectado"
+   },
+   "prompt": {
+    "en": "Write `createLimiter({ limit, windowMs, now })` that returns `allow(key)`. `now` is a function returning milliseconds. `allow` returns `true` while `key` has made at most `limit` calls in the current fixed window (`Math.floor(now() / windowMs)`), and `false` after that. Each key and each window counts separately.",
+    "es": "Escribe `createLimiter({ limit, windowMs, now })` que devuelva `allow(key)`. `now` es una función que devuelve milisegundos. `allow` devuelve `true` mientras `key` haya hecho como máximo `limit` llamadas en la ventana fija actual (`Math.floor(now() / windowMs)`), y `false` después. Cada clave y cada ventana cuentan por separado."
+   },
+   "starter": "function createLimiter({ limit, windowMs, now }) {\n  let count = 0;\n  return function allow(key) {\n    count++;\n    return count <= limit;\n  };\n}\n",
+   "solution": "function createLimiter({ limit, windowMs, now }) {\n  const counts = new Map();\n  return function allow(key) {\n    const id = key + '@' + Math.floor(now() / windowMs);\n    const used = (counts.get(id) || 0) + 1;\n    counts.set(id, used);\n    return used <= limit;\n  };\n}\n",
+   "hint": {
+    "en": "Count in a Map whose key combines the client key and the window number, for example `key + '@' + Math.floor(now() / windowMs)`.",
+    "es": "Cuenta en un Map cuya clave combine la clave del cliente y el número de ventana, por ejemplo `key + '@' + Math.floor(now() / windowMs)`."
+   },
+   "tests": [
+    [
+     "(() => { let t = 0; const allow = createLimiter({ limit: 2, windowMs: 1000, now: () => t }); return [allow('a'), allow('a'), allow('a')]; })()",
+     "[true,true,false]"
+    ],
+    [
+     "(() => { let t = 0; const allow = createLimiter({ limit: 1, windowMs: 1000, now: () => t }); return [allow('a'), allow('b'), allow('a')]; })()",
+     "[true,true,false]"
+    ],
+    [
+     "(() => { let t = 0; const allow = createLimiter({ limit: 1, windowMs: 1000, now: () => t }); const r = [allow('a'), allow('a')]; t = 1000; r.push(allow('a')); return r; })()",
+     "[true,false,true]"
+    ],
+    [
+     "(() => { let t = 999; const allow = createLimiter({ limit: 1, windowMs: 1000, now: () => t }); const r = [allow('x')]; t = 1001; r.push(allow('x')); return r; })()",
+     "[true,true]"
+    ]
+   ]
+  },
+  {
+   "id": "ttl-cache",
+   "lang": "js",
+   "title": {
+    "en": "A cache that forgets",
+    "es": "Una caché que olvida"
+   },
+   "prompt": {
+    "en": "Write `createCache(ttlMs, now)` returning `{ get(key), set(key, value), delete(key) }`. `set` stores the value with an expiry of `now() + ttlMs`. `get` returns the value while `now()` is before the expiry and `undefined` afterwards (or if the key was never set or was deleted).",
+    "es": "Escribe `createCache(ttlMs, now)` que devuelva `{ get(key), set(key, value), delete(key) }`. `set` guarda el valor con un vencimiento de `now() + ttlMs`. `get` devuelve el valor mientras `now()` sea anterior al vencimiento y `undefined` después (o si la clave nunca se guardó o se borró)."
+   },
+   "starter": "function createCache(ttlMs, now) {\n  const store = new Map();\n  return {\n    get: (key) => store.get(key),\n    set: (key, value) => { store.set(key, value); },\n    delete: (key) => { store.delete(key); },\n  };\n}\n",
+   "solution": "function createCache(ttlMs, now) {\n  const store = new Map();\n  return {\n    get(key) {\n      const entry = store.get(key);\n      if (!entry) return undefined;\n      if (now() >= entry.expires) { store.delete(key); return undefined; }\n      return entry.value;\n    },\n    set(key, value) { store.set(key, { value, expires: now() + ttlMs }); },\n    delete(key) { store.delete(key); },\n  };\n}\n",
+   "hint": {
+    "en": "Store `{ value, expires }` instead of the bare value, and compare `now()` with `expires` on every `get`.",
+    "es": "Guarda `{ value, expires }` en lugar del valor solo, y compara `now()` con `expires` en cada `get`."
+   },
+   "tests": [
+    [
+     "(() => { let t = 0; const c = createCache(100, () => t); c.set('a', 1); t = 99; return c.get('a'); })()",
+     "1"
+    ],
+    [
+     "(() => { let t = 0; const c = createCache(100, () => t); c.set('a', 1); t = 100; return c.get('a') === undefined; })()",
+     "true"
+    ],
+    [
+     "(() => { let t = 0; const c = createCache(100, () => t); c.set('a', 1); c.delete('a'); return c.get('a') === undefined; })()",
+     "true"
+    ],
+    [
+     "(() => { let t = 0; const c = createCache(50, () => t); c.set('a', 'x'); t = 40; c.set('a', 'y'); t = 80; return c.get('a'); })()",
+     "\"y\""
+    ]
+   ]
+  },
+  {
+   "id": "load-config",
+   "lang": "js",
+   "title": {
+    "en": "Load configuration from the environment",
+    "es": "Carga la configuración desde el entorno"
+   },
+   "prompt": {
+    "en": "Write `loadConfig(env)` where `env` is an object of strings. Return `{ port, debug, databaseUrl }`: `port` is `Number(env.PORT)` or `3000` when missing, `debug` is `true` only for `\"true\"` or `\"1\"`, and `databaseUrl` is `env.DATABASE_URL`. If `PORT` is present but not made only of digits, or `DATABASE_URL` is missing or empty, return `{ errors: [...] }` instead, with `\"PORT must be a number\"` and/or `\"DATABASE_URL is required\"` in that order.",
+    "es": "Escribe `loadConfig(env)`, donde `env` es un objeto de cadenas. Devuelve `{ port, debug, databaseUrl }`: `port` es `Number(env.PORT)` o `3000` si falta, `debug` es `true` solo para `\"true\"` o `\"1\"`, y `databaseUrl` es `env.DATABASE_URL`. Si `PORT` existe pero no está formado solo por dígitos, o `DATABASE_URL` falta o está vacía, devuelve en su lugar `{ errors: [...] }` con `\"PORT must be a number\"` y/o `\"DATABASE_URL is required\"`, en ese orden."
+   },
+   "starter": "function loadConfig(env) {\n  return { port: env.PORT || 3000, debug: Boolean(env.DEBUG), databaseUrl: env.DATABASE_URL };\n}\n",
+   "solution": "function loadConfig(env) {\n  const errors = [];\n  if (env.PORT !== undefined && !/^\\d+$/.test(env.PORT)) errors.push('PORT must be a number');\n  if (!env.DATABASE_URL) errors.push('DATABASE_URL is required');\n  if (errors.length) return { errors };\n  return {\n    port: env.PORT === undefined ? 3000 : Number(env.PORT),\n    debug: env.DEBUG === 'true' || env.DEBUG === '1',\n    databaseUrl: env.DATABASE_URL,\n  };\n}\n",
+   "hint": {
+    "en": "Environment values are strings: `Boolean('false')` is `true` and `'10000' || 3000` is still a string. Validate with a regular expression such as `/^\\d+$/` and convert explicitly.",
+    "es": "Los valores del entorno son cadenas: `Boolean('false')` es `true` y `'10000' || 3000` sigue siendo una cadena. Valida con una expresión regular como `/^\\d+$/` y convierte de forma explícita."
+   },
+   "tests": [
+    [
+     "loadConfig({ PORT: '10000', DEBUG: 'false', DATABASE_URL: 'postgres://db' })",
+     "{\"port\":10000,\"debug\":false,\"databaseUrl\":\"postgres://db\"}"
+    ],
+    [
+     "loadConfig({ DEBUG: '1', DATABASE_URL: 'sqlite://dev' })",
+     "{\"port\":3000,\"debug\":true,\"databaseUrl\":\"sqlite://dev\"}"
+    ],
+    [
+     "loadConfig({ PORT: 'ten', DATABASE_URL: '' })",
+     "{\"errors\":[\"PORT must be a number\",\"DATABASE_URL is required\"]}"
+    ],
+    [
+     "loadConfig({ PORT: '8080' })",
+     "{\"errors\":[\"DATABASE_URL is required\"]}"
+    ]
+   ]
+  }
  ]
 }

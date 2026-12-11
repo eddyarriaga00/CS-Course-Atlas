@@ -106,6 +106,12 @@
    "type": "playlist",
    "title": "C++",
    "channel": "The Cherno"
+  },
+  "backend": {
+   "id": "PL4cUxeGkcC9jsz4LDYc6kv3ymONOKxwBU",
+   "type": "playlist",
+   "title": "Node.js Crash Course Tutorial",
+   "channel": "Net Ninja"
   }
  },
  "modules": {
@@ -3988,6 +3994,166 @@
      "type": "video",
      "title": "Templates in C++",
      "channel": "The Cherno"
+    }
+   }
+  },
+  "be-http": {
+   "series": {
+    "id": "PLQnljOFTspQU6zO0drAYHFtkkyfNJw1IO",
+    "type": "playlist",
+    "title": "HTTP",
+    "channel": "Hussein Nasser"
+   },
+   "topics": {
+    "Requests and Responses": {
+     "id": "iYM2zFP3Zn0",
+     "type": "video",
+     "title": "HTTP Crash Course & Exploration",
+     "channel": "Traversy Media"
+    },
+    "HTTP Methods": {
+     "id": "tkfVQK6UxDI",
+     "type": "video",
+     "title": "HTTP Request Methods | GET, POST, PUT, DELETE",
+     "channel": "Curious Code"
+    },
+    "Status Codes": {
+     "id": "qmpUfWN7hh4",
+     "type": "video",
+     "title": "HTTP Status Codes Explained In 5 Minutes",
+     "channel": "ByteByteGo"
+    },
+    "Headers and Content Types": {
+     "id": "0OrmKCB0UrQ",
+     "type": "video",
+     "title": "Hyper Text Transfer Protocol Crash Course - HTTP 1.0, 1.1, HTTP/2, HTTP/3",
+     "channel": "Hussein Nasser"
+    },
+    "URLs and Query Strings": {
+     "id": "r9IZnuZstXM",
+     "type": "video",
+     "title": "Resource vs Query String Parameters (Explained by Example)",
+     "channel": "Hussein Nasser"
+    }
+   }
+  },
+  "be-rest": {
+   "series": {
+    "id": "PL0Zuz27SZ-6PFkIxaJ6Xx_X46avTM1aYw",
+    "type": "playlist",
+    "title": "Node.js Tutorials for Beginners",
+    "channel": "Dave Gray"
+   },
+   "topics": {
+    "Resources and Routes": {
+     "id": "lsMQRaeKNDk",
+     "type": "video",
+     "title": "What is a REST API?",
+     "channel": "IBM Technology"
+    },
+    "Path Parameters and Routers": {
+     "id": "SccSCuHhOw0",
+     "type": "video",
+     "title": "Learn Express JS In 35 Minutes",
+     "channel": "Web Dev Simplified"
+    },
+    "CRUD Operations": {
+     "id": "-MTSQjw5DrM",
+     "type": "video",
+     "title": "RESTful APIs in 100 Seconds // Build an API from Scratch with Node.js Express",
+     "channel": "Fireship"
+    },
+    "Validation and Errors": {
+     "id": "_gQaygjm_hg",
+     "type": "video",
+     "title": "Good APIs Vs Bad APIs: 7 Tips for API Design",
+     "channel": "ByteByteGo"
+    },
+    "Pagination, Filtering and Sorting": {
+     "id": "ZX3qt0UWifc",
+     "type": "video",
+     "title": "Create A Paginated API With Node.js - Complete Tutorial",
+     "channel": "Web Dev Simplified"
+    }
+   }
+  },
+  "be-data-auth": {
+   "series": {
+    "id": "PL4cUxeGkcC9iqqESP8335DA5cRFp8loyp",
+    "type": "playlist",
+    "title": "Node.js Auth Tutorial (JWT)",
+    "channel": "Net Ninja"
+   },
+   "topics": {
+    "Layers and Repositories": {
+     "id": "Wiy54682d1w",
+     "type": "video",
+     "title": "The Repository Pattern explained for EVERYONE (with Code Examples) 🚀",
+     "channel": "Patrick God"
+    },
+    "Relations and SQL": {
+     "id": "zsjvFFKOm3c",
+     "type": "video",
+     "title": "SQL Explained in 100 Seconds",
+     "channel": "Fireship"
+    },
+    "Password Hashing": {
+     "id": "8ZtInClXe1Q",
+     "type": "video",
+     "title": "How NOT to Store Passwords! - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Sessions and Tokens": {
+     "id": "UBUNrFtufWo",
+     "type": "video",
+     "title": "Session vs Token Authentication in 100 Seconds",
+     "channel": "Fireship"
+    },
+    "Authorization": {
+     "id": "jI4K7L-LI58",
+     "type": "video",
+     "title": "How To Manage User Roles In Node.js",
+     "channel": "Web Dev Simplified"
+    }
+   }
+  },
+  "be-production": {
+   "series": {
+    "id": "PLQnljOFTspQUNnO4p00ua_C5mKTfldiYT",
+    "type": "playlist",
+    "title": "Backend Engineering (Beginner)",
+    "channel": "Hussein Nasser"
+   },
+   "topics": {
+    "Middleware": {
+     "id": "lY6icfhap2o",
+     "type": "video",
+     "title": "Learn Express Middleware In 14 Minutes",
+     "channel": "Web Dev Simplified"
+    },
+    "Rate Limiting": {
+     "id": "YXkOdWBwqaA",
+     "type": "video",
+     "title": "Rate Limiter System Design: Token Bucket, Leaky Bucket, Scaling",
+     "channel": "ByteByteGo"
+    },
+    "Caching": {
+     "id": "TgZnpp5wJWU",
+     "type": "video",
+     "title": "HTTP Caching with E-Tags -  (Explained by Example)",
+     "channel": "Hussein Nasser"
+    },
+    "Testing an API": {
+     "id": "Jv2uxzhPFl4",
+     "type": "video",
+     "title": "Test-Driven Development // Fun TDD Introduction with JavaScript",
+     "channel": "Fireship"
+    },
+    "Deploying and Configuration": {
+     "id": "FryJt0Tbt9Q",
+     "type": "video",
+     "title": "Every Developer NEEDS To Know 12-Factor App Principles",
+     "channel": "Travis Media"
     }
    }
   }

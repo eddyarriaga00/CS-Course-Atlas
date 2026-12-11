@@ -670,6 +670,30 @@ window.COURSE_CURRICULUM = {
           "cpp-stl"
         ]
       }
+    ],
+    "backend": [
+      {
+        "id": "be-apis",
+        "title": {
+          "en": "HTTP and REST APIs",
+          "es": "HTTP y APIs REST"
+        },
+        "modules": [
+          "be-http",
+          "be-rest"
+        ]
+      },
+      {
+        "id": "be-real-world",
+        "title": {
+          "en": "Real-World Backends",
+          "es": "Backends del mundo real"
+        },
+        "modules": [
+          "be-data-auth",
+          "be-production"
+        ]
+      }
     ]
   },
   "modules": {
@@ -27856,6 +27880,1315 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "The compiler instantiates `twice<std::string>`, where `+` concatenates. Any type that supports the operations in the body works.",
             "es": "El compilador instancia `twice<std::string>`, donde `+` concatena. Sirve cualquier tipo que admita las operaciones del cuerpo."
+          }
+        }
+      ]
+    },
+    "be-http": {
+      "minutes": 105,
+      "prerequisites": [
+        "js-data"
+      ],
+      "whyItMatters": {
+        "en": "Every app you use is two programs talking: a client (a browser, a phone app, another server) and a backend that owns the data. They talk in **HTTP**, a simple text protocol of requests and responses. Frameworks like Express hide the details, but every confusing backend bug eventually comes down to them: a body that arrived as text, a header with the wrong content type, a `POST` that ran twice after a retry, a 200 that should have been a 404. This module takes HTTP apart in plain JavaScript, with the network replaced by a function call, so you can see exactly what a server receives and sends before you write real APIs in the next modules.",
+        "es": "Cada app que usas son dos programas conversando: un cliente (un navegador, una app del celular, otro servidor) y un backend que es dueño de los datos. Conversan en **HTTP**, un protocolo de texto sencillo hecho de peticiones y respuestas. Los frameworks como Express esconden los detalles, pero todo error confuso de backend termina llevando a ellos: un cuerpo que llegó como texto, un encabezado con el tipo de contenido equivocado, un `POST` que se ejecutó dos veces tras un reintento, un 200 que debió ser un 404. Este módulo desarma HTTP en JavaScript puro, con la red reemplazada por una llamada a función, para que veas exactamente qué recibe y qué envía un servidor antes de escribir APIs reales en los módulos siguientes."
+      },
+      "objectives": {
+        "en": [
+          "Read and write the parts of an HTTP request and response: request line, status line, headers, blank line and body.",
+          "Choose between GET, POST, PUT, PATCH and DELETE, and explain which are safe and which are idempotent.",
+          "Pick the precise status code for a situation (200, 201, 204, 400, 401, 403, 404, 405, 409, 422, 429, 500, 503) and react to codes as a client.",
+          "Use Content-Type, Accept and Content-Length correctly when sending and receiving JSON.",
+          "Parse and build URLs with paths and query strings, decoding and encoding values safely."
+        ],
+        "es": [
+          "Leer y escribir las partes de una petición y una respuesta HTTP: línea de petición, línea de estado, encabezados, línea en blanco y cuerpo.",
+          "Elegir entre GET, POST, PUT, PATCH y DELETE, y explicar cuáles son seguros y cuáles idempotentes.",
+          "Elegir el código de estado preciso para cada situación (200, 201, 204, 400, 401, 403, 404, 405, 409, 422, 429, 500, 503) y reaccionar a los códigos como cliente.",
+          "Usar correctamente Content-Type, Accept y Content-Length al enviar y recibir JSON.",
+          "Analizar y construir URL con rutas y cadenas de consulta, decodificando y codificando valores de forma segura."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Objects, arrays, array methods and JSON in JavaScript (JavaScript in Depth, modules 1 and 2)",
+          "Running a JavaScript file with `node`"
+        ],
+        "es": [
+          "Objetos, arreglos, métodos de arreglo y JSON en JavaScript (JavaScript a fondo, módulos 1 y 2)",
+          "Ejecutar un archivo de JavaScript con `node`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "HTTP is one request and one response, both plain text: a start line, headers, a blank line and an optional body. The body is always text (or bytes) and JSON must be parsed and stringified at each end.",
+          "GET reads and must not change anything. POST creates and is not idempotent; PUT replaces and DELETE removes, and both are idempotent, so clients may retry them safely.",
+          "The status code class tells the story: 2xx success, 3xx redirect, 4xx the client must change the request, 5xx the server failed. Use the precise code and keep error details in the body.",
+          "Content-Type describes the body being sent, Accept says what the client wants back, and Content-Length counts bytes. Header names are case-insensitive.",
+          "The path identifies a resource and the query string carries options. Query values are strings, can repeat, and must be encoded with encodeURIComponent or URLSearchParams."
+        ],
+        "es": [
+          "HTTP es una petición y una respuesta, ambas texto plano: una línea inicial, encabezados, una línea en blanco y un cuerpo opcional. El cuerpo siempre es texto (o bytes) y el JSON debe convertirse con parse y stringify en cada extremo.",
+          "GET lee y no debe cambiar nada. POST crea y no es idempotente; PUT reemplaza y DELETE elimina, y ambos son idempotentes, así que los clientes pueden reintentarlos con seguridad.",
+          "La clase del código de estado cuenta la historia: 2xx éxito, 3xx redirección, 4xx el cliente debe cambiar la petición, 5xx el servidor falló. Usa el código preciso y deja los detalles del error en el cuerpo.",
+          "Content-Type describe el cuerpo que se envía, Accept dice qué quiere recibir el cliente y Content-Length cuenta bytes. Los nombres de los encabezados no distinguen mayúsculas.",
+          "La ruta identifica un recurso y la cadena de consulta lleva opciones. Los valores de consulta son cadenas, pueden repetirse y deben codificarse con encodeURIComponent o URLSearchParams."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Returning `200 OK` with an error message in the body: clients, caches and monitoring all believe the status code.",
+          "Changing data in a GET handler. Crawlers, previews and retries repeat GET requests freely.",
+          "Forgetting `Content-Type: application/json` on a JSON request, so the server never parses the body.",
+          "Treating query values as numbers: `?limit=5` gives the string `'5'`, and `'5' + 1` is `'51'`."
+        ],
+        "es": [
+          "Responder `200 OK` con un mensaje de error en el cuerpo: los clientes, las cachés y el monitoreo creen en el código de estado.",
+          "Cambiar datos en un manejador GET. Los rastreadores, las vistas previas y los reintentos repiten las peticiones GET libremente.",
+          "Olvidar `Content-Type: application/json` en una petición con JSON, de modo que el servidor nunca analiza el cuerpo.",
+          "Tratar los valores de consulta como números: `?limit=5` da la cadena `'5'`, y `'5' + 1` es `'51'`."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: open your browser's developer tools, Network tab, reload any site and find one request's method, status, `Content-Type` and `Content-Length`.",
+          "Core: add `PUT /books/:id` and `DELETE /books/:id` to the main example's `app` function, with 404 for unknown ids and 204 for a successful delete.",
+          "Core: make `parseRequest` in the main example reject a request whose `Content-Length` does not match the body's byte length with a 400.",
+          "Stretch: write `negotiate(acceptHeader, available)` that honours `q=` weights, so `text/csv;q=0.9, application/json` picks JSON."
+        ],
+        "es": [
+          "Calentamiento: abre las herramientas de desarrollo de tu navegador, pestaña Red, recarga cualquier sitio y encuentra el método, el estado, el `Content-Type` y el `Content-Length` de una petición.",
+          "Núcleo: agrega `PUT /books/:id` y `DELETE /books/:id` a la función `app` del ejemplo principal, con 404 para ids desconocidos y 204 para un borrado exitoso.",
+          "Núcleo: haz que `parseRequest` del ejemplo principal rechace con 400 una petición cuyo `Content-Length` no coincida con la cantidad de bytes del cuerpo.",
+          "Extensión: escribe `negotiate(acceptHeader, available)` que respete los pesos `q=`, de modo que `text/csv;q=0.9, application/json` elija JSON."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A payment request times out and the client does not know whether it reached the server. Why is it risky to retry a `POST /payments`, and what makes `PUT` or `DELETE` safe to retry?",
+          "What is the difference between answering 400, 422 and 409 to a `POST /users` request? Give one example of each.",
+          "Your handler reads `req.query.page` and computes `page + 1`, getting `'21'` for page 2. What happened and how do you fix it?"
+        ],
+        "es": [
+          "Una petición de pago se demora demasiado y el cliente no sabe si llegó al servidor. ¿Por qué es riesgoso reintentar un `POST /payments`, y qué hace que reintentar `PUT` o `DELETE` sea seguro?",
+          "¿Qué diferencia hay entre responder 400, 422 y 409 a una petición `POST /users`? Da un ejemplo de cada uno.",
+          "Tu manejador lee `req.query.page` y calcula `page + 1`, y obtiene `'21'` para la página 2. ¿Qué pasó y cómo lo corriges?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Requests and Responses",
+            "es": "Peticiones y respuestas"
+          },
+          "definition": {
+            "en": "The two messages of HTTP. A request has a method, a target (path and query), headers and an optional body; a response has a status code, headers and an optional body. Both are text sent over a connection, and the server answers each request exactly once.",
+            "es": "Los dos mensajes de HTTP. Una petición tiene un método, un destino (ruta y consulta), encabezados y un cuerpo opcional; una respuesta tiene un código de estado, encabezados y un cuerpo opcional. Ambos son texto enviado por una conexión, y el servidor responde cada petición exactamente una vez."
+          }
+        },
+        {
+          "term": {
+            "en": "HTTP Methods",
+            "es": "Métodos HTTP"
+          },
+          "definition": {
+            "en": "The verb of a request: GET reads, POST creates, PUT replaces, PATCH modifies part of a resource and DELETE removes it. Safe methods (GET, HEAD) change nothing; idempotent methods (GET, PUT, DELETE) leave the same state however many times they run.",
+            "es": "El verbo de una petición: GET lee, POST crea, PUT reemplaza, PATCH modifica parte de un recurso y DELETE lo elimina. Los métodos seguros (GET, HEAD) no cambian nada; los idempotentes (GET, PUT, DELETE) dejan el mismo estado sin importar cuántas veces se ejecuten."
+          }
+        },
+        {
+          "term": {
+            "en": "Status Codes",
+            "es": "Códigos de estado"
+          },
+          "definition": {
+            "en": "A three-digit number in every response that summarises the result. The first digit is the class: 1xx informational, 2xx success, 3xx redirection, 4xx client error, 5xx server error. Common ones are 200, 201, 204, 304, 400, 401, 403, 404, 409, 422, 429 and 500.",
+            "es": "Un número de tres dígitos en cada respuesta que resume el resultado. El primer dígito es la clase: 1xx informativo, 2xx éxito, 3xx redirección, 4xx error del cliente, 5xx error del servidor. Los más comunes son 200, 201, 204, 304, 400, 401, 403, 404, 409, 422, 429 y 500."
+          }
+        },
+        {
+          "term": {
+            "en": "Headers and Content Types",
+            "es": "Encabezados y tipos de contenido"
+          },
+          "definition": {
+            "en": "Case-insensitive `Name: value` lines of metadata in requests and responses. `Content-Type` names the format of the body (such as `application/json`), `Accept` lists the formats the client wants, and `Content-Length` gives the body size in bytes.",
+            "es": "Líneas de metadatos `Nombre: valor`, sin distinción de mayúsculas, en peticiones y respuestas. `Content-Type` indica el formato del cuerpo (como `application/json`), `Accept` enumera los formatos que quiere el cliente y `Content-Length` da el tamaño del cuerpo en bytes."
+          }
+        },
+        {
+          "term": {
+            "en": "URLs and Query Strings",
+            "es": "URL y cadenas de consulta"
+          },
+          "definition": {
+            "en": "A URL has a scheme, host, optional port, path, query string and fragment. The path identifies a resource; the query string (`?key=value&...`) carries options as percent-encoded strings that may repeat; the fragment stays in the browser.",
+            "es": "Una URL tiene esquema, host, puerto opcional, ruta, cadena de consulta y fragmento. La ruta identifica un recurso; la cadena de consulta (`?clave=valor&...`) lleva opciones como cadenas codificadas con porcentajes que pueden repetirse; el fragmento se queda en el navegador."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MDN: An overview of HTTP",
+            "es": "MDN: Una visión general de HTTP"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+        },
+        {
+          "label": {
+            "en": "MDN: HTTP request methods",
+            "es": "MDN: Métodos de petición HTTP"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods"
+        },
+        {
+          "label": {
+            "en": "MDN: HTTP response status codes",
+            "es": "MDN: Códigos de estado de respuesta HTTP"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+        },
+        {
+          "label": {
+            "en": "MDN: URL API",
+            "es": "MDN: API URL"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/URL"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which HTTP method is NOT idempotent?",
+            "es": "¿Qué método HTTP NO es idempotente?"
+          },
+          "options": {
+            "en": [
+              "GET",
+              "PUT",
+              "DELETE",
+              "POST"
+            ],
+            "es": [
+              "GET",
+              "PUT",
+              "DELETE",
+              "POST"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Each POST asks the server to create something new, so sending it twice creates two resources. GET, PUT and DELETE leave the same state however many times they run.",
+            "es": "Cada POST le pide al servidor crear algo nuevo, así que enviarlo dos veces crea dos recursos. GET, PUT y DELETE dejan el mismo estado sin importar cuántas veces se ejecuten."
+          }
+        },
+        {
+          "question": {
+            "en": "A `POST /users` body is valid JSON but the email field is `\"abc\"`. Which status fits best?",
+            "es": "El cuerpo de un `POST /users` es JSON válido, pero el campo email vale `\"abc\"`. ¿Qué código encaja mejor?"
+          },
+          "options": {
+            "en": [
+              "400 Bad Request",
+              "422 Unprocessable Content",
+              "500 Internal Server Error",
+              "200 OK with an error message"
+            ],
+            "es": [
+              "400 Bad Request",
+              "422 Unprocessable Content",
+              "500 Internal Server Error",
+              "200 OK con un mensaje de error"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The server could read the request, but the data breaks a validation rule. 400 is for requests that cannot be read at all, and 5xx would blame the server.",
+            "es": "El servidor pudo leer la petición, pero los datos rompen una regla de validación. 400 es para peticiones que no se pueden leer, y un 5xx culparía al servidor."
+          }
+        },
+        {
+          "question": {
+            "en": "With `fetch`, what happens when the server answers 404?",
+            "es": "Con `fetch`, ¿qué pasa cuando el servidor responde 404?"
+          },
+          "options": {
+            "en": [
+              "The promise rejects with an error",
+              "The promise resolves and `res.ok` is `false`",
+              "`fetch` retries automatically",
+              "The body is always empty"
+            ],
+            "es": [
+              "La promesa se rechaza con un error",
+              "La promesa se resuelve y `res.ok` es `false`",
+              "`fetch` reintenta automáticamente",
+              "El cuerpo siempre está vacío"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`fetch` only rejects when the network fails. Any HTTP response, including 404 and 500, resolves the promise; check `res.ok` or `res.status` yourself.",
+            "es": "`fetch` solo se rechaza cuando falla la red. Cualquier respuesta HTTP, incluidos 404 y 500, resuelve la promesa; revisa tú `res.ok` o `res.status`."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the `Content-Type` header of a request describe?",
+            "es": "¿Qué describe el encabezado `Content-Type` de una petición?"
+          },
+          "options": {
+            "en": [
+              "The format the client wants in the response",
+              "The format of the body the client is sending",
+              "The size of the body in characters",
+              "The type of the server software"
+            ],
+            "es": [
+              "El formato que el cliente quiere en la respuesta",
+              "El formato del cuerpo que el cliente está enviando",
+              "El tamaño del cuerpo en caracteres",
+              "El tipo de software del servidor"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`Content-Type` describes the body it travels with. The format wanted back goes in `Accept`, and the size (in bytes) goes in `Content-Length`.",
+            "es": "`Content-Type` describe el cuerpo con el que viaja. El formato deseado de vuelta va en `Accept`, y el tamaño (en bytes) va en `Content-Length`."
+          }
+        },
+        {
+          "question": {
+            "en": "For `/search?tag=a&tag=b&limit=5`, what is `new URL(u, base).searchParams.get('limit') + 1`?",
+            "es": "Para `/search?tag=a&tag=b&limit=5`, ¿cuánto vale `new URL(u, base).searchParams.get('limit') + 1`?"
+          },
+          "options": {
+            "en": [
+              "`6`",
+              "`'51'`",
+              "`NaN`",
+              "`null`"
+            ],
+            "es": [
+              "`6`",
+              "`'51'`",
+              "`NaN`",
+              "`null`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Query values are strings, so `+` joins `'5'` and `1` into `'51'`. Convert with `Number(...)` first.",
+            "es": "Los valores de consulta son cadenas, así que `+` une `'5'` y `1` en `'51'`. Convierte primero con `Number(...)`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which part of `https://shop.example/cart?step=2#summary` is never sent to the server?",
+            "es": "¿Qué parte de `https://shop.example/cart?step=2#summary` nunca se envía al servidor?"
+          },
+          "options": {
+            "en": [
+              "`/cart`",
+              "`?step=2`",
+              "`#summary`",
+              "`shop.example`"
+            ],
+            "es": [
+              "`/cart`",
+              "`?step=2`",
+              "`#summary`",
+              "`shop.example`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The fragment after `#` is handled by the browser (for example to scroll to an element). The host, path and query string all reach the server.",
+            "es": "El fragmento después de `#` lo maneja el navegador (por ejemplo, para desplazarse a un elemento). El host, la ruta y la cadena de consulta sí llegan al servidor."
+          }
+        }
+      ]
+    },
+    "be-rest": {
+      "minutes": 120,
+      "prerequisites": [
+        "be-http"
+      ],
+      "whyItMatters": {
+        "en": "Knowing HTTP is not the same as designing an API people enjoy using. A good REST API is predictable: once a developer has seen `GET /books/3`, they can guess `DELETE /books/3` and `GET /members/7/loans`, they get the same error shape whether they sent broken JSON or a duplicate ISBN, and a list never returns a million rows by accident. In this module you build that API piece by piece in plain JavaScript (a router with path parameters, CRUD over an in-memory store, validation with precise status codes, and pagination, filtering and sorting) and end with a working library loans API. The same structure maps one-to-one onto Express, Fastify or any other framework you use later.",
+        "es": "Saber HTTP no es lo mismo que diseñar una API que la gente disfrute usar. Una buena API REST es predecible: cuando un desarrollador ya vio `GET /books/3`, puede adivinar `DELETE /books/3` y `GET /members/7/loans`, recibe el mismo formato de error tanto si envió un JSON roto como un ISBN duplicado, y una lista nunca devuelve un millón de filas por accidente. En este módulo construyes esa API pieza por pieza en JavaScript puro (un enrutador con parámetros de ruta, CRUD sobre un almacén en memoria, validación con códigos de estado precisos, y paginación, filtrado y ordenamiento) y terminas con una API de préstamos de biblioteca que funciona. La misma estructura se traslada uno a uno a Express, Fastify o cualquier otro framework que uses después."
+      },
+      "objectives": {
+        "en": [
+          "Model a domain as resources and design REST routes with nouns, plural collections and nested paths.",
+          "Write a router that matches path patterns, extracts and validates parameters, and answers 404 or 405 correctly.",
+          "Implement create, read, update (PUT and PATCH) and delete with the right status codes and a Location header.",
+          "Validate request bodies, collect every problem, and return 400, 404, 409 and 422 errors in one consistent shape.",
+          "Add filtering, multi-key sorting and clamped pagination with metadata and links to a list endpoint."
+        ],
+        "es": [
+          "Modelar un dominio como recursos y diseñar rutas REST con sustantivos, colecciones en plural y rutas anidadas.",
+          "Escribir un enrutador que reconozca patrones de ruta, extraiga y valide parámetros, y responda 404 o 405 correctamente.",
+          "Implementar crear, leer, actualizar (PUT y PATCH) y eliminar con los códigos de estado correctos y un encabezado Location.",
+          "Validar los cuerpos de las peticiones, reunir todos los problemas y devolver errores 400, 404, 409 y 422 en un formato único.",
+          "Agregar filtrado, ordenamiento por varias claves y paginación acotada con metadatos y enlaces a un endpoint de lista."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "HTTP requests, methods, status codes and query strings (module 1)",
+          "Classes, closures and errors in JavaScript (JavaScript in Depth, module 3)"
+        ],
+        "es": [
+          "Peticiones HTTP, métodos, códigos de estado y cadenas de consulta (módulo 1)",
+          "Clases, closures y errores en JavaScript (JavaScript a fondo, módulo 3)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Name resources with plural nouns (`/books`, `/books/3`, `/members/7/loans`) and let the HTTP method be the verb. Lending a book is creating a loan.",
+          "A router compares segments, captures `:params` as strings, and tries routes in order: register specific routes before general ones, and answer 405 with `Allow` when only the method is wrong.",
+          "Create returns 201 with a Location header, delete returns 204, missing ids return 404. PUT replaces the whole resource; PATCH changes only the fields sent.",
+          "Validate everything, report all problems at once, and use one error shape. 400 means unreadable, 422 invalid, 409 conflicting, 500 our fault; never leak internals.",
+          "Filter, then sort with a tie-breaker, then paginate, and clamp page and limit. Return totals and links so clients do not guess."
+        ],
+        "es": [
+          "Nombra los recursos con sustantivos en plural (`/books`, `/books/3`, `/members/7/loans`) y deja que el método HTTP sea el verbo. Prestar un libro es crear un préstamo.",
+          "Un enrutador compara segmentos, captura los `:parámetros` como cadenas y prueba las rutas en orden: registra las rutas específicas antes que las generales y responde 405 con `Allow` cuando solo el método es incorrecto.",
+          "Crear devuelve 201 con un encabezado Location, eliminar devuelve 204, los ids inexistentes devuelven 404. PUT reemplaza el recurso completo; PATCH cambia solo los campos enviados.",
+          "Valida todo, informa todos los problemas a la vez y usa un solo formato de error. 400 significa ilegible, 422 inválido, 409 en conflicto, 500 culpa nuestra; nunca filtres detalles internos.",
+          "Filtra, luego ordena con desempate, luego pagina, y acota la página y el límite. Devuelve totales y enlaces para que los clientes no tengan que adivinar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Registering `/books/:id` before `/books/search`, so the parameter route swallows the static one.",
+          "Using a path parameter without converting and validating it: `'42' === 42` is false, so lookups in a Map with numeric keys silently miss.",
+          "Returning the stored object itself from an in-memory store, so a caller that edits the response edits your data.",
+          "Letting clients request `?limit=1000000` or sort by any field name: clamp limits and whitelist sortable fields."
+        ],
+        "es": [
+          "Registrar `/books/:id` antes que `/books/search`, de modo que la ruta con parámetro se trague la ruta fija.",
+          "Usar un parámetro de ruta sin convertirlo ni validarlo: `'42' === 42` es falso, así que las búsquedas en un Map con claves numéricas fallan en silencio.",
+          "Devolver el mismo objeto guardado en un almacén en memoria, de modo que quien edite la respuesta edite tus datos.",
+          "Dejar que los clientes pidan `?limit=1000000` u ordenen por cualquier campo: acota los límites y usa una lista blanca de campos ordenables."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write the REST routes (method and path) for a blog with posts, comments on posts, and likes on comments.",
+          "Core: add `PATCH /books/:id` to the main example, validating only the fields that are sent and returning 404 for unknown ids.",
+          "Core: add `GET /members/:member/loans` to the main example, returning that member's open loans with the book titles.",
+          "Stretch: replace page/limit in the pagination example with a cursor (`?after=7&limit=3`) and return `nextCursor` in the response."
+        ],
+        "es": [
+          "Calentamiento: escribe las rutas REST (método y ruta) para un blog con publicaciones, comentarios en las publicaciones y \"me gusta\" en los comentarios.",
+          "Núcleo: agrega `PATCH /books/:id` al ejemplo principal, validando solo los campos enviados y devolviendo 404 para ids desconocidos.",
+          "Núcleo: agrega `GET /members/:member/loans` al ejemplo principal, devolviendo los préstamos abiertos de ese socio con los títulos de los libros.",
+          "Extensión: reemplaza page/limit en el ejemplo de paginación por un cursor (`?after=7&limit=3`) y devuelve `nextCursor` en la respuesta."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is `POST /books/3/loans` better REST design than `POST /lendBook?id=3`?",
+          "A client sends `PUT /todos/2` with only `{ \"title\": \"x\" }`. What happens to the `done` field, and how would `PATCH` differ?",
+          "Why must pagination happen after filtering and sorting, and what goes wrong if sorting has no tie-breaker?"
+        ],
+        "es": [
+          "¿Por qué `POST /books/3/loans` es un mejor diseño REST que `POST /lendBook?id=3`?",
+          "Un cliente envía `PUT /todos/2` solo con `{ \"title\": \"x\" }`. ¿Qué pasa con el campo `done`, y en qué se diferenciaría `PATCH`?",
+          "¿Por qué la paginación debe hacerse después de filtrar y ordenar, y qué sale mal si el ordenamiento no tiene desempate?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Resources and Routes",
+            "es": "Recursos y rutas"
+          },
+          "definition": {
+            "en": "In REST, a resource is a thing your API exposes (a book, a loan) with its own URL. Collections use plural nouns (`/books`), items add an id (`/books/3`), relationships nest (`/members/7/loans`), and the HTTP method says what to do.",
+            "es": "En REST, un recurso es algo que tu API expone (un libro, un préstamo) con su propia URL. Las colecciones usan sustantivos en plural (`/books`), los elementos agregan un id (`/books/3`), las relaciones se anidan (`/members/7/loans`) y el método HTTP dice qué hacer."
+          }
+        },
+        {
+          "term": {
+            "en": "Path Parameters and Routers",
+            "es": "Parámetros de ruta y enrutadores"
+          },
+          "definition": {
+            "en": "A router maps a method and a path pattern such as `/books/:id` to a handler. Segments that start with `:` are path parameters, captured as strings; routes are tried in order and the first match wins.",
+            "es": "Un enrutador asocia un método y un patrón de ruta como `/books/:id` con un manejador. Los segmentos que empiezan con `:` son parámetros de ruta y se capturan como cadenas; las rutas se prueban en orden y gana la primera que coincide."
+          }
+        },
+        {
+          "term": {
+            "en": "CRUD Operations",
+            "es": "Operaciones CRUD"
+          },
+          "definition": {
+            "en": "Create, Read, Update, Delete: the four basic operations on stored data. In REST they map to POST (201 Created), GET (200), PUT or PATCH (200) and DELETE (204 No Content), with 404 when the item does not exist.",
+            "es": "Crear, Leer, Actualizar, Eliminar: las cuatro operaciones básicas sobre datos guardados. En REST corresponden a POST (201 Created), GET (200), PUT o PATCH (200) y DELETE (204 No Content), con 404 cuando el elemento no existe."
+          }
+        },
+        {
+          "term": {
+            "en": "Validation and Errors",
+            "es": "Validación y errores"
+          },
+          "definition": {
+            "en": "Checking that a request body is readable, has the right fields and types, and respects business rules before using it. Failures are reported with a precise status (400, 404, 409, 422) and a consistent error body such as `{ error: { code, message, details } }`.",
+            "es": "Comprobar que el cuerpo de una petición se pueda leer, tenga los campos y tipos correctos y respete las reglas del negocio antes de usarlo. Las fallas se informan con un código preciso (400, 404, 409, 422) y un cuerpo de error uniforme como `{ error: { code, message, details } }`."
+          }
+        },
+        {
+          "term": {
+            "en": "Pagination, Filtering and Sorting",
+            "es": "Paginación, filtrado y ordenamiento"
+          },
+          "definition": {
+            "en": "Query parameters that shape a list response: filters keep matching items, sort orders them (`sort=-year,title`), and pagination returns one bounded page (`page`, `limit`, or a cursor) with metadata such as the total count and links to other pages.",
+            "es": "Parámetros de consulta que dan forma a una respuesta de lista: los filtros conservan los elementos que coinciden, el orden los acomoda (`sort=-year,title`) y la paginación devuelve una página acotada (`page`, `limit` o un cursor) con metadatos como el total y enlaces a otras páginas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Microsoft: Web API design best practices",
+            "es": "Microsoft: Buenas prácticas de diseño de API web"
+          },
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design"
+        },
+        {
+          "label": {
+            "en": "Express: Routing guide",
+            "es": "Express: Guía de enrutamiento"
+          },
+          "url": "https://expressjs.com/en/guide/routing.html"
+        },
+        {
+          "label": {
+            "en": "RFC 9457: Problem Details for HTTP APIs",
+            "es": "RFC 9457: Detalles de problemas para APIs HTTP"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc9457"
+        },
+        {
+          "label": {
+            "en": "Zalando RESTful API Guidelines",
+            "es": "Guía de APIs RESTful de Zalando"
+          },
+          "url": "https://opensource.zalando.com/restful-api-guidelines/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which route best follows REST conventions for \"add a comment to post 12\"?",
+            "es": "¿Qué ruta sigue mejor las convenciones REST para \"agregar un comentario a la publicación 12\"?"
+          },
+          "options": {
+            "en": [
+              "`POST /posts/12/comments`",
+              "`GET /addComment?post=12`",
+              "`POST /comments/add/12`",
+              "`PUT /posts/12/addComment`"
+            ],
+            "es": [
+              "`POST /posts/12/comments`",
+              "`GET /addComment?post=12`",
+              "`POST /comments/add/12`",
+              "`PUT /posts/12/addComment`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The comments of post 12 form a nested collection, and POST creates a new item in a collection. The others put verbs in the URL, and one even changes data with GET.",
+            "es": "Los comentarios de la publicación 12 forman una colección anidada, y POST crea un elemento nuevo en una colección. Las demás ponen verbos en la URL, y una incluso cambia datos con GET."
+          }
+        },
+        {
+          "question": {
+            "en": "Routes are registered in the order `/users/:id`, then `/users/me`. What does `GET /users/me` call?",
+            "es": "Las rutas se registran en el orden `/users/:id` y luego `/users/me`. ¿A qué llama `GET /users/me`?"
+          },
+          "options": {
+            "en": [
+              "The `/users/me` handler, because it is more specific",
+              "The `/users/:id` handler with `id = \"me\"`",
+              "Neither: it is a 404",
+              "Both handlers, one after the other"
+            ],
+            "es": [
+              "Al manejador de `/users/me`, porque es más específico",
+              "Al manejador de `/users/:id` con `id = \"me\"`",
+              "A ninguno: es un 404",
+              "A los dos manejadores, uno después del otro"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Simple routers try routes in order and the first match wins; `:id` matches any segment. Register `/users/me` first.",
+            "es": "Los enrutadores simples prueban las rutas en orden y gana la primera que coincide; `:id` coincide con cualquier segmento. Registra primero `/users/me`."
+          }
+        },
+        {
+          "question": {
+            "en": "What should a successful `DELETE /todos/5` return?",
+            "es": "¿Qué debería devolver un `DELETE /todos/5` exitoso?"
+          },
+          "options": {
+            "en": [
+              "`201 Created`",
+              "`204 No Content`",
+              "`404 Not Found`",
+              "`302 Found`"
+            ],
+            "es": [
+              "`201 Created`",
+              "`204 No Content`",
+              "`404 Not Found`",
+              "`302 Found`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "204 means the request succeeded and there is nothing to send back. 404 is the answer when there was no todo 5 to delete.",
+            "es": "204 significa que la petición tuvo éxito y no hay nada que devolver. 404 es la respuesta cuando no existía la tarea 5."
+          }
+        },
+        {
+          "question": {
+            "en": "A `POST /users` arrives with valid JSON for a user whose email is already registered. Which status?",
+            "es": "Llega un `POST /users` con JSON válido para un usuario cuyo correo ya está registrado. ¿Qué código?"
+          },
+          "options": {
+            "en": [
+              "400 Bad Request",
+              "404 Not Found",
+              "409 Conflict",
+              "500 Internal Server Error"
+            ],
+            "es": [
+              "400 Bad Request",
+              "404 Not Found",
+              "409 Conflict",
+              "500 Internal Server Error"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The request is readable and valid on its own, but it conflicts with the current state of the server. That is 409.",
+            "es": "La petición se puede leer y es válida por sí sola, pero choca con el estado actual del servidor. Eso es 409."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should a validator collect all problems instead of stopping at the first one?",
+            "es": "¿Por qué un validador debería reunir todos los problemas en lugar de detenerse en el primero?"
+          },
+          "options": {
+            "en": [
+              "It is faster for the server",
+              "The user can fix every field in one round trip",
+              "HTTP requires it",
+              "It hides which field is wrong"
+            ],
+            "es": [
+              "Es más rápido para el servidor",
+              "El usuario puede corregir todos los campos en un solo intento",
+              "HTTP lo exige",
+              "Oculta qué campo está mal"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Reporting one error at a time forces the user to submit, fix, and submit again for each field. A `details` list with every problem is friendlier.",
+            "es": "Informar un error a la vez obliga al usuario a enviar, corregir y volver a enviar por cada campo. Una lista `details` con todos los problemas es más amable."
+          }
+        },
+        {
+          "question": {
+            "en": "With 23 matching items and `limit=5`, how many pages are there, and what does page 5 contain?",
+            "es": "Con 23 elementos que coinciden y `limit=5`, ¿cuántas páginas hay y qué contiene la página 5?"
+          },
+          "options": {
+            "en": [
+              "4 pages; page 5 is an error",
+              "5 pages; items 21 to 23",
+              "5 pages; items 21 to 25",
+              "23 pages; item 5"
+            ],
+            "es": [
+              "4 páginas; la página 5 es un error",
+              "5 páginas; los elementos 21 a 23",
+              "5 páginas; los elementos 21 a 25",
+              "23 páginas; el elemento 5"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`Math.ceil(23 / 5)` is 5 pages, and the last page holds the remaining 3 items: `slice(20, 25)` returns items 21 to 23.",
+            "es": "`Math.ceil(23 / 5)` da 5 páginas, y la última tiene los 3 elementos restantes: `slice(20, 25)` devuelve los elementos 21 a 23."
+          }
+        }
+      ]
+    },
+    "be-data-auth": {
+      "minutes": 125,
+      "prerequisites": [
+        "be-rest",
+        "sql-joins"
+      ],
+      "whyItMatters": {
+        "en": "The API from the previous module forgets everything when it restarts and lets anyone do anything. Real backends need two more things: data that lives in a database with relations between tables, and users who log in and may only touch what is theirs. These are also where the most expensive mistakes happen: passwords stored in a way that a leak exposes, tokens that can be forged, and endpoints that let one user change another user's data. This module adds layers (routes, services, repositories) so storage can change from a Map to SQL without rewriting your rules, then builds password hashing, sessions and signed tokens, and authorization checks, ending with a todo API where every user sees only their own todos.",
+        "es": "La API del módulo anterior olvida todo al reiniciarse y deja que cualquiera haga cualquier cosa. Los backends reales necesitan dos cosas más: datos que viven en una base de datos con relaciones entre tablas, y usuarios que inician sesión y solo pueden tocar lo que es suyo. Ahí también ocurren los errores más caros: contraseñas guardadas de forma que una filtración las expone, tokens que se pueden falsificar y endpoints que permiten que un usuario cambie los datos de otro. Este módulo agrega capas (rutas, servicios, repositorios) para que el almacenamiento pueda pasar de un Map a SQL sin reescribir tus reglas, y luego construye el hash de contraseñas, las sesiones y los tokens firmados, y las comprobaciones de autorización, para terminar con una API de tareas donde cada usuario ve solo sus propias tareas."
+      },
+      "objectives": {
+        "en": [
+          "Separate an API into route handlers, services and repositories, and explain what each layer may and may not know.",
+          "Model one-to-many and many-to-many relations, write the matching SQL joins, and avoid the N+1 query problem.",
+          "Store passwords as salted, deliberately slow hashes and verify them safely, knowing which real algorithms to use.",
+          "Compare server-side sessions with signed tokens such as JWT, including what a signature protects and how expiry works.",
+          "Enforce authorization with roles and ownership checks, and choose correctly between 401, 403 and 404."
+        ],
+        "es": [
+          "Separar una API en manejadores de rutas, servicios y repositorios, y explicar qué puede y qué no puede saber cada capa.",
+          "Modelar relaciones uno a muchos y muchos a muchos, escribir los joins de SQL correspondientes y evitar el problema de consultas N+1.",
+          "Guardar contraseñas como hashes con sal y lentos a propósito, y verificarlas de forma segura, sabiendo qué algoritmos reales usar.",
+          "Comparar las sesiones del lado del servidor con los tokens firmados como JWT, incluido qué protege una firma y cómo funciona el vencimiento.",
+          "Aplicar la autorización con roles y comprobaciones de propiedad, y elegir correctamente entre 401, 403 y 404."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Routers, CRUD and error responses (module 2)",
+          "SQL SELECT, WHERE and JOIN (SQL & Databases course)"
+        ],
+        "es": [
+          "Enrutadores, CRUD y respuestas de error (módulo 2)",
+          "SELECT, WHERE y JOIN de SQL (curso de SQL y bases de datos)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Routes speak HTTP, services hold business rules, repositories hold storage code. Each layer depends only on the one below, so you can test rules without HTTP and swap storage without touching rules.",
+          "Relations live in foreign keys and join tables. Load related data with a JOIN or one batched query, not one query per row (N+1), and use transactions and parameterised queries.",
+          "Never store passwords, only salted hashes from a slow algorithm (bcrypt, argon2, scrypt). Compare in constant time and give the same error for unknown users and wrong passwords.",
+          "Sessions keep state on the server and are easy to revoke; signed tokens keep it in the client and are easy to scale. A signature stops tampering but does not hide the payload, so keep tokens short-lived.",
+          "Authorize every request on the server: 401 when the user is unknown, 403 when known but not allowed, 404 to hide resources the user may not see. Take identity and ownership from the server, never from the request body."
+        ],
+        "es": [
+          "Las rutas hablan HTTP, los servicios guardan las reglas del negocio y los repositorios el código de almacenamiento. Cada capa depende solo de la de abajo, así puedes probar reglas sin HTTP y cambiar el almacenamiento sin tocar las reglas.",
+          "Las relaciones viven en claves foráneas y tablas de unión. Carga los datos relacionados con un JOIN o con una consulta agrupada, no con una consulta por fila (N+1), y usa transacciones y consultas con parámetros.",
+          "Nunca guardes contraseñas, solo hashes con sal de un algoritmo lento (bcrypt, argon2, scrypt). Compara en tiempo constante y da el mismo error para usuarios desconocidos y contraseñas incorrectas.",
+          "Las sesiones guardan el estado en el servidor y son fáciles de revocar; los tokens firmados lo guardan en el cliente y son fáciles de escalar. Una firma impide la manipulación pero no oculta el contenido, así que mantén los tokens de corta duración.",
+          "Autoriza cada petición en el servidor: 401 cuando el usuario es desconocido, 403 cuando es conocido pero no tiene permiso, 404 para ocultar recursos que no puede ver. Toma la identidad y la propiedad del servidor, nunca del cuerpo de la petición."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Hashing passwords with a fast hash (SHA-256, MD5) or without a per-user salt.",
+          "Putting secrets or personal data in a JWT payload, which anyone can decode.",
+          "Checking only that a user is logged in, not that the record belongs to them (IDOR).",
+          "Building SQL strings with user input instead of query parameters, which opens the door to SQL injection."
+        ],
+        "es": [
+          "Hacer hash de contraseñas con un hash rápido (SHA-256, MD5) o sin una sal por usuario.",
+          "Poner secretos o datos personales en el contenido de un JWT, que cualquiera puede decodificar.",
+          "Revisar solo que el usuario haya iniciado sesión, y no que el registro le pertenezca (IDOR).",
+          "Armar cadenas SQL con la entrada del usuario en lugar de parámetros de consulta, lo que abre la puerta a la inyección SQL."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for the main example, write the `CREATE TABLE` statements for `users` and `todos`, with a foreign key and a unique email.",
+          "Core: add `PATCH /todos/:id` to the main example so only the owner (or an admin) can mark a todo done, returning 404 to everyone else.",
+          "Core: add a `POST /logout` to the session part of the tokens example, and explain why the token part cannot offer the same instant logout.",
+          "Stretch: replace `toyHash` with Node's `crypto.scrypt` in a local copy of the password example (run it with `node`, not in the browser) and measure how long one login takes."
+        ],
+        "es": [
+          "Calentamiento: para el ejemplo principal, escribe las sentencias `CREATE TABLE` de `users` y `todos`, con una clave foránea y un correo único.",
+          "Núcleo: agrega `PATCH /todos/:id` al ejemplo principal para que solo el dueño (o un administrador) pueda marcar una tarea como hecha, devolviendo 404 a todos los demás.",
+          "Núcleo: agrega un `POST /logout` a la parte de sesiones del ejemplo de tokens, y explica por qué la parte de tokens no puede ofrecer el mismo cierre de sesión inmediato.",
+          "Extensión: reemplaza `toyHash` por `crypto.scrypt` de Node en una copia local del ejemplo de contraseñas (ejecútalo con `node`, no en el navegador) y mide cuánto tarda un inicio de sesión."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Two users have the password `hunter22`. With a per-user salt, why do their stored hashes differ, and why does that defeat precomputed (rainbow) tables?",
+          "Anyone can base64-decode a JWT and read its payload. What, then, stops a user from changing `\"role\":\"member\"` to `\"role\":\"admin\"`?",
+          "A logged-in user requests `GET /invoices/381`, which belongs to another customer. Should the API answer 401, 403 or 404, and why?",
+          "Listing 50 orders with their customer names takes 51 database queries. What is this problem called and how do you fix it?"
+        ],
+        "es": [
+          "Dos usuarios tienen la contraseña `hunter22`. Con una sal por usuario, ¿por qué sus hashes guardados son distintos, y por qué eso derrota a las tablas precalculadas (rainbow tables)?",
+          "Cualquiera puede decodificar un JWT en base64 y leer su contenido. Entonces, ¿qué impide que un usuario cambie `\"role\":\"member\"` por `\"role\":\"admin\"`?",
+          "Un usuario con sesión iniciada pide `GET /invoices/381`, que pertenece a otro cliente. ¿La API debería responder 401, 403 o 404, y por qué?",
+          "Listar 50 pedidos con los nombres de sus clientes toma 51 consultas a la base de datos. ¿Cómo se llama este problema y cómo se corrige?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Layers and Repositories",
+            "es": "Capas y repositorios"
+          },
+          "definition": {
+            "en": "A way to organise a backend: route handlers translate HTTP, services apply business rules, and repositories are the only code that reads and writes storage. A repository hides whether data lives in memory or in a SQL database behind methods such as `findById` and `insert`.",
+            "es": "Una forma de organizar un backend: los manejadores de rutas traducen HTTP, los servicios aplican las reglas del negocio y los repositorios son el único código que lee y escribe el almacenamiento. Un repositorio oculta si los datos viven en memoria o en una base de datos SQL detrás de métodos como `findById` e `insert`."
+          }
+        },
+        {
+          "term": {
+            "en": "Relations and SQL",
+            "es": "Relaciones y SQL"
+          },
+          "definition": {
+            "en": "Links between tables expressed with foreign keys: one-to-many puts the parent id in the child row, many-to-many uses a join table. SQL joins combine related rows in one query; transactions make several changes all-or-nothing.",
+            "es": "Vínculos entre tablas expresados con claves foráneas: uno a muchos pone el id del padre en la fila hija, muchos a muchos usa una tabla de unión. Los joins de SQL combinan filas relacionadas en una sola consulta; las transacciones hacen que varios cambios sean todo o nada."
+          }
+        },
+        {
+          "term": {
+            "en": "Password Hashing",
+            "es": "Hash de contraseñas"
+          },
+          "definition": {
+            "en": "Storing a one-way, salted and deliberately slow hash of a password instead of the password. A random salt per user defeats precomputed tables; algorithms such as bcrypt, argon2 and scrypt make each guess expensive. Login re-hashes the attempt with the stored salt and compares.",
+            "es": "Guardar un hash de una sola vía, con sal y lento a propósito, en lugar de la contraseña. Una sal aleatoria por usuario derrota a las tablas precalculadas; algoritmos como bcrypt, argon2 y scrypt hacen que cada intento sea costoso. Al iniciar sesión se vuelve a calcular el hash del intento con la sal guardada y se compara."
+          }
+        },
+        {
+          "term": {
+            "en": "Sessions and Tokens",
+            "es": "Sesiones y tokens"
+          },
+          "definition": {
+            "en": "Two ways to stay logged in. A session stores state on the server and gives the browser only a random id in a cookie. A token, such as a JWT, carries signed claims (user id, role, expiry) that the server verifies with a secret on each request.",
+            "es": "Dos maneras de mantener la sesión iniciada. Una sesión guarda el estado en el servidor y le da al navegador solo un id aleatorio en una cookie. Un token, como un JWT, lleva datos firmados (id del usuario, rol, vencimiento) que el servidor verifica con un secreto en cada petición."
+          }
+        },
+        {
+          "term": {
+            "en": "Authorization",
+            "es": "Autorización"
+          },
+          "definition": {
+            "en": "Deciding what an authenticated user may do, using roles (broad permissions) and ownership checks (this record belongs to this user). Answer 401 when identity is missing or invalid, 403 when the user is known but not allowed, and 404 to avoid revealing hidden resources.",
+            "es": "Decidir qué puede hacer un usuario autenticado, usando roles (permisos amplios) y comprobaciones de propiedad (este registro pertenece a este usuario). Responde 401 cuando falta la identidad o no es válida, 403 cuando el usuario es conocido pero no tiene permiso, y 404 para no revelar recursos ocultos."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OWASP: Password Storage Cheat Sheet",
+            "es": "OWASP: Guía de almacenamiento de contraseñas"
+          },
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+        },
+        {
+          "label": {
+            "en": "jwt.io: Introduction to JSON Web Tokens",
+            "es": "jwt.io: Introducción a los JSON Web Tokens"
+          },
+          "url": "https://jwt.io/introduction"
+        },
+        {
+          "label": {
+            "en": "OWASP: Authorization Cheat Sheet",
+            "es": "OWASP: Guía de autorización"
+          },
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+        },
+        {
+          "label": {
+            "en": "Node.js: crypto.scrypt",
+            "es": "Node.js: crypto.scrypt"
+          },
+          "url": "https://nodejs.org/api/crypto.html#cryptoscryptpassword-salt-keylen-options-callback"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In a layered backend, where should the rule \"a member may borrow at most 2 books\" live?",
+            "es": "En un backend por capas, ¿dónde debería vivir la regla \"un socio puede pedir como máximo 2 libros\"?"
+          },
+          "options": {
+            "en": [
+              "In the route handler",
+              "In the service",
+              "In the repository",
+              "In the client"
+            ],
+            "es": [
+              "En el manejador de rutas",
+              "En el servicio",
+              "En el repositorio",
+              "En el cliente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Business rules belong in the service, which knows neither HTTP nor storage. That way the rule is reused by every caller and can be tested alone.",
+            "es": "Las reglas del negocio pertenecen al servicio, que no conoce ni HTTP ni el almacenamiento. Así la regla la reutiliza cualquier llamador y se puede probar por separado."
+          }
+        },
+        {
+          "question": {
+            "en": "How is a many-to-many relation between todos and tags usually stored?",
+            "es": "¿Cómo se guarda normalmente una relación muchos a muchos entre tareas y etiquetas?"
+          },
+          "options": {
+            "en": [
+              "A comma-separated `tags` text column in `todos`",
+              "A join table with `todo_id` and `tag_id`",
+              "A `todo_id` column in `tags`",
+              "Two copies of each todo"
+            ],
+            "es": [
+              "Una columna de texto `tags` separada por comas en `todos`",
+              "Una tabla de unión con `todo_id` y `tag_id`",
+              "Una columna `todo_id` en `tags`",
+              "Dos copias de cada tarea"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each link is one row in the join table, with foreign keys to both sides. A single column in either table can only express one-to-many.",
+            "es": "Cada vínculo es una fila en la tabla de unión, con claves foráneas a ambos lados. Una sola columna en cualquiera de las tablas solo puede expresar uno a muchos."
+          }
+        },
+        {
+          "question": {
+            "en": "Why add a random salt to each password before hashing?",
+            "es": "¿Por qué agregar una sal aleatoria a cada contraseña antes del hash?"
+          },
+          "options": {
+            "en": [
+              "To make the hash shorter",
+              "So equal passwords produce different hashes and precomputed tables fail",
+              "So the server can decrypt the password later",
+              "Because bcrypt cannot handle short passwords"
+            ],
+            "es": [
+              "Para que el hash sea más corto",
+              "Para que contraseñas iguales produzcan hashes distintos y fallen las tablas precalculadas",
+              "Para que el servidor pueda descifrar la contraseña después",
+              "Porque bcrypt no maneja contraseñas cortas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Hashes are one-way: nothing is ever decrypted. The salt makes each user's hash unique, so attackers cannot reuse work across users or precompute tables.",
+            "es": "Los hashes son de una sola vía: nunca se descifra nada. La sal hace único el hash de cada usuario, así los atacantes no pueden reutilizar trabajo entre usuarios ni precalcular tablas."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the signature of a JWT guarantee?",
+            "es": "¿Qué garantiza la firma de un JWT?"
+          },
+          "options": {
+            "en": [
+              "That the payload is encrypted",
+              "That the payload was created by someone with the secret and not changed",
+              "That the token can never expire",
+              "That the user's password is correct"
+            ],
+            "es": [
+              "Que el contenido está cifrado",
+              "Que el contenido lo creó alguien con el secreto y no fue modificado",
+              "Que el token nunca vence",
+              "Que la contraseña del usuario es correcta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The signature proves integrity and origin. The payload is only base64url-encoded, so anyone can read it; expiry comes from the `exp` claim.",
+            "es": "La firma prueba la integridad y el origen. El contenido solo está codificado en base64url, así que cualquiera puede leerlo; el vencimiento viene del dato `exp`."
+          }
+        },
+        {
+          "question": {
+            "en": "A request arrives with an expired token. Which status should the API return?",
+            "es": "Llega una petición con un token vencido. ¿Qué código debería devolver la API?"
+          },
+          "options": {
+            "en": [
+              "401 Unauthorized",
+              "403 Forbidden",
+              "404 Not Found",
+              "500 Internal Server Error"
+            ],
+            "es": [
+              "401 Unauthorized",
+              "403 Forbidden",
+              "404 Not Found",
+              "500 Internal Server Error"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "An expired token means the server can no longer confirm who the client is. 401 tells the client to authenticate again; 403 would mean \"known, but not allowed\".",
+            "es": "Un token vencido significa que el servidor ya no puede confirmar quién es el cliente. 401 le indica que vuelva a autenticarse; 403 significaría \"conocido, pero sin permiso\"."
+          }
+        },
+        {
+          "question": {
+            "en": "A handler for `DELETE /notes/:id` checks that the user is logged in and then deletes the note with that id. What is missing?",
+            "es": "Un manejador de `DELETE /notes/:id` revisa que el usuario haya iniciado sesión y luego borra la nota con ese id. ¿Qué falta?"
+          },
+          "options": {
+            "en": [
+              "Nothing, authentication is enough",
+              "An ownership (or role) check that the note belongs to that user",
+              "A Content-Type header",
+              "Converting the id to a string"
+            ],
+            "es": [
+              "Nada, la autenticación es suficiente",
+              "Una comprobación de propiedad (o de rol) de que la nota pertenece a ese usuario",
+              "Un encabezado Content-Type",
+              "Convertir el id en cadena"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Without an ownership check any logged-in user can delete anyone's notes by changing the id: an IDOR vulnerability.",
+            "es": "Sin una comprobación de propiedad, cualquier usuario con sesión puede borrar las notas de otros cambiando el id: una vulnerabilidad IDOR."
+          }
+        }
+      ]
+    },
+    "be-production": {
+      "minutes": 120,
+      "prerequisites": [
+        "be-data-auth"
+      ],
+      "whyItMatters": {
+        "en": "An API that works on your laptop is half the job. Real traffic brings problems your tests never showed: a client that sends a thousand requests a second, a crash that prints a stack trace to users, a slow query hit on every page load, a deploy that forgot an environment variable, a change that silently broke an endpoint nobody re-checked. Production backends handle these with a few standard tools, and every framework and platform builds on them: a middleware pipeline for logging, auth and errors; rate limits; caching with ETags and a server cache; automated tests that call handlers directly; and configuration from the environment with health checks. This module builds each of them in plain JavaScript and combines them in a production-shaped notes API.",
+        "es": "Una API que funciona en tu laptop es la mitad del trabajo. El tráfico real trae problemas que tus pruebas nunca mostraron: un cliente que envía mil peticiones por segundo, una falla que les muestra un rastro de la pila a los usuarios, una consulta lenta que se ejecuta en cada carga de página, un despliegue al que le faltó una variable de entorno, un cambio que rompió en silencio un endpoint que nadie volvió a revisar. Los backends de producción manejan esto con unas pocas herramientas estándar, y todos los frameworks y plataformas se apoyan en ellas: una cadena de middleware para registros, autenticación y errores; límites de peticiones; caché con ETags y una caché en el servidor; pruebas automáticas que llaman directamente a los manejadores; y configuración desde el entorno con chequeos de salud. Este módulo construye cada una en JavaScript puro y las combina en una API de notas con forma de producción."
+      },
+      "objectives": {
+        "en": [
+          "Write middleware that logs, authenticates, guards routes and handles errors, and predict how its order changes behaviour.",
+          "Implement fixed-window and token-bucket rate limiters with an injected clock and answer 429 with Retry-After.",
+          "Use ETags with If-None-Match to answer 304, and put a TTL cache with invalidation in front of slow work.",
+          "Test an API by calling its handlers with fresh state per test, covering errors and boundaries as well as the happy path.",
+          "Load and validate configuration from environment variables, keep secrets out of logs, and expose liveness and readiness checks for a hosting platform."
+        ],
+        "es": [
+          "Escribir middleware que registre, autentique, proteja rutas y maneje errores, y predecir cómo su orden cambia el comportamiento.",
+          "Implementar limitadores de ventana fija y de cubeta de fichas con un reloj inyectado, y responder 429 con Retry-After.",
+          "Usar ETags con If-None-Match para responder 304, y poner una caché con TTL e invalidación delante del trabajo lento.",
+          "Probar una API llamando a sus manejadores con estado nuevo en cada prueba, cubriendo errores y bordes además del camino feliz.",
+          "Cargar y validar la configuración desde variables de entorno, mantener los secretos fuera de los registros y exponer chequeos de vida y de disponibilidad para una plataforma de hosting."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Routers, validation and error responses (module 2)",
+          "Authentication with tokens (module 3)"
+        ],
+        "es": [
+          "Enrutadores, validación y respuestas de error (módulo 2)",
+          "Autenticación con tokens (módulo 3)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Middleware is a pipeline of `(req, res, next)` functions. Each does one job, either calls `next()` or answers, and the order of registration decides which routes it protects. A final error handler turns thrown errors into safe responses.",
+          "Rate limits protect the server and other users. Fixed windows are simple but allow bursts at the edges; token buckets enforce a smooth average. Inject the clock so limits are testable, and share counters across instances.",
+          "ETags let clients revalidate cheaply with 304 Not Modified; a TTL cache saves repeated work in the server. The hard part is invalidation: clear or update the cache whenever the data changes.",
+          "Test handlers directly with fresh state per test, one behaviour per test, including invalid input, missing resources and boundaries. A failing test before a deploy is the cheapest bug you will ever fix.",
+          "Configuration comes from environment variables, validated once at startup; secrets never appear in code or logs. Listen on the platform's PORT, expose liveness and readiness checks, and shut down gracefully on SIGTERM."
+        ],
+        "es": [
+          "El middleware es una cadena de funciones `(req, res, next)`. Cada una hace un trabajo, llama a `next()` o responde, y el orden de registro decide qué rutas protege. Un manejador de errores al final convierte los errores lanzados en respuestas seguras.",
+          "Los límites de peticiones protegen al servidor y a los demás usuarios. Las ventanas fijas son simples pero permiten ráfagas en los bordes; las cubetas de fichas aplican un promedio parejo. Inyecta el reloj para poder probar los límites, y comparte los contadores entre instancias.",
+          "Los ETags permiten que los clientes revaliden barato con 304 Not Modified; una caché con TTL ahorra trabajo repetido en el servidor. Lo difícil es la invalidación: limpia o actualiza la caché cada vez que cambian los datos.",
+          "Prueba los manejadores directamente con estado nuevo en cada prueba, un comportamiento por prueba, incluidos entradas inválidas, recursos inexistentes y bordes. Una prueba que falla antes de desplegar es el error más barato que vas a corregir.",
+          "La configuración viene de variables de entorno, validadas una vez al arrancar; los secretos nunca aparecen en el código ni en los registros. Escucha en el PORT de la plataforma, expone chequeos de vida y de disponibilidad, y apágate de forma ordenada con SIGTERM."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Registering an auth guard after the routes it should protect, or an error handler before the routes whose errors it should catch.",
+          "Calling `Date.now()` directly inside a limiter or cache, which makes behaviour impossible to test deterministically.",
+          "Caching personal responses under a shared key, or forgetting to invalidate the cache after a write.",
+          "Committing `.env` files or printing the whole configuration, secrets included, in startup logs."
+        ],
+        "es": [
+          "Registrar una barrera de autenticación después de las rutas que debería proteger, o un manejador de errores antes de las rutas cuyos errores debería atrapar.",
+          "Llamar a `Date.now()` directamente dentro de un limitador o una caché, lo que hace imposible probar el comportamiento de forma determinista.",
+          "Cachear respuestas personales con una clave compartida, u olvidar invalidar la caché después de una escritura.",
+          "Subir archivos `.env` al repositorio o imprimir toda la configuración, secretos incluidos, en los registros de arranque."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the middleware example, move `requireUser` above the `/public` route and predict the new output before running it.",
+          "Core: add a `timing` middleware to the main example that records how long each request took on the fake clock and sets an `x-response-time` header.",
+          "Core: write a sliding-window limiter (keep the timestamps of the last requests per key) and compare it with the fixed window on the boundary burst.",
+          "Stretch: deploy a tiny Express version of the notes API to a free tier on Render or Railway, with `PORT` and `API_TOKEN` set in the dashboard and `/healthz` as the health check path."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de middleware, mueve `requireUser` por encima de la ruta `/public` y predice la nueva salida antes de ejecutarla.",
+          "Núcleo: agrega al ejemplo principal un middleware `timing` que registre cuánto tardó cada petición según el reloj falso y defina un encabezado `x-response-time`.",
+          "Núcleo: escribe un limitador de ventana deslizante (guarda las marcas de tiempo de las últimas peticiones por clave) y compáralo con la ventana fija en la ráfaga del borde.",
+          "Extensión: despliega una versión pequeña de la API de notas con Express en un plan gratuito de Render o Railway, con `PORT` y `API_TOKEN` definidos en el panel y `/healthz` como ruta del chequeo de salud."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In an Express app, an authentication middleware is added with `app.use(auth)` after `app.get('/admin', ...)`. Is `/admin` protected? Why?",
+          "A client sends `If-None-Match: \"abc123\"` and the current ETag is still `\"abc123\"`. What does the server send back, and what does the client save?",
+          "Why do the rate limiter and the cache in this module take a clock as a parameter instead of calling `Date.now()`?",
+          "Your app reads `process.env.PORT` and gets `'10000'`, and `process.env.DEBUG` gets `'false'`. What goes wrong with `if (process.env.DEBUG)`, and how should configuration be loaded?"
+        ],
+        "es": [
+          "En una app de Express, se agrega un middleware de autenticación con `app.use(auth)` después de `app.get('/admin', ...)`. ¿Queda protegida `/admin`? ¿Por qué?",
+          "Un cliente envía `If-None-Match: \"abc123\"` y el ETag actual sigue siendo `\"abc123\"`. ¿Qué devuelve el servidor y qué se ahorra el cliente?",
+          "¿Por qué el limitador de peticiones y la caché de este módulo reciben un reloj como parámetro en lugar de llamar a `Date.now()`?",
+          "Tu app lee `process.env.PORT` y obtiene `'10000'`, y `process.env.DEBUG` obtiene `'false'`. ¿Qué sale mal con `if (process.env.DEBUG)`, y cómo debería cargarse la configuración?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Middleware",
+            "es": "Middleware"
+          },
+          "definition": {
+            "en": "A function in a request pipeline with the signature `(req, res, next)`. It can read or change the request and response, answer directly, or call `next()` to pass control on. Express identifies error-handling middleware by its four parameters `(err, req, res, next)`.",
+            "es": "Una función dentro de una cadena de procesamiento de peticiones, con la firma `(req, res, next)`. Puede leer o cambiar la petición y la respuesta, responder directamente o llamar a `next()` para pasar el control. Express reconoce el middleware de manejo de errores por sus cuatro parámetros `(err, req, res, next)`."
+          }
+        },
+        {
+          "term": {
+            "en": "Rate Limiting",
+            "es": "Limitación de peticiones"
+          },
+          "definition": {
+            "en": "Capping how many requests a client may make in a period, answering the excess with 429 Too Many Requests and a Retry-After header. Common algorithms are the fixed window, the sliding window and the token bucket.",
+            "es": "Poner un tope a cuántas peticiones puede hacer un cliente en un período, respondiendo el exceso con 429 Too Many Requests y un encabezado Retry-After. Los algoritmos comunes son la ventana fija, la ventana deslizante y la cubeta de fichas."
+          }
+        },
+        {
+          "term": {
+            "en": "Caching",
+            "es": "Caché"
+          },
+          "definition": {
+            "en": "Keeping a copy of a result to avoid recomputing or re-sending it. HTTP caching uses headers such as Cache-Control and ETag with If-None-Match (304 Not Modified); a server cache stores values with a time-to-live (TTL) and must be invalidated when the data changes.",
+            "es": "Guardar una copia de un resultado para no volver a calcularlo ni enviarlo. La caché HTTP usa encabezados como Cache-Control y ETag con If-None-Match (304 Not Modified); una caché en el servidor guarda valores con un tiempo de vida (TTL) y debe invalidarse cuando cambian los datos."
+          }
+        },
+        {
+          "term": {
+            "en": "Testing an API",
+            "es": "Pruebas de una API"
+          },
+          "definition": {
+            "en": "Automated checks that send requests to an API (directly to its handlers or through a library such as Supertest) and assert on the status, headers and body. Good tests are isolated, test one behaviour each, and cover errors and edge cases.",
+            "es": "Comprobaciones automáticas que envían peticiones a una API (directamente a sus manejadores o mediante una biblioteca como Supertest) y verifican el estado, los encabezados y el cuerpo. Las buenas pruebas están aisladas, prueban un comportamiento cada una y cubren errores y casos de borde."
+          }
+        },
+        {
+          "term": {
+            "en": "Deploying and Configuration",
+            "es": "Despliegue y configuración"
+          },
+          "definition": {
+            "en": "Running the app on a server or platform. Code stays the same while configuration (port, database URL, secrets) comes from environment variables, validated at startup. Platforms use health checks (liveness and readiness) and send SIGTERM before replacing an instance.",
+            "es": "Ejecutar la app en un servidor o plataforma. El código no cambia mientras que la configuración (puerto, URL de la base de datos, secretos) viene de variables de entorno, validadas al arrancar. Las plataformas usan chequeos de salud (vida y disponibilidad) y envían SIGTERM antes de reemplazar una instancia."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Express: Using middleware",
+            "es": "Express: Uso de middleware"
+          },
+          "url": "https://expressjs.com/en/guide/using-middleware.html"
+        },
+        {
+          "label": {
+            "en": "MDN: HTTP caching",
+            "es": "MDN: Caché HTTP"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching"
+        },
+        {
+          "label": {
+            "en": "The Twelve-Factor App: Config",
+            "es": "The Twelve-Factor App: Configuración"
+          },
+          "url": "https://12factor.net/config"
+        },
+        {
+          "label": {
+            "en": "Node.js: Test runner (node:test)",
+            "es": "Node.js: Ejecutor de pruebas (node:test)"
+          },
+          "url": "https://nodejs.org/api/test.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A middleware neither calls `next()` nor sends a response. What does the client experience?",
+            "es": "Un middleware no llama a `next()` ni envía una respuesta. ¿Qué experimenta el cliente?"
+          },
+          "options": {
+            "en": [
+              "An automatic 404",
+              "An automatic 500",
+              "The request hangs until it times out",
+              "The next middleware runs anyway"
+            ],
+            "es": [
+              "Un 404 automático",
+              "Un 500 automático",
+              "La petición queda colgada hasta que se agota el tiempo",
+              "El siguiente middleware se ejecuta de todos modos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Nothing moves the pipeline forward and nothing answers, so the connection stays open until a timeout. Every middleware must either call `next()` or respond.",
+            "es": "Nada hace avanzar la cadena y nada responde, así que la conexión queda abierta hasta que se agota el tiempo. Cada middleware debe llamar a `next()` o responder."
+          }
+        },
+        {
+          "question": {
+            "en": "Which status code tells a client it has sent too many requests?",
+            "es": "¿Qué código de estado le indica a un cliente que envió demasiadas peticiones?"
+          },
+          "options": {
+            "en": [
+              "403",
+              "409",
+              "429",
+              "503"
+            ],
+            "es": [
+              "403",
+              "409",
+              "429",
+              "503"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "429 Too Many Requests, usually with a Retry-After header. 503 means the server as a whole is unavailable.",
+            "es": "429 Too Many Requests, normalmente con un encabezado Retry-After. 503 significa que el servidor completo no está disponible."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the main weakness of a fixed-window rate limiter?",
+            "es": "¿Cuál es la principal debilidad de un limitador de ventana fija?"
+          },
+          "options": {
+            "en": [
+              "It needs a database",
+              "It allows up to twice the limit in a short burst around a window boundary",
+              "It cannot tell clients apart",
+              "It never resets"
+            ],
+            "es": [
+              "Necesita una base de datos",
+              "Permite hasta el doble del límite en una ráfaga corta alrededor del borde de una ventana",
+              "No puede distinguir a los clientes",
+              "Nunca se reinicia"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A client can use its full limit at the end of one window and again at the start of the next. Sliding windows and token buckets smooth this out.",
+            "es": "Un cliente puede usar todo su límite al final de una ventana y otra vez al comienzo de la siguiente. Las ventanas deslizantes y las cubetas de fichas suavizan esto."
+          }
+        },
+        {
+          "question": {
+            "en": "The server receives `If-None-Match` equal to the current ETag. What should it answer?",
+            "es": "El servidor recibe `If-None-Match` igual al ETag actual. ¿Qué debería responder?"
+          },
+          "options": {
+            "en": [
+              "200 with the full body",
+              "204 No Content",
+              "304 Not Modified without a body",
+              "412 Precondition Failed"
+            ],
+            "es": [
+              "200 con el cuerpo completo",
+              "204 No Content",
+              "304 Not Modified sin cuerpo",
+              "412 Precondition Failed"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The client's copy is still current, so 304 tells it to reuse that copy and no body is sent.",
+            "es": "La copia del cliente sigue vigente, así que 304 le indica que la reutilice y no se envía cuerpo."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should each test create a fresh instance of the API or database?",
+            "es": "¿Por qué cada prueba debería crear una instancia nueva de la API o de la base de datos?"
+          },
+          "options": {
+            "en": [
+              "It makes tests run faster",
+              "So tests do not depend on each other's data or order",
+              "Because handlers cannot be called twice",
+              "To avoid writing assertions"
+            ],
+            "es": [
+              "Hace que las pruebas corran más rápido",
+              "Para que las pruebas no dependan de los datos ni del orden de las demás",
+              "Porque los manejadores no se pueden llamar dos veces",
+              "Para no tener que escribir verificaciones"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Shared state lets one test's leftovers change another's result, so tests pass or fail depending on order. Isolation makes each result trustworthy.",
+            "es": "El estado compartido permite que lo que deja una prueba cambie el resultado de otra, y las pruebas pasan o fallan según el orden. El aislamiento hace confiable cada resultado."
+          }
+        },
+        {
+          "question": {
+            "en": "On a hosting platform, where should the database password come from?",
+            "es": "En una plataforma de hosting, ¿de dónde debería venir la contraseña de la base de datos?"
+          },
+          "options": {
+            "en": [
+              "A constant in `server.js`",
+              "A `.env` file committed to the repository",
+              "An environment variable set in the platform's settings",
+              "A query parameter on each request"
+            ],
+            "es": [
+              "Una constante en `server.js`",
+              "Un archivo `.env` subido al repositorio",
+              "Una variable de entorno definida en la configuración de la plataforma",
+              "Un parámetro de consulta en cada petición"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Secrets belong in the environment, managed by the platform, so they never appear in the code, the repository history or the URLs.",
+            "es": "Los secretos van en el entorno, administrados por la plataforma, para que nunca aparezcan en el código, en el historial del repositorio ni en las URL."
           }
         }
       ]
