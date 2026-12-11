@@ -14,7 +14,8 @@
   "networks",
   "javascript",
   "data-analysis",
-  "c"
+  "c",
+  "cpp"
  ],
  "sequence": [
   "python-first-programs",
@@ -104,7 +105,11 @@
   "c-basics",
   "c-arrays-strings",
   "c-pointers",
-  "c-structs-files"
+  "c-structs-files",
+  "cpp-basics",
+  "cpp-classes",
+  "cpp-memory",
+  "cpp-stl"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -194,7 +199,11 @@
   "c-basics": "c",
   "c-arrays-strings": "c",
   "c-pointers": "c",
-  "c-structs-files": "c"
+  "c-structs-files": "c",
+  "cpp-basics": "cpp",
+  "cpp-classes": "cpp",
+  "cpp-memory": "cpp",
+  "cpp-stl": "cpp"
  },
  "modules": [
   {
@@ -1686,6 +1695,74 @@
    "es": {
     "title": "Structs y programas reales",
     "description": "Todo junto: structs y typedef para modelar registros, arreglos de structs ordenados con qsort y buscados con bsearch, una lista enlazada construida con nodos reservados con malloc, enums con switch para estados y comandos, y un programa completo que interpreta texto con sscanf, lo valida y escribe un reporte a través de un FILE *."
+   }
+  },
+  {
+   "id": "cpp-basics",
+   "title": "From C to C++",
+   "description": "What C++ adds on top of C for everyday code: iostream and std::string instead of printf and char arrays, references as safer aliases than pointers, function overloading and default arguments, auto and range-based for loops, and namespaces and const to keep large programs organised and correct.",
+   "difficulty": "intermediate",
+   "topics": [
+    "iostream and std::string",
+    "References vs Pointers",
+    "Overloading and Default Arguments",
+    "auto and Range-based for",
+    "Namespaces and const"
+   ],
+   "es": {
+    "title": "De C a C++",
+    "description": "Lo que C++ agrega sobre C para el código de todos los días: iostream y std::string en lugar de printf y arreglos de char, las referencias como alias más seguros que los punteros, la sobrecarga de funciones y los argumentos por defecto, auto y los ciclos for de rango, y los espacios de nombres y const para mantener ordenados y correctos los programas grandes."
+   }
+  },
+  {
+   "id": "cpp-classes",
+   "title": "Classes and Objects",
+   "description": "Object-oriented C++: classes that bundle data with behaviour, constructors and member initialiser lists, encapsulation with private data and const getters, operator overloading for value types that read like built-ins, and inheritance with virtual functions, override and virtual destructors for run-time polymorphism.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Classes and Objects",
+    "Constructors and Initialiser Lists",
+    "Encapsulation",
+    "Operator Overloading",
+    "Inheritance and Virtual Functions"
+   ],
+   "es": {
+    "title": "Clases y objetos",
+    "description": "C++ orientado a objetos: clases que juntan datos con comportamiento, constructores y listas de inicialización de miembros, encapsulamiento con datos privados y getters const, sobrecarga de operadores para tipos de valor que se leen como los nativos, y herencia con funciones virtuales, override y destructores virtuales para el polimorfismo en tiempo de ejecución."
+   }
+  },
+  {
+   "id": "cpp-memory",
+   "title": "Memory the Modern Way",
+   "description": "How modern C++ manages memory without leaks: the stack and the heap with new and delete (and why raw new is avoided), RAII and destructors that release resources automatically, std::unique_ptr for single ownership, std::shared_ptr and use_count for shared ownership, and copy versus move semantics with the rule of 0, 3 and 5 and std::move.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Stack, Heap, new and delete",
+    "RAII and Destructors",
+    "std::unique_ptr",
+    "std::shared_ptr",
+    "Copy and Move Semantics"
+   ],
+   "es": {
+    "title": "La memoria al estilo moderno",
+    "description": "Cómo el C++ moderno administra la memoria sin fugas: la pila y el heap con new y delete (y por qué se evita el new directo), RAII y los destructores que liberan recursos automáticamente, std::unique_ptr para un solo dueño, std::shared_ptr y use_count para dueños compartidos, y la semántica de copia frente a la de movimiento con la regla de 0, 3 y 5 y std::move."
+   }
+  },
+  {
+   "id": "cpp-stl",
+   "title": "The Standard Library",
+   "description": "The tools that make C++ productive: std::vector and how it grows, the ordered containers std::map and std::set, iterators and the <algorithm> library (sort, find_if, count_if, accumulate, transform), lambdas with value and reference captures, and function and class templates that let one piece of code work for many types.",
+   "difficulty": "intermediate",
+   "topics": [
+    "std::vector",
+    "std::map and std::set",
+    "Iterators and Algorithms",
+    "Lambdas",
+    "Templates"
+   ],
+   "es": {
+    "title": "La biblioteca estándar",
+    "description": "Las herramientas que hacen productivo a C++: std::vector y cómo crece, los contenedores ordenados std::map y std::set, los iteradores y la biblioteca <algorithm> (sort, find_if, count_if, accumulate, transform), las lambdas con capturas por valor y por referencia, y las plantillas de funciones y de clases que permiten que un mismo código sirva para muchos tipos."
    }
   }
  ]

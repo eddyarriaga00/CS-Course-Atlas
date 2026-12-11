@@ -100,6 +100,12 @@
    "type": "playlist",
    "title": "C Programming",
    "channel": "Neso Academy"
+  },
+  "cpp": {
+   "id": "PLlrATfBNZ98dudnM48yfGUldqGD0S4FFb",
+   "type": "playlist",
+   "title": "C++",
+   "channel": "The Cherno"
   }
  },
  "modules": {
@@ -3822,6 +3828,166 @@
      "type": "video",
      "title": "File Access Basics | C Programming Tutorial",
      "channel": "Portfolio Courses"
+    }
+   }
+  },
+  "cpp-basics": {
+   "series": {
+    "id": "PL43pGnjiVwgQHLPnuH9ch-LhZdwckM8Tq",
+    "type": "playlist",
+    "title": "C++ for beginners",
+    "channel": "CodeBeauty"
+   },
+   "topics": {
+    "iostream and std::string": {
+     "id": "ijIxcB9qjaU",
+     "type": "video",
+     "title": "How Strings Work in C++ (and how to use them)",
+     "channel": "The Cherno"
+    },
+    "References vs Pointers": {
+     "id": "IzoFn3dfsPA",
+     "type": "video",
+     "title": "REFERENCES in C++",
+     "channel": "The Cherno"
+    },
+    "Overloading and Default Arguments": {
+     "id": "5OUttXvf6hw",
+     "type": "video",
+     "title": "C++ FUNCTIONS (2025) - What is function overloading? PROGRAMMING TUTORIAL",
+     "channel": "CodeBeauty"
+    },
+    "auto and Range-based for": {
+     "id": "2vOPEuiGXVo",
+     "type": "video",
+     "title": "The \"auto\" keyword in C++",
+     "channel": "The Cherno"
+    },
+    "Namespaces and const": {
+     "id": "ts1Eek5w7ZA",
+     "type": "video",
+     "title": "Namespaces in C++",
+     "channel": "The Cherno"
+    }
+   }
+  },
+  "cpp-classes": {
+   "series": {
+    "id": "PLvv0ScY6vfd8j-tlhYVPYgiIyXduu6m-L",
+    "type": "playlist",
+    "title": "The C++ Programming Language",
+    "channel": "Mike Shah"
+   },
+   "topics": {
+    "Classes and Objects": {
+     "id": "2BP8NhxjrO0",
+     "type": "video",
+     "title": "CLASSES in C++",
+     "channel": "The Cherno"
+    },
+    "Constructors and Initialiser Lists": {
+     "id": "1nfuYMXjZsA",
+     "type": "video",
+     "title": "Member Initializer Lists in C++ (Constructor Initializer List)",
+     "channel": "The Cherno"
+    },
+    "Encapsulation": {
+     "id": "5_GQw06deQg",
+     "type": "video",
+     "title": "C++ GETTERS & SETTERS explained easy 🔒",
+     "channel": "Bro Code"
+    },
+    "Operator Overloading": {
+     "id": "mS9755gF66w",
+     "type": "video",
+     "title": "OPERATORS and OPERATOR OVERLOADING in C++",
+     "channel": "The Cherno"
+    },
+    "Inheritance and Virtual Functions": {
+     "id": "oIV2KchSyGQ",
+     "type": "video",
+     "title": "Virtual Functions in C++",
+     "channel": "The Cherno"
+    }
+   }
+  },
+  "cpp-memory": {
+   "series": {
+    "id": "PLHTh1InhhwT4TJaHBVWzvBOYhp27UO7mI",
+    "type": "playlist",
+    "title": "CppCon 2021 - Back To Basics",
+    "channel": "CppCon"
+   },
+   "topics": {
+    "Stack, Heap, new and delete": {
+     "id": "wJ1L2nSIV1s",
+     "type": "video",
+     "title": "Stack vs Heap Memory in C++",
+     "channel": "The Cherno"
+    },
+    "RAII and Destructors": {
+     "id": "Rfu06XAhx90",
+     "type": "video",
+     "title": "Back to Basics:  RAII in C++ - Andre Kostur - CppCon 2022",
+     "channel": "CppCon"
+    },
+    "std::unique_ptr": {
+     "id": "UOB7-B2MfwA",
+     "type": "video",
+     "title": "SMART POINTERS in C++ (std::unique_ptr, std::shared_ptr, std::weak_ptr)",
+     "channel": "The Cherno"
+    },
+    "std::shared_ptr": {
+     "id": "xGDLkt-jBJ4",
+     "type": "video",
+     "title": "CppCon 2019: Arthur O'Dwyer “Back to Basics: Smart Pointers”",
+     "channel": "CppCon"
+    },
+    "Copy and Move Semantics": {
+     "id": "ehMg6zvXuMY",
+     "type": "video",
+     "title": "Move Semantics in C++",
+     "channel": "The Cherno"
+    }
+   }
+  },
+  "cpp-stl": {
+   "series": {
+    "id": "PLHTh1InhhwT6NbFOtrjCep42dSNstruLx",
+    "type": "playlist",
+    "title": "CppCon 2023 - Back To Basics",
+    "channel": "CppCon"
+   },
+   "topics": {
+    "std::vector": {
+     "id": "PocJ5jXv8No",
+     "type": "video",
+     "title": "Dynamic Arrays in C++ (std::vector)",
+     "channel": "The Cherno"
+    },
+    "std::map and std::set": {
+     "id": "KiB0vRi2wlc",
+     "type": "video",
+     "title": "Maps in C++ (std::map and std::unordered_map)",
+     "channel": "The Cherno"
+    },
+    "Iterators and Algorithms": {
+     "id": "tXUXl_RzkAk",
+     "type": "video",
+     "title": "Back to Basics: Classic STL - Bob Steagall - CppCon 2021",
+     "channel": "CppCon"
+    },
+    "Lambdas": {
+     "id": "mWgmBBz0y8c",
+     "type": "video",
+     "title": "Lambdas in C++",
+     "channel": "The Cherno"
+    },
+    "Templates": {
+     "id": "I-hZkUa9mIs",
+     "type": "video",
+     "title": "Templates in C++",
+     "channel": "The Cherno"
     }
    }
   }

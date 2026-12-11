@@ -8554,5 +8554,333 @@
     "es": "La numeración empieza en 0, un valor explícito la reinicia y cada nombre posterior es el valor anterior más 1. `LARGE` no tiene caso propio, así que va a `default`."
    }
   }
+ ],
+ "cpp-basics": [
+  {
+   "id": "reference-alias",
+   "lang": "predict",
+   "codeLang": "cpp",
+   "title": {
+    "en": "References are aliases",
+    "es": "Las referencias son alias"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <iostream>\n\nvoid bump(int& r) { r += 10; }\nvoid bump_copy(int v) { v += 10; std::cout << v << '\\n'; }\n\nint main() {\n    int a = 1;\n    int& b = a;\n    b = 5;\n    std::cout << a << '\\n';\n    bump(a);\n    bump_copy(a);\n    std::cout << a << '\\n';\n    int c = 100;\n    b = c;\n    c = 0;\n    std::cout << a << ' ' << b << ' ' << c << '\\n';\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "5\n25\n15\n100 100 0\n",
+   "hint": {
+    "en": "`b` is another name for `a`. `bump` changes the caller's variable, `bump_copy` only its copy (and prints it). `b = c` copies a value; it never re-binds `b`.",
+    "es": "`b` es otro nombre de `a`. `bump` cambia la variable de quien llama, `bump_copy` solo su copia (y la imprime). `b = c` copia un valor; nunca vuelve a enlazar `b`."
+   }
+  },
+  {
+   "id": "overload-pick",
+   "lang": "predict",
+   "codeLang": "cpp",
+   "title": {
+    "en": "Which overload?",
+    "es": "¿Qué sobrecarga?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <iostream>\n#include <string>\n\nstd::string f(int)                { return \"int\"; }\nstd::string f(double)             { return \"double\"; }\nstd::string f(const std::string&) { return \"string\"; }\nint g(int a, int b = 2, int c = 3) { return a * 100 + b * 10 + c; }\n\nint main() {\n    std::cout << f(7) << '\\n';\n    std::cout << f(7.0) << '\\n';\n    std::cout << f('7') << '\\n';\n    std::cout << f(std::string(\"7\")) << '\\n';\n    std::cout << g(1) << ' ' << g(1, 5) << ' ' << g(1, 5, 9) << '\\n';\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "int\ndouble\nint\nstring\n123 153 159\n",
+   "hint": {
+    "en": "A `char` promotes to `int`, which beats converting to `double`. Default arguments fill the parameters from the right: `g(1)` is `g(1, 2, 3)`.",
+    "es": "Un `char` se promueve a `int`, lo cual le gana a convertirlo a `double`. Los argumentos por defecto se llenan desde la derecha: `g(1)` es `g(1, 2, 3)`."
+   }
+  },
+  {
+   "id": "range-for-copy",
+   "lang": "predict",
+   "codeLang": "cpp",
+   "title": {
+    "en": "auto or auto&",
+    "es": "auto o auto&"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> v = {1, 2, 3};\n    for (auto x : v) { x *= 10; std::cout << x << '\\n'; }\n    std::cout << v[0] << ' ' << v[1] << ' ' << v[2] << '\\n';\n    for (auto& x : v) x *= 10;\n    std::cout << v[0] << ' ' << v[1] << ' ' << v[2] << '\\n';\n    int sum = 0;\n    for (const auto& x : v) sum += x;\n    std::cout << sum << '\\n';\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "10\n20\n30\n1 2 3\n10 20 30\n60\n",
+   "hint": {
+    "en": "The first loop prints the changed copies but leaves the vector alone. The second loop changes the real elements.",
+    "es": "El primer ciclo imprime las copias cambiadas pero deja el vector igual. El segundo ciclo cambia los elementos reales."
+   }
+  },
+  {
+   "id": "string-ops",
+   "lang": "predict",
+   "codeLang": "cpp",
+   "title": {
+    "en": "std::string operations",
+    "es": "Operaciones con std::string"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string s = \"data\";\n    std::string t = s;\n    t += \"base\";\n    std::cout << s << ' ' << t << '\\n';\n    std::cout << t.size() << ' ' << t.find(\"base\") << '\\n';\n    std::cout << t.substr(2, 3) << '\\n';\n    std::cout << (s < t) << (s == \"data\") << '\\n';\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "data database\n8 4\ntab\n11\n",
+   "hint": {
+    "en": "`t = s` makes an independent copy. `find` returns the index where the text starts, `substr(2, 3)` takes 3 characters from index 2, and `bool` prints as 1 or 0.",
+    "es": "`t = s` crea una copia independiente. `find` devuelve el índice donde empieza el texto, `substr(2, 3)` toma 3 caracteres desde el índice 2, y un `bool` se imprime como 1 o 0."
+   }
+  }
+ ],
+ "cpp-classes": [
+  {
+   "id": "construction-order",
+   "lang": "predict",
+   "codeLang": "cpp",
+   "title": {
+    "en": "Construction and destruction order",
+    "es": "Orden de construcción y destrucción"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <iostream>\n\nstruct Part {\n    char name;\n    explicit Part(char n) : name(n) { std::cout << \"make \" << name << '\\n'; }\n    ~Part() { std::cout << \"drop \" << name << '\\n'; }\n};\n\nstruct Frame {\n    Frame() { std::cout << \"frame\\n\"; }\n    ~Frame() { std::cout << \"~frame\\n\"; }\n};\n\nstruct Bike : Frame {\n    Part wheel{'w'};\n    Part seat{'s'};\n    Bike() { std::cout << \"bike ready\\n\"; }\n    ~Bike() { std::cout << \"~bike\\n\"; }\n};\n\nint main() {\n    Bike b;\n    std::cout << \"riding\\n\";\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "frame\nmake w\nmake s\nbike ready\nriding\n~bike\ndrop s\ndrop w\n~frame\n",
+   "hint": {
+    "en": "Base class first, then members in declaration order, then the constructor body. Destruction is the exact reverse.",
+    "es": "Primero la clase base, luego los miembros en orden de declaración y al final el cuerpo del constructor. La destrucción es exactamente al revés."
+   }
+  },
+  {
+   "id": "virtual-or-not",
+   "lang": "predict",
+   "codeLang": "cpp",
+   "title": {
+    "en": "Virtual or not",
+    "es": "Virtual o no"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <iostream>\n\nstruct Animal {\n    virtual ~Animal() = default;\n    virtual const char* sound() const { return \"...\"; }\n    const char* kind() const { return \"animal\"; }\n};\n\nstruct Dog : Animal {\n    const char* sound() const override { return \"woof\"; }\n    const char* kind() const { return \"dog\"; }\n};\n\nint main() {\n    Dog d;\n    Animal& ref = d;\n    Animal copy = d;\n    std::cout << d.sound() << ' ' << d.kind() << '\\n';\n    std::cout << ref.sound() << ' ' << ref.kind() << '\\n';\n    std::cout << copy.sound() << ' ' << copy.kind() << '\\n';\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "woof dog\nwoof animal\n... animal\n",
+   "hint": {
+    "en": "Through a reference, `virtual` functions use the real object and non-virtual ones use the reference type. `Animal copy = d;` copies only the `Animal` part (slicing).",
+    "es": "A través de una referencia, las funciones `virtual` usan el objeto real y las no virtuales usan el tipo de la referencia. `Animal copy = d;` copia solo la parte `Animal` (rebanado)."
+   }
+  },
+  {
+   "id": "operator-precedence",
+   "lang": "predict",
+   "codeLang": "cpp",
+   "title": {
+    "en": "Overloaded operators keep their precedence",
+    "es": "Los operadores sobrecargados conservan su precedencia"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <iostream>\n\nstruct Vec {\n    int x, y;\n    Vec operator+(Vec o) const { return {x + o.x, y + o.y}; }\n    Vec operator*(int k) const { return {x * k, y * k}; }\n    bool operator==(Vec o) const { return x == o.x && y == o.y; }\n};\n\nstd::ostream& operator<<(std::ostream& out, Vec v) {\n    return out << '(' << v.x << ',' << v.y << ')';\n}\n\nint main() {\n    Vec a{1, 2}, b{3, -1};\n    std::cout << a + b << '\\n';\n    std::cout << a + b * 2 << '\\n';\n    std::cout << (a + b) * 2 << '\\n';\n    std::cout << (a * 3 == Vec{3, 6}) << '\\n';\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "(4,1)\n(7,0)\n(8,2)\n1\n",
+   "hint": {
+    "en": "Overloading does not change precedence: `a + b * 2` multiplies first. `bool` prints as 1 or 0.",
+    "es": "Sobrecargar no cambia la precedencia: `a + b * 2` multiplica primero. Un `bool` se imprime como 1 o 0."
+   }
+  },
+  {
+   "id": "encapsulated-counter",
+   "lang": "predict",
+   "codeLang": "cpp",
+   "title": {
+    "en": "A counter that guards its limit",
+    "es": "Un contador que cuida su límite"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <iostream>\n\nclass Counter {\npublic:\n    explicit Counter(int max) : max_(max) {}\n    bool tick() {\n        if (value_ == max_) return false;\n        ++value_;\n        return true;\n    }\n    int value() const { return value_; }\nprivate:\n    int value_ = 0;\n    int max_;\n};\n\nint main() {\n    Counter c(3);\n    int ok = 0;\n    for (int i = 0; i < 5; ++i)\n        if (c.tick()) ++ok;\n    std::cout << ok << ' ' << c.value() << '\\n';\n    Counter d = c;\n    d.tick();\n    std::cout << c.value() << ' ' << d.value() << '\\n';\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "3 3\n3 3\n",
+   "hint": {
+    "en": "`tick` refuses once the value reaches the maximum. Copying a `Counter` copies its value and its maximum.",
+    "es": "`tick` se niega cuando el valor llega al máximo. Copiar un `Counter` copia su valor y su máximo."
+   }
+  }
+ ],
+ "cpp-memory": [
+  {
+   "id": "scope-order",
+   "lang": "predict",
+   "codeLang": "cpp",
+   "title": {
+    "en": "When are objects destroyed?",
+    "es": "¿Cuándo se destruyen los objetos?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <iostream>\n#include <memory>\n\nstruct Noisy {\n    int id;\n    explicit Noisy(int i) : id(i) { std::cout << \"+\" << id << '\\n'; }\n    ~Noisy() { std::cout << \"-\" << id << '\\n'; }\n};\n\nint main() {\n    Noisy a(1);\n    {\n        Noisy b(2);\n        auto c = std::make_unique<Noisy>(3);\n    }\n    auto d = std::make_unique<Noisy>(4);\n    std::cout << \"end\\n\";\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "+1\n+2\n+3\n-3\n-2\n+4\nend\n-4\n-1\n",
+   "hint": {
+    "en": "Objects in the inner block die at its closing brace, in reverse order. The rest die at the end of `main`, also in reverse order, after \"end\" is printed.",
+    "es": "Los objetos del bloque interior mueren en su llave de cierre, en orden inverso. El resto muere al final de `main`, también en orden inverso, después de imprimir \"end\"."
+   }
+  },
+  {
+   "id": "use-count",
+   "lang": "predict",
+   "codeLang": "cpp",
+   "title": {
+    "en": "Counting shared owners",
+    "es": "Contar dueños compartidos"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <iostream>\n#include <memory>\n\nint main() {\n    auto p = std::make_shared<int>(10);\n    auto q = p;\n    std::cout << p.use_count() << '\\n';\n    {\n        auto r = q;\n        *r += 5;\n        std::cout << p.use_count() << ' ' << *p << '\\n';\n    }\n    q.reset();\n    std::cout << p.use_count() << ' ' << (q ? \"q set\" : \"q empty\") << '\\n';\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "2\n3 15\n1 q empty\n",
+   "hint": {
+    "en": "Every copy of a `shared_ptr` is an owner. `r` exists only inside the block, and `q.reset()` removes `q` as an owner. All of them point to the same int.",
+    "es": "Cada copia de un `shared_ptr` es un dueño. `r` solo existe dentro del bloque, y `q.reset()` quita a `q` como dueño. Todos apuntan al mismo int."
+   }
+  },
+  {
+   "id": "unique-move",
+   "lang": "predict",
+   "codeLang": "cpp",
+   "title": {
+    "en": "Moving a unique_ptr",
+    "es": "Mover un unique_ptr"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <iostream>\n#include <memory>\n#include <utility>\n\nstd::unique_ptr<int> take(std::unique_ptr<int> p) {\n    *p *= 2;\n    return p;\n}\n\nint main() {\n    auto a = std::make_unique<int>(21);\n    auto b = std::move(a);\n    std::cout << (a ? \"a has it\" : \"a is empty\") << '\\n';\n    b = take(std::move(b));\n    std::cout << *b << '\\n';\n    b.reset();\n    std::cout << (b == nullptr) << '\\n';\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "a is empty\n42\n1\n",
+   "hint": {
+    "en": "After a move the source is null. `take` receives ownership, doubles the value and returns ownership. `bool` prints as 1 or 0.",
+    "es": "Después de un movimiento la fuente es nula. `take` recibe la propiedad, duplica el valor y devuelve la propiedad. Un `bool` se imprime como 1 o 0."
+   }
+  },
+  {
+   "id": "copy-or-move",
+   "lang": "predict",
+   "codeLang": "cpp",
+   "title": {
+    "en": "Copy or move?",
+    "es": "¿Copia o movimiento?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <iostream>\n#include <utility>\n\nstruct Box {\n    int v;\n    explicit Box(int x) : v(x) {}\n    Box(const Box& o) : v(o.v) { std::cout << \"copy\\n\"; }\n    Box(Box&& o) noexcept : v(o.v) { o.v = 0; std::cout << \"move\\n\"; }\n};\n\nint main() {\n    Box a(7);\n    Box b = a;\n    Box c = std::move(a);\n    std::cout << a.v << ' ' << b.v << ' ' << c.v << '\\n';\n    Box d = std::move(b);\n    std::cout << b.v << ' ' << d.v << '\\n';\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "copy\nmove\n0 7 7\nmove\n0 7\n",
+   "hint": {
+    "en": "A named object is copied; `std::move` selects the move constructor, which here zeroes the source.",
+    "es": "Un objeto con nombre se copia; `std::move` elige el constructor de movimiento, que aquí pone la fuente en cero."
+   }
+  }
+ ],
+ "cpp-stl": [
+  {
+   "id": "map-brackets",
+   "lang": "predict",
+   "codeLang": "cpp",
+   "title": {
+    "en": "map counting and the [] trap",
+    "es": "Contar con map y la trampa de []"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <iostream>\n#include <map>\n#include <string>\n\nint main() {\n    std::map<std::string, int> m;\n    for (std::string w : {\"b\", \"a\", \"c\", \"a\", \"b\", \"a\"}) ++m[w];\n    for (const auto& [k, v] : m) std::cout << k << v << '\\n';\n    std::cout << m.size() << ' ';\n    if (m[\"z\"] == 0) std::cout << m.size() << '\\n';\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "a3\nb2\nc1\n3 4\n",
+   "hint": {
+    "en": "A map iterates in key order. Reading `m[\"z\"]` inserts a new entry before the comparison, so the size changes between the two prints.",
+    "es": "Un map se recorre en orden de clave. Leer `m[\"z\"]` inserta una entrada nueva antes de la comparación, así que el tamaño cambia entre las dos impresiones."
+   }
+  },
+  {
+   "id": "lambda-capture",
+   "lang": "predict",
+   "codeLang": "cpp",
+   "title": {
+    "en": "Captured by value or by reference",
+    "es": "Capturado por valor o por referencia"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <iostream>\n\nint main() {\n    int n = 1;\n    auto by_value = [n]() { return n * 10; };\n    auto by_ref = [&n]() { return n * 10; };\n    n = 5;\n    std::cout << by_value() << ' ' << by_ref() << '\\n';\n    auto counter = [c = 0]() mutable { return ++c; };\n    counter();\n    counter();\n    std::cout << counter() << '\\n';\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "10 50\n3\n",
+   "hint": {
+    "en": "`[n]` copied 1 when the lambda was created; `[&n]` reads the current value. The `mutable` counter keeps its own `c` between calls.",
+    "es": "`[n]` copió 1 cuando se creó la lambda; `[&n]` lee el valor actual. El contador `mutable` conserva su propia `c` entre llamadas."
+   }
+  },
+  {
+   "id": "sort-and-search",
+   "lang": "predict",
+   "codeLang": "cpp",
+   "title": {
+    "en": "Sort, then search",
+    "es": "Ordenar y luego buscar"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <algorithm>\n#include <iostream>\n#include <numeric>\n#include <vector>\n\nint main() {\n    std::vector<int> v = {5, 3, 8, 1, 9, 2};\n    std::sort(v.begin(), v.end());\n    std::cout << v.front() << ' ' << v.back() << '\\n';\n    auto it = std::find_if(v.begin(), v.end(), [](int x) { return x > 4; });\n    std::cout << *it << ' ' << (it - v.begin()) << '\\n';\n    std::cout << std::count_if(v.begin(), v.end(), [](int x) { return x % 2 == 1; }) << '\\n';\n    std::cout << std::accumulate(v.begin(), v.begin() + 3, 100) << '\\n';\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "1 9\n5 3\n4\n106\n",
+   "hint": {
+    "en": "After sorting the vector is 1 2 3 5 8 9. `find_if` returns the first match; subtracting `begin()` gives its index. `accumulate` starts from 100.",
+    "es": "Después de ordenar, el vector es 1 2 3 5 8 9. `find_if` devuelve la primera coincidencia; restar `begin()` da su índice. `accumulate` empieza en 100."
+   }
+  },
+  {
+   "id": "set-and-template",
+   "lang": "predict",
+   "codeLang": "cpp",
+   "title": {
+    "en": "A set and a template",
+    "es": "Un set y una plantilla"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <iostream>\n#include <set>\n\ntemplate <typename T>\nT twice(T x) { return x + x; }\n\nint main() {\n    std::set<int> s = {4, 1, 4, 3, 1};\n    std::cout << s.size() << ':';\n    for (int x : s) std::cout << ' ' << x;\n    std::cout << '\\n';\n    std::cout << twice(21) << ' ' << twice(1.5) << '\\n';\n    std::cout << *s.begin() + *s.rbegin() << '\\n';\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "3: 1 3 4\n42 3\n5\n",
+   "hint": {
+    "en": "A set drops duplicates and sorts. `twice` is instantiated for `int` and for `double`. `*s.begin()` is the smallest element and `*s.rbegin()` the largest.",
+    "es": "Un set elimina duplicados y ordena. `twice` se instancia para `int` y para `double`. `*s.begin()` es el elemento más pequeño y `*s.rbegin()` el más grande."
+   }
+  }
  ]
 }

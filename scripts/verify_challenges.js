@@ -132,16 +132,21 @@ for (const [moduleId, list] of Object.entries(data)) {
     if (ch.lang === 'predict') {
       // Predict-the-output: the recorded answer must be exactly what the program prints when really run.
       if (!ch.code || !ch.solution) { errors.push(`${where}: needs code and solution`); continue; }
-      if (ch.codeLang !== 'java' && ch.codeLang !== 'c') { errors.push(`${where}: unsupported codeLang ${ch.codeLang}`); continue; }
+      if (!['java', 'c', 'cpp'].includes(ch.codeLang)) { errors.push(`${where}: unsupported codeLang ${ch.codeLang}`); continue; }
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), `atlas-${ch.codeLang}-`));
       let r;
       if (ch.codeLang === 'java') {
         fs.writeFileSync(path.join(dir, 'Main.java'), ch.code);
         r = spawnSync('java', ['Main.java'], { cwd: dir, encoding: 'utf8', timeout: 60000 });
-      } else {
+      } else if (ch.codeLang === 'c') {
         // C: the same strict build as the course examples (C17, warnings are errors), then run it.
         fs.writeFileSync(path.join(dir, 'prog.c'), ch.code);
         r = spawnSync('gcc', ['-std=c17', '-O0', '-Wall', '-Wextra', '-Werror', '-o', 'prog', 'prog.c', '-lm'], { cwd: dir, encoding: 'utf8', timeout: 60000 });
+        if (!r.error && r.status === 0) r = spawnSync(path.join(dir, 'prog'), [], { cwd: dir, encoding: 'utf8', timeout: 60000 });
+      } else {
+        // C++: C++20 with warnings as errors and no exceptions, like the site's in-browser compiler, then run it.
+        fs.writeFileSync(path.join(dir, 'prog.cpp'), ch.code);
+        r = spawnSync('g++', ['-std=c++20', '-O0', '-fno-exceptions', '-Wall', '-Wextra', '-Werror', '-o', 'prog', 'prog.cpp'], { cwd: dir, encoding: 'utf8', timeout: 60000 });
         if (!r.error && r.status === 0) r = spawnSync(path.join(dir, 'prog'), [], { cwd: dir, encoding: 'utf8', timeout: 60000 });
       }
       fs.rmSync(dir, { recursive: true, force: true });

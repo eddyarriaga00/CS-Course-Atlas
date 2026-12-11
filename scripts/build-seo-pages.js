@@ -47,7 +47,8 @@ const CATEGORY_ROUTE_MAP = {
     networks: '/networks',
     javascript: '/javascript',
     'data-analysis': '/data-analysis',
-    c: '/c'
+    c: '/c',
+    cpp: '/cpp'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -66,7 +67,8 @@ const CATEGORY_LABEL_MAP = {
     networks: 'Computer Networks',
     javascript: 'JavaScript in Depth',
     'data-analysis': 'Data Analysis with Python',
-    c: 'C Programming'
+    c: 'C Programming',
+    cpp: 'C++'
 };
 
 const ROUTE_PAGES = [
@@ -231,6 +233,15 @@ const ROUTE_PAGES = [
         heading: 'C Programming',
         lead: 'The language underneath everything.',
         moduleCategory: 'c'
+    },
+    {
+        route: '/cpp',
+        filename: 'cpp.html',
+        title: 'C++ | CS Course Atlas',
+        description: 'Learn modern C++ after C: iostream and std::string, references, overloading, classes and virtual functions, RAII, unique_ptr and shared_ptr, move semantics, std::vector, std::map, algorithms, lambdas and templates.',
+        heading: 'C++',
+        lead: 'Modern C++, from C to the standard library.',
+        moduleCategory: 'cpp'
     },
     {
         route: '/flashcards',
@@ -497,7 +508,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

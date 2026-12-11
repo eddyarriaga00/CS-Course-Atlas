@@ -646,6 +646,30 @@ window.COURSE_CURRICULUM = {
           "c-structs-files"
         ]
       }
+    ],
+    "cpp": [
+      {
+        "id": "cpp-language",
+        "title": {
+          "en": "The Language and Its Objects",
+          "es": "El lenguaje y sus objetos"
+        },
+        "modules": [
+          "cpp-basics",
+          "cpp-classes"
+        ]
+      },
+      {
+        "id": "cpp-modern",
+        "title": {
+          "en": "Modern C++ in Practice",
+          "es": "C++ moderno en la práctica"
+        },
+        "modules": [
+          "cpp-memory",
+          "cpp-stl"
+        ]
+      }
     ]
   },
   "modules": {
@@ -26524,6 +26548,1314 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "`sscanf` returns how many conversions succeeded. `%7s` reads `A1`, then `%d` fails on `x`, so it returns 1 and `q` and `p` are left unchanged. Always compare the result with the number you expected.",
             "es": "`sscanf` devuelve cuántas conversiones tuvieron éxito. `%7s` lee `A1`, luego `%d` falla con `x`, así que devuelve 1 y `q` y `p` quedan sin cambios. Compara siempre el resultado con el número que esperabas."
+          }
+        }
+      ]
+    },
+    "cpp-basics": {
+      "minutes": 110,
+      "prerequisites": [
+        "c-basics"
+      ],
+      "whyItMatters": {
+        "en": "C++ runs game engines (Unreal), browsers (Chrome, Firefox), databases, trading systems and most of the software where speed matters, and it was built as \"C with more\": almost every C program you wrote is still valid C++. What changes is how much the language does for you. `std::string` ends buffer overflows, references make pass-by-pointer safer and clearer, overloading and `auto` remove boilerplate, and namespaces and `const` let the compiler catch mistakes in large codebases. This module moves you from writing C in a C++ file to writing idiomatic modern C++, which is what the rest of the course builds on.",
+        "es": "C++ hace funcionar motores de videojuegos (Unreal), navegadores (Chrome, Firefox), bases de datos, sistemas financieros y casi todo el software donde importa la velocidad, y nació como \"C con más cosas\": casi cualquier programa de C que escribiste sigue siendo C++ válido. Lo que cambia es cuánto hace el lenguaje por ti. `std::string` acaba con los desbordamientos de búfer, las referencias hacen el paso por puntero más seguro y claro, la sobrecarga y `auto` quitan código repetitivo, y los namespaces y `const` permiten que el compilador detecte errores en proyectos grandes. Este módulo te lleva de escribir C dentro de un archivo de C++ a escribir C++ moderno e idiomático, que es la base del resto del curso."
+      },
+      "objectives": {
+        "en": [
+          "Print and format output with `std::cout` and `<iomanip>`, and build, compare, search and slice text with `std::string`.",
+          "Choose between pass by value, by reference, by `const` reference and by pointer, and explain what each one allows.",
+          "Write overloaded functions and functions with default arguments, and predict which overload a call selects.",
+          "Use `auto` and range-based for loops correctly, picking `const auto&`, `auto&` or `auto` for the loop variable.",
+          "Organise code with namespaces and protect values with `const`, `constexpr` and `const` member functions."
+        ],
+        "es": [
+          "Imprimir y dar formato a la salida con `std::cout` y `<iomanip>`, y construir, comparar, buscar y recortar texto con `std::string`.",
+          "Elegir entre pasar por valor, por referencia, por referencia `const` y por puntero, y explicar qué permite cada uno.",
+          "Escribir funciones sobrecargadas y funciones con argumentos por defecto, y predecir qué sobrecarga elige una llamada.",
+          "Usar `auto` y los ciclos for de rango correctamente, eligiendo `const auto&`, `auto&` o `auto` para la variable del ciclo.",
+          "Organizar el código con namespaces y proteger valores con `const`, `constexpr` y funciones miembro `const`."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "C basics: types, functions, arrays and pointers (C Programming course)",
+          "Or equivalent experience in Java or Python plus willingness to think about memory"
+        ],
+        "es": [
+          "Fundamentos de C: tipos, funciones, arreglos y punteros (curso de Programación en C)",
+          "O experiencia equivalente en Java o Python y disposición para pensar en la memoria"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "`std::string` owns and manages its memory; compare with `==`, search with `find` (check against `npos`) and never size a buffer by hand.",
+          "A reference is an alias that must be bound once and cannot be null. Pass small values by value, large objects by `const&`, and use a pointer only when \"nothing\" is valid.",
+          "Overloads share a name and differ in parameters; the compiler picks one at compile time. Default arguments fill trailing parameters.",
+          "The range-for loop variable decides everything: `const auto&` to read, `auto&` to modify, `auto` for a copy.",
+          "Namespaces prevent name clashes; `const` and `constexpr` let the compiler enforce what must not change."
+        ],
+        "es": [
+          "`std::string` es dueña de su memoria y la administra; compara con `==`, busca con `find` (revisando contra `npos`) y nunca calcules a mano el tamaño de un búfer.",
+          "Una referencia es un alias que se enlaza una vez y no puede ser nulo. Pasa valores pequeños por valor, objetos grandes por `const&`, y usa un puntero solo cuando \"nada\" es válido.",
+          "Las sobrecargas comparten nombre y difieren en parámetros; el compilador elige una al compilar. Los argumentos por defecto completan los últimos parámetros.",
+          "La variable del for de rango lo decide todo: `const auto&` para leer, `auto&` para modificar, `auto` para una copia.",
+          "Los namespaces evitan choques de nombres; `const` y `constexpr` permiten que el compilador haga cumplir lo que no debe cambiar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using `find` without checking for `std::string::npos`, then calling `substr` with a huge position.",
+          "Writing `for (auto x : v) x *= 2;` and expecting the vector to change: `auto` is a copy.",
+          "Returning a reference or pointer to a local variable, which no longer exists after the function returns.",
+          "Putting `using namespace std;` in a header, which pollutes every file that includes it."
+        ],
+        "es": [
+          "Usar `find` sin revisar `std::string::npos` y luego llamar a `substr` con una posición enorme.",
+          "Escribir `for (auto x : v) x *= 2;` y esperar que el vector cambie: `auto` es una copia.",
+          "Devolver una referencia o un puntero a una variable local, que ya no existe cuando la función regresa.",
+          "Poner `using namespace std;` en un archivo de cabecera, lo que contamina cada archivo que lo incluye."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: rewrite a C program of yours that uses `printf` and `char name[50]` with `std::cout` and `std::string`, and delete every `strcpy` and buffer size.",
+          "Write `void normalise(std::string& s)` that trims spaces at both ends and lowercases the text in place, and `std::string initials(const std::string& full)` that returns \"A.T.\" for \"Ana Torres\".",
+          "Write overloads `std::string pad(int n, int width = 5)` and `std::string pad(const std::string& s, int width = 5)` that right-align their argument, and test both with and without the width.",
+          "Challenge: put your functions in a `namespace text`, write a `main` that reads nothing and processes a hard-coded vector of names with range-for loops, and make every parameter that is not modified a `const&`."
+        ],
+        "es": [
+          "Calentamiento: reescribe un programa tuyo de C que use `printf` y `char name[50]` con `std::cout` y `std::string`, y borra cada `strcpy` y cada tamaño de búfer.",
+          "Escribe `void normalise(std::string& s)` que quite los espacios de ambos extremos y pase el texto a minúsculas en el mismo lugar, y `std::string initials(const std::string& full)` que devuelva \"A.T.\" para \"Ana Torres\".",
+          "Escribe las sobrecargas `std::string pad(int n, int width = 5)` y `std::string pad(const std::string& s, int width = 5)` que alineen su argumento a la derecha, y pruébalas con y sin el ancho.",
+          "Reto: pon tus funciones en un `namespace text`, escribe un `main` que no lea nada y procese un vector fijo de nombres con ciclos for de rango, y haz que cada parámetro que no se modifica sea `const&`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "After `int a = 1; int& r = a; int b = 2; r = b; b = 3;`, what are `a`, `b` and `r`, and why?",
+          "Why does `for (auto s : names) s += \"!\";` leave `names` unchanged, and what single change fixes it?",
+          "When would you choose a pointer parameter over a reference parameter in C++?"
+        ],
+        "es": [
+          "Después de `int a = 1; int& r = a; int b = 2; r = b; b = 3;`, ¿cuánto valen `a`, `b` y `r`, y por qué?",
+          "¿Por qué `for (auto s : names) s += \"!\";` deja `names` sin cambios, y qué único cambio lo arregla?",
+          "¿Cuándo elegirías un parámetro puntero en lugar de un parámetro referencia en C++?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "iostream and std::string",
+            "es": "iostream y std::string"
+          },
+          "definition": {
+            "en": "`std::cout << x` prints any type without format specifiers. `std::string` is a text type that owns its characters, grows automatically and supports `+`, `==`, `find` and `substr`.",
+            "es": "`std::cout << x` imprime cualquier tipo sin especificadores de formato. `std::string` es un tipo de texto que es dueño de sus caracteres, crece solo y admite `+`, `==`, `find` y `substr`."
+          }
+        },
+        {
+          "term": {
+            "en": "References vs Pointers",
+            "es": "Referencias frente a punteros"
+          },
+          "definition": {
+            "en": "A reference (`T&`) is an alias bound once to an existing object and never null. A pointer (`T*`) holds an address, can be `nullptr` and can be re-pointed.",
+            "es": "Una referencia (`T&`) es un alias que se enlaza una vez a un objeto existente y nunca es nula. Un puntero (`T*`) guarda una dirección, puede ser `nullptr` y se puede redirigir."
+          }
+        },
+        {
+          "term": {
+            "en": "Overloading and Default Arguments",
+            "es": "Sobrecarga y argumentos por defecto"
+          },
+          "definition": {
+            "en": "Overloading lets several functions share a name if their parameter lists differ; the compiler chooses by argument types. Default arguments supply values for trailing parameters the caller omits.",
+            "es": "La sobrecarga permite que varias funciones compartan nombre si sus listas de parámetros difieren; el compilador elige según los tipos de los argumentos. Los argumentos por defecto dan valores a los últimos parámetros que quien llama omite."
+          }
+        },
+        {
+          "term": {
+            "en": "auto and Range-based for",
+            "es": "auto y for de rango"
+          },
+          "definition": {
+            "en": "`auto` deduces a variable's type from its initialiser at compile time. `for (x : range)` visits every element of anything with `begin()` and `end()`.",
+            "es": "`auto` deduce el tipo de una variable a partir de su valor inicial al compilar. `for (x : rango)` visita cada elemento de cualquier cosa que tenga `begin()` y `end()`."
+          }
+        },
+        {
+          "term": {
+            "en": "Namespaces and const",
+            "es": "Namespaces y const"
+          },
+          "definition": {
+            "en": "A namespace groups names so they do not clash (`std::`, `metric::`). `const` marks values, parameters and member functions that must not modify anything; `constexpr` values are known at compile time.",
+            "es": "Un namespace agrupa nombres para que no choquen (`std::`, `metric::`). `const` marca valores, parámetros y funciones miembro que no deben modificar nada; los valores `constexpr` se conocen al compilar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "learncpp.com: Introduction to std::string",
+            "es": "learncpp.com: Introducción a std::string (en inglés)"
+          },
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-stdstring/"
+        },
+        {
+          "label": {
+            "en": "cppreference: Reference declaration",
+            "es": "cppreference: Declaración de referencias"
+          },
+          "url": "https://en.cppreference.com/w/cpp/language/reference"
+        },
+        {
+          "label": {
+            "en": "cppreference: Range-based for loop",
+            "es": "cppreference: Ciclo for basado en rango"
+          },
+          "url": "https://en.cppreference.com/w/cpp/language/range-for"
+        },
+        {
+          "label": {
+            "en": "C++ Core Guidelines: Functions (parameter passing)",
+            "es": "C++ Core Guidelines: Funciones (paso de parámetros, en inglés)"
+          },
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-functions"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does `std::string(\"ab\") == \"ab\"` evaluate to, and why?",
+            "es": "¿Qué da `std::string(\"ab\") == \"ab\"`, y por qué?"
+          },
+          "options": {
+            "en": [
+              "`false`, because it compares addresses",
+              "`true`, because `std::string` compares the characters",
+              "It does not compile",
+              "It depends on the compiler"
+            ],
+            "es": [
+              "`false`, porque compara direcciones",
+              "`true`, porque `std::string` compara los caracteres",
+              "No compila",
+              "Depende del compilador"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`std::string` overloads `==` to compare text. Comparing two `char*` in C with `==` compares addresses, which is why C needs `strcmp`.",
+            "es": "`std::string` sobrecarga `==` para comparar texto. Comparar dos `char*` en C con `==` compara direcciones, por eso C necesita `strcmp`."
+          }
+        },
+        {
+          "question": {
+            "en": "Given `void f(int& x) { x = 9; }` and `int a = 1; f(a);`, what is `a`?",
+            "es": "Dado `void f(int& x) { x = 9; }` e `int a = 1; f(a);`, ¿cuánto vale `a`?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "9",
+              "Undefined",
+              "It does not compile: you must write `f(&a)`"
+            ],
+            "es": [
+              "1",
+              "9",
+              "Indefinido",
+              "No compila: hay que escribir `f(&a)`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`x` is a reference, another name for `a`, so assigning to `x` changes `a`. The call does not need `&`; that is for pointers.",
+            "es": "`x` es una referencia, otro nombre de `a`, así que asignar a `x` cambia `a`. La llamada no necesita `&`; eso es para punteros."
+          }
+        },
+        {
+          "question": {
+            "en": "With overloads `f(int)` and `f(double)`, which one does `f('x')` call?",
+            "es": "Con las sobrecargas `f(int)` y `f(double)`, ¿cuál llama `f('x')`?"
+          },
+          "options": {
+            "en": [
+              "`f(double)`",
+              "Neither: it is ambiguous",
+              "`f(int)`, because `char` promotes to `int`",
+              "It depends on the value of `'x'`"
+            ],
+            "es": [
+              "`f(double)`",
+              "Ninguna: es ambigua",
+              "`f(int)`, porque `char` se promueve a `int`",
+              "Depende del valor de `'x'`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A promotion (`char` to `int`) is a better match than a conversion (`char` to `double`), so `f(int)` wins.",
+            "es": "Una promoción (`char` a `int`) es mejor coincidencia que una conversión (`char` a `double`), así que gana `f(int)`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which loop doubles every element of `std::vector<int> v`?",
+            "es": "¿Qué ciclo duplica cada elemento de `std::vector<int> v`?"
+          },
+          "options": {
+            "en": [
+              "`for (auto x : v) x *= 2;`",
+              "`for (const auto& x : v) x *= 2;`",
+              "`for (auto& x : v) x *= 2;`",
+              "`for (auto* x : v) *x *= 2;`"
+            ],
+            "es": [
+              "`for (auto x : v) x *= 2;`",
+              "`for (const auto& x : v) x *= 2;`",
+              "`for (auto& x : v) x *= 2;`",
+              "`for (auto* x : v) *x *= 2;`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`auto&` binds to each real element. `auto` changes copies, `const auto&` does not compile because it is read-only, and the elements are `int`, not pointers.",
+            "es": "`auto&` se enlaza a cada elemento real. `auto` cambia copias, `const auto&` no compila porque es de solo lectura, y los elementos son `int`, no punteros."
+          }
+        },
+        {
+          "question": {
+            "en": "Given `int area(int w, int h = 1);`, which call does NOT compile?",
+            "es": "Dado `int area(int w, int h = 1);`, ¿qué llamada NO compila?"
+          },
+          "options": {
+            "en": [
+              "`area(3)`",
+              "`area(3, 4)`",
+              "`area()`",
+              "`area(3, 0)`"
+            ],
+            "es": [
+              "`area(3)`",
+              "`area(3, 4)`",
+              "`area()`",
+              "`area(3, 0)`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Only `h` has a default, so at least one argument is required. `area(3)` uses `h = 1`.",
+            "es": "Solo `h` tiene valor por defecto, así que se necesita al menos un argumento. `area(3)` usa `h = 1`."
+          }
+        },
+        {
+          "question": {
+            "en": "Inside `void show(const Route& r)`, which call is allowed?",
+            "es": "Dentro de `void show(const Route& r)`, ¿qué llamada está permitida?"
+          },
+          "options": {
+            "en": [
+              "Any member function of `Route`",
+              "Only member functions declared `const`",
+              "Only static member functions",
+              "None: a `const` object cannot be used"
+            ],
+            "es": [
+              "Cualquier función miembro de `Route`",
+              "Solo funciones miembro declaradas `const`",
+              "Solo funciones miembro estáticas",
+              "Ninguna: un objeto `const` no se puede usar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Through a `const` reference you may only call member functions that promise not to modify the object, the ones marked `const` after the parameter list.",
+            "es": "A través de una referencia `const` solo puedes llamar funciones miembro que prometen no modificar el objeto, las marcadas `const` después de la lista de parámetros."
+          }
+        }
+      ]
+    },
+    "cpp-classes": {
+      "minutes": 125,
+      "prerequisites": [
+        "cpp-basics"
+      ],
+      "whyItMatters": {
+        "en": "Classes are how C++ programs are organised: `std::string`, `std::vector`, game entities, GUI widgets and database connections are all classes. They let you state rules once (a balance never goes below the overdraft, a fraction is always in lowest terms) and have the compiler stop the rest of the program from breaking them. Constructors guarantee objects start valid, `private` keeps them valid, operators make value types pleasant to use, and virtual functions let one loop handle many kinds of object. If you know classes from Java or Python, the new parts are the ones C++ makes explicit: value semantics, initialiser lists, `const` member functions and opting in to `virtual`.",
+        "es": "Las clases son la forma en que se organizan los programas de C++: `std::string`, `std::vector`, las entidades de un videojuego, los widgets de una interfaz y las conexiones a bases de datos son clases. Te permiten escribir una regla una sola vez (un saldo nunca baja del sobregiro, una fracción siempre está simplificada) y que el compilador impida que el resto del programa la rompa. Los constructores garantizan que los objetos empiecen válidos, `private` los mantiene válidos, los operadores hacen cómodos los tipos de valor y las funciones virtuales permiten que un solo ciclo maneje muchos tipos de objeto. Si conoces las clases de Java o Python, lo nuevo es lo que C++ hace explícito: semántica de valor, listas de inicialización, funciones miembro `const` y pedir `virtual` a propósito."
+      },
+      "objectives": {
+        "en": [
+          "Define classes with data members, member functions and default member initialisers, and create and copy objects.",
+          "Write constructors with member initialiser lists, including delegating constructors, and explain declaration-order initialisation.",
+          "Encapsulate data behind `private` members, `const` getters and validating setters that maintain a class invariant.",
+          "Overload arithmetic, comparison, compound-assignment and stream operators with the conventional signatures.",
+          "Build class hierarchies with `virtual`, pure virtual functions, `override` and virtual destructors, and use them polymorphically."
+        ],
+        "es": [
+          "Definir clases con miembros de datos, funciones miembro e inicializadores por defecto, y crear y copiar objetos.",
+          "Escribir constructores con listas de inicialización, incluidos constructores delegados, y explicar la inicialización en orden de declaración.",
+          "Encapsular datos detrás de miembros `private`, getters `const` y setters que validan y mantienen una invariante de clase.",
+          "Sobrecargar operadores aritméticos, de comparación, de asignación compuesta y de flujo con las firmas convencionales.",
+          "Construir jerarquías de clases con `virtual`, funciones virtuales puras, `override` y destructores virtuales, y usarlas de forma polimórfica."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "References, `const` and `std::string` (module 1)",
+          "Structs and pointers from the C course"
+        ],
+        "es": [
+          "Referencias, `const` y `std::string` (módulo 1)",
+          "Structs y punteros del curso de C"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A class bundles data and the functions that work on it; objects are values, and copying one copies its members.",
+          "Initialise members in the initialiser list, in declaration order. `const` and reference members can only be set there.",
+          "Keep data `private` and let a small public interface enforce the class invariant.",
+          "Arithmetic operators return new values; compound assignment returns `*this` by reference; `operator<<` is a free function.",
+          "Polymorphism needs `virtual` functions called through pointers or references. Use `override`, and give every polymorphic base a virtual destructor."
+        ],
+        "es": [
+          "Una clase junta datos y las funciones que trabajan con ellos; los objetos son valores, y copiar uno copia sus miembros.",
+          "Inicializa los miembros en la lista de inicialización, en orden de declaración. Los miembros `const` y referencia solo se pueden asignar ahí.",
+          "Mantén los datos `private` y deja que una interfaz pública pequeña haga cumplir la invariante de la clase.",
+          "Los operadores aritméticos devuelven valores nuevos; la asignación compuesta devuelve `*this` por referencia; `operator<<` es una función libre.",
+          "El polimorfismo necesita funciones `virtual` llamadas a través de punteros o referencias. Usa `override` y dale a cada base polimórfica un destructor virtual."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing the initialiser list in a different order from the member declarations and reading a member before it is initialised.",
+          "Forgetting `const` on member functions that do not modify the object, so they cannot be called on `const` objects or references.",
+          "Leaving out `virtual` (or misspelling the signature without `override`) and getting the base version instead of the derived one.",
+          "Deleting a derived object through a base pointer when the base destructor is not virtual."
+        ],
+        "es": [
+          "Escribir la lista de inicialización en un orden distinto al de la declaración de los miembros y leer un miembro antes de que se inicialice.",
+          "Olvidar `const` en funciones miembro que no modifican el objeto, de modo que no se pueden llamar sobre objetos o referencias `const`.",
+          "Omitir `virtual` (o escribir mal la firma sin `override`) y obtener la versión de la base en vez de la derivada.",
+          "Borrar un objeto derivado a través de un puntero a la base cuando el destructor de la base no es virtual."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write a `class Temperature` with a private `double celsius_`, a constructor, `celsius()` and `fahrenheit()` getters, and a `set_celsius` that rejects values below -273.15.",
+          "Write a `Vec2` value type with `+`, `-`, `*` by a number, `==` and `operator<<`, and use it to move a point along a path in a loop.",
+          "Model a library: an abstract `Item` with `virtual int loan_days() const = 0` and `virtual std::string label() const`, and `Book` and `Dvd` that override them. Print a list of items through `const Item&`.",
+          "Challenge: extend the bank in the main example with a `Business` account that charges a fee per withdrawal. Add it without changing any existing class, and confirm the month-end loop handles it automatically."
+        ],
+        "es": [
+          "Calentamiento: escribe una `class Temperature` con un `double celsius_` privado, un constructor, getters `celsius()` y `fahrenheit()`, y un `set_celsius` que rechace valores menores que -273.15.",
+          "Escribe un tipo de valor `Vec2` con `+`, `-`, `*` por un número, `==` y `operator<<`, y úsalo para mover un punto por un camino dentro de un ciclo.",
+          "Modela una biblioteca: un `Item` abstracto con `virtual int loan_days() const = 0` y `virtual std::string label() const`, y `Book` y `Dvd` que los sobrescriban. Imprime una lista de artículos a través de `const Item&`.",
+          "Reto: extiende el banco del ejemplo principal con una cuenta `Business` que cobre una comisión por retiro. Agrégala sin cambiar ninguna clase existente y confirma que el ciclo de fin de mes la maneja automáticamente."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why must a `const int` member or a reference member be set in the member initialiser list rather than in the constructor body?",
+          "What is a class invariant, and how do `private` data and a validating setter protect it?",
+          "Given `Shape* s = new Rect(2, 3);`, what decides whether `s->area()` runs `Shape::area` or `Rect::area`, and what goes wrong at `delete s;` if `~Shape` is not virtual?"
+        ],
+        "es": [
+          "¿Por qué un miembro `const int` o un miembro referencia se debe asignar en la lista de inicialización y no en el cuerpo del constructor?",
+          "¿Qué es una invariante de clase, y cómo la protegen los datos `private` y un setter que valida?",
+          "Dado `Shape* s = new Rect(2, 3);`, ¿qué decide si `s->area()` ejecuta `Shape::area` o `Rect::area`, y qué falla en `delete s;` si `~Shape` no es virtual?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Classes and Objects",
+            "es": "Clases y objetos"
+          },
+          "definition": {
+            "en": "A class is a user-defined type that bundles data members with member functions. An object is one instance of it, with its own copy of the data.",
+            "es": "Una clase es un tipo definido por el usuario que junta miembros de datos con funciones miembro. Un objeto es una instancia de ella, con su propia copia de los datos."
+          }
+        },
+        {
+          "term": {
+            "en": "Constructors and Initialiser Lists",
+            "es": "Constructores y listas de inicialización"
+          },
+          "definition": {
+            "en": "A constructor runs when an object is created. The member initialiser list (`: a_(x), b_(y)`) builds each member directly, in declaration order, and is the only way to set `const` and reference members.",
+            "es": "Un constructor se ejecuta cuando se crea un objeto. La lista de inicialización de miembros (`: a_(x), b_(y)`) construye cada miembro directamente, en orden de declaración, y es la única forma de asignar miembros `const` y referencia."
+          }
+        },
+        {
+          "term": {
+            "en": "Encapsulation",
+            "es": "Encapsulamiento"
+          },
+          "definition": {
+            "en": "Keeping data `private` and exposing a small `public` interface of getters and validating functions, so every object always satisfies the class invariant.",
+            "es": "Mantener los datos `private` y exponer una interfaz `public` pequeña de getters y funciones que validan, para que cada objeto siempre cumpla la invariante de la clase."
+          }
+        },
+        {
+          "term": {
+            "en": "Operator Overloading",
+            "es": "Sobrecarga de operadores"
+          },
+          "definition": {
+            "en": "Defining functions named `operator+`, `operator==`, `operator<<` and so on, so user-defined types can be used with the built-in operator syntax.",
+            "es": "Definir funciones llamadas `operator+`, `operator==`, `operator<<`, etc., para que los tipos definidos por el usuario se puedan usar con la sintaxis de los operadores nativos."
+          }
+        },
+        {
+          "term": {
+            "en": "Inheritance and Virtual Functions",
+            "es": "Herencia y funciones virtuales"
+          },
+          "definition": {
+            "en": "A derived class extends a base class. A `virtual` function called through a base pointer or reference runs the derived class's `override`; a polymorphic base needs a virtual destructor.",
+            "es": "Una clase derivada extiende una clase base. Una función `virtual` llamada a través de un puntero o referencia a la base ejecuta el `override` de la clase derivada; una base polimórfica necesita un destructor virtual."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "learncpp.com: Introduction to object-oriented programming",
+            "es": "learncpp.com: Introducción a la programación orientada a objetos (en inglés)"
+          },
+          "url": "https://www.learncpp.com/cpp-tutorial/introduction-to-object-oriented-programming/"
+        },
+        {
+          "label": {
+            "en": "cppreference: Constructors and member initializer lists",
+            "es": "cppreference: Constructores y listas de inicialización"
+          },
+          "url": "https://en.cppreference.com/w/cpp/language/constructor"
+        },
+        {
+          "label": {
+            "en": "cppreference: Operator overloading",
+            "es": "cppreference: Sobrecarga de operadores"
+          },
+          "url": "https://en.cppreference.com/w/cpp/language/operators"
+        },
+        {
+          "label": {
+            "en": "cppreference: virtual function specifier",
+            "es": "cppreference: El especificador virtual"
+          },
+          "url": "https://en.cppreference.com/w/cpp/language/virtual"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What is the only difference between `struct` and `class` in C++?",
+            "es": "¿Cuál es la única diferencia entre `struct` y `class` en C++?"
+          },
+          "options": {
+            "en": [
+              "`struct` cannot have member functions",
+              "Members and bases are public by default in `struct`, private in `class`",
+              "`struct` objects live on the stack, `class` objects on the heap",
+              "`class` supports inheritance and `struct` does not"
+            ],
+            "es": [
+              "`struct` no puede tener funciones miembro",
+              "Los miembros y las bases son públicos por defecto en `struct` y privados en `class`",
+              "Los objetos `struct` viven en la pila y los `class` en el heap",
+              "`class` admite herencia y `struct` no"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Both can have constructors, member functions, inheritance and virtual functions, and both can live anywhere. Only the default access differs.",
+            "es": "Los dos pueden tener constructores, funciones miembro, herencia y funciones virtuales, y los dos pueden vivir en cualquier parte. Solo cambia el acceso por defecto."
+          }
+        },
+        {
+          "question": {
+            "en": "In what order are members initialised?",
+            "es": "¿En qué orden se inicializan los miembros?"
+          },
+          "options": {
+            "en": [
+              "The order they appear in the initialiser list",
+              "Alphabetical order",
+              "The order they are declared in the class",
+              "An unspecified order"
+            ],
+            "es": [
+              "El orden en que aparecen en la lista de inicialización",
+              "Orden alfabético",
+              "El orden en que se declaran en la clase",
+              "Un orden no especificado"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Declaration order always wins. `-Wall` includes `-Wreorder`, which warns when the initialiser list is written in a different order.",
+            "es": "Siempre gana el orden de declaración. `-Wall` incluye `-Wreorder`, que avisa cuando la lista de inicialización está escrita en otro orden."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is `operator<<` for printing a class written as a free function?",
+            "es": "¿Por qué `operator<<` para imprimir una clase se escribe como función libre?"
+          },
+          "options": {
+            "en": [
+              "Free functions are faster",
+              "Its left operand is the `std::ostream`, so it cannot be a member of your class",
+              "Member operators cannot return references",
+              "It must be `static`"
+            ],
+            "es": [
+              "Las funciones libres son más rápidas",
+              "Su operando izquierdo es el `std::ostream`, así que no puede ser miembro de tu clase",
+              "Los operadores miembro no pueden devolver referencias",
+              "Debe ser `static`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A member operator always has the object as its left operand. In `std::cout << f` the left operand is the stream, so the function is `operator<<(std::ostream&, const Fraction&)`.",
+            "es": "Un operador miembro siempre tiene al objeto como operando izquierdo. En `std::cout << f` el operando izquierdo es el flujo, así que la función es `operator<<(std::ostream&, const Fraction&)`."
+          }
+        },
+        {
+          "question": {
+            "en": "What does writing `override` on a member function do?",
+            "es": "¿Qué hace escribir `override` en una función miembro?"
+          },
+          "options": {
+            "en": [
+              "Makes the function virtual in the base class",
+              "Asks the compiler to check that it really overrides a virtual function of a base",
+              "Prevents derived classes from overriding it",
+              "Calls the base version automatically"
+            ],
+            "es": [
+              "Hace virtual la función en la clase base",
+              "Le pide al compilador que revise que de verdad sobrescribe una función virtual de una base",
+              "Impide que las clases derivadas la sobrescriban",
+              "Llama automáticamente a la versión de la base"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If the signature does not match any base virtual function (a missing `const`, a different parameter type), `override` turns a silent bug into a compile error. `final` is what prevents further overriding.",
+            "es": "Si la firma no coincide con ninguna función virtual de la base (un `const` faltante, un tipo de parámetro distinto), `override` convierte un error silencioso en un error de compilación. `final` es lo que impide seguir sobrescribiendo."
+          }
+        },
+        {
+          "question": {
+            "en": "`Animal& a = dog; a.speak();` prints the `Animal` version. What is the most likely cause?",
+            "es": "`Animal& a = dog; a.speak();` imprime la versión de `Animal`. ¿Cuál es la causa más probable?"
+          },
+          "options": {
+            "en": [
+              "`speak` is not declared `virtual` in `Animal`",
+              "`dog` was created on the stack",
+              "References never call derived functions",
+              "`Animal` has no constructor"
+            ],
+            "es": [
+              "`speak` no está declarada `virtual` en `Animal`",
+              "`dog` se creó en la pila",
+              "Las referencias nunca llaman funciones derivadas",
+              "`Animal` no tiene constructor"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Without `virtual` the call is resolved by the static type (`Animal`). Stack or heap does not matter; references and pointers both support virtual dispatch.",
+            "es": "Sin `virtual` la llamada se resuelve por el tipo estático (`Animal`). Que sea pila o heap no importa; tanto referencias como punteros admiten despacho virtual."
+          }
+        },
+        {
+          "question": {
+            "en": "Which class cannot be instantiated directly?",
+            "es": "¿Qué clase no se puede instanciar directamente?"
+          },
+          "options": {
+            "en": [
+              "A class with a private constructor that is never called",
+              "A class with at least one pure virtual function (`= 0`)",
+              "A class with a virtual destructor",
+              "A class that inherits from another"
+            ],
+            "es": [
+              "Una clase con un constructor privado que nunca se llama",
+              "Una clase con al menos una función virtual pura (`= 0`)",
+              "Una clase con destructor virtual",
+              "Una clase que hereda de otra"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A pure virtual function makes the class abstract: it describes an interface that derived classes must complete. You can still have pointers and references to it.",
+            "es": "Una función virtual pura hace abstracta a la clase: describe una interfaz que las clases derivadas deben completar. Aun así puedes tener punteros y referencias a ella."
+          }
+        }
+      ]
+    },
+    "cpp-memory": {
+      "minutes": 130,
+      "prerequisites": [
+        "cpp-classes"
+      ],
+      "whyItMatters": {
+        "en": "Memory bugs (leaks, use-after-free, double frees) cause most of the crashes and security holes in C and old-style C++; Microsoft and Google have both reported that around 70% of their serious security bugs are memory-safety issues. Modern C++ answers with ownership you can see in the types: RAII objects that clean up in their destructors, `unique_ptr` for one owner, `shared_ptr` for many, and move semantics so handing objects around is cheap. After this module you should almost never write `new` or `delete`, yet still understand exactly when every object is created and destroyed, which is what makes C++ both fast and predictable.",
+        "es": "Los errores de memoria (fugas, uso después de liberar, liberaciones dobles) causan la mayoría de los fallos y huecos de seguridad en C y en el C++ antiguo; tanto Microsoft como Google han reportado que cerca del 70% de sus errores de seguridad graves son problemas de seguridad de memoria. El C++ moderno responde con una propiedad que se ve en los tipos: objetos RAII que limpian en sus destructores, `unique_ptr` para un solo dueño, `shared_ptr` para varios y semántica de movimiento para que pasar objetos de un lado a otro sea barato. Después de este módulo casi nunca deberías escribir `new` ni `delete`, y aun así entenderás exactamente cuándo se crea y se destruye cada objeto, que es lo que hace a C++ rápido y predecible a la vez."
+      },
+      "objectives": {
+        "en": [
+          "Explain the lifetimes of stack and heap objects and pair `new`/`delete` and `new[]`/`delete[]` correctly.",
+          "Design RAII classes whose constructors acquire and destructors release a resource, on every exit path.",
+          "Use `std::unique_ptr` and `std::make_unique` for single ownership, transferring it with `std::move`.",
+          "Use `std::shared_ptr`, `use_count` and `std::weak_ptr` for shared ownership, and recognise when it is not needed.",
+          "Distinguish copy from move, apply the rules of 0, 3 and 5, and use `std::move` safely."
+        ],
+        "es": [
+          "Explicar la vida de los objetos en la pila y en el heap y emparejar correctamente `new`/`delete` y `new[]`/`delete[]`.",
+          "Diseñar clases RAII cuyos constructores adquieren y cuyos destructores liberan un recurso, en todos los caminos de salida.",
+          "Usar `std::unique_ptr` y `std::make_unique` para un solo dueño, transfiriendo la propiedad con `std::move`.",
+          "Usar `std::shared_ptr`, `use_count` y `std::weak_ptr` para propiedad compartida, y reconocer cuándo no hace falta.",
+          "Distinguir copia de movimiento, aplicar las reglas de 0, 3 y 5, y usar `std::move` con seguridad."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Classes, constructors and destructors (module 2)",
+          "`malloc`, `free` and memory bugs from the C course"
+        ],
+        "es": [
+          "Clases, constructores y destructores (módulo 2)",
+          "`malloc`, `free` y los errores de memoria del curso de C"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Stack objects are destroyed automatically at the end of their scope, in reverse order; heap objects live until something deletes them.",
+          "RAII ties every resource to an object whose destructor releases it, so cleanup happens on every path.",
+          "`std::unique_ptr` is the default owner of a heap object: free of charge, not copyable, transferred with `std::move`.",
+          "`std::shared_ptr` counts owners and deletes on the last one; use `weak_ptr` to observe and to break cycles.",
+          "Prefer the rule of 0. If a class owns a raw resource, define all five special members, with `noexcept` moves."
+        ],
+        "es": [
+          "Los objetos de la pila se destruyen automáticamente al final de su ámbito, en orden inverso; los del heap viven hasta que algo los borra.",
+          "RAII ata cada recurso a un objeto cuyo destructor lo libera, así que la limpieza ocurre en todos los caminos.",
+          "`std::unique_ptr` es el dueño por defecto de un objeto del heap: no cuesta nada, no se copia y se transfiere con `std::move`.",
+          "`std::shared_ptr` cuenta dueños y borra con el último; usa `weak_ptr` para observar y para romper ciclos.",
+          "Prefiere la regla de 0. Si una clase es dueña de un recurso simple, define los cinco miembros especiales, con movimientos `noexcept`."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing `new` without a matching `delete` on every path, or `delete` for memory from `new[]`.",
+          "Copying a class that owns a raw pointer with the compiler-generated copy, so two objects free the same memory.",
+          "Using a variable or smart pointer after `std::move` as if it still held its old value.",
+          "Making two objects own each other through `shared_ptr`, a cycle that never reaches a count of zero."
+        ],
+        "es": [
+          "Escribir `new` sin un `delete` correspondiente en cada camino, o `delete` para memoria que vino de `new[]`.",
+          "Copiar una clase que es dueña de un puntero simple con la copia que genera el compilador, de modo que dos objetos liberan la misma memoria.",
+          "Usar una variable o un puntero inteligente después de `std::move` como si aún tuviera su valor anterior.",
+          "Hacer que dos objetos sean dueños uno del otro con `shared_ptr`, un ciclo que nunca llega a cero."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: add a constructor and destructor that print to a small class, create objects in nested blocks, in a vector and with `make_unique`, and predict the order of every line before running it.",
+          "Rewrite a C-style function that returns a `malloc`ed array so it returns a `std::vector` instead, and another that returns a heap object so it returns a `std::unique_ptr`. Remove every `free` and `delete`.",
+          "Write an RAII `Timer` that records the name of a step in its constructor and prints \"done: <name>\" in its destructor, and use it to mark the steps of a function with an early return.",
+          "Challenge: write a `StringList` class that stores `char*` strings in a raw array, implement the rule of 5, test copies and moves under `-fsanitize=address`, then rewrite it with `std::vector<std::string>` and the rule of 0."
+        ],
+        "es": [
+          "Calentamiento: agrega a una clase pequeña un constructor y un destructor que impriman, crea objetos en bloques anidados, en un vector y con `make_unique`, y predice el orden de cada línea antes de ejecutar.",
+          "Reescribe una función estilo C que devuelve un arreglo reservado con `malloc` para que devuelva un `std::vector`, y otra que devuelve un objeto del heap para que devuelva un `std::unique_ptr`. Quita cada `free` y cada `delete`.",
+          "Escribe un `Timer` RAII que guarde el nombre de un paso en su constructor e imprima \"done: <nombre>\" en su destructor, y úsalo para marcar los pasos de una función con un return temprano.",
+          "Reto: escribe una clase `StringList` que guarde cadenas `char*` en un arreglo simple, implementa la regla de 5, prueba copias y movimientos con `-fsanitize=address`, y luego reescríbela con `std::vector<std::string>` y la regla de 0."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A function opens a resource, has three `return` statements and closes the resource before only one of them. How does RAII fix this without adding code to each return?",
+          "Why can a `std::unique_ptr` be moved but not copied, and what does the source hold after `auto b = std::move(a);`?",
+          "Three sprites hold `shared_ptr`s to one texture and `main` holds a fourth. What is `use_count()`, and when is the texture destroyed?",
+          "Why does a class with a raw owning pointer need a user-written copy constructor, and what does the rule of 0 suggest instead?"
+        ],
+        "es": [
+          "Una función abre un recurso, tiene tres `return` y cierra el recurso antes de solo uno de ellos. ¿Cómo lo arregla RAII sin agregar código en cada return?",
+          "¿Por qué un `std::unique_ptr` se puede mover pero no copiar, y qué contiene la fuente después de `auto b = std::move(a);`?",
+          "Tres sprites tienen `shared_ptr` a una textura y `main` tiene un cuarto. ¿Cuánto vale `use_count()`, y cuándo se destruye la textura?",
+          "¿Por qué una clase con un puntero simple dueño necesita un constructor de copia escrito por ti, y qué sugiere la regla de 0 en su lugar?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Stack, Heap, new and delete",
+            "es": "Pila, heap, new y delete"
+          },
+          "definition": {
+            "en": "Stack objects are destroyed automatically at the end of their scope. `new` creates an object on the heap that lives until `delete` (or `new[]` until `delete[]`) runs its destructor and frees it.",
+            "es": "Los objetos de la pila se destruyen automáticamente al final de su ámbito. `new` crea un objeto en el heap que vive hasta que `delete` (o `new[]` hasta que `delete[]`) ejecuta su destructor y lo libera."
+          }
+        },
+        {
+          "term": {
+            "en": "RAII and Destructors",
+            "es": "RAII y destructores"
+          },
+          "definition": {
+            "en": "Resource Acquisition Is Initialisation: an object acquires a resource in its constructor and releases it in its destructor, which runs automatically when the object goes out of scope.",
+            "es": "Resource Acquisition Is Initialisation: un objeto adquiere un recurso en su constructor y lo libera en su destructor, que se ejecuta automáticamente cuando el objeto sale de su ámbito."
+          }
+        },
+        {
+          "term": {
+            "en": "std::unique_ptr",
+            "es": "std::unique_ptr"
+          },
+          "definition": {
+            "en": "A smart pointer that is the sole owner of a heap object and deletes it when destroyed. It cannot be copied, only moved, and is created with `std::make_unique`.",
+            "es": "Un puntero inteligente que es el único dueño de un objeto del heap y lo borra al destruirse. No se puede copiar, solo mover, y se crea con `std::make_unique`."
+          }
+        },
+        {
+          "term": {
+            "en": "std::shared_ptr",
+            "es": "std::shared_ptr"
+          },
+          "definition": {
+            "en": "A reference-counted smart pointer: every copy is an owner, `use_count()` reports how many, and the object is deleted when the last owner goes away. `std::weak_ptr` observes without owning.",
+            "es": "Un puntero inteligente con conteo de referencias: cada copia es un dueño, `use_count()` dice cuántos hay y el objeto se borra cuando se va el último. `std::weak_ptr` observa sin ser dueño."
+          }
+        },
+        {
+          "term": {
+            "en": "Copy and Move Semantics",
+            "es": "Semántica de copia y de movimiento"
+          },
+          "definition": {
+            "en": "Copying duplicates an object's state; moving transfers it from an rvalue, leaving the source valid but empty or unspecified. `std::move` marks an object as movable. Rules of 0/3/5 say which special members to write.",
+            "es": "Copiar duplica el estado de un objeto; mover lo transfiere desde un rvalue y deja la fuente válida pero vacía o no especificada. `std::move` marca un objeto como movible. Las reglas de 0/3/5 dicen qué miembros especiales escribir."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "cppreference: RAII",
+            "es": "cppreference: RAII"
+          },
+          "url": "https://en.cppreference.com/w/cpp/language/raii"
+        },
+        {
+          "label": {
+            "en": "cppreference: std::unique_ptr",
+            "es": "cppreference: std::unique_ptr"
+          },
+          "url": "https://en.cppreference.com/w/cpp/memory/unique_ptr"
+        },
+        {
+          "label": {
+            "en": "cppreference: The rule of three/five/zero",
+            "es": "cppreference: La regla de tres/cinco/cero"
+          },
+          "url": "https://en.cppreference.com/w/cpp/language/rule_of_three"
+        },
+        {
+          "label": {
+            "en": "C++ Core Guidelines: Resource management",
+            "es": "C++ Core Guidelines: Gestión de recursos (en inglés)"
+          },
+          "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-resource"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Two objects `a` then `b` are created in the same block. In what order are they destroyed?",
+            "es": "Se crean dos objetos, `a` y luego `b`, en el mismo bloque. ¿En qué orden se destruyen?"
+          },
+          "options": {
+            "en": [
+              "`a`, then `b`",
+              "`b`, then `a`",
+              "In an unspecified order",
+              "Only when the program ends"
+            ],
+            "es": [
+              "`a` y luego `b`",
+              "`b` y luego `a`",
+              "En un orden no especificado",
+              "Solo cuando termina el programa"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Automatic objects are destroyed in reverse order of construction, so later objects can safely depend on earlier ones.",
+            "es": "Los objetos automáticos se destruyen en orden inverso a su construcción, así los objetos posteriores pueden depender sin riesgo de los anteriores."
+          }
+        },
+        {
+          "question": {
+            "en": "Memory allocated with `new int[10]` must be released with...",
+            "es": "La memoria reservada con `new int[10]` se debe liberar con..."
+          },
+          "options": {
+            "en": [
+              "`delete p;`",
+              "`free(p);`",
+              "`delete[] p;`",
+              "Nothing: it is released automatically"
+            ],
+            "es": [
+              "`delete p;`",
+              "`free(p);`",
+              "`delete[] p;`",
+              "Nada: se libera sola"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`new[]` pairs with `delete[]`. Mixing forms, or mixing with `free`, is undefined behaviour. Better still, use `std::vector<int>(10)`.",
+            "es": "`new[]` va con `delete[]`. Mezclar formas, o mezclar con `free`, es comportamiento indefinido. Mejor aún, usa `std::vector<int>(10)`."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `auto b = std::move(a);` do when `a` is a `std::unique_ptr<T>`?",
+            "es": "¿Qué hace `auto b = std::move(a);` cuando `a` es un `std::unique_ptr<T>`?"
+          },
+          "options": {
+            "en": [
+              "Copies the object so both own one",
+              "Transfers ownership to `b` and leaves `a` null",
+              "Deletes the object",
+              "Does not compile"
+            ],
+            "es": [
+              "Copia el objeto para que cada uno tenga uno",
+              "Transfiere la propiedad a `b` y deja `a` nulo",
+              "Borra el objeto",
+              "No compila"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`std::move` makes `a` an rvalue, which selects `unique_ptr`'s move constructor. The object itself is not touched; only ownership changes.",
+            "es": "`std::move` convierte `a` en un rvalue, lo que elige el constructor de movimiento de `unique_ptr`. El objeto en sí no se toca; solo cambia el dueño."
+          }
+        },
+        {
+          "question": {
+            "en": "`auto p = std::make_shared<int>(5); auto q = p; { auto r = p; }`. What is `p.use_count()` after the block?",
+            "es": "`auto p = std::make_shared<int>(5); auto q = p; { auto r = p; }`. ¿Cuánto vale `p.use_count()` después del bloque?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "2",
+              "3",
+              "0"
+            ],
+            "es": [
+              "1",
+              "2",
+              "3",
+              "0"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`p` and `q` are owners. `r` was a third owner only inside the block; its destruction brought the count back to 2.",
+            "es": "`p` y `q` son dueños. `r` fue un tercer dueño solo dentro del bloque; al destruirse, la cuenta volvió a 2."
+          }
+        },
+        {
+          "question": {
+            "en": "Which classes should follow the rule of 0?",
+            "es": "¿Qué clases deberían seguir la regla de 0?"
+          },
+          "options": {
+            "en": [
+              "Only classes with no data members",
+              "Classes whose members (strings, vectors, smart pointers) already manage their own resources",
+              "Classes that own raw pointers",
+              "Abstract base classes only"
+            ],
+            "es": [
+              "Solo las clases sin miembros de datos",
+              "Las clases cuyos miembros (cadenas, vectores, punteros inteligentes) ya administran sus propios recursos",
+              "Las clases que son dueñas de punteros simples",
+              "Solo las clases base abstractas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If every member copies, moves and destroys itself correctly, the compiler-generated special members are correct too, and writing your own only adds bugs.",
+            "es": "Si cada miembro se copia, se mueve y se destruye correctamente, los miembros especiales que genera el compilador también son correctos, y escribir los tuyos solo agrega errores."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are move constructors usually marked `noexcept`?",
+            "es": "¿Por qué los constructores de movimiento se suelen marcar `noexcept`?"
+          },
+          "options": {
+            "en": [
+              "It makes them run at compile time",
+              "Containers like `std::vector` only move elements during reallocation if the move cannot fail",
+              "It is required for the code to compile",
+              "It disables copying"
+            ],
+            "es": [
+              "Hace que se ejecuten al compilar",
+              "Contenedores como `std::vector` solo mueven elementos al reasignar memoria si el movimiento no puede fallar",
+              "Es obligatorio para que el código compile",
+              "Desactiva la copia"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If a move could fail halfway through a reallocation, the vector could not restore its old state, so without `noexcept` it copies instead.",
+            "es": "Si un movimiento pudiera fallar a mitad de una reasignación, el vector no podría volver a su estado anterior, así que sin `noexcept` copia en su lugar."
+          }
+        }
+      ]
+    },
+    "cpp-stl": {
+      "minutes": 125,
+      "prerequisites": [
+        "cpp-memory"
+      ],
+      "whyItMatters": {
+        "en": "The standard library is why experienced C++ programmers rarely write raw arrays, linked lists or sorting loops: `std::vector`, `std::map`, `std::sort` and friends are tested, fast and expressive, and they manage their own memory with the RAII and move semantics from the previous module. Lambdas let you describe \"what\" (sort by score, count the big orders) in one line, and templates are the mechanism that makes all of it work for your own types with no run-time cost. Competitive programmers, game developers and systems engineers all lean on this toolkit; knowing it well is the difference between writing C with classes and writing modern C++.",
+        "es": "La biblioteca estándar es la razón por la que los programadores de C++ con experiencia casi nunca escriben arreglos simples, listas enlazadas o ciclos de ordenamiento: `std::vector`, `std::map`, `std::sort` y compañía están probados, son rápidos y expresivos, y administran su propia memoria con el RAII y la semántica de movimiento del módulo anterior. Las lambdas te permiten describir el \"qué\" (ordenar por puntaje, contar los pedidos grandes) en una línea, y las plantillas son el mecanismo que hace que todo funcione con tus propios tipos sin costo al ejecutar. Programadores competitivos, desarrolladores de videojuegos e ingenieros de sistemas se apoyan en estas herramientas; conocerlas bien es la diferencia entre escribir C con clases y escribir C++ moderno."
+      },
+      "objectives": {
+        "en": [
+          "Use `std::vector` confidently, explain `size` versus `capacity` and growth by reallocation, and use `reserve`.",
+          "Choose `std::set` or `std::map` for unique or keyed data, and look up keys without accidentally inserting them.",
+          "Combine iterators with `<algorithm>` and `<numeric>` functions such as `sort`, `find_if`, `count_if`, `accumulate` and `transform`.",
+          "Write lambdas with value, reference and init captures, and pass them to algorithms and functions.",
+          "Write function templates and class templates, and explain how the compiler instantiates them."
+        ],
+        "es": [
+          "Usar `std::vector` con confianza, explicar `size` frente a `capacity` y el crecimiento por reasignación, y usar `reserve`.",
+          "Elegir `std::set` o `std::map` para datos únicos o con clave, y buscar claves sin insertarlas por accidente.",
+          "Combinar iteradores con funciones de `<algorithm>` y `<numeric>` como `sort`, `find_if`, `count_if`, `accumulate` y `transform`.",
+          "Escribir lambdas con capturas por valor, por referencia e inicializadas, y pasarlas a algoritmos y funciones.",
+          "Escribir plantillas de funciones y de clases, y explicar cómo el compilador las instancia."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Classes, RAII and move semantics (modules 2 and 3)",
+          "Arrays and pointer arithmetic from the C course"
+        ],
+        "es": [
+          "Clases, RAII y semántica de movimiento (módulos 2 y 3)",
+          "Arreglos y aritmética de punteros del curso de C"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "`std::vector` is the default container: contiguous, cache-friendly, doubling capacity as it grows. `reserve` when you know the size.",
+          "`std::map` and `std::set` stay sorted and give O(log n) operations; `[]` inserts missing keys, `find` and `at` do not.",
+          "Algorithms take iterator ranges `[begin, end)` and report \"not found\" as `end()`; `remove_if` needs a following `erase`.",
+          "Lambdas capture by value (a snapshot) or by reference (the original); never let a reference capture outlive its variable.",
+          "Templates generate type-specific code at compile time; they must be defined in headers."
+        ],
+        "es": [
+          "`std::vector` es el contenedor por defecto: contiguo, amigable con la caché y duplica su capacidad al crecer. Usa `reserve` cuando conozcas el tamaño.",
+          "`std::map` y `std::set` se mantienen ordenados y dan operaciones O(log n); `[]` inserta claves faltantes, `find` y `at` no.",
+          "Los algoritmos reciben rangos de iteradores `[begin, end)` y avisan \"no encontrado\" con `end()`; `remove_if` necesita un `erase` después.",
+          "Las lambdas capturan por valor (una foto) o por referencia (la original); nunca dejes que una captura por referencia viva más que su variable.",
+          "Las plantillas generan código específico para cada tipo al compilar; deben definirse en los encabezados."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Keeping a pointer or iterator into a vector across a `push_back` that reallocates.",
+          "Reading a map with `m[key]` and silently inserting a default value for a missing key.",
+          "Calling `remove_if` without `erase`, or dereferencing the result of `find` without comparing it to `end()`.",
+          "Sorting with a comparison that has no tie-breaker and expecting the same order on every compiler."
+        ],
+        "es": [
+          "Guardar un puntero o un iterador a un vector durante un `push_back` que reasigna memoria.",
+          "Leer un map con `m[clave]` e insertar en silencio un valor por defecto para una clave que falta.",
+          "Llamar a `remove_if` sin `erase`, o desreferenciar el resultado de `find` sin compararlo con `end()`.",
+          "Ordenar con una comparación sin desempate y esperar el mismo orden en todos los compiladores."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: given a `std::vector<int>` of exam scores, print the count, average, highest and lowest using only standard algorithms (no hand-written loops).",
+          "Count word frequencies in a hard-coded paragraph with a `std::map<std::string, int>`, then print the five most frequent words, breaking ties alphabetically.",
+          "Write a function template `template <typename T> std::vector<T> keep_if(const std::vector<T>& v, Pred p)` (with a second template parameter for the predicate) and use it with lambdas on ints and strings.",
+          "Challenge: rewrite the café report from the main example so it also prints revenue per day in day order (Mon to Fri) and the best day, using a `std::map`, `std::max_element` with a lambda, and no raw loops over indexes."
+        ],
+        "es": [
+          "Calentamiento: dado un `std::vector<int>` de calificaciones, imprime la cantidad, el promedio, la más alta y la más baja usando solo algoritmos estándar (sin ciclos escritos a mano).",
+          "Cuenta la frecuencia de palabras en un párrafo fijo con un `std::map<std::string, int>`, y luego imprime las cinco palabras más frecuentes, desempatando en orden alfabético.",
+          "Escribe una plantilla de función `template <typename T> std::vector<T> keep_if(const std::vector<T>& v, Pred p)` (con un segundo parámetro de plantilla para el predicado) y úsala con lambdas sobre ints y cadenas.",
+          "Reto: reescribe el reporte de la cafetería del ejemplo principal para que también imprima los ingresos por día en orden (de lunes a viernes) y el mejor día, usando un `std::map`, `std::max_element` con una lambda y sin ciclos con índices."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A vector has size 4 and capacity 4. What happens inside it on the next `push_back`, and why is a pointer to `v[0]` taken earlier no longer safe?",
+          "Why does `if (m[\"key\"] > 0)` change a `std::map`, and what should you write instead?",
+          "In `int n = 1; auto a = [n] { return n; }; auto b = [&n] { return n; }; n = 2;`, what do `a()` and `b()` return?",
+          "Why are templates usually defined entirely in header files?"
+        ],
+        "es": [
+          "Un vector tiene tamaño 4 y capacidad 4. ¿Qué pasa dentro de él en el siguiente `push_back`, y por qué un puntero a `v[0]` tomado antes ya no es seguro?",
+          "¿Por qué `if (m[\"clave\"] > 0)` cambia un `std::map`, y qué deberías escribir en su lugar?",
+          "En `int n = 1; auto a = [n] { return n; }; auto b = [&n] { return n; }; n = 2;`, ¿qué devuelven `a()` y `b()`?",
+          "¿Por qué las plantillas suelen definirse por completo en archivos de encabezado?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "std::vector",
+            "es": "std::vector"
+          },
+          "definition": {
+            "en": "A contiguous, growable array that owns its elements. `push_back` adds at the end; when size reaches capacity it reallocates (about double) and moves the elements.",
+            "es": "Un arreglo contiguo que crece y es dueño de sus elementos. `push_back` agrega al final; cuando el tamaño llega a la capacidad, reasigna memoria (más o menos el doble) y mueve los elementos."
+          }
+        },
+        {
+          "term": {
+            "en": "std::map and std::set",
+            "es": "std::map y std::set"
+          },
+          "definition": {
+            "en": "Ordered associative containers built on balanced trees: `set` holds unique sorted values, `map` unique sorted keys with values. Lookups, inserts and erases are O(log n).",
+            "es": "Contenedores asociativos ordenados construidos sobre árboles balanceados: `set` guarda valores únicos ordenados, `map` claves únicas ordenadas con sus valores. Buscar, insertar y borrar es O(log n)."
+          }
+        },
+        {
+          "term": {
+            "en": "Iterators and Algorithms",
+            "es": "Iteradores y algoritmos"
+          },
+          "definition": {
+            "en": "Iterators are generalised pointers delimiting a range `[begin, end)`. The `<algorithm>` functions (`sort`, `find_if`, `count_if`, `transform`...) work on any such range.",
+            "es": "Los iteradores son punteros generalizados que delimitan un rango `[begin, end)`. Las funciones de `<algorithm>` (`sort`, `find_if`, `count_if`, `transform`...) funcionan con cualquier rango así."
+          }
+        },
+        {
+          "term": {
+            "en": "Lambdas",
+            "es": "Lambdas"
+          },
+          "definition": {
+            "en": "Unnamed function objects written inline as `[captures](params) { body }`. Captures copy variables (`[x]`) or refer to them (`[&x]`); `mutable` lets a lambda change its copies.",
+            "es": "Objetos función sin nombre escritos en línea como `[capturas](parámetros) { cuerpo }`. Las capturas copian variables (`[x]`) o se refieren a ellas (`[&x]`); `mutable` permite que una lambda cambie sus copias."
+          }
+        },
+        {
+          "term": {
+            "en": "Templates",
+            "es": "Plantillas"
+          },
+          "definition": {
+            "en": "Function and class definitions parameterised by types or values (`template <typename T>`). The compiler generates a separate version for each set of arguments used.",
+            "es": "Definiciones de funciones y de clases parametrizadas por tipos o valores (`template <typename T>`). El compilador genera una versión aparte para cada combinación de argumentos que se usa."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "cppreference: Containers library",
+            "es": "cppreference: Biblioteca de contenedores"
+          },
+          "url": "https://en.cppreference.com/w/cpp/container"
+        },
+        {
+          "label": {
+            "en": "cppreference: Algorithms library",
+            "es": "cppreference: Biblioteca de algoritmos"
+          },
+          "url": "https://en.cppreference.com/w/cpp/algorithm"
+        },
+        {
+          "label": {
+            "en": "cppreference: Lambda expressions",
+            "es": "cppreference: Expresiones lambda"
+          },
+          "url": "https://en.cppreference.com/w/cpp/language/lambda"
+        },
+        {
+          "label": {
+            "en": "learncpp.com: Function templates",
+            "es": "learncpp.com: Plantillas de funciones (en inglés)"
+          },
+          "url": "https://www.learncpp.com/cpp-tutorial/function-templates/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does `v.reserve(100)` change for an empty `std::vector<int> v`?",
+            "es": "¿Qué cambia `v.reserve(100)` en un `std::vector<int> v` vacío?"
+          },
+          "options": {
+            "en": [
+              "`size()` becomes 100",
+              "`capacity()` becomes at least 100; `size()` stays 0",
+              "It fills the vector with 100 zeros",
+              "Nothing until the first `push_back`"
+            ],
+            "es": [
+              "`size()` pasa a 100",
+              "`capacity()` pasa a ser al menos 100; `size()` sigue en 0",
+              "Llena el vector con 100 ceros",
+              "Nada hasta el primer `push_back`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`reserve` allocates room without creating elements. `resize(100)` or `std::vector<int>(100)` would create 100 zero elements.",
+            "es": "`reserve` reserva espacio sin crear elementos. `resize(100)` o `std::vector<int>(100)` crearían 100 elementos en cero."
+          }
+        },
+        {
+          "question": {
+            "en": "After `std::map<std::string, int> m; int x = m[\"a\"];`, what is `m.size()`?",
+            "es": "Después de `std::map<std::string, int> m; int x = m[\"a\"];`, ¿cuánto vale `m.size()`?"
+          },
+          "options": {
+            "en": [
+              "0",
+              "1",
+              "It does not compile",
+              "Undefined"
+            ],
+            "es": [
+              "0",
+              "1",
+              "No compila",
+              "Indefinido"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`operator[]` inserts `{\"a\", 0}` when the key is missing, then returns a reference to the new value.",
+            "es": "`operator[]` inserta `{\"a\", 0}` cuando falta la clave y luego devuelve una referencia al valor nuevo."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `std::find(v.begin(), v.end(), 7)` return when 7 is not in `v`?",
+            "es": "¿Qué devuelve `std::find(v.begin(), v.end(), 7)` cuando 7 no está en `v`?"
+          },
+          "options": {
+            "en": [
+              "`-1`",
+              "`nullptr`",
+              "`v.end()`",
+              "`v.begin()`"
+            ],
+            "es": [
+              "`-1`",
+              "`nullptr`",
+              "`v.end()`",
+              "`v.begin()`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Algorithms signal \"not found\" with the end of the range. Dereferencing `end()` is undefined behaviour, so compare first.",
+            "es": "Los algoritmos avisan \"no encontrado\" con el final del rango. Desreferenciar `end()` es comportamiento indefinido, así que compara primero."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is `v.erase(std::remove_if(v.begin(), v.end(), pred), v.end());` written with both calls?",
+            "es": "¿Por qué `v.erase(std::remove_if(v.begin(), v.end(), pred), v.end());` se escribe con las dos llamadas?"
+          },
+          "options": {
+            "en": [
+              "`remove_if` only reorders and returns the new logical end; `erase` actually shrinks the vector",
+              "`erase` sorts the vector first",
+              "It is faster than calling `remove_if` alone, but either works",
+              "`remove_if` frees memory and `erase` reuses it"
+            ],
+            "es": [
+              "`remove_if` solo reacomoda y devuelve el nuevo final lógico; `erase` es el que achica el vector",
+              "`erase` ordena primero el vector",
+              "Es más rápido que llamar solo a `remove_if`, pero ambas formas funcionan",
+              "`remove_if` libera memoria y `erase` la reutiliza"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Algorithms work on iterators and cannot change a container's size. In C++20, `std::erase_if(v, pred)` does both steps.",
+            "es": "Los algoritmos trabajan con iteradores y no pueden cambiar el tamaño de un contenedor. En C++20, `std::erase_if(v, pred)` hace los dos pasos."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `[total](int x) { total += x; }` do?",
+            "es": "¿Qué hace `[total](int x) { total += x; }`?"
+          },
+          "options": {
+            "en": [
+              "Adds to the outer `total`",
+              "Adds to a private copy each call",
+              "Does not compile: a by-value capture is `const` unless the lambda is `mutable`",
+              "Adds to a global variable"
+            ],
+            "es": [
+              "Suma al `total` de afuera",
+              "Suma a una copia privada en cada llamada",
+              "No compila: una captura por valor es `const` a menos que la lambda sea `mutable`",
+              "Suma a una variable global"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "To change the outer variable capture it by reference, `[&total]`. With `mutable` it would compile but change only the lambda's own copy.",
+            "es": "Para cambiar la variable de afuera, captúrala por referencia, `[&total]`. Con `mutable` compilaría pero solo cambiaría la copia propia de la lambda."
+          }
+        },
+        {
+          "question": {
+            "en": "Given `template <typename T> T twice(T x) { return x + x; }`, what does `twice(std::string(\"ab\"))` return?",
+            "es": "Dado `template <typename T> T twice(T x) { return x + x; }`, ¿qué devuelve `twice(std::string(\"ab\"))`?"
+          },
+          "options": {
+            "en": [
+              "`\"abab\"`",
+              "`\"ab\"`",
+              "It does not compile: templates only work with numbers",
+              "`2`"
+            ],
+            "es": [
+              "`\"abab\"`",
+              "`\"ab\"`",
+              "No compila: las plantillas solo funcionan con números",
+              "`2`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The compiler instantiates `twice<std::string>`, where `+` concatenates. Any type that supports the operations in the body works.",
+            "es": "El compilador instancia `twice<std::string>`, donde `+` concatena. Sirve cualquier tipo que admita las operaciones del cuerpo."
           }
         }
       ]
