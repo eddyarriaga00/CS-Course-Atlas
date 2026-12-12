@@ -202,6 +202,12 @@
    "type": "playlist",
    "title": "MIT 6.001 Structure and Interpretation, 1986",
    "channel": "MIT OpenCourseWare"
+  },
+  "systems-programming": {
+   "id": "PL9IEJIKnBJjH_zM5LnovnoaKlXML5qh17",
+   "type": "playlist",
+   "title": "Network Programming",
+   "channel": "Jacob Sorber"
   }
  },
  "modules": {
@@ -6594,6 +6600,148 @@
      "type": "video",
      "title": "Domain-Specific Languages with Martin Fowler",
      "channel": "OnSoftware"
+    }
+   }
+  },
+  "sp-tooling": {
+   "topics": {
+    "The Compilation Pipeline": {
+     "id": "w3iXBUbq4NY",
+     "type": "video",
+     "title": "How to Write Function-Like Preprocessor Macros (C example)",
+     "channel": "Jacob Sorber"
+    },
+    "Headers, Translation Units and Linkage": {
+     "id": "2YfM-HxQd_8",
+     "type": "video",
+     "title": "Compiling C programs with Multiple Files",
+     "channel": "Jacob Sorber"
+    },
+    "Makefiles and Build Flags": {
+     "id": "a8mPKBxQ9No",
+     "type": "video",
+     "title": "Learn make in 60 seconds.",
+     "channel": "Jacob Sorber"
+    },
+    "Debugging with assert and gdb": {
+     "id": "mfmXcbiRs0E",
+     "type": "video",
+     "title": "Learn GDB in 60 seconds",
+     "channel": "Jacob Sorber"
+    },
+    "Sanitizers and Valgrind": {
+     "id": "tEbV21aPSKw",
+     "type": "video",
+     "title": "find memory errors quickly. (-fsanitize, addresssanitizer)",
+     "channel": "Jacob Sorber"
+    }
+   }
+  },
+  "sp-memory": {
+   "topics": {
+    "The Process Address Space": {
+     "id": "XV5sRaSVtXQ",
+     "type": "video",
+     "title": "How processes get more memory. (mmap, brk)",
+     "channel": "Jacob Sorber"
+    },
+    "Writing an Allocator": {
+     "id": "MxgnS9Lwv0k",
+     "type": "video",
+     "title": "Making allocators and object pools faster using a free list",
+     "channel": "Jacob Sorber"
+    },
+    "Alignment and Struct Padding": {
+     "id": "grk4QUDveFw",
+     "type": "video",
+     "title": "Struct packing: No, you're not going crazy.",
+     "channel": "Jacob Sorber"
+    },
+    "Bit Manipulation and Packed Data": {
+     "id": "F9742wnBWRc",
+     "type": "video",
+     "title": "How do I Set, Clear, and Toggle a Single Bit?",
+     "channel": "Jacob Sorber"
+    },
+    "Endianness and Binary Formats": {
+     "id": "OoHich9BPxg",
+     "type": "video",
+     "title": "Dealing with Endianness Issues in your Programs",
+     "channel": "Jacob Sorber"
+    }
+   }
+  },
+  "sp-io": {
+   "topics": {
+    "Streams vs File Descriptors": {
+     "id": "QRZUqmf0PR4",
+     "type": "video",
+     "title": "File Descriptors: the table of integers behind *nix file I/O",
+     "channel": "Jacob Sorber"
+    },
+    "Buffering and fflush": {
+     "id": "vusV4lF0Epo",
+     "type": "video",
+     "title": "Why Printf is Magically Breaking Your Program.",
+     "channel": "Jacob Sorber"
+    },
+    "Errors: errno, perror and Return Codes": {
+     "id": "IZiUT-ipnj0",
+     "type": "video",
+     "title": "Handling Errors in C/Unix (perror, strerror, errno)",
+     "channel": "Jacob Sorber"
+    },
+    "Text vs Binary Files": {
+     "id": "BQJBe4IbsvQ",
+     "type": "video",
+     "title": "Reading and Writing Files in C, two ways (fopen vs. open)",
+     "channel": "Jacob Sorber"
+    },
+    "Memory-Mapped Files and Zero-Copy": {
+     "id": "m7E9piHcfr4",
+     "type": "video",
+     "title": "How to Map Files into Memory in C (mmap, memory mapped file io)",
+     "channel": "Jacob Sorber"
+    }
+   }
+  },
+  "sp-processes": {
+   "series": {
+    "id": "PL9IEJIKnBJjH_zM5LnovnoaKlXML5qh17",
+    "type": "playlist",
+    "title": "Network Programming",
+    "channel": "Jacob Sorber"
+   },
+   "topics": {
+    "fork, exec and wait": {
+     "id": "ss1-REMJ9GA",
+     "type": "video",
+     "title": "Creating new processes with fork()!",
+     "channel": "Jacob Sorber"
+    },
+    "Pipes and Redirection": {
+     "id": "dhFkwGRSVGk",
+     "type": "video",
+     "title": "Using Pipes and Named Pipes to get your programs working together.",
+     "channel": "Jacob Sorber"
+    },
+    "Signals and Handlers": {
+     "id": "83M5-NPDeWs",
+     "type": "video",
+     "title": "Sending and Handling Signals in C (kill, signal, sigaction)",
+     "channel": "Jacob Sorber"
+    },
+    "Threads and Mutexes": {
+     "id": "9axu8CUvOKY",
+     "type": "video",
+     "title": "Safety and Speed Issues with Threads. (pthreads, mutex, locks)",
+     "channel": "Jacob Sorber"
+    },
+    "Sockets and an Echo Server": {
+     "id": "esXw4bdaZkc",
+     "type": "video",
+     "title": "Program your own web server in C. (sockets)",
+     "channel": "Jacob Sorber"
     }
    }
   }

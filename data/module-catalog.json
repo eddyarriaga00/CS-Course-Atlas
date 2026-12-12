@@ -31,7 +31,8 @@
   "calculus",
   "digital-logic",
   "oop-design",
-  "programming-languages"
+  "programming-languages",
+  "systems-programming"
  ],
  "sequence": [
   "python-first-programs",
@@ -189,7 +190,11 @@
   "pl-paradigms",
   "pl-functional",
   "pl-types",
-  "pl-features"
+  "pl-features",
+  "sp-tooling",
+  "sp-memory",
+  "sp-io",
+  "sp-processes"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -347,7 +352,11 @@
   "pl-paradigms": "programming-languages",
   "pl-functional": "programming-languages",
   "pl-types": "programming-languages",
-  "pl-features": "programming-languages"
+  "pl-features": "programming-languages",
+  "sp-tooling": "systems-programming",
+  "sp-memory": "systems-programming",
+  "sp-io": "systems-programming",
+  "sp-processes": "systems-programming"
  },
  "modules": [
   {
@@ -2995,6 +3004,74 @@
    "es": {
     "title": "Memoria, concurrencia y diseño de lenguajes",
     "description": "Las características que definen cómo se siente un lenguaje en la práctica: memoria manual, conteo de referencias, recolección de basura por rastreo y propiedad y préstamos al estilo de Rust, alcance léxico frente a dinámico, concurrencia con hilos y candados, async/await y actores o canales, programación lógica con unificación y vuelta atrás, y cómo elegir un lenguaje o diseñar uno pequeño de dominio específico."
+   }
+  },
+  {
+   "id": "sp-tooling",
+   "title": "Building and Debugging C",
+   "description": "The toolchain behind every C program: the preprocessor, compiler, assembler and linker, header files and multiple translation units with static and extern linkage, Makefiles and the warning flags that catch bugs early, debugging with assertions and gdb, and finding memory errors with AddressSanitizer and Valgrind.",
+   "difficulty": "intermediate",
+   "topics": [
+    "The Compilation Pipeline",
+    "Headers, Translation Units and Linkage",
+    "Makefiles and Build Flags",
+    "Debugging with assert and gdb",
+    "Sanitizers and Valgrind"
+   ],
+   "es": {
+    "title": "Compilar y depurar C",
+    "description": "La cadena de herramientas detrás de cada programa en C: el preprocesador, el compilador, el ensamblador y el enlazador, los archivos de encabezado y varias unidades de traducción con enlace static y extern, los Makefiles y las banderas de advertencia que atrapan errores temprano, la depuración con aserciones y gdb, y la búsqueda de errores de memoria con AddressSanitizer y Valgrind."
+   }
+  },
+  {
+   "id": "sp-memory",
+   "title": "Memory in Practice",
+   "description": "Memory as a systems programmer sees it: the text, data, bss, heap and stack segments of a process, writing your own allocators (a bump arena and a fixed-size pool with a free list), alignment and struct padding measured with offsetof, bit manipulation and packed fields, and portable binary formats with explicit endianness.",
+   "difficulty": "intermediate",
+   "topics": [
+    "The Process Address Space",
+    "Writing an Allocator",
+    "Alignment and Struct Padding",
+    "Bit Manipulation and Packed Data",
+    "Endianness and Binary Formats"
+   ],
+   "es": {
+    "title": "La memoria en la práctica",
+    "description": "La memoria como la ve un programador de sistemas: los segmentos de texto, datos, bss, heap y pila de un proceso, cómo escribir tus propios asignadores (una arena de puntero creciente y un pool de bloques fijos con lista libre), la alineación y el relleno de structs medidos con offsetof, la manipulación de bits y los campos empaquetados, y formatos binarios portables con un orden de bytes explícito."
+   }
+  },
+  {
+   "id": "sp-io",
+   "title": "Files and I/O",
+   "description": "How C programs really read and write: file descriptors and the kernel's open-file table versus buffered FILE streams, full, line and unbuffered modes and fflush, reporting failures with return codes and errno, text versus binary data and short writes, and memory-mapped files and zero-copy I/O.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Streams vs File Descriptors",
+    "Buffering and fflush",
+    "Errors: errno, perror and Return Codes",
+    "Text vs Binary Files",
+    "Memory-Mapped Files and Zero-Copy"
+   ],
+   "es": {
+    "title": "Archivos y E/S",
+    "description": "Cómo leen y escriben de verdad los programas en C: los descriptores de archivo y la tabla de archivos abiertos del kernel frente a los flujos FILE con búfer, los modos con búfer completo, por línea y sin búfer y fflush, el reporte de fallas con códigos de retorno y errno, los datos de texto frente a los binarios y las escrituras cortas, y los archivos mapeados en memoria y la E/S sin copias."
+   }
+  },
+  {
+   "id": "sp-processes",
+   "title": "Processes, Threads and Signals",
+   "description": "The POSIX calls behind shells and servers, each shown in real C and modelled by a deterministic program: fork, exec and wait with zombies, pipes and redirection with dup2, signals, handlers and async-signal safety, pthreads with mutexes and every interleaving of a race, and sockets with an echo server and an event loop.",
+   "difficulty": "intermediate",
+   "topics": [
+    "fork, exec and wait",
+    "Pipes and Redirection",
+    "Signals and Handlers",
+    "Threads and Mutexes",
+    "Sockets and an Echo Server"
+   ],
+   "es": {
+    "title": "Procesos, hilos y señales",
+    "description": "Las llamadas POSIX detrás de los shells y los servidores, cada una mostrada en C real y modelada con un programa determinista: fork, exec y wait con zombis, tuberías y redirección con dup2, señales, manejadores y seguridad ante señales asíncronas, pthreads con mutex y todas las intercalaciones de una condición de carrera, y sockets con un servidor de eco y un ciclo de eventos."
    }
   }
  ]

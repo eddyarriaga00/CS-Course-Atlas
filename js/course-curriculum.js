@@ -1054,6 +1054,30 @@ window.COURSE_CURRICULUM = {
           "pl-features"
         ]
       }
+    ],
+    "systems-programming": [
+      {
+        "id": "sp-toolchain",
+        "title": {
+          "en": "Toolchain and Memory",
+          "es": "Herramientas y memoria"
+        },
+        "modules": [
+          "sp-tooling",
+          "sp-memory"
+        ]
+      },
+      {
+        "id": "sp-os-interface",
+        "title": {
+          "en": "Talking to the Operating System",
+          "es": "Hablar con el sistema operativo"
+        },
+        "modules": [
+          "sp-io",
+          "sp-processes"
+        ]
+      }
     ]
   },
   "modules": {
@@ -49038,6 +49062,1311 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "The first argument binds X to a; the second then requires a = b, which fails. A variable has one value within a substitution.",
             "es": "El primer argumento liga X con a; el segundo exige entonces que a = b, lo cual falla. Una variable tiene un solo valor dentro de una sustitución."
+          }
+        }
+      ]
+    },
+    "sp-tooling": {
+      "minutes": 110,
+      "prerequisites": [
+        "c-structs-files",
+        "os-processes"
+      ],
+      "whyItMatters": {
+        "en": "In the C course every program was one file compiled with one command. Real systems code is hundreds of files, built by `make`, linked against libraries, and debugged when it crashes at 3 a.m. Knowing what each stage of `gcc` does turns cryptic messages like \"undefined reference to `parse`\" or \"multiple definition of `count`\" into obvious fixes, and knowing how `static` and `extern` work lets you split a program into modules with private state. Warnings, assertions, gdb and the sanitizers are the difference between guessing and knowing: they find the out-of-bounds write or the leak on the line where it happens, instead of three functions later when the program finally misbehaves.",
+        "es": "En el curso de C cada programa era un solo archivo compilado con un solo comando. El código de sistemas real son cientos de archivos, construidos con `make`, enlazados con bibliotecas y depurados cuando fallan a las 3 de la mañana. Saber qué hace cada etapa de `gcc` convierte mensajes crípticos como \"undefined reference to `parse`\" o \"multiple definition of `count`\" en arreglos obvios, y entender `static` y `extern` te permite dividir un programa en módulos con estado privado. Las advertencias, las aserciones, gdb y los sanitizers marcan la diferencia entre adivinar y saber: encuentran la escritura fuera de límites o la fuga en la línea donde ocurre, y no tres funciones después, cuando el programa por fin se porta mal."
+      },
+      "objectives": {
+        "en": [
+          "Describe the four stages of compilation and which errors come from the preprocessor, the compiler and the linker.",
+          "Write macros safely (parentheses, stringification, token pasting) and use conditional compilation.",
+          "Split a program into `.h` and `.c` files, using `static` for private names and `extern` for shared ones.",
+          "Read and write a Makefile with targets, dependencies, variables and the flags `-Wall -Wextra -Werror -g`.",
+          "Use `assert`, gdb, AddressSanitizer and Valgrind to locate bugs, and know which tool fits which bug."
+        ],
+        "es": [
+          "Describir las cuatro etapas de la compilación y qué errores vienen del preprocesador, del compilador y del enlazador.",
+          "Escribir macros con seguridad (paréntesis, conversión a cadena, pegado de tokens) y usar compilación condicional.",
+          "Dividir un programa en archivos `.h` y `.c`, usando `static` para los nombres privados y `extern` para los compartidos.",
+          "Leer y escribir un Makefile con objetivos, dependencias, variables y las banderas `-Wall -Wextra -Werror -g`.",
+          "Usar `assert`, gdb, AddressSanitizer y Valgrind para localizar errores, y saber qué herramienta sirve para cada error."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Structs, pointers, `malloc` and `free` (C Programming)",
+          "What a process and a system call are (Operating Systems, module 1)"
+        ],
+        "es": [
+          "Structs, punteros, `malloc` y `free` (Programación en C)",
+          "Qué son un proceso y una llamada al sistema (Sistemas operativos, módulo 1)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The preprocessor only pastes text; the compiler turns one `.c` file into one `.o`; the linker resolves names across `.o` files and libraries.",
+          "Headers hold declarations; each variable or function is defined in exactly one `.c` file. `static` at file scope makes a name private to its file.",
+          "`make` rebuilds a target only when a dependency is newer, so list headers as dependencies or stale objects will survive.",
+          "`assert` checks the programmer's assumptions and vanishes with `-DNDEBUG`; bad input must be handled with return codes.",
+          "Compile with `-g -fsanitize=address,undefined` while developing; use Valgrind when you cannot recompile."
+        ],
+        "es": [
+          "El preprocesador solo pega texto; el compilador convierte un archivo `.c` en un `.o`; el enlazador resuelve nombres entre archivos `.o` y bibliotecas.",
+          "Los encabezados contienen declaraciones; cada variable o función se define en exactamente un archivo `.c`. `static` a nivel de archivo hace que un nombre sea privado de ese archivo.",
+          "`make` reconstruye un objetivo solo cuando una dependencia es más nueva, así que incluye los encabezados como dependencias o sobrevivirán objetos desactualizados.",
+          "`assert` revisa las suposiciones del programador y desaparece con `-DNDEBUG`; la entrada inválida se maneja con códigos de retorno.",
+          "Compila con `-g -fsanitize=address,undefined` mientras desarrollas; usa Valgrind cuando no puedas recompilar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing macros without parentheses, so `SQUARE(1 + 2)` becomes `1 + 2 * 1 + 2`.",
+          "Defining a variable (not just declaring it) in a header, which causes \"multiple definition\" when two files include it.",
+          "Putting side effects inside `assert(...)`, which disappear in release builds.",
+          "Ignoring warnings: most crashes in beginner C code were announced by a warning first."
+        ],
+        "es": [
+          "Escribir macros sin paréntesis, de modo que `SQUARE(1 + 2)` se convierte en `1 + 2 * 1 + 2`.",
+          "Definir una variable (no solo declararla) en un encabezado, lo que causa \"multiple definition\" cuando dos archivos lo incluyen.",
+          "Poner efectos secundarios dentro de `assert(...)`, que desaparecen en las compilaciones de producción.",
+          "Ignorar las advertencias: la mayoría de las caídas en código C de principiante fueron anunciadas antes por una advertencia."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: run `gcc -E` on a small file with `#include <stdio.h>` and count how many lines the preprocessor produced.",
+          "Split the logger example into `log.h`, `log.c` and `main.c`, build each object with `-c`, and link them. Then remove `static` from `counts` and define another `counts` in `main.c` to see the linker error.",
+          "Write a Makefile for the three files with `CFLAGS`, a pattern rule and a `clean` target. Touch `log.h` and confirm both objects rebuild.",
+          "Challenge: write a buggy program with an off-by-one heap write and a leak. Find the first with `-fsanitize=address` and the second with `valgrind --leak-check=full`, and note the line each tool reports."
+        ],
+        "es": [
+          "Calentamiento: ejecuta `gcc -E` sobre un archivo pequeño con `#include <stdio.h>` y cuenta cuántas líneas produjo el preprocesador.",
+          "Divide el ejemplo del registro en `log.h`, `log.c` y `main.c`, compila cada objeto con `-c` y enlázalos. Luego quita `static` de `counts` y define otro `counts` en `main.c` para ver el error del enlazador.",
+          "Escribe un Makefile para los tres archivos con `CFLAGS`, una regla de patrón y un objetivo `clean`. Toca `log.h` y confirma que ambos objetos se reconstruyen.",
+          "Reto: escribe un programa con un error de uno de más al escribir en el heap y una fuga. Encuentra el primero con `-fsanitize=address` y el segundo con `valgrind --leak-check=full`, y anota la línea que reporta cada herramienta."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "You get \"undefined reference to `parse_header`\" but the code compiles. Which stage failed, and what are two likely causes?",
+          "Why should a header declare `extern int verbose;` instead of `int verbose = 0;`?",
+          "Why is `assert(fread(buf, 1, n, f) == n);` a bug?"
+        ],
+        "es": [
+          "Obtienes \"undefined reference to `parse_header`\" aunque el código compila. ¿Qué etapa falló y cuáles son dos causas probables?",
+          "¿Por qué un encabezado debe declarar `extern int verbose;` en lugar de `int verbose = 0;`?",
+          "¿Por qué `assert(fread(buf, 1, n, f) == n);` es un error?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "The Compilation Pipeline",
+            "es": "La cadena de compilación"
+          },
+          "definition": {
+            "en": "Preprocess (`-E`, text substitution of `#include`, `#define`, `#if`), compile (`-S`, C to assembly), assemble (`-c`, assembly to an object file) and link (objects plus libraries to an executable).",
+            "es": "Preprocesar (`-E`, sustitución de texto de `#include`, `#define`, `#if`), compilar (`-S`, de C a ensamblador), ensamblar (`-c`, de ensamblador a archivo objeto) y enlazar (objetos y bibliotecas a un ejecutable)."
+          }
+        },
+        {
+          "term": {
+            "en": "Headers, Translation Units and Linkage",
+            "es": "Encabezados, unidades de traducción y enlace"
+          },
+          "definition": {
+            "en": "A translation unit is one `.c` file after preprocessing. Names with external linkage are shared across units by the linker; `static` at file scope gives internal linkage, private to the unit.",
+            "es": "Una unidad de traducción es un archivo `.c` después del preprocesado. Los nombres con enlace externo se comparten entre unidades gracias al enlazador; `static` a nivel de archivo da enlace interno, privado de la unidad."
+          }
+        },
+        {
+          "term": {
+            "en": "Makefiles and Build Flags",
+            "es": "Makefiles y banderas de compilación"
+          },
+          "definition": {
+            "en": "A Makefile lists targets, their dependencies and the commands that build them; `make` reruns a command only when the target is missing or older than a dependency. Flags like `-Wall -Wextra -Werror -g -O2` control warnings, debug info and optimisation.",
+            "es": "Un Makefile lista objetivos, sus dependencias y los comandos que los construyen; `make` vuelve a ejecutar un comando solo si el objetivo falta o es más viejo que una dependencia. Banderas como `-Wall -Wextra -Werror -g -O2` controlan advertencias, información de depuración y optimización."
+          }
+        },
+        {
+          "term": {
+            "en": "Debugging with assert and gdb",
+            "es": "Depurar con assert y gdb"
+          },
+          "definition": {
+            "en": "`assert(cond)` aborts with the file and line when an assumption is false (and compiles to nothing with `NDEBUG`). gdb runs a program under control: breakpoints, stepping, printing variables, backtraces and watchpoints.",
+            "es": "`assert(cond)` aborta con el archivo y la línea cuando una suposición es falsa (y no genera código con `NDEBUG`). gdb ejecuta un programa bajo control: puntos de interrupción, paso a paso, impresión de variables, trazas de llamadas y puntos de vigilancia."
+          }
+        },
+        {
+          "term": {
+            "en": "Sanitizers and Valgrind",
+            "es": "Sanitizers y Valgrind"
+          },
+          "definition": {
+            "en": "AddressSanitizer and UndefinedBehaviorSanitizer (`-fsanitize=address,undefined`) add run-time checks at compile time; Valgrind runs an unmodified binary on a virtual CPU. Both report out-of-bounds access, use-after-free, double free and leaks with source lines.",
+            "es": "AddressSanitizer y UndefinedBehaviorSanitizer (`-fsanitize=address,undefined`) agregan revisiones en tiempo de ejecución al compilar; Valgrind ejecuta un binario sin modificar sobre una CPU virtual. Ambos reportan accesos fuera de límites, uso después de liberar, doble liberación y fugas con líneas de código."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "GCC manual: Overall Options (the compilation stages)",
+            "es": "Manual de GCC: opciones generales (las etapas de compilación)"
+          },
+          "url": "https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html"
+        },
+        {
+          "label": {
+            "en": "GNU make manual",
+            "es": "Manual de GNU make"
+          },
+          "url": "https://www.gnu.org/software/make/manual/make.html"
+        },
+        {
+          "label": {
+            "en": "Debugging with GDB",
+            "es": "Depurar con GDB"
+          },
+          "url": "https://sourceware.org/gdb/current/onlinedocs/gdb/"
+        },
+        {
+          "label": {
+            "en": "Clang AddressSanitizer documentation",
+            "es": "Documentación de AddressSanitizer de Clang"
+          },
+          "url": "https://clang.llvm.org/docs/AddressSanitizer.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which stage reports \"multiple definition of `count`\"?",
+            "es": "¿Qué etapa reporta \"multiple definition of `count`\"?"
+          },
+          "options": {
+            "en": [
+              "The linker",
+              "The preprocessor",
+              "The compiler, while parsing",
+              "The assembler"
+            ],
+            "es": [
+              "El enlazador",
+              "El preprocesador",
+              "El compilador, al analizar el código",
+              "El ensamblador"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each `.c` file compiles fine on its own; only the linker sees that two object files both define `count` with external linkage.",
+            "es": "Cada archivo `.c` compila bien por sí solo; solo el enlazador ve que dos archivos objeto definen `count` con enlace externo."
+          }
+        },
+        {
+          "question": {
+            "en": "With `#define TWICE(x) x + x`, what is `TWICE(3) * 2`?",
+            "es": "Con `#define TWICE(x) x + x`, ¿cuánto vale `TWICE(3) * 2`?"
+          },
+          "options": {
+            "en": [
+              "9",
+              "12",
+              "6",
+              "It does not compile"
+            ],
+            "es": [
+              "9",
+              "12",
+              "6",
+              "No compila"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The macro pastes text: `3 + 3 * 2`, which is 9. Writing `((x) + (x))` gives the intended 12.",
+            "es": "La macro pega texto: `3 + 3 * 2`, que es 9. Escribir `((x) + (x))` da el 12 esperado."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `static int counter;` at file scope mean?",
+            "es": "¿Qué significa `static int counter;` a nivel de archivo?"
+          },
+          "options": {
+            "en": [
+              "The variable is visible only inside this `.c` file",
+              "The variable cannot be changed",
+              "The variable lives on the stack",
+              "The variable is shared by every file that includes the header"
+            ],
+            "es": [
+              "La variable solo es visible dentro de este archivo `.c`",
+              "La variable no se puede modificar",
+              "La variable vive en la pila",
+              "La variable la comparten todos los archivos que incluyen el encabezado"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "At file scope `static` means internal linkage. The variable still lives for the whole program, but other translation units cannot name it.",
+            "es": "A nivel de archivo, `static` significa enlace interno. La variable sigue viviendo todo el programa, pero otras unidades de traducción no pueden nombrarla."
+          }
+        },
+        {
+          "question": {
+            "en": "After editing `util.h`, `make` rebuilds nothing and the program behaves wrongly. What is the likely cause?",
+            "es": "Después de editar `util.h`, `make` no reconstruye nada y el programa se comporta mal. ¿Cuál es la causa probable?"
+          },
+          "options": {
+            "en": [
+              "The rules do not list `util.h` as a dependency of the objects",
+              "`make` never looks at timestamps",
+              "Headers cannot be used with make",
+              "The compiler cached the old header"
+            ],
+            "es": [
+              "Las reglas no incluyen `util.h` como dependencia de los objetos",
+              "`make` nunca mira las fechas de modificación",
+              "Los encabezados no se pueden usar con make",
+              "El compilador guardó en caché el encabezado viejo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`make` only compares the times of the files a rule names. If `main.o: main.c` omits `util.h`, the stale object survives. List headers, or generate dependencies with `-MMD`.",
+            "es": "`make` solo compara las fechas de los archivos que una regla menciona. Si `main.o: main.c` omite `util.h`, el objeto desactualizado sobrevive. Lista los encabezados o genera dependencias con `-MMD`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which tool is best for finding a leak in a binary you cannot recompile?",
+            "es": "¿Qué herramienta es mejor para encontrar una fuga en un binario que no puedes recompilar?"
+          },
+          "options": {
+            "en": [
+              "Valgrind (memcheck)",
+              "AddressSanitizer",
+              "`-Wall -Wextra`",
+              "`assert`"
+            ],
+            "es": [
+              "Valgrind (memcheck)",
+              "AddressSanitizer",
+              "`-Wall -Wextra`",
+              "`assert`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Sanitizers and warnings act at compile time. Valgrind instruments the unmodified program at run time, at the price of running it 10 to 50 times slower.",
+            "es": "Los sanitizers y las advertencias actúan al compilar. Valgrind instrumenta el programa sin modificar en tiempo de ejecución, a cambio de ejecutarlo de 10 a 50 veces más lento."
+          }
+        },
+        {
+          "question": {
+            "en": "When should you use `assert` instead of returning an error code?",
+            "es": "¿Cuándo debes usar `assert` en lugar de devolver un código de error?"
+          },
+          "options": {
+            "en": [
+              "For conditions that can only be false if the program itself has a bug",
+              "For checking user input",
+              "For checking that `fopen` succeeded",
+              "Never; assert is deprecated"
+            ],
+            "es": [
+              "Para condiciones que solo pueden ser falsas si el propio programa tiene un error",
+              "Para revisar la entrada del usuario",
+              "Para revisar que `fopen` funcionó",
+              "Nunca; assert está obsoleto"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Asserts document internal invariants and are removed in release builds. Missing files and bad input happen in correct programs, so they need real error handling.",
+            "es": "Las aserciones documentan invariantes internas y se eliminan en producción. Los archivos faltantes y la entrada inválida ocurren en programas correctos, así que necesitan manejo de errores real."
+          }
+        }
+      ]
+    },
+    "sp-memory": {
+      "minutes": 120,
+      "prerequisites": [
+        "sp-tooling"
+      ],
+      "whyItMatters": {
+        "en": "The Operating Systems course showed virtual memory and paging from the kernel's side. This module is the view from inside a C program: which segment each variable lives in and how long it lives, what `malloc` is really doing, and why the bytes of a struct are not simply its fields laid end to end. Systems code constantly reads and writes raw bytes, in file formats, network packets, device registers and databases, so you need to pack flags into bits, compute aligned offsets and decode integers in a defined byte order. Custom allocators such as arenas and pools are also one of the most effective performance tools in C: games, compilers, databases and web servers all use them.",
+        "es": "El curso de Sistemas operativos mostró la memoria virtual y la paginación desde el lado del kernel. Este módulo es la vista desde dentro de un programa en C: en qué segmento vive cada variable y cuánto tiempo vive, qué hace realmente `malloc`, y por qué los bytes de un struct no son simplemente sus campos uno detrás de otro. El código de sistemas lee y escribe bytes crudos todo el tiempo, en formatos de archivo, paquetes de red, registros de dispositivos y bases de datos, así que necesitas empaquetar banderas en bits, calcular desplazamientos alineados y decodificar enteros en un orden de bytes definido. Los asignadores propios, como las arenas y los pools, son además una de las herramientas de rendimiento más eficaces de C: los usan videojuegos, compiladores, bases de datos y servidores web."
+      },
+      "objectives": {
+        "en": [
+          "Place globals, statics, locals, string literals and heap blocks in the right segment and state their lifetimes.",
+          "Implement a bump (arena) allocator with alignment and a fixed-size pool with an O(1) free list.",
+          "Predict field offsets and padding of structs with `char` and `int` fields using `offsetof` and `_Alignof`, and reorder fields to save space.",
+          "Set, clear, toggle and test bits, and pack several small values into one integer with shifts and masks.",
+          "Encode and decode integers in big-endian and little-endian order with shifts, and design a small binary header."
+        ],
+        "es": [
+          "Ubicar globales, estáticas, locales, literales de cadena y bloques del heap en el segmento correcto e indicar su tiempo de vida.",
+          "Implementar un asignador de arena (puntero creciente) con alineación y un pool de bloques fijos con una lista libre O(1).",
+          "Predecir desplazamientos de campos y el relleno de structs con campos `char` e `int` usando `offsetof` y `_Alignof`, y reordenar campos para ahorrar espacio.",
+          "Encender, apagar, alternar y probar bits, y empaquetar varios valores pequeños en un entero con desplazamientos y máscaras.",
+          "Codificar y decodificar enteros en orden big-endian y little-endian con desplazamientos, y diseñar un encabezado binario pequeño."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Building with warnings and sanitizers (module 1)",
+          "Virtual memory and address spaces (Operating Systems, module 4)"
+        ],
+        "es": [
+          "Compilar con advertencias y sanitizers (módulo 1)",
+          "Memoria virtual y espacios de direcciones (Sistemas operativos, módulo 4)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Locals live on the stack and die when the function returns; globals and statics live for the whole run; heap blocks live until `free`.",
+          "An arena allocates by bumping an offset and frees everything at once; a pool with a free list gives O(1) alloc and free for one block size.",
+          "Round an offset up to a power-of-two alignment with `(n + a - 1) & ~(a - 1)`.",
+          "The compiler pads structs so each field is aligned; order fields from largest to smallest alignment to reduce padding.",
+          "Never `fwrite` a struct or an int as raw memory for a file format; encode each field with shifts in a documented byte order."
+        ],
+        "es": [
+          "Las locales viven en la pila y mueren cuando la función regresa; las globales y estáticas viven toda la ejecución; los bloques del heap viven hasta `free`.",
+          "Una arena asigna moviendo un desplazamiento y libera todo de una vez; un pool con lista libre da asignación y liberación O(1) para un solo tamaño de bloque.",
+          "Redondea un desplazamiento hacia arriba a una alineación potencia de dos con `(n + a - 1) & ~(a - 1)`.",
+          "El compilador rellena los structs para que cada campo quede alineado; ordena los campos de mayor a menor alineación para reducir el relleno.",
+          "Nunca hagas `fwrite` de un struct o de un int como memoria cruda para un formato de archivo; codifica cada campo con desplazamientos en un orden de bytes documentado."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Returning a pointer to a local variable, whose stack frame is gone after the return.",
+          "Assuming `sizeof(struct)` equals the sum of its fields' sizes.",
+          "Doing bit operations on signed integers, where shifting into the sign bit is undefined.",
+          "Writing structs to disk or the network with `fwrite`/`send`, which bakes in the padding and byte order of one machine."
+        ],
+        "es": [
+          "Devolver un puntero a una variable local, cuyo marco de pila ya no existe después del return.",
+          "Suponer que `sizeof(struct)` es igual a la suma de los tamaños de sus campos.",
+          "Hacer operaciones de bits con enteros con signo, donde desplazar hacia el bit de signo es indefinido.",
+          "Escribir structs en disco o en la red con `fwrite`/`send`, lo que deja fijos el relleno y el orden de bytes de una sola máquina."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: on Linux, run a program that sleeps and look at `/proc/<pid>/maps`. Find the text, heap and stack regions.",
+          "Add `arena_mark` and `arena_release_to(mark)` to the arena so a function can free just what it allocated (a \"scratch\" arena).",
+          "Take a struct with fields `char, int, char, int, char` and reorder it to the smallest size. Check with `offsetof` and `sizeof`.",
+          "Challenge: design a 12-byte binary header for an image format (magic, version, width, height, flags) in big-endian, write an encoder and a decoder, and reject headers with a wrong magic or unknown flag bits."
+        ],
+        "es": [
+          "Calentamiento: en Linux, ejecuta un programa que duerma y mira `/proc/<pid>/maps`. Encuentra las regiones de texto, heap y pila.",
+          "Agrega `arena_mark` y `arena_release_to(mark)` a la arena para que una función pueda liberar solo lo que asignó (una arena \"temporal\").",
+          "Toma un struct con campos `char, int, char, int, char` y reordénalo para que ocupe lo menos posible. Compruébalo con `offsetof` y `sizeof`.",
+          "Reto: diseña un encabezado binario de 12 bytes para un formato de imagen (número mágico, versión, ancho, alto, banderas) en big-endian, escribe un codificador y un decodificador, y rechaza encabezados con número mágico incorrecto o con bits de bandera desconocidos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is `char *name(void) { char buf[16]; strcpy(buf, \"ana\"); return buf; }` broken, and what are two ways to fix it?",
+          "With `struct S { char a; int b; char c; };` on a platform where `_Alignof(int)` is 4, what are the offsets and the size, and why?",
+          "Why does `fwrite(&x, sizeof x, 1, f)` for a `uint32_t x` produce a file that another computer may read differently?"
+        ],
+        "es": [
+          "¿Por qué `char *name(void) { char buf[16]; strcpy(buf, \"ana\"); return buf; }` está mal, y cuáles son dos formas de arreglarlo?",
+          "Con `struct S { char a; int b; char c; };` en una plataforma donde `_Alignof(int)` es 4, ¿cuáles son los desplazamientos y el tamaño, y por qué?",
+          "¿Por qué `fwrite(&x, sizeof x, 1, f)` para un `uint32_t x` produce un archivo que otra computadora podría leer distinto?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "The Process Address Space",
+            "es": "El espacio de direcciones del proceso"
+          },
+          "definition": {
+            "en": "The virtual memory layout of a running program: text (code, constants), data and bss (globals and statics), the heap (`malloc`), memory-mapped regions and the stack (locals and call frames).",
+            "es": "La disposición de la memoria virtual de un programa en ejecución: texto (código, constantes), datos y bss (globales y estáticas), el heap (`malloc`), regiones mapeadas en memoria y la pila (locales y marcos de llamada)."
+          }
+        },
+        {
+          "term": {
+            "en": "Writing an Allocator",
+            "es": "Escribir un asignador"
+          },
+          "definition": {
+            "en": "An allocator hands out pieces of a larger memory region. A bump or arena allocator moves an offset forward and frees all at once; a pool keeps equal-size free blocks in a free list for O(1) allocation and release.",
+            "es": "Un asignador reparte pedazos de una región de memoria más grande. Un asignador de arena mueve un desplazamiento hacia adelante y libera todo de una vez; un pool guarda bloques libres del mismo tamaño en una lista libre para asignar y liberar en O(1)."
+          }
+        },
+        {
+          "term": {
+            "en": "Alignment and Struct Padding",
+            "es": "Alineación y relleno de structs"
+          },
+          "definition": {
+            "en": "Each type must start at an address that is a multiple of its alignment (`_Alignof`). The compiler inserts padding bytes between and after struct fields to satisfy it; `offsetof` reports where each field starts.",
+            "es": "Cada tipo debe empezar en una dirección múltiplo de su alineación (`_Alignof`). El compilador inserta bytes de relleno entre los campos de un struct y al final para cumplirla; `offsetof` indica dónde empieza cada campo."
+          }
+        },
+        {
+          "term": {
+            "en": "Bit Manipulation and Packed Data",
+            "es": "Manipulación de bits y datos empaquetados"
+          },
+          "definition": {
+            "en": "Using `&`, `|`, `^`, `~`, `<<` and `>>` on unsigned integers to test and change individual bits, and to store several small fields (flags, permissions, colour channels) in one integer.",
+            "es": "Usar `&`, `|`, `^`, `~`, `<<` y `>>` sobre enteros sin signo para probar y cambiar bits individuales, y para guardar varios campos pequeños (banderas, permisos, canales de color) en un solo entero."
+          }
+        },
+        {
+          "term": {
+            "en": "Endianness and Binary Formats",
+            "es": "Orden de bytes y formatos binarios"
+          },
+          "definition": {
+            "en": "Endianness is the order of a multi-byte value's bytes in memory: big-endian puts the most significant byte first (network order), little-endian the least significant. Portable formats specify the order and encode with shifts.",
+            "es": "El orden de bytes (endianness) es el orden en memoria de los bytes de un valor de varios bytes: big-endian pone primero el byte más significativo (orden de red), little-endian el menos significativo. Los formatos portables especifican el orden y codifican con desplazamientos."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "cppreference: offsetof",
+            "es": "cppreference: offsetof"
+          },
+          "url": "https://en.cppreference.com/w/c/types/offsetof"
+        },
+        {
+          "label": {
+            "en": "cppreference: Objects and alignment",
+            "es": "cppreference: Objetos y alineación"
+          },
+          "url": "https://en.cppreference.com/w/c/language/object"
+        },
+        {
+          "label": {
+            "en": "Computer Systems: A Programmer's Perspective (CS:APP) student site",
+            "es": "Computer Systems: A Programmer's Perspective (CS:APP), sitio para estudiantes"
+          },
+          "url": "https://csapp.cs.cmu.edu/"
+        },
+        {
+          "label": {
+            "en": "Bit Twiddling Hacks (Stanford)",
+            "es": "Bit Twiddling Hacks (Stanford)"
+          },
+          "url": "https://graphics.stanford.edu/~seander/bithacks.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Where does `static int hits = 0;` declared inside a function live?",
+            "es": "¿Dónde vive `static int hits = 0;` declarado dentro de una función?"
+          },
+          "options": {
+            "en": [
+              "In the data/bss segment, for the whole program",
+              "On the stack, until the function returns",
+              "On the heap",
+              "In a CPU register"
+            ],
+            "es": [
+              "En el segmento de datos/bss, durante todo el programa",
+              "En la pila, hasta que la función regresa",
+              "En el heap",
+              "En un registro de la CPU"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`static` gives static storage duration: one copy, created before `main` and alive until exit, even though the name is only visible inside the function.",
+            "es": "`static` da duración de almacenamiento estática: una sola copia, creada antes de `main` y viva hasta el final, aunque el nombre solo sea visible dentro de la función."
+          }
+        },
+        {
+          "question": {
+            "en": "An arena has `used = 5`. What offset does an allocation with alignment 4 get?",
+            "es": "Una arena tiene `used = 5`. ¿Qué desplazamiento recibe una asignación con alineación 4?"
+          },
+          "options": {
+            "en": [
+              "8",
+              "5",
+              "4",
+              "9"
+            ],
+            "es": [
+              "8",
+              "5",
+              "4",
+              "9"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`(5 + 3) & ~3` is 8, the next multiple of 4. Offset 4 would overlap the previous allocation.",
+            "es": "`(5 + 3) & ~3` es 8, el siguiente múltiplo de 4. El desplazamiento 4 se encimaría con la asignación anterior."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is freeing a block in a free-list pool O(1)?",
+            "es": "¿Por qué liberar un bloque en un pool con lista libre es O(1)?"
+          },
+          "options": {
+            "en": [
+              "The block is pushed on the front of a linked list of free blocks",
+              "The pool sorts free blocks by address",
+              "Blocks are never freed",
+              "The operating system does it"
+            ],
+            "es": [
+              "El bloque se agrega al frente de una lista enlazada de bloques libres",
+              "El pool ordena los bloques libres por dirección",
+              "Los bloques nunca se liberan",
+              "Lo hace el sistema operativo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "All blocks have the same size, so there is no searching or merging: free is \"link this block to the old head and make it the head\".",
+            "es": "Todos los bloques tienen el mismo tamaño, así que no hay que buscar ni fusionar: liberar es \"enlaza este bloque con la cabeza vieja y hazlo la nueva cabeza\"."
+          }
+        },
+        {
+          "question": {
+            "en": "Which expression clears bit 3 of `unsigned x`?",
+            "es": "¿Qué expresión apaga el bit 3 de `unsigned x`?"
+          },
+          "options": {
+            "en": [
+              "`x & ~(1u << 3)`",
+              "`x | (1u << 3)`",
+              "`x ^ 3`",
+              "`x >> 3`"
+            ],
+            "es": [
+              "`x & ~(1u << 3)`",
+              "`x | (1u << 3)`",
+              "`x ^ 3`",
+              "`x >> 3`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The mask `~(1u << 3)` has every bit set except bit 3, so AND keeps all other bits and forces bit 3 to 0. `|` sets it and `^` toggles a mask.",
+            "es": "La máscara `~(1u << 3)` tiene todos los bits encendidos menos el 3, así que AND conserva los demás bits y fuerza el bit 3 a 0. `|` lo enciende y `^` alterna una máscara."
+          }
+        },
+        {
+          "question": {
+            "en": "A little-endian machine stores `0x11223344`. What is the first byte in memory?",
+            "es": "Una máquina little-endian guarda `0x11223344`. ¿Cuál es el primer byte en memoria?"
+          },
+          "options": {
+            "en": [
+              "0x44",
+              "0x11",
+              "0x22",
+              "0x34"
+            ],
+            "es": [
+              "0x44",
+              "0x11",
+              "0x22",
+              "0x34"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Little-endian stores the least significant byte at the lowest address: 44 33 22 11. Big-endian would store 11 22 33 44.",
+            "es": "Little-endian guarda el byte menos significativo en la dirección más baja: 44 33 22 11. Big-endian guardaría 11 22 33 44."
+          }
+        },
+        {
+          "question": {
+            "en": "Which ordering of fields `int a; char b; int c; char d;` gives the smallest struct (with 4-byte ints)?",
+            "es": "¿Qué orden de los campos `int a; char b; int c; char d;` da el struct más pequeño (con int de 4 bytes)?"
+          },
+          "options": {
+            "en": [
+              "`int a; int c; char b; char d;` (12 bytes)",
+              "The original order (12 bytes)",
+              "`char b; int a; char d; int c;` (12 bytes)",
+              "All orders give the same size"
+            ],
+            "es": [
+              "`int a; int c; char b; char d;` (12 bytes)",
+              "El orden original (12 bytes)",
+              "`char b; int a; char d; int c;` (12 bytes)",
+              "Todos los órdenes dan el mismo tamaño"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The original order is 16 bytes (padding after each char) and so is `char, int, char, int`. Grouping the ints first leaves the two chars together with only 2 bytes of tail padding: 12.",
+            "es": "El orden original ocupa 16 bytes (relleno después de cada char), igual que `char, int, char, int`. Agrupar primero los int deja los dos char juntos con solo 2 bytes de relleno al final: 12."
+          }
+        }
+      ]
+    },
+    "sp-io": {
+      "minutes": 115,
+      "prerequisites": [
+        "sp-memory"
+      ],
+      "whyItMatters": {
+        "en": "In Unix \"everything is a file\": regular files, terminals, pipes, sockets and devices are all read and written through the same small integers, file descriptors. Understanding the layer underneath `printf` and `fgets` explains everyday puzzles: why output appears late or twice, why a program that works on the terminal behaves differently when piped, why `read` returned fewer bytes than you asked for, and why a failed call left a confusing `errno`. The Operating Systems course built a file system from inodes and blocks; this module is the programmer's side of that interface, including the fast paths, buffering and `mmap`, that databases and web servers depend on.",
+        "es": "En Unix \"todo es un archivo\": los archivos normales, las terminales, las tuberías, los sockets y los dispositivos se leen y escriben con los mismos enteros pequeños, los descriptores de archivo. Entender la capa que está debajo de `printf` y `fgets` explica acertijos cotidianos: por qué la salida aparece tarde o duplicada, por qué un programa que funciona en la terminal se comporta distinto al conectarlo a una tubería, por qué `read` devolvió menos bytes de los que pediste y por qué una llamada fallida dejó un `errno` confuso. El curso de Sistemas operativos construyó un sistema de archivos con inodos y bloques; este módulo es el lado del programador de esa interfaz, incluidos los caminos rápidos, el búfer y `mmap`, de los que dependen las bases de datos y los servidores web."
+      },
+      "objectives": {
+        "en": [
+          "Explain file descriptors, the per-process fd table and the shared open-file entry, and how `dup` and `close` affect them.",
+          "Predict when buffered output is actually written in full, line and unbuffered modes, and use `fflush` and `setvbuf` deliberately.",
+          "Check return values and `errno` correctly, parse integers safely with `strtol`, and clean up with a single exit path.",
+          "Choose between text and binary representations, handle short reads and writes, and read data back reliably.",
+          "Describe how `mmap` avoids copies and loads pages lazily, and when it beats `read`."
+        ],
+        "es": [
+          "Explicar los descriptores de archivo, la tabla de descriptores de cada proceso y la entrada compartida de archivo abierto, y cómo las afectan `dup` y `close`.",
+          "Predecir cuándo se escribe realmente la salida con búfer en los modos completo, por línea y sin búfer, y usar `fflush` y `setvbuf` a propósito.",
+          "Revisar correctamente los valores de retorno y `errno`, convertir enteros de forma segura con `strtol` y liberar recursos con una sola ruta de salida.",
+          "Elegir entre representaciones de texto y binarias, manejar lecturas y escrituras cortas y volver a leer los datos de forma confiable.",
+          "Describir cómo `mmap` evita copias y carga las páginas de forma perezosa, y cuándo le gana a `read`."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Binary formats and byte order (module 2)",
+          "File systems and the page cache (Operating Systems, module 4)"
+        ],
+        "es": [
+          "Formatos binarios y orden de bytes (módulo 2)",
+          "Sistemas de archivos y la caché de páginas (Sistemas operativos, módulo 4)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A file descriptor indexes the process's fd table; entries point to open-file objects that hold the offset, and `dup` shares one.",
+          "`open` returns the lowest free descriptor, which is how shells redirect: close 1, open a file, and it becomes stdout.",
+          "stdio buffers output; files and pipes are fully buffered, terminals line-buffered, stderr unbuffered. `fflush` and normal exit write what is left.",
+          "Check the return value first, then `errno`; set `errno = 0` before `strtol` and save it immediately after a failure.",
+          "`read` and `write` may transfer fewer bytes than requested: always loop on the count they return."
+        ],
+        "es": [
+          "Un descriptor de archivo es un índice en la tabla de descriptores del proceso; las entradas apuntan a objetos de archivo abierto que guardan el desplazamiento, y `dup` comparte uno.",
+          "`open` devuelve el descriptor libre más bajo; así redirigen los shells: cierran el 1, abren un archivo y ese pasa a ser stdout.",
+          "stdio guarda la salida en un búfer; los archivos y las tuberías usan búfer completo, las terminales por línea y stderr no usa búfer. `fflush` y una salida normal escriben lo que quede.",
+          "Revisa primero el valor de retorno y después `errno`; pon `errno = 0` antes de `strtol` y guárdalo justo después de una falla.",
+          "`read` y `write` pueden transferir menos bytes de los pedidos: siempre repite en un ciclo usando la cantidad que devuelven."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Assuming one `read` call returns the whole file or a whole line.",
+          "Printing a progress message without a newline or `fflush` and wondering why it never appears before a crash.",
+          "Reading `errno` after a call that succeeded, or after another call (even `printf`) has overwritten it.",
+          "Using `atoi`, which cannot report errors, instead of `strtol` with an end pointer."
+        ],
+        "es": [
+          "Suponer que una sola llamada a `read` devuelve todo el archivo o una línea completa.",
+          "Imprimir un mensaje de progreso sin salto de línea ni `fflush` y preguntarse por qué nunca aparece antes de una caída.",
+          "Leer `errno` después de una llamada que tuvo éxito, o después de que otra llamada (incluso `printf`) lo sobrescribiera.",
+          "Usar `atoi`, que no puede reportar errores, en lugar de `strtol` con un puntero de fin."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: on Linux, run `ls -l /proc/self/fd` and identify descriptors 0, 1 and 2. Then run `ls -l /proc/self/fd < /etc/hostname`.",
+          "Write `cat` with `open`, `read` and `write` only, looping until `read` returns 0 and handling short writes.",
+          "Run a program that does `printf(\"a\"); fork(); printf(\"b\\n\");` once on a terminal and once piped to `cat`. Explain the different outputs.",
+          "Challenge: write `int write_all(int fd, const void *buf, size_t n)` that retries on short writes and on `EINTR`, and a `copy_file` that uses it with a `goto cleanup` error path."
+        ],
+        "es": [
+          "Calentamiento: en Linux, ejecuta `ls -l /proc/self/fd` e identifica los descriptores 0, 1 y 2. Luego ejecuta `ls -l /proc/self/fd < /etc/hostname`.",
+          "Escribe `cat` usando solo `open`, `read` y `write`, repitiendo hasta que `read` devuelva 0 y manejando las escrituras cortas.",
+          "Ejecuta un programa que haga `printf(\"a\"); fork(); printf(\"b\\n\");` una vez en la terminal y otra conectado con una tubería a `cat`. Explica por qué las salidas son distintas.",
+          "Reto: escribe `int write_all(int fd, const void *buf, size_t n)` que reintente ante escrituras cortas y ante `EINTR`, y un `copy_file` que la use con una ruta de error `goto cleanup`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A program closes descriptor 1 and then calls `open(\"out.txt\", O_WRONLY | O_CREAT, 0644)`. Where does a later `printf` go, and why?",
+          "Why can `printf(\"loading...\")` followed by a crash print nothing, and how do you make sure the message is seen?",
+          "How do you tell whether `strtol(s, &end, 10)` returned 0 because the input was \"0\" or because it contained no number?"
+        ],
+        "es": [
+          "Un programa cierra el descriptor 1 y luego llama a `open(\"out.txt\", O_WRONLY | O_CREAT, 0644)`. ¿A dónde va un `printf` posterior, y por qué?",
+          "¿Por qué `printf(\"loading...\")` seguido de una caída puede no imprimir nada, y cómo te aseguras de que el mensaje se vea?",
+          "¿Cómo distingues si `strtol(s, &end, 10)` devolvió 0 porque la entrada era \"0\" o porque no contenía ningún número?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Streams vs File Descriptors",
+            "es": "Flujos frente a descriptores de archivo"
+          },
+          "definition": {
+            "en": "A file descriptor is a small integer naming an open file in the kernel, used with system calls like `read` and `write`. A stream (`FILE *`) is the C library's buffered wrapper around a descriptor, used with `fprintf`, `fgets` and `fread`.",
+            "es": "Un descriptor de archivo es un entero pequeño que nombra un archivo abierto en el kernel y se usa con llamadas al sistema como `read` y `write`. Un flujo (`FILE *`) es la envoltura con búfer de la biblioteca de C alrededor de un descriptor, y se usa con `fprintf`, `fgets` y `fread`."
+          }
+        },
+        {
+          "term": {
+            "en": "Buffering and fflush",
+            "es": "Búfer y fflush"
+          },
+          "definition": {
+            "en": "stdio collects output in memory and issues a `write` when the buffer fills (full buffering), at each newline (line buffering) or immediately (unbuffered). `fflush` forces the pending bytes out; `setvbuf` chooses the mode.",
+            "es": "stdio junta la salida en memoria y hace un `write` cuando el búfer se llena (búfer completo), en cada salto de línea (búfer por línea) o de inmediato (sin búfer). `fflush` obliga a escribir los bytes pendientes; `setvbuf` elige el modo."
+          }
+        },
+        {
+          "term": {
+            "en": "Errors: errno, perror and Return Codes",
+            "es": "Errores: errno, perror y códigos de retorno"
+          },
+          "definition": {
+            "en": "C functions signal failure through their return value (-1, `NULL`, 0) and store a reason code such as `ENOENT` or `ERANGE` in `errno`. `perror` and `strerror` turn the code into a message.",
+            "es": "Las funciones de C indican una falla con su valor de retorno (-1, `NULL`, 0) y guardan un código de razón como `ENOENT` o `ERANGE` en `errno`. `perror` y `strerror` convierten el código en un mensaje."
+          }
+        },
+        {
+          "term": {
+            "en": "Text vs Binary Files",
+            "es": "Archivos de texto frente a binarios"
+          },
+          "definition": {
+            "en": "Text files store characters, readable but needing parsing; binary files store raw bytes in a defined layout, compact and fast but needing an agreed format. Open with `\"rb\"`/`\"wb\"` to avoid newline translation on Windows.",
+            "es": "Los archivos de texto guardan caracteres, legibles pero que hay que interpretar; los binarios guardan bytes crudos con una disposición definida, compactos y rápidos pero que necesitan un formato acordado. Ábrelos con `\"rb\"`/`\"wb\"` para evitar la traducción de saltos de línea en Windows."
+          }
+        },
+        {
+          "term": {
+            "en": "Memory-Mapped Files and Zero-Copy",
+            "es": "Archivos mapeados en memoria y cero copias"
+          },
+          "definition": {
+            "en": "`mmap` maps a file's pages into the address space so it can be read through a pointer, with no copy into a user buffer and pages loaded on first touch. Zero-copy calls like `sendfile` move data between descriptors inside the kernel.",
+            "es": "`mmap` mapea las páginas de un archivo en el espacio de direcciones para leerlo a través de un puntero, sin copiarlo a un búfer de usuario y cargando las páginas al primer acceso. Las llamadas sin copias como `sendfile` mueven datos entre descriptores dentro del kernel."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "The GNU C Library: Input/Output on Streams",
+            "es": "La biblioteca GNU C: entrada y salida con flujos"
+          },
+          "url": "https://www.gnu.org/software/libc/manual/html_node/I_002fO-on-Streams.html"
+        },
+        {
+          "label": {
+            "en": "The GNU C Library: Low-Level Input/Output",
+            "es": "La biblioteca GNU C: entrada y salida de bajo nivel"
+          },
+          "url": "https://www.gnu.org/software/libc/manual/html_node/Low_002dLevel-I_002fO.html"
+        },
+        {
+          "label": {
+            "en": "man7.org: errno(3)",
+            "es": "man7.org: errno(3)"
+          },
+          "url": "https://man7.org/linux/man-pages/man3/errno.3.html"
+        },
+        {
+          "label": {
+            "en": "man7.org: mmap(2)",
+            "es": "man7.org: mmap(2)"
+          },
+          "url": "https://man7.org/linux/man-pages/man2/mmap.2.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A process has descriptors 0, 1, 2 and 3 open and closes 1. What does the next `open` return?",
+            "es": "Un proceso tiene abiertos los descriptores 0, 1, 2 y 3 y cierra el 1. ¿Qué devuelve el siguiente `open`?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "4",
+              "3",
+              "0"
+            ],
+            "es": [
+              "1",
+              "4",
+              "3",
+              "0"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "POSIX requires `open` to return the lowest-numbered free descriptor, which is now 1.",
+            "es": "POSIX exige que `open` devuelva el descriptor libre con el número más bajo, que ahora es 1."
+          }
+        },
+        {
+          "question": {
+            "en": "After `int b = dup(a);`, a `read` on `a` moves the file offset. What happens to `b`'s offset?",
+            "es": "Después de `int b = dup(a);`, un `read` sobre `a` mueve el desplazamiento del archivo. ¿Qué pasa con el desplazamiento de `b`?"
+          },
+          "options": {
+            "en": [
+              "It moves too: both share one open-file entry",
+              "It stays at 0",
+              "It becomes invalid",
+              "It moves backwards"
+            ],
+            "es": [
+              "También se mueve: ambos comparten una entrada de archivo abierto",
+              "Se queda en 0",
+              "Se vuelve inválido",
+              "Se mueve hacia atrás"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`dup` creates a second descriptor pointing at the same open-file object, which holds the offset. Opening the file twice would give independent offsets.",
+            "es": "`dup` crea un segundo descriptor que apunta al mismo objeto de archivo abierto, que guarda el desplazamiento. Abrir el archivo dos veces daría desplazamientos independientes."
+          }
+        },
+        {
+          "question": {
+            "en": "When stdout is redirected to a file, when is `printf(\"hi\\n\")` written by default?",
+            "es": "Cuando stdout está redirigido a un archivo, ¿cuándo se escribe por defecto `printf(\"hi\\n\")`?"
+          },
+          "options": {
+            "en": [
+              "When the buffer fills, `fflush` is called, or the program exits normally",
+              "Immediately, at the newline",
+              "Never, until `fclose(stdout)`",
+              "Only if `stderr` is flushed"
+            ],
+            "es": [
+              "Cuando el búfer se llena, se llama a `fflush` o el programa termina normalmente",
+              "De inmediato, en el salto de línea",
+              "Nunca, hasta `fclose(stdout)`",
+              "Solo si se vacía `stderr`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Line buffering applies only when stdout is a terminal. Redirected to a file or pipe, it is fully buffered.",
+            "es": "El búfer por línea solo se aplica cuando stdout es una terminal. Redirigido a un archivo o a una tubería usa búfer completo."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the correct way to detect overflow from `strtol`?",
+            "es": "¿Cuál es la forma correcta de detectar desbordamiento con `strtol`?"
+          },
+          "options": {
+            "en": [
+              "Set `errno = 0` before the call and test `errno == ERANGE` after",
+              "Check whether the result is negative",
+              "Check whether `errno` is nonzero without resetting it",
+              "Compare the result with 0"
+            ],
+            "es": [
+              "Poner `errno = 0` antes de la llamada y probar `errno == ERANGE` después",
+              "Revisar si el resultado es negativo",
+              "Revisar si `errno` es distinto de cero sin reiniciarlo",
+              "Comparar el resultado con 0"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`strtol` returns `LONG_MAX` or `LONG_MIN` on overflow, which are also valid results, so only `errno` tells them apart, and functions never reset it to 0 themselves.",
+            "es": "`strtol` devuelve `LONG_MAX` o `LONG_MIN` al desbordarse, que también son resultados válidos, así que solo `errno` los distingue, y las funciones nunca lo regresan a 0 por su cuenta."
+          }
+        },
+        {
+          "question": {
+            "en": "How many bytes does the number 65536 take as text with a newline, and as a 32-bit binary value?",
+            "es": "¿Cuántos bytes ocupa el número 65536 como texto con salto de línea, y como valor binario de 32 bits?"
+          },
+          "options": {
+            "en": [
+              "6 and 4",
+              "4 and 4",
+              "5 and 2",
+              "6 and 8"
+            ],
+            "es": [
+              "6 y 4",
+              "4 y 4",
+              "5 y 2",
+              "6 y 8"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Five digit characters plus `\\n` make 6 bytes of text; a `uint32_t` is always 4 bytes, whatever its value.",
+            "es": "Cinco caracteres de dígitos más `\\n` son 6 bytes de texto; un `uint32_t` siempre ocupa 4 bytes, sin importar su valor."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can `mmap` be faster than `read` for a large file?",
+            "es": "¿Por qué `mmap` puede ser más rápido que `read` con un archivo grande?"
+          },
+          "options": {
+            "en": [
+              "It reads page-cache pages directly, with no copy into a user buffer, and loads only pages that are touched",
+              "It compresses the file",
+              "It bypasses the disk entirely",
+              "It reads the file in parallel threads"
+            ],
+            "es": [
+              "Lee directamente las páginas de la caché de páginas, sin copiarlas a un búfer de usuario, y solo carga las páginas que se tocan",
+              "Comprime el archivo",
+              "Se salta el disco por completo",
+              "Lee el archivo con hilos en paralelo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`read` copies every byte from the kernel's cache into your buffer. A mapping exposes the cached pages themselves, and page faults load them on demand.",
+            "es": "`read` copia cada byte de la caché del kernel a tu búfer. Un mapeo expone las propias páginas en caché, y los fallos de página las cargan cuando se necesitan."
+          }
+        }
+      ]
+    },
+    "sp-processes": {
+      "minutes": 130,
+      "prerequisites": [
+        "sp-io"
+      ],
+      "whyItMatters": {
+        "en": "A shell, a web server and a database are mostly orchestration: creating processes, connecting them with pipes, reacting to signals, sharing work between threads and talking over sockets. The Operating Systems course explained what the kernel does for each of these; this module is the API you call from C and the rules that keep you out of trouble, such as closing unused pipe ends, reaping children, doing almost nothing inside a signal handler and protecting shared data with a mutex. The real calls are shown in full in each example, and the runnable programs model their behaviour deterministically, so you can predict exactly what happens before you run the real thing on Linux or macOS.",
+        "es": "Un shell, un servidor web y una base de datos son sobre todo orquestación: crear procesos, conectarlos con tuberías, reaccionar a señales, repartir el trabajo entre hilos y comunicarse por sockets. El curso de Sistemas operativos explicó qué hace el kernel en cada caso; este módulo es la API que llamas desde C y las reglas que te evitan problemas, como cerrar los extremos de tubería que no usas, recoger a los hijos, no hacer casi nada dentro de un manejador de señales y proteger los datos compartidos con un mutex. Las llamadas reales aparecen completas en cada ejemplo, y los programas ejecutables modelan su comportamiento de forma determinista, para que puedas predecir exactamente qué pasa antes de ejecutar lo real en Linux o macOS."
+      },
+      "objectives": {
+        "en": [
+          "Write the fork/exec/wait pattern correctly, explain fork's two return values, and prevent zombie processes.",
+          "Connect processes with `pipe` and `dup2`, close the right ends, and explain blocking and end of file on pipes.",
+          "Install a handler with `sigaction`, keep it async-signal-safe with a `volatile sig_atomic_t` flag, and use signal masks.",
+          "Create and join pthreads, identify a data race in a read-modify-write, and fix it with a mutex.",
+          "Outline a TCP server with `socket`, `bind`, `listen`, `accept`, `recv` and `send`, and explain why event loops use `poll`."
+        ],
+        "es": [
+          "Escribir correctamente el patrón fork/exec/wait, explicar los dos valores de retorno de fork y evitar procesos zombis.",
+          "Conectar procesos con `pipe` y `dup2`, cerrar los extremos correctos y explicar el bloqueo y el fin de archivo en las tuberías.",
+          "Instalar un manejador con `sigaction`, mantenerlo seguro ante señales asíncronas con una bandera `volatile sig_atomic_t` y usar máscaras de señales.",
+          "Crear y esperar pthreads, identificar una condición de carrera en una lectura-modificación-escritura y arreglarla con un mutex.",
+          "Esbozar un servidor TCP con `socket`, `bind`, `listen`, `accept`, `recv` y `send`, y explicar por qué los ciclos de eventos usan `poll`."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "File descriptors and buffering (module 3)",
+          "Process states, concurrency and locks (Operating Systems, modules 1 and 3)"
+        ],
+        "es": [
+          "Descriptores de archivo y búfer (módulo 3)",
+          "Estados de procesos, concurrencia y candados (Sistemas operativos, módulos 1 y 3)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "`fork` returns 0 in the child and the child's pid in the parent; `exec` replaces the program and only returns on failure; `waitpid` reaps zombies.",
+          "A pipe reader sees end of file only when every write end is closed, so close unused ends in every process.",
+          "Signal handlers run at arbitrary points: set a `volatile sig_atomic_t` flag and do the real work in the main loop.",
+          "`counter++` is load, add, store; without a mutex two threads can lose updates, and the result changes from run to run.",
+          "A TCP server gets one new descriptor per client from `accept`; `recv` returning 0 means the client closed the connection."
+        ],
+        "es": [
+          "`fork` devuelve 0 en el hijo y el pid del hijo en el padre; `exec` reemplaza el programa y solo regresa si falla; `waitpid` recoge a los zombis.",
+          "Quien lee de una tubería ve el fin de archivo solo cuando todos los extremos de escritura están cerrados, así que cierra los extremos que no uses en cada proceso.",
+          "Los manejadores de señales se ejecutan en puntos arbitrarios: pon una bandera `volatile sig_atomic_t` y haz el trabajo real en el ciclo principal.",
+          "`counter++` es cargar, sumar y guardar; sin un mutex dos hilos pueden perder actualizaciones, y el resultado cambia de una ejecución a otra.",
+          "Un servidor TCP recibe un descriptor nuevo por cliente con `accept`; que `recv` devuelva 0 significa que el cliente cerró la conexión."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Never calling `wait`, so finished children pile up as zombies.",
+          "Forgetting to close the write end of a pipe in the reader, which then waits forever for end of file.",
+          "Calling `printf` or `malloc` inside a signal handler.",
+          "Protecting a shared variable with a mutex in one thread but touching it without the lock in another."
+        ],
+        "es": [
+          "No llamar nunca a `wait`, de modo que los hijos que terminan se acumulan como zombis.",
+          "Olvidar cerrar el extremo de escritura de una tubería en el proceso lector, que entonces espera para siempre el fin de archivo.",
+          "Llamar a `printf` o `malloc` dentro de un manejador de señales.",
+          "Proteger una variable compartida con un mutex en un hilo pero tocarla sin el candado en otro."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: on Linux, write a program that forks three children which each exit with a different status, and print each status with `WEXITSTATUS`.",
+          "Implement `ls | wc -l` with `pipe`, two `fork`s, `dup2` and `execlp`. Then remove one `close(fds[1])` and observe the hang.",
+          "Write a program that counts SIGINTs with a `sigaction` handler and exits cleanly on the third one, printing from the main loop only.",
+          "Challenge: turn the echo outline into a real server with `poll()` that handles several clients at once, and test it with two `nc localhost 7000` sessions."
+        ],
+        "es": [
+          "Calentamiento: en Linux, escribe un programa que cree tres hijos con fork, cada uno terminando con un estado distinto, e imprime cada estado con `WEXITSTATUS`.",
+          "Implementa `ls | wc -l` con `pipe`, dos `fork`, `dup2` y `execlp`. Luego quita un `close(fds[1])` y observa cómo se queda colgado.",
+          "Escribe un programa que cuente los SIGINT con un manejador de `sigaction` y termine limpiamente con el tercero, imprimiendo solo desde el ciclo principal.",
+          "Reto: convierte el esbozo del servidor de eco en un servidor real con `poll()` que atienda a varios clientes a la vez, y pruébalo con dos sesiones de `nc localhost 7000`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "How many lines does `fork(); fork(); printf(\"hi\\n\");` print, and why?",
+          "Why does `wc -l` in a hand-written pipeline hang if the parent never closes its copy of the pipe's write end?",
+          "Why is it unsafe to call `printf` in a signal handler, and what should the handler do instead?"
+        ],
+        "es": [
+          "¿Cuántas líneas imprime `fork(); fork(); printf(\"hi\\n\");`, y por qué?",
+          "¿Por qué `wc -l` se queda colgado en una tubería escrita a mano si el padre nunca cierra su copia del extremo de escritura?",
+          "¿Por qué no es seguro llamar a `printf` dentro de un manejador de señales, y qué debería hacer el manejador en su lugar?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "fork, exec and wait",
+            "es": "fork, exec y wait"
+          },
+          "definition": {
+            "en": "`fork` duplicates the calling process; `exec` replaces the current program with a new one, keeping the pid and open descriptors; `wait`/`waitpid` blocks until a child changes state and collects its exit status, removing the zombie.",
+            "es": "`fork` duplica el proceso que lo llama; `exec` reemplaza el programa actual por otro, conservando el pid y los descriptores abiertos; `wait`/`waitpid` se bloquea hasta que un hijo cambia de estado y recoge su estado de salida, eliminando al zombi."
+          }
+        },
+        {
+          "term": {
+            "en": "Pipes and Redirection",
+            "es": "Tuberías y redirección"
+          },
+          "definition": {
+            "en": "A pipe is a one-way kernel buffer with a read descriptor and a write descriptor. Redirection points descriptor 0, 1 or 2 at a file or pipe with `dup2` before `exec`, which is how shells implement `|`, `<` and `>`.",
+            "es": "Una tubería es un búfer del kernel de un solo sentido con un descriptor de lectura y uno de escritura. La redirección apunta el descriptor 0, 1 o 2 a un archivo o a una tubería con `dup2` antes de `exec`, que es como los shells implementan `|`, `<` y `>`."
+          }
+        },
+        {
+          "term": {
+            "en": "Signals and Handlers",
+            "es": "Señales y manejadores"
+          },
+          "definition": {
+            "en": "A signal is an asynchronous notification (SIGINT, SIGTERM, SIGCHLD, SIGSEGV). Each has a default action or a handler installed with `sigaction`; blocked signals stay pending, and handlers may only call async-signal-safe functions.",
+            "es": "Una señal es una notificación asíncrona (SIGINT, SIGTERM, SIGCHLD, SIGSEGV). Cada una tiene una acción por defecto o un manejador instalado con `sigaction`; las señales bloqueadas quedan pendientes, y los manejadores solo pueden llamar a funciones seguras ante señales asíncronas."
+          }
+        },
+        {
+          "term": {
+            "en": "Threads and Mutexes",
+            "es": "Hilos y mutex"
+          },
+          "definition": {
+            "en": "Threads (`pthread_create`, `pthread_join`) run concurrently in one address space. A data race happens when two threads access shared data without synchronisation and one writes; a mutex (`pthread_mutex_lock`/`unlock`) makes a critical section run one thread at a time.",
+            "es": "Los hilos (`pthread_create`, `pthread_join`) se ejecutan de forma concurrente en un mismo espacio de direcciones. Una condición de carrera ocurre cuando dos hilos acceden a datos compartidos sin sincronización y uno escribe; un mutex (`pthread_mutex_lock`/`unlock`) hace que una sección crítica la ejecute un hilo a la vez."
+          }
+        },
+        {
+          "term": {
+            "en": "Sockets and an Echo Server",
+            "es": "Sockets y un servidor de eco"
+          },
+          "definition": {
+            "en": "A socket is a descriptor for network communication. A TCP server calls `socket`, `bind`, `listen` and then `accept` for each client, exchanging data with `recv` and `send`; event loops use `poll` or `epoll` to serve many clients from one thread.",
+            "es": "Un socket es un descriptor para la comunicación por red. Un servidor TCP llama a `socket`, `bind`, `listen` y luego a `accept` por cada cliente, e intercambia datos con `recv` y `send`; los ciclos de eventos usan `poll` o `epoll` para atender a muchos clientes desde un solo hilo."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Operating Systems: Three Easy Pieces, Process API chapter",
+            "es": "Operating Systems: Three Easy Pieces, capítulo de la API de procesos"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf"
+        },
+        {
+          "label": {
+            "en": "man7.org: signal-safety(7)",
+            "es": "man7.org: signal-safety(7)"
+          },
+          "url": "https://man7.org/linux/man-pages/man7/signal-safety.7.html"
+        },
+        {
+          "label": {
+            "en": "man7.org: pthreads(7)",
+            "es": "man7.org: pthreads(7)"
+          },
+          "url": "https://man7.org/linux/man-pages/man7/pthreads.7.html"
+        },
+        {
+          "label": {
+            "en": "Beej's Guide to Network Programming",
+            "es": "Guía de Beej de programación en red"
+          },
+          "url": "https://beej.us/guide/bgnet/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does `fork()` return in the child process?",
+            "es": "¿Qué devuelve `fork()` en el proceso hijo?"
+          },
+          "options": {
+            "en": [
+              "0",
+              "The child's pid",
+              "The parent's pid",
+              "-1"
+            ],
+            "es": [
+              "0",
+              "El pid del hijo",
+              "El pid del padre",
+              "-1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The child gets 0 and can call `getppid()` for the parent's pid; the parent gets the child's pid; -1 means fork failed and there is no child.",
+            "es": "El hijo recibe 0 y puede llamar a `getppid()` para obtener el pid del padre; el padre recibe el pid del hijo; -1 significa que fork falló y no hay hijo."
+          }
+        },
+        {
+          "question": {
+            "en": "When does code after a successful `execvp(...)` run?",
+            "es": "¿Cuándo se ejecuta el código que va después de un `execvp(...)` exitoso?"
+          },
+          "options": {
+            "en": [
+              "Never: the program image was replaced",
+              "After the new program exits",
+              "Immediately, in parallel",
+              "Only in the parent"
+            ],
+            "es": [
+              "Nunca: la imagen del programa fue reemplazada",
+              "Cuando el nuevo programa termina",
+              "De inmediato, en paralelo",
+              "Solo en el padre"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`exec` only returns if it fails, which is why the next line is usually `perror` followed by `_exit(127)`.",
+            "es": "`exec` solo regresa si falla; por eso la siguiente línea suele ser `perror` seguido de `_exit(127)`."
+          }
+        },
+        {
+          "question": {
+            "en": "A child has exited but its parent has not called `wait`. What is the child?",
+            "es": "Un hijo terminó pero su padre no ha llamado a `wait`. ¿Qué es el hijo?"
+          },
+          "options": {
+            "en": [
+              "A zombie",
+              "An orphan",
+              "A daemon",
+              "Blocked"
+            ],
+            "es": [
+              "Un zombi",
+              "Un huérfano",
+              "Un demonio",
+              "Bloqueado"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The kernel keeps its pid and exit status until the parent collects them. An orphan is a running child whose parent died; it is adopted by init.",
+            "es": "El kernel conserva su pid y su estado de salida hasta que el padre los recoge. Un huérfano es un hijo en ejecución cuyo padre murió; lo adopta init."
+          }
+        },
+        {
+          "question": {
+            "en": "Which line makes a child's standard output go into the pipe `fds`?",
+            "es": "¿Qué línea hace que la salida estándar de un hijo vaya a la tubería `fds`?"
+          },
+          "options": {
+            "en": [
+              "`dup2(fds[1], STDOUT_FILENO);`",
+              "`dup2(STDOUT_FILENO, fds[1]);`",
+              "`dup2(fds[0], STDOUT_FILENO);`",
+              "`close(STDOUT_FILENO);` alone"
+            ],
+            "es": [
+              "`dup2(fds[1], STDOUT_FILENO);`",
+              "`dup2(STDOUT_FILENO, fds[1]);`",
+              "`dup2(fds[0], STDOUT_FILENO);`",
+              "Solo `close(STDOUT_FILENO);`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`dup2(old, new)` makes `new` refer to what `old` refers to. `fds[1]` is the write end, and descriptor 1 is stdout.",
+            "es": "`dup2(viejo, nuevo)` hace que `nuevo` apunte a lo mismo que `viejo`. `fds[1]` es el extremo de escritura y el descriptor 1 es stdout."
+          }
+        },
+        {
+          "question": {
+            "en": "Two threads each run `counter++` 1000 times with no lock, starting from 0. Which results are possible?",
+            "es": "Dos hilos ejecutan cada uno `counter++` 1000 veces sin candado, empezando en 0. ¿Qué resultados son posibles?"
+          },
+          "options": {
+            "en": [
+              "Any value up to 2000, usually below it",
+              "Always exactly 2000",
+              "Always exactly 1000",
+              "The program cannot compile"
+            ],
+            "es": [
+              "Cualquier valor hasta 2000, normalmente menos",
+              "Siempre exactamente 2000",
+              "Siempre exactamente 1000",
+              "El programa no puede compilar"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each increment is load, add, store. Interleaved loads read the same old value, so updates are lost; formally it is a data race, which is undefined behaviour.",
+            "es": "Cada incremento es cargar, sumar y guardar. Las cargas intercaladas leen el mismo valor viejo, así que se pierden actualizaciones; formalmente es una condición de carrera, que es comportamiento indefinido."
+          }
+        },
+        {
+          "question": {
+            "en": "In a TCP server, what does `recv` returning 0 mean?",
+            "es": "En un servidor TCP, ¿qué significa que `recv` devuelva 0?"
+          },
+          "options": {
+            "en": [
+              "The client closed the connection",
+              "No data yet, try again",
+              "An error; check errno",
+              "The message was empty but more will come"
+            ],
+            "es": [
+              "El cliente cerró la conexión",
+              "Todavía no hay datos, intenta otra vez",
+              "Un error; revisa errno",
+              "El mensaje venía vacío pero vendrán más"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "As with pipes and files, 0 means end of stream. Errors return -1, and \"no data yet\" on a non-blocking socket is -1 with `EAGAIN`.",
+            "es": "Como con las tuberías y los archivos, 0 significa fin del flujo. Los errores devuelven -1, y \"todavía no hay datos\" en un socket no bloqueante es -1 con `EAGAIN`."
           }
         }
       ]

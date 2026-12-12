@@ -18610,5 +18610,333 @@
     ]
    ]
   }
+ ],
+ "sp-tooling": [
+  {
+   "id": "sp-macro-expansion",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Macros are text",
+    "es": "Las macros son texto"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n#define DOUBLE(x) x + x\n#define MAX(a, b) ((a) > (b) ? (a) : (b))\n#define STR(x) #x\n\nint main(void) {\n    int a = 3;\n    printf(\"%d\\n\", DOUBLE(a) * 2);\n    printf(\"%d\\n\", MAX(a, 7) - 1);\n    printf(\"%s\\n\", STR(a + 1));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "9\n6\na + 1\n",
+   "hint": {
+    "en": "Paste the text literally: `DOUBLE(a) * 2` becomes `a + a * 2`. `MAX` is fully parenthesised. `#x` turns the argument tokens into a string without evaluating them.",
+    "es": "Pega el texto tal cual: `DOUBLE(a) * 2` se convierte en `a + a * 2`. `MAX` tiene todos sus paréntesis. `#x` convierte los tokens del argumento en una cadena sin evaluarlos."
+   }
+  },
+  {
+   "id": "sp-static-linkage",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "static locals and shadowing",
+    "es": "static locales y ocultamiento"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nstatic int total = 0;\n\nstatic int bump(int n) {\n    static int calls = 0;\n    calls++;\n    total += n * calls;\n    return calls;\n}\n\nint main(void) {\n    bump(5);\n    bump(5);\n    int c = bump(1);\n    printf(\"%d %d\\n\", c, total);\n    {\n        int total = 100;\n        total++;\n        printf(\"%d\\n\", total);\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "3 18\n101\n18\n",
+   "hint": {
+    "en": "`calls` keeps its value between calls: 1, 2, 3. So `total` gets 5*1 + 5*2 + 1*3. The inner block declares a new `total` that hides the global one only inside the braces.",
+    "es": "`calls` conserva su valor entre llamadas: 1, 2, 3. Así que `total` recibe 5*1 + 5*2 + 1*3. El bloque interno declara un `total` nuevo que oculta al global solo dentro de las llaves."
+   }
+  },
+  {
+   "id": "sp-x-macro",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "One list, three tables",
+    "es": "Una lista, tres tablas"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n#define COLORS(X) X(RED, 10) X(GREEN, 20) X(BLUE, 40)\n#define AS_ENUM(name, value) name,\n#define AS_VALUE(name, value) value,\n#define AS_STRING(name, value) #name,\n\nenum { COLORS(AS_ENUM) COLOR_COUNT };\nstatic const int values[] = { COLORS(AS_VALUE) };\nstatic const char *names[] = { COLORS(AS_STRING) };\n\nint main(void) {\n    printf(\"%d %d\\n\", COLOR_COUNT, BLUE);\n    for (int i = 0; i < COLOR_COUNT; i++) printf(\"%s=%d \", names[i], values[i] + i);\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "3 2\nRED=10 GREEN=21 BLUE=42 \n",
+   "hint": {
+    "en": "The enum gets RED=0, GREEN=1, BLUE=2 and then COLOR_COUNT=3. The loop prints each name with its value plus its index.",
+    "es": "El enum recibe RED=0, GREEN=1, BLUE=2 y luego COLOR_COUNT=3. El ciclo imprime cada nombre con su valor más su índice."
+   }
+  },
+  {
+   "id": "sp-conditional-compilation",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Conditional compilation",
+    "es": "Compilación condicional"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n#define LEVEL 2\n#if LEVEL > 1\n#define LOG(msg) printf(\"log: %s\\n\", msg)\n#else\n#define LOG(msg) ((void) 0)\n#endif\n\n#undef LEVEL\n#define LEVEL 0\n\nint main(void) {\n    LOG(\"start\");\n#if LEVEL == 0\n    printf(\"level zero\\n\");\n#endif\n#ifndef VERBOSE\n    printf(\"quiet\\n\");\n#endif\n    printf(\"%d\\n\", LEVEL + 1);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "log: start\nlevel zero\nquiet\n1\n",
+   "hint": {
+    "en": "`#if LEVEL > 1` is evaluated when it is reached, while LEVEL is still 2, so `LOG` prints. Afterwards LEVEL is redefined as 0. `VERBOSE` is never defined.",
+    "es": "`#if LEVEL > 1` se evalúa cuando se llega a él, mientras LEVEL todavía vale 2, así que `LOG` imprime. Después LEVEL se redefine como 0. `VERBOSE` nunca se define."
+   }
+  }
+ ],
+ "sp-memory": [
+  {
+   "id": "sp-offsetof-padding",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Offsets and padding",
+    "es": "Desplazamientos y relleno"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stddef.h>\n#include <stdio.h>\n\nstruct A { char a; int b; char c; };\nstruct B { char a; char c; int b; };\n\nint main(void) {\n    printf(\"%zu %zu %zu\\n\", offsetof(struct A, b), offsetof(struct A, c), sizeof(struct A));\n    printf(\"%zu %zu\\n\", offsetof(struct B, b), sizeof(struct B));\n    printf(\"%zu\\n\", offsetof(struct A, c) - offsetof(struct A, b));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "4 8 12\n4 8\n4\n",
+   "hint": {
+    "en": "An `int` must start at a multiple of 4. In `A`, `b` follows one char plus 3 padding bytes; `c` follows `b`; the size rounds up to a multiple of 4. In `B` the two chars sit together before the int.",
+    "es": "Un `int` debe empezar en un múltiplo de 4. En `A`, `b` va después de un char y 3 bytes de relleno; `c` va después de `b`; el tamaño se redondea a un múltiplo de 4. En `B` los dos char quedan juntos antes del int."
+   }
+  },
+  {
+   "id": "sp-bit-tricks",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Classic bit tricks",
+    "es": "Trucos de bits clásicos"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nint main(void) {\n    unsigned x = 0x2Cu;                  /* binary 101100 */\n    printf(\"%u\\n\", x & (x - 1u));\n    printf(\"%u\\n\", x & (~x + 1u));\n    printf(\"%u\\n\", x | 1u);\n    printf(\"%u\\n\", (x >> 2) & 3u);\n    int bits = 0;\n    for (unsigned y = x; y != 0; y &= y - 1u) bits++;\n    printf(\"%d\\n\", bits);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "40\n4\n45\n3\n3\n",
+   "hint": {
+    "en": "0x2C is 101100 in binary (44). `x & (x - 1)` clears the lowest set bit, `x & (~x + 1)` keeps only it, `x | 1` sets bit 0, and `(x >> 2) & 3` reads bits 2 and 3. The loop counts the set bits.",
+    "es": "0x2C es 101100 en binario (44). `x & (x - 1)` apaga el bit encendido más bajo, `x & (~x + 1)` conserva solo ese, `x | 1` enciende el bit 0 y `(x >> 2) & 3` lee los bits 2 y 3. El ciclo cuenta los bits encendidos."
+   }
+  },
+  {
+   "id": "sp-endian-encoder",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Little-endian vs big-endian bytes",
+    "es": "Bytes little-endian contra big-endian"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\nstatic void put_le32(unsigned char *p, uint32_t v) {\n    for (int i = 0; i < 4; i++) p[i] = (unsigned char) (v >> (8 * i));\n}\n\nstatic void put_be32(unsigned char *p, uint32_t v) {\n    for (int i = 0; i < 4; i++) p[i] = (unsigned char) (v >> (24 - 8 * i));\n}\n\nint main(void) {\n    unsigned char le[4], be[4];\n    put_le32(le, 0xCAFE0102u);\n    put_be32(be, 0xCAFE0102u);\n    for (int i = 0; i < 4; i++) printf(\"%02X \", le[i]);\n    printf(\"\\n\");\n    for (int i = 0; i < 4; i++) printf(\"%02X \", be[i]);\n    printf(\"\\n\");\n    unsigned char two[2] = {0x01, 0x02};\n    printf(\"%u %u\\n\", (unsigned) (two[0] << 8 | two[1]), (unsigned) (two[1] << 8 | two[0]));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "02 01 FE CA \nCA FE 01 02 \n258 513\n",
+   "hint": {
+    "en": "`put_le32` writes byte i as `v >> (8 * i)`: lowest byte first. `put_be32` starts with `v >> 24`. The last line reads the two bytes {01, 02} first as big-endian, then as little-endian.",
+    "es": "`put_le32` escribe el byte i como `v >> (8 * i)`: el byte más bajo primero. `put_be32` empieza con `v >> 24`. La última línea lee los dos bytes {01, 02} primero como big-endian y luego como little-endian."
+   }
+  },
+  {
+   "id": "sp-arena-offsets",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Aligned arena offsets",
+    "es": "Desplazamientos alineados en una arena"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stddef.h>\n#include <stdio.h>\n\nstatic size_t used = 0;\n\nstatic size_t alloc(size_t size, size_t align) {\n    size_t start = (used + align - 1) & ~(align - 1);\n    used = start + size;\n    return start;\n}\n\nint main(void) {\n    size_t a = alloc(1, 1);\n    size_t b = alloc(4, 4);\n    size_t c = alloc(2, 2);\n    size_t d = alloc(1, 1);\n    size_t e = alloc(8, 8);\n    printf(\"%zu %zu %zu %zu %zu\\n\", a, b, c, d, e);\n    printf(\"used %zu\\n\", used);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0 4 8 10 16\nused 24\n",
+   "hint": {
+    "en": "Each allocation starts at `used` rounded up to its alignment, then `used` becomes start + size. Track `used`: 1, then 8, then 10, then 11, then 24.",
+    "es": "Cada asignación empieza en `used` redondeado a su alineación, y luego `used` pasa a ser inicio + tamaño. Sigue `used`: 1, luego 8, luego 10, luego 11, luego 24."
+   }
+  }
+ ],
+ "sp-io": [
+  {
+   "id": "sp-strtol-errno",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "strtol, end pointers and ERANGE",
+    "es": "strtol, punteros de fin y ERANGE"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <errno.h>\n#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    const char *inputs[] = {\"123\", \"12x\", \"\", \"99999999999999999999\"};\n    for (int i = 0; i < 4; i++) {\n        char *end;\n        errno = 0;\n        long v = strtol(inputs[i], &end, 10);\n        int consumed = (int) (end - inputs[i]);\n        if (errno == ERANGE) printf(\"ERANGE consumed=%d\\n\", consumed);\n        else printf(\"%ld consumed=%d\\n\", v, consumed);\n    }\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "123 consumed=3\n12 consumed=2\n0 consumed=0\nERANGE consumed=20\n",
+   "hint": {
+    "en": "`end - input` is how many characters were consumed: all digits of \"123\", only \"12\" of \"12x\", nothing of \"\". The 20-digit number overflows `long` on every platform, so `errno` becomes `ERANGE` (all its digits are still consumed).",
+    "es": "`end - input` es cuántos caracteres se consumieron: todos los dígitos de \"123\", solo \"12\" de \"12x\", nada de \"\". El número de 20 dígitos desborda `long` en cualquier plataforma, así que `errno` pasa a ser `ERANGE` (y aun así se consumen todos sus dígitos)."
+   }
+  },
+  {
+   "id": "sp-line-buffer",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "When does a line buffer flush?",
+    "es": "¿Cuándo se vacía un búfer por línea?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n#define SIZE 4\n\nstatic char buf[SIZE];\nstatic int len = 0, writes = 0;\n\nstatic void flush(void) {\n    if (len == 0) return;\n    writes++;\n    printf(\"write(\");\n    for (int i = 0; i < len; i++) putchar(buf[i] == '\\n' ? '|' : buf[i]);\n    printf(\")\\n\");\n    len = 0;\n}\n\nstatic void put(char c) {          /* line-buffered: flush when full or at '\\n' */\n    buf[len++] = c;\n    if (len == SIZE || c == '\\n') flush();\n}\n\nint main(void) {\n    const char *s = \"ab\\ncdefg\\nh\";\n    for (const char *p = s; *p; p++) put(*p);\n    printf(\"buffered: %d, writes: %d\\n\", len, writes);\n    flush();\n    printf(\"writes: %d\\n\", writes);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "write(ab|)\nwrite(cdef)\nwrite(g|)\nbuffered: 1, writes: 3\nwrite(h)\nwrites: 4\n",
+   "hint": {
+    "en": "The buffer holds 4 characters and flushes when it is full or right after a `\\n` (printed as `|`). Walk through \"ab\\n\", then \"cdef\" (full), then \"g\\n\", and \"h\" stays buffered until the final `flush()`.",
+    "es": "El búfer guarda 4 caracteres y se vacía cuando está lleno o justo después de un `\\n` (impreso como `|`). Recorre \"ab\\n\", luego \"cdef\" (lleno), luego \"g\\n\", y \"h\" se queda en el búfer hasta el `flush()` final."
+   }
+  },
+  {
+   "id": "sp-snprintf-buffer",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "snprintf truncation and buffer bytes",
+    "es": "Truncamiento de snprintf y bytes del búfer"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <string.h>\n\nstatic const char *word(void) { return \"abcdef\"; }\n\nint main(void) {\n    char buf[8];\n    int n = snprintf(buf, sizeof buf, \"%d-%s\", 42, word());\n    printf(\"%d %zu %s\\n\", n, strlen(buf), buf);\n    n = snprintf(buf, sizeof buf, \"%03d\", 7);\n    printf(\"%d %s\\n\", n, buf);\n    for (int i = 0; i < 4; i++) printf(\"%02X \", (unsigned char) buf[i]);\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "9 7 42-abcd\n3 007\n30 30 37 00 \n",
+   "hint": {
+    "en": "`snprintf` returns the length the full text would have had (here \"42-abcdef\", 9), but writes at most size - 1 characters plus `\\0`. \"%03d\" pads 7 to \"007\". The last line prints the bytes as hex, including the terminating 0.",
+    "es": "`snprintf` devuelve la longitud que habría tenido el texto completo (aquí \"42-abcdef\", 9), pero escribe como máximo tamaño - 1 caracteres más `\\0`. \"%03d\" rellena 7 como \"007\". La última línea imprime los bytes en hexadecimal, incluido el 0 final."
+   }
+  },
+  {
+   "id": "sp-lowest-fd",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "The lowest free descriptor",
+    "es": "El descriptor libre más bajo"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nstatic int fd_used[8] = {1, 1, 1};     /* 0, 1, 2 are already open */\n\nstatic int sim_open(void) {\n    for (int fd = 0; fd < 8; fd++)\n        if (!fd_used[fd]) { fd_used[fd] = 1; return fd; }\n    return -1;\n}\n\nstatic void sim_close(int fd) { fd_used[fd] = 0; }\n\nint main(void) {\n    int a = sim_open();\n    int b = sim_open();\n    int c = sim_open();\n    sim_close(b);\n    sim_close(0);\n    int d = sim_open();\n    int e = sim_open();\n    printf(\"%d %d %d %d %d\\n\", a, b, c, d, e);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "3 4 5 0 4\n",
+   "hint": {
+    "en": "0, 1 and 2 are taken, so the first three opens get 3, 4 and 5. Then 4 and 0 are closed, and each new open takes the lowest free number.",
+    "es": "0, 1 y 2 están ocupados, así que las primeras tres aperturas reciben 3, 4 y 5. Luego se cierran el 4 y el 0, y cada nueva apertura toma el número libre más bajo."
+   }
+  }
+ ],
+ "sp-processes": [
+  {
+   "id": "sp-ring-buffer",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "A full ring buffer",
+    "es": "Un búfer circular lleno"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n#define CAP 4\n\nstatic int buf[CAP], head = 0, count = 0;\n\nstatic int put(int v) {\n    if (count == CAP) return 0;\n    buf[(head + count) % CAP] = v;\n    count++;\n    return 1;\n}\n\nstatic int get(void) {\n    int v = buf[head];\n    head = (head + 1) % CAP;\n    count--;\n    return v;\n}\n\nint main(void) {\n    int accepted = 0;\n    for (int v = 1; v <= 6; v++) accepted += put(v);\n    printf(\"accepted %d\\n\", accepted);\n    printf(\"%d \", get());\n    printf(\"%d\\n\", get());\n    put(7);\n    put(8);\n    while (count > 0) printf(\"%d \", get());\n    printf(\"\\nhead %d\\n\", head);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "accepted 4\n1 2\n3 4 7 8 \nhead 2\n",
+   "hint": {
+    "en": "Only 4 of the 6 puts fit. Two gets remove 1 and 2 and move `head` to 2. Then 7 and 8 go into the freed slots, wrapping around; draining prints in FIFO order and `head` wraps back.",
+    "es": "Solo caben 4 de las 6 inserciones. Dos extracciones sacan 1 y 2 y mueven `head` a 2. Luego 7 y 8 entran en los espacios liberados, dando la vuelta; al vaciar se imprime en orden FIFO y `head` también da la vuelta."
+   }
+  },
+  {
+   "id": "sp-lost-update",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Which schedules lose an update?",
+    "es": "¿Qué planificaciones pierden una actualización?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* Each thread does counter++ as two steps: load into a register, then store register + 1. */\nstatic int run(const char *schedule) {\n    int counter = 0, reg[2] = {0, 0}, pc[2] = {0, 0};\n    for (const char *s = schedule; *s; s++) {\n        int t = *s - 'A';\n        if (pc[t] == 0) reg[t] = counter;\n        else counter = reg[t] + 1;\n        pc[t]++;\n    }\n    return counter;\n}\n\nint main(void) {\n    printf(\"AABB %d\\n\", run(\"AABB\"));\n    printf(\"ABBA %d\\n\", run(\"ABBA\"));\n    printf(\"ABAB %d\\n\", run(\"ABAB\"));\n    printf(\"BBAA %d\\n\", run(\"BBAA\"));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "AABB 2\nABBA 1\nABAB 1\nBBAA 2\n",
+   "hint": {
+    "en": "Each thread's first step loads `counter`, its second stores the loaded value + 1. If both loads happen before either store, both store 1.",
+    "es": "El primer paso de cada hilo carga `counter`, el segundo guarda el valor cargado + 1. Si ambas cargas ocurren antes que cualquier guardado, ambos guardan 1."
+   }
+  },
+  {
+   "id": "sp-signal-mask",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Delivering pending signals",
+    "es": "Entregar señales pendientes"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nint main(void) {\n    unsigned pending = 0, blocked = 0;\n    pending |= 1u << 15;               /* SIGTERM */\n    pending |= 1u << 2;                /* SIGINT */\n    pending |= 1u << 10;               /* SIGUSR1 */\n    blocked |= 1u << 2;\n    for (int round = 1; round <= 2; round++) {\n        unsigned ready = pending & ~blocked;\n        printf(\"round %d:\", round);\n        for (int sig = 1; sig < 32; sig++) {\n            if (ready & (1u << sig)) {\n                printf(\" %d\", sig);\n                pending &= ~(1u << sig);\n            }\n        }\n        printf(\"\\n\");\n        blocked = 0;\n    }\n    printf(\"pending %u\\n\", pending);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "round 1: 10 15\nround 2: 2\npending 0\n",
+   "hint": {
+    "en": "Ready signals are `pending & ~blocked`, delivered from the lowest number up. Signal 2 is blocked in round 1 and unblocked before round 2. Delivered signals are removed from `pending`.",
+    "es": "Las señales listas son `pending & ~blocked`, y se entregan de la de menor número a la mayor. La señal 2 está bloqueada en la ronda 1 y se desbloquea antes de la ronda 2. Las señales entregadas se quitan de `pending`."
+   }
+  },
+  {
+   "id": "sp-fork-tree",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "The tree made by two forks",
+    "es": "El árbol que crean dos forks"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* Model of: fork(); fork();  Every existing process forks in each round. */\nint main(void) {\n    int pid[8], ppid[8], n = 1, next_pid = 101;\n    pid[0] = 100;\n    ppid[0] = 1;\n    for (int round = 0; round < 2; round++) {\n        int existing = n;\n        for (int i = 0; i < existing; i++) {\n            pid[n] = next_pid++;\n            ppid[n] = pid[i];\n            n++;\n        }\n    }\n    printf(\"%d processes\\n\", n);\n    for (int i = 0; i < n; i++) printf(\"%d<-%d \", pid[i], ppid[i]);\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "4 processes\n100<-1 101<-100 102<-100 103<-101 \n",
+   "hint": {
+    "en": "In each round every existing process forks once, and pids are handed out in order. Round 1: 100 forks 101. Round 2: 100 forks 102, then 101 forks 103.",
+    "es": "En cada ronda cada proceso existente hace fork una vez, y los pid se reparten en orden. Ronda 1: 100 crea a 101. Ronda 2: 100 crea a 102 y luego 101 crea a 103."
+   }
+  }
  ]
 }
