@@ -20,7 +20,8 @@
   "software-engineering",
   "docker",
   "machine-learning",
-  "interview-prep"
+  "interview-prep",
+  "os"
  ],
  "sequence": [
   "python-first-programs",
@@ -134,7 +135,11 @@
   "ip-approach",
   "ip-patterns",
   "ip-trees-graphs",
-  "ip-advanced"
+  "ip-advanced",
+  "os-processes",
+  "os-scheduling",
+  "os-concurrency",
+  "os-memory-files"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -248,7 +253,11 @@
   "ip-approach": "interview-prep",
   "ip-patterns": "interview-prep",
   "ip-trees-graphs": "interview-prep",
-  "ip-advanced": "interview-prep"
+  "ip-advanced": "interview-prep",
+  "os-processes": "os",
+  "os-scheduling": "os",
+  "os-concurrency": "os",
+  "os-memory-files": "os"
  },
  "modules": [
   {
@@ -2148,6 +2157,74 @@
    "es": {
     "title": "Programación dinámica y la entrevista en sí",
     "description": "Las familias de patrones más difíciles y el lado humano de las entrevistas: backtracking para subconjuntos, permutaciones y combination sum con poda; programación dinámica de una dimensión (subir escaleras, house robber, cambio de monedas); programación dinámica de dos dimensiones (caminos en cuadrícula, subsecuencia común más larga, distancia de edición); decisiones voraces y cómo comprobar si un algoritmo voraz falla; y comunicarse bien, desde pensar en voz alta y el método STAR para preguntas de comportamiento hasta una rúbrica de entrevista simulada y un plan de práctica con tiempo."
+   }
+  },
+  {
+   "id": "os-processes",
+   "title": "Processes and the Kernel",
+   "description": "What an operating system kernel really does: user mode and kernel mode, system calls as the only door into the kernel, the process control block and process table, the five process states and context switches, creating programs with fork, exec and wait (zombies and orphans included), and inter-process communication with pipes and signals, all through deterministic Python simulators.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Kernel and System Calls",
+    "Processes and the PCB",
+    "Process States and Context Switches",
+    "Creating Processes: fork, exec, wait",
+    "Inter-Process Communication"
+   ],
+   "es": {
+    "title": "Procesos y el kernel",
+    "description": "Lo que realmente hace el kernel de un sistema operativo: modo usuario y modo kernel, las llamadas al sistema como única puerta de entrada al kernel, el bloque de control de proceso y la tabla de procesos, los cinco estados de un proceso y los cambios de contexto, la creación de programas con fork, exec y wait (incluidos zombis y huérfanos), y la comunicación entre procesos con tuberías y señales, todo con simuladores deterministas en Python."
+   }
+  },
+  {
+   "id": "os-scheduling",
+   "title": "CPU Scheduling",
+   "description": "How the kernel decides which ready process runs next: the goals and metrics schedulers trade off (turnaround, waiting and response time, throughput, utilisation), FCFS and the convoy effect, SJF and SRTF with burst prediction, round robin and the choice of time quantum, priority scheduling with starvation and aging, and multilevel feedback queues and Linux's fair scheduler, all run on fixed job lists with Gantt charts.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Scheduling Goals and Metrics",
+    "FCFS, SJF and SRTF",
+    "Round Robin",
+    "Priority Scheduling and Aging",
+    "Multilevel Feedback Queues and CFS"
+   ],
+   "es": {
+    "title": "Planificación de la CPU",
+    "description": "Cómo decide el kernel qué proceso listo corre a continuación: los objetivos y métricas que equilibra un planificador (tiempo de retorno, de espera y de respuesta, rendimiento, utilización), FCFS y el efecto convoy, SJF y SRTF con predicción de ráfagas, round robin y la elección del quantum, planificación por prioridades con inanición y envejecimiento, y colas multinivel con retroalimentación y el planificador justo de Linux, todo ejecutado sobre listas fijas de trabajos con diagramas de Gantt."
+   }
+  },
+  {
+   "id": "os-concurrency",
+   "title": "Threads and Synchronization",
+   "description": "Concurrency without guesswork: threads versus processes, race conditions and critical sections shown by enumerating every interleaving, locks built from atomic test-and-set, semaphores and the bounded-buffer producer-consumer problem, and deadlock with its four conditions, wait-for graphs, lock ordering and the Banker's algorithm, all in a deterministic Python interleaving engine with the matching pthread calls.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Threads vs Processes",
+    "Race Conditions and Critical Sections",
+    "Locks and Mutexes",
+    "Semaphores and Producer-Consumer",
+    "Deadlock"
+   ],
+   "es": {
+    "title": "Hilos y sincronización",
+    "description": "Concurrencia sin adivinar: hilos frente a procesos, condiciones de carrera y secciones críticas mostradas recorriendo todos los entrelazados posibles, candados construidos con test-and-set atómico, semáforos y el problema productor-consumidor con búfer acotado, e interbloqueo con sus cuatro condiciones, grafos de espera, orden de candados y el algoritmo del banquero, todo en un motor de entrelazado determinista en Python con las llamadas pthread equivalentes."
+   }
+  },
+  {
+   "id": "os-memory-files",
+   "title": "Memory and File Systems",
+   "description": "How the OS gives every process its own memory and keeps files safe on disk: address spaces and base-and-bounds, paging with page tables, multi-level tables and the TLB, page faults and replacement policies (FIFO, LRU, optimal and Belady's anomaly), file systems built from inodes, directories, a block bitmap, hard and symbolic links, and the page cache, write-back buffering and journaling that make I/O fast and crash-safe.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Virtual Memory and Address Spaces",
+    "Paging, Page Tables and the TLB",
+    "Page Replacement",
+    "File Systems: Inodes, Directories and Links",
+    "I/O, Caching and Journaling"
+   ],
+   "es": {
+    "title": "Memoria y sistemas de archivos",
+    "description": "Cómo le da el sistema operativo a cada proceso su propia memoria y mantiene seguros los archivos en el disco: espacios de direcciones y base y límite, paginación con tablas de páginas, tablas multinivel y la TLB, fallos de página y políticas de reemplazo (FIFO, LRU, óptima y la anomalía de Belady), sistemas de archivos hechos de inodos, directorios, un mapa de bits de bloques, enlaces duros y simbólicos, y la caché de páginas, el búfer con escritura diferida y el journaling que hacen la E/S rápida y resistente a caídas."
    }
   }
  ]

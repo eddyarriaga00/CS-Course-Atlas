@@ -12010,5 +12010,625 @@
     ]
    ]
   }
+ ],
+ "os-processes": [
+  {
+   "id": "os-next-state",
+   "title": {
+    "en": "Legal state transitions",
+    "es": "Transiciones de estado válidas"
+   },
+   "prompt": {
+    "en": "Write `next_state(state, event)` for the five-state model. Events: `admit` (NEW to READY), `dispatch` (READY to RUNNING), `timeout` (RUNNING to READY), `block` (RUNNING to BLOCKED), `wake` (BLOCKED to READY) and `exit` (RUNNING to TERMINATED). Return the new state, or `\"ERROR\"` if the event is not allowed in that state.",
+    "es": "Escribe `next_state(state, event)` para el modelo de cinco estados. Eventos: `admit` (NEW a READY), `dispatch` (READY a RUNNING), `timeout` (RUNNING a READY), `block` (RUNNING a BLOCKED), `wake` (BLOCKED a READY) y `exit` (RUNNING a TERMINATED). Devuelve el nuevo estado, o `\"ERROR\"` si el evento no está permitido en ese estado."
+   },
+   "starter": "def next_state(state, event):\n    targets = {\"admit\": \"READY\", \"dispatch\": \"RUNNING\", \"timeout\": \"READY\",\n               \"block\": \"BLOCKED\", \"wake\": \"READY\", \"exit\": \"TERMINATED\"}\n    return targets.get(event, \"ERROR\")   # ignores the current state\n",
+   "solution": "def next_state(state, event):\n    rules = {\n        (\"NEW\", \"admit\"): \"READY\",\n        (\"READY\", \"dispatch\"): \"RUNNING\",\n        (\"RUNNING\", \"timeout\"): \"READY\",\n        (\"RUNNING\", \"block\"): \"BLOCKED\",\n        (\"BLOCKED\", \"wake\"): \"READY\",\n        (\"RUNNING\", \"exit\"): \"TERMINATED\",\n    }\n    return rules.get((state, event), \"ERROR\")\n",
+   "hint": {
+    "en": "Key the rules on the pair `(state, event)`, not on the event alone: `wake` is only valid for a BLOCKED process and `exit` only for a RUNNING one.",
+    "es": "Usa como clave el par `(state, event)`, no solo el evento: `wake` solo vale para un proceso BLOCKED y `exit` solo para uno RUNNING."
+   },
+   "tests": [
+    [
+     "next_state('NEW', 'admit')",
+     "'READY'"
+    ],
+    [
+     "next_state('RUNNING', 'block')",
+     "'BLOCKED'"
+    ],
+    [
+     "next_state('BLOCKED', 'wake')",
+     "'READY'"
+    ],
+    [
+     "next_state('READY', 'block')",
+     "'ERROR'"
+    ],
+    [
+     "next_state('BLOCKED', 'dispatch')",
+     "'ERROR'"
+    ],
+    [
+     "next_state('READY', 'exit')",
+     "'ERROR'"
+    ],
+    [
+     "next_state('RUNNING', 'exit')",
+     "'TERMINATED'"
+    ]
+   ]
+  },
+  {
+   "id": "os-fork-count",
+   "title": {
+    "en": "How many lines does fork print?",
+    "es": "¿Cuántas líneas imprime fork?"
+   },
+   "prompt": {
+    "en": "In C, `for (int i = 0; i < n; i++) { fork(); printf(\"hi\\n\"); }` runs in one process. Write `hi_count(n)` that returns how many times `hi` is printed in total (assume output is flushed immediately). Simulate it: keep a count of processes and add up the prints in each iteration.",
+    "es": "En C, `for (int i = 0; i < n; i++) { fork(); printf(\"hi\\n\"); }` se ejecuta en un proceso. Escribe `hi_count(n)` que devuelva cuántas veces se imprime `hi` en total (supón que la salida se vacía de inmediato). Simúlalo: lleva la cuenta de procesos y suma las impresiones de cada iteración."
+   },
+   "starter": "def hi_count(n):\n    return 2 ** n\n",
+   "solution": "def hi_count(n):\n    processes, printed = 1, 0\n    for _ in range(n):\n        processes *= 2          # every existing process forks\n        printed += processes    # and every process prints once\n    return printed\n",
+   "hint": {
+    "en": "In each iteration every existing process forks, so the number of processes doubles, and then all of them print. Add the process count after each doubling.",
+    "es": "En cada iteración todos los procesos existentes hacen fork, así que la cantidad se duplica, y luego todos imprimen. Suma la cantidad de procesos después de cada duplicación."
+   },
+   "tests": [
+    [
+     "hi_count(0)",
+     "0"
+    ],
+    [
+     "hi_count(1)",
+     "2"
+    ],
+    [
+     "hi_count(2)",
+     "6"
+    ],
+    [
+     "hi_count(3)",
+     "14"
+    ],
+    [
+     "hi_count(5)",
+     "62"
+    ]
+   ]
+  },
+  {
+   "id": "os-reparent",
+   "title": {
+    "en": "Orphans are adopted by init",
+    "es": "Los huérfanos los adopta init"
+   },
+   "prompt": {
+    "en": "A process table is a dict `{pid: ppid}`. Write `reparent(table, dead)` that removes process `dead` and returns a NEW dict in which every child of `dead` now has parent `1` (init). Other entries stay unchanged and the input must not be modified.",
+    "es": "Una tabla de procesos es un diccionario `{pid: ppid}`. Escribe `reparent(table, dead)` que quite el proceso `dead` y devuelva un diccionario NUEVO en el que cada hijo de `dead` tenga ahora como padre a `1` (init). Las demás entradas no cambian y la entrada original no debe modificarse."
+   },
+   "starter": "def reparent(table, dead):\n    del table[dead]\n    return table\n",
+   "solution": "def reparent(table, dead):\n    result = {}\n    for pid, ppid in table.items():\n        if pid == dead:\n            continue\n        result[pid] = 1 if ppid == dead else ppid\n    return result\n",
+   "hint": {
+    "en": "Build a fresh dict: skip the dead pid, and for every other pid keep its ppid unless it equals `dead`, in which case use 1.",
+    "es": "Construye un diccionario nuevo: omite el pid muerto y, para cada otro pid, conserva su ppid salvo que sea `dead`, en cuyo caso usa 1."
+   },
+   "tests": [
+    [
+     "reparent({1: 0, 50: 1, 100: 50, 101: 50, 7: 1}, 50)",
+     "{1: 0, 100: 1, 101: 1, 7: 1}"
+    ],
+    [
+     "reparent({1: 0, 2: 1}, 2)",
+     "{1: 0}"
+    ],
+    [
+     "(lambda t: (reparent(t, 5), t))({1: 0, 5: 1, 9: 5})",
+     "({1: 0, 9: 1}, {1: 0, 5: 1, 9: 5})"
+    ]
+   ]
+  },
+  {
+   "id": "os-context-switches",
+   "title": {
+    "en": "Counting context switches",
+    "es": "Contar cambios de contexto"
+   },
+   "prompt": {
+    "en": "A trace lists which pid used the CPU in each tick, with `0` meaning idle. Write `context_switches(trace)` that counts how many times the CPU moved from one real process to a DIFFERENT real process. Idle ticks are ignored: `[1, 0, 1]` has no switch, `[1, 0, 2]` has one.",
+    "es": "Una traza indica qué pid usó la CPU en cada tic, donde `0` significa ociosa. Escribe `context_switches(trace)` que cuente cuántas veces la CPU pasó de un proceso real a OTRO proceso real distinto. Los tics ociosos se ignoran: `[1, 0, 1]` no tiene cambios, `[1, 0, 2]` tiene uno."
+   },
+   "starter": "def context_switches(trace):\n    return sum(1 for a, b in zip(trace, trace[1:]) if a != b)\n",
+   "solution": "def context_switches(trace):\n    switches, last = 0, None\n    for pid in trace:\n        if pid == 0:\n            continue\n        if last is not None and pid != last:\n            switches += 1\n        last = pid\n    return switches\n",
+   "hint": {
+    "en": "Remember the last real pid you saw, skip zeros, and count a switch only when a new non-zero pid differs from it.",
+    "es": "Recuerda el último pid real que viste, salta los ceros y cuenta un cambio solo cuando un nuevo pid distinto de cero sea diferente."
+   },
+   "tests": [
+    [
+     "context_switches([1, 1, 2, 2, 1])",
+     "2"
+    ],
+    [
+     "context_switches([1, 0, 1])",
+     "0"
+    ],
+    [
+     "context_switches([1, 0, 2])",
+     "1"
+    ],
+    [
+     "context_switches([])",
+     "0"
+    ],
+    [
+     "context_switches([0, 0, 3, 3, 0, 4, 3])",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "os-scheduling": [
+  {
+   "id": "os-fcfs-waiting",
+   "title": {
+    "en": "Average waiting time with FCFS",
+    "es": "Espera promedio con FCFS"
+   },
+   "prompt": {
+    "en": "`jobs` is a list of `(arrival, burst)` pairs sorted by arrival. Write `fcfs_avg_wait(jobs)` that schedules them first-come first-served and returns the average waiting time rounded to 2 decimals. If the CPU is idle when a job arrives, it starts at its arrival time. Return `0.0` for an empty list.",
+    "es": "`jobs` es una lista de pares `(arrival, burst)` ordenada por llegada. Escribe `fcfs_avg_wait(jobs)` que los planifique en orden de llegada y devuelva la espera promedio redondeada a 2 decimales. Si la CPU está ociosa cuando llega un trabajo, este empieza en su tiempo de llegada. Devuelve `0.0` para una lista vacía."
+   },
+   "starter": "def fcfs_avg_wait(jobs):\n    t, total = 0, 0\n    for arrival, burst in jobs:\n        total += t          # measured from time 0, not from arrival\n        t += burst\n    return round(total / len(jobs), 2) if jobs else 0.0\n",
+   "solution": "def fcfs_avg_wait(jobs):\n    if not jobs:\n        return 0.0\n    t, total = 0, 0\n    for arrival, burst in jobs:\n        start = max(t, arrival)     # CPU may be idle until the job arrives\n        total += start - arrival\n        t = start + burst\n    return round(total / len(jobs), 2)\n",
+   "hint": {
+    "en": "Each job starts at `max(clock, arrival)`; its wait is `start - arrival`. Then move the clock to `start + burst`.",
+    "es": "Cada trabajo empieza en `max(reloj, llegada)`; su espera es `inicio - llegada`. Luego mueve el reloj a `inicio + ráfaga`."
+   },
+   "tests": [
+    [
+     "fcfs_avg_wait([(0, 24), (0, 3), (0, 3)])",
+     "17.0"
+    ],
+    [
+     "fcfs_avg_wait([(0, 5), (1, 3), (2, 8), (3, 6)])",
+     "5.75"
+    ],
+    [
+     "fcfs_avg_wait([(0, 2), (10, 3)])",
+     "0.0"
+    ],
+    [
+     "fcfs_avg_wait([])",
+     "0.0"
+    ],
+    [
+     "fcfs_avg_wait([(0, 7), (2, 4), (4, 1), (5, 4)])",
+     "4.75"
+    ]
+   ]
+  },
+  {
+   "id": "os-sjf-waiting",
+   "title": {
+    "en": "Non-preemptive SJF",
+    "es": "SJF sin desalojo"
+   },
+   "prompt": {
+    "en": "Write `sjf_order(jobs)` for non-preemptive shortest job first. `jobs` is a list of `(name, arrival, burst)`. Whenever the CPU is free, run the arrived job with the smallest burst (ties: earlier arrival, then name). If nothing has arrived, jump the clock to the next arrival. Return the list of names in the order they run.",
+    "es": "Escribe `sjf_order(jobs)` para shortest job first sin desalojo. `jobs` es una lista de `(name, arrival, burst)`. Cada vez que la CPU queda libre, ejecuta el trabajo ya llegado con la ráfaga más pequeña (empates: llegada más temprana, luego nombre). Si no ha llegado nada, adelanta el reloj hasta la siguiente llegada. Devuelve la lista de nombres en el orden en que corren."
+   },
+   "starter": "def sjf_order(jobs):\n    return [name for name, arrival, burst in sorted(jobs, key=lambda j: j[2])]\n",
+   "solution": "def sjf_order(jobs):\n    pending = list(jobs)\n    t, order = 0, []\n    while pending:\n        ready = [j for j in pending if j[1] <= t]\n        if not ready:\n            t = min(j[1] for j in pending)\n            continue\n        job = min(ready, key=lambda j: (j[2], j[1], j[0]))\n        pending.remove(job)\n        order.append(job[0])\n        t += job[2]\n    return order\n",
+   "hint": {
+    "en": "Sorting by burst ignores arrival times. Loop: collect jobs with `arrival <= t`, pick the shortest, advance `t` by its burst; if none are ready, set `t` to the earliest pending arrival.",
+    "es": "Ordenar por ráfaga ignora las llegadas. Repite: junta los trabajos con `arrival <= t`, elige el más corto y avanza `t` según su ráfaga; si no hay ninguno listo, pon `t` en la llegada pendiente más temprana."
+   },
+   "tests": [
+    [
+     "sjf_order([('A', 0, 7), ('B', 2, 4), ('C', 4, 1), ('D', 5, 4)])",
+     "['A', 'C', 'B', 'D']"
+    ],
+    [
+     "sjf_order([('A', 0, 6), ('B', 0, 8), ('C', 0, 7), ('D', 0, 3)])",
+     "['D', 'A', 'C', 'B']"
+    ],
+    [
+     "sjf_order([('X', 5, 2), ('Y', 6, 1)])",
+     "['X', 'Y']"
+    ],
+    [
+     "sjf_order([('long', 0, 12), ('s1', 1, 2), ('s2', 1, 1), ('s3', 2, 3)])",
+     "['long', 's2', 's1', 's3']"
+    ]
+   ]
+  },
+  {
+   "id": "os-rr-finish",
+   "title": {
+    "en": "Round-robin finish times",
+    "es": "Tiempos de fin con round robin"
+   },
+   "prompt": {
+    "en": "All jobs arrive at time 0 in list order. Write `rr_finish(bursts, quantum)` that runs round robin (no switch cost) and returns a list with each job's finish time, in the same order as `bursts`.",
+    "es": "Todos los trabajos llegan en el tiempo 0 en el orden de la lista. Escribe `rr_finish(bursts, quantum)` que ejecute round robin (sin costo de cambio) y devuelva una lista con el tiempo de fin de cada trabajo, en el mismo orden que `bursts`."
+   },
+   "starter": "def rr_finish(bursts, quantum):\n    t, finish = 0, []\n    for b in bursts:\n        t += b\n        finish.append(t)\n    return finish\n",
+   "solution": "from collections import deque\n\ndef rr_finish(bursts, quantum):\n    left = list(bursts)\n    finish = [0] * len(bursts)\n    queue = deque(range(len(bursts)))\n    t = 0\n    while queue:\n        i = queue.popleft()\n        run = min(quantum, left[i])\n        t += run\n        left[i] -= run\n        if left[i] > 0:\n            queue.append(i)\n        else:\n            finish[i] = t\n    return finish\n",
+   "hint": {
+    "en": "Use a `deque` of job indices. Pop one, run `min(quantum, remaining)`, and push it back if it still has work; otherwise record the clock as its finish time.",
+    "es": "Usa un `deque` de índices de trabajos. Saca uno, ejecútalo `min(quantum, restante)` y vuelve a meterlo si todavía tiene trabajo; si no, anota el reloj como su tiempo de fin."
+   },
+   "tests": [
+    [
+     "rr_finish([8, 4, 9, 2], 3)",
+     "[20, 15, 23, 11]"
+    ],
+    [
+     "rr_finish([24, 3, 3], 4)",
+     "[30, 7, 10]"
+    ],
+    [
+     "rr_finish([5], 2)",
+     "[5]"
+    ],
+    [
+     "rr_finish([2, 2], 10)",
+     "[2, 4]"
+    ],
+    [
+     "rr_finish([], 3)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "os-srtf-wait",
+   "title": {
+    "en": "Preemptive SRTF waiting time",
+    "es": "Espera con SRTF con desalojo"
+   },
+   "prompt": {
+    "en": "Write `srtf_avg_wait(jobs)` where `jobs` is a list of `(arrival, burst)`. Simulate shortest remaining time first one time unit at a time: at every tick run the arrived, unfinished job with the least remaining time (ties: lower index). Idle ticks are allowed. Return the average waiting time rounded to 2 decimals.",
+    "es": "Escribe `srtf_avg_wait(jobs)` donde `jobs` es una lista de `(arrival, burst)`. Simula shortest remaining time first de a una unidad de tiempo: en cada tic ejecuta el trabajo llegado y sin terminar con menos tiempo restante (empates: índice menor). Se permiten tics ociosos. Devuelve la espera promedio redondeada a 2 decimales."
+   },
+   "starter": "def srtf_avg_wait(jobs):\n    # non-preemptive: picks once and runs to completion\n    t, total, done = 0, 0, set()\n    while len(done) < len(jobs):\n        ready = [i for i, (a, b) in enumerate(jobs) if a <= t and i not in done]\n        if not ready:\n            t += 1\n            continue\n        i = min(ready, key=lambda i: jobs[i][1])\n        total += t - jobs[i][0]\n        t += jobs[i][1]\n        done.add(i)\n    return round(total / len(jobs), 2)\n",
+   "solution": "def srtf_avg_wait(jobs):\n    left = [b for a, b in jobs]\n    finish = [0] * len(jobs)\n    t = 0\n    while any(left):\n        ready = [i for i, (a, b) in enumerate(jobs) if a <= t and left[i] > 0]\n        if ready:\n            i = min(ready, key=lambda i: (left[i], i))\n            left[i] -= 1\n            if left[i] == 0:\n                finish[i] = t + 1\n        t += 1\n    waits = [finish[i] - a - b for i, (a, b) in enumerate(jobs)]\n    return round(sum(waits) / len(jobs), 2)\n",
+   "hint": {
+    "en": "Re-decide every tick using remaining time, not the original burst. Record each finish time, then waiting = finish - arrival - burst.",
+    "es": "Vuelve a decidir en cada tic usando el tiempo restante, no la ráfaga original. Anota cada tiempo de fin y luego espera = fin - llegada - ráfaga."
+   },
+   "tests": [
+    [
+     "srtf_avg_wait([(0, 7), (2, 4), (4, 1), (5, 4)])",
+     "3.0"
+    ],
+    [
+     "srtf_avg_wait([(0, 8), (1, 4), (2, 9), (3, 5)])",
+     "6.5"
+    ],
+    [
+     "srtf_avg_wait([(0, 12), (1, 2), (1, 1), (2, 3)])",
+     "2.25"
+    ],
+    [
+     "srtf_avg_wait([(3, 2)])",
+     "0.0"
+    ]
+   ]
+  }
+ ],
+ "os-concurrency": [
+  {
+   "id": "os-race-final",
+   "title": {
+    "en": "Replay a race",
+    "es": "Reproducir una condición de carrera"
+   },
+   "prompt": {
+    "en": "Two threads A and B each run `count += 1` once as three steps: load, add, store. `schedule` is a 6-letter string such as `\"AABBAB\"` saying which thread performs its next step. Write `final_count(schedule)` that starts from `count = 0`, replays the schedule and returns the final value of `count`.",
+    "es": "Dos hilos A y B ejecutan una vez `count += 1` cada uno en tres pasos: cargar, sumar y guardar. `schedule` es una cadena de 6 letras como `\"AABBAB\"` que indica qué hilo realiza su siguiente paso. Escribe `final_count(schedule)` que parta de `count = 0`, reproduzca la planificación y devuelva el valor final de `count`."
+   },
+   "starter": "def final_count(schedule):\n    return 2   # assumes the increments never interfere\n",
+   "solution": "def final_count(schedule):\n    count = 0\n    step = {\"A\": 0, \"B\": 0}\n    reg = {\"A\": 0, \"B\": 0}\n    for t in schedule:\n        if step[t] == 0:\n            reg[t] = count          # load\n        elif step[t] == 1:\n            reg[t] += 1             # add\n        else:\n            count = reg[t]          # store\n        step[t] += 1\n    return count\n",
+   "hint": {
+    "en": "Give each thread its own register and step counter. Step 0 copies `count` into the register, step 1 adds 1 to the register, step 2 writes the register back to `count`.",
+    "es": "Dale a cada hilo su propio registro y contador de pasos. El paso 0 copia `count` en el registro, el paso 1 le suma 1 al registro y el paso 2 vuelve a escribir el registro en `count`."
+   },
+   "tests": [
+    [
+     "final_count('AAABBB')",
+     "2"
+    ],
+    [
+     "final_count('AABBAB')",
+     "1"
+    ],
+    [
+     "final_count('BBBAAA')",
+     "2"
+    ],
+    [
+     "final_count('ABABAB')",
+     "1"
+    ],
+    [
+     "final_count('ABBBAA')",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "os-semaphore-trace",
+   "title": {
+    "en": "Trace a counting semaphore",
+    "es": "Rastrear un semáforo contador"
+   },
+   "prompt": {
+    "en": "Use the textbook definition where a semaphore's value may go negative: `P` decrements the value and, if it becomes negative, the caller blocks; `V` increments it and, if the value is still `<= 0`, one blocked thread wakes up. Write `semaphore_trace(initial, ops)` that returns a tuple `(final_value, blocked_now)` where `blocked_now` is how many threads are blocked at the end.",
+    "es": "Usa la definición de libro en la que el valor de un semáforo puede ser negativo: `P` decrementa el valor y, si queda negativo, quien llama se bloquea; `V` lo incrementa y, si el valor sigue siendo `<= 0`, se despierta un hilo bloqueado. Escribe `semaphore_trace(initial, ops)` que devuelva una tupla `(final_value, blocked_now)`, donde `blocked_now` es cuántos hilos quedan bloqueados al final."
+   },
+   "starter": "def semaphore_trace(initial, ops):\n    value = initial\n    for op in ops:\n        if op == \"P\" and value > 0:\n            value -= 1\n        elif op == \"V\":\n            value += 1\n    return value, 0\n",
+   "solution": "def semaphore_trace(initial, ops):\n    value, blocked = initial, 0\n    for op in ops:\n        if op == \"P\":\n            value -= 1\n            if value < 0:\n                blocked += 1\n        else:\n            value += 1\n            if value <= 0:\n                blocked -= 1\n    return value, blocked\n",
+   "hint": {
+    "en": "With this definition a negative value means \"that many threads are waiting\". Every P subtracts one (blocking if the result is negative); every V adds one and wakes a waiter if the result is still not positive.",
+    "es": "Con esta definición un valor negativo significa \"hay esa cantidad de hilos esperando\". Cada P resta uno (y bloquea si el resultado es negativo); cada V suma uno y despierta a uno que espera si el resultado todavía no es positivo."
+   },
+   "tests": [
+    [
+     "semaphore_trace(1, ['P', 'P', 'P'])",
+     "(-2, 2)"
+    ],
+    [
+     "semaphore_trace(1, ['P', 'P', 'V', 'V'])",
+     "(1, 0)"
+    ],
+    [
+     "semaphore_trace(2, ['P', 'V', 'P', 'P', 'P'])",
+     "(-1, 1)"
+    ],
+    [
+     "semaphore_trace(0, [])",
+     "(0, 0)"
+    ],
+    [
+     "semaphore_trace(0, ['V', 'V', 'P'])",
+     "(1, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "os-deadlock-cycle",
+   "title": {
+    "en": "Find a deadlock in a wait-for graph",
+    "es": "Encontrar un interbloqueo en un grafo de espera"
+   },
+   "prompt": {
+    "en": "A wait-for graph is a dict mapping each thread to the list of threads it is waiting for. Write `has_deadlock(graph)` that returns `True` if the graph contains a cycle (a deadlock) and `False` otherwise. Threads may appear only as targets.",
+    "es": "Un grafo de espera es un diccionario que asocia cada hilo con la lista de hilos a los que espera. Escribe `has_deadlock(graph)` que devuelva `True` si el grafo contiene un ciclo (un interbloqueo) y `False` en caso contrario. Algunos hilos pueden aparecer solo como destino."
+   },
+   "starter": "def has_deadlock(graph):\n    # only catches two threads waiting for each other\n    return any(a in graph.get(b, []) for a in graph for b in graph[a])\n",
+   "solution": "def has_deadlock(graph):\n    WHITE, GREY, BLACK = 0, 1, 2\n    color = {}\n\n    def visit(node):\n        color[node] = GREY\n        for nxt in graph.get(node, []):\n            c = color.get(nxt, WHITE)\n            if c == GREY:\n                return True\n            if c == WHITE and visit(nxt):\n                return True\n        color[node] = BLACK\n        return False\n\n    return any(color.get(n, WHITE) == WHITE and visit(n) for n in list(graph))\n",
+   "hint": {
+    "en": "Use depth-first search with three colours: unvisited, on the current path, finished. Reaching a node that is still on the current path means a cycle.",
+    "es": "Usa búsqueda en profundidad con tres colores: no visitado, en el camino actual y terminado. Llegar a un nodo que sigue en el camino actual significa un ciclo."
+   },
+   "tests": [
+    [
+     "has_deadlock({'T1': ['T2'], 'T2': ['T1']})",
+     "True"
+    ],
+    [
+     "has_deadlock({'T1': ['T2'], 'T2': ['T3'], 'T3': ['T1']})",
+     "True"
+    ],
+    [
+     "has_deadlock({'T1': ['T2'], 'T2': ['T3']})",
+     "False"
+    ],
+    [
+     "has_deadlock({})",
+     "False"
+    ],
+    [
+     "has_deadlock({'A': ['B', 'C'], 'B': ['D'], 'C': ['D'], 'D': []})",
+     "False"
+    ],
+    [
+     "has_deadlock({'A': ['B'], 'B': ['C'], 'C': ['D'], 'D': ['B']})",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "os-bankers-safe",
+   "title": {
+    "en": "Banker's safety check",
+    "es": "Prueba de seguridad del banquero"
+   },
+   "prompt": {
+    "en": "Write `safe_sequence(available, maximum, allocated)` for several resource types. `available` is a list of free units per type; `maximum[i]` and `allocated[i]` are lists for process i. Repeatedly pick the LOWEST-index unfinished process whose need (`maximum - allocated`) fits in the available vector, let it finish and release its allocation. Return the list of process indices in that order, or `[]` if the state is unsafe.",
+    "es": "Escribe `safe_sequence(available, maximum, allocated)` para varios tipos de recurso. `available` es una lista de unidades libres por tipo; `maximum[i]` y `allocated[i]` son listas del proceso i. Elige repetidamente el proceso sin terminar de MENOR índice cuya necesidad (`maximum - allocated`) quepa en el vector disponible, déjalo terminar y libera su asignación. Devuelve la lista de índices en ese orden, o `[]` si el estado es inseguro."
+   },
+   "starter": "def safe_sequence(available, maximum, allocated):\n    return list(range(len(maximum)))   # assumes every state is safe\n",
+   "solution": "def safe_sequence(available, maximum, allocated):\n    work = list(available)\n    n = len(maximum)\n    need = [[m - a for m, a in zip(maximum[i], allocated[i])] for i in range(n)]\n    done, order = [False] * n, []\n    while len(order) < n:\n        for i in range(n):\n            if not done[i] and all(x <= w for x, w in zip(need[i], work)):\n                work = [w + a for w, a in zip(work, allocated[i])]\n                done[i] = True\n                order.append(i)\n                break\n        else:\n            return []\n    return order\n",
+   "hint": {
+    "en": "Keep a `work` vector starting at `available`. Scan from index 0 for a process whose every need component is `<=` work; add its allocation to work and restart the scan. If a full scan finds nobody, the state is unsafe.",
+    "es": "Mantén un vector `work` que empieza en `available`. Recorre desde el índice 0 buscando un proceso cuyas necesidades sean todas `<=` work; suma su asignación a work y vuelve a empezar el recorrido. Si un recorrido completo no encuentra a nadie, el estado es inseguro."
+   },
+   "tests": [
+    [
+     "safe_sequence([3, 3, 2], [[7, 5, 3], [3, 2, 2], [9, 0, 2], [2, 2, 2], [4, 3, 3]], [[0, 1, 0], [2, 0, 0], [3, 0, 2], [2, 1, 1], [0, 0, 2]])",
+     "[1, 3, 0, 2, 4]"
+    ],
+    [
+     "safe_sequence([3], [[10], [4], [9]], [[5], [2], [2]])",
+     "[1, 0, 2]"
+    ],
+    [
+     "safe_sequence([2], [[10], [4], [9]], [[5], [2], [3]])",
+     "[]"
+    ],
+    [
+     "safe_sequence([0], [[1]], [[1]])",
+     "[0]"
+    ]
+   ]
+  }
+ ],
+ "os-memory-files": [
+  {
+   "id": "os-translate",
+   "title": {
+    "en": "Translate a virtual address",
+    "es": "Traducir una dirección virtual"
+   },
+   "prompt": {
+    "en": "Write `translate(vaddr, page_size, page_table)` where `page_size` is a power of two and `page_table` maps page numbers to frame numbers. Return the physical address, or `-1` if the page is not mapped (a page fault).",
+    "es": "Escribe `translate(vaddr, page_size, page_table)`, donde `page_size` es una potencia de dos y `page_table` asocia números de página con números de marco. Devuelve la dirección física, o `-1` si la página no está mapeada (un fallo de página)."
+   },
+   "starter": "def translate(vaddr, page_size, page_table):\n    page = vaddr // page_size\n    return page_table.get(page, -1) * page_size   # forgets the offset\n",
+   "solution": "def translate(vaddr, page_size, page_table):\n    page, offset = divmod(vaddr, page_size)\n    if page not in page_table:\n        return -1\n    return page_table[page] * page_size + offset\n",
+   "hint": {
+    "en": "Split with `divmod(vaddr, page_size)`. The physical address is `frame * page_size + offset`; the offset never changes during translation.",
+    "es": "Separa con `divmod(vaddr, page_size)`. La dirección física es `marco * page_size + desplazamiento`; el desplazamiento nunca cambia al traducir."
+   },
+   "tests": [
+    [
+     "translate(0x1ABC, 4096, {0: 5, 1: 9})",
+     "0x9ABC"
+    ],
+    [
+     "translate(0x0042, 4096, {0: 5, 1: 9})",
+     "0x5042"
+    ],
+    [
+     "translate(0x5000, 4096, {0: 5, 1: 9})",
+     "-1"
+    ],
+    [
+     "translate(300, 256, {1: 3})",
+     "812"
+    ],
+    [
+     "translate(255, 256, {0: 0})",
+     "255"
+    ]
+   ]
+  },
+  {
+   "id": "os-lru-faults",
+   "title": {
+    "en": "Count LRU page faults",
+    "es": "Contar fallos de página con LRU"
+   },
+   "prompt": {
+    "en": "Write `lru_faults(refs, frames)` that simulates least-recently-used page replacement with `frames` physical frames on the reference list `refs` and returns the number of page faults.",
+    "es": "Escribe `lru_faults(refs, frames)` que simule el reemplazo de páginas LRU (la usada hace más tiempo) con `frames` marcos físicos sobre la lista de referencias `refs` y devuelva la cantidad de fallos de página."
+   },
+   "starter": "def lru_faults(refs, frames):\n    mem, faults = [], 0\n    for p in refs:\n        if p not in mem:\n            faults += 1\n            if len(mem) == frames:\n                mem.pop(0)\n            mem.append(p)\n    return faults   # this is FIFO: hits never update recency\n",
+   "solution": "def lru_faults(refs, frames):\n    mem, faults = [], 0\n    for p in refs:\n        if p in mem:\n            mem.remove(p)\n        else:\n            faults += 1\n            if len(mem) == frames:\n                mem.pop(0)\n        mem.append(p)\n    return faults\n",
+   "hint": {
+    "en": "Keep the pages in a list ordered from least to most recently used. On a hit, move the page to the end; on a miss, evict `mem[0]` if memory is full and append the new page.",
+    "es": "Guarda las páginas en una lista ordenada de la usada hace más tiempo a la más reciente. En un acierto, mueve la página al final; en un fallo, expulsa `mem[0]` si la memoria está llena y agrega la página nueva."
+   },
+   "tests": [
+    [
+     "lru_faults([7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2], 3)",
+     "9"
+    ],
+    [
+     "lru_faults([1, 2, 3, 1, 4, 1], 3)",
+     "4"
+    ],
+    [
+     "lru_faults([1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5], 4)",
+     "8"
+    ],
+    [
+     "lru_faults([1, 1, 1], 1)",
+     "1"
+    ],
+    [
+     "lru_faults([], 3)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "os-belady",
+   "title": {
+    "en": "Find Belady's anomaly",
+    "es": "Encontrar la anomalía de Belady"
+   },
+   "prompt": {
+    "en": "Write `fifo_faults(refs, frames)` for FIFO page replacement, then `belady(refs, max_frames)` that returns the list of frame counts `k` (from 1 to `max_frames - 1`) for which FIFO has MORE faults with `k + 1` frames than with `k` frames.",
+    "es": "Escribe `fifo_faults(refs, frames)` para el reemplazo de páginas FIFO y luego `belady(refs, max_frames)` que devuelva la lista de cantidades de marcos `k` (de 1 a `max_frames - 1`) para las que FIFO tiene MÁS fallos con `k + 1` marcos que con `k`."
+   },
+   "starter": "def fifo_faults(refs, frames):\n    return len(set(refs))\n\ndef belady(refs, max_frames):\n    return []\n",
+   "solution": "def fifo_faults(refs, frames):\n    mem, faults = [], 0\n    for p in refs:\n        if p not in mem:\n            faults += 1\n            if len(mem) == frames:\n                mem.pop(0)\n            mem.append(p)\n    return faults\n\ndef belady(refs, max_frames):\n    return [k for k in range(1, max_frames)\n            if fifo_faults(refs, k + 1) > fifo_faults(refs, k)]\n",
+   "hint": {
+    "en": "FIFO evicts the page that arrived first and does NOT reorder on a hit. Then compare `fifo_faults(refs, k + 1)` with `fifo_faults(refs, k)` for each k.",
+    "es": "FIFO expulsa la página que llegó primero y NO reordena en un acierto. Luego compara `fifo_faults(refs, k + 1)` con `fifo_faults(refs, k)` para cada k."
+   },
+   "tests": [
+    [
+     "fifo_faults([1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5], 3)",
+     "9"
+    ],
+    [
+     "fifo_faults([1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5], 4)",
+     "10"
+    ],
+    [
+     "belady([1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5], 5)",
+     "[3]"
+    ],
+    [
+     "belady([1, 2, 1, 2], 3)",
+     "[]"
+    ],
+    [
+     "fifo_faults([7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2], 3)",
+     "10"
+    ]
+   ]
+  },
+  {
+   "id": "os-link-counts",
+   "title": {
+    "en": "Hard links and rm",
+    "es": "Enlaces duros y rm"
+   },
+   "prompt": {
+    "en": "Simulate a directory. `ops` is a list of tuples: `(\"create\", name)` makes a new inode (numbered 1, 2, 3... in creation order) with one link; `(\"link\", old, new)` adds name `new` for the same inode as `old`; `(\"rm\", name)` removes a name. An inode is freed when its link count reaches 0. Write `live_inodes(ops)` that returns a sorted list of `(inode, links)` for the inodes still allocated.",
+    "es": "Simula un directorio. `ops` es una lista de tuplas: `(\"create\", name)` crea un inodo nuevo (numerado 1, 2, 3... según el orden de creación) con un enlace; `(\"link\", old, new)` agrega el nombre `new` para el mismo inodo que `old`; `(\"rm\", name)` quita un nombre. Un inodo se libera cuando su contador de enlaces llega a 0. Escribe `live_inodes(ops)` que devuelva una lista ordenada de `(inode, links)` con los inodos que siguen asignados."
+   },
+   "starter": "def live_inodes(ops):\n    names, next_ino = {}, 1\n    for op in ops:\n        if op[0] == \"create\":\n            names[op[1]] = next_ino\n            next_ino += 1\n        elif op[0] == \"link\":\n            names[op[2]] = next_ino   # wrong: a link is not a new inode\n            next_ino += 1\n        else:\n            names.pop(op[1])\n    return sorted((ino, 1) for ino in set(names.values()))\n",
+   "solution": "def live_inodes(ops):\n    names, links, next_ino = {}, {}, 1\n    for op in ops:\n        if op[0] == \"create\":\n            names[op[1]] = next_ino\n            links[next_ino] = 1\n            next_ino += 1\n        elif op[0] == \"link\":\n            ino = names[op[1]]\n            names[op[2]] = ino\n            links[ino] += 1\n        else:\n            ino = names.pop(op[1])\n            links[ino] -= 1\n            if links[ino] == 0:\n                del links[ino]\n    return sorted(links.items())\n",
+   "hint": {
+    "en": "Keep two dicts: name to inode, and inode to link count. A link reuses the existing inode and increments its count; `rm` decrements it and deletes the inode when it reaches 0.",
+    "es": "Usa dos diccionarios: nombre a inodo, e inodo a contador de enlaces. Un enlace reutiliza el inodo existente e incrementa su contador; `rm` lo decrementa y borra el inodo cuando llega a 0."
+   },
+   "tests": [
+    [
+     "live_inodes([('create', 'a'), ('link', 'a', 'b'), ('rm', 'a')])",
+     "[(1, 1)]"
+    ],
+    [
+     "live_inodes([('create', 'a'), ('link', 'a', 'b'), ('rm', 'a'), ('rm', 'b')])",
+     "[]"
+    ],
+    [
+     "live_inodes([('create', 'a'), ('create', 'b'), ('link', 'b', 'c'), ('link', 'c', 'd')])",
+     "[(1, 1), (2, 3)]"
+    ],
+    [
+     "live_inodes([])",
+     "[]"
+    ]
+   ]
+  }
  ]
 }

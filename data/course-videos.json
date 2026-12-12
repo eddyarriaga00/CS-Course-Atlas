@@ -136,6 +136,12 @@
    "type": "playlist",
    "title": "Leetcode BLIND-75 Solutions",
    "channel": "NeetCode"
+  },
+  "os": {
+   "id": "PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
+   "type": "playlist",
+   "title": "Operating System",
+   "channel": "Neso Academy"
   }
  },
  "modules": {
@@ -4818,6 +4824,166 @@
      "type": "video",
      "title": "STAR METHOD FOR BEHAVIOURAL INTERVIEW QUESTIONS! (PASS YOUR INTERVIEW!)",
      "channel": "CareerVidz"
+    }
+   }
+  },
+  "os-processes": {
+   "series": {
+    "id": "PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
+    "type": "playlist",
+    "title": "Operating System",
+    "channel": "Neso Academy"
+   },
+   "topics": {
+    "Kernel and System Calls": {
+     "id": "lhToWeuWWfw",
+     "type": "video",
+     "title": "System Calls",
+     "channel": "Neso Academy"
+    },
+    "Processes and the PCB": {
+     "id": "4s2MKuVYKV8",
+     "type": "video",
+     "title": "Process Control Block",
+     "channel": "Neso Academy"
+    },
+    "Process States and Context Switches": {
+     "id": "jZ_6PXoaoxo",
+     "type": "video",
+     "title": "Process State",
+     "channel": "Neso Academy"
+    },
+    "Creating Processes: fork, exec, wait": {
+     "id": "SwIPOf2YAgI",
+     "type": "video",
+     "title": "The Weird Way Linux Creates Processes",
+     "channel": "Core Dumped"
+    },
+    "Inter-Process Communication": {
+     "id": "Y2mDwW2pMv4",
+     "type": "video",
+     "title": "IPC: To Share Memory Or To Send Messages",
+     "channel": "Core Dumped"
+    }
+   }
+  },
+  "os-scheduling": {
+   "series": {
+    "id": "PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
+    "type": "playlist",
+    "title": "Operating System",
+    "channel": "Neso Academy"
+   },
+   "topics": {
+    "Scheduling Goals and Metrics": {
+     "id": "bWHFY8-rL5I",
+     "type": "video",
+     "title": "Scheduling Criteria",
+     "channel": "Neso Academy"
+    },
+    "FCFS, SJF and SRTF": {
+     "id": "t0g9b3SJECg",
+     "type": "video",
+     "title": "Scheduling Algorithms - Shortest Job First (SJF)",
+     "channel": "Neso Academy"
+    },
+    "Round Robin": {
+     "id": "YzBBJYfwdi8",
+     "type": "video",
+     "title": "Scheduling Algorithms - Round Robin Scheduling",
+     "channel": "Neso Academy"
+    },
+    "Priority Scheduling and Aging": {
+     "id": "yKD3pcFvGmY",
+     "type": "video",
+     "title": "Scheduling Algorithms - Priority Scheduling",
+     "channel": "Neso Academy"
+    },
+    "Multilevel Feedback Queues and CFS": {
+     "id": "1KLuC0knvs8",
+     "type": "video",
+     "title": "Multilevel Feedback-Queue Scheduling Algorithm",
+     "channel": "Neso Academy"
+    }
+   }
+  },
+  "os-concurrency": {
+   "series": {
+    "id": "PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
+    "type": "playlist",
+    "title": "Operating System",
+    "channel": "Neso Academy"
+   },
+   "topics": {
+    "Threads vs Processes": {
+     "id": "M9HHWFp84f0",
+     "type": "video",
+     "title": "Why Are Threads Needed On Single Core Processors",
+     "channel": "Core Dumped"
+    },
+    "Race Conditions and Critical Sections": {
+     "id": "bhpzTWtee2A",
+     "type": "video",
+     "title": "The Weirdest Bug in Programming - Race Conditions",
+     "channel": "Core Dumped"
+    },
+    "Locks and Mutexes": {
+     "id": "IMceN4_rieo",
+     "type": "video",
+     "title": "How Hardware Makes Threads Less of a Nightmare",
+     "channel": "Core Dumped"
+    },
+    "Semaphores and Producer-Consumer": {
+     "id": "XDIOC2EY5JE",
+     "type": "video",
+     "title": "Semaphores",
+     "channel": "Neso Academy"
+    },
+    "Deadlock": {
+     "id": "7bnpFpYZtVk",
+     "type": "video",
+     "title": "Deadlocks | Chapter-7 | Operating System | nesoacademy.org",
+     "channel": "Neso Academy"
+    }
+   }
+  },
+  "os-memory-files": {
+   "series": {
+    "id": "PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
+    "type": "playlist",
+    "title": "Operating System",
+    "channel": "Neso Academy"
+   },
+   "topics": {
+    "Virtual Memory and Address Spaces": {
+     "id": "Zmtxl7LZwjQ",
+     "type": "video",
+     "title": "Why Can't Programs Access Each Other's Memory?",
+     "channel": "Core Dumped"
+    },
+    "Paging, Page Tables and the TLB": {
+     "id": "5lFnKYCZT5o",
+     "type": "video",
+     "title": "What's Virtual Memory? - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Page Replacement": {
+     "id": "pR1uhp--COc",
+     "type": "video",
+     "title": "L-5.23: Belady's Anomaly in FIFO page Replacement with example | Operating System",
+     "channel": "Gate Smashers"
+    },
+    "File Systems: Inodes, Directories and Links": {
+     "id": "KN8YgJnShPM",
+     "type": "video",
+     "title": "Files & File Systems: Crash Course Computer Science #20",
+     "channel": "CrashCourse"
+    },
+    "I/O, Caching and Journaling": {
+     "id": "wSTX4Wi3eco",
+     "type": "video",
+     "title": "How filesystem journaling actually prevents data corruption",
+     "channel": "Red Hat Enterprise Linux"
     }
    }
   }

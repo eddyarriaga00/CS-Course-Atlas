@@ -53,7 +53,8 @@ const CATEGORY_ROUTE_MAP = {
     'software-engineering': '/software-engineering',
     docker: '/docker',
     'machine-learning': '/machine-learning',
-    'interview-prep': '/interview-prep'
+    'interview-prep': '/interview-prep',
+    os: '/operating-systems'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -78,7 +79,8 @@ const CATEGORY_LABEL_MAP = {
     'software-engineering': 'Software Engineering',
     docker: 'Docker & Deployment',
     'machine-learning': 'Machine Learning',
-    'interview-prep': 'Coding Interview Prep'
+    'interview-prep': 'Coding Interview Prep',
+    os: 'Operating Systems'
 };
 
 const ROUTE_PAGES = [
@@ -297,6 +299,15 @@ const ROUTE_PAGES = [
         heading: 'Coding Interview Prep',
         lead: 'From brute force to the pattern, out loud.',
         moduleCategory: 'interview-prep'
+    },
+    {
+        route: '/operating-systems',
+        filename: 'operating-systems.html',
+        title: 'Operating Systems | CS Course Atlas',
+        description: 'Learn how operating systems work through runnable Python simulators: kernel and user mode, system calls, processes and the PCB, fork, exec and wait, pipes and signals, CPU scheduling (FCFS, SJF, SRTF, round robin, priority, MLFQ, CFS), threads, race conditions, mutexes, semaphores, deadlock and the Banker\'s algorithm, virtual memory, paging, the TLB, page replacement, inodes, links and journaling.',
+        heading: 'Operating Systems',
+        lead: 'What the kernel does, one simulator at a time.',
+        moduleCategory: 'os'
     },
     {
         route: '/flashcards',
@@ -563,7 +574,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

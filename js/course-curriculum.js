@@ -790,6 +790,30 @@ window.COURSE_CURRICULUM = {
           "ip-advanced"
         ]
       }
+    ],
+    "os": [
+      {
+        "id": "os-execution",
+        "title": {
+          "en": "Processes and Scheduling",
+          "es": "Procesos y planificación"
+        },
+        "modules": [
+          "os-processes",
+          "os-scheduling"
+        ]
+      },
+      {
+        "id": "os-resources",
+        "title": {
+          "en": "Concurrency, Memory and Files",
+          "es": "Concurrencia, memoria y archivos"
+        },
+        "modules": [
+          "os-concurrency",
+          "os-memory-files"
+        ]
+      }
     ]
   },
   "modules": {
@@ -34513,6 +34537,1303 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "It has a situation, your task, your own actions and a measurable result. The others are vague, about the team, or hypothetical.",
             "es": "Tiene una situación, tu tarea, tus propias acciones y un resultado medible. Las demás son vagas, hablan del equipo o son hipotéticas."
+          }
+        }
+      ]
+    },
+    "os-processes": {
+      "minutes": 110,
+      "prerequisites": [
+        "hcw-software",
+        "c-pointers"
+      ],
+      "whyItMatters": {
+        "en": "In How Computers Work you saw that the operating system shares the hardware and that programs ask it for things. This module opens the box. Every time you run `ls`, start a server or press Ctrl+C, the kernel creates a process, records it in a table, switches the CPU between it and dozens of others, and moves data through pipes and signals. Knowing these mechanisms explains real problems you will meet: zombie processes filling `ps`, a program that hangs because nobody closed a pipe, or why a system call is far slower than a function call. Every later topic in this course (scheduling, threads, memory) builds on the process.",
+        "es": "En Cómo funcionan las computadoras viste que el sistema operativo reparte el hardware y que los programas le piden cosas. Este módulo abre la caja. Cada vez que ejecutas `ls`, levantas un servidor o presionas Ctrl+C, el kernel crea un proceso, lo anota en una tabla, alterna la CPU entre él y decenas de otros, y mueve datos mediante tuberías y señales. Conocer estos mecanismos explica problemas reales que vas a encontrar: procesos zombi que llenan `ps`, un programa que se queda colgado porque nadie cerró una tubería, o por qué una llamada al sistema es mucho más lenta que una llamada a función. Todo lo que sigue en el curso (planificación, hilos, memoria) se construye sobre el proceso."
+      },
+      "objectives": {
+        "en": [
+          "Explain the difference between user mode and kernel mode and trace how a system call crosses from one to the other.",
+          "List the fields of a process control block and explain why each is needed to pause and resume a process.",
+          "Draw the five-state process model, name the event behind each transition and describe what a context switch saves and restores.",
+          "Predict the behaviour of programs that use fork, exec and wait, including zombie and orphan processes.",
+          "Describe how a pipe connects two processes and how signals such as SIGINT, SIGTERM and SIGKILL are delivered and handled."
+        ],
+        "es": [
+          "Explicar la diferencia entre modo usuario y modo kernel, y rastrear cómo una llamada al sistema pasa de uno a otro.",
+          "Enumerar los campos de un bloque de control de proceso y explicar por qué cada uno hace falta para pausar y reanudar un proceso.",
+          "Dibujar el modelo de cinco estados, nombrar el evento detrás de cada transición y describir qué guarda y restaura un cambio de contexto.",
+          "Predecir el comportamiento de programas que usan fork, exec y wait, incluidos los procesos zombi y huérfanos.",
+          "Describir cómo una tubería conecta dos procesos y cómo se entregan y manejan señales como SIGINT, SIGTERM y SIGKILL."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "What an operating system, a process and a file are at a basic level (How Computers Work: From Code to Running Program)",
+          "Reading C with pointers and function calls (C Programming: Pointers)",
+          "Running commands such as `ps`, `kill` and pipes in a shell (Command Line & Linux)"
+        ],
+        "es": [
+          "Qué son, a nivel básico, un sistema operativo, un proceso y un archivo (Cómo funcionan las computadoras: Del código al programa en ejecución)",
+          "Leer C con punteros y llamadas a funciones (Programación en C: Punteros)",
+          "Ejecutar comandos como `ps`, `kill` y tuberías en una terminal (Línea de comandos y Linux)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The CPU has a privilege bit. User code runs with it off; only a trap (system call, interrupt or fault) turns it on and jumps into the kernel.",
+          "A process is a program in execution plus its PCB: pid, state, saved registers and program counter, memory map, open files and accounting.",
+          "Processes move between NEW, READY, RUNNING, BLOCKED and TERMINATED; a context switch saves one PCB's registers and loads another's.",
+          "fork() copies the caller and returns twice, exec() replaces the program but keeps the pid, and wait() collects the exit status so the zombie can be freed.",
+          "Pipes are bounded kernel buffers with blocking reads and writes and EOF when all writers close; signals are asynchronous notifications, and SIGKILL cannot be caught."
+        ],
+        "es": [
+          "La CPU tiene un bit de privilegio. El código de usuario corre con él apagado; solo una trampa (llamada al sistema, interrupción o falla) lo enciende y salta al kernel.",
+          "Un proceso es un programa en ejecución más su PCB: pid, estado, registros y contador de programa guardados, mapa de memoria, archivos abiertos y contabilidad.",
+          "Los procesos pasan entre NEW, READY, RUNNING, BLOCKED y TERMINATED; un cambio de contexto guarda los registros de un PCB y carga los de otro.",
+          "fork() copia al proceso que la llama y retorna dos veces, exec() reemplaza el programa pero conserva el pid, y wait() recoge el estado de salida para que el zombi pueda liberarse.",
+          "Las tuberías son búferes acotados del kernel con lecturas y escrituras bloqueantes y fin de archivo cuando todos los escritores cierran; las señales son avisos asíncronos, y SIGKILL no se puede capturar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Thinking a system call is just a function call. It switches privilege level, checks every argument and often blocks, which is why programs batch I/O with buffers.",
+          "Forgetting that fork() returns in both processes: code after it runs twice unless you branch on the return value.",
+          "Never calling wait() or waitpid(), so finished children stay as zombies (`<defunct>` in `ps`) and hold their pid and exit status.",
+          "Leaving an unused write end of a pipe open in the reader, so read() never returns EOF and the program hangs."
+        ],
+        "es": [
+          "Creer que una llamada al sistema es solo una llamada a función. Cambia el nivel de privilegio, revisa cada argumento y muchas veces bloquea; por eso los programas agrupan la E/S con búferes.",
+          "Olvidar que fork() retorna en ambos procesos: el código que sigue se ejecuta dos veces a menos que distingas el valor de retorno.",
+          "No llamar nunca a wait() o waitpid(), de modo que los hijos terminados quedan como zombis (`<defunct>` en `ps`) y retienen su pid y su estado de salida.",
+          "Dejar abierto en el lector un extremo de escritura de la tubería que no se usa, así read() nunca devuelve fin de archivo y el programa se cuelga."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: run `strace -c ls` (or read the s1 example) and list the five most frequent system calls. Say which ones need the kernel and why.",
+          "Core: extend the PCB example with a `nice` command that changes a process's priority, and print the table before and after.",
+          "Core: in the fork/exec/wait simulator, make bash run three commands in a row and check that the table never contains more than one zombie at a time.",
+          "Stretch: add a SIGCHLD signal to the main kernel so a parent is notified when a child exits and calls wait() only then, instead of blocking."
+        ],
+        "es": [
+          "Calentamiento: ejecuta `strace -c ls` (o lee el ejemplo s1) y anota las cinco llamadas al sistema más frecuentes. Di cuáles necesitan al kernel y por qué.",
+          "Núcleo: amplía el ejemplo del PCB con un comando `nice` que cambie la prioridad de un proceso, e imprime la tabla antes y después.",
+          "Núcleo: en el simulador de fork/exec/wait, haz que bash ejecute tres comandos seguidos y comprueba que la tabla nunca tenga más de un zombi a la vez.",
+          "Reto: agrega una señal SIGCHLD al kernel principal para que el padre reciba un aviso cuando un hijo termina y solo entonces llame a wait(), en lugar de bloquearse."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why can a user program not simply call the kernel's `open` function directly, as it would call a library function?",
+          "After `fork()`, both processes print the same variable and then change it. Why don't they see each other's change?",
+          "A program runs `ls | wc -l`, but `wc` never finishes. What is the most likely cause?"
+        ],
+        "es": [
+          "¿Por qué un programa de usuario no puede llamar directamente a la función `open` del kernel, como llamaría a una función de biblioteca?",
+          "Después de `fork()`, ambos procesos imprimen la misma variable y luego la cambian. ¿Por qué no ven el cambio del otro?",
+          "Un programa ejecuta `ls | wc -l`, pero `wc` nunca termina. ¿Cuál es la causa más probable?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Kernel and System Calls",
+            "es": "El kernel y las llamadas al sistema"
+          },
+          "definition": {
+            "en": "The kernel is the part of the OS that runs in the CPU's privileged mode and controls hardware, memory and processes. User programs run in user mode and reach the kernel only through system calls: a trap instruction that switches mode, runs a numbered kernel handler such as `read` or `open`, and returns a result or a negative error code.",
+            "es": "El kernel es la parte del sistema operativo que corre en el modo privilegiado de la CPU y controla el hardware, la memoria y los procesos. Los programas de usuario corren en modo usuario y llegan al kernel solo mediante llamadas al sistema: una instrucción de trampa que cambia de modo, ejecuta un manejador numerado del kernel como `read` u `open`, y devuelve un resultado o un código de error negativo."
+          }
+        },
+        {
+          "term": {
+            "en": "Processes and the PCB",
+            "es": "Los procesos y el PCB"
+          },
+          "definition": {
+            "en": "A process is a program in execution with its own address space. The kernel describes each one with a process control block (PCB): pid and parent pid, state, saved program counter and registers, scheduling priority, memory information, open file descriptors and CPU accounting. All PCBs together form the process table.",
+            "es": "Un proceso es un programa en ejecución con su propio espacio de direcciones. El kernel describe cada uno con un bloque de control de proceso (PCB): pid y pid del padre, estado, contador de programa y registros guardados, prioridad de planificación, información de memoria, descriptores de archivos abiertos y contabilidad de CPU. Todos los PCB juntos forman la tabla de procesos."
+          }
+        },
+        {
+          "term": {
+            "en": "Process States and Context Switches",
+            "es": "Estados de un proceso y cambios de contexto"
+          },
+          "definition": {
+            "en": "A process is NEW, READY (waiting for a CPU), RUNNING, BLOCKED (waiting for an event such as I/O) or TERMINATED. A context switch happens when the kernel takes the CPU from one process and gives it to another: it saves the running process's registers into its PCB and loads the next one's, which costs time but does no useful work.",
+            "es": "Un proceso está en NEW, READY (esperando una CPU), RUNNING, BLOCKED (esperando un evento como E/S) o TERMINATED. Un cambio de contexto ocurre cuando el kernel le quita la CPU a un proceso y se la da a otro: guarda los registros del proceso en ejecución en su PCB y carga los del siguiente, lo que cuesta tiempo sin hacer trabajo útil."
+          }
+        },
+        {
+          "term": {
+            "en": "Creating Processes: fork, exec, wait",
+            "es": "Crear procesos: fork, exec y wait"
+          },
+          "definition": {
+            "en": "On Unix, fork() creates a child that is a copy of the parent and returns 0 in the child and the child's pid in the parent. exec() replaces the calling process's program with a new one, keeping its pid and open files. wait() blocks until a child exits and collects its status; until then the dead child is a zombie, and a child whose parent dies is adopted by init.",
+            "es": "En Unix, fork() crea un hijo que es copia del padre y devuelve 0 en el hijo y el pid del hijo en el padre. exec() reemplaza el programa del proceso que la llama por uno nuevo, conservando su pid y sus archivos abiertos. wait() bloquea hasta que un hijo termina y recoge su estado; mientras tanto el hijo muerto es un zombi, y un hijo cuyo padre muere es adoptado por init."
+          }
+        },
+        {
+          "term": {
+            "en": "Inter-Process Communication",
+            "es": "Comunicación entre procesos"
+          },
+          "definition": {
+            "en": "Processes are isolated, so the kernel provides channels between them. A pipe is a one-way, bounded byte buffer: writers block when it is full, readers block when it is empty and get EOF when all writers have closed. Signals are small asynchronous notifications (SIGINT, SIGTERM, SIGCHLD) that run a handler, are ignored or apply a default action; SIGKILL and SIGSTOP cannot be caught.",
+            "es": "Los procesos están aislados, así que el kernel ofrece canales entre ellos. Una tubería es un búfer de bytes acotado y de un solo sentido: los escritores se bloquean cuando está llena, los lectores se bloquean cuando está vacía y reciben fin de archivo cuando todos los escritores cerraron. Las señales son avisos asíncronos pequeños (SIGINT, SIGTERM, SIGCHLD) que ejecutan un manejador, se ignoran o aplican una acción por defecto; SIGKILL y SIGSTOP no se pueden capturar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Operating Systems: Three Easy Pieces, chapters on processes and the process API (free online)",
+            "es": "Operating Systems: Three Easy Pieces, capítulos sobre procesos y su API (gratis en línea, en inglés)"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+        },
+        {
+          "label": {
+            "en": "Linux man page: fork(2)",
+            "es": "Página de manual de Linux: fork(2) (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man2/fork.2.html"
+        },
+        {
+          "label": {
+            "en": "Linux man page: signal(7), the signal overview",
+            "es": "Página de manual de Linux: signal(7), panorama de las señales (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man7/signal.7.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What actually moves the CPU from user mode into kernel mode during a system call?",
+            "es": "¿Qué hace realmente que la CPU pase de modo usuario a modo kernel durante una llamada al sistema?"
+          },
+          "options": {
+            "en": [
+              "A trap instruction such as `syscall`",
+              "Calling a function in libc",
+              "Writing to a special variable",
+              "The scheduler's timer"
+            ],
+            "es": [
+              "Una instrucción de trampa como `syscall`",
+              "Llamar a una función de libc",
+              "Escribir en una variable especial",
+              "El temporizador del planificador"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Only the hardware trap changes the privilege level and jumps to the kernel's fixed entry point. libc functions like `write()` are thin wrappers that end up executing that instruction.",
+            "es": "Solo la trampa de hardware cambia el nivel de privilegio y salta al punto de entrada fijo del kernel. Funciones de libc como `write()` son envoltorios delgados que terminan ejecutando esa instrucción."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these is NOT normally stored in a process control block?",
+            "es": "¿Cuál de estos datos NO se guarda normalmente en un bloque de control de proceso?"
+          },
+          "options": {
+            "en": [
+              "The saved program counter",
+              "The list of open file descriptors",
+              "The source code of the program",
+              "The parent's pid"
+            ],
+            "es": [
+              "El contador de programa guardado",
+              "La lista de descriptores de archivos abiertos",
+              "El código fuente del programa",
+              "El pid del padre"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The PCB holds what the kernel needs to manage and resume the process. The program's machine code lives in its memory; the source code is not involved at all.",
+            "es": "El PCB guarda lo que el kernel necesita para administrar y reanudar el proceso. El código máquina del programa vive en su memoria; el código fuente no interviene para nada."
+          }
+        },
+        {
+          "question": {
+            "en": "A running process calls `read()` on a disk file whose data is not in memory. Which transition happens?",
+            "es": "Un proceso en ejecución llama a `read()` sobre un archivo cuyos datos no están en memoria. ¿Qué transición ocurre?"
+          },
+          "options": {
+            "en": [
+              "RUNNING to READY",
+              "RUNNING to BLOCKED",
+              "READY to BLOCKED",
+              "BLOCKED to TERMINATED"
+            ],
+            "es": [
+              "RUNNING a READY",
+              "RUNNING a BLOCKED",
+              "READY a BLOCKED",
+              "BLOCKED a TERMINATED"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It must wait for the disk, so it blocks and the CPU goes to another process. When the interrupt says the data arrived it becomes READY, not RUNNING directly.",
+            "es": "Debe esperar al disco, así que se bloquea y la CPU pasa a otro proceso. Cuando la interrupción avisa que llegaron los datos pasa a READY, no directamente a RUNNING."
+          }
+        },
+        {
+          "question": {
+            "en": "How many times does `hi` print?\n`fork(); fork(); printf(\"hi\\n\");`",
+            "es": "¿Cuántas veces se imprime `hi`?\n`fork(); fork(); printf(\"hi\\n\");`"
+          },
+          "options": {
+            "en": [
+              "2",
+              "3",
+              "4",
+              "6"
+            ],
+            "es": [
+              "2",
+              "3",
+              "4",
+              "6"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The first fork makes 2 processes; each runs the second fork, making 4. All four reach the printf.",
+            "es": "El primer fork deja 2 procesos; cada uno ejecuta el segundo fork, y quedan 4. Los cuatro llegan al printf."
+          }
+        },
+        {
+          "question": {
+            "en": "A child process has exited but `ps` still shows it as `<defunct>`. Why?",
+            "es": "Un proceso hijo terminó, pero `ps` todavía lo muestra como `<defunct>`. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "It is still running in the background",
+              "Its parent has not called wait() yet",
+              "It caught SIGKILL",
+              "Its memory is being swapped out"
+            ],
+            "es": [
+              "Sigue corriendo en segundo plano",
+              "Su padre todavía no llamó a wait()",
+              "Capturó SIGKILL",
+              "Su memoria se está mandando a swap"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A zombie keeps its PCB only so the parent can read the exit status. Once the parent waits (or dies and init adopts and reaps it), the entry disappears.",
+            "es": "Un zombi conserva su PCB solo para que el padre pueda leer el estado de salida. Cuando el padre llama a wait (o muere y init lo adopta y lo recoge), la entrada desaparece."
+          }
+        },
+        {
+          "question": {
+            "en": "Which signal can a process never catch, block or ignore?",
+            "es": "¿Qué señal no puede un proceso capturar, bloquear ni ignorar nunca?"
+          },
+          "options": {
+            "en": [
+              "SIGINT",
+              "SIGTERM",
+              "SIGCHLD",
+              "SIGKILL"
+            ],
+            "es": [
+              "SIGINT",
+              "SIGTERM",
+              "SIGCHLD",
+              "SIGKILL"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "SIGKILL (and SIGSTOP) are handled by the kernel itself so an administrator can always stop a process. That is why `kill -9` is the last resort: the program gets no chance to clean up.",
+            "es": "SIGKILL (y SIGSTOP) las maneja el propio kernel para que un administrador siempre pueda detener un proceso. Por eso `kill -9` es el último recurso: el programa no tiene oportunidad de limpiar nada."
+          }
+        }
+      ]
+    },
+    "os-scheduling": {
+      "minutes": 100,
+      "prerequisites": [
+        "os-processes"
+      ],
+      "whyItMatters": {
+        "en": "Your laptop has a handful of cores and hundreds of processes. Whether music stutters while a compile runs, whether a web server answers quickly under load, or whether a background job ever finishes all depend on one small piece of the kernel: the scheduler. There is no single best policy; every scheduler trades average waiting time against response time, fairness and overhead. In this module you run the classic algorithms on the same job list, measure them with the standard metrics and see the trade-offs in numbers. These are also the most common exam and interview questions about operating systems, so you will practise computing them by hand and in code.",
+        "es": "Tu computadora tiene unos pocos núcleos y cientos de procesos. Que la música se corte mientras compilas, que un servidor web responda rápido bajo carga o que un trabajo en segundo plano llegue a terminar depende de una pieza pequeña del kernel: el planificador. No existe una única política ideal; todo planificador equilibra el tiempo promedio de espera con el tiempo de respuesta, la equidad y el costo adicional. En este módulo ejecutas los algoritmos clásicos sobre la misma lista de trabajos, los mides con las métricas estándar y ves los compromisos en números. Además son las preguntas sobre sistemas operativos más comunes en exámenes y entrevistas, así que vas a practicar calcularlas a mano y con código."
+      },
+      "objectives": {
+        "en": [
+          "Compute turnaround, waiting and response time, throughput and CPU utilisation from a Gantt chart.",
+          "Schedule a job list with FCFS, SJF and SRTF, explain the convoy effect and estimate burst lengths with exponential averaging.",
+          "Run round robin with different time quanta and explain the trade-off between response time and context-switch overhead.",
+          "Use preemptive and non-preemptive priority scheduling, recognise starvation and fix it with aging.",
+          "Describe how a multilevel feedback queue favours interactive jobs and how Linux's fair scheduler uses virtual runtime and weights."
+        ],
+        "es": [
+          "Calcular tiempo de retorno, de espera y de respuesta, rendimiento y utilización de CPU a partir de un diagrama de Gantt.",
+          "Planificar una lista de trabajos con FCFS, SJF y SRTF, explicar el efecto convoy y estimar la duración de las ráfagas con un promedio exponencial.",
+          "Ejecutar round robin con distintos quantums y explicar el compromiso entre tiempo de respuesta y costo de los cambios de contexto.",
+          "Usar planificación por prioridades con y sin desalojo, reconocer la inanición y corregirla con envejecimiento.",
+          "Describir cómo una cola multinivel con retroalimentación favorece los trabajos interactivos y cómo el planificador justo de Linux usa tiempo virtual de ejecución y pesos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Process states, the ready queue and context switches (Processes and the Kernel)",
+          "Python lists, dicts, `min` with a key function and f-strings"
+        ],
+        "es": [
+          "Estados de un proceso, la cola de listos y los cambios de contexto (Procesos y el kernel)",
+          "Listas y diccionarios de Python, `min` con función clave y f-strings"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Turnaround = finish - arrival, waiting = turnaround - burst, response = first run - arrival. Always state which average you are optimising.",
+          "SJF minimises average waiting time for known bursts, but nobody knows bursts in advance, and long jobs can starve; SRTF is its preemptive version.",
+          "Round robin gives good response time; a quantum that is too small wastes the CPU on context switches, and one larger than every burst turns RR into FCFS.",
+          "Pure priority scheduling can starve low-priority work forever; aging raises the priority of jobs that wait.",
+          "Real schedulers combine ideas: MLFQ learns which jobs are interactive from their behaviour, and Linux gives each task CPU time in proportion to its weight."
+        ],
+        "es": [
+          "Retorno = fin - llegada, espera = retorno - ráfaga, respuesta = primera ejecución - llegada. Di siempre qué promedio estás optimizando.",
+          "SJF minimiza la espera promedio si se conocen las ráfagas, pero nadie las conoce de antemano y los trabajos largos pueden quedar en inanición; SRTF es su versión con desalojo.",
+          "Round robin da buen tiempo de respuesta; un quantum demasiado pequeño desperdicia la CPU en cambios de contexto, y uno mayor que todas las ráfagas convierte RR en FCFS.",
+          "La planificación por prioridad pura puede dejar sin CPU para siempre al trabajo de baja prioridad; el envejecimiento sube la prioridad de los trabajos que esperan.",
+          "Los planificadores reales combinan ideas: MLFQ aprende qué trabajos son interactivos por su comportamiento, y Linux reparte la CPU en proporción al peso de cada tarea."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Measuring waiting time from 0 instead of from each job's arrival time.",
+          "Forgetting idle gaps in the Gantt chart: when no job has arrived, the CPU is idle and the clock still advances.",
+          "Applying SJF preemptively by mistake: in non-preemptive SJF a running job always finishes, even if a shorter one arrives.",
+          "Comparing schedulers on one metric only; the policy with the best average turnaround can have the worst response time."
+        ],
+        "es": [
+          "Medir el tiempo de espera desde 0 en lugar de desde la llegada de cada trabajo.",
+          "Olvidar los huecos ociosos en el diagrama de Gantt: cuando no ha llegado ningún trabajo, la CPU está ociosa y el reloj igual avanza.",
+          "Aplicar SJF con desalojo por error: en SJF sin desalojo un trabajo que ya corre siempre termina, aunque llegue uno más corto.",
+          "Comparar planificadores con una sola métrica; la política con mejor retorno promedio puede tener el peor tiempo de respuesta."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: draw the FCFS Gantt chart for jobs (0, 5), (1, 3), (2, 8), (3, 6) by hand and compute the average waiting time. Check it with the main example.",
+          "Core: add a preemptive priority policy to the main simulator and compare its average response time with non-preemptive priority.",
+          "Core: in the round-robin example, change SWITCH_COST to 0 and to 1 and explain how the best quantum moves.",
+          "Stretch: give the MLFQ example a priority boost that moves every job back to level 0 every 20 time units, and show that a CPU-bound job can no longer be starved by many interactive ones."
+        ],
+        "es": [
+          "Calentamiento: dibuja a mano el diagrama de Gantt de FCFS para los trabajos (0, 5), (1, 3), (2, 8), (3, 6) y calcula la espera promedio. Compruébalo con el ejemplo principal.",
+          "Núcleo: agrega una política de prioridad con desalojo al simulador principal y compara su tiempo de respuesta promedio con el de prioridad sin desalojo.",
+          "Núcleo: en el ejemplo de round robin, cambia SWITCH_COST a 0 y a 1 y explica cómo se mueve el mejor quantum.",
+          "Reto: dale al ejemplo de MLFQ un impulso de prioridad que devuelva todos los trabajos al nivel 0 cada 20 unidades de tiempo, y muestra que un trabajo intensivo en CPU ya no puede quedar sin CPU por culpa de muchos interactivos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is SJF optimal for average waiting time, and why can't a real OS use it directly?",
+          "What happens to round robin when the quantum is much larger than every CPU burst, and when it is close to the cost of a context switch?",
+          "How does aging prevent starvation without giving up priorities altogether?"
+        ],
+        "es": [
+          "¿Por qué SJF es óptimo para la espera promedio y por qué un sistema operativo real no puede usarlo directamente?",
+          "¿Qué le pasa a round robin cuando el quantum es mucho mayor que todas las ráfagas de CPU, y cuando se acerca al costo de un cambio de contexto?",
+          "¿Cómo evita el envejecimiento la inanición sin renunciar del todo a las prioridades?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Scheduling Goals and Metrics",
+            "es": "Objetivos y métricas de planificación"
+          },
+          "definition": {
+            "en": "A scheduler picks which READY process gets the CPU. It is judged by turnaround time (finish minus arrival), waiting time (time spent ready but not running), response time (until the first run), throughput (jobs finished per unit of time) and CPU utilisation, and also by fairness and overhead. Improving one metric often worsens another.",
+            "es": "Un planificador elige qué proceso READY recibe la CPU. Se evalúa por el tiempo de retorno (fin menos llegada), el tiempo de espera (tiempo listo pero sin correr), el tiempo de respuesta (hasta la primera ejecución), el rendimiento (trabajos terminados por unidad de tiempo) y la utilización de la CPU, además de la equidad y el costo adicional. Mejorar una métrica a menudo empeora otra."
+          }
+        },
+        {
+          "term": {
+            "en": "FCFS, SJF and SRTF",
+            "es": "FCFS, SJF y SRTF"
+          },
+          "definition": {
+            "en": "First-come first-served runs jobs in arrival order until they finish; one long job in front delays everyone (the convoy effect). Shortest job first runs the shortest available burst next and minimises average waiting time. Shortest remaining time first is preemptive SJF: a newly arrived job with less remaining work takes the CPU immediately.",
+            "es": "First-come first-served ejecuta los trabajos en orden de llegada hasta que terminan; un trabajo largo al frente retrasa a todos (el efecto convoy). Shortest job first ejecuta a continuación la ráfaga disponible más corta y minimiza la espera promedio. Shortest remaining time first es SJF con desalojo: un trabajo recién llegado con menos trabajo restante toma la CPU de inmediato."
+          }
+        },
+        {
+          "term": {
+            "en": "Round Robin",
+            "es": "Round robin"
+          },
+          "definition": {
+            "en": "Round robin keeps a FIFO ready queue and lets each job run for at most one time quantum; an unfinished job goes to the back of the queue. It gives every job a turn quickly, so response time is good, at the cost of more context switches. The quantum controls the trade-off between responsiveness and overhead.",
+            "es": "Round robin mantiene una cola de listos FIFO y deja que cada trabajo corra como máximo un quantum de tiempo; un trabajo sin terminar vuelve al final de la cola. Le da turno rápido a todos, así que el tiempo de respuesta es bueno, a cambio de más cambios de contexto. El quantum controla el equilibrio entre capacidad de respuesta y costo adicional."
+          }
+        },
+        {
+          "term": {
+            "en": "Priority Scheduling and Aging",
+            "es": "Planificación por prioridades y envejecimiento"
+          },
+          "definition": {
+            "en": "Priority scheduling always runs the most important ready job (on Linux, a lower nice value means more CPU). It can be preemptive or not. Low-priority jobs may starve if higher-priority work keeps arriving; aging fixes this by increasing a job's priority the longer it waits.",
+            "es": "La planificación por prioridades siempre ejecuta el trabajo listo más importante (en Linux, un valor nice más bajo significa más CPU). Puede ser con o sin desalojo. Los trabajos de baja prioridad pueden quedar en inanición si sigue llegando trabajo de mayor prioridad; el envejecimiento lo corrige aumentando la prioridad de un trabajo cuanto más espera."
+          }
+        },
+        {
+          "term": {
+            "en": "Multilevel Feedback Queues and CFS",
+            "es": "Colas multinivel con retroalimentación y CFS"
+          },
+          "definition": {
+            "en": "A multilevel feedback queue has several round-robin queues with growing quanta. Jobs start at the top; a job that uses its full quantum is demoted, and one that gives up the CPU early stays high, so interactive jobs stay responsive. Linux's Completely Fair Scheduler always ran the task with the smallest weighted virtual runtime; since kernel 6.6 the EEVDF scheduler keeps the same proportional-share idea.",
+            "es": "Una cola multinivel con retroalimentación tiene varias colas round robin con quantums crecientes. Los trabajos empiezan arriba; uno que usa todo su quantum baja de nivel, y uno que suelta la CPU antes se queda arriba, así los trabajos interactivos siguen respondiendo rápido. El Completely Fair Scheduler de Linux ejecutaba siempre la tarea con el menor tiempo virtual ponderado; desde el kernel 6.6 el planificador EEVDF mantiene la misma idea de reparto proporcional."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OSTEP: Scheduling Introduction and the Multi-Level Feedback Queue (free chapters)",
+            "es": "OSTEP: introducción a la planificación y la cola multinivel con retroalimentación (capítulos gratuitos, en inglés)"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf"
+        },
+        {
+          "label": {
+            "en": "Linux kernel docs: CFS scheduler design",
+            "es": "Documentación del kernel de Linux: diseño del planificador CFS (en inglés)"
+          },
+          "url": "https://docs.kernel.org/scheduler/sched-design-CFS.html"
+        },
+        {
+          "label": {
+            "en": "Linux man page: sched(7)",
+            "es": "Página de manual de Linux: sched(7) (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man7/sched.7.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A job arrives at t=2, first runs at t=5 and finishes at t=11. Its burst is 4. What is its waiting time?",
+            "es": "Un trabajo llega en t=2, corre por primera vez en t=5 y termina en t=11. Su ráfaga es 4. ¿Cuál es su tiempo de espera?"
+          },
+          "options": {
+            "en": [
+              "3",
+              "5",
+              "9",
+              "11"
+            ],
+            "es": [
+              "3",
+              "5",
+              "9",
+              "11"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Turnaround is 11 - 2 = 9 and waiting is turnaround minus burst: 9 - 4 = 5. Its response time would be 5 - 2 = 3.",
+            "es": "El retorno es 11 - 2 = 9 y la espera es el retorno menos la ráfaga: 9 - 4 = 5. Su tiempo de respuesta sería 5 - 2 = 3."
+          }
+        },
+        {
+          "question": {
+            "en": "Jobs with bursts 10, 1 and 1 all arrive at t=0 in that order. Which policy gives the lowest average waiting time?",
+            "es": "Trabajos con ráfagas 10, 1 y 1 llegan todos en t=0 en ese orden. ¿Qué política da la menor espera promedio?"
+          },
+          "options": {
+            "en": [
+              "FCFS",
+              "SJF",
+              "Both give the same",
+              "Round robin with quantum 10"
+            ],
+            "es": [
+              "FCFS",
+              "SJF",
+              "Ambas dan lo mismo",
+              "Round robin con quantum 10"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "FCFS waits are 0, 10, 11 (average 7); SJF runs 1, 1, 10 with waits 0, 1, 2 (average 1). RR with quantum 10 behaves like FCFS here.",
+            "es": "En FCFS las esperas son 0, 10, 11 (promedio 7); SJF ejecuta 1, 1, 10 con esperas 0, 1, 2 (promedio 1). RR con quantum 10 se comporta aquí como FCFS."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the main drawback of a very small round-robin quantum?",
+            "es": "¿Cuál es la principal desventaja de un quantum de round robin muy pequeño?"
+          },
+          "options": {
+            "en": [
+              "Long jobs starve forever",
+              "Response time gets worse",
+              "Too much CPU time goes to context switches",
+              "It becomes FCFS"
+            ],
+            "es": [
+              "Los trabajos largos quedan sin CPU para siempre",
+              "Empeora el tiempo de respuesta",
+              "Demasiado tiempo de CPU se va en cambios de contexto",
+              "Se convierte en FCFS"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each quantum ends in a switch, and switches do no useful work. Response time actually improves with a smaller quantum; it is a large quantum that degenerates into FCFS.",
+            "es": "Cada quantum termina en un cambio, y los cambios no hacen trabajo útil. El tiempo de respuesta en realidad mejora con un quantum más chico; es un quantum grande el que degenera en FCFS."
+          }
+        },
+        {
+          "question": {
+            "en": "Under strict priority scheduling, a nice-19 batch job never runs. What is the standard fix?",
+            "es": "Con planificación por prioridad estricta, un trabajo por lotes con nice 19 nunca corre. ¿Cuál es la solución estándar?"
+          },
+          "options": {
+            "en": [
+              "Aging",
+              "A larger quantum",
+              "Switching to FCFS",
+              "Killing interactive jobs"
+            ],
+            "es": [
+              "Envejecimiento",
+              "Un quantum más grande",
+              "Cambiar a FCFS",
+              "Matar los trabajos interactivos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Aging raises a job's priority while it waits, so starvation is bounded while priorities still matter most of the time.",
+            "es": "El envejecimiento sube la prioridad de un trabajo mientras espera, así la inanición queda acotada y las prioridades siguen importando la mayor parte del tiempo."
+          }
+        },
+        {
+          "question": {
+            "en": "In a multilevel feedback queue, a job keeps using its full quantum. What happens to it?",
+            "es": "En una cola multinivel con retroalimentación, un trabajo usa siempre todo su quantum. ¿Qué le pasa?"
+          },
+          "options": {
+            "en": [
+              "It moves to a higher-priority queue",
+              "It is demoted to a lower queue with a longer quantum",
+              "It is terminated",
+              "It stays where it is"
+            ],
+            "es": [
+              "Pasa a una cola de mayor prioridad",
+              "Baja a una cola inferior con un quantum más largo",
+              "Se termina",
+              "Se queda donde está"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Using the whole quantum suggests a CPU-bound job, so MLFQ lowers its priority but gives it longer slices, which also reduces switching for it.",
+            "es": "Usar todo el quantum sugiere un trabajo intensivo en CPU, así que MLFQ baja su prioridad pero le da porciones más largas, lo que además reduce sus cambios de contexto."
+          }
+        },
+        {
+          "question": {
+            "en": "In Linux's fair scheduler, why does a task with a lower nice value get more CPU time?",
+            "es": "En el planificador justo de Linux, ¿por qué una tarea con un valor nice más bajo recibe más tiempo de CPU?"
+          },
+          "options": {
+            "en": [
+              "It gets a fixed larger quantum",
+              "Its virtual runtime grows more slowly, so it is picked more often",
+              "It is never preempted",
+              "It runs on a dedicated core"
+            ],
+            "es": [
+              "Recibe un quantum fijo más grande",
+              "Su tiempo virtual de ejecución crece más despacio, así que se elige más seguido",
+              "Nunca se desaloja",
+              "Corre en un núcleo dedicado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each task's vruntime advances by real runtime divided by its weight, and the scheduler picks the smallest vruntime. Heavier tasks age slowly, so they get proportionally more CPU.",
+            "es": "El vruntime de cada tarea avanza según el tiempo real dividido por su peso, y el planificador elige el vruntime más pequeño. Las tareas más pesadas envejecen más despacio, así que reciben proporcionalmente más CPU."
+          }
+        }
+      ]
+    },
+    "os-concurrency": {
+      "minutes": 120,
+      "prerequisites": [
+        "os-scheduling"
+      ],
+      "whyItMatters": {
+        "en": "Almost every program you will maintain does several things at once: web servers handle many requests, apps load data while the interface stays responsive, databases serve many clients. Concurrency bugs are the hardest bugs in software because they depend on timing: the code passes every test and then loses money or freezes once a month in production. The reason is always the same handful of mechanisms covered here. Instead of real threads, whose timing you cannot control, this module uses a simulator where you choose the interleaving, so you can watch a race happen step by step, enumerate every possible schedule, and prove that a lock or a semaphore really fixes it.",
+        "es": "Casi todos los programas que vas a mantener hacen varias cosas a la vez: los servidores web atienden muchas peticiones, las apps cargan datos mientras la interfaz sigue respondiendo y las bases de datos sirven a muchos clientes. Los errores de concurrencia son los más difíciles del software porque dependen del momento exacto: el código pasa todas las pruebas y luego pierde dinero o se congela una vez al mes en producción. La causa siempre es el mismo puñado de mecanismos que se ven aquí. En lugar de hilos reales, cuyo momento no puedes controlar, este módulo usa un simulador donde tú eliges el entrelazado, así puedes ver una condición de carrera paso a paso, recorrer todas las planificaciones posibles y comprobar que un candado o un semáforo de verdad la corrige."
+      },
+      "objectives": {
+        "en": [
+          "Compare threads and processes in terms of shared memory, creation and switching cost, and failure isolation.",
+          "Explain why `count += 1` is not atomic, find an interleaving that loses an update and state the requirements for a critical-section solution.",
+          "Explain why a lock needs an atomic instruction and use mutex lock and unlock around a critical section.",
+          "Solve the bounded-buffer producer-consumer problem with three semaphores and explain the role of each.",
+          "Identify the four deadlock conditions, detect a cycle in a wait-for graph and prevent or avoid deadlock with lock ordering or the Banker's algorithm."
+        ],
+        "es": [
+          "Comparar hilos y procesos en cuanto a memoria compartida, costo de creación y de cambio, y aislamiento ante fallas.",
+          "Explicar por qué `count += 1` no es atómico, encontrar un entrelazado que pierde una actualización y enunciar los requisitos de una solución a la sección crítica.",
+          "Explicar por qué un candado necesita una instrucción atómica y usar lock y unlock de un mutex alrededor de una sección crítica.",
+          "Resolver el problema productor-consumidor con búfer acotado usando tres semáforos y explicar el papel de cada uno.",
+          "Identificar las cuatro condiciones del interbloqueo, detectar un ciclo en un grafo de espera y prevenir o evitar el interbloqueo con orden de candados o el algoritmo del banquero."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Processes, context switches and preemption (Processes and the Kernel, CPU Scheduling)",
+          "Python generators (`yield`) or the willingness to treat them as pausable functions",
+          "Reading C function calls such as `pthread_mutex_lock(&m)` (C Programming)"
+        ],
+        "es": [
+          "Procesos, cambios de contexto y desalojo (Procesos y el kernel, Planificación de la CPU)",
+          "Generadores de Python (`yield`), o disposición a verlos como funciones que se pueden pausar",
+          "Leer llamadas a funciones de C como `pthread_mutex_lock(&m)` (Programación en C)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Threads share the heap and globals of their process but each has its own stack and registers; that sharing is both the speed and the danger.",
+          "A race condition happens when the result depends on the interleaving; a read-modify-write such as `count += 1` is three steps, not one.",
+          "Correct locks rely on atomic hardware instructions; checking a flag and then setting it in two steps is not a lock.",
+          "Semaphores count resources: in the bounded buffer, `empty` counts free slots, `full` counts items and `mutex` protects the buffer itself.",
+          "Deadlock needs mutual exclusion, hold-and-wait, no preemption and circular wait; acquiring locks in one global order removes the cycle."
+        ],
+        "es": [
+          "Los hilos comparten el heap y las variables globales de su proceso, pero cada uno tiene su propia pila y sus registros; ese compartir es a la vez la velocidad y el peligro.",
+          "Una condición de carrera ocurre cuando el resultado depende del entrelazado; una lectura-modificación-escritura como `count += 1` son tres pasos, no uno.",
+          "Los candados correctos se apoyan en instrucciones atómicas del hardware; revisar una bandera y luego ponerla en dos pasos no es un candado.",
+          "Los semáforos cuentan recursos: en el búfer acotado, `empty` cuenta espacios libres, `full` cuenta elementos y `mutex` protege el propio búfer.",
+          "El interbloqueo necesita exclusión mutua, retener y esperar, no desalojo y espera circular; tomar los candados en un orden global único elimina el ciclo."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Concluding that code is thread-safe because it passed many test runs; a race may need one specific interleaving out of millions.",
+          "Holding a lock while doing slow work such as I/O, which serialises every thread behind it.",
+          "Swapping the order of `wait(empty)` and `wait(mutex)` in the producer, which can deadlock when the buffer is full.",
+          "Locking two mutexes in different orders in different functions, the classic recipe for deadlock."
+        ],
+        "es": [
+          "Concluir que el código es seguro para hilos porque pasó muchas ejecuciones de prueba; una condición de carrera puede necesitar un entrelazado concreto entre millones.",
+          "Mantener un candado mientras se hace trabajo lento como E/S, lo que pone en fila a todos los hilos detrás de él.",
+          "Invertir el orden de `wait(empty)` y `wait(mutex)` en el productor, lo que puede causar interbloqueo cuando el búfer está lleno.",
+          "Tomar dos mutex en órdenes distintos en funciones distintas, la receta clásica del interbloqueo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the race-condition example, find by hand one more schedule that ends with count = 1 and check it in code.",
+          "Core: change the main example to three threads depositing 10, 20 and 30, enumerate all interleavings (C(9;3,3,3) = 1680) and count the distinct wrong balances with and without the lock.",
+          "Core: rewrite the producer so it calls `wait(mutex)` before `wait(empty)` and find a seed where the simulation never finishes. Explain the cycle.",
+          "Stretch: extend the Banker's algorithm to several resource types (vectors instead of numbers) and test it on the classic five-process example from your textbook."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de condición de carrera, encuentra a mano otra planificación que termine con count = 1 y compruébala en el código.",
+          "Núcleo: cambia el ejemplo principal a tres hilos que depositan 10, 20 y 30, recorre todos los entrelazados (C(9;3,3,3) = 1680) y cuenta los saldos incorrectos distintos con y sin candado.",
+          "Núcleo: reescribe el productor para que llame a `wait(mutex)` antes de `wait(empty)` y encuentra una semilla en la que la simulación nunca termine. Explica el ciclo.",
+          "Reto: extiende el algoritmo del banquero a varios tipos de recurso (vectores en lugar de números) y pruébalo con el ejemplo clásico de cinco procesos de tu libro."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Two threads each run `count += 1` once, starting from 0. Why can the result be 1, and why can it never be 3?",
+          "Why must the check and the set in a lock happen in a single atomic step?",
+          "Which of the four deadlock conditions does acquiring locks in a fixed global order break, and why is that enough?"
+        ],
+        "es": [
+          "Dos hilos ejecutan una vez `count += 1` cada uno, partiendo de 0. ¿Por qué el resultado puede ser 1 y por qué nunca puede ser 3?",
+          "¿Por qué la comprobación y la asignación de un candado deben ocurrir en un único paso atómico?",
+          "¿Cuál de las cuatro condiciones del interbloqueo rompe tomar los candados en un orden global fijo, y por qué basta con eso?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Threads vs Processes",
+            "es": "Hilos frente a procesos"
+          },
+          "definition": {
+            "en": "A thread is an independent flow of execution inside a process, with its own stack, registers and program counter but sharing the process's code, heap, globals and open files. Threads are cheaper to create and switch than processes and communicate through shared memory, but a bug in one thread can corrupt or crash the whole process.",
+            "es": "Un hilo es un flujo de ejecución independiente dentro de un proceso, con su propia pila, sus registros y su contador de programa, pero que comparte el código, el heap, las variables globales y los archivos abiertos del proceso. Los hilos son más baratos de crear y alternar que los procesos y se comunican con memoria compartida, pero un error en un hilo puede corromper o tumbar todo el proceso."
+          }
+        },
+        {
+          "term": {
+            "en": "Race Conditions and Critical Sections",
+            "es": "Condiciones de carrera y secciones críticas"
+          },
+          "definition": {
+            "en": "A race condition is a bug where the result depends on the order in which threads' steps interleave. The code that accesses shared data is a critical section; a correct solution guarantees mutual exclusion (one thread inside at a time), progress and bounded waiting.",
+            "es": "Una condición de carrera es un error en el que el resultado depende del orden en que se entrelazan los pasos de los hilos. El código que accede a datos compartidos es una sección crítica; una solución correcta garantiza exclusión mutua (un solo hilo adentro a la vez), progreso y espera acotada."
+          }
+        },
+        {
+          "term": {
+            "en": "Locks and Mutexes",
+            "es": "Candados y mutex"
+          },
+          "definition": {
+            "en": "A lock (mutex) is an object with acquire and release: only one thread can hold it, and others wait. It is built on an atomic instruction such as test-and-set or compare-and-swap. A spinlock waits by looping; a mutex such as `pthread_mutex_t` puts waiting threads to sleep so they do not waste CPU.",
+            "es": "Un candado (mutex) es un objeto con adquirir y liberar: solo un hilo puede tenerlo y los demás esperan. Se construye sobre una instrucción atómica como test-and-set o compare-and-swap. Un spinlock espera dando vueltas en un ciclo; un mutex como `pthread_mutex_t` duerme a los hilos que esperan para que no gasten CPU."
+          }
+        },
+        {
+          "term": {
+            "en": "Semaphores and Producer-Consumer",
+            "es": "Semáforos y productor-consumidor"
+          },
+          "definition": {
+            "en": "A semaphore is an integer with atomic wait (P, decrement or block at 0) and signal (V, increment and wake a waiter). A binary semaphore acts like a lock; a counting semaphore tracks available resources. The bounded buffer uses `empty` (free slots), `full` (items) and `mutex` so producers block when the buffer is full and consumers when it is empty.",
+            "es": "Un semáforo es un entero con operaciones atómicas wait (P, decrementa o bloquea en 0) y signal (V, incrementa y despierta a quien espera). Un semáforo binario funciona como candado; uno contador lleva la cuenta de recursos disponibles. El búfer acotado usa `empty` (espacios libres), `full` (elementos) y `mutex`, para que los productores se bloqueen cuando el búfer está lleno y los consumidores cuando está vacío."
+          }
+        },
+        {
+          "term": {
+            "en": "Deadlock",
+            "es": "Interbloqueo"
+          },
+          "definition": {
+            "en": "Deadlock is a state where a set of threads each wait for a resource held by another in the set, so none can proceed. It requires mutual exclusion, hold-and-wait, no preemption and circular wait. It can be prevented (break a condition, for example lock ordering), avoided (the Banker's algorithm grants only requests that keep a safe state) or detected (a cycle in the wait-for graph) and recovered from.",
+            "es": "El interbloqueo es un estado en el que cada hilo de un conjunto espera un recurso que tiene otro del mismo conjunto, así que ninguno puede avanzar. Requiere exclusión mutua, retener y esperar, no desalojo y espera circular. Se puede prevenir (romper una condición, por ejemplo con orden de candados), evitar (el algoritmo del banquero solo concede peticiones que mantienen un estado seguro) o detectar (un ciclo en el grafo de espera) y recuperarse."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OSTEP: Concurrency chapters (threads, locks, semaphores, common bugs)",
+            "es": "OSTEP: capítulos de concurrencia (hilos, candados, semáforos, errores comunes; en inglés)"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+        },
+        {
+          "label": {
+            "en": "Linux man page: pthread_mutex_lock(3p)",
+            "es": "Página de manual de Linux: pthread_mutex_lock(3p) (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html"
+        },
+        {
+          "label": {
+            "en": "Linux man page: sem_overview(7)",
+            "es": "Página de manual de Linux: sem_overview(7) (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man7/sem_overview.7.html"
+        },
+        {
+          "label": {
+            "en": "Python docs: threading synchronization primitives",
+            "es": "Documentación de Python: primitivas de sincronización de threading"
+          },
+          "url": "https://docs.python.org/3/library/threading.html#lock-objects"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which of these do two threads of the same process NOT share?",
+            "es": "¿Cuál de estas cosas NO comparten dos hilos del mismo proceso?"
+          },
+          "options": {
+            "en": [
+              "Global variables",
+              "The heap",
+              "Open file descriptors",
+              "Their stacks"
+            ],
+            "es": [
+              "Las variables globales",
+              "El heap",
+              "Los descriptores de archivos abiertos",
+              "Sus pilas"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Each thread needs its own stack for its own chain of function calls and local variables; everything else in the address space is shared.",
+            "es": "Cada hilo necesita su propia pila para su propia cadena de llamadas y variables locales; todo lo demás del espacio de direcciones se comparte."
+          }
+        },
+        {
+          "question": {
+            "en": "Two threads run `x = x + 1` once each, starting from x = 5, with no lock. Which final values are possible?",
+            "es": "Dos hilos ejecutan una vez `x = x + 1` cada uno, partiendo de x = 5, sin candado. ¿Qué valores finales son posibles?"
+          },
+          "options": {
+            "en": [
+              "Only 7",
+              "6 or 7",
+              "5, 6 or 7",
+              "6, 7 or 8"
+            ],
+            "es": [
+              "Solo 7",
+              "6 o 7",
+              "5, 6 o 7",
+              "6, 7 u 8"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If both load 5 before either stores, both store 6. Otherwise one sees the other's result and the answer is 7. Each thread stores some loaded value plus one, so 5 and 8 are impossible.",
+            "es": "Si ambos cargan 5 antes de que alguno guarde, los dos guardan 6. Si no, uno ve el resultado del otro y queda 7. Cada hilo guarda un valor cargado más uno, así que 5 y 8 son imposibles."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a correct spinlock need an instruction like test-and-set?",
+            "es": "¿Por qué un spinlock correcto necesita una instrucción como test-and-set?"
+          },
+          "options": {
+            "en": [
+              "It is faster than a normal load",
+              "Checking and setting the flag must happen in one indivisible step",
+              "It disables interrupts on every core",
+              "It puts the thread to sleep"
+            ],
+            "es": [
+              "Es más rápida que una carga normal",
+              "Revisar y poner la bandera debe ocurrir en un único paso indivisible",
+              "Desactiva las interrupciones en todos los núcleos",
+              "Duerme al hilo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With a separate check and set, two threads can both see the flag clear before either sets it. The atomic instruction makes the read and the write one step.",
+            "es": "Con revisión y asignación separadas, dos hilos pueden ver la bandera libre antes de que alguno la ponga. La instrucción atómica hace de la lectura y la escritura un solo paso."
+          }
+        },
+        {
+          "question": {
+            "en": "In the bounded-buffer solution, what does the semaphore `full` count?",
+            "es": "En la solución del búfer acotado, ¿qué cuenta el semáforo `full`?"
+          },
+          "options": {
+            "en": [
+              "Free slots in the buffer",
+              "Items currently in the buffer",
+              "Waiting producers",
+              "Whether the buffer is locked"
+            ],
+            "es": [
+              "Espacios libres en el búfer",
+              "Elementos que hay en el búfer",
+              "Productores en espera",
+              "Si el búfer está bloqueado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Consumers wait on `full` so they block when there is nothing to take; producers signal it after adding an item. `empty` counts free slots and `mutex` protects the buffer.",
+            "es": "Los consumidores esperan en `full` para bloquearse cuando no hay nada que tomar; los productores la señalan después de agregar un elemento. `empty` cuenta espacios libres y `mutex` protege el búfer."
+          }
+        },
+        {
+          "question": {
+            "en": "Thread 1 locks A then B; thread 2 locks B then A. Which change prevents deadlock?",
+            "es": "El hilo 1 toma A y luego B; el hilo 2 toma B y luego A. ¿Qué cambio evita el interbloqueo?"
+          },
+          "options": {
+            "en": [
+              "Make both threads lock A before B",
+              "Use a semaphore initialised to 2",
+              "Give thread 1 a higher priority",
+              "Add a sleep between the two locks"
+            ],
+            "es": [
+              "Hacer que ambos hilos tomen A antes que B",
+              "Usar un semáforo inicializado en 2",
+              "Darle mayor prioridad al hilo 1",
+              "Agregar una pausa entre los dos candados"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A single global lock order removes circular wait. Priorities and sleeps only change how likely the bad interleaving is; they do not make it impossible.",
+            "es": "Un único orden global de candados elimina la espera circular. Las prioridades y las pausas solo cambian la probabilidad del entrelazado malo; no lo hacen imposible."
+          }
+        },
+        {
+          "question": {
+            "en": "The Banker's algorithm denies a request even though enough resources are free right now. Why?",
+            "es": "El algoritmo del banquero rechaza una petición aunque ahora mismo hay recursos libres suficientes. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "Granting it would leave no order in which every process could finish",
+              "The process asked too many times",
+              "It only grants one request at a time",
+              "The request exceeds the current allocation"
+            ],
+            "es": [
+              "Concederla dejaría sin un orden en que todos los procesos puedan terminar",
+              "El proceso pidió demasiadas veces",
+              "Solo concede una petición a la vez",
+              "La petición supera la asignación actual"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Banker's avoids unsafe states: after a hypothetical grant it searches for a sequence in which each process can get its maximum need and finish. If none exists, the request waits.",
+            "es": "El banquero evita los estados inseguros: tras una concesión hipotética busca una secuencia en la que cada proceso pueda obtener su necesidad máxima y terminar. Si no existe, la petición espera."
+          }
+        }
+      ]
+    },
+    "os-memory-files": {
+      "minutes": 125,
+      "prerequisites": [
+        "os-concurrency"
+      ],
+      "whyItMatters": {
+        "en": "Every pointer you printed in C was a virtual address: the number means nothing until the hardware and the kernel translate it. That translation is why one buggy program cannot overwrite another, why a machine can run programs larger than its RAM, and why a program can suddenly become a hundred times slower when it starts swapping. Files have the same hidden layer: a name points to an inode, the inode points to blocks, and a crash in the middle of an update can leave them disagreeing unless the file system journals its changes. This module turns `free`, `ls -i`, `ln`, page faults and `fsync` from mysteries into mechanisms you can simulate and reason about.",
+        "es": "Cada puntero que imprimiste en C era una dirección virtual: el número no significa nada hasta que el hardware y el kernel lo traducen. Esa traducción es la razón por la que un programa con errores no puede sobrescribir a otro, por la que una máquina puede ejecutar programas más grandes que su RAM y por la que un programa de repente se vuelve cien veces más lento cuando empieza a usar swap. Los archivos tienen la misma capa oculta: un nombre apunta a un inodo, el inodo apunta a bloques, y una caída a mitad de una actualización puede dejarlos en desacuerdo a menos que el sistema de archivos registre sus cambios en un journal. Este módulo convierte `free`, `ls -i`, `ln`, los fallos de página y `fsync` de misterios en mecanismos que puedes simular y razonar."
+      },
+      "objectives": {
+        "en": [
+          "Explain why each process gets its own virtual address space and translate addresses with base and bounds.",
+          "Split a virtual address into page number and offset, translate it through a page table and compute effective access time with a TLB.",
+          "Count page faults for FIFO, LRU and optimal replacement and demonstrate Belady's anomaly.",
+          "Describe how inodes, directories and a block bitmap store files, and predict the effect of hard links, symbolic links and `rm`.",
+          "Explain the page cache, write-back buffering and `fsync`, and how journaling keeps a file system consistent after a crash."
+        ],
+        "es": [
+          "Explicar por qué cada proceso recibe su propio espacio de direcciones virtual y traducir direcciones con base y límite.",
+          "Separar una dirección virtual en número de página y desplazamiento, traducirla con una tabla de páginas y calcular el tiempo efectivo de acceso con una TLB.",
+          "Contar los fallos de página de los reemplazos FIFO, LRU y óptimo, y demostrar la anomalía de Belady.",
+          "Describir cómo los inodos, los directorios y un mapa de bits de bloques guardan los archivos, y predecir el efecto de los enlaces duros, los simbólicos y `rm`.",
+          "Explicar la caché de páginas, el búfer con escritura diferida y `fsync`, y cómo el journaling mantiene consistente un sistema de archivos después de una caída."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Pointers and addresses in C, and hexadecimal and binary numbers (C Programming, How Computers Work)",
+          "Files, directories and `ls -l` (Command Line & Linux)",
+          "Processes and locks (earlier modules of this course)"
+        ],
+        "es": [
+          "Punteros y direcciones en C, y números hexadecimales y binarios (Programación en C, Cómo funcionan las computadoras)",
+          "Archivos, directorios y `ls -l` (Línea de comandos y Linux)",
+          "Procesos y candados (módulos anteriores de este curso)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Programs use virtual addresses; the MMU translates them on every access using the current process's mapping, which gives isolation and relocation.",
+          "With pages of 2^k bytes, the low k bits are the offset and the rest is the page number; the TLB caches translations so most accesses avoid the page-table walk.",
+          "A page fault on a page that is not in RAM costs milliseconds, so the replacement policy matters; LRU approximates optimal, and FIFO can suffer Belady's anomaly.",
+          "A file is an inode (metadata and block pointers); names live in directories, so hard links are extra names and data is freed only when the link count reaches 0.",
+          "The OS caches and delays writes for speed, so data is durable only after `fsync`; journaling writes a change to a log and commits it before applying it in place."
+        ],
+        "es": [
+          "Los programas usan direcciones virtuales; la MMU las traduce en cada acceso con el mapeo del proceso actual, lo que da aislamiento y reubicación.",
+          "Con páginas de 2^k bytes, los k bits bajos son el desplazamiento y el resto es el número de página; la TLB guarda traducciones para que la mayoría de los accesos eviten recorrer la tabla.",
+          "Un fallo de página de una página que no está en RAM cuesta milisegundos, así que la política de reemplazo importa; LRU se aproxima a la óptima y FIFO puede sufrir la anomalía de Belady.",
+          "Un archivo es un inodo (metadatos y punteros a bloques); los nombres viven en los directorios, así que los enlaces duros son nombres extra y los datos se liberan solo cuando el contador de enlaces llega a 0.",
+          "El sistema operativo guarda en caché y retrasa las escrituras para ganar velocidad, así que los datos son duraderos solo después de `fsync`; el journaling escribe un cambio en un registro y lo confirma antes de aplicarlo en su lugar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Thinking a pointer value is a physical RAM address, or that two processes printing the same address share memory.",
+          "Splitting an address with decimal digits instead of bits: with 4 KiB pages the offset is the low 12 bits (three hex digits), not the last three decimal digits.",
+          "Believing `rm` erases a file's data; it removes one name, and the blocks are freed only when no links and no open descriptors remain.",
+          "Assuming `write()` has reached the disk when it returns; without `fsync()` a power cut can lose data the program thought was saved."
+        ],
+        "es": [
+          "Creer que el valor de un puntero es una dirección física de RAM, o que dos procesos que imprimen la misma dirección comparten memoria.",
+          "Separar una dirección con dígitos decimales en lugar de bits: con páginas de 4 KiB el desplazamiento son los 12 bits bajos (tres dígitos hexadecimales), no los últimos tres dígitos decimales.",
+          "Creer que `rm` borra los datos de un archivo; quita un nombre, y los bloques se liberan solo cuando no quedan enlaces ni descriptores abiertos.",
+          "Suponer que `write()` ya llegó al disco cuando retorna; sin `fsync()` un corte de luz puede perder datos que el programa creía guardados."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: with 4 KiB pages, split 0x3A7F2 into page number and offset by hand, then check it with the paging example.",
+          "Core: run the page-replacement example on the full 20-reference textbook string 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1 with 3 and 4 frames and tabulate the faults.",
+          "Core: add a `mkdir` and a second directory to the toy file system so paths like `docs/notes.txt` resolve through two directory lookups.",
+          "Stretch: implement the clock (second-chance) algorithm, which Linux-like systems use to approximate LRU, and compare its fault count with LRU and FIFO."
+        ],
+        "es": [
+          "Calentamiento: con páginas de 4 KiB, separa a mano 0x3A7F2 en número de página y desplazamiento, y compruébalo con el ejemplo de paginación.",
+          "Núcleo: ejecuta el ejemplo de reemplazo de páginas con la cadena completa de 20 referencias del libro 7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1 con 3 y 4 marcos, y haz una tabla de los fallos.",
+          "Núcleo: agrega un `mkdir` y un segundo directorio al sistema de archivos de juguete para que rutas como `docs/notes.txt` se resuelvan con dos búsquedas en directorios.",
+          "Reto: implementa el algoritmo del reloj (segunda oportunidad), que usan sistemas como Linux para aproximar LRU, y compara sus fallos con LRU y FIFO."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Two processes print the address of a global variable and get the same number. Do they share that variable? Why or why not?",
+          "Why can adding a frame make FIFO page replacement worse, while it never makes LRU worse?",
+          "After `ln notes.txt copy.txt` and `rm notes.txt`, can you still read the data? What about a symbolic link created with `ln -s notes.txt link`?"
+        ],
+        "es": [
+          "Dos procesos imprimen la dirección de una variable global y obtienen el mismo número. ¿Comparten esa variable? ¿Por qué?",
+          "¿Por qué agregar un marco puede empeorar el reemplazo de páginas FIFO, mientras que nunca empeora LRU?",
+          "Después de `ln notes.txt copy.txt` y `rm notes.txt`, ¿todavía puedes leer los datos? ¿Y con un enlace simbólico creado con `ln -s notes.txt link`?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Virtual Memory and Address Spaces",
+            "es": "Memoria virtual y espacios de direcciones"
+          },
+          "definition": {
+            "en": "Each process sees its own address space: a range of virtual addresses holding its code, data, heap, stack and mapped libraries. The memory management unit translates every virtual address to a physical one using mappings set up by the kernel, so processes are isolated, can be placed anywhere in RAM, and can use more memory than is physically present.",
+            "es": "Cada proceso ve su propio espacio de direcciones: un rango de direcciones virtuales con su código, sus datos, el heap, la pila y las bibliotecas mapeadas. La unidad de gestión de memoria traduce cada dirección virtual a una física usando los mapeos que prepara el kernel, de modo que los procesos quedan aislados, se pueden ubicar en cualquier lugar de la RAM y pueden usar más memoria de la que hay físicamente."
+          }
+        },
+        {
+          "term": {
+            "en": "Paging, Page Tables and the TLB",
+            "es": "Paginación, tablas de páginas y la TLB"
+          },
+          "definition": {
+            "en": "Paging divides virtual memory into fixed-size pages and physical memory into frames of the same size. A page table maps each virtual page number to a frame and permission bits; the low bits of the address are the offset inside the page. Large address spaces use multi-level tables, and the translation lookaside buffer (TLB) caches recent translations so most accesses need no table walk.",
+            "es": "La paginación divide la memoria virtual en páginas de tamaño fijo y la física en marcos del mismo tamaño. Una tabla de páginas asocia cada número de página virtual con un marco y bits de permiso; los bits bajos de la dirección son el desplazamiento dentro de la página. Los espacios de direcciones grandes usan tablas multinivel, y la TLB (translation lookaside buffer) guarda traducciones recientes para que la mayoría de los accesos no tengan que recorrer la tabla."
+          }
+        },
+        {
+          "term": {
+            "en": "Page Replacement",
+            "es": "Reemplazo de páginas"
+          },
+          "definition": {
+            "en": "When a process touches a page that is not in RAM, a page fault lets the kernel load it from disk; if no frame is free, a victim page is evicted. FIFO evicts the oldest page, LRU the least recently used, and the optimal policy the page used furthest in the future. With FIFO, more frames can cause more faults (Belady's anomaly).",
+            "es": "Cuando un proceso toca una página que no está en RAM, un fallo de página permite que el kernel la cargue desde el disco; si no hay marcos libres, se expulsa una página víctima. FIFO expulsa la página más antigua, LRU la usada hace más tiempo y la política óptima la que se usará más tarde en el futuro. Con FIFO, más marcos pueden causar más fallos (la anomalía de Belady)."
+          }
+        },
+        {
+          "term": {
+            "en": "File Systems: Inodes, Directories and Links",
+            "es": "Sistemas de archivos: inodos, directorios y enlaces"
+          },
+          "definition": {
+            "en": "A Unix file system stores each file's metadata (type, size, permissions, link count, block pointers) in an inode identified by a number. Directories are files that map names to inode numbers, and a bitmap tracks free blocks. A hard link is an extra directory entry for the same inode; a symbolic link is a small file containing a path.",
+            "es": "Un sistema de archivos Unix guarda los metadatos de cada archivo (tipo, tamaño, permisos, contador de enlaces, punteros a bloques) en un inodo identificado por un número. Los directorios son archivos que asocian nombres con números de inodo, y un mapa de bits registra los bloques libres. Un enlace duro es una entrada de directorio extra para el mismo inodo; un enlace simbólico es un archivo pequeño que contiene una ruta."
+          }
+        },
+        {
+          "term": {
+            "en": "I/O, Caching and Journaling",
+            "es": "E/S, caché y journaling"
+          },
+          "definition": {
+            "en": "Disks are thousands of times slower than RAM, so the OS keeps recently used blocks in the page cache and buffers writes, flushing dirty blocks later or when a program calls `fsync`. Because one operation updates several blocks, a crash can leave them inconsistent; a journaling file system first writes the changes to a log and commits them, then applies them, and replays committed transactions after a crash.",
+            "es": "Los discos son miles de veces más lentos que la RAM, así que el sistema operativo mantiene los bloques usados recientemente en la caché de páginas y retiene las escrituras en un búfer, enviando los bloques modificados más tarde o cuando un programa llama a `fsync`. Como una operación actualiza varios bloques, una caída puede dejarlos inconsistentes; un sistema de archivos con journaling primero escribe los cambios en un registro y los confirma, luego los aplica, y después de una caída vuelve a aplicar las transacciones confirmadas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OSTEP: Virtualization of memory and Persistence chapters (free online)",
+            "es": "OSTEP: capítulos de virtualización de memoria y persistencia (gratis en línea, en inglés)"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+        },
+        {
+          "label": {
+            "en": "Linux man page: inode(7)",
+            "es": "Página de manual de Linux: inode(7) (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man7/inode.7.html"
+        },
+        {
+          "label": {
+            "en": "Linux man page: mmap(2)",
+            "es": "Página de manual de Linux: mmap(2) (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man2/mmap.2.html"
+        },
+        {
+          "label": {
+            "en": "Linux man page: fsync(2)",
+            "es": "Página de manual de Linux: fsync(2) (en inglés)"
+          },
+          "url": "https://man7.org/linux/man-pages/man2/fsync.2.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "With 4 KiB pages, what are the page number and offset of virtual address 0x5A3C?",
+            "es": "Con páginas de 4 KiB, ¿cuáles son el número de página y el desplazamiento de la dirección virtual 0x5A3C?"
+          },
+          "options": {
+            "en": [
+              "page 5, offset 0xA3C",
+              "page 0x5A, offset 0x3C",
+              "page 0xA3C, offset 5",
+              "page 23, offset 0x3C"
+            ],
+            "es": [
+              "página 5, desplazamiento 0xA3C",
+              "página 0x5A, desplazamiento 0x3C",
+              "página 0xA3C, desplazamiento 5",
+              "página 23, desplazamiento 0x3C"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "4 KiB = 2^12, so the offset is the low 12 bits, which is exactly the last three hex digits (0xA3C), and the page number is what remains (0x5).",
+            "es": "4 KiB = 2^12, así que el desplazamiento son los 12 bits bajos, que son exactamente los tres últimos dígitos hexadecimales (0xA3C), y el número de página es lo que queda (0x5)."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the TLB store?",
+            "es": "¿Qué guarda la TLB?"
+          },
+          "options": {
+            "en": [
+              "Recently used page-to-frame translations",
+              "Recently used data bytes",
+              "The free-frame list",
+              "Pages evicted to disk"
+            ],
+            "es": [
+              "Traducciones de página a marco usadas recientemente",
+              "Bytes de datos usados recientemente",
+              "La lista de marcos libres",
+              "Páginas expulsadas al disco"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The TLB is a small cache of translations inside the MMU. Data bytes are cached by the CPU caches, which are a separate mechanism.",
+            "es": "La TLB es una pequeña caché de traducciones dentro de la MMU. Los bytes de datos los guardan las cachés de la CPU, que son un mecanismo aparte."
+          }
+        },
+        {
+          "question": {
+            "en": "References 1 2 3 1 4 with 3 frames: how many page faults does LRU have?",
+            "es": "Referencias 1 2 3 1 4 con 3 marcos: ¿cuántos fallos de página tiene LRU?"
+          },
+          "options": {
+            "en": [
+              "3",
+              "4",
+              "5",
+              "2"
+            ],
+            "es": [
+              "3",
+              "4",
+              "5",
+              "2"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "1, 2 and 3 fault (3 faults), 1 hits, and 4 faults and evicts 2, the least recently used: 4 faults in total.",
+            "es": "1, 2 y 3 fallan (3 fallos), 1 acierta, y 4 falla y expulsa a 2, la usada hace más tiempo: 4 fallos en total."
+          }
+        },
+        {
+          "question": {
+            "en": "What is Belady's anomaly?",
+            "es": "¿Qué es la anomalía de Belady?"
+          },
+          "options": {
+            "en": [
+              "With FIFO, more frames can cause more page faults",
+              "LRU always beats optimal",
+              "The TLB slows down when it grows",
+              "Page faults increase with page size"
+            ],
+            "es": [
+              "Con FIFO, más marcos pueden causar más fallos de página",
+              "LRU siempre supera a la óptima",
+              "La TLB se vuelve más lenta al crecer",
+              "Los fallos de página aumentan con el tamaño de página"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "On 1 2 3 4 1 2 5 1 2 3 4 5, FIFO has 9 faults with 3 frames and 10 with 4. Stack algorithms such as LRU and optimal never show it.",
+            "es": "Con 1 2 3 4 1 2 5 1 2 3 4 5, FIFO tiene 9 fallos con 3 marcos y 10 con 4. Los algoritmos de pila como LRU y la óptima nunca la muestran."
+          }
+        },
+        {
+          "question": {
+            "en": "Where is a file's name stored in a Unix file system?",
+            "es": "¿Dónde se guarda el nombre de un archivo en un sistema de archivos Unix?"
+          },
+          "options": {
+            "en": [
+              "In its inode",
+              "In the directory that contains it",
+              "In the first data block",
+              "In the block bitmap"
+            ],
+            "es": [
+              "En su inodo",
+              "En el directorio que lo contiene",
+              "En el primer bloque de datos",
+              "En el mapa de bits de bloques"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Directories map names to inode numbers, which is why one inode can have several names (hard links) and why renaming within a file system is cheap.",
+            "es": "Los directorios asocian nombres con números de inodo; por eso un inodo puede tener varios nombres (enlaces duros) y renombrar dentro de un mismo sistema de archivos es barato."
+          }
+        },
+        {
+          "question": {
+            "en": "A crash happens after the journal commit record was written but before the blocks were updated in place. What does recovery do?",
+            "es": "Ocurre una caída después de escribir el registro de confirmación en el journal, pero antes de actualizar los bloques en su lugar. ¿Qué hace la recuperación?"
+          },
+          "options": {
+            "en": [
+              "Discards the transaction",
+              "Replays the logged updates",
+              "Runs a full disk scan and deletes the file",
+              "Nothing; the data is lost"
+            ],
+            "es": [
+              "Descarta la transacción",
+              "Vuelve a aplicar las actualizaciones registradas",
+              "Revisa todo el disco y borra el archivo",
+              "Nada; los datos se pierden"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A committed transaction is complete in the log, so it is replayed. Transactions without a commit record are discarded, so the file system sees either all of an update or none of it.",
+            "es": "Una transacción confirmada está completa en el registro, así que se vuelve a aplicar. Las transacciones sin registro de confirmación se descartan, así que el sistema de archivos ve una actualización completa o nada de ella."
           }
         }
       ]
