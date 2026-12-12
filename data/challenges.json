@@ -17374,5 +17374,569 @@
     ]
    ]
   }
+ ],
+ "ood-modelling": [
+  {
+   "id": "money-value-object",
+   "lang": "java",
+   "title": {
+    "en": "A Money value object",
+    "es": "Un objeto valor Money"
+   },
+   "prompt": {
+    "en": "Finish the value object `Solution.Money`. The constructor rejects negative amounts with `IllegalArgumentException(\"negative amount\")`. `plus(Money)` returns a NEW `Money` and never changes either operand. Two `Money` objects with the same cents must be `equals` and have the same `hashCode`, and `toString()` prints dollars like `$4.25`. Example: `new Solution.Money(150).plus(new Solution.Money(275))` prints as `$4.25`. (You may turn it into a `record`.)",
+    "es": "Termina el objeto valor `Solution.Money`. El constructor rechaza montos negativos con `IllegalArgumentException(\"negative amount\")`. `plus(Money)` devuelve un `Money` NUEVO y nunca modifica ninguno de los operandos. Dos objetos `Money` con los mismos centavos deben ser `equals` y tener el mismo `hashCode`, y `toString()` imprime dólares como `$4.25`. Ejemplo: `new Solution.Money(150).plus(new Solution.Money(275))` se imprime como `$4.25`. (Puedes convertirlo en un `record`.)"
+   },
+   "starter": "class Solution {\n    static final class Money {\n        private long cents;\n\n        Money(long cents) {\n            this.cents = cents;\n        }\n\n        Money plus(Money other) {\n            // your code\n            return this;\n        }\n\n        long cents() { return cents; }\n\n        @Override\n        public String toString() {\n            return \"\";\n        }\n    }\n}\n",
+   "solution": "class Solution {\n    // A record gives final fields plus equals, hashCode and toString based on the cents.\n    record Money(long cents) {\n        Money {                                   // compact constructor: validate once, here\n            if (cents < 0) throw new IllegalArgumentException(\"negative amount\");\n        }\n\n        Money plus(Money other) {\n            return new Money(cents + other.cents);   // a new value; both operands stay as they were\n        }\n\n        @Override\n        public String toString() {\n            return String.format(\"$%d.%02d\", cents / 100, cents % 100);\n        }\n    }\n}\n",
+   "hint": {
+    "en": "A `record Money(long cents)` already has value-based `equals` and `hashCode`. Validate in a compact constructor (`Money { ... }`) and format with `String.format(\"$%d.%02d\", cents / 100, cents % 100)`.",
+    "es": "Un `record Money(long cents)` ya trae `equals` y `hashCode` basados en el valor. Valida en un constructor compacto (`Money { ... }`) y da formato con `String.format(\"$%d.%02d\", cents / 100, cents % 100)`."
+   },
+   "tests": [
+    [
+     "new Solution.Money(150).plus(new Solution.Money(275))",
+     "$4.25"
+    ],
+    [
+     "new Solution.Money(5)",
+     "$0.05"
+    ],
+    [
+     "new Solution.Money(1999).equals(new Solution.Money(1999))",
+     "true"
+    ],
+    [
+     "new Solution.Money(1999).hashCode() == new Solution.Money(1999).hashCode()",
+     "true"
+    ],
+    [
+     "new java.util.HashSet<>(java.util.List.of(new Solution.Money(5), new Solution.Money(5), new Solution.Money(7))).size()",
+     "2"
+    ],
+    [
+     "new Solution.Money(-1)",
+     "java.lang.IllegalArgumentException: negative amount"
+    ],
+    [
+     "((java.util.function.Supplier<Long>) () -> { Solution.Money a = new Solution.Money(100); a.plus(new Solution.Money(50)); return a.cents(); }).get()",
+     "100"
+    ]
+   ]
+  },
+  {
+   "id": "record-equality",
+   "lang": "predict",
+   "codeLang": "java",
+   "title": {
+    "en": "Records versus classes",
+    "es": "Records frente a clases"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "import java.util.*;\n\npublic class Main {\n    record Point(int x, int y) {}\n\n    static class Pixel {\n        final int x, y;\n        Pixel(int x, int y) { this.x = x; this.y = y; }\n    }\n\n    public static void main(String[] args) {\n        Point a = new Point(1, 2), b = new Point(1, 2);\n        Pixel p = new Pixel(1, 2), q = new Pixel(1, 2);\n        System.out.println(a == b);\n        System.out.println(a.equals(b));\n        System.out.println(p.equals(q));\n        System.out.println(new HashSet<>(List.of(a, b, new Point(2, 1))).size());\n        System.out.println(new HashSet<>(List.of(p, q)).size());\n        System.out.println(a);\n    }\n}\n",
+   "starter": "",
+   "solution": "false\ntrue\nfalse\n2\n2\nPoint[x=1, y=2]\n",
+   "hint": {
+    "en": "`==` compares references, so two separately created records are different objects. A record's `equals` and `hashCode` compare the components; a plain class inherits identity-based ones from `Object`.",
+    "es": "`==` compara referencias, así que dos records creados por separado son objetos distintos. El `equals` y el `hashCode` de un record comparan los componentes; una clase común hereda de `Object` los basados en la identidad."
+   }
+  },
+  {
+   "id": "order-entity",
+   "lang": "java",
+   "title": {
+    "en": "An order that guards its rules",
+    "es": "Un pedido que protege sus reglas"
+   },
+   "prompt": {
+    "en": "Implement the entity `Solution.Order`. `add(item, qty)` adds to the line for that item (same item twice merges the quantities) and returns the order so calls chain; a `qty` of 0 or less throws `IllegalArgumentException(\"quantity must be positive\")`. `pay()` marks the order paid and returns it; paying an empty order throws `IllegalStateException(\"cannot pay an empty order\")`, and after paying, `add` or `pay` throws `IllegalStateException(\"order is paid\")`. `itemCount()` is the total quantity, `status()` is `\"OPEN\"` or `\"PAID\"`, and `lines()` returns the lines in insertion order, like `{tea=3, cake=1}`.",
+    "es": "Implementa la entidad `Solution.Order`. `add(item, qty)` suma a la línea de ese artículo (el mismo artículo dos veces junta las cantidades) y devuelve el pedido para encadenar llamadas; un `qty` de 0 o menos lanza `IllegalArgumentException(\"quantity must be positive\")`. `pay()` marca el pedido como pagado y lo devuelve; pagar un pedido vacío lanza `IllegalStateException(\"cannot pay an empty order\")`, y una vez pagado, `add` o `pay` lanzan `IllegalStateException(\"order is paid\")`. `itemCount()` es la cantidad total, `status()` es `\"OPEN\"` o `\"PAID\"`, y `lines()` devuelve las líneas en orden de inserción, como `{tea=3, cake=1}`."
+   },
+   "starter": "import java.util.*;\n\nclass Solution {\n    static final class Order {\n        Order add(String item, int qty) {\n            // your code\n            return this;\n        }\n\n        Order pay() {\n            return this;\n        }\n\n        int itemCount() { return 0; }\n\n        String status() { return \"OPEN\"; }\n\n        Map<String, Integer> lines() { return Map.of(); }\n    }\n}\n",
+   "solution": "import java.util.*;\n\nclass Solution {\n    static final class Order {\n        private final Map<String, Integer> lines = new LinkedHashMap<>();   // keeps insertion order\n        private boolean paid;\n\n        Order add(String item, int qty) {\n            requireOpen();\n            if (qty <= 0) throw new IllegalArgumentException(\"quantity must be positive\");\n            lines.merge(item, qty, Integer::sum);       // same item twice: add the quantities\n            return this;\n        }\n\n        Order pay() {\n            requireOpen();\n            if (lines.isEmpty()) throw new IllegalStateException(\"cannot pay an empty order\");\n            paid = true;\n            return this;\n        }\n\n        private void requireOpen() {\n            if (paid) throw new IllegalStateException(\"order is paid\");\n        }\n\n        int itemCount() { return lines.values().stream().mapToInt(Integer::intValue).sum(); }\n\n        String status() { return paid ? \"PAID\" : \"OPEN\"; }\n\n        Map<String, Integer> lines() { return Collections.unmodifiableMap(lines); }   // no way to bypass the rules\n    }\n}\n",
+   "hint": {
+    "en": "Keep the lines in a `LinkedHashMap<String, Integer>` and use `merge(item, qty, Integer::sum)`. Put the \"already paid\" check in one private method and call it at the start of `add` and `pay`.",
+    "es": "Guarda las líneas en un `LinkedHashMap<String, Integer>` y usa `merge(item, qty, Integer::sum)`. Pon la verificación de \"ya pagado\" en un método privado y llámalo al inicio de `add` y de `pay`."
+   },
+   "tests": [
+    [
+     "new Solution.Order().add(\"tea\", 2).add(\"cake\", 1).itemCount()",
+     "3"
+    ],
+    [
+     "new Solution.Order().add(\"tea\", 1).add(\"cake\", 1).add(\"tea\", 2).lines()",
+     "{tea=3, cake=1}"
+    ],
+    [
+     "new Solution.Order().add(\"tea\", 1).pay().status()",
+     "\"PAID\""
+    ],
+    [
+     "new Solution.Order().add(\"tea\", 1).status()",
+     "\"OPEN\""
+    ],
+    [
+     "new Solution.Order().pay()",
+     "java.lang.IllegalStateException: cannot pay an empty order"
+    ],
+    [
+     "new Solution.Order().add(\"tea\", 1).pay().add(\"cake\", 1)",
+     "java.lang.IllegalStateException: order is paid"
+    ],
+    [
+     "new Solution.Order().add(\"tea\", 1).pay().pay()",
+     "java.lang.IllegalStateException: order is paid"
+    ],
+    [
+     "new Solution.Order().add(\"tea\", 0)",
+     "java.lang.IllegalArgumentException: quantity must be positive"
+    ]
+   ]
+  },
+  {
+   "id": "shared-parts",
+   "lang": "predict",
+   "codeLang": "java",
+   "title": {
+    "en": "Who owns the list?",
+    "es": "¿Quién es dueño de la lista?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "import java.util.*;\n\npublic class Main {\n    static class Team {\n        private final List<String> members;\n        Team(List<String> members) { this.members = members; }            // keeps the caller's list\n        int size() { return members.size(); }\n    }\n\n    static class SafeTeam {\n        private final List<String> members;\n        SafeTeam(List<String> members) { this.members = new ArrayList<>(members); }   // own copy\n        int size() { return members.size(); }\n    }\n\n    public static void main(String[] args) {\n        List<String> names = new ArrayList<>(List.of(\"Ana\", \"Ben\"));\n        Team team = new Team(names);\n        SafeTeam safe = new SafeTeam(names);\n        names.add(\"Caro\");\n        System.out.println(team.size() + \" \" + safe.size());\n        names.clear();\n        System.out.println(team.size() + \" \" + safe.size());\n        List<String> fixed = List.of(\"Dan\");\n        System.out.println(new SafeTeam(fixed).size());\n    }\n}\n",
+   "starter": "",
+   "solution": "3 2\n0 2\n1\n",
+   "hint": {
+    "en": "`Team` keeps a reference to the caller's list, so it sees every later change. `SafeTeam` copies the list in its constructor and is not affected.",
+    "es": "`Team` guarda una referencia a la lista de quien lo creó, así que ve cada cambio posterior. `SafeTeam` copia la lista en su constructor y no se ve afectado."
+   }
+  }
+ ],
+ "ood-principles": [
+  {
+   "id": "injected-clock",
+   "lang": "java",
+   "title": {
+    "en": "Inject the clock",
+    "es": "Inyecta el reloj"
+   },
+   "prompt": {
+    "en": "Make `Solution.Greeter` testable with constructor injection. Its constructor receives a `java.util.function.IntSupplier` that returns the current hour (0-23); store it and never read the real time. `greet(name)` returns `\"Good morning, NAME\"` for hours 5-11, `\"Good afternoon, NAME\"` for 12-17 and `\"Good evening, NAME\"` otherwise. A `null` clock throws `NullPointerException(\"clock\")` in the constructor. Example: `new Solution.Greeter(() -> 9).greet(\"Ana\")` returns `\"Good morning, Ana\"`.",
+    "es": "Haz que `Solution.Greeter` se pueda probar con inyección por constructor. Su constructor recibe un `java.util.function.IntSupplier` que devuelve la hora actual (0-23); guárdalo y nunca leas la hora real. `greet(name)` devuelve `\"Good morning, NOMBRE\"` para las horas 5-11, `\"Good afternoon, NOMBRE\"` para 12-17 y `\"Good evening, NOMBRE\"` en otro caso. Un reloj `null` lanza `NullPointerException(\"clock\")` en el constructor. Ejemplo: `new Solution.Greeter(() -> 9).greet(\"Ana\")` devuelve `\"Good morning, Ana\"`."
+   },
+   "starter": "import java.util.function.IntSupplier;\n\nclass Solution {\n    static final class Greeter {\n        Greeter(IntSupplier clock) {\n            // your code\n        }\n\n        String greet(String name) {\n            int hour = java.time.LocalTime.now().getHour();   // hard-wired: impossible to test\n            return \"Hello, \" + name;\n        }\n    }\n}\n",
+   "solution": "import java.util.Objects;\nimport java.util.function.IntSupplier;\n\nclass Solution {\n    static final class Greeter {\n        private final IntSupplier clock;              // the dependency, supplied from outside\n\n        Greeter(IntSupplier clock) {\n            this.clock = Objects.requireNonNull(clock, \"clock\");   // fail fast on a missing dependency\n        }\n\n        String greet(String name) {\n            int hour = clock.getAsInt();\n            String part = hour >= 5 && hour < 12 ? \"morning\" : hour >= 12 && hour < 18 ? \"afternoon\" : \"evening\";\n            return \"Good \" + part + \", \" + name;\n        }\n    }\n}\n",
+   "hint": {
+    "en": "Store the `IntSupplier` in a `final` field with `Objects.requireNonNull(clock, \"clock\")`, then call `clock.getAsInt()` inside `greet`.",
+    "es": "Guarda el `IntSupplier` en un campo `final` con `Objects.requireNonNull(clock, \"clock\")` y luego llama a `clock.getAsInt()` dentro de `greet`."
+   },
+   "tests": [
+    [
+     "new Solution.Greeter(() -> 9).greet(\"Ana\")",
+     "\"Good morning, Ana\""
+    ],
+    [
+     "new Solution.Greeter(() -> 5).greet(\"Ben\")",
+     "\"Good morning, Ben\""
+    ],
+    [
+     "new Solution.Greeter(() -> 12).greet(\"Ana\")",
+     "\"Good afternoon, Ana\""
+    ],
+    [
+     "new Solution.Greeter(() -> 17).greet(\"Ana\")",
+     "\"Good afternoon, Ana\""
+    ],
+    [
+     "new Solution.Greeter(() -> 18).greet(\"Caro\")",
+     "\"Good evening, Caro\""
+    ],
+    [
+     "new Solution.Greeter(() -> 2).greet(\"Dan\")",
+     "\"Good evening, Dan\""
+    ],
+    [
+     "new Solution.Greeter(null)",
+     "java.lang.NullPointerException: clock"
+    ]
+   ]
+  },
+  {
+   "id": "constructor-override",
+   "lang": "predict",
+   "codeLang": "java",
+   "title": {
+    "en": "An override called too early",
+    "es": "Una sobrescritura llamada demasiado pronto"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "public class Main {\n    static class Base {\n        Base() {\n            System.out.println(\"Base constructor\");\n            describe();                       // calls an overridable method\n        }\n        void describe() { System.out.println(\"I am Base\"); }\n    }\n\n    static class Child extends Base {\n        private final String name;\n        Child(String name) {\n            super();\n            this.name = name;\n            System.out.println(\"Child constructor\");\n        }\n        @Override void describe() { System.out.println(\"I am \" + name); }\n    }\n\n    public static void main(String[] args) {\n        Base b = new Child(\"Kim\");\n        b.describe();\n    }\n}\n",
+   "starter": "",
+   "solution": "Base constructor\nI am null\nChild constructor\nI am Kim\n",
+   "hint": {
+    "en": "`super()` runs before the `Child` constructor body, and `describe()` is dispatched to the `Child` override even there. At that moment `name` has not been assigned yet, so it is still `null`.",
+    "es": "`super()` se ejecuta antes del cuerpo del constructor de `Child`, y `describe()` se despacha a la sobrescritura de `Child` incluso ahí. En ese momento `name` todavía no se ha asignado, así que sigue siendo `null`."
+   }
+  },
+  {
+   "id": "counting-wrapper",
+   "lang": "java",
+   "title": {
+    "en": "Count by composition",
+    "es": "Contar con composición"
+   },
+   "prompt": {
+    "en": "Write `Solution.CountingList`, which WRAPS (does not extend) a `List<String>` given to its constructor. `add(s)` and `addAll(collection)` forward to the wrapped list, count every element ever added, and return `this` so calls chain. `addCount()` returns that count (removals do not lower it), `size()` is the wrapped list's size and `remove(s)` forwards and returns `this`. Example: `new Solution.CountingList(new ArrayList<>()).add(\"a\").addAll(List.of(\"b\", \"c\")).addCount()` is `3`.",
+    "es": "Escribe `Solution.CountingList`, que ENVUELVE (no extiende) una `List<String>` recibida en su constructor. `add(s)` y `addAll(colección)` delegan en la lista envuelta, cuentan cada elemento agregado alguna vez y devuelven `this` para encadenar llamadas. `addCount()` devuelve ese conteo (quitar elementos no lo baja), `size()` es el tamaño de la lista envuelta y `remove(s)` delega y devuelve `this`. Ejemplo: `new Solution.CountingList(new ArrayList<>()).add(\"a\").addAll(List.of(\"b\", \"c\")).addCount()` es `3`."
+   },
+   "starter": "import java.util.*;\n\nclass Solution {\n    static class CountingList {\n        CountingList(List<String> inner) {\n            // your code\n        }\n\n        CountingList add(String s) { return this; }\n\n        CountingList addAll(Collection<String> items) { return this; }\n\n        CountingList remove(String s) { return this; }\n\n        int addCount() { return 0; }\n\n        int size() { return 0; }\n    }\n}\n",
+   "solution": "import java.util.*;\n\nclass Solution {\n    static class CountingList {\n        private final List<String> inner;   // has-a, not is-a: we rely only on List's public contract\n        private int added;\n\n        CountingList(List<String> inner) { this.inner = inner; }\n\n        CountingList add(String s) {\n            added++;\n            inner.add(s);\n            return this;\n        }\n\n        CountingList addAll(Collection<String> items) {\n            added += items.size();          // counted here once, whatever inner.addAll does internally\n            inner.addAll(items);\n            return this;\n        }\n\n        CountingList remove(String s) {\n            inner.remove(s);\n            return this;\n        }\n\n        int addCount() { return added; }\n\n        int size() { return inner.size(); }\n    }\n}\n",
+   "hint": {
+    "en": "Keep the wrapped list in a `final` field and an `int` counter. Each method updates the counter and then delegates to the inner list, e.g. `inner.addAll(items)`.",
+    "es": "Guarda la lista envuelta en un campo `final` y un contador `int`. Cada método actualiza el contador y luego delega en la lista interna, por ejemplo `inner.addAll(items)`."
+   },
+   "tests": [
+    [
+     "new Solution.CountingList(new ArrayList<>()).add(\"a\").addAll(List.of(\"b\", \"c\")).addCount()",
+     "3"
+    ],
+    [
+     "new Solution.CountingList(new ArrayList<>()).addAll(List.of(\"x\", \"y\")).size()",
+     "2"
+    ],
+    [
+     "new Solution.CountingList(new ArrayList<>()).add(\"a\").add(\"b\").remove(\"a\").addCount()",
+     "2"
+    ],
+    [
+     "new Solution.CountingList(new ArrayList<>()).add(\"a\").add(\"b\").remove(\"a\").size()",
+     "1"
+    ],
+    [
+     "new Solution.CountingList(new LinkedList<>(List.of(\"old\"))).add(\"new\").size()",
+     "2"
+    ],
+    [
+     "new Solution.CountingList(new ArrayList<>()).addAll(List.of()).addCount()",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "square-area",
+   "lang": "predict",
+   "codeLang": "java",
+   "title": {
+    "en": "A square that breaks stretch()",
+    "es": "Un cuadrado que rompe stretch()"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "import java.util.*;\n\npublic class Main {\n    static class Rectangle {\n        int w, h;\n        void setWidth(int w) { this.w = w; }\n        void setHeight(int h) { this.h = h; }\n        int area() { return w * h; }\n    }\n\n    static class Square extends Rectangle {\n        @Override void setWidth(int w) { this.w = w; this.h = w; }\n        @Override void setHeight(int h) { this.w = h; this.h = h; }\n    }\n\n    static int stretch(Rectangle r) {\n        r.setHeight(2);\n        r.setWidth(6);\n        return r.area();\n    }\n\n    public static void main(String[] args) {\n        List<Rectangle> shapes = List.of(new Rectangle(), new Square());\n        for (Rectangle r : shapes) {\n            System.out.println(r.getClass().getSimpleName() + \" \" + stretch(r));\n        }\n        Rectangle s = new Square();\n        s.setWidth(3);\n        System.out.println(s.h);\n    }\n}\n",
+   "starter": "",
+   "solution": "Rectangle 12\nSquare 36\n3\n",
+   "hint": {
+    "en": "For the square, the last setter wins and sets BOTH sides. `stretch` calls `setWidth(6)` last.",
+    "es": "En el cuadrado, el último setter gana y fija AMBOS lados. `stretch` llama a `setWidth(6)` al final."
+   }
+  }
+ ],
+ "ood-patterns": [
+  {
+   "id": "undo-redo-editor",
+   "lang": "java",
+   "title": {
+    "en": "Undo and redo with commands",
+    "es": "Deshacer y rehacer con comandos"
+   },
+   "prompt": {
+    "en": "Implement `Solution.Editor` with the Command pattern. `type(s)` appends text, `backspace(n)` deletes the last `n` characters (or all of them if there are fewer), `undo()` reverts the last edit and `redo()` re-applies the last undone edit. All four return `this`. `undo` and `redo` do nothing when there is nothing to undo or redo, and any NEW edit clears the redo history. `text()` returns the current text. Example: `new Solution.Editor().type(\"ab\").type(\"cd\").undo().text()` is `\"ab\"`.",
+    "es": "Implementa `Solution.Editor` con el patrón Command. `type(s)` agrega texto al final, `backspace(n)` borra los últimos `n` caracteres (o todos si hay menos), `undo()` revierte la última edición y `redo()` vuelve a aplicar la última edición deshecha. Los cuatro devuelven `this`. `undo` y `redo` no hacen nada cuando no hay qué deshacer o rehacer, y cualquier edición NUEVA borra el historial de rehacer. `text()` devuelve el texto actual. Ejemplo: `new Solution.Editor().type(\"ab\").type(\"cd\").undo().text()` es `\"ab\"`."
+   },
+   "starter": "import java.util.*;\n\nclass Solution {\n    static final class Editor {\n        private final StringBuilder text = new StringBuilder();\n\n        Editor type(String s) { text.append(s); return this; }\n\n        Editor backspace(int n) { return this; }\n\n        Editor undo() { return this; }\n\n        Editor redo() { return this; }\n\n        String text() { return text.toString(); }\n    }\n}\n",
+   "solution": "import java.util.*;\n\nclass Solution {\n    static final class Editor {\n        interface Command { void execute(); void undo(); }\n\n        private final StringBuilder text = new StringBuilder();\n        private final Deque<Command> undoStack = new ArrayDeque<>();\n        private final Deque<Command> redoStack = new ArrayDeque<>();\n\n        Editor type(String s) {\n            return run(new Command() {\n                public void execute() { text.append(s); }\n                public void undo() { text.setLength(text.length() - s.length()); }\n            });\n        }\n\n        Editor backspace(int n) {\n            return run(new Command() {\n                private String removed = \"\";             // remembered at execute time for undo\n                public void execute() {\n                    int from = Math.max(0, text.length() - n);\n                    removed = text.substring(from);\n                    text.setLength(from);\n                }\n                public void undo() { text.append(removed); }\n            });\n        }\n\n        private Editor run(Command c) {\n            c.execute();\n            undoStack.push(c);\n            redoStack.clear();                           // a new edit makes the old \"future\" invalid\n            return this;\n        }\n\n        Editor undo() {\n            if (!undoStack.isEmpty()) { Command c = undoStack.pop(); c.undo(); redoStack.push(c); }\n            return this;\n        }\n\n        Editor redo() {\n            if (!redoStack.isEmpty()) { Command c = redoStack.pop(); c.execute(); undoStack.push(c); }\n            return this;\n        }\n\n        String text() { return text.toString(); }\n    }\n}\n",
+   "hint": {
+    "en": "Model each edit as an object with `execute()` and `undo()`. Keep two `ArrayDeque` stacks: undo pops from one and pushes onto the other, redo does the reverse. A backspace command must remember the text it removed.",
+    "es": "Modela cada edición como un objeto con `execute()` y `undo()`. Usa dos pilas `ArrayDeque`: deshacer saca de una y mete en la otra, rehacer hace lo contrario. Un comando de borrado debe recordar el texto que quitó."
+   },
+   "tests": [
+    [
+     "new Solution.Editor().type(\"ab\").type(\"cd\").undo().text()",
+     "\"ab\""
+    ],
+    [
+     "new Solution.Editor().type(\"ab\").type(\"cd\").undo().redo().text()",
+     "\"abcd\""
+    ],
+    [
+     "new Solution.Editor().type(\"hello\").backspace(2).text()",
+     "\"hel\""
+    ],
+    [
+     "new Solution.Editor().type(\"hello\").backspace(2).undo().text()",
+     "\"hello\""
+    ],
+    [
+     "new Solution.Editor().type(\"hi\").backspace(10).undo().text()",
+     "\"hi\""
+    ],
+    [
+     "new Solution.Editor().undo().redo().type(\"x\").text()",
+     "\"x\""
+    ],
+    [
+     "new Solution.Editor().type(\"a\").type(\"b\").undo().type(\"c\").redo().text()",
+     "\"ac\""
+    ],
+    [
+     "new Solution.Editor().type(\"a\").type(\"b\").undo().undo().undo().redo().text()",
+     "\"a\""
+    ]
+   ]
+  },
+  {
+   "id": "decorator-order",
+   "lang": "predict",
+   "codeLang": "java",
+   "title": {
+    "en": "The order of decorators",
+    "es": "El orden de los decoradores"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "public class Main {\n    interface Text { String get(); }\n\n    record Plain(String s) implements Text {\n        public String get() { return s; }\n    }\n    record Bold(Text inner) implements Text {\n        public String get() { return \"<b>\" + inner.get() + \"</b>\"; }\n    }\n    record Italic(Text inner) implements Text {\n        public String get() { return \"<i>\" + inner.get() + \"</i>\"; }\n    }\n    record Shout(Text inner) implements Text {\n        public String get() { return inner.get().toUpperCase() + \"!\"; }\n    }\n\n    public static void main(String[] args) {\n        Text hi = new Plain(\"hi\");\n        System.out.println(new Bold(new Italic(hi)).get());\n        System.out.println(new Italic(new Bold(hi)).get());\n        System.out.println(new Shout(new Bold(hi)).get());\n        System.out.println(new Bold(new Shout(hi)).get());\n    }\n}\n",
+   "starter": "",
+   "solution": "<b><i>hi</i></b>\n<i><b>hi</b></i>\n<B>HI</B>!\n<b>HI!</b>\n",
+   "hint": {
+    "en": "Read the nesting from the inside out: the innermost decorator runs on the plain text first. `Shout` uppercases everything it receives, tags included, and adds `!` at the very end.",
+    "es": "Lee el anidamiento de adentro hacia afuera: el decorador más interno actúa primero sobre el texto plano. `Shout` pasa a mayúsculas todo lo que recibe, etiquetas incluidas, y agrega `!` al final de todo."
+   }
+  },
+  {
+   "id": "traffic-light-state",
+   "lang": "java",
+   "title": {
+    "en": "A traffic light with the State pattern",
+    "es": "Un semáforo con el patrón State"
+   },
+   "prompt": {
+    "en": "Implement `Solution.TrafficLight`. It starts in `\"RED\"`. `next()` moves RED -> GREEN -> YELLOW -> RED. `emergency()` switches to `\"FLASHING\"` from any state, and `next()` from FLASHING goes to RED. `pedestrian()` only matters in GREEN: it jumps straight to YELLOW; in every other state it does nothing. All three return `this`; `state()` returns the state name. Use one class per state (or an enum with per-constant methods) instead of a switch in every method.",
+    "es": "Implementa `Solution.TrafficLight`. Empieza en `\"RED\"`. `next()` pasa de RED -> GREEN -> YELLOW -> RED. `emergency()` cambia a `\"FLASHING\"` desde cualquier estado, y `next()` desde FLASHING va a RED. `pedestrian()` solo importa en GREEN: salta directo a YELLOW; en cualquier otro estado no hace nada. Los tres devuelven `this`; `state()` devuelve el nombre del estado. Usa una clase por estado (o un enum con métodos por constante) en lugar de un switch en cada método."
+   },
+   "starter": "class Solution {\n    static final class TrafficLight {\n        TrafficLight next() { return this; }\n\n        TrafficLight emergency() { return this; }\n\n        TrafficLight pedestrian() { return this; }\n\n        String state() { return \"RED\"; }\n    }\n}\n",
+   "solution": "class Solution {\n    static final class TrafficLight {\n        // Each state decides its own transitions; defaults cover the common behaviour.\n        enum State {\n            RED { State next() { return GREEN; } },\n            GREEN { State next() { return YELLOW; } State pedestrian() { return YELLOW; } },\n            YELLOW { State next() { return RED; } },\n            FLASHING { State next() { return RED; } };\n\n            abstract State next();\n            State pedestrian() { return this; }          // ignored unless a state overrides it\n            State emergency() { return FLASHING; }\n        }\n\n        private State state = State.RED;\n\n        TrafficLight next() { state = state.next(); return this; }\n\n        TrafficLight emergency() { state = state.emergency(); return this; }\n\n        TrafficLight pedestrian() { state = state.pedestrian(); return this; }\n\n        String state() { return state.name(); }\n    }\n}\n",
+   "hint": {
+    "en": "An enum whose constants override methods is a compact State pattern: `abstract State next();` plus a default `pedestrian()` that returns `this`, overridden only in `GREEN`.",
+    "es": "Un enum cuyas constantes sobrescriben métodos es un patrón State compacto: `abstract State next();` más un `pedestrian()` por defecto que devuelve `this`, sobrescrito solo en `GREEN`."
+   },
+   "tests": [
+    [
+     "new Solution.TrafficLight().state()",
+     "\"RED\""
+    ],
+    [
+     "new Solution.TrafficLight().next().state()",
+     "\"GREEN\""
+    ],
+    [
+     "new Solution.TrafficLight().next().next().next().state()",
+     "\"RED\""
+    ],
+    [
+     "new Solution.TrafficLight().next().pedestrian().state()",
+     "\"YELLOW\""
+    ],
+    [
+     "new Solution.TrafficLight().pedestrian().state()",
+     "\"RED\""
+    ],
+    [
+     "new Solution.TrafficLight().next().next().pedestrian().state()",
+     "\"YELLOW\""
+    ],
+    [
+     "new Solution.TrafficLight().next().emergency().state()",
+     "\"FLASHING\""
+    ],
+    [
+     "new Solution.TrafficLight().emergency().pedestrian().next().state()",
+     "\"RED\""
+    ]
+   ]
+  },
+  {
+   "id": "observer-unsubscribe",
+   "lang": "predict",
+   "codeLang": "java",
+   "title": {
+    "en": "Observers and unsubscribe",
+    "es": "Observadores y cancelar la suscripción"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "import java.util.*;\nimport java.util.function.Consumer;\n\npublic class Main {\n    static class Button {\n        private final List<Consumer<String>> listeners = new ArrayList<>();\n        Runnable onClick(Consumer<String> l) {\n            listeners.add(l);\n            return () -> listeners.remove(l);\n        }\n        void click(String who) {\n            for (Consumer<String> l : List.copyOf(listeners)) l.accept(who);\n        }\n    }\n\n    public static void main(String[] args) {\n        Button b = new Button();\n        int[] clicks = {0};\n        b.onClick(who -> System.out.println(\"log \" + who));\n        Runnable stop = b.onClick(who -> clicks[0]++);\n        b.onClick(who -> System.out.println(\"count \" + clicks[0]));\n        b.click(\"ana\");\n        stop.run();\n        b.click(\"ben\");\n        System.out.println(clicks[0]);\n    }\n}\n",
+   "starter": "",
+   "solution": "log ana\ncount 1\nlog ben\ncount 1\n1\n",
+   "hint": {
+    "en": "Observers run in subscription order, so the counter is incremented before \"count\" prints it. After `stop.run()` the counter observer is gone, so the second click does not increment it.",
+    "es": "Los observadores se ejecutan en el orden de suscripción, así que el contador se incrementa antes de que \"count\" lo imprima. Después de `stop.run()` el observador del contador ya no está, así que el segundo clic no lo incrementa."
+   }
+  }
+ ],
+ "ood-case-studies": [
+  {
+   "id": "parking-best-fit",
+   "lang": "java",
+   "title": {
+    "en": "Best-fit parking",
+    "es": "Estacionamiento con mejor ajuste"
+   },
+   "prompt": {
+    "en": "Implement `Solution.Lot(int small, int medium, int large)`. Spots are named `S1, S2, ...`, `M1, ...` and `L1, ...` (numbered per size). `park(type)` takes `\"MOTORCYCLE\"` (fits any spot), `\"CAR\"` (medium or large) or `\"BUS\"` (large only), takes the SMALLEST free spot that fits (lowest number first) and returns its name, or `\"FULL\"`. `parkAll(types...)` parks each in order and returns the list of results. `leave(spot)` frees a spot and returns `this`; `free()` counts free spots. Example: `new Solution.Lot(1, 1, 1).parkAll(\"CAR\", \"CAR\", \"CAR\")` is `[M1, L1, FULL]`.",
+    "es": "Implementa `Solution.Lot(int small, int medium, int large)`. Los lugares se llaman `S1, S2, ...`, `M1, ...` y `L1, ...` (numerados por tamaño). `park(tipo)` recibe `\"MOTORCYCLE\"` (cabe en cualquier lugar), `\"CAR\"` (mediano o grande) o `\"BUS\"` (solo grande), toma el lugar libre MÁS PEQUEÑO donde quepa (primero el número más bajo) y devuelve su nombre, o `\"FULL\"`. `parkAll(tipos...)` estaciona cada uno en orden y devuelve la lista de resultados. `leave(lugar)` libera un lugar y devuelve `this`; `free()` cuenta los lugares libres. Ejemplo: `new Solution.Lot(1, 1, 1).parkAll(\"CAR\", \"CAR\", \"CAR\")` es `[M1, L1, FULL]`."
+   },
+   "starter": "import java.util.*;\n\nclass Solution {\n    static final class Lot {\n        Lot(int small, int medium, int large) {\n            // your code\n        }\n\n        String park(String type) { return \"FULL\"; }\n\n        List<String> parkAll(String... types) { return List.of(); }\n\n        Lot leave(String spot) { return this; }\n\n        int free() { return 0; }\n    }\n}\n",
+   "solution": "import java.util.*;\n\nclass Solution {\n    static final class Lot {\n        // Spots in best-fit order: all small, then medium, then large; true means taken.\n        private final Map<String, Boolean> taken = new LinkedHashMap<>();\n\n        Lot(int small, int medium, int large) {\n            for (int i = 1; i <= small; i++) taken.put(\"S\" + i, false);\n            for (int i = 1; i <= medium; i++) taken.put(\"M\" + i, false);\n            for (int i = 1; i <= large; i++) taken.put(\"L\" + i, false);\n        }\n\n        private static boolean fits(String type, char size) {\n            return switch (type) {\n                case \"MOTORCYCLE\" -> true;\n                case \"CAR\" -> size == 'M' || size == 'L';\n                case \"BUS\" -> size == 'L';\n                default -> throw new IllegalArgumentException(\"unknown vehicle \" + type);\n            };\n        }\n\n        String park(String type) {\n            for (Map.Entry<String, Boolean> e : taken.entrySet()) {\n                if (!e.getValue() && fits(type, e.getKey().charAt(0))) {\n                    e.setValue(true);\n                    return e.getKey();\n                }\n            }\n            return \"FULL\";\n        }\n\n        List<String> parkAll(String... types) {\n            List<String> out = new ArrayList<>();\n            for (String t : types) out.add(park(t));\n            return out;\n        }\n\n        Lot leave(String spot) {\n            if (!taken.containsKey(spot)) throw new IllegalArgumentException(\"no spot \" + spot);\n            taken.put(spot, false);\n            return this;\n        }\n\n        int free() { return (int) taken.values().stream().filter(t -> !t).count(); }\n    }\n}\n",
+   "hint": {
+    "en": "If you store the spots in a `LinkedHashMap` in the order small, medium, large, \"smallest spot that fits\" is simply the first free one that fits. The first letter of the name tells you the size.",
+    "es": "Si guardas los lugares en un `LinkedHashMap` en el orden pequeño, mediano, grande, \"el lugar más pequeño donde quepa\" es simplemente el primero libre donde quepa. La primera letra del nombre te dice el tamaño."
+   },
+   "tests": [
+    [
+     "new Solution.Lot(1, 1, 1).parkAll(\"CAR\", \"CAR\", \"CAR\")",
+     "[M1, L1, FULL]"
+    ],
+    [
+     "new Solution.Lot(1, 1, 1).parkAll(\"MOTORCYCLE\", \"MOTORCYCLE\", \"BUS\")",
+     "[S1, M1, L1]"
+    ],
+    [
+     "new Solution.Lot(2, 0, 1).parkAll(\"BUS\", \"BUS\", \"CAR\")",
+     "[L1, FULL, FULL]"
+    ],
+    [
+     "new Solution.Lot(0, 2, 0).parkAll(\"CAR\", \"CAR\", \"CAR\")",
+     "[M1, M2, FULL]"
+    ],
+    [
+     "new Solution.Lot(1, 1, 0).leave(\"S1\").free()",
+     "2"
+    ],
+    [
+     "((java.util.function.Supplier<String>) () -> { Solution.Lot lot = new Solution.Lot(0, 1, 1); lot.parkAll(\"CAR\", \"CAR\"); lot.leave(\"M1\"); return lot.park(\"CAR\"); }).get()",
+     "\"M1\""
+    ],
+    [
+     "((java.util.function.Supplier<Integer>) () -> { Solution.Lot lot = new Solution.Lot(2, 2, 2); lot.parkAll(\"BUS\", \"CAR\", \"MOTORCYCLE\"); return lot.free(); }).get()",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "event-replay",
+   "lang": "predict",
+   "codeLang": "java",
+   "title": {
+    "en": "Replaying domain events",
+    "es": "Reproducir eventos de dominio"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "import java.util.*;\n\npublic class Main {\n    sealed interface Event permits Borrowed, Returned {}\n    record Borrowed(String book, int due) implements Event {}\n    record Returned(String book, int day) implements Event {}\n\n    public static void main(String[] args) {\n        List<Event> events = List.of(new Borrowed(\"Dune\", 14), new Borrowed(\"Emma\", 10),\n                                     new Returned(\"Emma\", 12), new Returned(\"Dune\", 14));\n        Map<String, Integer> due = new TreeMap<>();\n        int fines = 0;\n        for (Event e : events) {\n            if (e instanceof Borrowed b) {\n                due.put(b.book(), b.due());\n            } else if (e instanceof Returned r) {\n                int late = r.day() - due.remove(r.book());\n                if (late > 0) fines += late * 25;\n                System.out.println(r.book() + \" late \" + Math.max(0, late));\n            }\n        }\n        System.out.println(\"fines \" + fines);\n        System.out.println(\"on loan \" + due);\n        System.out.println(events.get(0));\n    }\n}\n",
+   "starter": "",
+   "solution": "Emma late 2\nDune late 0\nfines 50\non loan {}\nBorrowed[book=Dune, due=14]\n",
+   "hint": {
+    "en": "Emma is due on day 10 and returned on day 12; Dune is due on day 14 and returned on day 14, so it is not late. `due.remove` takes the book off the loan map. Records print as `Name[field=value, ...]`.",
+    "es": "Emma vence el día 10 y se devuelve el día 12; Dune vence el día 14 y se devuelve el día 14, así que no está atrasado. `due.remove` saca el libro del mapa de préstamos. Los records se imprimen como `Nombre[campo=valor, ...]`."
+   }
+  },
+  {
+   "id": "directory-api",
+   "lang": "java",
+   "title": {
+    "en": "Optional or exception?",
+    "es": "¿Optional o excepción?"
+   },
+   "prompt": {
+    "en": "Design `Solution.Directory`. `add(email, name)` stores a person and returns `this`; an email without `@` throws `IllegalArgumentException(\"invalid email: EMAIL\")` and an email already present (ignoring case) throws `IllegalStateException(\"duplicate email: EMAIL\")`. Emails are stored in lower case. `find(email)` returns an `Optional<String>` with the name (ignoring case), empty when absent. `nameOf(email)` is for callers who KNOW the email exists: it returns the name or throws `NoSuchElementException(\"unknown email: EMAIL\")` (with the email in lower case). `emails()` returns an unmodifiable, sorted list.",
+    "es": "Diseña `Solution.Directory`. `add(email, name)` guarda a una persona y devuelve `this`; un email sin `@` lanza `IllegalArgumentException(\"invalid email: EMAIL\")` y un email ya presente (sin importar mayúsculas) lanza `IllegalStateException(\"duplicate email: EMAIL\")`. Los emails se guardan en minúsculas. `find(email)` devuelve un `Optional<String>` con el nombre (sin importar mayúsculas), vacío si no existe. `nameOf(email)` es para quien SABE que el email existe: devuelve el nombre o lanza `NoSuchElementException(\"unknown email: EMAIL\")` (con el email en minúsculas). `emails()` devuelve una lista ordenada y no modificable."
+   },
+   "starter": "import java.util.*;\n\nclass Solution {\n    static final class Directory {\n        Directory add(String email, String name) {\n            // your code\n            return this;\n        }\n\n        Optional<String> find(String email) { return null; }\n\n        String nameOf(String email) { return null; }\n\n        List<String> emails() { return new ArrayList<>(); }\n    }\n}\n",
+   "solution": "import java.util.*;\n\nclass Solution {\n    static final class Directory {\n        private final Map<String, String> people = new TreeMap<>();   // sorted by email\n\n        Directory add(String email, String name) {\n            if (!email.contains(\"@\")) throw new IllegalArgumentException(\"invalid email: \" + email);\n            String key = email.toLowerCase();\n            if (people.containsKey(key)) throw new IllegalStateException(\"duplicate email: \" + key);\n            people.put(key, name);\n            return this;\n        }\n\n        // A search that may find nothing: absence is a normal result.\n        Optional<String> find(String email) {\n            return Optional.ofNullable(people.get(email.toLowerCase()));\n        }\n\n        // The caller promises the email exists, so absence is a bug worth an exception.\n        String nameOf(String email) {\n            String key = email.toLowerCase();\n            return find(key).orElseThrow(() -> new NoSuchElementException(\"unknown email: \" + key));\n        }\n\n        List<String> emails() { return List.copyOf(people.keySet()); }   // a read-only snapshot\n    }\n}\n",
+   "hint": {
+    "en": "A `TreeMap<String, String>` keyed by the lower-case email keeps them sorted. `Optional.ofNullable(map.get(key))` builds the search result, and `orElseThrow(() -> new NoSuchElementException(...))` turns it into the strict version. `List.copyOf` returns an unmodifiable list.",
+    "es": "Un `TreeMap<String, String>` con el email en minúsculas como clave los mantiene ordenados. `Optional.ofNullable(map.get(clave))` arma el resultado de la búsqueda, y `orElseThrow(() -> new NoSuchElementException(...))` lo convierte en la versión estricta. `List.copyOf` devuelve una lista no modificable."
+   },
+   "tests": [
+    [
+     "new Solution.Directory().add(\"ana@x.com\", \"Ana\").find(\"ANA@X.com\")",
+     "Optional[Ana]"
+    ],
+    [
+     "new Solution.Directory().add(\"ana@x.com\", \"Ana\").find(\"ben@x.com\")",
+     "Optional.empty"
+    ],
+    [
+     "new Solution.Directory().add(\"Ben@X.com\", \"Ben\").nameOf(\"ben@x.com\")",
+     "\"Ben\""
+    ],
+    [
+     "new Solution.Directory().nameOf(\"Zed@x.com\")",
+     "java.util.NoSuchElementException: unknown email: zed@x.com"
+    ],
+    [
+     "new Solution.Directory().add(\"ana.x.com\", \"Ana\")",
+     "java.lang.IllegalArgumentException: invalid email: ana.x.com"
+    ],
+    [
+     "new Solution.Directory().add(\"ana@x.com\", \"Ana\").add(\"ANA@x.com\", \"Other\")",
+     "java.lang.IllegalStateException: duplicate email: ana@x.com"
+    ],
+    [
+     "new Solution.Directory().add(\"zoe@x.com\", \"Zoe\").add(\"ana@x.com\", \"Ana\").emails()",
+     "[ana@x.com, zoe@x.com]"
+    ],
+    [
+     "((java.util.function.Supplier<String>) () -> { try { new Solution.Directory().add(\"a@x.com\", \"A\").emails().add(\"hack\"); return \"modifiable\"; } catch (UnsupportedOperationException e) { return \"read-only\"; } }).get()",
+     "\"read-only\""
+    ]
+   ]
+  },
+  {
+   "id": "optional-chain",
+   "lang": "predict",
+   "codeLang": "java",
+   "title": {
+    "en": "Following an Optional",
+    "es": "Siguiendo un Optional"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "import java.util.*;\n\npublic class Main {\n    record User(String name, String city) {}\n\n    static final Map<String, User> USERS = new TreeMap<>(Map.of(\n        \"ana@x.com\", new User(\"Ana\", \"Lima\"),\n        \"ben@x.com\", new User(\"Ben\", null)));\n\n    static Optional<User> find(String email) { return Optional.ofNullable(USERS.get(email)); }\n\n    public static void main(String[] args) {\n        System.out.println(find(\"ana@x.com\").map(User::name).orElse(\"?\"));\n        System.out.println(find(\"zed@x.com\").map(User::name).orElse(\"?\"));\n        System.out.println(find(\"ben@x.com\").map(User::city).orElse(\"no city\"));\n        System.out.println(find(\"ana@x.com\").filter(u -> u.city().startsWith(\"Q\")).isPresent());\n        System.out.println(find(\"zed@x.com\"));\n        System.out.println(find(\"ana@x.com\").map(User::city));\n    }\n}\n",
+   "starter": "",
+   "solution": "Ana\n?\nno city\nfalse\nOptional.empty\nOptional[Lima]\n",
+   "hint": {
+    "en": "`map` returning `null` gives an empty Optional, so Ben's missing city becomes \"no city\". An empty Optional prints as `Optional.empty` and a present one as `Optional[value]`.",
+    "es": "`map` que devuelve `null` produce un Optional vacío, así que la ciudad faltante de Ben se vuelve \"no city\". Un Optional vacío se imprime como `Optional.empty` y uno con valor como `Optional[valor]`."
+   }
+  }
  ]
 }
