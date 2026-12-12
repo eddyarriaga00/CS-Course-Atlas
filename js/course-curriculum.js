@@ -910,6 +910,30 @@ window.COURSE_CURRICULUM = {
           "cmp-codegen"
         ]
       }
+    ],
+    "distributed-systems": [
+      {
+        "id": "ds-unit-foundations",
+        "title": {
+          "en": "Foundations and Replication",
+          "es": "Fundamentos y replicación"
+        },
+        "modules": [
+          "ds-foundations",
+          "ds-replication"
+        ]
+      },
+      {
+        "id": "ds-unit-coordination",
+        "title": {
+          "en": "Agreement and Scale",
+          "es": "Acuerdo y escala"
+        },
+        "modules": [
+          "ds-consensus",
+          "ds-scale"
+        ]
+      }
     ]
   },
   "modules": {
@@ -41108,6 +41132,1305 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Their reference counts stay at 1, but they are unreachable from the roots, so a tracing collector frees them.",
             "es": "Sus conteos de referencias se quedan en 1, pero no son alcanzables desde las raíces, así que un recolector por rastreo los libera."
+          }
+        }
+      ]
+    },
+    "ds-foundations": {
+      "minutes": 110,
+      "prerequisites": [
+        "net-transport",
+        "os-concurrency"
+      ],
+      "whyItMatters": {
+        "en": "Almost every service you use, from a chat app to a bank, runs on many machines that talk over a network. That buys scale, availability and low latency, but it also brings problems a single computer never has: messages get lost or delayed, machines fail independently, and there is no shared clock. This module builds the mental model the rest of the course depends on. Every example is a deterministic simulation in plain Python, with seeded delays and drops on a simulated clock, so you can rerun a failure as many times as you need to understand it.",
+        "es": "Casi todos los servicios que usas, desde una app de mensajería hasta un banco, corren en muchas máquinas que se comunican por una red. Eso da escala, disponibilidad y baja latencia, pero también trae problemas que una sola computadora nunca tiene: los mensajes se pierden o se retrasan, las máquinas fallan de forma independiente y no existe un reloj compartido. Este módulo construye el modelo mental del que depende el resto del curso. Cada ejemplo es una simulación determinista en Python puro, con retrasos y pérdidas sembradas sobre un reloj simulado, para que puedas repetir un fallo todas las veces que necesites hasta entenderlo."
+      },
+      "objectives": {
+        "en": [
+          "Explain why systems are distributed (scale, availability, latency) and estimate the availability gained by replicas.",
+          "Recognise the fallacies of distributed computing and explain why partial failure makes a timeout ambiguous.",
+          "Design a remote call with timeouts, exponential backoff with jitter and idempotency keys so that retries are safe.",
+          "Explain clock skew and assign Lamport timestamps to an event trace.",
+          "Use vector clocks to decide whether two events are causally ordered or concurrent."
+        ],
+        "es": [
+          "Explicar por qué los sistemas se distribuyen (escala, disponibilidad, latencia) y estimar la disponibilidad que aportan las réplicas.",
+          "Reconocer las falacias de la computación distribuida y explicar por qué un fallo parcial hace ambiguo un tiempo de espera agotado.",
+          "Diseñar una llamada remota con tiempos de espera, espera exponencial con variación aleatoria y claves de idempotencia para que los reintentos sean seguros.",
+          "Explicar el desfase de relojes y asignar marcas de tiempo de Lamport a una traza de eventos.",
+          "Usar relojes vectoriales para decidir si dos eventos están ordenados causalmente o son concurrentes."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "TCP, UDP, packet loss and round-trip time (Computer Networks: Transport Layer)",
+          "Threads, races and why shared state needs coordination (Operating Systems: Concurrency)",
+          "HTTP APIs and status codes (Backend & APIs)"
+        ],
+        "es": [
+          "TCP, UDP, pérdida de paquetes y tiempo de ida y vuelta (Redes de computadoras: Capa de transporte)",
+          "Hilos, condiciones de carrera y por qué el estado compartido necesita coordinación (Sistemas operativos: Concurrencia)",
+          "APIs HTTP y códigos de estado (Backend y APIs)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A distributed system is a set of machines that cooperate only by sending messages over an unreliable network; we accept that cost for scale, availability and latency.",
+          "The network loses, delays, duplicates and reorders messages, and nodes fail independently. A timeout tells you only that no reply arrived in time.",
+          "Retries are necessary but can repeat side effects; an idempotency key lets the server recognise a repeat and return the stored result.",
+          "Wall clocks drift and disagree, so ordering events by them can lose writes. Lamport clocks give an order consistent with causality.",
+          "Vector clocks capture causality exactly: V < W means happened-before; if neither dominates, the events are concurrent."
+        ],
+        "es": [
+          "Un sistema distribuido es un conjunto de máquinas que cooperan solo enviándose mensajes por una red poco confiable; aceptamos ese costo a cambio de escala, disponibilidad y latencia.",
+          "La red pierde, retrasa, duplica y desordena mensajes, y los nodos fallan de forma independiente. Un tiempo de espera agotado solo te dice que no llegó respuesta a tiempo.",
+          "Los reintentos son necesarios pero pueden repetir efectos secundarios; una clave de idempotencia permite que el servidor reconozca una repetición y devuelva el resultado guardado.",
+          "Los relojes de pared se desvían y no coinciden, así que ordenar eventos con ellos puede perder escrituras. Los relojes de Lamport dan un orden coherente con la causalidad.",
+          "Los relojes vectoriales capturan la causalidad con exactitud: V < W significa que ocurrió antes; si ninguno domina al otro, los eventos son concurrentes."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Treating a timeout as proof that the remote action did not happen, then retrying a non-idempotent operation such as a payment.",
+          "Retrying immediately and forever: without backoff and jitter, thousands of clients retry in lockstep and keep an overloaded service down.",
+          "Using wall-clock timestamps from different machines to decide which write is newer.",
+          "Reading 'Lamport timestamp of a < Lamport timestamp of b' as 'a happened before b'; it may just mean they are concurrent."
+        ],
+        "es": [
+          "Tomar un tiempo de espera agotado como prueba de que la acción remota no ocurrió, y luego reintentar una operación no idempotente como un pago.",
+          "Reintentar de inmediato y para siempre: sin espera exponencial ni variación aleatoria, miles de clientes reintentan al mismo tiempo y mantienen caído un servicio sobrecargado.",
+          "Usar marcas de tiempo de relojes de pared de distintas máquinas para decidir qué escritura es más nueva.",
+          "Leer 'la marca de Lamport de a es menor que la de b' como 'a ocurrió antes que b'; puede que solo sean concurrentes."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: change the seed and drop rate in the main simulation and predict, before running, how many attempts the client will need.",
+          "Core: add a maximum total deadline to the retrying client so it gives up after 50 simulated time units, whatever the attempt count.",
+          "Core: extend the Lamport example so every log line also shows a vector clock, and mark the pairs of events that are concurrent.",
+          "Stretch: make the server forget idempotency keys older than 30 time units and find a seed where a very late retry is applied twice."
+        ],
+        "es": [
+          "Calentamiento: cambia la semilla y la tasa de pérdida en la simulación principal y predice, antes de ejecutar, cuántos intentos necesitará el cliente.",
+          "Básico: agrega al cliente que reintenta un plazo total máximo para que se rinda después de 50 unidades de tiempo simulado, sin importar el número de intentos.",
+          "Básico: amplía el ejemplo de Lamport para que cada línea muestre también un reloj vectorial, y marca los pares de eventos que son concurrentes.",
+          "Reto: haz que el servidor olvide las claves de idempotencia con más de 30 unidades de tiempo y encuentra una semilla en la que un reintento muy tardío se aplique dos veces."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Your request to a remote service times out. List the possible explanations and say what you can safely conclude.",
+          "Why is it safe to retry a request that carries an idempotency key, and what must the server store to make it so?",
+          "Two events have vector clocks [2,1,0] and [1,2,0]. How are they related, and what would Lamport clocks alone have told you?"
+        ],
+        "es": [
+          "Tu solicitud a un servicio remoto agota el tiempo de espera. Enumera las posibles explicaciones y di qué puedes concluir con seguridad.",
+          "¿Por qué es seguro reintentar una solicitud que lleva una clave de idempotencia, y qué debe guardar el servidor para que lo sea?",
+          "Dos eventos tienen relojes vectoriales [2,1,0] y [1,2,0]. ¿Qué relación tienen y qué te habrían dicho solo los relojes de Lamport?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "What Is a Distributed System",
+            "es": "Qué es un sistema distribuido"
+          },
+          "definition": {
+            "en": "Several computers that cooperate on one task and communicate only by passing messages over a network, with no shared memory and no shared clock. Built for scale, fault tolerance (availability) and lower latency by placing data near users.",
+            "es": "Varias computadoras que cooperan en una tarea y se comunican solo enviándose mensajes por una red, sin memoria compartida ni reloj compartido. Se construyen para escalar, tolerar fallos (disponibilidad) y reducir la latencia al poner los datos cerca de los usuarios."
+          }
+        },
+        {
+          "term": {
+            "en": "The Fallacies of Distributed Computing",
+            "es": "Las falacias de la computación distribuida"
+          },
+          "definition": {
+            "en": "Eight false assumptions newcomers make, starting with 'the network is reliable', 'latency is zero' and 'bandwidth is infinite'. Real networks lose, delay and reorder messages, and parts of a system fail while others keep running (partial failure).",
+            "es": "Ocho suposiciones falsas que hacen los principiantes, empezando por 'la red es confiable', 'la latencia es cero' y 'el ancho de banda es infinito'. Las redes reales pierden, retrasan y desordenan mensajes, y partes de un sistema fallan mientras otras siguen funcionando (fallo parcial)."
+          }
+        },
+        {
+          "term": {
+            "en": "RPC, Timeouts and Retries",
+            "es": "RPC, tiempos de espera y reintentos"
+          },
+          "definition": {
+            "en": "A remote procedure call makes a network request look like a function call. Because a reply may never come, the caller sets a timeout and retries with exponential backoff and jitter; an idempotency key makes those retries safe.",
+            "es": "Una llamada a procedimiento remoto hace que una solicitud por la red parezca una llamada a función. Como la respuesta puede no llegar nunca, quien llama fija un tiempo de espera y reintenta con espera exponencial y variación aleatoria; una clave de idempotencia hace seguros esos reintentos."
+          }
+        },
+        {
+          "term": {
+            "en": "Time and Lamport Clocks",
+            "es": "El tiempo y los relojes de Lamport"
+          },
+          "definition": {
+            "en": "Physical clocks drift and are only roughly synchronised (clock skew). A Lamport clock is a counter each process increments on every event and sets to max(local, received) + 1 on receive, so causally related events get increasing timestamps.",
+            "es": "Los relojes físicos se desvían y solo están sincronizados de forma aproximada (desfase de relojes). Un reloj de Lamport es un contador que cada proceso incrementa en cada evento y que al recibir pasa a max(local, recibido) + 1, de modo que los eventos relacionados causalmente reciben marcas crecientes."
+          }
+        },
+        {
+          "term": {
+            "en": "Vector Clocks and Causality",
+            "es": "Relojes vectoriales y causalidad"
+          },
+          "definition": {
+            "en": "A vector of counters, one per process, merged element-wise with max on receive. Event a happened before b exactly when a's vector is less than or equal to b's in every position and different; otherwise, if neither dominates, they are concurrent.",
+            "es": "Un vector de contadores, uno por proceso, que se combina posición por posición con el máximo al recibir. El evento a ocurrió antes que b exactamente cuando el vector de a es menor o igual que el de b en todas las posiciones y distinto; si ninguno domina al otro, son concurrentes."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Martin Kleppmann: Distributed Systems lecture notes (University of Cambridge, free PDF)",
+            "es": "Martin Kleppmann: apuntes del curso Distributed Systems (Universidad de Cambridge, PDF gratuito, en inglés)"
+          },
+          "url": "https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/dist-sys-notes.pdf"
+        },
+        {
+          "label": {
+            "en": "Leslie Lamport: Time, Clocks, and the Ordering of Events in a Distributed System (1978)",
+            "es": "Leslie Lamport: Time, Clocks, and the Ordering of Events in a Distributed System (1978, en inglés)"
+          },
+          "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf"
+        },
+        {
+          "label": {
+            "en": "Stripe documentation: Idempotent requests",
+            "es": "Documentación de Stripe: solicitudes idempotentes (en inglés)"
+          },
+          "url": "https://docs.stripe.com/api/idempotent_requests"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A client's payment request times out after 2 seconds. What can it conclude?",
+            "es": "La solicitud de pago de un cliente agota el tiempo de espera a los 2 segundos. ¿Qué puede concluir?"
+          },
+          "options": {
+            "en": [
+              "The payment was not made",
+              "The payment was made but the reply was lost",
+              "It does not know whether the payment was made",
+              "The server has crashed"
+            ],
+            "es": [
+              "El pago no se hizo",
+              "El pago se hizo pero la respuesta se perdió",
+              "No sabe si el pago se hizo",
+              "El servidor se cayó"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A lost request, a crash, a slow server and a lost reply all look the same to the caller. A timeout only says no reply arrived in time.",
+            "es": "Una solicitud perdida, una caída, un servidor lento y una respuesta perdida se ven igual para quien llama. Un tiempo de espera agotado solo dice que no llegó respuesta a tiempo."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do retry loops add random jitter to exponential backoff?",
+            "es": "¿Por qué los ciclos de reintento agregan variación aleatoria a la espera exponencial?"
+          },
+          "options": {
+            "en": [
+              "To make each retry faster",
+              "So that many clients that failed together do not retry at the same instant",
+              "Because timers in Python are inaccurate",
+              "To guarantee exactly-once delivery"
+            ],
+            "es": [
+              "Para que cada reintento sea más rápido",
+              "Para que muchos clientes que fallaron juntos no reintenten en el mismo instante",
+              "Porque los temporizadores de Python son imprecisos",
+              "Para garantizar la entrega exactamente una vez"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Without jitter, clients that failed at the same moment retry in synchronised waves and can keep an overloaded service down. Jitter spreads them out.",
+            "es": "Sin variación, los clientes que fallaron en el mismo momento reintentan en oleadas sincronizadas y pueden mantener caído un servicio sobrecargado. La variación los reparte en el tiempo."
+          }
+        },
+        {
+          "question": {
+            "en": "Which operation is naturally idempotent?",
+            "es": "¿Qué operación es idempotente por naturaleza?"
+          },
+          "options": {
+            "en": [
+              "`balance = balance - 30`",
+              "`append(order)` to a list",
+              "`set email = 'ana@example.com'`",
+              "`counter += 1`"
+            ],
+            "es": [
+              "`balance = balance - 30`",
+              "`append(order)` a una lista",
+              "`set email = 'ana@example.com'`",
+              "`counter += 1`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Setting a field to a fixed value has the same result whether it runs once or five times. The others change state again on every repetition.",
+            "es": "Asignar un valor fijo a un campo da el mismo resultado si se ejecuta una vez o cinco. Las demás cambian el estado otra vez en cada repetición."
+          }
+        },
+        {
+          "question": {
+            "en": "Process P has Lamport clock 4 and receives a message stamped 9. What is its clock after the receive event?",
+            "es": "El proceso P tiene reloj de Lamport 4 y recibe un mensaje con marca 9. ¿Cuál es su reloj después del evento de recepción?"
+          },
+          "options": {
+            "en": [
+              "5",
+              "9",
+              "10",
+              "13"
+            ],
+            "es": [
+              "5",
+              "9",
+              "10",
+              "13"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "On receive the clock becomes max(local, received) + 1 = max(4, 9) + 1 = 10.",
+            "es": "Al recibir, el reloj pasa a max(local, recibido) + 1 = max(4, 9) + 1 = 10."
+          }
+        },
+        {
+          "question": {
+            "en": "Vector clocks [1,3,0] and [2,3,1] belong to events a and b. Which is true?",
+            "es": "Los relojes vectoriales [1,3,0] y [2,3,1] pertenecen a los eventos a y b. ¿Qué es verdad?"
+          },
+          "options": {
+            "en": [
+              "a happened before b",
+              "b happened before a",
+              "a and b are concurrent",
+              "They are the same event"
+            ],
+            "es": [
+              "a ocurrió antes que b",
+              "b ocurrió antes que a",
+              "a y b son concurrentes",
+              "Son el mismo evento"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Every entry of a is less than or equal to the matching entry of b, and they differ, so a happened before b.",
+            "es": "Cada posición de a es menor o igual que la de b y los vectores son distintos, así que a ocurrió antes que b."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is last-writer-wins by wall-clock timestamp risky across machines?",
+            "es": "¿Por qué es riesgoso usar 'gana el último en escribir' con relojes de pared entre máquinas?"
+          },
+          "options": {
+            "en": [
+              "Timestamps take too much storage",
+              "Clock skew can make a later write look older, so it is silently discarded",
+              "Wall clocks never go backwards",
+              "It needs a majority of nodes to agree"
+            ],
+            "es": [
+              "Las marcas de tiempo ocupan demasiado espacio",
+              "El desfase de relojes puede hacer que una escritura posterior parezca más vieja y se descarte en silencio",
+              "Los relojes de pared nunca retroceden",
+              "Necesita que una mayoría de nodos esté de acuerdo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If the second writer's clock runs behind, its newer write gets a smaller timestamp and loses. Clocks can even jump backwards after synchronisation.",
+            "es": "Si el reloj del segundo escritor va atrasado, su escritura más nueva recibe una marca menor y pierde. Los relojes incluso pueden saltar hacia atrás al sincronizarse."
+          }
+        }
+      ]
+    },
+    "ds-replication": {
+      "minutes": 115,
+      "prerequisites": [
+        "ds-foundations"
+      ],
+      "whyItMatters": {
+        "en": "Replication is the first tool every distributed system reaches for: copies on several machines survive crashes, serve reads closer to users and spread load. The price is that copies can disagree. Whether a user sees their own update, whether two users see the same balance, and whether a system keeps answering during a network partition are all consequences of how replication is designed. This module gives you the vocabulary (lag, consistency models, quorums, CAP) and the techniques to make those trade-offs on purpose instead of by accident.",
+        "es": "La replicación es la primera herramienta que usa cualquier sistema distribuido: las copias en varias máquinas sobreviven a caídas, atienden lecturas más cerca de los usuarios y reparten la carga. El precio es que las copias pueden no coincidir. Que un usuario vea su propia actualización, que dos usuarios vean el mismo saldo y que un sistema siga respondiendo durante una partición de red son consecuencias de cómo se diseña la replicación. Este módulo te da el vocabulario (retraso, modelos de consistencia, quórums, CAP) y las técnicas para tomar esas decisiones a propósito y no por accidente."
+      },
+      "objectives": {
+        "en": [
+          "Describe leader-follower replication, compare synchronous and asynchronous modes, and explain how lag causes stale reads and lost writes on failover.",
+          "Distinguish linearizable (strong) consistency from eventual consistency and recognise read-your-writes and monotonic-read anomalies.",
+          "Choose N, R and W for a quorum system and prove when reads are guaranteed to see the latest write.",
+          "State the CAP theorem precisely and use PACELC to describe the latency-consistency trade-off without partitions.",
+          "Resolve concurrent updates with last-writer-wins and with a G-counter CRDT, and explain why CRDT merges converge."
+        ],
+        "es": [
+          "Describir la replicación líder-seguidor, comparar los modos síncrono y asíncrono, y explicar cómo el retraso causa lecturas obsoletas y escrituras perdidas al cambiar de líder.",
+          "Distinguir la consistencia linealizable (fuerte) de la consistencia eventual y reconocer las anomalías de lectura de tus propias escrituras y de lecturas monótonas.",
+          "Elegir N, R y W para un sistema de quórum y demostrar cuándo las lecturas tienen garantizado ver la última escritura.",
+          "Enunciar con precisión el teorema CAP y usar PACELC para describir el compromiso entre latencia y consistencia cuando no hay particiones.",
+          "Resolver actualizaciones concurrentes con 'gana el último en escribir' y con un CRDT G-counter, y explicar por qué las combinaciones de los CRDT convergen."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Simulated networks, timeouts and idempotency (Why Distributed Systems Are Hard)",
+          "Lamport and vector clocks (Why Distributed Systems Are Hard)",
+          "Databases behind an API, reads and writes (Backend & APIs)"
+        ],
+        "es": [
+          "Redes simuladas, tiempos de espera e idempotencia (Por qué los sistemas distribuidos son difíciles)",
+          "Relojes de Lamport y vectoriales (Por qué los sistemas distribuidos son difíciles)",
+          "Bases de datos detrás de una API, lecturas y escrituras (Backend y APIs)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A leader orders all writes in a log and followers apply it in order. Asynchronous replication is fast but loses acknowledged writes when an out-of-date follower is promoted.",
+          "Linearizability means the system behaves like a single copy: once a write is acknowledged, every later read returns it. Eventual consistency only promises that replicas converge if writes stop.",
+          "With N replicas, W write acks and R read replies, R + W > N guarantees that every read quorum overlaps every write quorum.",
+          "CAP: during a network partition you must choose between consistency and availability. PACELC adds that even without partitions you trade latency for consistency.",
+          "Last-writer-wins silently discards concurrent updates. CRDTs such as the G-counter merge with an operation that is commutative, associative and idempotent, so all replicas converge."
+        ],
+        "es": [
+          "Un líder ordena todas las escrituras en un registro y los seguidores lo aplican en orden. La replicación asíncrona es rápida pero pierde escrituras confirmadas cuando se promueve a un seguidor desactualizado.",
+          "Linealizable significa que el sistema se comporta como una sola copia: una vez confirmada una escritura, toda lectura posterior la devuelve. La consistencia eventual solo promete que las réplicas convergen si las escrituras se detienen.",
+          "Con N réplicas, W confirmaciones de escritura y R respuestas de lectura, R + W > N garantiza que todo quórum de lectura se cruce con todo quórum de escritura.",
+          "CAP: durante una partición de red debes elegir entre consistencia y disponibilidad. PACELC agrega que, aun sin particiones, cambias latencia por consistencia.",
+          "'Gana el último en escribir' descarta en silencio las actualizaciones concurrentes. Los CRDT como el G-counter se combinan con una operación conmutativa, asociativa e idempotente, así que todas las réplicas convergen."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reading from a random follower right after writing to the leader and showing the user their old data.",
+          "Applying replicated writes in arrival order instead of log order, so an old value overwrites a newer one.",
+          "Believing that R + W > N alone gives linearizability; concurrent writes, sloppy quorums and failed partial writes can still return surprising results.",
+          "Saying a system 'chooses two of C, A and P'. Partitions are not optional; the choice is what to do when one happens."
+        ],
+        "es": [
+          "Leer de un seguidor al azar justo después de escribir en el líder y mostrarle al usuario sus datos viejos.",
+          "Aplicar las escrituras replicadas en el orden en que llegan en lugar del orden del registro, de modo que un valor viejo sobrescribe uno más nuevo.",
+          "Creer que R + W > N por sí solo da linealizabilidad; las escrituras concurrentes, los quórums flexibles y las escrituras parciales fallidas aún pueden devolver resultados sorprendentes.",
+          "Decir que un sistema 'elige dos de C, A y P'. Las particiones no son opcionales; la decisión es qué hacer cuando ocurre una."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: change the follower lags in the main simulation so that both followers are slow, and predict which reads return stale data.",
+          "Core: add monotonic reads to the main client by remembering the highest log position it has read and never reading from a replica behind it.",
+          "Core: extend the quorum example to N = 5 and list every (R, W) pair that tolerates two failed nodes for both reads and writes.",
+          "Stretch: implement a PN-counter (two G-counters, one for increments and one for decrements) and show that it converges under any merge order."
+        ],
+        "es": [
+          "Calentamiento: cambia los retrasos de los seguidores en la simulación principal para que ambos sean lentos, y predice qué lecturas devuelven datos obsoletos.",
+          "Básico: agrega lecturas monótonas al cliente principal recordando la posición más alta del registro que ya leyó y sin leer nunca de una réplica que esté por detrás.",
+          "Básico: amplía el ejemplo de quórum a N = 5 y enumera cada par (R, W) que tolera dos nodos caídos tanto en lecturas como en escrituras.",
+          "Reto: implementa un PN-counter (dos G-counters, uno para incrementos y otro para decrementos) y muestra que converge con cualquier orden de combinación."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A user updates their profile and immediately reloads the page, but sees the old version. Explain why, and give two ways to fix it.",
+          "With N = 3, why does W = 2 and R = 2 guarantee that a read sees the latest acknowledged write, while W = 1 and R = 1 does not?",
+          "Why does a G-counter keep one slot per replica instead of a single shared number?"
+        ],
+        "es": [
+          "Un usuario actualiza su perfil y recarga la página de inmediato, pero ve la versión vieja. Explica por qué y da dos formas de arreglarlo.",
+          "Con N = 3, ¿por qué W = 2 y R = 2 garantiza que una lectura vea la última escritura confirmada, mientras que W = 1 y R = 1 no?",
+          "¿Por qué un G-counter guarda un espacio por réplica en lugar de un solo número compartido?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Leader-Follower Replication",
+            "es": "Replicación líder-seguidor"
+          },
+          "definition": {
+            "en": "One replica, the leader, accepts all writes and appends them to a log; followers copy the log and apply it in order and can serve reads. Replication can be synchronous (wait for followers), asynchronous (do not wait) or semi-synchronous (wait for one).",
+            "es": "Una réplica, el líder, acepta todas las escrituras y las agrega a un registro; los seguidores copian el registro, lo aplican en orden y pueden atender lecturas. La replicación puede ser síncrona (espera a los seguidores), asíncrona (no espera) o semisíncrona (espera a uno)."
+          }
+        },
+        {
+          "term": {
+            "en": "Consistency Models",
+            "es": "Modelos de consistencia"
+          },
+          "definition": {
+            "en": "Contracts about what reads may return. Linearizability (strong consistency) makes replicas look like one copy with operations in real-time order; eventual consistency only guarantees convergence when writes stop. Session guarantees such as read-your-writes and monotonic reads sit in between.",
+            "es": "Contratos sobre lo que pueden devolver las lecturas. La linealizabilidad (consistencia fuerte) hace que las réplicas parezcan una sola copia con las operaciones en orden de tiempo real; la consistencia eventual solo garantiza que convergen cuando paran las escrituras. Las garantías de sesión, como leer tus propias escrituras y las lecturas monótonas, quedan en medio."
+          }
+        },
+        {
+          "term": {
+            "en": "Quorums",
+            "es": "Quórums"
+          },
+          "definition": {
+            "en": "With N replicas, a write succeeds after W acknowledgements and a read collects R replies. If R + W > N, every read set overlaps every write set, so at least one reply carries the latest version, chosen by comparing version numbers.",
+            "es": "Con N réplicas, una escritura tiene éxito tras W confirmaciones y una lectura reúne R respuestas. Si R + W > N, todo conjunto de lectura se cruza con todo conjunto de escritura, así que al menos una respuesta trae la última versión, que se elige comparando números de versión."
+          }
+        },
+        {
+          "term": {
+            "en": "CAP and PACELC",
+            "es": "CAP y PACELC"
+          },
+          "definition": {
+            "en": "CAP: if the network partitions (P), a replicated system must give up either consistency (C, linearizability) or availability (A, every request answered). PACELC: if Partitioned choose A or C, Else choose lower Latency or Consistency.",
+            "es": "CAP: si la red se particiona (P), un sistema replicado debe renunciar a la consistencia (C, linealizabilidad) o a la disponibilidad (A, responder toda solicitud). PACELC: si hay Partición elige A o C; si no (Else), elige menor Latencia o Consistencia."
+          }
+        },
+        {
+          "term": {
+            "en": "Conflict Resolution and CRDTs",
+            "es": "Resolución de conflictos y CRDT"
+          },
+          "definition": {
+            "en": "When replicas accept concurrent writes they must reconcile them. Last-writer-wins keeps the value with the highest timestamp and drops the rest. A CRDT (conflict-free replicated data type) defines a merge that is commutative, associative and idempotent, so replicas converge without losing updates.",
+            "es": "Cuando las réplicas aceptan escrituras concurrentes deben conciliarlas. 'Gana el último en escribir' conserva el valor con la marca de tiempo más alta y descarta el resto. Un CRDT (tipo de dato replicado sin conflictos) define una combinación conmutativa, asociativa e idempotente, así que las réplicas convergen sin perder actualizaciones."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Martin Kleppmann: Distributed Systems lecture notes, sections 5 and 7 (free PDF)",
+            "es": "Martin Kleppmann: apuntes de Distributed Systems, secciones 5 y 7 (PDF gratuito, en inglés)"
+          },
+          "url": "https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/dist-sys-notes.pdf"
+        },
+        {
+          "label": {
+            "en": "Jepsen: Consistency Models (a map of models with definitions)",
+            "es": "Jepsen: Consistency Models (un mapa de modelos con definiciones, en inglés)"
+          },
+          "url": "https://jepsen.io/consistency"
+        },
+        {
+          "label": {
+            "en": "crdt.tech: resources and papers on CRDTs",
+            "es": "crdt.tech: recursos y artículos sobre CRDT (en inglés)"
+          },
+          "url": "https://crdt.tech/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "The leader acknowledges a write and crashes before any follower receives it. With asynchronous replication, what happens when a follower is promoted?",
+            "es": "El líder confirma una escritura y se cae antes de que algún seguidor la reciba. Con replicación asíncrona, ¿qué pasa cuando se promueve a un seguidor?"
+          },
+          "options": {
+            "en": [
+              "The write is recovered from the client",
+              "The acknowledged write is lost",
+              "The new leader blocks until the old one returns",
+              "Nothing, followers always have every write"
+            ],
+            "es": [
+              "La escritura se recupera desde el cliente",
+              "La escritura confirmada se pierde",
+              "El nuevo líder se bloquea hasta que vuelva el anterior",
+              "Nada, los seguidores siempre tienen todas las escrituras"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Asynchronous replication acknowledges before followers confirm, so writes that were never replicated disappear on failover.",
+            "es": "La replicación asíncrona confirma antes de que los seguidores respondan, así que las escrituras que nunca se replicaron desaparecen al cambiar de líder."
+          }
+        },
+        {
+          "question": {
+            "en": "A user sees a new comment, refreshes, and the comment is gone, then it comes back. Which guarantee is violated?",
+            "es": "Un usuario ve un comentario nuevo, recarga y el comentario desaparece; luego vuelve. ¿Qué garantía se viola?"
+          },
+          "options": {
+            "en": [
+              "Atomicity",
+              "Monotonic reads",
+              "Durability",
+              "Partition tolerance"
+            ],
+            "es": [
+              "Atomicidad",
+              "Lecturas monótonas",
+              "Durabilidad",
+              "Tolerancia a particiones"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Monotonic reads promise that once you have seen a value you never see an older one. Reading first from an up-to-date replica and then from a lagging one breaks it.",
+            "es": "Las lecturas monótonas prometen que, una vez que viste un valor, nunca verás uno más viejo. Leer primero de una réplica al día y luego de una atrasada lo rompe."
+          }
+        },
+        {
+          "question": {
+            "en": "With N = 5 replicas, which choice guarantees that reads overlap writes?",
+            "es": "Con N = 5 réplicas, ¿qué elección garantiza que las lecturas se crucen con las escrituras?"
+          },
+          "options": {
+            "en": [
+              "W = 2, R = 2",
+              "W = 3, R = 2",
+              "W = 3, R = 3",
+              "W = 1, R = 4"
+            ],
+            "es": [
+              "W = 2, R = 2",
+              "W = 3, R = 2",
+              "W = 3, R = 3",
+              "W = 1, R = 4"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Overlap needs R + W > N, that is more than 5. Only 3 + 3 = 6 qualifies; the others sum to 4 or 5.",
+            "es": "El cruce necesita R + W > N, es decir, más de 5. Solo 3 + 3 = 6 cumple; las demás suman 4 o 5."
+          }
+        },
+        {
+          "question": {
+            "en": "During a network partition, a CP system typically...",
+            "es": "Durante una partición de red, un sistema CP normalmente..."
+          },
+          "options": {
+            "en": [
+              "Accepts writes on both sides and merges later",
+              "Rejects or delays requests on the side that cannot reach a majority",
+              "Stops replicating forever",
+              "Switches to last-writer-wins"
+            ],
+            "es": [
+              "Acepta escrituras en ambos lados y las combina después",
+              "Rechaza o retrasa las solicitudes en el lado que no alcanza una mayoría",
+              "Deja de replicar para siempre",
+              "Cambia a 'gana el último en escribir'"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Choosing consistency means refusing to answer when it cannot be sure the answer is up to date, which sacrifices availability on the minority side.",
+            "es": "Elegir consistencia significa negarse a responder cuando no puede estar seguro de que la respuesta está al día, lo que sacrifica disponibilidad en el lado minoritario."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the 'ELC' part of PACELC describe?",
+            "es": "¿Qué describe la parte 'ELC' de PACELC?"
+          },
+          "options": {
+            "en": [
+              "How to detect a partition",
+              "That without a partition you still trade latency against consistency",
+              "That eventual consistency is always low latency",
+              "The election of a leader"
+            ],
+            "es": [
+              "Cómo detectar una partición",
+              "Que sin partición igual cambias latencia por consistencia",
+              "Que la consistencia eventual siempre tiene baja latencia",
+              "La elección de un líder"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Else (no partition), a strongly consistent write must wait for remote replicas, which costs latency; a fast local answer may be stale.",
+            "es": "Si no (sin partición), una escritura con consistencia fuerte debe esperar a réplicas remotas, lo que cuesta latencia; una respuesta local rápida puede estar desactualizada."
+          }
+        },
+        {
+          "question": {
+            "en": "Replica A's G-counter has slots {A: 4, B: 1} and replica B's has {A: 2, B: 3}. What is the merged counter value?",
+            "es": "El G-counter de la réplica A tiene los espacios {A: 4, B: 1} y el de la réplica B tiene {A: 2, B: 3}. ¿Cuál es el valor del contador combinado?"
+          },
+          "options": {
+            "en": [
+              "5",
+              "7",
+              "10",
+              "4"
+            ],
+            "es": [
+              "5",
+              "7",
+              "10",
+              "4"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Merge takes the max per slot: {A: 4, B: 3}. The value is the sum, 4 + 3 = 7.",
+            "es": "La combinación toma el máximo por espacio: {A: 4, B: 3}. El valor es la suma, 4 + 3 = 7."
+          }
+        }
+      ]
+    },
+    "ds-consensus": {
+      "minutes": 125,
+      "prerequisites": [
+        "ds-replication"
+      ],
+      "whyItMatters": {
+        "en": "Leader-follower replication needs exactly one leader, a lock service must never hand the same lock to two clients, and a transaction across services must commit everywhere or nowhere. All of these are agreement problems, and they are hard because a node cannot tell a crashed peer from a slow one. Consensus algorithms such as Raft solve agreement with majorities and terms, and they run inside etcd, ZooKeeper, Consul and many databases. This module builds a working (simplified) Raft cluster and the coordination tools around it, so the guarantees and the failure modes are concrete.",
+        "es": "La replicación líder-seguidor necesita exactamente un líder, un servicio de candados nunca debe darle el mismo candado a dos clientes, y una transacción entre servicios debe confirmarse en todos lados o en ninguno. Todos son problemas de acuerdo, y son difíciles porque un nodo no puede distinguir un par caído de uno lento. Los algoritmos de consenso como Raft resuelven el acuerdo con mayorías y términos, y funcionan dentro de etcd, ZooKeeper, Consul y muchas bases de datos. Este módulo construye un clúster Raft funcional (simplificado) y las herramientas de coordinación a su alrededor, para que las garantías y los modos de fallo se vuelvan concretos."
+      },
+      "objectives": {
+        "en": [
+          "Build a heartbeat failure detector and explain the trade-off between false suspicion and detection time.",
+          "Run a bully election and explain how Raft uses terms, randomized timeouts and majority votes to elect at most one leader per term.",
+          "Trace Raft log replication, including the consistency check that repairs a diverged follower and the rule for advancing the commit index.",
+          "Execute two-phase commit, explain why participants vote before the decision, and show how a coordinator crash blocks them.",
+          "Use leases and fencing tokens so that a paused client holding an expired lock cannot corrupt shared data."
+        ],
+        "es": [
+          "Construir un detector de fallos con latidos y explicar el compromiso entre sospechas falsas y tiempo de detección.",
+          "Ejecutar una elección con el algoritmo del matón y explicar cómo Raft usa términos, tiempos de espera aleatorios y votos de mayoría para elegir como máximo un líder por término.",
+          "Seguir la replicación del registro de Raft, incluida la comprobación de consistencia que repara a un seguidor divergente y la regla para avanzar el índice de commit.",
+          "Ejecutar un commit en dos fases, explicar por qué los participantes votan antes de la decisión y mostrar cómo una caída del coordinador los bloquea.",
+          "Usar arrendamientos y tokens de cercado para que un cliente pausado con un candado vencido no pueda corromper los datos compartidos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Event-queue simulations, timeouts and partial failure (Why Distributed Systems Are Hard)",
+          "Leader-follower replication, logs and majorities (Replication and Consistency)",
+          "Locks and mutual exclusion on one machine (Operating Systems: Concurrency)"
+        ],
+        "es": [
+          "Simulaciones con cola de eventos, tiempos de espera y fallos parciales (Por qué los sistemas distribuidos son difíciles)",
+          "Replicación líder-seguidor, registros y mayorías (Replicación y consistencia)",
+          "Candados y exclusión mutua en una sola máquina (Sistemas operativos: Concurrencia)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Failure detectors are timeouts in disguise: short ones suspect healthy nodes, long ones react slowly. Correct algorithms must tolerate wrong suspicions.",
+          "Raft elects a leader per term: a candidate needs votes from a majority, each node votes once per term, and any message with a higher term makes the receiver step down.",
+          "The leader replicates its log with a (prevIndex, prevTerm) check; a follower that disagrees rejects, the leader backs up, and the follower's conflicting suffix is overwritten.",
+          "An entry is committed once a majority stores it and it belongs to the leader's current term; committed entries are never lost because any future leader must have them.",
+          "Two-phase commit is atomic but blocking. Leases expire on their own, and fencing tokens make the storage itself reject writes from a stale lock holder."
+        ],
+        "es": [
+          "Los detectores de fallos son tiempos de espera disfrazados: los cortos sospechan de nodos sanos y los largos reaccionan lento. Los algoritmos correctos deben tolerar sospechas equivocadas.",
+          "Raft elige un líder por término: un candidato necesita votos de una mayoría, cada nodo vota una vez por término y cualquier mensaje con un término mayor hace que quien lo recibe deje su papel.",
+          "El líder replica su registro con una comprobación (prevIndex, prevTerm); un seguidor que no coincide rechaza, el líder retrocede y el sufijo en conflicto del seguidor se sobrescribe.",
+          "Una entrada queda confirmada cuando una mayoría la guarda y pertenece al término actual del líder; las entradas confirmadas nunca se pierden porque cualquier líder futuro debe tenerlas.",
+          "El commit en dos fases es atómico pero bloqueante. Los arrendamientos vencen solos, y los tokens de cercado hacen que el propio almacenamiento rechace las escrituras de quien tiene un candado vencido."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using the same election timeout on every node, so candidates keep splitting the vote; Raft randomizes the timeout for this reason.",
+          "Counting a vote majority out of the nodes that are currently up instead of out of the whole cluster, which allows two leaders after a partition.",
+          "Committing an entry from an earlier term just because it is now on a majority; Raft only commits current-term entries directly.",
+          "Trusting a lock because 'I acquired it a moment ago'. A GC pause or a slow network can outlast the lease without the client noticing."
+        ],
+        "es": [
+          "Usar el mismo tiempo de espera de elección en todos los nodos, de modo que los candidatos dividen el voto una y otra vez; por eso Raft lo hace aleatorio.",
+          "Contar la mayoría de votos sobre los nodos que están activos en lugar de sobre el clúster completo, lo que permite dos líderes después de una partición.",
+          "Confirmar una entrada de un término anterior solo porque ahora está en una mayoría; Raft solo confirma directamente entradas del término actual.",
+          "Confiar en un candado porque 'lo obtuve hace un momento'. Una pausa del recolector de basura o una red lenta pueden durar más que el arrendamiento sin que el cliente lo note."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: change the seed of the Raft simulation until you find a split vote, and follow how the next randomized timeout resolves it.",
+          "Core: crash a follower instead of the leader in the main program and check that commits continue with 4 of 5 nodes, then crash a second one and see them stop.",
+          "Core: add a phi-accrual style detector to the failure-detection example that suspects a node based on how unusual the current gap is compared with past gaps.",
+          "Stretch: add a 'recovery' step to the two-phase commit example where participants ask each other for the outcome, and find the case where they still cannot decide."
+        ],
+        "es": [
+          "Calentamiento: cambia la semilla de la simulación de Raft hasta encontrar un voto dividido, y sigue cómo lo resuelve el siguiente tiempo de espera aleatorio.",
+          "Básico: en el programa principal haz caer a un seguidor en lugar del líder y comprueba que los commits siguen con 4 de 5 nodos; luego haz caer a un segundo y observa cómo se detienen.",
+          "Básico: agrega al ejemplo de detección de fallos un detector al estilo phi-accrual que sospeche de un nodo según qué tan inusual es el intervalo actual comparado con los anteriores.",
+          "Reto: agrega al ejemplo de commit en dos fases un paso de 'recuperación' en el que los participantes se preguntan entre sí el resultado, y encuentra el caso en que aun así no pueden decidir."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why can a Raft cluster of 5 nodes keep working with 2 nodes down but not with 3, and why can two leaders never exist in the same term?",
+          "In two-phase commit, a participant has voted yes and then hears nothing from the coordinator. Why can it neither commit nor abort on its own?",
+          "A client holds a lock with a 10-second lease and pauses for 15 seconds. What can go wrong, and how does a fencing token prevent it?"
+        ],
+        "es": [
+          "¿Por qué un clúster Raft de 5 nodos puede seguir funcionando con 2 nodos caídos pero no con 3, y por qué nunca pueden existir dos líderes en el mismo término?",
+          "En el commit en dos fases, un participante votó que sí y después no sabe nada del coordinador. ¿Por qué no puede ni confirmar ni abortar por su cuenta?",
+          "Un cliente tiene un candado con un arrendamiento de 10 segundos y se pausa 15 segundos. ¿Qué puede salir mal y cómo lo evita un token de cercado?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Failure Detection",
+            "es": "Detección de fallos"
+          },
+          "definition": {
+            "en": "Deciding that a node has crashed, usually by expecting periodic heartbeats and suspecting the node when none arrives within a timeout. In an asynchronous network such a detector can be wrong in both directions, so it is a hint, not a fact.",
+            "es": "Decidir que un nodo se cayó, normalmente esperando latidos periódicos y sospechando del nodo cuando no llega ninguno dentro de un tiempo de espera. En una red asíncrona un detector así puede equivocarse en ambas direcciones, así que es un indicio, no un hecho."
+          }
+        },
+        {
+          "term": {
+            "en": "Leader Election",
+            "es": "Elección de líder"
+          },
+          "definition": {
+            "en": "Choosing one node to coordinate the others. The bully algorithm picks the highest-id live node. Raft uses numbered terms: a follower that hears no leader becomes a candidate in a new term and wins with votes from a majority, each node voting at most once per term.",
+            "es": "Elegir un nodo para coordinar a los demás. El algoritmo del matón elige al nodo vivo con el id más alto. Raft usa términos numerados: un seguidor que no oye a ningún líder se vuelve candidato en un término nuevo y gana con los votos de una mayoría, y cada nodo vota como máximo una vez por término."
+          }
+        },
+        {
+          "term": {
+            "en": "Raft Log Replication",
+            "es": "Replicación del registro en Raft"
+          },
+          "definition": {
+            "en": "The leader appends client commands to its log and sends AppendEntries with the index and term of the preceding entry. Followers accept only if they hold that entry, which keeps logs identical up to that point. An entry is committed when a majority stores it.",
+            "es": "El líder agrega los comandos de los clientes a su registro y envía AppendEntries con el índice y el término de la entrada anterior. Los seguidores aceptan solo si tienen esa entrada, lo que mantiene los registros idénticos hasta ese punto. Una entrada se confirma cuando una mayoría la guarda."
+          }
+        },
+        {
+          "term": {
+            "en": "Two-Phase Commit",
+            "es": "Commit en dos fases"
+          },
+          "definition": {
+            "en": "A protocol for atomic transactions across nodes. Phase 1: the coordinator asks every participant to prepare and vote. Phase 2: it commits if all voted yes, otherwise aborts. Prepared participants must wait for the decision, so a coordinator crash blocks them.",
+            "es": "Un protocolo para transacciones atómicas entre nodos. Fase 1: el coordinador pide a cada participante que se prepare y vote. Fase 2: confirma si todos votaron que sí y, si no, aborta. Los participantes preparados deben esperar la decisión, así que una caída del coordinador los bloquea."
+          }
+        },
+        {
+          "term": {
+            "en": "Locks, Leases and Fencing Tokens",
+            "es": "Candados, arrendamientos y tokens de cercado"
+          },
+          "definition": {
+            "en": "A distributed lock is usually a lease: it expires after a fixed time so a crashed holder cannot block others forever. Because a paused holder may not notice expiry, each grant carries a monotonically increasing fencing token that the protected resource checks.",
+            "es": "Un candado distribuido suele ser un arrendamiento: vence después de un tiempo fijo para que un poseedor caído no bloquee a los demás para siempre. Como un poseedor pausado puede no notar el vencimiento, cada concesión lleva un token de cercado creciente que el recurso protegido revisa."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "The Secret Lives of Data: Raft, an interactive visual explanation",
+            "es": "The Secret Lives of Data: Raft, una explicación visual interactiva (en inglés)"
+          },
+          "url": "https://thesecretlivesofdata.com/raft/"
+        },
+        {
+          "label": {
+            "en": "Diego Ongaro and John Ousterhout: In Search of an Understandable Consensus Algorithm (the Raft paper)",
+            "es": "Diego Ongaro y John Ousterhout: In Search of an Understandable Consensus Algorithm (el artículo de Raft, en inglés)"
+          },
+          "url": "https://raft.github.io/raft.pdf"
+        },
+        {
+          "label": {
+            "en": "raft.github.io: the Raft website with a live visualization and implementations",
+            "es": "raft.github.io: el sitio de Raft con una visualización en vivo e implementaciones (en inglés)"
+          },
+          "url": "https://raft.github.io/"
+        },
+        {
+          "label": {
+            "en": "Martin Kleppmann: How to do distributed locking (fencing tokens)",
+            "es": "Martin Kleppmann: How to do distributed locking (tokens de cercado, en inglés)"
+          },
+          "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A heartbeat failure detector uses a very short timeout. What is the main risk?",
+            "es": "Un detector de fallos por latidos usa un tiempo de espera muy corto. ¿Cuál es el riesgo principal?"
+          },
+          "options": {
+            "en": [
+              "Crashes are detected too late",
+              "Healthy but slow nodes are wrongly suspected",
+              "Heartbeats use too much disk",
+              "It cannot detect any crash"
+            ],
+            "es": [
+              "Las caídas se detectan demasiado tarde",
+              "Se sospecha por error de nodos sanos pero lentos",
+              "Los latidos ocupan demasiado disco",
+              "No puede detectar ninguna caída"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A delay spike longer than the timeout looks like a crash. Short timeouts detect real crashes quickly but raise false suspicions.",
+            "es": "Un pico de retraso más largo que el tiempo de espera parece una caída. Los tiempos cortos detectan rápido las caídas reales pero generan sospechas falsas."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does Raft randomize election timeouts?",
+            "es": "¿Por qué Raft hace aleatorios los tiempos de espera de elección?"
+          },
+          "options": {
+            "en": [
+              "To make elections more fair",
+              "So that usually one node times out first and wins before others start competing",
+              "Because clocks are not synchronised",
+              "To hide the leader from attackers"
+            ],
+            "es": [
+              "Para que las elecciones sean más justas",
+              "Para que normalmente un nodo agote su tiempo primero y gane antes de que otros compitan",
+              "Porque los relojes no están sincronizados",
+              "Para ocultar el líder a los atacantes"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If all followers timed out together they would all become candidates and split the vote repeatedly. Random timeouts make that unlikely.",
+            "es": "Si todos los seguidores agotaran su tiempo juntos, todos se volverían candidatos y dividirían el voto una y otra vez. Los tiempos aleatorios lo hacen poco probable."
+          }
+        },
+        {
+          "question": {
+            "en": "A node in term 5 receives a message from a leader in term 7. What does it do?",
+            "es": "Un nodo en el término 5 recibe un mensaje de un líder en el término 7. ¿Qué hace?"
+          },
+          "options": {
+            "en": [
+              "Ignores it because terms must increase by one",
+              "Updates its term to 7 and becomes a follower",
+              "Starts an election in term 6",
+              "Rejects it and keeps its own leader"
+            ],
+            "es": [
+              "Lo ignora porque los términos deben aumentar de uno en uno",
+              "Actualiza su término a 7 y se vuelve seguidor",
+              "Inicia una elección en el término 6",
+              "Lo rechaza y conserva a su propio líder"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Any message with a higher term means the receiver is out of date. It adopts the newer term and steps down to follower.",
+            "es": "Cualquier mensaje con un término mayor significa que quien lo recibe está desactualizado. Adopta el término más nuevo y pasa a ser seguidor."
+          }
+        },
+        {
+          "question": {
+            "en": "A Raft follower rejects AppendEntries with prevIndex = 6, prevTerm = 3. What does the leader do next?",
+            "es": "Un seguidor de Raft rechaza AppendEntries con prevIndex = 6, prevTerm = 3. ¿Qué hace el líder después?"
+          },
+          "options": {
+            "en": [
+              "Steps down",
+              "Decrements nextIndex for that follower and retries with an earlier prevIndex",
+              "Deletes its own entry 6",
+              "Marks entry 6 as committed anyway"
+            ],
+            "es": [
+              "Deja de ser líder",
+              "Reduce nextIndex de ese seguidor y reintenta con un prevIndex anterior",
+              "Borra su propia entrada 6",
+              "Marca la entrada 6 como confirmada de todos modos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The leader backs up until it finds the last index where both logs agree, then sends everything after it, overwriting the follower's conflicting entries.",
+            "es": "El líder retrocede hasta encontrar el último índice en el que ambos registros coinciden y luego envía todo lo posterior, sobrescribiendo las entradas en conflicto del seguidor."
+          }
+        },
+        {
+          "question": {
+            "en": "In two-phase commit, one participant votes no. What is the outcome?",
+            "es": "En el commit en dos fases, un participante vota que no. ¿Cuál es el resultado?"
+          },
+          "options": {
+            "en": [
+              "The others commit and that one aborts",
+              "Everyone aborts",
+              "The coordinator retries until it votes yes",
+              "The transaction blocks"
+            ],
+            "es": [
+              "Los demás confirman y ese aborta",
+              "Todos abortan",
+              "El coordinador reintenta hasta que vote que sí",
+              "La transacción se bloquea"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Atomicity means all or nothing: a single no vote makes the coordinator decide abort for every participant.",
+            "es": "Atomicidad significa todo o nada: un solo voto negativo hace que el coordinador decida abortar para todos los participantes."
+          }
+        },
+        {
+          "question": {
+            "en": "The storage has accepted a write with fencing token 34. A write arrives with token 33. What should happen?",
+            "es": "El almacenamiento aceptó una escritura con token de cercado 34. Llega una escritura con token 33. ¿Qué debería pasar?"
+          },
+          "options": {
+            "en": [
+              "Accept it, tokens are only hints",
+              "Reject it, it comes from an older lock holder",
+              "Accept it only if it is smaller",
+              "Ask the lock service to renew token 33"
+            ],
+            "es": [
+              "Aceptarla, los tokens son solo indicios",
+              "Rechazarla, viene de un poseedor anterior del candado",
+              "Aceptarla solo si es más pequeña",
+              "Pedir al servicio de candados que renueve el token 33"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Tokens increase with every grant, so 33 belongs to a holder whose lease was superseded. Rejecting it is the whole point of fencing.",
+            "es": "Los tokens crecen con cada concesión, así que el 33 pertenece a un poseedor cuyo arrendamiento fue reemplazado. Rechazarlo es justamente el propósito del cercado."
+          }
+        }
+      ]
+    },
+    "ds-scale": {
+      "minutes": 120,
+      "prerequisites": [
+        "ds-consensus"
+      ],
+      "whyItMatters": {
+        "en": "Replication copies the same data; scaling out means splitting data and work so each machine handles only part of it. The choices made here decide whether adding a server moves 20% of the data or 80%, whether one popular key melts a single node, whether a slow server drags down the tail latency, and whether a retried message charges a customer twice. This module turns those decisions into small simulations you can measure, then puts every idea from the course together in case studies of real systems: a Dynamo-style key-value store, Kafka's partitioned log and MapReduce.",
+        "es": "La replicación copia los mismos datos; escalar horizontalmente significa dividir los datos y el trabajo para que cada máquina se encargue solo de una parte. Las decisiones que se toman aquí definen si agregar un servidor mueve el 20% de los datos o el 80%, si una clave popular satura a un solo nodo, si un servidor lento arrastra la latencia de cola y si un mensaje reintentado le cobra dos veces a un cliente. Este módulo convierte esas decisiones en pequeñas simulaciones que puedes medir, y luego junta todas las ideas del curso en casos de estudio de sistemas reales: un almacén clave-valor al estilo Dynamo, el registro particionado de Kafka y MapReduce."
+      },
+      "objectives": {
+        "en": [
+          "Compare hash and range partitioning for balance, range queries and hot spots, and explain why hash mod N rebalances badly.",
+          "Implement a consistent-hash ring with virtual nodes and measure load spread and the fraction of keys moved when a node joins.",
+          "Simulate round robin, random, least connections and power-of-two-choices load balancing and compare their wait times.",
+          "Explain at-most-once, at-least-once and effectively-once delivery, and build idempotent consumers with deduplication and committed offsets.",
+          "Describe how Dynamo, Kafka and MapReduce combine partitioning, replication, quorums and fault tolerance, and simulate a MapReduce word count."
+        ],
+        "es": [
+          "Comparar el particionamiento por hash y por rangos en equilibrio, consultas por rango y puntos calientes, y explicar por qué hash mod N rebalancea mal.",
+          "Implementar un anillo de hashing consistente con nodos virtuales y medir la distribución de carga y la fracción de claves que se mueven cuando entra un nodo.",
+          "Simular el balanceo de carga con round robin, aleatorio, menos conexiones y el poder de dos opciones, y comparar sus tiempos de espera.",
+          "Explicar la entrega como máximo una vez, al menos una vez y efectivamente una vez, y construir consumidores idempotentes con deduplicación y desplazamientos confirmados.",
+          "Describir cómo Dynamo, Kafka y MapReduce combinan particionamiento, replicación, quórums y tolerancia a fallos, y simular un conteo de palabras con MapReduce."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Quorums, versions and replication (Replication and Consistency)",
+          "Idempotency keys and retries (Why Distributed Systems Are Hard)",
+          "Hash functions and hash tables (Data Structures & Algorithms)"
+        ],
+        "es": [
+          "Quórums, versiones y replicación (Replicación y consistencia)",
+          "Claves de idempotencia y reintentos (Por qué los sistemas distribuidos son difíciles)",
+          "Funciones hash y tablas hash (Estructuras de datos y algoritmos)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Hash partitioning balances load but scatters ranges; range partitioning keeps ranges together but concentrates sequential keys such as timestamps on one shard.",
+          "With hash mod N, changing N moves most keys. Consistent hashing moves only about 1/N of them, and virtual nodes even out the load.",
+          "Load balancers that look at current load (least connections) beat blind ones; sampling just two servers and taking the less busy captures most of the benefit cheaply.",
+          "Networks force a choice between at-most-once and at-least-once delivery. Exactly-once is an illusion built from at-least-once plus idempotent or deduplicated processing.",
+          "Real systems are compositions: Dynamo is consistent hashing plus quorums plus vector clocks; Kafka is a partitioned, replicated log with consumer offsets; MapReduce re-runs deterministic tasks on failure."
+        ],
+        "es": [
+          "El particionamiento por hash equilibra la carga pero dispersa los rangos; el particionamiento por rangos mantiene juntos los rangos pero concentra en un fragmento las claves secuenciales, como las marcas de tiempo.",
+          "Con hash mod N, cambiar N mueve la mayoría de las claves. El hashing consistente solo mueve cerca de 1/N, y los nodos virtuales equilibran la carga.",
+          "Los balanceadores que miran la carga actual (menos conexiones) superan a los ciegos; muestrear solo dos servidores y tomar el menos ocupado captura casi todo el beneficio con poco costo.",
+          "Las redes obligan a elegir entre entrega como máximo una vez y al menos una vez. Exactamente una vez es una ilusión construida con al menos una vez más procesamiento idempotente o deduplicado.",
+          "Los sistemas reales son composiciones: Dynamo es hashing consistente más quórums más relojes vectoriales; Kafka es un registro particionado y replicado con desplazamientos por consumidor; MapReduce vuelve a ejecutar tareas deterministas cuando hay fallos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using Python's built-in `hash()` on strings to place keys: it is randomized per process, so different machines (or restarts) disagree about placement. Use a stable hash such as MD5 or CRC32.",
+          "Partitioning by a timestamp or auto-increment id with ranges, so every new write lands on the last shard.",
+          "Assuming a queue delivers each message exactly once and writing consumers with non-idempotent side effects.",
+          "Committing a consumer offset before processing the messages, which silently skips them if the consumer crashes."
+        ],
+        "es": [
+          "Usar el `hash()` incorporado de Python con cadenas para ubicar claves: es aleatorio por proceso, así que distintas máquinas (o reinicios) no coinciden en la ubicación. Usa un hash estable como MD5 o CRC32.",
+          "Particionar por rangos de una marca de tiempo o de un id autoincremental, de modo que cada escritura nueva cae en el último fragmento.",
+          "Suponer que una cola entrega cada mensaje exactamente una vez y escribir consumidores con efectos secundarios no idempotentes.",
+          "Confirmar el desplazamiento de un consumidor antes de procesar los mensajes, lo que los salta en silencio si el consumidor se cae."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the main program, take down a different node and predict which keys can still be written with W = 2.",
+          "Core: add hinted handoff to the main store: when a preferred replica is down, write to the next node on the ring with a hint, and hand the value back on recovery.",
+          "Core: give the servers in the load-balancing example different speeds and check which strategy copes best with one slow server.",
+          "Stretch: add a combiner to the MapReduce example that sums counts inside each map task, and measure how many intermediate pairs it saves."
+        ],
+        "es": [
+          "Calentamiento: en el programa principal, haz caer un nodo distinto y predice qué claves todavía se pueden escribir con W = 2.",
+          "Básico: agrega 'hinted handoff' al almacén principal: cuando una réplica preferida está caída, escribe en el siguiente nodo del anillo con una pista y devuelve el valor cuando se recupere.",
+          "Básico: dales velocidades distintas a los servidores del ejemplo de balanceo de carga y comprueba qué estrategia se adapta mejor a un servidor lento.",
+          "Reto: agrega un combinador al ejemplo de MapReduce que sume las cuentas dentro de cada tarea map, y mide cuántos pares intermedios ahorra."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does adding a fifth server move about 80% of keys with hash mod N but only about 20% with consistent hashing?",
+          "What problem do virtual nodes solve in a consistent-hash ring, and what do they cost?",
+          "A message queue promises at-least-once delivery. How do you make the overall effect of processing each message happen exactly once?"
+        ],
+        "es": [
+          "¿Por qué agregar un quinto servidor mueve cerca del 80% de las claves con hash mod N pero solo cerca del 20% con hashing consistente?",
+          "¿Qué problema resuelven los nodos virtuales en un anillo de hashing consistente y qué cuestan?",
+          "Una cola de mensajes promete entrega al menos una vez. ¿Cómo logras que el efecto total de procesar cada mensaje ocurra exactamente una vez?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Partitioning and Sharding",
+            "es": "Particionamiento y fragmentación"
+          },
+          "definition": {
+            "en": "Splitting a dataset so each machine (shard) stores only part of it. Hash partitioning places a key by a hash of it, spreading load evenly; range partitioning gives each shard a contiguous key range, which keeps range scans cheap but risks hot spots.",
+            "es": "Dividir un conjunto de datos para que cada máquina (fragmento) guarde solo una parte. El particionamiento por hash ubica una clave según su hash y reparte la carga de forma pareja; el particionamiento por rangos le da a cada fragmento un rango continuo de claves, lo que abarata los recorridos por rango pero arriesga puntos calientes."
+          }
+        },
+        {
+          "term": {
+            "en": "Consistent Hashing",
+            "es": "Hashing consistente"
+          },
+          "definition": {
+            "en": "Servers and keys are hashed onto the same ring, and each key belongs to the first server clockwise from it. Adding or removing a server only moves the keys on its arcs. Virtual nodes give each server many points so load is balanced.",
+            "es": "Los servidores y las claves se ubican con un hash en el mismo anillo, y cada clave pertenece al primer servidor en sentido horario a partir de ella. Agregar o quitar un servidor solo mueve las claves de sus arcos. Los nodos virtuales le dan a cada servidor muchos puntos para equilibrar la carga."
+          }
+        },
+        {
+          "term": {
+            "en": "Load Balancing",
+            "es": "Balanceo de carga"
+          },
+          "definition": {
+            "en": "Spreading requests across servers. Round robin rotates blindly, least connections picks the server with the fewest active requests, and the power of two choices samples two servers at random and picks the less loaded, which is nearly as good with far less coordination.",
+            "es": "Repartir las solicitudes entre servidores. Round robin rota a ciegas, menos conexiones elige el servidor con menos solicitudes activas, y el poder de dos opciones toma dos servidores al azar y elige el menos cargado, lo que es casi igual de bueno con mucha menos coordinación."
+          }
+        },
+        {
+          "term": {
+            "en": "Message Queues and Delivery Guarantees",
+            "es": "Colas de mensajes y garantías de entrega"
+          },
+          "definition": {
+            "en": "A broker stores messages between producers and consumers. At-most-once may lose messages; at-least-once redelivers until acknowledged, so duplicates happen. Effectively-once combines at-least-once delivery with idempotent or deduplicated processing.",
+            "es": "Un broker guarda mensajes entre productores y consumidores. Como máximo una vez puede perder mensajes; al menos una vez reenvía hasta recibir confirmación, así que hay duplicados. Efectivamente una vez combina la entrega al menos una vez con procesamiento idempotente o deduplicado."
+          }
+        },
+        {
+          "term": {
+            "en": "Case Studies: Dynamo, Kafka and MapReduce",
+            "es": "Casos de estudio: Dynamo, Kafka y MapReduce"
+          },
+          "definition": {
+            "en": "Dynamo: a key-value store using consistent hashing, N/R/W quorums, vector clocks and read repair. Kafka: a log split into partitions, each replicated and read by consumers that track offsets. MapReduce: map tasks emit key-value pairs, a shuffle groups them by key, reduce tasks aggregate, and failed tasks are re-run.",
+            "es": "Dynamo: un almacén clave-valor que usa hashing consistente, quórums N/R/W, relojes vectoriales y reparación en lectura. Kafka: un registro dividido en particiones, cada una replicada y leída por consumidores que siguen sus desplazamientos. MapReduce: las tareas map emiten pares clave-valor, una mezcla los agrupa por clave, las tareas reduce los agregan y las tareas fallidas se vuelven a ejecutar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "DeCandia et al.: Dynamo: Amazon's Highly Available Key-value Store (2007)",
+            "es": "DeCandia et al.: Dynamo: Amazon's Highly Available Key-value Store (2007, en inglés)"
+          },
+          "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+        },
+        {
+          "label": {
+            "en": "Dean and Ghemawat: MapReduce: Simplified Data Processing on Large Clusters (2004)",
+            "es": "Dean y Ghemawat: MapReduce: Simplified Data Processing on Large Clusters (2004, en inglés)"
+          },
+          "url": "https://research.google.com/archive/mapreduce-osdi04.pdf"
+        },
+        {
+          "label": {
+            "en": "Apache Kafka documentation: design (log, partitions, delivery semantics)",
+            "es": "Documentación de Apache Kafka: diseño (registro, particiones, semántica de entrega, en inglés)"
+          },
+          "url": "https://kafka.apache.org/documentation/#design"
+        },
+        {
+          "label": {
+            "en": "MIT 6.5840 (formerly 6.824) Distributed Systems: course schedule and papers",
+            "es": "MIT 6.5840 (antes 6.824) Distributed Systems: calendario del curso y artículos (en inglés)"
+          },
+          "url": "https://pdos.csail.mit.edu/6.824/schedule.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Orders are range-partitioned by creation date. What problem is most likely?",
+            "es": "Los pedidos se particionan por rangos según su fecha de creación. ¿Qué problema es más probable?"
+          },
+          "options": {
+            "en": [
+              "Range scans by date become slow",
+              "All new orders hit the same shard, creating a hot spot",
+              "Keys are spread too evenly",
+              "Shards cannot be replicated"
+            ],
+            "es": [
+              "Los recorridos por rango de fechas se vuelven lentos",
+              "Todos los pedidos nuevos llegan al mismo fragmento y crean un punto caliente",
+              "Las claves se reparten demasiado parejo",
+              "Los fragmentos no se pueden replicar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "New orders all have today's date, so they fall into the newest range on one shard while the others sit idle.",
+            "es": "Todos los pedidos nuevos tienen la fecha de hoy, así que caen en el rango más reciente de un solo fragmento mientras los demás quedan ociosos."
+          }
+        },
+        {
+          "question": {
+            "en": "A ring has 10 servers with many virtual nodes. Roughly what fraction of keys move when an eleventh server joins?",
+            "es": "Un anillo tiene 10 servidores con muchos nodos virtuales. ¿Aproximadamente qué fracción de claves se mueve cuando entra un undécimo servidor?"
+          },
+          "options": {
+            "en": [
+              "About 1/11",
+              "About 1/2",
+              "About 10/11",
+              "None"
+            ],
+            "es": [
+              "Cerca de 1/11",
+              "Cerca de 1/2",
+              "Cerca de 10/11",
+              "Ninguna"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The new server takes its fair share, about 1/11 of the keys; all other keys keep their owner.",
+            "es": "El servidor nuevo toma su parte justa, cerca de 1/11 de las claves; todas las demás conservan su dueño."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should a distributed system not place keys with Python's built-in `hash()` on strings?",
+            "es": "¿Por qué un sistema distribuido no debería ubicar claves con el `hash()` incorporado de Python sobre cadenas?"
+          },
+          "options": {
+            "en": [
+              "It is too slow",
+              "It is randomized per process, so machines disagree about placement",
+              "It only returns even numbers",
+              "It cannot hash long strings"
+            ],
+            "es": [
+              "Es demasiado lento",
+              "Es aleatorio por proceso, así que las máquinas no coinciden en la ubicación",
+              "Solo devuelve números pares",
+              "No puede procesar cadenas largas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "String hashing is salted per interpreter run (PYTHONHASHSEED). Placement must be identical on every node, so use a stable hash such as MD5 or CRC32.",
+            "es": "El hash de cadenas lleva una sal distinta en cada ejecución del intérprete (PYTHONHASHSEED). La ubicación debe ser idéntica en todos los nodos, así que usa un hash estable como MD5 o CRC32."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the power of two choices do?",
+            "es": "¿Qué hace el poder de dos opciones?"
+          },
+          "options": {
+            "en": [
+              "Sends every request to two servers",
+              "Picks two random servers and sends the request to the less loaded one",
+              "Uses two load balancers in a row",
+              "Alternates between two servers"
+            ],
+            "es": [
+              "Envía cada solicitud a dos servidores",
+              "Elige dos servidores al azar y envía la solicitud al menos cargado",
+              "Usa dos balanceadores seguidos",
+              "Alterna entre dos servidores"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Comparing just two random choices sharply reduces the worst queue lengths compared with one random choice, without tracking every server's load.",
+            "es": "Comparar solo dos opciones al azar reduce mucho las colas más largas en comparación con una sola opción al azar, sin seguir la carga de todos los servidores."
+          }
+        },
+        {
+          "question": {
+            "en": "A consumer commits its offset after processing every second message and crashes after processing message 7 (offsets 0-7). Committed offset is 6. What happens on restart?",
+            "es": "Un consumidor confirma su desplazamiento después de procesar cada segundo mensaje y se cae tras procesar el mensaje 7 (desplazamientos 0-7). El desplazamiento confirmado es 6. ¿Qué pasa al reiniciar?"
+          },
+          "options": {
+            "en": [
+              "Messages 6 and 7 are processed again",
+              "Message 7 is lost",
+              "All messages are processed again",
+              "Nothing is processed again"
+            ],
+            "es": [
+              "Los mensajes 6 y 7 se procesan otra vez",
+              "El mensaje 7 se pierde",
+              "Todos los mensajes se procesan otra vez",
+              "No se vuelve a procesar nada"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "It resumes from the committed offset 6, so 6 and 7 are replayed. That is at-least-once delivery; processing must tolerate the repeat.",
+            "es": "Retoma desde el desplazamiento confirmado 6, así que se repiten 6 y 7. Eso es entrega al menos una vez; el procesamiento debe tolerar la repetición."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can MapReduce simply re-run a map task when its worker fails?",
+            "es": "¿Por qué MapReduce puede simplemente volver a ejecutar una tarea map cuando su trabajador falla?"
+          },
+          "options": {
+            "en": [
+              "Map tasks are deterministic and have no side effects outside their output",
+              "Workers never fail during reduce",
+              "The coordinator stores every intermediate pair",
+              "Map tasks always finish in under a second"
+            ],
+            "es": [
+              "Las tareas map son deterministas y no tienen efectos secundarios fuera de su salida",
+              "Los trabajadores nunca fallan durante reduce",
+              "El coordinador guarda cada par intermedio",
+              "Las tareas map siempre terminan en menos de un segundo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The same input always produces the same output, so running a task twice is harmless; the coordinator just uses one complete result.",
+            "es": "La misma entrada siempre produce la misma salida, así que ejecutar una tarea dos veces es inofensivo; el coordinador solo usa un resultado completo."
           }
         }
       ]

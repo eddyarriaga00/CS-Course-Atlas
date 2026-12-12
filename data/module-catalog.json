@@ -25,7 +25,8 @@
   "architecture",
   "linear-algebra",
   "statistics",
-  "compilers"
+  "compilers",
+  "distributed-systems"
  ],
  "sequence": [
   "python-first-programs",
@@ -159,7 +160,11 @@
   "cmp-lexing",
   "cmp-parsing",
   "cmp-semantics",
-  "cmp-codegen"
+  "cmp-codegen",
+  "ds-foundations",
+  "ds-replication",
+  "ds-consensus",
+  "ds-scale"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -293,7 +298,11 @@
   "cmp-lexing": "compilers",
   "cmp-parsing": "compilers",
   "cmp-semantics": "compilers",
-  "cmp-codegen": "compilers"
+  "cmp-codegen": "compilers",
+  "ds-foundations": "distributed-systems",
+  "ds-replication": "distributed-systems",
+  "ds-consensus": "distributed-systems",
+  "ds-scale": "distributed-systems"
  },
  "modules": [
   {
@@ -2533,6 +2542,74 @@
    "es": {
     "title": "Generación de código y optimización",
     "description": "Compila en lugar de interpretar: código de tres direcciones como representación intermedia, un bytecode basado en pila con su máquina virtual, plegado de constantes y eliminación de código muerto, asignación de registros y salida al estilo RISC-V para máquinas reales, y recolección de basura con conteo de referencias y marcado y barrido."
+   }
+  },
+  {
+   "id": "ds-foundations",
+   "title": "Why Distributed Systems Are Hard",
+   "description": "What a distributed system is and why we build one (scale, availability, latency), the fallacies of distributed computing and partial failure, remote calls with timeouts, retries and idempotency keys, clock skew and Lamport clocks, and vector clocks for detecting causality and concurrency.",
+   "difficulty": "advanced",
+   "topics": [
+    "What Is a Distributed System",
+    "The Fallacies of Distributed Computing",
+    "RPC, Timeouts and Retries",
+    "Time and Lamport Clocks",
+    "Vector Clocks and Causality"
+   ],
+   "es": {
+    "title": "Por qué los sistemas distribuidos son difíciles",
+    "description": "Qué es un sistema distribuido y por qué lo construimos (escala, disponibilidad, latencia), las falacias de la computación distribuida y los fallos parciales, llamadas remotas con tiempos de espera, reintentos y claves de idempotencia, el desfase de relojes y los relojes de Lamport, y los relojes vectoriales para detectar causalidad y concurrencia."
+   }
+  },
+  {
+   "id": "ds-replication",
+   "title": "Replication and Consistency",
+   "description": "Keep copies of data on several machines and reason about what readers see: leader-follower replication with replication lag and read-your-writes, linearizable versus eventual consistency, quorums with N, R and W, the CAP theorem and PACELC, and resolving conflicts with last-writer-wins or CRDTs such as the G-counter.",
+   "difficulty": "advanced",
+   "topics": [
+    "Leader-Follower Replication",
+    "Consistency Models",
+    "Quorums",
+    "CAP and PACELC",
+    "Conflict Resolution and CRDTs"
+   ],
+   "es": {
+    "title": "Replicación y consistencia",
+    "description": "Guarda copias de los datos en varias máquinas y razona sobre lo que ven los lectores: replicación líder-seguidor con retraso de replicación y lectura de tus propias escrituras, consistencia linealizable frente a eventual, quórums con N, R y W, el teorema CAP y PACELC, y resolución de conflictos con 'gana el último en escribir' o con CRDT como el G-counter."
+   }
+  },
+  {
+   "id": "ds-consensus",
+   "title": "Consensus and Coordination",
+   "description": "Get machines to agree despite crashes and slow networks: failure detection with heartbeats and timeouts, leader election with the bully algorithm and Raft terms, Raft log replication traced step by step, two-phase commit and why it blocks, and distributed locks with leases and fencing tokens.",
+   "difficulty": "advanced",
+   "topics": [
+    "Failure Detection",
+    "Leader Election",
+    "Raft Log Replication",
+    "Two-Phase Commit",
+    "Locks, Leases and Fencing Tokens"
+   ],
+   "es": {
+    "title": "Consenso y coordinación",
+    "description": "Logra que las máquinas se pongan de acuerdo a pesar de caídas y redes lentas: detección de fallos con latidos y tiempos de espera, elección de líder con el algoritmo del matón y los términos de Raft, la replicación del registro de Raft paso a paso, el commit en dos fases y por qué se bloquea, y candados distribuidos con arrendamientos y tokens de cercado."
+   }
+  },
+  {
+   "id": "ds-scale",
+   "title": "Building at Scale",
+   "description": "Spread data and work across many machines: hash and range partitioning, consistent hashing with virtual nodes and measured rebalancing, load balancing with round robin, least connections and the power of two choices, message queues with at-least-once delivery and deduplication, and case studies of Dynamo, Kafka and MapReduce.",
+   "difficulty": "advanced",
+   "topics": [
+    "Partitioning and Sharding",
+    "Consistent Hashing",
+    "Load Balancing",
+    "Message Queues and Delivery Guarantees",
+    "Case Studies: Dynamo, Kafka and MapReduce"
+   ],
+   "es": {
+    "title": "Construir a gran escala",
+    "description": "Reparte datos y trabajo entre muchas máquinas: particionamiento por hash y por rangos, hashing consistente con nodos virtuales y rebalanceo medido, balanceo de carga con round robin, menos conexiones y el poder de dos opciones, colas de mensajes con entrega al menos una vez y deduplicación, y casos de estudio de Dynamo, Kafka y MapReduce."
    }
   }
  ]

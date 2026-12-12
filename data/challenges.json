@@ -15042,5 +15042,605 @@
     ]
    ]
   }
+ ],
+ "ds-foundations": [
+  {
+   "id": "ds-lamport-trace",
+   "title": {
+    "en": "Lamport timestamps for a trace",
+    "es": "Marcas de Lamport para una traza"
+   },
+   "prompt": {
+    "en": "Write `lamport(events)` that assigns Lamport timestamps. Each event is a tuple: `(\"local\", p)`, `(\"send\", p, msg_id)` or `(\"recv\", p, msg_id)`, where `p` is a process name. Every process starts at 0. Local and send events increment the process clock; a send records its timestamp under `msg_id`; a receive sets the clock to `max(clock, timestamp of msg_id) + 1`. Return the list of timestamps, one per event, in order. Example: `lamport([(\"send\",\"A\",\"m\"), (\"recv\",\"B\",\"m\")])` gives `[1, 2]`.",
+    "es": "Escribe `lamport(events)` que asigne marcas de Lamport. Cada evento es una tupla: `(\"local\", p)`, `(\"send\", p, msg_id)` o `(\"recv\", p, msg_id)`, donde `p` es el nombre de un proceso. Todos los procesos empiezan en 0. Los eventos locales y de envío incrementan el reloj del proceso; un envío guarda su marca bajo `msg_id`; una recepción pone el reloj en `max(reloj, marca de msg_id) + 1`. Devuelve la lista de marcas, una por evento, en orden. Ejemplo: `lamport([(\"send\",\"A\",\"m\"), (\"recv\",\"B\",\"m\")])` da `[1, 2]`."
+   },
+   "starter": "def lamport(events):\n    # TODO: this ignores the timestamps carried by messages\n    clocks, out = {}, []\n    for e in events:\n        clocks[e[1]] = clocks.get(e[1], 0) + 1\n        out.append(clocks[e[1]])\n    return out\n",
+   "solution": "def lamport(events):\n    clocks, sent, out = {}, {}, []\n    for e in events:\n        kind, p = e[0], e[1]\n        c = clocks.get(p, 0)\n        if kind == 'recv':\n            c = max(c, sent[e[2]]) + 1\n        else:\n            c += 1\n            if kind == 'send':\n                sent[e[2]] = c\n        clocks[p] = c\n        out.append(c)\n    return out\n",
+   "hint": {
+    "en": "Keep two dicts: the current clock of each process, and the timestamp stored for each message id when it was sent. Only receives look at the second dict.",
+    "es": "Usa dos diccionarios: el reloj actual de cada proceso y la marca guardada para cada id de mensaje cuando se envió. Solo las recepciones consultan el segundo."
+   },
+   "tests": [
+    [
+     "lamport([('send','A','m'), ('recv','B','m')])",
+     "[1, 2]"
+    ],
+    [
+     "lamport([('local','B'), ('local','B'), ('local','B'), ('send','A','m'), ('recv','B','m')])",
+     "[1, 2, 3, 1, 4]"
+    ],
+    [
+     "lamport([('local','A'), ('local','A'), ('send','A','x'), ('local','C'), ('recv','C','x'), ('send','C','y'), ('recv','A','y')])",
+     "[1, 2, 3, 1, 4, 5, 6]"
+    ],
+    [
+     "lamport([])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "ds-compare-vc",
+   "title": {
+    "en": "Compare two vector clocks",
+    "es": "Compara dos relojes vectoriales"
+   },
+   "prompt": {
+    "en": "Write `compare(a, b)` for two vector clocks given as lists of equal length. Return `\"equal\"` if they are identical, `\"before\"` if `a` happened before `b` (every entry of `a` is less than or equal to `b`'s), `\"after\"` if `b` happened before `a`, and `\"concurrent\"` otherwise. Example: `compare([1,0,2], [1,1,2])` gives `\"before\"`.",
+    "es": "Escribe `compare(a, b)` para dos relojes vectoriales dados como listas del mismo largo. Devuelve `\"equal\"` si son idénticos, `\"before\"` si `a` ocurrió antes que `b` (cada entrada de `a` es menor o igual que la de `b`), `\"after\"` si `b` ocurrió antes que `a`, y `\"concurrent\"` en cualquier otro caso. Ejemplo: `compare([1,0,2], [1,1,2])` da `\"before\"`."
+   },
+   "starter": "def compare(a, b):\n    # TODO: comparing sums cannot detect concurrency\n    if sum(a) == sum(b):\n        return 'equal'\n    return 'before' if sum(a) < sum(b) else 'after'\n",
+   "solution": "def compare(a, b):\n    if a == b:\n        return 'equal'\n    if all(x <= y for x, y in zip(a, b)):\n        return 'before'\n    if all(x >= y for x, y in zip(a, b)):\n        return 'after'\n    return 'concurrent'\n",
+   "hint": {
+    "en": "Check equality first, then whether every pair satisfies `x <= y`, then `x >= y`. If neither holds, some entries are bigger on each side.",
+    "es": "Revisa primero la igualdad, luego si cada par cumple `x <= y`, y después `x >= y`. Si ninguna se cumple, hay entradas mayores en cada lado."
+   },
+   "tests": [
+    [
+     "compare([1,0,2], [1,1,2])",
+     "'before'"
+    ],
+    [
+     "compare([3,1,0], [2,1,0])",
+     "'after'"
+    ],
+    [
+     "compare([2,1,0], [1,2,0])",
+     "'concurrent'"
+    ],
+    [
+     "compare([0,0,5], [5,0,0])",
+     "'concurrent'"
+    ],
+    [
+     "compare([4,4], [4,4])",
+     "'equal'"
+    ]
+   ]
+  },
+  {
+   "id": "ds-backoff",
+   "title": {
+    "en": "Exponential backoff schedule",
+    "es": "Calendario de espera exponencial"
+   },
+   "prompt": {
+    "en": "Write `backoff(base, factor, cap, attempts)` that returns the list of waits before each retry: the first wait is `base`, each next one is multiplied by `factor`, and no wait may exceed `cap`. Example: `backoff(100, 2, 1000, 6)` gives `[100, 200, 400, 800, 1000, 1000]`.",
+    "es": "Escribe `backoff(base, factor, cap, attempts)` que devuelva la lista de esperas antes de cada reintento: la primera espera es `base`, cada una de las siguientes se multiplica por `factor` y ninguna puede superar `cap`. Ejemplo: `backoff(100, 2, 1000, 6)` da `[100, 200, 400, 800, 1000, 1000]`."
+   },
+   "starter": "def backoff(base, factor, cap, attempts):\n    # TODO: waits never grow and the cap is ignored\n    return [base] * attempts\n",
+   "solution": "def backoff(base, factor, cap, attempts):\n    waits, w = [], base\n    for _ in range(attempts):\n        waits.append(min(w, cap))\n        w *= factor\n    return waits\n",
+   "hint": {
+    "en": "Keep a running wait `w`; append `min(w, cap)` and then multiply `w` by the factor.",
+    "es": "Lleva una espera acumulada `w`; agrega `min(w, cap)` y después multiplica `w` por el factor."
+   },
+   "tests": [
+    [
+     "backoff(100, 2, 1000, 6)",
+     "[100, 200, 400, 800, 1000, 1000]"
+    ],
+    [
+     "backoff(50, 3, 10000, 4)",
+     "[50, 150, 450, 1350]"
+    ],
+    [
+     "backoff(10, 2, 15, 3)",
+     "[10, 15, 15]"
+    ],
+    [
+     "backoff(5, 2, 100, 0)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "ds-idempotent-server",
+   "title": {
+    "en": "Apply requests idempotently",
+    "es": "Aplica solicitudes de forma idempotente"
+   },
+   "prompt": {
+    "en": "A server receives deposit requests `(key, amount)`, including retries with the same key. Write `apply_all(requests)` that starts from a balance of 0, applies each key only the first time it appears, and returns `(balance, replies)` where `replies` holds, for every request, the balance right after that key was first applied. Example: `apply_all([(\"a\",10), (\"a\",10), (\"b\",5)])` gives `(15, [10, 10, 15])`.",
+    "es": "Un servidor recibe solicitudes de depósito `(key, amount)`, incluidos reintentos con la misma clave. Escribe `apply_all(requests)` que empiece con saldo 0, aplique cada clave solo la primera vez que aparece y devuelva `(balance, replies)`, donde `replies` contiene, para cada solicitud, el saldo justo después de aplicar esa clave por primera vez. Ejemplo: `apply_all([(\"a\",10), (\"a\",10), (\"b\",5)])` da `(15, [10, 10, 15])`."
+   },
+   "starter": "def apply_all(requests):\n    # TODO: retries are applied again\n    balance, replies = 0, []\n    for key, amount in requests:\n        balance += amount\n        replies.append(balance)\n    return balance, replies\n",
+   "solution": "def apply_all(requests):\n    balance, seen, replies = 0, {}, []\n    for key, amount in requests:\n        if key not in seen:\n            balance += amount\n            seen[key] = balance\n        replies.append(seen[key])\n    return balance, replies\n",
+   "hint": {
+    "en": "Store a dict from key to the reply you gave the first time. For a repeated key, skip the deposit and return the stored reply.",
+    "es": "Guarda un diccionario de clave a la respuesta que diste la primera vez. Para una clave repetida, omite el depósito y devuelve la respuesta guardada."
+   },
+   "tests": [
+    [
+     "apply_all([('a',10), ('a',10), ('b',5)])",
+     "(15, [10, 10, 15])"
+    ],
+    [
+     "apply_all([('x',7), ('y',3), ('x',7), ('x',7)])",
+     "(10, [7, 10, 7, 7])"
+    ],
+    [
+     "apply_all([])",
+     "(0, [])"
+    ]
+   ]
+  }
+ ],
+ "ds-replication": [
+  {
+   "id": "ds-quorum-overlap",
+   "title": {
+    "en": "Quorum overlap check",
+    "es": "Comprueba el cruce de quórums"
+   },
+   "prompt": {
+    "en": "Write `quorum_ok(n, r, w)` that returns `True` when every read quorum of size `r` must overlap every write quorum of size `w` among `n` replicas, and `False` otherwise. Sizes outside `1..n` are invalid and return `False`. Example: `quorum_ok(3, 2, 2)` is `True`, `quorum_ok(5, 2, 3)` is `False`.",
+    "es": "Escribe `quorum_ok(n, r, w)` que devuelva `True` cuando todo quórum de lectura de tamaño `r` deba cruzarse con todo quórum de escritura de tamaño `w` entre `n` réplicas, y `False` si no. Los tamaños fuera de `1..n` no son válidos y devuelven `False`. Ejemplo: `quorum_ok(3, 2, 2)` es `True`, `quorum_ok(5, 2, 3)` es `False`."
+   },
+   "starter": "def quorum_ok(n, r, w):\n    # TODO: a majority on one side is not enough\n    return r > n // 2 or w > n // 2\n",
+   "solution": "def quorum_ok(n, r, w):\n    if not (1 <= r <= n and 1 <= w <= n):\n        return False\n    return r + w > n\n",
+   "hint": {
+    "en": "Two subsets of sizes r and w of an n-element set must share an element exactly when r + w > n. Validate the sizes first.",
+    "es": "Dos subconjuntos de tamaños r y w de un conjunto de n elementos comparten un elemento exactamente cuando r + w > n. Valida primero los tamaños."
+   },
+   "tests": [
+    [
+     "quorum_ok(3, 2, 2)",
+     "True"
+    ],
+    [
+     "quorum_ok(5, 2, 3)",
+     "False"
+    ],
+    [
+     "quorum_ok(5, 1, 5)",
+     "True"
+    ],
+    [
+     "quorum_ok(3, 3, 1)",
+     "True"
+    ],
+    [
+     "quorum_ok(3, 4, 1)",
+     "False"
+    ],
+    [
+     "quorum_ok(4, 3, 1)",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "ds-gcounter-merge",
+   "title": {
+    "en": "Merge G-counters",
+    "es": "Combina G-counters"
+   },
+   "prompt": {
+    "en": "A G-counter state is a dict from replica name to count. Write `merge(a, b)` that returns a new dict with every replica from either input and the maximum count for each (a missing replica counts as 0), and `value(c)` that returns the counter's total. Example: `merge({\"A\": 4, \"B\": 1}, {\"A\": 2, \"C\": 3})` gives `{\"A\": 4, \"B\": 1, \"C\": 3}` and its value is 8.",
+    "es": "El estado de un G-counter es un diccionario de nombre de réplica a cuenta. Escribe `merge(a, b)` que devuelva un diccionario nuevo con cada réplica de cualquiera de las entradas y la cuenta máxima de cada una (una réplica que falta cuenta como 0), y `value(c)` que devuelva el total del contador. Ejemplo: `merge({\"A\": 4, \"B\": 1}, {\"A\": 2, \"C\": 3})` da `{\"A\": 4, \"B\": 1, \"C\": 3}` y su valor es 8."
+   },
+   "starter": "def merge(a, b):\n    # TODO: adding counts double-counts repeated merges\n    out = dict(a)\n    for k, v in b.items():\n        out[k] = out.get(k, 0) + v\n    return out\n\n\ndef value(c):\n    return sum(c.values())\n",
+   "solution": "def merge(a, b):\n    return {k: max(a.get(k, 0), b.get(k, 0)) for k in set(a) | set(b)}\n\n\ndef value(c):\n    return sum(c.values())\n",
+   "hint": {
+    "en": "Iterate over the union of keys and take `max(a.get(k, 0), b.get(k, 0))`. That makes merge idempotent: merging a state with itself returns the same state.",
+    "es": "Recorre la unión de las claves y toma `max(a.get(k, 0), b.get(k, 0))`. Eso hace que la combinación sea idempotente: combinar un estado consigo mismo devuelve el mismo estado."
+   },
+   "tests": [
+    [
+     "merge({'A': 4, 'B': 1}, {'A': 2, 'C': 3})",
+     "{'A': 4, 'B': 1, 'C': 3}"
+    ],
+    [
+     "value(merge({'A': 4, 'B': 1}, {'A': 2, 'C': 3}))",
+     "8"
+    ],
+    [
+     "merge({'A': 2}, {'A': 2})",
+     "{'A': 2}"
+    ],
+    [
+     "merge({'A': 1, 'B': 5}, {}) == merge({}, {'A': 1, 'B': 5})",
+     "True"
+    ],
+    [
+     "value(merge(merge({'X': 3}, {'Y': 2}), {'X': 3}))",
+     "5"
+    ]
+   ]
+  },
+  {
+   "id": "ds-quorum-read",
+   "title": {
+    "en": "Pick the latest from a quorum read",
+    "es": "Elige la más reciente de una lectura de quórum"
+   },
+   "prompt": {
+    "en": "Each replica reply is `(version, value)` or `None` if the replica has never seen the key. Write `quorum_read(replies, r)` that returns `None` if fewer than `r` replies arrived in total (count every element, including `None`); otherwise it returns the value with the highest version among the first `r` replies, or `None` if all of those are `None`. Example: `quorum_read([(1, \"red\"), (2, \"blue\"), None], 2)` gives `\"blue\"`.",
+    "es": "Cada respuesta de réplica es `(version, value)` o `None` si la réplica nunca vio la clave. Escribe `quorum_read(replies, r)` que devuelva `None` si llegaron menos de `r` respuestas en total (cuenta cada elemento, incluido `None`); si no, devuelve el valor con la versión más alta entre las primeras `r` respuestas, o `None` si todas esas son `None`. Ejemplo: `quorum_read([(1, \"red\"), (2, \"blue\"), None], 2)` da `\"blue\"`."
+   },
+   "starter": "def quorum_read(replies, r):\n    # TODO: trusting the first reply returns stale data\n    return replies[0][1] if replies and replies[0] else None\n",
+   "solution": "def quorum_read(replies, r):\n    if len(replies) < r:\n        return None\n    found = [x for x in replies[:r] if x is not None]\n    if not found:\n        return None\n    return max(found)[1]\n",
+   "hint": {
+    "en": "Check the count first, then keep only the non-`None` replies among the first `r`, and take the one with the largest version (tuples compare by their first element first).",
+    "es": "Revisa primero la cantidad, luego quédate solo con las respuestas que no son `None` entre las primeras `r`, y toma la de mayor versión (las tuplas se comparan primero por su primer elemento)."
+   },
+   "tests": [
+    [
+     "quorum_read([(1, 'red'), (2, 'blue'), None], 2)",
+     "'blue'"
+    ],
+    [
+     "quorum_read([None, (3, 'x'), (5, 'y')], 2)",
+     "'x'"
+    ],
+    [
+     "quorum_read([(1, 'a')], 2)",
+     "None"
+    ],
+    [
+     "quorum_read([None, None, (1, 'z')], 2)",
+     "None"
+    ],
+    [
+     "quorum_read([(4, 'p'), (4, 'p'), (2, 'q')], 3)",
+     "'p'"
+    ]
+   ]
+  },
+  {
+   "id": "ds-read-your-writes",
+   "title": {
+    "en": "Route reads for read-your-writes",
+    "es": "Dirige lecturas para leer tus propias escrituras"
+   },
+   "prompt": {
+    "en": "Write `choose_replica(applied, last_write)` where `applied` is a dict from replica name to the log position it has applied, and `last_write` is the client's last write position. Return the alphabetically first follower (any name other than `\"leader\"`) whose position is at least `last_write`; if none qualifies, return `\"leader\"`. Example: `choose_replica({\"leader\": 9, \"f1\": 7, \"f2\": 9}, 8)` gives `\"f2\"`.",
+    "es": "Escribe `choose_replica(applied, last_write)`, donde `applied` es un diccionario de nombre de réplica a la posición del registro que ya aplicó, y `last_write` es la posición de la última escritura del cliente. Devuelve el seguidor alfabéticamente primero (cualquier nombre distinto de `\"leader\"`) cuya posición sea al menos `last_write`; si ninguno cumple, devuelve `\"leader\"`. Ejemplo: `choose_replica({\"leader\": 9, \"f1\": 7, \"f2\": 9}, 8)` da `\"f2\"`."
+   },
+   "starter": "def choose_replica(applied, last_write):\n    # TODO: ignores replication lag\n    followers = sorted(n for n in applied if n != 'leader')\n    return followers[0] if followers else 'leader'\n",
+   "solution": "def choose_replica(applied, last_write):\n    for name in sorted(applied):\n        if name != 'leader' and applied[name] >= last_write:\n            return name\n    return 'leader'\n",
+   "hint": {
+    "en": "Sort the names, skip the leader, and return the first follower that has caught up to `last_write`. Fall back to the leader, which always has every write.",
+    "es": "Ordena los nombres, omite al líder y devuelve el primer seguidor que alcanzó `last_write`. Si no hay, usa el líder, que siempre tiene todas las escrituras."
+   },
+   "tests": [
+    [
+     "choose_replica({'leader': 9, 'f1': 7, 'f2': 9}, 8)",
+     "'f2'"
+    ],
+    [
+     "choose_replica({'leader': 5, 'f1': 5, 'f2': 5}, 5)",
+     "'f1'"
+    ],
+    [
+     "choose_replica({'leader': 12, 'f1': 3, 'f2': 10}, 11)",
+     "'leader'"
+    ],
+    [
+     "choose_replica({'leader': 2}, 0)",
+     "'leader'"
+    ]
+   ]
+  }
+ ],
+ "ds-consensus": [
+  {
+   "id": "ds-raft-majority",
+   "title": {
+    "en": "Majority vote for Raft",
+    "es": "Voto de mayoría para Raft"
+   },
+   "prompt": {
+    "en": "Write `wins_election(cluster_size, votes)` where `votes` is a list of node names that granted their vote (it may contain duplicates from retransmitted replies). Return `True` if the distinct voters form a strict majority of the whole cluster. Example: `wins_election(5, [\"n1\", \"n2\", \"n3\"])` is `True`; `wins_election(4, [\"a\", \"b\"])` is `False`.",
+    "es": "Escribe `wins_election(cluster_size, votes)`, donde `votes` es una lista de nombres de nodos que dieron su voto (puede tener duplicados por respuestas retransmitidas). Devuelve `True` si los votantes distintos forman una mayoría estricta del clúster completo. Ejemplo: `wins_election(5, [\"n1\", \"n2\", \"n3\"])` es `True`; `wins_election(4, [\"a\", \"b\"])` es `False`."
+   },
+   "starter": "def wins_election(cluster_size, votes):\n    # TODO: duplicates are counted and half is not a majority\n    return len(votes) >= cluster_size / 2\n",
+   "solution": "def wins_election(cluster_size, votes):\n    return len(set(votes)) * 2 > cluster_size\n",
+   "hint": {
+    "en": "Count distinct voters with a set, and require more than half: `count * 2 > cluster_size` avoids floating-point division.",
+    "es": "Cuenta los votantes distintos con un conjunto y exige más de la mitad: `count * 2 > cluster_size` evita la división con decimales."
+   },
+   "tests": [
+    [
+     "wins_election(5, ['n1', 'n2', 'n3'])",
+     "True"
+    ],
+    [
+     "wins_election(4, ['a', 'b'])",
+     "False"
+    ],
+    [
+     "wins_election(5, ['n1', 'n1', 'n2', 'n2'])",
+     "False"
+    ],
+    [
+     "wins_election(3, ['x', 'y', 'x'])",
+     "True"
+    ],
+    [
+     "wins_election(1, ['solo'])",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "ds-commit-index",
+   "title": {
+    "en": "Advance the Raft commit index",
+    "es": "Avanza el índice de commit de Raft"
+   },
+   "prompt": {
+    "en": "Write `commit_index(log_terms, match, current_term, commit)`. `log_terms[i]` is the term of the leader's entry at index `i + 1`; `match` is a list with the highest index stored on every node, the leader included; `commit` is the current commit index. Return the largest index `n > commit` such that a strict majority of nodes have `match >= n` and `log_terms[n - 1] == current_term`; if there is none, return `commit`. Example: `commit_index([1, 1, 2, 3, 3], [5, 5, 4, 2, 0], 3, 0)` gives `4`.",
+    "es": "Escribe `commit_index(log_terms, match, current_term, commit)`. `log_terms[i]` es el término de la entrada del líder en el índice `i + 1`; `match` es una lista con el índice más alto guardado en cada nodo, incluido el líder; `commit` es el índice de commit actual. Devuelve el mayor índice `n > commit` tal que una mayoría estricta de nodos tenga `match >= n` y `log_terms[n - 1] == current_term`; si no hay ninguno, devuelve `commit`. Ejemplo: `commit_index([1, 1, 2, 3, 3], [5, 5, 4, 2, 0], 3, 0)` da `4`."
+   },
+   "starter": "def commit_index(log_terms, match, current_term, commit):\n    # TODO: ignores the current-term rule\n    s = sorted(match, reverse=True)\n    return max(commit, s[len(match) // 2])\n",
+   "solution": "def commit_index(log_terms, match, current_term, commit):\n    for n in range(len(log_terms), commit, -1):\n        have = sum(1 for m in match if m >= n)\n        if have * 2 > len(match) and log_terms[n - 1] == current_term:\n            return n\n    return commit\n",
+   "hint": {
+    "en": "Scan candidate indexes from the end of the log down to `commit + 1`. For each, count the nodes whose match is at least that index and check the entry's term.",
+    "es": "Recorre los índices candidatos desde el final del registro hasta `commit + 1`. Para cada uno, cuenta los nodos cuyo match sea al menos ese índice y revisa el término de la entrada."
+   },
+   "tests": [
+    [
+     "commit_index([1, 1, 2, 3, 3], [5, 5, 4, 2, 0], 3, 0)",
+     "4"
+    ],
+    [
+     "commit_index([1, 1, 2], [3, 3, 3, 0, 0], 3, 1)",
+     "1"
+    ],
+    [
+     "commit_index([2, 2, 2], [3, 3, 1], 2, 0)",
+     "3"
+    ],
+    [
+     "commit_index([1, 2], [2, 2, 2], 2, 2)",
+     "2"
+    ],
+    [
+     "commit_index([4, 4, 5], [3, 3, 3, 3, 1], 5, 2)",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "ds-two-phase",
+   "title": {
+    "en": "Decide a two-phase commit",
+    "es": "Decide un commit en dos fases"
+   },
+   "prompt": {
+    "en": "Write `decide(votes)` where `votes` maps each participant to `\"yes\"`, `\"no\"` or `None` (no answer before the timeout). Return `\"commit\"` only if every participant voted `\"yes\"`; otherwise return `\"abort\"`. A transaction with no participants commits. Example: `decide({\"a\": \"yes\", \"b\": None})` gives `\"abort\"`.",
+    "es": "Escribe `decide(votes)`, donde `votes` asigna a cada participante `\"yes\"`, `\"no\"` o `None` (sin respuesta antes del tiempo de espera). Devuelve `\"commit\"` solo si todos los participantes votaron `\"yes\"`; si no, devuelve `\"abort\"`. Una transacción sin participantes se confirma. Ejemplo: `decide({\"a\": \"yes\", \"b\": None})` da `\"abort\"`."
+   },
+   "starter": "def decide(votes):\n    # TODO: a majority is not enough for atomic commit\n    yes = sum(1 for v in votes.values() if v == 'yes')\n    return 'commit' if yes * 2 > len(votes) else 'abort'\n",
+   "solution": "def decide(votes):\n    return 'commit' if all(v == 'yes' for v in votes.values()) else 'abort'\n",
+   "hint": {
+    "en": "Atomic commit needs unanimity. A missing vote counts as no, because the coordinator cannot know the participant can commit.",
+    "es": "El commit atómico necesita unanimidad. Un voto que falta cuenta como no, porque el coordinador no puede saber si el participante puede confirmar."
+   },
+   "tests": [
+    [
+     "decide({'a': 'yes', 'b': None})",
+     "'abort'"
+    ],
+    [
+     "decide({'a': 'yes', 'b': 'yes', 'c': 'yes'})",
+     "'commit'"
+    ],
+    [
+     "decide({'a': 'yes', 'b': 'yes', 'c': 'no'})",
+     "'abort'"
+    ],
+    [
+     "decide({})",
+     "'commit'"
+    ]
+   ]
+  },
+  {
+   "id": "ds-fencing",
+   "title": {
+    "en": "Storage with fencing tokens",
+    "es": "Almacenamiento con tokens de cercado"
+   },
+   "prompt": {
+    "en": "Write `fenced_writes(writes)` where each write is `(token, text)` in arrival order. The storage accepts a write if its token is greater than or equal to the highest token accepted so far, and rejects it otherwise. Return the list of accepted texts. Example: `fenced_writes([(1, \"a\"), (2, \"b\"), (1, \"c\")])` gives `[\"a\", \"b\"]`.",
+    "es": "Escribe `fenced_writes(writes)`, donde cada escritura es `(token, text)` en orden de llegada. El almacenamiento acepta una escritura si su token es mayor o igual que el token más alto aceptado hasta ahora, y si no la rechaza. Devuelve la lista de textos aceptados. Ejemplo: `fenced_writes([(1, \"a\"), (2, \"b\"), (1, \"c\")])` da `[\"a\", \"b\"]`."
+   },
+   "starter": "def fenced_writes(writes):\n    # TODO: accepts writes from stale lock holders\n    return [text for token, text in writes]\n",
+   "solution": "def fenced_writes(writes):\n    highest, accepted = 0, []\n    for token, text in writes:\n        if token >= highest:\n            highest = token\n            accepted.append(text)\n    return accepted\n",
+   "hint": {
+    "en": "Keep the highest accepted token in a variable. The same holder may write several times with the same token, so use `>=`.",
+    "es": "Guarda el token aceptado más alto en una variable. El mismo poseedor puede escribir varias veces con el mismo token, así que usa `>=`."
+   },
+   "tests": [
+    [
+     "fenced_writes([(1, 'a'), (2, 'b'), (1, 'c')])",
+     "['a', 'b']"
+    ],
+    [
+     "fenced_writes([(3, 'x'), (3, 'y'), (4, 'z'), (2, 'w')])",
+     "['x', 'y', 'z']"
+    ],
+    [
+     "fenced_writes([(5, 'p'), (1, 'q'), (6, 'r')])",
+     "['p', 'r']"
+    ],
+    [
+     "fenced_writes([])",
+     "[]"
+    ]
+   ]
+  }
+ ],
+ "ds-scale": [
+  {
+   "id": "ds-ring-lookup",
+   "title": {
+    "en": "Consistent-hash lookup",
+    "es": "Búsqueda en hashing consistente"
+   },
+   "prompt": {
+    "en": "A ring is given as a list of `(position, node)` pairs in any order, with positions from 0 to 99. Write `lookup(ring, key_pos)` that returns the node of the first point whose position is greater than or equal to `key_pos`, wrapping around to the smallest position if there is none. Example: with `ring = [(10, \"A\"), (40, \"B\"), (75, \"C\")]`, `lookup(ring, 41)` gives `\"C\"` and `lookup(ring, 90)` gives `\"A\"`.",
+    "es": "Un anillo se da como una lista de pares `(position, node)` en cualquier orden, con posiciones de 0 a 99. Escribe `lookup(ring, key_pos)` que devuelva el nodo del primer punto cuya posición sea mayor o igual que `key_pos`, dando la vuelta a la posición más pequeña si no hay ninguno. Ejemplo: con `ring = [(10, \"A\"), (40, \"B\"), (75, \"C\")]`, `lookup(ring, 41)` da `\"C\"` y `lookup(ring, 90)` da `\"A\"`."
+   },
+   "starter": "def lookup(ring, key_pos):\n    # TODO: this is hash mod N, not a ring\n    return ring[key_pos % len(ring)][1]\n",
+   "solution": "def lookup(ring, key_pos):\n    points = sorted(ring)\n    for pos, node in points:\n        if pos >= key_pos:\n            return node\n    return points[0][1]\n",
+   "hint": {
+    "en": "Sort the points by position, return the first with `pos >= key_pos`, and if the loop finishes, wrap around to the first point.",
+    "es": "Ordena los puntos por posición, devuelve el primero con `pos >= key_pos` y, si el ciclo termina, da la vuelta al primer punto."
+   },
+   "tests": [
+    [
+     "lookup([(10, 'A'), (40, 'B'), (75, 'C')], 41)",
+     "'C'"
+    ],
+    [
+     "lookup([(10, 'A'), (40, 'B'), (75, 'C')], 90)",
+     "'A'"
+    ],
+    [
+     "lookup([(75, 'C'), (10, 'A'), (40, 'B')], 40)",
+     "'B'"
+    ],
+    [
+     "lookup([(75, 'C'), (10, 'A'), (40, 'B')], 0)",
+     "'A'"
+    ],
+    [
+     "lookup([(50, 'X')], 99)",
+     "'X'"
+    ]
+   ]
+  },
+  {
+   "id": "ds-moved-keys",
+   "title": {
+    "en": "Count keys that move",
+    "es": "Cuenta las claves que se mueven"
+   },
+   "prompt": {
+    "en": "Write `moved(before, after)` that takes two dicts mapping each key to its owner node (same keys in both) and returns the number of keys whose owner changed. Then write `mod_moved(hashes, n1, n2)` that returns how many of the integer hash values in the list map to a different shard under `h % n1` and `h % n2`. Example: `mod_moved([0, 1, 2, 3, 4, 5], 2, 3)` gives `4`.",
+    "es": "Escribe `moved(before, after)`, que recibe dos diccionarios que asignan a cada clave su nodo dueño (con las mismas claves) y devuelve cuántas claves cambiaron de dueño. Luego escribe `mod_moved(hashes, n1, n2)`, que devuelve cuántos de los valores hash enteros de la lista van a un fragmento distinto con `h % n1` y con `h % n2`. Ejemplo: `mod_moved([0, 1, 2, 3, 4, 5], 2, 3)` da `4`."
+   },
+   "starter": "def moved(before, after):\n    # TODO: compares counts instead of owners\n    return abs(len(set(before.values())) - len(set(after.values())))\n\n\ndef mod_moved(hashes, n1, n2):\n    return 0\n",
+   "solution": "def moved(before, after):\n    return sum(1 for k in before if before[k] != after[k])\n\n\ndef mod_moved(hashes, n1, n2):\n    return sum(1 for h in hashes if h % n1 != h % n2)\n",
+   "hint": {
+    "en": "Both functions are a count over items: compare the owner of each key, or compare `h % n1` with `h % n2` for each hash.",
+    "es": "Las dos funciones cuentan elementos: compara el dueño de cada clave, o compara `h % n1` con `h % n2` para cada hash."
+   },
+   "tests": [
+    [
+     "moved({'a': 'X', 'b': 'Y', 'c': 'X'}, {'a': 'X', 'b': 'Z', 'c': 'Z'})",
+     "2"
+    ],
+    [
+     "moved({'k': 'A'}, {'k': 'A'})",
+     "0"
+    ],
+    [
+     "mod_moved([0, 1, 2, 3, 4, 5], 2, 3)",
+     "4"
+    ],
+    [
+     "mod_moved(list(range(100)), 4, 5)",
+     "80"
+    ],
+    [
+     "mod_moved([], 3, 4)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "ds-power-of-two",
+   "title": {
+    "en": "Power of two choices",
+    "es": "El poder de dos opciones"
+   },
+   "prompt": {
+    "en": "Write `assign(loads, pairs)`. `loads` is a list with the current number of active requests per server; `pairs` is a list of `(a, b)` server indexes sampled for each new request. For each pair, send the request to the server with the smaller load (on a tie, the smaller index), increment its load, and record the index. Return `(chosen, loads)`, where `loads` is the final list. Example: `assign([3, 0, 2], [(0, 1), (0, 2), (1, 2)])` gives `([1, 2, 1], [3, 2, 3])`.",
+    "es": "Escribe `assign(loads, pairs)`. `loads` es una lista con el número actual de solicitudes activas por servidor; `pairs` es una lista de índices de servidores `(a, b)` tomados al azar para cada solicitud nueva. Para cada par, envía la solicitud al servidor con menos carga (si empatan, al de índice menor), incrementa su carga y registra el índice. Devuelve `(chosen, loads)`, donde `loads` es la lista final. Ejemplo: `assign([3, 0, 2], [(0, 1), (0, 2), (1, 2)])` da `([1, 2, 1], [3, 2, 3])`."
+   },
+   "starter": "def assign(loads, pairs):\n    # TODO: always takes the first sampled server\n    loads, chosen = list(loads), []\n    for a, b in pairs:\n        loads[a] += 1\n        chosen.append(a)\n    return chosen, loads\n",
+   "solution": "def assign(loads, pairs):\n    loads, chosen = list(loads), []\n    for a, b in pairs:\n        s = a if (loads[a], a) <= (loads[b], b) else b\n        loads[s] += 1\n        chosen.append(s)\n    return chosen, loads\n",
+   "hint": {
+    "en": "Compare `(loads[a], a)` with `(loads[b], b)`: tuples compare by load first and by index on a tie. Copy the list so you do not modify the caller's.",
+    "es": "Compara `(loads[a], a)` con `(loads[b], b)`: las tuplas se comparan primero por carga y por índice si empatan. Copia la lista para no modificar la de quien llama."
+   },
+   "tests": [
+    [
+     "assign([3, 0, 2], [(0, 1), (0, 2), (1, 2)])",
+     "([1, 2, 1], [3, 2, 3])"
+    ],
+    [
+     "assign([1, 1], [(1, 0), (0, 1)])",
+     "([0, 1], [2, 2])"
+    ],
+    [
+     "assign([5, 5, 0], [(2, 0), (2, 1), (2, 0)])",
+     "([2, 2, 2], [5, 5, 3])"
+    ],
+    [
+     "assign([0], [])",
+     "([], [0])"
+    ]
+   ]
+  },
+  {
+   "id": "ds-dedup-consumer",
+   "title": {
+    "en": "Deduplicating consumer",
+    "es": "Consumidor con deduplicación"
+   },
+   "prompt": {
+    "en": "A queue delivers messages at least once. Each delivery is `(msg_id, amount)`. Write `consume(deliveries)` that applies each message id once, returning `(total, duplicates)` where `total` is the sum of the amounts applied and `duplicates` is the number of deliveries that were skipped. Example: `consume([(\"m1\", 10), (\"m2\", 5), (\"m1\", 10)])` gives `(15, 1)`.",
+    "es": "Una cola entrega mensajes al menos una vez. Cada entrega es `(msg_id, amount)`. Escribe `consume(deliveries)` que aplique cada id de mensaje una sola vez y devuelva `(total, duplicates)`, donde `total` es la suma de los montos aplicados y `duplicates` el número de entregas omitidas. Ejemplo: `consume([(\"m1\", 10), (\"m2\", 5), (\"m1\", 10)])` da `(15, 1)`."
+   },
+   "starter": "def consume(deliveries):\n    # TODO: duplicates are applied again\n    return sum(a for _, a in deliveries), 0\n",
+   "solution": "def consume(deliveries):\n    seen, total, dups = set(), 0, 0\n    for msg_id, amount in deliveries:\n        if msg_id in seen:\n            dups += 1\n        else:\n            seen.add(msg_id)\n            total += amount\n    return total, dups\n",
+   "hint": {
+    "en": "Keep a set of processed ids. Check it before applying the amount, and add the id at the same moment you apply it.",
+    "es": "Guarda un conjunto de ids procesados. Revísalo antes de aplicar el monto y agrega el id en el mismo momento en que lo aplicas."
+   },
+   "tests": [
+    [
+     "consume([('m1', 10), ('m2', 5), ('m1', 10)])",
+     "(15, 1)"
+    ],
+    [
+     "consume([('a', 1), ('a', 1), ('a', 1)])",
+     "(1, 2)"
+    ],
+    [
+     "consume([('x', 4), ('y', 6)])",
+     "(10, 0)"
+    ],
+    [
+     "consume([])",
+     "(0, 0)"
+    ]
+   ]
+  }
  ]
 }

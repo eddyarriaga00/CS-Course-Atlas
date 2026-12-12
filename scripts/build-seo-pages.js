@@ -58,7 +58,8 @@ const CATEGORY_ROUTE_MAP = {
     architecture: '/computer-architecture',
     'linear-algebra': '/linear-algebra',
     statistics: '/statistics',
-    compilers: '/compilers'
+    compilers: '/compilers',
+    'distributed-systems': '/distributed-systems'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -88,7 +89,8 @@ const CATEGORY_LABEL_MAP = {
     architecture: 'Computer Architecture',
     'linear-algebra': 'Linear Algebra for CS',
     statistics: 'Statistics for CS',
-    compilers: 'Compilers & Interpreters'
+    compilers: 'Compilers & Interpreters',
+    'distributed-systems': 'Distributed Systems'
 };
 
 const ROUTE_PAGES = [
@@ -352,6 +354,15 @@ const ROUTE_PAGES = [
         heading: 'Compilers & Interpreters',
         lead: 'Build your own language, from tokens to bytecode.',
         moduleCategory: 'compilers'
+    },
+    {
+        route: '/distributed-systems',
+        filename: 'distributed-systems.html',
+        title: 'Distributed Systems | CS Course Atlas',
+        description: 'Learn distributed systems with deterministic, runnable Python simulations: partial failure, RPC timeouts, retries and idempotency keys, Lamport and vector clocks, leader-follower replication, consistency models, quorums, CAP and PACELC, CRDTs, failure detection, Raft leader election and log replication, two-phase commit, leases and fencing tokens, sharding, consistent hashing, load balancing, message queues, Dynamo, Kafka and MapReduce.',
+        heading: 'Distributed Systems',
+        lead: 'Many machines acting as one, simulated step by step.',
+        moduleCategory: 'distributed-systems'
     },
     {
         route: '/flashcards',
@@ -618,7 +629,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

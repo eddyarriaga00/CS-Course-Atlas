@@ -166,6 +166,12 @@
    "type": "video",
    "title": "Creating Your Own Programming Language - Computerphile",
    "channel": "Computerphile"
+  },
+  "distributed-systems": {
+   "id": "UEAMfLPZZhE",
+   "type": "video",
+   "title": "Distributed Systems 1.1: Introduction",
+   "channel": "Martin Kleppmann"
   }
  },
  "modules": {
@@ -5605,6 +5611,166 @@
      "id": "c32zXYAK7CI",
      "type": "video",
      "title": "Garbage Collection (Mark & Sweep) - Computerphile",
+     "channel": "Computerphile"
+    }
+   }
+  },
+  "ds-foundations": {
+   "series": {
+    "id": "UEAMfLPZZhE",
+    "type": "video",
+    "title": "Distributed Systems 1.1: Introduction",
+    "channel": "Martin Kleppmann"
+   },
+   "topics": {
+    "What Is a Distributed System": {
+     "id": "cQP8WApzIQQ",
+     "type": "video",
+     "title": "Lecture 1: Introduction",
+     "channel": "MIT 6.824: Distributed Systems"
+    },
+    "The Fallacies of Distributed Computing": {
+     "id": "MDuWnzVnfpI",
+     "type": "video",
+     "title": "Distributed Systems 2.1: The two generals problem",
+     "channel": "Martin Kleppmann"
+    },
+    "RPC, Timeouts and Retries": {
+     "id": "S2osKiqQG9s",
+     "type": "video",
+     "title": "Distributed Systems 1.3: RPC (Remote Procedure Call)",
+     "channel": "Martin Kleppmann"
+    },
+    "Time and Lamport Clocks": {
+     "id": "FQ_2N3AQu0M",
+     "type": "video",
+     "title": "Distributed Systems 3.1: Physical time",
+     "channel": "Martin Kleppmann"
+    },
+    "Vector Clocks and Causality": {
+     "id": "x-D8iFU1d-o",
+     "type": "video",
+     "title": "Distributed Systems 4.1: Logical time",
+     "channel": "Martin Kleppmann"
+    }
+   }
+  },
+  "ds-replication": {
+   "series": {
+    "id": "mBUCF1WGI_I",
+    "type": "video",
+    "title": "Distributed Systems 5.1: Replication",
+    "channel": "Martin Kleppmann"
+   },
+   "topics": {
+    "Leader-Follower Replication": {
+     "id": "mlWOQuO55PE",
+     "type": "video",
+     "title": "Distributed Systems 5.3: State machine replication",
+     "channel": "Martin Kleppmann"
+    },
+    "Consistency Models": {
+     "id": "noUNH3jDLC0",
+     "type": "video",
+     "title": "Distributed Systems 7.2: Linearizability",
+     "channel": "Martin Kleppmann"
+    },
+    "Quorums": {
+     "id": "uNxl3BFcKSA",
+     "type": "video",
+     "title": "Distributed Systems 5.2: Quorums",
+     "channel": "Martin Kleppmann"
+    },
+    "CAP and PACELC": {
+     "id": "BHqjEjzAicA",
+     "type": "video",
+     "title": "CAP Theorem Simplified",
+     "channel": "ByteByteGo"
+    },
+    "Conflict Resolution and CRDTs": {
+     "id": "OqqliwwG0SM",
+     "type": "video",
+     "title": "Distributed Systems 8.1: Collaboration software",
+     "channel": "Martin Kleppmann"
+    }
+   }
+  },
+  "ds-consensus": {
+   "series": {
+    "id": "rN6ma561tak",
+    "type": "video",
+    "title": "Distributed Systems 6.1: Consensus",
+    "channel": "Martin Kleppmann"
+   },
+   "topics": {
+    "Failure Detection": {
+     "id": "43TDfUNsM3E",
+     "type": "video",
+     "title": "Distributed Systems 2.4: Fault tolerance",
+     "channel": "Martin Kleppmann"
+    },
+    "Leader Election": {
+     "id": "64Zp3tzNbpE",
+     "type": "video",
+     "title": "Lecture 6: Fault Tolerance: Raft (1)",
+     "channel": "MIT 6.824: Distributed Systems"
+    },
+    "Raft Log Replication": {
+     "id": "uXEYuDwm7e4",
+     "type": "video",
+     "title": "Distributed Systems 6.2: Raft",
+     "channel": "Martin Kleppmann"
+    },
+    "Two-Phase Commit": {
+     "id": "-_rdWB9hN1c",
+     "type": "video",
+     "title": "Distributed Systems 7.1: Two-phase commit",
+     "channel": "Martin Kleppmann"
+    },
+    "Locks, Leases and Fencing Tokens": {
+     "id": "y8f7ZG_UnGI",
+     "type": "video",
+     "title": "Distributed Systems 2.3: System models",
+     "channel": "Martin Kleppmann"
+    }
+   }
+  },
+  "ds-scale": {
+   "series": {
+    "id": "oeycOVX70aE",
+    "type": "video",
+    "title": "Distributed Systems 8.2: Google's Spanner",
+    "channel": "Martin Kleppmann"
+   },
+   "topics": {
+    "Partitioning and Sharding": {
+     "id": "_1IKwnbscQU",
+     "type": "video",
+     "title": "7 Must-know Strategies to Scale Your Database",
+     "channel": "ByteByteGo"
+    },
+    "Consistent Hashing": {
+     "id": "UF9Iqmg94tk",
+     "type": "video",
+     "title": "Consistent Hashing | Algorithms You Should Know #1",
+     "channel": "ByteByteGo"
+    },
+    "Load Balancing": {
+     "id": "dBmxNsS3BGE",
+     "type": "video",
+     "title": "Top 6 Load Balancing Algorithms Every Developer Should Know",
+     "channel": "ByteByteGo"
+    },
+    "Message Queues and Delivery Guarantees": {
+     "id": "-RDyEFvnTXI",
+     "type": "video",
+     "title": "Apache Kafka Fundamentals You Should Know",
+     "channel": "ByteByteGo"
+    },
+    "Case Studies: Dynamo, Kafka and MapReduce": {
+     "id": "cvhKoniK5Uo",
+     "type": "video",
+     "title": "MapReduce - Computerphile",
      "channel": "Computerphile"
     }
    }
