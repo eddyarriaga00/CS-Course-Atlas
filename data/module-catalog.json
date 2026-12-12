@@ -30,7 +30,8 @@
   "theory",
   "calculus",
   "digital-logic",
-  "oop-design"
+  "oop-design",
+  "programming-languages"
  ],
  "sequence": [
   "python-first-programs",
@@ -184,7 +185,11 @@
   "ood-modelling",
   "ood-principles",
   "ood-patterns",
-  "ood-case-studies"
+  "ood-case-studies",
+  "pl-paradigms",
+  "pl-functional",
+  "pl-types",
+  "pl-features"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -338,7 +343,11 @@
   "ood-modelling": "oop-design",
   "ood-principles": "oop-design",
   "ood-patterns": "oop-design",
-  "ood-case-studies": "oop-design"
+  "ood-case-studies": "oop-design",
+  "pl-paradigms": "programming-languages",
+  "pl-functional": "programming-languages",
+  "pl-types": "programming-languages",
+  "pl-features": "programming-languages"
  },
  "modules": [
   {
@@ -2918,6 +2927,74 @@
    "es": {
     "title": "Diseñar sistemas reales",
     "description": "Junta el modelado, los principios y los patrones en problemas clásicos de entrevistas de diseño orientado a objetos: un estacionamiento con políticas intercambiables para buscar lugar y cobrar, una biblioteca cuyo modelo registra eventos de dominio para multas y listas de espera, diseñar para el cambio con puntos de extensión y enums cerrados, refactorizar paso a paso un método heredado protegido por pruebas de caracterización, y diseñar una API en Java con inmutabilidad, Optional frente a excepciones e interfaces fluidas."
+   }
+  },
+  {
+   "id": "pl-paradigms",
+   "title": "Paradigms and Evaluation",
+   "description": "Step back from any single language and compare how languages think: imperative, object-oriented, functional and logic paradigms, syntax versus semantics, expressions versus statements, eager, lazy and short-circuit evaluation with generators and thunks, and a tiny Lisp that shows what it means for code to be data.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Programming Paradigms",
+    "Syntax and Semantics",
+    "Expressions and Statements",
+    "Evaluation Strategies",
+    "Code as Data"
+   ],
+   "es": {
+    "title": "Paradigmas y evaluación",
+    "description": "Da un paso atrás de cualquier lenguaje en particular y compara cómo piensan los lenguajes: los paradigmas imperativo, orientado a objetos, funcional y lógico, la sintaxis frente a la semántica, las expresiones frente a las instrucciones, la evaluación ansiosa, perezosa y en cortocircuito con generadores y thunks, y un Lisp diminuto que muestra qué significa que el código sea datos."
+   }
+  },
+  {
+   "id": "pl-functional",
+   "title": "Functional Programming",
+   "description": "Program with functions as values: first-class and higher-order functions, closures and currying, pure functions and immutable data, recursion and tail calls (and why Python has no tail-call optimisation), map, filter and fold with function composition, and algebraic data types taken apart with pattern matching, compared with Haskell, Rust, JavaScript and Java.",
+   "difficulty": "intermediate",
+   "topics": [
+    "First-Class and Higher-Order Functions",
+    "Immutability and Pure Functions",
+    "Recursion and Tail Calls",
+    "Map, Filter and Fold",
+    "Algebraic Data Types and Pattern Matching"
+   ],
+   "es": {
+    "title": "Programación funcional",
+    "description": "Programa con funciones como valores: funciones de primera clase y de orden superior, closures y currificación, funciones puras y datos inmutables, recursión y llamadas de cola (y por qué Python no optimiza las llamadas de cola), map, filter y fold con composición de funciones, y tipos de datos algebraicos desarmados con coincidencia de patrones, comparados con Haskell, Rust, JavaScript y Java."
+   }
+  },
+  {
+   "id": "pl-types",
+   "title": "Type Systems",
+   "description": "What types promise and how languages check them: static versus dynamic and strong versus weak typing, type inference by unification in the style of Hindley-Milner, generics and parametric polymorphism (erasure, reification, monomorphisation), subtyping and variance with the array covariance pitfall, and null safety with Option, Maybe and Optional compared across Kotlin, Rust, Swift and Java.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Static and Dynamic Typing",
+    "Type Inference",
+    "Generics and Parametric Polymorphism",
+    "Subtyping and Variance",
+    "Null Safety"
+   ],
+   "es": {
+    "title": "Sistemas de tipos",
+    "description": "Qué prometen los tipos y cómo los comprueban los lenguajes: tipado estático frente a dinámico y fuerte frente a débil, inferencia de tipos por unificación al estilo Hindley-Milner, genéricos y polimorfismo paramétrico (borrado, reificación, monomorfización), subtipos y varianza con la trampa de la covarianza de los arreglos, y seguridad ante nulos con Option, Maybe y Optional comparados en Kotlin, Rust, Swift y Java."
+   }
+  },
+  {
+   "id": "pl-features",
+   "title": "Memory, Concurrency and Language Design",
+   "description": "The features that shape how a language feels in practice: manual memory, reference counting, tracing garbage collection and Rust-style ownership and borrowing, lexical versus dynamic scope, concurrency with threads and locks, async/await and actors or channels, logic programming with unification and backtracking, and how to choose a language or design a small domain-specific one.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Memory Management Models",
+    "Scope and Binding",
+    "Concurrency Models",
+    "Logic Programming",
+    "Choosing and Designing Languages"
+   ],
+   "es": {
+    "title": "Memoria, concurrencia y diseño de lenguajes",
+    "description": "Las características que definen cómo se siente un lenguaje en la práctica: memoria manual, conteo de referencias, recolección de basura por rastreo y propiedad y préstamos al estilo de Rust, alcance léxico frente a dinámico, concurrencia con hilos y candados, async/await y actores o canales, programación lógica con unificación y vuelta atrás, y cómo elegir un lenguaje o diseñar uno pequeño de dominio específico."
    }
   }
  ]

@@ -196,6 +196,12 @@
    "type": "playlist",
    "title": "Design Patterns",
    "channel": "Christopher Okhravi"
+  },
+  "programming-languages": {
+   "id": "PLE18841CABEA24090",
+   "type": "playlist",
+   "title": "MIT 6.001 Structure and Interpretation, 1986",
+   "channel": "MIT OpenCourseWare"
   }
  },
  "modules": {
@@ -6440,6 +6446,154 @@
      "type": "video",
      "title": "How To Design A Good API and Why it Matters",
      "channel": "GoogleTalksArchive"
+    }
+   }
+  },
+  "pl-paradigms": {
+   "series": {
+    "id": "sqV3pL5x8PI",
+    "type": "video",
+    "title": "Programming Paradigms - Computerphile",
+    "channel": "Computerphile"
+   },
+   "topics": {
+    "Programming Paradigms": {
+     "id": "Ps8jOj7diA0",
+     "type": "video",
+     "title": "Lecture 1 | Programming Paradigms (Stanford)",
+     "channel": "Stanford"
+    },
+    "Evaluation Strategies": {
+     "id": "5jwV3zxXc8E",
+     "type": "video",
+     "title": "Laziness in Python - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Code as Data": {
+     "id": "INUHCQST7CU",
+     "type": "video",
+     "title": "Lisp in 100 Seconds",
+     "channel": "Fireship"
+    }
+   }
+  },
+  "pl-functional": {
+   "series": {
+    "id": "LnX3B9oaKzw",
+    "type": "video",
+    "title": "Functional Programming & Haskell - Computerphile",
+    "channel": "Computerphile"
+   },
+   "topics": {
+    "First-Class and Higher-Order Functions": {
+     "id": "psmu_VAuiag",
+     "type": "video",
+     "title": "Curried Functions - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Immutability and Pure Functions": {
+     "id": "fYbhD_KMCOg",
+     "type": "video",
+     "title": "Learn Pure Functions In 10 Minutes",
+     "channel": "Web Dev Simplified"
+    },
+    "Recursion and Tail Calls": {
+     "id": "_JtPhF8MshA",
+     "type": "video",
+     "title": "Tail Recursion Explained - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Map, Filter and Fold": {
+     "id": "Qa8IfEeBJqk",
+     "type": "video",
+     "title": "Haskell in 100 Seconds",
+     "channel": "Fireship"
+    },
+    "Algebraic Data Types and Pattern Matching": {
+     "id": "nDaFENPhAwM",
+     "type": "video",
+     "title": "Algebraic Data Types + Pattern Matching = Elegant and readable Java code  By  Balkrishna Rawool",
+     "channel": "Devoxx"
+    }
+   }
+  },
+  "pl-types": {
+   "series": {
+    "id": "IOiZatlZtGU",
+    "type": "video",
+    "title": "\"Propositions as Types\" by Philip Wadler",
+    "channel": "Strange Loop Conference"
+   },
+   "topics": {
+    "Static and Dynamic Typing": {
+     "id": "GqXpFycPWLE",
+     "type": "video",
+     "title": "Static vs Dynamic Typing",
+     "channel": "Boot dev"
+    },
+    "Type Inference": {
+     "id": "_yDo9Q9EOHY",
+     "type": "video",
+     "title": "Hindley-Milner Type Inference | OCaml Programming | Chapter 9 Video 37",
+     "channel": "Michael Ryan Clarkson"
+    },
+    "Generics and Parametric Polymorphism": {
+     "id": "K1iu1kXkVoA",
+     "type": "video",
+     "title": "Generics In Java - Full Simple Tutorial",
+     "channel": "Coding with John"
+    },
+    "Subtyping and Variance": {
+     "id": "FdFBYUQCuHQ",
+     "type": "video",
+     "title": "Covariance and Contravariance",
+     "channel": "Christopher Okhravi"
+    },
+    "Null Safety": {
+     "id": "ybrQvs4x0Ps",
+     "type": "video",
+     "title": "Null References: The Billion Dollar Mistake - Tony Hoare",
+     "channel": "JoseCan"
+    }
+   }
+  },
+  "pl-features": {
+   "series": {
+    "id": "VFIOSWy93H0",
+    "type": "video",
+    "title": "Understanding Ownership in Rust",
+    "channel": "Let's Get Rusty"
+   },
+   "topics": {
+    "Memory Management Models": {
+     "id": "c32zXYAK7CI",
+     "type": "video",
+     "title": "Garbage Collection (Mark & Sweep) - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Scope and Binding": {
+     "id": "L53nqHCSSFY",
+     "type": "video",
+     "title": "Static and Dynamic Scoping (Part-1)",
+     "channel": "Neso Academy"
+    },
+    "Concurrency Models": {
+     "id": "f6kdp27TYZs",
+     "type": "video",
+     "title": "Google I/O 2012 - Go Concurrency Patterns",
+     "channel": "Google for Developers"
+    },
+    "Logic Programming": {
+     "id": "dKn-BbS_zQQ",
+     "type": "video",
+     "title": "A Brief Introduction to Prolog",
+     "channel": "Exercism"
+    },
+    "Choosing and Designing Languages": {
+     "id": "ZfdAwV0HlEU",
+     "type": "video",
+     "title": "Domain-Specific Languages with Martin Fowler",
+     "channel": "OnSoftware"
     }
    }
   }

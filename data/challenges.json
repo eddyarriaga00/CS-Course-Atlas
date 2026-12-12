@@ -17938,5 +17938,677 @@
     "es": "`map` que devuelve `null` produce un Optional vacío, así que la ciudad faltante de Ben se vuelve \"no city\". Un Optional vacío se imprime como `Optional.empty` y uno con valor como `Optional[valor]`."
    }
   }
+ ],
+ "pl-paradigms": [
+  {
+   "id": "pl-eval-sexpr",
+   "title": {
+    "en": "Evaluate an s-expression",
+    "es": "Evalúa una expresión S"
+   },
+   "prompt": {
+    "en": "Programs are nested lists: a number evaluates to itself, and a list `[op, a, b, ...]` applies `op` to its evaluated arguments. Support `\"+\"` (any number of arguments), `\"-\"` and `\"*\"` (two arguments), `\"<\"` (two arguments, returns a bool) and the special form `[\"if\", test, then, else]`, which evaluates only the chosen branch. Write `evaluate(x)`.",
+    "es": "Los programas son listas anidadas: un número se evalúa a sí mismo, y una lista `[op, a, b, ...]` aplica `op` a sus argumentos ya evaluados. Admite `\"+\"` (cualquier cantidad de argumentos), `\"-\"` y `\"*\"` (dos argumentos), `\"<\"` (dos argumentos, devuelve un booleano) y la forma especial `[\"if\", test, then, else]`, que evalúa solo la rama elegida. Escribe `evaluate(x)`."
+   },
+   "starter": "def evaluate(x):\n    if isinstance(x, int):\n        return x\n    # TODO: handle operators and the special form \"if\"\n    return 0\n",
+   "solution": "def evaluate(x):\n    if isinstance(x, int):\n        return x\n    op, *args = x\n    if op == \"if\":\n        test, then, other = args\n        return evaluate(then if evaluate(test) else other)\n    vals = [evaluate(a) for a in args]\n    if op == \"+\":\n        return sum(vals)\n    if op == \"-\":\n        return vals[0] - vals[1]\n    if op == \"*\":\n        return vals[0] * vals[1]\n    if op == \"<\":\n        return vals[0] < vals[1]\n    raise ValueError(\"unknown operator \" + str(op))\n",
+   "hint": {
+    "en": "Check for `\"if\"` before evaluating the arguments, so the branch that is not chosen is never evaluated. For the other operators, evaluate every argument recursively first.",
+    "es": "Revisa `\"if\"` antes de evaluar los argumentos, para que la rama no elegida nunca se evalúe. Para los demás operadores, evalúa primero cada argumento de forma recursiva."
+   },
+   "tests": [
+    [
+     "evaluate(7)",
+     "7"
+    ],
+    [
+     "evaluate([\"+\", 1, 2, 3])",
+     "6"
+    ],
+    [
+     "evaluate([\"*\", [\"+\", 1, 2], [\"-\", 10, 4]])",
+     "18"
+    ],
+    [
+     "evaluate([\"if\", [\"<\", 2, 3], 100, 200])",
+     "100"
+    ],
+    [
+     "evaluate([\"if\", [\"<\", 3, 2], [\"-\", 0, 1], [\"+\", 4, 5]])",
+     "9"
+    ],
+    [
+     "evaluate([\"if\", [\"<\", 1, 2], 5, [\"boom\"]])",
+     "5"
+    ]
+   ]
+  },
+  {
+   "id": "pl-read-sexpr",
+   "title": {
+    "en": "Read Lisp source into lists",
+    "es": "Lee código Lisp como listas"
+   },
+   "prompt": {
+    "en": "Write `parse(src)` that turns Lisp source such as `\"(+ 1 (* 2 3))\"` into nested Python lists: `[\"+\", 1, [\"*\", 2, 3]]`. Tokens that look like integers (including negative ones such as `-4`) become `int`; every other token stays a string. `\"()\"` is the empty list.",
+    "es": "Escribe `parse(src)` que convierta código Lisp como `\"(+ 1 (* 2 3))\"` en listas anidadas de Python: `[\"+\", 1, [\"*\", 2, 3]]`. Los tokens que parecen enteros (incluidos los negativos como `-4`) se convierten en `int`; cualquier otro token se queda como cadena. `\"()\"` es la lista vacía."
+   },
+   "starter": "def parse(src):\n    # TODO: tokenize, then build nested lists recursively\n    return src.split()\n",
+   "solution": "def parse(src):\n    tokens = src.replace(\"(\", \" ( \").replace(\")\", \" ) \").split()\n    def read():\n        tok = tokens.pop(0)\n        if tok == \"(\":\n            out = []\n            while tokens[0] != \")\":\n                out.append(read())\n            tokens.pop(0)\n            return out\n        try:\n            return int(tok)\n        except ValueError:\n            return tok\n    return read()\n",
+   "hint": {
+    "en": "Pad the parentheses with spaces and split to get tokens. A recursive `read()` pops one token: on `(` it reads items until `)`, otherwise it returns an int or a symbol.",
+    "es": "Rodea los paréntesis con espacios y divide para obtener los tokens. Una función recursiva `read()` saca un token: con `(` lee elementos hasta `)` y, si no, devuelve un entero o un símbolo."
+   },
+   "tests": [
+    [
+     "parse(\"42\")",
+     "42"
+    ],
+    [
+     "parse(\"(+ 1 2)\")",
+     "[\"+\", 1, 2]"
+    ],
+    [
+     "parse(\"(+ 1 (* 2 3))\")",
+     "[\"+\", 1, [\"*\", 2, 3]]"
+    ],
+    [
+     "parse(\"(define (sq x) (* x x))\")",
+     "[\"define\", [\"sq\", \"x\"], [\"*\", \"x\", \"x\"]]"
+    ],
+    [
+     "parse(\"(list -4 ())\")",
+     "[\"list\", -4, []]"
+    ]
+   ]
+  },
+  {
+   "id": "pl-short-circuit",
+   "title": {
+    "en": "Short-circuit `and`, step by step",
+    "es": "El cortocircuito de `and`, paso a paso"
+   },
+   "prompt": {
+    "en": "Python's `a and b and c` evaluates left to right and stops at the first falsy value. Write `short_and(thunks)` that takes a list of zero-argument functions and returns a tuple `(result, calls)`: `result` is what the chained `and` would return (the first falsy value, or the last value if all are truthy) and `calls` is how many thunks were actually called. For an empty list return `(True, 0)`.",
+    "es": "En Python, `a and b and c` se evalúa de izquierda a derecha y se detiene en el primer valor falso. Escribe `short_and(thunks)`, que recibe una lista de funciones sin argumentos y devuelve una tupla `(result, calls)`: `result` es lo que devolvería la cadena de `and` (el primer valor falso, o el último si todos son verdaderos) y `calls` es cuántos thunks se llamaron de verdad. Para una lista vacía devuelve `(True, 0)`."
+   },
+   "starter": "def short_and(thunks):\n    values = [t() for t in thunks]\n    # TODO: this is eager: it calls every thunk\n    return (all(values), len(values))\n",
+   "solution": "def short_and(thunks):\n    result, calls = True, 0\n    for t in thunks:\n        result = t()\n        calls += 1\n        if not result:\n            break\n    return (result, calls)\n",
+   "hint": {
+    "en": "Call the thunks one at a time in a loop, counting calls, and `break` as soon as a value is falsy. Return the value itself, not `bool(value)`.",
+    "es": "Llama a los thunks de uno en uno dentro de un ciclo, contando las llamadas, y usa `break` en cuanto un valor sea falso. Devuelve el valor tal cual, no `bool(value)`."
+   },
+   "tests": [
+    [
+     "short_and([lambda: 3, lambda: \"x\", lambda: [1]])",
+     "([1], 3)"
+    ],
+    [
+     "short_and([lambda: 3, lambda: 0, lambda: 1 / 0])",
+     "(0, 2)"
+    ],
+    [
+     "short_and([lambda: \"\", lambda: 5])",
+     "(\"\", 1)"
+    ],
+    [
+     "short_and([])",
+     "(True, 0)"
+    ],
+    [
+     "short_and([lambda: None])",
+     "(None, 1)"
+    ]
+   ]
+  },
+  {
+   "id": "pl-lazy-take",
+   "title": {
+    "en": "Take from an infinite stream",
+    "es": "Toma valores de un flujo infinito"
+   },
+   "prompt": {
+    "en": "Write `first_matching(pred, n)` that returns a list of the first `n` natural numbers (0, 1, 2, ...) for which `pred` is true. Use a generator over an infinite sequence, so it works no matter how sparse the matches are.",
+    "es": "Escribe `first_matching(pred, n)` que devuelva una lista con los primeros `n` números naturales (0, 1, 2, ...) para los que `pred` sea verdadero. Usa un generador sobre una secuencia infinita, para que funcione sin importar qué tan escasas sean las coincidencias."
+   },
+   "starter": "def first_matching(pred, n):\n    # TODO: only looks at 0 .. n-1\n    return [k for k in range(n) if pred(k)]\n",
+   "solution": "from itertools import count, islice\n\ndef first_matching(pred, n):\n    matches = (k for k in count() if pred(k))\n    return list(islice(matches, n))\n",
+   "hint": {
+    "en": "`itertools.count()` yields 0, 1, 2, ... forever. Filter it with a generator expression and take a prefix with `itertools.islice`.",
+    "es": "`itertools.count()` produce 0, 1, 2, ... para siempre. Fíltralo con una expresión generadora y toma un prefijo con `itertools.islice`."
+   },
+   "tests": [
+    [
+     "first_matching(lambda k: k % 2 == 0, 4)",
+     "[0, 2, 4, 6]"
+    ],
+    [
+     "first_matching(lambda k: k % 7 == 3, 3)",
+     "[3, 10, 17]"
+    ],
+    [
+     "first_matching(lambda k: k * k > 50, 2)",
+     "[8, 9]"
+    ],
+    [
+     "first_matching(lambda k: k > 1000 and k % 100 == 0, 2)",
+     "[1100, 1200]"
+    ],
+    [
+     "first_matching(lambda k: True, 0)",
+     "[]"
+    ]
+   ]
+  }
+ ],
+ "pl-functional": [
+  {
+   "id": "pl-compose",
+   "title": {
+    "en": "Compose any number of functions",
+    "es": "Compón cualquier cantidad de funciones"
+   },
+   "prompt": {
+    "en": "Write `compose(*fs)` that returns a single function applying the functions right to left, like mathematical composition: `compose(f, g, h)(x) == f(g(h(x)))`. With no functions it returns the identity function.",
+    "es": "Escribe `compose(*fs)` que devuelva una sola función que aplique las funciones de derecha a izquierda, como la composición matemática: `compose(f, g, h)(x) == f(g(h(x)))`. Sin funciones devuelve la función identidad."
+   },
+   "starter": "def compose(*fs):\n    def composed(x):\n        for f in fs:          # TODO: wrong order\n            x = f(x)\n        return x\n    return composed\n",
+   "solution": "from functools import reduce\n\ndef compose(*fs):\n    return lambda x: reduce(lambda acc, f: f(acc), reversed(fs), x)\n",
+   "hint": {
+    "en": "Apply the last function first. Iterate over `reversed(fs)`, or fold with `functools.reduce` starting from `x`.",
+    "es": "Aplica primero la última función. Recorre `reversed(fs)` o haz un fold con `functools.reduce` empezando en `x`."
+   },
+   "tests": [
+    [
+     "compose(lambda x: x + 1, lambda x: x * 2)(5)",
+     "11"
+    ],
+    [
+     "compose(lambda x: x * 2, lambda x: x + 1)(5)",
+     "12"
+    ],
+    [
+     "compose(str, abs, lambda x: x - 10)(3)",
+     "\"7\""
+    ],
+    [
+     "compose()(42)",
+     "42"
+    ],
+    [
+     "compose(len, str.split)(\"a b c d\")",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": "pl-foldr",
+   "title": {
+    "en": "Fold from the right",
+    "es": "Fold desde la derecha"
+   },
+   "prompt": {
+    "en": "Write `foldr(f, acc, xs)` that combines the list from the right: `foldr(f, z, [a, b, c]) == f(a, f(b, f(c, z)))`. Note that `f` takes the element first and the accumulator second.",
+    "es": "Escribe `foldr(f, acc, xs)` que combine la lista desde la derecha: `foldr(f, z, [a, b, c]) == f(a, f(b, f(c, z)))`. Fíjate en que `f` recibe primero el elemento y después el acumulador."
+   },
+   "starter": "def foldr(f, acc, xs):\n    for x in xs:              # TODO: this is a left fold\n        acc = f(x, acc)\n    return acc\n",
+   "solution": "def foldr(f, acc, xs):\n    for x in reversed(xs):\n        acc = f(x, acc)\n    return acc\n",
+   "hint": {
+    "en": "The innermost application uses the LAST element, so walk the list backwards with `reversed(xs)`.",
+    "es": "La aplicación más interna usa el ÚLTIMO elemento, así que recorre la lista al revés con `reversed(xs)`."
+   },
+   "tests": [
+    [
+     "foldr(lambda x, a: x - a, 0, [1, 2, 3])",
+     "2"
+    ],
+    [
+     "foldr(lambda x, a: x + a, 0, [1, 2, 3, 4])",
+     "10"
+    ],
+    [
+     "foldr(lambda x, a: [x * 2] + a, [], [1, 2, 3])",
+     "[2, 4, 6]"
+    ],
+    [
+     "foldr(lambda x, a: f\"({x} {a})\", \"nil\", [\"a\", \"b\"])",
+     "\"(a (b nil))\""
+    ],
+    [
+     "foldr(lambda x, a: x - a, 7, [])",
+     "7"
+    ]
+   ]
+  },
+  {
+   "id": "pl-match-shapes",
+   "title": {
+    "en": "Pattern-match a shape",
+    "es": "Coincidencia de patrones con figuras"
+   },
+   "prompt": {
+    "en": "Shapes are tuples: `(\"square\", side)`, `(\"rect\", w, h)` and `(\"tri\", base, height)`. Write `area(shape)` with a `match` statement that returns the area (a triangle's area is `base * height / 2`). For anything else, including a tuple with the wrong number of fields, return the string `\"unknown shape\"`.",
+    "es": "Las figuras son tuplas: `(\"square\", side)`, `(\"rect\", w, h)` y `(\"tri\", base, height)`. Escribe `area(shape)` con una instrucción `match` que devuelva el área (el área de un triángulo es `base * height / 2`). Para cualquier otra cosa, incluida una tupla con una cantidad equivocada de campos, devuelve la cadena `\"unknown shape\"`."
+   },
+   "starter": "def area(shape):\n    match shape:\n        case (\"square\", s):\n            return s * s\n        case (\"rect\", w, h):\n            return w * h\n    # TODO: triangles, and a catch-all case\n",
+   "solution": "def area(shape):\n    match shape:\n        case (\"square\", s):\n            return s * s\n        case (\"rect\", w, h):\n            return w * h\n        case (\"tri\", b, h):\n            return b * h / 2\n        case _:\n            return \"unknown shape\"\n",
+   "hint": {
+    "en": "Add a `case (\"tri\", b, h):` and finish with a catch-all `case _:`, so an unexpected shape gets a clear answer instead of silently returning `None`.",
+    "es": "Agrega un `case (\"tri\", b, h):` y termina con un `case _:` que atrape todo lo demás, para que una figura inesperada reciba una respuesta clara en lugar de devolver `None` en silencio."
+   },
+   "tests": [
+    [
+     "area((\"square\", 4))",
+     "16"
+    ],
+    [
+     "area((\"rect\", 2, 5))",
+     "10"
+    ],
+    [
+     "area((\"tri\", 6, 3))",
+     "9.0"
+    ],
+    [
+     "area((\"circle\", 1))",
+     "\"unknown shape\""
+    ],
+    [
+     "area((\"rect\", 1))",
+     "\"unknown shape\""
+    ]
+   ]
+  },
+  {
+   "id": "pl-trampoline",
+   "title": {
+    "en": "A trampoline for deep tail calls",
+    "es": "Un trampolín para llamadas de cola profundas"
+   },
+   "prompt": {
+    "en": "Python has no tail-call optimisation, so `countdown` below would overflow if it called itself directly. Instead it returns a thunk (a zero-argument function) for the next step. Write `trampoline(f, *args)` that calls `f(*args)` and then keeps calling the result while it is callable, returning the first non-callable value. Keep `countdown` as given.",
+    "es": "Python no optimiza las llamadas de cola, así que `countdown` desbordaría la pila si se llamara a sí misma directamente. En cambio devuelve un thunk (una función sin argumentos) para el siguiente paso. Escribe `trampoline(f, *args)`, que llame a `f(*args)` y luego siga llamando al resultado mientras sea invocable, y devuelva el primer valor que no lo sea. Deja `countdown` como está."
+   },
+   "starter": "def countdown(n, steps=0):\n    if n == 0:\n        return (\"done\", steps)\n    return lambda: countdown(n - 1, steps + 1)\n\n\ndef trampoline(f, *args):\n    # TODO: keep bouncing while the result is callable\n    return f(*args)\n",
+   "solution": "def countdown(n, steps=0):\n    if n == 0:\n        return (\"done\", steps)\n    return lambda: countdown(n - 1, steps + 1)\n\n\ndef trampoline(f, *args):\n    result = f(*args)\n    while callable(result):\n        result = result()\n    return result\n",
+   "hint": {
+    "en": "Use a `while callable(result):` loop that replaces `result` with `result()`. The stack never grows, because each thunk returns before the next one is called.",
+    "es": "Usa un ciclo `while callable(result):` que reemplace `result` por `result()`. La pila nunca crece, porque cada thunk regresa antes de que se llame al siguiente."
+   },
+   "tests": [
+    [
+     "trampoline(countdown, 0)",
+     "(\"done\", 0)"
+    ],
+    [
+     "trampoline(countdown, 3)",
+     "(\"done\", 3)"
+    ],
+    [
+     "trampoline(countdown, 100000)",
+     "(\"done\", 100000)"
+    ],
+    [
+     "trampoline(lambda x: x * 2, 21)",
+     "42"
+    ]
+   ]
+  }
+ ],
+ "pl-types": [
+  {
+   "id": "pl-unify-types",
+   "title": {
+    "en": "Unify two types",
+    "es": "Unifica dos tipos"
+   },
+   "prompt": {
+    "en": "Types are `\"Int\"`, `\"Bool\"` (capitalised strings), type variables (lowercase strings such as `\"a\"`), or tuples `(\"->\", arg, result)` and `(\"List\", elem)`. Write `unify(a, b)` that returns a substitution dict mapping variables to types, with every value fully resolved (no bound variable left inside it), or `None` if the types cannot be made equal. Include the occurs check: a variable cannot be bound to a type that contains it.",
+    "es": "Los tipos son `\"Int\"`, `\"Bool\"` (cadenas con mayúscula inicial), variables de tipo (cadenas en minúscula como `\"a\"`) o tuplas `(\"->\", arg, result)` y `(\"List\", elem)`. Escribe `unify(a, b)` que devuelva un diccionario de sustitución que asigne tipos a variables, con cada valor completamente resuelto (sin variables ligadas adentro), o `None` si los tipos no se pueden igualar. Incluye la comprobación de ocurrencia: una variable no puede ligarse a un tipo que la contenga."
+   },
+   "starter": "def unify(a, b):\n    # TODO: handle variables and constructors\n    return {} if a == b else None\n",
+   "solution": "def unify(a, b):\n    s = {}\n    def is_var(t):\n        return isinstance(t, str) and t.islower()\n    def apply(t):\n        if is_var(t):\n            return apply(s[t]) if t in s else t\n        if isinstance(t, tuple):\n            return (t[0],) + tuple(apply(x) for x in t[1:])\n        return t\n    def occurs(v, t):\n        return t == v or (isinstance(t, tuple) and any(occurs(v, x) for x in t[1:]))\n    def go(x, y):\n        x, y = apply(x), apply(y)\n        if x == y:\n            return True\n        if is_var(x):\n            if occurs(x, y):\n                return False\n            s[x] = y\n            return True\n        if is_var(y):\n            return go(y, x)\n        if isinstance(x, tuple) and isinstance(y, tuple) and x[0] == y[0] and len(x) == len(y):\n            return all(go(p, q) for p, q in zip(x[1:], y[1:]))\n        return False\n    if not go(a, b):\n        return None\n    return {k: apply(v) for k, v in s.items()}\n",
+   "hint": {
+    "en": "Keep a substitution dict and a helper `apply(t)` that replaces bound variables. In a recursive `go(x, y)`: apply first, then handle equal types, a variable on either side (with the occurs check), and two tuples with the same constructor. Resolve every value with `apply` before returning.",
+    "es": "Lleva un diccionario de sustitución y una función auxiliar `apply(t)` que reemplace las variables ligadas. En una función recursiva `go(x, y)`: aplica primero la sustitución y luego maneja los tipos iguales, una variable en cualquiera de los lados (con la comprobación de ocurrencia) y dos tuplas con el mismo constructor. Resuelve cada valor con `apply` antes de devolver."
+   },
+   "tests": [
+    [
+     "unify(\"Int\", \"Int\")",
+     "{}"
+    ],
+    [
+     "unify(\"a\", \"Bool\")",
+     "{\"a\": \"Bool\"}"
+    ],
+    [
+     "unify((\"->\", \"a\", \"Int\"), (\"->\", \"Bool\", \"b\"))",
+     "{\"a\": \"Bool\", \"b\": \"Int\"}"
+    ],
+    [
+     "unify((\"->\", \"a\", \"a\"), (\"->\", \"Int\", \"b\"))",
+     "{\"a\": \"Int\", \"b\": \"Int\"}"
+    ],
+    [
+     "unify((\"List\", \"Int\"), (\"List\", \"Bool\"))",
+     "None"
+    ],
+    [
+     "unify(\"a\", (\"List\", \"a\"))",
+     "None"
+    ],
+    [
+     "unify((\"->\", \"x\", (\"List\", \"y\")), (\"->\", (\"List\", \"Int\"), \"x\"))",
+     "{\"x\": (\"List\", \"Int\"), \"y\": \"Int\"}"
+    ]
+   ]
+  },
+  {
+   "id": "pl-type-check",
+   "title": {
+    "en": "A tiny static type checker",
+    "es": "Un pequeño verificador de tipos estático"
+   },
+   "prompt": {
+    "en": "Expressions are Python ints, bools, or tuples: `(\"+\", a, b)` needs two Ints and gives Int; `(\"==\", a, b)` needs two operands of the same type and gives Bool; `(\"if\", c, t, e)` needs a Bool condition and two branches of the same type, and has that type. Write `type_of(e)` returning `\"Int\"`, `\"Bool\"` or `\"error\"`. Remember that `True` is also an `int` in Python, so check `bool` first.",
+    "es": "Las expresiones son enteros o booleanos de Python, o tuplas: `(\"+\", a, b)` necesita dos Int y da Int; `(\"==\", a, b)` necesita dos operandos del mismo tipo y da Bool; `(\"if\", c, t, e)` necesita una condición Bool y dos ramas del mismo tipo, y tiene ese tipo. Escribe `type_of(e)` que devuelva `\"Int\"`, `\"Bool\"` o `\"error\"`. Recuerda que en Python `True` también es un `int`, así que revisa `bool` primero."
+   },
+   "starter": "def type_of(e):\n    if isinstance(e, int):\n        return \"Int\"\n    # TODO: booleans first, then the three operators\n    return \"Int\"\n",
+   "solution": "def type_of(e):\n    if isinstance(e, bool):\n        return \"Bool\"\n    if isinstance(e, int):\n        return \"Int\"\n    op, *args = e\n    types = [type_of(a) for a in args]\n    if \"error\" in types:\n        return \"error\"\n    if op == \"+\":\n        return \"Int\" if types == [\"Int\", \"Int\"] else \"error\"\n    if op == \"==\":\n        return \"Bool\" if types[0] == types[1] else \"error\"\n    if op == \"if\":\n        c, t, f = types\n        return t if c == \"Bool\" and t == f else \"error\"\n    return \"error\"\n",
+   "hint": {
+    "en": "Compute the types of all sub-expressions recursively, propagate `\"error\"` if any of them failed, then apply the rule for the operator.",
+    "es": "Calcula de forma recursiva los tipos de todas las subexpresiones, propaga `\"error\"` si alguna falló y luego aplica la regla del operador."
+   },
+   "tests": [
+    [
+     "type_of(3)",
+     "\"Int\""
+    ],
+    [
+     "type_of(True)",
+     "\"Bool\""
+    ],
+    [
+     "type_of((\"+\", 1, (\"+\", 2, 3)))",
+     "\"Int\""
+    ],
+    [
+     "type_of((\"+\", 1, True))",
+     "\"error\""
+    ],
+    [
+     "type_of((\"if\", (\"==\", 1, 2), 10, 20))",
+     "\"Int\""
+    ],
+    [
+     "type_of((\"if\", 1, 10, 20))",
+     "\"error\""
+    ],
+    [
+     "type_of((\"if\", True, 1, False))",
+     "\"error\""
+    ],
+    [
+     "type_of((\"==\", (\"==\", 1, 1), False))",
+     "\"Bool\""
+    ]
+   ]
+  },
+  {
+   "id": "pl-variance",
+   "title": {
+    "en": "Subtyping with variance",
+    "es": "Subtipos con varianza"
+   },
+   "prompt": {
+    "en": "Base types form a chain given by `PARENT` (keep it as given). Compound types are tuples: `(\"MutableList\", T)` is invariant, `(\"ReadOnlyList\", T)` is covariant, and `(\"Fn\", P, R)` is contravariant in the parameter P and covariant in the result R. Write `is_subtype(a, b)` that returns `True` when `a` can be used where `b` is expected. Every type is a subtype of itself.",
+    "es": "Los tipos base forman una cadena dada por `PARENT` (déjalo como está). Los tipos compuestos son tuplas: `(\"MutableList\", T)` es invariante, `(\"ReadOnlyList\", T)` es covariante y `(\"Fn\", P, R)` es contravariante en el parámetro P y covariante en el resultado R. Escribe `is_subtype(a, b)` que devuelva `True` cuando `a` se puede usar donde se espera `b`. Todo tipo es subtipo de sí mismo."
+   },
+   "starter": "PARENT = {\"Cat\": \"Animal\", \"Dog\": \"Animal\", \"Animal\": \"Object\"}\n\n\ndef is_subtype(a, b):\n    if a == b:\n        return True\n    if isinstance(a, str) and isinstance(b, str):\n        return a in PARENT and is_subtype(PARENT[a], b)\n    # TODO: every constructor is treated as covariant here\n    return a[0] == b[0] and all(is_subtype(x, y) for x, y in zip(a[1:], b[1:]))\n",
+   "solution": "PARENT = {\"Cat\": \"Animal\", \"Dog\": \"Animal\", \"Animal\": \"Object\"}\n\n\ndef is_subtype(a, b):\n    if a == b:\n        return True\n    if isinstance(a, str) and isinstance(b, str):\n        return a in PARENT and is_subtype(PARENT[a], b)\n    if isinstance(a, tuple) and isinstance(b, tuple) and a[0] == b[0]:\n        if a[0] == \"MutableList\":\n            return a[1] == b[1]\n        if a[0] == \"ReadOnlyList\":\n            return is_subtype(a[1], b[1])\n        if a[0] == \"Fn\":\n            return is_subtype(b[1], a[1]) and is_subtype(a[2], b[2])\n    return False\n",
+   "hint": {
+    "en": "Handle each constructor separately. MutableList needs equal element types; ReadOnlyList compares elements in the same direction; Fn flips the direction for the parameter: `is_subtype(b[1], a[1])`.",
+    "es": "Maneja cada constructor por separado. MutableList necesita tipos de elemento iguales; ReadOnlyList compara los elementos en la misma dirección; Fn invierte la dirección para el parámetro: `is_subtype(b[1], a[1])`."
+   },
+   "tests": [
+    [
+     "is_subtype(\"Cat\", \"Object\")",
+     "True"
+    ],
+    [
+     "is_subtype(\"Animal\", \"Cat\")",
+     "False"
+    ],
+    [
+     "is_subtype((\"MutableList\", \"Cat\"), (\"MutableList\", \"Animal\"))",
+     "False"
+    ],
+    [
+     "is_subtype((\"ReadOnlyList\", \"Cat\"), (\"ReadOnlyList\", \"Animal\"))",
+     "True"
+    ],
+    [
+     "is_subtype((\"Fn\", \"Animal\", \"Cat\"), (\"Fn\", \"Cat\", \"Animal\"))",
+     "True"
+    ],
+    [
+     "is_subtype((\"Fn\", \"Cat\", \"Cat\"), (\"Fn\", \"Animal\", \"Cat\"))",
+     "False"
+    ],
+    [
+     "is_subtype((\"ReadOnlyList\", (\"ReadOnlyList\", \"Dog\")), (\"ReadOnlyList\", (\"ReadOnlyList\", \"Object\")))",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "pl-safe-path",
+   "title": {
+    "en": "Safe navigation, like Kotlin's `?.`",
+    "es": "Navegación segura, como `?.` de Kotlin"
+   },
+   "prompt": {
+    "en": "Write `get_path(data, keys, default=None)` that follows `keys` through nested dicts, like `data?.k1?.k2 ?: default` in Kotlin. If any step is missing, is `None`, or is not a dict, return `default`. A stored value that is falsy but not `None` (such as `0` or `\"\"`) is a real value and must be returned.",
+    "es": "Escribe `get_path(data, keys, default=None)` que siga `keys` a través de diccionarios anidados, como `data?.k1?.k2 ?: default` en Kotlin. Si algún paso falta, es `None` o no es un diccionario, devuelve `default`. Un valor guardado que es falso pero no `None` (como `0` o `\"\"`) es un valor real y debe devolverse."
+   },
+   "starter": "def get_path(data, keys, default=None):\n    for k in keys:\n        data = data[k]        # TODO: crashes on missing keys and None\n    return data or default\n",
+   "solution": "def get_path(data, keys, default=None):\n    for k in keys:\n        if not isinstance(data, dict) or data.get(k) is None:\n            return default\n        data = data[k]\n    return data\n",
+   "hint": {
+    "en": "Before each step, check that the current value is a dict and that `data.get(k)` is not `None`. Use `is None`, not truthiness, so `0` and `\"\"` survive.",
+    "es": "Antes de cada paso, comprueba que el valor actual sea un diccionario y que `data.get(k)` no sea `None`. Usa `is None` y no la veracidad, para que `0` y `\"\"` se conserven."
+   },
+   "tests": [
+    [
+     "get_path({\"a\": {\"b\": 5}}, [\"a\", \"b\"])",
+     "5"
+    ],
+    [
+     "get_path({\"a\": {\"b\": 5}}, [\"a\", \"c\"], \"none\")",
+     "\"none\""
+    ],
+    [
+     "get_path({\"a\": None}, [\"a\", \"b\"], -1)",
+     "-1"
+    ],
+    [
+     "get_path({\"a\": {\"b\": 0}}, [\"a\", \"b\"], 99)",
+     "0"
+    ],
+    [
+     "get_path({\"a\": 3}, [\"a\", \"b\"], \"x\")",
+     "\"x\""
+    ],
+    [
+     "get_path({\"u\": {\"name\": \"\"}}, [\"u\", \"name\"], \"anon\")",
+     "\"\""
+    ]
+   ]
+  }
+ ],
+ "pl-features": [
+  {
+   "id": "pl-borrow-check",
+   "title": {
+    "en": "Check moves and borrows",
+    "es": "Comprueba movimientos y préstamos"
+   },
+   "prompt": {
+    "en": "A program is a list of tuples: `(\"let\", x)`, `(\"move\", x, y)`, `(\"borrow\", r, x)` (shared), `(\"borrow_mut\", r, x)`, `(\"end\", r)` (reference r ends) and `(\"use\", x)`. Write `first_error(program)` returning the 1-based line number of the first violation, or 0 if there is none. Violations: using, moving or borrowing a moved value; a `borrow_mut` while `x` has any live borrow; a `borrow` while `x` has a live mutable borrow; moving `x` while it has any live borrow.",
+    "es": "Un programa es una lista de tuplas: `(\"let\", x)`, `(\"move\", x, y)`, `(\"borrow\", r, x)` (compartido), `(\"borrow_mut\", r, x)`, `(\"end\", r)` (termina la referencia r) y `(\"use\", x)`. Escribe `first_error(program)`, que devuelva el número de línea (contando desde 1) de la primera violación, o 0 si no hay ninguna. Violaciones: usar, mover o pedir prestado un valor movido; un `borrow_mut` mientras `x` tiene algún préstamo vivo; un `borrow` mientras `x` tiene un préstamo mutable vivo; mover `x` mientras tiene algún préstamo vivo."
+   },
+   "starter": "def first_error(program):\n    # TODO: track moved values and live borrows\n    return 0\n",
+   "solution": "def first_error(program):\n    moved = set()\n    borrows = {}  # reference -> (kind, target)\n    for line, (op, *args) in enumerate(program, 1):\n        if op == \"let\":\n            moved.discard(args[0])\n        elif op == \"use\":\n            if args[0] in moved:\n                return line\n        elif op == \"move\":\n            src, dst = args\n            if src in moved or any(t == src for _, t in borrows.values()):\n                return line\n            moved.add(src)\n            moved.discard(dst)\n        elif op in (\"borrow\", \"borrow_mut\"):\n            r, x = args\n            kinds = [k for k, t in borrows.values() if t == x]\n            if x in moved:\n                return line\n            if op == \"borrow_mut\" and kinds:\n                return line\n            if op == \"borrow\" and \"mut\" in kinds:\n                return line\n            borrows[r] = (\"mut\" if op == \"borrow_mut\" else \"shared\", x)\n        elif op == \"end\":\n            borrows.pop(args[0], None)\n    return 0\n",
+   "hint": {
+    "en": "Keep a set of moved names and a dict from each live reference to `(kind, target)`. For each instruction, check the rules that apply to it, return the line number on the first violation, and remove the reference on `end`.",
+    "es": "Lleva un conjunto de nombres movidos y un diccionario de cada referencia viva a `(kind, target)`. En cada instrucción revisa las reglas que le aplican, devuelve el número de línea en la primera violación y elimina la referencia con `end`."
+   },
+   "tests": [
+    [
+     "first_error([(\"let\", \"s\"), (\"use\", \"s\")])",
+     "0"
+    ],
+    [
+     "first_error([(\"let\", \"s\"), (\"move\", \"s\", \"t\"), (\"use\", \"t\"), (\"use\", \"s\")])",
+     "4"
+    ],
+    [
+     "first_error([(\"let\", \"v\"), (\"borrow\", \"a\", \"v\"), (\"borrow\", \"b\", \"v\"), (\"use\", \"a\")])",
+     "0"
+    ],
+    [
+     "first_error([(\"let\", \"v\"), (\"borrow\", \"a\", \"v\"), (\"borrow_mut\", \"m\", \"v\")])",
+     "3"
+    ],
+    [
+     "first_error([(\"let\", \"v\"), (\"borrow_mut\", \"m\", \"v\"), (\"borrow\", \"a\", \"v\")])",
+     "3"
+    ],
+    [
+     "first_error([(\"let\", \"v\"), (\"borrow\", \"a\", \"v\"), (\"end\", \"a\"), (\"borrow_mut\", \"m\", \"v\"), (\"end\", \"m\"), (\"move\", \"v\", \"w\")])",
+     "0"
+    ],
+    [
+     "first_error([(\"let\", \"v\"), (\"borrow\", \"a\", \"v\"), (\"move\", \"v\", \"w\")])",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "pl-scope-rules",
+   "title": {
+    "en": "Lexical or dynamic lookup",
+    "es": "Búsqueda léxica o dinámica"
+   },
+   "prompt": {
+    "en": "`frames` is the call stack, oldest first; the last frame is the running function. Each frame is a dict with `\"vars\"` (its local variables) and `\"parent\"` (the index in `frames` of the frame where the function was defined, or `None` for the global frame). Write `lookup(name, frames, rule)`: with `rule == \"lexical\"` follow `parent` links from the last frame; with `rule == \"dynamic\"` walk the stack from the last frame backwards. Return the value, or `\"unbound\"`.",
+    "es": "`frames` es la pila de llamadas, de la más antigua a la más reciente; el último marco es la función en ejecución. Cada marco es un diccionario con `\"vars\"` (sus variables locales) y `\"parent\"` (el índice en `frames` del marco donde se definió la función, o `None` para el marco global). Escribe `lookup(name, frames, rule)`: con `rule == \"lexical\"` sigue los enlaces `parent` desde el último marco; con `rule == \"dynamic\"` recorre la pila hacia atrás desde el último marco. Devuelve el valor, o `\"unbound\"`."
+   },
+   "starter": "def lookup(name, frames, rule):\n    # TODO: only checks the running frame\n    return frames[-1][\"vars\"].get(name, \"unbound\")\n",
+   "solution": "def lookup(name, frames, rule):\n    if rule == \"dynamic\":\n        for frame in reversed(frames):\n            if name in frame[\"vars\"]:\n                return frame[\"vars\"][name]\n        return \"unbound\"\n    i = len(frames) - 1\n    while i is not None:\n        if name in frames[i][\"vars\"]:\n            return frames[i][\"vars\"][name]\n        i = frames[i][\"parent\"]\n    return \"unbound\"\n",
+   "hint": {
+    "en": "Dynamic: loop over `reversed(frames)`. Lexical: start at index `len(frames) - 1` and jump with `i = frames[i][\"parent\"]` until `i` is `None`.",
+    "es": "Dinámico: recorre `reversed(frames)`. Léxico: empieza en el índice `len(frames) - 1` y salta con `i = frames[i][\"parent\"]` hasta que `i` sea `None`."
+   },
+   "tests": [
+    [
+     "lookup(\"x\", [{\"vars\": {\"x\": 1}, \"parent\": None}, {\"vars\": {\"x\": 2}, \"parent\": 0}, {\"vars\": {}, \"parent\": 0}], \"lexical\")",
+     "1"
+    ],
+    [
+     "lookup(\"x\", [{\"vars\": {\"x\": 1}, \"parent\": None}, {\"vars\": {\"x\": 2}, \"parent\": 0}, {\"vars\": {}, \"parent\": 0}], \"dynamic\")",
+     "2"
+    ],
+    [
+     "lookup(\"y\", [{\"vars\": {}, \"parent\": None}, {\"vars\": {\"y\": 5}, \"parent\": 0}, {\"vars\": {}, \"parent\": 1}], \"lexical\")",
+     "5"
+    ],
+    [
+     "lookup(\"z\", [{\"vars\": {\"x\": 1}, \"parent\": None}, {\"vars\": {}, \"parent\": 0}], \"dynamic\")",
+     "\"unbound\""
+    ],
+    [
+     "lookup(\"x\", [{\"vars\": {\"x\": 1}, \"parent\": None}, {\"vars\": {\"x\": 3}, \"parent\": 0}], \"lexical\")",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "pl-mark-sweep",
+   "title": {
+    "en": "Find the garbage",
+    "es": "Encuentra la basura"
+   },
+   "prompt": {
+    "en": "The heap is a dict mapping each object name to the list of objects it references. Write `garbage(heap, roots)` that returns the sorted list of objects NOT reachable from any root, as a tracing (mark-and-sweep) collector would free them. Unreachable cycles are garbage too.",
+    "es": "El montículo es un diccionario que asigna a cada nombre de objeto la lista de objetos que referencia. Escribe `garbage(heap, roots)` que devuelva la lista ordenada de objetos NO alcanzables desde ninguna raíz, tal como los liberaría un recolector por rastreo (marcar y barrer). Los ciclos inalcanzables también son basura."
+   },
+   "starter": "def garbage(heap, roots):\n    # TODO: this is reference counting: it misses unreachable cycles\n    referenced = {r for refs in heap.values() for r in refs} | set(roots)\n    return sorted(n for n in heap if n not in referenced)\n",
+   "solution": "def garbage(heap, roots):\n    marked, stack = set(), list(roots)\n    while stack:\n        n = stack.pop()\n        if n not in marked:\n            marked.add(n)\n            stack.extend(heap.get(n, []))\n    return sorted(n for n in heap if n not in marked)\n",
+   "hint": {
+    "en": "Mark: depth-first search from the roots with a stack and a `marked` set. Sweep: everything in the heap that is not marked.",
+    "es": "Marcar: búsqueda en profundidad desde las raíces con una pila y un conjunto `marked`. Barrer: todo lo del montículo que no quedó marcado."
+   },
+   "tests": [
+    [
+     "garbage({\"a\": [\"b\"], \"b\": [], \"c\": []}, [\"a\"])",
+     "[\"c\"]"
+    ],
+    [
+     "garbage({\"a\": [], \"x\": [\"y\"], \"y\": [\"x\"]}, [\"a\"])",
+     "[\"x\", \"y\"]"
+    ],
+    [
+     "garbage({\"a\": [\"b\"], \"b\": [\"a\"]}, [\"b\"])",
+     "[]"
+    ],
+    [
+     "garbage({\"w\": [\"w\"], \"k\": []}, [])",
+     "[\"k\", \"w\"]"
+    ],
+    [
+     "garbage({\"r\": [\"s\"], \"s\": [\"t\"], \"t\": [\"s\"], \"u\": [\"t\"]}, [\"r\"])",
+     "[\"u\"]"
+    ]
+   ]
+  },
+  {
+   "id": "pl-match-facts",
+   "title": {
+    "en": "Query facts with variables",
+    "es": "Consulta hechos con variables"
+   },
+   "prompt": {
+    "en": "Facts are tuples of constants such as `(\"parent\", \"tom\", \"bob\")`. A goal is a tuple of the same length where strings starting with an uppercase letter are variables, such as `(\"parent\", \"X\", \"bob\")`. Write `query(facts, goal)` that returns, in fact order, a list of dicts binding the goal's variables for every matching fact. A variable used twice must match the same value both times.",
+    "es": "Los hechos son tuplas de constantes como `(\"parent\", \"tom\", \"bob\")`. Un objetivo es una tupla del mismo largo donde las cadenas que empiezan con mayúscula son variables, como `(\"parent\", \"X\", \"bob\")`. Escribe `query(facts, goal)` que devuelva, en el orden de los hechos, una lista de diccionarios que liguen las variables del objetivo para cada hecho que coincida. Una variable usada dos veces debe coincidir con el mismo valor en ambos lugares."
+   },
+   "starter": "def query(facts, goal):\n    # TODO: treat uppercase strings as variables\n    return [{} for f in facts if f == goal]\n",
+   "solution": "def query(facts, goal):\n    answers = []\n    for fact in facts:\n        if len(fact) != len(goal):\n            continue\n        binding = {}\n        for g, f in zip(goal, fact):\n            if isinstance(g, str) and g[:1].isupper():\n                if binding.setdefault(g, f) != f:\n                    break\n            elif g != f:\n                break\n        else:\n            answers.append(binding)\n    return answers\n",
+   "hint": {
+    "en": "For each fact, walk goal and fact together. A variable is bound the first time (`setdefault`) and must agree afterwards; a constant must be equal. Use `for ... else` to keep the binding only when no `break` happened.",
+    "es": "Para cada hecho, recorre el objetivo y el hecho a la vez. Una variable se liga la primera vez (`setdefault`) y después debe coincidir; una constante debe ser igual. Usa `for ... else` para conservar el enlace solo cuando no hubo `break`."
+   },
+   "tests": [
+    [
+     "query([(\"parent\", \"tom\", \"bob\"), (\"parent\", \"tom\", \"liz\"), (\"parent\", \"bob\", \"ann\")], (\"parent\", \"tom\", \"X\"))",
+     "[{\"X\": \"bob\"}, {\"X\": \"liz\"}]"
+    ],
+    [
+     "query([(\"parent\", \"tom\", \"bob\"), (\"parent\", \"bob\", \"ann\")], (\"parent\", \"P\", \"ann\"))",
+     "[{\"P\": \"bob\"}]"
+    ],
+    [
+     "query([(\"likes\", \"ana\", \"ana\"), (\"likes\", \"ana\", \"ben\")], (\"likes\", \"X\", \"X\"))",
+     "[{\"X\": \"ana\"}]"
+    ],
+    [
+     "query([(\"parent\", \"tom\", \"bob\")], (\"parent\", \"tom\", \"bob\"))",
+     "[{}]"
+    ],
+    [
+     "query([(\"parent\", \"tom\", \"bob\")], (\"age\", \"tom\", \"A\"))",
+     "[]"
+    ]
+   ]
+  }
  ]
 }

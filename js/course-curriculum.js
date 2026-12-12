@@ -1030,6 +1030,30 @@ window.COURSE_CURRICULUM = {
           "ood-case-studies"
         ]
       }
+    ],
+    "programming-languages": [
+      {
+        "id": "pl-ideas",
+        "title": {
+          "en": "Paradigms and Functional Ideas",
+          "es": "Paradigmas e ideas funcionales"
+        },
+        "modules": [
+          "pl-paradigms",
+          "pl-functional"
+        ]
+      },
+      {
+        "id": "pl-machinery",
+        "title": {
+          "en": "Types, Memory and Concurrency",
+          "es": "Tipos, memoria y concurrencia"
+        },
+        "modules": [
+          "pl-types",
+          "pl-features"
+        ]
+      }
     ]
   },
   "modules": {
@@ -47715,6 +47739,1305 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Absence is a normal search result, and `Optional` forces callers to handle it. `null` hides it and empty objects lie about it.",
             "es": "La ausencia es un resultado normal de una búsqueda, y `Optional` obliga a quien llama a manejarla. `null` la esconde y los objetos vacíos mienten sobre ella."
+          }
+        }
+      ]
+    },
+    "pl-paradigms": {
+      "minutes": 105,
+      "prerequisites": [
+        "python-functions",
+        "js-functions-scope"
+      ],
+      "whyItMatters": {
+        "en": "You already write Python, JavaScript and Java, and you have probably noticed that the same idea feels different in each one. This course explains why. Languages are designed around a few big ideas, called paradigms, and around precise decisions about meaning: when an argument is evaluated, whether `if` produces a value, what `\"3\" + 4` does. Once you can name those decisions, a new language stops being a wall of unfamiliar syntax and becomes a set of choices you can compare with ones you know. This first module gives you the vocabulary: four paradigms solving the same problem, the difference between how code looks and what it means, evaluation strategies from eager to lazy, and a working Lisp in 60 lines of Python, which shows how little machinery a language really needs.",
+        "es": "Ya escribes Python, JavaScript y Java, y seguramente notaste que la misma idea se siente distinta en cada uno. Este curso explica por qué. Los lenguajes se diseñan alrededor de unas pocas ideas grandes, llamadas paradigmas, y de decisiones precisas sobre el significado: cuándo se evalúa un argumento, si `if` produce un valor, qué hace `\"3\" + 4`. Cuando puedes nombrar esas decisiones, un lenguaje nuevo deja de ser un muro de sintaxis desconocida y se convierte en un conjunto de elecciones que puedes comparar con las que ya conoces. Este primer módulo te da el vocabulario: cuatro paradigmas que resuelven el mismo problema, la diferencia entre cómo se ve el código y lo que significa, las estrategias de evaluación de la ansiosa a la perezosa, y un Lisp funcional en 60 líneas de Python, que muestra lo poco que realmente necesita un lenguaje."
+      },
+      "objectives": {
+        "en": [
+          "Describe the imperative, object-oriented, functional and logic paradigms and solve the same small problem in each style.",
+          "Distinguish syntax from semantics, and show programs that share syntax but differ in meaning across languages.",
+          "Explain the difference between expressions and statements and how expression-oriented languages such as Rust and Haskell blur it.",
+          "Compare eager, short-circuit, call-by-name and lazy (call-by-need) evaluation, and use generators to work with infinite sequences.",
+          "Read, evaluate and rewrite programs represented as data with a tiny Lisp interpreter."
+        ],
+        "es": [
+          "Describir los paradigmas imperativo, orientado a objetos, funcional y lógico, y resolver el mismo problema pequeño en cada estilo.",
+          "Distinguir la sintaxis de la semántica y mostrar programas que comparten sintaxis pero tienen significados distintos en diferentes lenguajes.",
+          "Explicar la diferencia entre expresiones e instrucciones y cómo los lenguajes orientados a expresiones, como Rust y Haskell, la desdibujan.",
+          "Comparar la evaluación ansiosa, en cortocircuito, por nombre y perezosa (por necesidad), y usar generadores para trabajar con secuencias infinitas.",
+          "Leer, evaluar y reescribir programas representados como datos con un intérprete de Lisp diminuto."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Defining and calling functions, default arguments and return values (Python: Functions)",
+          "Scope, closures and arrow functions in JavaScript (JavaScript in Depth: Functions and Scope)",
+          "Lists, dicts and recursion in Python"
+        ],
+        "es": [
+          "Definir y llamar funciones, argumentos por defecto y valores de retorno (Python: Funciones)",
+          "Alcance, closures y funciones flecha en JavaScript (JavaScript a fondo: Funciones y alcance)",
+          "Listas, diccionarios y recursión en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A paradigm is a style of organising computation: commands that change state (imperative), objects that own state (OO), functions without side effects (functional) or facts and queries (logic). Most modern languages mix several.",
+          "Syntax is the form of a program; semantics is its meaning. Different notations can produce the same tree, and the same text can mean different things in different languages.",
+          "Expressions produce values and statements perform actions. The more a language treats constructs as expressions, the more they compose.",
+          "Evaluation strategy decides when arguments are computed: Python is eager, `and`/`or` short-circuit, thunks delay work, and generators give lazy, possibly infinite streams.",
+          "In Lisp a program is a nested list, so programs can build, inspect and rewrite other programs; this is the idea behind macros."
+        ],
+        "es": [
+          "Un paradigma es un estilo de organizar el cómputo: órdenes que cambian el estado (imperativo), objetos dueños de su estado (OO), funciones sin efectos secundarios (funcional) o hechos y consultas (lógico). La mayoría de los lenguajes modernos mezclan varios.",
+          "La sintaxis es la forma de un programa; la semántica es su significado. Notaciones distintas pueden producir el mismo árbol, y el mismo texto puede significar cosas distintas en lenguajes diferentes.",
+          "Las expresiones producen valores y las instrucciones realizan acciones. Cuanto más trata un lenguaje sus construcciones como expresiones, mejor se combinan.",
+          "La estrategia de evaluación decide cuándo se calculan los argumentos: Python es ansioso, `and`/`or` hacen cortocircuito, los thunks postergan el trabajo y los generadores dan flujos perezosos, incluso infinitos.",
+          "En Lisp un programa es una lista anidada, así que los programas pueden construir, inspeccionar y reescribir otros programas; esa es la idea detrás de las macros."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Equating a paradigm with a language (\"Java is OO, so it cannot be functional\"): Java has lambdas and streams, and Python supports all four styles.",
+          "Assuming the same operator means the same thing everywhere: `/` on integers, `+` with strings and `==` all differ between Python, JavaScript, Java and C.",
+          "Expecting `and`/`or` to return booleans: in Python and JavaScript they return one of their operands, so `0 or \"default\"` is `\"default\"`.",
+          "Consuming a generator twice: the second loop sees nothing, because a lazy stream is used up as it is read."
+        ],
+        "es": [
+          "Igualar un paradigma con un lenguaje («Java es OO, así que no puede ser funcional»): Java tiene lambdas y streams, y Python admite los cuatro estilos.",
+          "Suponer que el mismo operador significa lo mismo en todas partes: `/` con enteros, `+` con cadenas y `==` cambian entre Python, JavaScript, Java y C.",
+          "Esperar que `and`/`or` devuelvan booleanos: en Python y JavaScript devuelven uno de sus operandos, así que `0 or \"default\"` da `\"default\"`.",
+          "Recorrer un generador dos veces: el segundo ciclo no ve nada, porque un flujo perezoso se consume a medida que se lee."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write \"the average length of the words longer than 3 letters\" in imperative, OO and functional style, and check that all three agree.",
+          "Core: extend the expression parser in the syntax example with a postfix `!` (factorial) and make sure infix, prefix and postfix still build the same tree.",
+          "Core: add `let` to the tiny Lisp, as `(let ((x 2) (y 3)) (* x y))`, by rewriting it into a `lambda` call in `expand`.",
+          "Stretch: write a lazy `primes()` generator with the sieve idea and use it to print the first 15 primes and the first prime above 1000."
+        ],
+        "es": [
+          "Calentamiento: escribe «el largo promedio de las palabras con más de 3 letras» en estilo imperativo, OO y funcional, y comprueba que los tres coinciden.",
+          "Básico: amplía el analizador de expresiones del ejemplo de sintaxis con un `!` posfijo (factorial) y asegúrate de que las notaciones infija, prefija y posfija sigan construyendo el mismo árbol.",
+          "Básico: agrega `let` al Lisp diminuto, como `(let ((x 2) (y 3)) (* x y))`, reescribiéndolo en `expand` como una llamada a `lambda`.",
+          "Reto: escribe un generador perezoso `primes()` con la idea de la criba y úsalo para imprimir los primeros 15 primos y el primer primo mayor que 1000."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Python, JavaScript and Java are all called multi-paradigm. What does that mean in practice, and which paradigm does each one push you towards by default?",
+          "Why does `first(value(\"a\", 1), value(\"b\", 2))` evaluate both arguments in Python, while `x and y` may skip `y`? How would a lazy language differ?",
+          "What does it buy a language to represent programs as ordinary lists, as Lisp does?"
+        ],
+        "es": [
+          "Python, JavaScript y Java se consideran multiparadigma. ¿Qué significa eso en la práctica y hacia qué paradigma te empuja cada uno por defecto?",
+          "¿Por qué `first(value(\"a\", 1), value(\"b\", 2))` evalúa ambos argumentos en Python, mientras que `x and y` puede saltarse `y`? ¿En qué se diferenciaría un lenguaje perezoso?",
+          "¿Qué gana un lenguaje al representar los programas como listas comunes, como hace Lisp?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Programming Paradigms",
+            "es": "Paradigmas de programación"
+          },
+          "definition": {
+            "en": "A paradigm is a style of structuring programs around one central idea: sequences of commands that update state (imperative), objects that combine state and behaviour (object-oriented), composition of side-effect-free functions (functional), or facts, rules and queries solved by search (logic).",
+            "es": "Un paradigma es un estilo de estructurar programas alrededor de una idea central: secuencias de órdenes que actualizan el estado (imperativo), objetos que combinan estado y comportamiento (orientado a objetos), composición de funciones sin efectos secundarios (funcional), o hechos, reglas y consultas resueltos mediante búsqueda (lógico)."
+          }
+        },
+        {
+          "term": {
+            "en": "Syntax and Semantics",
+            "es": "Sintaxis y semántica"
+          },
+          "definition": {
+            "en": "Syntax is the set of rules for which texts are well-formed programs and how they are structured into trees. Semantics defines what a well-formed program means: the value it computes or the effects it has.",
+            "es": "La sintaxis es el conjunto de reglas que dicen qué textos son programas bien formados y cómo se estructuran en árboles. La semántica define qué significa un programa bien formado: el valor que calcula o los efectos que produce."
+          }
+        },
+        {
+          "term": {
+            "en": "Expressions and Statements",
+            "es": "Expresiones e instrucciones"
+          },
+          "definition": {
+            "en": "An expression is a construct that evaluates to a value and can be nested inside other expressions. A statement is a construct executed for its effect, such as assignment, a loop or, in Python, `if`. Expression-oriented languages make most constructs, including blocks and `if`, into expressions.",
+            "es": "Una expresión es una construcción que se evalúa a un valor y puede anidarse dentro de otras expresiones. Una instrucción es una construcción que se ejecuta por su efecto, como una asignación, un ciclo o, en Python, `if`. Los lenguajes orientados a expresiones convierten en expresiones la mayoría de sus construcciones, incluidos los bloques y `if`."
+          }
+        },
+        {
+          "term": {
+            "en": "Evaluation Strategies",
+            "es": "Estrategias de evaluación"
+          },
+          "definition": {
+            "en": "An evaluation strategy fixes when expressions, especially function arguments, are evaluated. Eager (strict) evaluation computes arguments before the call; call-by-name passes unevaluated code; call-by-need (lazy) evaluates at first use and caches the result; short-circuit operators evaluate their right side only when needed.",
+            "es": "Una estrategia de evaluación fija cuándo se evalúan las expresiones, en especial los argumentos de las funciones. La evaluación ansiosa (estricta) calcula los argumentos antes de la llamada; la llamada por nombre pasa código sin evaluar; la llamada por necesidad (perezosa) evalúa en el primer uso y guarda el resultado; los operadores en cortocircuito evalúan su lado derecho solo cuando hace falta."
+          }
+        },
+        {
+          "term": {
+            "en": "Code as Data",
+            "es": "El código como datos"
+          },
+          "definition": {
+            "en": "Homoiconicity, or code as data, means a language represents programs with its own basic data structures, as Lisp uses nested lists. Programs can then construct and transform other programs, which is how macros work.",
+            "es": "La homoiconicidad, o código como datos, significa que un lenguaje representa los programas con sus propias estructuras de datos básicas, como Lisp con las listas anidadas. Así los programas pueden construir y transformar otros programas, que es como funcionan las macros."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Structure and Interpretation of Computer Programs (Abelson and Sussman, free online edition)",
+            "es": "Structure and Interpretation of Computer Programs (Abelson y Sussman, edición gratuita en línea) (en inglés)"
+          },
+          "url": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/index.html"
+        },
+        {
+          "label": {
+            "en": "Peter Norvig: (How to Write a (Lisp) Interpreter (in Python))",
+            "es": "Peter Norvig: (How to Write a (Lisp) Interpreter (in Python)) (en inglés)"
+          },
+          "url": "https://norvig.com/lispy.html"
+        },
+        {
+          "label": {
+            "en": "Python documentation: Functional Programming HOWTO (iterators and generators)",
+            "es": "Documentación de Python: Functional Programming HOWTO (iteradores y generadores) (en inglés)"
+          },
+          "url": "https://docs.python.org/3/howto/functional.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which paradigm describes a computation as facts and rules, and answers questions by searching for values that make a query true?",
+            "es": "¿Qué paradigma describe un cómputo como hechos y reglas, y responde preguntas buscando valores que hagan verdadera una consulta?"
+          },
+          "options": {
+            "en": [
+              "Imperative",
+              "Object-oriented",
+              "Functional",
+              "Logic"
+            ],
+            "es": [
+              "Imperativo",
+              "Orientado a objetos",
+              "Funcional",
+              "Lógico"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Logic programming (Prolog, Datalog) states what is true; the language's search engine finds the answers, including all of them on backtracking.",
+            "es": "La programación lógica (Prolog, Datalog) declara lo que es verdadero; el motor de búsqueda del lenguaje encuentra las respuestas, incluso todas ellas al retroceder."
+          }
+        },
+        {
+          "question": {
+            "en": "`-7 / 2` gives -3.5 in Python 3 and JavaScript but -3 in Java with ints. What kind of difference is this?",
+            "es": "`-7 / 2` da -3.5 en Python 3 y en JavaScript, pero -3 en Java con enteros. ¿Qué tipo de diferencia es esta?"
+          },
+          "options": {
+            "en": [
+              "A syntax difference",
+              "A semantic difference: same syntax, different meaning",
+              "A bug in Java",
+              "A difference in operator precedence"
+            ],
+            "es": [
+              "Una diferencia de sintaxis",
+              "Una diferencia semántica: misma sintaxis, distinto significado",
+              "Un error de Java",
+              "Una diferencia en la precedencia de operadores"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The text parses to the same tree in all three; each language simply defines `/` on integers differently.",
+            "es": "El texto se analiza al mismo árbol en los tres; cada lenguaje simplemente define `/` con enteros de forma distinta."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the Python expression `0 or \"default\"` evaluate to?",
+            "es": "¿A qué se evalúa la expresión de Python `0 or \"default\"`?"
+          },
+          "options": {
+            "en": [
+              "True",
+              "False",
+              "0",
+              "\"default\""
+            ],
+            "es": [
+              "True",
+              "False",
+              "0",
+              "\"default\""
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "`or` returns its first truthy operand, or the last operand if none is truthy. It does not convert the result to a boolean.",
+            "es": "`or` devuelve su primer operando verdadero, o el último si ninguno lo es. No convierte el resultado a booleano."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does `lambda n: if n: 1` fail in Python while `lambda n: 1 if n else 0` works?",
+            "es": "¿Por qué `lambda n: if n: 1` falla en Python mientras que `lambda n: 1 if n else 0` funciona?"
+          },
+          "options": {
+            "en": [
+              "Lambdas cannot take arguments named n",
+              "A lambda body must be a single expression, and `if` is a statement",
+              "The first one is missing a return",
+              "The conditional expression is faster"
+            ],
+            "es": [
+              "Las lambdas no pueden recibir argumentos llamados n",
+              "El cuerpo de una lambda debe ser una sola expresión, e `if` es una instrucción",
+              "A la primera le falta un return",
+              "La expresión condicional es más rápida"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Python separates statements from expressions. The conditional expression `a if c else b` exists precisely so a choice can appear where only an expression is allowed.",
+            "es": "Python separa las instrucciones de las expresiones. La expresión condicional `a if c else b` existe justamente para que una elección pueda aparecer donde solo se permite una expresión."
+          }
+        },
+        {
+          "question": {
+            "en": "What makes call-by-need (lazy evaluation) different from call-by-name?",
+            "es": "¿Qué diferencia a la llamada por necesidad (evaluación perezosa) de la llamada por nombre?"
+          },
+          "options": {
+            "en": [
+              "Call-by-need evaluates arguments before the call",
+              "Call-by-need evaluates an argument at most once and caches the result",
+              "Call-by-name never evaluates arguments",
+              "There is no difference"
+            ],
+            "es": [
+              "La llamada por necesidad evalúa los argumentos antes de la llamada",
+              "La llamada por necesidad evalúa un argumento como máximo una vez y guarda el resultado",
+              "La llamada por nombre nunca evalúa los argumentos",
+              "No hay diferencia"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Both delay evaluation until use. Call-by-name re-evaluates the thunk on every use; call-by-need memoises it, as the `Lazy` class in the example does.",
+            "es": "Ambas postergan la evaluación hasta el uso. La llamada por nombre vuelve a evaluar el thunk en cada uso; la llamada por necesidad lo memoriza, como hace la clase `Lazy` del ejemplo."
+          }
+        },
+        {
+          "question": {
+            "en": "In the tiny Lisp, what does `(quote (+ 1 2))` evaluate to?",
+            "es": "En el Lisp diminuto, ¿a qué se evalúa `(quote (+ 1 2))`?"
+          },
+          "options": {
+            "en": [
+              "3",
+              "The list ['+', 1, 2], unevaluated",
+              "An error, because quote is not a function",
+              "The string \"(+ 1 2)\""
+            ],
+            "es": [
+              "3",
+              "La lista ['+', 1, 2], sin evaluar",
+              "Un error, porque quote no es una función",
+              "La cadena \"(+ 1 2)\""
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`quote` is a special form that returns its argument as data instead of evaluating it. That is how a Lisp program gets hold of code as a value.",
+            "es": "`quote` es una forma especial que devuelve su argumento como dato en lugar de evaluarlo. Así un programa en Lisp obtiene código como un valor."
+          }
+        }
+      ]
+    },
+    "pl-functional": {
+      "minutes": 115,
+      "prerequisites": [
+        "pl-paradigms"
+      ],
+      "whyItMatters": {
+        "en": "Functional programming started in research languages such as Lisp, ML and Haskell, and is now everywhere: JavaScript's `map` and `reduce`, Java streams, React's pure components, Rust's iterators and enums, Python's comprehensions and `match`. Its core promise is that code built from small pure functions over immutable data is easier to test, to reuse and to run in parallel, because nothing changes behind your back. This module teaches the ideas, not a new syntax: you write them in Python and compare them with the languages where they are native. You also meet the limits honestly, such as why deep recursion crashes Python but not Scheme, and why Python's `match` does not warn you about a missing case while Rust's does.",
+        "es": "La programación funcional nació en lenguajes de investigación como Lisp, ML y Haskell, y hoy está en todas partes: `map` y `reduce` en JavaScript, los streams de Java, los componentes puros de React, los iteradores y enums de Rust, y las comprensiones y `match` de Python. Su promesa central es que el código construido con funciones puras pequeñas sobre datos inmutables es más fácil de probar, de reutilizar y de ejecutar en paralelo, porque nada cambia a tus espaldas. Este módulo enseña las ideas, no una sintaxis nueva: las escribes en Python y las comparas con los lenguajes donde son nativas. También conoces sus límites con honestidad, como por qué la recursión profunda hace fallar a Python pero no a Scheme, y por qué el `match` de Python no te avisa de un caso faltante mientras que el de Rust sí."
+      },
+      "objectives": {
+        "en": [
+          "Store, pass and return functions, and build new functions with closures, composition, currying and partial application.",
+          "Write pure functions over immutable data, and spot hidden side effects such as mutable default arguments and aliasing.",
+          "Turn a recursive function into a tail-recursive one with an accumulator, explain why Python still overflows, and fix it with a loop or a trampoline.",
+          "Express list processing with map, filter and fold, explain the difference between left and right folds, and compose pipelines.",
+          "Model data as algebraic data types with frozen dataclasses and process them with structural pattern matching, guards and recursion."
+        ],
+        "es": [
+          "Guardar, pasar y devolver funciones, y construir funciones nuevas con closures, composición, currificación y aplicación parcial.",
+          "Escribir funciones puras sobre datos inmutables y detectar efectos secundarios ocultos, como los argumentos por defecto mutables y el aliasing.",
+          "Convertir una función recursiva en una recursiva de cola con un acumulador, explicar por qué Python igual desborda la pila y resolverlo con un ciclo o un trampolín.",
+          "Expresar el procesamiento de listas con map, filter y fold, explicar la diferencia entre los folds por la izquierda y por la derecha, y componer cadenas de funciones.",
+          "Modelar datos como tipos de datos algebraicos con dataclasses congeladas y procesarlos con coincidencia de patrones estructural, guardas y recursión."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The paradigms and evaluation strategies from Paradigms and Evaluation",
+          "Closures in JavaScript or Python (JavaScript in Depth: Functions and Scope)",
+          "Recursion and the call stack"
+        ],
+        "es": [
+          "Los paradigmas y las estrategias de evaluación de Paradigmas y evaluación",
+          "Closures en JavaScript o en Python (JavaScript a fondo: Funciones y alcance)",
+          "Recursión y la pila de llamadas"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "First-class functions can be stored, passed and returned like any value; higher-order functions such as `sorted(key=...)`, `map` and `compose` take or return functions.",
+          "A pure function depends only on its arguments and has no side effects, so it can be tested in isolation, cached and reordered safely. Immutable data removes a whole class of aliasing bugs.",
+          "A tail call is the last action of a function. Scheme and most functional languages reuse the stack frame; Python does not, so deep recursion needs a loop or a trampoline.",
+          "map transforms, filter selects and fold combines; fold is the most general and can express the other two. Left and right folds differ for non-associative operations.",
+          "Algebraic data types are sums of products (one of several variants, each with fields). Pattern matching takes them apart; Rust and Haskell check that every variant is handled, Python does not."
+        ],
+        "es": [
+          "Las funciones de primera clase se pueden guardar, pasar y devolver como cualquier valor; las funciones de orden superior, como `sorted(key=...)`, `map` y `compose`, reciben o devuelven funciones.",
+          "Una función pura depende solo de sus argumentos y no tiene efectos secundarios, así que se puede probar de forma aislada, guardar en caché y reordenar con seguridad. Los datos inmutables eliminan toda una clase de errores de aliasing.",
+          "Una llamada de cola es la última acción de una función. Scheme y la mayoría de los lenguajes funcionales reutilizan el marco de pila; Python no, así que la recursión profunda necesita un ciclo o un trampolín.",
+          "map transforma, filter selecciona y fold combina; fold es el más general y puede expresar a los otros dos. Los folds por la izquierda y por la derecha difieren con operaciones no asociativas.",
+          "Los tipos de datos algebraicos son sumas de productos (una de varias variantes, cada una con campos). La coincidencia de patrones los desarma; Rust y Haskell comprueban que se maneje cada variante, Python no."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Closures in a loop capturing the variable instead of its value, so `[lambda: i for i in range(3)]` all return 2; bind it with a default argument `lambda i=i: i`.",
+          "Using a mutable default argument such as `basket=[]`, which is created once and shared by every call.",
+          "Assuming tail recursion is safe in Python: it still hits `RecursionError` around a thousand frames deep.",
+          "Forgetting a case in a `match`: Python silently returns `None`, so add a final `case _:` that raises."
+        ],
+        "es": [
+          "Que los closures dentro de un ciclo capturen la variable en vez de su valor, de modo que `[lambda: i for i in range(3)]` devuelva 2 en todos los casos; fíjala con un argumento por defecto `lambda i=i: i`.",
+          "Usar un argumento por defecto mutable como `basket=[]`, que se crea una sola vez y lo comparten todas las llamadas.",
+          "Suponer que la recursión de cola es segura en Python: igual llega a `RecursionError` alrededor de mil marcos de profundidad.",
+          "Olvidar un caso en un `match`: Python devuelve `None` en silencio, así que agrega un `case _:` final que lance una excepción."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write `flip(f)` that returns a function taking its two arguments in reverse order, and use it with `pow` and with `foldl`.",
+          "Core: rewrite a recursive `length`, `reverse` and `max` for lists as folds, and check each against the built-in versions on 20 lists.",
+          "Core: add a `Neg` variant and a `Pow` variant to the expression ADT in the main example, with simplification rules `-(-x) = x` and `x ** 1 = x`.",
+          "Stretch: implement a persistent (immutable) binary search tree with `insert` returning a new tree, and show that the old version is unchanged and shares untouched subtrees."
+        ],
+        "es": [
+          "Calentamiento: escribe `flip(f)` que devuelva una función que recibe sus dos argumentos en orden inverso, y úsala con `pow` y con `foldl`.",
+          "Básico: reescribe como folds las versiones recursivas de `length`, `reverse` y `max` para listas, y compara cada una con las funciones integradas en 20 listas.",
+          "Básico: agrega una variante `Neg` y una variante `Pow` al ADT de expresiones del ejemplo principal, con las reglas de simplificación `-(-x) = x` y `x ** 1 = x`.",
+          "Reto: implementa un árbol binario de búsqueda persistente (inmutable) cuyo `insert` devuelva un árbol nuevo, y muestra que la versión anterior no cambia y comparte los subárboles que no se tocaron."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why can the result of a pure function be cached safely, while caching an impure function can change what a program does?",
+          "`sum_to_acc` is tail-recursive, yet `sum_to_acc(100000)` still raises `RecursionError` in Python. Why, and what would Scheme do?",
+          "What does it mean that an algebraic data type is a 'sum of products', and what does exhaustiveness checking protect you from?"
+        ],
+        "es": [
+          "¿Por qué se puede guardar en caché con seguridad el resultado de una función pura, mientras que hacerlo con una función impura puede cambiar lo que hace un programa?",
+          "`sum_to_acc` es recursiva de cola y aun así `sum_to_acc(100000)` lanza `RecursionError` en Python. ¿Por qué, y qué haría Scheme?",
+          "¿Qué significa que un tipo de datos algebraico sea una «suma de productos», y de qué te protege la comprobación de exhaustividad?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "First-Class and Higher-Order Functions",
+            "es": "Funciones de primera clase y de orden superior"
+          },
+          "definition": {
+            "en": "A language has first-class functions when functions are values: they can be assigned to variables, stored in data structures, passed as arguments and returned. A higher-order function takes a function as an argument or returns one.",
+            "es": "Un lenguaje tiene funciones de primera clase cuando las funciones son valores: se pueden asignar a variables, guardar en estructuras de datos, pasar como argumentos y devolver. Una función de orden superior recibe una función como argumento o devuelve una."
+          }
+        },
+        {
+          "term": {
+            "en": "Immutability and Pure Functions",
+            "es": "Inmutabilidad y funciones puras"
+          },
+          "definition": {
+            "en": "A pure function always returns the same result for the same arguments and has no observable side effects. Immutable data cannot be changed after creation; an update produces a new value. Together they give referential transparency: an expression can be replaced by its value.",
+            "es": "Una función pura siempre devuelve el mismo resultado para los mismos argumentos y no tiene efectos secundarios observables. Los datos inmutables no se pueden cambiar después de crearse; una actualización produce un valor nuevo. Juntos dan transparencia referencial: una expresión se puede reemplazar por su valor."
+          }
+        },
+        {
+          "term": {
+            "en": "Recursion and Tail Calls",
+            "es": "Recursión y llamadas de cola"
+          },
+          "definition": {
+            "en": "A tail call is a call that is the last action of a function, so its result is returned directly. Tail-call optimisation (TCO) reuses the caller's stack frame for it, letting tail recursion run in constant space like a loop.",
+            "es": "Una llamada de cola es una llamada que es la última acción de una función, así que su resultado se devuelve directamente. La optimización de llamadas de cola (TCO) reutiliza para ella el marco de pila de quien llama, lo que permite que la recursión de cola se ejecute con espacio constante, como un ciclo."
+          }
+        },
+        {
+          "term": {
+            "en": "Map, Filter and Fold",
+            "es": "Map, filter y fold"
+          },
+          "definition": {
+            "en": "map applies a function to every element, filter keeps the elements that satisfy a predicate, and fold (reduce) combines all elements into one value with a binary function and a starting accumulator, from the left (foldl) or from the right (foldr).",
+            "es": "map aplica una función a cada elemento, filter conserva los elementos que cumplen un predicado y fold (reduce) combina todos los elementos en un solo valor con una función binaria y un acumulador inicial, desde la izquierda (foldl) o desde la derecha (foldr)."
+          }
+        },
+        {
+          "term": {
+            "en": "Algebraic Data Types and Pattern Matching",
+            "es": "Tipos de datos algebraicos y coincidencia de patrones"
+          },
+          "definition": {
+            "en": "An algebraic data type is defined as a set of variants (a sum), each carrying fields (a product), such as `Shape = Circle r | Rect w h`. Pattern matching selects a variant and binds its fields to names in one step, optionally with guards.",
+            "es": "Un tipo de datos algebraico se define como un conjunto de variantes (una suma), cada una con campos (un producto), como `Shape = Circle r | Rect w h`. La coincidencia de patrones elige una variante y vincula sus campos a nombres en un solo paso, opcionalmente con guardas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Python documentation: Functional Programming HOWTO",
+            "es": "Documentación de Python: Functional Programming HOWTO (en inglés)"
+          },
+          "url": "https://docs.python.org/3/howto/functional.html"
+        },
+        {
+          "label": {
+            "en": "PEP 636: Structural Pattern Matching tutorial",
+            "es": "PEP 636: tutorial de coincidencia de patrones estructural (en inglés)"
+          },
+          "url": "https://peps.python.org/pep-0636/"
+        },
+        {
+          "label": {
+            "en": "The Rust Programming Language: Enums and Pattern Matching",
+            "es": "The Rust Programming Language: enums y coincidencia de patrones (en inglés)"
+          },
+          "url": "https://doc.rust-lang.org/book/ch06-00-enums.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does `[f() for f in [lambda: i for i in range(3)]]` return in Python?",
+            "es": "¿Qué devuelve en Python `[f() for f in [lambda: i for i in range(3)]]`?"
+          },
+          "options": {
+            "en": [
+              "[0, 1, 2]",
+              "[2, 2, 2]",
+              "[0, 0, 0]",
+              "A NameError"
+            ],
+            "es": [
+              "[0, 1, 2]",
+              "[2, 2, 2]",
+              "[0, 0, 0]",
+              "Un NameError"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each lambda closes over the variable `i`, not its value at creation time. When they run, the loop has finished and `i` is 2.",
+            "es": "Cada lambda captura la variable `i`, no su valor al momento de crearse. Cuando se ejecutan, el ciclo ya terminó e `i` vale 2."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these functions is pure?",
+            "es": "¿Cuál de estas funciones es pura?"
+          },
+          "options": {
+            "en": [
+              "`def f(xs): xs.append(1); return xs`",
+              "`def f(x): print(x); return x`",
+              "`def f(x, y): return x * y + 1`",
+              "`def f(): return random.random()`"
+            ],
+            "es": [
+              "`def f(xs): xs.append(1); return xs`",
+              "`def f(x): print(x); return x`",
+              "`def f(x, y): return x * y + 1`",
+              "`def f(): return random.random()`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The others mutate their argument, print, or depend on hidden state. `x * y + 1` depends only on its inputs and changes nothing.",
+            "es": "Las demás modifican su argumento, imprimen o dependen de un estado oculto. `x * y + 1` depende solo de sus entradas y no cambia nada."
+          }
+        },
+        {
+          "question": {
+            "en": "In `def f(n): return 1 if n == 0 else n * f(n - 1)`, is the recursive call a tail call?",
+            "es": "En `def f(n): return 1 if n == 0 else n * f(n - 1)`, ¿la llamada recursiva es una llamada de cola?"
+          },
+          "options": {
+            "en": [
+              "Yes, it is on the last line",
+              "No, the multiplication still has to happen after it returns",
+              "Yes, because it returns a value",
+              "Only when n is large"
+            ],
+            "es": [
+              "Sí, está en la última línea",
+              "No, la multiplicación todavía tiene que hacerse después de que regrese",
+              "Sí, porque devuelve un valor",
+              "Solo cuando n es grande"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A tail call must be the very last action. Here `n * ...` waits for the result, so the frame must be kept. An accumulator version `f(n - 1, acc * n)` is tail-recursive.",
+            "es": "Una llamada de cola debe ser la última acción. Aquí `n * ...` espera el resultado, así que el marco debe conservarse. Una versión con acumulador `f(n - 1, acc * n)` sí es recursiva de cola."
+          }
+        },
+        {
+          "question": {
+            "en": "What are `foldl` and `foldr` of subtraction over `[1, 2, 3]` with starting value 0?",
+            "es": "¿Cuánto dan `foldl` y `foldr` de la resta sobre `[1, 2, 3]` con valor inicial 0?"
+          },
+          "options": {
+            "en": [
+              "-6 and -6",
+              "-6 and 2",
+              "2 and -6",
+              "6 and 0"
+            ],
+            "es": [
+              "-6 y -6",
+              "-6 y 2",
+              "2 y -6",
+              "6 y 0"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "foldl computes ((0-1)-2)-3 = -6; foldr computes 1-(2-(3-0)) = 2. For associative operations such as + they agree.",
+            "es": "foldl calcula ((0-1)-2)-3 = -6; foldr calcula 1-(2-(3-0)) = 2. Con operaciones asociativas como + coinciden."
+          }
+        },
+        {
+          "question": {
+            "en": "Which pair of functions can both be written using only fold?",
+            "es": "¿Qué par de funciones se puede escribir usando solo fold?"
+          },
+          "options": {
+            "en": [
+              "map and filter",
+              "Only map",
+              "Only filter",
+              "Neither"
+            ],
+            "es": [
+              "map y filter",
+              "Solo map",
+              "Solo filter",
+              "Ninguna"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A fold with a list accumulator can add a transformed element (map) or add an element only when a predicate holds (filter), as the fold example shows.",
+            "es": "Un fold con una lista como acumulador puede agregar un elemento transformado (map) o agregar un elemento solo cuando se cumple un predicado (filter), como muestra el ejemplo de fold."
+          }
+        },
+        {
+          "question": {
+            "en": "A `match` over a `Shape` type handles `Circle` and `Rect` but not the newly added `Tri`. What happens in Python and in Rust?",
+            "es": "Un `match` sobre un tipo `Shape` maneja `Circle` y `Rect`, pero no el nuevo `Tri`. ¿Qué pasa en Python y en Rust?"
+          },
+          "options": {
+            "en": [
+              "Both refuse to compile",
+              "Python falls through silently (returning None); Rust reports a non-exhaustive match at compile time",
+              "Python raises at definition time; Rust ignores it",
+              "Both return None"
+            ],
+            "es": [
+              "Ninguno compila",
+              "Python pasa de largo en silencio (devuelve None); Rust informa un match no exhaustivo al compilar",
+              "Python lanza un error al definir la función; Rust lo ignora",
+              "Ambos devuelven None"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Rust's enums are closed, so the compiler checks exhaustiveness (error E0004). Python's `match` has no such check; add `case _: raise ...` to fail loudly.",
+            "es": "Los enums de Rust son cerrados, así que el compilador comprueba la exhaustividad (error E0004). El `match` de Python no tiene esa comprobación; agrega `case _: raise ...` para que falle de forma visible."
+          }
+        }
+      ]
+    },
+    "pl-types": {
+      "minutes": 120,
+      "prerequisites": [
+        "pl-functional"
+      ],
+      "whyItMatters": {
+        "en": "Types are the most visible difference between the languages you know. Java makes you write them, Python lets you skip them (and then added optional hints), JavaScript converts between them freely, and TypeScript, Kotlin and Rust try to give you safety without the ceremony. Behind those choices sit a handful of precise ideas: when types are checked, how a compiler can work out types you never wrote, how one function can work for every type, when a `List<Cat>` may be used as a `List<Animal>`, and how to make \"no value\" impossible to forget. This module builds each idea in a few dozen lines of Python, including a real type inferencer, so that compiler error messages in any language start to make sense.",
+        "es": "Los tipos son la diferencia más visible entre los lenguajes que conoces. Java te obliga a escribirlos, Python te deja omitirlos (y después agregó anotaciones opcionales), JavaScript convierte libremente entre ellos, y TypeScript, Kotlin y Rust intentan darte seguridad sin tanta ceremonia. Detrás de esas decisiones hay un puñado de ideas precisas: cuándo se comprueban los tipos, cómo un compilador puede deducir tipos que nunca escribiste, cómo una sola función puede servir para cualquier tipo, cuándo una `List<Cat>` puede usarse como `List<Animal>` y cómo hacer imposible olvidar que «no hay valor». Este módulo construye cada idea en unas pocas decenas de líneas de Python, incluido un inferidor de tipos real, para que los mensajes de error del compilador de cualquier lenguaje empiecen a tener sentido."
+      },
+      "objectives": {
+        "en": [
+          "Classify languages as static or dynamic and as strong or weak, and explain what each combination catches and when.",
+          "Infer the type of small functional programs by generating type variables and solving equations with unification, including the occurs check.",
+          "Write generic functions and classes with type variables and bounds, and compare erasure, reification and monomorphisation.",
+          "Apply the subtyping rules for read-only (covariant), mutable (invariant) and function (contravariant argument) types, and explain the Java array pitfall.",
+          "Replace null checks with an Option type and chain operations safely, comparing Python's Optional with Kotlin, Rust, Swift and Java."
+        ],
+        "es": [
+          "Clasificar los lenguajes como estáticos o dinámicos y como fuertes o débiles, y explicar qué detecta cada combinación y cuándo.",
+          "Inferir el tipo de programas funcionales pequeños generando variables de tipo y resolviendo ecuaciones por unificación, incluida la comprobación de ocurrencia.",
+          "Escribir funciones y clases genéricas con variables de tipo y cotas, y comparar el borrado, la reificación y la monomorfización.",
+          "Aplicar las reglas de subtipos para tipos de solo lectura (covariantes), mutables (invariantes) y funciones (contravariantes en el argumento), y explicar la trampa de los arreglos de Java.",
+          "Reemplazar las comprobaciones de nulos con un tipo Option y encadenar operaciones de forma segura, comparando el Optional de Python con Kotlin, Rust, Swift y Java."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Functions as values, ADTs and pattern matching (Functional Programming)",
+          "Classes, interfaces and inheritance in Java",
+          "Recursion over nested tuples"
+        ],
+        "es": [
+          "Funciones como valores, ADT y coincidencia de patrones (Programación funcional)",
+          "Clases, interfaces y herencia en Java",
+          "Recursión sobre tuplas anidadas"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Static typing checks types before running, on every path; dynamic typing checks each operation as it runs. Strong versus weak is a separate axis: how much implicit conversion the language performs.",
+          "Hindley-Milner inference gives every unknown a type variable, collects equations from how values are used, and solves them by unification. The occurs check rejects infinite types such as `t = t -> u`.",
+          "Generics let one definition work for every type while the checker still tracks which type you used. Java erases type arguments, C# keeps them at run time, C++ and Rust compile a copy per type.",
+          "Read-only containers can be covariant, mutable containers must be invariant, and functions are contravariant in their arguments and covariant in their results. Java's covariant arrays break this and need a run-time check.",
+          "Null safety makes absence part of the type (`String?`, `Option<T>`, `Optional[str]`), so the compiler forces you to handle it before using the value."
+        ],
+        "es": [
+          "El tipado estático comprueba los tipos antes de ejecutar, en todos los caminos; el dinámico comprueba cada operación mientras se ejecuta. Fuerte frente a débil es otro eje distinto: cuánta conversión implícita hace el lenguaje.",
+          "La inferencia de Hindley-Milner le da a cada incógnita una variable de tipo, reúne ecuaciones a partir de cómo se usan los valores y las resuelve por unificación. La comprobación de ocurrencia rechaza tipos infinitos como `t = t -> u`.",
+          "Los genéricos permiten que una sola definición sirva para cualquier tipo mientras el verificador sigue sabiendo qué tipo usaste. Java borra los argumentos de tipo, C# los conserva en tiempo de ejecución, y C++ y Rust compilan una copia por tipo.",
+          "Los contenedores de solo lectura pueden ser covariantes, los mutables deben ser invariantes, y las funciones son contravariantes en sus argumentos y covariantes en sus resultados. Los arreglos covariantes de Java rompen esta regla y necesitan una comprobación en tiempo de ejecución.",
+          "La seguridad ante nulos hace que la ausencia sea parte del tipo (`String?`, `Option<T>`, `Optional[str]`), de modo que el compilador te obliga a manejarla antes de usar el valor."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Saying \"Python is weakly typed\" because it is dynamic: Python refuses `'5' + 3`, so it is dynamic and fairly strong; JavaScript is dynamic and weak.",
+          "Believing type hints are enforced at run time: Python ignores them unless you run a checker such as mypy or pyright.",
+          "Assuming `list[Cat]` can be passed where `list[Animal]` is expected: mutable containers are invariant, use `Sequence[Animal]` for read-only parameters.",
+          "Using `Optional` but never checking it, or calling `.get()` on a Java `Optional` without `isPresent`: the type only helps if you handle the empty case."
+        ],
+        "es": [
+          "Decir «Python tiene tipado débil» porque es dinámico: Python rechaza `'5' + 3`, así que es dinámico y bastante fuerte; JavaScript es dinámico y débil.",
+          "Creer que las anotaciones de tipo se hacen cumplir al ejecutar: Python las ignora a menos que uses un verificador como mypy o pyright.",
+          "Suponer que una `list[Cat]` se puede pasar donde se espera una `list[Animal]`: los contenedores mutables son invariantes, usa `Sequence[Animal]` para parámetros de solo lectura.",
+          "Usar `Optional` pero nunca revisarlo, o llamar `.get()` sobre un `Optional` de Java sin `isPresent`: el tipo solo ayuda si manejas el caso vacío."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for ten expressions such as `[] + {}`, `'2' * '3'` and `None + 1`, predict the result in Python and JavaScript, then check the Python ones.",
+          "Core: add pairs to the type inferencer, with `(\"pair\", a, b)`, `(\"fst\", p)` and `(\"snd\", p)`, and infer `\\p -> fst p` as `(a, b) -> a`.",
+          "Core: extend the subtype checker with a `Dict` constructor that is invariant in its key and value types, and justify the rule with a broken example.",
+          "Stretch: add let-polymorphism to the inferencer (generalise the type of a `let`-bound value), so that `let id = \\x -> x in id id` type-checks."
+        ],
+        "es": [
+          "Calentamiento: para diez expresiones como `[] + {}`, `'2' * '3'` y `None + 1`, predice el resultado en Python y en JavaScript, y luego comprueba las de Python.",
+          "Básico: agrega pares al inferidor de tipos, con `(\"pair\", a, b)`, `(\"fst\", p)` y `(\"snd\", p)`, e infiere `\\p -> fst p` como `(a, b) -> a`.",
+          "Básico: amplía el verificador de subtipos con un constructor `Dict` invariante en sus tipos de clave y de valor, y justifica la regla con un ejemplo que falle.",
+          "Reto: agrega polimorfismo de let al inferidor (generaliza el tipo de un valor ligado con `let`), para que `let id = \\x -> x in id id` pase la verificación."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A Python function has a type error on a branch that your tests never reach. Why does it ship anyway, and how would Java or Rust have behaved?",
+          "Explain in your own words how the inferencer concludes that `\\f -> \\x -> f (f x)` has type `(a -> a) -> a -> a`.",
+          "Why must a mutable list be invariant, while a read-only sequence can safely be covariant?"
+        ],
+        "es": [
+          "Una función de Python tiene un error de tipos en una rama que tus pruebas nunca alcanzan. ¿Por qué llega a producción de todos modos, y cómo se habrían comportado Java o Rust?",
+          "Explica con tus palabras cómo concluye el inferidor que `\\f -> \\x -> f (f x)` tiene tipo `(a -> a) -> a -> a`.",
+          "¿Por qué una lista mutable debe ser invariante, mientras que una secuencia de solo lectura puede ser covariante sin peligro?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Static and Dynamic Typing",
+            "es": "Tipado estático y dinámico"
+          },
+          "definition": {
+            "en": "Static typing assigns and checks types before the program runs, usually at compile time. Dynamic typing attaches types to values and checks each operation at run time. Strong typing refuses or limits implicit conversions between unrelated types; weak typing converts freely (as JavaScript does with `'5' * 3`).",
+            "es": "El tipado estático asigna y comprueba los tipos antes de que el programa se ejecute, normalmente al compilar. El tipado dinámico asocia los tipos a los valores y comprueba cada operación en tiempo de ejecución. El tipado fuerte rechaza o limita las conversiones implícitas entre tipos no relacionados; el débil convierte libremente (como hace JavaScript con `'5' * 3`)."
+          }
+        },
+        {
+          "term": {
+            "en": "Type Inference",
+            "es": "Inferencia de tipos"
+          },
+          "definition": {
+            "en": "Type inference deduces types the programmer did not write. Hindley-Milner inference, used by ML, Haskell and (in local form) Rust, gives unknowns type variables, derives equations from the program and solves them by unification, finding the most general type.",
+            "es": "La inferencia de tipos deduce tipos que el programador no escribió. La inferencia de Hindley-Milner, que usan ML, Haskell y (en forma local) Rust, les da variables de tipo a las incógnitas, deriva ecuaciones del programa y las resuelve por unificación, encontrando el tipo más general."
+          }
+        },
+        {
+          "term": {
+            "en": "Generics and Parametric Polymorphism",
+            "es": "Genéricos y polimorfismo paramétrico"
+          },
+          "definition": {
+            "en": "Parametric polymorphism lets a definition be written once with type parameters, such as `first : List[T] -> T`, and used at any type, with the same behaviour for every type. Generics in Java, C#, Go, Rust and TypeScript are this feature.",
+            "es": "El polimorfismo paramétrico permite escribir una definición una sola vez con parámetros de tipo, como `first : List[T] -> T`, y usarla con cualquier tipo, con el mismo comportamiento para todos. Los genéricos de Java, C#, Go, Rust y TypeScript son esta característica."
+          }
+        },
+        {
+          "term": {
+            "en": "Subtyping and Variance",
+            "es": "Subtipos y varianza"
+          },
+          "definition": {
+            "en": "S is a subtype of T when a value of S can be used wherever a T is expected. Variance says how subtyping of components lifts to a type constructor: covariant (same direction), contravariant (opposite direction) or invariant (no relation unless equal).",
+            "es": "S es un subtipo de T cuando un valor de S se puede usar dondequiera que se espere un T. La varianza dice cómo se traslada el subtipado de los componentes a un constructor de tipos: covariante (misma dirección), contravariante (dirección opuesta) o invariante (sin relación salvo que sean iguales)."
+          }
+        },
+        {
+          "term": {
+            "en": "Null Safety",
+            "es": "Seguridad ante nulos"
+          },
+          "definition": {
+            "en": "Null safety is a type-system guarantee that a reference cannot be null unless its type says so, as in Kotlin's `String?`, Rust's `Option<T>`, Haskell's `Maybe a` or Swift's optionals. Code must handle the empty case before it can use the value.",
+            "es": "La seguridad ante nulos es una garantía del sistema de tipos de que una referencia no puede ser nula a menos que su tipo lo indique, como `String?` en Kotlin, `Option<T>` en Rust, `Maybe a` en Haskell o los opcionales de Swift. El código debe manejar el caso vacío antes de poder usar el valor."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Python documentation: typing (generics, TypeVar, Protocol, variance)",
+            "es": "Documentación de Python: typing (genéricos, TypeVar, Protocol, varianza) (en inglés)"
+          },
+          "url": "https://docs.python.org/3/library/typing.html"
+        },
+        {
+          "label": {
+            "en": "mypy documentation: Generics, including variance of generic types",
+            "es": "Documentación de mypy: genéricos, incluida la varianza de los tipos genéricos (en inglés)"
+          },
+          "url": "https://mypy.readthedocs.io/en/stable/generics.html"
+        },
+        {
+          "label": {
+            "en": "Kotlin documentation: Null safety",
+            "es": "Documentación de Kotlin: seguridad ante nulos (en inglés)"
+          },
+          "url": "https://kotlinlang.org/docs/null-safety.html"
+        },
+        {
+          "label": {
+            "en": "OCaml Programming: Correct + Efficient + Beautiful, chapter on type inference (free online)",
+            "es": "OCaml Programming: Correct + Efficient + Beautiful, capítulo de inferencia de tipos (gratuito en línea) (en inglés)"
+          },
+          "url": "https://cs3110.github.io/textbook/chapters/interp/inference.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which description fits JavaScript?",
+            "es": "¿Qué descripción corresponde a JavaScript?"
+          },
+          "options": {
+            "en": [
+              "Static and strong",
+              "Static and weak",
+              "Dynamic and strong",
+              "Dynamic and weak"
+            ],
+            "es": [
+              "Estático y fuerte",
+              "Estático y débil",
+              "Dinámico y fuerte",
+              "Dinámico y débil"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Types are checked at run time (dynamic), and values are converted implicitly in many operations, as in `'5' * 3 === 15` (weak).",
+            "es": "Los tipos se comprueban en tiempo de ejecución (dinámico), y los valores se convierten implícitamente en muchas operaciones, como en `'5' * 3 === 15` (débil)."
+          }
+        },
+        {
+          "question": {
+            "en": "What does unification return for `Int -> x` and `y -> Bool`?",
+            "es": "¿Qué devuelve la unificación para `Int -> x` y `y -> Bool`?"
+          },
+          "options": {
+            "en": [
+              "A type error",
+              "{y: Int, x: Bool}",
+              "{x: Int, y: Bool}",
+              "An empty substitution"
+            ],
+            "es": [
+              "Un error de tipos",
+              "{y: Int, x: Bool}",
+              "{x: Int, y: Bool}",
+              "Una sustitución vacía"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Both are function types, so their argument types are unified (y = Int) and their result types are unified (x = Bool).",
+            "es": "Ambos son tipos de función, así que se unifican sus tipos de argumento (y = Int) y sus tipos de resultado (x = Bool)."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the inferencer reject `\\x -> x x`?",
+            "es": "¿Por qué el inferidor rechaza `\\x -> x x`?"
+          },
+          "options": {
+            "en": [
+              "x is unbound",
+              "It would need a type t with t = t -> u, an infinite type caught by the occurs check",
+              "Lambdas cannot call their argument",
+              "Int and Bool do not match"
+            ],
+            "es": [
+              "x no está ligada",
+              "Necesitaría un tipo t con t = t -> u, un tipo infinito que detecta la comprobación de ocurrencia",
+              "Las lambdas no pueden llamar a su argumento",
+              "Int y Bool no coinciden"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Applying x to itself requires x's type to be a function whose argument is that same type. No finite type satisfies that equation.",
+            "es": "Aplicar x a sí misma exige que el tipo de x sea una función cuyo argumento es ese mismo tipo. Ningún tipo finito cumple esa ecuación."
+          }
+        },
+        {
+          "question": {
+            "en": "What happens at run time in Java with `List<String> names = new ArrayList<>();` regarding the `String` type argument?",
+            "es": "¿Qué pasa en tiempo de ejecución en Java con `List<String> names = new ArrayList<>();` respecto al argumento de tipo `String`?"
+          },
+          "options": {
+            "en": [
+              "A separate ArrayList class is compiled for String",
+              "It is erased: at run time it is just a List, and the compiler inserted the casts",
+              "It is checked on every add by the JVM",
+              "It is stored and available through reflection as a reified type"
+            ],
+            "es": [
+              "Se compila una clase ArrayList aparte para String",
+              "Se borra: en tiempo de ejecución es solo una List, y el compilador insertó las conversiones",
+              "La JVM lo comprueba en cada add",
+              "Se guarda y está disponible por reflexión como un tipo reificado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Java generics use type erasure for backward compatibility. C# reifies type arguments and C++ or Rust create a specialised copy per type.",
+            "es": "Los genéricos de Java usan borrado de tipos por compatibilidad hacia atrás. C# reifica los argumentos de tipo, y C++ o Rust crean una copia especializada por tipo."
+          }
+        },
+        {
+          "question": {
+            "en": "In Java, `Object[] objs = new String[1]; objs[0] = 42;` compiles. What happens when it runs?",
+            "es": "En Java, `Object[] objs = new String[1]; objs[0] = 42;` compila. ¿Qué pasa al ejecutarlo?"
+          },
+          "options": {
+            "en": [
+              "It stores 42 and later reads fail",
+              "It throws ArrayStoreException",
+              "It converts 42 to \"42\"",
+              "Nothing, Integer is an Object"
+            ],
+            "es": [
+              "Guarda 42 y las lecturas posteriores fallan",
+              "Lanza ArrayStoreException",
+              "Convierte 42 en \"42\"",
+              "Nada, Integer es un Object"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Java arrays are covariant, which is unsound for writes, so every array store is checked at run time against the array's real element type.",
+            "es": "Los arreglos de Java son covariantes, lo cual no es seguro para las escrituras, así que cada almacenamiento en un arreglo se comprueba en tiempo de ejecución contra el tipo real de sus elementos."
+          }
+        },
+        {
+          "question": {
+            "en": "A function of type `Animal -> Cat` is used where `Cat -> Animal` is expected. Is that safe?",
+            "es": "Una función de tipo `Animal -> Cat` se usa donde se espera `Cat -> Animal`. ¿Es seguro?"
+          },
+          "options": {
+            "en": [
+              "No, the types are different",
+              "Yes: it accepts any Animal (so any Cat) and returns a Cat (which is an Animal)",
+              "Only if Cat has no extra methods",
+              "Only in dynamically typed languages"
+            ],
+            "es": [
+              "No, los tipos son distintos",
+              "Sí: acepta cualquier Animal (por lo tanto cualquier Cat) y devuelve un Cat (que es un Animal)",
+              "Solo si Cat no tiene métodos extra",
+              "Solo en lenguajes con tipado dinámico"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Functions are contravariant in the argument (accepting more is fine) and covariant in the result (returning something more specific is fine).",
+            "es": "Las funciones son contravariantes en el argumento (aceptar más está bien) y covariantes en el resultado (devolver algo más específico está bien)."
+          }
+        }
+      ]
+    },
+    "pl-features": {
+      "minutes": 125,
+      "prerequisites": [
+        "pl-types"
+      ],
+      "whyItMatters": {
+        "en": "Two languages can share paradigms and type systems and still feel completely different, because of the features around them. Who frees memory decides whether you fight leaks and use-after-free bugs (C), pause times (Java, Go), cycles (Swift, CPython) or the borrow checker (Rust). The concurrency model decides whether shared data needs locks, whether code is split into `async` functions, or whether processes only talk through messages (Erlang, Go). Scope rules decide what a name means. Logic programming shows a radically different way to compute: describe the answer and let search find it. This last module simulates each model deterministically in Python, ending with how to weigh these trade-offs when you choose a language, or design a small one of your own.",
+        "es": "Dos lenguajes pueden compartir paradigmas y sistemas de tipos y aun así sentirse completamente distintos, por las características que los rodean. Quién libera la memoria decide si peleas con fugas y con errores de uso después de liberar (C), con pausas (Java, Go), con ciclos (Swift, CPython) o con el verificador de préstamos (Rust). El modelo de concurrencia decide si los datos compartidos necesitan candados, si el código se divide en funciones `async` o si los procesos solo se comunican con mensajes (Erlang, Go). Las reglas de alcance deciden qué significa un nombre. La programación lógica muestra una forma radicalmente distinta de calcular: describir la respuesta y dejar que la búsqueda la encuentre. Este último módulo simula cada modelo de forma determinista en Python y termina con cómo sopesar estas decisiones cuando eliges un lenguaje o diseñas uno pequeño propio."
+      },
+      "objectives": {
+        "en": [
+          "Compare manual memory management, reference counting, tracing garbage collection and ownership, including the bugs and costs each one brings.",
+          "Check a sequence of moves and borrows against Rust's ownership rules and explain each error a borrow checker reports.",
+          "Resolve names under lexical and dynamic scope, and use Python's LEGB rule, `nonlocal` and `global` correctly.",
+          "Explain race conditions, locks, cooperative async/await scheduling and message passing between actors with deterministic simulations.",
+          "Answer queries with a mini-Prolog built on unification and backtracking, and design a small domain-specific language with clear trade-offs."
+        ],
+        "es": [
+          "Comparar la gestión manual de memoria, el conteo de referencias, la recolección de basura por rastreo y la propiedad, incluidos los errores y costos de cada una.",
+          "Comprobar una secuencia de movimientos y préstamos contra las reglas de propiedad de Rust y explicar cada error que informa un verificador de préstamos.",
+          "Resolver nombres con alcance léxico y dinámico, y usar correctamente la regla LEGB de Python, `nonlocal` y `global`.",
+          "Explicar las condiciones de carrera, los candados, la planificación cooperativa de async/await y el paso de mensajes entre actores con simulaciones deterministas.",
+          "Responder consultas con un mini-Prolog construido sobre unificación y vuelta atrás, y diseñar un pequeño lenguaje de dominio específico con decisiones claras."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Type systems, generics and Option types (Type Systems)",
+          "Closures and environments (Functional Programming; Compilers & Interpreters helps but is not required)",
+          "Generators and `yield` in Python"
+        ],
+        "es": [
+          "Sistemas de tipos, genéricos y tipos Option (Sistemas de tipos)",
+          "Closures y entornos (Programación funcional; Compiladores e intérpretes ayuda, pero no es obligatorio)",
+          "Generadores y `yield` en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Manual memory is fast but makes leaks, double frees and use-after-free your problem; reference counting frees promptly but leaks cycles; tracing GC handles cycles at the cost of pauses and memory; ownership frees deterministically with no run-time cost but adds compile-time rules.",
+          "Rust's borrow rules: each value has one owner, a move invalidates the old name, and at any time there are either many shared `&` references or one `&mut`, none outliving the owner.",
+          "Lexical scope resolves a name where the function was written; dynamic scope resolves it in whoever called it. Almost all modern languages are lexical, which is what makes closures predictable.",
+          "Threads with shared memory need locks around read-modify-write; async/await switches only at `await` points on one thread; actors and channels avoid shared state by passing messages.",
+          "Logic programs are facts and rules; queries are answered by unification plus depth-first search with backtracking. Choosing a language means weighing such trade-offs, and a small DSL can trade generality for clarity."
+        ],
+        "es": [
+          "La memoria manual es rápida, pero las fugas, las dobles liberaciones y el uso después de liberar quedan a tu cargo; el conteo de referencias libera enseguida, pero deja fugas con los ciclos; la recolección por rastreo maneja los ciclos a costa de pausas y memoria; la propiedad libera de forma determinista y sin costo en ejecución, pero agrega reglas al compilar.",
+          "Las reglas de préstamo de Rust: cada valor tiene un solo dueño, un movimiento invalida el nombre anterior y en todo momento hay o muchas referencias compartidas `&` o una sola `&mut`, y ninguna sobrevive a su dueño.",
+          "El alcance léxico resuelve un nombre donde se escribió la función; el dinámico lo resuelve en quien la llamó. Casi todos los lenguajes modernos son léxicos, y eso es lo que hace predecibles a los closures.",
+          "Los hilos con memoria compartida necesitan candados alrededor de cada lectura-modificación-escritura; async/await cambia de tarea solo en los puntos `await` dentro de un hilo; los actores y los canales evitan el estado compartido pasando mensajes.",
+          "Los programas lógicos son hechos y reglas; las consultas se responden con unificación más búsqueda en profundidad con vuelta atrás. Elegir un lenguaje significa sopesar decisiones como estas, y un DSL pequeño puede cambiar generalidad por claridad."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Thinking garbage collection prevents all memory problems: objects kept reachable by a forgotten cache or listener list still leak in Java, Go and Python.",
+          "Fighting the borrow checker by cloning everything: usually the fix is to shorten a borrow's lifetime or restructure who owns the data.",
+          "Assuming `count += 1` is atomic across threads: it is a read, an add and a write, and another thread can run in between.",
+          "Writing left-recursive Prolog rules such as `ancestor(X, Y) :- ancestor(X, Z), parent(Z, Y).`: depth-first search recurses forever before trying a fact."
+        ],
+        "es": [
+          "Creer que la recolección de basura evita todos los problemas de memoria: los objetos que siguen siendo alcanzables por una caché o una lista de oyentes olvidada siguen generando fugas en Java, Go y Python.",
+          "Pelear con el verificador de préstamos clonando todo: por lo general la solución es acortar la vida de un préstamo o reorganizar quién es dueño de los datos.",
+          "Suponer que `count += 1` es atómico entre hilos: es una lectura, una suma y una escritura, y otro hilo puede ejecutarse en medio.",
+          "Escribir reglas de Prolog recursivas por la izquierda como `ancestor(X, Y) :- ancestor(X, Z), parent(Z, Y).`: la búsqueda en profundidad recursa para siempre antes de probar un hecho."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: extend the manual heap so `report()` lists leaked blocks with the line that allocated them, as Valgrind does.",
+          "Core: add two-phase borrows to the borrow checker: a `&mut` that has not been used yet may coexist with a shared borrow that ends before its first use.",
+          "Core: add a `sibling(X, Y)` rule to the mini-Prolog that excludes `X = Y` with a built-in `neq` goal, and query all sibling pairs.",
+          "Stretch: extend the discount DSL with `or`, parentheses and `<=`, and write an error message that points to the column of the first bad token."
+        ],
+        "es": [
+          "Calentamiento: amplía el montículo manual para que `report()` liste los bloques con fuga junto con la línea que los reservó, como hace Valgrind.",
+          "Básico: agrega préstamos en dos fases al verificador: un `&mut` que todavía no se ha usado puede coexistir con un préstamo compartido que termina antes de su primer uso.",
+          "Básico: agrega una regla `sibling(X, Y)` al mini-Prolog que excluya `X = Y` con un objetivo integrado `neq`, y consulta todos los pares de hermanos.",
+          "Reto: amplía el DSL de descuentos con `or`, paréntesis y `<=`, y escribe un mensaje de error que señale la columna del primer token incorrecto."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Reference counting frees `x` immediately but never frees the `y` and `z` cycle, while mark and sweep frees all three. Why the difference?",
+          "Why does the lost update happen in the unsynchronised deposit simulation, and why can the async event loop not lose updates in the same way?",
+          "How does the mini-Prolog find a second answer to `grandparent(tom, W)` after it has returned the first one?"
+        ],
+        "es": [
+          "El conteo de referencias libera `x` de inmediato, pero nunca libera el ciclo entre `y` y `z`, mientras que marcar y barrer libera los tres. ¿A qué se debe la diferencia?",
+          "¿Por qué ocurre la actualización perdida en la simulación de depósitos sin sincronizar, y por qué el ciclo de eventos async no puede perder actualizaciones de la misma manera?",
+          "¿Cómo encuentra el mini-Prolog una segunda respuesta para `grandparent(tom, W)` después de devolver la primera?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Memory Management Models",
+            "es": "Modelos de gestión de memoria"
+          },
+          "definition": {
+            "en": "A memory management model decides who frees memory and when: the programmer (manual, `malloc`/`free`), a counter per object (reference counting), a collector that frees whatever is unreachable from the roots (tracing GC), or the compiler, inserting frees where a single owner goes out of scope (ownership, as in Rust).",
+            "es": "Un modelo de gestión de memoria decide quién libera la memoria y cuándo: el programador (manual, `malloc`/`free`), un contador por objeto (conteo de referencias), un recolector que libera lo que no es alcanzable desde las raíces (recolección por rastreo) o el compilador, que inserta las liberaciones donde un único dueño sale de su alcance (propiedad, como en Rust)."
+          }
+        },
+        {
+          "term": {
+            "en": "Scope and Binding",
+            "es": "Alcance y vinculación"
+          },
+          "definition": {
+            "en": "Scope is the region of a program where a binding of a name is visible. Under lexical (static) scope a free name is looked up in the environment where the function was defined; under dynamic scope it is looked up in the chain of active calls, most recent first.",
+            "es": "El alcance es la región de un programa donde es visible un enlace de un nombre. Con alcance léxico (estático), un nombre libre se busca en el entorno donde se definió la función; con alcance dinámico se busca en la cadena de llamadas activas, empezando por la más reciente."
+          }
+        },
+        {
+          "term": {
+            "en": "Concurrency Models",
+            "es": "Modelos de concurrencia"
+          },
+          "definition": {
+            "en": "A concurrency model is how a language structures work that can be in progress at the same time: preemptive threads sharing memory and synchronised with locks, cooperative tasks that yield at `await` points on an event loop, or isolated actors and goroutines that communicate only by messages or channels.",
+            "es": "Un modelo de concurrencia es la forma en que un lenguaje estructura el trabajo que puede estar en curso al mismo tiempo: hilos con desalojo que comparten memoria y se sincronizan con candados, tareas cooperativas que ceden en los puntos `await` dentro de un ciclo de eventos, o actores y gorrutinas aislados que se comunican solo con mensajes o canales."
+          }
+        },
+        {
+          "term": {
+            "en": "Logic Programming",
+            "es": "Programación lógica"
+          },
+          "definition": {
+            "en": "Logic programming expresses a program as facts and rules in a form of logic. A query is answered by unifying goals with rule heads and searching, depth first with backtracking in Prolog, for every substitution of variables that makes the query true.",
+            "es": "La programación lógica expresa un programa como hechos y reglas en una forma de lógica. Una consulta se responde unificando los objetivos con las cabezas de las reglas y buscando, en profundidad y con vuelta atrás en Prolog, cada sustitución de variables que haga verdadera la consulta."
+          }
+        },
+        {
+          "term": {
+            "en": "Choosing and Designing Languages",
+            "es": "Elegir y diseñar lenguajes"
+          },
+          "definition": {
+            "en": "Language design is the process of choosing features under trade-offs such as safety versus control, simplicity versus expressiveness and performance versus productivity. A domain-specific language (DSL) narrows its scope to one problem area, such as SQL, regular expressions or build files, to make that area simpler to express.",
+            "es": "El diseño de lenguajes es el proceso de elegir características frente a disyuntivas como seguridad contra control, simplicidad contra expresividad y rendimiento contra productividad. Un lenguaje de dominio específico (DSL) reduce su alcance a un área de problemas, como SQL, las expresiones regulares o los archivos de compilación, para que esa área sea más fácil de expresar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "The Rust Programming Language: Understanding Ownership",
+            "es": "The Rust Programming Language: entender la propiedad (en inglés)"
+          },
+          "url": "https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html"
+        },
+        {
+          "label": {
+            "en": "Python Language Reference: Execution model, naming and binding",
+            "es": "Referencia del lenguaje Python: modelo de ejecución, nombres y vinculación (en inglés)"
+          },
+          "url": "https://docs.python.org/3/reference/executionmodel.html"
+        },
+        {
+          "label": {
+            "en": "Learn Prolog Now! (free online book)",
+            "es": "Learn Prolog Now! (libro gratuito en línea) (en inglés)"
+          },
+          "url": "https://lpn.swi-prolog.org/lpnpage.php?pageid=online"
+        },
+        {
+          "label": {
+            "en": "The Go Blog: Share Memory By Communicating",
+            "es": "El blog de Go: Share Memory By Communicating (en inglés)"
+          },
+          "url": "https://go.dev/blog/codelab-share"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which memory model can leak two objects that only reference each other?",
+            "es": "¿Qué modelo de memoria puede dejar con fuga dos objetos que solo se referencian entre sí?"
+          },
+          "options": {
+            "en": [
+              "Tracing mark-and-sweep GC",
+              "Plain reference counting",
+              "Rust ownership with Box",
+              "Stack allocation"
+            ],
+            "es": [
+              "La recolección por rastreo con marcar y barrer",
+              "El conteo de referencias simple",
+              "La propiedad de Rust con Box",
+              "La asignación en la pila"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each object in the cycle keeps the other's count above zero. Tracing collectors start from the roots, so unreachable cycles are collected.",
+            "es": "Cada objeto del ciclo mantiene por encima de cero el contador del otro. Los recolectores por rastreo parten de las raíces, así que los ciclos inalcanzables se recolectan."
+          }
+        },
+        {
+          "question": {
+            "en": "In Rust, after `let t = s;` where `s` is a `String`, what happens if you use `s`?",
+            "es": "En Rust, después de `let t = s;` donde `s` es un `String`, ¿qué pasa si usas `s`?"
+          },
+          "options": {
+            "en": [
+              "It prints the same string, since both share it",
+              "Compile error: use of moved value",
+              "It prints an empty string",
+              "A run-time panic"
+            ],
+            "es": [
+              "Imprime la misma cadena, porque ambas la comparten",
+              "Error de compilación: uso de un valor movido",
+              "Imprime una cadena vacía",
+              "Un pánico en tiempo de ejecución"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Assignment moves ownership of the heap data to `t`. The compiler then rejects any use of `s` (error E0382), with no run-time cost.",
+            "es": "La asignación mueve la propiedad de los datos del montículo a `t`. Luego el compilador rechaza cualquier uso de `s` (error E0382), sin costo en ejecución."
+          }
+        },
+        {
+          "question": {
+            "en": "Which combination of borrows does Rust allow at the same time for one value?",
+            "es": "¿Qué combinación de préstamos permite Rust al mismo tiempo para un mismo valor?"
+          },
+          "options": {
+            "en": [
+              "Two `&mut`",
+              "One `&` and one `&mut`",
+              "Any number of `&`",
+              "One `&mut` and any number of `&`"
+            ],
+            "es": [
+              "Dos `&mut`",
+              "Un `&` y un `&mut`",
+              "Cualquier cantidad de `&`",
+              "Un `&mut` y cualquier cantidad de `&`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Many readers or exactly one writer. That rule rules out data races at compile time.",
+            "es": "Muchos lectores o exactamente un escritor. Esa regla descarta las condiciones de carrera al compilar."
+          }
+        },
+        {
+          "question": {
+            "en": "`x = 1; def show(): return x; def wrapper(): x = 2; return show()`. What does `wrapper()` return under lexical scope and under dynamic scope?",
+            "es": "`x = 1; def show(): return x; def wrapper(): x = 2; return show()`. ¿Qué devuelve `wrapper()` con alcance léxico y con alcance dinámico?"
+          },
+          "options": {
+            "en": [
+              "1 and 1",
+              "2 and 2",
+              "1 and 2",
+              "2 and 1"
+            ],
+            "es": [
+              "1 y 1",
+              "2 y 2",
+              "1 y 2",
+              "2 y 1"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Lexically, `show` sees the global x where it was defined. Dynamically, it sees the most recent binding on the call stack, wrapper's x = 2.",
+            "es": "Léxicamente, `show` ve la x global donde se definió. Dinámicamente, ve el enlace más reciente en la pila de llamadas, la x = 2 de wrapper."
+          }
+        },
+        {
+          "question": {
+            "en": "In an async/await program on one thread, where can another task start running?",
+            "es": "En un programa async/await en un solo hilo, ¿dónde puede empezar a ejecutarse otra tarea?"
+          },
+          "options": {
+            "en": [
+              "Between any two bytecode instructions",
+              "Only at `await` points",
+              "Only when the program ends",
+              "Only inside locks"
+            ],
+            "es": [
+              "Entre dos instrucciones de bytecode cualesquiera",
+              "Solo en los puntos `await`",
+              "Solo cuando el programa termina",
+              "Solo dentro de los candados"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Async/await is cooperative: a task runs until it awaits, then the event loop picks another ready task. Preemptive threads can be switched anywhere.",
+            "es": "async/await es cooperativo: una tarea se ejecuta hasta que hace await, y entonces el ciclo de eventos elige otra tarea lista. Los hilos con desalojo pueden cambiarse en cualquier punto."
+          }
+        },
+        {
+          "question": {
+            "en": "What does unifying `f(X, X)` with `f(a, b)` produce?",
+            "es": "¿Qué produce unificar `f(X, X)` con `f(a, b)`?"
+          },
+          "options": {
+            "en": [
+              "{X: a}",
+              "{X: b}",
+              "{X: a, X: b}",
+              "Failure: X cannot be both a and b"
+            ],
+            "es": [
+              "{X: a}",
+              "{X: b}",
+              "{X: a, X: b}",
+              "Falla: X no puede ser a y b a la vez"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The first argument binds X to a; the second then requires a = b, which fails. A variable has one value within a substitution.",
+            "es": "El primer argumento liga X con a; el segundo exige entonces que a = b, lo cual falla. Una variable tiene un solo valor dentro de una sustitución."
           }
         }
       ]
