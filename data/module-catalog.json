@@ -29,7 +29,8 @@
   "distributed-systems",
   "theory",
   "calculus",
-  "digital-logic"
+  "digital-logic",
+  "oop-design"
  ],
  "sequence": [
   "python-first-programs",
@@ -179,7 +180,11 @@
   "dl-boolean",
   "dl-combinational",
   "dl-sequential",
-  "dl-fsm"
+  "dl-fsm",
+  "ood-modelling",
+  "ood-principles",
+  "ood-patterns",
+  "ood-case-studies"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -329,7 +334,11 @@
   "dl-boolean": "digital-logic",
   "dl-combinational": "digital-logic",
   "dl-sequential": "digital-logic",
-  "dl-fsm": "digital-logic"
+  "dl-fsm": "digital-logic",
+  "ood-modelling": "oop-design",
+  "ood-principles": "oop-design",
+  "ood-patterns": "oop-design",
+  "ood-case-studies": "oop-design"
  },
  "modules": [
   {
@@ -2841,6 +2850,74 @@
    "es": {
     "title": "Máquinas de estados finitos y diseño",
     "description": "Controladores como máquinas de estados finitos: salidas de Moore contra Mealy, diseñar una FSM a partir de un enunciado (diagrama de estados, tabla de estados, lógica de siguiente estado), detectores de secuencias con traslape, codificación de estados binaria contra one-hot, y el camino de una FSM al hardware con Verilog y tablas de búsqueda de FPGA, todo simulado en Python."
+   }
+  },
+  {
+   "id": "ood-modelling",
+   "title": "Modelling with Objects",
+   "description": "Turn a written requirement into a design you can code: find candidate classes with nouns and verbs and refine them with CRC cards, draw UML class diagrams as text and choose between association, aggregation and composition, give each class one cohesive responsibility, keep coupling low, and tell value objects (records, immutable, equal by value) from entities (equal by identity).",
+   "difficulty": "intermediate",
+   "topics": [
+    "From Requirements to Classes",
+    "UML Class Diagrams and Relationships",
+    "Responsibilities and Cohesion",
+    "Coupling and Dependencies",
+    "Value Objects and Entities"
+   ],
+   "es": {
+    "title": "Modelar con objetos",
+    "description": "Convierte un requisito escrito en un diseño que puedas programar: encuentra clases candidatas con sustantivos y verbos y refínalas con tarjetas CRC, dibuja diagramas de clases UML en texto y elige entre asociación, agregación y composición, dale a cada clase una sola responsabilidad cohesiva, mantén bajo el acoplamiento, y distingue los objetos valor (records, inmutables, iguales por valor) de las entidades (iguales por identidad)."
+   }
+  },
+  {
+   "id": "ood-principles",
+   "title": "Design Principles in Depth",
+   "description": "The principles behind flexible designs, in Java and beyond the SOLID summary: composition over inheritance and the fragile base class problem, the Liskov substitution principle as a contract (rectangle and square, preconditions and postconditions), interface segregation with small role interfaces, dependency inversion with constructor injection wired by hand, and the Law of Demeter with tell, don't ask.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Composition over Inheritance",
+    "The Liskov Substitution Principle",
+    "Interface Segregation",
+    "Dependency Inversion and Injection",
+    "Law of Demeter and Tell, Don't Ask"
+   ],
+   "es": {
+    "title": "Principios de diseño a fondo",
+    "description": "Los principios detrás de los diseños flexibles, en Java y más allá del resumen de SOLID: composición sobre herencia y el problema de la clase base frágil, el principio de sustitución de Liskov como contrato (rectángulo y cuadrado, precondiciones y postcondiciones), segregación de interfaces con interfaces de rol pequeñas, inversión de dependencias con inyección por constructor hecha a mano, y la ley de Deméter con \"di, no preguntes\"."
+   }
+  },
+  {
+   "id": "ood-patterns",
+   "title": "Design Patterns in Practice",
+   "description": "Patterns as tools you choose for a reason, not a catalogue to memorise: builders with validation, the factory method and when a static factory is enough; adapter, decorator and composite; strategy, observer with unsubscribe, and command with undo and macros; the state pattern versus an enum and a switch; and the anti-patterns to recognise in real code: the god object, the anemic domain model and pattern overuse.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Builder and Factory Method",
+    "Adapter, Decorator and Composite",
+    "Strategy, Observer and Command",
+    "State Pattern vs switch",
+    "Recognising Anti-patterns"
+   ],
+   "es": {
+    "title": "Patrones de diseño en la práctica",
+    "description": "Los patrones como herramientas que eliges por una razón, no como un catálogo para memorizar: builders con validación, el factory method y cuándo basta un método de fábrica estático; adapter, decorator y composite; strategy, observer con cancelación de suscripción y command con deshacer y macros; el patrón state frente a un enum con switch; y los antipatrones que hay que reconocer en el código real: el objeto dios, el modelo de dominio anémico y el abuso de patrones."
+   }
+  },
+  {
+   "id": "ood-case-studies",
+   "title": "Designing Real Systems",
+   "description": "Put modelling, principles and patterns together on classic object-oriented design interview problems: a parking lot with pluggable spot-finding and fee policies, a library whose model records domain events for fines and waitlists, designing for change with extension points and closed enums, refactoring a legacy method step by step behind characterization tests, and designing a Java API with immutability, Optional versus exceptions and fluent interfaces.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Case Study: Parking Lot",
+    "Case Study: Library with Domain Events",
+    "Designing for Change",
+    "Refactoring a Legacy Design",
+    "Designing an API"
+   ],
+   "es": {
+    "title": "Diseñar sistemas reales",
+    "description": "Junta el modelado, los principios y los patrones en problemas clásicos de entrevistas de diseño orientado a objetos: un estacionamiento con políticas intercambiables para buscar lugar y cobrar, una biblioteca cuyo modelo registra eventos de dominio para multas y listas de espera, diseñar para el cambio con puntos de extensión y enums cerrados, refactorizar paso a paso un método heredado protegido por pruebas de caracterización, y diseñar una API en Java con inmutabilidad, Optional frente a excepciones e interfaces fluidas."
    }
   }
  ]

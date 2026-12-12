@@ -190,6 +190,12 @@
    "type": "playlist",
    "title": "Building an 8-bit breadboard computer!",
    "channel": "Ben Eater"
+  },
+  "oop-design": {
+   "id": "PLrhzvIcii6GOqdkkMqXJ3iKIIKT2xQnlC",
+   "type": "playlist",
+   "title": "Design Patterns",
+   "channel": "Christopher Okhravi"
   }
  },
  "modules": {
@@ -6274,6 +6280,166 @@
      "type": "video",
      "title": "Introduction to FPGA Part 1 - What is an FPGA? | Digi-Key Electronics",
      "channel": "DigiKey"
+    }
+   }
+  },
+  "ood-modelling": {
+   "series": {
+    "id": "PLrhzvIcii6GMNEfebXDXuphcdlZE1-qHG",
+    "type": "playlist",
+    "title": "Object-Oriented Design",
+    "channel": "Christopher Okhravi"
+   },
+   "topics": {
+    "From Requirements to Classes": {
+     "id": "fJW65Wo7IHI",
+     "type": "video",
+     "title": "Object Oriented Design",
+     "channel": "Derek Banas"
+    },
+    "UML Class Diagrams and Relationships": {
+     "id": "sN2_CoB_kbw",
+     "type": "video",
+     "title": "UML Class and Object Diagrams | Association vs. Aggregation vs. Composition | Geekific",
+     "channel": "Geekific"
+    },
+    "Responsibilities and Cohesion": {
+     "id": "AEnePs2Evg0",
+     "type": "video",
+     "title": "Single Responsibility Principle (SOLID) | A single reason to change — Code Walks 006",
+     "channel": "Christopher Okhravi"
+    },
+    "Coupling and Dependencies": {
+     "id": "eiDyK_ofPPM",
+     "type": "video",
+     "title": "Cohesion and Coupling: Write BETTER PYTHON CODE Part 1",
+     "channel": "ArjanCodes"
+    },
+    "Value Objects and Entities": {
+     "id": "gJ9DYC-jswo",
+     "type": "video",
+     "title": "Records In Java - Full Tutorial - The Best New Java Feature You're Not Using",
+     "channel": "Coding with John"
+    }
+   }
+  },
+  "ood-principles": {
+   "series": {
+    "id": "PLrhzvIcii6GMQceffIgKCRK98yTm0oolm",
+    "type": "playlist",
+    "title": "SOLID Design Principles (Code Walks)",
+    "channel": "Christopher Okhravi"
+   },
+   "topics": {
+    "Composition over Inheritance": {
+     "id": "hxGOiiR9ZKg",
+     "type": "video",
+     "title": "The Flaws of Inheritance",
+     "channel": "CodeAesthetic"
+    },
+    "The Liskov Substitution Principle": {
+     "id": "ObHQHszbIcE",
+     "type": "video",
+     "title": "Liskov's Substitution Principle | SOLID Design Principles (ep 1 part 1)",
+     "channel": "Christopher Okhravi"
+    },
+    "Interface Segregation": {
+     "id": "xahwVmf8itI",
+     "type": "video",
+     "title": "Interface Segregation Principle (SOLID) | Code Walks 023",
+     "channel": "Christopher Okhravi"
+    },
+    "Dependency Inversion and Injection": {
+     "id": "J1f5b4vcxCQ",
+     "type": "video",
+     "title": "Dependency Injection, The Best Pattern",
+     "channel": "CodeAesthetic"
+    },
+    "Law of Demeter and Tell, Don't Ask": {
+     "id": "-wnt-UH5VBw",
+     "type": "video",
+     "title": "Tell Don't Ask | Code Walks 011",
+     "channel": "Christopher Okhravi"
+    }
+   }
+  },
+  "ood-patterns": {
+   "series": {
+    "id": "PLrhzvIcii6GNjpARdnO4ueTUAVR9eMBpc",
+    "type": "playlist",
+    "title": "Design Patterns in Object Oriented Programming",
+    "channel": "Christopher Okhravi"
+   },
+   "topics": {
+    "Builder and Factory Method": {
+     "id": "EcFVTgRHJLM",
+     "type": "video",
+     "title": "Factory Method Pattern – Design Patterns (ep 4)",
+     "channel": "Christopher Okhravi"
+    },
+    "Adapter, Decorator and Composite": {
+     "id": "GCraGHx6gso",
+     "type": "video",
+     "title": "Decorator Pattern – Design Patterns (ep 3)",
+     "channel": "Christopher Okhravi"
+    },
+    "Strategy, Observer and Command": {
+     "id": "9qA5kw8dcSU",
+     "type": "video",
+     "title": "Command Pattern – Design Patterns (ep 7)",
+     "channel": "Christopher Okhravi"
+    },
+    "State Pattern vs switch": {
+     "id": "N12L5D78MAA",
+     "type": "video",
+     "title": "State Pattern – Design Patterns (ep 17)",
+     "channel": "Christopher Okhravi"
+    },
+    "Recognising Anti-patterns": {
+     "id": "J8e3tZcOhGU",
+     "type": "video",
+     "title": "Why the God Class Anti-Pattern Destroys Maintainability | Geekific",
+     "channel": "Geekific"
+    }
+   }
+  },
+  "ood-case-studies": {
+   "series": {
+    "id": "PLrhzvIcii6GPknPfcrqDoSscIkfqhaJ4G",
+    "type": "playlist",
+    "title": "Code Smells",
+    "channel": "Christopher Okhravi"
+   },
+   "topics": {
+    "Case Study: Parking Lot": {
+     "id": "tVRyb4HaHgw",
+     "type": "video",
+     "title": "Parking Lot Design | Grokking The Object Oriented Design Interview Question",
+     "channel": "Think Software"
+    },
+    "Case Study: Library with Domain Events": {
+     "id": "_BpmfnqjgzQ",
+     "type": "video",
+     "title": "Observer Pattern – Design Patterns (ep 2)",
+     "channel": "Christopher Okhravi"
+    },
+    "Designing for Change": {
+     "id": "DJF_sGOs2V4",
+     "type": "video",
+     "title": "Never Rewrite Code (open/closed principle) | Code Walks 039",
+     "channel": "Christopher Okhravi"
+    },
+    "Refactoring a Legacy Design": {
+     "id": "lkZ6Wo65ULA",
+     "type": "video",
+     "title": "How to Safely Refactor Legacy Code Using Adapt Parameter",
+     "channel": "Emily Bache"
+    },
+    "Designing an API": {
+     "id": "heh4OeB9A-c",
+     "type": "video",
+     "title": "How To Design A Good API and Why it Matters",
+     "channel": "GoogleTalksArchive"
     }
    }
   }
