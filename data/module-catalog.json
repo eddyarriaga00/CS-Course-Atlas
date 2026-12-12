@@ -22,7 +22,8 @@
   "machine-learning",
   "interview-prep",
   "os",
-  "architecture"
+  "architecture",
+  "linear-algebra"
  ],
  "sequence": [
   "python-first-programs",
@@ -144,7 +145,11 @@
   "arch-isa",
   "arch-datapath",
   "arch-memory",
-  "arch-performance"
+  "arch-performance",
+  "la-vectors",
+  "la-matrices",
+  "la-systems",
+  "la-applications"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -266,7 +271,11 @@
   "arch-isa": "architecture",
   "arch-datapath": "architecture",
   "arch-memory": "architecture",
-  "arch-performance": "architecture"
+  "arch-performance": "architecture",
+  "la-vectors": "linear-algebra",
+  "la-matrices": "linear-algebra",
+  "la-systems": "linear-algebra",
+  "la-applications": "linear-algebra"
  },
  "modules": [
   {
@@ -2302,6 +2311,74 @@
    "es": {
     "title": "Rendimiento y paralelismo",
     "description": "Cómo van los procesadores modernos más allá de una instrucción por ciclo y cómo medir el resultado con honestidad: predicción de saltos con contadores saturados de 1 y 2 bits y el costo de una predicción fallida, paralelismo a nivel de instrucción con emisión superescalar y la idea de la ejecución fuera de orden, procesadores multinúcleo con coherencia de caché MESI y falso compartimiento, instrucciones vectoriales SIMD y warps de GPU con divergencia de saltos, y la medición del rendimiento con benchmarks, medias geométricas y las leyes de Amdahl y Gustafson, todo con modelos deterministas en Python."
+   }
+  },
+  {
+   "id": "la-vectors",
+   "title": "Vectors",
+   "description": "Vectors as arrows and as lists of numbers: adding and scaling them, the dot product with angles and projections, length and normalisation, linear combinations and span, and linear independence and bases, all written as small Python functions.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Vectors and Operations",
+    "Dot Product and Projection",
+    "Length and Normalisation",
+    "Linear Combinations and Span",
+    "Linear Independence and Basis"
+   ],
+   "es": {
+    "title": "Vectores",
+    "description": "Los vectores como flechas y como listas de números: sumarlos y escalarlos, el producto punto con ángulos y proyecciones, la longitud y la normalización, las combinaciones lineales y el espacio generado, y la independencia lineal y las bases, todo escrito como pequeñas funciones de Python."
+   }
+  },
+  {
+   "id": "la-matrices",
+   "title": "Matrices and Transformations",
+   "description": "Matrices as functions that move space: rotating, scaling and shearing 2D points, matrix multiplication as composing transformations, the identity, transpose and special matrices, the determinant as area scaling, and inverse matrices and when they do not exist.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Matrices as Transformations",
+    "Matrix Multiplication",
+    "Identity, Transpose and Special Matrices",
+    "Determinants",
+    "Inverse Matrices"
+   ],
+   "es": {
+    "title": "Matrices y transformaciones",
+    "description": "Las matrices como funciones que mueven el espacio: rotar, escalar y sesgar puntos 2D, la multiplicación de matrices como composición de transformaciones, la identidad, la transpuesta y matrices especiales, el determinante como factor de escala del área, y las matrices inversas y cuándo no existen."
+   }
+  },
+  {
+   "id": "la-systems",
+   "title": "Systems of Equations",
+   "description": "Solve many equations at once: writing a system as Ax = b, Gaussian elimination to row echelon form with exact fractions, rank and whether there are zero, one or infinitely many solutions, the cost of elimination versus inverses, and least squares for fitting a line to noisy data.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Systems as Ax = b",
+    "Gaussian Elimination",
+    "Rank and Solutions",
+    "Elimination vs Inverses",
+    "Least Squares"
+   ],
+   "es": {
+    "title": "Sistemas de ecuaciones",
+    "description": "Resuelve muchas ecuaciones a la vez: escribir un sistema como Ax = b, la eliminación gaussiana hasta la forma escalonada con fracciones exactas, el rango y si hay cero, una o infinitas soluciones, el costo de la eliminación frente a las inversas, y los mínimos cuadrados para ajustar una recta a datos con ruido."
+   }
+  },
+  {
+   "id": "la-applications",
+   "title": "Eigenvectors and Applications",
+   "description": "The directions a matrix only stretches: eigenvalues and eigenvectors of 2×2 matrices by hand, power iteration to find the dominant one, PageRank as an eigenvector of a link matrix, change of basis, and PCA and the SVD idea for reducing dimensions and compressing data.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Eigenvalues and Eigenvectors",
+    "Power Iteration",
+    "PageRank",
+    "Change of Basis",
+    "PCA and SVD"
+   ],
+   "es": {
+    "title": "Vectores propios y aplicaciones",
+    "description": "Las direcciones que una matriz solo estira: valores y vectores propios de matrices de 2×2 a mano, la iteración de potencias para encontrar el dominante, PageRank como vector propio de una matriz de enlaces, el cambio de base, y PCA y la idea de la SVD para reducir dimensiones y comprimir datos."
    }
   }
  ]

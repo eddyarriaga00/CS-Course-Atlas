@@ -148,6 +148,12 @@
    "type": "playlist",
    "title": "MIT 6.004 Computation Structures, Spring 2017",
    "channel": "MIT OpenCourseWare"
+  },
+  "linear-algebra": {
+   "id": "PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+   "type": "playlist",
+   "title": "Essence of linear algebra",
+   "channel": "3Blue1Brown"
   }
  },
  "modules": {
@@ -5150,6 +5156,160 @@
      "type": "video",
      "title": "Understanding Parallel Computing: Amdahl's Law",
      "channel": "LinuxMagazine"
+    }
+   }
+  },
+  "la-vectors": {
+   "series": {
+    "id": "PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+    "type": "playlist",
+    "title": "Essence of linear algebra",
+    "channel": "3Blue1Brown"
+   },
+   "topics": {
+    "Vectors and Operations": {
+     "id": "fNk_zzaMoSs",
+     "type": "video",
+     "title": "Vectors | Chapter 1, Essence of linear algebra",
+     "channel": "3Blue1Brown"
+    },
+    "Dot Product and Projection": {
+     "id": "LyGKycYT2v0",
+     "type": "video",
+     "title": "Dot products and duality | Chapter 9, Essence of linear algebra",
+     "channel": "3Blue1Brown"
+    },
+    "Linear Combinations and Span": {
+     "id": "k7RM-ot2NWY",
+     "type": "video",
+     "title": "Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra",
+     "channel": "3Blue1Brown"
+    },
+    "Linear Independence and Basis": {
+     "id": "yjBerM5jWsc",
+     "type": "video",
+     "title": "9. Independence, Basis, and Dimension",
+     "channel": "MIT OpenCourseWare"
+    }
+   }
+  },
+  "la-matrices": {
+   "series": {
+    "id": "PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+    "type": "playlist",
+    "title": "Essence of linear algebra",
+    "channel": "3Blue1Brown"
+   },
+   "topics": {
+    "Matrices as Transformations": {
+     "id": "kYB8IZa5AuE",
+     "type": "video",
+     "title": "Linear transformations and matrices | Chapter 3, Essence of linear algebra",
+     "channel": "3Blue1Brown"
+    },
+    "Matrix Multiplication": {
+     "id": "XkY2DOUCWMU",
+     "type": "video",
+     "title": "Matrix multiplication as composition | Chapter 4, Essence of linear algebra",
+     "channel": "3Blue1Brown"
+    },
+    "Identity, Transpose and Special Matrices": {
+     "id": "JibVXBElKL0",
+     "type": "video",
+     "title": "5. Transposes, Permutations, Spaces R^n",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Determinants": {
+     "id": "Ip3X9LOh2dk",
+     "type": "video",
+     "title": "The determinant | Chapter 6, Essence of linear algebra",
+     "channel": "3Blue1Brown"
+    },
+    "Inverse Matrices": {
+     "id": "uQhTuRlWMxw",
+     "type": "video",
+     "title": "Inverse matrices, column space and null space | Chapter 7, Essence of linear algebra",
+     "channel": "3Blue1Brown"
+    }
+   }
+  },
+  "la-systems": {
+   "series": {
+    "id": "PLE7DDD91010BC51F8",
+    "type": "playlist",
+    "title": "MIT 18.06 Linear Algebra, Spring 2005",
+    "channel": "MIT OpenCourseWare"
+   },
+   "topics": {
+    "Systems as Ax = b": {
+     "id": "J7DzL2_Na80",
+     "type": "video",
+     "title": "1. The Geometry of Linear Equations",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Gaussian Elimination": {
+     "id": "QVKj3LADCnA",
+     "type": "video",
+     "title": "2. Elimination with Matrices.",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Rank and Solutions": {
+     "id": "9Q1q7s1jTzU",
+     "type": "video",
+     "title": "8. Solving Ax = b: Row Reduced Form R",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Elimination vs Inverses": {
+     "id": "FX4C-JpTFgY",
+     "type": "video",
+     "title": "3. Multiplication and Inverse Matrices",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Least Squares": {
+     "id": "osh80YCg_GM",
+     "type": "video",
+     "title": "16. Projection Matrices and Least Squares",
+     "channel": "MIT OpenCourseWare"
+    }
+   }
+  },
+  "la-applications": {
+   "series": {
+    "id": "PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+    "type": "playlist",
+    "title": "Essence of linear algebra",
+    "channel": "3Blue1Brown"
+   },
+   "topics": {
+    "Eigenvalues and Eigenvectors": {
+     "id": "PFDu9oVAE-g",
+     "type": "video",
+     "title": "Eigenvectors and eigenvalues | Chapter 14, Essence of linear algebra",
+     "channel": "3Blue1Brown"
+    },
+    "Power Iteration": {
+     "id": "13r9QY6cmjc",
+     "type": "video",
+     "title": "22. Diagonalization and Powers of A",
+     "channel": "MIT OpenCourseWare"
+    },
+    "PageRank": {
+     "id": "v7n7wZhHJj8",
+     "type": "video",
+     "title": "Page Ranking and Search Engines - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Change of Basis": {
+     "id": "P2LTAUO1TdA",
+     "type": "video",
+     "title": "Change of basis | Chapter 13, Essence of linear algebra",
+     "channel": "3Blue1Brown"
+    },
+    "PCA and SVD": {
+     "id": "FgakZw6K1QQ",
+     "type": "video",
+     "title": "StatQuest: Principal Component Analysis (PCA), Step-by-Step",
+     "channel": "StatQuest with Josh Starmer"
     }
    }
   }

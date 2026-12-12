@@ -55,7 +55,8 @@ const CATEGORY_ROUTE_MAP = {
     'machine-learning': '/machine-learning',
     'interview-prep': '/interview-prep',
     os: '/operating-systems',
-    architecture: '/computer-architecture'
+    architecture: '/computer-architecture',
+    'linear-algebra': '/linear-algebra'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -82,7 +83,8 @@ const CATEGORY_LABEL_MAP = {
     'machine-learning': 'Machine Learning',
     'interview-prep': 'Coding Interview Prep',
     os: 'Operating Systems',
-    architecture: 'Computer Architecture'
+    architecture: 'Computer Architecture',
+    'linear-algebra': 'Linear Algebra for CS'
 };
 
 const ROUTE_PAGES = [
@@ -319,6 +321,15 @@ const ROUTE_PAGES = [
         heading: 'Computer Architecture',
         lead: 'How hardware runs your code, one simulator at a time.',
         moduleCategory: 'architecture'
+    },
+    {
+        route: '/linear-algebra',
+        filename: 'linear-algebra.html',
+        title: 'Linear Algebra for CS | CS Course Atlas',
+        description: 'Learn linear algebra for computer science with geometric intuition and runnable Python: vectors, dot products and projections, span and bases, matrices as transformations, matrix multiplication, determinants and inverses, Gaussian elimination, rank, least squares, eigenvalues and eigenvectors, power iteration, PageRank, change of basis, PCA and the SVD.',
+        heading: 'Linear Algebra for CS',
+        lead: 'Vectors and matrices, from arrows on a grid to PageRank.',
+        moduleCategory: 'linear-algebra'
     },
     {
         route: '/flashcards',
@@ -585,7 +596,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');
