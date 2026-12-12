@@ -57,7 +57,8 @@ const CATEGORY_ROUTE_MAP = {
     os: '/operating-systems',
     architecture: '/computer-architecture',
     'linear-algebra': '/linear-algebra',
-    statistics: '/statistics'
+    statistics: '/statistics',
+    compilers: '/compilers'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -86,7 +87,8 @@ const CATEGORY_LABEL_MAP = {
     os: 'Operating Systems',
     architecture: 'Computer Architecture',
     'linear-algebra': 'Linear Algebra for CS',
-    statistics: 'Statistics for CS'
+    statistics: 'Statistics for CS',
+    compilers: 'Compilers & Interpreters'
 };
 
 const ROUTE_PAGES = [
@@ -341,6 +343,15 @@ const ROUTE_PAGES = [
         heading: 'Statistics for CS',
         lead: 'Probability and experiments for programmers, from hash collisions to A/B tests.',
         moduleCategory: 'statistics'
+    },
+    {
+        route: '/compilers',
+        filename: 'compilers.html',
+        title: 'Compilers & Interpreters | CS Course Atlas',
+        description: 'Build a small programming language step by step in runnable Python: lexers with line and column positions, regular expressions and finite automata, grammars and BNF, recursive-descent and Pratt parsing, abstract syntax trees, tree-walking interpreters, environments and closures, type checking, three-address code, stack bytecode and virtual machines, constant folding, register allocation and garbage collection.',
+        heading: 'Compilers & Interpreters',
+        lead: 'Build your own language, from tokens to bytecode.',
+        moduleCategory: 'compilers'
     },
     {
         route: '/flashcards',
@@ -607,7 +618,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

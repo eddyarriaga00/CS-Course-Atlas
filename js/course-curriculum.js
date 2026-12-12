@@ -886,6 +886,30 @@ window.COURSE_CURRICULUM = {
           "st-testing"
         ]
       }
+    ],
+    "compilers": [
+      {
+        "id": "cmp-front-end",
+        "title": {
+          "en": "The Front End",
+          "es": "El front end"
+        },
+        "modules": [
+          "cmp-lexing",
+          "cmp-parsing"
+        ]
+      },
+      {
+        "id": "cmp-back-end",
+        "title": {
+          "en": "Meaning and Machines",
+          "es": "Significado y máquinas"
+        },
+        "modules": [
+          "cmp-semantics",
+          "cmp-codegen"
+        ]
+      }
     ]
   },
   "modules": {
@@ -39794,6 +39818,1296 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Only random assignment balances confounders such as being a power user. Any analysis of the same observational logs keeps the confounding.",
             "es": "Solo la asignación aleatoria equilibra factores de confusión como ser usuario intensivo. Cualquier análisis de los mismos registros observacionales conserva la confusión."
+          }
+        }
+      ]
+    },
+    "cmp-lexing": {
+      "minutes": 100,
+      "prerequisites": [
+        "trees-basics",
+        "arch-isa"
+      ],
+      "whyItMatters": {
+        "en": "Every program you have ever run went through a compiler or an interpreter first, and the same techniques power linters, formatters, syntax highlighters, template engines, query languages and configuration parsers. In this course you build one small language, Mini, from scratch in plain Python. This first module explains the shape of the whole pipeline and builds its first stage: the lexer, which turns a stream of characters into a stream of tokens with exact positions. A good lexer makes every later stage simpler and every error message clearer.",
+        "es": "Cada programa que has ejecutado pasó antes por un compilador o un intérprete, y las mismas técnicas están detrás de linters, formateadores, resaltadores de sintaxis, motores de plantillas, lenguajes de consulta y lectores de archivos de configuración. En este curso construyes un lenguaje pequeño, Mini, desde cero en Python puro. Este primer módulo explica la forma de todo el proceso y construye su primera etapa: el analizador léxico, que convierte una secuencia de caracteres en una secuencia de tokens con posiciones exactas. Un buen analizador léxico simplifica todas las etapas siguientes y aclara cada mensaje de error."
+      },
+      "objectives": {
+        "en": [
+          "Describe the stages of a compiler (lexing, parsing, semantic analysis, IR, optimisation, code generation) and contrast compilers, interpreters and JIT compilers.",
+          "Distinguish a token kind from its lexeme and decide what the lexer should keep, classify or discard.",
+          "Write a character-by-character lexer that tracks line and column numbers and applies the maximal-munch rule.",
+          "Express token patterns as regular expressions and simulate the deterministic finite automaton that recognises them.",
+          "Detect lexical errors, report them with position and a caret, and recover so several errors are found in one pass."
+        ],
+        "es": [
+          "Describir las etapas de un compilador (análisis léxico, análisis sintáctico, análisis semántico, representación intermedia, optimización y generación de código) y comparar compiladores, intérpretes y compiladores JIT.",
+          "Distinguir el tipo de un token de su lexema y decidir qué debe conservar, clasificar o descartar el analizador léxico.",
+          "Escribir un analizador léxico que recorra carácter por carácter, lleve la cuenta de línea y columna y aplique la regla del emparejamiento más largo.",
+          "Expresar patrones de tokens como expresiones regulares y simular el autómata finito determinista que los reconoce.",
+          "Detectar errores léxicos, informarlos con posición y un indicador ^, y recuperarse para encontrar varios errores en una sola pasada."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Python strings, loops, classes and dictionaries (Python course)",
+          "Trees and recursive traversal (Data Structures & Algorithms: Trees)",
+          "What machine instructions and an ISA are (Computer Architecture: Instruction Set Architecture)"
+        ],
+        "es": [
+          "Cadenas, ciclos, clases y diccionarios en Python (curso de Python)",
+          "Árboles y recorridos recursivos (Estructuras de datos y algoritmos: Árboles)",
+          "Qué son las instrucciones de máquina y una ISA (Arquitectura de computadoras: Arquitectura del conjunto de instrucciones)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A compiler is a pipeline: front end (lex, parse, check), middle (IR and optimisation) and back end (code generation). An interpreter runs the program instead of translating it; a JIT compiles hot code while running.",
+          "A token is a pair (kind, lexeme). The parser decides structure from kinds; later stages use the lexeme and the position.",
+          "Lexers read left to right with one or two characters of lookahead and take the longest match (maximal munch), so `>=` is one token.",
+          "Each token kind is a regular language: a regex describes it and a DFA recognises it in one pass with no backtracking.",
+          "Good lexical errors say where (line:column), what (the bad text) and keep going after a simple recovery step."
+        ],
+        "es": [
+          "Un compilador es una cadena de etapas: front end (léxico, sintaxis, comprobaciones), etapa intermedia (representación intermedia y optimización) y back end (generación de código). Un intérprete ejecuta el programa en lugar de traducirlo; un JIT compila el código más usado mientras se ejecuta.",
+          "Un token es un par (tipo, lexema). El analizador sintáctico decide la estructura a partir de los tipos; las etapas posteriores usan el lexema y la posición.",
+          "Los analizadores léxicos leen de izquierda a derecha mirando uno o dos caracteres por adelantado y toman la coincidencia más larga, así que `>=` es un solo token.",
+          "Cada tipo de token es un lenguaje regular: una expresión regular lo describe y un AFD lo reconoce en una sola pasada sin retroceder.",
+          "Un buen error léxico dice dónde (línea:columna), qué (el texto incorrecto) y sigue adelante después de un paso de recuperación sencillo."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Splitting source on spaces instead of scanning it: `x=y+1` has no spaces but five tokens.",
+          "Listing alternatives in the wrong order in a master regex, so `\\d+` matches the `3` of `3.75` before the float pattern gets a chance.",
+          "Forgetting to reset the column on a newline, which makes every error message after line 1 point to the wrong place.",
+          "Stopping at the first lexical error, so the user fixes problems one compile at a time."
+        ],
+        "es": [
+          "Separar el código por espacios en lugar de recorrerlo: `x=y+1` no tiene espacios pero sí cinco tokens.",
+          "Poner las alternativas en el orden equivocado en una expresión regular maestra, de modo que `\\d+` toma el `3` de `3.75` antes de que el patrón de decimales tenga oportunidad.",
+          "Olvidar reiniciar la columna en cada salto de línea, lo que hace que todos los mensajes de error después de la línea 1 apunten al lugar equivocado.",
+          "Detenerse en el primer error léxico, obligando al usuario a corregir los problemas de uno en uno."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: run Python's `tokenize` module on a line of your own code and match every token to the rule that produced it.",
+          "Core: extend the Mini lexer with string literals in double quotes, including the escape `\\\"`, and report unterminated strings with their starting position.",
+          "Core: add the operators `+=`, `-=` and `->` and check with tests that maximal munch still splits `a- >b` and `a->b` differently.",
+          "Stretch: replace the hand-written number scanner with a table-driven DFA that also accepts exponents such as `6.02e23`."
+        ],
+        "es": [
+          "Calentamiento: ejecuta el módulo `tokenize` de Python sobre una línea de tu propio código y relaciona cada token con la regla que lo produjo.",
+          "Básico: amplía el analizador léxico de Mini con cadenas entre comillas dobles, incluido el escape `\\\"`, e informa las cadenas sin cerrar con su posición inicial.",
+          "Básico: agrega los operadores `+=`, `-=` y `->` y comprueba con pruebas que el emparejamiento más largo sigue separando `a- >b` y `a->b` de forma distinta.",
+          "Reto: reemplaza el reconocedor de números escrito a mano por un AFD dirigido por tabla que también acepte exponentes como `6.02e23`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What is the difference between a compiler, an interpreter and a JIT compiler, and where does each spend its time?",
+          "Why does a lexer need lookahead, and what does the maximal-munch rule decide?",
+          "Why is it worth tracking line and column in every token even though the parser never looks at them?"
+        ],
+        "es": [
+          "¿Cuál es la diferencia entre un compilador, un intérprete y un compilador JIT, y en qué gasta su tiempo cada uno?",
+          "¿Por qué un analizador léxico necesita mirar por adelantado, y qué decide la regla del emparejamiento más largo?",
+          "¿Por qué vale la pena guardar la línea y la columna en cada token aunque el analizador sintáctico nunca las mire?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "The Compiler Pipeline",
+            "es": "El proceso de compilación"
+          },
+          "definition": {
+            "en": "The sequence of stages that turns source text into something runnable: lexing, parsing and semantic analysis (front end), an intermediate representation and optimisation (middle), and code generation (back end). An interpreter replaces the back end with direct execution.",
+            "es": "La secuencia de etapas que convierte el texto fuente en algo ejecutable: análisis léxico, sintáctico y semántico (front end), una representación intermedia y optimización (etapa intermedia), y generación de código (back end). Un intérprete reemplaza el back end por la ejecución directa."
+          }
+        },
+        {
+          "term": {
+            "en": "Tokens and Lexemes",
+            "es": "Tokens y lexemas"
+          },
+          "definition": {
+            "en": "A lexeme is the exact run of characters in the source, such as `total` or `42`; a token is the lexeme classified by kind (IDENT, NUMBER, OP, KEYWORD), usually with its position.",
+            "es": "Un lexema es la secuencia exacta de caracteres en el código fuente, como `total` o `42`; un token es ese lexema clasificado por tipo (IDENT, NUMBER, OP, KEYWORD), normalmente junto con su posición."
+          }
+        },
+        {
+          "term": {
+            "en": "Writing a Lexer by Hand",
+            "es": "Escribir un analizador léxico a mano"
+          },
+          "definition": {
+            "en": "A scanner loop that peeks at the current character, decides which token can start there, consumes characters while they belong to it (maximal munch), and records the line and column where the token began.",
+            "es": "Un ciclo de lectura que mira el carácter actual, decide qué token puede empezar ahí, consume caracteres mientras pertenezcan a él (emparejamiento más largo) y registra la línea y la columna donde empezó el token."
+          }
+        },
+        {
+          "term": {
+            "en": "Regular Expressions and Finite Automata",
+            "es": "Expresiones regulares y autómatas finitos"
+          },
+          "definition": {
+            "en": "Regular expressions describe token patterns; every regular expression can be turned into a deterministic finite automaton, a table of states and transitions that accepts or rejects a string in one left-to-right pass.",
+            "es": "Las expresiones regulares describen patrones de tokens; toda expresión regular puede convertirse en un autómata finito determinista, una tabla de estados y transiciones que acepta o rechaza una cadena en una sola pasada de izquierda a derecha."
+          }
+        },
+        {
+          "term": {
+            "en": "Lexical Errors",
+            "es": "Errores léxicos"
+          },
+          "definition": {
+            "en": "Problems found while forming tokens, such as an unexpected character, a malformed number or an unterminated string. A good lexer reports the position and the offending text, then skips ahead and continues.",
+            "es": "Problemas encontrados al formar tokens, como un carácter inesperado, un número mal formado o una cadena sin cerrar. Un buen analizador léxico informa la posición y el texto problemático, luego avanza y continúa."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Crafting Interpreters by Robert Nystrom (free online book): A Map of the Territory and Scanning",
+            "es": "Crafting Interpreters de Robert Nystrom (libro gratuito en línea): A Map of the Territory y Scanning (en inglés)"
+          },
+          "url": "https://craftinginterpreters.com/scanning.html"
+        },
+        {
+          "label": {
+            "en": "Python documentation: tokenize — Tokenizer for Python source",
+            "es": "Documentación de Python: tokenize, el analizador léxico de Python (en inglés)"
+          },
+          "url": "https://docs.python.org/3/library/tokenize.html"
+        },
+        {
+          "label": {
+            "en": "Python documentation: re — Writing a tokenizer",
+            "es": "Documentación de Python: re, cómo escribir un analizador léxico (en inglés)"
+          },
+          "url": "https://docs.python.org/3/library/re.html#writing-a-tokenizer"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which stage turns `count = count + 1` into the sequence IDENT, OP, IDENT, OP, NUMBER?",
+            "es": "¿Qué etapa convierte `count = count + 1` en la secuencia IDENT, OP, IDENT, OP, NUMBER?"
+          },
+          "options": {
+            "en": [
+              "Code generation",
+              "Lexical analysis",
+              "Type checking",
+              "Optimisation"
+            ],
+            "es": [
+              "Generación de código",
+              "Análisis léxico",
+              "Verificación de tipos",
+              "Optimización"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The lexer (scanner) groups characters into tokens. Structure, types and code come later in the pipeline.",
+            "es": "El analizador léxico agrupa caracteres en tokens. La estructura, los tipos y el código llegan después en el proceso."
+          }
+        },
+        {
+          "question": {
+            "en": "A lexer sees `a>=b`. Under maximal munch, which tokens does it produce?",
+            "es": "Un analizador léxico ve `a>=b`. Con el emparejamiento más largo, ¿qué tokens produce?"
+          },
+          "options": {
+            "en": [
+              "`a`, `>`, `=`, `b`",
+              "`a>=b` as one token",
+              "`a`, `>=`, `b`",
+              "`a>`, `=b`"
+            ],
+            "es": [
+              "`a`, `>`, `=`, `b`",
+              "`a>=b` como un solo token",
+              "`a`, `>=`, `b`",
+              "`a>`, `=b`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "At `>` the lexer peeks at `=` and takes the longest operator that matches, `>=`. Identifiers stop at characters that cannot continue them.",
+            "es": "En `>` el analizador mira el `=` siguiente y toma el operador más largo que coincide, `>=`. Los identificadores terminan en caracteres que no pueden continuarlos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which statement best describes a JIT compiler?",
+            "es": "¿Qué afirmación describe mejor a un compilador JIT?"
+          },
+          "options": {
+            "en": [
+              "It translates the whole program to machine code before it starts",
+              "It never produces machine code",
+              "It compiles frequently executed code to machine code while the program runs",
+              "It only checks types and leaves execution to the OS"
+            ],
+            "es": [
+              "Traduce todo el programa a código máquina antes de empezar",
+              "Nunca produce código máquina",
+              "Compila a código máquina el código que se ejecuta con frecuencia mientras el programa corre",
+              "Solo comprueba tipos y deja la ejecución al sistema operativo"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Just-in-time compilers (in the JVM, V8, PyPy) start by interpreting, profile hot paths and compile them during execution.",
+            "es": "Los compiladores justo a tiempo (en la JVM, V8 o PyPy) empiezan interpretando, perfilan las rutas más usadas y las compilan durante la ejecución."
+          }
+        },
+        {
+          "question": {
+            "en": "A master regex lists `INT: \\d+` before `FLOAT: \\d+\\.\\d+`. What happens with `3.75`?",
+            "es": "Una expresión regular maestra pone `INT: \\d+` antes de `FLOAT: \\d+\\.\\d+`. ¿Qué pasa con `3.75`?"
+          },
+          "options": {
+            "en": [
+              "It becomes one FLOAT token",
+              "It becomes INT `3`, then `.` and INT `75`",
+              "The regex raises an error",
+              "It becomes one INT token"
+            ],
+            "es": [
+              "Se convierte en un token FLOAT",
+              "Se convierte en INT `3`, luego `.` e INT `75`",
+              "La expresión regular lanza un error",
+              "Se convierte en un token INT"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Python's `re` tries alternatives left to right and accepts the first that matches, not the longest. Put longer patterns first.",
+            "es": "El módulo `re` de Python prueba las alternativas de izquierda a derecha y acepta la primera que coincide, no la más larga. Pon primero los patrones más largos."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can every token kind of a typical language be recognised by a finite automaton?",
+            "es": "¿Por qué cada tipo de token de un lenguaje típico puede reconocerse con un autómata finito?"
+          },
+          "options": {
+            "en": [
+              "Because tokens never contain digits",
+              "Because token patterns are regular: they need no unbounded memory such as counting nested brackets",
+              "Because the parser has already grouped them",
+              "Because automata can recognise any language"
+            ],
+            "es": [
+              "Porque los tokens nunca contienen dígitos",
+              "Porque los patrones de tokens son regulares: no necesitan memoria ilimitada, como contar corchetes anidados",
+              "Porque el analizador sintáctico ya los agrupó",
+              "Porque los autómatas pueden reconocer cualquier lenguaje"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Identifiers, numbers and operators are regular languages. Matching nested parentheses is not, which is why that job belongs to the parser.",
+            "es": "Los identificadores, números y operadores son lenguajes regulares. Emparejar paréntesis anidados no lo es, y por eso ese trabajo le corresponde al analizador sintáctico."
+          }
+        },
+        {
+          "question": {
+            "en": "What should a lexer do after reporting an unexpected character `@`?",
+            "es": "¿Qué debe hacer un analizador léxico después de informar un carácter inesperado `@`?"
+          },
+          "options": {
+            "en": [
+              "Stop immediately and discard all tokens",
+              "Silently ignore it without reporting",
+              "Record the error with its position, skip the character and keep scanning",
+              "Replace it with a random valid token"
+            ],
+            "es": [
+              "Detenerse de inmediato y descartar todos los tokens",
+              "Ignorarlo en silencio sin informarlo",
+              "Registrar el error con su posición, saltar el carácter y seguir leyendo",
+              "Reemplazarlo por un token válido al azar"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Recovering by skipping lets one run report every lexical problem, while the recorded error still makes the compilation fail.",
+            "es": "Recuperarse saltando el carácter permite informar todos los problemas léxicos en una sola ejecución, y el error registrado sigue haciendo que la compilación falle."
+          }
+        }
+      ]
+    },
+    "cmp-parsing": {
+      "minutes": 120,
+      "prerequisites": [
+        "cmp-lexing"
+      ],
+      "whyItMatters": {
+        "en": "A flat list of tokens says nothing about meaning: `1 + 2 * 3` and `(1 + 2) * 3` contain almost the same tokens but compute different things. The parser recovers the structure the programmer intended and stores it as an abstract syntax tree, the data structure every later stage works on. Parsing also shows up far beyond compilers: JSON and YAML readers, SQL engines, calculators, query builders and IDE features are all parsers. In this module Mini gains a grammar and a recursive-descent parser for statements and expressions with correct precedence.",
+        "es": "Una lista plana de tokens no dice nada sobre el significado: `1 + 2 * 3` y `(1 + 2) * 3` tienen casi los mismos tokens pero calculan cosas distintas. El analizador sintáctico recupera la estructura que quiso el programador y la guarda como un árbol de sintaxis abstracta, la estructura de datos sobre la que trabajan todas las etapas siguientes. El análisis sintáctico también aparece mucho más allá de los compiladores: lectores de JSON y YAML, motores SQL, calculadoras, constructores de consultas y funciones de los IDE son analizadores sintácticos. En este módulo Mini obtiene una gramática y un analizador de descenso recursivo para instrucciones y expresiones con la precedencia correcta."
+      },
+      "objectives": {
+        "en": [
+          "Read and write context-free grammars in BNF and EBNF and carry out a leftmost derivation by hand.",
+          "Show that a grammar is ambiguous by finding two parse trees, and remove the ambiguity with precedence levels and associativity.",
+          "Implement a recursive-descent parser with one function per grammar rule that builds an abstract syntax tree.",
+          "Implement a Pratt parser driven by a table of binding powers, including prefix and right-associative operators.",
+          "Report syntax errors with positions and recover with panic mode so several errors are found per run."
+        ],
+        "es": [
+          "Leer y escribir gramáticas libres de contexto en BNF y EBNF y realizar a mano una derivación por la izquierda.",
+          "Mostrar que una gramática es ambigua encontrando dos árboles de análisis, y eliminar la ambigüedad con niveles de precedencia y asociatividad.",
+          "Implementar un analizador de descenso recursivo con una función por regla gramatical que construya un árbol de sintaxis abstracta.",
+          "Implementar un analizador de Pratt guiado por una tabla de poderes de enlace, incluidos operadores prefijos y asociativos por la derecha.",
+          "Informar errores de sintaxis con posiciones y recuperarse en modo pánico para encontrar varios errores por ejecución."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The Mini lexer and token kinds (From Text to Tokens)",
+          "Recursion and recursive tree construction (Data Structures & Algorithms: Recursion and Trees)"
+        ],
+        "es": [
+          "El analizador léxico de Mini y los tipos de token (Del texto a los tokens)",
+          "Recursión y construcción recursiva de árboles (Estructuras de datos y algoritmos: Recursión y Árboles)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A context-free grammar is a set of rules `nonterminal -> sequence of symbols`; a program is valid when the start symbol can derive its tokens.",
+          "An ambiguous grammar allows several trees for one input. Precedence (which operator binds tighter) and associativity (which side groups first) choose one.",
+          "Recursive descent maps each rule to a function and each EBNF repetition to a loop; a loop that combines `node = (op, node, next())` gives left associativity.",
+          "Pratt parsing replaces one function per precedence level with a table of binding powers, which makes adding operators a one-line change.",
+          "Panic-mode recovery skips tokens to a synchronisation point (such as `;` or a statement keyword) after an error, so the parser can keep going."
+        ],
+        "es": [
+          "Una gramática libre de contexto es un conjunto de reglas `no terminal -> secuencia de símbolos`; un programa es válido cuando el símbolo inicial puede derivar sus tokens.",
+          "Una gramática ambigua permite varios árboles para una misma entrada. La precedencia (qué operador se une con más fuerza) y la asociatividad (qué lado se agrupa primero) eligen uno.",
+          "El descenso recursivo asigna una función a cada regla y un ciclo a cada repetición de EBNF; un ciclo que combina `node = (op, node, next())` da asociatividad por la izquierda.",
+          "El análisis de Pratt reemplaza una función por nivel de precedencia por una tabla de poderes de enlace, lo que convierte agregar operadores en un cambio de una línea.",
+          "La recuperación en modo pánico salta tokens hasta un punto de sincronización (como `;` o una palabra clave de instrucción) después de un error, para que el analizador pueda seguir."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing a left-recursive rule such as `expr -> expr \"+\" term` directly as a recursive function: it calls itself forever without consuming a token.",
+          "Making `-` right-associative by recursing on the right, so `8 - 4 - 2` evaluates to 6 instead of 2.",
+          "Keeping parentheses as nodes in the AST; their only job is to shape the tree, and the tree shape already records that.",
+          "Reporting a missing `;` at the next token, possibly on the next line, instead of right after the previous token where the user expects it."
+        ],
+        "es": [
+          "Escribir una regla recursiva por la izquierda como `expr -> expr \"+\" term` directamente como función recursiva: se llama a sí misma para siempre sin consumir ningún token.",
+          "Hacer que `-` sea asociativo por la derecha al recursar sobre el lado derecho, de modo que `8 - 4 - 2` da 6 en lugar de 2.",
+          "Guardar los paréntesis como nodos en el AST; su único trabajo es dar forma al árbol, y la forma del árbol ya lo registra.",
+          "Informar que falta un `;` en el siguiente token, quizá en la línea siguiente, en lugar de justo después del token anterior, donde el usuario lo espera."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write the EBNF for Mini's `if` statement with an optional `else` and derive `if (x) { print 1; }` by hand.",
+          "Core: add a right-associative power operator `**` to the recursive-descent parser above `*` and below unary minus, and test `2 ** 3 ** 2` and `-2 ** 2`.",
+          "Core: add function calls `f(a, b)` as a postfix operation to the Pratt parser by giving `(` a left binding power.",
+          "Stretch: improve the panic-mode parser so a missing `;` is reported at the end of the previous token, and count how many cascading errors your change removes on a broken file."
+        ],
+        "es": [
+          "Calentamiento: escribe la EBNF de la instrucción `if` de Mini con un `else` opcional y deriva a mano `if (x) { print 1; }`.",
+          "Básico: agrega al analizador de descenso recursivo un operador de potencia `**` asociativo por la derecha, por encima de `*` y por debajo del menos unario, y prueba `2 ** 3 ** 2` y `-2 ** 2`.",
+          "Básico: agrega llamadas a funciones `f(a, b)` como operación posfija al analizador de Pratt, dándole a `(` un poder de enlace por la izquierda.",
+          "Reto: mejora el analizador en modo pánico para que un `;` faltante se informe al final del token anterior, y cuenta cuántos errores en cascada elimina tu cambio en un archivo con fallas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "How would you prove that the grammar `E -> E \"-\" E | NUMBER` is ambiguous, and why does that matter for an interpreter?",
+          "In a recursive-descent parser, where exactly do precedence and associativity come from?",
+          "What is a synchronisation point in panic-mode recovery, and what happens if you choose a bad one?"
+        ],
+        "es": [
+          "¿Cómo demostrarías que la gramática `E -> E \"-\" E | NUMBER` es ambigua, y por qué eso importa para un intérprete?",
+          "En un analizador de descenso recursivo, ¿de dónde salen exactamente la precedencia y la asociatividad?",
+          "¿Qué es un punto de sincronización en la recuperación en modo pánico, y qué pasa si eliges uno malo?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Grammars and BNF",
+            "es": "Gramáticas y BNF"
+          },
+          "definition": {
+            "en": "A context-free grammar defines a language with rules that rewrite a nonterminal into a sequence of terminals (tokens) and nonterminals. BNF and EBNF are notations for writing those rules; EBNF adds `*`, `?` and grouping.",
+            "es": "Una gramática libre de contexto define un lenguaje con reglas que reescriben un no terminal como una secuencia de terminales (tokens) y no terminales. BNF y EBNF son notaciones para escribir esas reglas; EBNF agrega `*`, `?` y agrupación."
+          }
+        },
+        {
+          "term": {
+            "en": "Precedence and Associativity",
+            "es": "Precedencia y asociatividad"
+          },
+          "definition": {
+            "en": "Precedence decides which of two different operators groups first (`*` before `+`); associativity decides how a chain of the same operator groups: left (`(8 - 4) - 2`) or right (`2 ** (3 ** 2)`).",
+            "es": "La precedencia decide cuál de dos operadores distintos se agrupa primero (`*` antes que `+`); la asociatividad decide cómo se agrupa una cadena del mismo operador: por la izquierda (`(8 - 4) - 2`) o por la derecha (`2 ** (3 ** 2)`)."
+          }
+        },
+        {
+          "term": {
+            "en": "Recursive Descent and ASTs",
+            "es": "Descenso recursivo y AST"
+          },
+          "definition": {
+            "en": "A top-down parsing technique with one function per grammar rule, each consuming tokens and returning a node of the abstract syntax tree, a tree that keeps the program's structure and drops punctuation.",
+            "es": "Una técnica de análisis de arriba hacia abajo con una función por regla gramatical, cada una consumiendo tokens y devolviendo un nodo del árbol de sintaxis abstracta, un árbol que conserva la estructura del programa y descarta la puntuación."
+          }
+        },
+        {
+          "term": {
+            "en": "Pratt Parsing",
+            "es": "Análisis de Pratt"
+          },
+          "definition": {
+            "en": "An operator-precedence parsing method by Vaughan Pratt in which each token has a prefix handler and an infix binding power; one loop keeps absorbing operators while their left binding power is at least the current minimum.",
+            "es": "Un método de análisis por precedencia de operadores, de Vaughan Pratt, en el que cada token tiene un manejador prefijo y un poder de enlace infijo; un solo ciclo sigue absorbiendo operadores mientras su poder de enlace izquierdo sea al menos el mínimo actual."
+          }
+        },
+        {
+          "term": {
+            "en": "Syntax Errors and Recovery",
+            "es": "Errores de sintaxis y recuperación"
+          },
+          "definition": {
+            "en": "A syntax error is a token sequence the grammar cannot derive. Recovery strategies such as panic mode discard tokens up to a synchronisation point so parsing can continue and report further errors.",
+            "es": "Un error de sintaxis es una secuencia de tokens que la gramática no puede derivar. Estrategias de recuperación como el modo pánico descartan tokens hasta un punto de sincronización para que el análisis continúe e informe más errores."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Crafting Interpreters: Representing Code and Parsing Expressions",
+            "es": "Crafting Interpreters: Representing Code y Parsing Expressions (en inglés)"
+          },
+          "url": "https://craftinginterpreters.com/parsing-expressions.html"
+        },
+        {
+          "label": {
+            "en": "Python documentation: ast — Abstract Syntax Trees",
+            "es": "Documentación de Python: ast, árboles de sintaxis abstracta (en inglés)"
+          },
+          "url": "https://docs.python.org/3/library/ast.html"
+        },
+        {
+          "label": {
+            "en": "Python Language Reference: Full Grammar specification",
+            "es": "Referencia del lenguaje Python: especificación completa de la gramática (en inglés)"
+          },
+          "url": "https://docs.python.org/3/reference/grammar.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "With standard precedence and left associativity, how is `8 - 4 - 2 * 3` grouped?",
+            "es": "Con la precedencia habitual y asociatividad por la izquierda, ¿cómo se agrupa `8 - 4 - 2 * 3`?"
+          },
+          "options": {
+            "en": [
+              "`8 - (4 - (2 * 3))`",
+              "`((8 - 4) - 2) * 3`",
+              "`(8 - 4) - (2 * 3)`",
+              "`8 - ((4 - 2) * 3)`"
+            ],
+            "es": [
+              "`8 - (4 - (2 * 3))`",
+              "`((8 - 4) - 2) * 3`",
+              "`(8 - 4) - (2 * 3)`",
+              "`8 - ((4 - 2) * 3)`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`*` binds tighter, so `2 * 3` is a unit; then the two subtractions group from the left. The value is -2.",
+            "es": "`*` se une con más fuerza, así que `2 * 3` es una unidad; después las dos restas se agrupan desde la izquierda. El valor es -2."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can a recursive-descent parser not use the rule `expr -> expr \"+\" term` as written?",
+            "es": "¿Por qué un analizador de descenso recursivo no puede usar la regla `expr -> expr \"+\" term` tal como está escrita?"
+          },
+          "options": {
+            "en": [
+              "Because `+` is not a terminal",
+              "Because `expr()` would call itself before consuming any token and never stop",
+              "Because the rule is ambiguous",
+              "Because terms cannot contain numbers"
+            ],
+            "es": [
+              "Porque `+` no es un terminal",
+              "Porque `expr()` se llamaría a sí misma antes de consumir algún token y nunca terminaría",
+              "Porque la regla es ambigua",
+              "Porque los términos no pueden contener números"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Left recursion causes infinite recursion in top-down parsers. Rewrite it as `expr -> term (\"+\" term)*` and implement the repetition with a loop.",
+            "es": "La recursión por la izquierda provoca recursión infinita en los analizadores de arriba hacia abajo. Reescríbela como `expr -> term (\"+\" term)*` e implementa la repetición con un ciclo."
+          }
+        },
+        {
+          "question": {
+            "en": "In a Pratt parser, an infix operator has binding powers (left 12, right 11). What does that mean?",
+            "es": "En un analizador de Pratt, un operador infijo tiene poderes de enlace (izquierdo 12, derecho 11). ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "It is left-associative",
+              "It is right-associative",
+              "It is a prefix operator",
+              "It has the lowest precedence"
+            ],
+            "es": [
+              "Es asociativo por la izquierda",
+              "Es asociativo por la derecha",
+              "Es un operador prefijo",
+              "Tiene la menor precedencia"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Because the right power is lower than the left, the right operand may absorb another copy of the same operator, so `2 ^ 3 ^ 2` groups as `2 ^ (3 ^ 2)`.",
+            "es": "Como el poder derecho es menor que el izquierdo, el operando derecho puede absorber otra copia del mismo operador, así que `2 ^ 3 ^ 2` se agrupa como `2 ^ (3 ^ 2)`."
+          }
+        },
+        {
+          "question": {
+            "en": "How many different parse trees does the ambiguous grammar `E -> E op E | NUMBER` allow for an expression with 3 binary operators?",
+            "es": "¿Cuántos árboles de análisis distintos permite la gramática ambigua `E -> E op E | NUMBER` para una expresión con 3 operadores binarios?"
+          },
+          "options": {
+            "en": [
+              "3",
+              "4",
+              "5",
+              "6"
+            ],
+            "es": [
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The counts follow the Catalan numbers 1, 1, 2, 5, 14, ... For 3 operators there are 5 trees, which grows exponentially with longer expressions.",
+            "es": "Las cantidades siguen los números de Catalan 1, 1, 2, 5, 14, ... Para 3 operadores hay 5 árboles, y la cantidad crece exponencialmente con expresiones más largas."
+          }
+        },
+        {
+          "question": {
+            "en": "What does an abstract syntax tree typically NOT contain?",
+            "es": "¿Qué NO contiene normalmente un árbol de sintaxis abstracta?"
+          },
+          "options": {
+            "en": [
+              "Operators",
+              "Variable names",
+              "Parentheses used only for grouping",
+              "Literal values"
+            ],
+            "es": [
+              "Operadores",
+              "Nombres de variables",
+              "Paréntesis usados solo para agrupar",
+              "Valores literales"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Grouping parentheses only influence the tree shape during parsing; once the shape exists they carry no extra information.",
+            "es": "Los paréntesis de agrupación solo influyen en la forma del árbol durante el análisis; una vez que existe la forma, no aportan información extra."
+          }
+        },
+        {
+          "question": {
+            "en": "In panic-mode recovery, what does the parser do right after detecting a syntax error?",
+            "es": "En la recuperación en modo pánico, ¿qué hace el analizador justo después de detectar un error de sintaxis?"
+          },
+          "options": {
+            "en": [
+              "Inserts random tokens until the input is valid",
+              "Records the error and skips tokens until a synchronisation token such as `;`",
+              "Restarts parsing from the first token of the file",
+              "Asks the lexer to retokenise the line"
+            ],
+            "es": [
+              "Inserta tokens al azar hasta que la entrada sea válida",
+              "Registra el error y salta tokens hasta un token de sincronización como `;`",
+              "Reinicia el análisis desde el primer token del archivo",
+              "Le pide al analizador léxico que vuelva a dividir la línea"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Skipping to a known restart point keeps the parser in a consistent state so later errors are real ones, not echoes of the first.",
+            "es": "Saltar hasta un punto de reinicio conocido mantiene al analizador en un estado coherente, así que los errores siguientes son reales y no ecos del primero."
+          }
+        }
+      ]
+    },
+    "cmp-semantics": {
+      "minutes": 125,
+      "prerequisites": [
+        "cmp-parsing"
+      ],
+      "whyItMatters": {
+        "en": "A parser only tells you that a program is well formed; it says nothing about what the program does. This module gives Mini its meaning. A tree-walking interpreter is the simplest complete implementation of a language, and it is how Ruby (before YARV), early JavaScript engines and countless configuration and scripting languages work. Along the way you meet the ideas that explain everyday behaviour in Python, JavaScript and Java: why closures remember variables, why a typo in a variable name is caught early in some languages and late in others, and why `-7 // 2` is -4 in Python but -3 in C.",
+        "es": "Un analizador sintáctico solo te dice que un programa está bien formado; no dice nada sobre lo que hace el programa. Este módulo le da significado a Mini. Un intérprete que recorre el árbol es la implementación completa más sencilla de un lenguaje, y así funcionan Ruby (antes de YARV), los primeros motores de JavaScript e innumerables lenguajes de configuración y de scripting. En el camino conoces las ideas que explican el comportamiento cotidiano de Python, JavaScript y Java: por qué los closures recuerdan variables, por qué un error al escribir el nombre de una variable se detecta temprano en algunos lenguajes y tarde en otros, y por qué `-7 // 2` da -4 en Python pero -3 en C."
+      },
+      "objectives": {
+        "en": [
+          "Implement a tree-walking interpreter that evaluates expressions and executes statements, including loops and function calls.",
+          "Model nested scopes with a chain of environments and explain how closures capture their defining environment.",
+          "Write a resolver pass that builds symbol tables, links each use of a name to its declaration and reports undefined or unused names before running.",
+          "Implement a static type checker for a small language and explain what it can and cannot guarantee.",
+          "Define and implement runtime errors and semantic choices such as short-circuit evaluation, integer division and overflow."
+        ],
+        "es": [
+          "Implementar un intérprete que recorra el árbol, evalúe expresiones y ejecute instrucciones, incluidos ciclos y llamadas a funciones.",
+          "Modelar alcances anidados con una cadena de entornos y explicar cómo los closures capturan el entorno donde se definieron.",
+          "Escribir una pasada de resolución que construya tablas de símbolos, relacione cada uso de un nombre con su declaración e informe nombres no definidos o sin usar antes de ejecutar.",
+          "Implementar un verificador de tipos estático para un lenguaje pequeño y explicar qué puede y qué no puede garantizar.",
+          "Definir e implementar errores en tiempo de ejecución y decisiones semánticas como la evaluación en cortocircuito, la división entera y el desbordamiento."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The Mini grammar, recursive-descent parser and tuple ASTs (Parsing)",
+          "Hash tables and dictionary lookups (Data Structures & Algorithms: Hash Tables)",
+          "Recursion and the call stack (Data Structures & Algorithms: Recursion)"
+        ],
+        "es": [
+          "La gramática de Mini, el analizador de descenso recursivo y los AST en tuplas (Análisis sintáctico)",
+          "Tablas hash y búsquedas en diccionarios (Estructuras de datos y algoritmos: Tablas hash)",
+          "Recursión y la pila de llamadas (Estructuras de datos y algoritmos: Recursión)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A tree-walking interpreter is a recursive function per node kind: expressions return values, statements change the environment or produce output.",
+          "An environment is a dictionary plus a link to its parent. Lookup walks outward; `let` defines in the current scope; assignment updates the scope where the name lives.",
+          "A closure is code plus the environment where it was defined, which is why each counter keeps its own count after `make_counter` returns.",
+          "A resolver works before execution: symbol tables per scope let it report undefined, duplicate and unused names, and compute each variable's scope depth.",
+          "A static type checker computes a type for every expression without running it; it rejects some programs that would have worked, in exchange for catching errors early."
+        ],
+        "es": [
+          "Un intérprete que recorre el árbol es una función recursiva por tipo de nodo: las expresiones devuelven valores y las instrucciones cambian el entorno o producen salida.",
+          "Un entorno es un diccionario más un enlace a su padre. La búsqueda avanza hacia afuera; `let` define en el alcance actual; la asignación actualiza el alcance donde vive el nombre.",
+          "Un closure es código más el entorno donde se definió, y por eso cada contador conserva su propia cuenta después de que `make_counter` termina.",
+          "Un resolvedor trabaja antes de la ejecución: las tablas de símbolos por alcance le permiten informar nombres no definidos, duplicados y sin usar, y calcular la profundidad de alcance de cada variable.",
+          "Un verificador de tipos estático calcula un tipo para cada expresión sin ejecutarla; rechaza algunos programas que habrían funcionado, a cambio de detectar errores temprano."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Making assignment create a new variable in the innermost scope, so `count = count + 1` inside a function never updates the outer counter.",
+          "Giving a function the CALLER's environment as parent (dynamic scope) instead of the environment where it was defined (lexical scope).",
+          "Evaluating both operands of `&&` before checking the left one, which breaks guards such as `i < len && a[i] > 0`.",
+          "Letting Python errors leak through as the language's errors: a Mini division by zero should produce a Mini error message, not a Python traceback."
+        ],
+        "es": [
+          "Hacer que la asignación cree una variable nueva en el alcance más interno, de modo que `count = count + 1` dentro de una función nunca actualiza el contador exterior.",
+          "Darle a una función como padre el entorno de QUIEN LA LLAMA (alcance dinámico) en lugar del entorno donde se definió (alcance léxico).",
+          "Evaluar ambos operandos de `&&` antes de revisar el izquierdo, lo que rompe protecciones como `i < len && a[i] > 0`.",
+          "Dejar que los errores de Python se filtren como errores del lenguaje: una división entre cero en Mini debería producir un mensaje de error de Mini, no un traceback de Python."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: add a `%` remainder operator and an `abs(x)` built-in function to the Mini interpreter.",
+          "Core: add `for (let i = 0; i < n; i = i + 1) { ... }` by desugaring it into a block with `let` and `while` in the parser, without touching the evaluator.",
+          "Core: extend the resolver so it reports a variable used in its own initialiser, such as `let x = x + 1;` in a new scope.",
+          "Stretch: combine the type checker with the Mini parser so `let` infers a variable's type from its initialiser and every later use is checked."
+        ],
+        "es": [
+          "Calentamiento: agrega al intérprete de Mini un operador de residuo `%` y una función integrada `abs(x)`.",
+          "Básico: agrega `for (let i = 0; i < n; i = i + 1) { ... }` convirtiéndolo en el analizador en un bloque con `let` y `while`, sin tocar el evaluador.",
+          "Básico: amplía el resolvedor para que informe una variable usada en su propio inicializador, como `let x = x + 1;` en un alcance nuevo.",
+          "Reto: combina el verificador de tipos con el analizador de Mini para que `let` infiera el tipo de una variable a partir de su inicializador y se revise cada uso posterior."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "After `let a = make_counter(1);` returns, the local variable `count` is still alive. Where does it live, and why is it not garbage?",
+          "What can a resolver pass catch that a tree-walking interpreter would only discover while running?",
+          "Why does a static type checker sometimes reject programs that would never fail at run time?"
+        ],
+        "es": [
+          "Después de que `let a = make_counter(1);` termina, la variable local `count` sigue viva. ¿Dónde vive y por qué no es basura?",
+          "¿Qué puede detectar una pasada de resolución que un intérprete que recorre el árbol solo descubriría al ejecutar?",
+          "¿Por qué un verificador de tipos estático a veces rechaza programas que nunca fallarían en tiempo de ejecución?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Tree-Walking Interpreters",
+            "es": "Intérpretes que recorren el árbol"
+          },
+          "definition": {
+            "en": "An interpreter that executes a program by recursively visiting its abstract syntax tree: each node kind has a case that computes a value (expressions) or performs an effect (statements).",
+            "es": "Un intérprete que ejecuta un programa visitando de forma recursiva su árbol de sintaxis abstracta: cada tipo de nodo tiene un caso que calcula un valor (expresiones) o produce un efecto (instrucciones)."
+          }
+        },
+        {
+          "term": {
+            "en": "Environments and Closures",
+            "es": "Entornos y closures"
+          },
+          "definition": {
+            "en": "An environment maps names to values and links to an enclosing environment, forming a chain for nested scopes. A closure pairs a function's code with the environment in which it was defined.",
+            "es": "Un entorno asocia nombres con valores y tiene un enlace a un entorno que lo contiene, formando una cadena para alcances anidados. Un closure une el código de una función con el entorno en el que se definió."
+          }
+        },
+        {
+          "term": {
+            "en": "Symbol Tables and Name Resolution",
+            "es": "Tablas de símbolos y resolución de nombres"
+          },
+          "definition": {
+            "en": "A symbol table records the names declared in a scope with information such as slot, type and position. Name resolution links every use of a name to the declaration it refers to, following the language's scoping rules.",
+            "es": "Una tabla de símbolos registra los nombres declarados en un alcance con información como posición en memoria, tipo y ubicación en el código. La resolución de nombres relaciona cada uso de un nombre con la declaración a la que se refiere, siguiendo las reglas de alcance del lenguaje."
+          }
+        },
+        {
+          "term": {
+            "en": "Type Checking",
+            "es": "Verificación de tipos"
+          },
+          "definition": {
+            "en": "Assigning a type to every expression and checking that operators, calls and branches are used consistently. Static checking happens before running; dynamic checking happens on each operation at run time.",
+            "es": "Asignar un tipo a cada expresión y comprobar que los operadores, las llamadas y las ramas se usen de forma coherente. La verificación estática ocurre antes de ejecutar; la dinámica ocurre en cada operación durante la ejecución."
+          }
+        },
+        {
+          "term": {
+            "en": "Runtime Errors and Semantics",
+            "es": "Errores en tiempo de ejecución y semántica"
+          },
+          "definition": {
+            "en": "The semantics of a language define what every construct does, including edge cases such as evaluation order, short-circuiting, division of negatives and overflow, and which situations raise runtime errors.",
+            "es": "La semántica de un lenguaje define qué hace cada construcción, incluidos los casos límite como el orden de evaluación, el cortocircuito, la división de negativos y el desbordamiento, y qué situaciones producen errores en tiempo de ejecución."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Crafting Interpreters: Evaluating Expressions, Statements and State, Functions, Resolving and Binding",
+            "es": "Crafting Interpreters: Evaluating Expressions, Statements and State, Functions, Resolving and Binding (en inglés)"
+          },
+          "url": "https://craftinginterpreters.com/resolving-and-binding.html"
+        },
+        {
+          "label": {
+            "en": "Python Language Reference: Naming and binding (execution model)",
+            "es": "Referencia del lenguaje Python: nombres y vinculación (modelo de ejecución) (en inglés)"
+          },
+          "url": "https://docs.python.org/3/reference/executionmodel.html#naming-and-binding"
+        },
+        {
+          "label": {
+            "en": "Python documentation: symtable — Access to the compiler's symbol tables",
+            "es": "Documentación de Python: symtable, acceso a las tablas de símbolos del compilador (en inglés)"
+          },
+          "url": "https://docs.python.org/3/library/symtable.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A function is defined inside `make_adder(n)` and returned. When it is later called, where does it look up `n`?",
+            "es": "Una función se define dentro de `make_adder(n)` y se devuelve. Cuando después se llama, ¿dónde busca `n`?"
+          },
+          "options": {
+            "en": [
+              "In the caller's environment",
+              "In the global environment only",
+              "In the environment of the `make_adder` call that created it",
+              "Nowhere: `n` was deleted when `make_adder` returned"
+            ],
+            "es": [
+              "En el entorno de quien la llama",
+              "Solo en el entorno global",
+              "En el entorno de la llamada a `make_adder` que la creó",
+              "En ningún lado: `n` se borró cuando `make_adder` terminó"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "With lexical scope a closure keeps a reference to its defining environment, which stays alive as long as the function does.",
+            "es": "Con alcance léxico un closure conserva una referencia al entorno donde se definió, que sigue vivo mientras exista la función."
+          }
+        },
+        {
+          "question": {
+            "en": "In Mini, `let x = 1; { x = 2; }` runs and then `print x;`. What is printed, and why?",
+            "es": "En Mini se ejecuta `let x = 1; { x = 2; }` y después `print x;`. ¿Qué se imprime y por qué?"
+          },
+          "options": {
+            "en": [
+              "1, because the block has its own x",
+              "2, because assignment updates the scope where x was declared",
+              "An error, because x is not defined in the block",
+              "Nothing, blocks cannot assign"
+            ],
+            "es": [
+              "1, porque el bloque tiene su propia x",
+              "2, porque la asignación actualiza el alcance donde se declaró x",
+              "Un error, porque x no está definida en el bloque",
+              "Nada, los bloques no pueden asignar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Assignment walks outward to find the existing variable. Only `let` creates a new binding in the current scope.",
+            "es": "La asignación avanza hacia afuera para encontrar la variable existente. Solo `let` crea un enlace nuevo en el alcance actual."
+          }
+        },
+        {
+          "question": {
+            "en": "Which problem can a resolver pass report WITHOUT running the program?",
+            "es": "¿Qué problema puede informar una pasada de resolución SIN ejecutar el programa?"
+          },
+          "options": {
+            "en": [
+              "Division by zero with a value read at run time",
+              "Infinite loop",
+              "Use of a variable name that is declared nowhere in scope",
+              "A list index that is out of range"
+            ],
+            "es": [
+              "Una división entre cero con un valor leído en tiempo de ejecución",
+              "Un ciclo infinito",
+              "El uso de un nombre de variable que no está declarado en ningún alcance visible",
+              "Un índice de lista fuera de rango"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Which declarations are visible is decided by the program text alone. The other three depend on values only known at run time.",
+            "es": "Qué declaraciones son visibles se decide solo con el texto del programa. Las otras tres dependen de valores que solo se conocen al ejecutar."
+          }
+        },
+        {
+          "question": {
+            "en": "With `&&` short-circuiting, what does `false && crash()` do?",
+            "es": "Con cortocircuito en `&&`, ¿qué hace `false && crash()`?"
+          },
+          "options": {
+            "en": [
+              "Calls `crash()` and then returns false",
+              "Returns false without calling `crash()`",
+              "Raises a type error",
+              "Returns the result of `crash()`"
+            ],
+            "es": [
+              "Llama a `crash()` y luego devuelve false",
+              "Devuelve false sin llamar a `crash()`",
+              "Lanza un error de tipo",
+              "Devuelve el resultado de `crash()`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "When the left operand already decides the result, the right one is never evaluated, which is what makes guards safe.",
+            "es": "Cuando el operando izquierdo ya decide el resultado, el derecho nunca se evalúa, y eso es lo que hace seguras a las protecciones."
+          }
+        },
+        {
+          "question": {
+            "en": "What does Python print for `-7 // 2`, and what would C print for `-7 / 2` with ints?",
+            "es": "¿Qué imprime Python para `-7 // 2`, y qué imprimiría C para `-7 / 2` con enteros?"
+          },
+          "options": {
+            "en": [
+              "-3 and -3",
+              "-4 and -4",
+              "-4 and -3",
+              "-3 and -4"
+            ],
+            "es": [
+              "-3 y -3",
+              "-4 y -4",
+              "-4 y -3",
+              "-3 y -4"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Python floors toward minus infinity; C (since C99), Java and JavaScript's `Math.trunc` round toward zero. A language spec must choose one.",
+            "es": "Python redondea hacia menos infinito; C (desde C99), Java y `Math.trunc` de JavaScript redondean hacia cero. La especificación de un lenguaje debe elegir una opción."
+          }
+        },
+        {
+          "question": {
+            "en": "A static checker reports `'+' needs int and int, got int and bool` for `age + member`. When is this reported?",
+            "es": "Un verificador estático informa `'+' needs int and int, got int and bool` para `age + member`. ¿Cuándo se informa?"
+          },
+          "options": {
+            "en": [
+              "Only if that line is executed",
+              "Before the program runs, even if that line is never reached",
+              "Only in the debugger",
+              "After the program finishes"
+            ],
+            "es": [
+              "Solo si esa línea se ejecuta",
+              "Antes de ejecutar el programa, aunque esa línea nunca se alcance",
+              "Solo en el depurador",
+              "Después de que el programa termina"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Static checking looks at every expression in the source, which is why it catches errors in code paths your tests never exercise.",
+            "es": "La verificación estática mira cada expresión del código fuente, y por eso detecta errores en partes del código que tus pruebas nunca ejecutan."
+          }
+        }
+      ]
+    },
+    "cmp-codegen": {
+      "minutes": 130,
+      "prerequisites": [
+        "cmp-semantics"
+      ],
+      "whyItMatters": {
+        "en": "The tree-walking interpreter from the previous module is correct but slow: every loop iteration re-walks nodes and re-looks-up names. Real implementations translate the tree into a lower-level form first. CPython, the JVM, .NET, Lua and WebAssembly engines all run bytecode on a virtual machine; GCC and LLVM go further, optimising an intermediate representation and allocating registers for a physical CPU. This module completes Mini as a compiler: it emits three-address code and stack bytecode, optimises it, sketches real machine code, and ends with how a runtime reclaims memory the program no longer uses.",
+        "es": "El intérprete que recorre el árbol del módulo anterior es correcto pero lento: cada iteración de un ciclo vuelve a recorrer nodos y a buscar nombres. Las implementaciones reales primero traducen el árbol a una forma de más bajo nivel. CPython, la JVM, .NET, Lua y los motores de WebAssembly ejecutan bytecode en una máquina virtual; GCC y LLVM van más allá, optimizan una representación intermedia y asignan registros para una CPU física. Este módulo completa a Mini como compilador: emite código de tres direcciones y bytecode de pila, lo optimiza, esboza código máquina real y termina con la forma en que un entorno de ejecución recupera la memoria que el programa ya no usa."
+      },
+      "objectives": {
+        "en": [
+          "Translate expressions and control flow into three-address code with temporaries, labels and jumps.",
+          "Compile an AST to a compact stack-based bytecode, disassemble it and implement the virtual machine that runs it, including backpatched jumps.",
+          "Implement constant folding, constant propagation and dead-code elimination, and check that each pass preserves the program's meaning.",
+          "Generate RISC-V style assembly for an expression, reusing registers based on liveness, and verify it with a small simulator.",
+          "Compare reference counting and mark-and-sweep garbage collection, including why reference counting leaks cycles."
+        ],
+        "es": [
+          "Traducir expresiones y flujo de control a código de tres direcciones con temporales, etiquetas y saltos.",
+          "Compilar un AST a un bytecode de pila compacto, desensamblarlo e implementar la máquina virtual que lo ejecuta, incluidos los saltos corregidos después (backpatching).",
+          "Implementar plegado de constantes, propagación de constantes y eliminación de código muerto, y comprobar que cada pasada conserva el significado del programa.",
+          "Generar ensamblador al estilo RISC-V para una expresión, reutilizando registros según su vida útil, y verificarlo con un pequeño simulador.",
+          "Comparar la recolección de basura por conteo de referencias y por marcado y barrido, incluido por qué el conteo de referencias deja ciclos sin liberar."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The Mini interpreter, environments and ASTs (Meaning and Interpretation)",
+          "Registers, loads, stores and instruction formats (Computer Architecture: Instruction Set Architecture)",
+          "Graph traversal with a stack (Data Structures & Algorithms)"
+        ],
+        "es": [
+          "El intérprete de Mini, los entornos y los AST (Significado e interpretación)",
+          "Registros, cargas, almacenamientos y formatos de instrucción (Arquitectura de computadoras: Arquitectura del conjunto de instrucciones)",
+          "Recorrido de grafos con una pila (Estructuras de datos y algoritmos)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "An intermediate representation sits between the AST and machine code. Three-address code has at most one operator per instruction and makes control flow explicit with labels and jumps.",
+          "A stack VM evaluates postfix code: operands are pushed, operators pop their inputs and push the result. Forward jumps are emitted with a placeholder and patched once the target is known.",
+          "Optimisations are meaning-preserving rewrites: constant folding computes at compile time, propagation substitutes known values, and dead-code elimination removes results nobody reads.",
+          "Real CPUs have few registers. Liveness analysis tells the compiler when a value is dead so its register can be reused; when registers run out, values are spilled to memory.",
+          "Reference counting frees objects immediately but cannot reclaim cycles; tracing collectors such as mark-and-sweep free everything unreachable from the roots, cycles included."
+        ],
+        "es": [
+          "Una representación intermedia está entre el AST y el código máquina. El código de tres direcciones tiene como máximo un operador por instrucción y hace explícito el flujo de control con etiquetas y saltos.",
+          "Una máquina virtual de pila evalúa código posfijo: los operandos se apilan y los operadores sacan sus entradas y apilan el resultado. Los saltos hacia adelante se emiten con un valor provisional y se corrigen cuando se conoce el destino.",
+          "Las optimizaciones son reescrituras que conservan el significado: el plegado de constantes calcula en tiempo de compilación, la propagación sustituye valores conocidos y la eliminación de código muerto quita resultados que nadie lee.",
+          "Las CPU reales tienen pocos registros. El análisis de vida útil le dice al compilador cuándo un valor está muerto para reutilizar su registro; cuando se acaban los registros, los valores se mandan a memoria (spill).",
+          "El conteo de referencias libera objetos de inmediato pero no puede recuperar ciclos; los recolectores por rastreo como el marcado y barrido liberan todo lo que no es alcanzable desde las raíces, incluidos los ciclos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Folding an operation that would fail at run time, such as `1 / 0`, and crashing the compiler instead of leaving it for the program to report.",
+          "Removing an instruction as \"dead\" when it has a side effect, such as a call or a print, just because its result is unused.",
+          "Popping operands in the wrong order in a stack VM: for `a - b` the top of the stack is `b`, so pop `b` first.",
+          "Forgetting to patch a forward jump, leaving a placeholder target that jumps to address 0 or crashes the VM."
+        ],
+        "es": [
+          "Plegar una operación que fallaría en tiempo de ejecución, como `1 / 0`, y hacer fallar al compilador en lugar de dejar que el programa lo informe.",
+          "Eliminar una instrucción por \"muerta\" cuando tiene un efecto secundario, como una llamada o un print, solo porque su resultado no se usa.",
+          "Sacar los operandos en el orden equivocado en una máquina virtual de pila: en `a - b` el tope de la pila es `b`, así que primero se saca `b`.",
+          "Olvidar corregir un salto hacia adelante, dejando un destino provisional que salta a la dirección 0 o hace fallar la máquina virtual."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: add a `NEG` instruction to the bytecode VM and compile unary minus to it.",
+          "Core: write a peephole pass for the Mini bytecode that removes `JUMP` instructions whose target is the next instruction and `PUSH x` immediately followed by a discard.",
+          "Core: add constant propagation to the Mini compiler so `let debug = 2 > 3; if (debug) { ... }` loses its dead branch, and measure the instruction counts before and after.",
+          "Stretch: extend the RISC-V generator to spill to the stack when it runs out of registers, and test it by allowing only two registers on a larger expression."
+        ],
+        "es": [
+          "Calentamiento: agrega una instrucción `NEG` a la máquina virtual de bytecode y compila el menos unario hacia ella.",
+          "Básico: escribe una pasada de mirilla (peephole) para el bytecode de Mini que elimine las instrucciones `JUMP` cuyo destino es la instrucción siguiente y un `PUSH x` seguido inmediatamente de un descarte.",
+          "Básico: agrega propagación de constantes al compilador de Mini para que `let debug = 2 > 3; if (debug) { ... }` pierda su rama muerta, y mide la cantidad de instrucciones antes y después.",
+          "Reto: amplía el generador RISC-V para que guarde valores en la pila cuando se quede sin registros, y pruébalo permitiendo solo dos registros en una expresión más grande."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why do many language implementations compile to bytecode for a virtual machine instead of interpreting the AST directly or generating native code?",
+          "How does a compiler know that it may reuse the register holding `a` for another value?",
+          "Why does reference counting alone leak a pair of objects that point to each other, and how does mark-and-sweep avoid that?"
+        ],
+        "es": [
+          "¿Por qué muchas implementaciones de lenguajes compilan a bytecode para una máquina virtual en lugar de interpretar el AST directamente o generar código nativo?",
+          "¿Cómo sabe un compilador que puede reutilizar el registro que guarda `a` para otro valor?",
+          "¿Por qué el conteo de referencias por sí solo deja sin liberar un par de objetos que se apuntan entre sí, y cómo lo evita el marcado y barrido?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Intermediate Representations",
+            "es": "Representaciones intermedias"
+          },
+          "definition": {
+            "en": "A program form between the source and the target, designed for analysis and optimisation. Three-address code is a common IR: each instruction has at most one operator and names its result, with explicit labels and jumps.",
+            "es": "Una forma del programa entre el código fuente y el destino, diseñada para el análisis y la optimización. El código de tres direcciones es una representación intermedia común: cada instrucción tiene como máximo un operador y nombra su resultado, con etiquetas y saltos explícitos."
+          }
+        },
+        {
+          "term": {
+            "en": "Bytecode and Virtual Machines",
+            "es": "Bytecode y máquinas virtuales"
+          },
+          "definition": {
+            "en": "Bytecode is a compact instruction encoding for an abstract machine rather than a real CPU. A virtual machine runs it with a fetch-decode-execute loop; stack-based VMs keep operands on an operand stack.",
+            "es": "El bytecode es una codificación compacta de instrucciones para una máquina abstracta y no para una CPU real. Una máquina virtual lo ejecuta con un ciclo de búsqueda, decodificación y ejecución; las máquinas virtuales de pila guardan los operandos en una pila de operandos."
+          }
+        },
+        {
+          "term": {
+            "en": "Constant Folding and Dead Code",
+            "es": "Plegado de constantes y código muerto"
+          },
+          "definition": {
+            "en": "Constant folding evaluates operations on known constants at compile time; dead-code elimination removes instructions whose results are never used and branches that can never run.",
+            "es": "El plegado de constantes evalúa en tiempo de compilación las operaciones sobre constantes conocidas; la eliminación de código muerto quita instrucciones cuyos resultados nunca se usan y ramas que nunca pueden ejecutarse."
+          }
+        },
+        {
+          "term": {
+            "en": "Targeting Real Machines",
+            "es": "Generar código para máquinas reales"
+          },
+          "definition": {
+            "en": "Instruction selection maps IR operations to the target's instructions, and register allocation assigns the unlimited temporaries of the IR to the CPU's few registers, spilling to memory when necessary.",
+            "es": "La selección de instrucciones asigna las operaciones de la representación intermedia a las instrucciones del destino, y la asignación de registros reparte los temporales ilimitados de la representación intermedia entre los pocos registros de la CPU, guardando valores en memoria cuando hace falta."
+          }
+        },
+        {
+          "term": {
+            "en": "Garbage Collection",
+            "es": "Recolección de basura"
+          },
+          "definition": {
+            "en": "Automatic reclamation of memory the program can no longer reach. Reference counting frees an object when its count reaches zero; tracing collectors such as mark-and-sweep mark everything reachable from the roots and free the rest.",
+            "es": "La recuperación automática de la memoria que el programa ya no puede alcanzar. El conteo de referencias libera un objeto cuando su conteo llega a cero; los recolectores por rastreo como el marcado y barrido marcan todo lo alcanzable desde las raíces y liberan el resto."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Crafting Interpreters: Chunks of Bytecode, A Virtual Machine and Garbage Collection",
+            "es": "Crafting Interpreters: Chunks of Bytecode, A Virtual Machine y Garbage Collection (en inglés)"
+          },
+          "url": "https://craftinginterpreters.com/a-virtual-machine.html"
+        },
+        {
+          "label": {
+            "en": "Python documentation: dis — Disassembler for Python bytecode",
+            "es": "Documentación de Python: dis, desensamblador del bytecode de Python (en inglés)"
+          },
+          "url": "https://docs.python.org/3/library/dis.html"
+        },
+        {
+          "label": {
+            "en": "Python documentation: gc — Garbage Collector interface",
+            "es": "Documentación de Python: gc, interfaz del recolector de basura (en inglés)"
+          },
+          "url": "https://docs.python.org/3/library/gc.html"
+        },
+        {
+          "label": {
+            "en": "RISC-V Specifications (official ISA manuals)",
+            "es": "Especificaciones de RISC-V (manuales oficiales de la ISA) (en inglés)"
+          },
+          "url": "https://riscv.org/specifications/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "How many three-address instructions (excluding the final copy) does `x = (a + b) * (a + b)` need without optimisation?",
+            "es": "¿Cuántas instrucciones de tres direcciones (sin contar la copia final) necesita `x = (a + b) * (a + b)` sin optimizar?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "es": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`t1 = a + b`, `t2 = a + b`, `t3 = t1 * t2`. Common-subexpression elimination could later reuse `t1` and save one.",
+            "es": "`t1 = a + b`, `t2 = a + b`, `t3 = t1 * t2`. La eliminación de subexpresiones comunes podría después reutilizar `t1` y ahorrar una."
+          }
+        },
+        {
+          "question": {
+            "en": "A stack VM runs `PUSH 10, PUSH 3, SUB`. What is on the stack afterwards?",
+            "es": "Una máquina virtual de pila ejecuta `PUSH 10, PUSH 3, SUB`. ¿Qué queda en la pila después?"
+          },
+          "options": {
+            "en": [
+              "-7",
+              "7",
+              "13",
+              "10, 3"
+            ],
+            "es": [
+              "-7",
+              "7",
+              "13",
+              "10, 3"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "SUB pops 3 (top) as the right operand and 10 as the left, then pushes 10 - 3 = 7.",
+            "es": "SUB saca 3 (el tope) como operando derecho y 10 como izquierdo, y luego apila 10 - 3 = 7."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the compiler emit `JUMP_IF_FALSE None` and fix the target later?",
+            "es": "¿Por qué el compilador emite `JUMP_IF_FALSE None` y corrige el destino después?"
+          },
+          "options": {
+            "en": [
+              "Because jumps are optional",
+              "Because the address after the then-branch is unknown until that branch has been compiled",
+              "Because the VM chooses targets at random",
+              "Because Python lists cannot hold integers"
+            ],
+            "es": [
+              "Porque los saltos son opcionales",
+              "Porque la dirección después de la rama then no se conoce hasta que esa rama se ha compilado",
+              "Porque la máquina virtual elige los destinos al azar",
+              "Porque las listas de Python no pueden guardar enteros"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "This is backpatching: remember the index of the jump, compile the code it skips, then write the now-known target into it.",
+            "es": "Esto es backpatching: recordar el índice del salto, compilar el código que se salta y luego escribir en él el destino que ya se conoce."
+          }
+        },
+        {
+          "question": {
+            "en": "Which rewrite is NOT safe for a compiler to make?",
+            "es": "¿Qué reescritura NO es segura para un compilador?"
+          },
+          "options": {
+            "en": [
+              "`y = 4 * 8` to `y = 32`",
+              "`if (0) { print 1; }` to nothing",
+              "`unused = f(x)` to nothing, where `f` prints to the screen",
+              "`r = t + 0` to `r = t` for integers"
+            ],
+            "es": [
+              "`y = 4 * 8` a `y = 32`",
+              "`if (0) { print 1; }` a nada",
+              "`unused = f(x)` a nada, donde `f` imprime en pantalla",
+              "`r = t + 0` a `r = t` para enteros"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The result is unused but the call has a side effect. Dead-code elimination may only remove computations without observable effects.",
+            "es": "El resultado no se usa pero la llamada tiene un efecto secundario. La eliminación de código muerto solo puede quitar cálculos sin efectos observables."
+          }
+        },
+        {
+          "question": {
+            "en": "What does register allocation decide?",
+            "es": "¿Qué decide la asignación de registros?"
+          },
+          "options": {
+            "en": [
+              "Which source file is compiled first",
+              "Which CPU register holds each temporary value at each point, and what goes to memory",
+              "How many bytes an integer uses in Python",
+              "The order of tokens in the lexer"
+            ],
+            "es": [
+              "Qué archivo fuente se compila primero",
+              "Qué registro de la CPU guarda cada valor temporal en cada punto, y qué va a memoria",
+              "Cuántos bytes usa un entero en Python",
+              "El orden de los tokens en el analizador léxico"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "IR code assumes unlimited temporaries; allocation maps them onto a few physical registers, often using liveness and graph colouring.",
+            "es": "El código de la representación intermedia supone temporales ilimitados; la asignación los reparte en pocos registros físicos, a menudo usando la vida útil y el coloreo de grafos."
+          }
+        },
+        {
+          "question": {
+            "en": "Objects A and B point to each other and nothing else points to them. Which collector frees them?",
+            "es": "Los objetos A y B se apuntan entre sí y nada más los apunta. ¿Qué recolector los libera?"
+          },
+          "options": {
+            "en": [
+              "Reference counting only",
+              "Mark-and-sweep only",
+              "Both",
+              "Neither"
+            ],
+            "es": [
+              "Solo el conteo de referencias",
+              "Solo el marcado y barrido",
+              "Ambos",
+              "Ninguno"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Their reference counts stay at 1, but they are unreachable from the roots, so a tracing collector frees them.",
+            "es": "Sus conteos de referencias se quedan en 1, pero no son alcanzables desde las raíces, así que un recolector por rastreo los libera."
           }
         }
       ]

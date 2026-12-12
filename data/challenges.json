@@ -14418,5 +14418,629 @@
     ]
    ]
   }
+ ],
+ "cmp-lexing": [
+  {
+   "id": "cmp-simple-tokenize",
+   "title": {
+    "en": "Tokenize an expression",
+    "es": "Divide una expresión en tokens"
+   },
+   "prompt": {
+    "en": "Write `tokenize(src)` that returns a list of `(kind, text)` tuples. Kinds: `\"NUM\"` for runs of digits, `\"NAME\"` for a letter or `_` followed by letters, digits or `_`, and `\"OP\"` for each single character of `+-*/()=`. Skip spaces. Example: `tokenize(\"x1 = 42+y\")` gives `[(\"NAME\",\"x1\"), (\"OP\",\"=\"), (\"NUM\",\"42\"), (\"OP\",\"+\"), (\"NAME\",\"y\")]`.",
+    "es": "Escribe `tokenize(src)` que devuelva una lista de tuplas `(kind, text)`. Tipos: `\"NUM\"` para secuencias de dígitos, `\"NAME\"` para una letra o `_` seguida de letras, dígitos o `_`, y `\"OP\"` para cada carácter de `+-*/()=`. Omite los espacios. Ejemplo: `tokenize(\"x1 = 42+y\")` da `[(\"NAME\",\"x1\"), (\"OP\",\"=\"), (\"NUM\",\"42\"), (\"OP\",\"+\"), (\"NAME\",\"y\")]`."
+   },
+   "starter": "def tokenize(src):\n    # TODO: splitting on spaces breaks when there are no spaces\n    return [(\"NAME\", word) for word in src.split()]\n",
+   "solution": "def tokenize(src):\n    tokens, i = [], 0\n    while i < len(src):\n        ch = src[i]\n        if ch == \" \":\n            i += 1\n        elif ch.isdigit():\n            j = i\n            while j < len(src) and src[j].isdigit():\n                j += 1\n            tokens.append((\"NUM\", src[i:j]))\n            i = j\n        elif ch.isalpha() or ch == \"_\":\n            j = i\n            while j < len(src) and (src[j].isalnum() or src[j] == \"_\"):\n                j += 1\n            tokens.append((\"NAME\", src[i:j]))\n            i = j\n        else:\n            tokens.append((\"OP\", ch))\n            i += 1\n    return tokens\n",
+   "hint": {
+    "en": "Loop with an index `i`. When you see a digit or a letter, move a second index `j` forward while the characters still belong to the token, then slice `src[i:j]`.",
+    "es": "Recorre con un índice `i`. Cuando veas un dígito o una letra, avanza un segundo índice `j` mientras los caracteres sigan perteneciendo al token, y luego toma `src[i:j]`."
+   },
+   "tests": [
+    [
+     "tokenize(\"x1 = 42+y\")",
+     "[(\"NAME\",\"x1\"), (\"OP\",\"=\"), (\"NUM\",\"42\"), (\"OP\",\"+\"), (\"NAME\",\"y\")]"
+    ],
+    [
+     "tokenize(\"(a_b*10)/2\")",
+     "[(\"OP\",\"(\"), (\"NAME\",\"a_b\"), (\"OP\",\"*\"), (\"NUM\",\"10\"), (\"OP\",\")\"), (\"OP\",\"/\"), (\"NUM\",\"2\")]"
+    ],
+    [
+     "tokenize(\"\")",
+     "[]"
+    ],
+    [
+     "tokenize(\"  7  \")",
+     "[(\"NUM\",\"7\")]"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-maximal-munch",
+   "title": {
+    "en": "Maximal munch for operators",
+    "es": "Emparejamiento más largo para operadores"
+   },
+   "prompt": {
+    "en": "Write `split_ops(src)` that returns the list of lexemes in `src`, where `src` contains only lowercase letters (single-letter names) and the operators `< > = !` and `<= >= == !=`. Use maximal munch: a two-character operator wins over two one-character ones. Spaces separate tokens and are dropped. Example: `split_ops(\"a<=b\")` gives `[\"a\", \"<=\", \"b\"]` but `split_ops(\"a< =b\")` gives `[\"a\", \"<\", \"=\", \"b\"]`.",
+    "es": "Escribe `split_ops(src)` que devuelva la lista de lexemas de `src`, donde `src` solo contiene letras minúsculas (nombres de una letra) y los operadores `< > = !` y `<= >= == !=`. Usa el emparejamiento más largo: un operador de dos caracteres gana sobre dos de un carácter. Los espacios separan tokens y se descartan. Ejemplo: `split_ops(\"a<=b\")` da `[\"a\", \"<=\", \"b\"]` pero `split_ops(\"a< =b\")` da `[\"a\", \"<\", \"=\", \"b\"]`."
+   },
+   "starter": "def split_ops(src):\n    # TODO: this never forms two-character operators\n    return [ch for ch in src if ch != \" \"]\n",
+   "solution": "def split_ops(src):\n    out, i = [], 0\n    while i < len(src):\n        if src[i] == \" \":\n            i += 1\n        elif src[i:i + 2] in (\"<=\", \">=\", \"==\", \"!=\"):\n            out.append(src[i:i + 2])\n            i += 2\n        else:\n            out.append(src[i])\n            i += 1\n    return out\n",
+   "hint": {
+    "en": "At each position, first check whether the slice `src[i:i+2]` is one of the two-character operators; only if not, take a single character.",
+    "es": "En cada posición, revisa primero si el fragmento `src[i:i+2]` es uno de los operadores de dos caracteres; solo si no lo es, toma un único carácter."
+   },
+   "tests": [
+    [
+     "split_ops(\"a<=b\")",
+     "[\"a\", \"<=\", \"b\"]"
+    ],
+    [
+     "split_ops(\"a< =b\")",
+     "[\"a\", \"<\", \"=\", \"b\"]"
+    ],
+    [
+     "split_ops(\"x==y!=z\")",
+     "[\"x\", \"==\", \"y\", \"!=\", \"z\"]"
+    ],
+    [
+     "split_ops(\"a=!b\")",
+     "[\"a\", \"=\", \"!\", \"b\"]"
+    ],
+    [
+     "split_ops(\"p>=q>r\")",
+     "[\"p\", \">=\", \"q\", \">\", \"r\"]"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-line-col",
+   "title": {
+    "en": "Line and column of an offset",
+    "es": "Línea y columna de una posición"
+   },
+   "prompt": {
+    "en": "Error messages need positions. Write `line_col(src, offset)` that returns the 1-based `(line, column)` of the character at index `offset` in `src`. Lines are separated by `\"\\n\"`. Example: in `\"ab\\ncd\"`, offset 3 (the `c`) is `(2, 1)`.",
+    "es": "Los mensajes de error necesitan posiciones. Escribe `line_col(src, offset)` que devuelva la `(línea, columna)`, empezando en 1, del carácter en el índice `offset` de `src`. Las líneas se separan con `\"\\n\"`. Ejemplo: en `\"ab\\ncd\"`, la posición 3 (la `c`) es `(2, 1)`."
+   },
+   "starter": "def line_col(src, offset):\n    # TODO: ignores newlines entirely\n    return (1, offset + 1)\n",
+   "solution": "def line_col(src, offset):\n    line = src.count(\"\\n\", 0, offset) + 1\n    line_start = src.rfind(\"\\n\", 0, offset) + 1\n    return (line, offset - line_start + 1)\n",
+   "hint": {
+    "en": "The line is one more than the number of newlines before `offset`. The column is the distance from the character after the last newline before `offset`.",
+    "es": "La línea es uno más que la cantidad de saltos de línea antes de `offset`. La columna es la distancia desde el carácter que sigue al último salto de línea antes de `offset`."
+   },
+   "tests": [
+    [
+     "line_col(\"ab\\ncd\", 3)",
+     "(2, 1)"
+    ],
+    [
+     "line_col(\"let x = 1;\", 4)",
+     "(1, 5)"
+    ],
+    [
+     "line_col(\"a\\n\\nbcd\\nx\", 5)",
+     "(3, 3)"
+    ],
+    [
+     "line_col(\"one\\ntwo\", 0)",
+     "(1, 1)"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-number-dfa",
+   "title": {
+    "en": "A DFA for numbers",
+    "es": "Un AFD para números"
+   },
+   "prompt": {
+    "en": "Write `classify(text)` that simulates a DFA for numbers and returns `\"INT\"` for one or more digits, `\"FLOAT\"` for digits, a dot and one or more digits (like `3.75`), and `\"ERROR\"` for anything else (`\"7.\"`, `\".5\"`, `\"1.2.3\"`, `\"\"`, `\"12a\"`). Do not use `float()` or regular expressions.",
+    "es": "Escribe `classify(text)` que simule un AFD para números y devuelva `\"INT\"` para uno o más dígitos, `\"FLOAT\"` para dígitos, un punto y uno o más dígitos (como `3.75`), y `\"ERROR\"` para cualquier otra cosa (`\"7.\"`, `\".5\"`, `\"1.2.3\"`, `\"\"`, `\"12a\"`). No uses `float()` ni expresiones regulares."
+   },
+   "starter": "def classify(text):\n    # TODO: accepts too much and never says FLOAT\n    return \"INT\" if text and text[0].isdigit() else \"ERROR\"\n",
+   "solution": "def classify(text):\n    state = \"start\"\n    for ch in text:\n        kind = \"d\" if ch.isdigit() else \".\" if ch == \".\" else \"x\"\n        state = {(\"start\", \"d\"): \"int\", (\"int\", \"d\"): \"int\", (\"int\", \".\"): \"dot\",\n                 (\"dot\", \"d\"): \"frac\", (\"frac\", \"d\"): \"frac\"}.get((state, kind))\n        if state is None:\n            return \"ERROR\"\n    return {\"int\": \"INT\", \"frac\": \"FLOAT\"}.get(state, \"ERROR\")\n",
+   "hint": {
+    "en": "Use four states: start, int, dot and frac. Store the transitions in a dict keyed by `(state, character class)`; a missing key means reject. Only int and frac are accepting.",
+    "es": "Usa cuatro estados: start, int, dot y frac. Guarda las transiciones en un diccionario con claves `(estado, clase de carácter)`; una clave inexistente significa rechazar. Solo int y frac son estados de aceptación."
+   },
+   "tests": [
+    [
+     "classify(\"42\")",
+     "\"INT\""
+    ],
+    [
+     "classify(\"3.75\")",
+     "\"FLOAT\""
+    ],
+    [
+     "classify(\"7.\")",
+     "\"ERROR\""
+    ],
+    [
+     "classify(\".5\")",
+     "\"ERROR\""
+    ],
+    [
+     "classify(\"1.2.3\")",
+     "\"ERROR\""
+    ],
+    [
+     "classify(\"\")",
+     "\"ERROR\""
+    ],
+    [
+     "classify(\"12a\")",
+     "\"ERROR\""
+    ]
+   ]
+  }
+ ],
+ "cmp-parsing": [
+  {
+   "id": "cmp-eval-tuple-ast",
+   "title": {
+    "en": "Evaluate an AST tuple",
+    "es": "Evalúa un AST en tuplas"
+   },
+   "prompt": {
+    "en": "An AST is either an `int` or a tuple `(op, left, right)` with `op` in `\"+\"`, `\"-\"`, `\"*\"`, `\"/\"` (integer division `//`). Write `evaluate(node)` that returns its value. Example: `evaluate((\"+\", 2, (\"*\", 3, 4)))` is `14`.",
+    "es": "Un AST es un `int` o una tupla `(op, left, right)` con `op` en `\"+\"`, `\"-\"`, `\"*\"`, `\"/\"` (división entera `//`). Escribe `evaluate(node)` que devuelva su valor. Ejemplo: `evaluate((\"+\", 2, (\"*\", 3, 4)))` es `14`."
+   },
+   "starter": "def evaluate(node):\n    # TODO: only handles a bare number\n    if isinstance(node, int):\n        return node\n    return 0\n",
+   "solution": "def evaluate(node):\n    if isinstance(node, int):\n        return node\n    op, left, right = node\n    a, b = evaluate(left), evaluate(right)\n    if op == \"+\":\n        return a + b\n    if op == \"-\":\n        return a - b\n    if op == \"*\":\n        return a * b\n    return a // b\n",
+   "hint": {
+    "en": "Unpack `op, left, right = node`, evaluate both children recursively, then combine the two values according to `op`.",
+    "es": "Desempaca `op, left, right = node`, evalúa ambos hijos de forma recursiva y luego combina los dos valores según `op`."
+   },
+   "tests": [
+    [
+     "evaluate((\"+\", 2, (\"*\", 3, 4)))",
+     "14"
+    ],
+    [
+     "evaluate((\"-\", (\"-\", 8, 4), 2))",
+     "2"
+    ],
+    [
+     "evaluate((\"-\", 8, (\"-\", 4, 2)))",
+     "6"
+    ],
+    [
+     "evaluate((\"/\", 17, (\"+\", 2, 3)))",
+     "3"
+    ],
+    [
+     "evaluate(42)",
+     "42"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-precedence-parse",
+   "title": {
+    "en": "Parse with precedence",
+    "es": "Analiza con precedencia"
+   },
+   "prompt": {
+    "en": "Write `parse(tokens)` for a list of tokens such as `[1, \"+\", 2, \"*\", 3]` (ints and the operators `+ - * /`, no parentheses). Return a tuple AST `(op, left, right)` where `*` and `/` bind tighter than `+` and `-`, and all operators are left-associative. Example: `parse([8, \"-\", 4, \"-\", 2])` is `(\"-\", (\"-\", 8, 4), 2)`.",
+    "es": "Escribe `parse(tokens)` para una lista de tokens como `[1, \"+\", 2, \"*\", 3]` (enteros y los operadores `+ - * /`, sin paréntesis). Devuelve un AST en tuplas `(op, left, right)` donde `*` y `/` se unen con más fuerza que `+` y `-`, y todos los operadores son asociativos por la izquierda. Ejemplo: `parse([8, \"-\", 4, \"-\", 2])` es `(\"-\", (\"-\", 8, 4), 2)`."
+   },
+   "starter": "def parse(tokens):\n    # TODO: groups everything to the right and ignores precedence\n    if len(tokens) == 1:\n        return tokens[0]\n    return (tokens[1], tokens[0], parse(tokens[2:]))\n",
+   "solution": "def parse(tokens):\n    pos = 0\n\n    def term():\n        nonlocal pos\n        node = tokens[pos]\n        pos += 1\n        while pos < len(tokens) and tokens[pos] in (\"*\", \"/\"):\n            op = tokens[pos]\n            right = tokens[pos + 1]\n            pos += 2\n            node = (op, node, right)\n        return node\n\n    node = term()\n    while pos < len(tokens):\n        op = tokens[pos]\n        pos += 1\n        node = (op, node, term())\n    return node\n",
+   "hint": {
+    "en": "Use two levels: `term()` reads a number followed by any `*`/`/` chain; the top level reads a term followed by any `+`/`-` chain. In both loops, fold with `node = (op, node, next_operand)` for left associativity.",
+    "es": "Usa dos niveles: `term()` lee un número seguido de cualquier cadena de `*`/`/`; el nivel superior lee un término seguido de cualquier cadena de `+`/`-`. En ambos ciclos acumula con `node = (op, node, siguiente_operando)` para lograr asociatividad por la izquierda."
+   },
+   "tests": [
+    [
+     "parse([1, \"+\", 2, \"*\", 3])",
+     "(\"+\", 1, (\"*\", 2, 3))"
+    ],
+    [
+     "parse([8, \"-\", 4, \"-\", 2])",
+     "(\"-\", (\"-\", 8, 4), 2)"
+    ],
+    [
+     "parse([2, \"*\", 3, \"+\", 4, \"*\", 5])",
+     "(\"+\", (\"*\", 2, 3), (\"*\", 4, 5))"
+    ],
+    [
+     "parse([7])",
+     "7"
+    ],
+    [
+     "parse([20, \"/\", 2, \"/\", 5])",
+     "(\"/\", (\"/\", 20, 2), 5)"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-count-parse-trees",
+   "title": {
+    "en": "Count the parse trees",
+    "es": "Cuenta los árboles de análisis"
+   },
+   "prompt": {
+    "en": "The ambiguous grammar `E -> E op E | NUMBER` allows many trees for an expression with `n` binary operators. Write `count_trees(n)` returning how many: the operator at the root splits the operators into a left part with `k` and a right part with `n - 1 - k`. `count_trees(0)` is `1` and `count_trees(3)` is `5`.",
+    "es": "La gramática ambigua `E -> E op E | NUMBER` permite muchos árboles para una expresión con `n` operadores binarios. Escribe `count_trees(n)` que devuelva cuántos: el operador de la raíz divide a los operadores en una parte izquierda con `k` y una derecha con `n - 1 - k`. `count_trees(0)` es `1` y `count_trees(3)` es `5`."
+   },
+   "starter": "def count_trees(n):\n    # TODO: a guess that only works for tiny n\n    return n if n > 0 else 1\n",
+   "solution": "def count_trees(n):\n    counts = [1]\n    for m in range(1, n + 1):\n        counts.append(sum(counts[k] * counts[m - 1 - k] for k in range(m)))\n    return counts[n]\n",
+   "hint": {
+    "en": "Build a list where `counts[m]` is the sum over `k` of `counts[k] * counts[m - 1 - k]`. These are the Catalan numbers 1, 1, 2, 5, 14, ...",
+    "es": "Construye una lista donde `counts[m]` sea la suma sobre `k` de `counts[k] * counts[m - 1 - k]`. Son los números de Catalan 1, 1, 2, 5, 14, ..."
+   },
+   "tests": [
+    [
+     "count_trees(0)",
+     "1"
+    ],
+    [
+     "count_trees(1)",
+     "1"
+    ],
+    [
+     "count_trees(2)",
+     "2"
+    ],
+    [
+     "count_trees(3)",
+     "5"
+    ],
+    [
+     "count_trees(10)",
+     "16796"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-first-paren-error",
+   "title": {
+    "en": "Find the first bracket error",
+    "es": "Encuentra el primer error de paréntesis"
+   },
+   "prompt": {
+    "en": "Write `first_error(tokens)` for a list of tokens. Return the index of the first `)` that has no matching `(`; if every `)` matches but some `(` is never closed, return `len(tokens)` (the error is found at end of input); if everything balances, return `-1`. Example: `first_error([\"(\", \"a\", \")\", \")\"])` is `3`.",
+    "es": "Escribe `first_error(tokens)` para una lista de tokens. Devuelve el índice del primer `)` que no tiene un `(` correspondiente; si todos los `)` tienen pareja pero algún `(` nunca se cierra, devuelve `len(tokens)` (el error aparece al final de la entrada); si todo está balanceado, devuelve `-1`. Ejemplo: `first_error([\"(\", \"a\", \")\", \")\"])` es `3`."
+   },
+   "starter": "def first_error(tokens):\n    # TODO: compares totals, so it cannot say WHERE the error is\n    return -1 if tokens.count(\"(\") == tokens.count(\")\") else 0\n",
+   "solution": "def first_error(tokens):\n    depth = 0\n    for i, tok in enumerate(tokens):\n        if tok == \"(\":\n            depth += 1\n        elif tok == \")\":\n            if depth == 0:\n                return i\n            depth -= 1\n    return len(tokens) if depth else -1\n",
+   "hint": {
+    "en": "Keep a depth counter. Increase it on `(`, and on `)` check whether it is already 0 (unmatched) before decreasing it. After the loop, a positive depth means an unclosed `(`.",
+    "es": "Lleva un contador de profundidad. Auméntalo con `(`, y con `)` revisa si ya vale 0 (sin pareja) antes de disminuirlo. Después del ciclo, una profundidad positiva significa un `(` sin cerrar."
+   },
+   "tests": [
+    [
+     "first_error([\"(\", \"a\", \")\", \")\"])",
+     "3"
+    ],
+    [
+     "first_error([\"(\", \"(\", \"x\", \")\"])",
+     "4"
+    ],
+    [
+     "first_error([\"a\", \"+\", \"b\"])",
+     "-1"
+    ],
+    [
+     "first_error([\")\", \"(\"])",
+     "0"
+    ],
+    [
+     "first_error([\"(\", \"(\", \")\", \")\", \")\"])",
+     "4"
+    ]
+   ]
+  }
+ ],
+ "cmp-semantics": [
+  {
+   "id": "cmp-env-lookup",
+   "title": {
+    "en": "Resolve a variable through nested environments",
+    "es": "Resuelve una variable en entornos anidados"
+   },
+   "prompt": {
+    "en": "An environment is a dict `{\"vars\": {...}, \"parent\": env_or_None}`. Write `lookup(env, name)` that returns the value of `name` from the innermost environment that defines it, walking `parent` links outward. If no environment defines it, return the string `\"undefined\"`.",
+    "es": "Un entorno es un diccionario `{\"vars\": {...}, \"parent\": entorno_o_None}`. Escribe `lookup(env, name)` que devuelva el valor de `name` desde el entorno más interno que lo define, siguiendo los enlaces `parent` hacia afuera. Si ningún entorno lo define, devuelve la cadena `\"undefined\"`."
+   },
+   "starter": "def lookup(env, name):\n    # TODO: only looks in the innermost scope\n    return env[\"vars\"].get(name, \"undefined\")\n",
+   "solution": "def lookup(env, name):\n    while env is not None:\n        if name in env[\"vars\"]:\n            return env[\"vars\"][name]\n        env = env[\"parent\"]\n    return \"undefined\"\n",
+   "hint": {
+    "en": "Loop while `env` is not `None`: check `env[\"vars\"]`, otherwise move to `env[\"parent\"]`.",
+    "es": "Repite mientras `env` no sea `None`: revisa `env[\"vars\"]` y, si no está, pasa a `env[\"parent\"]`."
+   },
+   "tests": [
+    [
+     "lookup({\"vars\": {\"x\": 1}, \"parent\": None}, \"x\")",
+     "1"
+    ],
+    [
+     "lookup({\"vars\": {\"y\": 2}, \"parent\": {\"vars\": {\"x\": 1}, \"parent\": None}}, \"x\")",
+     "1"
+    ],
+    [
+     "lookup({\"vars\": {\"x\": 10}, \"parent\": {\"vars\": {\"x\": 1}, \"parent\": None}}, \"x\")",
+     "10"
+    ],
+    [
+     "lookup({\"vars\": {}, \"parent\": {\"vars\": {}, \"parent\": {\"vars\": {\"z\": 3}, \"parent\": None}}}, \"z\")",
+     "3"
+    ],
+    [
+     "lookup({\"vars\": {\"a\": 0}, \"parent\": None}, \"b\")",
+     "\"undefined\""
+    ]
+   ]
+  },
+  {
+   "id": "cmp-eval-let",
+   "title": {
+    "en": "Evaluate expressions with let",
+    "es": "Evalúa expresiones con let"
+   },
+   "prompt": {
+    "en": "Write `evaluate(node, env)` for tuple ASTs: `(\"num\", n)`, `(\"var\", name)`, `(\"+\", a, b)`, `(\"*\", a, b)` and `(\"let\", name, value_expr, body_expr)`, which evaluates `value_expr`, binds it to `name` and evaluates `body_expr` in that extended scope without changing `env`. Example: `evaluate((\"let\", \"x\", (\"num\", 5), (\"*\", (\"var\", \"x\"), (\"var\", \"x\"))), {})` is `25`.",
+    "es": "Escribe `evaluate(node, env)` para AST en tuplas: `(\"num\", n)`, `(\"var\", name)`, `(\"+\", a, b)`, `(\"*\", a, b)` y `(\"let\", name, value_expr, body_expr)`, que evalúa `value_expr`, lo enlaza a `name` y evalúa `body_expr` en ese alcance extendido sin cambiar `env`. Ejemplo: `evaluate((\"let\", \"x\", (\"num\", 5), (\"*\", (\"var\", \"x\"), (\"var\", \"x\"))), {})` es `25`."
+   },
+   "starter": "def evaluate(node, env):\n    kind = node[0]\n    if kind == \"num\":\n        return node[1]\n    if kind == \"var\":\n        return env[node[1]]\n    if kind == \"+\":\n        return evaluate(node[1], env) + evaluate(node[2], env)\n    if kind == \"*\":\n        return evaluate(node[1], env) * evaluate(node[2], env)\n    # TODO: let is not handled\n    return None\n",
+   "solution": "def evaluate(node, env):\n    kind = node[0]\n    if kind == \"num\":\n        return node[1]\n    if kind == \"var\":\n        return env[node[1]]\n    if kind == \"+\":\n        return evaluate(node[1], env) + evaluate(node[2], env)\n    if kind == \"*\":\n        return evaluate(node[1], env) * evaluate(node[2], env)\n    _, name, value, body = node\n    inner = dict(env)\n    inner[name] = evaluate(value, env)\n    return evaluate(body, inner)\n",
+   "hint": {
+    "en": "For `let`, evaluate the value in the current `env`, then make a copy `inner = dict(env)`, set `inner[name]` and evaluate the body with `inner`. Copying keeps the outer scope unchanged, so shadowing works.",
+    "es": "Para `let`, evalúa el valor en el `env` actual, luego haz una copia `inner = dict(env)`, asigna `inner[name]` y evalúa el cuerpo con `inner`. Copiar deja intacto el alcance exterior, así que el ocultamiento funciona."
+   },
+   "tests": [
+    [
+     "evaluate((\"let\", \"x\", (\"num\", 5), (\"*\", (\"var\", \"x\"), (\"var\", \"x\"))), {})",
+     "25"
+    ],
+    [
+     "evaluate((\"+\", (\"var\", \"a\"), (\"num\", 1)), {\"a\": 41})",
+     "42"
+    ],
+    [
+     "evaluate((\"let\", \"x\", (\"num\", 2), (\"let\", \"x\", (\"+\", (\"var\", \"x\"), (\"num\", 1)), (\"var\", \"x\"))), {})",
+     "3"
+    ],
+    [
+     "evaluate((\"+\", (\"let\", \"y\", (\"num\", 10), (\"var\", \"y\")), (\"var\", \"y\")), {\"y\": 1})",
+     "11"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-type-of",
+   "title": {
+    "en": "A tiny type checker",
+    "es": "Un pequeño verificador de tipos"
+   },
+   "prompt": {
+    "en": "Write `type_of(expr)` for tuple expressions: Python `bool` values have type `\"bool\"`, `int` values (that are not bools) have type `\"int\"`, `(\"+\", a, b)` and `(\"*\", a, b)` need two ints and give `\"int\"`, `(\"<\", a, b)` needs two ints and gives `\"bool\"`, `(\"and\", a, b)` needs two bools and gives `\"bool\"`. If any rule is broken anywhere, return `\"error\"`.",
+    "es": "Escribe `type_of(expr)` para expresiones en tuplas: los valores `bool` de Python tienen tipo `\"bool\"`, los valores `int` (que no son bool) tienen tipo `\"int\"`, `(\"+\", a, b)` y `(\"*\", a, b)` necesitan dos enteros y dan `\"int\"`, `(\"<\", a, b)` necesita dos enteros y da `\"bool\"`, `(\"and\", a, b)` necesita dos bool y da `\"bool\"`. Si alguna regla se rompe en cualquier parte, devuelve `\"error\"`."
+   },
+   "starter": "def type_of(expr):\n    # TODO: trusts every operator without checking operands\n    if isinstance(expr, tuple):\n        return \"bool\" if expr[0] in (\"<\", \"and\") else \"int\"\n    return \"bool\" if isinstance(expr, bool) else \"int\"\n",
+   "solution": "def type_of(expr):\n    if isinstance(expr, bool):\n        return \"bool\"\n    if isinstance(expr, int):\n        return \"int\"\n    op, a, b = expr\n    ta, tb = type_of(a), type_of(b)\n    rules = {\"+\": (\"int\", \"int\"), \"*\": (\"int\", \"int\"), \"<\": (\"int\", \"bool\"), \"and\": (\"bool\", \"bool\")}\n    need, result = rules[op]\n    if ta == need and tb == need:\n        return result\n    return \"error\"\n",
+   "hint": {
+    "en": "Check `bool` before `int`, because in Python `True` is also an `int`. For an operator, compute both operand types recursively; an `\"error\"` below automatically fails the comparison with the needed type.",
+    "es": "Revisa `bool` antes que `int`, porque en Python `True` también es un `int`. Para un operador, calcula de forma recursiva los tipos de ambos operandos; un `\"error\"` más abajo hace fallar automáticamente la comparación con el tipo necesario."
+   },
+   "tests": [
+    [
+     "type_of((\"+\", 1, (\"*\", 2, 3)))",
+     "\"int\""
+    ],
+    [
+     "type_of((\"and\", (\"<\", 1, 2), True))",
+     "\"bool\""
+    ],
+    [
+     "type_of((\"+\", 1, True))",
+     "\"error\""
+    ],
+    [
+     "type_of((\"and\", 1, True))",
+     "\"error\""
+    ],
+    [
+     "type_of((\"<\", (\"+\", 1, (\"<\", 2, 3)), 4))",
+     "\"error\""
+    ],
+    [
+     "type_of(False)",
+     "\"bool\""
+    ]
+   ]
+  },
+  {
+   "id": "cmp-trunc-div",
+   "title": {
+    "en": "C-style integer division",
+    "es": "División entera al estilo de C"
+   },
+   "prompt": {
+    "en": "Mini wants C semantics for integer division: the quotient rounds toward zero and the remainder has the sign of the dividend, so `a == q * b + r` still holds. Write `c_divmod(a, b)` returning `(q, r)` for non-zero `b`. Example: `c_divmod(-7, 2)` is `(-3, -1)` while Python's `divmod(-7, 2)` is `(-4, 1)`.",
+    "es": "Mini quiere la semántica de C para la división entera: el cociente se redondea hacia cero y el residuo tiene el signo del dividendo, así que `a == q * b + r` se sigue cumpliendo. Escribe `c_divmod(a, b)` que devuelva `(q, r)` para `b` distinto de cero. Ejemplo: `c_divmod(-7, 2)` es `(-3, -1)`, mientras que `divmod(-7, 2)` de Python es `(-4, 1)`."
+   },
+   "starter": "def c_divmod(a, b):\n    # TODO: this is Python's floor division, not C's\n    return (a // b, a % b)\n",
+   "solution": "def c_divmod(a, b):\n    q = abs(a) // abs(b)\n    if (a < 0) != (b < 0):\n        q = -q\n    return (q, a - q * b)\n",
+   "hint": {
+    "en": "Divide the absolute values, make the quotient negative when exactly one operand is negative, and compute the remainder as `a - q * b`.",
+    "es": "Divide los valores absolutos, haz negativo el cociente cuando exactamente uno de los operandos es negativo, y calcula el residuo como `a - q * b`."
+   },
+   "tests": [
+    [
+     "c_divmod(7, 2)",
+     "(3, 1)"
+    ],
+    [
+     "c_divmod(-7, 2)",
+     "(-3, -1)"
+    ],
+    [
+     "c_divmod(7, -2)",
+     "(-3, 1)"
+    ],
+    [
+     "c_divmod(-7, -2)",
+     "(3, -1)"
+    ],
+    [
+     "c_divmod(-6, 3)",
+     "(-2, 0)"
+    ]
+   ]
+  }
+ ],
+ "cmp-codegen": [
+  {
+   "id": "cmp-constant-fold",
+   "title": {
+    "en": "Constant-fold an expression tree",
+    "es": "Pliega las constantes de un árbol de expresión"
+   },
+   "prompt": {
+    "en": "A tree is an `int`, a variable name (`str`) or a tuple `(op, left, right)` with `op` in `\"+\"`, `\"-\"`, `\"*\"`. Write `fold(tree)` that replaces every subtree whose operands are both constants by its value and leaves the rest. Example: `fold((\"+\", \"x\", (\"*\", 2, 3)))` is `(\"+\", \"x\", 6)`.",
+    "es": "Un árbol es un `int`, un nombre de variable (`str`) o una tupla `(op, left, right)` con `op` en `\"+\"`, `\"-\"`, `\"*\"`. Escribe `fold(tree)` que reemplace cada subárbol cuyos operandos sean ambos constantes por su valor y deje el resto igual. Ejemplo: `fold((\"+\", \"x\", (\"*\", 2, 3)))` es `(\"+\", \"x\", 6)`."
+   },
+   "starter": "def fold(tree):\n    # TODO: only folds the top node, never looks inside\n    if isinstance(tree, tuple) and isinstance(tree[1], int) and isinstance(tree[2], int):\n        return eval(f\"{tree[1]} {tree[0]} {tree[2]}\")\n    return tree\n",
+   "solution": "def fold(tree):\n    if not isinstance(tree, tuple):\n        return tree\n    op, left, right = tree[0], fold(tree[1]), fold(tree[2])\n    if isinstance(left, int) and isinstance(right, int):\n        return {\"+\": left + right, \"-\": left - right, \"*\": left * right}[op]\n    return (op, left, right)\n",
+   "hint": {
+    "en": "Fold the children first (recursively), then check whether both folded children are ints. That order lets constants bubble up through several levels.",
+    "es": "Pliega primero los hijos (de forma recursiva) y luego revisa si ambos hijos ya plegados son enteros. Ese orden permite que las constantes suban por varios niveles."
+   },
+   "tests": [
+    [
+     "fold((\"+\", \"x\", (\"*\", 2, 3)))",
+     "(\"+\", \"x\", 6)"
+    ],
+    [
+     "fold((\"-\", (\"*\", 4, 5), (\"+\", 1, 1)))",
+     "18"
+    ],
+    [
+     "fold((\"*\", (\"+\", \"a\", 0), (\"-\", 10, 7)))",
+     "(\"*\", (\"+\", \"a\", 0), 3)"
+    ],
+    [
+     "fold(\"y\")",
+     "\"y\""
+    ],
+    [
+     "fold((\"+\", (\"+\", 1, (\"+\", 2, 3)), \"z\"))",
+     "(\"+\", 6, \"z\")"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-run-bytecode",
+   "title": {
+    "en": "Run a tiny stack bytecode",
+    "es": "Ejecuta un pequeño bytecode de pila"
+   },
+   "prompt": {
+    "en": "Write `run(code)` for a list of instructions: `(\"PUSH\", n)`, `(\"ADD\",)`, `(\"SUB\",)`, `(\"MUL\",)`, `(\"DUP\",)` (push a copy of the top) and `(\"SWAP\",)` (exchange the top two). Binary operators pop the right operand first. Return the final stack as a list (bottom first). Example: `run([(\"PUSH\", 10), (\"PUSH\", 3), (\"SUB\",)])` is `[7]`.",
+    "es": "Escribe `run(code)` para una lista de instrucciones: `(\"PUSH\", n)`, `(\"ADD\",)`, `(\"SUB\",)`, `(\"MUL\",)`, `(\"DUP\",)` (apila una copia del tope) y `(\"SWAP\",)` (intercambia los dos de arriba). Los operadores binarios sacan primero el operando derecho. Devuelve la pila final como lista (el fondo primero). Ejemplo: `run([(\"PUSH\", 10), (\"PUSH\", 3), (\"SUB\",)])` es `[7]`."
+   },
+   "starter": "def run(code):\n    stack = []\n    for ins in code:\n        if ins[0] == \"PUSH\":\n            stack.append(ins[1])\n        else:\n            # TODO: operand order is wrong and DUP/SWAP are missing\n            a, b = stack.pop(), stack.pop()\n            stack.append(a + b if ins[0] == \"ADD\" else a - b if ins[0] == \"SUB\" else a * b)\n    return stack\n",
+   "solution": "def run(code):\n    stack = []\n    for ins in code:\n        op = ins[0]\n        if op == \"PUSH\":\n            stack.append(ins[1])\n        elif op == \"DUP\":\n            stack.append(stack[-1])\n        elif op == \"SWAP\":\n            stack[-1], stack[-2] = stack[-2], stack[-1]\n        else:\n            b, a = stack.pop(), stack.pop()\n            stack.append(a + b if op == \"ADD\" else a - b if op == \"SUB\" else a * b)\n    return stack\n",
+   "hint": {
+    "en": "For `a - b` the top of the stack is `b`: write `b, a = stack.pop(), stack.pop()`. `DUP` appends `stack[-1]`; `SWAP` exchanges `stack[-1]` and `stack[-2]`.",
+    "es": "En `a - b` el tope de la pila es `b`: escribe `b, a = stack.pop(), stack.pop()`. `DUP` agrega `stack[-1]`; `SWAP` intercambia `stack[-1]` y `stack[-2]`."
+   },
+   "tests": [
+    [
+     "run([(\"PUSH\", 10), (\"PUSH\", 3), (\"SUB\",)])",
+     "[7]"
+    ],
+    [
+     "run([(\"PUSH\", 6), (\"DUP\",), (\"MUL\",)])",
+     "[36]"
+    ],
+    [
+     "run([(\"PUSH\", 2), (\"PUSH\", 9), (\"SWAP\",), (\"SUB\",)])",
+     "[7]"
+    ],
+    [
+     "run([(\"PUSH\", 1), (\"PUSH\", 2), (\"PUSH\", 3), (\"ADD\",)])",
+     "[1, 5]"
+    ],
+    [
+     "run([])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-compile-postfix",
+   "title": {
+    "en": "Compile an expression to stack code",
+    "es": "Compila una expresión a código de pila"
+   },
+   "prompt": {
+    "en": "Write `compile_expr(tree)` that turns a tree (an `int`, a variable name `str`, or `(op, left, right)` with `op` in `\"+\"`, `\"-\"`, `\"*\"`) into a list of instructions: `(\"PUSH\", n)` for numbers, `(\"LOAD\", name)` for variables, and `(\"ADD\",)`, `(\"SUB\",)`, `(\"MUL\",)` for operators, in postfix order. Example: `compile_expr((\"-\", \"x\", 1))` is `[(\"LOAD\", \"x\"), (\"PUSH\", 1), (\"SUB\",)]`.",
+    "es": "Escribe `compile_expr(tree)` que convierta un árbol (un `int`, un nombre de variable `str`, o `(op, left, right)` con `op` en `\"+\"`, `\"-\"`, `\"*\"`) en una lista de instrucciones: `(\"PUSH\", n)` para números, `(\"LOAD\", name)` para variables, y `(\"ADD\",)`, `(\"SUB\",)`, `(\"MUL\",)` para operadores, en orden posfijo. Ejemplo: `compile_expr((\"-\", \"x\", 1))` es `[(\"LOAD\", \"x\"), (\"PUSH\", 1), (\"SUB\",)]`."
+   },
+   "starter": "def compile_expr(tree):\n    # TODO: emits the operator BEFORE its operands (prefix order)\n    if isinstance(tree, int):\n        return [(\"PUSH\", tree)]\n    if isinstance(tree, str):\n        return [(\"LOAD\", tree)]\n    name = {\"+\": \"ADD\", \"-\": \"SUB\", \"*\": \"MUL\"}[tree[0]]\n    return [(name,)] + compile_expr(tree[1]) + compile_expr(tree[2])\n",
+   "solution": "def compile_expr(tree):\n    if isinstance(tree, int):\n        return [(\"PUSH\", tree)]\n    if isinstance(tree, str):\n        return [(\"LOAD\", tree)]\n    name = {\"+\": \"ADD\", \"-\": \"SUB\", \"*\": \"MUL\"}[tree[0]]\n    return compile_expr(tree[1]) + compile_expr(tree[2]) + [(name,)]\n",
+   "hint": {
+    "en": "A stack machine needs both operands on the stack before the operator runs: emit the code for the left child, then the right child, then the operator.",
+    "es": "Una máquina de pila necesita ambos operandos en la pila antes de que se ejecute el operador: emite el código del hijo izquierdo, luego el del derecho y después el operador."
+   },
+   "tests": [
+    [
+     "compile_expr((\"-\", \"x\", 1))",
+     "[(\"LOAD\", \"x\"), (\"PUSH\", 1), (\"SUB\",)]"
+    ],
+    [
+     "compile_expr((\"+\", 2, (\"*\", 3, \"y\")))",
+     "[(\"PUSH\", 2), (\"PUSH\", 3), (\"LOAD\", \"y\"), (\"MUL\",), (\"ADD\",)]"
+    ],
+    [
+     "compile_expr(7)",
+     "[(\"PUSH\", 7)]"
+    ],
+    [
+     "compile_expr((\"*\", (\"-\", \"a\", \"b\"), \"a\"))",
+     "[(\"LOAD\", \"a\"), (\"LOAD\", \"b\"), (\"SUB\",), (\"LOAD\", \"a\"), (\"MUL\",)]"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-mark-phase",
+   "title": {
+    "en": "The mark phase of a garbage collector",
+    "es": "La fase de marcado de un recolector de basura"
+   },
+   "prompt": {
+    "en": "The heap is a dict `refs` mapping each object name to the list of objects it points to. Write `garbage(roots, refs)` that returns the sorted list of objects NOT reachable from any root (directly or through other objects). Cycles must not loop forever. Example: `garbage([\"a\"], {\"a\": [\"b\"], \"b\": [], \"c\": [\"c\"]})` is `[\"c\"]`.",
+    "es": "El montículo es un diccionario `refs` que asocia cada nombre de objeto con la lista de objetos a los que apunta. Escribe `garbage(roots, refs)` que devuelva la lista ordenada de objetos NO alcanzables desde ninguna raíz (directamente o a través de otros objetos). Los ciclos no deben repetirse para siempre. Ejemplo: `garbage([\"a\"], {\"a\": [\"b\"], \"b\": [], \"c\": [\"c\"]})` es `[\"c\"]`."
+   },
+   "starter": "def garbage(roots, refs):\n    # TODO: only roots count as live; objects they point to are lost\n    return sorted(name for name in refs if name not in roots)\n",
+   "solution": "def garbage(roots, refs):\n    marked, stack = set(), list(roots)\n    while stack:\n        name = stack.pop()\n        if name not in marked:\n            marked.add(name)\n            stack.extend(refs.get(name, []))\n    return sorted(name for name in refs if name not in marked)\n",
+   "hint": {
+    "en": "Do a depth-first traversal from the roots with an explicit stack and a `marked` set; skip names already marked so cycles terminate. Everything in `refs` that is not marked is garbage.",
+    "es": "Haz un recorrido en profundidad desde las raíces con una pila explícita y un conjunto `marked`; salta los nombres ya marcados para que los ciclos terminen. Todo lo que esté en `refs` sin marcar es basura."
+   },
+   "tests": [
+    [
+     "garbage([\"a\"], {\"a\": [\"b\"], \"b\": [], \"c\": [\"c\"]})",
+     "[\"c\"]"
+    ],
+    [
+     "garbage([\"root\"], {\"root\": [\"x\"], \"x\": [\"y\"], \"y\": [\"x\"], \"z\": [\"x\"]})",
+     "[\"z\"]"
+    ],
+    [
+     "garbage([], {\"p\": [\"q\"], \"q\": [\"p\"]})",
+     "[\"p\", \"q\"]"
+    ],
+    [
+     "garbage([\"a\", \"d\"], {\"a\": [], \"b\": [\"a\"], \"c\": [], \"d\": [\"c\"]})",
+     "[\"b\"]"
+    ]
+   ]
+  }
  ]
 }

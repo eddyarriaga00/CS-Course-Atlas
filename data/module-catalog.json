@@ -24,7 +24,8 @@
   "os",
   "architecture",
   "linear-algebra",
-  "statistics"
+  "statistics",
+  "compilers"
  ],
  "sequence": [
   "python-first-programs",
@@ -154,7 +155,11 @@
   "st-probability",
   "st-distributions",
   "st-inference",
-  "st-testing"
+  "st-testing",
+  "cmp-lexing",
+  "cmp-parsing",
+  "cmp-semantics",
+  "cmp-codegen"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -284,7 +289,11 @@
   "st-probability": "statistics",
   "st-distributions": "statistics",
   "st-inference": "statistics",
-  "st-testing": "statistics"
+  "st-testing": "statistics",
+  "cmp-lexing": "compilers",
+  "cmp-parsing": "compilers",
+  "cmp-semantics": "compilers",
+  "cmp-codegen": "compilers"
  },
  "modules": [
   {
@@ -2456,6 +2465,74 @@
    "es": {
     "title": "Pruebas de hipótesis y experimentos",
     "description": "Decide si una diferencia es real: hipótesis nula y alternativa y lo que un valor p significa y lo que no, pruebas de permutación para tiempos de benchmark, pruebas A/B de dos tasas de conversión con la prueba z de dos proporciones, errores de tipo I y II, potencia, comparaciones múltiples y espiar resultados antes de tiempo, e inferencia en regresión con la diferencia entre correlación y causalidad, todo con fórmulas exactas y simulaciones con semilla en Python."
+   }
+  },
+  {
+   "id": "cmp-lexing",
+   "title": "From Text to Tokens",
+   "description": "How a compiler or interpreter is organised (front end, middle and back end; compiler vs interpreter vs JIT) and its first stage: tokens and lexemes, a hand-written lexer with line and column positions, regular expressions and finite automata for tokens, and lexical errors with helpful messages.",
+   "difficulty": "advanced",
+   "topics": [
+    "The Compiler Pipeline",
+    "Tokens and Lexemes",
+    "Writing a Lexer by Hand",
+    "Regular Expressions and Finite Automata",
+    "Lexical Errors"
+   ],
+   "es": {
+    "title": "Del texto a los tokens",
+    "description": "Cómo se organiza un compilador o intérprete (front end, etapa intermedia y back end; compilador vs intérprete vs JIT) y su primera etapa: tokens y lexemas, un analizador léxico escrito a mano con línea y columna, expresiones regulares y autómatas finitos para tokens, y errores léxicos con mensajes útiles."
+   }
+  },
+  {
+   "id": "cmp-parsing",
+   "title": "Parsing",
+   "description": "Turn tokens into structure: grammars written in BNF, ambiguity and how precedence and associativity remove it, recursive-descent parsers that build an abstract syntax tree, Pratt parsing with binding powers, and syntax errors with panic-mode recovery.",
+   "difficulty": "advanced",
+   "topics": [
+    "Grammars and BNF",
+    "Precedence and Associativity",
+    "Recursive Descent and ASTs",
+    "Pratt Parsing",
+    "Syntax Errors and Recovery"
+   ],
+   "es": {
+    "title": "Análisis sintáctico",
+    "description": "Convierte tokens en estructura: gramáticas escritas en BNF, la ambigüedad y cómo la eliminan la precedencia y la asociatividad, analizadores de descenso recursivo que construyen un árbol de sintaxis abstracta, el análisis de Pratt con poderes de enlace, y los errores de sintaxis con recuperación en modo pánico."
+   }
+  },
+  {
+   "id": "cmp-semantics",
+   "title": "Meaning and Interpretation",
+   "description": "Give the syntax tree a meaning: a tree-walking interpreter, environments for nested scopes and closures, symbol tables and a resolver pass for names, a tiny static type checker, and the runtime errors and semantic choices (short-circuiting, integer division, overflow) every language must define.",
+   "difficulty": "advanced",
+   "topics": [
+    "Tree-Walking Interpreters",
+    "Environments and Closures",
+    "Symbol Tables and Name Resolution",
+    "Type Checking",
+    "Runtime Errors and Semantics"
+   ],
+   "es": {
+    "title": "Significado e interpretación",
+    "description": "Dale significado al árbol sintáctico: un intérprete que recorre el árbol, entornos para alcances anidados y closures, tablas de símbolos y una pasada de resolución de nombres, un pequeño verificador de tipos estático, y los errores en tiempo de ejecución y las decisiones semánticas (cortocircuito, división entera, desbordamiento) que todo lenguaje debe definir."
+   }
+  },
+  {
+   "id": "cmp-codegen",
+   "title": "Code Generation and Optimisation",
+   "description": "Compile instead of interpret: three-address code as an intermediate representation, a stack-based bytecode with its virtual machine, constant folding and dead-code elimination, register allocation and RISC-V style output for real machines, and garbage collection with reference counting and mark-and-sweep.",
+   "difficulty": "advanced",
+   "topics": [
+    "Intermediate Representations",
+    "Bytecode and Virtual Machines",
+    "Constant Folding and Dead Code",
+    "Targeting Real Machines",
+    "Garbage Collection"
+   ],
+   "es": {
+    "title": "Generación de código y optimización",
+    "description": "Compila en lugar de interpretar: código de tres direcciones como representación intermedia, un bytecode basado en pila con su máquina virtual, plegado de constantes y eliminación de código muerto, asignación de registros y salida al estilo RISC-V para máquinas reales, y recolección de basura con conteo de referencias y marcado y barrido."
    }
   }
  ]

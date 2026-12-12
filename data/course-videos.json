@@ -160,6 +160,12 @@
    "type": "playlist",
    "title": "Statistics Fundamentals",
    "channel": "StatQuest with Josh Starmer"
+  },
+  "compilers": {
+   "id": "Q2UDHY5as90",
+   "type": "video",
+   "title": "Creating Your Own Programming Language - Computerphile",
+   "channel": "Computerphile"
   }
  },
  "modules": {
@@ -5476,6 +5482,130 @@
      "type": "video",
      "title": "Correlation Doesn't Equal Causation: Crash Course Statistics #8",
      "channel": "CrashCourse"
+    }
+   }
+  },
+  "cmp-lexing": {
+   "series": {
+    "id": "Q2UDHY5as90",
+    "type": "video",
+    "title": "Creating Your Own Programming Language - Computerphile",
+    "channel": "Computerphile"
+   },
+   "topics": {
+    "The Compiler Pipeline": {
+     "id": "d7KHAVaX_Rs",
+     "type": "video",
+     "title": "Just In Time (JIT) Compilers - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Tokens and Lexemes": {
+     "id": "cxNlb2GTKIc",
+     "type": "video",
+     "title": "Compilation – Why learn about compilers?",
+     "channel": "Computer Science Lessons"
+    },
+    "Writing a Lexer by Hand": {
+     "id": "eF9qWbuQLuw",
+     "type": "video",
+     "title": "Parser and Lexer — How to Create a Compiler part 1/5 — Converting text into an Abstract Syntax Tree",
+     "channel": "Bisqwit"
+    },
+    "Regular Expressions and Finite Automata": {
+     "id": "528Jc3q86F8",
+     "type": "video",
+     "title": "Regular Expressions - Computerphile",
+     "channel": "Computerphile"
+    }
+   }
+  },
+  "cmp-parsing": {
+   "series": {
+    "id": "bxpc9Pp5pZM",
+    "type": "video",
+    "title": "Parsing Explained - Computerphile",
+    "channel": "Computerphile"
+   },
+   "topics": {
+    "Grammars and BNF": {
+     "id": "ENKT0Z3gldE",
+     "type": "video",
+     "title": "Grammars, parsing, and recursive descent",
+     "channel": "Kay Lack"
+    },
+    "Precedence and Associativity": {
+     "id": "jIxsH3E-Hjg",
+     "type": "video",
+     "title": "How to Handle Operator Precedence",
+     "channel": "Tsoding Daily"
+    },
+    "Recursive Descent and ASTs": {
+     "id": "8nBoVjEOCMI",
+     "type": "video",
+     "title": "Compilation - Part Three: Syntax Analysis",
+     "channel": "Computer Science Lessons"
+    },
+    "Pratt Parsing": {
+     "id": "0c8b7YfsBKs",
+     "type": "video",
+     "title": "This Simple Algorithm Powers Real Interpreters: Pratt Parsing",
+     "channel": "Core Dumped"
+    }
+   }
+  },
+  "cmp-semantics": {
+   "series": {
+    "id": "KieCF1myFj8",
+    "type": "video",
+    "title": "The Craft Behind Crafting Interpreters - Bob Nystrom",
+    "channel": "Handmade Cities"
+   },
+   "topics": {
+    "Tree-Walking Interpreters": {
+     "id": "Q2UDHY5as90",
+     "type": "video",
+     "title": "Creating Your Own Programming Language - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Environments and Closures": {
+     "id": "vKJpN5FAeF4",
+     "type": "video",
+     "title": "Closures Explained in 100 Seconds // Tricky JavaScript Interview Prep",
+     "channel": "Fireship"
+    },
+    "Type Checking": {
+     "id": "9gbZ_DlG7CY",
+     "type": "video",
+     "title": "Lecture 39: Type Checking",
+     "channel": "NPTEL IIT Kharagpur"
+    }
+   }
+  },
+  "cmp-codegen": {
+   "series": {
+    "id": "sm0QQO-WZlM",
+    "type": "video",
+    "title": "Compilers with Alex Aiken",
+    "channel": "CourseraVideos"
+   },
+   "topics": {
+    "Constant Folding and Dead Code": {
+     "id": "-14t6_yu-7w",
+     "type": "video",
+     "title": "The \"Trick\" that Compilers Use for Long Division - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Targeting Real Machines": {
+     "id": "8VsiYWW9r48",
+     "type": "video",
+     "title": "Machine Code Explained - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Garbage Collection": {
+     "id": "c32zXYAK7CI",
+     "type": "video",
+     "title": "Garbage Collection (Mark & Sweep) - Computerphile",
+     "channel": "Computerphile"
     }
    }
   }
