@@ -50,7 +50,8 @@ const CATEGORY_ROUTE_MAP = {
     c: '/c',
     cpp: '/cpp',
     backend: '/backend',
-    'software-engineering': '/software-engineering'
+    'software-engineering': '/software-engineering',
+    docker: '/docker'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -72,7 +73,8 @@ const CATEGORY_LABEL_MAP = {
     c: 'C Programming',
     cpp: 'C++',
     backend: 'Backend & APIs',
-    'software-engineering': 'Software Engineering'
+    'software-engineering': 'Software Engineering',
+    docker: 'Docker & Deployment'
 };
 
 const ROUTE_PAGES = [
@@ -264,6 +266,15 @@ const ROUTE_PAGES = [
         heading: 'Software Engineering',
         lead: 'Testing, debugging, clean design and teamwork.',
         moduleCategory: 'software-engineering'
+    },
+    {
+        route: '/docker',
+        filename: 'docker.html',
+        title: 'Docker & Deployment | CS Course Atlas',
+        description: 'Learn Docker and deployment with runnable Python models next to the real commands: containers versus VMs, images, docker run, registries and tags, the container lifecycle, Dockerfiles, layer caching, .dockerignore, multi-stage builds, security, volumes, networks, Docker Compose, secrets, healthchecks, CI/CD with GitHub Actions, rolling, blue-green and canary deployments, twelve-factor config, monitoring and platforms.',
+        heading: 'Docker & Deployment',
+        lead: 'Containers, Compose and shipping to production.',
+        moduleCategory: 'docker'
     },
     {
         route: '/flashcards',
@@ -530,7 +541,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

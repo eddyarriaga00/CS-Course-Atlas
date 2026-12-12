@@ -718,6 +718,30 @@ window.COURSE_CURRICULUM = {
           "se-teamwork"
         ]
       }
+    ],
+    "docker": [
+      {
+        "id": "dk-build",
+        "title": {
+          "en": "Build and Run Containers",
+          "es": "Construir y ejecutar contenedores"
+        },
+        "modules": [
+          "dk-containers",
+          "dk-dockerfiles"
+        ]
+      },
+      {
+        "id": "dk-ship",
+        "title": {
+          "en": "Compose and Ship",
+          "es": "Componer y publicar"
+        },
+        "modules": [
+          "dk-compose",
+          "dk-deploying"
+        ]
+      }
     ]
   },
   "modules": {
@@ -30524,6 +30548,1319 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Velocity is about 22, so 110 / 22 = 5, but the range of past sprints (20 to 24) gives 5 to 6. Forecasts should be ranges based on measured data, not guarantees.",
             "es": "La velocidad es de unos 22, así que 110 / 22 = 5, pero el rango de los sprints anteriores (20 a 24) da de 5 a 6. Los pronósticos deben ser rangos basados en datos medidos, no garantías."
+          }
+        }
+      ]
+    },
+    "dk-containers": {
+      "minutes": 95,
+      "prerequisites": [
+        "cli-permissions-env",
+        "be-production"
+      ],
+      "whyItMatters": {
+        "en": "Every backend you built so far ran because your laptop happened to have the right Python, the right libraries and the right settings. The day you hand it to a teammate or a server, something is different and it breaks. Containers fix that by shipping the app together with everything it needs, as one image that runs the same way everywhere. Docker is now the default way software is packaged, tested in CI and deployed, so reading and running containers is a basic skill for any developer.",
+        "es": "Todos los backends que has construido hasta ahora funcionaban porque tu laptop tenía justo la versión correcta de Python, las bibliotecas correctas y la configuración correcta. El día que se los pasas a un compañero o a un servidor, algo es distinto y se rompen. Los contenedores lo resuelven enviando la app junto con todo lo que necesita, como una sola imagen que se ejecuta igual en cualquier lugar. Docker es hoy la forma estándar de empaquetar software, probarlo en CI y desplegarlo, así que leer y ejecutar contenedores es una habilidad básica para cualquier desarrollador."
+      },
+      "objectives": {
+        "en": [
+          "Explain what problem containers solve and how they differ from virtual machines (shared kernel, size, start time).",
+          "Distinguish an image (read-only layers) from a container (a running instance with its own writable layer) and predict what is lost on `docker rm`.",
+          "Run, list, inspect, stop and remove containers with `docker run -d -p --name`, `ps`, `logs`, `exec`, `stop` and `rm`.",
+          "Read an image reference (registry, repository, tag, digest), explain the default `docker.io` and `latest`, and pin versions safely.",
+          "Trace the container lifecycle (created, running, paused, exited, removed), interpret exit codes 0, 1, 137 and 143, and choose a restart policy."
+        ],
+        "es": [
+          "Explicar qué problema resuelven los contenedores y en qué se diferencian de las máquinas virtuales (kernel compartido, tamaño, tiempo de arranque).",
+          "Distinguir una imagen (capas de solo lectura) de un contenedor (una instancia en ejecución con su propia capa escribible) y predecir qué se pierde con `docker rm`.",
+          "Ejecutar, listar, inspeccionar, detener y eliminar contenedores con `docker run -d -p --name`, `ps`, `logs`, `exec`, `stop` y `rm`.",
+          "Leer una referencia de imagen (registro, repositorio, etiqueta, digest), explicar los valores por defecto `docker.io` y `latest`, y fijar versiones de forma segura.",
+          "Seguir el ciclo de vida de un contenedor (creado, en ejecución, pausado, detenido, eliminado), interpretar los códigos de salida 0, 1, 137 y 143, y elegir una política de reinicio."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Running commands, environment variables and processes in a terminal (Command Line & Linux)",
+          "How an HTTP server listens on a port and is configured for production (Backend & APIs)"
+        ],
+        "es": [
+          "Ejecutar comandos, variables de entorno y procesos en una terminal (Línea de comandos y Linux)",
+          "Cómo un servidor HTTP escucha en un puerto y se configura para producción (Backend y APIs)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A container is a normal process isolated by the Linux kernel (namespaces and cgroups). It shares the host kernel, so it starts in about a second and weighs megabytes, while a VM boots a whole operating system.",
+          "An image is a read-only stack of layers; a container adds one thin writable layer on top. Anything written there disappears with `docker rm`, so rebuild the image to change code and use volumes for data.",
+          "`docker run -d -p 8080:80 --name web nginx:1.27` pulls the image if needed, starts it in the background and maps host port 8080 to port 80 inside. `docker ps`, `logs`, `exec` and `stop` do the rest.",
+          "An image reference is `registry/repository:tag@digest`. Without a registry Docker uses `docker.io`; without a tag it uses `latest`, which is just a name and can point to different builds on different days.",
+          "`docker stop` sends SIGTERM and, after 10 seconds, SIGKILL (exit code 137). Restart policies such as `on-failure` and `unless-stopped` bring crashed containers back, but never one you stopped on purpose."
+        ],
+        "es": [
+          "Un contenedor es un proceso normal aislado por el kernel de Linux (namespaces y cgroups). Comparte el kernel del host, así que arranca en un segundo y pesa megabytes, mientras que una VM arranca un sistema operativo completo.",
+          "Una imagen es una pila de capas de solo lectura; un contenedor le agrega encima una capa escribible delgada. Lo que se escriba ahí desaparece con `docker rm`, así que reconstruye la imagen para cambiar el código y usa volúmenes para los datos.",
+          "`docker run -d -p 8080:80 --name web nginx:1.27` descarga la imagen si hace falta, la inicia en segundo plano y conecta el puerto 8080 del host con el puerto 80 de adentro. `docker ps`, `logs`, `exec` y `stop` hacen el resto.",
+          "Una referencia de imagen es `registro/repositorio:etiqueta@digest`. Sin registro, Docker usa `docker.io`; sin etiqueta, usa `latest`, que es solo un nombre y puede apuntar a builds distintos en días distintos.",
+          "`docker stop` envía SIGTERM y, después de 10 segundos, SIGKILL (código de salida 137). Las políticas de reinicio como `on-failure` y `unless-stopped` levantan de nuevo los contenedores que fallan, pero nunca uno que detuviste a propósito."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Fixing a bug with `docker exec` inside a running container. The change lives only in that container's writable layer and vanishes on the next deploy; change the source and rebuild.",
+          "Deploying `myapp:latest` and assuming every server runs the same code. Tags move; pin a version tag or a digest.",
+          "Writing `-p 80:8080` when you meant `-p 8080:80`. The left side is the host port, the right side is the port the app listens on inside the container.",
+          "An app that listens on `127.0.0.1` inside the container. Port publishing forwards to the container's network interface, so the server must bind to `0.0.0.0`."
+        ],
+        "es": [
+          "Corregir un error con `docker exec` dentro de un contenedor en ejecución. El cambio vive solo en la capa escribible de ese contenedor y desaparece en el siguiente despliegue; cambia el código fuente y reconstruye.",
+          "Desplegar `myapp:latest` y suponer que todos los servidores ejecutan el mismo código. Las etiquetas se mueven; fija una etiqueta de versión o un digest.",
+          "Escribir `-p 80:8080` cuando querías `-p 8080:80`. El lado izquierdo es el puerto del host y el derecho es el puerto en el que escucha la app dentro del contenedor.",
+          "Una app que escucha en `127.0.0.1` dentro del contenedor. La publicación de puertos reenvía el tráfico a la interfaz de red del contenedor, así que el servidor debe escuchar en `0.0.0.0`."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: run `nginx:1.27-alpine` in the background on host port 8080, open it in a browser, read its logs, then stop and remove it. Write down each command and what `docker ps -a` shows after each step.",
+          "Core: start two containers from the same image, create a file in one with `docker exec`, and check with `docker container diff` that the other container and the image are unchanged.",
+          "Core: extend the `parse_ref` function from the main example so it also accepts a digest (`name@sha256:...`) and a registry with a port (`localhost:5000/tools:dev`). Test it on six references.",
+          "Stretch: add the `paused` state and `restart=unless-stopped` to the lifecycle model, and print a table of which commands are allowed in each state."
+        ],
+        "es": [
+          "Calentamiento: ejecuta `nginx:1.27-alpine` en segundo plano en el puerto 8080 del host, ábrelo en el navegador, lee sus registros y luego deténlo y elimínalo. Anota cada comando y lo que muestra `docker ps -a` después de cada paso.",
+          "Núcleo: inicia dos contenedores a partir de la misma imagen, crea un archivo en uno con `docker exec` y comprueba con `docker container diff` que el otro contenedor y la imagen no cambiaron.",
+          "Núcleo: amplía la función `parse_ref` del ejemplo principal para que acepte también un digest (`nombre@sha256:...`) y un registro con puerto (`localhost:5000/tools:dev`). Pruébala con seis referencias.",
+          "Extensión: agrega el estado `paused` y `restart=unless-stopped` al modelo del ciclo de vida, e imprime una tabla con los comandos permitidos en cada estado."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A teammate says \"just use a VM, it is the same thing.\" Name two concrete differences between a container and a virtual machine.",
+          "You edit a config file inside a running container, then run `docker rm -f` and `docker run` again. Is the edit still there? Why?",
+          "What exactly does `-p 8080:80` do, and why can you not start a second container with the same flag?",
+          "Why is deploying `myapp:latest` risky, and what should a deployment reference instead?"
+        ],
+        "es": [
+          "Un compañero dice \"usa una VM, es lo mismo\". Menciona dos diferencias concretas entre un contenedor y una máquina virtual.",
+          "Editas un archivo de configuración dentro de un contenedor en ejecución y luego ejecutas `docker rm -f` y `docker run` otra vez. ¿Sigue ahí el cambio? ¿Por qué?",
+          "¿Qué hace exactamente `-p 8080:80` y por qué no puedes iniciar un segundo contenedor con la misma opción?",
+          "¿Por qué es riesgoso desplegar `myapp:latest` y a qué debería hacer referencia un despliegue?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Why Containers",
+            "es": "Por qué contenedores"
+          },
+          "definition": {
+            "en": "A container packages an app with its runtime, libraries and settings and runs it as an isolated process that shares the host's kernel. Unlike a virtual machine it has no guest OS, so it is small and starts in about a second, and the same image behaves the same on a laptop, a CI runner and a server.",
+            "es": "Un contenedor empaqueta una app con su entorno de ejecución, bibliotecas y configuración, y la ejecuta como un proceso aislado que comparte el kernel del host. A diferencia de una máquina virtual no tiene sistema operativo invitado, así que es pequeño y arranca en un segundo, y la misma imagen se comporta igual en una laptop, en un runner de CI y en un servidor."
+          }
+        },
+        {
+          "term": {
+            "en": "Images and Containers",
+            "es": "Imágenes y contenedores"
+          },
+          "definition": {
+            "en": "An image is a read-only template made of stacked filesystem layers plus metadata (default command, environment, exposed ports). A container is a running (or stopped) instance of an image with its own thin writable layer; many containers can share one image, and their changes never modify it.",
+            "es": "Una imagen es una plantilla de solo lectura hecha de capas de sistema de archivos apiladas más metadatos (comando por defecto, entorno, puertos expuestos). Un contenedor es una instancia en ejecución (o detenida) de una imagen con su propia capa escribible delgada; muchos contenedores pueden compartir una imagen y sus cambios nunca la modifican."
+          }
+        },
+        {
+          "term": {
+            "en": "Running Containers",
+            "es": "Ejecutar contenedores"
+          },
+          "definition": {
+            "en": "`docker run` creates and starts a container: `-d` runs it in the background, `--name` names it, `-p host:container` publishes a port, `-e` sets environment variables and `--rm` deletes it on exit. `docker ps`, `logs`, `exec`, `stop` and `rm` list, inspect, enter, stop and delete containers.",
+            "es": "`docker run` crea e inicia un contenedor: `-d` lo ejecuta en segundo plano, `--name` le da nombre, `-p host:contenedor` publica un puerto, `-e` define variables de entorno y `--rm` lo borra al terminar. `docker ps`, `logs`, `exec`, `stop` y `rm` sirven para listar, inspeccionar, entrar, detener y borrar contenedores."
+          }
+        },
+        {
+          "term": {
+            "en": "Registries and Tags",
+            "es": "Registros y etiquetas"
+          },
+          "definition": {
+            "en": "A registry (Docker Hub, GitHub Container Registry, a cloud registry) stores images in repositories. A tag such as `1.27-alpine` is a movable name for one image; a digest (`sha256:...`) identifies exact content and never changes. Omitting the registry means `docker.io`, and omitting the tag means `latest`.",
+            "es": "Un registro (Docker Hub, GitHub Container Registry, un registro en la nube) guarda imágenes en repositorios. Una etiqueta como `1.27-alpine` es un nombre movible para una imagen; un digest (`sha256:...`) identifica el contenido exacto y nunca cambia. Si omites el registro se usa `docker.io`, y si omites la etiqueta se usa `latest`."
+          }
+        },
+        {
+          "term": {
+            "en": "The Container Lifecycle",
+            "es": "El ciclo de vida del contenedor"
+          },
+          "definition": {
+            "en": "A container moves through created, running, paused, exited and removed. `docker stop` sends SIGTERM, then SIGKILL after a grace period; the exit code tells why it ended (0 success, 1 app error, 137 killed, 143 terminated). A restart policy (`no`, `on-failure`, `always`, `unless-stopped`) decides whether the daemon starts it again.",
+            "es": "Un contenedor pasa por los estados creado, en ejecución, pausado, detenido (exited) y eliminado. `docker stop` envía SIGTERM y luego SIGKILL tras un periodo de gracia; el código de salida dice por qué terminó (0 éxito, 1 error de la app, 137 matado, 143 terminado). Una política de reinicio (`no`, `on-failure`, `always`, `unless-stopped`) decide si el daemon lo vuelve a iniciar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Docker docs: What is a container?",
+            "es": "Documentación de Docker: ¿qué es un contenedor? (en inglés)"
+          },
+          "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/"
+        },
+        {
+          "label": {
+            "en": "Docker docs: docker container run reference",
+            "es": "Documentación de Docker: referencia de docker container run (en inglés)"
+          },
+          "url": "https://docs.docker.com/reference/cli/docker/container/run/"
+        },
+        {
+          "label": {
+            "en": "Docker docs: Start containers automatically (restart policies)",
+            "es": "Documentación de Docker: iniciar contenedores automáticamente (políticas de reinicio, en inglés)"
+          },
+          "url": "https://docs.docker.com/engine/containers/start-containers-automatically/"
+        },
+        {
+          "label": {
+            "en": "Docker docs: docker image tag",
+            "es": "Documentación de Docker: docker image tag (en inglés)"
+          },
+          "url": "https://docs.docker.com/reference/cli/docker/image/tag/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does a container share with its host that a virtual machine does not?",
+            "es": "¿Qué comparte un contenedor con su host que una máquina virtual no comparte?"
+          },
+          "options": {
+            "en": [
+              "The host's operating system kernel",
+              "The host's user accounts and home folders",
+              "The host's installed Python packages",
+              "Nothing; containers are fully separate machines"
+            ],
+            "es": [
+              "El kernel del sistema operativo del host",
+              "Las cuentas de usuario y carpetas personales del host",
+              "Los paquetes de Python instalados en el host",
+              "Nada; los contenedores son máquinas totalmente separadas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Containers are isolated processes on the host kernel; that is why they start fast and are small, and why a Linux image needs a Linux kernel. Their files, users and packages come from the image, not from the host.",
+            "es": "Los contenedores son procesos aislados sobre el kernel del host; por eso arrancan rápido y son pequeños, y por eso una imagen de Linux necesita un kernel de Linux. Sus archivos, usuarios y paquetes vienen de la imagen, no del host."
+          }
+        },
+        {
+          "question": {
+            "en": "You run `docker rm -f api` and then `docker run` the same image again. What happened to a file the old container wrote to `/tmp`?",
+            "es": "Ejecutas `docker rm -f api` y luego `docker run` con la misma imagen. ¿Qué pasó con un archivo que el contenedor anterior escribió en `/tmp`?"
+          },
+          "options": {
+            "en": [
+              "It is gone, because it lived in the removed container's writable layer",
+              "It is still there, because it was saved into the image",
+              "It moved to the host's /tmp folder",
+              "It is kept until the image is deleted"
+            ],
+            "es": [
+              "Desapareció, porque vivía en la capa escribible del contenedor eliminado",
+              "Sigue ahí, porque se guardó en la imagen",
+              "Se movió a la carpeta /tmp del host",
+              "Se conserva hasta que se borre la imagen"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Containers never write into their image. Each one gets a private writable layer that is deleted with it; data that must survive belongs in a volume.",
+            "es": "Los contenedores nunca escriben en su imagen. Cada uno tiene una capa escribible privada que se borra con él; los datos que deben sobrevivir van en un volumen."
+          }
+        },
+        {
+          "question": {
+            "en": "Which command makes a web server listening on port 3000 inside the container reachable at `http://localhost:8080` on your machine?",
+            "es": "¿Qué comando hace que un servidor web que escucha en el puerto 3000 dentro del contenedor sea accesible en `http://localhost:8080` en tu máquina?"
+          },
+          "options": {
+            "en": [
+              "docker run -p 8080:3000 myapp",
+              "docker run -p 3000:8080 myapp",
+              "docker run --expose 8080 myapp",
+              "docker run -P 8080 myapp"
+            ],
+            "es": [
+              "docker run -p 8080:3000 myapp",
+              "docker run -p 3000:8080 myapp",
+              "docker run --expose 8080 myapp",
+              "docker run -P 8080 myapp"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The format is `-p HOST:CONTAINER`. `--expose` and EXPOSE only document ports, and `-P` publishes every exposed port on random host ports.",
+            "es": "El formato es `-p HOST:CONTENEDOR`. `--expose` y EXPOSE solo documentan puertos, y `-P` publica todos los puertos expuestos en puertos aleatorios del host."
+          }
+        },
+        {
+          "question": {
+            "en": "What full reference does `docker pull redis` resolve to?",
+            "es": "¿A qué referencia completa se resuelve `docker pull redis`?"
+          },
+          "options": {
+            "en": [
+              "docker.io/library/redis:latest",
+              "redis.io/redis:stable",
+              "docker.io/redis/redis:newest",
+              "localhost/redis:latest"
+            ],
+            "es": [
+              "docker.io/library/redis:latest",
+              "redis.io/redis:stable",
+              "docker.io/redis/redis:newest",
+              "localhost/redis:latest"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "No registry means Docker Hub (`docker.io`), a one-word name means an official image under `library/`, and no tag means `latest`.",
+            "es": "Sin registro se usa Docker Hub (`docker.io`), un nombre de una sola palabra es una imagen oficial dentro de `library/`, y sin etiqueta se usa `latest`."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is an image digest safer than a tag in a production deployment?",
+            "es": "¿Por qué un digest de imagen es más seguro que una etiqueta en un despliegue a producción?"
+          },
+          "options": {
+            "en": [
+              "A digest identifies exact content and cannot be moved to another build",
+              "Digests download faster than tags",
+              "Tags only work on Docker Hub",
+              "Digests skip the registry's authentication"
+            ],
+            "es": [
+              "Un digest identifica el contenido exacto y no puede moverse a otro build",
+              "Los digests se descargan más rápido que las etiquetas",
+              "Las etiquetas solo funcionan en Docker Hub",
+              "Los digests se saltan la autenticación del registro"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A digest is a hash of the image content, so `app@sha256:...` always means the same bytes. A tag, even a version tag, can be overwritten by a later push.",
+            "es": "Un digest es un hash del contenido de la imagen, así que `app@sha256:...` siempre significa los mismos bytes. Una etiqueta, incluso de versión, puede sobrescribirse con una publicación posterior."
+          }
+        },
+        {
+          "question": {
+            "en": "A container exits with code 137 and `docker inspect` shows `OOMKilled: true`. What happened?",
+            "es": "Un contenedor termina con código 137 y `docker inspect` muestra `OOMKilled: true`. ¿Qué pasó?"
+          },
+          "options": {
+            "en": [
+              "It was killed with SIGKILL because it went over its memory limit",
+              "The app returned 137 from main",
+              "It finished successfully",
+              "Docker could not find the image"
+            ],
+            "es": [
+              "Lo mataron con SIGKILL porque superó su límite de memoria",
+              "La app devolvió 137 desde main",
+              "Terminó con éxito",
+              "Docker no encontró la imagen"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "137 is 128 + 9, death by SIGKILL. It happens after `docker kill`, after a `docker stop` the app ignored for 10 seconds, or when the kernel's out-of-memory killer stops it.",
+            "es": "137 es 128 + 9, muerte por SIGKILL. Ocurre tras `docker kill`, tras un `docker stop` que la app ignoró durante 10 segundos, o cuando el mecanismo de falta de memoria del kernel la detiene."
+          }
+        }
+      ]
+    },
+    "dk-dockerfiles": {
+      "minutes": 110,
+      "prerequisites": [
+        "dk-containers"
+      ],
+      "whyItMatters": {
+        "en": "Running other people's images only gets you so far: to ship your own app you need a Dockerfile. A good one builds in seconds when you change a line of code, produces an image small enough to pull quickly, and does not hand an attacker a root shell or your database password. A careless one rebuilds every dependency on every commit, weighs a gigabyte and leaks secrets into its layers. The difference is a handful of rules that this module makes concrete.",
+        "es": "Ejecutar imágenes de otras personas solo te lleva hasta cierto punto: para enviar tu propia app necesitas un Dockerfile. Uno bueno se reconstruye en segundos cuando cambias una línea de código, produce una imagen lo bastante pequeña para descargarse rápido y no le regala a un atacante una terminal como root ni tu contraseña de la base de datos. Uno descuidado reinstala todas las dependencias en cada commit, pesa un gigabyte y filtra secretos en sus capas. La diferencia está en unas pocas reglas que este módulo vuelve concretas."
+      },
+      "objectives": {
+        "en": [
+          "Write a Dockerfile with FROM, WORKDIR, ENV, COPY, RUN, EXPOSE and CMD, and predict the final command from ENTRYPOINT, CMD and `docker run` arguments.",
+          "Explain how the build cache decides whether a step is reused, and order instructions so code changes do not reinstall dependencies.",
+          "Shrink the build context and the image with `.dockerignore`, a slim base image and cleanup in the same RUN step.",
+          "Use a multi-stage build with `COPY --from` to compile in one stage and ship only the result.",
+          "Apply security basics: pinned base images, a non-root `USER`, no secrets in ENV, ARG or COPY, and image scanning."
+        ],
+        "es": [
+          "Escribir un Dockerfile con FROM, WORKDIR, ENV, COPY, RUN, EXPOSE y CMD, y predecir el comando final a partir de ENTRYPOINT, CMD y los argumentos de `docker run`.",
+          "Explicar cómo la caché de build decide si reutiliza un paso, y ordenar las instrucciones para que un cambio de código no reinstale las dependencias.",
+          "Reducir el contexto de build y la imagen con `.dockerignore`, una imagen base slim y limpieza en el mismo paso RUN.",
+          "Usar un build multi-etapa con `COPY --from` para compilar en una etapa y enviar solo el resultado.",
+          "Aplicar seguridad básica: imágenes base con versión fija, un `USER` que no sea root, nada de secretos en ENV, ARG o COPY, y escaneo de imágenes."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Images, containers and `docker run` (Containers and Images)",
+          "Installing dependencies from a requirements or package file (Backend & APIs)"
+        ],
+        "es": [
+          "Imágenes, contenedores y `docker run` (Contenedores e imágenes)",
+          "Instalar dependencias desde un archivo de requisitos o de paquetes (Backend y APIs)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "RUN executes at build time and saves a layer; CMD and ENTRYPOINT describe what runs when a container starts. Arguments to `docker run` replace CMD; ENTRYPOINT stays and receives them.",
+          "Each step is reused only if its parent is cached and its instruction is identical (for COPY and ADD, also the files' checksums). The first miss rebuilds every step after it.",
+          "Copy the dependency manifest, install, then copy the rest of the code. Code changes then skip the slow install step.",
+          "`.dockerignore` keeps `.git`, virtual environments, data dumps and `.env` out of the build context; a slim base image and multi-stage builds keep compilers and dev dependencies out of production.",
+          "Pin the base image version, run as a non-root user, never put secrets in ENV, ARG or copied files (they stay in the layers), and scan images in CI."
+        ],
+        "es": [
+          "RUN se ejecuta en tiempo de build y guarda una capa; CMD y ENTRYPOINT describen qué se ejecuta cuando arranca un contenedor. Los argumentos de `docker run` reemplazan a CMD; ENTRYPOINT se mantiene y los recibe.",
+          "Cada paso se reutiliza solo si su padre está en caché y su instrucción es idéntica (en COPY y ADD, también las sumas de verificación de los archivos). El primer fallo reconstruye todos los pasos siguientes.",
+          "Copia el archivo de dependencias, instala, y luego copia el resto del código. Así los cambios de código se saltan el paso lento de instalación.",
+          "`.dockerignore` deja fuera del contexto de build `.git`, los entornos virtuales, los volcados de datos y `.env`; una imagen base slim y los builds multi-etapa dejan los compiladores y las dependencias de desarrollo fuera de producción.",
+          "Fija la versión de la imagen base, ejecuta como usuario sin privilegios, nunca pongas secretos en ENV, ARG ni en archivos copiados (quedan en las capas) y escanea las imágenes en CI."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "`COPY . .` before `RUN pip install` (or `npm ci`): every code edit invalidates the cache and reinstalls all dependencies.",
+          "`RUN apt-get update` on its own line: it is cached forever, so a later `apt-get install` uses a stale package list. Combine update, install and cleanup in one RUN.",
+          "Deleting a file in a later step to \"remove\" it: the earlier layer still contains it, so the image is not smaller and a secret is still recoverable.",
+          "Shell-form `CMD python app.py`: the app runs under `/bin/sh -c`, may not get SIGTERM, and `docker stop` ends with a kill after 10 seconds."
+        ],
+        "es": [
+          "`COPY . .` antes de `RUN pip install` (o `npm ci`): cada cambio de código invalida la caché y reinstala todas las dependencias.",
+          "`RUN apt-get update` en su propia línea: queda en caché para siempre, así que un `apt-get install` posterior usa una lista de paquetes vieja. Combina update, install y limpieza en un solo RUN.",
+          "Borrar un archivo en un paso posterior para \"quitarlo\": la capa anterior todavía lo contiene, así que la imagen no se achica y un secreto sigue siendo recuperable.",
+          "`CMD python app.py` en forma shell: la app se ejecuta bajo `/bin/sh -c`, puede no recibir SIGTERM, y `docker stop` termina matándola después de 10 segundos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write a Dockerfile for a one-file Flask or FastAPI app, build it with `docker build -t hello:0.1 .`, run it with a published port and call it with curl.",
+          "Core: change one line of `app.py` and rebuild twice, once with `COPY . .` before the install and once after. Compare the build output and the time.",
+          "Core: add a `.dockerignore`, then compare the \"transferring context\" size and `docker image ls` before and after switching the base image to a `-slim` variant.",
+          "Stretch: turn a Node or Go project into a multi-stage build whose final image runs as a non-root user, and check it with `docker run --rm IMAGE id`."
+        ],
+        "es": [
+          "Calentamiento: escribe un Dockerfile para una app de Flask o FastAPI de un solo archivo, constrúyela con `docker build -t hello:0.1 .`, ejecútala con un puerto publicado y llámala con curl.",
+          "Núcleo: cambia una línea de `app.py` y reconstruye dos veces, una con `COPY . .` antes de la instalación y otra después. Compara la salida del build y el tiempo.",
+          "Núcleo: agrega un `.dockerignore` y compara el tamaño de \"transferring context\" y `docker image ls` antes y después de cambiar la imagen base por una variante `-slim`.",
+          "Extensión: convierte un proyecto de Node o Go en un build multi-etapa cuya imagen final se ejecute con un usuario sin privilegios, y compruébalo con `docker run --rm IMAGEN id`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What is the difference between RUN and CMD? When does each one execute?",
+          "You change only `app.py`. Which steps of `FROM, WORKDIR, COPY requirements.txt, RUN pip install, COPY . ., CMD` rebuild, and why?",
+          "Why does deleting a secret file with `RUN rm` in a later step not remove it from the image?",
+          "What ends up in the final image of a multi-stage build, and what is left behind?"
+        ],
+        "es": [
+          "¿Cuál es la diferencia entre RUN y CMD? ¿Cuándo se ejecuta cada uno?",
+          "Cambias solo `app.py`. ¿Qué pasos de `FROM, WORKDIR, COPY requirements.txt, RUN pip install, COPY . ., CMD` se reconstruyen y por qué?",
+          "¿Por qué borrar un archivo secreto con `RUN rm` en un paso posterior no lo quita de la imagen?",
+          "¿Qué queda en la imagen final de un build multi-etapa y qué se queda atrás?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Dockerfile Instructions",
+            "es": "Instrucciones del Dockerfile"
+          },
+          "definition": {
+            "en": "A Dockerfile is a recipe of instructions run in order. FROM picks the base image, WORKDIR sets the working directory, ENV sets environment variables, COPY adds files from the build context, RUN executes commands at build time, EXPOSE documents a port, and CMD or ENTRYPOINT set what runs when a container starts.",
+            "es": "Un Dockerfile es una receta de instrucciones que se ejecutan en orden. FROM elige la imagen base, WORKDIR fija el directorio de trabajo, ENV define variables de entorno, COPY agrega archivos del contexto de build, RUN ejecuta comandos en tiempo de build, EXPOSE documenta un puerto, y CMD o ENTRYPOINT definen qué se ejecuta cuando arranca un contenedor."
+          }
+        },
+        {
+          "term": {
+            "en": "Layers and Build Cache",
+            "es": "Capas y caché de build"
+          },
+          "definition": {
+            "en": "RUN, COPY and ADD each add a filesystem layer. When building, Docker reuses a cached step if the step before it was cached and the instruction is the same (for COPY and ADD, the copied files must also be identical). After the first cache miss, every later step runs again.",
+            "es": "RUN, COPY y ADD agregan cada uno una capa al sistema de archivos. Al construir, Docker reutiliza un paso en caché si el paso anterior también estaba en caché y la instrucción es la misma (en COPY y ADD, los archivos copiados también deben ser idénticos). Después del primer fallo de caché, todos los pasos siguientes se ejecutan de nuevo."
+          }
+        },
+        {
+          "term": {
+            "en": ".dockerignore and Image Size",
+            "es": ".dockerignore y tamaño de imagen"
+          },
+          "definition": {
+            "en": "The build context is the folder sent to the builder. A `.dockerignore` file lists patterns (like `.gitignore`) to exclude, keeping builds fast and secrets out. Image size also depends on the base image (`slim` and `alpine` variants are far smaller) and on cleaning caches in the same RUN that created them.",
+            "es": "El contexto de build es la carpeta que se envía al constructor. Un archivo `.dockerignore` lista patrones (como `.gitignore`) para excluir, lo que acelera el build y deja fuera los secretos. El tamaño de la imagen también depende de la imagen base (las variantes `slim` y `alpine` son mucho más pequeñas) y de limpiar las cachés en el mismo RUN que las creó."
+          }
+        },
+        {
+          "term": {
+            "en": "Multi-Stage Builds",
+            "es": "Builds multi-etapa"
+          },
+          "definition": {
+            "en": "A multi-stage build has several FROM lines. Earlier stages (named with `AS`) install tools and build the app; the last stage starts from a small base and copies only the results with `COPY --from=stage`. The shipped image is just the last stage, so build tools and source never reach production.",
+            "es": "Un build multi-etapa tiene varias líneas FROM. Las etapas anteriores (con nombre usando `AS`) instalan herramientas y construyen la app; la última etapa parte de una base pequeña y copia solo los resultados con `COPY --from=etapa`. La imagen que se envía es solo la última etapa, así que las herramientas de build y el código fuente nunca llegan a producción."
+          }
+        },
+        {
+          "term": {
+            "en": "Security Basics",
+            "es": "Seguridad básica"
+          },
+          "definition": {
+            "en": "Container security starts in the Dockerfile: pin base image versions, create a user and switch to it with `USER` so the app does not run as root, keep secrets out of ENV, ARG and copied files (use runtime env vars or build secrets), prefer COPY over ADD, and scan images for known vulnerabilities.",
+            "es": "La seguridad de los contenedores empieza en el Dockerfile: fija las versiones de las imágenes base, crea un usuario y cámbiate a él con `USER` para que la app no se ejecute como root, deja los secretos fuera de ENV, ARG y los archivos copiados (usa variables de entorno en tiempo de ejecución o secretos de build), prefiere COPY sobre ADD y escanea las imágenes en busca de vulnerabilidades conocidas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Docker docs: Dockerfile reference",
+            "es": "Documentación de Docker: referencia del Dockerfile (en inglés)"
+          },
+          "url": "https://docs.docker.com/reference/dockerfile/"
+        },
+        {
+          "label": {
+            "en": "Docker docs: Docker build cache",
+            "es": "Documentación de Docker: la caché de build (en inglés)"
+          },
+          "url": "https://docs.docker.com/build/cache/"
+        },
+        {
+          "label": {
+            "en": "Docker docs: Multi-stage builds",
+            "es": "Documentación de Docker: builds multi-etapa (en inglés)"
+          },
+          "url": "https://docs.docker.com/build/building/multi-stage/"
+        },
+        {
+          "label": {
+            "en": "Docker docs: Building best practices",
+            "es": "Documentación de Docker: buenas prácticas de build (en inglés)"
+          },
+          "url": "https://docs.docker.com/build/building/best-practices/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A Dockerfile has `ENTRYPOINT [\"python\", \"manage.py\"]` and `CMD [\"runserver\"]`. What runs with `docker run myimage migrate`?",
+            "es": "Un Dockerfile tiene `ENTRYPOINT [\"python\", \"manage.py\"]` y `CMD [\"runserver\"]`. ¿Qué se ejecuta con `docker run myimage migrate`?"
+          },
+          "options": {
+            "en": [
+              "python manage.py migrate",
+              "python manage.py runserver migrate",
+              "migrate",
+              "python manage.py runserver"
+            ],
+            "es": [
+              "python manage.py migrate",
+              "python manage.py runserver migrate",
+              "migrate",
+              "python manage.py runserver"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Arguments after the image replace CMD, and the exec-form ENTRYPOINT receives them. Without arguments, CMD supplies the default `runserver`.",
+            "es": "Los argumentos después de la imagen reemplazan a CMD, y el ENTRYPOINT en forma exec los recibe. Sin argumentos, CMD aporta el valor por defecto `runserver`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which order keeps rebuilds fast when you mostly change application code?",
+            "es": "¿Qué orden mantiene rápidas las reconstrucciones cuando casi siempre cambias código de la aplicación?"
+          },
+          "options": {
+            "en": [
+              "COPY requirements.txt, RUN pip install, COPY . .",
+              "COPY . ., RUN pip install",
+              "RUN pip install, COPY requirements.txt, COPY . .",
+              "The order does not matter; Docker caches each file separately"
+            ],
+            "es": [
+              "COPY requirements.txt, RUN pip install, COPY . .",
+              "COPY . ., RUN pip install",
+              "RUN pip install, COPY requirements.txt, COPY . .",
+              "El orden no importa; Docker guarda cada archivo en caché por separado"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A code change only invalidates `COPY . .` and later steps. The install step depends only on the requirements file, so it stays cached until dependencies change.",
+            "es": "Un cambio de código solo invalida `COPY . .` y los pasos siguientes. El paso de instalación depende solo del archivo de requisitos, así que sigue en caché hasta que cambien las dependencias."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `EXPOSE 8000` do?",
+            "es": "¿Qué hace `EXPOSE 8000`?"
+          },
+          "options": {
+            "en": [
+              "Documents that the app listens on 8000; it does not publish the port",
+              "Publishes port 8000 on the host",
+              "Opens port 8000 in the host's firewall",
+              "Makes the app listen on port 8000"
+            ],
+            "es": [
+              "Documenta que la app escucha en el 8000; no publica el puerto",
+              "Publica el puerto 8000 en el host",
+              "Abre el puerto 8000 en el firewall del host",
+              "Hace que la app escuche en el puerto 8000"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "EXPOSE is metadata. You still need `-p` (or `ports:` in Compose) to publish it, and the app itself decides which port it listens on.",
+            "es": "EXPOSE es un metadato. Igual necesitas `-p` (o `ports:` en Compose) para publicarlo, y la propia app decide en qué puerto escucha."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should `.env` be listed in `.dockerignore`?",
+            "es": "¿Por qué `.env` debería estar en `.dockerignore`?"
+          },
+          "options": {
+            "en": [
+              "So `COPY . .` cannot bake its secrets into an image layer",
+              "Because Docker cannot read hidden files",
+              "To make the container load it automatically",
+              "Because ENV instructions conflict with it"
+            ],
+            "es": [
+              "Para que `COPY . .` no pueda meter sus secretos en una capa de la imagen",
+              "Porque Docker no puede leer archivos ocultos",
+              "Para que el contenedor lo cargue automáticamente",
+              "Porque las instrucciones ENV chocan con él"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Anything in the build context can be copied into a layer, and anyone who pulls the image can read it. Secrets should be provided at run time instead.",
+            "es": "Todo lo que está en el contexto de build puede copiarse a una capa, y cualquiera que descargue la imagen puede leerlo. Los secretos deben entregarse en tiempo de ejecución."
+          }
+        },
+        {
+          "question": {
+            "en": "In a multi-stage build, what does the final image contain?",
+            "es": "En un build multi-etapa, ¿qué contiene la imagen final?"
+          },
+          "options": {
+            "en": [
+              "Only the last stage: its base image plus what it copies with COPY --from",
+              "Every stage stacked together",
+              "Only the first stage",
+              "The build stage's compiler and the final stage's files"
+            ],
+            "es": [
+              "Solo la última etapa: su imagen base más lo que copia con COPY --from",
+              "Todas las etapas apiladas",
+              "Solo la primera etapa",
+              "El compilador de la etapa de build y los archivos de la etapa final"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Earlier stages are discarded after the build. That is how a 1 GB Node toolchain can produce a 50 MB nginx image that serves the built files.",
+            "es": "Las etapas anteriores se descartan después del build. Así un entorno de Node de 1 GB puede producir una imagen de nginx de 50 MB que sirve los archivos construidos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which change most reduces the damage if an attacker gets code execution in your container?",
+            "es": "¿Qué cambio reduce más el daño si un atacante logra ejecutar código en tu contenedor?"
+          },
+          "options": {
+            "en": [
+              "Create an unprivileged user and switch to it with USER",
+              "Add EXPOSE for fewer ports",
+              "Use the :latest tag so you get patches",
+              "Put the password in ENV instead of a file"
+            ],
+            "es": [
+              "Crear un usuario sin privilegios y cambiarse a él con USER",
+              "Agregar EXPOSE para menos puertos",
+              "Usar la etiqueta :latest para recibir parches",
+              "Poner la contraseña en ENV en vez de un archivo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Containers run as root by default. A non-root user cannot modify system files, install packages or abuse root-only kernel features, which limits what an exploit can do.",
+            "es": "Los contenedores se ejecutan como root por defecto. Un usuario sin privilegios no puede modificar archivos del sistema, instalar paquetes ni abusar de funciones del kernel exclusivas de root, lo que limita lo que puede hacer un ataque."
+          }
+        }
+      ]
+    },
+    "dk-compose": {
+      "minutes": 115,
+      "prerequisites": [
+        "dk-dockerfiles"
+      ],
+      "whyItMatters": {
+        "en": "Real apps are never one container. Your API needs a database, probably a cache, maybe a queue and a background worker, and they must find each other, keep their data across restarts and start in an order that works. Doing that with five long `docker run` commands is fragile; Docker Compose describes the whole stack in one file that any teammate can start with `docker compose up`. It is how most teams run their development environment and many run small production setups.",
+        "es": "Las apps reales nunca son un solo contenedor. Tu API necesita una base de datos, probablemente una caché, quizás una cola y un worker en segundo plano, y todos deben encontrarse entre sí, conservar sus datos entre reinicios y arrancar en un orden que funcione. Hacerlo con cinco comandos largos de `docker run` es frágil; Docker Compose describe todo el conjunto en un archivo que cualquier compañero puede levantar con `docker compose up`. Así ejecutan su entorno de desarrollo la mayoría de los equipos, y muchos también sus instalaciones de producción pequeñas."
+      },
+      "objectives": {
+        "en": [
+          "Choose between a named volume, a bind mount and tmpfs, and predict what survives `docker rm` and `docker compose down`.",
+          "Connect containers on a user-defined network, reach them by service name, and decide which ports to publish to the host.",
+          "Write and read a `compose.yaml` with services, build or image, ports, volumes, depends_on and profiles, and use the everyday `docker compose` commands.",
+          "Configure services with environment variables, `env_file` and `${VAR}` interpolation, and handle secrets without baking them into images.",
+          "Add healthchecks and use `depends_on` conditions (`service_started`, `service_healthy`, `service_completed_successfully`) to control startup order."
+        ],
+        "es": [
+          "Elegir entre un volumen con nombre, un bind mount y tmpfs, y predecir qué sobrevive a `docker rm` y a `docker compose down`.",
+          "Conectar contenedores en una red definida por el usuario, llegar a ellos por el nombre del servicio y decidir qué puertos publicar en el host.",
+          "Escribir y leer un `compose.yaml` con servicios, build o image, puertos, volúmenes, depends_on y perfiles, y usar los comandos de `docker compose` del día a día.",
+          "Configurar servicios con variables de entorno, `env_file` e interpolación `${VAR}`, y manejar secretos sin meterlos en las imágenes.",
+          "Agregar healthchecks y usar condiciones de `depends_on` (`service_started`, `service_healthy`, `service_completed_successfully`) para controlar el orden de arranque."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Writing a Dockerfile and running containers with ports (Writing Dockerfiles)",
+          "Connecting an API to a database with a connection URL (Backend & APIs)"
+        ],
+        "es": [
+          "Escribir un Dockerfile y ejecutar contenedores con puertos (Escribir Dockerfiles)",
+          "Conectar una API a una base de datos con una URL de conexión (Backend y APIs)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A named volume is storage managed by Docker that outlives any container; a bind mount maps a host folder (great for live code in development); tmpfs lives in memory. Without one of these, data dies with the container.",
+          "On a user-defined network (Compose creates one per project) containers reach each other by service name through Docker's DNS, on the container port. Publish to the host only what people outside need.",
+          "`compose.yaml` turns long run commands into declarative services. `docker compose up -d`, `ps`, `logs -f`, `exec` and `down` manage the whole stack; `down -v` also deletes its volumes.",
+          "Compose interpolates `${VAR}` from your shell and a `.env` file; `environment:` beats `env_file:`, which beats the image's ENV. Keep real secrets out of images and Git, and prefer secret files over env vars when you can.",
+          "`depends_on` alone only waits for a container to start. Add a `healthcheck` and `condition: service_healthy` to wait for readiness, and still retry connections in the app."
+        ],
+        "es": [
+          "Un volumen con nombre es almacenamiento gestionado por Docker que sobrevive a cualquier contenedor; un bind mount conecta una carpeta del host (ideal para código en vivo en desarrollo); tmpfs vive en memoria. Sin alguno de ellos, los datos mueren con el contenedor.",
+          "En una red definida por el usuario (Compose crea una por proyecto) los contenedores se encuentran por el nombre del servicio gracias al DNS de Docker, usando el puerto del contenedor. Publica en el host solo lo que necesita la gente de afuera.",
+          "`compose.yaml` convierte comandos largos de run en servicios declarativos. `docker compose up -d`, `ps`, `logs -f`, `exec` y `down` manejan todo el conjunto; `down -v` además borra sus volúmenes.",
+          "Compose interpola `${VAR}` desde tu shell y desde un archivo `.env`; `environment:` gana sobre `env_file:`, que gana sobre el ENV de la imagen. Mantén los secretos reales fuera de las imágenes y de Git, y prefiere archivos de secretos sobre variables de entorno cuando puedas.",
+          "`depends_on` por sí solo solo espera a que el contenedor arranque. Agrega un `healthcheck` y `condition: service_healthy` para esperar a que esté listo, y aun así reintenta las conexiones en la app."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Connecting to `localhost:5432` from the API container. Inside a container, localhost is the container itself; use the service name, `db:5432`.",
+          "Running `docker compose down -v` to \"clean up\" and deleting the development database with it.",
+          "Publishing the database port (`5432:5432`) on a server. Services on the same network reach it without publishing; publishing exposes it to the internet if the firewall allows it.",
+          "Trusting `depends_on: [db]` to mean the database is ready. It only orders container starts, so the app connects too early and crashes."
+        ],
+        "es": [
+          "Conectarse a `localhost:5432` desde el contenedor de la API. Dentro de un contenedor, localhost es el propio contenedor; usa el nombre del servicio, `db:5432`.",
+          "Ejecutar `docker compose down -v` para \"limpiar\" y borrar con eso la base de datos de desarrollo.",
+          "Publicar el puerto de la base de datos (`5432:5432`) en un servidor. Los servicios de la misma red llegan a ella sin publicarlo; publicarlo la expone a internet si el firewall lo permite.",
+          "Confiar en que `depends_on: [db]` significa que la base de datos está lista. Solo ordena el arranque de los contenedores, así que la app se conecta demasiado pronto y falla."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: run `postgres:16` with a named volume, create a table, remove the container, start a new one with the same volume and check the table is still there.",
+          "Core: write a `compose.yaml` for an API, Postgres and Redis. Publish only the API, reach the others by service name, and check with `docker compose exec api` that `db` resolves.",
+          "Core: add a healthcheck to the database and `condition: service_healthy` to the API, then compare `docker compose up` logs with and without the condition.",
+          "Stretch: move the database password into a Compose secret read from `/run/secrets/db_password`, and add a `debug` profile with an admin UI that only starts with `--profile debug`."
+        ],
+        "es": [
+          "Calentamiento: ejecuta `postgres:16` con un volumen con nombre, crea una tabla, elimina el contenedor, inicia uno nuevo con el mismo volumen y comprueba que la tabla sigue ahí.",
+          "Núcleo: escribe un `compose.yaml` para una API, Postgres y Redis. Publica solo la API, llega a los demás por el nombre del servicio y comprueba con `docker compose exec api` que `db` se resuelve.",
+          "Núcleo: agrega un healthcheck a la base de datos y `condition: service_healthy` a la API, y compara los registros de `docker compose up` con y sin la condición.",
+          "Extensión: pasa la contraseña de la base de datos a un secreto de Compose que se lea desde `/run/secrets/db_password`, y agrega un perfil `debug` con una interfaz de administración que solo arranque con `--profile debug`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "When would you use a bind mount instead of a named volume?",
+          "Your API container fails with \"connection refused\" to `localhost:5432`, but Postgres is running in the same Compose project. What is wrong?",
+          "What is the difference between `depends_on: [db]` and `depends_on: {db: {condition: service_healthy}}`?",
+          "Where can a value for `DATABASE_URL` come from in Compose, and which one wins?"
+        ],
+        "es": [
+          "¿Cuándo usarías un bind mount en lugar de un volumen con nombre?",
+          "El contenedor de tu API falla con \"connection refused\" al conectarse a `localhost:5432`, pero Postgres está corriendo en el mismo proyecto de Compose. ¿Qué está mal?",
+          "¿Cuál es la diferencia entre `depends_on: [db]` y `depends_on: {db: {condition: service_healthy}}`?",
+          "¿De dónde puede venir el valor de `DATABASE_URL` en Compose y cuál gana?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Volumes and Persistent Data",
+            "es": "Volúmenes y datos persistentes"
+          },
+          "definition": {
+            "en": "A container's writable layer is deleted with the container. A named volume (`-v pgdata:/var/lib/postgresql/data`) is storage managed by Docker that survives container removal; a bind mount (`-v ./site:/usr/share/nginx/html`) maps a host folder into the container; a tmpfs mount lives only in memory.",
+            "es": "La capa escribible de un contenedor se borra con el contenedor. Un volumen con nombre (`-v pgdata:/var/lib/postgresql/data`) es almacenamiento gestionado por Docker que sobrevive cuando se elimina el contenedor; un bind mount (`-v ./site:/usr/share/nginx/html`) conecta una carpeta del host dentro del contenedor; un montaje tmpfs vive solo en memoria."
+          }
+        },
+        {
+          "term": {
+            "en": "Networks and Service Discovery",
+            "es": "Redes y descubrimiento de servicios"
+          },
+          "definition": {
+            "en": "Containers on the same user-defined network can talk to each other, and Docker's embedded DNS resolves each container or Compose service name to its address. They use the container port directly; publishing with `-p` is only needed for traffic from outside Docker. The default `bridge` network does not resolve names.",
+            "es": "Los contenedores en la misma red definida por el usuario pueden hablar entre sí, y el DNS integrado de Docker resuelve el nombre de cada contenedor o servicio de Compose a su dirección. Usan directamente el puerto del contenedor; publicar con `-p` solo hace falta para el tráfico que viene de fuera de Docker. La red `bridge` por defecto no resuelve nombres."
+          }
+        },
+        {
+          "term": {
+            "en": "Docker Compose Files",
+            "es": "Archivos de Docker Compose"
+          },
+          "definition": {
+            "en": "A `compose.yaml` file declares services (each with an `image` or a `build`, plus ports, volumes, environment, command and depends_on), named volumes, networks and secrets. `docker compose up` creates everything for the project, and `down` removes containers and networks (volumes only with `-v`).",
+            "es": "Un archivo `compose.yaml` declara servicios (cada uno con una `image` o un `build`, además de ports, volumes, environment, command y depends_on), volúmenes con nombre, redes y secretos. `docker compose up` crea todo lo del proyecto, y `down` elimina contenedores y redes (los volúmenes solo con `-v`)."
+          }
+        },
+        {
+          "term": {
+            "en": "Environment Variables and Secrets",
+            "es": "Variables de entorno y secretos"
+          },
+          "definition": {
+            "en": "Containers are configured through environment variables set with `environment:`, `env_file:` or `-e`. Compose fills `${VAR}` and `${VAR:-default}` from the shell and a `.env` file. Secrets such as passwords should not live in images; Compose `secrets:` mount them as files under `/run/secrets/`.",
+            "es": "Los contenedores se configuran con variables de entorno definidas con `environment:`, `env_file:` o `-e`. Compose completa `${VAR}` y `${VAR:-valor_por_defecto}` desde el shell y desde un archivo `.env`. Los secretos como las contraseñas no deben vivir en las imágenes; los `secrets:` de Compose los montan como archivos en `/run/secrets/`."
+          }
+        },
+        {
+          "term": {
+            "en": "Healthchecks and Startup Order",
+            "es": "Healthchecks y orden de arranque"
+          },
+          "definition": {
+            "en": "A healthcheck is a command Docker runs periodically inside a container; after `retries` consecutive failures the container is marked unhealthy. In Compose, `depends_on` with `condition: service_healthy` waits for a dependency's healthcheck to pass, and `service_completed_successfully` waits for a one-off job such as a migration to exit with code 0.",
+            "es": "Un healthcheck es un comando que Docker ejecuta periódicamente dentro de un contenedor; después de `retries` fallos seguidos, el contenedor se marca como unhealthy. En Compose, `depends_on` con `condition: service_healthy` espera a que pase el healthcheck de una dependencia, y `service_completed_successfully` espera a que una tarea de una sola vez, como una migración, termine con código 0."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Docker docs: Volumes",
+            "es": "Documentación de Docker: volúmenes (en inglés)"
+          },
+          "url": "https://docs.docker.com/engine/storage/volumes/"
+        },
+        {
+          "label": {
+            "en": "Docker docs: Networking in Compose",
+            "es": "Documentación de Docker: redes en Compose (en inglés)"
+          },
+          "url": "https://docs.docker.com/compose/how-tos/networking/"
+        },
+        {
+          "label": {
+            "en": "Docker docs: Control startup order in Compose",
+            "es": "Documentación de Docker: controlar el orden de arranque en Compose (en inglés)"
+          },
+          "url": "https://docs.docker.com/compose/how-tos/startup-order/"
+        },
+        {
+          "label": {
+            "en": "Docker docs: Compose file reference",
+            "es": "Documentación de Docker: referencia del archivo de Compose (en inglés)"
+          },
+          "url": "https://docs.docker.com/reference/compose-file/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which storage survives `docker rm` of the container that used it?",
+            "es": "¿Qué almacenamiento sobrevive a `docker rm` del contenedor que lo usaba?"
+          },
+          "options": {
+            "en": [
+              "A named volume",
+              "The container's writable layer",
+              "A tmpfs mount",
+              "Files written to /tmp without a mount"
+            ],
+            "es": [
+              "Un volumen con nombre",
+              "La capa escribible del contenedor",
+              "Un montaje tmpfs",
+              "Archivos escritos en /tmp sin ningún montaje"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Named volumes have their own lifecycle and are removed only with `docker volume rm` or `docker compose down -v`. The writable layer and tmpfs disappear with the container.",
+            "es": "Los volúmenes con nombre tienen su propio ciclo de vida y solo se eliminan con `docker volume rm` o `docker compose down -v`. La capa escribible y tmpfs desaparecen con el contenedor."
+          }
+        },
+        {
+          "question": {
+            "en": "In a Compose project, how should the `api` service connect to the `db` service's Postgres?",
+            "es": "En un proyecto de Compose, ¿cómo debe conectarse el servicio `api` al Postgres del servicio `db`?"
+          },
+          "options": {
+            "en": [
+              "db:5432",
+              "localhost:5432",
+              "the host's published port, such as 127.0.0.1:15432",
+              "the db container's IP address copied from docker inspect"
+            ],
+            "es": [
+              "db:5432",
+              "localhost:5432",
+              "el puerto publicado del host, como 127.0.0.1:15432",
+              "la dirección IP del contenedor db copiada de docker inspect"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Compose puts both on the project network, where Docker's DNS resolves service names. IP addresses change when containers are recreated, and localhost is the api container itself.",
+            "es": "Compose pone a ambos en la red del proyecto, donde el DNS de Docker resuelve los nombres de los servicios. Las direcciones IP cambian cuando se recrean los contenedores, y localhost es el propio contenedor de la api."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `docker compose down` remove by default?",
+            "es": "¿Qué elimina `docker compose down` por defecto?"
+          },
+          "options": {
+            "en": [
+              "The project's containers and networks, but not its named volumes",
+              "Containers, networks, volumes and images",
+              "Only stopped containers",
+              "Nothing; it only stops containers"
+            ],
+            "es": [
+              "Los contenedores y las redes del proyecto, pero no sus volúmenes con nombre",
+              "Contenedores, redes, volúmenes e imágenes",
+              "Solo los contenedores detenidos",
+              "Nada; solo detiene los contenedores"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Volumes are kept so your data survives `down` and `up`. Add `-v` (or `--volumes`) to remove them, and `--rmi` to remove images. `docker compose stop` only stops containers.",
+            "es": "Los volúmenes se conservan para que tus datos sobrevivan a `down` y `up`. Agrega `-v` (o `--volumes`) para eliminarlos, y `--rmi` para eliminar imágenes. `docker compose stop` solo detiene los contenedores."
+          }
+        },
+        {
+          "question": {
+            "en": "A service sets `LOG_LEVEL` in the image's ENV, in `env_file:` and in `environment:`. Which value does the container see?",
+            "es": "Un servicio define `LOG_LEVEL` en el ENV de la imagen, en `env_file:` y en `environment:`. ¿Qué valor ve el contenedor?"
+          },
+          "options": {
+            "en": [
+              "The one from environment:",
+              "The one from env_file:",
+              "The image's ENV value",
+              "Compose refuses to start because of the conflict"
+            ],
+            "es": [
+              "El de environment:",
+              "El de env_file:",
+              "El valor del ENV de la imagen",
+              "Compose se niega a arrancar por el conflicto"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Values set explicitly in `environment:` override `env_file:`, and both override defaults baked into the image with ENV.",
+            "es": "Los valores definidos explícitamente en `environment:` reemplazan a los de `env_file:`, y ambos reemplazan los valores por defecto guardados en la imagen con ENV."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `depends_on: [db]` guarantee on its own?",
+            "es": "¿Qué garantiza `depends_on: [db]` por sí solo?"
+          },
+          "options": {
+            "en": [
+              "The db container is started before this one",
+              "The database accepts connections before this one starts",
+              "This service restarts whenever db restarts",
+              "db and this service share a volume"
+            ],
+            "es": [
+              "Que el contenedor db se inicia antes que este",
+              "Que la base de datos acepta conexiones antes de que este arranque",
+              "Que este servicio se reinicia cada vez que db se reinicia",
+              "Que db y este servicio comparten un volumen"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The short form means `condition: service_started`. To wait for readiness, give db a healthcheck and use `condition: service_healthy`.",
+            "es": "La forma corta significa `condition: service_started`. Para esperar a que esté listo, dale a db un healthcheck y usa `condition: service_healthy`."
+          }
+        },
+        {
+          "question": {
+            "en": "A healthcheck has `retries: 3`. The check fails twice, passes once, then fails twice. What is the status?",
+            "es": "Un healthcheck tiene `retries: 3`. La revisión falla dos veces, pasa una, y luego falla dos veces. ¿Cuál es el estado?"
+          },
+          "options": {
+            "en": [
+              "healthy, because there were never 3 failures in a row",
+              "unhealthy, because there were 4 failures",
+              "starting, because it failed last",
+              "unhealthy, because the last check failed"
+            ],
+            "es": [
+              "healthy, porque nunca hubo 3 fallos seguidos",
+              "unhealthy, porque hubo 4 fallos",
+              "starting, porque falló al final",
+              "unhealthy, porque la última revisión falló"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Docker counts consecutive failures, and any success resets the count. One pass made it healthy, and two failures since then are below the threshold of 3.",
+            "es": "Docker cuenta los fallos consecutivos, y cualquier éxito reinicia la cuenta. Una revisión exitosa lo dejó healthy, y los dos fallos posteriores no llegan al umbral de 3."
+          }
+        }
+      ]
+    },
+    "dk-deploying": {
+      "minutes": 120,
+      "prerequisites": [
+        "dk-compose"
+      ],
+      "whyItMatters": {
+        "en": "An app on your laptop helps no one. Deploying is where most real outages start: a build nobody tested, a config value missing in production, a release that takes every server down at once with no way back. Teams that ship many times a day do it safely because every step is automated and observable: CI builds the same image that was tested, a strategy limits how many users a bad release can hurt, and health checks and metrics tell you within minutes whether to roll back.",
+        "es": "Una app en tu laptop no le sirve a nadie. El despliegue es donde empiezan la mayoría de las caídas reales: un build que nadie probó, un valor de configuración que falta en producción, una versión que tumba todos los servidores a la vez sin forma de volver atrás. Los equipos que publican muchas veces al día lo hacen de forma segura porque cada paso está automatizado y es observable: CI construye la misma imagen que se probó, una estrategia limita a cuántos usuarios puede afectar una versión mala, y los chequeos de salud y las métricas te dicen en minutos si hay que volver atrás."
+      },
+      "objectives": {
+        "en": [
+          "Describe a CI/CD pipeline that tests, builds and pushes an image tagged with the commit SHA or version, and read a GitHub Actions workflow that does it.",
+          "Compare rolling, blue-green and canary deployments by risk, cost and rollback speed, and pick one for a situation.",
+          "Configure one image for several environments through environment variables, validate configuration at startup and fail fast.",
+          "Monitor a service with structured logs, request metrics (error rate, latency percentiles) and alerts, and separate liveness from readiness checks.",
+          "Explain what a platform (Render, Fly.io, Cloud Run style) provides, what you still own, and how scale-to-zero and autoscaling behave."
+        ],
+        "es": [
+          "Describir un pipeline de CI/CD que prueba, construye y publica una imagen etiquetada con el SHA del commit o la versión, y leer un workflow de GitHub Actions que lo hace.",
+          "Comparar los despliegues rolling, blue-green y canary según riesgo, costo y rapidez para volver atrás, y elegir uno para una situación.",
+          "Configurar una sola imagen para varios entornos mediante variables de entorno, validar la configuración al arrancar y fallar rápido.",
+          "Monitorear un servicio con registros estructurados, métricas de peticiones (tasa de errores, percentiles de latencia) y alertas, y separar los chequeos de liveness y de readiness.",
+          "Explicar qué ofrece una plataforma (al estilo de Render, Fly.io o Cloud Run), qué sigue siendo tu responsabilidad y cómo se comportan el escalado a cero y el escalado automático."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Building images and running multi-container apps with Compose (Multi-Container Apps)",
+          "Commits, branches and tags in Git (Git)"
+        ],
+        "es": [
+          "Construir imágenes y ejecutar apps de varios contenedores con Compose (Apps con varios contenedores)",
+          "Commits, ramas y etiquetas en Git (Git)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "CI runs on every push: test, build the image, push it with an immutable tag (commit SHA, version). CD deploys that exact image; nothing is rebuilt between staging and production.",
+          "Rolling replaces replicas a few at a time (both versions run together), blue-green switches all traffic between two full environments (instant rollback, double capacity), and canary sends a small share first and widens only while metrics stay healthy.",
+          "Build once, configure per environment: the same image reads its settings from environment variables, validates them at startup and refuses to start with a clear error.",
+          "Log one JSON object per line to stdout; watch error rate and latency percentiles, not averages; alert on symptoms users feel. Liveness means \"restart me\", readiness means \"do not send me traffic\".",
+          "A PaaS builds or pulls your image, routes HTTPS to it, injects secrets, runs health checks, collects logs and scales instances. You still own the image, the health endpoints, configuration, migrations and state."
+        ],
+        "es": [
+          "CI se ejecuta en cada push: prueba, construye la imagen y la publica con una etiqueta inmutable (SHA del commit, versión). CD despliega exactamente esa imagen; nada se reconstruye entre staging y producción.",
+          "Rolling reemplaza las réplicas de a pocas (las dos versiones conviven), blue-green cambia todo el tráfico entre dos entornos completos (vuelta atrás instantánea, capacidad doble), y canary manda primero una porción pequeña y la amplía solo mientras las métricas siguen sanas.",
+          "Construye una vez y configura por entorno: la misma imagen lee su configuración de variables de entorno, la valida al arrancar y se niega a iniciar con un error claro.",
+          "Registra un objeto JSON por línea en stdout; vigila la tasa de errores y los percentiles de latencia, no los promedios; alerta sobre los síntomas que sienten los usuarios. Liveness significa \"reiníciame\", readiness significa \"no me mandes tráfico\".",
+          "Una PaaS construye o descarga tu imagen, dirige el tráfico HTTPS hacia ella, inyecta secretos, ejecuta chequeos de salud, recoge los registros y escala las instancias. Tú sigues siendo responsable de la imagen, los endpoints de salud, la configuración, las migraciones y el estado."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Building a new image for production instead of promoting the one that passed staging. A rebuild can pull different dependencies, so production runs something nobody tested.",
+          "A database migration that breaks the old version during a rolling deploy. Old and new replicas run side by side, so make schema changes backward compatible (expand, migrate, then contract).",
+          "A liveness check that calls the database. A short database outage then makes the platform restart every replica at once and turns a blip into an outage.",
+          "Keeping uploads or sessions on the container's disk on a PaaS. Instances are replaced and scaled freely; use a managed database, Redis or object storage."
+        ],
+        "es": [
+          "Construir una imagen nueva para producción en vez de promover la que pasó por staging. Un nuevo build puede descargar dependencias distintas, así que producción ejecuta algo que nadie probó.",
+          "Una migración de la base de datos que rompe la versión anterior durante un despliegue rolling. Las réplicas viejas y nuevas conviven, así que haz cambios de esquema compatibles hacia atrás (expandir, migrar y luego contraer).",
+          "Un chequeo de liveness que consulta la base de datos. Una caída breve de la base hace entonces que la plataforma reinicie todas las réplicas a la vez y convierte un tropiezo en una caída total.",
+          "Guardar archivos subidos o sesiones en el disco del contenedor en una PaaS. Las instancias se reemplazan y escalan libremente; usa una base de datos administrada, Redis o almacenamiento de objetos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write a GitHub Actions workflow that runs your tests on every pull request and, on `main`, builds an image tagged with the commit SHA (push optional).",
+          "Core: extend the rolling deploy in the main example with `batch=2` and a fleet of 5, and print which replicas run which version after each batch, including a rollback.",
+          "Core: write a config loader for your API with required and optional variables, types and defaults, and make the app exit with a clear message when something is missing.",
+          "Stretch: deploy a containerised API to a free tier of Render, Fly.io or Cloud Run, with a `/health/ready` endpoint, a secret set in the platform and JSON logs you can search."
+        ],
+        "es": [
+          "Calentamiento: escribe un workflow de GitHub Actions que ejecute tus pruebas en cada pull request y, en `main`, construya una imagen etiquetada con el SHA del commit (publicarla es opcional).",
+          "Núcleo: amplía el despliegue rolling del ejemplo principal con `batch=2` y una flota de 5, e imprime qué réplicas ejecutan cada versión después de cada lote, incluyendo una vuelta atrás.",
+          "Núcleo: escribe un cargador de configuración para tu API con variables obligatorias y opcionales, tipos y valores por defecto, y haz que la app termine con un mensaje claro cuando falte algo.",
+          "Extensión: despliega una API en contenedor en el nivel gratuito de Render, Fly.io o Cloud Run, con un endpoint `/health/ready`, un secreto definido en la plataforma y registros JSON que puedas buscar."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why should production run the same image digest that passed staging, instead of an image rebuilt from the same commit?",
+          "When would you choose blue-green over a rolling deployment, and what does it cost?",
+          "What is the difference between a liveness check and a readiness check, and what should each one test?",
+          "Name three things a PaaS does for you and two things that are still your job."
+        ],
+        "es": [
+          "¿Por qué producción debería ejecutar el mismo digest de imagen que pasó por staging, en lugar de una imagen reconstruida desde el mismo commit?",
+          "¿Cuándo elegirías blue-green en lugar de un despliegue rolling, y cuánto cuesta?",
+          "¿Cuál es la diferencia entre un chequeo de liveness y uno de readiness, y qué debería revisar cada uno?",
+          "Menciona tres cosas que una PaaS hace por ti y dos que siguen siendo tu trabajo."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "CI/CD Pipelines",
+            "es": "Pipelines de CI/CD"
+          },
+          "definition": {
+            "en": "Continuous integration runs tests and builds on every push; continuous delivery or deployment takes the result toward production automatically. For containers, the pipeline builds an image, tags it immutably (commit SHA, semantic version) and pushes it to a registry, and deploy steps reference that tag or digest.",
+            "es": "La integración continua ejecuta pruebas y builds en cada push; la entrega o el despliegue continuos llevan el resultado hacia producción de forma automática. Con contenedores, el pipeline construye una imagen, le pone una etiqueta inmutable (SHA del commit, versión semántica) y la publica en un registro, y los pasos de despliegue hacen referencia a esa etiqueta o digest."
+          }
+        },
+        {
+          "term": {
+            "en": "Deployment Strategies",
+            "es": "Estrategias de despliegue"
+          },
+          "definition": {
+            "en": "A deployment strategy controls how a new version replaces the old one. Rolling updates replace instances in batches; blue-green runs a full new environment and switches traffic at once; canary sends a small percentage of traffic to the new version and increases it while error rates stay low, rolling back otherwise.",
+            "es": "Una estrategia de despliegue controla cómo una versión nueva reemplaza a la anterior. Las actualizaciones rolling reemplazan instancias por lotes; blue-green levanta un entorno nuevo completo y cambia el tráfico de una sola vez; canary envía un porcentaje pequeño del tráfico a la versión nueva y lo aumenta mientras la tasa de errores se mantiene baja, y si no, vuelve atrás."
+          }
+        },
+        {
+          "term": {
+            "en": "Configuration Across Environments",
+            "es": "Configuración entre entornos"
+          },
+          "definition": {
+            "en": "The twelve-factor app keeps configuration (URLs, credentials, feature flags, sizes) in the environment, not in code, so one build runs in every environment. A good app declares the settings it needs with types and defaults, validates them at startup and fails fast with a clear message.",
+            "es": "La metodología twelve-factor guarda la configuración (URLs, credenciales, banderas de funciones, tamaños) en el entorno y no en el código, para que un mismo build funcione en todos los entornos. Una buena app declara los ajustes que necesita con tipos y valores por defecto, los valida al arrancar y falla rápido con un mensaje claro."
+          }
+        },
+        {
+          "term": {
+            "en": "Monitoring, Logs and Health Checks",
+            "es": "Monitoreo, registros y chequeos de salud"
+          },
+          "definition": {
+            "en": "Observability combines logs (events, ideally structured JSON on stdout), metrics (request rate, error rate, latency percentiles, saturation) and traces. Alerts fire on symptoms users feel. Health endpoints tell the platform whether to restart an instance (liveness) or stop routing traffic to it (readiness).",
+            "es": "La observabilidad combina registros (eventos, idealmente JSON estructurado en stdout), métricas (tasa de peticiones, tasa de errores, percentiles de latencia, saturación) y trazas. Las alertas se disparan con los síntomas que sienten los usuarios. Los endpoints de salud le dicen a la plataforma si debe reiniciar una instancia (liveness) o dejar de enviarle tráfico (readiness)."
+          }
+        },
+        {
+          "term": {
+            "en": "Deploying on Platforms",
+            "es": "Desplegar en plataformas"
+          },
+          "definition": {
+            "en": "A platform as a service (Render, Fly.io, Google Cloud Run, Railway, Heroku) runs your container image for you: it handles builds or pulls, HTTPS and domains, secrets, health-checked releases, restarts, logs and autoscaling, sometimes down to zero instances. You keep responsibility for the app, its configuration and its data.",
+            "es": "Una plataforma como servicio (Render, Fly.io, Google Cloud Run, Railway, Heroku) ejecuta tu imagen de contenedor por ti: se encarga de los builds o descargas, HTTPS y dominios, secretos, versiones con chequeo de salud, reinicios, registros y escalado automático, a veces hasta cero instancias. Tú sigues siendo responsable de la app, su configuración y sus datos."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Docker docs: GitHub Actions with Docker",
+            "es": "Documentación de Docker: GitHub Actions con Docker (en inglés)"
+          },
+          "url": "https://docs.docker.com/build/ci/github-actions/"
+        },
+        {
+          "label": {
+            "en": "The Twelve-Factor App",
+            "es": "The Twelve-Factor App (el sitio también está en español)"
+          },
+          "url": "https://12factor.net/"
+        },
+        {
+          "label": {
+            "en": "Google SRE book: Monitoring Distributed Systems",
+            "es": "Libro de SRE de Google: monitorear sistemas distribuidos (en inglés)"
+          },
+          "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        },
+        {
+          "label": {
+            "en": "Martin Fowler: Blue Green Deployment",
+            "es": "Martin Fowler: despliegue blue-green (en inglés)"
+          },
+          "url": "https://martinfowler.com/bliki/BlueGreenDeployment.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which image tag should a production deployment reference?",
+            "es": "¿A qué etiqueta de imagen debería hacer referencia un despliegue a producción?"
+          },
+          "options": {
+            "en": [
+              "An immutable one such as the commit SHA or a version, the same one tested in staging",
+              "latest, so it always gets the newest build",
+              "main, so it follows the main branch",
+              "Any tag; CD rebuilds the image anyway"
+            ],
+            "es": [
+              "Una inmutable, como el SHA del commit o una versión, la misma que se probó en staging",
+              "latest, para que siempre reciba el build más nuevo",
+              "main, para que siga a la rama principal",
+              "Cualquiera; CD reconstruye la imagen de todos modos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Moving tags make it impossible to know what is running or to roll back reliably. Build once in CI and promote that exact image through every environment.",
+            "es": "Las etiquetas que se mueven hacen imposible saber qué está corriendo o volver atrás de forma confiable. Construye una vez en CI y promueve exactamente esa imagen por todos los entornos."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the main risk of a rolling deployment that blue-green avoids?",
+            "es": "¿Cuál es el principal riesgo de un despliegue rolling que blue-green evita?"
+          },
+          "options": {
+            "en": [
+              "Old and new versions serve traffic at the same time during the rollout",
+              "It needs twice the servers",
+              "It cannot be rolled back",
+              "It requires a canary first"
+            ],
+            "es": [
+              "Que las versiones vieja y nueva atienden tráfico al mismo tiempo durante el despliegue",
+              "Que necesita el doble de servidores",
+              "Que no se puede volver atrás",
+              "Que requiere un canary primero"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "During a rolling update both versions are live, so they must be compatible (APIs, database schema, sessions). Blue-green switches all traffic at once, at the cost of double capacity during the switch.",
+            "es": "Durante una actualización rolling las dos versiones están activas, así que deben ser compatibles (APIs, esquema de la base de datos, sesiones). Blue-green cambia todo el tráfico de una vez, a cambio de capacidad doble durante el cambio."
+          }
+        },
+        {
+          "question": {
+            "en": "A canary at 5% shows an error rate of 9% while the stable version shows 0.3%. What should the pipeline do?",
+            "es": "Un canary al 5% muestra una tasa de errores del 9% mientras la versión estable muestra 0.3%. ¿Qué debería hacer el pipeline?"
+          },
+          "options": {
+            "en": [
+              "Send 0% to the canary and stop the rollout",
+              "Increase it to 25% to collect more data",
+              "Restart the stable version",
+              "Ignore it, because only 5% of users are affected"
+            ],
+            "es": [
+              "Mandar 0% al canary y detener el despliegue",
+              "Subirlo al 25% para juntar más datos",
+              "Reiniciar la versión estable",
+              "Ignorarlo, porque solo afecta al 5% de los usuarios"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The whole point of a canary is to limit damage: when its metrics are clearly worse than the baseline, roll back automatically and investigate.",
+            "es": "El objetivo del canary es limitar el daño: cuando sus métricas son claramente peores que las de la versión base, vuelve atrás automáticamente e investiga."
+          }
+        },
+        {
+          "question": {
+            "en": "According to the twelve-factor app, where should the database URL for production live?",
+            "es": "Según twelve-factor, ¿dónde debería estar la URL de la base de datos de producción?"
+          },
+          "options": {
+            "en": [
+              "In an environment variable provided at run time",
+              "In a settings file inside the image",
+              "Hard-coded behind an if statement on the hostname",
+              "In the Dockerfile as an ENV instruction"
+            ],
+            "es": [
+              "En una variable de entorno entregada al ejecutar",
+              "En un archivo de configuración dentro de la imagen",
+              "Escrita en el código detrás de un if según el nombre del host",
+              "En el Dockerfile como instrucción ENV"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Config that varies between deploys belongs in the environment, so the same image runs everywhere and credentials never live in the code or the image.",
+            "es": "La configuración que cambia entre despliegues va en el entorno, para que la misma imagen funcione en todos lados y las credenciales nunca vivan en el código ni en la imagen."
+          }
+        },
+        {
+          "question": {
+            "en": "Your readiness check fails because the database is down. What should happen?",
+            "es": "Tu chequeo de readiness falla porque la base de datos está caída. ¿Qué debería pasar?"
+          },
+          "options": {
+            "en": [
+              "The load balancer stops sending traffic to that instance, without restarting it",
+              "The platform restarts the container immediately",
+              "The container is deleted and rebuilt",
+              "Nothing; readiness is only checked at startup"
+            ],
+            "es": [
+              "El balanceador de carga deja de enviarle tráfico a esa instancia, sin reiniciarla",
+              "La plataforma reinicia el contenedor de inmediato",
+              "El contenedor se borra y se reconstruye",
+              "Nada; readiness solo se revisa al arrancar"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Readiness controls routing; liveness controls restarts. Restarting would not fix the database and would make recovery slower.",
+            "es": "Readiness controla el enrutamiento; liveness controla los reinicios. Reiniciar no arreglaría la base de datos y haría más lenta la recuperación."
+          }
+        },
+        {
+          "question": {
+            "en": "Why alert on the 95th percentile latency instead of the average?",
+            "es": "¿Por qué alertar sobre el percentil 95 de latencia en lugar del promedio?"
+          },
+          "options": {
+            "en": [
+              "Averages hide slow requests that a real share of users experience",
+              "The p95 is always lower, so there are fewer alerts",
+              "Averages cannot be computed from logs",
+              "Platforms only report percentiles"
+            ],
+            "es": [
+              "Los promedios esconden peticiones lentas que una parte real de los usuarios sufre",
+              "El p95 siempre es más bajo, así que hay menos alertas",
+              "Los promedios no se pueden calcular a partir de registros",
+              "Las plataformas solo reportan percentiles"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Many fast requests can pull the average down while 1 in 20 users waits seconds. Percentiles describe what those users actually feel.",
+            "es": "Muchas peticiones rápidas pueden bajar el promedio mientras 1 de cada 20 usuarios espera varios segundos. Los percentiles describen lo que esos usuarios realmente sienten."
           }
         }
       ]

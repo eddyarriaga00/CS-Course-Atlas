@@ -10134,5 +10134,649 @@
     ]
    ]
   }
+ ],
+ "dk-containers": [
+  {
+   "id": "dk-parse-port",
+   "title": {
+    "en": "Parse a port mapping",
+    "es": "Interpreta un mapeo de puertos"
+   },
+   "prompt": {
+    "en": "Write `parse_port(spec)` for `docker run -p` values. Return a tuple `(host_ip, host_port, container_port, protocol)`. The forms are `\"8080:80\"`, `\"8080:80/udp\"` and `\"127.0.0.1:5432:5432\"`. When no IP is given use `\"0.0.0.0\"`; when no protocol is given use `\"tcp\"`. Ports are integers.",
+    "es": "Escribe `parse_port(spec)` para los valores de `docker run -p`. Devuelve una tupla `(host_ip, host_port, container_port, protocol)`. Las formas son `\"8080:80\"`, `\"8080:80/udp\"` y `\"127.0.0.1:5432:5432\"`. Si no se da una IP usa `\"0.0.0.0\"`; si no se da un protocolo usa `\"tcp\"`. Los puertos son enteros."
+   },
+   "starter": "def parse_port(spec):\n    host, container = spec.split(\":\")\n    return (\"0.0.0.0\", int(host), int(container), \"tcp\")\n",
+   "solution": "def parse_port(spec):\n    protocol = \"tcp\"\n    if \"/\" in spec:\n        spec, protocol = spec.split(\"/\")\n    parts = spec.split(\":\")\n    host_ip = parts[0] if len(parts) == 3 else \"0.0.0.0\"\n    return (host_ip, int(parts[-2]), int(parts[-1]), protocol)\n",
+   "hint": {
+    "en": "Split off the `/protocol` first. Then split on `:`: the last two parts are always the host and container ports, and a third part in front is the IP.",
+    "es": "Separa primero el `/protocolo`. Luego divide por `:`: las dos últimas partes siempre son el puerto del host y el del contenedor, y una tercera parte al principio es la IP."
+   },
+   "tests": [
+    [
+     "parse_port('8080:80')",
+     "('0.0.0.0', 8080, 80, 'tcp')"
+    ],
+    [
+     "parse_port('8080:80/tcp')",
+     "('0.0.0.0', 8080, 80, 'tcp')"
+    ],
+    [
+     "parse_port('5353:53/udp')",
+     "('0.0.0.0', 5353, 53, 'udp')"
+    ],
+    [
+     "parse_port('127.0.0.1:5432:5432')",
+     "('127.0.0.1', 5432, 5432, 'tcp')"
+    ],
+    [
+     "parse_port('127.0.0.1:8000:80/tcp')",
+     "('127.0.0.1', 8000, 80, 'tcp')"
+    ]
+   ]
+  },
+  {
+   "id": "dk-image-ref",
+   "title": {
+    "en": "Expand an image reference",
+    "es": "Completa una referencia de imagen"
+   },
+   "prompt": {
+    "en": "Write `expand(ref)` that returns the full reference Docker would pull, as `\"registry/repository:tag\"`. Rules: if the first part before `/` contains a `.` or `:` or is `localhost`, it is the registry; otherwise the registry is `docker.io`. A Docker Hub name with no `/` gets `library/` in front. A missing tag becomes `latest` (a `:` in the last part is the tag). You will not get digests.",
+    "es": "Escribe `expand(ref)` que devuelva la referencia completa que Docker descargaría, como `\"registro/repositorio:etiqueta\"`. Reglas: si la primera parte antes de `/` contiene un `.` o `:` o es `localhost`, es el registro; si no, el registro es `docker.io`. Un nombre de Docker Hub sin `/` lleva `library/` adelante. Si falta la etiqueta se usa `latest` (un `:` en la última parte es la etiqueta). No recibirás digests."
+   },
+   "starter": "def expand(ref):\n    if \":\" not in ref:\n        ref += \":latest\"\n    return \"docker.io/\" + ref\n",
+   "solution": "def expand(ref):\n    name, tag = ref, \"latest\"\n    if \":\" in ref.rsplit(\"/\", 1)[-1]:\n        name, tag = ref.rsplit(\":\", 1)\n    parts = name.split(\"/\")\n    if len(parts) > 1 and (\".\" in parts[0] or \":\" in parts[0] or parts[0] == \"localhost\"):\n        return f\"{name}:{tag}\"\n    if len(parts) == 1:\n        name = \"library/\" + name\n    return f\"docker.io/{name}:{tag}\"\n",
+   "hint": {
+    "en": "Find the tag only in the last `/`-separated part, so `localhost:5000/tools` is not mistaken for a tag. Then decide whether the first part is a registry host.",
+    "es": "Busca la etiqueta solo en la última parte separada por `/`, para que `localhost:5000/tools` no se confunda con una etiqueta. Después decide si la primera parte es el host de un registro."
+   },
+   "tests": [
+    [
+     "expand('nginx')",
+     "'docker.io/library/nginx:latest'"
+    ],
+    [
+     "expand('redis:7.2')",
+     "'docker.io/library/redis:7.2'"
+    ],
+    [
+     "expand('bitnami/postgresql:16')",
+     "'docker.io/bitnami/postgresql:16'"
+    ],
+    [
+     "expand('ghcr.io/acme/api:v2')",
+     "'ghcr.io/acme/api:v2'"
+    ],
+    [
+     "expand('localhost:5000/tools')",
+     "'localhost:5000/tools:latest'"
+    ],
+    [
+     "expand('quay.io/prometheus/node-exporter')",
+     "'quay.io/prometheus/node-exporter:latest'"
+    ]
+   ]
+  },
+  {
+   "id": "dk-lifecycle",
+   "title": {
+    "en": "Container lifecycle state machine",
+    "es": "Máquina de estados del ciclo de vida"
+   },
+   "prompt": {
+    "en": "Write `apply(state, command)` returning the container's next state. States: `created`, `running`, `paused`, `exited`, `removed`. Commands: `start` (created or exited -> running), `pause` (running -> paused), `unpause` (paused -> running), `stop` and `kill` (running -> exited), `rm` (created or exited -> removed). Any other combination returns the string `\"error\"`.",
+    "es": "Escribe `apply(state, command)` que devuelva el siguiente estado del contenedor. Estados: `created`, `running`, `paused`, `exited`, `removed`. Comandos: `start` (created o exited -> running), `pause` (running -> paused), `unpause` (paused -> running), `stop` y `kill` (running -> exited), `rm` (created o exited -> removed). Cualquier otra combinación devuelve la cadena `\"error\"`."
+   },
+   "starter": "def apply(state, command):\n    if command == \"start\":\n        return \"running\"\n    if command in (\"stop\", \"kill\"):\n        return \"exited\"\n    if command == \"rm\":\n        return \"removed\"\n    return \"error\"\n",
+   "solution": "RULES = {\n    (\"created\", \"start\"): \"running\", (\"exited\", \"start\"): \"running\",\n    (\"running\", \"pause\"): \"paused\", (\"paused\", \"unpause\"): \"running\",\n    (\"running\", \"stop\"): \"exited\", (\"running\", \"kill\"): \"exited\",\n    (\"created\", \"rm\"): \"removed\", (\"exited\", \"rm\"): \"removed\",\n}\n\n\ndef apply(state, command):\n    return RULES.get((state, command), \"error\")\n",
+   "hint": {
+    "en": "A dictionary keyed by `(state, command)` pairs is the whole state machine; `.get(key, \"error\")` handles every invalid move.",
+    "es": "Un diccionario con pares `(estado, comando)` como claves es toda la máquina de estados; `.get(clave, \"error\")` resuelve todos los movimientos inválidos."
+   },
+   "tests": [
+    [
+     "apply('created', 'start')",
+     "'running'"
+    ],
+    [
+     "apply('running', 'pause')",
+     "'paused'"
+    ],
+    [
+     "apply('paused', 'unpause')",
+     "'running'"
+    ],
+    [
+     "apply('exited', 'start')",
+     "'running'"
+    ],
+    [
+     "apply('running', 'rm')",
+     "'error'"
+    ],
+    [
+     "apply('paused', 'stop')",
+     "'error'"
+    ],
+    [
+     "apply('exited', 'rm')",
+     "'removed'"
+    ],
+    [
+     "apply('removed', 'start')",
+     "'error'"
+    ]
+   ]
+  },
+  {
+   "id": "dk-exit-code",
+   "title": {
+    "en": "Why did it exit?",
+    "es": "¿Por qué terminó?"
+   },
+   "prompt": {
+    "en": "Write `exit_reason(code)` for a container's exit code: `0` -> `\"success\"`, `137` -> `\"killed (SIGKILL or out of memory)\"`, `143` -> `\"terminated (SIGTERM)\"`, any other code from 129 to 255 -> `\"signal N\"` where N is `code - 128`, and any other non-zero code -> `\"app error\"`.",
+    "es": "Escribe `exit_reason(code)` para el código de salida de un contenedor: `0` -> `\"success\"`, `137` -> `\"killed (SIGKILL or out of memory)\"`, `143` -> `\"terminated (SIGTERM)\"`, cualquier otro código de 129 a 255 -> `\"signal N\"` donde N es `code - 128`, y cualquier otro código distinto de cero -> `\"app error\"`."
+   },
+   "starter": "def exit_reason(code):\n    if code == 0:\n        return \"success\"\n    return \"app error\"\n",
+   "solution": "def exit_reason(code):\n    if code == 0:\n        return \"success\"\n    if code == 137:\n        return \"killed (SIGKILL or out of memory)\"\n    if code == 143:\n        return \"terminated (SIGTERM)\"\n    if 129 <= code <= 255:\n        return f\"signal {code - 128}\"\n    return \"app error\"\n",
+   "hint": {
+    "en": "Check the specific codes 137 and 143 before the general 129-255 range, and the range before the catch-all.",
+    "es": "Revisa los códigos específicos 137 y 143 antes del rango general 129-255, y el rango antes del caso general."
+   },
+   "tests": [
+    [
+     "exit_reason(0)",
+     "'success'"
+    ],
+    [
+     "exit_reason(1)",
+     "'app error'"
+    ],
+    [
+     "exit_reason(137)",
+     "'killed (SIGKILL or out of memory)'"
+    ],
+    [
+     "exit_reason(143)",
+     "'terminated (SIGTERM)'"
+    ],
+    [
+     "exit_reason(130)",
+     "'signal 2'"
+    ],
+    [
+     "exit_reason(2)",
+     "'app error'"
+    ]
+   ]
+  }
+ ],
+ "dk-dockerfiles": [
+  {
+   "id": "dk-cache-rebuild",
+   "title": {
+    "en": "Which steps rebuild?",
+    "es": "¿Qué pasos se reconstruyen?"
+   },
+   "prompt": {
+    "en": "Two lists hold the cache keys of each build step, before and after a change (same length). Docker reuses a step only if it and every step before it are unchanged. Write `rebuilt_steps(old, new)` returning the 0-based indexes of the steps that run again.",
+    "es": "Dos listas tienen las claves de caché de cada paso del build, antes y después de un cambio (mismo largo). Docker reutiliza un paso solo si ese paso y todos los anteriores no cambiaron. Escribe `rebuilt_steps(old, new)` que devuelva los índices (desde 0) de los pasos que se ejecutan de nuevo."
+   },
+   "starter": "def rebuilt_steps(old, new):\n    return [i for i in range(len(new)) if old[i] != new[i]]\n",
+   "solution": "def rebuilt_steps(old, new):\n    for i in range(len(new)):\n        if old[i] != new[i]:\n            return list(range(i, len(new)))\n    return []\n",
+   "hint": {
+    "en": "Find the first index where the keys differ; from there to the end, everything rebuilds, even steps whose own key did not change.",
+    "es": "Encuentra el primer índice donde las claves difieren; desde ahí hasta el final todo se reconstruye, incluso los pasos cuya clave no cambió."
+   },
+   "tests": [
+    [
+     "rebuilt_steps(['a', 'b', 'c', 'd'], ['a', 'b', 'X', 'd'])",
+     "[2, 3]"
+    ],
+    [
+     "rebuilt_steps(['a', 'b', 'c'], ['a', 'b', 'c'])",
+     "[]"
+    ],
+    [
+     "rebuilt_steps(['a', 'b', 'c'], ['Z', 'b', 'c'])",
+     "[0, 1, 2]"
+    ],
+    [
+     "rebuilt_steps(['a', 'b', 'c', 'd', 'e'], ['a', 'b', 'c', 'd', 'E'])",
+     "[4]"
+    ]
+   ]
+  },
+  {
+   "id": "dk-lint",
+   "title": {
+    "en": "A tiny Dockerfile linter",
+    "es": "Un pequeño revisor de Dockerfiles"
+   },
+   "prompt": {
+    "en": "Write `lint(lines)` for a list of Dockerfile lines. Return a list of problem codes, in this order, including each code at most once: `\"unpinned-base\"` if any `FROM` image has no tag or uses `:latest`; `\"runs-as-root\"` if there is no `USER` line or the last one is `USER root`; `\"secret-in-env\"` if an `ENV` line contains `PASSWORD`, `SECRET` or `TOKEN` (any case). Ignore the `AS name` part of FROM.",
+    "es": "Escribe `lint(lines)` para una lista de líneas de un Dockerfile. Devuelve una lista de códigos de problema, en este orden y sin repetir: `\"unpinned-base\"` si alguna imagen de `FROM` no tiene etiqueta o usa `:latest`; `\"runs-as-root\"` si no hay ninguna línea `USER` o la última es `USER root`; `\"secret-in-env\"` si una línea `ENV` contiene `PASSWORD`, `SECRET` o `TOKEN` (en mayúsculas o minúsculas). Ignora la parte `AS nombre` de FROM."
+   },
+   "starter": "def lint(lines):\n    problems = []\n    if not any(l.startswith(\"USER\") for l in lines):\n        problems.append(\"runs-as-root\")\n    return problems\n",
+   "solution": "def lint(lines):\n    problems = []\n    for line in lines:\n        if line.startswith(\"FROM \"):\n            image = line.split()[1]\n            if \":\" not in image or image.endswith(\":latest\"):\n                problems.append(\"unpinned-base\")\n                break\n    users = [l.split()[1] for l in lines if l.startswith(\"USER \")]\n    if not users or users[-1] == \"root\":\n        problems.append(\"runs-as-root\")\n    for line in lines:\n        upper = line.upper()\n        if line.startswith(\"ENV \") and any(w in upper for w in (\"PASSWORD\", \"SECRET\", \"TOKEN\")):\n            problems.append(\"secret-in-env\")\n            break\n    return problems\n",
+   "hint": {
+    "en": "Do three separate passes, one per rule, in the order the codes must appear. For FROM, the image is the second word of the line.",
+    "es": "Haz tres recorridos separados, uno por regla, en el orden en que deben aparecer los códigos. En FROM, la imagen es la segunda palabra de la línea."
+   },
+   "tests": [
+    [
+     "lint(['FROM python:3.12-slim', 'USER app'])",
+     "[]"
+    ],
+    [
+     "lint(['FROM python', 'USER app'])",
+     "['unpinned-base']"
+    ],
+    [
+     "lint(['FROM node:latest AS build', 'FROM nginx:1.27', 'USER nginx'])",
+     "['unpinned-base']"
+    ],
+    [
+     "lint(['FROM python:3.12', 'RUN pip install flask'])",
+     "['runs-as-root']"
+    ],
+    [
+     "lint(['FROM python:3.12', 'USER app', 'USER root'])",
+     "['runs-as-root']"
+    ],
+    [
+     "lint(['FROM alpine', 'ENV api_token=abc'])",
+     "['unpinned-base', 'runs-as-root', 'secret-in-env']"
+    ]
+   ]
+  },
+  {
+   "id": "dk-final-command",
+   "title": {
+    "en": "ENTRYPOINT plus CMD",
+    "es": "ENTRYPOINT más CMD"
+   },
+   "prompt": {
+    "en": "Write `final_command(entrypoint, cmd, args)` with exec-form rules. Each argument is a list (an empty list means \"not set\"). If `args` (from `docker run IMAGE args...`) is not empty it replaces `cmd`. The result is `entrypoint + cmd` after that replacement, as a list.",
+    "es": "Escribe `final_command(entrypoint, cmd, args)` con las reglas de la forma exec. Cada argumento es una lista (una lista vacía significa \"no definido\"). Si `args` (de `docker run IMAGEN args...`) no está vacía, reemplaza a `cmd`. El resultado es `entrypoint + cmd` después de ese reemplazo, como lista."
+   },
+   "starter": "def final_command(entrypoint, cmd, args):\n    return entrypoint + cmd + args\n",
+   "solution": "def final_command(entrypoint, cmd, args):\n    if args:\n        cmd = args\n    return entrypoint + cmd\n",
+   "hint": {
+    "en": "Run arguments never append to CMD; they take its place. ENTRYPOINT always stays in front.",
+    "es": "Los argumentos de run nunca se agregan a CMD; toman su lugar. ENTRYPOINT siempre se queda adelante."
+   },
+   "tests": [
+    [
+     "final_command([], ['node', 'server.js'], [])",
+     "['node', 'server.js']"
+    ],
+    [
+     "final_command([], ['node', 'server.js'], ['sh'])",
+     "['sh']"
+    ],
+    [
+     "final_command(['python', 'manage.py'], ['runserver'], [])",
+     "['python', 'manage.py', 'runserver']"
+    ],
+    [
+     "final_command(['python', 'manage.py'], ['runserver'], ['migrate'])",
+     "['python', 'manage.py', 'migrate']"
+    ],
+    [
+     "final_command(['curl'], [], ['-s', 'example.com'])",
+     "['curl', '-s', 'example.com']"
+    ]
+   ]
+  },
+  {
+   "id": "dk-final-size",
+   "title": {
+    "en": "Size of a multi-stage image",
+    "es": "Tamaño de una imagen multi-etapa"
+   },
+   "prompt": {
+    "en": "Each stage is a dict like `{\"name\": \"build\", \"base_mb\": 1100, \"adds_mb\": [310, 6], \"copy_from\": []}`, where `copy_from` holds `(stage_name, mb)` pairs copied with `COPY --from`. Only the last stage ships. Write `final_size(stages)` returning the shipped image's size: its base plus its own `adds_mb` plus everything it copies from other stages.",
+    "es": "Cada etapa es un dict como `{\"name\": \"build\", \"base_mb\": 1100, \"adds_mb\": [310, 6], \"copy_from\": []}`, donde `copy_from` tiene pares `(nombre_etapa, mb)` copiados con `COPY --from`. Solo se envía la última etapa. Escribe `final_size(stages)` que devuelva el tamaño de la imagen enviada: su base más sus propios `adds_mb` más todo lo que copia de otras etapas."
+   },
+   "starter": "def final_size(stages):\n    total = 0\n    for stage in stages:\n        total += stage[\"base_mb\"] + sum(stage[\"adds_mb\"])\n    return total\n",
+   "solution": "def final_size(stages):\n    last = stages[-1]\n    return last[\"base_mb\"] + sum(last[\"adds_mb\"]) + sum(mb for _, mb in last[\"copy_from\"])\n",
+   "hint": {
+    "en": "Earlier stages are thrown away. Look only at `stages[-1]`.",
+    "es": "Las etapas anteriores se descartan. Mira solo `stages[-1]`."
+   },
+   "tests": [
+    [
+     "final_size([{'name': 'build', 'base_mb': 1100, 'adds_mb': [310, 6, 2], 'copy_from': []}, {'name': 'web', 'base_mb': 48, 'adds_mb': [], 'copy_from': [('build', 2)]}])",
+     "50"
+    ],
+    [
+     "final_size([{'name': 'only', 'base_mb': 125, 'adds_mb': [40, 1], 'copy_from': []}])",
+     "166"
+    ],
+    [
+     "final_size([{'name': 'deps', 'base_mb': 900, 'adds_mb': [200], 'copy_from': []}, {'name': 'test', 'base_mb': 900, 'adds_mb': [5], 'copy_from': [('deps', 200)]}, {'name': 'run', 'base_mb': 125, 'adds_mb': [3], 'copy_from': [('deps', 60)]}])",
+     "188"
+    ]
+   ]
+  }
+ ],
+ "dk-compose": [
+  {
+   "id": "dk-start-order",
+   "title": {
+    "en": "Compose start order",
+    "es": "Orden de arranque de Compose"
+   },
+   "prompt": {
+    "en": "`services` maps each service name to the list of services it `depends_on`. Write `start_order(services)` returning a list in which every service comes after its dependencies. When several services are ready at the same time, take them in alphabetical order. If there is a cycle, return `None`.",
+    "es": "`services` asocia el nombre de cada servicio con la lista de servicios de los que `depends_on`. Escribe `start_order(services)` que devuelva una lista en la que cada servicio aparezca después de sus dependencias. Cuando varios servicios están listos al mismo tiempo, tómalos en orden alfabético. Si hay un ciclo, devuelve `None`."
+   },
+   "starter": "def start_order(services):\n    return sorted(services)\n",
+   "solution": "def start_order(services):\n    order, done = [], set()\n    while len(order) < len(services):\n        ready = sorted(n for n, deps in services.items()\n                       if n not in done and all(d in done for d in deps))\n        if not ready:\n            return None\n        order.extend(ready)\n        done.update(ready)\n    return order\n",
+   "hint": {
+    "en": "Repeat: collect every not-yet-started service whose dependencies are all started, sort that batch, append it. If a round finds nothing ready, there is a cycle.",
+    "es": "Repite: junta todos los servicios aún no iniciados cuyas dependencias ya estén iniciadas, ordena ese grupo y agrégalo. Si en una vuelta no hay nada listo, hay un ciclo."
+   },
+   "tests": [
+    [
+     "start_order({'web': ['db', 'cache'], 'db': [], 'cache': []})",
+     "['cache', 'db', 'web']"
+    ],
+    [
+     "start_order({'web': ['api'], 'api': ['db'], 'db': []})",
+     "['db', 'api', 'web']"
+    ],
+    [
+     "start_order({'worker': ['queue', 'db'], 'web': ['db'], 'db': [], 'queue': []})",
+     "['db', 'queue', 'web', 'worker']"
+    ],
+    [
+     "start_order({'a': ['b'], 'b': ['a']})",
+     "None"
+    ],
+    [
+     "start_order({'solo': []})",
+     "['solo']"
+    ]
+   ]
+  },
+  {
+   "id": "dk-health-status",
+   "title": {
+    "en": "Healthcheck status",
+    "es": "Estado del healthcheck"
+   },
+   "prompt": {
+    "en": "Write `health_status(results, retries)` where `results` is the list of check results so far (`True` = passed). Return `\"starting\"` if no check has passed yet and there are fewer than `retries` consecutive failures at the end; `\"unhealthy\"` if the last `retries` results are all failures; otherwise `\"healthy\"`.",
+    "es": "Escribe `health_status(results, retries)` donde `results` es la lista de resultados de las revisiones hasta ahora (`True` = pasó). Devuelve `\"starting\"` si todavía no pasó ninguna revisión y al final hay menos de `retries` fallos seguidos; `\"unhealthy\"` si los últimos `retries` resultados son todos fallos; y si no, `\"healthy\"`."
+   },
+   "starter": "def health_status(results, retries):\n    if results and results[-1]:\n        return \"healthy\"\n    return \"unhealthy\"\n",
+   "solution": "def health_status(results, retries):\n    streak = 0\n    for ok in reversed(results):\n        if ok:\n            break\n        streak += 1\n    if streak >= retries:\n        return \"unhealthy\"\n    if not any(results):\n        return \"starting\"\n    return \"healthy\"\n",
+   "hint": {
+    "en": "Count the failures at the end of the list (stop at the first success going backwards). Check `unhealthy` first, then whether anything ever passed.",
+    "es": "Cuenta los fallos al final de la lista (detente en el primer éxito yendo hacia atrás). Revisa primero `unhealthy` y luego si alguna vez pasó algo."
+   },
+   "tests": [
+    [
+     "health_status([], 3)",
+     "'starting'"
+    ],
+    [
+     "health_status([False, False], 3)",
+     "'starting'"
+    ],
+    [
+     "health_status([False, False, True], 3)",
+     "'healthy'"
+    ],
+    [
+     "health_status([True, False, False], 3)",
+     "'healthy'"
+    ],
+    [
+     "health_status([True, False, False, False], 3)",
+     "'unhealthy'"
+    ],
+    [
+     "health_status([False, False, False], 3)",
+     "'unhealthy'"
+    ]
+   ]
+  },
+  {
+   "id": "dk-resolve-env",
+   "title": {
+    "en": "Interpolate ${VAR} like Compose",
+    "es": "Interpola ${VAR} como Compose"
+   },
+   "prompt": {
+    "en": "Write `interpolate(text, env)` that replaces `${NAME}` with `env[NAME]` (or an empty string if missing) and `${NAME:-default}` with `env[NAME]` if it is set and not empty, otherwise `default`. Other text is left as is.",
+    "es": "Escribe `interpolate(text, env)` que reemplace `${NAME}` por `env[NAME]` (o una cadena vacía si no existe) y `${NAME:-default}` por `env[NAME]` si está definida y no está vacía, o si no por `default`. El resto del texto queda igual."
+   },
+   "starter": "def interpolate(text, env):\n    for name, value in env.items():\n        text = text.replace(\"${\" + name + \"}\", value)\n    return text\n",
+   "solution": "def interpolate(text, env):\n    out, i = \"\", 0\n    while i < len(text):\n        if text.startswith(\"${\", i):\n            end = text.index(\"}\", i)\n            name, sep, default = text[i + 2:end].partition(\":-\")\n            value = env.get(name, \"\")\n            out += value if value or not sep else default\n            i = end + 1\n        else:\n            out += text[i]\n            i += 1\n    return out\n",
+   "hint": {
+    "en": "Scan the string; when you find `${`, take everything up to `}` and split it on `:-` with `partition`.",
+    "es": "Recorre la cadena; cuando encuentres `${`, toma todo hasta `}` y divídelo en `:-` con `partition`."
+   },
+   "tests": [
+    [
+     "interpolate('db:${PORT}', {'PORT': '5432'})",
+     "'db:5432'"
+    ],
+    [
+     "interpolate('${PORT:-8000}', {})",
+     "'8000'"
+    ],
+    [
+     "interpolate('${PORT:-8000}', {'PORT': '9000'})",
+     "'9000'"
+    ],
+    [
+     "interpolate('${PORT:-8000}', {'PORT': ''})",
+     "'8000'"
+    ],
+    [
+     "interpolate('pw=${DB_PASSWORD}', {})",
+     "'pw='"
+    ],
+    [
+     "interpolate('postgres://${U}:${P}@db/${DB:-app}', {'U': 'app', 'P': 's3'})",
+     "'postgres://app:s3@db/app'"
+    ]
+   ]
+  },
+  {
+   "id": "dk-survives",
+   "title": {
+    "en": "What survives docker compose down?",
+    "es": "¿Qué sobrevive a docker compose down?"
+   },
+   "prompt": {
+    "en": "Write `survives(mount, command)`. `mount` is `\"volume\"`, `\"bind\"`, `\"tmpfs\"` or `\"layer\"` (the container's writable layer). `command` is `\"restart\"`, `\"rm\"`, `\"down\"` or `\"down -v\"`. Return `True` if data written there is still available afterwards. Rules: a restart keeps everything except tmpfs; rm and down lose the layer and tmpfs; `down -v` also deletes named volumes; bind mounts always survive (they are host folders).",
+    "es": "Escribe `survives(mount, command)`. `mount` es `\"volume\"`, `\"bind\"`, `\"tmpfs\"` o `\"layer\"` (la capa escribible del contenedor). `command` es `\"restart\"`, `\"rm\"`, `\"down\"` o `\"down -v\"`. Devuelve `True` si los datos escritos ahí siguen disponibles después. Reglas: un restart conserva todo menos tmpfs; rm y down pierden la capa y tmpfs; `down -v` además borra los volúmenes con nombre; los bind mounts siempre sobreviven (son carpetas del host)."
+   },
+   "starter": "def survives(mount, command):\n    return mount != \"layer\"\n",
+   "solution": "def survives(mount, command):\n    if mount == \"bind\":\n        return True\n    if mount == \"tmpfs\":\n        return False\n    if command == \"restart\":\n        return True\n    if mount == \"layer\":\n        return False\n    return command != \"down -v\"\n",
+   "hint": {
+    "en": "Handle the simple mounts first (bind always, tmpfs never), then the restart case, then the layer, and finally the volume, which only `down -v` deletes.",
+    "es": "Resuelve primero los montajes simples (bind siempre, tmpfs nunca), luego el caso de restart, luego la capa, y por último el volumen, que solo `down -v` borra."
+   },
+   "tests": [
+    [
+     "survives('volume', 'down')",
+     "True"
+    ],
+    [
+     "survives('volume', 'down -v')",
+     "False"
+    ],
+    [
+     "survives('layer', 'restart')",
+     "True"
+    ],
+    [
+     "survives('layer', 'rm')",
+     "False"
+    ],
+    [
+     "survives('tmpfs', 'restart')",
+     "False"
+    ],
+    [
+     "survives('bind', 'down -v')",
+     "True"
+    ]
+   ]
+  }
+ ],
+ "dk-deploying": [
+  {
+   "id": "dk-ci-tags",
+   "title": {
+    "en": "Tags to push from CI",
+    "es": "Etiquetas que publica CI"
+   },
+   "prompt": {
+    "en": "Write `image_tags(ref, sha)` for a CI run. Always include `\"sha-\"` plus the first 7 characters of `sha`. For `refs/heads/main` also add `\"main\"`. For a version tag like `refs/tags/v2.4.1` add `\"2.4.1\"`, `\"2.4\"` and `\"2\"` (in that order). Other branches get only the sha tag. Return a list.",
+    "es": "Escribe `image_tags(ref, sha)` para una ejecución de CI. Incluye siempre `\"sha-\"` más los primeros 7 caracteres de `sha`. Para `refs/heads/main` agrega también `\"main\"`. Para una etiqueta de versión como `refs/tags/v2.4.1` agrega `\"2.4.1\"`, `\"2.4\"` y `\"2\"` (en ese orden). Las demás ramas solo reciben la etiqueta del sha. Devuelve una lista."
+   },
+   "starter": "def image_tags(ref, sha):\n    return [\"latest\"]\n",
+   "solution": "def image_tags(ref, sha):\n    tags = [\"sha-\" + sha[:7]]\n    if ref == \"refs/heads/main\":\n        tags.append(\"main\")\n    elif ref.startswith(\"refs/tags/v\"):\n        version = ref[len(\"refs/tags/v\"):]\n        major, minor, _ = version.split(\".\")\n        tags += [version, f\"{major}.{minor}\", major]\n    return tags\n",
+   "hint": {
+    "en": "Strip the `refs/tags/v` prefix and split the version on dots to build the shorter tags.",
+    "es": "Quita el prefijo `refs/tags/v` y divide la versión por los puntos para armar las etiquetas más cortas."
+   },
+   "tests": [
+    [
+     "image_tags('refs/heads/main', 'c0ffee1234abcd')",
+     "['sha-c0ffee1', 'main']"
+    ],
+    [
+     "image_tags('refs/heads/feature/login', '3f2a9c1d77')",
+     "['sha-3f2a9c1']"
+    ],
+    [
+     "image_tags('refs/tags/v2.4.1', 'c0ffee1234abcd')",
+     "['sha-c0ffee1', '2.4.1', '2.4', '2']"
+    ],
+    [
+     "image_tags('refs/tags/v10.0.3', 'abcdef0123')",
+     "['sha-abcdef0', '10.0.3', '10.0', '10']"
+    ]
+   ]
+  },
+  {
+   "id": "dk-rolling-batches",
+   "title": {
+    "en": "Plan a rolling update",
+    "es": "Planifica una actualización rolling"
+   },
+   "prompt": {
+    "en": "Write `rolling_plan(replicas, batch)` returning the state of the fleet after each step of a rolling update from v1 to v2, as strings of `\"1\"` and `\"2\"`. Each step replaces the next `batch` replicas (the last step may replace fewer). For 4 replicas and batch 1: `[\"2111\", \"2211\", \"2221\", \"2222\"]`.",
+    "es": "Escribe `rolling_plan(replicas, batch)` que devuelva el estado de la flota después de cada paso de una actualización rolling de v1 a v2, como cadenas de `\"1\"` y `\"2\"`. Cada paso reemplaza las siguientes `batch` réplicas (el último paso puede reemplazar menos). Para 4 réplicas y lote 1: `[\"2111\", \"2211\", \"2221\", \"2222\"]`."
+   },
+   "starter": "def rolling_plan(replicas, batch):\n    return [\"2\" * replicas]\n",
+   "solution": "def rolling_plan(replicas, batch):\n    plan = []\n    for done in range(batch, replicas + batch, batch):\n        done = min(done, replicas)\n        plan.append(\"2\" * done + \"1\" * (replicas - done))\n    return plan\n",
+   "hint": {
+    "en": "After step k, `min(k * batch, replicas)` replicas run v2. Build each string from that count.",
+    "es": "Después del paso k, `min(k * batch, replicas)` réplicas ejecutan v2. Arma cada cadena a partir de esa cantidad."
+   },
+   "tests": [
+    [
+     "rolling_plan(4, 1)",
+     "['2111', '2211', '2221', '2222']"
+    ],
+    [
+     "rolling_plan(4, 2)",
+     "['2211', '2222']"
+    ],
+    [
+     "rolling_plan(5, 2)",
+     "['22111', '22221', '22222']"
+    ],
+    [
+     "rolling_plan(3, 5)",
+     "['222']"
+    ]
+   ]
+  },
+  {
+   "id": "dk-canary",
+   "title": {
+    "en": "Canary decision",
+    "es": "Decisión del canary"
+   },
+   "prompt": {
+    "en": "A canary goes through traffic stages such as `[5, 25, 50, 100]`. `error_rates` has the canary's measured error rate at each stage reached so far. Write `canary_result(stages, error_rates, max_error)` that returns `\"rollback at N%\"` for the first stage whose error rate is above `max_error`, `\"promoted\"` if every stage was measured and passed, and `\"continue to N%\"` (the next stage) if all measured stages passed but some remain.",
+    "es": "Un canary pasa por etapas de tráfico como `[5, 25, 50, 100]`. `error_rates` tiene la tasa de errores medida del canary en cada etapa alcanzada hasta ahora. Escribe `canary_result(stages, error_rates, max_error)` que devuelva `\"rollback at N%\"` para la primera etapa cuya tasa de errores supere `max_error`, `\"promoted\"` si se midieron y aprobaron todas las etapas, y `\"continue to N%\"` (la etapa siguiente) si todas las medidas aprobaron pero quedan etapas."
+   },
+   "starter": "def canary_result(stages, error_rates, max_error):\n    if error_rates[-1] > max_error:\n        return f\"rollback at {stages[len(error_rates) - 1]}%\"\n    return \"promoted\"\n",
+   "solution": "def canary_result(stages, error_rates, max_error):\n    for pct, err in zip(stages, error_rates):\n        if err > max_error:\n            return f\"rollback at {pct}%\"\n    if len(error_rates) == len(stages):\n        return \"promoted\"\n    return f\"continue to {stages[len(error_rates)]}%\"\n",
+   "hint": {
+    "en": "Walk the stages and rates together with `zip`. After the loop, compare how many stages were measured with how many exist.",
+    "es": "Recorre juntas las etapas y las tasas con `zip`. Después del ciclo, compara cuántas etapas se midieron con cuántas existen."
+   },
+   "tests": [
+    [
+     "canary_result([5, 25, 50, 100], [0.004, 0.006, 0.005, 0.005], 0.02)",
+     "'promoted'"
+    ],
+    [
+     "canary_result([5, 25, 50, 100], [0.003, 0.09], 0.02)",
+     "'rollback at 25%'"
+    ],
+    [
+     "canary_result([5, 25, 50, 100], [0.003, 0.01], 0.02)",
+     "'continue to 50%'"
+    ],
+    [
+     "canary_result([10, 100], [0.05, 0.0], 0.02)",
+     "'rollback at 10%'"
+    ],
+    [
+     "canary_result([10, 50, 100], [0.01, 0.03, 0.01], 0.02)",
+     "'rollback at 50%'"
+    ]
+   ]
+  },
+  {
+   "id": "dk-config-check",
+   "title": {
+    "en": "Fail fast on bad config",
+    "es": "Falla rápido con configuración mala"
+   },
+   "prompt": {
+    "en": "Write `check_config(env, required)` where `env` is a dict of environment variables (all strings) and `required` maps names to a type name: `\"str\"`, `\"int\"` or `\"bool\"`. Return a sorted list of error strings: `\"NAME missing\"` if absent or empty, `\"NAME not int\"` if it is not all digits, and `\"NAME not bool\"` if it is not `true` or `false` (any case). An empty list means the app may start.",
+    "es": "Escribe `check_config(env, required)` donde `env` es un dict de variables de entorno (todas cadenas) y `required` asocia nombres con un nombre de tipo: `\"str\"`, `\"int\"` o `\"bool\"`. Devuelve una lista ordenada de cadenas de error: `\"NAME missing\"` si falta o está vacía, `\"NAME not int\"` si no son todos dígitos, y `\"NAME not bool\"` si no es `true` o `false` (en mayúsculas o minúsculas). Una lista vacía significa que la app puede arrancar."
+   },
+   "starter": "def check_config(env, required):\n    return [f\"{name} missing\" for name in required if name not in env]\n",
+   "solution": "def check_config(env, required):\n    errors = []\n    for name, kind in required.items():\n        value = env.get(name, \"\")\n        if value == \"\":\n            errors.append(f\"{name} missing\")\n        elif kind == \"int\" and not value.isdigit():\n            errors.append(f\"{name} not int\")\n        elif kind == \"bool\" and value.lower() not in (\"true\", \"false\"):\n            errors.append(f\"{name} not bool\")\n    return sorted(errors)\n",
+   "hint": {
+    "en": "Treat a missing key and an empty string the same way with `env.get(name, \"\")`, then check the type. Sort at the end.",
+    "es": "Trata igual una clave ausente y una cadena vacía con `env.get(name, \"\")`, y luego revisa el tipo. Ordena al final."
+   },
+   "tests": [
+    [
+     "check_config({'DATABASE_URL': 'postgres://db', 'PORT': '8000'}, {'DATABASE_URL': 'str', 'PORT': 'int'})",
+     "[]"
+    ],
+    [
+     "check_config({'PORT': 'eight'}, {'DATABASE_URL': 'str', 'PORT': 'int'})",
+     "['DATABASE_URL missing', 'PORT not int']"
+    ],
+    [
+     "check_config({'DEBUG': 'yes', 'SECRET_KEY': ''}, {'DEBUG': 'bool', 'SECRET_KEY': 'str'})",
+     "['DEBUG not bool', 'SECRET_KEY missing']"
+    ],
+    [
+     "check_config({'DEBUG': 'False'}, {'DEBUG': 'bool'})",
+     "[]"
+    ]
+   ]
+  }
  ]
 }

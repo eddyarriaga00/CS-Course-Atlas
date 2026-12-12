@@ -17,7 +17,8 @@
   "c",
   "cpp",
   "backend",
-  "software-engineering"
+  "software-engineering",
+  "docker"
  ],
  "sequence": [
   "python-first-programs",
@@ -119,7 +120,11 @@
   "se-testing",
   "se-debugging",
   "se-design",
-  "se-teamwork"
+  "se-teamwork",
+  "dk-containers",
+  "dk-dockerfiles",
+  "dk-compose",
+  "dk-deploying"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -221,7 +226,11 @@
   "se-testing": "software-engineering",
   "se-debugging": "software-engineering",
   "se-design": "software-engineering",
-  "se-teamwork": "software-engineering"
+  "se-teamwork": "software-engineering",
+  "dk-containers": "docker",
+  "dk-dockerfiles": "docker",
+  "dk-compose": "docker",
+  "dk-deploying": "docker"
  },
  "modules": [
   {
@@ -1917,6 +1926,74 @@
    "es": {
     "title": "Trabajar en equipo",
     "description": "Cómo los equipos profesionales convierten ideas en software publicado: historias de usuario con criterios de aceptación que se vuelven pruebas, un flujo de ramas y pull requests con mensajes de commit claros y versiones semánticas, listas de revisión de código y comentarios amables y accionables, pipelines de integración continua que se detienen en el primer fallo, y estimación con puntos de historia, velocidad y gráficas de burndown."
+   }
+  },
+  {
+   "id": "dk-containers",
+   "title": "Containers and Images",
+   "description": "Why containers exist and how to use them day to day: containers versus virtual machines and the end of \"works on my machine\", read-only images versus running containers with their own writable layer, running containers with docker run, ps, logs, stop and rm and the -d, -p and --name flags, registries, tags and digests (and why :latest bites), and the container lifecycle with exit codes and restart policies.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Why Containers",
+    "Images and Containers",
+    "Running Containers",
+    "Registries and Tags",
+    "The Container Lifecycle"
+   ],
+   "es": {
+    "title": "Contenedores e imágenes",
+    "description": "Por qué existen los contenedores y cómo usarlos en el día a día: contenedores frente a máquinas virtuales y el fin del \"en mi máquina funciona\", imágenes de solo lectura frente a contenedores en ejecución con su propia capa escribible, ejecutar contenedores con docker run, ps, logs, stop y rm y las opciones -d, -p y --name, registros, etiquetas y digests (y por qué :latest causa problemas), y el ciclo de vida del contenedor con códigos de salida y políticas de reinicio."
+   }
+  },
+  {
+   "id": "dk-dockerfiles",
+   "title": "Writing Dockerfiles",
+   "description": "Build your own images: the core Dockerfile instructions (FROM, RUN, COPY, WORKDIR, ENV, EXPOSE, CMD and ENTRYPOINT) and how CMD and ENTRYPOINT combine, layers and the build cache and how to order steps so rebuilds take seconds, .dockerignore and choosing a small base image, multi-stage builds that ship only what runs, and security basics such as pinned versions, a non-root USER and keeping secrets out of layers.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Dockerfile Instructions",
+    "Layers and Build Cache",
+    ".dockerignore and Image Size",
+    "Multi-Stage Builds",
+    "Security Basics"
+   ],
+   "es": {
+    "title": "Escribir Dockerfiles",
+    "description": "Construye tus propias imágenes: las instrucciones principales del Dockerfile (FROM, RUN, COPY, WORKDIR, ENV, EXPOSE, CMD y ENTRYPOINT) y cómo se combinan CMD y ENTRYPOINT, las capas y la caché de build y cómo ordenar los pasos para que reconstruir tome segundos, .dockerignore y la elección de una imagen base pequeña, builds multi-etapa que solo envían lo que se ejecuta, y seguridad básica como versiones fijas, un USER que no sea root y mantener los secretos fuera de las capas."
+   }
+  },
+  {
+   "id": "dk-compose",
+   "title": "Multi-Container Apps",
+   "description": "Run an app with its database, cache and workers together: named volumes, bind mounts and tmpfs and what survives a container, user-defined networks and reaching services by name, Docker Compose files with services, ports, volumes and profiles, environment variables, .env interpolation and secrets, and healthchecks with depends_on conditions so services start in the right order.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Volumes and Persistent Data",
+    "Networks and Service Discovery",
+    "Docker Compose Files",
+    "Environment Variables and Secrets",
+    "Healthchecks and Startup Order"
+   ],
+   "es": {
+    "title": "Apps con varios contenedores",
+    "description": "Ejecuta una app junto con su base de datos, su caché y sus workers: volúmenes con nombre, bind mounts y tmpfs y qué sobrevive a un contenedor, redes definidas por el usuario y cómo llegar a los servicios por su nombre, archivos de Docker Compose con servicios, puertos, volúmenes y perfiles, variables de entorno, interpolación con .env y secretos, y healthchecks con condiciones de depends_on para que los servicios arranquen en el orden correcto."
+   }
+  },
+  {
+   "id": "dk-deploying",
+   "title": "Deploying to Production",
+   "description": "Get containers from a commit to real users safely: CI/CD pipelines in GitHub Actions that test, build and push tagged images, rolling, blue-green and canary deployment strategies with rollback, one image configured per environment the twelve-factor way, monitoring with structured logs, metrics, alerts and liveness and readiness checks, and what a platform such as Render, Fly.io or Cloud Run does for you.",
+   "difficulty": "intermediate",
+   "topics": [
+    "CI/CD Pipelines",
+    "Deployment Strategies",
+    "Configuration Across Environments",
+    "Monitoring, Logs and Health Checks",
+    "Deploying on Platforms"
+   ],
+   "es": {
+    "title": "Desplegar a producción",
+    "description": "Lleva contenedores de un commit a usuarios reales de forma segura: pipelines de CI/CD en GitHub Actions que prueban, construyen y publican imágenes etiquetadas, estrategias de despliegue rolling, blue-green y canary con vuelta atrás, una sola imagen configurada para cada entorno al estilo twelve-factor, monitoreo con registros estructurados, métricas, alertas y chequeos de liveness y readiness, y lo que una plataforma como Render, Fly.io o Cloud Run hace por ti."
    }
   }
  ]

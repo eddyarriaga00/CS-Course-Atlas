@@ -118,6 +118,12 @@
    "type": "playlist",
    "title": "Missing Semester IAP 2020",
    "channel": "Missing Semester"
+  },
+  "docker": {
+   "id": "PLy7NrYWoggjzfAHlUusx2wuDwfCrmJYcs",
+   "type": "playlist",
+   "title": "Docker Tutorial for Beginners",
+   "channel": "TechWorld with Nana"
   }
  },
  "modules": {
@@ -4320,6 +4326,166 @@
      "type": "video",
      "title": "What Are Story Points in Agile? (Agile Estimation Explained)",
      "channel": "Mountain Goat Software: Agile & Scrum Mastery"
+    }
+   }
+  },
+  "dk-containers": {
+   "series": {
+    "id": "PLy7NrYWoggjzfAHlUusx2wuDwfCrmJYcs",
+    "type": "playlist",
+    "title": "Docker Tutorial for Beginners",
+    "channel": "TechWorld with Nana"
+   },
+   "topics": {
+    "Why Containers": {
+     "id": "cjXI-yxqGTI",
+     "type": "video",
+     "title": "Containers vs VMs: What's the difference?",
+     "channel": "IBM Technology"
+    },
+    "Images and Containers": {
+     "id": "Gjnup-PuquQ",
+     "type": "video",
+     "title": "Docker in 100 Seconds",
+     "channel": "Fireship"
+    },
+    "Running Containers": {
+     "id": "eGz9DS-aIeY",
+     "type": "video",
+     "title": "you need to learn Docker RIGHT NOW!! // Docker Containers 101",
+     "channel": "NetworkChuck"
+    },
+    "Registries and Tags": {
+     "id": "vWSRWpOPHws",
+     "type": "video",
+     "title": "Private Repository explained | Registry on AWS - Docker in Practice || Docker Tutorial 11",
+     "channel": "TechWorld with Nana"
+    },
+    "The Container Lifecycle": {
+     "id": "nFeJum_UuMg",
+     "type": "video",
+     "title": "Docker Containers Lifecycle | create, start, run, stop and kill a container | Geekific",
+     "channel": "Geekific"
+    }
+   }
+  },
+  "dk-dockerfiles": {
+   "series": {
+    "id": "PL4cUxeGkcC9hxjeEtdHFNYMtCpjNBm3h7",
+    "type": "playlist",
+    "title": "Docker Crash Course Tutorial",
+    "channel": "Net Ninja"
+   },
+   "topics": {
+    "Dockerfile Instructions": {
+     "id": "WmcdMiyqfZs",
+     "type": "video",
+     "title": "Dockerfile Tutorial - Docker in Practice || Docker Tutorial 10",
+     "channel": "TechWorld with Nana"
+    },
+    "Layers and Build Cache": {
+     "id": "_nMpndIyaBU",
+     "type": "video",
+     "title": "Docker Crash Course #8 - Layer Caching",
+     "channel": "Net Ninja"
+    },
+    ".dockerignore and Image Size": {
+     "id": "t779DVjCKCs",
+     "type": "video",
+     "title": "Docker Image BEST Practices - From 1.2GB to 10MB",
+     "channel": "Better Stack"
+    },
+    "Multi-Stage Builds": {
+     "id": "OVYNUg0aODw",
+     "type": "video",
+     "title": "docker: multi-stage builds (intermediate) anthony explains #503",
+     "channel": "anthonywritescode"
+    },
+    "Security Basics": {
+     "id": "8vXoMqWgbQQ",
+     "type": "video",
+     "title": "Top 8 Docker Best Practices for using Docker in Production",
+     "channel": "TechWorld with Nana"
+    }
+   }
+  },
+  "dk-compose": {
+   "series": {
+    "id": "PL4cUxeGkcC9hxjeEtdHFNYMtCpjNBm3h7",
+    "type": "playlist",
+    "title": "Docker Crash Course Tutorial",
+    "channel": "Net Ninja"
+   },
+   "topics": {
+    "Volumes and Persistent Data": {
+     "id": "p2PH_YPCsis",
+     "type": "video",
+     "title": "Docker Volumes explained in 6 minutes",
+     "channel": "TechWorld with Nana"
+    },
+    "Networks and Service Discovery": {
+     "id": "bKFMS5C4CG0",
+     "type": "video",
+     "title": "Docker networking is CRAZY!! (you NEED to learn it)",
+     "channel": "NetworkChuck"
+    },
+    "Docker Compose Files": {
+     "id": "SXwC9fSwct8",
+     "type": "video",
+     "title": "Ultimate Docker Compose Tutorial",
+     "channel": "TechWorld with Nana"
+    },
+    "Environment Variables and Secrets": {
+     "id": "oU2nNBwlOTA",
+     "type": "video",
+     "title": "The Best Way to Manage .env Variables in Docker (Compose, Secrets & More)",
+     "channel": "Infisical"
+    },
+    "Healthchecks and Startup Order": {
+     "id": "i_VTmlkFh0g",
+     "type": "video",
+     "title": "Docker Compose depends_on Is Not Readiness: Healthchecks and service_healthy (Docker Lesson 29)",
+     "channel": "DevOps Simplified"
+    }
+   }
+  },
+  "dk-deploying": {
+   "series": {
+    "id": "PLy7NrYWoggjzSIlwxeBbcgfAdYoxCIrM2",
+    "type": "playlist",
+    "title": "CI/CD Tutorials",
+    "channel": "TechWorld with Nana"
+   },
+   "topics": {
+    "CI/CD Pipelines": {
+     "id": "R8_veQiYBjI",
+     "type": "video",
+     "title": "GitHub Actions Tutorial - Basic Concepts and CI/CD Pipeline with Docker",
+     "channel": "TechWorld with Nana"
+    },
+    "Deployment Strategies": {
+     "id": "AWVTKBUnoIg",
+     "type": "video",
+     "title": "Top 5 Most-Used Deployment Strategies",
+     "channel": "ByteByteGo"
+    },
+    "Configuration Across Environments": {
+     "id": "1OhmRmMsGdQ",
+     "type": "video",
+     "title": "What is 12-Factor App? | Twelve Factor App Methodology Explained | KodeKloud",
+     "channel": "KodeKloud"
+    },
+    "Monitoring, Logs and Health Checks": {
+     "id": "CAQ_a2-9UOI",
+     "type": "video",
+     "title": "Observability vs. APM vs. Monitoring",
+     "channel": "IBM Technology"
+    },
+    "Deploying on Platforms": {
+     "id": "QAbqJzd0PEE",
+     "type": "video",
+     "title": "PaaS Explained",
+     "channel": "IBM Technology"
     }
    }
   }
