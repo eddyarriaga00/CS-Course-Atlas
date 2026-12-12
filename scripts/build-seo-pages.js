@@ -60,7 +60,8 @@ const CATEGORY_ROUTE_MAP = {
     statistics: '/statistics',
     compilers: '/compilers',
     'distributed-systems': '/distributed-systems',
-    theory: '/theory'
+    theory: '/theory',
+    calculus: '/calculus'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -92,7 +93,8 @@ const CATEGORY_LABEL_MAP = {
     statistics: 'Statistics for CS',
     compilers: 'Compilers & Interpreters',
     'distributed-systems': 'Distributed Systems',
-    theory: 'Theory of Computation'
+    theory: 'Theory of Computation',
+    calculus: 'Calculus for CS'
 };
 
 const ROUTE_PAGES = [
@@ -376,6 +378,15 @@ const ROUTE_PAGES = [
         moduleCategory: 'theory'
     },
     {
+        route: '/calculus',
+        filename: 'calculus.html',
+        title: 'Calculus for CS | CS Course Atlas',
+        description: 'Learn calculus for computer science with runnable Python: functions and ASCII plots, limits, continuity, limits at infinity and Big-O growth rates, epsilon-delta, derivatives and the chain rule behind backpropagation, finite differences and numerical error, symbolic differentiation, critical points, Newton\'s method, gradient descent, Euler steps for game physics, Riemann sums, the fundamental theorem of calculus, trapezoid and Simpson rules, probability densities, and geometric, harmonic and Taylor series.',
+        heading: 'Calculus for CS',
+        lead: 'Change and accumulation, from growth rates to gradient descent.',
+        moduleCategory: 'calculus'
+    },
+    {
         route: '/flashcards',
         filename: 'flashcards.html',
         title: 'Flashcards | CS Course Atlas',
@@ -640,7 +651,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

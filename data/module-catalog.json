@@ -27,7 +27,8 @@
   "statistics",
   "compilers",
   "distributed-systems",
-  "theory"
+  "theory",
+  "calculus"
  ],
  "sequence": [
   "python-first-programs",
@@ -169,7 +170,11 @@
   "toc-automata",
   "toc-limits-cfg",
   "toc-computability",
-  "toc-complexity"
+  "toc-complexity",
+  "calc-limits",
+  "calc-derivatives",
+  "calc-optimisation",
+  "calc-integrals"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -311,7 +316,11 @@
   "toc-automata": "theory",
   "toc-limits-cfg": "theory",
   "toc-computability": "theory",
-  "toc-complexity": "theory"
+  "toc-complexity": "theory",
+  "calc-limits": "calculus",
+  "calc-derivatives": "calculus",
+  "calc-optimisation": "calculus",
+  "calc-integrals": "calculus"
  },
  "modules": [
   {
@@ -2687,6 +2696,74 @@
    "es": {
     "title": "Teoría de la complejidad",
     "description": "Qué problemas resolubles se pueden resolver de forma eficiente: la complejidad temporal y la clase P, NP como los problemas con certificados verificables en tiempo polinomial, las reducciones en tiempo polinomial, la NP-completitud desde SAT y la idea de Cook-Levin hasta 3-SAT, el conjunto independiente y el coloreo, y formas prácticas de lidiar con la dificultad (aproximación, poda, búsqueda local) junto con lo que significaría P vs NP."
+   }
+  },
+  {
+   "id": "calc-limits",
+   "title": "Functions and Limits",
+   "description": "See functions as pictures and as code: draw graphs as text, find limits by watching tables of values approach a number, check continuity, compare growth rates like log n, n, n² and 2ⁿ at infinity to understand Big-O, and meet the epsilon-delta idea gently.",
+   "difficulty": "beginner",
+   "topics": [
+    "Functions and Graphs",
+    "Limits as Approaching",
+    "Continuity",
+    "Limits at Infinity and Growth Rates",
+    "The Epsilon-Delta Idea"
+   ],
+   "es": {
+    "title": "Funciones y límites",
+    "description": "Mira las funciones como dibujos y como código: grafícalas en texto, encuentra límites viendo cómo una tabla de valores se acerca a un número, revisa la continuidad, compara tasas de crecimiento como log n, n, n² y 2ⁿ en el infinito para entender la notación O grande, y conoce con calma la idea de épsilon-delta."
+   }
+  },
+  {
+   "id": "calc-derivatives",
+   "title": "Derivatives",
+   "description": "The derivative as the slope of a curve and the rate of change of a quantity: secant slopes shrinking into a tangent, the power, sum, product and quotient rules, the chain rule that powers backpropagation, finite differences and the step-size trade-off, and a tiny symbolic differentiator on expression trees.",
+   "difficulty": "beginner",
+   "topics": [
+    "The Derivative as Slope and Rate",
+    "Derivative Rules",
+    "The Chain Rule",
+    "Finite Differences and Numerical Error",
+    "Symbolic Differentiation"
+   ],
+   "es": {
+    "title": "Derivadas",
+    "description": "La derivada como pendiente de una curva y como tasa de cambio de una cantidad: pendientes secantes que se encogen hasta la tangente, las reglas de la potencia, la suma, el producto y el cociente, la regla de la cadena que impulsa la retropropagación, las diferencias finitas y el compromiso del tamaño de paso, y un pequeño derivador simbólico sobre árboles de expresiones."
+   }
+  },
+  {
+   "id": "calc-optimisation",
+   "title": "Optimisation and Change",
+   "description": "Put derivatives to work: find maxima and minima at critical points, read concavity from the second derivative, compute square roots with Newton's method the way hardware does, train models with gradient descent in one and two dimensions using partial derivatives, and move game objects with velocity, acceleration and Euler steps.",
+   "difficulty": "beginner",
+   "topics": [
+    "Critical Points and Extrema",
+    "The Second Derivative and Concavity",
+    "Newton's Method",
+    "Gradient Descent",
+    "Motion and Related Rates"
+   ],
+   "es": {
+    "title": "Optimización y cambio",
+    "description": "Pon a trabajar las derivadas: encuentra máximos y mínimos en los puntos críticos, lee la concavidad con la segunda derivada, calcula raíces cuadradas con el método de Newton como lo hace el hardware, entrena modelos con descenso de gradiente en una y dos dimensiones usando derivadas parciales, y mueve objetos de un juego con velocidad, aceleración y pasos de Euler."
+   }
+  },
+  {
+   "id": "calc-integrals",
+   "title": "Integrals and Series",
+   "description": "Accumulate change: area as the limit of Riemann sums, the fundamental theorem of calculus that links integrals and derivatives, numerical integration with the trapezoid and Simpson rules and their errors, probability densities and expected values as integrals, and series from geometric and harmonic sums in algorithm analysis to Taylor approximations of sin and exp.",
+   "difficulty": "beginner",
+   "topics": [
+    "Area and Riemann Sums",
+    "The Fundamental Theorem of Calculus",
+    "Numerical Integration",
+    "Probability Density and Expected Value",
+    "Sequences and Series"
+   ],
+   "es": {
+    "title": "Integrales y series",
+    "description": "Acumula el cambio: el área como límite de sumas de Riemann, el teorema fundamental del cálculo que une integrales y derivadas, la integración numérica con las reglas del trapecio y de Simpson y sus errores, las densidades de probabilidad y los valores esperados como integrales, y las series, desde las sumas geométricas y armónicas en el análisis de algoritmos hasta las aproximaciones de Taylor de sin y exp."
    }
   }
  ]

@@ -16238,5 +16238,573 @@
     ]
    ]
   }
+ ],
+ "calc-limits": [
+  {
+   "id": "calc-two-sided-limit",
+   "title": {
+    "en": "Estimate a two-sided limit",
+    "es": "Estimar un límite por ambos lados"
+   },
+   "prompt": {
+    "en": "Write `estimate_limit(f, a, h)` that returns the average of `f(a - h)` and `f(a + h)` rounded to 4 decimals, or `None` if the two values differ by more than `0.01` (the sides disagree).",
+    "es": "Escribe `estimate_limit(f, a, h)` que devuelva el promedio de `f(a - h)` y `f(a + h)` redondeado a 4 decimales, o `None` si los dos valores difieren en más de `0.01` (los lados no coinciden)."
+   },
+   "starter": "def estimate_limit(f, a, h):\n    # TODO: this plugs in a directly, which fails at holes\n    return round(f(a), 4)\n",
+   "solution": "def estimate_limit(f, a, h):\n    left, right = f(a - h), f(a + h)\n    if abs(left - right) > 0.01:\n        return None\n    return round((left + right) / 2, 4)\n",
+   "hint": {
+    "en": "Evaluate both sides, compare them with `abs(left - right) > 0.01`, and only then average.",
+    "es": "Evalúa ambos lados, compáralos con `abs(left - right) > 0.01` y solo entonces promedia."
+   },
+   "tests": [
+    [
+     "estimate_limit(lambda x: (x * x - 1) / (x - 1), 1, 0.001)",
+     "2.0"
+    ],
+    [
+     "estimate_limit(lambda x: (x ** 3 - 8) / (x - 2), 2, 0.0001)",
+     "12.0"
+    ],
+    [
+     "estimate_limit(lambda x: 0.0 if x < 0 else 1.0, 0, 0.001)",
+     "None"
+    ],
+    [
+     "estimate_limit(lambda x: 1 / x, 0, 0.01)",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "calc-continuous-at",
+   "title": {
+    "en": "Is it continuous here?",
+    "es": "¿Es continua aquí?"
+   },
+   "prompt": {
+    "en": "Write `continuous_at(f, a)` that returns `True` when `f(a - 1e-6)`, `f(a)` and `f(a + 1e-6)` are all within `1e-3` of each other, and `False` otherwise. If calling `f(a)` raises `ZeroDivisionError`, return `False` (f(a) is undefined).",
+    "es": "Escribe `continuous_at(f, a)` que devuelva `True` cuando `f(a - 1e-6)`, `f(a)` y `f(a + 1e-6)` estén todos a menos de `1e-3` entre sí, y `False` en otro caso. Si llamar a `f(a)` lanza `ZeroDivisionError`, devuelve `False` (f(a) no está definida)."
+   },
+   "starter": "def continuous_at(f, a):\n    # TODO: only checks that f(a) exists\n    f(a)\n    return True\n",
+   "solution": "def continuous_at(f, a):\n    try:\n        here = f(a)\n    except ZeroDivisionError:\n        return False\n    left, right = f(a - 1e-6), f(a + 1e-6)\n    return abs(left - here) < 1e-3 and abs(right - here) < 1e-3\n",
+   "hint": {
+    "en": "Wrap `f(a)` in `try/except ZeroDivisionError`, then compare both neighbours with `f(a)` using `abs(...) < 1e-3`.",
+    "es": "Envuelve `f(a)` en `try/except ZeroDivisionError` y luego compara ambos vecinos con `f(a)` usando `abs(...) < 1e-3`."
+   },
+   "tests": [
+    [
+     "continuous_at(lambda x: x * x + 1, 2)",
+     "True"
+    ],
+    [
+     "continuous_at(lambda x: 5 if x <= 1 else 7, 1)",
+     "False"
+    ],
+    [
+     "continuous_at(lambda x: (x * x - 1) / (x - 1), 1)",
+     "False"
+    ],
+    [
+     "continuous_at(lambda x: abs(x), 0)",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "calc-growth-compare",
+   "title": {
+    "en": "Compare growth rates",
+    "es": "Comparar tasas de crecimiento"
+   },
+   "prompt": {
+    "en": "Write `compare_growth(f, g)` that computes `r = f(n) / g(n)` for `n = 10**6` and returns `'slower'` if `r < 0.01`, `'faster'` if `r > 100`, and `'same'` otherwise.",
+    "es": "Escribe `compare_growth(f, g)` que calcule `r = f(n) / g(n)` para `n = 10**6` y devuelva `'slower'` si `r < 0.01`, `'faster'` si `r > 100`, y `'same'` en otro caso."
+   },
+   "starter": "def compare_growth(f, g):\n    # TODO: compares at a tiny n, where constants still dominate\n    n = 10\n    return 'slower' if f(n) < g(n) else 'faster'\n",
+   "solution": "def compare_growth(f, g):\n    n = 10 ** 6\n    r = f(n) / g(n)\n    if r < 0.01:\n        return 'slower'\n    if r > 100:\n        return 'faster'\n    return 'same'\n",
+   "hint": {
+    "en": "Use a large n so the ratio is close to its limit, then classify it with the two thresholds.",
+    "es": "Usa un n grande para que el cociente esté cerca de su límite y luego clasifícalo con los dos umbrales."
+   },
+   "tests": [
+    [
+     "compare_growth(lambda n: 100 * n, lambda n: n * n)",
+     "'slower'"
+    ],
+    [
+     "compare_growth(lambda n: 3 * n * n + 50 * n, lambda n: n * n)",
+     "'same'"
+    ],
+    [
+     "compare_growth(lambda n: n * n, lambda n: 1000 * n)",
+     "'faster'"
+    ],
+    [
+     "compare_growth(lambda n: 50 * n, lambda n: n)",
+     "'same'"
+    ]
+   ]
+  },
+  {
+   "id": "calc-find-delta",
+   "title": {
+    "en": "Find a delta for an epsilon",
+    "es": "Encontrar un delta para un épsilon"
+   },
+   "prompt": {
+    "en": "Write `find_delta(f, a, L, eps)`. Start with `delta = 1.0` and halve it until every sample `x = a ± delta * k / 100` for `k = 1..100` satisfies `abs(f(x) - L) < eps`. Return that delta, or `None` if 40 halvings are not enough.",
+    "es": "Escribe `find_delta(f, a, L, eps)`. Empieza con `delta = 1.0` y divídelo entre dos hasta que cada muestra `x = a ± delta * k / 100` para `k = 1..100` cumpla `abs(f(x) - L) < eps`. Devuelve ese delta, o `None` si 40 divisiones no alcanzan."
+   },
+   "starter": "def find_delta(f, a, L, eps):\n    # TODO: always answers 1.0 without checking\n    return 1.0\n",
+   "solution": "def find_delta(f, a, L, eps):\n    delta = 1.0\n    for _ in range(41):\n        ok = all(abs(f(a + s * delta * k / 100) - L) < eps\n                 for k in range(1, 101) for s in (-1, 1))\n        if ok:\n            return delta\n        delta /= 2\n    return None\n",
+   "hint": {
+    "en": "Write a check with `all(...)` over both signs and k from 1 to 100; loop, return delta when it passes, otherwise `delta /= 2`.",
+    "es": "Escribe una revisión con `all(...)` sobre ambos signos y k de 1 a 100; repite, devuelve delta cuando pase y si no haz `delta /= 2`."
+   },
+   "tests": [
+    [
+     "find_delta(lambda x: 3 * x + 1, 2, 7, 1)",
+     "0.25"
+    ],
+    [
+     "find_delta(lambda x: x * x, 3, 9, 0.1)",
+     "0.015625"
+    ],
+    [
+     "find_delta(lambda x: 2 * x, 0, 0, 5)",
+     "1.0"
+    ],
+    [
+     "find_delta(lambda x: 0.0 if x < 0 else 1.0, 0, 1.0, 0.5)",
+     "None"
+    ]
+   ]
+  }
+ ],
+ "calc-derivatives": [
+  {
+   "id": "calc-central-difference",
+   "title": {
+    "en": "Central difference derivative",
+    "es": "Derivada por diferencia central"
+   },
+   "prompt": {
+    "en": "Write `derivative(f, x, h=1e-5)` that returns the central-difference estimate `(f(x + h) - f(x - h)) / (2 * h)` rounded to 4 decimals.",
+    "es": "Escribe `derivative(f, x, h=1e-5)` que devuelva la estimación por diferencia central `(f(x + h) - f(x - h)) / (2 * h)` redondeada a 4 decimales."
+   },
+   "starter": "def derivative(f, x, h=1e-5):\n    # TODO: this is the forward difference with a huge step\n    return round(f(x + 1) - f(x), 4)\n",
+   "solution": "def derivative(f, x, h=1e-5):\n    return round((f(x + h) - f(x - h)) / (2 * h), 4)\n",
+   "hint": {
+    "en": "Evaluate f on both sides of x and divide the difference by `2 * h`, then apply `round(..., 4)`.",
+    "es": "Evalúa f a ambos lados de x y divide la diferencia entre `2 * h`; luego aplica `round(..., 4)`."
+   },
+   "tests": [
+    [
+     "derivative(lambda x: x * x, 3)",
+     "6.0"
+    ],
+    [
+     "derivative(lambda x: x ** 3, 2)",
+     "12.0"
+    ],
+    [
+     "derivative(lambda x: 5 * x + 7, -4)",
+     "5.0"
+    ],
+    [
+     "derivative(lambda x: 1 / x, 2)",
+     "-0.25"
+    ]
+   ]
+  },
+  {
+   "id": "calc-power-rule",
+   "title": {
+    "en": "Power rule on a polynomial",
+    "es": "Regla de la potencia en un polinomio"
+   },
+   "prompt": {
+    "en": "A polynomial is a list of coefficients from the constant term up: `[5, 0, 3]` means `5 + 3x²`. Write `poly_derivative(coeffs)` that returns the coefficient list of its derivative (power and sum rules). The derivative of a constant is `[0]`.",
+    "es": "Un polinomio es una lista de coeficientes desde el término constante hacia arriba: `[5, 0, 3]` significa `5 + 3x²`. Escribe `poly_derivative(coeffs)` que devuelva la lista de coeficientes de su derivada (reglas de la potencia y de la suma). La derivada de una constante es `[0]`."
+   },
+   "starter": "def poly_derivative(coeffs):\n    # TODO: drops the constant but forgets to multiply by the power\n    return coeffs[1:] or [0]\n",
+   "solution": "def poly_derivative(coeffs):\n    result = [k * c for k, c in enumerate(coeffs)][1:]\n    return result or [0]\n",
+   "hint": {
+    "en": "The term `c * x**k` becomes `k * c * x**(k-1)`: multiply each coefficient by its index with `enumerate`, then drop the first entry.",
+    "es": "El término `c * x**k` se vuelve `k * c * x**(k-1)`: multiplica cada coeficiente por su índice con `enumerate` y luego quita la primera entrada."
+   },
+   "tests": [
+    [
+     "poly_derivative([5, 0, 3])",
+     "[0, 6]"
+    ],
+    [
+     "poly_derivative([1, 2, 3, 4])",
+     "[2, 6, 12]"
+    ],
+    [
+     "poly_derivative([7])",
+     "[0]"
+    ],
+    [
+     "poly_derivative([0, 0, 0, 0, 1])",
+     "[0, 0, 0, 4]"
+    ]
+   ]
+  },
+  {
+   "id": "calc-chain-backprop",
+   "title": {
+    "en": "Backward pass through a chain",
+    "es": "Pasada hacia atrás por una cadena"
+   },
+   "prompt": {
+    "en": "Each layer is a pair `(f, df)` of a function and its derivative. Write `chain_gradient(layers, x)` that runs the forward pass from x, then returns the derivative of the final output with respect to x (the product of each `df` evaluated at that layer's input), rounded to 6 decimals.",
+    "es": "Cada capa es un par `(f, df)` con una función y su derivada. Escribe `chain_gradient(layers, x)` que ejecute la pasada hacia adelante desde x y luego devuelva la derivada de la salida final respecto a x (el producto de cada `df` evaluada en la entrada de su capa), redondeada a 6 decimales."
+   },
+   "starter": "def chain_gradient(layers, x):\n    # TODO: evaluates every derivative at the original x\n    grad = 1.0\n    for f, df in layers:\n        grad *= df(x)\n    return round(grad, 6)\n",
+   "solution": "def chain_gradient(layers, x):\n    inputs = []\n    for f, df in layers:\n        inputs.append(x)\n        x = f(x)\n    grad = 1.0\n    for (f, df), u in zip(reversed(layers), reversed(inputs)):\n        grad *= df(u)\n    return round(grad, 6)\n",
+   "hint": {
+    "en": "Store each layer's input during the forward pass, then multiply `df(input)` for every layer.",
+    "es": "Guarda la entrada de cada capa durante la pasada hacia adelante y luego multiplica `df(entrada)` para cada capa."
+   },
+   "tests": [
+    [
+     "chain_gradient([(lambda u: 3 * u + 1, lambda u: 3), (lambda u: u * u, lambda u: 2 * u)], 1.0)",
+     "24.0"
+    ],
+    [
+     "chain_gradient([(lambda u: u * u, lambda u: 2 * u), (lambda u: u * u, lambda u: 2 * u)], 2.0)",
+     "32.0"
+    ],
+    [
+     "chain_gradient([(lambda u: 2 * u, lambda u: 2)], 5.0)",
+     "2.0"
+    ],
+    [
+     "chain_gradient([(lambda u: u ** 3, lambda u: 3 * u * u), (lambda u: u - 1, lambda u: 1), (lambda u: 1 / u, lambda u: -1 / (u * u))], 2.0)",
+     "-0.244898"
+    ]
+   ]
+  },
+  {
+   "id": "calc-best-step",
+   "title": {
+    "en": "Pick the best step size",
+    "es": "Elegir el mejor tamaño de paso"
+   },
+   "prompt": {
+    "en": "Write `best_step(f, df, x, steps)` that, for each h in the list `steps`, computes the central difference of f at x and its absolute error against the exact derivative `df(x)`. Return the h with the smallest error (the first one if there is a tie).",
+    "es": "Escribe `best_step(f, df, x, steps)` que, para cada h de la lista `steps`, calcule la diferencia central de f en x y su error absoluto respecto a la derivada exacta `df(x)`. Devuelve el h con el menor error (el primero si hay empate)."
+   },
+   "starter": "def best_step(f, df, x, steps):\n    # TODO: assumes the smallest step is always best\n    return min(steps)\n",
+   "solution": "def best_step(f, df, x, steps):\n    def err(h):\n        return abs((f(x + h) - f(x - h)) / (2 * h) - df(x))\n    return min(steps, key=err)\n",
+   "hint": {
+    "en": "Define an error function of h and use `min(steps, key=...)`; `min` keeps the first of equal values.",
+    "es": "Define una función de error que dependa de h y usa `min(steps, key=...)`; `min` conserva el primero de los valores iguales."
+   },
+   "tests": [
+    [
+     "best_step(lambda x: x * x * x, lambda x: 3 * x * x, 1.0, [1e-1, 1e-3, 1e-5, 1e-12])",
+     "1e-05"
+    ],
+    [
+     "best_step(lambda x: x * x * x, lambda x: 3 * x * x, 1.0, [1e-2, 1e-13])",
+     "0.01"
+    ],
+    [
+     "best_step(lambda x: x * x * x * x, lambda x: 4 * x ** 3, 2.0, [1.0, 0.1])",
+     "0.1"
+    ],
+    [
+     "best_step(lambda x: 7 * x, lambda x: 7, 3.0, [0.5, 0.25])",
+     "0.5"
+    ]
+   ]
+  }
+ ],
+ "calc-optimisation": [
+  {
+   "id": "calc-newton-sqrt",
+   "title": {
+    "en": "Square root with Newton's method",
+    "es": "Raíz cuadrada con el método de Newton"
+   },
+   "prompt": {
+    "en": "Write `newton_sqrt(a, steps)` that starts at `x = a` (or `1.0` if `a < 1`) and applies the Newton update `x = (x + a / x) / 2` exactly `steps` times. Return x rounded to 6 decimals.",
+    "es": "Escribe `newton_sqrt(a, steps)` que empiece en `x = a` (o `1.0` si `a < 1`) y aplique la actualización de Newton `x = (x + a / x) / 2` exactamente `steps` veces. Devuelve x redondeado a 6 decimales."
+   },
+   "starter": "def newton_sqrt(a, steps):\n    x = a if a >= 1 else 1.0\n    for _ in range(steps):\n        # TODO: halving the guess is not Newton's update\n        x = x / 2\n    return round(x, 6)\n",
+   "solution": "def newton_sqrt(a, steps):\n    x = a if a >= 1 else 1.0\n    for _ in range(steps):\n        x = (x + a / x) / 2\n    return round(x, 6)\n",
+   "hint": {
+    "en": "Average the guess with `a / x` on every step.",
+    "es": "Promedia la suposición con `a / x` en cada paso."
+   },
+   "tests": [
+    [
+     "newton_sqrt(2, 6)",
+     "1.414214"
+    ],
+    [
+     "newton_sqrt(9, 1)",
+     "5.0"
+    ],
+    [
+     "newton_sqrt(100, 10)",
+     "10.0"
+    ],
+    [
+     "newton_sqrt(0.25, 6)",
+     "0.5"
+    ]
+   ]
+  },
+  {
+   "id": "calc-gradient-descent-1d",
+   "title": {
+    "en": "Gradient descent in 1D",
+    "es": "Descenso de gradiente en 1D"
+   },
+   "prompt": {
+    "en": "Write `descend(df, x0, lr, steps)` that starts at `x0` and applies `x = x - lr * df(x)` `steps` times, where `df` is the derivative. Return the final x rounded to 4 decimals.",
+    "es": "Escribe `descend(df, x0, lr, steps)` que empiece en `x0` y aplique `x = x - lr * df(x)` `steps` veces, donde `df` es la derivada. Devuelve el x final redondeado a 4 decimales."
+   },
+   "starter": "def descend(df, x0, lr, steps):\n    x = x0\n    for _ in range(steps):\n        # TODO: this walks uphill\n        x = x + lr * df(x)\n    return round(x, 4)\n",
+   "solution": "def descend(df, x0, lr, steps):\n    x = x0\n    for _ in range(steps):\n        x = x - lr * df(x)\n    return round(x, 4)\n",
+   "hint": {
+    "en": "The derivative points uphill, so subtract `lr * df(x)`.",
+    "es": "La derivada apunta cuesta arriba, así que resta `lr * df(x)`."
+   },
+   "tests": [
+    [
+     "descend(lambda x: 2 * (x - 3), 0.0, 0.5, 1)",
+     "3.0"
+    ],
+    [
+     "descend(lambda x: 2 * (x - 3), 0.0, 0.1, 50)",
+     "3.0"
+    ],
+    [
+     "descend(lambda x: 2 * x, 1.0, 0.25, 3)",
+     "0.125"
+    ],
+    [
+     "descend(lambda x: 4 * x ** 3, 1.0, 0.1, 2)",
+     "0.5136"
+    ]
+   ]
+  },
+  {
+   "id": "calc-gradient-2d",
+   "title": {
+    "en": "Partial derivatives numerically",
+    "es": "Derivadas parciales numéricas"
+   },
+   "prompt": {
+    "en": "Write `gradient(f, x, y, h=1e-5)` that returns a tuple `(df/dx, df/dy)` computed with central differences (nudge one variable while keeping the other fixed), each rounded to 4 decimals.",
+    "es": "Escribe `gradient(f, x, y, h=1e-5)` que devuelva una tupla `(df/dx, df/dy)` calculada con diferencias centrales (mueve una variable dejando fija la otra), cada una redondeada a 4 decimales."
+   },
+   "starter": "def gradient(f, x, y, h=1e-5):\n    # TODO: nudges both variables at once\n    g = (f(x + h, y + h) - f(x - h, y - h)) / (2 * h)\n    return (round(g, 4), round(g, 4))\n",
+   "solution": "def gradient(f, x, y, h=1e-5):\n    gx = (f(x + h, y) - f(x - h, y)) / (2 * h)\n    gy = (f(x, y + h) - f(x, y - h)) / (2 * h)\n    return (round(gx, 4), round(gy, 4))\n",
+   "hint": {
+    "en": "For df/dx change only x: `f(x + h, y) - f(x - h, y)`. Do the same for y.",
+    "es": "Para df/dx cambia solo x: `f(x + h, y) - f(x - h, y)`. Haz lo mismo para y."
+   },
+   "tests": [
+    [
+     "gradient(lambda x, y: x * x + 10 * y * y, 4.0, 1.0)",
+     "(8.0, 20.0)"
+    ],
+    [
+     "gradient(lambda x, y: x * x * y + 3 * y, 2.0, 5.0)",
+     "(20.0, 7.0)"
+    ],
+    [
+     "gradient(lambda x, y: 3 * x - 2 * y, 0.0, 0.0)",
+     "(3.0, -2.0)"
+    ],
+    [
+     "gradient(lambda x, y: x * y, 1.5, -2.0)",
+     "(-2.0, 1.5)"
+    ]
+   ]
+  },
+  {
+   "id": "calc-euler-fall",
+   "title": {
+    "en": "Euler steps for a falling object",
+    "es": "Pasos de Euler para un objeto que cae"
+   },
+   "prompt": {
+    "en": "Write `euler_fall(y, vy, g, dt, steps)` that simulates `steps` frames of explicit Euler: each frame first does `y += vy * dt`, then `vy += g * dt`. Return `(y, vy)` with each value rounded to 4 decimals.",
+    "es": "Escribe `euler_fall(y, vy, g, dt, steps)` que simule `steps` cuadros de Euler explícito: en cada cuadro primero hace `y += vy * dt` y luego `vy += g * dt`. Devuelve `(y, vy)` con cada valor redondeado a 4 decimales."
+   },
+   "starter": "def euler_fall(y, vy, g, dt, steps):\n    for _ in range(steps):\n        # TODO: velocity never changes, so gravity is ignored\n        y += vy * dt\n    return (round(y, 4), round(vy, 4))\n",
+   "solution": "def euler_fall(y, vy, g, dt, steps):\n    for _ in range(steps):\n        y += vy * dt\n        vy += g * dt\n    return (round(y, 4), round(vy, 4))\n",
+   "hint": {
+    "en": "Inside the loop, update the position with the old velocity, then add `g * dt` to the velocity.",
+    "es": "Dentro del ciclo, actualiza la posición con la velocidad anterior y luego suma `g * dt` a la velocidad."
+   },
+   "tests": [
+    [
+     "euler_fall(0.0, 10.0, -10.0, 0.5, 2)",
+     "(7.5, 0.0)"
+    ],
+    [
+     "euler_fall(100.0, 0.0, -9.8, 0.1, 10)",
+     "(95.59, -9.8)"
+    ],
+    [
+     "euler_fall(5.0, 2.0, 0.0, 1.0, 3)",
+     "(11.0, 2.0)"
+    ],
+    [
+     "euler_fall(0.0, 12.0, -9.8, 0.25, 4)",
+     "(8.325, 2.2)"
+    ]
+   ]
+  }
+ ],
+ "calc-integrals": [
+  {
+   "id": "calc-riemann-sum",
+   "title": {
+    "en": "Midpoint Riemann sum",
+    "es": "Suma de Riemann de punto medio"
+   },
+   "prompt": {
+    "en": "Write `riemann_mid(f, a, b, n)` that approximates the integral of f on [a, b] with n rectangles of width `h = (b - a) / n`, each with height `f` at the midpoint of its slice. Return the sum rounded to 6 decimals.",
+    "es": "Escribe `riemann_mid(f, a, b, n)` que aproxime la integral de f en [a, b] con n rectángulos de ancho `h = (b - a) / n`, cada uno con la altura de `f` en el punto medio de su franja. Devuelve la suma redondeada a 6 decimales."
+   },
+   "starter": "def riemann_mid(f, a, b, n):\n    h = (b - a) / n\n    # TODO: adds the heights but forgets the width\n    return round(sum(f(a + (i + 0.5) * h) for i in range(n)), 6)\n",
+   "solution": "def riemann_mid(f, a, b, n):\n    h = (b - a) / n\n    return round(h * sum(f(a + (i + 0.5) * h) for i in range(n)), 6)\n",
+   "hint": {
+    "en": "The midpoint of slice i is `a + (i + 0.5) * h`; multiply the sum of heights by h.",
+    "es": "El punto medio de la franja i es `a + (i + 0.5) * h`; multiplica la suma de alturas por h."
+   },
+   "tests": [
+    [
+     "riemann_mid(lambda x: x * x, 0, 1, 4)",
+     "0.328125"
+    ],
+    [
+     "riemann_mid(lambda x: 2 * x + 1, 0, 3, 6)",
+     "12.0"
+    ],
+    [
+     "riemann_mid(lambda x: x ** 3, 0, 2, 8)",
+     "3.96875"
+    ],
+    [
+     "riemann_mid(lambda x: 5, 1, 4, 10)",
+     "15.0"
+    ]
+   ]
+  },
+  {
+   "id": "calc-trapezoid",
+   "title": {
+    "en": "Trapezoid rule",
+    "es": "Regla del trapecio"
+   },
+   "prompt": {
+    "en": "Write `trapezoid(f, a, b, n)` that applies the trapezoid rule with n intervals: `h * (f(a)/2 + f(a+h) + ... + f(b-h) + f(b)/2)`. Return the result rounded to 6 decimals.",
+    "es": "Escribe `trapezoid(f, a, b, n)` que aplique la regla del trapecio con n intervalos: `h * (f(a)/2 + f(a+h) + ... + f(b-h) + f(b)/2)`. Devuelve el resultado redondeado a 6 decimales."
+   },
+   "starter": "def trapezoid(f, a, b, n):\n    h = (b - a) / n\n    # TODO: this is the left Riemann sum, not the trapezoid rule\n    return round(h * sum(f(a + i * h) for i in range(n)), 6)\n",
+   "solution": "def trapezoid(f, a, b, n):\n    h = (b - a) / n\n    inner = sum(f(a + i * h) for i in range(1, n))\n    return round(h * (f(a) / 2 + inner + f(b) / 2), 6)\n",
+   "hint": {
+    "en": "Sum the interior points `i = 1 .. n-1`, add half of each endpoint, then multiply by h.",
+    "es": "Suma los puntos interiores `i = 1 .. n-1`, agrega la mitad de cada extremo y luego multiplica por h."
+   },
+   "tests": [
+    [
+     "trapezoid(lambda x: x * x, 0, 1, 4)",
+     "0.34375"
+    ],
+    [
+     "trapezoid(lambda x: 2 * x + 1, 0, 3, 3)",
+     "12.0"
+    ],
+    [
+     "trapezoid(lambda x: x ** 3, 0, 2, 2)",
+     "5.0"
+    ],
+    [
+     "trapezoid(lambda x: 1 / x, 1, 2, 4)",
+     "0.697024"
+    ]
+   ]
+  },
+  {
+   "id": "calc-expected-value",
+   "title": {
+    "en": "Expected value from a density",
+    "es": "Valor esperado a partir de una densidad"
+   },
+   "prompt": {
+    "en": "Write `expected_value(pdf, a, b, n=1000)` that returns the integral of `x * pdf(x)` over [a, b] using Simpson's rule with n intervals (n even): `h/3 * (g(a) + 4*g(a+h) + 2*g(a+2h) + ... + 4*g(b-h) + g(b))` with `g(x) = x * pdf(x)`. Round to 4 decimals.",
+    "es": "Escribe `expected_value(pdf, a, b, n=1000)` que devuelva la integral de `x * pdf(x)` en [a, b] usando la regla de Simpson con n intervalos (n par): `h/3 * (g(a) + 4*g(a+h) + 2*g(a+2h) + ... + 4*g(b-h) + g(b))` con `g(x) = x * pdf(x)`. Redondea a 4 decimales."
+   },
+   "starter": "def expected_value(pdf, a, b, n=1000):\n    # TODO: this is the midpoint of the interval, not the mean of the density\n    return round((a + b) / 2, 4)\n",
+   "solution": "def expected_value(pdf, a, b, n=1000):\n    g = lambda x: x * pdf(x)\n    h = (b - a) / n\n    s = g(a) + g(b)\n    s += 4 * sum(g(a + i * h) for i in range(1, n, 2))\n    s += 2 * sum(g(a + i * h) for i in range(2, n, 2))\n    return round(s * h / 3, 4)\n",
+   "hint": {
+    "en": "Define `g(x) = x * pdf(x)`, use weight 4 on odd indices and 2 on even interior indices, and multiply by `h / 3`.",
+    "es": "Define `g(x) = x * pdf(x)`, usa peso 4 en los índices impares y 2 en los índices interiores pares, y multiplica por `h / 3`."
+   },
+   "tests": [
+    [
+     "expected_value(lambda x: 0.25, 0, 4)",
+     "2.0"
+    ],
+    [
+     "expected_value(lambda x: 2 * x, 0, 1)",
+     "0.6667"
+    ],
+    [
+     "expected_value(lambda t: 2 * 2.718281828459045 ** (-2 * t), 0, 20)",
+     "0.5"
+    ],
+    [
+     "expected_value(lambda x: 3 * x * x, 0, 1)",
+     "0.75"
+    ]
+   ]
+  },
+  {
+   "id": "calc-series-partial-sum",
+   "title": {
+    "en": "Partial sums of a series",
+    "es": "Sumas parciales de una serie"
+   },
+   "prompt": {
+    "en": "Write `partial_sum(term, n)` that returns `term(1) + term(2) + ... + term(n)` rounded to 6 decimals, where `term` is a function of k. For example, `partial_sum(lambda k: 1 / k, 4)` is the harmonic number H_4.",
+    "es": "Escribe `partial_sum(term, n)` que devuelva `term(1) + term(2) + ... + term(n)` redondeado a 6 decimales, donde `term` es una función de k. Por ejemplo, `partial_sum(lambda k: 1 / k, 4)` es el número armónico H_4."
+   },
+   "starter": "def partial_sum(term, n):\n    # TODO: off by one, skips the last term\n    return round(sum(term(k) for k in range(1, n)), 6)\n",
+   "solution": "def partial_sum(term, n):\n    return round(sum(term(k) for k in range(1, n + 1)), 6)\n",
+   "hint": {
+    "en": "`range(1, n + 1)` includes n.",
+    "es": "`range(1, n + 1)` incluye n."
+   },
+   "tests": [
+    [
+     "partial_sum(lambda k: 1 / k, 4)",
+     "2.083333"
+    ],
+    [
+     "partial_sum(lambda k: 0.5 ** k, 10)",
+     "0.999023"
+    ],
+    [
+     "partial_sum(lambda k: k, 100)",
+     "5050"
+    ],
+    [
+     "partial_sum(lambda k: 1 / (k * (k + 1)), 99)",
+     "0.99"
+    ]
+   ]
+  }
  ]
 }

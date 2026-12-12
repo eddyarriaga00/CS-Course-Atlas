@@ -958,6 +958,30 @@ window.COURSE_CURRICULUM = {
           "toc-complexity"
         ]
       }
+    ],
+    "calculus": [
+      {
+        "id": "calc-change",
+        "title": {
+          "en": "Limits and Derivatives",
+          "es": "Límites y derivadas"
+        },
+        "modules": [
+          "calc-limits",
+          "calc-derivatives"
+        ]
+      },
+      {
+        "id": "calc-applications",
+        "title": {
+          "en": "Optimisation and Accumulation",
+          "es": "Optimización y acumulación"
+        },
+        "modules": [
+          "calc-optimisation",
+          "calc-integrals"
+        ]
+      }
     ]
   },
   "modules": {
@@ -43740,6 +43764,1304 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "The chosen edges share no endpoints and any cover needs one endpoint of each, so OPT ≥ #chosen edges and our cover has 2 × #chosen edges ≤ 2·OPT.",
             "es": "Las aristas elegidas no comparten extremos y cualquier cobertura necesita un extremo de cada una, así que OPT ≥ #aristas elegidas y nuestra cobertura tiene 2 × #aristas elegidas ≤ 2·OPT."
+          }
+        }
+      ]
+    },
+    "calc-limits": {
+      "minutes": 95,
+      "prerequisites": [
+        "python-functions"
+      ],
+      "whyItMatters": {
+        "en": "Calculus is the mathematics of change, and change is everywhere in computing: how fast an algorithm's cost grows, how a neural network's error falls as weights move, how a game character's position updates every frame. Everything in this course rests on one idea, the limit: what a quantity approaches when something else gets very close to a value or grows without bound. This module builds that idea with pictures and tables you generate yourself in Python, so the formal definitions arrive as a summary of what you have already seen. Along the way, limits at infinity give Big-O notation a precise meaning.",
+        "es": "El cálculo es la matemática del cambio, y el cambio está en todas partes en la computación: qué tan rápido crece el costo de un algoritmo, cómo baja el error de una red neuronal cuando se mueven los pesos, cómo se actualiza la posición de un personaje en cada cuadro de un juego. Todo este curso descansa en una idea, el límite: a qué se acerca una cantidad cuando otra se acerca mucho a un valor o crece sin parar. Este módulo construye esa idea con dibujos y tablas que tú mismo generas en Python, para que las definiciones formales lleguen como un resumen de lo que ya viste. De paso, los límites en el infinito le dan un significado preciso a la notación O grande."
+      },
+      "objectives": {
+        "en": [
+          "Represent mathematical functions as Python functions and draw their graphs with a small text plotter.",
+          "Estimate a limit from both sides with a table of values, and recognise when a limit does not exist.",
+          "Test continuity at a point with the three-part definition and use the intermediate value theorem to justify bisection.",
+          "Compare growth rates with limits of ratios at infinity and connect the result to Big-O and Theta notation.",
+          "Explain the epsilon-delta definition as a tolerance game and find a working delta for simple functions."
+        ],
+        "es": [
+          "Representar funciones matemáticas como funciones de Python y dibujar sus gráficas con un pequeño graficador de texto.",
+          "Estimar un límite por ambos lados con una tabla de valores y reconocer cuándo un límite no existe.",
+          "Comprobar la continuidad en un punto con la definición de tres partes y usar el teorema del valor intermedio para justificar la bisección.",
+          "Comparar tasas de crecimiento con límites de cocientes en el infinito y relacionar el resultado con la notación O grande y Theta.",
+          "Explicar la definición épsilon-delta como un juego de tolerancias y encontrar un delta que funcione para funciones sencillas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Defining and calling functions, passing functions as arguments and using `lambda` (Python: Functions)",
+          "Loops, f-strings and the `math` module",
+          "High-school algebra: powers, fractions, square roots and logarithms"
+        ],
+        "es": [
+          "Definir y llamar funciones, pasar funciones como argumentos y usar `lambda` (Python: Funciones)",
+          "Ciclos, f-strings y el módulo `math`",
+          "Álgebra de secundaria: potencias, fracciones, raíces cuadradas y logaritmos"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A function maps each input to one output; plotting it shows where it rises, falls and bends before any formula does.",
+          "The limit of f at a is the value f(x) approaches as x gets close to a from both sides. It ignores f(a) itself, which may not even exist.",
+          "f is continuous at a when f(a) is defined, the limit exists and they are equal. Continuous functions that change sign must cross zero.",
+          "Compare growth with `lim f(n)/g(n)`: 0 means slower, a positive constant means the same Theta, infinity means faster. Constants and lower-order terms vanish.",
+          "Epsilon-delta: for every output tolerance epsilon there is an input tolerance delta that keeps f(x) within epsilon of L. It verifies a limit; it does not find it."
+        ],
+        "es": [
+          "Una función asigna a cada entrada una salida; graficarla muestra dónde sube, baja y se curva antes de que lo haga cualquier fórmula.",
+          "El límite de f en a es el valor al que se acerca f(x) cuando x se acerca a a por ambos lados. Ignora f(a), que puede ni siquiera existir.",
+          "f es continua en a cuando f(a) está definida, el límite existe y ambos son iguales. Las funciones continuas que cambian de signo tienen que cruzar el cero.",
+          "Compara crecimientos con `lim f(n)/g(n)`: 0 significa más lento, una constante positiva significa la misma Theta, infinito significa más rápido. Las constantes y los términos de menor orden desaparecen.",
+          "Épsilon-delta: para cada tolerancia de salida épsilon hay una tolerancia de entrada delta que mantiene f(x) a menos de épsilon de L. Verifica un límite; no lo encuentra."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Checking a limit from one side only, or concluding from a single table value.",
+          "Confusing the limit at a with the value f(a): a hole or a jump makes them differ.",
+          "Judging which algorithm grows faster from small inputs instead of the limit of the ratio.",
+          "Printing raw floats such as `0.30000000000000004` and reading rounding noise as a real trend."
+        ],
+        "es": [
+          "Revisar un límite solo por un lado, o concluir a partir de un único valor de la tabla.",
+          "Confundir el límite en a con el valor f(a): un hueco o un salto hace que sean distintos.",
+          "Juzgar qué algoritmo crece más rápido con entradas pequeñas en lugar del límite del cociente.",
+          "Imprimir flotantes sin redondear, como `0.30000000000000004`, y leer el ruido de redondeo como una tendencia real."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: use the plotter to draw `x**3 - 3*x` on `[-2.5, 2.5]` and mark by eye where it rises and where it falls.",
+          "Core: build a two-sided table for `(math.sqrt(x) - 2) / (x - 4)` near 4 and guess the limit. Then confirm it by multiplying by the conjugate on paper.",
+          "Core: for each pair `(n**2, n * log2(n))`, `(1000 * n, n**2)` and `(2**n, 3**n)`, compute the ratio for growing n and classify the pair as slower, same or faster.",
+          "Stretch: extend `find_delta` to report the largest delta (to 6 decimals) that works for `x**2` near 3 with epsilon 0.01, and compare it with the formula `min(1, eps / 7)`."
+        ],
+        "es": [
+          "Calentamiento: usa el graficador para dibujar `x**3 - 3*x` en `[-2.5, 2.5]` y señala a ojo dónde sube y dónde baja.",
+          "Núcleo: arma una tabla por ambos lados para `(math.sqrt(x) - 2) / (x - 4)` cerca de 4 y adivina el límite. Luego confírmalo en papel multiplicando por el conjugado.",
+          "Núcleo: para cada par `(n**2, n * log2(n))`, `(1000 * n, n**2)` y `(2**n, 3**n)`, calcula el cociente para n creciente y clasifica el par como más lento, igual o más rápido.",
+          "Extensión: amplía `find_delta` para que informe el mayor delta (con 6 decimales) que funciona para `x**2` cerca de 3 con épsilon 0.01, y compáralo con la fórmula `min(1, eps / 7)`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why can `(x**2 - 1) / (x - 1)` have a limit at x = 1 even though Python cannot evaluate it there?",
+          "An algorithm costs `5n² + 1000n` steps. Why is it still O(n²), and how does a limit justify dropping the 1000n?",
+          "In the epsilon-delta game, why does a steeper function force you to pick a smaller delta?"
+        ],
+        "es": [
+          "¿Por qué `(x**2 - 1) / (x - 1)` puede tener límite en x = 1 aunque Python no pueda evaluarla ahí?",
+          "Un algoritmo cuesta `5n² + 1000n` pasos. ¿Por qué sigue siendo O(n²) y cómo justifica un límite que se descarte el 1000n?",
+          "En el juego de épsilon-delta, ¿por qué una función más empinada te obliga a elegir un delta más pequeño?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Functions and Graphs",
+            "es": "Funciones y gráficas"
+          },
+          "definition": {
+            "en": "A function assigns exactly one output to each input in its domain. Its graph is the set of points (x, f(x)); sampling many x values and plotting them shows where the function rises, falls and curves.",
+            "es": "Una función asigna exactamente una salida a cada entrada de su dominio. Su gráfica es el conjunto de puntos (x, f(x)); muestrear muchos valores de x y graficarlos muestra dónde la función sube, baja y se curva."
+          }
+        },
+        {
+          "term": {
+            "en": "Limits as Approaching",
+            "es": "Límites como aproximación"
+          },
+          "definition": {
+            "en": "The limit of f(x) as x approaches a is the value L that f(x) gets arbitrarily close to when x is close enough to a, from both sides, regardless of f(a). If the left and right values approach different numbers, the limit does not exist.",
+            "es": "El límite de f(x) cuando x tiende a a es el valor L al que f(x) se acerca tanto como se quiera cuando x está lo bastante cerca de a, por ambos lados, sin importar f(a). Si los valores por izquierda y por derecha se acercan a números distintos, el límite no existe."
+          }
+        },
+        {
+          "term": {
+            "en": "Continuity",
+            "es": "Continuidad"
+          },
+          "definition": {
+            "en": "A function is continuous at a when f(a) is defined, the limit of f at a exists, and the two are equal. A function continuous on an interval that changes sign must have a zero inside it (intermediate value theorem).",
+            "es": "Una función es continua en a cuando f(a) está definida, el límite de f en a existe y ambos son iguales. Una función continua en un intervalo que cambia de signo tiene un cero dentro de él (teorema del valor intermedio)."
+          }
+        },
+        {
+          "term": {
+            "en": "Limits at Infinity and Growth Rates",
+            "es": "Límites en el infinito y tasas de crecimiento"
+          },
+          "definition": {
+            "en": "A limit at infinity describes f(n) as n grows without bound. Comparing `lim f(n)/g(n)` classifies growth: 0 means f is o(g), a positive constant means f is Theta(g), and infinity means f grows faster. This is the precise basis of Big-O.",
+            "es": "Un límite en el infinito describe f(n) cuando n crece sin parar. Comparar `lim f(n)/g(n)` clasifica el crecimiento: 0 significa que f es o(g), una constante positiva significa que f es Theta(g) e infinito significa que f crece más rápido. Esta es la base precisa de la O grande."
+          }
+        },
+        {
+          "term": {
+            "en": "The Epsilon-Delta Idea",
+            "es": "La idea de épsilon-delta"
+          },
+          "definition": {
+            "en": "The formal definition of a limit: lim f(x) = L as x approaches a if for every epsilon > 0 there is a delta > 0 such that 0 < |x - a| < delta implies |f(x) - L| < epsilon.",
+            "es": "La definición formal de límite: lim f(x) = L cuando x tiende a a si para todo épsilon > 0 existe un delta > 0 tal que 0 < |x - a| < delta implica |f(x) - L| < épsilon."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OpenStax Calculus Volume 1, Chapter 2: Limits (free textbook)",
+            "es": "OpenStax Calculus Volume 1, capítulo 2: Límites (libro gratuito, en inglés)"
+          },
+          "url": "https://openstax.org/books/calculus-volume-1/pages/2-introduction"
+        },
+        {
+          "label": {
+            "en": "MIT OCW 18.01SC Single Variable Calculus",
+            "es": "MIT OCW 18.01SC Cálculo de una variable (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+        },
+        {
+          "label": {
+            "en": "Khan Academy: Limits and continuity",
+            "es": "Khan Academy: Límites y continuidad"
+          },
+          "url": "https://www.khanacademy.org/math/calculus-1/cs1-limits-and-continuity"
+        },
+        {
+          "label": {
+            "en": "Python docs: math — Mathematical functions",
+            "es": "Documentación de Python: math — Funciones matemáticas"
+          },
+          "url": "https://docs.python.org/3/library/math.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A table shows f(0.999) = 1.998 and f(1.001) = 2.002, and f(1) raises `ZeroDivisionError`. What is the best conclusion?",
+            "es": "Una tabla muestra f(0.999) = 1.998 y f(1.001) = 2.002, y f(1) lanza `ZeroDivisionError`. ¿Cuál es la mejor conclusión?"
+          },
+          "options": {
+            "en": [
+              "The limit at 1 does not exist because f(1) is undefined",
+              "The limit at 1 is probably 2",
+              "The limit at 1 is 0",
+              "f is continuous at 1"
+            ],
+            "es": [
+              "El límite en 1 no existe porque f(1) no está definida",
+              "El límite en 1 probablemente es 2",
+              "El límite en 1 es 0",
+              "f es continua en 1"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Both sides approach 2, and the limit does not depend on f(1). f is not continuous at 1, though, because f(1) is undefined.",
+            "es": "Ambos lados se acercan a 2 y el límite no depende de f(1). Sin embargo, f no es continua en 1, porque f(1) no está definida."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the limit of `(4n² + 7n) / (2n²)` as n goes to infinity?",
+            "es": "¿Cuál es el límite de `(4n² + 7n) / (2n²)` cuando n tiende a infinito?"
+          },
+          "options": {
+            "en": [
+              "0",
+              "2",
+              "3.5",
+              "Infinity"
+            ],
+            "es": [
+              "0",
+              "2",
+              "3.5",
+              "Infinito"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Divide top and bottom by n²: `(4 + 7/n) / 2`, and `7/n` goes to 0, leaving 2. The two functions have the same growth rate, Theta(n²).",
+            "es": "Divide arriba y abajo entre n²: `(4 + 7/n) / 2`, y `7/n` tiende a 0, lo que deja 2. Las dos funciones tienen la misma tasa de crecimiento, Theta(n²)."
+          }
+        },
+        {
+          "question": {
+            "en": "Which ordering from slowest to fastest growth is correct?",
+            "es": "¿Qué orden, del crecimiento más lento al más rápido, es correcto?"
+          },
+          "options": {
+            "en": [
+              "n, log n, n², 2ⁿ",
+              "log n, n, n log n, n², 2ⁿ",
+              "log n, n², n log n, 2ⁿ",
+              "2ⁿ, n², n, log n"
+            ],
+            "es": [
+              "n, log n, n², 2ⁿ",
+              "log n, n, n log n, n², 2ⁿ",
+              "log n, n², n log n, 2ⁿ",
+              "2ⁿ, n², n, log n"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each ratio of a slower function over the next one tends to 0, for example `n log n / n² = log n / n -> 0`.",
+            "es": "Cada cociente de una función más lenta entre la siguiente tiende a 0, por ejemplo `n log n / n² = log n / n -> 0`."
+          }
+        },
+        {
+          "question": {
+            "en": "A tiered price function returns 5 for weights up to 1 kg and 7 just above 1 kg. Which continuity condition fails at 1 kg?",
+            "es": "Una función de precios por tramos devuelve 5 para pesos hasta 1 kg y 7 justo por encima de 1 kg. ¿Qué condición de continuidad falla en 1 kg?"
+          },
+          "options": {
+            "en": [
+              "f(1) is undefined",
+              "The limit at 1 does not exist",
+              "None: it is continuous",
+              "f is not a function"
+            ],
+            "es": [
+              "f(1) no está definida",
+              "El límite en 1 no existe",
+              "Ninguna: es continua",
+              "f no es una función"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "f(1) = 5 is defined, but the left values approach 5 and the right values approach 7, so there is no single limit.",
+            "es": "f(1) = 5 está definida, pero los valores por la izquierda se acercan a 5 y los de la derecha a 7, así que no hay un único límite."
+          }
+        },
+        {
+          "question": {
+            "en": "For f(x) = 5x near any point, which delta guarantees |f(x) - L| < epsilon?",
+            "es": "Para f(x) = 5x cerca de cualquier punto, ¿qué delta garantiza |f(x) - L| < épsilon?"
+          },
+          "options": {
+            "en": [
+              "delta = 5 * epsilon",
+              "delta = epsilon / 5",
+              "delta = epsilon",
+              "No delta works"
+            ],
+            "es": [
+              "delta = 5 * épsilon",
+              "delta = épsilon / 5",
+              "delta = épsilon",
+              "Ningún delta funciona"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`|5x - 5a| = 5|x - a| < 5 delta`, so choosing `delta = epsilon / 5` makes the output error less than epsilon. A steeper slope needs a smaller delta.",
+            "es": "`|5x - 5a| = 5|x - a| < 5 delta`, así que elegir `delta = épsilon / 5` hace que el error de salida sea menor que épsilon. Una pendiente más empinada necesita un delta más pequeño."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can bisection find a root of `x**3 - 2x - 5` between 2 and 3?",
+            "es": "¿Por qué la bisección puede encontrar una raíz de `x**3 - 2x - 5` entre 2 y 3?"
+          },
+          "options": {
+            "en": [
+              "Because the function is increasing everywhere",
+              "Because it is continuous and f(2) < 0 < f(3)",
+              "Because 2 and 3 are integers",
+              "Because its derivative is zero there"
+            ],
+            "es": [
+              "Porque la función es creciente en todas partes",
+              "Porque es continua y f(2) < 0 < f(3)",
+              "Porque 2 y 3 son enteros",
+              "Porque su derivada es cero ahí"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The intermediate value theorem guarantees a zero between two points of opposite sign for a continuous function. Bisection keeps the half where the sign change survives.",
+            "es": "El teorema del valor intermedio garantiza un cero entre dos puntos de signo opuesto para una función continua. La bisección conserva la mitad donde sigue el cambio de signo."
+          }
+        }
+      ]
+    },
+    "calc-derivatives": {
+      "minutes": 110,
+      "prerequisites": [
+        "calc-limits"
+      ],
+      "whyItMatters": {
+        "en": "The derivative measures how fast something changes, and almost every optimisation in computing runs on that number. Training a neural network means computing the derivative of the error with respect to millions of weights, and backpropagation does it with the chain rule. Physics engines, animation curves, sensitivity analysis and numerical solvers all need derivatives too. This module builds the idea from slopes you can see, turns it into rules you can apply quickly, and then shows the two ways computers actually differentiate: numerically with finite differences, where floating-point error sets a limit, and symbolically with expression trees.",
+        "es": "La derivada mide qué tan rápido cambia algo, y casi toda optimización en computación funciona con ese número. Entrenar una red neuronal significa calcular la derivada del error respecto a millones de pesos, y la retropropagación lo hace con la regla de la cadena. Los motores de física, las curvas de animación, el análisis de sensibilidad y los métodos numéricos también necesitan derivadas. Este módulo construye la idea a partir de pendientes que puedes ver, la convierte en reglas que aplicas rápido y luego muestra las dos formas en que las computadoras derivan de verdad: numéricamente con diferencias finitas, donde el error de punto flotante impone un límite, y simbólicamente con árboles de expresiones."
+      },
+      "objectives": {
+        "en": [
+          "Explain the derivative as the limit of secant slopes and interpret it as an instantaneous rate of change and a tangent line.",
+          "Apply the power, sum, product and quotient rules and verify results with a numerical derivative.",
+          "Use the chain rule for compositions and carry out a forward and backward pass like backpropagation.",
+          "Compare forward and central differences and choose a step size that balances truncation and round-off error.",
+          "Implement a recursive symbolic differentiator on expression trees with basic simplification."
+        ],
+        "es": [
+          "Explicar la derivada como el límite de pendientes secantes e interpretarla como tasa de cambio instantánea y como recta tangente.",
+          "Aplicar las reglas de la potencia, la suma, el producto y el cociente y verificar los resultados con una derivada numérica.",
+          "Usar la regla de la cadena en composiciones y realizar una pasada hacia adelante y otra hacia atrás como en la retropropagación.",
+          "Comparar diferencias hacia adelante y centrales y elegir un tamaño de paso que equilibre el error de truncamiento y el de redondeo.",
+          "Implementar un derivador simbólico recursivo sobre árboles de expresiones con simplificación básica."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Limits from tables and the idea of approaching a value (Calculus: Functions and Limits)",
+          "Recursion and tuples in Python",
+          "Powers, roots and the sine and exponential functions from `math`"
+        ],
+        "es": [
+          "Límites a partir de tablas y la idea de acercarse a un valor (Cálculo: Funciones y límites)",
+          "Recursión y tuplas en Python",
+          "Potencias, raíces y las funciones seno y exponencial de `math`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "f'(a) = lim (f(a+h) - f(a)) / h as h -> 0: the slope of the tangent line and the instantaneous rate of change.",
+          "Power: (xⁿ)' = n xⁿ⁻¹. Sum: (f + g)' = f' + g'. Product: (fg)' = f'g + fg'. Quotient: (f/g)' = (f'g - fg') / g².",
+          "Chain rule: (f(g(x)))' = f'(g(x)) g'(x). Backpropagation multiplies local derivatives from the output back to the input.",
+          "Central differences have error ~h², forward ~h; round-off grows like 1e-16 / h, so the best h is moderate, not tiny.",
+          "Symbolic differentiation is a recursive function over an expression tree, one case per rule, plus simplification."
+        ],
+        "es": [
+          "f'(a) = lim (f(a+h) - f(a)) / h cuando h -> 0: la pendiente de la recta tangente y la tasa de cambio instantánea.",
+          "Potencia: (xⁿ)' = n xⁿ⁻¹. Suma: (f + g)' = f' + g'. Producto: (fg)' = f'g + fg'. Cociente: (f/g)' = (f'g - fg') / g².",
+          "Regla de la cadena: (f(g(x)))' = f'(g(x)) g'(x). La retropropagación multiplica derivadas locales desde la salida hacia la entrada.",
+          "Las diferencias centrales tienen error ~h² y las hacia adelante ~h; el redondeo crece como 1e-16 / h, así que el mejor h es moderado, no diminuto.",
+          "La derivación simbólica es una función recursiva sobre un árbol de expresiones, un caso por regla, más la simplificación."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using `(fg)' = f'g'` or `(f/g)' = f'/g'`, which are wrong for almost every function.",
+          "Forgetting to multiply by the inner derivative in the chain rule.",
+          "Choosing h = 1e-12 or smaller for a numerical derivative and getting noise from round-off.",
+          "Comparing an analytic gradient with a numeric one using `==` instead of a tolerance."
+        ],
+        "es": [
+          "Usar `(fg)' = f'g'` o `(f/g)' = f'/g'`, que están mal para casi cualquier función.",
+          "Olvidar multiplicar por la derivada interior en la regla de la cadena.",
+          "Elegir h = 1e-12 o menor para una derivada numérica y obtener ruido por redondeo.",
+          "Comparar un gradiente analítico con uno numérico usando `==` en lugar de una tolerancia."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: compute secant slopes of `x**3` at x = 2 with h = 1, 0.1, 0.01 and predict the limit with the power rule.",
+          "Core: differentiate `(x**2 + 1) * (3*x - 2)` once with the product rule and once by expanding first, and check both at three points with a central difference.",
+          "Core: add a fourth layer `tanh` (derivative `1 - tanh(u)**2`) to the backpropagation example and confirm the new gradient numerically.",
+          "Stretch: extend the symbolic differentiator with `exp` and division nodes and a simplifier that folds `x * x` into `x ^ 2`."
+        ],
+        "es": [
+          "Calentamiento: calcula pendientes secantes de `x**3` en x = 2 con h = 1, 0.1 y 0.01 y predice el límite con la regla de la potencia.",
+          "Núcleo: deriva `(x**2 + 1) * (3*x - 2)` una vez con la regla del producto y otra expandiendo primero, y comprueba ambas en tres puntos con una diferencia central.",
+          "Núcleo: agrega una cuarta capa `tanh` (derivada `1 - tanh(u)**2`) al ejemplo de retropropagación y confirma el nuevo gradiente numéricamente.",
+          "Extensión: amplía el derivador simbólico con nodos `exp` y de división, y con un simplificador que convierta `x * x` en `x ^ 2`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does the secant slope of x² at 3 equal exactly 6 + h, and what does that tell you about the limit?",
+          "In backpropagation, why must the forward pass store intermediate values before the backward pass runs?",
+          "Why does a central difference with h = 1e-12 give a worse answer than one with h = 1e-5?"
+        ],
+        "es": [
+          "¿Por qué la pendiente secante de x² en 3 es exactamente 6 + h y qué te dice eso sobre el límite?",
+          "En la retropropagación, ¿por qué la pasada hacia adelante debe guardar los valores intermedios antes de la pasada hacia atrás?",
+          "¿Por qué una diferencia central con h = 1e-12 da una respuesta peor que una con h = 1e-5?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "The Derivative as Slope and Rate",
+            "es": "La derivada como pendiente y tasa"
+          },
+          "definition": {
+            "en": "The derivative f'(a) is the limit of the secant slope (f(a+h) - f(a)) / h as h approaches 0. It is the slope of the tangent line at a and the instantaneous rate of change of f there.",
+            "es": "La derivada f'(a) es el límite de la pendiente secante (f(a+h) - f(a)) / h cuando h tiende a 0. Es la pendiente de la recta tangente en a y la tasa de cambio instantánea de f en ese punto."
+          }
+        },
+        {
+          "term": {
+            "en": "Derivative Rules",
+            "es": "Reglas de derivación"
+          },
+          "definition": {
+            "en": "Shortcuts that avoid computing limits: the power rule (xⁿ)' = n xⁿ⁻¹, the sum rule (f + g)' = f' + g', the product rule (fg)' = f'g + fg' and the quotient rule (f/g)' = (f'g - fg') / g².",
+            "es": "Atajos que evitan calcular límites: la regla de la potencia (xⁿ)' = n xⁿ⁻¹, la regla de la suma (f + g)' = f' + g', la regla del producto (fg)' = f'g + fg' y la regla del cociente (f/g)' = (f'g - fg') / g²."
+          }
+        },
+        {
+          "term": {
+            "en": "The Chain Rule",
+            "es": "La regla de la cadena"
+          },
+          "definition": {
+            "en": "The derivative of a composition is the product of the derivatives: (f(g(x)))' = f'(g(x)) g'(x). Applied repeatedly from output to input through a network of functions, it is backpropagation.",
+            "es": "La derivada de una composición es el producto de las derivadas: (f(g(x)))' = f'(g(x)) g'(x). Aplicada repetidamente desde la salida hasta la entrada en una red de funciones, es la retropropagación."
+          }
+        },
+        {
+          "term": {
+            "en": "Finite Differences and Numerical Error",
+            "es": "Diferencias finitas y error numérico"
+          },
+          "definition": {
+            "en": "A finite difference approximates a derivative with a small fixed step h, such as the central difference (f(x+h) - f(x-h)) / (2h). Its accuracy is limited by truncation error, which shrinks with h, and round-off error, which grows as h shrinks.",
+            "es": "Una diferencia finita aproxima una derivada con un paso fijo pequeño h, como la diferencia central (f(x+h) - f(x-h)) / (2h). Su precisión está limitada por el error de truncamiento, que baja con h, y el error de redondeo, que crece cuando h se achica."
+          }
+        },
+        {
+          "term": {
+            "en": "Symbolic Differentiation",
+            "es": "Derivación simbólica"
+          },
+          "definition": {
+            "en": "Computing the derivative as a formula by applying differentiation rules recursively to an expression tree, as computer algebra systems do. The result is exact for every x, unlike a numerical derivative.",
+            "es": "Calcular la derivada como una fórmula aplicando las reglas de derivación de forma recursiva a un árbol de expresiones, como hacen los sistemas de álgebra computacional. El resultado es exacto para todo x, a diferencia de una derivada numérica."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OpenStax Calculus Volume 1, Chapter 3: Derivatives (free textbook)",
+            "es": "OpenStax Calculus Volume 1, capítulo 3: Derivadas (libro gratuito, en inglés)"
+          },
+          "url": "https://openstax.org/books/calculus-volume-1/pages/3-introduction"
+        },
+        {
+          "label": {
+            "en": "Khan Academy: Differentiation, definition and basic rules",
+            "es": "Khan Academy: Derivación, definición y reglas básicas"
+          },
+          "url": "https://www.khanacademy.org/math/ap-calculus-ab/ab-differentiation-1-new"
+        },
+        {
+          "label": {
+            "en": "Structure and Interpretation of Computer Programs, Section 2.3.2: Symbolic Differentiation",
+            "es": "Structure and Interpretation of Computer Programs, sección 2.3.2: Derivación simbólica (en inglés)"
+          },
+          "url": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-16.html"
+        },
+        {
+          "label": {
+            "en": "Python docs: Floating-point arithmetic, issues and limitations",
+            "es": "Documentación de Python: Aritmética de punto flotante, problemas y limitaciones"
+          },
+          "url": "https://docs.python.org/3/tutorial/floatingpoint.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What is the derivative of `x**4` at x = 2?",
+            "es": "¿Cuál es la derivada de `x**4` en x = 2?"
+          },
+          "options": {
+            "en": [
+              "16",
+              "32",
+              "8",
+              "64"
+            ],
+            "es": [
+              "16",
+              "32",
+              "8",
+              "64"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Power rule: `4 * x**3`, and `4 * 8 = 32`. 16 is the value of the function itself, not its slope.",
+            "es": "Regla de la potencia: `4 * x**3`, y `4 * 8 = 32`. 16 es el valor de la función, no su pendiente."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the derivative of `x**2 * sin(x)`?",
+            "es": "¿Cuál es la derivada de `x**2 * sin(x)`?"
+          },
+          "options": {
+            "en": [
+              "2x cos(x)",
+              "2x sin(x) + x² cos(x)",
+              "2x sin(x) - x² cos(x)",
+              "x² cos(x)"
+            ],
+            "es": [
+              "2x cos(x)",
+              "2x sin(x) + x² cos(x)",
+              "2x sin(x) - x² cos(x)",
+              "x² cos(x)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Product rule `f'g + fg'` with f = x² and g = sin x. `2x cos(x)` is the wrong rule `f'g'`.",
+            "es": "Regla del producto `f'g + fg'` con f = x² y g = sin x. `2x cos(x)` es la regla equivocada `f'g'`."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the derivative of `(3x + 1)**5`?",
+            "es": "¿Cuál es la derivada de `(3x + 1)**5`?"
+          },
+          "options": {
+            "en": [
+              "5(3x + 1)⁴",
+              "15(3x + 1)⁴",
+              "5(3x + 1)⁴ + 3",
+              "15x⁴"
+            ],
+            "es": [
+              "5(3x + 1)⁴",
+              "15(3x + 1)⁴",
+              "5(3x + 1)⁴ + 3",
+              "15x⁴"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Chain rule: outer derivative `5u**4` at u = 3x + 1, times the inner derivative 3. Forgetting the inner derivative gives `5(3x + 1)⁴`.",
+            "es": "Regla de la cadena: la derivada exterior `5u**4` en u = 3x + 1, por la derivada interior 3. Olvidar la derivada interior da `5(3x + 1)⁴`."
+          }
+        },
+        {
+          "question": {
+            "en": "In a backward pass through layers with local derivatives 0.5, 2 and 3, what gradient reaches the input?",
+            "es": "En una pasada hacia atrás por capas con derivadas locales 0.5, 2 y 3, ¿qué gradiente llega a la entrada?"
+          },
+          "options": {
+            "en": [
+              "5.5",
+              "3",
+              "6",
+              "0.5"
+            ],
+            "es": [
+              "5.5",
+              "3",
+              "6",
+              "0.5"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The chain rule multiplies local derivatives: `0.5 * 2 * 3 = 3`. Adding them (5.5) is the common confusion between sum and composition.",
+            "es": "La regla de la cadena multiplica las derivadas locales: `0.5 * 2 * 3 = 3`. Sumarlas (5.5) es la confusión común entre suma y composición."
+          }
+        },
+        {
+          "question": {
+            "en": "Halving h in a central difference reduces the truncation error by about what factor?",
+            "es": "Si divides h entre dos en una diferencia central, ¿en qué factor se reduce aproximadamente el error de truncamiento?"
+          },
+          "options": {
+            "en": [
+              "2",
+              "4",
+              "16",
+              "It does not change"
+            ],
+            "es": [
+              "2",
+              "4",
+              "16",
+              "No cambia"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The central difference error is proportional to h², so halving h divides it by 4, as long as round-off error is still negligible. A forward difference would only gain a factor of 2.",
+            "es": "El error de la diferencia central es proporcional a h², así que dividir h entre dos lo divide entre 4, mientras el error de redondeo siga siendo despreciable. Una diferencia hacia adelante solo ganaría un factor de 2."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a numerical derivative with h = 1e-14 often fail?",
+            "es": "¿Por qué una derivada numérica con h = 1e-14 suele fallar?"
+          },
+          "options": {
+            "en": [
+              "Python cannot store numbers that small",
+              "Subtracting two nearly equal floats loses most significant digits, and dividing by h magnifies the noise",
+              "The function stops being continuous",
+              "Truncation error grows as h shrinks"
+            ],
+            "es": [
+              "Python no puede guardar números tan pequeños",
+              "Restar dos flotantes casi iguales pierde la mayoría de las cifras significativas, y dividir entre h amplifica el ruido",
+              "La función deja de ser continua",
+              "El error de truncamiento crece cuando h se achica"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "This is catastrophic cancellation. Floats can store 1e-14 easily (down to about 1e-308), but `f(x+h) - f(x)` keeps only a couple of correct digits.",
+            "es": "Es la cancelación catastrófica. Los flotantes guardan 1e-14 sin problema (hasta cerca de 1e-308), pero `f(x+h) - f(x)` conserva solo un par de dígitos correctos."
+          }
+        }
+      ]
+    },
+    "calc-optimisation": {
+      "minutes": 115,
+      "prerequisites": [
+        "calc-derivatives"
+      ],
+      "whyItMatters": {
+        "en": "Derivatives become powerful when you use them to decide something: the best parameter, the root of an equation, the next position of an object. This module covers the algorithms that turn derivatives into answers. Critical points and the second derivative find optimal designs exactly when the algebra is simple. Newton's method solves equations in a handful of steps and sits inside math libraries. Gradient descent, with partial derivatives, is how every modern machine learning model is trained. Euler steps are how games and simulations move things through time. Each is a short loop you can write, run and break in Python.",
+        "es": "Las derivadas se vuelven poderosas cuando las usas para decidir algo: el mejor parámetro, la raíz de una ecuación, la siguiente posición de un objeto. Este módulo cubre los algoritmos que convierten derivadas en respuestas. Los puntos críticos y la segunda derivada encuentran diseños óptimos de forma exacta cuando el álgebra es sencilla. El método de Newton resuelve ecuaciones en un puñado de pasos y vive dentro de las bibliotecas matemáticas. El descenso de gradiente, con derivadas parciales, es la forma en que se entrena todo modelo moderno de aprendizaje automático. Los pasos de Euler son la forma en que juegos y simulaciones mueven cosas a través del tiempo. Cada uno es un ciclo corto que puedes escribir, ejecutar y romper en Python."
+      },
+      "objectives": {
+        "en": [
+          "Find critical points by solving f'(x) = 0, classify them with the sign of f', and find global extrema on a closed interval.",
+          "Use the second derivative to describe concavity, locate inflection points and apply the second derivative test.",
+          "Implement Newton's method, explain its quadratic convergence and recognise when it fails.",
+          "Compute partial derivatives and run gradient descent in one and two dimensions, choosing a stable learning rate.",
+          "Simulate motion with explicit and semi-implicit Euler steps and solve related-rates problems with the chain rule."
+        ],
+        "es": [
+          "Encontrar puntos críticos resolviendo f'(x) = 0, clasificarlos con el signo de f' y hallar extremos globales en un intervalo cerrado.",
+          "Usar la segunda derivada para describir la concavidad, ubicar puntos de inflexión y aplicar el criterio de la segunda derivada.",
+          "Implementar el método de Newton, explicar su convergencia cuadrática y reconocer cuándo falla.",
+          "Calcular derivadas parciales y ejecutar descenso de gradiente en una y dos dimensiones, eligiendo una tasa de aprendizaje estable.",
+          "Simular movimiento con pasos de Euler explícito y semi-implícito y resolver problemas de tasas relacionadas con la regla de la cadena."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Derivative rules, the chain rule and central differences (Calculus: Derivatives)",
+          "Loops with an update step and early exit in Python",
+          "Solving quadratic equations"
+        ],
+        "es": [
+          "Reglas de derivación, la regla de la cadena y diferencias centrales (Cálculo: Derivadas)",
+          "Ciclos con un paso de actualización y salida anticipada en Python",
+          "Resolver ecuaciones cuadráticas"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Interior maxima and minima occur at critical points (f' = 0 or undefined). On a closed interval, also compare the endpoints.",
+          "f'' > 0 means concave up (a valley at a critical point), f'' < 0 concave down (a peak); f'' = 0 at a critical point is inconclusive.",
+          "Newton: x ← x - f(x)/f'(x). It doubles the correct digits per step near a root but needs safeguards against cycles and zero slopes.",
+          "Gradient descent: x ← x - lr * ∇f(x), where ∇f is the vector of partial derivatives. Too large a learning rate diverges.",
+          "Euler steps integrate acceleration into velocity and velocity into position; smaller dt means less error, and fixed steps keep games consistent."
+        ],
+        "es": [
+          "Los máximos y mínimos interiores ocurren en puntos críticos (f' = 0 o no definida). En un intervalo cerrado, compara también los extremos.",
+          "f'' > 0 significa cóncava hacia arriba (un valle en un punto crítico) y f'' < 0 cóncava hacia abajo (una cima); f'' = 0 en un punto crítico no decide.",
+          "Newton: x ← x - f(x)/f'(x). Duplica los dígitos correctos en cada paso cerca de una raíz, pero necesita protecciones contra ciclos y pendientes nulas.",
+          "Descenso de gradiente: x ← x - lr * ∇f(x), donde ∇f es el vector de derivadas parciales. Una tasa de aprendizaje demasiado grande diverge.",
+          "Los pasos de Euler integran la aceleración en velocidad y la velocidad en posición; un dt más pequeño da menos error, y los pasos fijos mantienen consistentes los juegos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reporting a critical point outside the valid domain, or ignoring the endpoints of a closed interval.",
+          "Using the second derivative test when f'' = 0 and concluding there is no extremum.",
+          "Running Newton's method without a step limit or a check for f'(x) = 0.",
+          "Picking a learning rate by hope: too small wastes thousands of steps, too large makes the loss explode."
+        ],
+        "es": [
+          "Informar un punto crítico fuera del dominio válido o ignorar los extremos de un intervalo cerrado.",
+          "Usar el criterio de la segunda derivada cuando f'' = 0 y concluir que no hay extremo.",
+          "Ejecutar el método de Newton sin un límite de pasos ni una revisión de f'(x) = 0.",
+          "Elegir la tasa de aprendizaje a la suerte: muy pequeña desperdicia miles de pasos y muy grande hace que la pérdida explote."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: find and classify the critical points of `x**3 - 12*x` by hand, then confirm with the numerical `d1` and `d2` helpers.",
+          "Core: a server costs `c(n) = 200/n + 2n` dollars per hour with n workers. Find the n that minimises cost with calculus, then check the nearest integers.",
+          "Core: use Newton's method to compute `1/a` using only multiplication and subtraction (solve `1/x - a = 0`, update `x(2 - a x)`), and count steps to full precision for a = 7.",
+          "Stretch: add momentum to the 2D gradient descent (`v = 0.9 v - lr * grad; x += v`) and compare how many steps it needs to bring f below 1e-6."
+        ],
+        "es": [
+          "Calentamiento: encuentra y clasifica a mano los puntos críticos de `x**3 - 12*x` y luego confírmalos con las funciones numéricas `d1` y `d2`.",
+          "Núcleo: un servidor cuesta `c(n) = 200/n + 2n` dólares por hora con n trabajadores. Encuentra con cálculo el n que minimiza el costo y luego revisa los enteros más cercanos.",
+          "Núcleo: usa el método de Newton para calcular `1/a` usando solo multiplicación y resta (resuelve `1/x - a = 0`, actualiza `x(2 - a x)`) y cuenta los pasos hasta la precisión completa para a = 7.",
+          "Extensión: agrega momentum al descenso de gradiente 2D (`v = 0.9 v - lr * grad; x += v`) y compara cuántos pasos necesita para dejar f por debajo de 1e-6."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is f'(x) = 0 necessary but not sufficient for a local maximum or minimum?",
+          "Newton's method for square roots gains about twice as many correct digits each step. Why is that much faster than bisection?",
+          "Why does a learning rate that is too large make gradient descent diverge, even though every step goes 'downhill'?"
+        ],
+        "es": [
+          "¿Por qué f'(x) = 0 es necesaria pero no suficiente para un máximo o mínimo local?",
+          "El método de Newton para raíces cuadradas gana cerca del doble de dígitos correctos en cada paso. ¿Por qué eso es mucho más rápido que la bisección?",
+          "¿Por qué una tasa de aprendizaje demasiado grande hace diverger el descenso de gradiente, aunque cada paso vaya 'cuesta abajo'?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Critical Points and Extrema",
+            "es": "Puntos críticos y extremos"
+          },
+          "definition": {
+            "en": "A critical point is an x where f'(x) = 0 or f'(x) is undefined. Local maxima and minima in the interior of a domain occur only at critical points; global extrema on a closed interval are found by comparing critical points and endpoints.",
+            "es": "Un punto crítico es un x donde f'(x) = 0 o f'(x) no está definida. Los máximos y mínimos locales en el interior de un dominio solo ocurren en puntos críticos; los extremos globales en un intervalo cerrado se encuentran comparando los puntos críticos con los extremos del intervalo."
+          }
+        },
+        {
+          "term": {
+            "en": "The Second Derivative and Concavity",
+            "es": "La segunda derivada y la concavidad"
+          },
+          "definition": {
+            "en": "The second derivative f'' is the derivative of f'. If f'' > 0 the graph is concave up, if f'' < 0 it is concave down, and a point where concavity changes is an inflection point. At a critical point, f'' > 0 indicates a minimum and f'' < 0 a maximum.",
+            "es": "La segunda derivada f'' es la derivada de f'. Si f'' > 0 la gráfica es cóncava hacia arriba, si f'' < 0 es cóncava hacia abajo, y un punto donde cambia la concavidad es un punto de inflexión. En un punto crítico, f'' > 0 indica un mínimo y f'' < 0 un máximo."
+          }
+        },
+        {
+          "term": {
+            "en": "Newton's Method",
+            "es": "Método de Newton"
+          },
+          "definition": {
+            "en": "An iterative root-finding method that follows the tangent line to the x-axis: x_new = x - f(x) / f'(x). Near a simple root it converges quadratically, roughly doubling the number of correct digits per step.",
+            "es": "Un método iterativo para encontrar raíces que sigue la recta tangente hasta el eje x: x_nuevo = x - f(x) / f'(x). Cerca de una raíz simple converge de forma cuadrática, duplicando aproximadamente el número de dígitos correctos en cada paso."
+          }
+        },
+        {
+          "term": {
+            "en": "Gradient Descent",
+            "es": "Descenso de gradiente"
+          },
+          "definition": {
+            "en": "An optimisation method that repeatedly steps against the gradient, x_new = x - lr * ∇f(x), where the gradient is the vector of partial derivatives and lr is the learning rate. It is the core training algorithm of machine learning.",
+            "es": "Un método de optimización que da pasos repetidos en contra del gradiente, x_nuevo = x - lr * ∇f(x), donde el gradiente es el vector de derivadas parciales y lr es la tasa de aprendizaje. Es el algoritmo central de entrenamiento en aprendizaje automático."
+          }
+        },
+        {
+          "term": {
+            "en": "Motion and Related Rates",
+            "es": "Movimiento y tasas relacionadas"
+          },
+          "definition": {
+            "en": "Velocity is the derivative of position and acceleration the derivative of velocity; Euler's method advances them in small time steps dt. Related rates use the chain rule to connect the rates of change of linked quantities, such as dA/dt = 2πr dr/dt.",
+            "es": "La velocidad es la derivada de la posición y la aceleración la derivada de la velocidad; el método de Euler las avanza en pasos de tiempo pequeños dt. Las tasas relacionadas usan la regla de la cadena para conectar las tasas de cambio de cantidades vinculadas, como dA/dt = 2πr dr/dt."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OpenStax Calculus Volume 1, Chapter 4: Applications of Derivatives (free textbook)",
+            "es": "OpenStax Calculus Volume 1, capítulo 4: Aplicaciones de las derivadas (libro gratuito, en inglés)"
+          },
+          "url": "https://openstax.org/books/calculus-volume-1/pages/4-introduction"
+        },
+        {
+          "label": {
+            "en": "Dive into Deep Learning, Section 12.3: Gradient Descent",
+            "es": "Dive into Deep Learning, sección 12.3: Descenso de gradiente (en inglés)"
+          },
+          "url": "https://d2l.ai/chapter_optimization/gd.html"
+        },
+        {
+          "label": {
+            "en": "Gaffer On Games: Integration Basics",
+            "es": "Gaffer On Games: Fundamentos de integración (en inglés)"
+          },
+          "url": "https://gafferongames.com/post/integration_basics/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "At a critical point, f'(c) = 0 and f''(c) = 4. What is c?",
+            "es": "En un punto crítico, f'(c) = 0 y f''(c) = 4. ¿Qué es c?"
+          },
+          "options": {
+            "en": [
+              "A local maximum",
+              "A local minimum",
+              "An inflection point",
+              "Not enough information"
+            ],
+            "es": [
+              "Un máximo local",
+              "Un mínimo local",
+              "Un punto de inflexión",
+              "No hay información suficiente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The graph is flat and concave up there, like the bottom of a cup, so it is a local minimum.",
+            "es": "La gráfica es plana y cóncava hacia arriba ahí, como el fondo de una taza, así que es un mínimo local."
+          }
+        },
+        {
+          "question": {
+            "en": "What does one Newton step for `sqrt(9)` give from the guess x = 1?",
+            "es": "¿Qué da un paso de Newton para `sqrt(9)` desde la suposición x = 1?"
+          },
+          "options": {
+            "en": [
+              "3",
+              "5",
+              "4.5",
+              "2"
+            ],
+            "es": [
+              "3",
+              "5",
+              "4.5",
+              "2"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`(x + a/x) / 2 = (1 + 9) / 2 = 5`. The next step gives 3.4, then 3.0235: the guesses close in quickly from above.",
+            "es": "`(x + a/x) / 2 = (1 + 9) / 2 = 5`. El siguiente paso da 3.4 y luego 3.0235: las suposiciones se acercan rápido desde arriba."
+          }
+        },
+        {
+          "question": {
+            "en": "What are the partial derivatives of f(x, y) = x² y + 3y?",
+            "es": "¿Cuáles son las derivadas parciales de f(x, y) = x² y + 3y?"
+          },
+          "options": {
+            "en": [
+              "∂f/∂x = 2xy, ∂f/∂y = x² + 3",
+              "∂f/∂x = 2x, ∂f/∂y = 3",
+              "∂f/∂x = 2xy + 3y, ∂f/∂y = x²",
+              "∂f/∂x = x², ∂f/∂y = 2xy"
+            ],
+            "es": [
+              "∂f/∂x = 2xy, ∂f/∂y = x² + 3",
+              "∂f/∂x = 2x, ∂f/∂y = 3",
+              "∂f/∂x = 2xy + 3y, ∂f/∂y = x²",
+              "∂f/∂x = x², ∂f/∂y = 2xy"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "For ∂f/∂x treat y as a constant: `x² y` becomes `2xy` and `3y` becomes 0. For ∂f/∂y treat x as a constant: `x² + 3`.",
+            "es": "Para ∂f/∂x trata y como constante: `x² y` se vuelve `2xy` y `3y` se vuelve 0. Para ∂f/∂y trata x como constante: `x² + 3`."
+          }
+        },
+        {
+          "question": {
+            "en": "Gradient descent on f(x) = x² with learning rate 1.5 starting at x = 1. What happens?",
+            "es": "Descenso de gradiente sobre f(x) = x² con tasa de aprendizaje 1.5 empezando en x = 1. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "It converges to 0 in one step",
+              "It converges slowly",
+              "It diverges: x goes 1, -2, 4, -8, ...",
+              "It stays at 1"
+            ],
+            "es": [
+              "Converge a 0 en un paso",
+              "Converge lentamente",
+              "Diverge: x va 1, -2, 4, -8, ...",
+              "Se queda en 1"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each step is `x - 1.5 * 2x = -2x`, so |x| doubles every step. For x² any rate above 1 diverges, and exactly 0.5 converges in one step.",
+            "es": "Cada paso es `x - 1.5 * 2x = -2x`, así que |x| se duplica en cada paso. Para x² cualquier tasa mayor que 1 diverge, y exactamente 0.5 converge en un paso."
+          }
+        },
+        {
+          "question": {
+            "en": "In a game loop with explicit Euler, position is updated with `y += vy * dt`. What happens to the error if dt is halved?",
+            "es": "En un ciclo de juego con Euler explícito, la posición se actualiza con `y += vy * dt`. ¿Qué pasa con el error si dt se reduce a la mitad?"
+          },
+          "options": {
+            "en": [
+              "It roughly halves",
+              "It is divided by 4",
+              "It doubles",
+              "It does not change"
+            ],
+            "es": [
+              "Se reduce aproximadamente a la mitad",
+              "Se divide entre 4",
+              "Se duplica",
+              "No cambia"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Euler's method is first order: the accumulated error is proportional to dt, like a left Riemann sum. The landing-time table shows the error shrinking roughly in proportion to the step.",
+            "es": "El método de Euler es de primer orden: el error acumulado es proporcional a dt, como una suma de Riemann por la izquierda. La tabla del tiempo de aterrizaje muestra que el error baja aproximadamente en proporción al paso."
+          }
+        },
+        {
+          "question": {
+            "en": "A circle's radius grows at 2 cm/s. How fast is its area growing when r = 5 cm?",
+            "es": "El radio de un círculo crece a 2 cm/s. ¿Qué tan rápido crece su área cuando r = 5 cm?"
+          },
+          "options": {
+            "en": [
+              "10π cm²/s",
+              "20π cm²/s",
+              "25π cm²/s",
+              "4π cm²/s"
+            ],
+            "es": [
+              "10π cm²/s",
+              "20π cm²/s",
+              "25π cm²/s",
+              "4π cm²/s"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`dA/dt = 2πr * dr/dt = 2π * 5 * 2 = 20π`. 25π is the area itself, not its rate of change.",
+            "es": "`dA/dt = 2πr * dr/dt = 2π * 5 * 2 = 20π`. 25π es el área, no su tasa de cambio."
+          }
+        }
+      ]
+    },
+    "calc-integrals": {
+      "minutes": 120,
+      "prerequisites": [
+        "calc-optimisation"
+      ],
+      "whyItMatters": {
+        "en": "Integrals add up change: total requests from a request rate, distance from velocity, probability from a density, expected cost from a distribution. Series do the same for discrete steps, and they are the hidden mathematics of algorithm analysis, from the harmonic numbers in quicksort to the geometric sums behind amortised dynamic arrays. This module closes the course by connecting accumulation back to derivatives through the fundamental theorem of calculus, then shows how computers actually evaluate integrals and functions: numerical rules whose errors you can measure, and Taylor polynomials built from plain arithmetic.",
+        "es": "Las integrales suman el cambio: el total de peticiones a partir de una tasa de peticiones, la distancia a partir de la velocidad, la probabilidad a partir de una densidad, el costo esperado a partir de una distribución. Las series hacen lo mismo con pasos discretos, y son la matemática escondida del análisis de algoritmos, desde los números armónicos en quicksort hasta las sumas geométricas detrás de los arreglos dinámicos amortizados. Este módulo cierra el curso conectando la acumulación con las derivadas mediante el teorema fundamental del cálculo, y luego muestra cómo las computadoras evalúan de verdad integrales y funciones: reglas numéricas cuyos errores puedes medir y polinomios de Taylor construidos con aritmética simple."
+      },
+      "objectives": {
+        "en": [
+          "Approximate areas with left, right and midpoint Riemann sums and explain the definite integral as their limit.",
+          "State both parts of the fundamental theorem of calculus and use antiderivatives to evaluate integrals exactly.",
+          "Implement the trapezoid and Simpson rules and compare their error orders experimentally.",
+          "Compute probabilities and expected values from a probability density function by integration.",
+          "Evaluate geometric, harmonic and Taylor series and use them to analyse algorithms and approximate functions."
+        ],
+        "es": [
+          "Aproximar áreas con sumas de Riemann izquierdas, derechas y de punto medio, y explicar la integral definida como su límite.",
+          "Enunciar las dos partes del teorema fundamental del cálculo y usar antiderivadas para evaluar integrales de forma exacta.",
+          "Implementar las reglas del trapecio y de Simpson y comparar experimentalmente el orden de sus errores.",
+          "Calcular probabilidades y valores esperados a partir de una función de densidad de probabilidad mediante integración.",
+          "Evaluar series geométricas, armónicas y de Taylor y usarlas para analizar algoritmos y aproximar funciones."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Derivatives, Euler steps and convergence of iterative methods (Calculus: Optimisation and Change)",
+          "Generator expressions with `sum` and `range` steps in Python",
+          "The exponential function, logarithms and factorials (`math.exp`, `math.log`, `math.factorial`)"
+        ],
+        "es": [
+          "Derivadas, pasos de Euler y convergencia de métodos iterativos (Cálculo: Optimización y cambio)",
+          "Expresiones generadoras con `sum` y pasos de `range` en Python",
+          "La función exponencial, los logaritmos y los factoriales (`math.exp`, `math.log`, `math.factorial`)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The definite integral is the limit of Riemann sums: the signed area under a curve, or the total accumulated from a rate.",
+          "FTC: d/dx of the integral from a to x of f is f(x), and the integral from a to b of f is F(b) - F(a) for any antiderivative F.",
+          "Trapezoid error ~ h², Simpson error ~ h⁴ (n must be even). Measure the error ratio when n doubles to check your code.",
+          "For a density f: P(a < X < b) is the area under f, the total area is 1, and E[X] is the integral of x f(x). f(x) itself is not a probability.",
+          "Geometric series converge to 1/(1 - r) for |r| < 1; H_n ≈ ln n + 0.5772 diverges slowly; Taylor polynomials approximate functions near a point."
+        ],
+        "es": [
+          "La integral definida es el límite de las sumas de Riemann: el área con signo bajo una curva, o el total acumulado a partir de una tasa.",
+          "TFC: la derivada de la integral de a a x de f es f(x), y la integral de a a b de f es F(b) - F(a) para cualquier antiderivada F.",
+          "Error del trapecio ~ h², error de Simpson ~ h⁴ (n debe ser par). Mide el cociente de errores cuando n se duplica para revisar tu código.",
+          "Para una densidad f: P(a < X < b) es el área bajo f, el área total es 1 y E[X] es la integral de x f(x). f(x) en sí no es una probabilidad.",
+          "Las series geométricas convergen a 1/(1 - r) para |r| < 1; H_n ≈ ln n + 0.5772 diverge lentamente; los polinomios de Taylor aproximan funciones cerca de un punto."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Forgetting to multiply by the width h in a Riemann sum or using `range(n + 1)` and counting a rectangle twice.",
+          "Reporting a net integral as total distance when the rate changes sign.",
+          "Running Simpson's rule with an odd number of intervals.",
+          "Treating a density value above 1 as an error, or concluding that a series converges because its terms go to 0."
+        ],
+        "es": [
+          "Olvidar multiplicar por el ancho h en una suma de Riemann o usar `range(n + 1)` y contar un rectángulo dos veces.",
+          "Informar una integral neta como distancia total cuando la tasa cambia de signo.",
+          "Aplicar la regla de Simpson con un número impar de intervalos.",
+          "Tratar un valor de densidad mayor que 1 como un error, o concluir que una serie converge porque sus términos tienden a 0."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: compute the left, right and midpoint sums of `2*x + 1` on [0, 3] with n = 6 by hand and in Python, and explain why the midpoint sum is exact.",
+          "Core: a download runs at `rate(t) = 50 * (1 - math.exp(-t / 3))` MB/s. Use Simpson's rule to find how many MB arrive in the first 10 seconds and check it with the antiderivative.",
+          "Core: for the uniform density on [0, 4], compute P(1 < X < 2.5), E[X] and E[X²] by integration, and verify the variance `E[X²] - E[X]²` equals 16/12.",
+          "Stretch: write `taylor_cos(x, terms)`, find how many terms give 6 correct decimals at x = 1 and at x = 10, and explain the difference using range reduction."
+        ],
+        "es": [
+          "Calentamiento: calcula a mano y en Python las sumas izquierda, derecha y de punto medio de `2*x + 1` en [0, 3] con n = 6, y explica por qué la suma de punto medio es exacta.",
+          "Núcleo: una descarga avanza a `rate(t) = 50 * (1 - math.exp(-t / 3))` MB/s. Usa la regla de Simpson para saber cuántos MB llegan en los primeros 10 segundos y compruébalo con la antiderivada.",
+          "Núcleo: para la densidad uniforme en [0, 4], calcula por integración P(1 < X < 2.5), E[X] y E[X²], y verifica que la varianza `E[X²] - E[X]²` sea 16/12.",
+          "Extensión: escribe `taylor_cos(x, terms)`, encuentra cuántos términos dan 6 decimales correctos en x = 1 y en x = 10, y explica la diferencia con la reducción de rango."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does the derivative of the accumulated area A(x) equal f(x)? Explain with a thin strip.",
+          "Simpson's rule and the trapezoid rule use the same function values. Why is Simpson so much more accurate for smooth functions?",
+          "A doubling dynamic array copies 1 + 2 + 4 + ... + n/2 elements over n appends. Why does that make each append O(1) on average?"
+        ],
+        "es": [
+          "¿Por qué la derivada del área acumulada A(x) es igual a f(x)? Explícalo con una tira delgada.",
+          "La regla de Simpson y la del trapecio usan los mismos valores de la función. ¿Por qué Simpson es mucho más precisa para funciones suaves?",
+          "Un arreglo dinámico que se duplica copia 1 + 2 + 4 + ... + n/2 elementos a lo largo de n inserciones. ¿Por qué eso hace que cada inserción sea O(1) en promedio?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Area and Riemann Sums",
+            "es": "Área y sumas de Riemann"
+          },
+          "definition": {
+            "en": "A Riemann sum approximates the area under f on [a, b] by n rectangles of width h = (b - a)/n whose heights are values of f in each slice. As n grows, the sums approach the definite integral of f from a to b.",
+            "es": "Una suma de Riemann aproxima el área bajo f en [a, b] con n rectángulos de ancho h = (b - a)/n cuyas alturas son valores de f en cada franja. A medida que n crece, las sumas se acercan a la integral definida de f de a a b."
+          }
+        },
+        {
+          "term": {
+            "en": "The Fundamental Theorem of Calculus",
+            "es": "El teorema fundamental del cálculo"
+          },
+          "definition": {
+            "en": "It links integrals and derivatives: the accumulation function A(x) = ∫ from a to x of f(t) dt has A'(x) = f(x), and ∫ from a to b of f(x) dx = F(b) - F(a) for any antiderivative F with F' = f.",
+            "es": "Une integrales y derivadas: la función de acumulación A(x) = ∫ de a a x de f(t) dt cumple A'(x) = f(x), y ∫ de a a b de f(x) dx = F(b) - F(a) para cualquier antiderivada F con F' = f."
+          }
+        },
+        {
+          "term": {
+            "en": "Numerical Integration",
+            "es": "Integración numérica"
+          },
+          "definition": {
+            "en": "Approximating a definite integral from sample values of the function. The trapezoid rule joins samples with straight lines (error proportional to h²); Simpson's rule fits parabolas through triples of samples (error proportional to h⁴, n even).",
+            "es": "Aproximar una integral definida a partir de valores de muestra de la función. La regla del trapecio une las muestras con rectas (error proporcional a h²); la regla de Simpson ajusta parábolas por tríos de muestras (error proporcional a h⁴, con n par)."
+          }
+        },
+        {
+          "term": {
+            "en": "Probability Density and Expected Value",
+            "es": "Densidad de probabilidad y valor esperado"
+          },
+          "definition": {
+            "en": "A probability density function f is non-negative with total area 1; the probability that X lies in [a, b] is the integral of f over [a, b]. The expected value is E[X] = ∫ x f(x) dx.",
+            "es": "Una función de densidad de probabilidad f es no negativa con área total 1; la probabilidad de que X esté en [a, b] es la integral de f sobre [a, b]. El valor esperado es E[X] = ∫ x f(x) dx."
+          }
+        },
+        {
+          "term": {
+            "en": "Sequences and Series",
+            "es": "Sucesiones y series"
+          },
+          "definition": {
+            "en": "A series is the sum of a sequence's terms; it converges if its partial sums approach a limit. Key examples: the geometric series Σ rᵏ = 1/(1 - r) for |r| < 1, the divergent harmonic series with H_n ≈ ln n, and Taylor series such as eˣ = Σ xᵏ/k!.",
+            "es": "Una serie es la suma de los términos de una sucesión; converge si sus sumas parciales se acercan a un límite. Ejemplos clave: la serie geométrica Σ rᵏ = 1/(1 - r) para |r| < 1, la serie armónica divergente con H_n ≈ ln n, y las series de Taylor como eˣ = Σ xᵏ/k!."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OpenStax Calculus Volume 1, Chapter 5: Integration (free textbook)",
+            "es": "OpenStax Calculus Volume 1, capítulo 5: Integración (libro gratuito, en inglés)"
+          },
+          "url": "https://openstax.org/books/calculus-volume-1/pages/5-introduction"
+        },
+        {
+          "label": {
+            "en": "OpenStax Calculus Volume 2, Chapter 5: Sequences and Series (free textbook)",
+            "es": "OpenStax Calculus Volume 2, capítulo 5: Sucesiones y series (libro gratuito, en inglés)"
+          },
+          "url": "https://openstax.org/books/calculus-volume-2/pages/5-introduction"
+        },
+        {
+          "label": {
+            "en": "Khan Academy: Integration and accumulation of change",
+            "es": "Khan Academy: Integración y acumulación del cambio"
+          },
+          "url": "https://www.khanacademy.org/math/ap-calculus-ab/ab-integration-new"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What is the left Riemann sum of f(x) = x on [0, 2] with n = 4?",
+            "es": "¿Cuál es la suma de Riemann izquierda de f(x) = x en [0, 2] con n = 4?"
+          },
+          "options": {
+            "en": [
+              "1.5",
+              "2",
+              "2.5",
+              "3"
+            ],
+            "es": [
+              "1.5",
+              "2",
+              "2.5",
+              "3"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "h = 0.5 and the left edges are 0, 0.5, 1, 1.5, so the sum is `0.5 * (0 + 0.5 + 1 + 1.5) = 1.5`. The exact area is 2; the left sum underestimates an increasing function.",
+            "es": "h = 0.5 y los bordes izquierdos son 0, 0.5, 1 y 1.5, así que la suma es `0.5 * (0 + 0.5 + 1 + 1.5) = 1.5`. El área exacta es 2; la suma izquierda subestima una función creciente."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the integral of 3x² from 1 to 2?",
+            "es": "¿Cuánto vale la integral de 3x² de 1 a 2?"
+          },
+          "options": {
+            "en": [
+              "3",
+              "7",
+              "9",
+              "12"
+            ],
+            "es": [
+              "3",
+              "7",
+              "9",
+              "12"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An antiderivative is F(x) = x³, so the integral is `F(2) - F(1) = 8 - 1 = 7`. 12 is the value of 3x² at 2, not an area.",
+            "es": "Una antiderivada es F(x) = x³, así que la integral es `F(2) - F(1) = 8 - 1 = 7`. 12 es el valor de 3x² en 2, no un área."
+          }
+        },
+        {
+          "question": {
+            "en": "If A(x) is the integral of cos(t) from 0 to x, what is A'(x)?",
+            "es": "Si A(x) es la integral de cos(t) de 0 a x, ¿cuánto vale A'(x)?"
+          },
+          "options": {
+            "en": [
+              "sin(x)",
+              "cos(x)",
+              "-sin(x)",
+              "cos(x) - 1"
+            ],
+            "es": [
+              "sin(x)",
+              "cos(x)",
+              "-sin(x)",
+              "cos(x) - 1"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Part 1 of the fundamental theorem: the rate at which accumulated area grows is the height of the function at x. A(x) itself is sin(x).",
+            "es": "Parte 1 del teorema fundamental: la rapidez con que crece el área acumulada es la altura de la función en x. A(x) en sí es sin(x)."
+          }
+        },
+        {
+          "question": {
+            "en": "You double the number of intervals in Simpson's rule for a smooth function. By roughly what factor does the error shrink?",
+            "es": "Duplicas el número de intervalos en la regla de Simpson para una función suave. ¿En qué factor baja aproximadamente el error?"
+          },
+          "options": {
+            "en": [
+              "2",
+              "4",
+              "16",
+              "It stays the same"
+            ],
+            "es": [
+              "2",
+              "4",
+              "16",
+              "Se queda igual"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Simpson's error is proportional to h⁴, and halving h divides h⁴ by 16. The trapezoid and midpoint rules only gain a factor of 4.",
+            "es": "El error de Simpson es proporcional a h⁴, y reducir h a la mitad divide h⁴ entre 16. Las reglas del trapecio y del punto medio solo ganan un factor de 4."
+          }
+        },
+        {
+          "question": {
+            "en": "A density function has f(0.1) = 3. What can you conclude?",
+            "es": "Una función de densidad tiene f(0.1) = 3. ¿Qué puedes concluir?"
+          },
+          "options": {
+            "en": [
+              "It is not a valid density, because probabilities cannot exceed 1",
+              "Probability is concentrated near 0.1; only areas under f must be at most 1",
+              "P(X = 0.1) = 3",
+              "The expected value is 3"
+            ],
+            "es": [
+              "No es una densidad válida, porque las probabilidades no pueden pasar de 1",
+              "La probabilidad se concentra cerca de 0.1; solo las áreas bajo f deben ser a lo sumo 1",
+              "P(X = 0.1) = 3",
+              "El valor esperado es 3"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Density is probability per unit of x. A tall, narrow peak can exceed 1 while the total area stays 1. The probability of any single exact value is 0.",
+            "es": "La densidad es probabilidad por unidad de x. Un pico alto y estrecho puede superar 1 mientras el área total sigue siendo 1. La probabilidad de un valor exacto cualquiera es 0."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does quicksort's expected number of comparisons grow like n log n?",
+            "es": "¿Por qué el número esperado de comparaciones de quicksort crece como n log n?"
+          },
+          "options": {
+            "en": [
+              "Because the geometric series converges",
+              "Because it is about 2n H_n, and the harmonic number H_n grows like ln n",
+              "Because every partition splits the array exactly in half",
+              "Because the Taylor series of log is used"
+            ],
+            "es": [
+              "Porque la serie geométrica converge",
+              "Porque es cerca de 2n H_n, y el número armónico H_n crece como ln n",
+              "Porque cada partición divide el arreglo exactamente a la mitad",
+              "Porque se usa la serie de Taylor de log"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The probability that elements i and j are ever compared is 2/(j - i + 1); summing over all pairs gives about `2n H_n`, and `H_n ≈ ln n + 0.5772`. Random pivots rarely split exactly in half, yet the average still works out.",
+            "es": "La probabilidad de que los elementos i y j se comparen alguna vez es 2/(j - i + 1); sumar sobre todos los pares da cerca de `2n H_n`, y `H_n ≈ ln n + 0.5772`. Los pivotes aleatorios casi nunca dividen exactamente a la mitad, y aun así el promedio funciona."
           }
         }
       ]

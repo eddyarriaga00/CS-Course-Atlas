@@ -178,6 +178,12 @@
    "type": "playlist",
    "title": "MIT 18.404J Theory of Computation, Fall 2020",
    "channel": "MIT OpenCourseWare"
+  },
+  "calculus": {
+   "id": "PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr",
+   "type": "playlist",
+   "title": "Essence of calculus",
+   "channel": "3Blue1Brown"
   }
  },
  "modules": {
@@ -5942,6 +5948,166 @@
      "type": "video",
      "title": "P vs. NP - An Introduction",
      "channel": "Undefined Behavior"
+    }
+   }
+  },
+  "calc-limits": {
+   "series": {
+    "id": "PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr",
+    "type": "playlist",
+    "title": "Essence of calculus",
+    "channel": "3Blue1Brown"
+   },
+   "topics": {
+    "Functions and Graphs": {
+     "id": "kvGsIo1TmsM",
+     "type": "video",
+     "title": "What is a function? | Functions and their graphs | Algebra II | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "Limits as Approaching": {
+     "id": "riXcZT2ICjA",
+     "type": "video",
+     "title": "Introduction to limits | Limits | Differential Calculus | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "Continuity": {
+     "id": "3KMqU5j7irw",
+     "type": "video",
+     "title": "Continuity at a point | Limits and continuity | AP Calculus AB | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "Limits at Infinity and Growth Rates": {
+     "id": "eh_ATp0hbB0",
+     "type": "video",
+     "title": "Introduction to limits at infinity | Limits and continuity | AP Calculus AB | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "The Epsilon-Delta Idea": {
+     "id": "kfF40MiS7zA",
+     "type": "video",
+     "title": "Limits, L'Hôpital's rule, and epsilon delta definitions | Chapter 7, Essence of calculus",
+     "channel": "3Blue1Brown"
+    }
+   }
+  },
+  "calc-derivatives": {
+   "series": {
+    "id": "PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr",
+    "type": "playlist",
+    "title": "Essence of calculus",
+    "channel": "3Blue1Brown"
+   },
+   "topics": {
+    "The Derivative as Slope and Rate": {
+     "id": "9vKqVkMQHKk",
+     "type": "video",
+     "title": "The paradox of the derivative | Chapter 2, Essence of calculus",
+     "channel": "3Blue1Brown"
+    },
+    "Derivative Rules": {
+     "id": "S0_qX4VJhMQ",
+     "type": "video",
+     "title": "Derivative formulas through geometry | Chapter 3, Essence of calculus",
+     "channel": "3Blue1Brown"
+    },
+    "The Chain Rule": {
+     "id": "YG15m2VwSjA",
+     "type": "video",
+     "title": "Visualizing the chain rule and product rule | Chapter 4, Essence of calculus",
+     "channel": "3Blue1Brown"
+    },
+    "Finite Differences and Numerical Error": {
+     "id": "W-wxKgjBDnc",
+     "type": "video",
+     "title": "Why we can't take \"dt\" to 0 in a computer: Sources of error in numerical differentiation",
+     "channel": "Steve Brunton"
+    },
+    "Symbolic Differentiation": {
+     "id": "bV87UzKMRtE",
+     "type": "video",
+     "title": "Lecture 3B: Symbolic Differentiation; Quotation",
+     "channel": "MIT OpenCourseWare"
+    }
+   }
+  },
+  "calc-optimisation": {
+   "series": {
+    "id": "PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr",
+    "type": "playlist",
+    "title": "Essence of calculus",
+    "channel": "3Blue1Brown"
+   },
+   "topics": {
+    "Critical Points and Extrema": {
+     "id": "lDY9JcFaRd4",
+     "type": "video",
+     "title": "Critical points introduction | AP Calculus AB | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "The Second Derivative and Concavity": {
+     "id": "BLkz5LGWihw",
+     "type": "video",
+     "title": "Higher order derivatives | Chapter 10, Essence of calculus",
+     "channel": "3Blue1Brown"
+    },
+    "Newton's Method": {
+     "id": "U0xlKuFqCuI",
+     "type": "video",
+     "title": "Linear Approximation/Newton's Method",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Gradient Descent": {
+     "id": "IHZwWFHWa-w",
+     "type": "video",
+     "title": "Gradient descent, how neural networks learn | Deep Learning Chapter 2",
+     "channel": "3Blue1Brown"
+    },
+    "Motion and Related Rates": {
+     "id": "q87L9R9v274",
+     "type": "video",
+     "title": "Euler's method | Differential equations| AP Calculus BC | Khan Academy",
+     "channel": "Khan Academy"
+    }
+   }
+  },
+  "calc-integrals": {
+   "series": {
+    "id": "PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr",
+    "type": "playlist",
+    "title": "Essence of calculus",
+    "channel": "3Blue1Brown"
+   },
+   "topics": {
+    "Area and Riemann Sums": {
+     "id": "dEAk0BHBYCM",
+     "type": "video",
+     "title": "Riemann approximation introduction | Accumulation and Riemann sums | AP Calculus AB | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "The Fundamental Theorem of Calculus": {
+     "id": "rfG8ce4nNh0",
+     "type": "video",
+     "title": "Integration and the fundamental theorem of calculus | Chapter 8, Essence of calculus",
+     "channel": "3Blue1Brown"
+    },
+    "Numerical Integration": {
+     "id": "RTX-ik_8i-k",
+     "type": "video",
+     "title": "Numerical Integration With Trapezoidal and Simpson's Rule",
+     "channel": "Professor Leonard"
+    },
+    "Probability Density and Expected Value": {
+     "id": "Fvi9A_tEmXQ",
+     "type": "video",
+     "title": "Probability density functions | Probability and Statistics | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "Sequences and Series": {
+     "id": "3d6DsjIBzJ4",
+     "type": "video",
+     "title": "Taylor series | Chapter 11, Essence of calculus",
+     "channel": "3Blue1Brown"
     }
    }
   }
