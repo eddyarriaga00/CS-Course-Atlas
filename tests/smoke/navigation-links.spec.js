@@ -66,7 +66,7 @@ test.describe('Navigation', () => {
         await expect(page.locator('.cat-tile.soon')).toHaveCount(0);
         await expect(page.locator('.cat-tile').first()).toBeVisible();
         await page.locator('[data-action="cat-filter"][data-k="level"][data-v="advanced"]').click();
-        await expect(page.locator('.cat-tile').first()).toContainText('Theory of Computation');
+        await expect(page.locator('.cat-tile').first()).toContainText('Advanced');
         await page.locator('.cat-filters [data-k="clear"]').click();
         await expect(page.locator('.cat-group')).toHaveCount(8);
         await page.goto('/index.html#home');
