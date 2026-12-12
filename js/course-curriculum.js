@@ -982,6 +982,30 @@ window.COURSE_CURRICULUM = {
           "calc-integrals"
         ]
       }
+    ],
+    "digital-logic": [
+      {
+        "id": "dl-combinational-logic",
+        "title": {
+          "en": "Combinational Logic",
+          "es": "Lógica combinacional"
+        },
+        "modules": [
+          "dl-boolean",
+          "dl-combinational"
+        ]
+      },
+      {
+        "id": "dl-sequential-logic",
+        "title": {
+          "en": "Sequential Logic and State Machines",
+          "es": "Lógica secuencial y máquinas de estados"
+        },
+        "modules": [
+          "dl-sequential",
+          "dl-fsm"
+        ]
+      }
     ]
   },
   "modules": {
@@ -45062,6 +45086,1305 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "The probability that elements i and j are ever compared is 2/(j - i + 1); summing over all pairs gives about `2n H_n`, and `H_n ≈ ln n + 0.5772`. Random pivots rarely split exactly in half, yet the average still works out.",
             "es": "La probabilidad de que los elementos i y j se comparen alguna vez es 2/(j - i + 1); sumar sobre todos los pares da cerca de `2n H_n`, y `H_n ≈ ln n + 0.5772`. Los pivotes aleatorios casi nunca dividen exactamente a la mitad, y aun así el promedio funciona."
+          }
+        }
+      ]
+    },
+    "dl-boolean": {
+      "minutes": 100,
+      "prerequisites": [
+        "hcw-hardware",
+        "propositional-logic-proofs"
+      ],
+      "whyItMatters": {
+        "en": "Every digital chip, from a microwave controller to a GPU, is a network of logic gates, and Boolean algebra is the language used to design, simplify and verify those networks. How Computers Work showed you that gates can add numbers; this module gives you the tools engineers use to go from a written specification to a correct, small circuit. You will treat gates as Python functions, generate truth tables automatically, prove simplifications by checking every input, read minimal expressions off Karnaugh maps and rebuild everything from a single gate type. Fewer gates means a cheaper, faster, cooler chip, and an exhaustive check means it is actually right.",
+        "es": "Todo chip digital, desde el controlador de un microondas hasta una GPU, es una red de compuertas lógicas, y el álgebra booleana es el lenguaje con el que se diseñan, simplifican y verifican esas redes. Cómo funcionan las computadoras te mostró que las compuertas pueden sumar números; este módulo te da las herramientas que usan los ingenieros para pasar de una especificación escrita a un circuito correcto y pequeño. Vas a tratar las compuertas como funciones de Python, generar tablas de verdad automáticamente, demostrar simplificaciones revisando todas las entradas, leer expresiones mínimas en mapas de Karnaugh y reconstruir todo a partir de un solo tipo de compuerta. Menos compuertas significa un chip más barato, más rápido y que se calienta menos, y una comprobación exhaustiva significa que de verdad funciona."
+      },
+      "objectives": {
+        "en": [
+          "Model gates and circuits as Python functions on bits and generate the truth table of any circuit.",
+          "Apply Boolean algebra laws and De Morgan's theorems, and verify any equivalence by checking all inputs.",
+          "Write the canonical sum-of-products and product-of-sums expressions of a function from its truth table.",
+          "Simplify 3- and 4-variable functions with Karnaugh maps using Gray-code ordering and wrap-around groups.",
+          "Build any circuit from NAND gates alone and convert two-level AND-OR logic to NAND-NAND form."
+        ],
+        "es": [
+          "Modelar compuertas y circuitos como funciones de Python sobre bits y generar la tabla de verdad de cualquier circuito.",
+          "Aplicar las leyes del álgebra booleana y los teoremas de De Morgan, y verificar cualquier equivalencia revisando todas las entradas.",
+          "Escribir las expresiones canónicas de suma de productos y producto de sumas de una función a partir de su tabla de verdad.",
+          "Simplificar funciones de 3 y 4 variables con mapas de Karnaugh usando el orden de código Gray y grupos que dan la vuelta por los bordes.",
+          "Construir cualquier circuito solo con compuertas NAND y convertir lógica AND-OR de dos niveles a la forma NAND-NAND."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Logic gates, truth tables and the half/full adder (How Computers Work: Inside the Machine)",
+          "Propositional logic: connectives, truth tables and logical equivalence (Discrete Math)",
+          "Python functions, loops, lambdas and `itertools.product`"
+        ],
+        "es": [
+          "Compuertas lógicas, tablas de verdad y el medio sumador y sumador completo (Cómo funcionan las computadoras: Dentro de la máquina)",
+          "Lógica proposicional: conectivos, tablas de verdad y equivalencia lógica (Matemáticas discretas)",
+          "Funciones, ciclos, lambdas e `itertools.product` en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A combinational circuit is a function from input bits to output bits, completely described by its truth table of 2^n rows.",
+          "Two circuits are equivalent exactly when their truth tables match, so small equivalences can always be proved by exhaustive checking.",
+          "De Morgan's theorems move a NOT through a gate by swapping AND and OR: (AB)' = A' + B' and (A + B)' = A'B'.",
+          "SOP ORs one product per 1-row (minterm); POS ANDs one sum per 0-row (maxterm). Both are canonical but rarely minimal.",
+          "Karnaugh maps use Gray-code order so adjacent cells differ in one variable; power-of-two rectangles of 1s become smaller product terms. NAND alone (or NOR alone) can build any circuit."
+        ],
+        "es": [
+          "Un circuito combinacional es una función de bits de entrada a bits de salida, descrita por completo por su tabla de verdad de 2^n filas.",
+          "Dos circuitos son equivalentes exactamente cuando sus tablas de verdad coinciden, así que las equivalencias pequeñas siempre se pueden demostrar revisando todos los casos.",
+          "Los teoremas de De Morgan pasan un NOT a través de una compuerta intercambiando AND y OR: (AB)' = A' + B' y (A + B)' = A'B'.",
+          "La SOP une con OR un producto por cada fila en 1 (mintérmino); la POS une con AND una suma por cada fila en 0 (maxtérmino). Ambas son canónicas pero casi nunca mínimas.",
+          "Los mapas de Karnaugh usan orden Gray para que las celdas vecinas difieran en una variable; los rectángulos de 1 con tamaño potencia de dos se vuelven términos producto más pequeños. Solo con NAND (o solo con NOR) se puede construir cualquier circuito."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Applying De Morgan without swapping the operator: (A + B)' is A'B', not A' + B'.",
+          "Ordering K-map rows and columns in binary (00, 01, 10, 11) instead of Gray code, which breaks adjacency.",
+          "Forming K-map groups whose size is not a power of two, or forgetting that the map wraps around at the edges.",
+          "Using Python's `~` or `not` on 0/1 bits; `~1` is -2. Use `1 - a` or `a ^ 1`."
+        ],
+        "es": [
+          "Aplicar De Morgan sin cambiar el operador: (A + B)' es A'B', no A' + B'.",
+          "Ordenar las filas y columnas del mapa K en binario (00, 01, 10, 11) en lugar de código Gray, lo que rompe la adyacencia.",
+          "Formar grupos en el mapa K cuyo tamaño no es potencia de dos, u olvidar que el mapa da la vuelta por los bordes.",
+          "Usar `~` o `not` de Python sobre bits 0/1; `~1` es -2. Usa `1 - a` o `a ^ 1`."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: print the truth table of `Y = (A XOR B) AND (NOT C)` with `truth_table` and count its minterms.",
+          "Core: write the canonical SOP and POS for `F = Σm(1, 3, 4, 6)` and check both against the table.",
+          "Core: draw the K-map for `F(A,B,C,D) = Σm(1, 3, 5, 7, 9, 11, 12, 13)`, find a minimal SOP and verify it with `equivalent`.",
+          "Stretch: build a full adder (sum and carry) from NAND gates only, count the gates and verify it on all 8 inputs."
+        ],
+        "es": [
+          "Calentamiento: imprime la tabla de verdad de `Y = (A XOR B) AND (NOT C)` con `truth_table` y cuenta sus mintérminos.",
+          "Núcleo: escribe la SOP y la POS canónicas de `F = Σm(1, 3, 4, 6)` y compara ambas con la tabla.",
+          "Núcleo: dibuja el mapa K de `F(A,B,C,D) = Σm(1, 3, 5, 7, 9, 11, 12, 13)`, encuentra una SOP mínima y verifícala con `equivalent`.",
+          "Extensión: construye un sumador completo (suma y acarreo) solo con compuertas NAND, cuenta las compuertas y verifícalo en las 8 entradas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is checking all 2^n inputs a valid proof that two Boolean expressions are equivalent, and when does it stop being practical?",
+          "Why must the rows and columns of a Karnaugh map follow Gray-code order?",
+          "How can a circuit made only of NAND gates compute OR?"
+        ],
+        "es": [
+          "¿Por qué revisar las 2^n entradas es una demostración válida de que dos expresiones booleanas son equivalentes, y cuándo deja de ser práctico?",
+          "¿Por qué las filas y columnas de un mapa de Karnaugh deben seguir el orden de código Gray?",
+          "¿Cómo puede un circuito hecho solo con compuertas NAND calcular OR?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Logic Gates and Truth Tables",
+            "es": "Compuertas lógicas y tablas de verdad"
+          },
+          "definition": {
+            "en": "A logic gate computes one output bit from its input bits (AND, OR, NOT, NAND, NOR, XOR, XNOR). A truth table lists the output for every one of the 2^n input combinations and fully specifies a combinational circuit.",
+            "es": "Una compuerta lógica calcula un bit de salida a partir de sus bits de entrada (AND, OR, NOT, NAND, NOR, XOR, XNOR). Una tabla de verdad lista la salida para cada una de las 2^n combinaciones de entrada y especifica por completo un circuito combinacional."
+          }
+        },
+        {
+          "term": {
+            "en": "Boolean Algebra and De Morgan",
+            "es": "Álgebra booleana y De Morgan"
+          },
+          "definition": {
+            "en": "The algebra of 0 and 1 with AND, OR and NOT, governed by laws such as identity, complement, absorption and distribution. De Morgan's theorems state (AB)' = A' + B' and (A + B)' = A'B'.",
+            "es": "El álgebra de 0 y 1 con AND, OR y NOT, regida por leyes como identidad, complemento, absorción y distribución. Los teoremas de De Morgan dicen que (AB)' = A' + B' y (A + B)' = A'B'."
+          }
+        },
+        {
+          "term": {
+            "en": "Sum of Products and Product of Sums",
+            "es": "Suma de productos y producto de sumas"
+          },
+          "definition": {
+            "en": "Two standard forms. SOP is an OR of AND terms; its canonical version has one minterm per row where the output is 1. POS is an AND of OR terms; its canonical version has one maxterm per row where the output is 0.",
+            "es": "Dos formas estándar. La SOP es un OR de términos AND; su versión canónica tiene un mintérmino por cada fila donde la salida vale 1. La POS es un AND de términos OR; su versión canónica tiene un maxtérmino por cada fila donde la salida vale 0."
+          }
+        },
+        {
+          "term": {
+            "en": "Karnaugh Maps",
+            "es": "Mapas de Karnaugh"
+          },
+          "definition": {
+            "en": "A grid form of a truth table with Gray-code ordered axes, so adjacent cells (including across the edges) differ in one variable. Grouping 1s in rectangles of 1, 2, 4 or 8 cells yields a minimal sum of products.",
+            "es": "Una forma de cuadrícula de la tabla de verdad con ejes en orden de código Gray, de modo que las celdas vecinas (también a través de los bordes) difieren en una variable. Agrupar los 1 en rectángulos de 1, 2, 4 u 8 celdas da una suma de productos mínima."
+          }
+        },
+        {
+          "term": {
+            "en": "Universal Gates",
+            "es": "Compuertas universales"
+          },
+          "definition": {
+            "en": "A gate type from which every Boolean function can be built. NAND and NOR are universal: each can form NOT, AND and OR. Real chips favour them because they are the cheapest and fastest gates in CMOS.",
+            "es": "Un tipo de compuerta con el que se puede construir cualquier función booleana. NAND y NOR son universales: cada una puede formar NOT, AND y OR. Los chips reales las prefieren porque son las compuertas más baratas y rápidas en CMOS."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "All About Circuits, Vol. IV (Digital): Boolean Algebra (free textbook)",
+            "es": "All About Circuits, vol. IV (Digital): Álgebra booleana (libro gratuito, en inglés)"
+          },
+          "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-7/introduction-boolean-algebra/"
+        },
+        {
+          "label": {
+            "en": "All About Circuits, Vol. IV: Karnaugh Mapping",
+            "es": "All About Circuits, vol. IV: Mapas de Karnaugh (en inglés)"
+          },
+          "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-8/introduction-to-karnaugh-mapping/"
+        },
+        {
+          "label": {
+            "en": "Nand2Tetris: Project 1, Boolean Logic",
+            "es": "Nand2Tetris: Proyecto 1, lógica booleana (en inglés)"
+          },
+          "url": "https://www.nand2tetris.org/project01"
+        },
+        {
+          "label": {
+            "en": "Python docs: itertools.product",
+            "es": "Documentación de Python: itertools.product"
+          },
+          "url": "https://docs.python.org/3/library/itertools.html#itertools.product"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "How many rows does the truth table of a circuit with 4 inputs have?",
+            "es": "¿Cuántas filas tiene la tabla de verdad de un circuito con 4 entradas?"
+          },
+          "options": {
+            "en": [
+              "4",
+              "8",
+              "16",
+              "32"
+            ],
+            "es": [
+              "4",
+              "8",
+              "16",
+              "32"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each input doubles the number of combinations: 2^4 = 16 rows.",
+            "es": "Cada entrada duplica el número de combinaciones: 2^4 = 16 filas."
+          }
+        },
+        {
+          "question": {
+            "en": "Which expression equals (A + B)' by De Morgan's theorem?",
+            "es": "¿Qué expresión es igual a (A + B)' según el teorema de De Morgan?"
+          },
+          "options": {
+            "en": [
+              "A' + B'",
+              "A'B'",
+              "AB",
+              "(AB)'"
+            ],
+            "es": [
+              "A' + B'",
+              "A'B'",
+              "AB",
+              "(AB)'"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "NOT over an OR becomes an AND of the complements. A' + B' is the complement of AB instead.",
+            "es": "Un NOT sobre un OR se vuelve un AND de los complementos. A' + B' es en cambio el complemento de AB."
+          }
+        },
+        {
+          "question": {
+            "en": "For inputs A, B, C (A is the most significant bit), which product is minterm m6?",
+            "es": "Para las entradas A, B, C (A es el bit más significativo), ¿qué producto es el mintérmino m6?"
+          },
+          "options": {
+            "en": [
+              "A'BC",
+              "ABC'",
+              "AB'C",
+              "A'B'C'"
+            ],
+            "es": [
+              "A'BC",
+              "ABC'",
+              "AB'C",
+              "A'B'C'"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "6 is 110 in binary: A = 1, B = 1, C = 0, so the minterm is ABC'.",
+            "es": "6 es 110 en binario: A = 1, B = 1, C = 0, así que el mintérmino es ABC'."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are K-map columns ordered 00, 01, 11, 10?",
+            "es": "¿Por qué las columnas de un mapa K se ordenan 00, 01, 11, 10?"
+          },
+          "options": {
+            "en": [
+              "It is the order a counter produces",
+              "So adjacent cells differ in exactly one variable",
+              "To put the largest values in the middle",
+              "Because 11 must come before 10 alphabetically"
+            ],
+            "es": [
+              "Es el orden que produce un contador",
+              "Para que las celdas vecinas difieran exactamente en una variable",
+              "Para poner los valores más grandes en el medio",
+              "Porque 11 debe ir antes que 10 alfabéticamente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Gray-code order guarantees one-bit differences between neighbours (and across the wrap-around edge), which is what makes grouping eliminate a variable.",
+            "es": "El orden Gray garantiza diferencias de un bit entre vecinos (también a través del borde que da la vuelta), y eso es lo que hace que agrupar elimine una variable."
+          }
+        },
+        {
+          "question": {
+            "en": "A group of four adjacent 1s in a 4-variable K-map produces a product term with how many literals?",
+            "es": "Un grupo de cuatro 1 vecinos en un mapa K de 4 variables produce un término producto con cuántos literales?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "es": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A group of 2^k cells eliminates k variables: 4 = 2^2 cells remove 2 of the 4 variables, leaving 2 literals.",
+            "es": "Un grupo de 2^k celdas elimina k variables: 4 = 2^2 celdas quitan 2 de las 4 variables y quedan 2 literales."
+          }
+        },
+        {
+          "question": {
+            "en": "How do you make a NOT gate from a single 2-input NAND gate?",
+            "es": "¿Cómo se hace una compuerta NOT con una sola compuerta NAND de 2 entradas?"
+          },
+          "options": {
+            "en": [
+              "Connect one input to 0",
+              "Connect both inputs to the signal",
+              "Connect one input to the output",
+              "It cannot be done with one NAND"
+            ],
+            "es": [
+              "Conectar una entrada a 0",
+              "Conectar ambas entradas a la señal",
+              "Conectar una entrada a la salida",
+              "No se puede con una sola NAND"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "NAND(a, a) = (a·a)' = a'. Tying one input to 1 also works; tying it to 0 would always output 1.",
+            "es": "NAND(a, a) = (a·a)' = a'. Atar una entrada a 1 también funciona; atarla a 0 daría siempre 1."
+          }
+        }
+      ]
+    },
+    "dl-combinational": {
+      "minutes": 110,
+      "prerequisites": [
+        "dl-boolean"
+      ],
+      "whyItMatters": {
+        "en": "Combinational circuits are the parts of a computer with no memory: their outputs depend only on their current inputs. Every datapath is built from a handful of them, multiplexers that route values, decoders that select registers, adders and subtractors, comparators and the ALU that combines them. In this module you build them as gate-level netlists with named wires and simulate them in Python, the same representation synthesis tools work with. You also meet the physical reality that separates hardware from software: gates take time, the slowest path sets the speed of the whole chip, and unequal delays can briefly produce wrong outputs.",
+        "es": "Los circuitos combinacionales son las partes de una computadora sin memoria: sus salidas dependen solo de sus entradas actuales. Toda ruta de datos está hecha con un puñado de ellos: multiplexores que enrutan valores, decodificadores que eligen registros, sumadores y restadores, comparadores y la ALU que los combina. En este módulo los construyes como netlists a nivel de compuertas con cables con nombre y los simulas en Python, la misma representación con la que trabajan las herramientas de síntesis. También conoces la realidad física que separa el hardware del software: las compuertas tardan, la ruta más lenta fija la velocidad de todo el chip y los retardos desiguales pueden producir salidas incorrectas por un instante."
+      },
+      "objectives": {
+        "en": [
+          "Describe circuits as netlists of gates with named wires and evaluate them with a simulator.",
+          "Build multiplexers and decoders from gates and use a multiplexer to implement any small function.",
+          "Construct an n-bit ripple-carry adder, turn it into a two's-complement subtractor and detect carry and signed overflow.",
+          "Design equality and magnitude comparators and assemble a multi-bit ALU from 1-bit slices.",
+          "Compute arrival times and the critical path of a netlist, and explain how unequal delays cause hazards and how to remove them."
+        ],
+        "es": [
+          "Describir circuitos como netlists de compuertas con cables con nombre y evaluarlos con un simulador.",
+          "Construir multiplexores y decodificadores con compuertas y usar un multiplexor para implementar cualquier función pequeña.",
+          "Construir un sumador de acarreo en cascada de n bits, convertirlo en un restador en complemento a dos y detectar el acarreo y el desbordamiento con signo.",
+          "Diseñar comparadores de igualdad y de magnitud y armar una ALU de varios bits a partir de rebanadas de 1 bit.",
+          "Calcular tiempos de llegada y la ruta crítica de una netlist, y explicar cómo los retardos desiguales causan riesgos y cómo eliminarlos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Truth tables, SOP and Boolean simplification (Boolean Algebra and Gates)",
+          "Binary numbers and two's complement (How Computers Work)",
+          "Python dictionaries, lists of tuples and f-strings"
+        ],
+        "es": [
+          "Tablas de verdad, SOP y simplificación booleana (Álgebra booleana y compuertas)",
+          "Números binarios y complemento a dos (Cómo funcionan las computadoras)",
+          "Diccionarios, listas de tuplas y f-strings en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A netlist lists gates with named input and output wires; evaluating gates once their inputs are known simulates the circuit in any order.",
+          "A multiplexer selects one of 2^n inputs with n select bits; a decoder turns an n-bit code into one active line of 2^n. A mux with constant data inputs is a lookup table.",
+          "Subtraction is addition of the inverted operand plus 1: XOR gates on B and a carry-in of 1. Carry out signals unsigned overflow; c[n-1] XOR c[n] signals signed overflow.",
+          "Comparators AND per-bit XNORs for equality and decide magnitude at the highest differing bit; ALUs are copies of a 1-bit slice with a result mux.",
+          "The critical path is the slowest input-to-output chain and limits clock speed; a ripple-carry adder's grows linearly with width. Unequal path delays cause glitches, which consensus terms or clocking make harmless."
+        ],
+        "es": [
+          "Una netlist lista compuertas con cables de entrada y salida con nombre; evaluar cada compuerta cuando sus entradas ya se conocen simula el circuito en cualquier orden.",
+          "Un multiplexor elige una de 2^n entradas con n bits de selección; un decodificador convierte un código de n bits en una línea activa de 2^n. Un multiplexor con entradas de datos constantes es una tabla de búsqueda.",
+          "Restar es sumar el operando invertido más 1: compuertas XOR sobre B y un acarreo inicial de 1. El acarreo de salida indica desbordamiento sin signo; c[n-1] XOR c[n] indica desbordamiento con signo.",
+          "Los comparadores unen con AND los XNOR de cada bit para la igualdad y deciden la magnitud en el bit más alto que difiere; las ALU son copias de una rebanada de 1 bit con un multiplexor de resultado.",
+          "La ruta crítica es la cadena más lenta de entrada a salida y limita la velocidad del reloj; la de un sumador en cascada crece de forma lineal con el ancho. Los retardos desiguales causan glitches, que los términos de consenso o el uso de reloj vuelven inofensivos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Swapping the order of multiplexer select bits, so the circuit picks the wrong input in half of the cases.",
+          "Using the carry out as the overflow flag for signed arithmetic instead of c[n-1] XOR c[n].",
+          "Comparing magnitudes from the least significant bit instead of the most significant differing bit.",
+          "Judging speed by the number of gates rather than the depth of the longest path."
+        ],
+        "es": [
+          "Invertir el orden de los bits de selección del multiplexor, de modo que el circuito elige la entrada equivocada en la mitad de los casos.",
+          "Usar el acarreo de salida como bandera de desbordamiento en aritmética con signo en lugar de c[n-1] XOR c[n].",
+          "Comparar magnitudes desde el bit menos significativo en lugar del bit más significativo que difiere.",
+          "Juzgar la velocidad por el número de compuertas en lugar de la profundidad de la ruta más larga."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: build an 8:1 multiplexer from two 4:1 muxes and one 2:1 mux and print which input each select value picks.",
+          "Core: extend the adder/subtractor to 8 bits and print the internal carries for `01111111 + 00000001`; explain the V flag.",
+          "Core: add a 'set if less than' operation to the 4-bit ALU using the subtractor's sign and overflow bits, and verify it on all 256 pairs.",
+          "Stretch: build a 4-bit carry-lookahead adder (compute every carry directly from the g and p signals) and compare its critical path with the ripple adder using the timing code."
+        ],
+        "es": [
+          "Calentamiento: construye un multiplexor 8:1 con dos de 4:1 y uno de 2:1 e imprime qué entrada elige cada valor de selección.",
+          "Núcleo: amplía el sumador/restador a 8 bits e imprime los acarreos internos de `01111111 + 00000001`; explica la bandera V.",
+          "Núcleo: agrega a la ALU de 4 bits una operación 'activar si es menor que' usando los bits de signo y desbordamiento del restador, y verifícala con los 256 pares.",
+          "Extensión: construye un sumador de 4 bits con acarreo anticipado (calcula cada acarreo directamente a partir de las señales g y p) y compara su ruta crítica con la del sumador en cascada usando el código de tiempos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "How does a single adder circuit also perform subtraction, and what does the extra hardware cost?",
+          "Why does the delay of a ripple-carry adder grow with the number of bits, and why does that matter for the whole CPU?",
+          "Why are glitches usually harmless inside a synchronous (clocked) design?"
+        ],
+        "es": [
+          "¿Cómo hace un mismo circuito sumador también la resta, y cuánto cuesta el hardware extra?",
+          "¿Por qué el retardo de un sumador de acarreo en cascada crece con el número de bits, y por qué eso importa para toda la CPU?",
+          "¿Por qué los glitches suelen ser inofensivos dentro de un diseño síncrono (con reloj)?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Multiplexers and Decoders",
+            "es": "Multiplexores y decodificadores"
+          },
+          "definition": {
+            "en": "A multiplexer forwards one of 2^n data inputs to its output, chosen by n select bits. A decoder activates exactly one of its 2^n outputs, the one numbered by its n-bit input; its outputs are the minterms of its inputs.",
+            "es": "Un multiplexor deja pasar a su salida una de 2^n entradas de datos, elegida por n bits de selección. Un decodificador activa exactamente una de sus 2^n salidas, la numerada por su entrada de n bits; sus salidas son los mintérminos de sus entradas."
+          }
+        },
+        {
+          "term": {
+            "en": "Adders and Subtractors",
+            "es": "Sumadores y restadores"
+          },
+          "definition": {
+            "en": "A ripple-carry adder chains n full adders, passing each carry to the next bit. Inverting B with XOR gates and setting the carry-in to 1 computes A - B in two's complement; c[n-1] XOR c[n] flags signed overflow.",
+            "es": "Un sumador de acarreo en cascada encadena n sumadores completos y pasa cada acarreo al siguiente bit. Invertir B con compuertas XOR y poner el acarreo inicial en 1 calcula A - B en complemento a dos; c[n-1] XOR c[n] indica desbordamiento con signo."
+          }
+        },
+        {
+          "term": {
+            "en": "Comparators and an ALU Slice",
+            "es": "Comparadores y una rebanada de ALU"
+          },
+          "definition": {
+            "en": "A comparator outputs A = B (AND of per-bit XNORs) or A > B (decided at the most significant differing bit). An ALU slice computes several operations on one bit pair and selects one with a mux; n slices with chained carries form an n-bit ALU.",
+            "es": "Un comparador produce A = B (AND de los XNOR de cada bit) o A > B (decidido en el bit más significativo que difiere). Una rebanada de ALU calcula varias operaciones sobre un par de bits y elige una con un multiplexor; n rebanadas con acarreos encadenados forman una ALU de n bits."
+          }
+        },
+        {
+          "term": {
+            "en": "Propagation Delay and Critical Path",
+            "es": "Retardo de propagación y ruta crítica"
+          },
+          "definition": {
+            "en": "Propagation delay is the time a gate's output takes to settle after its inputs change. The critical path is the input-to-output chain with the largest total delay; it bounds how fast the circuit, and the clock driving it, can run.",
+            "es": "El retardo de propagación es el tiempo que tarda en estabilizarse la salida de una compuerta después de que cambian sus entradas. La ruta crítica es la cadena de entrada a salida con el mayor retardo total; limita qué tan rápido pueden funcionar el circuito y el reloj que lo controla."
+          }
+        },
+        {
+          "term": {
+            "en": "Hazards and Glitches",
+            "es": "Riesgos y glitches"
+          },
+          "definition": {
+            "en": "A hazard is a condition where unequal path delays can make an output briefly take a wrong value (a glitch) during a transition. A static-1 hazard in SOP logic is removed by adding the consensus term that covers the transition.",
+            "es": "Un riesgo (hazard) es una condición en la que retardos desiguales en los caminos pueden hacer que una salida tome brevemente un valor incorrecto (un glitch) durante una transición. Un riesgo estático de 1 en lógica SOP se elimina agregando el término de consenso que cubre la transición."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "All About Circuits, Vol. IV: Combinational Logic Functions",
+            "es": "All About Circuits, vol. IV: Funciones de lógica combinacional (en inglés)"
+          },
+          "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-9/"
+        },
+        {
+          "label": {
+            "en": "Nand2Tetris: Project 2, Boolean Arithmetic",
+            "es": "Nand2Tetris: Proyecto 2, aritmética booleana (en inglés)"
+          },
+          "url": "https://www.nand2tetris.org/project02"
+        },
+        {
+          "label": {
+            "en": "MIT OCW 6.004 Computation Structures (Spring 2017)",
+            "es": "MIT OCW 6.004 Estructuras de computación (primavera 2017, en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "How many select lines does a 16:1 multiplexer need?",
+            "es": "¿Cuántas líneas de selección necesita un multiplexor 16:1?"
+          },
+          "options": {
+            "en": [
+              "2",
+              "4",
+              "8",
+              "16"
+            ],
+            "es": [
+              "2",
+              "4",
+              "8",
+              "16"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "n select bits address 2^n inputs, and 2^4 = 16.",
+            "es": "n bits de selección direccionan 2^n entradas, y 2^4 = 16."
+          }
+        },
+        {
+          "question": {
+            "en": "A 4:1 multiplexer has data inputs d0..d3 = 0, 1, 1, 0 and its select lines are driven by A and B. Which function does it compute?",
+            "es": "Un multiplexor 4:1 tiene entradas de datos d0..d3 = 0, 1, 1, 0 y sus líneas de selección las controlan A y B. ¿Qué función calcula?"
+          },
+          "options": {
+            "en": [
+              "A AND B",
+              "A OR B",
+              "A XOR B",
+              "A NAND B"
+            ],
+            "es": [
+              "A AND B",
+              "A OR B",
+              "A XOR B",
+              "A NAND B"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The data inputs are the output column of the truth table: 0, 1, 1, 0 is XOR.",
+            "es": "Las entradas de datos son la columna de salida de la tabla de verdad: 0, 1, 1, 0 es XOR."
+          }
+        },
+        {
+          "question": {
+            "en": "To make an adder compute A - B, what do you add?",
+            "es": "Para que un sumador calcule A - B, ¿qué hay que agregar?"
+          },
+          "options": {
+            "en": [
+              "NOT gates on A and carry-in 0",
+              "XOR gates on B controlled by 'sub', and carry-in = sub",
+              "A second adder that adds B twice",
+              "A right shift of B"
+            ],
+            "es": [
+              "Compuertas NOT sobre A y acarreo inicial 0",
+              "Compuertas XOR sobre B controladas por 'sub', y acarreo inicial = sub",
+              "Un segundo sumador que suma B dos veces",
+              "Un corrimiento a la derecha de B"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A - B = A + NOT B + 1. XOR with sub = 1 inverts B, and the carry-in supplies the +1.",
+            "es": "A - B = A + NOT B + 1. El XOR con sub = 1 invierte B y el acarreo inicial aporta el +1."
+          }
+        },
+        {
+          "question": {
+            "en": "In 4-bit two's complement, 0111 + 0001 = 1000. Which flags are set?",
+            "es": "En complemento a dos de 4 bits, 0111 + 0001 = 1000. ¿Qué banderas se activan?"
+          },
+          "options": {
+            "en": [
+              "Carry only",
+              "Overflow (V) only",
+              "Both carry and overflow",
+              "Neither"
+            ],
+            "es": [
+              "Solo acarreo",
+              "Solo desbordamiento (V)",
+              "Acarreo y desbordamiento",
+              "Ninguna"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "7 + 1 = 8 does not fit in signed 4 bits, so V = 1 (c3 = 1, c4 = 0). There is no carry out of bit 3, so C = 0.",
+            "es": "7 + 1 = 8 no cabe en 4 bits con signo, así que V = 1 (c3 = 1, c4 = 0). No hay acarreo que salga del bit 3, así que C = 0."
+          }
+        },
+        {
+          "question": {
+            "en": "Doubling the width of a ripple-carry adder from 32 to 64 bits roughly does what to its worst-case delay?",
+            "es": "Duplicar el ancho de un sumador de acarreo en cascada de 32 a 64 bits, ¿qué le hace aproximadamente a su peor retardo?"
+          },
+          "options": {
+            "en": [
+              "Leaves it the same",
+              "Adds one gate delay",
+              "Doubles it",
+              "Squares it"
+            ],
+            "es": [
+              "Lo deja igual",
+              "Le suma un retardo de compuerta",
+              "Lo duplica",
+              "Lo eleva al cuadrado"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The carry must ripple through every bit, so delay grows linearly with width.",
+            "es": "El acarreo tiene que pasar por todos los bits, así que el retardo crece de forma lineal con el ancho."
+          }
+        },
+        {
+          "question": {
+            "en": "F = AB + A'C glitches when A falls with B = C = 1. What fixes it without changing the function?",
+            "es": "F = AB + A'C produce un glitch cuando A baja con B = C = 1. ¿Qué lo corrige sin cambiar la función?"
+          },
+          "options": {
+            "en": [
+              "Removing the inverter",
+              "Adding the consensus term BC",
+              "Using POS instead of SOP for half the circuit",
+              "Making the OR gate faster"
+            ],
+            "es": [
+              "Quitar el inversor",
+              "Agregar el término de consenso BC",
+              "Usar POS en lugar de SOP en la mitad del circuito",
+              "Hacer más rápida la compuerta OR"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "BC is 1 throughout the transition, holding F at 1; by the consensus theorem it does not change the truth table.",
+            "es": "BC vale 1 durante toda la transición y mantiene F en 1; por el teorema del consenso no cambia la tabla de verdad."
+          }
+        }
+      ]
+    },
+    "dl-sequential": {
+      "minutes": 115,
+      "prerequisites": [
+        "dl-combinational"
+      ],
+      "whyItMatters": {
+        "en": "A computer is more than a calculator because it remembers: registers hold operands, the program counter holds the next address, and state machines remember where they are in a protocol. All of that memory is built from the same gates you already know, arranged with feedback. This module shows how a loop of two gates stores a bit, why real designs use edge-triggered flip-flops and a shared clock, and how registers, shift registers and counters are built from them. You will simulate circuits one clock edge at a time and read timing tables, and you will see how the critical path from the last module sets the clock frequency of the whole chip.",
+        "es": "Una computadora es más que una calculadora porque recuerda: los registros guardan operandos, el contador de programa guarda la siguiente dirección y las máquinas de estados recuerdan en qué parte de un protocolo van. Toda esa memoria se construye con las mismas compuertas que ya conoces, conectadas con retroalimentación. Este módulo muestra cómo un lazo de dos compuertas guarda un bit, por qué los diseños reales usan flip-flops disparados por flanco y un reloj compartido, y cómo se construyen con ellos registros, registros de desplazamiento y contadores. Vas a simular circuitos flanco por flanco y leer tablas de tiempos, y verás cómo la ruta crítica del módulo anterior fija la frecuencia de reloj de todo el chip."
+      },
+      "objectives": {
+        "en": [
+          "Explain how feedback lets an SR latch store a bit, and why S = R = 1 is forbidden.",
+          "Distinguish a transparent D latch from an edge-triggered D flip-flop and build the latter from two latches.",
+          "Build registers with load enable and shift registers, updating all flip-flops simultaneously from the old state.",
+          "Design synchronous binary and mod-N counters and cascade counters with terminal-count enables.",
+          "Compute the minimum clock period from clock-to-Q, logic and setup delays, and identify setup and hold violations."
+        ],
+        "es": [
+          "Explicar cómo la retroalimentación permite que un latch SR guarde un bit, y por qué S = R = 1 está prohibido.",
+          "Distinguir un latch D transparente de un flip-flop D disparado por flanco y construir este último con dos latches.",
+          "Construir registros con habilitación de carga y registros de desplazamiento, actualizando todos los flip-flops a la vez a partir del estado anterior.",
+          "Diseñar contadores síncronos binarios y módulo N y encadenar contadores con habilitaciones de cuenta terminal.",
+          "Calcular el periodo mínimo de reloj a partir de los retardos de reloj a Q, de la lógica y de preparación, e identificar violaciones de preparación y retención."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Multiplexers, adders and critical-path delay (Combinational Circuits)",
+          "Binary counting and bitwise operators in Python",
+          "Python classes, dictionaries and lists"
+        ],
+        "es": [
+          "Multiplexores, sumadores y retardo de la ruta crítica (Circuitos combinacionales)",
+          "Conteo binario y operadores de bits en Python",
+          "Clases, diccionarios y listas en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Feedback turns gates into memory: a cross-coupled NOR pair holds its last value when S = R = 0, so its output depends on history, not just inputs.",
+          "A D latch is transparent while enabled; a D flip-flop samples D only at the clock edge, so every flip-flop in a design changes at the same instant.",
+          "Sequential circuits are simulated by computing all next values from the old state, then updating every flip-flop together.",
+          "Registers hold words with a load-enable mux on each D; shift registers move bits one stage per edge; counters compute Q + 1 with toggle logic and reset synchronously for mod-N.",
+          "The clock period must be at least clock-to-Q + critical-path logic + setup time. Setup violations are fixed by a slower clock or shorter logic; hold violations are not."
+        ],
+        "es": [
+          "La retroalimentación convierte las compuertas en memoria: un par de NOR acopladas mantiene su último valor cuando S = R = 0, así que su salida depende de la historia y no solo de las entradas.",
+          "Un latch D es transparente mientras está habilitado; un flip-flop D muestrea D solo en el flanco del reloj, así que todos los flip-flops de un diseño cambian en el mismo instante.",
+          "Los circuitos secuenciales se simulan calculando todos los valores siguientes a partir del estado anterior y luego actualizando todos los flip-flops juntos.",
+          "Los registros guardan palabras con un multiplexor de habilitación de carga en cada D; los registros de desplazamiento mueven los bits una etapa por flanco; los contadores calculan Q + 1 con lógica de conmutación y se reinician de forma síncrona para módulo N.",
+          "El periodo del reloj debe ser al menos reloj a Q + lógica de la ruta crítica + tiempo de preparación. Las violaciones de preparación se corrigen con un reloj más lento o con menos lógica; las de retención no."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Updating flip-flops one after another in place, so a shift register copies the same bit down the whole chain.",
+          "Gating the clock with AND to hold a register instead of using a load-enable multiplexer.",
+          "Using an asynchronous reset at count N for a mod-N counter, which briefly shows the illegal value N.",
+          "Assuming a slower clock fixes every timing problem; hold violations come from paths that are too fast."
+        ],
+        "es": [
+          "Actualizar los flip-flops uno tras otro en el mismo lugar, de modo que un registro de desplazamiento copia el mismo bit por toda la cadena.",
+          "Compuertear el reloj con AND para mantener un registro en lugar de usar un multiplexor de habilitación de carga.",
+          "Usar un reinicio asíncrono en la cuenta N para un contador módulo N, que muestra por un instante el valor ilegal N.",
+          "Suponer que un reloj más lento corrige cualquier problema de tiempos; las violaciones de retención vienen de rutas demasiado rápidas."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: change the SR latch to NAND gates (active-low S' and R') and print its table for hold, set and reset.",
+          "Core: add a parallel-load input to the shift register so it can either load 4 bits at once or shift, and print a timing table.",
+          "Core: build a 4-bit down counter (bit i toggles when all lower bits are 0) and a mod-12 counter, and verify them against Python arithmetic.",
+          "Stretch: model a 3-stage pipeline with stage delays 400, 250 and 600 ps; compute the clock rate before and after moving 100 ps of logic from stage 3 to stage 2."
+        ],
+        "es": [
+          "Calentamiento: cambia el latch SR a compuertas NAND (S' y R' activas en bajo) e imprime su tabla para mantener, poner en 1 y poner en 0.",
+          "Núcleo: agrega al registro de desplazamiento una entrada de carga en paralelo para que pueda cargar 4 bits a la vez o desplazar, e imprime una tabla de tiempos.",
+          "Núcleo: construye un contador descendente de 4 bits (el bit i cambia cuando todos los bits inferiores valen 0) y un contador módulo 12, y verifícalos contra la aritmética de Python.",
+          "Extensión: modela una segmentación de 3 etapas con retardos de 400, 250 y 600 ps; calcula la frecuencia de reloj antes y después de mover 100 ps de lógica de la etapa 3 a la etapa 2."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why can't a truth table describe an SR latch, and what extra information do you need?",
+          "Why do designers use edge-triggered flip-flops instead of latches for registers?",
+          "A design has clock-to-Q 40 ps, setup 20 ps and a critical path of 440 ps. What is the maximum clock frequency, and what would pipelining change?"
+        ],
+        "es": [
+          "¿Por qué una tabla de verdad no puede describir un latch SR, y qué información extra se necesita?",
+          "¿Por qué los diseñadores usan flip-flops disparados por flanco en lugar de latches para los registros?",
+          "Un diseño tiene reloj a Q de 40 ps, preparación de 20 ps y una ruta crítica de 440 ps. ¿Cuál es la frecuencia máxima de reloj y qué cambiaría al segmentar?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Latches and Feedback",
+            "es": "Latches y retroalimentación"
+          },
+          "definition": {
+            "en": "A latch is a level-sensitive storage element built from gates with feedback. An SR latch is set by S and reset by R and holds its value when both are 0; a D latch copies D while enabled and holds it otherwise.",
+            "es": "Un latch es un elemento de almacenamiento sensible al nivel construido con compuertas con retroalimentación. Un latch SR se pone en 1 con S, se pone en 0 con R y mantiene su valor cuando ambas valen 0; un latch D copia D mientras está habilitado y lo mantiene en otro caso."
+          }
+        },
+        {
+          "term": {
+            "en": "Flip-Flops and Clock Edges",
+            "es": "Flip-flops y flancos de reloj"
+          },
+          "definition": {
+            "en": "A flip-flop is an edge-triggered storage element: a D flip-flop captures D at the rising (or falling) clock edge and holds it for the whole cycle. A master-slave pair of D latches is one way to build it.",
+            "es": "Un flip-flop es un elemento de almacenamiento disparado por flanco: un flip-flop D captura D en el flanco de subida (o de bajada) del reloj y lo mantiene durante todo el ciclo. Un par maestro-esclavo de latches D es una forma de construirlo."
+          }
+        },
+        {
+          "term": {
+            "en": "Registers and Shift Registers",
+            "es": "Registros y registros de desplazamiento"
+          },
+          "definition": {
+            "en": "A register is a group of flip-flops sharing a clock that stores a multi-bit word, usually with a load enable. A shift register connects each flip-flop to the next so that bits move one position per clock edge.",
+            "es": "Un registro es un grupo de flip-flops que comparten un reloj y guardan una palabra de varios bits, normalmente con habilitación de carga. Un registro de desplazamiento conecta cada flip-flop con el siguiente para que los bits se muevan una posición por flanco de reloj."
+          }
+        },
+        {
+          "term": {
+            "en": "Counters",
+            "es": "Contadores"
+          },
+          "definition": {
+            "en": "A counter is a register whose next state is its current value plus one. In a synchronous binary counter bit i toggles when all lower bits are 1; a mod-N counter clears to 0 after reaching N - 1.",
+            "es": "Un contador es un registro cuyo siguiente estado es su valor actual más uno. En un contador binario síncrono el bit i cambia cuando todos los bits inferiores valen 1; un contador módulo N vuelve a 0 después de llegar a N - 1."
+          }
+        },
+        {
+          "term": {
+            "en": "Timing: Setup, Hold and Clock Speed",
+            "es": "Tiempos: preparación, retención y velocidad del reloj"
+          },
+          "definition": {
+            "en": "Setup time is how long D must be stable before the clock edge; hold time is how long after. The minimum clock period is clock-to-Q delay + critical-path logic delay + setup time, and its inverse is the maximum frequency.",
+            "es": "El tiempo de preparación es cuánto tiempo debe estar estable D antes del flanco del reloj; el de retención, cuánto después. El periodo mínimo del reloj es el retardo de reloj a Q + el retardo de la lógica de la ruta crítica + el tiempo de preparación, y su inverso es la frecuencia máxima."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "All About Circuits, Vol. IV: Multivibrators (latches and flip-flops)",
+            "es": "All About Circuits, vol. IV: Multivibradores (latches y flip-flops, en inglés)"
+          },
+          "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-10/digital-logic-with-feedback/"
+        },
+        {
+          "label": {
+            "en": "All About Circuits, Vol. IV: Shift Registers",
+            "es": "All About Circuits, vol. IV: Registros de desplazamiento (en inglés)"
+          },
+          "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-12/introduction-to-shift-registers/"
+        },
+        {
+          "label": {
+            "en": "Nand2Tetris: Project 3, Memory",
+            "es": "Nand2Tetris: Proyecto 3, memoria (en inglés)"
+          },
+          "url": "https://www.nand2tetris.org/project03"
+        },
+        {
+          "label": {
+            "en": "Ben Eater: Build an 8-bit computer from scratch",
+            "es": "Ben Eater: Construye una computadora de 8 bits desde cero (en inglés)"
+          },
+          "url": "https://eater.net/8bit"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "An SR latch has Q = 1. S and R are both 0. What is Q after the circuit settles?",
+            "es": "Un latch SR tiene Q = 1. S y R valen 0. ¿Cuánto vale Q cuando el circuito se estabiliza?"
+          },
+          "options": {
+            "en": [
+              "0",
+              "1",
+              "It oscillates",
+              "Unknown"
+            ],
+            "es": [
+              "0",
+              "1",
+              "Oscila",
+              "Desconocido"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "S = R = 0 is the hold condition: the feedback keeps the last stored value, here 1.",
+            "es": "S = R = 0 es la condición de mantener: la retroalimentación conserva el último valor guardado, aquí 1."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the key difference between a D latch and a D flip-flop?",
+            "es": "¿Cuál es la diferencia clave entre un latch D y un flip-flop D?"
+          },
+          "options": {
+            "en": [
+              "The latch stores two bits",
+              "The latch is transparent while enabled; the flip-flop samples only at a clock edge",
+              "The flip-flop has no clock input",
+              "The flip-flop cannot hold a value"
+            ],
+            "es": [
+              "El latch guarda dos bits",
+              "El latch es transparente mientras está habilitado; el flip-flop solo muestrea en un flanco del reloj",
+              "El flip-flop no tiene entrada de reloj",
+              "El flip-flop no puede mantener un valor"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A latch follows D during the whole enable level; a flip-flop captures D at the edge and ignores changes in between.",
+            "es": "Un latch sigue a D durante todo el nivel de habilitación; un flip-flop captura D en el flanco e ignora los cambios intermedios."
+          }
+        },
+        {
+          "question": {
+            "en": "A 4-bit shift register holds q3..q0 = 0000. The serial input receives 1, 1, 0 on three edges (q3 is the first stage). What does it hold?",
+            "es": "Un registro de desplazamiento de 4 bits tiene q3..q0 = 0000. La entrada en serie recibe 1, 1, 0 en tres flancos (q3 es la primera etapa). ¿Qué contiene?"
+          },
+          "options": {
+            "en": [
+              "1100",
+              "0110",
+              "0011",
+              "1110"
+            ],
+            "es": [
+              "1100",
+              "0110",
+              "0011",
+              "1110"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each edge moves bits one stage toward q0: 1000, then 1100, then 0110.",
+            "es": "Cada flanco mueve los bits una etapa hacia q0: 1000, luego 1100, luego 0110."
+          }
+        },
+        {
+          "question": {
+            "en": "In a synchronous binary counter, when does bit 3 toggle?",
+            "es": "En un contador binario síncrono, ¿cuándo cambia el bit 3?"
+          },
+          "options": {
+            "en": [
+              "On every clock edge",
+              "When bit 2 is 1",
+              "When bits 0, 1 and 2 are all 1",
+              "When bit 3 is 0"
+            ],
+            "es": [
+              "En cada flanco del reloj",
+              "Cuando el bit 2 vale 1",
+              "Cuando los bits 0, 1 y 2 valen 1",
+              "Cuando el bit 3 vale 0"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Adding 1 flips a bit exactly when every lower bit is 1, as in 0111 -> 1000.",
+            "es": "Sumar 1 cambia un bit exactamente cuando todos los bits inferiores valen 1, como en 0111 -> 1000."
+          }
+        },
+        {
+          "question": {
+            "en": "Clock-to-Q is 50 ps, setup is 30 ps and the critical path is 420 ps. What is the maximum clock frequency?",
+            "es": "Reloj a Q es 50 ps, la preparación es 30 ps y la ruta crítica es 420 ps. ¿Cuál es la frecuencia máxima de reloj?"
+          },
+          "options": {
+            "en": [
+              "2 GHz",
+              "2.38 GHz",
+              "1.85 GHz",
+              "500 MHz"
+            ],
+            "es": [
+              "2 GHz",
+              "2.38 GHz",
+              "1.85 GHz",
+              "500 MHz"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "T = 50 + 420 + 30 = 500 ps, and 1 / 500 ps = 2 GHz. Ignoring the flip-flop overhead would give the wrong 2.38 GHz.",
+            "es": "T = 50 + 420 + 30 = 500 ps, y 1 / 500 ps = 2 GHz. Ignorar el costo del flip-flop daría el valor equivocado de 2.38 GHz."
+          }
+        },
+        {
+          "question": {
+            "en": "Which timing problem is NOT fixed by lowering the clock frequency?",
+            "es": "¿Qué problema de tiempos NO se corrige bajando la frecuencia del reloj?"
+          },
+          "options": {
+            "en": [
+              "A setup violation",
+              "A hold violation",
+              "A critical path that is too long",
+              "A slow adder"
+            ],
+            "es": [
+              "Una violación de preparación",
+              "Una violación de retención",
+              "Una ruta crítica demasiado larga",
+              "Un sumador lento"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Hold violations happen right after the edge because a path is too fast; the clock period does not affect them.",
+            "es": "Las violaciones de retención ocurren justo después del flanco porque una ruta es demasiado rápida; el periodo del reloj no las afecta."
+          }
+        }
+      ]
+    },
+    "dl-fsm": {
+      "minutes": 120,
+      "prerequisites": [
+        "dl-sequential"
+      ],
+      "whyItMatters": {
+        "en": "Registers and combinational logic become useful when something decides what to do next. That something is almost always a finite state machine: the control unit of a CPU, a USB or UART protocol handler, a memory controller, a traffic light or an elevator. This module teaches the engineering method for building them: turn a word problem into a state diagram, write the state table, pick a state encoding and derive next-state logic, then verify the design by simulation against a reference model. Finally you will see how real hardware is written today, in a hardware description language like Verilog, and how an FPGA turns those descriptions into working circuits with look-up tables.",
+        "es": "Los registros y la lógica combinacional se vuelven útiles cuando algo decide qué hacer después. Ese algo casi siempre es una máquina de estados finitos: la unidad de control de una CPU, un manejador de protocolo USB o UART, un controlador de memoria, un semáforo o un elevador. Este módulo enseña el método de ingeniería para construirlas: convertir un enunciado en un diagrama de estados, escribir la tabla de estados, elegir una codificación de estados y derivar la lógica de siguiente estado, y luego verificar el diseño simulándolo contra un modelo de referencia. Al final verás cómo se escribe hoy el hardware real, en un lenguaje de descripción de hardware como Verilog, y cómo una FPGA convierte esas descripciones en circuitos que funcionan con tablas de búsqueda."
+      },
+      "objectives": {
+        "en": [
+          "Distinguish Moore and Mealy machines and predict when each produces its outputs.",
+          "Design an FSM from a word problem: choose states, draw the diagram, write a complete state table.",
+          "Build overlapping sequence detectors and verify them against a brute-force reference.",
+          "Compare binary, Gray and one-hot state encodings and derive next-state equations for each.",
+          "Read simple Verilog for clocked logic and explain how an FPGA implements it with look-up tables and flip-flops."
+        ],
+        "es": [
+          "Distinguir las máquinas de Moore y de Mealy y predecir cuándo produce sus salidas cada una.",
+          "Diseñar una FSM a partir de un enunciado: elegir estados, dibujar el diagrama y escribir una tabla de estados completa.",
+          "Construir detectores de secuencias con traslape y verificarlos contra una referencia por fuerza bruta.",
+          "Comparar las codificaciones de estados binaria, Gray y one-hot y derivar las ecuaciones de siguiente estado de cada una.",
+          "Leer Verilog sencillo de lógica con reloj y explicar cómo lo implementa una FPGA con tablas de búsqueda y flip-flops."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Flip-flops, registers and clocked simulation (Sequential Circuits)",
+          "Sum-of-products and Karnaugh maps (Boolean Algebra and Gates)",
+          "Python dictionaries keyed by tuples"
+        ],
+        "es": [
+          "Flip-flops, registros y simulación con reloj (Circuitos secuenciales)",
+          "Suma de productos y mapas de Karnaugh (Álgebra booleana y compuertas)",
+          "Diccionarios de Python con tuplas como claves"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "An FSM is a state register plus next-state logic plus output logic. Moore outputs depend only on the state; Mealy outputs depend on state and input and react one cycle sooner.",
+          "Design recipe: inputs and outputs, what must be remembered, state diagram, complete state table, encoding, next-state equations, simulation against a reference.",
+          "States represent the history that affects the future; histories with the same future behaviour are the same state.",
+          "A sequence detector's states record the longest matched prefix; on a mismatch or a match it falls back to the longest suffix that is still a prefix, which handles overlaps.",
+          "Binary encoding minimises flip-flops, one-hot minimises logic. HDLs describe clocked hardware with non-blocking assignments, and FPGAs implement it with LUTs (stored truth tables) and flip-flops."
+        ],
+        "es": [
+          "Una FSM es un registro de estado más lógica de siguiente estado más lógica de salida. Las salidas de Moore dependen solo del estado; las de Mealy dependen del estado y de la entrada y reaccionan un ciclo antes.",
+          "Receta de diseño: entradas y salidas, qué hay que recordar, diagrama de estados, tabla de estados completa, codificación, ecuaciones de siguiente estado y simulación contra una referencia.",
+          "Los estados representan la historia que afecta al futuro; las historias con el mismo comportamiento futuro son el mismo estado.",
+          "Los estados de un detector de secuencias registran el prefijo coincidente más largo; ante un fallo o una coincidencia retroceden al sufijo más largo que sigue siendo prefijo, lo que maneja los traslapes.",
+          "La codificación binaria minimiza los flip-flops y la one-hot minimiza la lógica. Los HDL describen hardware con reloj con asignaciones no bloqueantes, y las FPGA lo implementan con LUT (tablas de verdad guardadas) y flip-flops."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Leaving (state, input) pairs out of the state table, so the hardware has undefined behaviour in those cases.",
+          "Resetting a sequence detector to the start state after every mismatch or match, which misses overlapping patterns.",
+          "Ignoring unused state codes; after a glitch the machine can lock up in an illegal state.",
+          "Writing Verilog as if it ran line by line, or using blocking `=` in clocked blocks."
+        ],
+        "es": [
+          "Dejar pares (estado, entrada) fuera de la tabla de estados, de modo que el hardware tiene comportamiento indefinido en esos casos.",
+          "Reiniciar un detector de secuencias al estado inicial después de cada fallo o coincidencia, lo que pierde los patrones traslapados.",
+          "Ignorar los códigos de estado que no se usan; después de un glitch la máquina puede trabarse en un estado ilegal.",
+          "Escribir Verilog como si se ejecutara línea por línea, o usar `=` bloqueante en bloques con reloj."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: convert the Mealy 1011 detector into a Moore machine (it needs a fifth state) and compare the output timing on the demo stream.",
+          "Core: design a vending machine for a 20-cent item that accepts 5, 10 and 25 cent coins and returns change; print its state table and simulate five customers.",
+          "Core: build a detector for `110` that does NOT allow overlaps and test it against a brute-force reference.",
+          "Stretch: encode the vending machine in one-hot, write its next-state equations as Python expressions, and check them against the table for every state and coin."
+        ],
+        "es": [
+          "Calentamiento: convierte el detector de Mealy de 1011 en una máquina de Moore (necesita un quinto estado) y compara el momento de las salidas con el flujo de ejemplo.",
+          "Núcleo: diseña una máquina expendedora para un producto de 20 centavos que acepte monedas de 5, 10 y 25 centavos y dé cambio; imprime su tabla de estados y simula cinco clientes.",
+          "Núcleo: construye un detector de `110` que NO permita traslapes y pruébalo contra una referencia por fuerza bruta.",
+          "Extensión: codifica la máquina expendedora en one-hot, escribe sus ecuaciones de siguiente estado como expresiones de Python y compruébalas contra la tabla para cada estado y moneda."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a Moore version of a detector usually need more states than the Mealy version, and why might you still prefer it?",
+          "In the overlapping 1011 detector, why does a detection lead to state S1 rather than S0?",
+          "When would you choose one-hot encoding over binary encoding?"
+        ],
+        "es": [
+          "¿Por qué la versión de Moore de un detector suele necesitar más estados que la de Mealy, y por qué podrías preferirla de todos modos?",
+          "En el detector de 1011 con traslape, ¿por qué una detección lleva al estado S1 y no a S0?",
+          "¿Cuándo elegirías la codificación one-hot en lugar de la binaria?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Moore and Mealy Machines",
+            "es": "Máquinas de Moore y de Mealy"
+          },
+          "definition": {
+            "en": "Two kinds of FSM. A Moore machine's outputs are a function of the current state only, so they change at clock edges. A Mealy machine's outputs are a function of the state and the current inputs, so they can respond within the same cycle.",
+            "es": "Dos tipos de FSM. Las salidas de una máquina de Moore son función solo del estado actual, así que cambian en los flancos del reloj. Las salidas de una máquina de Mealy son función del estado y de las entradas actuales, así que pueden responder dentro del mismo ciclo."
+          }
+        },
+        {
+          "term": {
+            "en": "Designing an FSM from a Word Problem",
+            "es": "Diseñar una FSM a partir de un enunciado"
+          },
+          "definition": {
+            "en": "The process of identifying inputs, outputs and the information to remember, drawing a state diagram, writing a complete state table, choosing an encoding and deriving next-state and output logic.",
+            "es": "El proceso de identificar entradas, salidas y la información que hay que recordar, dibujar un diagrama de estados, escribir una tabla de estados completa, elegir una codificación y derivar la lógica de siguiente estado y de salida."
+          }
+        },
+        {
+          "term": {
+            "en": "Sequence Detectors",
+            "es": "Detectores de secuencias"
+          },
+          "definition": {
+            "en": "An FSM that outputs 1 when a given bit pattern appears in a serial input. Each state records how much of the pattern has been matched; an overlapping detector keeps any suffix that can start the next match.",
+            "es": "Una FSM que da 1 cuando aparece un patrón de bits dado en una entrada en serie. Cada estado registra cuánto del patrón ya coincide; un detector con traslape conserva cualquier sufijo que pueda iniciar la siguiente coincidencia."
+          }
+        },
+        {
+          "term": {
+            "en": "State Encoding",
+            "es": "Codificación de estados"
+          },
+          "definition": {
+            "en": "The assignment of bit patterns to states. Binary uses ceil(log2 n) flip-flops; Gray makes common transitions flip one bit; one-hot uses one flip-flop per state, trading flip-flops for simpler, faster logic.",
+            "es": "La asignación de patrones de bits a los estados. La binaria usa techo(log2 n) flip-flops; la Gray hace que las transiciones comunes cambien un solo bit; la one-hot usa un flip-flop por estado, cambiando flip-flops por lógica más simple y rápida."
+          }
+        },
+        {
+          "term": {
+            "en": "From FSM to Hardware: HDLs and FPGAs",
+            "es": "De la FSM al hardware: HDL y FPGA"
+          },
+          "definition": {
+            "en": "Hardware description languages such as Verilog describe circuits textually; synthesis turns them into gates and flip-flops. An FPGA implements the result with programmable look-up tables (small memories holding truth tables), flip-flops and routing.",
+            "es": "Los lenguajes de descripción de hardware como Verilog describen circuitos en forma de texto; la síntesis los convierte en compuertas y flip-flops. Una FPGA implementa el resultado con tablas de búsqueda programables (pequeñas memorias que guardan tablas de verdad), flip-flops y enrutamiento."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "All About Circuits, Vol. IV: Finite State Machines",
+            "es": "All About Circuits, vol. IV: Máquinas de estados finitos (en inglés)"
+          },
+          "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-11/finite-state-machines/"
+        },
+        {
+          "label": {
+            "en": "HDLBits: interactive Verilog practice",
+            "es": "HDLBits: práctica interactiva de Verilog (en inglés)"
+          },
+          "url": "https://hdlbits.01xz.net/wiki/Main_Page"
+        },
+        {
+          "label": {
+            "en": "MIT OCW 6.111 Introductory Digital Systems Laboratory",
+            "es": "MIT OCW 6.111 Laboratorio introductorio de sistemas digitales (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In a Moore machine, the outputs depend on:",
+            "es": "En una máquina de Moore, las salidas dependen de:"
+          },
+          "options": {
+            "en": [
+              "The current inputs only",
+              "The current state only",
+              "The state and the current inputs",
+              "The previous outputs"
+            ],
+            "es": [
+              "Solo las entradas actuales",
+              "Solo el estado actual",
+              "El estado y las entradas actuales",
+              "Las salidas anteriores"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Moore outputs are a function of the state alone; Mealy outputs also use the current inputs.",
+            "es": "Las salidas de Moore son función solo del estado; las de Mealy también usan las entradas actuales."
+          }
+        },
+        {
+          "question": {
+            "en": "A vending machine sells a 15-cent item and accepts 5 and 10 cent coins. How many states are needed to remember the credit?",
+            "es": "Una máquina expendedora vende un producto de 15 centavos y acepta monedas de 5 y 10. ¿Cuántos estados se necesitan para recordar el crédito?"
+          },
+          "options": {
+            "en": [
+              "2",
+              "3",
+              "4",
+              "6"
+            ],
+            "es": [
+              "2",
+              "3",
+              "4",
+              "6"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Only credits of 0, 5 and 10 cents can be pending; reaching 15 or more dispenses and returns to 0.",
+            "es": "Solo pueden quedar pendientes créditos de 0, 5 y 10 centavos; al llegar a 15 o más se entrega el producto y se vuelve a 0."
+          }
+        },
+        {
+          "question": {
+            "en": "An overlapping 1011 detector receives 1011011. How many times does it output 1?",
+            "es": "Un detector de 1011 con traslape recibe 1011011. ¿Cuántas veces da 1?"
+          },
+          "options": {
+            "en": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "es": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "1011 ends at position 3 and again at position 6 (sharing the middle 1), so it fires twice.",
+            "es": "1011 termina en la posición 3 y otra vez en la posición 6 (compartiendo el 1 del medio), así que se activa dos veces."
+          }
+        },
+        {
+          "question": {
+            "en": "How many flip-flops does a 10-state FSM need with binary and with one-hot encoding?",
+            "es": "¿Cuántos flip-flops necesita una FSM de 10 estados con codificación binaria y con one-hot?"
+          },
+          "options": {
+            "en": [
+              "4 and 10",
+              "10 and 4",
+              "5 and 10",
+              "4 and 4"
+            ],
+            "es": [
+              "4 y 10",
+              "10 y 4",
+              "5 y 10",
+              "4 y 4"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Binary needs ceil(log2 10) = 4; one-hot needs one per state, 10.",
+            "es": "La binaria necesita techo(log2 10) = 4; la one-hot necesita uno por estado, 10."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a 4-input LUT in an FPGA store?",
+            "es": "¿Qué guarda una LUT de 4 entradas en una FPGA?"
+          },
+          "options": {
+            "en": [
+              "4 bits of data",
+              "The 16-entry truth table of a 4-input function",
+              "A 4-state FSM",
+              "Four flip-flops"
+            ],
+            "es": [
+              "4 bits de datos",
+              "La tabla de verdad de 16 entradas de una función de 4 entradas",
+              "Una FSM de 4 estados",
+              "Cuatro flip-flops"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A LUT is a 16-bit memory addressed by its 4 inputs; its contents are the output column of the truth table, so it can implement any 4-input function.",
+            "es": "Una LUT es una memoria de 16 bits direccionada por sus 4 entradas; su contenido es la columna de salida de la tabla de verdad, así que puede implementar cualquier función de 4 entradas."
+          }
+        },
+        {
+          "question": {
+            "en": "In Verilog, what does `q <= q + 1;` inside `always @(posedge clk)` describe?",
+            "es": "En Verilog, ¿qué describe `q <= q + 1;` dentro de `always @(posedge clk)`?"
+          },
+          "options": {
+            "en": [
+              "A loop that runs forever",
+              "A register q that loads q + 1 at every rising clock edge",
+              "A combinational adder with no memory",
+              "A function call executed once"
+            ],
+            "es": [
+              "Un ciclo que se ejecuta para siempre",
+              "Un registro q que carga q + 1 en cada flanco de subida del reloj",
+              "Un sumador combinacional sin memoria",
+              "Una llamada a función que se ejecuta una vez"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A clocked always block with non-blocking assignment describes flip-flops; here an adder feeding a register, which is a counter.",
+            "es": "Un bloque always con reloj y asignación no bloqueante describe flip-flops; aquí un sumador que alimenta un registro, o sea, un contador."
           }
         }
       ]

@@ -16806,5 +16806,573 @@
     ]
    ]
   }
+ ],
+ "dl-boolean": [
+  {
+   "id": "dl-minterms",
+   "title": {
+    "en": "List the minterms",
+    "es": "Listar los mintérminos"
+   },
+   "prompt": {
+    "en": "Write `minterms(f, n)` that returns the sorted list of row indices where the n-input function `f` outputs 1. Row `i` uses the binary digits of `i` as inputs, most significant bit first (row 6 of a 3-input function is `f(1, 1, 0)`).",
+    "es": "Escribe `minterms(f, n)` que devuelva la lista ordenada de índices de fila donde la función de n entradas `f` vale 1. La fila `i` usa los dígitos binarios de `i` como entradas, con el bit más significativo primero (la fila 6 de una función de 3 entradas es `f(1, 1, 0)`)."
+   },
+   "starter": "def minterms(f, n):\n    # TODO: loop over all 2**n rows\n    return []\n",
+   "solution": "from itertools import product\n\ndef minterms(f, n):\n    return [i for i, bits in enumerate(product([0, 1], repeat=n)) if f(*bits) == 1]\n",
+   "hint": {
+    "en": "`itertools.product([0, 1], repeat=n)` yields the rows in exactly this order; `enumerate` gives the index.",
+    "es": "`itertools.product([0, 1], repeat=n)` genera las filas justo en este orden; `enumerate` te da el índice."
+   },
+   "tests": [
+    [
+     "minterms(lambda a, b: a & b, 2)",
+     "[3]"
+    ],
+    [
+     "minterms(lambda a, b, c: a ^ b ^ c, 3)",
+     "[1, 2, 4, 7]"
+    ],
+    [
+     "minterms(lambda a, b, c: 1 if a + b + c >= 2 else 0, 3)",
+     "[3, 5, 6, 7]"
+    ],
+    [
+     "minterms(lambda a, b, c, d: a & (1 - d), 4)",
+     "[8, 10, 12, 14]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-equivalent",
+   "title": {
+    "en": "Prove equivalence by exhaustion",
+    "es": "Demostrar equivalencia por exhaustión"
+   },
+   "prompt": {
+    "en": "Write `equivalent(f, g, n)` that returns `True` if the n-input functions `f` and `g` give the same output on every input, and otherwise the first counterexample as a tuple of bits (in binary counting order).",
+    "es": "Escribe `equivalent(f, g, n)` que devuelva `True` si las funciones de n entradas `f` y `g` dan la misma salida en todas las entradas, y si no, el primer contraejemplo como una tupla de bits (en orden de conteo binario)."
+   },
+   "starter": "def equivalent(f, g, n):\n    # TODO: this only checks the all-zeros input\n    return f(*[0] * n) == g(*[0] * n)\n",
+   "solution": "from itertools import product\n\ndef equivalent(f, g, n):\n    for bits in product([0, 1], repeat=n):\n        if f(*bits) != g(*bits):\n            return bits\n    return True\n",
+   "hint": {
+    "en": "Loop with `itertools.product`, return the tuple as soon as the outputs differ, and `True` after the loop.",
+    "es": "Recorre con `itertools.product`, devuelve la tupla en cuanto las salidas difieran y `True` después del ciclo."
+   },
+   "tests": [
+    [
+     "equivalent(lambda a, b: 1 - (a & b), lambda a, b: (1 - a) | (1 - b), 2)",
+     "True"
+    ],
+    [
+     "equivalent(lambda a, b: 1 - (a | b), lambda a, b: (1 - a) | (1 - b), 2)",
+     "(0, 1)"
+    ],
+    [
+     "equivalent(lambda a, b, c: a | (b & c), lambda a, b, c: (a | b) & (a | c), 3)",
+     "True"
+    ],
+    [
+     "equivalent(lambda a, b, c: a & b, lambda a, b, c: a & b & c, 3)",
+     "(1, 1, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "dl-sop-expression",
+   "title": {
+    "en": "Write the canonical SOP",
+    "es": "Escribir la SOP canónica"
+   },
+   "prompt": {
+    "en": "Write `sop(minterms, names)` that returns the canonical sum-of-products as a string: one product per minterm in the given order, each variable written as its name or its name followed by `'` when that bit is 0, terms joined by `\" + \"`. Return `\"0\"` for an empty list. Example: `sop([1, 2], [\"A\", \"B\"])` is `\"A'B + AB'\"`.",
+    "es": "Escribe `sop(minterms, names)` que devuelva la suma de productos canónica como texto: un producto por mintérmino en el orden dado, cada variable escrita con su nombre o con su nombre seguido de `'` cuando ese bit es 0, y los términos unidos con `\" + \"`. Devuelve `\"0\"` para una lista vacía. Ejemplo: `sop([1, 2], [\"A\", \"B\"])` es `\"A'B + AB'\"`."
+   },
+   "starter": "def sop(minterms, names):\n    # TODO: build one product per minterm\n    return \" + \".join(names)\n",
+   "solution": "def sop(minterms, names):\n    n = len(names)\n    terms = []\n    for m in minterms:\n        t = \"\"\n        for k, name in enumerate(names):\n            bit = (m >> (n - 1 - k)) & 1\n            t += name if bit else name + \"'\"\n        terms.append(t)\n    return \" + \".join(terms) if terms else \"0\"\n",
+   "hint": {
+    "en": "Bit k of minterm m (from the left) is `(m >> (n - 1 - k)) & 1`.",
+    "es": "El bit k del mintérmino m (desde la izquierda) es `(m >> (n - 1 - k)) & 1`."
+   },
+   "tests": [
+    [
+     "sop([1, 2], ['A', 'B'])",
+     "\"A'B + AB'\""
+    ],
+    [
+     "sop([3, 5, 6, 7], ['A', 'B', 'C'])",
+     "\"A'BC + AB'C + ABC' + ABC\""
+    ],
+    [
+     "sop([0], ['X', 'Y', 'Z'])",
+     "\"X'Y'Z'\""
+    ],
+    [
+     "sop([], ['A'])",
+     "'0'"
+    ]
+   ]
+  },
+  {
+   "id": "dl-gray-code",
+   "title": {
+    "en": "Gray-code order for K-maps",
+    "es": "Orden de código Gray para mapas K"
+   },
+   "prompt": {
+    "en": "Write `gray(n)` that returns the n-bit reflected Gray code as a list of strings, the order used for K-map axes. `gray(2)` is `['00', '01', '11', '10']`. Consecutive codes (and the last and first) must differ in exactly one bit. `gray(1)` is `['0', '1']`.",
+    "es": "Escribe `gray(n)` que devuelva el código Gray reflejado de n bits como una lista de textos, el orden que se usa en los ejes de los mapas K. `gray(2)` es `['00', '01', '11', '10']`. Los códigos consecutivos (y el último con el primero) deben diferir exactamente en un bit. `gray(1)` es `['0', '1']`."
+   },
+   "starter": "def gray(n):\n    # TODO: this is plain binary order, not Gray code\n    return [format(i, '0' + str(n) + 'b') for i in range(2 ** n)]\n",
+   "solution": "def gray(n):\n    return [format(i ^ (i >> 1), '0' + str(n) + 'b') for i in range(2 ** n)]\n",
+   "hint": {
+    "en": "The i-th Gray code is `i ^ (i >> 1)`. Alternatively, reflect: prefix `0` to gray(n-1) and `1` to its reverse.",
+    "es": "El i-ésimo código Gray es `i ^ (i >> 1)`. Otra forma: reflejar, anteponiendo `0` a gray(n-1) y `1` a su reverso."
+   },
+   "tests": [
+    [
+     "gray(1)",
+     "['0', '1']"
+    ],
+    [
+     "gray(2)",
+     "['00', '01', '11', '10']"
+    ],
+    [
+     "gray(3)",
+     "['000', '001', '011', '010', '110', '111', '101', '100']"
+    ],
+    [
+     "all(sum(x != y for x, y in zip(gray(4)[i], gray(4)[(i + 1) % 16])) == 1 for i in range(16))",
+     "True"
+    ]
+   ]
+  }
+ ],
+ "dl-combinational": [
+  {
+   "id": "dl-eval-netlist",
+   "title": {
+    "en": "Evaluate a netlist",
+    "es": "Evaluar una netlist"
+   },
+   "prompt": {
+    "en": "Write `evaluate(netlist, inputs)`. `netlist` is a list of `(out, gate, [in1, in2, ...])` tuples in any order, with gates `'AND'`, `'OR'`, `'XOR'`, `'NOT'`, `'NAND'`, `'NOR'` (AND/OR/NAND/NOR may have any number of inputs; XOR has two). `inputs` maps input wire names to 0/1. Return a dict with the value of every wire (inputs included).",
+    "es": "Escribe `evaluate(netlist, inputs)`. `netlist` es una lista de tuplas `(out, gate, [in1, in2, ...])` en cualquier orden, con compuertas `'AND'`, `'OR'`, `'XOR'`, `'NOT'`, `'NAND'`, `'NOR'` (AND/OR/NAND/NOR pueden tener cualquier número de entradas; XOR tiene dos). `inputs` asocia los nombres de los cables de entrada con 0/1. Devuelve un diccionario con el valor de cada cable (incluidas las entradas)."
+   },
+   "starter": "def evaluate(netlist, inputs):\n    wires = dict(inputs)\n    # TODO: this assumes the list is already in dependency order\n    # and only knows AND\n    for out, gate, ins in netlist:\n        wires[out] = int(all(wires.get(w, 0) for w in ins))\n    return wires\n",
+   "solution": "def evaluate(netlist, inputs):\n    ops = {\n        'AND': lambda v: int(all(v)), 'OR': lambda v: int(any(v)),\n        'XOR': lambda v: v[0] ^ v[1], 'NOT': lambda v: 1 - v[0],\n        'NAND': lambda v: 1 - int(all(v)), 'NOR': lambda v: 1 - int(any(v)),\n    }\n    wires = dict(inputs)\n    pending = list(netlist)\n    while pending:\n        for item in list(pending):\n            out, gate, ins = item\n            if all(w in wires for w in ins):\n                wires[out] = ops[gate]([wires[w] for w in ins])\n                pending.remove(item)\n    return wires\n",
+   "hint": {
+    "en": "Keep a list of pending gates and repeatedly evaluate any gate whose input wires are all known, until none remain.",
+    "es": "Mantén una lista de compuertas pendientes y evalúa una y otra vez cualquier compuerta cuyos cables de entrada ya se conozcan, hasta que no quede ninguna."
+   },
+   "tests": [
+    [
+     "evaluate([('y', 'AND', ['a', 'b'])], {'a': 1, 'b': 1})['y']",
+     "1"
+    ],
+    [
+     "evaluate([('s', 'XOR', ['p', 'c']), ('p', 'XOR', ['a', 'b']), ('c', 'AND', ['a', 'b'])], {'a': 1, 'b': 0})",
+     "{'a': 1, 'b': 0, 'p': 1, 'c': 0, 's': 1}"
+    ],
+    [
+     "evaluate([('y', 'NOT', ['x']), ('x', 'NOR', ['a', 'b', 'c'])], {'a': 0, 'b': 0, 'c': 1})['y']",
+     "1"
+    ],
+    [
+     "evaluate([('z', 'OR', ['n', 'm']), ('n', 'NAND', ['a', 'b']), ('m', 'XOR', ['a', 'b'])], {'a': 1, 'b': 1})['z']",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "dl-ripple-add",
+   "title": {
+    "en": "Ripple-carry addition on bit lists",
+    "es": "Suma con acarreo en cascada sobre listas de bits"
+   },
+   "prompt": {
+    "en": "Write `ripple_add(a, b, carry_in=0)` where `a` and `b` are equal-length lists of bits, least significant bit first. Using full-adder logic bit by bit, return `(sum_bits, carry_out)`, where `sum_bits` is a list of the same length.",
+    "es": "Escribe `ripple_add(a, b, carry_in=0)` donde `a` y `b` son listas de bits de la misma longitud, con el bit menos significativo primero. Usando la lógica de un sumador completo bit por bit, devuelve `(sum_bits, carry_out)`, donde `sum_bits` es una lista de la misma longitud."
+   },
+   "starter": "def ripple_add(a, b, carry_in=0):\n    # TODO: this forgets the carry between bits\n    return [x ^ y for x, y in zip(a, b)], 0\n",
+   "solution": "def ripple_add(a, b, carry_in=0):\n    carry, out = carry_in, []\n    for x, y in zip(a, b):\n        out.append(x ^ y ^ carry)\n        carry = (x & y) | (carry & (x ^ y))\n    return out, carry\n",
+   "hint": {
+    "en": "sum = a ^ b ^ c and carry = ab + c(a ^ b); feed each carry into the next bit.",
+    "es": "suma = a ^ b ^ c y acarreo = ab + c(a ^ b); pasa cada acarreo al siguiente bit."
+   },
+   "tests": [
+    [
+     "ripple_add([1, 0, 0, 0], [1, 0, 0, 0])",
+     "([0, 1, 0, 0], 0)"
+    ],
+    [
+     "ripple_add([1, 1, 1, 0], [1, 0, 0, 0])",
+     "([0, 0, 0, 1], 0)"
+    ],
+    [
+     "ripple_add([1, 1, 1, 1], [1, 0, 0, 0])",
+     "([0, 0, 0, 0], 1)"
+    ],
+    [
+     "ripple_add([1, 0, 1, 0], [1, 1, 0, 1], 1)",
+     "([1, 0, 0, 0], 1)"
+    ]
+   ]
+  },
+  {
+   "id": "dl-mux",
+   "title": {
+    "en": "A general multiplexer",
+    "es": "Un multiplexor general"
+   },
+   "prompt": {
+    "en": "Write `mux(select, data)` where `select` is a list of select bits, most significant first, and `data` is a list of `2 ** len(select)` values. Return the data input whose index is the binary number formed by `select`. Example: `mux([1, 0], ['a', 'b', 'c', 'd'])` returns `'c'`.",
+    "es": "Escribe `mux(select, data)` donde `select` es una lista de bits de selección, con el más significativo primero, y `data` es una lista de `2 ** len(select)` valores. Devuelve la entrada de datos cuyo índice es el número binario que forma `select`. Ejemplo: `mux([1, 0], ['a', 'b', 'c', 'd'])` devuelve `'c'`."
+   },
+   "starter": "def mux(select, data):\n    # TODO: this reads the select bits in the wrong order\n    index = sum(bit << i for i, bit in enumerate(select))\n    return data[index]\n",
+   "solution": "def mux(select, data):\n    index = 0\n    for bit in select:\n        index = index * 2 + bit\n    return data[index]\n",
+   "hint": {
+    "en": "Build the index from the left: `index = index * 2 + bit`.",
+    "es": "Arma el índice desde la izquierda: `index = index * 2 + bit`."
+   },
+   "tests": [
+    [
+     "mux([1, 0], ['a', 'b', 'c', 'd'])",
+     "'c'"
+    ],
+    [
+     "mux([0, 1], ['a', 'b', 'c', 'd'])",
+     "'b'"
+    ],
+    [
+     "mux([1, 1, 0], list(range(8)))",
+     "6"
+    ],
+    [
+     "[mux([a, b], [0, 1, 1, 0]) for a in (0, 1) for b in (0, 1)]",
+     "[0, 1, 1, 0]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-critical-path",
+   "title": {
+    "en": "Critical path delay",
+    "es": "Retardo de la ruta crítica"
+   },
+   "prompt": {
+    "en": "Write `critical_delay(netlist, delays, inputs)`. `netlist` is a list of `(out, gate, [ins])` in any order, `delays` maps gate type to its delay, and `inputs` is a list of primary input names (arrival time 0). Return the largest arrival time over all wires, where `arrival(out) = delays[gate] + max(arrival of its inputs)`.",
+    "es": "Escribe `critical_delay(netlist, delays, inputs)`. `netlist` es una lista de `(out, gate, [ins])` en cualquier orden, `delays` asocia cada tipo de compuerta con su retardo e `inputs` es una lista de nombres de entradas primarias (tiempo de llegada 0). Devuelve el mayor tiempo de llegada entre todos los cables, donde `llegada(out) = delays[gate] + max(llegada de sus entradas)`."
+   },
+   "starter": "def critical_delay(netlist, delays, inputs):\n    # TODO: this adds every gate delay, as if all gates were in series\n    return sum(delays[g] for _, g, _ in netlist)\n",
+   "solution": "def critical_delay(netlist, delays, inputs):\n    arrival = {w: 0 for w in inputs}\n    pending = list(netlist)\n    while pending:\n        for item in list(pending):\n            out, gate, ins = item\n            if all(w in arrival for w in ins):\n                arrival[out] = delays[gate] + max(arrival[w] for w in ins)\n                pending.remove(item)\n    return max(arrival.values())\n",
+   "hint": {
+    "en": "Same pattern as evaluating a netlist, but each wire stores a time instead of a bit.",
+    "es": "Es el mismo patrón que evaluar una netlist, pero cada cable guarda un tiempo en lugar de un bit."
+   },
+   "tests": [
+    [
+     "critical_delay([('y', 'AND', ['a', 'b'])], {'AND': 2}, ['a', 'b'])",
+     "2"
+    ],
+    [
+     "critical_delay([('x', 'AND', ['a', 'b']), ('y', 'OR', ['c', 'd']), ('z', 'XOR', ['x', 'y'])], {'AND': 2, 'OR': 2, 'XOR': 3}, ['a', 'b', 'c', 'd'])",
+     "5"
+    ],
+    [
+     "critical_delay([('z', 'OR', ['y', 'a']), ('y', 'AND', ['x', 'a']), ('x', 'NOT', ['a'])], {'NOT': 1, 'AND': 2, 'OR': 2}, ['a'])",
+     "5"
+    ],
+    [
+     "critical_delay([('c1', 'AND', ['a0', 'b0']), ('c2', 'OR', ['c1', 'a1']), ('c3', 'OR', ['c2', 'a2']), ('s', 'XOR', ['a0', 'b0'])], {'AND': 2, 'OR': 2, 'XOR': 3}, ['a0', 'b0', 'a1', 'a2'])",
+     "6"
+    ]
+   ]
+  }
+ ],
+ "dl-sequential": [
+  {
+   "id": "dl-simulate-counter",
+   "title": {
+    "en": "Simulate a mod-N counter",
+    "es": "Simular un contador módulo N"
+   },
+   "prompt": {
+    "en": "Write `simulate_counter(modulo, clocks, start=0)` that returns the list of counter values after each of `clocks` rising edges. On each edge the counter goes to `value + 1`, except that it goes to 0 after reaching `modulo - 1`.",
+    "es": "Escribe `simulate_counter(modulo, clocks, start=0)` que devuelva la lista de valores del contador después de cada uno de los `clocks` flancos de subida. En cada flanco el contador pasa a `valor + 1`, salvo que vuelve a 0 después de llegar a `modulo - 1`."
+   },
+   "starter": "def simulate_counter(modulo, clocks, start=0):\n    # TODO: never wraps around\n    return [start + i + 1 for i in range(clocks)]\n",
+   "solution": "def simulate_counter(modulo, clocks, start=0):\n    value, out = start, []\n    for _ in range(clocks):\n        value = 0 if value == modulo - 1 else value + 1\n        out.append(value)\n    return out\n",
+   "hint": {
+    "en": "Keep a `value` variable; on each edge compare it with `modulo - 1` before incrementing.",
+    "es": "Guarda una variable `value`; en cada flanco compárala con `modulo - 1` antes de incrementarla."
+   },
+   "tests": [
+    [
+     "simulate_counter(10, 12)",
+     "[1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2]"
+    ],
+    [
+     "simulate_counter(4, 6, start=2)",
+     "[3, 0, 1, 2, 3, 0]"
+    ],
+    [
+     "simulate_counter(16, 3, start=14)",
+     "[15, 0, 1]"
+    ],
+    [
+     "simulate_counter(6, 0)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-shift-register",
+   "title": {
+    "en": "Serial-in shift register",
+    "es": "Registro de desplazamiento con entrada en serie"
+   },
+   "prompt": {
+    "en": "Write `shift_register(serial_bits, width)`. The register starts as `width` zeros, written as a list with the first stage at index 0. On each edge every bit moves one stage toward the end, the bit at the end falls out, and the next serial bit enters at index 0. Return the list of states (each a list) after every edge.",
+    "es": "Escribe `shift_register(serial_bits, width)`. El registro empieza con `width` ceros, escrito como una lista con la primera etapa en el índice 0. En cada flanco cada bit avanza una etapa hacia el final, el bit del final se pierde y el siguiente bit en serie entra en el índice 0. Devuelve la lista de estados (cada uno una lista) después de cada flanco."
+   },
+   "starter": "def shift_register(serial_bits, width):\n    q = [0] * width\n    states = []\n    for bit in serial_bits:\n        # TODO: in-place update copies the same bit down the chain\n        for i in range(width):\n            q[i] = bit if i == 0 else q[i - 1]\n        states.append(list(q))\n    return states\n",
+   "solution": "def shift_register(serial_bits, width):\n    q = [0] * width\n    states = []\n    for bit in serial_bits:\n        q = [bit] + q[:-1]\n        states.append(list(q))\n    return states\n",
+   "hint": {
+    "en": "Build the new state from the old one in one expression: `[bit] + q[:-1]`.",
+    "es": "Arma el estado nuevo a partir del anterior en una sola expresión: `[bit] + q[:-1]`."
+   },
+   "tests": [
+    [
+     "shift_register([1, 0, 1], 3)",
+     "[[1, 0, 0], [0, 1, 0], [1, 0, 1]]"
+    ],
+    [
+     "shift_register([1, 1, 0, 1, 0], 4)[-1]",
+     "[0, 1, 0, 1]"
+    ],
+    [
+     "shift_register([1], 2)",
+     "[[1, 0]]"
+    ],
+    [
+     "shift_register([1, 0, 0, 0, 0], 3)[-1]",
+     "[0, 0, 0]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-sample-on-edges",
+   "title": {
+    "en": "What a D flip-flop sees",
+    "es": "Lo que ve un flip-flop D"
+   },
+   "prompt": {
+    "en": "Write `flip_flop(clk, d)` where `clk` and `d` are equal-length strings of `'0'`/`'1'` sampled over time. Q starts at `'0'` and only changes at a rising edge (index i with `clk[i-1] == '0'` and `clk[i] == '1'`), where it takes `d[i]`. Return Q over time as a string of the same length.",
+    "es": "Escribe `flip_flop(clk, d)` donde `clk` y `d` son textos de la misma longitud con `'0'`/`'1'` muestreados en el tiempo. Q empieza en `'0'` y solo cambia en un flanco de subida (índice i con `clk[i-1] == '0'` y `clk[i] == '1'`), donde toma `d[i]`. Devuelve Q en el tiempo como un texto de la misma longitud."
+   },
+   "starter": "def flip_flop(clk, d):\n    # TODO: this behaves like a latch, following d while clk is 1\n    q, out = '0', ''\n    for c, x in zip(clk, d):\n        if c == '1':\n            q = x\n        out += q\n    return out\n",
+   "solution": "def flip_flop(clk, d):\n    q, out = '0', ''\n    for i in range(len(clk)):\n        if i > 0 and clk[i - 1] == '0' and clk[i] == '1':\n            q = d[i]\n        out += q\n    return out\n",
+   "hint": {
+    "en": "Detect the edge by comparing `clk[i - 1]` and `clk[i]`; skip i = 0.",
+    "es": "Detecta el flanco comparando `clk[i - 1]` con `clk[i]`; omite i = 0."
+   },
+   "tests": [
+    [
+     "flip_flop('00110011', '01110110')",
+     "'00111111'"
+    ],
+    [
+     "flip_flop('0101', '1111')",
+     "'0111'"
+    ],
+    [
+     "flip_flop('0011001100', '0110100101')",
+     "'0011110000'"
+    ],
+    [
+     "flip_flop('1111', '1111')",
+     "'0000'"
+    ]
+   ]
+  },
+  {
+   "id": "dl-max-clock",
+   "title": {
+    "en": "Maximum clock frequency",
+    "es": "Frecuencia máxima de reloj"
+   },
+   "prompt": {
+    "en": "Write `max_clock_mhz(t_clk_q, path_delays, t_setup)`. All times are in picoseconds; `path_delays` lists the logic delay of every register-to-register path. Return the maximum clock frequency in MHz, rounded to 1 decimal place: `1e6 / (t_clk_q + max(path_delays) + t_setup)`.",
+    "es": "Escribe `max_clock_mhz(t_clk_q, path_delays, t_setup)`. Todos los tiempos están en picosegundos; `path_delays` lista el retardo de lógica de cada ruta de registro a registro. Devuelve la frecuencia máxima de reloj en MHz, redondeada a 1 decimal: `1e6 / (t_clk_q + max(path_delays) + t_setup)`."
+   },
+   "starter": "def max_clock_mhz(t_clk_q, path_delays, t_setup):\n    # TODO: uses the average path and ignores flip-flop overhead\n    return round(1e6 / (sum(path_delays) / len(path_delays)), 1)\n",
+   "solution": "def max_clock_mhz(t_clk_q, path_delays, t_setup):\n    period = t_clk_q + max(path_delays) + t_setup\n    return round(1e6 / period, 1)\n",
+   "hint": {
+    "en": "The slowest path sets the period, and the flip-flop overheads are added to it.",
+    "es": "La ruta más lenta fija el periodo, y a ella se suman los costos del flip-flop."
+   },
+   "tests": [
+    [
+     "max_clock_mhz(50, [420], 30)",
+     "2000.0"
+    ],
+    [
+     "max_clock_mhz(40, [100, 440, 300], 20)",
+     "2000.0"
+    ],
+    [
+     "max_clock_mhz(50, [190, 350], 30)",
+     "2325.6"
+    ],
+    [
+     "max_clock_mhz(100, [800, 650], 100)",
+     "1000.0"
+    ]
+   ]
+  }
+ ],
+ "dl-fsm": [
+  {
+   "id": "dl-detector-next",
+   "title": {
+    "en": "Next-state function of a 1011 detector",
+    "es": "Función de siguiente estado de un detector de 1011"
+   },
+   "prompt": {
+    "en": "States 0..3 mean 'matched nothing', '1', '10', '101'. Write `next_state(state, bit)` returning `(next_state, output)` for an overlapping Mealy detector of the pattern 1011: output is 1 exactly when the input completes 1011.",
+    "es": "Los estados 0..3 significan 'no coincide nada', '1', '10', '101'. Escribe `next_state(state, bit)` que devuelva `(siguiente_estado, salida)` para un detector de Mealy con traslape del patrón 1011: la salida vale 1 exactamente cuando la entrada completa 1011."
+   },
+   "starter": "def next_state(state, bit):\n    # TODO: always restarts on a mismatch, and forgets overlaps\n    if bit == int('1011'[state]):\n        if state == 3:\n            return 0, 1\n        return state + 1, 0\n    return 0, 0\n",
+   "solution": "def next_state(state, bit):\n    table = {(0, 0): 0, (0, 1): 1, (1, 0): 2, (1, 1): 1,\n             (2, 0): 0, (2, 1): 3, (3, 0): 2, (3, 1): 1}\n    return table[(state, bit)], int(state == 3 and bit == 1)\n",
+   "hint": {
+    "en": "On a mismatch, fall back to the longest suffix of what you have seen that is a prefix of 1011. From state 3, a 1 completes the pattern and leaves '1' matched.",
+    "es": "Ante un fallo, retrocede al sufijo más largo de lo visto que sea prefijo de 1011. Desde el estado 3, un 1 completa el patrón y deja '1' coincidiendo."
+   },
+   "tests": [
+    [
+     "next_state(0, 1)",
+     "(1, 0)"
+    ],
+    [
+     "next_state(3, 1)",
+     "(1, 1)"
+    ],
+    [
+     "next_state(1, 1)",
+     "(1, 0)"
+    ],
+    [
+     "[next_state(s, b)[0] for s in range(4) for b in (0, 1)]",
+     "[0, 1, 2, 1, 0, 3, 2, 1]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-run-fsm",
+   "title": {
+    "en": "Run a Mealy machine",
+    "es": "Ejecutar una máquina de Mealy"
+   },
+   "prompt": {
+    "en": "Write `run_fsm(table, start, inputs)` where `table` maps `(state, input)` to `(next_state, output)`. Starting in `start`, feed the inputs one per clock and return the list of outputs.",
+    "es": "Escribe `run_fsm(table, start, inputs)` donde `table` asocia `(estado, entrada)` con `(siguiente_estado, salida)`. Empezando en `start`, alimenta las entradas una por ciclo de reloj y devuelve la lista de salidas."
+   },
+   "starter": "def run_fsm(table, start, inputs):\n    # TODO: never changes state\n    return [table[(start, x)][1] for x in inputs]\n",
+   "solution": "def run_fsm(table, start, inputs):\n    state, outs = start, []\n    for x in inputs:\n        state, out = table[(state, x)]\n        outs.append(out)\n    return outs\n",
+   "hint": {
+    "en": "Look up `(state, x)`, record the output, and move to the next state before reading the next input.",
+    "es": "Busca `(state, x)`, guarda la salida y pasa al siguiente estado antes de leer la siguiente entrada."
+   },
+   "tests": [
+    [
+     "run_fsm({('L', 0): ('L', 0), ('L', 1): ('H', 1), ('H', 0): ('L', 0), ('H', 1): ('H', 0)}, 'L', [0, 1, 1, 0, 1])",
+     "[0, 1, 0, 0, 1]"
+    ],
+    [
+     "run_fsm({('E', 0): ('E', 0), ('E', 1): ('O', 1), ('O', 0): ('O', 1), ('O', 1): ('E', 0)}, 'E', [1, 0, 1, 1])",
+     "[1, 1, 0, 1]"
+    ],
+    [
+     "run_fsm({(0, 'a'): (1, 'x'), (1, 'a'): (0, 'y')}, 0, list('aaa'))",
+     "['x', 'y', 'x']"
+    ],
+    [
+     "run_fsm({('S', 1): ('S', 0)}, 'S', [])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-vending",
+   "title": {
+    "en": "Vending machine transition",
+    "es": "Transición de una máquina expendedora"
+   },
+   "prompt": {
+    "en": "An item costs `price` cents. Write `vend(credit, coin, price=15)` returning `(new_credit, dispense, change)`: add the coin to the credit; if the total reaches the price, dispense (1), return the excess as change and reset the credit to 0; otherwise keep the total as credit with dispense 0 and change 0.",
+    "es": "Un producto cuesta `price` centavos. Escribe `vend(credit, coin, price=15)` que devuelva `(new_credit, dispense, change)`: suma la moneda al crédito; si el total alcanza el precio, entrega (1), devuelve el excedente como cambio y reinicia el crédito a 0; si no, guarda el total como crédito con entrega 0 y cambio 0."
+   },
+   "starter": "def vend(credit, coin, price=15):\n    # TODO: only dispenses on the exact price and never gives change\n    total = credit + coin\n    if total == price:\n        return 0, 1, 0\n    return total, 0, 0\n",
+   "solution": "def vend(credit, coin, price=15):\n    total = credit + coin\n    if total >= price:\n        return 0, 1, total - price\n    return total, 0, 0\n",
+   "hint": {
+    "en": "Compare with `>=`, not `==`, and the change is `total - price`.",
+    "es": "Compara con `>=`, no con `==`, y el cambio es `total - price`."
+   },
+   "tests": [
+    [
+     "vend(0, 5)",
+     "(5, 0, 0)"
+    ],
+    [
+     "vend(10, 5)",
+     "(0, 1, 0)"
+    ],
+    [
+     "vend(10, 10)",
+     "(0, 1, 5)"
+    ],
+    [
+     "vend(15, 25, price=20)",
+     "(0, 1, 20)"
+    ]
+   ]
+  },
+  {
+   "id": "dl-one-hot",
+   "title": {
+    "en": "One-hot and binary encodings",
+    "es": "Codificaciones one-hot y binaria"
+   },
+   "prompt": {
+    "en": "Write `encode(index, n, style)` that returns the code of state number `index` in an FSM with `n` states as a string. For `style == 'onehot'` return n characters with a single `'1'` at position `index` counting from the left. For `style == 'binary'` return `index` in binary using the minimum number of bits for n states (at least 1).",
+    "es": "Escribe `encode(index, n, style)` que devuelva como texto el código del estado número `index` en una FSM con `n` estados. Para `style == 'onehot'` devuelve n caracteres con un solo `'1'` en la posición `index` contando desde la izquierda. Para `style == 'binary'` devuelve `index` en binario usando la mínima cantidad de bits para n estados (al menos 1)."
+   },
+   "starter": "def encode(index, n, style):\n    # TODO: always uses n bits of binary\n    return format(index, '0' + str(n) + 'b')\n",
+   "solution": "def encode(index, n, style):\n    if style == 'onehot':\n        return ''.join('1' if i == index else '0' for i in range(n))\n    width = max(1, (n - 1).bit_length())\n    return format(index, '0' + str(width) + 'b')\n",
+   "hint": {
+    "en": "The minimum width is `(n - 1).bit_length()` (but at least 1).",
+    "es": "El ancho mínimo es `(n - 1).bit_length()` (pero al menos 1)."
+   },
+   "tests": [
+    [
+     "encode(2, 4, 'onehot')",
+     "'0010'"
+    ],
+    [
+     "encode(2, 4, 'binary')",
+     "'10'"
+    ],
+    [
+     "encode(5, 10, 'binary')",
+     "'0101'"
+    ],
+    [
+     "[encode(i, 3, 'binary') for i in range(3)]",
+     "['00', '01', '10']"
+    ]
+   ]
+  }
  ]
 }

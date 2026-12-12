@@ -184,6 +184,12 @@
    "type": "playlist",
    "title": "Essence of calculus",
    "channel": "3Blue1Brown"
+  },
+  "digital-logic": {
+   "id": "PLowKtXNTBypGqImE405J2565dvjafglHU",
+   "type": "playlist",
+   "title": "Building an 8-bit breadboard computer!",
+   "channel": "Ben Eater"
   }
  },
  "modules": {
@@ -6108,6 +6114,166 @@
      "type": "video",
      "title": "Taylor series | Chapter 11, Essence of calculus",
      "channel": "3Blue1Brown"
+    }
+   }
+  },
+  "dl-boolean": {
+   "series": {
+    "id": "QZwneRb-zqA",
+    "type": "video",
+    "title": "Exploring How Computers Work",
+    "channel": "Sebastian Lague"
+   },
+   "topics": {
+    "Logic Gates and Truth Tables": {
+     "id": "sTu3LwpF6XI",
+     "type": "video",
+     "title": "Making logic gates from transistors",
+     "channel": "Ben Eater"
+    },
+    "Boolean Algebra and De Morgan": {
+     "id": "gI-qXk7XojA",
+     "type": "video",
+     "title": "Boolean Logic & Logic Gates: Crash Course Computer Science #3",
+     "channel": "CrashCourse"
+    },
+    "Sum of Products and Product of Sums": {
+     "id": "FPrcIhqNPVo",
+     "type": "video",
+     "title": "Karnaugh Map (K' Map) - Part 1",
+     "channel": "Neso Academy"
+    },
+    "Karnaugh Maps": {
+     "id": "k_gavfON5uA",
+     "type": "video",
+     "title": "4 Variable Karnaugh Map (Part 1)",
+     "channel": "Neso Academy"
+    },
+    "Universal Gates": {
+     "id": "ChtmE09BSy0",
+     "type": "video",
+     "title": "NAND Gate as Universal Gate (Part 1)",
+     "channel": "Neso Academy"
+    }
+   }
+  },
+  "dl-combinational": {
+   "series": {
+    "id": "1I5ZMmrOfnA",
+    "type": "video",
+    "title": "How Computers Calculate - the ALU: Crash Course Computer Science #5",
+    "channel": "CrashCourse"
+   },
+   "topics": {
+    "Multiplexers and Decoders": {
+     "id": "g1Lfz1XgrH8",
+     "type": "video",
+     "title": "4X1 Multiplexer",
+     "channel": "Neso Academy"
+    },
+    "Adders and Subtractors": {
+     "id": "wvJc9CZcvBc",
+     "type": "video",
+     "title": "Learn how computers add numbers and build a 4 bit adder circuit",
+     "channel": "Ben Eater"
+    },
+    "Comparators and an ALU Slice": {
+     "id": "mOVOS9AjgFs",
+     "type": "video",
+     "title": "ALU Design",
+     "channel": "Ben Eater"
+    },
+    "Propagation Delay and Critical Path": {
+     "id": "tRyJgZhIFSk",
+     "type": "video",
+     "title": "Timing in Digital Systems (Part 1)",
+     "channel": "MantonLab"
+    },
+    "Hazards and Glitches": {
+     "id": "AatGIAxLzFs",
+     "type": "video",
+     "title": "Lecture #14 Propagation Delay | Static '1' Hazard - SOP",
+     "channel": "Maqsood Ali Mughal"
+    }
+   }
+  },
+  "dl-sequential": {
+   "series": {
+    "id": "fpnE6UAfbtU",
+    "type": "video",
+    "title": "Registers and RAM: Crash Course Computer Science #6",
+    "channel": "CrashCourse"
+   },
+   "topics": {
+    "Latches and Feedback": {
+     "id": "KM0DdEaY5sY",
+     "type": "video",
+     "title": "SR latch",
+     "channel": "Ben Eater"
+    },
+    "Flip-Flops and Clock Edges": {
+     "id": "YW-_GkUguMM",
+     "type": "video",
+     "title": "D flip-flop",
+     "channel": "Ben Eater"
+    },
+    "Registers and Shift Registers": {
+     "id": "CiMaWbz_6E8",
+     "type": "video",
+     "title": "Building an 8-bit register - 8-bit register - Part 4",
+     "channel": "Ben Eater"
+    },
+    "Counters": {
+     "id": "g_1HyxBzjl0",
+     "type": "video",
+     "title": "Program counter design",
+     "channel": "Ben Eater"
+    },
+    "Timing: Setup, Hold and Clock Speed": {
+     "id": "3t8ndX2hqHA",
+     "type": "video",
+     "title": "Setup Time and Hold Time of Flip Flop Explained | Digital Electronics",
+     "channel": "ALL ABOUT ELECTRONICS"
+    }
+   }
+  },
+  "dl-fsm": {
+   "series": {
+    "id": "dXdoim96v5A",
+    "type": "video",
+    "title": "8-bit CPU control logic: Part 1",
+    "channel": "Ben Eater"
+   },
+   "topics": {
+    "Moore and Mealy Machines": {
+     "id": "vdZKehWMJSM",
+     "type": "video",
+     "title": "Mealy and Moore State Machines (Part 2)",
+     "channel": "Neso Academy"
+    },
+    "Designing an FSM from a Word Problem": {
+     "id": "BA12Z7gQ4P0",
+     "type": "video",
+     "title": "Using an EEPROM to replace combinational logic",
+     "channel": "Ben Eater"
+    },
+    "Sequence Detectors": {
+     "id": "HXG_YPVNIsM",
+     "type": "video",
+     "title": "Sequence Detector (Example)",
+     "channel": "Neso Academy"
+    },
+    "State Encoding": {
+     "id": "ks3IWOJS7iM",
+     "type": "video",
+     "title": "CIS 351 Video 27: Finite State Machines",
+     "channel": "Prof. Kurmas"
+    },
+    "From FSM to Hardware: HDLs and FPGAs": {
+     "id": "lLg1AgA2Xoo",
+     "type": "video",
+     "title": "Introduction to FPGA Part 1 - What is an FPGA? | Digi-Key Electronics",
+     "channel": "DigiKey"
     }
    }
   }

@@ -61,7 +61,8 @@ const CATEGORY_ROUTE_MAP = {
     compilers: '/compilers',
     'distributed-systems': '/distributed-systems',
     theory: '/theory',
-    calculus: '/calculus'
+    calculus: '/calculus',
+    'digital-logic': '/digital-logic'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -94,7 +95,8 @@ const CATEGORY_LABEL_MAP = {
     compilers: 'Compilers & Interpreters',
     'distributed-systems': 'Distributed Systems',
     theory: 'Theory of Computation',
-    calculus: 'Calculus for CS'
+    calculus: 'Calculus for CS',
+    'digital-logic': 'Digital Logic Design'
 };
 
 const ROUTE_PAGES = [
@@ -387,6 +389,15 @@ const ROUTE_PAGES = [
         moduleCategory: 'calculus'
     },
     {
+        route: '/digital-logic',
+        filename: 'digital-logic.html',
+        title: 'Digital Logic Design | CS Course Atlas',
+        description: 'Learn digital logic design with a gate-level Python simulator: logic gates and truth tables, Boolean algebra and De Morgan, sum of products, Karnaugh maps, NAND-only circuits, multiplexers and decoders, ripple-carry adders and two\'s-complement subtraction, comparators and ALUs, propagation delay and critical paths, hazards, latches, flip-flops, registers, shift registers, counters, setup and hold timing, Moore and Mealy state machines, sequence detectors, state encoding, Verilog and FPGAs.',
+        heading: 'Digital Logic Design',
+        lead: 'From gates and Boolean algebra to flip-flops and state machines.',
+        moduleCategory: 'digital-logic'
+    },
+    {
         route: '/flashcards',
         filename: 'flashcards.html',
         title: 'Flashcards | CS Course Atlas',
@@ -651,7 +662,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');
