@@ -862,6 +862,30 @@ window.COURSE_CURRICULUM = {
           "la-applications"
         ]
       }
+    ],
+    "statistics": [
+      {
+        "id": "st-foundations",
+        "title": {
+          "en": "Probability and Distributions",
+          "es": "Probabilidad y distribuciones"
+        },
+        "modules": [
+          "st-probability",
+          "st-distributions"
+        ]
+      },
+      {
+        "id": "st-inference-unit",
+        "title": {
+          "en": "Inference and Experiments",
+          "es": "Inferencia y experimentos"
+        },
+        "modules": [
+          "st-inference",
+          "st-testing"
+        ]
+      }
     ]
   },
   "modules": {
@@ -38464,6 +38488,1312 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "It is the top eigenvector of the covariance matrix, the direction along which projected data spreads out most. The mean was already subtracted when centring.",
             "es": "Es el vector propio principal de la matriz de covarianza, la dirección en la que los datos proyectados se dispersan más. La media ya se restó al centrar."
+          }
+        }
+      ]
+    },
+    "st-probability": {
+      "minutes": 110,
+      "prerequisites": [
+        "combinatorics-discrete-probability",
+        "da-summarising"
+      ],
+      "whyItMatters": {
+        "en": "Software lives with uncertainty: requests arrive at random, tests flake, hash functions scatter keys, randomized algorithms flip coins and classifiers make mistakes. Descriptive statistics tell you what happened in a dataset; probability is the language for what is likely to happen next and how surprised you should be. This module builds the toolkit the rest of the course depends on (events, conditioning, Bayes, expectation and variance) and checks every formula twice, once exactly with `Fraction` and once with a seeded simulation, so intuition and algebra agree.",
+        "es": "El software convive con la incertidumbre: las peticiones llegan al azar, las pruebas fallan de forma intermitente, las funciones hash dispersan claves, los algoritmos aleatorizados lanzan monedas y los clasificadores se equivocan. La estadística descriptiva te dice qué pasó en un conjunto de datos; la probabilidad es el lenguaje para lo que probablemente pase después y para saber cuánto debería sorprenderte. Este módulo arma las herramientas de las que depende el resto del curso (eventos, condicionamiento, Bayes, esperanza y varianza) y comprueba cada fórmula dos veces, una exacta con `Fraction` y otra con una simulación con semilla, para que la intuición y el álgebra coincidan."
+      },
+      "objectives": {
+        "en": [
+          "Model a situation as a sample space and events, and apply the addition, complement and multiplication rules, including the birthday bound for hash collisions.",
+          "Compute conditional probabilities from tables and decide whether two events are independent instead of assuming it.",
+          "Apply Bayes' theorem to spam filtering and diagnostic tests and explain the base-rate effect with natural frequencies.",
+          "Define a random variable from a program's behaviour and compute its expected value, using linearity of expectation with indicator variables.",
+          "Compute the variance and standard deviation of a distribution and use the rules for sums and scaling to reason about total latency."
+        ],
+        "es": [
+          "Modelar una situación como un espacio muestral y eventos, y aplicar las reglas de la suma, del complemento y de la multiplicación, incluida la cota del cumpleaños para colisiones de hash.",
+          "Calcular probabilidades condicionales a partir de tablas y decidir si dos eventos son independientes en lugar de suponerlo.",
+          "Aplicar el teorema de Bayes al filtrado de spam y a las pruebas diagnósticas, y explicar el efecto de la tasa base con frecuencias naturales.",
+          "Definir una variable aleatoria a partir del comportamiento de un programa y calcular su valor esperado, usando la linealidad de la esperanza con variables indicadoras.",
+          "Calcular la varianza y la desviación estándar de una distribución y usar las reglas para sumas y escalamiento al razonar sobre la latencia total."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Counting with permutations, combinations and basic event probability (Discrete Math: Combinatorics and Discrete Probability)",
+          "Mean, median, standard deviation and counting with `Counter` on real data (Data Analysis: Summarising Data)",
+          "Python functions, dictionaries, comprehensions and the `fractions` module"
+        ],
+        "es": [
+          "Contar con permutaciones, combinaciones y probabilidad básica de eventos (Matemáticas discretas: Combinatoria y probabilidad discreta)",
+          "Media, mediana, desviación estándar y conteo con `Counter` sobre datos reales (Análisis de datos: Resumir datos)",
+          "Funciones, diccionarios, comprensiones y el módulo `fractions` de Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "An event is a set of outcomes. With equally likely outcomes, P(event) = favourable / total; the complement rule turns \"at least one\" questions into easy products.",
+          "`P(A | B) = P(A and B) / P(B)`. Independence means `P(A and B) = P(A) P(B)`, and it must be justified, not assumed.",
+          "Bayes: posterior is proportional to likelihood times prior. Rare events make even accurate tests produce mostly false positives.",
+          "Expected value is the probability-weighted average. Linearity of expectation works even for dependent variables and makes indicator-variable arguments easy.",
+          "Variance measures spread around the mean. Variances of independent variables add, so the SD of a sum grows like `sqrt(n)`."
+        ],
+        "es": [
+          "Un evento es un conjunto de resultados. Con resultados igualmente probables, P(evento) = favorables / totales; la regla del complemento convierte las preguntas de \"al menos uno\" en productos sencillos.",
+          "`P(A | B) = P(A y B) / P(B)`. Independencia significa `P(A y B) = P(A) P(B)`, y hay que justificarla, no suponerla.",
+          "Bayes: la probabilidad a posteriori es proporcional a la verosimilitud por la a priori. Los eventos raros hacen que incluso pruebas precisas produzcan sobre todo falsos positivos.",
+          "El valor esperado es el promedio ponderado por probabilidades. La linealidad de la esperanza funciona incluso con variables dependientes y facilita los argumentos con variables indicadoras.",
+          "La varianza mide la dispersión alrededor de la media. Las varianzas de variables independientes se suman, así que la desviación de una suma crece como `sqrt(n)`."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Adding the probabilities of overlapping events without subtracting `P(A and B)`.",
+          "Multiplying probabilities of events that share a cause (same disk batch, same overloaded backend) as if they were independent.",
+          "Confusing `P(positive | sick)` with `P(sick | positive)` and ignoring the base rate.",
+          "Adding standard deviations instead of variances, or computing `g(E[X])` when the question asks for `E[g(X)]`."
+        ],
+        "es": [
+          "Sumar las probabilidades de eventos que se traslapan sin restar `P(A y B)`.",
+          "Multiplicar probabilidades de eventos que comparten una causa (el mismo lote de discos, el mismo backend saturado) como si fueran independientes.",
+          "Confundir `P(positivo | enfermo)` con `P(enfermo | positivo)` e ignorar la tasa base.",
+          "Sumar desviaciones estándar en lugar de varianzas, o calcular `g(E[X])` cuando la pregunta pide `E[g(X)]`."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: enumerate the sample space of three fair coin flips with `itertools.product` and compute P(at least two heads) and P(first is heads | at least two heads) exactly.",
+          "Core: write `p_collision(n, m)` and find the smallest number of keys for which a collision in a table of 1,000 buckets is more likely than not. Check it with a seeded simulation.",
+          "Core: a fraud detector flags 2% of legitimate payments and 90% of fraudulent ones, and 0.5% of payments are fraud. Compute the precision of a flag with Bayes and with natural frequencies for 1,000,000 payments.",
+          "Stretch: write the distribution of the number of runs for a retry policy of at most 5 attempts with failure probability `p`, and plot expected CI minutes against `p` as a text chart."
+        ],
+        "es": [
+          "Calentamiento: enumera el espacio muestral de tres lanzamientos de moneda con `itertools.product` y calcula exactamente P(al menos dos caras) y P(la primera es cara | al menos dos caras).",
+          "Núcleo: escribe `p_collision(n, m)` y encuentra el menor número de claves para el que una colisión en una tabla de 1,000 cubetas es más probable que no. Compruébalo con una simulación con semilla.",
+          "Núcleo: un detector de fraude marca el 2% de los pagos legítimos y el 90% de los fraudulentos, y el 0.5% de los pagos son fraude. Calcula la precisión de una alerta con Bayes y con frecuencias naturales para 1,000,000 de pagos.",
+          "Extensión: escribe la distribución del número de ejecuciones para una política de hasta 5 intentos con probabilidad de fallo `p`, y grafica en texto los minutos esperados de CI contra `p`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does the probability of at least one collision grow so quickly with the number of keys, and how does the complement rule make it easy to compute?",
+          "A test is 99% sensitive with a 5% false-positive rate. Why can a positive result still mean the condition is unlikely?",
+          "Two servers have the same mean latency. What extra number would you ask for before choosing one, and why?"
+        ],
+        "es": [
+          "¿Por qué la probabilidad de al menos una colisión crece tan rápido con el número de claves, y cómo la regla del complemento facilita calcularla?",
+          "Una prueba tiene 99% de sensibilidad y 5% de falsos positivos. ¿Por qué un resultado positivo todavía puede significar que la condición es poco probable?",
+          "Dos servidores tienen la misma latencia media. ¿Qué número adicional pedirías antes de elegir uno y por qué?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Sample Spaces and Events",
+            "es": "Espacios muestrales y eventos"
+          },
+          "definition": {
+            "en": "The sample space is the set of all possible outcomes of a random process; an event is a subset of it. Probabilities follow the addition rule `P(A or B) = P(A) + P(B) - P(A and B)` and the complement rule `P(not A) = 1 - P(A)`.",
+            "es": "El espacio muestral es el conjunto de todos los resultados posibles de un proceso aleatorio; un evento es un subconjunto de él. Las probabilidades siguen la regla de la suma `P(A o B) = P(A) + P(B) - P(A y B)` y la regla del complemento `P(no A) = 1 - P(A)`."
+          }
+        },
+        {
+          "term": {
+            "en": "Conditional Probability and Independence",
+            "es": "Probabilidad condicional e independencia"
+          },
+          "definition": {
+            "en": "`P(A | B) = P(A and B) / P(B)` is the probability of A once we know B happened. A and B are independent when `P(A and B) = P(A) P(B)`, that is, when knowing one does not change the probability of the other.",
+            "es": "`P(A | B) = P(A y B) / P(B)` es la probabilidad de A una vez que sabemos que ocurrió B. A y B son independientes cuando `P(A y B) = P(A) P(B)`, es decir, cuando saber uno no cambia la probabilidad del otro."
+          }
+        },
+        {
+          "term": {
+            "en": "Bayes' Theorem",
+            "es": "Teorema de Bayes"
+          },
+          "definition": {
+            "en": "`P(H | E) = P(E | H) P(H) / P(E)`, where `P(E) = P(E | H) P(H) + P(E | not H) P(not H)`. It updates a prior belief `P(H)` into a posterior after seeing evidence E.",
+            "es": "`P(H | E) = P(E | H) P(H) / P(E)`, donde `P(E) = P(E | H) P(H) + P(E | no H) P(no H)`. Actualiza una creencia a priori `P(H)` en una a posteriori después de ver la evidencia E."
+          }
+        },
+        {
+          "term": {
+            "en": "Random Variables and Expected Value",
+            "es": "Variables aleatorias y valor esperado"
+          },
+          "definition": {
+            "en": "A random variable assigns a number to each outcome. Its expected value `E[X] = sum of x * P(X = x)` is the long-run average, and expectation is linear: `E[aX + bY] = a E[X] + b E[Y]` for any X and Y.",
+            "es": "Una variable aleatoria asigna un número a cada resultado. Su valor esperado `E[X] = suma de x * P(X = x)` es el promedio a largo plazo, y la esperanza es lineal: `E[aX + bY] = a E[X] + b E[Y]` para cualesquiera X y Y."
+          }
+        },
+        {
+          "term": {
+            "en": "Variance and Standard Deviation",
+            "es": "Varianza y desviación estándar"
+          },
+          "definition": {
+            "en": "`Var(X) = E[(X - E[X])^2] = E[X^2] - E[X]^2` measures spread; the standard deviation is its square root, in the same units as X. For independent variables `Var(X + Y) = Var(X) + Var(Y)`, and `Var(aX + b) = a^2 Var(X)`.",
+            "es": "`Var(X) = E[(X - E[X])^2] = E[X^2] - E[X]^2` mide la dispersión; la desviación estándar es su raíz cuadrada, en las mismas unidades que X. Para variables independientes `Var(X + Y) = Var(X) + Var(Y)`, y `Var(aX + b) = a^2 Var(X)`."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OpenIntro Statistics (free textbook), Chapter 3: Probability",
+            "es": "OpenIntro Statistics (libro gratuito), capítulo 3: Probabilidad (en inglés)"
+          },
+          "url": "https://www.openintro.org/book/os/"
+        },
+        {
+          "label": {
+            "en": "MIT OCW 18.05 Introduction to Probability and Statistics: class notes",
+            "es": "MIT OCW 18.05 Introducción a la probabilidad y la estadística: notas de clase (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2014/pages/readings/"
+        },
+        {
+          "label": {
+            "en": "Python docs: fractions — Rational numbers",
+            "es": "Documentación de Python: fractions — Números racionales"
+          },
+          "url": "https://docs.python.org/3/library/fractions.html"
+        },
+        {
+          "label": {
+            "en": "Python docs: random — Generate pseudo-random numbers",
+            "es": "Documentación de Python: random — Generar números pseudoaleatorios"
+          },
+          "url": "https://docs.python.org/3/library/random.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "You hash 23 keys uniformly into 365 buckets. Roughly how likely is at least one collision?",
+            "es": "Aplicas hash a 23 claves de forma uniforme en 365 cubetas. ¿Qué tan probable es, aproximadamente, al menos una colisión?"
+          },
+          "options": {
+            "en": [
+              "About 6%",
+              "About 25%",
+              "About 51%",
+              "About 99%"
+            ],
+            "es": [
+              "Cerca de 6%",
+              "Cerca de 25%",
+              "Cerca de 51%",
+              "Cerca de 99%"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`1 - (365/365)(364/365)...(343/365)` is about 0.507. The number of pairs, `C(23, 2) = 253`, grows quadratically, which is why collisions arrive so early.",
+            "es": "`1 - (365/365)(364/365)...(343/365)` es cerca de 0.507. El número de pares, `C(23, 2) = 253`, crece de forma cuadrática, y por eso las colisiones llegan tan pronto."
+          }
+        },
+        {
+          "question": {
+            "en": "In a log, 10% of all requests are errors and 10% of requests from region `eu` are errors. What does this suggest?",
+            "es": "En un registro, el 10% de todas las peticiones son errores y el 10% de las peticiones de la región `eu` son errores. ¿Qué sugiere esto?"
+          },
+          "options": {
+            "en": [
+              "Errors and being from `eu` are independent",
+              "`eu` causes errors",
+              "`P(eu | error)` must be 10%",
+              "The events are mutually exclusive"
+            ],
+            "es": [
+              "Los errores y venir de `eu` son independientes",
+              "`eu` causa errores",
+              "`P(eu | error)` debe ser 10%",
+              "Los eventos son mutuamente excluyentes"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`P(error | eu) = P(error)` is exactly the definition of independence. It says nothing about causation, and `P(eu | error)` equals `P(eu)`, which need not be 10%.",
+            "es": "`P(error | eu) = P(error)` es justo la definición de independencia. No dice nada sobre causalidad, y `P(eu | error)` es igual a `P(eu)`, que no tiene por qué ser 10%."
+          }
+        },
+        {
+          "question": {
+            "en": "A condition affects 1 in 1,000 people. A test catches 99% of cases and has a 5% false-positive rate. You test positive. What is P(condition | positive), roughly?",
+            "es": "Una condición afecta a 1 de cada 1,000 personas. Una prueba detecta el 99% de los casos y tiene 5% de falsos positivos. Das positivo. ¿Cuál es aproximadamente P(condición | positivo)?"
+          },
+          "options": {
+            "en": [
+              "99%",
+              "95%",
+              "50%",
+              "2%"
+            ],
+            "es": [
+              "99%",
+              "95%",
+              "50%",
+              "2%"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Out of 100,000 people, about 99 sick people test positive and about 4,995 healthy people do too, so only 99 / 5,094 ≈ 2% of positives are sick. The low base rate dominates.",
+            "es": "De 100,000 personas, unas 99 enfermas dan positivo y también unas 4,995 sanas, así que solo 99 / 5,094 ≈ 2% de los positivos están enfermos. La tasa base baja domina."
+          }
+        },
+        {
+          "question": {
+            "en": "50 keys are hashed uniformly into 100 buckets. What is the expected number of colliding pairs?",
+            "es": "Se aplica hash a 50 claves de forma uniforme en 100 cubetas. ¿Cuál es el número esperado de pares que chocan?"
+          },
+          "options": {
+            "en": [
+              "0.5",
+              "12.25",
+              "25",
+              "50"
+            ],
+            "es": [
+              "0.5",
+              "12.25",
+              "25",
+              "50"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each of the `C(50, 2) = 1225` pairs collides with probability `1/100`. By linearity of expectation, the expected count is `1225 / 100 = 12.25`, even though the pair indicators are not independent.",
+            "es": "Cada uno de los `C(50, 2) = 1225` pares choca con probabilidad `1/100`. Por la linealidad de la esperanza, el conteo esperado es `1225 / 100 = 12.25`, aunque los indicadores de los pares no sean independientes."
+          }
+        },
+        {
+          "question": {
+            "en": "One request has latency SD 40 ms. What is the SD of the total latency of 100 independent requests?",
+            "es": "Una petición tiene una desviación estándar de latencia de 40 ms. ¿Cuál es la desviación de la latencia total de 100 peticiones independientes?"
+          },
+          "options": {
+            "en": [
+              "40 ms",
+              "400 ms",
+              "4,000 ms",
+              "0.4 ms"
+            ],
+            "es": [
+              "40 ms",
+              "400 ms",
+              "4,000 ms",
+              "0.4 ms"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Variances add: `100 * 40^2 = 160000`, whose square root is 400 ms. The SD grows like `sqrt(100) = 10`, not like 100.",
+            "es": "Las varianzas se suman: `100 * 40^2 = 160000`, cuya raíz es 400 ms. La desviación crece como `sqrt(100) = 10`, no como 100."
+          }
+        },
+        {
+          "question": {
+            "en": "For a fair six-sided die, which statement is true?",
+            "es": "Para un dado justo de seis caras, ¿qué afirmación es verdadera?"
+          },
+          "options": {
+            "en": [
+              "E[X^2] = (E[X])^2",
+              "E[X^2] is larger than (E[X])^2",
+              "E[X] = 3",
+              "Var(X) = 0 because the die is fair"
+            ],
+            "es": [
+              "E[X^2] = (E[X])^2",
+              "E[X^2] es mayor que (E[X])^2",
+              "E[X] = 3",
+              "Var(X) = 0 porque el dado es justo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`E[X^2] = 91/6 ≈ 15.17` and `(E[X])^2 = 12.25`. Their difference is the variance, `35/12`, which is positive for any variable that is not constant.",
+            "es": "`E[X^2] = 91/6 ≈ 15.17` y `(E[X])^2 = 12.25`. Su diferencia es la varianza, `35/12`, que es positiva para cualquier variable que no sea constante."
+          }
+        }
+      ]
+    },
+    "st-distributions": {
+      "minutes": 115,
+      "prerequisites": [
+        "st-probability"
+      ],
+      "whyItMatters": {
+        "en": "Most randomness you meet as a programmer follows one of a few named distributions. Conversions and correct predictions are binomial, retries are geometric, requests per second and failures per day are roughly Poisson, and averages of almost anything are approximately normal. Knowing which model fits lets you answer engineering questions with a formula instead of a guess: how many servers keep overload below 0.1% of seconds, how many retries to allow, how much a benchmark average will wobble. The law of large numbers and the central limit theorem then explain why sampling and the inference in the next modules work.",
+        "es": "La mayor parte del azar que encuentras como programador sigue una de unas pocas distribuciones con nombre. Las conversiones y las predicciones correctas son binomiales, los reintentos son geométricos, las peticiones por segundo y las fallas por día son aproximadamente de Poisson, y los promedios de casi cualquier cosa son aproximadamente normales. Saber qué modelo encaja te permite responder preguntas de ingeniería con una fórmula y no con una corazonada: cuántos servidores mantienen la saturación por debajo del 0.1% de los segundos, cuántos reintentos permitir, cuánto variará el promedio de un benchmark. La ley de los grandes números y el teorema central del límite explican después por qué funcionan el muestreo y la inferencia de los siguientes módulos."
+      },
+      "objectives": {
+        "en": [
+          "Recognise Bernoulli and binomial situations and compute binomial probabilities, means and standard deviations with `math.comb`.",
+          "Model waiting times with the geometric distribution and event counts with the Poisson distribution, and use a Poisson tail to size capacity.",
+          "Use `statistics.NormalDist` to compute z-scores, tail probabilities and percentiles, and know when the normal model is a poor fit.",
+          "Explain and demonstrate the law of large numbers with seeded simulations, including the `1/sqrt(n)` rate of Monte Carlo error.",
+          "Simulate the central limit theorem and predict the spread of a sample mean as `sigma / sqrt(n)`."
+        ],
+        "es": [
+          "Reconocer situaciones de Bernoulli y binomiales y calcular probabilidades, medias y desviaciones estándar binomiales con `math.comb`.",
+          "Modelar tiempos de espera con la distribución geométrica y conteos de eventos con la distribución de Poisson, y usar una cola de Poisson para dimensionar la capacidad.",
+          "Usar `statistics.NormalDist` para calcular puntajes z, probabilidades de cola y percentiles, y saber cuándo el modelo normal encaja mal.",
+          "Explicar y demostrar la ley de los grandes números con simulaciones con semilla, incluida la tasa `1/sqrt(n)` del error de Monte Carlo.",
+          "Simular el teorema central del límite y predecir la dispersión de una media muestral como `sigma / sqrt(n)`."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Random variables, expected value and variance (Statistics for CS: Probability Foundations)",
+          "Combinations `C(n, k)` and factorials (Discrete Math: Combinatorics and Discrete Probability)",
+          "Text histograms and reading a distribution's shape (Data Analysis: Telling the Story)"
+        ],
+        "es": [
+          "Variables aleatorias, valor esperado y varianza (Estadística para computación: Fundamentos de probabilidad)",
+          "Combinaciones `C(n, k)` y factoriales (Matemáticas discretas: Combinatoria y probabilidad discreta)",
+          "Histogramas de texto y lectura de la forma de una distribución (Análisis de datos: Contar la historia)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Binomial: successes in `n` independent trials with the same `p`; mean `np`, variance `np(1 - p)`.",
+          "Geometric: trials until the first success, mean `1/p`, memoryless. Poisson: counts of rare independent events, mean = variance = `lambda`.",
+          "`NormalDist(mu, sigma)` gives `cdf`, `inv_cdf` and z-scores; about 68/95/99.7% of the mass lies within 1/2/3 SDs.",
+          "Law of large numbers: sample averages converge to the expected value, with error shrinking like `1/sqrt(n)`.",
+          "Central limit theorem: the mean of `n` independent draws is approximately normal with SD `sigma / sqrt(n)`, whatever the shape of the data."
+        ],
+        "es": [
+          "Binomial: éxitos en `n` ensayos independientes con la misma `p`; media `np`, varianza `np(1 - p)`.",
+          "Geométrica: ensayos hasta el primer éxito, media `1/p`, sin memoria. Poisson: conteos de eventos raros e independientes, media = varianza = `lambda`.",
+          "`NormalDist(mu, sigma)` da `cdf`, `inv_cdf` y puntajes z; cerca del 68/95/99.7% de la masa queda a 1/2/3 desviaciones.",
+          "Ley de los grandes números: los promedios muestrales convergen al valor esperado, con un error que baja como `1/sqrt(n)`.",
+          "Teorema central del límite: la media de `n` extracciones independientes es aproximadamente normal con desviación `sigma / sqrt(n)`, sea cual sea la forma de los datos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Applying the binomial or Poisson model when events are not independent, such as bursty traffic or correlated failures.",
+          "Sizing capacity from the mean arrival rate instead of from a high percentile of the distribution.",
+          "Treating raw latencies as normal and computing p99 with `inv_cdf` instead of measuring it.",
+          "Believing the law of large numbers balances out streaks (gambler's fallacy), or that the CLT makes individual values normal."
+        ],
+        "es": [
+          "Aplicar el modelo binomial o de Poisson cuando los eventos no son independientes, como el tráfico en ráfagas o las fallas correlacionadas.",
+          "Dimensionar la capacidad con la tasa media de llegadas en lugar de con un percentil alto de la distribución.",
+          "Tratar las latencias crudas como normales y calcular el p99 con `inv_cdf` en vez de medirlo.",
+          "Creer que la ley de los grandes números compensa las rachas (falacia del jugador), o que el teorema central del límite vuelve normales los valores individuales."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write `binom_pmf(k, n, p)` and check that the probabilities for `k = 0..n` add up to 1 for a few values of `n` and `p`.",
+          "Core: a service receives on average 3.5 errors per minute. Using a Poisson model, compute the probability of a minute with 8 or more errors and choose an alert threshold that fires in fewer than 1% of normal minutes.",
+          "Core: with `NormalDist(200, 30)`, find the latency budget that 99.9% of requests meet, then compare it with the 99.9th percentile of 10,000 seeded exponential latencies with the same mean. What does the gap tell you?",
+          "Stretch: repeat the CLT simulation with a distribution where 1% of requests take 5 seconds. How large must `n` be before the histogram of means looks symmetric?"
+        ],
+        "es": [
+          "Calentamiento: escribe `binom_pmf(k, n, p)` y comprueba que las probabilidades para `k = 0..n` suman 1 para varios valores de `n` y `p`.",
+          "Núcleo: un servicio recibe en promedio 3.5 errores por minuto. Con un modelo de Poisson, calcula la probabilidad de un minuto con 8 o más errores y elige un umbral de alerta que se dispare en menos del 1% de los minutos normales.",
+          "Núcleo: con `NormalDist(200, 30)`, encuentra el presupuesto de latencia que cumple el 99.9% de las peticiones y compáralo con el percentil 99.9 de 10,000 latencias exponenciales con semilla y la misma media. ¿Qué te dice la diferencia?",
+          "Extensión: repite la simulación del teorema central del límite con una distribución en la que el 1% de las peticiones tarda 5 segundos. ¿Qué tan grande debe ser `n` para que el histograma de las medias se vea simétrico?"
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is the Poisson distribution a reasonable model for requests per second, and when would it underestimate the risk of overload?",
+          "A compare-and-swap has failed four times in a row. Is it more likely to succeed on the next attempt? Explain with the geometric distribution.",
+          "Raw latencies are skewed, yet we use the normal distribution for confidence intervals of the mean latency. Why is that justified?"
+        ],
+        "es": [
+          "¿Por qué la distribución de Poisson es un modelo razonable para las peticiones por segundo, y cuándo subestimaría el riesgo de saturación?",
+          "Un compare-and-swap ha fallado cuatro veces seguidas. ¿Es más probable que tenga éxito en el siguiente intento? Explícalo con la distribución geométrica.",
+          "Las latencias crudas son asimétricas y aun así usamos la distribución normal para los intervalos de confianza de la latencia media. ¿Por qué está justificado?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Bernoulli and Binomial",
+            "es": "Bernoulli y binomial"
+          },
+          "definition": {
+            "en": "A Bernoulli variable is 1 with probability `p` and 0 otherwise. The binomial counts successes in `n` independent Bernoulli trials: `P(X = k) = C(n, k) p^k (1 - p)^(n - k)`, with mean `np` and variance `np(1 - p)`.",
+            "es": "Una variable de Bernoulli vale 1 con probabilidad `p` y 0 en otro caso. La binomial cuenta los éxitos en `n` ensayos de Bernoulli independientes: `P(X = k) = C(n, k) p^k (1 - p)^(n - k)`, con media `np` y varianza `np(1 - p)`."
+          }
+        },
+        {
+          "term": {
+            "en": "Geometric and Poisson",
+            "es": "Geométrica y Poisson"
+          },
+          "definition": {
+            "en": "The geometric distribution counts trials until the first success, `P(T = k) = (1 - p)^(k - 1) p`, mean `1/p`, and is memoryless. The Poisson distribution counts events in a fixed interval, `P(X = k) = e^(-lambda) lambda^k / k!`, with mean and variance `lambda`.",
+            "es": "La distribución geométrica cuenta los ensayos hasta el primer éxito, `P(T = k) = (1 - p)^(k - 1) p`, con media `1/p`, y no tiene memoria. La distribución de Poisson cuenta eventos en un intervalo fijo, `P(X = k) = e^(-lambda) lambda^k / k!`, con media y varianza `lambda`."
+          }
+        },
+        {
+          "term": {
+            "en": "Uniform and Normal",
+            "es": "Uniforme y normal"
+          },
+          "definition": {
+            "en": "The uniform distribution gives equal density to every value in an interval; on [0, 1) it has mean 1/2 and variance 1/12. The normal distribution `N(mu, sigma)` is the symmetric bell curve; a z-score `(x - mu) / sigma` measures distance from the mean in SDs.",
+            "es": "La distribución uniforme da la misma densidad a cada valor de un intervalo; en [0, 1) tiene media 1/2 y varianza 1/12. La distribución normal `N(mu, sigma)` es la campana simétrica; un puntaje z `(x - mu) / sigma` mide la distancia a la media en desviaciones estándar."
+          }
+        },
+        {
+          "term": {
+            "en": "Law of Large Numbers",
+            "es": "Ley de los grandes números"
+          },
+          "definition": {
+            "en": "As the number of independent draws grows, their average converges to the expected value. It justifies Monte Carlo simulation and repeated measurements; the typical error shrinks like `1/sqrt(n)`.",
+            "es": "A medida que crece el número de extracciones independientes, su promedio converge al valor esperado. Justifica la simulación de Monte Carlo y las mediciones repetidas; el error típico baja como `1/sqrt(n)`."
+          }
+        },
+        {
+          "term": {
+            "en": "Central Limit Theorem",
+            "es": "Teorema central del límite"
+          },
+          "definition": {
+            "en": "The mean of `n` independent, identically distributed values with finite variance is approximately normal for large `n`, with mean `mu` and standard deviation `sigma / sqrt(n)`, regardless of the shape of the original distribution.",
+            "es": "La media de `n` valores independientes e idénticamente distribuidos con varianza finita es aproximadamente normal para `n` grande, con media `mu` y desviación estándar `sigma / sqrt(n)`, sin importar la forma de la distribución original."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Python docs: statistics.NormalDist",
+            "es": "Documentación de Python: statistics.NormalDist"
+          },
+          "url": "https://docs.python.org/3/library/statistics.html#normaldist-objects"
+        },
+        {
+          "label": {
+            "en": "OpenIntro Statistics (free textbook), Chapter 4: Distributions of random variables",
+            "es": "OpenIntro Statistics (libro gratuito), capítulo 4: Distribuciones de variables aleatorias (en inglés)"
+          },
+          "url": "https://www.openintro.org/book/os/"
+        },
+        {
+          "label": {
+            "en": "Seeing Theory (Brown University): Probability Distributions",
+            "es": "Seeing Theory (Universidad Brown): Distribuciones de probabilidad (en inglés)"
+          },
+          "url": "https://seeing-theory.brown.edu/probability-distributions/index.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Each of 100 packets is lost independently with probability 0.02. What are the mean and SD of the number lost?",
+            "es": "Cada uno de 100 paquetes se pierde de forma independiente con probabilidad 0.02. ¿Cuáles son la media y la desviación estándar del número de paquetes perdidos?"
+          },
+          "options": {
+            "en": [
+              "Mean 2, SD 1.4",
+              "Mean 2, SD 2",
+              "Mean 0.02, SD 0.14",
+              "Mean 2, SD 0.98"
+            ],
+            "es": [
+              "Media 2, desviación 1.4",
+              "Media 2, desviación 2",
+              "Media 0.02, desviación 0.14",
+              "Media 2, desviación 0.98"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Binomial: mean `np = 2`, variance `np(1 - p) = 1.96`, so the SD is `sqrt(1.96) = 1.4`. The SD is the square root of the variance, not the variance itself.",
+            "es": "Binomial: media `np = 2`, varianza `np(1 - p) = 1.96`, así que la desviación es `sqrt(1.96) = 1.4`. La desviación es la raíz de la varianza, no la varianza misma."
+          }
+        },
+        {
+          "question": {
+            "en": "A retry succeeds with probability 0.25 on each independent attempt. How many attempts do you expect, including the successful one?",
+            "es": "Un reintento tiene éxito con probabilidad 0.25 en cada intento independiente. ¿Cuántos intentos esperas, incluido el exitoso?"
+          },
+          "options": {
+            "en": [
+              "2",
+              "3",
+              "4",
+              "Depends on how many failures already happened"
+            ],
+            "es": [
+              "2",
+              "3",
+              "4",
+              "Depende de cuántos fracasos ya ocurrieron"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The number of attempts is geometric with mean `1/p = 4`. Because the geometric distribution is memoryless, past failures do not change the expected number of further attempts.",
+            "es": "El número de intentos es geométrico con media `1/p = 4`. Como la distribución geométrica no tiene memoria, los fracasos pasados no cambian el número esperado de intentos restantes."
+          }
+        },
+        {
+          "question": {
+            "en": "Requests follow a Poisson distribution with an average of 8 per second. What is the variance of the count per second?",
+            "es": "Las peticiones siguen una distribución de Poisson con un promedio de 8 por segundo. ¿Cuál es la varianza del conteo por segundo?"
+          },
+          "options": {
+            "en": [
+              "`sqrt(8)`",
+              "8",
+              "64",
+              "It cannot be known from the mean"
+            ],
+            "es": [
+              "`sqrt(8)`",
+              "8",
+              "64",
+              "No se puede saber a partir de la media"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A Poisson distribution has mean = variance = `lambda`, so the variance is 8 and the SD is `sqrt(8) ≈ 2.83`. Real traffic with variance far above its mean is a sign that the Poisson model does not fit.",
+            "es": "Una distribución de Poisson tiene media = varianza = `lambda`, así que la varianza es 8 y la desviación es `sqrt(8) ≈ 2.83`. Un tráfico real con varianza muy superior a su media es señal de que el modelo de Poisson no encaja."
+          }
+        },
+        {
+          "question": {
+            "en": "With `rt = NormalDist(200, 30)`, what does `rt.inv_cdf(0.95)` return?",
+            "es": "Con `rt = NormalDist(200, 30)`, ¿qué devuelve `rt.inv_cdf(0.95)`?"
+          },
+          "options": {
+            "en": [
+              "The probability that a request takes 0.95 ms",
+              "The latency that 95% of requests are below, about 249 ms",
+              "The z-score of 0.95",
+              "The fraction of requests within 2 SDs"
+            ],
+            "es": [
+              "La probabilidad de que una petición tarde 0.95 ms",
+              "La latencia por debajo de la cual queda el 95% de las peticiones, unos 249 ms",
+              "El puntaje z de 0.95",
+              "La fracción de peticiones a menos de 2 desviaciones"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`inv_cdf(q)` is the inverse of the cumulative distribution: it returns the value with area `q` to its left, the 95th percentile. Here that is `200 + 1.645 * 30 ≈ 249.3` ms.",
+            "es": "`inv_cdf(q)` es la inversa de la distribución acumulada: devuelve el valor que deja un área `q` a su izquierda, el percentil 95. Aquí es `200 + 1.645 * 30 ≈ 249.3` ms."
+          }
+        },
+        {
+          "question": {
+            "en": "A Monte Carlo estimate with 10,000 samples has a typical error of 0.02. Roughly how many samples do you need for an error of 0.002?",
+            "es": "Una estimación de Monte Carlo con 10,000 muestras tiene un error típico de 0.02. ¿Aproximadamente cuántas muestras necesitas para un error de 0.002?"
+          },
+          "options": {
+            "en": [
+              "100,000",
+              "1,000,000",
+              "20,000",
+              "10,000,000,000"
+            ],
+            "es": [
+              "100,000",
+              "1,000,000",
+              "20,000",
+              "10,000,000,000"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The error shrinks like `1/sqrt(n)`. Ten times less error needs `10^2 = 100` times more samples: 1,000,000.",
+            "es": "El error baja como `1/sqrt(n)`. Diez veces menos error requiere `10^2 = 100` veces más muestras: 1,000,000."
+          }
+        },
+        {
+          "question": {
+            "en": "Single request latencies have SD 100 ms and are strongly skewed. What can you say about the mean of 25 independent requests?",
+            "es": "Las latencias de peticiones individuales tienen desviación de 100 ms y son muy asimétricas. ¿Qué puedes decir de la media de 25 peticiones independientes?"
+          },
+          "options": {
+            "en": [
+              "It is skewed with SD 100 ms",
+              "It is approximately normal with SD 20 ms",
+              "It is approximately normal with SD 4 ms",
+              "It is exactly normal with SD 100 ms"
+            ],
+            "es": [
+              "Es asimétrica con desviación de 100 ms",
+              "Es aproximadamente normal con desviación de 20 ms",
+              "Es aproximadamente normal con desviación de 4 ms",
+              "Es exactamente normal con desviación de 100 ms"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "By the central limit theorem the mean is approximately normal, and its SD is `sigma / sqrt(n) = 100 / 5 = 20` ms. Dividing by `n` instead of `sqrt(n)` would give the wrong 4 ms.",
+            "es": "Por el teorema central del límite la media es aproximadamente normal, y su desviación es `sigma / sqrt(n) = 100 / 5 = 20` ms. Dividir entre `n` en lugar de `sqrt(n)` daría los 4 ms incorrectos."
+          }
+        }
+      ]
+    },
+    "st-inference": {
+      "minutes": 115,
+      "prerequisites": [
+        "st-distributions"
+      ],
+      "whyItMatters": {
+        "en": "You almost never see the whole population: you time a function a few dozen times, survey some users, evaluate a model on a test set. Estimation is the discipline of saying how much those numbers tell you about the truth, and confidence intervals are how you report it. A benchmark that says \"15.5 ms ± 1.3\" or a model card that says \"accuracy 87% (85% to 89%)\" lets readers decide whether a difference is real. This module shows where uncertainty comes from, how to quantify it with formulas and with the bootstrap, and how to plan how much data you need.",
+        "es": "Casi nunca ves a toda la población: mides una función unas docenas de veces, encuestas a algunos usuarios, evalúas un modelo en un conjunto de prueba. La estimación es la disciplina de decir cuánto te dicen esos números sobre la verdad, y los intervalos de confianza son la forma de reportarlo. Un benchmark que dice \"15.5 ms ± 1.3\" o una ficha de modelo que dice \"exactitud 87% (85% a 89%)\" permite a los lectores decidir si una diferencia es real. Este módulo muestra de dónde viene la incertidumbre, cómo cuantificarla con fórmulas y con el bootstrap, y cómo planear cuántos datos necesitas."
+      },
+      "objectives": {
+        "en": [
+          "Distinguish sampling variability from bias, and identify self-selection, convenience and survivorship bias in software measurements.",
+          "Compute the standard error of a mean and explain the difference between the SD of the data and the SE of the mean.",
+          "Build and correctly interpret normal-based confidence intervals for means and proportions, and check coverage by simulation.",
+          "Compute percentile bootstrap intervals for medians, percentiles and other statistics with a seeded `random.Random`.",
+          "Plan sample sizes for a target margin of error for benchmarks and ML test sets."
+        ],
+        "es": [
+          "Distinguir la variabilidad muestral del sesgo, e identificar el sesgo de autoselección, de conveniencia y de supervivencia en mediciones de software.",
+          "Calcular el error estándar de una media y explicar la diferencia entre la desviación de los datos y el error estándar de la media.",
+          "Construir e interpretar correctamente intervalos de confianza basados en la normal para medias y proporciones, y comprobar su cobertura con simulación.",
+          "Calcular intervalos bootstrap de percentiles para medianas, percentiles y otros estadísticos con un `random.Random` con semilla.",
+          "Planear tamaños de muestra para un margen de error objetivo en benchmarks y conjuntos de prueba de modelos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The normal distribution, `NormalDist` and the central limit theorem (Statistics for CS: Distributions)",
+          "Sample mean, median, percentiles and `statistics.stdev` (Data Analysis: Summarising Data)",
+          "Seeded simulation with `random.Random`, `sample` and `choices`"
+        ],
+        "es": [
+          "La distribución normal, `NormalDist` y el teorema central del límite (Estadística para computación: Distribuciones)",
+          "Media muestral, mediana, percentiles y `statistics.stdev` (Análisis de datos: Resumir datos)",
+          "Simulación con semilla usando `random.Random`, `sample` y `choices`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Random sampling gives estimates that are right on average; bias is a systematic error that more data does not fix.",
+          "The standard error `s / sqrt(n)` measures the precision of the mean; the SD measures the spread of individual values.",
+          "A 95% CI is `estimate ± 1.96 SE`. The 95% describes the long-run hit rate of the method, not the chance that this interval is right.",
+          "The bootstrap resamples the data with replacement to get intervals for any statistic, such as the median or p90.",
+          "Required sample size grows with the square of the precision: halving the margin needs four times the data."
+        ],
+        "es": [
+          "El muestreo aleatorio da estimaciones que aciertan en promedio; el sesgo es un error sistemático que más datos no corrigen.",
+          "El error estándar `s / sqrt(n)` mide la precisión de la media; la desviación estándar mide la dispersión de los valores individuales.",
+          "Un intervalo de confianza del 95% es `estimación ± 1.96 SE`. El 95% describe la tasa de acierto a largo plazo del método, no la probabilidad de que este intervalo sea correcto.",
+          "El bootstrap remuestrea los datos con reemplazo para obtener intervalos de cualquier estadístico, como la mediana o el p90.",
+          "El tamaño de muestra necesario crece con el cuadrado de la precisión: reducir el margen a la mitad requiere cuatro veces más datos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Trusting a large but self-selected sample (opt-in telemetry, in-app surveys) as if it were random.",
+          "Drawing error bars with the SD of the data when the claim is about the mean.",
+          "Saying there is a 95% probability that the parameter is inside a specific computed interval.",
+          "Reporting high percentiles such as p99 from a few dozen measurements without an interval."
+        ],
+        "es": [
+          "Confiar en una muestra grande pero autoseleccionada (telemetría opcional, encuestas dentro de la app) como si fuera aleatoria.",
+          "Dibujar barras de error con la desviación de los datos cuando la afirmación es sobre la media.",
+          "Decir que hay un 95% de probabilidad de que el parámetro esté dentro de un intervalo concreto ya calculado.",
+          "Reportar percentiles altos como el p99 a partir de unas pocas docenas de mediciones sin un intervalo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write `mean_ci(xs, conf)` that returns a rounded `(low, high)` tuple using `NormalDist().inv_cdf` and test it on a seeded sample.",
+          "Core: repeat the coverage experiment for sample sizes 10, 40 and 200. How does the share of intervals that cover the true mean change, and why?",
+          "Core: time a small function of your choice 50 times with seeded synthetic data, then report its median with a 95% bootstrap interval. Does the interval change much with a different seed?",
+          "Stretch: an ML team wants to tell apart two models whose accuracy differs by 1 point. Estimate how many test examples they need, and propose a cheaper alternative such as evaluating both models on the same examples."
+        ],
+        "es": [
+          "Calentamiento: escribe `mean_ci(xs, conf)` que devuelva una tupla `(bajo, alto)` redondeada usando `NormalDist().inv_cdf` y pruébala con una muestra con semilla.",
+          "Núcleo: repite el experimento de cobertura con tamaños de muestra 10, 40 y 200. ¿Cómo cambia la proporción de intervalos que cubren la media verdadera y por qué?",
+          "Núcleo: mide 50 veces una función pequeña de tu elección con datos sintéticos con semilla y reporta su mediana con un intervalo bootstrap del 95%. ¿Cambia mucho el intervalo con otra semilla?",
+          "Extensión: un equipo de aprendizaje automático quiere distinguir dos modelos cuya exactitud difiere en 1 punto. Estima cuántos ejemplos de prueba necesitan y propone una alternativa más barata, como evaluar ambos modelos sobre los mismos ejemplos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does collecting 5,000 responses from an in-app survey not give a better estimate of average usage than 200 responses from a random sample?",
+          "A benchmark reports \"mean 260 ms, SD 36 ms, n = 64\". How precisely do you know the mean, and what interval would you report?",
+          "Explain in your own words what a 95% confidence interval promises and what it does not."
+        ],
+        "es": [
+          "¿Por qué reunir 5,000 respuestas de una encuesta dentro de la app no da una mejor estimación del uso promedio que 200 respuestas de una muestra aleatoria?",
+          "Un benchmark reporta \"media 260 ms, desviación 36 ms, n = 64\". ¿Con qué precisión conoces la media y qué intervalo reportarías?",
+          "Explica con tus palabras qué promete un intervalo de confianza del 95% y qué no promete."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Sampling and Bias",
+            "es": "Muestreo y sesgo"
+          },
+          "definition": {
+            "en": "A sample is a subset of the population used to estimate its properties. In a simple random sample every member has the same chance of selection. Bias is a systematic difference between the estimate and the truth caused by how data was collected, such as self-selection or survivorship.",
+            "es": "Una muestra es un subconjunto de la población que se usa para estimar sus propiedades. En una muestra aleatoria simple cada miembro tiene la misma probabilidad de ser elegido. El sesgo es una diferencia sistemática entre la estimación y la verdad causada por la forma de recolectar los datos, como la autoselección o la supervivencia."
+          }
+        },
+        {
+          "term": {
+            "en": "Sample Mean and Standard Error",
+            "es": "Media muestral y error estándar"
+          },
+          "definition": {
+            "en": "The sample mean estimates the population mean. Its standard error, `sigma / sqrt(n)` (estimated by `s / sqrt(n)`), is the standard deviation of the sample mean across repeated samples and measures how precisely the mean is known.",
+            "es": "La media muestral estima la media de la población. Su error estándar, `sigma / sqrt(n)` (estimado con `s / sqrt(n)`), es la desviación estándar de la media muestral entre muestras repetidas y mide con qué precisión se conoce la media."
+          }
+        },
+        {
+          "term": {
+            "en": "Confidence Intervals",
+            "es": "Intervalos de confianza"
+          },
+          "definition": {
+            "en": "A range `estimate ± z * SE` produced by a procedure that captures the true parameter in a stated fraction of repeated studies (for example 95%, with `z ≈ 1.96`). For a proportion, `SE = sqrt(p(1 - p) / n)`.",
+            "es": "Un rango `estimación ± z * SE` producido por un procedimiento que captura el parámetro verdadero en una fracción declarada de estudios repetidos (por ejemplo 95%, con `z ≈ 1.96`). Para una proporción, `SE = sqrt(p(1 - p) / n)`."
+          }
+        },
+        {
+          "term": {
+            "en": "Bootstrap Intervals",
+            "es": "Intervalos bootstrap"
+          },
+          "definition": {
+            "en": "An interval obtained by resampling the data with replacement many times, computing the statistic on each resample, and taking percentiles (for example the 2.5th and 97.5th) of the resulting values. It works for statistics with no simple SE formula.",
+            "es": "Un intervalo que se obtiene remuestreando los datos con reemplazo muchas veces, calculando el estadístico en cada remuestreo y tomando percentiles (por ejemplo el 2.5 y el 97.5) de los valores resultantes. Funciona con estadísticos que no tienen una fórmula sencilla de error estándar."
+          }
+        },
+        {
+          "term": {
+            "en": "Sample Size Planning",
+            "es": "Planificación del tamaño de muestra"
+          },
+          "definition": {
+            "en": "Choosing `n` before collecting data so that the margin of error meets a target: `n = (z * sigma / E)^2` for a mean and `n = z^2 p (1 - p) / E^2` for a proportion, rounded up.",
+            "es": "Elegir `n` antes de recolectar datos para que el margen de error cumpla un objetivo: `n = (z * sigma / E)^2` para una media y `n = z^2 p (1 - p) / E^2` para una proporción, redondeado hacia arriba."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OpenIntro Statistics (free textbook), Chapter 5: Foundations for inference",
+            "es": "OpenIntro Statistics (libro gratuito), capítulo 5: Fundamentos de la inferencia (en inglés)"
+          },
+          "url": "https://www.openintro.org/book/os/"
+        },
+        {
+          "label": {
+            "en": "Seeing Theory (Brown University): Frequentist Inference",
+            "es": "Seeing Theory (Universidad Brown): Inferencia frecuentista (en inglés)"
+          },
+          "url": "https://seeing-theory.brown.edu/frequentist-inference/index.html"
+        },
+        {
+          "label": {
+            "en": "Python docs: statistics — Mathematical statistics functions",
+            "es": "Documentación de Python: statistics — Funciones de estadística matemática"
+          },
+          "url": "https://docs.python.org/3/library/statistics.html"
+        },
+        {
+          "label": {
+            "en": "MIT OCW 18.05: Bootstrap confidence intervals (reading)",
+            "es": "MIT OCW 18.05: Intervalos de confianza bootstrap (lectura, en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2014/pages/readings/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "An opt-in telemetry dataset has 2 million users. Why can its average session length still be badly wrong?",
+            "es": "Un conjunto de telemetría opcional tiene 2 millones de usuarios. ¿Por qué su duración media de sesión todavía puede estar muy equivocada?"
+          },
+          "options": {
+            "en": [
+              "Large samples always have large variance",
+              "The users who opt in may differ systematically from those who do not",
+              "The central limit theorem needs at least 10 million points",
+              "Averages are meaningless for session lengths"
+            ],
+            "es": [
+              "Las muestras grandes siempre tienen gran varianza",
+              "Los usuarios que aceptan pueden diferir sistemáticamente de los que no",
+              "El teorema central del límite necesita al menos 10 millones de datos",
+              "Los promedios no tienen sentido para la duración de sesiones"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Self-selection is a bias: it shifts the estimate in a consistent direction, and adding more users from the same process does not remove it. Size reduces variability, not bias.",
+            "es": "La autoselección es un sesgo: mueve la estimación en una dirección constante, y agregar más usuarios del mismo proceso no lo elimina. El tamaño reduce la variabilidad, no el sesgo."
+          }
+        },
+        {
+          "question": {
+            "en": "A sample of 100 timings has SD 20 ms. What is the standard error of the mean?",
+            "es": "Una muestra de 100 tiempos tiene una desviación de 20 ms. ¿Cuál es el error estándar de la media?"
+          },
+          "options": {
+            "en": [
+              "20 ms",
+              "2 ms",
+              "0.2 ms",
+              "200 ms"
+            ],
+            "es": [
+              "20 ms",
+              "2 ms",
+              "0.2 ms",
+              "200 ms"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`SE = s / sqrt(n) = 20 / 10 = 2` ms. The SD describes individual timings; the SE describes the uncertainty of their average.",
+            "es": "`SE = s / sqrt(n) = 20 / 10 = 2` ms. La desviación describe los tiempos individuales; el error estándar describe la incertidumbre de su promedio."
+          }
+        },
+        {
+          "question": {
+            "en": "A 95% CI for mean latency is [14.2, 16.7] ms. Which interpretation is correct?",
+            "es": "Un intervalo de confianza del 95% para la latencia media es [14.2, 16.7] ms. ¿Qué interpretación es correcta?"
+          },
+          "options": {
+            "en": [
+              "95% of requests take between 14.2 and 16.7 ms",
+              "There is a 95% probability that the true mean is in this interval",
+              "The method that produced it captures the true mean in about 95% of repeated studies",
+              "The sample mean is 95% accurate"
+            ],
+            "es": [
+              "El 95% de las peticiones tarda entre 14.2 y 16.7 ms",
+              "Hay un 95% de probabilidad de que la media verdadera esté en este intervalo",
+              "El método que lo produjo captura la media verdadera en cerca del 95% de los estudios repetidos",
+              "La media muestral tiene 95% de exactitud"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Confidence describes the procedure's long-run success rate. The first option confuses the mean with individual requests; the second treats the fixed true mean as random.",
+            "es": "La confianza describe la tasa de éxito a largo plazo del procedimiento. La primera opción confunde la media con las peticiones individuales; la segunda trata como aleatoria la media verdadera, que es fija."
+          }
+        },
+        {
+          "question": {
+            "en": "Why use the bootstrap for the median of response times instead of `median ± 1.96 * s / sqrt(n)`?",
+            "es": "¿Por qué usar el bootstrap para la mediana de los tiempos de respuesta en lugar de `mediana ± 1.96 * s / sqrt(n)`?"
+          },
+          "options": {
+            "en": [
+              "`s / sqrt(n)` is the standard error of the mean, not of the median",
+              "The bootstrap always gives narrower intervals",
+              "The median has no sampling variability",
+              "The bootstrap does not need any data"
+            ],
+            "es": [
+              "`s / sqrt(n)` es el error estándar de la media, no de la mediana",
+              "El bootstrap siempre da intervalos más estrechos",
+              "La mediana no tiene variabilidad muestral",
+              "El bootstrap no necesita datos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The `s / sqrt(n)` formula is specific to the mean. The bootstrap estimates the sampling distribution of any statistic, including the median or p90, by resampling the data.",
+            "es": "La fórmula `s / sqrt(n)` es propia de la media. El bootstrap estima la distribución muestral de cualquier estadístico, incluida la mediana o el p90, remuestreando los datos."
+          }
+        },
+        {
+          "question": {
+            "en": "A pilot gives SD 12 ms. About how many runs give a 95% margin of error of ±1 ms for the mean?",
+            "es": "Una prueba piloto da una desviación de 12 ms. ¿Aproximadamente cuántas ejecuciones dan un margen de error del 95% de ±1 ms para la media?"
+          },
+          "options": {
+            "en": [
+              "24",
+              "144",
+              "554",
+              "1,440"
+            ],
+            "es": [
+              "24",
+              "144",
+              "554",
+              "1,440"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`n = (1.96 * 12 / 1)^2 ≈ 553.2`, rounded up to 554. Forgetting to square gives 24; ignoring the `1.96` gives 144.",
+            "es": "`n = (1.96 * 12 / 1)^2 ≈ 553.2`, redondeado hacia arriba a 554. Olvidar elevar al cuadrado da 24; ignorar el `1.96` da 144."
+          }
+        },
+        {
+          "question": {
+            "en": "You need to halve the margin of error of an estimate. How must the sample size change?",
+            "es": "Necesitas reducir a la mitad el margen de error de una estimación. ¿Cómo debe cambiar el tamaño de muestra?"
+          },
+          "options": {
+            "en": [
+              "Double it",
+              "Multiply it by 4",
+              "Multiply it by sqrt(2)",
+              "It does not depend on n"
+            ],
+            "es": [
+              "Duplicarlo",
+              "Multiplicarlo por 4",
+              "Multiplicarlo por sqrt(2)",
+              "No depende de n"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The margin is proportional to `1 / sqrt(n)`, so halving it needs `sqrt(n)` to double, which means `n` must be four times larger.",
+            "es": "El margen es proporcional a `1 / sqrt(n)`, así que reducirlo a la mitad requiere duplicar `sqrt(n)`, es decir, que `n` sea cuatro veces mayor."
+          }
+        }
+      ]
+    },
+    "st-testing": {
+      "minutes": 120,
+      "prerequisites": [
+        "st-inference"
+      ],
+      "whyItMatters": {
+        "en": "\"Version B converted 6.1% vs 5.0%\", \"the new allocator is 5% faster\", \"model 2 beats model 1 by a point\": every one of these claims needs an answer to the same question, could this be luck? Hypothesis testing gives a disciplined answer, and experiment design makes sure the answer means what you think. Companies run thousands of A/B tests a year, and the common failures (peeking, testing twenty metrics, confusing correlation with causation, underpowered tests) are statistical, not technical. This module teaches you to run, read and question those tests.",
+        "es": "\"La versión B convirtió 6.1% contra 5.0%\", \"el nuevo asignador de memoria es 5% más rápido\", \"el modelo 2 le gana al modelo 1 por un punto\": cada una de estas afirmaciones necesita responder la misma pregunta, ¿podría ser suerte? Las pruebas de hipótesis dan una respuesta disciplinada, y el diseño de experimentos asegura que la respuesta signifique lo que crees. Las empresas corren miles de pruebas A/B al año, y las fallas comunes (espiar resultados, probar veinte métricas, confundir correlación con causalidad, pruebas con poca potencia) son estadísticas, no técnicas. Este módulo te enseña a correr, leer y cuestionar esas pruebas."
+      },
+      "objectives": {
+        "en": [
+          "State null and alternative hypotheses for a software question and compute and correctly interpret a p-value, exactly and by simulation.",
+          "Run an exact or randomised permutation test to compare two sets of benchmark timings.",
+          "Analyse an A/B test of two conversion rates with the two-proportion z-test and report the lift with a confidence interval.",
+          "Explain type I and II errors and power, plan a sample size, and recognise multiple testing, peeking and p-hacking.",
+          "Put a confidence interval on a regression slope and explain why randomisation, not correlation, supports causal claims."
+        ],
+        "es": [
+          "Plantear hipótesis nula y alternativa para una pregunta de software, y calcular e interpretar correctamente un valor p, de forma exacta y por simulación.",
+          "Correr una prueba de permutación exacta o aleatorizada para comparar dos conjuntos de tiempos de benchmark.",
+          "Analizar una prueba A/B de dos tasas de conversión con la prueba z de dos proporciones y reportar el aumento con un intervalo de confianza.",
+          "Explicar los errores de tipo I y II y la potencia, planear un tamaño de muestra y reconocer las comparaciones múltiples, el espiar resultados y el p-hacking.",
+          "Calcular un intervalo de confianza para la pendiente de una regresión y explicar por qué la aleatorización, y no la correlación, respalda afirmaciones causales."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Standard errors and confidence intervals (Statistics for CS: Estimation and Confidence)",
+          "The binomial and normal distributions and `NormalDist` (Statistics for CS: Distributions)",
+          "Correlation and scatter plots (Data Analysis: Telling the Story with Data)"
+        ],
+        "es": [
+          "Errores estándar e intervalos de confianza (Estadística para computación: Estimación y confianza)",
+          "Las distribuciones binomial y normal y `NormalDist` (Estadística para computación: Distribuciones)",
+          "Correlación y diagramas de dispersión (Análisis de datos: Contar la historia con datos)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A p-value is P(data at least this extreme | H0). It is not P(H0 | data), and a large p-value does not prove H0.",
+          "Permutation tests shuffle labels to build the null distribution directly; they suit small, skewed samples such as benchmark timings.",
+          "The two-proportion z-test uses the pooled rate for the test and the unpooled SE for the interval of the lift.",
+          "Alpha is the false positive rate you accept; power is the chance of catching a real effect. Plan n for the smallest effect worth detecting.",
+          "Many metrics, many peeks or many segments inflate false positives; only randomised experiments support causal conclusions."
+        ],
+        "es": [
+          "Un valor p es P(datos al menos así de extremos | H0). No es P(H0 | datos), y un valor p grande no demuestra H0.",
+          "Las pruebas de permutación barajan las etiquetas para construir directamente la distribución nula; sirven para muestras pequeñas y asimétricas como los tiempos de benchmark.",
+          "La prueba z de dos proporciones usa la tasa combinada para la prueba y el error estándar sin combinar para el intervalo del aumento.",
+          "Alfa es la tasa de falsos positivos que aceptas; la potencia es la probabilidad de detectar un efecto real. Planea n para el efecto más pequeño que valga la pena detectar.",
+          "Muchas métricas, muchos vistazos o muchos segmentos inflan los falsos positivos; solo los experimentos aleatorizados respaldan conclusiones causales."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Stopping an A/B test as soon as the dashboard shows p < 0.05.",
+          "Reporting \"significant\" without the size of the effect, so a 0.08-point lift sounds as important as a 2-point one.",
+          "Choosing a one-sided test, a metric or a user segment after looking at the data.",
+          "Concluding causation from observational logs, such as \"users who enabled feature X churned less\"."
+        ],
+        "es": [
+          "Detener una prueba A/B en cuanto el tablero muestra p < 0.05.",
+          "Reportar \"significativo\" sin el tamaño del efecto, de modo que un aumento de 0.08 puntos suena tan importante como uno de 2 puntos.",
+          "Elegir una prueba unilateral, una métrica o un segmento de usuarios después de ver los datos.",
+          "Concluir causalidad a partir de registros observacionales, como \"los usuarios que activaron la función X abandonaron menos\"."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write `binom_p_value(k, n)` for a fair coin, two-sided, and check that 60 of 100 gives about 0.057 and 61 of 100 drops below 0.05.",
+          "Core: time two versions of a small function 8 times each with seeded synthetic noise and run an exact permutation test on the medians instead of the means. Does the conclusion change?",
+          "Core: write `ab_report(ca, na, cb, nb)` that prints the rates, z, the p-value, the lift with a 95% interval and a ship/no-ship decision, and run it on the four experiments in this module.",
+          "Stretch: simulate an A/B test with a real lift from 10% to 11% and estimate the power for n = 1,000, 5,000 and 15,000 per arm. Compare with the sample size formula from the main program."
+        ],
+        "es": [
+          "Calentamiento: escribe `binom_p_value(k, n)` para una moneda justa, bilateral, y comprueba que 60 de 100 da cerca de 0.057 y que 61 de 100 baja de 0.05.",
+          "Núcleo: mide dos versiones de una función pequeña 8 veces cada una con ruido sintético con semilla y corre una prueba de permutación exacta con las medianas en lugar de las medias. ¿Cambia la conclusión?",
+          "Núcleo: escribe `ab_report(ca, na, cb, nb)` que imprima las tasas, z, el valor p, el aumento con un intervalo del 95% y una decisión de lanzar o no, y córrela con los cuatro experimentos de este módulo.",
+          "Extensión: simula una prueba A/B con un aumento real de 10% a 11% y estima la potencia con n = 1,000, 5,000 y 15,000 por grupo. Compárala con la fórmula de tamaño de muestra del programa principal."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A teammate says \"p = 0.03, so there is a 97% chance the new version is better\". What is wrong with that sentence, and what does p = 0.03 actually say?",
+          "Why does checking an A/B test every day and stopping at the first p < 0.05 produce more false positives than 5%?",
+          "Logs show that users who turned on notifications retain 30% better. Why is that not enough to turn notifications on for everyone, and what experiment would settle it?"
+        ],
+        "es": [
+          "Un compañero dice \"p = 0.03, así que hay un 97% de probabilidad de que la versión nueva sea mejor\". ¿Qué está mal en esa frase y qué dice realmente p = 0.03?",
+          "¿Por qué revisar una prueba A/B todos los días y detenerse en el primer p < 0.05 produce más del 5% de falsos positivos?",
+          "Los registros muestran que los usuarios que activaron las notificaciones se quedan un 30% más. ¿Por qué eso no basta para activarlas a todos y qué experimento lo resolvería?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Hypotheses and p-Values",
+            "es": "Hipótesis y valores p"
+          },
+          "definition": {
+            "en": "The null hypothesis H0 is the default claim of no effect or no difference; the alternative H1 is what you want evidence for. The p-value is the probability, computed assuming H0 is true, of a result at least as extreme as the one observed. You reject H0 when the p-value is below a threshold alpha chosen in advance.",
+            "es": "La hipótesis nula H0 es la afirmación por defecto de que no hay efecto ni diferencia; la alternativa H1 es aquello para lo que buscas evidencia. El valor p es la probabilidad, calculada suponiendo que H0 es cierta, de obtener un resultado al menos tan extremo como el observado. Se rechaza H0 cuando el valor p está por debajo de un umbral alfa elegido de antemano."
+          }
+        },
+        {
+          "term": {
+            "en": "Permutation Tests",
+            "es": "Pruebas de permutación"
+          },
+          "definition": {
+            "en": "A permutation test builds the null distribution by reassigning the group labels in every possible way (or many random ways) and recomputing the statistic. The p-value is the share of relabellings that give a statistic at least as extreme as the observed one. It needs no normality assumption.",
+            "es": "Una prueba de permutación construye la distribución nula reasignando las etiquetas de los grupos de todas las formas posibles (o de muchas formas aleatorias) y recalculando el estadístico. El valor p es la proporción de reetiquetados que dan un estadístico al menos tan extremo como el observado. No necesita suponer normalidad."
+          }
+        },
+        {
+          "term": {
+            "en": "A/B Testing Two Proportions",
+            "es": "Pruebas A/B de dos proporciones"
+          },
+          "definition": {
+            "en": "An A/B test randomly assigns users to two versions and compares an outcome such as the conversion rate. The two-proportion z-test computes `z = (p_B - p_A) / SE` with the pooled rate under H0 and gets a p-value from the standard normal distribution.",
+            "es": "Una prueba A/B asigna usuarios al azar a dos versiones y compara un resultado, como la tasa de conversión. La prueba z de dos proporciones calcula `z = (p_B - p_A) / SE` con la tasa combinada bajo H0 y obtiene un valor p de la distribución normal estándar."
+          }
+        },
+        {
+          "term": {
+            "en": "Errors, Power and Multiple Testing",
+            "es": "Errores, potencia y comparaciones múltiples"
+          },
+          "definition": {
+            "en": "A type I error rejects a true null (rate alpha); a type II error fails to reject a false null (rate beta). Power is 1 - beta. Running many tests raises the chance of at least one false positive, which corrections such as Bonferroni (test each at alpha/k) control.",
+            "es": "Un error de tipo I rechaza una hipótesis nula verdadera (tasa alfa); un error de tipo II no rechaza una nula falsa (tasa beta). La potencia es 1 - beta. Correr muchas pruebas aumenta la probabilidad de al menos un falso positivo, lo que controlan correcciones como la de Bonferroni (probar cada una con alfa/k)."
+          }
+        },
+        {
+          "term": {
+            "en": "Regression and Causation",
+            "es": "Regresión y causalidad"
+          },
+          "definition": {
+            "en": "Simple linear regression fits a line `y = a x + b` by least squares and gives a slope with its own standard error. A confounder is a variable that affects both x and y and creates a correlation without causation; random assignment balances confounders and allows causal conclusions.",
+            "es": "La regresión lineal simple ajusta una recta `y = a x + b` por mínimos cuadrados y da una pendiente con su propio error estándar. Un factor de confusión es una variable que afecta tanto a x como a y y crea una correlación sin causalidad; la asignación aleatoria equilibra los factores de confusión y permite conclusiones causales."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OpenIntro Statistics (free textbook), Chapters 5 and 6: Inference for proportions",
+            "es": "OpenIntro Statistics (libro gratuito), capítulos 5 y 6: Inferencia para proporciones (en inglés)"
+          },
+          "url": "https://www.openintro.org/book/os/"
+        },
+        {
+          "label": {
+            "en": "MIT OCW 18.05: Null hypothesis significance testing (readings)",
+            "es": "MIT OCW 18.05: Pruebas de significancia de la hipótesis nula (lecturas, en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2014/pages/readings/"
+        },
+        {
+          "label": {
+            "en": "Python docs: statistics.linear_regression and correlation",
+            "es": "Documentación de Python: statistics.linear_regression y correlation"
+          },
+          "url": "https://docs.python.org/3/library/statistics.html#statistics.linear_regression"
+        },
+        {
+          "label": {
+            "en": "Evan Miller: How Not To Run an A/B Test",
+            "es": "Evan Miller: Cómo no correr una prueba A/B (en inglés)"
+          },
+          "url": "https://www.evanmiller.org/how-not-to-run-an-ab-test.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A test gives p = 0.03. Which statement is correct?",
+            "es": "Una prueba da p = 0.03. ¿Qué afirmación es correcta?"
+          },
+          "options": {
+            "en": [
+              "There is a 3% chance that H0 is true",
+              "If H0 were true, data at least this extreme would occur about 3% of the time",
+              "There is a 97% chance the effect is real",
+              "The effect is large"
+            ],
+            "es": [
+              "Hay un 3% de probabilidad de que H0 sea cierta",
+              "Si H0 fuera cierta, datos al menos así de extremos ocurrirían cerca del 3% de las veces",
+              "Hay un 97% de probabilidad de que el efecto sea real",
+              "El efecto es grande"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The p-value is computed assuming H0, so it describes the data, not the hypothesis. It says nothing about the size of the effect either.",
+            "es": "El valor p se calcula suponiendo H0, así que describe los datos, no la hipótesis. Tampoco dice nada sobre el tamaño del efecto."
+          }
+        },
+        {
+          "question": {
+            "en": "In a permutation test comparing two groups of 6 timings, what exactly is shuffled?",
+            "es": "En una prueba de permutación que compara dos grupos de 6 tiempos, ¿qué es exactamente lo que se baraja?"
+          },
+          "options": {
+            "en": [
+              "The order of the runs inside each group",
+              "The group labels, keeping the 12 timings fixed",
+              "New timings drawn from a normal distribution",
+              "The timings with replacement, as in the bootstrap"
+            ],
+            "es": [
+              "El orden de las ejecuciones dentro de cada grupo",
+              "Las etiquetas de grupo, manteniendo fijos los 12 tiempos",
+              "Tiempos nuevos tomados de una distribución normal",
+              "Los tiempos con reemplazo, como en el bootstrap"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Under H0 the labels do not matter, so every assignment of the 12 observed values to two groups of 6 is equally likely. Reordering inside a group changes nothing, and resampling with replacement is the bootstrap, a different tool.",
+            "es": "Bajo H0 las etiquetas no importan, así que cada asignación de los 12 valores observados a dos grupos de 6 es igual de probable. Reordenar dentro de un grupo no cambia nada, y remuestrear con reemplazo es el bootstrap, otra herramienta."
+          }
+        },
+        {
+          "question": {
+            "en": "A/B test: A converts 100/2000, B converts 130/2000. What pooled rate does the z-test use?",
+            "es": "Prueba A/B: A convierte 100/2000 y B convierte 130/2000. ¿Qué tasa combinada usa la prueba z?"
+          },
+          "options": {
+            "en": [
+              "0.0500",
+              "0.0575",
+              "0.0650",
+              "0.1150"
+            ],
+            "es": [
+              "0.0500",
+              "0.0575",
+              "0.0650",
+              "0.1150"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Pooled rate = (100 + 130) / (2000 + 2000) = 230 / 4000 = 0.0575, the best estimate of the common rate if H0 (no difference) is true.",
+            "es": "Tasa combinada = (100 + 130) / (2000 + 2000) = 230 / 4000 = 0.0575, la mejor estimación de la tasa común si H0 (sin diferencia) es cierta."
+          }
+        },
+        {
+          "question": {
+            "en": "You test 20 independent metrics at alpha = 0.05 and none has a real effect. Roughly how likely is at least one \"significant\" result?",
+            "es": "Pruebas 20 métricas independientes con alfa = 0.05 y ninguna tiene un efecto real. ¿Qué tan probable es, aproximadamente, al menos un resultado \"significativo\"?"
+          },
+          "options": {
+            "en": [
+              "5%",
+              "20%",
+              "64%",
+              "100%"
+            ],
+            "es": [
+              "5%",
+              "20%",
+              "64%",
+              "100%"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "1 - 0.95^20 is about 0.64. Each test has a 5% false positive rate, and the chances add up across tests; Bonferroni would test each at 0.0025.",
+            "es": "1 - 0.95^20 es aproximadamente 0.64. Cada prueba tiene un 5% de falsos positivos y las probabilidades se acumulan entre pruebas; Bonferroni probaría cada una con 0.0025."
+          }
+        },
+        {
+          "question": {
+            "en": "What increases the power of an A/B test, all else equal?",
+            "es": "¿Qué aumenta la potencia de una prueba A/B, si todo lo demás se mantiene igual?"
+          },
+          "options": {
+            "en": [
+              "Fewer users per variant",
+              "A smaller true effect",
+              "More users per variant",
+              "A smaller alpha such as 0.001"
+            ],
+            "es": [
+              "Menos usuarios por variante",
+              "Un efecto verdadero más pequeño",
+              "Más usuarios por variante",
+              "Un alfa más pequeño, como 0.001"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "More data shrinks the standard error, so a real effect stands out more often. A smaller effect or a stricter alpha both reduce power.",
+            "es": "Más datos reducen el error estándar, así que un efecto real destaca con más frecuencia. Un efecto más pequeño o un alfa más estricto reducen la potencia."
+          }
+        },
+        {
+          "question": {
+            "en": "Users who enabled dark mode retain better than those who did not. What is the best next step to learn whether dark mode causes retention?",
+            "es": "Los usuarios que activaron el modo oscuro se quedan más que los que no. ¿Cuál es el mejor siguiente paso para saber si el modo oscuro causa la retención?"
+          },
+          "options": {
+            "en": [
+              "Compute the correlation with more decimals",
+              "Enable dark mode by default for a randomly chosen half of new users and compare",
+              "Survey dark-mode users about why they stay",
+              "Fit a regression line to the logs"
+            ],
+            "es": [
+              "Calcular la correlación con más decimales",
+              "Activar el modo oscuro por defecto para una mitad elegida al azar de los usuarios nuevos y comparar",
+              "Encuestar a los usuarios de modo oscuro sobre por qué se quedan",
+              "Ajustar una recta de regresión a los registros"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Only random assignment balances confounders such as being a power user. Any analysis of the same observational logs keeps the confounding.",
+            "es": "Solo la asignación aleatoria equilibra factores de confusión como ser usuario intensivo. Cualquier análisis de los mismos registros observacionales conserva la confusión."
           }
         }
       ]

@@ -23,7 +23,8 @@
   "interview-prep",
   "os",
   "architecture",
-  "linear-algebra"
+  "linear-algebra",
+  "statistics"
  ],
  "sequence": [
   "python-first-programs",
@@ -149,7 +150,11 @@
   "la-vectors",
   "la-matrices",
   "la-systems",
-  "la-applications"
+  "la-applications",
+  "st-probability",
+  "st-distributions",
+  "st-inference",
+  "st-testing"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -275,7 +280,11 @@
   "la-vectors": "linear-algebra",
   "la-matrices": "linear-algebra",
   "la-systems": "linear-algebra",
-  "la-applications": "linear-algebra"
+  "la-applications": "linear-algebra",
+  "st-probability": "statistics",
+  "st-distributions": "statistics",
+  "st-inference": "statistics",
+  "st-testing": "statistics"
  },
  "modules": [
   {
@@ -2379,6 +2388,74 @@
    "es": {
     "title": "Vectores propios y aplicaciones",
     "description": "Las direcciones que una matriz solo estira: valores y vectores propios de matrices de 2×2 a mano, la iteración de potencias para encontrar el dominante, PageRank como vector propio de una matriz de enlaces, el cambio de base, y PCA y la idea de la SVD para reducir dimensiones y comprimir datos."
+   }
+  },
+  {
+   "id": "st-probability",
+   "title": "Probability Foundations",
+   "description": "The probability you need to reason about programs and experiments: sample spaces, events and the addition and complement rules, conditional probability and independence, Bayes' theorem for spam filters and medical tests, random variables and expected value with linearity of expectation, and variance and standard deviation, all checked with exact fractions and seeded simulations in Python.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Sample Spaces and Events",
+    "Conditional Probability and Independence",
+    "Bayes' Theorem",
+    "Random Variables and Expected Value",
+    "Variance and Standard Deviation"
+   ],
+   "es": {
+    "title": "Fundamentos de probabilidad",
+    "description": "La probabilidad que necesitas para razonar sobre programas y experimentos: espacios muestrales, eventos y las reglas de la suma y del complemento, probabilidad condicional e independencia, el teorema de Bayes para filtros de spam y pruebas médicas, variables aleatorias y valor esperado con la linealidad de la esperanza, y varianza y desviación estándar, todo comprobado con fracciones exactas y simulaciones con semilla en Python."
+   }
+  },
+  {
+   "id": "st-distributions",
+   "title": "Distributions",
+   "description": "The handful of distributions that describe most randomness in computing: Bernoulli and binomial counts of successes, geometric waiting times and Poisson arrivals such as requests per second, the uniform and normal distributions with `statistics.NormalDist` and z-scores, and the two theorems that make statistics work, the law of large numbers and the central limit theorem, both simulated.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Bernoulli and Binomial",
+    "Geometric and Poisson",
+    "Uniform and Normal",
+    "Law of Large Numbers",
+    "Central Limit Theorem"
+   ],
+   "es": {
+    "title": "Distribuciones",
+    "description": "El puñado de distribuciones que describe la mayor parte del azar en computación: conteos de éxitos de Bernoulli y binomiales, tiempos de espera geométricos y llegadas de Poisson como las peticiones por segundo, las distribuciones uniforme y normal con `statistics.NormalDist` y los puntajes z, y los dos teoremas que hacen funcionar la estadística, la ley de los grandes números y el teorema central del límite, ambos simulados."
+   }
+  },
+  {
+   "id": "st-inference",
+   "title": "Estimation and Confidence",
+   "description": "From one sample to honest claims about the whole: random sampling and the biases that break it, the sample mean and its standard error, confidence intervals for means and proportions and what \"95%\" really means, bootstrap intervals for medians and percentiles, and planning the sample size before you measure, applied to benchmarks, surveys and ML test sets.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Sampling and Bias",
+    "Sample Mean and Standard Error",
+    "Confidence Intervals",
+    "Bootstrap Intervals",
+    "Sample Size Planning"
+   ],
+   "es": {
+    "title": "Estimación y confianza",
+    "description": "De una muestra a afirmaciones honestas sobre el todo: el muestreo aleatorio y los sesgos que lo arruinan, la media muestral y su error estándar, los intervalos de confianza para medias y proporciones y lo que realmente significa \"95%\", los intervalos bootstrap para medianas y percentiles, y la planificación del tamaño de muestra antes de medir, aplicado a benchmarks, encuestas y conjuntos de prueba de aprendizaje automático."
+   }
+  },
+  {
+   "id": "st-testing",
+   "title": "Hypothesis Testing and Experiments",
+   "description": "Decide whether a difference is real: null and alternative hypotheses and what a p-value does and does not mean, permutation tests for benchmark timings, A/B testing two conversion rates with the two-proportion z-test, type I and II errors, power, multiple testing and peeking, and regression inference with the gap between correlation and causation, all with exact formulas and seeded simulations in Python.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Hypotheses and p-Values",
+    "Permutation Tests",
+    "A/B Testing Two Proportions",
+    "Errors, Power and Multiple Testing",
+    "Regression and Causation"
+   ],
+   "es": {
+    "title": "Pruebas de hipótesis y experimentos",
+    "description": "Decide si una diferencia es real: hipótesis nula y alternativa y lo que un valor p significa y lo que no, pruebas de permutación para tiempos de benchmark, pruebas A/B de dos tasas de conversión con la prueba z de dos proporciones, errores de tipo I y II, potencia, comparaciones múltiples y espiar resultados antes de tiempo, e inferencia en regresión con la diferencia entre correlación y causalidad, todo con fórmulas exactas y simulaciones con semilla en Python."
    }
   }
  ]

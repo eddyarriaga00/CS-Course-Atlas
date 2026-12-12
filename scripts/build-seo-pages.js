@@ -56,7 +56,8 @@ const CATEGORY_ROUTE_MAP = {
     'interview-prep': '/interview-prep',
     os: '/operating-systems',
     architecture: '/computer-architecture',
-    'linear-algebra': '/linear-algebra'
+    'linear-algebra': '/linear-algebra',
+    statistics: '/statistics'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -84,7 +85,8 @@ const CATEGORY_LABEL_MAP = {
     'interview-prep': 'Coding Interview Prep',
     os: 'Operating Systems',
     architecture: 'Computer Architecture',
-    'linear-algebra': 'Linear Algebra for CS'
+    'linear-algebra': 'Linear Algebra for CS',
+    statistics: 'Statistics for CS'
 };
 
 const ROUTE_PAGES = [
@@ -330,6 +332,15 @@ const ROUTE_PAGES = [
         heading: 'Linear Algebra for CS',
         lead: 'Vectors and matrices, from arrows on a grid to PageRank.',
         moduleCategory: 'linear-algebra'
+    },
+    {
+        route: '/statistics',
+        filename: 'statistics.html',
+        title: 'Statistics for CS | CS Course Atlas',
+        description: 'Learn statistics for computer science with runnable Python simulations: probability, conditional probability and Bayes theorem, expected value and variance, binomial, geometric, Poisson and normal distributions, the law of large numbers and central limit theorem, standard error, confidence intervals, the bootstrap, sample size, p-values, permutation tests, A/B testing, power, multiple testing and correlation vs causation.',
+        heading: 'Statistics for CS',
+        lead: 'Probability and experiments for programmers, from hash collisions to A/B tests.',
+        moduleCategory: 'statistics'
     },
     {
         route: '/flashcards',
@@ -596,7 +607,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

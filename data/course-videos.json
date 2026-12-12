@@ -154,6 +154,12 @@
    "type": "playlist",
    "title": "Essence of linear algebra",
    "channel": "3Blue1Brown"
+  },
+  "statistics": {
+   "id": "PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9",
+   "type": "playlist",
+   "title": "Statistics Fundamentals",
+   "channel": "StatQuest with Josh Starmer"
   }
  },
  "modules": {
@@ -5310,6 +5316,166 @@
      "type": "video",
      "title": "StatQuest: Principal Component Analysis (PCA), Step-by-Step",
      "channel": "StatQuest with Josh Starmer"
+    }
+   }
+  },
+  "st-probability": {
+   "series": {
+    "id": "PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9",
+    "type": "playlist",
+    "title": "Statistics Fundamentals",
+    "channel": "StatQuest with Josh Starmer"
+   },
+   "topics": {
+    "Sample Spaces and Events": {
+     "id": "uzkc-qNVoOk",
+     "type": "video",
+     "title": "Probability explained | Independent and dependent events | Probability and Statistics | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "Conditional Probability and Independence": {
+     "id": "_IgyaD7vOOA",
+     "type": "video",
+     "title": "Conditional Probabilities, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Bayes' Theorem": {
+     "id": "HZGCoVF3YvM",
+     "type": "video",
+     "title": "Bayes theorem, the geometry of changing beliefs",
+     "channel": "3Blue1Brown"
+    },
+    "Random Variables and Expected Value": {
+     "id": "KLs_7b7SKi4",
+     "type": "video",
+     "title": "Expected Values, Main Ideas!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Variance and Standard Deviation": {
+     "id": "SzZ6GpcfoQY",
+     "type": "video",
+     "title": "Calculating the Mean, Variance and Standard Deviation, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    }
+   }
+  },
+  "st-distributions": {
+   "series": {
+    "id": "PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9",
+    "type": "playlist",
+    "title": "Statistics Fundamentals",
+    "channel": "StatQuest with Josh Starmer"
+   },
+   "topics": {
+    "Bernoulli and Binomial": {
+     "id": "J8jNoF-K8E8",
+     "type": "video",
+     "title": "The Binomial Distribution and Test, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Geometric and Poisson": {
+     "id": "IVlzp8g1McE",
+     "type": "video",
+     "title": "Geometric random variables introduction | Random variables | AP Statistics | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "Uniform and Normal": {
+     "id": "rzFX5NWojp0",
+     "type": "video",
+     "title": "The Normal Distribution, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Law of Large Numbers": {
+     "id": "VpuN8vCQ--M",
+     "type": "video",
+     "title": "Law of large numbers | Probability and Statistics | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "Central Limit Theorem": {
+     "id": "zeJD6dqJ5lo",
+     "type": "video",
+     "title": "But what is the Central Limit Theorem?",
+     "channel": "3Blue1Brown"
+    }
+   }
+  },
+  "st-inference": {
+   "series": {
+    "id": "PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9",
+    "type": "playlist",
+    "title": "Statistics Fundamentals",
+    "channel": "StatQuest with Josh Starmer"
+   },
+   "topics": {
+    "Sampling and Bias": {
+     "id": "Rf-fIpB4D50",
+     "type": "video",
+     "title": "Sampling Methods and Bias with Surveys: Crash Course Statistics #10",
+     "channel": "CrashCourse"
+    },
+    "Sample Mean and Standard Error": {
+     "id": "XNgt7F6FqDU",
+     "type": "video",
+     "title": "The standard error, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Confidence Intervals": {
+     "id": "TqOeMYtOc1w",
+     "type": "video",
+     "title": "Confidence Intervals, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Bootstrap Intervals": {
+     "id": "Xz0x-8-cgaQ",
+     "type": "video",
+     "title": "Bootstrapping Main Ideas!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Sample Size Planning": {
+     "id": "67zCIqdeXpo",
+     "type": "video",
+     "title": "Sample Size and Effective Sample Size, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    }
+   }
+  },
+  "st-testing": {
+   "series": {
+    "id": "PL8dPuuaLjXtNM_Y-bUAhblSAdWRnmBUcr",
+    "type": "playlist",
+    "title": "Statistics",
+    "channel": "CrashCourse"
+   },
+   "topics": {
+    "Hypotheses and p-Values": {
+     "id": "vemZtEM63GY",
+     "type": "video",
+     "title": "p-values: What they are and how to interpret them",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Permutation Tests": {
+     "id": "uGsf3spCM3Y",
+     "type": "video",
+     "title": "What are Bootstrap and Permutation Tests in Data Science? Easy Explanation for Beginners",
+     "channel": "Emma Ding"
+    },
+    "A/B Testing Two Proportions": {
+     "id": "0oc49DyA3hU",
+     "type": "video",
+     "title": "Hypothesis Testing and The Null Hypothesis, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Errors, Power and Multiple Testing": {
+     "id": "HDCOUXE3HMM",
+     "type": "video",
+     "title": "p-hacking: What it is and how to avoid it!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Regression and Causation": {
+     "id": "GtV-VYdNt_g",
+     "type": "video",
+     "title": "Correlation Doesn't Equal Causation: Crash Course Statistics #8",
+     "channel": "CrashCourse"
     }
    }
   }
