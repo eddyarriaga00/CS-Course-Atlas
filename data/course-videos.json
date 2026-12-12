@@ -172,6 +172,12 @@
    "type": "video",
    "title": "Distributed Systems 1.1: Introduction",
    "channel": "Martin Kleppmann"
+  },
+  "theory": {
+   "id": "PLUl4u3cNGP60_JNv2MmK3wkOt9syvfQWY",
+   "type": "playlist",
+   "title": "MIT 18.404J Theory of Computation, Fall 2020",
+   "channel": "MIT OpenCourseWare"
   }
  },
  "modules": {
@@ -5772,6 +5778,170 @@
      "type": "video",
      "title": "MapReduce - Computerphile",
      "channel": "Computerphile"
+    }
+   }
+  },
+  "toc-automata": {
+   "series": {
+    "id": "PLUl4u3cNGP60_JNv2MmK3wkOt9syvfQWY",
+    "type": "playlist",
+    "title": "MIT 18.404J Theory of Computation, Fall 2020",
+    "channel": "MIT OpenCourseWare",
+    "count": ""
+   },
+   "topics": {
+    "Alphabets, Strings and Languages": {
+     "id": "9syvZr-9xwk",
+     "type": "video",
+     "title": "1. Introduction, Finite Automata, Regular Expressions",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Deterministic Finite Automata": {
+     "id": "40i4PKpM0cI",
+     "type": "video",
+     "title": "Deterministic Finite Automata (Example 1)",
+     "channel": "Neso Academy"
+    },
+    "NFAs and Subset Construction": {
+     "id": "oNsscmUwjMU",
+     "type": "video",
+     "title": "2. Nondeterminism, Closure Properties, Conversion of Regular Expressions to FA",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Regular Expressions and Automata": {
+     "id": "VbR1mGdP99s",
+     "type": "video",
+     "title": "Regex to NFA Conversion Isn't Hard! (Sipser 1.28a)",
+     "channel": "Easy Theory"
+    },
+    "DFA Minimisation": {
+     "id": "gVawxP0G3TE",
+     "type": "video",
+     "title": "DFA Minimization using Partitioning Algorithm",
+     "channel": "Neso Academy"
+    }
+   }
+  },
+  "toc-limits-cfg": {
+   "series": {
+    "id": "IycOPFmEQk8",
+    "type": "video",
+    "title": "5. CF Pumping Lemma, Turing Machines",
+    "channel": "MIT OpenCourseWare",
+    "count": ""
+   },
+   "topics": {
+    "The Pumping Lemma for Regular Languages": {
+     "id": "KAySmSEGc9U",
+     "type": "video",
+     "title": "3. Regular Pumping Lemma, Conversion of FA to Regular Expressions",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Context-Free Grammars and Derivations": {
+     "id": "3rzTRtjUM_I",
+     "type": "video",
+     "title": "Derivations of CFGs",
+     "channel": "Neso Academy"
+    },
+    "Parse Trees and Ambiguity": {
+     "id": "gUaAKAj-rqA",
+     "type": "video",
+     "title": "Ambiguity in CFGs",
+     "channel": "Neso Academy"
+    },
+    "Pushdown Automata": {
+     "id": "m9eHViDPAJQ",
+     "type": "video",
+     "title": "4. Pushdown Automata, Conversion of CFG to PDA and Reverse Conversion",
+     "channel": "MIT OpenCourseWare"
+    },
+    "CYK Parsing and the CFL Pumping Lemma": {
+     "id": "N8d4kkfxM-s",
+     "type": "video",
+     "title": "The CYK Algorithm: How does it work? Dynamic Programming!",
+     "channel": "Easy Theory"
+    }
+   }
+  },
+  "toc-computability": {
+   "series": {
+    "id": "macM_MtS_w4",
+    "type": "video",
+    "title": "Turing & The Halting Problem - Computerphile",
+    "channel": "Computerphile",
+    "count": ""
+   },
+   "topics": {
+    "Turing Machines": {
+     "id": "dNRDvLACg5Q",
+     "type": "video",
+     "title": "Turing Machines Explained - Computerphile",
+     "channel": "Computerphile"
+    },
+    "The Church-Turing Thesis and Variants": {
+     "id": "TTArY7ojshU",
+     "type": "video",
+     "title": "6. TM Variants, Church-Turing Thesis",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Decidable and Recognisable Languages": {
+     "id": "4MgN6uxd4i4",
+     "type": "video",
+     "title": "7. Decision Problems for Automata and Grammars",
+     "channel": "MIT OpenCourseWare"
+    },
+    "The Halting Problem": {
+     "id": "3PzuSPQPEU4",
+     "type": "video",
+     "title": "8. Undecidability",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Reductions and Rice's Theorem": {
+     "id": "N28g_YBXY8Y",
+     "type": "video",
+     "title": "9. Reducibility",
+     "channel": "MIT OpenCourseWare"
+    }
+   }
+  },
+  "toc-complexity": {
+   "series": {
+    "id": "6OPsH8PK7xM",
+    "type": "video",
+    "title": "What P vs NP is actually about",
+    "channel": "Polylog",
+    "count": ""
+   },
+   "topics": {
+    "Time Complexity and P": {
+     "id": "asjAc90L8rE",
+     "type": "video",
+     "title": "12. Time Complexity",
+     "channel": "MIT OpenCourseWare"
+    },
+    "NP and Certificates": {
+     "id": "1VhnDdQsELo",
+     "type": "video",
+     "title": "14. P and NP, SAT, Poly-Time Reducibility",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Polynomial-Time Reductions": {
+     "id": "iZPzBHGDsWI",
+     "type": "video",
+     "title": "15. NP-Completeness",
+     "channel": "MIT OpenCourseWare"
+    },
+    "NP-Completeness: SAT and Cook-Levin": {
+     "id": "6Az1gtDRaAU",
+     "type": "video",
+     "title": "16. Cook-Levin Theorem",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Coping with Hardness": {
+     "id": "OY41QYPI8cw",
+     "type": "video",
+     "title": "P vs. NP - An Introduction",
+     "channel": "Undefined Behavior"
     }
    }
   }

@@ -15642,5 +15642,601 @@
     ]
    ]
   }
+ ],
+ "toc-automata": [
+  {
+   "id": "toc-run-dfa",
+   "title": {
+    "en": "Run a DFA",
+    "es": "Ejecuta un AFD"
+   },
+   "prompt": {
+    "en": "Write `run_dfa(delta, start, accepting, word)` that returns `True` if the DFA accepts `word`. `delta` is a dict mapping `(state, symbol)` to the next state, `accepting` is a set. If a `(state, symbol)` pair is missing from `delta`, the DFA rejects (an implicit dead state). Example: with the 'even number of 0s' DFA, `run_dfa(d, 'e', {'e'}, '0110')` is `True`.",
+    "es": "Escribe `run_dfa(delta, start, accepting, word)` que devuelva `True` si el AFD acepta `word`. `delta` es un diccionario que asigna a cada `(state, symbol)` el siguiente estado y `accepting` es un conjunto. Si falta un par `(state, symbol)` en `delta`, el AFD rechaza (un estado muerto implícito). Ejemplo: con el AFD de «número par de 0», `run_dfa(d, 'e', {'e'}, '0110')` es `True`."
+   },
+   "starter": "def run_dfa(delta, start, accepting, word):\n    state = start\n    # TODO: follow one transition per symbol\n    return state in accepting\n",
+   "solution": "def run_dfa(delta, start, accepting, word):\n    state = start\n    for ch in word:\n        if (state, ch) not in delta:\n            return False\n        state = delta[(state, ch)]\n    return state in accepting\n",
+   "hint": {
+    "en": "Loop over the characters, replacing `state` with `delta[(state, ch)]`. Check for a missing key first and return `False` straight away.",
+    "es": "Recorre los caracteres reemplazando `state` por `delta[(state, ch)]`. Revisa primero si falta la clave y devuelve `False` de inmediato."
+   },
+   "tests": [
+    [
+     "run_dfa({('e','0'):'o',('e','1'):'e',('o','0'):'e',('o','1'):'o'}, 'e', {'e'}, '0110')",
+     "True"
+    ],
+    [
+     "run_dfa({('e','0'):'o',('e','1'):'e',('o','0'):'e',('o','1'):'o'}, 'e', {'e'}, '010')",
+     "True"
+    ],
+    [
+     "run_dfa({('e','0'):'o',('e','1'):'e',('o','0'):'e',('o','1'):'o'}, 'e', {'e'}, '0')",
+     "False"
+    ],
+    [
+     "run_dfa({('s','a'):'t'}, 's', {'t'}, 'aa')",
+     "False"
+    ],
+    [
+     "run_dfa({('s','a'):'t'}, 's', {'s'}, '')",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "toc-nfa-accepts",
+   "title": {
+    "en": "NFA acceptance by tracking state sets",
+    "es": "Aceptación de un AFN siguiendo conjuntos de estados"
+   },
+   "prompt": {
+    "en": "Write `nfa_accepts(delta, start, accepting, word)`. `delta` maps `(state, symbol)` to a set of states, and the symbol `''` means an ε-move. Return `True` if some branch accepts. Track the set of current states and take ε-closures at the start and after every symbol.",
+    "es": "Escribe `nfa_accepts(delta, start, accepting, word)`. `delta` asigna a cada `(state, symbol)` un conjunto de estados, y el símbolo `''` indica un movimiento ε. Devuelve `True` si alguna rama acepta. Lleva el conjunto de estados actuales y calcula las clausuras ε al inicio y después de cada símbolo."
+   },
+   "starter": "def nfa_accepts(delta, start, accepting, word):\n    current = {start}\n    for ch in word:\n        # TODO: this ignores epsilon moves\n        current = {r for q in current for r in delta.get((q, ch), set())}\n    return bool(current & accepting)\n",
+   "solution": "def nfa_accepts(delta, start, accepting, word):\n    def close(states):\n        stack, seen = list(states), set(states)\n        while stack:\n            q = stack.pop()\n            for r in delta.get((q, ''), set()):\n                if r not in seen:\n                    seen.add(r)\n                    stack.append(r)\n        return seen\n    current = close({start})\n    for ch in word:\n        current = close({r for q in current for r in delta.get((q, ch), set())})\n    return bool(current & accepting)\n",
+   "hint": {
+    "en": "Write a helper `close(states)` that repeatedly follows `delta.get((q, ''), set())` with a stack until nothing new appears. Apply it to `{start}` and to every set you compute.",
+    "es": "Escribe una función auxiliar `close(states)` que siga repetidamente `delta.get((q, ''), set())` con una pila hasta que no aparezca nada nuevo. Aplícala a `{start}` y a cada conjunto que calcules."
+   },
+   "tests": [
+    [
+     "nfa_accepts({('a',''):{'b'},('b','x'):{'c'}}, 'a', {'c'}, 'x')",
+     "True"
+    ],
+    [
+     "nfa_accepts({('a',''):{'b'},('b',''):{'c'}}, 'a', {'c'}, '')",
+     "True"
+    ],
+    [
+     "nfa_accepts({('q0','0'):{'q0'},('q0','1'):{'q0','q1'},('q1','0'):{'q2'},('q1','1'):{'q2'}}, 'q0', {'q2'}, '0110')",
+     "True"
+    ],
+    [
+     "nfa_accepts({('q0','0'):{'q0'},('q0','1'):{'q0','q1'},('q1','0'):{'q2'},('q1','1'):{'q2'}}, 'q0', {'q2'}, '0101')",
+     "False"
+    ],
+    [
+     "nfa_accepts({('p','a'):{'q'},('q',''):{'r'},('r','b'):{'s'}}, 'p', {'s'}, 'ab')",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "toc-subset-count",
+   "title": {
+    "en": "Count the subset-construction states",
+    "es": "Cuenta los estados de la construcción de subconjuntos"
+   },
+   "prompt": {
+    "en": "Write `subset_states(delta, start, alphabet)` that runs the subset construction on an NFA without ε-moves (`delta` maps `(state, symbol)` to a set) and returns the number of reachable DFA states, counting the empty set if it is reached.",
+    "es": "Escribe `subset_states(delta, start, alphabet)` que aplique la construcción de subconjuntos a un AFN sin movimientos ε (`delta` asigna a cada `(state, symbol)` un conjunto) y devuelva el número de estados alcanzables del AFD, contando el conjunto vacío si se alcanza."
+   },
+   "starter": "def subset_states(delta, start, alphabet):\n    # TODO: explore sets of states, not single states\n    states = {start}\n    for (q, a), targets in delta.items():\n        states |= targets\n    return len(states)\n",
+   "solution": "def subset_states(delta, start, alphabet):\n    first = frozenset([start])\n    seen, todo = {first}, [first]\n    while todo:\n        S = todo.pop()\n        for a in alphabet:\n            T = frozenset(r for q in S for r in delta.get((q, a), set()))\n            if T not in seen:\n                seen.add(T)\n                todo.append(T)\n    return len(seen)\n",
+   "hint": {
+    "en": "Use `frozenset` so sets of states can live inside a `set`. Start from `frozenset([start])` and explore with a worklist, computing the successor set for each symbol.",
+    "es": "Usa `frozenset` para que los conjuntos de estados puedan guardarse dentro de un `set`. Empieza en `frozenset([start])` y explora con una lista de trabajo, calculando el conjunto sucesor para cada símbolo."
+   },
+   "tests": [
+    [
+     "subset_states({('q0','0'):{'q0'},('q0','1'):{'q0','q1'},('q1','0'):{'q2'},('q1','1'):{'q2'},('q2','0'):{'q3'},('q2','1'):{'q3'}}, 'q0', '01')",
+     "8"
+    ],
+    [
+     "subset_states({('q0','0'):{'q0'},('q0','1'):{'q0','q1'},('q1','0'):{'q2'},('q1','1'):{'q2'}}, 'q0', '01')",
+     "4"
+    ],
+    [
+     "subset_states({('a','x'):{'b'}}, 'a', 'x')",
+     "3"
+    ],
+    [
+     "subset_states({}, 's', 'ab')",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "toc-distinguish",
+   "title": {
+    "en": "Find a distinguishing string",
+    "es": "Encuentra una cadena que distinga"
+   },
+   "prompt": {
+    "en": "Write `distinguish(delta, accepting, p, q, alphabet)` for a total DFA. Return the shortest string `w` (ties broken alphabetically, so search lengths 0, 1, 2, ... in order) such that exactly one of `p` and `q` reaches an accepting state after reading `w`. Return `None` if the states are equivalent. You may assume a distinguishing string, if one exists, has length at most the number of states.",
+    "es": "Escribe `distinguish(delta, accepting, p, q, alphabet)` para un AFD total. Devuelve la cadena `w` más corta (con empates resueltos en orden alfabético, así que busca longitudes 0, 1, 2, ... en orden) tal que exactamente uno de `p` y `q` llegue a un estado de aceptación después de leer `w`. Devuelve `None` si los estados son equivalentes. Puedes suponer que, si existe una cadena que los distingue, su longitud es a lo sumo el número de estados."
+   },
+   "starter": "def distinguish(delta, accepting, p, q, alphabet):\n    # TODO: only checks the empty string\n    if (p in accepting) != (q in accepting):\n        return ''\n    return None\n",
+   "solution": "from itertools import product\n\ndef distinguish(delta, accepting, p, q, alphabet):\n    n = len({s for s, _ in delta})\n    for length in range(n + 1):\n        for letters in product(sorted(alphabet), repeat=length):\n            a, b = p, q\n            for ch in letters:\n                a, b = delta[(a, ch)], delta[(b, ch)]\n            if (a in accepting) != (b in accepting):\n                return ''.join(letters)\n    return None\n",
+   "hint": {
+    "en": "`itertools.product(sorted(alphabet), repeat=k)` yields all strings of length k in alphabetical order. Run both states in lockstep and compare whether each ends in `accepting`.",
+    "es": "`itertools.product(sorted(alphabet), repeat=k)` genera todas las cadenas de longitud k en orden alfabético. Ejecuta ambos estados al mismo tiempo y compara si cada uno termina en `accepting`."
+   },
+   "tests": [
+    [
+     "distinguish({('A','0'):'B',('A','1'):'C',('B','0'):'A',('B','1'):'C',('C','0'):'A',('C','1'):'D',('D','0'):'D',('D','1'):'D'}, {'D'}, 'A', 'C', '01')",
+     "'1'"
+    ],
+    [
+     "distinguish({('A','0'):'B',('A','1'):'C',('B','0'):'A',('B','1'):'C',('C','0'):'A',('C','1'):'D',('D','0'):'D',('D','1'):'D'}, {'D'}, 'A', 'B', '01')",
+     "None"
+    ],
+    [
+     "distinguish({('A','0'):'B',('A','1'):'C',('B','0'):'A',('B','1'):'C',('C','0'):'A',('C','1'):'D',('D','0'):'D',('D','1'):'D'}, {'D'}, 'A', 'D', '01')",
+     "''"
+    ],
+    [
+     "distinguish({('x','a'):'y',('y','a'):'z',('z','a'):'z'}, {'z'}, 'x', 'y', 'a')",
+     "'a'"
+    ]
+   ]
+  }
+ ],
+ "toc-limits-cfg": [
+  {
+   "id": "toc-pump-split",
+   "title": {
+    "en": "Search for a pumping split",
+    "es": "Busca una división para bombear"
+   },
+   "prompt": {
+    "en": "Write `pumpable(s, p, in_lang)` that returns the first split `(x, y, z)` of `s` with `|xy| <= p` and `|y| >= 1` such that `x + y*i + z` satisfies `in_lang` for every `i` in `0..3`, or `None` if no split survives. Try splits in order of increasing `len(x + y)`, and for each length try the shortest `y` first.",
+    "es": "Escribe `pumpable(s, p, in_lang)` que devuelva la primera división `(x, y, z)` de `s` con `|xy| <= p` y `|y| >= 1` tal que `x + y*i + z` cumpla `in_lang` para todo `i` en `0..3`, o `None` si ninguna división resiste. Prueba las divisiones en orden creciente de `len(x + y)` y, para cada longitud, prueba primero la `y` más corta."
+   },
+   "starter": "def pumpable(s, p, in_lang):\n    # TODO: only tries y = first symbol\n    x, y, z = '', s[:1], s[1:]\n    if all(in_lang(x + y * i + z) for i in range(4)):\n        return (x, y, z)\n    return None\n",
+   "solution": "def pumpable(s, p, in_lang):\n    for xy in range(1, min(p, len(s)) + 1):\n        for ylen in range(1, xy + 1):\n            x, y, z = s[:xy - ylen], s[xy - ylen:xy], s[xy:]\n            if all(in_lang(x + y * i + z) for i in range(4)):\n                return (x, y, z)\n    return None\n",
+   "hint": {
+    "en": "Two loops: the length of `xy` from 1 to `p`, and inside it the length of `y` from 1 to that length. Then `x = s[:xy-ylen]`, `y = s[xy-ylen:xy]`, `z = s[xy:]`.",
+    "es": "Dos ciclos: la longitud de `xy` de 1 a `p` y, dentro, la longitud de `y` de 1 hasta esa longitud. Entonces `x = s[:xy-ylen]`, `y = s[xy-ylen:xy]`, `z = s[xy:]`."
+   },
+   "tests": [
+    [
+     "pumpable('0011', 2, lambda w: w == '0' * (len(w) // 2) + '1' * (len(w) // 2))",
+     "None"
+    ],
+    [
+     "pumpable('010101', 2, lambda w: w == '01' * (len(w) // 2))",
+     "('', '01', '0101')"
+    ],
+    [
+     "pumpable('aaaa', 3, lambda w: set(w) <= {'a'})",
+     "('', 'a', 'aaa')"
+    ],
+    [
+     "pumpable('abab', 3, lambda w: len(w) % 2 == 0 and w == 'ab' * (len(w) // 2))",
+     "('', 'ab', 'ab')"
+    ]
+   ]
+  },
+  {
+   "id": "toc-check-derivation",
+   "title": {
+    "en": "Check a CFG derivation",
+    "es": "Verifica una derivación de una GLC"
+   },
+   "prompt": {
+    "en": "Write `is_derivation(grammar, steps)`. `grammar` maps a variable (an uppercase letter) to a list of right-hand sides (strings; `''` is ε). `steps` is a list of strings. Return `True` if `steps[0]` is `'S'` and each string is obtained from the previous one by replacing ONE occurrence of a variable with one of its right-hand sides.",
+    "es": "Escribe `is_derivation(grammar, steps)`. `grammar` asigna a cada variable (una letra mayúscula) una lista de lados derechos (cadenas; `''` es ε). `steps` es una lista de cadenas. Devuelve `True` si `steps[0]` es `'S'` y cada cadena se obtiene de la anterior reemplazando UNA aparición de una variable por uno de sus lados derechos."
+   },
+   "starter": "def is_derivation(grammar, steps):\n    # TODO: only checks the start and the end\n    return steps[0] == 'S' and steps[-1].islower()\n",
+   "solution": "def is_derivation(grammar, steps):\n    if not steps or steps[0] != 'S':\n        return False\n    for before, after in zip(steps, steps[1:]):\n        ok = any(\n            before[:i] + rhs + before[i + 1:] == after\n            for i, ch in enumerate(before) if ch in grammar\n            for rhs in grammar[ch]\n        )\n        if not ok:\n            return False\n    return True\n",
+   "hint": {
+    "en": "For each consecutive pair, try every position `i` holding a variable and every right-hand side `rhs`; the step is valid if `before[:i] + rhs + before[i+1:] == after` for some choice.",
+    "es": "Para cada par consecutivo, prueba cada posición `i` que tenga una variable y cada lado derecho `rhs`; el paso es válido si `before[:i] + rhs + before[i+1:] == after` para alguna elección."
+   },
+   "tests": [
+    [
+     "is_derivation({'S': ['aSb', '']}, ['S', 'aSb', 'aaSbb', 'aabb'])",
+     "True"
+    ],
+    [
+     "is_derivation({'S': ['aSb', '']}, ['S', 'aSb', 'aabb'])",
+     "False"
+    ],
+    [
+     "is_derivation({'S': ['AB'], 'A': ['a'], 'B': ['b']}, ['S', 'AB', 'Ab', 'ab'])",
+     "True"
+    ],
+    [
+     "is_derivation({'S': ['aSb', '']}, ['S', 'ab'])",
+     "False"
+    ],
+    [
+     "is_derivation({'S': ['SS', '(S)', '']}, ['S', 'SS', '(S)S', '()S', '()'])",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "toc-cyk",
+   "title": {
+    "en": "CYK membership",
+    "es": "Pertenencia con CYK"
+   },
+   "prompt": {
+    "en": "Write `cyk(binary, unit, start, w)` for a grammar in Chomsky normal form. `binary` is a list of `(A, B, C)` tuples for rules A → B C, `unit` is a list of `(A, a)` tuples for rules A → a. Return `True` if `w` (non-empty) is generated from `start`.",
+    "es": "Escribe `cyk(binary, unit, start, w)` para una gramática en forma normal de Chomsky. `binary` es una lista de tuplas `(A, B, C)` para las reglas A → B C y `unit` es una lista de tuplas `(A, a)` para las reglas A → a. Devuelve `True` si `w` (no vacía) se genera desde `start`."
+   },
+   "starter": "def cyk(binary, unit, start, w):\n    # TODO: only handles single characters\n    return any(A == start and a == w for A, a in unit)\n",
+   "solution": "def cyk(binary, unit, start, w):\n    n = len(w)\n    T = {}\n    for i, ch in enumerate(w):\n        T[(i, 1)] = {A for A, a in unit if a == ch}\n    for length in range(2, n + 1):\n        for i in range(n - length + 1):\n            cell = set()\n            for s in range(1, length):\n                for A, B, C in binary:\n                    if B in T[(i, s)] and C in T[(i + s, length - s)]:\n                        cell.add(A)\n            T[(i, length)] = cell\n    return start in T[(0, n)]\n",
+   "hint": {
+    "en": "Let `T[(i, l)]` be the set of variables deriving `w[i:i+l]`. Fill length 1 from `unit`, then for each longer length try every split `s` and every binary rule.",
+    "es": "Sea `T[(i, l)]` el conjunto de variables que derivan `w[i:i+l]`. Llena la longitud 1 con `unit` y luego, para cada longitud mayor, prueba cada corte `s` y cada regla binaria."
+   },
+   "tests": [
+    [
+     "cyk([('S','A','X'),('S','A','B'),('X','S','B')], [('A','a'),('B','b')], 'S', 'aabb')",
+     "True"
+    ],
+    [
+     "cyk([('S','A','X'),('S','A','B'),('X','S','B')], [('A','a'),('B','b')], 'S', 'abab')",
+     "False"
+    ],
+    [
+     "cyk([('S','A','X'),('S','A','B'),('X','S','B')], [('A','a'),('B','b')], 'S', 'aaabbb')",
+     "True"
+    ],
+    [
+     "cyk([('S','S','S'),('S','L','R'),('S','L','Y'),('Y','S','R')], [('L','('),('R',')')], 'S', '(()())')",
+     "True"
+    ],
+    [
+     "cyk([('S','S','S'),('S','L','R'),('S','L','Y'),('Y','S','R')], [('L','('),('R',')')], 'S', '())(')",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "toc-pda-balanced",
+   "title": {
+    "en": "A stack machine for two kinds of brackets",
+    "es": "Una máquina con pila para dos tipos de paréntesis"
+   },
+   "prompt": {
+    "en": "Write `pda_accepts(w)` that simulates a deterministic PDA for balanced strings over `()[]`: push on an opening bracket, pop on a closing one if the top matches, reject otherwise, and accept if the stack is empty at the end. Return a tuple `(accepted, max_stack_height)`, where the height is the largest number of brackets on the stack at any moment (count it even if the string is later rejected).",
+    "es": "Escribe `pda_accepts(w)` que simule un autómata de pila determinista para cadenas balanceadas sobre `()[]`: apila con un paréntesis de apertura, desapila con uno de cierre si el tope coincide, rechaza en otro caso y acepta si la pila queda vacía al final. Devuelve una tupla `(accepted, max_stack_height)`, donde la altura es la mayor cantidad de paréntesis en la pila en algún momento (cuéntala aunque la cadena se rechace después)."
+   },
+   "starter": "def pda_accepts(w):\n    # TODO: counting ignores the kind of bracket\n    depth = best = 0\n    for ch in w:\n        depth += 1 if ch in '([' else -1\n        best = max(best, depth)\n    return (depth == 0, best)\n",
+   "solution": "def pda_accepts(w):\n    pairs = {')': '(', ']': '['}\n    stack, best = [], 0\n    for ch in w:\n        if ch in '([':\n            stack.append(ch)\n            best = max(best, len(stack))\n        elif stack and stack[-1] == pairs[ch]:\n            stack.pop()\n        else:\n            return (False, best)\n    return (not stack, best)\n",
+   "hint": {
+    "en": "Use a list as the stack and a dict mapping each closing bracket to its opening partner. Update the maximum right after every push.",
+    "es": "Usa una lista como pila y un diccionario que asigne a cada paréntesis de cierre su pareja de apertura. Actualiza el máximo justo después de cada apilado."
+   },
+   "tests": [
+    [
+     "pda_accepts('([[]])')",
+     "(True, 3)"
+    ],
+    [
+     "pda_accepts('([)]')",
+     "(False, 2)"
+    ],
+    [
+     "pda_accepts('')",
+     "(True, 0)"
+    ],
+    [
+     "pda_accepts('(()')",
+     "(False, 2)"
+    ],
+    [
+     "pda_accepts('][')",
+     "(False, 0)"
+    ]
+   ]
+  }
+ ],
+ "toc-computability": [
+  {
+   "id": "toc-tm-run",
+   "title": {
+    "en": "Run a Turing machine for N steps",
+    "es": "Ejecuta una máquina de Turing durante N pasos"
+   },
+   "prompt": {
+    "en": "Write `run_tm(delta, start, tape, limit)`. `delta` maps `(state, symbol)` to `(write, move, next_state)` with `move` in `'L'`, `'R'`. The blank is `'_'`, the head starts at cell 0 and stays at 0 if it moves left there. Halting states are `'accept'` and `'reject'`; a missing rule means `'reject'`. Return `(result, steps, tape_string)` where `result` is the halting state or `'limit'` after `limit` steps, and `tape_string` is the tape from cell 0 with trailing blanks removed.",
+    "es": "Escribe `run_tm(delta, start, tape, limit)`. `delta` asigna a cada `(state, symbol)` una tupla `(write, move, next_state)` con `move` en `'L'`, `'R'`. El blanco es `'_'`, la cabeza empieza en la celda 0 y se queda en 0 si intenta moverse a la izquierda ahí. Los estados de parada son `'accept'` y `'reject'`; una regla faltante significa `'reject'`. Devuelve `(result, steps, tape_string)` donde `result` es el estado de parada o `'limit'` después de `limit` pasos, y `tape_string` es la cinta desde la celda 0 sin los blancos finales."
+   },
+   "starter": "def run_tm(delta, start, tape, limit):\n    # TODO: never moves the head or writes\n    return ('limit', limit, tape)\n",
+   "solution": "def run_tm(delta, start, tape, limit):\n    cells, head, state, steps = list(tape) or ['_'], 0, start, 0\n    while state not in ('accept', 'reject'):\n        if steps == limit:\n            return ('limit', steps, ''.join(cells).rstrip('_'))\n        key = (state, cells[head])\n        if key not in delta:\n            state = 'reject'\n            break\n        write, move, state = delta[key]\n        cells[head] = write\n        head = head + 1 if move == 'R' else max(head - 1, 0)\n        if head == len(cells):\n            cells.append('_')\n        steps += 1\n    return (state, steps, ''.join(cells).rstrip('_'))\n",
+   "hint": {
+    "en": "Keep the tape as a list and append `'_'` whenever the head moves past the end. Check the step limit at the top of the loop, before applying a rule, and count a missing rule as rejecting without taking a step.",
+    "es": "Guarda la cinta como una lista y agrega `'_'` cada vez que la cabeza pase del final. Revisa el límite de pasos al inicio del ciclo, antes de aplicar una regla, y cuenta una regla faltante como rechazo sin dar un paso."
+   },
+   "tests": [
+    [
+     "run_tm({('s','1'):('0','R','s'),('s','_'):('_','R','accept')}, 's', '111', 100)",
+     "('accept', 4, '000')"
+    ],
+    [
+     "run_tm({('s','a'):('a','R','s')}, 's', 'aab', 100)",
+     "('reject', 2, 'aab')"
+    ],
+    [
+     "run_tm({('s','_'):('x','R','s')}, 's', '', 5)",
+     "('limit', 5, 'xxxxx')"
+    ],
+    [
+     "run_tm({('s','0'):('1','L','t'),('t','1'):('1','R','accept')}, 's', '0', 10)",
+     "('accept', 2, '1')"
+    ]
+   ]
+  },
+  {
+   "id": "toc-binary-increment-tm",
+   "title": {
+    "en": "Design a binary increment table",
+    "es": "Diseña una tabla de incremento binario"
+   },
+   "prompt": {
+    "en": "Return a dict `INC` (build it in a function `increment_table()`) for a Turing machine that adds 1 to a binary number. It starts in state `'right'` on the leftmost digit and must halt in state `'accept'` with the result on the tape. Moves are `'L'`, `'R'` or `'S'` (stay); the blank is `'_'`. The tests run your table with a small simulator that allows negative tape positions and read the tape from its leftmost non-blank cell.",
+    "es": "Devuelve un diccionario `INC` (constrúyelo en una función `increment_table()`) para una máquina de Turing que sume 1 a un número binario. Empieza en el estado `'right'` sobre el dígito de más a la izquierda y debe detenerse en el estado `'accept'` con el resultado en la cinta. Los movimientos son `'L'`, `'R'` o `'S'` (quedarse); el blanco es `'_'`. Las pruebas ejecutan tu tabla con un simulador pequeño que permite posiciones negativas en la cinta y leen la cinta desde su celda no blanca de más a la izquierda."
+   },
+   "starter": "def increment_table():\n    # TODO: this only walks right and accepts at the end\n    return {\n        ('right', '0'): ('0', 'R', 'right'),\n        ('right', '1'): ('1', 'R', 'right'),\n        ('right', '_'): ('_', 'S', 'accept'),\n    }\n\ndef simulate(table, word, limit=1000):\n    tape = dict(enumerate(word))\n    head, state = 0, 'right'\n    for _ in range(limit):\n        if state == 'accept':\n            break\n        write, move, state = table[(state, tape.get(head, '_'))]\n        tape[head] = write\n        head += {'L': -1, 'R': 1, 'S': 0}[move]\n    cells = [p for p, s in tape.items() if s != '_']\n    return state, ''.join(tape.get(p, '_') for p in range(min(cells), max(cells) + 1))\n",
+   "solution": "def increment_table():\n    return {\n        ('right', '0'): ('0', 'R', 'right'),\n        ('right', '1'): ('1', 'R', 'right'),\n        ('right', '_'): ('_', 'L', 'carry'),\n        ('carry', '1'): ('0', 'L', 'carry'),\n        ('carry', '0'): ('1', 'S', 'accept'),\n        ('carry', '_'): ('1', 'S', 'accept'),\n    }\n\ndef simulate(table, word, limit=1000):\n    tape = dict(enumerate(word))\n    head, state = 0, 'right'\n    for _ in range(limit):\n        if state == 'accept':\n            break\n        write, move, state = table[(state, tape.get(head, '_'))]\n        tape[head] = write\n        head += {'L': -1, 'R': 1, 'S': 0}[move]\n    cells = [p for p, s in tape.items() if s != '_']\n    return state, ''.join(tape.get(p, '_') for p in range(min(cells), max(cells) + 1))\n",
+   "hint": {
+    "en": "Walk right to the first blank, step back left into a `'carry'` state, turn 1s into 0s while moving left, and turn the first 0 or blank into 1 before accepting.",
+    "es": "Avanza a la derecha hasta el primer blanco, retrocede a la izquierda a un estado `'carry'`, convierte los 1 en 0 mientras te mueves a la izquierda y convierte el primer 0 o blanco en 1 antes de aceptar."
+   },
+   "tests": [
+    [
+     "simulate(increment_table(), '1011')",
+     "('accept', '1100')"
+    ],
+    [
+     "simulate(increment_table(), '111')",
+     "('accept', '1000')"
+    ],
+    [
+     "simulate(increment_table(), '0')",
+     "('accept', '1')"
+    ],
+    [
+     "simulate(increment_table(), '1000')",
+     "('accept', '1001')"
+    ]
+   ]
+  },
+  {
+   "id": "toc-dovetail",
+   "title": {
+    "en": "Dovetail a recogniser",
+    "es": "Entrelaza un reconocedor"
+   },
+   "prompt": {
+    "en": "Programs are generator functions: each `yield` is one step, and returning ends the run. Write `dovetail(program, max_rounds)`: in round r (1, 2, 3, ...) start `program(r)`, then advance every started run by one step, in increasing order of input. Return `(n, r)` for the first input n whose run finishes and the round r when it happened, or `None` after `max_rounds` rounds.",
+    "es": "Los programas son funciones generadoras: cada `yield` es un paso y terminar la función acaba la ejecución. Escribe `dovetail(program, max_rounds)`: en la ronda r (1, 2, 3, ...) inicia `program(r)` y luego avanza un paso cada ejecución iniciada, en orden creciente de entrada. Devuelve `(n, r)` para la primera entrada n cuya ejecución termine y la ronda r en que ocurrió, o `None` después de `max_rounds` rondas."
+   },
+   "starter": "def dovetail(program, max_rounds):\n    # TODO: each run gets only ONE step and is then forgotten\n    for r in range(1, max_rounds + 1):\n        run = program(r)\n        try:\n            next(run)\n        except StopIteration:\n            return (r, r)\n    return None\n",
+   "solution": "def dovetail(program, max_rounds):\n    runs = {}\n    for r in range(1, max_rounds + 1):\n        runs[r] = program(r)\n        for n in sorted(runs):\n            try:\n                next(runs[n])\n            except StopIteration:\n                return (n, r)\n    return None\n",
+   "hint": {
+    "en": "Keep a dict from input to its generator. Each round, add the new generator and call `next()` on all of them; `StopIteration` means that run halted.",
+    "es": "Guarda un diccionario de cada entrada a su generador. En cada ronda agrega el generador nuevo y llama a `next()` sobre todos; `StopIteration` significa que esa ejecución se detuvo."
+   },
+   "tests": [
+    [
+     "dovetail(lambda n: (_ for _ in iter(int, 1)) if n < 3 else iter(()), 10)",
+     "(3, 3)"
+    ],
+    [
+     "dovetail(lambda n: iter(range(10 - 3 * n)) if n <= 3 else (_ for _ in iter(int, 1)), 10)",
+     "(3, 4)"
+    ],
+    [
+     "dovetail(lambda n: (_ for _ in iter(int, 1)), 20)",
+     "None"
+    ],
+    [
+     "dovetail(lambda n: iter(range(10)) if n == 1 else (_ for _ in iter(int, 1)), 20)",
+     "(1, 11)"
+    ]
+   ]
+  },
+  {
+   "id": "toc-diagonal",
+   "title": {
+    "en": "Build the diagonal row",
+    "es": "Construye la fila diagonal"
+   },
+   "prompt": {
+    "en": "Given a square table `halts` (a list of lists of booleans, where `halts[i][j]` says whether program i halts on input j), write `diagonal(halts)` that returns the row of the diagonal program: it halts on input j exactly when program j does NOT halt on input j. Then write `missing(halts)` that returns `True` if that row differs from every row in the table.",
+    "es": "Dada una tabla cuadrada `halts` (una lista de listas de booleanos, donde `halts[i][j]` indica si el programa i se detiene con la entrada j), escribe `diagonal(halts)` que devuelva la fila del programa diagonal: se detiene con la entrada j exactamente cuando el programa j NO se detiene con la entrada j. Luego escribe `missing(halts)` que devuelva `True` si esa fila difiere de todas las filas de la tabla."
+   },
+   "starter": "def diagonal(halts):\n    # TODO: copies the diagonal instead of flipping it\n    return [halts[i][i] for i in range(len(halts))]\n\ndef missing(halts):\n    return diagonal(halts) not in halts\n",
+   "solution": "def diagonal(halts):\n    return [not halts[i][i] for i in range(len(halts))]\n\ndef missing(halts):\n    return diagonal(halts) not in halts\n",
+   "hint": {
+    "en": "Flip each diagonal entry with `not`. The flipped row disagrees with row i at position i, so it can never equal any row.",
+    "es": "Invierte cada entrada de la diagonal con `not`. La fila invertida no coincide con la fila i en la posición i, así que nunca puede ser igual a ninguna fila."
+   },
+   "tests": [
+    [
+     "diagonal([[True, False], [True, True]])",
+     "[False, False]"
+    ],
+    [
+     "diagonal([[False, False, True], [True, False, True], [True, True, True]])",
+     "[True, True, False]"
+    ],
+    [
+     "missing([[True, False], [False, True]])",
+     "True"
+    ],
+    [
+     "missing([[True]])",
+     "True"
+    ]
+   ]
+  }
+ ],
+ "toc-complexity": [
+  {
+   "id": "toc-verify-sat",
+   "title": {
+    "en": "Verify a SAT certificate",
+    "es": "Verifica un certificado de SAT"
+   },
+   "prompt": {
+    "en": "Write `verify_sat(clauses, assignment)`. A formula in CNF is a list of clauses; each clause is a list of non-zero ints, where `3` means x3 and `-3` means not x3. `assignment` maps variable numbers to booleans. Return `True` if every clause has at least one true literal. If a variable in the formula is missing from the assignment, return `False`.",
+    "es": "Escribe `verify_sat(clauses, assignment)`. Una fórmula en FNC es una lista de cláusulas; cada cláusula es una lista de enteros distintos de cero, donde `3` significa x3 y `-3` significa no x3. `assignment` asigna a cada número de variable un booleano. Devuelve `True` si cada cláusula tiene al menos un literal verdadero. Si una variable de la fórmula falta en la asignación, devuelve `False`."
+   },
+   "starter": "def verify_sat(clauses, assignment):\n    # TODO: checks only the first clause\n    return any(assignment.get(abs(l)) == (l > 0) for l in clauses[0]) if clauses else True\n",
+   "solution": "def verify_sat(clauses, assignment):\n    for clause in clauses:\n        for lit in clause:\n            if abs(lit) not in assignment:\n                return False\n    return all(any(assignment[abs(l)] == (l > 0) for l in clause) for clause in clauses)\n",
+   "hint": {
+    "en": "Literal `l` is true when `assignment[abs(l)] == (l > 0)`. Use `all` over clauses and `any` over literals, after checking that every variable is assigned.",
+    "es": "El literal `l` es verdadero cuando `assignment[abs(l)] == (l > 0)`. Usa `all` sobre las cláusulas y `any` sobre los literales, después de comprobar que todas las variables tienen valor."
+   },
+   "tests": [
+    [
+     "verify_sat([[1, -2], [2, 3], [-1, -3]], {1: True, 2: True, 3: False})",
+     "True"
+    ],
+    [
+     "verify_sat([[1, -2], [2, 3], [-1, -3]], {1: True, 2: False, 3: True})",
+     "False"
+    ],
+    [
+     "verify_sat([[1], [-1]], {1: True})",
+     "False"
+    ],
+    [
+     "verify_sat([[1, 2]], {1: False})",
+     "False"
+    ],
+    [
+     "verify_sat([], {})",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "toc-verify-colouring",
+   "title": {
+    "en": "Verify a 3-colouring",
+    "es": "Verifica un 3-coloreo"
+   },
+   "prompt": {
+    "en": "Write `verify_colouring(n, edges, colours)` for a graph with vertices `0..n-1`. `colours` is a list of length `n` with values in `{0, 1, 2}`. Return `True` if it is a proper 3-colouring: the list has the right length, every colour is 0, 1 or 2, and no edge joins two vertices of the same colour.",
+    "es": "Escribe `verify_colouring(n, edges, colours)` para un grafo con vértices `0..n-1`. `colours` es una lista de longitud `n` con valores en `{0, 1, 2}`. Devuelve `True` si es un 3-coloreo propio: la lista tiene la longitud correcta, cada color es 0, 1 o 2, y ninguna arista une dos vértices del mismo color."
+   },
+   "starter": "def verify_colouring(n, edges, colours):\n    # TODO: forgets to validate the certificate itself\n    return all(colours[a] != colours[b] for a, b in edges)\n",
+   "solution": "def verify_colouring(n, edges, colours):\n    if len(colours) != n or any(c not in (0, 1, 2) for c in colours):\n        return False\n    return all(colours[a] != colours[b] for a, b in edges)\n",
+   "hint": {
+    "en": "First validate the certificate (length and colour range), then check each edge once. The whole check is O(n + m).",
+    "es": "Primero valida el certificado (longitud y rango de colores) y luego revisa cada arista una vez. Toda la comprobación es O(n + m)."
+   },
+   "tests": [
+    [
+     "verify_colouring(3, [(0, 1), (1, 2), (0, 2)], [0, 1, 2])",
+     "True"
+    ],
+    [
+     "verify_colouring(3, [(0, 1), (1, 2), (0, 2)], [0, 1, 1])",
+     "False"
+    ],
+    [
+     "verify_colouring(4, [(0, 1), (2, 3)], [0, 3, 0, 1])",
+     "False"
+    ],
+    [
+     "verify_colouring(4, [(0, 1)], [0, 1, 2])",
+     "False"
+    ],
+    [
+     "verify_colouring(5, [(0, 1), (1, 2), (2, 3), (3, 4), (4, 0)], [0, 1, 0, 1, 2])",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "toc-brute-sat",
+   "title": {
+    "en": "Brute-force SAT",
+    "es": "SAT por fuerza bruta"
+   },
+   "prompt": {
+    "en": "Write `brute_sat(clauses, n)` that tries all 2^n assignments of variables `1..n` in this order: variable 1 is the most significant bit, False before True (so the first assignment is all False, the last is all True). Return the first satisfying assignment as a dict `{var: bool}`, or `None` if the formula is unsatisfiable.",
+    "es": "Escribe `brute_sat(clauses, n)` que pruebe las 2^n asignaciones de las variables `1..n` en este orden: la variable 1 es el bit más significativo, False antes que True (así que la primera asignación es todo False y la última es todo True). Devuelve la primera asignación que satisfaga la fórmula como un diccionario `{var: bool}`, o `None` si la fórmula es insatisfacible."
+   },
+   "starter": "def brute_sat(clauses, n):\n    # TODO: only tries all-False and all-True\n    for value in (False, True):\n        a = {v: value for v in range(1, n + 1)}\n        if all(any(a[abs(l)] == (l > 0) for l in c) for c in clauses):\n            return a\n    return None\n",
+   "solution": "from itertools import product\n\ndef brute_sat(clauses, n):\n    for bits in product([False, True], repeat=n):\n        a = {v: bits[v - 1] for v in range(1, n + 1)}\n        if all(any(a[abs(l)] == (l > 0) for l in c) for c in clauses):\n            return a\n    return None\n",
+   "hint": {
+    "en": "`itertools.product([False, True], repeat=n)` produces the assignments in exactly the required order, with the first position (variable 1) changing slowest.",
+    "es": "`itertools.product([False, True], repeat=n)` produce las asignaciones exactamente en el orden pedido, con la primera posición (variable 1) cambiando más lento."
+   },
+   "tests": [
+    [
+     "brute_sat([[1, -2], [2, 3], [-1, -3]], 3)",
+     "{1: False, 2: False, 3: True}"
+    ],
+    [
+     "brute_sat([[1], [-1]], 1)",
+     "None"
+    ],
+    [
+     "brute_sat([[1, 2], [-1, 2], [1, -2]], 2)",
+     "{1: True, 2: True}"
+    ],
+    [
+     "brute_sat([[-1], [2], [-3]], 3)",
+     "{1: False, 2: True, 3: False}"
+    ]
+   ]
+  },
+  {
+   "id": "toc-indset-to-cover",
+   "title": {
+    "en": "Reduce independent set to vertex cover",
+    "es": "Reduce conjunto independiente a cobertura de vértices"
+   },
+   "prompt": {
+    "en": "Write `reduce(n, edges, k)` that turns an INDEPENDENT-SET instance (graph, k) into a VERTEX-COVER instance `(n, edges, k2)` with the same answer, and `cover_from_indset(n, S)` that converts an independent set `S` into the corresponding vertex cover, returned as a sorted list.",
+    "es": "Escribe `reduce(n, edges, k)` que convierta una instancia de CONJUNTO INDEPENDIENTE (grafo, k) en una instancia de COBERTURA DE VÉRTICES `(n, edges, k2)` con la misma respuesta, y `cover_from_indset(n, S)` que convierta un conjunto independiente `S` en la cobertura de vértices correspondiente, devuelta como una lista ordenada."
+   },
+   "starter": "def reduce(n, edges, k):\n    # TODO: the size is not preserved like this\n    return (n, edges, k)\n\ndef cover_from_indset(n, S):\n    return sorted(S)\n",
+   "solution": "def reduce(n, edges, k):\n    return (n, edges, n - k)\n\ndef cover_from_indset(n, S):\n    return sorted(set(range(n)) - set(S))\n",
+   "hint": {
+    "en": "S is independent exactly when every edge has an endpoint outside S, so the complement V \\ S is a cover of size n − k.",
+    "es": "S es independiente exactamente cuando cada arista tiene un extremo fuera de S, así que el complemento V \\ S es una cobertura de tamaño n − k."
+   },
+   "tests": [
+    [
+     "reduce(5, [(0, 1), (1, 2)], 2)",
+     "(5, [(0, 1), (1, 2)], 3)"
+    ],
+    [
+     "cover_from_indset(5, {0, 2, 4})",
+     "[1, 3]"
+    ],
+    [
+     "cover_from_indset(4, [])",
+     "[0, 1, 2, 3]"
+    ],
+    [
+     "reduce(3, [], 3)",
+     "(3, [], 0)"
+    ]
+   ]
+  }
  ]
 }

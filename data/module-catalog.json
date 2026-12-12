@@ -26,7 +26,8 @@
   "linear-algebra",
   "statistics",
   "compilers",
-  "distributed-systems"
+  "distributed-systems",
+  "theory"
  ],
  "sequence": [
   "python-first-programs",
@@ -164,7 +165,11 @@
   "ds-foundations",
   "ds-replication",
   "ds-consensus",
-  "ds-scale"
+  "ds-scale",
+  "toc-automata",
+  "toc-limits-cfg",
+  "toc-computability",
+  "toc-complexity"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -302,7 +307,11 @@
   "ds-foundations": "distributed-systems",
   "ds-replication": "distributed-systems",
   "ds-consensus": "distributed-systems",
-  "ds-scale": "distributed-systems"
+  "ds-scale": "distributed-systems",
+  "toc-automata": "theory",
+  "toc-limits-cfg": "theory",
+  "toc-computability": "theory",
+  "toc-complexity": "theory"
  },
  "modules": [
   {
@@ -2610,6 +2619,74 @@
    "es": {
     "title": "Construir a gran escala",
     "description": "Reparte datos y trabajo entre muchas máquinas: particionamiento por hash y por rangos, hashing consistente con nodos virtuales y rebalanceo medido, balanceo de carga con round robin, menos conexiones y el poder de dos opciones, colas de mensajes con entrega al menos una vez y deduplicación, y casos de estudio de Dynamo, Kafka y MapReduce."
+   }
+  },
+  {
+   "id": "toc-automata",
+   "title": "Finite Automata and Regular Languages",
+   "description": "The simplest model of computation and everything it can do: alphabets, strings and languages, deterministic finite automata with transition tables and traces, nondeterminism and the subset construction, regular expressions and their equivalence with automata (Thompson's construction and state elimination), and DFA minimisation.",
+   "difficulty": "advanced",
+   "topics": [
+    "Alphabets, Strings and Languages",
+    "Deterministic Finite Automata",
+    "NFAs and Subset Construction",
+    "Regular Expressions and Automata",
+    "DFA Minimisation"
+   ],
+   "es": {
+    "title": "Autómatas finitos y lenguajes regulares",
+    "description": "El modelo de cómputo más simple y todo lo que puede hacer: alfabetos, cadenas y lenguajes, autómatas finitos deterministas con tablas de transición y trazas, el no determinismo y la construcción de subconjuntos, las expresiones regulares y su equivalencia con los autómatas (construcción de Thompson y eliminación de estados), y la minimización de AFD."
+   }
+  },
+  {
+   "id": "toc-limits-cfg",
+   "title": "Beyond Regular: Context-Free Languages",
+   "description": "Where finite automata stop and what comes next: proving languages non-regular with the pumping lemma, context-free grammars and derivations, parse trees and ambiguity, pushdown automata that add a stack, and CYK parsing for grammars in Chomsky normal form, with the pumping lemma for context-free languages.",
+   "difficulty": "advanced",
+   "topics": [
+    "The Pumping Lemma for Regular Languages",
+    "Context-Free Grammars and Derivations",
+    "Parse Trees and Ambiguity",
+    "Pushdown Automata",
+    "CYK Parsing and the CFL Pumping Lemma"
+   ],
+   "es": {
+    "title": "Más allá de lo regular: lenguajes libres de contexto",
+    "description": "Dónde se detienen los autómatas finitos y qué viene después: demostrar que un lenguaje no es regular con el lema de bombeo, gramáticas libres de contexto y derivaciones, árboles de derivación y ambigüedad, autómatas de pila que agregan una pila, y el análisis CYK para gramáticas en forma normal de Chomsky, junto con el lema de bombeo para lenguajes libres de contexto."
+   }
+  },
+  {
+   "id": "toc-computability",
+   "title": "Turing Machines and Computability",
+   "description": "The general model of computation and its limits: Turing machines with tape printouts, the Church-Turing thesis and equivalent variants (multi-tape, nondeterministic), decidable versus recognisable languages, the undecidability of the halting problem by diagonalisation, and reductions as code transformations leading to Rice's theorem.",
+   "difficulty": "advanced",
+   "topics": [
+    "Turing Machines",
+    "The Church-Turing Thesis and Variants",
+    "Decidable and Recognisable Languages",
+    "The Halting Problem",
+    "Reductions and Rice's Theorem"
+   ],
+   "es": {
+    "title": "Máquinas de Turing y computabilidad",
+    "description": "El modelo general de cómputo y sus límites: máquinas de Turing con impresiones de la cinta, la tesis de Church-Turing y variantes equivalentes (varias cintas, no deterministas), lenguajes decidibles frente a reconocibles, la indecidibilidad del problema de la parada por diagonalización, y las reducciones como transformaciones de código que llevan al teorema de Rice."
+   }
+  },
+  {
+   "id": "toc-complexity",
+   "title": "Complexity Theory",
+   "description": "Which solvable problems can be solved efficiently: time complexity and the class P, NP as problems with certificates checkable in polynomial time, polynomial-time reductions, NP-completeness from SAT and the Cook-Levin idea to 3-SAT, independent set and colouring, and practical ways of coping with hardness (approximation, pruning, local search) along with what P vs NP would mean.",
+   "difficulty": "advanced",
+   "topics": [
+    "Time Complexity and P",
+    "NP and Certificates",
+    "Polynomial-Time Reductions",
+    "NP-Completeness: SAT and Cook-Levin",
+    "Coping with Hardness"
+   ],
+   "es": {
+    "title": "Teoría de la complejidad",
+    "description": "Qué problemas resolubles se pueden resolver de forma eficiente: la complejidad temporal y la clase P, NP como los problemas con certificados verificables en tiempo polinomial, las reducciones en tiempo polinomial, la NP-completitud desde SAT y la idea de Cook-Levin hasta 3-SAT, el conjunto independiente y el coloreo, y formas prácticas de lidiar con la dificultad (aproximación, poda, búsqueda local) junto con lo que significaría P vs NP."
    }
   }
  ]

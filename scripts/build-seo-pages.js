@@ -59,7 +59,8 @@ const CATEGORY_ROUTE_MAP = {
     'linear-algebra': '/linear-algebra',
     statistics: '/statistics',
     compilers: '/compilers',
-    'distributed-systems': '/distributed-systems'
+    'distributed-systems': '/distributed-systems',
+    theory: '/theory'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -90,7 +91,8 @@ const CATEGORY_LABEL_MAP = {
     'linear-algebra': 'Linear Algebra for CS',
     statistics: 'Statistics for CS',
     compilers: 'Compilers & Interpreters',
-    'distributed-systems': 'Distributed Systems'
+    'distributed-systems': 'Distributed Systems',
+    theory: 'Theory of Computation'
 };
 
 const ROUTE_PAGES = [
@@ -365,6 +367,15 @@ const ROUTE_PAGES = [
         moduleCategory: 'distributed-systems'
     },
     {
+        route: '/theory',
+        filename: 'theory.html',
+        title: 'Theory of Computation | CS Course Atlas',
+        description: 'Learn the theory of computation with runnable Python simulators: DFAs and NFAs, subset construction, regular expressions and Thompson\'s construction, DFA minimisation, the pumping lemma, context-free grammars, ambiguity, pushdown automata, CYK parsing, Turing machines, the Church-Turing thesis, decidability, the halting problem, reductions and Rice\'s theorem, P, NP, NP-completeness, Cook-Levin, 3-SAT and approximation.',
+        heading: 'Theory of Computation',
+        lead: 'What can be computed, and how fast, with every machine you can run.',
+        moduleCategory: 'theory'
+    },
+    {
         route: '/flashcards',
         filename: 'flashcards.html',
         title: 'Flashcards | CS Course Atlas',
@@ -629,7 +640,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');
