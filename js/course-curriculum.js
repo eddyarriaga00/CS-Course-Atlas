@@ -742,6 +742,30 @@ window.COURSE_CURRICULUM = {
           "dk-deploying"
         ]
       }
+    ],
+    "machine-learning": [
+      {
+        "id": "ml-supervised",
+        "title": {
+          "en": "Workflow and Regression",
+          "es": "Flujo de trabajo y regresión"
+        },
+        "modules": [
+          "ml-workflow",
+          "ml-regression"
+        ]
+      },
+      {
+        "id": "ml-models",
+        "title": {
+          "en": "Classifiers, Clusters and Model Selection",
+          "es": "Clasificadores, grupos y selección de modelos"
+        },
+        "modules": [
+          "ml-classification",
+          "ml-beyond"
+        ]
+      }
     ]
   },
   "modules": {
@@ -31861,6 +31885,1311 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Many fast requests can pull the average down while 1 in 20 users waits seconds. Percentiles describe what those users actually feel.",
             "es": "Muchas peticiones rápidas pueden bajar el promedio mientras 1 de cada 20 usuarios espera varios segundos. Los percentiles describen lo que esos usuarios realmente sienten."
+          }
+        }
+      ]
+    },
+    "ml-workflow": {
+      "minutes": 100,
+      "prerequisites": [
+        "ai-first-models",
+        "da-summarising"
+      ],
+      "whyItMatters": {
+        "en": "In AI Fundamentals you trained your first models; in Data Analysis you learned to summarise a dataset. Real machine learning sits between the two, and most of it is not the algorithm. Projects fail because the question was framed wrongly, because the test set leaked into training, because one feature in euros drowned out another in years, or because nobody checked that the model beat a trivial guess. This module is the checklist professionals run on every project, and every later module in this course builds on it.",
+        "es": "En Fundamentos de IA entrenaste tus primeros modelos; en Análisis de datos aprendiste a resumir un conjunto de datos. El aprendizaje automático real está entre las dos cosas, y la mayor parte no es el algoritmo. Los proyectos fracasan porque la pregunta se planteó mal, porque el conjunto de prueba se filtró al entrenamiento, porque una variable en euros aplastó a otra en años, o porque nadie revisó que el modelo superara una adivinanza trivial. Este módulo es la lista de verificación que los profesionales siguen en cada proyecto, y todos los módulos siguientes del curso se apoyan en él."
+      },
+      "objectives": {
+        "en": [
+          "Frame a question as supervised regression, binary or multi-class classification, or unsupervised learning by looking at the target.",
+          "Split data into train, validation and test sets with a seeded shuffle, keep class proportions with a stratified split, and explain what each set is for.",
+          "Standardise and min-max scale numeric features and one-hot encode categories, fitting every statistic on the training set only.",
+          "Compute majority-class and mean/median baselines and judge a model by how much it improves on them.",
+          "Diagnose underfitting and overfitting from training and test error as model complexity changes."
+        ],
+        "es": [
+          "Plantear una pregunta como regresión supervisada, clasificación binaria o multiclase, o aprendizaje no supervisado mirando la variable objetivo.",
+          "Dividir los datos en entrenamiento, validación y prueba con una mezcla con semilla, mantener las proporciones de las clases con una división estratificada y explicar para qué sirve cada conjunto.",
+          "Estandarizar y escalar a [0, 1] las variables numéricas y codificar categorías con one-hot, ajustando cada estadística solo con el conjunto de entrenamiento.",
+          "Calcular modelos de referencia de clase mayoritaria y de media o mediana, y juzgar un modelo por cuánto los mejora.",
+          "Diagnosticar subajuste y sobreajuste a partir del error de entrenamiento y de prueba a medida que cambia la complejidad del modelo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Nearest neighbours, accuracy and the idea of a test set (AI Fundamentals: Your First Models)",
+          "Mean, median, standard deviation and grouping with plain Python (Data Analysis: Summarising and Grouping)"
+        ],
+        "es": [
+          "Vecinos más cercanos, exactitud y la idea de un conjunto de prueba (Fundamentos de IA: Tus primeros modelos)",
+          "Media, mediana, desviación estándar y agrupación con Python puro (Análisis de datos: Resumir y agrupar)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The target decides the task: a number to predict is regression, a label from a fixed set is classification, and no target at all is unsupervised learning. Numbers that are really labels (digits, postcodes) are classes.",
+          "Split before you explore. Training data fits the model, validation data chooses settings such as k, and the test set is used once, at the end, to report an honest score.",
+          "Scale and encode with statistics learned from the training set and reuse them unchanged on validation and test data; otherwise information from the test set leaks into the model.",
+          "Every model needs a baseline. 90% accuracy is meaningless if always predicting the majority class also scores 90%.",
+          "Low training error with high test error is overfitting; high error on both is underfitting. The sweet spot is the complexity with the lowest validation error."
+        ],
+        "es": [
+          "La variable objetivo decide la tarea: un número a predecir es regresión, una etiqueta de un conjunto fijo es clasificación, y sin objetivo es aprendizaje no supervisado. Los números que en realidad son etiquetas (dígitos, códigos postales) son clases.",
+          "Divide antes de explorar. Los datos de entrenamiento ajustan el modelo, los de validación eligen configuraciones como k, y el conjunto de prueba se usa una sola vez, al final, para informar un puntaje honesto.",
+          "Escala y codifica con estadísticas aprendidas del conjunto de entrenamiento y reutilízalas sin cambios en validación y prueba; si no, información del conjunto de prueba se filtra al modelo.",
+          "Todo modelo necesita una referencia. Una exactitud de 90% no significa nada si predecir siempre la clase mayoritaria también da 90%.",
+          "Un error de entrenamiento bajo con un error de prueba alto es sobreajuste; un error alto en ambos es subajuste. El punto ideal es la complejidad con el menor error de validación."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Computing the mean and standard deviation on the whole dataset before splitting. The test rows then shape the scaling, and the test score is optimistic.",
+          "Tuning k, the learning rate or the features while looking at the test score. After a few rounds the test set is just another validation set and the reported number is too good.",
+          "Splitting a sorted file without shuffling, so the test set holds only the newest rows or only one class.",
+          "Label-encoding categories as 0, 1, 2 for a distance-based or linear model, which invents an order and distances between categories that do not exist."
+        ],
+        "es": [
+          "Calcular la media y la desviación estándar con todo el conjunto de datos antes de dividirlo. Entonces las filas de prueba influyen en el escalado y el puntaje de prueba sale demasiado optimista.",
+          "Ajustar k, la tasa de aprendizaje o las variables mirando el puntaje de prueba. Después de algunas rondas, el conjunto de prueba es solo otro conjunto de validación y el número que informas es demasiado bueno.",
+          "Dividir un archivo ordenado sin mezclarlo, de modo que el conjunto de prueba tiene solo las filas más nuevas o una sola clase.",
+          "Codificar categorías como 0, 1, 2 para un modelo basado en distancias o lineal, lo que inventa un orden y distancias entre categorías que no existen."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for five questions from your own life (for example \"how long will my bus take?\"), write down the target, its type and whether the task is regression, classification or unsupervised.",
+          "Core: write `split(rows, ratios, seed)` that shuffles indices with `random.Random(seed)` and returns train, validation and test lists for ratios such as (0.6, 0.2, 0.2). Check the parts never overlap.",
+          "Core: write a `Scaler` class with `fit(rows)` and `transform(rows)` that standardises every column. Fit it on training rows only and show that transformed test columns do not have mean exactly 0.",
+          "Stretch: repeat the overfitting table from the last example with a different seed and 20, 40 and 80 points. How does the best k and the size of the train/test gap change as the dataset grows?"
+        ],
+        "es": [
+          "Calentamiento: para cinco preguntas de tu vida (por ejemplo \"¿cuánto va a tardar mi autobús?\"), anota la variable objetivo, su tipo y si la tarea es regresión, clasificación o no supervisada.",
+          "Núcleo: escribe `split(rows, ratios, seed)` que mezcle los índices con `random.Random(seed)` y devuelva listas de entrenamiento, validación y prueba para proporciones como (0.6, 0.2, 0.2). Comprueba que las partes nunca se solapan.",
+          "Núcleo: escribe una clase `Scaler` con `fit(rows)` y `transform(rows)` que estandarice cada columna. Ajústala solo con las filas de entrenamiento y muestra que las columnas de prueba transformadas no tienen media exactamente 0.",
+          "Extensión: repite la tabla de sobreajuste del último ejemplo con otra semilla y con 20, 40 y 80 puntos. ¿Cómo cambian el mejor k y la brecha entre entrenamiento y prueba a medida que crece el conjunto de datos?"
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why must the scaler's mean and standard deviation come from the training set only?",
+          "What is the difference between the validation set and the test set, and what goes wrong if you use the test set for both jobs?",
+          "A model has 2% training error and 30% test error. Is it underfitting or overfitting, and what would you try?"
+        ],
+        "es": [
+          "¿Por qué la media y la desviación estándar del escalador deben salir solo del conjunto de entrenamiento?",
+          "¿Cuál es la diferencia entre el conjunto de validación y el de prueba, y qué sale mal si usas el conjunto de prueba para ambas tareas?",
+          "Un modelo tiene 2% de error de entrenamiento y 30% de error de prueba. ¿Tiene subajuste o sobreajuste, y qué intentarías?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Framing the Problem",
+            "es": "Plantear el problema"
+          },
+          "definition": {
+            "en": "Deciding what kind of learning task a question is. With a known target (label) it is supervised: regression when the target is a quantity, classification when it is one of a fixed set of classes. Without a target it is unsupervised, such as clustering similar customers.",
+            "es": "Decidir qué tipo de tarea de aprendizaje es una pregunta. Con una variable objetivo conocida (etiqueta) es supervisada: regresión cuando el objetivo es una cantidad y clasificación cuando es una de un conjunto fijo de clases. Sin objetivo es no supervisada, como agrupar clientes parecidos."
+          }
+        },
+        {
+          "term": {
+            "en": "Train, Validation and Test Sets",
+            "es": "Conjuntos de entrenamiento, validación y prueba"
+          },
+          "definition": {
+            "en": "Three disjoint parts of the data. The training set fits the model's parameters, the validation set compares models and chooses hyperparameters, and the test set is used once at the end to estimate performance on unseen data. A stratified split keeps each class's share the same in every part.",
+            "es": "Tres partes disjuntas de los datos. El conjunto de entrenamiento ajusta los parámetros del modelo, el de validación compara modelos y elige hiperparámetros, y el de prueba se usa una vez al final para estimar el rendimiento con datos no vistos. Una división estratificada mantiene la misma proporción de cada clase en todas las partes."
+          }
+        },
+        {
+          "term": {
+            "en": "Feature Scaling and Encoding",
+            "es": "Escalado y codificación de variables"
+          },
+          "definition": {
+            "en": "Turning raw columns into numbers a model can compare fairly. Standardisation maps a column to mean 0 and standard deviation 1 with `(x - mean) / std`; min-max scaling maps it to [0, 1]. One-hot encoding turns a category into one 0/1 column per possible value. All statistics are learned from the training set.",
+            "es": "Convertir columnas crudas en números que un modelo pueda comparar de forma justa. La estandarización lleva una columna a media 0 y desviación estándar 1 con `(x - media) / desv`; el escalado min-max la lleva a [0, 1]. La codificación one-hot convierte una categoría en una columna de 0 y 1 por cada valor posible. Todas las estadísticas se aprenden del conjunto de entrenamiento."
+          }
+        },
+        {
+          "term": {
+            "en": "Baselines",
+            "es": "Modelos de referencia"
+          },
+          "definition": {
+            "en": "The score of a trivial model that needs no learning: always predicting the most common class for classification, or the training mean or median for regression. A real model is only useful if it clearly beats this number on the same test data.",
+            "es": "El puntaje de un modelo trivial que no necesita aprender: predecir siempre la clase más común en clasificación, o la media o mediana del entrenamiento en regresión. Un modelo real solo es útil si supera claramente ese número con los mismos datos de prueba."
+          }
+        },
+        {
+          "term": {
+            "en": "Underfitting and Overfitting",
+            "es": "Subajuste y sobreajuste"
+          },
+          "definition": {
+            "en": "Underfitting is a model too simple to capture the pattern, so its error is high on both training and test data. Overfitting is a model so flexible that it memorises noise in the training data, so its training error is low but its test error is high. Model complexity is tuned to sit between the two.",
+            "es": "El subajuste es un modelo demasiado simple para captar el patrón, así que su error es alto tanto en entrenamiento como en prueba. El sobreajuste es un modelo tan flexible que memoriza el ruido de los datos de entrenamiento, así que su error de entrenamiento es bajo pero el de prueba es alto. La complejidad del modelo se ajusta para quedar entre los dos."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Google Machine Learning Crash Course",
+            "es": "Curso intensivo de aprendizaje automático de Google (en inglés)"
+          },
+          "url": "https://developers.google.com/machine-learning/crash-course"
+        },
+        {
+          "label": {
+            "en": "scikit-learn User Guide: Preprocessing data",
+            "es": "Guía de usuario de scikit-learn: preprocesamiento de datos (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/modules/preprocessing.html"
+        },
+        {
+          "label": {
+            "en": "scikit-learn: Common pitfalls and recommended practices",
+            "es": "scikit-learn: errores comunes y prácticas recomendadas (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+        },
+        {
+          "label": {
+            "en": "Python docs: random (seeded generators)",
+            "es": "Documentación de Python: random (generadores con semilla)"
+          },
+          "url": "https://docs.python.org/3/library/random.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A bank wants to predict how many days late a loan payment will be. What kind of problem is this?",
+            "es": "Un banco quiere predecir cuántos días de atraso tendrá el pago de un préstamo. ¿Qué tipo de problema es?"
+          },
+          "options": {
+            "en": [
+              "Binary classification",
+              "Supervised regression",
+              "Unsupervised clustering",
+              "Multi-class classification with 365 classes"
+            ],
+            "es": [
+              "Clasificación binaria",
+              "Regresión supervisada",
+              "Agrupamiento no supervisado",
+              "Clasificación multiclase con 365 clases"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The target is a known quantity (a number of days) where 10 is between 5 and 15, so it is regression. It would become classification only if you reframed it, for example as \"late or on time\".",
+            "es": "El objetivo es una cantidad conocida (un número de días) donde 10 está entre 5 y 15, así que es regresión. Solo sería clasificación si lo replantearas, por ejemplo como \"atrasado o a tiempo\"."
+          }
+        },
+        {
+          "question": {
+            "en": "You standardise a feature using the mean of the WHOLE dataset, then split it. What is the problem?",
+            "es": "Estandarizas una variable con la media de TODO el conjunto de datos y luego lo divides. ¿Cuál es el problema?"
+          },
+          "options": {
+            "en": [
+              "There is none; the mean is the same either way",
+              "Standardisation only works after splitting because of rounding",
+              "Test rows influenced the features, so the test score is optimistic (leakage)",
+              "The model can no longer use one-hot columns"
+            ],
+            "es": [
+              "Ninguno; la media es la misma de cualquier forma",
+              "La estandarización solo funciona después de dividir por el redondeo",
+              "Las filas de prueba influyeron en las variables, así que el puntaje de prueba es optimista (fuga de datos)",
+              "El modelo ya no puede usar columnas one-hot"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Any statistic computed with test rows leaks information about them into training. Fit the scaler on the training rows and apply it unchanged to the rest.",
+            "es": "Cualquier estadística calculada con filas de prueba filtra información sobre ellas al entrenamiento. Ajusta el escalador con las filas de entrenamiento y aplícalo sin cambios al resto."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the validation set for?",
+            "es": "¿Para qué sirve el conjunto de validación?"
+          },
+          "options": {
+            "en": [
+              "Choosing hyperparameters and comparing models without touching the test set",
+              "Training the model a second time",
+              "Reporting the final score to users",
+              "Storing the rows with missing values"
+            ],
+            "es": [
+              "Elegir hiperparámetros y comparar modelos sin tocar el conjunto de prueba",
+              "Entrenar el modelo una segunda vez",
+              "Informar el puntaje final a los usuarios",
+              "Guardar las filas con valores faltantes"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Validation data answers \"which k (or model) is best?\". The test set is kept for one final, honest measurement after those choices are made.",
+            "es": "Los datos de validación responden \"¿qué k (o modelo) es mejor?\". El conjunto de prueba se guarda para una medición final y honesta después de tomar esas decisiones."
+          }
+        },
+        {
+          "question": {
+            "en": "A colour feature has values red, green and blue. Which encoding suits a k-NN or linear model?",
+            "es": "Una variable de color tiene los valores rojo, verde y azul. ¿Qué codificación conviene para un modelo k-NN o lineal?"
+          },
+          "options": {
+            "en": [
+              "red=1, green=2, blue=3",
+              "One column per colour holding 0 or 1 (one-hot)",
+              "The length of the colour name",
+              "Drop the feature; models cannot use text"
+            ],
+            "es": [
+              "rojo=1, verde=2, azul=3",
+              "Una columna por color con 0 o 1 (one-hot)",
+              "La longitud del nombre del color",
+              "Eliminar la variable; los modelos no pueden usar texto"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Numbering the colours invents an order and says blue is twice as far from red as green is. One-hot columns keep every colour equally different.",
+            "es": "Numerar los colores inventa un orden y dice que el azul está el doble de lejos del rojo que el verde. Las columnas one-hot mantienen todos los colores igual de distintos."
+          }
+        },
+        {
+          "question": {
+            "en": "Only 3% of transactions are fraud. A model scores 96.5% accuracy. What should you check first?",
+            "es": "Solo el 3% de las transacciones son fraude. Un modelo obtiene 96.5% de exactitud. ¿Qué deberías revisar primero?"
+          },
+          "options": {
+            "en": [
+              "Whether it was trained with enough epochs",
+              "The majority baseline, which already scores 97%",
+              "Whether the accuracy is above 95%",
+              "The size of the model file"
+            ],
+            "es": [
+              "Si se entrenó con suficientes épocas",
+              "La referencia de clase mayoritaria, que ya obtiene 97%",
+              "Si la exactitud supera el 95%",
+              "El tamaño del archivo del modelo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Always predicting \"not fraud\" is right 97% of the time, so this model is actually worse than doing nothing. Compare every model with its baseline.",
+            "es": "Predecir siempre \"no es fraude\" acierta el 97% de las veces, así que este modelo en realidad es peor que no hacer nada. Compara cada modelo con su referencia."
+          }
+        },
+        {
+          "question": {
+            "en": "As you lower k in k-NN from 25 to 1, training error falls to 0 while validation error first falls and then rises. What is happening at k = 1?",
+            "es": "Al bajar k en k-NN de 25 a 1, el error de entrenamiento baja a 0 mientras el de validación primero baja y luego sube. ¿Qué pasa con k = 1?"
+          },
+          "options": {
+            "en": [
+              "Underfitting",
+              "A bug: training error can never be 0",
+              "Overfitting: each training point predicts itself",
+              "The model has become a baseline"
+            ],
+            "es": [
+              "Subajuste",
+              "Un error: el error de entrenamiento nunca puede ser 0",
+              "Sobreajuste: cada punto de entrenamiento se predice a sí mismo",
+              "El modelo se convirtió en una referencia"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "With k = 1 the nearest neighbour of a training point is itself, so training error is 0 while noise is copied into predictions. Large k averages too much and underfits.",
+            "es": "Con k = 1 el vecino más cercano de un punto de entrenamiento es él mismo, así que el error de entrenamiento es 0 mientras el ruido se copia a las predicciones. Un k grande promedia demasiado y produce subajuste."
+          }
+        }
+      ]
+    },
+    "ml-regression": {
+      "minutes": 120,
+      "prerequisites": [
+        "ml-workflow"
+      ],
+      "whyItMatters": {
+        "en": "Prices, demand, delivery times, energy use and salaries are all numbers that businesses want to predict, and linear regression is still the first model anyone tries. It is fast, it explains itself through its weights, and its ideas (a loss, its gradient, a penalty on large weights) are exactly the ones inside neural networks. Writing it from scratch means that when you later call `LinearRegression().fit` or train a network, you know what is being minimised and why it can fail.",
+        "es": "Precios, demanda, tiempos de entrega, consumo de energía y salarios son números que las empresas quieren predecir, y la regresión lineal sigue siendo el primer modelo que todos prueban. Es rápida, se explica sola a través de sus pesos, y sus ideas (una pérdida, su gradiente, una penalización a los pesos grandes) son exactamente las que hay dentro de las redes neuronales. Escribirla desde cero significa que, cuando después llames a `LinearRegression().fit` o entrenes una red, sabrás qué se minimiza y por qué puede fallar."
+      },
+      "objectives": {
+        "en": [
+          "Fit a simple linear regression with the closed-form slope `cov(x, y) / var(x)` and intercept, and read residuals.",
+          "Derive the gradient of mean squared error, implement gradient descent, and explain the effect of the learning rate and of centring or scaling the features.",
+          "Fit a model with several features by solving the normal equations and interpret each weight \"holding the others fixed\".",
+          "Create polynomial features, recognise when they overfit, and add a ridge (L2) penalty that shrinks the weights.",
+          "Compute and interpret MAE, MSE, RMSE and R², and choose between them when outliers matter."
+        ],
+        "es": [
+          "Ajustar una regresión lineal simple con la pendiente en forma cerrada `cov(x, y) / var(x)` y el intercepto, y leer los residuos.",
+          "Deducir el gradiente del error cuadrático medio, implementar el descenso de gradiente y explicar el efecto de la tasa de aprendizaje y de centrar o escalar las variables.",
+          "Ajustar un modelo con varias variables resolviendo las ecuaciones normales e interpretar cada peso \"manteniendo fijas las demás\".",
+          "Crear variables polinómicas, reconocer cuándo sobreajustan y agregar una penalización ridge (L2) que encoge los pesos.",
+          "Calcular e interpretar MAE, MSE, RMSE y R², y elegir entre ellas cuando importan los valores atípicos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Train/test splits, feature scaling and baselines (The Machine Learning Workflow)",
+          "Lists, `zip`, `sum` and loops in Python; the idea of a slope from school algebra"
+        ],
+        "es": [
+          "Divisiones de entrenamiento y prueba, escalado de variables y referencias (El flujo de trabajo del aprendizaje automático)",
+          "Listas, `zip`, `sum` y bucles en Python; la idea de pendiente del álgebra escolar"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Least squares picks the line with the smallest sum of squared residuals. For one feature it has a formula: slope = cov(x, y) / var(x), and the line passes through the point of means.",
+          "Gradient descent reaches the same answer by repeatedly stepping against the gradient. Too small a learning rate is slow, too large a rate diverges, and centring or scaling the features makes it converge much faster.",
+          "With several features each weight is the change in the prediction for one unit of that feature with the others held fixed, which can be very different from its effect alone.",
+          "Polynomial features let a linear model fit curves, but high degrees memorise noise with enormous weights. Ridge adds `lambda * sum(w²)` to the loss and trades a little training error for much better generalisation.",
+          "MAE is the typical error in the target's units, MSE and RMSE punish large misses, and R² compares the model with always predicting the mean (1 is perfect, 0 is no better, negative is worse)."
+        ],
+        "es": [
+          "Los mínimos cuadrados eligen la recta con la menor suma de residuos al cuadrado. Para una variable hay una fórmula: pendiente = cov(x, y) / var(x), y la recta pasa por el punto de las medias.",
+          "El descenso de gradiente llega a la misma respuesta dando pasos repetidos en contra del gradiente. Una tasa de aprendizaje muy pequeña es lenta, una muy grande diverge, y centrar o escalar las variables hace que converja mucho más rápido.",
+          "Con varias variables, cada peso es el cambio en la predicción por una unidad de esa variable manteniendo fijas las demás, lo que puede ser muy distinto de su efecto por sí sola.",
+          "Las variables polinómicas permiten que un modelo lineal ajuste curvas, pero los grados altos memorizan el ruido con pesos enormes. Ridge suma `lambda * sum(w²)` a la pérdida y cambia un poco de error de entrenamiento por una generalización mucho mejor.",
+          "El MAE es el error típico en las unidades del objetivo, el MSE y el RMSE castigan los errores grandes, y el R² compara el modelo con predecir siempre la media (1 es perfecto, 0 no es mejor, negativo es peor)."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Running gradient descent on unscaled features. One feature in thousands and another in units forces a tiny learning rate, and the small feature barely moves.",
+          "Reading a weight as the effect of a feature on its own. In a multiple regression it is the effect with the other features held fixed, and correlated features can even flip its sign.",
+          "Penalising the intercept in ridge regression, which drags every prediction towards zero instead of just shrinking the slopes.",
+          "Extrapolating far outside the training range. The line (or polynomial) has no data there, and polynomials in particular shoot off to huge values."
+        ],
+        "es": [
+          "Ejecutar el descenso de gradiente con variables sin escalar. Una variable en miles y otra en unidades obligan a usar una tasa de aprendizaje diminuta, y la variable pequeña casi no se mueve.",
+          "Leer un peso como el efecto de una variable por sí sola. En una regresión múltiple es el efecto manteniendo fijas las demás variables, y las variables correlacionadas incluso pueden cambiarle el signo.",
+          "Penalizar el intercepto en la regresión ridge, lo que arrastra todas las predicciones hacia cero en lugar de solo encoger las pendientes.",
+          "Extrapolar muy lejos del rango de entrenamiento. La recta (o el polinomio) no tiene datos ahí, y los polinomios en particular se disparan a valores enormes."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: collect eight (x, y) pairs from your life (minutes of exercise and heart rate, kilometres and taxi fare) and fit the closed-form line. Interpret the slope in words.",
+          "Core: change the learning rate in the gradient descent example to 0.001, 0.01, 0.03 and 0.045 and record how many steps it takes to get within 0.01 of the closed-form slope, or whether it diverges.",
+          "Core: add a fourth feature (distance to the nearest school) to the multiple regression houses with made-up values, refit, and explain how the other weights change.",
+          "Stretch: write `ridge_cv(data, degree, lambdas)` that picks lambda for the polynomial example with leave-one-out validation (fit on all points but one, test on that one, average)."
+        ],
+        "es": [
+          "Calentamiento: junta ocho pares (x, y) de tu vida (minutos de ejercicio y ritmo cardiaco, kilómetros y tarifa de taxi) y ajusta la recta en forma cerrada. Interpreta la pendiente en palabras.",
+          "Núcleo: cambia la tasa de aprendizaje del ejemplo de descenso de gradiente a 0.001, 0.01, 0.03 y 0.045 y anota cuántos pasos necesita para quedar a menos de 0.01 de la pendiente en forma cerrada, o si diverge.",
+          "Núcleo: agrega una cuarta variable (distancia a la escuela más cercana) a las casas de la regresión múltiple con valores inventados, vuelve a ajustar y explica cómo cambian los otros pesos.",
+          "Extensión: escribe `ridge_cv(data, degree, lambdas)` que elija lambda para el ejemplo polinómico con validación dejando uno fuera (ajusta con todos los puntos menos uno, prueba con ese, y promedia)."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does gradient descent diverge when the learning rate is too large?",
+          "In the houses example, bedrooms alone are worth +51.7 but only -0.2 in the full model. How can both be right?",
+          "A model's RMSE is much larger than its MAE. What does that tell you about its errors?"
+        ],
+        "es": [
+          "¿Por qué el descenso de gradiente diverge cuando la tasa de aprendizaje es demasiado grande?",
+          "En el ejemplo de las casas, los dormitorios por sí solos valen +51.7, pero solo -0.2 en el modelo completo. ¿Cómo pueden ser correctos ambos?",
+          "El RMSE de un modelo es mucho mayor que su MAE. ¿Qué te dice eso sobre sus errores?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Simple Linear Regression",
+            "es": "Regresión lineal simple"
+          },
+          "definition": {
+            "en": "Fitting y = w·x + b to minimise the sum of squared residuals (actual minus predicted). The closed-form solution is w = cov(x, y) / var(x) and b = mean(y) - w·mean(x); the residuals of the fitted line always sum to zero.",
+            "es": "Ajustar y = w·x + b para minimizar la suma de los residuos al cuadrado (valor real menos predicho). La solución en forma cerrada es w = cov(x, y) / var(x) y b = media(y) - w·media(x); los residuos de la recta ajustada siempre suman cero."
+          }
+        },
+        {
+          "term": {
+            "en": "Gradient Descent",
+            "es": "Descenso de gradiente"
+          },
+          "definition": {
+            "en": "An iterative way to minimise a loss: compute the gradient (the direction of steepest increase) and move every parameter a small step, the learning rate, in the opposite direction. For MSE the gradient for a weight is 2/n · sum(error · x).",
+            "es": "Una forma iterativa de minimizar una pérdida: calcula el gradiente (la dirección de mayor aumento) y mueve cada parámetro un paso pequeño, la tasa de aprendizaje, en la dirección contraria. Para el MSE, el gradiente de un peso es 2/n · sum(error · x)."
+          }
+        },
+        {
+          "term": {
+            "en": "Multiple Features",
+            "es": "Varias variables"
+          },
+          "definition": {
+            "en": "A linear model with several inputs, y = w1·x1 + w2·x2 + ... + b. The least-squares weights solve the normal equations (XᵀX)w = Xᵀy, where X has a column of ones for the intercept. Each weight is the effect of its feature with the others held fixed.",
+            "es": "Un modelo lineal con varias entradas, y = w1·x1 + w2·x2 + ... + b. Los pesos de mínimos cuadrados resuelven las ecuaciones normales (XᵀX)w = Xᵀy, donde X tiene una columna de unos para el intercepto. Cada peso es el efecto de su variable manteniendo fijas las demás."
+          }
+        },
+        {
+          "term": {
+            "en": "Polynomial Features and Regularisation",
+            "es": "Variables polinómicas y regularización"
+          },
+          "definition": {
+            "en": "Polynomial features add x², x³, ... as extra columns so a linear model can fit curves. Regularisation penalises complexity; ridge (L2) regression minimises MSE + lambda · sum of squared weights (not the intercept), shrinking weights and reducing overfitting as lambda grows.",
+            "es": "Las variables polinómicas agregan x², x³, ... como columnas extra para que un modelo lineal pueda ajustar curvas. La regularización penaliza la complejidad; la regresión ridge (L2) minimiza MSE + lambda · suma de los pesos al cuadrado (sin el intercepto), y encoge los pesos y reduce el sobreajuste a medida que lambda crece."
+          }
+        },
+        {
+          "term": {
+            "en": "Regression Metrics",
+            "es": "Métricas de regresión"
+          },
+          "definition": {
+            "en": "Numbers that summarise prediction errors. MAE is the mean absolute error, MSE the mean squared error, RMSE its square root (back in the target's units), and R² = 1 - SS_res / SS_tot, the share of the variance explained compared with predicting the mean.",
+            "es": "Números que resumen los errores de predicción. El MAE es el error absoluto medio, el MSE el error cuadrático medio, el RMSE su raíz cuadrada (de vuelta en las unidades del objetivo), y R² = 1 - SS_res / SS_tot, la parte de la varianza explicada en comparación con predecir la media."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "scikit-learn User Guide: Linear Models (OLS, Ridge)",
+            "es": "Guía de usuario de scikit-learn: modelos lineales (MCO, Ridge) (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/modules/linear_model.html"
+        },
+        {
+          "label": {
+            "en": "Google ML Crash Course: Linear regression",
+            "es": "Curso intensivo de ML de Google: regresión lineal (en inglés)"
+          },
+          "url": "https://developers.google.com/machine-learning/crash-course/linear-regression"
+        },
+        {
+          "label": {
+            "en": "An Introduction to Statistical Learning (free book)",
+            "es": "An Introduction to Statistical Learning (libro gratuito, en inglés)"
+          },
+          "url": "https://www.statlearning.com/"
+        },
+        {
+          "label": {
+            "en": "scikit-learn: Regression metrics",
+            "es": "scikit-learn: métricas de regresión (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#regression-metrics"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "For x = [1, 2, 3] and y = [2, 4, 6], what does the closed-form least-squares line give?",
+            "es": "Para x = [1, 2, 3] e y = [2, 4, 6], ¿qué da la recta de mínimos cuadrados en forma cerrada?"
+          },
+          "options": {
+            "en": [
+              "slope 1, intercept 1",
+              "slope 2, intercept 0",
+              "slope 2, intercept 2",
+              "slope 0.5, intercept 0"
+            ],
+            "es": [
+              "pendiente 1, intercepto 1",
+              "pendiente 2, intercepto 0",
+              "pendiente 2, intercepto 2",
+              "pendiente 0.5, intercepto 0"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "cov(x, y) = 4 and var(x) = 2 (as sums of products of deviations), so the slope is 2; the intercept is mean(y) - 2·mean(x) = 4 - 4 = 0. The points lie exactly on y = 2x.",
+            "es": "cov(x, y) = 4 y var(x) = 2 (como sumas de productos de desviaciones), así que la pendiente es 2; el intercepto es media(y) - 2·media(x) = 4 - 4 = 0. Los puntos están exactamente sobre y = 2x."
+          }
+        },
+        {
+          "question": {
+            "en": "During gradient descent the MSE grows larger every step and the weights flip sign. What is the most likely fix?",
+            "es": "Durante el descenso de gradiente, el MSE crece en cada paso y los pesos cambian de signo. ¿Cuál es la corrección más probable?"
+          },
+          "options": {
+            "en": [
+              "Train for more steps",
+              "Use a smaller learning rate (and scale the features)",
+              "Use a larger learning rate",
+              "Add more polynomial features"
+            ],
+            "es": [
+              "Entrenar más pasos",
+              "Usar una tasa de aprendizaje más pequeña (y escalar las variables)",
+              "Usar una tasa de aprendizaje más grande",
+              "Agregar más variables polinómicas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Growing error with oscillating signs is the signature of overshooting the minimum. Lower the learning rate; scaling the features also lets one rate suit every weight.",
+            "es": "Un error que crece con signos que oscilan es la señal de pasarse del mínimo. Baja la tasa de aprendizaje; escalar las variables también permite que una sola tasa sirva para todos los pesos."
+          }
+        },
+        {
+          "question": {
+            "en": "In a model price = 2.3·size - 1.6·age + 79, what does -1.6 mean?",
+            "es": "En un modelo precio = 2.3·tamaño - 1.6·antigüedad + 79, ¿qué significa -1.6?"
+          },
+          "options": {
+            "en": [
+              "Older houses are always cheaper than newer ones",
+              "Age explains 1.6% of the price",
+              "For two houses of the same size, each extra year lowers the predicted price by 1.6",
+              "The correlation between age and price is -1.6"
+            ],
+            "es": [
+              "Las casas más viejas siempre son más baratas que las nuevas",
+              "La antigüedad explica el 1.6% del precio",
+              "Para dos casas del mismo tamaño, cada año extra baja el precio predicho en 1.6",
+              "La correlación entre antigüedad y precio es -1.6"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A weight in a multiple regression is the change in the prediction per unit of that feature with the other features held fixed. It is not a correlation and not a guarantee for every pair of houses.",
+            "es": "Un peso en una regresión múltiple es el cambio en la predicción por unidad de esa variable manteniendo fijas las demás. No es una correlación ni una garantía para cada par de casas."
+          }
+        },
+        {
+          "question": {
+            "en": "A degree-7 polynomial fitted to 8 points has training MSE 0.0000 and weights in the thousands. What does ridge regularisation do?",
+            "es": "Un polinomio de grado 7 ajustado a 8 puntos tiene MSE de entrenamiento 0.0000 y pesos de miles. ¿Qué hace la regularización ridge?"
+          },
+          "options": {
+            "en": [
+              "Removes the polynomial features",
+              "Adds a penalty on squared weights so they shrink, raising training error a little and usually lowering test error",
+              "Makes the training error exactly zero",
+              "Rescales the target to [0, 1]"
+            ],
+            "es": [
+              "Quita las variables polinómicas",
+              "Agrega una penalización a los pesos al cuadrado para que se encojan, sube un poco el error de entrenamiento y normalmente baja el de prueba",
+              "Hace que el error de entrenamiento sea exactamente cero",
+              "Reescala el objetivo a [0, 1]"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Ridge minimises MSE + lambda·sum(w²). Huge weights become expensive, so the curve stops chasing every point; a well-chosen lambda generalises better.",
+            "es": "Ridge minimiza MSE + lambda·sum(w²). Los pesos enormes salen caros, así que la curva deja de perseguir cada punto; un lambda bien elegido generaliza mejor."
+          }
+        },
+        {
+          "question": {
+            "en": "Which metric is in the same units as the target AND punishes large errors more than small ones?",
+            "es": "¿Qué métrica está en las mismas unidades que el objetivo Y castiga más los errores grandes que los pequeños?"
+          },
+          "options": {
+            "en": [
+              "MAE",
+              "MSE",
+              "RMSE",
+              "R²"
+            ],
+            "es": [
+              "MAE",
+              "MSE",
+              "RMSE",
+              "R²"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "RMSE squares errors (so big misses dominate) and then takes the square root, returning to the target's units. MAE is in the same units but treats all errors linearly; MSE is in squared units; R² has no units.",
+            "es": "El RMSE eleva los errores al cuadrado (así dominan los errores grandes) y luego saca la raíz cuadrada, volviendo a las unidades del objetivo. El MAE está en las mismas unidades pero trata todos los errores de forma lineal; el MSE está en unidades al cuadrado; el R² no tiene unidades."
+          }
+        },
+        {
+          "question": {
+            "en": "A model has R² = -0.4 on the test set. What does that mean?",
+            "es": "Un modelo tiene R² = -0.4 en el conjunto de prueba. ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "It explains 40% of the variance",
+              "The calculation is wrong; R² is always between 0 and 1",
+              "The target and the prediction are negatively correlated",
+              "It predicts worse than always guessing the mean"
+            ],
+            "es": [
+              "Explica el 40% de la varianza",
+              "El cálculo está mal; el R² siempre está entre 0 y 1",
+              "El objetivo y la predicción tienen correlación negativa",
+              "Predice peor que adivinar siempre la media"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "R² = 1 - SS_res / SS_tot. If the model's squared errors exceed those of the constant mean prediction, the ratio is above 1 and R² is negative. On test data this happens with badly overfitted models.",
+            "es": "R² = 1 - SS_res / SS_tot. Si los errores al cuadrado del modelo superan a los de predecir siempre la media, el cociente es mayor que 1 y el R² es negativo. Con datos de prueba esto les pasa a los modelos muy sobreajustados."
+          }
+        }
+      ]
+    },
+    "ml-classification": {
+      "minutes": 125,
+      "prerequisites": [
+        "ml-regression"
+      ],
+      "whyItMatters": {
+        "en": "Spam or not, fraud or not, which disease, which product category: most machine learning in production answers a classification question. The three models here are the ones every practitioner reaches for first, and they think in completely different ways (a weighted sum, a vote of neighbours, a series of questions). Just as important, classification is where accuracy lies most often. A doctor, a bank or a moderation team needs to know how many cases a model misses and how many false alarms it raises, and choosing that trade-off is part of the job.",
+        "es": "Spam o no, fraude o no, qué enfermedad, qué categoría de producto: la mayor parte del aprendizaje automático en producción responde una pregunta de clasificación. Los tres modelos de este módulo son los primeros que usa cualquier profesional, y piensan de formas completamente distintas (una suma ponderada, una votación de vecinos, una serie de preguntas). Igual de importante, la clasificación es donde la exactitud engaña más seguido. Un médico, un banco o un equipo de moderación necesita saber cuántos casos se le escapan a un modelo y cuántas falsas alarmas genera, y elegir ese equilibrio es parte del trabajo."
+      },
+      "objectives": {
+        "en": [
+          "Train logistic regression with the sigmoid and log-loss by gradient descent, and read its output as a probability with a decision threshold.",
+          "Implement k-nearest neighbours, choose k on a validation set and explain why odd k and scaled features matter.",
+          "Compute Gini impurity, search for the best threshold split, and grow and read a depth-limited decision tree.",
+          "Build a confusion matrix and compute precision, recall and F1; sweep the threshold to trace an ROC curve and compute AUC.",
+          "Recognise the accuracy paradox on imbalanced data and improve recall with class weights or a lower threshold."
+        ],
+        "es": [
+          "Entrenar una regresión logística con la sigmoide y la pérdida logarítmica mediante descenso de gradiente, y leer su salida como una probabilidad con un umbral de decisión.",
+          "Implementar k vecinos más cercanos, elegir k con un conjunto de validación y explicar por qué importan un k impar y las variables escaladas.",
+          "Calcular la impureza de Gini, buscar la mejor división por umbral, y construir y leer un árbol de decisión de profundidad limitada.",
+          "Construir una matriz de confusión y calcular la precisión, la exhaustividad y F1; recorrer el umbral para trazar una curva ROC y calcular el AUC.",
+          "Reconocer la paradoja de la exactitud en datos desbalanceados y mejorar la exhaustividad con pesos de clase o un umbral más bajo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Gradient descent on a squared-error loss (Regression)",
+          "Train/validation/test splits and baselines (The Machine Learning Workflow)"
+        ],
+        "es": [
+          "Descenso de gradiente con una pérdida de error al cuadrado (Regresión)",
+          "Divisiones de entrenamiento, validación y prueba y modelos de referencia (El flujo de trabajo del aprendizaje automático)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Logistic regression passes a linear score through the sigmoid to get a probability, and is trained by minimising log-loss, which punishes confident wrong answers heavily. Its gradient, `(p - y) * x`, looks just like linear regression's.",
+          "k-NN has no training step: it stores the data and votes among the k closest points. Small k overfits, large k underfits, and features must be on comparable scales.",
+          "A decision tree asks threshold questions chosen to make the children as pure as possible (lowest weighted Gini). Limiting depth is how you stop it from memorising the training set.",
+          "Precision = TP / (TP + FP) asks \"when it says yes, is it right?\"; recall = TP / (TP + FN) asks \"of the real yeses, how many did it find?\". F1 is their harmonic mean, and the threshold trades one for the other.",
+          "With a rare class, accuracy rewards ignoring it. Measure recall and precision, and use class weights, resampling or a lower threshold to make missing the rare class expensive."
+        ],
+        "es": [
+          "La regresión logística pasa una puntuación lineal por la sigmoide para obtener una probabilidad, y se entrena minimizando la pérdida logarítmica, que castiga mucho las respuestas equivocadas dadas con seguridad. Su gradiente, `(p - y) * x`, se ve igual que el de la regresión lineal.",
+          "k-NN no tiene paso de entrenamiento: guarda los datos y vota entre los k puntos más cercanos. Un k pequeño sobreajusta, uno grande subajusta, y las variables deben estar en escalas comparables.",
+          "Un árbol de decisión hace preguntas de umbral elegidas para que los hijos queden lo más puros posible (menor Gini ponderado). Limitar la profundidad es la forma de evitar que memorice el conjunto de entrenamiento.",
+          "La precisión = TP / (TP + FP) pregunta \"cuando dice que sí, ¿acierta?\"; la exhaustividad = TP / (TP + FN) pregunta \"de los sí reales, ¿cuántos encontró?\". F1 es su media armónica, y el umbral cambia una por la otra.",
+          "Con una clase rara, la exactitud premia ignorarla. Mide la exhaustividad y la precisión, y usa pesos de clase, remuestreo o un umbral más bajo para que no detectar la clase rara salga caro."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Training logistic regression with squared error instead of log-loss. It still runs, but the loss is not convex for a sigmoid and learning stalls on confident mistakes.",
+          "Using an even k (or k equal to a multiple of the number of classes) so votes tie and the winner depends on the order of the data.",
+          "Letting a decision tree grow until every leaf is pure. It will score 100% on training data and memorise every noisy label.",
+          "Reporting precision without recall (or the other way round). A model that flags one obvious case has precision 1.0 and is useless; one that flags everything has recall 1.0."
+        ],
+        "es": [
+          "Entrenar la regresión logística con error al cuadrado en lugar de pérdida logarítmica. Igual funciona, pero con una sigmoide la pérdida no es convexa y el aprendizaje se estanca en errores dados con seguridad.",
+          "Usar un k par (o un k múltiplo del número de clases), de modo que los votos empatan y el ganador depende del orden de los datos.",
+          "Dejar que un árbol de decisión crezca hasta que cada hoja sea pura. Obtendrá 100% con los datos de entrenamiento y memorizará cada etiqueta con ruido.",
+          "Informar la precisión sin la exhaustividad (o al revés). Un modelo que marca un caso obvio tiene precisión 1.0 y es inútil; uno que marca todo tiene exhaustividad 1.0."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: by hand, compute the Gini impurity of [yes, yes, no], [yes, no, no, no] and the weighted Gini of splitting six labels into those two groups.",
+          "Core: extend the logistic regression example to two features (hours studied and hours slept, make up the data) and print the decision boundary as an equation.",
+          "Core: add a `min_samples` rule to the decision tree (do not split a node with fewer than 3 rows) and compare the printed tree and test accuracy with the depth limit alone.",
+          "Stretch: write `pr_curve(scores, truth)` that returns (threshold, precision, recall) for every distinct score and find the threshold with the best F1. Compare it with 0.5."
+        ],
+        "es": [
+          "Calentamiento: a mano, calcula la impureza de Gini de [sí, sí, no], de [sí, no, no, no] y el Gini ponderado de dividir seis etiquetas en esos dos grupos.",
+          "Núcleo: extiende el ejemplo de regresión logística a dos variables (horas de estudio y horas de sueño, inventa los datos) e imprime la frontera de decisión como una ecuación.",
+          "Núcleo: agrega una regla `min_samples` al árbol de decisión (no dividir un nodo con menos de 3 filas) y compara el árbol impreso y la exactitud de prueba con la del límite de profundidad solo.",
+          "Extensión: escribe `pr_curve(scores, truth)` que devuelva (umbral, precisión, exhaustividad) para cada puntuación distinta y encuentra el umbral con el mejor F1. Compáralo con 0.5."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is log-loss a better training loss than accuracy for logistic regression?",
+          "A cancer screening model can be tuned for high precision or high recall. Which matters more, and what does the other one cost?",
+          "Why does a decision tree with no depth limit almost always overfit?"
+        ],
+        "es": [
+          "¿Por qué la pérdida logarítmica es mejor pérdida de entrenamiento que la exactitud para la regresión logística?",
+          "Un modelo de detección de cáncer se puede ajustar para alta precisión o alta exhaustividad. ¿Qué importa más, y qué cuesta la otra?",
+          "¿Por qué un árbol de decisión sin límite de profundidad casi siempre sobreajusta?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Logistic Regression",
+            "es": "Regresión logística"
+          },
+          "definition": {
+            "en": "A linear classifier that turns the score z = w·x + b into a probability with the sigmoid, 1 / (1 + e^-z), and predicts the positive class when that probability passes a threshold (usually 0.5). It is trained by minimising log-loss, -[y·log(p) + (1 - y)·log(1 - p)], with gradient descent.",
+            "es": "Un clasificador lineal que convierte la puntuación z = w·x + b en una probabilidad con la sigmoide, 1 / (1 + e^-z), y predice la clase positiva cuando esa probabilidad supera un umbral (normalmente 0.5). Se entrena minimizando la pérdida logarítmica, -[y·log(p) + (1 - y)·log(1 - p)], con descenso de gradiente."
+          }
+        },
+        {
+          "term": {
+            "en": "k-Nearest Neighbours",
+            "es": "k vecinos más cercanos"
+          },
+          "definition": {
+            "en": "A classifier that stores the training data and labels a new point by majority vote among its k closest training points (usually by Euclidean distance). k is a hyperparameter: small k gives a flexible, noisy boundary, large k a smooth one. It needs scaled features.",
+            "es": "Un clasificador que guarda los datos de entrenamiento y etiqueta un punto nuevo por mayoría de votos entre sus k puntos de entrenamiento más cercanos (normalmente con distancia euclidiana). k es un hiperparámetro: un k pequeño da una frontera flexible y ruidosa, uno grande una frontera suave. Necesita variables escaladas."
+          }
+        },
+        {
+          "term": {
+            "en": "Decision Trees",
+            "es": "Árboles de decisión"
+          },
+          "definition": {
+            "en": "A model that predicts by asking a series of yes/no questions such as \"income <= 3.85?\". Each split is chosen to minimise the weighted Gini impurity of the children, where Gini = 1 - sum of squared class shares (0 for a pure group, 0.5 for a 50/50 binary group). Depth limits control overfitting.",
+            "es": "Un modelo que predice haciendo una serie de preguntas de sí o no como \"¿ingreso <= 3.85?\". Cada división se elige para minimizar la impureza de Gini ponderada de los hijos, donde Gini = 1 - suma de las proporciones de cada clase al cuadrado (0 para un grupo puro, 0.5 para un grupo binario 50/50). Los límites de profundidad controlan el sobreajuste."
+          }
+        },
+        {
+          "term": {
+            "en": "Precision, Recall and F1",
+            "es": "Precisión, exhaustividad y F1"
+          },
+          "definition": {
+            "en": "Metrics from the confusion matrix (TP, FP, FN, TN). Precision = TP / (TP + FP), recall (true positive rate) = TP / (TP + FN), and F1 = 2·P·R / (P + R). The ROC curve plots recall against the false positive rate FP / (FP + TN) for every threshold; AUC is the area under it.",
+            "es": "Métricas que salen de la matriz de confusión (TP, FP, FN, TN). Precisión = TP / (TP + FP), exhaustividad (tasa de verdaderos positivos) = TP / (TP + FN), y F1 = 2·P·R / (P + R). La curva ROC grafica la exhaustividad contra la tasa de falsos positivos FP / (FP + TN) para cada umbral; el AUC es el área bajo ella."
+          }
+        },
+        {
+          "term": {
+            "en": "Class Imbalance",
+            "es": "Desbalance de clases"
+          },
+          "definition": {
+            "en": "When one class is much rarer than the other (fraud, disease, defects). Accuracy then rewards always predicting the common class. Remedies include judging by recall, precision and F1, class weights in the loss, oversampling the rare class or undersampling the common one, and moving the decision threshold.",
+            "es": "Cuando una clase es mucho más rara que la otra (fraude, enfermedad, defectos). Entonces la exactitud premia predecir siempre la clase común. Las soluciones incluyen evaluar con exhaustividad, precisión y F1, pesos de clase en la pérdida, sobremuestrear la clase rara o submuestrear la común, y mover el umbral de decisión."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Google ML Crash Course: Classification (thresholds, ROC and AUC)",
+            "es": "Curso intensivo de ML de Google: clasificación (umbrales, ROC y AUC) (en inglés)"
+          },
+          "url": "https://developers.google.com/machine-learning/crash-course/classification"
+        },
+        {
+          "label": {
+            "en": "scikit-learn User Guide: Decision Trees",
+            "es": "Guía de usuario de scikit-learn: árboles de decisión (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/modules/tree.html"
+        },
+        {
+          "label": {
+            "en": "scikit-learn User Guide: Nearest Neighbors",
+            "es": "Guía de usuario de scikit-learn: vecinos más cercanos (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/modules/neighbors.html"
+        },
+        {
+          "label": {
+            "en": "scikit-learn: Classification metrics",
+            "es": "scikit-learn: métricas de clasificación (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A logistic regression gives z = w·x + b = 0 for a student. What probability of passing does it predict?",
+            "es": "Una regresión logística da z = w·x + b = 0 para un estudiante. ¿Qué probabilidad de aprobar predice?"
+          },
+          "options": {
+            "en": [
+              "0",
+              "0.5",
+              "1",
+              "It depends on the learning rate"
+            ],
+            "es": [
+              "0",
+              "0.5",
+              "1",
+              "Depende de la tasa de aprendizaje"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "sigmoid(0) = 1 / (1 + e^0) = 1/2. Points with z = 0 sit exactly on the decision boundary.",
+            "es": "sigmoide(0) = 1 / (1 + e^0) = 1/2. Los puntos con z = 0 están exactamente sobre la frontera de decisión."
+          }
+        },
+        {
+          "question": {
+            "en": "The true label is 1. Which prediction gets the LARGEST log-loss?",
+            "es": "La etiqueta real es 1. ¿Qué predicción recibe la MAYOR pérdida logarítmica?"
+          },
+          "options": {
+            "en": [
+              "p = 0.9",
+              "p = 0.6",
+              "p = 0.4",
+              "p = 0.01"
+            ],
+            "es": [
+              "p = 0.9",
+              "p = 0.6",
+              "p = 0.4",
+              "p = 0.01"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The loss is -log(p): 0.105 for 0.9, 0.511 for 0.6, 0.916 for 0.4 and 4.605 for 0.01. Confident mistakes are punished hardest.",
+            "es": "La pérdida es -log(p): 0.105 para 0.9, 0.511 para 0.6, 0.916 para 0.4 y 4.605 para 0.01. Los errores dados con seguridad se castigan más."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the Gini impurity of a node with 3 'yes' and 1 'no'?",
+            "es": "¿Cuál es la impureza de Gini de un nodo con 3 'sí' y 1 'no'?"
+          },
+          "options": {
+            "en": [
+              "0.25",
+              "0.375",
+              "0.5",
+              "0.75"
+            ],
+            "es": [
+              "0.25",
+              "0.375",
+              "0.5",
+              "0.75"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "1 - (0.75² + 0.25²) = 1 - (0.5625 + 0.0625) = 0.375. A pure node scores 0 and a 50/50 node 0.5.",
+            "es": "1 - (0.75² + 0.25²) = 1 - (0.5625 + 0.0625) = 0.375. Un nodo puro da 0 y un nodo 50/50 da 0.5."
+          }
+        },
+        {
+          "question": {
+            "en": "A spam filter has TP = 40, FP = 10, FN = 20. What are its precision and recall?",
+            "es": "Un filtro de spam tiene TP = 40, FP = 10, FN = 20. ¿Cuáles son su precisión y su exhaustividad?"
+          },
+          "options": {
+            "en": [
+              "precision 0.80, recall 0.67",
+              "precision 0.67, recall 0.80",
+              "precision 0.40, recall 0.20",
+              "precision 0.80, recall 0.80"
+            ],
+            "es": [
+              "precisión 0.80, exhaustividad 0.67",
+              "precisión 0.67, exhaustividad 0.80",
+              "precisión 0.40, exhaustividad 0.20",
+              "precisión 0.80, exhaustividad 0.80"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Precision = 40 / (40 + 10) = 0.80: of the emails it flagged, 80% were spam. Recall = 40 / (40 + 20) = 0.67: it found two thirds of the spam.",
+            "es": "Precisión = 40 / (40 + 10) = 0.80: de los correos que marcó, el 80% eran spam. Exhaustividad = 40 / (40 + 20) = 0.67: encontró dos tercios del spam."
+          }
+        },
+        {
+          "question": {
+            "en": "You lower a classifier's threshold from 0.5 to 0.2. What usually happens?",
+            "es": "Bajas el umbral de un clasificador de 0.5 a 0.2. ¿Qué suele pasar?"
+          },
+          "options": {
+            "en": [
+              "Recall rises and precision falls",
+              "Precision rises and recall falls",
+              "Both rise",
+              "Nothing; the threshold does not affect the metrics"
+            ],
+            "es": [
+              "La exhaustividad sube y la precisión baja",
+              "La precisión sube y la exhaustividad baja",
+              "Ambas suben",
+              "Nada; el umbral no afecta las métricas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "More cases are labelled positive, so fewer real positives are missed (recall up) but more negatives are flagged by mistake (precision usually down). Each threshold is one point on the ROC curve.",
+            "es": "Más casos se etiquetan como positivos, así que se escapan menos positivos reales (sube la exhaustividad) pero se marcan más negativos por error (la precisión normalmente baja). Cada umbral es un punto de la curva ROC."
+          }
+        },
+        {
+          "question": {
+            "en": "Only 5% of loans default. Which approach directly makes the model care about the rare class during training?",
+            "es": "Solo el 5% de los préstamos cae en impago. ¿Qué enfoque hace directamente que el modelo se preocupe por la clase rara durante el entrenamiento?"
+          },
+          "options": {
+            "en": [
+              "Reporting accuracy with more decimals",
+              "Removing the defaults from the training set",
+              "Giving defaults a larger weight in the loss (class weights)",
+              "Using an even k"
+            ],
+            "es": [
+              "Informar la exactitud con más decimales",
+              "Quitar los impagos del conjunto de entrenamiento",
+              "Darles a los impagos un peso mayor en la pérdida (pesos de clase)",
+              "Usar un k par"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Class weights (for example 19 for a 5% class) make each missed default cost as much as 19 wrong non-defaults, so the model stops ignoring them. Oversampling and threshold moving are related fixes.",
+            "es": "Los pesos de clase (por ejemplo 19 para una clase de 5%) hacen que cada impago no detectado cueste lo mismo que 19 errores con préstamos normales, así que el modelo deja de ignorarlos. Sobremuestrear y mover el umbral son soluciones relacionadas."
+          }
+        }
+      ]
+    },
+    "ml-beyond": {
+      "minutes": 115,
+      "prerequisites": [
+        "ml-classification"
+      ],
+      "whyItMatters": {
+        "en": "Most data in the world has no labels, and clustering is how teams find customer segments, group similar documents or spot unusual behaviour. On the supervised side, a single train/validation split is noisy: one lucky split can make a bad setting look best. Cross-validation, grid search and ensembles are the everyday tools that turn \"it worked once\" into a model you can defend. And because models now decide loans, jobs and medical follow-ups, checking how a model treats different groups is part of doing the work properly, not an optional extra.",
+        "es": "La mayoría de los datos del mundo no tiene etiquetas, y el agrupamiento es la forma en que los equipos encuentran segmentos de clientes, agrupan documentos parecidos o detectan comportamientos inusuales. Del lado supervisado, una sola división de entrenamiento y validación tiene ruido: una división con suerte puede hacer que una mala configuración parezca la mejor. La validación cruzada, la búsqueda en cuadrícula y los conjuntos de modelos son las herramientas de todos los días que convierten \"funcionó una vez\" en un modelo que puedes defender. Y como los modelos ya deciden préstamos, empleos y seguimientos médicos, revisar cómo trata un modelo a distintos grupos es parte de hacer bien el trabajo, no un extra opcional."
+      },
+      "objectives": {
+        "en": [
+          "Run k-means by hand (assign, update, repeat), compute inertia and explain why different starting centroids can end in different solutions.",
+          "Choose the number of clusters with an elbow plot of inertia over several restarts, and explain why inertia alone always prefers more clusters.",
+          "Implement k-fold cross-validation and use it in a grid search over hyperparameters, reading the mean and spread of fold scores.",
+          "Explain why majority voting of independent models helps, and build a bagging ensemble of trees on bootstrap samples.",
+          "Audit a classifier per group with approval rates and true positive rates, and recognise proxy features that leak a protected attribute."
+        ],
+        "es": [
+          "Ejecutar k-means a mano (asignar, actualizar, repetir), calcular la inercia y explicar por qué distintos centroides iniciales pueden terminar en soluciones diferentes.",
+          "Elegir el número de grupos con una gráfica de codo de la inercia con varios reinicios, y explicar por qué la inercia sola siempre prefiere más grupos.",
+          "Implementar la validación cruzada de k particiones y usarla en una búsqueda en cuadrícula de hiperparámetros, leyendo la media y la dispersión de los puntajes por partición.",
+          "Explicar por qué ayuda la votación por mayoría de modelos independientes, y construir un conjunto bagging de árboles con muestras bootstrap.",
+          "Auditar un clasificador por grupo con tasas de aprobación y tasas de verdaderos positivos, y reconocer variables sustitutas que filtran un atributo protegido."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "k-NN, decision trees, precision and recall (Classification)",
+          "Train/validation/test splits, scaling and seeded randomness (The Machine Learning Workflow)"
+        ],
+        "es": [
+          "k-NN, árboles de decisión, precisión y exhaustividad (Clasificación)",
+          "Divisiones de entrenamiento, validación y prueba, escalado y aleatoriedad con semilla (El flujo de trabajo del aprendizaje automático)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "k-means alternates two steps: assign every point to its nearest centroid, then move each centroid to the mean of its points. It always converges, but only to a local optimum, so run it from several starts and keep the lowest inertia.",
+          "Inertia always falls as k grows, so you cannot simply minimise it. Look for the elbow where extra clusters stop buying much, and check that the clusters make sense for the problem.",
+          "k-fold cross-validation trains k times, each time holding out a different fold, and averages the scores. A grid search runs it for every combination of hyperparameters and keeps the best mean; the test set is still used only once, at the end.",
+          "Many models that make different mistakes vote better than any one of them. Bagging creates that variety by training each tree on a bootstrap sample; random forests also randomise the features each split may use.",
+          "Removing a sensitive column does not make a model fair: other features can act as proxies. Measure outcomes such as approval rate and true positive rate per group before deploying."
+        ],
+        "es": [
+          "k-means alterna dos pasos: asignar cada punto a su centroide más cercano y luego mover cada centroide a la media de sus puntos. Siempre converge, pero solo a un óptimo local, así que ejecútalo desde varios inicios y quédate con la menor inercia.",
+          "La inercia siempre baja a medida que k crece, así que no basta con minimizarla. Busca el codo donde los grupos extra dejan de aportar mucho, y revisa que los grupos tengan sentido para el problema.",
+          "La validación cruzada de k particiones entrena k veces, cada vez dejando fuera una partición distinta, y promedia los puntajes. Una búsqueda en cuadrícula la ejecuta para cada combinación de hiperparámetros y se queda con la mejor media; el conjunto de prueba se sigue usando una sola vez, al final.",
+          "Muchos modelos que cometen errores distintos votan mejor que cualquiera de ellos por separado. Bagging crea esa variedad entrenando cada árbol con una muestra bootstrap; los bosques aleatorios además sortean las variables que puede usar cada división.",
+          "Quitar una columna sensible no hace justo a un modelo: otras variables pueden funcionar como sustitutas. Mide resultados como la tasa de aprobación y la tasa de verdaderos positivos por grupo antes de desplegar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Running k-means on unscaled features, so the clusters are decided by whichever column has the biggest numbers.",
+          "Picking the k with the lowest inertia. That is always the largest k you tried; inertia is 0 when every point is its own cluster.",
+          "Using cross-validation to choose hyperparameters and then reporting the best cross-validation score as the final result. It was selected for being high, so it is optimistic; confirm on a held-out test set.",
+          "Declaring a model fair because the protected attribute was not a feature, without measuring outcomes per group."
+        ],
+        "es": [
+          "Ejecutar k-means con variables sin escalar, de modo que los grupos los decide la columna que tenga los números más grandes.",
+          "Elegir el k con la menor inercia. Siempre es el k más grande que probaste; la inercia es 0 cuando cada punto es su propio grupo.",
+          "Usar validación cruzada para elegir hiperparámetros y luego informar el mejor puntaje de validación cruzada como resultado final. Se eligió por ser alto, así que es optimista; confírmalo con un conjunto de prueba reservado.",
+          "Declarar que un modelo es justo porque el atributo protegido no era una variable, sin medir los resultados por grupo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: by hand, run one assign-and-update step of k-means for the points (1, 1), (2, 1), (8, 8), (9, 8) with starting centroids (1, 1) and (2, 1).",
+          "Core: add the k-means++ starting rule to the elbow example (the first centroid at random, each next one chosen with probability proportional to its squared distance from the nearest existing centroid) and compare the worst-of-5 inertias.",
+          "Core: make the cross-validation shuffle the indices with a seed before cutting folds, and add a stratified version that keeps the class balance in every fold.",
+          "Stretch: turn the bagging example into a small random forest by letting each split consider one randomly chosen feature only, and compare 25 trees of each kind."
+        ],
+        "es": [
+          "Calentamiento: a mano, ejecuta un paso de asignar y actualizar de k-means para los puntos (1, 1), (2, 1), (8, 8), (9, 8) con centroides iniciales (1, 1) y (2, 1).",
+          "Núcleo: agrega la regla de inicio de k-means++ al ejemplo del codo (el primer centroide al azar y cada uno de los siguientes elegido con probabilidad proporcional a su distancia al cuadrado al centroide existente más cercano) y compara las inercias del peor de 5 inicios.",
+          "Núcleo: haz que la validación cruzada mezcle los índices con una semilla antes de cortar las particiones, y agrega una versión estratificada que mantenga el balance de clases en cada partición.",
+          "Extensión: convierte el ejemplo de bagging en un pequeño bosque aleatorio dejando que cada división considere solo una variable elegida al azar, y compara 25 árboles de cada tipo."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why can two runs of k-means on the same data give different clusters, and what do practitioners do about it?",
+          "Why is 5-fold cross-validation a more reliable way to choose k for k-NN than a single validation split?",
+          "A hiring model never sees applicants' gender but recommends far fewer women. How can that happen?"
+        ],
+        "es": [
+          "¿Por qué dos ejecuciones de k-means con los mismos datos pueden dar grupos distintos, y qué hacen los profesionales al respecto?",
+          "¿Por qué la validación cruzada de 5 particiones es una forma más confiable de elegir k para k-NN que una sola división de validación?",
+          "Un modelo de contratación nunca ve el género de los postulantes, pero recomienda a muchas menos mujeres. ¿Cómo puede pasar eso?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "k-Means Clustering",
+            "es": "Agrupamiento k-means"
+          },
+          "definition": {
+            "en": "An unsupervised algorithm that splits points into k clusters by alternating two steps until nothing changes: assign each point to the nearest centroid, then move each centroid to the mean of its assigned points. It minimises inertia, the sum of squared distances from points to their centroids, but only finds a local optimum.",
+            "es": "Un algoritmo no supervisado que divide los puntos en k grupos alternando dos pasos hasta que nada cambia: asignar cada punto al centroide más cercano y luego mover cada centroide a la media de sus puntos asignados. Minimiza la inercia, la suma de las distancias al cuadrado de los puntos a sus centroides, pero solo encuentra un óptimo local."
+          }
+        },
+        {
+          "term": {
+            "en": "Choosing k",
+            "es": "Elegir k"
+          },
+          "definition": {
+            "en": "Picking the number of clusters, which k-means cannot learn by itself. The elbow method plots the best inertia for each k and looks for the bend after which extra clusters reduce it only a little; silhouette scores and domain knowledge are other checks.",
+            "es": "Elegir el número de grupos, algo que k-means no puede aprender por sí solo. El método del codo grafica la mejor inercia para cada k y busca la curva a partir de la cual los grupos extra la reducen solo un poco; el coeficiente de silueta y el conocimiento del dominio son otras comprobaciones."
+          }
+        },
+        {
+          "term": {
+            "en": "Cross-Validation and Grid Search",
+            "es": "Validación cruzada y búsqueda en cuadrícula"
+          },
+          "definition": {
+            "en": "k-fold cross-validation splits the training data into k folds, trains k models each holding out one fold for validation, and averages the k scores. A grid search runs cross-validation for every combination in a grid of hyperparameter values and keeps the best mean score.",
+            "es": "La validación cruzada de k particiones divide los datos de entrenamiento en k particiones, entrena k modelos dejando fuera una partición distinta para validar en cada uno, y promedia los k puntajes. Una búsqueda en cuadrícula ejecuta la validación cruzada para cada combinación de una cuadrícula de valores de hiperparámetros y se queda con la mejor media."
+          }
+        },
+        {
+          "term": {
+            "en": "Ensembles",
+            "es": "Conjuntos de modelos"
+          },
+          "definition": {
+            "en": "A model made of several models whose predictions are combined, by majority vote for classification or averaging for regression. Bagging (bootstrap aggregating) trains each model on a sample of the training data drawn with replacement; a random forest is bagged decision trees that also consider a random subset of features at each split.",
+            "es": "Un modelo formado por varios modelos cuyas predicciones se combinan, por mayoría de votos en clasificación o promediando en regresión. Bagging (agregación bootstrap) entrena cada modelo con una muestra de los datos de entrenamiento tomada con reemplazo; un bosque aleatorio son árboles de decisión con bagging que además consideran un subconjunto aleatorio de variables en cada división."
+          }
+        },
+        {
+          "term": {
+            "en": "Bias and Fairness",
+            "es": "Sesgo y equidad"
+          },
+          "definition": {
+            "en": "Bias is a systematic difference in how a model treats groups of people, often learned from biased historical labels or unrepresentative data. Fairness checks compare metrics per group, such as approval rate (demographic parity) or true positive rate among qualified people (equal opportunity). Proxy features can carry a protected attribute even when it is removed.",
+            "es": "El sesgo es una diferencia sistemática en cómo un modelo trata a distintos grupos de personas, a menudo aprendida de etiquetas históricas sesgadas o de datos poco representativos. Las comprobaciones de equidad comparan métricas por grupo, como la tasa de aprobación (paridad demográfica) o la tasa de verdaderos positivos entre las personas que califican (igualdad de oportunidades). Las variables sustitutas pueden llevar un atributo protegido aunque se haya quitado."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "scikit-learn User Guide: Clustering (k-means)",
+            "es": "Guía de usuario de scikit-learn: agrupamiento (k-means) (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/modules/clustering.html#k-means"
+        },
+        {
+          "label": {
+            "en": "scikit-learn User Guide: Cross-validation",
+            "es": "Guía de usuario de scikit-learn: validación cruzada (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+        },
+        {
+          "label": {
+            "en": "scikit-learn User Guide: Ensembles (bagging and random forests)",
+            "es": "Guía de usuario de scikit-learn: conjuntos de modelos (bagging y bosques aleatorios) (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/modules/ensemble.html"
+        },
+        {
+          "label": {
+            "en": "Google ML Crash Course: Fairness",
+            "es": "Curso intensivo de ML de Google: equidad (en inglés)"
+          },
+          "url": "https://developers.google.com/machine-learning/crash-course/fairness"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What are the two steps that k-means repeats?",
+            "es": "¿Cuáles son los dos pasos que repite k-means?"
+          },
+          "options": {
+            "en": [
+              "Split the data, then train a tree",
+              "Assign each point to its nearest centroid, then move each centroid to the mean of its points",
+              "Pick k random points, then delete outliers",
+              "Compute the gradient, then step against it"
+            ],
+            "es": [
+              "Dividir los datos y luego entrenar un árbol",
+              "Asignar cada punto a su centroide más cercano y luego mover cada centroide a la media de sus puntos",
+              "Elegir k puntos al azar y luego borrar los atípicos",
+              "Calcular el gradiente y luego dar un paso en contra"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Assignment and update alternate until no point changes cluster. Each step can only lower the inertia, which is why the algorithm always stops.",
+            "es": "La asignación y la actualización se alternan hasta que ningún punto cambia de grupo. Cada paso solo puede bajar la inercia, y por eso el algoritmo siempre se detiene."
+          }
+        },
+        {
+          "question": {
+            "en": "Inertia for k = 1..6 is 1002, 408, 152, 46, 41, 36. Which k does the elbow method suggest?",
+            "es": "La inercia para k = 1..6 es 1002, 408, 152, 46, 41, 36. ¿Qué k sugiere el método del codo?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "2",
+              "4",
+              "6"
+            ],
+            "es": [
+              "1",
+              "2",
+              "4",
+              "6"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Big drops continue up to k = 4 (152 to 46); after that each extra cluster saves only about 5. The lowest inertia (k = 6) is not the goal, since it keeps falling as k grows.",
+            "es": "Las caídas grandes siguen hasta k = 4 (de 152 a 46); después, cada grupo extra ahorra solo unos 5. La menor inercia (k = 6) no es el objetivo, porque sigue bajando a medida que k crece."
+          }
+        },
+        {
+          "question": {
+            "en": "In 5-fold cross-validation on 100 rows, how many models are trained and how many rows does each validate on?",
+            "es": "En una validación cruzada de 5 particiones con 100 filas, ¿cuántos modelos se entrenan y con cuántas filas valida cada uno?"
+          },
+          "options": {
+            "en": [
+              "1 model, 20 rows",
+              "5 models, 80 rows each",
+              "5 models, 20 rows each",
+              "100 models, 1 row each"
+            ],
+            "es": [
+              "1 modelo, 20 filas",
+              "5 modelos, 80 filas cada uno",
+              "5 modelos, 20 filas cada uno",
+              "100 modelos, 1 fila cada uno"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each of the 5 models trains on 80 rows and validates on the 20 it did not see; every row is used for validation exactly once. 100 models with 1 row each would be leave-one-out.",
+            "es": "Cada uno de los 5 modelos entrena con 80 filas y valida con las 20 que no vio; cada fila se usa para validar exactamente una vez. 100 modelos con 1 fila cada uno sería dejar uno fuera."
+          }
+        },
+        {
+          "question": {
+            "en": "A grid search tries 4 values of k and 2 scaling options with 5-fold cross-validation. How many models does it train?",
+            "es": "Una búsqueda en cuadrícula prueba 4 valores de k y 2 opciones de escalado con validación cruzada de 5 particiones. ¿Cuántos modelos entrena?"
+          },
+          "options": {
+            "en": [
+              "8",
+              "11",
+              "20",
+              "40"
+            ],
+            "es": [
+              "8",
+              "11",
+              "20",
+              "40"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "4 × 2 = 8 combinations, each cross-validated 5 times: 40 fits (plus one final refit on all the training data with the winning setting).",
+            "es": "4 × 2 = 8 combinaciones, cada una con validación cruzada de 5 particiones: 40 ajustes (más un reajuste final con todos los datos de entrenamiento y la configuración ganadora)."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does bagging train each tree on a bootstrap sample instead of the full training set?",
+            "es": "¿Por qué bagging entrena cada árbol con una muestra bootstrap en lugar de con todo el conjunto de entrenamiento?"
+          },
+          "options": {
+            "en": [
+              "To make training faster",
+              "So the trees differ and make different mistakes, which voting can cancel out",
+              "Because trees cannot handle more than half the data",
+              "To remove the need for a test set"
+            ],
+            "es": [
+              "Para que el entrenamiento sea más rápido",
+              "Para que los árboles sean distintos y cometan errores distintos, que la votación puede cancelar",
+              "Porque los árboles no pueden manejar más de la mitad de los datos",
+              "Para no necesitar un conjunto de prueba"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Identical trees would vote identically. Sampling with replacement gives each tree a slightly different dataset, so their errors are less correlated and the majority vote is more accurate.",
+            "es": "Árboles idénticos votarían igual. Muestrear con reemplazo le da a cada árbol un conjunto de datos un poco distinto, así que sus errores están menos correlacionados y la votación por mayoría es más precisa."
+          }
+        },
+        {
+          "question": {
+            "en": "Among applicants who would repay, a loan model approves 83% of group A and 50% of group B. Which fairness criterion does this violate?",
+            "es": "Entre los postulantes que pagarían, un modelo de préstamos aprueba al 83% del grupo A y al 50% del grupo B. ¿Qué criterio de equidad viola?"
+          },
+          "options": {
+            "en": [
+              "Equal opportunity (equal true positive rates)",
+              "Calibration of the sigmoid",
+              "k-fold independence",
+              "None, because the group was not a feature"
+            ],
+            "es": [
+              "Igualdad de oportunidades (tasas de verdaderos positivos iguales)",
+              "La calibración de la sigmoide",
+              "La independencia de las particiones",
+              "Ninguno, porque el grupo no era una variable"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Equal opportunity asks that qualified people in each group are approved at the same rate. A 33-point gap fails it, whether or not the group column was used, because proxies can carry the group.",
+            "es": "La igualdad de oportunidades pide que las personas que califican en cada grupo se aprueben con la misma tasa. Una diferencia de 33 puntos no la cumple, se haya usado o no la columna del grupo, porque las variables sustitutas pueden llevar el grupo."
           }
         }
       ]

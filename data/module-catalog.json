@@ -18,7 +18,8 @@
   "cpp",
   "backend",
   "software-engineering",
-  "docker"
+  "docker",
+  "machine-learning"
  ],
  "sequence": [
   "python-first-programs",
@@ -124,7 +125,11 @@
   "dk-containers",
   "dk-dockerfiles",
   "dk-compose",
-  "dk-deploying"
+  "dk-deploying",
+  "ml-workflow",
+  "ml-regression",
+  "ml-classification",
+  "ml-beyond"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -230,7 +235,11 @@
   "dk-containers": "docker",
   "dk-dockerfiles": "docker",
   "dk-compose": "docker",
-  "dk-deploying": "docker"
+  "dk-deploying": "docker",
+  "ml-workflow": "machine-learning",
+  "ml-regression": "machine-learning",
+  "ml-classification": "machine-learning",
+  "ml-beyond": "machine-learning"
  },
  "modules": [
   {
@@ -1994,6 +2003,74 @@
    "es": {
     "title": "Desplegar a producción",
     "description": "Lleva contenedores de un commit a usuarios reales de forma segura: pipelines de CI/CD en GitHub Actions que prueban, construyen y publican imágenes etiquetadas, estrategias de despliegue rolling, blue-green y canary con vuelta atrás, una sola imagen configurada para cada entorno al estilo twelve-factor, monitoreo con registros estructurados, métricas, alertas y chequeos de liveness y readiness, y lo que una plataforma como Render, Fly.io o Cloud Run hace por ti."
+   }
+  },
+  {
+   "id": "ml-workflow",
+   "title": "The Machine Learning Workflow",
+   "description": "The steps every real project follows before any clever algorithm: framing a question as supervised regression, classification or unsupervised learning, splitting data into train, validation and test sets (stratified and reproducible), scaling numeric features and one-hot encoding categories using training statistics only, measuring a baseline to beat, and reading train versus test error to spot underfitting and overfitting.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Framing the Problem",
+    "Train, Validation and Test Sets",
+    "Feature Scaling and Encoding",
+    "Baselines",
+    "Underfitting and Overfitting"
+   ],
+   "es": {
+    "title": "El flujo de trabajo del aprendizaje automático",
+    "description": "Los pasos que sigue todo proyecto real antes de cualquier algoritmo ingenioso: plantear una pregunta como regresión supervisada, clasificación o aprendizaje no supervisado, dividir los datos en conjuntos de entrenamiento, validación y prueba (estratificados y reproducibles), escalar las variables numéricas y codificar las categorías con one-hot usando solo estadísticas del entrenamiento, medir un modelo de referencia que haya que superar, y leer el error de entrenamiento frente al de prueba para detectar subajuste y sobreajuste."
+   }
+  },
+  {
+   "id": "ml-regression",
+   "title": "Regression",
+   "description": "Predict numbers with linear models built from scratch: the closed-form least-squares line, gradient descent derived and compared with it (learning rate, centring and divergence), multiple features solved with the normal equations, polynomial features with a ridge penalty that tames overfitting, and evaluating predictions with MAE, MSE, RMSE and R².",
+   "difficulty": "intermediate",
+   "topics": [
+    "Simple Linear Regression",
+    "Gradient Descent",
+    "Multiple Features",
+    "Polynomial Features and Regularisation",
+    "Regression Metrics"
+   ],
+   "es": {
+    "title": "Regresión",
+    "description": "Predice números con modelos lineales construidos desde cero: la recta de mínimos cuadrados en forma cerrada, el descenso de gradiente deducido y comparado con ella (tasa de aprendizaje, centrado y divergencia), varias variables resueltas con las ecuaciones normales, variables polinómicas con una penalización ridge que controla el sobreajuste, y la evaluación de predicciones con MAE, MSE, RMSE y R²."
+   }
+  },
+  {
+   "id": "ml-classification",
+   "title": "Classification",
+   "description": "Predict categories with three classic models built from scratch and judge them honestly: logistic regression with the sigmoid, log-loss and gradient descent; k-nearest neighbours with k chosen on validation data; decision trees grown by Gini impurity; the confusion matrix, precision, recall, F1 and the ROC curve with AUC; and class imbalance handled with class weights and threshold moving.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Logistic Regression",
+    "k-Nearest Neighbours",
+    "Decision Trees",
+    "Precision, Recall and F1",
+    "Class Imbalance"
+   ],
+   "es": {
+    "title": "Clasificación",
+    "description": "Predice categorías con tres modelos clásicos construidos desde cero y evalúalos con honestidad: regresión logística con la sigmoide, la pérdida logarítmica y el descenso de gradiente; k vecinos más cercanos con k elegido con datos de validación; árboles de decisión construidos con la impureza de Gini; la matriz de confusión, la precisión, la exhaustividad, F1 y la curva ROC con el AUC; y el desbalance de clases manejado con pesos de clase y moviendo el umbral."
+   }
+  },
+  {
+   "id": "ml-beyond",
+   "title": "Unsupervised Learning and Model Selection",
+   "description": "Find structure without labels and choose models you can trust: k-means clustering step by step and its local optima, choosing the number of clusters with the elbow method and restarts, k-fold cross-validation combined with a grid search over hyperparameters, ensembles built by majority voting and bagging (the idea behind random forests), and auditing a model for bias with group metrics and proxy features.",
+   "difficulty": "intermediate",
+   "topics": [
+    "k-Means Clustering",
+    "Choosing k",
+    "Cross-Validation and Grid Search",
+    "Ensembles",
+    "Bias and Fairness"
+   ],
+   "es": {
+    "title": "Aprendizaje no supervisado y selección de modelos",
+    "description": "Encuentra estructura sin etiquetas y elige modelos en los que puedas confiar: el agrupamiento k-means paso a paso y sus óptimos locales, elegir el número de grupos con el método del codo y varios reinicios, validación cruzada de k particiones combinada con una búsqueda en cuadrícula de hiperparámetros, conjuntos de modelos con votación por mayoría y bagging (la idea detrás de los bosques aleatorios), y la auditoría de un modelo para detectar sesgos con métricas por grupo y variables sustitutas."
    }
   }
  ]

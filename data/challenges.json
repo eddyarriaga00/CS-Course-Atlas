@@ -10778,5 +10778,581 @@
     ]
    ]
   }
+ ],
+ "ml-workflow": [
+  {
+   "id": "ml-split-by-index",
+   "title": {
+    "en": "Train/test split by index",
+    "es": "División entrenamiento/prueba por índice"
+   },
+   "prompt": {
+    "en": "Write `split_indices(n, test_ratio, seed)` that shuffles the indices `0..n-1` with `random.Random(seed).shuffle`, puts the first `round(n * test_ratio)` shuffled indices in the test set and the rest in the training set, and returns `(sorted(train), sorted(test))`. Import `random` inside your code.",
+    "es": "Escribe `split_indices(n, test_ratio, seed)` que mezcle los índices `0..n-1` con `random.Random(seed).shuffle`, ponga los primeros `round(n * test_ratio)` índices mezclados en el conjunto de prueba y el resto en el de entrenamiento, y devuelva `(sorted(train), sorted(test))`. Importa `random` dentro de tu código."
+   },
+   "starter": "import random\n\ndef split_indices(n, test_ratio, seed):\n    # TODO: shuffle before cutting\n    cut = round(n * test_ratio)\n    idx = list(range(n))\n    return idx[cut:], idx[:cut]\n",
+   "solution": "import random\n\ndef split_indices(n, test_ratio, seed):\n    idx = list(range(n))\n    random.Random(seed).shuffle(idx)\n    cut = round(n * test_ratio)\n    return sorted(idx[cut:]), sorted(idx[:cut])\n",
+   "hint": {
+    "en": "Build `idx = list(range(n))`, shuffle it in place with `random.Random(seed).shuffle(idx)`, then slice at `cut` and sort both parts.",
+    "es": "Construye `idx = list(range(n))`, mézclalo en su lugar con `random.Random(seed).shuffle(idx)`, luego córtalo en `cut` y ordena ambas partes."
+   },
+   "tests": [
+    [
+     "len(split_indices(10, 0.2, 1)[1])",
+     "2"
+    ],
+    [
+     "sorted(split_indices(10, 0.3, 4)[0] + split_indices(10, 0.3, 4)[1])",
+     "list(range(10))"
+    ],
+    [
+     "split_indices(10, 0.2, 1) == split_indices(10, 0.2, 1)",
+     "True"
+    ],
+    [
+     "split_indices(10, 0.2, 1)[1]",
+     "[6, 8]"
+    ],
+    [
+     "split_indices(10, 0.2, 7)",
+     "([0, 1, 2, 4, 5, 6, 7, 9], [3, 8])"
+    ]
+   ]
+  },
+  {
+   "id": "ml-standardise",
+   "title": {
+    "en": "Standardise with training statistics",
+    "es": "Estandarizar con estadísticas de entrenamiento"
+   },
+   "prompt": {
+    "en": "Write `standardise(train, values)` that computes the mean and the population standard deviation (divide by `len(train)`) of the list `train` and returns `values` transformed with `(v - mean) / std`, each rounded to 3 decimals. Use `math.sqrt`.",
+    "es": "Escribe `standardise(train, values)` que calcule la media y la desviación estándar poblacional (dividiendo entre `len(train)`) de la lista `train` y devuelva `values` transformados con `(v - media) / desv`, cada uno redondeado a 3 decimales. Usa `math.sqrt`."
+   },
+   "starter": "import math\n\ndef standardise(train, values):\n    mean = sum(values) / len(values)   # uses the wrong data\n    std = math.sqrt(sum((v - mean) ** 2 for v in values) / len(values))\n    return [round((v - mean) / std, 3) for v in values]\n",
+   "solution": "import math\n\ndef standardise(train, values):\n    mean = sum(train) / len(train)\n    std = math.sqrt(sum((v - mean) ** 2 for v in train) / len(train))\n    return [round((v - mean) / std, 3) for v in values]\n",
+   "hint": {
+    "en": "The statistics must come from `train` only, even when you transform other values. Then apply `(v - mean) / std` to each value.",
+    "es": "Las estadísticas deben salir solo de `train`, aunque transformes otros valores. Después aplica `(v - media) / desv` a cada valor."
+   },
+   "tests": [
+    [
+     "standardise([2, 4, 6], [2, 4, 6])",
+     "[-1.225, 0.0, 1.225]"
+    ],
+    [
+     "standardise([2, 4, 6], [8])",
+     "[2.449]"
+    ],
+    [
+     "standardise([10, 20], [15, 30])",
+     "[0.0, 3.0]"
+    ],
+    [
+     "standardise([1, 1, 1, 5], [1, 5])",
+     "[-0.577, 1.732]"
+    ]
+   ]
+  },
+  {
+   "id": "ml-one-hot",
+   "title": {
+    "en": "One-hot encoding",
+    "es": "Codificación one-hot"
+   },
+   "prompt": {
+    "en": "Write `one_hot(train_values, value)` that returns a list with one 0/1 entry per distinct category in `train_values`, in sorted order, with a 1 for the category equal to `value`. A value never seen in training gives all zeros.",
+    "es": "Escribe `one_hot(train_values, value)` que devuelva una lista con una entrada de 0 o 1 por cada categoría distinta de `train_values`, en orden alfabético, con un 1 en la categoría igual a `value`. Un valor que nunca apareció en el entrenamiento da todo ceros."
+   },
+   "starter": "def one_hot(train_values, value):\n    categories = sorted(set(train_values))\n    return categories.index(value)\n",
+   "solution": "def one_hot(train_values, value):\n    categories = sorted(set(train_values))\n    return [1 if value == c else 0 for c in categories]\n",
+   "hint": {
+    "en": "Get the categories with `sorted(set(train_values))`, then build `[1 if value == c else 0 for c in categories]`.",
+    "es": "Obtén las categorías con `sorted(set(train_values))` y luego construye `[1 if value == c else 0 for c in categories]`."
+   },
+   "tests": [
+    [
+     "one_hot(['red', 'green', 'blue', 'green'], 'green')",
+     "[0, 1, 0]"
+    ],
+    [
+     "one_hot(['red', 'green', 'blue'], 'blue')",
+     "[1, 0, 0]"
+    ],
+    [
+     "one_hot(['petrol', 'diesel'], 'electric')",
+     "[0, 0]"
+    ],
+    [
+     "one_hot(['b', 'a', 'c', 'a'], 'c')",
+     "[0, 0, 1]"
+    ]
+   ]
+  },
+  {
+   "id": "ml-majority-baseline",
+   "title": {
+    "en": "Majority-class baseline",
+    "es": "Referencia de clase mayoritaria"
+   },
+   "prompt": {
+    "en": "Write `baseline_accuracy(train_labels, test_labels)` that finds the most common label in `train_labels` and returns the share of `test_labels` equal to it (a float). On a tie, use the label that appears first in `train_labels` (which is what `Counter.most_common` does).",
+    "es": "Escribe `baseline_accuracy(train_labels, test_labels)` que encuentre la etiqueta más común de `train_labels` y devuelva la proporción de `test_labels` igual a ella (un float). Si hay empate, usa la etiqueta que aparece primero en `train_labels` (que es lo que hace `Counter.most_common`)."
+   },
+   "starter": "def baseline_accuracy(train_labels, test_labels):\n    majority = test_labels[0]\n    return sum(1 for t in test_labels if t == majority) / len(test_labels)\n",
+   "solution": "from collections import Counter\n\ndef baseline_accuracy(train_labels, test_labels):\n    majority = Counter(train_labels).most_common(1)[0][0]\n    return sum(1 for t in test_labels if t == majority) / len(test_labels)\n",
+   "hint": {
+    "en": "`Counter(train_labels).most_common(1)[0][0]` is the majority label of the TRAINING data. Then count matches in the test labels.",
+    "es": "`Counter(train_labels).most_common(1)[0][0]` es la etiqueta mayoritaria de los datos de ENTRENAMIENTO. Luego cuenta las coincidencias en las etiquetas de prueba."
+   },
+   "tests": [
+    [
+     "baseline_accuracy([0, 0, 0, 1], [0, 1, 0, 0])",
+     "0.75"
+    ],
+    [
+     "baseline_accuracy(['spam', 'ham', 'ham'], ['spam', 'spam', 'ham', 'spam'])",
+     "0.25"
+    ],
+    [
+     "baseline_accuracy([1, 1, 0], [0, 0])",
+     "0.0"
+    ],
+    [
+     "baseline_accuracy(['a', 'b'], ['a', 'b', 'b', 'b'])",
+     "0.25"
+    ]
+   ]
+  }
+ ],
+ "ml-regression": [
+  {
+   "id": "ml-mse",
+   "title": {
+    "en": "Mean squared error",
+    "es": "Error cuadrático medio"
+   },
+   "prompt": {
+    "en": "Write `mse(actual, predicted)` that returns the mean of the squared differences between the two lists.",
+    "es": "Escribe `mse(actual, predicted)` que devuelva la media de las diferencias al cuadrado entre las dos listas."
+   },
+   "starter": "def mse(actual, predicted):\n    return sum(abs(a - p) for a, p in zip(actual, predicted)) / len(actual)\n",
+   "solution": "def mse(actual, predicted):\n    return sum((a - p) ** 2 for a, p in zip(actual, predicted)) / len(actual)\n",
+   "hint": {
+    "en": "Square each difference with `** 2` (the starter computes MAE), add them and divide by the count.",
+    "es": "Eleva cada diferencia al cuadrado con `** 2` (el código inicial calcula el MAE), súmalas y divide entre la cantidad."
+   },
+   "tests": [
+    [
+     "mse([3, 5], [3, 5])",
+     "0.0"
+    ],
+    [
+     "mse([1, 2, 3], [2, 2, 5])",
+     "5 / 3"
+    ],
+    [
+     "mse([200, 250, 180, 310], [200, 250, 180, 390])",
+     "1600.0"
+    ],
+    [
+     "mse([0, 0], [3, -3])",
+     "9.0"
+    ]
+   ]
+  },
+  {
+   "id": "ml-r2",
+   "title": {
+    "en": "R-squared",
+    "es": "R cuadrado"
+   },
+   "prompt": {
+    "en": "Write `r2(actual, predicted)` that returns `1 - SS_res / SS_tot`, where `SS_res` is the sum of squared errors and `SS_tot` the sum of squared differences between `actual` and its mean. Round the result to 3 decimals.",
+    "es": "Escribe `r2(actual, predicted)` que devuelva `1 - SS_res / SS_tot`, donde `SS_res` es la suma de los errores al cuadrado y `SS_tot` la suma de las diferencias al cuadrado entre `actual` y su media. Redondea el resultado a 3 decimales."
+   },
+   "starter": "def r2(actual, predicted):\n    ss_res = sum((a - p) ** 2 for a, p in zip(actual, predicted))\n    return round(1 - ss_res, 3)\n",
+   "solution": "def r2(actual, predicted):\n    mean = sum(actual) / len(actual)\n    ss_res = sum((a - p) ** 2 for a, p in zip(actual, predicted))\n    ss_tot = sum((a - mean) ** 2 for a in actual)\n    return round(1 - ss_res / ss_tot, 3)\n",
+   "hint": {
+    "en": "Compute the mean of `actual`, then `ss_tot = sum((a - mean) ** 2 ...)`. A perfect model gives 1.0 and predicting the mean gives 0.0.",
+    "es": "Calcula la media de `actual` y luego `ss_tot = sum((a - mean) ** 2 ...)`. Un modelo perfecto da 1.0 y predecir la media da 0.0."
+   },
+   "tests": [
+    [
+     "r2([1, 2, 3], [1, 2, 3])",
+     "1.0"
+    ],
+    [
+     "r2([1, 2, 3], [2, 2, 2])",
+     "0.0"
+    ],
+    [
+     "r2([200, 250, 180, 310, 275, 230, 190, 260], [210, 240, 185, 300, 280, 220, 200, 255])",
+     "0.96"
+    ],
+    [
+     "r2([1, 2, 3], [3, 2, 1])",
+     "-3.0"
+    ]
+   ]
+  },
+  {
+   "id": "ml-fit-line",
+   "title": {
+    "en": "Closed-form least-squares line",
+    "es": "Recta de mínimos cuadrados en forma cerrada"
+   },
+   "prompt": {
+    "en": "Write `fit_line(xs, ys)` that returns `(slope, intercept)` of the least-squares line, using `slope = sum((x - mx) * (y - my)) / sum((x - mx) ** 2)` and `intercept = my - slope * mx`. Round both to 3 decimals.",
+    "es": "Escribe `fit_line(xs, ys)` que devuelva `(pendiente, intercepto)` de la recta de mínimos cuadrados, usando `pendiente = sum((x - mx) * (y - my)) / sum((x - mx) ** 2)` e `intercepto = my - pendiente * mx`. Redondea ambos a 3 decimales."
+   },
+   "starter": "def fit_line(xs, ys):\n    slope = (ys[-1] - ys[0]) / (xs[-1] - xs[0])   # only uses two points\n    intercept = ys[0] - slope * xs[0]\n    return round(slope, 3), round(intercept, 3)\n",
+   "solution": "def fit_line(xs, ys):\n    n = len(xs)\n    mx, my = sum(xs) / n, sum(ys) / n\n    slope = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)\n    intercept = my - slope * mx\n    return round(slope, 3), round(intercept, 3)\n",
+   "hint": {
+    "en": "Compute the means first. The numerator pairs each x with its y using `zip`; the denominator only uses x.",
+    "es": "Calcula primero las medias. El numerador empareja cada x con su y usando `zip`; el denominador solo usa x."
+   },
+   "tests": [
+    [
+     "fit_line([1, 2, 3], [2, 4, 6])",
+     "(2.0, 0.0)"
+    ],
+    [
+     "fit_line([1, 2, 3, 4, 5, 6, 7, 8], [52, 55, 61, 64, 68, 74, 75, 83])",
+     "(4.286, 47.214)"
+    ],
+    [
+     "fit_line([0, 1, 2, 3], [1, 3, 2, 6])",
+     "(1.4, 0.9)"
+    ],
+    [
+     "fit_line([2, 4, 6], [10, 7, 4])",
+     "(-1.5, 13.0)"
+    ]
+   ]
+  },
+  {
+   "id": "ml-gd-step",
+   "title": {
+    "en": "One gradient descent step",
+    "es": "Un paso de descenso de gradiente"
+   },
+   "prompt": {
+    "en": "Write `gd_step(w, b, xs, ys, rate)` that performs ONE gradient descent step on the MSE of `y = w * x + b` and returns the new `(w, b)` rounded to 4 decimals. The gradients are `dw = 2 / n * sum(error * x)` and `db = 2 / n * sum(error)` with `error = w * x + b - y`.",
+    "es": "Escribe `gd_step(w, b, xs, ys, rate)` que haga UN paso de descenso de gradiente sobre el MSE de `y = w * x + b` y devuelva el nuevo `(w, b)` redondeado a 4 decimales. Los gradientes son `dw = 2 / n * sum(error * x)` y `db = 2 / n * sum(error)` con `error = w * x + b - y`."
+   },
+   "starter": "def gd_step(w, b, xs, ys, rate):\n    n = len(xs)\n    errors = [w * x + b - y for x, y in zip(xs, ys)]\n    dw = 2 / n * sum(e * x for e, x in zip(errors, xs))\n    db = 2 / n * sum(errors)\n    return round(w + rate * dw, 4), round(b + rate * db, 4)\n",
+   "solution": "def gd_step(w, b, xs, ys, rate):\n    n = len(xs)\n    errors = [w * x + b - y for x, y in zip(xs, ys)]\n    dw = 2 / n * sum(e * x for e, x in zip(errors, xs))\n    db = 2 / n * sum(errors)\n    return round(w - rate * dw, 4), round(b - rate * db, 4)\n",
+   "hint": {
+    "en": "The gradient points uphill. Gradient DESCENT subtracts it: `w - rate * dw` and `b - rate * db`.",
+    "es": "El gradiente apunta cuesta arriba. El DESCENSO de gradiente lo resta: `w - rate * dw` y `b - rate * db`."
+   },
+   "tests": [
+    [
+     "gd_step(0.0, 0.0, [1, 2, 3], [2, 4, 6], 0.1)",
+     "(1.8667, 0.8)"
+    ],
+    [
+     "gd_step(2.0, 0.0, [1, 2, 3], [2, 4, 6], 0.1)",
+     "(2.0, 0.0)"
+    ],
+    [
+     "gd_step(1.0, 1.0, [0, 2], [1, 5], 0.05)",
+     "(1.2, 1.1)"
+    ],
+    [
+     "gd_step(3.0, 0.0, [1, 2], [2, 4], 0.1)",
+     "(2.5, -0.3)"
+    ]
+   ]
+  }
+ ],
+ "ml-classification": [
+  {
+   "id": "ml-gini",
+   "title": {
+    "en": "Gini impurity",
+    "es": "Impureza de Gini"
+   },
+   "prompt": {
+    "en": "Write `gini(labels)` that returns `1 - sum(share ** 2)` over the classes in `labels`, rounded to 3 decimals. An empty list has impurity `0.0`.",
+    "es": "Escribe `gini(labels)` que devuelva `1 - sum(proporción ** 2)` sobre las clases de `labels`, redondeado a 3 decimales. Una lista vacía tiene impureza `0.0`."
+   },
+   "starter": "def gini(labels):\n    n = len(labels)\n    return round(1 - (labels.count(labels[0]) / n) ** 2, 3)\n",
+   "solution": "from collections import Counter\n\ndef gini(labels):\n    if not labels:\n        return 0.0\n    n = len(labels)\n    return round(1 - sum((c / n) ** 2 for c in Counter(labels).values()), 3)\n",
+   "hint": {
+    "en": "Count every class with `Counter(labels)`, turn each count into a share `c / n`, square, add, and subtract from 1. Handle the empty list first.",
+    "es": "Cuenta cada clase con `Counter(labels)`, convierte cada conteo en una proporción `c / n`, elévala al cuadrado, súmalas y réstalas de 1. Maneja primero la lista vacía."
+   },
+   "tests": [
+    [
+     "gini(['yes', 'yes', 'yes'])",
+     "0.0"
+    ],
+    [
+     "gini(['yes', 'no'])",
+     "0.5"
+    ],
+    [
+     "gini(['yes', 'yes', 'yes', 'no'])",
+     "0.375"
+    ],
+    [
+     "gini(['a', 'b', 'c'])",
+     "0.667"
+    ],
+    [
+     "gini([])",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "ml-precision-recall",
+   "title": {
+    "en": "Precision, recall and F1",
+    "es": "Precisión, exhaustividad y F1"
+   },
+   "prompt": {
+    "en": "Write `prf(truth, pred)` for 0/1 lists that returns `(precision, recall, f1)` for the positive class 1, each rounded to 3 decimals. If a denominator is 0, that metric is `0.0`.",
+    "es": "Escribe `prf(truth, pred)` para listas de 0 y 1 que devuelva `(precision, recall, f1)` para la clase positiva 1, cada uno redondeado a 3 decimales. Si un denominador es 0, esa métrica es `0.0`."
+   },
+   "starter": "def prf(truth, pred):\n    correct = sum(t == p for t, p in zip(truth, pred)) / len(truth)\n    return round(correct, 3), round(correct, 3), round(correct, 3)\n",
+   "solution": "def prf(truth, pred):\n    tp = sum(t == 1 and p == 1 for t, p in zip(truth, pred))\n    fp = sum(t == 0 and p == 1 for t, p in zip(truth, pred))\n    fn = sum(t == 1 and p == 0 for t, p in zip(truth, pred))\n    precision = tp / (tp + fp) if tp + fp else 0.0\n    recall = tp / (tp + fn) if tp + fn else 0.0\n    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0\n    return round(precision, 3), round(recall, 3), round(f1, 3)\n",
+   "hint": {
+    "en": "Count TP, FP and FN with `zip`. Precision = TP / (TP + FP), recall = TP / (TP + FN), F1 = 2PR / (P + R). Guard every division.",
+    "es": "Cuenta TP, FP y FN con `zip`. Precisión = TP / (TP + FP), exhaustividad = TP / (TP + FN), F1 = 2PR / (P + R). Protege cada división."
+   },
+   "tests": [
+    [
+     "prf([1, 1, 0, 0], [1, 0, 1, 0])",
+     "(0.5, 0.5, 0.5)"
+    ],
+    [
+     "prf([1, 1, 1, 0, 0], [1, 1, 0, 0, 0])",
+     "(1.0, 0.667, 0.8)"
+    ],
+    [
+     "prf([0, 0, 1], [0, 0, 0])",
+     "(0.0, 0.0, 0.0)"
+    ],
+    [
+     "prf([1, 0, 0, 0], [1, 1, 1, 0])",
+     "(0.333, 1.0, 0.5)"
+    ]
+   ]
+  },
+  {
+   "id": "ml-knn-predict",
+   "title": {
+    "en": "k-NN prediction",
+    "es": "Predicción con k-NN"
+   },
+   "prompt": {
+    "en": "Write `knn_predict(train, point, k)` where `train` is a list of `((x, y), label)` pairs. Sort the training examples by Euclidean distance to `point` (use `math.dist`; Python's sort keeps the original order on ties), take the first `k` and return the most common label among them (`Counter.most_common`).",
+    "es": "Escribe `knn_predict(train, point, k)` donde `train` es una lista de pares `((x, y), etiqueta)`. Ordena los ejemplos de entrenamiento por distancia euclidiana a `point` (usa `math.dist`; el ordenamiento de Python mantiene el orden original en los empates), toma los primeros `k` y devuelve la etiqueta más común entre ellos (`Counter.most_common`)."
+   },
+   "starter": "import math\nfrom collections import Counter\n\ndef knn_predict(train, point, k):\n    nearest = train[:k]   # not sorted by distance!\n    return Counter(label for _, label in nearest).most_common(1)[0][0]\n",
+   "solution": "import math\nfrom collections import Counter\n\ndef knn_predict(train, point, k):\n    nearest = sorted(train, key=lambda ex: math.dist(point, ex[0]))[:k]\n    return Counter(label for _, label in nearest).most_common(1)[0][0]\n",
+   "hint": {
+    "en": "Use `sorted(train, key=lambda ex: math.dist(point, ex[0]))[:k]` before voting.",
+    "es": "Usa `sorted(train, key=lambda ex: math.dist(point, ex[0]))[:k]` antes de votar."
+   },
+   "tests": [
+    [
+     "knn_predict([((0, 0), 'a'), ((1, 0), 'a'), ((5, 5), 'b'), ((6, 5), 'b'), ((5, 6), 'b')], (5.5, 5.5), 3)",
+     "'b'"
+    ],
+    [
+     "knn_predict([((5, 5), 'b'), ((0, 0), 'a'), ((1, 0), 'a'), ((0, 1), 'a')], (0.2, 0.2), 3)",
+     "'a'"
+    ],
+    [
+     "knn_predict([((0, 0), 'a'), ((10, 10), 'b')], (9, 9), 1)",
+     "'b'"
+    ],
+    [
+     "knn_predict([((1, 1), 'x'), ((2, 2), 'y'), ((3, 3), 'y'), ((9, 9), 'x')], (2.4, 2.4), 3)",
+     "'y'"
+    ]
+   ]
+  },
+  {
+   "id": "ml-log-loss",
+   "title": {
+    "en": "Log-loss",
+    "es": "Pérdida logarítmica"
+   },
+   "prompt": {
+    "en": "Write `log_loss(truth, probs)` that returns the average of `-(y * log(p) + (1 - y) * log(1 - p))` over the pairs, rounded to 3 decimals. Use `math.log`. You will never get p equal to 0 or 1.",
+    "es": "Escribe `log_loss(truth, probs)` que devuelva el promedio de `-(y * log(p) + (1 - y) * log(1 - p))` sobre los pares, redondeado a 3 decimales. Usa `math.log`. Nunca recibirás p igual a 0 o 1."
+   },
+   "starter": "import math\n\ndef log_loss(truth, probs):\n    return round(sum(-math.log(p) for p in probs) / len(probs), 3)\n",
+   "solution": "import math\n\ndef log_loss(truth, probs):\n    total = 0.0\n    for y, p in zip(truth, probs):\n        total -= y * math.log(p) + (1 - y) * math.log(1 - p)\n    return round(total / len(truth), 3)\n",
+   "hint": {
+    "en": "For a true 1 the loss is `-log(p)`, for a true 0 it is `-log(1 - p)`. The formula with `y` and `1 - y` picks the right one automatically.",
+    "es": "Para un 1 real la pérdida es `-log(p)`, para un 0 real es `-log(1 - p)`. La fórmula con `y` y `1 - y` elige la correcta automáticamente."
+   },
+   "tests": [
+    [
+     "log_loss([1], [0.9])",
+     "0.105"
+    ],
+    [
+     "log_loss([0], [0.9])",
+     "2.303"
+    ],
+    [
+     "log_loss([1, 0], [0.5, 0.5])",
+     "0.693"
+    ],
+    [
+     "log_loss([1, 0, 1], [0.8, 0.3, 0.6])",
+     "0.364"
+    ]
+   ]
+  }
+ ],
+ "ml-beyond": [
+  {
+   "id": "ml-kmeans-assign",
+   "title": {
+    "en": "k-means assignment step",
+    "es": "Paso de asignación de k-means"
+   },
+   "prompt": {
+    "en": "Write `assign(points, centroids)` that returns a list with, for each point, the index of its nearest centroid by Euclidean distance (`math.dist`). On a tie, use the lower index.",
+    "es": "Escribe `assign(points, centroids)` que devuelva una lista con, para cada punto, el índice de su centroide más cercano según la distancia euclidiana (`math.dist`). En caso de empate, usa el índice menor."
+   },
+   "starter": "import math\n\ndef assign(points, centroids):\n    return [max(range(len(centroids)), key=lambda c: math.dist(p, centroids[c])) for p in points]\n",
+   "solution": "import math\n\ndef assign(points, centroids):\n    return [min(range(len(centroids)), key=lambda c: math.dist(p, centroids[c])) for p in points]\n",
+   "hint": {
+    "en": "For each point, `min(range(len(centroids)), key=...)` returns the index with the smallest distance, and `min` keeps the first one on ties.",
+    "es": "Para cada punto, `min(range(len(centroids)), key=...)` devuelve el índice con la menor distancia, y `min` conserva el primero en caso de empate."
+   },
+   "tests": [
+    [
+     "assign([(0, 0), (10, 10)], [(1, 1), (9, 9)])",
+     "[0, 1]"
+    ],
+    [
+     "assign([(1, 1.5), (1.5, 2), (6, 6.5), (2, 6)], [(1, 1), (6, 6), (2, 6.4)])",
+     "[0, 0, 1, 2]"
+    ],
+    [
+     "assign([(5, 0)], [(0, 0), (10, 0)])",
+     "[0]"
+    ],
+    [
+     "assign([], [(0, 0)])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "ml-kmeans-update",
+   "title": {
+    "en": "k-means update step",
+    "es": "Paso de actualización de k-means"
+   },
+   "prompt": {
+    "en": "Write `update(points, labels, k)` that returns a list of k centroids, where centroid `c` is the mean `(x, y)` of the points whose label is `c`, each coordinate rounded to 3 decimals. If a cluster is empty, use `None` for it.",
+    "es": "Escribe `update(points, labels, k)` que devuelva una lista de k centroides, donde el centroide `c` es la media `(x, y)` de los puntos cuya etiqueta es `c`, con cada coordenada redondeada a 3 decimales. Si un grupo está vacío, usa `None` para él."
+   },
+   "starter": "def update(points, labels, k):\n    return [points[c] for c in range(k)]\n",
+   "solution": "def update(points, labels, k):\n    result = []\n    for c in range(k):\n        members = [p for p, l in zip(points, labels) if l == c]\n        if not members:\n            result.append(None)\n            continue\n        result.append((round(sum(p[0] for p in members) / len(members), 3),\n                       round(sum(p[1] for p in members) / len(members), 3)))\n    return result\n",
+   "hint": {
+    "en": "Collect the members of each cluster with `zip(points, labels)`, then average the x and y coordinates separately.",
+    "es": "Junta los miembros de cada grupo con `zip(points, labels)` y luego promedia las coordenadas x e y por separado."
+   },
+   "tests": [
+    [
+     "update([(0, 0), (2, 0), (10, 10)], [0, 0, 1], 2)",
+     "[(1.0, 0.0), (10.0, 10.0)]"
+    ],
+    [
+     "update([(1, 1), (2, 2), (3, 3)], [1, 1, 1], 2)",
+     "[None, (2.0, 2.0)]"
+    ],
+    [
+     "update([(1, 1.5), (1.5, 2), (2, 1)], [0, 0, 0], 1)",
+     "[(1.5, 1.5)]"
+    ],
+    [
+     "update([(0, 0), (1, 0), (0, 1)], [0, 1, 0], 2)",
+     "[(0.0, 0.5), (1.0, 0.0)]"
+    ]
+   ]
+  },
+  {
+   "id": "ml-k-fold",
+   "title": {
+    "en": "k-fold indices",
+    "es": "Índices de k particiones"
+   },
+   "prompt": {
+    "en": "Write `k_fold(n, k)` that splits the indices `0..n-1`, in order, into `k` consecutive folds of almost equal size, and returns a list of k lists. When `n` is not divisible by `k`, the FIRST `n % k` folds get one extra index.",
+    "es": "Escribe `k_fold(n, k)` que divida los índices `0..n-1`, en orden, en `k` particiones consecutivas de tamaño casi igual, y devuelva una lista de k listas. Cuando `n` no es divisible entre `k`, las PRIMERAS `n % k` particiones reciben un índice extra."
+   },
+   "starter": "def k_fold(n, k):\n    size = n // k\n    return [list(range(i * size, (i + 1) * size)) for i in range(k)]\n",
+   "solution": "def k_fold(n, k):\n    folds, start = [], 0\n    for i in range(k):\n        size = n // k + (1 if i < n % k else 0)\n        folds.append(list(range(start, start + size)))\n        start += size\n    return folds\n",
+   "hint": {
+    "en": "Fold `i` has `n // k` indices plus one if `i < n % k`. Keep a running `start` so the folds are consecutive and cover every index.",
+    "es": "La partición `i` tiene `n // k` índices más uno si `i < n % k`. Lleva un `start` acumulado para que las particiones sean consecutivas y cubran todos los índices."
+   },
+   "tests": [
+    [
+     "k_fold(6, 3)",
+     "[[0, 1], [2, 3], [4, 5]]"
+    ],
+    [
+     "k_fold(7, 3)",
+     "[[0, 1, 2], [3, 4], [5, 6]]"
+    ],
+    [
+     "[len(f) for f in k_fold(11, 3)]",
+     "[4, 4, 3]"
+    ],
+    [
+     "sum(k_fold(10, 4), [])",
+     "list(range(10))"
+    ]
+   ]
+  },
+  {
+   "id": "ml-majority-vote",
+   "title": {
+    "en": "Ensemble majority vote",
+    "es": "Votación por mayoría de un conjunto"
+   },
+   "prompt": {
+    "en": "Write `vote(predictions)` where `predictions` is a list of lists: one list of predicted labels per model, all the same length. Return a list with the majority label at each position. On a tie, choose the label predicted by the earliest model among the tied ones (which is what `Counter.most_common` does when you count models in order).",
+    "es": "Escribe `vote(predictions)` donde `predictions` es una lista de listas: una lista de etiquetas predichas por cada modelo, todas del mismo largo. Devuelve una lista con la etiqueta mayoritaria en cada posición. En caso de empate, elige la etiqueta que predijo el primer modelo entre las empatadas (que es lo que hace `Counter.most_common` si cuentas los modelos en orden)."
+   },
+   "starter": "def vote(predictions):\n    return predictions[0]\n",
+   "solution": "from collections import Counter\n\ndef vote(predictions):\n    return [Counter(column).most_common(1)[0][0] for column in zip(*predictions)]\n",
+   "hint": {
+    "en": "`zip(*predictions)` gives one tuple per position with every model's label; `Counter(...).most_common(1)[0][0]` picks the winner.",
+    "es": "`zip(*predictions)` da una tupla por posición con la etiqueta de cada modelo; `Counter(...).most_common(1)[0][0]` elige la ganadora."
+   },
+   "tests": [
+    [
+     "vote([[1, 0, 1], [1, 1, 0], [0, 1, 1]])",
+     "[1, 1, 1]"
+    ],
+    [
+     "vote([['a', 'b'], ['b', 'b'], ['b', 'a']])",
+     "['b', 'b']"
+    ],
+    [
+     "vote([[0, 1], [1, 0]])",
+     "[0, 1]"
+    ],
+    [
+     "vote([[1, 0, 0, 1], [0, 0, 1, 1], [1, 0, 1, 0], [1, 1, 0, 0], [0, 0, 1, 1]])",
+     "[1, 0, 1, 1]"
+    ]
+   ]
+  }
  ]
 }

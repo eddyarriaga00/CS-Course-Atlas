@@ -51,7 +51,8 @@ const CATEGORY_ROUTE_MAP = {
     cpp: '/cpp',
     backend: '/backend',
     'software-engineering': '/software-engineering',
-    docker: '/docker'
+    docker: '/docker',
+    'machine-learning': '/machine-learning'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -74,7 +75,8 @@ const CATEGORY_LABEL_MAP = {
     cpp: 'C++',
     backend: 'Backend & APIs',
     'software-engineering': 'Software Engineering',
-    docker: 'Docker & Deployment'
+    docker: 'Docker & Deployment',
+    'machine-learning': 'Machine Learning'
 };
 
 const ROUTE_PAGES = [
@@ -275,6 +277,15 @@ const ROUTE_PAGES = [
         heading: 'Docker & Deployment',
         lead: 'Containers, Compose and shipping to production.',
         moduleCategory: 'docker'
+    },
+    {
+        route: '/machine-learning',
+        filename: 'machine-learning.html',
+        title: 'Machine Learning | CS Course Atlas',
+        description: 'Learn machine learning by writing every algorithm from scratch in plain Python: framing problems, train/validation/test splits, feature scaling and one-hot encoding, baselines, overfitting, linear regression with gradient descent and ridge, logistic regression, k-nearest neighbours, decision trees, precision, recall and ROC, class imbalance, k-means, cross-validation, grid search, ensembles and fairness.',
+        heading: 'Machine Learning',
+        lead: 'From a framed question to a model you can trust.',
+        moduleCategory: 'machine-learning'
     },
     {
         route: '/flashcards',
@@ -541,7 +552,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

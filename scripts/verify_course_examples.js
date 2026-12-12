@@ -59,9 +59,9 @@ function main() {
         if (!entry) continue;
         const track = MODULE_CATEGORY_BY_ID[module.id];
         // Git and the command line are taught as terminal sessions, Web Basics as live pages, the Python course
-        // and the Python-taught courses (How Computers Work, Cybersecurity, AI, Networks, Data Analysis, Software Engineering, Docker & Deployment) only in Python
+        // and the Python-taught courses (How Computers Work, Cybersecurity, AI, Networks, Data Analysis, Software Engineering, Docker & Deployment, Machine Learning) only in Python
         // JavaScript in Depth and Backend & APIs only in JavaScript, C Programming only in C, C++ only in C++, and Data Structures & Algorithms in Java and Python.
-        const langs = track === 'git' || track === 'cli' ? ['bash'] : track === 'web' ? ['html'] : track === 'sql' ? ['sql'] : ['how-computers-work', 'cybersecurity', 'ai', 'networks', 'data-analysis', 'software-engineering', 'docker'].includes(track) ? ['python'] : track === 'python' ? ['python'] : track === 'javascript' || track === 'backend' ? ['javascript'] : track === 'c' ? ['c'] : track === 'cpp' ? ['cpp'] : track === 'dsa' ? ['java', 'python'] : track === 'assembly' ? ['assembly', ...LANGS] : LANGS;
+        const langs = track === 'git' || track === 'cli' ? ['bash'] : track === 'web' ? ['html'] : track === 'sql' ? ['sql'] : ['how-computers-work', 'cybersecurity', 'ai', 'networks', 'data-analysis', 'software-engineering', 'docker', 'machine-learning'].includes(track) ? ['python'] : track === 'python' ? ['python'] : track === 'javascript' || track === 'backend' ? ['javascript'] : track === 'c' ? ['c'] : track === 'cpp' ? ['cpp'] : track === 'dsa' ? ['java', 'python'] : track === 'assembly' ? ['assembly', ...LANGS] : LANGS;
         checkCode(`${module.id} main`, entry.main, langs);
         programCount += langs.length;
         const topics = Array.isArray(module.topics) ? module.topics : [];

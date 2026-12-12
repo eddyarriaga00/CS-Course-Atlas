@@ -124,6 +124,12 @@
    "type": "playlist",
    "title": "Docker Tutorial for Beginners",
    "channel": "TechWorld with Nana"
+  },
+  "machine-learning": {
+   "id": "PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF",
+   "type": "playlist",
+   "title": "Machine Learning",
+   "channel": "StatQuest with Josh Starmer"
   }
  },
  "modules": {
@@ -4486,6 +4492,166 @@
      "type": "video",
      "title": "PaaS Explained",
      "channel": "IBM Technology"
+    }
+   }
+  },
+  "ml-workflow": {
+   "series": {
+    "id": "PLOU2XLYxmsILTKLltkh859KJ9BizDvd_S",
+    "type": "playlist",
+    "title": "Machine Learning Crash Course",
+    "channel": "Google for Developers"
+   },
+   "topics": {
+    "Framing the Problem": {
+     "id": "W01tIRP_Rqs",
+     "type": "video",
+     "title": "Supervised vs. Unsupervised Learning",
+     "channel": "IBM Technology"
+    },
+    "Train, Validation and Test Sets": {
+     "id": "dSCFk168vmo",
+     "type": "video",
+     "title": "Why do we split data into train test and validation sets?",
+     "channel": "Mısra Turp"
+    },
+    "Feature Scaling and Encoding": {
+     "id": "589nCGeWG1w",
+     "type": "video",
+     "title": "One-Hot, Label, Target and K-Fold Target Encoding, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Baselines": {
+     "id": "Gv9_4yMHFhI",
+     "type": "video",
+     "title": "A Gentle Introduction to Machine Learning",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Underfitting and Overfitting": {
+     "id": "EuBBz3bI-aA",
+     "type": "video",
+     "title": "Machine Learning Fundamentals: Bias and Variance",
+     "channel": "StatQuest with Josh Starmer"
+    }
+   }
+  },
+  "ml-regression": {
+   "series": {
+    "id": "PLkDaE6sCZn6FNC6YRfRQc_FbeQrF8BwGI",
+    "type": "playlist",
+    "title": "Machine Learning Specialization by Andrew Ng",
+    "channel": "DeepLearningAI"
+   },
+   "topics": {
+    "Simple Linear Regression": {
+     "id": "7ArmBVF2dCs",
+     "type": "video",
+     "title": "Linear Regression, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Gradient Descent": {
+     "id": "sDv4f4s2SB8",
+     "type": "video",
+     "title": "Gradient Descent, Step-by-Step",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Multiple Features": {
+     "id": "EkAQAi3a4js",
+     "type": "video",
+     "title": "Multiple Regression, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Polynomial Features and Regularisation": {
+     "id": "Q81RR3yKn30",
+     "type": "video",
+     "title": "Regularization Part 1: Ridge (L2) Regression",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Regression Metrics": {
+     "id": "bMccdk8EdGo",
+     "type": "video",
+     "title": "R-squared, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    }
+   }
+  },
+  "ml-classification": {
+   "series": {
+    "id": "PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF",
+    "type": "playlist",
+    "title": "Machine Learning",
+    "channel": "StatQuest with Josh Starmer"
+   },
+   "topics": {
+    "Logistic Regression": {
+     "id": "yIYKR4sgzI8",
+     "type": "video",
+     "title": "StatQuest: Logistic Regression",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "k-Nearest Neighbours": {
+     "id": "HVXime0nQeI",
+     "type": "video",
+     "title": "StatQuest: K-nearest neighbors, Clearly Explained",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Decision Trees": {
+     "id": "_L39rN6gz7Y",
+     "type": "video",
+     "title": "Decision and Classification Trees, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Precision, Recall and F1": {
+     "id": "4jRBRDbJemM",
+     "type": "video",
+     "title": "ROC and AUC, Clearly Explained!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Class Imbalance": {
+     "id": "JnlM4yLFNuo",
+     "type": "video",
+     "title": "Handling imbalanced dataset in machine learning | Deep Learning Tutorial 21 (Tensorflow2.0 & Python)",
+     "channel": "codebasics"
+    }
+   }
+  },
+  "ml-beyond": {
+   "series": {
+    "id": "PLblh5JKOoLUICTaGLRoHQDuF_7q2GfuJF",
+    "type": "playlist",
+    "title": "Machine Learning",
+    "channel": "StatQuest with Josh Starmer"
+   },
+   "topics": {
+    "k-Means Clustering": {
+     "id": "4b5d3muPQmA",
+     "type": "video",
+     "title": "StatQuest: K-means clustering",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Choosing k": {
+     "id": "ht7geyMAFfA",
+     "type": "video",
+     "title": "The Elbow Method Explained in Less than 5 minutes",
+     "channel": "Super Data Science"
+    },
+    "Cross-Validation and Grid Search": {
+     "id": "fSytzGwwBVw",
+     "type": "video",
+     "title": "Machine Learning Fundamentals: Cross Validation",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Ensembles": {
+     "id": "J4Wdy0Wc_xQ",
+     "type": "video",
+     "title": "StatQuest: Random Forests Part 1 - Building, Using and Evaluating",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Bias and Fairness": {
+     "id": "gV0_raKR2UQ",
+     "type": "video",
+     "title": "Algorithmic Bias and Fairness: Crash Course AI #18",
+     "channel": "CrashCourse"
     }
    }
   }
