@@ -130,6 +130,12 @@
    "type": "playlist",
    "title": "Machine Learning",
    "channel": "StatQuest with Josh Starmer"
+  },
+  "interview-prep": {
+   "id": "PLot-Xpze53ldVwtstag2TL4HQhAnC8ATf",
+   "type": "playlist",
+   "title": "Leetcode BLIND-75 Solutions",
+   "channel": "NeetCode"
   }
  },
  "modules": {
@@ -4652,6 +4658,166 @@
      "type": "video",
      "title": "Algorithmic Bias and Fairness: Crash Course AI #18",
      "channel": "CrashCourse"
+    }
+   }
+  },
+  "ip-approach": {
+   "series": {
+    "id": "PLot-Xpze53ldVwtstag2TL4HQhAnC8ATf",
+    "type": "playlist",
+    "title": "Leetcode BLIND-75 Solutions",
+    "channel": "NeetCode"
+   },
+   "topics": {
+    "The Problem-Solving Framework": {
+     "id": "XKu_SEDAykw",
+     "type": "video",
+     "title": "How to: Work at Google — Example Coding/Engineering Interview",
+     "channel": "Life at Google"
+    },
+    "Big-O in Interviews": {
+     "id": "BgLTDT03QtU",
+     "type": "video",
+     "title": "Big-O Notation - For Coding Interviews",
+     "channel": "NeetCode"
+    },
+    "Hashing Patterns": {
+     "id": "KLlXCFG5TnA",
+     "type": "video",
+     "title": "Two Sum - Leetcode 1 - HashMap - Python",
+     "channel": "NeetCode"
+    },
+    "Two Pointers": {
+     "id": "jzZsG8n2R9A",
+     "type": "video",
+     "title": "3Sum - Leetcode 15 - Python",
+     "channel": "NeetCode"
+    },
+    "Sliding Window": {
+     "id": "wiGpQwVHdE0",
+     "type": "video",
+     "title": "Longest Substring Without Repeating Characters - Leetcode 3 - Python",
+     "channel": "NeetCode"
+    }
+   }
+  },
+  "ip-patterns": {
+   "series": {
+    "id": "PLot-Xpze53ldVwtstag2TL4HQhAnC8ATf",
+    "type": "playlist",
+    "title": "Leetcode BLIND-75 Solutions",
+    "channel": "NeetCode"
+   },
+   "topics": {
+    "Binary Search on the Answer": {
+     "id": "U2SozAs9RzA",
+     "type": "video",
+     "title": "Koko Eating Bananas - Binary Search - Leetcode 875 - Python",
+     "channel": "NeetCode"
+    },
+    "Prefix Sums": {
+     "id": "fFVZt-6sgyo",
+     "type": "video",
+     "title": "Subarray Sum Equals K - Prefix Sums - Leetcode 560 - Python",
+     "channel": "NeetCode"
+    },
+    "Monotonic Stacks": {
+     "id": "cTBiBSnjO3c",
+     "type": "video",
+     "title": "Daily Temperatures - Monotonic Stack - Leetcode 739 - Python",
+     "channel": "NeetCode"
+    },
+    "Intervals": {
+     "id": "44H3cEC2fFM",
+     "type": "video",
+     "title": "Merge Intervals - Sorting - Leetcode 56",
+     "channel": "NeetCode"
+    },
+    "Linked-List Techniques": {
+     "id": "gBTe7lFR3vc",
+     "type": "video",
+     "title": "Linked List Cycle - Floyd's Tortoise and Hare - Leetcode 141 - Python",
+     "channel": "NeetCode"
+    }
+   }
+  },
+  "ip-trees-graphs": {
+   "series": {
+    "id": "PLot-Xpze53ldVwtstag2TL4HQhAnC8ATf",
+    "type": "playlist",
+    "title": "Leetcode BLIND-75 Solutions",
+    "channel": "NeetCode"
+   },
+   "topics": {
+    "Recursion on Trees": {
+     "id": "s6ATEkipzow",
+     "type": "video",
+     "title": "Validate Binary Search Tree - Depth First Search - Leetcode 98",
+     "channel": "NeetCode"
+    },
+    "BFS and Shortest Paths": {
+     "id": "y704fEOx0s0",
+     "type": "video",
+     "title": "Rotting Oranges - Leetcode 994 - Python",
+     "channel": "NeetCode"
+    },
+    "DFS and Connected Components": {
+     "id": "pV2kpPD66nE",
+     "type": "video",
+     "title": "NUMBER OF ISLANDS - Leetcode 200 - Python",
+     "channel": "NeetCode"
+    },
+    "Topological Sort": {
+     "id": "EgI5nU9etnU",
+     "type": "video",
+     "title": "Course Schedule - Graph Adjacency List - Leetcode 207",
+     "channel": "NeetCode"
+    },
+    "Heaps for Top-k": {
+     "id": "rI2EBUEMfTk",
+     "type": "video",
+     "title": "K Closest Points to Origin - Heap / Priority Queue - Leetcode 973 - Python",
+     "channel": "NeetCode"
+    }
+   }
+  },
+  "ip-advanced": {
+   "series": {
+    "id": "PLot-Xpze53ldVwtstag2TL4HQhAnC8ATf",
+    "type": "playlist",
+    "title": "Leetcode BLIND-75 Solutions",
+    "channel": "NeetCode"
+   },
+   "topics": {
+    "Backtracking": {
+     "id": "GBKI9VSKdGg",
+     "type": "video",
+     "title": "Combination Sum - Backtracking - Leetcode 39 - Python",
+     "channel": "NeetCode"
+    },
+    "1D Dynamic Programming": {
+     "id": "H9bfqozjoqs",
+     "type": "video",
+     "title": "Coin Change - Dynamic Programming Bottom Up - Leetcode 322",
+     "channel": "NeetCode"
+    },
+    "2D Dynamic Programming": {
+     "id": "XYi2-LPrwm4",
+     "type": "video",
+     "title": "Edit Distance - Dynamic Programming - Leetcode 72 - Python",
+     "channel": "NeetCode"
+    },
+    "Greedy Choices": {
+     "id": "Yan0cv2cLy8",
+     "type": "video",
+     "title": "Jump Game - Greedy - Leetcode 55",
+     "channel": "NeetCode"
+    },
+    "Communicating in the Interview": {
+     "id": "xulpDyBxDgk",
+     "type": "video",
+     "title": "STAR METHOD FOR BEHAVIOURAL INTERVIEW QUESTIONS! (PASS YOUR INTERVIEW!)",
+     "channel": "CareerVidz"
     }
    }
   }

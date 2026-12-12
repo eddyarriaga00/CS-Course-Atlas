@@ -766,6 +766,30 @@ window.COURSE_CURRICULUM = {
           "ml-beyond"
         ]
       }
+    ],
+    "interview-prep": [
+      {
+        "id": "ip-foundations",
+        "title": {
+          "en": "Method and Core Patterns",
+          "es": "Método y patrones fundamentales"
+        },
+        "modules": [
+          "ip-approach",
+          "ip-patterns"
+        ]
+      },
+      {
+        "id": "ip-harder",
+        "title": {
+          "en": "Graphs, Dynamic Programming and the Interview",
+          "es": "Grafos, programación dinámica y la entrevista"
+        },
+        "modules": [
+          "ip-trees-graphs",
+          "ip-advanced"
+        ]
+      }
     ]
   },
   "modules": {
@@ -33190,6 +33214,1305 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Equal opportunity asks that qualified people in each group are approved at the same rate. A 33-point gap fails it, whether or not the group column was used, because proxies can carry the group.",
             "es": "La igualdad de oportunidades pide que las personas que califican en cada grupo se aprueben con la misma tasa. Una diferencia de 33 puntos no la cumple, se haya usado o no la columna del grupo, porque las variables sustitutas pueden llevar el grupo."
+          }
+        }
+      ]
+    },
+    "ip-approach": {
+      "minutes": 110,
+      "prerequisites": [
+        "hash-tables",
+        "recursion"
+      ],
+      "whyItMatters": {
+        "en": "You already know hash maps, arrays and recursion from Data Structures & Algorithms. An interview asks something different: can you take an unfamiliar problem, recognise which tool fits, and reach working code in 45 minutes while someone watches? Candidates who know the material still fail because they code too early, miss an empty input or never say what they are thinking. This module gives you the routine strong candidates follow on every problem, and the three patterns (hashing, two pointers, sliding window) behind a huge share of first-round questions.",
+        "es": "Ya conoces los mapas hash, los arreglos y la recursión del curso de Estructuras de datos y algoritmos. Una entrevista pide otra cosa: ¿puedes tomar un problema desconocido, reconocer qué herramienta sirve y llegar a código que funcione en 45 minutos mientras alguien te observa? Hay candidatos que dominan la materia y aun así fallan porque programan demasiado pronto, olvidan la entrada vacía o nunca dicen lo que están pensando. Este módulo te da la rutina que siguen los buenos candidatos en cada problema y los tres patrones (hashing, dos punteros y ventana deslizante) que hay detrás de una gran parte de las preguntas de primera ronda."
+      },
+      "objectives": {
+        "en": [
+          "Run the six-step framework (clarify, examples, brute force, optimise, code, test) on a new problem and narrate each step.",
+          "State time and space complexity for a solution, including amortised costs such as list appends, and use input size limits to pick a target complexity.",
+          "Recognise when a hash map or Counter turns an O(n^2) search into O(n): complements, frequency counts and grouping by a canonical key.",
+          "Apply two pointers on sorted data or from both ends of a sequence, skipping duplicates correctly.",
+          "Solve fixed and variable-size window problems and explain why each index enters and leaves the window once."
+        ],
+        "es": [
+          "Aplicar el marco de seis pasos (aclarar, ejemplos, fuerza bruta, optimizar, programar, probar) a un problema nuevo y narrar cada paso.",
+          "Indicar la complejidad de tiempo y espacio de una solución, incluidos costos amortizados como los `append` de una lista, y usar los límites de tamaño de la entrada para elegir una complejidad objetivo.",
+          "Reconocer cuándo un mapa hash o un `Counter` convierte una búsqueda O(n^2) en O(n): complementos, conteo de frecuencias y agrupar por una clave canónica.",
+          "Aplicar dos punteros sobre datos ordenados o desde ambos extremos de una secuencia, saltando duplicados correctamente.",
+          "Resolver problemas de ventana de tamaño fijo y variable, y explicar por qué cada índice entra y sale de la ventana una sola vez."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Hash maps and sets, their average O(1) operations and when they degrade (DSA: Hash Tables)",
+          "Writing and tracing recursive functions with base cases (DSA: Recursion)",
+          "Comfortable Python: lists, dicts, slicing, `enumerate`, `sorted`"
+        ],
+        "es": [
+          "Mapas y conjuntos hash, sus operaciones O(1) promedio y cuándo empeoran (EDA: Tablas hash)",
+          "Escribir y rastrear funciones recursivas con casos base (EDA: Recursión)",
+          "Soltura en Python: listas, diccionarios, slicing, `enumerate`, `sorted`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Never start coding in the first minute. Clarify inputs and outputs, do two examples by hand, say a brute force and its cost, then improve it.",
+          "Input limits hint at the target: n up to 10^5 usually means O(n log n) or better; n up to 20 allows exponential search.",
+          "When the brute force asks \"have I seen X before?\" in an inner loop, a dict or set usually removes that loop.",
+          "Two pointers need a reason to discard one end: sorted order, or symmetry as in palindromes.",
+          "A window works when growing it only makes the condition \"more true\" and shrinking it \"less true\", which is why it fails with negative numbers."
+        ],
+        "es": [
+          "Nunca empieces a programar en el primer minuto. Aclara entradas y salidas, haz dos ejemplos a mano, di una fuerza bruta y su costo, y luego mejórala.",
+          "Los límites de la entrada sugieren el objetivo: n hasta 10^5 suele significar O(n log n) o mejor; n hasta 20 permite una búsqueda exponencial.",
+          "Cuando la fuerza bruta pregunta \"¿ya vi X antes?\" dentro de un ciclo interno, un diccionario o un conjunto suele eliminar ese ciclo.",
+          "Los dos punteros necesitan una razón para descartar un extremo: el orden, o la simetría como en los palíndromos.",
+          "Una ventana funciona cuando agrandarla solo hace la condición \"más cierta\" y achicarla \"menos cierta\"; por eso falla con números negativos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Jumping straight to an \"optimal\" idea without stating a brute force, then getting stuck with nothing on the board.",
+          "Storing a value in the hash map before checking for its complement, so `[3]` with target 6 wrongly pairs the 3 with itself.",
+          "Forgetting edge cases: empty input, a single element, all duplicates, negative numbers.",
+          "Moving the window's left edge backwards (the `abba` bug) because the last-seen index lies outside the current window."
+        ],
+        "es": [
+          "Saltar directo a una idea \"óptima\" sin plantear una fuerza bruta, y quedarse trabado sin nada escrito.",
+          "Guardar un valor en el mapa hash antes de buscar su complemento, de modo que `[3]` con objetivo 6 empareja el 3 consigo mismo por error.",
+          "Olvidar casos borde: entrada vacía, un solo elemento, todo duplicado, números negativos.",
+          "Mover hacia atrás el borde izquierdo de la ventana (el error de `abba`) porque el último índice visto está fuera de la ventana actual."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: pick any easy problem and write the six framework steps as comments before writing a single line of code. Time yourself: aim for 5 minutes of clarifying and examples.",
+          "Core: solve \"contains duplicate within distance k\" first with two loops, then with a dict of last positions. State both complexities out loud.",
+          "Core: write `longest_ones(nums, k)`: the longest run of 1s if you may flip at most k zeros. Use a variable window and compare it to a brute force on 200 seeded random lists.",
+          "Stretch: solve 3Sum Closest with sort plus two pointers and explain why you can move a pointer without missing the best triple."
+        ],
+        "es": [
+          "Calentamiento: elige cualquier problema fácil y escribe los seis pasos del marco como comentarios antes de escribir una sola línea de código. Mide el tiempo: apunta a 5 minutos de aclaraciones y ejemplos.",
+          "Núcleo: resuelve \"hay un duplicado a distancia k o menos\" primero con dos ciclos y luego con un diccionario de últimas posiciones. Di ambas complejidades en voz alta.",
+          "Núcleo: escribe `longest_ones(nums, k)`: la racha más larga de 1 si puedes cambiar como máximo k ceros. Usa una ventana variable y compárala con una fuerza bruta en 200 listas aleatorias con semilla.",
+          "Reto: resuelve 3Sum Closest con ordenamiento y dos punteros, y explica por qué puedes mover un puntero sin perder la mejor terna."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is it worth stating a brute-force solution even when you already suspect the optimal one?",
+          "Appending to a Python list sometimes copies the whole list. Why do we still call `append` O(1)?",
+          "Why does the sliding window for \"shortest subarray with sum >= target\" fail when the list contains negative numbers?"
+        ],
+        "es": [
+          "¿Por qué vale la pena plantear una solución de fuerza bruta aunque ya sospeches cuál es la óptima?",
+          "Agregar a una lista de Python a veces copia toda la lista. ¿Por qué seguimos diciendo que `append` es O(1)?",
+          "¿Por qué la ventana deslizante para \"el subarreglo más corto con suma >= objetivo\" falla cuando la lista tiene números negativos?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "The Problem-Solving Framework",
+            "es": "Plantear y resolver el problema"
+          },
+          "definition": {
+            "en": "A fixed routine for interview problems: clarify inputs, outputs and limits; work small examples; state a brute force with its complexity; optimise by removing repeated work; code; then test with normal and edge cases while talking through each step.",
+            "es": "Una rutina fija para problemas de entrevista: aclarar entradas, salidas y límites; trabajar ejemplos pequeños; plantear una fuerza bruta con su complejidad; optimizar eliminando trabajo repetido; programar; y probar con casos normales y borde mientras explicas cada paso."
+          }
+        },
+        {
+          "term": {
+            "en": "Big-O in Interviews",
+            "es": "Big-O en entrevistas"
+          },
+          "definition": {
+            "en": "Describing how time and extra memory grow with input size, dropping constants. Interviewers expect both time and space, the worst case unless stated, and amortised cost for operations that are occasionally expensive but cheap on average.",
+            "es": "Describir cómo crecen el tiempo y la memoria extra con el tamaño de la entrada, sin constantes. Los entrevistadores esperan tiempo y espacio, el peor caso salvo que se indique otra cosa, y el costo amortizado para operaciones que a veces son caras pero en promedio baratas."
+          }
+        },
+        {
+          "term": {
+            "en": "Hashing Patterns",
+            "es": "Patrones con hashing"
+          },
+          "definition": {
+            "en": "Using a dict, set or Counter to answer \"have I seen this?\" in O(1) average time: storing complements (two-sum), counting frequencies, or grouping items under a canonical key such as a sorted word.",
+            "es": "Usar un diccionario, un conjunto o un `Counter` para responder \"¿ya vi esto?\" en tiempo O(1) promedio: guardar complementos (two-sum), contar frecuencias o agrupar elementos bajo una clave canónica, como una palabra ordenada."
+          }
+        },
+        {
+          "term": {
+            "en": "Two Pointers",
+            "es": "Dos punteros"
+          },
+          "definition": {
+            "en": "Two indices that move through a sequence, usually from both ends of sorted data or at different speeds, so that each step safely discards candidates and the scan takes O(n) instead of O(n^2).",
+            "es": "Dos índices que recorren una secuencia, normalmente desde ambos extremos de datos ordenados o a velocidades distintas, de modo que cada paso descarta candidatos con seguridad y el recorrido cuesta O(n) en lugar de O(n^2)."
+          }
+        },
+        {
+          "term": {
+            "en": "Sliding Window",
+            "es": "Ventana deslizante"
+          },
+          "definition": {
+            "en": "A contiguous range [left, right] whose summary (sum, counts, distinct items) is updated incrementally as the right edge grows and the left edge shrinks, giving O(n) solutions for subarray and substring questions.",
+            "es": "Un rango contiguo [left, right] cuyo resumen (suma, conteos, elementos distintos) se actualiza de forma incremental al crecer el borde derecho y achicarse el izquierdo, lo que da soluciones O(n) para preguntas de subarreglos y subcadenas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Tech Interview Handbook: coding interview techniques",
+            "es": "Tech Interview Handbook: técnicas para entrevistas de programación (en inglés)"
+          },
+          "url": "https://www.techinterviewhandbook.org/coding-interview-techniques/"
+        },
+        {
+          "label": {
+            "en": "Python wiki: TimeComplexity of built-in operations",
+            "es": "Wiki de Python: complejidad de las operaciones integradas (en inglés)"
+          },
+          "url": "https://wiki.python.org/moin/TimeComplexity"
+        },
+        {
+          "label": {
+            "en": "NeetCode roadmap",
+            "es": "Hoja de ruta de NeetCode (en inglés)"
+          },
+          "url": "https://neetcode.io/roadmap"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "An interviewer says \"n can be up to 100,000\". Which complexity should you aim for?",
+            "es": "Un entrevistador dice \"n puede llegar a 100,000\". ¿A qué complejidad deberías apuntar?"
+          },
+          "options": {
+            "en": [
+              "O(2^n)",
+              "O(n^2)",
+              "O(n log n) or better",
+              "O(n^3) with small constants"
+            ],
+            "es": [
+              "O(2^n)",
+              "O(n^2)",
+              "O(n log n) o mejor",
+              "O(n^3) con constantes pequeñas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "10^5 squared is 10^10 steps, far too slow. O(n log n) is about 1.7 million steps, so the hint points to sorting, hashing or a linear scan.",
+            "es": "10^5 al cuadrado son 10^10 pasos, demasiado lento. O(n log n) son unos 1.7 millones de pasos, así que la pista apunta a ordenar, usar hashing o un recorrido lineal."
+          }
+        },
+        {
+          "question": {
+            "en": "In two-sum with a dict, why check for `target - x` before storing `x`?",
+            "es": "En two-sum con diccionario, ¿por qué buscar `target - x` antes de guardar `x`?"
+          },
+          "options": {
+            "en": [
+              "It is faster",
+              "So an element is never paired with itself",
+              "Dicts cannot store negative numbers",
+              "To keep the dict sorted"
+            ],
+            "es": [
+              "Es más rápido",
+              "Para que un elemento nunca se empareje consigo mismo",
+              "Los diccionarios no guardan números negativos",
+              "Para mantener ordenado el diccionario"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If 3 were stored first, target 6 would find 3 and return the same index twice. Checking first means only earlier elements can be partners.",
+            "es": "Si el 3 se guardara primero, el objetivo 6 encontraría el 3 y devolvería el mismo índice dos veces. Buscar primero garantiza que solo los elementos anteriores puedan ser pareja."
+          }
+        },
+        {
+          "question": {
+            "en": "What is a good key for grouping anagrams?",
+            "es": "¿Qué clave sirve para agrupar anagramas?"
+          },
+          "options": {
+            "en": [
+              "The word's length",
+              "The first letter",
+              "The letters in sorted order",
+              "The sum of character codes"
+            ],
+            "es": [
+              "La longitud de la palabra",
+              "La primera letra",
+              "Las letras en orden",
+              "La suma de los códigos de los caracteres"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Anagrams have exactly the same letters, so sorting them gives the same string. Length and first letter group too much, and sums collide (\"ad\" and \"bc\").",
+            "es": "Los anagramas tienen exactamente las mismas letras, así que al ordenarlas dan la misma cadena. La longitud y la primera letra agrupan de más, y las sumas chocan (\"ad\" y \"bc\")."
+          }
+        },
+        {
+          "question": {
+            "en": "Two pointers on a sorted list give a sum smaller than the target. What do you do?",
+            "es": "Dos punteros sobre una lista ordenada dan una suma menor que el objetivo. ¿Qué haces?"
+          },
+          "options": {
+            "en": [
+              "Move the left pointer right",
+              "Move the right pointer left",
+              "Move both pointers",
+              "Restart from the middle"
+            ],
+            "es": [
+              "Mover el puntero izquierdo a la derecha",
+              "Mover el puntero derecho a la izquierda",
+              "Mover ambos punteros",
+              "Reiniciar desde el medio"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Only a larger left value can increase the sum. Moving the right pointer left would make the sum even smaller.",
+            "es": "Solo un valor izquierdo más grande puede aumentar la suma. Mover el puntero derecho a la izquierda la haría aún más pequeña."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is the variable sliding window O(n) even though it has a `while` inside a `for`?",
+            "es": "¿Por qué la ventana deslizante variable es O(n) aunque tiene un `while` dentro de un `for`?"
+          },
+          "options": {
+            "en": [
+              "Python optimises nested loops",
+              "The `while` runs at most once",
+              "Each index is added once and removed at most once in total",
+              "It is actually O(n^2)"
+            ],
+            "es": [
+              "Python optimiza los ciclos anidados",
+              "El `while` se ejecuta como máximo una vez",
+              "Cada índice se agrega una vez y se quita como máximo una vez en total",
+              "En realidad es O(n^2)"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Count the work across the whole run: `right` moves n times and `left` can only move n times in total, so there are at most 2n steps.",
+            "es": "Cuenta el trabajo de toda la ejecución: `right` avanza n veces y `left` solo puede avanzar n veces en total, así que hay como máximo 2n pasos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which question is most useful to ask before coding \"longest substring without repeats\"?",
+            "es": "¿Qué pregunta es más útil antes de programar \"la subcadena más larga sin repetidos\"?"
+          },
+          "options": {
+            "en": [
+              "Which IDE do you use?",
+              "Is it case-sensitive, and can the string be empty?",
+              "Should I use recursion?",
+              "Can I import numpy?"
+            ],
+            "es": [
+              "¿Qué IDE usan?",
+              "¿Distingue mayúsculas, y puede la cadena estar vacía?",
+              "¿Debo usar recursión?",
+              "¿Puedo importar numpy?"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Clarifying questions should change the answer or the edge cases. Case sensitivity and empty input both do.",
+            "es": "Las preguntas de aclaración deben cambiar la respuesta o los casos borde. Distinguir mayúsculas y la entrada vacía cambian ambas cosas."
+          }
+        }
+      ]
+    },
+    "ip-patterns": {
+      "minutes": 120,
+      "prerequisites": [
+        "ip-approach",
+        "searching-algorithms",
+        "linked-lists"
+      ],
+      "whyItMatters": {
+        "en": "After the first round, interview problems rarely say which tool to use. \"Minimum speed to finish in h hours\" does not mention binary search, and \"days until a warmer day\" does not mention stacks. What separates candidates is pattern recognition: spotting the signal in the wording, naming the pattern out loud and knowing its standard template. This module covers five patterns that appear again and again in medium questions, each with the brute force it replaces, so you can explain the improvement and not just recite code.",
+        "es": "Después de la primera ronda, los problemas de entrevista casi nunca dicen qué herramienta usar. \"La velocidad mínima para terminar en h horas\" no menciona la búsqueda binaria, y \"los días hasta un día más cálido\" no menciona las pilas. Lo que distingue a los candidatos es reconocer patrones: detectar la señal en el enunciado, nombrar el patrón en voz alta y conocer su plantilla estándar. Este módulo cubre cinco patrones que aparecen una y otra vez en preguntas de nivel medio, cada uno con la fuerza bruta que reemplaza, para que puedas explicar la mejora y no solo recitar código."
+      },
+      "objectives": {
+        "en": [
+          "Binary search over a range of possible answers whenever feasibility is monotonic, and search rotated sorted arrays in O(log n).",
+          "Use prefix sums and a hash map of earlier prefixes to count subarrays with a given sum, including negative numbers.",
+          "Solve matching and next-greater-element problems with a stack, and explain why a monotonic stack is O(n).",
+          "Merge, insert and schedule intervals by sorting on the start, and count overlapping meetings with a heap.",
+          "Reverse, find the middle of, detect cycles in and remove nodes from linked lists with O(1) extra space."
+        ],
+        "es": [
+          "Hacer búsqueda binaria sobre un rango de respuestas posibles siempre que la factibilidad sea monótona, y buscar en arreglos ordenados rotados en O(log n).",
+          "Usar sumas de prefijos y un mapa hash de prefijos anteriores para contar subarreglos con una suma dada, incluso con números negativos.",
+          "Resolver problemas de emparejamiento y del siguiente elemento mayor con una pila, y explicar por qué una pila monótona es O(n).",
+          "Fusionar, insertar y programar intervalos ordenando por el inicio, y contar reuniones que se solapan con un heap.",
+          "Invertir, encontrar el centro, detectar ciclos y eliminar nodos en listas enlazadas con O(1) de espacio extra."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The interview framework, hashing, two pointers and sliding windows (Coding Interview Prep: How to Solve Interview Problems)",
+          "Classic binary search on a sorted array (DSA: Searching Algorithms)",
+          "Linked-list nodes and pointers (DSA: Linked Lists)"
+        ],
+        "es": [
+          "El marco para entrevistas, hashing, dos punteros y ventanas deslizantes (Preparación para entrevistas: Cómo resolver problemas de entrevista)",
+          "La búsqueda binaria clásica en un arreglo ordenado (EDA: Algoritmos de búsqueda)",
+          "Nodos y punteros de listas enlazadas (EDA: Listas enlazadas)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "\"Minimum X such that ... is possible\" signals binary search on the answer: write `feasible(x)`, check it is monotonic, then search the range.",
+          "Sum of a range = `prefix[r + 1] - prefix[l]`. Counting subarrays with sum k becomes counting earlier prefixes equal to `total - k`, and the empty prefix `{0: 1}` must be seeded.",
+          "A monotonic stack keeps unresolved items in order; each new element pops everything it resolves. Every index is pushed and popped once, so it is O(n).",
+          "Interval problems almost always start with `sorted(intervals)`; overlap means `start <= last_end`, and the merged end is the max of both ends.",
+          "Fast/slow pointers find middles and cycles; a dummy head removes special cases when the first node may change."
+        ],
+        "es": [
+          "\"El mínimo X tal que ... sea posible\" indica búsqueda binaria sobre la respuesta: escribe `feasible(x)`, verifica que sea monótona y luego busca en el rango.",
+          "Suma de un rango = `prefix[r + 1] - prefix[l]`. Contar subarreglos con suma k se convierte en contar prefijos anteriores iguales a `total - k`, y hay que sembrar el prefijo vacío `{0: 1}`.",
+          "Una pila monótona guarda en orden los elementos sin resolver; cada elemento nuevo saca todos los que resuelve. Cada índice entra y sale una vez, así que es O(n).",
+          "Los problemas de intervalos casi siempre empiezan con `sorted(intervals)`; hay solapamiento cuando `start <= last_end`, y el final fusionado es el máximo de ambos finales.",
+          "Los punteros rápido y lento encuentran centros y ciclos; un nodo ficticio al inicio elimina casos especiales cuando el primer nodo puede cambiar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Off-by-one loops in binary search: mixing `while lo <= hi` with `hi = mid`, which can loop forever. Pick one template and keep it.",
+          "Forgetting `seen = {0: 1}` in prefix-sum counting, which misses every subarray that starts at index 0.",
+          "Merging intervals with `last_end = end` instead of `max(last_end, end)`, which breaks when one interval sits inside another.",
+          "Losing the rest of a linked list during reversal by overwriting `head.next` before saving it."
+        ],
+        "es": [
+          "Errores de uno en la búsqueda binaria: mezclar `while lo <= hi` con `hi = mid`, lo que puede ciclar para siempre. Elige una plantilla y mantenla.",
+          "Olvidar `seen = {0: 1}` al contar con sumas de prefijos, lo que pierde todos los subarreglos que empiezan en el índice 0.",
+          "Fusionar intervalos con `last_end = end` en lugar de `max(last_end, end)`, lo que falla cuando un intervalo está dentro de otro.",
+          "Perder el resto de una lista enlazada al invertirla por sobrescribir `head.next` antes de guardarlo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write `first_true(lo, hi, feasible)` once, the template that returns the smallest x in [lo, hi] where `feasible(x)` is True, and reuse it for Koko and ship capacity.",
+          "Core: solve \"find the minimum in a rotated sorted array\" in O(log n) and test it on unrotated, single-element and two-element lists.",
+          "Core: write `next_greater(nums)` for a circular array by looping twice over the indices with a monotonic stack.",
+          "Stretch: given employees' busy intervals, return the free intervals common to everyone (\"employee free time\") using merge."
+        ],
+        "es": [
+          "Calentamiento: escribe una vez `first_true(lo, hi, feasible)`, la plantilla que devuelve el menor x en [lo, hi] donde `feasible(x)` es True, y reutilízala para Koko y para la capacidad del camión.",
+          "Núcleo: resuelve \"el mínimo en un arreglo ordenado rotado\" en O(log n) y pruébalo con listas sin rotar, de un elemento y de dos elementos.",
+          "Núcleo: escribe `next_greater(nums)` para un arreglo circular recorriendo los índices dos veces con una pila monótona.",
+          "Reto: dados los intervalos ocupados de varios empleados, devuelve los intervalos libres comunes a todos (\"employee free time\") usando la fusión."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What property must `feasible(x)` have for binary search on the answer to be correct?",
+          "Why does the prefix-sum solution for \"subarray sum equals k\" work with negative numbers when the sliding window does not?",
+          "In Floyd's cycle detection, why must the fast pointer eventually meet the slow one if there is a cycle?"
+        ],
+        "es": [
+          "¿Qué propiedad debe tener `feasible(x)` para que la búsqueda binaria sobre la respuesta sea correcta?",
+          "¿Por qué la solución con sumas de prefijos para \"subarray sum equals k\" funciona con números negativos y la ventana deslizante no?",
+          "En la detección de ciclos de Floyd, ¿por qué el puntero rápido debe alcanzar tarde o temprano al lento si hay un ciclo?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Binary Search on the Answer",
+            "es": "Búsqueda binaria sobre la respuesta"
+          },
+          "definition": {
+            "en": "Binary searching a range of candidate answers instead of an array, using a monotonic `feasible(x)` check; also covers searching rotated sorted arrays where one half is always sorted.",
+            "es": "Hacer búsqueda binaria sobre un rango de respuestas candidatas en lugar de un arreglo, usando una verificación monótona `feasible(x)`; también incluye buscar en arreglos ordenados rotados, donde siempre una mitad está ordenada."
+          }
+        },
+        {
+          "term": {
+            "en": "Prefix Sums",
+            "es": "Sumas de prefijos"
+          },
+          "definition": {
+            "en": "An array where `prefix[i]` is the sum of the first i elements, so any range sum is one subtraction; combined with a hash map of earlier prefixes it counts subarrays with a target sum in O(n).",
+            "es": "Un arreglo donde `prefix[i]` es la suma de los primeros i elementos, de modo que la suma de cualquier rango es una resta; combinado con un mapa hash de prefijos anteriores cuenta subarreglos con una suma objetivo en O(n)."
+          }
+        },
+        {
+          "term": {
+            "en": "Monotonic Stacks",
+            "es": "Pilas monótonas"
+          },
+          "definition": {
+            "en": "A stack whose elements stay in increasing or decreasing order; pushing a new element first pops every element it \"resolves\", answering next-greater or previous-smaller questions in O(n).",
+            "es": "Una pila cuyos elementos se mantienen en orden creciente o decreciente; al apilar un elemento nuevo primero se sacan todos los que este \"resuelve\", lo que responde preguntas del siguiente mayor o del anterior menor en O(n)."
+          }
+        },
+        {
+          "term": {
+            "en": "Intervals",
+            "es": "Intervalos"
+          },
+          "definition": {
+            "en": "Problems on [start, end] ranges such as merging, inserting and scheduling; the standard move is to sort by start and sweep, keeping the last end or a heap of end times.",
+            "es": "Problemas sobre rangos [inicio, fin] como fusionar, insertar y programar; el movimiento estándar es ordenar por inicio y recorrer, guardando el último final o un heap de horas de fin."
+          }
+        },
+        {
+          "term": {
+            "en": "Linked-List Techniques",
+            "es": "Técnicas de listas enlazadas"
+          },
+          "definition": {
+            "en": "Pointer patterns for linked lists: in-place reversal with prev/current/next, fast and slow pointers for middles and cycles, a gap of n nodes for \"n-th from the end\", and dummy heads to avoid special cases.",
+            "es": "Patrones de punteros para listas enlazadas: inversión en el lugar con anterior/actual/siguiente, punteros rápido y lento para centros y ciclos, una distancia de n nodos para \"el n-ésimo desde el final\" y nodos ficticios para evitar casos especiales."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Python docs: bisect, array bisection algorithm",
+            "es": "Documentación de Python: bisect, algoritmo de bisección (en inglés)"
+          },
+          "url": "https://docs.python.org/3/library/bisect.html"
+        },
+        {
+          "label": {
+            "en": "Tech Interview Handbook: interval cheatsheet",
+            "es": "Tech Interview Handbook: guía de intervalos (en inglés)"
+          },
+          "url": "https://www.techinterviewhandbook.org/algorithms/interval/"
+        },
+        {
+          "label": {
+            "en": "Tech Interview Handbook: linked list cheatsheet",
+            "es": "Tech Interview Handbook: guía de listas enlazadas (en inglés)"
+          },
+          "url": "https://www.techinterviewhandbook.org/algorithms/linked-list/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which wording most strongly suggests binary search on the answer?",
+            "es": "¿Qué enunciado sugiere con más fuerza una búsqueda binaria sobre la respuesta?"
+          },
+          "options": {
+            "en": [
+              "Return all subsets",
+              "Find the minimum capacity so every package ships within D days",
+              "Count pairs with sum k",
+              "Reverse the list"
+            ],
+            "es": [
+              "Devuelve todos los subconjuntos",
+              "Encuentra la capacidad mínima para enviar todos los paquetes en D días",
+              "Cuenta los pares con suma k",
+              "Invierte la lista"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A minimum value with a yes/no check that stays yes for larger values is exactly a monotonic feasibility function.",
+            "es": "Un valor mínimo con una verificación sí/no que sigue siendo sí para valores mayores es exactamente una función de factibilidad monótona."
+          }
+        },
+        {
+          "question": {
+            "en": "In `count_prefix`, what goes wrong without the initial `{0: 1}`?",
+            "es": "En `count_prefix`, ¿qué falla sin el `{0: 1}` inicial?"
+          },
+          "options": {
+            "en": [
+              "Nothing",
+              "Subarrays starting at index 0 are not counted",
+              "Negative numbers crash",
+              "It double counts everything"
+            ],
+            "es": [
+              "Nada",
+              "No se cuentan los subarreglos que empiezan en el índice 0",
+              "Los números negativos provocan un error",
+              "Cuenta todo dos veces"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A subarray from index 0 to j has sum equal to the prefix itself, so it needs an earlier prefix of 0: the empty prefix.",
+            "es": "Un subarreglo del índice 0 al j tiene una suma igual al propio prefijo, así que necesita un prefijo anterior de 0: el prefijo vacío."
+          }
+        },
+        {
+          "question": {
+            "en": "Daily temperatures with a monotonic stack: what does the stack hold?",
+            "es": "Temperaturas diarias con pila monótona: ¿qué guarda la pila?"
+          },
+          "options": {
+            "en": [
+              "Indices of days still waiting for a warmer day, with decreasing temperatures",
+              "All temperatures sorted",
+              "Only the warmest day",
+              "Answers already computed"
+            ],
+            "es": [
+              "Índices de días que aún esperan un día más cálido, con temperaturas decrecientes",
+              "Todas las temperaturas ordenadas",
+              "Solo el día más cálido",
+              "Respuestas ya calculadas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each day waits on the stack until a warmer one pops it; storing indices lets you compute the distance `i - j`.",
+            "es": "Cada día espera en la pila hasta que uno más cálido lo saca; guardar índices permite calcular la distancia `i - j`."
+          }
+        },
+        {
+          "question": {
+            "en": "Merging [[1, 10], [2, 3], [4, 5]] with `last_end = end` gives which wrong result?",
+            "es": "Al fusionar [[1, 10], [2, 3], [4, 5]] con `last_end = end`, ¿qué resultado erróneo da?"
+          },
+          "options": {
+            "en": [
+              "[[1, 10]]",
+              "[[1, 3], [4, 5]]",
+              "[[1, 5]]",
+              "[[1, 10], [2, 3], [4, 5]]"
+            ],
+            "es": [
+              "[[1, 10]]",
+              "[[1, 3], [4, 5]]",
+              "[[1, 5]]",
+              "[[1, 10], [2, 3], [4, 5]]"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Setting the end to 3 and then 5 shrinks [1, 10]. Using `max` keeps 10, giving the correct [[1, 10]].",
+            "es": "Poner el final en 3 y luego en 5 encoge [1, 10]. Usar `max` conserva el 10 y da el resultado correcto [[1, 10]]."
+          }
+        },
+        {
+          "question": {
+            "en": "Meeting Rooms II: what does the min-heap store?",
+            "es": "Meeting Rooms II: ¿qué guarda el min-heap?"
+          },
+          "options": {
+            "en": [
+              "Start times",
+              "End times of rooms in use",
+              "Meeting lengths",
+              "Room numbers"
+            ],
+            "es": [
+              "Horas de inicio",
+              "Horas de fin de las salas en uso",
+              "Duración de las reuniones",
+              "Números de sala"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The smallest end time tells you whether the earliest-free room is available for the next meeting; the heap size at the end is the answer.",
+            "es": "La menor hora de fin dice si la sala que se libera primero está disponible para la siguiente reunión; el tamaño final del heap es la respuesta."
+          }
+        },
+        {
+          "question": {
+            "en": "Why use a dummy head when removing the n-th node from the end?",
+            "es": "¿Por qué usar un nodo ficticio al eliminar el n-ésimo nodo desde el final?"
+          },
+          "options": {
+            "en": [
+              "It makes the list faster",
+              "So removing the first node needs no special case",
+              "Python requires it",
+              "To detect cycles"
+            ],
+            "es": [
+              "Hace la lista más rápida",
+              "Para que eliminar el primer nodo no necesite un caso especial",
+              "Python lo exige",
+              "Para detectar ciclos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With a dummy before the head, the node before the target always exists, even when the target is the head itself.",
+            "es": "Con un nodo ficticio antes de la cabeza, el nodo anterior al objetivo siempre existe, incluso cuando el objetivo es la propia cabeza."
+          }
+        }
+      ]
+    },
+    "ip-trees-graphs": {
+      "minutes": 125,
+      "prerequisites": [
+        "ip-patterns",
+        "trees-basics",
+        "graph-algorithms",
+        "heaps"
+      ],
+      "whyItMatters": {
+        "en": "Trees and graphs are where interviews move from \"can you loop\" to \"can you model a problem\". A grid of land and water, a list of course prerequisites and a social network are all graphs, but the question never says so. Interviewers watch whether you choose BFS when they ask for the fewest steps, whether you trust recursion on subtrees instead of tracing every node, and whether you notice a cycle. You learned how these structures work in DSA; here you practise recognising them inside a story and writing the standard templates quickly and correctly.",
+        "es": "Los árboles y los grafos son el punto donde las entrevistas pasan de \"¿sabes hacer un ciclo?\" a \"¿sabes modelar un problema?\". Una cuadrícula de tierra y agua, una lista de requisitos de cursos y una red social son grafos, pero la pregunta nunca lo dice. Los entrevistadores observan si eliges BFS cuando piden la menor cantidad de pasos, si confías en la recursión sobre subárboles en lugar de rastrear cada nodo y si notas un ciclo. En EDA aprendiste cómo funcionan estas estructuras; aquí practicas reconocerlas dentro de una historia y escribir las plantillas estándar rápido y sin errores."
+      },
+      "objectives": {
+        "en": [
+          "Solve tree questions recursively by defining what a call returns for a subtree, including BST validation with bounds and the lowest common ancestor.",
+          "Use BFS for fewest-steps questions on grids and graphs, including multi-source BFS measured in rounds.",
+          "Count islands and connected components with iterative DFS, and test whether a graph is a valid tree.",
+          "Order tasks with Kahn's topological sort and detect impossible schedules (cycles).",
+          "Answer top-k, k-closest and merge-k questions with a heap in O(n log k)."
+        ],
+        "es": [
+          "Resolver preguntas de árboles de forma recursiva definiendo qué devuelve una llamada para un subárbol, incluida la validación de un BST con límites y el ancestro común más bajo.",
+          "Usar BFS para preguntas de menor cantidad de pasos en cuadrículas y grafos, incluido BFS desde varias fuentes medido por rondas.",
+          "Contar islas y componentes conexas con DFS iterativo, y comprobar si un grafo es un árbol válido.",
+          "Ordenar tareas con el orden topológico de Kahn y detectar horarios imposibles (ciclos).",
+          "Responder preguntas de los k mayores, los k más cercanos y fusionar k listas con un heap en O(n log k)."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Binary search on answers, prefix sums, stacks and intervals (Coding Interview Prep: Core Patterns)",
+          "Tree traversals, BFS, DFS and adjacency lists (DSA: Trees Basics, Graph Algorithms)",
+          "Binary heaps and Python's `heapq` (DSA: Heaps)"
+        ],
+        "es": [
+          "Reconocimiento de patrones y el marco para entrevistas (Preparación para entrevistas: Patrones fundamentales)",
+          "Recorridos de árboles, BFS, DFS y listas de adyacencia (EDA: Árboles básicos, Algoritmos de grafos)",
+          "Heaps binarios y el módulo `heapq` de Python (EDA: Heaps)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "For tree recursion, state in one sentence what the function returns for any subtree, handle `None`, and combine the two child answers.",
+          "\"Fewest steps\" with equal step costs means BFS; mark cells as seen when you enqueue them, not when you pop them.",
+          "\"How many groups\" means DFS or BFS from every unvisited start, counting the starts.",
+          "Prerequisites form a directed graph: a valid order exists exactly when there is no cycle, and Kahn's algorithm finds both.",
+          "Top-k from n items: a min-heap of size k costs O(n log k) and O(k) memory, better than sorting when k is small."
+        ],
+        "es": [
+          "En la recursión sobre árboles, di en una frase qué devuelve la función para cualquier subárbol, maneja `None` y combina las respuestas de los dos hijos.",
+          "\"La menor cantidad de pasos\" con pasos de igual costo significa BFS; marca las celdas como vistas al encolarlas, no al sacarlas.",
+          "\"¿Cuántos grupos hay?\" significa DFS o BFS desde cada inicio no visitado, contando los inicios.",
+          "Los requisitos forman un grafo dirigido: existe un orden válido exactamente cuando no hay ciclos, y el algoritmo de Kahn encuentra ambas cosas.",
+          "Los k mayores entre n elementos: un min-heap de tamaño k cuesta O(n log k) y O(k) de memoria, mejor que ordenar cuando k es pequeño."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Validating a BST by comparing each node only with its children; a deeper node can still break the rule of an ancestor.",
+          "Using DFS for shortest paths: the first route DFS finds is not necessarily the shortest.",
+          "Recursive DFS on a large grid hitting Python's recursion limit (about 1000 frames); use an explicit stack.",
+          "Building the prerequisite edges backwards, so the \"order\" puts advanced courses first."
+        ],
+        "es": [
+          "Validar un BST comparando cada nodo solo con sus hijos; un nodo más profundo todavía puede romper la regla de un ancestro.",
+          "Usar DFS para caminos más cortos: la primera ruta que encuentra DFS no es necesariamente la más corta.",
+          "Un DFS recursivo sobre una cuadrícula grande que choca con el límite de recursión de Python (unos 1000 marcos); usa una pila explícita.",
+          "Construir al revés las aristas de requisitos, de modo que el \"orden\" pone primero los cursos avanzados."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write `build(level_order)` and `to_level_order(root)` once, so you can test tree solutions quickly in your own editor.",
+          "Core: solve \"binary tree level order traversal\" with BFS, returning one list per level, and \"right side view\" by keeping the last node of each level.",
+          "Core: solve \"max area of island\" by changing the island counter to return the size of each flood fill.",
+          "Stretch: solve Word Ladder (shortest transformation sequence) with BFS, generating neighbours by changing one letter at a time."
+        ],
+        "es": [
+          "Calentamiento: escribe una vez `build(level_order)` y `to_level_order(root)` para poder probar rápidamente soluciones de árboles en tu propio editor.",
+          "Núcleo: resuelve \"recorrido por niveles de un árbol binario\" con BFS, devolviendo una lista por nivel, y \"vista del lado derecho\" guardando el último nodo de cada nivel.",
+          "Núcleo: resuelve \"área máxima de una isla\" cambiando el contador de islas para que devuelva el tamaño de cada relleno.",
+          "Reto: resuelve Word Ladder (la secuencia de transformación más corta) con BFS, generando vecinos al cambiar una letra a la vez."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does BFS find the shortest path in an unweighted grid, and why must cells be marked when enqueued?",
+          "How does Kahn's algorithm reveal that a course schedule is impossible?",
+          "Why use a min-heap (not a max-heap) of size k to find the k largest elements?"
+        ],
+        "es": [
+          "¿Por qué BFS encuentra el camino más corto en una cuadrícula sin pesos, y por qué hay que marcar las celdas al encolarlas?",
+          "¿Cómo revela el algoritmo de Kahn que un horario de cursos es imposible?",
+          "¿Por qué usar un min-heap (y no un max-heap) de tamaño k para encontrar los k elementos más grandes?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Recursion on Trees",
+            "es": "Recursión sobre árboles"
+          },
+          "definition": {
+            "en": "Solving a tree problem by defining what a function returns for any subtree, handling the empty tree as the base case and combining the answers of the left and right children, often passing extra information (such as allowed bounds) down.",
+            "es": "Resolver un problema de árboles definiendo qué devuelve una función para cualquier subárbol, tratando el árbol vacío como caso base y combinando las respuestas de los hijos izquierdo y derecho, a menudo pasando información extra (como límites permitidos) hacia abajo."
+          }
+        },
+        {
+          "term": {
+            "en": "BFS and Shortest Paths",
+            "es": "BFS y caminos más cortos"
+          },
+          "definition": {
+            "en": "Breadth-first search with a queue, which explores nodes in order of distance and therefore finds fewest-step paths when every step costs the same; multi-source BFS starts from many nodes at once.",
+            "es": "Búsqueda en anchura con una cola, que explora los nodos en orden de distancia y por eso encuentra los caminos con menos pasos cuando cada paso cuesta lo mismo; el BFS de varias fuentes empieza desde muchos nodos a la vez."
+          }
+        },
+        {
+          "term": {
+            "en": "DFS and Connected Components",
+            "es": "DFS y componentes conexas"
+          },
+          "definition": {
+            "en": "Depth-first search that floods everything reachable from a start; launching it from every unvisited node counts and labels the separate groups, such as islands in a grid.",
+            "es": "Búsqueda en profundidad que inunda todo lo alcanzable desde un inicio; lanzarla desde cada nodo no visitado cuenta y etiqueta los grupos separados, como las islas de una cuadrícula."
+          }
+        },
+        {
+          "term": {
+            "en": "Topological Sort",
+            "es": "Orden topológico"
+          },
+          "definition": {
+            "en": "An ordering of a directed graph's nodes in which every edge points forward, for example courses after their prerequisites; it exists only if the graph has no cycle.",
+            "es": "Un orden de los nodos de un grafo dirigido en el que toda arista apunta hacia adelante, por ejemplo los cursos después de sus requisitos; solo existe si el grafo no tiene ciclos."
+          }
+        },
+        {
+          "term": {
+            "en": "Heaps for Top-k",
+            "es": "Heaps para los k mejores"
+          },
+          "definition": {
+            "en": "Using a binary heap of bounded size k to keep the best k items seen so far, or the current heads of k sorted lists, so each update costs O(log k).",
+            "es": "Usar un heap binario de tamaño limitado a k para guardar los k mejores elementos vistos hasta ahora, o las cabezas actuales de k listas ordenadas, de modo que cada actualización cuesta O(log k)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Python docs: heapq, heap queue algorithm",
+            "es": "Documentación de Python: heapq, algoritmo de cola de prioridad (en inglés)"
+          },
+          "url": "https://docs.python.org/3/library/heapq.html"
+        },
+        {
+          "label": {
+            "en": "Python docs: collections.deque",
+            "es": "Documentación de Python: collections.deque (en inglés)"
+          },
+          "url": "https://docs.python.org/3/library/collections.html#collections.deque"
+        },
+        {
+          "label": {
+            "en": "Tech Interview Handbook: graph cheatsheet",
+            "es": "Tech Interview Handbook: guía de grafos (en inglés)"
+          },
+          "url": "https://www.techinterviewhandbook.org/algorithms/graph/"
+        },
+        {
+          "label": {
+            "en": "Tech Interview Handbook: tree cheatsheet",
+            "es": "Tech Interview Handbook: guía de árboles (en inglés)"
+          },
+          "url": "https://www.techinterviewhandbook.org/algorithms/tree/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "The tree [5, 4, 6, None, None, 3, 7] passes the parent-child check. Why is it not a valid BST?",
+            "es": "El árbol [5, 4, 6, None, None, 3, 7] pasa la verificación padre-hijo. ¿Por qué no es un BST válido?"
+          },
+          "options": {
+            "en": [
+              "6 is greater than 5",
+              "3 is in the right subtree of 5 but smaller than 5",
+              "It is not balanced",
+              "7 has no children"
+            ],
+            "es": [
+              "6 es mayor que 5",
+              "3 está en el subárbol derecho de 5 pero es menor que 5",
+              "No está balanceado",
+              "7 no tiene hijos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Every node in the right subtree must exceed every ancestor it hangs to the right of. Passing (low, high) bounds down catches this.",
+            "es": "Todo nodo del subárbol derecho debe ser mayor que cada ancestro del que cuelga por la derecha. Pasar límites (low, high) hacia abajo lo detecta."
+          }
+        },
+        {
+          "question": {
+            "en": "\"Minimum minutes until all oranges rot\" is best solved with:",
+            "es": "\"Los minutos mínimos hasta que se pudran todas las naranjas\" se resuelve mejor con:"
+          },
+          "options": {
+            "en": [
+              "DFS from one rotten orange",
+              "Multi-source BFS from all rotten oranges at once",
+              "A heap of orange positions",
+              "Sorting the grid"
+            ],
+            "es": [
+              "DFS desde una naranja podrida",
+              "BFS de varias fuentes desde todas las naranjas podridas a la vez",
+              "Un heap de posiciones de naranjas",
+              "Ordenar la cuadrícula"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Rot spreads from every rotten orange at the same speed, so all sources start in the queue and each BFS round is one minute.",
+            "es": "La podredumbre se propaga desde cada naranja podrida a la misma velocidad, así que todas las fuentes empiezan en la cola y cada ronda de BFS es un minuto."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do the grid ['101', '010', '101'] islands count as 5?",
+            "es": "¿Por qué la cuadrícula ['101', '010', '101'] cuenta 5 islas?"
+          },
+          "options": {
+            "en": [
+              "Diagonal cells are not neighbours in the standard problem",
+              "Each row is one island",
+              "The centre joins all corners",
+              "It is a bug"
+            ],
+            "es": [
+              "Las celdas diagonales no son vecinas en el problema estándar",
+              "Cada fila es una isla",
+              "El centro une todas las esquinas",
+              "Es un error"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Only up, down, left and right connect. Always confirm with the interviewer whether diagonals count.",
+            "es": "Solo conectan arriba, abajo, izquierda y derecha. Confirma siempre con el entrevistador si las diagonales cuentan."
+          }
+        },
+        {
+          "question": {
+            "en": "Kahn's algorithm returns 3 of 5 courses. What does that mean?",
+            "es": "El algoritmo de Kahn devuelve 3 de 5 cursos. ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "Two courses have no prerequisites",
+              "There is a cycle, so no valid order exists",
+              "The graph is disconnected",
+              "The order is still valid"
+            ],
+            "es": [
+              "Dos cursos no tienen requisitos",
+              "Hay un ciclo, así que no existe un orden válido",
+              "El grafo está desconectado",
+              "El orden sigue siendo válido"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Courses on a cycle never reach in-degree 0, so they are never output. A disconnected but acyclic graph still yields all 5.",
+            "es": "Los cursos de un ciclo nunca llegan a grado de entrada 0, así que nunca salen. Un grafo desconectado pero sin ciclos igual devuelve los 5."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the cost of finding the k largest of n numbers with a size-k min-heap?",
+            "es": "¿Cuánto cuesta encontrar los k mayores de n números con un min-heap de tamaño k?"
+          },
+          "options": {
+            "en": [
+              "O(n log n)",
+              "O(n log k)",
+              "O(k log n)",
+              "O(n k)"
+            ],
+            "es": [
+              "O(n log n)",
+              "O(n log k)",
+              "O(k log n)",
+              "O(n k)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each of the n elements causes at most one push and one pop on a heap of size k.",
+            "es": "Cada uno de los n elementos provoca como máximo una inserción y una extracción en un heap de tamaño k."
+          }
+        },
+        {
+          "question": {
+            "en": "In merge-k-sorted-lists, why push `(value, i, j)` instead of `(value, list)`?",
+            "es": "En la fusión de k listas ordenadas, ¿por qué insertar `(value, i, j)` en lugar de `(value, list)`?"
+          },
+          "options": {
+            "en": [
+              "Tuples are faster",
+              "When values tie, Python compares the next field; integers compare safely and lists or nodes might not",
+              "Heaps only accept integers",
+              "To sort lists by length"
+            ],
+            "es": [
+              "Las tuplas son más rápidas",
+              "Si los valores empatan, Python compara el siguiente campo; los enteros se comparan sin problema y las listas o nodos podrían no hacerlo",
+              "Los heaps solo aceptan enteros",
+              "Para ordenar las listas por longitud"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Comparing ListNode objects raises TypeError. A list index as a tie-breaker avoids ever comparing the payload.",
+            "es": "Comparar objetos ListNode lanza TypeError. Un índice de lista como desempate evita comparar el contenido."
+          }
+        }
+      ]
+    },
+    "ip-advanced": {
+      "minutes": 130,
+      "prerequisites": [
+        "ip-trees-graphs",
+        "dynamic-programming",
+        "backtracking-patterns"
+      ],
+      "whyItMatters": {
+        "en": "Dynamic programming and backtracking are where many candidates freeze, not because the code is long but because they do not know how to start. The way in is the same framework as always: write the brute-force recursion, notice repeated subproblems, then cache or tabulate. Greedy solutions are tempting shortcuts, and interviewers often ask you to prove one or break it. Finally, the interview is a conversation: the same solution scores very differently depending on whether you explained your thinking, and behavioural rounds can decide an offer. This module covers both halves.",
+        "es": "La programación dinámica y el backtracking son el punto donde muchos candidatos se paralizan, no porque el código sea largo, sino porque no saben cómo empezar. La entrada es el mismo marco de siempre: escribe la recursión de fuerza bruta, detecta los subproblemas repetidos y luego guárdalos en caché o arma una tabla. Las soluciones voraces son atajos tentadores, y los entrevistadores suelen pedirte que demuestres una o que la rompas. Por último, la entrevista es una conversación: la misma solución recibe calificaciones muy distintas según hayas explicado o no tu razonamiento, y las rondas de comportamiento pueden decidir una oferta. Este módulo cubre ambas mitades."
+      },
+      "objectives": {
+        "en": [
+          "Generate subsets, permutations and combinations with the choose-explore-unchoose template and prune branches that cannot succeed.",
+          "Turn an exponential recursion into a 1D DP by defining the state in words, writing the recurrence and choosing base cases.",
+          "Fill 2D tables for grid paths, longest common subsequence and edit distance, and explain each cell's meaning.",
+          "Decide when a greedy choice is safe, and search small inputs for counterexamples when it is not.",
+          "Narrate a solution clearly, answer behavioural questions with STAR, and run a timed mock interview with a scoring rubric."
+        ],
+        "es": [
+          "Generar subconjuntos, permutaciones y combinaciones con la plantilla elegir-explorar-deshacer y podar las ramas que no pueden tener éxito.",
+          "Convertir una recursión exponencial en una PD de una dimensión definiendo el estado con palabras, escribiendo la recurrencia y eligiendo los casos base.",
+          "Llenar tablas 2D para caminos en cuadrícula, subsecuencia común más larga y distancia de edición, y explicar el significado de cada celda.",
+          "Decidir cuándo una elección voraz es segura y buscar contraejemplos en entradas pequeñas cuando no lo es.",
+          "Narrar una solución con claridad, responder preguntas de comportamiento con STAR y hacer una entrevista simulada con tiempo y una rúbrica de evaluación."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Trees, graphs, BFS, DFS and heaps in interview form (Coding Interview Prep: Trees, Graphs and Search)",
+          "Memoization, tabulation and optimal substructure (DSA: Dynamic Programming)",
+          "Choose-explore-unchoose and pruning (DSA: Backtracking Patterns)"
+        ],
+        "es": [
+          "Árboles, grafos, BFS, DFS y heaps en formato de entrevista (Preparación para entrevistas: Árboles, grafos y búsqueda)",
+          "Memoización, tabulación y subestructura óptima (EDA: Programación dinámica)",
+          "Elegir-explorar-deshacer y poda (EDA: Patrones de backtracking)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Backtracking output is often exponential by nature; your job is to avoid wasted branches with a start index, sorting and early breaks.",
+          "DP recipe: brute-force recursion, spot repeated arguments, memoise, then (optionally) convert to a bottom-up table and shrink memory.",
+          "In a 2D table, say what `dp[i][j]` means in plain words before writing the recurrence; most bugs come from a vague definition.",
+          "Greedy needs a reason (an exchange argument) or at least a failed search for counterexamples; coin change with [1, 3, 4] is the classic failure.",
+          "Think aloud, state complexity before coding, test out loud, and use Situation, Task, Action, Result with numbers for behavioural answers."
+        ],
+        "es": [
+          "La salida del backtracking suele ser exponencial por naturaleza; tu trabajo es evitar ramas inútiles con un índice de inicio, ordenando y cortando antes.",
+          "Receta de PD: recursión de fuerza bruta, detectar argumentos repetidos, memoizar y luego (si conviene) pasar a una tabla de abajo hacia arriba y reducir la memoria.",
+          "En una tabla 2D, di con palabras qué significa `dp[i][j]` antes de escribir la recurrencia; la mayoría de los errores vienen de una definición vaga.",
+          "Un algoritmo voraz necesita una razón (un argumento de intercambio) o al menos una búsqueda fallida de contraejemplos; el cambio de monedas con [1, 3, 4] es el fallo clásico.",
+          "Piensa en voz alta, di la complejidad antes de programar, prueba en voz alta y usa Situación, Tarea, Acción y Resultado con números en las respuestas de comportamiento."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Appending `path` itself instead of `path[:]` in backtracking, so every saved answer ends up as the same empty list.",
+          "Starting with the bottom-up table before you can explain the recurrence; write the recursive version first, it is easier to get right.",
+          "Assuming greedy works because it passed the examples given in the problem statement.",
+          "Coding in silence for ten minutes, or giving behavioural answers about what \"we\" did without your own actions and a measurable result."
+        ],
+        "es": [
+          "Agregar `path` en lugar de `path[:]` en el backtracking, de modo que cada respuesta guardada termina siendo la misma lista vacía.",
+          "Empezar por la tabla de abajo hacia arriba antes de poder explicar la recurrencia; escribe primero la versión recursiva, es más fácil acertar.",
+          "Suponer que el algoritmo voraz funciona porque pasó los ejemplos del enunciado.",
+          "Programar en silencio durante diez minutos, o dar respuestas de comportamiento sobre lo que \"hicimos\" sin tus propias acciones ni un resultado medible."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: solve Fibonacci three ways (naive, `lru_cache`, two variables) and count calls for n = 25 to feel the difference.",
+          "Core: solve Longest Increasing Subsequence with an O(n^2) DP, then say out loud what `dp[i]` means and why the answer is `max(dp)`.",
+          "Core: write three STAR stories (a bug you fixed, a disagreement, a project you led), each under two minutes and each ending with a number.",
+          "Stretch: run a full 45-minute mock with a friend on an unseen medium problem using the rubric scorer, and review the transcript for missed behaviours."
+        ],
+        "es": [
+          "Calentamiento: resuelve Fibonacci de tres formas (ingenua, con `lru_cache` y con dos variables) y cuenta las llamadas para n = 25 para sentir la diferencia.",
+          "Núcleo: resuelve la subsecuencia creciente más larga con una PD O(n^2) y luego explica en voz alta qué significa `dp[i]` y por qué la respuesta es `max(dp)`.",
+          "Núcleo: escribe tres historias STAR (un error que corregiste, un desacuerdo, un proyecto que lideraste), cada una de menos de dos minutos y cada una terminando con un número.",
+          "Reto: haz una simulación completa de 45 minutos con un amigo sobre un problema medio que no conozcas, usando la rúbrica, y revisa la transcripción para ver qué comportamientos faltaron."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "How can you tell that a recursive solution is a candidate for dynamic programming?",
+          "Why does greedy (largest coin first) fail for coins [1, 3, 4] and amount 6?",
+          "What should a strong STAR answer contain in its Result part?"
+        ],
+        "es": [
+          "¿Cómo sabes que una solución recursiva es candidata a programación dinámica?",
+          "¿Por qué falla el algoritmo voraz (primero la moneda más grande) con monedas [1, 3, 4] y monto 6?",
+          "¿Qué debe contener la parte de Resultado de una buena respuesta STAR?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Backtracking",
+            "es": "Backtracking"
+          },
+          "definition": {
+            "en": "Building candidates one choice at a time, recursing, and undoing the choice afterwards, so that every valid combination, subset or permutation is explored; pruning skips branches that cannot lead to a solution.",
+            "es": "Construir candidatos una decisión a la vez, hacer la recursión y deshacer la decisión al volver, de modo que se explore cada combinación, subconjunto o permutación válida; la poda omite las ramas que no pueden llevar a una solución."
+          }
+        },
+        {
+          "term": {
+            "en": "1D Dynamic Programming",
+            "es": "Programación dinámica 1D"
+          },
+          "definition": {
+            "en": "Dynamic programming whose state is a single index or amount, such as `dp[i]` for the best result using the first i items, usually filled left to right and often reducible to a few variables.",
+            "es": "Programación dinámica cuyo estado es un solo índice o monto, como `dp[i]` para el mejor resultado usando los primeros i elementos; normalmente se llena de izquierda a derecha y a menudo se reduce a unas pocas variables."
+          }
+        },
+        {
+          "term": {
+            "en": "2D Dynamic Programming",
+            "es": "Programación dinámica 2D"
+          },
+          "definition": {
+            "en": "Dynamic programming whose state needs two indices, such as a grid cell or a position in each of two strings, filled as a table where each cell depends on its neighbours above and to the left.",
+            "es": "Programación dinámica cuyo estado necesita dos índices, como una celda de una cuadrícula o una posición en cada una de dos cadenas, llenada como una tabla donde cada celda depende de sus vecinas de arriba y de la izquierda."
+          }
+        },
+        {
+          "term": {
+            "en": "Greedy Choices",
+            "es": "Decisiones voraces"
+          },
+          "definition": {
+            "en": "Algorithms that commit to the locally best option at each step without revisiting it; correct only when an exchange argument shows a greedy choice can always be part of an optimal answer.",
+            "es": "Algoritmos que se comprometen con la mejor opción local en cada paso sin volver a revisarla; solo son correctos cuando un argumento de intercambio muestra que una elección voraz siempre puede formar parte de una respuesta óptima."
+          }
+        },
+        {
+          "term": {
+            "en": "Communicating in the Interview",
+            "es": "Comunicarse en la entrevista"
+          },
+          "definition": {
+            "en": "Making your reasoning visible: restating the problem, thinking aloud, stating trade-offs and complexity, testing out loud, and answering behavioural questions with structured STAR stories.",
+            "es": "Hacer visible tu razonamiento: reformular el problema, pensar en voz alta, explicar compromisos y complejidad, probar en voz alta y responder preguntas de comportamiento con historias estructuradas con STAR."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Python docs: functools.lru_cache",
+            "es": "Documentación de Python: functools.lru_cache (en inglés)"
+          },
+          "url": "https://docs.python.org/3/library/functools.html#functools.lru_cache"
+        },
+        {
+          "label": {
+            "en": "Tech Interview Handbook: dynamic programming cheatsheet",
+            "es": "Tech Interview Handbook: guía de programación dinámica (en inglés)"
+          },
+          "url": "https://www.techinterviewhandbook.org/algorithms/dynamic-programming/"
+        },
+        {
+          "label": {
+            "en": "Tech Interview Handbook: behavioral interviews",
+            "es": "Tech Interview Handbook: entrevistas de comportamiento (en inglés)"
+          },
+          "url": "https://www.techinterviewhandbook.org/behavioral-interview/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In combination sum, why recurse with `go(i, ...)` rather than `go(i + 1, ...)`?",
+            "es": "En combination sum, ¿por qué hacer la recursión con `go(i, ...)` en lugar de `go(i + 1, ...)`?"
+          },
+          "options": {
+            "en": [
+              "To avoid duplicates",
+              "Because the same number may be used again",
+              "To make it faster",
+              "Because the list is sorted"
+            ],
+            "es": [
+              "Para evitar duplicados",
+              "Porque el mismo número puede usarse otra vez",
+              "Para hacerlo más rápido",
+              "Porque la lista está ordenada"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Staying at i allows reuse; the start index (never going back below i) is what prevents [2, 3] and [3, 2] both appearing.",
+            "es": "Quedarse en i permite reutilizar; el índice de inicio (nunca volver por debajo de i) es lo que evita que aparezcan a la vez [2, 3] y [3, 2]."
+          }
+        },
+        {
+          "question": {
+            "en": "For house robber, which recurrence is correct?",
+            "es": "Para house robber, ¿qué recurrencia es correcta?"
+          },
+          "options": {
+            "en": [
+              "dp[i] = dp[i-1] + houses[i]",
+              "dp[i] = max(dp[i-1], dp[i-2] + houses[i])",
+              "dp[i] = max(houses)",
+              "dp[i] = dp[i-2] + dp[i-1]"
+            ],
+            "es": [
+              "dp[i] = dp[i-1] + houses[i]",
+              "dp[i] = max(dp[i-1], dp[i-2] + houses[i])",
+              "dp[i] = max(houses)",
+              "dp[i] = dp[i-2] + dp[i-1]"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "At each house you either skip it (keep dp[i-1]) or rob it, which forbids the neighbour (dp[i-2] + houses[i]).",
+            "es": "En cada casa o la saltas (te quedas con dp[i-1]) o la robas, lo que prohíbe la vecina (dp[i-2] + houses[i])."
+          }
+        },
+        {
+          "question": {
+            "en": "In the LCS table, what happens when `a[i-1] == b[j-1]`?",
+            "es": "En la tabla de LCS, ¿qué pasa cuando `a[i-1] == b[j-1]`?"
+          },
+          "options": {
+            "en": [
+              "dp[i][j] = dp[i-1][j-1] + 1",
+              "dp[i][j] = 0",
+              "dp[i][j] = max(dp[i-1][j], dp[i][j-1])",
+              "dp[i][j] = i + j"
+            ],
+            "es": [
+              "dp[i][j] = dp[i-1][j-1] + 1",
+              "dp[i][j] = 0",
+              "dp[i][j] = max(dp[i-1][j], dp[i][j-1])",
+              "dp[i][j] = i + j"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A matching pair extends the best subsequence of both shorter prefixes by one character.",
+            "es": "Un par que coincide extiende en un carácter la mejor subsecuencia de ambos prefijos más cortos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which greedy rule maximises the number of non-overlapping meetings?",
+            "es": "¿Qué regla voraz maximiza la cantidad de reuniones sin solapamiento?"
+          },
+          "options": {
+            "en": [
+              "Earliest start first",
+              "Shortest meeting first",
+              "Earliest end first",
+              "Latest start first is never valid"
+            ],
+            "es": [
+              "Primero la que empieza antes",
+              "Primero la más corta",
+              "Primero la que termina antes",
+              "Empezar por la que empieza más tarde nunca es válido"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Finishing earliest leaves the most room for the rest; an exchange argument proves it. Earliest start fails when a long meeting starts first.",
+            "es": "Terminar lo antes posible deja más espacio para el resto; un argumento de intercambio lo demuestra. Empezar primero falla cuando una reunión larga empieza antes."
+          }
+        },
+        {
+          "question": {
+            "en": "You are stuck for two minutes. What is the best move?",
+            "es": "Llevas dos minutos trabado. ¿Cuál es la mejor jugada?"
+          },
+          "options": {
+            "en": [
+              "Stay silent until you see the answer",
+              "Say what you are considering, write the brute force and ask whether a hint about the bottleneck is possible",
+              "Change the problem",
+              "Start coding something random"
+            ],
+            "es": [
+              "Quedarte en silencio hasta ver la respuesta",
+              "Decir lo que estás considerando, escribir la fuerza bruta y preguntar si es posible una pista sobre el cuello de botella",
+              "Cambiar el problema",
+              "Empezar a programar cualquier cosa"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Interviewers can only help and give credit for what they hear. A correct brute force plus visible reasoning scores far above silence.",
+            "es": "Los entrevistadores solo pueden ayudarte y darte puntos por lo que escuchan. Una fuerza bruta correcta más un razonamiento visible vale mucho más que el silencio."
+          }
+        },
+        {
+          "question": {
+            "en": "Which behavioural answer best follows STAR?",
+            "es": "¿Qué respuesta de comportamiento sigue mejor el método STAR?"
+          },
+          "options": {
+            "en": [
+              "\"We had a slow build and the team fixed it.\"",
+              "\"I am a hard worker who loves challenges.\"",
+              "\"During my internship tests took 40 minutes; I owned CI, I split and parallelised the suite, and builds dropped to 9 minutes.\"",
+              "\"I would probably talk to my manager.\""
+            ],
+            "es": [
+              "\"Teníamos una compilación lenta y el equipo la arregló.\"",
+              "\"Soy muy trabajador y me encantan los desafíos.\"",
+              "\"En mi pasantía las pruebas tardaban 40 minutos; me encargaba de la CI, dividí y paralelicé las pruebas y las compilaciones bajaron a 9 minutos.\"",
+              "\"Probablemente hablaría con mi gerente.\""
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "It has a situation, your task, your own actions and a measurable result. The others are vague, about the team, or hypothetical.",
+            "es": "Tiene una situación, tu tarea, tus propias acciones y un resultado medible. Las demás son vagas, hablan del equipo o son hipotéticas."
           }
         }
       ]

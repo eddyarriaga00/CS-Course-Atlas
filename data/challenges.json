@@ -11354,5 +11354,661 @@
     ]
    ]
   }
+ ],
+ "ip-approach": [
+  {
+   "id": "ip-two-sum",
+   "title": {
+    "en": "Two Sum with a hash map",
+    "es": "Two Sum con un mapa hash"
+   },
+   "prompt": {
+    "en": "Write `two_sum(nums, target)` that returns the indices `[i, j]` (with `i < j`) of the two numbers that add up to `target`, or `[]` if there is none. If several pairs work, return the one whose `j` is smallest. Aim for O(n) time with a dict.",
+    "es": "Escribe `two_sum(nums, target)` que devuelva los índices `[i, j]` (con `i < j`) de los dos números que suman `target`, o `[]` si no existen. Si hay varios pares posibles, devuelve el que tenga el `j` más pequeño. Busca tiempo O(n) con un diccionario."
+   },
+   "starter": "def two_sum(nums, target):\n    seen = {}\n    for j, x in enumerate(nums):\n        seen[x] = j          # stored too early\n        if target - x in seen:\n            return [seen[target - x], j]\n    return []\n",
+   "solution": "def two_sum(nums, target):\n    seen = {}\n    for j, x in enumerate(nums):\n        if target - x in seen:\n            return [seen[target - x], j]\n        seen[x] = j\n    return []\n",
+   "hint": {
+    "en": "Pattern: hash map of complements. Check whether `target - x` is already in the dict BEFORE you store `x`, so an element never pairs with itself.",
+    "es": "Patrón: mapa hash de complementos. Revisa si `target - x` ya está en el diccionario ANTES de guardar `x`, para que un elemento nunca se empareje consigo mismo."
+   },
+   "tests": [
+    [
+     "two_sum([2, 7, 11, 15], 9)",
+     "[0, 1]"
+    ],
+    [
+     "two_sum([3, 2, 4], 6)",
+     "[1, 2]"
+    ],
+    [
+     "two_sum([3, 3], 6)",
+     "[0, 1]"
+    ],
+    [
+     "two_sum([1, 2, 3], 7)",
+     "[]"
+    ],
+    [
+     "two_sum([], 0)",
+     "[]"
+    ],
+    [
+     "two_sum([-3, 4, 3, 90], 0)",
+     "[0, 2]"
+    ]
+   ]
+  },
+  {
+   "id": "ip-group-anagrams",
+   "title": {
+    "en": "Group anagrams",
+    "es": "Agrupar anagramas"
+   },
+   "prompt": {
+    "en": "Write `group_anagrams(words)` that groups words that are anagrams of each other. Sort the words inside each group, then return the list of groups sorted (so the answer is unique).",
+    "es": "Escribe `group_anagrams(words)` que agrupe las palabras que son anagramas entre sí. Ordena las palabras dentro de cada grupo y devuelve la lista de grupos ordenada (para que la respuesta sea única)."
+   },
+   "starter": "def group_anagrams(words):\n    groups = {}\n    for w in words:\n        groups.setdefault(len(w), []).append(w)   # wrong key\n    return sorted(sorted(g) for g in groups.values())\n",
+   "solution": "def group_anagrams(words):\n    groups = {}\n    for w in words:\n        groups.setdefault(''.join(sorted(w)), []).append(w)\n    return sorted(sorted(g) for g in groups.values())\n",
+   "hint": {
+    "en": "Pattern: grouping by a canonical key in a dict. Anagrams share the same letters, so `''.join(sorted(w))` is identical for all of them.",
+    "es": "Patrón: agrupar por una clave canónica en un diccionario. Los anagramas comparten las mismas letras, así que `''.join(sorted(w))` es idéntico para todos."
+   },
+   "tests": [
+    [
+     "group_anagrams(['eat', 'tea', 'tan', 'ate', 'nat', 'bat'])",
+     "[['ate', 'eat', 'tea'], ['bat'], ['nat', 'tan']]"
+    ],
+    [
+     "group_anagrams([''])",
+     "[['']]"
+    ],
+    [
+     "group_anagrams([])",
+     "[]"
+    ],
+    [
+     "group_anagrams(['ab', 'cd', 'ba'])",
+     "[['ab', 'ba'], ['cd']]"
+    ],
+    [
+     "group_anagrams(['a', 'a'])",
+     "[['a', 'a']]"
+    ]
+   ]
+  },
+  {
+   "id": "ip-three-sum",
+   "title": {
+    "en": "3Sum without duplicates",
+    "es": "3Sum sin duplicados"
+   },
+   "prompt": {
+    "en": "Write `three_sum(nums)` that returns every unique triple `[a, b, c]` with `a + b + c == 0`. Each triple is sorted ascending and the list of triples is sorted. Aim for O(n^2) with sorting and two pointers.",
+    "es": "Escribe `three_sum(nums)` que devuelva cada terna única `[a, b, c]` con `a + b + c == 0`. Cada terna va en orden ascendente y la lista de ternas va ordenada. Busca O(n^2) con ordenamiento y dos punteros."
+   },
+   "starter": "def three_sum(nums):\n    nums = sorted(nums)\n    out = []\n    for i in range(len(nums) - 2):\n        lo, hi = i + 1, len(nums) - 1\n        while lo < hi:\n            s = nums[i] + nums[lo] + nums[hi]\n            if s < 0:\n                lo += 1\n            elif s > 0:\n                hi -= 1\n            else:\n                out.append([nums[i], nums[lo], nums[hi]])\n                lo += 1\n                hi -= 1\n    return out   # duplicates are not skipped\n",
+   "solution": "def three_sum(nums):\n    nums = sorted(nums)\n    out = []\n    for i in range(len(nums) - 2):\n        if i > 0 and nums[i] == nums[i - 1]:\n            continue\n        lo, hi = i + 1, len(nums) - 1\n        while lo < hi:\n            s = nums[i] + nums[lo] + nums[hi]\n            if s < 0:\n                lo += 1\n            elif s > 0:\n                hi -= 1\n            else:\n                out.append([nums[i], nums[lo], nums[hi]])\n                lo += 1\n                while lo < hi and nums[lo] == nums[lo - 1]:\n                    lo += 1\n                hi -= 1\n    return out\n",
+   "hint": {
+    "en": "Pattern: sort + two pointers. Fix `nums[i]`, run two pointers on the rest, and skip any anchor or second value equal to the previous one.",
+    "es": "Patrón: ordenar + dos punteros. Fija `nums[i]`, usa dos punteros en el resto y salta cualquier ancla o segundo valor igual al anterior."
+   },
+   "tests": [
+    [
+     "three_sum([-1, 0, 1, 2, -1, -4])",
+     "[[-1, -1, 2], [-1, 0, 1]]"
+    ],
+    [
+     "three_sum([0, 0, 0, 0])",
+     "[[0, 0, 0]]"
+    ],
+    [
+     "three_sum([1, 2, -2, -1])",
+     "[]"
+    ],
+    [
+     "three_sum([])",
+     "[]"
+    ],
+    [
+     "three_sum([-2, 0, 1, 1, 2])",
+     "[[-2, 0, 2], [-2, 1, 1]]"
+    ]
+   ]
+  },
+  {
+   "id": "ip-char-replacement",
+   "title": {
+    "en": "Longest repeating character replacement",
+    "es": "Reemplazo de caracteres repetidos más largo"
+   },
+   "prompt": {
+    "en": "Write `character_replacement(s, k)`: you may change at most `k` characters of the uppercase string `s`. Return the length of the longest substring that can be made of one repeated letter. Aim for O(n) with a sliding window.",
+    "es": "Escribe `character_replacement(s, k)`: puedes cambiar como máximo `k` caracteres de la cadena en mayúsculas `s`. Devuelve la longitud de la subcadena más larga que puede quedar formada por una sola letra repetida. Busca O(n) con una ventana deslizante."
+   },
+   "starter": "def character_replacement(s, k):\n    best = 0\n    for i in range(len(s)):\n        j = i\n        while j < len(s) and s[j] == s[i]:\n            j += 1\n        best = max(best, j - i)      # ignores k\n    return best\n",
+   "solution": "def character_replacement(s, k):\n    counts = {}\n    left = top = best = 0\n    for right, ch in enumerate(s):\n        counts[ch] = counts.get(ch, 0) + 1\n        top = max(top, counts[ch])\n        while (right - left + 1) - top > k:\n            counts[s[left]] -= 1\n            left += 1\n        best = max(best, right - left + 1)\n    return best\n",
+   "hint": {
+    "en": "Pattern: variable sliding window with a frequency count. A window is valid when `length - count of its most common letter <= k`; shrink from the left while it is not.",
+    "es": "Patrón: ventana deslizante variable con conteo de frecuencias. Una ventana es válida cuando `longitud - conteo de su letra más común <= k`; achícala por la izquierda mientras no lo sea."
+   },
+   "tests": [
+    [
+     "character_replacement('ABAB', 2)",
+     "4"
+    ],
+    [
+     "character_replacement('AABABBA', 1)",
+     "4"
+    ],
+    [
+     "character_replacement('', 3)",
+     "0"
+    ],
+    [
+     "character_replacement('AAAA', 0)",
+     "4"
+    ],
+    [
+     "character_replacement('ABCDE', 1)",
+     "2"
+    ],
+    [
+     "character_replacement('ABBB', 0)",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "ip-patterns": [
+  {
+   "id": "ip-min-eating-speed",
+   "title": {
+    "en": "Minimum eating speed",
+    "es": "Velocidad mínima para comer"
+   },
+   "prompt": {
+    "en": "Write `min_eating_speed(piles, h)`: Koko eats at `k` bananas per hour, at most one pile per hour (a pile of `p` takes `ceil(p / k)` hours). Return the smallest integer `k` that finishes every pile within `h` hours (`h >= len(piles)`). It must be fast for piles up to 10^9.",
+    "es": "Escribe `min_eating_speed(piles, h)`: Koko come `k` plátanos por hora, como máximo una pila por hora (una pila de `p` tarda `ceil(p / k)` horas). Devuelve el menor entero `k` que termina todas las pilas en `h` horas (`h >= len(piles)`). Debe ser rápido para pilas de hasta 10^9."
+   },
+   "starter": "def min_eating_speed(piles, h):\n    k = 1\n    while sum((p + k - 1) // k for p in piles) > h:\n        k += 1          # linear search: far too slow for big piles\n        if k > 10**4:\n            return -1\n    return k\n",
+   "solution": "def min_eating_speed(piles, h):\n    lo, hi = 1, max(piles)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if sum((p + mid - 1) // mid for p in piles) <= h:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\n",
+   "hint": {
+    "en": "Pattern: binary search on the answer. Speeds from 1 to `max(piles)`; if a speed works, every faster speed works, so keep the smallest one that does.",
+    "es": "Patrón: búsqueda binaria sobre la respuesta. Las velocidades van de 1 a `max(piles)`; si una velocidad funciona, toda velocidad mayor también, así que quédate con la menor que funcione."
+   },
+   "tests": [
+    [
+     "min_eating_speed([3, 6, 7, 11], 8)",
+     "4"
+    ],
+    [
+     "min_eating_speed([30, 11, 23, 4, 20], 5)",
+     "30"
+    ],
+    [
+     "min_eating_speed([30, 11, 23, 4, 20], 6)",
+     "23"
+    ],
+    [
+     "min_eating_speed([1], 1)",
+     "1"
+    ],
+    [
+     "min_eating_speed([1000000000], 2)",
+     "500000000"
+    ],
+    [
+     "min_eating_speed([312884470], 968709470)",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "ip-subarray-sum-k",
+   "title": {
+    "en": "Count subarrays with sum k",
+    "es": "Contar subarreglos con suma k"
+   },
+   "prompt": {
+    "en": "Write `subarray_sum(nums, k)` that returns how many contiguous, non-empty subarrays of `nums` sum to `k`. Numbers can be negative. Aim for O(n).",
+    "es": "Escribe `subarray_sum(nums, k)` que devuelva cuántos subarreglos contiguos y no vacíos de `nums` suman `k`. Los números pueden ser negativos. Busca O(n)."
+   },
+   "starter": "def subarray_sum(nums, k):\n    seen = {}            # missing the empty prefix\n    total = count = 0\n    for x in nums:\n        total += x\n        count += seen.get(total - k, 0)\n        seen[total] = seen.get(total, 0) + 1\n    return count\n",
+   "solution": "def subarray_sum(nums, k):\n    seen = {0: 1}\n    total = count = 0\n    for x in nums:\n        total += x\n        count += seen.get(total - k, 0)\n        seen[total] = seen.get(total, 0) + 1\n    return count\n",
+   "hint": {
+    "en": "Pattern: prefix sums + hash map. Count earlier prefixes equal to `total - k`, and start with `{0: 1}` for the empty prefix.",
+    "es": "Patrón: sumas de prefijos + mapa hash. Cuenta los prefijos anteriores iguales a `total - k` y empieza con `{0: 1}` para el prefijo vacío."
+   },
+   "tests": [
+    [
+     "subarray_sum([1, 1, 1], 2)",
+     "2"
+    ],
+    [
+     "subarray_sum([1, 2, 3], 3)",
+     "2"
+    ],
+    [
+     "subarray_sum([1, -1, 0], 0)",
+     "3"
+    ],
+    [
+     "subarray_sum([], 0)",
+     "0"
+    ],
+    [
+     "subarray_sum([5], 5)",
+     "1"
+    ],
+    [
+     "subarray_sum([3, 4, 7, 2, -3, 1, 4, 2], 7)",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": "ip-daily-temperatures",
+   "title": {
+    "en": "Daily temperatures",
+    "es": "Temperaturas diarias"
+   },
+   "prompt": {
+    "en": "Write `daily_temperatures(temps)` that returns, for each day, how many days you must wait for a strictly warmer day (0 if none). Aim for O(n).",
+    "es": "Escribe `daily_temperatures(temps)` que devuelva, para cada día, cuántos días debes esperar hasta un día estrictamente más cálido (0 si no hay). Busca O(n)."
+   },
+   "starter": "def daily_temperatures(temps):\n    out = [0] * len(temps)\n    for i in range(len(temps) - 1):\n        if temps[i + 1] > temps[i]:\n            out[i] = 1      # only looks one day ahead\n    return out\n",
+   "solution": "def daily_temperatures(temps):\n    out = [0] * len(temps)\n    stack = []\n    for i, t in enumerate(temps):\n        while stack and temps[stack[-1]] < t:\n            j = stack.pop()\n            out[j] = i - j\n        stack.append(i)\n    return out\n",
+   "hint": {
+    "en": "Pattern: monotonic stack of indices. When today is warmer than the day on top of the stack, pop it and record `i - j`.",
+    "es": "Patrón: pila monótona de índices. Cuando hoy hace más calor que el día en el tope de la pila, sácalo y registra `i - j`."
+   },
+   "tests": [
+    [
+     "daily_temperatures([73, 74, 75, 71, 69, 72, 76, 73])",
+     "[1, 1, 4, 2, 1, 1, 0, 0]"
+    ],
+    [
+     "daily_temperatures([30, 40, 50, 60])",
+     "[1, 1, 1, 0]"
+    ],
+    [
+     "daily_temperatures([60, 50, 40])",
+     "[0, 0, 0]"
+    ],
+    [
+     "daily_temperatures([])",
+     "[]"
+    ],
+    [
+     "daily_temperatures([50, 50, 51])",
+     "[2, 1, 0]"
+    ]
+   ]
+  },
+  {
+   "id": "ip-merge-intervals",
+   "title": {
+    "en": "Merge intervals",
+    "es": "Fusionar intervalos"
+   },
+   "prompt": {
+    "en": "Write `merge_intervals(intervals)` that merges all overlapping intervals (touching ones such as `[1, 4]` and `[4, 5]` count as overlapping) and returns them sorted by start, as lists `[start, end]`.",
+    "es": "Escribe `merge_intervals(intervals)` que fusione todos los intervalos que se solapan (los que se tocan, como `[1, 4]` y `[4, 5]`, cuentan como solapados) y los devuelva ordenados por inicio, como listas `[start, end]`."
+   },
+   "starter": "def merge_intervals(intervals):\n    out = []\n    for s, e in sorted(intervals):\n        if out and s <= out[-1][1]:\n            out[-1][1] = e          # should keep the larger end\n        else:\n            out.append([s, e])\n    return out\n",
+   "solution": "def merge_intervals(intervals):\n    out = []\n    for s, e in sorted(intervals):\n        if out and s <= out[-1][1]:\n            out[-1][1] = max(out[-1][1], e)\n        else:\n            out.append([s, e])\n    return out\n",
+   "hint": {
+    "en": "Pattern: sort by start, then sweep. If the next start is at most the last end, extend the last interval to `max(last_end, end)`.",
+    "es": "Patrón: ordena por inicio y recorre. Si el siguiente inicio es como máximo el último final, extiende el último intervalo hasta `max(last_end, end)`."
+   },
+   "tests": [
+    [
+     "merge_intervals([[1, 3], [2, 6], [8, 10], [15, 18]])",
+     "[[1, 6], [8, 10], [15, 18]]"
+    ],
+    [
+     "merge_intervals([[1, 4], [4, 5]])",
+     "[[1, 5]]"
+    ],
+    [
+     "merge_intervals([[1, 10], [2, 3], [4, 5]])",
+     "[[1, 10]]"
+    ],
+    [
+     "merge_intervals([])",
+     "[]"
+    ],
+    [
+     "merge_intervals([[5, 6], [1, 2]])",
+     "[[1, 2], [5, 6]]"
+    ]
+   ]
+  }
+ ],
+ "ip-trees-graphs": [
+  {
+   "id": "ip-num-islands",
+   "title": {
+    "en": "Number of islands",
+    "es": "Número de islas"
+   },
+   "prompt": {
+    "en": "Write `num_islands(grid)` where `grid` is a list of strings of `'1'` (land) and `'0'` (water). Return how many islands there are; land connects only up, down, left and right. Do not assume the grid is non-empty.",
+    "es": "Escribe `num_islands(grid)`, donde `grid` es una lista de cadenas de `'1'` (tierra) y `'0'` (agua). Devuelve cuántas islas hay; la tierra solo conecta arriba, abajo, izquierda y derecha. No supongas que la cuadrícula no está vacía."
+   },
+   "starter": "def num_islands(grid):\n    # counts land cells, not islands\n    return sum(row.count('1') for row in grid)\n",
+   "solution": "def num_islands(grid):\n    if not grid:\n        return 0\n    rows, cols = len(grid), len(grid[0])\n    seen = set()\n    count = 0\n    for r in range(rows):\n        for c in range(cols):\n            if grid[r][c] == '1' and (r, c) not in seen:\n                count += 1\n                stack = [(r, c)]\n                seen.add((r, c))\n                while stack:\n                    i, j = stack.pop()\n                    for ni, nj in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):\n                        if 0 <= ni < rows and 0 <= nj < cols and grid[ni][nj] == '1' and (ni, nj) not in seen:\n                            seen.add((ni, nj))\n                            stack.append((ni, nj))\n    return count\n",
+   "hint": {
+    "en": "Pattern: DFS flood fill for connected components. Each unvisited '1' starts a new island; mark everything reachable from it as seen.",
+    "es": "Patrón: relleno con DFS para componentes conexas. Cada '1' no visitado inicia una isla nueva; marca como visto todo lo alcanzable desde él."
+   },
+   "tests": [
+    [
+     "num_islands(['11110', '11010', '11000', '00000'])",
+     "1"
+    ],
+    [
+     "num_islands(['11000', '11000', '00100', '00011'])",
+     "3"
+    ],
+    [
+     "num_islands(['101', '010', '101'])",
+     "5"
+    ],
+    [
+     "num_islands([])",
+     "0"
+    ],
+    [
+     "num_islands(['000'])",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "ip-shortest-grid-path",
+   "title": {
+    "en": "Shortest path in a grid",
+    "es": "Camino más corto en una cuadrícula"
+   },
+   "prompt": {
+    "en": "Write `shortest_path(grid)` for a grid of 0 (open) and 1 (wall). Return the fewest moves (up, down, left, right) from the top-left to the bottom-right cell, or -1 if it is unreachable or either corner is a wall. A 1x1 open grid needs 0 moves.",
+    "es": "Escribe `shortest_path(grid)` para una cuadrícula de 0 (libre) y 1 (pared). Devuelve la menor cantidad de movimientos (arriba, abajo, izquierda, derecha) de la celda superior izquierda a la inferior derecha, o -1 si no se puede llegar o alguna esquina es pared. Una cuadrícula libre de 1x1 necesita 0 movimientos."
+   },
+   "starter": "def shortest_path(grid):\n    # assumes there are no walls\n    return len(grid) + len(grid[0]) - 2\n",
+   "solution": "from collections import deque\n\ndef shortest_path(grid):\n    if grid[0][0] == 1 or grid[-1][-1] == 1:\n        return -1\n    rows, cols = len(grid), len(grid[0])\n    queue = deque([(0, 0, 0)])\n    seen = {(0, 0)}\n    while queue:\n        r, c, d = queue.popleft()\n        if (r, c) == (rows - 1, cols - 1):\n            return d\n        for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n            if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == 0 and (nr, nc) not in seen:\n                seen.add((nr, nc))\n                queue.append((nr, nc, d + 1))\n    return -1\n",
+   "hint": {
+    "en": "Pattern: BFS for unweighted shortest paths. Use a `deque` of `(row, col, distance)` and mark cells as seen when you enqueue them.",
+    "es": "Patrón: BFS para caminos más cortos sin pesos. Usa un `deque` de `(fila, columna, distancia)` y marca las celdas como vistas al encolarlas."
+   },
+   "tests": [
+    [
+     "shortest_path([[0, 0, 0], [1, 1, 0], [0, 0, 0]])",
+     "4"
+    ],
+    [
+     "shortest_path([[0, 1], [1, 0]])",
+     "-1"
+    ],
+    [
+     "shortest_path([[0]])",
+     "0"
+    ],
+    [
+     "shortest_path([[1, 0], [0, 0]])",
+     "-1"
+    ],
+    [
+     "shortest_path([[0, 0, 0, 0], [1, 1, 1, 0], [0, 0, 0, 0], [0, 1, 1, 1], [0, 0, 0, 0]])",
+     "13"
+    ]
+   ]
+  },
+  {
+   "id": "ip-course-order",
+   "title": {
+    "en": "Course schedule order",
+    "es": "Orden del horario de cursos"
+   },
+   "prompt": {
+    "en": "Write `find_order(n, prereqs)`: courses are `0..n-1` and each pair `(course, before)` means `before` must be taken first. Return an order with Kahn's algorithm, starting the queue with ready courses in increasing number and appending newly ready courses in the order they become ready. Return `[]` if no order exists.",
+    "es": "Escribe `find_order(n, prereqs)`: los cursos son `0..n-1` y cada par `(course, before)` significa que `before` debe tomarse primero. Devuelve un orden con el algoritmo de Kahn, iniciando la cola con los cursos disponibles en orden creciente y agregando los nuevos cursos disponibles en el orden en que quedan libres. Devuelve `[]` si no existe un orden."
+   },
+   "starter": "def find_order(n, prereqs):\n    # ignores prerequisites entirely\n    return list(range(n))\n",
+   "solution": "from collections import deque\n\ndef find_order(n, prereqs):\n    after = [[] for _ in range(n)]\n    indegree = [0] * n\n    for course, before in prereqs:\n        after[before].append(course)\n        indegree[course] += 1\n    ready = deque(c for c in range(n) if indegree[c] == 0)\n    order = []\n    while ready:\n        c = ready.popleft()\n        order.append(c)\n        for nxt in after[c]:\n            indegree[nxt] -= 1\n            if indegree[nxt] == 0:\n                ready.append(nxt)\n    return order if len(order) == n else []\n",
+   "hint": {
+    "en": "Pattern: topological sort (Kahn). Count in-degrees, start a queue with every course at 0, and decrease neighbours' in-degrees as you output courses. Fewer than n outputs means a cycle.",
+    "es": "Patrón: orden topológico (Kahn). Cuenta los grados de entrada, inicia una cola con cada curso en 0 y disminuye el grado de los vecinos al ir sacando cursos. Si salen menos de n, hay un ciclo."
+   },
+   "tests": [
+    [
+     "find_order(2, [(1, 0)])",
+     "[0, 1]"
+    ],
+    [
+     "find_order(4, [(1, 0), (2, 0), (3, 1), (3, 2)])",
+     "[0, 1, 2, 3]"
+    ],
+    [
+     "find_order(2, [(1, 0), (0, 1)])",
+     "[]"
+    ],
+    [
+     "find_order(3, [])",
+     "[0, 1, 2]"
+    ],
+    [
+     "find_order(1, [(0, 0)])",
+     "[]"
+    ],
+    [
+     "find_order(3, [(0, 2), (1, 0)])",
+     "[2, 0, 1]"
+    ]
+   ]
+  },
+  {
+   "id": "ip-top-k-frequent",
+   "title": {
+    "en": "Top k frequent elements",
+    "es": "Los k elementos más frecuentes"
+   },
+   "prompt": {
+    "en": "Write `top_k_frequent(nums, k)` that returns the `k` most frequent values, most frequent first; break ties by the smaller value first. Aim for O(n log k) with a heap.",
+    "es": "Escribe `top_k_frequent(nums, k)` que devuelva los `k` valores más frecuentes, del más frecuente al menos; desempata poniendo primero el valor más pequeño. Busca O(n log k) con un heap."
+   },
+   "starter": "def top_k_frequent(nums, k):\n    # returns the k largest values, not the most frequent\n    return sorted(set(nums), reverse=True)[:k]\n",
+   "solution": "import heapq\nfrom collections import Counter\n\ndef top_k_frequent(nums, k):\n    counts = Counter(nums)\n    best = heapq.nsmallest(k, counts.items(), key=lambda kv: (-kv[1], kv[0]))\n    return [value for value, _ in best]\n",
+   "hint": {
+    "en": "Pattern: frequency count + heap for top-k. Count with `Counter`, then `heapq.nsmallest(k, ..., key=lambda kv: (-count, value))`.",
+    "es": "Patrón: conteo de frecuencias + heap para los k mejores. Cuenta con `Counter` y luego usa `heapq.nsmallest(k, ..., key=lambda kv: (-conteo, valor))`."
+   },
+   "tests": [
+    [
+     "top_k_frequent([1, 1, 1, 2, 2, 3], 2)",
+     "[1, 2]"
+    ],
+    [
+     "top_k_frequent([4, 4, 5, 5, 6], 2)",
+     "[4, 5]"
+    ],
+    [
+     "top_k_frequent([9], 1)",
+     "[9]"
+    ],
+    [
+     "top_k_frequent([3, 3, 1, 1, 2, 2, 2], 3)",
+     "[2, 1, 3]"
+    ],
+    [
+     "top_k_frequent([-1, -1, 7], 1)",
+     "[-1]"
+    ]
+   ]
+  }
+ ],
+ "ip-advanced": [
+  {
+   "id": "ip-combination-sum",
+   "title": {
+    "en": "Combination sum",
+    "es": "Combination sum"
+   },
+   "prompt": {
+    "en": "Write `combination_sum(candidates, target)` returning every unique combination of the distinct positive `candidates` that sums to `target`; a number may be used any number of times. Each combination is in non-decreasing order and the list of combinations is sorted.",
+    "es": "Escribe `combination_sum(candidates, target)` que devuelva cada combinación única de los `candidates` positivos y distintos que sume `target`; un número puede usarse cualquier cantidad de veces. Cada combinación va en orden no decreciente y la lista de combinaciones va ordenada."
+   },
+   "starter": "def combination_sum(candidates, target):\n    # only single numbers, no combinations\n    return [[c] for c in sorted(candidates) if c == target]\n",
+   "solution": "def combination_sum(candidates, target):\n    candidates = sorted(candidates)\n    out, path = [], []\n    def go(start, remaining):\n        if remaining == 0:\n            out.append(path[:])\n            return\n        for i in range(start, len(candidates)):\n            c = candidates[i]\n            if c > remaining:\n                break\n            path.append(c)\n            go(i, remaining - c)\n            path.pop()\n    go(0, target)\n    return out\n",
+   "hint": {
+    "en": "Pattern: backtracking with a start index. Sort, recurse with `go(i, remaining - c)` so numbers can repeat, `break` when `c > remaining`, and append `path[:]`.",
+    "es": "Patrón: backtracking con índice de inicio. Ordena, haz la recursión con `go(i, remaining - c)` para que los números puedan repetirse, haz `break` cuando `c > remaining` y agrega `path[:]`."
+   },
+   "tests": [
+    [
+     "combination_sum([2, 3, 6, 7], 7)",
+     "[[2, 2, 3], [7]]"
+    ],
+    [
+     "combination_sum([2, 3, 5], 8)",
+     "[[2, 2, 2, 2], [2, 3, 3], [3, 5]]"
+    ],
+    [
+     "combination_sum([2], 1)",
+     "[]"
+    ],
+    [
+     "combination_sum([1], 2)",
+     "[[1, 1]]"
+    ],
+    [
+     "combination_sum([7, 3, 2], 7)",
+     "[[2, 2, 3], [7]]"
+    ]
+   ]
+  },
+  {
+   "id": "ip-coin-change",
+   "title": {
+    "en": "Coin change",
+    "es": "Cambio de monedas"
+   },
+   "prompt": {
+    "en": "Write `coin_change(coins, amount)` that returns the fewest coins needed to make `amount` (unlimited coins of each value), or -1 if it is impossible. `amount` can be 0.",
+    "es": "Escribe `coin_change(coins, amount)` que devuelva la menor cantidad de monedas necesaria para formar `amount` (con monedas ilimitadas de cada valor), o -1 si es imposible. `amount` puede ser 0."
+   },
+   "starter": "def coin_change(coins, amount):\n    # greedy: largest coin first (not always optimal)\n    n = 0\n    for c in sorted(coins, reverse=True):\n        n += amount // c\n        amount %= c\n    return n if amount == 0 else -1\n",
+   "solution": "def coin_change(coins, amount):\n    INF = amount + 1\n    dp = [0] + [INF] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a:\n                dp[a] = min(dp[a], dp[a - c] + 1)\n    return dp[amount] if dp[amount] != INF else -1\n",
+   "hint": {
+    "en": "Pattern: 1D DP over amounts (greedy fails). `dp[a] = min(dp[a - c] + 1)` over coins `c <= a`, with `dp[0] = 0` and `amount + 1` as infinity.",
+    "es": "Patrón: PD de una dimensión sobre los montos (el voraz falla). `dp[a] = min(dp[a - c] + 1)` sobre las monedas `c <= a`, con `dp[0] = 0` y `amount + 1` como infinito."
+   },
+   "tests": [
+    [
+     "coin_change([1, 2, 5], 11)",
+     "3"
+    ],
+    [
+     "coin_change([2], 3)",
+     "-1"
+    ],
+    [
+     "coin_change([1], 0)",
+     "0"
+    ],
+    [
+     "coin_change([1, 3, 4], 6)",
+     "2"
+    ],
+    [
+     "coin_change([186, 419, 83, 408], 6249)",
+     "20"
+    ]
+   ]
+  },
+  {
+   "id": "ip-edit-distance",
+   "title": {
+    "en": "Edit distance",
+    "es": "Distancia de edición"
+   },
+   "prompt": {
+    "en": "Write `edit_distance(a, b)`: the minimum number of single-character insertions, deletions and replacements that turn string `a` into string `b`.",
+    "es": "Escribe `edit_distance(a, b)`: la cantidad mínima de inserciones, borrados y reemplazos de un carácter que convierten la cadena `a` en la cadena `b`."
+   },
+   "starter": "def edit_distance(a, b):\n    # counts mismatched positions only\n    return sum(x != y for x, y in zip(a, b)) + abs(len(a) - len(b))\n",
+   "solution": "def edit_distance(a, b):\n    m, n = len(a), len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    for i in range(m + 1):\n        dp[i][0] = i\n    for j in range(n + 1):\n        dp[0][j] = j\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if a[i - 1] == b[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1]\n            else:\n                dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])\n    return dp[m][n]\n",
+   "hint": {
+    "en": "Pattern: 2D DP over two strings. `dp[i][j]` = cost for the first i chars of `a` and first j of `b`; first row and column are i and j; mismatches take 1 + min of delete, insert, replace.",
+    "es": "Patrón: PD 2D sobre dos cadenas. `dp[i][j]` = costo para los primeros i caracteres de `a` y los primeros j de `b`; la primera fila y columna valen i y j; si no coinciden, se toma 1 + el mínimo entre borrar, insertar y reemplazar."
+   },
+   "tests": [
+    [
+     "edit_distance('horse', 'ros')",
+     "3"
+    ],
+    [
+     "edit_distance('intention', 'execution')",
+     "5"
+    ],
+    [
+     "edit_distance('', 'abc')",
+     "3"
+    ],
+    [
+     "edit_distance('same', 'same')",
+     "0"
+    ],
+    [
+     "edit_distance('ab', 'ba')",
+     "2"
+    ],
+    [
+     "edit_distance('kitten', 'sitting')",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "ip-can-jump",
+   "title": {
+    "en": "Jump game",
+    "es": "Jump game"
+   },
+   "prompt": {
+    "en": "Write `can_jump(nums)`: you start at index 0 and `nums[i]` is the maximum jump length from index `i`. Return `True` if you can reach the last index. Aim for O(n).",
+    "es": "Escribe `can_jump(nums)`: empiezas en el índice 0 y `nums[i]` es la longitud máxima de salto desde el índice `i`. Devuelve `True` si puedes llegar al último índice. Busca O(n)."
+   },
+   "starter": "def can_jump(nums):\n    # only checks for zeros, ignores jumping over them\n    return 0 not in nums[:-1]\n",
+   "solution": "def can_jump(nums):\n    farthest = 0\n    for i, x in enumerate(nums):\n        if i > farthest:\n            return False\n        farthest = max(farthest, i + x)\n    return True\n",
+   "hint": {
+    "en": "Pattern: greedy reach. Track the farthest index reachable so far; if the loop ever reaches an index beyond it, you are stuck.",
+    "es": "Patrón: alcance voraz. Lleva el índice más lejano alcanzable hasta ahora; si el ciclo llega a un índice más allá de ese, quedaste atascado."
+   },
+   "tests": [
+    [
+     "can_jump([2, 3, 1, 1, 4])",
+     "True"
+    ],
+    [
+     "can_jump([3, 2, 1, 0, 4])",
+     "False"
+    ],
+    [
+     "can_jump([0])",
+     "True"
+    ],
+    [
+     "can_jump([2, 0, 0])",
+     "True"
+    ],
+    [
+     "can_jump([1, 0, 1])",
+     "False"
+    ]
+   ]
+  }
  ]
 }

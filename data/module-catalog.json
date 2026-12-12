@@ -19,7 +19,8 @@
   "backend",
   "software-engineering",
   "docker",
-  "machine-learning"
+  "machine-learning",
+  "interview-prep"
  ],
  "sequence": [
   "python-first-programs",
@@ -129,7 +130,11 @@
   "ml-workflow",
   "ml-regression",
   "ml-classification",
-  "ml-beyond"
+  "ml-beyond",
+  "ip-approach",
+  "ip-patterns",
+  "ip-trees-graphs",
+  "ip-advanced"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -239,7 +244,11 @@
   "ml-workflow": "machine-learning",
   "ml-regression": "machine-learning",
   "ml-classification": "machine-learning",
-  "ml-beyond": "machine-learning"
+  "ml-beyond": "machine-learning",
+  "ip-approach": "interview-prep",
+  "ip-patterns": "interview-prep",
+  "ip-trees-graphs": "interview-prep",
+  "ip-advanced": "interview-prep"
  },
  "modules": [
   {
@@ -2071,6 +2080,74 @@
    "es": {
     "title": "Aprendizaje no supervisado y selección de modelos",
     "description": "Encuentra estructura sin etiquetas y elige modelos en los que puedas confiar: el agrupamiento k-means paso a paso y sus óptimos locales, elegir el número de grupos con el método del codo y varios reinicios, validación cruzada de k particiones combinada con una búsqueda en cuadrícula de hiperparámetros, conjuntos de modelos con votación por mayoría y bagging (la idea detrás de los bosques aleatorios), y la auditoría de un modelo para detectar sesgos con métricas por grupo y variables sustitutas."
+   }
+  },
+  {
+   "id": "ip-approach",
+   "title": "How to Solve Interview Problems",
+   "description": "A repeatable method for coding interviews: clarify the problem, work examples, state a brute force, optimise and test out loud; analyse time and space (including amortised costs) the way interviewers expect; and the first three patterns that solve a large share of array and string questions: hashing (two-sum, frequency counts, grouping anagrams), two pointers and the sliding window.",
+   "difficulty": "intermediate",
+   "topics": [
+    "The Problem-Solving Framework",
+    "Big-O in Interviews",
+    "Hashing Patterns",
+    "Two Pointers",
+    "Sliding Window"
+   ],
+   "es": {
+    "title": "Cómo resolver problemas de entrevista",
+    "description": "Un método repetible para entrevistas de programación: aclarar el problema, trabajar ejemplos, plantear una fuerza bruta, optimizar y probar en voz alta; analizar tiempo y espacio (incluido el costo amortizado) como esperan los entrevistadores; y los tres primeros patrones que resuelven buena parte de las preguntas de arreglos y cadenas: hashing (two-sum, conteo de frecuencias, agrupar anagramas), dos punteros y la ventana deslizante."
+   }
+  },
+  {
+   "id": "ip-patterns",
+   "title": "Core Patterns",
+   "description": "Five patterns that unlock most medium interview questions: binary search on the answer and on rotated arrays, prefix sums with hash maps for subarray counts, stacks and monotonic stacks for matching and next-greater problems, interval sorting for merge, insert and meeting-room questions, and linked-list techniques with fast/slow pointers and in-place reversal.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Binary Search on the Answer",
+    "Prefix Sums",
+    "Monotonic Stacks",
+    "Intervals",
+    "Linked-List Techniques"
+   ],
+   "es": {
+    "title": "Patrones fundamentales",
+    "description": "Cinco patrones que destraban la mayoría de las preguntas de nivel medio: búsqueda binaria sobre la respuesta y en arreglos rotados, sumas de prefijos con mapas hash para contar subarreglos, pilas y pilas monótonas para problemas de emparejamiento y del siguiente mayor, ordenar intervalos para fusionar, insertar y salas de reuniones, y técnicas de listas enlazadas con punteros rápido y lento e inversión en el lugar."
+   }
+  },
+  {
+   "id": "ip-trees-graphs",
+   "title": "Trees, Graphs and Search",
+   "description": "Interview techniques for hierarchical and connected data: recursion on trees (depth, validating a BST with bounds, lowest common ancestor), breadth-first search for shortest paths in grids and multi-source spreading, depth-first search for islands and connected components, topological sort for course-schedule problems with cycle detection, and heaps for top-k, k closest and merging k sorted lists.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Recursion on Trees",
+    "BFS and Shortest Paths",
+    "DFS and Connected Components",
+    "Topological Sort",
+    "Heaps for Top-k"
+   ],
+   "es": {
+    "title": "Árboles, grafos y búsqueda",
+    "description": "Técnicas de entrevista para datos jerárquicos y conectados: recursión sobre árboles (profundidad, validar un BST con límites, ancestro común más bajo), búsqueda en anchura para caminos más cortos en cuadrículas y propagación desde varias fuentes, búsqueda en profundidad para islas y componentes conexas, orden topológico para problemas de horarios de cursos con detección de ciclos, y heaps para los k mayores, los k más cercanos y la fusión de k listas ordenadas."
+   }
+  },
+  {
+   "id": "ip-advanced",
+   "title": "Dynamic Programming and the Interview Itself",
+   "description": "The hardest pattern families and the human side of interviewing: backtracking for subsets, permutations and combination sum with pruning; one-dimensional dynamic programming (climbing stairs, house robber, coin change); two-dimensional dynamic programming (grid paths, longest common subsequence, edit distance); greedy choices and how to test whether greedy fails; and communicating well, from thinking aloud and the STAR method for behavioural questions to a mock-interview rubric and a timed practice plan.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Backtracking",
+    "1D Dynamic Programming",
+    "2D Dynamic Programming",
+    "Greedy Choices",
+    "Communicating in the Interview"
+   ],
+   "es": {
+    "title": "Programación dinámica y la entrevista en sí",
+    "description": "Las familias de patrones más difíciles y el lado humano de las entrevistas: backtracking para subconjuntos, permutaciones y combination sum con poda; programación dinámica de una dimensión (subir escaleras, house robber, cambio de monedas); programación dinámica de dos dimensiones (caminos en cuadrícula, subsecuencia común más larga, distancia de edición); decisiones voraces y cómo comprobar si un algoritmo voraz falla; y comunicarse bien, desde pensar en voz alta y el método STAR para preguntas de comportamiento hasta una rúbrica de entrevista simulada y un plan de práctica con tiempo."
    }
   }
  ]

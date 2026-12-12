@@ -52,7 +52,8 @@ const CATEGORY_ROUTE_MAP = {
     backend: '/backend',
     'software-engineering': '/software-engineering',
     docker: '/docker',
-    'machine-learning': '/machine-learning'
+    'machine-learning': '/machine-learning',
+    'interview-prep': '/interview-prep'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -76,7 +77,8 @@ const CATEGORY_LABEL_MAP = {
     backend: 'Backend & APIs',
     'software-engineering': 'Software Engineering',
     docker: 'Docker & Deployment',
-    'machine-learning': 'Machine Learning'
+    'machine-learning': 'Machine Learning',
+    'interview-prep': 'Coding Interview Prep'
 };
 
 const ROUTE_PAGES = [
@@ -286,6 +288,15 @@ const ROUTE_PAGES = [
         heading: 'Machine Learning',
         lead: 'From a framed question to a model you can trust.',
         moduleCategory: 'machine-learning'
+    },
+    {
+        route: '/interview-prep',
+        filename: 'interview-prep.html',
+        title: 'Coding Interview Prep | CS Course Atlas',
+        description: 'Prepare for coding interviews with worked problems in runnable Python: a step-by-step problem-solving framework, Big-O, hashing, two pointers, sliding windows, binary search on answers, prefix sums, monotonic stacks, intervals, linked lists, trees, BFS, DFS, topological sort, heaps, backtracking, dynamic programming, greedy algorithms and behavioural interviews.',
+        heading: 'Coding Interview Prep',
+        lead: 'From brute force to the pattern, out loud.',
+        moduleCategory: 'interview-prep'
     },
     {
         route: '/flashcards',
@@ -552,7 +563,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');
