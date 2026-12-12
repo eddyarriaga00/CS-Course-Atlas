@@ -112,6 +112,12 @@
    "type": "playlist",
    "title": "Node.js Crash Course Tutorial",
    "channel": "Net Ninja"
+  },
+  "software-engineering": {
+   "id": "PLyzOVJj3bHQuloKGG59rS43e29ro7I57J",
+   "type": "playlist",
+   "title": "Missing Semester IAP 2020",
+   "channel": "Missing Semester"
   }
  },
  "modules": {
@@ -4154,6 +4160,166 @@
      "type": "video",
      "title": "Every Developer NEEDS To Know 12-Factor App Principles",
      "channel": "Travis Media"
+    }
+   }
+  },
+  "se-testing": {
+   "series": {
+    "id": "PLC0nd42SBTaPYSgBqtlltw328zuafaCzA",
+    "type": "playlist",
+    "title": "Software Testing",
+    "channel": "ArjanCodes"
+   },
+   "topics": {
+    "Why We Test": {
+     "id": "IBvYFRSw4do",
+     "type": "video",
+     "title": "It’s Time We Go Beyond The Test Pyramid (& Do This Instead)",
+     "channel": "Modern Software Engineering"
+    },
+    "Unit Tests with unittest": {
+     "id": "6tNS--WetLI",
+     "type": "video",
+     "title": "Python Tutorial: Unit Testing Your Code with the unittest Module",
+     "channel": "Corey Schafer"
+    },
+    "Test-Driven Development": {
+     "id": "B1j6k2j2eJg",
+     "type": "video",
+     "title": "Test-Driven Development In Python // The Power of Red-Green-Refactor",
+     "channel": "ArjanCodes"
+    },
+    "Edge Cases and Boundary Values": {
+     "id": "tfQx-IWyGvI",
+     "type": "video",
+     "title": "What is Boundary Value Analysis in Testing? (with examples)",
+     "channel": "Nicola Lindgren"
+    },
+    "Test Doubles": {
+     "id": "-F6wVOlsEAM",
+     "type": "video",
+     "title": "Professional Python Testing with Mocks",
+     "channel": "NeuralNine"
+    }
+   }
+  },
+  "se-debugging": {
+   "series": {
+    "id": "PLTZYG7bZ1u6o222uOM1MVDhUyfreEjuAb",
+    "type": "playlist",
+    "title": "Troubleshooting and Debugging Techniques | Google IT Automation with Python Certificate",
+    "channel": "Grow with Google"
+   },
+   "topics": {
+    "Reading Tracebacks": {
+     "id": "3p3p6kp39to",
+     "type": "video",
+     "title": "How Do You Read a Python Traceback?",
+     "channel": "Real Python"
+    },
+    "Debugging Strategies": {
+     "id": "9H6muyZjms0",
+     "type": "video",
+     "title": "7. Testing, Debugging, Exceptions, and Assertions",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Logging": {
+     "id": "-ARI4Cz-awo",
+     "type": "video",
+     "title": "Python Tutorial: Logging Basics - Logging to Files, Setting Levels, and Formatting",
+     "channel": "Corey Schafer"
+    },
+    "Defensive Programming": {
+     "id": "96mDQrlceEk",
+     "type": "video",
+     "title": "HOW You Should Be Using ASSERT In Python To Catch ERRORS",
+     "channel": "Indently"
+    },
+    "Handling Errors Well": {
+     "id": "ZsvftkbbrR0",
+     "type": "video",
+     "title": "Exception Handling Tips in Python ⚠ Write Better Python Code Part 7",
+     "channel": "ArjanCodes"
+    }
+   }
+  },
+  "se-design": {
+   "series": {
+    "id": "PLC0nd42SBTaNuP4iB4L6SJlMaHE71FG6N",
+    "type": "playlist",
+    "title": "Software Design in Python",
+    "channel": "ArjanCodes"
+   },
+   "topics": {
+    "Naming and Readable Functions": {
+     "id": "-J3wNP6u5YU",
+     "type": "video",
+     "title": "Naming Things in Code",
+     "channel": "CodeAesthetic"
+    },
+    "Refactoring": {
+     "id": "mH7e7fs9gaE",
+     "type": "video",
+     "title": "From Spaghetti Code to Clean Python",
+     "channel": "ArjanCodes"
+    },
+    "DRY, KISS and YAGNI": {
+     "id": "9O9waEL-BIo",
+     "type": "video",
+     "title": "DRY, KISS, YAGNI Explained - Clean Code Principles | Design Principles | 6/10",
+     "channel": "Learn with Manoj"
+    },
+    "SOLID Principles": {
+     "id": "pTB30aXS77U",
+     "type": "video",
+     "title": "Uncle Bob’s SOLID Principles Made Easy 🍀 - In Python!",
+     "channel": "ArjanCodes"
+    },
+    "Design Patterns": {
+     "id": "vzTrLpxPF54",
+     "type": "video",
+     "title": "Why Use Design Patterns When Python Has Functions?",
+     "channel": "ArjanCodes"
+    }
+   }
+  },
+  "se-teamwork": {
+   "series": {
+    "id": "PLQC5drIXMW_Dsa1e26ErDJ051HCTNaUdy",
+    "type": "playlist",
+    "title": "Agile & Scrum Explained | Agile Methodology and Scrum Framework",
+    "channel": "Mountain Goat Software: Agile & Scrum Mastery"
+   },
+   "topics": {
+    "Requirements and User Stories": {
+     "id": "kkihaNjwRik",
+     "type": "video",
+     "title": "What Is a User Story in Agile? (Examples + Template)",
+     "channel": "Mountain Goat Software: Agile & Scrum Mastery"
+    },
+    "Version Control Workflow": {
+     "id": "OJqUWvmf4gg",
+     "type": "video",
+     "title": "Write git commit messages like a PRO with Conventional Commits",
+     "channel": "Justin Brooks"
+    },
+    "Code Review": {
+     "id": "0t4_MfHgb_A",
+     "type": "video",
+     "title": "How to Do Code Reviews Like a Human",
+     "channel": "PyGotham 2018"
+    },
+    "Continuous Integration": {
+     "id": "scEDHsr3APg",
+     "type": "video",
+     "title": "DevOps CI/CD Explained in 100 Seconds",
+     "channel": "Fireship"
+    },
+    "Estimating and Planning": {
+     "id": "VsSaolMtkKU",
+     "type": "video",
+     "title": "What Are Story Points in Agile? (Agile Estimation Explained)",
+     "channel": "Mountain Goat Software: Agile & Scrum Mastery"
     }
    }
   }

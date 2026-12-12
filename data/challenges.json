@@ -9514,5 +9514,625 @@
     ]
    ]
   }
+ ],
+ "se-testing": [
+  {
+   "id": "leap-year-edges",
+   "title": {
+    "en": "Leap years at the edges",
+    "es": "Años bisiestos en los bordes"
+   },
+   "prompt": {
+    "en": "`is_leap_year(year)` passes the obvious tests but is wrong on century years. A year is a leap year if it is divisible by 4, except years divisible by 100, which are leap years only if also divisible by 400. Fix the function so 1900 is not a leap year and 2000 is.",
+    "es": "`is_leap_year(year)` pasa las pruebas obvias, pero falla con los años de siglo. Un año es bisiesto si es divisible entre 4, excepto los divisibles entre 100, que solo son bisiestos si además son divisibles entre 400. Corrige la función para que 1900 no sea bisiesto y 2000 sí."
+   },
+   "starter": "def is_leap_year(year):\n    return year % 4 == 0\n",
+   "solution": "def is_leap_year(year):\n    if year % 400 == 0:\n        return True\n    if year % 100 == 0:\n        return False\n    return year % 4 == 0\n",
+   "hint": {
+    "en": "Check the most specific rule first: divisible by 400, then by 100, then by 4.",
+    "es": "Revisa primero la regla más específica: divisible entre 400, luego entre 100 y luego entre 4."
+   },
+   "tests": [
+    [
+     "is_leap_year(2024)",
+     "True"
+    ],
+    [
+     "is_leap_year(2023)",
+     "False"
+    ],
+    [
+     "is_leap_year(1900)",
+     "False"
+    ],
+    [
+     "is_leap_year(2000)",
+     "True"
+    ],
+    [
+     "is_leap_year(2100)",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "shipping-boundaries",
+   "title": {
+    "en": "Fix the boundary bug",
+    "es": "Corrige el error de frontera"
+   },
+   "prompt": {
+    "en": "The rule: up to 1 kg (inclusive) costs 5.0, up to 5 kg (inclusive) costs 9.0, and heavier parcels cost 12.0. Weights of 0 or less are invalid and must return `None`. The starter uses the wrong comparisons. Make `shipping_fee(weight)` pass the boundary tests.",
+    "es": "La regla: hasta 1 kg (inclusive) cuesta 5.0, hasta 5 kg (inclusive) cuesta 9.0 y los paquetes más pesados cuestan 12.0. Los pesos de 0 o menos son inválidos y deben devolver `None`. El código inicial usa las comparaciones equivocadas. Haz que `shipping_fee(weight)` pase las pruebas de frontera."
+   },
+   "starter": "def shipping_fee(weight):\n    if weight < 1:\n        return 5.0\n    if weight < 5:\n        return 9.0\n    return 12.0\n",
+   "solution": "def shipping_fee(weight):\n    if weight <= 0:\n        return None\n    if weight <= 1:\n        return 5.0\n    if weight <= 5:\n        return 9.0\n    return 12.0\n",
+   "hint": {
+    "en": "\"Up to and including\" means `<=`. Reject invalid weights first, before the price rules.",
+    "es": "\"Hasta, inclusive\" significa `<=`. Rechaza primero los pesos inválidos, antes de las reglas de precio."
+   },
+   "tests": [
+    [
+     "shipping_fee(0.5)",
+     "5.0"
+    ],
+    [
+     "shipping_fee(1)",
+     "5.0"
+    ],
+    [
+     "shipping_fee(1.01)",
+     "9.0"
+    ],
+    [
+     "shipping_fee(5)",
+     "9.0"
+    ],
+    [
+     "shipping_fee(5.5)",
+     "12.0"
+    ],
+    [
+     "shipping_fee(0)",
+     "None"
+    ],
+    [
+     "shipping_fee(-3)",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "parse-duration-tdd",
+   "title": {
+    "en": "Make the TDD tests pass",
+    "es": "Haz pasar las pruebas de TDD"
+   },
+   "prompt": {
+    "en": "These tests were written first, TDD style. Write `parse_duration(text)` that turns durations like `\"45m\"`, `\"2h\"` and `\"1h30m\"` into a number of minutes. An empty string means 0 minutes. Spaces around the text should be ignored.",
+    "es": "Estas pruebas se escribieron primero, al estilo TDD. Escribe `parse_duration(text)` que convierta duraciones como `\"45m\"`, `\"2h\"` y `\"1h30m\"` en un número de minutos. Una cadena vacía significa 0 minutos. Los espacios alrededor del texto se deben ignorar."
+   },
+   "starter": "def parse_duration(text):\n    # Step 1 only: minutes\n    return int(text.replace(\"m\", \"\"))\n",
+   "solution": "def parse_duration(text):\n    text = text.strip()\n    minutes = 0\n    if \"h\" in text:\n        hours, text = text.split(\"h\", 1)\n        minutes += int(hours) * 60\n    if text.endswith(\"m\"):\n        minutes += int(text[:-1])\n    return minutes\n",
+   "hint": {
+    "en": "Strip the text, split once on `\"h\"` if it is there (hours times 60), then read what is left before the `\"m\"`.",
+    "es": "Quita los espacios, divide una vez en `\"h\"` si aparece (horas por 60) y luego lee lo que queda antes de la `\"m\"`."
+   },
+   "tests": [
+    [
+     "parse_duration('45m')",
+     "45"
+    ],
+    [
+     "parse_duration('2h')",
+     "120"
+    ],
+    [
+     "parse_duration('1h30m')",
+     "90"
+    ],
+    [
+     "parse_duration(' 10h5m ')",
+     "605"
+    ],
+    [
+     "parse_duration('')",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "fake-email-sender",
+   "title": {
+    "en": "Implement a fake",
+    "es": "Implementa un objeto falso"
+   },
+   "prompt": {
+    "en": "`send_reminders(loans, sender)` is already written: it calls `sender.send(email, message)` for each overdue loan. Finish `FakeSender`, a fake for tests: `send` must append a tuple `(email, message)` to its `sent` list instead of emailing anyone, and `count()` returns how many messages were sent.",
+    "es": "`send_reminders(loans, sender)` ya está escrita: llama a `sender.send(email, message)` por cada préstamo vencido. Termina `FakeSender`, un objeto falso para pruebas: `send` debe agregar una tupla `(email, message)` a su lista `sent` en vez de enviarle un correo a alguien, y `count()` devuelve cuántos mensajes se enviaron."
+   },
+   "starter": "def send_reminders(loans, sender):\n    for email, days_late in loans:\n        if days_late > 0:\n            sender.send(email, f\"Your book is {days_late} days late\")\n\n\nclass FakeSender:\n    def __init__(self):\n        self.sent = []\n\n    def send(self, email, message):\n        pass\n\n    def count(self):\n        return 0\n",
+   "solution": "def send_reminders(loans, sender):\n    for email, days_late in loans:\n        if days_late > 0:\n            sender.send(email, f\"Your book is {days_late} days late\")\n\n\nclass FakeSender:\n    def __init__(self):\n        self.sent = []\n\n    def send(self, email, message):\n        self.sent.append((email, message))\n\n    def count(self):\n        return len(self.sent)\n",
+   "hint": {
+    "en": "In `send`, append `(email, message)` to `self.sent`; `count` is just `len(self.sent)`.",
+    "es": "En `send`, agrega `(email, message)` a `self.sent`; `count` es simplemente `len(self.sent)`."
+   },
+   "tests": [
+    [
+     "[send_reminders([('ana@x.org', 3), ('ben@x.org', 0)], s := FakeSender()), s.sent][1]",
+     "[('ana@x.org', 'Your book is 3 days late')]"
+    ],
+    [
+     "[send_reminders([('a@x.org', 1), ('b@x.org', 2)], s := FakeSender()), s.count()][1]",
+     "2"
+    ],
+    [
+     "[send_reminders([], s := FakeSender()), s.count()][1]",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "se-debugging": [
+  {
+   "id": "fix-total-minutes",
+   "title": {
+    "en": "Fix the bug from the traceback",
+    "es": "Corrige el error del traceback"
+   },
+   "prompt": {
+    "en": "`total_minutes(entries)` should add up time entries written as `\"H:MM\"`, for example `[\"1:30\", \"0:45\"]` gives 135. It crashes on some inputs and gives wrong totals on others. Fix it. Entries may have spaces around them.",
+    "es": "`total_minutes(entries)` debe sumar registros de tiempo escritos como `\"H:MM\"`; por ejemplo, `[\"1:30\", \"0:45\"]` da 135. Falla con algunas entradas y da totales incorrectos con otras. Corrígela. Los registros pueden tener espacios alrededor."
+   },
+   "starter": "def total_minutes(entries):\n    total = 0\n    for entry in entries:\n        hours, minutes = entry.split(\":\")\n        total += hours * 60 + minutes\n    return total\n",
+   "solution": "def total_minutes(entries):\n    total = 0\n    for entry in entries:\n        hours, minutes = entry.strip().split(\":\")\n        total += int(hours) * 60 + int(minutes)\n    return total\n",
+   "hint": {
+    "en": "Run the starter and read the last line of the traceback: `split` gives strings, so convert both parts with `int` (after `strip`).",
+    "es": "Ejecuta el código inicial y lee la última línea del traceback: `split` da cadenas, así que convierte ambas partes con `int` (después de `strip`)."
+   },
+   "tests": [
+    [
+     "total_minutes(['1:30', '0:45'])",
+     "135"
+    ],
+    [
+     "total_minutes([' 2:05 '])",
+     "125"
+    ],
+    [
+     "total_minutes([])",
+     "0"
+    ],
+    [
+     "total_minutes(['0:59', '0:01'])",
+     "60"
+    ]
+   ]
+  },
+  {
+   "id": "filter-log-levels",
+   "title": {
+    "en": "Filter logs by level",
+    "es": "Filtra registros por nivel"
+   },
+   "prompt": {
+    "en": "Each log line looks like `\"WARNING disk almost full\"`. Write `at_least(lines, level)` that returns the lines whose level is at or above `level`, in their original order, using the logging order DEBUG < INFO < WARNING < ERROR < CRITICAL. The starter compares level names as strings, which sorts them alphabetically.",
+    "es": "Cada línea de registro se ve como `\"WARNING disk almost full\"`. Escribe `at_least(lines, level)` que devuelva las líneas cuyo nivel sea igual o superior a `level`, en su orden original, usando el orden de logging DEBUG < INFO < WARNING < ERROR < CRITICAL. El código inicial compara los nombres de nivel como cadenas, que se ordenan alfabéticamente."
+   },
+   "starter": "def at_least(lines, level):\n    return [line for line in lines if line.split()[0] >= level]\n",
+   "solution": "LEVELS = {\"DEBUG\": 10, \"INFO\": 20, \"WARNING\": 30, \"ERROR\": 40, \"CRITICAL\": 50}\n\n\ndef at_least(lines, level):\n    minimum = LEVELS[level]\n    return [line for line in lines if LEVELS[line.split()[0]] >= minimum]\n",
+   "hint": {
+    "en": "Map each level name to its number (DEBUG 10 ... CRITICAL 50) and compare the numbers.",
+    "es": "Asocia cada nombre de nivel con su número (DEBUG 10 ... CRITICAL 50) y compara los números."
+   },
+   "tests": [
+    [
+     "at_least(['DEBUG a', 'INFO b', 'ERROR c'], 'INFO')",
+     "['INFO b', 'ERROR c']"
+    ],
+    [
+     "at_least(['CRITICAL x', 'WARNING y', 'DEBUG z'], 'WARNING')",
+     "['CRITICAL x', 'WARNING y']"
+    ],
+    [
+     "at_least(['INFO a', 'DEBUG b'], 'ERROR')",
+     "[]"
+    ],
+    [
+     "at_least(['DEBUG a'], 'DEBUG')",
+     "['DEBUG a']"
+    ]
+   ]
+  },
+  {
+   "id": "first-bad-version",
+   "title": {
+    "en": "Bisect to the first bad version",
+    "es": "Biseca hasta la primera versión mala"
+   },
+   "prompt": {
+    "en": "`results` is a list of test results for consecutive versions, like `[True, True, False, False]` (True = good). Every version after the first bad one is also bad. Write `first_bad(results)` that returns the index of the first `False` using binary search, or `None` if every version is good.",
+    "es": "`results` es una lista de resultados de prueba de versiones consecutivas, como `[True, True, False, False]` (True = buena). Todas las versiones después de la primera mala también son malas. Escribe `first_bad(results)` que devuelva el índice del primer `False` usando búsqueda binaria, o `None` si todas las versiones son buenas."
+   },
+   "starter": "def first_bad(results):\n    # Works, but checks every version one by one and is off by one\n    for i in range(len(results)):\n        if not results[i]:\n            return i - 1\n    return len(results)\n",
+   "solution": "def first_bad(results):\n    low, high = 0, len(results)\n    while low < high:\n        mid = (low + high) // 2\n        if results[mid]:\n            low = mid + 1\n        else:\n            high = mid\n    return low if low < len(results) else None\n",
+   "hint": {
+    "en": "Keep `high` as a candidate answer and move `low` past every good version (`low = mid + 1`). If `low` ends at `len(results)`, nothing was bad.",
+    "es": "Mantén `high` como respuesta candidata y mueve `low` más allá de cada versión buena (`low = mid + 1`). Si `low` termina en `len(results)`, ninguna fue mala."
+   },
+   "tests": [
+    [
+     "first_bad([True, True, False, False])",
+     "2"
+    ],
+    [
+     "first_bad([False, False])",
+     "0"
+    ],
+    [
+     "first_bad([True] * 9 + [False])",
+     "9"
+    ],
+    [
+     "first_bad([True, True])",
+     "None"
+    ],
+    [
+     "first_bad([])",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "insufficient-funds",
+   "title": {
+    "en": "Raise a custom exception",
+    "es": "Lanza una excepción personalizada"
+   },
+   "prompt": {
+    "en": "Write `withdraw(balance, amount)` that returns the new balance. If `amount` is 0 or less, raise `ValueError(\"amount must be positive\")`. If it is more than the balance, raise `InsufficientFunds` with the message `\"short by X\"`, where X is the missing amount, and store X in its `shortfall` attribute. The helper `outcome` is used by the tests; leave it as it is.",
+    "es": "Escribe `withdraw(balance, amount)` que devuelva el nuevo saldo. Si `amount` es 0 o menos, lanza `ValueError(\"amount must be positive\")`. Si es mayor que el saldo, lanza `InsufficientFunds` con el mensaje `\"short by X\"`, donde X es lo que falta, y guarda X en su atributo `shortfall`. Las pruebas usan la función auxiliar `outcome`; déjala como está."
+   },
+   "starter": "class InsufficientFunds(Exception):\n    pass\n\n\ndef withdraw(balance, amount):\n    try:\n        return balance - amount\n    except Exception:\n        return balance\n\n\ndef outcome(balance, amount):\n    # Used by the tests: the result, or the exception's type and message\n    try:\n        return withdraw(balance, amount)\n    except Exception as exc:\n        return f\"{type(exc).__name__}: {exc}\"\n",
+   "solution": "class InsufficientFunds(Exception):\n    def __init__(self, shortfall):\n        super().__init__(f\"short by {shortfall}\")\n        self.shortfall = shortfall\n\n\ndef withdraw(balance, amount):\n    if amount <= 0:\n        raise ValueError(\"amount must be positive\")\n    if amount > balance:\n        raise InsufficientFunds(amount - balance)\n    return balance - amount\n\n\ndef outcome(balance, amount):\n    # Used by the tests: the result, or the exception's type and message\n    try:\n        return withdraw(balance, amount)\n    except Exception as exc:\n        return f\"{type(exc).__name__}: {exc}\"\n",
+   "hint": {
+    "en": "Give `InsufficientFunds` an `__init__(self, shortfall)` that calls `super().__init__(f\"short by {shortfall}\")` and saves `self.shortfall`. Check the amount before doing any arithmetic.",
+    "es": "Dale a `InsufficientFunds` un `__init__(self, shortfall)` que llame a `super().__init__(f\"short by {shortfall}\")` y guarde `self.shortfall`. Revisa el monto antes de hacer cualquier cuenta."
+   },
+   "tests": [
+    [
+     "outcome(100, 30)",
+     "70"
+    ],
+    [
+     "outcome(100, 100)",
+     "0"
+    ],
+    [
+     "outcome(100, 130)",
+     "'InsufficientFunds: short by 30'"
+    ],
+    [
+     "outcome(50, -5)",
+     "'ValueError: amount must be positive'"
+    ],
+    [
+     "outcome(50, 0)",
+     "'ValueError: amount must be positive'"
+    ],
+    [
+     "InsufficientFunds(12).shortfall",
+     "12"
+    ]
+   ]
+  }
+ ],
+ "se-design": [
+  {
+   "id": "rename-order-total",
+   "title": {
+    "en": "Refactor without changing behaviour",
+    "es": "Refactoriza sin cambiar el comportamiento"
+   },
+   "prompt": {
+    "en": "The team agreed to replace the cryptic `f(a, b, c)` with a readable function named `order_total(unit_price, quantity, is_member)`. Write it with the same behaviour: price times quantity, 10% off for members, then orders over 100 (after the member discount) get 5 more off; round to 2 decimals. Use named constants instead of magic numbers.",
+    "es": "El equipo acordó reemplazar la críptica `f(a, b, c)` por una función legible llamada `order_total(unit_price, quantity, is_member)`. Escríbela con el mismo comportamiento: precio por cantidad, 10% de descuento para socios, y luego los pedidos de más de 100 (después del descuento de socio) tienen 5 menos; redondea a 2 decimales. Usa constantes con nombre en vez de números mágicos."
+   },
+   "starter": "def f(a, b, c):\n    x = a * b\n    if c:\n        x = x * 0.9\n    if x > 100:\n        x = x - 5\n    return round(x, 2)\n",
+   "solution": "MEMBER_DISCOUNT = 0.10\nBIG_ORDER_LIMIT = 100\nBIG_ORDER_REBATE = 5\n\n\ndef order_total(unit_price, quantity, is_member):\n    total = unit_price * quantity\n    if is_member:\n        total *= 1 - MEMBER_DISCOUNT\n    if total > BIG_ORDER_LIMIT:\n        total -= BIG_ORDER_REBATE\n    return round(total, 2)\n",
+   "hint": {
+    "en": "Keep the steps in the same order as `f`: multiply, member discount, then the rebate above 100, then round.",
+    "es": "Mantén los pasos en el mismo orden que `f`: multiplicar, descuento de socio, luego la rebaja por encima de 100 y al final redondear."
+   },
+   "tests": [
+    [
+     "order_total(20, 3, False)",
+     "60"
+    ],
+    [
+     "order_total(20, 3, True)",
+     "54.0"
+    ],
+    [
+     "order_total(30, 4, False)",
+     "115"
+    ],
+    [
+     "order_total(30, 4, True)",
+     "103.0"
+    ],
+    [
+     "order_total(50, 2, False)",
+     "100"
+    ]
+   ]
+  },
+  {
+   "id": "dry-signup-validation",
+   "title": {
+    "en": "Remove the duplicated rule",
+    "es": "Quita la regla duplicada"
+   },
+   "prompt": {
+    "en": "`check_signup` and `check_profile` each contain a copy of the username rule, and the copies have drifted. The rule is: after stripping spaces, a username has 3 to 15 characters, all letters, digits or underscores. Write one `valid_username(name)` function and make both checks use it, returning `\"ok\"` or `\"bad username\"`.",
+    "es": "`check_signup` y `check_profile` tienen cada una una copia de la regla del nombre de usuario, y las copias se desviaron. La regla es: después de quitar espacios, un nombre de usuario tiene de 3 a 15 caracteres, todos letras, dígitos o guiones bajos. Escribe una sola función `valid_username(name)` y haz que ambas revisiones la usen, devolviendo `\"ok\"` o `\"bad username\"`."
+   },
+   "starter": "def check_signup(name):\n    if 3 <= len(name) <= 15 and name.replace(\"_\", \"\").isalnum():\n        return \"ok\"\n    return \"bad username\"\n\n\ndef check_profile(name):\n    name = name.strip()\n    if len(name) >= 3 and name.isalnum():\n        return \"ok\"\n    return \"bad username\"\n",
+   "solution": "def valid_username(name):\n    name = name.strip()\n    return 3 <= len(name) <= 15 and name.replace(\"_\", \"\").isalnum()\n\n\ndef check_signup(name):\n    return \"ok\" if valid_username(name) else \"bad username\"\n\n\ndef check_profile(name):\n    return \"ok\" if valid_username(name) else \"bad username\"\n",
+   "hint": {
+    "en": "Put `strip`, the length check and `replace(\"_\", \"\").isalnum()` in `valid_username`, then make each check a one-liner that calls it.",
+    "es": "Pon `strip`, la revisión de longitud y `replace(\"_\", \"\").isalnum()` en `valid_username`, y luego haz que cada revisión sea una sola línea que la llame."
+   },
+   "tests": [
+    [
+     "valid_username(' ana_92 ')",
+     "True"
+    ],
+    [
+     "valid_username('ab')",
+     "False"
+    ],
+    [
+     "valid_username('a' * 16)",
+     "False"
+    ],
+    [
+     "check_signup(' rosa_m ')",
+     "'ok'"
+    ],
+    [
+     "check_profile('lu_cia')",
+     "'ok'"
+    ],
+    [
+     "check_profile('this_name_is_far_too_long')",
+     "'bad username'"
+    ],
+    [
+     "check_signup('no spaces')",
+     "'bad username'"
+    ]
+   ]
+  },
+  {
+   "id": "strategy-add-drone",
+   "title": {
+    "en": "Add a strategy without editing the others",
+    "es": "Agrega una estrategia sin editar las demás"
+   },
+   "prompt": {
+    "en": "`quote(weight, method)` looks the method up in the `STRATEGIES` dict. Add a `\"drone\"` method: 7.0 plus 3.0 per kg, but drones only carry up to 2 kg, so heavier parcels return `None`. Also make `quote` return `None` for an unknown method instead of crashing. Do not change `standard` or `express`.",
+    "es": "`quote(weight, method)` busca el método en el diccionario `STRATEGIES`. Agrega un método `\"drone\"`: 7.0 más 3.0 por kg, pero los drones solo llevan hasta 2 kg, así que los paquetes más pesados devuelven `None`. Además haz que `quote` devuelva `None` para un método desconocido en vez de fallar. No cambies `standard` ni `express`."
+   },
+   "starter": "def standard(weight):\n    return 4.0 + 1.0 * weight\n\n\ndef express(weight):\n    return 9.0 + 1.5 * weight\n\n\nSTRATEGIES = {\"standard\": standard, \"express\": express}\n\n\ndef quote(weight, method):\n    return STRATEGIES[method](weight)\n",
+   "solution": "def standard(weight):\n    return 4.0 + 1.0 * weight\n\n\ndef express(weight):\n    return 9.0 + 1.5 * weight\n\n\ndef drone(weight):\n    if weight > 2:\n        return None\n    return 7.0 + 3.0 * weight\n\n\nSTRATEGIES = {\"standard\": standard, \"express\": express, \"drone\": drone}\n\n\ndef quote(weight, method):\n    strategy = STRATEGIES.get(method)\n    return strategy(weight) if strategy else None\n",
+   "hint": {
+    "en": "Write a `drone(weight)` function, register it in `STRATEGIES`, and use `STRATEGIES.get(method)` in `quote`.",
+    "es": "Escribe una función `drone(weight)`, regístrala en `STRATEGIES` y usa `STRATEGIES.get(method)` en `quote`."
+   },
+   "tests": [
+    [
+     "quote(2, 'standard')",
+     "6.0"
+    ],
+    [
+     "quote(2, 'express')",
+     "12.0"
+    ],
+    [
+     "quote(1.5, 'drone')",
+     "11.5"
+    ],
+    [
+     "quote(2, 'drone')",
+     "13.0"
+    ],
+    [
+     "quote(2.5, 'drone')",
+     "None"
+    ],
+    [
+     "quote(1, 'teleport')",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "event-bus",
+   "title": {
+    "en": "Build a small event bus",
+    "es": "Construye un bus de eventos pequeño"
+   },
+   "prompt": {
+    "en": "Finish `EventBus` (the observer pattern). `subscribe(event, handler)` registers a function for an event name. `publish(event, data)` calls every handler for that event in the order they subscribed, passing `data`, and returns how many handlers were called (0 if none).",
+    "es": "Termina `EventBus` (el patrón observer). `subscribe(event, handler)` registra una función para un nombre de evento. `publish(event, data)` llama a cada manejador de ese evento en el orden en que se suscribieron, pasándole `data`, y devuelve cuántos manejadores se llamaron (0 si no hay ninguno)."
+   },
+   "starter": "class EventBus:\n    def __init__(self):\n        self.handlers = {}\n\n    def subscribe(self, event, handler):\n        self.handlers[event] = handler\n\n    def publish(self, event, data):\n        self.handlers[event](data)\n        return 1\n",
+   "solution": "class EventBus:\n    def __init__(self):\n        self.handlers = {}\n\n    def subscribe(self, event, handler):\n        self.handlers.setdefault(event, []).append(handler)\n\n    def publish(self, event, data):\n        handlers = self.handlers.get(event, [])\n        for handler in handlers:\n            handler(data)\n        return len(handlers)\n",
+   "hint": {
+    "en": "Store a list of handlers per event (`setdefault(event, []).append(...)`), and in `publish` use `.get(event, [])` so unknown events call nobody.",
+    "es": "Guarda una lista de manejadores por evento (`setdefault(event, []).append(...)`), y en `publish` usa `.get(event, [])` para que los eventos desconocidos no llamen a nadie."
+   },
+   "tests": [
+    [
+     "[(b := EventBus()).subscribe('paid', (log := []).append), b.subscribe('paid', log.append), b.publish('paid', 7), log][2:]",
+     "[2, [7, 7]]"
+    ],
+    [
+     "EventBus().publish('nobody', 1)",
+     "0"
+    ],
+    [
+     "[(b := EventBus()).subscribe('a', (log := []).append), b.subscribe('b', lambda d: log.append(d * 10)), b.publish('b', 2), b.publish('a', 1), log][4]",
+     "[20, 1]"
+    ]
+   ]
+  }
+ ],
+ "se-teamwork": [
+  {
+   "id": "semver-bump",
+   "title": {
+    "en": "Bump the version from commits",
+    "es": "Sube la versión según los commits"
+   },
+   "prompt": {
+    "en": "Write `next_version(version, subjects)` for Conventional Commit subjects. If any subject has `!` right before the colon (like `feat(api)!: ...`), bump MAJOR and reset the others. Otherwise, any subject starting with `feat` bumps MINOR and resets PATCH; otherwise any `fix` bumps PATCH. If none apply, return the version unchanged.",
+    "es": "Escribe `next_version(version, subjects)` para asuntos de Conventional Commits. Si algún asunto tiene `!` justo antes de los dos puntos (como `feat(api)!: ...`), sube MAJOR y reinicia los demás. Si no, cualquier asunto que empiece con `feat` sube MINOR y reinicia PATCH; si no, cualquier `fix` sube PATCH. Si nada aplica, devuelve la versión sin cambios."
+   },
+   "starter": "def next_version(version, subjects):\n    major, minor, patch = map(int, version.split(\".\"))\n    return f\"{major}.{minor}.{patch + len(subjects)}\"\n",
+   "solution": "def next_version(version, subjects):\n    major, minor, patch = map(int, version.split(\".\"))\n    heads = [s.split(\":\")[0] for s in subjects]\n    if any(h.endswith(\"!\") for h in heads):\n        return f\"{major + 1}.0.0\"\n    if any(h.startswith(\"feat\") for h in heads):\n        return f\"{major}.{minor + 1}.0\"\n    if any(h.startswith(\"fix\") for h in heads):\n        return f\"{major}.{minor}.{patch + 1}\"\n    return version\n",
+   "hint": {
+    "en": "Look only at the part before the first colon of each subject. Check breaking changes first, then features, then fixes.",
+    "es": "Mira solo la parte antes de los primeros dos puntos de cada asunto. Revisa primero los cambios incompatibles, luego las funciones nuevas y luego las correcciones."
+   },
+   "tests": [
+    [
+     "next_version('1.4.2', ['fix(cart): round tax'])",
+     "'1.4.3'"
+    ],
+    [
+     "next_version('1.4.2', ['fix: a', 'feat(ui): b'])",
+     "'1.5.0'"
+    ],
+    [
+     "next_version('1.4.2', ['feat(api)!: drop v1', 'fix: c'])",
+     "'2.0.0'"
+    ],
+    [
+     "next_version('0.9.0', ['docs: readme', 'test: more'])",
+     "'0.9.0'"
+    ],
+    [
+     "next_version('3.0.9', [])",
+     "'3.0.9'"
+    ]
+   ]
+  },
+  {
+   "id": "ci-pipeline-runner",
+   "title": {
+    "en": "Stop at the first failure",
+    "es": "Detente en el primer fallo"
+   },
+   "prompt": {
+    "en": "Write `run_pipeline(steps)`, where `steps` is a list of `(name, passed)` pairs in order. Return the log as a list of strings: `\"name: ok\"` for each passing step, `\"name: FAILED\"` for the first failing step, then stop (later steps are not run and not listed). If every step passes, add a final `\"deploy\"` entry.",
+    "es": "Escribe `run_pipeline(steps)`, donde `steps` es una lista de pares `(name, passed)` en orden. Devuelve el registro como una lista de cadenas: `\"name: ok\"` por cada paso que pasa, `\"name: FAILED\"` para el primer paso que falla, y luego detente (los pasos siguientes no se ejecutan ni se listan). Si todos los pasos pasan, agrega al final una entrada `\"deploy\"`."
+   },
+   "starter": "def run_pipeline(steps):\n    log = []\n    for name, passed in steps:\n        log.append(f\"{name}: {'ok' if passed else 'FAILED'}\")\n    log.append(\"deploy\")\n    return log\n",
+   "solution": "def run_pipeline(steps):\n    log = []\n    for name, passed in steps:\n        if not passed:\n            log.append(f\"{name}: FAILED\")\n            return log\n        log.append(f\"{name}: ok\")\n    log.append(\"deploy\")\n    return log\n",
+   "hint": {
+    "en": "Return from inside the loop as soon as a step fails; only code after the loop runs when everything passed.",
+    "es": "Haz `return` dentro del ciclo en cuanto falle un paso; el código después del ciclo solo se ejecuta cuando todo pasó."
+   },
+   "tests": [
+    [
+     "run_pipeline([('lint', True), ('test', True)])",
+     "['lint: ok', 'test: ok', 'deploy']"
+    ],
+    [
+     "run_pipeline([('lint', True), ('test', False), ('build', True)])",
+     "['lint: ok', 'test: FAILED']"
+    ],
+    [
+     "run_pipeline([('lint', False), ('test', False)])",
+     "['lint: FAILED']"
+    ],
+    [
+     "run_pipeline([])",
+     "['deploy']"
+    ]
+   ]
+  },
+  {
+   "id": "sprint-forecast",
+   "title": {
+    "en": "Forecast from velocity",
+    "es": "Pronostica con la velocidad"
+   },
+   "prompt": {
+    "en": "Write `forecast(history, remaining)`. `history` lists the points completed in past sprints (oldest first). Velocity is the average of the LAST three sprints (or all of them if there are fewer than three), rounded to 1 decimal. Return a tuple `(velocity, sprints)`, where `sprints` is how many sprints `remaining` points need, rounded up. If there is no history, return `(0, None)`.",
+    "es": "Escribe `forecast(history, remaining)`. `history` enumera los puntos completados en sprints anteriores (del más antiguo al más reciente). La velocidad es el promedio de los ÚLTIMOS tres sprints (o de todos si hay menos de tres), redondeado a 1 decimal. Devuelve una tupla `(velocity, sprints)`, donde `sprints` es cuántos sprints necesitan los puntos `remaining`, redondeando hacia arriba. Si no hay historial, devuelve `(0, None)`."
+   },
+   "starter": "def forecast(history, remaining):\n    velocity = sum(history) / len(history)\n    return (velocity, remaining // velocity)\n",
+   "solution": "import math\n\n\ndef forecast(history, remaining):\n    recent = history[-3:]\n    if not recent:\n        return (0, None)\n    velocity = sum(recent) / len(recent)\n    return (round(velocity, 1), math.ceil(remaining / velocity))\n",
+   "hint": {
+    "en": "Use `history[-3:]` for the last three sprints and `math.ceil` to round the number of sprints up. Divide by the unrounded velocity.",
+    "es": "Usa `history[-3:]` para los últimos tres sprints y `math.ceil` para redondear hacia arriba la cantidad de sprints. Divide entre la velocidad sin redondear."
+   },
+   "tests": [
+    [
+     "forecast([10, 20, 22, 24], 110)",
+     "(22.0, 5)"
+    ],
+    [
+     "forecast([18, 26, 22], 90)",
+     "(22.0, 5)"
+    ],
+    [
+     "forecast([15], 40)",
+     "(15.0, 3)"
+    ],
+    [
+     "forecast([20, 21, 21], 60)",
+     "(20.7, 3)"
+    ],
+    [
+     "forecast([], 50)",
+     "(0, None)"
+    ]
+   ]
+  },
+  {
+   "id": "diff-stats",
+   "title": {
+    "en": "Count the lines in a diff",
+    "es": "Cuenta las líneas de un diff"
+   },
+   "prompt": {
+    "en": "Write `diff_stats(diff)` that takes unified diff text and returns a tuple `(files, added, removed)`: the number of files (one per line starting with `+++ `), lines added (starting with `+` but not `+++`) and lines removed (starting with `-` but not `---`). The starter counts the header lines too.",
+    "es": "Escribe `diff_stats(diff)` que reciba el texto de un diff unificado y devuelva una tupla `(files, added, removed)`: la cantidad de archivos (uno por cada línea que empieza con `+++ `), las líneas agregadas (empiezan con `+` pero no con `+++`) y las eliminadas (empiezan con `-` pero no con `---`). El código inicial también cuenta las líneas de encabezado."
+   },
+   "starter": "def diff_stats(diff):\n    lines = diff.splitlines()\n    files = sum(1 for l in lines if l.startswith(\"+++\"))\n    added = sum(1 for l in lines if l.startswith(\"+\"))\n    removed = sum(1 for l in lines if l.startswith(\"-\"))\n    return (files, added, removed)\n",
+   "solution": "def diff_stats(diff):\n    files = added = removed = 0\n    for line in diff.splitlines():\n        if line.startswith(\"+++ \"):\n            files += 1\n        elif line.startswith(\"+\"):\n            added += 1\n        elif line.startswith(\"---\"):\n            continue\n        elif line.startswith(\"-\"):\n            removed += 1\n    return (files, added, removed)\n",
+   "hint": {
+    "en": "Check the header prefixes (`+++ `, `---`) before the single `+` and `-`, with `if`/`elif` so each line is counted once.",
+    "es": "Revisa los prefijos de encabezado (`+++ `, `---`) antes que los `+` y `-` simples, con `if`/`elif` para que cada línea se cuente una sola vez."
+   },
+   "tests": [
+    [
+     "diff_stats('--- a/x.py\\n+++ b/x.py\\n@@ -1 +1,2 @@\\n-old\\n+new\\n+more')",
+     "(1, 2, 1)"
+    ],
+    [
+     "diff_stats('--- a/a.py\\n+++ b/a.py\\n+x\\n--- a/b.py\\n+++ b/b.py\\n-y\\n-z\\n unchanged')",
+     "(2, 1, 2)"
+    ],
+    [
+     "diff_stats('')",
+     "(0, 0, 0)"
+    ]
+   ]
+  }
  ]
 }

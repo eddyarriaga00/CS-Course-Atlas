@@ -694,6 +694,30 @@ window.COURSE_CURRICULUM = {
           "be-production"
         ]
       }
+    ],
+    "software-engineering": [
+      {
+        "id": "se-quality",
+        "title": {
+          "en": "Code That Works",
+          "es": "Código que funciona"
+        },
+        "modules": [
+          "se-testing",
+          "se-debugging"
+        ]
+      },
+      {
+        "id": "se-craft",
+        "title": {
+          "en": "Code That Lasts",
+          "es": "Código que perdura"
+        },
+        "modules": [
+          "se-design",
+          "se-teamwork"
+        ]
+      }
     ]
   },
   "modules": {
@@ -29189,6 +29213,1317 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Secrets belong in the environment, managed by the platform, so they never appear in the code, the repository history or the URLs.",
             "es": "Los secretos van en el entorno, administrados por la plataforma, para que nunca aparezcan en el código, en el historial del repositorio ni en las URL."
+          }
+        }
+      ]
+    },
+    "se-testing": {
+      "minutes": 110,
+      "prerequisites": [
+        "python-functions",
+        "git-basics-workflow"
+      ],
+      "whyItMatters": {
+        "en": "Code that works today breaks tomorrow: a teammate simplifies a function, a library changes, a new feature touches an old path. Without tests, the only way to know is to click through the app by hand or wait for a user to complain. A good test suite checks hundreds of behaviours in seconds, every time anyone changes anything, and tells you exactly what broke. It is the single habit that most separates code written for a class from code a team can keep changing for years.",
+        "es": "El código que funciona hoy se rompe mañana: un compañero simplifica una función, cambia una biblioteca, una función nueva toca un camino viejo. Sin pruebas, la única forma de saberlo es revisar la app a mano o esperar a que un usuario se queje. Un buen conjunto de pruebas revisa cientos de comportamientos en segundos, cada vez que alguien cambia algo, y te dice exactamente qué se rompió. Es el hábito que más separa el código escrito para una tarea del código que un equipo puede seguir cambiando durante años."
+      },
+      "objectives": {
+        "en": [
+          "Explain what automated tests buy a team (regression safety, documentation, design feedback) and describe the test pyramid.",
+          "Write unit tests with `unittest.TestCase`, `setUp` and assertions such as `assertEqual`, `assertRaises` and `assertAlmostEqual`, and read a failure message.",
+          "Follow the red-green-refactor cycle of test-driven development to grow a function one requirement at a time.",
+          "Choose test inputs with boundary value analysis: on each boundary, just below, just above, empty, one item and invalid input.",
+          "Replace slow or risky dependencies with fakes, stubs and mocks, passing them in through dependency injection and verifying calls with `unittest.mock`."
+        ],
+        "es": [
+          "Explicar qué le aportan las pruebas automáticas a un equipo (seguridad ante regresiones, documentación, retroalimentación sobre el diseño) y describir la pirámide de pruebas.",
+          "Escribir pruebas unitarias con `unittest.TestCase`, `setUp` y aserciones como `assertEqual`, `assertRaises` y `assertAlmostEqual`, y leer un mensaje de fallo.",
+          "Seguir el ciclo rojo-verde-refactorizar del desarrollo guiado por pruebas para hacer crecer una función un requisito a la vez.",
+          "Elegir entradas de prueba con análisis de valores frontera: justo en cada frontera, un poco por debajo, un poco por encima, vacío, un solo elemento y entrada inválida.",
+          "Reemplazar dependencias lentas o riesgosas con objetos falsos (fakes), stubs y mocks, pasándolos por inyección de dependencias y verificando llamadas con `unittest.mock`."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Functions, classes and exceptions in Python (Intro to Programming with Python)",
+          "Committing changes with Git (Git Basics)"
+        ],
+        "es": [
+          "Funciones, clases y excepciones en Python (Introducción a la programación con Python)",
+          "Hacer commits con Git (Fundamentos de Git)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A test is a small program that calls your code with a known input and checks the result. Once written, it runs for free on every change and catches regressions that a human would miss.",
+          "Keep the pyramid shape: many fast unit tests, fewer integration tests, and a handful of slow end-to-end tests. A suite that takes seconds gets run; one that takes an hour gets skipped.",
+          "Each test should check one behaviour, start from a fresh state (`setUp`), and have a name that says what should happen, so a failure explains itself.",
+          "In TDD you write a failing test first (red), the simplest code that passes (green), then clean up while the tests stay green (refactor).",
+          "Bugs cluster at the edges: test exactly on each boundary and on both sides of it, plus empty, single-item and invalid inputs. Inject dependencies so tests can replace them with doubles."
+        ],
+        "es": [
+          "Una prueba es un pequeño programa que llama a tu código con una entrada conocida y revisa el resultado. Una vez escrita, se ejecuta gratis en cada cambio y atrapa regresiones que una persona pasaría por alto.",
+          "Mantén la forma de pirámide: muchas pruebas unitarias rápidas, menos pruebas de integración y unas pocas pruebas de extremo a extremo, que son lentas. Un conjunto que tarda segundos se ejecuta; uno que tarda una hora se salta.",
+          "Cada prueba debe revisar un solo comportamiento, empezar desde un estado nuevo (`setUp`) y tener un nombre que diga qué debería pasar, para que un fallo se explique solo.",
+          "En TDD escribes primero una prueba que falla (rojo), luego el código más simple que la hace pasar (verde), y después limpias mientras las pruebas siguen en verde (refactorizar).",
+          "Los errores se juntan en los bordes: prueba exactamente en cada frontera y a ambos lados, además de entradas vacías, de un solo elemento e inválidas. Inyecta las dependencias para que las pruebas puedan reemplazarlas por dobles."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Comparing floats with `assertEqual`: `0.1 + 0.2` is `0.30000000000000004`. Use `assertAlmostEqual`, or store money as integer cents.",
+          "Tests that depend on each other or on shared state, so they pass alone and fail together (or the reverse). Build what each test needs in `setUp`.",
+          "Testing only the happy path with typical values. Off-by-one bugs (`<` instead of `<=`) only show up exactly on a boundary.",
+          "Mocking everything, so the tests check that the code calls mocks in a certain order instead of checking real behaviour. Mock only slow or risky edges: payments, email, network, clocks."
+        ],
+        "es": [
+          "Comparar floats con `assertEqual`: `0.1 + 0.2` es `0.30000000000000004`. Usa `assertAlmostEqual` o guarda el dinero como centavos enteros.",
+          "Pruebas que dependen unas de otras o de un estado compartido, así que pasan solas y fallan juntas (o al revés). Construye lo que necesita cada prueba en `setUp`.",
+          "Probar solo el camino feliz con valores típicos. Los errores de uno más o uno menos (`<` en vez de `<=`) solo aparecen exactamente en una frontera.",
+          "Usar mocks para todo, de modo que las pruebas revisan que el código llame a los mocks en cierto orden en vez de revisar el comportamiento real. Usa mocks solo en los bordes lentos o riesgosos: pagos, correo, red, relojes."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write a `unittest.TestCase` with three tests for a `is_palindrome(text)` function, including an empty string and mixed case, and run it with a custom result so only PASS/FAIL lines are printed.",
+          "Core: use TDD to build `parse_duration(\"1h30m\")` that returns minutes. Write one failing test per requirement (`\"45m\"`, `\"2h\"`, `\"1h30m\"`, `\"\"`) before writing the code for it.",
+          "Core: list the boundary values for a rule \"tickets are free under 3 years, half price from 3 to 11, full price from 12\" and write a table-driven test that covers every one.",
+          "Stretch: write a `PasswordReset` service that stores a token and emails a link. Test it with a fake token store and a `Mock` mailer, and assert the email was sent exactly once with the right address."
+        ],
+        "es": [
+          "Calentamiento: escribe un `unittest.TestCase` con tres pruebas para una función `is_palindrome(texto)`, incluyendo una cadena vacía y mayúsculas mezcladas, y ejecútalo con un resultado personalizado que imprima solo líneas PASS/FAIL.",
+          "Núcleo: usa TDD para construir `parse_duration(\"1h30m\")`, que devuelve minutos. Escribe una prueba que falle por cada requisito (`\"45m\"`, `\"2h\"`, `\"1h30m\"`, `\"\"`) antes de escribir el código correspondiente.",
+          "Núcleo: enumera los valores frontera de la regla \"las entradas son gratis para menores de 3 años, mitad de precio de 3 a 11 y precio completo desde los 12\" y escribe una prueba basada en tabla que los cubra todos.",
+          "Extensión: escribe un servicio `PasswordReset` que guarde un token y envíe un enlace por correo. Pruébalo con un almacén de tokens falso y un `Mock` como servicio de correo, y comprueba que el correo se envió exactamente una vez a la dirección correcta."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Your teammate says \"I tested it, I ran the app and it worked.\" What does an automated test give the team that this manual check does not?",
+          "Why does `unittest` call `setUp` before every test method instead of once for the whole class?",
+          "A rule says orders of $50 or more ship free. Which totals would you test, and why those?",
+          "What is the difference between a fake and a mock? Give an example of when you would use each."
+        ],
+        "es": [
+          "Tu compañero dice \"Lo probé, abrí la app y funcionó\". ¿Qué le da al equipo una prueba automática que esta revisión manual no le da?",
+          "¿Por qué `unittest` llama a `setUp` antes de cada método de prueba en vez de una sola vez para toda la clase?",
+          "Una regla dice que los pedidos de $50 o más tienen envío gratis. ¿Qué totales probarías y por qué esos?",
+          "¿Cuál es la diferencia entre un objeto falso (fake) y un mock? Da un ejemplo de cuándo usarías cada uno."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Why We Test",
+            "es": "Por qué probamos"
+          },
+          "definition": {
+            "en": "Automated tests are code that checks other code. They catch regressions (old features broken by new changes), document how the code is meant to behave, and make refactoring safe. The test pyramid recommends many fast unit tests, fewer integration tests that check parts working together, and few slow end-to-end tests that drive the whole app.",
+            "es": "Las pruebas automáticas son código que revisa otro código. Atrapan regresiones (funciones viejas rotas por cambios nuevos), documentan cómo debe comportarse el código y hacen que refactorizar sea seguro. La pirámide de pruebas recomienda muchas pruebas unitarias rápidas, menos pruebas de integración que revisan partes funcionando juntas y pocas pruebas lentas de extremo a extremo que manejan la app completa."
+          }
+        },
+        {
+          "term": {
+            "en": "Unit Tests with unittest",
+            "es": "Pruebas unitarias con unittest"
+          },
+          "definition": {
+            "en": "A unit test checks one small piece (a function or class) in isolation. In Python's `unittest`, tests are methods whose names start with `test_` inside a `unittest.TestCase` subclass; `setUp` builds fresh objects before each one, and assertions like `assertEqual`, `assertTrue`, `assertRaises` and `assertAlmostEqual` report a clear message when they fail.",
+            "es": "Una prueba unitaria revisa una pieza pequeña (una función o clase) de forma aislada. En `unittest` de Python, las pruebas son métodos cuyo nombre empieza con `test_` dentro de una subclase de `unittest.TestCase`; `setUp` crea objetos nuevos antes de cada una, y aserciones como `assertEqual`, `assertTrue`, `assertRaises` y `assertAlmostEqual` muestran un mensaje claro cuando fallan."
+          }
+        },
+        {
+          "term": {
+            "en": "Test-Driven Development",
+            "es": "Desarrollo guiado por pruebas"
+          },
+          "definition": {
+            "en": "TDD is a way of working in short cycles: write a test for the next small requirement and watch it fail (red), write the simplest code that makes it pass (green), then improve the code without changing behaviour while all tests stay green (refactor). The tests are written first, so the code is testable by design.",
+            "es": "TDD es una forma de trabajar en ciclos cortos: escribes una prueba para el siguiente requisito pequeño y ves que falla (rojo), escribes el código más simple que la hace pasar (verde) y luego mejoras el código sin cambiar su comportamiento mientras todas las pruebas siguen en verde (refactorizar). Las pruebas se escriben primero, así que el código queda fácil de probar desde su diseño."
+          }
+        },
+        {
+          "term": {
+            "en": "Edge Cases and Boundary Values",
+            "es": "Casos límite y valores frontera"
+          },
+          "definition": {
+            "en": "Edge cases are unusual but valid inputs: empty lists, one item, duplicates, zero, negative numbers, very large values. Boundary value analysis picks test inputs exactly on each limit of a rule and just on either side of it, because off-by-one mistakes such as `<` written instead of `<=` only show up there.",
+            "es": "Los casos límite son entradas poco comunes pero válidas: listas vacías, un solo elemento, duplicados, cero, números negativos, valores muy grandes. El análisis de valores frontera elige entradas de prueba justo en cada límite de una regla y justo a cada lado, porque los errores de uno más o uno menos, como escribir `<` en vez de `<=`, solo aparecen ahí."
+          }
+        },
+        {
+          "term": {
+            "en": "Test Doubles",
+            "es": "Dobles de prueba"
+          },
+          "definition": {
+            "en": "Objects that stand in for a real dependency during a test. A stub returns canned answers, a fake is a simple working implementation (an in-memory repository instead of a database), and a mock also records how it was called so the test can verify it, as `unittest.mock.Mock` does with `assert_called_once_with`. Doubles work best when dependencies are passed in (dependency injection).",
+            "es": "Objetos que reemplazan a una dependencia real durante una prueba. Un stub devuelve respuestas predefinidas, un fake es una implementación simple que funciona (un repositorio en memoria en vez de una base de datos) y un mock además registra cómo lo llamaron para que la prueba lo verifique, como hace `unittest.mock.Mock` con `assert_called_once_with`. Los dobles funcionan mejor cuando las dependencias se pasan como parámetros (inyección de dependencias)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Python docs: unittest — Unit testing framework",
+            "es": "Documentación de Python: unittest, marco de pruebas unitarias"
+          },
+          "url": "https://docs.python.org/3/library/unittest.html"
+        },
+        {
+          "label": {
+            "en": "Python docs: unittest.mock — getting started",
+            "es": "Documentación de Python: unittest.mock, primeros pasos"
+          },
+          "url": "https://docs.python.org/3/library/unittest.mock-examples.html"
+        },
+        {
+          "label": {
+            "en": "Martin Fowler: The Practical Test Pyramid",
+            "es": "Martin Fowler: la pirámide de pruebas en la práctica (en inglés)"
+          },
+          "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+        },
+        {
+          "label": {
+            "en": "Martin Fowler: Test Double",
+            "es": "Martin Fowler: dobles de prueba (en inglés)"
+          },
+          "url": "https://martinfowler.com/bliki/TestDouble.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What is a regression?",
+            "es": "¿Qué es una regresión?"
+          },
+          "options": {
+            "en": [
+              "A feature that used to work and broke after a change",
+              "A test that takes too long",
+              "A new feature request",
+              "A statistics technique used in tests"
+            ],
+            "es": [
+              "Una función que antes servía y se rompió después de un cambio",
+              "Una prueba que tarda demasiado",
+              "Una solicitud de función nueva",
+              "Una técnica de estadística que se usa en las pruebas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Regression tests exist to catch exactly this: behaviour that worked before and was broken by a later change, often in a different part of the code.",
+            "es": "Las pruebas de regresión existen para atrapar justamente esto: un comportamiento que funcionaba antes y que un cambio posterior rompió, muchas veces en otra parte del código."
+          }
+        },
+        {
+          "question": {
+            "en": "In the test pyramid, which kind of test should you have the most of?",
+            "es": "En la pirámide de pruebas, ¿de qué tipo de prueba deberías tener más?"
+          },
+          "options": {
+            "en": [
+              "End-to-end tests through the user interface",
+              "Manual tests",
+              "Unit tests",
+              "Load tests"
+            ],
+            "es": [
+              "Pruebas de extremo a extremo a través de la interfaz",
+              "Pruebas manuales",
+              "Pruebas unitarias",
+              "Pruebas de carga"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Unit tests are fast, precise and cheap to maintain, so they form the wide base. End-to-end tests are valuable but slow and brittle, so they sit at the narrow top.",
+            "es": "Las pruebas unitarias son rápidas, precisas y baratas de mantener, así que forman la base ancha. Las de extremo a extremo son valiosas, pero lentas y frágiles, así que están en la punta angosta."
+          }
+        },
+        {
+          "question": {
+            "en": "`self.assertEqual(0.1 + 0.2, 0.3)` fails. What is the best fix?",
+            "es": "`self.assertEqual(0.1 + 0.2, 0.3)` falla. ¿Cuál es la mejor solución?"
+          },
+          "options": {
+            "en": [
+              "Delete the test",
+              "Use `assertAlmostEqual`",
+              "Use `assertTrue(0.1 + 0.2)`",
+              "Convert both sides to strings"
+            ],
+            "es": [
+              "Borrar la prueba",
+              "Usar `assertAlmostEqual`",
+              "Usar `assertTrue(0.1 + 0.2)`",
+              "Convertir ambos lados a cadenas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Floats are stored in binary, so `0.1 + 0.2` is `0.30000000000000004`. `assertAlmostEqual` compares to 7 decimal places by default, which is what you mean.",
+            "es": "Los floats se guardan en binario, así que `0.1 + 0.2` es `0.30000000000000004`. `assertAlmostEqual` compara con 7 decimales por defecto, que es lo que realmente quieres."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the correct order of the TDD cycle?",
+            "es": "¿Cuál es el orden correcto del ciclo de TDD?"
+          },
+          "options": {
+            "en": [
+              "Write code, write tests, refactor",
+              "Write a failing test, make it pass, refactor",
+              "Refactor, write a test, write code",
+              "Write all tests for the project, then all the code"
+            ],
+            "es": [
+              "Escribir código, escribir pruebas, refactorizar",
+              "Escribir una prueba que falla, hacerla pasar, refactorizar",
+              "Refactorizar, escribir una prueba, escribir código",
+              "Escribir todas las pruebas del proyecto y luego todo el código"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Red, green, refactor: a small failing test first proves the test can fail, the minimal code makes it pass, and the passing tests make the clean-up safe.",
+            "es": "Rojo, verde, refactorizar: una prueba pequeña que falla primero demuestra que la prueba sí puede fallar, el código mínimo la hace pasar y las pruebas en verde hacen que la limpieza sea segura."
+          }
+        },
+        {
+          "question": {
+            "en": "A function should accept ages from 18 to 65 inclusive. Which set of inputs best tests the boundaries?",
+            "es": "Una función debe aceptar edades de 18 a 65 inclusive. ¿Qué conjunto de entradas prueba mejor las fronteras?"
+          },
+          "options": {
+            "en": [
+              "20, 30, 40",
+              "17, 18, 65, 66",
+              "0, 100",
+              "18 only"
+            ],
+            "es": [
+              "20, 30, 40",
+              "17, 18, 65, 66",
+              "0, 100",
+              "Solo 18"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Test exactly on each limit and just outside it. 17 and 66 must be rejected, 18 and 65 accepted; values in the middle almost never reveal an off-by-one bug.",
+            "es": "Prueba exactamente en cada límite y justo afuera. 17 y 66 deben rechazarse, 18 y 65 aceptarse; los valores del medio casi nunca revelan un error de uno más o uno menos."
+          }
+        },
+        {
+          "question": {
+            "en": "Your checkout code calls a real payment API. How should its unit test handle that?",
+            "es": "Tu código de pago llama a una API de pagos real. ¿Cómo debería manejar eso su prueba unitaria?"
+          },
+          "options": {
+            "en": [
+              "Call the real API with a real card",
+              "Skip testing checkout",
+              "Pass in a stub or mock gateway that returns a known answer",
+              "Add `time.sleep` so the API has time to respond"
+            ],
+            "es": [
+              "Llamar a la API real con una tarjeta real",
+              "No probar el pago",
+              "Pasar un stub o un mock de la pasarela que devuelva una respuesta conocida",
+              "Agregar `time.sleep` para que la API alcance a responder"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A test double makes the test fast, free, repeatable and able to simulate declines and timeouts. The real API is checked separately in a few integration tests.",
+            "es": "Un doble de prueba hace que la prueba sea rápida, gratis, repetible y capaz de simular rechazos y tiempos de espera agotados. La API real se revisa aparte en unas pocas pruebas de integración."
+          }
+        }
+      ]
+    },
+    "se-debugging": {
+      "minutes": 105,
+      "prerequisites": [
+        "se-testing"
+      ],
+      "whyItMatters": {
+        "en": "Every programmer spends a large part of their time debugging, and the difference between a junior and a senior is rarely that the senior writes fewer bugs. It is that they find them faster, with a method instead of guesswork, and that their code reports problems clearly when they happen: an exception with a useful message, a log line that says which order failed. Reliable software is not code that never fails; it is code that fails early, loudly and in a way someone can fix.",
+        "es": "Todo programador pasa buena parte de su tiempo depurando, y la diferencia entre alguien junior y alguien senior casi nunca es que el senior escriba menos errores. Es que los encuentra más rápido, con un método en lugar de adivinar, y que su código informa los problemas con claridad cuando ocurren: una excepción con un mensaje útil, una línea de registro que dice qué pedido falló. El software confiable no es código que nunca falla; es código que falla temprano, de forma visible y de una manera que alguien pueda arreglar."
+      },
+      "objectives": {
+        "en": [
+          "Read a Python traceback from the bottom up: the exception type and message first, then the chain of calls that led there, including chained exceptions.",
+          "Debug with a method: reproduce the bug with a small check, shrink the failing input, bisect the history, then inspect values with `print(f\"{x=}\")` or `pdb`.",
+          "Configure `logging` with named loggers, levels, handlers and formatters, and choose the right level for each message.",
+          "Validate inputs at the boundary of your code, use guard clauses, and use `assert` only for internal invariants.",
+          "Raise specific and custom exceptions with useful context, catch only what you can handle, and never swallow errors silently."
+        ],
+        "es": [
+          "Leer un traceback de Python de abajo hacia arriba: primero el tipo de excepción y el mensaje, luego la cadena de llamadas que llevó hasta ahí, incluidas las excepciones encadenadas.",
+          "Depurar con método: reproducir el error con una revisión pequeña, reducir la entrada que falla, bisecar el historial y luego inspeccionar valores con `print(f\"{x=}\")` o `pdb`.",
+          "Configurar `logging` con loggers con nombre, niveles, manejadores y formateadores, y elegir el nivel correcto para cada mensaje.",
+          "Validar las entradas en el borde de tu código, usar cláusulas de guarda y usar `assert` solo para invariantes internas.",
+          "Lanzar excepciones específicas y personalizadas con contexto útil, capturar solo lo que puedes manejar y nunca tragarte los errores en silencio."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "`try`/`except` and raising exceptions in Python",
+          "Writing and running unit tests (Testing Your Code)"
+        ],
+        "es": [
+          "`try`/`except` y lanzar excepciones en Python",
+          "Escribir y ejecutar pruebas unitarias (Probar tu código)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Start a traceback at its last line (what went wrong), then read upward to find the first frame in your own code; that is usually where to look.",
+          "Debugging is a search: reproduce reliably, make the input as small as possible, and halve the search space (`git bisect`) instead of reading everything.",
+          "Use `logging`, not `print`, for messages a running program should keep: levels let you turn detail up or down without editing code, and handlers decide where records go.",
+          "Fail fast: reject bad input where it enters with a clear `ValueError` or `TypeError`, so the error appears next to its cause instead of far away.",
+          "Catch specific exceptions, add context with custom exception classes and `raise ... from`, and let anything you cannot handle propagate."
+        ],
+        "es": [
+          "Empieza un traceback por su última línea (qué salió mal) y luego lee hacia arriba hasta el primer marco de tu propio código; normalmente ahí es donde hay que mirar.",
+          "Depurar es una búsqueda: reproduce de forma confiable, achica la entrada lo más posible y divide a la mitad el espacio de búsqueda (`git bisect`) en vez de leerlo todo.",
+          "Usa `logging`, no `print`, para los mensajes que un programa en ejecución debe conservar: los niveles te permiten subir o bajar el detalle sin editar código, y los manejadores deciden a dónde van los registros.",
+          "Falla rápido: rechaza la entrada incorrecta donde entra, con un `ValueError` o `TypeError` claro, para que el error aparezca junto a su causa y no lejos de ella.",
+          "Captura excepciones específicas, agrega contexto con clases de excepción personalizadas y `raise ... from`, y deja que se propague todo lo que no puedas manejar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reading a traceback from the top and fixing the first line you recognise, which is often just the place the program started, not where it failed.",
+          "Changing several things at once while debugging, so when the bug disappears you do not know which change fixed it (or which one hid it).",
+          "Writing `except Exception: pass`, which hides every bug in the block, including typos and `NameError`s, and turns a crash into silently wrong data.",
+          "Validating user input with `assert`: running Python with `-O` removes every assert, so the check disappears in exactly the environment where you need it."
+        ],
+        "es": [
+          "Leer un traceback desde arriba y corregir la primera línea que reconoces, que muchas veces es solo el lugar donde empezó el programa y no donde falló.",
+          "Cambiar varias cosas a la vez mientras depuras, de modo que cuando el error desaparece no sabes qué cambio lo arregló (ni cuál lo escondió).",
+          "Escribir `except Exception: pass`, que esconde todos los errores del bloque, incluidos errores de tipeo y `NameError`, y convierte un fallo visible en datos incorrectos en silencio.",
+          "Validar la entrada del usuario con `assert`: ejecutar Python con `-O` elimina todos los assert, así que la revisión desaparece justo en el entorno donde la necesitas."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write a three-function chain where the innermost one does `int(\"abc\")`, run it, and label each line of the traceback: the exception, the frame where it happened and the frame where it started.",
+          "Core: take a function with a bug you planted, write a check that reproduces it, then shrink the failing input by halves until it is as small as possible, as in the Debugging Strategies example.",
+          "Core: replace the `print` calls in a small script with a `logging` logger that writes `LEVEL name: message` to stdout, and show that switching the level from INFO to DEBUG reveals extra detail.",
+          "Stretch: write `load_settings(dict)` that validates types and ranges, raises a custom `SettingsError` with the field name for each problem, and add tests for every rejection."
+        ],
+        "es": [
+          "Calentamiento: escribe una cadena de tres funciones donde la más interna hace `int(\"abc\")`, ejecútala y etiqueta cada línea del traceback: la excepción, el marco donde ocurrió y el marco donde empezó.",
+          "Núcleo: toma una función con un error que tú mismo pusiste, escribe una revisión que lo reproduzca y luego reduce la entrada que falla por mitades hasta que sea lo más pequeña posible, como en el ejemplo de Estrategias de depuración.",
+          "Núcleo: reemplaza las llamadas a `print` de un script pequeño por un logger de `logging` que escriba `NIVEL nombre: mensaje` en stdout, y muestra que cambiar el nivel de INFO a DEBUG revela más detalle.",
+          "Extensión: escribe `load_settings(dict)` que valide tipos y rangos, lance un `SettingsError` personalizado con el nombre del campo para cada problema, y agrega pruebas para cada rechazo."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A traceback lists five frames and ends with `KeyError: 'cheese'`. Where do you start reading, and how do you decide which frame to fix?",
+          "A bug appeared somewhere in the last 64 commits. How many commits do you need to test with bisection, and why?",
+          "When should a message be `logger.debug`, `logger.info`, `logger.warning` or `logger.error`?",
+          "Why is returning `None` on failure often worse than raising a specific exception?"
+        ],
+        "es": [
+          "Un traceback muestra cinco marcos y termina con `KeyError: 'cheese'`. ¿Por dónde empiezas a leer y cómo decides qué marco corregir?",
+          "Un error apareció en algún punto de los últimos 64 commits. ¿Cuántos commits necesitas probar con bisección y por qué?",
+          "¿Cuándo un mensaje debería ser `logger.debug`, `logger.info`, `logger.warning` o `logger.error`?",
+          "¿Por qué devolver `None` cuando algo falla suele ser peor que lanzar una excepción específica?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Reading Tracebacks",
+            "es": "Leer tracebacks"
+          },
+          "definition": {
+            "en": "A traceback is Python's report of an uncaught exception. Its last line gives the exception type and message; the lines above list the chain of calls (frames), oldest first, each with a file, line number and function name. With `raise ... from`, an earlier exception is shown as the cause of a later one.",
+            "es": "Un traceback es el informe que da Python de una excepción no capturada. Su última línea indica el tipo de excepción y el mensaje; las líneas de arriba enumeran la cadena de llamadas (marcos), de la más antigua a la más reciente, cada una con archivo, número de línea y nombre de función. Con `raise ... from`, una excepción anterior aparece como la causa de una posterior."
+          }
+        },
+        {
+          "term": {
+            "en": "Debugging Strategies",
+            "es": "Estrategias de depuración"
+          },
+          "definition": {
+            "en": "A method for finding a bug instead of guessing: reproduce it with a small repeatable check, shrink the failing input, bisect (halve the search space, as `git bisect` does over commits), explain the code out loud (rubber duck debugging), and inspect state with prints like `print(f\"{x=}\")` or the `pdb` debugger, started with `breakpoint()`.",
+            "es": "Un método para encontrar un error en vez de adivinar: reproducirlo con una revisión pequeña y repetible, reducir la entrada que falla, bisecar (dividir a la mitad el espacio de búsqueda, como hace `git bisect` con los commits), explicar el código en voz alta (depuración con patito de goma) e inspeccionar el estado con prints como `print(f\"{x=}\")` o con el depurador `pdb`, que se inicia con `breakpoint()`."
+          }
+        },
+        {
+          "term": {
+            "en": "Logging",
+            "es": "Registro con logging"
+          },
+          "definition": {
+            "en": "Recording what a running program does with the `logging` module. Named loggers (`logging.getLogger(\"shop.payments\")`) create records at a level (DEBUG, INFO, WARNING, ERROR, CRITICAL); handlers send records somewhere (console, file, service) and formatters decide what each line looks like. Changing the level shows more or less detail without editing the code.",
+            "es": "Registrar lo que hace un programa en ejecución con el módulo `logging`. Los loggers con nombre (`logging.getLogger(\"shop.payments\")`) crean registros con un nivel (DEBUG, INFO, WARNING, ERROR, CRITICAL); los manejadores (handlers) envían los registros a algún lugar (consola, archivo, servicio) y los formateadores deciden cómo se ve cada línea. Cambiar el nivel muestra más o menos detalle sin editar el código."
+          }
+        },
+        {
+          "term": {
+            "en": "Defensive Programming",
+            "es": "Programación defensiva"
+          },
+          "definition": {
+            "en": "Writing code that does not trust its inputs: validating arguments where they enter and failing fast with a clear exception, using guard clauses that return or raise early, and using `assert` to state internal invariants that must hold if your own logic is correct (asserts are removed by `python -O`, so they never replace validation).",
+            "es": "Escribir código que no confía en sus entradas: validar los argumentos donde entran y fallar rápido con una excepción clara, usar cláusulas de guarda que devuelven o lanzan temprano, y usar `assert` para expresar invariantes internas que deben cumplirse si tu propia lógica es correcta (`python -O` elimina los assert, así que nunca reemplazan a la validación)."
+          }
+        },
+        {
+          "term": {
+            "en": "Handling Errors Well",
+            "es": "Manejar bien los errores"
+          },
+          "definition": {
+            "en": "Using exceptions so that problems cannot be ignored: raising specific types (often your own subclasses of `Exception` carrying useful attributes), catching only the exceptions you can actually handle, using `else` and `finally` for the success and clean-up paths, chaining with `raise ... from`, and never silencing errors with a bare `except: pass`.",
+            "es": "Usar excepciones para que los problemas no se puedan ignorar: lanzar tipos específicos (a menudo subclases propias de `Exception` con atributos útiles), capturar solo las excepciones que realmente puedes manejar, usar `else` y `finally` para los caminos de éxito y de limpieza, encadenar con `raise ... from` y nunca silenciar errores con un `except: pass`."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Python docs: Errors and Exceptions (tutorial)",
+            "es": "Documentación de Python: errores y excepciones (tutorial)"
+          },
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        },
+        {
+          "label": {
+            "en": "Python docs: Logging HOWTO",
+            "es": "Documentación de Python: guía de logging"
+          },
+          "url": "https://docs.python.org/3/howto/logging.html"
+        },
+        {
+          "label": {
+            "en": "Python docs: pdb — The Python Debugger",
+            "es": "Documentación de Python: pdb, el depurador de Python"
+          },
+          "url": "https://docs.python.org/3/library/pdb.html"
+        },
+        {
+          "label": {
+            "en": "Git docs: git bisect",
+            "es": "Documentación de Git: git bisect"
+          },
+          "url": "https://git-scm.com/docs/git-bisect"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which line of a Python traceback should you read first?",
+            "es": "¿Qué línea de un traceback de Python deberías leer primero?"
+          },
+          "options": {
+            "en": [
+              "The first line, `Traceback (most recent call last):`",
+              "The last line, with the exception type and message",
+              "The line with the longest file path",
+              "Any line that mentions `<module>`"
+            ],
+            "es": [
+              "La primera, `Traceback (most recent call last):`",
+              "La última, con el tipo de excepción y el mensaje",
+              "La línea con la ruta de archivo más larga",
+              "Cualquier línea que mencione `<module>`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The last line says what went wrong. The frames above it, read from the bottom up, say where: the lowest frame is where the exception was raised.",
+            "es": "La última línea dice qué salió mal. Los marcos de arriba, leídos de abajo hacia arriba, dicen dónde: el marco más bajo es donde se lanzó la excepción."
+          }
+        },
+        {
+          "question": {
+            "en": "Using bisection, about how many tests do you need to find the first bad commit among 1,000?",
+            "es": "Con bisección, ¿cuántas pruebas necesitas aproximadamente para encontrar el primer commit malo entre 1,000?"
+          },
+          "options": {
+            "en": [
+              "About 10",
+              "About 100",
+              "About 500",
+              "1,000"
+            ],
+            "es": [
+              "Unas 10",
+              "Unas 100",
+              "Unas 500",
+              "1,000"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each test halves the range: 1000, 500, 250, ... reaches 1 after about log2(1000), roughly 10 steps. That is why `git bisect` is so effective.",
+            "es": "Cada prueba divide el rango a la mitad: 1000, 500, 250... llega a 1 después de unos log2(1000), cerca de 10 pasos. Por eso `git bisect` es tan eficaz."
+          }
+        },
+        {
+          "question": {
+            "en": "A logger is set to level WARNING. Which calls produce output?",
+            "es": "Un logger tiene el nivel WARNING. ¿Qué llamadas producen salida?"
+          },
+          "options": {
+            "en": [
+              "Only `warning`",
+              "`debug` and `info`",
+              "`warning`, `error` and `critical`",
+              "All of them"
+            ],
+            "es": [
+              "Solo `warning`",
+              "`debug` e `info`",
+              "`warning`, `error` y `critical`",
+              "Todas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A level is a minimum: records at that level or higher pass. DEBUG (10) and INFO (20) are below WARNING (30), so they are dropped.",
+            "es": "Un nivel es un mínimo: pasan los registros de ese nivel o más alto. DEBUG (10) e INFO (20) están por debajo de WARNING (30), así que se descartan."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should you not validate user input with `assert`?",
+            "es": "¿Por qué no deberías validar la entrada del usuario con `assert`?"
+          },
+          "options": {
+            "en": [
+              "`assert` is slower than `if`",
+              "`assert` only works with numbers",
+              "Running Python with `-O` removes assert statements",
+              "`assert` cannot have a message"
+            ],
+            "es": [
+              "`assert` es más lento que `if`",
+              "`assert` solo funciona con números",
+              "Ejecutar Python con `-O` elimina las sentencias assert",
+              "`assert` no puede tener un mensaje"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Assertions are meant for internal invariants and can be turned off. Input validation must always run, so use `if ...: raise ValueError(...)`.",
+            "es": "Las aserciones son para invariantes internas y se pueden desactivar. La validación de entradas siempre debe ejecutarse, así que usa `if ...: raise ValueError(...)`."
+          }
+        },
+        {
+          "question": {
+            "en": "What is wrong with this code?\n`try:\n    save(order)\nexcept Exception:\n    pass`",
+            "es": "¿Qué tiene de malo este código?\n`try:\n    save(order)\nexcept Exception:\n    pass`"
+          },
+          "options": {
+            "en": [
+              "Nothing, it prevents crashes",
+              "It hides every error, including bugs, so failures go unnoticed",
+              "`pass` is not allowed inside `except`",
+              "It catches too few exceptions"
+            ],
+            "es": [
+              "Nada, evita que el programa se caiga",
+              "Esconde todos los errores, incluidos los bugs, así que los fallos pasan desapercibidos",
+              "`pass` no está permitido dentro de `except`",
+              "Captura muy pocas excepciones"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Swallowing exceptions turns a visible crash into silently lost data. Catch the specific exception you expect, handle or log it, and let the rest propagate.",
+            "es": "Tragarse las excepciones convierte un fallo visible en datos perdidos en silencio. Captura la excepción específica que esperas, manéjala o regístrala, y deja que el resto se propague."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `raise ParseError(\"bad row\") from exc` add compared to `raise ParseError(\"bad row\")`?",
+            "es": "¿Qué agrega `raise ParseError(\"bad row\") from exc` comparado con `raise ParseError(\"bad row\")`?"
+          },
+          "options": {
+            "en": [
+              "It stores the original exception as `__cause__`, so the traceback shows both",
+              "It makes the error a warning",
+              "It retries the operation",
+              "It deletes the original traceback"
+            ],
+            "es": [
+              "Guarda la excepción original como `__cause__`, así el traceback muestra ambas",
+              "Convierte el error en una advertencia",
+              "Reintenta la operación",
+              "Borra el traceback original"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Chaining keeps the low-level cause (for example a `ValueError` from `float()`) attached to your higher-level error, so whoever debugs it sees the whole story.",
+            "es": "El encadenamiento mantiene la causa de bajo nivel (por ejemplo, un `ValueError` de `float()`) unida a tu error de más alto nivel, así quien lo depure ve la historia completa."
+          }
+        }
+      ]
+    },
+    "se-design": {
+      "minutes": 115,
+      "prerequisites": [
+        "se-debugging"
+      ],
+      "whyItMatters": {
+        "en": "Code is read far more often than it is written: by reviewers, by teammates fixing a bug at night, by you six months from now. Code that works but is hard to read gets copied instead of reused, patched instead of fixed, and eventually nobody dares to touch it. Clean code and good design are not about beauty; they are about keeping the cost of the next change low, so the team can keep adding features without the whole program slowing them down.",
+        "es": "El código se lee muchas más veces de las que se escribe: lo leen quienes revisan, el compañero que corrige un error de noche y tú dentro de seis meses. El código que funciona pero cuesta leer termina copiado en vez de reutilizado, parchado en vez de corregido, y al final nadie se atreve a tocarlo. El código limpio y el buen diseño no tienen que ver con la belleza; se trata de que el próximo cambio siga siendo barato, para que el equipo pueda seguir agregando funciones sin que todo el programa lo frene."
+      },
+      "objectives": {
+        "en": [
+          "Rename variables and functions so they reveal intent, replace magic numbers with named constants, and split long functions into small ones with one job each.",
+          "Refactor in small steps behind characterization tests that prove the behaviour did not change.",
+          "Apply DRY, KISS and YAGNI, and recognise when removing duplication or adding flexibility would make the code worse.",
+          "Explain and apply single responsibility, open/closed and dependency inversion using functions, abstract base classes and injected dependencies.",
+          "Implement the strategy, observer and factory patterns in Python, often with plain functions and dictionaries."
+        ],
+        "es": [
+          "Renombrar variables y funciones para que revelen su intención, reemplazar números mágicos por constantes con nombre y dividir funciones largas en funciones pequeñas con una sola tarea.",
+          "Refactorizar en pasos pequeños protegidos por pruebas de caracterización que demuestran que el comportamiento no cambió.",
+          "Aplicar DRY, KISS y YAGNI, y reconocer cuándo quitar duplicación o agregar flexibilidad empeoraría el código.",
+          "Explicar y aplicar responsabilidad única, abierto/cerrado e inversión de dependencias usando funciones, clases base abstractas y dependencias inyectadas.",
+          "Implementar los patrones strategy, observer y factory en Python, muchas veces con funciones y diccionarios simples."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Classes, methods and dictionaries in Python",
+          "Writing unit tests and handling errors (previous modules)"
+        ],
+        "es": [
+          "Clases, métodos y diccionarios en Python",
+          "Escribir pruebas unitarias y manejar errores (módulos anteriores)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A good name makes a comment unnecessary: `late_fee(days_late, item_type, is_member)` explains itself, `calc(d, t, m)` does not.",
+          "Refactoring means changing structure without changing behaviour. Pin the current behaviour with tests first, then change in small steps and run the tests after each one.",
+          "DRY removes duplicated knowledge (one rule, one place); KISS prefers the plain solution; YAGNI builds for today's requirement instead of imagined future ones.",
+          "SOLID in practice: give each piece one reason to change, add behaviour by adding code rather than editing a growing if-chain, and depend on small interfaces you can swap in tests.",
+          "Patterns are names for common shapes: strategy (swap an algorithm), observer (notify subscribers of events), factory (one place decides what to create). In Python, a dict of functions often is the pattern."
+        ],
+        "es": [
+          "Un buen nombre vuelve innecesario el comentario: `late_fee(days_late, item_type, is_member)` se explica solo, `calc(d, t, m)` no.",
+          "Refactorizar significa cambiar la estructura sin cambiar el comportamiento. Fija primero el comportamiento actual con pruebas y luego cambia en pasos pequeños, ejecutando las pruebas después de cada uno.",
+          "DRY elimina el conocimiento duplicado (una regla, un lugar); KISS prefiere la solución sencilla; YAGNI construye para el requisito de hoy y no para futuros imaginarios.",
+          "SOLID en la práctica: dale a cada pieza un solo motivo para cambiar, agrega comportamiento agregando código en vez de editar una cadena de if que no deja de crecer, y depende de interfaces pequeñas que puedas cambiar en las pruebas.",
+          "Los patrones son nombres para formas comunes: strategy (cambiar un algoritmo), observer (avisar a suscriptores de eventos), factory (un solo lugar decide qué crear). En Python, un diccionario de funciones muchas veces ya es el patrón."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Refactoring without tests, or changing behaviour and structure in the same commit, so nobody can tell whether a difference in output is a fix or a new bug.",
+          "Removing every duplication mechanically: two pieces of code that look alike but represent different rules will need to change separately, and merging them couples them.",
+          "Applying patterns and abstractions everywhere \"for flexibility\", which adds classes and indirection that the requirements never needed.",
+          "Names that lie: a function called `get_user` that also sends an email, or a variable called `total` that holds a subtotal before tax."
+        ],
+        "es": [
+          "Refactorizar sin pruebas, o cambiar comportamiento y estructura en el mismo commit, de modo que nadie puede saber si una diferencia en la salida es una corrección o un error nuevo.",
+          "Quitar toda duplicación de forma mecánica: dos fragmentos que se parecen pero representan reglas distintas tendrán que cambiar por separado, y unirlos los acopla.",
+          "Aplicar patrones y abstracciones en todas partes \"por flexibilidad\", lo que agrega clases e indirección que los requisitos nunca pidieron.",
+          "Nombres que mienten: una función llamada `get_user` que además envía un correo, o una variable llamada `total` que guarda un subtotal antes de impuestos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: take a function from one of your old programs, rename every variable to say what it holds and replace each unexplained number with a named constant. Check that it still returns the same results.",
+          "Core: write characterization tests for a 30-line function you did not write, then extract at least two smaller functions from it while the tests stay green.",
+          "Core: replace an `if method == ...: elif ...:` chain that computes a price with a dict of strategy functions, and add a new method without editing the existing ones.",
+          "Stretch: build a small `EventBus` and use it so that placing an order updates stock, sends a (fake) email and records analytics, without the order code knowing about any of them."
+        ],
+        "es": [
+          "Calentamiento: toma una función de uno de tus programas viejos, cambia el nombre de cada variable para que diga qué guarda y reemplaza cada número sin explicación por una constante con nombre. Verifica que siga dando los mismos resultados.",
+          "Núcleo: escribe pruebas de caracterización para una función de 30 líneas que no escribiste tú, y luego extrae al menos dos funciones más pequeñas mientras las pruebas siguen en verde.",
+          "Núcleo: reemplaza una cadena `if metodo == ...: elif ...:` que calcula un precio por un diccionario de funciones strategy, y agrega un método nuevo sin editar los existentes.",
+          "Extensión: construye un `EventBus` pequeño y úsalo para que al hacer un pedido se actualice el inventario, se envíe un correo (falso) y se registre una analítica, sin que el código del pedido sepa de ninguno de ellos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What is a characterization test, and why do you write it before refactoring instead of after?",
+          "Two functions both check that a value is between 0 and 100. Should you always merge them into one? What would make you keep them separate?",
+          "How does passing a `Notifier` object into `BillingRun` (dependency inversion) make the billing code easier to test?"
+        ],
+        "es": [
+          "¿Qué es una prueba de caracterización y por qué la escribes antes de refactorizar y no después?",
+          "Dos funciones revisan que un valor esté entre 0 y 100. ¿Siempre deberías unirlas en una? ¿Qué te haría mantenerlas separadas?",
+          "¿Cómo hace que el código de facturación sea más fácil de probar pasar un objeto `Notifier` a `BillingRun` (inversión de dependencias)?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Naming and Readable Functions",
+            "es": "Nombres y funciones legibles"
+          },
+          "definition": {
+            "en": "Choosing names that say what a value is or what a function does (`days_late`, `late_fee`), replacing magic numbers with named constants, and keeping functions short with one job, few parameters and early returns, so code can be understood without running it.",
+            "es": "Elegir nombres que digan qué es un valor o qué hace una función (`days_late`, `late_fee`), reemplazar los números mágicos por constantes con nombre y mantener las funciones cortas, con una sola tarea, pocos parámetros y retornos tempranos, para que el código se entienda sin ejecutarlo."
+          }
+        },
+        {
+          "term": {
+            "en": "Refactoring",
+            "es": "Refactorización"
+          },
+          "definition": {
+            "en": "Changing the internal structure of code without changing what it does, in small safe steps such as rename, extract function or introduce a constant. Characterization tests that record today's behaviour are written first, and run after every step to prove nothing changed.",
+            "es": "Cambiar la estructura interna del código sin cambiar lo que hace, en pasos pequeños y seguros como renombrar, extraer una función o introducir una constante. Primero se escriben pruebas de caracterización que registran el comportamiento actual, y se ejecutan después de cada paso para demostrar que nada cambió."
+          }
+        },
+        {
+          "term": {
+            "en": "DRY, KISS and YAGNI",
+            "es": "DRY, KISS y YAGNI"
+          },
+          "definition": {
+            "en": "Three rules of thumb. DRY (Don't Repeat Yourself): each piece of knowledge, such as a validation rule, lives in one place. KISS (Keep It Simple): prefer the plainest solution that works. YAGNI (You Aren't Gonna Need It): do not build features or flexibility until a real requirement asks for them.",
+            "es": "Tres reglas prácticas. DRY (No te repitas): cada pieza de conocimiento, como una regla de validación, vive en un solo lugar. KISS (Mantenlo simple): prefiere la solución más sencilla que funcione. YAGNI (No lo vas a necesitar): no construyas funciones ni flexibilidad hasta que un requisito real las pida."
+          }
+        },
+        {
+          "term": {
+            "en": "SOLID Principles",
+            "es": "Principios SOLID"
+          },
+          "definition": {
+            "en": "Five object-oriented design guidelines: Single responsibility (one reason to change), Open/closed (extend behaviour without editing existing code), Liskov substitution (subtypes must work wherever the base type does), Interface segregation (small, focused interfaces) and Dependency inversion (high-level code depends on abstractions, and concrete details are passed in).",
+            "es": "Cinco pautas de diseño orientado a objetos: responsabilidad única (un solo motivo para cambiar), abierto/cerrado (extender el comportamiento sin editar código existente), sustitución de Liskov (los subtipos deben funcionar donde funcione el tipo base), segregación de interfaces (interfaces pequeñas y enfocadas) e inversión de dependencias (el código de alto nivel depende de abstracciones, y los detalles concretos se pasan desde afuera)."
+          }
+        },
+        {
+          "term": {
+            "en": "Design Patterns",
+            "es": "Patrones de diseño"
+          },
+          "definition": {
+            "en": "Named, reusable solutions to recurring design problems. Strategy makes an algorithm interchangeable behind one call; observer lets subscribers react to events without the publisher knowing them; factory centralises the decision of which class to create. In Python many patterns are just functions stored in dicts.",
+            "es": "Soluciones reutilizables y con nombre para problemas de diseño que se repiten. Strategy hace intercambiable un algoritmo detrás de una misma llamada; observer permite que los suscriptores reaccionen a eventos sin que quien publica los conozca; factory centraliza la decisión de qué clase crear. En Python muchos patrones son simplemente funciones guardadas en diccionarios."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Refactoring.com: catalog of refactorings (Martin Fowler)",
+            "es": "Refactoring.com: catálogo de refactorizaciones de Martin Fowler (en inglés)"
+          },
+          "url": "https://refactoring.com/catalog/"
+        },
+        {
+          "label": {
+            "en": "PEP 8: naming conventions",
+            "es": "PEP 8: convenciones de nombres (en inglés)"
+          },
+          "url": "https://peps.python.org/pep-0008/#naming-conventions"
+        },
+        {
+          "label": {
+            "en": "Python docs: abc — Abstract Base Classes",
+            "es": "Documentación de Python: abc, clases base abstractas"
+          },
+          "url": "https://docs.python.org/3/library/abc.html"
+        },
+        {
+          "label": {
+            "en": "Refactoring.Guru: design patterns catalog",
+            "es": "Refactoring.Guru: catálogo de patrones de diseño"
+          },
+          "url": "https://refactoring.guru/design-patterns/catalog"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which name is best for a function that returns the fee for returning a book late?",
+            "es": "¿Qué nombre es mejor para una función que devuelve el cargo por devolver tarde un libro?"
+          },
+          "options": {
+            "en": [
+              "`calc`",
+              "`do_it`",
+              "`late_fee`",
+              "`f2`"
+            ],
+            "es": [
+              "`calc`",
+              "`do_it`",
+              "`late_fee`",
+              "`f2`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A name should say what the function returns or does. `late_fee(days_late, ...)` reads like the rule itself; the others force the reader to open the function.",
+            "es": "Un nombre debe decir qué devuelve o hace la función. `late_fee(days_late, ...)` se lee como la regla misma; los demás obligan a quien lee a abrir la función."
+          }
+        },
+        {
+          "question": {
+            "en": "What must stay the same during a refactoring?",
+            "es": "¿Qué debe mantenerse igual durante una refactorización?"
+          },
+          "options": {
+            "en": [
+              "The number of lines",
+              "The function names",
+              "The observable behaviour",
+              "The file structure"
+            ],
+            "es": [
+              "La cantidad de líneas",
+              "Los nombres de las funciones",
+              "El comportamiento observable",
+              "La estructura de archivos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Refactoring changes structure (names, functions, files) but not what the code does. Tests that pass before and after are the proof.",
+            "es": "Refactorizar cambia la estructura (nombres, funciones, archivos), pero no lo que hace el código. Las pruebas que pasan antes y después son la evidencia."
+          }
+        },
+        {
+          "question": {
+            "en": "The same email-validation `if` is copied into three functions, and one copy has a bug. Which principle does fixing this apply?",
+            "es": "El mismo `if` de validación de correo está copiado en tres funciones, y una copia tiene un error. ¿Qué principio aplica al corregir esto?"
+          },
+          "options": {
+            "en": [
+              "YAGNI",
+              "DRY",
+              "KISS",
+              "Liskov substitution"
+            ],
+            "es": [
+              "YAGNI",
+              "DRY",
+              "KISS",
+              "Sustitución de Liskov"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Don't Repeat Yourself: the rule should live in one function. Copies drift apart, which is exactly how one of them ended up with a bug.",
+            "es": "No te repitas: la regla debe vivir en una sola función. Las copias se van separando con el tiempo, y así fue como una de ellas terminó con un error."
+          }
+        },
+        {
+          "question": {
+            "en": "You need to support a new shipping method. With the open/closed principle, what do you do?",
+            "es": "Necesitas aceptar un método de envío nuevo. Con el principio abierto/cerrado, ¿qué haces?"
+          },
+          "options": {
+            "en": [
+              "Add another `elif` to the shipping function",
+              "Add a new strategy function and register it, without editing the existing ones",
+              "Copy the shipping module and change the copy",
+              "Add a global flag"
+            ],
+            "es": [
+              "Agregar otro `elif` a la función de envío",
+              "Agregar una nueva función strategy y registrarla, sin editar las existentes",
+              "Copiar el módulo de envío y cambiar la copia",
+              "Agregar una bandera global"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Open for extension, closed for modification: new behaviour arrives as new code plugged into an existing extension point, so tested code is not touched.",
+            "es": "Abierto a la extensión, cerrado a la modificación: el comportamiento nuevo llega como código nuevo conectado a un punto de extensión existente, así no se toca código ya probado."
+          }
+        },
+        {
+          "question": {
+            "en": "Which pattern fits \"when an order is placed, send an email, update stock and record analytics, without the order code knowing about them\"?",
+            "es": "¿Qué patrón encaja con \"cuando se hace un pedido, enviar un correo, actualizar el inventario y registrar analíticas, sin que el código del pedido los conozca\"?"
+          },
+          "options": {
+            "en": [
+              "Factory",
+              "Observer",
+              "Strategy",
+              "Singleton"
+            ],
+            "es": [
+              "Factory",
+              "Observer",
+              "Strategy",
+              "Singleton"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Observer (publish/subscribe): the order code publishes an event, and any number of subscribers react to it. Adding a fourth reaction does not touch the order code.",
+            "es": "Observer (publicar/suscribir): el código del pedido publica un evento y cualquier cantidad de suscriptores reacciona. Agregar una cuarta reacción no toca el código del pedido."
+          }
+        },
+        {
+          "question": {
+            "en": "A teammate adds a plugin system, three config options and a template engine to a function that only needs to print \"Hello, name!\". Which principle does this break?",
+            "es": "Un compañero agrega un sistema de plugins, tres opciones de configuración y un motor de plantillas a una función que solo necesita imprimir \"Hello, name!\". ¿Qué principio rompe?"
+          },
+          "options": {
+            "en": [
+              "DRY",
+              "YAGNI",
+              "Single responsibility",
+              "Dependency inversion"
+            ],
+            "es": [
+              "DRY",
+              "YAGNI",
+              "Responsabilidad única",
+              "Inversión de dependencias"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "You Aren't Gonna Need It: the flexibility serves imagined requirements, and every option is code to test, document and maintain. Add it when a real need appears.",
+            "es": "No lo vas a necesitar: esa flexibilidad sirve a requisitos imaginarios, y cada opción es código que hay que probar, documentar y mantener. Agrégala cuando aparezca una necesidad real."
+          }
+        }
+      ]
+    },
+    "se-teamwork": {
+      "minutes": 100,
+      "prerequisites": [
+        "se-design"
+      ],
+      "whyItMatters": {
+        "en": "Almost all real software is built by teams, and most project failures are not caused by bad code but by misunderstood requirements, changes that collide, reviews that never happen and deadlines nobody could have met. The practices in this module are how teams stay coordinated: they make the requirement testable, every change small and reviewable, every push checked by a machine, and every promise based on what the team has actually delivered before.",
+        "es": "Casi todo el software real lo construyen equipos, y la mayoría de los proyectos que fracasan no lo hacen por mal código, sino por requisitos mal entendidos, cambios que chocan entre sí, revisiones que nunca ocurren y plazos que nadie podía cumplir. Las prácticas de este módulo son la forma en que los equipos se mantienen coordinados: hacen que el requisito se pueda probar, que cada cambio sea pequeño y revisable, que una máquina revise cada push y que cada promesa se base en lo que el equipo realmente entregó antes."
+      },
+      "objectives": {
+        "en": [
+          "Write user stories in the \"As a ..., I want ..., so that ...\" form with Given/When/Then acceptance criteria, and turn each criterion into a test.",
+          "Use a feature-branch and pull-request workflow, write Conventional Commit messages, and decide the next semantic version from the commits.",
+          "Review code with a checklist, label comments by importance, and give feedback that is specific, kind and actionable.",
+          "Explain what a continuous integration pipeline does and build a small one that runs lint and test steps in order and stops at the first failure.",
+          "Estimate with story points, compute velocity from past sprints, forecast the remaining work as a range and read a burndown chart."
+        ],
+        "es": [
+          "Escribir historias de usuario con la forma \"Como ..., quiero ..., para ...\" con criterios de aceptación Dado/Cuando/Entonces, y convertir cada criterio en una prueba.",
+          "Usar un flujo de ramas de funcionalidad y pull requests, escribir mensajes de commit con Conventional Commits y decidir la siguiente versión semántica a partir de los commits.",
+          "Revisar código con una lista de comprobación, etiquetar los comentarios según su importancia y dar retroalimentación concreta, amable y accionable.",
+          "Explicar qué hace un pipeline de integración continua y construir uno pequeño que ejecute pasos de lint y de pruebas en orden y se detenga en el primer fallo.",
+          "Estimar con puntos de historia, calcular la velocidad a partir de sprints anteriores, pronosticar el trabajo pendiente como un rango y leer una gráfica de burndown."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Branches, commits and merges with Git (Git Basics, Branching and Merging)",
+          "Writing unit tests with unittest (Testing Your Code)"
+        ],
+        "es": [
+          "Ramas, commits y fusiones con Git (Fundamentos de Git, Ramas y fusiones)",
+          "Escribir pruebas unitarias con unittest (Probar tu código)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A user story says who wants what and why; acceptance criteria make it testable. If a criterion cannot be turned into a test, it is not clear enough yet.",
+          "Work on short-lived branches, open small pull requests, and write commit subjects like `fix(cart): round tax to cents`. Semantic versioning turns those commits into MAJOR.MINOR.PATCH.",
+          "Automate what a machine can check (formatting, leftover prints, secrets, tests) so human reviewers can focus on design, correctness and clarity.",
+          "Continuous integration runs the same pipeline on every push; a red build blocks the merge, so problems are found minutes after they are made, not weeks later.",
+          "Estimates are forecasts, not promises: use the team's measured velocity, give a range, and update the plan as the burndown shows reality."
+        ],
+        "es": [
+          "Una historia de usuario dice quién quiere qué y para qué; los criterios de aceptación la vuelven comprobable. Si un criterio no se puede convertir en una prueba, todavía no es lo bastante claro.",
+          "Trabaja en ramas de vida corta, abre pull requests pequeños y escribe asuntos de commit como `fix(cart): round tax to cents`. El versionado semántico convierte esos commits en MAJOR.MINOR.PATCH.",
+          "Automatiza lo que una máquina puede revisar (formato, prints olvidados, secretos, pruebas) para que quienes revisan se concentren en el diseño, la corrección y la claridad.",
+          "La integración continua ejecuta el mismo pipeline en cada push; una compilación en rojo bloquea la fusión, así los problemas se encuentran minutos después de cometerlos y no semanas después.",
+          "Las estimaciones son pronósticos, no promesas: usa la velocidad medida del equipo, da un rango y actualiza el plan a medida que el burndown muestra la realidad."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Vague requirements such as \"make it fast and easy\" that nobody can test, so the team discovers what was really wanted only after building it.",
+          "Huge pull requests with dozens of files: reviewers skim them, approve them and miss the bugs. Small PRs get real reviews.",
+          "Review comments like \"this is wrong\" with no reason or suggestion, which hurt the author and do not help them fix anything.",
+          "Treating story points as hours or as a promise, or comparing velocity between teams, which turns a planning tool into pressure and inflated estimates."
+        ],
+        "es": [
+          "Requisitos vagos como \"hazlo rápido y fácil\" que nadie puede probar, de modo que el equipo descubre qué se quería en realidad solo después de construirlo.",
+          "Pull requests enormes con decenas de archivos: quienes revisan los leen por encima, los aprueban y no ven los errores. Los PR pequeños reciben revisiones de verdad.",
+          "Comentarios de revisión como \"esto está mal\", sin motivo ni sugerencia, que lastiman a quien escribió el código y no lo ayudan a corregir nada.",
+          "Tratar los puntos de historia como horas o como una promesa, o comparar la velocidad entre equipos, lo que convierte una herramienta de planificación en presión y en estimaciones infladas."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: rewrite three commit messages from one of your own repositories in Conventional Commits form, and say which version bump each would cause.",
+          "Core: write a user story with four Given/When/Then criteria for a feature of an app you use, then write one `unittest` test per criterion against a small function.",
+          "Core: extend the CI pipeline example with a \"format\" step and a \"coverage\" step that fails when fewer than 80% of the functions have a test, and check that it stops at the first failure.",
+          "Stretch: given the points completed in your last five sprints and a backlog, print the velocity, a best/likely/worst forecast in sprints, and a text burndown for a planned sprint."
+        ],
+        "es": [
+          "Calentamiento: reescribe tres mensajes de commit de uno de tus repositorios con el formato de Conventional Commits, y di qué cambio de versión provocaría cada uno.",
+          "Núcleo: escribe una historia de usuario con cuatro criterios Dado/Cuando/Entonces para una función de una app que uses, y luego escribe una prueba de `unittest` por criterio contra una función pequeña.",
+          "Núcleo: amplía el ejemplo del pipeline de CI con un paso de \"formato\" y un paso de \"cobertura\" que falle cuando menos del 80% de las funciones tengan prueba, y comprueba que se detiene en el primer fallo.",
+          "Extensión: con los puntos completados en tus últimos cinco sprints y un backlog, imprime la velocidad, un pronóstico optimista/probable/pesimista en sprints y un burndown en texto para un sprint planificado."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Rewrite the requirement \"search should work well\" as a user story with two acceptance criteria that could be tested.",
+          "Since version 3.4.1 the team merged one `fix:` commit and one `feat!:` commit. What is the next version, and why?",
+          "Why does a CI pipeline stop at the first failing step instead of running every step and reporting all the results?",
+          "A team completed 18, 26 and 22 points in its last three sprints and has 90 points left. What would you tell a manager who asks \"when will it be done?\""
+        ],
+        "es": [
+          "Reescribe el requisito \"la búsqueda debe funcionar bien\" como una historia de usuario con dos criterios de aceptación que se puedan probar.",
+          "Desde la versión 3.4.1 el equipo fusionó un commit `fix:` y un commit `feat!:`. ¿Cuál es la siguiente versión y por qué?",
+          "¿Por qué un pipeline de CI se detiene en el primer paso que falla en vez de ejecutar todos los pasos e informar todos los resultados?",
+          "Un equipo completó 18, 26 y 22 puntos en sus últimos tres sprints y le quedan 90 puntos. ¿Qué le dirías a una gerente que pregunta \"¿cuándo va a estar listo?\""
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Requirements and User Stories",
+            "es": "Requisitos e historias de usuario"
+          },
+          "definition": {
+            "en": "A user story describes a requirement from the user's side: \"As a <role>, I want <goal>, so that <benefit>\". Acceptance criteria, often written as Given/When/Then, define exactly when the story is done, and each one can become an automated acceptance test.",
+            "es": "Una historia de usuario describe un requisito desde el lado de quien usa el sistema: \"Como <rol>, quiero <objetivo>, para <beneficio>\". Los criterios de aceptación, a menudo escritos como Dado/Cuando/Entonces, definen exactamente cuándo está terminada la historia, y cada uno puede convertirse en una prueba de aceptación automática."
+          }
+        },
+        {
+          "term": {
+            "en": "Version Control Workflow",
+            "es": "Flujo de trabajo con control de versiones"
+          },
+          "definition": {
+            "en": "How a team shares changes with Git: each change is made on a short-lived branch (`feature/password-reset`), described by clear commit messages (for example Conventional Commits: `type(scope): summary`), and merged into `main` through a reviewed pull request. Semantic versioning (MAJOR.MINOR.PATCH) then labels releases: breaking change, new feature or bug fix.",
+            "es": "Cómo un equipo comparte cambios con Git: cada cambio se hace en una rama de vida corta (`feature/password-reset`), se describe con mensajes de commit claros (por ejemplo, Conventional Commits: `tipo(alcance): resumen`) y se fusiona en `main` mediante un pull request revisado. Luego el versionado semántico (MAJOR.MINOR.PATCH) etiqueta las versiones: cambio incompatible, función nueva o corrección de errores."
+          }
+        },
+        {
+          "term": {
+            "en": "Code Review",
+            "es": "Revisión de código"
+          },
+          "definition": {
+            "en": "Another developer reads a change before it is merged, looking for bugs, unclear code, missing tests and design problems. Good reviews use a checklist, let tools catch mechanical issues, keep pull requests small, and phrase comments as specific, kind suggestions labelled by importance (blocking, question, suggestion, nit).",
+            "es": "Otra persona desarrolladora lee un cambio antes de que se fusione, buscando errores, código poco claro, pruebas que faltan y problemas de diseño. Las buenas revisiones usan una lista de comprobación, dejan que las herramientas atrapen los problemas mecánicos, mantienen pequeños los pull requests y redactan los comentarios como sugerencias concretas y amables, etiquetadas por importancia (blocking, question, suggestion, nit)."
+          }
+        },
+        {
+          "term": {
+            "en": "Continuous Integration",
+            "es": "Integración continua"
+          },
+          "definition": {
+            "en": "The practice of merging small changes often and having a server run the same automated pipeline on every push: install, lint, test, build. Steps run in order and the pipeline stops at the first failure, marking the commit red and blocking the merge until it is fixed.",
+            "es": "La práctica de fusionar cambios pequeños con frecuencia y hacer que un servidor ejecute el mismo pipeline automatizado en cada push: instalar, lint, pruebas, compilación. Los pasos se ejecutan en orden y el pipeline se detiene en el primer fallo, marcando el commit en rojo y bloqueando la fusión hasta que se corrija."
+          }
+        },
+        {
+          "term": {
+            "en": "Estimating and Planning",
+            "es": "Estimación y planificación"
+          },
+          "definition": {
+            "en": "Teams estimate the relative size of stories in story points (often 1, 2, 3, 5, 8, 13), measure velocity as the points actually finished per sprint, and forecast how many sprints the backlog needs. A burndown chart plots the work remaining each day against an ideal straight line, showing early whether the sprint is on track.",
+            "es": "Los equipos estiman el tamaño relativo de las historias en puntos de historia (a menudo 1, 2, 3, 5, 8, 13), miden la velocidad como los puntos realmente terminados por sprint y pronostican cuántos sprints necesita el backlog. Una gráfica de burndown muestra el trabajo pendiente de cada día frente a una línea recta ideal, y deja ver temprano si el sprint va bien encaminado."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Conventional Commits 1.0.0 specification",
+            "es": "Especificación de Conventional Commits 1.0.0 (en español)"
+          },
+          "url": "https://www.conventionalcommits.org/es/v1.0.0/"
+        },
+        {
+          "label": {
+            "en": "Semantic Versioning 2.0.0",
+            "es": "Versionado Semántico 2.0.0 (en español)"
+          },
+          "url": "https://semver.org/lang/es/"
+        },
+        {
+          "label": {
+            "en": "Google Engineering Practices: How to do a code review",
+            "es": "Prácticas de ingeniería de Google: cómo hacer una revisión de código (en inglés)"
+          },
+          "url": "https://google.github.io/eng-practices/review/reviewer/"
+        },
+        {
+          "label": {
+            "en": "Martin Fowler: Continuous Integration",
+            "es": "Martin Fowler: integración continua (en inglés)"
+          },
+          "url": "https://martinfowler.com/articles/continuousIntegration.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which acceptance criterion is testable?",
+            "es": "¿Qué criterio de aceptación se puede probar?"
+          },
+          "options": {
+            "en": [
+              "The checkout should be user-friendly",
+              "Given an order of exactly $50, when it is placed, then shipping is $0",
+              "Shipping should be cheap",
+              "The page should feel fast"
+            ],
+            "es": [
+              "El pago debe ser fácil de usar",
+              "Dado un pedido de exactamente $50, cuando se realiza, entonces el envío cuesta $0",
+              "El envío debe ser barato",
+              "La página debe sentirse rápida"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It names a concrete situation, an action and an observable result, so it maps directly to a test. The others need questions answered before anyone can check them.",
+            "es": "Nombra una situación concreta, una acción y un resultado observable, así que se traduce directamente en una prueba. Los demás necesitan respuestas a varias preguntas antes de que alguien pueda revisarlos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which commit message follows Conventional Commits?",
+            "es": "¿Qué mensaje de commit sigue Conventional Commits?"
+          },
+          "options": {
+            "en": [
+              "`Fixed stuff`",
+              "`fix(auth): expire reset links after 30 minutes`",
+              "`update`",
+              "`WIP!!!`"
+            ],
+            "es": [
+              "`Fixed stuff`",
+              "`fix(auth): expire reset links after 30 minutes`",
+              "`update`",
+              "`WIP!!!`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It has a type (`fix`), an optional scope (`auth`) and an imperative summary that says what the commit does, which tools can also use to build changelogs and version numbers.",
+            "es": "Tiene un tipo (`fix`), un alcance opcional (`auth`) y un resumen en imperativo que dice qué hace el commit, que las herramientas también pueden usar para generar changelogs y números de versión."
+          }
+        },
+        {
+          "question": {
+            "en": "The current version is 2.7.3. The release adds a new feature and fixes a bug, with no breaking changes. What is the next version?",
+            "es": "La versión actual es 2.7.3. La entrega agrega una función nueva y corrige un error, sin cambios incompatibles. ¿Cuál es la siguiente versión?"
+          },
+          "options": {
+            "en": [
+              "2.7.4",
+              "2.8.0",
+              "3.0.0",
+              "2.8.3"
+            ],
+            "es": [
+              "2.7.4",
+              "2.8.0",
+              "3.0.0",
+              "2.8.3"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The most important change decides: a new feature bumps MINOR and resets PATCH to 0. A breaking change would bump MAJOR; fixes alone would give 2.7.4.",
+            "es": "Decide el cambio más importante: una función nueva sube MINOR y reinicia PATCH a 0. Un cambio incompatible subiría MAJOR; solo correcciones darían 2.7.4."
+          }
+        },
+        {
+          "question": {
+            "en": "Which review comment is the most helpful?",
+            "es": "¿Qué comentario de revisión es el más útil?"
+          },
+          "options": {
+            "en": [
+              "\"This is wrong.\"",
+              "\"Why would you do it like this?\"",
+              "\"suggestion: name 50 as FREE_SHIPPING_MIN so the rule is clear where it is used\"",
+              "\"I would have written it differently.\""
+            ],
+            "es": [
+              "\"Esto está mal.\"",
+              "\"¿Por qué lo harías así?\"",
+              "\"suggestion: nombra el 50 como FREE_SHIPPING_MIN para que la regla quede clara donde se usa\"",
+              "\"Yo lo habría escrito distinto.\""
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "It is labelled, specific, explains why and proposes a concrete change. The others criticise without telling the author what to do.",
+            "es": "Está etiquetado, es concreto, explica el motivo y propone un cambio específico. Los demás critican sin decirle al autor qué hacer."
+          }
+        },
+        {
+          "question": {
+            "en": "In a CI pipeline with steps lint, test, build, the lint step fails. What should happen?",
+            "es": "En un pipeline de CI con los pasos lint, test y build, el paso de lint falla. ¿Qué debería pasar?"
+          },
+          "options": {
+            "en": [
+              "Run test and build anyway and merge if they pass",
+              "Stop, mark the commit as failed and block the merge",
+              "Skip lint next time",
+              "Merge, and fix lint later"
+            ],
+            "es": [
+              "Ejecutar test y build de todas formas y fusionar si pasan",
+              "Detenerse, marcar el commit como fallido y bloquear la fusión",
+              "Saltarse lint la próxima vez",
+              "Fusionar y corregir el lint después"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A pipeline is a gate: any failing step means the change is not ready. Stopping early gives fast feedback and saves the time of later, slower steps.",
+            "es": "Un pipeline es una barrera: cualquier paso que falla significa que el cambio no está listo. Detenerse temprano da retroalimentación rápida y ahorra el tiempo de los pasos posteriores, que son más lentos."
+          }
+        },
+        {
+          "question": {
+            "en": "A team finished 20, 24 and 22 points in its last three sprints. 110 points remain. What is a reasonable forecast?",
+            "es": "Un equipo terminó 20, 24 y 22 puntos en sus últimos tres sprints. Quedan 110 puntos. ¿Cuál es un pronóstico razonable?"
+          },
+          "options": {
+            "en": [
+              "Exactly 5 sprints, guaranteed",
+              "About 5 sprints, likely between 5 and 6",
+              "2 sprints if everyone works harder",
+              "It cannot be estimated"
+            ],
+            "es": [
+              "Exactamente 5 sprints, garantizado",
+              "Unos 5 sprints, probablemente entre 5 y 6",
+              "2 sprints si todos se esfuerzan más",
+              "No se puede estimar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Velocity is about 22, so 110 / 22 = 5, but the range of past sprints (20 to 24) gives 5 to 6. Forecasts should be ranges based on measured data, not guarantees.",
+            "es": "La velocidad es de unos 22, así que 110 / 22 = 5, pero el rango de los sprints anteriores (20 a 24) da de 5 a 6. Los pronósticos deben ser rangos basados en datos medidos, no garantías."
           }
         }
       ]

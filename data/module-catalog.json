@@ -16,7 +16,8 @@
   "data-analysis",
   "c",
   "cpp",
-  "backend"
+  "backend",
+  "software-engineering"
  ],
  "sequence": [
   "python-first-programs",
@@ -114,7 +115,11 @@
   "be-http",
   "be-rest",
   "be-data-auth",
-  "be-production"
+  "be-production",
+  "se-testing",
+  "se-debugging",
+  "se-design",
+  "se-teamwork"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -212,7 +217,11 @@
   "be-http": "backend",
   "be-rest": "backend",
   "be-data-auth": "backend",
-  "be-production": "backend"
+  "be-production": "backend",
+  "se-testing": "software-engineering",
+  "se-debugging": "software-engineering",
+  "se-design": "software-engineering",
+  "se-teamwork": "software-engineering"
  },
  "modules": [
   {
@@ -1840,6 +1849,74 @@
    "es": {
     "title": "Preparar para producción",
     "description": "Lo que convierte una API que funciona en una que puedes poner frente a usuarios reales: middleware para registros, autenticación y manejo de errores, limitación de peticiones con ventanas fijas y cubetas de fichas, caché con ETags y una caché con TTL, pruebas automáticas que llaman a tus manejadores, y despliegue con variables de entorno, validación de la configuración y chequeos de salud."
+   }
+  },
+  {
+   "id": "se-testing",
+   "title": "Testing Your Code",
+   "description": "Write tests that let you change code without fear: why automated tests pay off and how the test pyramid balances them, unit tests with Python's unittest (assertions and setUp), test-driven development step by step, edge cases and boundary values, and fakes, stubs and mocks with unittest.mock.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Why We Test",
+    "Unit Tests with unittest",
+    "Test-Driven Development",
+    "Edge Cases and Boundary Values",
+    "Test Doubles"
+   ],
+   "es": {
+    "title": "Probar tu código",
+    "description": "Escribe pruebas que te permitan cambiar el código sin miedo: por qué las pruebas automáticas valen la pena y cómo la pirámide de pruebas las equilibra, pruebas unitarias con unittest de Python (aserciones y setUp), desarrollo guiado por pruebas paso a paso, casos límite y valores frontera, y objetos falsos, stubs y mocks con unittest.mock."
+   }
+  },
+  {
+   "id": "se-debugging",
+   "title": "Debugging and Reliability",
+   "description": "Find bugs methodically and write code that fails loudly and clearly: reading tracebacks from the bottom up, reproducing, shrinking and bisecting a bug, print debugging and pdb, logging with levels, handlers and formatters, defensive programming with validation, guard clauses and assertions, and handling errors with specific and custom exceptions.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Reading Tracebacks",
+    "Debugging Strategies",
+    "Logging",
+    "Defensive Programming",
+    "Handling Errors Well"
+   ],
+   "es": {
+    "title": "Depuración y confiabilidad",
+    "description": "Encuentra errores con método y escribe código que falle de forma visible y clara: leer tracebacks de abajo hacia arriba, reproducir, reducir y bisecar un error, depurar con print y con pdb, registros con logging usando niveles, manejadores y formateadores, programación defensiva con validación, cláusulas de guarda y aserciones, y manejo de errores con excepciones específicas y personalizadas."
+   }
+  },
+  {
+   "id": "se-design",
+   "title": "Clean Code and Design",
+   "description": "Write code that other people (and future you) can read and change: clear names and small functions, refactoring safely behind tests, the DRY, KISS and YAGNI rules of thumb, the SOLID principles of single responsibility, open/closed and dependency inversion, and the strategy, observer and factory patterns in idiomatic Python.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Naming and Readable Functions",
+    "Refactoring",
+    "DRY, KISS and YAGNI",
+    "SOLID Principles",
+    "Design Patterns"
+   ],
+   "es": {
+    "title": "Código limpio y diseño",
+    "description": "Escribe código que otras personas (y tú en el futuro) puedan leer y cambiar: nombres claros y funciones pequeñas, refactorizar de forma segura con pruebas, las reglas prácticas DRY, KISS y YAGNI, los principios SOLID de responsabilidad única, abierto/cerrado e inversión de dependencias, y los patrones strategy, observer y factory en Python idiomático."
+   }
+  },
+  {
+   "id": "se-teamwork",
+   "title": "Working on a Team",
+   "description": "How professional teams turn ideas into shipped software: user stories with acceptance criteria that become tests, a branch and pull-request workflow with clear commit messages and semantic versions, code review checklists and kind, actionable feedback, continuous integration pipelines that stop at the first failure, and estimating with story points, velocity and burndown charts.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Requirements and User Stories",
+    "Version Control Workflow",
+    "Code Review",
+    "Continuous Integration",
+    "Estimating and Planning"
+   ],
+   "es": {
+    "title": "Trabajar en equipo",
+    "description": "Cómo los equipos profesionales convierten ideas en software publicado: historias de usuario con criterios de aceptación que se vuelven pruebas, un flujo de ramas y pull requests con mensajes de commit claros y versiones semánticas, listas de revisión de código y comentarios amables y accionables, pipelines de integración continua que se detienen en el primer fallo, y estimación con puntos de historia, velocidad y gráficas de burndown."
    }
   }
  ]
