@@ -21,7 +21,8 @@
   "docker",
   "machine-learning",
   "interview-prep",
-  "os"
+  "os",
+  "architecture"
  ],
  "sequence": [
   "python-first-programs",
@@ -139,7 +140,11 @@
   "os-processes",
   "os-scheduling",
   "os-concurrency",
-  "os-memory-files"
+  "os-memory-files",
+  "arch-isa",
+  "arch-datapath",
+  "arch-memory",
+  "arch-performance"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -257,7 +262,11 @@
   "os-processes": "os",
   "os-scheduling": "os",
   "os-concurrency": "os",
-  "os-memory-files": "os"
+  "os-memory-files": "os",
+  "arch-isa": "architecture",
+  "arch-datapath": "architecture",
+  "arch-memory": "architecture",
+  "arch-performance": "architecture"
  },
  "modules": [
   {
@@ -2225,6 +2234,74 @@
    "es": {
     "title": "Memoria y sistemas de archivos",
     "description": "Cómo le da el sistema operativo a cada proceso su propia memoria y mantiene seguros los archivos en el disco: espacios de direcciones y base y límite, paginación con tablas de páginas, tablas multinivel y la TLB, fallos de página y políticas de reemplazo (FIFO, LRU, óptima y la anomalía de Belady), sistemas de archivos hechos de inodos, directorios, un mapa de bits de bloques, enlaces duros y simbólicos, y la caché de páginas, el búfer con escritura diferida y el journaling que hacen la E/S rápida y resistente a caídas."
+   }
+  },
+  {
+   "id": "arch-isa",
+   "title": "Instruction Set Architecture",
+   "description": "The contract between software and hardware: what an instruction set architecture defines and how RISC and CISC designs differ, registers and byte-addressed memory with base-plus-offset addressing, fixed-width RISC-V instruction formats and how to encode and decode them bit by bit, how a C function call becomes instructions with a stack frame and a calling convention, and the performance equation (instruction count x CPI x clock time), all with deterministic Python tools and real RISC-V and x86 instructions alongside.",
+   "difficulty": "intermediate",
+   "topics": [
+    "What an ISA Is: RISC and CISC",
+    "Registers and Memory Addressing",
+    "Instruction Formats and Encoding",
+    "From C to Instructions: Calls and the Stack",
+    "The Performance Equation"
+   ],
+   "es": {
+    "title": "Arquitectura del conjunto de instrucciones",
+    "description": "El contrato entre el software y el hardware: qué define una arquitectura del conjunto de instrucciones y en qué se diferencian los diseños RISC y CISC, los registros y la memoria direccionada por bytes con direccionamiento base más desplazamiento, los formatos de instrucción de ancho fijo de RISC-V y cómo codificarlos y decodificarlos bit a bit, cómo una llamada a función en C se convierte en instrucciones con un marco de pila y una convención de llamadas, y la ecuación de rendimiento (cantidad de instrucciones x CPI x tiempo de ciclo), todo con herramientas deterministas en Python y con instrucciones reales de RISC-V y x86 al lado."
+   }
+  },
+  {
+   "id": "arch-datapath",
+   "title": "The Processor",
+   "description": "How hardware actually executes instructions: an ALU with the N, Z, C and V condition flags and the branch conditions built from them, a single-cycle RISC-V datapath traced wire by wire, the control unit that turns an opcode into control signals, pipelining into five stages and the difference between throughput and latency, and pipeline hazards (data hazards, forwarding, load-use stalls and control hazards) drawn as cycle-by-cycle pipeline diagrams by deterministic Python simulators.",
+   "difficulty": "intermediate",
+   "topics": [
+    "The ALU and Condition Flags",
+    "The Single-Cycle Datapath",
+    "Control Signals",
+    "Pipelining: Throughput and Latency",
+    "Pipeline Hazards"
+   ],
+   "es": {
+    "title": "El procesador",
+    "description": "Cómo ejecuta realmente las instrucciones el hardware: una ALU con las banderas de condición N, Z, C y V y las condiciones de salto que se construyen con ellas, una ruta de datos RISC-V de un solo ciclo rastreada cable por cable, la unidad de control que convierte un opcode en señales de control, la segmentación en cinco etapas y la diferencia entre rendimiento y latencia, y los riesgos del pipeline (riesgos de datos, adelantamiento, paradas por carga-uso y riesgos de control) dibujados como diagramas de pipeline ciclo a ciclo por simuladores deterministas en Python."
+   }
+  },
+  {
+   "id": "arch-memory",
+   "title": "The Memory Hierarchy",
+   "description": "Why memory, not arithmetic, usually limits speed and how hardware hides it: temporal and spatial locality measured on real access patterns, direct-mapped caches with tag, index and offset bits, set associativity with LRU and FIFO replacement and the three kinds of misses, write-through versus write-back and average memory access time across L1, L2 and L3, and virtual memory from the hardware side with page tables, the TLB and TLB reach, plus the row-major versus column-major traversal experiment, all with deterministic Python cache simulators.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Locality",
+    "Direct-Mapped Caches",
+    "Associativity and Replacement",
+    "Write Policies and AMAT",
+    "Virtual Memory and the TLB"
+   ],
+   "es": {
+    "title": "La jerarquía de memoria",
+    "description": "Por qué la memoria, y no la aritmética, suele limitar la velocidad y cómo la oculta el hardware: localidad temporal y espacial medida sobre patrones de acceso reales, cachés de correspondencia directa con bits de etiqueta, índice y desplazamiento, asociatividad por conjuntos con reemplazo LRU y FIFO y los tres tipos de fallos, escritura inmediata frente a escritura diferida y el tiempo medio de acceso a memoria a través de L1, L2 y L3, y la memoria virtual vista desde el hardware con tablas de páginas, la TLB y su alcance, además del experimento de recorrer una matriz por filas o por columnas, todo con simuladores de caché deterministas en Python."
+   }
+  },
+  {
+   "id": "arch-performance",
+   "title": "Performance and Parallelism",
+   "description": "How modern processors go beyond one instruction per cycle and how to measure the result honestly: branch prediction with 1-bit and 2-bit saturating counters and the cost of a misprediction, instruction-level parallelism with superscalar issue and the idea of out-of-order execution, multicore processors with MESI cache coherence and false sharing, SIMD vector instructions and GPU warps with branch divergence, and measuring performance with benchmarks, geometric means and Amdahl's and Gustafson's laws, all through deterministic Python models.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Branch Prediction",
+    "Instruction-Level Parallelism",
+    "Multicore and Cache Coherence",
+    "SIMD and GPUs",
+    "Measuring Performance"
+   ],
+   "es": {
+    "title": "Rendimiento y paralelismo",
+    "description": "Cómo van los procesadores modernos más allá de una instrucción por ciclo y cómo medir el resultado con honestidad: predicción de saltos con contadores saturados de 1 y 2 bits y el costo de una predicción fallida, paralelismo a nivel de instrucción con emisión superescalar y la idea de la ejecución fuera de orden, procesadores multinúcleo con coherencia de caché MESI y falso compartimiento, instrucciones vectoriales SIMD y warps de GPU con divergencia de saltos, y la medición del rendimiento con benchmarks, medias geométricas y las leyes de Amdahl y Gustafson, todo con modelos deterministas en Python."
    }
   }
  ]

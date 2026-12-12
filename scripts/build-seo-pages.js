@@ -54,7 +54,8 @@ const CATEGORY_ROUTE_MAP = {
     docker: '/docker',
     'machine-learning': '/machine-learning',
     'interview-prep': '/interview-prep',
-    os: '/operating-systems'
+    os: '/operating-systems',
+    architecture: '/computer-architecture'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -80,7 +81,8 @@ const CATEGORY_LABEL_MAP = {
     docker: 'Docker & Deployment',
     'machine-learning': 'Machine Learning',
     'interview-prep': 'Coding Interview Prep',
-    os: 'Operating Systems'
+    os: 'Operating Systems',
+    architecture: 'Computer Architecture'
 };
 
 const ROUTE_PAGES = [
@@ -308,6 +310,15 @@ const ROUTE_PAGES = [
         heading: 'Operating Systems',
         lead: 'What the kernel does, one simulator at a time.',
         moduleCategory: 'os'
+    },
+    {
+        route: '/computer-architecture',
+        filename: 'computer-architecture.html',
+        title: 'Computer Architecture | CS Course Atlas',
+        description: 'Learn computer architecture through runnable Python simulators: instruction set architecture, RISC vs CISC, RISC-V instruction encoding, calls and stack frames, the performance equation, the ALU and flags, single-cycle datapath and control, 5-stage pipelining with hazards, forwarding and stalls, caches (direct-mapped, set-associative, LRU, write-back, AMAT), virtual memory and the TLB, branch prediction, out-of-order execution, MESI cache coherence, SIMD and GPUs, and Amdahl\'s law.',
+        heading: 'Computer Architecture',
+        lead: 'How hardware runs your code, one simulator at a time.',
+        moduleCategory: 'architecture'
     },
     {
         route: '/flashcards',
@@ -574,7 +585,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

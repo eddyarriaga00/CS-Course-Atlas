@@ -814,6 +814,30 @@ window.COURSE_CURRICULUM = {
           "os-memory-files"
         ]
       }
+    ],
+    "architecture": [
+      {
+        "id": "arch-instructions",
+        "title": {
+          "en": "Instructions and the Processor",
+          "es": "Instrucciones y el procesador"
+        },
+        "modules": [
+          "arch-isa",
+          "arch-datapath"
+        ]
+      },
+      {
+        "id": "arch-systems",
+        "title": {
+          "en": "Memory and Parallelism",
+          "es": "Memoria y paralelismo"
+        },
+        "modules": [
+          "arch-memory",
+          "arch-performance"
+        ]
+      }
     ]
   },
   "modules": {
@@ -35834,6 +35858,1305 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "A committed transaction is complete in the log, so it is replayed. Transactions without a commit record are discarded, so the file system sees either all of an update or none of it.",
             "es": "Una transacción confirmada está completa en el registro, así que se vuelve a aplicar. Las transacciones sin registro de confirmación se descartan, así que el sistema de archivos ve una actualización completa o nada de ella."
+          }
+        }
+      ]
+    },
+    "arch-isa": {
+      "minutes": 110,
+      "prerequisites": [
+        "hcw-hardware",
+        "c-pointers"
+      ],
+      "whyItMatters": {
+        "en": "In How Computers Work you built a tiny CPU whose instructions were Python tuples. Real processors agree with software on a precise contract: the instruction set architecture. It says which registers exist, how memory is addressed, exactly which bits mean `add x5, x6, x7`, and how functions pass arguments. Compilers, debuggers, operating systems and every security exploit are written against that contract. Knowing it lets you read a disassembly, understand why a C pointer bug crashes the way it does, and reason about speed with the one equation every architect uses: time = instructions x cycles per instruction x clock period.",
+        "es": "En Cómo funcionan las computadoras construiste una CPU diminuta cuyas instrucciones eran tuplas de Python. Los procesadores reales acuerdan con el software un contrato preciso: la arquitectura del conjunto de instrucciones. Define qué registros existen, cómo se direcciona la memoria, qué bits exactos significan `add x5, x6, x7` y cómo las funciones reciben sus argumentos. Los compiladores, los depuradores, los sistemas operativos y cualquier exploit de seguridad se escriben contra ese contrato. Conocerlo te permite leer un desensamblado, entender por qué un error de punteros en C falla como falla y razonar sobre la velocidad con la ecuación que usa todo arquitecto: tiempo = instrucciones x ciclos por instrucción x periodo de reloj."
+      },
+      "objectives": {
+        "en": [
+          "Explain what an ISA specifies and compare RISC and CISC design choices with concrete RISC-V and x86 instructions.",
+          "Use registers, little-endian byte addressing and base-plus-offset addressing to compute the address of an array element or struct field.",
+          "Encode and decode RV32I R-, I- and S-type instructions by hand and with bit operations.",
+          "Trace a C function call through the calling convention: argument registers, the return address and the stack frame.",
+          "Apply the performance equation to compare designs and explain why MIPS and clock rate alone mislead."
+        ],
+        "es": [
+          "Explicar qué especifica una ISA y comparar las decisiones de diseño RISC y CISC con instrucciones concretas de RISC-V y x86.",
+          "Usar registros, direccionamiento por bytes little-endian y direccionamiento base más desplazamiento para calcular la dirección de un elemento de arreglo o de un campo de struct.",
+          "Codificar y decodificar a mano y con operaciones de bits instrucciones RV32I de tipo R, I y S.",
+          "Rastrear una llamada a función en C a través de la convención de llamadas: registros de argumentos, dirección de retorno y marco de pila.",
+          "Aplicar la ecuación de rendimiento para comparar diseños y explicar por qué los MIPS o la frecuencia de reloj por sí solos engañan."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Binary, hexadecimal and two's complement (How Computers Work: Bits and Numbers)",
+          "Logic gates, the fetch-decode-execute cycle and a toy CPU (How Computers Work: The Hardware)",
+          "Pointers, arrays and function calls in C (C Programming: Pointers)"
+        ],
+        "es": [
+          "Binario, hexadecimal y complemento a dos (Cómo funcionan las computadoras: Bits y números)",
+          "Compuertas lógicas, el ciclo de búsqueda-decodificación-ejecución y una CPU de juguete (Cómo funcionan las computadoras: El hardware)",
+          "Punteros, arreglos y llamadas a funciones en C (Programación en C: Punteros)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The ISA is the visible contract: registers, instructions, encodings, addressing and memory model. Many different chips (microarchitectures) implement the same ISA.",
+          "RISC uses few, simple, fixed-length instructions and touches memory only with loads and stores; CISC packs more work and memory operands into variable-length instructions. Modern x86 cores translate to RISC-like micro-ops internally.",
+          "RISC-V has 32 registers with x0 hard-wired to zero, byte-addressed little-endian memory and one data addressing mode: register + 12-bit signed offset.",
+          "Every RV32I instruction is 32 bits; opcode, rd, rs1 and rs2 sit in the same positions in every format so decoding and register reads can start immediately.",
+          "CPU time = IC x CPI x clock period. A change that improves one factor often worsens another, so only total execution time settles a comparison."
+        ],
+        "es": [
+          "La ISA es el contrato visible: registros, instrucciones, codificaciones, direccionamiento y modelo de memoria. Muchos chips distintos (microarquitecturas) implementan la misma ISA.",
+          "RISC usa pocas instrucciones, simples y de largo fijo, y solo accede a memoria con cargas y almacenamientos; CISC mete más trabajo y operandos en memoria en instrucciones de largo variable. Los núcleos x86 modernos las traducen internamente a microoperaciones parecidas a RISC.",
+          "RISC-V tiene 32 registros con x0 fijo en cero, memoria direccionada por bytes en little-endian y un solo modo de direccionamiento de datos: registro + desplazamiento con signo de 12 bits.",
+          "Toda instrucción RV32I mide 32 bits; opcode, rd, rs1 y rs2 están en la misma posición en todos los formatos, así que la decodificación y la lectura de registros pueden empezar de inmediato.",
+          "Tiempo de CPU = IC x CPI x periodo de reloj. Un cambio que mejora un factor suele empeorar otro, así que solo el tiempo total de ejecución decide una comparación."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Treating instruction count as speed. One x86 instruction with a memory operand may do as much work as five RISC-V instructions; count cycles and time, not lines of assembly.",
+          "Forgetting that memory is byte-addressed: `a[i]` for 4-byte ints is at `base + 4*i`, so the loop pointer advances by 4, not by 1.",
+          "Reading an immediate field without sign extension. The 12 bits `0xFFD` mean -3, not 4093; the top bit of the field is the sign.",
+          "Not saving `ra` (or other callee-saved registers) before a nested call, so the inner `jal` overwrites the return address and the function returns to the wrong place."
+        ],
+        "es": [
+          "Confundir cantidad de instrucciones con velocidad. Una instrucción x86 con un operando en memoria puede hacer tanto trabajo como cinco instrucciones RISC-V; cuenta ciclos y tiempo, no líneas de ensamblador.",
+          "Olvidar que la memoria se direcciona por bytes: `a[i]` con enteros de 4 bytes está en `base + 4*i`, así que el puntero del ciclo avanza de 4 en 4, no de 1 en 1.",
+          "Leer un campo inmediato sin extender el signo. Los 12 bits `0xFFD` significan -3, no 4093; el bit más alto del campo es el signo.",
+          "No guardar `ra` (ni los demás registros que preserva la función llamada) antes de una llamada anidada, de modo que el `jal` interno sobrescribe la dirección de retorno y la función vuelve al lugar equivocado."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: encode `sub x10, x11, x12` and `addi x1, x0, 100` by hand, then check your hex with the encoder in the Instruction Formats example.",
+          "Core: add the `and`, `or` and `beq` instructions to the main program's assembler and decoder, and write a loop that counts how many array elements are odd.",
+          "Core: change the CPI table in the main program to model a machine where loads take 2 cycles, and recompute CPI and CPU time for the same program.",
+          "Stretch: compile `int sum(int *a, int n)` with `gcc -O1 -S` for x86-64 (or use Compiler Explorer with a RISC-V target) and match each instruction to a line of the C code."
+        ],
+        "es": [
+          "Calentamiento: codifica a mano `sub x10, x11, x12` y `addi x1, x0, 100`, y luego comprueba tu hexadecimal con el codificador del ejemplo de formatos de instrucción.",
+          "Núcleo: agrega las instrucciones `and`, `or` y `beq` al ensamblador y al decodificador del programa principal, y escribe un ciclo que cuente cuántos elementos del arreglo son impares.",
+          "Núcleo: cambia la tabla de CPI del programa principal para modelar una máquina en la que las cargas tardan 2 ciclos, y recalcula el CPI y el tiempo de CPU para el mismo programa.",
+          "Reto: compila `int sum(int *a, int n)` con `gcc -O1 -S` para x86-64 (o usa Compiler Explorer con destino RISC-V) y relaciona cada instrucción con una línea del código en C."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why can two processors from different companies run the same compiled RISC-V binary, even though their circuits are completely different?",
+          "In RISC-V, why does `lw x5, 2048(x6)` not exist as a single instruction, and what does a compiler emit instead?",
+          "A new design halves the clock period but raises CPI from 1.2 to 2.0 on the same program. Is it faster?"
+        ],
+        "es": [
+          "¿Por qué dos procesadores de empresas distintas pueden ejecutar el mismo binario RISC-V compilado, aunque sus circuitos sean completamente diferentes?",
+          "En RISC-V, ¿por qué no existe `lw x5, 2048(x6)` como una sola instrucción y qué emite un compilador en su lugar?",
+          "Un diseño nuevo reduce a la mitad el periodo de reloj pero sube el CPI de 1.2 a 2.0 en el mismo programa. ¿Es más rápido?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "What an ISA Is: RISC and CISC",
+            "es": "Qué es una ISA: RISC y CISC"
+          },
+          "definition": {
+            "en": "An instruction set architecture is the programmer-visible specification of a processor: its registers, instructions, their binary encodings, addressing modes and memory model. RISC ISAs such as RISC-V and ARM use simple fixed-length instructions and a load/store design; CISC ISAs such as x86 allow variable-length instructions that combine memory access with computation.",
+            "es": "Una arquitectura del conjunto de instrucciones es la especificación de un procesador visible para el programador: sus registros, instrucciones, codificaciones binarias, modos de direccionamiento y modelo de memoria. Las ISA RISC como RISC-V y ARM usan instrucciones simples de largo fijo y un diseño de carga/almacenamiento; las ISA CISC como x86 permiten instrucciones de largo variable que combinan acceso a memoria con cálculo."
+          }
+        },
+        {
+          "term": {
+            "en": "Registers and Memory Addressing",
+            "es": "Registros y direccionamiento de memoria"
+          },
+          "definition": {
+            "en": "Registers are the small set of named storage cells inside the CPU that instructions operate on (32 in RISC-V, x0 always zero). Memory is an array of bytes; a multi-byte word is stored little-endian, and loads and stores compute the address as a base register plus a signed offset.",
+            "es": "Los registros son el pequeño conjunto de celdas con nombre dentro de la CPU sobre las que operan las instrucciones (32 en RISC-V, con x0 siempre en cero). La memoria es un arreglo de bytes; una palabra de varios bytes se guarda en little-endian, y las cargas y almacenamientos calculan la dirección como un registro base más un desplazamiento con signo."
+          }
+        },
+        {
+          "term": {
+            "en": "Instruction Formats and Encoding",
+            "es": "Formatos de instrucción y codificación"
+          },
+          "definition": {
+            "en": "A format is the layout of fields inside an instruction word. RV32I uses six 32-bit formats (R, I, S, B, U, J); for example R-type is funct7 | rs2 | rs1 | funct3 | rd | opcode. Encoding packs the fields with shifts and ORs; decoding extracts them with shifts and masks and sign-extends immediates.",
+            "es": "Un formato es la distribución de campos dentro de una palabra de instrucción. RV32I usa seis formatos de 32 bits (R, I, S, B, U, J); por ejemplo, el tipo R es funct7 | rs2 | rs1 | funct3 | rd | opcode. Codificar es empaquetar los campos con desplazamientos y OR; decodificar es extraerlos con desplazamientos y máscaras, extendiendo el signo de los inmediatos."
+          }
+        },
+        {
+          "term": {
+            "en": "From C to Instructions: Calls and the Stack",
+            "es": "De C a instrucciones: llamadas y la pila"
+          },
+          "definition": {
+            "en": "A compiler turns a call into instructions that follow a calling convention: arguments in a0-a7, the return value in a0, `jal` saving the return address in ra, and a stack frame created by moving sp down to hold saved registers and locals. Each active call has its own frame, which is how recursion works.",
+            "es": "Un compilador convierte una llamada en instrucciones que siguen una convención de llamadas: los argumentos en a0-a7, el valor de retorno en a0, `jal` guardando la dirección de retorno en ra y un marco de pila creado al bajar sp para guardar registros y variables locales. Cada llamada activa tiene su propio marco, y así funciona la recursión."
+          }
+        },
+        {
+          "term": {
+            "en": "The Performance Equation",
+            "es": "La ecuación de rendimiento"
+          },
+          "definition": {
+            "en": "CPU time = instruction count x cycles per instruction (CPI) x clock cycle time. The ISA and compiler mostly set the instruction count, the microarchitecture sets CPI and, together with the circuit technology, the clock. Average CPI is the frequency-weighted sum of each instruction class's cycles.",
+            "es": "Tiempo de CPU = cantidad de instrucciones x ciclos por instrucción (CPI) x tiempo de ciclo de reloj. La ISA y el compilador fijan sobre todo la cantidad de instrucciones; la microarquitectura fija el CPI y, junto con la tecnología de los circuitos, el reloj. El CPI promedio es la suma de los ciclos de cada clase de instrucción ponderada por su frecuencia."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "The RISC-V Instruction Set Manual, Volume I: Unprivileged ISA",
+            "es": "Manual del conjunto de instrucciones RISC-V, volumen I: ISA no privilegiada (en inglés)"
+          },
+          "url": "https://riscv.org/specifications/ratified/"
+        },
+        {
+          "label": {
+            "en": "RISC-V calling convention (psABI)",
+            "es": "Convención de llamadas de RISC-V (psABI, en inglés)"
+          },
+          "url": "https://github.com/riscv-non-isa/riscv-elf-psabi-doc"
+        },
+        {
+          "label": {
+            "en": "Compiler Explorer: see the instructions your C code compiles to",
+            "es": "Compiler Explorer: mira las instrucciones en que se compila tu código C"
+          },
+          "url": "https://godbolt.org/"
+        },
+        {
+          "label": {
+            "en": "MIT 6.004 Computation Structures (OpenCourseWare)",
+            "es": "MIT 6.004 Computation Structures (OpenCourseWare, en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which statement best describes the difference between an ISA and a microarchitecture?",
+            "es": "¿Qué frase describe mejor la diferencia entre una ISA y una microarquitectura?"
+          },
+          "options": {
+            "en": [
+              "The ISA is the contract software sees; the microarchitecture is one way of building hardware that honours it",
+              "The ISA is the circuit layout; the microarchitecture is the instruction list",
+              "They are two names for the same thing",
+              "The ISA is chosen by the compiler at build time"
+            ],
+            "es": [
+              "La ISA es el contrato que ve el software; la microarquitectura es una forma de construir hardware que lo cumple",
+              "La ISA es el diseño de los circuitos; la microarquitectura es la lista de instrucciones",
+              "Son dos nombres para lo mismo",
+              "La ISA la elige el compilador al compilar"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Intel and AMD build very different chips that both implement x86-64, just as many vendors implement RISC-V. Software depends only on the ISA, which is why the same binary runs on all of them.",
+            "es": "Intel y AMD construyen chips muy distintos que implementan x86-64, igual que muchos fabricantes implementan RISC-V. El software depende solo de la ISA, y por eso el mismo binario corre en todos ellos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these is characteristic of a RISC load/store ISA?",
+            "es": "¿Cuál de estas es una característica de una ISA RISC de carga/almacenamiento?"
+          },
+          "options": {
+            "en": [
+              "Arithmetic instructions can take operands directly from memory",
+              "Only load and store instructions access memory; arithmetic works on registers",
+              "Instructions are between 1 and 15 bytes long",
+              "There are no general-purpose registers"
+            ],
+            "es": [
+              "Las instrucciones aritméticas pueden tomar operandos directamente de memoria",
+              "Solo las instrucciones de carga y almacenamiento acceden a memoria; la aritmética trabaja con registros",
+              "Las instrucciones miden entre 1 y 15 bytes",
+              "No hay registros de propósito general"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In RISC-V, `add` only reads and writes registers; memory is reached with `lw`/`sw`. Memory operands and 1-15 byte instructions describe x86, a CISC design.",
+            "es": "En RISC-V, `add` solo lee y escribe registros; a la memoria se llega con `lw`/`sw`. Los operandos en memoria y las instrucciones de 1 a 15 bytes describen a x86, un diseño CISC."
+          }
+        },
+        {
+          "question": {
+            "en": "An int array starts at address 0x200. Where is `a[5]`?",
+            "es": "Un arreglo de int empieza en la dirección 0x200. ¿Dónde está `a[5]`?"
+          },
+          "options": {
+            "en": [
+              "0x205",
+              "0x214",
+              "0x220",
+              "0x250"
+            ],
+            "es": [
+              "0x205",
+              "0x214",
+              "0x220",
+              "0x250"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Memory is byte-addressed and an int is 4 bytes, so the address is 0x200 + 5 x 4 = 0x200 + 20 = 0x214.",
+            "es": "La memoria se direcciona por bytes y un int ocupa 4 bytes, así que la dirección es 0x200 + 5 x 4 = 0x200 + 20 = 0x214."
+          }
+        },
+        {
+          "question": {
+            "en": "In the R-type word 0x007302B3 (`add x5, x6, x7`), what is in bits 11-7?",
+            "es": "En la palabra de tipo R 0x007302B3 (`add x5, x6, x7`), ¿qué hay en los bits 11-7?"
+          },
+          "options": {
+            "en": [
+              "rs1 = 6",
+              "rd = 5",
+              "rs2 = 7",
+              "funct3 = 0"
+            ],
+            "es": [
+              "rs1 = 6",
+              "rd = 5",
+              "rs2 = 7",
+              "funct3 = 0"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Bits 6-0 are the opcode and bits 11-7 are rd. `(0x007302B3 >> 7) & 0x1F` is 5, the destination register x5.",
+            "es": "Los bits 6-0 son el opcode y los bits 11-7 son rd. `(0x007302B3 >> 7) & 0x1F` da 5, el registro destino x5."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a non-leaf function save `ra` on the stack in its prologue?",
+            "es": "¿Por qué una función que llama a otras guarda `ra` en la pila en su prólogo?"
+          },
+          "options": {
+            "en": [
+              "Because the stack is faster than registers",
+              "Because its own calls with `jal` will overwrite `ra`, and it needs the original to return",
+              "Because the operating system requires it",
+              "To pass ra as an argument to the callee"
+            ],
+            "es": [
+              "Porque la pila es más rápida que los registros",
+              "Porque sus propias llamadas con `jal` sobrescribirán `ra` y necesita el valor original para volver",
+              "Porque el sistema operativo lo exige",
+              "Para pasarle ra como argumento a la función llamada"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`jal ra, f` writes pc + 4 into ra. A function that calls another would lose its own return address, so it stores ra in its frame and reloads it before `ret`.",
+            "es": "`jal ra, f` escribe pc + 4 en ra. Una función que llama a otra perdería su propia dirección de retorno, así que guarda ra en su marco y lo recarga antes de `ret`."
+          }
+        },
+        {
+          "question": {
+            "en": "Program P runs 2 billion instructions with CPI 1.5 on a 3 GHz CPU. What is its CPU time?",
+            "es": "El programa P ejecuta 2 mil millones de instrucciones con CPI 1.5 en una CPU de 3 GHz. ¿Cuál es su tiempo de CPU?"
+          },
+          "options": {
+            "en": [
+              "0.5 s",
+              "1.0 s",
+              "2.0 s",
+              "9.0 s"
+            ],
+            "es": [
+              "0.5 s",
+              "1.0 s",
+              "2.0 s",
+              "9.0 s"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Time = IC x CPI / clock rate = 2e9 x 1.5 / 3e9 = 1.0 second.",
+            "es": "Tiempo = IC x CPI / frecuencia = 2e9 x 1.5 / 3e9 = 1.0 segundo."
+          }
+        }
+      ]
+    },
+    "arch-datapath": {
+      "minutes": 120,
+      "prerequisites": [
+        "arch-isa"
+      ],
+      "whyItMatters": {
+        "en": "The ISA says what an instruction does; this module shows how a processor does it, and why the answer shapes performance. A single-cycle design is easy to understand but its clock must fit the slowest instruction. Real CPUs overlap instructions in a pipeline, which multiplies throughput but creates hazards: an instruction may need a value that is not computed yet, or the CPU may not know which instruction comes after a branch. How hardware forwards values, stalls and flushes explains why a load followed by its use costs a cycle, why compilers reorder your code, and why the CPI from the last module is rarely 1.",
+        "es": "La ISA dice qué hace una instrucción; este módulo muestra cómo lo hace un procesador y por qué esa respuesta define el rendimiento. Un diseño de un solo ciclo es fácil de entender, pero su reloj debe alcanzar para la instrucción más lenta. Las CPU reales solapan instrucciones en un pipeline, lo que multiplica el rendimiento pero crea riesgos: una instrucción puede necesitar un valor que todavía no se calculó, o la CPU puede no saber qué instrucción viene después de un salto. Cómo el hardware adelanta valores, se detiene y descarta instrucciones explica por qué una carga seguida de su uso cuesta un ciclo, por qué los compiladores reordenan tu código y por qué el CPI del módulo anterior casi nunca es 1."
+      },
+      "objectives": {
+        "en": [
+          "Compute an ALU result and its N, Z, C and V flags, and evaluate signed and unsigned branch conditions from them.",
+          "Trace add, lw, sw and beq through a single-cycle datapath and find the critical path that sets the clock.",
+          "Derive the main control signals (RegWrite, ALUSrc, MemRead, MemWrite, MemToReg, Branch, ALUOp) for each instruction class.",
+          "Draw a 5-stage pipeline diagram and calculate pipelined speedup, distinguishing throughput from latency.",
+          "Identify data and control hazards and count the stall cycles with and without forwarding."
+        ],
+        "es": [
+          "Calcular el resultado de la ALU y sus banderas N, Z, C y V, y evaluar con ellas condiciones de salto con y sin signo.",
+          "Rastrear add, lw, sw y beq por una ruta de datos de un solo ciclo y encontrar el camino crítico que fija el reloj.",
+          "Deducir las señales de control principales (RegWrite, ALUSrc, MemRead, MemWrite, MemToReg, Branch, ALUOp) para cada clase de instrucción.",
+          "Dibujar un diagrama de pipeline de 5 etapas y calcular la aceleración, distinguiendo rendimiento de latencia.",
+          "Identificar riesgos de datos y de control y contar los ciclos de parada con y sin adelantamiento."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "RISC-V registers, instruction formats and the performance equation (Instruction Set Architecture)",
+          "Logic gates and a gate-built adder (How Computers Work: The Hardware)",
+          "Two's complement arithmetic and overflow (How Computers Work: Bits and Numbers)"
+        ],
+        "es": [
+          "Registros de RISC-V, formatos de instrucción y la ecuación de rendimiento (Arquitectura del conjunto de instrucciones)",
+          "Compuertas lógicas y un sumador hecho con compuertas (Cómo funcionan las computadoras: El hardware)",
+          "Aritmética en complemento a dos y desbordamiento (Cómo funcionan las computadoras: Bits y números)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The ALU computes and reports flags: N (negative), Z (zero), C (unsigned carry) and V (signed overflow). Signed and unsigned comparisons read different flags from the same subtraction.",
+          "A single-cycle datapath runs fetch, register read, ALU, memory and write-back in one clock, so the clock period equals the slowest path (usually lw).",
+          "The control unit is a function from opcode (plus funct3/funct7) to control signals that select multiplexer inputs and enable writes.",
+          "Pipelining overlaps five stages: latency per instruction does not improve, but ideally one instruction finishes every cycle. Unbalanced stages and register overhead limit the speedup.",
+          "Hazards break the ideal: forwarding removes most ALU-to-ALU data stalls, a load followed by its use still costs one stall, and a taken branch resolved in EX flushes the instructions behind it."
+        ],
+        "es": [
+          "La ALU calcula y reporta banderas: N (negativo), Z (cero), C (acarreo sin signo) y V (desbordamiento con signo). Las comparaciones con y sin signo leen banderas distintas de la misma resta.",
+          "Una ruta de datos de un solo ciclo hace búsqueda, lectura de registros, ALU, memoria y escritura en un solo ciclo de reloj, así que el periodo es igual al camino más lento (normalmente lw).",
+          "La unidad de control es una función del opcode (más funct3/funct7) a las señales de control que eligen las entradas de los multiplexores y habilitan las escrituras.",
+          "La segmentación solapa cinco etapas: la latencia de cada instrucción no mejora, pero idealmente termina una instrucción por ciclo. Las etapas desbalanceadas y el costo de los registros limitan la aceleración.",
+          "Los riesgos rompen el ideal: el adelantamiento elimina la mayoría de las paradas entre instrucciones de ALU, una carga seguida de su uso igual cuesta una parada y un salto tomado que se resuelve en EX descarta las instrucciones que venían detrás."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using the carry flag for signed comparisons. C reports unsigned overflow; signed less-than is N != V. The same bits 0x80 and 0x01 compare differently with blt and bltu.",
+          "Thinking pipelining makes each instruction faster. It makes the machine finish more instructions per second; a single instruction actually takes slightly longer.",
+          "Assuming forwarding removes every stall. A load's data appears only at the end of MEM, so an instruction that uses it immediately must wait one cycle.",
+          "Forgetting control hazards when counting cycles: with predict-not-taken, every taken branch resolved in EX throws away two already-fetched instructions."
+        ],
+        "es": [
+          "Usar la bandera de acarreo para comparaciones con signo. C reporta desbordamiento sin signo; el menor-que con signo es N != V. Los mismos bits 0x80 y 0x01 se comparan distinto con blt y con bltu.",
+          "Creer que la segmentación hace más rápida cada instrucción. Hace que la máquina termine más instrucciones por segundo; una instrucción sola en realidad tarda un poco más.",
+          "Suponer que el adelantamiento elimina todas las paradas. El dato de una carga aparece recién al final de MEM, así que una instrucción que lo usa enseguida debe esperar un ciclo.",
+          "Olvidar los riesgos de control al contar ciclos: prediciendo no tomado, cada salto tomado que se resuelve en EX descarta dos instrucciones ya buscadas."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: by hand, compute the flags for 8-bit 0x7F + 0x01 and 0x00 - 0x01, then check them with the ALU example.",
+          "Core: add an `slt` (set if less than) operation to the ALU that returns 1 when N != V after a subtraction, and test it on signed edge cases.",
+          "Core: in the hazards example, add a `predict-taken` mode where taken branches cost 1 cycle instead of 2, and compare total cycles.",
+          "Stretch: extend the main program's scheduler with a branch that resolves in ID (penalty 1) and measure the new CPI for the loop."
+        ],
+        "es": [
+          "Calentamiento: calcula a mano las banderas de 0x7F + 0x01 y de 0x00 - 0x01 en 8 bits, y compruébalas con el ejemplo de la ALU.",
+          "Núcleo: agrega a la ALU una operación `slt` (poner a 1 si es menor) que devuelva 1 cuando N != V después de una resta, y pruébala con casos límite con signo.",
+          "Núcleo: en el ejemplo de riesgos, agrega un modo `predict-taken` donde los saltos tomados cuesten 1 ciclo en vez de 2, y compara el total de ciclos.",
+          "Reto: amplía el planificador del programa principal con un salto que se resuelve en ID (penalización 1) y mide el nuevo CPI del ciclo."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is the single-cycle clock set by `lw` even if most instructions in a program are `add`?",
+          "A 5-stage pipeline has stage times 200, 100, 200, 200 and 100 ps plus 20 ps of register overhead. Why is the speedup over single-cycle about 3.6 and not 5?",
+          "With forwarding, why does `lw x1, 0(x2)` followed by `add x3, x1, x4` still stall, while `add x1, x2, x5` followed by the same `add` does not?"
+        ],
+        "es": [
+          "¿Por qué el reloj de un diseño de un solo ciclo lo fija `lw` aunque la mayoría de las instrucciones del programa sean `add`?",
+          "Un pipeline de 5 etapas tiene tiempos de 200, 100, 200, 200 y 100 ps más 20 ps de costo de registros. ¿Por qué la aceleración frente al diseño de un solo ciclo es de unas 3.6 veces y no de 5?",
+          "Con adelantamiento, ¿por qué `lw x1, 0(x2)` seguida de `add x3, x1, x4` igual se detiene, mientras que `add x1, x2, x5` seguida de la misma `add` no?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "The ALU and Condition Flags",
+            "es": "La ALU y las banderas de condición"
+          },
+          "definition": {
+            "en": "The arithmetic logic unit performs add, subtract and bitwise operations on two operands. Alongside the result it produces condition flags: N (result negative), Z (result zero), C (carry out, unsigned overflow) and V (signed overflow). x86 stores them in RFLAGS for later branches; RISC-V compares inside each branch instead.",
+            "es": "La unidad aritmético-lógica hace sumas, restas y operaciones bit a bit sobre dos operandos. Junto con el resultado produce banderas de condición: N (resultado negativo), Z (resultado cero), C (acarreo de salida, desbordamiento sin signo) y V (desbordamiento con signo). x86 las guarda en RFLAGS para los saltos posteriores; RISC-V, en cambio, compara dentro de cada salto."
+          }
+        },
+        {
+          "term": {
+            "en": "The Single-Cycle Datapath",
+            "es": "La ruta de datos de un solo ciclo"
+          },
+          "definition": {
+            "en": "A datapath is the set of hardware blocks (PC, instruction memory, register file, ALU, data memory, multiplexers) and the wires between them. In a single-cycle design every instruction flows through all the blocks it needs within one clock cycle, so the cycle must be as long as the slowest instruction's path.",
+            "es": "Una ruta de datos es el conjunto de bloques de hardware (PC, memoria de instrucciones, banco de registros, ALU, memoria de datos, multiplexores) y los cables que los unen. En un diseño de un solo ciclo cada instrucción recorre todos los bloques que necesita dentro de un ciclo de reloj, así que el ciclo debe durar lo que el camino de la instrucción más lenta."
+          }
+        },
+        {
+          "term": {
+            "en": "Control Signals",
+            "es": "Señales de control"
+          },
+          "definition": {
+            "en": "Control signals are the bits produced by the control unit from the opcode that steer the datapath: RegWrite enables writing a register, ALUSrc picks a register or the immediate as the ALU's second input, MemRead and MemWrite enable data memory, MemToReg picks the value to write back and Branch allows the PC to take a branch target.",
+            "es": "Las señales de control son los bits que produce la unidad de control a partir del opcode para dirigir la ruta de datos: RegWrite habilita la escritura de un registro, ALUSrc elige un registro o el inmediato como segunda entrada de la ALU, MemRead y MemWrite habilitan la memoria de datos, MemToReg elige el valor que se escribe de vuelta y Branch permite que el PC tome el destino de un salto."
+          }
+        },
+        {
+          "term": {
+            "en": "Pipelining: Throughput and Latency",
+            "es": "Segmentación: rendimiento y latencia"
+          },
+          "definition": {
+            "en": "Pipelining splits instruction execution into stages (IF, ID, EX, MEM, WB) separated by registers so several instructions are in flight at once. Latency is the time one instruction takes from start to finish; throughput is how many instructions complete per unit of time. Pipelining improves throughput, not latency.",
+            "es": "La segmentación divide la ejecución de una instrucción en etapas (IF, ID, EX, MEM, WB) separadas por registros para que haya varias instrucciones en curso a la vez. La latencia es el tiempo que tarda una instrucción de principio a fin; el rendimiento es cuántas instrucciones terminan por unidad de tiempo. La segmentación mejora el rendimiento, no la latencia."
+          }
+        },
+        {
+          "term": {
+            "en": "Pipeline Hazards",
+            "es": "Riesgos del pipeline"
+          },
+          "definition": {
+            "en": "A hazard is a situation where the next instruction cannot run in its planned cycle. Data hazards occur when an instruction needs a result not yet written back; forwarding sends it directly between stages, and a stall (bubble) waits when even forwarding is too late. Control hazards come from branches whose outcome is not known yet; mispredicted instructions are flushed.",
+            "es": "Un riesgo es una situación en la que la siguiente instrucción no puede ejecutarse en el ciclo previsto. Los riesgos de datos ocurren cuando una instrucción necesita un resultado que aún no se escribió; el adelantamiento lo envía directamente entre etapas, y una parada (burbuja) espera cuando ni siquiera adelantar alcanza. Los riesgos de control vienen de saltos cuyo resultado todavía no se conoce; las instrucciones mal predichas se descartan."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MIT 6.004 Computation Structures, Spring 2017 (OpenCourseWare)",
+            "es": "MIT 6.004 Computation Structures, primavera 2017 (OpenCourseWare, en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+        },
+        {
+          "label": {
+            "en": "Digital Design and Computer Architecture course, ETH Zurich (Onur Mutlu, slides and lectures)",
+            "es": "Curso Digital Design and Computer Architecture, ETH Zúrich (Onur Mutlu, diapositivas y clases, en inglés)"
+          },
+          "url": "https://safari.ethz.ch/ddca/"
+        },
+        {
+          "label": {
+            "en": "CS 61C Great Ideas in Computer Architecture, UC Berkeley",
+            "es": "CS 61C Great Ideas in Computer Architecture, UC Berkeley (en inglés)"
+          },
+          "url": "https://cs61c.org/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "After the 8-bit addition 100 + 50 = 150 (0x96), which flags are set?",
+            "es": "Después de la suma de 8 bits 100 + 50 = 150 (0x96), ¿qué banderas quedan encendidas?"
+          },
+          "options": {
+            "en": [
+              "Only C",
+              "N and V",
+              "Z and C",
+              "None"
+            ],
+            "es": [
+              "Solo C",
+              "N y V",
+              "Z y C",
+              "Ninguna"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "0x96 has its top bit set, so N = 1. Two positive signed numbers produced a negative result, so V = 1. There is no carry out of bit 7 (150 < 256), so C = 0.",
+            "es": "0x96 tiene el bit más alto encendido, así que N = 1. Dos números positivos con signo dieron un resultado negativo, así que V = 1. No hay acarreo del bit 7 (150 < 256), así que C = 0."
+          }
+        },
+        {
+          "question": {
+            "en": "In a single-cycle datapath, which instruction usually has the longest path?",
+            "es": "En una ruta de datos de un solo ciclo, ¿qué instrucción suele tener el camino más largo?"
+          },
+          "options": {
+            "en": [
+              "add",
+              "beq",
+              "lw",
+              "addi"
+            ],
+            "es": [
+              "add",
+              "beq",
+              "lw",
+              "addi"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A load uses every block in sequence: instruction fetch, register read, the ALU for the address, data memory and write-back. That path sets the clock for all instructions.",
+            "es": "Una carga usa todos los bloques en secuencia: búsqueda de la instrucción, lectura de registros, la ALU para la dirección, la memoria de datos y la escritura de vuelta. Ese camino fija el reloj para todas las instrucciones."
+          }
+        },
+        {
+          "question": {
+            "en": "For `sw x5, 8(x6)`, which control signal values are correct?",
+            "es": "Para `sw x5, 8(x6)`, ¿qué valores de las señales de control son correctos?"
+          },
+          "options": {
+            "en": [
+              "RegWrite=0, ALUSrc=1, MemWrite=1",
+              "RegWrite=1, ALUSrc=0, MemWrite=1",
+              "RegWrite=1, ALUSrc=1, MemRead=1",
+              "RegWrite=0, ALUSrc=0, Branch=1"
+            ],
+            "es": [
+              "RegWrite=0, ALUSrc=1, MemWrite=1",
+              "RegWrite=1, ALUSrc=0, MemWrite=1",
+              "RegWrite=1, ALUSrc=1, MemRead=1",
+              "RegWrite=0, ALUSrc=0, Branch=1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A store writes memory, not a register (RegWrite=0), adds the immediate offset to the base (ALUSrc=1 selects the immediate) and enables the memory write (MemWrite=1).",
+            "es": "Un almacenamiento escribe en memoria, no en un registro (RegWrite=0), suma el desplazamiento inmediato a la base (ALUSrc=1 elige el inmediato) y habilita la escritura en memoria (MemWrite=1)."
+          }
+        },
+        {
+          "question": {
+            "en": "Ignoring hazards, how many cycles does an ideal 5-stage pipeline need for 100 instructions?",
+            "es": "Sin contar riesgos, ¿cuántos ciclos necesita un pipeline ideal de 5 etapas para 100 instrucciones?"
+          },
+          "options": {
+            "en": [
+              "100",
+              "104",
+              "105",
+              "500"
+            ],
+            "es": [
+              "100",
+              "104",
+              "105",
+              "500"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The first instruction needs 5 cycles to fill the pipeline, then one more finishes every cycle: 5 + 99 = 104 cycles.",
+            "es": "La primera instrucción necesita 5 ciclos para llenar el pipeline y luego termina una más en cada ciclo: 5 + 99 = 104 ciclos."
+          }
+        },
+        {
+          "question": {
+            "en": "With full forwarding, how many stall cycles does `lw x1, 0(x2)` immediately followed by `add x3, x1, x1` cost?",
+            "es": "Con adelantamiento completo, ¿cuántos ciclos de parada cuesta `lw x1, 0(x2)` seguida inmediatamente de `add x3, x1, x1`?"
+          },
+          "options": {
+            "en": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ],
+            "es": [
+              "0",
+              "1",
+              "2",
+              "3"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The loaded value exists only at the end of the load's MEM stage, but the add wants it at the start of its EX stage in that same cycle. One bubble lets the value be forwarded from MEM/WB.",
+            "es": "El valor cargado existe recién al final de la etapa MEM de la carga, pero la suma lo quiere al inicio de su etapa EX en ese mismo ciclo. Una burbuja permite adelantarlo desde MEM/WB."
+          }
+        },
+        {
+          "question": {
+            "en": "A branch is resolved in EX and the pipeline predicts not-taken. What happens when the branch is taken?",
+            "es": "Un salto se resuelve en EX y el pipeline predice que no se toma. ¿Qué pasa cuando el salto sí se toma?"
+          },
+          "options": {
+            "en": [
+              "Nothing, the prediction is corrected for free",
+              "The two instructions fetched after it are flushed",
+              "The whole program restarts",
+              "The branch is executed twice"
+            ],
+            "es": [
+              "Nada, la predicción se corrige gratis",
+              "Se descartan las dos instrucciones buscadas después de él",
+              "El programa entero vuelve a empezar",
+              "El salto se ejecuta dos veces"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "By the time the branch reaches EX, the next two sequential instructions are already in IF and ID. They are the wrong path, so they are turned into bubbles and fetching restarts at the target: a 2-cycle penalty.",
+            "es": "Cuando el salto llega a EX, las dos instrucciones secuenciales siguientes ya están en IF e ID. Son el camino equivocado, así que se convierten en burbujas y la búsqueda vuelve a empezar en el destino: una penalización de 2 ciclos."
+          }
+        }
+      ]
+    },
+    "arch-memory": {
+      "minutes": 125,
+      "prerequisites": [
+        "arch-datapath"
+      ],
+      "whyItMatters": {
+        "en": "A modern core can finish several instructions per nanosecond, but a trip to main memory takes around 80 nanoseconds. Without caches, the pipeline from the last module would spend almost all its time stalled on loads. Caches work only because programs have locality, and how well they work depends on your code: the same C loop can run several times slower just by walking a matrix column by column instead of row by row. This module gives you the model to predict that: how an address is split into tag, index and offset, why conflicts happen, what write-back saves, how to compute average memory access time, and what the TLB does on every single access.",
+        "es": "Un núcleo moderno puede terminar varias instrucciones por nanosegundo, pero un viaje a la memoria principal tarda unos 80 nanosegundos. Sin cachés, el pipeline del módulo anterior pasaría casi todo el tiempo detenido esperando cargas. Las cachés funcionan solo porque los programas tienen localidad, y qué tan bien funcionan depende de tu código: el mismo ciclo en C puede correr varias veces más lento solo por recorrer una matriz por columnas en vez de por filas. Este módulo te da el modelo para predecirlo: cómo se divide una dirección en etiqueta, índice y desplazamiento, por qué ocurren los conflictos, qué ahorra la escritura diferida, cómo calcular el tiempo medio de acceso a memoria y qué hace la TLB en cada acceso."
+      },
+      "objectives": {
+        "en": [
+          "Distinguish temporal and spatial locality and estimate the hit rate an access pattern allows.",
+          "Split an address into tag, index and offset for a given cache geometry and simulate a direct-mapped cache by hand.",
+          "Compare direct-mapped, set-associative and fully associative caches, classify misses as compulsory, capacity or conflict, and apply LRU replacement.",
+          "Count memory traffic under write-through and write-back and compute AMAT for a multi-level hierarchy.",
+          "Translate virtual addresses through a page table and TLB, and compute TLB reach and effective access time."
+        ],
+        "es": [
+          "Distinguir la localidad temporal de la espacial y estimar la tasa de aciertos que permite un patrón de acceso.",
+          "Dividir una dirección en etiqueta, índice y desplazamiento para una geometría de caché dada y simular a mano una caché de correspondencia directa.",
+          "Comparar cachés de correspondencia directa, asociativas por conjuntos y totalmente asociativas, clasificar los fallos como obligatorios, de capacidad o de conflicto, y aplicar el reemplazo LRU.",
+          "Contar el tráfico de memoria con escritura inmediata y con escritura diferida, y calcular el AMAT de una jerarquía de varios niveles.",
+          "Traducir direcciones virtuales mediante una tabla de páginas y una TLB, y calcular el alcance de la TLB y el tiempo efectivo de acceso."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Loads, stores and the 5-stage pipeline (The Processor)",
+          "Byte addressing and powers of two (Instruction Set Architecture; How Computers Work: Bits and Numbers)",
+          "2D arrays and pointer arithmetic in C (C Programming: Pointers)"
+        ],
+        "es": [
+          "Cargas, almacenamientos y el pipeline de 5 etapas (El procesador)",
+          "Direccionamiento por bytes y potencias de dos (Arquitectura del conjunto de instrucciones; Cómo funcionan las computadoras: Bits y números)",
+          "Arreglos 2D y aritmética de punteros en C (Programación en C: Punteros)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Locality makes small fast memories useful: reused data (temporal) and neighbouring data brought in with the same block (spatial).",
+          "A cache address is | tag | index | offset |: offset bits = log2(block size), index bits = log2(number of sets), and the tag identifies which block occupies the line.",
+          "Misses are compulsory (first touch), capacity (the working set does not fit) or conflict (too many blocks map to one set). Associativity removes conflicts; only a bigger cache removes capacity misses.",
+          "Write-back sends a block to memory only when a dirty line is evicted; write-through sends every store. AMAT = hit time + miss rate x miss penalty, applied level by level.",
+          "Every access needs a virtual-to-physical translation; the TLB caches page table entries so most translations cost nothing, and its reach (entries x page size) explains why huge pages help."
+        ],
+        "es": [
+          "La localidad hace útiles las memorias pequeñas y rápidas: datos que se reutilizan (temporal) y datos vecinos que llegan con el mismo bloque (espacial).",
+          "Una dirección de caché es | etiqueta | índice | desplazamiento |: bits de desplazamiento = log2(tamaño de bloque), bits de índice = log2(cantidad de conjuntos), y la etiqueta identifica qué bloque ocupa la línea.",
+          "Los fallos son obligatorios (primer acceso), de capacidad (el conjunto de trabajo no cabe) o de conflicto (demasiados bloques caen en un mismo conjunto). La asociatividad elimina los conflictos; solo una caché más grande elimina los fallos de capacidad.",
+          "La escritura diferida envía un bloque a memoria solo cuando se desaloja una línea sucia; la escritura inmediata envía cada almacenamiento. AMAT = tiempo de acierto + tasa de fallos x penalización por fallo, aplicado nivel por nivel.",
+          "Cada acceso necesita una traducción de dirección virtual a física; la TLB guarda en caché las entradas de la tabla de páginas para que la mayoría de las traducciones no cuesten nada, y su alcance (entradas x tamaño de página) explica por qué ayudan las páginas grandes."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Computing the index from the byte address without dropping the offset bits first. The index comes from `(addr // block_size) % sets`, not `addr % sets`.",
+          "Believing more associativity always helps. It removes conflict misses, but a loop slightly larger than the cache misses on every access under LRU no matter how many ways there are.",
+          "Traversing a C 2D array column by column. C is row-major, so `m[i][j]` and `m[i+1][j]` are a whole row apart and each access can land in a different cache block.",
+          "Forgetting the translation cost: a TLB miss on x86-64 may need four extra memory reads for the page table walk, which is why poor locality across pages hurts twice."
+        ],
+        "es": [
+          "Calcular el índice a partir de la dirección en bytes sin quitar antes los bits de desplazamiento. El índice sale de `(addr // block_size) % sets`, no de `addr % sets`.",
+          "Creer que más asociatividad siempre ayuda. Elimina los fallos de conflicto, pero un ciclo apenas más grande que la caché falla en cada acceso con LRU sin importar cuántas vías haya.",
+          "Recorrer un arreglo 2D de C por columnas. C guarda por filas, así que `m[i][j]` y `m[i+1][j]` están separados por una fila entera y cada acceso puede caer en un bloque de caché distinto.",
+          "Olvidar el costo de la traducción: un fallo de TLB en x86-64 puede necesitar cuatro lecturas extra de memoria para recorrer la tabla de páginas, y por eso la mala localidad entre páginas perjudica dos veces."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for a 32 KiB, 8-way cache with 64-byte blocks and 32-bit addresses, compute the number of sets and the tag, index and offset widths.",
+          "Core: run the main simulator with a 64x64 matrix and a 4 KiB cache; predict the row-major and column-major hit rates before running it.",
+          "Core: add a miss classifier to the associativity example that labels each miss compulsory, capacity or conflict by also simulating a fully associative cache of the same size.",
+          "Stretch: in C, time summing a 4096x4096 int matrix row by row and column by column (with `clock()`), and explain the ratio with the cache model."
+        ],
+        "es": [
+          "Calentamiento: para una caché de 32 KiB, de 8 vías, con bloques de 64 bytes y direcciones de 32 bits, calcula la cantidad de conjuntos y el ancho de la etiqueta, del índice y del desplazamiento.",
+          "Núcleo: ejecuta el simulador principal con una matriz de 64x64 y una caché de 4 KiB; predice las tasas de aciertos por filas y por columnas antes de ejecutarlo.",
+          "Núcleo: agrega al ejemplo de asociatividad un clasificador que etiquete cada fallo como obligatorio, de capacidad o de conflicto, simulando también una caché totalmente asociativa del mismo tamaño.",
+          "Reto: en C, mide con `clock()` cuánto tarda sumar una matriz de int de 4096x4096 por filas y por columnas, y explica la proporción con el modelo de caché."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A loop reads each element of a large int array exactly once, in order. Why can it still hit the cache 15 out of 16 times with 64-byte blocks?",
+          "Two arrays are placed exactly one cache size apart and a loop alternates between `a[k]` and `b[k]`. Why does a direct-mapped cache miss every time, and what is the smallest change to the cache that fixes it?",
+          "L1 hits in 1 ns with a 5% miss rate, L2 hits in 4 ns with a 20% local miss rate, and memory takes 80 ns. What is the AMAT, and which number would you improve first?"
+        ],
+        "es": [
+          "Un ciclo lee una sola vez y en orden cada elemento de un arreglo grande de int. ¿Por qué igual puede acertar en la caché 15 de cada 16 veces con bloques de 64 bytes?",
+          "Dos arreglos están ubicados exactamente a un tamaño de caché de distancia y un ciclo alterna entre `a[k]` y `b[k]`. ¿Por qué una caché de correspondencia directa falla siempre y cuál es el cambio más pequeño en la caché que lo arregla?",
+          "L1 acierta en 1 ns con 5% de fallos, L2 acierta en 4 ns con 20% de fallos locales y la memoria tarda 80 ns. ¿Cuál es el AMAT y qué número mejorarías primero?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Locality",
+            "es": "Localidad"
+          },
+          "definition": {
+            "en": "Locality is the tendency of programs to reuse recently accessed data and instructions (temporal locality) and to access addresses near recently accessed ones (spatial locality). Caches exploit both by keeping recently used blocks and by fetching whole blocks of neighbouring bytes on each miss.",
+            "es": "La localidad es la tendencia de los programas a reutilizar datos e instrucciones a los que accedieron hace poco (localidad temporal) y a acceder a direcciones cercanas a las recién usadas (localidad espacial). Las cachés aprovechan ambas guardando los bloques usados recientemente y trayendo bloques enteros de bytes vecinos en cada fallo."
+          }
+        },
+        {
+          "term": {
+            "en": "Direct-Mapped Caches",
+            "es": "Cachés de correspondencia directa"
+          },
+          "definition": {
+            "en": "In a direct-mapped cache each memory block can be stored in exactly one line, chosen by the index bits of its address. The address splits into tag, index and offset; a hit means the line is valid and its stored tag equals the address's tag. It is simple and fast but suffers conflict misses when hot blocks share an index.",
+            "es": "En una caché de correspondencia directa cada bloque de memoria puede guardarse en una sola línea, elegida por los bits de índice de su dirección. La dirección se divide en etiqueta, índice y desplazamiento; hay acierto si la línea es válida y su etiqueta guardada coincide con la de la dirección. Es simple y rápida, pero sufre fallos de conflicto cuando bloques muy usados comparten índice."
+          }
+        },
+        {
+          "term": {
+            "en": "Associativity and Replacement",
+            "es": "Asociatividad y reemplazo"
+          },
+          "definition": {
+            "en": "An N-way set-associative cache groups lines into sets of N; a block may go in any line of its set, and all N tags are compared in parallel. A fully associative cache is a single set. When a set is full, a replacement policy such as LRU (least recently used) or FIFO picks the victim.",
+            "es": "Una caché asociativa por conjuntos de N vías agrupa las líneas en conjuntos de N; un bloque puede ir en cualquier línea de su conjunto, y las N etiquetas se comparan en paralelo. Una caché totalmente asociativa es un solo conjunto. Cuando un conjunto está lleno, una política de reemplazo como LRU (el usado menos recientemente) o FIFO elige la víctima."
+          }
+        },
+        {
+          "term": {
+            "en": "Write Policies and AMAT",
+            "es": "Políticas de escritura y AMAT"
+          },
+          "definition": {
+            "en": "Write-through updates the next level on every store; write-back marks the line dirty and writes it only when evicted. Write-allocate brings a block in on a store miss. Average memory access time, AMAT = hit time + miss rate x miss penalty, summarises a hierarchy, where each level's miss penalty is the AMAT of the level below.",
+            "es": "La escritura inmediata actualiza el nivel siguiente en cada almacenamiento; la escritura diferida marca la línea como sucia y la escribe solo cuando se desaloja. La asignación en escritura trae el bloque cuando un almacenamiento falla. El tiempo medio de acceso a memoria, AMAT = tiempo de acierto + tasa de fallos x penalización por fallo, resume una jerarquía, donde la penalización de cada nivel es el AMAT del nivel de abajo."
+          }
+        },
+        {
+          "term": {
+            "en": "Virtual Memory and the TLB",
+            "es": "Memoria virtual y la TLB"
+          },
+          "definition": {
+            "en": "With virtual memory every address a program uses is translated by the MMU: the virtual page number is mapped through a page table to a physical frame number, and the page offset is kept. The translation lookaside buffer is a small, highly associative cache of recent translations; a miss triggers a page table walk, and an unmapped page raises a page fault for the OS.",
+            "es": "Con memoria virtual, la MMU traduce cada dirección que usa un programa: el número de página virtual se convierte mediante una tabla de páginas en un número de marco físico, y el desplazamiento dentro de la página se conserva. La TLB (translation lookaside buffer) es una caché pequeña y muy asociativa de las traducciones recientes; un fallo provoca un recorrido de la tabla de páginas, y una página sin asignar genera un fallo de página que atiende el sistema operativo."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "What Every Programmer Should Know About Memory, Ulrich Drepper (PDF)",
+            "es": "What Every Programmer Should Know About Memory, Ulrich Drepper (PDF, en inglés)"
+          },
+          "url": "https://people.freebsd.org/~lstewart/articles/cpumemory.pdf"
+        },
+        {
+          "label": {
+            "en": "Operating Systems: Three Easy Pieces, chapters on address translation and TLBs (free online)",
+            "es": "Operating Systems: Three Easy Pieces, capítulos sobre traducción de direcciones y TLB (gratis en línea, en inglés)"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+        },
+        {
+          "label": {
+            "en": "MIT 6.004 Computation Structures, Spring 2017 (OpenCourseWare)",
+            "es": "MIT 6.004 Computation Structures, primavera 2017 (OpenCourseWare, en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A loop sums `a[0]` to `a[999]` once. Which kind of locality do the data accesses mainly exploit?",
+            "es": "Un ciclo suma una vez de `a[0]` a `a[999]`. ¿Qué tipo de localidad aprovechan principalmente los accesos a datos?"
+          },
+          "options": {
+            "en": [
+              "Temporal",
+              "Spatial",
+              "Both equally",
+              "Neither"
+            ],
+            "es": [
+              "Temporal",
+              "Espacial",
+              "Las dos por igual",
+              "Ninguna"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each element is read only once, so there is no reuse. The hits come from neighbouring elements arriving in the same block as the first one in it, which is spatial locality. The loop's instructions, by contrast, show temporal locality.",
+            "es": "Cada elemento se lee una sola vez, así que no hay reutilización. Los aciertos vienen de que los elementos vecinos llegan en el mismo bloque que el primero, y eso es localidad espacial. Las instrucciones del ciclo, en cambio, muestran localidad temporal."
+          }
+        },
+        {
+          "question": {
+            "en": "A direct-mapped cache has 64 lines of 32 bytes. How many offset and index bits does an address use?",
+            "es": "Una caché de correspondencia directa tiene 64 líneas de 32 bytes. ¿Cuántos bits de desplazamiento y de índice usa una dirección?"
+          },
+          "options": {
+            "en": [
+              "5 offset, 6 index",
+              "6 offset, 5 index",
+              "32 offset, 64 index",
+              "5 offset, 64 index"
+            ],
+            "es": [
+              "5 de desplazamiento, 6 de índice",
+              "6 de desplazamiento, 5 de índice",
+              "32 de desplazamiento, 64 de índice",
+              "5 de desplazamiento, 64 de índice"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "log2(32) = 5 bits choose the byte within the block and log2(64) = 6 bits choose the line. The remaining high bits form the tag.",
+            "es": "log2(32) = 5 bits eligen el byte dentro del bloque y log2(64) = 6 bits eligen la línea. Los bits altos restantes forman la etiqueta."
+          }
+        },
+        {
+          "question": {
+            "en": "Which kind of miss would doubling the associativity (same total size) most likely eliminate?",
+            "es": "¿Qué tipo de fallo eliminaría con más probabilidad duplicar la asociatividad (con el mismo tamaño total)?"
+          },
+          "options": {
+            "en": [
+              "Compulsory misses",
+              "Capacity misses",
+              "Conflict misses",
+              "TLB misses"
+            ],
+            "es": [
+              "Fallos obligatorios",
+              "Fallos de capacidad",
+              "Fallos de conflicto",
+              "Fallos de TLB"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Conflict misses happen when blocks compete for the same set even though the cache has room elsewhere; more ways let them coexist. Compulsory misses happen on first touch and capacity misses happen because the data does not fit at all.",
+            "es": "Los fallos de conflicto ocurren cuando varios bloques compiten por el mismo conjunto aunque la caché tenga lugar en otra parte; más vías les permiten convivir. Los fallos obligatorios ocurren en el primer acceso y los de capacidad porque los datos directamente no caben."
+          }
+        },
+        {
+          "question": {
+            "en": "A loop increments the same counter 1000 times and the line is never evicted. How many memory writes does a write-back cache perform during the loop?",
+            "es": "Un ciclo incrementa el mismo contador 1000 veces y la línea nunca se desaloja. ¿Cuántas escrituras a memoria hace una caché con escritura diferida durante el ciclo?"
+          },
+          "options": {
+            "en": [
+              "0",
+              "1",
+              "500",
+              "1000"
+            ],
+            "es": [
+              "0",
+              "1",
+              "500",
+              "1000"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Write-back only marks the line dirty. Memory is written when the dirty line is eventually evicted, which does not happen during the loop. A write-through cache would have sent all 1000 stores.",
+            "es": "La escritura diferida solo marca la línea como sucia. La memoria se escribe cuando esa línea sucia se desaloja, cosa que no ocurre durante el ciclo. Una caché con escritura inmediata habría enviado los 1000 almacenamientos."
+          }
+        },
+        {
+          "question": {
+            "en": "Hit time 1 ns, miss rate 10%, miss penalty 50 ns. What is the AMAT?",
+            "es": "Tiempo de acierto 1 ns, tasa de fallos 10%, penalización por fallo 50 ns. ¿Cuál es el AMAT?"
+          },
+          "options": {
+            "en": [
+              "5 ns",
+              "6 ns",
+              "10 ns",
+              "51 ns"
+            ],
+            "es": [
+              "5 ns",
+              "6 ns",
+              "10 ns",
+              "51 ns"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "AMAT = 1 + 0.10 x 50 = 1 + 5 = 6 ns. Every access pays the hit time; only misses pay the penalty.",
+            "es": "AMAT = 1 + 0.10 x 50 = 1 + 5 = 6 ns. Todo acceso paga el tiempo de acierto; solo los fallos pagan la penalización."
+          }
+        },
+        {
+          "question": {
+            "en": "With 4 KiB pages, what are the virtual page number and offset of virtual address 0x3A7F?",
+            "es": "Con páginas de 4 KiB, ¿cuáles son el número de página virtual y el desplazamiento de la dirección virtual 0x3A7F?"
+          },
+          "options": {
+            "en": [
+              "VPN 0x3, offset 0xA7F",
+              "VPN 0x3A, offset 0x7F",
+              "VPN 0xA7F, offset 0x3",
+              "VPN 0x3A7, offset 0xF"
+            ],
+            "es": [
+              "VPN 0x3, desplazamiento 0xA7F",
+              "VPN 0x3A, desplazamiento 0x7F",
+              "VPN 0xA7F, desplazamiento 0x3",
+              "VPN 0x3A7, desplazamiento 0xF"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "4 KiB = 2^12, so the low 12 bits (three hex digits, 0xA7F) are the offset and the rest (0x3) is the virtual page number.",
+            "es": "4 KiB = 2^12, así que los 12 bits bajos (tres dígitos hexadecimales, 0xA7F) son el desplazamiento y el resto (0x3) es el número de página virtual."
+          }
+        }
+      ]
+    },
+    "arch-performance": {
+      "minutes": 120,
+      "prerequisites": [
+        "arch-memory"
+      ],
+      "whyItMatters": {
+        "en": "Clock rates stopped rising around 2005, yet processors kept getting faster. The gains came from guessing branches correctly, running several independent instructions per cycle, putting many cores on one chip and processing whole vectors at once. Each technique has a weakness you can trigger from ordinary code: an unpredictable `if` flushes a deep pipeline, a long dependency chain leaves execution units idle, two threads updating neighbouring variables fight over one cache line, and a GPU warp whose threads disagree runs both sides of a branch. Knowing these mechanisms, and how Amdahl's law caps any speedup, lets you predict where performance will come from before you spend effort on it.",
+        "es": "Las frecuencias de reloj dejaron de subir alrededor de 2005 y, aun así, los procesadores siguieron siendo más rápidos. Las mejoras vinieron de adivinar bien los saltos, ejecutar varias instrucciones independientes por ciclo, poner muchos núcleos en un chip y procesar vectores enteros de una vez. Cada técnica tiene un punto débil que puedes provocar con código común: un `if` impredecible vacía un pipeline profundo, una cadena larga de dependencias deja ociosas las unidades de ejecución, dos hilos que actualizan variables vecinas se pelean por una línea de caché y un warp de GPU cuyos hilos no coinciden ejecuta los dos lados de un salto. Conocer estos mecanismos, y cómo la ley de Amdahl limita cualquier aceleración, te permite predecir de dónde vendrá el rendimiento antes de invertir esfuerzo."
+      },
+      "objectives": {
+        "en": [
+          "Simulate 1-bit and 2-bit branch predictors on a branch trace and compute the CPI cost of mispredictions.",
+          "Schedule a code fragment on scalar, superscalar in-order and out-of-order machines and explain what limits IPC.",
+          "Trace the MESI states of a cache line across several cores and explain false sharing.",
+          "Estimate the instruction savings of SIMD and the cost of branch divergence on a GPU warp.",
+          "Apply Amdahl's and Gustafson's laws and summarise benchmark results with the geometric mean."
+        ],
+        "es": [
+          "Simular predictores de saltos de 1 y 2 bits sobre una traza de saltos y calcular el costo en CPI de las predicciones fallidas.",
+          "Planificar un fragmento de código en máquinas escalares, superescalares en orden y fuera de orden, y explicar qué limita el IPC.",
+          "Rastrear los estados MESI de una línea de caché en varios núcleos y explicar el falso compartimiento.",
+          "Estimar el ahorro de instrucciones de SIMD y el costo de la divergencia de saltos en un warp de GPU.",
+          "Aplicar las leyes de Amdahl y Gustafson y resumir resultados de benchmarks con la media geométrica."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Pipelines, hazards and control hazards (The Processor)",
+          "Caches, cache lines and AMAT (The Memory Hierarchy)",
+          "The performance equation (Instruction Set Architecture)"
+        ],
+        "es": [
+          "Pipelines, riesgos y riesgos de control (El procesador)",
+          "Cachés, líneas de caché y AMAT (La jerarquía de memoria)",
+          "La ecuación de rendimiento (Arquitectura del conjunto de instrucciones)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Branch predictors guess outcomes so the pipeline never waits; a 2-bit saturating counter needs two wrong guesses to change its mind and handles loop exits far better than a 1-bit one.",
+          "Misprediction cost = branch fraction x miss rate x penalty, added to CPI; deep pipelines make even 95% accuracy expensive.",
+          "Superscalar cores issue several instructions per cycle; out-of-order execution picks any ready instruction from a window and retires results in order, so independent work fills the gaps left by slow loads.",
+          "Private caches stay coherent through protocols such as MESI: a write invalidates other copies. Independent variables in one cache line cause false sharing.",
+          "SIMD and GPUs apply one instruction to many data elements; divergence and serial code limit them. Amdahl's law bounds speedup by the serial fraction, Gustafson's law describes scaled workloads, and benchmark ratios are summarised with the geometric mean."
+        ],
+        "es": [
+          "Los predictores de saltos adivinan el resultado para que el pipeline nunca espere; un contador saturado de 2 bits necesita dos errores para cambiar de opinión y maneja las salidas de ciclos mucho mejor que uno de 1 bit.",
+          "Costo de las predicciones fallidas = fracción de saltos x tasa de fallos x penalización, sumado al CPI; los pipelines profundos encarecen incluso un 95% de aciertos.",
+          "Los núcleos superescalares emiten varias instrucciones por ciclo; la ejecución fuera de orden toma cualquier instrucción lista de una ventana y retira los resultados en orden, así que el trabajo independiente rellena los huecos que dejan las cargas lentas.",
+          "Las cachés privadas se mantienen coherentes mediante protocolos como MESI: una escritura invalida las demás copias. Variables independientes dentro de una misma línea de caché causan falso compartimiento.",
+          "SIMD y las GPU aplican una instrucción a muchos datos; la divergencia y el código serial las limitan. La ley de Amdahl acota la aceleración según la fracción serial, la ley de Gustafson describe cargas que crecen con la máquina y las proporciones de los benchmarks se resumen con la media geométrica."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Assuming branches are free because the code is correct. A data-dependent `if` on random data can mispredict half the time; sorting the data or writing branchless code can change runtime dramatically.",
+          "Expecting a 4-wide core to run 4 instructions every cycle. Dependency chains, cache misses and mispredictions keep real IPC far lower.",
+          "Packing per-thread counters into one array. Different cores writing to the same 64-byte line bounce it between caches; pad each counter to its own line.",
+          "Reporting the arithmetic mean of speedup ratios, or quoting a parallel speedup without the serial fraction. Use the geometric mean, and remember Amdahl's ceiling of 1 / (1 - p)."
+        ],
+        "es": [
+          "Suponer que los saltos son gratis porque el código es correcto. Un `if` que depende de datos aleatorios puede fallar la predicción la mitad de las veces; ordenar los datos o escribir código sin saltos puede cambiar mucho el tiempo de ejecución.",
+          "Esperar que un núcleo de ancho 4 ejecute 4 instrucciones en cada ciclo. Las cadenas de dependencias, los fallos de caché y las predicciones fallidas dejan el IPC real muy por debajo.",
+          "Juntar los contadores de cada hilo en un mismo arreglo. Núcleos distintos que escriben en la misma línea de 64 bytes la hacen rebotar entre cachés; separa cada contador en su propia línea.",
+          "Informar la media aritmética de las proporciones de aceleración, o anunciar una aceleración paralela sin la fracción serial. Usa la media geométrica y recuerda el techo de Amdahl de 1 / (1 - p)."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: by hand, run a 2-bit counter starting at 'weakly taken' (2) on the trace T N N T T N and count the mispredictions.",
+          "Core: add a 2-bit predictor with a 2-bit global history (four counters, chosen by the last two outcomes) to the branch example and test it on the alternating T N trace.",
+          "Core: in the ILP example, rename the registers so the second half of the code reuses r1 and r2, add the resulting false dependencies, and see how in-order and out-of-order machines react.",
+          "Stretch: in C, sum the elements greater than 128 in a random byte array, then sort the array first and time both versions; explain the difference with branch prediction."
+        ],
+        "es": [
+          "Calentamiento: ejecuta a mano un contador de 2 bits que empieza en 'débilmente tomado' (2) sobre la traza T N N T T N y cuenta las predicciones fallidas.",
+          "Núcleo: agrega al ejemplo de saltos un predictor de 2 bits con historia global de 2 bits (cuatro contadores, elegidos según los dos últimos resultados) y pruébalo con la traza alternada T N.",
+          "Núcleo: en el ejemplo de ILP, renombra los registros para que la segunda mitad del código reutilice r1 y r2, agrega las dependencias falsas que resultan y mira cómo reaccionan las máquinas en orden y fuera de orden.",
+          "Reto: en C, suma los elementos mayores que 128 de un arreglo de bytes aleatorios, luego ordena el arreglo antes y mide ambas versiones; explica la diferencia con la predicción de saltos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a 1-bit predictor mispredict twice per execution of an inner loop, while a 2-bit counter mispredicts only once?",
+          "Two threads each increment their own counter in `int counts[2]`, and the program gets slower with two cores than with one. What is happening?",
+          "A program is 90% parallel. What is the most speedup you can get from 16 cores, and from unlimited cores, according to Amdahl's law?"
+        ],
+        "es": [
+          "¿Por qué un predictor de 1 bit falla dos veces por cada ejecución de un ciclo interno, mientras que un contador de 2 bits falla solo una?",
+          "Dos hilos incrementan cada uno su propio contador en `int counts[2]`, y el programa se vuelve más lento con dos núcleos que con uno. ¿Qué está pasando?",
+          "Un programa es 90% paralelo. Según la ley de Amdahl, ¿cuál es la máxima aceleración que puedes obtener con 16 núcleos y con núcleos ilimitados?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Branch Prediction",
+            "es": "Predicción de saltos"
+          },
+          "definition": {
+            "en": "Branch prediction lets the front end keep fetching past a conditional branch by guessing its direction (and target) before it is resolved. A 1-bit predictor repeats the last outcome; a 2-bit saturating counter (states 0-3, predict taken at 2 or 3) changes its prediction only after two consecutive surprises. Wrong guesses flush the speculative instructions.",
+            "es": "La predicción de saltos permite que la etapa de búsqueda siga trayendo instrucciones más allá de un salto condicional, adivinando su dirección (y su destino) antes de que se resuelva. Un predictor de 1 bit repite el último resultado; un contador saturado de 2 bits (estados 0-3, predice tomado en 2 o 3) cambia su predicción solo después de dos sorpresas seguidas. Las predicciones erróneas descartan las instrucciones especulativas."
+          }
+        },
+        {
+          "term": {
+            "en": "Instruction-Level Parallelism",
+            "es": "Paralelismo a nivel de instrucción"
+          },
+          "definition": {
+            "en": "Instruction-level parallelism is the number of instructions in a program that can execute at the same time because they do not depend on each other. Superscalar processors issue several instructions per cycle; out-of-order processors use register renaming, reservation stations and a reorder buffer to run ready instructions early while committing results in program order.",
+            "es": "El paralelismo a nivel de instrucción es la cantidad de instrucciones de un programa que pueden ejecutarse al mismo tiempo porque no dependen entre sí. Los procesadores superescalares emiten varias instrucciones por ciclo; los procesadores fuera de orden usan renombrado de registros, estaciones de reserva y un búfer de reordenamiento para ejecutar antes las instrucciones listas, confirmando los resultados en el orden del programa."
+          }
+        },
+        {
+          "term": {
+            "en": "Multicore and Cache Coherence",
+            "es": "Multinúcleo y coherencia de caché"
+          },
+          "definition": {
+            "en": "A multicore chip has several cores, each with private caches. Cache coherence guarantees that all cores see a single, up-to-date value for each address. In the MESI protocol each line is Modified, Exclusive, Shared or Invalid; reads may share a line, and a write invalidates every other copy. False sharing is coherence traffic caused by unrelated data in one line.",
+            "es": "Un chip multinúcleo tiene varios núcleos, cada uno con cachés privadas. La coherencia de caché garantiza que todos los núcleos vean un único valor actualizado para cada dirección. En el protocolo MESI cada línea está en estado Modificado, Exclusivo, Compartido o Inválido; las lecturas pueden compartir una línea y una escritura invalida todas las demás copias. El falso compartimiento es el tráfico de coherencia causado por datos no relacionados que están en una misma línea."
+          }
+        },
+        {
+          "term": {
+            "en": "SIMD and GPUs",
+            "es": "SIMD y GPU"
+          },
+          "definition": {
+            "en": "SIMD (single instruction, multiple data) instructions such as x86 AVX `vaddps` or RISC-V `vadd.vv` operate on all lanes of a vector register at once. GPUs scale the idea to thousands of threads grouped into warps that share one instruction stream; when threads in a warp take different branches, the warp executes both paths with lanes masked off.",
+            "es": "Las instrucciones SIMD (una instrucción, múltiples datos), como `vaddps` de AVX en x86 o `vadd.vv` en RISC-V, operan a la vez sobre todos los carriles de un registro vectorial. Las GPU llevan la idea a miles de hilos agrupados en warps que comparten un mismo flujo de instrucciones; cuando los hilos de un warp toman saltos distintos, el warp ejecuta ambos caminos con los carriles inactivos enmascarados."
+          }
+        },
+        {
+          "term": {
+            "en": "Measuring Performance",
+            "es": "Medir el rendimiento"
+          },
+          "definition": {
+            "en": "Performance is measured as execution time on representative workloads (benchmarks such as SPEC CPU). Speedup = old time / new time; ratios across a suite are summarised with the geometric mean. Amdahl's law, 1 / ((1 - p) + p / s), bounds the gain from speeding up a fraction p; Gustafson's law, n - (1 - p)(n - 1), gives the scaled speedup when the problem grows with n processors.",
+            "es": "El rendimiento se mide como tiempo de ejecución sobre cargas representativas (benchmarks como SPEC CPU). Aceleración = tiempo anterior / tiempo nuevo; las proporciones de un conjunto de pruebas se resumen con la media geométrica. La ley de Amdahl, 1 / ((1 - p) + p / s), acota la ganancia de acelerar una fracción p; la ley de Gustafson, n - (1 - p)(n - 1), da la aceleración escalada cuando el problema crece con n procesadores."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Computer Architecture course, ETH Zurich (Onur Mutlu, lectures and slides)",
+            "es": "Curso Computer Architecture, ETH Zúrich (Onur Mutlu, clases y diapositivas, en inglés)"
+          },
+          "url": "https://safari.ethz.ch/architecture/"
+        },
+        {
+          "label": {
+            "en": "Dan Luu: Branch prediction (an illustrated introduction)",
+            "es": "Dan Luu: Branch prediction (introducción ilustrada, en inglés)"
+          },
+          "url": "https://danluu.com/branch-prediction/"
+        },
+        {
+          "label": {
+            "en": "SPEC CPU 2017 benchmark suite",
+            "es": "Conjunto de benchmarks SPEC CPU 2017 (en inglés)"
+          },
+          "url": "https://www.spec.org/cpu2017/"
+        },
+        {
+          "label": {
+            "en": "RISC-V Vector extension specification",
+            "es": "Especificación de la extensión vectorial de RISC-V (en inglés)"
+          },
+          "url": "https://github.com/riscv/riscv-v-spec"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A 2-bit saturating counter is in state 3 (strongly taken). The branch is not taken once, then taken. What does it predict for the taken outcome?",
+            "es": "Un contador saturado de 2 bits está en el estado 3 (fuertemente tomado). El salto no se toma una vez y luego sí se toma. ¿Qué predice para ese último resultado?"
+          },
+          "options": {
+            "en": [
+              "Taken, because it moved only to state 2",
+              "Not taken, because it remembers the last outcome",
+              "It cannot predict after a misprediction",
+              "Taken only if the target is in the cache"
+            ],
+            "es": [
+              "Tomado, porque solo bajó al estado 2",
+              "No tomado, porque recuerda el último resultado",
+              "No puede predecir después de un fallo",
+              "Tomado solo si el destino está en la caché"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "One not-taken outcome moves the counter from 3 to 2, which still predicts taken. That hysteresis is what saves the second misprediction a 1-bit predictor would make after a loop exit.",
+            "es": "Un resultado no tomado mueve el contador de 3 a 2, que sigue prediciendo tomado. Esa histéresis es lo que evita el segundo fallo que cometería un predictor de 1 bit después de la salida de un ciclo."
+          }
+        },
+        {
+          "question": {
+            "en": "20% of instructions are branches, 10% of them mispredict, and each misprediction costs 15 cycles. With a base CPI of 1, what is the CPI?",
+            "es": "El 20% de las instrucciones son saltos, el 10% de ellos se predice mal y cada fallo cuesta 15 ciclos. Con un CPI base de 1, ¿cuál es el CPI?"
+          },
+          "options": {
+            "en": [
+              "1.03",
+              "1.15",
+              "1.30",
+              "4.0"
+            ],
+            "es": [
+              "1.03",
+              "1.15",
+              "1.30",
+              "4.0"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "CPI = 1 + 0.20 x 0.10 x 15 = 1 + 0.30 = 1.30. A 90% accurate predictor still costs 30% extra time on this deep pipeline.",
+            "es": "CPI = 1 + 0.20 x 0.10 x 15 = 1 + 0.30 = 1.30. Un predictor con 90% de aciertos todavía cuesta un 30% más de tiempo en este pipeline profundo."
+          }
+        },
+        {
+          "question": {
+            "en": "What lets an out-of-order processor run a later independent instruction before an earlier stalled load, without the program noticing?",
+            "es": "¿Qué permite que un procesador fuera de orden ejecute una instrucción independiente posterior antes que una carga anterior detenida, sin que el programa lo note?"
+          },
+          "options": {
+            "en": [
+              "It commits results in program order through a reorder buffer",
+              "It skips the load entirely",
+              "The compiler marks the instruction as parallel",
+              "It runs the instructions on a different core"
+            ],
+            "es": [
+              "Confirma los resultados en el orden del programa mediante un búfer de reordenamiento",
+              "Se saltea la carga por completo",
+              "El compilador marca la instrucción como paralela",
+              "Ejecuta las instrucciones en otro núcleo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Execution happens out of order, but results become architecturally visible (retire) in order, so exceptions and the final register state look exactly as if the program ran sequentially.",
+            "es": "La ejecución ocurre fuera de orden, pero los resultados se vuelven visibles para la arquitectura (se retiran) en orden, así que las excepciones y el estado final de los registros quedan exactamente como si el programa hubiera corrido en secuencia."
+          }
+        },
+        {
+          "question": {
+            "en": "Core 0 holds a line in state M. Core 1 reads the same address. What happens under MESI?",
+            "es": "El núcleo 0 tiene una línea en estado M. El núcleo 1 lee la misma dirección. ¿Qué pasa con MESI?"
+          },
+          "options": {
+            "en": [
+              "Core 1 reads the stale value from memory",
+              "Core 0 supplies or writes back the data and both copies become Shared",
+              "Core 0's copy becomes Exclusive and core 1 gets Invalid",
+              "The read waits until core 0 evicts the line"
+            ],
+            "es": [
+              "El núcleo 1 lee de memoria el valor viejo",
+              "El núcleo 0 entrega o escribe de vuelta el dato y ambas copias quedan en estado Compartido",
+              "La copia del núcleo 0 pasa a Exclusiva y el núcleo 1 recibe Inválida",
+              "La lectura espera a que el núcleo 0 desaloje la línea"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The Modified copy is the only up-to-date one, so the owner snoops the bus request, flushes the data and downgrades to Shared; the reader receives the current value in Shared.",
+            "es": "La copia Modificada es la única actualizada, así que el dueño detecta el pedido en el bus, vuelca el dato y baja a Compartido; el lector recibe el valor actual en estado Compartido."
+          }
+        },
+        {
+          "question": {
+            "en": "A GPU warp of 32 threads reaches an if/else where 31 threads take 'then' and 1 takes 'else'. Each side costs 10 cycles. How long does the warp spend on the if/else?",
+            "es": "Un warp de GPU de 32 hilos llega a un if/else donde 31 hilos toman el 'then' y 1 toma el 'else'. Cada lado cuesta 10 ciclos. ¿Cuánto tarda el warp en el if/else?"
+          },
+          "options": {
+            "en": [
+              "10 cycles",
+              "about 10.3 cycles",
+              "20 cycles",
+              "320 cycles"
+            ],
+            "es": [
+              "10 ciclos",
+              "unos 10.3 ciclos",
+              "20 ciclos",
+              "320 ciclos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "All threads in a warp share one instruction stream, so the warp executes the 'then' side with one lane masked and then the 'else' side with 31 lanes masked: 10 + 10 = 20 cycles.",
+            "es": "Todos los hilos de un warp comparten un mismo flujo de instrucciones, así que el warp ejecuta el 'then' con un carril enmascarado y después el 'else' con 31 carriles enmascarados: 10 + 10 = 20 ciclos."
+          }
+        },
+        {
+          "question": {
+            "en": "A program spends 40% of its time in a function you make 10x faster. What is the overall speedup?",
+            "es": "Un programa pasa el 40% de su tiempo en una función que haces 10 veces más rápida. ¿Cuál es la aceleración total?"
+          },
+          "options": {
+            "en": [
+              "about 1.56x",
+              "4x",
+              "10x",
+              "about 1.4x"
+            ],
+            "es": [
+              "unas 1.56 veces",
+              "4 veces",
+              "10 veces",
+              "unas 1.4 veces"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Amdahl: 1 / (0.6 + 0.4 / 10) = 1 / 0.64 = 1.5625. The untouched 60% dominates; even an infinitely fast function gives only 1 / 0.6, about 1.67x.",
+            "es": "Amdahl: 1 / (0.6 + 0.4 / 10) = 1 / 0.64 = 1.5625. El 60% que no se tocó domina; incluso una función infinitamente rápida daría solo 1 / 0.6, unas 1.67 veces."
           }
         }
       ]

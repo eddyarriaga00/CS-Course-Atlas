@@ -142,6 +142,12 @@
    "type": "playlist",
    "title": "Operating System",
    "channel": "Neso Academy"
+  },
+  "architecture": {
+   "id": "PLUl4u3cNGP62WVs95MNq3dQBqY2vGOtQ2",
+   "type": "playlist",
+   "title": "MIT 6.004 Computation Structures, Spring 2017",
+   "channel": "MIT OpenCourseWare"
   }
  },
  "modules": {
@@ -4984,6 +4990,166 @@
      "type": "video",
      "title": "How filesystem journaling actually prevents data corruption",
      "channel": "Red Hat Enterprise Linux"
+    }
+   }
+  },
+  "arch-isa": {
+   "series": {
+    "id": "PLUl4u3cNGP62WVs95MNq3dQBqY2vGOtQ2",
+    "type": "playlist",
+    "title": "MIT 6.004 Computation Structures, Spring 2017",
+    "channel": "MIT OpenCourseWare"
+   },
+   "topics": {
+    "What an ISA Is: RISC and CISC": {
+     "id": "6Rxade2nEjk",
+     "type": "video",
+     "title": "RISC versus CISC",
+     "channel": "Computer Science Lessons"
+    },
+    "Registers and Memory Addressing": {
+     "id": "41RyDXIoq2w",
+     "type": "video",
+     "title": "MIT 6.004 L02: RISC-V Assembly",
+     "channel": "Silvina Hanono Wachman"
+    },
+    "Instruction Formats and Encoding": {
+     "id": "MpFv2_nuXv4",
+     "type": "video",
+     "title": "[CS61C FA20] Lecture 11.2 - RISC-V Instruction Formats I: R-Format Layout",
+     "channel": "CS 61C Departmental"
+    },
+    "From C to Instructions: Calls and the Stack": {
+     "id": "ZUWb9HHXGHM",
+     "type": "video",
+     "title": "12.2.1 Procedures",
+     "channel": "MIT OpenCourseWare"
+    },
+    "The Performance Equation": {
+     "id": "FFJu2LzOiK0",
+     "type": "video",
+     "title": "Computer Architecture Performance: Part 1: Metrics, Iron Law, Averages",
+     "channel": "Gedare Bloom"
+    }
+   }
+  },
+  "arch-datapath": {
+   "series": {
+    "id": "PLUl4u3cNGP62WVs95MNq3dQBqY2vGOtQ2",
+    "type": "playlist",
+    "title": "MIT 6.004 Computation Structures, Spring 2017",
+    "channel": "MIT OpenCourseWare"
+   },
+   "topics": {
+    "The ALU and Condition Flags": {
+     "id": "Q3B4uZ74p8Y",
+     "type": "video",
+     "title": "MIT 6.004 L09: Programmable Machines",
+     "channel": "Silvina Hanono Wachman"
+    },
+    "The Single-Cycle Datapath": {
+     "id": "zNol8duWrro",
+     "type": "video",
+     "title": "MIT 6.004 L11: Single Cycle Processors",
+     "channel": "Silvina Hanono Wachman"
+    },
+    "Control Signals": {
+     "id": "WdbCaCoOgVY",
+     "type": "video",
+     "title": "MIT 6.004 L18: Implementing Pipelined Processors",
+     "channel": "Silvina Hanono Wachman"
+    },
+    "Pipelining: Throughput and Latency": {
+     "id": "5NQkhqZe8_8",
+     "type": "video",
+     "title": "MIT 6.004 L15: Introduction to Pipelining",
+     "channel": "Silvina Hanono Wachman"
+    },
+    "Pipeline Hazards": {
+     "id": "TMpjvAvQCWA",
+     "type": "video",
+     "title": "MIT 6.004 L16: Processor Pipelining",
+     "channel": "Silvina Hanono Wachman"
+    }
+   }
+  },
+  "arch-memory": {
+   "series": {
+    "id": "PLUl4u3cNGP62WVs95MNq3dQBqY2vGOtQ2",
+    "type": "playlist",
+    "title": "MIT 6.004 Computation Structures, Spring 2017",
+    "channel": "MIT OpenCourseWare"
+   },
+   "topics": {
+    "Locality": {
+     "id": "6JpLD3PUAZk",
+     "type": "video",
+     "title": "Why do CPUs Need Caches? - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Direct-Mapped Caches": {
+     "id": "p2DReFbW35c",
+     "type": "video",
+     "title": "14.2.7 Direct-mapped Caches",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Associativity and Replacement": {
+     "id": "q30W7ApRqjI",
+     "type": "video",
+     "title": "14.2.9 Associative Caches",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Write Policies and AMAT": {
+     "id": "-XqdkA931ag",
+     "type": "video",
+     "title": "MIT 6.004 L14: Cache Implementation",
+     "channel": "Silvina Hanono Wachman"
+    },
+    "Virtual Memory and the TLB": {
+     "id": "W7Scg6LfZhY",
+     "type": "video",
+     "title": "MIT 6.004 L20: Virtual Memory",
+     "channel": "Silvina Hanono Wachman"
+    }
+   }
+  },
+  "arch-performance": {
+   "series": {
+    "id": "PLUl4u3cNGP62WVs95MNq3dQBqY2vGOtQ2",
+    "type": "playlist",
+    "title": "MIT 6.004 Computation Structures, Spring 2017",
+    "channel": "MIT OpenCourseWare"
+   },
+   "topics": {
+    "Branch Prediction": {
+     "id": "2UgcdfsY7ks",
+     "type": "video",
+     "title": "Digital Design & Comp. Arch: L17: Branch Prediction (Spring 2026)",
+     "channel": "Onur Mutlu Lectures"
+    },
+    "Instruction-Level Parallelism": {
+     "id": "P-mXr9adbCc",
+     "type": "video",
+     "title": "Lecture 12. Out of Order Execution - Carnegie Mellon - Comp. Arch. 2015 - Onur Mutlu",
+     "channel": "Carnegie Mellon Computer Architecture"
+    },
+    "Multicore and Cache Coherence": {
+     "id": "83jOKVb_HTM",
+     "type": "video",
+     "title": "MIT 6.004 L25: Cache Coherence",
+     "channel": "Silvina Hanono Wachman"
+    },
+    "SIMD and GPUs": {
+     "id": "h9Z4oGN89MU",
+     "type": "video",
+     "title": "How do Graphics Cards Work?  Exploring GPU Architecture",
+     "channel": "Branch Education"
+    },
+    "Measuring Performance": {
+     "id": "WdRiZEwBhsM",
+     "type": "video",
+     "title": "Understanding Parallel Computing: Amdahl's Law",
+     "channel": "LinuxMagazine"
     }
    }
   }

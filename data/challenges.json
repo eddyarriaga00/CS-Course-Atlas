@@ -12630,5 +12630,609 @@
     ]
    ]
   }
+ ],
+ "arch-isa": [
+  {
+   "id": "arch-decode-rtype",
+   "title": {
+    "en": "Decode an R-type instruction",
+    "es": "Decodifica una instrucción de tipo R"
+   },
+   "prompt": {
+    "en": "Write `decode_r(word)` that takes a 32-bit RV32I R-type instruction and returns a tuple `(funct7, rs2, rs1, funct3, rd, opcode)`. Layout from bit 31 down: funct7 (7 bits), rs2 (5), rs1 (5), funct3 (3), rd (5), opcode (7).",
+    "es": "Escribe `decode_r(word)` que reciba una instrucción RV32I de tipo R de 32 bits y devuelva la tupla `(funct7, rs2, rs1, funct3, rd, opcode)`. Distribución desde el bit 31 hacia abajo: funct7 (7 bits), rs2 (5), rs1 (5), funct3 (3), rd (5), opcode (7)."
+   },
+   "starter": "def decode_r(word):\n    opcode = word & 0x7F\n    rd = word >> 7\n    funct3 = word >> 12\n    rs1 = word >> 15\n    rs2 = word >> 20\n    funct7 = word >> 25\n    return (funct7, rs2, rs1, funct3, rd, opcode)\n",
+   "solution": "def decode_r(word):\n    opcode = word & 0x7F\n    rd = (word >> 7) & 0x1F\n    funct3 = (word >> 12) & 0x7\n    rs1 = (word >> 15) & 0x1F\n    rs2 = (word >> 20) & 0x1F\n    funct7 = (word >> 25) & 0x7F\n    return (funct7, rs2, rs1, funct3, rd, opcode)\n",
+   "hint": {
+    "en": "Shifting moves a field down to bit 0, but the higher fields are still attached. Mask with `& 0x1F` for 5-bit fields and `& 0x7` for funct3.",
+    "es": "Desplazar baja el campo hasta el bit 0, pero los campos superiores siguen pegados. Aplica la máscara `& 0x1F` para los campos de 5 bits y `& 0x7` para funct3."
+   },
+   "tests": [
+    [
+     "decode_r(0x007302B3)",
+     "(0, 7, 6, 0, 5, 51)"
+    ],
+    [
+     "decode_r(0x407302B3)",
+     "(32, 7, 6, 0, 5, 51)"
+    ],
+    [
+     "decode_r(0x00C5F533)",
+     "(0, 12, 11, 7, 10, 51)"
+    ],
+    [
+     "decode_r(0x01FF8FB3)",
+     "(0, 31, 31, 0, 31, 51)"
+    ]
+   ]
+  },
+  {
+   "id": "arch-encode-addi",
+   "title": {
+    "en": "Encode addi",
+    "es": "Codifica addi"
+   },
+   "prompt": {
+    "en": "Write `encode_addi(rd, rs1, imm)` that returns the 32-bit I-type word for `addi rd, rs1, imm`. Layout: imm[11:0] | rs1 | funct3=0 | rd | opcode=0b0010011. `imm` is between -2048 and 2047 and must be stored as 12-bit two's complement.",
+    "es": "Escribe `encode_addi(rd, rs1, imm)` que devuelva la palabra de tipo I de 32 bits para `addi rd, rs1, imm`. Distribución: imm[11:0] | rs1 | funct3=0 | rd | opcode=0b0010011. `imm` está entre -2048 y 2047 y debe guardarse en complemento a dos de 12 bits."
+   },
+   "starter": "def encode_addi(rd, rs1, imm):\n    return imm << 20 | rs1 << 15 | rd << 7 | 0b0010011\n",
+   "solution": "def encode_addi(rd, rs1, imm):\n    return (imm & 0xFFF) << 20 | rs1 << 15 | 0 << 12 | rd << 7 | 0b0010011\n",
+   "hint": {
+    "en": "A negative Python int has infinitely many 1 bits. `imm & 0xFFF` keeps just the 12-bit two's complement pattern before you shift it into place.",
+    "es": "Un int negativo en Python tiene infinitos bits en 1. `imm & 0xFFF` conserva solo el patrón de 12 bits en complemento a dos antes de desplazarlo a su lugar."
+   },
+   "tests": [
+    [
+     "encode_addi(5, 6, -3)",
+     "0xFFD30293"
+    ],
+    [
+     "encode_addi(12, 0, 0)",
+     "0x00000613"
+    ],
+    [
+     "encode_addi(1, 0, 100)",
+     "0x06400093"
+    ],
+    [
+     "encode_addi(2, 2, -16)",
+     "0xFF010113"
+    ]
+   ]
+  },
+  {
+   "id": "arch-weighted-cpi",
+   "title": {
+    "en": "Average CPI from a mix",
+    "es": "CPI promedio a partir de una mezcla"
+   },
+   "prompt": {
+    "en": "Write `average_cpi(counts, cycles)` where `counts` maps an instruction class to how many times it ran and `cycles` maps it to its cycles per instruction. Return total cycles divided by total instructions, rounded to 2 decimals.",
+    "es": "Escribe `average_cpi(counts, cycles)` donde `counts` asocia cada clase de instrucción con cuántas veces se ejecutó y `cycles` con sus ciclos por instrucción. Devuelve el total de ciclos dividido por el total de instrucciones, redondeado a 2 decimales."
+   },
+   "starter": "def average_cpi(counts, cycles):\n    # plain average of the CPI values\n    return round(sum(cycles.values()) / len(cycles), 2)\n",
+   "solution": "def average_cpi(counts, cycles):\n    total_cycles = sum(n * cycles[k] for k, n in counts.items())\n    total_instrs = sum(counts.values())\n    return round(total_cycles / total_instrs, 2)\n",
+   "hint": {
+    "en": "Weight each class by how often it ran: total cycles is the sum of count x CPI over all classes.",
+    "es": "Pondera cada clase por cuántas veces se ejecutó: el total de ciclos es la suma de cantidad x CPI de todas las clases."
+   },
+   "tests": [
+    [
+     "average_cpi({'alu': 50, 'load': 20, 'store': 10, 'branch': 20}, {'alu': 1, 'load': 4, 'store': 3, 'branch': 2})",
+     "2.0"
+    ],
+    [
+     "average_cpi({'alu': 90, 'load': 10}, {'alu': 1, 'load': 5})",
+     "1.4"
+    ],
+    [
+     "average_cpi({'add': 8, 'addi': 19, 'blt': 8, 'lw': 8, 'sw': 1}, {'add': 1, 'addi': 1, 'blt': 3, 'lw': 5, 'sw': 4})",
+     "2.16"
+    ]
+   ]
+  },
+  {
+   "id": "arch-faster-design",
+   "title": {
+    "en": "Which design is faster?",
+    "es": "¿Qué diseño es más rápido?"
+   },
+   "prompt": {
+    "en": "Write `speedup(ic_a, cpi_a, ghz_a, ic_b, cpi_b, ghz_b)` that returns how many times faster design B is than design A (time_A / time_B), using CPU time = IC x CPI / clock rate. Round to 2 decimals.",
+    "es": "Escribe `speedup(ic_a, cpi_a, ghz_a, ic_b, cpi_b, ghz_b)` que devuelva cuántas veces más rápido es el diseño B que el A (tiempo_A / tiempo_B), usando tiempo de CPU = IC x CPI / frecuencia. Redondea a 2 decimales."
+   },
+   "starter": "def speedup(ic_a, cpi_a, ghz_a, ic_b, cpi_b, ghz_b):\n    # compares clock rates only\n    return round(ghz_b / ghz_a, 2)\n",
+   "solution": "def speedup(ic_a, cpi_a, ghz_a, ic_b, cpi_b, ghz_b):\n    time_a = ic_a * cpi_a / ghz_a\n    time_b = ic_b * cpi_b / ghz_b\n    return round(time_a / time_b, 2)\n",
+   "hint": {
+    "en": "Compute each design's time with all three factors. The GHz units cancel in the ratio, so you do not need to multiply by 1e9.",
+    "es": "Calcula el tiempo de cada diseño con los tres factores. Las unidades de GHz se cancelan en el cociente, así que no hace falta multiplicar por 1e9."
+   },
+   "tests": [
+    [
+     "speedup(1000, 2.0, 2.0, 1000, 2.4, 3.0)",
+     "1.25"
+    ],
+    [
+     "speedup(1000, 2.0, 2.0, 700, 3.1, 2.0)",
+     "0.92"
+    ],
+    [
+     "speedup(500, 1.2, 1.0, 500, 2.0, 2.0)",
+     "1.2"
+    ],
+    [
+     "speedup(1000, 2.0, 2.0, 850, 1.95, 2.0)",
+     "1.21"
+    ]
+   ]
+  }
+ ],
+ "arch-datapath": [
+  {
+   "id": "arch-alu-flags",
+   "title": {
+    "en": "ALU flags",
+    "es": "Banderas de la ALU"
+   },
+   "prompt": {
+    "en": "Write `add_flags(a, b)` for 8-bit unsigned inputs (0-255). Return a tuple `(result, N, Z, C, V)` where result is `(a + b) & 0xFF`, N is the top bit of the result, Z is 1 if the result is 0, C is 1 if `a + b > 255`, and V is 1 if a and b have the same top bit but the result's top bit differs.",
+    "es": "Escribe `add_flags(a, b)` para entradas de 8 bits sin signo (0-255). Devuelve la tupla `(result, N, Z, C, V)` donde result es `(a + b) & 0xFF`, N es el bit más alto del resultado, Z vale 1 si el resultado es 0, C vale 1 si `a + b > 255` y V vale 1 si a y b tienen el mismo bit más alto pero el del resultado es distinto."
+   },
+   "starter": "def add_flags(a, b):\n    r = (a + b) & 0xFF\n    n = 1 if r & 0x80 else 0\n    z = 1 if r == 0 else 0\n    c = 1 if a + b > 255 else 0\n    v = c          # wrong: carry is not signed overflow\n    return (r, n, z, c, v)\n",
+   "solution": "def add_flags(a, b):\n    r = (a + b) & 0xFF\n    n = 1 if r & 0x80 else 0\n    z = 1 if r == 0 else 0\n    c = 1 if a + b > 255 else 0\n    same_sign = (a & 0x80) == (b & 0x80)\n    v = 1 if same_sign and (r & 0x80) != (a & 0x80) else 0\n    return (r, n, z, c, v)\n",
+   "hint": {
+    "en": "Signed overflow can only happen when both operands have the same sign. Compare bit 7 of a, b and the result.",
+    "es": "El desbordamiento con signo solo puede ocurrir cuando ambos operandos tienen el mismo signo. Compara el bit 7 de a, de b y del resultado."
+   },
+   "tests": [
+    [
+     "add_flags(20, 22)",
+     "(42, 0, 0, 0, 0)"
+    ],
+    [
+     "add_flags(200, 100)",
+     "(44, 0, 0, 1, 0)"
+    ],
+    [
+     "add_flags(100, 50)",
+     "(150, 1, 0, 0, 1)"
+    ],
+    [
+     "add_flags(128, 128)",
+     "(0, 0, 1, 1, 1)"
+    ],
+    [
+     "add_flags(255, 1)",
+     "(0, 0, 1, 1, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "arch-control-signals",
+   "title": {
+    "en": "Generate control signals",
+    "es": "Genera las señales de control"
+   },
+   "prompt": {
+    "en": "Write `control(opcode)` that returns a dict with keys `RegWrite`, `ALUSrc`, `MemRead`, `MemWrite`, `MemToReg`, `Branch` (each 0 or 1) for these RV32I opcodes: 0b0110011 (R-type), 0b0010011 (addi), 0b0000011 (lw), 0b0100011 (sw), 0b1100011 (beq).",
+    "es": "Escribe `control(opcode)` que devuelva un diccionario con las claves `RegWrite`, `ALUSrc`, `MemRead`, `MemWrite`, `MemToReg`, `Branch` (cada una 0 o 1) para estos opcodes de RV32I: 0b0110011 (tipo R), 0b0010011 (addi), 0b0000011 (lw), 0b0100011 (sw), 0b1100011 (beq)."
+   },
+   "starter": "def control(opcode):\n    # every instruction writes a register and uses the immediate?\n    return {'RegWrite': 1, 'ALUSrc': 1, 'MemRead': 0, 'MemWrite': 0, 'MemToReg': 0, 'Branch': 0}\n",
+   "solution": "def control(opcode):\n    names = ['RegWrite', 'ALUSrc', 'MemRead', 'MemWrite', 'MemToReg', 'Branch']\n    table = {\n        0b0110011: (1, 0, 0, 0, 0, 0),\n        0b0010011: (1, 1, 0, 0, 0, 0),\n        0b0000011: (1, 1, 1, 0, 1, 0),\n        0b0100011: (0, 1, 0, 1, 0, 0),\n        0b1100011: (0, 0, 0, 0, 0, 1),\n    }\n    return dict(zip(names, table[opcode]))\n",
+   "hint": {
+    "en": "Ask three questions per instruction: does it write a register, is the ALU's second input an immediate, and does it touch data memory? Stores and branches never write a register.",
+    "es": "Hazte tres preguntas por instrucción: ¿escribe un registro?, ¿la segunda entrada de la ALU es un inmediato?, ¿toca la memoria de datos? Los almacenamientos y los saltos nunca escriben un registro."
+   },
+   "tests": [
+    [
+     "control(0b0110011)",
+     "{'RegWrite': 1, 'ALUSrc': 0, 'MemRead': 0, 'MemWrite': 0, 'MemToReg': 0, 'Branch': 0}"
+    ],
+    [
+     "control(0b0000011)",
+     "{'RegWrite': 1, 'ALUSrc': 1, 'MemRead': 1, 'MemWrite': 0, 'MemToReg': 1, 'Branch': 0}"
+    ],
+    [
+     "control(0b0100011)",
+     "{'RegWrite': 0, 'ALUSrc': 1, 'MemRead': 0, 'MemWrite': 1, 'MemToReg': 0, 'Branch': 0}"
+    ],
+    [
+     "control(0b1100011)['Branch'], control(0b1100011)['RegWrite']",
+     "(1, 0)"
+    ],
+    [
+     "control(0b0010011)['ALUSrc']",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "arch-pipeline-cycles",
+   "title": {
+    "en": "Pipeline cycle count",
+    "es": "Ciclos de un pipeline"
+   },
+   "prompt": {
+    "en": "Write `pipeline_cycles(n, stages, stalls, taken_branches, penalty)` that returns the total cycles for n instructions on a pipeline with `stages` stages, plus `stalls` bubble cycles and `penalty` cycles for each taken branch. With no hazards, n instructions take `stages + n - 1` cycles (0 instructions take 0 cycles).",
+    "es": "Escribe `pipeline_cycles(n, stages, stalls, taken_branches, penalty)` que devuelva el total de ciclos para n instrucciones en un pipeline de `stages` etapas, más `stalls` ciclos de burbuja y `penalty` ciclos por cada salto tomado. Sin riesgos, n instrucciones tardan `stages + n - 1` ciclos (0 instrucciones tardan 0 ciclos)."
+   },
+   "starter": "def pipeline_cycles(n, stages, stalls, taken_branches, penalty):\n    return n * stages + stalls + taken_branches * penalty\n",
+   "solution": "def pipeline_cycles(n, stages, stalls, taken_branches, penalty):\n    if n == 0:\n        return 0\n    return stages + n - 1 + stalls + taken_branches * penalty\n",
+   "hint": {
+    "en": "The first instruction needs `stages` cycles to fill the pipeline; after that one instruction finishes per cycle. Bubbles and flushes each add whole cycles.",
+    "es": "La primera instrucción necesita `stages` ciclos para llenar el pipeline; después termina una instrucción por ciclo. Cada burbuja y cada descarte suman ciclos enteros."
+   },
+   "tests": [
+    [
+     "pipeline_cycles(5, 5, 0, 0, 2)",
+     "9"
+    ],
+    [
+     "pipeline_cycles(100, 5, 0, 0, 2)",
+     "104"
+    ],
+    [
+     "pipeline_cycles(30, 5, 6, 5, 2)",
+     "50"
+    ],
+    [
+     "pipeline_cycles(5, 5, 1, 1, 2)",
+     "12"
+    ],
+    [
+     "pipeline_cycles(0, 5, 0, 0, 2)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "arch-load-use",
+   "title": {
+    "en": "Count load-use stalls",
+    "es": "Cuenta las paradas de carga-uso"
+   },
+   "prompt": {
+    "en": "A program is a list of tuples `(op, dest, sources)`, e.g. `('lw', 'x1', ['x10'])`. On a 5-stage pipeline with full forwarding, the only data stall is one cycle when an instruction uses the destination of a `lw` that is IMMEDIATELY before it. Write `load_use_stalls(program)` that returns the number of stall cycles.",
+    "es": "Un programa es una lista de tuplas `(op, dest, sources)`, por ejemplo `('lw', 'x1', ['x10'])`. En un pipeline de 5 etapas con adelantamiento completo, la única parada de datos es de un ciclo cuando una instrucción usa el destino de un `lw` que está INMEDIATAMENTE antes de ella. Escribe `load_use_stalls(program)` que devuelva la cantidad de ciclos de parada."
+   },
+   "starter": "def load_use_stalls(program):\n    # counts every load, dependent or not\n    return sum(1 for op, dest, srcs in program if op == 'lw')\n",
+   "solution": "def load_use_stalls(program):\n    stalls = 0\n    for prev, cur in zip(program, program[1:]):\n        op, dest, _ = prev\n        if op == 'lw' and dest is not None and dest != 'x0' and dest in cur[2]:\n            stalls += 1\n    return stalls\n",
+   "hint": {
+    "en": "Compare each instruction with the one right before it. A load whose result is not used by the next instruction costs nothing; writes to x0 never create a dependency.",
+    "es": "Compara cada instrucción con la que está justo antes. Una carga cuyo resultado no usa la siguiente instrucción no cuesta nada; las escrituras en x0 nunca crean una dependencia."
+   },
+   "tests": [
+    [
+     "load_use_stalls([('lw','x1',['x10']), ('add','x2',['x1','x3'])])",
+     "1"
+    ],
+    [
+     "load_use_stalls([('lw','x1',['x10']), ('addi','x6',['x6']), ('add','x2',['x1','x3'])])",
+     "0"
+    ],
+    [
+     "load_use_stalls([('lw','x7',['x6']), ('add','x12',['x12','x7']), ('addi','x6',['x6']), ('lw','x8',['x6']), ('sw',None,['x8','x6'])])",
+     "2"
+    ],
+    [
+     "load_use_stalls([('add','x1',['x2','x3']), ('sub','x4',['x1','x5'])])",
+     "0"
+    ],
+    [
+     "load_use_stalls([('lw','x0',['x10']), ('add','x2',['x0','x3'])])",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "arch-memory": [
+  {
+   "id": "arch-split-address",
+   "title": {
+    "en": "Split an address",
+    "es": "Divide una dirección"
+   },
+   "prompt": {
+    "en": "Write `split_address(addr, block_size, num_sets)` that returns `(tag, index, offset)` for a cache with the given block size in bytes and number of sets (both powers of two).",
+    "es": "Escribe `split_address(addr, block_size, num_sets)` que devuelva `(tag, index, offset)` para una caché con el tamaño de bloque en bytes y la cantidad de conjuntos indicados (ambos potencias de dos)."
+   },
+   "starter": "def split_address(addr, block_size, num_sets):\n    offset = addr % block_size\n    index = addr % num_sets          # forgot to drop the offset bits\n    tag = addr // num_sets\n    return (tag, index, offset)\n",
+   "solution": "def split_address(addr, block_size, num_sets):\n    offset = addr % block_size\n    block = addr // block_size\n    index = block % num_sets\n    tag = block // num_sets\n    return (tag, index, offset)\n",
+   "hint": {
+    "en": "First compute the block number `addr // block_size`. The index and the tag both come from the block number, not from the byte address.",
+    "es": "Primero calcula el número de bloque `addr // block_size`. El índice y la etiqueta salen los dos del número de bloque, no de la dirección en bytes."
+   },
+   "tests": [
+    [
+     "split_address(0x0084, 16, 8)",
+     "(1, 0, 4)"
+    ],
+    [
+     "split_address(0x1234, 16, 8)",
+     "(36, 3, 4)"
+    ],
+    [
+     "split_address(0x1008C, 32, 32)",
+     "(64, 4, 12)"
+    ],
+    [
+     "split_address(0, 64, 64)",
+     "(0, 0, 0)"
+    ],
+    [
+     "split_address(0xFFFF, 64, 4)",
+     "(255, 3, 63)"
+    ]
+   ]
+  },
+  {
+   "id": "arch-direct-mapped-hits",
+   "title": {
+    "en": "Simulate a direct-mapped cache",
+    "es": "Simula una caché de correspondencia directa"
+   },
+   "prompt": {
+    "en": "Write `direct_mapped_hits(trace, block_size, lines)` that simulates an initially empty direct-mapped cache on a list of byte addresses and returns the number of hits.",
+    "es": "Escribe `direct_mapped_hits(trace, block_size, lines)` que simule una caché de correspondencia directa inicialmente vacía sobre una lista de direcciones en bytes y devuelva la cantidad de aciertos."
+   },
+   "starter": "def direct_mapped_hits(trace, block_size, lines):\n    seen = set()\n    hits = 0\n    for addr in trace:\n        block = addr // block_size\n        if block in seen:            # never evicts anything\n            hits += 1\n        seen.add(block)\n    return hits\n",
+   "solution": "def direct_mapped_hits(trace, block_size, lines):\n    tags = [None] * lines\n    hits = 0\n    for addr in trace:\n        block = addr // block_size\n        index, tag = block % lines, block // lines\n        if tags[index] == tag:\n            hits += 1\n        else:\n            tags[index] = tag\n    return hits\n",
+   "hint": {
+    "en": "Keep one stored tag per line. A miss replaces the tag in that line, so a block that maps to an occupied line evicts the previous one.",
+    "es": "Guarda una etiqueta por línea. Un fallo reemplaza la etiqueta de esa línea, así que un bloque que cae en una línea ocupada desaloja al anterior."
+   },
+   "tests": [
+    [
+     "direct_mapped_hits([0, 4, 8, 12, 16, 20], 16, 8)",
+     "4"
+    ],
+    [
+     "direct_mapped_hits([0x000, 0x080, 0x004, 0x084, 0x008, 0x088], 16, 8)",
+     "0"
+    ],
+    [
+     "direct_mapped_hits([0x000, 0x040, 0x004, 0x044], 16, 8)",
+     "2"
+    ],
+    [
+     "direct_mapped_hits([], 16, 8)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "arch-lru-set-assoc",
+   "title": {
+    "en": "Set-associative with LRU",
+    "es": "Asociativa por conjuntos con LRU"
+   },
+   "prompt": {
+    "en": "Write `lru_hits(blocks, num_sets, ways)` where `blocks` is a list of block numbers. Block b goes to set `b % num_sets`. Each set holds up to `ways` blocks; on a miss in a full set, evict the least recently used block. Return the number of hits.",
+    "es": "Escribe `lru_hits(blocks, num_sets, ways)` donde `blocks` es una lista de números de bloque. El bloque b va al conjunto `b % num_sets`. Cada conjunto guarda hasta `ways` bloques; si hay un fallo en un conjunto lleno, desaloja el bloque usado menos recientemente. Devuelve la cantidad de aciertos."
+   },
+   "starter": "def lru_hits(blocks, num_sets, ways):\n    sets = [[] for _ in range(num_sets)]\n    hits = 0\n    for b in blocks:\n        s = sets[b % num_sets]\n        if b in s:\n            hits += 1                # hit does not update recency (that is FIFO)\n        else:\n            if len(s) == ways:\n                s.pop(0)\n            s.append(b)\n    return hits\n",
+   "solution": "def lru_hits(blocks, num_sets, ways):\n    sets = [[] for _ in range(num_sets)]\n    hits = 0\n    for b in blocks:\n        s = sets[b % num_sets]\n        if b in s:\n            hits += 1\n            s.remove(b)\n            s.append(b)\n        else:\n            if len(s) == ways:\n                s.pop(0)\n            s.append(b)\n    return hits\n",
+   "hint": {
+    "en": "Keep each set as a list ordered from least to most recently used. On a hit, move the block to the end; on a miss in a full set, remove the first one.",
+    "es": "Guarda cada conjunto como una lista ordenada del usado menos recientemente al más reciente. En un acierto, mueve el bloque al final; en un fallo con el conjunto lleno, quita el primero."
+   },
+   "tests": [
+    [
+     "lru_hits([0, 8, 0, 8, 0, 8], 8, 1)",
+     "0"
+    ],
+    [
+     "lru_hits([0, 8, 0, 8, 0, 8], 4, 2)",
+     "4"
+    ],
+    [
+     "lru_hits([1, 2, 1, 3, 1, 4, 1], 1, 2)",
+     "3"
+    ],
+    [
+     "lru_hits([0, 1, 2, 3, 0, 1, 2, 3], 1, 3)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "arch-amat",
+   "title": {
+    "en": "AMAT of a hierarchy",
+    "es": "AMAT de una jerarquía"
+   },
+   "prompt": {
+    "en": "Write `amat(levels, memory_time)` where `levels` is a list of `(hit_time, miss_rate)` from L1 outward and `memory_time` is the main memory access time. Each level's miss penalty is the AMAT of everything below it. Return the AMAT rounded to 2 decimals.",
+    "es": "Escribe `amat(levels, memory_time)` donde `levels` es una lista de `(hit_time, miss_rate)` desde L1 hacia afuera y `memory_time` es el tiempo de acceso a la memoria principal. La penalización de cada nivel es el AMAT de todo lo que está debajo. Devuelve el AMAT redondeado a 2 decimales."
+   },
+   "starter": "def amat(levels, memory_time):\n    hit, miss = levels[0]\n    return round(hit + miss * memory_time, 2)   # ignores L2, L3...\n",
+   "solution": "def amat(levels, memory_time):\n    t = memory_time\n    for hit, miss in reversed(levels):\n        t = hit + miss * t\n    return round(t, 2)\n",
+   "hint": {
+    "en": "Work from memory upward: start with t = memory_time, then for the last level t = hit + miss x t, and repeat toward L1.",
+    "es": "Trabaja desde la memoria hacia arriba: empieza con t = memory_time, luego para el último nivel t = hit + miss x t, y repite hacia L1."
+   },
+   "tests": [
+    [
+     "amat([(1, 0.05)], 80)",
+     "5.0"
+    ],
+    [
+     "amat([(1, 0.05), (4, 0.2)], 80)",
+     "2.0"
+    ],
+    [
+     "amat([(1, 0.05), (4, 0.2), (12, 0.3)], 80)",
+     "1.56"
+    ],
+    [
+     "amat([(2, 0.1)], 50)",
+     "7.0"
+    ]
+   ]
+  }
+ ],
+ "arch-performance": [
+  {
+   "id": "arch-two-bit-predictor",
+   "title": {
+    "en": "Simulate a 2-bit predictor",
+    "es": "Simula un predictor de 2 bits"
+   },
+   "prompt": {
+    "en": "Write `mispredictions(trace, start=2)` where `trace` is a string of 'T' and 'N'. Use a 2-bit saturating counter (0-3) starting at `start`: predict taken when the counter is 2 or 3, then add 1 on T (max 3) or subtract 1 on N (min 0). Return the number of wrong predictions.",
+    "es": "Escribe `mispredictions(trace, start=2)` donde `trace` es un texto de 'T' y 'N'. Usa un contador saturado de 2 bits (0-3) que empieza en `start`: predice tomado cuando el contador vale 2 o 3, y luego suma 1 con T (máximo 3) o resta 1 con N (mínimo 0). Devuelve la cantidad de predicciones erróneas."
+   },
+   "starter": "def mispredictions(trace, start=2):\n    last = 'T' if start >= 2 else 'N'\n    wrong = 0\n    for outcome in trace:          # this is a 1-bit predictor\n        if last != outcome:\n            wrong += 1\n        last = outcome\n    return wrong\n",
+   "solution": "def mispredictions(trace, start=2):\n    counter, wrong = start, 0\n    for outcome in trace:\n        guess = 'T' if counter >= 2 else 'N'\n        if guess != outcome:\n            wrong += 1\n        if outcome == 'T':\n            counter = min(3, counter + 1)\n        else:\n            counter = max(0, counter - 1)\n    return wrong\n",
+   "hint": {
+    "en": "Predict first, compare with the outcome, and only then update the counter. Saturate at 0 and 3 so long runs do not push it further.",
+    "es": "Primero predice, compara con el resultado y recién después actualiza el contador. Satúralo en 0 y en 3 para que las rachas largas no lo empujen más allá."
+   },
+   "tests": [
+    [
+     "mispredictions('TTTNTTTNTTTN')",
+     "3"
+    ],
+    [
+     "mispredictions('TNTNTNTNTNTN')",
+     "6"
+    ],
+    [
+     "mispredictions('TTTTTTTTTNTT')",
+     "1"
+    ],
+    [
+     "mispredictions('NNNN', 0)",
+     "0"
+    ],
+    [
+     "mispredictions('NNTT', 3)",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "arch-amdahl",
+   "title": {
+    "en": "Amdahl's law",
+    "es": "Ley de Amdahl"
+   },
+   "prompt": {
+    "en": "Write `amdahl(p, s)` that returns the overall speedup when a fraction `p` of the execution time is made `s` times faster: 1 / ((1 - p) + p / s), rounded to 2 decimals.",
+    "es": "Escribe `amdahl(p, s)` que devuelva la aceleración total cuando una fracción `p` del tiempo de ejecución se hace `s` veces más rápida: 1 / ((1 - p) + p / s), redondeado a 2 decimales."
+   },
+   "starter": "def amdahl(p, s):\n    return round(p * s, 2)\n",
+   "solution": "def amdahl(p, s):\n    return round(1 / ((1 - p) + p / s), 2)\n",
+   "hint": {
+    "en": "Compute the new time as a fraction of the old one: the untouched part (1 - p) plus the improved part p / s. The speedup is 1 divided by that.",
+    "es": "Calcula el tiempo nuevo como fracción del anterior: la parte que no cambia (1 - p) más la parte mejorada p / s. La aceleración es 1 dividido por eso."
+   },
+   "tests": [
+    [
+     "amdahl(0.4, 10)",
+     "1.56"
+    ],
+    [
+     "amdahl(0.9, 16)",
+     "6.4"
+    ],
+    [
+     "amdahl(0.95, 1024)",
+     "19.64"
+    ],
+    [
+     "amdahl(0.5, 2)",
+     "1.33"
+    ],
+    [
+     "amdahl(0, 100)",
+     "1.0"
+    ]
+   ]
+  },
+  {
+   "id": "arch-mesi",
+   "title": {
+    "en": "MESI transitions",
+    "es": "Transiciones de MESI"
+   },
+   "prompt": {
+    "en": "Write `mesi(state, event, others_have_copy=False)` for one cache's copy of a line. States: 'M', 'E', 'S', 'I'. Events: 'read' and 'write' by this core, 'bus_read' and 'bus_write' by another core. Rules: read from I gives 'S' if others_have_copy else 'E' (other states stay); write always gives 'M'; bus_read turns M or E into 'S' (S stays S, I stays I); bus_write always gives 'I'.",
+    "es": "Escribe `mesi(state, event, others_have_copy=False)` para la copia de una línea en una caché. Estados: 'M', 'E', 'S', 'I'. Eventos: 'read' y 'write' de este núcleo, 'bus_read' y 'bus_write' de otro núcleo. Reglas: una lectura desde I da 'S' si others_have_copy y si no 'E' (los demás estados se mantienen); una escritura siempre da 'M'; bus_read convierte M o E en 'S' (S sigue en S, I sigue en I); bus_write siempre da 'I'."
+   },
+   "starter": "def mesi(state, event, others_have_copy=False):\n    if event == 'write':\n        return 'M'\n    if event == 'bus_write':\n        return 'I'\n    return state                  # reads never change anything?\n",
+   "solution": "def mesi(state, event, others_have_copy=False):\n    if event == 'read':\n        if state == 'I':\n            return 'S' if others_have_copy else 'E'\n        return state\n    if event == 'write':\n        return 'M'\n    if event == 'bus_read':\n        return 'S' if state in ('M', 'E') else state\n    if event == 'bus_write':\n        return 'I'\n    raise ValueError(event)\n",
+   "hint": {
+    "en": "Handle the four events separately. Only a read miss (from I) depends on whether other caches hold the line; a remote read downgrades an exclusive owner to Shared.",
+    "es": "Trata los cuatro eventos por separado. Solo una lectura con fallo (desde I) depende de si otras cachés tienen la línea; una lectura remota baja a un dueño exclusivo a Compartido."
+   },
+   "tests": [
+    [
+     "mesi('I', 'read')",
+     "'E'"
+    ],
+    [
+     "mesi('I', 'read', True)",
+     "'S'"
+    ],
+    [
+     "mesi('M', 'bus_read')",
+     "'S'"
+    ],
+    [
+     "mesi('E', 'bus_read')",
+     "'S'"
+    ],
+    [
+     "mesi('S', 'write')",
+     "'M'"
+    ],
+    [
+     "mesi('M', 'bus_write')",
+     "'I'"
+    ],
+    [
+     "mesi('I', 'bus_read')",
+     "'I'"
+    ]
+   ]
+  },
+  {
+   "id": "arch-geomean",
+   "title": {
+    "en": "Summarise a benchmark suite",
+    "es": "Resume un conjunto de benchmarks"
+   },
+   "prompt": {
+    "en": "Write `suite_speedup(times)` where `times` is a list of `(reference_seconds, new_seconds)` pairs. Return the geometric mean of the speedup ratios reference / new, rounded to 2 decimals.",
+    "es": "Escribe `suite_speedup(times)` donde `times` es una lista de pares `(reference_seconds, new_seconds)`. Devuelve la media geométrica de las proporciones de aceleración referencia / nuevo, redondeada a 2 decimales."
+   },
+   "starter": "def suite_speedup(times):\n    ratios = [ref / new for ref, new in times]\n    return round(sum(ratios) / len(ratios), 2)   # arithmetic mean\n",
+   "solution": "def suite_speedup(times):\n    product = 1.0\n    for ref, new in times:\n        product *= ref / new\n    return round(product ** (1 / len(times)), 2)\n",
+   "hint": {
+    "en": "Multiply all the ratios together and take the n-th root (raise to the power 1/n), where n is the number of benchmarks.",
+    "es": "Multiplica todas las proporciones y saca la raíz n-ésima (eleva a la potencia 1/n), donde n es la cantidad de benchmarks."
+   },
+   "tests": [
+    [
+     "suite_speedup([(120, 60), (200, 160), (80, 10), (300, 330)])",
+     "2.06"
+    ],
+    [
+     "suite_speedup([(10, 5), (10, 20)])",
+     "1.0"
+    ],
+    [
+     "suite_speedup([(9, 1)])",
+     "9.0"
+    ],
+    [
+     "suite_speedup([(8, 1), (1, 1), (1, 1)])",
+     "2.0"
+    ]
+   ]
+  }
  ]
 }
