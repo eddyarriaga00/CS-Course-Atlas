@@ -42,7 +42,8 @@
   "game-dev",
   "embedded-systems",
   "algorithms",
-  "database-systems"
+  "database-systems",
+  "parallel-programming"
  ],
  "sequence": [
   "python-first-programs",
@@ -246,7 +247,11 @@
   "dbs-storage",
   "dbs-query",
   "dbs-transactions",
-  "dbs-recovery-design"
+  "dbs-recovery-design",
+  "par-foundations",
+  "par-shared-memory",
+  "par-patterns",
+  "par-concurrency-models"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -450,7 +455,11 @@
   "dbs-storage": "database-systems",
   "dbs-query": "database-systems",
   "dbs-transactions": "database-systems",
-  "dbs-recovery-design": "database-systems"
+  "dbs-recovery-design": "database-systems",
+  "par-foundations": "parallel-programming",
+  "par-shared-memory": "parallel-programming",
+  "par-patterns": "parallel-programming",
+  "par-concurrency-models": "parallel-programming"
  },
  "modules": [
   {
@@ -3880,6 +3889,74 @@
    "es": {
     "title": "Recuperación, teoría de diseño y más allá",
     "description": "Cómo sobreviven a las caídas los datos confirmados y cómo se deducen buenos esquemas: el registro de escritura anticipada (WAL) con steal y no-force, la recuperación de ARIES al reiniciar (análisis, rehacer y deshacer con registros de compensación), dependencias funcionales, cierre de atributos y claves candidatas, descomposición en FNBC, joins sin pérdida, preservación de dependencias y síntesis en 3FN, y más allá del almacenamiento por filas relacional: árboles LSM, almacenes por columnas y almacenes clave-valor distribuidos con particionamiento por hash."
+   }
+  },
+  {
+   "id": "par-foundations",
+   "title": "Thinking in Parallel",
+   "description": "How to reason about parallel speed before writing a single thread: concurrency versus parallelism, Amdahl and Gustafson checked against measured runs and the Karp-Flatt metric, work, span and parallelism of task DAGs with Brent's bound and greedy scheduling, data, task and pipeline decomposition, and load balancing with static, dynamic and work-stealing schedulers, all simulated deterministically in Python.",
+   "difficulty": "advanced",
+   "topics": [
+    "Concurrency vs Parallelism",
+    "Amdahl and Gustafson Measured",
+    "Work, Span and Brent's Theorem",
+    "Decomposition Strategies",
+    "Load Balancing and Work Stealing"
+   ],
+   "es": {
+    "title": "Pensar en paralelo",
+    "description": "Cómo razonar sobre la velocidad en paralelo antes de escribir un solo hilo: concurrencia frente a paralelismo, Amdahl y Gustafson contrastados con ejecuciones medidas y la métrica de Karp-Flatt, trabajo, span y paralelismo de grafos de tareas con la cota de Brent y la planificación voraz, descomposición por datos, por tareas y en pipeline, y balanceo de carga con planificadores estáticos, dinámicos y por robo de trabajo, todo simulado de forma determinista en Python."
+   }
+  },
+  {
+   "id": "par-shared-memory",
+   "title": "Shared Memory Programming",
+   "description": "Programming threads that share memory, beyond the basic mutex: what threads and thread pools cost and how OpenMP, pthreads and Java executors map onto them, condition variables, monitors and barriers checked under hundreds of seeded schedules, memory models with store buffers, fences and release/acquire explored exhaustively, compare-and-swap, a lock-free stack and the ABA problem step by step, and false sharing, contention and privatisation quantified with a cache-line model.",
+   "difficulty": "advanced",
+   "topics": [
+    "Threads and Thread Pools",
+    "Condition Variables, Barriers and Monitors",
+    "Memory Models and Happens-Before",
+    "Atomics and Lock-Free Data Structures",
+    "False Sharing and Contention"
+   ],
+   "es": {
+    "title": "Programación con memoria compartida",
+    "description": "Programar hilos que comparten memoria, más allá del mutex básico: cuánto cuestan los hilos y los pools de hilos y cómo se corresponden con OpenMP, pthreads y los executors de Java, variables de condición, monitores y barreras comprobados con cientos de planificaciones con semilla, modelos de memoria con búferes de escritura, barreras de memoria y release/acquire explorados de forma exhaustiva, compare-and-swap, una pila sin candados y el problema ABA paso a paso, y el falso compartimiento, la contención y la privatización cuantificados con un modelo de líneas de caché."
+   }
+  },
+  {
+   "id": "par-patterns",
+   "title": "Parallel Algorithms and Patterns",
+   "description": "The reusable building blocks of parallel programs: map, tree reduction and prefix sums (Hillis-Steele and Blelloch scans with their work and span), parallel sorting with bitonic networks and merge sort with a parallel merge, MapReduce with combiners, partitioning and skew, the SIMT model of GPUs with warp divergence and memory coalescing, and tiled matrix multiplication and level-synchronous BFS, each simulated step by step in Python.",
+   "difficulty": "advanced",
+   "topics": [
+    "Map, Reduce and Scan",
+    "Parallel Sorting",
+    "MapReduce Data Processing",
+    "SIMD and GPU Programming",
+    "Parallel Matrix and Graph Algorithms"
+   ],
+   "es": {
+    "title": "Algoritmos y patrones paralelos",
+    "description": "Los bloques reutilizables de los programas paralelos: map, reducción en árbol y sumas de prefijos (los scans de Hillis-Steele y de Blelloch con su trabajo y su span), ordenamiento paralelo con redes bitónicas y merge sort con mezcla paralela, MapReduce con combinadores, particionamiento y sesgo, el modelo SIMT de las GPU con divergencia de warps y accesos coalescidos a memoria, y multiplicación de matrices por bloques y BFS por niveles sincronizados, cada uno simulado paso a paso en Python."
+   }
+  },
+  {
+   "id": "par-concurrency-models",
+   "title": "Concurrency Models and Correctness",
+   "description": "Ways to write concurrent programs without sharing mutable memory, and ways to know they are correct: actors with mailboxes and supervision, CSP channels with goroutine-style scheduling, buffering and deadlock detection, async/await on an event loop with a virtual clock, linearizability checking, vector-clock race detection and deterministic simulation testing, and design principles such as immutability, ownership transfer and structured concurrency.",
+   "difficulty": "advanced",
+   "topics": [
+    "Actors and Message Passing",
+    "CSP and Channels",
+    "Async/Await and Event Loops",
+    "Testing and Verifying Concurrent Code",
+    "Designing Concurrent Systems"
+   ],
+   "es": {
+    "title": "Modelos de concurrencia y corrección",
+    "description": "Formas de escribir programas concurrentes sin compartir memoria mutable, y formas de saber que son correctos: actores con buzones y supervisión, canales CSP con planificación al estilo de las goroutines, búferes y detección de interbloqueos, async/await sobre un ciclo de eventos con reloj virtual, comprobación de linealizabilidad, detección de condiciones de carrera con relojes vectoriales y pruebas de simulación determinista, y principios de diseño como la inmutabilidad, la transferencia de propiedad y la concurrencia estructurada."
    }
   }
  ]

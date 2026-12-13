@@ -25432,5 +25432,637 @@
     ]
    ]
   }
+ ],
+ "par-foundations": [
+  {
+   "id": "par-dag-span",
+   "title": {
+    "en": "Span of a task DAG",
+    "es": "El span de un grafo de tareas"
+   },
+   "prompt": {
+    "en": "Write `span(tasks)` where `tasks` maps a task name to `(cost, [dependencies])`. Return the span: the largest total cost along any dependency path (a task's cost counts once it and all its dependencies are on the path).",
+    "es": "Escribe `span(tasks)` donde `tasks` relaciona el nombre de una tarea con `(costo, [dependencias])`. Devuelve el span: el mayor costo total a lo largo de cualquier camino de dependencias (el costo de una tarea cuenta cuando ella y todas sus dependencias están en el camino)."
+   },
+   "starter": "def span(tasks):\n    # TODO: this is the cost of the most expensive single task,\n    # not of the longest dependency chain\n    return max(cost for cost, deps in tasks.values())\n",
+   "solution": "def span(tasks):\n    memo = {}\n    def finish(t):\n        if t not in memo:\n            cost, deps = tasks[t]\n            memo[t] = cost + max((finish(d) for d in deps), default=0)\n        return memo[t]\n    return max(finish(t) for t in tasks)\n",
+   "hint": {
+    "en": "The earliest finish time of a task is its cost plus the latest finish time among its dependencies. Memoise it with a dictionary and take the maximum over all tasks.",
+    "es": "El tiempo de fin más temprano de una tarea es su costo más el mayor tiempo de fin entre sus dependencias. Memorízalo con un diccionario y toma el máximo sobre todas las tareas."
+   },
+   "tests": [
+    [
+     "span({'a': (3, [])})",
+     "3"
+    ],
+    [
+     "span({'a': (3, []), 'b': (4, ['a']), 'c': (2, ['a']), 'd': (1, ['b', 'c'])})",
+     "8"
+    ],
+    [
+     "span({'x': (5, []), 'y': (5, []), 'z': (5, [])})",
+     "5"
+    ],
+    [
+     "span({'a': (1, []), 'b': (1, ['a']), 'c': (1, ['b']), 'd': (10, [])})",
+     "10"
+    ],
+    [
+     "span({'a': (2, []), 'b': (2, ['a']), 'c': (2, ['b']), 'd': (2, ['c']), 'e': (5, [])})",
+     "8"
+    ]
+   ]
+  },
+  {
+   "id": "par-brent-bounds",
+   "title": {
+    "en": "Work law, span law and Brent's bound",
+    "es": "Ley del trabajo, ley del span y cota de Brent"
+   },
+   "prompt": {
+    "en": "Write `brent_bounds(work, span, p)` that returns a tuple `(lower, upper)`: the lower bound on the running time with `p` processors from the work and span laws, and Brent's upper bound for a greedy scheduler.",
+    "es": "Escribe `brent_bounds(work, span, p)` que devuelva una tupla `(lower, upper)`: la cota inferior del tiempo con `p` procesadores según las leyes del trabajo y del span, y la cota superior de Brent para un planificador voraz."
+   },
+   "starter": "def brent_bounds(work, span, p):\n    # TODO: the lower bound ignores the span law\n    return (work / p, work / p + span)\n",
+   "solution": "def brent_bounds(work, span, p):\n    return (max(work / p, span), work / p + span)\n",
+   "hint": {
+    "en": "No schedule beats the work spread evenly (work / p), and none beats the critical path (span). Brent adds the two.",
+    "es": "Ninguna planificación supera al trabajo repartido de forma pareja (work / p), y ninguna supera al camino crítico (span). Brent suma las dos cosas."
+   },
+   "tests": [
+    [
+     "brent_bounds(1000, 50, 10)",
+     "(100.0, 150.0)"
+    ],
+    [
+     "brent_bounds(600, 40, 20)",
+     "(40, 70.0)"
+    ],
+    [
+     "brent_bounds(64, 64, 8)",
+     "(64, 72.0)"
+    ],
+    [
+     "brent_bounds(100, 1, 1)",
+     "(100.0, 101.0)"
+    ]
+   ]
+  },
+  {
+   "id": "par-greedy-makespan",
+   "title": {
+    "en": "Makespan of greedy list scheduling",
+    "es": "Makespan de la planificación voraz por lista"
+   },
+   "prompt": {
+    "en": "Write `greedy_makespan(costs, p)`. Independent tasks are taken in the given order; each one goes to the worker that becomes free earliest (lowest worker number on a tie). Return the time at which the last task finishes.",
+    "es": "Escribe `greedy_makespan(costs, p)`. Las tareas independientes se toman en el orden dado; cada una va al trabajador que se libera primero (el de menor número en caso de empate). Devuelve el momento en que termina la última tarea."
+   },
+   "starter": "def greedy_makespan(costs, p):\n    # TODO: round robin ignores how busy each worker already is\n    load = [0] * p\n    for i, c in enumerate(costs):\n        load[i % p] += c\n    return max(load)\n",
+   "solution": "def greedy_makespan(costs, p):\n    load = [0] * p\n    for c in costs:\n        w = min(range(p), key=lambda k: (load[k], k))\n        load[w] += c\n    return max(load)\n",
+   "hint": {
+    "en": "Keep a list with the time each worker becomes free. For each task, pick the smallest entry with `min(range(p), key=...)` and add the task's cost to it.",
+    "es": "Guarda una lista con el momento en que se libera cada trabajador. Para cada tarea, elige la entrada más pequeña con `min(range(p), key=...)` y súmale el costo de la tarea."
+   },
+   "tests": [
+    [
+     "greedy_makespan([5, 1, 1, 1, 1, 1], 2)",
+     "5"
+    ],
+    [
+     "greedy_makespan([3, 3, 3], 3)",
+     "3"
+    ],
+    [
+     "greedy_makespan([4, 1, 4, 1, 4, 1], 2)",
+     "9"
+    ],
+    [
+     "greedy_makespan([2, 2, 2, 2, 8], 2)",
+     "12"
+    ],
+    [
+     "greedy_makespan([7], 4)",
+     "7"
+    ]
+   ]
+  },
+  {
+   "id": "par-karp-flatt",
+   "title": {
+    "en": "The Karp-Flatt metric",
+    "es": "La métrica de Karp-Flatt"
+   },
+   "prompt": {
+    "en": "Write `karp_flatt(speedup, p)` that returns the experimentally determined serial fraction e = (1/speedup - 1/p) / (1 - 1/p), rounded to 4 decimal places.",
+    "es": "Escribe `karp_flatt(speedup, p)` que devuelva la fracción serial determinada experimentalmente e = (1/speedup - 1/p) / (1 - 1/p), redondeada a 4 decimales."
+   },
+   "starter": "def karp_flatt(speedup, p):\n    # TODO: this is efficiency, not the serial fraction\n    return round(speedup / p, 4)\n",
+   "solution": "def karp_flatt(speedup, p):\n    return round((1 / speedup - 1 / p) / (1 - 1 / p), 4)\n",
+   "hint": {
+    "en": "Plug the numbers into the formula. A perfect speedup (speedup == p) gives 0; no speedup at all (speedup == 1) gives 1.",
+    "es": "Sustituye los números en la fórmula. Una aceleración perfecta (speedup == p) da 0; ninguna aceleración (speedup == 1) da 1."
+   },
+   "tests": [
+    [
+     "karp_flatt(4.0, 8)",
+     "0.1429"
+    ],
+    [
+     "karp_flatt(8.0, 8)",
+     "0.0"
+    ],
+    [
+     "karp_flatt(1.0, 4)",
+     "1.0"
+    ],
+    [
+     "karp_flatt(1.82, 2)",
+     "0.0989"
+    ]
+   ]
+  }
+ ],
+ "par-shared-memory": [
+  {
+   "id": "par-cas-run",
+   "title": {
+    "en": "Simulate a sequence of CAS operations",
+    "es": "Simula una secuencia de operaciones CAS"
+   },
+   "prompt": {
+    "en": "Write `cas_run(initial, ops)` where `ops` is a list of `(expected, new)` pairs applied in order to one atomic word that starts at `initial`. Each CAS replaces the value with `new` only if it currently equals `expected`. Return `(final_value, results)` where `results` lists True/False for each CAS.",
+    "es": "Escribe `cas_run(initial, ops)` donde `ops` es una lista de pares `(expected, new)` que se aplican en orden a una palabra atómica que empieza en `initial`. Cada CAS reemplaza el valor por `new` solo si en ese momento es igual a `expected`. Devuelve `(final_value, results)` donde `results` lista True/False para cada CAS."
+   },
+   "starter": "def cas_run(initial, ops):\n    value, results = initial, []\n    for expected, new in ops:\n        # TODO: this is a plain store, not a compare-and-swap\n        value = new\n        results.append(True)\n    return value, results\n",
+   "solution": "def cas_run(initial, ops):\n    value, results = initial, []\n    for expected, new in ops:\n        if value == expected:\n            value = new\n            results.append(True)\n        else:\n            results.append(False)\n    return value, results\n",
+   "hint": {
+    "en": "Compare first, then write only on a match. A failed CAS leaves the value unchanged.",
+    "es": "Primero compara y escribe solo si coincide. Un CAS que falla deja el valor sin cambios."
+   },
+   "tests": [
+    [
+     "cas_run(0, [(0, 1), (0, 2), (1, 3)])",
+     "(3, [True, False, True])"
+    ],
+    [
+     "cas_run(5, [(4, 9)])",
+     "(5, [False])"
+    ],
+    [
+     "cas_run('A', [('A', 'B'), ('B', 'A'), ('A', 'C')])",
+     "('C', [True, True, True])"
+    ],
+    [
+     "cas_run(1, [])",
+     "(1, [])"
+    ]
+   ]
+  },
+  {
+   "id": "par-sc-outcomes",
+   "title": {
+    "en": "All outcomes under sequential consistency",
+    "es": "Todos los resultados con consistencia secuencial"
+   },
+   "prompt": {
+    "en": "Write `sc_outcomes(t1, t2)`. Each thread is a list of operations `('st', var, value)` or `('ld', reg, var)`; memory starts at 0. Explore every interleaving that keeps each thread's program order and return the sorted list of distinct outcomes, each a tuple of register values in register-name order.",
+    "es": "Escribe `sc_outcomes(t1, t2)`. Cada hilo es una lista de operaciones `('st', var, value)` o `('ld', reg, var)`; la memoria empieza en 0. Explora cada intercalación que respete el orden de programa de cada hilo y devuelve la lista ordenada de resultados distintos, cada uno una tupla con los valores de los registros en orden de nombre."
+   },
+   "starter": "def sc_outcomes(t1, t2):\n    # TODO: only tries 'all of t1 then all of t2' and the reverse\n    results = set()\n    for order in (t1 + t2, t2 + t1):\n        mem, regs = {}, {}\n        for op in order:\n            if op[0] == 'st':\n                mem[op[1]] = op[2]\n            else:\n                regs[op[1]] = mem.get(op[2], 0)\n        results.add(tuple(regs[r] for r in sorted(regs)))\n    return sorted(results)\n",
+   "solution": "def sc_outcomes(t1, t2):\n    results = set()\n    def go(i, j, mem, regs):\n        if i == len(t1) and j == len(t2):\n            results.add(tuple(regs[r] for r in sorted(regs)))\n            return\n        for which, prog, k in ((0, t1, i), (1, t2, j)):\n            if k == len(prog):\n                continue\n            op = prog[k]\n            m, r = dict(mem), dict(regs)\n            if op[0] == 'st':\n                m[op[1]] = op[2]\n            else:\n                r[op[1]] = m.get(op[2], 0)\n            go(i + (which == 0), j + (which == 1), m, r)\n    go(0, 0, {}, {})\n    return sorted(results)\n",
+   "hint": {
+    "en": "Write a recursive function that takes the next operation from either thread (if it has one left), applies it to copies of memory and registers, and recurses. Collect the registers when both threads are done.",
+    "es": "Escribe una función recursiva que tome la siguiente operación de cualquiera de los dos hilos (si le queda alguna), la aplique a copias de la memoria y los registros, y se llame de nuevo. Guarda los registros cuando ambos hilos terminen."
+   },
+   "tests": [
+    [
+     "sc_outcomes([('st', 'x', 1), ('ld', 'r1', 'y')], [('st', 'y', 1), ('ld', 'r2', 'x')])",
+     "[(0, 1), (1, 0), (1, 1)]"
+    ],
+    [
+     "sc_outcomes([('st', 'd', 42), ('st', 'f', 1)], [('ld', 'r1', 'f'), ('ld', 'r2', 'd')])",
+     "[(0, 0), (0, 42), (1, 42)]"
+    ],
+    [
+     "sc_outcomes([('st', 'x', 1)], [('ld', 'r1', 'x')])",
+     "[(0,), (1,)]"
+    ],
+    [
+     "sc_outcomes([('st', 'x', 1), ('st', 'x', 2)], [('ld', 'a', 'x'), ('ld', 'b', 'x')])",
+     "[(0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2)]"
+    ]
+   ]
+  },
+  {
+   "id": "par-line-transfers",
+   "title": {
+    "en": "Count cache-line transfers",
+    "es": "Cuenta las transferencias de líneas de caché"
+   },
+   "prompt": {
+    "en": "Write `line_transfers(writes, line=64)` where `writes` is a list of `(core, address)` in the order they happen. A core must own a line to write it; count how many times a line gets a new owner (the first write to a line counts too).",
+    "es": "Escribe `line_transfers(writes, line=64)` donde `writes` es una lista de `(core, address)` en el orden en que ocurren. Un núcleo debe ser dueño de una línea para escribirla; cuenta cuántas veces una línea cambia de dueño (la primera escritura a una línea también cuenta)."
+   },
+   "starter": "def line_transfers(writes, line=64):\n    owner, count = {}, 0\n    for core, addr in writes:\n        # TODO: ownership is per cache LINE, not per address\n        if owner.get(addr) != core:\n            owner[addr] = core\n            count += 1\n    return count\n",
+   "solution": "def line_transfers(writes, line=64):\n    owner, count = {}, 0\n    for core, addr in writes:\n        l = addr // line\n        if owner.get(l) != core:\n            owner[l] = core\n            count += 1\n    return count\n",
+   "hint": {
+    "en": "The line of an address is `addr // line`. Keep a dictionary from line number to its current owner.",
+    "es": "La línea de una dirección es `addr // line`. Guarda un diccionario del número de línea a su dueño actual."
+   },
+   "tests": [
+    [
+     "line_transfers([(0, 0), (1, 8), (0, 0), (1, 8)])",
+     "4"
+    ],
+    [
+     "line_transfers([(0, 0), (1, 64), (0, 0), (1, 64)])",
+     "2"
+    ],
+    [
+     "line_transfers([(0, 0), (0, 8), (0, 16)])",
+     "1"
+    ],
+    [
+     "line_transfers([(0, 0), (1, 8), (0, 0), (1, 8)], line=8)",
+     "2"
+    ],
+    [
+     "line_transfers([])",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "par-lock-makespan",
+   "title": {
+    "en": "How long do threads take with one lock?",
+    "es": "¿Cuánto tardan los hilos con un solo candado?"
+   },
+   "prompt": {
+    "en": "Write `lock_makespan(threads)`. Thread i is `(outside, inside)`: it works `outside` units without the lock (all threads start at time 0), then needs the lock for `inside` units. The lock is granted in order of request time (lower index first on a tie) and is held for the whole `inside` part. Return the time when the last thread finishes.",
+    "es": "Escribe `lock_makespan(threads)`. El hilo i es `(outside, inside)`: trabaja `outside` unidades sin el candado (todos los hilos empiezan en el tiempo 0) y luego necesita el candado durante `inside` unidades. El candado se concede en orden de solicitud (primero el índice menor si empatan) y se mantiene durante toda la parte `inside`. Devuelve el momento en que termina el último hilo."
+   },
+   "starter": "def lock_makespan(threads):\n    # TODO: assumes the critical sections never wait for each other\n    return max(out + cs for out, cs in threads)\n",
+   "solution": "def lock_makespan(threads):\n    order = sorted(range(len(threads)), key=lambda i: (threads[i][0], i))\n    free, end = 0, 0\n    for i in order:\n        out, cs = threads[i]\n        start = max(free, out)\n        free = start + cs\n        end = max(end, free)\n    return end\n",
+   "hint": {
+    "en": "Sort the threads by the time they ask for the lock. Each one starts its critical section at the later of its request time and the moment the lock becomes free.",
+    "es": "Ordena los hilos por el momento en que piden el candado. Cada uno empieza su sección crítica en el mayor entre su momento de solicitud y el momento en que se libera el candado."
+   },
+   "tests": [
+    [
+     "lock_makespan([(0, 5), (0, 5), (0, 5)])",
+     "15"
+    ],
+    [
+     "lock_makespan([(10, 1), (0, 1)])",
+     "11"
+    ],
+    [
+     "lock_makespan([(2, 3), (4, 3)])",
+     "8"
+    ],
+    [
+     "lock_makespan([(1, 1), (5, 1)])",
+     "6"
+    ],
+    [
+     "lock_makespan([(0, 4), (1, 4), (2, 4), (3, 4)])",
+     "16"
+    ]
+   ]
+  }
+ ],
+ "par-patterns": [
+  {
+   "id": "par-upsweep",
+   "title": {
+    "en": "Prefix sum after k up-sweep steps",
+    "es": "Suma de prefijos tras k pasos de subida"
+   },
+   "prompt": {
+    "en": "Write `upsweep(a, k)` that returns a copy of `a` (its length is a power of two) after `k` steps of the Blelloch up-sweep. In step s (d = 2**s), every index i = 2d-1, 4d-1, 6d-1, ... does `a[i] = a[i - d] + a[i]`.",
+    "es": "Escribe `upsweep(a, k)` que devuelva una copia de `a` (su longitud es una potencia de dos) después de `k` pasos de la fase de subida de Blelloch. En el paso s (d = 2**s), cada índice i = 2d-1, 4d-1, 6d-1, ... hace `a[i] = a[i - d] + a[i]`."
+   },
+   "starter": "def upsweep(a, k):\n    a = list(a)\n    d = 1\n    for _ in range(k):\n        # TODO: this is a Hillis-Steele step (every i >= d), not an up-sweep\n        a = [a[i] + a[i - d] if i >= d else a[i] for i in range(len(a))]\n        d *= 2\n    return a\n",
+   "solution": "def upsweep(a, k):\n    a = list(a)\n    d = 1\n    for _ in range(k):\n        for i in range(2 * d - 1, len(a), 2 * d):\n            a[i] = a[i - d] + a[i]\n        d *= 2\n    return a\n",
+   "hint": {
+    "en": "Only every (2d)-th element, counting from index 2d-1, changes in a step. `range(2 * d - 1, len(a), 2 * d)` gives exactly those indices.",
+    "es": "En cada paso solo cambia uno de cada 2d elementos, contando desde el índice 2d-1. `range(2 * d - 1, len(a), 2 * d)` da exactamente esos índices."
+   },
+   "tests": [
+    [
+     "upsweep([1, 1, 1, 1, 1, 1, 1, 1], 1)",
+     "[1, 2, 1, 2, 1, 2, 1, 2]"
+    ],
+    [
+     "upsweep([1, 1, 1, 1, 1, 1, 1, 1], 3)",
+     "[1, 2, 1, 4, 1, 2, 1, 8]"
+    ],
+    [
+     "upsweep([3, 1, 7, 0, 4, 1, 6, 3], 2)",
+     "[3, 4, 7, 11, 4, 5, 6, 14]"
+    ],
+    [
+     "upsweep([5, 6], 0)",
+     "[5, 6]"
+    ],
+    [
+     "upsweep([2, 4], 1)",
+     "[2, 6]"
+    ]
+   ]
+  },
+  {
+   "id": "par-divergent-warps",
+   "title": {
+    "en": "Count divergent warps",
+    "es": "Cuenta los warps divergentes"
+   },
+   "prompt": {
+    "en": "Write `divergent_warps(conds, warp=32)`. `conds[i]` is True if thread i takes the `if` branch. Threads are grouped into consecutive warps of `warp` threads. Return how many warps diverge, that is, contain both True and False.",
+    "es": "Escribe `divergent_warps(conds, warp=32)`. `conds[i]` es True si el hilo i toma la rama del `if`. Los hilos se agrupan en warps consecutivos de `warp` hilos. Devuelve cuántos warps divergen, es decir, contienen tanto True como False."
+   },
+   "starter": "def divergent_warps(conds, warp=32):\n    count = 0\n    for start in range(0, len(conds), warp):\n        # TODO: a warp where EVERY thread takes the branch does not diverge\n        if any(conds[start:start + warp]):\n            count += 1\n    return count\n",
+   "solution": "def divergent_warps(conds, warp=32):\n    count = 0\n    for start in range(0, len(conds), warp):\n        group = conds[start:start + warp]\n        if any(group) and not all(group):\n            count += 1\n    return count\n",
+   "hint": {
+    "en": "Slice each warp with `conds[start:start + warp]`; it diverges when `any` is true and `all` is false.",
+    "es": "Toma cada warp con `conds[start:start + warp]`; diverge cuando `any` es verdadero y `all` es falso."
+   },
+   "tests": [
+    [
+     "divergent_warps([True] * 32 + [False] * 32)",
+     "0"
+    ],
+    [
+     "divergent_warps([i % 2 == 0 for i in range(64)])",
+     "2"
+    ],
+    [
+     "divergent_warps([i < 40 for i in range(64)])",
+     "1"
+    ],
+    [
+     "divergent_warps([True, False, True, True, False, False, False, False, True, True, True, True], 4)",
+     "1"
+    ],
+    [
+     "divergent_warps([])",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "par-coalescing",
+   "title": {
+    "en": "Memory transactions of a kernel",
+    "es": "Transacciones de memoria de un kernel"
+   },
+   "prompt": {
+    "en": "Write `transactions(addresses, seg=128, warp=32)`. Thread i reads byte address `addresses[i]`; threads form consecutive warps of `warp` threads, and each warp needs one transaction per distinct `seg`-byte segment its addresses touch. Return the total number of transactions.",
+    "es": "Escribe `transactions(addresses, seg=128, warp=32)`. El hilo i lee la dirección de byte `addresses[i]`; los hilos forman warps consecutivos de `warp` hilos, y cada warp necesita una transacción por cada segmento distinto de `seg` bytes que tocan sus direcciones. Devuelve el número total de transacciones."
+   },
+   "starter": "def transactions(addresses, seg=128, warp=32):\n    # TODO: counts distinct segments over ALL threads; each warp issues its own\n    return len({a // seg for a in addresses})\n",
+   "solution": "def transactions(addresses, seg=128, warp=32):\n    total = 0\n    for start in range(0, len(addresses), warp):\n        total += len({a // seg for a in addresses[start:start + warp]})\n    return total\n",
+   "hint": {
+    "en": "Loop over warps, and for each warp build the set of `a // seg` of its addresses.",
+    "es": "Recorre los warps y, para cada uno, arma el conjunto de `a // seg` de sus direcciones."
+   },
+   "tests": [
+    [
+     "transactions([4 * i for i in range(32)])",
+     "1"
+    ],
+    [
+     "transactions([4 * i for i in range(64)])",
+     "2"
+    ],
+    [
+     "transactions([8 * i for i in range(32)])",
+     "2"
+    ],
+    [
+     "transactions([128 * i for i in range(32)])",
+     "32"
+    ],
+    [
+     "transactions([0] * 64)",
+     "2"
+    ],
+    [
+     "transactions([4 * (i % 32) for i in range(64)])",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "par-bfs-frontiers",
+   "title": {
+    "en": "Frontier sizes of a level-synchronous BFS",
+    "es": "Tamaños de frontera de un BFS por niveles"
+   },
+   "prompt": {
+    "en": "Write `bfs_frontiers(adj, src)` where `adj` maps each vertex to a list of neighbours. Run a level-synchronous BFS from `src` and return the list of frontier sizes, one per level, starting with `[1, ...]` for the source. Each vertex belongs to exactly one frontier.",
+    "es": "Escribe `bfs_frontiers(adj, src)` donde `adj` relaciona cada vértice con una lista de vecinos. Ejecuta un BFS por niveles desde `src` y devuelve la lista de tamaños de frontera, uno por nivel, empezando con `[1, ...]` por el origen. Cada vértice pertenece exactamente a una frontera."
+   },
+   "starter": "def bfs_frontiers(adj, src):\n    visited, frontier, sizes = set(), [src], []\n    while frontier:\n        sizes.append(len(frontier))\n        visited.update(frontier)\n        nxt = []\n        for v in frontier:\n            for u in adj.get(v, []):\n                if u not in visited:     # TODO: u may be added twice\n                    nxt.append(u)\n        frontier = nxt\n    return sizes\n",
+   "solution": "def bfs_frontiers(adj, src):\n    seen, frontier, sizes = {src}, [src], []\n    while frontier:\n        sizes.append(len(frontier))\n        nxt = []\n        for v in frontier:\n            for u in adj.get(v, []):\n                if u not in seen:\n                    seen.add(u)\n                    nxt.append(u)\n        frontier = nxt\n    return sizes\n",
+   "hint": {
+    "en": "Mark a vertex as seen at the moment you DISCOVER it, not when you expand it, so two parents in the same frontier cannot both add it.",
+    "es": "Marca un vértice como visto en el momento en que lo DESCUBRES, no cuando lo expandes, para que dos padres de la misma frontera no puedan agregarlo los dos."
+   },
+   "tests": [
+    [
+     "bfs_frontiers({'a': ['b', 'c'], 'b': ['d'], 'c': ['d'], 'd': []}, 'a')",
+     "[1, 2, 1]"
+    ],
+    [
+     "bfs_frontiers({1: [2], 2: [3], 3: []}, 1)",
+     "[1, 1, 1]"
+    ],
+    [
+     "bfs_frontiers({0: [1, 2], 1: [0, 2], 2: [0, 1]}, 0)",
+     "[1, 2]"
+    ],
+    [
+     "bfs_frontiers({0: [1, 2], 1: [0, 3], 2: [0, 3], 3: [1, 2]}, 0)",
+     "[1, 2, 1]"
+    ],
+    [
+     "bfs_frontiers({5: []}, 5)",
+     "[1]"
+    ]
+   ]
+  }
+ ],
+ "par-concurrency-models": [
+  {
+   "id": "par-linearizable",
+   "title": {
+    "en": "Is a register history linearizable?",
+    "es": "¿Un historial de registro es linealizable?"
+   },
+   "prompt": {
+    "en": "Write `linearizable(history)` for a register that starts at 0. Each operation is `(op, value, start, end)` with `op` 'w' (wrote `value`) or 'r' (read returned `value`). Return True if the operations can be put in one order, respecting real time (an operation that ended before another started must come first), in which every read returns the latest written value.",
+    "es": "Escribe `linearizable(history)` para un registro que empieza en 0. Cada operación es `(op, value, start, end)` con `op` 'w' (escribió `value`) o 'r' (la lectura devolvió `value`). Devuelve True si las operaciones se pueden poner en un orden, respetando el tiempo real (una operación que terminó antes de que otra empezara debe ir primero), en el que cada lectura devuelve el último valor escrito."
+   },
+   "starter": "def linearizable(history):\n    # TODO: only checks that every read value was written by someone;\n    # it ignores real-time order completely\n    written = {0} | {v for op, v, s, e in history if op == 'w'}\n    return all(v in written for op, v, s, e in history if op == 'r')\n",
+   "solution": "def linearizable(history):\n    def search(remaining, value):\n        if not remaining:\n            return True\n        for op in remaining:\n            if any(o[3] < op[2] for o in remaining if o is not op):\n                continue\n            if op[0] == 'r' and op[1] != value:\n                continue\n            rest = [o for o in remaining if o is not op]\n            if search(rest, op[1] if op[0] == 'w' else value):\n                return True\n        return False\n    return search(list(history), 0)\n",
+   "hint": {
+    "en": "Search recursively: an operation may go next only if no other remaining operation ended before it started. Try each candidate, check a read against the current value, and backtrack.",
+    "es": "Busca de forma recursiva: una operación puede ir a continuación solo si ninguna otra operación pendiente terminó antes de que ella empezara. Prueba cada candidata, compara una lectura con el valor actual y retrocede si no funciona."
+   },
+   "tests": [
+    [
+     "linearizable([('w', 1, 0, 10), ('r', 1, 2, 4), ('r', 0, 3, 5)])",
+     "True"
+    ],
+    [
+     "linearizable([('w', 1, 0, 3), ('r', 0, 5, 7)])",
+     "False"
+    ],
+    [
+     "linearizable([('w', 1, 0, 10), ('r', 1, 1, 2), ('r', 0, 4, 5)])",
+     "False"
+    ],
+    [
+     "linearizable([('w', 1, 0, 2), ('r', 1, 3, 4), ('w', 2, 5, 6), ('r', 2, 7, 8)])",
+     "True"
+    ],
+    [
+     "linearizable([('w', 1, 0, 5), ('w', 2, 1, 6), ('r', 1, 7, 8)])",
+     "True"
+    ],
+    [
+     "linearizable([('r', 3, 0, 1)])",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "par-vector-clocks",
+   "title": {
+    "en": "Compare two vector clocks",
+    "es": "Compara dos relojes vectoriales"
+   },
+   "prompt": {
+    "en": "Write `vc_compare(a, b)` for two vector clocks given as equal-length lists of integers. Return 'equal' if they are identical, 'before' if a <= b in every component (a happened before b), 'after' if b <= a in every component, and 'concurrent' otherwise.",
+    "es": "Escribe `vc_compare(a, b)` para dos relojes vectoriales dados como listas de enteros de la misma longitud. Devuelve 'equal' si son idénticos, 'before' si a <= b en cada componente (a ocurrió antes que b), 'after' si b <= a en cada componente, y 'concurrent' en otro caso."
+   },
+   "starter": "def vc_compare(a, b):\n    # TODO: comparing totals loses the per-thread information\n    if sum(a) == sum(b):\n        return 'equal'\n    return 'before' if sum(a) < sum(b) else 'after'\n",
+   "solution": "def vc_compare(a, b):\n    if a == b:\n        return 'equal'\n    if all(x <= y for x, y in zip(a, b)):\n        return 'before'\n    if all(y <= x for x, y in zip(a, b)):\n        return 'after'\n    return 'concurrent'\n",
+   "hint": {
+    "en": "Use `all(x <= y for x, y in zip(a, b))` for 'before' and the reverse for 'after'; if neither holds, some component is bigger on each side.",
+    "es": "Usa `all(x <= y for x, y in zip(a, b))` para 'before' y lo contrario para 'after'; si no se cumple ninguna, algún componente es mayor de cada lado."
+   },
+   "tests": [
+    [
+     "vc_compare([1, 0], [1, 1])",
+     "'before'"
+    ],
+    [
+     "vc_compare([2, 1], [1, 1])",
+     "'after'"
+    ],
+    [
+     "vc_compare([1, 0], [0, 1])",
+     "'concurrent'"
+    ],
+    [
+     "vc_compare([3, 2, 1], [3, 2, 1])",
+     "'equal'"
+    ],
+    [
+     "vc_compare([2, 0, 0], [1, 5, 0])",
+     "'concurrent'"
+    ]
+   ]
+  },
+  {
+   "id": "par-channel-block",
+   "title": {
+    "en": "Where does a lone goroutine block?",
+    "es": "¿Dónde se bloquea una goroutine sola?"
+   },
+   "prompt": {
+    "en": "Write `blocked_at(ops, capacity)`. A single goroutine, with no other goroutines running, performs `ops` ('send' or 'recv') on one channel with buffer `capacity` (0 means unbuffered). A send blocks when the buffer is full; a receive blocks when it is empty. Return the index of the first operation that blocks forever, or -1 if all complete.",
+    "es": "Escribe `blocked_at(ops, capacity)`. Una sola goroutine, sin otras goroutines corriendo, realiza `ops` ('send' o 'recv') sobre un canal con búfer de capacidad `capacity` (0 significa sin búfer). Un envío se bloquea cuando el búfer está lleno; una recepción se bloquea cuando está vacío. Devuelve el índice de la primera operación que se bloquea para siempre, o -1 si todas se completan."
+   },
+   "starter": "def blocked_at(ops, capacity):\n    buffered = 0\n    for i, op in enumerate(ops):\n        if op == 'send':\n            buffered += 1          # TODO: a full (or unbuffered) channel blocks\n        elif buffered == 0:\n            return i\n        else:\n            buffered -= 1\n    return -1\n",
+   "solution": "def blocked_at(ops, capacity):\n    buffered = 0\n    for i, op in enumerate(ops):\n        if op == 'send':\n            if buffered == capacity:\n                return i\n            buffered += 1\n        else:\n            if buffered == 0:\n                return i\n            buffered -= 1\n    return -1\n",
+   "hint": {
+    "en": "Track how many values sit in the buffer. With nobody else around, a send needs free space and a receive needs a buffered value.",
+    "es": "Lleva la cuenta de cuántos valores hay en el búfer. Sin nadie más, un envío necesita espacio libre y una recepción necesita un valor guardado."
+   },
+   "tests": [
+    [
+     "blocked_at(['send'], 0)",
+     "0"
+    ],
+    [
+     "blocked_at(['send', 'recv'], 1)",
+     "-1"
+    ],
+    [
+     "blocked_at(['send', 'send', 'recv'], 1)",
+     "1"
+    ],
+    [
+     "blocked_at(['recv'], 5)",
+     "0"
+    ],
+    [
+     "blocked_at(['send', 'send', 'recv', 'recv', 'recv'], 2)",
+     "4"
+    ],
+    [
+     "blocked_at([], 0)",
+     "-1"
+    ]
+   ]
+  },
+  {
+   "id": "par-has-race",
+   "title": {
+    "en": "Detect a data race with vector clocks",
+    "es": "Detecta una carrera de datos con relojes vectoriales"
+   },
+   "prompt": {
+    "en": "Write `has_race(trace)`. Each event is `(thread, op, target)` with `op` 'r' or 'w' (target is a variable) or 'acq' or 'rel' (target is a lock). Every event increments its thread's own clock entry; 'rel' stores a copy of the thread's clock in the lock, and 'acq' merges the lock's clock into the thread's (component-wise max). Return True if two accesses to the same variable from different threads, at least one a write, are not ordered by happens-before.",
+    "es": "Escribe `has_race(trace)`. Cada evento es `(thread, op, target)` con `op` 'r' o 'w' (target es una variable) o 'acq' o 'rel' (target es un candado). Cada evento incrementa la entrada de su propio hilo en el reloj; 'rel' guarda una copia del reloj del hilo en el candado, y 'acq' mezcla el reloj del candado en el del hilo (máximo por componente). Devuelve True si dos accesos a la misma variable desde hilos distintos, al menos uno una escritura, no están ordenados por happens-before."
+   },
+   "starter": "def has_race(trace):\n    # TODO: ignores locks, so properly locked code is reported too\n    accesses = [(t, op, x) for t, op, x in trace if op in ('r', 'w')]\n    for i, (t1, op1, x1) in enumerate(accesses):\n        for t2, op2, x2 in accesses[i + 1:]:\n            if x1 == x2 and t1 != t2 and 'w' in (op1, op2):\n                return True\n    return False\n",
+   "solution": "def has_race(trace):\n    threads = sorted({t for t, _, _ in trace})\n    vc = {t: {u: 0 for u in threads} for t in threads}\n    locks, seen = {}, []\n    for t, op, target in trace:\n        vc[t][t] += 1\n        if op == 'acq':\n            for u, c in locks.get(target, {}).items():\n                vc[t][u] = max(vc[t][u], c)\n        elif op == 'rel':\n            locks[target] = dict(vc[t])\n        else:\n            now = dict(vc[t])\n            for t2, op2, x2, clock in seen:\n                ordered = all(clock[u] <= now[u] for u in threads)\n                if x2 == target and t2 != t and 'w' in (op, op2) and not ordered:\n                    return True\n            seen.append((t, op, target, now))\n    return False\n",
+   "hint": {
+    "en": "Keep a clock (a dict thread -> count) per thread and per lock, and for each access remember a copy of the clock. An earlier access is ordered before the current one if its clock is <= the current clock in every component.",
+    "es": "Guarda un reloj (un diccionario hilo -> cuenta) por hilo y por candado, y para cada acceso recuerda una copia del reloj. Un acceso anterior está ordenado antes del actual si su reloj es <= que el reloj actual en cada componente."
+   },
+   "tests": [
+    [
+     "has_race([('T1', 'acq', 'm'), ('T1', 'w', 'x'), ('T1', 'rel', 'm'), ('T2', 'acq', 'm'), ('T2', 'r', 'x'), ('T2', 'rel', 'm')])",
+     "False"
+    ],
+    [
+     "has_race([('T1', 'acq', 'm'), ('T1', 'w', 'x'), ('T1', 'rel', 'm'), ('T2', 'r', 'x')])",
+     "True"
+    ],
+    [
+     "has_race([('T1', 'w', 'x'), ('T2', 'w', 'y')])",
+     "False"
+    ],
+    [
+     "has_race([('T1', 'r', 'x'), ('T2', 'r', 'x')])",
+     "False"
+    ],
+    [
+     "has_race([('T1', 'w', 'x'), ('T1', 'rel', 'm'), ('T2', 'acq', 'm'), ('T2', 'w', 'x')])",
+     "False"
+    ],
+    [
+     "has_race([('T1', 'acq', 'm'), ('T1', 'w', 'x'), ('T1', 'rel', 'm'), ('T2', 'acq', 'n'), ('T2', 'w', 'x'), ('T2', 'rel', 'n')])",
+     "True"
+    ]
+   ]
+  }
  ]
 }

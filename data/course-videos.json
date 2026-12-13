@@ -268,6 +268,12 @@
    "type": "video",
    "title": "01 - Course Introduction & Relational Model (CMU Intro to Database Systems / Fall 2021)",
    "channel": "CMU Database Group"
+  },
+  "parallel-programming": {
+   "id": "dx98pqJvZVk",
+   "type": "video",
+   "title": "6. Multicore Programming",
+   "channel": "MIT OpenCourseWare"
   }
  },
  "modules": {
@@ -8246,6 +8252,148 @@
      "type": "video",
      "title": "The Secret Sauce Behind NoSQL: LSM Tree",
      "channel": "ByteByteGo"
+    }
+   }
+  },
+  "par-foundations": {
+   "series": {
+    "id": "PLUl4u3cNGP63VIBQVWguXxZZi0566y7Wf",
+    "type": "playlist",
+    "title": "MIT 6.172 Performance Engineering of Software Systems, Fall 2018",
+    "channel": "MIT OpenCourseWare"
+   },
+   "topics": {
+    "Concurrency vs Parallelism": {
+     "id": "RlM9AfWf1WU",
+     "type": "video",
+     "title": "Concurrency Vs Parallelism!",
+     "channel": "ByteByteGo"
+    },
+    "Amdahl and Gustafson Measured": {
+     "id": "V1tINV2-9p4",
+     "type": "video",
+     "title": "Stanford CS149 I Parallel Computing I 2023 I Lecture 1 - Why Parallelism? Why Efficiency?",
+     "channel": "Stanford Online"
+    },
+    "Work, Span and Brent's Theorem": {
+     "id": "a_R_DpsENfk",
+     "type": "video",
+     "title": "7. Races and Parallelism",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Decomposition Strategies": {
+     "id": "7ENFeb-J75k",
+     "type": "video",
+     "title": "Multithreading Code - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Load Balancing and Work Stealing": {
+     "id": "Z7r4aAZ9Vqo",
+     "type": "video",
+     "title": "13. The Cilk Runtime System",
+     "channel": "MIT OpenCourseWare"
+    }
+   }
+  },
+  "par-shared-memory": {
+   "topics": {
+    "Threads and Thread Pools": {
+     "id": "5sw9XJokAqw",
+     "type": "video",
+     "title": "Threads On Multicore Systems",
+     "channel": "Core Dumped"
+    },
+    "Condition Variables, Barriers and Monitors": {
+     "id": "rMpOfbaP2PQ",
+     "type": "video",
+     "title": "Operating Systems Lecture 14: Condition variables",
+     "channel": "Mythili Vutukuru"
+    },
+    "Memory Models and Happens-Before": {
+     "id": "E3hvLz717zM",
+     "type": "video",
+     "title": "Why Multi-Threaded Code Can Sometimes Misbehave (Weak Memory Concurrency) - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Atomics and Lock-Free Data Structures": {
+     "id": "5sZo3SrLrGA",
+     "type": "video",
+     "title": "17. Synchronization Without Locks",
+     "channel": "MIT OpenCourseWare"
+    },
+    "False Sharing and Contention": {
+     "id": "WDIkqP4JbkE",
+     "type": "video",
+     "title": "code::dive conference 2014 - Scott Meyers: Cpu Caches and Why You Care",
+     "channel": "NOKIA Technology Center Wrocław"
+    }
+   }
+  },
+  "par-patterns": {
+   "topics": {
+    "Map, Reduce and Scan": {
+     "id": "mmYv3Haj6uc",
+     "type": "video",
+     "title": "Blelloch Scan - Intro to Parallel Programming",
+     "channel": "Udacity"
+    },
+    "Parallel Sorting": {
+     "id": "6I26_r1BKd8",
+     "type": "video",
+     "title": "8. Analysis of Multithreaded Algorithms",
+     "channel": "MIT OpenCourseWare"
+    },
+    "MapReduce Data Processing": {
+     "id": "cvhKoniK5Uo",
+     "type": "video",
+     "title": "MapReduce - Computerphile",
+     "channel": "Computerphile"
+    },
+    "SIMD and GPU Programming": {
+     "id": "K9anz4aB0S0",
+     "type": "video",
+     "title": "What is CUDA? - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Parallel Matrix and Graph Algorithms": {
+     "id": "o7h_sYMk_oc",
+     "type": "video",
+     "title": "1. Introduction and Matrix Multiplication",
+     "channel": "MIT OpenCourseWare"
+    }
+   }
+  },
+  "par-concurrency-models": {
+   "topics": {
+    "Actors and Message Passing": {
+     "id": "i9Kf12NMPWE",
+     "type": "video",
+     "title": "Let's #TalkConcurrency with Joe Armstrong",
+     "channel": "Erlang Solutions"
+    },
+    "CSP and Channels": {
+     "id": "f6kdp27TYZs",
+     "type": "video",
+     "title": "Google I/O 2012 - Go Concurrency Patterns",
+     "channel": "Google for Developers"
+    },
+    "Async/Await and Event Loops": {
+     "id": "8aGhZQkoFbQ",
+     "type": "video",
+     "title": "What the heck is the event loop anyway? | Philip Roberts | JSConf EU",
+     "channel": "JSConf"
+    },
+    "Testing and Verifying Concurrent Code": {
+     "id": "4fFDFbi3toc",
+     "type": "video",
+     "title": "\"Testing Distributed Systems w/ Deterministic Simulation\" by Will Wilson",
+     "channel": "Strange Loop Conference"
+    },
+    "Designing Concurrent Systems": {
+     "id": "oLkfnc_UMcE",
+     "type": "video",
+     "title": "Nathaniel J. Smith - Trio: Async concurrency for mere mortals - PyCon 2018",
+     "channel": "PyCon 2018"
     }
    }
   }

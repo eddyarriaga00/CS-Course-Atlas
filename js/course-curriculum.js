@@ -1311,6 +1311,30 @@ window.COURSE_CURRICULUM = {
           "dbs-recovery-design"
         ]
       }
+    ],
+    "parallel-programming": [
+      {
+        "id": "par-machines",
+        "title": {
+          "en": "Parallel Thinking and Shared Memory",
+          "es": "Pensar en paralelo y memoria compartida"
+        },
+        "modules": [
+          "par-foundations",
+          "par-shared-memory"
+        ]
+      },
+      {
+        "id": "par-models",
+        "title": {
+          "en": "Patterns, Models and Correctness",
+          "es": "Patrones, modelos y corrección"
+        },
+        "modules": [
+          "par-patterns",
+          "par-concurrency-models"
+        ]
+      }
     ]
   },
   "modules": {
@@ -64863,6 +64887,1312 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "LSM trees (RocksDB, Cassandra, LevelDB) turn many small random writes into large sequential ones, at the cost of extra work on reads and background compaction, which this workload rarely pays.",
             "es": "Los árboles LSM (RocksDB, Cassandra, LevelDB) convierten muchas escrituras aleatorias pequeñas en escrituras secuenciales grandes, a costa de trabajo extra en las lecturas y de compactación en segundo plano, que esta carga casi nunca paga."
+          }
+        }
+      ]
+    },
+    "par-foundations": {
+      "minutes": 115,
+      "prerequisites": [
+        "os-concurrency",
+        "arch-performance"
+      ],
+      "whyItMatters": {
+        "en": "Every laptop now has eight or more cores and every server dozens, yet most programs use one. Throwing threads at a slow program rarely helps on its own: the speedup you get is decided by the shape of the computation, long before any lock or atomic is written. If a build, a render or a data job has a long chain of steps that must happen in order, no number of cores will make it faster than that chain. If the work is split into pieces of very different sizes, most cores sit idle while one finishes. This module gives you the tools that performance engineers use to predict parallel speed: the difference between structuring a program concurrently and running it in parallel, Amdahl's and Gustafson's laws checked against measurements, work and span of task graphs with Brent's theorem, the main ways to decompose a problem, and the schedulers (static, dynamic, work stealing) that keep cores busy. Every example is a deterministic simulation, so you can change a number and see exactly what moves.",
+        "es": "Hoy cualquier laptop tiene ocho núcleos o más y cualquier servidor decenas, pero la mayoría de los programas usa uno solo. Agregar hilos a un programa lento casi nunca basta: la aceleración que obtienes la decide la forma del cómputo, mucho antes de escribir un candado o una operación atómica. Si una compilación, un render o un proceso de datos tiene una cadena larga de pasos que deben ir en orden, ninguna cantidad de núcleos lo hará más rápido que esa cadena. Si el trabajo se divide en piezas de tamaños muy distintos, la mayoría de los núcleos se queda esperando mientras uno termina. Este módulo te da las herramientas que usan los ingenieros de rendimiento para predecir la velocidad en paralelo: la diferencia entre estructurar un programa de forma concurrente y ejecutarlo en paralelo, las leyes de Amdahl y Gustafson contrastadas con mediciones, el trabajo y el span de los grafos de tareas con el teorema de Brent, las formas principales de descomponer un problema y los planificadores (estático, dinámico, robo de trabajo) que mantienen ocupados los núcleos. Cada ejemplo es una simulación determinista, así que puedes cambiar un número y ver exactamente qué se mueve."
+      },
+      "objectives": {
+        "en": [
+          "Distinguish concurrency (overlapping tasks) from parallelism (simultaneous execution) and predict which one helps an I/O-bound or a CPU-bound workload.",
+          "Apply Amdahl's and Gustafson's laws, estimate the effective serial fraction of a measured program with the Karp-Flatt metric, and explain why overhead makes speedup peak and fall.",
+          "Compute the work, span and parallelism of a task DAG, and bound the running time on p processors with the work law, the span law and Brent's theorem.",
+          "Choose between data, task and pipeline decomposition, and compute the throughput and latency of a pipeline from its stage costs.",
+          "Compare static, dynamic and work-stealing scheduling on an irregular loop and explain why work stealing takes the oldest task from a victim's deque."
+        ],
+        "es": [
+          "Distinguir la concurrencia (tareas que se superponen) del paralelismo (ejecución simultánea) y predecir cuál de las dos ayuda a una carga limitada por E/S o por CPU.",
+          "Aplicar las leyes de Amdahl y Gustafson, estimar la fracción serial efectiva de un programa medido con la métrica de Karp-Flatt y explicar por qué la sobrecarga hace que la aceleración llegue a un máximo y luego baje.",
+          "Calcular el trabajo, el span y el paralelismo de un grafo de tareas, y acotar el tiempo con p procesadores mediante la ley del trabajo, la ley del span y el teorema de Brent.",
+          "Elegir entre descomposición por datos, por tareas y en pipeline, y calcular el rendimiento y la latencia de un pipeline a partir del costo de sus etapas.",
+          "Comparar la planificación estática, dinámica y por robo de trabajo en un ciclo irregular y explicar por qué el robo de trabajo toma la tarea más antigua de la deque de la víctima."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Threads, race conditions, locks and deadlock at the level of Operating Systems",
+          "Amdahl's law, caches and multicore basics from Computer Architecture",
+          "Python functions, dictionaries and recursion; graphs and topological order"
+        ],
+        "es": [
+          "Hilos, condiciones de carrera, candados e interbloqueos al nivel de Sistemas operativos",
+          "La ley de Amdahl, las cachés y lo básico de multinúcleo de Arquitectura de computadoras",
+          "Funciones, diccionarios y recursión en Python; grafos y orden topológico"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Concurrency is about structure (several tasks in progress at once), parallelism about execution (several running at the same instant). Concurrency hides waiting even on one core; only parallel hardware speeds up pure computation.",
+          "Amdahl's law caps speedup at 1/f for a fixed problem; Gustafson's law shows that growing the problem with the machine keeps speedup growing. Real programs also pay overhead that grows with p, which the Karp-Flatt metric exposes as a rising serial fraction.",
+          "Work T1 is the total cost of a computation and span Tinf its longest dependency chain. Tp >= max(T1/p, Tinf), and any greedy scheduler achieves Tp <= T1/p + Tinf (Brent), so parallelism T1/Tinf is the most cores worth using.",
+          "Data decomposition scales with the amount of data, task decomposition with the number of distinct tasks, and a pipeline's throughput is set by its slowest stage.",
+          "Equal-sized chunks are not equal work. Dynamic scheduling and work stealing balance irregular loads at run time; stealing the oldest (largest) piece keeps the number of steals small."
+        ],
+        "es": [
+          "La concurrencia es estructura (varias tareas en curso a la vez) y el paralelismo es ejecución (varias corriendo en el mismo instante). La concurrencia oculta las esperas incluso con un núcleo; solo el hardware paralelo acelera el cómputo puro.",
+          "La ley de Amdahl limita la aceleración a 1/f para un problema fijo; la de Gustafson muestra que, si el problema crece con la máquina, la aceleración sigue creciendo. Los programas reales además pagan una sobrecarga que crece con p, y la métrica de Karp-Flatt la deja ver como una fracción serial que aumenta.",
+          "El trabajo T1 es el costo total de un cómputo y el span Tinf su cadena de dependencias más larga. Tp >= max(T1/p, Tinf), y cualquier planificador voraz logra Tp <= T1/p + Tinf (Brent), así que el paralelismo T1/Tinf es la cantidad máxima de núcleos que vale la pena usar.",
+          "La descomposición por datos escala con la cantidad de datos, la descomposición por tareas con el número de tareas distintas, y el rendimiento de un pipeline lo fija su etapa más lenta.",
+          "Pedazos del mismo tamaño no son el mismo trabajo. La planificación dinámica y el robo de trabajo equilibran cargas irregulares en tiempo de ejecución; robar la pieza más antigua (la más grande) mantiene bajo el número de robos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Adding threads to a program whose critical path is long: once p exceeds the parallelism T1/Tinf, extra cores only add overhead.",
+          "Measuring speedup against the parallel program run with one thread instead of the best sequential program, which hides the cost of the parallel version's extra work.",
+          "Splitting a loop into equal-sized static blocks when iterations have very different costs, so one worker gets most of the work.",
+          "Making tasks so small that scheduling overhead (queue operations, steals, thread creation) costs more than the work itself; choose a grain size that amortises it."
+        ],
+        "es": [
+          "Agregar hilos a un programa cuyo camino crítico es largo: cuando p supera el paralelismo T1/Tinf, los núcleos extra solo suman sobrecarga.",
+          "Medir la aceleración contra el programa paralelo ejecutado con un hilo en lugar del mejor programa secuencial, lo que oculta el costo del trabajo extra de la versión paralela.",
+          "Dividir un ciclo en bloques estáticos del mismo tamaño cuando las iteraciones cuestan muy distinto, de modo que un solo trabajador se queda con casi todo el trabajo.",
+          "Hacer tareas tan pequeñas que la sobrecarga de planificación (operaciones de cola, robos, creación de hilos) cuesta más que el trabajo mismo; elige un tamaño de grano que la amortice."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the build example, cut the cost of `test_e2e` from 14 to 6 and predict the new span and the best possible speedup before running it.",
+          "Core: in the Amdahl example, set the per-worker overhead to 0 and check that the measured speedups match Amdahl's formula and the Karp-Flatt metric stays at f.",
+          "Core: add a `schedule(guided)` policy to the load-balancing example (each grab takes remaining/(2p) iterations, at least 1) and compare its makespan and number of grabs.",
+          "Stretch: extend the fib DAG with a cutoff (calls with n below 8 run sequentially as one strand of cost fib-work) and measure how work, span and greedy times change."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de la compilación, baja el costo de `test_e2e` de 14 a 6 y predice el nuevo span y la mejor aceleración posible antes de ejecutarlo.",
+          "Núcleo: en el ejemplo de Amdahl, pon en 0 la sobrecarga por trabajador y comprueba que las aceleraciones medidas coinciden con la fórmula de Amdahl y que la métrica de Karp-Flatt se queda en f.",
+          "Núcleo: agrega una política `schedule(guided)` al ejemplo de balanceo de carga (cada toma se lleva lo que queda dividido entre 2p iteraciones, al menos 1) y compara su makespan y su número de tomas.",
+          "Reto: extiende el grafo de fib con un umbral (las llamadas con n menor que 8 se ejecutan en secuencia como un solo tramo con el costo de su trabajo) y mide cómo cambian el trabajo, el span y los tiempos voraces."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A web server spends 90% of each request waiting for a database. Will running it with many concurrent tasks on one core help, and would a second core help much more? Explain with the timeline idea.",
+          "A computation has work 1,000 and span 50. What are the best possible time and the Brent upper bound on 10 processors, and why is buying 100 processors a poor idea?",
+          "Why does a work-stealing thief take the task at the TOP (oldest end) of the victim's deque while the owner pops from the bottom?"
+        ],
+        "es": [
+          "Un servidor web pasa el 90% de cada petición esperando a una base de datos. ¿Le ayuda ejecutarse con muchas tareas concurrentes en un solo núcleo, y le ayudaría mucho más un segundo núcleo? Explícalo con la idea de la línea de tiempo.",
+          "Un cómputo tiene trabajo 1.000 y span 50. ¿Cuáles son el mejor tiempo posible y la cota superior de Brent con 10 procesadores, y por qué comprar 100 procesadores es mala idea?",
+          "¿Por qué un ladrón en el robo de trabajo toma la tarea de ARRIBA (el extremo más antiguo) de la deque de la víctima, mientras que el dueño saca de abajo?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Concurrency vs Parallelism",
+            "es": "Concurrencia frente a paralelismo"
+          },
+          "definition": {
+            "en": "Concurrency is a way of structuring a program as independent tasks whose lifetimes overlap, so one can make progress while another waits. Parallelism is the simultaneous execution of computations on several processing units. A concurrent program may run on one core; a parallel one needs several.",
+            "es": "La concurrencia es una forma de estructurar un programa como tareas independientes cuyas vidas se superponen, de modo que una avanza mientras otra espera. El paralelismo es la ejecución simultánea de cómputos en varias unidades de procesamiento. Un programa concurrente puede correr en un núcleo; uno paralelo necesita varios."
+          }
+        },
+        {
+          "term": {
+            "en": "Amdahl and Gustafson Measured",
+            "es": "Amdahl y Gustafson medidos"
+          },
+          "definition": {
+            "en": "Amdahl: with serial fraction f, speedup on p processors is 1/(f + (1-f)/p), at most 1/f. Gustafson: if the parallel part grows with p, scaled speedup is f + p(1-f). The Karp-Flatt metric e = (1/S - 1/p)/(1 - 1/p) estimates the effective serial fraction from a measured speedup S.",
+            "es": "Amdahl: con fracción serial f, la aceleración con p procesadores es 1/(f + (1-f)/p), como mucho 1/f. Gustafson: si la parte paralela crece con p, la aceleración escalada es f + p(1-f). La métrica de Karp-Flatt e = (1/S - 1/p)/(1 - 1/p) estima la fracción serial efectiva a partir de una aceleración medida S."
+          }
+        },
+        {
+          "term": {
+            "en": "Work, Span and Brent's Theorem",
+            "es": "Trabajo, span y teorema de Brent"
+          },
+          "definition": {
+            "en": "Work T1 is the total cost of all tasks in a DAG; span Tinf is the cost of its longest path. Parallelism is T1/Tinf. Any schedule satisfies Tp >= max(T1/p, Tinf), and a greedy scheduler, which never leaves a processor idle while a task is ready, guarantees Tp <= T1/p + Tinf.",
+            "es": "El trabajo T1 es el costo total de todas las tareas de un grafo dirigido acíclico; el span Tinf es el costo de su camino más largo. El paralelismo es T1/Tinf. Cualquier planificación cumple Tp >= max(T1/p, Tinf), y un planificador voraz, que nunca deja un procesador ocioso mientras haya una tarea lista, garantiza Tp <= T1/p + Tinf."
+          }
+        },
+        {
+          "term": {
+            "en": "Decomposition Strategies",
+            "es": "Estrategias de descomposición"
+          },
+          "definition": {
+            "en": "Ways to split a problem into parallel work: data decomposition (the same operation on different pieces of data), task decomposition (different independent operations) and pipeline decomposition (a sequence of stages, each working on a different item at the same time).",
+            "es": "Formas de dividir un problema en trabajo paralelo: descomposición por datos (la misma operación sobre distintas partes de los datos), por tareas (operaciones independientes distintas) y en pipeline (una secuencia de etapas, cada una trabajando en un elemento distinto al mismo tiempo)."
+          }
+        },
+        {
+          "term": {
+            "en": "Load Balancing and Work Stealing",
+            "es": "Balanceo de carga y robo de trabajo"
+          },
+          "definition": {
+            "en": "Load balancing assigns work so all processors finish at about the same time. Static schedules fix the assignment in advance; dynamic ones hand out chunks from a shared queue at run time. In work stealing each worker has its own deque, and an idle worker steals the oldest task from a random victim.",
+            "es": "El balanceo de carga reparte el trabajo para que todos los procesadores terminen más o menos al mismo tiempo. Las planificaciones estáticas fijan el reparto por adelantado; las dinámicas entregan pedazos desde una cola compartida en tiempo de ejecución. En el robo de trabajo cada trabajador tiene su propia deque, y uno ocioso le roba la tarea más antigua a una víctima al azar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MIT OCW 6.172 Performance Engineering of Software Systems (lecture notes and videos)",
+            "es": "MIT OCW 6.172 Performance Engineering of Software Systems: apuntes y videos (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/6-172-performance-engineering-of-software-systems-fall-2018/"
+        },
+        {
+          "label": {
+            "en": "LLNL: Introduction to Parallel Computing tutorial",
+            "es": "LLNL: tutorial de introducción a la computación paralela (en inglés)"
+          },
+          "url": "https://hpc.llnl.gov/documentation/tutorials/introduction-parallel-computing-tutorial"
+        },
+        {
+          "label": {
+            "en": "Paul McKenney, Is Parallel Programming Hard, And, If So, What Can You Do About It? (free book)",
+            "es": "Paul McKenney, Is Parallel Programming Hard, And, If So, What Can You Do About It? (libro gratuito, en inglés)"
+          },
+          "url": "https://mirrors.edge.kernel.org/pub/linux/kernel/people/paulmck/perfbook/perfbook.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A program spends 2 ms computing and 18 ms waiting for a disk per request. On a single core, what does handling many requests concurrently achieve?",
+            "es": "Un programa pasa 2 ms calculando y 18 ms esperando al disco en cada petición. Con un solo núcleo, ¿qué se logra al atender muchas peticiones de forma concurrente?"
+          },
+          "options": {
+            "en": [
+              "Nothing, because only one task can run at a time",
+              "Higher throughput, because one request computes while others wait for the disk",
+              "Lower latency for each individual request",
+              "It makes the computation itself 10 times faster"
+            ],
+            "es": [
+              "Nada, porque solo puede correr una tarea a la vez",
+              "Más rendimiento, porque una petición calcula mientras otras esperan al disco",
+              "Menor latencia para cada petición individual",
+              "Hace 10 veces más rápido el cómputo mismo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Concurrency overlaps the waits: while one request waits for the disk, another uses the CPU. Each request still takes at least 20 ms, but many more complete per second. No core count changes the 2 ms of computing per request.",
+            "es": "La concurrencia superpone las esperas: mientras una petición espera al disco, otra usa la CPU. Cada petición sigue tardando al menos 20 ms, pero se completan muchas más por segundo. Ninguna cantidad de núcleos cambia los 2 ms de cómputo de cada petición."
+          }
+        },
+        {
+          "question": {
+            "en": "A job is 5% serial. By Amdahl's law, what is the largest speedup any number of processors can give?",
+            "es": "Un trabajo es 5% serial. Según la ley de Amdahl, ¿cuál es la mayor aceleración que puede dar cualquier cantidad de procesadores?"
+          },
+          "options": {
+            "en": [
+              "5x",
+              "20x",
+              "95x",
+              "Unlimited, if the problem is big enough"
+            ],
+            "es": [
+              "5x",
+              "20x",
+              "95x",
+              "Ilimitada, si el problema es suficientemente grande"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The limit is 1/f = 1/0.05 = 20. Growing the problem (Gustafson) changes the question, because then the serial fraction shrinks, but for a fixed problem 20x is the ceiling.",
+            "es": "El límite es 1/f = 1/0,05 = 20. Hacer crecer el problema (Gustafson) cambia la pregunta, porque entonces la fracción serial disminuye, pero para un problema fijo 20x es el techo."
+          }
+        },
+        {
+          "question": {
+            "en": "A task DAG has work T1 = 600 and span Tinf = 40. Which statement about 20 processors is guaranteed for a greedy scheduler?",
+            "es": "Un grafo de tareas tiene trabajo T1 = 600 y span Tinf = 40. ¿Qué afirmación sobre 20 procesadores está garantizada para un planificador voraz?"
+          },
+          "options": {
+            "en": [
+              "T20 = 30",
+              "40 <= T20 <= 70",
+              "30 <= T20 <= 40",
+              "T20 = 600 / 20 + 40 exactly"
+            ],
+            "es": [
+              "T20 = 30",
+              "40 <= T20 <= 70",
+              "30 <= T20 <= 40",
+              "T20 = 600 / 20 + 40 exactamente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The lower bound is max(T1/p, Tinf) = max(30, 40) = 40, since the span can never be beaten. Brent's theorem gives the upper bound T1/p + Tinf = 70. The actual time lies between them.",
+            "es": "La cota inferior es max(T1/p, Tinf) = max(30, 40) = 40, porque el span nunca se puede superar. El teorema de Brent da la cota superior T1/p + Tinf = 70. El tiempo real queda entre ambas."
+          }
+        },
+        {
+          "question": {
+            "en": "A three-stage pipeline has stages costing 2, 7 and 3 time units per item. After it fills, how often does a finished item come out?",
+            "es": "Un pipeline de tres etapas tiene etapas que cuestan 2, 7 y 3 unidades de tiempo por elemento. Una vez lleno, ¿cada cuánto sale un elemento terminado?"
+          },
+          "options": {
+            "en": [
+              "Every 12 units",
+              "Every 4 units",
+              "Every 7 units",
+              "Every 2 units"
+            ],
+            "es": [
+              "Cada 12 unidades",
+              "Cada 4 unidades",
+              "Cada 7 unidades",
+              "Cada 2 unidades"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Throughput is set by the slowest stage: the 7-unit stage can only accept a new item every 7 units, so items leave at that rate. Latency for one item is still 2 + 7 + 3 = 12.",
+            "es": "El rendimiento lo fija la etapa más lenta: la etapa de 7 unidades solo puede aceptar un elemento nuevo cada 7 unidades, así que los elementos salen a ese ritmo. La latencia de un elemento sigue siendo 2 + 7 + 3 = 12."
+          }
+        },
+        {
+          "question": {
+            "en": "Iteration i of a loop costs i units. Which OpenMP schedule is worst for 4 threads?",
+            "es": "La iteración i de un ciclo cuesta i unidades. ¿Qué planificación de OpenMP es la peor para 4 hilos?"
+          },
+          "options": {
+            "en": [
+              "schedule(static) with contiguous blocks",
+              "schedule(static, 1)",
+              "schedule(dynamic, 1)",
+              "schedule(guided)"
+            ],
+            "es": [
+              "schedule(static) con bloques contiguos",
+              "schedule(static, 1)",
+              "schedule(dynamic, 1)",
+              "schedule(guided)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Contiguous blocks give the last thread the most expensive quarter of the loop, almost twice the average work. Round robin, dynamic and guided all spread the costly iterations across threads.",
+            "es": "Los bloques contiguos le dan al último hilo el cuarto más caro del ciclo, casi el doble del trabajo promedio. El reparto circular, el dinámico y el guiado distribuyen las iteraciones costosas entre los hilos."
+          }
+        },
+        {
+          "question": {
+            "en": "Measured speedups on 2, 4 and 8 cores give Karp-Flatt values 0.05, 0.08 and 0.15. What does that suggest?",
+            "es": "Las aceleraciones medidas con 2, 4 y 8 núcleos dan valores de Karp-Flatt de 0,05, 0,08 y 0,15. ¿Qué sugiere eso?"
+          },
+          "options": {
+            "en": [
+              "The program has a fixed serial part of 5%",
+              "Parallel overhead grows with the number of cores",
+              "The measurements must be wrong",
+              "The program would scale perfectly with more data"
+            ],
+            "es": [
+              "El programa tiene una parte serial fija del 5%",
+              "La sobrecarga paralela crece con el número de núcleos",
+              "Las mediciones deben estar mal",
+              "El programa escalaría perfectamente con más datos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A purely serial bottleneck would give a constant e. An e that rises with p points to costs that grow with p, such as synchronisation, communication or load imbalance.",
+            "es": "Un cuello de botella puramente serial daría una e constante. Una e que sube con p apunta a costos que crecen con p, como sincronización, comunicación o desbalance de carga."
+          }
+        }
+      ]
+    },
+    "par-shared-memory": {
+      "minutes": 125,
+      "prerequisites": [
+        "par-foundations"
+      ],
+      "whyItMatters": {
+        "en": "Shared memory is how most parallel code on a single machine is written: OpenMP loops in scientific code, thread pools in Java and C# servers, pthreads in databases and game engines, atomics in every runtime and allocator. In Operating Systems you saw why `count += 1` is a race and how a mutex fixes it. Real systems need much more than that. Threads must wait for conditions without spinning, phases of an algorithm must meet at barriers, and the hardware itself reorders memory operations, so code that looks correct line by line can still read stale data on an ARM phone or even on x86. Locks are sometimes too slow, so libraries use compare-and-swap and lock-free structures, which bring their own traps such as the ABA problem. And even correct code can run slower on eight cores than on one because of cache-line ping-pong. This module builds each mechanism in a deterministic simulator, so you can see the failing interleaving, the reordering or the coherence traffic instead of hoping to catch it in a real run.",
+        "es": "La memoria compartida es la forma en que se escribe la mayor parte del código paralelo en una sola máquina: ciclos de OpenMP en código científico, pools de hilos en servidores de Java y C#, pthreads en bases de datos y motores de juegos, operaciones atómicas en cada entorno de ejecución y asignador de memoria. En Sistemas operativos viste por qué `count += 1` es una condición de carrera y cómo la arregla un mutex. Los sistemas reales necesitan mucho más. Los hilos deben esperar condiciones sin girar en vacío, las fases de un algoritmo deben encontrarse en barreras, y el propio hardware reordena las operaciones de memoria, así que un código que parece correcto línea por línea puede leer datos viejos en un teléfono ARM o incluso en x86. A veces los candados son demasiado lentos, así que las bibliotecas usan compare-and-swap y estructuras sin candados, que traen sus propias trampas como el problema ABA. Y hasta un código correcto puede correr más lento con ocho núcleos que con uno por el ir y venir de líneas de caché. Este módulo construye cada mecanismo en un simulador determinista, para que veas la intercalación que falla, el reordenamiento o el tráfico de coherencia en lugar de esperar atraparlo en una ejecución real."
+      },
+      "objectives": {
+        "en": [
+          "Estimate what creating threads costs, size a thread pool for CPU-bound and I/O-bound tasks, and map OpenMP, pthreads and Java executors onto the same model.",
+          "Use condition variables inside monitors with the `while` re-check, and build a reusable barrier, explaining Mesa semantics and why `if` breaks.",
+          "Explain store buffers, sequential consistency, TSO and weaker models, and use fences and release/acquire to establish happens-before.",
+          "Implement a CAS retry loop and a Treiber stack, demonstrate the ABA problem and fix it with a version tag.",
+          "Quantify false sharing and true sharing with a cache-line model and choose between padding, striping and privatisation."
+        ],
+        "es": [
+          "Estimar cuánto cuesta crear hilos, dimensionar un pool de hilos para tareas limitadas por CPU y por E/S, y relacionar OpenMP, pthreads y los executors de Java con el mismo modelo.",
+          "Usar variables de condición dentro de monitores con la reverificación `while` y construir una barrera reutilizable, explicando la semántica Mesa y por qué `if` falla.",
+          "Explicar los búferes de escritura, la consistencia secuencial, TSO y los modelos más débiles, y usar barreras de memoria y release/acquire para establecer relaciones happens-before.",
+          "Implementar un ciclo de reintento con CAS y una pila de Treiber, mostrar el problema ABA y arreglarlo con una etiqueta de versión.",
+          "Cuantificar el falso compartimiento y el compartimiento real con un modelo de líneas de caché y elegir entre relleno, particionado de candados y privatización."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Work, span and load balancing from Thinking in Parallel",
+          "Mutexes, semaphores and the bounded buffer from Operating Systems",
+          "Caches, cache lines and MESI coherence from Computer Architecture"
+        ],
+        "es": [
+          "Trabajo, span y balanceo de carga de Pensar en paralelo",
+          "Mutex, semáforos y el búfer acotado de Sistemas operativos",
+          "Cachés, líneas de caché y coherencia MESI de Arquitectura de computadoras"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Creating an OS thread costs thousands of instructions, so real programs reuse a pool: about one thread per core for CPU-bound work and cores x (1 + wait/compute) for work that blocks.",
+          "A condition variable is always used with a mutex and a predicate re-checked in a `while` loop: with Mesa semantics a woken thread may find the condition false again. Barriers make all threads finish phase k before any starts phase k+1.",
+          "Hardware and compilers reorder memory operations. Store buffers allow even x86 to return (0,0) in the store-buffering test; weaker models such as ARM also reorder stores. Fences, `volatile` in Java and C11 atomics with release/acquire create the happens-before edges that forbid it.",
+          "CAS updates a word only if it still holds the expected value, enabling lock-free retry loops. A plain pointer CAS cannot see an A-B-A change; version tags, hazard pointers, epochs or garbage collection fix it.",
+          "Writes to the same cache line from different cores serialise through the coherence protocol. False sharing is fixed by padding; true sharing of hot data only by privatising it and combining at the end."
+        ],
+        "es": [
+          "Crear un hilo del sistema operativo cuesta miles de instrucciones, así que los programas reales reutilizan un pool: más o menos un hilo por núcleo para trabajo limitado por CPU y núcleos x (1 + espera/cómputo) para trabajo que se bloquea.",
+          "Una variable de condición siempre se usa con un mutex y un predicado que se vuelve a verificar en un ciclo `while`: con semántica Mesa, un hilo despertado puede encontrar la condición otra vez falsa. Las barreras hacen que todos los hilos terminen la fase k antes de que alguno empiece la fase k+1.",
+          "El hardware y los compiladores reordenan las operaciones de memoria. Los búferes de escritura permiten que incluso x86 devuelva (0,0) en la prueba de store buffering; los modelos más débiles como ARM también reordenan escrituras. Las barreras de memoria, `volatile` en Java y los atómicos de C11 con release/acquire crean las aristas happens-before que lo impiden.",
+          "CAS actualiza una palabra solo si todavía tiene el valor esperado, lo que permite ciclos de reintento sin candados. Un CAS sobre un puntero simple no puede ver un cambio A-B-A; lo arreglan las etiquetas de versión, los hazard pointers, las épocas o la recolección de basura.",
+          "Las escrituras a la misma línea de caché desde núcleos distintos se serializan a través del protocolo de coherencia. El falso compartimiento se arregla con relleno; el compartimiento real de datos muy usados solo privatizándolos y combinando al final."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Waiting on a condition variable with `if` instead of `while`, or without holding the mutex that protects the predicate.",
+          "Publishing data through a plain boolean flag (`ready = true`) without `volatile`, an atomic or a lock, so another thread can see the flag before the data.",
+          "Freeing or reusing nodes of a lock-free structure while another thread may still hold a pointer to them, which turns ABA into memory corruption.",
+          "Giving each thread its own counter in an array of adjacent longs: logically private, physically one cache line that bounces between cores."
+        ],
+        "es": [
+          "Esperar en una variable de condición con `if` en lugar de `while`, o sin tener el mutex que protege el predicado.",
+          "Publicar datos con una bandera booleana común (`ready = true`) sin `volatile`, un atómico o un candado, de modo que otro hilo puede ver la bandera antes que los datos.",
+          "Liberar o reutilizar nodos de una estructura sin candados mientras otro hilo todavía puede tener un puntero a ellos, lo que convierte el ABA en corrupción de memoria.",
+          "Darle a cada hilo su propio contador en un arreglo de longs contiguos: lógicamente privados, físicamente una sola línea de caché que rebota entre núcleos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the memory-model example, add the load-buffering test (T1: r1 = x; y = 1, T2: r2 = y; x = 1) and check which models allow r1 = r2 = 1 (in this store-buffer model, none do).",
+          "Core: in the bounded-buffer example, replace `signal` with `broadcast` and re-run the `if` version; explain why it still fails.",
+          "Core: give the thread-pool example a second condition variable for 'queue not full' with a capacity of 2 and check that `main` now blocks while submitting.",
+          "Stretch: add a third strategy to the histogram example, 16 striped locks (one per bucket), and compare its misses and time with one global lock and with privatisation."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de modelos de memoria, agrega la prueba de load buffering (T1: r1 = x; y = 1, T2: r2 = y; x = 1) y comprueba qué modelos permiten r1 = r2 = 1 (en este modelo de búfer de escritura, ninguno).",
+          "Núcleo: en el ejemplo del búfer acotado, cambia `signal` por `broadcast` y vuelve a ejecutar la versión con `if`; explica por qué sigue fallando.",
+          "Núcleo: dale al ejemplo del pool de hilos una segunda variable de condición para 'cola no llena' con capacidad 2 y comprueba que ahora `main` se bloquea mientras envía tareas.",
+          "Reto: agrega una tercera estrategia al ejemplo del histograma, 16 candados particionados (uno por cubeta), y compara sus fallos y su tiempo con un candado global y con la privatización."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Describe an interleaving with two consumers and one producer in which a consumer that waits with `if` removes an item from an empty buffer.",
+          "In the store-buffering test both threads store 1 and then load the other variable. How can both loads return 0 on x86, and what instruction or C11 operation prevents it?",
+          "Explain the ABA problem in a Treiber stack step by step, and why a version counter next to the pointer fixes it."
+        ],
+        "es": [
+          "Describe una intercalación con dos consumidores y un productor en la que un consumidor que espera con `if` saca un elemento de un búfer vacío.",
+          "En la prueba de store buffering ambos hilos escriben 1 y luego leen la otra variable. ¿Cómo pueden ambas lecturas devolver 0 en x86, y qué instrucción u operación de C11 lo impide?",
+          "Explica paso a paso el problema ABA en una pila de Treiber y por qué un contador de versión junto al puntero lo arregla."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Threads and Thread Pools",
+            "es": "Hilos y pools de hilos"
+          },
+          "definition": {
+            "en": "A thread is an independent flow of control sharing its process's memory. A thread pool keeps a fixed set of worker threads that take tasks from a queue, so the cost of creating threads is paid once. OpenMP teams, Java's ExecutorService and Go's runtime are all thread pools.",
+            "es": "Un hilo es un flujo de control independiente que comparte la memoria de su proceso. Un pool de hilos mantiene un conjunto fijo de hilos trabajadores que toman tareas de una cola, de modo que el costo de crear hilos se paga una sola vez. Los equipos de OpenMP, el ExecutorService de Java y el entorno de ejecución de Go son pools de hilos."
+          }
+        },
+        {
+          "term": {
+            "en": "Condition Variables, Barriers and Monitors",
+            "es": "Variables de condición, barreras y monitores"
+          },
+          "definition": {
+            "en": "A monitor bundles shared data with a mutex and condition variables. `wait` atomically releases the mutex and sleeps until signalled, then re-acquires it; with Mesa semantics the condition must be re-checked in a loop. A barrier blocks each thread until all participants have arrived.",
+            "es": "Un monitor agrupa datos compartidos con un mutex y variables de condición. `wait` libera el mutex de forma atómica y duerme hasta recibir una señal, y luego lo vuelve a adquirir; con semántica Mesa la condición debe verificarse de nuevo en un ciclo. Una barrera bloquea a cada hilo hasta que han llegado todos los participantes."
+          }
+        },
+        {
+          "term": {
+            "en": "Memory Models and Happens-Before",
+            "es": "Modelos de memoria y happens-before"
+          },
+          "definition": {
+            "en": "A memory model defines which values a read may return in a multithreaded program. Sequential consistency allows only interleavings of program order; TSO (x86) lets loads pass earlier stores; weaker models (ARM, POWER) reorder more. Happens-before edges from locks, fences and release/acquire atomics restore order.",
+            "es": "Un modelo de memoria define qué valores puede devolver una lectura en un programa con varios hilos. La consistencia secuencial solo permite intercalaciones del orden del programa; TSO (x86) deja que las lecturas se adelanten a escrituras anteriores; los modelos más débiles (ARM, POWER) reordenan más. Las aristas happens-before de los candados, las barreras de memoria y los atómicos release/acquire devuelven el orden."
+          }
+        },
+        {
+          "term": {
+            "en": "Atomics and Lock-Free Data Structures",
+            "es": "Atómicos y estructuras de datos sin candados"
+          },
+          "definition": {
+            "en": "Atomic operations such as compare-and-swap (CAS) read, compare and write a word in one indivisible step. Lock-free structures use CAS retry loops so that some thread always makes progress. The ABA problem: a CAS succeeds because a value changed from A to B and back to A.",
+            "es": "Las operaciones atómicas como compare-and-swap (CAS) leen, comparan y escriben una palabra en un solo paso indivisible. Las estructuras sin candados usan ciclos de reintento con CAS para que siempre algún hilo avance. El problema ABA: un CAS tiene éxito porque un valor cambió de A a B y volvió a A."
+          }
+        },
+        {
+          "term": {
+            "en": "False Sharing and Contention",
+            "es": "Falso compartimiento y contención"
+          },
+          "definition": {
+            "en": "False sharing: threads write different variables that sit in the same cache line, so the line ping-pongs between cores. Contention: many threads compete for the same lock or atomic. Both serialise execution; padding, lock striping and per-thread privatisation reduce them.",
+            "es": "Falso compartimiento: los hilos escriben variables distintas que están en la misma línea de caché, así que la línea va y viene entre núcleos. Contención: muchos hilos compiten por el mismo candado o atómico. Ambos serializan la ejecución; el relleno, el particionado de candados y la privatización por hilo los reducen."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "cppreference: std::memory_order (C++ and C11 memory model)",
+            "es": "cppreference: std::memory_order, el modelo de memoria de C++ y C11 (en inglés)"
+          },
+          "url": "https://en.cppreference.com/w/cpp/atomic/memory_order"
+        },
+        {
+          "label": {
+            "en": "Oracle Java Tutorials: Concurrency (executors, locks, atomics)",
+            "es": "Tutoriales de Java de Oracle: concurrencia, executors, candados y atómicos (en inglés)"
+          },
+          "url": "https://docs.oracle.com/javase/tutorial/essential/concurrency/"
+        },
+        {
+          "label": {
+            "en": "Jeff Preshing: Memory Reordering Caught in the Act",
+            "es": "Jeff Preshing: Memory Reordering Caught in the Act (en inglés)"
+          },
+          "url": "https://preshing.com/20120515/memory-reordering-caught-in-the-act/"
+        },
+        {
+          "label": {
+            "en": "OpenMP: tutorials and the API specification",
+            "es": "OpenMP: tutoriales y la especificación de la API (en inglés)"
+          },
+          "url": "https://www.openmp.org/resources/tutorials-articles/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A server's tasks each compute for 2 ms and then wait 18 ms for a database. On 8 cores, roughly how many pool threads keep the cores busy?",
+            "es": "Las tareas de un servidor calculan 2 ms y luego esperan 18 ms a una base de datos. Con 8 núcleos, ¿cuántos hilos del pool mantienen ocupados los núcleos, aproximadamente?"
+          },
+          "options": {
+            "en": [
+              "8",
+              "16",
+              "80",
+              "1000"
+            ],
+            "es": [
+              "8",
+              "16",
+              "80",
+              "1000"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "cores x (1 + wait/compute) = 8 x (1 + 18/2) = 80. With only 8 threads the cores would be idle 90% of the time; far more than 80 only adds memory use and context switches.",
+            "es": "núcleos x (1 + espera/cómputo) = 8 x (1 + 18/2) = 80. Con solo 8 hilos los núcleos estarían ociosos el 90% del tiempo; muchos más de 80 solo agregan uso de memoria y cambios de contexto."
+          }
+        },
+        {
+          "question": {
+            "en": "Why must `pthread_cond_wait` be called inside a `while` loop that re-checks the condition?",
+            "es": "¿Por qué hay que llamar a `pthread_cond_wait` dentro de un ciclo `while` que vuelve a verificar la condición?"
+          },
+          "options": {
+            "en": [
+              "Because wait returns immediately the first time",
+              "Because a woken thread competes for the mutex, another thread may change the condition first, and spurious wakeups are allowed",
+              "Because the mutex is not held when wait returns",
+              "Because signal wakes every waiting thread"
+            ],
+            "es": [
+              "Porque wait regresa de inmediato la primera vez",
+              "Porque un hilo despertado compite por el mutex, otro hilo puede cambiar la condición antes, y se permiten despertares espurios",
+              "Porque el mutex no está tomado cuando wait regresa",
+              "Porque signal despierta a todos los hilos que esperan"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Under Mesa semantics, signal only makes the waiter runnable. Before it re-acquires the mutex, another thread can take the item; POSIX also permits spurious wakeups. The loop re-checks the predicate with the mutex held.",
+            "es": "Con semántica Mesa, signal solo vuelve ejecutable al hilo que espera. Antes de que vuelva a adquirir el mutex, otro hilo puede llevarse el elemento; POSIX además permite despertares espurios. El ciclo vuelve a verificar el predicado con el mutex tomado."
+          }
+        },
+        {
+          "question": {
+            "en": "Initially x = y = 0. T1: x = 1; r1 = y. T2: y = 1; r2 = x. Which result is possible on x86 but impossible under sequential consistency?",
+            "es": "Al inicio x = y = 0. T1: x = 1; r1 = y. T2: y = 1; r2 = x. ¿Qué resultado es posible en x86 pero imposible con consistencia secuencial?"
+          },
+          "options": {
+            "en": [
+              "r1 = 1, r2 = 1",
+              "r1 = 0, r2 = 1",
+              "r1 = 0, r2 = 0",
+              "None: x86 is sequentially consistent"
+            ],
+            "es": [
+              "r1 = 1, r2 = 1",
+              "r1 = 0, r2 = 1",
+              "r1 = 0, r2 = 0",
+              "Ninguno: x86 es secuencialmente consistente"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each store can wait in its core's store buffer while the following load reads memory, so both loads see 0. A full fence (MFENCE, or a seq_cst atomic) between the store and the load forbids it.",
+            "es": "Cada escritura puede esperar en el búfer de escritura de su núcleo mientras la lectura siguiente lee la memoria, así que ambas lecturas ven 0. Una barrera completa (MFENCE, o un atómico seq_cst) entre la escritura y la lectura lo impide."
+          }
+        },
+        {
+          "question": {
+            "en": "A thread writes `data = 42` and then sets an atomic flag with release ordering; another reads the flag with acquire ordering and sees 1. What does it see in `data`?",
+            "es": "Un hilo escribe `data = 42` y luego pone una bandera atómica con orden release; otro lee la bandera con orden acquire y ve 1. ¿Qué ve en `data`?"
+          },
+          "options": {
+            "en": [
+              "Possibly 0, because data is not atomic",
+              "Always 42, because release/acquire creates a happens-before edge",
+              "42 only on x86",
+              "Undefined, because acquire only orders later stores"
+            ],
+            "es": [
+              "Posiblemente 0, porque data no es atómica",
+              "Siempre 42, porque release/acquire crea una arista happens-before",
+              "42 solo en x86",
+              "Indefinido, porque acquire solo ordena escrituras posteriores"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Everything written before the release store happens-before everything after the acquire load that reads it. That is exactly the message-passing guarantee, on every architecture.",
+            "es": "Todo lo escrito antes de la escritura release ocurre antes (happens-before) de todo lo que viene después de la lectura acquire que la lee. Esa es exactamente la garantía de paso de mensajes, en cualquier arquitectura."
+          }
+        },
+        {
+          "question": {
+            "en": "In a Treiber stack, T1 reads top = A and next = B, then is preempted. T2 pops A and B and pushes a node that reuses A's address. T1's CAS(top, A, B) then...",
+            "es": "En una pila de Treiber, T1 lee top = A y next = B, y luego es interrumpido. T2 saca A y B y mete un nodo que reutiliza la dirección de A. Después, el CAS(top, A, B) de T1..."
+          },
+          "options": {
+            "en": [
+              "fails, because top changed",
+              "succeeds and sets top to B, a freed node",
+              "blocks until T2 finishes",
+              "succeeds and the stack is still correct"
+            ],
+            "es": [
+              "falla, porque top cambió",
+              "tiene éxito y pone top en B, un nodo liberado",
+              "se bloquea hasta que T2 termine",
+              "tiene éxito y la pila sigue siendo correcta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "CAS compares only the pointer value, which is A again. This is the ABA problem. A version counter changes on every update, so the stale CAS would fail.",
+            "es": "CAS solo compara el valor del puntero, que otra vez es A. Este es el problema ABA. Un contador de versión cambia en cada actualización, así que el CAS con datos viejos fallaría."
+          }
+        },
+        {
+          "question": {
+            "en": "Four threads each increment their own element of `long counts[4]`. It scales badly. What is the most likely cause and fix?",
+            "es": "Cuatro hilos incrementan cada uno su propio elemento de `long counts[4]`. Escala mal. ¿Cuál es la causa más probable y su arreglo?"
+          },
+          "options": {
+            "en": [
+              "A data race; add a mutex",
+              "False sharing: the four longs share a cache line; pad each to 64 bytes or use local variables",
+              "The array is too small; make it larger",
+              "Too few threads; use 16"
+            ],
+            "es": [
+              "Una condición de carrera; agregar un mutex",
+              "Falso compartimiento: los cuatro longs comparten una línea de caché; rellenar cada uno a 64 bytes o usar variables locales",
+              "El arreglo es muy pequeño; hacerlo más grande",
+              "Muy pocos hilos; usar 16"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "There is no race because each thread touches its own element, but all four live in one 64-byte line, so every write invalidates the others' copies. Padding or accumulating in a local variable removes the traffic.",
+            "es": "No hay condición de carrera porque cada hilo toca su propio elemento, pero los cuatro viven en una línea de 64 bytes, así que cada escritura invalida las copias de los demás. El relleno o acumular en una variable local elimina ese tráfico."
+          }
+        }
+      ]
+    },
+    "par-patterns": {
+      "minutes": 125,
+      "prerequisites": [
+        "par-shared-memory"
+      ],
+      "whyItMatters": {
+        "en": "Most fast parallel code is not written from scratch with threads and locks. It is assembled from a handful of patterns whose parallel behaviour is well understood: map, reduce and scan, sorting, the shuffle at the heart of MapReduce and Spark, stencil and matrix kernels, and frontier-based graph traversal. Each pattern has a known work and span, a known way to map onto threads, SIMD lanes or GPU warps, and known traps. Prefix sum alone turns apparently sequential problems (filtering, allocating output slots, radix sort, running totals) into O(log n)-span computations. GPUs, which run most of today's machine learning, only reach their speed when code respects warps and memory coalescing. This module simulates each pattern step by step, counts its supersteps and operations, and shows the real CUDA, OpenMP, Java or Spark code it corresponds to, so you can recognise the pattern in a new problem and predict how it will scale before you write it.",
+        "es": "La mayor parte del código paralelo rápido no se escribe desde cero con hilos y candados. Se arma con un puñado de patrones cuyo comportamiento en paralelo se entiende bien: map, reduce y scan, el ordenamiento, el shuffle en el corazón de MapReduce y Spark, los kernels de matrices y de esténciles, y el recorrido de grafos por fronteras. Cada patrón tiene un trabajo y un span conocidos, una forma conocida de repartirse en hilos, carriles SIMD o warps de GPU, y trampas conocidas. La suma de prefijos por sí sola convierte problemas aparentemente secuenciales (filtrar, asignar posiciones de salida, radix sort, totales acumulados) en cómputos con span O(log n). Las GPU, que ejecutan la mayor parte del aprendizaje automático actual, solo alcanzan su velocidad cuando el código respeta los warps y la coalescencia de memoria. Este módulo simula cada patrón paso a paso, cuenta sus superpasos y operaciones, y muestra el código real de CUDA, OpenMP, Java o Spark al que corresponde, para que reconozcas el patrón en un problema nuevo y predigas cómo escalará antes de escribirlo."
+      },
+      "objectives": {
+        "en": [
+          "Implement tree reduction and the Hillis-Steele and Blelloch scans, compare their work and span, and explain why reductions require an associative operator.",
+          "Trace a bitonic sorting network and analyse merge sort with serial and parallel merges in terms of work, span and parallelism.",
+          "Run a MapReduce job with mappers, combiners, a deterministic partitioner and reducers, and measure shuffle volume and reducer skew.",
+          "Simulate a GPU warp executing divergent branches and loops, compute SIMD efficiency, and count memory transactions for coalesced, strided and array-of-structures accesses.",
+          "Measure the cache benefit of tiled matrix multiplication and the parallelism of level-synchronous BFS from its frontier sizes."
+        ],
+        "es": [
+          "Implementar la reducción en árbol y los scans de Hillis-Steele y de Blelloch, comparar su trabajo y su span, y explicar por qué las reducciones requieren un operador asociativo.",
+          "Seguir una red de ordenamiento bitónica y analizar merge sort con mezcla serial y con mezcla paralela en términos de trabajo, span y paralelismo.",
+          "Ejecutar un trabajo MapReduce con mappers, combinadores, un particionador determinista y reducers, y medir el volumen del shuffle y el sesgo entre reducers.",
+          "Simular un warp de GPU que ejecuta ramas y ciclos divergentes, calcular la eficiencia SIMD y contar transacciones de memoria para accesos coalescidos, con salto y de arreglos de estructuras.",
+          "Medir el beneficio en caché de la multiplicación de matrices por bloques y el paralelismo de un BFS por niveles a partir del tamaño de sus fronteras."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Work, span and Brent's theorem from Thinking in Parallel",
+          "Shared-memory threads, atomics and false sharing from Shared Memory Programming",
+          "Merge sort, BFS and matrix multiplication from Data Structures & Algorithms"
+        ],
+        "es": [
+          "Trabajo, span y teorema de Brent de Pensar en paralelo",
+          "Hilos con memoria compartida, atómicos y falso compartimiento de Programación con memoria compartida",
+          "Merge sort, BFS y multiplicación de matrices de Estructuras de datos y algoritmos"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Map has O(1) span; reduce and scan have O(log n) span with a tree. Hillis-Steele scan does O(n log n) work, Blelloch's up-sweep and down-sweep only O(n), which wins once n is much larger than p.",
+          "Sorting networks such as bitonic sort use a fixed, data-independent pattern of compare-exchanges (O(log^2 n) depth), ideal for SIMD and GPUs. Merge sort needs a parallel merge to get beyond log n parallelism.",
+          "MapReduce is map, shuffle (hash partition by key) and reduce. Combiners cut shuffle traffic; a hot key still lands on one reducer and becomes a straggler.",
+          "GPUs run warps of 32 threads in lockstep: divergent branches execute both sides with lanes masked off, and a warp's memory access costs one transaction per distinct segment it touches, so neighbouring threads should read neighbouring addresses.",
+          "Tiling reorganises loops so a working set fits in cache, trading locality against the number of parallel tasks. Level-synchronous BFS has one superstep per level, and its parallelism is the frontier size."
+        ],
+        "es": [
+          "Map tiene span O(1); reduce y scan tienen span O(log n) con un árbol. El scan de Hillis-Steele hace trabajo O(n log n) y el de Blelloch, con su fase de subida y de bajada, solo O(n), lo que gana cuando n es mucho mayor que p.",
+          "Las redes de ordenamiento como el ordenamiento bitónico usan un patrón fijo de comparar e intercambiar que no depende de los datos (profundidad O(log^2 n)), ideal para SIMD y GPU. Merge sort necesita una mezcla paralela para pasar de un paralelismo de log n.",
+          "MapReduce es map, shuffle (partición por hash de la clave) y reduce. Los combinadores reducen el tráfico del shuffle; una clave muy frecuente igual termina en un solo reducer y se vuelve el rezagado.",
+          "Las GPU ejecutan warps de 32 hilos al mismo paso: las ramas divergentes ejecutan ambos lados con carriles enmascarados, y un acceso a memoria de un warp cuesta una transacción por cada segmento distinto que toca, así que hilos vecinos deberían leer direcciones vecinas.",
+          "Los bloques (tiling) reorganizan los ciclos para que el conjunto de trabajo quepa en caché, intercambiando localidad por número de tareas paralelas. El BFS por niveles tiene un superpaso por nivel, y su paralelismo es el tamaño de la frontera."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Parallelising a reduction whose operator is not associative (floating-point sums, string concatenation in arbitrary order) and expecting bit-identical results to the serial loop.",
+          "Choosing Hillis-Steele scan for large arrays on a few cores: its extra log n factor of work outweighs the shorter span.",
+          "Using Python's built-in `hash()` or any per-process hash to partition keys across machines; every worker must agree on the same deterministic function.",
+          "Writing GPU kernels with data-dependent branches inside warps, or with an array-of-structures layout where each thread reads a field of its own struct, wasting most of the memory bandwidth."
+        ],
+        "es": [
+          "Paralelizar una reducción cuyo operador no es asociativo (sumas de punto flotante, concatenar cadenas en cualquier orden) y esperar resultados idénticos bit a bit al ciclo serial.",
+          "Elegir el scan de Hillis-Steele para arreglos grandes con pocos núcleos: su factor extra de log n en trabajo pesa más que el span más corto.",
+          "Usar el `hash()` integrado de Python o cualquier hash que cambie por proceso para repartir claves entre máquinas; todos los trabajadores deben estar de acuerdo en la misma función determinista.",
+          "Escribir kernels de GPU con ramas que dependen de los datos dentro de un warp, o con una organización de arreglo de estructuras donde cada hilo lee un campo de su propia estructura, desperdiciando casi todo el ancho de banda de memoria."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: run the Blelloch scan in the main example by hand for flags [1, 0, 1, 1] and check the offsets it prints for that input.",
+          "Core: add a combiner that is wrong (it averages instead of sums) to the MapReduce example and show which word counts change.",
+          "Core: change the warp kernel so odd and even values are first sorted into separate halves of the array, and measure the SIMD efficiency again.",
+          "Stretch: run the BFS on a 6x6 grid from the centre and on a 36-node path, and compare supersteps and average parallelism."
+        ],
+        "es": [
+          "Calentamiento: ejecuta a mano el scan de Blelloch del ejemplo principal con las banderas [1, 0, 1, 1] y comprueba los desplazamientos que imprime para esa entrada.",
+          "Núcleo: agrega al ejemplo de MapReduce un combinador incorrecto (que promedia en vez de sumar) y muestra qué conteos de palabras cambian.",
+          "Núcleo: cambia el kernel del warp para que primero se separen los valores pares e impares en mitades distintas del arreglo, y vuelve a medir la eficiencia SIMD.",
+          "Reto: ejecuta el BFS en una cuadrícula de 6x6 desde el centro y en un camino de 36 nodos, y compara los superpasos y el paralelismo promedio."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is Blelloch's scan called work-efficient, and when would Hillis-Steele's scan still be the better choice?",
+          "In a warp of 32 threads, 31 take the cheap branch of an if/else and one takes the expensive branch. How long does the warp take, and how could you restructure the data to avoid it?",
+          "A MapReduce word count runs with 10 reducers but finishes only 2x faster than with one. Name two likely causes and a fix for each."
+        ],
+        "es": [
+          "¿Por qué se dice que el scan de Blelloch es eficiente en trabajo, y cuándo seguiría siendo mejor opción el scan de Hillis-Steele?",
+          "En un warp de 32 hilos, 31 toman la rama barata de un if/else y uno toma la rama cara. ¿Cuánto tarda el warp y cómo podrías reorganizar los datos para evitarlo?",
+          "Un conteo de palabras con MapReduce corre con 10 reducers pero termina solo 2 veces más rápido que con uno. Nombra dos causas probables y un arreglo para cada una."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Map, Reduce and Scan",
+            "es": "Map, reduce y scan"
+          },
+          "definition": {
+            "en": "Map applies a function to every element independently. Reduce combines all elements with an associative operator, in O(log n) span with a tree. Scan (prefix sum) computes every prefix combination; an exclusive scan of 0/1 flags gives each selected element its output position.",
+            "es": "Map aplica una función a cada elemento de forma independiente. Reduce combina todos los elementos con un operador asociativo, con span O(log n) usando un árbol. Scan (suma de prefijos) calcula la combinación de cada prefijo; un scan exclusivo de banderas 0/1 le da a cada elemento seleccionado su posición de salida."
+          }
+        },
+        {
+          "term": {
+            "en": "Parallel Sorting",
+            "es": "Ordenamiento paralelo"
+          },
+          "definition": {
+            "en": "Sorting algorithms designed for parallel hardware. Sorting networks (bitonic, odd-even merge) apply a fixed schedule of compare-exchange operations, O(log^2 n) stages deep. Parallel merge sort sorts halves in parallel and merges with a parallel merge based on splitting and binary search.",
+            "es": "Algoritmos de ordenamiento diseñados para hardware paralelo. Las redes de ordenamiento (bitónica, mezcla par-impar) aplican un calendario fijo de operaciones de comparar e intercambiar, con O(log^2 n) etapas de profundidad. El merge sort paralelo ordena las mitades en paralelo y las mezcla con una mezcla paralela basada en dividir y en búsqueda binaria."
+          }
+        },
+        {
+          "term": {
+            "en": "MapReduce Data Processing",
+            "es": "Procesamiento de datos con MapReduce"
+          },
+          "definition": {
+            "en": "A model for processing large data sets on a cluster: map emits key-value pairs from each input split, the shuffle groups pairs by key using a partition function, and reduce combines all values of each key. Combiners pre-aggregate on the mapper to reduce network traffic.",
+            "es": "Un modelo para procesar grandes conjuntos de datos en un clúster: map emite pares clave-valor desde cada fragmento de entrada, el shuffle agrupa los pares por clave usando una función de partición, y reduce combina todos los valores de cada clave. Los combinadores preagregan en el mapper para reducir el tráfico de red."
+          }
+        },
+        {
+          "term": {
+            "en": "SIMD and GPU Programming",
+            "es": "Programación SIMD y de GPU"
+          },
+          "definition": {
+            "en": "SIMD applies one instruction to many data lanes. GPUs use SIMT: thousands of threads grouped into warps of 32 that execute in lockstep. Divergent branches are serialised with masks, and memory accesses are coalesced into as few 128-byte transactions as the addresses allow.",
+            "es": "SIMD aplica una instrucción a muchos carriles de datos. Las GPU usan SIMT: miles de hilos agrupados en warps de 32 que se ejecutan al mismo paso. Las ramas divergentes se serializan con máscaras, y los accesos a memoria se agrupan (coalescen) en tan pocas transacciones de 128 bytes como permitan las direcciones."
+          }
+        },
+        {
+          "term": {
+            "en": "Parallel Matrix and Graph Algorithms",
+            "es": "Algoritmos paralelos de matrices y grafos"
+          },
+          "definition": {
+            "en": "Blocked (tiled) matrix multiplication computes C in tiles that fit in cache, and independent C tiles are natural parallel tasks. Level-synchronous BFS expands the whole current frontier in parallel in each superstep, marking newly discovered vertices with an atomic operation.",
+            "es": "La multiplicación de matrices por bloques calcula C en bloques que caben en caché, y los bloques independientes de C son tareas paralelas naturales. El BFS por niveles expande en paralelo toda la frontera actual en cada superpaso, marcando los vértices recién descubiertos con una operación atómica."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "NVIDIA GPU Gems 3, Chapter 39: Parallel Prefix Sum (Scan) with CUDA",
+            "es": "NVIDIA GPU Gems 3, capítulo 39: suma de prefijos en paralelo (scan) con CUDA (en inglés)"
+          },
+          "url": "https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda"
+        },
+        {
+          "label": {
+            "en": "NVIDIA CUDA C++ Programming Guide (SIMT, warps, memory coalescing)",
+            "es": "Guía de programación de CUDA C++ de NVIDIA: SIMT, warps y coalescencia de memoria (en inglés)"
+          },
+          "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/"
+        },
+        {
+          "label": {
+            "en": "Dean and Ghemawat, MapReduce: Simplified Data Processing on Large Clusters (Google Research)",
+            "es": "Dean y Ghemawat, MapReduce: Simplified Data Processing on Large Clusters (Google Research, en inglés)"
+          },
+          "url": "https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/"
+        },
+        {
+          "label": {
+            "en": "Guy Blelloch, Prefix Sums and Their Applications (CMU)",
+            "es": "Guy Blelloch, Prefix Sums and Their Applications (CMU, en inglés)"
+          },
+          "url": "https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What are the work and span of Blelloch's exclusive scan on n elements?",
+            "es": "¿Cuáles son el trabajo y el span del scan exclusivo de Blelloch sobre n elementos?"
+          },
+          "options": {
+            "en": [
+              "O(n) work, O(n) span",
+              "O(n log n) work, O(log n) span",
+              "O(n) work, O(log n) span",
+              "O(log n) work, O(1) span"
+            ],
+            "es": [
+              "Trabajo O(n), span O(n)",
+              "Trabajo O(n log n), span O(log n)",
+              "Trabajo O(n), span O(log n)",
+              "Trabajo O(log n), span O(1)"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The up-sweep and the down-sweep each do about n additions in log n levels, so the work is about 2n and the span about 2 log n. Hillis-Steele has the O(n log n) work.",
+            "es": "La fase de subida y la de bajada hacen cada una unas n sumas en log n niveles, así que el trabajo es de unas 2n y el span de unos 2 log n. El de trabajo O(n log n) es Hillis-Steele."
+          }
+        },
+        {
+          "question": {
+            "en": "Which operation can NOT be safely computed with a parallel tree reduction to give exactly the serial result?",
+            "es": "¿Qué operación NO se puede calcular con seguridad con una reducción paralela en árbol para obtener exactamente el resultado serial?"
+          },
+          "options": {
+            "en": [
+              "Maximum of integers",
+              "Sum of integers",
+              "Sum of floating-point numbers",
+              "Logical AND of booleans"
+            ],
+            "es": [
+              "El máximo de enteros",
+              "La suma de enteros",
+              "La suma de números de punto flotante",
+              "El AND lógico de booleanos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Floating-point addition is not associative because of rounding, so a tree that groups terms differently can give a different result. Integer sum, max and AND are associative (and commutative).",
+            "es": "La suma de punto flotante no es asociativa por el redondeo, así que un árbol que agrupa los términos de otra manera puede dar otro resultado. La suma de enteros, el máximo y el AND son asociativos (y conmutativos)."
+          }
+        },
+        {
+          "question": {
+            "en": "How many stages (parallel steps) does a bitonic sorting network need for n = 16 inputs?",
+            "es": "¿Cuántas etapas (pasos paralelos) necesita una red de ordenamiento bitónica para n = 16 entradas?"
+          },
+          "options": {
+            "en": [
+              "4",
+              "10",
+              "16",
+              "64"
+            ],
+            "es": [
+              "4",
+              "10",
+              "16",
+              "64"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With k = log2 n = 4, the network has k(k+1)/2 = 10 stages, each made of n/2 = 8 independent compare-exchanges.",
+            "es": "Con k = log2 n = 4, la red tiene k(k+1)/2 = 10 etapas, cada una con n/2 = 8 operaciones independientes de comparar e intercambiar."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a combiner do in a MapReduce word count?",
+            "es": "¿Qué hace un combinador en un conteo de palabras con MapReduce?"
+          },
+          "options": {
+            "en": [
+              "Sorts the final output",
+              "Sums the counts of each word on the mapper before the shuffle, so fewer records cross the network",
+              "Decides which reducer gets each key",
+              "Merges the outputs of all reducers"
+            ],
+            "es": [
+              "Ordena la salida final",
+              "Suma los conteos de cada palabra en el mapper antes del shuffle, para que menos registros crucen la red",
+              "Decide qué reducer recibe cada clave",
+              "Junta las salidas de todos los reducers"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A combiner is a local reduce. It only works when the reduce function is associative and commutative, as summing counts is. Choosing the reducer is the partitioner's job.",
+            "es": "Un combinador es un reduce local. Solo funciona cuando la función de reduce es asociativa y conmutativa, como lo es sumar conteos. Elegir el reducer es trabajo del particionador."
+          }
+        },
+        {
+          "question": {
+            "en": "Threads of a 32-thread warp each load one 4-byte float `a[32 * i]`. How many 128-byte memory segments does the warp touch?",
+            "es": "Los hilos de un warp de 32 hilos cargan cada uno un float de 4 bytes `a[32 * i]`. ¿Cuántos segmentos de memoria de 128 bytes toca el warp?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "4",
+              "8",
+              "32"
+            ],
+            "es": [
+              "1",
+              "4",
+              "8",
+              "32"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Consecutive threads are 128 bytes apart, so each lands in its own segment: 32 transactions to deliver 128 useful bytes, about 3% efficiency. With `a[i]` all 32 floats fit in one segment.",
+            "es": "Hilos consecutivos están a 128 bytes de distancia, así que cada uno cae en su propio segmento: 32 transacciones para entregar 128 bytes útiles, alrededor de 3% de eficiencia. Con `a[i]` los 32 floats caben en un solo segmento."
+          }
+        },
+        {
+          "question": {
+            "en": "Level-synchronous BFS on a graph with diameter D and m edges has roughly which span and work?",
+            "es": "¿Qué span y qué trabajo tiene, aproximadamente, un BFS por niveles sobre un grafo de diámetro D y m aristas?"
+          },
+          "options": {
+            "en": [
+              "Span O(D), work O(m)",
+              "Span O(m), work O(D)",
+              "Span O(log m), work O(m log m)",
+              "Span O(1), work O(m)"
+            ],
+            "es": [
+              "Span O(D), trabajo O(m)",
+              "Span O(m), trabajo O(D)",
+              "Span O(log m), trabajo O(m log m)",
+              "Span O(1), trabajo O(m)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "There is one superstep per level, and the number of levels is at most the diameter; each edge is examined a constant number of times in total. A long path graph therefore has almost no parallelism.",
+            "es": "Hay un superpaso por nivel, y el número de niveles es como mucho el diámetro; cada arista se revisa un número constante de veces en total. Por eso un grafo que es un camino largo casi no tiene paralelismo."
+          }
+        }
+      ]
+    },
+    "par-concurrency-models": {
+      "minutes": 120,
+      "prerequisites": [
+        "par-patterns"
+      ],
+      "whyItMatters": {
+        "en": "Locks and atomics are powerful but hard to compose: every new piece of shared state is a new chance for a race, a deadlock or a memory-ordering bug. Many of the most reliable concurrent systems avoid shared mutable memory altogether. Erlang telephone switches and WhatsApp's servers are built from actors that only exchange messages; Go services are built from goroutines and channels; Node.js, Python asyncio and Rust's tokio run thousands of tasks on an event loop. At the same time, correctness can no longer be checked by running the tests a few times, because the bug may need one schedule in a million. Industry now uses linearizability checkers (Jepsen), race detectors (ThreadSanitizer, `go test -race`), model checkers and deterministic simulation testing (FoundationDB, TigerBeetle) to find those schedules on purpose. This module builds each model and each checking tool in miniature, then turns to design: immutability, ownership as in Rust, and structured concurrency, which remove whole classes of bugs before any test runs.",
+        "es": "Los candados y los atómicos son poderosos pero difíciles de combinar: cada nueva pieza de estado compartido es una nueva oportunidad para una condición de carrera, un interbloqueo o un error de orden de memoria. Muchos de los sistemas concurrentes más confiables evitan por completo la memoria mutable compartida. Las centrales telefónicas en Erlang y los servidores de WhatsApp están hechos de actores que solo intercambian mensajes; los servicios en Go están hechos de goroutines y canales; Node.js, asyncio de Python y tokio de Rust ejecutan miles de tareas sobre un ciclo de eventos. Al mismo tiempo, la corrección ya no se puede comprobar ejecutando las pruebas unas cuantas veces, porque el error puede necesitar una planificación entre un millón. Hoy la industria usa comprobadores de linealizabilidad (Jepsen), detectores de condiciones de carrera (ThreadSanitizer, `go test -race`), verificadores de modelos y pruebas de simulación determinista (FoundationDB, TigerBeetle) para encontrar esas planificaciones a propósito. Este módulo construye en miniatura cada modelo y cada herramienta de comprobación, y luego pasa al diseño: la inmutabilidad, la propiedad como en Rust y la concurrencia estructurada, que eliminan clases enteras de errores antes de que corra cualquier prueba."
+      },
+      "objectives": {
+        "en": [
+          "Build actors with private state and mailboxes, supervise them with a restart strategy, and explain why actors remove data races but not race conditions.",
+          "Model CSP channels (unbuffered rendezvous, buffered, closed), fan-out and fan-in pipelines, and recognise the 'all goroutines are asleep' deadlock.",
+          "Run coroutines on an event loop, compare sequential awaits with gather, and explain why a blocking call stalls every task on the loop.",
+          "Check a history for linearizability, detect data races with vector clocks and happens-before, and use seeded deterministic simulation to find and replay a failing schedule.",
+          "Apply immutability, ownership transfer (Rust's Send and Sync) and structured concurrency to design concurrent systems that are correct by construction."
+        ],
+        "es": [
+          "Construir actores con estado privado y buzones, supervisarlos con una estrategia de reinicio y explicar por qué los actores eliminan las carreras de datos pero no las condiciones de carrera.",
+          "Modelar canales CSP (cita sin búfer, con búfer, cerrados), pipelines con reparto y recolección (fan-out y fan-in), y reconocer el interbloqueo de 'all goroutines are asleep'.",
+          "Ejecutar corrutinas sobre un ciclo de eventos, comparar awaits secuenciales con gather y explicar por qué una llamada bloqueante detiene todas las tareas del ciclo.",
+          "Comprobar si un historial es linealizable, detectar carreras de datos con relojes vectoriales y happens-before, y usar simulación determinista con semillas para encontrar y repetir una planificación que falla.",
+          "Aplicar la inmutabilidad, la transferencia de propiedad (Send y Sync de Rust) y la concurrencia estructurada para diseñar sistemas concurrentes correctos por construcción."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Threads, locks, memory models and atomics from Shared Memory Programming",
+          "Python generators (`yield`) and `async def` coroutines",
+          "Producer-consumer and deadlock from Operating Systems"
+        ],
+        "es": [
+          "Hilos, candados, modelos de memoria y atómicos de Programación con memoria compartida",
+          "Generadores de Python (`yield`) y corrutinas `async def`",
+          "Productor-consumidor e interbloqueo de Sistemas operativos"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "An actor owns its state and processes one message at a time, so there are no data races inside it. Protocols across several messages can still race; make each operation a single message. Supervisors restart failed actors (let it crash) instead of defensive error handling everywhere.",
+          "In CSP, goroutines communicate over channels. An unbuffered send waits for a receiver; a buffer lets the producer run ahead but does not speed up a slow consumer. Closing a channel ends `range` loops; a send nobody can receive is a deadlock.",
+          "async/await gives cooperative concurrency on one thread: tasks yield at every `await`. `gather` overlaps waits, so total time is the longest wait instead of the sum, but any blocking call freezes the whole loop.",
+          "Linearizability means every operation appears to take effect at one instant between its start and end. Vector clocks detect races that did not manifest in the observed run; seeded deterministic simulation makes rare schedules reproducible.",
+          "Immutable snapshots, moving ownership instead of sharing, and structured concurrency (no task outlives its scope) prevent races, use-after-move and orphaned tasks by design."
+        ],
+        "es": [
+          "Un actor es dueño de su estado y procesa un mensaje a la vez, así que dentro de él no hay carreras de datos. Los protocolos de varios mensajes todavía pueden tener condiciones de carrera; haz que cada operación sea un solo mensaje. Los supervisores reinician a los actores que fallan (let it crash) en lugar de manejar errores a la defensiva en todas partes.",
+          "En CSP, las goroutines se comunican por canales. Un envío sin búfer espera a un receptor; un búfer deja que el productor se adelante pero no acelera a un consumidor lento. Cerrar un canal termina los ciclos `range`; un envío que nadie puede recibir es un interbloqueo.",
+          "async/await da concurrencia cooperativa en un solo hilo: las tareas ceden el control en cada `await`. `gather` superpone las esperas, así que el tiempo total es la espera más larga en lugar de la suma, pero cualquier llamada bloqueante congela todo el ciclo.",
+          "Linealizabilidad significa que cada operación parece ocurrir en un instante entre su inicio y su fin. Los relojes vectoriales detectan carreras que no se manifestaron en la ejecución observada; la simulación determinista con semillas hace reproducibles las planificaciones raras.",
+          "Las instantáneas inmutables, mover la propiedad en lugar de compartir, y la concurrencia estructurada (ninguna tarea vive más que su ámbito) evitan por diseño las condiciones de carrera, el uso después de mover y las tareas huérfanas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Implementing read-modify-write across actors as 'get, then set' messages and assuming actors make it atomic.",
+          "Calling a blocking function (`time.sleep`, a synchronous HTTP client, a long CPU loop) inside an `async def`, which stalls every other task on the event loop.",
+          "Treating a passing test run as proof that concurrent code is correct; without controlling or exploring the schedule, a rare interleaving may never occur in testing.",
+          "Spawning background tasks with no owner (fire-and-forget), so their errors are lost and they keep running after the operation that started them has returned."
+        ],
+        "es": [
+          "Implementar leer-modificar-escribir entre actores con mensajes de 'obtener y luego asignar' y suponer que los actores lo hacen atómico.",
+          "Llamar a una función bloqueante (`time.sleep`, un cliente HTTP síncrono, un ciclo largo de CPU) dentro de un `async def`, lo que detiene todas las demás tareas del ciclo de eventos.",
+          "Tomar una ejecución de pruebas exitosa como prueba de que el código concurrente es correcto; sin controlar ni explorar la planificación, puede que una intercalación rara nunca ocurra en las pruebas.",
+          "Lanzar tareas en segundo plano sin dueño (fire-and-forget), de modo que sus errores se pierden y siguen corriendo después de que la operación que las inició ya terminó."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the actor supervision example, change MAX_RESTARTS to 3 and predict the summer's final total before running it.",
+          "Core: add a `select`-style operation to the channel scheduler that waits on two channels and takes whichever is ready first (ties go to the first case).",
+          "Core: add a `timeout(coro, limit)` helper to the event loop that cancels a task that has not finished within `limit` virtual time units.",
+          "Stretch: extend the linearizability checker to a counter with `inc` and `read` operations and test it on a history where two increments overlap."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de supervisión de actores, cambia MAX_RESTARTS a 3 y predice el total final del sumador antes de ejecutarlo.",
+          "Núcleo: agrega al planificador de canales una operación al estilo `select` que espere en dos canales y tome el que esté listo primero (los empates van al primer caso).",
+          "Núcleo: agrega al ciclo de eventos una función `timeout(coro, limit)` que cancele una tarea que no terminó dentro de `limit` unidades de tiempo virtual.",
+          "Reto: extiende el comprobador de linealizabilidad a un contador con operaciones `inc` y `read` y pruébalo con un historial en el que se superponen dos incrementos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Two clients update an account actor with 'get balance' followed by 'set balance'. Why can a deposit be lost even though the actor handles one message at a time, and how do you fix it?",
+          "A history has write(1) from time 0 to 3 and then read() returning 0 from time 5 to 7. Is it linearizable for a register that starts at 0? What if the read had started at time 2?",
+          "Why does a vector-clock race detector report a race in a run where the two accesses were far apart in time, and why is that useful rather than a false alarm?"
+        ],
+        "es": [
+          "Dos clientes actualizan un actor de cuenta con 'obtener saldo' seguido de 'asignar saldo'. ¿Por qué se puede perder un depósito aunque el actor atiende un mensaje a la vez, y cómo se arregla?",
+          "Un historial tiene write(1) del tiempo 0 al 3 y luego read() que devuelve 0 del tiempo 5 al 7. ¿Es linealizable para un registro que empieza en 0? ¿Y si la lectura hubiera empezado en el tiempo 2?",
+          "¿Por qué un detector de condiciones de carrera con relojes vectoriales reporta una carrera en una ejecución donde los dos accesos estuvieron muy separados en el tiempo, y por qué eso es útil y no una falsa alarma?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Actors and Message Passing",
+            "es": "Actores y paso de mensajes"
+          },
+          "definition": {
+            "en": "An actor is a concurrent entity with private state and a mailbox. It reacts to one message at a time by updating its state, sending messages and creating actors. Actors share nothing, so failures are isolated; supervisors restart failed actors according to a strategy such as one-for-one.",
+            "es": "Un actor es una entidad concurrente con estado privado y un buzón. Reacciona a un mensaje a la vez actualizando su estado, enviando mensajes y creando actores. Los actores no comparten nada, así que las fallas quedan aisladas; los supervisores reinician a los actores que fallan según una estrategia como uno por uno (one-for-one)."
+          }
+        },
+        {
+          "term": {
+            "en": "CSP and Channels",
+            "es": "CSP y canales"
+          },
+          "definition": {
+            "en": "Communicating Sequential Processes (Hoare): independent processes that synchronise only by sending values over channels. An unbuffered channel is a rendezvous between sender and receiver; a buffered one holds up to its capacity. Go's goroutines, channels and `select` implement this model.",
+            "es": "Communicating Sequential Processes (Hoare): procesos independientes que se sincronizan solo enviando valores por canales. Un canal sin búfer es una cita entre emisor y receptor; uno con búfer guarda hasta su capacidad. Las goroutines, los canales y `select` de Go implementan este modelo."
+          }
+        },
+        {
+          "term": {
+            "en": "Async/Await and Event Loops",
+            "es": "Async/await y ciclos de eventos"
+          },
+          "definition": {
+            "en": "An event loop runs many tasks on one thread. A coroutine runs until it awaits something that is not ready, then yields to the loop, which resumes it when the timer, I/O or other task completes. Concurrency is cooperative: a task that never awaits blocks all others.",
+            "es": "Un ciclo de eventos ejecuta muchas tareas en un solo hilo. Una corrutina corre hasta que espera (await) algo que no está listo, y entonces le cede el control al ciclo, que la reanuda cuando termina el temporizador, la E/S u otra tarea. La concurrencia es cooperativa: una tarea que nunca hace await bloquea a todas las demás."
+          }
+        },
+        {
+          "term": {
+            "en": "Testing and Verifying Concurrent Code",
+            "es": "Probar y verificar código concurrente"
+          },
+          "definition": {
+            "en": "Techniques to find concurrency bugs despite nondeterminism: linearizability checking of recorded histories, happens-before race detection with vector clocks (ThreadSanitizer), model checking of all interleavings of a small model, and deterministic simulation testing with seeded schedulers that can replay any failure.",
+            "es": "Técnicas para encontrar errores de concurrencia a pesar del no determinismo: comprobar la linealizabilidad de historiales grabados, detectar condiciones de carrera por happens-before con relojes vectoriales (ThreadSanitizer), verificar modelos recorriendo todas las intercalaciones de un modelo pequeño, y pruebas de simulación determinista con planificadores con semilla que pueden repetir cualquier falla."
+          }
+        },
+        {
+          "term": {
+            "en": "Designing Concurrent Systems",
+            "es": "Diseño de sistemas concurrentes"
+          },
+          "definition": {
+            "en": "Design principles that make concurrency safe by construction: immutable data and atomic publication of new versions, ownership transfer so only one thread can mutate a value (Rust's Send and Sync), message passing instead of shared state, and structured concurrency, where every task is bound to a scope that waits for it and propagates its errors.",
+            "es": "Principios de diseño que hacen segura la concurrencia por construcción: datos inmutables y publicación atómica de nuevas versiones, transferencia de propiedad para que solo un hilo pueda modificar un valor (Send y Sync de Rust), paso de mensajes en lugar de estado compartido, y concurrencia estructurada, donde cada tarea está atada a un ámbito que la espera y propaga sus errores."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "The Go Blog: Share Memory By Communicating",
+            "es": "El blog de Go: Share Memory By Communicating (en inglés)"
+          },
+          "url": "https://go.dev/blog/codelab-share"
+        },
+        {
+          "label": {
+            "en": "The Rust Programming Language, Chapter 16: Fearless Concurrency",
+            "es": "The Rust Programming Language, capítulo 16: concurrencia sin miedo (en inglés)"
+          },
+          "url": "https://doc.rust-lang.org/book/ch16-00-concurrency.html"
+        },
+        {
+          "label": {
+            "en": "Herlihy and Wing, Linearizability: A Correctness Condition for Concurrent Objects",
+            "es": "Herlihy y Wing, Linearizability: A Correctness Condition for Concurrent Objects (en inglés)"
+          },
+          "url": "https://cs.brown.edu/~mph/HerlihyW90/p463-herlihy.pdf"
+        },
+        {
+          "label": {
+            "en": "Nathaniel J. Smith, Notes on structured concurrency",
+            "es": "Nathaniel J. Smith, Notes on structured concurrency (en inglés)"
+          },
+          "url": "https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "An account actor receives 'deposit 10' messages from two clients at the same time. Can a deposit be lost?",
+            "es": "Un actor de cuenta recibe al mismo tiempo mensajes 'depositar 10' de dos clientes. ¿Se puede perder un depósito?"
+          },
+          "options": {
+            "en": [
+              "Yes, the two messages can be processed simultaneously",
+              "No, the actor processes its mailbox one message at a time",
+              "Only if the mailbox is unbounded",
+              "Only on a multicore machine"
+            ],
+            "es": [
+              "Sí, los dos mensajes pueden procesarse simultáneamente",
+              "No, el actor procesa su buzón de a un mensaje a la vez",
+              "Solo si el buzón no tiene límite",
+              "Solo en una máquina multinúcleo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each message is handled completely before the next one starts, so a single-message update is atomic. Lost updates appear only when one logical operation is split across several messages, such as get and then set.",
+            "es": "Cada mensaje se atiende por completo antes de que empiece el siguiente, así que una actualización de un solo mensaje es atómica. Las actualizaciones perdidas aparecen solo cuando una operación lógica se divide en varios mensajes, como obtener y luego asignar."
+          }
+        },
+        {
+          "question": {
+            "en": "In Go, `ch := make(chan int)` and the only goroutine executes `ch <- 1`. What happens?",
+            "es": "En Go, `ch := make(chan int)` y la única goroutine ejecuta `ch <- 1`. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "The value is stored and the program continues",
+              "The send blocks forever and the runtime reports that all goroutines are asleep (deadlock)",
+              "The value is dropped",
+              "The program panics with 'send on closed channel'"
+            ],
+            "es": [
+              "El valor se guarda y el programa continúa",
+              "El envío se bloquea para siempre y el entorno de ejecución reporta que todas las goroutines están dormidas (interbloqueo)",
+              "El valor se descarta",
+              "El programa entra en pánico con 'send on closed channel'"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An unbuffered channel has no storage: a send completes only when a receiver takes the value. With no other goroutine, nobody ever will, and Go's runtime detects that every goroutine is blocked.",
+            "es": "Un canal sin búfer no tiene almacenamiento: un envío solo se completa cuando un receptor toma el valor. Sin otra goroutine, nadie lo hará nunca, y el entorno de ejecución de Go detecta que todas las goroutines están bloqueadas."
+          }
+        },
+        {
+          "question": {
+            "en": "Three async calls wait 3, 5 and 2 seconds on the network. How long do they take with sequential awaits and with gather?",
+            "es": "Tres llamadas asíncronas esperan 3, 5 y 2 segundos a la red. ¿Cuánto tardan con awaits secuenciales y con gather?"
+          },
+          "options": {
+            "en": [
+              "10 s and 10 s",
+              "10 s and 5 s",
+              "5 s and 2 s",
+              "3 s and 3 s"
+            ],
+            "es": [
+              "10 s y 10 s",
+              "10 s y 5 s",
+              "5 s y 2 s",
+              "3 s y 3 s"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Awaiting one after another adds the waits: 3 + 5 + 2 = 10. gather starts all three before waiting, so they overlap and the total is the longest, 5, all on a single thread.",
+            "es": "Esperar una tras otra suma las esperas: 3 + 5 + 2 = 10. gather inicia las tres antes de esperar, así que se superponen y el total es la más larga, 5, todo en un solo hilo."
+          }
+        },
+        {
+          "question": {
+            "en": "Which history of a register (initially 0) is NOT linearizable?",
+            "es": "¿Qué historial de un registro (que empieza en 0) NO es linealizable?"
+          },
+          "options": {
+            "en": [
+              "write(1) [0,10] overlaps read()=0 [2,4]",
+              "write(1) [0,10] overlaps read()=1 [2,4]",
+              "write(1) [0,3], then read()=0 [5,7]",
+              "write(1) [0,3], then read()=1 [5,7]"
+            ],
+            "es": [
+              "write(1) [0,10] se superpone con read()=0 [2,4]",
+              "write(1) [0,10] se superpone con read()=1 [2,4]",
+              "write(1) [0,3], luego read()=0 [5,7]",
+              "write(1) [0,3], luego read()=1 [5,7]"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The write finished at time 3, before the read began at 5, so in any valid order the write comes first and the read must return 1. When operations overlap, either order is allowed.",
+            "es": "La escritura terminó en el tiempo 3, antes de que la lectura empezara en el 5, así que en cualquier orden válido la escritura va primero y la lectura debe devolver 1. Cuando las operaciones se superponen, se permite cualquier orden."
+          }
+        },
+        {
+          "question": {
+            "en": "Vector clocks of two events are [2, 0, 1] and [1, 3, 1]. How are the events related?",
+            "es": "Los relojes vectoriales de dos eventos son [2, 0, 1] y [1, 3, 1]. ¿Qué relación tienen los eventos?"
+          },
+          "options": {
+            "en": [
+              "The first happened before the second",
+              "The second happened before the first",
+              "They are concurrent",
+              "They are the same event"
+            ],
+            "es": [
+              "El primero ocurrió antes que el segundo",
+              "El segundo ocurrió antes que el primero",
+              "Son concurrentes",
+              "Son el mismo evento"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Neither clock is less than or equal to the other in every component (2 > 1 in the first, 0 < 3 in the second), so neither event happened before the other. Two concurrent accesses to the same variable, one a write, are a data race.",
+            "es": "Ningún reloj es menor o igual que el otro en todos los componentes (2 > 1 en el primero, 0 < 3 en el segundo), así que ninguno ocurrió antes que el otro. Dos accesos concurrentes a la misma variable, uno de ellos una escritura, son una carrera de datos."
+          }
+        },
+        {
+          "question": {
+            "en": "In Rust, why can't an `Rc<T>` be sent to another thread while an `Arc<T>` can?",
+            "es": "En Rust, ¿por qué un `Rc<T>` no se puede enviar a otro hilo mientras que un `Arc<T>` sí?"
+          },
+          "options": {
+            "en": [
+              "Rc is slower",
+              "Rc updates its reference count non-atomically, so it does not implement Send; Arc uses atomic counts",
+              "Arc copies the data for each thread",
+              "Rc can only hold integers"
+            ],
+            "es": [
+              "Rc es más lento",
+              "Rc actualiza su conteo de referencias de forma no atómica, así que no implementa Send; Arc usa conteos atómicos",
+              "Arc copia los datos para cada hilo",
+              "Rc solo puede guardar enteros"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Send marks types that are safe to move to another thread. Two threads cloning or dropping the same Rc would race on its plain counter, so the compiler rejects the program. Arc pays for atomic increments to be Send and Sync.",
+            "es": "Send marca los tipos que se pueden mover con seguridad a otro hilo. Dos hilos que clonen o liberen el mismo Rc tendrían una carrera sobre su contador común, así que el compilador rechaza el programa. Arc paga incrementos atómicos para ser Send y Sync."
           }
         }
       ]
