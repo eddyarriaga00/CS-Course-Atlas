@@ -40,7 +40,8 @@
   "computer-graphics",
   "mobile-dev",
   "game-dev",
-  "embedded-systems"
+  "embedded-systems",
+  "algorithms"
  ],
  "sequence": [
   "python-first-programs",
@@ -236,7 +237,11 @@
   "emb-foundations",
   "emb-io",
   "emb-comms",
-  "emb-systems"
+  "emb-systems",
+  "alg-analysis",
+  "alg-greedy-dp",
+  "alg-graphs-flows",
+  "alg-hardness"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -432,7 +437,11 @@
   "emb-foundations": "embedded-systems",
   "emb-io": "embedded-systems",
   "emb-comms": "embedded-systems",
-  "emb-systems": "embedded-systems"
+  "emb-systems": "embedded-systems",
+  "alg-analysis": "algorithms",
+  "alg-greedy-dp": "algorithms",
+  "alg-graphs-flows": "algorithms",
+  "alg-hardness": "algorithms"
  },
  "modules": [
   {
@@ -3726,6 +3735,74 @@
    "es": {
     "title": "Sistemas de tiempo real y confiables",
     "description": "Convertir un firmware que funciona en un producto que cumple sus plazos, dura con una batería y se recupera de las fallas: super-loops frente a planificadores cooperativos y tareas de un RTOS expropiativo, plazos de tiempo real con tiempo de ejecución en el peor caso, prioridades monotónicas por tasa y análisis del tiempo de respuesta, modos de bajo consumo, ciclos de trabajo y estimación de la duración de la batería, temporizadores watchdog, detección de caída de voltaje, causas de reinicio y programación defensiva al estilo de MISRA C, y pruebas del firmware en la computadora con dobles antes de las pruebas con hardware en el lazo."
+   }
+  },
+  {
+   "id": "alg-analysis",
+   "title": "Analysis and Divide and Conquer",
+   "description": "The toolkit for reasoning about algorithms on paper: O, Ω and Θ with explicit constants, loop invariants and induction as correctness proofs, recurrences solved by substitution, recursion trees and the Master theorem, and divide and conquer from merge sort to counting inversions and closest pair, ending with Karatsuba and Strassen, where one saved subproblem changes the exponent.",
+   "difficulty": "advanced",
+   "topics": [
+    "Asymptotic Notation and Proving Bounds",
+    "Loop Invariants and Correctness Proofs",
+    "Solving Recurrences",
+    "Divide and Conquer: Inversions and Closest Pair",
+    "Faster Multiplication: Karatsuba and Strassen"
+   ],
+   "es": {
+    "title": "Análisis y divide y vencerás",
+    "description": "Las herramientas para razonar sobre algoritmos en papel: O, Ω y Θ con constantes explícitas, invariantes de ciclo e inducción como demostraciones de corrección, recurrencias resueltas por sustitución, árboles de recursión y el teorema maestro, y divide y vencerás desde merge sort hasta contar inversiones y el par más cercano, terminando con Karatsuba y Strassen, donde ahorrar un solo subproblema cambia el exponente."
+   }
+  },
+  {
+   "id": "alg-greedy-dp",
+   "title": "Greedy Algorithms and Dynamic Programming",
+   "description": "Two ways to build an optimal solution and how to prove each one works: greedy algorithms justified by stay-ahead and exchange arguments (interval scheduling, minimising lateness, Huffman codes), minimum spanning trees through the cut property, and dynamic programming as a method (subproblems, recurrence, table, reconstruction) applied to weighted intervals, rod cutting, 0/1 knapsack in pseudo-polynomial time, edit distance, Bellman-Ford and Floyd-Warshall.",
+   "difficulty": "advanced",
+   "topics": [
+    "Greedy Algorithms and Exchange Arguments",
+    "Minimum Spanning Trees and the Cut Property",
+    "The Dynamic Programming Method",
+    "Knapsack and Sequence Alignment",
+    "Shortest Paths by DP: Bellman-Ford and Floyd-Warshall"
+   ],
+   "es": {
+    "title": "Algoritmos voraces y programación dinámica",
+    "description": "Dos formas de construir una solución óptima y cómo demostrar que cada una funciona: algoritmos voraces justificados con argumentos de ir adelante y de intercambio (planificación de intervalos, minimizar el retraso, códigos de Huffman), árboles de expansión mínima con la propiedad del corte, y la programación dinámica como método (subproblemas, recurrencia, tabla, reconstrucción) aplicada a intervalos con peso, corte de varillas, mochila 0/1 en tiempo pseudopolinomial, distancia de edición, Bellman-Ford y Floyd-Warshall."
+   }
+  },
+  {
+   "id": "alg-graphs-flows",
+   "title": "Graph Algorithms and Network Flow",
+   "description": "Proofs and analysis for graph algorithms beyond traversal: Dijkstra's algorithm with its correctness proof and why negative edges break it, network flow with Ford-Fulkerson and residual graphs, the max-flow min-cut theorem and how a cut certifies optimality, reductions of bipartite matching and edge-disjoint paths to flow, and amortised analysis (aggregate, accounting and potential methods) for dynamic arrays and union-find.",
+   "difficulty": "advanced",
+   "topics": [
+    "Dijkstra's Algorithm and Its Proof",
+    "Ford-Fulkerson and Residual Graphs",
+    "The Max-Flow Min-Cut Theorem",
+    "Flow Applications: Matching and Disjoint Paths",
+    "Amortized Analysis"
+   ],
+   "es": {
+    "title": "Algoritmos en grafos y flujo en redes",
+    "description": "Demostraciones y análisis de algoritmos en grafos más allá del recorrido: el algoritmo de Dijkstra con su demostración de corrección y por qué las aristas negativas lo rompen, flujo en redes con Ford-Fulkerson y grafos residuales, el teorema de flujo máximo y corte mínimo y cómo un corte certifica la optimalidad, reducciones del emparejamiento bipartito y de los caminos disjuntos en aristas a flujo, y análisis amortizado (métodos agregado, contable y de potencial) para arreglos dinámicos y union-find."
+   }
+  },
+  {
+   "id": "alg-hardness",
+   "title": "Randomization, Hardness and Approximation",
+   "description": "What to do when deterministic, exact and fast cannot all be had: randomised algorithms analysed with indicator variables (quicksort, Freivalds' check, Las Vegas versus Monte Carlo), polynomial-time reductions proved in both directions (3-SAT to independent set, vertex cover, set cover), the recipe for NP-completeness proofs, approximation algorithms with proved guarantees (vertex cover 2, greedy set cover ln n, metric TSP 2), and coping strategies and limits: fixed-parameter branching, local search and the Ω(n log n) decision-tree lower bound for sorting.",
+   "difficulty": "advanced",
+   "topics": [
+    "Randomized Algorithms",
+    "Polynomial-Time Reductions",
+    "Proving NP-Completeness",
+    "Approximation Algorithms",
+    "Coping with Hardness and Lower Bounds"
+   ],
+   "es": {
+    "title": "Aleatorización, dificultad y aproximación",
+    "description": "Qué hacer cuando no se puede tener a la vez determinismo, exactitud y rapidez: algoritmos aleatorizados analizados con variables indicadoras (quicksort, la verificación de Freivalds, Las Vegas frente a Monte Carlo), reducciones en tiempo polinomial demostradas en ambas direcciones (3-SAT a conjunto independiente, cobertura de vértices, cobertura de conjuntos), la receta para demostrar NP-completitud, algoritmos de aproximación con garantías demostradas (cobertura de vértices 2, cobertura de conjuntos voraz ln n, TSP métrico 2), y estrategias y límites: ramificación de parámetro fijo, búsqueda local y la cota inferior Ω(n log n) por árboles de decisión para ordenar."
    }
   }
  ]

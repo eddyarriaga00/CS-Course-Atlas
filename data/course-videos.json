@@ -256,6 +256,12 @@
    "type": "playlist",
    "title": "Modern Embedded Systems Programming Course",
    "channel": "Quantum Leaps, LLC"
+  },
+  "algorithms": {
+   "id": "PLUl4u3cNGP6317WaSNfmCvGym2ucw3oGp",
+   "type": "playlist",
+   "title": "MIT 6.046J Design and Analysis of Algorithms, Spring 2015",
+   "channel": "MIT OpenCourseWare"
   }
  },
  "modules": {
@@ -7958,6 +7964,146 @@
      "type": "video",
      "title": "#49 Embedded Unit Testing",
      "channel": "Quantum Leaps, LLC"
+    }
+   }
+  },
+  "alg-analysis": {
+   "series": null,
+   "topics": {
+    "Asymptotic Notation and Proving Bounds": {
+     "id": "A03oI0znAoc",
+     "type": "video",
+     "title": "1.8.1 Asymptotic Notations Big Oh - Omega - Theta #1",
+     "channel": "Abdul Bari"
+    },
+    "Loop Invariants and Correctness Proofs": {
+     "id": "Kg4bqzAqRBM",
+     "type": "video",
+     "title": "Lecture 3: Insertion Sort, Merge Sort",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Solving Recurrences": {
+     "id": "09vU-wVwW3U",
+     "type": "video",
+     "title": "R1. Matrix Multiplication and the Master Theorem",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Divide and Conquer: Inversions and Closest Pair": {
+     "id": "EzeYI7p9MjU",
+     "type": "video",
+     "title": "2. Divide & Conquer: Convex Hull, Median Finding",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Faster Multiplication: Karatsuba and Strassen": {
+     "id": "eCaXlAaN2uE",
+     "type": "video",
+     "title": "Lecture 11: Integer Arithmetic, Karatsuba Multiplication",
+     "channel": "MIT OpenCourseWare"
+    }
+   }
+  },
+  "alg-greedy-dp": {
+   "series": null,
+   "topics": {
+    "Greedy Algorithms and Exchange Arguments": {
+     "id": "2P-yW7LQr08",
+     "type": "video",
+     "title": "1. Course Overview, Interval Scheduling",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Minimum Spanning Trees and the Cut Property": {
+     "id": "tKwnms5iRBU",
+     "type": "video",
+     "title": "12. Greedy Algorithms: Minimum Spanning Tree",
+     "channel": "MIT OpenCourseWare"
+    },
+    "The Dynamic Programming Method": {
+     "id": "Tw1k46ywN6E",
+     "type": "video",
+     "title": "10. Dynamic Programming: Advanced DP",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Knapsack and Sequence Alignment": {
+     "id": "nLmhmB6NzcM",
+     "type": "video",
+     "title": "4.5 0/1 Knapsack - Two Methods - Dynamic Programming",
+     "channel": "Abdul Bari"
+    },
+    "Shortest Paths by DP: Bellman-Ford and Floyd-Warshall": {
+     "id": "NzgFUwOaoIw",
+     "type": "video",
+     "title": "11. Dynamic Programming: All-Pairs Shortest Paths",
+     "channel": "MIT OpenCourseWare"
+    }
+   }
+  },
+  "alg-graphs-flows": {
+   "series": null,
+   "topics": {
+    "Dijkstra's Algorithm and Its Proof": {
+     "id": "2E7MmKv0Y24",
+     "type": "video",
+     "title": "Lecture 16: Dijkstra",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Ford-Fulkerson and Residual Graphs": {
+     "id": "LdOnanfc5TM",
+     "type": "video",
+     "title": "Max Flow Ford Fulkerson | Network Flow | Graph Theory",
+     "channel": "WilliamFiset"
+    },
+    "The Max-Flow Min-Cut Theorem": {
+     "id": "VYZGlgzr_As",
+     "type": "video",
+     "title": "13. Incremental Improvement: Max Flow, Min Cut",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Flow Applications: Matching and Disjoint Paths": {
+     "id": "GhjwOiJ4SqU",
+     "type": "video",
+     "title": "Unweighted Bipartite Matching | Network Flow | Graph Theory",
+     "channel": "WilliamFiset"
+    },
+    "Amortized Analysis": {
+     "id": "3MpzavN3Mco",
+     "type": "video",
+     "title": "5. Amortization: Amortized Analysis",
+     "channel": "MIT OpenCourseWare"
+    }
+   }
+  },
+  "alg-hardness": {
+   "series": null,
+   "topics": {
+    "Randomized Algorithms": {
+     "id": "cNB2lADK3_s",
+     "type": "video",
+     "title": "6. Randomization: Matrix Multiply, Quicksort",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Polynomial-Time Reductions": {
+     "id": "eHZifpgyH_4",
+     "type": "video",
+     "title": "16. Complexity: P, NP, NP-completeness, Reductions",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Proving NP-Completeness": {
+     "id": "e2cF8a5aAhE",
+     "type": "video",
+     "title": "8. NP-Hard and NP-Complete Problems",
+     "channel": "Abdul Bari"
+    },
+    "Approximation Algorithms": {
+     "id": "MEz1J9wY2iM",
+     "type": "video",
+     "title": "17. Complexity: Approximation Algorithms",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Coping with Hardness and Lower Bounds": {
+     "id": "4q-jmGrmxKs",
+     "type": "video",
+     "title": "18. Complexity: Fixed-Parameter Algorithms",
+     "channel": "MIT OpenCourseWare"
     }
    }
   }

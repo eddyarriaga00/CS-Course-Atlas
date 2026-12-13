@@ -24193,5 +24193,628 @@
     "es": "Hasta t = 4 cada pasada recarga 4 y luego decrementa a 3. Desde t = 5 nadie recarga: 2, 1, 0 en t = 7. Después del reinicio el código vuelve a estar sano, así que cada pasada termina en 3."
    }
   }
+ ],
+ "alg-analysis": [
+  {
+   "id": "alg-master-n2logn",
+   "lang": "paper",
+   "title": {
+    "en": "Balanced recurrence",
+    "es": "Recurrencia equilibrada"
+   },
+   "prompt": {
+    "en": "Give T(n) = 4T(n/2) + n² in Θ form.",
+    "es": "Da T(n) = 4T(n/2) + n² en forma Θ."
+   },
+   "hint": {
+    "en": "Compare d = 2 with log₂ 4. If they are equal, every level of the recursion tree costs the same.",
+    "es": "Compara d = 2 con log₂ 4. Si son iguales, cada nivel del árbol de recursión cuesta lo mismo."
+   },
+   "answer": [
+    "Θ(n² log n)",
+    "Θ(n^2 log n)",
+    "theta(n^2 log n)",
+    "theta(n² log n)",
+    "n^2 log n",
+    "n² log n",
+    "n^2logn",
+    "Θ(n^2 lg n)",
+    "n^2 lg n",
+    "Θ(n^2 log2 n)",
+    "Θ(log n · n^2)"
+   ],
+   "answerLabel": {
+    "en": "T(n) = ",
+    "es": "T(n) = "
+   },
+   "starter": "",
+   "solution": {
+    "en": "= a = 4, b = 2, d = 2, log₂ 4 = 2 = d\nEqual exponents: each of the log₂ n + 1 levels costs n²:\n| level k: 4ᵏ × (n/2ᵏ)² = n²\n---\n= T(n) = n²(log₂ n + 1)\n∴ Θ(n² log n)",
+    "es": "= a = 4, b = 2, d = 2, log₂ 4 = 2 = d\nExponentes iguales: cada uno de los log₂ n + 1 niveles cuesta n²:\n| nivel k: 4ᵏ × (n/2ᵏ)² = n²\n---\n= T(n) = n²(log₂ n + 1)\n∴ Θ(n² log n)"
+   }
+  },
+  {
+   "id": "alg-count-inversions",
+   "lang": "paper",
+   "title": {
+    "en": "Count the inversions",
+    "es": "Cuenta las inversiones"
+   },
+   "prompt": {
+    "en": "How many inversions (pairs i < j with A[i] > A[j]) does A = 3 1 4 1 5 9 2 6 have? Equal values are not an inversion.",
+    "es": "¿Cuántas inversiones (pares i < j con A[i] > A[j]) tiene A = 3 1 4 1 5 9 2 6? Los valores iguales no son inversión."
+   },
+   "hint": {
+    "en": "For each element, count the smaller elements to its right; or run merge-and-count on the halves 3 1 4 1 and 5 9 2 6.",
+    "es": "Para cada elemento cuenta los menores a su derecha; o aplica mezclar y contar a las mitades 3 1 4 1 y 5 9 2 6."
+   },
+   "answer": [
+    "8",
+    "eight",
+    "ocho"
+   ],
+   "answerLabel": {
+    "en": "Inversions",
+    "es": "Inversiones"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Smaller elements to the right of each position:\n| A[i]  3 1 4 1 5 9 2 6\n| count 3 0 2 0 1 2 0 0\n---\n= 3 + 0 + 2 + 0 + 1 + 2 + 0 + 0 = 8\n> Merge-and-count agrees: left half 3 1 4 1 has 3, right half 5 9 2 6 has 3, split pairs (3,2), (4,2) add 2.\n∴ 8",
+    "es": "Elementos menores a la derecha de cada posición:\n| A[i]   3 1 4 1 5 9 2 6\n| cuenta 3 0 2 0 1 2 0 0\n---\n= 3 + 0 + 2 + 0 + 1 + 2 + 0 + 0 = 8\n> Mezclar y contar coincide: la mitad izquierda 3 1 4 1 tiene 3, la derecha 5 9 2 6 tiene 3 y los pares cruzados (3,2), (4,2) suman 2.\n∴ 8"
+   }
+  },
+  {
+   "id": "alg-karatsuba-count",
+   "lang": "paper",
+   "title": {
+    "en": "Digit products in Karatsuba",
+    "es": "Productos de dígitos en Karatsuba"
+   },
+   "prompt": {
+    "en": "Karatsuba multiplies two 8-digit numbers, recursing all the way down to single digits (ignore extra carry digits). How many single-digit multiplications does it perform?",
+    "es": "Karatsuba multiplica dos números de 8 dígitos y hace recursión hasta llegar a un dígito (ignora los dígitos extra de acarreo). ¿Cuántas multiplicaciones de un dígito realiza?"
+   },
+   "hint": {
+    "en": "Each level triples the number of products and halves the size: 8 → 4 → 2 → 1.",
+    "es": "Cada nivel triplica el número de productos y reduce el tamaño a la mitad: 8 → 4 → 2 → 1."
+   },
+   "answer": [
+    "27",
+    "3^3",
+    "twenty-seven",
+    "veintisiete"
+   ],
+   "answerLabel": {
+    "en": "Multiplications",
+    "es": "Multiplicaciones"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| size      8  4  2  1\n| products  1  3  9  27\n---\n= 3^(log₂ 8) = 3³ = 27, against 8² = 64 for the schoolbook method.\n∴ 27",
+    "es": "| tamaño    8  4  2  1\n| productos 1  3  9  27\n---\n= 3^(log₂ 8) = 3³ = 27, contra 8² = 64 del método escolar.\n∴ 27"
+   }
+  },
+  {
+   "id": "alg-lowerbound-trace",
+   "lang": "paper",
+   "title": {
+    "en": "Trace the binary search",
+    "es": "Traza la búsqueda binaria"
+   },
+   "prompt": {
+    "en": "Run LowerBound (lo ← 1, hi ← n + 1; while lo < hi: mid ← ⌊(lo + hi)/2⌋; if A[mid] < x then lo ← mid + 1 else hi ← mid; return lo) on A = 2 4 4 4 7 9 11 15 (indices 1 to 8) with x = 8. Which index does it return?",
+    "es": "Ejecuta LowerBound (lo ← 1, hi ← n + 1; mientras lo < hi: mid ← ⌊(lo + hi)/2⌋; si A[mid] < x entonces lo ← mid + 1 si no hi ← mid; devuelve lo) sobre A = 2 4 4 4 7 9 11 15 (índices 1 a 8) con x = 8. ¿Qué índice devuelve?"
+   },
+   "hint": {
+    "en": "Start with lo = 1, hi = 9. The answer is the first index whose value is at least 8.",
+    "es": "Empieza con lo = 1, hi = 9. La respuesta es el primer índice cuyo valor es al menos 8."
+   },
+   "answer": [
+    "6",
+    "six",
+    "seis",
+    "i=6"
+   ],
+   "answerLabel": {
+    "en": "Returned index",
+    "es": "Índice devuelto"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| lo hi mid A[mid] action\n| 1  9  5   7      lo←6\n| 6  9  7   11     hi←7\n| 6  7  6   9      hi←6\n---\nlo = hi = 6 and A[6] = 9 is the first value ≥ 8 (A[5] = 7 < 8).\n∴ 6",
+    "es": "| lo hi mid A[mid] acción\n| 1  9  5   7      lo←6\n| 6  9  7   11     hi←7\n| 6  7  6   9      hi←6\n---\nlo = hi = 6 y A[6] = 9 es el primer valor ≥ 8 (A[5] = 7 < 8).\n∴ 6"
+   }
+  },
+  {
+   "id": "alg-big-o-n0",
+   "lang": "paper",
+   "title": {
+    "en": "Find n₀",
+    "es": "Encuentra n₀"
+   },
+   "prompt": {
+    "en": "To prove n² + 100n = O(n²) you choose c = 2. What is the smallest integer n₀ such that n² + 100n ≤ 2n² for every n ≥ n₀?",
+    "es": "Para demostrar n² + 100n = O(n²) eliges c = 2. ¿Cuál es el menor entero n₀ tal que n² + 100n ≤ 2n² para todo n ≥ n₀?"
+   },
+   "hint": {
+    "en": "Subtract n² from both sides and divide by n.",
+    "es": "Resta n² de ambos lados y divide entre n."
+   },
+   "answer": [
+    "100",
+    "n0=100",
+    "n₀=100",
+    "cien",
+    "one hundred"
+   ],
+   "answerLabel": {
+    "en": "n₀",
+    "es": "n₀"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= n² + 100n ≤ 2n²  ⟺  100n ≤ n²  ⟺  100 ≤ n   (n > 0)\n---\nAt n = 99: 9801 + 9900 = 19701 > 19602 = 2·99² ✗\nAt n = 100: 10000 + 10000 = 20000 = 2·100² ✓\n∴ n₀ = 100",
+    "es": "= n² + 100n ≤ 2n²  ⟺  100n ≤ n²  ⟺  100 ≤ n   (n > 0)\n---\nCon n = 99: 9801 + 9900 = 19701 > 19602 = 2·99² ✗\nCon n = 100: 10000 + 10000 = 20000 = 2·100² ✓\n∴ n₀ = 100"
+   }
+  }
+ ],
+ "alg-greedy-dp": [
+  {
+   "id": "alg-knapsack-greedy-fails",
+   "lang": "paper",
+   "title": {
+    "en": "Knapsack: beat the greedy",
+    "es": "Mochila: supera al voraz"
+   },
+   "prompt": {
+    "en": "Capacity W = 7. Items (weight, value): (1, 1), (3, 4), (4, 5), (5, 7). Each item can be taken at most once. Fill the 0/1 knapsack table: what is the maximum total value?",
+    "es": "Capacidad W = 7. Objetos (peso, valor): (1, 1), (3, 4), (4, 5), (5, 7). Cada objeto se puede tomar a lo más una vez. Llena la tabla de la mochila 0/1: ¿cuál es el valor total máximo?"
+   },
+   "hint": {
+    "en": "Greedy by value per weight takes (5, 7) first and then only (1, 1) fits. Check the pair (3, 4) and (4, 5).",
+    "es": "El voraz por valor por peso toma (5, 7) primero y luego solo cabe (1, 1). Revisa el par (3, 4) y (4, 5)."
+   },
+   "answer": [
+    "9",
+    "nine",
+    "nueve",
+    "$9"
+   ],
+   "answerLabel": {
+    "en": "Maximum value",
+    "es": "Valor máximo"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| i\\c 0 1 2 3 4 5 6 7\n| 1   0 1 1 1 1 1 1 1\n| 2   0 1 1 4 5 5 5 5\n| 3   0 1 1 4 5 6 6 9\n| 4   0 1 1 4 5 7 8 9\n---\nK(3,7) = max(5, 5 + K(2,3) = 9) = 9; K(4,7) = max(9, 7 + K(3,2) = 8) = 9.\nItems (3, 4) + (4, 5): weight 7. Greedy by ratio gets only 7 + 1 = 8.\n∴ 9",
+    "es": "| i\\c 0 1 2 3 4 5 6 7\n| 1   0 1 1 1 1 1 1 1\n| 2   0 1 1 4 5 5 5 5\n| 3   0 1 1 4 5 6 6 9\n| 4   0 1 1 4 5 7 8 9\n---\nK(3,7) = max(5, 5 + K(2,3) = 9) = 9; K(4,7) = max(9, 7 + K(3,2) = 8) = 9.\nObjetos (3, 4) + (4, 5): peso 7. El voraz por cociente solo logra 7 + 1 = 8.\n∴ 9"
+   }
+  },
+  {
+   "id": "alg-kruskal-weight",
+   "lang": "paper",
+   "title": {
+    "en": "Run Kruskal",
+    "es": "Ejecuta Kruskal"
+   },
+   "prompt": {
+    "en": "Undirected graph on A–F with edges AB 4, AC 1, BC 2, BD 5, CD 8, CE 10, DE 2, DF 6, EF 3. What is the total weight of the minimum spanning tree?",
+    "es": "Grafo no dirigido sobre A–F con aristas AB 4, AC 1, BC 2, BD 5, CD 8, CE 10, DE 2, DF 6, EF 3. ¿Cuál es el peso total del árbol de expansión mínima?"
+   },
+   "hint": {
+    "en": "Sort the edges and accept each one unless it joins two vertices already connected. Six vertices need five edges.",
+    "es": "Ordena las aristas y acepta cada una salvo que una dos vértices ya conectados. Seis vértices necesitan cinco aristas."
+   },
+   "answer": [
+    "13",
+    "thirteen",
+    "trece"
+   ],
+   "answerLabel": {
+    "en": "MST weight",
+    "es": "Peso del AEM"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| AC 1 yes  BC 2 yes  DE 2 yes\n| EF 3 yes  AB 4 no (cycle)\n| BD 5 yes  → 5 edges, stop\n---\n= 1 + 2 + 2 + 3 + 5 = 13\nBD is the lightest edge across the cut {A, B, C} | {D, E, F}.\n∴ 13",
+    "es": "| AC 1 sí  BC 2 sí  DE 2 sí\n| EF 3 sí  AB 4 no (ciclo)\n| BD 5 sí  → 5 aristas, para\n---\n= 1 + 2 + 2 + 3 + 5 = 13\nBD es la arista más ligera del corte {A, B, C} | {D, E, F}.\n∴ 13"
+   }
+  },
+  {
+   "id": "alg-edit-distance",
+   "lang": "paper",
+   "title": {
+    "en": "Edit distance",
+    "es": "Distancia de edición"
+   },
+   "prompt": {
+    "en": "What is the edit distance (insertions, deletions and substitutions, each cost 1) between SUNDAY and SATURDAY?",
+    "es": "¿Cuál es la distancia de edición (inserciones, borrados y sustituciones, cada una con costo 1) entre SUNDAY y SATURDAY?"
+   },
+   "hint": {
+    "en": "Keep S and DAY aligned. What must happen to U and N to match ATUR?",
+    "es": "Mantén S y DAY alineados. ¿Qué debe pasar con U y N para coincidir con ATUR?"
+   },
+   "answer": [
+    "3",
+    "three",
+    "tres"
+   ],
+   "answerLabel": {
+    "en": "Edit distance",
+    "es": "Distancia de edición"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Last row of the grid (SUNDAY down, SATURDAY across):\n| Y  6 5 4 4 5 5 5 4 3\n---\n| S - - U N D A Y\n| S A T U R D A Y\n= insert A, insert T, substitute N→R: 3\nLength difference alone forces ≥ 2, and the U/N mismatch forces one more.\n∴ 3",
+    "es": "Última fila de la cuadrícula (SUNDAY hacia abajo, SATURDAY a lo ancho):\n| Y  6 5 4 4 5 5 5 4 3\n---\n| S - - U N D A Y\n| S A T U R D A Y\n= inserta A, inserta T, sustituye N→R: 3\nLa diferencia de longitudes ya obliga ≥ 2, y el desajuste U/N obliga una más.\n∴ 3"
+   }
+  },
+  {
+   "id": "alg-edf-lateness",
+   "lang": "paper",
+   "title": {
+    "en": "Maximum lateness with EDF",
+    "es": "Retraso máximo con EDF"
+   },
+   "prompt": {
+    "en": "Jobs (time, deadline): (2, 2), (1, 3), (3, 5), (2, 6), all available at time 0, one machine. Schedule by earliest deadline first with no idle time. What is the maximum lateness?",
+    "es": "Trabajos (tiempo, fecha límite): (2, 2), (1, 3), (3, 5), (2, 6), todos disponibles en el tiempo 0, una máquina. Planifica con la fecha límite más próxima primero sin tiempo ocioso. ¿Cuál es el retraso máximo?"
+   },
+   "hint": {
+    "en": "Lateness of a job = max(0, finish − deadline). Total work is 8.",
+    "es": "Retraso de un trabajo = max(0, fin − fecha límite). El trabajo total es 8."
+   },
+   "answer": [
+    "2",
+    "two",
+    "dos",
+    "L=2"
+   ],
+   "answerLabel": {
+    "en": "Maximum lateness",
+    "es": "Retraso máximo"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| job  run  d  lateness\n| (2,2) 0–2 2  0\n| (1,3) 2–3 3  0\n| (3,5) 3–6 5  1\n| (2,6) 6–8 6  2\n---\nEDF is optimal by the exchange argument, so no order does better: the last job always ends at 8 and the latest deadline is 6.\n∴ 2",
+    "es": "| trab  corre d  retraso\n| (2,2) 0–2  2  0\n| (1,3) 2–3  3  0\n| (3,5) 3–6  5  1\n| (2,6) 6–8  6  2\n---\nEDF es óptimo por el argumento de intercambio, así que ningún orden lo hace mejor: el último trabajo siempre termina en 8 y la fecha más tardía es 6.\n∴ 2"
+   }
+  },
+  {
+   "id": "alg-huffman-cost",
+   "lang": "paper",
+   "title": {
+    "en": "Huffman encoding cost",
+    "es": "Costo de la codificación de Huffman"
+   },
+   "prompt": {
+    "en": "Symbols with frequencies a:45, b:13, c:12, d:16, e:9, f:5. Build a Huffman code. What is the total cost Σ frequency × codeword length?",
+    "es": "Símbolos con frecuencias a:45, b:13, c:12, d:16, e:9, f:5. Construye un código de Huffman. ¿Cuál es el costo total Σ frecuencia × longitud del código?"
+   },
+   "hint": {
+    "en": "The cost equals the sum of all merged weights: repeatedly merge the two smallest and add up each new node.",
+    "es": "El costo es igual a la suma de todos los pesos fusionados: fusiona repetidamente los dos menores y suma cada nodo nuevo."
+   },
+   "answer": [
+    "224",
+    "two hundred twenty-four",
+    "doscientos veinticuatro"
+   ],
+   "answerLabel": {
+    "en": "Total cost (bits)",
+    "es": "Costo total (bits)"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| merge         new node\n| f5 + e9       14\n| c12 + b13     25\n| 14 + d16      30\n| 25 + 30       55\n| a45 + 55      100\n---\nEach merge adds 1 to the depth of every symbol below it, so\n= cost = 14 + 25 + 30 + 55 + 100 = 224\n> Check by depths: a 1, b c d 3, e f 4: 45 + 3(13 + 12 + 16) + 4(9 + 5) = 224 ✓\n∴ 224",
+    "es": "| fusión        nodo nuevo\n| f5 + e9       14\n| c12 + b13     25\n| 14 + d16      30\n| 25 + 30       55\n| a45 + 55      100\n---\nCada fusión suma 1 a la profundidad de cada símbolo debajo, así que\n= costo = 14 + 25 + 30 + 55 + 100 = 224\n> Comprueba por profundidades: a 1, b c d 3, e f 4: 45 + 3(13 + 12 + 16) + 4(9 + 5) = 224 ✓\n∴ 224"
+   }
+  }
+ ],
+ "alg-graphs-flows": [
+  {
+   "id": "alg-max-flow-value",
+   "lang": "paper",
+   "title": {
+    "en": "Maximum flow value",
+    "es": "Valor del flujo máximo"
+   },
+   "prompt": {
+    "en": "Directed network with capacities: s→a 10, s→c 10, a→b 4, a→c 2, a→d 8, c→d 9, b→t 10, d→b 6, d→t 10. What is the value of a maximum s→t flow?",
+    "es": "Red dirigida con capacidades: s→a 10, s→c 10, a→b 4, a→c 2, a→d 8, c→d 9, b→t 10, d→b 6, d→t 10. ¿Cuál es el valor de un flujo s→t máximo?"
+   },
+   "hint": {
+    "en": "Augment, then certify with a cut. Look at the edges leaving {s, c}: s→a and c→d.",
+    "es": "Aumenta y luego certifica con un corte. Mira las aristas que salen de {s, c}: s→a y c→d."
+   },
+   "answer": [
+    "19",
+    "nineteen",
+    "diecinueve"
+   ],
+   "answerLabel": {
+    "en": "Max flow",
+    "es": "Flujo máximo"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| path         b  |f|\n| s a b t      4  4\n| s a d t      6  10\n| s c d t      4  14\n| s c d b t    5  19\n---\nNow s→a is full and c→d carries 9/9. The cut S = {s, c}:\n= c(S, T) = c(s→a) + c(c→d) = 10 + 9 = 19\nFlow 19 = cut 19, so both are optimal.\n∴ 19",
+    "es": "| camino       b  |f|\n| s a b t      4  4\n| s a d t      6  10\n| s c d t      4  14\n| s c d b t    5  19\n---\nAhora s→a está llena y c→d lleva 9/9. El corte S = {s, c}:\n= c(S, T) = c(s→a) + c(c→d) = 10 + 9 = 19\nFlujo 19 = corte 19, así que ambos son óptimos.\n∴ 19"
+   }
+  },
+  {
+   "id": "alg-dijkstra-distance",
+   "lang": "paper",
+   "title": {
+    "en": "Run Dijkstra",
+    "es": "Ejecuta Dijkstra"
+   },
+   "prompt": {
+    "en": "Directed graph: s→a 4, s→b 1, b→a 2, a→c 1, b→c 5, c→t 3, b→t 9. Run Dijkstra from s. What is the shortest distance to t?",
+    "es": "Grafo dirigido: s→a 4, s→b 1, b→a 2, a→c 1, b→c 5, c→t 3, b→t 9. Ejecuta Dijkstra desde s. ¿Cuál es la distancia más corta a t?"
+   },
+   "hint": {
+    "en": "Settle b first (distance 1); it improves a to 3.",
+    "es": "Fija primero b (distancia 1); mejora a a 3."
+   },
+   "answer": [
+    "7",
+    "seven",
+    "siete"
+   ],
+   "answerLabel": {
+    "en": "d(t)",
+    "es": "d(t)"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| settle  a  b  c  t\n| s       4  1  ∞  ∞\n| b       3  ·  6  10\n| a       ·  ·  4  10\n| c       ·  ·  ·  7\n---\nPath s→b→a→c→t = 1 + 2 + 1 + 3 = 7.\n∴ 7",
+    "es": "| fija    a  b  c  t\n| s       4  1  ∞  ∞\n| b       3  ·  6  10\n| a       ·  ·  4  10\n| c       ·  ·  ·  7\n---\nCamino s→b→a→c→t = 1 + 2 + 1 + 3 = 7.\n∴ 7"
+   }
+  },
+  {
+   "id": "alg-max-matching",
+   "lang": "paper",
+   "title": {
+    "en": "Largest matching",
+    "es": "Emparejamiento más grande"
+   },
+   "prompt": {
+    "en": "Bipartite graph, left {1, 2, 3, 4}, right {a, b, c, d}, edges 1–a, 1–b, 2–a, 3–a, 4–c, 4–d. What is the size of a maximum matching?",
+    "es": "Grafo bipartito, izquierda {1, 2, 3, 4}, derecha {a, b, c, d}, aristas 1–a, 1–b, 2–a, 3–a, 4–c, 4–d. ¿Cuál es el tamaño de un emparejamiento máximo?"
+   },
+   "hint": {
+    "en": "Look at the neighbourhood of {2, 3}. Hall's condition fails there.",
+    "es": "Mira la vecindad de {2, 3}. La condición de Hall falla ahí."
+   },
+   "answer": [
+    "3",
+    "three",
+    "tres"
+   ],
+   "answerLabel": {
+    "en": "Matching size",
+    "es": "Tamaño del emparejamiento"
+   },
+   "starter": "",
+   "solution": {
+    "en": "A matching of size 3: 1–b, 2–a, 4–c.\n---\nUpper bound: 2 and 3 can only use a, so at most one of them is matched; with 4 left vertices that leaves at most 3. (Hall: |N({2, 3})| = |{a}| = 1 < 2.)\nIn flow terms, the cut S = {s, 2, 3, a} has capacity c(s→1) + c(s→4) + c(a→t) = 3.\n∴ 3",
+    "es": "Un emparejamiento de tamaño 3: 1–b, 2–a, 4–c.\n---\nCota superior: 2 y 3 solo pueden usar a, así que a lo más uno de ellos queda emparejado; con 4 vértices izquierdos eso deja a lo más 3. (Hall: |N({2, 3})| = |{a}| = 1 < 2.)\nEn términos de flujo, el corte S = {s, 2, 3, a} tiene capacidad c(s→1) + c(s→4) + c(a→t) = 3.\n∴ 3"
+   }
+  },
+  {
+   "id": "alg-dynamic-array-total",
+   "lang": "paper",
+   "title": {
+    "en": "Total cost of 16 appends",
+    "es": "Costo total de 16 inserciones"
+   },
+   "prompt": {
+    "en": "A dynamic array starts with capacity 1 and doubles when it is full. Each append costs 1 for the write plus 1 per element copied during a resize. What is the total cost of 16 appends starting from empty?",
+    "es": "Un arreglo dinámico empieza con capacidad 1 y se duplica cuando está lleno. Cada inserción cuesta 1 por la escritura más 1 por cada elemento copiado al redimensionar. ¿Cuál es el costo total de 16 inserciones empezando vacío?"
+   },
+   "hint": {
+    "en": "Resizes happen on appends 2, 3, 5 and 9, copying 1, 2, 4 and 8 elements.",
+    "es": "Los cambios de tamaño ocurren en las inserciones 2, 3, 5 y 9, copiando 1, 2, 4 y 8 elementos."
+   },
+   "answer": [
+    "31",
+    "thirty-one",
+    "treinta y uno"
+   ],
+   "answerLabel": {
+    "en": "Total cost",
+    "es": "Costo total"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= writes: 16\n= copies: 1 + 2 + 4 + 8 = 15  (the array is exactly full at 16, no resize yet)\n---\n= total = 16 + 15 = 31 ≤ 3 · 16 = 48 ✓\n∴ 31",
+    "es": "= escrituras: 16\n= copias: 1 + 2 + 4 + 8 = 15  (el arreglo queda justo lleno en 16, todavía sin redimensionar)\n---\n= total = 16 + 15 = 31 ≤ 3 · 16 = 48 ✓\n∴ 31"
+   }
+  },
+  {
+   "id": "alg-ff-bad-augmentations",
+   "lang": "paper",
+   "title": {
+    "en": "How slow can Ford-Fulkerson be?",
+    "es": "¿Qué tan lento puede ser Ford-Fulkerson?"
+   },
+   "prompt": {
+    "en": "Network: s→a 500, s→b 500, a→t 500, b→t 500, a→b 1. Ford-Fulkerson always picks an augmenting path through the middle edge (forward a→b or backward b→a) while one exists. How many augmentations does it make before reaching the maximum flow?",
+    "es": "Red: s→a 500, s→b 500, a→t 500, b→t 500, a→b 1. Ford-Fulkerson siempre elige un camino de aumento que pase por la arista central (hacia adelante a→b o hacia atrás b→a) mientras exista. ¿Cuántos aumentos hace antes de llegar al flujo máximo?"
+   },
+   "hint": {
+    "en": "Each such path has bottleneck 1. What is the maximum flow value?",
+    "es": "Cada camino así tiene cuello de botella 1. ¿Cuál es el valor del flujo máximo?"
+   },
+   "answer": [
+    "1000",
+    "one thousand",
+    "mil"
+   ],
+   "answerLabel": {
+    "en": "Augmentations",
+    "es": "Aumentos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Max flow = c(s→a) + c(s→b) = 1000 (cut {s}).\n---\nPaths alternate s→a→b→t and s→b→a→t; each has bottleneck 1 (the middle edge or its back edge), and a path through the middle exists until the flow reaches 1000.\n∴ 1000 augmentations, against 2 with good choices.",
+    "es": "Flujo máximo = c(s→a) + c(s→b) = 1000 (corte {s}).\n---\nLos caminos alternan s→a→b→t y s→b→a→t; cada uno tiene cuello de botella 1 (la arista central o su arista hacia atrás), y existe un camino por el centro hasta que el flujo llega a 1000.\n∴ 1000 aumentos, contra 2 con buenas elecciones."
+   }
+  }
+ ],
+ "alg-hardness": [
+  {
+   "id": "alg-quicksort-expected-3",
+   "lang": "paper",
+   "title": {
+    "en": "Expected comparisons for n = 3",
+    "es": "Comparaciones esperadas para n = 3"
+   },
+   "prompt": {
+    "en": "Randomised quicksort sorts 3 distinct numbers. What is the expected number of comparisons? Give an exact fraction.",
+    "es": "Quicksort aleatorizado ordena 3 números distintos. ¿Cuál es el número esperado de comparaciones? Da una fracción exacta."
+   },
+   "hint": {
+    "en": "Sum 2/(j − i + 1) over the three pairs: two pairs with gap 1 and one with gap 2.",
+    "es": "Suma 2/(j − i + 1) sobre los tres pares: dos pares con separación 1 y uno con separación 2."
+   },
+   "answer": [
+    "8/3",
+    "2 2/3",
+    "2+2/3"
+   ],
+   "answerLabel": {
+    "en": "E[comparisons]",
+    "es": "E[comparaciones]"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| pair    Pr[compared]\n| z1 z2   2/2 = 1\n| z2 z3   2/2 = 1\n| z1 z3   2/3\n---\n= E = 1 + 1 + 2/3 = 8/3\n> Direct check: pivot z2 (prob 1/3) costs 2; pivot z1 or z3 (prob 2/3) costs 2 + 1 = 3; E = 2/3 + 2 = 8/3 ✓\n∴ 8/3",
+    "es": "| par     Pr[se comparan]\n| z1 z2   2/2 = 1\n| z2 z3   2/2 = 1\n| z1 z3   2/3\n---\n= E = 1 + 1 + 2/3 = 8/3\n> Comprobación directa: pivote z2 (prob. 1/3) cuesta 2; pivote z1 o z3 (prob. 2/3) cuesta 2 + 1 = 3; E = 2/3 + 2 = 8/3 ✓\n∴ 8/3"
+   }
+  },
+  {
+   "id": "alg-greedy-set-cover",
+   "lang": "paper",
+   "title": {
+    "en": "How many sets does greedy pick?",
+    "es": "¿Cuántos conjuntos elige el voraz?"
+   },
+   "prompt": {
+    "en": "U = {1, …, 8}. Sets: X = {1, 2, 3, 4}, Y = {5, 6, 7, 8}, Z = {1, 2, 5, 6, 7}. Greedy set cover repeatedly picks the set covering the most uncovered elements. How many sets does it pick?",
+    "es": "U = {1, …, 8}. Conjuntos: X = {1, 2, 3, 4}, Y = {5, 6, 7, 8}, Z = {1, 2, 5, 6, 7}. La cobertura de conjuntos voraz elige repetidamente el conjunto que cubre más elementos sin cubrir. ¿Cuántos conjuntos elige?"
+   },
+   "hint": {
+    "en": "Z covers 5 new elements at the start. What is left afterwards?",
+    "es": "Z cubre 5 elementos nuevos al inicio. ¿Qué queda después?"
+   },
+   "answer": [
+    "3",
+    "three",
+    "tres"
+   ],
+   "answerLabel": {
+    "en": "Sets picked",
+    "es": "Conjuntos elegidos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| step set new\n| 1    Z   1 2 5 6 7\n| 2    X   3 4\n| 3    Y   8\n---\nGreedy picks 3 sets, while {X, Y} covers U with 2: ratio 3/2, within the H(5) ≈ 2.28 guarantee.\n∴ 3",
+    "es": "| paso conj nuevos\n| 1    Z    1 2 5 6 7\n| 2    X    3 4\n| 3    Y    8\n---\nEl voraz elige 3 conjuntos, mientras que {X, Y} cubre U con 2: razón 3/2, dentro de la garantía H(5) ≈ 2.28.\n∴ 3"
+   }
+  },
+  {
+   "id": "alg-reduction-edges",
+   "lang": "paper",
+   "title": {
+    "en": "Size of the reduction graph",
+    "es": "Tamaño del grafo de la reducción"
+   },
+   "prompt": {
+    "en": "Apply the 3-SAT ≤p Independent Set construction (a triangle per clause, an edge between every occurrence of x and every occurrence of ¬x) to φ = (x₁ ∨ x₂ ∨ x₃) ∧ (¬x₁ ∨ ¬x₂ ∨ x₃) ∧ (¬x₁ ∨ x₂ ∨ ¬x₃). How many edges does the graph have?",
+    "es": "Aplica la construcción de 3-SAT ≤p conjunto independiente (un triángulo por cláusula, una arista entre cada aparición de x y cada aparición de ¬x) a φ = (x₁ ∨ x₂ ∨ x₃) ∧ (¬x₁ ∨ ¬x₂ ∨ x₃) ∧ (¬x₁ ∨ x₂ ∨ ¬x₃). ¿Cuántas aristas tiene el grafo?"
+   },
+   "hint": {
+    "en": "Triangles give 3 edges per clause. For each variable, multiply its positive occurrences by its negative occurrences.",
+    "es": "Los triángulos dan 3 aristas por cláusula. Para cada variable, multiplica sus apariciones positivas por las negativas."
+   },
+   "answer": [
+    "15",
+    "fifteen",
+    "quince"
+   ],
+   "answerLabel": {
+    "en": "Edges",
+    "es": "Aristas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= triangles: 3 clauses × 3 = 9\n| var  pos  neg  edges\n| x₁   1    2    2\n| x₂   2    1    2\n| x₃   2    1    2\n---\n= total = 9 + 6 = 15  (9 vertices, k = 3)\n∴ 15",
+    "es": "= triángulos: 3 cláusulas × 3 = 9\n| var  pos  neg  aristas\n| x₁   1    2    2\n| x₂   2    1    2\n| x₃   2    1    2\n---\n= total = 9 + 6 = 15  (9 vértices, k = 3)\n∴ 15"
+   }
+  },
+  {
+   "id": "alg-sorting-lower-bound-6",
+   "lang": "paper",
+   "title": {
+    "en": "Comparisons to sort 6 items",
+    "es": "Comparaciones para ordenar 6 elementos"
+   },
+   "prompt": {
+    "en": "By the decision-tree argument, what is the smallest number h such that every comparison sort needs at least h comparisons in the worst case to sort 6 distinct items?",
+    "es": "Por el argumento de árboles de decisión, ¿cuál es el menor número h tal que todo ordenamiento por comparaciones necesita al menos h comparaciones en el peor caso para ordenar 6 elementos distintos?"
+   },
+   "hint": {
+    "en": "The tree needs 6! leaves. Find the smallest power of 2 that is at least 6!.",
+    "es": "El árbol necesita 6! hojas. Encuentra la menor potencia de 2 que sea al menos 6!."
+   },
+   "answer": [
+    "10",
+    "ten",
+    "diez",
+    "h=10"
+   ],
+   "answerLabel": {
+    "en": "Comparisons",
+    "es": "Comparaciones"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= 6! = 720 leaves\n= 2⁹ = 512 < 720 ≤ 1024 = 2¹⁰\n---\nA tree of height 9 has at most 512 leaves, too few; so h ≥ ⌈log₂ 720⌉ = 10.\n∴ 10",
+    "es": "= 6! = 720 hojas\n= 2⁹ = 512 < 720 ≤ 1024 = 2¹⁰\n---\nUn árbol de altura 9 tiene a lo más 512 hojas, demasiado pocas; así que h ≥ ⌈log₂ 720⌉ = 10.\n∴ 10"
+   }
+  },
+  {
+   "id": "alg-metric-tsp-bound",
+   "lang": "paper",
+   "title": {
+    "en": "The 2-approximation bound for TSP",
+    "es": "La cota de la 2-aproximación del TSP"
+   },
+   "prompt": {
+    "en": "Metric TSP on cities A, B, C, D with distances AB 3, AC 4, AD 2, BC 2, BD 4, CD 3. The doubled-MST algorithm guarantees a tour of length at most 2·w(MST). What is that upper bound?",
+    "es": "TSP métrico con ciudades A, B, C, D y distancias AB 3, AC 4, AD 2, BC 2, BD 4, CD 3. El algoritmo del AEM duplicado garantiza un recorrido de longitud a lo más 2·w(AEM). ¿Cuánto vale esa cota superior?"
+   },
+   "hint": {
+    "en": "Run Kruskal: the two edges of weight 2 first, then one edge of weight 3.",
+    "es": "Ejecuta Kruskal: primero las dos aristas de peso 2 y luego una de peso 3."
+   },
+   "answer": [
+    "14",
+    "fourteen",
+    "catorce"
+   ],
+   "answerLabel": {
+    "en": "Upper bound",
+    "es": "Cota superior"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| AD 2 yes  BC 2 yes\n| AB 3 yes (or CD 3): 3 edges\n= w(MST) = 2 + 2 + 3 = 7\n---\n= bound = 2 · 7 = 14, and OPT ≥ 7\n> The tour A B C D A has length 3 + 2 + 3 + 2 = 10, well inside the bound.\n∴ 14",
+    "es": "| AD 2 sí  BC 2 sí\n| AB 3 sí (o CD 3): 3 aristas\n= w(AEM) = 2 + 2 + 3 = 7\n---\n= cota = 2 · 7 = 14, y OPT ≥ 7\n> El recorrido A B C D A mide 3 + 2 + 3 + 2 = 10, muy dentro de la cota.\n∴ 14"
+   }
+  }
  ]
 }

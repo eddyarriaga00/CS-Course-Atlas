@@ -1263,6 +1263,30 @@ window.COURSE_CURRICULUM = {
           "emb-systems"
         ]
       }
+    ],
+    "algorithms": [
+      {
+        "id": "alg-paradigms",
+        "title": {
+          "en": "Proofs and Design Paradigms",
+          "es": "Demostraciones y paradigmas de diseño"
+        },
+        "modules": [
+          "alg-analysis",
+          "alg-greedy-dp"
+        ]
+      },
+      {
+        "id": "alg-graphs-hardness",
+        "title": {
+          "en": "Flows, Randomness and Hardness",
+          "es": "Flujos, aleatoriedad y dificultad"
+        },
+        "modules": [
+          "alg-graphs-flows",
+          "alg-hardness"
+        ]
+      }
     ]
   },
   "modules": {
@@ -62070,6 +62094,1438 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "A fake clock can jump 49 days to test counter wrap-around in microseconds. What fakes cannot show (real timing, noise, peripheral quirks) is covered by hardware-in-the-loop tests.",
             "es": "Un reloj falso puede saltar 49 días para probar el desbordamiento del contador en microsegundos. Lo que los dobles no pueden mostrar (tiempos reales, ruido, peculiaridades de los periféricos) se cubre con pruebas de hardware en el lazo."
+          }
+        }
+      ]
+    },
+    "alg-analysis": {
+      "minutes": 125,
+      "prerequisites": [
+        "dynamic-programming",
+        "discrete-induction-recursion"
+      ],
+      "whyItMatters": {
+        "en": "Data Structures & Algorithms taught you how standard algorithms work and how to implement them. This course asks the next questions: why is this algorithm correct, how fast is it exactly, and how would you invent one for a problem nobody has solved for you? Everything rests on the tools in this module: asymptotic bounds proved with constants, loop invariants, recurrences, and divide and conquer, the paradigm behind merge sort, the FFT, Karatsuba multiplication and fast matrix algorithms. Interviews at strong companies and every graduate algorithms course assume you can do this on paper.",
+        "es": "Estructuras de datos y algoritmos te enseñó cómo funcionan los algoritmos estándar y cómo implementarlos. Este curso hace las preguntas siguientes: ¿por qué este algoritmo es correcto, qué tan rápido es exactamente y cómo inventarías uno para un problema que nadie te ha resuelto? Todo descansa en las herramientas de este módulo: cotas asintóticas demostradas con constantes, invariantes de ciclo, recurrencias y divide y vencerás, el paradigma detrás de merge sort, la FFT, la multiplicación de Karatsuba y los algoritmos rápidos de matrices. Las entrevistas en empresas exigentes y todo curso de algoritmos de posgrado suponen que puedes hacer esto en papel."
+      },
+      "objectives": {
+        "en": [
+          "Prove O, Ω and Θ bounds by exhibiting explicit constants c and n₀, and disprove false bounds by contradiction.",
+          "Write loop-invariant proofs with initialisation, maintenance and termination, plus a separate termination argument.",
+          "Solve recurrences with recursion trees, the Master theorem and substitution proofs, including strengthening the hypothesis when the first attempt fails.",
+          "Design divide-and-conquer algorithms (merge sort, counting inversions, closest pair) and prove them correct by strong induction.",
+          "Explain how Karatsuba and Strassen beat the obvious algorithms by reducing the number of subproblems, and compute their exponents."
+        ],
+        "es": [
+          "Demostrar cotas O, Ω y Θ dando constantes explícitas c y n₀, y refutar cotas falsas por contradicción.",
+          "Escribir demostraciones con invariantes de ciclo con inicialización, mantenimiento y terminación, más un argumento aparte de que el ciclo termina.",
+          "Resolver recurrencias con árboles de recursión, el teorema maestro y demostraciones por sustitución, incluso reforzando la hipótesis cuando el primer intento falla.",
+          "Diseñar algoritmos de divide y vencerás (merge sort, contar inversiones, par más cercano) y demostrarlos correctos por inducción fuerte.",
+          "Explicar cómo Karatsuba y Strassen superan a los algoritmos obvios reduciendo el número de subproblemas, y calcular sus exponentes."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Induction and strong induction from Discrete Math (Induction and Recursion)",
+          "Merge sort, binary search and recursion as implemented in Data Structures & Algorithms",
+          "Logarithm and exponent algebra (log_b a, geometric series)"
+        ],
+        "es": [
+          "Inducción e inducción fuerte de Matemáticas discretas (Inducción y recursión)",
+          "Merge sort, búsqueda binaria y recursión tal como se implementan en Estructuras de datos y algoritmos",
+          "Álgebra de logaritmos y exponentes (log_b a, series geométricas)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "f = O(g) means ∃c, n₀ with f(n) ≤ c·g(n) for all n ≥ n₀; a proof names the constants. Θ needs both directions.",
+          "A loop-invariant proof is induction over iterations: initialisation, maintenance, termination; separately show the loop stops.",
+          "Recursion trees find answers, the Master theorem handles aT(n/b) + Θ(nᵈ), and substitution proves answers; if the algebra leaves a leftover term, subtract a lower-order term in the hypothesis.",
+          "Divide and conquer pays off when the combine step is cheap: merge-based counting of inversions and the 7-neighbour strip in closest pair keep combining linear, giving Θ(n log n).",
+          "The number of subproblems sets the exponent: Karatsuba (3 instead of 4) gives n^1.585, Strassen (7 instead of 8) gives n^2.807."
+        ],
+        "es": [
+          "f = O(g) significa ∃c, n₀ con f(n) ≤ c·g(n) para todo n ≥ n₀; una demostración nombra las constantes. Θ necesita ambas direcciones.",
+          "Una demostración con invariante de ciclo es inducción sobre las iteraciones: inicialización, mantenimiento, terminación; aparte, muestra que el ciclo se detiene.",
+          "Los árboles de recursión encuentran respuestas, el teorema maestro maneja aT(n/b) + Θ(nᵈ) y la sustitución demuestra respuestas; si el álgebra deja un término sobrante, resta un término de orden menor en la hipótesis.",
+          "Divide y vencerás vale la pena cuando combinar es barato: contar inversiones al mezclar y la franja de 7 vecinos del par más cercano mantienen la combinación lineal, lo que da Θ(n log n).",
+          "El número de subproblemas fija el exponente: Karatsuba (3 en vez de 4) da n^1.585 y Strassen (7 en vez de 8) da n^2.807."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Hiding constants inside O in the middle of an induction (\"cn + n = O(n)\"), which proves nothing; the hypothesis and the conclusion must use the same constant.",
+          "Proving an invariant but never proving termination, so an off-by-one update (lo ← mid) loops forever while the \"proof\" looks complete.",
+          "Applying the Master theorem to recurrences outside its form, such as T(n) = T(n − 1) + n or 2T(n/2) + n log n with the basic three cases.",
+          "Double counting split inversions by counting both when a left element and when a right element is output."
+        ],
+        "es": [
+          "Esconder constantes dentro de O a mitad de una inducción (\"cn + n = O(n)\"), lo que no demuestra nada; la hipótesis y la conclusión deben usar la misma constante.",
+          "Demostrar un invariante pero nunca la terminación, de modo que una actualización con error de uno (lo ← mid) cicla para siempre mientras la \"demostración\" parece completa.",
+          "Aplicar el teorema maestro a recurrencias fuera de su forma, como T(n) = T(n − 1) + n o 2T(n/2) + n log n con los tres casos básicos.",
+          "Contar doble las inversiones cruzadas al contar tanto cuando sale un elemento izquierdo como cuando sale uno derecho."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Proof writing: prove from the definition that 5n³ − 2n² + 7 = Θ(n³), naming c₁, c₂ and n₀, and prove that 2ⁿ⁺¹ = O(2ⁿ) but 2^(2n) ≠ O(2ⁿ).",
+          "Proof writing: state a loop invariant for insertion sort's outer loop and prove initialisation, maintenance and termination; then do the same for a loop that computes the maximum of an array.",
+          "Solve T(n) = 3T(n/2) + n² and T(n) = 2T(n/2) + 1 with the Master theorem, then prove T(n) = O(n log n) for T(n) = 2T(⌊n/2⌋) + n by substitution, handling the floor.",
+          "Count the inversions of 4 1 3 2 5 by hand with merge-and-count, showing each merge, and check the total against a list of all pairs.",
+          "Multiply 21 × 43 and 1357 × 2468 with Karatsuba, writing every recursive product, and count how many single-digit multiplications you performed."
+        ],
+        "es": [
+          "Redacción de demostraciones: demuestra desde la definición que 5n³ − 2n² + 7 = Θ(n³), nombrando c₁, c₂ y n₀, y demuestra que 2ⁿ⁺¹ = O(2ⁿ) pero 2^(2n) ≠ O(2ⁿ).",
+          "Redacción de demostraciones: enuncia un invariante para el ciclo externo de insertion sort y demuestra inicialización, mantenimiento y terminación; luego haz lo mismo para un ciclo que calcula el máximo de un arreglo.",
+          "Resuelve T(n) = 3T(n/2) + n² y T(n) = 2T(n/2) + 1 con el teorema maestro, y luego demuestra T(n) = O(n log n) para T(n) = 2T(⌊n/2⌋) + n por sustitución, manejando el piso.",
+          "Cuenta a mano las inversiones de 4 1 3 2 5 con mezclar y contar, mostrando cada mezcla, y compara el total con la lista de todos los pares.",
+          "Multiplica 21 × 43 y 1357 × 2468 con Karatsuba, escribiendo cada producto recursivo, y cuenta cuántas multiplicaciones de un dígito hiciste."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What exactly must you exhibit to prove f(n) = O(g(n)), and why is \"3n² + 10n + 5 ≤ 18n² for n ≥ 1\" a complete proof that it is O(n²)?",
+          "What are the three parts of a loop-invariant proof, and what else must you prove about the loop?",
+          "Why does the substitution guess T(n) ≤ cn² fail for T(n) = 4T(n/2) + n, and how is it fixed?",
+          "Why does Karatsuba run in Θ(n^1.585) rather than Θ(n²)?"
+        ],
+        "es": [
+          "¿Qué debes exhibir exactamente para demostrar f(n) = O(g(n)), y por qué \"3n² + 10n + 5 ≤ 18n² para n ≥ 1\" es una demostración completa de que es O(n²)?",
+          "¿Cuáles son las tres partes de una demostración con invariante de ciclo, y qué más debes demostrar sobre el ciclo?",
+          "¿Por qué falla la conjetura de sustitución T(n) ≤ cn² para T(n) = 4T(n/2) + n, y cómo se arregla?",
+          "¿Por qué Karatsuba corre en Θ(n^1.585) y no en Θ(n²)?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Asymptotic Notation and Proving Bounds",
+            "es": "Notación asintótica y demostración de cotas"
+          },
+          "definition": {
+            "en": "f = O(g) if f(n) ≤ c·g(n) for some constants c > 0, n₀ and all n ≥ n₀; Ω is the reverse inequality and Θ is both. A bound is proved by naming the constants and checking the inequality.",
+            "es": "f = O(g) si f(n) ≤ c·g(n) para algunas constantes c > 0, n₀ y todo n ≥ n₀; Ω es la desigualdad inversa y Θ son ambas. Una cota se demuestra nombrando las constantes y verificando la desigualdad."
+          }
+        },
+        {
+          "term": {
+            "en": "Loop Invariants and Correctness Proofs",
+            "es": "Invariantes de ciclo y demostraciones de corrección"
+          },
+          "definition": {
+            "en": "A loop invariant is a property true each time the loop test runs. Proving initialisation, maintenance and termination (plus that the loop stops) shows the loop computes the right answer.",
+            "es": "Un invariante de ciclo es una propiedad que vale cada vez que se evalúa la condición del ciclo. Demostrar inicialización, mantenimiento y terminación (más que el ciclo se detiene) muestra que el ciclo calcula la respuesta correcta."
+          }
+        },
+        {
+          "term": {
+            "en": "Solving Recurrences",
+            "es": "Resolución de recurrencias"
+          },
+          "definition": {
+            "en": "Finding the order of growth of T(n) defined in terms of smaller inputs, by recursion trees (sum the levels), the Master theorem (compare d with log_b a) or substitution (guess and prove by induction).",
+            "es": "Encontrar el orden de crecimiento de T(n) definido en términos de entradas menores, con árboles de recursión (suma los niveles), el teorema maestro (compara d con log_b a) o sustitución (conjetura y demuestra por inducción)."
+          }
+        },
+        {
+          "term": {
+            "en": "Divide and Conquer: Inversions and Closest Pair",
+            "es": "Divide y vencerás: inversiones y par más cercano"
+          },
+          "definition": {
+            "en": "Split the input, solve the parts recursively and combine. Inversions are counted during the merge; closest pair checks a strip around the dividing line where each point has at most 7 candidates. Both run in Θ(n log n).",
+            "es": "Divide la entrada, resuelve las partes recursivamente y combina. Las inversiones se cuentan durante la mezcla; el par más cercano revisa una franja alrededor de la línea divisoria donde cada punto tiene a lo más 7 candidatos. Ambos corren en Θ(n log n)."
+          }
+        },
+        {
+          "term": {
+            "en": "Faster Multiplication: Karatsuba and Strassen",
+            "es": "Multiplicación más rápida: Karatsuba y Strassen"
+          },
+          "definition": {
+            "en": "Karatsuba multiplies n-digit numbers with three half-size products, Θ(n^log₂3) ≈ Θ(n^1.585); Strassen multiplies matrices with seven half-size products, Θ(n^log₂7) ≈ Θ(n^2.807).",
+            "es": "Karatsuba multiplica números de n dígitos con tres productos de la mitad de tamaño, Θ(n^log₂3) ≈ Θ(n^1.585); Strassen multiplica matrices con siete productos de la mitad de tamaño, Θ(n^log₂7) ≈ Θ(n^2.807)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Jeff Erickson, Algorithms (free book), Ch. 1 Recursion: divide and conquer, recurrences, Karatsuba",
+            "es": "Jeff Erickson, Algorithms (libro gratuito, en inglés), cap. 1 Recursión: divide y vencerás, recurrencias, Karatsuba"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/01-recursion.pdf"
+        },
+        {
+          "label": {
+            "en": "MIT OCW 6.046J Design and Analysis of Algorithms (Spring 2015): lectures, notes and problem sets",
+            "es": "MIT OCW 6.046J Diseño y análisis de algoritmos (primavera 2015): clases, notas y problemas"
+          },
+          "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/"
+        },
+        {
+          "label": {
+            "en": "Kleinberg & Tardos companion slides (Wayne), Ch. 5 Divide and Conquer: inversions, closest pair",
+            "es": "Diapositivas complementarias de Kleinberg y Tardos (Wayne), cap. 5 Divide y vencerás: inversiones, par más cercano"
+          },
+          "url": "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/05DivideAndConquerI.pdf"
+        },
+        {
+          "label": {
+            "en": "Tim Roughgarden, Algorithms Illuminated: book site with lecture videos",
+            "es": "Tim Roughgarden, Algorithms Illuminated: sitio del libro con videos de clase"
+          },
+          "url": "https://www.algorithmsilluminated.org/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which constants prove 4n + 7 = O(n)?",
+            "es": "¿Qué constantes demuestran que 4n + 7 = O(n)?"
+          },
+          "options": {
+            "en": [
+              "c = 11, n₀ = 1, since 4n + 7 ≤ 4n + 7n for n ≥ 1",
+              "c = 4, n₀ = 1, since 4n + 7 ≤ 4n",
+              "c = 1, n₀ = 7",
+              "No constants work, because of the + 7"
+            ],
+            "es": [
+              "c = 11, n₀ = 1, porque 4n + 7 ≤ 4n + 7n para n ≥ 1",
+              "c = 4, n₀ = 1, porque 4n + 7 ≤ 4n",
+              "c = 1, n₀ = 7",
+              "Ninguna constante sirve, por el + 7"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "For n ≥ 1, 7 ≤ 7n, so 4n + 7 ≤ 11n. With c = 4 the inequality 4n + 7 ≤ 4n is false for every n.",
+            "es": "Para n ≥ 1, 7 ≤ 7n, así que 4n + 7 ≤ 11n. Con c = 4 la desigualdad 4n + 7 ≤ 4n es falsa para todo n."
+          }
+        },
+        {
+          "question": {
+            "en": "A loop-invariant proof shows initialisation and maintenance. What else is needed to conclude the loop is correct?",
+            "es": "Una demostración con invariante muestra inicialización y mantenimiento. ¿Qué más se necesita para concluir que el ciclo es correcto?"
+          },
+          "options": {
+            "en": [
+              "That the loop stops, and that the invariant plus the exit condition imply the desired result",
+              "Nothing: initialisation and maintenance are enough",
+              "A test on a random input",
+              "That the invariant is false after the loop"
+            ],
+            "es": [
+              "Que el ciclo se detiene, y que el invariante junto con la condición de salida implican el resultado deseado",
+              "Nada: inicialización y mantenimiento bastan",
+              "Una prueba con una entrada aleatoria",
+              "Que el invariante es falso después del ciclo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Termination has two parts: a decreasing measure shows the loop ends, and at exit the invariant and the negated loop condition give the answer.",
+            "es": "La terminación tiene dos partes: una medida que decrece muestra que el ciclo acaba, y al salir el invariante y la condición negada dan la respuesta."
+          }
+        },
+        {
+          "question": {
+            "en": "What is T(n) = 2T(n/2) + n² in Θ form?",
+            "es": "¿Cuánto es T(n) = 2T(n/2) + n² en forma Θ?"
+          },
+          "options": {
+            "en": [
+              "Θ(n²)",
+              "Θ(n² log n)",
+              "Θ(n log n)",
+              "Θ(n³)"
+            ],
+            "es": [
+              "Θ(n²)",
+              "Θ(n² log n)",
+              "Θ(n log n)",
+              "Θ(n³)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "log₂ 2 = 1 < d = 2, so the root dominates: level costs n², n²/2, n²/4, … form a decreasing geometric series summing to Θ(n²).",
+            "es": "log₂ 2 = 1 < d = 2, así que domina la raíz: los costos por nivel n², n²/2, n²/4, … forman una serie geométrica decreciente que suma Θ(n²)."
+          }
+        },
+        {
+          "question": {
+            "en": "In merge-and-count, when R[j] is taken while L[i..p] remain, how many split inversions are added?",
+            "es": "En mezclar y contar, cuando se toma R[j] y quedan L[i..p], ¿cuántas inversiones cruzadas se suman?"
+          },
+          "options": {
+            "en": [
+              "p − i + 1",
+              "j − 1",
+              "1",
+              "p"
+            ],
+            "es": [
+              "p − i + 1",
+              "j − 1",
+              "1",
+              "p"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "R[j] is smaller than each remaining left element, and each of those is to its left in the original array: p − i + 1 inversions.",
+            "es": "R[j] es menor que cada elemento izquierdo restante, y todos están a su izquierda en el arreglo original: p − i + 1 inversiones."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the combine step of closest pair take only linear time?",
+            "es": "¿Por qué la combinación del par más cercano toma solo tiempo lineal?"
+          },
+          "options": {
+            "en": [
+              "In the strip sorted by y, each point only needs to be compared with the next 7 points",
+              "The strip always contains at most 7 points",
+              "Points in the strip are already sorted by x",
+              "Only the two points nearest the line are compared"
+            ],
+            "es": [
+              "En la franja ordenada por y, cada punto solo necesita compararse con los 7 siguientes",
+              "La franja siempre tiene a lo más 7 puntos",
+              "Los puntos de la franja ya están ordenados por x",
+              "Solo se comparan los dos puntos más cercanos a la recta"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The strip can hold many points, but a packing argument (δ/2 boxes hold at most one point each) shows any point closer than δ is among the next 7 in y order.",
+            "es": "La franja puede tener muchos puntos, pero un argumento de empaquetamiento (cajas de δ/2 con a lo más un punto cada una) muestra que cualquier punto a menos de δ está entre los 7 siguientes en orden de y."
+          }
+        },
+        {
+          "question": {
+            "en": "What makes Karatsuba asymptotically faster than schoolbook multiplication?",
+            "es": "¿Qué hace a Karatsuba asintóticamente más rápido que la multiplicación escolar?"
+          },
+          "options": {
+            "en": [
+              "It solves 3 half-size subproblems instead of 4, lowering the exponent to log₂ 3",
+              "Its additions are faster",
+              "It uses binary instead of decimal",
+              "It avoids recursion"
+            ],
+            "es": [
+              "Resuelve 3 subproblemas de la mitad en vez de 4, lo que baja el exponente a log₂ 3",
+              "Sus sumas son más rápidas",
+              "Usa binario en vez de decimal",
+              "Evita la recursión"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "T(n) = 3T(n/2) + Θ(n) gives Θ(n^log₂3) ≈ Θ(n^1.585); four products would give Θ(n²). The additions are the same order as before.",
+            "es": "T(n) = 3T(n/2) + Θ(n) da Θ(n^log₂3) ≈ Θ(n^1.585); cuatro productos darían Θ(n²). Las sumas son del mismo orden que antes."
+          }
+        },
+        {
+          "question": {
+            "en": "The guess T(n) ≤ cn² for T(n) = 4T(n/2) + n leaves cn² + n. What is the standard fix?",
+            "es": "La conjetura T(n) ≤ cn² para T(n) = 4T(n/2) + n deja cn² + n. ¿Cuál es el arreglo estándar?"
+          },
+          "options": {
+            "en": [
+              "Prove the stronger T(n) ≤ cn² − dn with d ≥ 1",
+              "Conclude T(n) = O(n² + n) = O(n²) directly",
+              "Guess T(n) ≤ cn³ instead and stop",
+              "Use a larger c"
+            ],
+            "es": [
+              "Demostrar el enunciado más fuerte T(n) ≤ cn² − dn con d ≥ 1",
+              "Concluir directamente T(n) = O(n² + n) = O(n²)",
+              "Conjeturar T(n) ≤ cn³ y detenerse",
+              "Usar una c más grande"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With the subtracted term the step gives cn² − 2dn + n ≤ cn² − dn when d ≥ 1. A larger c does not help: the leftover + n stays. O(n³) is true but not tight.",
+            "es": "Con el término restado el paso da cn² − 2dn + n ≤ cn² − dn cuando d ≥ 1. Una c más grande no ayuda: el + n sobrante se queda. O(n³) es cierto pero no ajustado."
+          }
+        }
+      ]
+    },
+    "alg-greedy-dp": {
+      "minutes": 130,
+      "prerequisites": [
+        "alg-analysis",
+        "greedy-algorithms"
+      ],
+      "whyItMatters": {
+        "en": "Greedy algorithms and dynamic programming solve most optimisation problems you will meet in practice: scheduling, compression, network design, routing, DNA and text comparison, resource allocation. The difference between a junior and a senior engineer is not knowing these algorithms but knowing which paradigm applies and being able to prove it, because a greedy rule that \"seems right\" is wrong far more often than not. This module teaches the proof techniques that separate correct designs from plausible ones: stay-ahead, exchange arguments, the cut property and optimal substructure.",
+        "es": "Los algoritmos voraces y la programación dinámica resuelven la mayoría de los problemas de optimización que encontrarás en la práctica: planificación, compresión, diseño de redes, rutas, comparación de ADN y texto, asignación de recursos. La diferencia entre un ingeniero junior y uno senior no es conocer estos algoritmos sino saber qué paradigma aplica y poder demostrarlo, porque una regla voraz que \"parece correcta\" falla muchas más veces de las que acierta. Este módulo enseña las técnicas de demostración que separan los diseños correctos de los plausibles: ir adelante, argumentos de intercambio, la propiedad del corte y la subestructura óptima."
+      },
+      "objectives": {
+        "en": [
+          "Refute plausible greedy rules with small counterexamples, and prove correct ones with stay-ahead or exchange arguments.",
+          "Prove the cut and cycle properties and derive the correctness of Kruskal's and Prim's algorithms from them.",
+          "Design dynamic programs with the four-step method: define subproblems, justify the recurrence, choose an order and reconstruct the solution.",
+          "Fill knapsack and edit-distance tables by hand, trace back the solution, and explain why Θ(nW) is pseudo-polynomial.",
+          "Derive Bellman-Ford and Floyd-Warshall as dynamic programs, run them by hand, and detect negative cycles."
+        ],
+        "es": [
+          "Refutar reglas voraces plausibles con contraejemplos pequeños y demostrar las correctas con argumentos de ir adelante o de intercambio.",
+          "Demostrar las propiedades del corte y del ciclo y deducir de ellas la corrección de los algoritmos de Kruskal y de Prim.",
+          "Diseñar programas dinámicos con el método de cuatro pasos: definir subproblemas, justificar la recurrencia, elegir un orden y reconstruir la solución.",
+          "Llenar a mano tablas de mochila y de distancia de edición, recuperar la solución y explicar por qué Θ(nW) es pseudopolinomial.",
+          "Deducir Bellman-Ford y Floyd-Warshall como programas dinámicos, ejecutarlos a mano y detectar ciclos negativos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Recurrences, induction and loop invariants from Analysis and Divide and Conquer",
+          "Greedy algorithms, MSTs and DP tables as implemented in Data Structures & Algorithms",
+          "Graph vocabulary: paths, cycles, cuts, spanning trees"
+        ],
+        "es": [
+          "Recurrencias, inducción e invariantes de ciclo de Análisis y divide y vencerás",
+          "Algoritmos voraces, AEM y tablas de PD tal como se implementan en Estructuras de datos y algoritmos",
+          "Vocabulario de grafos: caminos, ciclos, cortes, árboles de expansión"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Greedy proofs compare against an arbitrary optimal solution: stay ahead (greedy is never behind after r steps) or exchange (transform OPT into greedy without loss).",
+          "Cut property: the lightest edge across any cut is in every MST (distinct weights). Kruskal and Prim each add the lightest edge across a cut they choose.",
+          "DP method: subproblems in words, recurrence from the optimal solution's last decision, evaluation order, reconstruction from stored choices; time = #subproblems × time each.",
+          "0/1 knapsack is Θ(nW), pseudo-polynomial because W is written in log W bits; edit distance is Θ(mn).",
+          "Bellman-Ford is DP over the number of edges (Θ(nm), detects negative cycles in round n); Floyd-Warshall is DP over allowed intermediate vertices (Θ(n³))."
+        ],
+        "es": [
+          "Las demostraciones voraces se comparan con una solución óptima arbitraria: ir adelante (el voraz nunca va atrás tras r pasos) o intercambio (transformar OPT en el voraz sin pérdida).",
+          "Propiedad del corte: la arista más ligera que cruza cualquier corte está en todo AEM (pesos distintos). Kruskal y Prim agregan cada uno la arista más ligera de un corte que eligen.",
+          "Método de PD: subproblemas en palabras, recurrencia desde la última decisión de la solución óptima, orden de evaluación, reconstrucción desde las elecciones guardadas; tiempo = #subproblemas × tiempo de cada uno.",
+          "La mochila 0/1 es Θ(nW), pseudopolinomial porque W se escribe con log W bits; la distancia de edición es Θ(mn).",
+          "Bellman-Ford es PD sobre el número de aristas (Θ(nm), detecta ciclos negativos en la ronda n); Floyd-Warshall es PD sobre los vértices intermedios permitidos (Θ(n³))."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Trusting a greedy rule because it works on the first examples you try; always search for a counterexample (shortest job, earliest start, best value per weight for 0/1 knapsack).",
+          "Justifying Kruskal by \"it picks the cheapest edge\" without naming the cut that makes the accepted edge safe.",
+          "Calling Θ(nW) knapsack polynomial; the input size is about n log W, not W.",
+          "Skipping the n-th round of Bellman-Ford and reporting distances when a negative cycle is reachable."
+        ],
+        "es": [
+          "Confiar en una regla voraz porque funciona con los primeros ejemplos que pruebas; busca siempre un contraejemplo (el trabajo más corto, el que empieza primero, el mejor valor por peso en la mochila 0/1).",
+          "Justificar Kruskal con \"elige la arista más barata\" sin nombrar el corte que hace segura a la arista aceptada.",
+          "Llamar polinomial a la mochila Θ(nW); el tamaño de la entrada es de unos n log W, no W.",
+          "Saltarse la ronda n de Bellman-Ford y reportar distancias cuando hay un ciclo negativo alcanzable."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Find counterexamples for interval scheduling by earliest start, by shortest duration and by fewest conflicts (the last needs about 11 intervals).",
+          "Proof writing: prove the cycle property (the heaviest edge on a cycle is in no MST, for distinct weights) and use it to justify the reverse-delete algorithm.",
+          "Design a DP for the longest common subsequence: define the subproblem, prove the recurrence by cases on the last characters, fill the table for ABCBDAB and BDCABA and reconstruct one LCS.",
+          "Fill the 0/1 knapsack table for W = 7 and items (1,1), (3,4), (4,5), (5,7); show greedy by value per weight is not optimal here.",
+          "Proof writing: prove by induction on i that after i rounds of Bellman-Ford, d[v] ≤ the length of the shortest s → v path with at most i edges."
+        ],
+        "es": [
+          "Encuentra contraejemplos para planificar intervalos por inicio más temprano, por menor duración y por menos conflictos (el último necesita unos 11 intervalos).",
+          "Redacción de demostraciones: demuestra la propiedad del ciclo (la arista más pesada de un ciclo no está en ningún AEM, con pesos distintos) y úsala para justificar el algoritmo de borrado inverso.",
+          "Diseña una PD para la subsecuencia común más larga: define el subproblema, demuestra la recurrencia por casos sobre los últimos caracteres, llena la tabla para ABCBDAB y BDCABA y reconstruye una SCL.",
+          "Llena la tabla de la mochila 0/1 para W = 7 y objetos (1,1), (3,4), (4,5), (5,7); muestra que el voraz por valor por peso no es óptimo aquí.",
+          "Redacción de demostraciones: demuestra por inducción sobre i que tras i rondas de Bellman-Ford, d[v] ≤ la longitud del camino más corto s → v con a lo más i aristas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What is the difference between a stay-ahead argument and an exchange argument for proving a greedy algorithm optimal?",
+          "State the cut property and explain how it shows that each edge Kruskal accepts belongs to the MST.",
+          "What are the four steps of the dynamic programming method, and how do you compute a DP's running time?",
+          "Why is the Θ(nW) knapsack algorithm called pseudo-polynomial?"
+        ],
+        "es": [
+          "¿Cuál es la diferencia entre un argumento de ir adelante y uno de intercambio para demostrar que un algoritmo voraz es óptimo?",
+          "Enuncia la propiedad del corte y explica cómo muestra que cada arista que Kruskal acepta pertenece al AEM.",
+          "¿Cuáles son los cuatro pasos del método de programación dinámica, y cómo calculas el tiempo de una PD?",
+          "¿Por qué el algoritmo Θ(nW) de la mochila se llama pseudopolinomial?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Greedy Algorithms and Exchange Arguments",
+            "es": "Algoritmos voraces y argumentos de intercambio"
+          },
+          "definition": {
+            "en": "A greedy algorithm makes one irrevocable locally best choice at a time. An exchange argument proves it optimal by transforming any optimal solution into the greedy one, step by step, without making it worse.",
+            "es": "Un algoritmo voraz toma una decisión localmente óptima e irrevocable a la vez. Un argumento de intercambio demuestra que es óptimo transformando cualquier solución óptima en la voraz, paso a paso, sin empeorarla."
+          }
+        },
+        {
+          "term": {
+            "en": "Minimum Spanning Trees and the Cut Property",
+            "es": "Árboles de expansión mínima y la propiedad del corte"
+          },
+          "definition": {
+            "en": "An MST connects all vertices with minimum total weight. The cut property says the lightest edge crossing any cut belongs to every MST (distinct weights); it justifies both Kruskal's and Prim's algorithms.",
+            "es": "Un AEM conecta todos los vértices con peso total mínimo. La propiedad del corte dice que la arista más ligera que cruza cualquier corte pertenece a todo AEM (pesos distintos); justifica los algoritmos de Kruskal y de Prim."
+          }
+        },
+        {
+          "term": {
+            "en": "The Dynamic Programming Method",
+            "es": "El método de programación dinámica"
+          },
+          "definition": {
+            "en": "Define subproblems, express each through smaller ones with a recurrence justified by optimal substructure, evaluate them in a dependency-respecting order, and store choices to reconstruct the solution.",
+            "es": "Define subproblemas, expresa cada uno mediante otros más pequeños con una recurrencia justificada por la subestructura óptima, evalúalos en un orden que respete las dependencias y guarda las elecciones para reconstruir la solución."
+          }
+        },
+        {
+          "term": {
+            "en": "Knapsack and Sequence Alignment",
+            "es": "Mochila y alineamiento de secuencias"
+          },
+          "definition": {
+            "en": "0/1 knapsack picks items of maximum value within a weight limit, K(i, c) over items and capacity, in pseudo-polynomial Θ(nW). Edit distance aligns two strings over pairs of prefixes in Θ(mn).",
+            "es": "La mochila 0/1 elige objetos de valor máximo dentro de un límite de peso, K(i, c) sobre objetos y capacidad, en tiempo pseudopolinomial Θ(nW). La distancia de edición alinea dos cadenas sobre pares de prefijos en Θ(mn)."
+          }
+        },
+        {
+          "term": {
+            "en": "Shortest Paths by DP: Bellman-Ford and Floyd-Warshall",
+            "es": "Caminos más cortos por PD: Bellman-Ford y Floyd-Warshall"
+          },
+          "definition": {
+            "en": "Bellman-Ford computes single-source distances with negative edges by DP over the number of edges, Θ(nm), and detects negative cycles. Floyd-Warshall computes all pairs by DP over allowed intermediate vertices, Θ(n³).",
+            "es": "Bellman-Ford calcula distancias desde un origen con aristas negativas mediante PD sobre el número de aristas, Θ(nm), y detecta ciclos negativos. Floyd-Warshall calcula todos los pares mediante PD sobre los vértices intermedios permitidos, Θ(n³)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Jeff Erickson, Algorithms (free book), Ch. 3 Dynamic Programming",
+            "es": "Jeff Erickson, Algorithms (libro gratuito, en inglés), cap. 3 Programación dinámica"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/03-dynprog.pdf"
+        },
+        {
+          "label": {
+            "en": "Jeff Erickson, Algorithms (free book), Ch. 4 Greedy Algorithms",
+            "es": "Jeff Erickson, Algorithms (libro gratuito, en inglés), cap. 4 Algoritmos voraces"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/04-greedy.pdf"
+        },
+        {
+          "label": {
+            "en": "Kleinberg & Tardos companion slides (Wayne), Ch. 4 Greedy Algorithms",
+            "es": "Diapositivas complementarias de Kleinberg y Tardos (Wayne), cap. 4 Algoritmos voraces"
+          },
+          "url": "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/04GreedyAlgorithmsI.pdf"
+        },
+        {
+          "label": {
+            "en": "Kleinberg & Tardos companion slides (Wayne), Ch. 6 Dynamic Programming",
+            "es": "Diapositivas complementarias de Kleinberg y Tardos (Wayne), cap. 6 Programación dinámica"
+          },
+          "url": "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/06DynamicProgrammingI.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which greedy rule is optimal for choosing the most non-overlapping intervals?",
+            "es": "¿Qué regla voraz es óptima para elegir la mayor cantidad de intervalos que no se traslapan?"
+          },
+          "options": {
+            "en": [
+              "Earliest finish time first",
+              "Earliest start time first",
+              "Shortest interval first",
+              "Heaviest interval first"
+            ],
+            "es": [
+              "El que termina primero",
+              "El que empieza primero",
+              "El intervalo más corto primero",
+              "El intervalo más pesado primero"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Earliest finish leaves the most room and stays ahead of any optimal solution. Earliest start fails on one long interval covering many short ones; shortest fails when a short interval overlaps two compatible long ones.",
+            "es": "El que termina primero deja el mayor espacio y va adelante de cualquier solución óptima. El que empieza primero falla con un intervalo largo que cubre muchos cortos; el más corto falla cuando un intervalo corto se traslapa con dos largos compatibles."
+          }
+        },
+        {
+          "question": {
+            "en": "In the exchange argument for minimising maximum lateness, what is swapped?",
+            "es": "En el argumento de intercambio para minimizar el retraso máximo, ¿qué se intercambia?"
+          },
+          "options": {
+            "en": [
+              "Two adjacent jobs scheduled out of deadline order",
+              "The first and last jobs",
+              "The two longest jobs",
+              "Any two jobs with equal length"
+            ],
+            "es": [
+              "Dos trabajos adyacentes programados fuera del orden de fechas límite",
+              "El primer y el último trabajo",
+              "Los dos trabajos más largos",
+              "Dos trabajos cualesquiera de igual duración"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Swapping an adjacent inversion does not increase the maximum lateness and removes one inversion; repeating turns any optimal schedule into the EDF schedule.",
+            "es": "Intercambiar una inversión adyacente no aumenta el retraso máximo y elimina una inversión; repetirlo convierte cualquier horario óptimo en el horario EDF."
+          }
+        },
+        {
+          "question": {
+            "en": "When Kruskal accepts edge (u, v), which cut certifies it via the cut property?",
+            "es": "Cuando Kruskal acepta la arista (u, v), ¿qué corte la certifica mediante la propiedad del corte?"
+          },
+          "options": {
+            "en": [
+              "The component containing u versus all other vertices",
+              "Any cut separating the two lightest edges",
+              "The cut {u} versus {v}",
+              "The cut between the MST and the rest of the graph"
+            ],
+            "es": [
+              "La componente que contiene a u contra todos los demás vértices",
+              "Cualquier corte que separe las dos aristas más ligeras",
+              "El corte {u} contra {v}",
+              "El corte entre el AEM y el resto del grafo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "No accepted edge crosses that cut, and all lighter edges have been examined and lie within components, so (u, v) is the lightest edge crossing it.",
+            "es": "Ninguna arista aceptada cruza ese corte, y todas las aristas más ligeras ya se examinaron y quedan dentro de componentes, así que (u, v) es la más ligera que lo cruza."
+          }
+        },
+        {
+          "question": {
+            "en": "A DP has n² subproblems and each takes O(n) time to compute from smaller ones. Its running time is…",
+            "es": "Una PD tiene n² subproblemas y cada uno toma O(n) en calcularse a partir de otros menores. Su tiempo es…"
+          },
+          "options": {
+            "en": [
+              "O(n³)",
+              "O(n²)",
+              "O(2ⁿ)",
+              "O(n log n)"
+            ],
+            "es": [
+              "O(n³)",
+              "O(n²)",
+              "O(2ⁿ)",
+              "O(n log n)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each subproblem is computed once: (number of subproblems) × (work per subproblem) = n² × n.",
+            "es": "Cada subproblema se calcula una vez: (número de subproblemas) × (trabajo por subproblema) = n² × n."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is the Θ(nW) algorithm for 0/1 knapsack not polynomial time?",
+            "es": "¿Por qué el algoritmo Θ(nW) para la mochila 0/1 no es de tiempo polinomial?"
+          },
+          "options": {
+            "en": [
+              "W is written with about log W bits, so nW is exponential in the input length",
+              "Because it uses a two-dimensional table",
+              "Because n can be larger than W",
+              "It is polynomial; knapsack is in P"
+            ],
+            "es": [
+              "W se escribe con unos log W bits, así que nW es exponencial en la longitud de la entrada",
+              "Porque usa una tabla bidimensional",
+              "Porque n puede ser mayor que W",
+              "Sí es polinomial; la mochila está en P"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Polynomial means polynomial in the number of input bits. W = 2^b takes b bits, and nW = n·2^b grows exponentially in b.",
+            "es": "Polinomial significa polinomial en el número de bits de la entrada. W = 2^b ocupa b bits, y nW = n·2^b crece exponencialmente en b."
+          }
+        },
+        {
+          "question": {
+            "en": "Bellman-Ford finishes n − 1 rounds and one more round still lowers d[v] for some v. What does it mean?",
+            "es": "Bellman-Ford termina n − 1 rondas y una ronda más todavía baja d[v] para algún v. ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "A negative cycle is reachable from the source",
+              "The graph has a zero-weight edge",
+              "The algorithm needs n more rounds",
+              "Dijkstra would give the correct answer"
+            ],
+            "es": [
+              "Hay un ciclo negativo alcanzable desde el origen",
+              "El grafo tiene una arista de peso cero",
+              "El algoritmo necesita n rondas más",
+              "Dijkstra daría la respuesta correcta"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Without negative cycles every shortest path has at most n − 1 edges, so distances are final after n − 1 rounds. Any further improvement exposes a negative cycle.",
+            "es": "Sin ciclos negativos todo camino más corto tiene a lo más n − 1 aristas, así que las distancias son finales tras n − 1 rondas. Cualquier mejora adicional revela un ciclo negativo."
+          }
+        },
+        {
+          "question": {
+            "en": "In Floyd-Warshall, what does D_k[i][j] represent?",
+            "es": "En Floyd-Warshall, ¿qué representa D_k[i][j]?"
+          },
+          "options": {
+            "en": [
+              "The shortest i → j path whose intermediate vertices are all in {1, …, k}",
+              "The shortest i → j path with at most k edges",
+              "The k-th shortest path from i to j",
+              "The distance from i to j after k random relaxations"
+            ],
+            "es": [
+              "El camino más corto i → j cuyos vértices intermedios están todos en {1, …, k}",
+              "El camino más corto i → j con a lo más k aristas",
+              "El k-ésimo camino más corto de i a j",
+              "La distancia de i a j tras k relajaciones aleatorias"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The parameter k limits which vertices may be used in the middle. The \"at most k edges\" parameter is Bellman-Ford's.",
+            "es": "El parámetro k limita qué vértices pueden usarse en medio. El parámetro \"a lo más k aristas\" es el de Bellman-Ford."
+          }
+        }
+      ]
+    },
+    "alg-graphs-flows": {
+      "minutes": 130,
+      "prerequisites": [
+        "alg-greedy-dp",
+        "graph-algorithms"
+      ],
+      "whyItMatters": {
+        "en": "Graphs model road networks, the internet, social networks, supply chains and dependencies, and the questions asked of them are shortest routes, maximum throughput and best assignments. Network flow is one of the most powerful hammers in algorithm design: matching, scheduling, image segmentation, baseball elimination and many other problems reduce to it, and the max-flow min-cut theorem gives you an answer together with a proof that it is optimal. Amortised analysis explains why dynamic arrays, hash tables and union-find are fast in practice even though single operations can be slow.",
+        "es": "Los grafos modelan redes de caminos, internet, redes sociales, cadenas de suministro y dependencias, y las preguntas que se les hacen son rutas más cortas, capacidad máxima y mejores asignaciones. El flujo en redes es uno de los martillos más poderosos del diseño de algoritmos: el emparejamiento, la planificación, la segmentación de imágenes, la eliminación en béisbol y muchos otros problemas se reducen a él, y el teorema de flujo máximo y corte mínimo te da una respuesta junto con una demostración de que es óptima. El análisis amortizado explica por qué los arreglos dinámicos, las tablas hash y union-find son rápidos en la práctica aunque algunas operaciones sueltas sean lentas."
+      },
+      "objectives": {
+        "en": [
+          "Prove Dijkstra's algorithm correct with an invariant and identify exactly where non-negative weights are needed.",
+          "Run Ford-Fulkerson by hand with residual graphs, including augmenting paths that use backward edges, and bound its running time.",
+          "Prove the max-flow min-cut theorem and use a minimum cut as a certificate of optimality.",
+          "Reduce bipartite matching and edge-disjoint paths to max flow, proving the correspondence in both directions.",
+          "Analyse sequences of operations with the aggregate, accounting and potential methods."
+        ],
+        "es": [
+          "Demostrar que el algoritmo de Dijkstra es correcto con un invariante e identificar exactamente dónde se necesitan pesos no negativos.",
+          "Ejecutar Ford-Fulkerson a mano con grafos residuales, incluidos caminos de aumento que usan aristas hacia atrás, y acotar su tiempo.",
+          "Demostrar el teorema de flujo máximo y corte mínimo y usar un corte mínimo como certificado de optimalidad.",
+          "Reducir el emparejamiento bipartito y los caminos disjuntos en aristas a flujo máximo, demostrando la correspondencia en ambas direcciones.",
+          "Analizar secuencias de operaciones con los métodos agregado, contable y de potencial."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Exchange arguments, cut property and Bellman-Ford from Greedy Algorithms and Dynamic Programming",
+          "BFS, DFS, Dijkstra and union-find as implemented in Data Structures & Algorithms",
+          "Summing geometric series and writing induction proofs"
+        ],
+        "es": [
+          "Argumentos de intercambio, propiedad del corte y Bellman-Ford de Algoritmos voraces y programación dinámica",
+          "BFS, DFS, Dijkstra y union-find tal como se implementan en Estructuras de datos y algoritmos",
+          "Sumar series geométricas y escribir demostraciones por inducción"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Dijkstra's invariant: each settled vertex has its true distance. The proof uses w ≥ 0 when it claims a path's prefix is no longer than the path.",
+          "The residual graph has forward capacity c − f and backward capacity f; Ford-Fulkerson augments along any s→t path in it, O(m|f*|) with integer capacities, O(nm²) with BFS (Edmonds-Karp).",
+          "Max flow = min cut. When no augmenting path exists, the vertices reachable from s in G_f form a cut whose capacity equals |f|.",
+          "Matching and edge-disjoint paths reduce to unit-capacity flow; integrality makes the max flow integral, and each direction of the correspondence must be proved.",
+          "Amortised cost bounds the total over every sequence: doubling arrays cost ≤ 3 per append; union-find with union by size and path compression costs O(α(n))."
+        ],
+        "es": [
+          "Invariante de Dijkstra: cada vértice fijado tiene su distancia verdadera. La demostración usa w ≥ 0 cuando afirma que el prefijo de un camino no es más largo que el camino.",
+          "El grafo residual tiene capacidad hacia adelante c − f y hacia atrás f; Ford-Fulkerson aumenta por cualquier camino s→t en él, O(m|f*|) con capacidades enteras, O(nm²) con BFS (Edmonds-Karp).",
+          "Flujo máximo = corte mínimo. Cuando no hay camino de aumento, los vértices alcanzables desde s en G_f forman un corte cuya capacidad es igual a |f|.",
+          "El emparejamiento y los caminos disjuntos en aristas se reducen a flujo con capacidades unitarias; la integralidad hace entero el flujo máximo, y cada dirección de la correspondencia debe demostrarse.",
+          "El costo amortizado acota el total de toda secuencia: los arreglos que se duplican cuestan ≤ 3 por inserción; union-find con unión por tamaño y compresión de caminos cuesta O(α(n))."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using Dijkstra with negative edges, or \"fixing\" them by adding a constant to every weight, which changes which path is shortest.",
+          "Drawing residual graphs without backward edges, or with backward capacity c instead of f.",
+          "Counting edges from T to S in a cut's capacity; only S → T edges count.",
+          "Treating amortised bounds as averages over random inputs; they are worst-case guarantees on totals."
+        ],
+        "es": [
+          "Usar Dijkstra con aristas negativas, o \"arreglarlas\" sumando una constante a cada peso, lo que cambia cuál camino es el más corto.",
+          "Dibujar grafos residuales sin aristas hacia atrás, o con capacidad hacia atrás c en lugar de f.",
+          "Contar las aristas de T a S en la capacidad de un corte; solo cuentan las aristas S → T.",
+          "Tratar las cotas amortizadas como promedios sobre entradas aleatorias; son garantías de peor caso sobre los totales."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Proof writing: prove that if all edge weights are distinct positive integers, Dijkstra settles vertices in increasing order of distance, and give a graph with a negative edge but no negative cycle where it still fails.",
+          "Run Ford-Fulkerson with Edmonds-Karp (BFS) on the network s→a 10, s→c 10, a→b 4, a→c 2, a→d 8, c→d 9, b→t 10, d→b 6, d→t 10; draw the final residual graph and the minimum cut.",
+          "Proof writing: prove the flow-value lemma |f| = f(out of S) − f(into S) for every cut, by summing the conservation constraints.",
+          "Model this as max flow and prove it: assign 5 students to 3 projects, each project taking at most 2 students and each student listing acceptable projects.",
+          "Analyse a binary counter with n increments using all three amortised methods (Φ = number of 1 bits), and show that if the dynamic array shrinks by half whenever it is half full, a bad sequence costs Θ(n²)."
+        ],
+        "es": [
+          "Redacción de demostraciones: demuestra que si todos los pesos son enteros positivos distintos, Dijkstra fija los vértices en orden creciente de distancia, y da un grafo con una arista negativa pero sin ciclo negativo donde aun así falla.",
+          "Ejecuta Ford-Fulkerson con Edmonds-Karp (BFS) en la red s→a 10, s→c 10, a→b 4, a→c 2, a→d 8, c→d 9, b→t 10, d→b 6, d→t 10; dibuja el grafo residual final y el corte mínimo.",
+          "Redacción de demostraciones: demuestra el lema del valor del flujo |f| = f(sale de S) − f(entra a S) para todo corte, sumando las restricciones de conservación.",
+          "Modela esto como flujo máximo y demuéstralo: asigna 5 estudiantes a 3 proyectos, cada proyecto con a lo más 2 estudiantes y cada estudiante con su lista de proyectos aceptables.",
+          "Analiza un contador binario con n incrementos con los tres métodos amortizados (Φ = número de bits en 1), y muestra que si el arreglo dinámico se reduce a la mitad cuando está a la mitad, una secuencia mala cuesta Θ(n²)."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "At which exact step does the proof of Dijkstra's algorithm use the fact that edge weights are non-negative?",
+          "What is a backward edge in the residual graph, what is its capacity, and why does Ford-Fulkerson need it?",
+          "How do you obtain a minimum cut once Ford-Fulkerson has stopped, and why is its capacity equal to the flow value?",
+          "What is the amortised cost of an append to a doubling dynamic array, and what does \"amortised\" guarantee?"
+        ],
+        "es": [
+          "¿En qué paso exacto la demostración del algoritmo de Dijkstra usa que los pesos son no negativos?",
+          "¿Qué es una arista hacia atrás en el grafo residual, cuál es su capacidad y por qué Ford-Fulkerson la necesita?",
+          "¿Cómo obtienes un corte mínimo cuando Ford-Fulkerson se detuvo, y por qué su capacidad es igual al valor del flujo?",
+          "¿Cuál es el costo amortizado de insertar al final de un arreglo dinámico que se duplica, y qué garantiza \"amortizado\"?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Dijkstra's Algorithm and Its Proof",
+            "es": "El algoritmo de Dijkstra y su demostración"
+          },
+          "definition": {
+            "en": "Single-source shortest paths with non-negative weights: repeatedly settle the vertex with the smallest tentative distance and relax its edges. The invariant \"settled vertices have true distances\" proves it correct; O((n + m) log n) with a heap.",
+            "es": "Caminos más cortos desde un origen con pesos no negativos: fija repetidamente el vértice con menor distancia tentativa y relaja sus aristas. El invariante \"los vértices fijados tienen su distancia verdadera\" lo demuestra; O((n + m) log n) con un montículo."
+          }
+        },
+        {
+          "term": {
+            "en": "Ford-Fulkerson and Residual Graphs",
+            "es": "Ford-Fulkerson y grafos residuales"
+          },
+          "definition": {
+            "en": "The residual graph offers c − f forward and f backward on every edge. Ford-Fulkerson repeatedly augments along an s→t path in it; integer capacities make it terminate, and BFS paths (Edmonds-Karp) make it O(nm²).",
+            "es": "El grafo residual ofrece c − f hacia adelante y f hacia atrás en cada arista. Ford-Fulkerson aumenta repetidamente por un camino s→t en él; las capacidades enteras hacen que termine, y los caminos por BFS (Edmonds-Karp) lo hacen O(nm²)."
+          }
+        },
+        {
+          "term": {
+            "en": "The Max-Flow Min-Cut Theorem",
+            "es": "El teorema de flujo máximo y corte mínimo"
+          },
+          "definition": {
+            "en": "The maximum s-t flow value equals the minimum capacity of an s-t cut. Weak duality gives ≤ for every pair; the reachable set in the final residual graph gives a cut achieving equality.",
+            "es": "El valor del flujo s-t máximo es igual a la capacidad mínima de un corte s-t. La dualidad débil da ≤ para todo par; el conjunto alcanzable en el grafo residual final da un corte que logra la igualdad."
+          }
+        },
+        {
+          "term": {
+            "en": "Flow Applications: Matching and Disjoint Paths",
+            "es": "Aplicaciones del flujo: emparejamiento y caminos disjuntos"
+          },
+          "definition": {
+            "en": "Bipartite matching becomes max flow by adding a source to the left side and a sink to the right with unit capacities; edge-disjoint s→t paths are a unit-capacity max flow (Menger's theorem).",
+            "es": "El emparejamiento bipartito se vuelve flujo máximo agregando una fuente al lado izquierdo y un sumidero al derecho con capacidades unitarias; los caminos s→t disjuntos en aristas son un flujo máximo con capacidades unitarias (teorema de Menger)."
+          }
+        },
+        {
+          "term": {
+            "en": "Amortized Analysis",
+            "es": "Análisis amortizado"
+          },
+          "definition": {
+            "en": "Bounding the total cost of any sequence of operations, then dividing by their number. Methods: aggregate (sum the costs), accounting (stored credit) and potential (amortised = actual + ΔΦ with Φ ≥ 0).",
+            "es": "Acotar el costo total de cualquier secuencia de operaciones y dividir entre su número. Métodos: agregado (suma los costos), contable (crédito guardado) y de potencial (amortizado = real + ΔΦ con Φ ≥ 0)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Jeff Erickson, Algorithms (free book), Ch. 10 Maximum Flows and Minimum Cuts",
+            "es": "Jeff Erickson, Algorithms (libro gratuito, en inglés), cap. 10 Flujos máximos y cortes mínimos"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/10-maxflow.pdf"
+        },
+        {
+          "label": {
+            "en": "Jeff Erickson, Algorithms (free book), Ch. 11 Applications of Flows and Cuts",
+            "es": "Jeff Erickson, Algorithms (libro gratuito, en inglés), cap. 11 Aplicaciones de flujos y cortes"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/11-maxflowapps.pdf"
+        },
+        {
+          "label": {
+            "en": "Kleinberg & Tardos companion slides (Wayne), Ch. 7 Network Flow",
+            "es": "Diapositivas complementarias de Kleinberg y Tardos (Wayne), cap. 7 Flujo en redes"
+          },
+          "url": "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/07NetworkFlowI.pdf"
+        },
+        {
+          "label": {
+            "en": "Jeff Erickson, lecture notes: Amortized Analysis (free)",
+            "es": "Jeff Erickson, notas de clase: Análisis amortizado (gratis, en inglés)"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/notes/09-amortize.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Dijkstra's correctness proof considers the first edge (x, y) where a shorter path leaves the settled set. Which step needs non-negative weights?",
+            "es": "La demostración de Dijkstra considera la primera arista (x, y) donde un camino más corto sale del conjunto fijado. ¿Qué paso necesita pesos no negativos?"
+          },
+          "options": {
+            "en": [
+              "The length of the path up to y is at most the length of the whole path",
+              "d[y] ≤ d[x] + w(x, y)",
+              "d[x] = δ(s, x)",
+              "The priority queue returns the minimum"
+            ],
+            "es": [
+              "La longitud del camino hasta y es a lo más la del camino completo",
+              "d[y] ≤ d[x] + w(x, y)",
+              "d[x] = δ(s, x)",
+              "La cola de prioridad devuelve el mínimo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The remaining edges from y to u add a non-negative amount only if weights are ≥ 0. The other steps hold for any weights.",
+            "es": "Las aristas restantes de y a u suman una cantidad no negativa solo si los pesos son ≥ 0. Los otros pasos valen con cualquier peso."
+          }
+        },
+        {
+          "question": {
+            "en": "An edge u→v has capacity 7 and carries flow 5. What does the residual graph contain for it?",
+            "es": "Una arista u→v tiene capacidad 7 y lleva flujo 5. ¿Qué contiene el grafo residual por ella?"
+          },
+          "options": {
+            "en": [
+              "u→v with capacity 2 and v→u with capacity 5",
+              "u→v with capacity 7 only",
+              "u→v with capacity 2 only",
+              "v→u with capacity 7 and u→v with capacity 5"
+            ],
+            "es": [
+              "u→v con capacidad 2 y v→u con capacidad 5",
+              "Solo u→v con capacidad 7",
+              "Solo u→v con capacidad 2",
+              "v→u con capacidad 7 y u→v con capacidad 5"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Forward residual = c − f = 2 (room to push more); backward = f = 5 (flow that can be cancelled).",
+            "es": "Residual hacia adelante = c − f = 2 (espacio para empujar más); hacia atrás = f = 5 (flujo que se puede cancelar)."
+          }
+        },
+        {
+          "question": {
+            "en": "Which edges count toward the capacity of a cut (S, T)?",
+            "es": "¿Qué aristas cuentan para la capacidad de un corte (S, T)?"
+          },
+          "options": {
+            "en": [
+              "Only edges from S to T",
+              "Edges in both directions between S and T",
+              "All edges inside S",
+              "Only edges from T to S"
+            ],
+            "es": [
+              "Solo las aristas de S a T",
+              "Las aristas en ambas direcciones entre S y T",
+              "Todas las aristas dentro de S",
+              "Solo las aristas de T a S"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "c(S, T) sums capacities of S → T edges. T → S edges appear in the flow-value lemma with a minus sign but not in the capacity.",
+            "es": "c(S, T) suma las capacidades de las aristas S → T. Las aristas T → S aparecen en el lema del valor del flujo con signo menos, pero no en la capacidad."
+          }
+        },
+        {
+          "question": {
+            "en": "Ford-Fulkerson stops with flow value 12. You find a cut of capacity 12. What can you conclude?",
+            "es": "Ford-Fulkerson se detiene con flujo de valor 12. Encuentras un corte de capacidad 12. ¿Qué puedes concluir?"
+          },
+          "options": {
+            "en": [
+              "The flow is maximum and the cut is minimum",
+              "Only that the flow is at least 12",
+              "Nothing until you try all cuts",
+              "The network has a unique minimum cut"
+            ],
+            "es": [
+              "El flujo es máximo y el corte es mínimo",
+              "Solo que el flujo es al menos 12",
+              "Nada hasta probar todos los cortes",
+              "La red tiene un único corte mínimo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Weak duality says every flow ≤ every cut, so equal values certify both are optimal. Minimum cuts need not be unique.",
+            "es": "La dualidad débil dice que todo flujo ≤ todo corte, así que valores iguales certifican que ambos son óptimos. Los cortes mínimos no tienen por qué ser únicos."
+          }
+        },
+        {
+          "question": {
+            "en": "In the flow network for bipartite matching, why are the edges s→(left vertex) given capacity 1?",
+            "es": "En la red de flujo para emparejamiento bipartito, ¿por qué las aristas s→(vértice izquierdo) tienen capacidad 1?"
+          },
+          "options": {
+            "en": [
+              "So each left vertex is matched to at most one right vertex",
+              "To make the algorithm run faster",
+              "Because all capacities must be equal",
+              "So that the flow value equals the number of edges"
+            ],
+            "es": [
+              "Para que cada vértice izquierdo se empareje con a lo más un vértice derecho",
+              "Para que el algoritmo corra más rápido",
+              "Porque todas las capacidades deben ser iguales",
+              "Para que el valor del flujo sea igual al número de aristas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "At most one unit enters a left vertex, so by conservation at most one unit leaves it: in an integral flow it uses at most one matching edge.",
+            "es": "A un vértice izquierdo entra a lo más una unidad, así que por conservación sale a lo más una: en un flujo entero usa a lo más una arista del emparejamiento."
+          }
+        },
+        {
+          "question": {
+            "en": "With Φ = 2·size − capacity, what is the amortised cost of an append that triggers a resize from capacity k to 2k?",
+            "es": "Con Φ = 2·tamaño − capacidad, ¿cuál es el costo amortizado de una inserción que provoca pasar de capacidad k a 2k?"
+          },
+          "options": {
+            "en": [
+              "3",
+              "k + 1",
+              "2k",
+              "1"
+            ],
+            "es": [
+              "3",
+              "k + 1",
+              "2k",
+              "1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Actual cost k + 1; Φ goes from 2k − k = k to 2(k + 1) − 2k = 2, so ΔΦ = 2 − k and the amortised cost is (k + 1) + (2 − k) = 3.",
+            "es": "Costo real k + 1; Φ pasa de 2k − k = k a 2(k + 1) − 2k = 2, así que ΔΦ = 2 − k y el costo amortizado es (k + 1) + (2 − k) = 3."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is plain Ford-Fulkerson called pseudo-polynomial?",
+            "es": "¿Por qué Ford-Fulkerson simple se llama pseudopolinomial?"
+          },
+          "options": {
+            "en": [
+              "Its bound O(m·|f*|) depends on the numeric value of the flow, which can be exponential in the input size",
+              "It only works on bipartite graphs",
+              "It uses depth-first search",
+              "It may return a flow that is not maximum"
+            ],
+            "es": [
+              "Su cota O(m·|f*|) depende del valor numérico del flujo, que puede ser exponencial en el tamaño de la entrada",
+              "Solo funciona en grafos bipartitos",
+              "Usa búsqueda en profundidad",
+              "Puede devolver un flujo que no es máximo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Capacities of 1000 (10 bits each) can force 2000 augmentations. Choosing shortest paths (Edmonds-Karp) gives a bound independent of capacities.",
+            "es": "Capacidades de 1000 (10 bits cada una) pueden forzar 2000 aumentos. Elegir caminos más cortos (Edmonds-Karp) da una cota independiente de las capacidades."
+          }
+        }
+      ]
+    },
+    "alg-hardness": {
+      "minutes": 130,
+      "prerequisites": [
+        "alg-graphs-flows",
+        "toc-complexity"
+      ],
+      "whyItMatters": {
+        "en": "Sooner or later every engineer meets a problem with no known fast exact algorithm: scheduling with conflicts, routing a fleet, packing, placing servers, choosing features. Recognising NP-hardness saves weeks spent searching for an algorithm that probably does not exist, and the rest of this module is what you do instead: randomise to defeat bad inputs, approximate with a provable guarantee, exploit a small parameter, or accept a good heuristic. Theory of Computation showed that NP-complete problems exist; this module teaches you to prove a new problem hard and then solve it anyway, as well as it can be solved.",
+        "es": "Tarde o temprano todo ingeniero se topa con un problema sin algoritmo exacto rápido conocido: planificación con conflictos, rutas para una flota, empaquetado, ubicación de servidores, selección de características. Reconocer la NP-dificultad ahorra semanas buscando un algoritmo que probablemente no existe, y el resto de este módulo es lo que haces en su lugar: aleatorizar para vencer a las entradas malas, aproximar con una garantía demostrada, aprovechar un parámetro pequeño o aceptar una buena heurística. Teoría de la computación mostró que existen problemas NP-completos; este módulo te enseña a demostrar que un problema nuevo es difícil y luego resolverlo de todos modos, tan bien como se pueda."
+      },
+      "objectives": {
+        "en": [
+          "Analyse randomised algorithms with indicator variables and linearity of expectation, and distinguish Las Vegas from Monte Carlo algorithms.",
+          "Write complete polynomial-time reductions, proving both directions of the equivalence and the size of the construction.",
+          "Prove a new problem NP-complete with the six-step recipe, reducing from a well-chosen known NP-complete problem.",
+          "Design approximation algorithms and prove their ratios against a lower bound on OPT (vertex cover, set cover, metric TSP).",
+          "Apply fixed-parameter branching and local search, and prove the Ω(n log n) decision-tree lower bound for comparison sorting."
+        ],
+        "es": [
+          "Analizar algoritmos aleatorizados con variables indicadoras y linealidad de la esperanza, y distinguir algoritmos Las Vegas de Monte Carlo.",
+          "Escribir reducciones en tiempo polinomial completas, demostrando ambas direcciones de la equivalencia y el tamaño de la construcción.",
+          "Demostrar que un problema nuevo es NP-completo con la receta de seis pasos, reduciendo desde un problema NP-completo conocido bien elegido.",
+          "Diseñar algoritmos de aproximación y demostrar sus razones contra una cota inferior de OPT (cobertura de vértices, de conjuntos, TSP métrico).",
+          "Aplicar ramificación de parámetro fijo y búsqueda local, y demostrar la cota inferior Ω(n log n) por árboles de decisión para ordenar por comparaciones."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "P, NP, certificates and basic reductions from Theory of Computation (Complexity Theory)",
+          "Matchings, MSTs and graph proofs from the earlier modules of this course",
+          "Expected value and linearity of expectation (Discrete Math or Statistics for CS)"
+        ],
+        "es": [
+          "P, NP, certificados y reducciones básicas de Teoría de la computación (Teoría de la complejidad)",
+          "Emparejamientos, AEM y demostraciones con grafos de los módulos anteriores de este curso",
+          "Valor esperado y linealidad de la esperanza (Matemáticas discretas o Estadística para computación)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Randomised quicksort: zᵢ and zⱼ are compared with probability 2/(j − i + 1); summing gives E ≤ 2n Hₙ = O(n log n) for every input. Monte Carlo errors shrink to 2⁻ᵏ with k independent runs.",
+          "A reduction A ≤p B needs a polynomial f and a proof of x ∈ A ⟺ f(x) ∈ B in both directions; hardness flows from A to B.",
+          "NP-completeness recipe: in NP (certificate + verifier), pick a known NP-complete source, construct, prove ⇒, prove ⇐, bound the time.",
+          "Approximation proofs compare with a lower bound on OPT: matching for vertex cover (ratio 2), element prices for set cover (H(n)), MST for metric TSP (2).",
+          "Coping: O(2ᵏ m) branching for vertex cover, local search for max-cut (≥ m/2); limits: comparison sorting needs ⌈log₂ n!⌉ = Ω(n log n) comparisons."
+        ],
+        "es": [
+          "Quicksort aleatorizado: zᵢ y zⱼ se comparan con probabilidad 2/(j − i + 1); sumar da E ≤ 2n Hₙ = O(n log n) para toda entrada. Los errores de Monte Carlo bajan a 2⁻ᵏ con k ejecuciones independientes.",
+          "Una reducción A ≤p B necesita una f polinomial y una demostración de x ∈ A ⟺ f(x) ∈ B en ambas direcciones; la dificultad fluye de A a B.",
+          "Receta de NP-completitud: en NP (certificado + verificador), elige una fuente NP-completa conocida, construye, demuestra ⇒, demuestra ⇐, acota el tiempo.",
+          "Las demostraciones de aproximación comparan con una cota inferior de OPT: emparejamiento para cobertura de vértices (razón 2), precios de elementos para cobertura de conjuntos (H(n)), AEM para TSP métrico (2).",
+          "Afrontar: ramificación O(2ᵏ m) para cobertura de vértices, búsqueda local para corte máximo (≥ m/2); límites: ordenar por comparaciones necesita ⌈log₂ n!⌉ = Ω(n log n) comparaciones."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reducing in the wrong direction: showing your new problem reduces to a known NP-complete one proves nothing about its hardness.",
+          "Proving only one direction of a reduction, usually yes ⇒ yes, so unsatisfiable instances might also map to yes-instances.",
+          "Using the metric TSP 2-approximation on distances that violate the triangle inequality, where no constant ratio is possible unless P = NP.",
+          "Confusing expected running time over the algorithm's coins with average-case time over random inputs, or applying the Ω(n log n) bound to non-comparison sorts."
+        ],
+        "es": [
+          "Reducir en la dirección equivocada: mostrar que tu problema nuevo se reduce a uno NP-completo conocido no demuestra nada sobre su dificultad.",
+          "Demostrar solo una dirección de una reducción, normalmente sí ⇒ sí, de modo que instancias insatisfacibles también podrían ir a instancias \"sí\".",
+          "Usar la 2-aproximación del TSP métrico con distancias que violan la desigualdad triangular, donde ninguna razón constante es posible a menos que P = NP.",
+          "Confundir el tiempo esperado sobre las monedas del algoritmo con el tiempo de caso promedio sobre entradas aleatorias, o aplicar la cota Ω(n log n) a ordenamientos que no comparan."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Compute the expected number of comparisons of randomised quicksort for n = 5 by grouping pairs by gap, and compare with 2(n + 1)Hₙ − 4n.",
+          "Proof writing: prove Clique is NP-complete by reducing from Independent Set (complement graph), writing all six steps of the recipe.",
+          "Proof writing: prove Hitting Set (choose ≤ k elements that meet every given set) is NP-complete by reducing from Vertex Cover.",
+          "Show that the greedy \"highest-degree vertex first\" heuristic for vertex cover can be worse than 2 (find a graph where it picks more than twice the optimum), and run ApproxVC on the same graph.",
+          "Proof writing: prove that finding the maximum of n numbers needs n − 1 comparisons (every non-maximum must lose a comparison), and that merging two sorted lists of n needs 2n − 1 in the worst case."
+        ],
+        "es": [
+          "Calcula el número esperado de comparaciones de quicksort aleatorizado para n = 5 agrupando los pares por separación, y compáralo con 2(n + 1)Hₙ − 4n.",
+          "Redacción de demostraciones: demuestra que Clique es NP-completo reduciendo desde conjunto independiente (grafo complemento), escribiendo los seis pasos de la receta.",
+          "Redacción de demostraciones: demuestra que Hitting Set (elegir ≤ k elementos que toquen cada conjunto dado) es NP-completo reduciendo desde cobertura de vértices.",
+          "Muestra que la heurística voraz \"primero el vértice de mayor grado\" para cobertura de vértices puede ser peor que 2 (encuentra un grafo donde elige más del doble del óptimo), y ejecuta ApproxVC en el mismo grafo.",
+          "Redacción de demostraciones: demuestra que hallar el máximo de n números necesita n − 1 comparaciones (todo no máximo debe perder una comparación), y que mezclar dos listas ordenadas de n necesita 2n − 1 en el peor caso."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why are zᵢ and zⱼ compared by randomised quicksort with probability exactly 2/(j − i + 1)?",
+          "In 3-SAT ≤p Independent Set, what does each part of the graph (triangles and conflict edges) enforce, and which direction of the proof uses each?",
+          "What are the six steps of an NP-completeness proof?",
+          "Why is the doubled-MST tour at most twice the optimal tour in metric TSP?"
+        ],
+        "es": [
+          "¿Por qué quicksort aleatorizado compara zᵢ y zⱼ con probabilidad exactamente 2/(j − i + 1)?",
+          "En 3-SAT ≤p conjunto independiente, ¿qué impone cada parte del grafo (triángulos y aristas de conflicto) y qué dirección de la demostración usa cada una?",
+          "¿Cuáles son los seis pasos de una demostración de NP-completitud?",
+          "¿Por qué el recorrido por AEM duplicado mide a lo más el doble del recorrido óptimo en el TSP métrico?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Randomized Algorithms",
+            "es": "Algoritmos aleatorizados"
+          },
+          "definition": {
+            "en": "Algorithms that make random choices. Las Vegas algorithms are always correct with random running time (randomised quicksort); Monte Carlo algorithms have bounded time and a small error probability, reduced by repetition (Freivalds).",
+            "es": "Algoritmos que toman decisiones aleatorias. Los Las Vegas siempre son correctos y su tiempo es aleatorio (quicksort aleatorizado); los Monte Carlo tienen tiempo acotado y una pequeña probabilidad de error, que se reduce repitiendo (Freivalds)."
+          }
+        },
+        {
+          "term": {
+            "en": "Polynomial-Time Reductions",
+            "es": "Reducciones en tiempo polinomial"
+          },
+          "definition": {
+            "en": "A ≤p B if a polynomial-time function f satisfies x ∈ A ⟺ f(x) ∈ B. Fast algorithms transfer from B to A; hardness transfers from A to B.",
+            "es": "A ≤p B si una función f de tiempo polinomial cumple x ∈ A ⟺ f(x) ∈ B. Los algoritmos rápidos se transfieren de B a A; la dificultad se transfiere de A a B."
+          }
+        },
+        {
+          "term": {
+            "en": "Proving NP-Completeness",
+            "es": "Demostrar NP-completitud"
+          },
+          "definition": {
+            "en": "Show the problem is in NP (polynomial certificate and verifier) and NP-hard (a polynomial reduction from a known NP-complete problem, proved correct in both directions).",
+            "es": "Mostrar que el problema está en NP (certificado y verificador polinomiales) y que es NP-difícil (una reducción polinomial desde un problema NP-completo conocido, demostrada correcta en ambas direcciones)."
+          }
+        },
+        {
+          "term": {
+            "en": "Approximation Algorithms",
+            "es": "Algoritmos de aproximación"
+          },
+          "definition": {
+            "en": "Polynomial-time algorithms with a proved guarantee ALG ≤ ρ·OPT on every input (for minimisation), established by comparing with a lower bound on OPT.",
+            "es": "Algoritmos de tiempo polinomial con una garantía demostrada ALG ≤ ρ·OPT para toda entrada (en minimización), establecida al comparar con una cota inferior de OPT."
+          }
+        },
+        {
+          "term": {
+            "en": "Coping with Hardness and Lower Bounds",
+            "es": "Afrontar la dificultad y cotas inferiores"
+          },
+          "definition": {
+            "en": "Strategies for NP-hard problems (parameterised algorithms, branch and bound, local search, special cases) and proofs that no algorithm in a model can do better, such as Ω(n log n) for comparison sorting via decision trees.",
+            "es": "Estrategias para problemas NP-difíciles (algoritmos parametrizados, ramificación y acotamiento, búsqueda local, casos especiales) y demostraciones de que ningún algoritmo de un modelo puede hacerlo mejor, como Ω(n log n) para ordenar por comparaciones mediante árboles de decisión."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Jeff Erickson, Algorithms (free book), Ch. 12 NP-Hardness",
+            "es": "Jeff Erickson, Algorithms (libro gratuito, en inglés), cap. 12 NP-dificultad"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/book/12-nphard.pdf"
+        },
+        {
+          "label": {
+            "en": "Kleinberg & Tardos companion slides (Wayne), Ch. 8 Intractability",
+            "es": "Diapositivas complementarias de Kleinberg y Tardos (Wayne), cap. 8 Intratabilidad"
+          },
+          "url": "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/08IntractabilityI.pdf"
+        },
+        {
+          "label": {
+            "en": "Kleinberg & Tardos companion slides (Wayne), Ch. 11 Approximation Algorithms",
+            "es": "Diapositivas complementarias de Kleinberg y Tardos (Wayne), cap. 11 Algoritmos de aproximación"
+          },
+          "url": "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/11ApproximationAlgorithms.pdf"
+        },
+        {
+          "label": {
+            "en": "Kleinberg & Tardos companion slides (Wayne), Ch. 13 Randomized Algorithms",
+            "es": "Diapositivas complementarias de Kleinberg y Tardos (Wayne), cap. 13 Algoritmos aleatorizados"
+          },
+          "url": "https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/13RandomizedAlgorithms.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In randomised quicksort, what is the probability that the smallest and the largest of n elements are compared?",
+            "es": "En quicksort aleatorizado, ¿cuál es la probabilidad de que se comparen el menor y el mayor de n elementos?"
+          },
+          "options": {
+            "en": [
+              "2/n",
+              "1/2",
+              "1",
+              "2/(n − 1)"
+            ],
+            "es": [
+              "2/n",
+              "1/2",
+              "1",
+              "2/(n − 1)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Here j − i + 1 = n: they are compared only if one of them is the first pivot chosen among all n elements, probability 2/n.",
+            "es": "Aquí j − i + 1 = n: solo se comparan si uno de ellos es el primer pivote elegido entre los n elementos, probabilidad 2/n."
+          }
+        },
+        {
+          "question": {
+            "en": "Freivalds' check reports \"AB = C\" after 10 independent random trials. If in fact AB ≠ C, the probability of this happening is at most…",
+            "es": "La verificación de Freivalds reporta \"AB = C\" tras 10 pruebas aleatorias independientes. Si en realidad AB ≠ C, la probabilidad de que pase esto es a lo más…"
+          },
+          "options": {
+            "en": [
+              "1/1024",
+              "1/10",
+              "1/2",
+              "0"
+            ],
+            "es": [
+              "1/1024",
+              "1/10",
+              "1/2",
+              "0"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each trial is fooled with probability ≤ 1/2, independently: (1/2)¹⁰ = 1/1024. It is a Monte Carlo algorithm with one-sided error.",
+            "es": "Cada prueba se engaña con probabilidad ≤ 1/2, de forma independiente: (1/2)¹⁰ = 1/1024. Es un algoritmo Monte Carlo con error de un solo lado."
+          }
+        },
+        {
+          "question": {
+            "en": "You want to prove a new problem X is NP-hard. Which reduction do you need?",
+            "es": "Quieres demostrar que un problema nuevo X es NP-difícil. ¿Qué reducción necesitas?"
+          },
+          "options": {
+            "en": [
+              "A known NP-complete problem ≤p X",
+              "X ≤p a known NP-complete problem",
+              "X ≤p a problem in P",
+              "Any problem in P ≤p X"
+            ],
+            "es": [
+              "Un problema NP-completo conocido ≤p X",
+              "X ≤p un problema NP-completo conocido",
+              "X ≤p un problema en P",
+              "Cualquier problema en P ≤p X"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "If a known hard problem reduces to X, a fast algorithm for X would solve it, so X is at least as hard. The other direction only shows X is no harder.",
+            "es": "Si un problema difícil conocido se reduce a X, un algoritmo rápido para X lo resolvería, así que X es al menos igual de difícil. La otra dirección solo muestra que X no es más difícil."
+          }
+        },
+        {
+          "question": {
+            "en": "In 3-SAT ≤p Independent Set, why does each clause become a triangle?",
+            "es": "En 3-SAT ≤p conjunto independiente, ¿por qué cada cláusula se vuelve un triángulo?"
+          },
+          "options": {
+            "en": [
+              "So an independent set can contain at most one literal per clause",
+              "So every clause is satisfied automatically",
+              "To keep the graph planar",
+              "So x and ¬x are never both chosen"
+            ],
+            "es": [
+              "Para que un conjunto independiente contenga a lo más un literal por cláusula",
+              "Para que toda cláusula se satisfaga automáticamente",
+              "Para que el grafo sea plano",
+              "Para que x y ¬x nunca se elijan ambos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With target k = m, at most one per triangle forces exactly one per clause. Keeping x and ¬x apart is the job of the conflict edges.",
+            "es": "Con meta k = m, a lo más uno por triángulo obliga a exactamente uno por cláusula. Separar x y ¬x es trabajo de las aristas de conflicto."
+          }
+        },
+        {
+          "question": {
+            "en": "The vertex cover 2-approximation picks both endpoints of uncovered edges. Which lower bound on OPT does its proof use?",
+            "es": "La 2-aproximación de cobertura de vértices toma ambos extremos de aristas sin cubrir. ¿Qué cota inferior de OPT usa su demostración?"
+          },
+          "options": {
+            "en": [
+              "The picked edges form a matching, and any cover needs one endpoint of each",
+              "OPT ≥ n/2 for every graph",
+              "OPT ≥ the maximum degree",
+              "OPT ≥ the number of edges"
+            ],
+            "es": [
+              "Las aristas elegidas forman un emparejamiento, y toda cobertura necesita un extremo de cada una",
+              "OPT ≥ n/2 para todo grafo",
+              "OPT ≥ el grado máximo",
+              "OPT ≥ el número de aristas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Disjoint edges need distinct cover vertices, so OPT ≥ |M| while the algorithm returns 2|M|.",
+            "es": "Aristas disjuntas necesitan vértices de cobertura distintos, así que OPT ≥ |M| mientras el algoritmo devuelve 2|M|."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is the MST weight a lower bound for the optimal metric TSP tour?",
+            "es": "¿Por qué el peso del AEM es una cota inferior del recorrido óptimo del TSP métrico?"
+          },
+          "options": {
+            "en": [
+              "Deleting one edge of the optimal tour leaves a spanning tree (a path), which weighs at least the MST",
+              "The tour visits each edge of the MST exactly once",
+              "Because of the triangle inequality",
+              "The MST is always a Hamiltonian cycle"
+            ],
+            "es": [
+              "Quitar una arista del recorrido óptimo deja un árbol de expansión (un camino), que pesa al menos lo del AEM",
+              "El recorrido visita cada arista del AEM exactamente una vez",
+              "Por la desigualdad triangular",
+              "El AEM siempre es un ciclo hamiltoniano"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The triangle inequality is used for the other half of the proof (shortcuts do not add length), not for this lower bound.",
+            "es": "La desigualdad triangular se usa en la otra mitad de la demostración (los atajos no alargan), no en esta cota inferior."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the minimum worst-case number of comparisons any comparison sort needs for 4 elements?",
+            "es": "¿Cuál es el mínimo número de comparaciones en el peor caso que necesita cualquier ordenamiento por comparaciones con 4 elementos?"
+          },
+          "options": {
+            "en": [
+              "5",
+              "4",
+              "6",
+              "3"
+            ],
+            "es": [
+              "5",
+              "4",
+              "6",
+              "3"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The decision tree needs 4! = 24 leaves and 2⁴ = 16 < 24 ≤ 32 = 2⁵, so height ≥ 5; 5 comparisons are also achievable.",
+            "es": "El árbol de decisión necesita 4! = 24 hojas y 2⁴ = 16 < 24 ≤ 32 = 2⁵, así que la altura es ≥ 5; además 5 comparaciones son alcanzables."
           }
         }
       ]
