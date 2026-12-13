@@ -1126,6 +1126,30 @@ window.COURSE_CURRICULUM = {
           "eth-society"
         ]
       }
+    ],
+    "numerical-computing": [
+      {
+        "id": "nc-errors-equations",
+        "title": {
+          "en": "Error, Equations and Interpolation",
+          "es": "Error, ecuaciones e interpolación"
+        },
+        "modules": [
+          "nc-floats",
+          "nc-roots-interp"
+        ]
+      },
+      {
+        "id": "nc-systems-simulation",
+        "title": {
+          "en": "Linear Systems and Simulation",
+          "es": "Sistemas lineales y simulación"
+        },
+        "modules": [
+          "nc-linear",
+          "nc-calculus-odes"
+        ]
+      }
     ]
   },
   "modules": {
@@ -53029,6 +53053,1298 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Codes such as the ACM and IEEE codes expect professionals to report risks and wrongdoing, usually starting internally with documented facts, and to go further (regulators, then public disclosure) when internal routes fail or the danger is imminent.",
             "es": "Códigos como los de la ACM y el IEEE esperan que los profesionales reporten riesgos e irregularidades, normalmente empezando de forma interna con hechos documentados, y que vayan más allá (reguladores, luego divulgación pública) cuando las vías internas fallan o el peligro es inminente."
+          }
+        }
+      ]
+    },
+    "nc-floats": {
+      "minutes": 110,
+      "prerequisites": [
+        "calc-derivatives",
+        "la-systems"
+      ],
+      "whyItMatters": {
+        "en": "Every simulation, graphics engine, machine-learning model and financial report computes with floating-point numbers, and almost none of them compute exactly. A float has 53 bits of precision, so most decimals (even 0.1) are rounded the moment you type them, and every operation can round again. Usually the errors are tiny and harmless; occasionally they are amplified into wrong answers, as when subtracting two nearly equal numbers wipes out every correct digit, or when adding millions of small values to a large total silently loses them. This module shows exactly what is stored, how big each rounding can be, which formulas amplify error and how professional code (Kahan summation, `math.fsum`, stable formulas, tolerant comparisons) avoids it. Everything later in the course, from root finding to ODE solvers, rests on this error model.",
+        "es": "Toda simulación, motor gráfico, modelo de aprendizaje automático y reporte financiero calcula con números de punto flotante, y casi ninguno calcula de forma exacta. Un flotante tiene 53 bits de precisión, así que la mayoría de los decimales (incluso 0.1) se redondean en el momento en que los escribes, y cada operación puede volver a redondear. Casi siempre los errores son diminutos e inofensivos; a veces se amplifican hasta dar respuestas equivocadas, como cuando restar dos números casi iguales borra todos los dígitos correctos, o cuando sumar millones de valores pequeños a un total grande los hace desaparecer sin aviso. Este módulo muestra exactamente qué se guarda, qué tan grande puede ser cada redondeo, qué fórmulas amplifican el error y cómo lo evita el código profesional (la suma de Kahan, `math.fsum`, fórmulas estables, comparaciones con tolerancia). Todo lo que sigue en el curso, desde la búsqueda de raíces hasta los métodos para EDO, se apoya en este modelo de error."
+      },
+      "objectives": {
+        "en": [
+          "Decode a double into sign, exponent and mantissa with `struct` and `float.hex`, and explain why 0.1 cannot be stored exactly.",
+          "Compute machine epsilon and the ulp of a number, and use the bound |fl(x) - x| <= (eps/2)|x| to predict rounding error.",
+          "Recognise catastrophic cancellation and rewrite formulas (quadratic roots, 1 - cos x, variance) into stable equivalents.",
+          "Compare naive, Kahan-compensated and `math.fsum` summation and explain why the order of additions matters.",
+          "Predict overflow, gradual underflow, `inf` and `nan`, and compare floats with relative and absolute tolerances."
+        ],
+        "es": [
+          "Descomponer un double en signo, exponente y mantisa con `struct` y `float.hex`, y explicar por qué 0.1 no se puede guardar exactamente.",
+          "Calcular el épsilon de máquina y el ulp de un número, y usar la cota |fl(x) - x| <= (eps/2)|x| para predecir el error de redondeo.",
+          "Reconocer la cancelación catastrófica y reescribir fórmulas (raíces cuadráticas, 1 - cos x, varianza) en equivalentes estables.",
+          "Comparar la suma ingenua, la suma compensada de Kahan y `math.fsum`, y explicar por qué importa el orden de las sumas.",
+          "Predecir el desbordamiento, el subdesbordamiento gradual, `inf` y `nan`, y comparar flotantes con tolerancias relativas y absolutas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Binary numbers and powers of two",
+          "Python functions, loops and f-string formatting such as `f\"{x:.3e}\"`",
+          "Finite differences and Taylor polynomials at the level of Calculus for CS"
+        ],
+        "es": [
+          "Números binarios y potencias de dos",
+          "Funciones, ciclos y formato con f-strings en Python, como `f\"{x:.3e}\"`",
+          "Diferencias finitas y polinomios de Taylor al nivel de Cálculo para computación"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A double is (-1)^s x 1.f x 2^(e-1023) with 1 sign bit, 11 exponent bits and 52 stored fraction bits (53 bits of precision, about 15-16 decimal digits).",
+          "Machine epsilon is 2^-52 ≈ 2.22e-16, the gap between 1 and the next double; each correctly rounded operation has relative error at most eps/2.",
+          "Subtraction of nearly equal numbers is exact but exposes earlier rounding: the relative error grows by the factor |a| / |a - b|. Fix it algebraically, not with more digits.",
+          "Naive summation error grows with the number of terms; Kahan summation keeps it near eps, and `math.fsum` returns the correctly rounded sum.",
+          "Overflow gives `inf`, tiny results underflow gradually through subnormals to 0, and `nan` is never equal to anything, itself included. Compare floats with `math.isclose` or an explicit tolerance."
+        ],
+        "es": [
+          "Un double es (-1)^s x 1.f x 2^(e-1023) con 1 bit de signo, 11 bits de exponente y 52 bits de fracción guardados (53 bits de precisión, unos 15-16 dígitos decimales).",
+          "El épsilon de máquina es 2^-52 ≈ 2.22e-16, la distancia entre 1 y el siguiente double; cada operación redondeada correctamente tiene un error relativo de a lo sumo eps/2.",
+          "La resta de números casi iguales es exacta pero deja al descubierto el redondeo anterior: el error relativo crece por el factor |a| / |a - b|. Se corrige con álgebra, no con más dígitos.",
+          "El error de la suma ingenua crece con la cantidad de términos; la suma de Kahan lo mantiene cerca de eps y `math.fsum` devuelve la suma redondeada correctamente.",
+          "El desbordamiento da `inf`, los resultados diminutos bajan de forma gradual por los subnormales hasta 0, y `nan` nunca es igual a nada, ni a sí mismo. Compara flotantes con `math.isclose` o con una tolerancia explícita."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Testing `0.1 + 0.2 == 0.3` (it is False) or using `==` to stop a loop that steps by 0.1.",
+          "Using only an absolute tolerance such as `abs(a - b) < 1e-9`, which is far too strict for numbers near 1e12 and meaningless for numbers near 1e-12.",
+          "Computing a variance as `mean(x**2) - mean(x)**2` on data with a large offset and getting a negative result.",
+          "Writing `x == float('nan')` to detect missing values; it is always False, use `math.isnan(x)`."
+        ],
+        "es": [
+          "Probar `0.1 + 0.2 == 0.3` (da False) o usar `==` para detener un ciclo que avanza de 0.1 en 0.1.",
+          "Usar solo una tolerancia absoluta como `abs(a - b) < 1e-9`, demasiado estricta para números cercanos a 1e12 y sin sentido para números cercanos a 1e-12.",
+          "Calcular una varianza como `mean(x**2) - mean(x)**2` con datos que tienen un desplazamiento grande y obtener un resultado negativo.",
+          "Escribir `x == float('nan')` para detectar valores faltantes; siempre da False, usa `math.isnan(x)`."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: print `float.hex` for 0.5, 0.1, 1/3 and 10.0 and explain each exponent and mantissa.",
+          "Core: write `next_up(x)` with `struct` (add 1 to the 64-bit integer pattern) and check it against `math.nextafter(x, math.inf)` for five values.",
+          "Core: evaluate `(1 - math.cos(x)) / x**2` for x = 1e-1 ... 1e-8 and compare with the stable form `2 * math.sin(x / 2)**2 / x**2`.",
+          "Stretch: implement pairwise (recursive halving) summation and measure its error against naive and Kahan summation for 10**5 copies of 0.1."
+        ],
+        "es": [
+          "Calentamiento: imprime `float.hex` de 0.5, 0.1, 1/3 y 10.0 y explica cada exponente y cada mantisa.",
+          "Núcleo: escribe `next_up(x)` con `struct` (sumando 1 al patrón entero de 64 bits) y compruébalo contra `math.nextafter(x, math.inf)` con cinco valores.",
+          "Núcleo: evalúa `(1 - math.cos(x)) / x**2` para x = 1e-1 ... 1e-8 y compáralo con la forma estable `2 * math.sin(x / 2)**2 / x**2`.",
+          "Extensión: implementa la suma por pares (dividiendo a la mitad de forma recursiva) y mide su error frente a la suma ingenua y la de Kahan con 10**5 copias de 0.1."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is `0.1 + 0.2 == 0.3` False in Python, and which of the three numbers is stored exactly?",
+          "The subtraction `a - b` of two doubles is exact when a and b are within a factor of 2 of each other. Why, then, is it called catastrophic cancellation?",
+          "What does the variable `c` hold in Kahan summation, and why does the algorithm break if a compiler rewrites `(t - total) - y` as 0?"
+        ],
+        "es": [
+          "¿Por qué `0.1 + 0.2 == 0.3` da False en Python y cuál de los tres números se guarda exactamente?",
+          "La resta `a - b` de dos doubles es exacta cuando a y b están a menos de un factor 2 uno del otro. Entonces, ¿por qué se le llama cancelación catastrófica?",
+          "¿Qué guarda la variable `c` en la suma de Kahan y por qué el algoritmo se rompe si un compilador reescribe `(t - total) - y` como 0?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "IEEE 754 Representation",
+            "es": "Representación IEEE 754"
+          },
+          "definition": {
+            "en": "The standard binary format for floating-point numbers. A 64-bit double stores 1 sign bit, an 11-bit biased exponent (bias 1023) and a 52-bit fraction; a normal number equals (-1)^sign x 1.fraction x 2^(exponent - 1023).",
+            "es": "El formato binario estándar para números de punto flotante. Un double de 64 bits guarda 1 bit de signo, un exponente sesgado de 11 bits (sesgo 1023) y una fracción de 52 bits; un número normal vale (-1)^signo x 1.fracción x 2^(exponente - 1023)."
+          }
+        },
+        {
+          "term": {
+            "en": "Machine Epsilon and ULP",
+            "es": "Épsilon de máquina y ULP"
+          },
+          "definition": {
+            "en": "Machine epsilon (2^-52 ≈ 2.22e-16 for doubles) is the distance from 1.0 to the next representable number. The ulp (unit in the last place) of x is the gap between x and its neighbour, about eps x |x|; rounding to nearest errs by at most half an ulp.",
+            "es": "El épsilon de máquina (2^-52 ≈ 2.22e-16 para doubles) es la distancia de 1.0 al siguiente número representable. El ulp (unidad en el último lugar) de x es la distancia entre x y su vecino, más o menos eps x |x|; redondear al más cercano se equivoca a lo sumo en medio ulp."
+          }
+        },
+        {
+          "term": {
+            "en": "Rounding Error and Cancellation",
+            "es": "Error de redondeo y cancelación"
+          },
+          "definition": {
+            "en": "Rounding error is the difference between a real result and the nearest float. Catastrophic cancellation happens when two nearly equal, already rounded numbers are subtracted: the leading digits cancel and the earlier rounding errors become the main part of the result.",
+            "es": "El error de redondeo es la diferencia entre un resultado real y el flotante más cercano. La cancelación catastrófica ocurre al restar dos números casi iguales que ya estaban redondeados: los dígitos iniciales se cancelan y los errores de redondeo previos pasan a ser la parte principal del resultado."
+          }
+        },
+        {
+          "term": {
+            "en": "Summation Error",
+            "es": "Error de suma"
+          },
+          "definition": {
+            "en": "The error that accumulates when many floats are added one by one, since each partial sum is rounded. It grows with the number of terms and the size of the running total; compensated (Kahan) and exact (`math.fsum`) algorithms reduce it.",
+            "es": "El error que se acumula al sumar muchos flotantes uno por uno, ya que cada suma parcial se redondea. Crece con la cantidad de términos y con el tamaño del total acumulado; los algoritmos compensados (Kahan) y exactos (`math.fsum`) lo reducen."
+          }
+        },
+        {
+          "term": {
+            "en": "Overflow, Underflow, Inf and NaN",
+            "es": "Desbordamiento, subdesbordamiento, inf y NaN"
+          },
+          "definition": {
+            "en": "Results above about 1.8e308 overflow to infinity; results below about 2.2e-308 lose precision as subnormal numbers and finally underflow to 0. NaN (not a number) marks undefined results such as inf - inf and compares unequal to everything.",
+            "es": "Los resultados mayores que unos 1.8e308 se desbordan a infinito; los menores que unos 2.2e-308 pierden precisión como números subnormales y al final se subdesbordan a 0. NaN (no es un número) marca resultados indefinidos como inf - inf y es distinto de todo al compararlo."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Python docs: Floating-point arithmetic, issues and limitations",
+            "es": "Documentación de Python: Aritmética de punto flotante, problemas y limitaciones"
+          },
+          "url": "https://docs.python.org/3/tutorial/floatingpoint.html"
+        },
+        {
+          "label": {
+            "en": "David Goldberg, What Every Computer Scientist Should Know About Floating-Point Arithmetic",
+            "es": "David Goldberg, What Every Computer Scientist Should Know About Floating-Point Arithmetic (en inglés)"
+          },
+          "url": "https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html"
+        },
+        {
+          "label": {
+            "en": "Python docs: math.fsum, math.isclose, math.ulp",
+            "es": "Documentación de Python: math.fsum, math.isclose, math.ulp"
+          },
+          "url": "https://docs.python.org/3/library/math.html"
+        },
+        {
+          "label": {
+            "en": "Float Toy: flip the bits of a float interactively",
+            "es": "Float Toy: cambia los bits de un flotante de forma interactiva (en inglés)"
+          },
+          "url": "https://evanw.github.io/float-toy/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "How many bits of precision does a 64-bit double have in its significand (counting the hidden bit)?",
+            "es": "¿Cuántos bits de precisión tiene el significando de un double de 64 bits (contando el bit implícito)?"
+          },
+          "options": {
+            "en": [
+              "52",
+              "53",
+              "64",
+              "11"
+            ],
+            "es": [
+              "52",
+              "53",
+              "64",
+              "11"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "52 fraction bits are stored, and normal numbers have an implicit leading 1, giving 53 bits. 11 is the exponent width and 64 the total size.",
+            "es": "Se guardan 52 bits de fracción y los números normales tienen un 1 inicial implícito, lo que da 53 bits. 11 es el ancho del exponente y 64 el tamaño total."
+          }
+        },
+        {
+          "question": {
+            "en": "Which value is stored exactly as a double?",
+            "es": "¿Qué valor se guarda exactamente como double?"
+          },
+          "options": {
+            "en": [
+              "0.1",
+              "0.3",
+              "0.375",
+              "1/3"
+            ],
+            "es": [
+              "0.1",
+              "0.3",
+              "0.375",
+              "1/3"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "0.375 = 3/8 is a finite binary fraction (0.011 in binary). 0.1, 0.3 and 1/3 have infinite binary expansions and must be rounded.",
+            "es": "0.375 = 3/8 es una fracción binaria finita (0.011 en binario). 0.1, 0.3 y 1/3 tienen desarrollos binarios infinitos y deben redondearse."
+          }
+        },
+        {
+          "question": {
+            "en": "What is `math.ulp(1.0)` for doubles?",
+            "es": "¿Cuánto vale `math.ulp(1.0)` para doubles?"
+          },
+          "options": {
+            "en": [
+              "2^-53",
+              "2^-52",
+              "2^-1022",
+              "1e-16 exactly"
+            ],
+            "es": [
+              "2^-53",
+              "2^-52",
+              "2^-1022",
+              "1e-16 exactamente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The ulp of 1.0 is machine epsilon, 2^-52 ≈ 2.22e-16. 2^-53 is the maximum relative rounding error (half an ulp at 1), and 2^-1022 is the smallest normal number.",
+            "es": "El ulp de 1.0 es el épsilon de máquina, 2^-52 ≈ 2.22e-16. 2^-53 es el error relativo máximo de redondeo (medio ulp en 1) y 2^-1022 es el menor número normal."
+          }
+        },
+        {
+          "question": {
+            "en": "For a = 1 and c = 1, the quadratic x² + bx + c with b = 1e8 has a tiny root near -1e-8. Which formula computes it accurately?",
+            "es": "Para a = 1 y c = 1, la cuadrática x² + bx + c con b = 1e8 tiene una raíz diminuta cerca de -1e-8. ¿Qué fórmula la calcula con precisión?"
+          },
+          "options": {
+            "en": [
+              "(-b + sqrt(b² - 4ac)) / (2a)",
+              "c / (a * x_big), with x_big = (-b - sqrt(b² - 4ac)) / (2a)",
+              "Using `decimal` with 20 digits on the same formula is the only option",
+              "(-b - sqrt(b² - 4ac)) / (2a)"
+            ],
+            "es": [
+              "(-b + sqrt(b² - 4ac)) / (2a)",
+              "c / (a * x_grande), con x_grande = (-b - sqrt(b² - 4ac)) / (2a)",
+              "Usar `decimal` con 20 dígitos en la misma fórmula es la única opción",
+              "(-b - sqrt(b² - 4ac)) / (2a)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "-b + sqrt(...) subtracts two numbers near 1e8 and cancels catastrophically. Compute the large root without cancellation, then use Vieta's formula x1 * x2 = c / a. The last option gives the big root, not the small one.",
+            "es": "-b + sqrt(...) resta dos números cercanos a 1e8 y se cancela de forma catastrófica. Calcula la raíz grande sin cancelación y luego usa la fórmula de Vieta x1 * x2 = c / a. La última opción da la raíz grande, no la pequeña."
+          }
+        },
+        {
+          "question": {
+            "en": "You add 0.1 to a running total ten million times. Which approach gives a result closest to 1,000,000?",
+            "es": "Sumas 0.1 a un total diez millones de veces. ¿Qué enfoque da el resultado más cercano a 1,000,000?"
+          },
+          "options": {
+            "en": [
+              "A plain `for` loop with `total += 0.1`",
+              "Sorting the values first",
+              "Kahan (compensated) summation or `math.fsum`",
+              "Using `float32` to save memory"
+            ],
+            "es": [
+              "Un ciclo `for` simple con `total += 0.1`",
+              "Ordenar los valores primero",
+              "La suma compensada de Kahan o `math.fsum`",
+              "Usar `float32` para ahorrar memoria"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each `+=` rounds to the ulp of the growing total, so the naive error grows with n. Kahan carries the lost low-order part forward and `fsum` tracks exact partial sums. Sorting does not help when all values are equal.",
+            "es": "Cada `+=` redondea al ulp del total que crece, así que el error ingenuo aumenta con n. Kahan arrastra la parte baja perdida y `fsum` lleva sumas parciales exactas. Ordenar no ayuda cuando todos los valores son iguales."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `x != x` evaluate to in Python?",
+            "es": "¿Qué da `x != x` en Python?"
+          },
+          "options": {
+            "en": [
+              "Always False",
+              "True exactly when x is NaN",
+              "True when x is infinite",
+              "It raises an exception for floats"
+            ],
+            "es": [
+              "Siempre False",
+              "True exactamente cuando x es NaN",
+              "True cuando x es infinito",
+              "Lanza una excepción con flotantes"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "IEEE 754 makes every comparison with NaN false except `!=`, so NaN is the only value not equal to itself. Infinity equals itself. In real code prefer `math.isnan(x)`.",
+            "es": "IEEE 754 hace que toda comparación con NaN sea falsa salvo `!=`, así que NaN es el único valor distinto de sí mismo. Infinito es igual a sí mismo. En código real es mejor `math.isnan(x)`."
+          }
+        }
+      ]
+    },
+    "nc-roots-interp": {
+      "minutes": 120,
+      "prerequisites": [
+        "nc-floats"
+      ],
+      "whyItMatters": {
+        "en": "Most equations that matter in practice have no closed-form solution: the interest rate that makes a loan's payments add up, the angle that lands a projectile on target, the temperature that produces a measured sensor voltage. Root finders solve them numerically, and choosing one is an engineering trade-off between safety (bisection never fails on a sign change) and speed (Newton doubles the number of correct digits each step, when it works). Interpolation answers the companion question: given values at a few points, what happens in between? It powers lookup tables, animation curves, font outlines and the formulas behind numerical integration and ODE solvers in the next modules. You will measure convergence rates instead of memorising them, and see why high-degree polynomials through equally spaced points are a trap and splines are the standard fix.",
+        "es": "La mayoría de las ecuaciones que importan en la práctica no tienen solución cerrada: la tasa de interés que hace cuadrar los pagos de un préstamo, el ángulo que hace caer un proyectil en el blanco, la temperatura que produce el voltaje medido por un sensor. Los buscadores de raíces las resuelven numéricamente, y elegir uno es un compromiso de ingeniería entre seguridad (la bisección nunca falla si hay cambio de signo) y velocidad (Newton duplica la cantidad de dígitos correctos en cada paso, cuando funciona). La interpolación responde la pregunta complementaria: si conozco valores en unos pocos puntos, ¿qué pasa entre ellos? Está detrás de las tablas de consulta, las curvas de animación, los contornos de las fuentes tipográficas y las fórmulas de integración numérica y de los métodos para EDO de los próximos módulos. Vas a medir órdenes de convergencia en lugar de memorizarlos, y a ver por qué los polinomios de grado alto por puntos equiespaciados son una trampa y por qué los splines son la solución estándar."
+      },
+      "objectives": {
+        "en": [
+          "Implement bisection with a tolerance-based stopping rule and predict its iteration count from log2((b - a) / tol).",
+          "Implement Newton's and the secant method and estimate their convergence orders (2 and about 1.618) from computed errors.",
+          "Decide whether a fixed-point iteration x = g(x) converges by checking |g'(x*)| < 1, and rearrange a divergent one.",
+          "Build an interpolating polynomial in Lagrange form and with Newton divided differences, and explain Runge's phenomenon.",
+          "Construct piecewise linear and natural cubic splines and compare their errors with a single high-degree polynomial."
+        ],
+        "es": [
+          "Implementar la bisección con un criterio de parada basado en una tolerancia y predecir su número de iteraciones con log2((b - a) / tol).",
+          "Implementar el método de Newton y el de la secante y estimar sus órdenes de convergencia (2 y cerca de 1.618) a partir de errores calculados.",
+          "Decidir si una iteración de punto fijo x = g(x) converge comprobando |g'(x*)| < 1, y reorganizar una que diverge.",
+          "Construir un polinomio interpolante en forma de Lagrange y con diferencias divididas de Newton, y explicar el fenómeno de Runge.",
+          "Construir splines lineales a trozos y cúbicos naturales y comparar sus errores con los de un único polinomio de grado alto."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Floating-point error, machine epsilon and tolerant comparisons (previous module)",
+          "Derivatives and Newton's method for square roots at the level of Calculus for CS",
+          "Solving a small linear system (Linear Algebra for CS)"
+        ],
+        "es": [
+          "Error de punto flotante, épsilon de máquina y comparaciones con tolerancia (módulo anterior)",
+          "Derivadas y el método de Newton para raíces cuadradas al nivel de Cálculo para computación",
+          "Resolver un sistema lineal pequeño (Álgebra lineal para computación)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Bisection halves the bracket every step: linear convergence with rate 1/2, guaranteed whenever f is continuous and changes sign.",
+          "Newton's method converges quadratically near a simple root but needs f' and a good start; the secant method replaces f' with a difference quotient and converges with order φ ≈ 1.618.",
+          "Fixed-point iteration converges near x* when |g'(x*)| < 1, with error shrinking by about |g'(x*)| per step; it diverges when |g'(x*)| > 1.",
+          "The interpolating polynomial through n + 1 points is unique; Lagrange and Newton forms are two ways to write it, and Newton's form adds points cheaply.",
+          "High-degree interpolation on equally spaced points can oscillate wildly near the ends (Runge); Chebyshev nodes or low-degree splines keep the error small."
+        ],
+        "es": [
+          "La bisección parte el intervalo a la mitad en cada paso: convergencia lineal con razón 1/2, garantizada siempre que f sea continua y cambie de signo.",
+          "El método de Newton converge de forma cuadrática cerca de una raíz simple, pero necesita f' y un buen punto de partida; el de la secante reemplaza f' por un cociente de diferencias y converge con orden φ ≈ 1.618.",
+          "La iteración de punto fijo converge cerca de x* cuando |g'(x*)| < 1, y el error se reduce más o menos en un factor |g'(x*)| por paso; diverge cuando |g'(x*)| > 1.",
+          "El polinomio interpolante por n + 1 puntos es único; las formas de Lagrange y de Newton son dos maneras de escribirlo, y la de Newton permite agregar puntos con poco costo.",
+          "La interpolación de grado alto en puntos equiespaciados puede oscilar mucho cerca de los extremos (Runge); los nodos de Chebyshev o los splines de grado bajo mantienen el error pequeño."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Stopping only when `f(x) == 0`, which may never happen in floating point; stop on a bracket width or step size tolerance plus an iteration cap.",
+          "Starting Newton far from the root or near a point where f'(x) ≈ 0, so the step shoots off or cycles.",
+          "Computing the bisection midpoint as `(a + b) / 2` and comparing signs with `f(a) * f(m) < 0`, where the sum can overflow for huge endpoints and the product can underflow to 0 for tiny values; `a + (b - a) / 2` and comparing the signs separately are safer.",
+          "Adding more equally spaced points to a polynomial interpolant expecting it to get better; past some degree it gets worse."
+        ],
+        "es": [
+          "Detenerse solo cuando `f(x) == 0`, algo que en punto flotante quizás nunca pase; detente con una tolerancia sobre el ancho del intervalo o el tamaño del paso, más un tope de iteraciones.",
+          "Arrancar Newton lejos de la raíz o cerca de un punto donde f'(x) ≈ 0, de modo que el paso sale disparado o entra en un ciclo.",
+          "Calcular el punto medio de la bisección como `(a + b) / 2` y comparar signos con `f(a) * f(m) < 0`, donde la suma puede desbordarse con extremos enormes y el producto puede subdesbordarse a 0 con valores diminutos; `a + (b - a) / 2` y comparar los signos por separado es más seguro.",
+          "Agregar más puntos equiespaciados a un polinomio interpolante esperando que mejore; a partir de cierto grado empeora."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: predict how many bisection steps are needed to find sqrt(2) in [1, 2] to 1e-12, then check.",
+          "Core: run Newton on f(x) = x³ - 2x + 2 from x0 = 0 and explain the cycle you see; find a starting point that works.",
+          "Core: estimate the convergence order of Newton on f(x) = (x - 1)² (a double root) and explain why it is no longer 2.",
+          "Stretch: add a new data point to a Newton divided-difference table without recomputing the old coefficients, and evaluate with Horner-style nesting."
+        ],
+        "es": [
+          "Calentamiento: predice cuántos pasos de bisección hacen falta para hallar sqrt(2) en [1, 2] con 1e-12 y compruébalo.",
+          "Núcleo: ejecuta Newton con f(x) = x³ - 2x + 2 desde x0 = 0 y explica el ciclo que aparece; busca un punto de partida que funcione.",
+          "Núcleo: estima el orden de convergencia de Newton con f(x) = (x - 1)² (una raíz doble) y explica por qué ya no es 2.",
+          "Extensión: agrega un punto nuevo a una tabla de diferencias divididas de Newton sin recalcular los coeficientes anteriores, y evalúa con anidamiento al estilo de Horner."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is bisection guaranteed to converge while Newton's method is not, and what does each need from f?",
+          "For g(x) = cos(x), the fixed point is about 0.739 and |g'(x*)| ≈ 0.67. Roughly how many iterations gain one decimal digit?",
+          "Why does a degree-10 polynomial through 11 equally spaced points of 1/(1 + 25x²) do so badly near x = ±1, and why does a cubic spline not?"
+        ],
+        "es": [
+          "¿Por qué la bisección converge siempre y el método de Newton no, y qué necesita cada uno de f?",
+          "Con g(x) = cos(x), el punto fijo está cerca de 0.739 y |g'(x*)| ≈ 0.67. ¿Cuántas iteraciones hacen falta, más o menos, para ganar un dígito decimal?",
+          "¿Por qué un polinomio de grado 10 por 11 puntos equiespaciados de 1/(1 + 25x²) funciona tan mal cerca de x = ±1, y por qué un spline cúbico no?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Bisection Method",
+            "es": "Método de bisección"
+          },
+          "definition": {
+            "en": "A bracketing root finder: start with [a, b] where f(a) and f(b) have opposite signs, evaluate the midpoint, and keep the half that still contains a sign change. By the intermediate value theorem a root stays inside, and the bracket halves each step.",
+            "es": "Un buscador de raíces por intervalos: parte de [a, b] donde f(a) y f(b) tienen signos opuestos, evalúa el punto medio y quédate con la mitad que todavía tiene un cambio de signo. Por el teorema del valor intermedio la raíz sigue adentro, y el intervalo se reduce a la mitad en cada paso."
+          }
+        },
+        {
+          "term": {
+            "en": "Newton and Secant Methods",
+            "es": "Métodos de Newton y de la secante"
+          },
+          "definition": {
+            "en": "Newton's method follows the tangent line to zero: x_{k+1} = x_k - f(x_k) / f'(x_k), converging quadratically near a simple root. The secant method uses the line through the last two iterates instead of the tangent, needing no derivative, with order about 1.618.",
+            "es": "El método de Newton sigue la recta tangente hasta el cero: x_{k+1} = x_k - f(x_k) / f'(x_k), y converge de forma cuadrática cerca de una raíz simple. El de la secante usa la recta por los dos últimos iterados en lugar de la tangente, no necesita derivada y tiene orden cercano a 1.618."
+          }
+        },
+        {
+          "term": {
+            "en": "Fixed-Point Iteration",
+            "es": "Iteración de punto fijo"
+          },
+          "definition": {
+            "en": "Rewriting f(x) = 0 as x = g(x) and iterating x_{k+1} = g(x_k). It converges to a fixed point x* when g is a contraction near x*, that is |g'(x*)| < 1, and diverges when |g'(x*)| > 1.",
+            "es": "Reescribir f(x) = 0 como x = g(x) e iterar x_{k+1} = g(x_k). Converge a un punto fijo x* cuando g es una contracción cerca de x*, es decir |g'(x*)| < 1, y diverge cuando |g'(x*)| > 1."
+          }
+        },
+        {
+          "term": {
+            "en": "Polynomial Interpolation",
+            "es": "Interpolación polinomial"
+          },
+          "definition": {
+            "en": "Finding the unique polynomial of degree at most n through n + 1 points. It can be written in Lagrange form (a weighted sum of basis polynomials) or Newton form (nested divided differences). With equally spaced high-degree nodes it may oscillate near the ends: Runge's phenomenon.",
+            "es": "Hallar el único polinomio de grado a lo sumo n que pasa por n + 1 puntos. Se puede escribir en forma de Lagrange (una suma ponderada de polinomios base) o en forma de Newton (diferencias divididas anidadas). Con nodos equiespaciados y grado alto puede oscilar cerca de los extremos: el fenómeno de Runge."
+          }
+        },
+        {
+          "term": {
+            "en": "Splines",
+            "es": "Splines"
+          },
+          "definition": {
+            "en": "Piecewise polynomials joined smoothly at the data points (knots). A linear spline connects the dots; a cubic spline uses a cubic on each interval with matching first and second derivatives, and a natural spline sets the second derivative to 0 at both ends.",
+            "es": "Polinomios a trozos unidos de forma suave en los puntos de datos (nodos). Un spline lineal une los puntos con rectas; uno cúbico usa una cúbica en cada intervalo con primeras y segundas derivadas que coinciden, y uno natural fija la segunda derivada en 0 en ambos extremos."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Jeffrey Chasnov, Numerical Methods for Engineers (free lecture notes, HKUST)",
+            "es": "Jeffrey Chasnov, Numerical Methods for Engineers (apuntes gratuitos de HKUST, en inglés)"
+          },
+          "url": "https://www.math.hkust.edu.hk/~machas/numerical-methods-for-engineers.pdf"
+        },
+        {
+          "label": {
+            "en": "Trefethen, Six Myths of Polynomial Interpolation and Quadrature",
+            "es": "Trefethen, Six Myths of Polynomial Interpolation and Quadrature (en inglés)"
+          },
+          "url": "https://people.maths.ox.ac.uk/trefethen/mythspaper.pdf"
+        },
+        {
+          "label": {
+            "en": "SciPy docs: scipy.optimize root finding (brentq, newton) for comparison",
+            "es": "Documentación de SciPy: búsqueda de raíces con scipy.optimize (brentq, newton), para comparar"
+          },
+          "url": "https://docs.scipy.org/doc/scipy/reference/optimize.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Bisection starts on [0, 1]. How many iterations guarantee a bracket narrower than 1e-6?",
+            "es": "La bisección arranca en [0, 1]. ¿Cuántas iteraciones garantizan un intervalo de ancho menor que 1e-6?"
+          },
+          "options": {
+            "en": [
+              "6",
+              "20",
+              "1,000,000",
+              "It depends on f"
+            ],
+            "es": [
+              "6",
+              "20",
+              "1,000,000",
+              "Depende de f"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each step halves the width, so we need 2^-k < 1e-6, k > log2(1e6) ≈ 19.9, so 20 steps. Unlike Newton, the count does not depend on f at all.",
+            "es": "Cada paso reduce el ancho a la mitad, así que necesitamos 2^-k < 1e-6, k > log2(1e6) ≈ 19.9, es decir 20 pasos. A diferencia de Newton, la cantidad no depende de f en absoluto."
+          }
+        },
+        {
+          "question": {
+            "en": "Near a simple root, Newton's errors go 1e-2, 1e-4, ... What is the next error, roughly?",
+            "es": "Cerca de una raíz simple, los errores de Newton son 1e-2, 1e-4, ... ¿Cuál es el siguiente error, aproximadamente?"
+          },
+          "options": {
+            "en": [
+              "1e-5",
+              "1e-6",
+              "1e-8",
+              "5e-5"
+            ],
+            "es": [
+              "1e-5",
+              "1e-6",
+              "1e-8",
+              "5e-5"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Quadratic convergence means e_{k+1} ≈ C e_k², so the number of correct digits doubles: 2, 4, 8. 1e-6 would be linear-looking progress.",
+            "es": "La convergencia cuadrática significa e_{k+1} ≈ C e_k², así que la cantidad de dígitos correctos se duplica: 2, 4, 8. 1e-6 sería un avance de tipo lineal."
+          }
+        },
+        {
+          "question": {
+            "en": "Why might you prefer the secant method over Newton's method even though its order is lower?",
+            "es": "¿Por qué podrías preferir el método de la secante al de Newton aunque su orden sea menor?"
+          },
+          "options": {
+            "en": [
+              "It is guaranteed to converge",
+              "It needs no derivative and only one new function evaluation per step",
+              "It works without a starting point",
+              "It converges cubically"
+            ],
+            "es": [
+              "Siempre converge",
+              "No necesita derivada y solo hace una evaluación nueva de la función por paso",
+              "Funciona sin punto de partida",
+              "Converge de forma cúbica"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Newton costs f and f' per step; secant costs one f. Per function evaluation, secant (order 1.618 per eval) often beats Newton (order sqrt(2) ≈ 1.41 per eval when f' costs as much as f). Neither is guaranteed.",
+            "es": "Newton cuesta f y f' por paso; la secante cuesta una f. Por evaluación de la función, la secante (orden 1.618 por evaluación) suele ganarle a Newton (orden sqrt(2) ≈ 1.41 por evaluación cuando f' cuesta lo mismo que f). Ninguno tiene garantía."
+          }
+        },
+        {
+          "question": {
+            "en": "To solve x² - 2 = 0, which fixed-point form converges near sqrt(2)?",
+            "es": "Para resolver x² - 2 = 0, ¿qué forma de punto fijo converge cerca de sqrt(2)?"
+          },
+          "options": {
+            "en": [
+              "x = x² + x - 2",
+              "x = 2 / x",
+              "x = (x + 2 / x) / 2",
+              "x = x² - 2"
+            ],
+            "es": [
+              "x = x² + x - 2",
+              "x = 2 / x",
+              "x = (x + 2 / x) / 2",
+              "x = x² - 2"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "g(x) = (x + 2/x)/2 has g'(sqrt 2) = 0, so it converges (quadratically: it is Newton's method). x = 2/x has |g'| = 1 and oscillates; x² + x - 2 has |g'| ≈ 3.8 and diverges.",
+            "es": "g(x) = (x + 2/x)/2 tiene g'(sqrt 2) = 0, así que converge (de forma cuadrática: es el método de Newton). x = 2/x tiene |g'| = 1 y oscila; x² + x - 2 tiene |g'| ≈ 3.8 y diverge."
+          }
+        },
+        {
+          "question": {
+            "en": "What is Runge's phenomenon?",
+            "es": "¿Qué es el fenómeno de Runge?"
+          },
+          "options": {
+            "en": [
+              "Rounding error when evaluating polynomials",
+              "Large oscillations near the interval ends when interpolating with high-degree polynomials on equally spaced points",
+              "The failure of Newton's method at double roots",
+              "Splines not matching second derivatives"
+            ],
+            "es": [
+              "El error de redondeo al evaluar polinomios",
+              "Grandes oscilaciones cerca de los extremos del intervalo al interpolar con polinomios de grado alto en puntos equiespaciados",
+              "La falla del método de Newton en raíces dobles",
+              "Splines cuyas segundas derivadas no coinciden"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "For 1/(1 + 25x²) on [-1, 1], equally spaced interpolants diverge near the ends as the degree grows. It is a property of the nodes, not of rounding; Chebyshev nodes fix it.",
+            "es": "Para 1/(1 + 25x²) en [-1, 1], los interpolantes con nodos equiespaciados divergen cerca de los extremos al crecer el grado. Es una propiedad de los nodos, no del redondeo; los nodos de Chebyshev lo corrigen."
+          }
+        },
+        {
+          "question": {
+            "en": "What extra condition makes a cubic spline 'natural'?",
+            "es": "¿Qué condición adicional hace que un spline cúbico sea 'natural'?"
+          },
+          "options": {
+            "en": [
+              "The first derivative is 0 at both ends",
+              "The second derivative is 0 at both ends",
+              "It passes through the midpoints",
+              "All cubics have the same leading coefficient"
+            ],
+            "es": [
+              "La primera derivada es 0 en ambos extremos",
+              "La segunda derivada es 0 en ambos extremos",
+              "Pasa por los puntos medios",
+              "Todas las cúbicas tienen el mismo coeficiente principal"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Matching values, slopes and curvature at interior knots leaves two free conditions; the natural spline sets S'' = 0 at both ends (like a thin flexible ruler). Fixing the end slopes instead gives a clamped spline.",
+            "es": "Hacer coincidir valores, pendientes y curvaturas en los nodos interiores deja dos condiciones libres; el spline natural fija S'' = 0 en ambos extremos (como una regla delgada y flexible). Fijar las pendientes en los extremos da un spline sujeto."
+          }
+        }
+      ]
+    },
+    "nc-linear": {
+      "minutes": 125,
+      "prerequisites": [
+        "nc-roots-interp"
+      ],
+      "whyItMatters": {
+        "en": "Linear systems are the inner loop of scientific computing: finite-element models of bridges, circuit simulators, the normal equations of regression, Newton's method in many dimensions, and the implicit ODE solvers of the next module all reduce to solving Ax = b, often millions of times. Linear Algebra for CS taught elimination as exact arithmetic on small integers. In floating point the same algorithm can return garbage unless it pivots, a nearly singular matrix can turn a 1e-16 rounding error into a 100% wrong answer, and for large sparse systems elimination is replaced by iterations that never form the factors at all. This module teaches the habits behind `numpy.linalg.solve` and `lstsq`: pivot, factor once, check the condition number, and prefer orthogonal transformations for least squares.",
+        "es": "Los sistemas lineales son el ciclo interno del cómputo científico: los modelos de elementos finitos de puentes, los simuladores de circuitos, las ecuaciones normales de la regresión, el método de Newton en varias dimensiones y los métodos implícitos para EDO del próximo módulo se reducen a resolver Ax = b, muchas veces millones de veces. Álgebra lineal para computación enseñó la eliminación como aritmética exacta con enteros pequeños. En punto flotante el mismo algoritmo puede devolver basura si no pivotea, una matriz casi singular puede convertir un error de redondeo de 1e-16 en una respuesta 100 % equivocada, y en sistemas grandes y dispersos la eliminación se reemplaza por iteraciones que nunca forman los factores. Este módulo enseña los hábitos que hay detrás de `numpy.linalg.solve` y `lstsq`: pivotear, factorizar una vez, revisar el número de condición y preferir transformaciones ortogonales para los mínimos cuadrados."
+      },
+      "objectives": {
+        "en": [
+          "Implement Gaussian elimination with partial pivoting and explain how a small pivot amplifies rounding error.",
+          "Factor PA = LU once and reuse it to solve several right-hand sides in O(n²) each.",
+          "Compute the condition number κ(A) = ||A|| ||A⁻¹|| and use it to bound the relative error of a computed solution.",
+          "Implement Jacobi and Gauss-Seidel iteration, predict convergence from diagonal dominance and compare iteration counts.",
+          "Solve least-squares problems with a QR factorisation and explain why modified Gram-Schmidt keeps orthogonality better than classical."
+        ],
+        "es": [
+          "Implementar la eliminación gaussiana con pivoteo parcial y explicar cómo un pivote pequeño amplifica el error de redondeo.",
+          "Factorizar PA = LU una vez y reutilizarla para resolver varios lados derechos en O(n²) cada uno.",
+          "Calcular el número de condición κ(A) = ||A|| ||A⁻¹|| y usarlo para acotar el error relativo de una solución calculada.",
+          "Implementar las iteraciones de Jacobi y de Gauss-Seidel, predecir la convergencia a partir de la dominancia diagonal y comparar la cantidad de iteraciones.",
+          "Resolver problemas de mínimos cuadrados con una factorización QR y explicar por qué Gram-Schmidt modificado conserva mejor la ortogonalidad que el clásico."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Gaussian elimination, rank and least squares by the normal equations (Linear Algebra for CS)",
+          "Rounding error, machine epsilon and cancellation (Floating-Point Numbers module)",
+          "Fixed-point iteration and convergence rates (previous module)"
+        ],
+        "es": [
+          "Eliminación gaussiana, rango y mínimos cuadrados con las ecuaciones normales (Álgebra lineal para computación)",
+          "Error de redondeo, épsilon de máquina y cancelación (módulo de números de punto flotante)",
+          "Iteración de punto fijo y órdenes de convergencia (módulo anterior)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Partial pivoting swaps the row with the largest |entry| into the pivot position, keeping every multiplier |l_ij| <= 1 and making elimination backward stable in practice.",
+          "LU costs about (2/3)n³ flops once; each additional solve with the factors costs only about 2n². Never compute A⁻¹ just to solve a system.",
+          "The relative error of a solution can be as large as κ(A) times the relative error in the data: lose about log10(κ) digits. Hilbert matrices reach κ ≈ 1e13 at n = 10.",
+          "Jacobi and Gauss-Seidel converge for strictly diagonally dominant matrices; Gauss-Seidel uses new values immediately and usually needs about half as many sweeps.",
+          "Least squares via QR avoids squaring the condition number as the normal equations do; modified Gram-Schmidt (or Householder) keeps Q orthogonal where classical Gram-Schmidt fails."
+        ],
+        "es": [
+          "El pivoteo parcial intercambia la fila con el mayor |valor| a la posición del pivote, mantiene todos los multiplicadores |l_ij| <= 1 y vuelve la eliminación estable hacia atrás en la práctica.",
+          "LU cuesta unos (2/3)n³ flops una sola vez; cada resolución adicional con los factores cuesta apenas unos 2n². Nunca calcules A⁻¹ solo para resolver un sistema.",
+          "El error relativo de una solución puede ser hasta κ(A) veces el error relativo de los datos: se pierden unos log10(κ) dígitos. Las matrices de Hilbert llegan a κ ≈ 1e13 con n = 10.",
+          "Jacobi y Gauss-Seidel convergen con matrices estrictamente diagonal dominantes; Gauss-Seidel usa los valores nuevos de inmediato y suele necesitar más o menos la mitad de barridos.",
+          "Los mínimos cuadrados con QR evitan elevar al cuadrado el número de condición, como hacen las ecuaciones normales; Gram-Schmidt modificado (o Householder) mantiene Q ortogonal donde el clásico falla."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Eliminating without pivoting because the textbook example worked; a zero or tiny pivot appears in real matrices all the time.",
+          "Trusting a small residual ||b - Ax|| as proof of an accurate x; for ill-conditioned A a tiny residual can hide a large error.",
+          "Running Jacobi on a matrix that is not diagonally dominant (or reordering the equations badly) and watching it diverge.",
+          "Solving least squares with the normal equations AᵀAx = Aᵀb on nearly collinear data, which squares κ and loses twice as many digits."
+        ],
+        "es": [
+          "Eliminar sin pivotear porque el ejemplo del libro funcionó; los pivotes nulos o diminutos aparecen todo el tiempo en matrices reales.",
+          "Confiar en un residuo pequeño ||b - Ax|| como prueba de que x es preciso; con A mal condicionada un residuo diminuto puede esconder un error grande.",
+          "Ejecutar Jacobi con una matriz que no es diagonal dominante (u ordenar mal las ecuaciones) y verla diverger.",
+          "Resolver mínimos cuadrados con las ecuaciones normales AᵀAx = Aᵀb con datos casi colineales, lo que eleva κ al cuadrado y pierde el doble de dígitos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: solve [[1e-17, 1], [1, 1]] x = [1, 2] by hand with and without swapping rows, keeping 16 significant digits.",
+          "Core: count the floating-point operations of your LU and of one forward/back substitution for n = 10, 20, 40 and confirm the n³ and n² growth.",
+          "Core: perturb b of a Hilbert system by 1e-10 in one entry and measure how much x changes; compare with κ x 1e-10.",
+          "Stretch: implement successive over-relaxation (SOR) on top of Gauss-Seidel and find the best ω for the 1D heat matrix."
+        ],
+        "es": [
+          "Calentamiento: resuelve a mano [[1e-17, 1], [1, 1]] x = [1, 2] con y sin intercambiar filas, conservando 16 cifras significativas.",
+          "Núcleo: cuenta las operaciones de punto flotante de tu LU y de una sustitución hacia adelante y hacia atrás para n = 10, 20, 40 y confirma el crecimiento n³ y n².",
+          "Núcleo: perturba en 1e-10 una entrada de b en un sistema de Hilbert y mide cuánto cambia x; compáralo con κ x 1e-10.",
+          "Extensión: implementa la sobrerrelajación sucesiva (SOR) a partir de Gauss-Seidel y encuentra el mejor ω para la matriz del calor en 1D."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In elimination without pivoting on [[1e-17, 1], [1, 1]], where exactly is information lost?",
+          "You need to solve Ax = b for 100 different b vectors. Why is LU better than calling a full elimination 100 times, and better than computing A⁻¹?",
+          "A solver reports a residual of 1e-15 for a system with κ(A) = 1e12. What can you say about the error in x?"
+        ],
+        "es": [
+          "En la eliminación sin pivoteo sobre [[1e-17, 1], [1, 1]], ¿dónde exactamente se pierde información?",
+          "Necesitas resolver Ax = b para 100 vectores b distintos. ¿Por qué LU es mejor que llamar 100 veces a una eliminación completa, y mejor que calcular A⁻¹?",
+          "Un solucionador informa un residuo de 1e-15 para un sistema con κ(A) = 1e12. ¿Qué puedes decir del error en x?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Gaussian Elimination with Pivoting",
+            "es": "Eliminación gaussiana con pivoteo"
+          },
+          "definition": {
+            "en": "Elimination that, before each step, swaps rows so the entry of largest absolute value in the current column becomes the pivot (partial pivoting). It avoids division by zero and keeps multipliers at most 1 in size, which controls the growth of rounding errors.",
+            "es": "Una eliminación que, antes de cada paso, intercambia filas para que el elemento de mayor valor absoluto en la columna actual sea el pivote (pivoteo parcial). Evita dividir entre cero y mantiene los multiplicadores con tamaño a lo sumo 1, lo que controla el crecimiento de los errores de redondeo."
+          }
+        },
+        {
+          "term": {
+            "en": "LU Decomposition",
+            "es": "Descomposición LU"
+          },
+          "definition": {
+            "en": "Writing PA = LU with P a permutation, L unit lower triangular (the elimination multipliers) and U upper triangular. Once computed, Ax = b is solved by forward substitution Ly = Pb and back substitution Ux = y.",
+            "es": "Escribir PA = LU con P una permutación, L triangular inferior con unos en la diagonal (los multiplicadores de la eliminación) y U triangular superior. Una vez calculada, Ax = b se resuelve con sustitución hacia adelante Ly = Pb y sustitución hacia atrás Ux = y."
+          }
+        },
+        {
+          "term": {
+            "en": "Condition Numbers",
+            "es": "Números de condición"
+          },
+          "definition": {
+            "en": "κ(A) = ||A|| ||A⁻¹|| measures how much relative changes in b (or A) can be amplified in the solution x. A well-conditioned matrix has κ near 1; with κ ≈ 10^k you can expect to lose about k decimal digits.",
+            "es": "κ(A) = ||A|| ||A⁻¹|| mide cuánto pueden amplificarse en la solución x los cambios relativos en b (o en A). Una matriz bien condicionada tiene κ cercano a 1; con κ ≈ 10^k es de esperar que se pierdan unos k dígitos decimales."
+          }
+        },
+        {
+          "term": {
+            "en": "Iterative Methods",
+            "es": "Métodos iterativos"
+          },
+          "definition": {
+            "en": "Methods that improve a guess x repeatedly instead of factoring A. Jacobi updates every component from the previous iterate; Gauss-Seidel uses each new component as soon as it is computed. Both converge for strictly diagonally dominant matrices and suit large sparse systems.",
+            "es": "Métodos que mejoran repetidamente una aproximación x en lugar de factorizar A. Jacobi actualiza cada componente a partir del iterado anterior; Gauss-Seidel usa cada componente nuevo apenas se calcula. Ambos convergen con matrices estrictamente diagonal dominantes y sirven para sistemas grandes y dispersos."
+          }
+        },
+        {
+          "term": {
+            "en": "Least Squares and QR",
+            "es": "Mínimos cuadrados y QR"
+          },
+          "definition": {
+            "en": "For an overdetermined system, least squares minimises ||Ax - b||. Factoring A = QR with orthonormal columns in Q turns it into the triangular system Rx = Qᵀb, avoiding the normal equations. Gram-Schmidt builds Q; the modified version is far more stable than the classical one.",
+            "es": "En un sistema sobredeterminado, los mínimos cuadrados minimizan ||Ax - b||. Factorizar A = QR con columnas ortonormales en Q lo convierte en el sistema triangular Rx = Qᵀb y evita las ecuaciones normales. Gram-Schmidt construye Q; la versión modificada es mucho más estable que la clásica."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Trefethen & Bau, Numerical Linear Algebra (lecture list and notes, SIAM)",
+            "es": "Trefethen y Bau, Numerical Linear Algebra (lista de lecciones, SIAM, en inglés)"
+          },
+          "url": "https://people.maths.ox.ac.uk/trefethen/text.html"
+        },
+        {
+          "label": {
+            "en": "MIT OCW 18.06 Linear Algebra (Gilbert Strang)",
+            "es": "MIT OCW 18.06 Álgebra lineal (Gilbert Strang, en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+        },
+        {
+          "label": {
+            "en": "NumPy docs: numpy.linalg (solve, lstsq, cond, qr)",
+            "es": "Documentación de NumPy: numpy.linalg (solve, lstsq, cond, qr)"
+          },
+          "url": "https://numpy.org/doc/stable/reference/routines.linalg.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does partial pivoting do at step k of elimination?",
+            "es": "¿Qué hace el pivoteo parcial en el paso k de la eliminación?"
+          },
+          "options": {
+            "en": [
+              "Scales row k so the pivot is 1",
+              "Swaps in the row (at or below k) with the largest absolute value in column k",
+              "Swaps both rows and columns to find the largest entry in the whole remaining matrix",
+              "Skips columns whose pivot is zero"
+            ],
+            "es": [
+              "Escala la fila k para que el pivote sea 1",
+              "Trae la fila (en k o debajo) con el mayor valor absoluto en la columna k",
+              "Intercambia filas y columnas para hallar el mayor elemento de toda la matriz restante",
+              "Salta las columnas cuyo pivote es cero"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Partial pivoting searches only the current column. Searching the whole submatrix is complete pivoting, which is more expensive and rarely needed. Scaling to 1 does not reduce error growth.",
+            "es": "El pivoteo parcial busca solo en la columna actual. Buscar en toda la submatriz es pivoteo completo, que es más caro y casi nunca hace falta. Escalar a 1 no reduce el crecimiento del error."
+          }
+        },
+        {
+          "question": {
+            "en": "After factoring a 1000 x 1000 matrix once with LU, roughly how much does each extra solve cost compared with the factorisation?",
+            "es": "Después de factorizar una vez una matriz de 1000 x 1000 con LU, ¿cuánto cuesta aproximadamente cada resolución adicional comparada con la factorización?"
+          },
+          "options": {
+            "en": [
+              "The same",
+              "About half",
+              "About 1/300 (2n² versus 2n³/3)",
+              "Nothing: the answer is stored"
+            ],
+            "es": [
+              "Lo mismo",
+              "Más o menos la mitad",
+              "Alrededor de 1/300 (2n² frente a 2n³/3)",
+              "Nada: la respuesta queda guardada"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Forward and back substitution cost about 2n² = 2e6 flops, versus about 6.7e8 for the factorisation, a ratio of n/3 ≈ 333.",
+            "es": "Las sustituciones hacia adelante y hacia atrás cuestan unos 2n² = 2e6 flops, frente a unos 6.7e8 de la factorización: una razón de n/3 ≈ 333."
+          }
+        },
+        {
+          "question": {
+            "en": "A system has κ(A) ≈ 1e10 and the data are accurate to about 1e-16. How many correct significant digits can you expect in x?",
+            "es": "Un sistema tiene κ(A) ≈ 1e10 y los datos tienen una precisión de unos 1e-16. ¿Cuántas cifras significativas correctas puedes esperar en x?"
+          },
+          "options": {
+            "en": [
+              "16",
+              "About 6",
+              "About 10",
+              "None"
+            ],
+            "es": [
+              "16",
+              "Unas 6",
+              "Unas 10",
+              "Ninguna"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Relative error ≲ κ x 1e-16 = 1e-6, so about 6 correct digits: you lose log10(κ) = 10 of the 16.",
+            "es": "Error relativo ≲ κ x 1e-16 = 1e-6, así que unas 6 cifras correctas: se pierden log10(κ) = 10 de las 16."
+          }
+        },
+        {
+          "question": {
+            "en": "Which condition guarantees that Jacobi iteration converges from any starting vector?",
+            "es": "¿Qué condición garantiza que la iteración de Jacobi converja desde cualquier vector inicial?"
+          },
+          "options": {
+            "en": [
+              "A is symmetric",
+              "A is strictly diagonally dominant by rows",
+              "det(A) > 1",
+              "A has no zero entries"
+            ],
+            "es": [
+              "A es simétrica",
+              "A es estrictamente diagonal dominante por filas",
+              "det(A) > 1",
+              "A no tiene elementos nulos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Strict diagonal dominance (|a_ii| > sum of |a_ij| over j != i) makes the iteration matrix a contraction. Symmetry alone is not enough for Jacobi (though symmetric positive definite suffices for Gauss-Seidel).",
+            "es": "La dominancia diagonal estricta (|a_ii| > suma de |a_ij| con j != i) convierte la matriz de iteración en una contracción. La simetría sola no alcanza para Jacobi (aunque ser simétrica definida positiva sí basta para Gauss-Seidel)."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is QR preferred over the normal equations for least squares on ill-conditioned data?",
+            "es": "¿Por qué se prefiere QR a las ecuaciones normales para mínimos cuadrados con datos mal condicionados?"
+          },
+          "options": {
+            "en": [
+              "QR is always faster",
+              "Forming AᵀA squares the condition number; QR works with κ(A) itself",
+              "The normal equations give a different answer in exact arithmetic",
+              "QR does not need floating point"
+            ],
+            "es": [
+              "QR siempre es más rápido",
+              "Formar AᵀA eleva al cuadrado el número de condición; QR trabaja con κ(A) directamente",
+              "Las ecuaciones normales dan otra respuesta en aritmética exacta",
+              "QR no necesita punto flotante"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "κ(AᵀA) = κ(A)², so a problem with κ = 1e8 becomes hopeless (1e16) through the normal equations. In exact arithmetic both give the same solution; QR is actually somewhat more expensive.",
+            "es": "κ(AᵀA) = κ(A)², así que un problema con κ = 1e8 se vuelve imposible (1e16) con las ecuaciones normales. En aritmética exacta ambos dan la misma solución; QR de hecho es algo más caro."
+          }
+        },
+        {
+          "question": {
+            "en": "Classical and modified Gram-Schmidt differ in what?",
+            "es": "¿En qué se diferencian Gram-Schmidt clásico y modificado?"
+          },
+          "options": {
+            "en": [
+              "Modified uses complex numbers",
+              "Modified subtracts each projection from the already-updated vector, one at a time, instead of projecting the original vector onto all previous q's",
+              "Classical normalises, modified does not",
+              "They give different results in exact arithmetic"
+            ],
+            "es": [
+              "El modificado usa números complejos",
+              "El modificado resta cada proyección del vector ya actualizado, una a la vez, en lugar de proyectar el vector original sobre todos los q anteriores",
+              "El clásico normaliza y el modificado no",
+              "Dan resultados distintos en aritmética exacta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Both are identical in exact arithmetic. In floating point, MGS removes components from the partially orthogonalised vector, so errors in earlier q's are corrected as it goes; CGS can lose orthogonality completely on nearly dependent columns.",
+            "es": "Ambos son idénticos en aritmética exacta. En punto flotante, MGS quita componentes del vector parcialmente ortogonalizado, así que corrige sobre la marcha los errores de los q anteriores; CGS puede perder la ortogonalidad por completo con columnas casi dependientes."
+          }
+        }
+      ]
+    },
+    "nc-calculus-odes": {
+      "minutes": 125,
+      "prerequisites": [
+        "nc-linear"
+      ],
+      "whyItMatters": {
+        "en": "Physics engines, weather models, epidemiological forecasts, circuit simulators and the training curves of neural ODEs all integrate differential equations step by step, and most integrals in probability, graphics and engineering have no antiderivative you could write down. Calculus for CS introduced finite differences, the trapezoid and Simpson rules and Euler steps; this module asks the professional questions. How small should h be, given that rounding error grows as truncation error shrinks? How does a library decide where to spend its function evaluations? Why does Monte Carlo win in high dimensions despite converging slowly? Why does a fourth-order method beat a first-order one by a factor of a million at the same cost, and why can a perfectly accurate method still explode on a stiff problem unless it is implicit? These are the trade-offs behind `scipy.integrate`, game physics and every simulation you will trust.",
+        "es": "Los motores de física, los modelos del clima, los pronósticos epidemiológicos, los simuladores de circuitos y las curvas de entrenamiento de las EDO neuronales integran ecuaciones diferenciales paso a paso, y la mayoría de las integrales en probabilidad, gráficos e ingeniería no tienen una antiderivada que puedas escribir. Cálculo para computación presentó las diferencias finitas, las reglas del trapecio y de Simpson y los pasos de Euler; este módulo hace las preguntas profesionales. ¿Qué tan pequeño debe ser h, si el error de redondeo crece cuando el de truncamiento baja? ¿Cómo decide una biblioteca dónde gastar sus evaluaciones de la función? ¿Por qué Monte Carlo gana en dimensiones altas aunque converja lento? ¿Por qué un método de cuarto orden le gana a uno de primer orden por un factor de un millón con el mismo costo, y por qué un método perfectamente preciso puede explotar en un problema rígido si no es implícito? Esos son los compromisos que hay detrás de `scipy.integrate`, de la física de los videojuegos y de cada simulación en la que vas a confiar."
+      },
+      "objectives": {
+        "en": [
+          "Model the total error of a finite difference as truncation plus rounding and choose a near-optimal step size (about sqrt(eps) or eps^(1/3)).",
+          "Implement adaptive Simpson quadrature and Gauss-Legendre rules and compare accuracy per function evaluation.",
+          "Estimate integrals with seeded Monte Carlo sampling and verify the 1/sqrt(n) error law and its standard-error estimate.",
+          "Implement explicit Euler and classical RK4 for systems of ODEs and measure their orders (1 and 4) from errors at several step sizes.",
+          "Explain absolute stability, recognise a stiff problem and show implicit (backward) Euler staying stable where explicit Euler diverges."
+        ],
+        "es": [
+          "Modelar el error total de una diferencia finita como truncamiento más redondeo y elegir un tamaño de paso casi óptimo (cerca de sqrt(eps) o eps^(1/3)).",
+          "Implementar la cuadratura adaptativa de Simpson y las reglas de Gauss-Legendre y comparar la precisión por evaluación de la función.",
+          "Estimar integrales con muestreo de Monte Carlo con semilla y comprobar la ley de error 1/sqrt(n) y su estimación del error estándar.",
+          "Implementar Euler explícito y el RK4 clásico para sistemas de EDO y medir sus órdenes (1 y 4) a partir de los errores con varios tamaños de paso.",
+          "Explicar la estabilidad absoluta, reconocer un problema rígido y mostrar que Euler implícito (hacia atrás) se mantiene estable donde Euler explícito diverge."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Derivatives, integrals, Riemann sums and Simpson's rule (Calculus for CS)",
+          "Rounding error and machine epsilon (Floating-Point Numbers module)",
+          "Convergence order and fixed-point stability (Root Finding and Interpolation module)"
+        ],
+        "es": [
+          "Derivadas, integrales, sumas de Riemann y regla de Simpson (Cálculo para computación)",
+          "Error de redondeo y épsilon de máquina (módulo de números de punto flotante)",
+          "Orden de convergencia y estabilidad de puntos fijos (módulo de búsqueda de raíces e interpolación)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Forward differences have truncation error O(h) and rounding error about eps/h, so the best h is near sqrt(eps) ≈ 1e-8; central differences (O(h²)) do best near eps^(1/3) ≈ 1e-5.",
+          "Adaptive quadrature spends evaluations where the integrand is hard, using the difference between a coarse and a refined estimate as its error indicator.",
+          "An n-point Gauss-Legendre rule is exact for polynomials up to degree 2n - 1, far more than Newton-Cotes rules with the same number of points.",
+          "Monte Carlo error falls like σ/sqrt(n) in any dimension: 100 times more samples for one more digit, but no curse of dimensionality.",
+          "Euler's global error is O(h) and RK4's is O(h⁴); explicit methods are stable only when hλ lies in a bounded region, so stiff problems (large negative λ) need implicit methods."
+        ],
+        "es": [
+          "Las diferencias hacia adelante tienen error de truncamiento O(h) y error de redondeo cercano a eps/h, así que el mejor h está cerca de sqrt(eps) ≈ 1e-8; las centrales (O(h²)) funcionan mejor cerca de eps^(1/3) ≈ 1e-5.",
+          "La cuadratura adaptativa gasta evaluaciones donde el integrando es difícil, usando la diferencia entre una estimación gruesa y una refinada como indicador de error.",
+          "Una regla de Gauss-Legendre de n puntos es exacta para polinomios de hasta grado 2n - 1, mucho más que las reglas de Newton-Cotes con la misma cantidad de puntos.",
+          "El error de Monte Carlo baja como σ/sqrt(n) en cualquier dimensión: 100 veces más muestras por cada dígito adicional, pero sin maldición de la dimensionalidad.",
+          "El error global de Euler es O(h) y el de RK4 es O(h⁴); los métodos explícitos son estables solo cuando hλ cae en una región acotada, así que los problemas rígidos (λ grande y negativo) necesitan métodos implícitos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Choosing h = 1e-15 for a finite difference \"to be accurate\"; rounding error dominates and the result can be completely wrong.",
+          "Comparing quadrature rules by number of subintervals instead of number of function evaluations, which is the real cost.",
+          "Using an unseeded random generator in Monte Carlo code and getting results that cannot be reproduced or tested.",
+          "Assuming a smaller step always fixes an ODE solver: for stiff problems explicit methods need absurdly small steps just to stay stable."
+        ],
+        "es": [
+          "Elegir h = 1e-15 en una diferencia finita \"para ser preciso\"; domina el error de redondeo y el resultado puede ser completamente erróneo.",
+          "Comparar reglas de cuadratura por la cantidad de subintervalos en lugar de por la cantidad de evaluaciones de la función, que es el costo real.",
+          "Usar un generador aleatorio sin semilla en código de Monte Carlo y obtener resultados que no se pueden reproducir ni probar.",
+          "Suponer que un paso más pequeño siempre arregla un método para EDO: en problemas rígidos los métodos explícitos necesitan pasos absurdamente pequeños solo para mantenerse estables."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: predict the best h for a second-derivative finite difference (error h² plus eps/h²), then verify on f(x) = 1/(1 + x²).",
+          "Core: add a counter of function evaluations to adaptive Simpson and compare it with fixed composite Simpson reaching the same tolerance on sqrt(x) over [0, 1].",
+          "Core: integrate the volume of a 6-dimensional unit ball by Monte Carlo and compare with the exact value π³/6.",
+          "Stretch: implement RK4 for the pendulum θ'' = -sin θ and check energy conservation over 1000 periods; compare with a symplectic (semi-implicit) Euler method."
+        ],
+        "es": [
+          "Calentamiento: predice el mejor h para una diferencia finita de la segunda derivada (error h² más eps/h²) y compruébalo con f(x) = 1/(1 + x²).",
+          "Núcleo: agrega un contador de evaluaciones de la función a Simpson adaptativo y compáralo con Simpson compuesto fijo que alcance la misma tolerancia con sqrt(x) en [0, 1].",
+          "Núcleo: integra por Monte Carlo el volumen de la bola unitaria de 6 dimensiones y compáralo con el valor exacto π³/6.",
+          "Extensión: implementa RK4 para el péndulo θ'' = -sin θ y revisa la conservación de la energía durante 1000 periodos; compáralo con un método de Euler simpléctico (semiimplícito)."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does the error of a forward difference first decrease and then increase as h shrinks, and where is the minimum roughly?",
+          "Monte Carlo with 10,000 samples gives an error of about 0.01. How many samples do you need for 0.001, and why is that still attractive for a 20-dimensional integral?",
+          "For y' = -1000 y, explicit Euler with h = 0.01 explodes although the true solution decays to 0. Why, and what does backward Euler do differently?"
+        ],
+        "es": [
+          "¿Por qué el error de una diferencia hacia adelante primero baja y luego sube a medida que h se achica, y dónde está el mínimo más o menos?",
+          "Monte Carlo con 10,000 muestras da un error de unos 0.01. ¿Cuántas muestras necesitas para 0.001 y por qué igual resulta atractivo para una integral de 20 dimensiones?",
+          "Para y' = -1000 y, Euler explícito con h = 0.01 explota aunque la solución verdadera decae a 0. ¿Por qué, y qué hace distinto Euler hacia atrás?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Numerical Differentiation Error",
+            "es": "Error de la derivación numérica"
+          },
+          "definition": {
+            "en": "The error of a finite-difference derivative is the sum of truncation error, from cutting the Taylor series (about C h^p), and rounding error, from subtracting nearly equal function values (about eps |f| / h). Their sum is minimised at an intermediate step size.",
+            "es": "El error de una derivada por diferencias finitas es la suma del error de truncamiento, por cortar la serie de Taylor (unos C h^p), y del error de redondeo, por restar valores casi iguales de la función (unos eps |f| / h). Su suma se minimiza con un tamaño de paso intermedio."
+          }
+        },
+        {
+          "term": {
+            "en": "Adaptive and Gaussian Quadrature",
+            "es": "Cuadratura adaptativa y gaussiana"
+          },
+          "definition": {
+            "en": "Adaptive quadrature recursively splits only the subintervals where a local error estimate exceeds the tolerance. Gaussian quadrature chooses both nodes and weights optimally, so n points integrate polynomials of degree up to 2n - 1 exactly.",
+            "es": "La cuadratura adaptativa divide de forma recursiva solo los subintervalos donde una estimación local del error supera la tolerancia. La cuadratura gaussiana elige de forma óptima tanto los nodos como los pesos, así que n puntos integran exactamente polinomios de hasta grado 2n - 1."
+          }
+        },
+        {
+          "term": {
+            "en": "Monte Carlo Integration",
+            "es": "Integración de Monte Carlo"
+          },
+          "definition": {
+            "en": "Estimating an integral as the average of f at random sample points times the volume of the region. By the central limit theorem the error is about σ/sqrt(n), independent of dimension, and can be estimated from the sample itself.",
+            "es": "Estimar una integral como el promedio de f en puntos de muestra aleatorios por el volumen de la región. Por el teorema central del límite el error es de unos σ/sqrt(n), independiente de la dimensión, y se puede estimar con la misma muestra."
+          }
+        },
+        {
+          "term": {
+            "en": "Euler and Runge-Kutta Methods",
+            "es": "Métodos de Euler y de Runge-Kutta"
+          },
+          "definition": {
+            "en": "One-step methods for y' = f(t, y). Euler takes y_{n+1} = y_n + h f(t_n, y_n) and has global error O(h). The classical fourth-order Runge-Kutta method (RK4) averages four slope evaluations per step and has global error O(h⁴).",
+            "es": "Métodos de un paso para y' = f(t, y). Euler toma y_{n+1} = y_n + h f(t_n, y_n) y tiene error global O(h). El método clásico de Runge-Kutta de cuarto orden (RK4) promedia cuatro evaluaciones de pendiente por paso y tiene error global O(h⁴)."
+          }
+        },
+        {
+          "term": {
+            "en": "Stability and Stiffness",
+            "es": "Estabilidad y rigidez"
+          },
+          "definition": {
+            "en": "A method is absolutely stable for y' = λy with step h if its numerical solution does not grow when the true one decays; explicit Euler needs |1 + hλ| <= 1. A stiff problem has very fast decaying components that force explicit methods to tiny steps; implicit methods such as backward Euler remain stable for any h.",
+            "es": "Un método es absolutamente estable para y' = λy con paso h si su solución numérica no crece cuando la verdadera decae; Euler explícito necesita |1 + hλ| <= 1. Un problema rígido tiene componentes que decaen muy rápido y obligan a los métodos explícitos a usar pasos diminutos; los métodos implícitos como Euler hacia atrás siguen siendo estables con cualquier h."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "SciPy docs: Integration and ODEs (scipy.integrate: quad, solve_ivp)",
+            "es": "Documentación de SciPy: integración y EDO (scipy.integrate: quad, solve_ivp)"
+          },
+          "url": "https://docs.scipy.org/doc/scipy/tutorial/integrate.html"
+        },
+        {
+          "label": {
+            "en": "MIT OCW 18.086 Mathematical Methods for Engineers II (Strang): stiffness and ODE solvers",
+            "es": "MIT OCW 18.086 Métodos matemáticos para ingenieros II (Strang): rigidez y métodos para EDO (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/18-086-mathematical-methods-for-engineers-ii-spring-2006/"
+        },
+        {
+          "label": {
+            "en": "Jeffrey Chasnov, Numerical Methods for Engineers (free lecture notes, HKUST)",
+            "es": "Jeffrey Chasnov, Numerical Methods for Engineers (apuntes gratuitos de HKUST, en inglés)"
+          },
+          "url": "https://www.math.hkust.edu.hk/~machas/numerical-methods-for-engineers.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "With a forward difference (f(x + h) - f(x)) / h in double precision, which step size usually gives the smallest error?",
+            "es": "Con una diferencia hacia adelante (f(x + h) - f(x)) / h en doble precisión, ¿qué tamaño de paso suele dar el menor error?"
+          },
+          "options": {
+            "en": [
+              "1e-1",
+              "1e-8",
+              "1e-16",
+              "The smallest h that does not give 0"
+            ],
+            "es": [
+              "1e-1",
+              "1e-8",
+              "1e-16",
+              "El h más pequeño que no dé 0"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Truncation error is about h and rounding error about eps/h; they balance near h = sqrt(eps) ≈ 1e-8. At 1e-16, x + h may equal x and the result is garbage.",
+            "es": "El error de truncamiento es de unos h y el de redondeo de unos eps/h; se equilibran cerca de h = sqrt(eps) ≈ 1e-8. Con 1e-16, x + h puede ser igual a x y el resultado es basura."
+          }
+        },
+        {
+          "question": {
+            "en": "A 3-point Gauss-Legendre rule integrates exactly all polynomials up to which degree?",
+            "es": "Una regla de Gauss-Legendre de 3 puntos integra exactamente todos los polinomios hasta qué grado?"
+          },
+          "options": {
+            "en": [
+              "2",
+              "3",
+              "5",
+              "6"
+            ],
+            "es": [
+              "2",
+              "3",
+              "5",
+              "6"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "n Gauss points have 2n free parameters (nodes and weights), enough to be exact up to degree 2n - 1 = 5. Simpson's rule, also 3 points, is exact only up to degree 3.",
+            "es": "n puntos de Gauss tienen 2n parámetros libres (nodos y pesos), suficientes para ser exacta hasta grado 2n - 1 = 5. La regla de Simpson, también de 3 puntos, es exacta solo hasta grado 3."
+          }
+        },
+        {
+          "question": {
+            "en": "What does adaptive quadrature use to decide whether to split a subinterval?",
+            "es": "¿Qué usa la cuadratura adaptativa para decidir si divide un subintervalo?"
+          },
+          "options": {
+            "en": [
+              "The value of f at the midpoint",
+              "The difference between a coarse estimate and a refined one on that subinterval",
+              "A random number",
+              "The length of the subinterval only"
+            ],
+            "es": [
+              "El valor de f en el punto medio",
+              "La diferencia entre una estimación gruesa y una refinada en ese subintervalo",
+              "Un número aleatorio",
+              "Solo la longitud del subintervalo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Comparing Simpson on [a, b] with Simpson on its two halves estimates the local error (divided by 15 for Simpson). Only intervals where it exceeds their share of the tolerance are split.",
+            "es": "Comparar Simpson en [a, b] con Simpson en sus dos mitades estima el error local (dividido entre 15 para Simpson). Solo se dividen los intervalos donde supera su parte de la tolerancia."
+          }
+        },
+        {
+          "question": {
+            "en": "Monte Carlo integration error decreases like:",
+            "es": "El error de la integración de Monte Carlo disminuye como:"
+          },
+          "options": {
+            "en": [
+              "1/n",
+              "1/sqrt(n), regardless of dimension",
+              "1/n², in one dimension only",
+              "exp(-n)"
+            ],
+            "es": [
+              "1/n",
+              "1/sqrt(n), sin importar la dimensión",
+              "1/n², solo en una dimensión",
+              "exp(-n)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The standard error of a sample mean is σ/sqrt(n). That is slow in 1D, where Simpson's error falls like 1/n⁴, but it does not degrade with dimension, unlike grid-based rules.",
+            "es": "El error estándar de una media muestral es σ/sqrt(n). Es lento en 1D, donde el error de Simpson baja como 1/n⁴, pero no empeora con la dimensión, a diferencia de las reglas sobre mallas."
+          }
+        },
+        {
+          "question": {
+            "en": "Halving the step size of RK4 reduces the global error by roughly what factor?",
+            "es": "Reducir a la mitad el tamaño de paso de RK4 reduce el error global aproximadamente en qué factor?"
+          },
+          "options": {
+            "en": [
+              "2",
+              "4",
+              "8",
+              "16"
+            ],
+            "es": [
+              "2",
+              "4",
+              "8",
+              "16"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "RK4 has global error O(h⁴), so halving h divides the error by 2⁴ = 16 (while doubling the work). Euler, being O(h), would only halve it.",
+            "es": "RK4 tiene error global O(h⁴), así que reducir h a la mitad divide el error entre 2⁴ = 16 (al doble de trabajo). Euler, al ser O(h), solo lo reduciría a la mitad."
+          }
+        },
+        {
+          "question": {
+            "en": "For y' = -1000 y, which explicit Euler step sizes keep the numerical solution from growing?",
+            "es": "Para y' = -1000 y, ¿qué tamaños de paso de Euler explícito evitan que la solución numérica crezca?"
+          },
+          "options": {
+            "en": [
+              "Any h > 0",
+              "h <= 0.002",
+              "h <= 0.1",
+              "Only h = 0.001 exactly"
+            ],
+            "es": [
+              "Cualquier h > 0",
+              "h <= 0.002",
+              "h <= 0.1",
+              "Solo h = 0.001 exactamente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each step multiplies y by (1 - 1000h), and |1 - 1000h| <= 1 requires h <= 0.002. Backward Euler multiplies by 1 / (1 + 1000h), which is below 1 for every h > 0.",
+            "es": "Cada paso multiplica y por (1 - 1000h), y |1 - 1000h| <= 1 exige h <= 0.002. Euler hacia atrás multiplica por 1 / (1 + 1000h), que es menor que 1 con cualquier h > 0."
           }
         }
       ]

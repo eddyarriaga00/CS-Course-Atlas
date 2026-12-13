@@ -220,6 +220,12 @@
    "type": "video",
    "title": "CS50 2020 - Ethics",
    "channel": "CS50"
+  },
+  "numerical-computing": {
+   "id": "PZRI1IfStY0",
+   "type": "video",
+   "title": "Floating Point Numbers - Computerphile",
+   "channel": "Computerphile"
   }
  },
  "modules": {
@@ -7026,6 +7032,142 @@
      "type": "video",
      "title": "Volkswagen's diesel scandal, explained",
      "channel": "The Verge"
+    }
+   }
+  },
+  "nc-floats": {
+   "topics": {
+    "IEEE 754 Representation": {
+     "id": "dQhj5RGtag0",
+     "type": "video",
+     "title": "how floating point works",
+     "channel": "jan Misali"
+    },
+    "Machine Epsilon and ULP": {
+     "id": "PZRI1IfStY0",
+     "type": "video",
+     "title": "Floating Point Numbers - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Rounding Error and Cancellation": {
+     "id": "782QWNOD_Z0",
+     "type": "video",
+     "title": "Floating Point Numbers (Part2: Fp Addition) - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Summation Error": {
+     "id": "CoAlD8OqrrI",
+     "type": "video",
+     "title": "JuliaCon 2020 | Accurate and Efficiently Vectorized Sums and Dot Products | François Févotte",
+     "channel": "The Julia Programming Language"
+    },
+    "Overflow, Underflow, Inf and NaN": {
+     "id": "aPsSAEmwhgA",
+     "type": "video",
+     "title": "IEEE Floating Point Representation | Representation of Denormalised Numbers and Special Numbers",
+     "channel": "ALL ABOUT ELECTRONICS"
+    }
+   }
+  },
+  "nc-roots-interp": {
+   "topics": {
+    "Bisection Method": {
+     "id": "MlP_W-obuNg",
+     "type": "video",
+     "title": "Bisection Method",
+     "channel": "Oscar Veliz"
+    },
+    "Newton and Secant Methods": {
+     "id": "E24zUEKqgwQ",
+     "type": "video",
+     "title": "Newton's Method",
+     "channel": "Oscar Veliz"
+    },
+    "Fixed-Point Iteration": {
+     "id": "OLqdJMjzib8",
+     "type": "video",
+     "title": "Fixed Point Iteration",
+     "channel": "Oscar Veliz"
+    },
+    "Polynomial Interpolation": {
+     "id": "RpxoN9-i7Jc",
+     "type": "video",
+     "title": "Interpolation | Lecture 43 | Numerical Methods for Engineers",
+     "channel": "Jeffrey Chasnov"
+    },
+    "Splines": {
+     "id": "LaolbjAzZvg",
+     "type": "video",
+     "title": "Cubic Spline Interpolation (Part A) | Lecture 44 | Numerical Methods for Engineers",
+     "channel": "Jeffrey Chasnov"
+    }
+   }
+  },
+  "nc-linear": {
+   "topics": {
+    "Gaussian Elimination with Pivoting": {
+     "id": "5I8roRpQy1M",
+     "type": "video",
+     "title": "Partial pivoting",
+     "channel": "Dr Jon Shiach"
+    },
+    "LU Decomposition": {
+     "id": "MsIvs_6vC38",
+     "type": "video",
+     "title": "4. Factorization into A = LU",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Condition Numbers": {
+     "id": "CGfXxLnnHtg",
+     "type": "video",
+     "title": "1 4 1 The condition number of a matrix",
+     "channel": "Advanced LAFF"
+    },
+    "Iterative Methods": {
+     "id": "IWaC1HSk0hQ",
+     "type": "video",
+     "title": "Applied Linear Algebra:  Iteration Methods",
+     "channel": "Nathan Kutz"
+    },
+    "Least Squares and QR": {
+     "id": "0MtwqhIwdrI",
+     "type": "video",
+     "title": "17. Orthogonal Matrices and Gram-Schmidt",
+     "channel": "MIT OpenCourseWare"
+    }
+   }
+  },
+  "nc-calculus-odes": {
+   "topics": {
+    "Numerical Differentiation Error": {
+     "id": "9fGaTU1-f-0",
+     "type": "video",
+     "title": "Numerical Differentiation with Finite Difference Derivatives",
+     "channel": "Steve Brunton"
+    },
+    "Adaptive and Gaussian Quadrature": {
+     "id": "w2xjlPwYock",
+     "type": "video",
+     "title": "Gaussian Quadrature | Lecture 40 | Numerical Methods for Engineers",
+     "channel": "Jeffrey Chasnov"
+    },
+    "Monte Carlo Integration": {
+     "id": "0zbLv2k17vU",
+     "type": "video",
+     "title": "Monte Carlo Integration Explained: Using randomness to approximate integrals | #SoME4",
+     "channel": "Ij37"
+    },
+    "Euler and Runge-Kutta Methods": {
+     "id": "HOWJp8NV5xU",
+     "type": "video",
+     "title": "Runge-Kutta Integrator Overview:  All Purpose Numerical Integration of Differential Equations",
+     "channel": "Steve Brunton"
+    },
+    "Stability and Stiffness": {
+     "id": "RdXCGnTT6UY",
+     "type": "video",
+     "title": "Stability of Forward Euler and Backward Euler Integration Schemes for Differential Equations",
+     "channel": "Steve Brunton"
     }
    }
   }

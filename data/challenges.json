@@ -20167,5 +20167,569 @@
     ]
    ]
   }
+ ],
+ "nc-floats": [
+  {
+   "id": "nc-float-exponent",
+   "title": {
+    "en": "Unbiased exponent of a double",
+    "es": "Exponente sin sesgo de un double"
+   },
+   "prompt": {
+    "en": "Write `exponent(x)` that returns the unbiased binary exponent of a positive normal double `x`, read from its bits with `struct` (the 11-bit field minus 1023). For example `exponent(1.0)` is 0 and `exponent(0.1)` is -4.",
+    "es": "Escribe `exponent(x)` que devuelva el exponente binario sin sesgo de un double normal positivo `x`, leído de sus bits con `struct` (el campo de 11 bits menos 1023). Por ejemplo, `exponent(1.0)` es 0 y `exponent(0.1)` es -4."
+   },
+   "starter": "import struct\n\ndef exponent(x):\n    n = struct.unpack('>Q', struct.pack('>d', x))[0]\n    # TODO: forgot to remove the bias\n    return (n >> 52) & 0x7FF\n",
+   "solution": "import struct\n\ndef exponent(x):\n    n = struct.unpack('>Q', struct.pack('>d', x))[0]\n    return ((n >> 52) & 0x7FF) - 1023\n",
+   "hint": {
+    "en": "Shift right by 52 to drop the fraction, mask with `0x7FF` to drop the sign, then subtract the bias 1023.",
+    "es": "Desplaza 52 bits a la derecha para quitar la fracción, aplica la máscara `0x7FF` para quitar el signo y luego resta el sesgo 1023."
+   },
+   "tests": [
+    [
+     "exponent(1.0)",
+     "0"
+    ],
+    [
+     "exponent(0.1)",
+     "-4"
+    ],
+    [
+     "exponent(10.0)",
+     "3"
+    ],
+    [
+     "exponent(2.0 ** 100)",
+     "100"
+    ],
+    [
+     "exponent(1e-300)",
+     "-997"
+    ]
+   ]
+  },
+  {
+   "id": "nc-kahan-sum",
+   "title": {
+    "en": "Kahan summation",
+    "es": "Suma de Kahan"
+   },
+   "prompt": {
+    "en": "Write `kahan_sum(values)` that adds a list of floats with Kahan compensated summation and returns the total. The tests compare with `math.fsum`, which a plain loop does not match.",
+    "es": "Escribe `kahan_sum(values)` que sume una lista de flotantes con la suma compensada de Kahan y devuelva el total. Las pruebas comparan con `math.fsum`, con el que un ciclo simple no coincide."
+   },
+   "starter": "def kahan_sum(values):\n    total = 0.0\n    for v in values:\n        total += v  # TODO: add a compensation term\n    return total\n",
+   "solution": "def kahan_sum(values):\n    total, c = 0.0, 0.0\n    for v in values:\n        y = v - c\n        t = total + y\n        c = (t - total) - y\n        total = t\n    return total\n",
+   "hint": {
+    "en": "Keep `c = 0.0`. For each value: `y = v - c`, `t = total + y`, `c = (t - total) - y`, `total = t`.",
+    "es": "Mantén `c = 0.0`. Para cada valor: `y = v - c`, `t = total + y`, `c = (t - total) - y`, `total = t`."
+   },
+   "tests": [
+    [
+     "kahan_sum([0.1] * 10)",
+     "1.0"
+    ],
+    [
+     "kahan_sum([0.1] * 10000) == __import__('math').fsum([0.1] * 10000)",
+     "True"
+    ],
+    [
+     "kahan_sum([1.0] + [1e-16] * 100)",
+     "1.00000000000001"
+    ],
+    [
+     "kahan_sum([])",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "nc-stable-small-root",
+   "title": {
+    "en": "Small root without cancellation",
+    "es": "Raíz pequeña sin cancelación"
+   },
+   "prompt": {
+    "en": "Write `small_root(a, b, c)` returning the root of `a*x**2 + b*x + c` with the smaller absolute value (assume real, distinct roots and c != 0), computed without catastrophic cancellation, then rounded with `float(f'{r:.10e}')` to 11 significant digits.",
+    "es": "Escribe `small_root(a, b, c)` que devuelva la raíz de `a*x**2 + b*x + c` con menor valor absoluto (supón raíces reales distintas y c != 0), calculada sin cancelación catastrófica y luego redondeada con `float(f'{r:.10e}')` a 11 cifras significativas."
+   },
+   "starter": "import math\n\ndef small_root(a, b, c):\n    d = math.sqrt(b * b - 4 * a * c)\n    # TODO: textbook formula cancels when |b| is large\n    r = (-b + d) / (2 * a) if b > 0 else (-b - d) / (2 * a)\n    return float(f'{r:.10e}')\n",
+   "solution": "import math\n\ndef small_root(a, b, c):\n    d = math.sqrt(b * b - 4 * a * c)\n    q = -(b + math.copysign(d, b)) / 2\n    r = c / q\n    return float(f'{r:.10e}')\n",
+   "hint": {
+    "en": "Compute `q = -(b + copysign(d, b)) / 2`, which adds numbers of the same sign. The roots are `q / a` and `c / q`; the small one is `c / q`.",
+    "es": "Calcula `q = -(b + copysign(d, b)) / 2`, que suma números del mismo signo. Las raíces son `q / a` y `c / q`; la pequeña es `c / q`."
+   },
+   "tests": [
+    [
+     "small_root(1.0, 1e8, 1.0)",
+     "-1e-08"
+    ],
+    [
+     "small_root(1.0, -1e9, 2.0)",
+     "2e-09"
+    ],
+    [
+     "small_root(1.0, -3.0, 2.0)",
+     "1.0"
+    ],
+    [
+     "small_root(2.0, 1e7, -4.0)",
+     "4e-07"
+    ]
+   ]
+  },
+  {
+   "id": "nc-close-enough",
+   "title": {
+    "en": "A safe float comparison",
+    "es": "Una comparación segura de flotantes"
+   },
+   "prompt": {
+    "en": "Write `close(a, b, rel=1e-9, abs_tol=1e-12)` that returns True when `abs(a - b) <= max(rel * max(abs(a), abs(b)), abs_tol)`. NaN is never close to anything; two infinities are close only if they are equal.",
+    "es": "Escribe `close(a, b, rel=1e-9, abs_tol=1e-12)` que devuelva True cuando `abs(a - b) <= max(rel * max(abs(a), abs(b)), abs_tol)`. NaN nunca está cerca de nada; dos infinitos están cerca solo si son iguales."
+   },
+   "starter": "def close(a, b, rel=1e-9, abs_tol=1e-12):\n    # TODO: absolute tolerance only\n    return abs(a - b) < 1e-9\n",
+   "solution": "import math\n\ndef close(a, b, rel=1e-9, abs_tol=1e-12):\n    if math.isnan(a) or math.isnan(b):\n        return False\n    if math.isinf(a) or math.isinf(b):\n        return a == b\n    return abs(a - b) <= max(rel * max(abs(a), abs(b)), abs_tol)\n",
+   "hint": {
+    "en": "Handle NaN and infinity first with `math.isnan` and `math.isinf`, then apply the formula.",
+    "es": "Trata primero NaN e infinito con `math.isnan` y `math.isinf` y luego aplica la fórmula."
+   },
+   "tests": [
+    [
+     "close(0.1 + 0.2, 0.3)",
+     "True"
+    ],
+    [
+     "close(1e12 + 0.0001, 1e12)",
+     "True"
+    ],
+    [
+     "close(1e-20, 0.0)",
+     "True"
+    ],
+    [
+     "close(float('nan'), float('nan'))",
+     "False"
+    ],
+    [
+     "close(float('inf'), float('inf'))",
+     "True"
+    ],
+    [
+     "close(1.0, 1.001)",
+     "False"
+    ]
+   ]
+  }
+ ],
+ "nc-roots-interp": [
+  {
+   "id": "nc-bisect-count",
+   "title": {
+    "en": "Bisection to a tolerance",
+    "es": "Bisección hasta una tolerancia"
+   },
+   "prompt": {
+    "en": "Write `bisect(f, a, b, tol)` that runs bisection while `b - a > tol` (assume f(a) and f(b) have opposite signs) and returns a tuple `(root, iterations)` where `root` is the final midpoint rounded to 8 decimals.",
+    "es": "Escribe `bisect(f, a, b, tol)` que ejecute la bisección mientras `b - a > tol` (supón que f(a) y f(b) tienen signos opuestos) y devuelva una tupla `(root, iterations)` donde `root` es el punto medio final redondeado a 8 decimales."
+   },
+   "starter": "def bisect(f, a, b, tol):\n    n = 0\n    while b - a > tol:\n        m = (a + b) / 2\n        # TODO: always keeps the left half\n        b = m\n        n += 1\n    return round((a + b) / 2, 8), n\n",
+   "solution": "def bisect(f, a, b, tol):\n    n = 0\n    neg_a = f(a) < 0\n    while b - a > tol:\n        m = a + (b - a) / 2\n        if (f(m) < 0) == neg_a:\n            a = m\n        else:\n            b = m\n        n += 1\n    return round(a + (b - a) / 2, 8), n\n",
+   "hint": {
+    "en": "Compare the sign of f at the midpoint with the sign at `a`: if they match, the root is in the right half.",
+    "es": "Compara el signo de f en el punto medio con el signo en `a`: si coinciden, la raíz está en la mitad derecha."
+   },
+   "tests": [
+    [
+     "bisect(lambda x: x * x - 2, 1.0, 2.0, 1e-10)",
+     "(1.41421356, 34)"
+    ],
+    [
+     "bisect(lambda x: x ** 3 - x - 2, 1.0, 2.0, 1e-9)",
+     "(1.52137971, 30)"
+    ],
+    [
+     "bisect(lambda x: 3 - x, 0.0, 8.0, 0.5)",
+     "(3.25, 4)"
+    ]
+   ]
+  },
+  {
+   "id": "nc-secant-step",
+   "title": {
+    "en": "Secant method",
+    "es": "Método de la secante"
+   },
+   "prompt": {
+    "en": "Write `secant(f, x0, x1, tol=1e-12, max_iter=50)` that iterates `x2 = x1 - f(x1) * (x1 - x0) / (f(x1) - f(x0))` until `abs(x2 - x1) < tol` and returns `(round(x2, 10), steps)`, where steps counts how many x2 values were computed.",
+    "es": "Escribe `secant(f, x0, x1, tol=1e-12, max_iter=50)` que itere `x2 = x1 - f(x1) * (x1 - x0) / (f(x1) - f(x0))` hasta que `abs(x2 - x1) < tol` y devuelva `(round(x2, 10), steps)`, donde steps cuenta cuántos valores x2 se calcularon."
+   },
+   "starter": "def secant(f, x0, x1, tol=1e-12, max_iter=50):\n    # TODO: only one step\n    x2 = x1 - f(x1) * (x1 - x0) / (f(x1) - f(x0))\n    return round(x2, 10), 1\n",
+   "solution": "def secant(f, x0, x1, tol=1e-12, max_iter=50):\n    for steps in range(1, max_iter + 1):\n        x2 = x1 - f(x1) * (x1 - x0) / (f(x1) - f(x0))\n        if abs(x2 - x1) < tol:\n            return round(x2, 10), steps\n        x0, x1 = x1, x2\n    raise RuntimeError('no convergence')\n",
+   "hint": {
+    "en": "Loop: compute x2, check the stopping rule, then shift `x0, x1 = x1, x2`.",
+    "es": "En un ciclo: calcula x2, revisa el criterio de parada y luego desplaza `x0, x1 = x1, x2`."
+   },
+   "tests": [
+    [
+     "secant(lambda x: x * x - 2, 1.0, 2.0)",
+     "(1.4142135624, 7)"
+    ],
+    [
+     "secant(lambda x: x ** 3 - 2 * x - 5, 2.0, 3.0)",
+     "(2.0945514815, 7)"
+    ],
+    [
+     "secant(lambda x: 2 * x - 6, 0.0, 1.0)",
+     "(3.0, 2)"
+    ]
+   ]
+  },
+  {
+   "id": "nc-lagrange-eval",
+   "title": {
+    "en": "Evaluate a Lagrange interpolant",
+    "es": "Evaluar un interpolante de Lagrange"
+   },
+   "prompt": {
+    "en": "Write `lagrange(xs, ys, x)` that evaluates the interpolating polynomial through the points `(xs[i], ys[i])` at `x` using the Lagrange basis, rounded to 8 decimals.",
+    "es": "Escribe `lagrange(xs, ys, x)` que evalúe en `x` el polinomio interpolante que pasa por los puntos `(xs[i], ys[i])` usando la base de Lagrange, redondeado a 8 decimales."
+   },
+   "starter": "def lagrange(xs, ys, x):\n    # TODO: this is linear interpolation between the first two points\n    t = (x - xs[0]) / (xs[1] - xs[0])\n    return round(ys[0] + t * (ys[1] - ys[0]), 8)\n",
+   "solution": "def lagrange(xs, ys, x):\n    total = 0.0\n    for i in range(len(xs)):\n        basis = 1.0\n        for j in range(len(xs)):\n            if j != i:\n                basis *= (x - xs[j]) / (xs[i] - xs[j])\n        total += ys[i] * basis\n    return round(total, 8)\n",
+   "hint": {
+    "en": "For each i, multiply `(x - xs[j]) / (xs[i] - xs[j])` over all j != i, then add `ys[i]` times that basis value.",
+    "es": "Para cada i, multiplica `(x - xs[j]) / (xs[i] - xs[j])` para todo j != i y luego suma `ys[i]` por ese valor base."
+   },
+   "tests": [
+    [
+     "lagrange([1, 2, 3], [1, 4, 9], 2.5)",
+     "6.25"
+    ],
+    [
+     "lagrange([0, 1, 2, 3], [0, 1, 8, 27], 1.5)",
+     "3.375"
+    ],
+    [
+     "lagrange([0, 1], [5, 7], 0.25)",
+     "5.5"
+    ],
+    [
+     "lagrange([-1, 0, 1], [1, 0, 1], 3)",
+     "9.0"
+    ]
+   ]
+  },
+  {
+   "id": "nc-fixed-point",
+   "title": {
+    "en": "Fixed-point iteration with a cap",
+    "es": "Iteración de punto fijo con tope"
+   },
+   "prompt": {
+    "en": "Write `fixed_point(g, x, tol=1e-10, max_iter=100)` that repeats `x_new = g(x)` until `abs(x_new - x) < tol` and returns `(round(x_new, 8), steps)`. If it does not converge within `max_iter` steps or `abs(x_new)` exceeds 1e6, return `None`.",
+    "es": "Escribe `fixed_point(g, x, tol=1e-10, max_iter=100)` que repita `x_new = g(x)` hasta que `abs(x_new - x) < tol` y devuelva `(round(x_new, 8), steps)`. Si no converge en `max_iter` pasos o `abs(x_new)` supera 1e6, devuelve `None`."
+   },
+   "starter": "def fixed_point(g, x, tol=1e-10, max_iter=100):\n    for steps in range(1, max_iter + 1):\n        x = g(x)\n    # TODO: no stopping rule, no divergence check\n    return round(x, 8), max_iter\n",
+   "solution": "def fixed_point(g, x, tol=1e-10, max_iter=100):\n    for steps in range(1, max_iter + 1):\n        x_new = g(x)\n        if abs(x_new) > 1e6:\n            return None\n        if abs(x_new - x) < tol:\n            return round(x_new, 8), steps\n        x = x_new\n    return None\n",
+   "hint": {
+    "en": "Check the divergence guard and the tolerance inside the loop, and return `None` after the loop ends.",
+    "es": "Revisa la protección contra divergencia y la tolerancia dentro del ciclo, y devuelve `None` cuando el ciclo termina."
+   },
+   "tests": [
+    [
+     "fixed_point(lambda x: 1 + 1 / x, 1.0)",
+     "(1.61803399, 26)"
+    ],
+    [
+     "fixed_point(lambda x: (x + 2 / x) / 2, 1.0)",
+     "(1.41421356, 5)"
+    ],
+    [
+     "fixed_point(lambda x: x * x - 1, 1.7)",
+     "None"
+    ],
+    [
+     "fixed_point(lambda x: -x, 1.0)",
+     "None"
+    ]
+   ]
+  }
+ ],
+ "nc-linear": [
+  {
+   "id": "nc-lu-solve",
+   "title": {
+    "en": "Solve with given LU factors",
+    "es": "Resolver con factores LU dados"
+   },
+   "prompt": {
+    "en": "Write `lu_solve(L, U, b)` that solves `L U x = b` (no permutation) by forward substitution `L y = b` and back substitution `U x = y`. `L` is unit lower triangular and `U` upper triangular. Return x with each entry rounded to 6 decimals.",
+    "es": "Escribe `lu_solve(L, U, b)` que resuelva `L U x = b` (sin permutación) con sustitución hacia adelante `L y = b` y sustitución hacia atrás `U x = y`. `L` es triangular inferior con unos en la diagonal y `U` triangular superior. Devuelve x con cada elemento redondeado a 6 decimales."
+   },
+   "starter": "def lu_solve(L, U, b):\n    n = len(b)\n    # TODO: ignores L entirely\n    x = [0.0] * n\n    for i in range(n - 1, -1, -1):\n        x[i] = (b[i] - sum(U[i][j] * x[j] for j in range(i + 1, n))) / U[i][i]\n    return [round(v, 6) for v in x]\n",
+   "solution": "def lu_solve(L, U, b):\n    n = len(b)\n    y = [0.0] * n\n    for i in range(n):\n        y[i] = b[i] - sum(L[i][j] * y[j] for j in range(i))\n    x = [0.0] * n\n    for i in range(n - 1, -1, -1):\n        x[i] = (y[i] - sum(U[i][j] * x[j] for j in range(i + 1, n))) / U[i][i]\n    return [round(v, 6) for v in x]\n",
+   "hint": {
+    "en": "First loop i = 0..n-1 computing `y[i] = b[i] - sum(L[i][j] * y[j] for j < i)`; then back-substitute with U on y.",
+    "es": "Primero recorre i = 0..n-1 calculando `y[i] = b[i] - sum(L[i][j] * y[j] for j < i)`; luego sustituye hacia atrás con U sobre y."
+   },
+   "tests": [
+    [
+     "lu_solve([[1, 0], [2, 1]], [[2, 1], [0, 3]], [3, 9])",
+     "[1.0, 1.0]"
+    ],
+    [
+     "lu_solve([[1, 0, 0], [0.5, 1, 0], [0.25, 0.5, 1]], [[4, 2, 1], [0, 2, 1], [0, 0, 1]], [7, 6.5, 4.25])",
+     "[1.0, 1.0, 1.0]"
+    ],
+    [
+     "lu_solve([[1]], [[5]], [10])",
+     "[2.0]"
+    ]
+   ]
+  },
+  {
+   "id": "nc-pivot-row",
+   "title": {
+    "en": "Choose the pivot row",
+    "es": "Elegir la fila pivote"
+   },
+   "prompt": {
+    "en": "Write `pivot_row(M, k)` that returns the index of the row, among rows k..n-1, whose entry in column k has the largest absolute value (the first one on ties). This is the row partial pivoting swaps into position k.",
+    "es": "Escribe `pivot_row(M, k)` que devuelva el índice de la fila, entre las filas k..n-1, cuyo elemento en la columna k tiene el mayor valor absoluto (la primera si hay empate). Es la fila que el pivoteo parcial lleva a la posición k."
+   },
+   "starter": "def pivot_row(M, k):\n    # TODO: ignores the sign and searches all rows\n    return max(range(len(M)), key=lambda i: M[i][k])\n",
+   "solution": "def pivot_row(M, k):\n    return max(range(k, len(M)), key=lambda i: abs(M[i][k]))\n",
+   "hint": {
+    "en": "Use `max(range(k, len(M)), key=lambda i: abs(M[i][k]))`; `max` keeps the first maximum on ties.",
+    "es": "Usa `max(range(k, len(M)), key=lambda i: abs(M[i][k]))`; `max` conserva el primer máximo si hay empate."
+   },
+   "tests": [
+    [
+     "pivot_row([[1e-17, 1], [1, 1]], 0)",
+     "1"
+    ],
+    [
+     "pivot_row([[2, 1, 0], [-7, 3, 1], [5, 9, 2]], 0)",
+     "1"
+    ],
+    [
+     "pivot_row([[9, 1, 0], [0, 2, 1], [0, -8, 2]], 1)",
+     "2"
+    ],
+    [
+     "pivot_row([[1, 2], [3, 4]], 1)",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "nc-jacobi-count",
+   "title": {
+    "en": "Jacobi iteration count",
+    "es": "Cantidad de iteraciones de Jacobi"
+   },
+   "prompt": {
+    "en": "Write `jacobi_sweeps(A, b, tol)` that starts from the zero vector and performs Jacobi sweeps until the largest change between consecutive iterates is below `tol`. Return the number of sweeps (cap at 1000).",
+    "es": "Escribe `jacobi_sweeps(A, b, tol)` que parta del vector cero y haga barridos de Jacobi hasta que el mayor cambio entre iterados consecutivos sea menor que `tol`. Devuelve la cantidad de barridos (con un tope de 1000)."
+   },
+   "starter": "def jacobi_sweeps(A, b, tol):\n    n = len(b)\n    x = [0.0] * n\n    for k in range(1, 1001):\n        old = x[:]\n        for i in range(n):  # TODO: in-place update, this is Gauss-Seidel\n            x[i] = (b[i] - sum(A[i][j] * x[j] for j in range(n) if j != i)) / A[i][i]\n        if max(abs(x[i] - old[i]) for i in range(n)) < tol:\n            return k\n    return 1000\n",
+   "solution": "def jacobi_sweeps(A, b, tol):\n    n = len(b)\n    x = [0.0] * n\n    for k in range(1, 1001):\n        new = [(b[i] - sum(A[i][j] * x[j] for j in range(n) if j != i)) / A[i][i] for i in range(n)]\n        if max(abs(new[i] - x[i]) for i in range(n)) < tol:\n            return k\n        x = new\n    return 1000\n",
+   "hint": {
+    "en": "Build the whole new vector from the old one (a list comprehension does this naturally), then compare and replace.",
+    "es": "Construye el vector nuevo completo a partir del anterior (una comprensión de listas lo hace de forma natural) y luego compara y reemplaza."
+   },
+   "tests": [
+    [
+     "jacobi_sweeps([[10, -1, 2, 0], [-1, 11, -1, 3], [2, -1, 10, -1], [0, 3, -1, 8]], [6, 25, -11, 15], 1e-8)",
+     "24"
+    ],
+    [
+     "jacobi_sweeps([[4, 1], [1, 3]], [1, 2], 1e-10)",
+     "20"
+    ],
+    [
+     "jacobi_sweeps([[2, 0], [0, 5]], [4, 10], 1e-12)",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "nc-cond-2x2",
+   "title": {
+    "en": "Condition number of a 2x2 matrix",
+    "es": "Número de condición de una matriz de 2x2"
+   },
+   "prompt": {
+    "en": "Write `cond_inf(A)` for a 2x2 matrix `[[a, b], [c, d]]`: compute the inverse with the determinant formula and return `||A||_inf * ||A^-1||_inf` (the largest absolute row sum) rounded to 4 significant digits with `float(f'{k:.3e}')`.",
+    "es": "Escribe `cond_inf(A)` para una matriz de 2x2 `[[a, b], [c, d]]`: calcula la inversa con la fórmula del determinante y devuelve `||A||_inf * ||A^-1||_inf` (la mayor suma absoluta por filas) redondeado a 4 cifras significativas con `float(f'{k:.3e}')`."
+   },
+   "starter": "def cond_inf(A):\n    (a, b), (c, d) = A\n    # TODO: only the norm of A\n    k = max(abs(a) + abs(b), abs(c) + abs(d))\n    return float(f'{k:.3e}')\n",
+   "solution": "def cond_inf(A):\n    (a, b), (c, d) = A\n    det = a * d - b * c\n    inv = [[d / det, -b / det], [-c / det, a / det]]\n    norm = lambda M: max(abs(r[0]) + abs(r[1]) for r in M)\n    k = norm(A) * norm(inv)\n    return float(f'{k:.3e}')\n",
+   "hint": {
+    "en": "The inverse of [[a, b], [c, d]] is [[d, -b], [-c, a]] / (ad - bc). Apply the same row-sum norm to both matrices.",
+    "es": "La inversa de [[a, b], [c, d]] es [[d, -b], [-c, a]] / (ad - bc). Aplica la misma norma de sumas por filas a ambas matrices."
+   },
+   "tests": [
+    [
+     "cond_inf([[1, 0], [0, 1]])",
+     "1.0"
+    ],
+    [
+     "cond_inf([[2, 0], [0, 0.5]])",
+     "4.0"
+    ],
+    [
+     "cond_inf([[1, 1], [1, 1.0001]])",
+     "40000.0"
+    ],
+    [
+     "cond_inf([[1e-17, 1], [1, 1]])",
+     "4.0"
+    ]
+   ]
+  }
+ ],
+ "nc-calculus-odes": [
+  {
+   "id": "nc-rk4-step",
+   "title": {
+    "en": "One RK4 step",
+    "es": "Un paso de RK4"
+   },
+   "prompt": {
+    "en": "Write `rk4_step(f, t, y, h)` for a scalar ODE y' = f(t, y): compute k1..k4 of the classical Runge-Kutta method and return the new y rounded to 10 decimals.",
+    "es": "Escribe `rk4_step(f, t, y, h)` para una EDO escalar y' = f(t, y): calcula k1..k4 del método clásico de Runge-Kutta y devuelve el nuevo y redondeado a 10 decimales."
+   },
+   "starter": "def rk4_step(f, t, y, h):\n    # TODO: this is an Euler step\n    return round(y + h * f(t, y), 10)\n",
+   "solution": "def rk4_step(f, t, y, h):\n    k1 = f(t, y)\n    k2 = f(t + h / 2, y + h / 2 * k1)\n    k3 = f(t + h / 2, y + h / 2 * k2)\n    k4 = f(t + h, y + h * k3)\n    return round(y + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4), 10)\n",
+   "hint": {
+    "en": "k2 and k3 are evaluated at the midpoint `t + h/2` with half steps along k1 and k2; k4 at `t + h` with a full step along k3. Combine with weights 1, 2, 2, 1 over 6.",
+    "es": "k2 y k3 se evalúan en el punto medio `t + h/2` con medios pasos a lo largo de k1 y k2; k4 en `t + h` con un paso completo a lo largo de k3. Combínalos con pesos 1, 2, 2, 1 sobre 6."
+   },
+   "tests": [
+    [
+     "rk4_step(lambda t, y: y, 0.0, 1.0, 0.1)",
+     "1.1051708333"
+    ],
+    [
+     "rk4_step(lambda t, y: -2 * t * y, 0.0, 1.0, 0.5)",
+     "0.7786458333"
+    ],
+    [
+     "rk4_step(lambda t, y: 3.0, 2.0, 5.0, 0.25)",
+     "5.75"
+    ],
+    [
+     "rk4_step(lambda t, y: t * t, 0.0, 0.0, 1.0)",
+     "0.3333333333"
+    ]
+   ]
+  },
+  {
+   "id": "nc-best-step",
+   "title": {
+    "en": "Best finite-difference step",
+    "es": "Mejor paso para diferencias finitas"
+   },
+   "prompt": {
+    "en": "Write `best_h(f, df, x, ks)` that tries the central difference `(f(x + h) - f(x - h)) / (2 * h)` with `h = 10.0 ** -k` for each k in `ks`, compares with the exact derivative `df(x)`, and returns the k with the smallest absolute error (the first on ties).",
+    "es": "Escribe `best_h(f, df, x, ks)` que pruebe la diferencia central `(f(x + h) - f(x - h)) / (2 * h)` con `h = 10.0 ** -k` para cada k de `ks`, la compare con la derivada exacta `df(x)` y devuelva el k con menor error absoluto (el primero si hay empate)."
+   },
+   "starter": "def best_h(f, df, x, ks):\n    # TODO: assumes smaller h is always better\n    return max(ks)\n",
+   "solution": "def best_h(f, df, x, ks):\n    def err(k):\n        h = 10.0 ** -k\n        return abs((f(x + h) - f(x - h)) / (2 * h) - df(x))\n    return min(ks, key=err)\n",
+   "hint": {
+    "en": "Define a helper `err(k)` and use `min(ks, key=err)`.",
+    "es": "Define una función auxiliar `err(k)` y usa `min(ks, key=err)`."
+   },
+   "tests": [
+    [
+     "best_h(lambda x: 1 / (1 + x * x), lambda x: -2 * x / (1 + x * x) ** 2, 0.5, range(1, 15))",
+     "6"
+    ],
+    [
+     "best_h(lambda x: x * x * x, lambda x: 3 * x * x, 2.0, [1, 3, 5, 13])",
+     "5"
+    ],
+    [
+     "best_h(lambda x: 1 / x, lambda x: -1 / (x * x), 3.0, [2, 4, 6, 8, 12])",
+     "6"
+    ]
+   ]
+  },
+  {
+   "id": "nc-monte-carlo",
+   "title": {
+    "en": "Seeded Monte Carlo estimate",
+    "es": "Estimación de Monte Carlo con semilla"
+   },
+   "prompt": {
+    "en": "Write `mc_integral(f, a, b, n, seed)` that draws `n` samples with `rng = random.Random(seed)`, using `x = a + (b - a) * rng.random()` for each, and returns `(b - a)` times the mean of `f(x)`, rounded to 6 decimals.",
+    "es": "Escribe `mc_integral(f, a, b, n, seed)` que tome `n` muestras con `rng = random.Random(seed)`, usando `x = a + (b - a) * rng.random()` para cada una, y devuelva `(b - a)` por el promedio de `f(x)`, redondeado a 6 decimales."
+   },
+   "starter": "import random\n\ndef mc_integral(f, a, b, n, seed):\n    rng = random.Random(seed)\n    # TODO: forgot to scale samples to [a, b] and to multiply by the length\n    return round(sum(f(rng.random()) for _ in range(n)) / n, 6)\n",
+   "solution": "import random\n\ndef mc_integral(f, a, b, n, seed):\n    rng = random.Random(seed)\n    total = 0.0\n    for _ in range(n):\n        total += f(a + (b - a) * rng.random())\n    return round((b - a) * total / n, 6)\n",
+   "hint": {
+    "en": "Map each uniform sample to `a + (b - a) * u` and multiply the average by the interval length.",
+    "es": "Lleva cada muestra uniforme a `a + (b - a) * u` y multiplica el promedio por la longitud del intervalo."
+   },
+   "tests": [
+    [
+     "mc_integral(lambda x: 1.0, 2.0, 5.0, 10, 1)",
+     "3.0"
+    ],
+    [
+     "abs(mc_integral(lambda x: x * x, 0.0, 3.0, 20000, 7) - 9.0) < 0.15",
+     "True"
+    ],
+    [
+     "mc_integral(lambda x: x, 1.0, 3.0, 50000, 3) == mc_integral(lambda x: x, 1.0, 3.0, 50000, 3)",
+     "True"
+    ],
+    [
+     "abs(mc_integral(lambda x: x, 1.0, 3.0, 50000, 3) - 4.0) < 0.03",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "nc-euler-stable",
+   "title": {
+    "en": "Is explicit Euler stable?",
+    "es": "¿Es estable Euler explícito?"
+   },
+   "prompt": {
+    "en": "For the test equation y' = lam * y (lam real and negative), explicit Euler multiplies y by `1 + h * lam` each step. Write `max_stable_h(lam)` returning the largest stable step `2 / abs(lam)`, and `euler_after(lam, h, steps)` returning y after `steps` steps from y0 = 1, formatted as a float with `float(f'{y:.4e}')`.",
+    "es": "Para la ecuación de prueba y' = lam * y (lam real y negativo), Euler explícito multiplica y por `1 + h * lam` en cada paso. Escribe `max_stable_h(lam)` que devuelva el mayor paso estable `2 / abs(lam)`, y `euler_after(lam, h, steps)` que devuelva y después de `steps` pasos desde y0 = 1, con formato de flotante usando `float(f'{y:.4e}')`."
+   },
+   "starter": "def max_stable_h(lam):\n    # TODO: off by a factor of 2\n    return 1 / abs(lam)\n\ndef euler_after(lam, h, steps):\n    y = 1.0\n    for _ in range(steps):\n        y = y * (1 - h * lam)  # TODO: wrong sign\n    return float(f'{y:.4e}')\n",
+   "solution": "def max_stable_h(lam):\n    return 2 / abs(lam)\n\ndef euler_after(lam, h, steps):\n    y = 1.0\n    for _ in range(steps):\n        y = y + h * lam * y\n    return float(f'{y:.4e}')\n",
+   "hint": {
+    "en": "One Euler step is `y = y + h * lam * y`; the factor 1 + h lam has absolute value at most 1 when h <= 2/|lam|.",
+    "es": "Un paso de Euler es `y = y + h * lam * y`; el factor 1 + h lam tiene valor absoluto a lo sumo 1 cuando h <= 2/|lam|."
+   },
+   "tests": [
+    [
+     "max_stable_h(-1000)",
+     "0.002"
+    ],
+    [
+     "max_stable_h(-4.0)",
+     "0.5"
+    ],
+    [
+     "euler_after(-1000, 0.001, 10)",
+     "0.0"
+    ],
+    [
+     "euler_after(-1000, 0.01, 5)",
+     "-59049.0"
+    ],
+    [
+     "euler_after(-10, 0.05, 3)",
+     "0.125"
+    ]
+   ]
+  }
  ]
 }

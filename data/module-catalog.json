@@ -34,7 +34,8 @@
   "programming-languages",
   "systems-programming",
   "hci",
-  "ethics"
+  "ethics",
+  "numerical-computing"
  ],
  "sequence": [
   "python-first-programs",
@@ -204,7 +205,11 @@
   "eth-foundations",
   "eth-privacy",
   "eth-ai-fairness",
-  "eth-society"
+  "eth-society",
+  "nc-floats",
+  "nc-roots-interp",
+  "nc-linear",
+  "nc-calculus-odes"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -374,7 +379,11 @@
   "eth-foundations": "ethics",
   "eth-privacy": "ethics",
   "eth-ai-fairness": "ethics",
-  "eth-society": "ethics"
+  "eth-society": "ethics",
+  "nc-floats": "numerical-computing",
+  "nc-roots-interp": "numerical-computing",
+  "nc-linear": "numerical-computing",
+  "nc-calculus-odes": "numerical-computing"
  },
  "modules": [
   {
@@ -3226,6 +3235,74 @@
    "es": {
     "title": "Software y sociedad",
     "description": "Las responsabilidades más amplias de construir software: los sistemas críticos para la seguridad y lo que enseñan el Therac-25 y el 737 MAX, los deberes de seguridad informática y la divulgación coordinada de vulnerabilidades, los derechos de autor, las patentes y las licencias de código abierto, el costo energético de la computación, la accesibilidad y la brecha digital, y el trabajo, la automatización, la denuncia de irregularidades y alzar la voz."
+   }
+  },
+  {
+   "id": "nc-floats",
+   "title": "Floating-Point Numbers",
+   "description": "How computers store real numbers and where the errors come from: the IEEE 754 sign, exponent and mantissa seen bit by bit with struct and float.hex, machine epsilon and the ulp, rounding error and catastrophic cancellation (with the stable quadratic formula), summation error from naive loops to Kahan and math.fsum, and overflow, underflow, inf and nan, with safe ways to compare floats.",
+   "difficulty": "intermediate",
+   "topics": [
+    "IEEE 754 Representation",
+    "Machine Epsilon and ULP",
+    "Rounding Error and Cancellation",
+    "Summation Error",
+    "Overflow, Underflow, Inf and NaN"
+   ],
+   "es": {
+    "title": "Números de punto flotante",
+    "description": "Cómo guardan las computadoras los números reales y de dónde vienen los errores: el signo, el exponente y la mantisa de IEEE 754 vistos bit a bit con struct y float.hex, el épsilon de máquina y el ulp, el error de redondeo y la cancelación catastrófica (con la fórmula cuadrática estable), el error de suma desde el ciclo ingenuo hasta Kahan y math.fsum, y el desbordamiento, el subdesbordamiento, inf y nan, con formas seguras de comparar flotantes."
+   }
+  },
+  {
+   "id": "nc-roots-interp",
+   "title": "Root Finding and Interpolation",
+   "description": "Solving f(x) = 0 and filling in between data points: bisection with its guaranteed halving, Newton and secant methods with their convergence orders measured from real error sequences, fixed-point iteration and the derivative test that predicts when it diverges, polynomial interpolation in Lagrange and Newton divided-difference form with Runge's phenomenon, and piecewise linear and natural cubic splines.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Bisection Method",
+    "Newton and Secant Methods",
+    "Fixed-Point Iteration",
+    "Polynomial Interpolation",
+    "Splines"
+   ],
+   "es": {
+    "title": "Búsqueda de raíces e interpolación",
+    "description": "Resolver f(x) = 0 y rellenar entre puntos de datos: la bisección con su reducción a la mitad garantizada, los métodos de Newton y de la secante con sus órdenes de convergencia medidos a partir de secuencias de error reales, la iteración de punto fijo y la prueba de la derivada que predice cuándo diverge, la interpolación polinomial en forma de Lagrange y de diferencias divididas de Newton con el fenómeno de Runge, y los splines lineales a trozos y cúbicos naturales."
+   }
+  },
+  {
+   "id": "nc-linear",
+   "title": "Numerical Linear Algebra",
+   "description": "Solving linear systems the way numerical libraries do: Gaussian elimination with partial pivoting and why a tiny pivot ruins the answer, LU decomposition computed once and reused for many right-hand sides, condition numbers and the ill-conditioned Hilbert matrix, Jacobi and Gauss-Seidel iteration with diagonal dominance, and least squares through QR, comparing classical and modified Gram-Schmidt.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Gaussian Elimination with Pivoting",
+    "LU Decomposition",
+    "Condition Numbers",
+    "Iterative Methods",
+    "Least Squares and QR"
+   ],
+   "es": {
+    "title": "Álgebra lineal numérica",
+    "description": "Resolver sistemas lineales como lo hacen las bibliotecas numéricas: la eliminación gaussiana con pivoteo parcial y por qué un pivote diminuto arruina la respuesta, la descomposición LU calculada una vez y reutilizada para muchos lados derechos, los números de condición y la matriz de Hilbert mal condicionada, la iteración de Jacobi y de Gauss-Seidel con dominancia diagonal, y los mínimos cuadrados mediante QR, comparando Gram-Schmidt clásico y modificado."
+   }
+  },
+  {
+   "id": "nc-calculus-odes",
+   "title": "Integration and Differential Equations",
+   "description": "Calculus done by computers: the truncation versus rounding trade-off in numerical differentiation and the optimal step size, adaptive Simpson and Gauss-Legendre quadrature, seeded Monte Carlo integration and its 1/sqrt(n) error, Euler and fourth-order Runge-Kutta for ODEs with their error measured against step size, and stability and stiffness, where explicit Euler explodes and implicit Euler does not.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Numerical Differentiation Error",
+    "Adaptive and Gaussian Quadrature",
+    "Monte Carlo Integration",
+    "Euler and Runge-Kutta Methods",
+    "Stability and Stiffness"
+   ],
+   "es": {
+    "title": "Integración y ecuaciones diferenciales",
+    "description": "El cálculo hecho por computadoras: el compromiso entre truncamiento y redondeo en la derivación numérica y el tamaño de paso óptimo, la cuadratura adaptativa de Simpson y la de Gauss-Legendre, la integración de Monte Carlo con semilla y su error 1/sqrt(n), Euler y Runge-Kutta de cuarto orden para EDO con su error medido frente al tamaño de paso, y la estabilidad y la rigidez, donde Euler explícito explota y Euler implícito no."
    }
   }
  ]
