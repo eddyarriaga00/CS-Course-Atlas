@@ -34488,8 +34488,8 @@ window.COURSE_CURRICULUM = {
             "es": "Respuesta a incidentes"
           },
           "definition": {
-            "en": "The planned process for handling a security incident. NIST's classic lifecycle is preparation; detection and analysis; containment, eradication and recovery; and post-incident activity. Teams track time to detect and time to contain, preserve evidence, communicate with those affected and learn through blameless reviews.",
-            "es": "El proceso planificado para manejar un incidente de seguridad. El ciclo clásico de NIST es preparación; detección y análisis; contención, erradicación y recuperación; y actividades posteriores al incidente. Los equipos miden el tiempo para detectar y el tiempo para contener, preservan la evidencia, se comunican con los afectados y aprenden con revisiones sin culpas."
+            "en": "The planned process for handling a security incident. NIST's classic lifecycle is preparation; detection and analysis; containment, eradication and recovery; and post-incident activity. (Revision 3 of NIST's guide, from 2025, maps these steps onto the Cybersecurity Framework 2.0 functions.) Teams track time to detect and time to contain, preserve evidence, communicate with those affected and learn through blameless reviews.",
+            "es": "El proceso planificado para manejar un incidente de seguridad. El ciclo clásico de NIST es preparación; detección y análisis; contención, erradicación y recuperación; y actividades posteriores al incidente. (La revisión 3 de la guía de NIST, de 2025, ubica estos pasos en las funciones del Cybersecurity Framework 2.0.) Los equipos miden el tiempo para detectar y el tiempo para contener, preservan la evidencia, se comunican con los afectados y aprenden con revisiones sin culpas."
           }
         },
         {
