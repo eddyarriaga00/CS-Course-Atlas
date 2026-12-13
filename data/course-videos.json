@@ -304,6 +304,12 @@
    "type": "video",
    "title": "40 Years Of Software Engineering Experience In 19 Minutes",
    "channel": "Modern Software Engineering"
+  },
+  "game-design": {
+   "id": "Cm2_drGLGbc",
+   "type": "video",
+   "title": "10 Game Design Lessons from 10 Years of GMTK",
+   "channel": "Game Maker's Toolkit"
   }
  },
  "modules": {
@@ -9134,6 +9140,142 @@
      "type": "video",
      "title": "How to Get a Developer Job – Even in This Economy [Full Course]",
      "channel": "freeCodeCamp.org"
+    }
+   }
+  },
+  "gdes-foundations": {
+   "topics": {
+    "Games as Systems": {
+     "id": "blj91KLOvZQ",
+     "type": "video",
+     "title": "What Is a Game? - How This Question Limits Our Medium - Extra Credits",
+     "channel": "Extra Credits"
+    },
+    "Core Loops": {
+     "id": "aDE69s3pp7M",
+     "type": "video",
+     "title": "Core Game Loops",
+     "channel": "Timothy Cain"
+    },
+    "Player Motivation": {
+     "id": "uepAJ-rqJKA",
+     "type": "video",
+     "title": "Aesthetics of Play - Redefining Genres in Gaming - Extra Credits",
+     "channel": "Extra Credits"
+    },
+    "Paper Prototyping and Iteration": {
+     "id": "8tHJgtbj6rs",
+     "type": "video",
+     "title": "What's the Point of Prototyping?",
+     "channel": "Game Maker's Toolkit"
+    },
+    "One-Page Design Documents": {
+     "id": "GXmsxYm0Mk0",
+     "type": "video",
+     "title": "One-Page Designs",
+     "channel": "mediaXstanford"
+    }
+   }
+  },
+  "gdes-mechanics": {
+   "topics": {
+    "Mechanics and Verbs": {
+     "id": "7daTGyVZ60I",
+     "type": "video",
+     "title": "The Secret of Mario's Jump (and other Versatile Verbs)",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Probability and Randomness": {
+     "id": "dwI5b-wRLic",
+     "type": "video",
+     "title": "The Two Types of Random in Game Design",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Balancing with Numbers": {
+     "id": "e31OSVZF77w",
+     "type": "video",
+     "title": "Perfect Imbalance - Why Unbalanced Design Creates Balanced Play - Extra Credits",
+     "channel": "Extra Credits"
+    },
+    "Game Economies": {
+     "id": "W39TtF14i8I",
+     "type": "video",
+     "title": "MMO Economies - How to Manage Inflation in Virtual Economies - Extra Credits",
+     "channel": "Extra Credits"
+    },
+    "Difficulty and Flow": {
+     "id": "gkvyYTSKTQY",
+     "type": "video",
+     "title": "Super Mario's Invisible Difficulty Settings",
+     "channel": "Game Maker's Toolkit"
+    }
+   }
+  },
+  "gdes-levels": {
+   "topics": {
+    "Level Design Principles": {
+     "id": "dBmIkEvEBtA",
+     "type": "video",
+     "title": "Super Mario 3D World's 4 Step Level Design",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Onboarding and Tutorials": {
+     "id": "MMggqenxuZc",
+     "type": "video",
+     "title": "Half-Life 2's Invisible Tutorial",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Narrative Design": {
+     "id": "RwlnCn2EB9o",
+     "type": "video",
+     "title": "How Level Design Can Tell a Story",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Game Feel and Feedback": {
+     "id": "216_5nu4aVQ",
+     "type": "video",
+     "title": "Secrets of Game Feel and Juice",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Accessible and Inclusive Design": {
+     "id": "xrqdU4cZaLw",
+     "type": "video",
+     "title": "Making Games Better for Gamers with Colourblindness & Low Vision | Designing for Disability",
+     "channel": "Game Maker's Toolkit"
+    }
+   }
+  },
+  "gdes-testing": {
+   "topics": {
+    "Planning Playtests": {
+     "id": "COxb3X-aBS0",
+     "type": "video",
+     "title": "How I Handle Playtesting",
+     "channel": "Jonas Tyroller"
+    },
+    "Analysing Playtest Data": {
+     "id": "7rqfbvnO_H0",
+     "type": "video",
+     "title": "Slay the Spire: Metrics Driven Design and Balance",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Iterating on Feedback": {
+     "id": "TW7T9s1nYiU",
+     "type": "video",
+     "title": "Making Your Games Better with Psychology and Playtesting, the Uncharted Way",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Scope and Production": {
+     "id": "UvCri1tqIxQ",
+     "type": "video",
+     "title": "Making Your First Game: Minimum Viable Product - Scope Small, Start Right - Extra Credits",
+     "channel": "Extra Credits"
+    },
+    "Ethics in Game Design": {
+     "id": "-Uha5c7hJdA",
+     "type": "video",
+     "title": "The Loot Box Question - Designing Ethical Lootboxes: I - Extra Credits",
+     "channel": "Extra Credits"
     }
    }
   }

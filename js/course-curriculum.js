@@ -1455,6 +1455,30 @@ window.COURSE_CURRICULUM = {
           "cap-shipping"
         ]
       }
+    ],
+    "game-design": [
+      {
+        "id": "gdes-systems",
+        "title": {
+          "en": "Systems and Mechanics",
+          "es": "Sistemas y mecánicas"
+        },
+        "modules": [
+          "gdes-foundations",
+          "gdes-mechanics"
+        ]
+      },
+      {
+        "id": "gdes-experience",
+        "title": {
+          "en": "Experience and Production",
+          "es": "Experiencia y producción"
+        },
+        "modules": [
+          "gdes-levels",
+          "gdes-testing"
+        ]
+      }
     ]
   },
   "modules": {
@@ -72969,6 +72993,1424 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "It follows 'accomplished X, measured by Y, by doing Z': a strong verb, a concrete method and technology, and a measured result with its context. The others state duties, vague activity or adjectives that any candidate could claim.",
             "es": "Sigue la fórmula «logré X, medido por Y, haciendo Z»: un verbo fuerte, un método y una tecnología concretos, y un resultado medido con su contexto. Las demás expresan obligaciones, actividad vaga o adjetivos que cualquier candidato podría atribuirse."
+          }
+        }
+      ]
+    },
+    "gdes-foundations": {
+      "minutes": 95,
+      "prerequisites": [],
+      "whyItMatters": {
+        "en": "Most first games fail for design reasons, not technical ones: the rules give the player nothing interesting to decide, the loop is too slow to feel rewarding, or nobody can say what the game is supposed to feel like. All of that can be found and fixed with paper, a pencil and a die in an afternoon, long before anyone writes code or draws art. This module gives you the vocabulary designers use to take a game apart (formal elements, core loops, MDA, player motivation) and the habits that make design cheap to change: paper prototypes, quick playtests and a one-page design document. No programming is needed; everything here works whether you later build in a canvas, an engine or on a tabletop.",
+        "es": "La mayoría de los primeros juegos fallan por razones de diseño, no técnicas: las reglas no le dan al jugador nada interesante que decidir, el ciclo es demasiado lento para sentirse gratificante o nadie sabe decir qué se supone que debe sentirse al jugarlo. Todo eso se puede encontrar y arreglar con papel, lápiz y un dado en una tarde, mucho antes de que alguien escriba código o dibuje arte. Este módulo te da el vocabulario que usan los diseñadores para desarmar un juego (elementos formales, ciclos principales, MDA, motivación del jugador) y los hábitos que hacen barato cambiar el diseño: prototipos en papel, pruebas rápidas con jugadores y un documento de diseño de una página. No hace falta programar; todo esto sirve igual si después construyes en un canvas, en un motor o sobre una mesa."
+      },
+      "objectives": {
+        "en": [
+          "Describe any game, including your own idea, with the eight formal elements and spot which one is missing or weak.",
+          "Draw a game's nested loops (moment-to-moment, core loop, meta loop) and time them with simple arithmetic.",
+          "Use the MDA framework, player types and the intrinsic/extrinsic distinction to predict how a mechanic will feel.",
+          "Build a paper prototype, run it, and turn measurements (game length, fuel left, survey scores) into a rule change.",
+          "Write a one-page design document with a pitch, target feeling, loop, rules, scope and the question the next playtest must answer."
+        ],
+        "es": [
+          "Describir cualquier juego, incluida tu propia idea, con los ocho elementos formales y detectar cuál falta o es débil.",
+          "Dibujar los ciclos anidados de un juego (de cada segundo, principal y meta) y medir su duración con aritmética sencilla.",
+          "Usar el marco MDA, los tipos de jugador y la diferencia entre motivación intrínseca y extrínseca para predecir cómo se sentirá una mecánica.",
+          "Construir un prototipo en papel, jugarlo y convertir mediciones (duración de la partida, combustible restante, puntajes de encuesta) en un cambio de reglas.",
+          "Escribir un documento de diseño de una página con la idea central, la sensación buscada, el ciclo, las reglas, el alcance y la pregunta que debe responder la próxima prueba."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Basic arithmetic: averages, fractions and percentages",
+          "Having played a few games of any kind (board, card or video) and being curious about why they work"
+        ],
+        "es": [
+          "Aritmética básica: promedios, fracciones y porcentajes",
+          "Haber jugado algunos juegos de cualquier tipo (de mesa, de cartas o videojuegos) y tener curiosidad por saber por qué funcionan"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A game is a system of formal elements; if players have no meaningful decisions, the outcome is just luck and the system needs a new rule, not more content.",
+          "Games run on nested loops: a second-by-second action inside a core loop of tens of seconds inside a meta loop across sessions. Time each loop; a reward that arrives too rarely feels like no reward.",
+          "MDA: designers build mechanics, which produce dynamics in play, which players feel as aesthetics. Players meet the game from the aesthetic end, so decide the target feeling first.",
+          "Paper prototypes make rule changes cost minutes instead of days; measure something in every test and change one variable at a time.",
+          "A one-page design document is a communication tool: pitch, feeling, loop, rules, scope and the next test question, short enough that everyone actually reads it."
+        ],
+        "es": [
+          "Un juego es un sistema de elementos formales; si los jugadores no tienen decisiones significativas, el resultado es pura suerte y el sistema necesita una regla nueva, no más contenido.",
+          "Los juegos funcionan con ciclos anidados: una acción de cada segundo dentro de un ciclo principal de decenas de segundos, dentro de un ciclo meta que cruza sesiones. Mide cada ciclo; una recompensa que llega demasiado rara vez se siente como ninguna recompensa.",
+          "MDA: los diseñadores construyen mecánicas, que producen dinámicas al jugar, que los jugadores sienten como estética. Los jugadores llegan al juego por el lado de la estética, así que decide primero la sensación que buscas.",
+          "Los prototipos en papel hacen que un cambio de reglas cueste minutos en lugar de días; mide algo en cada prueba y cambia una sola variable a la vez.",
+          "Un documento de diseño de una página es una herramienta de comunicación: idea central, sensación, ciclo, reglas, alcance y la pregunta de la próxima prueba, lo bastante corto para que todos lo lean de verdad."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Starting with content (story, art, a long list of features) before the core loop is fun on paper, so weeks are spent decorating a system nobody enjoys.",
+          "Confusing a dynamic with a mechanic: \"players hoard fuel\" is not a rule you can write; you change it by changing the mechanics that cause it.",
+          "Changing three rules after a playtest and then not knowing which change fixed or broke the game.",
+          "Writing a 40-page design bible that is out of date in a week instead of a one-page document that is kept current."
+        ],
+        "es": [
+          "Empezar por el contenido (historia, arte, una larga lista de funciones) antes de que el ciclo principal sea divertido en papel, de modo que se pasan semanas decorando un sistema que nadie disfruta.",
+          "Confundir una dinámica con una mecánica: \"los jugadores acumulan combustible\" no es una regla que puedas escribir; lo cambias modificando las mecánicas que lo causan.",
+          "Cambiar tres reglas después de una prueba y luego no saber cuál cambio arregló o rompió el juego.",
+          "Escribir una biblia de diseño de 40 páginas que queda desactualizada en una semana en lugar de un documento de una página que se mantiene al día."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Pick a board or card game you know and fill in the eight formal elements for it in a table. Then remove one element (for example, the conflict) and describe what kind of activity is left.",
+          "Draw the nested loops of a game you play often: what you do every second, every 30 seconds and every session. Time one core loop with a stopwatch and count how many fit in a typical session.",
+          "For three mechanics of a game you like, write the chain mechanic → dynamic → aesthetic. Then invent one new mechanic that would push the same game towards a different aesthetic (for example, from challenge to fellowship).",
+          "Build a paper prototype of a tiny game on a 5 × 5 grid with one die and some coins. Play it three times, record one number each time (turns, score, resources left), change one rule and play three more times.",
+          "Write a one-page design document for the prototype you just built, ending with the single question your next playtest must answer and the number that would count as success."
+        ],
+        "es": [
+          "Elige un juego de mesa o de cartas que conozcas y completa una tabla con sus ocho elementos formales. Luego quita un elemento (por ejemplo, el conflicto) y describe qué tipo de actividad queda.",
+          "Dibuja los ciclos anidados de un juego que juegues seguido: qué haces cada segundo, cada 30 segundos y cada sesión. Mide un ciclo principal con un cronómetro y cuenta cuántos caben en una sesión típica.",
+          "Para tres mecánicas de un juego que te guste, escribe la cadena mecánica → dinámica → estética. Luego inventa una mecánica nueva que empuje ese mismo juego hacia otra estética (por ejemplo, del desafío al compañerismo).",
+          "Construye un prototipo en papel de un juego diminuto sobre una cuadrícula de 5 × 5 con un dado y algunas monedas. Juégalo tres veces, anota un número cada vez (turnos, puntaje, recursos restantes), cambia una regla y juega tres veces más.",
+          "Escribe un documento de diseño de una página para el prototipo que acabas de construir, terminando con la única pregunta que debe responder tu próxima prueba y el número que contaría como éxito."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a race game where each player just rolls a die and moves fail as a game, and what is the smallest kind of change that fixes it?",
+          "In MDA, which end do designers work from and which end do players experience first, and why does that matter when you plan a game?",
+          "A core loop lasts 40 seconds and pays 5 coins; an upgrade costs 150 coins and a session lasts 4 minutes. What problem does this reveal?",
+          "Why should you change only one rule between paper playtests?"
+        ],
+        "es": [
+          "¿Por qué falla como juego una carrera donde cada jugador solo tira un dado y avanza, y cuál es el tipo de cambio más pequeño que la arregla?",
+          "En MDA, ¿desde qué extremo trabajan los diseñadores y qué extremo experimentan primero los jugadores, y por qué importa eso al planear un juego?",
+          "Un ciclo principal dura 40 segundos y paga 5 monedas; una mejora cuesta 150 monedas y una sesión dura 4 minutos. ¿Qué problema revela esto?",
+          "¿Por qué deberías cambiar una sola regla entre pruebas en papel?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Games as Systems",
+            "es": "Los juegos como sistemas"
+          },
+          "definition": {
+            "en": "Viewing a game as interacting parts (the formal elements: players, objectives, procedures, rules, resources, conflict, boundaries and outcome) that produce goals, feedback and meaningful decisions when they run together.",
+            "es": "Ver un juego como partes que interactúan (los elementos formales: jugadores, objetivos, procedimientos, reglas, recursos, conflicto, límites y desenlace) y que, al funcionar juntas, producen metas, retroalimentación y decisiones significativas."
+          }
+        },
+        {
+          "term": {
+            "en": "Core Loops",
+            "es": "Ciclos principales"
+          },
+          "definition": {
+            "en": "The repeated cycle of actions at the heart of a game (for example explore → collect → spend), nested inside a longer meta loop and built from moment-to-moment actions.",
+            "es": "El ciclo repetido de acciones en el centro de un juego (por ejemplo explorar → recolectar → gastar), anidado dentro de un ciclo meta más largo y formado por acciones de cada momento."
+          }
+        },
+        {
+          "term": {
+            "en": "Player Motivation",
+            "es": "Motivación del jugador"
+          },
+          "definition": {
+            "en": "Why people keep playing: the aesthetics of MDA (challenge, discovery, fellowship and others), player types such as achievers, explorers, socialisers and killers, and intrinsic (the activity itself) versus extrinsic (points, badges, prizes) rewards.",
+            "es": "Por qué la gente sigue jugando: la estética de MDA (desafío, descubrimiento, compañerismo y otras), tipos de jugador como triunfadores, exploradores, socializadores y asesinos, y recompensas intrínsecas (la actividad misma) frente a extrínsecas (puntos, insignias, premios)."
+          }
+        },
+        {
+          "term": {
+            "en": "Paper Prototyping and Iteration",
+            "es": "Prototipos en papel e iteración"
+          },
+          "definition": {
+            "en": "Testing a game's rules with cheap physical materials (paper, cards, dice, tokens) and improving them in short cycles of play, measure, change one thing, play again.",
+            "es": "Probar las reglas de un juego con materiales físicos baratos (papel, cartas, dados, fichas) y mejorarlas en ciclos cortos de jugar, medir, cambiar una cosa y volver a jugar."
+          }
+        },
+        {
+          "term": {
+            "en": "One-Page Design Documents",
+            "es": "Documentos de diseño de una página"
+          },
+          "definition": {
+            "en": "A single page that states a game's pitch, target feeling, core loop, key rules, scope and open questions, kept short so the whole team reads it and keeps it current.",
+            "es": "Una sola página que expone la idea central de un juego, la sensación buscada, el ciclo principal, las reglas clave, el alcance y las preguntas abiertas, breve para que todo el equipo la lea y la mantenga al día."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Hunicke, LeBlanc & Zubek, \"MDA: A Formal Approach to Game Design and Game Research\" (2004, PDF)",
+            "es": "Hunicke, LeBlanc y Zubek, \"MDA: A Formal Approach to Game Design and Game Research\" (2004, PDF, en inglés)"
+          },
+          "url": "https://users.cs.northwestern.edu/~hunicke/MDA.pdf"
+        },
+        {
+          "label": {
+            "en": "Raph Koster, A Theory of Fun for Game Design: the book's site",
+            "es": "Raph Koster, A Theory of Fun for Game Design: sitio del libro (en inglés)"
+          },
+          "url": "https://www.theoryoffun.com/"
+        },
+        {
+          "label": {
+            "en": "MIT OpenCourseWare CMS.608 Game Design (Spring 2014): readings and assignments on paper games",
+            "es": "MIT OpenCourseWare CMS.608 Diseño de juegos (primavera 2014): lecturas y tareas con juegos en papel (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/cms-608-game-design-spring-2014/"
+        },
+        {
+          "label": {
+            "en": "Daniel Cook (Lostgarden), \"Loops and Arcs\"",
+            "es": "Daniel Cook (Lostgarden), \"Loops and Arcs\" (en inglés)"
+          },
+          "url": "https://lostgarden.com/2012/04/30/loops-and-arcs/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which formal element is missing from \"each player rolls a die and moves; first to square 20 wins\"?",
+            "es": "¿Qué elemento formal le falta a \"cada jugador tira un dado y avanza; gana el primero en llegar a la casilla 20\"?"
+          },
+          "options": {
+            "en": [
+              "None is missing, but there are no meaningful decisions, so the outcome is pure luck",
+              "An objective",
+              "Rules",
+              "Boundaries"
+            ],
+            "es": [
+              "No falta ninguno, pero no hay decisiones significativas, así que el resultado es pura suerte",
+              "Un objetivo",
+              "Reglas",
+              "Límites"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "It has players, an objective, procedures, rules, boundaries and an outcome. What it lacks is a choice: the dice play the game. Formal elements are necessary, not sufficient; interesting decisions make it a game worth playing.",
+            "es": "Tiene jugadores, objetivo, procedimientos, reglas, límites y desenlace. Lo que le falta es una elección: los dados juegan por ti. Los elementos formales son necesarios, no suficientes; las decisiones interesantes hacen que valga la pena jugarlo."
+          }
+        },
+        {
+          "question": {
+            "en": "In the MDA framework, \"players crowd around firefly clusters and avoid long dashes\" is…",
+            "es": "En el marco MDA, \"los jugadores se amontonan cerca de grupos de luciérnagas y evitan los recorridos largos\" es…"
+          },
+          "options": {
+            "en": [
+              "A dynamic",
+              "A mechanic",
+              "An aesthetic",
+              "A boundary"
+            ],
+            "es": [
+              "Una dinámica",
+              "Una mecánica",
+              "Una estética",
+              "Un límite"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "It is behaviour that emerges when the rules run (fuel −1 per move, fireflies refill fuel). You cannot write it directly as a rule; you change it by changing mechanics. The feeling it produces (tension) is the aesthetic.",
+            "es": "Es un comportamiento que surge cuando las reglas funcionan (combustible −1 por movimiento, las luciérnagas lo recargan). No puedes escribirlo directamente como regla; lo cambias modificando mecánicas. La sensación que produce (tensión) es la estética."
+          }
+        },
+        {
+          "question": {
+            "en": "A core loop takes 30 s and pays 4 gems. A session lasts 5 minutes. How many gems does a session earn?",
+            "es": "Un ciclo principal dura 30 s y paga 4 gemas. Una sesión dura 5 minutos. ¿Cuántas gemas gana una sesión?"
+          },
+          "options": {
+            "en": [
+              "40",
+              "20",
+              "60",
+              "150"
+            ],
+            "es": [
+              "40",
+              "20",
+              "60",
+              "150"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "5 minutes = 300 s, so 300 / 30 = 10 loops, and 10 × 4 = 40 gems.",
+            "es": "5 minutos = 300 s, así que 300 / 30 = 10 ciclos, y 10 × 4 = 40 gemas."
+          }
+        },
+        {
+          "question": {
+            "en": "Which reward is intrinsic?",
+            "es": "¿Cuál recompensa es intrínseca?"
+          },
+          "options": {
+            "en": [
+              "The satisfaction of finally solving a tricky puzzle",
+              "A badge for logging in seven days in a row",
+              "Bonus coins for watching an advert",
+              "A place on a weekly leaderboard"
+            ],
+            "es": [
+              "La satisfacción de por fin resolver un acertijo difícil",
+              "Una insignia por entrar siete días seguidos",
+              "Monedas extra por ver un anuncio",
+              "Un lugar en una tabla semanal"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Intrinsic rewards come from the activity itself. Badges, coins and leaderboard places are extrinsic: they are attached from outside and can even crowd out enjoyment if they replace it.",
+            "es": "Las recompensas intrínsecas vienen de la actividad misma. Insignias, monedas y lugares en una tabla son extrínsecas: se agregan desde fuera e incluso pueden desplazar el disfrute si lo reemplazan."
+          }
+        },
+        {
+          "question": {
+            "en": "Your card game lasts 35 minutes; the target is 15. Each round removes about 3 HP from a player, and a round takes 3.5 minutes. Which starting HP gives the closest length without going over?",
+            "es": "Tu juego de cartas dura 35 minutos; la meta es 15. Cada ronda le quita unos 3 HP a un jugador y una ronda dura 3.5 minutos. ¿Qué HP inicial da la duración más cercana sin pasarse?"
+          },
+          "options": {
+            "en": [
+              "12 HP (4 rounds, 14 min)",
+              "15 HP (5 rounds, 17.5 min)",
+              "30 HP (10 rounds, 35 min)",
+              "6 HP (2 rounds, 7 min)"
+            ],
+            "es": [
+              "12 HP (4 rondas, 14 min)",
+              "15 HP (5 rondas, 17.5 min)",
+              "30 HP (10 rondas, 35 min)",
+              "6 HP (2 rondas, 7 min)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Rounds = HP / 3 and minutes = rounds × 3.5. 12 HP gives 4 rounds = 14 minutes, the longest game that stays within 15; 15 HP overshoots at 17.5.",
+            "es": "Rondas = HP / 3 y minutos = rondas × 3.5. 12 HP da 4 rondas = 14 minutos, la partida más larga que no pasa de 15; 15 HP se pasa con 17.5."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the main reason to prototype rules on paper before coding them?",
+            "es": "¿Cuál es la razón principal para probar las reglas en papel antes de programarlas?"
+          },
+          "options": {
+            "en": [
+              "A rule change costs minutes instead of days, so you can test many ideas cheaply",
+              "Paper games are always more fun than video games",
+              "Players cannot give feedback on digital prototypes",
+              "Paper prototypes do not need playtesting"
+            ],
+            "es": [
+              "Un cambio de regla cuesta minutos en lugar de días, así que puedes probar muchas ideas a bajo costo",
+              "Los juegos en papel siempre son más divertidos que los videojuegos",
+              "Los jugadores no pueden opinar sobre prototipos digitales",
+              "Los prototipos en papel no necesitan pruebas con jugadores"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Prototyping is about learning fast. Crossing out a number on a card takes seconds; changing and rebuilding code, art and UI takes much longer. Paper prototypes still need real players.",
+            "es": "Prototipar sirve para aprender rápido. Tachar un número en una carta toma segundos; cambiar y reconstruir código, arte e interfaz toma mucho más. Los prototipos en papel siguen necesitando jugadores reales."
+          }
+        },
+        {
+          "question": {
+            "en": "What belongs on a one-page design document?",
+            "es": "¿Qué va en un documento de diseño de una página?"
+          },
+          "options": {
+            "en": [
+              "Pitch, target feeling, core loop, key rules, scope and the next question to test",
+              "The full backstory of every character",
+              "Every dialogue line in the game",
+              "A complete list of bugs"
+            ],
+            "es": [
+              "Idea central, sensación buscada, ciclo principal, reglas clave, alcance y la próxima pregunta a probar",
+              "La historia completa de cada personaje",
+              "Cada línea de diálogo del juego",
+              "Una lista completa de errores"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The page exists so everyone shares the same picture of the game and knows what is being tested next. Lore, scripts and bug lists live elsewhere.",
+            "es": "La página existe para que todos compartan la misma imagen del juego y sepan qué se probará después. La historia de fondo, los guiones y las listas de errores van en otro lado."
+          }
+        }
+      ]
+    },
+    "gdes-mechanics": {
+      "minutes": 120,
+      "prerequisites": [
+        "gdes-foundations"
+      ],
+      "whyItMatters": {
+        "en": "Players feel balance long before they can explain it: the weapon everyone uses because it is simply better, the loot drop that never comes, the shop prices that stop meaning anything after a week, the level where half of them quit. Behind each of those feelings is a small calculation a designer could have done on paper: an expected value, a damage-per-second comparison, a probability, a sources-and-sinks table, a difficulty curve. This module teaches those calculations with nothing more than arithmetic and fractions, and, just as important, when the numbers should give way to playtesting, because a perfectly even spreadsheet can still be a boring game.",
+        "es": "Los jugadores sienten el balance mucho antes de poder explicarlo: el arma que todos usan porque simplemente es mejor, el botín que nunca llega, los precios de la tienda que dejan de significar algo después de una semana, el nivel donde la mitad abandona. Detrás de cada una de esas sensaciones hay un cálculo pequeño que un diseñador pudo hacer en papel: un valor esperado, una comparación de daño por segundo, una probabilidad, una tabla de fuentes y sumideros, una curva de dificultad. Este módulo enseña esos cálculos con nada más que aritmética y fracciones y, lo que es igual de importante, cuándo los números deben ceder ante las pruebas con jugadores, porque una hoja de cálculo perfectamente pareja todavía puede ser un juego aburrido."
+      },
+      "objectives": {
+        "en": [
+          "Design a small set of verbs and map their interactions with objects to find versatile verbs and emergent combinations.",
+          "Compute dice probabilities, expected values of loot tables and the chance of at least one success in n tries, and design a pity timer.",
+          "Compare units or weapons by DPS, time-to-kill and cost efficiency, and detect dominant options with a cost curve or payoff matrix.",
+          "Balance an in-game economy by listing sources and sinks per player per day and choosing sinks that stop inflation.",
+          "Read playtest clear rates as a difficulty curve, spot spikes, and design dynamic difficulty that keeps players in the flow channel."
+        ],
+        "es": [
+          "Diseñar un conjunto pequeño de verbos y mapear sus interacciones con objetos para encontrar verbos versátiles y combinaciones emergentes.",
+          "Calcular probabilidades con dados, valores esperados de tablas de botín y la probabilidad de al menos un éxito en n intentos, y diseñar un contador de lástima.",
+          "Comparar unidades o armas por DPS, tiempo para eliminar y eficiencia de costo, y detectar opciones dominantes con una curva de costo o una matriz de pagos.",
+          "Balancear la economía de un juego listando fuentes y sumideros por jugador por día y eligiendo sumideros que frenen la inflación.",
+          "Leer las tasas de éxito de las pruebas como una curva de dificultad, detectar picos y diseñar dificultad dinámica que mantenga a los jugadores en el canal de flujo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The formal elements, core loops and paper prototyping from What Makes Games Work",
+          "Fractions, percentages and multiplying decimals by hand"
+        ],
+        "es": [
+          "Los elementos formales, los ciclos principales y los prototipos en papel de Qué hace funcionar a un juego",
+          "Fracciones, porcentajes y multiplicar decimales a mano"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Good verbs are versatile: one verb that interacts with many objects creates more play than many single-use verbs.",
+          "Expected value = Σ probability × value; P(at least one success in n tries) = 1 − (1 − p)ⁿ. Pity timers cap the bad luck tail without changing the average much.",
+          "Input randomness (dealt before you decide) invites planning; output randomness (rolled after you commit) creates suspense but can feel unfair.",
+          "Balance is relative: compare DPS, time-to-kill and power per cost, and make sure no option is never worse than another (a dominant strategy).",
+          "An economy inflates when sources exceed sinks; difficulty should rise in a sawtooth that keeps challenge just ahead of skill."
+        ],
+        "es": [
+          "Los buenos verbos son versátiles: un verbo que interactúa con muchos objetos crea más juego que muchos verbos de un solo uso.",
+          "Valor esperado = Σ probabilidad × valor; P(al menos un éxito en n intentos) = 1 − (1 − p)ⁿ. Los contadores de lástima cortan la cola de mala suerte sin cambiar mucho el promedio.",
+          "La aleatoriedad de entrada (repartida antes de decidir) invita a planear; la de salida (tirada después de comprometerte) crea suspenso pero puede sentirse injusta.",
+          "El balance es relativo: compara DPS, tiempo para eliminar y poder por costo, y asegúrate de que ninguna opción sea nunca peor que otra (una estrategia dominante).",
+          "Una economía se infla cuando las fuentes superan a los sumideros; la dificultad debería subir en dientes de sierra que mantengan el desafío justo por delante de la habilidad."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Adding probabilities of repeated tries (\"5% per chest, so 10 chests is 50%\") instead of using 1 − (1 − p)ⁿ, which gives about 40%.",
+          "Balancing raw damage per hit and ignoring attack rate, range or cost, so a \"weak\" fast weapon secretly dominates.",
+          "Adding currency sources (quests, rewards, events) without matching sinks, so prices and rewards lose meaning within weeks.",
+          "Making difficulty rise in a straight line with no rests, or hiding dynamic difficulty so clumsily that players notice and feel patronised."
+        ],
+        "es": [
+          "Sumar probabilidades de intentos repetidos (\"5% por cofre, así que 10 cofres es 50%\") en lugar de usar 1 − (1 − p)ⁿ, que da cerca de 40%.",
+          "Balancear el daño bruto por golpe e ignorar la velocidad de ataque, el alcance o el costo, de modo que un arma rápida \"débil\" domina en secreto.",
+          "Agregar fuentes de moneda (misiones, premios, eventos) sin sumideros equivalentes, de modo que precios y recompensas pierden sentido en semanas.",
+          "Hacer que la dificultad suba en línea recta sin descansos, u ocultar la dificultad dinámica tan torpemente que los jugadores lo notan y se sienten tratados con condescendencia."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Draw a verb × object table for a game you know with three verbs and four objects. Mark each cell with what happens. Which verb is the most versatile, and which cell is an emergent combination the designers may not have planned?",
+          "Make a table of all 36 outcomes of two six-sided dice and count the ways to roll each sum. Then compute the probability of rolling 8 or more, and the probability of at least one double six in four rolls.",
+          "Design a 4-entry loot table whose expected value is exactly 50 gold, then add a pity timer that guarantees the rarest item by the 15th chest and compute what share of players will reach it.",
+          "List the gold sources and sinks per player per day in a game you play. Estimate the net flow and say whether its economy inflates. Propose one sink that players would enjoy rather than resent.",
+          "Sketch a difficulty curve for a 10-level game as a text chart with a sawtooth shape. Mark where new mechanics are introduced and where the rest levels go."
+        ],
+        "es": [
+          "Dibuja una tabla verbo × objeto para un juego que conozcas, con tres verbos y cuatro objetos. Marca en cada celda qué pasa. ¿Cuál verbo es el más versátil, y qué celda es una combinación emergente que quizá los diseñadores no planearon?",
+          "Haz una tabla con los 36 resultados de dos dados de seis caras y cuenta las formas de obtener cada suma. Luego calcula la probabilidad de sacar 8 o más, y la de al menos un doble seis en cuatro tiradas.",
+          "Diseña una tabla de botín de 4 entradas cuyo valor esperado sea exactamente 50 de oro, luego agrega un contador de lástima que garantice el objeto más raro en el cofre 15 y calcula qué parte de los jugadores llegará a él.",
+          "Enumera las fuentes y sumideros de oro por jugador por día de un juego que juegues. Estima el flujo neto y di si su economía se infla. Propón un sumidero que los jugadores disfruten en lugar de resentir.",
+          "Bosqueja una curva de dificultad para un juego de 10 niveles como gráfica de texto con forma de dientes de sierra. Marca dónde se introducen mecánicas nuevas y dónde van los niveles de descanso."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is the chance of at least one 5% drop in 10 chests not 50%, and what is it?",
+          "What is the difference between input randomness and output randomness, and what does each do to player decisions?",
+          "A unit deals the most damage per hit but attacks slowly and costs twice as much. How do you decide whether it is overpowered?",
+          "Your game gives players 200 gold a day and removes 150. What happens over a month, and what are two ways to fix it?"
+        ],
+        "es": [
+          "¿Por qué la probabilidad de al menos un botín de 5% en 10 cofres no es 50%, y cuánto es?",
+          "¿Cuál es la diferencia entre la aleatoriedad de entrada y la de salida, y qué le hace cada una a las decisiones del jugador?",
+          "Una unidad hace el mayor daño por golpe pero ataca lento y cuesta el doble. ¿Cómo decides si está demasiado fuerte?",
+          "Tu juego da a los jugadores 200 de oro al día y les quita 150. ¿Qué pasa en un mes, y cuáles son dos formas de arreglarlo?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Mechanics and Verbs",
+            "es": "Mecánicas y verbos"
+          },
+          "definition": {
+            "en": "Mechanics are the rules and actions of a game; verbs are what the player can do (jump, dive, trade). Affordances signal what an object lets you do, and emergence is new behaviour arising from simple rules combining.",
+            "es": "Las mecánicas son las reglas y acciones de un juego; los verbos son lo que el jugador puede hacer (saltar, picar, intercambiar). Las affordances señalan qué te permite hacer un objeto, y la emergencia es el comportamiento nuevo que surge al combinarse reglas simples."
+          }
+        },
+        {
+          "term": {
+            "en": "Probability and Randomness",
+            "es": "Probabilidad y aleatoriedad"
+          },
+          "definition": {
+            "en": "Using chance deliberately: dice distributions, loot tables with expected values, pity timers that cap bad luck, and the choice between input randomness (before decisions) and output randomness (after them).",
+            "es": "Usar el azar a propósito: distribuciones de dados, tablas de botín con valores esperados, contadores de lástima que limitan la mala suerte y la elección entre aleatoriedad de entrada (antes de decidir) y de salida (después)."
+          }
+        },
+        {
+          "term": {
+            "en": "Balancing with Numbers",
+            "es": "Balancear con números"
+          },
+          "definition": {
+            "en": "Comparing options on equal terms with damage per second, time-to-kill, cost curves and payoff matrices, so every option has a purpose and no strategy dominates.",
+            "es": "Comparar opciones en igualdad de condiciones con daño por segundo, tiempo para eliminar, curvas de costo y matrices de pagos, para que cada opción tenga un propósito y ninguna estrategia domine."
+          }
+        },
+        {
+          "term": {
+            "en": "Game Economies",
+            "es": "Economías de juego"
+          },
+          "definition": {
+            "en": "The flow of resources through a game: sources create currency or items, sinks remove them, and the balance between them decides whether prices stay meaningful or inflate.",
+            "es": "El flujo de recursos en un juego: las fuentes crean moneda u objetos, los sumideros los quitan, y el equilibrio entre ambos decide si los precios conservan su sentido o se inflan."
+          }
+        },
+        {
+          "term": {
+            "en": "Difficulty and Flow",
+            "es": "Dificultad y flujo"
+          },
+          "definition": {
+            "en": "Shaping challenge over time with difficulty curves and dynamic difficulty so that it stays matched to the player's growing skill: the flow channel between boredom and anxiety.",
+            "es": "Dar forma al desafío a lo largo del tiempo con curvas de dificultad y dificultad dinámica para que se mantenga a la altura de la habilidad creciente del jugador: el canal de flujo entre el aburrimiento y la ansiedad."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Ian Schreiber, Game Balance Concepts: a free online course on balance, probability and economies",
+            "es": "Ian Schreiber, Game Balance Concepts: curso gratuito en línea sobre balance, probabilidad y economías (en inglés)"
+          },
+          "url": "https://gamebalanceconcepts.wordpress.com/"
+        },
+        {
+          "label": {
+            "en": "MIT OpenCourseWare CMS.608, session 4: Mechanics, Dynamics, Aesthetics",
+            "es": "MIT OpenCourseWare CMS.608, sesión 4: Mecánicas, dinámicas y estética (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/cms-608-game-design-spring-2014/resources/ses04/"
+        },
+        {
+          "label": {
+            "en": "Daniel Cook, \"The Chemistry of Game Design\" (Game Developer)",
+            "es": "Daniel Cook, \"The Chemistry of Game Design\" (Game Developer, en inglés)"
+          },
+          "url": "https://www.gamedeveloper.com/design/the-chemistry-of-game-design"
+        },
+        {
+          "label": {
+            "en": "GDC Vault: free talks, including balance and economy design sessions",
+            "es": "GDC Vault: charlas gratuitas, incluidas sesiones de balance y diseño de economías (en inglés)"
+          },
+          "url": "https://gdcvault.com/free"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A chest gives 10 gold with probability 0.7, 50 gold with 0.25 and 400 gold with 0.05. What is its expected value?",
+            "es": "Un cofre da 10 de oro con probabilidad 0.7, 50 de oro con 0.25 y 400 de oro con 0.05. ¿Cuál es su valor esperado?"
+          },
+          "options": {
+            "en": [
+              "39.5 gold",
+              "153.3 gold",
+              "460 gold",
+              "50 gold"
+            ],
+            "es": [
+              "39.5 de oro",
+              "153.3 de oro",
+              "460 de oro",
+              "50 de oro"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "0.7 × 10 + 0.25 × 50 + 0.05 × 400 = 7 + 12.5 + 20 = 39.5. Averaging the three values (153.3) ignores how likely each one is.",
+            "es": "0.7 × 10 + 0.25 × 50 + 0.05 × 400 = 7 + 12.5 + 20 = 39.5. Promediar los tres valores (153.3) ignora qué tan probable es cada uno."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the probability of rolling a total of 7 with two six-sided dice?",
+            "es": "¿Cuál es la probabilidad de sacar un total de 7 con dos dados de seis caras?"
+          },
+          "options": {
+            "en": [
+              "1/6",
+              "1/12",
+              "7/36",
+              "1/11"
+            ],
+            "es": [
+              "1/6",
+              "1/12",
+              "7/36",
+              "1/11"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Six of the 36 equally likely pairs sum to 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). 6/36 = 1/6. The 11 possible sums are not equally likely.",
+            "es": "Seis de los 36 pares igualmente probables suman 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). 6/36 = 1/6. Las 11 sumas posibles no son igualmente probables."
+          }
+        },
+        {
+          "question": {
+            "en": "Weapon A hits for 30 every 1.5 s; weapon B hits for 9 every 0.4 s. Which has the higher DPS?",
+            "es": "El arma A golpea por 30 cada 1.5 s; el arma B golpea por 9 cada 0.4 s. ¿Cuál tiene mayor DPS?"
+          },
+          "options": {
+            "en": [
+              "B, 22.5 DPS against 20",
+              "A, because each hit is bigger",
+              "They are equal",
+              "A, 45 DPS against 22.5"
+            ],
+            "es": [
+              "B, 22.5 DPS contra 20",
+              "A, porque cada golpe es mayor",
+              "Son iguales",
+              "A, 45 DPS contra 22.5"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "DPS = damage / interval. A: 30 / 1.5 = 20. B: 9 / 0.4 = 22.5. Big hits can still lose to fast small ones.",
+            "es": "DPS = daño / intervalo. A: 30 / 1.5 = 20. B: 9 / 0.4 = 22.5. Los golpes grandes pueden perder contra golpes pequeños y rápidos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which is an example of input randomness?",
+            "es": "¿Cuál es un ejemplo de aleatoriedad de entrada?"
+          },
+          "options": {
+            "en": [
+              "A random map is generated, then the player plans a route through it",
+              "An attack roll decides whether a sword swing hits",
+              "A critical hit chance applied after the attack",
+              "A coin flip after both players lock in their moves"
+            ],
+            "es": [
+              "Se genera un mapa aleatorio y luego el jugador planea una ruta",
+              "Una tirada decide si un golpe de espada acierta",
+              "Una probabilidad de golpe crítico aplicada después del ataque",
+              "Un volado después de que ambos jugadores fijan sus jugadas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Input randomness comes before the decision and gives the player something to react to. The other three resolve after the player has committed: output randomness.",
+            "es": "La aleatoriedad de entrada llega antes de la decisión y le da al jugador algo a qué reaccionar. Las otras tres se resuelven después de que el jugador se comprometió: aleatoriedad de salida."
+          }
+        },
+        {
+          "question": {
+            "en": "Cards should follow the cost curve \"stat points = 2 × cost + 1\". A 4-cost card has 5 attack and 5 health. It is…",
+            "es": "Las cartas deben seguir la curva de costo \"puntos = 2 × costo + 1\". Una carta de costo 4 tiene 5 de ataque y 5 de vida. Está…"
+          },
+          "options": {
+            "en": [
+              "One point above the curve, so likely too strong",
+              "Exactly on the curve",
+              "One point below the curve",
+              "Impossible to judge without art"
+            ],
+            "es": [
+              "Un punto por encima de la curva, así que probablemente demasiado fuerte",
+              "Justo en la curva",
+              "Un punto por debajo de la curva",
+              "Imposible de juzgar sin el arte"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The curve gives 2 × 4 + 1 = 9 points; the card has 5 + 5 = 10. Unless it has a drawback, it is better than every on-curve 4-cost card.",
+            "es": "La curva da 2 × 4 + 1 = 9 puntos; la carta tiene 5 + 5 = 10. Si no tiene una desventaja, es mejor que todas las cartas de costo 4 que siguen la curva."
+          }
+        },
+        {
+          "question": {
+            "en": "Per player per day, an economy has sources of 120 + 80 gold and sinks of 60 + 40 + 50 gold. What is the net flow?",
+            "es": "Por jugador por día, una economía tiene fuentes de 120 + 80 de oro y sumideros de 60 + 40 + 50 de oro. ¿Cuál es el flujo neto?"
+          },
+          "options": {
+            "en": [
+              "+50 gold, so the economy inflates",
+              "−50 gold, so it deflates",
+              "0, balanced",
+              "+350 gold"
+            ],
+            "es": [
+              "+50 de oro, así que la economía se infla",
+              "−50 de oro, así que se desinfla",
+              "0, equilibrada",
+              "+350 de oro"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Sources 200 − sinks 150 = +50 per player per day. Money piles up faster than it leaves, so prices in player trading will climb.",
+            "es": "Fuentes 200 − sumideros 150 = +50 por jugador por día. El dinero se acumula más rápido de lo que sale, así que los precios entre jugadores subirán."
+          }
+        },
+        {
+          "question": {
+            "en": "According to flow theory, what happens when challenge rises far above the player's skill?",
+            "es": "Según la teoría del flujo, ¿qué pasa cuando el desafío sube muy por encima de la habilidad del jugador?"
+          },
+          "options": {
+            "en": [
+              "Anxiety and frustration",
+              "Boredom",
+              "Flow",
+              "Nothing, skill always catches up"
+            ],
+            "es": [
+              "Ansiedad y frustración",
+              "Aburrimiento",
+              "Flujo",
+              "Nada, la habilidad siempre alcanza"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Csikszentmihalyi's flow channel lies between boredom (skill far above challenge) and anxiety (challenge far above skill). Difficulty curves try to keep the two rising together.",
+            "es": "El canal de flujo de Csikszentmihalyi está entre el aburrimiento (habilidad muy por encima del desafío) y la ansiedad (desafío muy por encima de la habilidad). Las curvas de dificultad intentan que ambos suban juntos."
+          }
+        }
+      ]
+    },
+    "gdes-levels": {
+      "minutes": 110,
+      "prerequisites": [
+        "gdes-mechanics"
+      ],
+      "whyItMatters": {
+        "en": "Mechanics are only potential: players meet them through levels, tutorials, stories and the feel of every button press. A brilliant mechanic introduced in the wrong order, buried in a wall of tutorial text, attached to a story nobody can follow, or answered by a sluggish animation will feel bad no matter how good the rules are. And a game that only works for players with perfect colour vision and fast reflexes shuts out a large share of its audience. This module shows how designers plan levels beat by beat on grid paper, teach without text, budget the cost of branching stories, measure responsiveness in frames and milliseconds, and build in accessibility from the first sketch, with numbers you can check by hand.",
+        "es": "Las mecánicas son solo potencial: los jugadores las encuentran a través de niveles, tutoriales, historias y la sensación de cada botón. Una mecánica brillante introducida en el orden equivocado, enterrada bajo un muro de texto de tutorial, unida a una historia que nadie puede seguir o respondida por una animación lenta se sentirá mal por buenas que sean las reglas. Y un juego que solo funciona para quien tiene visión de color perfecta y reflejos rápidos deja fuera a una parte grande de su público. Este módulo muestra cómo los diseñadores planean niveles momento a momento en papel cuadriculado, enseñan sin texto, presupuestan el costo de las historias ramificadas, miden la respuesta en cuadros y milisegundos e integran la accesibilidad desde el primer bosquejo, con números que puedes comprobar a mano."
+      },
+      "objectives": {
+        "en": [
+          "Plan a level as a sequence of beats (introduce, develop, twist, conclude), sketch it as an ASCII grid and compute its pacing.",
+          "Use landmarks, sightlines and gating to guide players along a critical path while rewarding optional exploration.",
+          "Teach a mechanic through level design instead of text, and evaluate the tutorial with playtest numbers.",
+          "Count the scenes and writing cost of branching narratives and compare full trees with branch-and-bottleneck structures.",
+          "Budget input latency and attack telegraphs in frames and milliseconds, and apply accessibility guidelines such as redundant cues and remappable controls."
+        ],
+        "es": [
+          "Planear un nivel como una secuencia de momentos (introducir, desarrollar, girar, concluir), bosquejarlo como cuadrícula ASCII y calcular su ritmo.",
+          "Usar puntos de referencia, líneas de visión y bloqueos para guiar a los jugadores por un camino crítico mientras se premia la exploración opcional.",
+          "Enseñar una mecánica con el diseño del nivel en vez de texto, y evaluar el tutorial con números de las pruebas.",
+          "Contar las escenas y el costo de escritura de narrativas ramificadas y comparar árboles completos con estructuras de rama y cuello de botella.",
+          "Presupuestar la latencia de entrada y las señales de ataque en cuadros y milisegundos, y aplicar pautas de accesibilidad como señales redundantes y controles reasignables."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Verbs, difficulty curves and flow from Mechanics and Balance",
+          "Unit conversions (seconds and milliseconds) and powers of 2"
+        ],
+        "es": [
+          "Verbos, curvas de dificultad y flujo de Mecánicas y balance",
+          "Conversiones de unidades (segundos y milisegundos) y potencias de 2"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A good level introduces an idea safely, develops it, twists it and concludes with a test; pacing alternates intensity with rest.",
+          "Landmarks and sightlines tell players where to go without arrows; gates make them learn a skill before they can progress.",
+          "Full branching doubles content at every choice (2ⁿ endings); branch-and-bottleneck structures and remembered flags keep agency affordable.",
+          "At 60 fps one frame is about 16.7 ms; every frame of latency or wind-up makes controls feel heavier, and telegraphs must leave time to react.",
+          "Accessibility is design: redundant cues (shape plus colour), remapping, toggles instead of holds and adjustable timing help many players, not just a few."
+        ],
+        "es": [
+          "Un buen nivel introduce una idea sin riesgo, la desarrolla, le da un giro y concluye con una prueba; el ritmo alterna intensidad y descanso.",
+          "Los puntos de referencia y las líneas de visión dicen al jugador a dónde ir sin flechas; los bloqueos lo obligan a aprender una habilidad antes de avanzar.",
+          "La ramificación completa duplica el contenido en cada elección (2ⁿ finales); las estructuras de rama y cuello de botella y las banderas recordadas mantienen la agencia a un costo razonable.",
+          "A 60 fps un cuadro dura unos 16.7 ms; cada cuadro de latencia o de preparación hace que los controles se sientan más pesados, y las señales de ataque deben dejar tiempo para reaccionar.",
+          "La accesibilidad es diseño: señales redundantes (forma más color), reasignar controles, alternar en lugar de mantener presionado y tiempos ajustables ayudan a muchos jugadores, no solo a unos pocos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Front-loading every rule into a text tutorial at the start, which players skip and forget, instead of teaching each idea when it is first needed.",
+          "Introducing a new mechanic and a deadly hazard in the same room, so players die before they understand what the mechanic does.",
+          "Promising meaningful choices and then building a full branching tree that the team cannot afford to finish.",
+          "Using colour alone to carry vital information, or timing windows that only fast, precise players can meet, with no option to change them."
+        ],
+        "es": [
+          "Cargar todas las reglas en un tutorial de texto al inicio, que los jugadores saltan y olvidan, en lugar de enseñar cada idea cuando se necesita por primera vez.",
+          "Introducir una mecánica nueva y un peligro mortal en el mismo cuarto, de modo que los jugadores mueren antes de entender qué hace la mecánica.",
+          "Prometer decisiones significativas y luego construir un árbol ramificado completo que el equipo no puede terminar.",
+          "Usar solo el color para transmitir información vital, o ventanas de tiempo que solo pueden cumplir jugadores rápidos y precisos, sin opción de cambiarlas."
+        ]
+      },
+      "practice": {
+        "en": [
+          "On grid paper, design a four-beat level (introduce, develop, twist, conclude) for a mechanic of your choice. Write each beat's intended duration and intensity and compute the time-weighted average intensity.",
+          "Sketch a top-down area with a landmark visible from the entrance, a locked gate on the critical path and one optional room. Count the critical-path steps and the extra steps of the optional detour.",
+          "Rewrite a text tutorial from a game you know as a sequence of three rooms that teach the same idea with no words at all.",
+          "Plan a short story with three choices. Count the scenes needed as a full binary tree and as a branch-and-bottleneck structure, and estimate the writing days for each at two days per scene.",
+          "Audit a game you play against five Game Accessibility Guidelines items (for example, remappable controls, subtitles, colour-independent information, adjustable timing, toggle instead of hold) and propose the cheapest fix for each missing one."
+        ],
+        "es": [
+          "En papel cuadriculado, diseña un nivel de cuatro momentos (introducir, desarrollar, girar, concluir) para una mecánica de tu elección. Escribe la duración e intensidad buscadas de cada momento y calcula la intensidad promedio ponderada por tiempo.",
+          "Bosqueja un área vista desde arriba con un punto de referencia visible desde la entrada, una reja cerrada en el camino crítico y un cuarto opcional. Cuenta los pasos del camino crítico y los pasos extra del desvío opcional.",
+          "Reescribe el tutorial de texto de un juego que conozcas como una secuencia de tres cuartos que enseñen la misma idea sin ninguna palabra.",
+          "Planea una historia corta con tres elecciones. Cuenta las escenas necesarias como árbol binario completo y como estructura de rama y cuello de botella, y estima los días de escritura de cada una a dos días por escena.",
+          "Revisa un juego que juegues contra cinco puntos de las Game Accessibility Guidelines (por ejemplo, controles reasignables, subtítulos, información que no dependa del color, tiempos ajustables, alternar en lugar de mantener) y propone el arreglo más barato para cada uno que falte."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What are the four beats of a level built like a short story, and why does the first one have to be safe?",
+          "How many scenes does a full binary branching story with 3 choice points need, and what share does one playthrough see?",
+          "Your game runs at 60 fps with 5 frames of input latency. An enemy telegraph lasts 300 ms. Is that fair, and why?",
+          "Why is \"use shape as well as colour\" better for everyone, not only for colour-blind players?"
+        ],
+        "es": [
+          "¿Cuáles son los cuatro momentos de un nivel construido como un cuento corto, y por qué el primero tiene que ser seguro?",
+          "¿Cuántas escenas necesita una historia ramificada binaria completa con 3 puntos de decisión, y qué parte ve una partida?",
+          "Tu juego corre a 60 fps con 5 cuadros de latencia de entrada. La señal de ataque de un enemigo dura 300 ms. ¿Es justo, y por qué?",
+          "¿Por qué \"usa forma además de color\" es mejor para todos, no solo para jugadores con daltonismo?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Level Design Principles",
+            "es": "Principios de diseño de niveles"
+          },
+          "definition": {
+            "en": "Guidelines for building spaces that teach and challenge: structure in beats (introduce, develop, twist, conclude), pacing that alternates tension and rest, landmarks and sightlines for navigation, and clear critical and optional paths.",
+            "es": "Pautas para construir espacios que enseñan y desafían: estructura en momentos (introducir, desarrollar, girar, concluir), un ritmo que alterna tensión y descanso, puntos de referencia y líneas de visión para orientarse, y caminos críticos y opcionales claros."
+          }
+        },
+        {
+          "term": {
+            "en": "Onboarding and Tutorials",
+            "es": "Introducción al juego y tutoriales"
+          },
+          "definition": {
+            "en": "How a game teaches its rules: ideally by letting players try each mechanic safely, gating progress until they have used it, and introducing ideas just in time instead of with front-loaded text.",
+            "es": "Cómo un juego enseña sus reglas: idealmente dejando que los jugadores prueben cada mecánica sin riesgo, bloqueando el avance hasta que la hayan usado e introduciendo las ideas justo cuando se necesitan en lugar de con texto al inicio."
+          }
+        },
+        {
+          "term": {
+            "en": "Narrative Design",
+            "es": "Diseño narrativo"
+          },
+          "definition": {
+            "en": "Designing how story reaches the player through play: environmental storytelling, choices that give agency, and branching structures whose content cost must be planned.",
+            "es": "Diseñar cómo llega la historia al jugador a través del juego: narrativa ambiental, decisiones que dan agencia y estructuras ramificadas cuyo costo de contenido hay que planear."
+          }
+        },
+        {
+          "term": {
+            "en": "Game Feel and Feedback",
+            "es": "Sensación de juego y retroalimentación"
+          },
+          "definition": {
+            "en": "The tactile quality of control: low response time, short anticipation, layered feedback (\"juice\") such as hit-stop, shake, flashes and sound, and readable signals that leave time to react.",
+            "es": "La calidad táctil del control: tiempo de respuesta bajo, anticipación corta, retroalimentación en capas (\"jugo\") como pausa al golpear, sacudidas, destellos y sonido, y señales legibles que dejan tiempo para reaccionar."
+          }
+        },
+        {
+          "term": {
+            "en": "Accessible and Inclusive Design",
+            "es": "Diseño accesible e inclusivo"
+          },
+          "definition": {
+            "en": "Designing so people with different abilities can play: redundant cues, remappable controls, adjustable timing and difficulty, subtitles and clear text, as catalogued by the Game Accessibility Guidelines.",
+            "es": "Diseñar para que personas con distintas capacidades puedan jugar: señales redundantes, controles reasignables, tiempos y dificultad ajustables, subtítulos y texto claro, como recopilan las Game Accessibility Guidelines."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Game Accessibility Guidelines: basic, intermediate and advanced guidelines with examples",
+            "es": "Game Accessibility Guidelines: pautas básicas, intermedias y avanzadas con ejemplos (en inglés)"
+          },
+          "url": "https://gameaccessibilityguidelines.com/"
+        },
+        {
+          "label": {
+            "en": "Microsoft, Xbox Accessibility Guidelines",
+            "es": "Microsoft, Xbox Accessibility Guidelines (en inglés)"
+          },
+          "url": "https://learn.microsoft.com/en-us/gaming/accessibility/guidelines"
+        },
+        {
+          "label": {
+            "en": "GDC Vault free talks: level design, narrative and game feel sessions",
+            "es": "Charlas gratuitas de GDC Vault: sesiones de diseño de niveles, narrativa y sensación de juego (en inglés)"
+          },
+          "url": "https://gdcvault.com/free"
+        },
+        {
+          "label": {
+            "en": "MIT OpenCourseWare CMS.608 Game Design: readings on space, story and play",
+            "es": "MIT OpenCourseWare CMS.608 Diseño de juegos: lecturas sobre espacio, historia y juego (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/cms-608-game-design-spring-2014/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In the four-beat level structure, what is the job of the \"twist\"?",
+            "es": "En la estructura de nivel de cuatro momentos, ¿cuál es el trabajo del \"giro\"?"
+          },
+          "options": {
+            "en": [
+              "Show the mechanic used in a new, surprising way",
+              "Explain the controls with a text box",
+              "Give the player a rest with no challenge",
+              "Introduce the mechanic for the first time"
+            ],
+            "es": [
+              "Mostrar la mecánica usada de una forma nueva y sorprendente",
+              "Explicar los controles con un cuadro de texto",
+              "Dar al jugador un descanso sin desafío",
+              "Introducir la mecánica por primera vez"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Introduce shows the idea safely, develop raises the stakes, twist recombines or subverts it so players see it differently, and conclude tests everything learned.",
+            "es": "Introducir muestra la idea sin riesgo, desarrollar sube la apuesta, girar la recombina o la subvierte para que los jugadores la vean distinto, y concluir pone a prueba todo lo aprendido."
+          }
+        },
+        {
+          "question": {
+            "en": "A tall tower is visible from the entrance of an area through an open gate. What is this technique called?",
+            "es": "Una torre alta se ve desde la entrada de un área a través de una reja abierta. ¿Cómo se llama esta técnica?"
+          },
+          "options": {
+            "en": [
+              "A landmark framed by a sightline",
+              "Dynamic difficulty adjustment",
+              "A pity timer",
+              "Output randomness"
+            ],
+            "es": [
+              "Un punto de referencia enmarcado por una línea de visión",
+              "Ajuste dinámico de dificultad",
+              "Un contador de lástima",
+              "Aleatoriedad de salida"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Landmarks give players a goal and a way to orient themselves; framing one in a sightline from the entrance pulls players towards it without arrows or text.",
+            "es": "Los puntos de referencia dan a los jugadores una meta y una forma de orientarse; enmarcar uno en una línea de visión desde la entrada los atrae sin flechas ni texto."
+          }
+        },
+        {
+          "question": {
+            "en": "A story has 4 choice points, each with 2 options, and never merges. How many different endings must be written?",
+            "es": "Una historia tiene 4 puntos de decisión, cada uno con 2 opciones, y nunca se une. ¿Cuántos finales distintos hay que escribir?"
+          },
+          "options": {
+            "en": [
+              "16",
+              "8",
+              "4",
+              "32"
+            ],
+            "es": [
+              "16",
+              "8",
+              "4",
+              "32"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each choice doubles the paths: 2⁴ = 16 endings. This exponential growth is why most games merge branches back together.",
+            "es": "Cada decisión duplica los caminos: 2⁴ = 16 finales. Este crecimiento exponencial es la razón de que la mayoría de los juegos vuelvan a unir las ramas."
+          }
+        },
+        {
+          "question": {
+            "en": "At 60 frames per second, how long is one frame?",
+            "es": "A 60 cuadros por segundo, ¿cuánto dura un cuadro?"
+          },
+          "options": {
+            "en": [
+              "About 16.7 ms",
+              "60 ms",
+              "6 ms",
+              "100 ms"
+            ],
+            "es": [
+              "Unos 16.7 ms",
+              "60 ms",
+              "6 ms",
+              "100 ms"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "1000 ms / 60 ≈ 16.7 ms. Latency and wind-up animations are often counted in frames, so this conversion comes up constantly.",
+            "es": "1000 ms / 60 ≈ 16.7 ms. La latencia y las animaciones de preparación se suelen contar en cuadros, así que esta conversión aparece todo el tiempo."
+          }
+        },
+        {
+          "question": {
+            "en": "Which is an example of \"juice\"?",
+            "es": "¿Cuál es un ejemplo de \"jugo\"?"
+          },
+          "options": {
+            "en": [
+              "A brief freeze, screen shake and spark particles when a hit lands",
+              "A longer loading screen",
+              "A higher enemy health value",
+              "A text box explaining the hit"
+            ],
+            "es": [
+              "Una pausa breve, una sacudida de pantalla y chispas cuando un golpe acierta",
+              "Una pantalla de carga más larga",
+              "Más vida para los enemigos",
+              "Un cuadro de texto que explica el golpe"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Juice is layered, mostly audiovisual feedback that makes an action feel impactful without changing the rules: hit-stop, shake, flashes, particles and sound.",
+            "es": "El jugo es retroalimentación en capas, sobre todo audiovisual, que hace que una acción se sienta contundente sin cambiar las reglas: pausa al golpear, sacudida, destellos, partículas y sonido."
+          }
+        },
+        {
+          "question": {
+            "en": "Red and green gems differ only by colour. What is the best fix for colour-blind players?",
+            "es": "Las gemas rojas y verdes solo se distinguen por el color. ¿Cuál es el mejor arreglo para jugadores con daltonismo?"
+          },
+          "options": {
+            "en": [
+              "Give each gem a distinct shape as well as its colour",
+              "Make the red brighter",
+              "Add a tutorial explaining which gem is which",
+              "Remove green gems from later levels"
+            ],
+            "es": [
+              "Dar a cada gema una forma distinta además de su color",
+              "Hacer el rojo más brillante",
+              "Agregar un tutorial que explique cuál gema es cuál",
+              "Quitar las gemas verdes de los niveles posteriores"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Redundant cues (shape plus colour) keep the information readable without relying on colour perception, and help every player read the board faster.",
+            "es": "Las señales redundantes (forma más color) mantienen legible la información sin depender de la percepción del color, y ayudan a todos a leer el tablero más rápido."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are teaching rooms often \"gated\"?",
+            "es": "¿Por qué los cuartos de enseñanza suelen estar \"bloqueados\"?"
+          },
+          "options": {
+            "en": [
+              "So the player must use the new skill once before progressing, proving they learned it",
+              "To slow down speedrunners",
+              "To hide the level's exit",
+              "Because text tutorials are not allowed"
+            ],
+            "es": [
+              "Para que el jugador tenga que usar la habilidad nueva una vez antes de avanzar, lo que demuestra que la aprendió",
+              "Para frenar a quienes juegan por velocidad",
+              "Para esconder la salida del nivel",
+              "Porque los tutoriales de texto no están permitidos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A gate (a wall only the new skill can pass) guarantees that every player has performed the action at least once before the game expects it under pressure.",
+            "es": "Un bloqueo (una pared que solo la habilidad nueva permite pasar) garantiza que todo jugador haya hecho la acción al menos una vez antes de que el juego la exija bajo presión."
+          }
+        }
+      ]
+    },
+    "gdes-testing": {
+      "minutes": 115,
+      "prerequisites": [
+        "gdes-levels"
+      ],
+      "whyItMatters": {
+        "en": "Designers are the worst judges of their own games: they know every rule, every secret and every intended route. Playtesting is how you find out what the game actually does to people who have never seen it, and production is how you get a good version of it finished at all. Both run on simple, honest numbers: how many testers finished a level, where they died, what share got stuck, how many hours each feature costs and how many the team really has. This module also looks at the responsibility that comes with designing systems people spend real time and money in, including how dark patterns and loot boxes work, why some countries regulate them, and what fairer alternatives look like.",
+        "es": "Los diseñadores son los peores jueces de sus propios juegos: conocen cada regla, cada secreto y cada ruta pensada. Las pruebas con jugadores son la forma de descubrir qué hace de verdad el juego con personas que nunca lo han visto, y la producción es la forma de terminar una buena versión de él. Ambas funcionan con números simples y honestos: cuántos jugadores terminaron un nivel, dónde murieron, qué parte se atoró, cuántas horas cuesta cada función y cuántas tiene de verdad el equipo. Este módulo también mira la responsabilidad que viene con diseñar sistemas en los que la gente gasta tiempo y dinero reales, incluido cómo funcionan los patrones oscuros y las cajas de botín, por qué algunos países los regulan y cómo son las alternativas más justas."
+      },
+      "objectives": {
+        "en": [
+          "Write a playtest plan with goal questions, tester profile, observation method, metrics and a success threshold, and choose a sensible number of testers.",
+          "Analyse playtest data by hand: completion funnels, death heatmaps on a grid, means versus medians and average survey scores.",
+          "Prioritise feedback with frequency, severity, impact and effort, and pick the best set of fixes for a fixed time budget.",
+          "Plan a small production with milestones, a vertical slice, estimates and a buffer, and decide which features to cut.",
+          "Explain how dark patterns and loot boxes work, compute the expected cost of a random reward, and propose fairer monetisation."
+        ],
+        "es": [
+          "Escribir un plan de pruebas con preguntas objetivo, perfil de jugadores, método de observación, métricas y un umbral de éxito, y elegir un número razonable de jugadores.",
+          "Analizar a mano los datos de las pruebas: embudos de finalización, mapas de calor de muertes en una cuadrícula, promedio frente a mediana y promedios de encuestas.",
+          "Priorizar comentarios con frecuencia, gravedad, impacto y esfuerzo, y elegir el mejor conjunto de arreglos para un presupuesto de tiempo fijo.",
+          "Planear una producción pequeña con hitos, una rebanada vertical, estimaciones y un margen, y decidir qué funciones recortar.",
+          "Explicar cómo funcionan los patrones oscuros y las cajas de botín, calcular el costo esperado de una recompensa aleatoria y proponer una monetización más justa."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Paper prototyping, difficulty curves and onboarding from the earlier modules",
+          "Means, medians, percentages and expected value"
+        ],
+        "es": [
+          "Prototipos en papel, curvas de dificultad e introducción al juego de los módulos anteriores",
+          "Promedios, medianas, porcentajes y valor esperado"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Every playtest starts from questions and success thresholds; observe what players do (think-aloud, notes, metrics) before asking what they think.",
+          "Small rounds find most problems: with Nielsen and Landauer's average of 31% per tester, 5 testers find about 84% of issues, so test small and often.",
+          "Read data shapes, not just averages: funnels show where players drop, heatmaps show where they die, medians resist outliers.",
+          "Prioritise by impact per effort within a fixed budget; players are good at finding problems and less reliable at prescribing solutions.",
+          "Scope is a budget: estimate, keep a buffer, build a vertical slice early, cut features rather than quality, and design monetisation that respects players."
+        ],
+        "es": [
+          "Toda prueba empieza con preguntas y umbrales de éxito; observa lo que hacen los jugadores (pensar en voz alta, notas, métricas) antes de preguntar qué piensan.",
+          "Las rondas pequeñas encuentran la mayoría de los problemas: con el promedio de 31% por jugador de Nielsen y Landauer, 5 jugadores encuentran cerca de 84% de los problemas, así que prueba poco y seguido.",
+          "Lee la forma de los datos, no solo los promedios: los embudos muestran dónde abandonan, los mapas de calor dónde mueren, las medianas resisten los valores atípicos.",
+          "Prioriza por impacto por esfuerzo dentro de un presupuesto fijo; los jugadores son buenos para encontrar problemas y menos confiables para recetar soluciones.",
+          "El alcance es un presupuesto: estima, guarda un margen, construye pronto una rebanada vertical, recorta funciones antes que calidad y diseña una monetización que respete a los jugadores."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Asking leading questions (\"Did you like the new jump?\") or explaining the game during a test, which hides exactly the confusion you need to see.",
+          "Testing only with friends and teammates who already know the game, then being surprised when strangers get lost.",
+          "Reporting the mean completion time when one tester took ten times longer, instead of the median.",
+          "Treating the schedule as fixed and quality as the variable, so every feature ships half-finished instead of cutting the weakest features."
+        ],
+        "es": [
+          "Hacer preguntas que inducen la respuesta (\"¿Te gustó el salto nuevo?\") o explicar el juego durante la prueba, lo que esconde justo la confusión que necesitas ver.",
+          "Probar solo con amigos y compañeros que ya conocen el juego, y luego sorprenderse cuando los desconocidos se pierden.",
+          "Reportar el tiempo promedio de finalización cuando un jugador tardó diez veces más, en lugar de la mediana.",
+          "Tratar el calendario como fijo y la calidad como lo variable, de modo que cada función sale a medias en lugar de recortar las funciones más débiles."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Write a one-page playtest plan for a paper prototype: three goal questions, who the testers are, what you will observe, two metrics and the number that counts as success for each.",
+          "Run a think-aloud session with one person who has never seen your prototype. Write down every moment of confusion without helping, then group your notes into issues.",
+          "Draw a 6 × 6 death heatmap from a level you designed (or invent plausible numbers), find the hottest cell and its share of all deaths, and propose a fix that addresses the cause.",
+          "List six pieces of feedback with an impact score and an effort in days. With a budget of 5 days, find the set of fixes with the highest total impact.",
+          "Find a game with loot boxes or a premium currency. Work out the real money price of one item, the leftover currency after buying it, and the expected cost of a specific random reward if the odds are published."
+        ],
+        "es": [
+          "Escribe un plan de pruebas de una página para un prototipo en papel: tres preguntas objetivo, quiénes son los jugadores, qué vas a observar, dos métricas y el número que cuenta como éxito para cada una.",
+          "Haz una sesión de pensamiento en voz alta con una persona que nunca haya visto tu prototipo. Anota cada momento de confusión sin ayudar y luego agrupa tus notas en problemas.",
+          "Dibuja un mapa de calor de muertes de 6 × 6 de un nivel que hayas diseñado (o inventa números creíbles), encuentra la celda más caliente y su parte del total de muertes, y propone un arreglo que ataque la causa.",
+          "Haz una lista de seis comentarios con un puntaje de impacto y un esfuerzo en días. Con un presupuesto de 5 días, encuentra el conjunto de arreglos con mayor impacto total.",
+          "Busca un juego con cajas de botín o una moneda premium. Calcula el precio en dinero real de un objeto, la moneda que sobra después de comprarlo y el costo esperado de una recompensa aleatoria específica si las probabilidades están publicadas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is \"Tell me what you are trying to do right now\" a better playtest prompt than \"Is this level too hard?\"",
+          "Five testers finish a level in 95, 110, 102, 98 and 400 seconds. Which summary describes a typical player better, and what is it?",
+          "Your feature estimates add up to 330 hours, the team has 300 and you want a 20% buffer. What must happen?",
+          "An item drops from a $2 loot box with probability 0.5%. What is the expected cost of getting it, and what share of players still lack it after 100 boxes?"
+        ],
+        "es": [
+          "¿Por qué \"Cuéntame qué estás intentando hacer ahora\" es una mejor indicación para una prueba que \"¿Este nivel es demasiado difícil?\"?",
+          "Cinco jugadores terminan un nivel en 95, 110, 102, 98 y 400 segundos. ¿Qué resumen describe mejor a un jugador típico, y cuánto da?",
+          "Tus estimaciones suman 330 horas, el equipo tiene 300 y quieres un margen de 20%. ¿Qué tiene que pasar?",
+          "Un objeto sale de una caja de botín de $2 con probabilidad 0.5%. ¿Cuál es el costo esperado de obtenerlo, y qué parte de los jugadores sigue sin él después de 100 cajas?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Planning Playtests",
+            "es": "Planear pruebas con jugadores"
+          },
+          "definition": {
+            "en": "Deciding before a test what you want to learn: goal questions, who the testers are, how you will observe (think-aloud, notes, recordings), which metrics you will record and what result counts as success.",
+            "es": "Decidir antes de una prueba qué quieres aprender: preguntas objetivo, quiénes son los jugadores, cómo vas a observar (pensamiento en voz alta, notas, grabaciones), qué métricas vas a anotar y qué resultado cuenta como éxito."
+          }
+        },
+        {
+          "term": {
+            "en": "Analysing Playtest Data",
+            "es": "Analizar datos de pruebas"
+          },
+          "definition": {
+            "en": "Turning observations and measurements into findings: completion rates and funnels, heatmaps of deaths or positions, medians and means, and average survey scores, read together with what players said and did.",
+            "es": "Convertir observaciones y mediciones en hallazgos: tasas de finalización y embudos, mapas de calor de muertes o posiciones, medianas y promedios, y puntajes promedio de encuestas, leídos junto con lo que los jugadores dijeron e hicieron."
+          }
+        },
+        {
+          "term": {
+            "en": "Iterating on Feedback",
+            "es": "Iterar a partir de comentarios"
+          },
+          "definition": {
+            "en": "Choosing which problems to fix next by frequency, severity, impact and effort, fixing causes rather than literal suggestions, and checking each fix in the next test.",
+            "es": "Elegir qué problemas arreglar después según frecuencia, gravedad, impacto y esfuerzo, arreglar las causas en lugar de seguir sugerencias al pie de la letra, y comprobar cada arreglo en la siguiente prueba."
+          }
+        },
+        {
+          "term": {
+            "en": "Scope and Production",
+            "es": "Alcance y producción"
+          },
+          "definition": {
+            "en": "Fitting a game to the time and people available: estimates with a buffer, milestones such as prototype, vertical slice, alpha and beta, and deliberate decisions about what to cut.",
+            "es": "Ajustar un juego al tiempo y a las personas disponibles: estimaciones con margen, hitos como prototipo, rebanada vertical, alfa y beta, y decisiones deliberadas sobre qué recortar."
+          }
+        },
+        {
+          "term": {
+            "en": "Ethics in Game Design",
+            "es": "Ética en el diseño de juegos"
+          },
+          "definition": {
+            "en": "The responsibility designers have for players' time, money and wellbeing: avoiding dark patterns, being transparent about randomised paid rewards such as loot boxes, and choosing monetisation that players can understand and control.",
+            "es": "La responsabilidad de los diseñadores con el tiempo, el dinero y el bienestar de los jugadores: evitar patrones oscuros, ser transparentes con las recompensas pagadas aleatorias como las cajas de botín y elegir una monetización que los jugadores puedan entender y controlar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "GDC Vault free talks: playtesting, analytics and production sessions",
+            "es": "Charlas gratuitas de GDC Vault: sesiones de pruebas con jugadores, analítica y producción (en inglés)"
+          },
+          "url": "https://gdcvault.com/free"
+        },
+        {
+          "label": {
+            "en": "Dark Pattern Games: a catalogue of manipulative design patterns found in games",
+            "es": "Dark Pattern Games: un catálogo de patrones de diseño manipuladores en juegos (en inglés)"
+          },
+          "url": "https://www.darkpattern.games/"
+        },
+        {
+          "label": {
+            "en": "Raph Koster, A Theory of Fun for Game Design: the book's site",
+            "es": "Raph Koster, A Theory of Fun for Game Design: sitio del libro (en inglés)"
+          },
+          "url": "https://www.theoryoffun.com/"
+        },
+        {
+          "label": {
+            "en": "Game Accessibility Guidelines: include disabled players in your playtests",
+            "es": "Game Accessibility Guidelines: incluye a jugadores con discapacidad en tus pruebas (en inglés)"
+          },
+          "url": "https://gameaccessibilityguidelines.com/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which is the best question to ask a tester during a think-aloud playtest?",
+            "es": "¿Cuál es la mejor pregunta para un jugador durante una prueba con pensamiento en voz alta?"
+          },
+          "options": {
+            "en": [
+              "\"What are you expecting to happen if you do that?\"",
+              "\"Don't you think the jump is great?\"",
+              "\"Should we add a map?\"",
+              "\"Press the blue button to open the door.\""
+            ],
+            "es": [
+              "\"¿Qué esperas que pase si haces eso?\"",
+              "\"¿No crees que el salto está genial?\"",
+              "\"¿Deberíamos agregar un mapa?\"",
+              "\"Presiona el botón azul para abrir la puerta.\""
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Open, neutral prompts reveal the player's mental model. The others lead the answer, ask the player to design for you, or give away the solution you are trying to test.",
+            "es": "Las indicaciones abiertas y neutras revelan el modelo mental del jugador. Las otras inducen la respuesta, le piden al jugador que diseñe por ti o regalan la solución que intentas probar."
+          }
+        },
+        {
+          "question": {
+            "en": "Using Nielsen and Landauer's model with L = 0.31, about what share of problems do 5 testers find?",
+            "es": "Con el modelo de Nielsen y Landauer y L = 0.31, ¿aproximadamente qué parte de los problemas encuentran 5 jugadores?"
+          },
+          "options": {
+            "en": [
+              "About 84%",
+              "About 31%",
+              "100%",
+              "About 50%"
+            ],
+            "es": [
+              "Cerca de 84%",
+              "Cerca de 31%",
+              "100%",
+              "Cerca de 50%"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "1 − (1 − 0.31)⁵ = 1 − 0.69⁵ ≈ 1 − 0.156 = 0.844. Each extra tester mostly re-finds known problems, which is why several small rounds beat one big one.",
+            "es": "1 − (1 − 0.31)⁵ = 1 − 0.69⁵ ≈ 1 − 0.156 = 0.844. Cada jugador extra sobre todo vuelve a encontrar problemas conocidos, por eso varias rondas pequeñas superan a una grande."
+          }
+        },
+        {
+          "question": {
+            "en": "A funnel shows 200 players start, 180 finish the tutorial, 150 finish level 1, 90 finish level 2 and 81 finish level 3. Which step loses the largest share of players?",
+            "es": "Un embudo muestra que 200 jugadores empiezan, 180 terminan el tutorial, 150 terminan el nivel 1, 90 terminan el nivel 2 y 81 terminan el nivel 3. ¿Qué paso pierde la mayor parte de jugadores?"
+          },
+          "options": {
+            "en": [
+              "Level 2 (only 60% of those who start it finish)",
+              "The tutorial",
+              "Level 1",
+              "Level 3"
+            ],
+            "es": [
+              "El nivel 2 (solo 60% de quienes lo empiezan lo terminan)",
+              "El tutorial",
+              "El nivel 1",
+              "El nivel 3"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Step rates: 180/200 = 90%, 150/180 ≈ 83%, 90/150 = 60%, 81/90 = 90%. Level 2 is the leak; look at its heatmap and recordings first.",
+            "es": "Tasas por paso: 180/200 = 90%, 150/180 ≈ 83%, 90/150 = 60%, 81/90 = 90%. El nivel 2 es la fuga; revisa primero su mapa de calor y sus grabaciones."
+          }
+        },
+        {
+          "question": {
+            "en": "Several testers say \"add a map\". The heatmap shows they only get lost in one corridor of level 2. What is the best response?",
+            "es": "Varios jugadores dicen \"agreguen un mapa\". El mapa de calor muestra que solo se pierden en un pasillo del nivel 2. ¿Cuál es la mejor respuesta?"
+          },
+          "options": {
+            "en": [
+              "Fix the cause in that corridor, for example with a landmark or sightline",
+              "Build a full map screen as requested",
+              "Ignore the feedback because it is subjective",
+              "Remove level 2"
+            ],
+            "es": [
+              "Arreglar la causa en ese pasillo, por ejemplo con un punto de referencia o una línea de visión",
+              "Construir una pantalla de mapa completa como pidieron",
+              "Ignorar el comentario porque es subjetivo",
+              "Quitar el nivel 2"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Players reliably report that something is wrong (they feel lost); their suggested solution is just one option. A landmark fixes the cause for far less effort than a map system.",
+            "es": "Los jugadores reportan de forma confiable que algo anda mal (se sienten perdidos); su solución sugerida es solo una opción. Un punto de referencia arregla la causa con mucho menos esfuerzo que un sistema de mapa."
+          }
+        },
+        {
+          "question": {
+            "en": "What is a vertical slice?",
+            "es": "¿Qué es una rebanada vertical?"
+          },
+          "options": {
+            "en": [
+              "A small part of the game (for example one level) built to final quality across all disciplines",
+              "Every level built in grey boxes with no art",
+              "The list of features cut from the game",
+              "A playtest with only one tester"
+            ],
+            "es": [
+              "Una parte pequeña del juego (por ejemplo un nivel) construida con calidad final en todas las disciplinas",
+              "Todos los niveles hechos con cajas grises sin arte",
+              "La lista de funciones recortadas del juego",
+              "Una prueba con un solo jugador"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A vertical slice proves the game can reach its target quality and reveals how long a finished level really takes, which makes the rest of the schedule more realistic.",
+            "es": "Una rebanada vertical demuestra que el juego puede alcanzar su calidad buscada y revela cuánto tarda de verdad un nivel terminado, lo que vuelve más realista el resto del calendario."
+          }
+        },
+        {
+          "question": {
+            "en": "Gems come in packs of 80 for $0.99 and an item costs 100 gems. What is happening?",
+            "es": "Las gemas vienen en paquetes de 80 por $0.99 y un objeto cuesta 100 gemas. ¿Qué está pasando?"
+          },
+          "options": {
+            "en": [
+              "Mismatched currency amounts force buying 2 packs ($1.98) and leave 60 unused gems, a common dark pattern",
+              "The item costs exactly $0.99",
+              "The player gets a discount",
+              "Nothing unusual: currency always works like this"
+            ],
+            "es": [
+              "Las cantidades desiguales obligan a comprar 2 paquetes ($1.98) y dejan 60 gemas sin usar, un patrón oscuro común",
+              "El objeto cuesta exactamente $0.99",
+              "El jugador recibe un descuento",
+              "Nada raro: las monedas siempre funcionan así"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Premium currencies that do not divide evenly into prices hide the real cost and leave leftovers that nudge players to buy more. Clear prices in real money avoid this.",
+            "es": "Las monedas premium que no se dividen exactamente en los precios esconden el costo real y dejan sobrantes que empujan a comprar más. Precios claros en dinero real lo evitan."
+          }
+        },
+        {
+          "question": {
+            "en": "Which design is the most transparent way to sell a random reward?",
+            "es": "¿Cuál diseño es la forma más transparente de vender una recompensa aleatoria?"
+          },
+          "options": {
+            "en": [
+              "Publish the odds, add a pity guarantee and let players buy the item directly too",
+              "Hide the odds so players stay excited",
+              "Add a countdown timer that pressures players to buy now",
+              "Only show the price in a premium currency"
+            ],
+            "es": [
+              "Publicar las probabilidades, agregar una garantía de lástima y permitir también comprar el objeto directamente",
+              "Esconder las probabilidades para que los jugadores sigan emocionados",
+              "Agregar un temporizador que presione a comprar ya",
+              "Mostrar el precio solo en una moneda premium"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Disclosed odds (required on some platforms and in some countries), a cap on bad luck and a direct-purchase option let players make informed choices. The other three are recognised dark patterns.",
+            "es": "Las probabilidades publicadas (obligatorias en algunas plataformas y en algunos países), un límite a la mala suerte y la opción de compra directa permiten decisiones informadas. Las otras tres son patrones oscuros reconocidos."
           }
         }
       ]

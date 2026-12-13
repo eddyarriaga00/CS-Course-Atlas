@@ -29140,5 +29140,626 @@
     ]
    ]
   }
+ ],
+ "gdes-foundations": [
+  {
+   "id": "gdes-race-turns",
+   "lang": "paper",
+   "title": {
+    "en": "How long is a dice race?",
+    "es": "¿Cuánto dura una carrera de dados?"
+   },
+   "prompt": {
+    "en": "A pebble moves the roll of one fair six-sided die each turn. Using the average roll, about how many turns does it take to cover 21 squares?",
+    "es": "Una ficha avanza lo que sale en un dado justo de seis caras cada turno. Usando la tirada promedio, ¿cuántos turnos tarda aproximadamente en recorrer 21 casillas?"
+   },
+   "hint": {
+    "en": "The average of 1 to 6 is (1 + 2 + … + 6) / 6. Divide the track length by it.",
+    "es": "El promedio de 1 a 6 es (1 + 2 + … + 6) / 6. Divide la longitud de la pista entre ese número."
+   },
+   "answer": [
+    "6",
+    "six",
+    "seis",
+    "6 turns",
+    "6 turnos"
+   ],
+   "answerLabel": {
+    "en": "Turns",
+    "es": "Turnos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= average roll = 21 / 6 = 3.5\n---\n= turns ≈ 21 / 3.5 = 6\n∴ about 6 turns",
+    "es": "= tirada promedio = 21 / 6 = 3.5\n---\n= turnos ≈ 21 / 3.5 = 6\n∴ unos 6 turnos"
+   }
+  },
+  {
+   "id": "gdes-loop-sessions",
+   "lang": "paper",
+   "title": {
+    "en": "Sessions per upgrade",
+    "es": "Sesiones por mejora"
+   },
+   "prompt": {
+    "en": "A core loop takes 45 seconds and pays 8 coins. A session lasts 6 minutes. An upgrade costs 96 coins. How many sessions does one upgrade take?",
+    "es": "Un ciclo principal tarda 45 segundos y paga 8 monedas. Una sesión dura 6 minutos. Una mejora cuesta 96 monedas. ¿Cuántas sesiones toma una mejora?"
+   },
+   "hint": {
+    "en": "Convert the session to seconds, count the loops, multiply by the payout, then divide the price by coins per session.",
+    "es": "Pasa la sesión a segundos, cuenta los ciclos, multiplica por el pago y luego divide el precio entre las monedas por sesión."
+   },
+   "answer": [
+    "1.5",
+    "3/2",
+    "1 1/2"
+   ],
+   "answerLabel": {
+    "en": "Sessions",
+    "es": "Sesiones"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= 6 min = 360 s, loops = 360 / 45 = 8\n= coins per session = 8 × 8 = 64\n---\n= sessions = 96 / 64 = 1.5\n∴ 1.5 sessions",
+    "es": "= 6 min = 360 s, ciclos = 360 / 45 = 8\n= monedas por sesión = 8 × 8 = 64\n---\n= sesiones = 96 / 64 = 1.5\n∴ 1.5 sesiones"
+   }
+  },
+  {
+   "id": "gdes-prototype-length",
+   "lang": "paper",
+   "title": {
+    "en": "Predict the game length",
+    "es": "Predice la duración"
+   },
+   "prompt": {
+    "en": "In a paper duel each player starts with 24 HP and loses 4 HP per round. A round (both turns) takes 2.5 minutes. How many minutes does a game last?",
+    "es": "En un duelo en papel cada jugador empieza con 24 HP y pierde 4 HP por ronda. Una ronda (los dos turnos) dura 2.5 minutos. ¿Cuántos minutos dura una partida?"
+   },
+   "hint": {
+    "en": "Rounds to knock out = HP / damage per round; then multiply by the minutes per round.",
+    "es": "Rondas para noquear = HP / daño por ronda; luego multiplica por los minutos por ronda."
+   },
+   "answer": [
+    "15",
+    "15 min",
+    "15 minutes",
+    "15 minutos"
+   ],
+   "answerLabel": {
+    "en": "Minutes",
+    "es": "Minutos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= rounds = 24 / 4 = 6\n---\n= length = 6 × 2.5 = 15\n∴ 15 minutes",
+    "es": "= rondas = 24 / 4 = 6\n---\n= duración = 6 × 2.5 = 15\n∴ 15 minutos"
+   }
+  },
+  {
+   "id": "gdes-player-types",
+   "lang": "paper",
+   "title": {
+    "en": "Which feature reaches more players?",
+    "es": "¿Qué función llega a más jugadores?"
+   },
+   "prompt": {
+    "en": "Of 40 testers, 14 are mostly explorers, 11 achievers, 9 socialisers and 6 killers. Feature A (co-op building) appeals to explorers and socialisers; feature B (ranked ladder) to achievers and killers. What fraction of the testers does the better feature appeal to?",
+    "es": "De 40 jugadores de prueba, 14 son sobre todo exploradores, 11 triunfadores, 9 socializadores y 6 asesinos. La función A (construcción cooperativa) atrae a exploradores y socializadores; la función B (escalera clasificatoria) a triunfadores y asesinos. ¿Qué fracción de los jugadores atrae la mejor función?"
+   },
+   "hint": {
+    "en": "Add the groups for each feature, compare, and write the larger one over 40.",
+    "es": "Suma los grupos de cada función, compara y escribe la mayor sobre 40."
+   },
+   "answer": [
+    "23/40",
+    "0.575",
+    "57.5%"
+   ],
+   "answerLabel": {
+    "en": "Fraction",
+    "es": "Fracción"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= A: 14 + 9 = 23\n= B: 11 + 6 = 17\n---\nA is better.\n∴ 23/40 = 0.575",
+    "es": "= A: 14 + 9 = 23\n= B: 11 + 6 = 17\n---\nA es mejor.\n∴ 23/40 = 0.575"
+   }
+  },
+  {
+   "id": "gdes-scope-hours",
+   "lang": "paper",
+   "title": {
+    "en": "Hours to plan for",
+    "es": "Horas que hay que planear"
+   },
+   "prompt": {
+    "en": "Your one-page document plans 15 levels, each estimated at 4 hours to design and test. You add a 20% buffer for surprises. How many hours must you plan for in total?",
+    "es": "Tu documento de una página planea 15 niveles, cada uno estimado en 4 horas de diseño y prueba. Agregas un margen de 20% para imprevistos. ¿Cuántas horas debes planear en total?"
+   },
+   "hint": {
+    "en": "Multiply levels by hours, then add 20% of that (or multiply by 1.2).",
+    "es": "Multiplica niveles por horas y luego suma el 20% de eso (o multiplica por 1.2)."
+   },
+   "answer": [
+    "72",
+    "72 h",
+    "72 hours",
+    "72 horas"
+   ],
+   "answerLabel": {
+    "en": "Hours",
+    "es": "Horas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= estimate = 15 × 4 = 60 h\n---\n= with buffer = 60 × 1.2 = 72 h\n∴ 72 hours",
+    "es": "= estimación = 15 × 4 = 60 h\n---\n= con margen = 60 × 1.2 = 72 h\n∴ 72 horas"
+   }
+  }
+ ],
+ "gdes-mechanics": [
+  {
+   "id": "gdes-loot-ev",
+   "lang": "paper",
+   "title": {
+    "en": "What is a chest worth?",
+    "es": "¿Cuánto vale un cofre?"
+   },
+   "prompt": {
+    "en": "A chest gives 5 coins with probability 60%, 20 coins with probability 30% and 100 coins with probability 10%. What is the expected number of coins per chest?",
+    "es": "Un cofre da 5 monedas con probabilidad 60%, 20 monedas con probabilidad 30% y 100 monedas con probabilidad 10%. ¿Cuál es el número esperado de monedas por cofre?"
+   },
+   "hint": {
+    "en": "Multiply each value by its probability and add the three products.",
+    "es": "Multiplica cada valor por su probabilidad y suma los tres productos."
+   },
+   "answer": [
+    "19",
+    "19 coins",
+    "19 monedas"
+   ],
+   "answerLabel": {
+    "en": "Expected coins",
+    "es": "Monedas esperadas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= 0.6 × 5 = 3\n= 0.3 × 20 = 6\n= 0.1 × 100 = 10\n---\n= EV = 3 + 6 + 10 = 19\n∴ 19 coins",
+    "es": "= 0.6 × 5 = 3\n= 0.3 × 20 = 6\n= 0.1 × 100 = 10\n---\n= VE = 3 + 6 + 10 = 19\n∴ 19 monedas"
+   }
+  },
+  {
+   "id": "gdes-at-least-one",
+   "lang": "paper",
+   "title": {
+    "en": "At least one rare",
+    "es": "Al menos un raro"
+   },
+   "prompt": {
+    "en": "Each chest independently holds a rare item with probability 0.2. What is the probability of getting at least one rare item in 4 chests? Give the exact decimal.",
+    "es": "Cada cofre contiene un objeto raro con probabilidad 0.2, de forma independiente. ¿Cuál es la probabilidad de obtener al menos un objeto raro en 4 cofres? Da el decimal exacto."
+   },
+   "hint": {
+    "en": "Compute the chance of no rare in all 4 chests, 0.8⁴, and subtract it from 1.",
+    "es": "Calcula la probabilidad de ningún raro en los 4 cofres, 0.8⁴, y réstala de 1."
+   },
+   "answer": [
+    "0.5904",
+    "59.04%",
+    "369/625"
+   ],
+   "answerLabel": {
+    "en": "Probability",
+    "es": "Probabilidad"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= P(none) = 0.8⁴\n= 0.8² = 0.64, 0.64² = 0.4096\n---\n= P(at least one) = 1 − 0.4096 = 0.5904\n∴ 0.5904 (not 4 × 0.2 = 0.8)",
+    "es": "= P(ninguno) = 0.8⁴\n= 0.8² = 0.64, 0.64² = 0.4096\n---\n= P(al menos uno) = 1 − 0.4096 = 0.5904\n∴ 0.5904 (no 4 × 0.2 = 0.8)"
+   }
+  },
+  {
+   "id": "gdes-dps-compare",
+   "lang": "paper",
+   "title": {
+    "en": "The better weapon's DPS",
+    "es": "El DPS de la mejor arma"
+   },
+   "prompt": {
+    "en": "Hammer: 36 damage every 2 seconds. Daggers: 7 damage every 0.35 seconds. What is the damage per second of whichever weapon is better?",
+    "es": "Martillo: 36 de daño cada 2 segundos. Dagas: 7 de daño cada 0.35 segundos. ¿Cuál es el daño por segundo de la mejor de las dos armas?"
+   },
+   "hint": {
+    "en": "DPS = damage ÷ time between hits. Compute both and keep the larger.",
+    "es": "DPS = daño ÷ tiempo entre golpes. Calcula ambos y quédate con el mayor."
+   },
+   "answer": [
+    "20",
+    "20 DPS",
+    "20 dps"
+   ],
+   "answerLabel": {
+    "en": "DPS",
+    "es": "DPS"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= Hammer: 36 / 2 = 18 DPS\n= Daggers: 7 / 0.35 = 20 DPS\n---\nThe daggers win despite much smaller hits.\n∴ 20 DPS",
+    "es": "= Martillo: 36 / 2 = 18 DPS\n= Dagas: 7 / 0.35 = 20 DPS\n---\nLas dagas ganan pese a golpes mucho menores.\n∴ 20 DPS"
+   }
+  },
+  {
+   "id": "gdes-economy-sink",
+   "lang": "paper",
+   "title": {
+    "en": "Size the new sink",
+    "es": "Dimensiona el nuevo sumidero"
+   },
+   "prompt": {
+    "en": "Per player per day, players earn 90 gold from quests and 60 from loot. They spend 45 on repairs and 35 on potions. How many gold per player per day must a new sink remove to make the net flow exactly zero?",
+    "es": "Por jugador por día, los jugadores ganan 90 de oro en misiones y 60 en botín. Gastan 45 en reparaciones y 35 en pociones. ¿Cuánto oro por jugador por día debe quitar un sumidero nuevo para que el flujo neto sea exactamente cero?"
+   },
+   "hint": {
+    "en": "Add the sources, add the sinks, and take the difference.",
+    "es": "Suma las fuentes, suma los sumideros y toma la diferencia."
+   },
+   "answer": [
+    "70",
+    "70 gold",
+    "70 de oro"
+   ],
+   "answerLabel": {
+    "en": "Gold per day",
+    "es": "Oro por día"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= sources = 90 + 60 = 150\n= sinks = 45 + 35 = 80\n---\n= net = 150 − 80 = +70\n∴ the new sink must remove 70 gold per day",
+    "es": "= fuentes = 90 + 60 = 150\n= sumideros = 45 + 35 = 80\n---\n= neto = 150 − 80 = +70\n∴ el sumidero nuevo debe quitar 70 de oro por día"
+   }
+  },
+  {
+   "id": "gdes-two-dice",
+   "lang": "paper",
+   "title": {
+    "en": "Nine or more on two dice",
+    "es": "Nueve o más con dos dados"
+   },
+   "prompt": {
+    "en": "A spell succeeds if two six-sided dice total 9 or more. What is the probability of success? Give a fraction.",
+    "es": "Un hechizo tiene éxito si dos dados de seis caras suman 9 o más. ¿Cuál es la probabilidad de éxito? Da una fracción."
+   },
+   "hint": {
+    "en": "Count the ordered pairs that give 9, 10, 11 and 12 out of 36.",
+    "es": "Cuenta los pares ordenados que dan 9, 10, 11 y 12 de un total de 36."
+   },
+   "answer": [
+    "5/18",
+    "10/36",
+    "0.2778",
+    "0.278",
+    "27.8%"
+   ],
+   "answerLabel": {
+    "en": "Probability",
+    "es": "Probabilidad"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| sum   9  10  11  12\n| ways  4   3   2   1\n---\n= 4 + 3 + 2 + 1 = 10 of 36\n∴ 10/36 = 5/18 ≈ 0.278",
+    "es": "| suma    9  10  11  12\n| formas  4   3   2   1\n---\n= 4 + 3 + 2 + 1 = 10 de 36\n∴ 10/36 = 5/18 ≈ 0.278"
+   }
+  }
+ ],
+ "gdes-levels": [
+  {
+   "id": "gdes-branch-scenes",
+   "lang": "paper",
+   "title": {
+    "en": "Scenes in a branching story",
+    "es": "Escenas de una historia ramificada"
+   },
+   "prompt": {
+    "en": "A story has 4 choice points in a row, each with 2 options, and branches never merge. Counting every choice scene plus every ending, how many scenes must be written?",
+    "es": "Una historia tiene 4 puntos de decisión seguidos, cada uno con 2 opciones, y las ramas nunca se unen. Contando cada escena de decisión más cada final, ¿cuántas escenas hay que escribir?"
+   },
+   "hint": {
+    "en": "Choice scenes per level: 1, 2, 4, 8. Endings: 2⁴.",
+    "es": "Escenas de decisión por nivel: 1, 2, 4, 8. Finales: 2⁴."
+   },
+   "answer": [
+    "31",
+    "31 scenes",
+    "31 escenas"
+   ],
+   "answerLabel": {
+    "en": "Scenes",
+    "es": "Escenas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= choice scenes = 1 + 2 + 4 + 8 = 15\n= endings = 2⁴ = 16\n---\n= total = 15 + 16 = 31\n> One playthrough sees only 5 of them.\n∴ 31 scenes",
+    "es": "= escenas de decisión = 1 + 2 + 4 + 8 = 15\n= finales = 2⁴ = 16\n---\n= total = 15 + 16 = 31\n> Una partida ve solo 5 de ellas.\n∴ 31 escenas"
+   }
+  },
+  {
+   "id": "gdes-latency-ms",
+   "lang": "paper",
+   "title": {
+    "en": "Frames to milliseconds",
+    "es": "De cuadros a milisegundos"
+   },
+   "prompt": {
+    "en": "A game runs at 60 frames per second. Between pressing jump and seeing the character move there are 6 frames. How many milliseconds is that?",
+    "es": "Un juego corre a 60 cuadros por segundo. Entre presionar saltar y ver moverse al personaje hay 6 cuadros. ¿Cuántos milisegundos son?"
+   },
+   "hint": {
+    "en": "One frame lasts 1000 / 60 ms. Multiply by 6 (or notice 6 frames is a tenth of a second).",
+    "es": "Un cuadro dura 1000 / 60 ms. Multiplica por 6 (o nota que 6 cuadros son una décima de segundo)."
+   },
+   "answer": [
+    "100",
+    "100 ms",
+    "100ms"
+   ],
+   "answerLabel": {
+    "en": "Milliseconds",
+    "es": "Milisegundos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= 1 frame = 1000 / 60 ms\n---\n= 6 × 1000 / 60 = 6000 / 60 = 100\n∴ 100 ms",
+    "es": "= 1 cuadro = 1000 / 60 ms\n---\n= 6 × 1000 / 60 = 6000 / 60 = 100\n∴ 100 ms"
+   }
+  },
+  {
+   "id": "gdes-colour-blind",
+   "lang": "paper",
+   "title": {
+    "en": "How many players miss the colour cue?",
+    "es": "¿Cuántos jugadores no ven la señal de color?"
+   },
+   "prompt": {
+    "en": "Your game expects 12,000 players: 7,000 men and 5,000 women. Assume red-green colour vision deficiency affects 8% of men and 0.5% of women. About how many players could not tell a red cue from a green one?",
+    "es": "Tu juego espera 12,000 jugadores: 7,000 hombres y 5,000 mujeres. Supón que la deficiencia de visión de color rojo-verde afecta a 8% de los hombres y 0.5% de las mujeres. ¿Aproximadamente cuántos jugadores no podrían distinguir una señal roja de una verde?"
+   },
+   "hint": {
+    "en": "Compute each group separately and add them.",
+    "es": "Calcula cada grupo por separado y súmalos."
+   },
+   "answer": [
+    "585",
+    "585 players",
+    "585 jugadores"
+   ],
+   "answerLabel": {
+    "en": "Players",
+    "es": "Jugadores"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= men: 7,000 × 0.08 = 560\n= women: 5,000 × 0.005 = 25\n---\n= 560 + 25 = 585\n∴ about 585 players (≈ 4.9%)",
+    "es": "= hombres: 7,000 × 0.08 = 560\n= mujeres: 5,000 × 0.005 = 25\n---\n= 560 + 25 = 585\n∴ unos 585 jugadores (≈ 4.9%)"
+   }
+  },
+  {
+   "id": "gdes-pacing-average",
+   "lang": "paper",
+   "title": {
+    "en": "Average intensity of a level",
+    "es": "Intensidad promedio de un nivel"
+   },
+   "prompt": {
+    "en": "A level has 5 beats lasting 40, 60, 50, 70 and 30 seconds, with intensities 2, 4, 3, 6 and 1. What is the time-weighted average intensity?",
+    "es": "Un nivel tiene 5 momentos que duran 40, 60, 50, 70 y 30 segundos, con intensidades 2, 4, 3, 6 y 1. ¿Cuál es la intensidad promedio ponderada por tiempo?"
+   },
+   "hint": {
+    "en": "Multiply each duration by its intensity, add the products, and divide by the total time.",
+    "es": "Multiplica cada duración por su intensidad, suma los productos y divide entre el tiempo total."
+   },
+   "answer": [
+    "3.68",
+    "92/25"
+   ],
+   "answerLabel": {
+    "en": "Average intensity",
+    "es": "Intensidad promedio"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| sec  int  product\n| 40    2     80\n| 60    4    240\n| 50    3    150\n| 70    6    420\n| 30    1     30\n---\n= sum = 920, time = 250\n= 920 / 250 = 3.68\n∴ 3.68",
+    "es": "| seg  int  producto\n| 40    2     80\n| 60    4    240\n| 50    3    150\n| 70    6    420\n| 30    1     30\n---\n= suma = 920, tiempo = 250\n= 920 / 250 = 3.68\n∴ 3.68"
+   }
+  },
+  {
+   "id": "gdes-telegraph",
+   "lang": "paper",
+   "title": {
+    "en": "How long must the telegraph be?",
+    "es": "¿Cuánto debe durar la señal?"
+   },
+   "prompt": {
+    "en": "Your game has 100 ms of input latency. Players need about 250 ms to react to a visual cue, and you want an extra 50 ms of safety margin. What is the shortest enemy attack telegraph, in milliseconds?",
+    "es": "Tu juego tiene 100 ms de latencia de entrada. Los jugadores necesitan unos 250 ms para reaccionar a una señal visual y quieres 50 ms extra de margen. ¿Cuál es la señal de ataque enemiga más corta, en milisegundos?"
+   },
+   "hint": {
+    "en": "The telegraph must cover the reaction time, the latency and the margin.",
+    "es": "La señal debe cubrir el tiempo de reacción, la latencia y el margen."
+   },
+   "answer": [
+    "400",
+    "400 ms",
+    "400ms"
+   ],
+   "answerLabel": {
+    "en": "Milliseconds",
+    "es": "Milisegundos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Telegraph − latency ≥ reaction + margin\n---\n= telegraph ≥ 250 + 50 + 100 = 400\n∴ 400 ms",
+    "es": "Señal − latencia ≥ reacción + margen\n---\n= señal ≥ 250 + 50 + 100 = 400\n∴ 400 ms"
+   }
+  }
+ ],
+ "gdes-testing": [
+  {
+   "id": "gdes-testers-found",
+   "lang": "paper",
+   "title": {
+    "en": "Problems found by 3 testers",
+    "es": "Problemas que encuentran 3 jugadores"
+   },
+   "prompt": {
+    "en": "Using Nielsen and Landauer's model, each tester finds on average 31% of the problems, and the share found by n testers is 1 − 0.69ⁿ. What share do 3 testers find? Round to two decimal places.",
+    "es": "Con el modelo de Nielsen y Landauer, cada jugador encuentra en promedio 31% de los problemas, y la parte que encuentran n jugadores es 1 − 0.69ⁿ. ¿Qué parte encuentran 3 jugadores? Redondea a dos decimales."
+   },
+   "hint": {
+    "en": "Compute 0.69 × 0.69 × 0.69, then subtract from 1.",
+    "es": "Calcula 0.69 × 0.69 × 0.69 y luego réstalo de 1."
+   },
+   "answer": [
+    "0.67",
+    "67%",
+    "0.671",
+    "67.1%",
+    "0.6715"
+   ],
+   "answerLabel": {
+    "en": "Share found",
+    "es": "Parte encontrada"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= 0.69² = 0.4761\n= 0.69³ = 0.4761 × 0.69 ≈ 0.3285\n---\n= 1 − 0.3285 ≈ 0.6715\n∴ about 0.67 (67%)",
+    "es": "= 0.69² = 0.4761\n= 0.69³ = 0.4761 × 0.69 ≈ 0.3285\n---\n= 1 − 0.3285 ≈ 0.6715\n∴ cerca de 0.67 (67%)"
+   }
+  },
+  {
+   "id": "gdes-funnel-leak",
+   "lang": "paper",
+   "title": {
+    "en": "Find the leaky level",
+    "es": "Encuentra el nivel con fuga"
+   },
+   "prompt": {
+    "en": "A funnel: 500 players start level 1, 450 reach level 2, 405 reach level 3, 243 reach level 4 and 219 finish level 4. Which level (1, 2, 3 or 4) keeps the smallest share of the players who start it?",
+    "es": "Un embudo: 500 jugadores empiezan el nivel 1, 450 llegan al nivel 2, 405 llegan al nivel 3, 243 llegan al nivel 4 y 219 terminan el nivel 4. ¿Qué nivel (1, 2, 3 o 4) conserva la menor parte de los jugadores que lo empiezan?"
+   },
+   "hint": {
+    "en": "Divide each count by the one before it: the players who finish a level are those who reach the next one.",
+    "es": "Divide cada número entre el anterior: quienes terminan un nivel son quienes llegan al siguiente."
+   },
+   "answer": [
+    "3",
+    "level 3",
+    "nivel 3",
+    "L3",
+    "three",
+    "tres"
+   ],
+   "answerLabel": {
+    "en": "Level",
+    "es": "Nivel"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= L1: 450 / 500 = 90%\n= L2: 405 / 450 = 90%\n= L3: 243 / 405 = 60%\n= L4: 219 / 243 ≈ 90%\n---\n∴ Level 3 (60%)",
+    "es": "= N1: 450 / 500 = 90%\n= N2: 405 / 450 = 90%\n= N3: 243 / 405 = 60%\n= N4: 219 / 243 ≈ 90%\n---\n∴ Nivel 3 (60%)"
+   }
+  },
+  {
+   "id": "gdes-median-time",
+   "lang": "paper",
+   "title": {
+    "en": "The typical completion time",
+    "es": "El tiempo típico de finalización"
+   },
+   "prompt": {
+    "en": "Six testers finished a level in 40, 55, 38, 300, 47 and 52 seconds. What is the median time in seconds?",
+    "es": "Seis jugadores terminaron un nivel en 40, 55, 38, 300, 47 y 52 segundos. ¿Cuál es la mediana del tiempo, en segundos?"
+   },
+   "hint": {
+    "en": "Sort the times. With an even count, the median is the average of the two middle values.",
+    "es": "Ordena los tiempos. Con una cantidad par, la mediana es el promedio de los dos valores del centro."
+   },
+   "answer": [
+    "49.5",
+    "49.5 s",
+    "99/2"
+   ],
+   "answerLabel": {
+    "en": "Median (s)",
+    "es": "Mediana (s)"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= sorted: 38 40 47 52 55 300\n---\n= median = (47 + 52) / 2 = 49.5\n> The mean would be 532 / 6 ≈ 88.7, pulled up by the 300.\n∴ 49.5 s",
+    "es": "= ordenados: 38 40 47 52 55 300\n---\n= mediana = (47 + 52) / 2 = 49.5\n> El promedio sería 532 / 6 ≈ 88.7, inflado por el 300.\n∴ 49.5 s"
+   }
+  },
+  {
+   "id": "gdes-scope-cut",
+   "lang": "paper",
+   "title": {
+    "en": "How much must be cut?",
+    "es": "¿Cuánto hay que recortar?"
+   },
+   "prompt": {
+    "en": "Three people can each give 10 hours a week for 8 weeks. You reserve 25% of that capacity as a buffer. Your feature estimates add up to 230 hours. How many hours of features must be cut?",
+    "es": "Tres personas pueden dar 10 horas por semana cada una durante 8 semanas. Reservas 25% de esa capacidad como margen. Tus estimaciones suman 230 horas. ¿Cuántas horas de funciones hay que recortar?"
+   },
+   "hint": {
+    "en": "Capacity = people × hours × weeks. Plannable = 75% of capacity. Compare with 230.",
+    "es": "Capacidad = personas × horas × semanas. Planeable = 75% de la capacidad. Compara con 230."
+   },
+   "answer": [
+    "50",
+    "50 h",
+    "50 hours",
+    "50 horas"
+   ],
+   "answerLabel": {
+    "en": "Hours to cut",
+    "es": "Horas a recortar"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= capacity = 3 × 10 × 8 = 240 h\n= plannable = 240 × 0.75 = 180 h\n---\n= cut = 230 − 180 = 50 h\n∴ 50 hours",
+    "es": "= capacidad = 3 × 10 × 8 = 240 h\n= planeable = 240 × 0.75 = 180 h\n---\n= recortar = 230 − 180 = 50 h\n∴ 50 horas"
+   }
+  },
+  {
+   "id": "gdes-lootbox-cost",
+   "lang": "paper",
+   "title": {
+    "en": "Expected cost of a random item",
+    "es": "Costo esperado de un objeto aleatorio"
+   },
+   "prompt": {
+    "en": "A loot box costs $1.50 and contains a specific item with probability 2%, independently each time. What is the expected amount of money spent before getting the item, in dollars?",
+    "es": "Una caja de botín cuesta $1.50 y contiene un objeto específico con probabilidad 2%, de forma independiente cada vez. ¿Cuál es el dinero esperado que se gasta antes de obtener el objeto, en dólares?"
+   },
+   "hint": {
+    "en": "Expected number of boxes is 1 / p. Multiply by the price.",
+    "es": "El número esperado de cajas es 1 / p. Multiplícalo por el precio."
+   },
+   "answer": [
+    "75",
+    "$75",
+    "75 dollars",
+    "75 dólares",
+    "75.00"
+   ],
+   "answerLabel": {
+    "en": "Dollars",
+    "es": "Dólares"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= boxes = 1 / 0.02 = 50\n---\n= cost = 50 × $1.50 = $75\n∴ $75",
+    "es": "= cajas = 1 / 0.02 = 50\n---\n= costo = 50 × $1.50 = $75\n∴ $75"
+   }
+  }
  ]
 }

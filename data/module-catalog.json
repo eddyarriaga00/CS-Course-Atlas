@@ -48,7 +48,8 @@
   "deep-learning",
   "nlp",
   "computer-vision",
-  "capstone"
+  "capstone",
+  "game-design"
  ],
  "sequence": [
   "python-first-programs",
@@ -276,7 +277,11 @@
   "cap-planning",
   "cap-design",
   "cap-building",
-  "cap-shipping"
+  "cap-shipping",
+  "gdes-foundations",
+  "gdes-mechanics",
+  "gdes-levels",
+  "gdes-testing"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -504,7 +509,11 @@
   "cap-planning": "capstone",
   "cap-design": "capstone",
   "cap-building": "capstone",
-  "cap-shipping": "capstone"
+  "cap-shipping": "capstone",
+  "gdes-foundations": "game-design",
+  "gdes-mechanics": "game-design",
+  "gdes-levels": "game-design",
+  "gdes-testing": "game-design"
  },
  "modules": [
   {
@@ -4342,6 +4351,74 @@
    "es": {
     "title": "Entregar y presentar",
     "description": "Poner el proyecto en manos de los usuarios y contar su historia: un pipeline de CI/CD que se detiene en la primera falla, entornos que solo difieren en una configuración validada, logs estructurados, métricas y un SLO con presupuesto de errores que puede disparar una reversión; documentación generada desde el código con controles de desfase y un runbook; una charla que cabe en su tiempo y una demo en vivo con datos sembrados y planes de respaldo; una retrospectiva que compara los resultados con las métricas de la propuesta y las estimaciones con lo real; y convertir el proyecto final en viñetas de currículum, un repositorio de código abierto y una historia para entrevistas. StudyBuddy v1.0 sale a producción."
+   }
+  },
+  {
+   "id": "gdes-foundations",
+   "title": "What Makes Games Work",
+   "description": "How games work as systems, designed on paper before any code: the formal elements every game shares (players, objectives, procedures, rules, resources, conflict, boundaries, outcome), core loops nested from the moment-to-moment action to the session, player motivation through the MDA framework, player types and intrinsic versus extrinsic rewards, paper prototyping with index cards, dice and grids for fast iteration, and the one-page design document that keeps a small team aligned.",
+   "difficulty": "beginner",
+   "topics": [
+    "Games as Systems",
+    "Core Loops",
+    "Player Motivation",
+    "Paper Prototyping and Iteration",
+    "One-Page Design Documents"
+   ],
+   "es": {
+    "title": "Qué hace funcionar a un juego",
+    "description": "Cómo funcionan los juegos como sistemas, diseñados en papel antes de escribir código: los elementos formales que comparte todo juego (jugadores, objetivos, procedimientos, reglas, recursos, conflicto, límites, desenlace), los ciclos principales anidados desde la acción de cada segundo hasta la sesión completa, la motivación del jugador con el marco MDA, los tipos de jugador y las recompensas intrínsecas frente a las extrínsecas, los prototipos en papel con tarjetas, dados y cuadrículas para iterar rápido, y el documento de diseño de una página que mantiene alineado a un equipo pequeño."
+   }
+  },
+  {
+   "id": "gdes-mechanics",
+   "title": "Mechanics and Balance",
+   "description": "The numbers behind fair, interesting play, worked by hand: designing mechanics as verbs with clear affordances and emergent combinations, probability in design (dice distributions, expected value of loot tables, pity timers, input versus output randomness), balancing with DPS, time-to-kill, cost curves, rock-paper-scissors counters and dominant-strategy checks, game economies as sources and sinks with inflation, and difficulty curves, dynamic difficulty and the flow channel.",
+   "difficulty": "beginner",
+   "topics": [
+    "Mechanics and Verbs",
+    "Probability and Randomness",
+    "Balancing with Numbers",
+    "Game Economies",
+    "Difficulty and Flow"
+   ],
+   "es": {
+    "title": "Mecánicas y balance",
+    "description": "Los números detrás de un juego justo e interesante, resueltos a mano: diseñar mecánicas como verbos con affordances claras y combinaciones emergentes, la probabilidad en el diseño (distribuciones de dados, valor esperado de tablas de botín, contadores de lástima, aleatoriedad de entrada frente a la de salida), balancear con DPS, tiempo para eliminar, curvas de costo, contraataques de piedra, papel o tijera y la búsqueda de estrategias dominantes, economías de juego como fuentes y sumideros con inflación, y curvas de dificultad, dificultad dinámica y el canal de flujo."
+   }
+  },
+  {
+   "id": "gdes-levels",
+   "title": "Levels, Narrative and Experience",
+   "description": "Shaping what the player actually experiences, sketched on grid paper: level design principles (introduce, develop, twist and conclude, pacing, landmarks, sightlines, critical and optional paths), onboarding that teaches through play with safe practice and gating, narrative design with environmental storytelling, player agency and the real cost of branching structures, game feel through response time, anticipation, juice and readable telegraphs, and accessible, inclusive design guided by the Game Accessibility Guidelines.",
+   "difficulty": "beginner",
+   "topics": [
+    "Level Design Principles",
+    "Onboarding and Tutorials",
+    "Narrative Design",
+    "Game Feel and Feedback",
+    "Accessible and Inclusive Design"
+   ],
+   "es": {
+    "title": "Niveles, narrativa y experiencia",
+    "description": "Dar forma a lo que el jugador vive de verdad, bosquejado en papel cuadriculado: principios de diseño de niveles (introducir, desarrollar, dar un giro y concluir, ritmo, puntos de referencia, líneas de visión, caminos críticos y opcionales), una introducción al juego que enseña jugando con práctica segura y bloqueos, diseño narrativo con narrativa ambiental, agencia del jugador y el costo real de las estructuras ramificadas, la sensación de juego a través del tiempo de respuesta, la anticipación, el \"jugo\" y las señales de ataque legibles, y un diseño accesible e inclusivo guiado por las Game Accessibility Guidelines."
+   }
+  },
+  {
+   "id": "gdes-testing",
+   "title": "Playtesting and Production",
+   "description": "Turning a design into a finished game with real players and real deadlines, with every number worked by hand: planning playtests with clear questions, think-aloud observation and metrics, analysing results (completion funnels, death heatmaps drawn as grids, medians, survey averages), prioritising feedback by impact and effort, scope and production (milestones, vertical slice, estimates with buffers, cutting features), and a balanced, factual look at ethics: dark patterns, loot boxes and gambling-like mechanics, and fair monetisation.",
+   "difficulty": "beginner",
+   "topics": [
+    "Planning Playtests",
+    "Analysing Playtest Data",
+    "Iterating on Feedback",
+    "Scope and Production",
+    "Ethics in Game Design"
+   ],
+   "es": {
+    "title": "Pruebas con jugadores y producción",
+    "description": "Convertir un diseño en un juego terminado con jugadores reales y fechas reales, con cada número resuelto a mano: planear pruebas con preguntas claras, observación con pensamiento en voz alta y métricas, analizar resultados (embudos de finalización, mapas de calor de muertes dibujados como cuadrículas, medianas, promedios de encuestas), priorizar comentarios por impacto y esfuerzo, alcance y producción (hitos, rebanada vertical, estimaciones con margen, recortar funciones) y una mirada equilibrada y basada en hechos a la ética: patrones oscuros, cajas de botín y mecánicas parecidas al juego de apuestas, y monetización justa."
    }
   }
  ]
