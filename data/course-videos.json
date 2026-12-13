@@ -2904,6 +2904,166 @@
     }
    }
   },
+  "cli-find-search": {
+   "series": {
+    "id": "ZtqBQ68cfJc",
+    "type": "video",
+    "title": "The 50 Most Popular Linux & Terminal Commands - Full Course for Beginners",
+    "channel": "freeCodeCamp.org"
+   },
+   "topics": {
+    "find in Depth": {
+     "id": "KCVaNb_zOuw",
+     "type": "video",
+     "title": "Linux/Mac Terminal Tutorial: How To Use The find Command",
+     "channel": "Corey Schafer"
+    },
+    "Acting on Results with -exec and xargs": {
+     "id": "FvEoGHFKsKA",
+     "type": "video",
+     "title": "Demystifying \"find\" and \"find -exec\" ...Lil' Linux Lesson!",
+     "channel": "Veronica Explains"
+    },
+    "Regular Expressions": {
+     "id": "izOdJH4fsUs",
+     "type": "video",
+     "title": "Regular Expressions in Linux | Intro to GREP and RegEx | RegEx Tutorial",
+     "channel": "KodeKloud"
+    },
+    "Searching Code with grep -r": {
+     "id": "h_1vU7dAmrg",
+     "type": "video",
+     "title": "Searching Inside Files in Linux | grep, egrep, fgrep Explained | Linux for Developers (Part 12)",
+     "channel": "Dev Portal"
+    },
+    "Globs, Regex and Safe Batch Renames": {
+     "id": "FpOZGoq4Ogc",
+     "type": "video",
+     "title": "Finding files - the `find` Command and Shell Globbing - You Suck at Programming #058",
+     "channel": "You Suck at Programming"
+    }
+   }
+  },
+  "cli-text-power": {
+   "series": {
+    "id": "dv4kmOydWyI",
+    "type": "video",
+    "title": "sed, awk, and grep Unix Commands - Bash Scripting Course (pt28)",
+    "channel": "You Suck at Programming"
+   },
+   "topics": {
+    "Editing Streams with sed": {
+     "id": "nXLnx8ncZyE",
+     "type": "video",
+     "title": "Linux Crash Course - The sed Command",
+     "channel": "Learn Linux TV"
+    },
+    "Fields and Patterns with awk": {
+     "id": "oPEnvuj9QrI",
+     "type": "video",
+     "title": "Linux Crash Course - awk",
+     "channel": "Learn Linux TV"
+    },
+    "Sorting by Keys": {
+     "id": "2B16aYGzIEQ",
+     "type": "video",
+     "title": "Linux Basics: How to Use the sort Command to Organize Data",
+     "channel": "Learn Linux TV"
+    },
+    "Joining and Comparing Files": {
+     "id": "qLRQspQxvFk",
+     "type": "video",
+     "title": "How To Compare Files With The Diff Command (Linux Crash Course)",
+     "channel": "Learn Linux TV"
+    },
+    "Building a Report Pipeline": {
+     "id": "7mwF_lMEB98",
+     "type": "video",
+     "title": "Tips For Command Line Log Analysis",
+     "channel": "The Cyber Mentors"
+    }
+   }
+  },
+  "cli-processes-system": {
+   "series": {
+    "id": "TJzltwv7jJs",
+    "type": "video",
+    "title": "Linux processes, init, fork/exec, ps, kill, fg, bg, jobs",
+    "channel": "Engineer Man"
+   },
+   "topics": {
+    "Processes and PIDs": {
+     "id": "wYwGNgsfN3I",
+     "type": "video",
+     "title": "Linux Crash Course - The ps Command",
+     "channel": "Learn Linux TV"
+    },
+    "Jobs and Background Work": {
+     "id": "IhT5QSTCPps",
+     "type": "video",
+     "title": "Understanding `bg` and `&` to background jobs in Bash - You Suck at Programming #050",
+     "channel": "You Suck at Programming"
+    },
+    "Signals and trap": {
+     "id": "aXovP1sUtoE",
+     "type": "video",
+     "title": "Trapping signals with `trap` in Bash! Responding to Unix signals. You Suck at Programming #064",
+     "channel": "You Suck at Programming"
+    },
+    "Exit Codes and Strict Mode": {
+     "id": "9fSkygQ-ZjI",
+     "type": "video",
+     "title": "bash \"strict mode\": -euo pipefail (beginner - intermediate) anthony explains #201",
+     "channel": "anthonywritescode"
+    },
+    "Disk Space and Archives": {
+     "id": "2iwumBcfd58",
+     "type": "video",
+     "title": "How to Archive Folders in Linux (tar and gzip tutorial) - Linux Crash Course Series",
+     "channel": "Learn Linux TV"
+    }
+   }
+  },
+  "cli-scripting-projects": {
+   "series": {
+    "id": "Sx9zG7wa4FA",
+    "type": "video",
+    "title": "The Complete Bash Scripting Course - Full Length Guide to learning the Bash Shell",
+    "channel": "You Suck at Programming"
+   },
+   "topics": {
+    "Robust Script Structure": {
+     "id": "Y_erZnIhgKg",
+     "type": "video",
+     "title": "Bash Script BEST Practices You Need to Know, According to Google",
+     "channel": "Better Stack"
+    },
+    "Options with getopts": {
+     "id": "wTvqFQydZQs",
+     "type": "video",
+     "title": "Crash-Course in using `getopts` to parse Command Line Arguments in Bash!",
+     "channel": "You Suck at Programming"
+    },
+    "Scheduling with cron": {
+     "id": "QZJ1drMQz1A",
+     "type": "video",
+     "title": "Linux/Mac Tutorial: Cron Jobs - How to Schedule Commands with crontab",
+     "channel": "Corey Schafer"
+    },
+    "SSH and Remote Work": {
+     "id": "33dEcCKGBO4",
+     "type": "video",
+     "title": "SSH Key Authentication | How to Create SSH Key Pairs",
+     "channel": "Akamai Developers"
+    },
+    "Dotfiles and Shell Customisation": {
+     "id": "vDOVEDl2z84",
+     "type": "video",
+     "title": "Customizing Your Terminal: .bash_profile and .bashrc files",
+     "channel": "Corey Schafer"
+    }
+   }
+  },
   "web-html": {
    "series": {
     "id": "PL4-IK0AVhVjPRj8P56TtFX2hg33BlbT3x",

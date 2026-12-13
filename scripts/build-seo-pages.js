@@ -234,7 +234,7 @@ const ROUTE_PAGES = [
         route: '/command-line',
         filename: 'command-line.html',
         title: 'Command Line & Linux | CS Course Atlas',
-        description: 'Learn the terminal from zero: files and folders, grep and pipes, permissions and PATH, and shell scripts, with real recorded sessions.',
+        description: 'Learn the terminal from zero to real automation: files and folders, grep and pipes, permissions and PATH, shell scripts, find, xargs and regular expressions, sed, awk, sort, join and diff, processes, jobs, signals and trap, set -euo pipefail, tar and gzip, getopts, cron, SSH keys and dotfiles, with real recorded sessions and a practice terminal.',
         heading: 'Command Line & Linux',
         lead: 'The terminal skills every other course assumes.',
         moduleCategory: 'cli'

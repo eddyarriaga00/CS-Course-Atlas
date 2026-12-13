@@ -337,6 +337,28 @@ window.COURSE_CURRICULUM = {
         "modules": [
           "cli-shell-scripts"
         ]
+      },
+      {
+        "id": "cli-power-tools",
+        "title": {
+          "en": "Power Tools for Files and Text",
+          "es": "Herramientas potentes para archivos y texto"
+        },
+        "modules": [
+          "cli-find-search",
+          "cli-text-power"
+        ]
+      },
+      {
+        "id": "cli-systems-automation",
+        "title": {
+          "en": "The System and Real Automation",
+          "es": "El sistema y la automatización real"
+        },
+        "modules": [
+          "cli-processes-system",
+          "cli-scripting-projects"
+        ]
       }
     ],
     "web": [
@@ -18651,25 +18673,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: open a terminal, print where you are with `pwd`, list your home folder with `ls`, then `cd` into another folder and back with `cd -`.",
           "Core: build `school/math`, `school/english` and `school/science` with one `mkdir -p` command, then put a `todo.txt` with one line of text in each.",
           "Core: copy `school` to `school-backup` with `cp -r`, rename `school-backup/english` to `school-backup/literature`, and check the result with `ls -R`.",
-          "Stretch: create ten files `day1.txt` to `day10.txt`, then use one `ls` with a wildcard to list only `day1.txt` and `day10.txt`, and another to list the one-digit days."
+          "Stretch: create ten files `day1.txt` to `day10.txt`, then use one `ls` with a wildcard to list only `day1.txt` and `day10.txt`, and another to list the one-digit days.",
+          "Stretch: inside a scratch folder, run `touch a b c`, then predict and check the result of `mv a b` (overwrites `b` silently) and `cp -i c b` (asks first); explain why scripts often use `mv -n` or `cp -n`."
         ],
         "es": [
           "Calentamiento: abre una terminal, muestra dónde estás con `pwd`, lista tu carpeta personal con `ls`, luego entra a otra carpeta con `cd` y vuelve con `cd -`.",
           "Núcleo: crea `escuela/mate`, `escuela/ingles` y `escuela/ciencias` con un solo comando `mkdir -p`, y luego pon en cada una un `pendientes.txt` con una línea de texto.",
           "Núcleo: copia `escuela` a `escuela-respaldo` con `cp -r`, renombra `escuela-respaldo/ingles` a `escuela-respaldo/literatura` y revisa el resultado con `ls -R`.",
-          "Extensión: crea diez archivos `dia1.txt` a `dia10.txt` y usa un `ls` con comodín para listar solo `dia1.txt` y `dia10.txt`, y otro para listar los días de un dígito."
+          "Extensión: crea diez archivos `dia1.txt` a `dia10.txt` y usa un `ls` con comodín para listar solo `dia1.txt` y `dia10.txt`, y otro para listar los días de un dígito.",
+          "Extensión: dentro de una carpeta de prueba ejecuta `touch a b c`, luego predice y comprueba el resultado de `mv a b` (sobrescribe `b` sin avisar) y de `cp -i c b` (pregunta antes); explica por qué los scripts suelen usar `mv -n` o `cp -n`."
         ]
       },
       "selfCheck": {
         "en": [
           "You type `cd ..` twice from `/home/ana/school/math`. Where are you now?",
           "What is the difference between `echo hi > a.txt` and `echo hi >> a.txt`?",
-          "Why does `rm photos` fail when `photos` is a folder, and what are two ways to delete it?"
+          "Why does `rm photos` fail when `photos` is a folder, and what are two ways to delete it?",
+          "What is the difference between an absolute path like `/home/ana/notes.txt` and a relative path like `notes.txt`, and when does each one break?"
         ],
         "es": [
           "Escribes `cd ..` dos veces desde `/home/ana/school/math`. ¿Dónde estás ahora?",
           "¿Cuál es la diferencia entre `echo hola > a.txt` y `echo hola >> a.txt`?",
-          "¿Por qué falla `rm fotos` cuando `fotos` es una carpeta, y cuáles son dos formas de borrarla?"
+          "¿Por qué falla `rm fotos` cuando `fotos` es una carpeta, y cuáles son dos formas de borrarla?",
+          "¿Cuál es la diferencia entre una ruta absoluta como `/home/ana/notes.txt` y una relativa como `notes.txt`, y cuándo falla cada una?"
         ]
       },
       "definitions": [
@@ -18872,6 +18898,81 @@ window.COURSE_CURRICULUM = {
             "en": "`mv` is both \"move\" and \"rename\". With a new name in the same folder it renames; if `final.txt` already existed it would be replaced.",
             "es": "`mv` sirve para \"mover\" y para \"renombrar\". Con un nombre nuevo en la misma carpeta renombra; si `final.txt` ya existiera, se reemplazaría."
           }
+        },
+        {
+          "question": {
+            "en": "Which single command creates `trip/2026/photos` even though `trip` does not exist yet?",
+            "es": "¿Qué comando crea `trip/2026/photos` aunque `trip` todavía no exista?"
+          },
+          "options": {
+            "en": [
+              "mkdir -p trip/2026/photos",
+              "mkdir trip/2026/photos",
+              "touch trip/2026/photos",
+              "cd trip/2026/photos"
+            ],
+            "es": [
+              "mkdir -p trip/2026/photos",
+              "mkdir trip/2026/photos",
+              "touch trip/2026/photos",
+              "cd trip/2026/photos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`-p` creates every missing parent folder on the way and does not complain if the folder already exists. Plain `mkdir` fails because `trip` is missing.",
+            "es": "`-p` crea todas las carpetas padre que falten en el camino y no se queja si la carpeta ya existe. El `mkdir` simple falla porque falta `trip`."
+          }
+        },
+        {
+          "question": {
+            "en": "A folder has `day1.txt`, `day2.txt` and `day10.txt`. What does `ls day?.txt` list?",
+            "es": "Una carpeta tiene `day1.txt`, `day2.txt` y `day10.txt`. ¿Qué lista `ls day?.txt`?"
+          },
+          "options": {
+            "en": [
+              "day1.txt and day2.txt",
+              "All three files",
+              "Only day10.txt",
+              "Nothing, ? is not a wildcard"
+            ],
+            "es": [
+              "day1.txt y day2.txt",
+              "Los tres archivos",
+              "Solo day10.txt",
+              "Nada, ? no es un comodín"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`?` matches exactly one character, so `day10.txt`, which has two characters there, is not matched. `day*.txt` would match all three.",
+            "es": "`?` coincide con exactamente un carácter, así que `day10.txt`, que tiene dos caracteres en ese lugar, no coincide. `day*.txt` coincidiría con los tres."
+          }
+        },
+        {
+          "question": {
+            "en": "You are in `/home/ana/school/math`. Which path points to `/home/ana/school/english/notes.txt`?",
+            "es": "Estás en `/home/ana/school/math`. ¿Qué ruta apunta a `/home/ana/school/english/notes.txt`?"
+          },
+          "options": {
+            "en": [
+              "../english/notes.txt",
+              "english/notes.txt",
+              "./english/notes.txt",
+              "~/english/notes.txt"
+            ],
+            "es": [
+              "../english/notes.txt",
+              "english/notes.txt",
+              "./english/notes.txt",
+              "~/english/notes.txt"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`..` goes up to `school`, then `english/notes.txt` goes down again. The other paths look for `english` inside `math` or directly in the home folder.",
+            "es": "`..` sube a `school` y luego `english/notes.txt` vuelve a bajar. Las otras rutas buscan `english` dentro de `math` o directamente en la carpeta personal."
+          }
         }
       ]
     },
@@ -18941,25 +19042,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: make a file with your 8 favourite songs, one per line, then show the first 3 with `head` and the last 2 with `tail`, and count them with `wc -l`.",
           "Core: in a file of words, one per line, use `grep -c` to count how many contain the letter `a`, and `grep -v` to list the ones that do not.",
           "Core: given a CSV of `name,city`, print each city with how many people live there, most common first.",
-          "Stretch: build a pipeline that prints the 3 longest lines of a file, longest first (hint: `awk '{ print length, $0 }'`, `sort -rn`, `head`, `cut`)."
+          "Stretch: build a pipeline that prints the 3 longest lines of a file, longest first (hint: `awk '{ print length, $0 }'`, `sort -rn`, `head`, `cut`).",
+          "Stretch: run any command that prints both output and an error (for example `ls real.txt missing.txt`) four ways: plain, with `> out.txt`, with `2> err.txt` and with `> all.txt 2>&1`, and write down where each line went every time."
         ],
         "es": [
           "Calentamiento: crea un archivo con tus 8 canciones favoritas, una por línea, luego muestra las 3 primeras con `head` y las 2 últimas con `tail`, y cuéntalas con `wc -l`.",
           "Núcleo: en un archivo de palabras, una por línea, usa `grep -c` para contar cuántas contienen la letra `a`, y `grep -v` para listar las que no.",
           "Núcleo: dado un CSV de `nombre,ciudad`, imprime cada ciudad con cuántas personas viven ahí, de la más común a la menos común.",
-          "Extensión: construye una tubería que imprima las 3 líneas más largas de un archivo, de la más larga a la más corta (pista: `awk '{ print length, $0 }'`, `sort -rn`, `head`, `cut`)."
+          "Extensión: construye una tubería que imprima las 3 líneas más largas de un archivo, de la más larga a la más corta (pista: `awk '{ print length, $0 }'`, `sort -rn`, `head`, `cut`).",
+          "Extensión: ejecuta un comando que imprima salida y también un error (por ejemplo `ls real.txt missing.txt`) de cuatro formas: normal, con `> out.txt`, con `2> err.txt` y con `> all.txt 2>&1`, y anota a dónde fue cada línea en cada caso."
         ]
       },
       "selfCheck": {
         "en": [
           "What does `grep -v \"^#\" config.txt` print, and when would that be useful?",
           "Why does `sort | uniq -c` give different counts than `uniq -c` alone?",
-          "Where does an error message go when you run `ls missing > out.txt`, and why?"
+          "Where does an error message go when you run `ls missing > out.txt`, and why?",
+          "Why is `cat file.txt | grep word` called a \"useless use of cat\", and what do you write instead?"
         ],
         "es": [
           "¿Qué imprime `grep -v \"^#\" config.txt` y cuándo sería útil?",
           "¿Por qué `sort | uniq -c` da conteos distintos a `uniq -c` solo?",
-          "¿A dónde va un mensaje de error cuando ejecutas `ls faltante > salida.txt`, y por qué?"
+          "¿A dónde va un mensaje de error cuando ejecutas `ls faltante > salida.txt`, y por qué?",
+          "¿Por qué `cat file.txt | grep word` se llama un \"uso inútil de cat\" y qué se escribe en su lugar?"
         ]
       },
       "definitions": [
@@ -19162,6 +19267,81 @@ window.COURSE_CURRICULUM = {
             "en": "Plain `sort` compares text character by character, so \"10\" comes before \"9\". `-n` compares the values as numbers.",
             "es": "El `sort` normal compara texto carácter por carácter, así que \"10\" va antes que \"9\". `-n` compara los valores como números."
           }
+        },
+        {
+          "question": {
+            "en": "Which pipeline prints lines 4 to 6 of `poem.txt`?",
+            "es": "¿Qué tubería imprime las líneas 4 a 6 de `poem.txt`?"
+          },
+          "options": {
+            "en": [
+              "head -n 6 poem.txt | tail -n 3",
+              "tail -n 6 poem.txt | head -n 3",
+              "head -n 4 poem.txt | tail -n 6",
+              "head -n 3 poem.txt | tail -n 6"
+            ],
+            "es": [
+              "head -n 6 poem.txt | tail -n 3",
+              "tail -n 6 poem.txt | head -n 3",
+              "head -n 4 poem.txt | tail -n 6",
+              "head -n 3 poem.txt | tail -n 6"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`head -n 6` keeps lines 1 to 6 and `tail -n 3` keeps the last three of those: 4, 5 and 6.",
+            "es": "`head -n 6` conserva las líneas 1 a 6 y `tail -n 3` conserva las últimas tres de esas: 4, 5 y 6."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `cmd > out.txt 2> err.txt` do?",
+            "es": "¿Qué hace `cmd > out.txt 2> err.txt`?"
+          },
+          "options": {
+            "en": [
+              "Saves normal output in out.txt and error messages in err.txt",
+              "Saves everything in err.txt",
+              "Saves the first two lines in out.txt",
+              "Runs cmd twice"
+            ],
+            "es": [
+              "Guarda la salida normal en out.txt y los mensajes de error en err.txt",
+              "Guarda todo en err.txt",
+              "Guarda las dos primeras líneas en out.txt",
+              "Ejecuta cmd dos veces"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`>` redirects standard output (stream 1) and `2>` redirects standard error (stream 2), so the two kinds of text end up in separate files.",
+            "es": "`>` redirige la salida estándar (flujo 1) y `2>` redirige el error estándar (flujo 2), así que los dos tipos de texto terminan en archivos separados."
+          }
+        },
+        {
+          "question": {
+            "en": "`people.csv` has lines like `Ana,Lima`. Which command prints just the cities?",
+            "es": "`people.csv` tiene líneas como `Ana,Lima`. ¿Qué comando imprime solo las ciudades?"
+          },
+          "options": {
+            "en": [
+              "cut -d, -f2 people.csv",
+              "cut -f2 people.csv",
+              "sort -k2 people.csv",
+              "grep , people.csv"
+            ],
+            "es": [
+              "cut -d, -f2 people.csv",
+              "cut -f2 people.csv",
+              "sort -k2 people.csv",
+              "grep , people.csv"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`-d,` tells cut that fields are separated by commas and `-f2` keeps the second one. Without `-d`, cut splits on tabs and prints whole lines here.",
+            "es": "`-d,` le dice a cut que los campos están separados por comas y `-f2` conserva el segundo. Sin `-d`, cut separa por tabuladores y aquí imprime las líneas completas."
+          }
         }
       ]
     },
@@ -19231,25 +19411,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: create `diary.txt`, check its permissions with `stat -c \"%A %n\"` (or `ls -l`), then remove read permission for others and check again.",
           "Core: write `greet.sh` that prints \"Good morning, $USER\", give it a shebang, make it executable and run it with `./greet.sh`.",
           "Core: make a `~/bin` folder, put a script called `today` in it, add the folder to PATH, and run `today` from any folder.",
-          "Stretch: write a one-liner that creates a folder `reports`, enters it and prints \"ready\", but prints \"could not create reports\" if any step fails."
+          "Stretch: write a one-liner that creates a folder `reports`, enters it and prints \"ready\", but prints \"could not create reports\" if any step fails.",
+          "Stretch: create a folder with `mkdir box`, then compare what `chmod 644 box` and `chmod 755 box` let you do (`ls box`, `cd box`), and explain what the x bit means for a folder."
         ],
         "es": [
           "Calentamiento: crea `diario.txt`, revisa sus permisos con `stat -c \"%A %n\"` (o `ls -l`), luego quita el permiso de lectura a los otros y revisa de nuevo.",
           "Núcleo: escribe `saludo.sh` que imprima \"Buenos días, $USER\", dale un shebang, hazlo ejecutable y córrelo con `./saludo.sh`.",
           "Núcleo: crea una carpeta `~/bin`, pon ahí un script llamado `hoy`, agrega la carpeta a PATH y ejecuta `hoy` desde cualquier carpeta.",
-          "Extensión: escribe una línea que cree la carpeta `reportes`, entre en ella e imprima \"listo\", pero que imprima \"no se pudo crear reportes\" si algún paso falla."
+          "Extensión: escribe una línea que cree la carpeta `reportes`, entre en ella e imprima \"listo\", pero que imprima \"no se pudo crear reportes\" si algún paso falla.",
+          "Extensión: crea una carpeta con `mkdir box` y compara lo que te permiten `chmod 644 box` y `chmod 755 box` (`ls box`, `cd box`), y explica qué significa el bit x para una carpeta."
         ]
       },
       "selfCheck": {
         "en": [
           "What does `chmod 640 notes.txt` allow the owner, the group and everyone else to do?",
           "Why does `./tool.sh` fail with \"Permission denied\" while `bash tool.sh` works?",
-          "In `mkdir out && cd out || echo failed`, when is \"failed\" printed?"
+          "In `mkdir out && cd out || echo failed`, when is \"failed\" printed?",
+          "Why do people write `export PATH=\"$HOME/bin:$PATH\"` instead of `export PATH=\"$HOME/bin\"`?"
         ],
         "es": [
           "¿Qué permite `chmod 640 notas.txt` al dueño, al grupo y a todos los demás?",
           "¿Por qué `./tool.sh` falla con \"Permission denied\" mientras `bash tool.sh` funciona?",
-          "En `mkdir out && cd out || echo fallo`, ¿cuándo se imprime \"fallo\"?"
+          "En `mkdir out && cd out || echo fallo`, ¿cuándo se imprime \"fallo\"?",
+          "¿Por qué la gente escribe `export PATH=\"$HOME/bin:$PATH\"` en lugar de `export PATH=\"$HOME/bin\"`?"
         ]
       },
       "definitions": [
@@ -19452,6 +19636,81 @@ window.COURSE_CURRICULUM = {
             "en": "`ls *.txt` only looks in the current folder. `find` walks into every subfolder; the quotes stop the shell from expanding `*` too early.",
             "es": "`ls *.txt` solo mira la carpeta actual. `find` entra en todas las subcarpetas; las comillas evitan que la shell expanda `*` antes de tiempo."
           }
+        },
+        {
+          "question": {
+            "en": "What permissions does `chmod u=rwx,g=rx,o= tool.sh` give?",
+            "es": "¿Qué permisos da `chmod u=rwx,g=rx,o= tool.sh`?"
+          },
+          "options": {
+            "en": [
+              "rwxr-x--- (750)",
+              "rwxrwxrwx (777)",
+              "rwxr-xr-x (755)",
+              "rw-r----- (640)"
+            ],
+            "es": [
+              "rwxr-x--- (750)",
+              "rwxrwxrwx (777)",
+              "rwxr-xr-x (755)",
+              "rw-r----- (640)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`=` sets the bits exactly: the owner gets rwx (7), the group r-x (5) and others nothing (0), because `o=` is empty.",
+            "es": "`=` fija los bits exactamente: el dueño recibe rwx (7), el grupo r-x (5) y los demás nada (0), porque `o=` está vacío."
+          }
+        },
+        {
+          "question": {
+            "en": "After `grep -q missing notes.txt` finds nothing, what does `echo $?` print?",
+            "es": "Después de que `grep -q missing notes.txt` no encuentra nada, ¿qué imprime `echo $?`?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "0",
+              "Nothing",
+              "missing"
+            ],
+            "es": [
+              "1",
+              "0",
+              "Nada",
+              "missing"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "grep exits with 0 when it finds a match and 1 when it finds none; `-q` prints nothing, so the exit code is the only answer.",
+            "es": "grep termina con 0 cuando encuentra una coincidencia y con 1 cuando no encuentra ninguna; `-q` no imprime nada, así que el código de salida es la única respuesta."
+          }
+        },
+        {
+          "question": {
+            "en": "Which command deletes every `.tmp` file anywhere below `project`?",
+            "es": "¿Qué comando borra todos los archivos `.tmp` en cualquier lugar debajo de `project`?"
+          },
+          "options": {
+            "en": [
+              "find project -name '*.tmp' -delete",
+              "rm project/*.tmp",
+              "rm -r project",
+              "find project -delete -name '*.tmp'"
+            ],
+            "es": [
+              "find project -name '*.tmp' -delete",
+              "rm project/*.tmp",
+              "rm -r project",
+              "find project -delete -name '*.tmp'"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "find searches every subfolder and `-delete` acts on the matches. `rm project/*.tmp` only looks in the top folder, and putting `-delete` first deletes everything it visits.",
+            "es": "find busca en todas las subcarpetas y `-delete` actúa sobre los resultados. `rm project/*.tmp` solo mira la carpeta principal, y poner `-delete` primero borra todo lo que visita."
+          }
         }
       ]
     },
@@ -19523,25 +19782,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write `hello.sh` that stores your name in a variable and prints \"Hello, NAME, today is a good day to code\".",
           "Core: write `backup.sh FILE` that copies FILE to `FILE.bak`, but prints a usage message and exits with 1 if no argument is given or the file does not exist.",
           "Core: write a loop that renames every `.jpeg` file in a folder to `.jpg` (hint: `\"${f%.jpeg}.jpg\"`).",
-          "Stretch: write `grade.sh` with a function `letter` that turns a score into A–F, then read `name,score` lines from a CSV and print each student with their letter."
+          "Stretch: write `grade.sh` with a function `letter` that turns a score into A–F, then read `name,score` lines from a CSV and print each student with their letter.",
+          "Stretch: write `count-lines.sh` that takes any number of file names, prints the line count of each one that exists, prints `missing NAME` for the others, and ends with the total, using `for`, `if [ -f ]`, `$(wc -l < \"$f\")` and `$(( ))`."
         ],
         "es": [
           "Calentamiento: escribe `hola.sh` que guarde tu nombre en una variable e imprima \"Hola, NOMBRE, hoy es un buen día para programar\".",
           "Núcleo: escribe `respaldo.sh ARCHIVO` que copie ARCHIVO a `ARCHIVO.bak`, pero que imprima un mensaje de uso y salga con 1 si no se da un argumento o el archivo no existe.",
           "Núcleo: escribe un ciclo que renombre cada archivo `.jpeg` de una carpeta a `.jpg` (pista: `\"${f%.jpeg}.jpg\"`).",
-          "Extensión: escribe `nota.sh` con una función `letra` que convierta una calificación en A–F, y luego lee líneas `nombre,calificación` de un CSV e imprime cada estudiante con su letra."
+          "Extensión: escribe `nota.sh` con una función `letra` que convierta una calificación en A–F, y luego lee líneas `nombre,calificación` de un CSV e imprime cada estudiante con su letra.",
+          "Extensión: escribe `count-lines.sh` que reciba cualquier cantidad de nombres de archivo, imprima la cantidad de líneas de cada uno que exista, imprima `missing NOMBRE` para los demás y termine con el total, usando `for`, `if [ -f ]`, `$(wc -l < \"$f\")` y `$(( ))`."
         ]
       },
       "selfCheck": {
         "en": [
           "Why does `name = \"Ana\"` fail while `name=\"Ana\"` works?",
           "In a script run as `./copy.sh a.txt b.txt`, what are `$0`, `$1`, `$2` and `$#`?",
-          "What is the difference between `for f in $(ls)` and `for f in *`, and which one handles file names with spaces?"
+          "What is the difference between `for f in $(ls)` and `for f in *`, and which one handles file names with spaces?",
+          "What is the difference between `\"$@\"` and `$*` when a script is called as `./s.sh \"New York\" Lima`?"
         ],
         "es": [
           "¿Por qué falla `nombre = \"Ana\"` mientras `nombre=\"Ana\"` funciona?",
           "En un script ejecutado como `./copiar.sh a.txt b.txt`, ¿qué son `$0`, `$1`, `$2` y `$#`?",
-          "¿Cuál es la diferencia entre `for f in $(ls)` y `for f in *`, y cuál maneja nombres de archivo con espacios?"
+          "¿Cuál es la diferencia entre `for f in $(ls)` y `for f in *`, y cuál maneja nombres de archivo con espacios?",
+          "¿Cuál es la diferencia entre `\"$@\"` y `$*` cuando un script se llama como `./s.sh \"New York\" Lima`?"
         ]
       },
       "definitions": [
@@ -19743,6 +20006,1593 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "The shell expands `*.txt` into the matching names and the loop runs once per name. To print contents you would use `cat \"$f\"`.",
             "es": "La shell expande `*.txt` en los nombres que coinciden y el ciclo se ejecuta una vez por nombre. Para imprimir el contenido usarías `cat \"$f\"`."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `${file%.txt}` give when `file=report.txt`?",
+            "es": "¿Qué da `${file%.txt}` cuando `file=report.txt`?"
+          },
+          "options": {
+            "en": [
+              "report",
+              "report.txt.txt",
+              ".txt",
+              "txt"
+            ],
+            "es": [
+              "report",
+              "report.txt.txt",
+              ".txt",
+              "txt"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`%` removes a matching suffix from the end of the value, which is how loops change file extensions.",
+            "es": "`%` quita un sufijo que coincide al final del valor; así es como los ciclos cambian extensiones de archivo."
+          }
+        },
+        {
+          "question": {
+            "en": "Inside a script, which test is true when the first argument names an existing regular file?",
+            "es": "Dentro de un script, ¿qué prueba es verdadera cuando el primer argumento es el nombre de un archivo normal existente?"
+          },
+          "options": {
+            "en": [
+              "[ -f \"$1\" ]",
+              "[ -d \"$1\" ]",
+              "[ -z \"$1\" ]",
+              "[ \"$1\" = file ]"
+            ],
+            "es": [
+              "[ -f \"$1\" ]",
+              "[ -d \"$1\" ]",
+              "[ -z \"$1\" ]",
+              "[ \"$1\" = file ]"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`-f` tests for a regular file, `-d` for a folder and `-z` for an empty string. The quotes keep names with spaces in one piece.",
+            "es": "`-f` comprueba un archivo normal, `-d` una carpeta y `-z` un texto vacío. Las comillas mantienen en una pieza los nombres con espacios."
+          }
+        },
+        {
+          "question": {
+            "en": "`total=4`. What does `echo $((total * 3 + 1))` print?",
+            "es": "`total=4`. ¿Qué imprime `echo $((total * 3 + 1))`?"
+          },
+          "options": {
+            "en": [
+              "13",
+              "16",
+              "total * 3 + 1",
+              "4 * 3 + 1"
+            ],
+            "es": [
+              "13",
+              "16",
+              "total * 3 + 1",
+              "4 * 3 + 1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`$(( ))` does integer arithmetic with the usual precedence (multiplication first), and variable names need no `$` inside it.",
+            "es": "`$(( ))` hace aritmética entera con la precedencia habitual (primero la multiplicación), y dentro no hace falta `$` en los nombres de variables."
+          }
+        }
+      ]
+    },
+    "cli-find-search": {
+      "minutes": 100,
+      "prerequisites": [
+        "cli-shell-scripts"
+      ],
+      "whyItMatters": {
+        "en": "A real computer holds hundreds of thousands of files, and a real project thousands of lines of code. Clicking through folders stops working long before that. The tools in this module answer questions like \"which log files are older than a month?\", \"where is this function used?\" and \"rename these 400 photos\" in a single line, and they do it the same way every time, so you can trust them with work that would take an afternoon by hand.",
+        "es": "Una computadora real guarda cientos de miles de archivos, y un proyecto real miles de líneas de código. Hacer clic entre carpetas deja de funcionar mucho antes de eso. Las herramientas de este módulo responden preguntas como \"¿qué archivos de registro tienen más de un mes?\", \"¿dónde se usa esta función?\" y \"renombra estas 400 fotos\" en una sola línea, y lo hacen igual cada vez, así que puedes confiarles trabajo que a mano tomaría una tarde."
+      },
+      "objectives": {
+        "en": [
+          "Find files with `find` by name (`-name`, `-iname`), type, size, modification time (`-mtime`, `-newer`) and depth, and combine tests with `!`, `-o` and parentheses.",
+          "Run a command on every match with `-exec ... {} \\;` and `{} +`, with `xargs`, and safely with `-print0 | xargs -0` for names that contain spaces.",
+          "Write regular expressions with anchors, classes, repetition and alternation, in basic and extended (`grep -E`) syntax, and extract matches with `grep -o`.",
+          "Search a project with `grep -rn`, narrow it with `--include` and `--exclude-dir`, and list matching files with `-l` and `-L`.",
+          "Explain the difference between a glob and a regex, and rename many files safely with a dry run, parameter expansion and `mv -n`."
+        ],
+        "es": [
+          "Encontrar archivos con `find` por nombre (`-name`, `-iname`), tipo, tamaño, fecha de modificación (`-mtime`, `-newer`) y profundidad, y combinar pruebas con `!`, `-o` y paréntesis.",
+          "Ejecutar un comando sobre cada resultado con `-exec ... {} \\;` y `{} +`, con `xargs`, y de forma segura con `-print0 | xargs -0` para nombres con espacios.",
+          "Escribir expresiones regulares con anclas, clases, repetición y alternativas, en sintaxis básica y extendida (`grep -E`), y extraer coincidencias con `grep -o`.",
+          "Buscar en un proyecto con `grep -rn`, acotar con `--include` y `--exclude-dir`, y listar archivos que coinciden con `-l` y `-L`.",
+          "Explicar la diferencia entre un glob y una regex, y renombrar muchos archivos con seguridad usando un ensayo, expansión de parámetros y `mv -n`."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Comfortable with pipes, `grep`, `sort` and redirection from Reading, Searching and Pipes",
+          "Can write a `for` loop over files from Automating with Shell Scripts"
+        ],
+        "es": [
+          "Manejar con soltura tuberías, `grep`, `sort` y redirección de Leer, buscar y tuberías",
+          "Saber escribir un ciclo `for` sobre archivos de Automatizar con scripts de shell"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "`find` tests are joined by AND unless you write `-o`; quote every pattern so the shell does not expand it first.",
+          "Use `-exec ... {} +` or `-print0 | xargs -0` for speed and safety; plain `xargs` breaks on spaces in names.",
+          "A regex describes text (`.` is any character, `*` repeats); a glob names files (`*` is any characters). They are different languages.",
+          "Always preview a batch change with `echo` or a dry run before running it for real, and use `mv -n` so nothing is overwritten."
+        ],
+        "es": [
+          "Las pruebas de `find` se unen con Y a menos que escribas `-o`; pon cada patrón entre comillas para que la shell no lo expanda antes.",
+          "Usa `-exec ... {} +` o `-print0 | xargs -0` por velocidad y seguridad; el `xargs` simple se rompe con espacios en los nombres.",
+          "Una regex describe texto (`.` es cualquier carácter, `*` repite); un glob nombra archivos (`*` es cualquier cantidad de caracteres). Son lenguajes distintos.",
+          "Revisa siempre un cambio en lote con `echo` o un ensayo antes de ejecutarlo de verdad, y usa `mv -n` para no sobrescribir nada."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Unquoted patterns: `find . -name *.txt` lets the shell expand `*.txt` first, so find sees the wrong names or fails with \"paths must precede expression\".",
+          "Putting `-delete` before the tests, or testing a `-delete` command without previewing it: `find . -delete -name '*.tmp'` deletes everything.",
+          "Forgetting that `.` in a regex matches any character: `grep 'a.txt'` also matches `abtxt`; write `a\\.txt`.",
+          "Renaming in a loop without quotes (`mv $f ...`), which splits names with spaces into several arguments and can overwrite files."
+        ],
+        "es": [
+          "Patrones sin comillas: `find . -name *.txt` deja que la shell expanda `*.txt` primero, así que find ve nombres equivocados o falla con \"paths must precede expression\".",
+          "Poner `-delete` antes de las pruebas, o probar un comando con `-delete` sin revisarlo: `find . -delete -name '*.tmp'` lo borra todo.",
+          "Olvidar que `.` en una regex coincide con cualquier carácter: `grep 'a.txt'` también coincide con `abtxt`; escribe `a\\.txt`.",
+          "Renombrar en un ciclo sin comillas (`mv $f ...`), lo que parte los nombres con espacios en varios argumentos y puede sobrescribir archivos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in your home folder, use `find ~ -maxdepth 2 -type d | sort` to see your top folders, then count how many `.txt` files you have with `find ~ -name '*.txt' | wc -l`.",
+          "Core: make ten files with `touch -d` dates spread over two years, then use `-newer` with a reference file to list only the ones from the second year, sorted.",
+          "Core: write a regex for dates like `2026-03-02` and use `grep -oE` to pull every date out of a paragraph of text, then count how many distinct dates there are.",
+          "Core: in any project folder, list every `TODO` with its file and line number, excluding one folder such as `node_modules` or `.git`, and then list the files that have none.",
+          "Stretch: write `rename-ext.sh OLD NEW` that renames every `*.OLD` file in the current folder to `*.NEW`, prints what it will do, asks no questions, never overwrites (`mv -n`) and works with names that contain spaces."
+        ],
+        "es": [
+          "Calentamiento: en tu carpeta personal usa `find ~ -maxdepth 2 -type d | sort` para ver tus carpetas principales y luego cuenta cuántos archivos `.txt` tienes con `find ~ -name '*.txt' | wc -l`.",
+          "Núcleo: crea diez archivos con fechas de `touch -d` repartidas en dos años y luego usa `-newer` con un archivo de referencia para listar solo los del segundo año, ordenados.",
+          "Núcleo: escribe una regex para fechas como `2026-03-02` y usa `grep -oE` para sacar todas las fechas de un párrafo de texto; luego cuenta cuántas fechas distintas hay.",
+          "Núcleo: en cualquier carpeta de proyecto, lista cada `TODO` con su archivo y número de línea excluyendo una carpeta como `node_modules` o `.git`, y luego lista los archivos que no tienen ninguno.",
+          "Extensión: escribe `rename-ext.sh VIEJA NUEVA` que renombre cada archivo `*.VIEJA` de la carpeta actual a `*.NUEVA`, que imprima lo que va a hacer, que no haga preguntas, que nunca sobrescriba (`mv -n`) y que funcione con nombres con espacios."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does `find . -name *.log` sometimes work and sometimes fail, and how do you fix it?",
+          "What is the difference between `find . -name '*.tmp' -exec rm {} \\;` and `find . -name '*.tmp' -exec rm {} +`?",
+          "Which lines does `grep -E '^[0-9]{3}-[0-9]{4}$'` match, and how would you write the same pattern without `-E`?",
+          "In `for f in *.jpeg; do mv \"$f\" \"${f%.jpeg}.jpg\"; done`, which part is a glob, which part is parameter expansion, and why are the quotes there?"
+        ],
+        "es": [
+          "¿Por qué `find . -name *.log` a veces funciona y a veces falla, y cómo se arregla?",
+          "¿Cuál es la diferencia entre `find . -name '*.tmp' -exec rm {} \\;` y `find . -name '*.tmp' -exec rm {} +`?",
+          "¿Qué líneas coinciden con `grep -E '^[0-9]{3}-[0-9]{4}$'`, y cómo escribirías el mismo patrón sin `-E`?",
+          "En `for f in *.jpeg; do mv \"$f\" \"${f%.jpeg}.jpg\"; done`, ¿qué parte es un glob, qué parte es expansión de parámetros y por qué están las comillas?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "find in Depth",
+            "es": "find a fondo"
+          },
+          "definition": {
+            "en": "`find PATH TESTS ACTIONS` walks a folder tree and applies tests to every path: `-name`/`-iname` (glob on the name), `-type f|d`, `-size +2k`, `-mtime +30` (days since change), `-newer FILE`, `-maxdepth N`, `-empty`. Tests are joined by AND; `-o` is OR, `!` is NOT and `\\( \\)` groups. The default action is `-print`.",
+            "es": "`find RUTA PRUEBAS ACCIONES` recorre un árbol de carpetas y aplica pruebas a cada ruta: `-name`/`-iname` (glob sobre el nombre), `-type f|d`, `-size +2k`, `-mtime +30` (días desde el cambio), `-newer ARCHIVO`, `-maxdepth N`, `-empty`. Las pruebas se unen con Y; `-o` es O, `!` es NO y `\\( \\)` agrupa. La acción predeterminada es `-print`."
+          }
+        },
+        {
+          "term": {
+            "en": "Acting on Results with -exec and xargs",
+            "es": "Actuar sobre los resultados con -exec y xargs"
+          },
+          "definition": {
+            "en": "`-exec CMD {} \\;` runs a command once per match and `-exec CMD {} +` once for many matches; `-delete` removes matches. `xargs CMD` turns input lines into arguments for `CMD`; `find -print0 | xargs -0` passes names separated by NUL bytes so spaces and newlines in names are safe.",
+            "es": "`-exec CMD {} \\;` ejecuta un comando una vez por resultado y `-exec CMD {} +` una vez para muchos; `-delete` borra los resultados. `xargs CMD` convierte líneas de entrada en argumentos de `CMD`; `find -print0 | xargs -0` pasa nombres separados por bytes NUL para que los espacios y saltos de línea en los nombres no sean un problema."
+          }
+        },
+        {
+          "term": {
+            "en": "Regular Expressions",
+            "es": "Expresiones regulares"
+          },
+          "definition": {
+            "en": "A pattern language for text: `^` start and `$` end of line, `.` any character, `[abc]` one of a set, `[^abc]` none of them, `*` zero or more, `+` one or more, `?` optional, `{n,m}` a count, `(a|b)` alternatives. Basic syntax (grep, sed) needs backslashes before `+ ? { } ( ) |`; extended syntax (`grep -E`, `sed -E`) does not.",
+            "es": "Un lenguaje de patrones para texto: `^` inicio y `$` fin de línea, `.` cualquier carácter, `[abc]` uno de un conjunto, `[^abc]` ninguno de ellos, `*` cero o más, `+` uno o más, `?` opcional, `{n,m}` una cantidad, `(a|b)` alternativas. La sintaxis básica (grep, sed) necesita barras invertidas antes de `+ ? { } ( ) |`; la extendida (`grep -E`, `sed -E`) no."
+          }
+        },
+        {
+          "term": {
+            "en": "Searching Code with grep -r",
+            "es": "Buscar en código con grep -r"
+          },
+          "definition": {
+            "en": "`grep -r PATTERN DIR` searches every file below a folder and prints `path:line`. Common companions: `-n` line numbers, `-i` ignore case, `-w` whole words, `-l`/`-L` files with/without matches, `-c` counts, `-A/-B/-C N` context lines, `--include='*.py'` and `--exclude-dir=DIR` to narrow the search.",
+            "es": "`grep -r PATRÓN CARPETA` busca en todos los archivos bajo una carpeta e imprime `ruta:línea`. Compañeros habituales: `-n` números de línea, `-i` ignorar mayúsculas, `-w` palabras completas, `-l`/`-L` archivos con o sin coincidencias, `-c` conteos, `-A/-B/-C N` líneas de contexto, `--include='*.py'` y `--exclude-dir=CARPETA` para acotar la búsqueda."
+          }
+        },
+        {
+          "term": {
+            "en": "Globs, Regex and Safe Batch Renames",
+            "es": "Globs, regex y renombrados en lote seguros"
+          },
+          "definition": {
+            "en": "A glob (`*.jpg`, `IMG_??.png`) is expanded by the shell into matching file names; a regex is a text pattern read by programs. Safe batch renames loop over a glob with quoted variables, build new names with `${f%suffix}`, `${f#prefix}`, `${f//old/new}` or `printf`, preview with `echo`, and move with `mv -n --`.",
+            "es": "Un glob (`*.jpg`, `IMG_??.png`) lo expande la shell en los nombres de archivo que coinciden; una regex es un patrón de texto que leen los programas. Un renombrado en lote seguro recorre un glob con variables entre comillas, arma los nombres nuevos con `${f%sufijo}`, `${f#prefijo}`, `${f//viejo/nuevo}` o `printf`, revisa con `echo` y mueve con `mv -n --`."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "GNU Findutils manual: find",
+            "es": "Manual de GNU Findutils: find"
+          },
+          "url": "https://www.gnu.org/software/findutils/manual/html_mono/find.html"
+        },
+        {
+          "label": {
+            "en": "GNU grep manual: regular expressions",
+            "es": "Manual de GNU grep: expresiones regulares"
+          },
+          "url": "https://www.gnu.org/software/grep/manual/grep.html#Regular-Expressions"
+        },
+        {
+          "label": {
+            "en": "Regular-Expressions.info tutorial",
+            "es": "Tutorial de Regular-Expressions.info"
+          },
+          "url": "https://www.regular-expressions.info/tutorial.html"
+        },
+        {
+          "label": {
+            "en": "Bash manual: shell parameter expansion",
+            "es": "Manual de Bash: expansión de parámetros"
+          },
+          "url": "https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which command lists every file below `src` whose name ends in `.py`, ignoring folders?",
+            "es": "¿Qué comando lista todos los archivos bajo `src` cuyo nombre termina en `.py`, ignorando las carpetas?"
+          },
+          "options": {
+            "en": [
+              "find src -type f -name '*.py'",
+              "find src -name *.py -type d",
+              "ls -r src *.py",
+              "grep -r .py src"
+            ],
+            "es": [
+              "find src -type f -name '*.py'",
+              "find src -name *.py -type d",
+              "ls -r src *.py",
+              "grep -r .py src"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`-type f` keeps regular files and `-name '*.py'` matches the name; the quotes stop the shell from expanding the star first. `grep -r .py` searches file contents, not names.",
+            "es": "`-type f` conserva los archivos normales y `-name '*.py'` compara el nombre; las comillas impiden que la shell expanda el asterisco antes. `grep -r .py` busca en el contenido, no en los nombres."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `find . -mtime +30` match?",
+            "es": "¿Qué encuentra `find . -mtime +30`?"
+          },
+          "options": {
+            "en": [
+              "Files changed more than 30 days ago",
+              "Files changed in the last 30 days",
+              "Files bigger than 30 KB",
+              "The 30 most recent files"
+            ],
+            "es": [
+              "Archivos modificados hace más de 30 días",
+              "Archivos modificados en los últimos 30 días",
+              "Archivos de más de 30 KB",
+              "Los 30 archivos más recientes"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`-mtime` counts whole days since the last modification; `+30` means more than 30 and `-30` less than 30.",
+            "es": "`-mtime` cuenta días completos desde la última modificación; `+30` significa más de 30 y `-30` menos de 30."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is `find ... -print0 | xargs -0 rm` safer than `find ... | xargs rm`?",
+            "es": "¿Por qué `find ... -print0 | xargs -0 rm` es más seguro que `find ... | xargs rm`?"
+          },
+          "options": {
+            "en": [
+              "It separates names with NUL bytes, so names with spaces stay whole",
+              "It asks before deleting each file",
+              "It moves files to the trash instead",
+              "It runs rm as administrator"
+            ],
+            "es": [
+              "Separa los nombres con bytes NUL, así los nombres con espacios quedan enteros",
+              "Pregunta antes de borrar cada archivo",
+              "Mueve los archivos a la papelera",
+              "Ejecuta rm como administrador"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Plain `xargs` splits on whitespace, so `old files/a.log` becomes `old` and `files/a.log`. NUL can never appear in a file name, so it is a safe separator.",
+            "es": "El `xargs` simple separa por espacios, así que `old files/a.log` se vuelve `old` y `files/a.log`. NUL nunca aparece en un nombre de archivo, por eso es un separador seguro."
+          }
+        },
+        {
+          "question": {
+            "en": "In `find . -name '*.log' -exec gzip {} +`, what does `+` change compared with `\\;`?",
+            "es": "En `find . -name '*.log' -exec gzip {} +`, ¿qué cambia `+` comparado con `\\;`?"
+          },
+          "options": {
+            "en": [
+              "gzip runs once with many file names instead of once per file",
+              "gzip runs on folders too",
+              "Only the first match is compressed",
+              "The command runs in the background"
+            ],
+            "es": [
+              "gzip se ejecuta una vez con muchos nombres en lugar de una vez por archivo",
+              "gzip también se ejecuta sobre carpetas",
+              "Solo se comprime el primer resultado",
+              "El comando se ejecuta en segundo plano"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`{} +` packs as many paths as fit into one command line, which is much faster for thousands of files. `{} \\;` starts a new process per file.",
+            "es": "`{} +` mete tantas rutas como quepan en una sola línea de comando, mucho más rápido con miles de archivos. `{} \\;` inicia un proceso nuevo por archivo."
+          }
+        },
+        {
+          "question": {
+            "en": "Which line does `grep -E '^[A-Z][a-z]+ [0-9]+$'` match?",
+            "es": "¿Qué línea coincide con `grep -E '^[A-Z][a-z]+ [0-9]+$'`?"
+          },
+          "options": {
+            "en": [
+              "Room 101",
+              "room 101",
+              "Room 101b",
+              "Room101"
+            ],
+            "es": [
+              "Room 101",
+              "room 101",
+              "Room 101b",
+              "Room101"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "It needs a capital, one or more lowercase letters, a space, digits and then the end of the line. `room` starts lowercase, `101b` has a letter before the end and `Room101` has no space.",
+            "es": "Necesita una mayúscula, una o más minúsculas, un espacio, dígitos y luego el fin de línea. `room` empieza en minúscula, `101b` tiene una letra antes del final y `Room101` no tiene espacio."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `grep -o` do?",
+            "es": "¿Qué hace `grep -o`?"
+          },
+          "options": {
+            "en": [
+              "Prints only the part of each line that matches",
+              "Prints only lines that do not match",
+              "Prints only the count of matches",
+              "Opens each matching file"
+            ],
+            "es": [
+              "Imprime solo la parte de cada línea que coincide",
+              "Imprime solo las líneas que no coinciden",
+              "Imprime solo la cantidad de coincidencias",
+              "Abre cada archivo que coincide"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`-o` (only matching) prints each match on its own line, which makes it ideal for extracting emails, numbers or IDs from text.",
+            "es": "`-o` (solo lo que coincide) imprime cada coincidencia en su propia línea, ideal para sacar correos, números o códigos de un texto."
+          }
+        },
+        {
+          "question": {
+            "en": "Which command lists only the names of Python files under `app` that contain `TODO`, skipping the `venv` folder?",
+            "es": "¿Qué comando lista solo los nombres de los archivos de Python bajo `app` que contienen `TODO`, saltándose la carpeta `venv`?"
+          },
+          "options": {
+            "en": [
+              "grep -rl TODO app --include='*.py' --exclude-dir=venv",
+              "grep -c TODO app/*.py",
+              "find app -name TODO -type f",
+              "grep -rv TODO app --exclude=venv"
+            ],
+            "es": [
+              "grep -rl TODO app --include='*.py' --exclude-dir=venv",
+              "grep -c TODO app/*.py",
+              "find app -name TODO -type f",
+              "grep -rv TODO app --exclude=venv"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`-r` searches recursively, `-l` prints file names only, `--include` keeps `.py` files and `--exclude-dir` skips a folder. `find -name TODO` looks for files named TODO.",
+            "es": "`-r` busca de forma recursiva, `-l` imprime solo nombres de archivo, `--include` conserva los `.py` y `--exclude-dir` salta una carpeta. `find -name TODO` busca archivos llamados TODO."
+          }
+        },
+        {
+          "question": {
+            "en": "`f=\"holiday photo.JPEG\"`. What does `mv \"$f\" \"${f%.JPEG}.jpg\"` do?",
+            "es": "`f=\"holiday photo.JPEG\"`. ¿Qué hace `mv \"$f\" \"${f%.JPEG}.jpg\"`?"
+          },
+          "options": {
+            "en": [
+              "Renames it to `holiday photo.jpg`",
+              "Fails because of the space",
+              "Renames it to `.jpg`",
+              "Creates two files, `holiday` and `photo.jpg`"
+            ],
+            "es": [
+              "Lo renombra a `holiday photo.jpg`",
+              "Falla por el espacio",
+              "Lo renombra a `.jpg`",
+              "Crea dos archivos, `holiday` y `photo.jpg`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`${f%.JPEG}` removes the suffix, giving `holiday photo`, and the double quotes keep the name with its space as one argument.",
+            "es": "`${f%.JPEG}` quita el sufijo y deja `holiday photo`, y las comillas dobles mantienen el nombre con su espacio como un solo argumento."
+          }
+        }
+      ]
+    },
+    "cli-text-power": {
+      "minutes": 110,
+      "prerequisites": [
+        "cli-find-search"
+      ],
+      "whyItMatters": {
+        "en": "Logs, CSV exports, configuration files and command output are all text, and most of the time you need a small change or a quick summary rather than a program. sed, awk, sort and friends do in one line what would otherwise be a spreadsheet session or a throwaway script, and they handle files far too big to open in an editor. Data engineers, system administrators and security analysts reach for these tools every day.",
+        "es": "Los registros, las exportaciones CSV, los archivos de configuración y la salida de los comandos son texto, y casi siempre necesitas un cambio pequeño o un resumen rápido en lugar de un programa. sed, awk, sort y compañía hacen en una línea lo que de otro modo sería una sesión con una hoja de cálculo o un script desechable, y manejan archivos demasiado grandes para abrirlos en un editor. Ingenieros de datos, administradores de sistemas y analistas de seguridad usan estas herramientas todos los días."
+      },
+      "objectives": {
+        "en": [
+          "Transform text with `sed`: substitutions with flags and capture groups, line addresses and ranges, deleting and printing lines, and in-place edits with backups.",
+          "Process columns with `awk`: fields and separators, patterns, `BEGIN`/`END`, variables, associative arrays and `printf` formatting.",
+          "Sort by one or more keys with `sort -t -k`, numeric and reverse keys, `-u`, and summarise with `uniq -c`, `-d` and `-u`.",
+          "Combine and compare files with `join`, `paste`, `comm` and `diff`.",
+          "Clean messy data with `tr`, `cut` and `sed` and grow a pipeline step by step into a saved report."
+        ],
+        "es": [
+          "Transformar texto con `sed`: sustituciones con banderas y grupos de captura, direcciones y rangos de líneas, borrar e imprimir líneas, y ediciones en el mismo archivo con respaldo.",
+          "Procesar columnas con `awk`: campos y separadores, patrones, `BEGIN`/`END`, variables, arreglos asociativos y formato con `printf`.",
+          "Ordenar por una o más claves con `sort -t -k`, claves numéricas e invertidas, `-u`, y resumir con `uniq -c`, `-d` y `-u`.",
+          "Combinar y comparar archivos con `join`, `paste`, `comm` y `diff`.",
+          "Limpiar datos desordenados con `tr`, `cut` y `sed` y hacer crecer una tubería paso a paso hasta un reporte guardado."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Pipes, `cut`, `sort` and `uniq` from Reading, Searching and Pipes",
+          "Regular expressions from Finding Things and Batch Work"
+        ],
+        "es": [
+          "Tuberías, `cut`, `sort` y `uniq` de Leer, buscar y tuberías",
+          "Expresiones regulares de Encontrar cosas y trabajo por lotes"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "`sed 's/old/new/g'` edits a stream; it only changes a file with `-i`, and `-i.bak` keeps a copy of the original.",
+          "awk thinks in fields: `$1`, `$NF`, `-F,`, `pattern {action}`, and `END` for totals; arrays group values by a key.",
+          "`sort -k2` sorts from field 2 to the end of the line; `-k2,2` sorts on field 2 only, and `n` or `r` can be attached to a key.",
+          "Clean first, summarise second: normalise case and spaces before counting, or one value is counted as several."
+        ],
+        "es": [
+          "`sed 's/viejo/nuevo/g'` edita un flujo; solo cambia un archivo con `-i`, y `-i.bak` guarda una copia del original.",
+          "awk piensa en campos: `$1`, `$NF`, `-F,`, `patrón {acción}` y `END` para los totales; los arreglos agrupan valores por una clave.",
+          "`sort -k2` ordena desde el campo 2 hasta el final de la línea; `-k2,2` ordena solo por el campo 2, y se le puede pegar `n` o `r` a una clave.",
+          "Primero limpia y después resume: normaliza mayúsculas y espacios antes de contar, o un mismo valor se cuenta como varios."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Running `sed -i` with a script you have not tested: there is no undo unless you used a backup suffix such as `-i.bak`.",
+          "Writing `sed 's/a.b/x/'` and forgetting that `.` matches any character, or using a `/` inside the pattern without escaping it (use another delimiter: `s|/usr|/opt|`).",
+          "Using double quotes around an awk program: the shell replaces `$1` with its own first argument before awk sees it. Use single quotes.",
+          "Expecting `join`, `comm` or `uniq` to work on unsorted input: they silently give wrong results, so sort first."
+        ],
+        "es": [
+          "Ejecutar `sed -i` con un script que no probaste: no hay forma de deshacerlo a menos que uses un sufijo de respaldo como `-i.bak`.",
+          "Escribir `sed 's/a.b/x/'` y olvidar que `.` coincide con cualquier carácter, o usar una `/` dentro del patrón sin escaparla (usa otro delimitador: `s|/usr|/opt|`).",
+          "Poner comillas dobles alrededor de un programa de awk: la shell reemplaza `$1` por su propio primer argumento antes de que awk lo vea. Usa comillas simples.",
+          "Esperar que `join`, `comm` o `uniq` funcionen con entrada sin ordenar: dan resultados equivocados en silencio, así que ordena primero."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: take any text file and use `sed` to print only lines 10 to 20, then to replace every tab with two spaces, without changing the file.",
+          "Core: with `awk`, print the name and total of a small `name,amount` CSV where each name appears several times, sorted by total, highest first.",
+          "Core: sort `/etc/passwd` (or a copy) by the user ID, field 3 with `:` as separator, numerically, and show the five highest.",
+          "Core: make two lists of names, sort them, and use `comm` to print who is only in the first list, who is only in the second and who is in both.",
+          "Stretch: build a report pipeline for a log of your choice (or the access log from this module) that prints requests per hour, the top three paths and the error percentage, saved with `tee` into `report.txt`."
+        ],
+        "es": [
+          "Calentamiento: toma cualquier archivo de texto y usa `sed` para imprimir solo las líneas 10 a 20, y luego para cambiar cada tabulador por dos espacios, sin modificar el archivo.",
+          "Núcleo: con `awk`, imprime el nombre y el total de un pequeño CSV `nombre,monto` donde cada nombre aparece varias veces, ordenado por total de mayor a menor.",
+          "Núcleo: ordena `/etc/passwd` (o una copia) por el ID de usuario, el campo 3 con `:` como separador, de forma numérica, y muestra los cinco más altos.",
+          "Núcleo: arma dos listas de nombres, ordénalas y usa `comm` para imprimir quién está solo en la primera, quién solo en la segunda y quién en ambas.",
+          "Extensión: construye una tubería de reporte para un registro que elijas (o el de este módulo) que imprima solicitudes por hora, las tres rutas más visitadas y el porcentaje de errores, guardado con `tee` en `report.txt`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What is the difference between `sed 's/cat/dog/' pets.txt` and `sed 's/cat/dog/g' pets.txt`, and which one changes the file?",
+          "What does `awk -F, '$3 > 50 {print $1}' data.csv` print?",
+          "Why does `sort -t, -k2 file` sometimes order lines differently from `sort -t, -k2,2 file`?",
+          "You want to know which user IDs appear in both `a.txt` and `b.txt`. Which commands do you use, and what must you do first?"
+        ],
+        "es": [
+          "¿Cuál es la diferencia entre `sed 's/cat/dog/' pets.txt` y `sed 's/cat/dog/g' pets.txt`, y cuál de los dos cambia el archivo?",
+          "¿Qué imprime `awk -F, '$3 > 50 {print $1}' data.csv`?",
+          "¿Por qué `sort -t, -k2 archivo` a veces ordena las líneas distinto que `sort -t, -k2,2 archivo`?",
+          "Quieres saber qué IDs de usuario aparecen tanto en `a.txt` como en `b.txt`. ¿Qué comandos usas y qué tienes que hacer primero?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Editing Streams with sed",
+            "es": "Editar flujos con sed"
+          },
+          "definition": {
+            "en": "`sed SCRIPT FILE` applies commands to each line: `s/re/new/flags` substitutes (`g` all, `2` the second, `I` ignore case), `d` deletes, `p` prints (with `-n` to silence the rest), `a`/`i` add lines. Addresses limit a command: `3`, `$`, `/re/`, `2,5`, `/start/,/end/`. `-E` enables extended regex and `\\1` back-references; `-i.bak` edits in place.",
+            "es": "`sed SCRIPT ARCHIVO` aplica comandos a cada línea: `s/re/nuevo/banderas` sustituye (`g` todas, `2` la segunda, `I` sin distinguir mayúsculas), `d` borra, `p` imprime (con `-n` para callar el resto), `a`/`i` agregan líneas. Las direcciones limitan un comando: `3`, `$`, `/re/`, `2,5`, `/inicio/,/fin/`. `-E` activa regex extendidas y referencias `\\1`; `-i.bak` edita en el mismo archivo."
+          }
+        },
+        {
+          "term": {
+            "en": "Fields and Patterns with awk",
+            "es": "Campos y patrones con awk"
+          },
+          "definition": {
+            "en": "`awk 'pattern {action}' FILE` splits each line into fields `$1..$NF` (`$0` is the whole line, `-F` sets the separator) and runs actions on lines matching the pattern. `NR` is the line number, `BEGIN`/`END` run before and after input, variables start at 0 and arrays like `count[$2]++` group by key. `printf` formats output.",
+            "es": "`awk 'patrón {acción}' ARCHIVO` divide cada línea en campos `$1..$NF` (`$0` es la línea completa, `-F` fija el separador) y ejecuta acciones en las líneas que cumplen el patrón. `NR` es el número de línea, `BEGIN`/`END` se ejecutan antes y después de la entrada, las variables empiezan en 0 y arreglos como `count[$2]++` agrupan por clave. `printf` da formato a la salida."
+          }
+        },
+        {
+          "term": {
+            "en": "Sorting by Keys",
+            "es": "Ordenar por claves"
+          },
+          "definition": {
+            "en": "`sort -t SEP -k START[,END][opts]` sorts by part of each line: `-k2,2` field 2 only, `-k2` from field 2 to the end, `-k3,3nr` field 3 as a number, highest first. Several `-k` options break ties in order. `-u` drops lines with equal keys, `-s` keeps input order for ties, `-h` sorts sizes like `2K`. `uniq -c/-d/-u` count, keep repeated or keep unique lines.",
+            "es": "`sort -t SEP -k INICIO[,FIN][opciones]` ordena por una parte de cada línea: `-k2,2` solo el campo 2, `-k2` del campo 2 al final, `-k3,3nr` el campo 3 como número, de mayor a menor. Varias opciones `-k` desempatan en orden. `-u` quita líneas con claves iguales, `-s` conserva el orden de entrada en los empates y `-h` ordena tamaños como `2K`. `uniq -c/-d/-u` cuenta, conserva las repetidas o conserva las únicas."
+          }
+        },
+        {
+          "term": {
+            "en": "Joining and Comparing Files",
+            "es": "Unir y comparar archivos"
+          },
+          "definition": {
+            "en": "`join A B` merges lines with the same first field (both files sorted; `-a 1` keeps unmatched lines of A, `-v 2` shows only unmatched lines of B). `paste A B` puts lines side by side. `comm A B` prints three columns for sorted lists: only in A, only in B, in both (`-12` keeps the common ones). `diff A B` and `diff -u` list the changes from A to B.",
+            "es": "`join A B` une las líneas con el mismo primer campo (ambos archivos ordenados; `-a 1` conserva las líneas sin pareja de A, `-v 2` muestra solo las de B sin pareja). `paste A B` pone las líneas lado a lado. `comm A B` imprime tres columnas para listas ordenadas: solo en A, solo en B, en ambas (`-12` deja las comunes). `diff A B` y `diff -u` listan los cambios de A a B."
+          }
+        },
+        {
+          "term": {
+            "en": "Building a Report Pipeline",
+            "es": "Construir una tubería de reportes"
+          },
+          "definition": {
+            "en": "A pipeline that turns raw data into a summary, built one stage at a time: select rows (`grep`, `tail -n +2`), select columns (`cut`, `awk`), clean (`tr`, `sed`), group and count (`sort | uniq -c`, awk arrays), rank (`sort -rn | head`) and save (`> file` or `tee file`). Grouping commands with `{ ...; }` sends all their output to one place.",
+            "es": "Una tubería que convierte datos crudos en un resumen, construida etapa por etapa: elegir filas (`grep`, `tail -n +2`), elegir columnas (`cut`, `awk`), limpiar (`tr`, `sed`), agrupar y contar (`sort | uniq -c`, arreglos de awk), clasificar (`sort -rn | head`) y guardar (`> archivo` o `tee archivo`). Agrupar comandos con `{ ...; }` manda toda su salida a un solo lugar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "GNU sed manual",
+            "es": "Manual de GNU sed"
+          },
+          "url": "https://www.gnu.org/software/sed/manual/sed.html"
+        },
+        {
+          "label": {
+            "en": "The GNU Awk User's Guide",
+            "es": "Guía del usuario de GNU Awk"
+          },
+          "url": "https://www.gnu.org/software/gawk/manual/gawk.html"
+        },
+        {
+          "label": {
+            "en": "GNU Coreutils: sort invocation",
+            "es": "GNU Coreutils: uso de sort"
+          },
+          "url": "https://www.gnu.org/software/coreutils/manual/html_node/sort-invocation.html"
+        },
+        {
+          "label": {
+            "en": "The Art of Command Line (one-page guide)",
+            "es": "The Art of Command Line (guía de una página)"
+          },
+          "url": "https://github.com/jlevy/the-art-of-command-line"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A line reads `red red red`. What does `sed 's/red/blue/'` print for it?",
+            "es": "Una línea dice `red red red`. ¿Qué imprime `sed 's/red/blue/'` para ella?"
+          },
+          "options": {
+            "en": [
+              "blue red red",
+              "blue blue blue",
+              "red red blue",
+              "blue"
+            ],
+            "es": [
+              "blue red red",
+              "blue blue blue",
+              "red red blue",
+              "blue"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Without the `g` flag, `s` replaces only the first match on each line. `s/red/blue/g` would give `blue blue blue`.",
+            "es": "Sin la bandera `g`, `s` reemplaza solo la primera coincidencia de cada línea. `s/red/blue/g` daría `blue blue blue`."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `sed -n '/ERROR/p' app.log` do?",
+            "es": "¿Qué hace `sed -n '/ERROR/p' app.log`?"
+          },
+          "options": {
+            "en": [
+              "Prints only the lines containing ERROR",
+              "Deletes the lines containing ERROR from the file",
+              "Prints every line twice",
+              "Counts the ERROR lines"
+            ],
+            "es": [
+              "Imprime solo las líneas que contienen ERROR",
+              "Borra del archivo las líneas que contienen ERROR",
+              "Imprime cada línea dos veces",
+              "Cuenta las líneas con ERROR"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`-n` turns off automatic printing and `p` prints the lines selected by the `/ERROR/` address, so it behaves like `grep ERROR`. Without `-n` the matches would appear twice.",
+            "es": "`-n` apaga la impresión automática y `p` imprime las líneas que selecciona la dirección `/ERROR/`, así que se comporta como `grep ERROR`. Sin `-n` las coincidencias saldrían dos veces."
+          }
+        },
+        {
+          "question": {
+            "en": "Which sed command edits `config.txt` in place but keeps the original as `config.txt.bak`?",
+            "es": "¿Qué comando de sed edita `config.txt` en el mismo archivo pero guarda el original como `config.txt.bak`?"
+          },
+          "options": {
+            "en": [
+              "sed -i.bak 's/a/b/' config.txt",
+              "sed 's/a/b/' config.txt > config.txt",
+              "sed -n 's/a/b/' config.txt.bak",
+              "sed --backup config.txt"
+            ],
+            "es": [
+              "sed -i.bak 's/a/b/' config.txt",
+              "sed 's/a/b/' config.txt > config.txt",
+              "sed -n 's/a/b/' config.txt.bak",
+              "sed --backup config.txt"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`-i` with a suffix edits the file and saves a copy with that suffix. Redirecting into the same file empties it before sed even reads it.",
+            "es": "`-i` con un sufijo edita el archivo y guarda una copia con ese sufijo. Redirigir al mismo archivo lo vacía antes de que sed lo lea."
+          }
+        },
+        {
+          "question": {
+            "en": "`grades.txt` has lines like `Ana math 91`. What does `awk '$3 >= 90 {print $1}' grades.txt` print?",
+            "es": "`grades.txt` tiene líneas como `Ana math 91`. ¿Qué imprime `awk '$3 >= 90 {print $1}' grades.txt`?"
+          },
+          "options": {
+            "en": [
+              "The names of students scoring 90 or more",
+              "The scores of 90 or more",
+              "Every line with 90 in it",
+              "The number of students"
+            ],
+            "es": [
+              "Los nombres de quienes sacaron 90 o más",
+              "Las notas de 90 o más",
+              "Cada línea que contiene 90",
+              "La cantidad de estudiantes"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The pattern `$3 >= 90` selects lines whose third field is at least 90, and the action prints the first field, the name.",
+            "es": "El patrón `$3 >= 90` selecciona las líneas cuyo tercer campo es al menos 90 y la acción imprime el primer campo, el nombre."
+          }
+        },
+        {
+          "question": {
+            "en": "When does the `END` block of an awk program run?",
+            "es": "¿Cuándo se ejecuta el bloque `END` de un programa de awk?"
+          },
+          "options": {
+            "en": [
+              "Once, after the last input line",
+              "After every line",
+              "Before the first line",
+              "Only if a line fails to match"
+            ],
+            "es": [
+              "Una vez, después de la última línea",
+              "Después de cada línea",
+              "Antes de la primera línea",
+              "Solo si una línea no coincide"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`END` runs once after all input is read, which is where totals and averages are printed. `BEGIN` runs once before the first line.",
+            "es": "`END` se ejecuta una vez después de leer toda la entrada; ahí se imprimen totales y promedios. `BEGIN` se ejecuta una vez antes de la primera línea."
+          }
+        },
+        {
+          "question": {
+            "en": "Which command sorts a CSV by its third column as a number, highest first, ignoring the other columns?",
+            "es": "¿Qué comando ordena un CSV por su tercera columna como número, de mayor a menor, sin mirar las otras columnas?"
+          },
+          "options": {
+            "en": [
+              "sort -t, -k3,3nr",
+              "sort -k3",
+              "sort -t, -n3",
+              "sort -r -t3"
+            ],
+            "es": [
+              "sort -t, -k3,3nr",
+              "sort -k3",
+              "sort -t, -n3",
+              "sort -r -t3"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`-t,` sets comma as the separator and `-k3,3nr` makes field 3 alone the key, compared numerically (`n`) and reversed (`r`).",
+            "es": "`-t,` fija la coma como separador y `-k3,3nr` hace que la clave sea solo el campo 3, comparado como número (`n`) e invertido (`r`)."
+          }
+        },
+        {
+          "question": {
+            "en": "`a.txt` and `b.txt` are sorted lists of names. Which command prints the names that appear in both?",
+            "es": "`a.txt` y `b.txt` son listas ordenadas de nombres. ¿Qué comando imprime los nombres que aparecen en ambas?"
+          },
+          "options": {
+            "en": [
+              "comm -12 a.txt b.txt",
+              "diff a.txt b.txt",
+              "paste a.txt b.txt",
+              "comm -3 a.txt b.txt"
+            ],
+            "es": [
+              "comm -12 a.txt b.txt",
+              "diff a.txt b.txt",
+              "paste a.txt b.txt",
+              "comm -3 a.txt b.txt"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`comm` prints three columns (only in a, only in b, in both); `-12` hides the first two, leaving the common lines. `-3` would hide exactly the common ones.",
+            "es": "`comm` imprime tres columnas (solo en a, solo en b, en ambas); `-12` oculta las dos primeras y deja las comunes. `-3` ocultaría justamente las comunes."
+          }
+        },
+        {
+          "question": {
+            "en": "Counting cities gives `2 Lima`, `1 lima` and `1  Lima`. What fixes the count?",
+            "es": "Al contar ciudades sale `2 Lima`, `1 lima` y `1  Lima`. ¿Qué arregla el conteo?"
+          },
+          "options": {
+            "en": [
+              "Trim spaces and lowercase before `sort | uniq -c`",
+              "Use `sort -r` instead of `sort`",
+              "Use `uniq -d` instead of `uniq -c`",
+              "Add `head -n 1` at the end"
+            ],
+            "es": [
+              "Quitar espacios y pasar a minúsculas antes de `sort | uniq -c`",
+              "Usar `sort -r` en vez de `sort`",
+              "Usar `uniq -d` en vez de `uniq -c`",
+              "Agregar `head -n 1` al final"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "uniq compares exact text, so `Lima`, `lima` and ` Lima` are different values. Normalising with `sed 's/^ *//; s/ *$//'` and `tr 'A-Z' 'a-z'` first makes them one.",
+            "es": "uniq compara el texto exacto, así que `Lima`, `lima` y ` Lima` son valores distintos. Normalizar antes con `sed 's/^ *//; s/ *$//'` y `tr 'A-Z' 'a-z'` los vuelve uno."
+          }
+        }
+      ]
+    },
+    "cli-processes-system": {
+      "minutes": 100,
+      "prerequisites": [
+        "cli-text-power"
+      ],
+      "whyItMatters": {
+        "en": "Sooner or later a command hangs, a laptop fan spins for no reason, a script half-finishes and leaves a mess, or the disk fills up. Knowing what a process is, how to run things in the background, how to stop them politely and how scripts report failure turns those moments from panic into a two-minute fix. It is also the foundation for servers, containers and continuous integration, which are all processes being started, watched and stopped.",
+        "es": "Tarde o temprano un comando se cuelga, el ventilador de una laptop gira sin motivo, un script termina a medias y deja un desorden, o el disco se llena. Saber qué es un proceso, cómo ejecutar cosas en segundo plano, cómo detenerlas con cortesía y cómo los scripts informan un fallo convierte esos momentos de pánico en un arreglo de dos minutos. También es la base de los servidores, los contenedores y la integración continua, que son procesos que se inician, se vigilan y se detienen."
+      },
+      "objectives": {
+        "en": [
+          "Explain processes, PIDs and parent processes, inspect them with `ps`, `top` and `/proc`, and tell a child process from a subshell.",
+          "Run commands in the background with `&`, manage them with `jobs`, `fg`, `bg` and `kill %N`, and collect their exit statuses with `wait`.",
+          "Send signals with `kill` (TERM, INT, KILL) and write scripts that clean up with `trap ... EXIT` and react to TERM.",
+          "Read exit codes and `PIPESTATUS`, and make scripts stop on errors with `set -euo pipefail`, `|| true` and `exit N`.",
+          "Check disk usage with `du` and `df`, and create, list and extract `tar.gz` archives and `gzip` files."
+        ],
+        "es": [
+          "Explicar qué son los procesos, los PID y los procesos padre, revisarlos con `ps`, `top` y `/proc`, y distinguir un proceso hijo de una subshell.",
+          "Ejecutar comandos en segundo plano con `&`, manejarlos con `jobs`, `fg`, `bg` y `kill %N`, y recoger sus estados de salida con `wait`.",
+          "Enviar señales con `kill` (TERM, INT, KILL) y escribir scripts que limpian con `trap ... EXIT` y reaccionan a TERM.",
+          "Leer códigos de salida y `PIPESTATUS`, y hacer que los scripts se detengan ante errores con `set -euo pipefail`, `|| true` y `exit N`.",
+          "Revisar el uso del disco con `du` y `df`, y crear, listar y extraer archivos `tar.gz` y archivos `gzip`."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Exit codes, `&&`, `||` and environment variables from Permissions, Programs and the Environment",
+          "Writing and running small scripts from Automating with Shell Scripts"
+        ],
+        "es": [
+          "Códigos de salida, `&&`, `||` y variables de entorno de Permisos, programas y el entorno",
+          "Escribir y ejecutar scripts pequeños de Automatizar con scripts de shell"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Every running program is a process with a PID and a parent; external commands are children of your shell and get only exported variables.",
+          "`&` runs a job in the background, `wait PID` waits for it and returns its exit status, and 128 + N means it was killed by signal N.",
+          "Use `kill PID` (TERM) first and `kill -9` only as a last resort, because KILL cannot be trapped and skips all cleanup.",
+          "`set -euo pipefail` plus `trap 'cleanup' EXIT` makes scripts stop at the first error and still tidy up after themselves."
+        ],
+        "es": [
+          "Cada programa en ejecución es un proceso con un PID y un padre; los comandos externos son hijos de tu shell y solo reciben las variables exportadas.",
+          "`&` ejecuta un trabajo en segundo plano, `wait PID` lo espera y devuelve su estado de salida, y 128 + N significa que lo terminó la señal N.",
+          "Usa primero `kill PID` (TERM) y `kill -9` solo como último recurso, porque KILL no se puede atrapar y se salta toda limpieza.",
+          "`set -euo pipefail` junto con `trap 'limpieza' EXIT` hace que los scripts se detengan en el primer error y aun así ordenen lo que dejaron."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reaching for `kill -9` first: the program gets no chance to save data or delete its temporary files.",
+          "Assuming a pipeline failed when its last command succeeded: without `pipefail`, `broken | sort` reports success.",
+          "Expecting `set -e` to stop on a failing command inside `if`, `&&`, `||` or a function called from a condition; those failures are treated as answers, not errors.",
+          "Extracting an archive you have not listed: a `tar` file can contain absolute paths or thousands of files; run `tar -tzf` first and extract into a new folder with `-C`."
+        ],
+        "es": [
+          "Usar `kill -9` de entrada: el programa no tiene oportunidad de guardar datos ni de borrar sus archivos temporales.",
+          "Suponer que una tubería falló cuando su último comando salió bien: sin `pipefail`, `roto | sort` informa éxito.",
+          "Esperar que `set -e` se detenga ante un comando que falla dentro de `if`, `&&`, `||` o una función llamada desde una condición; esos fallos se toman como respuestas, no como errores.",
+          "Extraer un archivo que no listaste: un `tar` puede contener rutas absolutas o miles de archivos; ejecuta `tar -tzf` primero y extrae en una carpeta nueva con `-C`."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: run `ps aux | head` and `ps -ef | grep bash` on your machine, find your shell's PID with `echo $$`, and check it appears in the list.",
+          "Core: start `sleep 60 &` twice, list them with `jobs`, bring one to the foreground with `fg`, pause it with Ctrl+Z, resume it with `bg`, then stop both with `kill %1 %2`.",
+          "Core: write `safe-temp.sh` that creates a temporary file with `mktemp`, writes to it, and removes it with `trap ... EXIT`, then check with `ls /tmp` that nothing is left, even if you stop it with Ctrl+C halfway.",
+          "Core: take a script you wrote earlier, add `set -euo pipefail`, and fix every place where it now stops; for each one decide whether it was a real bug or a failure to accept with `|| true`.",
+          "Stretch: write `archive-old.sh DIR DAYS` that packs every file in DIR older than DAYS days into a dated `tar.gz`, lists the archive, and deletes the originals only if `tar` succeeded."
+        ],
+        "es": [
+          "Calentamiento: ejecuta `ps aux | head` y `ps -ef | grep bash` en tu computadora, averigua el PID de tu shell con `echo $$` y comprueba que aparece en la lista.",
+          "Núcleo: inicia `sleep 60 &` dos veces, lístalos con `jobs`, trae uno al primer plano con `fg`, páusalo con Ctrl+Z, reanúdalo con `bg` y luego detén ambos con `kill %1 %2`.",
+          "Núcleo: escribe `safe-temp.sh` que cree un archivo temporal con `mktemp`, escriba en él y lo borre con `trap ... EXIT`, y comprueba con `ls /tmp` que no queda nada, incluso si lo detienes con Ctrl+C a la mitad.",
+          "Núcleo: toma un script que hayas escrito antes, agrégale `set -euo pipefail` y arregla cada lugar donde ahora se detiene; en cada caso decide si era un error real o un fallo que hay que aceptar con `|| true`.",
+          "Extensión: escribe `archive-old.sh CARPETA DÍAS` que empaquete en un `tar.gz` con fecha cada archivo de CARPETA con más de DÍAS días, liste el archivo y borre los originales solo si `tar` salió bien."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What is the difference between running `bash -c 'echo $x'` and `( echo $x )` when `x` is set but not exported?",
+          "A background job ends and `wait $pid; echo $?` prints `143`. What happened to it?",
+          "Why should a script delete its temporary files in a `trap ... EXIT` instead of on its last line?",
+          "With `set -e`, does the script stop at `grep -q TODO notes.txt || echo \"no todos\"` when there is no TODO? Why?"
+        ],
+        "es": [
+          "¿Cuál es la diferencia entre ejecutar `bash -c 'echo $x'` y `( echo $x )` cuando `x` tiene valor pero no está exportada?",
+          "Un trabajo en segundo plano termina y `wait $pid; echo $?` imprime `143`. ¿Qué le pasó?",
+          "¿Por qué un script debería borrar sus archivos temporales en un `trap ... EXIT` en lugar de hacerlo en su última línea?",
+          "Con `set -e`, ¿se detiene el script en `grep -q TODO notes.txt || echo \"no todos\"` cuando no hay ningún TODO? ¿Por qué?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Processes and PIDs",
+            "es": "Procesos y PID"
+          },
+          "definition": {
+            "en": "A process is a running program with its own memory, a numeric ID (PID) and a parent process (PPID). The shell starts external commands as child processes. `ps -ef` or `ps aux` lists processes, `top`/`htop` show them live, `pgrep NAME` finds PIDs, and Linux exposes each one as a folder `/proc/PID`. `$$` is the shell's PID and `$!` the last background job's.",
+            "es": "Un proceso es un programa en ejecución con su propia memoria, un número de identificación (PID) y un proceso padre (PPID). La shell inicia los comandos externos como procesos hijos. `ps -ef` o `ps aux` lista los procesos, `top`/`htop` los muestran en vivo, `pgrep NOMBRE` encuentra PID, y Linux muestra cada uno como una carpeta `/proc/PID`. `$$` es el PID de la shell y `$!` el del último trabajo en segundo plano."
+          }
+        },
+        {
+          "term": {
+            "en": "Jobs and Background Work",
+            "es": "Trabajos y tareas en segundo plano"
+          },
+          "definition": {
+            "en": "A job is a command the shell is managing. `cmd &` starts it in the background; `jobs` lists jobs, `fg %N` brings one to the foreground, Ctrl+Z pauses the foreground job and `bg` resumes it in the background. `wait` waits for all background jobs and `wait PID` for one, returning its exit status. `nohup` and `disown` keep a job alive after the terminal closes.",
+            "es": "Un trabajo (job) es un comando que la shell está administrando. `cmd &` lo inicia en segundo plano; `jobs` lista los trabajos, `fg %N` trae uno al primer plano, Ctrl+Z pausa el trabajo en primer plano y `bg` lo reanuda en segundo plano. `wait` espera todos los trabajos en segundo plano y `wait PID` uno solo, devolviendo su estado de salida. `nohup` y `disown` mantienen vivo un trabajo después de cerrar la terminal."
+          }
+        },
+        {
+          "term": {
+            "en": "Signals and trap",
+            "es": "Señales y trap"
+          },
+          "definition": {
+            "en": "Signals are notifications sent to a process: INT (2, Ctrl+C), TERM (15, the default of `kill`, a polite request to stop), KILL (9, immediate and untrappable), HUP (1, terminal closed). `kill -SIGNAL PID` sends one. In a script, `trap 'commands' EXIT` runs on any exit and `trap 'commands' TERM INT` reacts to those signals. A process killed by signal N exits with 128 + N.",
+            "es": "Las señales son avisos que se envían a un proceso: INT (2, Ctrl+C), TERM (15, la predeterminada de `kill`, una petición cortés de detenerse), KILL (9, inmediata e imposible de atrapar), HUP (1, se cerró la terminal). `kill -SEÑAL PID` envía una. En un script, `trap 'comandos' EXIT` se ejecuta en cualquier salida y `trap 'comandos' TERM INT` reacciona a esas señales. Un proceso terminado por la señal N sale con 128 + N."
+          }
+        },
+        {
+          "term": {
+            "en": "Exit Codes and Strict Mode",
+            "es": "Códigos de salida y modo estricto"
+          },
+          "definition": {
+            "en": "Each command returns an exit code: 0 for success, 1-255 for failure (2 often means wrong usage, 126 not executable, 127 not found). `$?` holds the last one and `${PIPESTATUS[@]}` every part of the last pipeline. `set -e` stops on unhandled failures, `set -u` on unset variables, `set -o pipefail` makes pipelines fail if any part fails; `exit N` ends a script with code N.",
+            "es": "Cada comando devuelve un código de salida: 0 si salió bien, de 1 a 255 si falló (2 suele indicar mal uso, 126 no ejecutable, 127 no encontrado). `$?` guarda el último y `${PIPESTATUS[@]}` cada parte de la última tubería. `set -e` se detiene ante fallos no manejados, `set -u` ante variables sin definir, `set -o pipefail` hace que una tubería falle si falla alguna parte; `exit N` termina un script con el código N."
+          }
+        },
+        {
+          "term": {
+            "en": "Disk Space and Archives",
+            "es": "Espacio en disco y archivos comprimidos"
+          },
+          "definition": {
+            "en": "`df -h` shows free space per file system and `du -sh DIR` how much a folder uses (`du -h --max-depth=1 | sort -h` finds the biggest). `tar -czf out.tar.gz DIR` creates a gzip-compressed archive, `tar -tzf` lists it and `tar -xzf FILE -C DEST` extracts it. `gzip -k FILE` compresses one file, `gunzip` or `zcat` read it back.",
+            "es": "`df -h` muestra el espacio libre de cada sistema de archivos y `du -sh CARPETA` cuánto ocupa una carpeta (`du -h --max-depth=1 | sort -h` encuentra la más grande). `tar -czf salida.tar.gz CARPETA` crea un archivo comprimido con gzip, `tar -tzf` lo lista y `tar -xzf ARCHIVO -C DESTINO` lo extrae. `gzip -k ARCHIVO` comprime un archivo, y `gunzip` o `zcat` lo vuelven a leer."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Bash manual: job control",
+            "es": "Manual de Bash: control de trabajos"
+          },
+          "url": "https://www.gnu.org/software/bash/manual/html_node/Job-Control.html"
+        },
+        {
+          "label": {
+            "en": "Bash manual: the set builtin",
+            "es": "Manual de Bash: la orden set"
+          },
+          "url": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html"
+        },
+        {
+          "label": {
+            "en": "The Linux Command Line (free book by William Shotts)",
+            "es": "The Linux Command Line (libro gratuito de William Shotts)"
+          },
+          "url": "https://linuxcommand.org/tlcl.php"
+        },
+        {
+          "label": {
+            "en": "GNU tar manual",
+            "es": "Manual de GNU tar"
+          },
+          "url": "https://www.gnu.org/software/tar/manual/tar.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does `$$` contain in a running shell?",
+            "es": "¿Qué contiene `$$` en una shell en ejecución?"
+          },
+          "options": {
+            "en": [
+              "The shell's own process ID",
+              "The exit code of the last command",
+              "The number of arguments",
+              "The last background job's PID"
+            ],
+            "es": [
+              "El ID de proceso de la propia shell",
+              "El código de salida del último comando",
+              "La cantidad de argumentos",
+              "El PID del último trabajo en segundo plano"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`$$` is the shell's PID. `$?` is the last exit code, `$#` the argument count and `$!` the PID of the last background job.",
+            "es": "`$$` es el PID de la shell. `$?` es el último código de salida, `$#` la cantidad de argumentos y `$!` el PID del último trabajo en segundo plano."
+          }
+        },
+        {
+          "question": {
+            "en": "`x=5` is set but not exported. What does `bash -c 'echo \"[$x]\"'` print?",
+            "es": "`x=5` tiene valor pero no está exportada. ¿Qué imprime `bash -c 'echo \"[$x]\"'`?"
+          },
+          "options": {
+            "en": [
+              "[]",
+              "[5]",
+              "[$x]",
+              "An error"
+            ],
+            "es": [
+              "[]",
+              "[5]",
+              "[$x]",
+              "Un error"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`bash -c` starts a child process, and children only receive exported variables. A subshell `( echo \"[$x]\" )` would print `[5]` because it is a copy of the current shell.",
+            "es": "`bash -c` inicia un proceso hijo, y los hijos solo reciben las variables exportadas. Una subshell `( echo \"[$x]\" )` imprimiría `[5]` porque es una copia de la shell actual."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the trailing `&` in `./long-task.sh &` do?",
+            "es": "¿Qué hace el `&` al final de `./long-task.sh &`?"
+          },
+          "options": {
+            "en": [
+              "Runs it in the background and returns the prompt at once",
+              "Runs it only if the previous command succeeded",
+              "Runs it as administrator",
+              "Sends its output to a file named &"
+            ],
+            "es": [
+              "Lo ejecuta en segundo plano y devuelve el prompt de inmediato",
+              "Lo ejecuta solo si el comando anterior salió bien",
+              "Lo ejecuta como administrador",
+              "Envía su salida a un archivo llamado &"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A single `&` starts a background job. `&&` (two ampersands) is the one that means \"only if the previous command succeeded\".",
+            "es": "Un solo `&` inicia un trabajo en segundo plano. `&&` (dos ampersands) es el que significa \"solo si el comando anterior salió bien\"."
+          }
+        },
+        {
+          "question": {
+            "en": "Which signal cannot be caught by `trap`, so the process gets no chance to clean up?",
+            "es": "¿Qué señal no se puede atrapar con `trap`, así que el proceso no tiene oportunidad de limpiar?"
+          },
+          "options": {
+            "en": [
+              "KILL (9)",
+              "TERM (15)",
+              "INT (2)",
+              "HUP (1)"
+            ],
+            "es": [
+              "KILL (9)",
+              "TERM (15)",
+              "INT (2)",
+              "HUP (1)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "KILL is handled by the kernel, which removes the process immediately. TERM, INT and HUP can all be trapped, which is why `kill` sends TERM by default.",
+            "es": "KILL la maneja el kernel, que elimina el proceso de inmediato. TERM, INT y HUP se pueden atrapar, por eso `kill` envía TERM de forma predeterminada."
+          }
+        },
+        {
+          "question": {
+            "en": "A script contains `trap 'rm -f \"$tmp\"' EXIT`. When does the `rm` run?",
+            "es": "Un script contiene `trap 'rm -f \"$tmp\"' EXIT`. ¿Cuándo se ejecuta el `rm`?"
+          },
+          "options": {
+            "en": [
+              "Whenever the script exits, normally or after an error or `exit`",
+              "Only if the script fails",
+              "Immediately, when the trap line is read",
+              "Only when the user presses Ctrl+C"
+            ],
+            "es": [
+              "Siempre que el script termina, de forma normal o tras un error o un `exit`",
+              "Solo si el script falla",
+              "De inmediato, al leer la línea del trap",
+              "Solo cuando el usuario pulsa Ctrl+C"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "An EXIT trap runs on every way out of the script (except KILL), which makes it the reliable place for cleanup.",
+            "es": "Un trap de EXIT se ejecuta en cualquier forma de salir del script (salvo KILL), por eso es el lugar confiable para limpiar."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `false | true; echo $?` print, and what changes with `set -o pipefail`?",
+            "es": "¿Qué imprime `false | true; echo $?`, y qué cambia con `set -o pipefail`?"
+          },
+          "options": {
+            "en": [
+              "0, and 1 with pipefail",
+              "1, and 0 with pipefail",
+              "0 in both cases",
+              "1 in both cases"
+            ],
+            "es": [
+              "0, y 1 con pipefail",
+              "1, y 0 con pipefail",
+              "0 en ambos casos",
+              "1 en ambos casos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A pipeline's status is normally its last command's (`true`, so 0). With `pipefail` it is the last non-zero status of any part, here 1 from `false`.",
+            "es": "El estado de una tubería es normalmente el de su último comando (`true`, o sea 0). Con `pipefail` es el último estado distinto de cero de cualquier parte, aquí 1 de `false`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which line keeps a `set -e` script running when `grep` finds nothing?",
+            "es": "¿Qué línea mantiene en marcha un script con `set -e` cuando `grep` no encuentra nada?"
+          },
+          "options": {
+            "en": [
+              "grep -q TODO notes.txt || true",
+              "grep -q TODO notes.txt",
+              "set +x; grep -q TODO notes.txt",
+              "grep -q TODO notes.txt; exit 0"
+            ],
+            "es": [
+              "grep -q TODO notes.txt || true",
+              "grep -q TODO notes.txt",
+              "set +x; grep -q TODO notes.txt",
+              "grep -q TODO notes.txt; exit 0"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A command on the left of `||` is being tested, so its failure does not trigger `set -e`, and `|| true` makes the whole line succeed. `exit 0` would end the script.",
+            "es": "Un comando a la izquierda de `||` se está evaluando, así que su fallo no activa `set -e`, y `|| true` hace que toda la línea salga bien. `exit 0` terminaría el script."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `tar -tzf backup.tar.gz` do?",
+            "es": "¿Qué hace `tar -tzf backup.tar.gz`?"
+          },
+          "options": {
+            "en": [
+              "Lists the files inside the archive without extracting them",
+              "Extracts the archive into the current folder",
+              "Creates a new archive called backup.tar.gz",
+              "Tests the disk for errors"
+            ],
+            "es": [
+              "Lista los archivos dentro del archivo comprimido sin extraerlos",
+              "Extrae el archivo en la carpeta actual",
+              "Crea un nuevo archivo llamado backup.tar.gz",
+              "Revisa el disco en busca de errores"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`t` lists, `z` handles gzip compression and `f` names the archive file. `-x` extracts and `-c` creates.",
+            "es": "`t` lista, `z` maneja la compresión gzip y `f` indica el archivo. `-x` extrae y `-c` crea."
+          }
+        }
+      ]
+    },
+    "cli-scripting-projects": {
+      "minutes": 120,
+      "prerequisites": [
+        "cli-processes-system"
+      ],
+      "whyItMatters": {
+        "en": "The difference between a one-off command and a tool is reliability: it handles bad input, explains how to use it, logs what it did and runs unattended at 2 a.m. without surprises. This module turns the skills from the whole course into that kind of tool, and covers the everyday setup around it: scheduling with cron, working on remote servers over SSH, and a shell configured the way you like, which is what using Linux professionally looks like day to day.",
+        "es": "La diferencia entre un comando suelto y una herramienta es la confiabilidad: maneja entradas incorrectas, explica cómo usarla, registra lo que hizo y se ejecuta sola a las 2 de la mañana sin sorpresas. Este módulo convierte lo aprendido en todo el curso en ese tipo de herramienta, y cubre el entorno cotidiano que la rodea: programar tareas con cron, trabajar en servidores remotos por SSH y una shell configurada a tu gusto, que es como se ve usar Linux de forma profesional día a día."
+      },
+      "objectives": {
+        "en": [
+          "Structure scripts with strict mode, `readonly` constants, functions with `local` variables, a `main` function and arrays that keep items with spaces intact.",
+          "Parse short options and their values with `getopts`, print usage messages and exit with conventional codes.",
+          "Read and write crontab entries, predict when they run, and avoid cron's usual traps with full paths and logged output.",
+          "Use SSH keys and `~/.ssh/config` host aliases, set the permissions SSH requires, and know when to use `scp` or `rsync`.",
+          "Customise the shell with `.bashrc`: environment variables, `PATH`, aliases, functions and the prompt, and build a complete backup tool with options, logging and a dry run."
+        ],
+        "es": [
+          "Estructurar scripts con modo estricto, constantes `readonly`, funciones con variables `local`, una función `main` y arreglos que mantienen intactos los elementos con espacios.",
+          "Analizar opciones cortas y sus valores con `getopts`, imprimir mensajes de uso y salir con códigos convencionales.",
+          "Leer y escribir entradas de crontab, predecir cuándo se ejecutan y evitar las trampas habituales de cron con rutas completas y salida registrada.",
+          "Usar llaves SSH y alias de servidores en `~/.ssh/config`, fijar los permisos que exige SSH y saber cuándo usar `scp` o `rsync`.",
+          "Personalizar la shell con `.bashrc`: variables de entorno, `PATH`, alias, funciones y el prompt, y construir una herramienta de respaldo completa con opciones, registro y modo de ensayo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Functions, loops and `if` from Automating with Shell Scripts",
+          "Exit codes, traps and `tar` from Processes, Jobs and the System"
+        ],
+        "es": [
+          "Funciones, ciclos e `if` de Automatizar con scripts de shell",
+          "Códigos de salida, traps y `tar` de Procesos, trabajos y el sistema"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A trustworthy script has strict mode, small functions with `local` variables, a usage message, quoted variables and clear exit codes.",
+          "`getopts ':ab:'` handles `-a`, `-b VALUE` and combined flags; `shift $((OPTIND - 1))` leaves the remaining arguments in `\"$@\"`.",
+          "A crontab line is five time fields plus a command; cron has a minimal environment, so use full paths and redirect output to a log.",
+          "SSH keys replace passwords, `~/.ssh` must be private (700/600), and `.bashrc` is where your aliases, functions, PATH and prompt live."
+        ],
+        "es": [
+          "Un script confiable tiene modo estricto, funciones pequeñas con variables `local`, un mensaje de uso, variables entre comillas y códigos de salida claros.",
+          "`getopts ':ab:'` maneja `-a`, `-b VALOR` y opciones combinadas; `shift $((OPTIND - 1))` deja los argumentos restantes en `\"$@\"`.",
+          "Una línea de crontab son cinco campos de tiempo más un comando; cron tiene un entorno mínimo, así que usa rutas completas y redirige la salida a un registro.",
+          "Las llaves SSH reemplazan a las contraseñas, `~/.ssh` debe ser privada (700/600), y `.bashrc` es donde viven tus alias, funciones, PATH y prompt."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Expanding arrays without quotes (`${files[@]}`), which splits items with spaces; always write `\"${files[@]}\"`.",
+          "Writing cron jobs that work in your terminal but fail under cron because they rely on your `PATH`, your current folder or an interactive alias.",
+          "Leaving `~/.ssh` or a private key readable by others: SSH refuses to use it and prints a warning about bad permissions.",
+          "Editing `.bashrc` and expecting the current terminal to change: run `source ~/.bashrc` or open a new terminal."
+        ],
+        "es": [
+          "Expandir arreglos sin comillas (`${files[@]}`), lo que parte los elementos con espacios; escribe siempre `\"${files[@]}\"`.",
+          "Escribir tareas de cron que funcionan en tu terminal pero fallan en cron porque dependen de tu `PATH`, de tu carpeta actual o de un alias interactivo.",
+          "Dejar `~/.ssh` o una llave privada legible para otros: SSH se niega a usarla e imprime una advertencia sobre permisos incorrectos.",
+          "Editar `.bashrc` y esperar que la terminal actual cambie: ejecuta `source ~/.bashrc` o abre una terminal nueva."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: add one alias and one small function to your own `~/.bashrc`, run `source ~/.bashrc`, and check them with `type`.",
+          "Core: rewrite a script from an earlier module with strict mode, a `usage` function, a `main` function and `local` variables, and run it through `shellcheck` if you can install it.",
+          "Core: add `getopts` options to that script (for example `-v` for verbose and `-o FILE` for an output file) with sensible defaults and a usage message for wrong input.",
+          "Core: write crontab lines for: every weekday at 07:45, every 10 minutes during office hours (9 to 17), and the first day of every month at midnight; check each with an online cron explainer.",
+          "Stretch: extend the backup tool from this module with a `-k N` option that keeps only the newest N archives in the destination folder, deleting older ones and logging each deletion."
+        ],
+        "es": [
+          "Calentamiento: agrega un alias y una función pequeña a tu propio `~/.bashrc`, ejecuta `source ~/.bashrc` y compruébalos con `type`.",
+          "Núcleo: reescribe un script de un módulo anterior con modo estricto, una función `usage`, una función `main` y variables `local`, y pásalo por `shellcheck` si puedes instalarlo.",
+          "Núcleo: agrega opciones con `getopts` a ese script (por ejemplo `-v` para modo detallado y `-o ARCHIVO` para un archivo de salida) con valores predeterminados razonables y un mensaje de uso para entradas incorrectas.",
+          "Núcleo: escribe líneas de crontab para: cada día hábil a las 07:45, cada 10 minutos en horario de oficina (de 9 a 17) y el primer día de cada mes a medianoche; revisa cada una con un explicador de cron en línea.",
+          "Extensión: amplía la herramienta de respaldo de este módulo con una opción `-k N` que conserve solo los N archivos más recientes en la carpeta de destino, borrando los viejos y registrando cada borrado."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why do `for f in ${files[@]}` and `for f in \"${files[@]}\"` behave differently when an item is `my notes.txt`?",
+          "In `getopts ':vo:' opt`, what do the leading colon and the colon after `o` mean?",
+          "When does the crontab line `*/10 9-17 * * 1-5 /home/ana/bin/check.sh` run?",
+          "SSH says your private key has \"bad permissions\" and refuses it. What do you run, and why does SSH care?"
+        ],
+        "es": [
+          "¿Por qué `for f in ${files[@]}` y `for f in \"${files[@]}\"` se comportan distinto cuando un elemento es `my notes.txt`?",
+          "En `getopts ':vo:' opt`, ¿qué significan los dos puntos iniciales y los dos puntos después de `o`?",
+          "¿Cuándo se ejecuta la línea de crontab `*/10 9-17 * * 1-5 /home/ana/bin/check.sh`?",
+          "SSH dice que tu llave privada tiene \"bad permissions\" y la rechaza. ¿Qué ejecutas y por qué le importa a SSH?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Robust Script Structure",
+            "es": "Estructura robusta de un script"
+          },
+          "definition": {
+            "en": "A layout that keeps scripts safe to change: a shebang, `set -euo pipefail`, `readonly` constants, small functions using `local` variables, a `usage` function, and a `main` function called as `main \"$@\"`. Arrays (`files=(a \"b c\")`, `\"${files[@]}\"`, `${#files[@]}`, `files+=(d)`) and associative arrays (`declare -A`) hold lists without word-splitting problems.",
+            "es": "Una organización que permite cambiar los scripts con seguridad: un shebang, `set -euo pipefail`, constantes `readonly`, funciones pequeñas con variables `local`, una función `usage` y una función `main` llamada como `main \"$@\"`. Los arreglos (`files=(a \"b c\")`, `\"${files[@]}\"`, `${#files[@]}`, `files+=(d)`) y los arreglos asociativos (`declare -A`) guardan listas sin problemas de separación de palabras."
+          }
+        },
+        {
+          "term": {
+            "en": "Options with getopts",
+            "es": "Opciones con getopts"
+          },
+          "definition": {
+            "en": "`while getopts ':ab:' opt; do case $opt in ...; esac; done` parses short options: a letter followed by `:` takes a value in `$OPTARG`, and a leading `:` enables quiet error handling (`:` for a missing value, `?` for an unknown option). `shift $((OPTIND - 1))` removes parsed options; `--` ends option parsing.",
+            "es": "`while getopts ':ab:' opt; do case $opt in ...; esac; done` analiza opciones cortas: una letra seguida de `:` recibe un valor en `$OPTARG`, y unos `:` iniciales activan el manejo silencioso de errores (`:` para un valor faltante, `?` para una opción desconocida). `shift $((OPTIND - 1))` quita las opciones ya analizadas; `--` termina el análisis de opciones."
+          }
+        },
+        {
+          "term": {
+            "en": "Scheduling with cron",
+            "es": "Programar tareas con cron"
+          },
+          "definition": {
+            "en": "cron runs commands on a schedule from each user's crontab (`crontab -e` to edit, `crontab -l` to list). A line is `minute hour day-of-month month day-of-week command`, where `*` is every value, `*/N` every Nth, `a-b` a range and `a,b` a list. Jobs run with a minimal environment, so use absolute paths and redirect output (`>> log 2>&1`).",
+            "es": "cron ejecuta comandos según un horario a partir del crontab de cada usuario (`crontab -e` para editar, `crontab -l` para listar). Una línea es `minuto hora día-del-mes mes día-de-la-semana comando`, donde `*` es cualquier valor, `*/N` cada N, `a-b` un rango y `a,b` una lista. Las tareas se ejecutan con un entorno mínimo, así que usa rutas absolutas y redirige la salida (`>> log 2>&1`)."
+          }
+        },
+        {
+          "term": {
+            "en": "SSH and Remote Work",
+            "es": "SSH y trabajo remoto"
+          },
+          "definition": {
+            "en": "SSH opens an encrypted shell on another machine (`ssh user@host`). `ssh-keygen -t ed25519` makes a key pair and `ssh-copy-id` installs the public key in the server's `authorized_keys`. `~/.ssh/config` defines host aliases with `HostName`, `User`, `Port`, `IdentityFile` and `ProxyJump`. `~/.ssh` must be 700 and private keys 600. `scp` and `rsync -av` copy files.",
+            "es": "SSH abre una shell cifrada en otra máquina (`ssh usuario@servidor`). `ssh-keygen -t ed25519` crea un par de llaves y `ssh-copy-id` instala la llave pública en el `authorized_keys` del servidor. `~/.ssh/config` define alias de servidores con `HostName`, `User`, `Port`, `IdentityFile` y `ProxyJump`. `~/.ssh` debe tener 700 y las llaves privadas 600. `scp` y `rsync -av` copian archivos."
+          }
+        },
+        {
+          "term": {
+            "en": "Dotfiles and Shell Customisation",
+            "es": "Dotfiles y personalización de la shell"
+          },
+          "definition": {
+            "en": "Dotfiles are hidden configuration files in your home folder. `~/.bashrc` runs for every interactive Bash and holds `export` lines (`PATH`, `EDITOR`), `alias name='command'`, shell functions and the prompt `PS1` (`\\u` user, `\\w` folder). `source ~/.bashrc` reloads it in the current shell; `type NAME` shows whether a name is an alias, function, builtin or file.",
+            "es": "Los dotfiles son archivos de configuración ocultos en tu carpeta personal. `~/.bashrc` se ejecuta en cada Bash interactivo y guarda líneas `export` (`PATH`, `EDITOR`), `alias nombre='comando'`, funciones de shell y el prompt `PS1` (`\\u` usuario, `\\w` carpeta). `source ~/.bashrc` lo recarga en la shell actual; `type NOMBRE` muestra si un nombre es un alias, una función, una orden interna o un archivo."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Google Shell Style Guide",
+            "es": "Guía de estilo de shell de Google"
+          },
+          "url": "https://google.github.io/styleguide/shellguide.html"
+        },
+        {
+          "label": {
+            "en": "ShellCheck: finds bugs in shell scripts",
+            "es": "ShellCheck: encuentra errores en scripts de shell"
+          },
+          "url": "https://www.shellcheck.net/"
+        },
+        {
+          "label": {
+            "en": "crontab(5) manual page",
+            "es": "Página de manual crontab(5)"
+          },
+          "url": "https://man7.org/linux/man-pages/man5/crontab.5.html"
+        },
+        {
+          "label": {
+            "en": "OpenSSH client configuration: ssh_config(5)",
+            "es": "Configuración del cliente OpenSSH: ssh_config(5)"
+          },
+          "url": "https://man.openbsd.org/ssh_config"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "`files=(\"a.txt\" \"my notes.txt\")`. How many times does `for f in \"${files[@]}\"; do echo \"$f\"; done` print?",
+            "es": "`files=(\"a.txt\" \"my notes.txt\")`. ¿Cuántas veces imprime `for f in \"${files[@]}\"; do echo \"$f\"; done`?"
+          },
+          "options": {
+            "en": [
+              "2",
+              "3",
+              "1",
+              "0"
+            ],
+            "es": [
+              "2",
+              "3",
+              "1",
+              "0"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The quoted `\"${files[@]}\"` expands to one word per item, spaces included. Without quotes, `my notes.txt` would split and the loop would run 3 times.",
+            "es": "`\"${files[@]}\"` entre comillas se expande a una palabra por elemento, con espacios incluidos. Sin comillas, `my notes.txt` se partiría y el ciclo se ejecutaría 3 veces."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `local` do inside a Bash function?",
+            "es": "¿Qué hace `local` dentro de una función de Bash?"
+          },
+          "options": {
+            "en": [
+              "Makes the variable exist only during that function call",
+              "Exports the variable to child processes",
+              "Makes the variable read-only",
+              "Saves the variable to a file"
+            ],
+            "es": [
+              "Hace que la variable exista solo durante esa llamada a la función",
+              "Exporta la variable a los procesos hijos",
+              "Hace que la variable sea de solo lectura",
+              "Guarda la variable en un archivo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Without `local`, assigning inside a function changes the global variable of the same name, a classic source of bugs in longer scripts.",
+            "es": "Sin `local`, asignar dentro de una función cambia la variable global del mismo nombre, una fuente clásica de errores en scripts largos."
+          }
+        },
+        {
+          "question": {
+            "en": "In `getopts 'vo:' opt`, which option expects a value?",
+            "es": "En `getopts 'vo:' opt`, ¿qué opción espera un valor?"
+          },
+          "options": {
+            "en": [
+              "-o",
+              "-v",
+              "Both",
+              "Neither"
+            ],
+            "es": [
+              "-o",
+              "-v",
+              "Ambas",
+              "Ninguna"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A colon after a letter means the option takes an argument, available in `$OPTARG`. `v` has no colon, so `-v` is a simple flag.",
+            "es": "Dos puntos después de una letra significan que la opción recibe un argumento, disponible en `$OPTARG`. `v` no tiene dos puntos, así que `-v` es una opción simple."
+          }
+        },
+        {
+          "question": {
+            "en": "After the getopts loop, why do scripts run `shift $((OPTIND - 1))`?",
+            "es": "Después del ciclo de getopts, ¿por qué los scripts ejecutan `shift $((OPTIND - 1))`?"
+          },
+          "options": {
+            "en": [
+              "To drop the parsed options so `$1` is the first remaining argument",
+              "To reset getopts so it can run again",
+              "To count the options",
+              "To move the script to the background"
+            ],
+            "es": [
+              "Para quitar las opciones ya analizadas y que `$1` sea el primer argumento restante",
+              "Para reiniciar getopts y poder ejecutarlo otra vez",
+              "Para contar las opciones",
+              "Para mover el script al segundo plano"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`OPTIND` is the index of the next argument getopts would read, so shifting by `OPTIND - 1` removes everything it consumed.",
+            "es": "`OPTIND` es el índice del siguiente argumento que leería getopts, así que desplazar `OPTIND - 1` quita todo lo que ya consumió."
+          }
+        },
+        {
+          "question": {
+            "en": "When does the crontab line `30 2 * * 1` run?",
+            "es": "¿Cuándo se ejecuta la línea de crontab `30 2 * * 1`?"
+          },
+          "options": {
+            "en": [
+              "Every Monday at 02:30",
+              "Every day at 01:02:30",
+              "On the 1st of every month at 02:30",
+              "Every 30 minutes on Mondays"
+            ],
+            "es": [
+              "Cada lunes a las 02:30",
+              "Cada día a la 01:02:30",
+              "El día 1 de cada mes a las 02:30",
+              "Cada 30 minutos los lunes"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The fields are minute 30, hour 2, any day of the month, any month, day of week 1 (Monday).",
+            "es": "Los campos son minuto 30, hora 2, cualquier día del mes, cualquier mes, día de la semana 1 (lunes)."
+          }
+        },
+        {
+          "question": {
+            "en": "A script works in your terminal but fails when cron runs it with `command not found`. What is the most likely reason?",
+            "es": "Un script funciona en tu terminal pero falla con `command not found` cuando lo ejecuta cron. ¿Cuál es la razón más probable?"
+          },
+          "options": {
+            "en": [
+              "cron uses a minimal PATH, so commands in your own folders are not found",
+              "cron cannot run Bash scripts",
+              "cron runs scripts as a different language",
+              "The script needs to be compressed"
+            ],
+            "es": [
+              "cron usa un PATH mínimo, así que no encuentra los comandos de tus propias carpetas",
+              "cron no puede ejecutar scripts de Bash",
+              "cron ejecuta los scripts como otro lenguaje",
+              "El script necesita estar comprimido"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "cron does not read your `.bashrc`, so your extra PATH entries and aliases are missing. Use absolute paths or set PATH at the top of the crontab or script.",
+            "es": "cron no lee tu `.bashrc`, así que faltan tus entradas extra de PATH y tus alias. Usa rutas absolutas o define PATH al inicio del crontab o del script."
+          }
+        },
+        {
+          "question": {
+            "en": "Which permissions does SSH expect for a private key such as `~/.ssh/id_ed25519`?",
+            "es": "¿Qué permisos espera SSH para una llave privada como `~/.ssh/id_ed25519`?"
+          },
+          "options": {
+            "en": [
+              "600",
+              "644",
+              "755",
+              "777"
+            ],
+            "es": [
+              "600",
+              "644",
+              "755",
+              "777"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Only the owner may read and write a private key. SSH refuses keys that group or others can read; the public `.pub` key can be 644.",
+            "es": "Solo el dueño puede leer y escribir una llave privada. SSH rechaza las llaves que el grupo u otros pueden leer; la llave pública `.pub` puede tener 644."
+          }
+        },
+        {
+          "question": {
+            "en": "You added an alias to `~/.bashrc`, but typing it in the open terminal says `command not found`. What fixes it?",
+            "es": "Agregaste un alias a `~/.bashrc`, pero al escribirlo en la terminal abierta dice `command not found`. ¿Qué lo arregla?"
+          },
+          "options": {
+            "en": [
+              "source ~/.bashrc",
+              "bash ~/.bashrc",
+              "chmod +x ~/.bashrc",
+              "export ~/.bashrc"
+            ],
+            "es": [
+              "source ~/.bashrc",
+              "bash ~/.bashrc",
+              "chmod +x ~/.bashrc",
+              "export ~/.bashrc"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`source` runs the file in the current shell. `bash ~/.bashrc` runs it in a child shell that defines the alias and immediately exits.",
+            "es": "`source` ejecuta el archivo en la shell actual. `bash ~/.bashrc` lo ejecuta en una shell hija que define el alias y termina enseguida."
           }
         }
       ]

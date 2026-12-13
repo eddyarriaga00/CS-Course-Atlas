@@ -6668,6 +6668,66 @@
     "es": "`cp -r project project-backup` copia una carpeta con todo su contenido (`-r` = recursivo); luego `rm project/tmp.log`."
    },
    "output": false
+  },
+  {
+   "id": "deep-folders",
+   "lang": "bash",
+   "title": {
+    "en": "Folders inside folders",
+    "es": "Carpetas dentro de carpetas"
+   },
+   "prompt": {
+    "en": "Create `trip/2026/photos` and `trip/2026/notes` with a single `mkdir` command, then move into `trip/2026/notes` and print where you are with `pwd`.",
+    "es": "Crea `trip/2026/photos` y `trip/2026/notes` con un solo comando `mkdir`, luego entra a `trip/2026/notes` e imprime dónde estás con `pwd`."
+   },
+   "setup": "",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "mkdir -p trip/2026/photos trip/2026/notes\ncd trip/2026/notes\npwd\n",
+   "hint": {
+    "en": "`mkdir -p` creates the missing parents and accepts several paths; then `cd trip/2026/notes` and `pwd`.",
+    "es": "`mkdir -p` crea los padres que faltan y acepta varias rutas; luego `cd trip/2026/notes` y `pwd`."
+   },
+   "output": true
+  },
+  {
+   "id": "one-digit-reports",
+   "lang": "bash",
+   "title": {
+    "en": "Only the one-digit reports",
+    "es": "Solo los reportes de un dígito"
+   },
+   "prompt": {
+    "en": "Make a folder `short` and move only the reports with a one-digit number (`report1.txt` and `report2.txt`) into it, with a single `mv` that uses the `?` wildcard.",
+    "es": "Crea una carpeta `short` y mueve a ella solo los reportes con número de un dígito (`report1.txt` y `report2.txt`), con un solo `mv` que use el comodín `?`."
+   },
+   "setup": "touch report1.txt report2.txt report10.txt report-final.txt\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "mkdir short\nmv report?.txt short/\n",
+   "hint": {
+    "en": "`report?.txt` matches exactly one character after `report`, so it skips `report10.txt` and `report-final.txt`.",
+    "es": "`report?.txt` coincide con exactamente un carácter después de `report`, así que salta `report10.txt` y `report-final.txt`."
+   },
+   "output": false
+  },
+  {
+   "id": "rename-and-archive",
+   "lang": "bash",
+   "title": {
+    "en": "Rename, then archive a copy",
+    "es": "Renombra y archiva una copia"
+   },
+   "prompt": {
+    "en": "Rename `docs/draft.txt` to `docs/final.txt`, create a folder `archive`, copy the final file into it as `archive/final-v1.txt`, then list `archive` with `ls`.",
+    "es": "Renombra `docs/draft.txt` a `docs/final.txt`, crea una carpeta `archive`, copia ahí el archivo final como `archive/final-v1.txt` y luego lista `archive` con `ls`."
+   },
+   "setup": "mkdir docs\necho 'final text' > docs/draft.txt\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "mv docs/draft.txt docs/final.txt\nmkdir archive\ncp docs/final.txt archive/final-v1.txt\nls archive\n",
+   "hint": {
+    "en": "`mv` renames, `cp SOURCE DEST` copies to a new name, and `ls archive` shows the folder's contents.",
+    "es": "`mv` renombra, `cp ORIGEN DESTINO` copia con un nombre nuevo y `ls archive` muestra el contenido de la carpeta."
+   },
+   "output": true
   }
  ],
  "cli-text-pipes": [
@@ -6730,6 +6790,66 @@
     "es": "`sort -rn` ordena por número (`-n`) al revés (`-r`); pásalo con una tubería a `head -n 3`."
    },
    "output": true
+  },
+  {
+   "id": "middle-lines",
+   "lang": "bash",
+   "title": {
+    "en": "Lines from the middle",
+    "es": "Líneas del medio"
+   },
+   "prompt": {
+    "en": "Print only lines 4, 5 and 6 of `poem.txt`, using `head` and `tail` connected by a pipe.",
+    "es": "Imprime solo las líneas 4, 5 y 6 de `poem.txt`, usando `head` y `tail` conectados con una tubería."
+   },
+   "setup": "printf '%s\\n' 'One' 'Two' 'Three' 'Four' 'Five' 'Six' 'Seven' 'Eight' > poem.txt\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "head -n 6 poem.txt | tail -n 3\n",
+   "hint": {
+    "en": "`head -n 6` keeps the first six lines; `tail -n 3` keeps the last three of those.",
+    "es": "`head -n 6` conserva las primeras seis líneas; `tail -n 3` conserva las últimas tres de esas."
+   },
+   "output": true
+  },
+  {
+   "id": "split-errors",
+   "lang": "bash",
+   "title": {
+    "en": "Output here, errors there",
+    "es": "La salida aquí, los errores allá"
+   },
+   "prompt": {
+    "en": "Run `ls report.txt missing.txt` so that the normal output goes into `found.txt` and the error message into `errors.txt`; nothing should appear on the screen.",
+    "es": "Ejecuta `ls report.txt missing.txt` de modo que la salida normal vaya a `found.txt` y el mensaje de error a `errors.txt`; no debe aparecer nada en la pantalla."
+   },
+   "setup": "touch report.txt\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "ls report.txt missing.txt > found.txt 2> errors.txt\n",
+   "hint": {
+    "en": "`>` sends standard output to a file and `2>` sends standard error to another: `ls report.txt missing.txt > found.txt 2> errors.txt`.",
+    "es": "`>` manda la salida estándar a un archivo y `2>` manda el error estándar a otro: `ls report.txt missing.txt > found.txt 2> errors.txt`."
+   },
+   "output": false
+  },
+  {
+   "id": "city-counts",
+   "lang": "bash",
+   "title": {
+    "en": "People per city",
+    "es": "Personas por ciudad"
+   },
+   "prompt": {
+    "en": "Each line of `people.csv` is `name,city`. Print each city with how many people live there, most common first, as `uniq -c` prints it.",
+    "es": "Cada línea de `people.csv` es `nombre,ciudad`. Imprime cada ciudad con cuántas personas viven ahí, de la más común a la menos, como lo imprime `uniq -c`."
+   },
+   "setup": "printf '%s\\n' 'Ana,Lima' 'Ben,Quito' 'Chen,Lima' 'Dara,Cusco' 'Eli,Quito' 'Fay,Lima' > people.csv\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cut -d, -f2 people.csv | sort | uniq -c | sort -rn\n",
+   "hint": {
+    "en": "`cut -d, -f2` keeps the city; then the classic `sort | uniq -c | sort -rn`.",
+    "es": "`cut -d, -f2` conserva la ciudad; luego el clásico `sort | uniq -c | sort -rn`."
+   },
+   "output": true
   }
  ],
  "cli-permissions-env": [
@@ -6790,6 +6910,66 @@
    "hint": {
     "en": "`grep -q ERROR app.log` succeeds (exit code 0) when it finds a match, so `&& echo alert > status.txt` runs; otherwise the part after `||` runs.",
     "es": "`grep -q ERROR app.log` tiene éxito (código 0) si encuentra una coincidencia, así que corre `&& echo alert > status.txt`; si no, corre lo que va después de `||`."
+   },
+   "output": false
+  },
+  {
+   "id": "exact-permissions",
+   "lang": "bash",
+   "title": {
+    "en": "Exactly these permissions",
+    "es": "Exactamente estos permisos"
+   },
+   "prompt": {
+    "en": "Give `tool.sh` exactly `rwxr-x---` using the symbolic form `u=rwx,g=rx,o=`, and set `notes.txt` back to mode `644`.",
+    "es": "Dale a `tool.sh` exactamente `rwxr-x---` usando la forma simbólica `u=rwx,g=rx,o=`, y deja `notes.txt` otra vez en modo `644`."
+   },
+   "setup": "echo 'echo deploying' > tool.sh\necho 'notes' > notes.txt\nchmod 777 notes.txt\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "chmod u=rwx,g=rx,o= tool.sh\nchmod 644 notes.txt\n",
+   "hint": {
+    "en": "`=` sets the bits exactly for each group of users; an empty `o=` removes everything for others.",
+    "es": "`=` fija los bits exactamente para cada grupo de usuarios; un `o=` vacío les quita todo a los demás."
+   },
+   "output": false
+  },
+  {
+   "id": "exit-codes",
+   "lang": "bash",
+   "title": {
+    "en": "Read the exit codes",
+    "es": "Lee los códigos de salida"
+   },
+   "prompt": {
+    "en": "Use `grep -q` to test whether `app.log` contains `ERROR` and print its exit code with `echo $?`; then do the same for `WARN`.",
+    "es": "Usa `grep -q` para comprobar si `app.log` contiene `ERROR` e imprime su código de salida con `echo $?`; luego haz lo mismo con `WARN`."
+   },
+   "setup": "printf 'INFO start\\nERROR disk full\\nINFO stop\\n' > app.log\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "grep -q ERROR app.log\necho $?\ngrep -q WARN app.log\necho $?\n",
+   "hint": {
+    "en": "Four lines: each `grep -q` followed by `echo $?`. 0 means found, 1 means not found.",
+    "es": "Cuatro líneas: cada `grep -q` seguido de `echo $?`. 0 significa encontrado y 1 no encontrado."
+   },
+   "output": true
+  },
+  {
+   "id": "find-and-clean",
+   "lang": "bash",
+   "title": {
+    "en": "Find, delete, list",
+    "es": "Encuentra, borra y lista"
+   },
+   "prompt": {
+    "en": "Delete every `.tmp` file anywhere under `project` with one `find` command, then save the list of remaining files under `project`, sorted, into `files.txt`.",
+    "es": "Borra todos los archivos `.tmp` en cualquier lugar bajo `project` con un solo comando `find` y luego guarda en `files.txt` la lista de los archivos que quedan bajo `project`, ordenada."
+   },
+   "setup": "mkdir -p project/src project/tests\ntouch project/src/main.py project/src/cache.tmp project/tests/old.tmp project/notes.txt\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "find project -name '*.tmp' -delete\nfind project -type f | sort > files.txt\n",
+   "hint": {
+    "en": "`find project -name '*.tmp' -delete`, then `find project -type f | sort > files.txt`.",
+    "es": "`find project -name '*.tmp' -delete` y luego `find project -type f | sort > files.txt`."
    },
    "output": false
   }
@@ -6857,6 +7037,566 @@
     "es": "`cd notes`, luego `for f in *.txt; do wc -l \"$f\"; done`. El comodín da los archivos en orden alfabético."
    },
    "output": true
+  },
+  {
+   "id": "check-script",
+   "lang": "bash",
+   "title": {
+    "en": "A script that checks a file",
+    "es": "Un script que revisa un archivo"
+   },
+   "prompt": {
+    "en": "Write a script `check.sh` that prints `found NAME` if its first argument is an existing file and `missing NAME` otherwise, using `if [ -f \"$1\" ]`. Make it executable, then run `./check.sh notes.txt` and `./check.sh todo.txt`.",
+    "es": "Escribe un script `check.sh` que imprima `found NOMBRE` si su primer argumento es un archivo existente y `missing NOMBRE` en caso contrario, usando `if [ -f \"$1\" ]`. Hazlo ejecutable y luego ejecuta `./check.sh notes.txt` y `./check.sh todo.txt`."
+   },
+   "setup": "touch notes.txt\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cat > check.sh <<'EOF'\n#!/bin/bash\nif [ -f \"$1\" ]; then\n  echo \"found $1\"\nelse\n  echo \"missing $1\"\nfi\nEOF\nchmod +x check.sh\n./check.sh notes.txt\n./check.sh todo.txt\n",
+   "hint": {
+    "en": "Write the script with a quoted here-document (`cat > check.sh <<'EOF'` ... `EOF`) so `$1` stays in the file, then `chmod +x check.sh`.",
+    "es": "Escribe el script con un here-document entre comillas (`cat > check.sh <<'EOF'` ... `EOF`) para que `$1` quede en el archivo, y luego `chmod +x check.sh`."
+   },
+   "output": true,
+   "loose": [
+    "check.sh"
+   ]
+  },
+  {
+   "id": "backup-function",
+   "lang": "bash",
+   "title": {
+    "en": "A backup function",
+    "es": "Una función de respaldo"
+   },
+   "prompt": {
+    "en": "Define a function `backup` that copies the file named by its first argument to the same name with `.bak` added, then use a `for` loop to call it for every `.conf` file.",
+    "es": "Define una función `backup` que copie el archivo indicado por su primer argumento al mismo nombre con `.bak` agregado, y luego usa un ciclo `for` para llamarla con cada archivo `.conf`."
+   },
+   "setup": "printf 'port=80\\n' > app.conf\nprintf 'host=db\\n' > db.conf\ntouch readme.md\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "backup() { cp \"$1\" \"$1.bak\"; }\nfor f in *.conf; do backup \"$f\"; done\n",
+   "hint": {
+    "en": "`backup() { cp \"$1\" \"$1.bak\"; }` defines it; inside the function `$1` is the function's own first argument.",
+    "es": "`backup() { cp \"$1\" \"$1.bak\"; }` la define; dentro de la función `$1` es el primer argumento de la propia función."
+   },
+   "output": false
+  },
+  {
+   "id": "total-lines",
+   "lang": "bash",
+   "title": {
+    "en": "Add up the lines",
+    "es": "Suma las líneas"
+   },
+   "prompt": {
+    "en": "Add up the number of lines in all `.txt` files in `notes` with a `for` loop, `$(wc -l < \"$f\")` and `$(( ))`, then print `total: N`.",
+    "es": "Suma la cantidad de líneas de todos los archivos `.txt` de `notes` con un ciclo `for`, `$(wc -l < \"$f\")` y `$(( ))`, y luego imprime `total: N`."
+   },
+   "setup": "mkdir notes\nprintf 'a\\nb\\nc\\n' > notes/one.txt\nprintf 'x\\n' > notes/two.txt\nprintf '1\\n2\\n' > notes/three.txt\nprintf 'skip\\n' > notes/readme.md\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "total=0\nfor f in notes/*.txt; do total=$((total + $(wc -l < \"$f\"))); done\necho \"total: $total\"\n",
+   "hint": {
+    "en": "Start with `total=0`; in the loop, `total=$((total + $(wc -l < \"$f\")))`. Reading with `<` makes wc print only the number.",
+    "es": "Empieza con `total=0`; en el ciclo, `total=$((total + $(wc -l < \"$f\")))`. Leer con `<` hace que wc imprima solo el número."
+   },
+   "output": true
+  }
+ ],
+ "cli-find-search": [
+  {
+   "id": "find-logs",
+   "lang": "bash",
+   "title": {
+    "en": "List the log files",
+    "es": "Lista los archivos de registro"
+   },
+   "prompt": {
+    "en": "Save the paths of every file under `server` whose name ends in `.log` (lowercase only), sorted, into `logs.txt`.",
+    "es": "Guarda en `logs.txt` las rutas de todos los archivos bajo `server` cuyo nombre termina en `.log` (solo en minúsculas), ordenadas."
+   },
+   "setup": "mkdir -p server/app server/old/2025\ntouch server/app/web.log server/app/notes.txt server/old/2025/db.log server/old/readme.md server/error.LOG\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "find server -type f -name '*.log' | sort > logs.txt\n",
+   "hint": {
+    "en": "`find server -type f -name '*.log'` finds them; quote the pattern, then pipe into `sort` and redirect with `>`.",
+    "es": "`find server -type f -name '*.log'` los encuentra; pon el patrón entre comillas, luego pásalo por `sort` y redirige con `>`."
+   },
+   "output": false
+  },
+  {
+   "id": "empty-files",
+   "lang": "bash",
+   "title": {
+    "en": "Delete the empty files",
+    "es": "Borra los archivos vacíos"
+   },
+   "prompt": {
+    "en": "Some files under `data` are empty. Delete every empty file under `data` with a single `find` command; files with content must stay.",
+    "es": "Algunos archivos bajo `data` están vacíos. Borra todos los archivos vacíos bajo `data` con un solo comando `find`; los que tienen contenido deben quedarse."
+   },
+   "setup": "mkdir -p data/raw\ntouch data/empty1.csv data/raw/empty2.csv\nprintf 'a,b\\n' > data/full.csv\nprintf 'x\\n' > data/raw/ok.csv\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "find data -type f -empty -delete\n",
+   "hint": {
+    "en": "Combine `-type f`, `-empty` and the `-delete` action, in that order: `find data -type f -empty -delete`.",
+    "es": "Combina `-type f`, `-empty` y la acción `-delete`, en ese orden: `find data -type f -empty -delete`."
+   },
+   "output": false
+  },
+  {
+   "id": "phone-lines",
+   "lang": "bash",
+   "title": {
+    "en": "Lines that end with a phone number",
+    "es": "Líneas que terminan con un teléfono"
+   },
+   "prompt": {
+    "en": "Print only the lines of `contacts.txt` that **end** with a phone number written as three digits, a dash and four digits (like `555-0142`). Use `grep -E`.",
+    "es": "Imprime solo las líneas de `contacts.txt` que **terminan** con un teléfono escrito como tres dígitos, un guion y cuatro dígitos (como `555-0142`). Usa `grep -E`."
+   },
+   "setup": "printf '%s\\n' 'Ana 555-0142' 'Ben 5550199' 'Chen 555-0187' 'Dara 555-01' 'Eli 555-01234' 'call 555-0123 today' 'Fay 555-0166' > contacts.txt\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "grep -E '[0-9]{3}-[0-9]{4}$' contacts.txt\n",
+   "hint": {
+    "en": "`[0-9]{3}` is three digits; put a dash, then `[0-9]{4}`, and anchor the end with `$`.",
+    "es": "`[0-9]{3}` son tres dígitos; pon un guion, luego `[0-9]{4}`, y ancla el final con `$`."
+   },
+   "output": true
+  },
+  {
+   "id": "extract-emails",
+   "lang": "bash",
+   "title": {
+    "en": "Pull out the email addresses",
+    "es": "Saca las direcciones de correo"
+   },
+   "prompt": {
+    "en": "`messages.txt` mentions several `.com` email addresses inside sentences, some more than once. Print each address once, one per line, sorted. Use `grep -oE` and `sort -u`.",
+    "es": "`messages.txt` menciona varias direcciones de correo `.com` dentro de oraciones, algunas más de una vez. Imprime cada dirección una vez, una por línea, ordenadas. Usa `grep -oE` y `sort -u`."
+   },
+   "setup": "printf '%s\\n' 'Write to ana.ruiz@example.com or ben@shop.com.' 'Ben (ben@shop.com) replied.' 'No address here' 'Copy chen@example.com and ana.ruiz@example.com' > messages.txt\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "grep -oE '[a-z.]+@[a-z]+\\.com' messages.txt | sort -u\n",
+   "hint": {
+    "en": "`[a-z.]+@[a-z]+\\.com` describes an address; `-o` prints only the matches, and `sort -u` sorts and removes repeats.",
+    "es": "`[a-z.]+@[a-z]+\\.com` describe una dirección; `-o` imprime solo las coincidencias y `sort -u` ordena y quita repetidas."
+   },
+   "output": true
+  },
+  {
+   "id": "remove-marked",
+   "lang": "bash",
+   "title": {
+    "en": "Remove the marked files",
+    "es": "Elimina los archivos marcados"
+   },
+   "prompt": {
+    "en": "Some files under `src` contain the word `DELETE-ME`. Remove exactly those files by piping `grep -rl` into `xargs rm`.",
+    "es": "Algunos archivos bajo `src` contienen la palabra `DELETE-ME`. Elimina exactamente esos archivos pasando `grep -rl` a `xargs rm` con una tubería."
+   },
+   "setup": "mkdir -p src/lib\nprintf 'keep\\n' > src/main.py\nprintf 'old code DELETE-ME\\n' > src/legacy.py\nprintf 'x\\nDELETE-ME\\n' > src/lib/temp.py\nprintf 'util\\n' > src/lib/util.py\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "grep -rl DELETE-ME src | xargs rm\n",
+   "hint": {
+    "en": "`grep -rl DELETE-ME src` prints the matching file names, one per line; `| xargs rm` passes them to `rm`.",
+    "es": "`grep -rl DELETE-ME src` imprime los nombres de los archivos que coinciden, uno por línea; `| xargs rm` se los pasa a `rm`."
+   },
+   "output": false
+  },
+  {
+   "id": "rename-jpeg",
+   "lang": "bash",
+   "title": {
+    "en": "Rename .jpeg to .jpg",
+    "es": "Renombra .jpeg a .jpg"
+   },
+   "prompt": {
+    "en": "Inside `pics`, rename every `.jpeg` file so it ends in `.jpg` instead, with a `for` loop and `${f%.jpeg}`. The file with a space in its name must survive.",
+    "es": "Dentro de `pics`, renombra cada archivo `.jpeg` para que termine en `.jpg`, con un ciclo `for` y `${f%.jpeg}`. El archivo con un espacio en el nombre debe sobrevivir."
+   },
+   "setup": "mkdir pics\ntouch pics/a.jpeg pics/b.jpeg 'pics/summer trip.jpeg' pics/notes.txt\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd pics\nfor f in *.jpeg; do mv -- \"$f\" \"${f%.jpeg}.jpg\"; done\n",
+   "hint": {
+    "en": "`cd pics`, then `for f in *.jpeg; do mv \"$f\" \"${f%.jpeg}.jpg\"; done`. The double quotes keep `summer trip.jpeg` in one piece.",
+    "es": "`cd pics` y luego `for f in *.jpeg; do mv \"$f\" \"${f%.jpeg}.jpg\"; done`. Las comillas dobles mantienen `summer trip.jpeg` en una sola pieza."
+   },
+   "output": false
+  }
+ ],
+ "cli-text-power": [
+  {
+   "id": "us-spelling",
+   "lang": "bash",
+   "title": {
+    "en": "Change every colour to color",
+    "es": "Cambia cada colour por color"
+   },
+   "prompt": {
+    "en": "Write a copy of `essay.txt` named `essay-us.txt` in which every `colour` becomes `color`, even when a line has two of them. Use `sed`.",
+    "es": "Escribe una copia de `essay.txt` llamada `essay-us.txt` en la que cada `colour` se vuelva `color`, incluso cuando una línea tiene dos. Usa `sed`."
+   },
+   "setup": "printf '%s\\n' 'My favourite colour is blue.' 'Colour theory: one colour, then another colour.' 'No change here.' > essay.txt\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "sed 's/colour/color/g' essay.txt > essay-us.txt\n",
+   "hint": {
+    "en": "`s/colour/color/` changes only the first match per line; add the `g` flag, and redirect into the new file.",
+    "es": "`s/colour/color/` cambia solo la primera coincidencia de cada línea; agrega la bandera `g` y redirige al archivo nuevo."
+   },
+   "output": false
+  },
+  {
+   "id": "clean-config",
+   "lang": "bash",
+   "title": {
+    "en": "Strip comments and blank lines",
+    "es": "Quita comentarios y líneas vacías"
+   },
+   "prompt": {
+    "en": "Create `clean.ini`: the contents of `config.ini` without comment lines (lines starting with `#`) and without empty lines.",
+    "es": "Crea `clean.ini`: el contenido de `config.ini` sin las líneas de comentario (las que empiezan con `#`) y sin líneas vacías."
+   },
+   "setup": "printf '%s\\n' '# database' 'host=localhost' '' 'port=5432' '# user=admin' '' 'name=atlas' > config.ini\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "sed -e '/^#/d' -e '/^$/d' config.ini > clean.ini\n",
+   "hint": {
+    "en": "`sed -e '/^#/d' -e '/^$/d'` deletes both kinds of line (`^$` is an empty line). `grep -v` twice also works.",
+    "es": "`sed -e '/^#/d' -e '/^$/d'` borra los dos tipos de línea (`^$` es una línea vacía). `grep -v` dos veces también funciona."
+   },
+   "output": false
+  },
+  {
+   "id": "sort-by-team",
+   "lang": "bash",
+   "title": {
+    "en": "Sort by team, then points",
+    "es": "Ordena por equipo y luego por puntos"
+   },
+   "prompt": {
+    "en": "Each line of `scores.csv` is `name,team,points`. Print it sorted by team (field 2) alphabetically and, within each team, by points (field 3) from highest to lowest.",
+    "es": "Cada línea de `scores.csv` es `nombre,equipo,puntos`. Imprímelo ordenado por equipo (campo 2) alfabéticamente y, dentro de cada equipo, por puntos (campo 3) de mayor a menor."
+   },
+   "setup": "printf '%s\\n' 'Ana,red,12' 'Ben,blue,30' 'Chen,red,25' 'Dara,green,7' 'Eli,blue,9' 'Fay,red,18' > scores.csv\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "sort -t, -k2,2 -k3,3nr scores.csv\n",
+   "hint": {
+    "en": "Use `-t,` for the separator and two keys: `-k2,2` for the team and `-k3,3nr` for points as numbers, reversed.",
+    "es": "Usa `-t,` como separador y dos claves: `-k2,2` para el equipo y `-k3,3nr` para los puntos como números, invertidos."
+   },
+   "output": true
+  },
+  {
+   "id": "word-frequency",
+   "lang": "bash",
+   "title": {
+    "en": "The three most common words",
+    "es": "Las tres palabras más comunes"
+   },
+   "prompt": {
+    "en": "Print the 3 most frequent words in `text.txt` with their counts, most frequent first, in the format `uniq -c` prints. Put one word per line first with `tr ' ' '\\n'`.",
+    "es": "Imprime las 3 palabras más frecuentes de `text.txt` con sus conteos, de la más frecuente a la menos, en el formato de `uniq -c`. Primero pon una palabra por línea con `tr ' ' '\\n'`."
+   },
+   "setup": "printf '%s\\n' 'the cat sat on the mat' 'the cat ran' 'a dog sat by the cat' > text.txt\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "tr ' ' '\\n' < text.txt | sort | uniq -c | sort -rn | head -n 3\n",
+   "hint": {
+    "en": "`tr ' ' '\\n' < text.txt | sort | uniq -c | sort -rn | head -n 3`: one word per line, group, count, rank, keep three.",
+    "es": "`tr ' ' '\\n' < text.txt | sort | uniq -c | sort -rn | head -n 3`: una palabra por línea, agrupar, contar, clasificar y quedarse con tres."
+   },
+   "output": true
+  },
+  {
+   "id": "duplicate-emails",
+   "lang": "bash",
+   "title": {
+    "en": "Find the repeated emails",
+    "es": "Encuentra los correos repetidos"
+   },
+   "prompt": {
+    "en": "Each line of `users.csv` is `name,email`. Some email addresses appear more than once. Write each repeated address once, sorted, into `duplicates.txt`.",
+    "es": "Cada línea de `users.csv` es `nombre,correo`. Algunas direcciones aparecen más de una vez. Escribe cada dirección repetida una sola vez, ordenadas, en `duplicates.txt`."
+   },
+   "setup": "printf '%s\\n' 'Ana,ana@x.com' 'Ben,ben@x.com' 'Ana R,ana@x.com' 'Chen,chen@x.com' 'B. Ortiz,ben@x.com' 'Dara,dara@x.com' > users.csv\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cut -d, -f2 users.csv | sort | uniq -d > duplicates.txt\n",
+   "hint": {
+    "en": "Keep the email column with `cut -d, -f2`, `sort` it, and `uniq -d` prints only the lines that repeat.",
+    "es": "Conserva la columna del correo con `cut -d, -f2`, ordénala con `sort` y `uniq -d` imprime solo las líneas que se repiten."
+   },
+   "output": false
+  },
+  {
+   "id": "error-report",
+   "lang": "bash",
+   "title": {
+    "en": "Server errors per IP",
+    "es": "Errores del servidor por IP"
+   },
+   "prompt": {
+    "en": "Build `report.txt`: for the lines of `web.log` whose status (the last field) is `500`, count how many come from each IP address (the first field), most first, in the format `uniq -c` prints.",
+    "es": "Arma `report.txt`: para las líneas de `web.log` cuyo estado (el último campo) es `500`, cuenta cuántas vienen de cada dirección IP (el primer campo), de mayor a menor, en el formato de `uniq -c`."
+   },
+   "setup": "printf '%s\\n' '10.0.0.1 GET /a 200' '10.0.0.2 GET /b 500' '10.0.0.3 GET /c 500' '10.0.0.2 POST /b 500' '10.0.0.1 GET /b 500' '10.0.0.2 GET /a 200' '10.0.0.2 GET /c 500' '10.0.0.1 GET /c 500' > web.log\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "grep ' 500$' web.log | cut -d' ' -f1 | sort | uniq -c | sort -rn > report.txt\n",
+   "hint": {
+    "en": "`grep ' 500$'` keeps the error lines, `cut -d' ' -f1` the IP, then `sort | uniq -c | sort -rn` counts and ranks.",
+    "es": "`grep ' 500$'` conserva las líneas con error, `cut -d' ' -f1` la IP, y luego `sort | uniq -c | sort -rn` cuenta y clasifica."
+   },
+   "output": false
+  }
+ ],
+ "cli-processes-system": [
+  {
+   "id": "ready-check",
+   "lang": "bash",
+   "title": {
+    "en": "A script that answers with its exit code",
+    "es": "Un script que responde con su código de salida"
+   },
+   "prompt": {
+    "en": "Write `check.sh` that exits with code 0 when the file given as its first argument contains `READY` and with code 1 otherwise (use `grep -q`). Make it executable, then run `./check.sh server.log && echo \"server up\" || echo \"server down\"` and the same for `backup.log` (printing `backup up` or `backup down`).",
+    "es": "Escribe `check.sh` que termine con código 0 cuando el archivo que recibe como primer argumento contiene `READY` y con código 1 en caso contrario (usa `grep -q`). Hazlo ejecutable y luego ejecuta `./check.sh server.log && echo \"server up\" || echo \"server down\"` y lo mismo para `backup.log` (imprimiendo `backup up` o `backup down`)."
+   },
+   "setup": "printf 'booting\\nREADY\\n' > server.log\nprintf 'booting\\nwaiting for disk\\n' > backup.log\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cat > check.sh <<'EOF'\n#!/bin/bash\nif grep -q READY \"$1\"; then\n  exit 0\nfi\nexit 1\nEOF\nchmod +x check.sh\n./check.sh server.log && echo \"server up\" || echo \"server down\"\n./check.sh backup.log && echo \"backup up\" || echo \"backup down\"\n",
+   "hint": {
+    "en": "A script's exit code is the code of its last command, or what you pass to `exit`. `grep -q READY \"$1\"` alone already returns 0 or 1.",
+    "es": "El código de salida de un script es el de su último comando, o lo que le pases a `exit`. `grep -q READY \"$1\"` por sí solo ya devuelve 0 o 1."
+   },
+   "output": true,
+   "loose": [
+    "check.sh"
+   ]
+  },
+  {
+   "id": "pipefail-status",
+   "lang": "bash",
+   "title": {
+    "en": "Make a pipeline admit failure",
+    "es": "Haz que una tubería admita el fallo"
+   },
+   "prompt": {
+    "en": "`app.log` has no `ERROR` lines. Turn on `set -o pipefail`, run `grep ERROR app.log | sort > errors.txt`, then print the pipeline's exit code with `echo $?`. (Without `pipefail` it would print 0.)",
+    "es": "`app.log` no tiene líneas con `ERROR`. Activa `set -o pipefail`, ejecuta `grep ERROR app.log | sort > errors.txt` y luego imprime el código de salida de la tubería con `echo $?`. (Sin `pipefail` imprimiría 0.)"
+   },
+   "setup": "printf 'INFO start\\nINFO ready\\n' > app.log\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "set -o pipefail\ngrep ERROR app.log | sort > errors.txt\necho $?\n",
+   "hint": {
+    "en": "Three lines: `set -o pipefail`, the pipeline, `echo $?`. With pipefail the pipeline reports grep's failure (1).",
+    "es": "Tres líneas: `set -o pipefail`, la tubería y `echo $?`. Con pipefail la tubería informa el fallo de grep (1)."
+   },
+   "output": true
+  },
+  {
+   "id": "strict-stop",
+   "lang": "bash",
+   "title": {
+    "en": "Stop at the first failure",
+    "es": "Detente en el primer fallo"
+   },
+   "prompt": {
+    "en": "Create `deploy.sh` with these lines: `set -e`, `echo \"step 1\"`, `cd release`, `echo \"step 2\"`. There is no `release` folder, so the script must stop after step 1. Run it with `bash deploy.sh 2>/dev/null` and then print its exit code with `echo $?`.",
+    "es": "Crea `deploy.sh` con estas líneas: `set -e`, `echo \"step 1\"`, `cd release`, `echo \"step 2\"`. No existe la carpeta `release`, así que el script debe detenerse después del paso 1. Ejecútalo con `bash deploy.sh 2>/dev/null` y luego imprime su código de salida con `echo $?`."
+   },
+   "setup": "",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cat > deploy.sh <<'EOF'\nset -e\necho \"step 1\"\ncd release\necho \"step 2\"\nEOF\nbash deploy.sh 2>/dev/null\necho $?\n",
+   "hint": {
+    "en": "Write the four lines with a here-document (`cat > deploy.sh <<'EOF'` ... `EOF`) or with `printf`; `2>/dev/null` hides cd's error message.",
+    "es": "Escribe las cuatro líneas con un here-document (`cat > deploy.sh <<'EOF'` ... `EOF`) o con `printf`; `2>/dev/null` oculta el mensaje de error de cd."
+   },
+   "output": true,
+   "loose": [
+    "deploy.sh"
+   ]
+  },
+  {
+   "id": "one-command-env",
+   "lang": "bash",
+   "title": {
+    "en": "A variable for one command only",
+    "es": "Una variable para un solo comando"
+   },
+   "prompt": {
+    "en": "Run `bash greet.sh` three times: normally, then with `GREETING=hola` set **only for that command** (write it before the command on the same line), then normally again. Finally print `[$GREETING]` to show the variable never existed in your shell.",
+    "es": "Ejecuta `bash greet.sh` tres veces: normalmente, luego con `GREETING=hola` definida **solo para ese comando** (escríbela antes del comando en la misma línea) y otra vez normalmente. Al final imprime `[$GREETING]` para mostrar que la variable nunca existió en tu shell."
+   },
+   "setup": "printf '%s\\n' 'echo \"${GREETING:-hello} from the script\"' > greet.sh\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "bash greet.sh\nGREETING=hola bash greet.sh\nbash greet.sh\necho \"[$GREETING]\"\n",
+   "hint": {
+    "en": "`GREETING=hola bash greet.sh` puts the variable in that one command's environment and nowhere else.",
+    "es": "`GREETING=hola bash greet.sh` pone la variable en el entorno de ese único comando y en ningún otro lado."
+   },
+   "output": true
+  },
+  {
+   "id": "subshell-cd",
+   "lang": "bash",
+   "title": {
+    "en": "Change folder without moving",
+    "es": "Cambia de carpeta sin moverte"
+   },
+   "prompt": {
+    "en": "On one line, use a subshell `( ... )` to enter `logs` and combine all its `.log` files into `../all.log`. Then run `pwd` to show your shell never left the home folder.",
+    "es": "En una línea, usa una subshell `( ... )` para entrar a `logs` y juntar todos sus archivos `.log` en `../all.log`. Luego ejecuta `pwd` para mostrar que tu shell nunca salió de la carpeta personal."
+   },
+   "setup": "mkdir logs\nprintf 'a1\\na2\\n' > logs/a.log\nprintf 'b1\\n' > logs/b.log\nprintf 'skip\\n' > logs/notes.txt\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "(cd logs && cat *.log > ../all.log)\npwd\n",
+   "hint": {
+    "en": "`(cd logs && cat *.log > ../all.log)`: the `cd` happens inside the subshell and is forgotten when it ends.",
+    "es": "`(cd logs && cat *.log > ../all.log)`: el `cd` ocurre dentro de la subshell y se olvida cuando termina."
+   },
+   "output": true
+  },
+  {
+   "id": "status-log",
+   "lang": "bash",
+   "title": {
+    "en": "Record each exit code",
+    "es": "Registra cada código de salida"
+   },
+   "prompt": {
+    "en": "For each of `a.txt`, `b.txt` and `c.txt` (in that order), check whether it contains `DONE` with `grep -q` and append a line `NAME CODE` (the file name and grep's exit code) to `status.log`.",
+    "es": "Para cada uno de `a.txt`, `b.txt` y `c.txt` (en ese orden), revisa si contiene `DONE` con `grep -q` y agrega una línea `NOMBRE CÓDIGO` (el nombre del archivo y el código de salida de grep) a `status.log`."
+   },
+   "setup": "printf 'DONE\\n' > a.txt\nprintf 'still running\\n' > b.txt\nprintf 'step 3\\nDONE\\n' > c.txt\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "for f in a.txt b.txt c.txt; do grep -q DONE \"$f\"; echo \"$f $?\" >> status.log; done\n",
+   "hint": {
+    "en": "Inside the loop, run `grep -q DONE \"$f\"` and on the next command use `$?`, which still holds grep's code: `echo \"$f $?\" >> status.log`.",
+    "es": "Dentro del ciclo ejecuta `grep -q DONE \"$f\"` y en el siguiente comando usa `$?`, que todavía guarda el código de grep: `echo \"$f $?\" >> status.log`."
+   },
+   "output": false
+  }
+ ],
+ "cli-scripting-projects": [
+  {
+   "id": "count-by-extension",
+   "lang": "bash",
+   "title": {
+    "en": "A function with a local counter",
+    "es": "Una función con un contador local"
+   },
+   "prompt": {
+    "en": "Define a function `count_ext` that uses a `local` counter to count the files ending in `.EXT` (EXT is its first argument) in the current folder and prints `EXT: N`. Call it for `txt`, `md` and `py`; there are no `.py` files, so it must print `py: 0`.",
+    "es": "Define una función `count_ext` que use un contador `local` para contar los archivos que terminan en `.EXT` (EXT es su primer argumento) en la carpeta actual e imprima `EXT: N`. Llámala para `txt`, `md` y `py`; no hay archivos `.py`, así que debe imprimir `py: 0`."
+   },
+   "setup": "touch a.txt b.txt notes.md\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "count_ext() {\n  local n=0\n  for f in *.\"$1\"; do\n    [ -e \"$f\" ] && n=$((n + 1))\n  done\n  echo \"$1: $n\"\n}\ncount_ext txt\ncount_ext md\ncount_ext py\n",
+   "hint": {
+    "en": "When nothing matches, the glob `*.py` stays as the literal text `*.py`, so check each name with `[ -e \"$f\" ]` before counting it.",
+    "es": "Cuando nada coincide, el glob `*.py` queda como el texto literal `*.py`, así que revisa cada nombre con `[ -e \"$f\" ]` antes de contarlo."
+   },
+   "output": true
+  },
+  {
+   "id": "heredoc-config",
+   "lang": "bash",
+   "title": {
+    "en": "Write a config with a here-document",
+    "es": "Escribe una configuración con un here-document"
+   },
+   "prompt": {
+    "en": "Set `name=atlas` and `port=8080`, then use a here-document to write `app.conf` containing exactly three lines: `[server]`, `name=atlas` and `port=8080`, using the variables rather than typing the values.",
+    "es": "Define `name=atlas` y `port=8080` y luego usa un here-document para escribir `app.conf` con exactamente tres líneas: `[server]`, `name=atlas` y `port=8080`, usando las variables en lugar de escribir los valores."
+   },
+   "setup": "",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "name=atlas\nport=8080\ncat > app.conf <<EOF\n[server]\nname=$name\nport=$port\nEOF\n",
+   "hint": {
+    "en": "`cat > app.conf <<EOF` ... `EOF` with an unquoted `EOF` expands `$name` and `$port` inside the text.",
+    "es": "`cat > app.conf <<EOF` ... `EOF` con `EOF` sin comillas expande `$name` y `$port` dentro del texto."
+   },
+   "output": false
+  },
+  {
+   "id": "cron-commands",
+   "lang": "bash",
+   "title": {
+    "en": "Just the cron commands",
+    "es": "Solo los comandos de cron"
+   },
+   "prompt": {
+    "en": "Save only the commands (everything after the five time fields) of the non-comment lines of `crontab.txt` into `commands.txt`. Fields are separated by single spaces.",
+    "es": "Guarda en `commands.txt` solo los comandos (todo lo que va después de los cinco campos de tiempo) de las líneas que no son comentarios de `crontab.txt`. Los campos están separados por un solo espacio."
+   },
+   "setup": "printf '%s\\n' '# m h dom mon dow command' '30 2 * * * /home/ana/bin/backup.sh -t nightly' '*/15 * * * 1-5 /home/ana/bin/check.sh' '# disabled: 0 0 * * 0 cleanup.sh' '0 9 1 * * /home/ana/bin/report.sh' > crontab.txt\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "grep -v '^#' crontab.txt | cut -d' ' -f6- > commands.txt\n",
+   "hint": {
+    "en": "`grep -v '^#'` drops the comments and `cut -d' ' -f6-` keeps field 6 to the end of the line.",
+    "es": "`grep -v '^#'` quita los comentarios y `cut -d' ' -f6-` conserva desde el campo 6 hasta el final de la línea."
+   },
+   "output": false
+  },
+  {
+   "id": "lock-down-ssh",
+   "lang": "bash",
+   "title": {
+    "en": "Lock down the .ssh folder",
+    "es": "Protege la carpeta .ssh"
+   },
+   "prompt": {
+    "en": "SSH refuses keys that others can read. Set `.ssh` to `700`, `.ssh/config` and the private key `.ssh/id_ed25519` to `600`, and the public key `.ssh/id_ed25519.pub` to `644`.",
+    "es": "SSH rechaza las llaves que otros pueden leer. Pon `.ssh` en `700`, `.ssh/config` y la llave privada `.ssh/id_ed25519` en `600`, y la llave pública `.ssh/id_ed25519.pub` en `644`."
+   },
+   "setup": "mkdir .ssh\ntouch .ssh/config .ssh/id_ed25519 .ssh/id_ed25519.pub\nchmod 777 .ssh\nchmod 666 .ssh/config .ssh/id_ed25519 .ssh/id_ed25519.pub\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "chmod 700 .ssh\nchmod 600 .ssh/config .ssh/id_ed25519\nchmod 644 .ssh/id_ed25519.pub\n",
+   "hint": {
+    "en": "`chmod` accepts several files at once: `chmod 600 .ssh/config .ssh/id_ed25519`.",
+    "es": "`chmod` acepta varios archivos a la vez: `chmod 600 .ssh/config .ssh/id_ed25519`."
+   },
+   "output": false
+  },
+  {
+   "id": "dotfiles-lines",
+   "lang": "bash",
+   "title": {
+    "en": "Add an alias and a PATH line",
+    "es": "Agrega un alias y una línea de PATH"
+   },
+   "prompt": {
+    "en": "Append two lines to `.bashrc`, exactly: `alias ll='ls -la'` and `export PATH=\"$HOME/bin:$PATH\"`. The `$` signs must stay in the file as written, not be replaced by their values now.",
+    "es": "Agrega dos líneas al final de `.bashrc`, exactamente: `alias ll='ls -la'` y `export PATH=\"$HOME/bin:$PATH\"`. Los signos `$` deben quedar escritos en el archivo, no reemplazarse por sus valores ahora."
+   },
+   "setup": "printf '# my settings\\n' > .bashrc\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "echo \"alias ll='ls -la'\" >> .bashrc\necho 'export PATH=\"$HOME/bin:$PATH\"' >> .bashrc\n",
+   "hint": {
+    "en": "Use `>>` to append. Inside single quotes nothing is expanded, so `echo 'export PATH=\"$HOME/bin:$PATH\"'` writes the `$` literally.",
+    "es": "Usa `>>` para agregar. Dentro de comillas simples nada se expande, así que `echo 'export PATH=\"$HOME/bin:$PATH\"'` escribe el `$` tal cual."
+   },
+   "output": false
+  },
+  {
+   "id": "backup-script",
+   "lang": "bash",
+   "title": {
+    "en": "Your own backup script",
+    "es": "Tu propio script de respaldo"
+   },
+   "prompt": {
+    "en": "Write `backup.sh` that takes a folder name as its first argument (default `backup`, with `${1:-backup}`), creates it, copies every `.txt` file into it, and appends `copied N files to FOLDER` to `backup.log`, where N is counted with `ls FOLDER | wc -l`. Make it executable and run `./backup.sh` and then `./backup.sh saved`.",
+    "es": "Escribe `backup.sh` que reciba un nombre de carpeta como primer argumento (por defecto `backup`, con `${1:-backup}`), la cree, copie en ella cada archivo `.txt` y agregue `copied N files to CARPETA` a `backup.log`, donde N se cuenta con `ls CARPETA | wc -l`. Hazlo ejecutable y ejecuta `./backup.sh` y luego `./backup.sh saved`."
+   },
+   "setup": "printf 'one\\n' > a.txt\nprintf 'two\\n' > b.txt\nprintf 'skip\\n' > notes.md\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cat > backup.sh <<'EOF'\n#!/bin/bash\nset -e\ndest=${1:-backup}\nmkdir -p \"$dest\"\nfor f in *.txt; do\n  cp \"$f\" \"$dest/\"\ndone\necho \"copied $(ls \"$dest\" | wc -l) files to $dest\" >> backup.log\nEOF\nchmod +x backup.sh\n./backup.sh\n./backup.sh saved\n",
+   "hint": {
+    "en": "Use a quoted here-document (`<<'EOF'`) so `$1` and `$dest` are written into the script instead of being expanded while you create it.",
+    "es": "Usa un here-document entre comillas (`<<'EOF'`) para que `$1` y `$dest` se escriban en el script en lugar de expandirse mientras lo creas."
+   },
+   "output": false,
+   "loose": [
+    "backup.sh"
+   ]
   }
  ],
  "git-basics-workflow": [

@@ -74,6 +74,10 @@
   "cli-text-pipes",
   "cli-permissions-env",
   "cli-shell-scripts",
+  "cli-find-search",
+  "cli-text-power",
+  "cli-processes-system",
+  "cli-scripting-projects",
   "java-basics",
   "control-flow",
   "git-basics-workflow",
@@ -393,6 +397,10 @@
   "cli-text-pipes": "cli",
   "cli-permissions-env": "cli",
   "cli-shell-scripts": "cli",
+  "cli-find-search": "cli",
+  "cli-text-power": "cli",
+  "cli-processes-system": "cli",
+  "cli-scripting-projects": "cli",
   "web-html": "web",
   "web-css": "web",
   "web-javascript": "web",
@@ -1604,6 +1612,74 @@
    "es": {
     "title": "Automatizar con scripts de shell",
     "description": "Convierte los comandos que repites en scripts: variables y comillas, argumentos, sentencias if, ciclos sobre archivos y funciones, terminando con un script que ordena una carpeta desordenada."
+   }
+  },
+  {
+   "id": "cli-find-search",
+   "title": "Finding Things and Batch Work",
+   "description": "Find any file by name, type, size or age with find, act on every match with -exec and xargs, search whole projects with grep -r and real regular expressions, and rename hundreds of files safely, knowing when a shell glob or a regex does the matching.",
+   "difficulty": "intermediate",
+   "topics": [
+    "find in Depth",
+    "Acting on Results with -exec and xargs",
+    "Regular Expressions",
+    "Searching Code with grep -r",
+    "Globs, Regex and Safe Batch Renames"
+   ],
+   "es": {
+    "title": "Encontrar cosas y trabajo por lotes",
+    "description": "Encuentra cualquier archivo por nombre, tipo, tamaño o antigüedad con find, actúa sobre cada resultado con -exec y xargs, busca en proyectos enteros con grep -r y expresiones regulares de verdad, y renombra cientos de archivos con seguridad, sabiendo cuándo hace la búsqueda un glob de la shell y cuándo una regex."
+   }
+  },
+  {
+   "id": "cli-text-power",
+   "title": "Text Processing Power Tools",
+   "description": "Edit text streams with sed, compute with columns in awk, sort by any field with sort -k, join and compare files with join, paste, comm and diff, and chain them with tr and cut into a repeatable report pipeline for real, messy data.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Editing Streams with sed",
+    "Fields and Patterns with awk",
+    "Sorting by Keys",
+    "Joining and Comparing Files",
+    "Building a Report Pipeline"
+   ],
+   "es": {
+    "title": "Herramientas avanzadas para procesar texto",
+    "description": "Edita flujos de texto con sed, calcula con columnas en awk, ordena por cualquier campo con sort -k, une y compara archivos con join, paste, comm y diff, y encadénalos con tr y cut en una tubería de reportes repetible para datos reales y desordenados."
+   }
+  },
+  {
+   "id": "cli-processes-system",
+   "title": "Processes, Jobs and the System",
+   "description": "See what is running: processes and PIDs, background jobs with & and wait, signals with kill and cleanup with trap, exit codes and strict mode with set -euo pipefail, and the disk itself with du, df, tar and gzip.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Processes and PIDs",
+    "Jobs and Background Work",
+    "Signals and trap",
+    "Exit Codes and Strict Mode",
+    "Disk Space and Archives"
+   ],
+   "es": {
+    "title": "Procesos, trabajos y el sistema",
+    "description": "Mira lo que está corriendo: procesos y PID, trabajos en segundo plano con & y wait, señales con kill y limpieza con trap, códigos de salida y modo estricto con set -euo pipefail, y el disco mismo con du, df, tar y gzip."
+   }
+  },
+  {
+   "id": "cli-scripting-projects",
+   "title": "Automation and Real-World Scripting",
+   "description": "Write scripts you can trust and share: clear structure with functions and arrays, command-line options with getopts, scheduled jobs with cron, remote work with SSH keys and config, and a shell set up your way with dotfiles, ending with a complete backup tool.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Robust Script Structure",
+    "Options with getopts",
+    "Scheduling with cron",
+    "SSH and Remote Work",
+    "Dotfiles and Shell Customisation"
+   ],
+   "es": {
+    "title": "Automatización y scripts del mundo real",
+    "description": "Escribe scripts confiables y fáciles de compartir: estructura clara con funciones y arreglos, opciones de línea de comandos con getopts, tareas programadas con cron, trabajo remoto con llaves y configuración de SSH, y una shell a tu medida con dotfiles, terminando con una herramienta de respaldo completa."
    }
   },
   {

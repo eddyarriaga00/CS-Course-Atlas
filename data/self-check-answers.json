@@ -86,7 +86,9 @@
     { "en": "`>` creates the file or replaces everything in it. `>>` adds the new line to the end and keeps what was already there.",
       "es": "`>` crea el archivo o reemplaza todo su contenido. `>>` agrega la línea nueva al final y conserva lo que ya había." },
     { "en": "`rm` deletes files and refuses folders by default, to protect you from deleting a lot by mistake. Use `rm -r photos` to delete the folder and everything inside, or empty it and then use `rmdir photos`.",
-      "es": "`rm` borra archivos y por defecto se niega con carpetas, para protegerte de borrar mucho por error. Usa `rm -r photos` para borrar la carpeta con todo lo que contiene, o vacíala y luego usa `rmdir photos`." }
+      "es": "`rm` borra archivos y por defecto se niega con carpetas, para protegerte de borrar mucho por error. Usa `rm -r photos` para borrar la carpeta con todo lo que contiene, o vacíala y luego usa `rmdir photos`." },
+    { "en": "An absolute path starts with `/` and means the same file from anywhere; it breaks if the file moves or on another computer with a different home folder. A relative path starts from the current folder (`pwd`), so it breaks as soon as you run the command from somewhere else.",
+      "es": "Una ruta absoluta empieza con `/` y significa el mismo archivo desde cualquier lugar; falla si el archivo se mueve o en otra computadora con otra carpeta personal. Una ruta relativa parte de la carpeta actual (`pwd`), así que falla en cuanto ejecutas el comando desde otro lugar." }
   ],
   "cli-text-pipes": [
     { "en": "Every line that does not start with `#`: the file without its comment lines. `-v` inverts the match and `^` means \"at the start of the line\". Handy for seeing only the settings that are really active.",
@@ -94,7 +96,9 @@
     { "en": "`uniq` only merges duplicate lines that sit next to each other. `sort` puts identical lines together first, so `uniq -c` can count each one once in total.",
       "es": "`uniq` solo junta líneas repetidas que están una al lado de la otra. `sort` agrupa primero las líneas iguales, así `uniq -c` puede contar cada una una sola vez en total." },
     { "en": "On the screen, not in `out.txt`. `>` redirects only standard output; errors go to standard error (stream 2). Use `2> errors.txt` to save errors, or `> out.txt 2>&1` to save both.",
-      "es": "En la pantalla, no en `out.txt`. `>` redirige solo la salida estándar; los errores van a la salida de error (flujo 2). Usa `2> errores.txt` para guardarlos, o `> out.txt 2>&1` para guardar ambos." }
+      "es": "En la pantalla, no en `out.txt`. `>` redirige solo la salida estándar; los errores van a la salida de error (flujo 2). Usa `2> errores.txt` para guardarlos, o `> out.txt 2>&1` para guardar ambos." },
+    { "en": "grep can read the file itself, so `grep word file.txt` does the same work without starting an extra process. `cat` in front only makes sense to join several files (`cat a b | grep word`) or when a command really needs its input from a pipe.",
+      "es": "grep puede leer el archivo por sí mismo, así que `grep word file.txt` hace el mismo trabajo sin iniciar un proceso extra. Poner `cat` delante solo tiene sentido para juntar varios archivos (`cat a b | grep word`) o cuando un comando de verdad necesita su entrada desde una tubería." }
   ],
   "cli-permissions-env": [
     { "en": "Owner `6` = read and write, group `4` = read only, everyone else `0` = nothing. Each digit adds read (4), write (2) and execute (1).",
@@ -102,7 +106,9 @@
     { "en": "`./tool.sh` asks the system to run the file itself, which needs the execute permission. `bash tool.sh` runs `bash`, which only needs to read the file. Fix it with `chmod +x tool.sh`.",
       "es": "`./tool.sh` le pide al sistema que ejecute el archivo directamente, y eso requiere permiso de ejecución. `bash tool.sh` ejecuta `bash`, que solo necesita leer el archivo. Arréglalo con `chmod +x tool.sh`." },
     { "en": "When `mkdir out` fails (then `cd` is skipped) or when `cd out` fails. If both succeed, nothing is printed.",
-      "es": "Cuando `mkdir out` falla (y entonces se salta el `cd`) o cuando `cd out` falla. Si ambos funcionan, no se imprime nada." }
+      "es": "Cuando `mkdir out` falla (y entonces se salta el `cd`) o cuando `cd out` falla. Si ambos funcionan, no se imprime nada." },
+    { "en": "`PATH` is a colon-separated list of folders the shell searches for commands. Adding `:$PATH` keeps all the existing folders; replacing it with only `$HOME/bin` would make the shell forget `/usr/bin`, so `ls`, `grep` and almost everything else would report `command not found`.",
+      "es": "`PATH` es una lista de carpetas separadas por dos puntos donde la shell busca los comandos. Agregar `:$PATH` conserva todas las carpetas existentes; reemplazarlo solo por `$HOME/bin` haría que la shell olvidara `/usr/bin`, y `ls`, `grep` y casi todo lo demás darían `command not found`." }
   ],
   "cli-shell-scripts": [
     { "en": "With spaces, the shell reads `name` as a command and `=` and `\"Ana\"` as its arguments, so you get \"command not found\". An assignment must have no spaces around `=`.",
@@ -110,7 +116,49 @@
     { "en": "`$0` is `./copy.sh` (the script itself), `$1` is `a.txt`, `$2` is `b.txt` and `$#` is `2`, the number of arguments.",
       "es": "`$0` es `./copy.sh` (el propio script), `$1` es `a.txt`, `$2` es `b.txt` y `$#` es `2`, la cantidad de argumentos." },
     { "en": "`$(ls)` turns the listing into text that is split at every space, so `my notes.txt` becomes two items. `for f in *` gives each file name as one item. Use `for f in *` and write `\"$f\"` in quotes.",
-      "es": "`$(ls)` convierte el listado en texto que se separa en cada espacio, así que `mis notas.txt` se vuelve dos elementos. `for f in *` entrega cada nombre como un solo elemento. Usa `for f in *` y escribe `\"$f\"` entre comillas." }
+      "es": "`$(ls)` convierte el listado en texto que se separa en cada espacio, así que `mis notas.txt` se vuelve dos elementos. `for f in *` entrega cada nombre como un solo elemento. Usa `for f in *` y escribe `\"$f\"` entre comillas." },
+    { "en": "`\"$@\"` expands to each argument as a separate word, exactly as typed: `New York` and `Lima` (two items). Unquoted `$*` joins them into one string that is split again at spaces: `New`, `York` and `Lima` (three items). Loops over arguments should almost always use `\"$@\"`.",
+      "es": "`\"$@\"` se expande en cada argumento como una palabra aparte, tal como se escribió: `New York` y `Lima` (dos elementos). `$*` sin comillas los une en un solo texto que se vuelve a separar en los espacios: `New`, `York` y `Lima` (tres elementos). Los ciclos sobre argumentos casi siempre deberían usar `\"$@\"`." }
+  ],
+  "cli-find-search": [
+    { "en": "Without quotes the shell expands `*.log` before find runs. If the current folder has no `.log` files, the pattern is passed unchanged and it works; if it has one, find gets that file name and searches for it alone; if it has several, find fails with \"paths must precede expression\". Quoting it, `find . -name '*.log'`, always passes the pattern to find.",
+      "es": "Sin comillas, la shell expande `*.log` antes de que corra find. Si la carpeta actual no tiene archivos `.log`, el patrón pasa sin cambios y funciona; si tiene uno, find recibe ese nombre y busca solo ese; si tiene varios, find falla con \"paths must precede expression\". Con comillas, `find . -name '*.log'`, el patrón siempre le llega a find." },
+    { "en": "Both delete the matches. `\\;` runs `rm` once for every file, starting one process per match; `+` collects as many paths as fit and runs `rm` a few times with many arguments, which is much faster on large trees.",
+      "es": "Ambos borran los resultados. `\\;` ejecuta `rm` una vez por archivo, iniciando un proceso por cada resultado; `+` junta tantas rutas como quepan y ejecuta `rm` pocas veces con muchos argumentos, mucho más rápido en árboles grandes." },
+    { "en": "Lines that are exactly three digits, a dash and four digits, such as `555-0142`, with nothing before or after (`^` and `$`). In basic syntax: `grep '^[0-9]\\{3\\}-[0-9]\\{4\\}$'`, because `{` and `}` need backslashes there.",
+      "es": "Las líneas que son exactamente tres dígitos, un guion y cuatro dígitos, como `555-0142`, sin nada antes ni después (`^` y `$`). En sintaxis básica: `grep '^[0-9]\\{3\\}-[0-9]\\{4\\}$'`, porque ahí `{` y `}` necesitan barras invertidas." },
+    { "en": "`*.jpeg` is a glob, expanded by the shell into the matching file names. `${f%.jpeg}` is parameter expansion: it removes the `.jpeg` suffix from the value of `f`. The double quotes keep a name like `summer trip.jpeg` as one argument; without them `mv` would receive `summer` and `trip.jpeg` separately.",
+      "es": "`*.jpeg` es un glob, que la shell expande en los nombres de archivo que coinciden. `${f%.jpeg}` es expansión de parámetros: quita el sufijo `.jpeg` del valor de `f`. Las comillas dobles mantienen un nombre como `summer trip.jpeg` como un solo argumento; sin ellas `mv` recibiría `summer` y `trip.jpeg` por separado." }
+  ],
+  "cli-text-power": [
+    { "en": "The first replaces only the first `cat` on each line; the second, with the `g` flag, replaces every `cat` on the line. Neither changes `pets.txt`: both print the result. To change the file you need `-i` (better `-i.bak`, to keep a backup).",
+      "es": "El primero reemplaza solo el primer `cat` de cada línea; el segundo, con la bandera `g`, reemplaza todos los `cat` de la línea. Ninguno cambia `pets.txt`: ambos imprimen el resultado. Para cambiar el archivo hace falta `-i` (mejor `-i.bak`, para guardar un respaldo)." },
+    { "en": "It splits each line of `data.csv` at commas and, for every line whose third field is greater than 50 (compared as a number), prints the first field.",
+      "es": "Divide cada línea de `data.csv` en las comas y, para cada línea cuyo tercer campo es mayor que 50 (comparado como número), imprime el primer campo." },
+    { "en": "`-k2` uses everything from field 2 to the end of the line as the key, so when two lines have the same field 2, the later fields decide. `-k2,2` uses only field 2; ties are then broken by comparing the whole lines from the start.",
+      "es": "`-k2` usa como clave todo desde el campo 2 hasta el final de la línea, así que cuando dos líneas tienen el mismo campo 2, deciden los campos siguientes. `-k2,2` usa solo el campo 2; los empates se resuelven comparando las líneas completas desde el principio." },
+    { "en": "Sort both files first (`sort a.txt > a.s; sort b.txt > b.s`), because `comm` and `join` need sorted input. Then `comm -12 a.s b.s` prints the IDs found in both; `join a.s b.s` also works when the IDs are the first field.",
+      "es": "Primero ordena ambos archivos (`sort a.txt > a.s; sort b.txt > b.s`), porque `comm` y `join` necesitan la entrada ordenada. Luego `comm -12 a.s b.s` imprime los IDs que están en ambos; `join a.s b.s` también sirve cuando los IDs son el primer campo." }
+  ],
+  "cli-processes-system": [
+    { "en": "`bash -c` starts a new child process, which receives only exported variables, so it prints an empty value. `( ... )` is a subshell: a copy of the current shell with all its variables, so it prints the value, but anything it changes is lost when it ends.",
+      "es": "`bash -c` inicia un nuevo proceso hijo, que solo recibe las variables exportadas, así que imprime un valor vacío. `( ... )` es una subshell: una copia de la shell actual con todas sus variables, así que imprime el valor, pero lo que cambie se pierde al terminar." },
+    { "en": "143 is 128 + 15: the job was stopped by signal 15, TERM, for example by `kill PID`. A normal failure would give a small code chosen by the program; 137 would mean KILL (9).",
+      "es": "143 es 128 + 15: el trabajo lo detuvo la señal 15, TERM, por ejemplo con `kill PID`. Un fallo normal daría un código pequeño elegido por el programa; 137 significaría KILL (9)." },
+    { "en": "The last line only runs if the script gets that far. With `set -e`, an error, an `exit` in the middle or Ctrl+C, the script ends early and the files stay behind. A `trap ... EXIT` runs on every way out except KILL.",
+      "es": "La última línea solo se ejecuta si el script llega hasta ahí. Con `set -e`, un error, un `exit` a la mitad o Ctrl+C, el script termina antes y los archivos quedan ahí. Un `trap ... EXIT` se ejecuta en cualquier forma de salir, salvo con KILL." },
+    { "en": "No. A command on the left of `||` is being tested, so its failure is an answer, not an error, and `set -e` ignores it. The `echo` runs, the whole line succeeds and the script continues.",
+      "es": "No. Un comando a la izquierda de `||` se está evaluando, así que su fallo es una respuesta y no un error, y `set -e` lo ignora. El `echo` se ejecuta, toda la línea sale bien y el script continúa." }
+  ],
+  "cli-scripting-projects": [
+    { "en": "The quoted form gives one word per array item, so `my notes.txt` stays one item. Without quotes the items are joined and split again at spaces, so the loop sees `my` and `notes.txt` as two separate names.",
+      "es": "La forma con comillas da una palabra por elemento del arreglo, así que `my notes.txt` sigue siendo un solo elemento. Sin comillas, los elementos se unen y se vuelven a separar en los espacios, así que el ciclo ve `my` y `notes.txt` como dos nombres distintos." },
+    { "en": "The leading colon turns on quiet error mode: getopts prints nothing itself and reports a missing value as `:` and an unknown option as `?`, so your `case` can print a friendly message. The colon after `o` means `-o` takes a value, which arrives in `$OPTARG`.",
+      "es": "Los dos puntos iniciales activan el modo silencioso de errores: getopts no imprime nada por su cuenta e informa un valor faltante como `:` y una opción desconocida como `?`, para que tu `case` imprima un mensaje amable. Los dos puntos después de `o` significan que `-o` recibe un valor, que llega en `$OPTARG`." },
+    { "en": "Every 10 minutes (minute 0, 10, 20, ...) during the hours 9 through 17, Monday to Friday, every day of the month and every month. The last run of each day is at 17:50.",
+      "es": "Cada 10 minutos (minuto 0, 10, 20, ...) durante las horas de 9 a 17, de lunes a viernes, todos los días del mes y todos los meses. La última ejecución de cada día es a las 17:50." },
+    { "en": "Run `chmod 600 ~/.ssh/id_ed25519` (and `chmod 700 ~/.ssh`). A private key proves who you are; if other users on the machine could read it, they could log in as you, so SSH refuses to use a key that is readable by anyone else.",
+      "es": "Ejecuta `chmod 600 ~/.ssh/id_ed25519` (y `chmod 700 ~/.ssh`). Una llave privada demuestra quién eres; si otros usuarios de la máquina pudieran leerla, podrían entrar como tú, por eso SSH se niega a usar una llave que alguien más puede leer." }
   ],
   "git-basics-workflow": [
     { "en": "The version you staged with `git add`. Edits made after that stay as unstaged changes until you `git add` them again.",
