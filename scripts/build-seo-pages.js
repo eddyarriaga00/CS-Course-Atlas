@@ -76,7 +76,8 @@ const CATEGORY_ROUTE_MAP = {
     'embedded-systems': '/embedded-systems',
     algorithms: '/algorithms',
     'database-systems': '/database-systems',
-    'parallel-programming': '/parallel-programming'
+    'parallel-programming': '/parallel-programming',
+    cryptography: '/cryptography'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -124,7 +125,8 @@ const CATEGORY_LABEL_MAP = {
     'embedded-systems': 'Embedded Systems',
     algorithms: 'Algorithm Design & Analysis',
     'database-systems': 'Database Systems',
-    'parallel-programming': 'Parallel & Concurrent Programming'
+    'parallel-programming': 'Parallel & Concurrent Programming',
+    cryptography: 'Cryptography'
 };
 
 const ROUTE_PAGES = [
@@ -552,6 +554,15 @@ const ROUTE_PAGES = [
         moduleCategory: 'parallel-programming'
     },
     {
+        route: '/cryptography',
+        filename: 'cryptography.html',
+        title: 'Cryptography | CS Course Atlas',
+        description: 'Learn cryptography by building it from scratch in Python: Kerckhoffs\'s principle, the one-time pad and perfect secrecy, semantic security and IND-CPA games, block ciphers, SPNs and AES, ECB, CBC and CTR modes and nonce reuse, hash functions and the birthday bound, length extension and HMAC, authenticated encryption, AES-GCM and padding-oracle attacks, discrete logarithms, Diffie-Hellman, RSA with OAEP and the CRT, Schnorr signatures, elliptic curves, the TLS 1.3 handshake, password hashing with PBKDF2 and Argon2, Shamir secret sharing, Merkle trees, commitments, zero-knowledge proofs and post-quantum cryptography.',
+        heading: 'Cryptography',
+        lead: 'How secrets are kept and how real systems break: from perfect secrecy to TLS 1.3, built from scratch on toy parameters.',
+        moduleCategory: 'cryptography'
+    },
+    {
         route: '/flashcards',
         filename: 'flashcards.html',
         title: 'Flashcards | CS Course Atlas',
@@ -816,7 +827,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic'], ['oop-design', 'oop-design.html', 'OOD'], ['programming-languages', 'programming-languages.html', 'Programming Languages'], ['systems-programming', 'systems-programming.html', 'Systems Programming'], ['hci', 'hci.html', 'Human-Computer Interaction'], ['ethics', 'ethics.html', 'Ethics & Society'], ['numerical-computing', 'numerical-computing.html', 'Numerical Computing'], ['cloud-computing', 'cloud-computing.html', 'Cloud Computing'], ['computer-graphics', 'computer-graphics.html', 'Computer Graphics'], ['mobile-dev', 'mobile-dev.html', 'Mobile App Development'], ['game-dev', 'game-dev.html', 'Game Development'], ['embedded-systems', 'embedded-systems.html', 'Embedded Systems'], ['algorithms', 'algorithms.html', 'Algorithms'], ['database-systems', 'database-systems.html', 'Database Systems'], ['parallel-programming', 'parallel-programming.html', 'Parallel & Concurrent Programming']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic'], ['oop-design', 'oop-design.html', 'OOD'], ['programming-languages', 'programming-languages.html', 'Programming Languages'], ['systems-programming', 'systems-programming.html', 'Systems Programming'], ['hci', 'hci.html', 'Human-Computer Interaction'], ['ethics', 'ethics.html', 'Ethics & Society'], ['numerical-computing', 'numerical-computing.html', 'Numerical Computing'], ['cloud-computing', 'cloud-computing.html', 'Cloud Computing'], ['computer-graphics', 'computer-graphics.html', 'Computer Graphics'], ['mobile-dev', 'mobile-dev.html', 'Mobile App Development'], ['game-dev', 'game-dev.html', 'Game Development'], ['embedded-systems', 'embedded-systems.html', 'Embedded Systems'], ['algorithms', 'algorithms.html', 'Algorithms'], ['database-systems', 'database-systems.html', 'Database Systems'], ['parallel-programming', 'parallel-programming.html', 'Parallel & Concurrent Programming'], ['cryptography', 'cryptography.html', 'Cryptography']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

@@ -26064,5 +26064,613 @@
     ]
    ]
   }
+ ],
+ "cry-foundations": [
+  {
+   "id": "cry-xor-bytes",
+   "title": {
+    "en": "XOR two byte strings",
+    "es": "XOR de dos cadenas de bytes"
+   },
+   "prompt": {
+    "en": "Write `xor_bytes(a, b)` that returns the byte-wise XOR of two equal-length `bytes` objects as `bytes`. This is the core of the one-time pad and of every stream cipher: `xor_bytes(xor_bytes(m, k), k) == m`.",
+    "es": "Escribe `xor_bytes(a, b)` que devuelva el XOR byte a byte de dos objetos `bytes` de la misma longitud, como `bytes`. Es el núcleo de la libreta de un solo uso y de todo cifrado de flujo: `xor_bytes(xor_bytes(m, k), k) == m`."
+   },
+   "starter": "def xor_bytes(a, b):\n    # TODO: this adds the bytes instead of XORing them\n    return bytes((x + y) % 256 for x, y in zip(a, b))\n",
+   "solution": "def xor_bytes(a, b):\n    return bytes(x ^ y for x, y in zip(a, b))\n",
+   "hint": {
+    "en": "Pair up the bytes with `zip(a, b)`, combine each pair with the `^` operator and build the result with `bytes(...)`.",
+    "es": "Empareja los bytes con `zip(a, b)`, combina cada par con el operador `^` y arma el resultado con `bytes(...)`."
+   },
+   "tests": [
+    [
+     "xor_bytes(b'\\x0f\\xf0', b'\\xff\\xff')",
+     "b'\\xf0\\x0f'"
+    ],
+    [
+     "xor_bytes(b'abc', b'abc')",
+     "b'\\x00\\x00\\x00'"
+    ],
+    [
+     "xor_bytes(xor_bytes(b'attack at dawn', b'0123456789abcd'), b'0123456789abcd')",
+     "b'attack at dawn'"
+    ],
+    [
+     "xor_bytes(b'\\x80\\x80', b'\\x80\\x01')",
+     "b'\\x00\\x81'"
+    ],
+    [
+     "xor_bytes(b'', b'')",
+     "b''"
+    ]
+   ]
+  },
+  {
+   "id": "cry-two-time-pad",
+   "title": {
+    "en": "Exploit a reused pad",
+    "es": "Explotar una libreta reutilizada"
+   },
+   "prompt": {
+    "en": "Two messages of equal length were encrypted with the same one-time pad key. Write `recover(c1, c2, m1)` that, given both ciphertexts and the first plaintext, returns the second plaintext `m2` without knowing the key.",
+    "es": "Dos mensajes de la misma longitud se cifraron con la misma clave de libreta de un solo uso. Escribe `recover(c1, c2, m1)` que, dados ambos textos cifrados y el primer texto plano, devuelva el segundo texto plano `m2` sin conocer la clave."
+   },
+   "starter": "def recover(c1, c2, m1):\n    # TODO: XORing the two ciphertexts is a good start,\n    # but this returns m1 XOR m2, not m2\n    return bytes(x ^ y for x, y in zip(c1, c2))\n",
+   "solution": "def recover(c1, c2, m1):\n    return bytes(x ^ y ^ z for x, y, z in zip(c1, c2, m1))\n",
+   "hint": {
+    "en": "c1 XOR c2 = m1 XOR m2 because the key cancels. XOR that with m1 once more and only m2 remains.",
+    "es": "c1 XOR c2 = m1 XOR m2 porque la clave se cancela. Aplica XOR con m1 una vez más y solo queda m2."
+   },
+   "tests": [
+    [
+     "recover(bytes(a ^ k for a, k in zip(b'HELLO', b'\\x11\\x22\\x33\\x44\\x55')), bytes(a ^ k for a, k in zip(b'WORLD', b'\\x11\\x22\\x33\\x44\\x55')), b'HELLO')",
+     "b'WORLD'"
+    ],
+    [
+     "recover(bytes.fromhex('00ff'), bytes.fromhex('0f0f'), b'ab')",
+     "bytes([0x61 ^ 0x00 ^ 0x0f, 0x62 ^ 0xff ^ 0x0f])"
+    ],
+    [
+     "recover(bytes(a ^ 7 for a in b'pin 4417'), bytes(a ^ 7 for a in b'pin 9020'), b'pin 4417')",
+     "b'pin 9020'"
+    ],
+    [
+     "recover(b'', b'', b'')",
+     "b''"
+    ]
+   ]
+  },
+  {
+   "id": "cry-ctr-mode",
+   "title": {
+    "en": "Counter mode encryption",
+    "es": "Cifrado en modo contador"
+   },
+   "prompt": {
+    "en": "The starter gives `E(key, block)`, a 4-byte block function (a SHA-256-based stand-in for a block cipher). Write `ctr_encrypt(key, nonce, data)`: the keystream is `E(key, nonce + counter)` for counter = 0, 1, 2, ... encoded as 2 bytes big-endian (the nonce is 2 bytes), concatenated and cut to `len(data)`; return `data` XOR keystream. The same function also decrypts.",
+    "es": "El código inicial trae `E(key, block)`, una función de bloque de 4 bytes (un sustituto de cifrado por bloques basado en SHA-256). Escribe `ctr_encrypt(key, nonce, data)`: el flujo de clave es `E(key, nonce + counter)` para counter = 0, 1, 2, ... codificado en 2 bytes big-endian (el nonce tiene 2 bytes), concatenado y recortado a `len(data)`; devuelve `data` XOR flujo de clave. La misma función también descifra."
+   },
+   "starter": "import hashlib\n\ndef E(key, block):\n    return hashlib.sha256(key + block).digest()[:4]\n\ndef ctr_encrypt(key, nonce, data):\n    # TODO: this reuses keystream block 0 for every block\n    ks = E(key, nonce + (0).to_bytes(2, 'big')) * (len(data) // 4 + 1)\n    return bytes(x ^ y for x, y in zip(data, ks))\n",
+   "solution": "import hashlib\n\ndef E(key, block):\n    return hashlib.sha256(key + block).digest()[:4]\n\ndef ctr_encrypt(key, nonce, data):\n    ks = b''.join(E(key, nonce + i.to_bytes(2, 'big'))\n                  for i in range(len(data) // 4 + 1))\n    return bytes(x ^ y for x, y in zip(data, ks))\n",
+   "hint": {
+    "en": "Build the keystream block by block in a loop over `range(len(data) // 4 + 1)`, using `i.to_bytes(2, 'big')` as the counter, then XOR with `zip`, which stops at the shorter input.",
+    "es": "Arma el flujo de clave bloque por bloque con un ciclo sobre `range(len(data) // 4 + 1)`, usando `i.to_bytes(2, 'big')` como contador, y luego aplica XOR con `zip`, que se detiene en la entrada más corta."
+   },
+   "tests": [
+    [
+     "ctr_encrypt(b'k', b'\\x00\\x01', b'hello world').hex()",
+     "'e0a51a9c190565249206bf'"
+    ],
+    [
+     "ctr_encrypt(b'secret', b'\\xab\\xcd', b'attack at dawn!').hex()",
+     "'944cb6c01e304b2a0c9d545c3ae180'"
+    ],
+    [
+     "ctr_encrypt(b'k', b'\\x00\\x02', b'abc').hex()",
+     "'c79343'"
+    ],
+    [
+     "ctr_encrypt(b'k', b'\\x00\\x01', ctr_encrypt(b'k', b'\\x00\\x01', b'round trip!'))",
+     "b'round trip!'"
+    ]
+   ]
+  },
+  {
+   "id": "cry-detect-ecb",
+   "title": {
+    "en": "Detect ECB mode",
+    "es": "Detectar el modo ECB"
+   },
+   "prompt": {
+    "en": "ECB encrypts equal plaintext blocks to equal ciphertext blocks. Write `looks_like_ecb(ct, block_size)` that returns `True` if any two aligned blocks of `ct` (chunks of `block_size` bytes starting at multiples of `block_size`) are equal, and `False` otherwise.",
+    "es": "ECB cifra bloques de texto iguales como bloques cifrados iguales. Escribe `looks_like_ecb(ct, block_size)` que devuelva `True` si dos bloques alineados de `ct` (trozos de `block_size` bytes que empiezan en múltiplos de `block_size`) son iguales, y `False` si no."
+   },
+   "starter": "def looks_like_ecb(ct, block_size):\n    # TODO: this only compares neighbouring blocks\n    blocks = [ct[i:i + block_size] for i in range(0, len(ct), block_size)]\n    return any(blocks[i] == blocks[i + 1] for i in range(len(blocks) - 1))\n",
+   "solution": "def looks_like_ecb(ct, block_size):\n    blocks = [ct[i:i + block_size] for i in range(0, len(ct), block_size)]\n    return len(set(blocks)) < len(blocks)\n",
+   "hint": {
+    "en": "Split the ciphertext into aligned blocks and compare the number of blocks with the number of distinct blocks (a `set`).",
+    "es": "Divide el texto cifrado en bloques alineados y compara el número de bloques con el número de bloques distintos (un `set`)."
+   },
+   "tests": [
+    [
+     "looks_like_ecb(b'ABCDEFGHABCD', 4)",
+     "True"
+    ],
+    [
+     "looks_like_ecb(b'ABCDEFGHIJKL', 4)",
+     "False"
+    ],
+    [
+     "looks_like_ecb(b'AAAABBBBAAAA', 4)",
+     "True"
+    ],
+    [
+     "looks_like_ecb(b'XAAAAYYY', 4)",
+     "False"
+    ],
+    [
+     "looks_like_ecb(bytes(range(16)) * 3, 16)",
+     "True"
+    ]
+   ]
+  }
+ ],
+ "cry-integrity": [
+  {
+   "id": "cry-birthday-trials",
+   "title": {
+    "en": "Expected trials for a birthday collision",
+    "es": "Pruebas esperadas para una colisión de cumpleaños"
+   },
+   "prompt": {
+    "en": "Write `expected_trials(bits)` that returns the expected number of random `bits`-bit hashes needed until the first collision, using the birthday approximation sqrt(pi/2 * 2^bits), rounded to the nearest integer.",
+    "es": "Escribe `expected_trials(bits)` que devuelva el número esperado de hashes aleatorios de `bits` bits necesarios hasta la primera colisión, usando la aproximación del cumpleaños sqrt(pi/2 * 2^bits), redondeada al entero más cercano."
+   },
+   "starter": "import math\n\ndef expected_trials(bits):\n    # TODO: this is the cost of a preimage, not of a collision\n    return 2 ** bits\n",
+   "solution": "import math\n\ndef expected_trials(bits):\n    return round(math.sqrt(math.pi / 2 * 2 ** bits))\n",
+   "hint": {
+    "en": "Collisions need about the square root of the number of possible values. Use `math.sqrt`, `math.pi` and `round`.",
+    "es": "Las colisiones necesitan más o menos la raíz cuadrada del número de valores posibles. Usa `math.sqrt`, `math.pi` y `round`."
+   },
+   "tests": [
+    [
+     "expected_trials(16)",
+     "321"
+    ],
+    [
+     "expected_trials(24)",
+     "5134"
+    ],
+    [
+     "expected_trials(32)",
+     "82137"
+    ],
+    [
+     "expected_trials(40)",
+     "1314195"
+    ],
+    [
+     "expected_trials(64)",
+     "5382943231"
+    ]
+   ]
+  },
+  {
+   "id": "cry-hmac-verify",
+   "title": {
+    "en": "Verify an HMAC tag safely",
+    "es": "Verificar una etiqueta HMAC de forma segura"
+   },
+   "prompt": {
+    "en": "Write `verify(key, msg, tag_hex)` that returns `True` exactly when `tag_hex` is the hex HMAC-SHA256 of `msg` under `key`. Compute the expected tag with the `hmac` module and compare with `hmac.compare_digest`.",
+    "es": "Escribe `verify(key, msg, tag_hex)` que devuelva `True` exactamente cuando `tag_hex` sea el HMAC-SHA256 en hexadecimal de `msg` con la clave `key`. Calcula la etiqueta esperada con el módulo `hmac` y compara con `hmac.compare_digest`."
+   },
+   "starter": "import hashlib\nimport hmac\n\ndef verify(key, msg, tag_hex):\n    # TODO: H(key || msg) is not HMAC (and == is not constant time)\n    return hashlib.sha256(key + msg).hexdigest() == tag_hex\n",
+   "solution": "import hashlib\nimport hmac\n\ndef verify(key, msg, tag_hex):\n    expected = hmac.new(key, msg, hashlib.sha256).hexdigest()\n    return hmac.compare_digest(expected, tag_hex)\n",
+   "hint": {
+    "en": "`hmac.new(key, msg, hashlib.sha256).hexdigest()` gives the expected tag as a string; `hmac.compare_digest` accepts two strings or two bytes objects.",
+    "es": "`hmac.new(key, msg, hashlib.sha256).hexdigest()` da la etiqueta esperada como cadena; `hmac.compare_digest` acepta dos cadenas o dos objetos bytes."
+   },
+   "tests": [
+    [
+     "verify(b'key', b'pay 10 to bob', 'b6b9c5ce956788e0d990fc4242624f9dc616cdf5f9ce924ff102d20a116eab09')",
+     "True"
+    ],
+    [
+     "verify(b'key', b'pay 90 to bob', 'b6b9c5ce956788e0d990fc4242624f9dc616cdf5f9ce924ff102d20a116eab09')",
+     "False"
+    ],
+    [
+     "verify(b'\\x00' * 16, b'', 'b613679a0814d9ec772f95d778c35fc5ff1697c493715653c6c712144292c5ad')",
+     "True"
+    ],
+    [
+     "verify(b'other', b'pay 10 to bob', 'b6b9c5ce956788e0d990fc4242624f9dc616cdf5f9ce924ff102d20a116eab09')",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "cry-pkcs7-unpad",
+   "title": {
+    "en": "Check and strip PKCS#7 padding",
+    "es": "Revisar y quitar el relleno PKCS#7"
+   },
+   "prompt": {
+    "en": "Write `unpad(data, block)` that removes PKCS#7 padding: the last byte n must satisfy 1 <= n <= block and the last n bytes must all equal n. Return the data without the padding, or `None` if the padding is invalid (this check is exactly what a padding oracle leaks).",
+    "es": "Escribe `unpad(data, block)` que quite el relleno PKCS#7: el último byte n debe cumplir 1 <= n <= block y los últimos n bytes deben ser todos iguales a n. Devuelve los datos sin el relleno, o `None` si el relleno no es válido (esta comprobación es justo lo que filtra un oráculo de relleno)."
+   },
+   "starter": "def unpad(data, block):\n    # TODO: trusts the last byte without checking it\n    return data[:-data[-1]]\n",
+   "solution": "def unpad(data, block):\n    if not data:\n        return None\n    n = data[-1]\n    if not 1 <= n <= block or len(data) < n or data[-n:] != bytes([n]) * n:\n        return None\n    return data[:-n]\n",
+   "hint": {
+    "en": "Read n = data[-1], reject n = 0 and n > block, then compare `data[-n:]` with `bytes([n]) * n`.",
+    "es": "Lee n = data[-1], rechaza n = 0 y n > block, y luego compara `data[-n:]` con `bytes([n]) * n`."
+   },
+   "tests": [
+    [
+     "unpad(b'abc\\x01', 4)",
+     "b'abc'"
+    ],
+    [
+     "unpad(b'ab\\x02\\x02', 4)",
+     "b'ab'"
+    ],
+    [
+     "unpad(b'\\x04\\x04\\x04\\x04', 4)",
+     "b''"
+    ],
+    [
+     "unpad(b'ab\\x01\\x02', 4)",
+     "None"
+    ],
+    [
+     "unpad(b'abc\\x05', 4)",
+     "None"
+    ],
+    [
+     "unpad(b'abc\\x00', 4)",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "cry-md-padding",
+   "title": {
+    "en": "SHA-256 style Merkle-Damgård padding",
+    "es": "Relleno de Merkle-Damgård al estilo de SHA-256"
+   },
+   "prompt": {
+    "en": "Write `md_padding(length)` that returns the padding SHA-256 appends to a message of `length` bytes: a byte 0x80, then the fewest zero bytes so that the total is 8 bytes short of a multiple of 64, then the message length in BITS as an 8-byte big-endian integer. This is the 'glue' a length-extension attacker must reproduce.",
+    "es": "Escribe `md_padding(length)` que devuelva el relleno que SHA-256 agrega a un mensaje de `length` bytes: un byte 0x80, luego la menor cantidad de bytes cero para que el total quede 8 bytes por debajo de un múltiplo de 64, y después la longitud del mensaje en BITS como entero big-endian de 8 bytes. Es el «pegamento» que un atacante de extensión de longitud debe reproducir."
+   },
+   "starter": "def md_padding(length):\n    # TODO: pads to a multiple of 64 but forgets the length field\n    zeros = (64 - (length + 1) % 64) % 64\n    return b'\\x80' + b'\\x00' * zeros\n",
+   "solution": "def md_padding(length):\n    zeros = (55 - length) % 64\n    return b'\\x80' + b'\\x00' * zeros + (8 * length).to_bytes(8, 'big')\n",
+   "hint": {
+    "en": "The message, the 0x80 byte, the zeros and the 8-byte length must add up to a multiple of 64, so the number of zeros is (55 - length) mod 64.",
+    "es": "El mensaje, el byte 0x80, los ceros y la longitud de 8 bytes deben sumar un múltiplo de 64, así que la cantidad de ceros es (55 - length) mod 64."
+   },
+   "tests": [
+    [
+     "md_padding(3)",
+     "b'\\x80' + b'\\x00' * 52 + (24).to_bytes(8, 'big')"
+    ],
+    [
+     "len(md_padding(0))",
+     "64"
+    ],
+    [
+     "len(md_padding(55))",
+     "9"
+    ],
+    [
+     "len(md_padding(56))",
+     "72"
+    ],
+    [
+     "(100 + len(md_padding(100))) % 64",
+     "0"
+    ],
+    [
+     "md_padding(64)[-8:]",
+     "(512).to_bytes(8, 'big')"
+    ]
+   ]
+  }
+ ],
+ "cry-public-key": [
+  {
+   "id": "cry-rsa-decrypt",
+   "title": {
+    "en": "RSA decryption from the factors",
+    "es": "Descifrado RSA a partir de los factores"
+   },
+   "prompt": {
+    "en": "Write `rsa_decrypt(c, p, q, e)` that computes the private exponent d = e^(-1) mod (p-1)(q-1) with `pow(e, -1, ...)` and returns m = c^d mod pq. (Small classroom numbers; real RSA uses OAEP and 3072-bit keys.)",
+    "es": "Escribe `rsa_decrypt(c, p, q, e)` que calcule el exponente privado d = e^(-1) mod (p-1)(q-1) con `pow(e, -1, ...)` y devuelva m = c^d mod pq. (Números pequeños de clase; RSA real usa OAEP y claves de 3072 bits.)"
+   },
+   "starter": "def rsa_decrypt(c, p, q, e):\n    # TODO: d must be the inverse of e modulo phi(n) = (p-1)(q-1), not modulo n\n    n = p * q\n    d = pow(e, -1, n)\n    return pow(c, d, n)\n",
+   "solution": "def rsa_decrypt(c, p, q, e):\n    n = p * q\n    d = pow(e, -1, (p - 1) * (q - 1))\n    return pow(c, d, n)\n",
+   "hint": {
+    "en": "Euler's theorem gives m^(ed) = m mod n when ed = 1 mod phi(n). Use `pow(e, -1, (p - 1) * (q - 1))` and then `pow(c, d, p * q)`.",
+    "es": "El teorema de Euler da m^(ed) = m mod n cuando ed = 1 mod phi(n). Usa `pow(e, -1, (p - 1) * (q - 1))` y luego `pow(c, d, p * q)`."
+   },
+   "tests": [
+    [
+     "rsa_decrypt(2790, 61, 53, 17)",
+     "65"
+    ],
+    [
+     "rsa_decrypt(pow(42, 17, 61 * 53), 61, 53, 17)",
+     "42"
+    ],
+    [
+     "rsa_decrypt(48, 11, 13, 7)",
+     "9"
+    ],
+    [
+     "rsa_decrypt(pow(123456, 65537, 1009 * 1013), 1009, 1013, 65537)",
+     "123456"
+    ]
+   ]
+  },
+  {
+   "id": "cry-ec-add",
+   "title": {
+    "en": "Add points on a toy elliptic curve",
+    "es": "Sumar puntos en una curva elíptica de juguete"
+   },
+   "prompt": {
+    "en": "Write `ec_add(P, Q, a, p)` for the curve y^2 = x^3 + ax + b over F_p. Points are tuples `(x, y)` and `None` is the point at infinity. Handle the identity, P + (-P) = None, doubling (slope (3x^2 + a) / 2y) and the general chord case (slope (y2 - y1) / (x2 - x1)), with division done by modular inverses.",
+    "es": "Escribe `ec_add(P, Q, a, p)` para la curva y^2 = x^3 + ax + b sobre F_p. Los puntos son tuplas `(x, y)` y `None` es el punto en el infinito. Maneja la identidad, P + (-P) = None, la duplicación (pendiente (3x^2 + a) / 2y) y el caso general de la cuerda (pendiente (y2 - y1) / (x2 - x1)), con la división hecha mediante inversos modulares."
+   },
+   "starter": "def ec_add(P, Q, a, p):\n    # TODO: only the chord rule; doubling, inverses and None are missing\n    (x1, y1), (x2, y2) = P, Q\n    lam = (y2 - y1) * pow(x2 - x1, -1, p) % p\n    x3 = (lam * lam - x1 - x2) % p\n    return (x3, (lam * (x1 - x3) - y1) % p)\n",
+   "solution": "def ec_add(P, Q, a, p):\n    if P is None:\n        return Q\n    if Q is None:\n        return P\n    (x1, y1), (x2, y2) = P, Q\n    if x1 == x2 and (y1 + y2) % p == 0:\n        return None\n    if P == Q:\n        lam = (3 * x1 * x1 + a) * pow(2 * y1, -1, p) % p\n    else:\n        lam = (y2 - y1) * pow(x2 - x1, -1, p) % p\n    x3 = (lam * lam - x1 - x2) % p\n    return (x3, (lam * (x1 - x3) - y1) % p)\n",
+   "hint": {
+    "en": "Check the special cases first: a `None` input returns the other point, and equal x with y1 + y2 = 0 mod p gives `None`. Then pick the tangent slope when P == Q and the chord slope otherwise.",
+    "es": "Revisa primero los casos especiales: una entrada `None` devuelve el otro punto, y x igual con y1 + y2 = 0 mod p da `None`. Después elige la pendiente de la tangente cuando P == Q y la de la cuerda en los demás casos."
+   },
+   "tests": [
+    [
+     "ec_add((3, 6), (80, 10), 2, 97)",
+     "(80, 87)"
+    ],
+    [
+     "ec_add((3, 6), (3, 6), 2, 97)",
+     "(80, 10)"
+    ],
+    [
+     "ec_add((3, 6), (3, 91), 2, 97)",
+     "None"
+    ],
+    [
+     "ec_add(None, (3, 6), 2, 97)",
+     "(3, 6)"
+    ],
+    [
+     "ec_add((0, 10), (3, 6), 2, 97)",
+     "(85, 71)"
+    ]
+   ]
+  },
+  {
+   "id": "cry-nonce-reuse",
+   "title": {
+    "en": "Recover a key from a reused nonce",
+    "es": "Recuperar una clave por un nonce reutilizado"
+   },
+   "prompt": {
+    "en": "Two Schnorr signatures were made with the same nonce k: s1 = k + e1*x mod q and s2 = k + e2*x mod q, with known challenges e1 and e2. Write `recover_key(q, e1, s1, e2, s2)` that returns the private key x.",
+    "es": "Dos firmas de Schnorr se hicieron con el mismo nonce k: s1 = k + e1*x mod q y s2 = k + e2*x mod q, con desafíos conocidos e1 y e2. Escribe `recover_key(q, e1, s1, e2, s2)` que devuelva la clave privada x."
+   },
+   "starter": "def recover_key(q, e1, s1, e2, s2):\n    # TODO: integer division is not division modulo q\n    return (s1 - s2) // (e1 - e2)\n",
+   "solution": "def recover_key(q, e1, s1, e2, s2):\n    return (s1 - s2) * pow(e1 - e2, -1, q) % q\n",
+   "hint": {
+    "en": "Subtracting the equations cancels k: s1 - s2 = (e1 - e2) x mod q. Multiply by the modular inverse `pow(e1 - e2, -1, q)` and reduce mod q.",
+    "es": "Restar las ecuaciones cancela k: s1 - s2 = (e1 - e2) x mod q. Multiplica por el inverso modular `pow(e1 - e2, -1, q)` y reduce mod q."
+   },
+   "tests": [
+    [
+     "recover_key(1019, 100, 311, 250, 695)",
+     "777"
+    ],
+    [
+     "recover_key(1019, 3, 915, 4, 920)",
+     "5"
+    ],
+    [
+     "recover_key(1019, 17, 697, 1018, 20)",
+     "1000"
+    ],
+    [
+     "recover_key(1019, 250, 695, 100, 311)",
+     "777"
+    ]
+   ]
+  },
+  {
+   "id": "cry-rsa-crt",
+   "title": {
+    "en": "RSA decryption with the CRT",
+    "es": "Descifrado RSA con el CRT"
+   },
+   "prompt": {
+    "en": "Write `crt_decrypt(c, p, q, d)` that decrypts with the Chinese remainder theorem: m1 = c^(d mod (p-1)) mod p, m2 = c^(d mod (q-1)) mod q, h = q^(-1) (m1 - m2) mod p, and return m2 + h*q. The result must equal c^d mod pq.",
+    "es": "Escribe `crt_decrypt(c, p, q, d)` que descifre con el teorema chino del resto: m1 = c^(d mod (p-1)) mod p, m2 = c^(d mod (q-1)) mod q, h = q^(-1) (m1 - m2) mod p, y devuelve m2 + h*q. El resultado debe ser igual a c^d mod pq."
+   },
+   "starter": "def crt_decrypt(c, p, q, d):\n    # TODO: this only computes the result modulo p\n    return pow(c, d % (p - 1), p)\n",
+   "solution": "def crt_decrypt(c, p, q, d):\n    m1 = pow(c, d % (p - 1), p)\n    m2 = pow(c, d % (q - 1), q)\n    h = pow(q, -1, p) * (m1 - m2) % p\n    return m2 + h * q\n",
+   "hint": {
+    "en": "Compute both half-size results, then Garner's recombination: h = q^(-1) (m1 - m2) mod p, with `pow(q, -1, p)`; Python's % already returns a non-negative value.",
+    "es": "Calcula ambos resultados de la mitad del tamaño y luego la recombinación de Garner: h = q^(-1) (m1 - m2) mod p, con `pow(q, -1, p)`; el % de Python ya devuelve un valor no negativo."
+   },
+   "tests": [
+    [
+     "crt_decrypt(2790, 61, 53, 413)",
+     "65"
+    ],
+    [
+     "crt_decrypt(48, 11, 13, 43)",
+     "9"
+    ],
+    [
+     "crt_decrypt(571714, 1009, 1013, 67121)",
+     "123456"
+    ],
+    [
+     "crt_decrypt(pow(3000, 17, 61 * 53), 61, 53, 413)",
+     "pow(pow(3000, 17, 61 * 53), 413, 61 * 53)"
+    ]
+   ]
+  }
+ ],
+ "cry-protocols": [
+  {
+   "id": "cry-shamir-reconstruct",
+   "title": {
+    "en": "Reconstruct a Shamir secret",
+    "es": "Reconstruir un secreto de Shamir"
+   },
+   "prompt": {
+    "en": "Write `reconstruct(shares, prime)` that recovers the secret f(0) from a list of `(x, y)` shares of a polynomial over the integers mod `prime`, using Lagrange interpolation at 0: f(0) = sum of y_j * prod over m != j of (0 - x_m) / (x_j - x_m), with division by modular inverse.",
+    "es": "Escribe `reconstruct(shares, prime)` que recupere el secreto f(0) a partir de una lista de partes `(x, y)` de un polinomio sobre los enteros módulo `prime`, usando interpolación de Lagrange en 0: f(0) = suma de y_j * producto sobre m != j de (0 - x_m) / (x_j - x_m), con la división hecha por inverso modular."
+   },
+   "starter": "def reconstruct(shares, prime):\n    # TODO: adding the y values is not interpolation\n    return sum(y for x, y in shares) % prime\n",
+   "solution": "def reconstruct(shares, prime):\n    secret = 0\n    for j, (xj, yj) in enumerate(shares):\n        num, den = 1, 1\n        for m, (xm, _) in enumerate(shares):\n            if m != j:\n                num = num * (-xm) % prime\n                den = den * (xj - xm) % prime\n        secret += yj * num * pow(den, -1, prime)\n    return secret % prime\n",
+   "hint": {
+    "en": "For each share j, build the Lagrange basis value at 0 as a numerator (product of -x_m) and a denominator (product of x_j - x_m), multiply y_j by num * pow(den, -1, prime) and add everything mod prime.",
+    "es": "Para cada parte j, arma el valor de la base de Lagrange en 0 como un numerador (producto de -x_m) y un denominador (producto de x_j - x_m), multiplica y_j por num * pow(den, -1, prime) y suma todo módulo prime."
+   },
+   "tests": [
+    [
+     "reconstruct([(1, 142), (2, 49), (3, 20)], 257)",
+     "42"
+    ],
+    [
+     "reconstruct([(2, 49), (4, 55), (5, 154)], 257)",
+     "42"
+    ],
+    [
+     "reconstruct([(1, 73), (3, 76)], 257)",
+     "200"
+    ],
+    [
+     "reconstruct([(1, 36), (2, 152), (4, 254), (6, 45)], 257)",
+     "7"
+    ],
+    [
+     "reconstruct([(1, 1015300332339549197), (3, 122876333686335879), (5, 2250615145227006902)], 2**61 - 1)",
+     "123456789"
+    ]
+   ]
+  },
+  {
+   "id": "cry-merkle-root",
+   "title": {
+    "en": "Compute a Merkle root",
+    "es": "Calcular una raíz de Merkle"
+   },
+   "prompt": {
+    "en": "Write `merkle_root(leaves)` for a list of `bytes` whose length is a power of two. Hash each leaf as SHA-256(b'\\x00' + leaf), then repeatedly replace each pair (left, right) by SHA-256(b'\\x01' + left + right) until one hash remains. Return it as a hex string.",
+    "es": "Escribe `merkle_root(leaves)` para una lista de `bytes` cuya longitud es una potencia de dos. Calcula el hash de cada hoja como SHA-256(b'\\x00' + hoja) y luego reemplaza repetidamente cada par (izquierda, derecha) por SHA-256(b'\\x01' + izquierda + derecha) hasta que quede un solo hash. Devuélvelo como cadena hexadecimal."
+   },
+   "starter": "import hashlib\n\ndef merkle_root(leaves):\n    # TODO: one flat hash of everything is not a tree (no proofs possible)\n    return hashlib.sha256(b''.join(leaves)).hexdigest()\n",
+   "solution": "import hashlib\n\ndef merkle_root(leaves):\n    level = [hashlib.sha256(b'\\x00' + x).digest() for x in leaves]\n    while len(level) > 1:\n        level = [hashlib.sha256(b'\\x01' + level[i] + level[i + 1]).digest()\n                 for i in range(0, len(level), 2)]\n    return level[0].hex()\n",
+   "hint": {
+    "en": "Keep a list for the current level; build the next level from pairs `level[i], level[i + 1]` for even i, and stop when one hash is left. Use `.digest()` while combining and `.hex()` only at the end.",
+    "es": "Guarda una lista con el nivel actual; arma el siguiente nivel con los pares `level[i], level[i + 1]` para i par y detente cuando quede un solo hash. Usa `.digest()` al combinar y `.hex()` solo al final."
+   },
+   "tests": [
+    [
+     "merkle_root([b'a'])",
+     "'022a6979e6dab7aa5ae4c3e5e45f7e977112a7e63593820dbec1ec738a24f93c'"
+    ],
+    [
+     "merkle_root([b'a', b'b'])",
+     "'b137985ff484fb600db93107c77b0365c80d78f5b429ded0fd97361d077999eb'"
+    ],
+    [
+     "merkle_root([b'a', b'b', b'c', b'd'])",
+     "'33376a3bd63e9993708a84ddfe6c28ae58b83505dd1fed711bd924ec5a6239f0'"
+    ],
+    [
+     "merkle_root([b'tx%d' % i for i in range(8)])",
+     "'807a99ec8905538b7cb3ae8a446b76b0696bd98b06aabaf5b5cf56475451229c'"
+    ]
+   ]
+  },
+  {
+   "id": "cry-pbkdf2",
+   "title": {
+    "en": "PBKDF2 by hand",
+    "es": "PBKDF2 a mano"
+   },
+   "prompt": {
+    "en": "Write `pbkdf2_sha256(pw, salt, iterations)` returning the first 32-byte block of PBKDF2-HMAC-SHA256 as hex: U1 = HMAC(pw, salt + (1).to_bytes(4, 'big')), U_i = HMAC(pw, U_(i-1)), and the result is U1 XOR U2 XOR ... XOR U_iterations. Use only `hmac` and `hashlib.sha256` (the result equals `hashlib.pbkdf2_hmac('sha256', pw, salt, iterations)`).",
+    "es": "Escribe `pbkdf2_sha256(pw, salt, iterations)` que devuelva en hexadecimal el primer bloque de 32 bytes de PBKDF2-HMAC-SHA256: U1 = HMAC(pw, salt + (1).to_bytes(4, 'big')), U_i = HMAC(pw, U_(i-1)), y el resultado es U1 XOR U2 XOR ... XOR U_iterations. Usa solo `hmac` y `hashlib.sha256` (el resultado es igual a `hashlib.pbkdf2_hmac('sha256', pw, salt, iterations)`)."
+   },
+   "starter": "import hashlib\nimport hmac\n\ndef pbkdf2_sha256(pw, salt, iterations):\n    # TODO: only U1; the iterations (the whole point) are missing\n    u = hmac.new(pw, salt + (1).to_bytes(4, 'big'), hashlib.sha256).digest()\n    return u.hex()\n",
+   "solution": "import hashlib\nimport hmac\n\ndef pbkdf2_sha256(pw, salt, iterations):\n    u = hmac.new(pw, salt + (1).to_bytes(4, 'big'), hashlib.sha256).digest()\n    out = bytearray(u)\n    for _ in range(iterations - 1):\n        u = hmac.new(pw, u, hashlib.sha256).digest()\n        out = bytearray(x ^ y for x, y in zip(out, u))\n    return bytes(out).hex()\n",
+   "hint": {
+    "en": "Keep the latest U and a running XOR. Loop `iterations - 1` more times: U = HMAC(pw, U), then XOR it into the accumulator byte by byte.",
+    "es": "Guarda el último U y un XOR acumulado. Repite `iterations - 1` veces más: U = HMAC(pw, U), y luego combínalo con XOR en el acumulador byte por byte."
+   },
+   "tests": [
+    [
+     "pbkdf2_sha256(b'passwd', b'salt', 1)",
+     "'55ac046e56e3089fec1691c22544b605f94185216dde0465e68b9d57c20dacbc'"
+    ],
+    [
+     "pbkdf2_sha256(b'password', b'salt', 2)",
+     "'ae4d0c95af6b46d32d0adff928f06dd02a303f8ef3c251dfd6e2d85a95474c43'"
+    ],
+    [
+     "pbkdf2_sha256(b'hunter2', b'NaCl', 1000)",
+     "'1ea4bde72df884b5633aedd11c24ae57fe57cbe2e2fd28b9bfb76229dc75b0a2'"
+    ],
+    [
+     "pbkdf2_sha256(b'correct horse', b'salt1234', 500)",
+     "'73deb152ce011e226078634c97ef45260f75877a2b3a81c2b628ea0cc6f0d5b8'"
+    ]
+   ]
+  },
+  {
+   "id": "cry-schnorr-verify",
+   "title": {
+    "en": "Verify a Schnorr identification round",
+    "es": "Verificar una ronda de identificación de Schnorr"
+   },
+   "prompt": {
+    "en": "In Schnorr identification the prover sends t, the verifier picks c, and the prover answers s. Write `accept(p, g, y, t, c, s)` that returns `True` exactly when g^s = t * y^c (mod p). (Tests use the classroom group p = 23, g = 4 of order 11, with public key y = 8.)",
+    "es": "En la identificación de Schnorr el probador envía t, el verificador elige c y el probador responde s. Escribe `accept(p, g, y, t, c, s)` que devuelva `True` exactamente cuando g^s = t * y^c (mod p). (Las pruebas usan el grupo de clase p = 23, g = 4 de orden 11, con clave pública y = 8.)"
+   },
+   "starter": "def accept(p, g, y, t, c, s):\n    # TODO: exponents multiply, they do not add; and everything is mod p\n    return pow(g, s, p) == (t + y * c) % p\n",
+   "solution": "def accept(p, g, y, t, c, s):\n    return pow(g, s, p) == t * pow(y, c, p) % p\n",
+   "hint": {
+    "en": "Compute both sides with modular exponentiation: `pow(g, s, p)` and `t * pow(y, c, p) % p`.",
+    "es": "Calcula ambos lados con exponenciación modular: `pow(g, s, p)` y `t * pow(y, c, p) % p`."
+   },
+   "tests": [
+    [
+     "accept(23, 4, 8, 18, 5, 5)",
+     "True"
+    ],
+    [
+     "accept(23, 4, 8, 13, 2, 1)",
+     "True"
+    ],
+    [
+     "accept(23, 4, 8, 4, 10, 5)",
+     "True"
+    ],
+    [
+     "accept(23, 4, 8, 18, 5, 6)",
+     "False"
+    ],
+    [
+     "accept(23, 4, 8, 13, 3, 1)",
+     "False"
+    ]
+   ]
+  }
  ]
 }

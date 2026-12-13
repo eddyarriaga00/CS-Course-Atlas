@@ -274,6 +274,12 @@
    "type": "video",
    "title": "6. Multicore Programming",
    "channel": "MIT OpenCourseWare"
+  },
+  "cryptography": {
+   "id": "2aHkqB2-46k",
+   "type": "video",
+   "title": "Lecture 1: Introduction to Cryptography by Christof Paar",
+   "channel": "Introduction to Cryptography by Christof Paar"
   }
  },
  "modules": {
@@ -8394,6 +8400,148 @@
      "type": "video",
      "title": "Nathaniel J. Smith - Trio: Async concurrency for mere mortals - PyCon 2018",
      "channel": "PyCon 2018"
+    }
+   }
+  },
+  "cry-foundations": {
+   "series": {
+    "id": "PL3boZvi-wmN6r4HUGUpRSk5uhEcTNfjSS",
+    "type": "playlist",
+    "title": "Introduction to Cryptography Lectures",
+    "channel": "Introduction to Cryptography by Christof Paar"
+   },
+   "topics": {
+    "Security Goals and Kerckhoffs's Principle": {
+     "id": "lkWNooQ6oaM",
+     "type": "video",
+     "title": "[Cryptography1, Video 2] Definitions, Kerckhoff's Principle",
+     "channel": "CS 161 (Computer Security) at UC Berkeley"
+    },
+    "One-Time Pad and Perfect Secrecy": {
+     "id": "FlIG3TvQCBQ",
+     "type": "video",
+     "title": "The one-time pad | Journey into cryptography | Computer Science | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "Computational and Semantic Security": {
+     "id": "oTq9i_ahWFw",
+     "type": "video",
+     "title": "[Cryptography1, Video 7] IND-CPA Security Game",
+     "channel": "CS 161 (Computer Security) at UC Berkeley"
+    },
+    "Block Ciphers and PRPs": {
+     "id": "DLjzI5dX8jc",
+     "type": "video",
+     "title": "Almost All Web Encryption Works Like This (SP Networks) - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Modes of Operation": {
+     "id": "Rk0NIQfEXBA",
+     "type": "video",
+     "title": "Modes of Operation - Computerphile",
+     "channel": "Computerphile"
+    }
+   }
+  },
+  "cry-integrity": {
+   "topics": {
+    "Cryptographic Hash Functions": {
+     "id": "jsraR-el8_o",
+     "type": "video",
+     "title": "Hash Collisions & The Birthday Paradox - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Merkle-Damgård and Length Extension": {
+     "id": "gOIBUe1fjX0",
+     "type": "video",
+     "title": "SHA2 Fatal Flaw? (Hash Length Extension Attack) - Computerphile",
+     "channel": "Computerphile"
+    },
+    "MACs and HMAC": {
+     "id": "wlSG3pEiQdc",
+     "type": "video",
+     "title": "Securing Stream Ciphers (HMAC) - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Authenticated Encryption": {
+     "id": "-fpVv_T4xwA",
+     "type": "video",
+     "title": "AES GCM (Advanced Encryption Standard in Galois Counter Mode) - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Padding Oracle Attacks": {
+     "id": "8Tr2aj6JETg",
+     "type": "video",
+     "title": "Animated Padding Oracle Attack",
+     "channel": "Pastie's Bin"
+    }
+   }
+  },
+  "cry-public-key": {
+   "topics": {
+    "Groups and Discrete Logarithms": {
+     "id": "bjWOG50PfdI",
+     "type": "video",
+     "title": "Discrete Logarithm Problem",
+     "channel": "Art of the Problem"
+    },
+    "Diffie-Hellman Key Exchange": {
+     "id": "NmM9HA2MQGI",
+     "type": "video",
+     "title": "Secret Key Exchange (Diffie-Hellman) - Computerphile",
+     "channel": "Computerphile"
+    },
+    "RSA Done Properly": {
+     "id": "QSlWzKNbKrU",
+     "type": "video",
+     "title": "Lecture 12: The RSA Cryptosystem and Efficient Exponentiation by Christof Paar",
+     "channel": "Introduction to Cryptography by Christof Paar"
+    },
+    "Digital Signatures": {
+     "id": "s22eJ1eVLTU",
+     "type": "video",
+     "title": "What are Digital Signatures? - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Elliptic-Curve Cryptography": {
+     "id": "NF1pwjL9-DE",
+     "type": "video",
+     "title": "Elliptic Curves - Computerphile",
+     "channel": "Computerphile"
+    }
+   }
+  },
+  "cry-protocols": {
+   "topics": {
+    "TLS 1.3 Handshake": {
+     "id": "86cQJ0MMses",
+     "type": "video",
+     "title": "TLS Handshake Explained - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Password Hashing and Key Derivation": {
+     "id": "8ZtInClXe1Q",
+     "type": "video",
+     "title": "How NOT to Store Passwords! - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Secret Sharing and Merkle Trees": {
+     "id": "iFY5SyY3IMQ",
+     "type": "video",
+     "title": "Secret Sharing Explained Visually",
+     "channel": "Art of the Problem"
+    },
+    "Commitments and Zero-Knowledge Proofs": {
+     "id": "HUs1bH85X9I",
+     "type": "video",
+     "title": "Zero Knowledge Proofs - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Post-Quantum and Common Failures": {
+     "id": "_MoRcYLN-7U",
+     "type": "video",
+     "title": "Post Quantum Cryptography - Computerphile",
+     "channel": "Computerphile"
     }
    }
   }

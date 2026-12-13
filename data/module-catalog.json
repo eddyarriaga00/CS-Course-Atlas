@@ -43,7 +43,8 @@
   "embedded-systems",
   "algorithms",
   "database-systems",
-  "parallel-programming"
+  "parallel-programming",
+  "cryptography"
  ],
  "sequence": [
   "python-first-programs",
@@ -251,7 +252,11 @@
   "par-foundations",
   "par-shared-memory",
   "par-patterns",
-  "par-concurrency-models"
+  "par-concurrency-models",
+  "cry-foundations",
+  "cry-integrity",
+  "cry-public-key",
+  "cry-protocols"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -459,7 +464,11 @@
   "par-foundations": "parallel-programming",
   "par-shared-memory": "parallel-programming",
   "par-patterns": "parallel-programming",
-  "par-concurrency-models": "parallel-programming"
+  "par-concurrency-models": "parallel-programming",
+  "cry-foundations": "cryptography",
+  "cry-integrity": "cryptography",
+  "cry-public-key": "cryptography",
+  "cry-protocols": "cryptography"
  },
  "modules": [
   {
@@ -3957,6 +3966,74 @@
    "es": {
     "title": "Modelos de concurrencia y corrección",
     "description": "Formas de escribir programas concurrentes sin compartir memoria mutable, y formas de saber que son correctos: actores con buzones y supervisión, canales CSP con planificación al estilo de las goroutines, búferes y detección de interbloqueos, async/await sobre un ciclo de eventos con reloj virtual, comprobación de linealizabilidad, detección de condiciones de carrera con relojes vectoriales y pruebas de simulación determinista, y principios de diseño como la inmutabilidad, la transferencia de propiedad y la concurrencia estructurada."
+   }
+  },
+  {
+   "id": "cry-foundations",
+   "title": "Foundations and Symmetric Encryption",
+   "description": "What it means for encryption to be secure and how modern symmetric ciphers achieve it: security goals, threat models and Kerckhoffs's principle, the one-time pad, perfect secrecy and why key reuse destroys it, computational and semantic security as games with an advantage, block ciphers as pseudorandom permutations with a toy substitution-permutation network and an AES overview, and modes of operation (the ECB penguin, CBC, CTR and nonce reuse), all implemented in standard-library Python.",
+   "difficulty": "advanced",
+   "topics": [
+    "Security Goals and Kerckhoffs's Principle",
+    "One-Time Pad and Perfect Secrecy",
+    "Computational and Semantic Security",
+    "Block Ciphers and PRPs",
+    "Modes of Operation"
+   ],
+   "es": {
+    "title": "Fundamentos y cifrado simétrico",
+    "description": "Qué significa que un cifrado sea seguro y cómo lo logran los cifrados simétricos modernos: objetivos de seguridad, modelos de amenaza y el principio de Kerckhoffs, la libreta de un solo uso, el secreto perfecto y por qué reutilizar la clave lo destruye, la seguridad computacional y semántica como juegos con una ventaja, los cifrados por bloques como permutaciones pseudoaleatorias con una red de sustitución-permutación de juguete y un panorama de AES, y los modos de operación (el pingüino de ECB, CBC, CTR y la reutilización de nonces), todo implementado en Python con la biblioteca estándar."
+   }
+  },
+  {
+   "id": "cry-integrity",
+   "title": "Hashing, MACs and Authenticated Encryption",
+   "description": "How cryptography detects tampering: hash functions and their preimage and collision resistance with the birthday bound measured on truncated SHA-256, the Merkle-Damgård construction and the length-extension attack on H(key || message), MACs and HMAC with constant-time verification, authenticated encryption (Encrypt-then-MAC, AES-GCM and ChaCha20-Poly1305) and why encryption without authentication falls to bit flipping and padding-oracle attacks, all in standard-library Python.",
+   "difficulty": "advanced",
+   "topics": [
+    "Cryptographic Hash Functions",
+    "Merkle-Damgård and Length Extension",
+    "MACs and HMAC",
+    "Authenticated Encryption",
+    "Padding Oracle Attacks"
+   ],
+   "es": {
+    "title": "Hashes, MAC y cifrado autenticado",
+    "description": "Cómo detecta la criptografía las manipulaciones: funciones hash y su resistencia a preimágenes y a colisiones, con la cota del cumpleaños medida sobre SHA-256 truncado, la construcción de Merkle-Damgård y el ataque de extensión de longitud contra H(clave || mensaje), los MAC y HMAC con verificación en tiempo constante, el cifrado autenticado (Encrypt-then-MAC, AES-GCM y ChaCha20-Poly1305) y por qué el cifrado sin autenticación cae ante la inversión de bits y los ataques de oráculo de relleno, todo en Python con la biblioteca estándar."
+   }
+  },
+  {
+   "id": "cry-public-key",
+   "title": "Public-Key Cryptography",
+   "description": "Cryptography without a shared secret: cyclic groups, generators, prime-order subgroups and the hardness of discrete logarithms (brute force versus baby-step giant-step), Diffie-Hellman key exchange with public-value validation and the man-in-the-middle attack, RSA done properly (key generation, CRT, why textbook RSA is deterministic and malleable, the OAEP idea), digital signatures (Schnorr, nonce-reuse key recovery, RSA-PSS) and elliptic-curve cryptography on a toy curve with point addition, scalar multiplication and ECDH, all with Python integers.",
+   "difficulty": "advanced",
+   "topics": [
+    "Groups and Discrete Logarithms",
+    "Diffie-Hellman Key Exchange",
+    "RSA Done Properly",
+    "Digital Signatures",
+    "Elliptic-Curve Cryptography"
+   ],
+   "es": {
+    "title": "Criptografía de clave pública",
+    "description": "Criptografía sin un secreto compartido: grupos cíclicos, generadores, subgrupos de orden primo y la dificultad de los logaritmos discretos (fuerza bruta frente a paso de bebé, paso de gigante), el intercambio de claves de Diffie-Hellman con validación de los valores públicos y el ataque de intermediario, RSA bien hecho (generación de claves, CRT, por qué RSA de libro de texto es determinista y maleable, la idea de OAEP), firmas digitales (Schnorr, recuperación de la clave por reutilización del nonce, RSA-PSS) y criptografía de curvas elípticas sobre una curva de juguete con suma de puntos, multiplicación escalar y ECDH, todo con enteros de Python."
+   }
+  },
+  {
+   "id": "cry-protocols",
+   "title": "Protocols and Real-World Crypto",
+   "description": "How primitives combine into systems people rely on, and how those systems fail: a simulated TLS 1.3 handshake with the real HKDF key schedule, password hashing and key derivation (salts, PBKDF2, scrypt and Argon2id), Shamir secret sharing and Merkle trees for distributing trust, hash and Pedersen commitments with the Schnorr zero-knowledge identification protocol, and post-quantum cryptography (a toy LWE scheme) alongside the classic real-world failures of bad randomness, side channels and nonce reuse.",
+   "difficulty": "advanced",
+   "topics": [
+    "TLS 1.3 Handshake",
+    "Password Hashing and Key Derivation",
+    "Secret Sharing and Merkle Trees",
+    "Commitments and Zero-Knowledge Proofs",
+    "Post-Quantum and Common Failures"
+   ],
+   "es": {
+    "title": "Protocolos y criptografía en el mundo real",
+    "description": "Cómo se combinan las primitivas en sistemas de los que depende la gente, y cómo fallan esos sistemas: un saludo de TLS 1.3 simulado con el calendario de claves HKDF real, hash de contraseñas y derivación de claves (sales, PBKDF2, scrypt y Argon2id), el secreto compartido de Shamir y los árboles de Merkle para repartir la confianza, compromisos con hash y de Pedersen con el protocolo de identificación de conocimiento cero de Schnorr, y la criptografía poscuántica (un esquema LWE de juguete) junto a las fallas clásicas del mundo real: mala aleatoriedad, canales laterales y reutilización de nonces."
    }
   }
  ]
