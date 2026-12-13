@@ -33,7 +33,8 @@
   "oop-design",
   "programming-languages",
   "systems-programming",
-  "hci"
+  "hci",
+  "ethics"
  ],
  "sequence": [
   "python-first-programs",
@@ -199,7 +200,11 @@
   "hci-foundations",
   "hci-design",
   "hci-accessibility",
-  "hci-research"
+  "hci-research",
+  "eth-foundations",
+  "eth-privacy",
+  "eth-ai-fairness",
+  "eth-society"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -365,7 +370,11 @@
   "hci-foundations": "hci",
   "hci-design": "hci",
   "hci-accessibility": "hci",
-  "hci-research": "hci"
+  "hci-research": "hci",
+  "eth-foundations": "ethics",
+  "eth-privacy": "ethics",
+  "eth-ai-fairness": "ethics",
+  "eth-society": "ethics"
  },
  "modules": [
   {
@@ -3149,6 +3158,74 @@
    "es": {
     "title": "Investigación, prototipos y pruebas",
     "description": "El lado de la evidencia en el diseño: investigación de usuarios con entrevistas, encuestas y personas, arquitectura de la información con clasificación de tarjetas y un mapa del sitio, prototipos del papel al wireframe y al interactivo, pruebas de usabilidad con tareas, pensamiento en voz alta, tasa de éxito, tiempo por tarea y SUS, y la ética de los patrones oscuros."
+   }
+  },
+  {
+   "id": "eth-foundations",
+   "title": "Thinking Ethically About Technology",
+   "description": "Why ethics is part of a programmer's job: real failures such as Therac-25, the 737 MAX and the Volkswagen defeat device, four ethical frameworks compared on one case, the ACM and IEEE codes, stakeholder and harm analysis, and a step-by-step process for making and defending a decision.",
+   "difficulty": "beginner",
+   "topics": [
+    "Why Ethics Matters in Computing",
+    "Ethical Frameworks",
+    "Professional Codes of Conduct",
+    "Stakeholders and Harms",
+    "A Decision-Making Process"
+   ],
+   "es": {
+    "title": "Pensar éticamente sobre la tecnología",
+    "description": "Por qué la ética es parte del trabajo de quien programa: fallas reales como el Therac-25, el 737 MAX y el dispositivo de manipulación de Volkswagen, cuatro marcos éticos comparados en un mismo caso, los códigos de la ACM y el IEEE, el análisis de partes interesadas y daños, y un proceso paso a paso para tomar y defender una decisión."
+   }
+  },
+  {
+   "id": "eth-privacy",
+   "title": "Privacy and Data",
+   "description": "What privacy is and why it matters (contextual integrity), how data is collected and when consent is real, why removing names is not anonymisation, k-anonymity and re-identification by joining datasets, privacy-enhancing techniques such as data minimisation, pseudonymisation and differential privacy, and an accurate overview of GDPR, CCPA and HIPAA.",
+   "difficulty": "beginner",
+   "topics": [
+    "What Privacy Is",
+    "Data Collection and Consent",
+    "Anonymisation and Re-identification",
+    "Privacy-Enhancing Techniques",
+    "Privacy Laws and Rights"
+   ],
+   "es": {
+    "title": "Privacidad y datos",
+    "description": "Qué es la privacidad y por qué importa (integridad contextual), cómo se recopilan los datos y cuándo el consentimiento es real, por qué quitar los nombres no es anonimizar, k-anonimato y reidentificación al cruzar conjuntos de datos, técnicas que protegen la privacidad como la minimización de datos, la seudonimización y la privacidad diferencial, y un panorama preciso del RGPD, la CCPA y la HIPAA."
+   }
+  },
+  {
+   "id": "eth-ai-fairness",
+   "title": "Algorithms, AI and Fairness",
+   "description": "How bias gets into automated decisions through data, labels, proxies and feedback loops, how to audit a model with demographic parity and equal opportunity and why fairness metrics can conflict (the COMPAS debate), transparency and explanations, who is accountable when automation fails, and a balanced look at generative AI: copyright, misinformation and deepfakes.",
+   "difficulty": "beginner",
+   "topics": [
+    "How Bias Enters Systems",
+    "Fairness Metrics and Trade-offs",
+    "Transparency and Explainability",
+    "Automation and Accountability",
+    "Generative AI Issues"
+   ],
+   "es": {
+    "title": "Algoritmos, IA y equidad",
+    "description": "Cómo entra el sesgo en las decisiones automatizadas a través de los datos, las etiquetas, las variables sustitutas y los ciclos de retroalimentación, cómo auditar un modelo con paridad demográfica e igualdad de oportunidades y por qué las métricas de equidad pueden chocar (el debate de COMPAS), la transparencia y las explicaciones, quién responde cuando la automatización falla, y una mirada equilibrada a la IA generativa: derechos de autor, desinformación y deepfakes."
+   }
+  },
+  {
+   "id": "eth-society",
+   "title": "Software and Society",
+   "description": "The wider responsibilities of building software: safety-critical systems and what Therac-25 and the 737 MAX teach, security duties and coordinated vulnerability disclosure, copyright, patents and open-source licences, the energy cost of computing, accessibility and the digital divide, and work, automation, whistleblowing and speaking up.",
+   "difficulty": "beginner",
+   "topics": [
+    "Safety-Critical Software",
+    "Security and Responsible Disclosure",
+    "Intellectual Property and Open Source",
+    "Sustainability and Inclusion",
+    "Work, Automation and Speaking Up"
+   ],
+   "es": {
+    "title": "Software y sociedad",
+    "description": "Las responsabilidades más amplias de construir software: los sistemas críticos para la seguridad y lo que enseñan el Therac-25 y el 737 MAX, los deberes de seguridad informática y la divulgación coordinada de vulnerabilidades, los derechos de autor, las patentes y las licencias de código abierto, el costo energético de la computación, la accesibilidad y la brecha digital, y el trabajo, la automatización, la denuncia de irregularidades y alzar la voz."
    }
   }
  ]

@@ -214,6 +214,12 @@
    "type": "video",
    "title": "Design Thinking 101",
    "channel": "NNgroup"
+  },
+  "ethics": {
+   "id": "bvVeBMEGEuQ",
+   "type": "video",
+   "title": "CS50 2020 - Ethics",
+   "channel": "CS50"
   }
  },
  "modules": {
@@ -6884,6 +6890,142 @@
      "type": "video",
      "title": "What Makes a Dark UI Pattern?",
      "channel": "NNgroup"
+    }
+   }
+  },
+  "eth-foundations": {
+   "topics": {
+    "Why Ethics Matters in Computing": {
+     "id": "hSSmmlridUM",
+     "type": "video",
+     "title": "Machine intelligence makes human morals more important | Zeynep Tufekci",
+     "channel": "TED"
+    },
+    "Ethical Frameworks": {
+     "id": "-a739VjqdSI",
+     "type": "video",
+     "title": "Utilitarianism: Crash Course Philosophy #36",
+     "channel": "CrashCourse"
+    },
+    "Professional Codes of Conduct": {
+     "id": "OgZq59CVjTA",
+     "type": "video",
+     "title": "Software Engineering Ethics Explained - IEEE CS:ACM Code of Ethics",
+     "channel": "The Programming Professor"
+    },
+    "Stakeholders and Harms": {
+     "id": "H2tuKiiznsY",
+     "type": "video",
+     "title": "The real reason Boeing's new plane crashed twice",
+     "channel": "Vox"
+    },
+    "A Decision-Making Process": {
+     "id": "yoFpng7vhJY",
+     "type": "video",
+     "title": "Ethical Reasoning for Computer Scientists",
+     "channel": "Harvard - Office of the VPAL"
+    }
+   }
+  },
+  "eth-privacy": {
+   "topics": {
+    "What Privacy Is": {
+     "id": "pcSlowAhvUk",
+     "type": "video",
+     "title": "Glenn Greenwald: Why privacy matters",
+     "channel": "TED"
+    },
+    "Data Collection and Consent": {
+     "id": "VDR8qGmyEQg",
+     "type": "video",
+     "title": "Facebook's Cambridge Analytica data scandal, explained",
+     "channel": "The Verge"
+    },
+    "Anonymisation and Re-identification": {
+     "id": "puQvpyf0W-M",
+     "type": "video",
+     "title": "The Anonymisation Problem - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Privacy-Enhancing Techniques": {
+     "id": "pT19VwBAqKA",
+     "type": "video",
+     "title": "Protecting Privacy with MATH (Collab with the Census)",
+     "channel": "minutephysics"
+    },
+    "Privacy Laws and Rights": {
+     "id": "j6wwBqfSk-o",
+     "type": "video",
+     "title": "GDPR: What Is It and How Might It Affect You?",
+     "channel": "The Wall Street Journal"
+    }
+   }
+  },
+  "eth-ai-fairness": {
+   "topics": {
+    "How Bias Enters Systems": {
+     "id": "UG_X_7g63rY",
+     "type": "video",
+     "title": "How I'm fighting bias in algorithms | Joy Buolamwini",
+     "channel": "TED"
+    },
+    "Fairness Metrics and Trade-offs": {
+     "id": "gV0_raKR2UQ",
+     "type": "video",
+     "title": "Algorithmic Bias and Fairness: Crash Course AI #18",
+     "channel": "CrashCourse"
+    },
+    "Transparency and Explainability": {
+     "id": "_2u_eHHzRto",
+     "type": "video",
+     "title": "The era of blind faith in big data must end | Cathy O'Neil",
+     "channel": "TED"
+    },
+    "Automation and Accountability": {
+     "id": "ZMsSc_utZ40",
+     "type": "video",
+     "title": "How AI Could Reinforce Biases In The Criminal Justice System",
+     "channel": "CNBC"
+    },
+    "Generative AI Issues": {
+     "id": "pg5WtBjox-Y",
+     "type": "video",
+     "title": "How deepfakes undermine truth and threaten democracy | Danielle Citron",
+     "channel": "TED"
+    }
+   }
+  },
+  "eth-society": {
+   "topics": {
+    "Safety-Critical Software": {
+     "id": "Ap0orGCiou8",
+     "type": "video",
+     "title": "History's Worst Software Error",
+     "channel": "Kyle Hill"
+    },
+    "Security and Responsible Disclosure": {
+     "id": "_6Qbslgpw8U",
+     "type": "video",
+     "title": "How the Massive Equifax Data Breach Happened",
+     "channel": "SciShow"
+    },
+    "Intellectual Property and Open Source": {
+     "id": "UMIG4KnM8xw",
+     "type": "video",
+     "title": "Free and Open Source software licenses explained",
+     "channel": "The Linux Experiment"
+    },
+    "Sustainability and Inclusion": {
+     "id": "QWPWgaDqbZI",
+     "type": "video",
+     "title": "The Internet's Accessibility Problem — and How To Fix It | Clive Loseby | TED",
+     "channel": "TED"
+    },
+    "Work, Automation and Speaking Up": {
+     "id": "CQ4irwe3ZDk",
+     "type": "video",
+     "title": "Volkswagen's diesel scandal, explained",
+     "channel": "The Verge"
     }
    }
   }

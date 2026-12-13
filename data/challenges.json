@@ -19591,5 +19591,581 @@
     }
    ]
   }
+ ],
+ "eth-foundations": [
+  {
+   "id": "eth-count-harm-levels",
+   "title": {
+    "en": "Count stakeholders by harm level",
+    "es": "Contar partes interesadas por nivel de daño"
+   },
+   "prompt": {
+    "en": "Write `count_by_harm(stakeholders)` where each stakeholder is a tuple `(name, severity)` with severity from 0 to 5. Classify severity 4-5 as `\"high\"`, 2-3 as `\"medium\"`, 1 as `\"low\"` and 0 as `\"none\"`. Return a dict with all four keys (even when the count is 0).",
+    "es": "Escribe `count_by_harm(stakeholders)` donde cada parte interesada es una tupla `(name, severity)` con gravedad de 0 a 5. Clasifica la gravedad 4-5 como `\"high\"`, 2-3 como `\"medium\"`, 1 como `\"low\"` y 0 como `\"none\"`. Devuelve un diccionario con las cuatro claves (aunque el conteo sea 0)."
+   },
+   "starter": "def count_by_harm(stakeholders):\n    # TODO: every stakeholder is counted as high\n    return {\"high\": len(stakeholders), \"medium\": 0, \"low\": 0, \"none\": 0}\n",
+   "solution": "def count_by_harm(stakeholders):\n    counts = {\"high\": 0, \"medium\": 0, \"low\": 0, \"none\": 0}\n    for _, sev in stakeholders:\n        if sev >= 4:\n            counts[\"high\"] += 1\n        elif sev >= 2:\n            counts[\"medium\"] += 1\n        elif sev == 1:\n            counts[\"low\"] += 1\n        else:\n            counts[\"none\"] += 1\n    return counts\n",
+   "hint": {
+    "en": "Start from a dict with the four keys set to 0, then use `if / elif` from the highest level down.",
+    "es": "Empieza con un diccionario con las cuatro claves en 0 y luego usa `if / elif` del nivel más alto hacia abajo."
+   },
+   "tests": [
+    [
+     "count_by_harm([('a', 5), ('b', 2), ('c', 1), ('d', 0)])",
+     "{'high': 1, 'medium': 1, 'low': 1, 'none': 1}"
+    ],
+    [
+     "count_by_harm([('a', 4), ('b', 4), ('c', 3)])",
+     "{'high': 2, 'medium': 1, 'low': 0, 'none': 0}"
+    ],
+    [
+     "count_by_harm([])",
+     "{'high': 0, 'medium': 0, 'low': 0, 'none': 0}"
+    ],
+    [
+     "count_by_harm([('x', 0), ('y', 1)])",
+     "{'high': 0, 'medium': 0, 'low': 1, 'none': 1}"
+    ]
+   ]
+  },
+  {
+   "id": "eth-rank-risks",
+   "title": {
+    "en": "Rank harms by risk",
+    "es": "Ordenar daños por riesgo"
+   },
+   "prompt": {
+    "en": "Write `rank_risks(harms)` where each harm is `(name, severity, likelihood)`. Return the list of names sorted by `severity * likelihood` from highest to lowest; break ties alphabetically by name.",
+    "es": "Escribe `rank_risks(harms)` donde cada daño es `(name, severity, likelihood)`. Devuelve la lista de nombres ordenada por `severity * likelihood` de mayor a menor; desempata alfabéticamente por nombre."
+   },
+   "starter": "def rank_risks(harms):\n    # TODO: sorts by severity only\n    return [h[0] for h in sorted(harms, key=lambda h: -h[1])]\n",
+   "solution": "def rank_risks(harms):\n    ordered = sorted(harms, key=lambda h: (-h[1] * h[2], h[0]))\n    return [h[0] for h in ordered]\n",
+   "hint": {
+    "en": "Use a sort key that is a tuple: the negative product first, then the name.",
+    "es": "Usa una clave de ordenamiento que sea una tupla: primero el producto negativo y luego el nombre."
+   },
+   "tests": [
+    [
+     "rank_risks([('leak', 4, 2), ('lockout', 4, 3), ('delay', 1, 4)])",
+     "['lockout', 'leak', 'delay']"
+    ],
+    [
+     "rank_risks([('b', 2, 3), ('a', 3, 2), ('c', 5, 1)])",
+     "['a', 'b', 'c']"
+    ],
+    [
+     "rank_risks([('x', 5, 1), ('y', 1, 4)])",
+     "['x', 'y']"
+    ],
+    [
+     "rank_risks([])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "eth-utilitarian-choice",
+   "title": {
+    "en": "The utilitarian choice",
+    "es": "La elección utilitarista"
+   },
+   "prompt": {
+    "en": "Write `best_option(options)` where `options` maps an option name to a list of utilities (one number per affected person, negative for harm). Return the name with the greatest total utility. If several tie, return the alphabetically first name.",
+    "es": "Escribe `best_option(options)` donde `options` asocia el nombre de cada opción con una lista de utilidades (un número por persona afectada, negativo si hay daño). Devuelve el nombre con mayor utilidad total. Si varios empatan, devuelve el primero en orden alfabético."
+   },
+   "starter": "def best_option(options):\n    # TODO: picks the option that helps the single happiest person\n    return max(options, key=lambda n: max(options[n]))\n",
+   "solution": "def best_option(options):\n    return min(options, key=lambda n: (-sum(options[n]), n))\n",
+   "hint": {
+    "en": "`min` with the key `(-sum(values), name)` gives the largest sum and, among ties, the first name.",
+    "es": "`min` con la clave `(-sum(values), name)` da la mayor suma y, entre empates, el primer nombre."
+   },
+   "tests": [
+    [
+     "best_option({'ship': [3, 2, -3], 'warn': [1, 2, 0], 'delay': [-2, 0, 1]})",
+     "'warn'"
+    ],
+    [
+     "best_option({'a': [5, -10], 'b': [1, 1]})",
+     "'b'"
+    ],
+    [
+     "best_option({'z': [2, 2], 'y': [1, 3]})",
+     "'y'"
+    ],
+    [
+     "best_option({'only': [-1]})",
+     "'only'"
+    ]
+   ]
+  },
+  {
+   "id": "eth-veto-then-score",
+   "title": {
+    "en": "Veto first, then score",
+    "es": "Primero el veto, después el puntaje"
+   },
+   "prompt": {
+    "en": "Write `choose(options)` where each option is a dict with keys `\"name\"`, `\"score\"` and `\"violates\"` (a bool). Ignore every option that violates a hard constraint, then return the name of the highest-scoring remaining option. If every option violates, return `None`. Assume no ties.",
+    "es": "Escribe `choose(options)` donde cada opción es un diccionario con las claves `\"name\"`, `\"score\"` y `\"violates\"` (un booleano). Ignora toda opción que viole una restricción firme y devuelve el nombre de la opción restante con mayor puntaje. Si todas violan alguna, devuelve `None`. Supón que no hay empates."
+   },
+   "starter": "def choose(options):\n    # TODO: forgets the veto\n    return max(options, key=lambda o: o['score'])['name']\n",
+   "solution": "def choose(options):\n    allowed = [o for o in options if not o['violates']]\n    if not allowed:\n        return None\n    return max(allowed, key=lambda o: o['score'])['name']\n",
+   "hint": {
+    "en": "Filter with a list comprehension first, check whether the list is empty, then use `max` with a key.",
+    "es": "Filtra primero con una comprensión de listas, revisa si la lista quedó vacía y luego usa `max` con una clave."
+   },
+   "tests": [
+    [
+     "choose([{'name': 'forever', 'score': 13, 'violates': True}, {'name': '30 days', 'score': 20, 'violates': False}, {'name': 'none', 'score': 9, 'violates': False}])",
+     "'30 days'"
+    ],
+    [
+     "choose([{'name': 'a', 'score': 99, 'violates': True}, {'name': 'b', 'score': 1, 'violates': False}])",
+     "'b'"
+    ],
+    [
+     "choose([{'name': 'a', 'score': 5, 'violates': True}])",
+     "None"
+    ],
+    [
+     "choose([{'name': 'x', 'score': 3, 'violates': False}, {'name': 'y', 'score': 4, 'violates': False}])",
+     "'y'"
+    ]
+   ]
+  }
+ ],
+ "eth-privacy": [
+  {
+   "id": "eth-k-anonymity",
+   "title": {
+    "en": "Compute k-anonymity",
+    "es": "Calcular el k-anonimato"
+   },
+   "prompt": {
+    "en": "Write `k_anonymity(rows, qi)` where `rows` is a list of dicts and `qi` is a list of quasi-identifier column names. Return the size of the smallest group of rows that share the same values in all `qi` columns. Return `0` for an empty table.",
+    "es": "Escribe `k_anonymity(rows, qi)` donde `rows` es una lista de diccionarios y `qi` es una lista de nombres de columnas cuasi-identificadoras. Devuelve el tamaño del grupo más pequeño de filas que comparten los mismos valores en todas las columnas `qi`. Devuelve `0` si la tabla está vacía."
+   },
+   "starter": "def k_anonymity(rows, qi):\n    # TODO: this counts rows, not the smallest group\n    return len(rows)\n",
+   "solution": "from collections import Counter\n\ndef k_anonymity(rows, qi):\n    if not rows:\n        return 0\n    groups = Counter(tuple(r[c] for c in qi) for r in rows)\n    return min(groups.values())\n",
+   "hint": {
+    "en": "Build a tuple key per row with `tuple(r[c] for c in qi)`, count keys with `Counter`, and take the minimum count.",
+    "es": "Arma una clave tupla por fila con `tuple(r[c] for c in qi)`, cuenta las claves con `Counter` y toma el conteo mínimo."
+   },
+   "tests": [
+    [
+     "k_anonymity([{'z': '021', 's': 'F'}, {'z': '021', 's': 'F'}, {'z': '022', 's': 'M'}], ['z', 's'])",
+     "1"
+    ],
+    [
+     "k_anonymity([{'z': '021', 's': 'F'}, {'z': '021', 's': 'F'}, {'z': '022', 's': 'M'}, {'z': '022', 's': 'M'}], ['z', 's'])",
+     "2"
+    ],
+    [
+     "k_anonymity([{'z': '021', 's': 'F'}, {'z': '021', 's': 'M'}, {'z': '021', 's': 'M'}], ['z'])",
+     "3"
+    ],
+    [
+     "k_anonymity([], ['z'])",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "eth-minimise-form",
+   "title": {
+    "en": "Find fields the purpose does not need",
+    "es": "Encontrar campos que el propósito no necesita"
+   },
+   "prompt": {
+    "en": "Write `unneeded_required(fields, needs)` where `fields` is a list of `(name, required)` tuples and `needs` is a set of field names the purpose actually needs. Return a sorted list of names that are required but not needed.",
+    "es": "Escribe `unneeded_required(fields, needs)` donde `fields` es una lista de tuplas `(name, required)` y `needs` es un conjunto con los nombres de campos que el propósito realmente necesita. Devuelve una lista ordenada con los nombres que son obligatorios pero no necesarios."
+   },
+   "starter": "def unneeded_required(fields, needs):\n    # TODO: also flags optional fields\n    return sorted(name for name, required in fields if name not in needs)\n",
+   "solution": "def unneeded_required(fields, needs):\n    return sorted(name for name, required in fields if required and name not in needs)\n",
+   "hint": {
+    "en": "Keep a field only when `required` is true and the name is not in `needs`; then sort.",
+    "es": "Conserva un campo solo cuando `required` es verdadero y el nombre no está en `needs`; luego ordena."
+   },
+   "tests": [
+    [
+     "unneeded_required([('email', True), ('phone', True), ('birth', False)], {'email'})",
+     "['phone']"
+    ],
+    [
+     "unneeded_required([('zip', True), ('email', True), ('age', True)], {'email'})",
+     "['age', 'zip']"
+    ],
+    [
+     "unneeded_required([('email', True)], {'email'})",
+     "[]"
+    ],
+    [
+     "unneeded_required([('gender', False), ('name', True)], {'name', 'email'})",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "eth-age-band",
+   "title": {
+    "en": "Generalise an age into a band",
+    "es": "Generalizar una edad en un rango"
+   },
+   "prompt": {
+    "en": "Write `age_band(age, width)` that returns the band containing `age` as a string `\"low-high\"`, where bands start at multiples of `width`. For example `age_band(37, 10)` is `\"30-39\"` and `age_band(37, 5)` is `\"35-39\"`.",
+    "es": "Escribe `age_band(age, width)` que devuelva el rango que contiene `age` como una cadena `\"low-high\"`, donde los rangos empiezan en múltiplos de `width`. Por ejemplo, `age_band(37, 10)` es `\"30-39\"` y `age_band(37, 5)` es `\"35-39\"`."
+   },
+   "starter": "def age_band(age, width):\n    # TODO: off by one at the top of the band\n    low = age // width * width\n    return f\"{low}-{low + width}\"\n",
+   "solution": "def age_band(age, width):\n    low = age // width * width\n    return f\"{low}-{low + width - 1}\"\n",
+   "hint": {
+    "en": "`age // width * width` gives the start of the band; the end is `start + width - 1`.",
+    "es": "`age // width * width` da el inicio del rango; el final es `inicio + width - 1`."
+   },
+   "tests": [
+    [
+     "age_band(37, 10)",
+     "'30-39'"
+    ],
+    [
+     "age_band(37, 5)",
+     "'35-39'"
+    ],
+    [
+     "age_band(40, 10)",
+     "'40-49'"
+    ],
+    [
+     "age_band(3, 20)",
+     "'0-19'"
+    ]
+   ]
+  },
+  {
+   "id": "eth-reidentify",
+   "title": {
+    "en": "Count re-identified records",
+    "es": "Contar registros reidentificados"
+   },
+   "prompt": {
+    "en": "Write `reidentified(released, public, keys)`. Both tables are lists of dicts. A released record is re-identified when exactly one public record has the same values in every column of `keys`. Return how many released records are re-identified.",
+    "es": "Escribe `reidentified(released, public, keys)`. Ambas tablas son listas de diccionarios. Un registro publicado queda reidentificado cuando exactamente un registro público tiene los mismos valores en todas las columnas de `keys`. Devuelve cuántos registros publicados quedan reidentificados."
+   },
+   "starter": "def reidentified(released, public, keys):\n    # TODO: counts any match, even ambiguous ones\n    pub = {tuple(p[k] for k in keys) for p in public}\n    return sum(tuple(r[k] for k in keys) in pub for r in released)\n",
+   "solution": "from collections import Counter\n\ndef reidentified(released, public, keys):\n    pub = Counter(tuple(p[k] for k in keys) for p in public)\n    return sum(pub[tuple(r[k] for k in keys)] == 1 for r in released)\n",
+   "hint": {
+    "en": "Count how many public records share each key with `Counter`, then count released records whose key appears exactly once.",
+    "es": "Cuenta con `Counter` cuántos registros públicos comparten cada clave y luego cuenta los registros publicados cuya clave aparece exactamente una vez."
+   },
+   "tests": [
+    [
+     "reidentified([{'z': 1, 'd': 5}, {'z': 2, 'd': 6}], [{'z': 1, 'd': 5, 'n': 'A'}, {'z': 2, 'd': 6, 'n': 'B'}, {'z': 2, 'd': 6, 'n': 'C'}], ['z', 'd'])",
+     "1"
+    ],
+    [
+     "reidentified([{'z': 1}], [{'z': 1}], ['z'])",
+     "1"
+    ],
+    [
+     "reidentified([{'z': 3}], [{'z': 1}, {'z': 2}], ['z'])",
+     "0"
+    ],
+    [
+     "reidentified([{'z': 1}, {'z': 1}], [{'z': 1}], ['z'])",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "eth-ai-fairness": [
+  {
+   "id": "eth-demographic-parity",
+   "title": {
+    "en": "Demographic parity difference",
+    "es": "Diferencia de paridad demográfica"
+   },
+   "prompt": {
+    "en": "Write `parity_diff(preds, groups)` where `preds` is a list of 0/1 decisions and `groups` a list of the same length with values `\"A\"` or `\"B\"`. Return the absolute difference between the selection rates of A and B, rounded to 3 decimals.",
+    "es": "Escribe `parity_diff(preds, groups)` donde `preds` es una lista de decisiones 0/1 y `groups` una lista del mismo largo con valores `\"A\"` o `\"B\"`. Devuelve la diferencia absoluta entre las tasas de selección de A y B, redondeada a 3 decimales."
+   },
+   "starter": "def parity_diff(preds, groups):\n    # TODO: compares raw counts instead of rates\n    a = sum(p for p, g in zip(preds, groups) if g == 'A')\n    b = sum(p for p, g in zip(preds, groups) if g == 'B')\n    return round(abs(a - b), 3)\n",
+   "solution": "def parity_diff(preds, groups):\n    def rate(target):\n        chosen = [p for p, g in zip(preds, groups) if g == target]\n        return sum(chosen) / len(chosen)\n    return round(abs(rate('A') - rate('B')), 3)\n",
+   "hint": {
+    "en": "For each group, collect its predictions and divide the number of 1s by the group size.",
+    "es": "Para cada grupo, reúne sus predicciones y divide la cantidad de 1 entre el tamaño del grupo."
+   },
+   "tests": [
+    [
+     "parity_diff([1, 1, 0, 1, 0, 0], ['A', 'A', 'A', 'B', 'B', 'B'])",
+     "0.333"
+    ],
+    [
+     "parity_diff([1, 0, 1, 0], ['A', 'A', 'B', 'B'])",
+     "0.0"
+    ],
+    [
+     "parity_diff([1, 1, 1, 0, 0], ['A', 'A', 'B', 'B', 'B'])",
+     "0.667"
+    ],
+    [
+     "parity_diff([1, 1, 1, 1, 0, 0, 0, 1], ['A', 'A', 'A', 'A', 'A', 'A', 'B', 'B'])",
+     "0.167"
+    ]
+   ]
+  },
+  {
+   "id": "eth-equal-opportunity",
+   "title": {
+    "en": "True positive rate gap",
+    "es": "Diferencia en la tasa de verdaderos positivos"
+   },
+   "prompt": {
+    "en": "Write `tpr_gap(labels, preds, groups)`: for groups `\"A\"` and `\"B\"`, compute the true positive rate (correctly predicted 1s divided by actual 1s in that group) and return the absolute difference rounded to 3 decimals. Each group has at least one actual 1.",
+    "es": "Escribe `tpr_gap(labels, preds, groups)`: para los grupos `\"A\"` y `\"B\"`, calcula la tasa de verdaderos positivos (los 1 predichos correctamente divididos entre los 1 reales de ese grupo) y devuelve la diferencia absoluta redondeada a 3 decimales. Cada grupo tiene al menos un 1 real."
+   },
+   "starter": "def tpr_gap(labels, preds, groups):\n    # TODO: this is accuracy, not the true positive rate\n    def acc(t):\n        rows = [(y, p) for y, p, g in zip(labels, preds, groups) if g == t]\n        return sum(y == p for y, p in rows) / len(rows)\n    return round(abs(acc('A') - acc('B')), 3)\n",
+   "solution": "def tpr_gap(labels, preds, groups):\n    def tpr(t):\n        rows = [(y, p) for y, p, g in zip(labels, preds, groups) if g == t and y == 1]\n        return sum(p for _, p in rows) / len(rows)\n    return round(abs(tpr('A') - tpr('B')), 3)\n",
+   "hint": {
+    "en": "Keep only rows of the group whose label is 1, then average their predictions.",
+    "es": "Conserva solo las filas del grupo cuya etiqueta es 1 y luego promedia sus predicciones."
+   },
+   "tests": [
+    [
+     "tpr_gap([1, 1, 0, 1, 1, 0], [1, 0, 0, 1, 1, 1], ['A', 'A', 'A', 'B', 'B', 'B'])",
+     "0.5"
+    ],
+    [
+     "tpr_gap([1, 0, 1, 0], [1, 1, 1, 0], ['A', 'A', 'B', 'B'])",
+     "0.0"
+    ],
+    [
+     "tpr_gap([1, 1, 1, 1, 0], [1, 1, 0, 0, 0], ['A', 'A', 'A', 'B', 'B'])",
+     "0.667"
+    ],
+    [
+     "tpr_gap([1, 0, 0, 1, 1], [0, 1, 1, 1, 0], ['A', 'A', 'A', 'B', 'B'])",
+     "0.5"
+    ]
+   ]
+  },
+  {
+   "id": "eth-false-positive-rate",
+   "title": {
+    "en": "False positive rate of a group",
+    "es": "Tasa de falsos positivos de un grupo"
+   },
+   "prompt": {
+    "en": "Write `fpr(labels, preds)` that returns the false positive rate: among items whose true label is 0, the fraction predicted 1. Round to 3 decimals and return `0.0` if there are no actual negatives.",
+    "es": "Escribe `fpr(labels, preds)` que devuelva la tasa de falsos positivos: entre los elementos cuya etiqueta real es 0, la fracción predicha como 1. Redondea a 3 decimales y devuelve `0.0` si no hay negativos reales."
+   },
+   "starter": "def fpr(labels, preds):\n    # TODO: divides by all items instead of actual negatives\n    fp = sum(1 for y, p in zip(labels, preds) if y == 0 and p == 1)\n    return round(fp / len(labels), 3)\n",
+   "solution": "def fpr(labels, preds):\n    negatives = [p for y, p in zip(labels, preds) if y == 0]\n    if not negatives:\n        return 0.0\n    return round(sum(negatives) / len(negatives), 3)\n",
+   "hint": {
+    "en": "Collect the predictions for rows where the label is 0; the FPR is their mean.",
+    "es": "Reúne las predicciones de las filas cuya etiqueta es 0; la FPR es su promedio."
+   },
+   "tests": [
+    [
+     "fpr([0, 0, 1, 0], [1, 0, 1, 1])",
+     "0.667"
+    ],
+    [
+     "fpr([1, 1], [1, 0])",
+     "0.0"
+    ],
+    [
+     "fpr([0, 0, 0, 0, 1], [0, 0, 0, 1, 1])",
+     "0.25"
+    ],
+    [
+     "fpr([0, 1, 0, 1], [0, 1, 0, 0])",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "eth-top-factor",
+   "title": {
+    "en": "Main factor behind a decision",
+    "es": "Factor principal detrás de una decisión"
+   },
+   "prompt": {
+    "en": "Write `top_factor(weights, x)` where both are dicts keyed by feature name. Each feature contributes `weights[f] * x[f]` to a linear score. Return the name of the feature with the largest absolute contribution (break ties alphabetically).",
+    "es": "Escribe `top_factor(weights, x)` donde ambos son diccionarios con el nombre de cada variable como clave. Cada variable aporta `weights[f] * x[f]` a un puntaje lineal. Devuelve el nombre de la variable con la mayor contribución absoluta (desempata alfabéticamente)."
+   },
+   "starter": "def top_factor(weights, x):\n    # TODO: looks at weights only, ignoring the applicant's values\n    return max(weights, key=lambda f: abs(weights[f]))\n",
+   "solution": "def top_factor(weights, x):\n    return min(weights, key=lambda f: (-abs(weights[f] * x[f]), f))\n",
+   "hint": {
+    "en": "Use `min` with the key `(-abs(weights[f] * x[f]), f)`.",
+    "es": "Usa `min` con la clave `(-abs(weights[f] * x[f]), f)`."
+   },
+   "tests": [
+    [
+     "top_factor({'income': 0.5, 'missed': -4.0}, {'income': 48, 'missed': 2})",
+     "'income'"
+    ],
+    [
+     "top_factor({'income': 0.5, 'missed': -4.0}, {'income': 10, 'missed': 3})",
+     "'missed'"
+    ],
+    [
+     "top_factor({'b': 2, 'a': -2}, {'b': 1, 'a': 1})",
+     "'a'"
+    ],
+    [
+     "top_factor({'years': 1.5, 'cards': -0.5}, {'years': 0, 'cards': 4})",
+     "'cards'"
+    ]
+   ]
+  }
+ ],
+ "eth-society": [
+  {
+   "id": "eth-licence-compatible",
+   "title": {
+    "en": "Licence compatibility (simplified)",
+    "es": "Compatibilidad de licencias (simplificada)"
+   },
+   "prompt": {
+    "en": "Using the simplified rules from the lesson, write `can_include(dep, project)` returning `True` if code under licence `dep` may be included in a project distributed under licence `project`. Licences: `\"MIT\"`, `\"Apache-2.0\"`, `\"GPL-2.0-only\"`, `\"GPL-3.0\"`, `\"Proprietary\"` (project only). Rules: MIT goes anywhere; Apache-2.0 goes anywhere except GPL-2.0-only; a GPL licence only goes into a project under the same GPL licence. (Teaching model, not legal advice.)",
+    "es": "Con las reglas simplificadas de la lección, escribe `can_include(dep, project)` que devuelva `True` si el código bajo la licencia `dep` puede incluirse en un proyecto distribuido bajo la licencia `project`. Licencias: `\"MIT\"`, `\"Apache-2.0\"`, `\"GPL-2.0-only\"`, `\"GPL-3.0\"`, `\"Proprietary\"` (solo como proyecto). Reglas: MIT va a cualquier parte; Apache-2.0 va a cualquier parte excepto GPL-2.0-only; una licencia GPL solo va en un proyecto bajo esa misma licencia GPL. (Modelo didáctico, no asesoría legal.)"
+   },
+   "starter": "def can_include(dep, project):\n    # TODO: treats every open-source licence as permissive\n    return True\n",
+   "solution": "def can_include(dep, project):\n    if dep == 'MIT':\n        return True\n    if dep == 'Apache-2.0':\n        return project != 'GPL-2.0-only'\n    return dep == project\n",
+   "hint": {
+    "en": "Handle the two permissive licences first; for GPL licences the answer is simply whether `dep == project`.",
+    "es": "Atiende primero las dos licencias permisivas; para las licencias GPL la respuesta es simplemente si `dep == project`."
+   },
+   "tests": [
+    [
+     "can_include('MIT', 'Proprietary')",
+     "True"
+    ],
+    [
+     "can_include('Apache-2.0', 'GPL-2.0-only')",
+     "False"
+    ],
+    [
+     "can_include('Apache-2.0', 'GPL-3.0')",
+     "True"
+    ],
+    [
+     "can_include('GPL-3.0', 'Proprietary')",
+     "False"
+    ],
+    [
+     "can_include('GPL-2.0-only', 'GPL-3.0')",
+     "False"
+    ],
+    [
+     "can_include('GPL-3.0', 'GPL-3.0')",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "eth-carbon-estimate",
+   "title": {
+    "en": "Carbon estimate of a training run",
+    "es": "Estimación de carbono de un entrenamiento"
+   },
+   "prompt": {
+    "en": "Write `kg_co2(gpus, watts, hours, pue, grid_g_per_kwh)` that returns the emissions in kilograms, rounded to 1 decimal: energy in kWh is `gpus * watts / 1000 * hours * pue`, and emissions in grams are `energy * grid_g_per_kwh`.",
+    "es": "Escribe `kg_co2(gpus, watts, hours, pue, grid_g_per_kwh)` que devuelva las emisiones en kilogramos, redondeadas a 1 decimal: la energía en kWh es `gpus * watts / 1000 * hours * pue`, y las emisiones en gramos son `energy * grid_g_per_kwh`."
+   },
+   "starter": "def kg_co2(gpus, watts, hours, pue, grid_g_per_kwh):\n    # TODO: forgets PUE and returns grams\n    energy = gpus * watts / 1000 * hours\n    return round(energy * grid_g_per_kwh, 1)\n",
+   "solution": "def kg_co2(gpus, watts, hours, pue, grid_g_per_kwh):\n    energy = gpus * watts / 1000 * hours * pue\n    return round(energy * grid_g_per_kwh / 1000, 1)\n",
+   "hint": {
+    "en": "Multiply in the PUE, then divide grams by 1000 to get kilograms before rounding.",
+    "es": "Multiplica también por el PUE y luego divide los gramos entre 1000 para obtener kilogramos antes de redondear."
+   },
+   "tests": [
+    [
+     "kg_co2(8, 400, 100, 1.5, 400)",
+     "192.0"
+    ],
+    [
+     "kg_co2(1, 300, 10, 1.0, 500)",
+     "1.5"
+    ],
+    [
+     "kg_co2(64, 350, 240, 1.2, 30)",
+     "193.5"
+    ],
+    [
+     "kg_co2(2, 250, 3, 1.1, 0)",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "eth-accessibility-score",
+   "title": {
+    "en": "Weighted accessibility score",
+    "es": "Puntaje de accesibilidad ponderado"
+   },
+   "prompt": {
+    "en": "Write `a11y_score(checks)` where each check is `(item, weight, passes)`. Return the percentage of total weight earned by passing checks, rounded to the nearest integer with `round`. Return `0` for an empty list.",
+    "es": "Escribe `a11y_score(checks)` donde cada verificación es `(item, weight, passes)`. Devuelve el porcentaje del peso total que obtienen las verificaciones aprobadas, redondeado al entero más cercano con `round`. Devuelve `0` para una lista vacía."
+   },
+   "starter": "def a11y_score(checks):\n    # TODO: ignores the weights\n    if not checks:\n        return 0\n    return round(100 * sum(1 for c in checks if c[2]) / len(checks))\n",
+   "solution": "def a11y_score(checks):\n    total = sum(w for _, w, _ in checks)\n    if total == 0:\n        return 0\n    earned = sum(w for _, w, ok in checks if ok)\n    return round(100 * earned / total)\n",
+   "hint": {
+    "en": "Sum the weights of all checks and of the passing ones, then divide.",
+    "es": "Suma los pesos de todas las verificaciones y los de las aprobadas, y luego divide."
+   },
+   "tests": [
+    [
+     "a11y_score([('alt', 3, True), ('keyboard', 3, False), ('contrast', 2, True), ('labels', 2, True), ('errors', 2, False), ('zoom', 1, True)])",
+     "62"
+    ],
+    [
+     "a11y_score([('a', 1, True), ('b', 3, False)])",
+     "25"
+    ],
+    [
+     "a11y_score([])",
+     "0"
+    ],
+    [
+     "a11y_score([('a', 2, True)])",
+     "100"
+    ]
+   ]
+  },
+  {
+   "id": "eth-disclosure-deadline",
+   "title": {
+    "en": "Disclosure deadline",
+    "es": "Plazo de divulgación"
+   },
+   "prompt": {
+    "en": "Write `disclosure_date(reported, days=90)` where `reported` is a string `\"YYYY-MM-DD\"`. Return the public disclosure date, `days` days later, as a string in the same format. Use the `datetime` module.",
+    "es": "Escribe `disclosure_date(reported, days=90)` donde `reported` es una cadena `\"YYYY-MM-DD\"`. Devuelve la fecha de divulgación pública, `days` días después, como una cadena en el mismo formato. Usa el módulo `datetime`."
+   },
+   "starter": "def disclosure_date(reported, days=90):\n    # TODO: pretends every month has 30 days\n    y, m, d = map(int, reported.split('-'))\n    m += days // 30\n    while m > 12:\n        m -= 12\n        y += 1\n    return f\"{y:04d}-{m:02d}-{d:02d}\"\n",
+   "solution": "from datetime import date, timedelta\n\ndef disclosure_date(reported, days=90):\n    start = date.fromisoformat(reported)\n    return (start + timedelta(days=days)).isoformat()\n",
+   "hint": {
+    "en": "`date.fromisoformat` parses the string, `timedelta(days=days)` adds the window and `.isoformat()` formats the result.",
+    "es": "`date.fromisoformat` interpreta la cadena, `timedelta(days=days)` suma el plazo y `.isoformat()` da formato al resultado."
+   },
+   "tests": [
+    [
+     "disclosure_date('2026-08-20')",
+     "'2026-11-18'"
+    ],
+    [
+     "disclosure_date('2024-01-01')",
+     "'2024-03-31'"
+    ],
+    [
+     "disclosure_date('2026-12-15', 30)",
+     "'2027-01-14'"
+    ],
+    [
+     "disclosure_date('2026-03-01', 0)",
+     "'2026-03-01'"
+    ]
+   ]
+  }
  ]
 }
