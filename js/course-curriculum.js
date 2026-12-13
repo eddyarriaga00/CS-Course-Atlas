@@ -1576,6 +1576,30 @@ window.COURSE_CURRICULUM = {
           "mp-production"
         ]
       }
+    ],
+    "information-retrieval": [
+      {
+        "id": "ir-foundations",
+        "title": {
+          "en": "Indexing and Ranking",
+          "es": "Indexación y ranking"
+        },
+        "modules": [
+          "ir-indexing",
+          "ir-ranking"
+        ]
+      },
+      {
+        "id": "ir-systems",
+        "title": {
+          "en": "Evaluation and Web-Scale Retrieval",
+          "es": "Evaluación y recuperación a escala web"
+        },
+        "modules": [
+          "ir-evaluation",
+          "ir-web"
+        ]
+      }
     ]
   },
   "modules": {
@@ -80397,6 +80421,1327 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "When stdout is a file or pipe, the C library collects output in a buffer that is flushed at `exit()` or when `main` returns. The raw system call ends the process immediately, and the kernel knows nothing about the library's buffer. On a terminal the output is line-buffered, which hides the bug.",
             "es": "Cuando stdout es un archivo o una tubería, la biblioteca de C acumula la salida en un búfer que se vacía en `exit()` o cuando `main` regresa. La llamada al sistema directa termina el proceso de inmediato, y el kernel no sabe nada del búfer de la biblioteca. En una terminal la salida se vacía por líneas, lo que esconde el error."
+          }
+        }
+      ]
+    },
+    "ir-indexing": {
+      "minutes": 115,
+      "prerequisites": [
+        "hash-tables",
+        "st-probability"
+      ],
+      "whyItMatters": {
+        "en": "Every search box you have used, from a web engine to the filter in your email client, rests on the same data structure: the inverted index. Instead of reading every document when a query arrives, the engine has already recorded, for every term, the sorted list of documents that contain it, so answering a query becomes looking up a few lists and merging them. In Data Structures you met hash tables and sorted arrays; here they meet text. This module builds an index the way the Stanford IR textbook describes it, one decision at a time. Tokenisation decides which documents can ever match: if 'E-mail' and 'email' become different terms, no ranking model can fix it later. Postings merges are where query time goes, so you will count comparisons and see why the rarest term should be processed first and how skip pointers jump over useless postings. Positions make phrase queries like \"black hole\" possible. Finally, real collections do not fit in memory, so you will build the index in blocks and compress the postings, because a smaller index means fewer disk reads and more of it cached in RAM. Ranking, evaluation and web search in the following modules all sit on top of this.",
+        "es": "Cada buscador que has usado, desde uno web hasta el filtro de tu cliente de correo, descansa sobre la misma estructura de datos: el índice invertido. En lugar de leer todos los documentos cuando llega una consulta, el motor ya anotó, para cada término, la lista ordenada de documentos que lo contienen, así que responder una consulta se reduce a buscar unas pocas listas y mezclarlas. En Estructuras de datos conociste las tablas hash y los arreglos ordenados; aquí se encuentran con el texto. Este módulo construye un índice como lo describe el libro de recuperación de información de Stanford, una decisión a la vez. La tokenización decide qué documentos pueden coincidir: si 'E-mail' y 'email' quedan como términos distintos, ningún modelo de ranking lo arreglará después. Las mezclas de postings son donde se va el tiempo de la consulta, así que contarás comparaciones y verás por qué conviene procesar primero el término más raro y cómo los punteros de salto se brincan postings inútiles. Las posiciones hacen posibles las consultas de frase como \"black hole\". Por último, las colecciones reales no caben en memoria, así que construirás el índice por bloques y comprimirás los postings, porque un índice más pequeño significa menos lecturas de disco y más de él en la RAM. El ranking, la evaluación y la búsqueda web de los módulos siguientes se apoyan en todo esto."
+      },
+      "objectives": {
+        "en": [
+          "Design a tokenisation pipeline for search (case folding, accent and hyphen handling, light stemming, stop words), apply it identically to documents and queries, and predict how each step changes vocabulary size and which documents match.",
+          "Build an inverted index by sorting (term, document) pairs into a dictionary with document frequencies and sorted postings lists, and explain why it beats a term-document matrix and why a sorted dictionary supports prefix queries.",
+          "Implement linear-time AND, OR and AND NOT merges, order a conjunctive query by document frequency, and add skip pointers, counting the comparisons each change saves.",
+          "Store term positions, answer phrase and NEAR/k proximity queries with a positional merge, and explain the false positives and size trade-offs of a biword index.",
+          "Build an index in memory-limited blocks merged with a heap (SPIMI), store postings as gaps, encode them with variable-byte and Elias-gamma codes, and compute the bytes saved."
+        ],
+        "es": [
+          "Diseñar una cadena de tokenización para búsqueda (minúsculas, manejo de acentos y guiones, stemming ligero, palabras vacías), aplicarla igual a documentos y consultas, y predecir cómo cambia cada paso el tamaño del vocabulario y qué documentos coinciden.",
+          "Construir un índice invertido ordenando pares (término, documento) en un diccionario con frecuencias de documento y listas de postings ordenadas, y explicar por qué supera a una matriz término-documento y por qué un diccionario ordenado permite consultas por prefijo.",
+          "Implementar mezclas AND, OR y AND NOT en tiempo lineal, ordenar una consulta conjuntiva por frecuencia de documento y agregar punteros de salto, contando las comparaciones que ahorra cada cambio.",
+          "Guardar las posiciones de los términos, responder consultas de frase y de proximidad NEAR/k con una mezcla posicional, y explicar los falsos positivos y el costo en tamaño de un índice de bipalabras.",
+          "Construir un índice en bloques limitados por memoria mezclados con un montículo (SPIMI), guardar los postings como huecos, codificarlos con byte variable y gamma de Elias, y calcular los bytes ahorrados."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Hash tables, sorted lists, binary search and heaps from Data Structures & Algorithms",
+          "Counting and simple probability at the level of Statistics (for frequency distributions)",
+          "Python strings, dictionaries, sets, list slicing and the re module"
+        ],
+        "es": [
+          "Tablas hash, listas ordenadas, búsqueda binaria y montículos de Estructuras de datos y algoritmos",
+          "Conteo y probabilidad sencilla al nivel de Estadística (para distribuciones de frecuencias)",
+          "Cadenas, diccionarios, conjuntos, rebanadas de listas y el módulo re de Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Documents and queries must go through the same tokeniser. Every normalisation step (folding case, accents and hyphens, stemming, dropping stop words) merges terms: recall goes up, but some distinctions ('US' versus 'us', 'The Who') are lost for good.",
+          "An inverted index maps each term to its document frequency and a sorted postings list. It stores only the non-zero cells of the very sparse term-document matrix, and query cost depends on the postings read, not on the collection size.",
+          "Sorted postings let AND, OR and AND NOT run as linear merges. Processing terms from rarest to most frequent keeps intermediate results small; skip pointers (about sqrt(L) apart) or binary search skip runs that cannot match.",
+          "A positional index stores where each term occurs, so phrase queries check that positions line up exactly and NEAR/k queries check a distance. It is 2 to 4 times bigger than a document-level index; biword indexes are faster but give false positives.",
+          "Large indexes are built in sorted blocks that are merged (SPIMI, MapReduce). Postings compress well because gaps between sorted doc ids are small: variable-byte codes are byte-aligned and fast to decode, gamma codes are bit-level and smaller."
+        ],
+        "es": [
+          "Los documentos y las consultas deben pasar por el mismo tokenizador. Cada paso de normalización (unificar mayúsculas, acentos y guiones, stemming, quitar palabras vacías) une términos: la exhaustividad sube, pero algunas distinciones ('US' frente a 'us', 'The Who') se pierden para siempre.",
+          "Un índice invertido asocia a cada término su frecuencia de documento y una lista de postings ordenada. Guarda solo las celdas distintas de cero de la matriz término-documento, que es muy dispersa, y el costo de una consulta depende de los postings leídos, no del tamaño de la colección.",
+          "Los postings ordenados permiten que AND, OR y AND NOT corran como mezclas lineales. Procesar los términos del más raro al más frecuente mantiene pequeños los resultados intermedios; los punteros de salto (separados unos sqrt(L)) o la búsqueda binaria se brincan tramos que no pueden coincidir.",
+          "Un índice posicional guarda dónde aparece cada término, así que las consultas de frase revisan que las posiciones queden exactamente seguidas y las NEAR/k revisan una distancia. Es de 2 a 4 veces más grande que un índice por documento; los índices de bipalabras son más rápidos pero dan falsos positivos.",
+          "Los índices grandes se construyen en bloques ordenados que luego se mezclan (SPIMI, MapReduce). Los postings se comprimen bien porque los huecos entre ids ordenados son pequeños: los códigos de byte variable están alineados a bytes y se decodifican rápido, los gamma trabajan a nivel de bits y ocupan menos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Normalising documents and queries differently (for example stemming only the documents), so that perfectly relevant documents can never match the query terms.",
+          "Applying an aggressive stop list to a collection where phrases matter: 'to be or not to be' and 'The Who' vanish completely, and phrase queries silently break.",
+          "Merging postings with nested loops or unsorted lists, which turns an O(x + y) intersection into O(x * y) and makes query time grow with the square of list length.",
+          "Storing raw document ids in 32-bit integers, or gap-encoding with Python's hash() or an unstable order: postings must be sorted for gaps to be small and for merges to work."
+        ],
+        "es": [
+          "Normalizar distinto los documentos y las consultas (por ejemplo, aplicar stemming solo a los documentos), de modo que documentos perfectamente relevantes nunca coincidan con los términos de la consulta.",
+          "Usar una lista agresiva de palabras vacías en una colección donde las frases importan: 'to be or not to be' y 'The Who' desaparecen por completo y las consultas de frase fallan en silencio.",
+          "Mezclar postings con ciclos anidados o listas sin ordenar, lo que convierte una intersección O(x + y) en O(x * y) y hace que el tiempo de consulta crezca con el cuadrado del largo de las listas.",
+          "Guardar los ids de documento crudos en enteros de 32 bits, o codificar huecos con hash() de Python o con un orden inestable: los postings deben estar ordenados para que los huecos sean pequeños y las mezclas funcionen."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the tokenisation example, add a rule that keeps 'c/2023' and 'm31' intact but splits 'red-light' into two terms, and check which queries change their matches.",
+          "Core: extend the Boolean example with an OR inside an AND, such as (moon OR jupiter) AND eclipse, estimating the size of the OR as the sum of the two document frequencies to choose the processing order.",
+          "Core: add a /k-word window to the main example's phrase function so that 'lunar eclipse'/2 also matches 'lunar and solar eclipse', and print the positions that matched.",
+          "Stretch: implement Elias-delta codes and a decoder for the gamma codes in the compression example, verify the round trip on every postings list and compare the bytes with v-byte and gamma."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de tokenización, agrega una regla que conserve intactos 'c/2023' y 'm31' pero que separe 'red-light' en dos términos, y revisa qué consultas cambian sus coincidencias.",
+          "Núcleo: extiende el ejemplo booleano con un OR dentro de un AND, como (moon OR jupiter) AND eclipse, estimando el tamaño del OR como la suma de las dos frecuencias de documento para elegir el orden de procesamiento.",
+          "Núcleo: agrega una ventana de /k palabras a la función de frases del ejemplo principal para que 'lunar eclipse'/2 también coincida con 'lunar and solar eclipse', e imprime las posiciones que coincidieron.",
+          "Reto: implementa los códigos delta de Elias y un decodificador para los códigos gamma del ejemplo de compresión, verifica la ida y vuelta en cada lista de postings y compara los bytes con byte variable y gamma."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A user searches for 'email' and misses every document that says 'E-mail', while another searches for 'US elections' and gets pages about 'us'. Which tokenisation decisions cause each problem, and what does fixing one risk for the other?",
+          "Explain why an AND query over a 900-document and a 60-document postings list costs about 960 comparisons with a linear merge, and what changes when you process a four-term query from the rarest term first.",
+          "Why does a phrase query need positions, and why does a biword index answer 'black hole in the fence' with a document that does not contain that phrase?",
+          "Postings for a frequent term have gaps of 1 or 2 and for a rare term gaps in the hundreds. How many bytes does variable-byte coding use for a gap of 1, of 130 and of 20,000, and why does gap encoding work only on sorted lists?"
+        ],
+        "es": [
+          "Un usuario busca 'email' y se pierde todos los documentos que dicen 'E-mail', mientras otro busca 'US elections' y recibe páginas sobre 'us'. ¿Qué decisiones de tokenización causan cada problema y qué arriesga arreglar uno para el otro?",
+          "Explica por qué una consulta AND sobre una lista de postings de 900 documentos y otra de 60 cuesta unas 960 comparaciones con una mezcla lineal, y qué cambia cuando procesas una consulta de cuatro términos empezando por el más raro.",
+          "¿Por qué una consulta de frase necesita posiciones, y por qué un índice de bipalabras responde 'black hole in the fence' con un documento que no contiene esa frase?",
+          "Los postings de un término frecuente tienen huecos de 1 o 2 y los de un término raro, huecos de cientos. ¿Cuántos bytes usa el código de byte variable para un hueco de 1, de 130 y de 20 000, y por qué la codificación por huecos solo funciona con listas ordenadas?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Documents, Terms and Tokenisation",
+            "es": "Documentos, términos y tokenización"
+          },
+          "definition": {
+            "en": "A document is the unit a search engine returns; a term is the normalised token that gets indexed. Tokenisation splits text into tokens, and normalisation (case folding, Unicode accent stripping, joining hyphens and acronyms, stemming, stop-word removal) maps tokens to terms. The same pipeline must run on documents and queries.",
+            "es": "Un documento es la unidad que devuelve un buscador; un término es el token normalizado que se indexa. La tokenización divide el texto en tokens, y la normalización (minúsculas, quitar acentos con Unicode, unir guiones y siglas, stemming, quitar palabras vacías) convierte los tokens en términos. La misma cadena debe aplicarse a los documentos y a las consultas."
+          }
+        },
+        {
+          "term": {
+            "en": "The Inverted Index",
+            "es": "El índice invertido"
+          },
+          "definition": {
+            "en": "A dictionary of terms, each pointing to its document frequency df and a postings list: the sorted ids of the documents containing the term (optionally with term frequencies or positions). Built by sorting (term, doc id) pairs and grouping them; the dictionary is a hash table for exact lookup or a sorted structure for prefix queries.",
+            "es": "Un diccionario de términos donde cada uno apunta a su frecuencia de documento df y a una lista de postings: los ids ordenados de los documentos que contienen el término (opcionalmente con frecuencias o posiciones). Se construye ordenando pares (término, id de documento) y agrupándolos; el diccionario es una tabla hash para búsqueda exacta o una estructura ordenada para consultas por prefijo."
+          }
+        },
+        {
+          "term": {
+            "en": "Boolean Retrieval and Postings Merges",
+            "es": "Recuperación booleana y mezcla de postings"
+          },
+          "definition": {
+            "en": "Boolean retrieval returns the exact set of documents satisfying a query of AND, OR and NOT. Over sorted postings, intersection, union and difference are linear merges with two pointers; conjunctions are processed from the smallest df up, and skip pointers or binary search let a merge jump over postings that cannot match.",
+            "es": "La recuperación booleana devuelve el conjunto exacto de documentos que cumple una consulta con AND, OR y NOT. Sobre postings ordenados, la intersección, la unión y la diferencia son mezclas lineales con dos punteros; las conjunciones se procesan desde el df más chico, y los punteros de salto o la búsqueda binaria dejan que una mezcla se brinque postings que no pueden coincidir."
+          }
+        },
+        {
+          "term": {
+            "en": "Positional Indexes and Phrase Queries",
+            "es": "Índices posicionales y consultas de frase"
+          },
+          "definition": {
+            "en": "A positional index stores, for each term and document, the list of word positions where the term occurs. A phrase query intersects documents and then checks that the positions of consecutive query terms differ by exactly 1; a proximity query NEAR/k accepts positions at most k apart. Biword indexes index adjacent word pairs instead.",
+            "es": "Un índice posicional guarda, para cada término y documento, la lista de posiciones de palabra donde aparece el término. Una consulta de frase intersecta documentos y luego revisa que las posiciones de términos consecutivos de la consulta difieran exactamente en 1; una consulta de proximidad NEAR/k acepta posiciones separadas a lo más k. Los índices de bipalabras indexan en cambio pares de palabras vecinas."
+          }
+        },
+        {
+          "term": {
+            "en": "Index Construction and Compression",
+            "es": "Construcción y compresión del índice"
+          },
+          "definition": {
+            "en": "When the index does not fit in memory, SPIMI builds a sorted partial index per block and merges the blocks; MapReduce distributes the same idea. Postings are stored as gaps between consecutive doc ids and compressed with variable-byte codes (7 data bits per byte, a flag bit marks the last byte) or bit-level Elias-gamma codes (unary length, then offset).",
+            "es": "Cuando el índice no cabe en memoria, SPIMI construye un índice parcial ordenado por bloque y luego mezcla los bloques; MapReduce reparte la misma idea. Los postings se guardan como huecos entre ids consecutivos y se comprimen con códigos de byte variable (7 bits de datos por byte y un bit que marca el último byte) o con códigos gamma de Elias a nivel de bits (longitud en unario y luego el desplazamiento)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Introduction to Information Retrieval (Manning, Raghavan and Schütze), chapter 1: Boolean retrieval",
+            "es": "Introduction to Information Retrieval (Manning, Raghavan y Schütze), capítulo 1: recuperación booleana (en inglés)"
+          },
+          "url": "https://nlp.stanford.edu/IR-book/html/htmledition/boolean-retrieval-1.html"
+        },
+        {
+          "label": {
+            "en": "Introduction to Information Retrieval, chapter 2: the term vocabulary and postings lists",
+            "es": "Introduction to Information Retrieval, capítulo 2: vocabulario de términos y listas de postings (en inglés)"
+          },
+          "url": "https://nlp.stanford.edu/IR-book/html/htmledition/the-term-vocabulary-and-postings-lists-1.html"
+        },
+        {
+          "label": {
+            "en": "Introduction to Information Retrieval, chapter 4: index construction",
+            "es": "Introduction to Information Retrieval, capítulo 4: construcción del índice (en inglés)"
+          },
+          "url": "https://nlp.stanford.edu/IR-book/html/htmledition/index-construction-1.html"
+        },
+        {
+          "label": {
+            "en": "Introduction to Information Retrieval, chapter 5: index compression",
+            "es": "Introduction to Information Retrieval, capítulo 5: compresión del índice (en inglés)"
+          },
+          "url": "https://nlp.stanford.edu/IR-book/html/htmledition/index-compression-1.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A collection is indexed with case folding and stemming, but queries are only lower-cased. What happens to the query 'observing galaxies'?",
+            "es": "Una colección se indexa con minúsculas y stemming, pero a las consultas solo se les aplican minúsculas. ¿Qué le pasa a la consulta 'observing galaxies'?"
+          },
+          "options": {
+            "en": [
+              "It matches the same documents as before, because stemming only matters for ranking",
+              "It probably matches nothing, because the index holds 'observ' and 'galaxy' while the query asks for 'observing' and 'galaxies'",
+              "It matches more documents, because unstemmed queries are broader",
+              "Python raises an error because the terms are not in the dictionary"
+            ],
+            "es": [
+              "Coincide con los mismos documentos que antes, porque el stemming solo importa para el ranking",
+              "Probablemente no coincide con nada, porque el índice guarda 'observ' y 'galaxy' mientras la consulta pide 'observing' y 'galaxies'",
+              "Coincide con más documentos, porque las consultas sin stemming son más amplias",
+              "Python lanza un error porque los términos no están en el diccionario"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Index terms and query terms are compared as exact strings. If the documents were stemmed to 'observ' and 'galaxy' and the query was not, the lookups fail. The same normalisation must be applied on both sides; a missing dictionary entry simply yields an empty postings list.",
+            "es": "Los términos del índice y de la consulta se comparan como cadenas exactas. Si los documentos se redujeron a 'observ' y 'galaxy' y la consulta no, las búsquedas fallan. Hay que aplicar la misma normalización en ambos lados; una entrada que falta en el diccionario simplemente da una lista de postings vacía."
+          }
+        },
+        {
+          "question": {
+            "en": "Postings lists for 'moon' and 'eclipse' have 900 and 60 entries. About how many comparisons does a linear-merge intersection make in the worst case?",
+            "es": "Las listas de postings de 'moon' y 'eclipse' tienen 900 y 60 entradas. ¿Cuántas comparaciones hace aproximadamente, en el peor caso, una intersección por mezcla lineal?"
+          },
+          "options": {
+            "en": [
+              "60",
+              "960",
+              "54,000",
+              "900 squared"
+            ],
+            "es": [
+              "60",
+              "960",
+              "54 000",
+              "900 al cuadrado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each comparison advances at least one pointer, so the merge takes at most x + y = 960 steps. 54,000 = 900 x 60 is what comparing every pair with nested loops would cost; that is why postings are kept sorted.",
+            "es": "Cada comparación avanza al menos un puntero, así que la mezcla toma a lo más x + y = 960 pasos. 54 000 = 900 x 60 es lo que costaría comparar todos los pares con ciclos anidados; por eso los postings se guardan ordenados."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should a conjunctive query 'moon AND cloudy AND jupiter AND aurora' be processed starting with 'aurora' (the smallest document frequency)?",
+            "es": "¿Por qué una consulta conjuntiva 'moon AND cloudy AND jupiter AND aurora' debe procesarse empezando por 'aurora' (la menor frecuencia de documento)?"
+          },
+          "options": {
+            "en": [
+              "Because alphabetical order is required for postings merges",
+              "Because the intermediate result can never be larger than the smallest list, so every later merge works on a tiny list",
+              "Because rare terms have higher idf and Boolean retrieval ranks by idf",
+              "It makes no difference: intersection is commutative, so the cost is the same"
+            ],
+            "es": [
+              "Porque las mezclas de postings requieren orden alfabético",
+              "Porque el resultado intermedio nunca puede ser más grande que la lista más pequeña, así que cada mezcla posterior trabaja con una lista diminuta",
+              "Porque los términos raros tienen mayor idf y la recuperación booleana ordena por idf",
+              "No hace diferencia: la intersección es conmutativa, así que el costo es el mismo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The result is the same in any order (commutativity), but the cost is not. Starting from the rarest list keeps every intermediate result small; with binary search or skip pointers into the long lists, the example dropped from 1,910 to 286 comparisons. Boolean retrieval does not rank at all.",
+            "es": "El resultado es el mismo en cualquier orden (conmutatividad), pero el costo no. Empezar por la lista más rara mantiene pequeño cada resultado intermedio; con búsqueda binaria o punteros de salto en las listas largas, el ejemplo bajó de 1910 a 286 comparaciones. La recuperación booleana no ordena nada."
+          }
+        },
+        {
+          "question": {
+            "en": "In a positional index, 'black' occurs in document 4 at positions [9] and 'hole' at [1, 10]. Does document 4 match the phrase query \"black hole\"?",
+            "es": "En un índice posicional, 'black' aparece en el documento 4 en las posiciones [9] y 'hole' en [1, 10]. ¿El documento 4 coincide con la consulta de frase \"black hole\"?"
+          },
+          "options": {
+            "en": [
+              "No, because 'hole' appears before 'black' at position 1",
+              "Yes, because 'hole' at 10 directly follows 'black' at 9",
+              "Only if a biword index is also built",
+              "Yes, but only as a NEAR/9 match"
+            ],
+            "es": [
+              "No, porque 'hole' aparece antes de 'black' en la posición 1",
+              "Sí, porque 'hole' en 10 sigue directamente a 'black' en 9",
+              "Solo si también se construye un índice de bipalabras",
+              "Sí, pero solo como coincidencia NEAR/9"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A phrase matches when some position of the second term equals a position of the first term plus 1: 10 = 9 + 1. Other occurrences, such as 'hole' at position 1, do not matter. A positional index answers phrases on its own.",
+            "es": "Una frase coincide cuando alguna posición del segundo término es igual a una posición del primero más 1: 10 = 9 + 1. Las demás apariciones, como 'hole' en la posición 1, no importan. Un índice posicional responde frases por sí solo."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the variable-byte encoding of the gap 130 (high bit set on the last byte)?",
+            "es": "¿Cuál es la codificación de byte variable del hueco 130 (con el bit alto encendido en el último byte)?"
+          },
+          "options": {
+            "en": [
+              "[130]",
+              "[1, 130]",
+              "[2, 129]",
+              "[129, 2]"
+            ],
+            "es": [
+              "[130]",
+              "[1, 130]",
+              "[2, 129]",
+              "[129, 2]"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "130 = 1 x 128 + 2, so the 7-bit groups are 1 and 2. The last byte gets the flag bit: 2 + 128 = 130. The result is [1, 130], two bytes. [130] would decode as the single number 2.",
+            "es": "130 = 1 x 128 + 2, así que los grupos de 7 bits son 1 y 2. El último byte lleva el bit de marca: 2 + 128 = 130. El resultado es [1, 130], dos bytes. [130] se decodificaría como el número 2."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are postings stored as gaps between consecutive document ids before compressing them?",
+            "es": "¿Por qué los postings se guardan como huecos entre ids de documento consecutivos antes de comprimirlos?"
+          },
+          "options": {
+            "en": [
+              "Gaps make Boolean merges unnecessary",
+              "Gaps of frequent terms are small numbers that need only a few bits, while the raw ids can be as large as the collection",
+              "Gaps remove duplicate documents from the index",
+              "Gaps allow the postings to be stored unsorted"
+            ],
+            "es": [
+              "Los huecos hacen innecesarias las mezclas booleanas",
+              "Los huecos de los términos frecuentes son números pequeños que necesitan pocos bits, mientras que los ids crudos pueden ser tan grandes como la colección",
+              "Los huecos quitan documentos duplicados del índice",
+              "Los huecos permiten guardar los postings sin ordenar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A term in almost every document has gaps of 1 or 2, which fit in one byte or a few bits, whereas a raw id in a large collection needs 4 bytes. Gap encoding requires sorted postings (negative gaps would break it) and the merge still works by decoding on the fly.",
+            "es": "Un término que está en casi todos los documentos tiene huecos de 1 o 2, que caben en un byte o en unos pocos bits, mientras que un id crudo en una colección grande necesita 4 bytes. La codificación por huecos requiere postings ordenados (los huecos negativos la romperían) y la mezcla sigue funcionando decodificando al vuelo."
+          }
+        }
+      ]
+    },
+    "ir-ranking": {
+      "minutes": 120,
+      "prerequisites": [
+        "ir-indexing"
+      ],
+      "whyItMatters": {
+        "en": "Boolean retrieval answers yes or no, but a web query matches millions of pages and users look at the first ten. Ranking is the heart of a search engine, and this module builds the three families of scoring functions that every modern system still uses as features or as a first stage. TF-IDF and the vector space model capture two intuitions: a word repeated in a document is evidence of aboutness, and a word that appears everywhere is not. BM25 refines them with saturation and length normalisation and has been the strongest lexical baseline for thirty years; it is also the first stage of most retrieval-augmented generation systems. Language-model retrieval reframes ranking as probability: how likely is it that this document's word distribution produced the query, with smoothing playing the role idf played before. If you took NLP you met TF-IDF and BM25 briefly as tools; here you look inside them, tune their parameters, and make them fast with accumulators and a top-k heap. The last topic covers what happens before ranking: correcting 'nebla' to 'nebula', completing 'sat' to 'saturn rings' and expanding a query with related terms, because the best ranking function cannot rescue a query that matches nothing.",
+        "es": "La recuperación booleana responde sí o no, pero una consulta web coincide con millones de páginas y los usuarios miran las primeras diez. El ranking es el corazón de un buscador, y este módulo construye las tres familias de funciones de puntuación que todo sistema moderno sigue usando como rasgos o como primera etapa. TF-IDF y el modelo de espacio vectorial capturan dos intuiciones: una palabra repetida en un documento es evidencia de que trata de eso, y una palabra que aparece en todas partes no lo es. BM25 las refina con saturación y normalización por longitud y lleva treinta años como la línea base léxica más fuerte; además es la primera etapa de la mayoría de los sistemas de generación aumentada con recuperación. La recuperación con modelos de lenguaje replantea el ranking como probabilidad: qué tan probable es que la distribución de palabras de este documento haya producido la consulta, con el suavizado haciendo el papel que antes hacía la idf. Si tomaste PLN, conociste TF-IDF y BM25 brevemente como herramientas; aquí miras dentro de ellos, ajustas sus parámetros y los haces rápidos con acumuladores y un montículo para el top-k. El último tema cubre lo que pasa antes del ranking: corregir 'nebla' a 'nebula', completar 'sat' a 'saturn rings' y expandir una consulta con términos relacionados, porque la mejor función de ranking no puede rescatar una consulta que no coincide con nada."
+      },
+      "objectives": {
+        "en": [
+          "Compute raw, logarithmic, boolean and augmented term frequencies and idf = log(N / df), and score documents with the SMART lnc.ltc scheme, explaining what each letter does.",
+          "Score a query term-at-a-time with accumulators over postings that store normalised weights, return the top k with a size-k min-heap, and approximate it with champion lists.",
+          "Implement BM25, explain how k1 controls term-frequency saturation and b controls length normalisation, and predict how changing each parameter reorders a ranking.",
+          "Derive the Robertson-Sparck Jones weight of the binary independence model, and rank by query likelihood with Jelinek-Mercer and Dirichlet smoothing, explaining the role of mu.",
+          "Correct misspelt query terms with a bigram index and edit distance, autocomplete prefixes with a trie and a heap, and expand queries with co-occurring terms, recognising when expansion drifts."
+        ],
+        "es": [
+          "Calcular frecuencias de término crudas, logarítmicas, booleanas y aumentadas y la idf = log(N / df), y puntuar documentos con el esquema SMART lnc.ltc, explicando qué hace cada letra.",
+          "Puntuar una consulta término por término con acumuladores sobre postings que guardan pesos normalizados, devolver el top k con un montículo mínimo de tamaño k y aproximarlo con listas de campeones.",
+          "Implementar BM25, explicar cómo k1 controla la saturación de la frecuencia de término y b la normalización por longitud, y predecir cómo cambiar cada parámetro reordena un ranking.",
+          "Deducir el peso de Robertson-Sparck Jones del modelo de independencia binaria y ordenar por verosimilitud de la consulta con suavizado de Jelinek-Mercer y de Dirichlet, explicando el papel de mu.",
+          "Corregir términos mal escritos de la consulta con un índice de bigramas y la distancia de edición, autocompletar prefijos con un trie y un montículo, y expandir consultas con términos que coaparecen, reconociendo cuándo la expansión se desvía."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The inverted index, postings lists and document frequencies from Indexing Text",
+          "Logarithms, conditional probability and maximum-likelihood estimation from Statistics",
+          "Heaps (heapq), tries and dynamic programming from Data Structures & Algorithms"
+        ],
+        "es": [
+          "El índice invertido, las listas de postings y las frecuencias de documento de Indexación de texto",
+          "Logaritmos, probabilidad condicional y estimación por máxima verosimilitud de Estadística",
+          "Montículos (heapq), tries y programación dinámica de Estructuras de datos y algoritmos"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "tf-idf multiplies a damped term frequency (1 + log tf) by idf = log(N / df): a term counts more the more often it appears in the document and the fewer documents contain it. Cosine normalisation stops long documents from winning by sheer length.",
+          "Real engines score term-at-a-time into accumulators and keep the k best with a min-heap of size k, which is O(n log k) instead of sorting all n scores. Champion lists and index elimination trade a little accuracy for much less work.",
+          "BM25 = sum of idf * tf (k1 + 1) / (tf + k1 (1 - b + b dl / avgdl)). k1 (about 1.2) caps what repetition can buy, b (about 0.75) penalises long documents; k1 = 0 is boolean and b = 0 ignores length.",
+          "With no relevance information the RSJ weight is an idf. Query likelihood ranks by log P(q | d); smoothing with the collection model avoids zeros and acts like idf. Dirichlet's mu adapts to length: short documents are smoothed more.",
+          "Queries need repair before ranking: a k-gram index finds spelling candidates cheaply and edit distance plus term frequency picks one; a trie with counts gives autocomplete; expansion adds related terms but can drift off topic."
+        ],
+        "es": [
+          "tf-idf multiplica una frecuencia de término amortiguada (1 + log tf) por la idf = log(N / df): un término pesa más cuanto más aparece en el documento y cuantos menos documentos lo contienen. La normalización coseno evita que los documentos largos ganen solo por su longitud.",
+          "Los motores reales puntúan término por término en acumuladores y guardan los k mejores con un montículo mínimo de tamaño k, que es O(n log k) en lugar de ordenar los n puntajes. Las listas de campeones y la eliminación de términos cambian un poco de precisión por mucho menos trabajo.",
+          "BM25 = suma de idf * tf (k1 + 1) / (tf + k1 (1 - b + b dl / avgdl)). k1 (cerca de 1,2) limita lo que la repetición puede comprar y b (cerca de 0,75) penaliza los documentos largos; k1 = 0 es booleano y b = 0 ignora la longitud.",
+          "Sin información de relevancia, el peso RSJ es una idf. La verosimilitud de la consulta ordena por log P(q | d); suavizar con el modelo de la colección evita los ceros y actúa como idf. El mu de Dirichlet se adapta a la longitud: los documentos cortos se suavizan más.",
+          "Las consultas necesitan reparación antes del ranking: un índice de k-gramas encuentra candidatos ortográficos barato y la distancia de edición más la frecuencia elige uno; un trie con conteos da el autocompletado; la expansión agrega términos relacionados pero puede desviarse del tema."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using raw term frequency without damping or length normalisation, so a page that repeats a keyword 50 times, or a very long page, outranks a short focused answer.",
+          "Computing idf or avgdl from the query results instead of the whole collection, or mixing log bases between query and document weights and then comparing scores across systems.",
+          "Sorting every candidate score to take the top 10, or popping from a max-heap of all scores, instead of keeping a bounded min-heap of size k.",
+          "Leaving query likelihood unsmoothed, so a single query word missing from a document gives log 0 and removes an otherwise excellent document from the ranking."
+        ],
+        "es": [
+          "Usar la frecuencia de término cruda sin amortiguar ni normalizar por longitud, de modo que una página que repite una palabra clave 50 veces, o una página muy larga, supera a una respuesta corta y enfocada.",
+          "Calcular la idf o el avgdl con los resultados de la consulta en lugar de con toda la colección, o mezclar bases de logaritmo entre los pesos de la consulta y del documento y luego comparar puntajes entre sistemas.",
+          "Ordenar todos los puntajes candidatos para tomar los 10 mejores, o sacar de un montículo máximo con todos los puntajes, en lugar de mantener un montículo mínimo acotado de tamaño k.",
+          "Dejar la verosimilitud de la consulta sin suavizar, de modo que una sola palabra de la consulta ausente en un documento da log 0 y saca del ranking a un documento por lo demás excelente."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the TF-IDF example, switch the document side from lnc to ltc (add idf to documents too) and compare the two rankings for 'clear night sky'.",
+          "Core: add a document-at-a-time scorer to the top-k example that walks all postings lists in parallel by doc id, and check that it returns exactly the same top 5 as the term-at-a-time version.",
+          "Core: grid-search k1 in {0.5, 0.9, 1.2, 2.0} and b in {0.25, 0.5, 0.75, 1.0} in the BM25 example and report which settings put the short how-to (doc 0) first for three different queries.",
+          "Stretch: extend the spelling corrector in the query-processing example to choose between candidates using the other query words (for example a bigram count from the notes) instead of only term frequency."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de TF-IDF, cambia el lado del documento de lnc a ltc (agrega idf también a los documentos) y compara los dos rankings para 'clear night sky'.",
+          "Núcleo: agrega al ejemplo de top-k un puntuador documento por documento que recorra todas las listas de postings en paralelo por id, y comprueba que devuelve exactamente el mismo top 5 que la versión término por término.",
+          "Núcleo: busca en rejilla k1 en {0,5; 0,9; 1,2; 2,0} y b en {0,25; 0,5; 0,75; 1,0} en el ejemplo de BM25 y reporta qué combinaciones ponen primero la guía corta (doc 0) para tres consultas distintas.",
+          "Reto: extiende el corrector ortográfico del ejemplo de procesamiento de consultas para que elija entre candidatos usando las demás palabras de la consulta (por ejemplo, un conteo de bigramas de las notas) en lugar de solo la frecuencia del término."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In the TF-IDF example 'the' has idf 0.079 and 'meteor' 0.778. Explain where those numbers come from, why log tf gives a document with five 'comet's 1.699 rather than 5, and what cosine normalisation does to a very long document.",
+          "Why does keeping a min-heap of size k find the top k scores correctly, and what is its cost compared with sorting all n accumulators? When would champion lists return a different top k?",
+          "In BM25, what happens to the score of a keyword-stuffed page as tf grows, and how do k1 and b change the comparison between a long guide and a short how-to?",
+          "Explain why query likelihood without smoothing fails for 'saturn ice storm', how Dirichlet smoothing with mu fixes it, and why a large mu makes all documents look alike."
+        ],
+        "es": [
+          "En el ejemplo de TF-IDF, 'the' tiene idf 0,079 y 'meteor' 0,778. Explica de dónde salen esos números, por qué log tf le da a un documento con cinco 'comet' 1,699 en lugar de 5, y qué le hace la normalización coseno a un documento muy largo.",
+          "¿Por qué mantener un montículo mínimo de tamaño k encuentra correctamente los k mejores puntajes, y cuál es su costo comparado con ordenar los n acumuladores? ¿Cuándo devolverían las listas de campeones un top k distinto?",
+          "En BM25, ¿qué le pasa al puntaje de una página rellena de palabras clave cuando tf crece, y cómo cambian k1 y b la comparación entre una guía larga y una guía corta?",
+          "Explica por qué la verosimilitud de la consulta sin suavizado falla con 'saturn ice storm', cómo lo arregla el suavizado de Dirichlet con mu, y por qué un mu grande hace que todos los documentos se parezcan."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Term Weighting and TF-IDF",
+            "es": "Ponderación de términos y TF-IDF"
+          },
+          "definition": {
+            "en": "A term's weight in a document combines how often it occurs there (term frequency, usually damped as 1 + log tf) with how rare it is in the collection (idf = log(N / df)). SMART notation names the choices for document and query, such as lnc.ltc: log tf, no idf, cosine for documents; log tf, idf, cosine for queries.",
+            "es": "El peso de un término en un documento combina cuántas veces aparece ahí (frecuencia de término, normalmente amortiguada como 1 + log tf) con qué tan raro es en la colección (idf = log(N / df)). La notación SMART nombra las opciones para documento y consulta, como lnc.ltc: log tf, sin idf, coseno para documentos; log tf, idf, coseno para consultas."
+          }
+        },
+        {
+          "term": {
+            "en": "Vector Space Model and Top-k Scoring",
+            "es": "Modelo de espacio vectorial y top-k"
+          },
+          "definition": {
+            "en": "Documents and queries are vectors of term weights and are ranked by cosine similarity, the dot product of length-normalised vectors. Efficient scoring walks the query terms' postings, adds contributions into accumulators, and keeps the k best scores in a size-k min-heap; champion lists keep only each term's highest-weight postings.",
+            "es": "Los documentos y las consultas son vectores de pesos de términos y se ordenan por similitud coseno, el producto punto de vectores normalizados por longitud. La puntuación eficiente recorre los postings de los términos de la consulta, suma contribuciones en acumuladores y guarda los k mejores puntajes en un montículo mínimo de tamaño k; las listas de campeones guardan solo los postings de mayor peso de cada término."
+          }
+        },
+        {
+          "term": {
+            "en": "BM25",
+            "es": "BM25"
+          },
+          "definition": {
+            "en": "Okapi BM25 scores a document as the sum over query terms of idf(t) * tf * (k1 + 1) / (tf + k1 * (1 - b + b * dl / avgdl)). The tf part saturates toward k1 + 1, so repetition has diminishing returns, and b scales the penalty for documents longer than average. Typical values are k1 between 1.2 and 2 and b = 0.75.",
+            "es": "Okapi BM25 puntúa un documento como la suma, sobre los términos de la consulta, de idf(t) * tf * (k1 + 1) / (tf + k1 * (1 - b + b * dl / avgdl)). La parte de tf se satura hacia k1 + 1, así que la repetición rinde cada vez menos, y b escala la penalización de los documentos más largos que el promedio. Los valores típicos son k1 entre 1,2 y 2 y b = 0,75."
+          }
+        },
+        {
+          "term": {
+            "en": "Probabilistic and Language-Model Retrieval",
+            "es": "Recuperación probabilística y con modelos de lenguaje"
+          },
+          "definition": {
+            "en": "The binary independence model ranks by the log odds of relevance, giving each term the Robertson-Sparck Jones weight, which is an idf when no judgements exist. Query likelihood ranks by log P(q | M_d) using a smoothed unigram model of each document: Jelinek-Mercer mixes it with the collection model by a fixed lambda; Dirichlet uses (tf + mu P(t | C)) / (dl + mu).",
+            "es": "El modelo de independencia binaria ordena por el logaritmo de las probabilidades a favor de la relevancia y le da a cada término el peso de Robertson-Sparck Jones, que es una idf cuando no hay juicios. La verosimilitud de la consulta ordena por log P(q | M_d) usando un modelo unigrama suavizado de cada documento: Jelinek-Mercer lo mezcla con el modelo de la colección con una lambda fija; Dirichlet usa (tf + mu P(t | C)) / (dl + mu)."
+          }
+        },
+        {
+          "term": {
+            "en": "Query Processing: Spelling, Autocomplete and Expansion",
+            "es": "Procesamiento de consultas: ortografía, autocompletado y expansión"
+          },
+          "definition": {
+            "en": "Steps applied to a query before ranking. Spelling correction finds candidate terms sharing many character k-grams (Jaccard over a k-gram index) and picks by edit distance and frequency. Autocomplete walks a trie of past queries under the typed prefix and returns the most frequent completions. Query expansion adds synonyms or co-occurring terms to raise recall.",
+            "es": "Pasos que se aplican a una consulta antes del ranking. La corrección ortográfica encuentra términos candidatos que comparten muchos k-gramas de caracteres (Jaccard sobre un índice de k-gramas) y elige por distancia de edición y frecuencia. El autocompletado recorre un trie de consultas pasadas bajo el prefijo escrito y devuelve las terminaciones más frecuentes. La expansión de consultas agrega sinónimos o términos que coaparecen para subir la exhaustividad."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Introduction to Information Retrieval, chapter 6: scoring, term weighting and the vector space model",
+            "es": "Introduction to Information Retrieval, capítulo 6: puntuación, ponderación de términos y modelo de espacio vectorial (en inglés)"
+          },
+          "url": "https://nlp.stanford.edu/IR-book/html/htmledition/scoring-term-weighting-and-the-vector-space-model-1.html"
+        },
+        {
+          "label": {
+            "en": "Introduction to Information Retrieval, section 11.4.3: Okapi BM25",
+            "es": "Introduction to Information Retrieval, sección 11.4.3: Okapi BM25 (en inglés)"
+          },
+          "url": "https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html"
+        },
+        {
+          "label": {
+            "en": "Introduction to Information Retrieval, chapter 12: language models for information retrieval",
+            "es": "Introduction to Information Retrieval, capítulo 12: modelos de lenguaje para recuperación de información (en inglés)"
+          },
+          "url": "https://nlp.stanford.edu/IR-book/html/htmledition/language-models-for-information-retrieval-1.html"
+        },
+        {
+          "label": {
+            "en": "Introduction to Information Retrieval, chapter 3: dictionaries and tolerant retrieval",
+            "es": "Introduction to Information Retrieval, capítulo 3: diccionarios y recuperación tolerante (en inglés)"
+          },
+          "url": "https://nlp.stanford.edu/IR-book/html/htmledition/dictionaries-and-tolerant-retrieval-1.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A collection has N = 1,000,000 documents. Term A appears in 100 documents and term B in 100,000. With idf = log10(N / df), what are their idf values?",
+            "es": "Una colección tiene N = 1 000 000 de documentos. El término A aparece en 100 documentos y el B en 100 000. Con idf = log10(N / df), ¿cuáles son sus valores de idf?"
+          },
+          "options": {
+            "en": [
+              "A = 4, B = 1",
+              "A = 10,000, B = 10",
+              "A = 1, B = 4",
+              "Both 6, because N is the same"
+            ],
+            "es": [
+              "A = 4, B = 1",
+              "A = 10 000, B = 10",
+              "A = 1, B = 4",
+              "Ambos 6, porque N es el mismo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "log10(1,000,000 / 100) = log10(10,000) = 4 and log10(1,000,000 / 100,000) = log10(10) = 1. The rarer term gets the larger weight. 10,000 and 10 are N / df before taking the logarithm, which damps the ratio.",
+            "es": "log10(1 000 000 / 100) = log10(10 000) = 4 y log10(1 000 000 / 100 000) = log10(10) = 1. El término más raro recibe el peso mayor. 10 000 y 10 son N / df antes de tomar el logaritmo, que amortigua la razón."
+          }
+        },
+        {
+          "question": {
+            "en": "You need the 10 best of 2 million accumulator scores. Which approach is the standard efficient one?",
+            "es": "Necesitas los 10 mejores de 2 millones de puntajes en acumuladores. ¿Cuál es el enfoque eficiente estándar?"
+          },
+          "options": {
+            "en": [
+              "Sort all 2 million scores and take the first 10",
+              "Keep a min-heap of size 10: push while it has room, otherwise replace the root when a score beats it",
+              "Build a max-heap of all 2 million scores and pop 10 times, which is always faster than any alternative",
+              "Scan the scores 10 times, taking the maximum each time"
+            ],
+            "es": [
+              "Ordenar los 2 millones de puntajes y tomar los primeros 10",
+              "Mantener un montículo mínimo de tamaño 10: insertar mientras haya espacio y si no, reemplazar la raíz cuando un puntaje la supere",
+              "Construir un montículo máximo con los 2 millones de puntajes y sacar 10 veces, que siempre es más rápido que cualquier alternativa",
+              "Recorrer los puntajes 10 veces tomando el máximo cada vez"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The bounded min-heap costs O(n log k) time and O(k) memory, and its root is always the weakest of the current top k, so one comparison rejects most scores. Sorting is O(n log n). Heapifying everything is O(n + k log n), which is also fine in time but needs O(n) extra memory; 10 scans cost 10n.",
+            "es": "El montículo mínimo acotado cuesta O(n log k) de tiempo y O(k) de memoria, y su raíz siempre es el más débil del top k actual, así que una comparación descarta la mayoría de los puntajes. Ordenar es O(n log n). Convertir todo en montículo es O(n + k log n), también bien en tiempo pero con O(n) de memoria extra; 10 recorridos cuestan 10n."
+          }
+        },
+        {
+          "question": {
+            "en": "In BM25, what happens to the term-frequency component tf * (k1 + 1) / (tf + k1) as tf grows very large (average-length document)?",
+            "es": "En BM25, ¿qué le pasa al componente de frecuencia de término tf * (k1 + 1) / (tf + k1) cuando tf crece mucho (documento de longitud promedio)?"
+          },
+          "options": {
+            "en": [
+              "It grows linearly with tf",
+              "It approaches k1 + 1",
+              "It approaches 0",
+              "It approaches 1 / k1"
+            ],
+            "es": [
+              "Crece linealmente con tf",
+              "Se acerca a k1 + 1",
+              "Se acerca a 0",
+              "Se acerca a 1 / k1"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Divide numerator and denominator by tf: (k1 + 1) / (1 + k1 / tf) tends to k1 + 1. This saturation is why keyword stuffing has a ceiling in BM25; with k1 = 1.2 the component never exceeds 2.2, and with k1 = 0 it is always 1 (boolean).",
+            "es": "Divide numerador y denominador entre tf: (k1 + 1) / (1 + k1 / tf) tiende a k1 + 1. Esta saturación es la razón de que rellenar con palabras clave tenga un techo en BM25; con k1 = 1,2 el componente nunca pasa de 2,2, y con k1 = 0 siempre vale 1 (booleano)."
+          }
+        },
+        {
+          "question": {
+            "en": "What does setting b = 0 in BM25 do?",
+            "es": "¿Qué hace poner b = 0 en BM25?"
+          },
+          "options": {
+            "en": [
+              "Turns off idf",
+              "Turns off document length normalisation",
+              "Makes every term frequency count as 1",
+              "Makes BM25 identical to cosine similarity"
+            ],
+            "es": [
+              "Apaga la idf",
+              "Apaga la normalización por longitud del documento",
+              "Hace que toda frecuencia de término cuente como 1",
+              "Hace a BM25 idéntico a la similitud coseno"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The length factor is (1 - b + b * dl / avgdl). With b = 0 it equals 1 whatever the length, so a long guide and a short how-to with the same term frequencies get the same score. Making tf count as 1 is k1 = 0.",
+            "es": "El factor de longitud es (1 - b + b * dl / avgdl). Con b = 0 vale 1 sin importar la longitud, así que una guía larga y una corta con las mismas frecuencias de término obtienen el mismo puntaje. Hacer que tf cuente como 1 corresponde a k1 = 0."
+          }
+        },
+        {
+          "question": {
+            "en": "A document of length 32 contains 'rings' once; the collection probability of 'rings' is 0.069. With Dirichlet smoothing and mu = 10, what is P(rings | d)?",
+            "es": "Un documento de longitud 32 contiene 'rings' una vez; la probabilidad de 'rings' en la colección es 0,069. Con suavizado de Dirichlet y mu = 10, ¿cuánto vale P(rings | d)?"
+          },
+          "options": {
+            "en": [
+              "1 / 32 = 0.031",
+              "(1 + 10 x 0.069) / (32 + 10) = 0.040",
+              "0.5 x 1/32 + 0.5 x 0.069 = 0.050",
+              "0.069"
+            ],
+            "es": [
+              "1 / 32 = 0,031",
+              "(1 + 10 x 0,069) / (32 + 10) = 0,040",
+              "0,5 x 1/32 + 0,5 x 0,069 = 0,050",
+              "0,069"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Dirichlet adds mu pseudo-counts distributed like the collection: (tf + mu P(t | C)) / (dl + mu) = 1.69 / 42 = 0.040. 0.031 is the unsmoothed MLE and 0.050 is Jelinek-Mercer with lambda = 0.5.",
+            "es": "Dirichlet suma mu pseudoconteos repartidos como en la colección: (tf + mu P(t | C)) / (dl + mu) = 1,69 / 42 = 0,040. 0,031 es la MLE sin suavizar y 0,050 es Jelinek-Mercer con lambda = 0,5."
+          }
+        },
+        {
+          "question": {
+            "en": "A spelling corrector proposes candidates for 'tial' by bigram Jaccard. 'partial' scores 0.44 and 'tail' 0.25. Why does the main example still choose 'tail'?",
+            "es": "Un corrector ortográfico propone candidatos para 'tial' por Jaccard de bigramas. 'partial' obtiene 0,44 y 'tail' 0,25. ¿Por qué el ejemplo principal aun así elige 'tail'?"
+          },
+          "options": {
+            "en": [
+              "Because 'tail' is alphabetically first",
+              "Because Jaccard only filters candidates; they are then ranked by Damerau edit distance, where 'tail' is one transposition away and 'partial' three edits",
+              "Because shorter words are always preferred",
+              "Because 'partial' is a stop word"
+            ],
+            "es": [
+              "Porque 'tail' va primero en orden alfabético",
+              "Porque Jaccard solo filtra candidatos; luego se ordenan por distancia de edición de Damerau, donde 'tail' está a una transposición y 'partial' a tres ediciones",
+              "Porque siempre se prefieren las palabras más cortas",
+              "Porque 'partial' es una palabra vacía"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The k-gram index is a cheap filter that finds words sharing many character pairs. The final choice uses edit distance, with swapping two neighbouring letters counted as one edit, and term frequency to break ties. Jaccard alone would pick 'partial'.",
+            "es": "El índice de k-gramas es un filtro barato que encuentra palabras que comparten muchos pares de caracteres. La elección final usa la distancia de edición, contando el intercambio de dos letras vecinas como una edición, y la frecuencia del término para desempatar. Jaccard solo elegiría 'partial'."
+          }
+        }
+      ]
+    },
+    "ir-evaluation": {
+      "minutes": 115,
+      "prerequisites": [
+        "ir-ranking"
+      ],
+      "whyItMatters": {
+        "en": "In the previous module you changed k1, b and mu and watched rankings move, but were they better? Without measurement, tuning a search engine is guesswork, and intuitions built on two or three queries are usually wrong. Information retrieval has the oldest evaluation culture in computer science: the Cranfield experiments of the 1960s and the TREC conferences since 1992 established test collections, pooled relevance judgements and metrics such as average precision and nDCG that every search, recommendation and retrieval-augmented generation team still reports. This module builds that toolkit from scratch and shows where it misleads: unjudged documents, disagreeing assessors, six queries that are not enough for statistical significance. Then it closes the loop. Relevance feedback with Rocchio uses judgements to rewrite the query itself. Online evaluation measures real users through clicks, where an A/B test on click-through rate can need thousands of sessions and interleaving can decide with far fewer. Finally, learning to rank turns ranking into supervised learning: combine BM25, title matches, quality and length into one model trained on judgements, which is how production engines combine hundreds of signals.",
+        "es": "En el módulo anterior cambiaste k1, b y mu y viste moverse los rankings, pero ¿eran mejores? Sin medir, ajustar un buscador es adivinar, y las intuiciones basadas en dos o tres consultas suelen estar equivocadas. La recuperación de información tiene la cultura de evaluación más antigua de la computación: los experimentos de Cranfield de los años sesenta y las conferencias TREC desde 1992 establecieron las colecciones de prueba, los juicios de relevancia por pooling y métricas como la precisión promedio y el nDCG que todo equipo de búsqueda, recomendación y generación aumentada con recuperación sigue reportando. Este módulo construye esas herramientas desde cero y muestra dónde engañan: documentos sin juzgar, evaluadores que no coinciden, seis consultas que no alcanzan para la significancia estadística. Luego cierra el ciclo. La retroalimentación de relevancia con Rocchio usa los juicios para reescribir la propia consulta. La evaluación en línea mide a usuarios reales a través de sus clics, donde una prueba A/B sobre la tasa de clics puede necesitar miles de sesiones y el intercalado puede decidir con muchas menos. Por último, el aprendizaje de ranking convierte el ranking en aprendizaje supervisado: combinar BM25, coincidencias en el título, calidad y longitud en un solo modelo entrenado con juicios, que es como los motores en producción combinan cientos de señales."
+      },
+      "objectives": {
+        "en": [
+          "Build a test collection with topics and graded judgements, pool the top results of several systems, measure assessor agreement with Cohen's kappa, and explain how unjudged documents bias the scores of new systems.",
+          "Compute precision, recall and F1 at k, the 11-point interpolated precision-recall curve, average precision, R-precision, reciprocal rank and nDCG with graded gains, and aggregate them into MAP, MRR and mean nDCG.",
+          "Compare two systems per query and test whether a difference is significant with a paired randomisation test, explaining why few queries give weak evidence.",
+          "Apply Rocchio relevance feedback and pseudo-relevance feedback, choose alpha, beta and gamma, and recognise query drift.",
+          "Simulate users with a cascade click model, run an A/B test with a two-proportion z-test and a team-draft interleaving experiment, and train a pointwise learning-to-rank model with logistic regression, evaluated by nDCG@5 on held-out queries."
+        ],
+        "es": [
+          "Construir una colección de prueba con temas y juicios graduados, juntar por pooling los primeros resultados de varios sistemas, medir el acuerdo entre evaluadores con la kappa de Cohen y explicar cómo los documentos sin juzgar sesgan los puntajes de sistemas nuevos.",
+          "Calcular precisión, exhaustividad y F1 en k, la curva interpolada de precisión-exhaustividad en 11 puntos, la precisión promedio, la precisión R, el rango recíproco y el nDCG con ganancias graduadas, y agregarlos en MAP, MRR y nDCG medio.",
+          "Comparar dos sistemas consulta por consulta y probar si una diferencia es significativa con una prueba de aleatorización pareada, explicando por qué pocas consultas dan evidencia débil.",
+          "Aplicar la retroalimentación de relevancia de Rocchio y la pseudorretroalimentación, elegir alpha, beta y gamma, y reconocer la deriva de la consulta.",
+          "Simular usuarios con un modelo de clics en cascada, correr una prueba A/B con una prueba z de dos proporciones y un experimento de intercalado por draft de equipos, y entrenar un modelo de aprendizaje de ranking puntual con regresión logística, evaluado con nDCG@5 en consultas separadas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "BM25, tf-idf vectors and cosine similarity from Ranking and Relevance",
+          "Proportions, the normal distribution, hypothesis tests and p-values from Statistics",
+          "Logistic regression and gradient descent at an introductory level (explained again in the example)"
+        ],
+        "es": [
+          "BM25, vectores tf-idf y similitud coseno de Ranking y relevancia",
+          "Proporciones, la distribución normal, pruebas de hipótesis y valores p de Estadística",
+          "Regresión logística y descenso por gradiente a nivel introductorio (se explican de nuevo en el ejemplo)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A test collection is documents, topics and relevance judgements. Pooling judges only the union of the top k results of several systems; unjudged documents count as non-relevant, which underrates systems that find documents nobody judged.",
+          "Precision at k ignores order inside the top k and recall needs the number of relevant documents. AP averages the precision at each relevant document and rewards ranking them early; nDCG uses graded gains with a log discount; MRR looks only at the first relevant result.",
+          "Average a metric over many queries and compare systems per query: report wins and losses and a paired significance test. A large mean gain over six queries can still have p around 0.1.",
+          "Rocchio moves the query vector toward the centroid of relevant documents (beta) and away from non-relevant ones (gamma). Pseudo-relevance feedback assumes the top results are relevant: it helps when they are, and drifts when they are not.",
+          "Online, clicks are noisy and biased by position. Interleaving shows one merged list and credits each click to the ranker that contributed the document, so it detects differences with far fewer sessions than an A/B test on CTR. Learning to rank fits a model that combines many features."
+        ],
+        "es": [
+          "Una colección de prueba son documentos, temas y juicios de relevancia. El pooling juzga solo la unión de los primeros k resultados de varios sistemas; los documentos sin juzgar cuentan como no relevantes, lo que subestima a los sistemas que encuentran documentos que nadie juzgó.",
+          "La precisión en k ignora el orden dentro del top k y la exhaustividad necesita el número de documentos relevantes. La AP promedia la precisión en cada documento relevante y premia ponerlos pronto; el nDCG usa ganancias graduadas con un descuento logarítmico; el MRR solo mira el primer resultado relevante.",
+          "Promedia una métrica sobre muchas consultas y compara sistemas por consulta: reporta victorias y derrotas y una prueba de significancia pareada. Una gran ganancia media sobre seis consultas todavía puede tener p cercano a 0,1.",
+          "Rocchio mueve el vector de la consulta hacia el centroide de los documentos relevantes (beta) y lo aleja de los no relevantes (gamma). La pseudorretroalimentación supone que los primeros resultados son relevantes: ayuda cuando lo son y se desvía cuando no.",
+          "En línea, los clics son ruidosos y están sesgados por la posición. El intercalado muestra una sola lista mezclada y acredita cada clic al ranker que aportó el documento, así que detecta diferencias con muchas menos sesiones que una prueba A/B sobre la CTR. El aprendizaje de ranking ajusta un modelo que combina muchos rasgos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Declaring a winner from the mean over a handful of queries without looking at per-query differences or a significance test, or tuning parameters on the same queries used to report results.",
+          "Evaluating a new system against judgements pooled only from old systems and treating every unjudged document as non-relevant without reporting how many of its top results were unjudged.",
+          "Computing nDCG with the ideal ranking taken from the system's own results instead of from all judged documents, or computing AP by dividing by the number of retrieved relevant documents instead of all relevant ones.",
+          "Reading raw click-through rate as relevance: clicks depend heavily on position and snippets, and CTR barely moves when ranking improves inside the top results."
+        ],
+        "es": [
+          "Declarar un ganador con la media sobre un puñado de consultas sin mirar las diferencias por consulta ni una prueba de significancia, o ajustar parámetros con las mismas consultas con las que se reportan los resultados.",
+          "Evaluar un sistema nuevo con juicios agrupados solo a partir de sistemas viejos y tratar todo documento sin juzgar como no relevante sin reportar cuántos de sus primeros resultados no tenían juicio.",
+          "Calcular el nDCG con el ranking ideal sacado de los propios resultados del sistema en lugar de todos los documentos juzgados, o calcular la AP dividiendo entre los relevantes recuperados en lugar de entre todos los relevantes.",
+          "Leer la tasa de clics cruda como relevancia: los clics dependen mucho de la posición y de los fragmentos, y la CTR apenas se mueve cuando el ranking mejora dentro de los primeros resultados."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the metrics example, switch nDCG to linear gains (gain = grade instead of 2^grade - 1) and see which of the two rankings changes more.",
+          "Core: add R-precision and P@10 columns to the main example's report, and run the randomisation test on nDCG@10 differences as well as AP.",
+          "Core: in the Rocchio example, try pseudo-relevance feedback with the top 1, 2 and 3 documents for both queries and find the depth at which 'mars' starts to drift.",
+          "Stretch: implement a pairwise learner in the learning-to-rank example (logistic regression on feature differences of pairs with different grades) and compare its test nDCG@5 and pairwise accuracy with the pointwise model."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de métricas, cambia el nDCG a ganancias lineales (ganancia = grado en lugar de 2^grado - 1) y mira cuál de los dos rankings cambia más.",
+          "Núcleo: agrega columnas de precisión R y P@10 al reporte del ejemplo principal, y corre la prueba de aleatorización sobre las diferencias de nDCG@10 además de la AP.",
+          "Núcleo: en el ejemplo de Rocchio, prueba la pseudorretroalimentación con los primeros 1, 2 y 3 documentos para ambas consultas y encuentra la profundidad en la que 'mars' empieza a desviarse.",
+          "Reto: implementa un aprendiz por pares en el ejemplo de aprendizaje de ranking (regresión logística sobre diferencias de rasgos de pares con grados distintos) y compara su nDCG@5 de prueba y su exactitud por pares con el modelo puntual."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does pooling make judging feasible, and why can it make a genuinely better new system look worse? How would you detect that this is happening?",
+          "Two rankings both have P@10 = 0.5. Explain how average precision and nDCG can still differ between them, and why MRR might call them equal.",
+          "Explain what Rocchio's alpha, beta and gamma do, why negative weights are usually dropped, and why pseudo-relevance feedback helped 'mars rover' but hurt 'mars'.",
+          "In the online example the A/B test on CTR could not separate the rankers even with 4,000 sessions, while interleaving did with 1,000. Why is interleaving more sensitive, and what does the cascade model assume about users?"
+        ],
+        "es": [
+          "¿Por qué el pooling hace factible juzgar, y por qué puede hacer que un sistema nuevo realmente mejor parezca peor? ¿Cómo detectarías que esto está pasando?",
+          "Dos rankings tienen ambos P@10 = 0,5. Explica cómo la precisión promedio y el nDCG aún pueden diferir entre ellos, y por qué el MRR podría decir que son iguales.",
+          "Explica qué hacen alpha, beta y gamma en Rocchio, por qué normalmente se descartan los pesos negativos y por qué la pseudorretroalimentación ayudó a 'mars rover' pero perjudicó a 'mars'.",
+          "En el ejemplo en línea la prueba A/B sobre la CTR no pudo separar los rankers ni con 4000 sesiones, mientras que el intercalado lo logró con 1000. ¿Por qué el intercalado es más sensible y qué supone el modelo de cascada sobre los usuarios?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Test Collections and Relevance Judgements",
+            "es": "Colecciones de prueba y juicios de relevancia"
+          },
+          "definition": {
+            "en": "A test collection (the Cranfield paradigm, as in TREC) has a fixed set of documents, a set of information needs written as topics, and relevance judgements (qrels), often graded. Pooling judges only the union of the top k documents from several systems; agreement between assessors is measured with Cohen's kappa, which corrects observed agreement for chance.",
+            "es": "Una colección de prueba (el paradigma de Cranfield, como en TREC) tiene un conjunto fijo de documentos, un conjunto de necesidades de información escritas como temas y juicios de relevancia (qrels), a menudo graduados. El pooling juzga solo la unión de los primeros k documentos de varios sistemas; el acuerdo entre evaluadores se mide con la kappa de Cohen, que corrige el acuerdo observado por el azar."
+          }
+        },
+        {
+          "term": {
+            "en": "Precision, Recall and Ranked Metrics",
+            "es": "Precisión, exhaustividad y métricas de ranking"
+          },
+          "definition": {
+            "en": "Precision is the fraction of retrieved documents that are relevant and recall the fraction of relevant documents retrieved, often measured at a cutoff k. Average precision averages the precision at the rank of each relevant document (zero for those never retrieved); MAP averages AP over queries. nDCG divides the discounted cumulative gain by its ideal value; MRR averages 1 / rank of the first relevant result.",
+            "es": "La precisión es la fracción de documentos recuperados que son relevantes y la exhaustividad la fracción de documentos relevantes que se recuperaron, a menudo medidas en un corte k. La precisión promedio promedia la precisión en el rango de cada documento relevante (cero para los nunca recuperados); MAP promedia la AP sobre las consultas. El nDCG divide la ganancia acumulada descontada entre su valor ideal; el MRR promedia 1 / rango del primer resultado relevante."
+          }
+        },
+        {
+          "term": {
+            "en": "Relevance Feedback and Rocchio",
+            "es": "Retroalimentación de relevancia y Rocchio"
+          },
+          "definition": {
+            "en": "Relevance feedback uses judgements on initial results to improve the query. Rocchio's update is q' = alpha q + beta * centroid(relevant) - gamma * centroid(non-relevant), with typical values alpha = 1, beta = 0.75, gamma = 0.15 and negative weights set to zero. Pseudo-relevance feedback assumes the top k results are relevant, without asking the user.",
+            "es": "La retroalimentación de relevancia usa juicios sobre los resultados iniciales para mejorar la consulta. La actualización de Rocchio es q' = alpha q + beta * centroide(relevantes) - gamma * centroide(no relevantes), con valores típicos alpha = 1, beta = 0,75, gamma = 0,15 y los pesos negativos puestos en cero. La pseudorretroalimentación supone que los primeros k resultados son relevantes, sin preguntarle al usuario."
+          }
+        },
+        {
+          "term": {
+            "en": "Online Evaluation: A/B Tests and Interleaving",
+            "es": "Evaluación en línea: pruebas A/B e intercalado"
+          },
+          "definition": {
+            "en": "Online evaluation measures real users. An A/B test splits traffic between two rankers and compares metrics such as click-through rate or reciprocal rank of clicks with a significance test. Interleaving (for example team-draft) merges both rankings into one list per query and credits each click to the ranker that contributed the clicked document; the ranker winning more queries is preferred.",
+            "es": "La evaluación en línea mide a usuarios reales. Una prueba A/B divide el tráfico entre dos rankers y compara métricas como la tasa de clics o el rango recíproco de los clics con una prueba de significancia. El intercalado (por ejemplo, por draft de equipos) mezcla ambos rankings en una sola lista por consulta y acredita cada clic al ranker que aportó el documento cliqueado; se prefiere el ranker que gana más consultas."
+          }
+        },
+        {
+          "term": {
+            "en": "Learning to Rank",
+            "es": "Aprendizaje de ranking"
+          },
+          "definition": {
+            "en": "Learning to rank trains a model to order documents from features of (query, document) pairs, such as BM25, title matches, link-based quality and length. Pointwise methods predict each document's relevance (regression or logistic regression), pairwise methods learn which of two documents is better (RankNet), and listwise methods optimise a ranking metric such as nDCG directly (LambdaMART).",
+            "es": "El aprendizaje de ranking entrena un modelo para ordenar documentos a partir de rasgos de pares (consulta, documento), como BM25, coincidencias en el título, calidad basada en enlaces y longitud. Los métodos puntuales predicen la relevancia de cada documento (regresión o regresión logística), los métodos por pares aprenden cuál de dos documentos es mejor (RankNet) y los métodos por listas optimizan directamente una métrica de ranking como el nDCG (LambdaMART)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Introduction to Information Retrieval, chapter 8: evaluation in information retrieval",
+            "es": "Introduction to Information Retrieval, capítulo 8: evaluación en recuperación de información (en inglés)"
+          },
+          "url": "https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-in-information-retrieval-1.html"
+        },
+        {
+          "label": {
+            "en": "Introduction to Information Retrieval, chapter 9: relevance feedback and query expansion",
+            "es": "Introduction to Information Retrieval, capítulo 9: retroalimentación de relevancia y expansión de consultas (en inglés)"
+          },
+          "url": "https://nlp.stanford.edu/IR-book/html/htmledition/relevance-feedback-and-query-expansion-1.html"
+        },
+        {
+          "label": {
+            "en": "Text REtrieval Conference (TREC), NIST: test collections and evaluation campaigns",
+            "es": "Text REtrieval Conference (TREC), NIST: colecciones de prueba y campañas de evaluación (en inglés)"
+          },
+          "url": "https://trec.nist.gov/"
+        },
+        {
+          "label": {
+            "en": "From RankNet to LambdaRank to LambdaMART: An Overview (Burges, Microsoft Research)",
+            "es": "From RankNet to LambdaRank to LambdaMART: An Overview (Burges, Microsoft Research) (en inglés)"
+          },
+          "url": "https://www.microsoft.com/en-us/research/publication/from-ranknet-to-lambdarank-to-lambdamart-an-overview/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A query has 4 relevant documents. A system returns them at ranks 1, 3 and 6, and the fourth is never retrieved. What is its average precision?",
+            "es": "Una consulta tiene 4 documentos relevantes. Un sistema los devuelve en los rangos 1, 3 y 6, y el cuarto nunca se recupera. ¿Cuál es su precisión promedio?"
+          },
+          "options": {
+            "en": [
+              "(1 + 2/3 + 3/6) / 3 = 0.722",
+              "(1 + 2/3 + 3/6) / 4 = 0.542",
+              "3 / 4 = 0.75",
+              "(1 + 1/3 + 1/6) / 4 = 0.375"
+            ],
+            "es": [
+              "(1 + 2/3 + 3/6) / 3 = 0,722",
+              "(1 + 2/3 + 3/6) / 4 = 0,542",
+              "3 / 4 = 0,75",
+              "(1 + 1/3 + 1/6) / 4 = 0,375"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Precision at each relevant rank is 1/1, 2/3 and 3/6; the missing document contributes 0, and AP divides by all 4 relevant documents. Dividing by 3 ignores the miss and inflates the score; 3/4 is recall; the last option uses 1/rank, which is reciprocal rank, not precision.",
+            "es": "La precisión en cada rango relevante es 1/1, 2/3 y 3/6; el documento que falta aporta 0, y la AP divide entre los 4 relevantes. Dividir entre 3 ignora el faltante e infla el puntaje; 3/4 es la exhaustividad; la última opción usa 1/rango, que es el rango recíproco, no la precisión."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does nDCG divide DCG by the DCG of an ideal ranking?",
+            "es": "¿Por qué el nDCG divide el DCG entre el DCG de un ranking ideal?"
+          },
+          "options": {
+            "en": [
+              "To turn graded judgements into binary ones",
+              "So that scores lie between 0 and 1 and can be averaged across queries with different numbers and grades of relevant documents",
+              "To remove the logarithmic discount",
+              "Because DCG is undefined when a query has no relevant documents"
+            ],
+            "es": [
+              "Para convertir juicios graduados en binarios",
+              "Para que los puntajes queden entre 0 y 1 y se puedan promediar entre consultas con distinta cantidad y grado de documentos relevantes",
+              "Para quitar el descuento logarítmico",
+              "Porque el DCG no está definido cuando una consulta no tiene documentos relevantes"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Raw DCG grows with how many highly relevant documents a query has, so an easy query would dominate the mean. Dividing by the best achievable DCG, built from all judged documents sorted by grade, normalises every query to [0, 1] while keeping grades and the position discount.",
+            "es": "El DCG crudo crece con cuántos documentos muy relevantes tiene una consulta, así que una consulta fácil dominaría la media. Dividir entre el mejor DCG posible, construido con todos los documentos juzgados ordenados por grado, normaliza cada consulta a [0, 1] conservando los grados y el descuento por posición."
+          }
+        },
+        {
+          "question": {
+            "en": "Two assessors agree on 85% of 20 documents, and the agreement expected by chance is 53%. What is Cohen's kappa?",
+            "es": "Dos evaluadores coinciden en el 85 % de 20 documentos, y el acuerdo esperado por azar es del 53 %. ¿Cuánto vale la kappa de Cohen?"
+          },
+          "options": {
+            "en": [
+              "0.85",
+              "0.32",
+              "(0.85 - 0.53) / (1 - 0.53) = 0.68",
+              "0.85 x 0.53 = 0.45"
+            ],
+            "es": [
+              "0,85",
+              "0,32",
+              "(0,85 - 0,53) / (1 - 0,53) = 0,68",
+              "0,85 x 0,53 = 0,45"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Kappa measures agreement beyond chance as a fraction of the possible agreement beyond chance: (P_observed - P_chance) / (1 - P_chance) = 0.32 / 0.47 = 0.68, usually read as substantial. 0.32 is the numerator alone.",
+            "es": "La kappa mide el acuerdo más allá del azar como fracción del acuerdo posible más allá del azar: (P_observado - P_azar) / (1 - P_azar) = 0,32 / 0,47 = 0,68, que suele leerse como sustancial. 0,32 es solo el numerador."
+          }
+        },
+        {
+          "question": {
+            "en": "In Rocchio feedback with alpha = 1, beta = 0.75 and gamma = 0.15, what happens to a term that appears only in the documents the user marked non-relevant?",
+            "es": "En la retroalimentación de Rocchio con alpha = 1, beta = 0,75 y gamma = 0,15, ¿qué le pasa a un término que solo aparece en los documentos que el usuario marcó como no relevantes?"
+          },
+          "options": {
+            "en": [
+              "It gets a positive weight of 0.15 times its centroid weight",
+              "It gets a negative weight, which is normally set to zero, so it disappears from the query",
+              "It is added with weight 0.75",
+              "Its weight stays exactly as in the original query"
+            ],
+            "es": [
+              "Recibe un peso positivo de 0,15 por su peso en el centroide",
+              "Recibe un peso negativo, que normalmente se pone en cero, así que desaparece de la consulta",
+              "Se agrega con peso 0,75",
+              "Su peso queda exactamente igual que en la consulta original"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The term starts at 0 in the query, gains nothing from the relevant centroid and loses gamma times its non-relevant centroid weight, ending negative. Most systems clip negative weights to zero because a vector-space query cannot sensibly ask for less than nothing of a term.",
+            "es": "El término empieza en 0 en la consulta, no gana nada del centroide relevante y pierde gamma por su peso en el centroide no relevante, así que termina negativo. La mayoría de los sistemas recortan los pesos negativos a cero, porque una consulta en el espacio vectorial no puede pedir con sentido menos que nada de un término."
+          }
+        },
+        {
+          "question": {
+            "en": "In team-draft interleaving, how is a click on a result counted?",
+            "es": "En el intercalado por draft de equipos, ¿cómo se cuenta un clic en un resultado?"
+          },
+          "options": {
+            "en": [
+              "It counts for both rankers if both ranked the document in their top 5",
+              "It is credited to the ranker whose turn contributed that document to the merged list",
+              "It counts for the ranker that placed the document higher in its own list",
+              "Clicks are ignored; only dwell time is used"
+            ],
+            "es": [
+              "Cuenta para ambos rankers si los dos pusieron el documento en su top 5",
+              "Se acredita al ranker cuyo turno aportó ese documento a la lista mezclada",
+              "Cuenta para el ranker que puso el documento más arriba en su propia lista",
+              "Los clics se ignoran; solo se usa el tiempo de permanencia"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Team-draft builds the list like picking teams: the rankers alternate (with a coin flip on ties), each adding its best document not yet chosen, and each slot remembers its team. A click credits that team; the ranker with more credited clicks wins the query.",
+            "es": "El draft de equipos arma la lista como cuando se eligen equipos: los rankers se turnan (con un volado en los empates), cada uno agrega su mejor documento aún no elegido, y cada lugar recuerda su equipo. Un clic le da crédito a ese equipo; el ranker con más clics acreditados gana la consulta."
+          }
+        },
+        {
+          "question": {
+            "en": "A pointwise learning-to-rank model is trained with logistic regression on features (BM25, title match, quality, length). What does it predict for each (query, document) pair?",
+            "es": "Un modelo de aprendizaje de ranking puntual se entrena con regresión logística sobre rasgos (BM25, coincidencia en el título, calidad, longitud). ¿Qué predice para cada par (consulta, documento)?"
+          },
+          "options": {
+            "en": [
+              "The document's position in the ideal ranking",
+              "The probability that the document is relevant, which is then used to sort the documents of each query",
+              "Which of two documents is more relevant",
+              "The nDCG of the whole ranking"
+            ],
+            "es": [
+              "La posición del documento en el ranking ideal",
+              "La probabilidad de que el documento sea relevante, que luego se usa para ordenar los documentos de cada consulta",
+              "Cuál de dos documentos es más relevante",
+              "El nDCG de todo el ranking"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Pointwise methods score each pair independently; ranking is a side effect of sorting by the score. Comparing two documents is the pairwise approach (RankNet) and optimising nDCG directly is listwise (LambdaMART).",
+            "es": "Los métodos puntuales puntúan cada par por separado; el ranking es un efecto secundario de ordenar por el puntaje. Comparar dos documentos es el enfoque por pares (RankNet) y optimizar directamente el nDCG es el enfoque por listas (LambdaMART)."
+          }
+        }
+      ]
+    },
+    "ir-web": {
+      "minutes": 125,
+      "prerequisites": [
+        "ir-evaluation"
+      ],
+      "whyItMatters": {
+        "en": "The first three modules assumed someone handed you a clean collection. On the web nobody does: you must fetch billions of pages without overloading anyone's server, notice that a third of them are copies of each other, and rank pages whose text can be written by spammers to fool you. This module covers the ideas that made web search work and the ones that are reshaping retrieval now. Crawlers are an exercise in politeness and bookkeeping: robots.txt, per-host delays, URL normalisation and a frontier that never revisits a page. Shingling and MinHash find near-duplicate pages with a few hundred numbers per page instead of comparing every pair. PageRank, the idea that launched Google, uses the link graph as a vote on quality that page authors cannot easily fake, and HITS splits that vote into hubs and authorities. Then the module turns to modern retrieval: dense embeddings match meaning rather than words, so 'scope for viewing planets' can find a telescope guide that shares no words with it, and vector databases answer nearest-neighbour queries over millions of embeddings with approximate indexes such as IVF and HNSW. Finally, hybrid search combines lexical and dense retrieval and re-ranks the result, which is how most retrieval-augmented generation systems are built today.",
+        "es": "Los tres primeros módulos suponían que alguien te entregaba una colección limpia. En la web nadie lo hace: debes descargar miles de millones de páginas sin sobrecargar los servidores de nadie, notar que un tercio de ellas son copias unas de otras, y ordenar páginas cuyo texto pueden escribir spammers para engañarte. Este módulo cubre las ideas que hicieron funcionar la búsqueda web y las que están transformando la recuperación ahora. Los rastreadores son un ejercicio de cortesía y de contabilidad: robots.txt, esperas por servidor, normalización de URL y una frontera que nunca vuelve a visitar una página. Los shingles y MinHash encuentran páginas casi duplicadas con unos cientos de números por página en lugar de comparar todos los pares. PageRank, la idea que lanzó a Google, usa el grafo de enlaces como un voto de calidad que los autores de páginas no pueden falsificar fácilmente, y HITS divide ese voto en concentradores y autoridades. Después el módulo pasa a la recuperación moderna: los embeddings densos emparejan significados y no palabras, así que 'scope for viewing planets' puede encontrar una guía de telescopios que no comparte palabras con ella, y las bases de datos vectoriales responden consultas de vecinos más cercanos sobre millones de embeddings con índices aproximados como IVF y HNSW. Por último, la búsqueda híbrida combina la recuperación léxica y la densa y reordena el resultado, que es como se construyen hoy la mayoría de los sistemas de generación aumentada con recuperación."
+      },
+      "objectives": {
+        "en": [
+          "Write a crawler over an in-memory web that normalises URLs, obeys robots.txt rules and crawl delays with per-host queues and a simulated clock, avoids revisiting URLs and stores each distinct content once.",
+          "Detect near-duplicate pages with word shingles and Jaccard similarity, estimate Jaccard with MinHash signatures, and find candidate pairs with LSH banding, explaining the S-shaped candidate probability 1 - (1 - s^r)^b.",
+          "Compute PageRank by power iteration with teleporting and dangling pages, explain the role of the damping factor and how a link farm games it, and compute HITS hub and authority scores for a query's base set.",
+          "Encode queries and documents with a bi-encoder into normalised vectors, rank by cosine similarity, and explain where dense retrieval beats lexical matching (synonyms) and where it loses (exact identifiers), and why cross-encoders are reserved for re-ranking.",
+          "Build an IVF index with k-means and a two-layer navigable graph, measure recall@10 against exact search versus the number of similarity computations, and fuse BM25 and dense rankings with reciprocal rank fusion followed by re-ranking."
+        ],
+        "es": [
+          "Escribir un rastreador sobre una web en memoria que normalice URL, respete las reglas de robots.txt y las esperas entre peticiones con colas por servidor y un reloj simulado, evite volver a visitar URL y guarde cada contenido distinto una sola vez.",
+          "Detectar páginas casi duplicadas con shingles de palabras y similitud de Jaccard, estimar Jaccard con firmas MinHash y encontrar pares candidatos con bandas LSH, explicando la probabilidad de candidato en forma de S 1 - (1 - s^r)^b.",
+          "Calcular PageRank por iteración de potencias con teletransporte y páginas sin salida, explicar el papel del factor de amortiguamiento y cómo lo engaña una granja de enlaces, y calcular los puntajes de concentrador y autoridad de HITS para el conjunto base de una consulta.",
+          "Codificar consultas y documentos con un bi-codificador en vectores normalizados, ordenar por similitud coseno y explicar dónde la recuperación densa le gana al emparejamiento léxico (sinónimos), dónde pierde (identificadores exactos) y por qué los codificadores cruzados se reservan para reordenar.",
+          "Construir un índice IVF con k-medias y un grafo navegable de dos capas, medir el recall@10 frente a la búsqueda exacta contra el número de cálculos de similitud, y fusionar los rankings de BM25 y densos con fusión por rango recíproco seguida de un reordenamiento."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "BM25, ranked evaluation metrics and recall from the previous modules of this course",
+          "Graphs, breadth-first search, queues and heaps from Data Structures & Algorithms",
+          "Vectors, dot products and normalisation; Markov chains at the level of Statistics help with PageRank"
+        ],
+        "es": [
+          "BM25, las métricas de ranking y el recall de los módulos anteriores de este curso",
+          "Grafos, búsqueda en anchura, colas y montículos de Estructuras de datos y algoritmos",
+          "Vectores, productos punto y normalización; las cadenas de Markov al nivel de Estadística ayudan con PageRank"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A crawler keeps a frontier of normalised URLs and a set of URLs already seen, obeys robots.txt, and spaces requests to each host (a per-host queue plus a heap of next allowed times). Content fingerprints catch exact duplicates reached through different URLs.",
+          "Jaccard similarity of k-word shingle sets measures near-duplication. A MinHash value agrees between two sets with probability equal to their Jaccard, so the fraction of agreeing positions in 100 values estimates it; LSH bands turn the estimate into a fast candidate filter.",
+          "PageRank is the stationary distribution of a random surfer who follows a random out-link with probability d (about 0.85) and teleports to a random page otherwise; dangling pages spread their rank evenly. HITS computes mutually reinforcing hub and authority scores on a query-specific subgraph.",
+          "A bi-encoder embeds documents once, offline, and the query at search time, then ranks by cosine. Dense retrieval matches synonyms and paraphrases but blurs rare identifiers and exact names; a cross-encoder reads query and document together and is accurate but too slow for the whole collection.",
+          "Approximate nearest-neighbour indexes trade recall for speed: IVF probes the nprobe nearest clusters, HNSW-style graphs walk greedily from a sparse upper layer. Hybrid search fuses lexical and dense rankings (reciprocal rank fusion: sum of 1 / (60 + rank)) and re-ranks the top candidates."
+        ],
+        "es": [
+          "Un rastreador mantiene una frontera de URL normalizadas y un conjunto de URL ya vistas, respeta robots.txt y espacia las peticiones a cada servidor (una cola por servidor más un montículo de próximos momentos permitidos). Las huellas de contenido atrapan duplicados exactos que llegan por URL distintas.",
+          "La similitud de Jaccard entre conjuntos de shingles de k palabras mide la casi duplicación. Un valor MinHash coincide entre dos conjuntos con probabilidad igual a su Jaccard, así que la fracción de posiciones que coinciden en 100 valores la estima; las bandas LSH convierten la estimación en un filtro rápido de candidatos.",
+          "PageRank es la distribución estacionaria de un navegante aleatorio que sigue un enlace de salida al azar con probabilidad d (cerca de 0,85) y si no se teletransporta a una página al azar; las páginas sin salida reparten su rango por igual. HITS calcula puntajes de concentrador y autoridad que se refuerzan mutuamente en un subgrafo propio de la consulta.",
+          "Un bi-codificador incrusta los documentos una vez, fuera de línea, y la consulta al buscar, y luego ordena por coseno. La recuperación densa empareja sinónimos y paráfrasis pero difumina identificadores raros y nombres exactos; un codificador cruzado lee consulta y documento juntos y es preciso pero demasiado lento para toda la colección.",
+          "Los índices aproximados de vecinos más cercanos cambian recall por velocidad: IVF revisa los nprobe grupos más cercanos y los grafos al estilo HNSW caminan de forma voraz desde una capa superior dispersa. La búsqueda híbrida fusiona rankings léxicos y densos (fusión por rango recíproco: suma de 1 / (60 + rango)) y reordena los mejores candidatos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Crawling without per-host politeness (hammering one server with parallel requests), ignoring robots.txt, or failing to normalise URLs, so that fragments, ports, query parameters and index.html variants fill the frontier with duplicates and traps.",
+          "Hashing shingles with Python's built-in hash(), which is randomised per process, so MinHash signatures computed in different runs or machines cannot be compared.",
+          "Running PageRank without teleportation or dangling-node handling, so rank leaks out of the graph or gets trapped in cycles and the scores no longer sum to 1.",
+          "Trusting dense retrieval alone for queries with codes, names or rare terms, or reporting an ANN index's speed without its recall against exact search."
+        ],
+        "es": [
+          "Rastrear sin cortesía por servidor (bombardear un servidor con peticiones en paralelo), ignorar robots.txt o no normalizar las URL, de modo que fragmentos, puertos, parámetros de consulta y variantes con index.html llenan la frontera de duplicados y trampas.",
+          "Calcular el hash de los shingles con hash() de Python, que se aleatoriza en cada proceso, de modo que las firmas MinHash calculadas en distintas ejecuciones o máquinas no se pueden comparar.",
+          "Correr PageRank sin teletransporte ni manejo de páginas sin salida, de modo que el rango se escapa del grafo o queda atrapado en ciclos y los puntajes ya no suman 1.",
+          "Confiar solo en la recuperación densa para consultas con códigos, nombres o términos raros, o reportar la velocidad de un índice ANN sin su recall frente a la búsqueda exacta."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the crawler example, add a maximum depth from the seed and a rule that drops URLs with more than one query parameter, and check how the frontier changes.",
+          "Core: in the near-duplicate example, try 10 bands of 10 rows and 50 bands of 2 rows, print the candidate-probability curve for each and explain which one finds p1-p2 more reliably and which one produces more false candidates.",
+          "Core: add topic-specific (personalised) PageRank to the link-analysis example, teleporting only to the wiki pages, and compare the top three pages with ordinary PageRank.",
+          "Stretch: in the ANN example, add a recall-versus-cost table for a single-layer graph (no top layer, always entering at node 0) and explain what the upper layer buys."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo del rastreador, agrega una profundidad máxima desde la semilla y una regla que descarte URL con más de un parámetro de consulta, y revisa cómo cambia la frontera.",
+          "Núcleo: en el ejemplo de casi duplicados, prueba 10 bandas de 10 filas y 50 bandas de 2 filas, imprime la curva de probabilidad de candidato de cada una y explica cuál encuentra p1-p2 de forma más confiable y cuál produce más candidatos falsos.",
+          "Núcleo: agrega al ejemplo de análisis de enlaces un PageRank temático (personalizado) que se teletransporte solo a las páginas de la wiki, y compara las tres primeras páginas con el PageRank normal.",
+          "Reto: en el ejemplo ANN, agrega una tabla de recall contra costo para un grafo de una sola capa (sin capa superior, entrando siempre por el nodo 0) y explica qué compra la capa superior."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Walk through what the crawler does when it finds '/events?ref=home' on the club home page and 'HTTP://CLUB.EXAMPLE:80/gallery/index.html' on the gallery page. Why is the shop crawled less often than the wiki?",
+          "Why does the fraction of equal positions in two MinHash signatures estimate the Jaccard similarity of the shingle sets, and why does LSH with 20 bands of 5 rows almost always catch pairs above 0.8 but rarely pairs below 0.3?",
+          "Explain PageRank's random surfer, why teleportation and dangling-page handling are needed, and how three spam pages linking to each other gave 'spam' more PageRank than the club home page.",
+          "A user searches 'scope for viewing planets' and another 'm31'. Which retrieval method does better for each, why, and how does hybrid search with reciprocal rank fusion protect against both failures?"
+        ],
+        "es": [
+          "Recorre lo que hace el rastreador cuando encuentra '/events?ref=home' en la página de inicio del club y 'HTTP://CLUB.EXAMPLE:80/gallery/index.html' en la página de la galería. ¿Por qué la tienda se rastrea con menos frecuencia que la wiki?",
+          "¿Por qué la fracción de posiciones iguales en dos firmas MinHash estima la similitud de Jaccard de los conjuntos de shingles, y por qué LSH con 20 bandas de 5 filas casi siempre atrapa los pares por encima de 0,8 pero rara vez los que están por debajo de 0,3?",
+          "Explica el navegante aleatorio de PageRank, por qué hacen falta el teletransporte y el manejo de las páginas sin salida, y cómo tres páginas de spam que se enlazan entre sí le dieron a 'spam' más PageRank que a la página de inicio del club.",
+          "Un usuario busca 'scope for viewing planets' y otro 'm31'. ¿Qué método de recuperación funciona mejor en cada caso, por qué, y cómo protege la búsqueda híbrida con fusión por rango recíproco contra ambas fallas?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Crawling and Politeness",
+            "es": "Rastreo y cortesía"
+          },
+          "definition": {
+            "en": "A crawler starts from seed URLs, fetches pages, extracts and normalises their links, and adds unseen URLs to a frontier. Politeness means obeying robots.txt (Disallow rules, Crawl-delay) and never sending a host requests faster than a delay allows, usually with one queue per host; duplicate content reached through different URLs is caught with fingerprints.",
+            "es": "Un rastreador parte de URL semilla, descarga páginas, extrae y normaliza sus enlaces y agrega las URL no vistas a una frontera. La cortesía consiste en respetar robots.txt (reglas Disallow, Crawl-delay) y nunca mandarle a un servidor peticiones más rápido de lo que permite una espera, normalmente con una cola por servidor; el contenido duplicado que llega por URL distintas se atrapa con huellas."
+          }
+        },
+        {
+          "term": {
+            "en": "Near-Duplicate Detection",
+            "es": "Detección de casi duplicados"
+          },
+          "definition": {
+            "en": "Pages are represented by their sets of k-word shingles and compared with Jaccard similarity |A ∩ B| / |A ∪ B|. MinHash keeps, for each of n random hash functions, the minimum hash over the set; two signatures agree in a position with probability equal to the Jaccard similarity. LSH splits signatures into b bands of r rows and compares only pages that share a whole band.",
+            "es": "Las páginas se representan con sus conjuntos de shingles de k palabras y se comparan con la similitud de Jaccard |A ∩ B| / |A ∪ B|. MinHash guarda, para cada una de n funciones hash aleatorias, el hash mínimo sobre el conjunto; dos firmas coinciden en una posición con probabilidad igual a la similitud de Jaccard. LSH divide las firmas en b bandas de r filas y compara solo las páginas que comparten una banda completa."
+          }
+        },
+        {
+          "term": {
+            "en": "Link Analysis: PageRank and HITS",
+            "es": "Análisis de enlaces: PageRank y HITS"
+          },
+          "definition": {
+            "en": "PageRank scores pages by the long-run probability that a random surfer is on them: with probability d the surfer follows a random out-link, otherwise jumps to a random page; it is computed by power iteration. HITS assigns each page in a query's neighbourhood an authority score (pointed to by good hubs) and a hub score (points to good authorities), iterated to convergence.",
+            "es": "PageRank puntúa las páginas por la probabilidad a largo plazo de que un navegante aleatorio esté en ellas: con probabilidad d sigue un enlace de salida al azar y si no salta a una página al azar; se calcula por iteración de potencias. HITS le asigna a cada página del vecindario de una consulta un puntaje de autoridad (la apuntan buenos concentradores) y uno de concentrador (apunta a buenas autoridades), iterados hasta converger."
+          }
+        },
+        {
+          "term": {
+            "en": "Dense Retrieval and Embeddings",
+            "es": "Recuperación densa y embeddings"
+          },
+          "definition": {
+            "en": "Dense retrieval maps queries and documents to vectors in a shared embedding space and ranks documents by cosine similarity (or dot product). A bi-encoder encodes each side separately, so document vectors are precomputed and stored; a cross-encoder scores each (query, document) pair jointly, which is more accurate but must run per pair, so it is used to re-rank a short list.",
+            "es": "La recuperación densa lleva consultas y documentos a vectores en un espacio de embeddings común y ordena los documentos por similitud coseno (o producto punto). Un bi-codificador codifica cada lado por separado, así que los vectores de documento se precalculan y se guardan; un codificador cruzado puntúa cada par (consulta, documento) en conjunto, lo que es más preciso pero debe correr por par, así que se usa para reordenar una lista corta."
+          }
+        },
+        {
+          "term": {
+            "en": "Vector Search and Approximate Nearest Neighbours",
+            "es": "Búsqueda vectorial y vecinos más cercanos aproximados"
+          },
+          "definition": {
+            "en": "Exact nearest-neighbour search compares the query with every vector. Approximate indexes avoid that: IVF clusters vectors with k-means and searches only the nprobe closest clusters; HNSW builds layered proximity graphs and walks greedily from a sparse top layer, widening the search with a beam of size ef. Quality is measured as recall@k against exact search. Hybrid search fuses lexical and dense rankings, for example with reciprocal rank fusion.",
+            "es": "La búsqueda exacta de vecinos más cercanos compara la consulta con cada vector. Los índices aproximados lo evitan: IVF agrupa los vectores con k-medias y busca solo en los nprobe grupos más cercanos; HNSW construye grafos de proximidad por capas y camina de forma voraz desde una capa superior dispersa, ampliando la búsqueda con un haz de tamaño ef. La calidad se mide como recall@k frente a la búsqueda exacta. La búsqueda híbrida fusiona rankings léxicos y densos, por ejemplo con fusión por rango recíproco."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Introduction to Information Retrieval, chapter 20: web crawling and indexes",
+            "es": "Introduction to Information Retrieval, capítulo 20: rastreo web e índices (en inglés)"
+          },
+          "url": "https://nlp.stanford.edu/IR-book/html/htmledition/web-crawling-and-indexes-1.html"
+        },
+        {
+          "label": {
+            "en": "Introduction to Information Retrieval, section 19.6: near-duplicates and shingling",
+            "es": "Introduction to Information Retrieval, sección 19.6: casi duplicados y shingling (en inglés)"
+          },
+          "url": "https://nlp.stanford.edu/IR-book/html/htmledition/near-duplicates-and-shingling-1.html"
+        },
+        {
+          "label": {
+            "en": "Introduction to Information Retrieval, chapter 21: link analysis",
+            "es": "Introduction to Information Retrieval, capítulo 21: análisis de enlaces (en inglés)"
+          },
+          "url": "https://nlp.stanford.edu/IR-book/html/htmledition/link-analysis-1.html"
+        },
+        {
+          "label": {
+            "en": "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs (Malkov and Yashunin)",
+            "es": "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs (Malkov y Yashunin) (en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1603.09320"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "robots.txt for shop.example says 'Crawl-delay: 3'. The crawler fetched a shop page at t = 3.5 s (download time 0.5 s is already included). When may it send the next request to that host?",
+            "es": "El robots.txt de shop.example dice 'Crawl-delay: 3'. El rastreador descargó una página de la tienda en t = 3,5 s (ya incluye 0,5 s de descarga). ¿Cuándo puede mandar la siguiente petición a ese servidor?"
+          },
+          "options": {
+            "en": [
+              "Immediately, because the delay only applies to the same URL",
+              "At t = 6.5 s or later",
+              "At t = 3.5 + 0.5 = 4.0 s",
+              "Never again in this crawl"
+            ],
+            "es": [
+              "De inmediato, porque la espera solo aplica a la misma URL",
+              "En t = 6,5 s o después",
+              "En t = 3,5 + 0,5 = 4,0 s",
+              "Nunca más en este rastreo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Politeness delays apply per host, not per URL: the host's queue is rescheduled at 3.5 + 3 = 6.5 s, and other hosts can be fetched meanwhile. In the example the next shop page was fetched at 7.0 s, after its 0.5 s download.",
+            "es": "Las esperas de cortesía aplican por servidor, no por URL: la cola del servidor se reprograma en 3,5 + 3 = 6,5 s, y mientras tanto se pueden descargar otros servidores. En el ejemplo la siguiente página de la tienda se descargó en 7,0 s, tras sus 0,5 s de descarga."
+          }
+        },
+        {
+          "question": {
+            "en": "Two pages have shingle sets with Jaccard similarity 0.7. Over 100 independent MinHash functions, how many positions do you expect their signatures to share?",
+            "es": "Dos páginas tienen conjuntos de shingles con similitud de Jaccard 0,7. Con 100 funciones MinHash independientes, ¿cuántas posiciones esperas que compartan sus firmas?"
+          },
+          "options": {
+            "en": [
+              "About 49",
+              "About 70",
+              "Exactly 100, because MinHash is deterministic",
+              "About 30"
+            ],
+            "es": [
+              "Cerca de 49",
+              "Cerca de 70",
+              "Exactamente 100, porque MinHash es determinista",
+              "Cerca de 30"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "For one random hash function, the minimum over A ∪ B falls in A ∩ B with probability |A ∩ B| / |A ∪ B| = 0.7, and only then do both minima agree. With 100 functions the expected number of agreements is 70, with some random variation (the example estimated 0.71 for a true 0.70).",
+            "es": "Con una función hash aleatoria, el mínimo sobre A ∪ B cae en A ∩ B con probabilidad |A ∩ B| / |A ∪ B| = 0,7, y solo entonces coinciden ambos mínimos. Con 100 funciones el número esperado de coincidencias es 70, con algo de variación aleatoria (el ejemplo estimó 0,71 para un valor real de 0,70)."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does PageRank include teleportation (jumping to a random page with probability 1 - d)?",
+            "es": "¿Por qué PageRank incluye el teletransporte (saltar a una página al azar con probabilidad 1 - d)?"
+          },
+          "options": {
+            "en": [
+              "To make the computation faster on small graphs",
+              "So that the random surfer cannot get stuck in dead ends or closed loops, which guarantees a unique stationary distribution",
+              "To give pages with more words a higher score",
+              "To remove the effect of in-links"
+            ],
+            "es": [
+              "Para que el cálculo sea más rápido en grafos pequeños",
+              "Para que el navegante aleatorio no quede atrapado en callejones sin salida ni ciclos cerrados, lo que garantiza una distribución estacionaria única",
+              "Para darle más puntaje a las páginas con más palabras",
+              "Para quitar el efecto de los enlaces de entrada"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Without teleportation, rank flows into pages with no out-links or into cycles and stays there, and the power iteration may not converge to a meaningful answer. Teleporting makes the Markov chain irreducible and aperiodic, so a unique stationary distribution exists; d = 0.85 is the classic value.",
+            "es": "Sin teletransporte, el rango fluye hacia páginas sin enlaces de salida o hacia ciclos y se queda ahí, y la iteración de potencias puede no converger a una respuesta con sentido. Teletransportarse hace que la cadena de Markov sea irreducible y aperiódica, así que existe una distribución estacionaria única; d = 0,85 es el valor clásico."
+          }
+        },
+        {
+          "question": {
+            "en": "In HITS, what makes a page a good hub?",
+            "es": "En HITS, ¿qué hace que una página sea un buen concentrador?"
+          },
+          "options": {
+            "en": [
+              "Many pages link to it",
+              "It links to many good authorities",
+              "It has a high PageRank",
+              "It contains the query terms many times"
+            ],
+            "es": [
+              "Muchas páginas la enlazan",
+              "Enlaza a muchas buenas autoridades",
+              "Tiene un PageRank alto",
+              "Contiene muchas veces los términos de la consulta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Hub and authority scores reinforce each other: authority(p) is the sum of the hub scores of pages linking to p, and hub(p) is the sum of the authority scores of the pages p links to. In the example the blog, which links to the eclipse article, the moon article and the club, is the best hub.",
+            "es": "Los puntajes de concentrador y autoridad se refuerzan mutuamente: autoridad(p) es la suma de los puntajes de concentrador de las páginas que enlazan a p, y concentrador(p) es la suma de los puntajes de autoridad de las páginas a las que p enlaza. En el ejemplo, el blog, que enlaza al artículo del eclipse, al de la luna y al club, es el mejor concentrador."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are cross-encoders usually used only to re-rank a short list rather than to search the whole collection?",
+            "es": "¿Por qué los codificadores cruzados normalmente se usan solo para reordenar una lista corta y no para buscar en toda la colección?"
+          },
+          "options": {
+            "en": [
+              "They cannot handle more than 100 documents",
+              "They must run the model once for every (query, document) pair at query time, while a bi-encoder's document vectors are computed once offline",
+              "They ignore the query",
+              "They only work with BM25 scores as input"
+            ],
+            "es": [
+              "No pueden manejar más de 100 documentos",
+              "Deben correr el modelo una vez por cada par (consulta, documento) al momento de la consulta, mientras que los vectores de documento de un bi-codificador se calculan una vez fuera de línea",
+              "Ignoran la consulta",
+              "Solo funcionan con puntajes de BM25 como entrada"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A cross-encoder reads query and document together, which lets it model their interaction and makes it accurate, but nothing can be precomputed: 1,000 queries over 7 documents already need 7,000 model calls in the example, against 1,007 for a bi-encoder. So systems retrieve candidates with a bi-encoder or BM25 and re-rank the top few with a cross-encoder.",
+            "es": "Un codificador cruzado lee la consulta y el documento juntos, lo que le permite modelar su interacción y lo hace preciso, pero no se puede precalcular nada: 1000 consultas sobre 7 documentos ya necesitan 7000 llamadas al modelo en el ejemplo, contra 1007 de un bi-codificador. Por eso los sistemas recuperan candidatos con un bi-codificador o con BM25 y reordenan los primeros con un codificador cruzado."
+          }
+        },
+        {
+          "question": {
+            "en": "Reciprocal rank fusion with k = 60 combines a BM25 ranking and a dense ranking. Document X is 1st in BM25 and absent from the dense list; document Y is 2nd in both. Which ranks higher?",
+            "es": "La fusión por rango recíproco con k = 60 combina un ranking de BM25 y uno denso. El documento X es 1.º en BM25 y no está en la lista densa; el documento Y es 2.º en ambas. ¿Cuál queda más arriba?"
+          },
+          "options": {
+            "en": [
+              "X, because a first place always wins",
+              "Y, because 2 / 62 = 0.0323 beats 1 / 61 = 0.0164",
+              "They tie",
+              "It depends on the raw BM25 and cosine scores"
+            ],
+            "es": [
+              "X, porque un primer lugar siempre gana",
+              "Y, porque 2 / 62 = 0,0323 le gana a 1 / 61 = 0,0164",
+              "Empatan",
+              "Depende de los puntajes crudos de BM25 y coseno"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "RRF adds 1 / (k + rank) over the lists a document appears in and ignores raw scores, which live on incomparable scales. Appearing near the top of both lists beats topping only one, which is exactly the consensus behaviour hybrid search wants.",
+            "es": "RRF suma 1 / (k + rango) sobre las listas en las que aparece un documento e ignora los puntajes crudos, que están en escalas incomparables. Aparecer arriba en ambas listas le gana a encabezar solo una, que es justo el comportamiento de consenso que busca la búsqueda híbrida."
           }
         }
       ]

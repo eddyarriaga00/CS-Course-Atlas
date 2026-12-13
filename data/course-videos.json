@@ -333,6 +333,12 @@
    "type": "video",
    "title": "Netcode 101 - What You Need To Know",
    "channel": "Battle(non)sense"
+  },
+  "information-retrieval": {
+   "id": "PLSg1mducmHTPZPDoal4m59pPxxsceXF-y",
+   "type": "playlist",
+   "title": "Advanced Information Retrieval 2021 - TU Wien",
+   "channel": "Sebastian Hofstätter"
   }
  },
  "modules": {
@@ -10027,6 +10033,142 @@
      "type": "video",
      "title": "Structure Padding in C",
      "channel": "Neso Academy"
+    }
+   }
+  },
+  "ir-indexing": {
+   "topics": {
+    "Documents, Terms and Tokenisation": {
+     "id": "zKqUfwB84Zg",
+     "type": "video",
+     "title": "IR4.3 How to tokenize text",
+     "channel": "Victor Lavrenko"
+    },
+    "The Inverted Index": {
+     "id": "bFrO8piASKg",
+     "type": "video",
+     "title": "Indexing 2: inverted index",
+     "channel": "Victor Lavrenko"
+    },
+    "Boolean Retrieval and Postings Merges": {
+     "id": "DQ4u1t_Unpo",
+     "type": "video",
+     "title": "Indexing 3: sparseness and linear merge",
+     "channel": "Victor Lavrenko"
+    },
+    "Positional Indexes and Phrase Queries": {
+     "id": "A6y7RAXxBCI",
+     "type": "video",
+     "title": "Indexing 4: phrases and proximity",
+     "channel": "Victor Lavrenko"
+    },
+    "Index Construction and Compression": {
+     "id": "cPxUjZ82lEY",
+     "type": "video",
+     "title": "Indexing 7: v-byte encoding (compression)",
+     "channel": "Victor Lavrenko"
+    }
+   }
+  },
+  "ir-ranking": {
+   "topics": {
+    "Term Weighting and TF-IDF": {
+     "id": "nHnML6fauDg",
+     "type": "video",
+     "title": "IR3.10 tf-idf weighted sum",
+     "channel": "Victor Lavrenko"
+    },
+    "Vector Space Model and Top-k Scoring": {
+     "id": "xuyPEE9J1U0",
+     "type": "video",
+     "title": "IR3.11 Cosine similarity and Jacquard coefficient",
+     "channel": "Victor Lavrenko"
+    },
+    "BM25": {
+     "id": "ruBm9WywevM",
+     "type": "video",
+     "title": "BM25 : The Most Important Text Metric in Data Science",
+     "channel": "ritvikmath"
+    },
+    "Probabilistic and Language-Model Retrieval": {
+     "id": "VY3coNGm2Es",
+     "type": "video",
+     "title": "LM.10 Dirichlet smoothing",
+     "channel": "Victor Lavrenko"
+    },
+    "Query Processing: Spelling, Autocomplete and Expansion": {
+     "id": "Prnpv7eAAXQ",
+     "type": "video",
+     "title": "Trie - The data structure behind autocomplete (Prefix tree)",
+     "channel": "ComputerBread"
+    }
+   }
+  },
+  "ir-evaluation": {
+   "topics": {
+    "Test Collections and Relevance Judgements": {
+     "id": "5PqSn_ZOggQ",
+     "type": "video",
+     "title": "Evaluation 4: Cranfield paradigm",
+     "channel": "Victor Lavrenko"
+    },
+    "Precision, Recall and Ranked Metrics": {
+     "id": "2XegvMul_mE",
+     "type": "video",
+     "title": "Every Ranking Metric : MRR, MAP, NDCG",
+     "channel": "ritvikmath"
+    },
+    "Relevance Feedback and Rocchio": {
+     "id": "V6u63kTP9Og",
+     "type": "video",
+     "title": "PRF 10: relevance feedback (Rocchio)",
+     "channel": "Victor Lavrenko"
+    },
+    "Online Evaluation: A/B Tests and Interleaving": {
+     "id": "mlU26_cObcA",
+     "type": "video",
+     "title": "I deployed a recommendation model. Testing Models In Production using Interleaving Experiments.",
+     "channel": "Underfitted"
+    },
+    "Learning to Rank": {
+     "id": "YroewVVp7SM",
+     "type": "video",
+     "title": "Learning to Rank - The ML Problem You've Probably Never Heard Of",
+     "channel": "ritvikmath"
+    }
+   }
+  },
+  "ir-web": {
+   "topics": {
+    "Crawling and Politeness": {
+     "id": "6u25GckPhLU",
+     "type": "video",
+     "title": "Design a Web Crawler: FAANG Interview Question",
+     "channel": "ByteByteGo"
+    },
+    "Near-Duplicate Detection": {
+     "id": "e_SBq3s20M8",
+     "type": "video",
+     "title": "Locality Sensitive Hashing (LSH) for Search with Shingling + MinHashing (Python)",
+     "channel": "James Briggs"
+    },
+    "Link Analysis: PageRank and HITS": {
+     "id": "u8HtO7Gd5q0",
+     "type": "video",
+     "title": "PageRank algorithm: how it works",
+     "channel": "Victor Lavrenko"
+    },
+    "Dense Retrieval and Embeddings": {
+     "id": "YDdKiQNw80c",
+     "type": "video",
+     "title": "Vector Search with LLMs - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Vector Search and Approximate Nearest Neighbours": {
+     "id": "QvKMwLjdK-s",
+     "type": "video",
+     "title": "HNSW for Vector Search Explained and Implemented with Faiss (Python)",
+     "channel": "James Briggs"
     }
    }
   }

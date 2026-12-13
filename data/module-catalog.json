@@ -54,7 +54,8 @@
   "game-engines",
   "game-ai",
   "multiplayer-games",
-  "assembly"
+  "assembly",
+  "information-retrieval"
  ],
  "sequence": [
   "python-first-programs",
@@ -303,7 +304,11 @@
   "mp-foundations",
   "mp-lag",
   "mp-sync",
-  "mp-production"
+  "mp-production",
+  "ir-indexing",
+  "ir-ranking",
+  "ir-evaluation",
+  "ir-web"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -552,7 +557,11 @@
   "mp-lag": "multiplayer-games",
   "mp-sync": "multiplayer-games",
   "mp-production": "multiplayer-games",
-  "assembly-c-interop": "assembly"
+  "assembly-c-interop": "assembly",
+  "ir-indexing": "information-retrieval",
+  "ir-ranking": "information-retrieval",
+  "ir-evaluation": "information-retrieval",
+  "ir-web": "information-retrieval"
  },
  "modules": [
   {
@@ -4747,6 +4756,74 @@
    "es": {
     "title": "Operar juegos en línea",
     "description": "Todo lo que rodea al código de red y que necesita un juego multijugador en vivo: emparejamiento con ratings Elo, colas cuya ventana de rating se amplía con el tiempo de espera y elección de región por ping; lobbies, sesiones y flotas de servidores dedicados escaladas a lo largo de un día de tráfico; trampas y seguridad, donde el servidor valida la velocidad, la cadencia de disparo y los pedidos de rebobinado, limita la tasa con un cubo de fichas y acepta que la ofuscación y la validación no pueden detener todas las trampas; confiabilidad y operación con percentiles del tiempo de tick, alertas, reconexiones con período de gracia y migración de anfitrión; y pruebas con condiciones de red simuladas, bots, fuzzing sobre semillas y repeticiones deterministas."
+   }
+  },
+  {
+   "id": "ir-indexing",
+   "title": "Indexing Text",
+   "description": "How a search engine turns a pile of documents into a structure it can query in milliseconds, built from scratch in standard-library Python: tokenisation and normalisation decisions for search (case folding, accents, hyphens, stemming, stop words), the inverted index with its dictionary and postings lists, Boolean retrieval with linear AND/OR/NOT merges, query ordering and skip pointers, positional indexes for phrase and proximity queries, SPIMI-style index construction with sorted runs merged by a heap, and postings compression with gap encoding, variable-byte and Elias-gamma codes, bytes counted.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Documents, Terms and Tokenisation",
+    "The Inverted Index",
+    "Boolean Retrieval and Postings Merges",
+    "Positional Indexes and Phrase Queries",
+    "Index Construction and Compression"
+   ],
+   "es": {
+    "title": "Indexación de texto",
+    "description": "Cómo un buscador convierte una pila de documentos en una estructura que puede consultar en milisegundos, construido desde cero en Python con la biblioteca estándar: decisiones de tokenización y normalización para buscar (minúsculas, acentos, guiones, stemming, palabras vacías), el índice invertido con su diccionario y sus listas de postings, recuperación booleana con mezclas lineales AND/OR/NOT, orden de evaluación de la consulta y punteros de salto, índices posicionales para consultas de frase y de proximidad, construcción del índice al estilo SPIMI con bloques ordenados que se mezclan con un montículo, y compresión de postings con codificación de huecos, códigos de byte variable y gamma de Elias, contando los bytes."
+   }
+  },
+  {
+   "id": "ir-ranking",
+   "title": "Ranking and Relevance",
+   "description": "From matching to ranking, built from scratch in standard-library Python: term-frequency variants and idf with the SMART lnc.ltc scheme, the vector space model scored term-at-a-time with accumulators and a size-k heap for top-k (plus champion lists), BM25 with its k1 saturation and b length normalisation explored, the binary independence model's RSJ weight, query-likelihood language models with Jelinek-Mercer and Dirichlet smoothing, and query processing before ranking: spelling correction with a bigram index and edit distance, trie autocomplete over a query log, and query expansion with co-occurring terms.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Term Weighting and TF-IDF",
+    "Vector Space Model and Top-k Scoring",
+    "BM25",
+    "Probabilistic and Language-Model Retrieval",
+    "Query Processing: Spelling, Autocomplete and Expansion"
+   ],
+   "es": {
+    "title": "Ranking y relevancia",
+    "description": "Del emparejamiento al ranking, construido desde cero en Python con la biblioteca estándar: variantes de frecuencia de término e idf con el esquema SMART lnc.ltc, el modelo de espacio vectorial puntuado término por término con acumuladores y un montículo de tamaño k para el top-k (más listas de campeones), BM25 explorando la saturación k1 y la normalización por longitud b, el peso RSJ del modelo de independencia binaria, modelos de lenguaje de verosimilitud de la consulta con suavizado de Jelinek-Mercer y de Dirichlet, y el procesamiento de la consulta antes del ranking: corrección ortográfica con un índice de bigramas y distancia de edición, autocompletado con un trie sobre un registro de consultas y expansión de consultas con términos que coaparecen."
+   }
+  },
+  {
+   "id": "ir-evaluation",
+   "title": "Evaluation and Feedback",
+   "description": "How to know whether a search engine got better, and how to use feedback to improve it, built from scratch in standard-library Python: test collections with pooled graded judgements and Cohen's kappa between assessors, precision and recall at k, interpolated precision-recall curves, average precision, MAP, R-precision, MRR and nDCG, paired randomisation tests, relevance feedback with Rocchio and pseudo-relevance feedback, online evaluation with a cascade click model, A/B tests on click-through rate and team-draft interleaving, and pointwise learning to rank with logistic regression on a few features.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Test Collections and Relevance Judgements",
+    "Precision, Recall and Ranked Metrics",
+    "Relevance Feedback and Rocchio",
+    "Online Evaluation: A/B Tests and Interleaving",
+    "Learning to Rank"
+   ],
+   "es": {
+    "title": "Evaluación y retroalimentación",
+    "description": "Cómo saber si un buscador mejoró y cómo usar la retroalimentación para mejorarlo, construido desde cero en Python con la biblioteca estándar: colecciones de prueba con juicios graduados agrupados por pooling y la kappa de Cohen entre evaluadores, precisión y exhaustividad en k, curvas interpoladas de precisión-exhaustividad, precisión promedio, MAP, precisión R, MRR y nDCG, pruebas de aleatorización pareadas, retroalimentación de relevancia con Rocchio y pseudorretroalimentación, evaluación en línea con un modelo de clics en cascada, pruebas A/B sobre la tasa de clics e intercalado por draft de equipos, y aprendizaje de ranking puntual con regresión logística sobre unos pocos rasgos."
+   }
+  },
+  {
+   "id": "ir-web",
+   "title": "Web Search and Modern Retrieval",
+   "description": "What changes when the collection is the web and the query is a sentence, built from scratch in standard-library Python on an in-memory web and seeded vectors: a polite crawler with URL normalisation, robots.txt, per-host delays and content fingerprints, near-duplicate detection with shingles, MinHash signatures and LSH banding, link analysis with PageRank (teleporting, dangling pages, link farms) and HITS hubs and authorities, dense retrieval with a toy bi-encoder and cosine similarity, approximate nearest-neighbour search with an IVF index and a two-layer navigable graph measured by recall@10, and hybrid search that fuses BM25 and dense rankings with reciprocal rank fusion before a re-ranking stage.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Crawling and Politeness",
+    "Near-Duplicate Detection",
+    "Link Analysis: PageRank and HITS",
+    "Dense Retrieval and Embeddings",
+    "Vector Search and Approximate Nearest Neighbours"
+   ],
+   "es": {
+    "title": "Búsqueda web y recuperación moderna",
+    "description": "Qué cambia cuando la colección es la web y la consulta es una oración, construido desde cero en Python con la biblioteca estándar sobre una web en memoria y vectores con semilla: un rastreador cortés con normalización de URL, robots.txt, esperas por servidor y huellas de contenido, detección de casi duplicados con shingles, firmas MinHash y bandas LSH, análisis de enlaces con PageRank (teletransporte, páginas sin salida, granjas de enlaces) y concentradores y autoridades de HITS, recuperación densa con un bi-codificador de juguete y similitud coseno, búsqueda aproximada de vecinos más cercanos con un índice IVF y un grafo navegable de dos capas medida con recall@10, y búsqueda híbrida que fusiona los rankings de BM25 y densos con fusión por rango recíproco antes de una etapa de reordenamiento."
    }
   }
  ]

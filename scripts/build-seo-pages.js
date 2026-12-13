@@ -86,7 +86,8 @@ const CATEGORY_ROUTE_MAP = {
     'game-math': '/game-math',
     'game-engines': '/game-engines',
     'game-ai': '/game-ai',
-    'multiplayer-games': '/multiplayer-games'
+    'multiplayer-games': '/multiplayer-games',
+    'information-retrieval': '/information-retrieval'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -144,7 +145,8 @@ const CATEGORY_LABEL_MAP = {
     'game-math': 'Math and Physics for Games',
     'game-engines': 'Building Games with Godot',
     'game-ai': 'AI for Games',
-    'multiplayer-games': 'Multiplayer Game Networking'
+    'multiplayer-games': 'Multiplayer Game Networking',
+    'information-retrieval': 'Information Retrieval & Search Engines'
 };
 
 const ROUTE_PAGES = [
@@ -660,6 +662,15 @@ const ROUTE_PAGES = [
         heading: 'Multiplayer Game Networking',
         lead: 'Make online games feel instant and fair: measure the network, hide latency with prediction and interpolation, keep worlds in sync, and run matchmaking, servers and anti-cheat.',
         moduleCategory: 'multiplayer-games'
+    },
+    {
+        route: '/information-retrieval',
+        filename: 'information-retrieval.html',
+        title: 'Information Retrieval & Search Engines | CS Course Atlas',
+        description: 'Learn how search engines work by building them from scratch in Python: tokenisation for search, inverted and positional indexes, Boolean retrieval with postings merges and skip pointers, phrase queries, index construction and compression with variable-byte and Elias-gamma codes, tf-idf and the vector space model, top-k with heaps, BM25, language-model retrieval with Dirichlet smoothing, spelling correction and autocomplete, precision, recall, MAP, nDCG and MRR, Rocchio relevance feedback, A/B tests and interleaving, learning to rank, polite web crawling, near-duplicate detection with MinHash, PageRank and HITS, dense retrieval, approximate nearest neighbours and hybrid search.',
+        heading: 'Information Retrieval & Search Engines',
+        lead: 'How search engines find, rank and evaluate: inverted indexes, BM25 and language models, evaluation and feedback, crawling, PageRank and vector search, all built from scratch.',
+        moduleCategory: 'information-retrieval'
     },
     {
         route: '/flashcards',

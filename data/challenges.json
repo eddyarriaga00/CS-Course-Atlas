@@ -32771,5 +32771,621 @@
     "es": "`rbx` cuenta 3, 2, 1 y `r12` empieza en 1. Cada línea imprime los valores antes de la actualización `r12 = 2 * r12 + rbx`."
    }
   }
+ ],
+ "ir-indexing": [
+  {
+   "id": "ir-intersect",
+   "title": {
+    "en": "Intersect two postings lists",
+    "es": "Intersección de dos listas de postings"
+   },
+   "prompt": {
+    "en": "Write `intersect(p1, p2)` that takes two sorted lists of document ids (no duplicates) and returns the sorted list of ids present in both, using a linear merge with two pointers (no sets).",
+    "es": "Escribe `intersect(p1, p2)` que reciba dos listas ordenadas de ids de documento (sin duplicados) y devuelva la lista ordenada de los ids presentes en ambas, usando una mezcla lineal con dos punteros (sin conjuntos)."
+   },
+   "starter": "def intersect(p1, p2):\n    i = j = 0\n    out = []\n    while i < len(p1) and j < len(p2):\n        if p1[i] == p2[j]:\n            out.append(p1[i])\n        # TODO: advancing both pointers every time skips possible matches\n        i += 1\n        j += 1\n    return out\n",
+   "solution": "def intersect(p1, p2):\n    i = j = 0\n    out = []\n    while i < len(p1) and j < len(p2):\n        if p1[i] == p2[j]:\n            out.append(p1[i])\n            i += 1\n            j += 1\n        elif p1[i] < p2[j]:\n            i += 1\n        else:\n            j += 1\n    return out\n",
+   "hint": {
+    "en": "Advance both pointers only on a match; otherwise advance the pointer that points at the smaller id, because that id cannot appear later in the other list.",
+    "es": "Avanza ambos punteros solo cuando hay coincidencia; si no, avanza el puntero que apunta al id más chico, porque ese id ya no puede aparecer más adelante en la otra lista."
+   },
+   "tests": [
+    [
+     "intersect([1, 2, 4, 11, 31, 45, 173, 174], [2, 31, 54, 101])",
+     "[2, 31]"
+    ],
+    [
+     "intersect([3, 7, 9], [1, 3, 5, 7, 9, 11])",
+     "[3, 7, 9]"
+    ],
+    [
+     "intersect([1, 2, 3], [4, 5, 6])",
+     "[]"
+    ],
+    [
+     "intersect([], [1, 2])",
+     "[]"
+    ],
+    [
+     "intersect([5, 10, 15, 20], [10, 20, 30])",
+     "[10, 20]"
+    ]
+   ]
+  },
+  {
+   "id": "ir-vbyte",
+   "title": {
+    "en": "Variable-byte encode a gap list",
+    "es": "Codificar huecos con byte variable"
+   },
+   "prompt": {
+    "en": "Write `vb_encode(numbers)` that returns the list of byte values (integers 0-255) encoding each non-negative integer in turn with variable-byte coding: split the number into 7-bit groups, most significant first, and add 128 to the last byte of each number so the decoder knows where it ends.",
+    "es": "Escribe `vb_encode(numbers)` que devuelva la lista de valores de byte (enteros de 0 a 255) que codifica cada entero no negativo, uno tras otro, con byte variable: divide el número en grupos de 7 bits, el más significativo primero, y suma 128 al último byte de cada número para que el decodificador sepa dónde termina."
+   },
+   "starter": "def vb_encode(numbers):\n    out = []\n    for n in numbers:\n        groups = []\n        while True:\n            groups.append(n % 128)\n            if n < 128:\n                break\n            n //= 128\n        # TODO: the groups are in the wrong order and the last byte is not marked\n        out.extend(groups)\n    return out\n",
+   "solution": "def vb_encode(numbers):\n    out = []\n    for n in numbers:\n        groups = []\n        while True:\n            groups.insert(0, n % 128)\n            if n < 128:\n                break\n            n //= 128\n        groups[-1] += 128\n        out.extend(groups)\n    return out\n",
+   "hint": {
+    "en": "Collect the remainders `n % 128` while dividing by 128, insert each at the front (most significant first), then add 128 to the final group of that number.",
+    "es": "Junta los residuos `n % 128` mientras divides entre 128, inserta cada uno al principio (el más significativo primero) y luego suma 128 al último grupo de ese número."
+   },
+   "tests": [
+    [
+     "vb_encode([824])",
+     "[6, 184]"
+    ],
+    [
+     "vb_encode([5])",
+     "[133]"
+    ],
+    [
+     "vb_encode([824, 5, 214577])",
+     "[6, 184, 133, 13, 12, 177]"
+    ],
+    [
+     "vb_encode([0, 127, 128])",
+     "[128, 255, 1, 128]"
+    ],
+    [
+     "vb_encode([])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "ir-gamma",
+   "title": {
+    "en": "Elias-gamma code",
+    "es": "Código gamma de Elias"
+   },
+   "prompt": {
+    "en": "Write `gamma_code(n)` that returns the Elias-gamma code of a positive integer as a string of '0' and '1': the offset is the binary representation of n without its leading 1, and it is preceded by its length in unary (that many '1's followed by a '0'). For n = 1 the offset is empty and the code is '0'.",
+    "es": "Escribe `gamma_code(n)` que devuelva el código gamma de Elias de un entero positivo como una cadena de '0' y '1': el desplazamiento es la representación binaria de n sin su 1 inicial, y va precedido por su longitud en unario (esa cantidad de '1' seguida de un '0'). Para n = 1 el desplazamiento está vacío y el código es '0'."
+   },
+   "starter": "def gamma_code(n):\n    offset = bin(n)[2:]\n    # TODO: the leading 1 must be dropped from the offset\n    return '1' * len(offset) + '0' + offset\n",
+   "solution": "def gamma_code(n):\n    offset = bin(n)[3:]\n    return '1' * len(offset) + '0' + offset\n",
+   "hint": {
+    "en": "`bin(13)` is '0b1101'; slicing from index 3 drops both the '0b' prefix and the leading 1, leaving '101'. Its length 3 in unary is '1110'.",
+    "es": "`bin(13)` es '0b1101'; rebanar desde el índice 3 quita el prefijo '0b' y el 1 inicial, y deja '101'. Su longitud 3 en unario es '1110'."
+   },
+   "tests": [
+    [
+     "gamma_code(1)",
+     "'0'"
+    ],
+    [
+     "gamma_code(2)",
+     "'100'"
+    ],
+    [
+     "gamma_code(13)",
+     "'1110101'"
+    ],
+    [
+     "gamma_code(24)",
+     "'111101000'"
+    ],
+    [
+     "len(gamma_code(1025))",
+     "21"
+    ]
+   ]
+  },
+  {
+   "id": "ir-phrase-docs",
+   "title": {
+    "en": "Two-word phrase query",
+    "es": "Consulta de frase de dos palabras"
+   },
+   "prompt": {
+    "en": "Write `phrase_docs(index, w1, w2)` where `index` maps each term to a dict {doc_id: sorted list of positions}. Return the sorted list of documents where `w2` occurs immediately after `w1` (position of w2 = position of w1 + 1). Missing terms give an empty list.",
+    "es": "Escribe `phrase_docs(index, w1, w2)` donde `index` asocia cada término a un dict {id_documento: lista ordenada de posiciones}. Devuelve la lista ordenada de documentos donde `w2` aparece inmediatamente después de `w1` (posición de w2 = posición de w1 + 1). Los términos que faltan dan una lista vacía."
+   },
+   "starter": "def phrase_docs(index, w1, w2):\n    a = index.get(w1, {})\n    b = index.get(w2, {})\n    # TODO: this only checks that both words occur in the document\n    return sorted(set(a) & set(b))\n",
+   "solution": "def phrase_docs(index, w1, w2):\n    a = index.get(w1, {})\n    b = index.get(w2, {})\n    out = []\n    for d in sorted(set(a) & set(b)):\n        following = set(b[d])\n        if any(p + 1 in following for p in a[d]):\n            out.append(d)\n    return out\n",
+   "hint": {
+    "en": "First intersect the documents, then for each common document check whether some position p of w1 has p + 1 among the positions of w2.",
+    "es": "Primero intersecta los documentos y luego, en cada documento común, revisa si alguna posición p de w1 tiene a p + 1 entre las posiciones de w2."
+   },
+   "tests": [
+    [
+     "phrase_docs({'black': {0: [1], 1: [1], 4: [9]}, 'hole': {0: [2], 1: [5], 4: [1, 10]}}, 'black', 'hole')",
+     "[0, 4]"
+    ],
+    [
+     "phrase_docs({'full': {2: [3], 5: [0]}, 'moon': {2: [4], 5: [7]}}, 'full', 'moon')",
+     "[2]"
+    ],
+    [
+     "phrase_docs({'full': {2: [3]}, 'moon': {2: [4]}}, 'moon', 'full')",
+     "[]"
+    ],
+    [
+     "phrase_docs({'a': {1: [0]}}, 'a', 'zebra')",
+     "[]"
+    ],
+    [
+     "phrase_docs({'new': {3: [0, 5], 8: [2]}, 'moon': {3: [6], 8: [3], 9: [1]}}, 'new', 'moon')",
+     "[3, 8]"
+    ]
+   ]
+  }
+ ],
+ "ir-ranking": [
+  {
+   "id": "ir-bm25-score",
+   "title": {
+    "en": "BM25 score of one document",
+    "es": "Puntaje BM25 de un documento"
+   },
+   "prompt": {
+    "en": "Write `bm25_score(query, doc, df, N, avgdl, k1=1.2, b=0.75)` where `query` and `doc` are lists of terms, `df` maps terms to document frequencies and N is the number of documents. Sum, over each distinct query term present in the doc, idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * len(doc) / avgdl)) with idf = ln(1 + (N - df + 0.5) / (df + 0.5)).",
+    "es": "Escribe `bm25_score(query, doc, df, N, avgdl, k1=1.2, b=0.75)` donde `query` y `doc` son listas de términos, `df` asocia términos con frecuencias de documento y N es el número de documentos. Suma, sobre cada término distinto de la consulta presente en el documento, idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * len(doc) / avgdl)) con idf = ln(1 + (N - df + 0,5) / (df + 0,5))."
+   },
+   "starter": "import math\n\ndef bm25_score(query, doc, df, N, avgdl, k1=1.2, b=0.75):\n    score = 0.0\n    for t in set(query):\n        tf = doc.count(t)\n        if tf:\n            idf = math.log(1 + (N - df[t] + 0.5) / (df[t] + 0.5))\n            # TODO: the document length normalisation is missing\n            score += idf * tf * (k1 + 1) / (tf + k1)\n    return score\n",
+   "solution": "import math\n\ndef bm25_score(query, doc, df, N, avgdl, k1=1.2, b=0.75):\n    score = 0.0\n    norm = 1 - b + b * len(doc) / avgdl\n    for t in set(query):\n        tf = doc.count(t)\n        if tf:\n            idf = math.log(1 + (N - df[t] + 0.5) / (df[t] + 0.5))\n            score += idf * tf * (k1 + 1) / (tf + k1 * norm)\n    return score\n",
+   "hint": {
+    "en": "Compute the length factor `1 - b + b * len(doc) / avgdl` once and multiply k1 by it in the denominator. Loop over `set(query)` so a repeated query word counts once.",
+    "es": "Calcula una vez el factor de longitud `1 - b + b * len(doc) / avgdl` y multiplica k1 por él en el denominador. Recorre `set(query)` para que una palabra repetida en la consulta cuente una vez."
+   },
+   "tests": [
+    [
+     "round(bm25_score(['comet'], ['comet', 'tail', 'comet'], {'comet': 2}, 10, 4.0), 4)",
+     "2.1913"
+    ],
+    [
+     "round(bm25_score(['comet', 'tail'], ['comet', 'tail', 'comet'], {'comet': 2, 'tail': 5}, 10, 4.0), 4)",
+     "2.9634"
+    ],
+    [
+     "round(bm25_score(['moon'], ['moon'] + ['x'] * 19, {'moon': 3}, 10, 5.0), 4)",
+     "0.5141"
+    ],
+    [
+     "round(bm25_score(['moon'], ['moon'] + ['x'] * 19, {'moon': 3}, 10, 5.0, b=0.0), 4)",
+     "1.1451"
+    ],
+    [
+     "bm25_score(['zebra'], ['comet'], {'zebra': 1}, 10, 4.0)",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "ir-ql-dirichlet",
+   "title": {
+    "en": "Query likelihood with Dirichlet smoothing",
+    "es": "Verosimilitud de la consulta con Dirichlet"
+   },
+   "prompt": {
+    "en": "Write `ql_dirichlet(query, doc, coll_tf, coll_len, mu=2000)` that returns the sum over query terms (repeats included) of ln((tf + mu * coll_tf[t] / coll_len) / (len(doc) + mu)), where tf is the count of t in the list `doc`, `coll_tf` maps terms to collection counts and `coll_len` is the total number of tokens in the collection.",
+    "es": "Escribe `ql_dirichlet(query, doc, coll_tf, coll_len, mu=2000)` que devuelva la suma sobre los términos de la consulta (repeticiones incluidas) de ln((tf + mu * coll_tf[t] / coll_len) / (len(doc) + mu)), donde tf es el conteo de t en la lista `doc`, `coll_tf` asocia términos con conteos en la colección y `coll_len` es el total de tokens de la colección."
+   },
+   "starter": "import math\n\ndef ql_dirichlet(query, doc, coll_tf, coll_len, mu=2000):\n    total = 0.0\n    for t in query:\n        p_c = coll_tf[t] / coll_len\n        # TODO: mu pseudo-counts belong in the denominator too\n        total += math.log((doc.count(t) + mu * p_c) / len(doc))\n    return total\n",
+   "solution": "import math\n\ndef ql_dirichlet(query, doc, coll_tf, coll_len, mu=2000):\n    total = 0.0\n    for t in query:\n        p_c = coll_tf[t] / coll_len\n        total += math.log((doc.count(t) + mu * p_c) / (len(doc) + mu))\n    return total\n",
+   "hint": {
+    "en": "The smoothed estimate adds mu pseudo-counts spread like the collection to both the numerator and the denominator: (tf + mu * p_c) / (dl + mu).",
+    "es": "La estimación suavizada suma mu pseudoconteos repartidos como en la colección tanto al numerador como al denominador: (tf + mu * p_c) / (dl + mu)."
+   },
+   "tests": [
+    [
+     "round(ql_dirichlet(['rings'], ['saturn', 'rings', 'ice'], {'rings': 6}, 87, mu=10), 4)",
+     "-2.0404"
+    ],
+    [
+     "round(ql_dirichlet(['saturn', 'storm'], ['saturn', 'rings', 'ice'], {'saturn': 5, 'storm': 2}, 87, mu=10), 4)",
+     "-6.146"
+    ],
+    [
+     "round(ql_dirichlet(['a', 'a'], ['a', 'b'], {'a': 10}, 100, mu=2), 4)",
+     "-2.4079"
+    ],
+    [
+     "round(ql_dirichlet(['b'], ['a', 'b'], {'b': 1}, 1000), 4)",
+     "-6.5033"
+    ]
+   ]
+  },
+  {
+   "id": "ir-top-k",
+   "title": {
+    "en": "Top-k with a bounded heap",
+    "es": "Top-k con un montículo acotado"
+   },
+   "prompt": {
+    "en": "Write `top_k(scores, k)` where `scores` is a dict {doc_id: score}. Return a list of the k best (doc_id, score) pairs, highest score first; ties are broken by the smaller doc_id. Use `heapq` (a size-k min-heap or `heapq.nlargest`); return fewer pairs if there are fewer documents.",
+    "es": "Escribe `top_k(scores, k)` donde `scores` es un dict {id_documento: puntaje}. Devuelve una lista con los k mejores pares (id_documento, puntaje), del puntaje más alto al más bajo; los empates se rompen por el id más chico. Usa `heapq` (un montículo mínimo de tamaño k o `heapq.nlargest`); devuelve menos pares si hay menos documentos."
+   },
+   "starter": "import heapq\n\ndef top_k(scores, k):\n    # TODO: nsmallest returns the worst documents, and ties are not handled\n    return heapq.nsmallest(k, scores.items(), key=lambda x: x[1])\n",
+   "solution": "import heapq\n\ndef top_k(scores, k):\n    return heapq.nlargest(k, scores.items(), key=lambda x: (x[1], -x[0]))\n",
+   "hint": {
+    "en": "`heapq.nlargest(k, items, key=...)` keeps a bounded heap internally. Use the key `(score, -doc_id)` so that among equal scores the smaller id counts as larger.",
+    "es": "`heapq.nlargest(k, items, key=...)` mantiene internamente un montículo acotado. Usa la clave `(puntaje, -id)` para que, entre puntajes iguales, el id más chico cuente como mayor."
+   },
+   "tests": [
+    [
+     "top_k({1: 0.5, 2: 0.9, 3: 0.1, 4: 0.7}, 2)",
+     "[(2, 0.9), (4, 0.7)]"
+    ],
+    [
+     "top_k({10: 1.0, 3: 1.0, 7: 0.5}, 2)",
+     "[(3, 1.0), (10, 1.0)]"
+    ],
+    [
+     "top_k({5: 2.0}, 3)",
+     "[(5, 2.0)]"
+    ],
+    [
+     "top_k({}, 3)",
+     "[]"
+    ],
+    [
+     "top_k({1: 0.2, 2: 0.4, 3: 0.4, 4: 0.3, 5: 0.1}, 3)",
+     "[(2, 0.4), (3, 0.4), (4, 0.3)]"
+    ]
+   ]
+  },
+  {
+   "id": "ir-bigram-jaccard",
+   "title": {
+    "en": "Bigram Jaccard for spelling candidates",
+    "es": "Jaccard de bigramas para candidatos ortográficos"
+   },
+   "prompt": {
+    "en": "Write `bigram_jaccard(a, b)` that pads each word with '$' at both ends, takes the set of its character bigrams (so 'moon' gives {'$m', 'mo', 'oo', 'on', 'n$'}) and returns the Jaccard coefficient |A ∩ B| / |A ∪ B| of the two sets.",
+    "es": "Escribe `bigram_jaccard(a, b)` que rellene cada palabra con '$' en ambos extremos, tome el conjunto de sus bigramas de caracteres (así 'moon' da {'$m', 'mo', 'oo', 'on', 'n$'}) y devuelva el coeficiente de Jaccard |A ∩ B| / |A ∪ B| de los dos conjuntos."
+   },
+   "starter": "def bigram_jaccard(a, b):\n    # TODO: the words are not padded with '$', so first and last letters are ignored\n    A = {a[i:i + 2] for i in range(len(a) - 1)}\n    B = {b[i:i + 2] for i in range(len(b) - 1)}\n    return len(A & B) / len(A | B)\n",
+   "solution": "def bigram_jaccard(a, b):\n    a, b = f'${a}$', f'${b}$'\n    A = {a[i:i + 2] for i in range(len(a) - 1)}\n    B = {b[i:i + 2] for i in range(len(b) - 1)}\n    return len(A & B) / len(A | B)\n",
+   "hint": {
+    "en": "Pad first (`'$' + word + '$'`), then slice every pair of neighbouring characters into a set.",
+    "es": "Rellena primero (`'$' + palabra + '$'`) y luego rebana cada par de caracteres vecinos en un conjunto."
+   },
+   "tests": [
+    [
+     "round(bigram_jaccard('tial', 'tail'), 4)",
+     "0.25"
+    ],
+    [
+     "round(bigram_jaccard('tial', 'partial'), 4)",
+     "0.4444"
+    ],
+    [
+     "round(bigram_jaccard('nebla', 'nebula'), 4)",
+     "0.625"
+    ],
+    [
+     "bigram_jaccard('moon', 'moon')",
+     "1.0"
+    ],
+    [
+     "round(bigram_jaccard('ab', 'ba'), 4)",
+     "0.0"
+    ]
+   ]
+  }
+ ],
+ "ir-evaluation": [
+  {
+   "id": "ir-average-precision",
+   "title": {
+    "en": "Average precision of a ranked list",
+    "es": "Precisión promedio de una lista ordenada"
+   },
+   "prompt": {
+    "en": "Write `average_precision(ranking, relevant)` where `ranking` is a list of document ids and `relevant` a set of relevant ids. Return the mean, over all relevant documents, of the precision at the rank where each one appears; relevant documents that are never retrieved contribute 0. Return 0.0 if `relevant` is empty.",
+    "es": "Escribe `average_precision(ranking, relevant)` donde `ranking` es una lista de ids de documento y `relevant` un conjunto de ids relevantes. Devuelve la media, sobre todos los documentos relevantes, de la precisión en el rango donde aparece cada uno; los relevantes que nunca se recuperan aportan 0. Devuelve 0.0 si `relevant` está vacío."
+   },
+   "starter": "def average_precision(ranking, relevant):\n    hits, total = 0, 0.0\n    for i, d in enumerate(ranking, start=1):\n        if d in relevant:\n            hits += 1\n            total += hits / i\n    # TODO: dividing by the hits ignores relevant documents never retrieved\n    return total / hits if hits else 0.0\n",
+   "solution": "def average_precision(ranking, relevant):\n    if not relevant:\n        return 0.0\n    hits, total = 0, 0.0\n    for i, d in enumerate(ranking, start=1):\n        if d in relevant:\n            hits += 1\n            total += hits / i\n    return total / len(relevant)\n",
+   "hint": {
+    "en": "Accumulate hits / rank at each relevant document, then divide by `len(relevant)`, not by the number of hits.",
+    "es": "Acumula aciertos / rango en cada documento relevante y luego divide entre `len(relevant)`, no entre el número de aciertos."
+   },
+   "tests": [
+    [
+     "round(average_precision(['a', 'b', 'c', 'd', 'e', 'f'], {'a', 'c', 'f', 'z'}), 4)",
+     "0.5417"
+    ],
+    [
+     "average_precision(['a', 'b'], {'a', 'b'})",
+     "1.0"
+    ],
+    [
+     "round(average_precision(['x', 'a', 'y', 'b'], {'a', 'b'}), 4)",
+     "0.5"
+    ],
+    [
+     "average_precision(['x', 'y'], {'a'})",
+     "0.0"
+    ],
+    [
+     "average_precision(['a'], set())",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "ir-ndcg",
+   "title": {
+    "en": "nDCG at k",
+    "es": "nDCG en k"
+   },
+   "prompt": {
+    "en": "Write `ndcg_at_k(grades, all_grades, k)` where `grades` are the relevance grades of the ranked results in order and `all_grades` are the grades of every judged document for the query. DCG@k sums (2**g - 1) / log2(i + 1) for ranks i = 1..k; divide by the DCG@k of `all_grades` sorted from highest to lowest. Return 0.0 if the ideal DCG is 0.",
+    "es": "Escribe `ndcg_at_k(grades, all_grades, k)` donde `grades` son los grados de relevancia de los resultados en orden y `all_grades` los grados de todos los documentos juzgados para la consulta. El DCG@k suma (2**g - 1) / log2(i + 1) para los rangos i = 1..k; divide entre el DCG@k de `all_grades` ordenados de mayor a menor. Devuelve 0.0 si el DCG ideal es 0."
+   },
+   "starter": "import math\n\ndef dcg(grades, k):\n    return math.fsum((2 ** g - 1) / math.log2(i + 1) for i, g in enumerate(grades[:k], start=1))\n\ndef ndcg_at_k(grades, all_grades, k):\n    # TODO: the ideal ranking must come from all judged documents, not from the results\n    ideal = dcg(sorted(grades, reverse=True), k)\n    return dcg(grades, k) / ideal if ideal else 0.0\n",
+   "solution": "import math\n\ndef dcg(grades, k):\n    return math.fsum((2 ** g - 1) / math.log2(i + 1) for i, g in enumerate(grades[:k], start=1))\n\ndef ndcg_at_k(grades, all_grades, k):\n    ideal = dcg(sorted(all_grades, reverse=True), k)\n    return dcg(grades, k) / ideal if ideal else 0.0\n",
+   "hint": {
+    "en": "Build the ideal list from `all_grades` (which includes relevant documents the system never retrieved), sort it in decreasing order and compute its DCG at the same k.",
+    "es": "Construye la lista ideal con `all_grades` (que incluye los relevantes que el sistema nunca recuperó), ordénala de mayor a menor y calcula su DCG en el mismo k."
+   },
+   "tests": [
+    [
+     "round(ndcg_at_k([3, 2, 3, 0, 1, 2], [3, 3, 2, 2, 1, 0], 6), 4)",
+     "0.9488"
+    ],
+    [
+     "round(ndcg_at_k([0, 1, 0], [3, 1, 0], 3), 4)",
+     "0.0827"
+    ],
+    [
+     "ndcg_at_k([2, 1], [2, 1], 2)",
+     "1.0"
+    ],
+    [
+     "ndcg_at_k([0, 0], [0, 0], 2)",
+     "0.0"
+    ],
+    [
+     "round(ndcg_at_k([1, 0, 0, 0], [1, 1, 1], 4), 4)",
+     "0.4693"
+    ]
+   ]
+  },
+  {
+   "id": "ir-rocchio",
+   "title": {
+    "en": "Rocchio query update",
+    "es": "Actualización de Rocchio"
+   },
+   "prompt": {
+    "en": "Write `rocchio(query, relevant, nonrelevant, alpha=1.0, beta=0.75, gamma=0.15)` where every vector is a dict {term: weight} and `relevant` / `nonrelevant` are lists of such dicts. Return alpha * query + beta * centroid(relevant) - gamma * centroid(nonrelevant), skipping a term of a group that is empty, and keep only terms with a weight greater than 0, each rounded to 4 decimals.",
+    "es": "Escribe `rocchio(query, relevant, nonrelevant, alpha=1.0, beta=0.75, gamma=0.15)` donde cada vector es un dict {término: peso} y `relevant` / `nonrelevant` son listas de esos dicts. Devuelve alpha * consulta + beta * centroide(relevantes) - gamma * centroide(no relevantes), omitiendo el término de un grupo vacío, y conserva solo los términos con peso mayor que 0, cada uno redondeado a 4 decimales."
+   },
+   "starter": "def rocchio(query, relevant, nonrelevant, alpha=1.0, beta=0.75, gamma=0.15):\n    new = {t: alpha * w for t, w in query.items()}\n    for doc in relevant:\n        for t, w in doc.items():\n            # TODO: this adds the sum, not the centroid, and ignores non-relevant documents\n            new[t] = new.get(t, 0.0) + beta * w\n    return {t: round(w, 4) for t, w in new.items() if w > 0}\n",
+   "solution": "def rocchio(query, relevant, nonrelevant, alpha=1.0, beta=0.75, gamma=0.15):\n    new = {t: alpha * w for t, w in query.items()}\n    for group, coef in ((relevant, beta), (nonrelevant, -gamma)):\n        for doc in group:\n            for t, w in doc.items():\n                new[t] = new.get(t, 0.0) + coef * w / len(group)\n    return {t: round(w, 4) for t, w in new.items() if w > 0}\n",
+   "hint": {
+    "en": "A centroid is the average vector, so divide each document's contribution by the number of documents in its group. The non-relevant group is subtracted with coefficient gamma.",
+    "es": "Un centroide es el vector promedio, así que divide la contribución de cada documento entre el número de documentos de su grupo. El grupo no relevante se resta con coeficiente gamma."
+   },
+   "tests": [
+    [
+     "rocchio({'mars': 1.0}, [{'mars': 0.5, 'planet': 0.8}, {'planet': 0.4, 'red': 0.6}], [])",
+     "{'mars': 1.1875, 'planet': 0.45, 'red': 0.225}"
+    ],
+    [
+     "rocchio({'mars': 1.0}, [{'planet': 1.0}], [{'bar': 1.0, 'mars': 0.5}])",
+     "{'mars': 0.925, 'planet': 0.75}"
+    ],
+    [
+     "rocchio({'a': 1.0}, [], [])",
+     "{'a': 1.0}"
+    ],
+    [
+     "rocchio({'a': 0.1}, [], [{'a': 1.0}])",
+     "{}"
+    ],
+    [
+     "rocchio({'q': 1.0}, [{'x': 1.0}], [], alpha=0.5, beta=1.0)",
+     "{'q': 0.5, 'x': 1.0}"
+    ]
+   ]
+  },
+  {
+   "id": "ir-mrr",
+   "title": {
+    "en": "Mean reciprocal rank",
+    "es": "Rango recíproco medio"
+   },
+   "prompt": {
+    "en": "Write `mean_reciprocal_rank(runs)` where `runs` is a list of (ranking, relevant_set) pairs, one per query. For each query take 1 / rank of the first relevant document (rank starts at 1), or 0 if none is retrieved, and return the mean over queries (0.0 for an empty list).",
+    "es": "Escribe `mean_reciprocal_rank(runs)` donde `runs` es una lista de pares (ranking, conjunto_relevante), uno por consulta. Para cada consulta toma 1 / rango del primer documento relevante (el rango empieza en 1), o 0 si no se recupera ninguno, y devuelve la media sobre las consultas (0.0 para una lista vacía)."
+   },
+   "starter": "def mean_reciprocal_rank(runs):\n    total = 0.0\n    for ranking, relevant in runs:\n        for i, d in enumerate(ranking):\n            if d in relevant:\n                # TODO: ranks start at 1, and only the first relevant document counts\n                total += 1 / (i + 2)\n    return total / len(runs) if runs else 0.0\n",
+   "solution": "def mean_reciprocal_rank(runs):\n    total = 0.0\n    for ranking, relevant in runs:\n        for i, d in enumerate(ranking, start=1):\n            if d in relevant:\n                total += 1 / i\n                break\n    return total / len(runs) if runs else 0.0\n",
+   "hint": {
+    "en": "Use `enumerate(ranking, start=1)`, add 1 / rank for the first relevant document and `break` out of the inner loop.",
+    "es": "Usa `enumerate(ranking, start=1)`, suma 1 / rango del primer documento relevante y sal del ciclo interno con `break`."
+   },
+   "tests": [
+    [
+     "mean_reciprocal_rank([(['a', 'b', 'c'], {'a'})])",
+     "1.0"
+    ],
+    [
+     "round(mean_reciprocal_rank([(['x', 'y', 'a'], {'a'}), (['b', 'a'], {'a', 'b'})]), 4)",
+     "0.6667"
+    ],
+    [
+     "round(mean_reciprocal_rank([(['x', 'a', 'b'], {'a', 'b'}), (['x', 'y'], {'z'})]), 4)",
+     "0.25"
+    ],
+    [
+     "mean_reciprocal_rank([])",
+     "0.0"
+    ]
+   ]
+  }
+ ],
+ "ir-web": [
+  {
+   "id": "ir-shingle-jaccard",
+   "title": {
+    "en": "Jaccard similarity of word shingles",
+    "es": "Similitud de Jaccard de shingles de palabras"
+   },
+   "prompt": {
+    "en": "Write `shingle_jaccard(a, b, k=3)` that splits each text on whitespace, builds the set of its k-word shingles (consecutive word sequences joined by single spaces) and returns their Jaccard similarity. A text with fewer than k words has no shingles; return 0.0 if both sets are empty.",
+    "es": "Escribe `shingle_jaccard(a, b, k=3)` que divida cada texto por espacios, construya el conjunto de sus shingles de k palabras (secuencias de palabras consecutivas unidas por un espacio) y devuelva su similitud de Jaccard. Un texto con menos de k palabras no tiene shingles; devuelve 0.0 si ambos conjuntos están vacíos."
+   },
+   "starter": "def shingle_jaccard(a, b, k=3):\n    # TODO: these are sets of words, not of k-word shingles\n    A, B = set(a.split()), set(b.split())\n    return len(A & B) / len(A | B) if A | B else 0.0\n",
+   "solution": "def shingle_jaccard(a, b, k=3):\n    def shingles(text):\n        w = text.split()\n        return {' '.join(w[i:i + k]) for i in range(len(w) - k + 1)}\n    A, B = shingles(a), shingles(b)\n    return len(A & B) / len(A | B) if A | B else 0.0\n",
+   "hint": {
+    "en": "Shingles are `' '.join(words[i:i + k])` for i from 0 to len(words) - k. Word sets ignore order, which is exactly what shingles add back.",
+    "es": "Los shingles son `' '.join(palabras[i:i + k])` para i de 0 a len(palabras) - k. Los conjuntos de palabras ignoran el orden, que es justo lo que los shingles recuperan."
+   },
+   "tests": [
+    [
+     "round(shingle_jaccard('the perseid shower peaks tonight', 'the perseid shower peaks soon'), 4)",
+     "0.5"
+    ],
+    [
+     "shingle_jaccard('a b c d', 'a b c d')",
+     "1.0"
+    ],
+    [
+     "shingle_jaccard('dog bites man', 'man bites dog')",
+     "0.0"
+    ],
+    [
+     "round(shingle_jaccard('a b c d e', 'a b c x e', k=2), 4)",
+     "0.3333"
+    ],
+    [
+     "shingle_jaccard('one two', 'three four')",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "ir-minhash-estimate",
+   "title": {
+    "en": "Jaccard estimate from MinHash signatures",
+    "es": "Estimación de Jaccard con firmas MinHash"
+   },
+   "prompt": {
+    "en": "Write `minhash_similarity(sig_a, sig_b)` that takes two MinHash signatures of the same length (lists of integers, one per hash function) and returns the estimated Jaccard similarity: the fraction of positions where the two signatures hold the same value.",
+    "es": "Escribe `minhash_similarity(sig_a, sig_b)` que reciba dos firmas MinHash de la misma longitud (listas de enteros, uno por función hash) y devuelva la similitud de Jaccard estimada: la fracción de posiciones donde ambas firmas tienen el mismo valor."
+   },
+   "starter": "def minhash_similarity(sig_a, sig_b):\n    # TODO: comparing the signatures as sets ignores which hash function produced each value\n    A, B = set(sig_a), set(sig_b)\n    return len(A & B) / len(A | B)\n",
+   "solution": "def minhash_similarity(sig_a, sig_b):\n    same = sum(1 for x, y in zip(sig_a, sig_b) if x == y)\n    return same / len(sig_a)\n",
+   "hint": {
+    "en": "Walk both lists together with `zip` and count the positions with equal values; each position corresponds to one hash function.",
+    "es": "Recorre ambas listas juntas con `zip` y cuenta las posiciones con valores iguales; cada posición corresponde a una función hash."
+   },
+   "tests": [
+    [
+     "minhash_similarity([3, 7, 1, 9], [3, 2, 1, 9])",
+     "0.75"
+    ],
+    [
+     "minhash_similarity([5, 5, 5, 5], [5, 4, 4, 4])",
+     "0.25"
+    ],
+    [
+     "minhash_similarity([1, 2, 3], [3, 1, 2])",
+     "0.0"
+    ],
+    [
+     "minhash_similarity([8, 1, 4, 4, 2], [8, 1, 4, 4, 2])",
+     "1.0"
+    ]
+   ]
+  },
+  {
+   "id": "ir-pagerank-step",
+   "title": {
+    "en": "One PageRank iteration",
+    "es": "Una iteración de PageRank"
+   },
+   "prompt": {
+    "en": "Write `pagerank_step(links, pr, d=0.85)` where `links` maps every page to its list of out-links and `pr` maps every page to its current score. Return the new scores: each page gets (1 - d) / n, plus d / n times the total rank of dangling pages (no out-links), plus d * pr[q] / len(links[q]) from every page q that links to it. Round each value to 4 decimals.",
+    "es": "Escribe `pagerank_step(links, pr, d=0.85)` donde `links` asocia cada página con su lista de enlaces de salida y `pr` cada página con su puntaje actual. Devuelve los puntajes nuevos: cada página recibe (1 - d) / n, más d / n por el rango total de las páginas sin salida (sin enlaces), más d * pr[q] / len(links[q]) de cada página q que la enlaza. Redondea cada valor a 4 decimales."
+   },
+   "starter": "def pagerank_step(links, pr, d=0.85):\n    n = len(links)\n    new = {p: (1 - d) / n for p in links}\n    for q, outs in links.items():\n        for p in outs:\n            new[p] += d * pr[q] / len(outs)\n    # TODO: the rank of dangling pages is lost\n    return {p: round(v, 4) for p, v in new.items()}\n",
+   "solution": "def pagerank_step(links, pr, d=0.85):\n    n = len(links)\n    dangling = sum(pr[p] for p in links if not links[p])\n    new = {p: (1 - d) / n + d * dangling / n for p in links}\n    for q, outs in links.items():\n        for p in outs:\n            new[p] += d * pr[q] / len(outs)\n    return {p: round(v, 4) for p, v in new.items()}\n",
+   "hint": {
+    "en": "Add up the scores of pages whose out-link list is empty and spread d times that total evenly over all n pages, together with the teleport share (1 - d) / n.",
+    "es": "Suma los puntajes de las páginas cuya lista de enlaces está vacía y reparte d veces ese total por igual entre las n páginas, junto con la parte del teletransporte (1 - d) / n."
+   },
+   "tests": [
+    [
+     "pagerank_step({'a': ['b'], 'b': ['a']}, {'a': 0.5, 'b': 0.5})",
+     "{'a': 0.5, 'b': 0.5}"
+    ],
+    [
+     "pagerank_step({'a': ['b', 'c'], 'b': ['c'], 'c': ['a']}, {'a': 1/3, 'b': 1/3, 'c': 1/3})",
+     "{'a': 0.3333, 'b': 0.1917, 'c': 0.475}"
+    ],
+    [
+     "pagerank_step({'a': ['b'], 'b': []}, {'a': 0.5, 'b': 0.5})",
+     "{'a': 0.2875, 'b': 0.7125}"
+    ],
+    [
+     "pagerank_step({'a': ['b'], 'b': ['a'], 'c': ['a']}, {'a': 0.4, 'b': 0.4, 'c': 0.2}, d=0.5)",
+     "{'a': 0.4667, 'b': 0.3667, 'c': 0.1667}"
+    ]
+   ]
+  },
+  {
+   "id": "ir-rrf",
+   "title": {
+    "en": "Reciprocal rank fusion",
+    "es": "Fusión por rango recíproco"
+   },
+   "prompt": {
+    "en": "Write `rrf(rankings, k=60)` where `rankings` is a list of ranked lists of document ids (strings). Each document scores the sum of 1 / (k + rank) over the lists that contain it (rank starts at 1). Return all documents sorted by decreasing score, breaking ties by the document id in alphabetical order.",
+    "es": "Escribe `rrf(rankings, k=60)` donde `rankings` es una lista de listas ordenadas de ids de documento (cadenas). Cada documento obtiene la suma de 1 / (k + rango) sobre las listas que lo contienen (el rango empieza en 1). Devuelve todos los documentos ordenados por puntaje decreciente, desempatando por el id en orden alfabético."
+   },
+   "starter": "def rrf(rankings, k=60):\n    score = {}\n    for ranking in rankings:\n        for rank, doc in enumerate(ranking, start=1):\n            # TODO: keeping the best rank only ignores agreement between the lists\n            score[doc] = max(score.get(doc, 0.0), 1 / (k + rank))\n    return sorted(score, key=lambda d: (-score[d], d))\n",
+   "solution": "def rrf(rankings, k=60):\n    score = {}\n    for ranking in rankings:\n        for rank, doc in enumerate(ranking, start=1):\n            score[doc] = score.get(doc, 0.0) + 1 / (k + rank)\n    return sorted(score, key=lambda d: (-score[d], d))\n",
+   "hint": {
+    "en": "Add the contributions with `score.get(doc, 0.0) + 1 / (k + rank)` and sort with the key `(-score, doc)`.",
+    "es": "Suma las contribuciones con `score.get(doc, 0.0) + 1 / (k + rank)` y ordena con la clave `(-puntaje, doc)`."
+   },
+   "tests": [
+    [
+     "rrf([['x', 'y', 'z'], ['y', 'w']])",
+     "['y', 'x', 'w', 'z']"
+    ],
+    [
+     "rrf([['a', 'b'], ['b', 'a']])",
+     "['a', 'b']"
+    ],
+    [
+     "rrf([['a', 'b', 'c'], ['c', 'b', 'a'], ['b']])",
+     "['b', 'a', 'c']"
+    ],
+    [
+     "rrf([['p', 'q']], k=1)",
+     "['p', 'q']"
+    ],
+    [
+     "rrf([])",
+     "[]"
+    ]
+   ]
+  }
  ]
 }
