@@ -1473,3 +1473,14 @@ a.card:hover, .start-grid .start-card:hover, .hub-card:hover, a.course:hover { b
   .paper-notes { padding-left: 46px; }
   .pl.tbl { font-size: 13px; }
 }
+
+/* Phones: keep the header inside the screen in every language (the Spanish "Iniciar sesión" is longer). */
+@media (max-width: 440px) {
+  .topbar { gap: 4px; }
+  .brand { min-width: 0; flex-shrink: 1; }
+  .brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .topbar .top-actions { gap: 2px; flex-shrink: 0; }
+  .topbar .icon-btn { min-width: 30px; padding: 0 5px; }
+  .topbar #signin-open { height: 32px; padding: 0 11px; font-size: 13px; }
+}
+@media (max-width: 340px) { .brand-name { display: none; } }
