@@ -47,7 +47,8 @@
   "cryptography",
   "deep-learning",
   "nlp",
-  "computer-vision"
+  "computer-vision",
+  "capstone"
  ],
  "sequence": [
   "python-first-programs",
@@ -271,7 +272,11 @@
   "cv-images",
   "cv-features",
   "cv-deep",
-  "cv-applied"
+  "cv-applied",
+  "cap-planning",
+  "cap-design",
+  "cap-building",
+  "cap-shipping"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -495,7 +500,11 @@
   "cv-images": "computer-vision",
   "cv-features": "computer-vision",
   "cv-deep": "computer-vision",
-  "cv-applied": "computer-vision"
+  "cv-applied": "computer-vision",
+  "cap-planning": "capstone",
+  "cap-design": "capstone",
+  "cap-building": "capstone",
+  "cap-shipping": "capstone"
  },
  "modules": [
   {
@@ -4265,6 +4274,74 @@
    "es": {
     "title": "La visión en el mundo real",
     "description": "Poner la visión a trabajar y juzgarla con honestidad: un contador de tráfico con sustracción de fondo y un seguidor por IoU, cascadas de características de Haar, alineación por puntos de referencia y métricas de puntos clave para rostros y poses, seguimiento de varios objetos a través de oclusiones con predicción de movimiento, mapas de profundidad convertidos en nubes de puntos con ajuste de planos y calibración de cámara, la idea de la difusión de agregar y quitar ruido paso a paso, y una evaluación que mira las tasas de error por subgrupo y la robustez ante perturbaciones adversarias."
+   }
+  },
+  {
+   "id": "cap-planning",
+   "title": "Choosing and Planning a Project",
+   "description": "How a capstone succeeds or fails before the first line of code: choosing an idea with a rubric for scope, impact and feasibility, user stories whose Given/When/Then criteria run as acceptance tests, a proposal with measurable success metrics and a MoSCoW scope that fits the team's hours, three-point estimates with a defensible buffer, a risk register and a burn-down forecast, and team conventions (roles, commits, review rules, bus factor) checked by code. The running example, StudyBuddy, starts here as a plan plus a walking skeleton.",
+   "difficulty": "advanced",
+   "topics": [
+    "Choosing a Capstone Project",
+    "Requirements and User Stories",
+    "Proposals and Success Metrics",
+    "Milestones and Risk Management",
+    "Teamwork, Roles and Conventions"
+   ],
+   "es": {
+    "title": "Elegir y planificar un proyecto",
+    "description": "Cómo un proyecto final triunfa o fracasa antes de escribir la primera línea de código: elegir una idea con una rúbrica de alcance, impacto y viabilidad, historias de usuario cuyos criterios Given/When/Then se ejecutan como pruebas de aceptación, una propuesta con métricas de éxito medibles y un alcance MoSCoW que cabe en las horas del equipo, estimaciones de tres puntos con un margen defendible, un registro de riesgos y un pronóstico con burn-down, y convenciones de equipo (roles, commits, reglas de revisión, factor bus) comprobadas con código. El ejemplo que nos acompaña, StudyBuddy, nace aquí como un plan más un esqueleto funcional."
+   }
+  },
+  {
+   "id": "cap-design",
+   "title": "Design and Architecture",
+   "description": "Turning the plan into a design you can defend: choosing between a monolith, a modular monolith and services with a weighted decision matrix and recording it as an ADR, a domain model and sqlite schema evolved by versioned, transactional migrations, an HTTP-style API with path parameters, one error envelope and cursor pagination, the two core algorithms (free time by interval intersection, partners by cosine similarity) with measured complexity, and UX and accessibility planning with a text wireframe and a WCAG checklist. StudyBuddy v1 ties it all together.",
+   "difficulty": "advanced",
+   "topics": [
+    "Architecture and Decision Records",
+    "Data Modelling and Schema Migrations",
+    "API Design for the Project",
+    "Core Algorithms and Complexity",
+    "UX and Accessibility Planning"
+   ],
+   "es": {
+    "title": "Diseño y arquitectura",
+    "description": "Convertir el plan en un diseño que puedas defender: elegir entre un monolito, un monolito modular y servicios con una matriz de decisión ponderada y registrarlo como un ADR, un modelo de dominio y un esquema sqlite que evoluciona con migraciones versionadas y transaccionales, una API al estilo HTTP con parámetros de ruta, un único formato de error y paginación por cursor, los dos algoritmos centrales (tiempo libre por intersección de intervalos, compañeros por similitud coseno) con su complejidad medida, y la planificación de UX y accesibilidad con un wireframe en texto y una lista de verificación WCAG. StudyBuddy v1 lo integra todo."
+   }
+  },
+  {
+   "id": "cap-building",
+   "title": "Building It Right",
+   "description": "Building the project so that it still works in week 12: vertical slices and an MVP first, with feature flags that roll work out to a stable percentage of users, a test strategy with levels, fixtures, measured line coverage and acceptance-criteria traceability, robust input parsing, idempotent and atomic writes and verified backups, performance checks by counting work and back-of-the-envelope load estimates, and a security and privacy review with STRIDE, a secrets scan, injection and authorization checks. StudyBuddy v2 ships its booking slice with its own test runner.",
+   "difficulty": "advanced",
+   "topics": [
+    "Iterative Development and MVP",
+    "Testing Strategy at Project Scale",
+    "Robust Data and Error Handling",
+    "Performance and Scalability Checks",
+    "Security and Privacy Review"
+   ],
+   "es": {
+    "title": "Construirlo bien",
+    "description": "Construir el proyecto para que siga funcionando en la semana 12: rebanadas verticales y un MVP primero, con feature flags que liberan el trabajo a un porcentaje estable de usuarios, una estrategia de pruebas con niveles, fixtures, cobertura de líneas medida y trazabilidad de los criterios de aceptación, validación robusta de la entrada, escrituras idempotentes y atómicas y respaldos verificados, controles de rendimiento contando el trabajo y estimaciones de carga aproximadas, y una revisión de seguridad y privacidad con STRIDE, búsqueda de secretos y controles de inyección y autorización. StudyBuddy v2 entrega su rebanada de reservas con su propio ejecutor de pruebas."
+   }
+  },
+  {
+   "id": "cap-shipping",
+   "title": "Shipping and Presenting",
+   "description": "Getting the project into users' hands and telling its story: a CI/CD pipeline that stops at the first failure, environments that differ only in validated config, structured logs, metrics and an SLO with an error budget that can trigger a rollback; documentation generated from the code with drift checks and a runbook; a talk that fits its slot and a live demo with seeded data and fallbacks; a retrospective that compares results with the proposal's metrics and estimates with actuals; and turning the capstone into resume bullets, an open-source repository and an interview story. StudyBuddy v1.0 ships.",
+   "difficulty": "advanced",
+   "topics": [
+    "Deployment and Operations",
+    "Documentation",
+    "Demos and Technical Presentations",
+    "Retrospectives and Measuring Success",
+    "Portfolio and Career"
+   ],
+   "es": {
+    "title": "Entregar y presentar",
+    "description": "Poner el proyecto en manos de los usuarios y contar su historia: un pipeline de CI/CD que se detiene en la primera falla, entornos que solo difieren en una configuración validada, logs estructurados, métricas y un SLO con presupuesto de errores que puede disparar una reversión; documentación generada desde el código con controles de desfase y un runbook; una charla que cabe en su tiempo y una demo en vivo con datos sembrados y planes de respaldo; una retrospectiva que compara los resultados con las métricas de la propuesta y las estimaciones con lo real; y convertir el proyecto final en viñetas de currículum, un repositorio de código abierto y una historia para entrevistas. StudyBuddy v1.0 sale a producción."
    }
   }
  ]

@@ -298,6 +298,12 @@
    "type": "video",
    "title": "What is Computer Vision? | Introduction",
    "channel": "First Principles of Computer Vision"
+  },
+  "capstone": {
+   "id": "cOcd9UN6w7U",
+   "type": "video",
+   "title": "40 Years Of Software Engineering Experience In 19 Minutes",
+   "channel": "Modern Software Engineering"
   }
  },
  "modules": {
@@ -8992,6 +8998,142 @@
      "type": "video",
      "title": "Tricking AI Image Recognition - Computerphile",
      "channel": "Computerphile"
+    }
+   }
+  },
+  "cap-planning": {
+   "topics": {
+    "Choosing a Capstone Project": {
+     "id": "Th8JoIan4dg",
+     "type": "video",
+     "title": "How to Get and Evaluate Startup Ideas | Startup School",
+     "channel": "Y Combinator"
+    },
+    "Requirements and User Stories": {
+     "id": "0HMsh459h5c",
+     "type": "video",
+     "title": "5 Common Mistakes In User Stories",
+     "channel": "Modern Software Engineering"
+    },
+    "Proposals and Success Metrics": {
+     "id": "wtDFgx41Rho",
+     "type": "video",
+     "title": "Product Metrics: How to measure product success",
+     "channel": "AltexSoft"
+    },
+    "Milestones and Risk Management": {
+     "id": "v21jg8wb1eU",
+     "type": "video",
+     "title": "How To Estimate Software Development Time",
+     "channel": "Modern Software Engineering"
+    },
+    "Teamwork, Roles and Conventions": {
+     "id": "Uszj_k0DGsg",
+     "type": "video",
+     "title": "Git for Professionals Tutorial - Tools & Concepts for Mastering Version Control with Git",
+     "channel": "freeCodeCamp.org"
+    }
+   }
+  },
+  "cap-design": {
+   "topics": {
+    "Architecture and Decision Records": {
+     "id": "bWZVx6TgVvc",
+     "type": "video",
+     "title": "Monolith vs Microservices",
+     "channel": "Modern Software Engineering"
+    },
+    "Data Modelling and Schema Migrations": {
+     "id": "mMsZPZKNc4g",
+     "type": "video",
+     "title": "Database Migrations Explained",
+     "channel": "Software Developer Diaries"
+    },
+    "API Design for the Project": {
+     "id": "_gQaygjm_hg",
+     "type": "video",
+     "title": "Good APIs Vs Bad APIs: 7 Tips for API Design",
+     "channel": "ByteByteGo"
+    },
+    "Core Algorithms and Complexity": {
+     "id": "44H3cEC2fFM",
+     "type": "video",
+     "title": "Merge Intervals - Sorting - Leetcode 56",
+     "channel": "NeetCode"
+    },
+    "UX and Accessibility Planning": {
+     "id": "cOmehxAU_4s",
+     "type": "video",
+     "title": "How I do an accessibility check -- A11ycasts #11",
+     "channel": "Chrome for Developers"
+    }
+   }
+  },
+  "cap-building": {
+   "topics": {
+    "Iterative Development and MVP": {
+     "id": "1hHMwLxN6EM",
+     "type": "video",
+     "title": "Michael Seibel - How to Plan an MVP",
+     "channel": "Y Combinator"
+    },
+    "Testing Strategy at Project Scale": {
+     "id": "K47pr6lPxsA",
+     "type": "video",
+     "title": "Software Testing Theory + A Few Less Obvious Testing Techniques",
+     "channel": "ArjanCodes"
+    },
+    "Robust Data and Error Handling": {
+     "id": "YA0Wq1rcs6U",
+     "type": "video",
+     "title": "Fail Fast: The Most Misunderstood Software Principle",
+     "channel": "ArjanCodes"
+    },
+    "Performance and Scalability Checks": {
+     "id": "UC5xf8FbdJc",
+     "type": "video",
+     "title": "Back-Of-The-Envelope Estimation / Capacity Planning",
+     "channel": "ByteByteGo"
+    },
+    "Security and Privacy Review": {
+     "id": "rEnJYNkUde0",
+     "type": "video",
+     "title": "STRIDE Threat Modeling for Beginners - In 20 Minutes",
+     "channel": "Netsec Explained"
+    }
+   }
+  },
+  "cap-shipping": {
+   "topics": {
+    "Deployment and Operations": {
+     "id": "E3ReKuJ8ewA",
+     "type": "video",
+     "title": "The Art of SLOs (Service Level Objectives)",
+     "channel": "Google Cloud Tech"
+    },
+    "Documentation": {
+     "id": "t4vKPhjcMZg",
+     "type": "video",
+     "title": "What nobody tells you about documentation",
+     "channel": "PyCon AU"
+    },
+    "Demos and Technical Presentations": {
+     "id": "Unzc731iCUY",
+     "type": "video",
+     "title": "How to Speak",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Retrospectives and Measuring Success": {
+     "id": "TD-XsdD2n3s",
+     "type": "video",
+     "title": "How to Facilitate the Sprint Retrospective",
+     "channel": "Scrum.org"
+    },
+    "Portfolio and Career": {
+     "id": "6nz8GXjxiHg",
+     "type": "video",
+     "title": "How to Get a Developer Job – Even in This Economy [Full Course]",
+     "channel": "freeCodeCamp.org"
     }
    }
   }

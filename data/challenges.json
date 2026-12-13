@@ -28500,5 +28500,645 @@
     ]
    ]
   }
+ ],
+ "cap-planning": [
+  {
+   "id": "cap-validate-story",
+   "title": {
+    "en": "Is this story ready?",
+    "es": "¿Está lista esta historia?"
+   },
+   "prompt": {
+    "en": "Write `validate_story(story)` for a dict with keys `'text'` and `'criteria'` (a list of strings). Return a list of problem codes, in this order: `'format'` if the text does not match `As a <role>, I want <goal>, so that <benefit>.` (also accept `As an`; the final period is required), `'no-criteria'` if the list is empty, then `'not-gwt:<i>'` for every criterion (1-based index `i`) that is not of the form `Given ... When ... Then ...`. Return `[]` for a ready story.",
+    "es": "Escribe `validate_story(story)` para un diccionario con las claves `'text'` y `'criteria'` (una lista de cadenas). Devuelve una lista de códigos de problema, en este orden: `'format'` si el texto no coincide con `As a <rol>, I want <objetivo>, so that <beneficio>.` (acepta también `As an`; el punto final es obligatorio), `'no-criteria'` si la lista está vacía, y luego `'not-gwt:<i>'` por cada criterio (índice `i` desde 1) que no tenga la forma `Given ... When ... Then ...`. Devuelve `[]` para una historia lista."
+   },
+   "starter": "import re\n\nSTORY = re.compile(r\"As a .+, I want .+, so that .+\")\n\ndef validate_story(story):\n    problems = []\n    if not STORY.match(story['text']):\n        problems.append('format')\n    # TODO: report an empty criteria list as 'no-criteria'\n    for i, c in enumerate(story['criteria']):\n        if 'Then' not in c:\n            problems.append(f'not-gwt:{i}')\n    return problems\n",
+   "solution": "import re\n\nSTORY = re.compile(r\"^As an? .+, I want .+, so that .+\\.$\")\nGWT = re.compile(r\"^Given .+ When .+ Then .+$\")\n\ndef validate_story(story):\n    problems = []\n    if not STORY.match(story['text']):\n        problems.append('format')\n    if not story['criteria']:\n        problems.append('no-criteria')\n    for i, c in enumerate(story['criteria'], 1):\n        if not GWT.match(c):\n            problems.append(f'not-gwt:{i}')\n    return problems\n",
+   "hint": {
+    "en": "Anchor both regular expressions with `^` and `$` so partial matches do not count, make the article `an?`, escape the final period as `\\.`, and use `enumerate(..., 1)` for 1-based indexes.",
+    "es": "Ancla ambas expresiones regulares con `^` y `$` para que las coincidencias parciales no cuenten, escribe el artículo como `an?`, escapa el punto final como `\\.` y usa `enumerate(..., 1)` para índices desde 1."
+   },
+   "tests": [
+    [
+     "validate_story({'text': 'As a student, I want to save my availability, so that groups can plan around me.', 'criteria': ['Given no slots When I save Mon 18:00-20:00 Then I see one slot']})",
+     "[]"
+    ],
+    [
+     "validate_story({'text': 'Build the database tables.', 'criteria': []})",
+     "['format', 'no-criteria']"
+    ],
+    [
+     "validate_story({'text': 'As an organiser, I want common times, so that we can meet.', 'criteria': ['It should be fast', 'Given 3 members When I search Then I see 2 slots', 'Then it works']})",
+     "['not-gwt:1', 'not-gwt:3']"
+    ],
+    [
+     "validate_story({'text': 'As a student, I want partners, so that I do not study alone', 'criteria': ['Given x When y Then z']})",
+     "['format']"
+    ],
+    [
+     "validate_story({'text': 'I want partners, As a student, so that I learn.', 'criteria': []})",
+     "['format', 'no-criteria']"
+    ]
+   ]
+  },
+  {
+   "id": "cap-burndown",
+   "title": {
+    "en": "Burn-down and forecast",
+    "es": "Burn-down y pronóstico"
+   },
+   "prompt": {
+    "en": "Write `burndown(total, completed)` where `total` is the number of story points and `completed` lists the points finished in each week so far. Return a tuple `(remaining, finish_week)`: `remaining` is the list of points left at the end of each week, starting with `total` for week 0; `finish_week` is the week in which the work is forecast to end at the average velocity so far, `len(completed) + ceil(left / velocity)`. If nothing is left, `finish_week` is the current week `len(completed)`; if the velocity is 0, it is `None`.",
+    "es": "Escribe `burndown(total, completed)` donde `total` es la cantidad de puntos de historia y `completed` lista los puntos terminados en cada semana hasta ahora. Devuelve una tupla `(remaining, finish_week)`: `remaining` es la lista de puntos pendientes al final de cada semana, empezando con `total` para la semana 0; `finish_week` es la semana en la que se pronostica terminar con la velocidad media hasta ahora, `len(completed) + ceil(pendiente / velocidad)`. Si no queda nada, `finish_week` es la semana actual `len(completed)`; si la velocidad es 0, es `None`."
+   },
+   "starter": "def burndown(total, completed):\n    remaining = []\n    left = total\n    for done in completed:\n        left -= done\n        remaining.append(left)\n    velocity = sum(completed) / len(completed)\n    return remaining, len(completed) + int(left / velocity)\n",
+   "solution": "import math\n\ndef burndown(total, completed):\n    remaining = [total]\n    left = total\n    for done in completed:\n        left -= done\n        remaining.append(left)\n    weeks = len(completed)\n    if left <= 0:\n        return remaining, weeks\n    velocity = sum(completed) / weeks if weeks else 0\n    if velocity == 0:\n        return remaining, None\n    return remaining, weeks + math.ceil(left / velocity)\n",
+   "hint": {
+    "en": "Start the list with `total`. Handle the two special cases (nothing left, zero velocity, which includes an empty `completed`) before dividing, and round the remaining weeks up with `math.ceil`: a half week of work still needs a week.",
+    "es": "Empieza la lista con `total`. Resuelve los dos casos especiales (no queda nada, velocidad cero, que incluye un `completed` vacío) antes de dividir, y redondea hacia arriba las semanas restantes con `math.ceil`: media semana de trabajo igual necesita una semana."
+   },
+   "tests": [
+    [
+     "burndown(55, [0, 8, 5, 8, 5])",
+     "([55, 55, 47, 42, 34, 29], 11)"
+    ],
+    [
+     "burndown(20, [5, 5])",
+     "([20, 15, 10], 4)"
+    ],
+    [
+     "burndown(10, [6, 4])",
+     "([10, 4, 0], 2)"
+    ],
+    [
+     "burndown(30, [0, 0])",
+     "([30, 30, 30], None)"
+    ],
+    [
+     "burndown(12, [])",
+     "([12], None)"
+    ],
+    [
+     "burndown(21, [4])",
+     "([21, 17], 6)"
+    ]
+   ]
+  },
+  {
+   "id": "cap-pert-plan",
+   "title": {
+    "en": "Plan with PERT",
+    "es": "Planifica con PERT"
+   },
+   "prompt": {
+    "en": "Write `pert_plan(tasks)` where `tasks` is a list of `(optimistic, likely, pessimistic)` hour estimates. For each task the PERT mean is `(o + 4*m + p) / 6` and the standard deviation `(p - o) / 6`. Return a tuple `(expected, sd, p85)`, each rounded to 1 decimal: the sum of the means, the square root of the sum of the variances (sd squared), and `expected + 1.04 * sd`. Round only at the end.",
+    "es": "Escribe `pert_plan(tasks)` donde `tasks` es una lista de estimaciones en horas `(optimista, probable, pesimista)`. Para cada tarea la media PERT es `(o + 4*m + p) / 6` y la desviación estándar `(p - o) / 6`. Devuelve una tupla `(expected, sd, p85)`, cada valor redondeado a 1 decimal: la suma de las medias, la raíz cuadrada de la suma de las varianzas (sd al cuadrado) y `expected + 1.04 * sd`. Redondea solo al final."
+   },
+   "starter": "def pert_plan(tasks):\n    expected = sum((o + m + p) / 3 for o, m, p in tasks)\n    sd = sum((p - o) / 6 for o, m, p in tasks)\n    return round(expected, 1), round(sd, 1), round(expected + 1.04 * sd, 1)\n",
+   "solution": "import math\n\ndef pert_plan(tasks):\n    expected = math.fsum((o + 4 * m + p) / 6 for o, m, p in tasks)\n    variance = math.fsum(((p - o) / 6) ** 2 for o, m, p in tasks)\n    sd = math.sqrt(variance)\n    return round(expected, 1), round(sd, 1), round(expected + 1.04 * sd, 1)\n",
+   "hint": {
+    "en": "Weight the most likely value by 4. Standard deviations do not add, variances do: sum the squares and take one square root at the end. `math.fsum` avoids tiny rounding differences between Python versions.",
+    "es": "Pondera el valor más probable por 4. Las desviaciones estándar no se suman, las varianzas sí: suma los cuadrados y saca una sola raíz cuadrada al final. `math.fsum` evita pequeñas diferencias de redondeo entre versiones de Python."
+   },
+   "tests": [
+    [
+     "pert_plan([(16, 24, 48), (20, 36, 80), (24, 40, 72), (8, 16, 32), (40, 60, 110), (16, 24, 40)])",
+     "(217.7, 19.0, 237.4)"
+    ],
+    [
+     "pert_plan([(6, 6, 6)])",
+     "(6.0, 0.0, 6.0)"
+    ],
+    [
+     "pert_plan([(2, 4, 12)])",
+     "(5.0, 1.7, 6.7)"
+    ],
+    [
+     "pert_plan([(10, 20, 40), (10, 20, 40)])",
+     "(43.3, 7.1, 50.7)"
+    ]
+   ]
+  },
+  {
+   "id": "cap-rank-risks",
+   "title": {
+    "en": "Rank the risk register",
+    "es": "Ordena el registro de riesgos"
+   },
+   "prompt": {
+    "en": "Write `rank_risks(risks, threshold)` where each risk is `(name, probability, impact_hours)`. Compute the exposure `probability * impact_hours` rounded to 1 decimal, keep the risks whose exposure is at least `threshold`, and return them as `(name, exposure)` tuples sorted by exposure from highest to lowest, breaking ties by name in alphabetical order.",
+    "es": "Escribe `rank_risks(risks, threshold)` donde cada riesgo es `(nombre, probabilidad, impacto_en_horas)`. Calcula la exposición `probabilidad * impacto_en_horas` redondeada a 1 decimal, conserva los riesgos cuya exposición sea al menos `threshold` y devuélvelos como tuplas `(nombre, exposicion)` ordenadas de mayor a menor exposición, desempatando por nombre en orden alfabético."
+   },
+   "starter": "def rank_risks(risks, threshold):\n    out = [(name, p * i) for name, p, i in risks if p * i > threshold]\n    return sorted(out, key=lambda r: r[1], reverse=True)\n",
+   "solution": "def rank_risks(risks, threshold):\n    scored = [(name, round(p * i, 1)) for name, p, i in risks]\n    kept = [r for r in scored if r[1] >= threshold]\n    return sorted(kept, key=lambda r: (-r[1], r[0]))\n",
+   "hint": {
+    "en": "Round first, then filter with `>=`. Sorting with the key `(-exposure, name)` gives highest exposure first and alphabetical order among equals in a single pass.",
+    "es": "Redondea primero y después filtra con `>=`. Ordenar con la clave `(-exposicion, nombre)` da primero la mayor exposición y orden alfabético entre empates en una sola pasada."
+   },
+   "tests": [
+    [
+     "rank_risks([('teammate away', 0.3, 40), ('calendar API limits', 0.5, 24), ('pilot no-shows', 0.4, 16), ('lost laptop', 0.05, 8)], 5)",
+     "[('calendar API limits', 12.0), ('teammate away', 12.0), ('pilot no-shows', 6.4)]"
+    ],
+    [
+     "rank_risks([('a', 0.1, 10), ('b', 0.2, 10)], 2)",
+     "[('b', 2.0)]"
+    ],
+    [
+     "rank_risks([], 1)",
+     "[]"
+    ],
+    [
+     "rank_risks([('slow scheduler', 0.2, 30), ('flaky CI', 0.6, 5), ('scope creep', 0.7, 20)], 0)",
+     "[('scope creep', 14.0), ('slow scheduler', 6.0), ('flaky CI', 3.0)]"
+    ]
+   ]
+  }
+ ],
+ "cap-design": [
+  {
+   "id": "cap-common-slots",
+   "title": {
+    "en": "Common free slots",
+    "es": "Horarios libres en común"
+   },
+   "prompt": {
+    "en": "Write `common_slots(members, min_len)` where `members` is a list with one list of `(start, end)` minute intervals per member (unsorted, possibly overlapping, `end` exclusive). Return the sorted list of `(start, end)` tuples when every member is free, merged so that no two returned intervals overlap or touch, keeping only intervals of length at least `min_len`. Return `[]` if `members` is empty.",
+    "es": "Escribe `common_slots(members, min_len)` donde `members` es una lista con una lista de intervalos `(inicio, fin)` en minutos por integrante (sin ordenar, que pueden superponerse; `fin` excluido). Devuelve la lista ordenada de tuplas `(inicio, fin)` en las que todos están libres, fusionada de modo que ningún par de intervalos devueltos se superponga ni se toque, conservando solo los intervalos de largo al menos `min_len`. Devuelve `[]` si `members` está vacía."
+   },
+   "starter": "def common_slots(members, min_len):\n    common = sorted(members[0])\n    for slots in members[1:]:\n        out = []\n        for a, b in common:\n            for c, d in slots:\n                if max(a, c) < min(b, d):\n                    out.append((max(a, c), min(b, d)))\n        common = out\n    return [s for s in common if s[1] - s[0] > min_len]\n",
+   "solution": "def merge(intervals):\n    out = []\n    for a, b in sorted(intervals):\n        if out and a <= out[-1][1]:\n            out[-1] = (out[-1][0], max(out[-1][1], b))\n        else:\n            out.append((a, b))\n    return out\n\ndef intersect(xs, ys):\n    i = j = 0\n    out = []\n    while i < len(xs) and j < len(ys):\n        a, b = max(xs[i][0], ys[j][0]), min(xs[i][1], ys[j][1])\n        if a < b:\n            out.append((a, b))\n        if xs[i][1] < ys[j][1]:\n            i += 1\n        else:\n            j += 1\n    return out\n\ndef common_slots(members, min_len):\n    if not members:\n        return []\n    common = merge(members[0])\n    for slots in members[1:]:\n        common = intersect(common, merge(slots))\n    return [s for s in merge(common) if s[1] - s[0] >= min_len]\n",
+   "hint": {
+    "en": "Merge each member's intervals first (sort, then extend while `start <= last end`), then intersect two sorted lists with two pointers, advancing the one that ends first. Filter by length with `>=` at the very end.",
+    "es": "Fusiona primero los intervalos de cada integrante (ordena y extiende mientras `inicio <= último fin`), luego interseca dos listas ordenadas con dos punteros, avanzando la que termina primero. Filtra por largo con `>=` al final de todo."
+   },
+   "tests": [
+    [
+     "common_slots([[(1080, 1200), (1260, 1320)], [(1020, 1140), (1170, 1320)], [(1050, 1290)]], 30)",
+     "[(1080, 1140), (1170, 1200), (1260, 1290)]"
+    ],
+    [
+     "common_slots([[(600, 700), (650, 800)], [(600, 800)]], 60)",
+     "[(600, 800)]"
+    ],
+    [
+     "common_slots([[(0, 60)], [(60, 120)]], 1)",
+     "[]"
+    ],
+    [
+     "common_slots([], 30)",
+     "[]"
+    ],
+    [
+     "common_slots([[(100, 200), (300, 400)]], 100)",
+     "[(100, 200), (300, 400)]"
+    ],
+    [
+     "common_slots([[(0, 100), (100, 200)], [(50, 150)]], 100)",
+     "[(50, 150)]"
+    ]
+   ]
+  },
+  {
+   "id": "cap-plan-migrations",
+   "title": {
+    "en": "Which migrations to run",
+    "es": "Qué migraciones correr"
+   },
+   "prompt": {
+    "en": "Write `plan_migrations(current, available)` where `current` is the schema version recorded in the database and `available` is a list of migration version numbers found in the repository (in any order). Valid versions are exactly 1, 2, ..., n with no gaps and no duplicates. Return the sorted list of versions greater than `current` that must be applied. Return `None` if `available` is not valid, or if `current` is greater than the highest available version (the database is newer than the code).",
+    "es": "Escribe `plan_migrations(current, available)` donde `current` es la versión de esquema registrada en la base de datos y `available` es una lista de números de versión de las migraciones encontradas en el repositorio (en cualquier orden). Las versiones válidas son exactamente 1, 2, ..., n, sin huecos ni duplicados. Devuelve la lista ordenada de versiones mayores que `current` que hay que aplicar. Devuelve `None` si `available` no es válida, o si `current` es mayor que la versión disponible más alta (la base de datos es más nueva que el código)."
+   },
+   "starter": "def plan_migrations(current, available):\n    return [v for v in available if v > current]\n",
+   "solution": "def plan_migrations(current, available):\n    ordered = sorted(available)\n    if ordered != list(range(1, len(ordered) + 1)):\n        return None\n    if current > len(ordered):\n        return None\n    return [v for v in ordered if v > current]\n",
+   "hint": {
+    "en": "Sort first. A valid list sorted must equal `list(range(1, n + 1))`, which rules out gaps and duplicates in one comparison. Then compare `current` with `n`.",
+    "es": "Ordena primero. Una lista válida, ya ordenada, debe ser igual a `list(range(1, n + 1))`, lo que descarta huecos y duplicados en una sola comparación. Luego compara `current` con `n`."
+   },
+   "tests": [
+    [
+     "plan_migrations(1, [3, 1, 2])",
+     "[2, 3]"
+    ],
+    [
+     "plan_migrations(3, [1, 2, 3])",
+     "[]"
+    ],
+    [
+     "plan_migrations(0, [1, 2, 4])",
+     "None"
+    ],
+    [
+     "plan_migrations(0, [1, 2, 2, 3])",
+     "None"
+    ],
+    [
+     "plan_migrations(5, [1, 2, 3])",
+     "None"
+    ],
+    [
+     "plan_migrations(0, [])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "cap-recommend",
+   "title": {
+    "en": "Recommend study partners",
+    "es": "Recomienda compañeros de estudio"
+   },
+   "prompt": {
+    "en": "Write `recommend(me, others, k)` where `me` is a dict from course to weight and `others` maps each student's name to such a dict. Score every other student by cosine similarity with `me` (dot product divided by the product of the vector lengths) and return the names of the top `k` students with a score above 0, sorted by score from highest to lowest and by name in alphabetical order when scores are equal after rounding to 6 decimals.",
+    "es": "Escribe `recommend(me, others, k)` donde `me` es un diccionario de curso a peso y `others` asocia el nombre de cada estudiante con un diccionario igual. Puntúa a cada estudiante con la similitud coseno respecto de `me` (producto punto dividido por el producto de los largos de los vectores) y devuelve los nombres de los `k` mejores con puntaje mayor que 0, ordenados de mayor a menor puntaje y por nombre en orden alfabético cuando los puntajes son iguales tras redondear a 6 decimales."
+   },
+   "starter": "def recommend(me, others, k):\n    scores = []\n    for name, v in others.items():\n        dot = sum(w * v.get(c, 0) for c, w in me.items())\n        scores.append((dot, name))\n    scores.sort(reverse=True)\n    return [name for s, name in scores[:k]]\n",
+   "solution": "import math\n\ndef cosine(a, b):\n    dot = sum(w * b.get(c, 0) for c, w in a.items())\n    na = math.sqrt(sum(w * w for w in a.values()))\n    nb = math.sqrt(sum(w * w for w in b.values()))\n    return dot / (na * nb) if na and nb else 0.0\n\ndef recommend(me, others, k):\n    scored = [(round(cosine(me, v), 6), name) for name, v in others.items()]\n    scored = [s for s in scored if s[0] > 0]\n    scored.sort(key=lambda s: (-s[0], s[1]))\n    return [name for _, name in scored[:k]]\n",
+   "hint": {
+    "en": "Divide the dot product by both vector lengths, otherwise students who take many courses always win. Round the score before sorting so floating-point noise cannot break ties, and sort with the key `(-score, name)`.",
+    "es": "Divide el producto punto por los largos de ambos vectores; si no, siempre ganan quienes cursan muchas materias. Redondea el puntaje antes de ordenar para que el ruido de punto flotante no rompa los empates, y ordena con la clave `(-puntaje, nombre)`."
+   },
+   "tests": [
+    [
+     "recommend({'CS201': 2, 'MA201': 2, 'PH110': 1}, {'ben': {'CS201': 2, 'MA201': 2}, 'caro': {'BI150': 1}, 'dev': {'CS201': 2, 'MA201': 2, 'PH110': 1}}, 2)",
+     "['dev', 'ben']"
+    ],
+    [
+     "recommend({'A': 1}, {'x': {'A': 1, 'B': 1, 'C': 1, 'D': 1}, 'y': {'A': 1}}, 5)",
+     "['y', 'x']"
+    ],
+    [
+     "recommend({'A': 1}, {'zoe': {'A': 3}, 'amy': {'A': 1}}, 2)",
+     "['amy', 'zoe']"
+    ],
+    [
+     "recommend({'A': 1}, {'p': {'B': 1}}, 3)",
+     "[]"
+    ],
+    [
+     "recommend({'A': 1, 'B': 1}, {'p': {'A': 1}, 'q': {'B': 1}, 'r': {'A': 1, 'B': 1}}, 1)",
+     "['r']"
+    ]
+   ]
+  },
+  {
+   "id": "cap-contrast",
+   "title": {
+    "en": "WCAG contrast ratio",
+    "es": "Razón de contraste WCAG"
+   },
+   "prompt": {
+    "en": "Write `contrast_ratio(fg, bg)` for two colours written as `'#rrggbb'`. Convert each channel to `c = value / 255`, then to linear light: `c / 12.92` if `c <= 0.04045`, else `((c + 0.055) / 1.055) ** 2.4`. Relative luminance is `0.2126 R + 0.7152 G + 0.0722 B`. Return `(L1 + 0.05) / (L2 + 0.05)` where L1 is the lighter luminance, rounded to 2 decimals.",
+    "es": "Escribe `contrast_ratio(fg, bg)` para dos colores escritos como `'#rrggbb'`. Convierte cada canal a `c = valor / 255` y luego a luz lineal: `c / 12.92` si `c <= 0.04045`, si no `((c + 0.055) / 1.055) ** 2.4`. La luminancia relativa es `0.2126 R + 0.7152 G + 0.0722 B`. Devuelve `(L1 + 0.05) / (L2 + 0.05)` donde L1 es la luminancia más clara, redondeado a 2 decimales."
+   },
+   "starter": "def contrast_ratio(fg, bg):\n    def lum(h):\n        r, g, b = (int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))\n        return 0.2126 * r + 0.7152 * g + 0.0722 * b\n    return round((lum(fg) + 0.05) / (lum(bg) + 0.05), 2)\n",
+   "solution": "def luminance(h):\n    def linear(c):\n        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4\n    r, g, b = (linear(int(h[i:i + 2], 16) / 255) for i in (1, 3, 5))\n    return 0.2126 * r + 0.7152 * g + 0.0722 * b\n\ndef contrast_ratio(fg, bg):\n    hi, lo = sorted([luminance(fg), luminance(bg)], reverse=True)\n    return round((hi + 0.05) / (lo + 0.05), 2)\n",
+   "hint": {
+    "en": "Two things are easy to miss: the channels must be converted to linear light before weighting, and the lighter colour always goes on top, whichever argument it came from.",
+    "es": "Hay dos detalles fáciles de pasar por alto: los canales deben pasarse a luz lineal antes de ponderarlos, y el color más claro siempre va arriba, venga del argumento que venga."
+   },
+   "tests": [
+    [
+     "contrast_ratio('#000000', '#ffffff')",
+     "21.0"
+    ],
+    [
+     "contrast_ratio('#ffffff', '#000000')",
+     "21.0"
+    ],
+    [
+     "contrast_ratio('#777777', '#ffffff')",
+     "4.48"
+    ],
+    [
+     "contrast_ratio('#ffffff', '#2563eb')",
+     "5.17"
+    ],
+    [
+     "contrast_ratio('#9ca3af', '#ffffff')",
+     "2.54"
+    ],
+    [
+     "contrast_ratio('#336699', '#336699')",
+     "1.0"
+    ]
+   ]
+  }
+ ],
+ "cap-building": [
+  {
+   "id": "cap-rollout-bucket",
+   "title": {
+    "en": "Feature flag rollout bucket",
+    "es": "Grupo de liberación de un feature flag"
+   },
+   "prompt": {
+    "en": "Write `bucket(flag, user_id)` that returns a stable number from 0 to 99: take the SHA-256 hex digest of the string `f\"{flag}:{user_id}\"` (UTF-8), read its first 8 hex digits as an integer and return it modulo 100. Then write `is_enabled(flag, user_id, percent, allow=())` that returns `True` if `user_id` is in `allow`, otherwise whether `bucket(flag, user_id) < percent`.",
+    "es": "Escribe `bucket(flag, user_id)` que devuelva un número estable de 0 a 99: toma el digest hexadecimal SHA-256 de la cadena `f\"{flag}:{user_id}\"` (UTF-8), lee sus primeros 8 dígitos hexadecimales como un entero y devuélvelo módulo 100. Luego escribe `is_enabled(flag, user_id, percent, allow=())` que devuelva `True` si `user_id` está en `allow` y, si no, si `bucket(flag, user_id) < percent`."
+   },
+   "starter": "import hashlib\n\ndef bucket(flag, user_id):\n    digest = hashlib.sha256(str(user_id).encode()).hexdigest()\n    return int(digest, 16) % 100\n\ndef is_enabled(flag, user_id, percent, allow=()):\n    return bucket(flag, user_id) <= percent\n",
+   "solution": "import hashlib\n\ndef bucket(flag, user_id):\n    digest = hashlib.sha256(f\"{flag}:{user_id}\".encode()).hexdigest()\n    return int(digest[:8], 16) % 100\n\ndef is_enabled(flag, user_id, percent, allow=()):\n    if user_id in allow:\n        return True\n    return bucket(flag, user_id) < percent\n",
+   "hint": {
+    "en": "Hash the flag name together with the user id, so different flags pick different users. Use `digest[:8]` and `int(..., 16)`. With `<`, 0% enables nobody and 100% enables everyone; check the allow list first.",
+    "es": "Haz el hash del nombre del flag junto con el id del usuario, para que flags distintos elijan usuarios distintos. Usa `digest[:8]` e `int(..., 16)`. Con `<`, 0% no activa a nadie y 100% activa a todos; revisa primero la lista de permitidos."
+   },
+   "tests": [
+    [
+     "bucket('session-reminders', 'ana')",
+     "20"
+    ],
+    [
+     "bucket('session-reminders', 'dev')",
+     "94"
+    ],
+    [
+     "bucket('partner-suggestions', 'student42')",
+     "78"
+    ],
+    [
+     "is_enabled('session-reminders', 'ana', 30)",
+     "True"
+    ],
+    [
+     "is_enabled('session-reminders', 'dev', 30)",
+     "False"
+    ],
+    [
+     "is_enabled('session-reminders', 'dev', 0, allow=('dev',))",
+     "True"
+    ],
+    [
+     "[is_enabled('x', f'u{i}', 0) for i in range(5)] + [is_enabled('x', f'u{i}', 100) for i in range(5)]",
+     "[False] * 5 + [True] * 5"
+    ]
+   ]
+  },
+  {
+   "id": "cap-find-secrets",
+   "title": {
+    "en": "Flag secrets in a config",
+    "es": "Detecta secretos en una configuración"
+   },
+   "prompt": {
+    "en": "Write `find_secrets(config)` for a nested dict of settings. Return the sorted list of dotted paths (for example `'calendar.api_key'`) whose value is a string and either (a) the last key ends with `password`, `secret`, `token` or `api_key` (case-insensitive), the value is not empty and it is not an environment reference like `${SMTP_PASSWORD}` (a `$` followed by an all-caps name in braces), or (b) the value contains credentials in a URL, matching `://user:password@`.",
+    "es": "Escribe `find_secrets(config)` para un diccionario anidado de ajustes. Devuelve la lista ordenada de rutas con puntos (por ejemplo `'calendar.api_key'`) cuyo valor es una cadena y que cumplen (a) la última clave termina en `password`, `secret`, `token` o `api_key` (sin distinguir mayúsculas), el valor no está vacío y no es una referencia al entorno como `${SMTP_PASSWORD}` (un `$` seguido de un nombre en mayúsculas entre llaves), o (b) el valor contiene credenciales en una URL, con la forma `://usuario:contraseña@`."
+   },
+   "starter": "def find_secrets(config):\n    found = []\n    for key, value in config.items():\n        if 'password' in key or 'secret' in key:\n            found.append(key)\n    return found\n",
+   "solution": "import re\n\nNAME = re.compile(r\"(password|secret|token|api_key)$\", re.I)\nENV_REF = re.compile(r\"^\\$\\{[A-Z_][A-Z0-9_]*\\}$\")\nURL_CRED = re.compile(r\"://[^:/@\\s]+:[^@\\s]+@\")\n\ndef find_secrets(config):\n    found = []\n    def walk(node, path):\n        for key, value in node.items():\n            p = f\"{path}.{key}\" if path else key\n            if isinstance(value, dict):\n                walk(value, p)\n            elif isinstance(value, str):\n                if NAME.search(key) and value and not ENV_REF.match(value):\n                    found.append(p)\n                elif URL_CRED.search(value):\n                    found.append(p)\n    walk(config, '')\n    return sorted(found)\n",
+   "hint": {
+    "en": "Recurse into nested dicts while building the dotted path. Anchor the key pattern with `$` so `password_hint_shown` is not flagged, accept `${NAME}` references as safe, and sort the result at the end.",
+    "es": "Recorre de forma recursiva los diccionarios anidados mientras armas la ruta con puntos. Ancla el patrón de la clave con `$` para no marcar `password_hint_shown`, acepta las referencias `${NOMBRE}` como seguras y ordena el resultado al final."
+   },
+   "tests": [
+    [
+     "find_secrets({'debug': False, 'database_url': 'postgres://app:Spring2026!@db:5432/sb', 'smtp': {'host': 'smtp.example', 'password': '${SMTP_PASSWORD}'}, 'calendar': {'api_key': 'k3y-123'}, 'session_secret': 'changeme'})",
+     "['calendar.api_key', 'database_url', 'session_secret']"
+    ],
+    [
+     "find_secrets({'a': {'b': {'GITHUB_TOKEN': 'abc'}}})",
+     "['a.b.GITHUB_TOKEN']"
+    ],
+    [
+     "find_secrets({'password': '', 'password_hint_shown': 'yes', 'url': 'https://example.com/path'})",
+     "[]"
+    ],
+    [
+     "find_secrets({'workers': 4, 'secret': None, 'Admin_Password': 'hunter2'})",
+     "['Admin_Password']"
+    ],
+    [
+     "find_secrets({})",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "cap-validate-booking",
+   "title": {
+    "en": "Validate a booking request",
+    "es": "Valida una solicitud de reserva"
+   },
+   "prompt": {
+    "en": "Write `validate_booking(body)` for an untrusted dict. Return the list of invalid field names, in the order `group`, `day`, `start`, `minutes` (empty list if valid). Rules: `group` is an int (not a bool) greater than 0; `day` is one of `'Mon'` to `'Sun'`; `start` is an int (not a bool) with `0 <= start < 1440`; `minutes` is an int (not a bool) from 15 to 240; also `start + minutes` must not pass midnight (1440), which counts as an error on `minutes`. Missing fields are invalid.",
+    "es": "Escribe `validate_booking(body)` para un diccionario no confiable. Devuelve la lista de nombres de campos inválidos, en el orden `group`, `day`, `start`, `minutes` (lista vacía si es válido). Reglas: `group` es un int (no un bool) mayor que 0; `day` es uno de `'Mon'` a `'Sun'`; `start` es un int (no un bool) con `0 <= start < 1440`; `minutes` es un int (no un bool) de 15 a 240; además `start + minutes` no puede pasar de medianoche (1440), lo que cuenta como error en `minutes`. Los campos que faltan son inválidos."
+   },
+   "starter": "def validate_booking(body):\n    errors = []\n    if not isinstance(body.get('group'), int):\n        errors.append('group')\n    if body.get('day') not in ('Mon', 'Tue', 'Wed', 'Thu', 'Fri'):\n        errors.append('day')\n    if not 0 <= body.get('start', -1) < 1440:\n        errors.append('start')\n    if not 15 <= body.get('minutes', 0) <= 240:\n        errors.append('minutes')\n    return errors\n",
+   "solution": "DAYS = ('Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun')\n\ndef is_int(v):\n    return type(v) is int\n\ndef validate_booking(body):\n    errors = []\n    group, day = body.get('group'), body.get('day')\n    start, minutes = body.get('start'), body.get('minutes')\n    if not (is_int(group) and group > 0):\n        errors.append('group')\n    if day not in DAYS:\n        errors.append('day')\n    start_ok = is_int(start) and 0 <= start < 1440\n    if not start_ok:\n        errors.append('start')\n    minutes_ok = is_int(minutes) and 15 <= minutes <= 240\n    if not minutes_ok or (start_ok and start + minutes > 1440):\n        errors.append('minutes')\n    return errors\n",
+   "hint": {
+    "en": "`isinstance(True, int)` is `True` in Python, so use `type(v) is int`. Check the type before comparing (a string cannot be compared with 0), and only test the midnight rule when `start` itself is valid.",
+    "es": "`isinstance(True, int)` es `True` en Python, así que usa `type(v) is int`. Verifica el tipo antes de comparar (una cadena no se puede comparar con 0) y prueba la regla de medianoche solo cuando `start` es válido."
+   },
+   "tests": [
+    [
+     "validate_booking({'group': 1, 'day': 'Thu', 'start': 1080, 'minutes': 90})",
+     "[]"
+    ],
+    [
+     "validate_booking({'group': '1', 'day': 'Funday', 'start': 2000, 'minutes': 5})",
+     "['group', 'day', 'start', 'minutes']"
+    ],
+    [
+     "validate_booking({'group': True, 'day': 'Sun', 'start': 600, 'minutes': 60})",
+     "['group']"
+    ],
+    [
+     "validate_booking({'group': 2, 'day': 'Sat', 'start': 1400, 'minutes': 60})",
+     "['minutes']"
+    ],
+    [
+     "validate_booking({})",
+     "['group', 'day', 'start', 'minutes']"
+    ],
+    [
+     "validate_booking({'group': 3, 'day': 'Mon', 'start': 0, 'minutes': 240})",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "cap-peak-rps",
+   "title": {
+    "en": "Back-of-the-envelope load",
+    "es": "Carga estimada a mano"
+   },
+   "prompt": {
+    "en": "Write `load_estimate(students, daily_share, requests_per_visit, active_hours, peak_factor, service_ms)` that returns a tuple `(per_day, peak_rps, in_flight)`: `per_day` is `students * daily_share * requests_per_visit` rounded to an int; `peak_rps` is the average rate over the active hours (in seconds) times `peak_factor`, rounded to 2 decimals; `in_flight` is the number of concurrent requests at peak by Little's law (`peak_rps` times the service time in seconds, using the unrounded rate), rounded to 3 decimals.",
+    "es": "Escribe `load_estimate(students, daily_share, requests_per_visit, active_hours, peak_factor, service_ms)` que devuelva una tupla `(per_day, peak_rps, in_flight)`: `per_day` es `students * daily_share * requests_per_visit` redondeado a entero; `peak_rps` es la tasa media durante las horas activas (en segundos) por `peak_factor`, redondeada a 2 decimales; `in_flight` es la cantidad de peticiones simultáneas en el pico según la ley de Little (`peak_rps` por el tiempo de servicio en segundos, usando la tasa sin redondear), redondeada a 3 decimales."
+   },
+   "starter": "def load_estimate(students, daily_share, requests_per_visit, active_hours, peak_factor, service_ms):\n    per_day = students * daily_share * requests_per_visit\n    peak = per_day / (24 * 3600) * peak_factor\n    return round(per_day), round(peak, 2), round(peak * service_ms, 3)\n",
+   "solution": "def load_estimate(students, daily_share, requests_per_visit, active_hours, peak_factor, service_ms):\n    per_day = students * daily_share * requests_per_visit\n    peak = per_day / (active_hours * 3600) * peak_factor\n    return round(per_day), round(peak, 2), round(peak * service_ms / 1000, 3)\n",
+   "hint": {
+    "en": "Divide by the active hours, not 24, and convert hours to seconds. Little's law needs the time in seconds, so divide the milliseconds by 1000, and round only the values you return.",
+    "es": "Divide por las horas activas, no por 24, y pasa las horas a segundos. La ley de Little necesita el tiempo en segundos, así que divide los milisegundos por 1000, y redondea solo los valores que devuelves."
+   },
+   "tests": [
+    [
+     "load_estimate(5000, 0.3, 12, 14, 4, 40)",
+     "(18000, 1.43, 0.057)"
+    ],
+    [
+     "load_estimate(50000, 0.3, 12, 14, 4, 40)",
+     "(180000, 14.29, 0.571)"
+    ],
+    [
+     "load_estimate(1000, 1.0, 36, 10, 1, 100)",
+     "(36000, 1.0, 0.1)"
+    ],
+    [
+     "load_estimate(200, 0.5, 10, 8, 3, 250)",
+     "(1000, 0.1, 0.026)"
+    ]
+   ]
+  }
+ ],
+ "cap-shipping": [
+  {
+   "id": "cap-metrics-summary",
+   "title": {
+    "en": "Summarise structured logs",
+    "es": "Resume logs estructurados"
+   },
+   "prompt": {
+    "en": "Write `summarize(lines)` for a list of JSON log lines (strings). Skip lines that are not valid JSON or lack an integer `status` or `ms`, and skip requests whose `path` is `'/health'`. Return a dict with `'requests'` (the number counted), `'error_rate'` (the share with status 500 or above, rounded to 3 decimals) and `'p95'` (the nearest-rank 95th percentile of `ms`: sort the values and take the one at position `ceil(0.95 * n)`, counting from 1). With no requests, return `{'requests': 0, 'error_rate': 0.0, 'p95': None}`.",
+    "es": "Escribe `summarize(lines)` para una lista de líneas de log en JSON (cadenas). Omite las líneas que no son JSON válido o que no tienen un `status` o un `ms` enteros, y omite las peticiones cuyo `path` es `'/health'`. Devuelve un diccionario con `'requests'` (la cantidad contada), `'error_rate'` (la proporción con estado 500 o más, redondeada a 3 decimales) y `'p95'` (el percentil 95 por rango más cercano de `ms`: ordena los valores y toma el de la posición `ceil(0.95 * n)`, contando desde 1). Sin peticiones, devuelve `{'requests': 0, 'error_rate': 0.0, 'p95': None}`."
+   },
+   "starter": "import json\n\ndef summarize(lines):\n    records = [json.loads(l) for l in lines]\n    ms = sorted(r['ms'] for r in records)\n    errors = sum(r['status'] >= 400 for r in records)\n    return {'requests': len(records), 'error_rate': round(errors / len(records), 3),\n            'p95': ms[int(0.95 * len(ms))]}\n",
+   "solution": "import json\nimport math\n\ndef summarize(lines):\n    records = []\n    for line in lines:\n        try:\n            r = json.loads(line)\n        except ValueError:\n            continue\n        if not isinstance(r, dict) or type(r.get('status')) is not int or type(r.get('ms')) is not int:\n            continue\n        if r.get('path') == '/health':\n            continue\n        records.append(r)\n    n = len(records)\n    if n == 0:\n        return {'requests': 0, 'error_rate': 0.0, 'p95': None}\n    ms = sorted(r['ms'] for r in records)\n    errors = sum(r['status'] >= 500 for r in records)\n    return {'requests': n, 'error_rate': round(errors / n, 3), 'p95': ms[math.ceil(0.95 * n) - 1]}\n",
+   "hint": {
+    "en": "Wrap `json.loads` in `try`/`except ValueError`. Only 5xx responses are the server's fault. For the nearest-rank percentile, position `ceil(0.95 * n)` counted from 1 is index `ceil(0.95 * n) - 1`.",
+    "es": "Envuelve `json.loads` en `try`/`except ValueError`. Solo las respuestas 5xx son culpa del servidor. Para el percentil por rango más cercano, la posición `ceil(0.95 * n)` contando desde 1 es el índice `ceil(0.95 * n) - 1`."
+   },
+   "tests": [
+    [
+     "summarize(['{\"path\": \"/v1/a\", \"status\": 200, \"ms\": 40}', '{\"path\": \"/v1/a\", \"status\": 503, \"ms\": 210}', '{\"path\": \"/health\", \"status\": 200, \"ms\": 2}', 'not json', '{\"path\": \"/v1/b\", \"status\": 404, \"ms\": 5}'])",
+     "{'requests': 3, 'error_rate': 0.333, 'p95': 210}"
+    ],
+    [
+     "summarize([])",
+     "{'requests': 0, 'error_rate': 0.0, 'p95': None}"
+    ],
+    [
+     "summarize(['{\"path\": \"/v1/x\", \"status\": 200, \"ms\": %d}' % m for m in range(1, 101)])",
+     "{'requests': 100, 'error_rate': 0.0, 'p95': 95}"
+    ],
+    [
+     "summarize(['{\"path\": \"/v1/x\", \"status\": \"200\", \"ms\": 5}', '{\"path\": \"/v1/x\", \"status\": 500, \"ms\": 7}', '[1, 2]'])",
+     "{'requests': 1, 'error_rate': 1.0, 'p95': 7}"
+    ]
+   ]
+  },
+  {
+   "id": "cap-doc-gaps",
+   "title": {
+    "en": "Find documentation gaps",
+    "es": "Encuentra huecos en la documentación"
+   },
+   "prompt": {
+    "en": "Write `doc_gaps(handlers, readme_routes)` where `handlers` maps each route implemented in code (like `'GET /v1/sessions/{id}'`) to its docstring or `None`, and `readme_routes` lists the routes documented in the README. Return a dict with three sorted lists: `'no_docstring'` (routes whose docstring is `None` or only whitespace), `'missing_from_readme'` (routes in code but not in the README) and `'stale_in_readme'` (routes in the README with no handler).",
+    "es": "Escribe `doc_gaps(handlers, readme_routes)` donde `handlers` asocia cada ruta implementada en el código (como `'GET /v1/sessions/{id}'`) con su docstring o `None`, y `readme_routes` lista las rutas documentadas en el README. Devuelve un diccionario con tres listas ordenadas: `'no_docstring'` (rutas cuyo docstring es `None` o solo espacios), `'missing_from_readme'` (rutas en el código que no están en el README) y `'stale_in_readme'` (rutas del README sin manejador)."
+   },
+   "starter": "def doc_gaps(handlers, readme_routes):\n    return {\n        'no_docstring': [r for r, d in handlers.items() if d is None],\n        'missing_from_readme': [r for r in handlers if r not in readme_routes],\n        'stale_in_readme': [],\n    }\n",
+   "solution": "def doc_gaps(handlers, readme_routes):\n    documented = set(readme_routes)\n    return {\n        'no_docstring': sorted(r for r, d in handlers.items() if d is None or not d.strip()),\n        'missing_from_readme': sorted(r for r in handlers if r not in documented),\n        'stale_in_readme': sorted(r for r in documented if r not in handlers),\n    }\n",
+   "hint": {
+    "en": "Treat `None` and whitespace-only docstrings the same with `not d.strip()`. Turn the README list into a set (it may repeat a route) and sort all three lists before returning them.",
+    "es": "Trata igual los docstrings `None` y los que solo tienen espacios con `not d.strip()`. Convierte la lista del README en un conjunto (puede repetir una ruta) y ordena las tres listas antes de devolverlas."
+   },
+   "tests": [
+    [
+     "doc_gaps({'GET /v1/groups/{id}/slots': 'Common free times.', 'POST /v1/sessions': 'Book a session.', 'GET /v1/students/{id}/partners': None}, ['GET /v1/groups/{id}/slots', 'POST /v1/sessions', 'DELETE /v1/sessions/{id}'])",
+     "{'no_docstring': ['GET /v1/students/{id}/partners'], 'missing_from_readme': ['GET /v1/students/{id}/partners'], 'stale_in_readme': ['DELETE /v1/sessions/{id}']}"
+    ],
+    [
+     "doc_gaps({'GET /a': '  ', 'GET /b': 'B'}, ['GET /b', 'GET /b'])",
+     "{'no_docstring': ['GET /a'], 'missing_from_readme': ['GET /a'], 'stale_in_readme': []}"
+    ],
+    [
+     "doc_gaps({}, ['GET /z', 'GET /y'])",
+     "{'no_docstring': [], 'missing_from_readme': [], 'stale_in_readme': ['GET /y', 'GET /z']}"
+    ],
+    [
+     "doc_gaps({'POST /x': None, 'GET /x': None}, [])",
+     "{'no_docstring': ['GET /x', 'POST /x'], 'missing_from_readme': ['GET /x', 'POST /x'], 'stale_in_readme': []}"
+    ]
+   ]
+  },
+  {
+   "id": "cap-retro-top",
+   "title": {
+    "en": "Tally the retro board",
+    "es": "Cuenta los votos de la retro"
+   },
+   "prompt": {
+    "en": "Write `retro_top(notes, n)` where `notes` is a list of `(column, card)` pairs, one per vote. Return a dict mapping each column, in order of first appearance, to a list of its top `n` cards as `(card, votes)` tuples, sorted by votes from most to fewest and alphabetically by card when votes are equal.",
+    "es": "Escribe `retro_top(notes, n)` donde `notes` es una lista de pares `(columna, tarjeta)`, uno por voto. Devuelve un diccionario que asocie cada columna, en orden de primera aparición, con una lista de sus `n` tarjetas más votadas como tuplas `(tarjeta, votos)`, ordenadas de más a menos votos y alfabéticamente por tarjeta cuando empatan."
+   },
+   "starter": "from collections import Counter\n\ndef retro_top(notes, n):\n    votes = Counter(notes)\n    out = {}\n    for (column, card), count in votes.most_common():\n        out.setdefault(column, []).append((card, count))\n    return out\n",
+   "solution": "from collections import Counter\n\ndef retro_top(notes, n):\n    votes = Counter(notes)\n    columns = list(dict.fromkeys(col for col, _ in notes))\n    out = {}\n    for column in columns:\n        cards = [(card, c) for (col, card), c in votes.items() if col == column]\n        cards.sort(key=lambda x: (-x[1], x[0]))\n        out[column] = cards[:n]\n    return out\n",
+   "hint": {
+    "en": "`dict.fromkeys` keeps the first-appearance order of the columns without duplicates. `most_common` does not break ties alphabetically, so sort with the key `(-votes, card)` and slice to `n` per column.",
+    "es": "`dict.fromkeys` conserva el orden de primera aparición de las columnas sin duplicados. `most_common` no desempata alfabéticamente, así que ordena con la clave `(-votos, tarjeta)` y corta a `n` por columna."
+   },
+   "tests": [
+    [
+     "retro_top([('went well', 'vertical slices'), ('to improve', 'late testing'), ('went well', 'code review'), ('went well', 'vertical slices'), ('to improve', 'late testing'), ('to improve', 'unclear owner')], 1)",
+     "{'went well': [('vertical slices', 2)], 'to improve': [('late testing', 2)]}"
+    ],
+    [
+     "retro_top([('try', 'pairing'), ('try', 'test day'), ('try', 'test day'), ('try', 'demo rehearsal'), ('try', 'pairing')], 3)",
+     "{'try': [('pairing', 2), ('test day', 2), ('demo rehearsal', 1)]}"
+    ],
+    [
+     "retro_top([], 2)",
+     "{}"
+    ],
+    [
+     "retro_top([('b', 'x'), ('a', 'z'), ('a', 'y')], 5)",
+     "{'b': [('x', 1)], 'a': [('y', 1), ('z', 1)]}"
+    ]
+   ]
+  },
+  {
+   "id": "cap-bullet-check",
+   "title": {
+    "en": "Check a resume bullet",
+    "es": "Revisa una viñeta de currículum"
+   },
+   "prompt": {
+    "en": "Write `bullet_issues(text)` that returns a list of problem codes for a resume bullet, in this order: `'weak-start'` if it starts (ignoring case and leading spaces) with `responsible for`, `worked on`, `helped with` or `participated in`; `'no-number'` if it contains no digit; `'too-long'` if it has more than 170 characters; `'ends-with-period'` if it ends with `.` (bullets are fragments, not sentences). Return `[]` for a strong bullet.",
+    "es": "Escribe `bullet_issues(text)` que devuelva una lista de códigos de problema para una viñeta de currículum, en este orden: `'weak-start'` si empieza (sin distinguir mayúsculas y sin contar espacios iniciales) con `responsible for`, `worked on`, `helped with` o `participated in`; `'no-number'` si no contiene ningún dígito; `'too-long'` si tiene más de 170 caracteres; `'ends-with-period'` si termina en `.` (las viñetas son fragmentos, no oraciones). Devuelve `[]` para una viñeta sólida."
+   },
+   "starter": "def bullet_issues(text):\n    issues = []\n    if text.startswith('Responsible for') or text.startswith('Worked on'):\n        issues.append('weak-start')\n    if not any(ch.isdigit() for ch in text):\n        issues.append('no-number')\n    if len(text) >= 170:\n        issues.append('too-long')\n    return issues\n",
+   "solution": "WEAK = ('responsible for', 'worked on', 'helped with', 'participated in')\n\ndef bullet_issues(text):\n    issues = []\n    if text.lstrip().lower().startswith(WEAK):\n        issues.append('weak-start')\n    if not any(ch.isdigit() for ch in text):\n        issues.append('no-number')\n    if len(text) > 170:\n        issues.append('too-long')\n    if text.endswith('.'):\n        issues.append('ends-with-period')\n    return issues\n",
+   "hint": {
+    "en": "`str.startswith` accepts a tuple of prefixes; apply it to `text.lstrip().lower()`. The length limit is strict: exactly 170 characters is fine.",
+    "es": "`str.startswith` acepta una tupla de prefijos; aplícalo a `text.lstrip().lower()`. El límite de largo es estricto: exactamente 170 caracteres está bien."
+   },
+   "tests": [
+    [
+     "bullet_issues('Designed an interval scheduler in Python that cut the time for a 20-student pilot to agree on a meeting from 2 days to 6 minutes')",
+     "[]"
+    ],
+    [
+     "bullet_issues('Responsible for the backend of a study app.')",
+     "['weak-start', 'no-number', 'ends-with-period']"
+    ],
+    [
+     "bullet_issues('  helped with testing in 3 sprints')",
+     "['weak-start']"
+    ],
+    [
+     "bullet_issues('Built ' + 'x' * 164)",
+     "['no-number']"
+    ],
+    [
+     "bullet_issues('Built 1 ' + 'x' * 163)",
+     "['too-long']"
+    ],
+    [
+     "bullet_issues('Shipped a CI pipeline with 140 tests.')",
+     "['ends-with-period']"
+    ]
+   ]
+  }
  ]
 }

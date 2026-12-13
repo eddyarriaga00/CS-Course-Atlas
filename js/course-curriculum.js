@@ -1431,6 +1431,30 @@ window.COURSE_CURRICULUM = {
           "cv-applied"
         ]
       }
+    ],
+    "capstone": [
+      {
+        "id": "cap-plan-design",
+        "title": {
+          "en": "Planning and Design",
+          "es": "Planificación y diseño"
+        },
+        "modules": [
+          "cap-planning",
+          "cap-design"
+        ]
+      },
+      {
+        "id": "cap-build-ship",
+        "title": {
+          "en": "Building and Shipping",
+          "es": "Construcción y entrega"
+        },
+        "modules": [
+          "cap-building",
+          "cap-shipping"
+        ]
+      }
     ]
   },
   "modules": {
@@ -71623,6 +71647,1328 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Averages hide who bears the errors. In the example the same threshold misses 3% of well-lit faces and 48% of dimly lit ones, a gap invisible in the overall number.",
             "es": "Los promedios esconden quién carga con los errores. En el ejemplo, el mismo umbral no detecta el 3% de los rostros bien iluminados y el 48% de los poco iluminados, una diferencia invisible en el número global."
+          }
+        }
+      ]
+    },
+    "cap-planning": {
+      "minutes": 110,
+      "prerequisites": [
+        "se-teamwork",
+        "be-production"
+      ],
+      "whyItMatters": {
+        "en": "This is the last course of the degree, and it is different from all the others: nobody hands you a problem set. You choose a problem, decide what 'done' means, and spend twelve weeks making it real, usually with teammates whose schedules do not match yours. Most capstones that fail do not fail because of code. They fail because the idea was too big for the hours available, because nobody could say when a feature was finished, because the riskiest part was left for the last two weeks, or because one teammate quietly owned everything and then got sick. Software Engineering gave you the tools (user stories, story points, code review, CI); this module applies them to a whole project with real trade-offs. We follow one realistic capstone from start to finish, StudyBuddy, a service that finds meeting times for study groups and suggests partners by course overlap. In this module it is a rubric score, a backlog with acceptance tests, a proposal whose must-haves fit 47% of the team's capacity, a risk register and a walking skeleton that already answers its first request.",
+        "es": "Este es el último curso de la carrera y es distinto de todos los demás: nadie te entrega una lista de ejercicios. Tú eliges un problema, decides qué significa «terminado» y pasas doce semanas haciéndolo realidad, casi siempre con compañeros cuyos horarios no coinciden con los tuyos. La mayoría de los proyectos finales que fracasan no fracasan por el código. Fracasan porque la idea era demasiado grande para las horas disponibles, porque nadie podía decir cuándo una funcionalidad estaba lista, porque la parte más riesgosa se dejó para las últimas dos semanas, o porque un compañero se adueñó en silencio de todo y luego se enfermó. Ingeniería de software te dio las herramientas (historias de usuario, puntos de historia, revisión de código, CI); este módulo las aplica a un proyecto completo con decisiones reales. Seguimos de principio a fin un proyecto final realista, StudyBuddy, un servicio que encuentra horarios de reunión para grupos de estudio y sugiere compañeros según los cursos en común. En este módulo es un puntaje de rúbrica, un backlog con pruebas de aceptación, una propuesta cuyos imprescindibles caben en el 47% de la capacidad del equipo, un registro de riesgos y un esqueleto funcional que ya responde su primera petición."
+      },
+      "objectives": {
+        "en": [
+          "Score candidate project ideas on scope, impact and feasibility against the team's real capacity in hours, and explain why a strong proposal names a user and shows evidence of the problem.",
+          "Write user stories with Given/When/Then acceptance criteria, reject vague or untestable ones, and turn each criterion into an automated acceptance test.",
+          "Write a project proposal with measurable success metrics and a MoSCoW scope whose must-haves fit about 60% of capacity, and decide what to cut when they do not.",
+          "Estimate tasks with three-point (PERT) estimates, size a buffer from the variance, rank risks by exposure with mitigations, and forecast the finish from a burn-down.",
+          "Set up a team charter, commit and pull-request rules and a review process, and measure the bus factor of each area of the code."
+        ],
+        "es": [
+          "Puntuar ideas de proyecto según alcance, impacto y viabilidad frente a la capacidad real del equipo en horas, y explicar por qué una propuesta sólida nombra a un usuario y muestra evidencia del problema.",
+          "Escribir historias de usuario con criterios de aceptación Given/When/Then, rechazar las vagas o imposibles de probar y convertir cada criterio en una prueba de aceptación automatizada.",
+          "Redactar una propuesta de proyecto con métricas de éxito medibles y un alcance MoSCoW cuyos imprescindibles quepan en cerca del 60% de la capacidad, y decidir qué recortar cuando no caben.",
+          "Estimar tareas con estimaciones de tres puntos (PERT), dimensionar un margen a partir de la varianza, ordenar riesgos por exposición con sus mitigaciones y pronosticar el final a partir de un burn-down.",
+          "Armar un acuerdo de equipo, reglas de commits y de pull requests y un proceso de revisión, y medir el factor bus de cada área del código."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "User stories, story points, velocity, code review and CI as introduced in Software Engineering (Working on a Team)",
+          "Building and testing an HTTP-style API with middleware and configuration, from Backend & APIs (Building for Production)",
+          "Python dictionaries, list comprehensions, regular expressions and dataclasses"
+        ],
+        "es": [
+          "Historias de usuario, puntos de historia, velocidad, revisión de código y CI como se vieron en Ingeniería de software (Trabajar en equipo)",
+          "Construir y probar una API al estilo HTTP con middleware y configuración, de Backend y APIs (Construir para producción)",
+          "Diccionarios, listas por comprensión, expresiones regulares y dataclasses de Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A good capstone is a real problem for a named user, with evidence, whose core fits about half of the team's hours. Ambition belongs in the stretch goals, not in the must-haves.",
+          "A story is not ready until every acceptance criterion is a Given/When/Then statement that a test can check. Words like 'fast' or 'user-friendly' must become numbers.",
+          "Success metrics need a number, a way to measure it and a deadline. MoSCoW makes the cut list explicit before the crunch, so you cut by value per hour, not by panic.",
+          "Plan with the 85th-percentile estimate, not the sum of 'most likely' values; the gap is your buffer. Rank risks by probability times impact and mitigate the top ones first.",
+          "Conventions only work when they are checked: commit format, review rules and a definition of done can be linted. A bus factor of 1 in any area is a project risk."
+        ],
+        "es": [
+          "Un buen proyecto final es un problema real de un usuario con nombre, con evidencia, cuyo núcleo cabe en cerca de la mitad de las horas del equipo. La ambición va en los objetivos extra, no en los imprescindibles.",
+          "Una historia no está lista hasta que cada criterio de aceptación es un enunciado Given/When/Then que una prueba puede verificar. Palabras como «rápido» o «amigable» deben convertirse en números.",
+          "Las métricas de éxito necesitan un número, una forma de medirlo y una fecha límite. MoSCoW deja explícita la lista de recortes antes de la crisis, para recortar según el valor por hora y no por pánico.",
+          "Planifica con la estimación del percentil 85, no con la suma de los valores «más probables»; la diferencia es tu margen. Ordena los riesgos por probabilidad por impacto y mitiga primero los más altos.",
+          "Las convenciones solo funcionan si se verifican: el formato de los commits, las reglas de revisión y la definición de terminado se pueden comprobar con código. Un factor bus de 1 en cualquier área es un riesgo del proyecto."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Choosing the most impressive-sounding idea (AI, blockchain, a mobile app and a web app) and discovering in week 8 that it needs three times the hours the team has.",
+          "Writing stories as tasks ('build the database tables') or with untestable criteria, so the team argues at the demo about whether a feature is finished.",
+          "Promising the sum of the 'most likely' estimates with no buffer, then losing two weeks to one sick teammate or one unfamiliar library.",
+          "Letting one person own an area completely (bus factor 1), merging unreviewed 900-line pull requests, or committing 'wip' and 'fixed stuff' until nobody can follow the history."
+        ],
+        "es": [
+          "Elegir la idea que suena más impresionante (IA, blockchain, una app móvil y una web) y descubrir en la semana 8 que necesita el triple de horas de las que tiene el equipo.",
+          "Escribir historias como tareas («crear las tablas de la base de datos») o con criterios imposibles de probar, de modo que el equipo discute en la demo si una funcionalidad está terminada o no.",
+          "Prometer la suma de las estimaciones «más probables» sin margen y luego perder dos semanas por un compañero enfermo o por una biblioteca desconocida.",
+          "Dejar que una sola persona sea dueña completa de un área (factor bus 1), fusionar pull requests de 900 líneas sin revisar o hacer commits como «wip» y «fixed stuff» hasta que nadie pueda seguir el historial."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: score your own three project ideas with the rubric in the first example. Change the weights to what your instructor values and see whether the winner changes.",
+          "Core: write five user stories for your project, each with two or three Given/When/Then criteria, and run the story linter from the second example on them until all are ready.",
+          "Core: build the risk register for your project with at least six risks, estimate probability and impact honestly, and check whether your buffer covers the total exposure.",
+          "Stretch: extend the main example's walking skeleton with the S2 route (common slots for a group) until its acceptance test passes, then update the burn-down."
+        ],
+        "es": [
+          "Calentamiento: puntúa tus propias tres ideas de proyecto con la rúbrica del primer ejemplo. Cambia los pesos según lo que valora tu profesor y observa si cambia la ganadora.",
+          "Núcleo: escribe cinco historias de usuario para tu proyecto, cada una con dos o tres criterios Given/When/Then, y pásalas por el revisor de historias del segundo ejemplo hasta que todas estén listas.",
+          "Núcleo: arma el registro de riesgos de tu proyecto con al menos seis riesgos, estima con honestidad la probabilidad y el impacto, y comprueba si tu margen cubre la exposición total.",
+          "Reto: extiende el esqueleto funcional del ejemplo principal con la ruta de S2 (horarios comunes de un grupo) hasta que pase su prueba de aceptación, y luego actualiza el burn-down."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Your teammate proposes 'an AI-powered platform that revolutionizes campus life'. Using the rubric, explain what is missing from this proposal and how you would turn it into a capstone you could finish.",
+          "A story's only criterion is 'the schedule page should be fast'. Why is the story not ready, and how would you rewrite the criterion so a test can check it?",
+          "The sum of your 'most likely' estimates is 200 hours, and the PERT 85th percentile is 237 hours. Your team has 288 hours. What do you put in the plan, and what do you tell your instructor?",
+          "In week 6 the burn-down shows 29 of 55 points left and an average velocity of 5.2 points a week over 12 weeks. Is the project on track, and what would you do if the forecast said week 14?"
+        ],
+        "es": [
+          "Tu compañero propone «una plataforma con IA que revoluciona la vida en el campus». Usando la rúbrica, explica qué le falta a esta propuesta y cómo la convertirías en un proyecto final que puedas terminar.",
+          "El único criterio de una historia es «la página de horarios debe ser rápida». ¿Por qué la historia no está lista y cómo reescribirías el criterio para que una prueba lo pueda verificar?",
+          "La suma de tus estimaciones «más probables» es de 200 horas y el percentil 85 de PERT es de 237 horas. Tu equipo tiene 288 horas. ¿Qué pones en el plan y qué le dices a tu profesor?",
+          "En la semana 6 el burn-down muestra 29 de 55 puntos pendientes y una velocidad media de 5,2 puntos por semana en un proyecto de 12 semanas. ¿Va bien el proyecto y qué harías si el pronóstico dijera semana 14?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Choosing a Capstone Project",
+            "es": "Elegir un proyecto final"
+          },
+          "definition": {
+            "en": "Picking an idea by explicit criteria instead of excitement: scope (does the core fit the team's hours with room for a buffer?), impact (is there a named user and evidence that the problem is real?) and feasibility (how many unknown technologies, and is the needed data available?). The result includes the smallest feature set that still solves the problem.",
+            "es": "Elegir una idea con criterios explícitos y no por entusiasmo: alcance (¿el núcleo cabe en las horas del equipo con espacio para un margen?), impacto (¿hay un usuario con nombre y evidencia de que el problema es real?) y viabilidad (¿cuántas tecnologías desconocidas hay y están disponibles los datos necesarios?). El resultado incluye el conjunto más pequeño de funcionalidades que todavía resuelve el problema."
+          }
+        },
+        {
+          "term": {
+            "en": "Requirements and User Stories",
+            "es": "Requisitos e historias de usuario"
+          },
+          "definition": {
+            "en": "A user story ('As a <role>, I want <goal>, so that <benefit>') describes value for a user, not a task. Its acceptance criteria, written as Given/When/Then, define when it is done and map one-to-one to acceptance tests. Vague words (fast, easy) must be replaced by measurable conditions.",
+            "es": "Una historia de usuario («Como <rol>, quiero <objetivo>, para <beneficio>») describe valor para un usuario, no una tarea. Sus criterios de aceptación, escritos como Given/When/Then (Dado/Cuando/Entonces), definen cuándo está terminada y se corresponden uno a uno con pruebas de aceptación. Las palabras vagas (rápido, fácil) deben reemplazarse por condiciones medibles."
+          }
+        },
+        {
+          "term": {
+            "en": "Proposals and Success Metrics",
+            "es": "Propuestas y métricas de éxito"
+          },
+          "definition": {
+            "en": "A proposal states the problem with evidence, the users, the solution, what is out of scope, the success metrics and the scope. Metrics need a number, a measurement method and a deadline. MoSCoW (must, should, could, won't) ranks features; the must-haves should fit about 60% of capacity so the plan survives surprises.",
+            "es": "Una propuesta expone el problema con evidencia, los usuarios, la solución, lo que queda fuera del alcance, las métricas de éxito y el alcance. Las métricas necesitan un número, un método de medición y una fecha límite. MoSCoW (must, should, could, won't: imprescindible, importante, deseable, fuera) ordena las funcionalidades; los imprescindibles deberían caber en cerca del 60% de la capacidad para que el plan sobreviva a las sorpresas."
+          }
+        },
+        {
+          "term": {
+            "en": "Milestones and Risk Management",
+            "es": "Hitos y gestión de riesgos"
+          },
+          "definition": {
+            "en": "Milestones are dated, demonstrable checkpoints (walking skeleton, MVP, feature complete, demo). Three-point PERT estimates give a mean (O + 4M + P) / 6 and a spread (P - O) / 6, from which a confidence level and a buffer follow. A risk register ranks risks by exposure = probability x impact and records a mitigation for each; a burn-down tracks remaining work and forecasts the finish.",
+            "es": "Los hitos son puntos de control con fecha y demostrables (esqueleto funcional, MVP, funcionalidades completas, demo). Las estimaciones PERT de tres puntos dan una media (O + 4M + P) / 6 y una dispersión (P - O) / 6, de las que se derivan un nivel de confianza y un margen. Un registro de riesgos los ordena por exposición = probabilidad x impacto y anota una mitigación para cada uno; un burn-down sigue el trabajo pendiente y pronostica el final."
+          }
+        },
+        {
+          "term": {
+            "en": "Teamwork, Roles and Conventions",
+            "es": "Trabajo en equipo, roles y convenciones"
+          },
+          "definition": {
+            "en": "A team charter fixes roles, communication rhythm, response times and the definition of done. Conventions such as commit message formats and pull-request rules (small size, an approval from someone other than the author, tests, green CI) keep the history readable and quality steady. The bus factor of an area is how many people know it well enough to change it.",
+            "es": "Un acuerdo de equipo fija los roles, el ritmo de comunicación, los tiempos de respuesta y la definición de terminado. Convenciones como el formato de los mensajes de commit y las reglas de los pull requests (tamaño pequeño, la aprobación de alguien que no sea el autor, pruebas, CI en verde) mantienen el historial legible y la calidad estable. El factor bus de un área es cuántas personas la conocen lo suficiente como para cambiarla."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Painless Functional Specifications (Joel Spolsky)",
+            "es": "Painless Functional Specifications (Joel Spolsky) (en inglés)"
+          },
+          "url": "https://www.joelonsoftware.com/2000/10/02/painless-functional-specifications-part-1-why-bother/"
+        },
+        {
+          "label": {
+            "en": "User Stories (Mountain Goat Software, Mike Cohn)",
+            "es": "Historias de usuario (Mountain Goat Software, Mike Cohn) (en inglés)"
+          },
+          "url": "https://www.mountaingoatsoftware.com/agile/user-stories"
+        },
+        {
+          "label": {
+            "en": "Conventional Commits 1.0.0 specification",
+            "es": "Especificación Conventional Commits 1.0.0 (disponible en español)"
+          },
+          "url": "https://www.conventionalcommits.org/en/v1.0.0/"
+        },
+        {
+          "label": {
+            "en": "Google Engineering Practices: How to do a code review",
+            "es": "Prácticas de ingeniería de Google: cómo hacer una revisión de código (en inglés)"
+          },
+          "url": "https://google.github.io/eng-practices/review/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A team of 3 has 12 weeks at 8 hours a week each. Which proposal has the healthiest scope?",
+            "es": "Un equipo de 3 tiene 12 semanas con 8 horas semanales cada uno. ¿Qué propuesta tiene el alcance más sano?"
+          },
+          "options": {
+            "en": [
+              "Must-haves estimated at 570 hours, because ambition impresses the jury",
+              "Must-haves estimated at 136 hours, with 84 more hours of should-haves",
+              "Must-haves estimated at 60 hours, so the team can finish early",
+              "No estimate yet; scope will be decided as the project goes"
+            ],
+            "es": [
+              "Imprescindibles estimados en 570 horas, porque la ambición impresiona al jurado",
+              "Imprescindibles estimados en 136 horas, con 84 horas más de funcionalidades importantes",
+              "Imprescindibles estimados en 60 horas, para que el equipo termine antes",
+              "Todavía sin estimación; el alcance se decidirá sobre la marcha"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Capacity is 3 x 12 x 8 = 288 hours. Must-haves of 136 hours (47%) leave room for the buffer and for the should-haves. 570 hours cannot be finished, 60 hours is too small to show depth, and no estimate means no way to know.",
+            "es": "La capacidad es 3 x 12 x 8 = 288 horas. Unos imprescindibles de 136 horas (47%) dejan espacio para el margen y para las funcionalidades importantes. 570 horas no se pueden terminar, 60 horas es demasiado poco para mostrar profundidad y sin estimación no hay forma de saberlo."
+          }
+        },
+        {
+          "question": {
+            "en": "Which acceptance criterion can be turned directly into an automated test?",
+            "es": "¿Qué criterio de aceptación se puede convertir directamente en una prueba automatizada?"
+          },
+          "options": {
+            "en": [
+              "The scheduler should be fast and intuitive",
+              "Given Mon 18:00-20:00 is saved, When I save Mon 19:00-21:00, Then my slots are Mon 18:00-21:00",
+              "Users must be happy with the availability page",
+              "Build the slot table and the API endpoint"
+            ],
+            "es": [
+              "El planificador debe ser rápido e intuitivo",
+              "Dado que está guardado Mon 18:00-20:00, cuando guardo Mon 19:00-21:00, entonces mis horarios son Mon 18:00-21:00",
+              "Los usuarios deben estar contentos con la página de disponibilidad",
+              "Crear la tabla de horarios y el endpoint de la API"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Given/When/Then with concrete values gives a setup, an action and an exact expected result, which is what a test needs. 'Fast', 'intuitive' and 'happy' are not measurable, and the last option is a task, not a criterion.",
+            "es": "Given/When/Then con valores concretos da una preparación, una acción y un resultado esperado exacto, que es lo que necesita una prueba. «Rápido», «intuitivo» y «contentos» no se pueden medir, y la última opción es una tarea, no un criterio."
+          }
+        },
+        {
+          "question": {
+            "en": "A task is estimated optimistic 20 h, most likely 36 h, pessimistic 80 h. What is its PERT expected time?",
+            "es": "Una tarea se estima en 20 h optimista, 36 h más probable y 80 h pesimista. ¿Cuál es su tiempo esperado según PERT?"
+          },
+          "options": {
+            "en": [
+              "36 h",
+              "about 40.7 h",
+              "about 45.3 h",
+              "80 h"
+            ],
+            "es": [
+              "36 h",
+              "cerca de 40,7 h",
+              "cerca de 45,3 h",
+              "80 h"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "PERT expected = (O + 4M + P) / 6 = (20 + 144 + 80) / 6 = 244 / 6 = 40.7 h. The long pessimistic tail pulls the mean above the most likely value, which is exactly why summing 'most likely' estimates under-plans. 45.3 h is the plain average of the three numbers.",
+            "es": "Esperado PERT = (O + 4M + P) / 6 = (20 + 144 + 80) / 6 = 244 / 6 = 40,7 h. La cola pesimista larga empuja la media por encima del valor más probable, y por eso sumar las estimaciones «más probables» planifica de menos. 45,3 h es el promedio simple de los tres números."
+          }
+        },
+        {
+          "question": {
+            "en": "Which risk should be mitigated first?",
+            "es": "¿Qué riesgo se debería mitigar primero?"
+          },
+          "options": {
+            "en": [
+              "Lost laptop: probability 0.05, impact 8 h",
+              "Pilot students do not show up: probability 0.4, impact 16 h",
+              "Teammate unavailable for 2 weeks: probability 0.3, impact 40 h",
+              "Scheduler too slow: probability 0.2, impact 30 h"
+            ],
+            "es": [
+              "Laptop perdida: probabilidad 0,05, impacto 8 h",
+              "Los estudiantes del piloto no se presentan: probabilidad 0,4, impacto 16 h",
+              "Un compañero no está disponible 2 semanas: probabilidad 0,3, impacto 40 h",
+              "El planificador es demasiado lento: probabilidad 0,2, impacto 30 h"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Exposure = probability x impact: 0.4 h, 6.4 h, 12 h and 6 h. The absent teammate has the highest exposure, so pairing and shared ownership pay off most. The most likely risk is not necessarily the most expensive.",
+            "es": "Exposición = probabilidad x impacto: 0,4 h, 6,4 h, 12 h y 6 h. El compañero ausente tiene la mayor exposición, así que trabajar en pareja y compartir la propiedad del código es lo que más rinde. El riesgo más probable no es necesariamente el más caro."
+          }
+        },
+        {
+          "question": {
+            "en": "Your must-haves need 188 h but the limit is 60% of 288 h (about 173 h). Which feature should you demote first?",
+            "es": "Tus imprescindibles necesitan 188 h, pero el límite es el 60% de 288 h (cerca de 173 h). ¿Qué funcionalidad conviene bajar de prioridad primero?"
+          },
+          "options": {
+            "en": [
+              "Save availability: value 5, 32 h",
+              "Common free slots: value 5, 52 h",
+              "Calendar sync: value 2, 52 h",
+              "Partner suggestions: value 4, 52 h"
+            ],
+            "es": [
+              "Guardar disponibilidad: valor 5, 32 h",
+              "Horarios libres en común: valor 5, 52 h",
+              "Sincronizar calendario: valor 2, 52 h",
+              "Sugerencias de compañeros: valor 4, 52 h"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Cut by value per hour: calendar sync gives 2 / 52 = 0.04 value per hour, the lowest. Removing it brings the must-haves to 136 h. Cutting the cheapest item (save availability) would remove the foundation every other feature depends on.",
+            "es": "Se recorta según el valor por hora: sincronizar el calendario da 2 / 52 = 0,04 de valor por hora, el más bajo. Quitarla deja los imprescindibles en 136 h. Recortar lo más barato (guardar disponibilidad) eliminaría la base de la que dependen todas las demás funcionalidades."
+          }
+        },
+        {
+          "question": {
+            "en": "Every file under `db/` has been changed by only one teammate. What does that tell you?",
+            "es": "Todos los archivos de `db/` los ha modificado un solo compañero. ¿Qué te dice eso?"
+          },
+          "options": {
+            "en": [
+              "The area has a bus factor of 1: if that person is away, database work stops",
+              "The area is well organised because it has a single owner",
+              "Nothing: commit authorship says nothing about knowledge",
+              "The area needs more comments, not more people"
+            ],
+            "es": [
+              "El área tiene factor bus 1: si esa persona falta, el trabajo con la base de datos se detiene",
+              "El área está bien organizada porque tiene un solo dueño",
+              "Nada: la autoría de los commits no dice nada sobre el conocimiento",
+              "El área necesita más comentarios, no más personas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A bus factor of 1 is a schedule risk, especially in a 12-week project where a two-week absence is common. Pairing, rotating reviews and requiring a second reviewer on that area spread the knowledge. Authorship is an imperfect proxy, but a strong warning sign.",
+            "es": "Un factor bus de 1 es un riesgo para el calendario, sobre todo en un proyecto de 12 semanas donde una ausencia de dos semanas es común. Trabajar en pareja, rotar las revisiones y exigir un segundo revisor en esa área reparten el conocimiento. La autoría es un indicador imperfecto, pero una señal de alerta fuerte."
+          }
+        }
+      ]
+    },
+    "cap-design": {
+      "minutes": 120,
+      "prerequisites": [
+        "cap-planning"
+      ],
+      "whyItMatters": {
+        "en": "Design is where a capstone either becomes a coherent system or a pile of features that fight each other. The decisions made in weeks 3 to 5 (one app or several, which tables, which URLs, which algorithm) are expensive to change in week 10, so they deserve to be made deliberately and written down. You have studied each ingredient separately: REST design in Backend & APIs, schemas and joins in SQL, complexity in Data Structures & Algorithms, accessibility in Human-Computer Interaction. A capstone is where you combine them under real constraints: three students, twelve weeks, one free hosting slot. This module shows how professionals make those calls. Architecture choices are scored against the project's own criteria and recorded in an Architecture Decision Record so the reasoning survives. The schema evolves through numbered migrations that run in transactions. The API follows one consistent contract. The core algorithms are analysed and measured, not just assumed fast. And the interface is checked for accessibility before any HTML exists. At the end StudyBuddy v1 runs: students, slots, groups, common free times and partner suggestions behind a small versioned API.",
+        "es": "El diseño es el momento en que un proyecto final se convierte en un sistema coherente o en un montón de funcionalidades que se pelean entre sí. Las decisiones de las semanas 3 a 5 (una aplicación o varias, qué tablas, qué URL, qué algoritmo) son caras de cambiar en la semana 10, así que merecen tomarse a conciencia y quedar por escrito. Ya estudiaste cada ingrediente por separado: diseño REST en Backend y APIs, esquemas y joins en SQL, complejidad en Estructuras de datos y algoritmos, accesibilidad en Interacción humano-computadora. Un proyecto final es donde los combinas con restricciones reales: tres estudiantes, doce semanas, un solo espacio de hosting gratuito. Este módulo muestra cómo toman esas decisiones los profesionales. Las opciones de arquitectura se puntúan con los criterios propios del proyecto y se registran en un Architecture Decision Record para que el razonamiento sobreviva. El esquema evoluciona con migraciones numeradas que corren dentro de transacciones. La API sigue un contrato único y consistente. Los algoritmos centrales se analizan y se miden, en lugar de suponer que son rápidos. Y la interfaz se revisa en accesibilidad antes de que exista una sola línea de HTML. Al final corre StudyBuddy v1: estudiantes, horarios, grupos, tiempos libres en común y sugerencias de compañeros detrás de una pequeña API versionada."
+      },
+      "objectives": {
+        "en": [
+          "Compare a monolith, a modular monolith and microservices against weighted project criteria, record the choice in an ADR with context and consequences, and check the dependency rule between modules.",
+          "Model the domain with entities and value objects, design a sqlite schema with constraints, and evolve it with numbered migrations that run in transactions and roll back cleanly on failure.",
+          "Design a versioned API with a route table, path parameters, a single error envelope, correct status codes and cursor pagination, and check responses against the documented contract.",
+          "Implement free-time scheduling by merging and intersecting sorted intervals and partner recommendation by cosine similarity, and measure their complexity against naive alternatives.",
+          "Plan the user interface with a text wireframe and run an accessibility checklist (names, alt text, WCAG contrast, target size, colour-only cues, focus order) before building it."
+        ],
+        "es": [
+          "Comparar un monolito, un monolito modular y microservicios con criterios ponderados del proyecto, registrar la elección en un ADR con contexto y consecuencias, y verificar la regla de dependencias entre módulos.",
+          "Modelar el dominio con entidades y objetos de valor, diseñar un esquema sqlite con restricciones y hacerlo evolucionar con migraciones numeradas que corren en transacciones y se revierten limpiamente si fallan.",
+          "Diseñar una API versionada con una tabla de rutas, parámetros de ruta, un único formato de error, códigos de estado correctos y paginación por cursor, y comprobar las respuestas contra el contrato documentado.",
+          "Implementar la búsqueda de tiempo libre fusionando e intersecando intervalos ordenados y la recomendación de compañeros con similitud coseno, y medir su complejidad frente a alternativas ingenuas.",
+          "Planificar la interfaz con un wireframe en texto y pasar una lista de verificación de accesibilidad (nombres, texto alternativo, contraste WCAG, tamaño de los objetivos táctiles, señales solo de color, orden del foco) antes de construirla."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The StudyBuddy proposal, user stories and plan from Choosing and Planning a Project",
+          "SQL tables, constraints and joins (SQL & Databases) and REST routes, status codes and pagination (Backend & APIs)",
+          "Sorting, two-pointer techniques, heaps and Big-O analysis from Data Structures & Algorithms"
+        ],
+        "es": [
+          "La propuesta, las historias de usuario y el plan de StudyBuddy de Elegir y planificar un proyecto",
+          "Tablas, restricciones y joins de SQL (SQL y bases de datos) y rutas REST, códigos de estado y paginación (Backend y APIs)",
+          "Ordenamiento, técnica de dos punteros, heaps y análisis Big-O de Estructuras de datos y algoritmos"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "For a small team, a modular monolith usually wins: one deploy, simple operations, clean internal boundaries. Record every significant decision in a short ADR (context, decision, consequences, rejected options).",
+          "Schema changes are code: number them, run each in a transaction, record the version (sqlite's PRAGMA user_version), and make reruns a no-op. Constraints in the database protect you from bugs in every layer above.",
+          "A good API is predictable: nouns in versioned paths, one error envelope with a machine-readable code, 404 vs 405 vs 422 used correctly, and cursor pagination that stays stable as data changes.",
+          "Common free time is a merge plus a two-pointer intersection, O(N log N) in the number of slots, independent of the time resolution. Cosine similarity compares course profiles; a heap gives the top k in O(n log k).",
+          "Accessibility is cheapest at design time: every control needs a name, images need alt text, text needs 4.5:1 contrast, targets need room, status cannot rely on colour alone, and focus order must follow the visual order."
+        ],
+        "es": [
+          "Para un equipo pequeño, suele ganar el monolito modular: un solo despliegue, operación simple y límites internos limpios. Registra cada decisión importante en un ADR breve (contexto, decisión, consecuencias, opciones descartadas).",
+          "Los cambios de esquema son código: numéralos, ejecuta cada uno en una transacción, registra la versión (PRAGMA user_version en sqlite) y haz que volver a correrlos no haga nada. Las restricciones en la base de datos te protegen de errores en todas las capas de arriba.",
+          "Una buena API es predecible: sustantivos en rutas versionadas, un único formato de error con un código legible por máquinas, 404, 405 y 422 usados correctamente, y paginación por cursor que se mantiene estable aunque cambien los datos.",
+          "El tiempo libre en común es una fusión más una intersección con dos punteros, O(N log N) en la cantidad de horarios, sin depender de la resolución temporal. La similitud coseno compara perfiles de cursos; un heap da los k mejores en O(n log k).",
+          "La accesibilidad es más barata en el diseño: cada control necesita un nombre, las imágenes necesitan texto alternativo, el texto necesita contraste de 4,5:1, los objetivos táctiles necesitan espacio, un estado no puede depender solo del color y el orden del foco debe seguir el orden visual."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Choosing microservices for a three-person capstone because big companies use them, then spending the project on deployment, networking and data consistency instead of features.",
+          "Changing the schema by hand on each machine, or writing migrations that are not transactional, so a failed upgrade leaves the database half-changed and environments drift apart.",
+          "Returning a different error shape from every endpoint, using 200 for errors, or paginating with offsets that skip or repeat rows when new data arrives.",
+          "Assuming an algorithm is fast without measuring it, for example scanning every minute of the week for every member, and treating accessibility as a polish task for the last week."
+        ],
+        "es": [
+          "Elegir microservicios para un proyecto final de tres personas porque las grandes empresas los usan, y gastar el proyecto en despliegue, redes y consistencia de datos en lugar de funcionalidades.",
+          "Cambiar el esquema a mano en cada máquina, o escribir migraciones que no son transaccionales, de modo que una actualización fallida deja la base de datos a medio cambiar y los entornos se desincronizan.",
+          "Devolver un formato de error distinto en cada endpoint, usar 200 para los errores o paginar con desplazamientos que saltan o repiten filas cuando llegan datos nuevos.",
+          "Suponer que un algoritmo es rápido sin medirlo, por ejemplo recorrer cada minuto de la semana por cada integrante, y tratar la accesibilidad como un detalle de pulido para la última semana."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: change the weights in the decision-matrix example to those of a 20-person team expecting 500 requests per second, and rewrite the ADR for the new winner.",
+          "Core: add migration v5 to the schema example that creates a session table with a foreign key to student and a CHECK on its times; prove that rerunning all migrations is a no-op.",
+          "Core: add a POST route for sessions to the API example that returns 201 with a Location field, 422 with the field name on bad input, and update the generated API summary.",
+          "Stretch: extend the scheduler to require at least m of k members (not all), and measure how the step count grows with k compared with the minute grid."
+        ],
+        "es": [
+          "Calentamiento: cambia los pesos del ejemplo de la matriz de decisión a los de un equipo de 20 personas que espera 500 peticiones por segundo, y reescribe el ADR para la nueva ganadora.",
+          "Núcleo: agrega al ejemplo del esquema una migración v5 que cree una tabla de sesiones con clave foránea a student y un CHECK sobre sus horas; demuestra que volver a correr todas las migraciones no hace nada.",
+          "Núcleo: agrega al ejemplo de la API una ruta POST para sesiones que devuelva 201 con un campo Location, 422 con el nombre del campo cuando la entrada es inválida, y actualiza el resumen de la API generado.",
+          "Reto: extiende el planificador para que exija al menos m de k integrantes (no todos) y mide cómo crece la cantidad de pasos con k en comparación con la cuadrícula de minutos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A teammate wants to split StudyBuddy into four microservices 'so it scales'. Using the project's numbers, argue for or against it, and say what the ADR should record either way.",
+          "Migration v4 adds a column, fills it and then fails while creating a unique index. What state is the database in afterwards if the migration ran in a transaction, and what if it did not?",
+          "Why does the API return 405 for DELETE /v1/sessions/3 but 404 for GET /v1/sessions/abc? And why is cursor pagination safer than ?page=2 for a list of sessions that keeps growing?",
+          "Explain why intersecting sorted interval lists is O(N log N) while the minute-grid approach is O(k x 10080), and when, if ever, the grid would be the better choice."
+        ],
+        "es": [
+          "Un compañero quiere dividir StudyBuddy en cuatro microservicios «para que escale». Con los números del proyecto, argumenta a favor o en contra y di qué debería registrar el ADR en cualquier caso.",
+          "La migración v4 agrega una columna, la llena y luego falla al crear un índice único. ¿En qué estado queda la base de datos si la migración corrió dentro de una transacción, y en cuál si no?",
+          "¿Por qué la API devuelve 405 para DELETE /v1/sessions/3 pero 404 para GET /v1/sessions/abc? ¿Y por qué la paginación por cursor es más segura que ?page=2 para una lista de sesiones que no deja de crecer?",
+          "Explica por qué intersecar listas ordenadas de intervalos es O(N log N) mientras que el enfoque de cuadrícula por minutos es O(k x 10080), y cuándo, si acaso, convendría la cuadrícula."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Architecture and Decision Records",
+            "es": "Arquitectura y registros de decisiones"
+          },
+          "definition": {
+            "en": "Architecture is the set of decisions that are expensive to change later, such as how many deployable units there are and which modules may depend on which. An Architecture Decision Record (ADR) is a short numbered document with the context, the decision, its consequences and the rejected options, kept in the repository so future readers know why.",
+            "es": "La arquitectura es el conjunto de decisiones que son caras de cambiar después, como cuántas unidades desplegables hay y qué módulos pueden depender de cuáles. Un Architecture Decision Record (ADR, registro de decisión de arquitectura) es un documento breve y numerado con el contexto, la decisión, sus consecuencias y las opciones descartadas, guardado en el repositorio para que quien lo lea después sepa por qué."
+          }
+        },
+        {
+          "term": {
+            "en": "Data Modelling and Schema Migrations",
+            "es": "Modelado de datos y migraciones de esquema"
+          },
+          "definition": {
+            "en": "Data modelling identifies entities (with identity, like Student), value objects (like a time Slot) and their relationships, then maps them to tables with keys and constraints. A migration is a numbered, ordered change to the schema (and sometimes the data) applied in a transaction, with the current version recorded so each environment can be upgraded safely and repeatably.",
+            "es": "El modelado de datos identifica entidades (con identidad, como Student), objetos de valor (como un horario Slot) y sus relaciones, y luego las lleva a tablas con claves y restricciones. Una migración es un cambio numerado y ordenado del esquema (y a veces de los datos) aplicado en una transacción, con la versión actual registrada para que cada entorno se pueda actualizar de forma segura y repetible."
+          }
+        },
+        {
+          "term": {
+            "en": "API Design for the Project",
+            "es": "Diseño de la API del proyecto"
+          },
+          "definition": {
+            "en": "The contract between the backend and its clients: resource-oriented, versioned paths (/v1/groups/{id}/sessions), methods with clear meaning, status codes (201, 404, 405, 409, 422), one error envelope with a code and a message, and cursor pagination that returns a 'next' token. The contract is written down and responses are checked against it.",
+            "es": "El contrato entre el backend y sus clientes: rutas orientadas a recursos y versionadas (/v1/groups/{id}/sessions), métodos con un significado claro, códigos de estado (201, 404, 405, 409, 422), un único formato de error con un código y un mensaje, y paginación por cursor que devuelve un token «next». El contrato se escribe y las respuestas se comprueban contra él."
+          }
+        },
+        {
+          "term": {
+            "en": "Core Algorithms and Complexity",
+            "es": "Algoritmos centrales y complejidad"
+          },
+          "definition": {
+            "en": "The algorithms that make the product work. StudyBuddy finds common free time by sorting and merging each member's intervals and intersecting the lists with two pointers, O(N log N) overall, and recommends partners by the cosine similarity of course vectors, selecting the top k with a heap. Complexity is checked by counting work as the input grows.",
+            "es": "Los algoritmos que hacen funcionar el producto. StudyBuddy encuentra el tiempo libre en común ordenando y fusionando los intervalos de cada integrante e intersecando las listas con dos punteros, O(N log N) en total, y recomienda compañeros por la similitud coseno de vectores de cursos, eligiendo los k mejores con un heap. La complejidad se verifica contando el trabajo a medida que crece la entrada."
+          }
+        },
+        {
+          "term": {
+            "en": "UX and Accessibility Planning",
+            "es": "Planificación de UX y accesibilidad"
+          },
+          "definition": {
+            "en": "Designing the interface before building it: wireframes that show layout and flow, and an accessibility checklist based on WCAG, the Web Content Accessibility Guidelines (accessible names, text alternatives, contrast of at least 4.5:1 for normal text, adequate target sizes, information not conveyed by colour alone, a logical focus order).",
+            "es": "Diseñar la interfaz antes de construirla: wireframes que muestran la distribución y el flujo, y una lista de verificación de accesibilidad basada en WCAG, las Pautas de Accesibilidad para el Contenido Web (nombres accesibles, alternativas en texto, contraste de al menos 4,5:1 para texto normal, objetivos táctiles de tamaño adecuado, información que no dependa solo del color, un orden de foco lógico)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Documenting Architecture Decisions (Michael Nygard)",
+            "es": "Documenting Architecture Decisions (Michael Nygard) (en inglés)"
+          },
+          "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions"
+        },
+        {
+          "label": {
+            "en": "SQLite documentation: PRAGMA user_version",
+            "es": "Documentación de SQLite: PRAGMA user_version (en inglés)"
+          },
+          "url": "https://www.sqlite.org/pragma.html#pragma_user_version"
+        },
+        {
+          "label": {
+            "en": "Zalando RESTful API and Event Guidelines",
+            "es": "Guía de APIs RESTful y eventos de Zalando (en inglés)"
+          },
+          "url": "https://opensource.zalando.com/restful-api-guidelines/"
+        },
+        {
+          "label": {
+            "en": "How to Meet WCAG (Quick Reference), W3C",
+            "es": "Cómo cumplir WCAG (referencia rápida), W3C (en inglés)"
+          },
+          "url": "https://www.w3.org/WAI/WCAG22/quickref/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "For a 3-student capstone with under 5 requests per second and one hosting slot, which architecture is usually the best fit?",
+            "es": "Para un proyecto final de 3 estudiantes, con menos de 5 peticiones por segundo y un solo espacio de hosting, ¿qué arquitectura suele encajar mejor?"
+          },
+          "options": {
+            "en": [
+              "Microservices, one per feature, so each can scale independently",
+              "A modular monolith: one deployable app with enforced internal module boundaries",
+              "Serverless functions for every route, to avoid any server",
+              "No architecture: start coding and let the structure emerge"
+            ],
+            "es": [
+              "Microservicios, uno por funcionalidad, para que cada uno escale por separado",
+              "Un monolito modular: una sola aplicación desplegable con límites internos entre módulos que se respetan",
+              "Funciones serverless para cada ruta, para no tener ningún servidor",
+              "Ninguna arquitectura: empezar a programar y dejar que la estructura aparezca sola"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With a tiny team and low load, the costs of services (many deploys, network calls, distributed data) buy nothing. A modular monolith keeps one deploy and simple operations, and its clean module boundaries let a module be extracted later if the load ever demands it.",
+            "es": "Con un equipo diminuto y poca carga, los costos de los servicios (muchos despliegues, llamadas por red, datos distribuidos) no compran nada. Un monolito modular mantiene un solo despliegue y una operación simple, y sus límites limpios permiten extraer un módulo más adelante si alguna vez la carga lo exige."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should each schema migration run inside a transaction and set PRAGMA user_version at the end?",
+            "es": "¿Por qué cada migración de esquema debería correr dentro de una transacción y fijar PRAGMA user_version al final?"
+          },
+          "options": {
+            "en": [
+              "So the migration runs faster",
+              "So a failure rolls back every statement and the recorded version always matches the real schema",
+              "Because sqlite cannot run CREATE TABLE outside a transaction",
+              "So the migration can be skipped on production"
+            ],
+            "es": [
+              "Para que la migración corra más rápido",
+              "Para que una falla revierta todas las sentencias y la versión registrada siempre coincida con el esquema real",
+              "Porque sqlite no puede ejecutar CREATE TABLE fuera de una transacción",
+              "Para poder saltarse la migración en producción"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If any statement fails, ROLLBACK undoes the earlier ones, including DDL in sqlite, and the version number stays at the last good migration. Without the transaction, a failed migration can leave a new column but an old version number, and the next deploy fails in confusing ways.",
+            "es": "Si alguna sentencia falla, ROLLBACK deshace las anteriores, incluido el DDL en sqlite, y el número de versión se queda en la última migración correcta. Sin la transacción, una migración fallida puede dejar una columna nueva con un número de versión viejo, y el siguiente despliegue falla de formas confusas."
+          }
+        },
+        {
+          "question": {
+            "en": "A client sends GET /v1/groups/1/sessions?limit=500 and the maximum is 50. Which response fits the API's conventions best?",
+            "es": "Un cliente envía GET /v1/groups/1/sessions?limit=500 y el máximo es 50. ¿Qué respuesta encaja mejor con las convenciones de la API?"
+          },
+          "options": {
+            "en": [
+              "200 with the first 50 sessions and no explanation",
+              "500 Internal Server Error",
+              "422 with {\"error\": {\"code\": \"invalid_query\", \"message\": \"limit must be 1-50\", \"field\": \"limit\"}}",
+              "404 Not Found"
+            ],
+            "es": [
+              "200 con las primeras 50 sesiones y sin explicación",
+              "500 Internal Server Error",
+              "422 con {\"error\": {\"code\": \"invalid_query\", \"message\": \"limit must be 1-50\", \"field\": \"limit\"}}",
+              "404 Not Found"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The client sent a well-formed request with an invalid value, so a 4xx status with the standard error envelope and the offending field lets the client fix it. A silent 200 hides the mistake, 500 blames the server, and 404 says the resource does not exist.",
+            "es": "El cliente envió una petición bien formada con un valor inválido, así que un estado 4xx con el formato de error estándar y el campo problemático le permite corregirlo. Un 200 silencioso esconde el error, 500 culpa al servidor y 404 dice que el recurso no existe."
+          }
+        },
+        {
+          "question": {
+            "en": "Merging and intersecting the sorted free intervals of k members with N slots in total costs about:",
+            "es": "Fusionar e intersecar los intervalos libres ordenados de k integrantes con N horarios en total cuesta aproximadamente:"
+          },
+          "options": {
+            "en": [
+              "O(N log N), dominated by sorting each member's slots",
+              "O(k x 10080), one step per minute of the week per member",
+              "O(N^2), because every slot is compared with every other slot",
+              "O(2^k), because every subset of members must be checked"
+            ],
+            "es": [
+              "O(N log N), dominado por ordenar los horarios de cada integrante",
+              "O(k x 10080), un paso por minuto de la semana por integrante",
+              "O(N^2), porque cada horario se compara con todos los demás",
+              "O(2^k), porque hay que revisar cada subconjunto de integrantes"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Sorting costs O(n log n) per member and each two-pointer intersection is linear in the lengths of the lists, so the total is O(N log N). The minute grid is O(k x 10080) regardless of how few slots there are; the measured example shows about 8,000 steps against 570,000 for 40 members.",
+            "es": "Ordenar cuesta O(n log n) por integrante y cada intersección con dos punteros es lineal en el largo de las listas, así que el total es O(N log N). La cuadrícula de minutos es O(k x 10080) sin importar qué tan pocos horarios haya; el ejemplo medido muestra unos 8.000 pasos frente a 570.000 para 40 integrantes."
+          }
+        },
+        {
+          "question": {
+            "en": "Ana takes {CS201: 2, MA201: 2, PH110: 1} and Ben takes {CS201: 2, MA201: 2}. What is their cosine similarity?",
+            "es": "Ana cursa {CS201: 2, MA201: 2, PH110: 1} y Ben cursa {CS201: 2, MA201: 2}. ¿Cuál es su similitud coseno?"
+          },
+          "options": {
+            "en": [
+              "1.0",
+              "about 0.943",
+              "about 0.667",
+              "2"
+            ],
+            "es": [
+              "1,0",
+              "cerca de 0,943",
+              "cerca de 0,667",
+              "2"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Dot product = 2x2 + 2x2 = 8. |Ana| = sqrt(4 + 4 + 1) = 3 and |Ben| = sqrt(8), about 2.828. Cosine = 8 / (3 x 2.828), about 0.943. It is below 1 because Ana has an extra course, and cosine similarity is never above 1.",
+            "es": "Producto punto = 2x2 + 2x2 = 8. |Ana| = sqrt(4 + 4 + 1) = 3 y |Ben| = sqrt(8), cerca de 2,828. Coseno = 8 / (3 x 2,828), cerca de 0,943. Queda por debajo de 1 porque Ana tiene un curso extra, y la similitud coseno nunca supera 1."
+          }
+        },
+        {
+          "question": {
+            "en": "A 'Book' button has white text on #16a34a, a contrast of about 3.3:1, and is 32 px tall. What does the checklist report?",
+            "es": "Un botón «Book» tiene texto blanco sobre #16a34a, un contraste de cerca de 3,3:1, y mide 32 px de alto. ¿Qué informa la lista de verificación?"
+          },
+          "options": {
+            "en": [
+              "Nothing: green buttons are always accessible",
+              "Only the size: contrast rules apply to body text, not buttons",
+              "Contrast below 4.5:1 for normal-size text and a target that is hard to tap",
+              "Only that the button needs alt text"
+            ],
+            "es": [
+              "Nada: los botones verdes siempre son accesibles",
+              "Solo el tamaño: las reglas de contraste son para el texto del cuerpo, no para los botones",
+              "Contraste por debajo de 4,5:1 para texto de tamaño normal y un objetivo difícil de tocar",
+              "Solo que el botón necesita texto alternativo"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Button labels are text, so normal-size labels need 4.5:1 (WCAG 1.4.3). The target is below the 44 px guideline used in the checklist, which makes it hard to hit on a phone. Alt text applies to images, and the label already gives the button its accessible name.",
+            "es": "Las etiquetas de los botones son texto, así que en tamaño normal necesitan 4,5:1 (WCAG 1.4.3). El objetivo queda por debajo de la guía de 44 px que usa la lista, lo que lo hace difícil de tocar en un celular. El texto alternativo es para imágenes, y la etiqueta ya le da al botón su nombre accesible."
+          }
+        }
+      ]
+    },
+    "cap-building": {
+      "minutes": 125,
+      "prerequisites": [
+        "cap-design"
+      ],
+      "whyItMatters": {
+        "en": "Weeks 5 to 10 are where most capstones lose control. Features are half-built in every layer, nothing can be demonstrated, tests are postponed 'until it works', a migration breaks a teammate's data, and the first security question at the final review has no answer. Software Engineering taught you unit tests, TDD, debugging and clean code one function at a time; this module is about keeping a whole growing system healthy for weeks. It starts with how to order the work, in vertical slices that each deliver something usable, with feature flags so unfinished work can be merged safely and released gradually. Then it builds a testing strategy for the project as a whole: which levels to write, how to keep tests deterministic, how to measure coverage and, more importantly, whether every acceptance criterion is tested. It hardens the data path with strict parsing, atomic and idempotent writes and backups that are actually restored. It checks performance by counting work and estimating real load instead of guessing. And it reviews security and privacy before real students use the system. StudyBuddy v2 brings it together in its booking slice, with a deterministic test suite that runs in this page.",
+        "es": "Las semanas 5 a 10 son donde la mayoría de los proyectos finales pierde el control. Las funcionalidades quedan a medio construir en todas las capas, no se puede mostrar nada, las pruebas se postergan «hasta que funcione», una migración rompe los datos de un compañero y la primera pregunta de seguridad en la revisión final no tiene respuesta. Ingeniería de software te enseñó pruebas unitarias, TDD, depuración y código limpio función por función; este módulo trata de mantener sano durante semanas un sistema completo que no para de crecer. Empieza por cómo ordenar el trabajo, en rebanadas verticales que entregan cada una algo usable, con feature flags para que el trabajo sin terminar se pueda integrar sin riesgo y liberarse de a poco. Después arma una estrategia de pruebas para el proyecto entero: qué niveles escribir, cómo mantener las pruebas deterministas, cómo medir la cobertura y, lo más importante, si cada criterio de aceptación está probado. Refuerza el camino de los datos con una validación estricta, escrituras atómicas e idempotentes y respaldos que de verdad se restauran. Controla el rendimiento contando el trabajo y estimando la carga real en lugar de adivinar. Y revisa la seguridad y la privacidad antes de que estudiantes reales usen el sistema. StudyBuddy v2 lo reúne todo en su rebanada de reservas, con una suite de pruebas determinista que corre en esta página."
+      },
+      "objectives": {
+        "en": [
+          "Plan work as vertical slices that each produce a usable feature, and use feature flags with stable hash buckets to merge unfinished work and roll it out gradually with a kill switch.",
+          "Design a project test strategy with unit, integration and end-to-end levels, fresh fixtures and deterministic clocks, measure line coverage and trace every acceptance criterion to a test.",
+          "Parse untrusted input into clean values with clear errors, keep multi-step writes atomic and retries safe with idempotency keys, and take backups that are restored and checked.",
+          "Find hot spots by counting work instead of timing it, fix them with the right data structure, and estimate peak load, concurrency and storage from stated assumptions.",
+          "Review a system with STRIDE, scan configuration for committed secrets, prevent SQL injection and IDOR, and minimise personal data with pseudonyms."
+        ],
+        "es": [
+          "Planificar el trabajo en rebanadas verticales que producen cada una una funcionalidad usable, y usar feature flags con grupos estables por hash para integrar trabajo sin terminar y liberarlo de a poco con un interruptor de apagado.",
+          "Diseñar una estrategia de pruebas del proyecto con niveles unitario, de integración y de punta a punta, fixtures nuevos y relojes deterministas, medir la cobertura de líneas y vincular cada criterio de aceptación con una prueba.",
+          "Convertir la entrada no confiable en valores limpios con errores claros, mantener atómicas las escrituras de varios pasos y seguros los reintentos con claves de idempotencia, y tomar respaldos que se restauran y se verifican.",
+          "Encontrar los puntos críticos contando el trabajo en lugar de cronometrarlo, corregirlos con la estructura de datos adecuada y estimar la carga pico, la concurrencia y el almacenamiento a partir de supuestos explícitos.",
+          "Revisar un sistema con STRIDE, buscar secretos guardados en la configuración, prevenir la inyección SQL y el IDOR, y minimizar los datos personales con seudónimos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "StudyBuddy's design from Design and Architecture: modules, sqlite schema, API contract and core algorithms",
+          "Unit tests, TDD, test doubles and error handling from Software Engineering; validation and authorization from Backend & APIs",
+          "Basic security ideas (hashing, injection, least privilege) and Big-O reasoning"
+        ],
+        "es": [
+          "El diseño de StudyBuddy de Diseño y arquitectura: módulos, esquema sqlite, contrato de la API y algoritmos centrales",
+          "Pruebas unitarias, TDD, dobles de prueba y manejo de errores de Ingeniería de software; validación y autorización de Backend y APIs",
+          "Ideas básicas de seguridad (hashing, inyección, mínimo privilegio) y razonamiento Big-O"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Build in vertical slices: each one goes through every layer and can be demonstrated. If time runs out you still have an MVP. Feature flags decouple merging from releasing; hash-based buckets keep each user's experience stable.",
+          "A project test suite mixes many fast unit tests, fewer integration tests and a few end-to-end tests, all deterministic (fresh fixtures, fake clocks, seeded randomness). Coverage finds untested code; traceability finds untested requirements.",
+          "Validate at the edge and turn input into typed values once. Wrap multi-step writes in a transaction, make retried requests idempotent with a key, and treat a backup as real only after a successful restore and integrity check.",
+          "Measure work before optimising: counting calls is deterministic and shows the O(n) scan. Back-of-the-envelope estimates (requests per second, Little's law, storage growth) tell you whether hardware is even the question.",
+          "Use STRIDE to ask what can go wrong per component, keep secrets out of the repository, always use query parameters, check ownership on every write, and collect and log as little personal data as possible."
+        ],
+        "es": [
+          "Construye en rebanadas verticales: cada una atraviesa todas las capas y se puede mostrar. Si se acaba el tiempo, igual tienes un MVP. Los feature flags separan integrar de liberar; los grupos por hash mantienen estable la experiencia de cada usuario.",
+          "Una suite de pruebas de proyecto mezcla muchas pruebas unitarias rápidas, menos pruebas de integración y unas pocas de punta a punta, todas deterministas (fixtures nuevos, relojes falsos, aleatoriedad con semilla). La cobertura encuentra código sin probar; la trazabilidad encuentra requisitos sin probar.",
+          "Valida en el borde y convierte la entrada en valores tipados una sola vez. Envuelve las escrituras de varios pasos en una transacción, haz idempotentes las peticiones reintentadas con una clave, y considera real un respaldo solo después de restaurarlo y verificar su integridad.",
+          "Mide el trabajo antes de optimizar: contar llamadas es determinista y deja ver el recorrido O(n). Las estimaciones aproximadas (peticiones por segundo, ley de Little, crecimiento del almacenamiento) te dicen si el hardware es siquiera el problema.",
+          "Usa STRIDE para preguntar qué puede salir mal en cada componente, mantén los secretos fuera del repositorio, usa siempre parámetros en las consultas, verifica la propiedad en cada escritura y reúne y registra la menor cantidad posible de datos personales."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Building all the tables first, then all the logic, then all the UI, so nothing works end to end until the last sprint and there is no MVP to fall back on.",
+          "Tests that depend on the real clock, on each other's leftover data or on network access, so they fail randomly and the team learns to ignore red builds.",
+          "Retrying a failed request that had actually succeeded, creating duplicates, or keeping backups that nobody has ever tried to restore.",
+          "Building SQL with f-strings, committing API keys in a config file, or returning other students' data because a handler never checks who is asking."
+        ],
+        "es": [
+          "Construir primero todas las tablas, luego toda la lógica y después toda la interfaz, de modo que nada funciona de punta a punta hasta el último sprint y no queda un MVP de respaldo.",
+          "Pruebas que dependen del reloj real, de los datos que dejó otra prueba o del acceso a la red, de modo que fallan al azar y el equipo aprende a ignorar las compilaciones en rojo.",
+          "Reintentar una petición fallida que en realidad había funcionado, creando duplicados, o guardar respaldos que nadie intentó restaurar nunca.",
+          "Armar SQL con f-strings, subir claves de API en un archivo de configuración o devolver datos de otros estudiantes porque un manejador nunca verifica quién pregunta."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: add a fifth feature to the slicing example and change WORK_PER_SPRINT to 3; compare when the first usable feature appears in each strategy.",
+          "Core: add a test for the uncovered 'too early' branch in the coverage example and a test for AC2.4 ('a member with no slots means no common time'), then rerun until both reports are clean.",
+          "Core: in the robustness example, add a 'remove_slot' operation that is idempotent and atomic, and prove with a restore that the backup taken before it is still valid.",
+          "Stretch: add a 'T' (tampering) fix to the security example: store an owner on each slot and make every update check it, with a test that ben cannot edit ana's week."
+        ],
+        "es": [
+          "Calentamiento: agrega una quinta funcionalidad al ejemplo de rebanadas y cambia WORK_PER_SPRINT a 3; compara cuándo aparece la primera funcionalidad usable en cada estrategia.",
+          "Núcleo: agrega una prueba para la rama sin cubrir «too early» en el ejemplo de cobertura y una prueba para AC2.4 («un integrante sin horarios significa que no hay tiempo en común»), y vuelve a correr hasta que ambos informes queden limpios.",
+          "Núcleo: en el ejemplo de robustez, agrega una operación «remove_slot» que sea idempotente y atómica, y demuestra con una restauración que el respaldo tomado antes sigue siendo válido.",
+          "Reto: agrega una corrección para la «T» (tampering) en el ejemplo de seguridad: guarda un dueño en cada horario y haz que cada actualización lo verifique, con una prueba de que ben no puede editar la semana de ana."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Your team has four features and four sprints. Explain why building one feature per sprint through all layers is safer than one layer per sprint, even though the total work is the same.",
+          "Why must a percentage rollout use a hash of the flag name and user id rather than random.random() on each request? What would users experience otherwise?",
+          "Line coverage is 93% and all tests pass, but one acceptance criterion has no test. Which number matters more for the demo, and why can 100% line coverage still miss bugs?",
+          "A mobile client times out and retries 'replace my week' three times. Describe what can go wrong without an idempotency key and a transaction, and how the example prevents it."
+        ],
+        "es": [
+          "Tu equipo tiene cuatro funcionalidades y cuatro sprints. Explica por qué construir una funcionalidad por sprint a través de todas las capas es más seguro que una capa por sprint, aunque el trabajo total sea el mismo.",
+          "¿Por qué una liberación por porcentaje debe usar un hash del nombre del flag y del id del usuario en lugar de random.random() en cada petición? ¿Qué vivirían los usuarios si no fuera así?",
+          "La cobertura de líneas es del 93% y todas las pruebas pasan, pero un criterio de aceptación no tiene prueba. ¿Qué número importa más para la demo y por qué incluso un 100% de cobertura de líneas puede dejar pasar errores?",
+          "Un cliente móvil agota el tiempo de espera y reintenta «reemplazar mi semana» tres veces. Describe qué puede salir mal sin una clave de idempotencia ni una transacción, y cómo lo evita el ejemplo."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Iterative Development and MVP",
+            "es": "Desarrollo iterativo y MVP"
+          },
+          "definition": {
+            "en": "Delivering the product in small, complete increments. A vertical slice implements one feature through every layer (schema, logic, API, UI) so it can be used and demonstrated; the minimum viable product (MVP) is the smallest set of slices that solves the core problem. Feature flags let unfinished slices be merged while hidden, and rolled out to a growing percentage of users.",
+            "es": "Entregar el producto en incrementos pequeños y completos. Una rebanada vertical implementa una funcionalidad a través de todas las capas (esquema, lógica, API, interfaz) para que se pueda usar y mostrar; el producto mínimo viable (MVP) es el conjunto más pequeño de rebanadas que resuelve el problema central. Los feature flags permiten integrar rebanadas sin terminar mientras permanecen ocultas, y liberarlas a un porcentaje creciente de usuarios."
+          }
+        },
+        {
+          "term": {
+            "en": "Testing Strategy at Project Scale",
+            "es": "Estrategia de pruebas a escala de proyecto"
+          },
+          "definition": {
+            "en": "A plan for which tests to write and why: many fast unit tests, fewer integration tests across modules and the database, and a few end-to-end tests through the API, all deterministic. Line coverage measures which code ran during the tests; requirement traceability maps each acceptance criterion to at least one test.",
+            "es": "Un plan de qué pruebas escribir y por qué: muchas pruebas unitarias rápidas, menos pruebas de integración entre módulos y con la base de datos, y unas pocas pruebas de punta a punta a través de la API, todas deterministas. La cobertura de líneas mide qué código se ejecutó durante las pruebas; la trazabilidad de requisitos vincula cada criterio de aceptación con al menos una prueba."
+          }
+        },
+        {
+          "term": {
+            "en": "Robust Data and Error Handling",
+            "es": "Datos robustos y manejo de errores"
+          },
+          "definition": {
+            "en": "Treating every input as untrusted: parse it strictly into typed values and reject anything else with a clear message. Writes that change several rows run in one transaction; requests that may be retried carry an idempotency key so repeating them has no extra effect; backups are restored and integrity-checked to prove they work.",
+            "es": "Tratar toda entrada como no confiable: convertirla de forma estricta en valores tipados y rechazar todo lo demás con un mensaje claro. Las escrituras que cambian varias filas corren en una sola transacción; las peticiones que pueden reintentarse llevan una clave de idempotencia para que repetirlas no tenga efectos extra; los respaldos se restauran y se verifica su integridad para demostrar que sirven."
+          }
+        },
+        {
+          "term": {
+            "en": "Performance and Scalability Checks",
+            "es": "Controles de rendimiento y escalabilidad"
+          },
+          "definition": {
+            "en": "Finding where time goes by measuring work (call counts, operations) rather than guessing, fixing algorithmic hot spots with better data structures such as an inverted index, and estimating the real load from stated assumptions: requests per second at peak, concurrency by Little's law (L = arrival rate x time in system) and storage growth.",
+            "es": "Encontrar a dónde se va el tiempo midiendo el trabajo (cantidad de llamadas, operaciones) en lugar de adivinar, corregir los puntos críticos algorítmicos con mejores estructuras de datos, como un índice invertido, y estimar la carga real a partir de supuestos explícitos: peticiones por segundo en el pico, concurrencia según la ley de Little (L = tasa de llegada x tiempo en el sistema) y crecimiento del almacenamiento."
+          }
+        },
+        {
+          "term": {
+            "en": "Security and Privacy Review",
+            "es": "Revisión de seguridad y privacidad"
+          },
+          "definition": {
+            "en": "A structured look at what can go wrong. STRIDE lists six threat types (spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege) to check per component. The review also covers secrets in configuration, injection, authorization of every object access (IDOR) and data minimisation, such as pseudonymous identifiers in analytics.",
+            "es": "Una mirada estructurada a lo que puede salir mal. STRIDE enumera seis tipos de amenaza (suplantación, manipulación, repudio, divulgación de información, denegación de servicio, elevación de privilegios) para revisar en cada componente. La revisión también abarca los secretos en la configuración, la inyección, la autorización de cada acceso a un objeto (IDOR) y la minimización de datos, como usar identificadores seudónimos en las analíticas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Feature Toggles (aka Feature Flags), Pete Hodgson on martinfowler.com",
+            "es": "Feature Toggles (feature flags), Pete Hodgson en martinfowler.com (en inglés)"
+          },
+          "url": "https://martinfowler.com/articles/feature-toggles.html"
+        },
+        {
+          "label": {
+            "en": "The Practical Test Pyramid (Ham Vocke)",
+            "es": "The Practical Test Pyramid (Ham Vocke) (en inglés)"
+          },
+          "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+        },
+        {
+          "label": {
+            "en": "Python documentation: sqlite3 (transactions, backup)",
+            "es": "Documentación de Python: sqlite3 (transacciones, backup)"
+          },
+          "url": "https://docs.python.org/3/library/sqlite3.html"
+        },
+        {
+          "label": {
+            "en": "OWASP Threat Modeling Cheat Sheet",
+            "es": "OWASP Threat Modeling Cheat Sheet (en inglés)"
+          },
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Four features, four layers, and the team finishes four (feature, layer) cells per sprint. With vertical slices, how many usable features exist after sprint 2?",
+            "es": "Cuatro funcionalidades, cuatro capas, y el equipo termina cuatro celdas (funcionalidad, capa) por sprint. Con rebanadas verticales, ¿cuántas funcionalidades usables hay después del sprint 2?"
+          },
+          "options": {
+            "en": [
+              "0, nothing is usable until every layer is done",
+              "1",
+              "2",
+              "4"
+            ],
+            "es": [
+              "0, nada es usable hasta que todas las capas estén listas",
+              "1",
+              "2",
+              "4"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each sprint completes one feature through all four layers, so after two sprints two features work end to end. Layer by layer, the same eight cells would give zero usable features, because no feature has its UI yet.",
+            "es": "Cada sprint completa una funcionalidad a través de las cuatro capas, así que tras dos sprints hay dos funcionalidades que funcionan de punta a punta. Capa por capa, las mismas ocho celdas darían cero funcionalidades usables, porque ninguna tiene su interfaz todavía."
+          }
+        },
+        {
+          "question": {
+            "en": "A flag rolls out from 5% to 25% using bucket = sha256(flag + user) mod 100 < percent. What happens to users who already had the feature at 5%?",
+            "es": "Un flag pasa del 5% al 25% usando grupo = sha256(flag + usuario) mod 100 < porcentaje. ¿Qué pasa con los usuarios que ya tenían la funcionalidad al 5%?"
+          },
+          "options": {
+            "en": [
+              "About half of them lose it",
+              "They all keep it, because their bucket is below 5 and therefore below 25",
+              "It is random on every request",
+              "They lose it until the next deploy"
+            ],
+            "es": [
+              "Cerca de la mitad la pierde",
+              "Todos la conservan, porque su grupo está por debajo de 5 y por lo tanto por debajo de 25",
+              "Es aleatorio en cada petición",
+              "La pierden hasta el siguiente despliegue"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The bucket depends only on the flag and the user id, so it never changes. Raising the threshold only adds users; the example prints 'lost it: 0' at every step. Hashing the flag name too means different flags pick different users.",
+            "es": "El grupo depende solo del flag y del id del usuario, así que nunca cambia. Subir el umbral solo agrega usuarios; el ejemplo imprime «lost it: 0» en cada paso. Incluir el nombre del flag en el hash hace que flags distintos elijan usuarios distintos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which test belongs at the end-to-end level of StudyBuddy's suite?",
+            "es": "¿Qué prueba corresponde al nivel de punta a punta en la suite de StudyBuddy?"
+          },
+          "options": {
+            "en": [
+              "parse_booking rejects a day called 'Funday'",
+              "Store.book refuses an overlapping session in sqlite",
+              "POST /v1/sessions returns 201, then 409 for an overlap, 404 for an unknown group and 422 for bad input",
+              "The flag hash returns the same bucket twice"
+            ],
+            "es": [
+              "parse_booking rechaza un día llamado «Funday»",
+              "Store.book rechaza una sesión superpuesta en sqlite",
+              "POST /v1/sessions devuelve 201, luego 409 por superposición, 404 por un grupo desconocido y 422 por una entrada inválida",
+              "El hash del flag devuelve el mismo grupo dos veces"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "End-to-end tests drive the system through its outer interface, here the request handler, and check the whole path: validation, storage and error mapping. The others test one function (unit) or one module with the database (integration).",
+            "es": "Las pruebas de punta a punta manejan el sistema a través de su interfaz externa, aquí el manejador de peticiones, y verifican todo el camino: validación, almacenamiento y traducción de errores. Las demás prueban una función (unitarias) o un módulo con la base de datos (integración)."
+          }
+        },
+        {
+          "question": {
+            "en": "A client retries 'replace my week' with the same idempotency key after a timeout, but the first request had succeeded. What should the server do?",
+            "es": "Un cliente reintenta «reemplazar mi semana» con la misma clave de idempotencia después de agotar el tiempo de espera, pero la primera petición había funcionado. ¿Qué debería hacer el servidor?"
+          },
+          "options": {
+            "en": [
+              "Apply the change again",
+              "Return the stored response of the first request without changing anything",
+              "Return 409 Conflict and ask the user to try later",
+              "Delete the week, because the request is duplicated"
+            ],
+            "es": [
+              "Aplicar el cambio otra vez",
+              "Devolver la respuesta guardada de la primera petición sin cambiar nada",
+              "Devolver 409 Conflict y pedirle al usuario que intente más tarde",
+              "Borrar la semana, porque la petición está duplicada"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The idempotency key identifies the operation, not the attempt. Storing the response with the key in the same transaction as the change lets the server replay it, so the client gets a consistent answer and the data is changed exactly once.",
+            "es": "La clave de idempotencia identifica la operación, no el intento. Guardar la respuesta con la clave en la misma transacción que el cambio permite repetirla, así que el cliente recibe una respuesta coherente y los datos cambian exactamente una vez."
+          }
+        },
+        {
+          "question": {
+            "en": "5,000 students, 30% active on a busy day, 12 requests per visit, 14 active hours, a peak 4x the average. Roughly what peak request rate should you design for?",
+            "es": "5.000 estudiantes, 30% activos en un día de mucho uso, 12 peticiones por visita, 14 horas activas y un pico 4 veces el promedio. ¿Para qué tasa de peticiones pico conviene diseñar, aproximadamente?"
+          },
+          "options": {
+            "en": [
+              "About 1.4 requests per second",
+              "About 140 requests per second",
+              "About 18,000 requests per second",
+              "About 0.01 requests per second"
+            ],
+            "es": [
+              "Cerca de 1,4 peticiones por segundo",
+              "Cerca de 140 peticiones por segundo",
+              "Cerca de 18.000 peticiones por segundo",
+              "Cerca de 0,01 peticiones por segundo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "5,000 x 0.3 x 12 = 18,000 requests a day; over 14 hours that is 18,000 / 50,400, about 0.36 per second, and 4x gives about 1.43. 18,000 is the daily total, not a rate. At this load the risk is algorithmic, not hardware.",
+            "es": "5.000 x 0,3 x 12 = 18.000 peticiones al día; en 14 horas eso es 18.000 / 50.400, cerca de 0,36 por segundo, y por 4 da cerca de 1,43. 18.000 es el total diario, no una tasa. Con esta carga el riesgo es algorítmico, no de hardware."
+          }
+        },
+        {
+          "question": {
+            "en": "Which handler line is vulnerable to SQL injection?",
+            "es": "¿Qué línea de un manejador es vulnerable a la inyección SQL?"
+          },
+          "options": {
+            "en": [
+              "db.execute(\"SELECT name FROM student WHERE name = ?\", (name,))",
+              "db.execute(f\"SELECT name FROM student WHERE name = '{name}'\")",
+              "db.execute(\"SELECT name FROM student WHERE id = ?\", (int(sid),))",
+              "db.executemany(\"INSERT INTO slot VALUES (?, ?, ?, ?)\", rows)"
+            ],
+            "es": [
+              "db.execute(\"SELECT name FROM student WHERE name = ?\", (name,))",
+              "db.execute(f\"SELECT name FROM student WHERE name = '{name}'\")",
+              "db.execute(\"SELECT name FROM student WHERE id = ?\", (int(sid),))",
+              "db.executemany(\"INSERT INTO slot VALUES (?, ?, ?, ?)\", rows)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The f-string pastes user input into the SQL text, so an input like x' OR '1'='1 changes the query and returns every student, as the example shows. Placeholders send the value separately from the SQL, so it can never become code.",
+            "es": "La f-string pega la entrada del usuario dentro del texto SQL, así que una entrada como x' OR '1'='1 cambia la consulta y devuelve a todos los estudiantes, como muestra el ejemplo. Los marcadores envían el valor por separado del SQL, así que nunca puede convertirse en código."
+          }
+        }
+      ]
+    },
+    "cap-shipping": {
+      "minutes": 115,
+      "prerequisites": [
+        "cap-building",
+        "dk-deploying"
+      ],
+      "whyItMatters": {
+        "en": "A capstone is judged on what other people can see: a running system, documentation someone else can follow, a twelve-minute presentation and the answers you give afterwards. Many strong projects lose marks in the last two weeks because the deploy breaks on demo day, the README stops at 'run main.py', the live demo depends on conference wifi, or the team cannot explain whether the project succeeded. Docker & Deployment taught you containers, pipelines and health checks; this module applies them to releasing and operating your own project, and then goes beyond the code. You will watch StudyBuddy v1.0 go through a pipeline, write structured logs, miss its SLO because of a slow dependency and roll back, which is exactly the kind of story a jury remembers. You will generate API docs from the code so they cannot drift, plan a talk that fits its slot, rehearse a demo with fallbacks, run a retrospective that measures the results against the proposal from module 1, and turn the whole project into resume bullets, a public repository and a two-minute interview story. This is the last module of the degree, so it ends with what comes next.",
+        "es": "Un proyecto final se juzga por lo que otras personas pueden ver: un sistema funcionando, documentación que otra persona puede seguir, una presentación de doce minutos y las respuestas que das después. Muchos proyectos sólidos pierden puntos en las últimas dos semanas porque el despliegue se rompe el día de la demo, el README se queda en «corre main.py», la demo en vivo depende del wifi del auditorio o el equipo no sabe explicar si el proyecto tuvo éxito. Docker y despliegue te enseñó contenedores, pipelines y chequeos de salud; este módulo los aplica a liberar y operar tu propio proyecto y luego va más allá del código. Verás a StudyBuddy v1.0 pasar por un pipeline, escribir logs estructurados, incumplir su SLO por una dependencia lenta y revertirse, justo el tipo de historia que un jurado recuerda. Vas a generar la documentación de la API desde el código para que no pueda desfasarse, planificar una charla que quepa en su tiempo, ensayar una demo con planes de respaldo, hacer una retrospectiva que mide los resultados frente a la propuesta del módulo 1 y convertir todo el proyecto en viñetas de currículum, un repositorio público y una historia de dos minutos para entrevistas. Este es el último módulo de la carrera, así que termina con lo que viene después."
+      },
+      "objectives": {
+        "en": [
+          "Run a release through CI/CD stages that stop at the first failure, validate per-environment config, emit structured logs, summarise metrics and use an SLO and error budget to decide whether a release stays or is rolled back.",
+          "Generate API reference docs from the code, detect drift between the code and the README, check that the README answers a newcomer's questions and write runbook entries with detection, checks and fixes.",
+          "Plan a technical talk that fits its time slot, script a live demo with seeded data and recorded fallbacks, and tell the project's story with before/after numbers and their sources.",
+          "Compare results with the proposal's success metrics, measure estimate accuracy, and turn a retrospective into a few specific, owned actions.",
+          "Write resume bullets that state an achievement, a measure and a method, prepare a repository to be public, and tell the project as a STAR story in an interview."
+        ],
+        "es": [
+          "Pasar una versión por etapas de CI/CD que se detienen en la primera falla, validar la configuración de cada entorno, emitir logs estructurados, resumir métricas y usar un SLO con su presupuesto de errores para decidir si una versión se queda o se revierte.",
+          "Generar la referencia de la API desde el código, detectar desfases entre el código y el README, comprobar que el README responde las preguntas de alguien nuevo y escribir entradas de runbook con detección, verificaciones y soluciones.",
+          "Planificar una charla técnica que quepa en su tiempo, guionar una demo en vivo con datos sembrados y respaldos grabados, y contar la historia del proyecto con números de antes y después y sus fuentes.",
+          "Comparar los resultados con las métricas de éxito de la propuesta, medir la precisión de las estimaciones y convertir una retrospectiva en unas pocas acciones concretas y con responsable.",
+          "Escribir viñetas de currículum que expresan un logro, una medida y un método, preparar un repositorio para hacerlo público y contar el proyecto como una historia STAR en una entrevista."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "StudyBuddy v2 from Building It Right: the booking slice, its tests, flags and security review",
+          "CI/CD pipelines, configuration across environments and health checks from Docker & Deployment (Deploying to Production)",
+          "Reading JSON, percentiles and Python's inspect and collections modules"
+        ],
+        "es": [
+          "StudyBuddy v2 de Construirlo bien: la rebanada de reservas, sus pruebas, flags y revisión de seguridad",
+          "Pipelines de CI/CD, configuración entre entornos y chequeos de salud de Docker y despliegue (Desplegar a producción)",
+          "Leer JSON, percentiles y los módulos inspect y collections de Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Build one artifact and promote it through environments that differ only in config, validated at startup. Ship with structured logs and a few metrics (traffic, errors, p95 latency); an SLO and its error budget turn 'is it OK?' into a rule.",
+          "The best docs are generated from or checked against the code: docstrings become the API reference, a drift check compares routes with the README, and every runbook entry says how to detect, check and fix the problem.",
+          "A good capstone talk is a story: hook with the problem, show the demo early, explain only the key ideas, and prove the result with numbers and their sources. Rehearse the demo against seeded data and keep a recorded fallback for every step.",
+          "Measure success against what you promised, not what you happened to build. Report misses honestly with an explanation, learn from the pattern in estimate errors, and leave a retro with two or three owned actions.",
+          "Resume bullets follow 'accomplished X, measured by Y, by doing Z'. Before publishing a repository, add a license and README and remove personal data and secrets. Prepare one STAR story per project and practise it aloud."
+        ],
+        "es": [
+          "Construye un solo artefacto y promuévelo por entornos que solo difieren en la configuración, validada al arrancar. Sal a producción con logs estructurados y unas pocas métricas (tráfico, errores, latencia p95); un SLO y su presupuesto de errores convierten «¿está bien?» en una regla.",
+          "La mejor documentación se genera desde el código o se compara con él: los docstrings se convierten en la referencia de la API, un control de desfase compara las rutas con el README y cada entrada del runbook dice cómo detectar, verificar y resolver el problema.",
+          "Una buena charla de proyecto final es una historia: engancha con el problema, muestra la demo temprano, explica solo las ideas clave y prueba el resultado con números y sus fuentes. Ensaya la demo con datos sembrados y ten un respaldo grabado para cada paso.",
+          "Mide el éxito frente a lo que prometiste, no frente a lo que terminaste construyendo. Informa los incumplimientos con honestidad y una explicación, aprende del patrón de los errores de estimación y sal de la retro con dos o tres acciones con responsable.",
+          "Las viñetas de currículum siguen la fórmula «logré X, medido por Y, haciendo Z». Antes de publicar un repositorio, agrega una licencia y un README y quita los datos personales y los secretos. Prepara una historia STAR por proyecto y practícala en voz alta."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Deploying for the first time the night before the demo, with config typed by hand on the server and no way to roll back to the previous version.",
+          "A README that only says how the author runs it, API docs written once in week 4 and never updated, and no runbook, so nobody else can operate the system.",
+          "A talk that spends eight minutes on architecture diagrams, a live demo against the real database over conference wifi, and results with no numbers or no source for them.",
+          "Retrospectives that list complaints without actions, and resume lines like 'responsible for the backend' that state a duty instead of an achievement."
+        ],
+        "es": [
+          "Desplegar por primera vez la noche antes de la demo, con la configuración escrita a mano en el servidor y sin forma de volver a la versión anterior.",
+          "Un README que solo dice cómo lo ejecuta su autor, documentación de la API escrita una vez en la semana 4 y nunca actualizada, y ningún runbook, de modo que nadie más puede operar el sistema.",
+          "Una charla que dedica ocho minutos a diagramas de arquitectura, una demo en vivo contra la base de datos real con el wifi del auditorio y resultados sin números o sin fuente.",
+          "Retrospectivas que enumeran quejas sin acciones, y líneas de currículum como «responsable del backend» que expresan una obligación en lugar de un logro."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: change the SLO in the main example to 5xx <= 3% and p95 <= 150 ms. Which condition now fails, and what would you do about it?",
+          "Core: add a docstring to the partners handler in the documentation example and a 'Configuration' and 'License' section to the README until the drift and README checks are clean.",
+          "Core: write the outline of your own capstone talk as data, make it fit 10 minutes, and add a recorded fallback for every live demo step.",
+          "Stretch: rewrite three bullets about your own projects until the bullet checker reports none as weak, and record yourself telling one STAR story in under two minutes."
+        ],
+        "es": [
+          "Calentamiento: cambia el SLO del ejemplo principal a 5xx <= 3% y p95 <= 150 ms. ¿Qué condición falla ahora y qué harías al respecto?",
+          "Núcleo: agrega un docstring al manejador de compañeros en el ejemplo de documentación y las secciones «Configuration» y «License» al README hasta que los controles de desfase y del README queden limpios.",
+          "Núcleo: escribe como datos el esquema de la charla de tu propio proyecto final, haz que quepa en 10 minutos y agrega un respaldo grabado para cada paso de la demo en vivo.",
+          "Reto: reescribe tres viñetas sobre tus propios proyectos hasta que el revisor no marque ninguna como débil, y grábate contando una historia STAR en menos de dos minutos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "After the v1.0 release, 6 of 279 API requests (2.2%) returned 503 and all of them came from the partners endpoint. Walk through what the SLO says, what you do in the next ten minutes and what you change before redeploying.",
+          "Why is generating the API reference from docstrings, plus a drift check against the README, better than writing a separate API document? What can it still not catch?",
+          "Your demo's 'book' step depends on the network and fails during rehearsal. What does a safe live demo look like, and how should the talk's time be divided?",
+          "The retrospective shows one missed success metric and estimates 21% over in total, with data-heavy tasks 60-90% over. How do you present this at the final review, and what changes in your next project?"
+        ],
+        "es": [
+          "Tras liberar v1.0, 6 de 279 peticiones a la API (2,2%) devolvieron 503 y todas vinieron del endpoint de compañeros. Explica qué dice el SLO, qué haces en los próximos diez minutos y qué cambias antes de volver a desplegar.",
+          "¿Por qué generar la referencia de la API desde los docstrings, más un control de desfase contra el README, es mejor que escribir un documento de API aparte? ¿Qué sigue sin poder detectar?",
+          "El paso «book» de tu demo depende de la red y falla durante el ensayo. ¿Cómo es una demo en vivo segura y cómo debería repartirse el tiempo de la charla?",
+          "La retrospectiva muestra una métrica de éxito incumplida y estimaciones un 21% por debajo de lo real en total, con las tareas de datos entre 60 y 90% por encima de lo estimado. ¿Cómo lo presentas en la revisión final y qué cambia en tu próximo proyecto?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Deployment and Operations",
+            "es": "Despliegue y operación"
+          },
+          "definition": {
+            "en": "Getting a release from a commit to production and keeping it healthy: a CI/CD pipeline of ordered stages that stops at the first failure, one artifact promoted through environments that differ only in validated config, structured logs, metrics such as error rate and p95 latency, and a service level objective (SLO) whose error budget decides between shipping features and fixing reliability.",
+            "es": "Llevar una versión desde un commit hasta producción y mantenerla sana: un pipeline de CI/CD con etapas ordenadas que se detiene en la primera falla, un solo artefacto promovido por entornos que solo difieren en una configuración validada, logs estructurados, métricas como la tasa de errores y la latencia p95, y un objetivo de nivel de servicio (SLO) cuyo presupuesto de errores decide entre sacar funcionalidades o mejorar la confiabilidad."
+          }
+        },
+        {
+          "term": {
+            "en": "Documentation",
+            "es": "Documentación"
+          },
+          "definition": {
+            "en": "The written material that lets others use, run and change the project: a README (what it is, quick start, tests, configuration, architecture, license), architecture decision records, an API reference ideally generated from the code, and a runbook that tells an operator how to detect, check and fix known problems.",
+            "es": "El material escrito que permite a otras personas usar, ejecutar y cambiar el proyecto: un README (qué es, inicio rápido, pruebas, configuración, arquitectura, licencia), registros de decisiones de arquitectura, una referencia de la API idealmente generada desde el código y un runbook que le dice a quien opera cómo detectar, verificar y resolver los problemas conocidos."
+          }
+        },
+        {
+          "term": {
+            "en": "Demos and Technical Presentations",
+            "es": "Demos y presentaciones técnicas"
+          },
+          "definition": {
+            "en": "Communicating the project to an audience in a fixed time: a structure that moves from problem to demo to key ideas to results, a timing plan, a live demo run against seeded data with a recorded fallback for each step, and claims supported by before/after numbers whose source is stated.",
+            "es": "Comunicar el proyecto a un público en un tiempo fijo: una estructura que va del problema a la demo, a las ideas clave y a los resultados, un plan de tiempos, una demo en vivo que corre con datos sembrados y con un respaldo grabado para cada paso, y afirmaciones respaldadas por números de antes y después cuya fuente se indica."
+          }
+        },
+        {
+          "term": {
+            "en": "Retrospectives and Measuring Success",
+            "es": "Retrospectivas y medición del éxito"
+          },
+          "definition": {
+            "en": "Looking back to learn: comparing measured results with the success metrics promised in the proposal, comparing estimates with actual effort to find systematic errors, and running a retrospective (what went well, what to improve, what to try) that ends in a few specific actions, each with an owner and a date.",
+            "es": "Mirar hacia atrás para aprender: comparar los resultados medidos con las métricas de éxito prometidas en la propuesta, comparar las estimaciones con el esfuerzo real para encontrar errores sistemáticos y hacer una retrospectiva (qué salió bien, qué mejorar, qué probar) que termina en unas pocas acciones concretas, cada una con responsable y fecha."
+          }
+        },
+        {
+          "term": {
+            "en": "Portfolio and Career",
+            "es": "Portafolio y carrera"
+          },
+          "definition": {
+            "en": "Presenting the capstone as evidence of skill: resume bullets in the form 'accomplished X, measured by Y, by doing Z', a public repository with a license, a README and no personal data or secrets, and interview answers in the STAR form (situation, task, action, result) that include an honest account of what did not work.",
+            "es": "Presentar el proyecto final como evidencia de habilidades: viñetas de currículum con la forma «logré X, medido por Y, haciendo Z», un repositorio público con licencia, un README y sin datos personales ni secretos, y respuestas de entrevista con la forma STAR (situación, tarea, acción, resultado) que incluyen un relato honesto de lo que no funcionó."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Site Reliability Engineering (Google): Service Level Objectives",
+            "es": "Site Reliability Engineering (Google): objetivos de nivel de servicio (en inglés)"
+          },
+          "url": "https://sre.google/sre-book/service-level-objectives/"
+        },
+        {
+          "label": {
+            "en": "Diátaxis: a systematic approach to technical documentation",
+            "es": "Diátaxis: un enfoque sistemático para la documentación técnica (en inglés)"
+          },
+          "url": "https://diataxis.fr/"
+        },
+        {
+          "label": {
+            "en": "Choose an open source license (GitHub)",
+            "es": "Elige una licencia de código abierto (GitHub) (en inglés)"
+          },
+          "url": "https://choosealicense.com/"
+        },
+        {
+          "label": {
+            "en": "Tech Interview Handbook: resume guide",
+            "es": "Tech Interview Handbook: guía de currículum (en inglés)"
+          },
+          "url": "https://www.techinterviewhandbook.org/resume/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "The pipeline runs lint, unit tests, build, deploy to staging, smoke test and deploy to production. The smoke test fails. What should happen?",
+            "es": "El pipeline ejecuta lint, pruebas unitarias, build, despliegue a staging, prueba de humo y despliegue a producción. La prueba de humo falla. ¿Qué debería pasar?"
+          },
+          "options": {
+            "en": [
+              "Deploy to production anyway, since the unit tests passed",
+              "Stop the pipeline: nothing reaches production until the smoke test passes",
+              "Rerun the smoke test until it passes",
+              "Skip straight to production and run the smoke test there"
+            ],
+            "es": [
+              "Desplegar a producción igual, porque las pruebas unitarias pasaron",
+              "Detener el pipeline: nada llega a producción hasta que pase la prueba de humo",
+              "Volver a correr la prueba de humo hasta que pase",
+              "Saltar directo a producción y correr la prueba de humo ahí"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Stages are ordered gates: a failure stops everything after it, so the bad build never reaches users. Rerunning until green hides a real or flaky problem, and unit tests passing says nothing about the deployed system, which is what the smoke test checks.",
+            "es": "Las etapas son puertas ordenadas: una falla detiene todo lo que viene después, así que la compilación defectuosa nunca llega a los usuarios. Repetir hasta que salga en verde esconde un problema real o una prueba inestable, y que pasen las pruebas unitarias no dice nada del sistema desplegado, que es lo que verifica la prueba de humo."
+          }
+        },
+        {
+          "question": {
+            "en": "An SLO says 99.5% of requests succeed over 4 weeks, and the period has 235,000 requests. What is the error budget?",
+            "es": "Un SLO dice que el 99,5% de las peticiones tienen éxito en 4 semanas, y el periodo tiene 235.000 peticiones. ¿Cuál es el presupuesto de errores?"
+          },
+          "options": {
+            "en": [
+              "0.5 failed requests",
+              "1,175 failed requests",
+              "11,750 failed requests",
+              "233,825 failed requests"
+            ],
+            "es": [
+              "0,5 peticiones fallidas",
+              "1.175 peticiones fallidas",
+              "11.750 peticiones fallidas",
+              "233.825 peticiones fallidas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The budget is the allowed failures: 235,000 x (1 - 0.995) = 1,175. When most of it is spent (here, after a bad week 3), the team freezes feature work and spends time on reliability until the budget recovers. 233,825 is the number of requests that must succeed.",
+            "es": "El presupuesto son las fallas permitidas: 235.000 x (1 - 0,995) = 1.175. Cuando se gasta la mayor parte (aquí, tras una mala semana 3), el equipo congela las funcionalidades nuevas y dedica el tiempo a la confiabilidad hasta que el presupuesto se recupere. 233.825 es la cantidad de peticiones que deben tener éxito."
+          }
+        },
+        {
+          "question": {
+            "en": "The README documents DELETE /v1/sessions/{id}, but no handler implements it. Which practice catches this automatically?",
+            "es": "El README documenta DELETE /v1/sessions/{id}, pero ningún manejador lo implementa. ¿Qué práctica lo detecta automáticamente?"
+          },
+          "options": {
+            "en": [
+              "Proofreading the README before the demo",
+              "A docs-drift check that compares the routes in the code with the routes in the README",
+              "Adding more comments to the handlers",
+              "Writing the README in a wiki instead of the repository"
+            ],
+            "es": [
+              "Revisar la ortografía del README antes de la demo",
+              "Un control de desfase que compara las rutas del código con las rutas del README",
+              "Agregar más comentarios a los manejadores",
+              "Escribir el README en una wiki en lugar del repositorio"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Comparing both lists in a test or CI step flags documented routes with no handler and handlers missing from the docs. People proofread prose, not contracts, and docs kept outside the repository drift even faster.",
+            "es": "Comparar ambas listas en una prueba o un paso de CI señala las rutas documentadas sin manejador y los manejadores que faltan en la documentación. Las personas revisan la prosa, no los contratos, y la documentación guardada fuera del repositorio se desfasa todavía más rápido."
+          }
+        },
+        {
+          "question": {
+            "en": "During a live demo, the 'book a session' step fails because the network drops. What does a well-prepared team do?",
+            "es": "Durante una demo en vivo, el paso «reservar una sesión» falla porque se cae la red. ¿Qué hace un equipo bien preparado?"
+          },
+          "options": {
+            "en": [
+              "Debug the network on stage until it works",
+              "Apologise and skip to the questions",
+              "Switch to the recorded result of that step, say so, and continue the story",
+              "Restart the laptop and begin the demo again"
+            ],
+            "es": [
+              "Depurar la red en el escenario hasta que funcione",
+              "Pedir disculpas y saltar a las preguntas",
+              "Pasar al resultado grabado de ese paso, decirlo y continuar con la historia",
+              "Reiniciar la laptop y empezar la demo otra vez"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A rehearsed fallback (a recording or screenshot per step) keeps the talk on time and the story intact; saying 'this is the recorded run' keeps it honest. Debugging on stage burns minutes, and skipping loses the part of the talk the audience remembers most.",
+            "es": "Un respaldo ensayado (una grabación o captura por paso) mantiene la charla a tiempo y la historia intacta; decir «esta es la ejecución grabada» la mantiene honesta. Depurar en el escenario consume minutos, y saltarse la demo pierde la parte de la charla que el público más recuerda."
+          }
+        },
+        {
+          "question": {
+            "en": "Which retrospective outcome is most useful?",
+            "es": "¿Qué resultado de una retrospectiva es más útil?"
+          },
+          "options": {
+            "en": [
+              "'Communication could be better'",
+              "A list of 15 improvements for everyone",
+              "'Integration tests run on every PR' owned by Caro by week 12, and one owner per story owned by Ana",
+              "A vote on who caused the most bugs"
+            ],
+            "es": [
+              "«La comunicación podría mejorar»",
+              "Una lista de 15 mejoras para todos",
+              "«Las pruebas de integración corren en cada PR», a cargo de Caro para la semana 12, y un responsable por historia, a cargo de Ana",
+              "Una votación sobre quién causó más errores"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Good retro actions are few, specific, owned and dated, so they actually happen and can be checked next time. Vague statements and long lists produce no change, and blame destroys the honesty that makes retrospectives work.",
+            "es": "Las buenas acciones de una retro son pocas, concretas, con responsable y con fecha, así que de verdad ocurren y se pueden revisar la próxima vez. Las frases vagas y las listas largas no producen ningún cambio, y buscar culpables destruye la honestidad que hace funcionar las retrospectivas."
+          }
+        },
+        {
+          "question": {
+            "en": "Which resume bullet is strongest?",
+            "es": "¿Qué viñeta de currículum es la más sólida?"
+          },
+          "options": {
+            "en": [
+              "Responsible for the backend of a study app.",
+              "Worked on scheduling and recommendations using many technologies.",
+              "Designed an interval-intersection scheduler in Python that cut the time for a 20-student pilot to agree on a meeting from 2 days to 6 minutes",
+              "Passionate team player with strong communication skills."
+            ],
+            "es": [
+              "Responsable del backend de una app de estudio.",
+              "Trabajé en planificación y recomendaciones usando muchas tecnologías.",
+              "Diseñé en Python un planificador por intersección de intervalos que redujo de 2 días a 6 minutos el tiempo que un piloto de 20 estudiantes tardaba en acordar una reunión",
+              "Persona apasionada por el trabajo en equipo con gran capacidad de comunicación."
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "It follows 'accomplished X, measured by Y, by doing Z': a strong verb, a concrete method and technology, and a measured result with its context. The others state duties, vague activity or adjectives that any candidate could claim.",
+            "es": "Sigue la fórmula «logré X, medido por Y, haciendo Z»: un verbo fuerte, un método y una tecnología concretos, y un resultado medido con su contexto. Las demás expresan obligaciones, actividad vaga o adjetivos que cualquier candidato podría atribuirse."
           }
         }
       ]
