@@ -240,17 +240,16 @@ function transcriptScript(source) {
 // Git's "hint:" lines are advice whose wording changes between Git versions; leave them out of
 // recorded sessions so the same session matches on any recent Git.
 function dropGitHints(text) {
-    return String(text).split('\n').filter((line) => !/^hint:/.test(line)).map(gitAsRecorded).join('\n');
+    return String(text).split('\n').filter((line) => !/^hint:/.test(line) && !/^\s*(?!origin\/)[\w.-]+\/HEAD -> /.test(line)).map(gitAsRecorded).join('\n');
 }
 
 // Sessions are recorded with Git 2.43, which the practice terminal also follows. Newer Git
 // (2.47+) quotes the term in "first 'bad' commit", and fetching from an added remote also creates
-// <remote>/HEAD (a clone's origin/HEAD exists in every version). Map those back so the recorded
+// <remote>/HEAD (a clone's origin/HEAD exists in every version). Drop or map those so the recorded
 // sessions match on CI's newer Git.
 function gitAsRecorded(line) {
     return line
-        .replace(/is the first 'bad' commit$/, 'is the first bad commit')
-        .replace(/^(\s*)(?!origin\/)([\w.-]+)\/HEAD -> \2\/(\S+)$/, '$1$2/$3')
+        .replace(/first 'bad' commit/, 'first bad commit')
         .replace(/, (?!origin\/)[\w.-]+\/HEAD(?=[,)])/g, '');
 }
 
