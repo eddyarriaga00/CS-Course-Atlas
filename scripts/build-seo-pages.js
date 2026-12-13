@@ -78,7 +78,8 @@ const CATEGORY_ROUTE_MAP = {
     'database-systems': '/database-systems',
     'parallel-programming': '/parallel-programming',
     cryptography: '/cryptography',
-    'deep-learning': '/deep-learning'
+    'deep-learning': '/deep-learning',
+    nlp: '/nlp'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -128,7 +129,8 @@ const CATEGORY_LABEL_MAP = {
     'database-systems': 'Database Systems',
     'parallel-programming': 'Parallel & Concurrent Programming',
     cryptography: 'Cryptography',
-    'deep-learning': 'Deep Learning'
+    'deep-learning': 'Deep Learning',
+    nlp: 'Natural Language Processing'
 };
 
 const ROUTE_PAGES = [
@@ -574,6 +576,15 @@ const ROUTE_PAGES = [
         moduleCategory: 'deep-learning'
     },
     {
+        route: '/nlp',
+        filename: 'nlp.html',
+        title: 'Natural Language Processing | CS Course Atlas',
+        description: 'Learn natural language processing by building it from scratch in Python: Unicode normalisation, tokenisation and BPE, stemming, n-gram language models, smoothing and perplexity, edit distance, TF-IDF retrieval, naive Bayes and logistic regression, HMM tagging with Viterbi, named entity recognition, PPMI and word2vec, embedding bias, seq2seq with attention, BERT, decoding strategies, prompting, retrieval-augmented generation with BM25, evaluating LLM output and RLHF.',
+        heading: 'Natural Language Processing',
+        lead: 'How computers work with text: from tokens and n-grams to embeddings, BERT and large language models, every method built from scratch.',
+        moduleCategory: 'nlp'
+    },
+    {
         route: '/flashcards',
         filename: 'flashcards.html',
         title: 'Flashcards | CS Course Atlas',
@@ -838,7 +849,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic'], ['oop-design', 'oop-design.html', 'OOD'], ['programming-languages', 'programming-languages.html', 'Programming Languages'], ['systems-programming', 'systems-programming.html', 'Systems Programming'], ['hci', 'hci.html', 'Human-Computer Interaction'], ['ethics', 'ethics.html', 'Ethics & Society'], ['numerical-computing', 'numerical-computing.html', 'Numerical Computing'], ['cloud-computing', 'cloud-computing.html', 'Cloud Computing'], ['computer-graphics', 'computer-graphics.html', 'Computer Graphics'], ['mobile-dev', 'mobile-dev.html', 'Mobile App Development'], ['game-dev', 'game-dev.html', 'Game Development'], ['embedded-systems', 'embedded-systems.html', 'Embedded Systems'], ['algorithms', 'algorithms.html', 'Algorithms'], ['database-systems', 'database-systems.html', 'Database Systems'], ['parallel-programming', 'parallel-programming.html', 'Parallel & Concurrent Programming'], ['cryptography', 'cryptography.html', 'Cryptography'], ['deep-learning', 'deep-learning.html', 'Deep Learning']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic'], ['oop-design', 'oop-design.html', 'OOD'], ['programming-languages', 'programming-languages.html', 'Programming Languages'], ['systems-programming', 'systems-programming.html', 'Systems Programming'], ['hci', 'hci.html', 'Human-Computer Interaction'], ['ethics', 'ethics.html', 'Ethics & Society'], ['numerical-computing', 'numerical-computing.html', 'Numerical Computing'], ['cloud-computing', 'cloud-computing.html', 'Cloud Computing'], ['computer-graphics', 'computer-graphics.html', 'Computer Graphics'], ['mobile-dev', 'mobile-dev.html', 'Mobile App Development'], ['game-dev', 'game-dev.html', 'Game Development'], ['embedded-systems', 'embedded-systems.html', 'Embedded Systems'], ['algorithms', 'algorithms.html', 'Algorithms'], ['database-systems', 'database-systems.html', 'Database Systems'], ['parallel-programming', 'parallel-programming.html', 'Parallel & Concurrent Programming'], ['cryptography', 'cryptography.html', 'Cryptography'], ['deep-learning', 'deep-learning.html', 'Deep Learning'], ['nlp', 'nlp.html', 'Natural Language Processing']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

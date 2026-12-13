@@ -286,6 +286,12 @@
    "type": "playlist",
    "title": "Neural Networks: Zero to Hero",
    "channel": "Andrej Karpathy"
+  },
+  "nlp": {
+   "id": "PL3FW7Lu3i5Jsnh1rnUwq_TcylNr7EkRe6",
+   "type": "playlist",
+   "title": "Lecture Collection | Natural Language Processing with Deep Learning (Winter 2017)",
+   "channel": "Stanford University School of Engineering"
   }
  },
  "modules": {
@@ -8708,6 +8714,142 @@
      "type": "video",
      "title": "[1hr Talk] Intro to Large Language Models",
      "channel": "Andrej Karpathy"
+    }
+   }
+  },
+  "nlp-text": {
+   "topics": {
+    "Normalisation and Tokenisation": {
+     "id": "zduSFxRajkE",
+     "type": "video",
+     "title": "Let's build the GPT Tokenizer",
+     "channel": "Andrej Karpathy"
+    },
+    "Stemming, Lemmatisation and Stop Words": {
+     "id": "bFfWbQoVmIA",
+     "type": "video",
+     "title": "1 6 Word Normalization",
+     "channel": "From Languages to Information"
+    },
+    "N-gram Language Models": {
+     "id": "UyC0bBiZY-A",
+     "type": "video",
+     "title": "3 2 Estimating N gram Probabilities 9 38",
+     "channel": "From Languages to Information"
+    },
+    "Smoothing and Perplexity": {
+     "id": "B_2bntDYano",
+     "type": "video",
+     "title": "3 3 Evaluation and Perplexity",
+     "channel": "From Languages to Information"
+    },
+    "Edit Distance and Spelling Correction": {
+     "id": "V14ikwzaLds",
+     "type": "video",
+     "title": "2 1 Defining Minimum Edit Distance 7 04",
+     "channel": "From Languages to Information"
+    }
+   }
+  },
+  "nlp-classic": {
+   "topics": {
+    "Bag-of-Words and TF-IDF": {
+     "id": "TBUpxFw8oIA",
+     "type": "video",
+     "title": "Vector 5 TF IDF",
+     "channel": "From Languages to Information"
+    },
+    "Text Classification": {
+     "id": "O2L2Uv9pdDA",
+     "type": "video",
+     "title": "Naive Bayes, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Evaluation and Error Analysis": {
+     "id": "mjOgb4T7yyo",
+     "type": "video",
+     "title": "5 7 Precision, Recall, and the F measure 16 16",
+     "channel": "From Languages to Information"
+    },
+    "HMMs and Viterbi for POS Tagging": {
+     "id": "IqXdjdOgXPM",
+     "type": "video",
+     "title": "The Viterbi Algorithm : Natural Language Processing",
+     "channel": "ritvikmath"
+    },
+    "Named Entity Recognition": {
+     "id": "7CRyqwCZFY0",
+     "type": "video",
+     "title": "Introduction to Named Entity Tagging",
+     "channel": "From Languages to Information"
+    }
+   }
+  },
+  "nlp-embeddings": {
+   "topics": {
+    "Distributional Semantics and PPMI": {
+     "id": "rmVRLeJRkl4",
+     "type": "video",
+     "title": "Stanford CS224N: NLP with Deep Learning | Winter 2021 | Lecture 1 - Intro & Word Vectors",
+     "channel": "Stanford Online"
+    },
+    "Word2vec and Negative Sampling": {
+     "id": "ERibwqs9p38",
+     "type": "video",
+     "title": "Lecture 2 | Word Vector Representations: word2vec",
+     "channel": "Stanford University School of Engineering"
+    },
+    "Embedding Geometry and Bias": {
+     "id": "gQddtTdmG_8",
+     "type": "video",
+     "title": "Vectoring Words (Word Embeddings) - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Sequence-to-Sequence Models and Attention": {
+     "id": "IxQtK2SjWWM",
+     "type": "video",
+     "title": "Lecture 10: Neural Machine Translation and Models with Attention",
+     "channel": "Stanford University School of Engineering"
+    },
+    "Contextual Embeddings and BERT": {
+     "id": "GDN649X_acE",
+     "type": "video",
+     "title": "Encoder-Only Transformers (like BERT) for RAG, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    }
+   }
+  },
+  "nlp-llms": {
+   "topics": {
+    "Decoding Strategies": {
+     "id": "o-_SZ_itxeA",
+     "type": "video",
+     "title": "Greedy? Min-p? Beam Search? How LLMs Actually Pick Words – Decoding Strategies Explained",
+     "channel": "AI Coffee Break with Letitia"
+    },
+    "Prompting and In-Context Learning": {
+     "id": "zjkBMFhNj_g",
+     "type": "video",
+     "title": "[1hr Talk] Intro to Large Language Models",
+     "channel": "Andrej Karpathy"
+    },
+    "Retrieval-Augmented Generation": {
+     "id": "T-D1OfcDW1M",
+     "type": "video",
+     "title": "What is Retrieval-Augmented Generation (RAG)?",
+     "channel": "IBM Technology"
+    },
+    "Evaluating LLM Output": {
+     "id": "trfUBIDeI1Y",
+     "type": "video",
+     "title": "LLM as a Judge: Scaling AI Evaluation Strategies",
+     "channel": "IBM Technology"
+    },
+    "Alignment, Safety and Limitations": {
+     "id": "qPN_XZcJf_s",
+     "type": "video",
+     "title": "Reinforcement Learning with Human Feedback (RLHF), Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
     }
    }
   }

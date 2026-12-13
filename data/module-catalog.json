@@ -45,7 +45,8 @@
   "database-systems",
   "parallel-programming",
   "cryptography",
-  "deep-learning"
+  "deep-learning",
+  "nlp"
  ],
  "sequence": [
   "python-first-programs",
@@ -261,7 +262,11 @@
   "dl-foundations",
   "dl-training",
   "dl-architectures",
-  "dl-transformers"
+  "dl-transformers",
+  "nlp-text",
+  "nlp-classic",
+  "nlp-embeddings",
+  "nlp-llms"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -477,7 +482,11 @@
   "dl-foundations": "deep-learning",
   "dl-training": "deep-learning",
   "dl-architectures": "deep-learning",
-  "dl-transformers": "deep-learning"
+  "dl-transformers": "deep-learning",
+  "nlp-text": "nlp",
+  "nlp-classic": "nlp",
+  "nlp-embeddings": "nlp",
+  "nlp-llms": "nlp"
  },
  "modules": [
   {
@@ -4111,6 +4120,74 @@
    "es": {
     "title": "Atención y transformers",
     "description": "Cómo funciona por dentro la arquitectura detrás de los modelos de lenguaje modernos: la atención de producto punto escalado con consultas, claves y valores (y por qué se divide entre sqrt(d_k)), la autoatención, la atención multicabeza y el enmascaramiento causal, la codificación posicional sinusoidal y el bloque transformer pre-norm con residuales, normalización por capa y un MLP, el modelado del lenguaje como predicción del siguiente token (tokenización, un modelo de caracteres entrenado, muestreo con temperatura, una pasada completa al estilo GPT) y el entrenamiento a gran escala con responsabilidad: estimaciones de cómputo y memoria, leyes de escalamiento, ajuste fino, limitaciones y sesgos."
+   }
+  },
+  {
+   "id": "nlp-text",
+   "title": "Text Processing and Language Models",
+   "description": "The groundwork every NLP system rests on, built from scratch in standard-library Python: Unicode normalisation (NFC, NFKC, case folding), regex tokenisation and a complete byte-pair-encoding trainer, Porter-style stemming, lemmatisation and stop words, n-gram language models estimated by counting, add-k and Kneser-Ney smoothing judged by perplexity, and minimum edit distance with a noisy-channel spelling corrector.",
+   "difficulty": "advanced",
+   "topics": [
+    "Normalisation and Tokenisation",
+    "Stemming, Lemmatisation and Stop Words",
+    "N-gram Language Models",
+    "Smoothing and Perplexity",
+    "Edit Distance and Spelling Correction"
+   ],
+   "es": {
+    "title": "Procesamiento de texto y modelos de lenguaje",
+    "description": "La base sobre la que descansa todo sistema de PLN, construida desde cero en Python con la biblioteca estándar: normalización Unicode (NFC, NFKC, plegado de mayúsculas), tokenización con expresiones regulares y un entrenador completo de codificación por pares de bytes, stemming al estilo de Porter, lematización y palabras vacías, modelos de lenguaje de n-gramas estimados contando, suavizado add-k y de Kneser-Ney evaluado con la perplejidad, y la distancia de edición mínima con un corrector ortográfico de canal ruidoso."
+   }
+  },
+  {
+   "id": "nlp-classic",
+   "title": "Classic NLP: Classification and Tagging",
+   "description": "The statistical toolkit that still powers search boxes, spam filters and information extraction, implemented from scratch: bag-of-words and TF-IDF vectors with cosine retrieval, multinomial naive Bayes and logistic regression for text classification, evaluation with confusion matrices, precision, recall, macro and micro F1 and error analysis, part-of-speech tagging with a hidden Markov model and the Viterbi algorithm, and named entity recognition with BIO tags scored by span-level F1.",
+   "difficulty": "advanced",
+   "topics": [
+    "Bag-of-Words and TF-IDF",
+    "Text Classification",
+    "Evaluation and Error Analysis",
+    "HMMs and Viterbi for POS Tagging",
+    "Named Entity Recognition"
+   ],
+   "es": {
+    "title": "PLN clásico: clasificación y etiquetado",
+    "description": "Las herramientas estadísticas que todavía mueven buscadores, filtros de spam y sistemas de extracción de información, implementadas desde cero: vectores de bolsa de palabras y TF-IDF con recuperación por coseno, naive Bayes multinomial y regresión logística para clasificar texto, evaluación con matrices de confusión, precisión, exhaustividad, F1 macro y micro y análisis de errores, etiquetado gramatical con un modelo oculto de Markov y el algoritmo de Viterbi, y reconocimiento de entidades nombradas con etiquetas BIO evaluado con F1 a nivel de segmento."
+   }
+  },
+  {
+   "id": "nlp-embeddings",
+   "title": "Embeddings and Neural NLP",
+   "description": "How words became vectors and how neural models read whole sentences: distributional semantics with co-occurrence counts and PPMI, word2vec skip-gram with negative sampling trained from scratch, embedding geometry (analogies as offsets) and measuring and reducing bias, sequence-to-sequence translation with recurrent encoders and attention, and contextual embeddings with BERT's WordPiece tokens, masked-language-model objective and fine-tuning.",
+   "difficulty": "advanced",
+   "topics": [
+    "Distributional Semantics and PPMI",
+    "Word2vec and Negative Sampling",
+    "Embedding Geometry and Bias",
+    "Sequence-to-Sequence Models and Attention",
+    "Contextual Embeddings and BERT"
+   ],
+   "es": {
+    "title": "Embeddings y PLN neuronal",
+    "description": "Cómo las palabras se volvieron vectores y cómo los modelos neuronales leen oraciones completas: semántica distribucional con conteos de coocurrencia y PPMI, word2vec skip-gram con muestreo negativo entrenado desde cero, la geometría de los embeddings (las analogías como desplazamientos) y cómo medir y reducir sesgos, traducción secuencia a secuencia con codificadores recurrentes y atención, y embeddings contextuales con los tokens WordPiece de BERT, su objetivo de modelo de lenguaje enmascarado y el ajuste fino."
+   }
+  },
+  {
+   "id": "nlp-llms",
+   "title": "Large Language Models in Practice",
+   "description": "Using large language models well and honestly, with every mechanism modelled in small, checkable Python: decoding strategies (greedy, beam search, temperature, top-k and nucleus sampling) on a fixed toy distribution, prompting and in-context learning with their biases and calibration, retrieval-augmented generation with chunking, BM25 and citations, evaluating generated text (exact match, token F1, BLEU and ROUGE and their limits, human agreement, LLM-as-judge caveats), and alignment, safety and limitations (instruction tuning, reward models and RLHF, hallucination, multilingual gaps).",
+   "difficulty": "advanced",
+   "topics": [
+    "Decoding Strategies",
+    "Prompting and In-Context Learning",
+    "Retrieval-Augmented Generation",
+    "Evaluating LLM Output",
+    "Alignment, Safety and Limitations"
+   ],
+   "es": {
+    "title": "Modelos de lenguaje grandes en la práctica",
+    "description": "Cómo usar los modelos de lenguaje grandes bien y con honestidad, con cada mecanismo modelado en Python pequeño y verificable: estrategias de decodificación (voraz, búsqueda en haz, temperatura, muestreo top-k y de núcleo) sobre una distribución de juguete fija, prompting y aprendizaje en contexto con sus sesgos y su calibración, generación aumentada con recuperación con fragmentación, BM25 y citas, evaluación de texto generado (coincidencia exacta, F1 por tokens, BLEU y ROUGE y sus límites, acuerdo entre humanos, advertencias sobre usar un LLM como juez) y alineamiento, seguridad y limitaciones (ajuste por instrucciones, modelos de recompensa y RLHF, alucinaciones, brechas entre idiomas)."
    }
   }
  ]

@@ -1383,6 +1383,30 @@ window.COURSE_CURRICULUM = {
           "dl-transformers"
         ]
       }
+    ],
+    "nlp": [
+      {
+        "id": "nlp-foundations",
+        "title": {
+          "en": "Classic Statistical NLP",
+          "es": "PLN estadístico clásico"
+        },
+        "modules": [
+          "nlp-text",
+          "nlp-classic"
+        ]
+      },
+      {
+        "id": "nlp-neural",
+        "title": {
+          "en": "Neural NLP and Large Language Models",
+          "es": "PLN neuronal y modelos de lenguaje grandes"
+        },
+        "modules": [
+          "nlp-embeddings",
+          "nlp-llms"
+        ]
+      }
     ]
   },
   "modules": {
@@ -68906,6 +68930,1352 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "D = 20 * 1e9 = 2e10 tokens, so C = 6 * 1e9 * 2e10 = 1.2e20 FLOPs, about 9 GPU-days at 40% utilisation of a 4e14 FLOP/s accelerator. These are rules of thumb; real budgets also pay for experiments, failed runs and evaluation.",
             "es": "D = 20 * 1e9 = 2e10 tokens, así que C = 6 * 1e9 * 2e10 = 1,2e20 FLOPs, unos 9 días de GPU con un 40 % de aprovechamiento de un acelerador de 4e14 FLOP/s. Son reglas prácticas; los presupuestos reales también pagan experimentos, corridas fallidas y evaluación."
+          }
+        }
+      ]
+    },
+    "nlp-text": {
+      "minutes": 120,
+      "prerequisites": [
+        "dl-transformers",
+        "st-probability"
+      ],
+      "whyItMatters": {
+        "en": "In Deep Learning you built attention, ran one byte-pair merge and trained a character model; in AI Fundamentals you met tokens and next-word prediction. This module goes underneath both. Before any model sees text, someone decides what counts as the same word: is 'café' typed on a phone equal to 'café' pasted from a PDF, is 'Don't' one token or three, does 'running' share anything with 'ran'? Those choices silently change vocabulary size, model quality and even fairness across languages, and they are the source of many production bugs. Then comes the oldest working idea in the field: a language model is just a probability distribution over the next word, and you can estimate one by counting. N-gram models are still used for spelling, keyboard prediction and as baselines, and they make the core concepts of modern LLMs concrete: maximum-likelihood estimation, sparsity, smoothing, log probabilities and perplexity. You will finish with edit distance, the dynamic program behind spell checkers, fuzzy search and DNA alignment, combined with a language model into a working corrector.",
+        "es": "En Aprendizaje profundo construiste la atención, hiciste una fusión de pares de bytes y entrenaste un modelo de caracteres; en Fundamentos de IA conociste los tokens y la predicción de la siguiente palabra. Este módulo va por debajo de ambos. Antes de que un modelo vea texto, alguien decide qué cuenta como la misma palabra: ¿el «café» escrito en un celular es igual al «café» copiado de un PDF?, ¿«Don't» es un token o tres?, ¿«running» tiene algo que ver con «ran»? Esas decisiones cambian en silencio el tamaño del vocabulario, la calidad del modelo e incluso la equidad entre idiomas, y son la fuente de muchos errores en producción. Después viene la idea más antigua que funciona en el área: un modelo de lenguaje no es más que una distribución de probabilidad sobre la siguiente palabra, y se puede estimar contando. Los modelos de n-gramas todavía se usan en correctores, en la predicción del teclado y como líneas base, y vuelven concretos los conceptos centrales de los LLM modernos: estimación de máxima verosimilitud, dispersión de datos, suavizado, logaritmos de probabilidades y perplejidad. Terminarás con la distancia de edición, el programa dinámico detrás de los correctores ortográficos, la búsqueda difusa y el alineamiento de ADN, combinada con un modelo de lenguaje en un corrector que funciona."
+      },
+      "objectives": {
+        "en": [
+          "Normalise text with Unicode NFC or NFKC and case folding, explain what each step merges and what it destroys, and write a regex tokenizer whose rule order you can justify.",
+          "Train a byte-pair-encoding vocabulary from word counts, apply its merges to unseen words, and explain why subwords solve the open-vocabulary problem.",
+          "Implement the first steps of the Porter stemmer, contrast stemming with dictionary lemmatisation, and decide when stop-word removal helps or hurts.",
+          "Estimate bigram and trigram probabilities by maximum likelihood, score sentences in log space, generate text and quantify sparsity on held-out data.",
+          "Smooth n-gram models with add-k and Kneser-Ney, compare them by perplexity, and build a spelling corrector from Levenshtein distance and a language model."
+        ],
+        "es": [
+          "Normalizar texto con NFC o NFKC de Unicode y plegado de mayúsculas, explicar qué une cada paso y qué destruye, y escribir un tokenizador con expresiones regulares cuyo orden de reglas puedas justificar.",
+          "Entrenar un vocabulario de codificación por pares de bytes a partir de conteos de palabras, aplicar sus fusiones a palabras nuevas y explicar por qué las subpalabras resuelven el problema del vocabulario abierto.",
+          "Implementar los primeros pasos del stemmer de Porter, contrastar el stemming con la lematización por diccionario y decidir cuándo quitar palabras vacías ayuda o perjudica.",
+          "Estimar probabilidades de bigramas y trigramas por máxima verosimilitud, puntuar oraciones en espacio logarítmico, generar texto y cuantificar la dispersión en datos no vistos.",
+          "Suavizar modelos de n-gramas con add-k y Kneser-Ney, compararlos por perplejidad y construir un corrector ortográfico con la distancia de Levenshtein y un modelo de lenguaje."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The tokenisation and next-token prediction ideas of AI Fundamentals and Deep Learning (Attention and Transformers)",
+          "Conditional probability, Bayes' theorem and logarithms at the level of Statistics for CS",
+          "Python strings, dictionaries, collections.Counter and list comprehensions"
+        ],
+        "es": [
+          "Las ideas de tokenización y predicción del siguiente token de Fundamentos de IA y de Aprendizaje profundo (Atención y transformers)",
+          "Probabilidad condicional, el teorema de Bayes y logaritmos al nivel de Estadística para computación",
+          "Cadenas, diccionarios, collections.Counter y listas por comprensión en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Normalise before you count: NFC makes canonically equal strings equal, NFKC also folds ligatures and full-width forms, and casefold() handles cases lower() misses. Removing accents is lossy (Spanish 'año' becomes 'ano').",
+          "BPE learns a vocabulary by repeatedly merging the most frequent adjacent pair; replaying the merges in order segments any new word into known pieces, so nothing is ever out of vocabulary.",
+          "Stemming chops suffixes by rule (fast, crude, over- and under-stems); lemmatisation maps to dictionary forms using a lexicon and part of speech. Stop words are noise for topic search but signal for sentiment ('not').",
+          "An n-gram model estimates P(w | previous n-1 words) = count(context, w) / count(context). Work in log probabilities, and expect most n-grams of new text to be unseen, which gives MLE a probability of zero.",
+          "Smoothing moves probability mass to unseen events; Kneser-Ney backs off to how many contexts a word follows, not how often it appears. Perplexity = exp(mean negative log-likelihood) on held-out text: lower is better, and a uniform model scores exactly V."
+        ],
+        "es": [
+          "Normaliza antes de contar: NFC iguala cadenas canónicamente equivalentes, NFKC además pliega ligaduras y formas de ancho completo, y casefold() resuelve casos que lower() no. Quitar acentos destruye información («año» se vuelve «ano»).",
+          "BPE aprende un vocabulario fusionando una y otra vez el par adyacente más frecuente; repetir las fusiones en orden segmenta cualquier palabra nueva en piezas conocidas, así que nada queda fuera del vocabulario.",
+          "El stemming corta sufijos con reglas (rápido, tosco, recorta de más o de menos); la lematización lleva a la forma de diccionario usando un léxico y la categoría gramatical. Las palabras vacías son ruido para buscar temas pero señal para el sentimiento («not»).",
+          "Un modelo de n-gramas estima P(w | n-1 palabras anteriores) = conteo(contexto, w) / conteo(contexto). Trabaja con logaritmos de probabilidades y espera que la mayoría de los n-gramas de un texto nuevo no se hayan visto, lo que da probabilidad cero con MLE.",
+          "El suavizado reparte masa de probabilidad hacia eventos no vistos; Kneser-Ney recurre a en cuántos contextos aparece una palabra, no a cuántas veces aparece. Perplejidad = exp(log-verosimilitud negativa media) en texto no visto: menor es mejor, y un modelo uniforme obtiene exactamente V."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Comparing or counting strings before Unicode normalisation, so visually identical words from different sources become different types (and different database keys).",
+          "Tokenising with str.split(), which glues punctuation to words ('it,' and 'it' become different tokens), or stripping accents in a language where they change meaning.",
+          "Multiplying raw probabilities of a long sentence until they underflow to 0.0, instead of summing log probabilities.",
+          "Tuning smoothing (k, the discount d, interpolation weights) on the test set, or comparing perplexities computed with different vocabularies or tokenisations, which makes the numbers meaningless."
+        ],
+        "es": [
+          "Comparar o contar cadenas antes de normalizarlas con Unicode, de modo que palabras idénticas a la vista pero de fuentes distintas se vuelven tipos distintos (y claves distintas en una base de datos).",
+          "Tokenizar con str.split(), que pega la puntuación a las palabras («it,» e «it» quedan como tokens distintos), o quitar acentos en un idioma donde cambian el significado.",
+          "Multiplicar las probabilidades crudas de una oración larga hasta que se desbordan por debajo a 0.0, en lugar de sumar logaritmos de probabilidades.",
+          "Ajustar el suavizado (k, el descuento d, los pesos de interpolación) con el conjunto de prueba, o comparar perplejidades calculadas con vocabularios o tokenizaciones distintas, lo que vuelve los números inútiles."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the tokenisation example, add rules for e-mail addresses and hashtags to the regex and check that the order of alternatives still gives the right tokens.",
+          "Core: run the BPE trainer for 30 merges on the word list of the main example and print the vocabulary size and the average tokens per word after every 5 merges.",
+          "Core: extend the n-gram example to a trigram model with linear interpolation (lambda1 P1 + lambda2 P2 + lambda3 P3) and choose the lambdas on a held-out split, not the test sentences.",
+          "Stretch: add Damerau transpositions (swap two adjacent letters at cost 1) to the edit-distance table and show which typos in the spelling example get cheaper."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de tokenización, agrega reglas para direcciones de correo y hashtags a la expresión regular y comprueba que el orden de las alternativas siga dando los tokens correctos.",
+          "Núcleo: corre el entrenador BPE durante 30 fusiones sobre la lista de palabras del ejemplo principal e imprime el tamaño del vocabulario y el promedio de tokens por palabra cada 5 fusiones.",
+          "Núcleo: extiende el ejemplo de n-gramas a un modelo de trigramas con interpolación lineal (lambda1 P1 + lambda2 P2 + lambda3 P3) y elige las lambdas con una partición de validación, no con las oraciones de prueba.",
+          "Reto: agrega las transposiciones de Damerau (intercambiar dos letras vecinas con costo 1) a la tabla de distancia de edición y muestra qué errores del ejemplo de ortografía salen más baratos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A search index stores 'café' typed on macOS and the same word copied from a PDF, and the two never match. What is probably going on, and which normalisation would you apply? What would NFKC change that NFC does not?",
+          "Your BPE vocabulary was learned only from English. Explain what happens when it encodes a Spanish word like 'desafortunadamente', and why the model still never sees an unknown token.",
+          "A bigram model gives probability 0 to a perfectly normal test sentence. Why does that happen, why does it make perplexity infinite, and how do add-k and Kneser-Ney each fix it?",
+          "A user types 'ther'. Candidates at edit distance 1 include 'the', 'there' and 'their'. Explain how a noisy-channel corrector chooses among them and what extra information would let it choose 'their' in 'ther dog'."
+        ],
+        "es": [
+          "Un índice de búsqueda guarda «café» escrito en macOS y la misma palabra copiada de un PDF, y las dos nunca coinciden. ¿Qué está pasando probablemente y qué normalización aplicarías? ¿Qué cambiaría NFKC que NFC no cambia?",
+          "Tu vocabulario BPE se aprendió solo con inglés. Explica qué pasa cuando codifica una palabra en español como «desafortunadamente» y por qué el modelo aun así nunca ve un token desconocido.",
+          "Un modelo de bigramas le da probabilidad 0 a una oración de prueba perfectamente normal. ¿Por qué pasa, por qué eso hace infinita la perplejidad y cómo lo arreglan add-k y Kneser-Ney?",
+          "Un usuario escribe «ther». Entre los candidatos a distancia de edición 1 están «the», «there» y «their». Explica cómo elige un corrector de canal ruidoso entre ellos y qué información extra le permitiría elegir «their» en «ther dog»."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Normalisation and Tokenisation",
+            "es": "Normalización y tokenización"
+          },
+          "definition": {
+            "en": "Normalisation maps equivalent text to one canonical form (Unicode NFC or NFKC, case folding, sometimes accent removal). Tokenisation splits the normalised text into units: words and symbols with a regex, or subwords learned by byte-pair encoding, which merges frequent adjacent symbols into new tokens.",
+            "es": "La normalización lleva texto equivalente a una sola forma canónica (NFC o NFKC de Unicode, plegado de mayúsculas, a veces quitar acentos). La tokenización divide el texto normalizado en unidades: palabras y símbolos con una expresión regular, o subpalabras aprendidas con codificación por pares de bytes, que fusiona símbolos vecinos frecuentes en tokens nuevos."
+          }
+        },
+        {
+          "term": {
+            "en": "Stemming, Lemmatisation and Stop Words",
+            "es": "Stemming, lematización y palabras vacías"
+          },
+          "definition": {
+            "en": "Stemming strips suffixes with rules (Porter: caresses -> caress, hopping -> hop) to conflate related forms. Lemmatisation maps a word to its dictionary form using a lexicon and its part of speech (ran -> run, better -> good). Stop words are very frequent function words that some tasks drop.",
+            "es": "El stemming quita sufijos con reglas (Porter: caresses -> caress, hopping -> hop) para unir formas relacionadas. La lematización lleva una palabra a su forma de diccionario usando un léxico y su categoría gramatical (ran -> run, better -> good). Las palabras vacías son palabras funcionales muy frecuentes que algunas tareas descartan."
+          }
+        },
+        {
+          "term": {
+            "en": "N-gram Language Models",
+            "es": "Modelos de lenguaje de n-gramas"
+          },
+          "definition": {
+            "en": "A model that assigns P(sentence) as a product of P(w_i | previous n-1 words), each estimated by maximum likelihood as count(context, w_i) / count(context), with <s> and </s> marking sentence boundaries. It can score sentences and generate text by sampling one word at a time.",
+            "es": "Un modelo que asigna P(oración) como el producto de P(w_i | n-1 palabras anteriores), cada una estimada por máxima verosimilitud como conteo(contexto, w_i) / conteo(contexto), con <s> y </s> marcando los límites de la oración. Puede puntuar oraciones y generar texto muestreando una palabra a la vez."
+          }
+        },
+        {
+          "term": {
+            "en": "Smoothing and Perplexity",
+            "es": "Suavizado y perplejidad"
+          },
+          "definition": {
+            "en": "Smoothing reserves probability for unseen n-grams: add-k adds k to every count, Kneser-Ney subtracts a discount from seen counts and redistributes it by continuation probability. Perplexity, exp of the average negative log-probability per token on held-out text, measures how surprised a model is.",
+            "es": "El suavizado reserva probabilidad para los n-gramas no vistos: add-k suma k a cada conteo y Kneser-Ney resta un descuento a los conteos vistos y lo redistribuye según la probabilidad de continuación. La perplejidad, la exponencial del promedio de la log-probabilidad negativa por token en texto no visto, mide qué tan sorprendido queda un modelo."
+          }
+        },
+        {
+          "term": {
+            "en": "Edit Distance and Spelling Correction",
+            "es": "Distancia de edición y corrección ortográfica"
+          },
+          "definition": {
+            "en": "The minimum edit (Levenshtein) distance is the fewest insertions, deletions and substitutions turning one string into another, computed by dynamic programming over a table. A noisy-channel corrector picks the word w maximising P(w) * P(typo | w), using edit distance for the channel and a language model for P(w).",
+            "es": "La distancia de edición mínima (de Levenshtein) es el menor número de inserciones, eliminaciones y sustituciones que convierten una cadena en otra, calculada con programación dinámica sobre una tabla. Un corrector de canal ruidoso elige la palabra w que maximiza P(w) * P(error | w), usando la distancia de edición para el canal y un modelo de lenguaje para P(w)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Speech and Language Processing, 3rd ed. draft (Jurafsky and Martin), chapters 2 and 3",
+            "es": "Speech and Language Processing, borrador de la 3.ª ed. (Jurafsky y Martin), capítulos 2 y 3 (en inglés)"
+          },
+          "url": "https://web.stanford.edu/~jurafsky/slp3/"
+        },
+        {
+          "label": {
+            "en": "Python documentation: unicodedata (normalize, category)",
+            "es": "Documentación de Python: unicodedata (normalize, category)"
+          },
+          "url": "https://docs.python.org/3/library/unicodedata.html"
+        },
+        {
+          "label": {
+            "en": "Neural Machine Translation of Rare Words with Subword Units (Sennrich et al., 2016), the BPE paper",
+            "es": "Neural Machine Translation of Rare Words with Subword Units (Sennrich et al., 2016), el artículo de BPE (en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1508.07909"
+        },
+        {
+          "label": {
+            "en": "How to Write a Spelling Corrector (Peter Norvig)",
+            "es": "How to Write a Spelling Corrector (Peter Norvig) (en inglés)"
+          },
+          "url": "https://norvig.com/spell-correct.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Two strings both display as 'café' but `a == b` is False. Which call most directly makes them compare equal?",
+            "es": "Dos cadenas se ven como «café» pero `a == b` da False. ¿Qué llamada las hace iguales de la forma más directa?"
+          },
+          "options": {
+            "en": [
+              "`a.lower() == b.lower()`",
+              "`unicodedata.normalize('NFC', a) == unicodedata.normalize('NFC', b)`",
+              "`a.strip() == b.strip()`",
+              "`a.encode('ascii', 'ignore') == b.encode('ascii', 'ignore')`"
+            ],
+            "es": [
+              "`a.lower() == b.lower()`",
+              "`unicodedata.normalize('NFC', a) == unicodedata.normalize('NFC', b)`",
+              "`a.strip() == b.strip()`",
+              "`a.encode('ascii', 'ignore') == b.encode('ascii', 'ignore')`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "One string uses the precomposed é (U+00E9), the other e plus a combining accent (U+0301). NFC composes both into the same code point. Lowercasing does not touch accents, and dropping non-ASCII bytes would make 'café' equal 'caf', destroying information.",
+            "es": "Una cadena usa la é precompuesta (U+00E9) y la otra una e más un acento combinante (U+0301). NFC compone ambas en el mismo punto de código. Pasar a minúsculas no toca los acentos, y descartar los bytes que no son ASCII haría que «café» fuera igual a «caf», destruyendo información."
+          }
+        },
+        {
+          "question": {
+            "en": "A BPE trainer has learned the merges (e, s), (es, t), (est, </w>), (l, o), (lo, w). How is the unseen word 'lowest' segmented?",
+            "es": "Un entrenador BPE aprendió las fusiones (e, s), (es, t), (est, </w>), (l, o), (lo, w). ¿Cómo se segmenta la palabra nueva «lowest»?"
+          },
+          "options": {
+            "en": [
+              "['lowest</w>']",
+              "['low', 'est</w>']",
+              "['l', 'o', 'w', 'e', 's', 't', '</w>']",
+              "It cannot be encoded because it was not in the training data"
+            ],
+            "es": [
+              "['lowest</w>']",
+              "['low', 'est</w>']",
+              "['l', 'o', 'w', 'e', 's', 't', '</w>']",
+              "No se puede codificar porque no estaba en los datos de entrenamiento"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Replaying the merges in the order they were learned joins e+s, es+t, est+</w>, then l+o and lo+w, leaving ['low', 'est</w>']. There is no merge that joins those two pieces, so the word is not a single token, but it is never unknown: in the worst case it falls back to characters.",
+            "es": "Repetir las fusiones en el orden en que se aprendieron une e+s, es+t, est+</w> y luego l+o y lo+w, y deja ['low', 'est</w>']. No hay ninguna fusión que una esas dos piezas, así que la palabra no queda como un solo token, pero nunca es desconocida: en el peor caso cae a caracteres."
+          }
+        },
+        {
+          "question": {
+            "en": "For a sentiment classifier, why can removing a standard stop-word list hurt accuracy?",
+            "es": "En un clasificador de sentimiento, ¿por qué quitar una lista estándar de palabras vacías puede empeorar la exactitud?"
+          },
+          "options": {
+            "en": [
+              "Stop words make the vocabulary too small",
+              "Lists usually include negations such as 'not' and 'no', so 'not good' and 'good' become the same bag of words",
+              "Stemming no longer works without stop words",
+              "Stop words carry most of the topic information"
+            ],
+            "es": [
+              "Las palabras vacías dejan el vocabulario demasiado pequeño",
+              "Las listas suelen incluir negaciones como 'not' y 'no', así que 'not good' y 'good' quedan como la misma bolsa de palabras",
+              "El stemming deja de funcionar sin palabras vacías",
+              "Las palabras vacías llevan la mayor parte de la información del tema"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In the example, 'the food was not good at all' and 'the food was very good' both reduced to ['food', 'good']. For topic search the same list is harmless, which is why stop-word removal is a per-task decision, not a default.",
+            "es": "En el ejemplo, 'the food was not good at all' y 'the food was very good' quedaron ambas como ['food', 'good']. Para buscar temas la misma lista no hace daño, por eso quitar palabras vacías es una decisión de cada tarea y no algo por defecto."
+          }
+        },
+        {
+          "question": {
+            "en": "In a training corpus the bigram 'green tea' occurs 4 times and 'green' is followed by something 5 times in total. What is the MLE estimate of P(tea | green)?",
+            "es": "En un corpus de entrenamiento el bigrama 'green tea' aparece 4 veces y 'green' va seguido de algo 5 veces en total. ¿Cuál es la estimación MLE de P(tea | green)?"
+          },
+          "options": {
+            "en": [
+              "0.2",
+              "0.8",
+              "4 divided by the number of tokens in the corpus",
+              "1.25"
+            ],
+            "es": [
+              "0,2",
+              "0,8",
+              "4 dividido entre el número de tokens del corpus",
+              "1,25"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "P(tea | green) = count(green, tea) / count(green as a context) = 4 / 5 = 0.8. Dividing by the corpus size would give the joint probability of the pair, not the conditional probability of the next word.",
+            "es": "P(tea | green) = conteo(green, tea) / conteo(green como contexto) = 4 / 5 = 0,8. Dividir entre el tamaño del corpus daría la probabilidad conjunta del par, no la probabilidad condicional de la siguiente palabra."
+          }
+        },
+        {
+          "question": {
+            "en": "A model assigns a uniform probability of 1/40 to every word of a held-out text. What is its perplexity?",
+            "es": "Un modelo asigna una probabilidad uniforme de 1/40 a cada palabra de un texto no visto. ¿Cuál es su perplejidad?"
+          },
+          "options": {
+            "en": [
+              "1/40",
+              "log 40",
+              "40",
+              "It depends on the length of the text"
+            ],
+            "es": [
+              "1/40",
+              "log 40",
+              "40",
+              "Depende de la longitud del texto"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Perplexity = exp(-(1/N) sum log p) = exp(log 40) = 40, whatever N is. That is why perplexity is read as an effective branching factor: this model is as unsure as a fair 40-sided die. The example printed exactly this for V = 40.",
+            "es": "Perplejidad = exp(-(1/N) suma log p) = exp(log 40) = 40, sin importar N. Por eso la perplejidad se lee como un factor de ramificación efectivo: este modelo está tan inseguro como un dado justo de 40 caras. El ejemplo imprimió exactamente esto con V = 40."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does Kneser-Ney give the word 'york' a small backoff probability even though it is frequent in the corpus?",
+            "es": "¿Por qué Kneser-Ney le da a la palabra 'york' una probabilidad de respaldo pequeña aunque sea frecuente en el corpus?"
+          },
+          "options": {
+            "en": [
+              "Because it discounts frequent words more heavily",
+              "Because its backoff uses how many distinct words precede 'york', and it almost always follows 'new'",
+              "Because 'york' is a proper noun",
+              "Because add-one smoothing already counted it"
+            ],
+            "es": [
+              "Porque descuenta más a las palabras frecuentes",
+              "Porque su respaldo usa cuántas palabras distintas preceden a 'york', y casi siempre va después de 'new'",
+              "Porque 'york' es un nombre propio",
+              "Porque el suavizado add-one ya la contó"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The continuation probability asks how likely a word is to appear in a new context. 'york' appeared 4 times but after only 2 distinct words, while 'coffee' appeared 5 times after 4 distinct words, so P_cont(coffee) was almost twice P_cont(york). The discount itself is the same for every seen bigram.",
+            "es": "La probabilidad de continuación pregunta qué tan probable es que una palabra aparezca en un contexto nuevo. 'york' apareció 4 veces pero solo después de 2 palabras distintas, mientras que 'coffee' apareció 5 veces después de 4 palabras distintas, así que P_cont(coffee) fue casi el doble de P_cont(york). El descuento en sí es el mismo para todo bigrama visto."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the Levenshtein distance between 'kitten' and 'sitting' (insertions, deletions and substitutions all cost 1)?",
+            "es": "¿Cuál es la distancia de Levenshtein entre 'kitten' y 'sitting' (inserciones, eliminaciones y sustituciones cuestan 1)?"
+          },
+          "options": {
+            "en": [
+              "2",
+              "3",
+              "4",
+              "7"
+            ],
+            "es": [
+              "2",
+              "3",
+              "4",
+              "7"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "k->s (substitute), e->i (substitute), insert g at the end: three edits, and no two-edit path exists because the strings differ in length by one and in two other positions. The DP table computes this minimum without enumerating paths.",
+            "es": "k->s (sustituir), e->i (sustituir) e insertar g al final: tres ediciones, y no existe un camino de dos porque las cadenas difieren en longitud por uno y en otras dos posiciones. La tabla de programación dinámica calcula este mínimo sin enumerar caminos."
+          }
+        }
+      ]
+    },
+    "nlp-classic": {
+      "minutes": 120,
+      "prerequisites": [
+        "nlp-text"
+      ],
+      "whyItMatters": {
+        "en": "Before reaching for a large language model, most NLP problems in industry are framed as one of two tasks: put a label on a whole text (spam or not, which team should handle this ticket, positive or negative) or put a label on every token (which words are a person, a date, a product; which are verbs). The classic methods for both are small, fast, interpretable and surprisingly strong, and they remain the baselines every new model must beat. This module builds them from scratch on top of the tokenisation and probability tools of the previous module. TF-IDF turns documents into vectors you can search with cosine similarity, the same retrieval idea that later feeds retrieval-augmented generation. Naive Bayes and logistic regression show the generative versus discriminative contrast on text. The evaluation topic is the one that most often separates a working system from a misleading one: confusion matrices, precision and recall per class, macro versus micro averaging and reading the errors. Finally, hidden Markov models with the Viterbi algorithm and BIO tagging introduce sequence labelling, where the best label for a word depends on its neighbours.",
+        "es": "Antes de recurrir a un modelo de lenguaje grande, la mayoría de los problemas de PLN en la industria se plantean como una de dos tareas: ponerle una etiqueta a un texto completo (spam o no, qué equipo debe atender este ticket, positivo o negativo) o ponerle una etiqueta a cada token (qué palabras son una persona, una fecha, un producto; cuáles son verbos). Los métodos clásicos para ambas son pequeños, rápidos, interpretables y sorprendentemente fuertes, y siguen siendo las líneas base que todo modelo nuevo debe superar. Este módulo los construye desde cero sobre las herramientas de tokenización y probabilidad del módulo anterior. TF-IDF convierte documentos en vectores que puedes buscar con la similitud coseno, la misma idea de recuperación que después alimenta la generación aumentada con recuperación. Naive Bayes y la regresión logística muestran el contraste entre modelos generativos y discriminativos con texto. El tema de evaluación es el que más seguido separa un sistema que funciona de uno engañoso: matrices de confusión, precisión y exhaustividad por clase, promedio macro frente a micro y lectura de los errores. Por último, los modelos ocultos de Markov con el algoritmo de Viterbi y el etiquetado BIO introducen el etiquetado de secuencias, donde la mejor etiqueta para una palabra depende de sus vecinas."
+      },
+      "objectives": {
+        "en": [
+          "Represent documents as bag-of-words and TF-IDF vectors, explain what IDF and sublinear term frequency do, and rank documents for a query by cosine similarity.",
+          "Train multinomial naive Bayes with add-one smoothing and logistic regression with SGD on bag-of-words features, inspect their most informative words, and explain why both fail on negation.",
+          "Build a confusion matrix, compute per-class precision, recall and F1 with macro and micro averages, choose a decision threshold, and run a structured error analysis.",
+          "Estimate the transition and emission probabilities of an HMM from tagged sentences and decode the most likely tag sequence with the Viterbi algorithm in log space.",
+          "Convert between entity spans and BIO tags, extract spans robustly, and evaluate an entity tagger with span-level precision, recall and F1 instead of token accuracy."
+        ],
+        "es": [
+          "Representar documentos como vectores de bolsa de palabras y TF-IDF, explicar qué hacen la IDF y la frecuencia de término sublineal, y ordenar documentos para una consulta con la similitud coseno.",
+          "Entrenar naive Bayes multinomial con suavizado add-one y regresión logística con SGD sobre rasgos de bolsa de palabras, revisar sus palabras más informativas y explicar por qué ambos fallan con la negación.",
+          "Construir una matriz de confusión, calcular precisión, exhaustividad y F1 por clase con promedios macro y micro, elegir un umbral de decisión y hacer un análisis de errores estructurado.",
+          "Estimar las probabilidades de transición y de emisión de un HMM a partir de oraciones etiquetadas y decodificar la secuencia de etiquetas más probable con el algoritmo de Viterbi en espacio logarítmico.",
+          "Convertir entre segmentos de entidades y etiquetas BIO, extraer segmentos de forma robusta y evaluar un etiquetador de entidades con precisión, exhaustividad y F1 a nivel de segmento en lugar de exactitud por token."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Tokenisation, smoothing and log probabilities from Text Processing and Language Models",
+          "Logistic regression, gradient descent, precision and recall at the level of Machine Learning",
+          "Python dictionaries, Counter, sorting with keys and nested loops"
+        ],
+        "es": [
+          "Tokenización, suavizado y logaritmos de probabilidades de Procesamiento de texto y modelos de lenguaje",
+          "Regresión logística, descenso por gradiente, precisión y exhaustividad al nivel de Aprendizaje automático",
+          "Diccionarios, Counter, ordenamiento con claves y ciclos anidados en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A bag of words discards order and keeps counts. TF-IDF weights each count by log(N / df), so words that appear everywhere count little; cosine similarity compares direction, so document length does not matter.",
+          "Naive Bayes counts word frequencies per class and multiplies them with a prior (in log space, with smoothing); logistic regression learns weights that directly separate the classes. Both see 'not good' as 'not' plus 'good'.",
+          "Accuracy hides failures on rare classes: report per-class precision, recall and F1, macro-averaged when every class matters. Moving the threshold trades precision for recall, and reading the errors tells you what to fix.",
+          "An HMM tags a sentence by combining P(tag | previous tag) with P(word | tag). Viterbi finds the best of exponentially many tag sequences in O(n T^2) time by keeping, for each position and tag, only the best path ending there.",
+          "BIO tags turn entity spans into per-token labels while keeping adjacent entities apart. Score NER on exact spans: a span counts only if its start, end and type all match, so token accuracy overstates quality."
+        ],
+        "es": [
+          "Una bolsa de palabras descarta el orden y conserva los conteos. TF-IDF pondera cada conteo con log(N / df), así que las palabras que aparecen en todas partes pesan poco; la similitud coseno compara direcciones, así que la longitud del documento no importa.",
+          "Naive Bayes cuenta las frecuencias de las palabras por clase y las multiplica por un prior (en espacio logarítmico, con suavizado); la regresión logística aprende pesos que separan las clases directamente. Ambos ven 'not good' como 'not' más 'good'.",
+          "La exactitud oculta las fallas en clases raras: reporta precisión, exhaustividad y F1 por clase, con promedio macro cuando toda clase importa. Mover el umbral cambia precisión por exhaustividad, y leer los errores te dice qué arreglar.",
+          "Un HMM etiqueta una oración combinando P(etiqueta | etiqueta anterior) con P(palabra | etiqueta). Viterbi encuentra la mejor de una cantidad exponencial de secuencias de etiquetas en tiempo O(n T^2), guardando para cada posición y etiqueta solo el mejor camino que termina ahí.",
+          "Las etiquetas BIO convierten segmentos de entidades en etiquetas por token y mantienen separadas las entidades vecinas. Evalúa el NER con segmentos exactos: un segmento cuenta solo si su inicio, su fin y su tipo coinciden, así que la exactitud por token exagera la calidad."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Computing IDF (or fitting any vectoriser) on the test documents as well as the training ones, which leaks information and inflates the scores.",
+          "Reporting only accuracy on imbalanced data: a classifier that never predicts the rare class can score 95% while being useless for the job.",
+          "Multiplying HMM probabilities along a long sentence instead of adding log probabilities, or forgetting to smooth emissions so an unknown word gives every path probability zero.",
+          "Evaluating an entity tagger by token accuracy, or accepting I- tags without a preceding B- as if the tagger were consistent; partial overlaps are errors under the standard CoNLL metric."
+        ],
+        "es": [
+          "Calcular la IDF (o ajustar cualquier vectorizador) también con los documentos de prueba y no solo con los de entrenamiento, lo que filtra información e infla los puntajes.",
+          "Reportar solo la exactitud con datos desbalanceados: un clasificador que nunca predice la clase rara puede obtener un 95 % siendo inútil para el trabajo.",
+          "Multiplicar las probabilidades del HMM a lo largo de una oración larga en lugar de sumar logaritmos, u olvidar suavizar las emisiones, de modo que una palabra desconocida le da probabilidad cero a todos los caminos.",
+          "Evaluar un etiquetador de entidades por exactitud de tokens, o aceptar etiquetas I- sin una B- previa como si el etiquetador fuera consistente; las coincidencias parciales son errores con la métrica estándar de CoNLL."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the TF-IDF example, add bigram features ('new phone', 'hot oven') to each bag and see how the rankings change for the three queries.",
+          "Core: split the review data of the classification example into 5 folds and report mean and standard deviation of accuracy for naive Bayes and logistic regression; how stable are the numbers?",
+          "Core: add an unknown-word model to the HMM tagger (for example, words ending in -ing are probably VERB, capitalised words NOUN) and tag sentences with new words.",
+          "Stretch: in the NER example, add a 'partial match' metric that gives credit for overlapping spans of the right type, and discuss when it is a fair complement to exact span F1."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de TF-IDF, agrega bigramas como rasgos ('new phone', 'hot oven') a cada bolsa y mira cómo cambian los rankings de las tres consultas.",
+          "Núcleo: divide los datos de reseñas del ejemplo de clasificación en 5 pliegues y reporta la media y la desviación estándar de la exactitud de naive Bayes y de la regresión logística; ¿qué tan estables son los números?",
+          "Núcleo: agrega un modelo para palabras desconocidas al etiquetador HMM (por ejemplo, las palabras que terminan en -ing probablemente son VERB y las que empiezan con mayúscula NOUN) y etiqueta oraciones con palabras nuevas.",
+          "Reto: en el ejemplo de NER, agrega una métrica de «coincidencia parcial» que dé crédito a segmentos que se traslapan y tienen el tipo correcto, y discute cuándo es un complemento justo del F1 de segmentos exactos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does TF-IDF give the word 'the' almost no weight, and why does cosine similarity rank a long document fairly against a short one? What information does a bag of words lose?",
+          "Naive Bayes and logistic regression both scored 4/6 on the test reviews. Explain the 'naive' assumption, the difference between a generative and a discriminative classifier, and why neither handled 'funny and not boring'.",
+          "A spam filter has 99% accuracy but users complain. Which numbers would you compute instead, how would you choose the threshold, and what would you look at in an error analysis?",
+          "Explain why the Viterbi algorithm is correct and fast: what does each trellis cell store, why may it keep only one backpointer, and what is its running time for n words and T tags?"
+        ],
+        "es": [
+          "¿Por qué TF-IDF le da a la palabra 'the' casi ningún peso, y por qué la similitud coseno compara de forma justa un documento largo con uno corto? ¿Qué información pierde una bolsa de palabras?",
+          "Naive Bayes y la regresión logística obtuvieron 4/6 en las reseñas de prueba. Explica la suposición «ingenua», la diferencia entre un clasificador generativo y uno discriminativo, y por qué ninguno resolvió 'funny and not boring'.",
+          "Un filtro de spam tiene 99 % de exactitud, pero los usuarios se quejan. ¿Qué números calcularías en su lugar, cómo elegirías el umbral y qué mirarías en un análisis de errores?",
+          "Explica por qué el algoritmo de Viterbi es correcto y rápido: ¿qué guarda cada celda del enrejado, por qué puede quedarse con un solo puntero hacia atrás y cuál es su tiempo de ejecución para n palabras y T etiquetas?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Bag-of-Words and TF-IDF",
+            "es": "Bolsa de palabras y TF-IDF"
+          },
+          "definition": {
+            "en": "A bag of words represents a document by its word counts, ignoring order. TF-IDF multiplies each term frequency (often 1 + log count) by the inverse document frequency log(N / df), so frequent but uninformative words get low weight. Documents and queries are then compared by cosine similarity.",
+            "es": "Una bolsa de palabras representa un documento con los conteos de sus palabras, sin importar el orden. TF-IDF multiplica cada frecuencia de término (a menudo 1 + log conteo) por la frecuencia inversa de documento log(N / df), así que las palabras frecuentes pero poco informativas reciben poco peso. Después los documentos y las consultas se comparan con la similitud coseno."
+          }
+        },
+        {
+          "term": {
+            "en": "Text Classification",
+            "es": "Clasificación de texto"
+          },
+          "definition": {
+            "en": "Assigning a label to a whole document. Multinomial naive Bayes picks the class maximising log P(c) + sum of log P(w | c), with smoothed word frequencies per class. Logistic regression learns a weight per feature and passes the weighted sum through a sigmoid (or softmax), trained by gradient descent on cross-entropy.",
+            "es": "Asignar una etiqueta a un documento completo. Naive Bayes multinomial elige la clase que maximiza log P(c) + la suma de log P(w | c), con frecuencias de palabras suavizadas por clase. La regresión logística aprende un peso por rasgo y pasa la suma ponderada por una sigmoide (o softmax), y se entrena con descenso por gradiente sobre la entropía cruzada."
+          }
+        },
+        {
+          "term": {
+            "en": "Evaluation and Error Analysis",
+            "es": "Evaluación y análisis de errores"
+          },
+          "definition": {
+            "en": "Measuring a classifier with a confusion matrix and per-class precision (TP / predicted positives), recall (TP / actual positives) and F1 (their harmonic mean), averaged per class (macro) or over all decisions (micro), on held-out data; then reading and grouping the mistakes to decide what to change.",
+            "es": "Medir un clasificador con una matriz de confusión y con la precisión (VP / positivos predichos), la exhaustividad (VP / positivos reales) y el F1 (su media armónica) por clase, promediados por clase (macro) o sobre todas las decisiones (micro), con datos no vistos; y después leer y agrupar los errores para decidir qué cambiar."
+          }
+        },
+        {
+          "term": {
+            "en": "HMMs and Viterbi for POS Tagging",
+            "es": "HMM y Viterbi para etiquetado gramatical"
+          },
+          "definition": {
+            "en": "A hidden Markov model treats part-of-speech tags as hidden states that follow transition probabilities P(tag | previous tag) and emit words with P(word | tag). The Viterbi algorithm uses dynamic programming to find the single most probable tag sequence for a sentence.",
+            "es": "Un modelo oculto de Markov trata las etiquetas gramaticales como estados ocultos que siguen probabilidades de transición P(etiqueta | etiqueta anterior) y emiten palabras con P(palabra | etiqueta). El algoritmo de Viterbi usa programación dinámica para encontrar la secuencia de etiquetas más probable de una oración."
+          }
+        },
+        {
+          "term": {
+            "en": "Named Entity Recognition",
+            "es": "Reconocimiento de entidades nombradas"
+          },
+          "definition": {
+            "en": "Finding spans of text that name people, organisations, locations, dates and similar types. It is usually cast as token tagging with BIO labels (B- begins an entity, I- continues it, O is outside) and evaluated with exact-match span precision, recall and F1.",
+            "es": "Encontrar segmentos de texto que nombran personas, organizaciones, lugares, fechas y tipos similares. Normalmente se plantea como etiquetado de tokens con etiquetas BIO (B- inicia una entidad, I- la continúa, O está fuera) y se evalúa con precisión, exhaustividad y F1 de segmentos con coincidencia exacta."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Speech and Language Processing, 3rd ed. draft (Jurafsky and Martin), chapters 4, 5, 6, 8 and 17",
+            "es": "Speech and Language Processing, borrador de la 3.ª ed. (Jurafsky y Martin), capítulos 4, 5, 6, 8 y 17 (en inglés)"
+          },
+          "url": "https://web.stanford.edu/~jurafsky/slp3/"
+        },
+        {
+          "label": {
+            "en": "Introduction to Information Retrieval (Manning, Raghavan and Schütze), chapter 6: scoring and the vector space model",
+            "es": "Introduction to Information Retrieval (Manning, Raghavan y Schütze), capítulo 6: puntuación y modelo de espacio vectorial (en inglés)"
+          },
+          "url": "https://nlp.stanford.edu/IR-book/html/htmledition/scoring-term-weighting-and-the-vector-space-model-1.html"
+        },
+        {
+          "label": {
+            "en": "scikit-learn user guide: working with text data",
+            "es": "Guía de usuario de scikit-learn: trabajar con datos de texto (en inglés)"
+          },
+          "url": "https://scikit-learn.org/stable/tutorial/text_analytics/working_with_text_data.html"
+        },
+        {
+          "label": {
+            "en": "Introduction to the CoNLL-2003 Shared Task: Language-Independent Named Entity Recognition",
+            "es": "Introduction to the CoNLL-2003 Shared Task: Language-Independent Named Entity Recognition (en inglés)"
+          },
+          "url": "https://aclanthology.org/W03-0419/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In a collection of 1,000 documents, 'goalkeeper' appears in 10 and 'the' in all 1,000. What are their IDF values with idf = ln(N / df)?",
+            "es": "En una colección de 1 000 documentos, 'goalkeeper' aparece en 10 y 'the' en los 1 000. ¿Cuáles son sus valores de IDF con idf = ln(N / df)?"
+          },
+          "options": {
+            "en": [
+              "goalkeeper 4.61, the 0",
+              "goalkeeper 0.01, the 1",
+              "goalkeeper 100, the 1",
+              "Both 6.91, because IDF depends only on N"
+            ],
+            "es": [
+              "goalkeeper 4,61, the 0",
+              "goalkeeper 0,01, the 1",
+              "goalkeeper 100, the 1",
+              "Ambas 6,91, porque la IDF depende solo de N"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "ln(1000 / 10) = ln(100) = 4.61 and ln(1000 / 1000) = ln(1) = 0. A word in every document cannot tell documents apart, so TF-IDF gives it zero weight. 100 is N / df before taking the logarithm.",
+            "es": "ln(1000 / 10) = ln(100) = 4,61 y ln(1000 / 1000) = ln(1) = 0. Una palabra que está en todos los documentos no sirve para distinguirlos, así que TF-IDF le da peso cero. 100 es N / df antes de tomar el logaritmo."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a multinomial naive Bayes classifier need smoothing such as add-one?",
+            "es": "¿Por qué un clasificador naive Bayes multinomial necesita un suavizado como add-one?"
+          },
+          "options": {
+            "en": [
+              "To make training faster",
+              "Without it, a word never seen with a class gives P(w | c) = 0 and rules that class out whatever the other words say",
+              "To normalise document length",
+              "Because the prior P(c) is unknown"
+            ],
+            "es": [
+              "Para que el entrenamiento sea más rápido",
+              "Sin él, una palabra nunca vista con una clase da P(w | c) = 0 y descarta esa clase sin importar lo que digan las otras palabras",
+              "Para normalizar la longitud del documento",
+              "Porque el prior P(c) es desconocido"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The class score is a product (a sum of logs) over the words, so a single zero factor makes it zero (log of minus infinity). In the example 'boring' appears in a positive review only as 'not boring'; without smoothing, other words seen only in negative reviews would veto the positive class entirely.",
+            "es": "El puntaje de la clase es un producto (una suma de logaritmos) sobre las palabras, así que un solo factor cero lo vuelve cero (logaritmo de menos infinito). En el ejemplo 'boring' aparece en una reseña positiva solo como 'not boring'; sin suavizado, otras palabras vistas solo en reseñas negativas vetarían por completo la clase positiva."
+          }
+        },
+        {
+          "question": {
+            "en": "A classifier finds 3 of the 5 urgent emails and flags 2 normal emails as urgent. What are its precision and recall for 'urgent'?",
+            "es": "Un clasificador encuentra 3 de los 5 correos urgentes y marca 2 correos normales como urgentes. ¿Cuáles son su precisión y su exhaustividad para 'urgente'?"
+          },
+          "options": {
+            "en": [
+              "Precision 0.6, recall 0.6",
+              "Precision 0.6, recall 0.4",
+              "Precision 0.4, recall 0.6",
+              "Precision 1.0, recall 0.6"
+            ],
+            "es": [
+              "Precisión 0,6, exhaustividad 0,6",
+              "Precisión 0,6, exhaustividad 0,4",
+              "Precisión 0,4, exhaustividad 0,6",
+              "Precisión 1,0, exhaustividad 0,6"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "TP = 3, FP = 2, FN = 2. Precision = 3 / (3 + 2) = 0.6 and recall = 3 / (3 + 2) = 0.6, so F1 is also 0.6. The two only coincide here because FP happens to equal FN.",
+            "es": "VP = 3, FP = 2, FN = 2. Precisión = 3 / (3 + 2) = 0,6 y exhaustividad = 3 / (3 + 2) = 0,6, así que el F1 también es 0,6. Las dos solo coinciden aquí porque FP resulta igual a FN."
+          }
+        },
+        {
+          "question": {
+            "en": "When is macro-averaged F1 a better summary than micro-averaged F1?",
+            "es": "¿Cuándo es el F1 con promedio macro un mejor resumen que el F1 con promedio micro?"
+          },
+          "options": {
+            "en": [
+              "When all classes have the same number of examples",
+              "When rare classes matter as much as frequent ones, since every class gets equal weight",
+              "When the task has only two classes",
+              "Never, micro is always more accurate"
+            ],
+            "es": [
+              "Cuando todas las clases tienen el mismo número de ejemplos",
+              "Cuando las clases raras importan tanto como las frecuentes, porque cada clase recibe el mismo peso",
+              "Cuando la tarea tiene solo dos clases",
+              "Nunca, el micro siempre es más exacto"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Micro-F1 pools all decisions, so frequent classes dominate (for single-label tasks it equals accuracy, 0.750 in the example). Macro-F1 averages per-class F1, so failing on a small class drags it down, which is what you want when that class matters.",
+            "es": "El F1 micro junta todas las decisiones, así que dominan las clases frecuentes (en tareas de una sola etiqueta es igual a la exactitud, 0,750 en el ejemplo). El F1 macro promedia el F1 por clase, así que fallar en una clase pequeña lo baja, que es lo que quieres cuando esa clase importa."
+          }
+        },
+        {
+          "question": {
+            "en": "In the Viterbi trellis, what does each cell (position i, tag t) store?",
+            "es": "En el enrejado de Viterbi, ¿qué guarda cada celda (posición i, etiqueta t)?"
+          },
+          "options": {
+            "en": [
+              "The total probability of all tag sequences ending in t at i",
+              "The probability of the best tag sequence for words 1..i that ends in tag t, plus a backpointer to the previous tag on that path",
+              "P(t | word i) from the emission table",
+              "The number of times t appeared at position i in training"
+            ],
+            "es": [
+              "La probabilidad total de todas las secuencias de etiquetas que terminan en t en i",
+              "La probabilidad de la mejor secuencia de etiquetas para las palabras 1..i que termina en la etiqueta t, más un puntero a la etiqueta anterior de ese camino",
+              "P(t | palabra i) de la tabla de emisiones",
+              "El número de veces que t apareció en la posición i durante el entrenamiento"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Viterbi keeps the maximum over previous tags; the forward algorithm keeps the sum (option one) and answers a different question, the probability of the sentence. Because the HMM's future depends only on the current tag, the best path through (i, t) must extend the best path to (i, t), so one backpointer suffices.",
+            "es": "Viterbi guarda el máximo sobre las etiquetas anteriores; el algoritmo forward guarda la suma (la primera opción) y responde otra pregunta, la probabilidad de la oración. Como el futuro del HMM depende solo de la etiqueta actual, el mejor camino que pasa por (i, t) debe extender el mejor camino hasta (i, t), así que basta un puntero hacia atrás."
+          }
+        },
+        {
+          "question": {
+            "en": "Gold entities: [Ada Lovelace](PER), [London](LOC). A tagger predicts [Ada](PER), [London](LOC). What is the span-level F1?",
+            "es": "Entidades de referencia: [Ada Lovelace](PER), [London](LOC). Un etiquetador predice [Ada](PER), [London](LOC). ¿Cuál es el F1 a nivel de segmento?"
+          },
+          "options": {
+            "en": [
+              "1.0, because both entities were found",
+              "0.5: one of two predicted spans is exactly right and one of two gold spans is found",
+              "0.75, giving half credit for 'Ada'",
+              "0.0, because one span is wrong"
+            ],
+            "es": [
+              "1,0, porque se encontraron ambas entidades",
+              "0,5: uno de los dos segmentos predichos es exactamente correcto y se encuentra uno de los dos segmentos de referencia",
+              "0,75, dando medio crédito por 'Ada'",
+              "0,0, porque un segmento está mal"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Exact matching gives precision 1/2 and recall 1/2, so F1 = 0.5. 'Ada' alone has the wrong end boundary, so it is both a false positive and a false negative. Token-level accuracy would look much better, which is why CoNLL-style span F1 is the standard.",
+            "es": "La coincidencia exacta da precisión 1/2 y exhaustividad 1/2, así que F1 = 0,5. 'Ada' sola tiene mal el límite final, así que es a la vez un falso positivo y un falso negativo. La exactitud por token se vería mucho mejor, y por eso el F1 de segmentos al estilo CoNLL es el estándar."
+          }
+        }
+      ]
+    },
+    "nlp-embeddings": {
+      "minutes": 125,
+      "prerequisites": [
+        "nlp-classic"
+      ],
+      "whyItMatters": {
+        "en": "The previous module treated every word as its own dimension: 'puppy' and 'dog' were as unrelated as 'puppy' and 'invoice'. That is why bag-of-words models need so much data and fail on paraphrases. The fix that changed NLP was to represent each word by a dense vector learned from the contexts it appears in, so that words used alike end up close together. This module rebuilds that story step by step: co-occurrence counts and PPMI make the distributional hypothesis concrete; word2vec's skip-gram with negative sampling learns dense vectors by gradient descent, and you train one yourself; the geometry of those vectors explains famous analogies and, just as importantly, shows how social biases in text become measurable directions in the space. Then come models that read sequences: why a single vector cannot hold a whole sentence for translation, and how attention, which you already built in Deep Learning, was first used to let a decoder look back at the source. The module ends with BERT, where one word gets a different vector in every context, trained by filling in masked words and adapted to tasks by fine-tuning, the direct ancestor of how modern models are used.",
+        "es": "El módulo anterior trató cada palabra como su propia dimensión: 'puppy' y 'dog' quedaban tan desconectadas como 'puppy' e 'invoice'. Por eso los modelos de bolsa de palabras necesitan tantos datos y fallan con las paráfrasis. La solución que cambió el PLN fue representar cada palabra con un vector denso aprendido de los contextos en los que aparece, de modo que las palabras que se usan parecido terminan cerca. Este módulo reconstruye esa historia paso a paso: los conteos de coocurrencia y PPMI vuelven concreta la hipótesis distribucional; el skip-gram con muestreo negativo de word2vec aprende vectores densos con descenso por gradiente, y tú entrenas uno; la geometría de esos vectores explica las analogías famosas y, igual de importante, muestra cómo los sesgos sociales del texto se convierten en direcciones medibles del espacio. Después vienen los modelos que leen secuencias: por qué un solo vector no alcanza para guardar toda una oración al traducir, y cómo la atención, que ya construiste en Aprendizaje profundo, se usó por primera vez para que un decodificador mirara hacia atrás a la oración de origen. El módulo termina con BERT, donde una palabra recibe un vector distinto en cada contexto, entrenado llenando palabras enmascaradas y adaptado a tareas con ajuste fino, el antecesor directo de cómo se usan los modelos modernos."
+      },
+      "objectives": {
+        "en": [
+          "Build a word-context co-occurrence matrix, reweight it with positive pointwise mutual information, and compare words by cosine similarity.",
+          "Implement skip-gram with negative sampling, explain its loss and gradients and the unigram^0.75 noise distribution, and train it on a small corpus.",
+          "Solve analogies with vector offsets (3CosAdd), define a bias direction from word pairs, measure associations with projections and WEAT-style scores, and explain the limits of debiasing.",
+          "Explain the fixed-vector bottleneck of an RNN encoder-decoder and compute attention weights and context vectors that align output words with input words.",
+          "Describe WordPiece tokenisation, the masked-language-model recipe (15% with 80/10/10), why bidirectional context helps, what a contextual embedding is and what fine-tuning adds."
+        ],
+        "es": [
+          "Construir una matriz de coocurrencia palabra-contexto, reponderarla con información mutua puntual positiva y comparar palabras con la similitud coseno.",
+          "Implementar skip-gram con muestreo negativo, explicar su pérdida, sus gradientes y la distribución de ruido unigrama^0,75, y entrenarlo con un corpus pequeño.",
+          "Resolver analogías con desplazamientos de vectores (3CosAdd), definir una dirección de sesgo a partir de pares de palabras, medir asociaciones con proyecciones y puntajes al estilo WEAT, y explicar los límites de quitar sesgos.",
+          "Explicar el cuello de botella del vector fijo en un codificador-decodificador RNN y calcular pesos de atención y vectores de contexto que alinean las palabras de salida con las de entrada.",
+          "Describir la tokenización WordPiece, la receta del modelo de lenguaje enmascarado (15 % con 80/10/10), por qué ayuda el contexto bidireccional, qué es un embedding contextual y qué agrega el ajuste fino."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Bag-of-words vectors, cosine similarity and evaluation from Classic NLP",
+          "Gradient descent, the sigmoid and cross-entropy, RNNs and attention from Deep Learning",
+          "Vectors, dot products and projections from Linear Algebra"
+        ],
+        "es": [
+          "Vectores de bolsa de palabras, similitud coseno y evaluación de PLN clásico",
+          "Descenso por gradiente, la sigmoide y la entropía cruzada, las RNN y la atención de Aprendizaje profundo",
+          "Vectores, productos punto y proyecciones de Álgebra lineal"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Words that occur in similar contexts have similar meanings. PPMI = max(0, log2 P(w,c) / (P(w) P(c))) removes the dominance of frequent contexts like 'the', but the vectors stay long and sparse.",
+          "Skip-gram with negative sampling learns dense vectors by making sigma(u_context . v_word) high for real pairs and low for k random noise words drawn from unigram^0.75. It implicitly factorises a shifted PMI matrix.",
+          "Embedding offsets encode relations (king - man + woman lands near queen), but analogy tests exclude the input words and are fragile. The same geometry encodes stereotypes; projections and association tests measure them, and removing a direction does not remove all bias.",
+          "An RNN encoder squeezes a sentence into one vector, and early words fade from it. Attention lets every decoder step take a weighted average of all encoder states, which solved long-sentence translation and gives soft alignments.",
+          "BERT gives each token a vector that depends on the whole sentence, learned by predicting masked tokens from both sides. Fine-tuning adds a tiny task head and updates the pretrained weights on labelled data."
+        ],
+        "es": [
+          "Las palabras que aparecen en contextos parecidos tienen significados parecidos. PPMI = max(0, log2 P(w,c) / (P(w) P(c))) quita el dominio de contextos frecuentes como 'the', pero los vectores siguen siendo largos y dispersos.",
+          "Skip-gram con muestreo negativo aprende vectores densos haciendo que sigma(u_contexto . v_palabra) sea alta para los pares reales y baja para k palabras de ruido elegidas al azar según unigrama^0,75. De forma implícita factoriza una matriz de PMI desplazada.",
+          "Los desplazamientos entre embeddings codifican relaciones (king - man + woman cae cerca de queen), pero las pruebas de analogías excluyen las palabras de entrada y son frágiles. La misma geometría codifica estereotipos; las proyecciones y las pruebas de asociación los miden, y quitar una dirección no elimina todo el sesgo.",
+          "Un codificador RNN comprime una oración en un solo vector, y las primeras palabras se desvanecen en él. La atención permite que cada paso del decodificador tome un promedio ponderado de todos los estados del codificador, lo que resolvió la traducción de oraciones largas y da alineamientos suaves.",
+          "BERT le da a cada token un vector que depende de toda la oración, aprendido prediciendo tokens enmascarados desde ambos lados. El ajuste fino agrega una cabeza diminuta para la tarea y actualiza los pesos preentrenados con datos etiquetados."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Trusting nearest neighbours or analogies from embeddings trained on a tiny corpus: with little data the results change with the random seed.",
+          "Reporting analogy accuracy without saying that the input words were excluded from the candidates, which usually decides whether the 'famous' answers appear.",
+          "Assuming a debiased embedding is fair because its projection on one gender direction is zero, without testing clustering or the downstream task.",
+          "Comparing static word vectors across contexts as if one vector per word could capture polysemy ('bank' of a river and a bank for money), or masking 100% of the selected tokens with [MASK] when reproducing BERT pretraining."
+        ],
+        "es": [
+          "Confiar en los vecinos más cercanos o en las analogías de embeddings entrenados con un corpus diminuto: con pocos datos los resultados cambian con la semilla aleatoria.",
+          "Reportar la exactitud en analogías sin decir que las palabras de entrada se excluyeron de los candidatos, lo que normalmente decide si aparecen las respuestas «famosas».",
+          "Suponer que un embedding sin sesgo es justo porque su proyección sobre una dirección de género es cero, sin revisar los agrupamientos ni la tarea final.",
+          "Comparar vectores estáticos de palabras entre contextos como si un solo vector por palabra pudiera capturar la polisemia ('bank' de un río y un banco de dinero), o reemplazar con [MASK] el 100 % de los tokens elegidos al reproducir el preentrenamiento de BERT."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the PPMI example, change the window from 2 to 1 and to 4 and describe how the nearest neighbours of 'water' and 'chases' change (narrow windows favour syntactic similarity).",
+          "Core: train the word2vec example with three different seeds and print cos(king, queen) and cos(cat, dog) for each; how much do they vary, and what does that say about small-data embeddings?",
+          "Core: in the bias example, compute the bias direction from just one pair (he, she) and compare the occupation projections with the four-pair direction.",
+          "Stretch: in the seq2seq example, translate a five-word sentence with two adjective-noun swaps and print the attention matrix; then add a source word with no translation and see where its attention goes."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de PPMI, cambia la ventana de 2 a 1 y a 4 y describe cómo cambian los vecinos más cercanos de 'water' y 'chases' (las ventanas estrechas favorecen la similitud sintáctica).",
+          "Núcleo: entrena el ejemplo de word2vec con tres semillas distintas e imprime cos(king, queen) y cos(cat, dog) para cada una; ¿cuánto varían y qué dice eso de los embeddings con pocos datos?",
+          "Núcleo: en el ejemplo de sesgo, calcula la dirección de sesgo con un solo par (he, she) y compara las proyecciones de las ocupaciones con la dirección de cuatro pares.",
+          "Reto: en el ejemplo de seq2seq, traduce una oración de cinco palabras con dos inversiones adjetivo-sustantivo e imprime la matriz de atención; luego agrega una palabra de origen sin traducción y mira a dónde va su atención."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Explain the distributional hypothesis and why PPMI vectors make 'cat' and 'milk' less similar than raw count vectors do. Why are PPMI vectors still impractical for large vocabularies?",
+          "Write the skip-gram negative-sampling loss for one (word, context) pair with k negatives, and explain what each term pushes the vectors to do and why negatives are drawn from unigram^0.75.",
+          "An embedding answers 'man is to doctor as woman is to nurse'. Give two different explanations for this result, one about the data and one about how the analogy was computed, and say how you would measure the bias properly.",
+          "Compare a fixed-vector RNN encoder-decoder, the same model with attention, and BERT: what does each give the decoder or classifier to work with, and which problem does each step solve?"
+        ],
+        "es": [
+          "Explica la hipótesis distribucional y por qué los vectores PPMI hacen que 'cat' y 'milk' sean menos parecidas que con vectores de conteos crudos. ¿Por qué los vectores PPMI siguen siendo poco prácticos con vocabularios grandes?",
+          "Escribe la pérdida de skip-gram con muestreo negativo para un par (palabra, contexto) con k negativos, y explica qué empuja a hacer cada término a los vectores y por qué los negativos se eligen según unigrama^0,75.",
+          "Un embedding responde «man es a doctor como woman es a nurse». Da dos explicaciones distintas de este resultado, una sobre los datos y otra sobre cómo se calculó la analogía, y di cómo medirías el sesgo como se debe.",
+          "Compara un codificador-decodificador RNN de vector fijo, el mismo modelo con atención y BERT: ¿qué le da cada uno al decodificador o al clasificador para trabajar y qué problema resuelve cada paso?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Distributional Semantics and PPMI",
+            "es": "Semántica distribucional y PPMI"
+          },
+          "definition": {
+            "en": "The idea that a word's meaning is reflected in the contexts it occurs in. Words are represented by rows of a word-context co-occurrence matrix, usually reweighted by positive pointwise mutual information, PPMI = max(0, log2 P(w,c) / (P(w) P(c))), and compared by cosine similarity.",
+            "es": "La idea de que el significado de una palabra se refleja en los contextos en que aparece. Las palabras se representan con filas de una matriz de coocurrencia palabra-contexto, normalmente reponderada con la información mutua puntual positiva, PPMI = max(0, log2 P(w,c) / (P(w) P(c))), y se comparan con la similitud coseno."
+          }
+        },
+        {
+          "term": {
+            "en": "Word2vec and Negative Sampling",
+            "es": "Word2vec y muestreo negativo"
+          },
+          "definition": {
+            "en": "Word2vec learns a dense vector per word. Skip-gram predicts the words around each word; negative sampling replaces the full softmax with a binary task, raising sigma(u_c . v_w) for observed pairs and lowering it for k noise words sampled from the unigram distribution raised to 0.75.",
+            "es": "Word2vec aprende un vector denso por palabra. Skip-gram predice las palabras alrededor de cada palabra; el muestreo negativo reemplaza la softmax completa por una tarea binaria que sube sigma(u_c . v_w) para los pares observados y la baja para k palabras de ruido muestreadas de la distribución unigrama elevada a 0,75."
+          }
+        },
+        {
+          "term": {
+            "en": "Embedding Geometry and Bias",
+            "es": "Geometría de los embeddings y sesgo"
+          },
+          "definition": {
+            "en": "Relations between words appear as directions in embedding space, so analogies can be solved by vector arithmetic (b - a + c). The same geometry absorbs social biases from the training text, which can be measured by projecting words on a bias direction or with association tests such as WEAT.",
+            "es": "Las relaciones entre palabras aparecen como direcciones del espacio de embeddings, así que las analogías se pueden resolver con aritmética de vectores (b - a + c). La misma geometría absorbe los sesgos sociales del texto de entrenamiento, que se pueden medir proyectando palabras sobre una dirección de sesgo o con pruebas de asociación como WEAT."
+          }
+        },
+        {
+          "term": {
+            "en": "Sequence-to-Sequence Models and Attention",
+            "es": "Modelos secuencia a secuencia y atención"
+          },
+          "definition": {
+            "en": "An encoder reads the input sequence into hidden states and a decoder generates the output one token at a time. Without attention the decoder sees only the encoder's final vector; with attention each decoder step scores every encoder state, softmaxes the scores and reads their weighted average (the context vector).",
+            "es": "Un codificador lee la secuencia de entrada en estados ocultos y un decodificador genera la salida un token a la vez. Sin atención, el decodificador solo ve el vector final del codificador; con atención, cada paso del decodificador puntúa todos los estados del codificador, aplica softmax a los puntajes y lee su promedio ponderado (el vector de contexto)."
+          }
+        },
+        {
+          "term": {
+            "en": "Contextual Embeddings and BERT",
+            "es": "Embeddings contextuales y BERT"
+          },
+          "definition": {
+            "en": "Contextual embeddings assign each token occurrence a vector computed from the whole sentence. BERT is a transformer encoder pretrained to recover masked WordPiece tokens using context on both sides; it is adapted to a task by adding a small output layer and fine-tuning all weights.",
+            "es": "Los embeddings contextuales asignan a cada aparición de un token un vector calculado a partir de toda la oración. BERT es un codificador transformer preentrenado para recuperar tokens WordPiece enmascarados usando el contexto de ambos lados; se adapta a una tarea agregando una capa de salida pequeña y ajustando todos sus pesos."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Speech and Language Processing, 3rd ed. draft (Jurafsky and Martin), chapter 6 (vector semantics) and chapter 11 (masked language models)",
+            "es": "Speech and Language Processing, borrador de la 3.ª ed. (Jurafsky y Martin), capítulos 6 (semántica vectorial) y 11 (modelos de lenguaje enmascarados) (en inglés)"
+          },
+          "url": "https://web.stanford.edu/~jurafsky/slp3/"
+        },
+        {
+          "label": {
+            "en": "Distributed Representations of Words and Phrases and their Compositionality (Mikolov et al., 2013)",
+            "es": "Distributed Representations of Words and Phrases and their Compositionality (Mikolov et al., 2013) (en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1310.4546"
+        },
+        {
+          "label": {
+            "en": "Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings (Bolukbasi et al., 2016)",
+            "es": "Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings (Bolukbasi et al., 2016) (en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1607.06520"
+        },
+        {
+          "label": {
+            "en": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding (Devlin et al., 2019)",
+            "es": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding (Devlin et al., 2019) (en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1810.04805"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Why do raw co-occurrence counts make almost every pair of nouns look similar, and what does PPMI change?",
+            "es": "¿Por qué los conteos crudos de coocurrencia hacen que casi cualquier par de sustantivos parezca similar, y qué cambia PPMI?"
+          },
+          "options": {
+            "en": [
+              "Counts are too small; PPMI multiplies them",
+              "Frequent contexts such as 'the' dominate every vector; PPMI keeps only contexts that co-occur more than chance predicts",
+              "Counts ignore word order; PPMI restores it",
+              "Counts are symmetric; PPMI makes them asymmetric"
+            ],
+            "es": [
+              "Los conteos son muy pequeños; PPMI los multiplica",
+              "Los contextos frecuentes como 'the' dominan todos los vectores; PPMI conserva solo los contextos que coocurren más de lo que predice el azar",
+              "Los conteos ignoran el orden; PPMI lo recupera",
+              "Los conteos son simétricos; PPMI los vuelve asimétricos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "PMI compares P(w, c) with P(w) P(c), the rate expected if they were independent, so a context that co-occurs with everything gets little weight. In the example cos(cat, milk) fell from 0.343 with counts to 0.096 with PPMI, while true neighbours like kitten stayed close.",
+            "es": "PMI compara P(w, c) con P(w) P(c), la tasa esperada si fueran independientes, así que un contexto que coocurre con todo recibe poco peso. En el ejemplo cos(cat, milk) bajó de 0,343 con conteos a 0,096 con PPMI, mientras que los vecinos verdaderos como kitten siguieron cerca."
+          }
+        },
+        {
+          "question": {
+            "en": "In skip-gram with negative sampling, what does the model do for each observed (word, context) pair?",
+            "es": "En skip-gram con muestreo negativo, ¿qué hace el modelo con cada par observado (palabra, contexto)?"
+          },
+          "options": {
+            "en": [
+              "Computes a softmax over the whole vocabulary",
+              "Raises sigma(u_context . v_word) and lowers sigma(u_noise . v_word) for k sampled noise words",
+              "Counts the pair in a co-occurrence matrix",
+              "Predicts the word's part of speech"
+            ],
+            "es": [
+              "Calcula una softmax sobre todo el vocabulario",
+              "Sube sigma(u_contexto . v_palabra) y baja sigma(u_ruido . v_palabra) para k palabras de ruido muestreadas",
+              "Cuenta el par en una matriz de coocurrencia",
+              "Predice la categoría gramatical de la palabra"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Negative sampling turns 'which of 100,000 words is the context?' into k + 1 binary questions, which costs O(k) instead of O(V) per pair. The full softmax is what it avoids; counting is what PPMI does.",
+            "es": "El muestreo negativo convierte «¿cuál de 100 000 palabras es el contexto?» en k + 1 preguntas binarias, lo que cuesta O(k) en lugar de O(V) por par. La softmax completa es justo lo que evita; contar es lo que hace PPMI."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are negative samples drawn from the unigram distribution raised to the power 0.75 rather than from raw frequencies?",
+            "es": "¿Por qué las muestras negativas se toman de la distribución unigrama elevada a 0,75 en lugar de las frecuencias crudas?"
+          },
+          "options": {
+            "en": [
+              "It makes sampling faster",
+              "It flattens the distribution, so very frequent words like 'the' are sampled less and rarer words more, which gave better vectors",
+              "It guarantees that the true context is never sampled",
+              "It normalises vector lengths"
+            ],
+            "es": [
+              "Hace más rápido el muestreo",
+              "Aplana la distribución, de modo que palabras muy frecuentes como 'the' se muestrean menos y las raras más, lo que dio mejores vectores",
+              "Garantiza que nunca se muestree el contexto verdadero",
+              "Normaliza la longitud de los vectores"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In the example 'the' had 25% of the tokens but only 17.1% of the negative-sampling mass, while 'fish' rose from 2.8% to 3.3%. The exponent was chosen empirically by Mikolov et al.; the true context can still be drawn as a negative occasionally.",
+            "es": "En el ejemplo 'the' tenía 25 % de los tokens pero solo 17,1 % de la masa del muestreo negativo, mientras que 'fish' subió de 2,8 % a 3,3 %. El exponente lo eligieron Mikolov et al. de forma empírica; el contexto verdadero todavía puede salir como negativo de vez en cuando."
+          }
+        },
+        {
+          "question": {
+            "en": "When solving 'man : king :: woman : ?' with 3CosAdd, why are 'man', 'king' and 'woman' excluded from the candidates?",
+            "es": "Al resolver «man : king :: woman : ?» con 3CosAdd, ¿por qué se excluyen 'man', 'king' y 'woman' de los candidatos?"
+          },
+          "options": {
+            "en": [
+              "Because they are stop words",
+              "Because the target vector king - man + woman is usually closest to one of the inputs (often 'king'), so without exclusion the analogy would mostly return an input word",
+              "Because their vectors are normalised",
+              "To make the search faster"
+            ],
+            "es": [
+              "Porque son palabras vacías",
+              "Porque el vector objetivo king - man + woman suele estar más cerca de una de las entradas (a menudo 'king'), así que sin excluirlas la analogía devolvería casi siempre una palabra de entrada",
+              "Porque sus vectores están normalizados",
+              "Para que la búsqueda sea más rápida"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With real embeddings the offset woman - man is small compared with the king vector, so king itself is the nearest point. The exclusion is a standard, rarely mentioned part of the benchmark; in the example 'he : she :: doctor : ?' returned 'she' when inputs were not excluded.",
+            "es": "Con embeddings reales el desplazamiento woman - man es pequeño comparado con el vector de king, así que king es el punto más cercano. La exclusión es una parte estándar, rara vez mencionada, de la prueba; en el ejemplo, 'he : she :: doctor : ?' devolvió 'she' cuando no se excluían las entradas."
+          }
+        },
+        {
+          "question": {
+            "en": "What problem of the basic RNN encoder-decoder does attention solve?",
+            "es": "¿Qué problema del codificador-decodificador RNN básico resuelve la atención?"
+          },
+          "options": {
+            "en": [
+              "RNNs cannot be trained with gradient descent",
+              "The whole source sentence must pass through one fixed-size vector, so information about early or distant words is lost on long sentences",
+              "The decoder cannot produce words in a different language",
+              "The vocabulary is too large for a softmax"
+            ],
+            "es": [
+              "Las RNN no se pueden entrenar con descenso por gradiente",
+              "Toda la oración de origen debe pasar por un solo vector de tamaño fijo, así que la información de las palabras iniciales o lejanas se pierde en oraciones largas",
+              "El decodificador no puede producir palabras en otro idioma",
+              "El vocabulario es demasiado grande para una softmax"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In the example the final states of 'the cat ...' and 'the dog ...' became almost identical after a few more words. Attention gives the decoder direct access to every encoder state at every step, and the weights double as a soft alignment ('gato' attends to 'cat').",
+            "es": "En el ejemplo, los estados finales de 'the cat ...' y 'the dog ...' quedaron casi idénticos tras unas palabras más. La atención le da al decodificador acceso directo a cada estado del codificador en cada paso, y los pesos sirven además como alineamiento suave ('gato' atiende a 'cat')."
+          }
+        },
+        {
+          "question": {
+            "en": "In BERT's masked-language-model pretraining, a token chosen for prediction is replaced by [MASK] only 80% of the time. Why?",
+            "es": "En el preentrenamiento de BERT como modelo de lenguaje enmascarado, un token elegido para predecir se reemplaza por [MASK] solo el 80 % de las veces. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "To make training faster",
+              "[MASK] never appears when the model is fine-tuned or used, so 10% random and 10% unchanged tokens force it to build good representations of every input token",
+              "Because 80% is the optimal dropout rate",
+              "To keep the sequence length fixed"
+            ],
+            "es": [
+              "Para que el entrenamiento sea más rápido",
+              "[MASK] nunca aparece cuando el modelo se ajusta o se usa, así que el 10 % aleatorio y el 10 % sin cambio lo obligan a construir buenas representaciones de cada token de entrada",
+              "Porque 80 % es la tasa óptima de dropout",
+              "Para mantener fija la longitud de la secuencia"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If every prediction target were [MASK], the model could learn to care about real tokens only at masked positions. Mixing in random and unchanged tokens means any position might need to be reconstructed. In the example 'the' at position 11 was chosen but left unchanged, yet still appears in the labels.",
+            "es": "Si cada objetivo de predicción fuera [MASK], el modelo podría aprender a preocuparse por los tokens reales solo en las posiciones enmascaradas. Mezclar tokens aleatorios y sin cambio significa que cualquier posición podría tener que reconstruirse. En el ejemplo, 'the' en la posición 11 se eligió pero quedó sin cambio, y aun así aparece en las etiquetas."
+          }
+        }
+      ]
+    },
+    "nlp-llms": {
+      "minutes": 115,
+      "prerequisites": [
+        "nlp-embeddings"
+      ],
+      "whyItMatters": {
+        "en": "You now know what is inside a large language model: subword tokens, a transformer trained on next-token prediction, contextual embeddings. Most engineers, though, meet LLMs from the outside, through an API, and the decisions that matter there are different. How should the next token be chosen, and why does the same prompt give a different answer each time? Why do a few examples in a prompt change the answer, and why does their order matter? How do you make a model answer from your documents instead of its memory, and cite them? How do you know whether the output is any good, when BLEU rewards a negated sentence and an LLM judge prefers whichever answer it reads first? And what does alignment with human preferences actually optimise, and what can go wrong? This module answers those questions without a real LLM, deliberately: every mechanism is reduced to a fixed toy distribution, a simulated classifier with documented biases, a BM25 retriever or a reward model fitted to twelve preferences, so that every number can be checked by hand and nothing pretends to be more capable than it is. The habits you build here (decode deliberately, ground and cite, measure honestly, distrust proxies) transfer directly to working with any production model.",
+        "es": "Ya sabes qué hay dentro de un modelo de lenguaje grande: tokens de subpalabras, un transformer entrenado para predecir el siguiente token, embeddings contextuales. Pero la mayoría de los ingenieros conocen los LLM desde afuera, a través de una API, y ahí las decisiones que importan son otras. ¿Cómo se debe elegir el siguiente token y por qué el mismo prompt da una respuesta distinta cada vez? ¿Por qué unos cuantos ejemplos en un prompt cambian la respuesta y por qué importa su orden? ¿Cómo haces que un modelo responda a partir de tus documentos en lugar de su memoria, y que los cite? ¿Cómo sabes si la salida sirve, cuando BLEU premia una oración negada y un LLM juez prefiere la respuesta que lee primero? ¿Y qué optimiza en realidad el alineamiento con las preferencias humanas, y qué puede salir mal? Este módulo responde esas preguntas sin un LLM real, a propósito: cada mecanismo se reduce a una distribución de juguete fija, un clasificador simulado con sesgos documentados, un recuperador BM25 o un modelo de recompensa ajustado con doce preferencias, de modo que cada número se pueda comprobar a mano y nada aparente ser más capaz de lo que es. Los hábitos que construyes aquí (decodificar con intención, fundamentar y citar, medir con honestidad, desconfiar de los indicadores sustitutos) se trasladan directamente a trabajar con cualquier modelo en producción."
+      },
+      "objectives": {
+        "en": [
+          "Implement greedy decoding, beam search, temperature, top-k and nucleus sampling on a fixed distribution, and choose a strategy for translation, code, chat or creative writing.",
+          "Write zero-shot, few-shot and chain-of-thought prompts, estimate their token cost, and explain majority-label and recency bias in in-context learning and how contextual calibration and self-consistency counter them.",
+          "Build a retrieval-augmented generation pipeline: chunk documents, score them with BM25, assemble a grounded prompt with numbered sources, cite answers and abstain when retrieval finds nothing.",
+          "Evaluate generated text with exact match, token F1, BLEU and ROUGE-L, explain their failure modes, measure human agreement with Cohen's kappa and test an LLM judge for position bias.",
+          "Explain instruction tuning, reward modelling from preference pairs and KL-regularised RLHF, recognise reward hacking, and describe hallucination and multilingual gaps as measurable limitations."
+        ],
+        "es": [
+          "Implementar la decodificación voraz, la búsqueda en haz, la temperatura y el muestreo top-k y de núcleo sobre una distribución fija, y elegir una estrategia para traducción, código, chat o escritura creativa.",
+          "Escribir prompts zero-shot, few-shot y de cadena de razonamiento, estimar su costo en tokens, y explicar el sesgo de etiqueta mayoritaria y de recencia del aprendizaje en contexto y cómo los contrarrestan la calibración contextual y la autoconsistencia.",
+          "Construir una canalización de generación aumentada con recuperación: fragmentar documentos, puntuarlos con BM25, armar un prompt fundamentado con fuentes numeradas, citar las respuestas y abstenerse cuando la recuperación no encuentra nada.",
+          "Evaluar texto generado con coincidencia exacta, F1 por tokens, BLEU y ROUGE-L, explicar sus modos de falla, medir el acuerdo humano con la kappa de Cohen y poner a prueba a un LLM juez buscando sesgo de posición.",
+          "Explicar el ajuste por instrucciones, el modelado de recompensas a partir de pares de preferencias y el RLHF regularizado con KL, reconocer el reward hacking y describir las alucinaciones y las brechas entre idiomas como limitaciones medibles."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Language models, perplexity, TF-IDF, evaluation metrics and embeddings from the earlier modules of this course",
+          "Softmax with temperature, transformers and next-token prediction from Deep Learning; prompting basics from AI Fundamentals",
+          "Probability distributions, expected value and logarithms from Statistics"
+        ],
+        "es": [
+          "Modelos de lenguaje, perplejidad, TF-IDF, métricas de evaluación y embeddings de los módulos anteriores de este curso",
+          "Softmax con temperatura, transformers y predicción del siguiente token de Aprendizaje profundo; lo básico de prompting de Fundamentos de IA",
+          "Distribuciones de probabilidad, valor esperado y logaritmos de Estadística"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Greedy decoding picks the locally best token and can miss the most probable sequence; beam search keeps several hypotheses. Temperature reshapes the distribution, top-k keeps a fixed number of tokens and top-p keeps the smallest set covering probability p, so it adapts to the model's confidence.",
+          "Few-shot prompts steer a model without training, but its predictions shift with the label balance and order of the examples. Calibrating against a content-free input and sampling several reasoning paths (self-consistency) make results more reliable.",
+          "RAG retrieves relevant chunks (BM25, dense vectors or both), puts them in the prompt with source ids and asks the model to answer only from them. Retrieval quality bounds answer quality, and the system must be able to say 'I don't know'.",
+          "Exact match and token F1 suit short answers; BLEU and ROUGE measure n-gram overlap, not meaning or truth. Human ratings need agreement statistics such as kappa, and LLM judges need order swapping and spot checks against humans.",
+          "Aligned assistants come from pretraining, instruction tuning and preference optimisation (RLHF or DPO). A reward model is a learned proxy that can be gamed, which is why RLHF penalises drifting from the reference model. Hallucination and weaker performance in under-represented languages are limitations to measure, not to assume away."
+        ],
+        "es": [
+          "La decodificación voraz elige el token localmente mejor y puede perder la secuencia más probable; la búsqueda en haz conserva varias hipótesis. La temperatura cambia la forma de la distribución, top-k conserva un número fijo de tokens y top-p conserva el conjunto más pequeño que cubre una probabilidad p, así que se adapta a la confianza del modelo.",
+          "Los prompts few-shot guían a un modelo sin entrenarlo, pero sus predicciones cambian con el balance de etiquetas y el orden de los ejemplos. Calibrar contra una entrada sin contenido y muestrear varios caminos de razonamiento (autoconsistencia) hace más confiables los resultados.",
+          "RAG recupera fragmentos relevantes (BM25, vectores densos o ambos), los pone en el prompt con identificadores de fuente y le pide al modelo que responda solo a partir de ellos. La calidad de la recuperación pone un techo a la calidad de la respuesta, y el sistema debe poder decir «no lo sé».",
+          "La coincidencia exacta y el F1 por tokens sirven para respuestas cortas; BLEU y ROUGE miden coincidencia de n-gramas, no significado ni verdad. Las calificaciones humanas necesitan estadísticas de acuerdo como la kappa, y los LLM jueces necesitan intercambiar el orden y revisiones puntuales contra humanos.",
+          "Los asistentes alineados salen del preentrenamiento, el ajuste por instrucciones y la optimización de preferencias (RLHF o DPO). Un modelo de recompensa es un sustituto aprendido que se puede engañar, por eso RLHF penaliza alejarse del modelo de referencia. Las alucinaciones y el peor desempeño en idiomas poco representados son limitaciones que hay que medir, no ignorar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using high-temperature sampling for tasks with one right answer (extraction, code, arithmetic), or beam search for open-ended chat, where it produces bland, repetitive text.",
+          "Trusting a few-shot prompt tested on a handful of inputs: example order, label balance and formatting can swing accuracy, so evaluate prompts on a held-out set like any model.",
+          "Building RAG without checking retrieval separately: if the right chunk is not retrieved (vocabulary mismatch, bad chunking), the generator will answer fluently from the wrong source or from memory.",
+          "Reporting BLEU, ROUGE or an LLM judge's score as if it measured correctness, or optimising hard against a reward model without a KL penalty or human checks."
+        ],
+        "es": [
+          "Usar muestreo con temperatura alta en tareas con una sola respuesta correcta (extracción, código, aritmética), o búsqueda en haz para un chat abierto, donde produce texto insípido y repetitivo.",
+          "Confiar en un prompt few-shot probado con un puñado de entradas: el orden de los ejemplos, el balance de etiquetas y el formato pueden mover mucho la exactitud, así que evalúa los prompts con un conjunto de validación como a cualquier modelo.",
+          "Construir RAG sin revisar la recuperación por separado: si no se recupera el fragmento correcto (palabras distintas, mala fragmentación), el generador responderá con fluidez a partir de la fuente equivocada o de memoria.",
+          "Reportar BLEU, ROUGE o el puntaje de un LLM juez como si midieran que la respuesta es correcta, u optimizar a fondo contra un modelo de recompensa sin penalización KL ni revisiones humanas."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the decoding example, add a repetition penalty (divide the probability of tokens already generated by 1.5) to sampling and compare the outputs.",
+          "Core: in the RAG example, add a second retriever that scores chunks by TF-IDF cosine and combine both rankings with reciprocal rank fusion; which questions improve?",
+          "Core: in the evaluation example, implement corpus-level BLEU (sum the clipped counts over several sentences before dividing) and show how it differs from averaging sentence BLEU.",
+          "Stretch: in the alignment example, add a fifth feature 'cites a source' to the responses and preferences, refit the reward model and check whether the KL-regularised policy now favours grounded answers."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de decodificación, agrega una penalización por repetición (divide entre 1,5 la probabilidad de los tokens ya generados) al muestreo y compara las salidas.",
+          "Núcleo: en el ejemplo de RAG, agrega un segundo recuperador que puntúe los fragmentos con coseno de TF-IDF y combina ambos rankings con fusión de rango recíproco; ¿qué preguntas mejoran?",
+          "Núcleo: en el ejemplo de evaluación, implementa BLEU a nivel de corpus (suma los conteos recortados de varias oraciones antes de dividir) y muestra en qué se diferencia de promediar el BLEU por oración.",
+          "Reto: en el ejemplo de alineamiento, agrega a las respuestas y preferencias un quinto rasgo, «cita una fuente», reajusta el modelo de recompensa y comprueba si la política regularizada con KL ahora favorece las respuestas fundamentadas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why did greedy decoding return 'the cat sat' while beam search found 'a dog ran', and why is the most probable sequence not always the best text for an open-ended chatbot? When would you use top-p sampling instead?",
+          "A few-shot sentiment prompt gives different answers when you reorder its examples. Explain the biases involved and two techniques that make the predictions more stable.",
+          "Describe each stage of a RAG pipeline and one way it can fail. In the example, why did 'What is the battery warranty?' get a wrong answer at first, and what fixed it?",
+          "A team reports that its new summariser improved ROUGE by 3 points and wins 70% of comparisons judged by an LLM. What else would you ask for before believing it is better, and how does a reward model in RLHF suffer from the same problem?"
+        ],
+        "es": [
+          "¿Por qué la decodificación voraz devolvió 'the cat sat' mientras que la búsqueda en haz encontró 'a dog ran', y por qué la secuencia más probable no siempre es el mejor texto para un chatbot abierto? ¿Cuándo usarías muestreo top-p en su lugar?",
+          "Un prompt few-shot de sentimiento da respuestas distintas cuando reordenas sus ejemplos. Explica los sesgos involucrados y dos técnicas que hacen más estables las predicciones.",
+          "Describe cada etapa de una canalización RAG y una forma en que puede fallar. En el ejemplo, ¿por qué 'What is the battery warranty?' recibió al principio una respuesta equivocada y qué lo arregló?",
+          "Un equipo reporta que su nuevo resumidor mejoró ROUGE en 3 puntos y gana el 70 % de las comparaciones juzgadas por un LLM. ¿Qué más pedirías antes de creer que es mejor, y cómo sufre del mismo problema un modelo de recompensa en RLHF?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Decoding Strategies",
+            "es": "Estrategias de decodificación"
+          },
+          "definition": {
+            "en": "Rules for turning a model's next-token distributions into text. Greedy decoding takes the most probable token, beam search keeps the k best partial sequences, and sampling draws tokens at random after reshaping the distribution with temperature, keeping only the top k tokens or the smallest set whose probability reaches p (nucleus sampling).",
+            "es": "Reglas para convertir las distribuciones del siguiente token de un modelo en texto. La decodificación voraz toma el token más probable, la búsqueda en haz conserva las k mejores secuencias parciales y el muestreo elige tokens al azar después de cambiar la forma de la distribución con la temperatura, conservando solo los k tokens más probables o el conjunto más pequeño cuya probabilidad llega a p (muestreo de núcleo)."
+          }
+        },
+        {
+          "term": {
+            "en": "Prompting and In-Context Learning",
+            "es": "Prompting y aprendizaje en contexto"
+          },
+          "definition": {
+            "en": "Steering a pretrained model with its input instead of its weights: instructions, delimiters, a few labelled examples (few-shot, in-context learning) or worked reasoning (chain of thought). The model infers the task from the prompt, and its predictions are sensitive to the choice, order and balance of examples.",
+            "es": "Guiar a un modelo preentrenado con su entrada en lugar de sus pesos: instrucciones, delimitadores, algunos ejemplos etiquetados (few-shot, aprendizaje en contexto) o razonamientos resueltos (cadena de razonamiento). El modelo infiere la tarea a partir del prompt, y sus predicciones son sensibles a la elección, el orden y el balance de los ejemplos."
+          }
+        },
+        {
+          "term": {
+            "en": "Retrieval-Augmented Generation",
+            "es": "Generación aumentada con recuperación"
+          },
+          "definition": {
+            "en": "A pipeline that splits documents into chunks, retrieves the chunks most relevant to a question (with BM25, dense embeddings or both), places them in the prompt with source identifiers and asks the model to answer from them with citations, abstaining when they do not contain the answer.",
+            "es": "Una canalización que divide documentos en fragmentos, recupera los más relevantes para una pregunta (con BM25, embeddings densos o ambos), los coloca en el prompt con identificadores de fuente y le pide al modelo que responda a partir de ellos con citas, absteniéndose cuando no contienen la respuesta."
+          }
+        },
+        {
+          "term": {
+            "en": "Evaluating LLM Output",
+            "es": "Evaluación de la salida de un LLM"
+          },
+          "definition": {
+            "en": "Measuring generated text with reference-based metrics (exact match, token F1, BLEU, ROUGE), human judgements with agreement statistics, or a model acting as judge, while checking each method's known failures: surface overlap is not meaning, raters disagree, and judges have position and length biases.",
+            "es": "Medir texto generado con métricas basadas en referencias (coincidencia exacta, F1 por tokens, BLEU, ROUGE), con juicios humanos acompañados de estadísticas de acuerdo, o con un modelo que actúa como juez, revisando las fallas conocidas de cada método: la coincidencia superficial no es significado, los evaluadores discrepan y los jueces tienen sesgos de posición y de longitud."
+          }
+        },
+        {
+          "term": {
+            "en": "Alignment, Safety and Limitations",
+            "es": "Alineamiento, seguridad y limitaciones"
+          },
+          "definition": {
+            "en": "The work of making models helpful, honest and harmless: instruction tuning on demonstrations, learning a reward model from human preference pairs and optimising the model against it with a KL penalty (RLHF) or directly (DPO), plus measuring remaining limits such as hallucination, bias and uneven quality across languages.",
+            "es": "El trabajo de lograr que los modelos sean útiles, honestos e inofensivos: ajuste por instrucciones con demostraciones, aprendizaje de un modelo de recompensa a partir de pares de preferencias humanas y optimización del modelo contra él con una penalización KL (RLHF) o de forma directa (DPO), además de medir los límites que quedan, como las alucinaciones, los sesgos y la calidad desigual entre idiomas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Speech and Language Processing, 3rd ed. draft (Jurafsky and Martin), chapters on large language models, question answering and RAG",
+            "es": "Speech and Language Processing, borrador de la 3.ª ed. (Jurafsky y Martin), capítulos sobre modelos de lenguaje grandes, respuesta a preguntas y RAG (en inglés)"
+          },
+          "url": "https://web.stanford.edu/~jurafsky/slp3/"
+        },
+        {
+          "label": {
+            "en": "The Curious Case of Neural Text Degeneration (Holtzman et al., 2020), the nucleus sampling paper",
+            "es": "The Curious Case of Neural Text Degeneration (Holtzman et al., 2020), el artículo del muestreo de núcleo (en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1904.09751"
+        },
+        {
+          "label": {
+            "en": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al., 2020)",
+            "es": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al., 2020) (en inglés)"
+          },
+          "url": "https://arxiv.org/abs/2005.11401"
+        },
+        {
+          "label": {
+            "en": "Training language models to follow instructions with human feedback (Ouyang et al., 2022)",
+            "es": "Training language models to follow instructions with human feedback (Ouyang et al., 2022) (en inglés)"
+          },
+          "url": "https://arxiv.org/abs/2203.02155"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "The next-token probabilities are sat 0.45, ran 0.30, and 0.25. Which tokens does nucleus sampling with p = 0.7 keep?",
+            "es": "Las probabilidades del siguiente token son sat 0,45, ran 0,30 y and 0,25. ¿Qué tokens conserva el muestreo de núcleo con p = 0,7?"
+          },
+          "options": {
+            "en": [
+              "Only 'sat'",
+              "'sat' and 'ran'",
+              "All three",
+              "'ran' and 'and'"
+            ],
+            "es": [
+              "Solo 'sat'",
+              "'sat' y 'ran'",
+              "Los tres",
+              "'ran' y 'and'"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Sort by probability and add until the total reaches p: 0.45 is below 0.7, 0.45 + 0.30 = 0.75 reaches it, so the nucleus is {sat, ran}, renormalised to 0.6 and 0.4. With p = 0.4 only 'sat' would remain; top-k would keep a fixed number of tokens regardless of their probabilities.",
+            "es": "Ordena por probabilidad y suma hasta que el total llegue a p: 0,45 está por debajo de 0,7 y 0,45 + 0,30 = 0,75 lo alcanza, así que el núcleo es {sat, ran}, renormalizado a 0,6 y 0,4. Con p = 0,4 solo quedaría 'sat'; top-k conservaría un número fijo de tokens sin importar sus probabilidades."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can beam search find a more probable sentence than greedy decoding?",
+            "es": "¿Por qué la búsqueda en haz puede encontrar una oración más probable que la decodificación voraz?"
+          },
+          "options": {
+            "en": [
+              "It uses a higher temperature",
+              "It keeps several partial sequences, so a slightly worse first token that leads to much better continuations is not discarded",
+              "It samples at random",
+              "It only works with length normalisation"
+            ],
+            "es": [
+              "Usa una temperatura más alta",
+              "Conserva varias secuencias parciales, así que un primer token un poco peor que lleva a continuaciones mucho mejores no se descarta",
+              "Muestrea al azar",
+              "Solo funciona con normalización por longitud"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In the example greedy took 'the' (0.5) and ended with P = 0.081, while 'a' (0.4) led to 'a dog ran' with P = 0.2394. Beam search is deterministic; length normalisation is an extra correction for its preference for short outputs.",
+            "es": "En el ejemplo, la voraz tomó 'the' (0,5) y terminó con P = 0,081, mientras que 'a' (0,4) llevaba a 'a dog ran' con P = 0,2394. La búsqueda en haz es determinista; la normalización por longitud es una corrección adicional para su preferencia por salidas cortas."
+          }
+        },
+        {
+          "question": {
+            "en": "A few-shot classifier prompt lists three positive examples and then one negative. Which effect does research on in-context learning predict?",
+            "es": "Un prompt clasificador few-shot muestra tres ejemplos positivos y luego uno negativo. ¿Qué efecto predice la investigación sobre aprendizaje en contexto?"
+          },
+          "options": {
+            "en": [
+              "The examples have no effect on the prediction",
+              "Predictions lean towards the majority label and the label of the last example, especially for ambiguous inputs",
+              "The model always predicts the label of the first example",
+              "The model learns permanently from the examples"
+            ],
+            "es": [
+              "Los ejemplos no afectan la predicción",
+              "Las predicciones se inclinan hacia la etiqueta mayoritaria y la etiqueta del último ejemplo, sobre todo con entradas ambiguas",
+              "El modelo siempre predice la etiqueta del primer ejemplo",
+              "El modelo aprende de forma permanente de los ejemplos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Zhao et al. (2021) measured majority-label and recency biases in GPT-3. In-context examples change nothing in the weights: remove them and the behaviour is gone. Calibrating with a content-free input such as 'N/A' estimates the bias and divides it out.",
+            "es": "Zhao et al. (2021) midieron sesgos de etiqueta mayoritaria y de recencia en GPT-3. Los ejemplos en contexto no cambian nada en los pesos: si los quitas, el comportamiento desaparece. Calibrar con una entrada sin contenido como 'N/A' estima el sesgo y lo divide."
+          }
+        },
+        {
+          "question": {
+            "en": "In BM25, what is the role of the parameter b?",
+            "es": "En BM25, ¿qué papel tiene el parámetro b?"
+          },
+          "options": {
+            "en": [
+              "It sets how quickly repeated occurrences of a term stop adding score",
+              "It controls how strongly the score is normalised by document length relative to the average length",
+              "It is the number of documents retrieved",
+              "It weights the query terms by their order"
+            ],
+            "es": [
+              "Define qué tan rápido dejan de sumar puntaje las apariciones repetidas de un término",
+              "Controla qué tanto se normaliza el puntaje por la longitud del documento respecto a la longitud promedio",
+              "Es el número de documentos recuperados",
+              "Pondera los términos de la consulta según su orden"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The denominator uses tf + k1 (1 - b + b dl / avgdl): with b = 0 length is ignored, with b = 1 long documents are fully penalised. Term-frequency saturation (option one) is controlled by k1. The common defaults are k1 = 1.2 to 2.0 and b = 0.75.",
+            "es": "El denominador usa tf + k1 (1 - b + b dl / avgdl): con b = 0 se ignora la longitud y con b = 1 los documentos largos se penalizan por completo. La saturación de la frecuencia del término (la primera opción) la controla k1. Los valores habituales son k1 = 1,2 a 2,0 y b = 0,75."
+          }
+        },
+        {
+          "question": {
+            "en": "A candidate translation is 'the cat is not sitting on the mat' and the reference is 'the cat is sitting on the mat'. What does the example show about BLEU and ROUGE-L here?",
+            "es": "Una traducción candidata es 'the cat is not sitting on the mat' y la referencia es 'the cat is sitting on the mat'. ¿Qué muestra el ejemplo sobre BLEU y ROUGE-L aquí?"
+          },
+          "options": {
+            "en": [
+              "Both are near zero because the meaning is opposite",
+              "Both are high (BLEU 0.597, ROUGE-L 0.933) because almost all n-grams overlap, although the meaning is reversed",
+              "BLEU is high but ROUGE-L is zero",
+              "They cannot be computed for sentences of different length"
+            ],
+            "es": [
+              "Ambas están cerca de cero porque el significado es opuesto",
+              "Ambas son altas (BLEU 0,597, ROUGE-L 0,933) porque casi todos los n-gramas coinciden, aunque el significado está invertido",
+              "BLEU es alta pero ROUGE-L es cero",
+              "No se pueden calcular para oraciones de distinta longitud"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Overlap metrics count shared words and n-grams; one inserted 'not' costs little. Meanwhile the correct paraphrase 'the feline rests upon the rug' scored only 0.207. These metrics are useful for comparing similar systems on large test sets, not for judging whether one output is correct.",
+            "es": "Las métricas de coincidencia cuentan palabras y n-gramas compartidos; un 'not' insertado cuesta poco. Mientras tanto, la paráfrasis correcta 'the feline rests upon the rug' obtuvo solo 0,207. Estas métricas sirven para comparar sistemas parecidos en conjuntos de prueba grandes, no para juzgar si una salida es correcta."
+          }
+        },
+        {
+          "question": {
+            "en": "In RLHF, why is the policy penalised by beta * KL(pi || pi_ref)?",
+            "es": "En RLHF, ¿por qué se penaliza a la política con beta * KL(pi || pi_ref)?"
+          },
+          "options": {
+            "en": [
+              "To make training faster",
+              "Because the reward model is an imperfect proxy: without the penalty the policy drifts to outputs that exploit its quirks (reward hacking) and loses the reference model's fluency",
+              "To increase the temperature of sampling",
+              "Because KL divergence measures factual accuracy"
+            ],
+            "es": [
+              "Para que el entrenamiento sea más rápido",
+              "Porque el modelo de recompensa es un sustituto imperfecto: sin la penalización, la política se va hacia salidas que explotan sus fallas (reward hacking) y pierde la fluidez del modelo de referencia",
+              "Para subir la temperatura del muestreo",
+              "Porque la divergencia KL mide la exactitud de los hechos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The optimum is pi(y) proportional to pi_ref(y) exp(r(y) / beta). In the example the learned reward gave length a positive weight, so the rambling, half-right answer outscored the short correct one; small beta trusts such a proxy completely, large beta stays close to the reference.",
+            "es": "El óptimo es pi(y) proporcional a pi_ref(y) exp(r(y) / beta). En el ejemplo, la recompensa aprendida le dio a la longitud un peso positivo, así que la respuesta divagante y medio correcta superó a la corta y correcta; un beta pequeño confía por completo en ese sustituto y un beta grande se queda cerca de la referencia."
           }
         }
       ]
