@@ -279,7 +279,7 @@ const ROUTE_PAGES = [
         route: '/ai',
         filename: 'ai.html',
         title: 'AI Fundamentals | CS Course Atlas',
-        description: 'Learn how AI really works from zero: data and features, models built in plain Python, a neural network trained from scratch, and how language models work and how to use them well.',
+        description: 'Learn how AI really works from zero: data and features, models built in plain Python, a neural network trained from scratch, how language models work, honest evaluation and fairness, search, minimax and Q-learning, image recognition, embeddings and diffusion, and building with language models using retrieval, tools and guardrails.',
         heading: 'AI Fundamentals',
         lead: 'Understand the AI you use every day, and build some yourself.',
         moduleCategory: 'ai'

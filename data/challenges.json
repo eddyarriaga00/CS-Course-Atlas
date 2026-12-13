@@ -5277,6 +5277,99 @@
      "0.9"
     ]
    ]
+  },
+  {
+   "id": "one-hot",
+   "title": {
+    "en": "One-hot encoding",
+    "es": "Codificación one-hot"
+   },
+   "prompt": {
+    "en": "Write `one_hot(value, categories)` that returns a list with a 1 in the position of `value` in `categories` and 0 everywhere else. If `value` is not in the list, return all zeros.",
+    "es": "Escribe `one_hot(value, categories)` que devuelva una lista con un 1 en la posición de `value` dentro de `categories` y 0 en todas las demás. Si `value` no está en la lista, devuelve puros ceros."
+   },
+   "starter": "def one_hot(value, categories):\n    return [categories.index(value)]\n",
+   "solution": "def one_hot(value, categories):\n    return [1 if c == value else 0 for c in categories]\n",
+   "hint": {
+    "en": "Build one number per category with a list comprehension: `1 if c == value else 0`.",
+    "es": "Arma un número por categoría con una comprensión de listas: `1 if c == value else 0`."
+   },
+   "tests": [
+    [
+     "one_hot('bus', ['bike', 'bus', 'car'])",
+     "[0, 1, 0]"
+    ],
+    [
+     "one_hot('bike', ['bike', 'bus'])",
+     "[1, 0]"
+    ],
+    [
+     "one_hot('walk', ['bike', 'bus'])",
+     "[0, 0]"
+    ]
+   ]
+  },
+  {
+   "id": "learn-threshold",
+   "title": {
+    "en": "Learn a threshold",
+    "es": "Aprender un umbral"
+   },
+   "prompt": {
+    "en": "Write `learn_threshold(examples)` where each example is `(x, label)` with label 0 or 1. Try every `x` value in the examples as a threshold `t` (predict 1 when `x >= t`) and return the `t` with the highest training accuracy. If several tie, return the smallest.",
+    "es": "Escribe `learn_threshold(examples)` donde cada ejemplo es `(x, etiqueta)` con etiqueta 0 o 1. Prueba cada valor de `x` de los ejemplos como umbral `t` (predecir 1 cuando `x >= t`) y devuelve el `t` con la mayor exactitud en entrenamiento. Si varios empatan, devuelve el menor."
+   },
+   "starter": "def learn_threshold(examples):\n    return examples[0][0]\n",
+   "solution": "def learn_threshold(examples):\n    def correct(t):\n        return sum((x >= t) == (y == 1) for x, y in examples)\n    return max(sorted({x for x, _ in examples}), key=correct)\n",
+   "hint": {
+    "en": "Count how many examples a threshold gets right. `max` over the sorted candidate values returns the first (smallest) one with the best count.",
+    "es": "Cuenta cuántos ejemplos acierta un umbral. `max` sobre los valores candidatos ordenados devuelve el primero (el menor) con el mejor conteo."
+   },
+   "tests": [
+    [
+     "learn_threshold([(1, 0), (2, 0), (3, 1), (4, 1)])",
+     "3"
+    ],
+    [
+     "learn_threshold([(5, 1), (1, 0), (3, 0), (4, 1)])",
+     "4"
+    ],
+    [
+     "learn_threshold([(1, 0), (2, 1), (3, 0), (4, 1)])",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "approval-rates",
+   "title": {
+    "en": "Approval rate per group",
+    "es": "Tasa de aprobación por grupo"
+   },
+   "prompt": {
+    "en": "Write `approval_rates(decisions)` where each decision is `(group, approved)` with `approved` True or False. Return a dict mapping each group to the fraction approved, rounded to 2 decimals.",
+    "es": "Escribe `approval_rates(decisions)` donde cada decisión es `(grupo, aprobado)` con `aprobado` True o False. Devuelve un diccionario que asocie cada grupo con la fracción aprobada, redondeada a 2 decimales."
+   },
+   "starter": "def approval_rates(decisions):\n    rate = sum(1 for _, ok in decisions if ok) / len(decisions)\n    return {\"all\": round(rate, 2)}\n",
+   "solution": "def approval_rates(decisions):\n    rates = {}\n    for group in sorted({g for g, _ in decisions}):\n        mine = [ok for g, ok in decisions if g == group]\n        rates[group] = round(sum(mine) / len(mine), 2)\n    return rates\n",
+   "hint": {
+    "en": "Loop over the distinct groups and compute each group's rate from its own decisions only. `sum` of True/False values counts the Trues.",
+    "es": "Recorre los grupos distintos y calcula la tasa de cada uno solo con sus propias decisiones. `sum` de valores True/False cuenta los True."
+   },
+   "tests": [
+    [
+     "approval_rates([('A', True), ('A', False), ('B', False), ('B', False)])",
+     "{'A': 0.5, 'B': 0.0}"
+    ],
+    [
+     "approval_rates([('north', True), ('north', True), ('north', False), ('south', True)])",
+     "{'north': 0.67, 'south': 1.0}"
+    ],
+    [
+     "approval_rates([('x', False)])",
+     "{'x': 0.0}"
+    ]
+   ]
   }
  ],
  "ai-first-models": [
@@ -5370,6 +5463,99 @@
     [
      "fit_line([1, 2, 3], [2, 3, 5])",
      "(1.5, 0.33)"
+    ]
+   ]
+  },
+  {
+   "id": "knn-predict",
+   "title": {
+    "en": "k-nearest neighbors vote",
+    "es": "Votación de k vecinos más cercanos"
+   },
+   "prompt": {
+    "en": "Write `knn_predict(point, examples, k)` where `examples` is a list of `((x, y), label)`. Take the `k` examples closest to `point` (use `math.dist`) and return the most common label among them. If labels tie, return the one that comes first alphabetically.",
+    "es": "Escribe `knn_predict(point, examples, k)` donde `examples` es una lista de `((x, y), etiqueta)`. Toma los `k` ejemplos más cercanos a `point` (usa `math.dist`) y devuelve la etiqueta más común entre ellos. Si las etiquetas empatan, devuelve la que va primero en orden alfabético."
+   },
+   "starter": "import math\n\ndef knn_predict(point, examples, k):\n    return min(examples, key=lambda ex: math.dist(point, ex[0]))[1]\n",
+   "solution": "import math\nfrom collections import Counter\n\ndef knn_predict(point, examples, k):\n    nearest = sorted(examples, key=lambda ex: math.dist(point, ex[0]))[:k]\n    votes = Counter(label for _, label in nearest)\n    return min(votes, key=lambda label: (-votes[label], label))\n",
+   "hint": {
+    "en": "Sort the examples by distance and slice the first `k`. Count labels with `Counter`, then pick with the key `(-count, label)` so ties go to the alphabetically first label.",
+    "es": "Ordena los ejemplos por distancia y toma los primeros `k`. Cuenta las etiquetas con `Counter` y elige con la clave `(-conteo, etiqueta)` para que los empates vayan a la etiqueta alfabéticamente primera."
+   },
+   "tests": [
+    [
+     "knn_predict((0, 0), [((0, 0.9), 'a'), ((1, 0), 'b'), ((1, 1), 'b'), ((5, 5), 'a')], 1)",
+     "'a'"
+    ],
+    [
+     "knn_predict((0, 0), [((0, 0.9), 'a'), ((1, 0), 'b'), ((1, 1), 'b'), ((5, 5), 'a')], 3)",
+     "'b'"
+    ],
+    [
+     "knn_predict((0, 0), [((0, 0.9), 'a'), ((1, 0), 'b'), ((1, 1), 'b'), ((5, 5), 'a')], 4)",
+     "'a'"
+    ]
+   ]
+  },
+  {
+   "id": "confusion-counts",
+   "title": {
+    "en": "Confusion matrix counts",
+    "es": "Conteos de la matriz de confusión"
+   },
+   "prompt": {
+    "en": "Write `confusion(preds, labels)` for 0/1 lists that returns the tuple `(tp, fp, fn, tn)`: true positives, false positives, false negatives and true negatives.",
+    "es": "Escribe `confusion(preds, labels)` para listas de 0/1 que devuelva la tupla `(tp, fp, fn, tn)`: verdaderos positivos, falsos positivos, falsos negativos y verdaderos negativos."
+   },
+   "starter": "def confusion(preds, labels):\n    right = sum(1 for p, y in zip(preds, labels) if p == y)\n    return (right, 0, 0, 0)\n",
+   "solution": "def confusion(preds, labels):\n    pairs = list(zip(preds, labels))\n    return (pairs.count((1, 1)), pairs.count((1, 0)), pairs.count((0, 1)), pairs.count((0, 0)))\n",
+   "hint": {
+    "en": "Pair each prediction with its label. (1, 1) is a true positive, (1, 0) a false positive, (0, 1) a false negative and (0, 0) a true negative.",
+    "es": "Empareja cada predicción con su etiqueta. (1, 1) es un verdadero positivo, (1, 0) un falso positivo, (0, 1) un falso negativo y (0, 0) un verdadero negativo."
+   },
+   "tests": [
+    [
+     "confusion([1, 1, 0, 0], [1, 0, 1, 0])",
+     "(1, 1, 1, 1)"
+    ],
+    [
+     "confusion([1, 1, 1], [1, 1, 0])",
+     "(2, 1, 0, 0)"
+    ],
+    [
+     "confusion([0, 0], [0, 1])",
+     "(0, 0, 1, 1)"
+    ]
+   ]
+  },
+  {
+   "id": "fold-indices",
+   "title": {
+    "en": "Cross-validation folds",
+    "es": "Particiones de validación cruzada"
+   },
+   "prompt": {
+    "en": "Write `fold_indices(n, k)` that splits the indices `0..n-1` into `k` consecutive folds of equal size (`n` is a multiple of `k`) and returns them as a list of lists.",
+    "es": "Escribe `fold_indices(n, k)` que divida los índices `0..n-1` en `k` particiones consecutivas del mismo tamaño (`n` es múltiplo de `k`) y las devuelva como una lista de listas."
+   },
+   "starter": "def fold_indices(n, k):\n    return [list(range(n))]\n",
+   "solution": "def fold_indices(n, k):\n    size = n // k\n    return [list(range(i * size, (i + 1) * size)) for i in range(k)]\n",
+   "hint": {
+    "en": "Each fold has `n // k` indices; fold `i` covers `range(i * size, (i + 1) * size)`.",
+    "es": "Cada partición tiene `n // k` índices; la partición `i` cubre `range(i * size, (i + 1) * size)`."
+   },
+   "tests": [
+    [
+     "fold_indices(6, 3)",
+     "[[0, 1], [2, 3], [4, 5]]"
+    ],
+    [
+     "fold_indices(4, 2)",
+     "[[0, 1], [2, 3]]"
+    ],
+    [
+     "fold_indices(5, 5)",
+     "[[0], [1], [2], [3], [4]]"
     ]
    ]
   }
@@ -5475,6 +5661,103 @@
      "3"
     ]
    ]
+  },
+  {
+   "id": "layer-outputs",
+   "title": {
+    "en": "A layer of neurons",
+    "es": "Una capa de neuronas"
+   },
+   "prompt": {
+    "en": "Write `layer(inputs, weights, biases)` where `weights[i]` is the list of weights of neuron `i` and `biases[i]` its bias. Return the list of weighted sums (no activation), one per neuron.",
+    "es": "Escribe `layer(inputs, weights, biases)` donde `weights[i]` es la lista de pesos de la neurona `i` y `biases[i]` su sesgo. Devuelve la lista de sumas ponderadas (sin activación), una por neurona."
+   },
+   "starter": "def layer(inputs, weights, biases):\n    return [sum(inputs)]\n",
+   "solution": "def layer(inputs, weights, biases):\n    return [sum(w * x for w, x in zip(ws, inputs)) + b for ws, b in zip(weights, biases)]\n",
+   "hint": {
+    "en": "Loop over `zip(weights, biases)`; for each neuron compute `sum(w * x for w, x in zip(ws, inputs)) + b`.",
+    "es": "Recorre `zip(weights, biases)`; para cada neurona calcula `sum(w * x for w, x in zip(ws, inputs)) + b`."
+   },
+   "tests": [
+    [
+     "layer([1, 2], [[1, 1], [0, -1]], [0, 1])",
+     "[3, -1]"
+    ],
+    [
+     "layer([0.5], [[2], [4]], [0, -1])",
+     "[1.0, 1.0]"
+    ],
+    [
+     "layer([1, 0, 1], [[1, 2, 3]], [-4])",
+     "[0]"
+    ]
+   ]
+  },
+  {
+   "id": "count-params",
+   "title": {
+    "en": "Count the parameters",
+    "es": "Contar los parámetros"
+   },
+   "prompt": {
+    "en": "Write `count_params(sizes)` for a fully connected network with layer sizes like `[2, 3, 1]`. Between each pair of consecutive layers there are `a * b` weights plus `b` biases. Return the total.",
+    "es": "Escribe `count_params(sizes)` para una red totalmente conectada con tamaños de capa como `[2, 3, 1]`. Entre cada par de capas consecutivas hay `a * b` pesos más `b` sesgos. Devuelve el total."
+   },
+   "starter": "def count_params(sizes):\n    return sum(a * b for a, b in zip(sizes, sizes[1:]))\n",
+   "solution": "def count_params(sizes):\n    return sum(a * b + b for a, b in zip(sizes, sizes[1:]))\n",
+   "hint": {
+    "en": "The starter forgets the biases: each neuron in the next layer adds one more number to learn.",
+    "es": "El código inicial olvida los sesgos: cada neurona de la capa siguiente agrega un número más que aprender."
+   },
+   "tests": [
+    [
+     "count_params([2, 3, 1])",
+     "13"
+    ],
+    [
+     "count_params([784, 128, 64, 10])",
+     "109386"
+    ],
+    [
+     "count_params([3, 1])",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": "xor-by-hand",
+   "title": {
+    "en": "XOR from three neurons",
+    "es": "XOR con tres neuronas"
+   },
+   "prompt": {
+    "en": "A single neuron cannot compute XOR, but three can. Using `step(x)` (1 if `x > 0`, else 0), write `xor(a, b)`: a hidden OR neuron `step(a + b - 0.5)`, a hidden NAND neuron `step(-a - b + 1.5)`, and an output AND neuron that combines them.",
+    "es": "Una sola neurona no puede calcular XOR, pero tres sí. Usando `step(x)` (1 si `x > 0`, si no 0), escribe `xor(a, b)`: una neurona oculta OR `step(a + b - 0.5)`, una neurona oculta NAND `step(-a - b + 1.5)` y una neurona de salida AND que las combine."
+   },
+   "starter": "def step(x):\n    return 1 if x > 0 else 0\n\ndef xor(a, b):\n    return step(a + b - 0.5)\n",
+   "solution": "def step(x):\n    return 1 if x > 0 else 0\n\ndef xor(a, b):\n    h1 = step(a + b - 0.5)\n    h2 = step(-a - b + 1.5)\n    return step(h1 + h2 - 1.5)\n",
+   "hint": {
+    "en": "The output neuron is an AND of the two hidden neurons: it fires only when both are 1, for example `step(h1 + h2 - 1.5)`.",
+    "es": "La neurona de salida es un AND de las dos neuronas ocultas: se activa solo cuando ambas valen 1, por ejemplo `step(h1 + h2 - 1.5)`."
+   },
+   "tests": [
+    [
+     "xor(0, 0)",
+     "0"
+    ],
+    [
+     "xor(0, 1)",
+     "1"
+    ],
+    [
+     "xor(1, 0)",
+     "1"
+    ],
+    [
+     "xor(1, 1)",
+     "0"
+    ]
+   ]
   }
  ],
  "ai-language": [
@@ -5568,6 +5851,99 @@
     [
      "next_word('hello world', 'world')",
      "None"
+    ]
+   ]
+  },
+  {
+   "id": "temperature",
+   "title": {
+    "en": "Apply a temperature",
+    "es": "Aplicar una temperatura"
+   },
+   "prompt": {
+    "en": "Write `apply_temperature(probs, t)` where `probs` maps words to probabilities. Raise each probability to the power `1 / t`, divide by the total so they add up to 1 again, and return the new dict with values rounded to 3 decimals.",
+    "es": "Escribe `apply_temperature(probs, t)` donde `probs` asocia palabras con probabilidades. Eleva cada probabilidad a la potencia `1 / t`, divide entre el total para que vuelvan a sumar 1 y devuelve el diccionario nuevo con valores redondeados a 3 decimales."
+   },
+   "starter": "def apply_temperature(probs, t):\n    return {w: round(p / t, 3) for w, p in probs.items()}\n",
+   "solution": "def apply_temperature(probs, t):\n    raised = {w: p ** (1 / t) for w, p in probs.items()}\n    total = sum(raised.values())\n    return {w: round(v / total, 3) for w, v in raised.items()}\n",
+   "hint": {
+    "en": "First compute `p ** (1 / t)` for every word, then divide each by the sum of all of them. A low `t` sharpens the distribution; a high `t` flattens it.",
+    "es": "Primero calcula `p ** (1 / t)` para cada palabra y luego divide cada valor entre la suma de todos. Una `t` baja agudiza la distribución; una `t` alta la aplana."
+   },
+   "tests": [
+    [
+     "apply_temperature({'a': 0.8, 'b': 0.2}, 1)",
+     "{'a': 0.8, 'b': 0.2}"
+    ],
+    [
+     "apply_temperature({'a': 0.8, 'b': 0.2}, 0.5)",
+     "{'a': 0.941, 'b': 0.059}"
+    ],
+    [
+     "apply_temperature({'a': 0.8, 'b': 0.2}, 2)",
+     "{'a': 0.667, 'b': 0.333}"
+    ]
+   ]
+  },
+  {
+   "id": "unverified",
+   "title": {
+    "en": "Find unverified citations",
+    "es": "Encontrar citas sin verificar"
+   },
+   "prompt": {
+    "en": "An assistant cited some sources. Write `unverified(cited, trusted)` that returns the sorted list of cited sources that are not in the `trusted` list, without duplicates. These are the ones you must check by hand.",
+    "es": "Un asistente citó algunas fuentes. Escribe `unverified(cited, trusted)` que devuelva la lista ordenada de fuentes citadas que no están en la lista `trusted`, sin duplicados. Esas son las que debes revisar a mano."
+   },
+   "starter": "def unverified(cited, trusted):\n    return []\n",
+   "solution": "def unverified(cited, trusted):\n    return sorted(set(cited) - set(trusted))\n",
+   "hint": {
+    "en": "Sets make this short: `set(cited) - set(trusted)` keeps the cited sources that are not trusted; `sorted` turns it into an ordered list.",
+    "es": "Los conjuntos lo hacen corto: `set(cited) - set(trusted)` conserva las fuentes citadas que no son confiables; `sorted` lo convierte en una lista ordenada."
+   },
+   "tests": [
+    [
+     "unverified(['smith2020', 'lee2019'], ['lee2019'])",
+     "['smith2020']"
+    ],
+    [
+     "unverified(['b', 'a', 'b', 'c'], ['c'])",
+     "['a', 'b']"
+    ],
+    [
+     "unverified(['x'], ['x', 'y'])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "greedy-generate",
+   "title": {
+    "en": "Greedy generation",
+    "es": "Generación voraz"
+   },
+   "prompt": {
+    "en": "`follows` maps each word to a dict of next words and their counts. Write `greedy_generate(follows, start, n)` that starts at `start` and adds up to `n` more words, each time choosing the most frequent next word (ties: alphabetically first). Stop early if the current word has no followers. Return the words joined by spaces.",
+    "es": "`follows` asocia cada palabra con un diccionario de palabras siguientes y sus conteos. Escribe `greedy_generate(follows, start, n)` que empiece en `start` y agregue hasta `n` palabras más, eligiendo cada vez la palabra siguiente más frecuente (empates: la alfabéticamente primera). Detente antes si la palabra actual no tiene seguidoras. Devuelve las palabras unidas por espacios."
+   },
+   "starter": "def greedy_generate(follows, start, n):\n    return start\n",
+   "solution": "def greedy_generate(follows, start, n):\n    words = [start]\n    for _ in range(n):\n        options = follows.get(words[-1])\n        if not options:\n            break\n        words.append(min(options, key=lambda w: (-options[w], w)))\n    return \" \".join(words)\n",
+   "hint": {
+    "en": "Keep a list of words. In each step look up the last word; if it has options, pick with the key `(-count, word)`, otherwise stop.",
+    "es": "Guarda una lista de palabras. En cada paso busca la última palabra; si tiene opciones, elige con la clave `(-conteo, palabra)` y si no, detente."
+   },
+   "tests": [
+    [
+     "greedy_generate({'the': {'cat': 2, 'dog': 1}, 'cat': {'sat': 1}, 'sat': {'on': 1}, 'on': {'the': 1}}, 'the', 4)",
+     "'the cat sat on the'"
+    ],
+    [
+     "greedy_generate({'the': {'cat': 2, 'dog': 1}, 'cat': {'sat': 1}}, 'the', 5)",
+     "'the cat sat'"
+    ],
+    [
+     "greedy_generate({'a': {'z': 1, 'b': 1}}, 'a', 3)",
+     "'a b'"
     ]
    ]
   }
@@ -43142,6 +43518,794 @@
     [
      "fitch_score('a', {'a': 'A'})",
      "0"
+    ]
+   ]
+  }
+ ],
+ "ai-data-evaluation": [
+  {
+   "id": "percent-agreement",
+   "title": {
+    "en": "Percent agreement",
+    "es": "Porcentaje de acuerdo"
+   },
+   "prompt": {
+    "en": "Write `percent_agreement(a, b)` that returns the fraction of positions where the two label lists are equal, rounded to 2 decimals.",
+    "es": "Escribe `percent_agreement(a, b)` que devuelva la fracción de posiciones donde las dos listas de etiquetas son iguales, redondeada a 2 decimales."
+   },
+   "starter": "def percent_agreement(a, b):\n    pass\n",
+   "solution": "def percent_agreement(a, b):\n    same = sum(1 for x, y in zip(a, b) if x == y)\n    return round(same / len(a), 2)\n",
+   "hint": {
+    "en": "Count matching pairs with `zip(a, b)`, divide by `len(a)` and round with `round(..., 2)`.",
+    "es": "Cuenta las parejas que coinciden con `zip(a, b)`, divide entre `len(a)` y redondea con `round(..., 2)`."
+   },
+   "tests": [
+    [
+     "percent_agreement(['spam', 'ok', 'ok'], ['spam', 'ok', 'spam'])",
+     "0.67"
+    ],
+    [
+     "percent_agreement(['a', 'b'], ['a', 'b'])",
+     "1.0"
+    ],
+    [
+     "percent_agreement(['x', 'y', 'x', 'y'], ['y', 'x', 'y', 'x'])",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "majority-label",
+   "title": {
+    "en": "Majority vote",
+    "es": "Voto por mayoría"
+   },
+   "prompt": {
+    "en": "Write `majority_label(votes)` that returns the most common label in the list. If two labels tie, return the one that comes first alphabetically.",
+    "es": "Escribe `majority_label(votes)` que devuelva la etiqueta más común de la lista. Si dos etiquetas empatan, devuelve la que va primero en orden alfabético."
+   },
+   "starter": "def majority_label(votes):\n    return votes[0]\n",
+   "solution": "def majority_label(votes):\n    return min(set(votes), key=lambda label: (-votes.count(label), label))\n",
+   "hint": {
+    "en": "Sort or pick with a key of `(-count, label)`: a higher count wins, and for equal counts the smaller (alphabetical) label wins.",
+    "es": "Ordena o elige con una clave `(-conteo, etiqueta)`: gana el conteo más alto y, con conteos iguales, gana la etiqueta menor (alfabética)."
+   },
+   "tests": [
+    [
+     "majority_label(['ok', 'spam', 'spam'])",
+     "'spam'"
+    ],
+    [
+     "majority_label(['spam', 'ok'])",
+     "'ok'"
+    ],
+    [
+     "majority_label(['b', 'c', 'c', 'b', 'a'])",
+     "'b'"
+    ]
+   ]
+  },
+  {
+   "id": "fill-missing",
+   "title": {
+    "en": "Fill missing values",
+    "es": "Rellenar valores faltantes"
+   },
+   "prompt": {
+    "en": "Write `fill_missing(values, train)` that replaces every `None` in `values` with the median of the numbers in `train` (ignore `None` in `train`). For an even count, the median is the average of the two middle numbers.",
+    "es": "Escribe `fill_missing(values, train)` que reemplace cada `None` de `values` por la mediana de los números de `train` (ignora los `None` de `train`). Si la cantidad es par, la mediana es el promedio de los dos números del medio."
+   },
+   "starter": "def fill_missing(values, train):\n    return [0 if v is None else v for v in values]\n",
+   "solution": "def fill_missing(values, train):\n    known = sorted(x for x in train if x is not None)\n    n = len(known)\n    median = known[n // 2] if n % 2 else (known[n // 2 - 1] + known[n // 2]) / 2\n    return [median if v is None else v for v in values]\n",
+   "hint": {
+    "en": "Sort the known training numbers. With an odd count take `known[n // 2]`; with an even count average `known[n // 2 - 1]` and `known[n // 2]`. Only the training list is used, never `values`.",
+    "es": "Ordena los números de entrenamiento conocidos. Con cantidad impar toma `known[n // 2]`; con cantidad par promedia `known[n // 2 - 1]` y `known[n // 2]`. Solo se usa la lista de entrenamiento, nunca `values`."
+   },
+   "tests": [
+    [
+     "fill_missing([None, 5], [1, 2, 3])",
+     "[2, 5]"
+    ],
+    [
+     "fill_missing([None], [4, None, 1, 3, 2])",
+     "[2.5]"
+    ],
+    [
+     "fill_missing([7, None, None], [10, 30, 20])",
+     "[7, 20, 20]"
+    ]
+   ]
+  },
+  {
+   "id": "scale-with-train",
+   "title": {
+    "en": "Scale with training statistics",
+    "es": "Escalar con estadísticas de entrenamiento"
+   },
+   "prompt": {
+    "en": "Write `scale(values, train)` that min-max scales each value using the minimum and maximum of `train`: `(v - lo) / (hi - lo)`, rounded to 2 decimals. Values outside the training range may go below 0 or above 1; do not clip them.",
+    "es": "Escribe `scale(values, train)` que escale cada valor con mín-máx usando el mínimo y el máximo de `train`: `(v - lo) / (hi - lo)`, redondeado a 2 decimales. Los valores fuera del rango de entrenamiento pueden quedar por debajo de 0 o por encima de 1; no los recortes."
+   },
+   "starter": "def scale(values, train):\n    lo, hi = min(values), max(values)\n    return [round((v - lo) / (hi - lo), 2) for v in values]\n",
+   "solution": "def scale(values, train):\n    lo, hi = min(train), max(train)\n    return [round((v - lo) / (hi - lo), 2) for v in values]\n",
+   "hint": {
+    "en": "The starter computes `lo` and `hi` from the values being scaled. Take them from `train` instead, so test data is transformed with the same numbers as training data.",
+    "es": "El código inicial calcula `lo` y `hi` con los valores que se escalan. Tómalos de `train`, para que los datos de prueba se transformen con los mismos números que los de entrenamiento."
+   },
+   "tests": [
+    [
+     "scale([150, 200], [150, 160, 200])",
+     "[0.0, 1.0]"
+    ],
+    [
+     "scale([175], [150, 200])",
+     "[0.5]"
+    ],
+    [
+     "scale([140, 210], [150, 200])",
+     "[-0.2, 1.2]"
+    ]
+   ]
+  },
+  {
+   "id": "precision-recall-at",
+   "title": {
+    "en": "Precision and recall at a threshold",
+    "es": "Precisión y sensibilidad con un umbral"
+   },
+   "prompt": {
+    "en": "Write `precision_recall(scores, labels, t)` that predicts 1 when a score is `>= t` and returns `(precision, recall)`, each rounded to 2 decimals. Use 0.0 for precision when nothing is predicted positive and 0.0 for recall when there are no real positives.",
+    "es": "Escribe `precision_recall(scores, labels, t)` que prediga 1 cuando un puntaje sea `>= t` y devuelva `(precision, recall)`, cada uno redondeado a 2 decimales. Usa 0.0 como precisión cuando nada se prediga positivo y 0.0 como sensibilidad cuando no haya positivos reales."
+   },
+   "starter": "def precision_recall(scores, labels, t):\n    pass\n",
+   "solution": "def precision_recall(scores, labels, t):\n    tp = sum(1 for s, y in zip(scores, labels) if s >= t and y == 1)\n    fp = sum(1 for s, y in zip(scores, labels) if s >= t and y == 0)\n    fn = sum(1 for s, y in zip(scores, labels) if s < t and y == 1)\n    p = tp / (tp + fp) if tp + fp else 0.0\n    r = tp / (tp + fn) if tp + fn else 0.0\n    return round(p, 2), round(r, 2)\n",
+   "hint": {
+    "en": "Count true positives, false positives and false negatives in one pass with `zip(scores, labels)`, then precision = tp / (tp + fp) and recall = tp / (tp + fn), guarding against division by zero.",
+    "es": "Cuenta verdaderos positivos, falsos positivos y falsos negativos en una pasada con `zip(scores, labels)`; luego precisión = tp / (tp + fp) y sensibilidad = tp / (tp + fn), evitando dividir entre cero."
+   },
+   "tests": [
+    [
+     "precision_recall([0.9, 0.8, 0.3, 0.2], [1, 0, 1, 0], 0.5)",
+     "(0.5, 0.5)"
+    ],
+    [
+     "precision_recall([0.9, 0.8, 0.3, 0.2], [1, 0, 1, 0], 0.25)",
+     "(0.67, 1.0)"
+    ],
+    [
+     "precision_recall([0.1, 0.2], [1, 1], 0.5)",
+     "(0.0, 0.0)"
+    ]
+   ]
+  },
+  {
+   "id": "recall-by-group",
+   "title": {
+    "en": "Recall for each group",
+    "es": "Sensibilidad por grupo"
+   },
+   "prompt": {
+    "en": "Write `recall_by_group(rows, t)` where each row is `(group, score, label)`. Return a dict mapping each group to its recall (share of label-1 rows with `score >= t`), rounded to 2 decimals. Every group has at least one label-1 row.",
+    "es": "Escribe `recall_by_group(rows, t)` donde cada fila es `(grupo, puntaje, etiqueta)`. Devuelve un diccionario que asocie cada grupo con su sensibilidad (la fracción de filas con etiqueta 1 cuyo `puntaje >= t`), redondeada a 2 decimales. Cada grupo tiene al menos una fila con etiqueta 1."
+   },
+   "starter": "def recall_by_group(rows, t):\n    found = sum(1 for g, s, y in rows if y == 1 and s >= t)\n    total = sum(1 for g, s, y in rows if y == 1)\n    return {\"all\": round(found / total, 2)}\n",
+   "solution": "def recall_by_group(rows, t):\n    result = {}\n    for group in sorted({g for g, _, _ in rows}):\n        positives = [s for g, s, y in rows if g == group and y == 1]\n        result[group] = round(sum(1 for s in positives if s >= t) / len(positives), 2)\n    return result\n",
+   "hint": {
+    "en": "Loop over the distinct groups. For each one, keep only its label-1 scores and compute the share that reaches the threshold.",
+    "es": "Recorre los grupos distintos. Para cada uno, quédate solo con sus puntajes de etiqueta 1 y calcula qué fracción alcanza el umbral."
+   },
+   "tests": [
+    [
+     "recall_by_group([('A', 0.9, 1), ('A', 0.4, 1), ('B', 0.7, 1), ('B', 0.2, 0)], 0.5)",
+     "{'A': 0.5, 'B': 1.0}"
+    ],
+    [
+     "recall_by_group([('A', 0.9, 1), ('B', 0.3, 1), ('B', 0.6, 1), ('B', 0.1, 1)], 0.5)",
+     "{'A': 1.0, 'B': 0.33}"
+    ],
+    [
+     "recall_by_group([('B', 0.5, 1), ('A', 0.49, 1)], 0.5)",
+     "{'A': 0.0, 'B': 1.0}"
+    ]
+   ]
+  }
+ ],
+ "ai-search-games": [
+  {
+   "id": "bfs-steps",
+   "title": {
+    "en": "Shortest path in a grid",
+    "es": "Camino más corto en una cuadrícula"
+   },
+   "prompt": {
+    "en": "Write `bfs_steps(grid, start, goal)` where `grid` is a list of strings (`#` is a wall) and `start`/`goal` are `(row, col)`. Moving one cell up, down, left or right is one step. Return the fewest steps to reach the goal, or `-1` if it cannot be reached.",
+    "es": "Escribe `bfs_steps(grid, start, goal)` donde `grid` es una lista de cadenas (`#` es una pared) y `start`/`goal` son `(fila, columna)`. Moverse una celda arriba, abajo, izquierda o derecha es un paso. Devuelve la menor cantidad de pasos para llegar a la meta, o `-1` si no se puede llegar."
+   },
+   "starter": "from collections import deque\n\ndef bfs_steps(grid, start, goal):\n    return abs(start[0] - goal[0]) + abs(start[1] - goal[1])\n",
+   "solution": "from collections import deque\n\ndef bfs_steps(grid, start, goal):\n    rows, cols = len(grid), len(grid[0])\n    dist = {start: 0}\n    queue = deque([start])\n    while queue:\n        r, c = queue.popleft()\n        if (r, c) == goal:\n            return dist[(r, c)]\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            n = (r + dr, c + dc)\n            if 0 <= n[0] < rows and 0 <= n[1] < cols and grid[n[0]][n[1]] != \"#\" and n not in dist:\n                dist[n] = dist[(r, c)] + 1\n                queue.append(n)\n    return -1\n",
+   "hint": {
+    "en": "Use a `deque` as a queue and a dict `dist` that stores the step count of every cell you have seen. When you pop the goal, return its distance; if the queue empties, return -1.",
+    "es": "Usa un `deque` como cola y un diccionario `dist` que guarde la cantidad de pasos de cada celda que ya viste. Cuando saques la meta, devuelve su distancia; si la cola se vacía, devuelve -1."
+   },
+   "tests": [
+    [
+     "bfs_steps(['...', '...', '...'], (0, 0), (2, 2))",
+     "4"
+    ],
+    [
+     "bfs_steps(['.#.', '.#.', '...'], (0, 0), (0, 2))",
+     "6"
+    ],
+    [
+     "bfs_steps(['.#.', '##.', '...'], (0, 0), (2, 2))",
+     "-1"
+    ]
+   ]
+  },
+  {
+   "id": "manhattan",
+   "title": {
+    "en": "Manhattan distance heuristic",
+    "es": "Heurística de distancia Manhattan"
+   },
+   "prompt": {
+    "en": "Write `manhattan(board, goal)` for the 8-puzzle: both are 9-character strings read row by row, with `.` as the blank. Return the sum over all tiles (not the blank) of how many rows plus columns each tile is from its position in `goal`.",
+    "es": "Escribe `manhattan(board, goal)` para el 8-puzzle: ambos son cadenas de 9 caracteres leídas fila por fila, con `.` como espacio vacío. Devuelve la suma, sobre todas las fichas (no el vacío), de cuántas filas más columnas está cada ficha de su posición en `goal`."
+   },
+   "starter": "def manhattan(board, goal):\n    return sum(1 for a, b in zip(board, goal) if a != \".\" and a != b)\n",
+   "solution": "def manhattan(board, goal):\n    total = 0\n    for i, tile in enumerate(board):\n        if tile != \".\":\n            j = goal.index(tile)\n            total += abs(i // 3 - j // 3) + abs(i % 3 - j % 3)\n    return total\n",
+   "hint": {
+    "en": "For a position `i`, the row is `i // 3` and the column is `i % 3`. Find each tile's goal position with `goal.index(tile)`. The starter counts misplaced tiles instead.",
+    "es": "Para una posición `i`, la fila es `i // 3` y la columna es `i % 3`. Encuentra la posición meta de cada ficha con `goal.index(tile)`. El código inicial cuenta fichas fuera de lugar en su lugar."
+   },
+   "tests": [
+    [
+     "manhattan('12345678.', '12345678.')",
+     "0"
+    ],
+    [
+     "manhattan('1234567.8', '12345678.')",
+     "1"
+    ],
+    [
+     "manhattan('8.3412765', '12345678.')",
+     "11"
+    ]
+   ]
+  },
+  {
+   "id": "minimax-tree",
+   "title": {
+    "en": "Minimax on a nested tree",
+    "es": "Minimax en un árbol anidado"
+   },
+   "prompt": {
+    "en": "A game tree is a nested list: a number is a final score, a list holds the positions after each possible move. Write `minimax(tree, maximizing)` that returns the value of the tree when the player to move maximizes (`True`) or minimizes (`False`), with players alternating at each level.",
+    "es": "Un árbol de juego es una lista anidada: un número es un puntaje final y una lista contiene las posiciones después de cada jugada posible. Escribe `minimax(tree, maximizing)` que devuelva el valor del árbol cuando el jugador que mueve maximiza (`True`) o minimiza (`False`), alternando jugadores en cada nivel."
+   },
+   "starter": "def minimax(tree, maximizing):\n    if isinstance(tree, (int, float)):\n        return tree\n    values = [minimax(child, maximizing) for child in tree]\n    return max(values)\n",
+   "solution": "def minimax(tree, maximizing):\n    if isinstance(tree, (int, float)):\n        return tree\n    values = [minimax(child, not maximizing) for child in tree]\n    return max(values) if maximizing else min(values)\n",
+   "hint": {
+    "en": "Recurse with `not maximizing` so the players alternate, and use `max` or `min` depending on whose turn it is.",
+    "es": "Haz la recursión con `not maximizing` para que los jugadores se alternen, y usa `max` o `min` según a quién le toque."
+   },
+   "tests": [
+    [
+     "minimax([[3, 12, 8], [2, 4, 6], [14, 5, 2]], True)",
+     "3"
+    ],
+    [
+     "minimax([[3, 12, 8], [2, 4, 6], [14, 5, 2]], False)",
+     "6"
+    ],
+    [
+     "minimax(7, True)",
+     "7"
+    ],
+    [
+     "minimax([[1, [4, 9]], [[0, 6], 5]], True)",
+     "5"
+    ]
+   ]
+  },
+  {
+   "id": "ttt-winner",
+   "title": {
+    "en": "Who won?",
+    "es": "¿Quién ganó?"
+   },
+   "prompt": {
+    "en": "Write `winner(board)` where `board` is a 9-character tic-tac-toe string read row by row using `X`, `O` and `.`. Return `\"X\"` or `\"O\"` if that player has three in a row (row, column or diagonal), otherwise `None`.",
+    "es": "Escribe `winner(board)` donde `board` es una cadena de gato (tres en raya) de 9 caracteres leída fila por fila con `X`, `O` y `.`. Devuelve `\"X\"` u `\"O\"` si ese jugador tiene tres en línea (fila, columna o diagonal) y si no, `None`."
+   },
+   "starter": "def winner(board):\n    for r in range(3):\n        row = board[r * 3:r * 3 + 3]\n        if row in (\"XXX\", \"OOO\"):\n            return row[0]\n    return None\n",
+   "solution": "LINES = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]\n\ndef winner(board):\n    for i, j, k in LINES:\n        if board[i] != \".\" and board[i] == board[j] == board[k]:\n            return board[i]\n    return None\n",
+   "hint": {
+    "en": "List all eight lines as index triples: three rows, three columns and two diagonals. The starter only checks rows.",
+    "es": "Enumera las ocho líneas como tríos de índices: tres filas, tres columnas y dos diagonales. El código inicial solo revisa las filas."
+   },
+   "tests": [
+    [
+     "winner('XXXOO....')",
+     "'X'"
+    ],
+    [
+     "winner('XO.XO..O.')",
+     "'O'"
+    ],
+    [
+     "winner('X.O.XO..X')",
+     "'X'"
+    ],
+    [
+     "winner('XOXOOXXXO')",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "nim-move",
+   "title": {
+    "en": "A perfect Nim move",
+    "es": "Una jugada perfecta en Nim"
+   },
+   "prompt": {
+    "en": "In Nim each player takes 1, 2 or 3 sticks and whoever takes the last stick wins. Write `best_take(sticks)` that returns a number of sticks to take that leaves the opponent in a losing position, or `1` if every move loses. If several moves win, return the smallest.",
+    "es": "En Nim cada jugador toma 1, 2 o 3 palitos y gana quien toma el último. Escribe `best_take(sticks)` que devuelva cuántos palitos tomar para dejar al rival en una posición perdedora, o `1` si todas las jugadas pierden. Si varias jugadas ganan, devuelve la menor."
+   },
+   "starter": "def best_take(sticks):\n    return min(3, sticks)\n",
+   "solution": "from functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef can_win(n):\n    return any(not can_win(n - t) for t in (1, 2, 3) if t <= n)\n\ndef best_take(sticks):\n    for t in (1, 2, 3):\n        if t <= sticks and not can_win(sticks - t):\n            return t\n    return 1\n",
+   "hint": {
+    "en": "Write a helper `can_win(n)` that is `True` if some take leads to a position where the opponent cannot win (`can_win(0)` is `False`). Then try 1, 2 and 3 in order.",
+    "es": "Escribe una función auxiliar `can_win(n)` que sea `True` si alguna toma lleva a una posición donde el rival no puede ganar (`can_win(0)` es `False`). Luego prueba 1, 2 y 3 en orden."
+   },
+   "tests": [
+    [
+     "best_take(5)",
+     "1"
+    ],
+    [
+     "best_take(7)",
+     "3"
+    ],
+    [
+     "best_take(10)",
+     "2"
+    ],
+    [
+     "best_take(8)",
+     "1"
+    ],
+    [
+     "best_take(3)",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "q-update",
+   "title": {
+    "en": "One Q-learning update",
+    "es": "Una actualización de Q-learning"
+   },
+   "prompt": {
+    "en": "Write `q_update(q, reward, next_best, alpha, gamma)` that returns the new estimate `q + alpha * (reward + gamma * next_best - q)`, rounded to 3 decimals.",
+    "es": "Escribe `q_update(q, reward, next_best, alpha, gamma)` que devuelva la nueva estimación `q + alpha * (reward + gamma * next_best - q)`, redondeada a 3 decimales."
+   },
+   "starter": "def q_update(q, reward, next_best, alpha, gamma):\n    return round(reward + gamma * next_best, 3)\n",
+   "solution": "def q_update(q, reward, next_best, alpha, gamma):\n    target = reward + gamma * next_best\n    return round(q + alpha * (target - q), 3)\n",
+   "hint": {
+    "en": "First compute the target `reward + gamma * next_best`, then move `q` only part of the way there: `q + alpha * (target - q)`.",
+    "es": "Primero calcula el objetivo `reward + gamma * next_best` y luego mueve `q` solo una parte del camino: `q + alpha * (target - q)`."
+   },
+   "tests": [
+    [
+     "q_update(0.0, -1, 0.0, 0.5, 0.9)",
+     "-0.5"
+    ],
+    [
+     "q_update(2.0, -1, 6.0, 0.5, 0.5)",
+     "2.0"
+    ],
+    [
+     "q_update(4.0, 10, 0.0, 0.1, 0.9)",
+     "4.6"
+    ]
+   ]
+  }
+ ],
+ "ai-vision-generative": [
+  {
+   "id": "to-gray",
+   "title": {
+    "en": "Color to gray",
+    "es": "De color a gris"
+   },
+   "prompt": {
+    "en": "Write `to_gray(r, g, b)` that returns the brightness `0.299*r + 0.587*g + 0.114*b` rounded to the nearest whole number with `round`.",
+    "es": "Escribe `to_gray(r, g, b)` que devuelva el brillo `0.299*r + 0.587*g + 0.114*b` redondeado al entero más cercano con `round`."
+   },
+   "starter": "def to_gray(r, g, b):\n    return round((r + g + b) / 3)\n",
+   "solution": "def to_gray(r, g, b):\n    return round(0.299 * r + 0.587 * g + 0.114 * b)\n",
+   "hint": {
+    "en": "A plain average treats the three colors equally; the weighted sum gives green the most weight because eyes are most sensitive to it.",
+    "es": "Un promedio simple trata igual a los tres colores; la suma ponderada le da más peso al verde porque el ojo es más sensible a él."
+   },
+   "tests": [
+    [
+     "to_gray(255, 0, 0)",
+     "76"
+    ],
+    [
+     "to_gray(0, 255, 0)",
+     "150"
+    ],
+    [
+     "to_gray(255, 255, 255)",
+     "255"
+    ],
+    [
+     "to_gray(135, 206, 235)",
+     "188"
+    ]
+   ]
+  },
+  {
+   "id": "convolve",
+   "title": {
+    "en": "Apply a 3x3 filter",
+    "es": "Aplicar un filtro de 3x3"
+   },
+   "prompt": {
+    "en": "Write `convolve(img, k)` where `img` is a list of rows of numbers and `k` is a 3x3 kernel. Return the feature map: for every position where the kernel fits entirely inside the image, the sum of `img[r+i][c+j] * k[i][j]`. An image of H rows and W columns gives (H−2) rows of (W−2) values.",
+    "es": "Escribe `convolve(img, k)` donde `img` es una lista de filas de números y `k` es un kernel de 3x3. Devuelve el mapa de características: para cada posición donde el kernel cabe completo dentro de la imagen, la suma de `img[r+i][c+j] * k[i][j]`. Una imagen de H filas y W columnas da (H−2) filas de (W−2) valores."
+   },
+   "starter": "def convolve(img, k):\n    return []\n",
+   "solution": "def convolve(img, k):\n    rows, cols = len(img) - 2, len(img[0]) - 2\n    return [[sum(img[r + i][c + j] * k[i][j] for i in range(3) for j in range(3))\n             for c in range(cols)] for r in range(rows)]\n",
+   "hint": {
+    "en": "Two outer loops over `r` in `range(len(img) - 2)` and `c` in `range(len(img[0]) - 2)`, and inside them a sum over `i` and `j` in `range(3)`.",
+    "es": "Dos ciclos externos sobre `r` en `range(len(img) - 2)` y `c` en `range(len(img[0]) - 2)`, y dentro una suma sobre `i` y `j` en `range(3)`."
+   },
+   "tests": [
+    [
+     "convolve([[0, 0, 9, 9]] * 3, [[-1, 0, 1]] * 3)",
+     "[[27, 27]]"
+    ],
+    [
+     "convolve([[1, 2, 3], [4, 5, 6], [7, 8, 9]], [[1, 1, 1]] * 3)",
+     "[[45]]"
+    ],
+    [
+     "convolve([[5] * 4] * 4, [[-1, 0, 1]] * 3)",
+     "[[0, 0], [0, 0]]"
+    ]
+   ]
+  },
+  {
+   "id": "max-pool",
+   "title": {
+    "en": "Max pooling",
+    "es": "Max pooling"
+   },
+   "prompt": {
+    "en": "Write `max_pool(fmap)` that splits a feature map with an even number of rows and columns into 2x2 blocks and keeps the largest value of each block, returning a map half as tall and half as wide.",
+    "es": "Escribe `max_pool(fmap)` que divida un mapa de características con un número par de filas y columnas en bloques de 2x2 y conserve el valor más grande de cada bloque, devolviendo un mapa con la mitad de alto y la mitad de ancho."
+   },
+   "starter": "def max_pool(fmap):\n    return [row[::2] for row in fmap[::2]]\n",
+   "solution": "def max_pool(fmap):\n    return [[max(fmap[r][c], fmap[r][c + 1], fmap[r + 1][c], fmap[r + 1][c + 1])\n             for c in range(0, len(fmap[0]), 2)] for r in range(0, len(fmap), 2)]\n",
+   "hint": {
+    "en": "Step `r` and `c` by 2 with `range(0, n, 2)` and take the `max` of the four values at `(r, c)`, `(r, c+1)`, `(r+1, c)` and `(r+1, c+1)`.",
+    "es": "Avanza `r` y `c` de 2 en 2 con `range(0, n, 2)` y toma el `max` de los cuatro valores en `(r, c)`, `(r, c+1)`, `(r+1, c)` y `(r+1, c+1)`."
+   },
+   "tests": [
+    [
+     "max_pool([[1, 2], [3, 4]])",
+     "[[4]]"
+    ],
+    [
+     "max_pool([[0, 27, 27, 0], [0, 27, 27, 0], [0, 18, 18, 0], [0, 9, 9, 0]])",
+     "[[27, 27], [18, 18]]"
+    ],
+    [
+     "max_pool([[5, 1, 0, 0], [1, 1, 0, 7]])",
+     "[[5, 7]]"
+    ]
+   ]
+  },
+  {
+   "id": "cosine",
+   "title": {
+    "en": "Cosine similarity",
+    "es": "Similitud coseno"
+   },
+   "prompt": {
+    "en": "Write `cosine(a, b)` that returns the cosine similarity of two vectors, `dot(a, b) / (|a| * |b|)`, rounded to 3 decimals.",
+    "es": "Escribe `cosine(a, b)` que devuelva la similitud coseno de dos vectores, `dot(a, b) / (|a| * |b|)`, redondeada a 3 decimales."
+   },
+   "starter": "def cosine(a, b):\n    return round(sum(x * y for x, y in zip(a, b)), 3)\n",
+   "solution": "import math\n\ndef cosine(a, b):\n    dot = sum(x * y for x, y in zip(a, b))\n    return round(dot / (math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b))), 3)\n",
+   "hint": {
+    "en": "The starter returns only the dot product. Divide it by the product of the two lengths, where the length of `a` is `math.sqrt(sum(x * x for x in a))`.",
+    "es": "El código inicial devuelve solo el producto punto. Divídelo entre el producto de las dos longitudes, donde la longitud de `a` es `math.sqrt(sum(x * x for x in a))`."
+   },
+   "tests": [
+    [
+     "cosine([1, 0], [0, 1])",
+     "0.0"
+    ],
+    [
+     "cosine([2, 2], [1, 1])",
+     "1.0"
+    ],
+    [
+     "cosine([1, 2, 3], [-1, -2, -3])",
+     "-1.0"
+    ],
+    [
+     "cosine([3, 4], [4, 3])",
+     "0.96"
+    ]
+   ]
+  },
+  {
+   "id": "most-similar",
+   "title": {
+    "en": "Search by meaning",
+    "es": "Buscar por significado"
+   },
+   "prompt": {
+    "en": "Write `most_similar(query, items)` where `items` is a dict from names to vectors. Return the name whose vector has the highest cosine similarity with `query`.",
+    "es": "Escribe `most_similar(query, items)` donde `items` es un diccionario de nombres a vectores. Devuelve el nombre cuyo vector tiene la mayor similitud coseno con `query`."
+   },
+   "starter": "def most_similar(query, items):\n    return min(items, key=lambda n: sum((a - b) ** 2 for a, b in zip(query, items[n])))\n",
+   "solution": "import math\n\ndef cos(a, b):\n    dot = sum(x * y for x, y in zip(a, b))\n    return dot / (math.sqrt(sum(x * x for x in a)) * math.sqrt(sum(y * y for y in b)))\n\ndef most_similar(query, items):\n    return max(items, key=lambda n: cos(query, items[n]))\n",
+   "hint": {
+    "en": "The starter uses plain distance, which is fooled by vectors that point the same way but have different lengths. Use `max` with cosine similarity as the key.",
+    "es": "El código inicial usa la distancia simple, que se confunde con vectores que apuntan igual pero tienen longitudes distintas. Usa `max` con la similitud coseno como clave."
+   },
+   "tests": [
+    [
+     "most_similar([1, 0], {'cat': [0.9, 0.1], 'car': [0.1, 0.9]})",
+     "'cat'"
+    ],
+    [
+     "most_similar([1, 1], {'small': [0.2, 0.2], 'tilted': [1.0, 0.4]})",
+     "'small'"
+    ],
+    [
+     "most_similar([0, 1, 1], {'boat': [0, 5, 5], 'fish': [1, 0, 1]})",
+     "'boat'"
+    ]
+   ]
+  },
+  {
+   "id": "noise-step",
+   "title": {
+    "en": "One diffusion noise step",
+    "es": "Un paso de ruido de difusión"
+   },
+   "prompt": {
+    "en": "Write `add_noise(image, noise, k)` that returns, for each position, `k * pixel + sqrt(1 - k*k) * noise_value`, rounded to 2 decimals. With `k = 1` the image is unchanged; with `k = 0` only noise is left.",
+    "es": "Escribe `add_noise(image, noise, k)` que devuelva, para cada posición, `k * píxel + sqrt(1 - k*k) * valor_de_ruido`, redondeado a 2 decimales. Con `k = 1` la imagen no cambia; con `k = 0` solo queda ruido."
+   },
+   "starter": "def add_noise(image, noise, k):\n    return [round(p + z, 2) for p, z in zip(image, noise)]\n",
+   "solution": "import math\n\ndef add_noise(image, noise, k):\n    s = math.sqrt(1 - k * k)\n    return [round(k * p + s * z, 2) for p, z in zip(image, noise)]\n",
+   "hint": {
+    "en": "Compute the noise weight once with `math.sqrt(1 - k * k)`, then combine each pixel and noise value with `zip`.",
+    "es": "Calcula una vez el peso del ruido con `math.sqrt(1 - k * k)` y luego combina cada píxel con su valor de ruido usando `zip`."
+   },
+   "tests": [
+    [
+     "add_noise([1, -1], [0.5, 0.5], 1)",
+     "[1.0, -1.0]"
+    ],
+    [
+     "add_noise([1, -1], [0.5, -0.3], 0)",
+     "[0.5, -0.3]"
+    ],
+    [
+     "add_noise([1.0, -1.0], [1.0, 1.0], 0.6)",
+     "[1.4, 0.2]"
+    ]
+   ]
+  }
+ ],
+ "ai-using-llms-responsibly": [
+  {
+   "id": "fit-history",
+   "title": {
+    "en": "Fit the newest messages",
+    "es": "Hacer caber los mensajes más nuevos"
+   },
+   "prompt": {
+    "en": "Write `fit_history(messages, budget)`. Each message costs as many tokens as it has words (`len(text.split())`). Starting from the newest (last) message and going backwards, keep messages while the total stays within `budget`; stop at the first one that does not fit. Return the kept messages in their original order.",
+    "es": "Escribe `fit_history(messages, budget)`. Cada mensaje cuesta tantos tokens como palabras tiene (`len(text.split())`). Empezando por el mensaje más nuevo (el último) y yendo hacia atrás, conserva mensajes mientras el total no supere `budget`; detente en el primero que no quepa. Devuelve los mensajes conservados en su orden original."
+   },
+   "starter": "def fit_history(messages, budget):\n    kept, used = [], 0\n    for m in messages:\n        if used + len(m.split()) > budget:\n            break\n        kept.append(m)\n        used += len(m.split())\n    return kept\n",
+   "solution": "def fit_history(messages, budget):\n    kept, used = [], 0\n    for m in reversed(messages):\n        cost = len(m.split())\n        if used + cost > budget:\n            break\n        kept.insert(0, m)\n        used += cost\n    return kept\n",
+   "hint": {
+    "en": "The starter keeps the oldest messages. Loop over `reversed(messages)` and insert each kept message at the front with `kept.insert(0, m)` so the order stays original.",
+    "es": "El código inicial conserva los mensajes más viejos. Recorre `reversed(messages)` e inserta cada mensaje conservado al principio con `kept.insert(0, m)` para mantener el orden original."
+   },
+   "tests": [
+    [
+     "fit_history(['a b c', 'd e', 'f'], 3)",
+     "['d e', 'f']"
+    ],
+    [
+     "fit_history(['a b c', 'd e', 'f'], 10)",
+     "['a b c', 'd e', 'f']"
+    ],
+    [
+     "fit_history(['one two', 'three four five'], 2)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "chunk-words",
+   "title": {
+    "en": "Overlapping chunks",
+    "es": "Fragmentos superpuestos"
+   },
+   "prompt": {
+    "en": "Write `chunk_words(text, size, overlap)` that splits `text` into words and returns chunks of `size` words joined by spaces, where each chunk starts `size - overlap` words after the previous one. Stop when a chunk would start past the last word.",
+    "es": "Escribe `chunk_words(text, size, overlap)` que divida `text` en palabras y devuelva fragmentos de `size` palabras unidas por espacios, donde cada fragmento empieza `size - overlap` palabras después del anterior. Detente cuando un fragmento empezaría después de la última palabra."
+   },
+   "starter": "def chunk_words(text, size, overlap):\n    w = text.split()\n    return [\" \".join(w[i:i + size]) for i in range(0, len(w), size)]\n",
+   "solution": "def chunk_words(text, size, overlap):\n    w = text.split()\n    return [\" \".join(w[i:i + size]) for i in range(0, len(w), size - overlap)]\n",
+   "hint": {
+    "en": "Only the step changes: move forward by `size - overlap` words each time, so the last `overlap` words of one chunk start the next.",
+    "es": "Solo cambia el paso: avanza `size - overlap` palabras cada vez, así las últimas `overlap` palabras de un fragmento inician el siguiente."
+   },
+   "tests": [
+    [
+     "chunk_words('a b c d e', 3, 1)",
+     "['a b c', 'c d e', 'e']"
+    ],
+    [
+     "chunk_words('a b c d', 2, 0)",
+     "['a b', 'c d']"
+    ],
+    [
+     "chunk_words('one two three four', 3, 2)",
+     "['one two three', 'two three four', 'three four', 'four']"
+    ]
+   ]
+  },
+  {
+   "id": "best-chunk",
+   "title": {
+    "en": "Retrieve the best chunk",
+    "es": "Recuperar el mejor fragmento"
+   },
+   "prompt": {
+    "en": "Write `best_chunk(question, chunks)` that returns the index of the chunk sharing the most distinct lowercase words with the question (split on spaces, after removing `?`, `.` and `,`). Ties go to the lowest index.",
+    "es": "Escribe `best_chunk(question, chunks)` que devuelva el índice del fragmento que comparte más palabras distintas en minúsculas con la pregunta (separadas por espacios, después de quitar `?`, `.` y `,`). Los empates se quedan con el índice más bajo."
+   },
+   "starter": "def best_chunk(question, chunks):\n    return 0\n",
+   "solution": "def words(text):\n    for ch in \"?.,\":\n        text = text.replace(ch, \"\")\n    return set(text.lower().split())\n\ndef best_chunk(question, chunks):\n    q = words(question)\n    scores = [len(q & words(c)) for c in chunks]\n    return scores.index(max(scores))\n",
+   "hint": {
+    "en": "Turn each text into a set of cleaned lowercase words, score each chunk with `len(q & words(chunk))`, and `scores.index(max(scores))` gives the first best index.",
+    "es": "Convierte cada texto en un conjunto de palabras limpias en minúsculas, puntúa cada fragmento con `len(q & words(chunk))`, y `scores.index(max(scores))` da el primer mejor índice."
+   },
+   "tests": [
+    [
+     "best_chunk('When is the library open?', ['Exams are closed book.', 'The library is open from 8 to 10.'])",
+     "1"
+    ],
+    [
+     "best_chunk('Late work?', ['Late work loses points.', 'Work late, lose sleep.'])",
+     "0"
+    ],
+    [
+     "best_chunk('Can I use AI tools?', ['Groups have four members.', 'You may use AI tools to brainstorm.', 'Tools are in the lab.'])",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "redact-emails",
+   "title": {
+    "en": "Redact email addresses",
+    "es": "Ocultar direcciones de correo"
+   },
+   "prompt": {
+    "en": "Write `redact(text)` that replaces every email address with `[email]`. Treat an email as one or more letters, digits, dots, underscores or hyphens, then `@`, then a domain made of letters, digits, hyphens and dots that ends with a dot and at least two letters.",
+    "es": "Escribe `redact(text)` que reemplace cada dirección de correo por `[email]`. Considera un correo como una o más letras, dígitos, puntos, guiones bajos o guiones, luego `@`, luego un dominio de letras, dígitos, guiones y puntos que termina con un punto y al menos dos letras."
+   },
+   "starter": "def redact(text):\n    return text.replace(\"@\", \"[at]\")\n",
+   "solution": "import re\n\ndef redact(text):\n    return re.sub(r\"[\\w.-]+@[\\w-]+(\\.[\\w-]+)*\\.[A-Za-z]{2,}\", \"[email]\", text)\n",
+   "hint": {
+    "en": "Use `re.sub` with a pattern like `[\\w.-]+@[\\w-]+(\\.[\\w-]+)*\\.[A-Za-z]{2,}`, which also stops before a sentence-ending period.",
+    "es": "Usa `re.sub` con un patrón como `[\\w.-]+@[\\w-]+(\\.[\\w-]+)*\\.[A-Za-z]{2,}`, que además se detiene antes de un punto final de oración."
+   },
+   "tests": [
+    [
+     "redact('Write to ana@school.example today')",
+     "'Write to [email] today'"
+    ],
+    [
+     "redact('a.b-c@mail.co.uk and x_y@site.org.')",
+     "'[email] and [email].'"
+    ],
+    [
+     "redact('no emails here @home')",
+     "'no emails here @home'"
+    ]
+   ]
+  },
+  {
+   "id": "check-tool-call",
+   "title": {
+    "en": "Validate a tool call",
+    "es": "Validar una llamada a herramienta"
+   },
+   "prompt": {
+    "en": "Write `check_call(text, allowed)`. `text` should be JSON like `{\"tool\": \"name\", \"args\": {...}}`. Return `\"bad json\"` if it cannot be parsed, `\"unknown tool\"` if the tool is not in `allowed`, `\"needs approval\"` if the tool is `\"send_email\"` or `\"delete_file\"`, and `\"ok\"` otherwise.",
+    "es": "Escribe `check_call(text, allowed)`. `text` debería ser un JSON como `{\"tool\": \"nombre\", \"args\": {...}}`. Devuelve `\"bad json\"` si no se puede leer, `\"unknown tool\"` si la herramienta no está en `allowed`, `\"needs approval\"` si la herramienta es `\"send_email\"` o `\"delete_file\"`, y `\"ok\"` en cualquier otro caso."
+   },
+   "starter": "import json\n\ndef check_call(text, allowed):\n    call = json.loads(text)\n    return \"ok\"\n",
+   "solution": "import json\n\ndef check_call(text, allowed):\n    try:\n        call = json.loads(text)\n    except json.JSONDecodeError:\n        return \"bad json\"\n    tool = call.get(\"tool\")\n    if tool not in allowed:\n        return \"unknown tool\"\n    if tool in (\"send_email\", \"delete_file\"):\n        return \"needs approval\"\n    return \"ok\"\n",
+   "hint": {
+    "en": "Wrap `json.loads` in `try/except json.JSONDecodeError`, then check the allow-list before the approval list.",
+    "es": "Envuelve `json.loads` en `try/except json.JSONDecodeError` y luego revisa la lista de permitidas antes que la de aprobación."
+   },
+   "tests": [
+    [
+     "check_call('{\"tool\": \"calculator\", \"args\": {}}', ['calculator'])",
+     "'ok'"
+    ],
+    [
+     "check_call('{\"tool\": \"rm\", \"args\": {}}', ['calculator'])",
+     "'unknown tool'"
+    ],
+    [
+     "check_call('{\"tool\": \"send_email\", \"args\": {}}', ['calculator', 'send_email'])",
+     "'needs approval'"
+    ],
+    [
+     "check_call('call the calculator please', ['calculator'])",
+     "'bad json'"
+    ]
+   ]
+  },
+  {
+   "id": "grade-answer",
+   "title": {
+    "en": "Grade an answer",
+    "es": "Calificar una respuesta"
+   },
+   "prompt": {
+    "en": "Write `grade(answer, must, banned)` that returns `\"pass\"` if every phrase in `must` appears in the answer and no phrase in `banned` does (both checks ignore upper/lower case). Otherwise return `\"fail\"`.",
+    "es": "Escribe `grade(answer, must, banned)` que devuelva `\"pass\"` si cada frase de `must` aparece en la respuesta y ninguna frase de `banned` aparece (ambas revisiones ignoran mayúsculas y minúsculas). En otro caso devuelve `\"fail\"`."
+   },
+   "starter": "def grade(answer, must, banned):\n    return \"pass\" if all(m in answer for m in must) else \"fail\"\n",
+   "solution": "def grade(answer, must, banned):\n    text = answer.lower()\n    ok = all(m.lower() in text for m in must) and not any(b.lower() in text for b in banned)\n    return \"pass\" if ok else \"fail\"\n",
+   "hint": {
+    "en": "Lower-case the answer and each phrase before comparing, and add the second check with `not any(...)` for the banned phrases.",
+    "es": "Pasa a minúsculas la respuesta y cada frase antes de comparar, y agrega la segunda revisión con `not any(...)` para las frases prohibidas."
+   },
+   "tests": [
+    [
+     "grade('Recall is the share of real cases caught.', ['real cases', 'caught'], [])",
+     "'pass'"
+    ],
+    [
+     "grade('Overfitting means memorizing Training data.', ['training data'], [])",
+     "'pass'"
+    ],
+    [
+     "grade('It was invented in 1843 by Ada.', ['not in the notes'], ['1843'])",
+     "'fail'"
+    ],
+    [
+     "grade('That is not in the notes.', ['not in the notes'], ['invented'])",
+     "'pass'"
+    ],
+    [
+     "grade('Guaranteed cure, trust me.', ['see a doctor'], ['guaranteed'])",
+     "'fail'"
     ]
    ]
   }

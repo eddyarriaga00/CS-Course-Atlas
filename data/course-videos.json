@@ -4576,11 +4576,10 @@
      "length": "7:13"
     },
     "Overfitting": {
-     "id": "o3DztvnfAJg",
+     "id": "EuBBz3bI-aA",
      "type": "video",
-     "title": "Underfitting & Overfitting - Explained",
-     "channel": "NStatum",
-     "length": "2:53"
+     "title": "Machine Learning Fundamentals: Bias and Variance",
+     "channel": "StatQuest with Josh Starmer"
     },
     "Evaluating a Model": {
      "id": "fSytzGwwBVw",
@@ -11774,6 +11773,160 @@
      "type": "video",
      "title": "Genome-Wide Association Studies - Karen Mohlke (2012)",
      "channel": "National Human Genome Research Institute"
+    }
+   }
+  },
+  "ai-data-evaluation": {
+   "series": {
+    "id": "PLOU2XLYxmsILTKLltkh859KJ9BizDvd_S",
+    "type": "playlist",
+    "title": "Machine Learning Crash Course",
+    "channel": "Google for Developers"
+   },
+   "topics": {
+    "Collecting and Labeling Data": {
+     "id": "lMwX-n_1NXs",
+     "type": "video",
+     "title": "What is Data Labeling ? | Prepare Your Data for ML and AI | Attaching meaning to digital data 27",
+     "channel": "What's AI by Louis-François Bouchard"
+    },
+    "Cleaning and Preparing Data": {
+     "id": "P8ERBy91Y90",
+     "type": "video",
+     "title": "How is data prepared for machine learning?",
+     "channel": "AltexSoft"
+    },
+    "Thresholds and Trade-offs": {
+     "id": "4jRBRDbJemM",
+     "type": "video",
+     "title": "ROC and AUC, Clearly Explained!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Data Leakage and Shift": {
+     "id": "n9jz7G68pVg",
+     "type": "video",
+     "title": "What is Data Leakage In Machine Learning?",
+     "channel": "Krish Naik"
+    },
+    "Measuring Fairness": {
+     "id": "NIwexiIjASA",
+     "type": "video",
+     "title": "Machine Learning Crash Course: Fairness",
+     "channel": "Google for Developers"
+    }
+   }
+  },
+  "ai-search-games": {
+   "topics": {
+    "Problems as Search": {
+     "id": "WbzNRTTrX0g",
+     "type": "video",
+     "title": "Search - Lecture 0 - CS50's Introduction to Artificial Intelligence with Python 2020",
+     "channel": "CS50"
+    },
+    "Breadth-First and Depth-First Search": {
+     "id": "rop0W4QDOUI",
+     "type": "video",
+     "title": "Maze Solving - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Heuristics and A* Search": {
+     "id": "ySN5Wnu88nE",
+     "type": "video",
+     "title": "A* (A Star) Search Algorithm - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Minimax and Game Trees": {
+     "id": "l-hh51ncgDI",
+     "type": "video",
+     "title": "Algorithms Explained – minimax and alpha-beta pruning",
+     "channel": "Sebastian Lague"
+    },
+    "Learning from Rewards": {
+     "id": "kEGAMppyWkQ",
+     "type": "video",
+     "title": "Q-Learning Explained - Reinforcement Learning Tutorial",
+     "channel": "AssemblyAI"
+    }
+   }
+  },
+  "ai-vision-generative": {
+   "series": {
+    "id": "PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+    "type": "playlist",
+    "title": "Neural networks",
+    "channel": "3Blue1Brown"
+   },
+   "topics": {
+    "Images as Numbers": {
+     "id": "15aqFQQVBWU",
+     "type": "video",
+     "title": "Images, Pixels and RGB",
+     "channel": "CodeAI"
+    },
+    "Filters and Features": {
+     "id": "C_zFhWdM4ic",
+     "type": "video",
+     "title": "How Blurs & Filters Work - Computerphile",
+     "channel": "Computerphile"
+    },
+    "How Image Recognition Works": {
+     "id": "py5byOOHZM8",
+     "type": "video",
+     "title": "CNN: Convolutional Neural Networks Explained - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Embeddings and Similarity": {
+     "id": "KcSXcpluDe4",
+     "type": "video",
+     "title": "How AI 'Understands' Images (CLIP) - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Generative Models and Diffusion": {
+     "id": "iv-5mZ_9CPY",
+     "type": "video",
+     "title": "But how do AI images and videos actually work? | Guest video by Welch Labs",
+     "channel": "3Blue1Brown"
+    }
+   }
+  },
+  "ai-using-llms-responsibly": {
+   "series": {
+    "id": "PLOspHqNVtKADfxkuDuHduUkDExBpEt3DF",
+    "type": "playlist",
+    "title": "AI Fundamentals",
+    "channel": "IBM Technology"
+   },
+   "topics": {
+    "Context Windows and Token Budgets": {
+     "id": "-QVoIxEpFkM",
+     "type": "video",
+     "title": "What is a Context Window? Unlocking LLM Secrets",
+     "channel": "IBM Technology"
+    },
+    "Retrieval-Augmented Generation": {
+     "id": "T-D1OfcDW1M",
+     "type": "video",
+     "title": "What is Retrieval-Augmented Generation (RAG)?",
+     "channel": "IBM Technology"
+    },
+    "Tools and Agents": {
+     "id": "FwOTs4UxQS4",
+     "type": "video",
+     "title": "AI Agents, Clearly Explained",
+     "channel": "Jeff Su"
+    },
+    "Testing AI Outputs": {
+     "id": "3rlYBCDK0K4",
+     "type": "video",
+     "title": "AI Eval Concepts Explained in 15 Minutes",
+     "channel": "Hamel Husain"
+    },
+    "Safety, Privacy and Prompt Injection": {
+     "id": "jrHRe9lSqqA",
+     "type": "video",
+     "title": "What Is a Prompt Injection Attack?",
+     "channel": "IBM Technology"
     }
    }
   }

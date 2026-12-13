@@ -138,6 +138,10 @@
   "ai-first-models",
   "ai-neural",
   "ai-language",
+  "ai-data-evaluation",
+  "ai-search-games",
+  "ai-vision-generative",
+  "ai-using-llms-responsibly",
   "net-basics",
   "net-ip",
   "net-transport",
@@ -649,7 +653,11 @@
   "sec-web-security": "cybersecurity",
   "sec-identity-access": "cybersecurity",
   "sec-network-security": "cybersecurity",
-  "sec-incident-response": "cybersecurity"
+  "sec-incident-response": "cybersecurity",
+  "ai-data-evaluation": "ai",
+  "ai-search-games": "ai",
+  "ai-vision-generative": "ai",
+  "ai-using-llms-responsibly": "ai"
  },
  "modules": [
   {
@@ -2362,6 +2370,74 @@
    "es": {
     "title": "Modelos de lenguaje y usar bien la IA",
     "description": "Cómo funcionan por dentro los chatbots (tokens y predicción de la siguiente palabra), cómo escribir prompts que den buenos resultados, por qué los modelos inventan cosas con seguridad y cómo usar las herramientas de IA con honestidad y seguridad."
+   }
+  },
+  {
+   "id": "ai-data-evaluation",
+   "title": "Data and Honest Evaluation",
+   "description": "The work that decides whether a model can be trusted: collecting and labeling data and measuring how much labelers agree, cleaning messy records and preparing features without peeking at the test set, choosing a decision threshold from precision, recall and real costs, spotting data leakage and distribution shift, and measuring whether a model works equally well for different groups.",
+   "difficulty": "beginner",
+   "topics": [
+    "Collecting and Labeling Data",
+    "Cleaning and Preparing Data",
+    "Thresholds and Trade-offs",
+    "Data Leakage and Shift",
+    "Measuring Fairness"
+   ],
+   "es": {
+    "title": "Datos y evaluación honesta",
+    "description": "El trabajo que decide si se puede confiar en un modelo: reunir y etiquetar datos y medir cuánto coinciden quienes etiquetan, limpiar registros desordenados y preparar características sin espiar el conjunto de prueba, elegir un umbral de decisión a partir de la precisión, la sensibilidad y los costos reales, detectar fugas de datos y cambios de distribución, y medir si un modelo funciona igual de bien para grupos distintos."
+   }
+  },
+  {
+   "id": "ai-search-games",
+   "title": "Search, Games and Learning from Rewards",
+   "description": "Classic AI that plans instead of predicting: describe a puzzle as states and actions, explore it with breadth-first and depth-first search, find answers far faster with heuristics and A*, play games perfectly with minimax and alpha-beta pruning, and let an agent learn a strategy from rewards with Q-learning, ending with an unbeatable tic-tac-toe player.",
+   "difficulty": "beginner",
+   "topics": [
+    "Problems as Search",
+    "Breadth-First and Depth-First Search",
+    "Heuristics and A* Search",
+    "Minimax and Game Trees",
+    "Learning from Rewards"
+   ],
+   "es": {
+    "title": "Búsqueda, juegos y aprender de recompensas",
+    "description": "IA clásica que planea en lugar de predecir: describe un acertijo como estados y acciones, explóralo con búsqueda en anchura y en profundidad, encuentra respuestas mucho más rápido con heurísticas y A*, juega a la perfección con minimax y poda alfa-beta, y deja que un agente aprenda una estrategia a partir de recompensas con Q-learning, terminando con un jugador de gato (tres en raya) imposible de vencer."
+   }
+  },
+  {
+   "id": "ai-vision-generative",
+   "title": "Images, Embeddings and Generative AI",
+   "description": "How AI sees and creates: images as grids of numbers, filters that detect edges the way the first layers of a convolutional network do, how image recognition works and why shifted pictures fool simple matchers, embeddings that place pictures and text in one space so you can search by meaning, and the intuition behind generative models and diffusion, turning noise into a picture step by step.",
+   "difficulty": "beginner",
+   "topics": [
+    "Images as Numbers",
+    "Filters and Features",
+    "How Image Recognition Works",
+    "Embeddings and Similarity",
+    "Generative Models and Diffusion"
+   ],
+   "es": {
+    "title": "Imágenes, embeddings e IA generativa",
+    "description": "Cómo ve y crea la IA: las imágenes como cuadrículas de números, filtros que detectan bordes como lo hacen las primeras capas de una red convolucional, cómo funciona el reconocimiento de imágenes y por qué las imágenes desplazadas engañan a los comparadores simples, embeddings que ponen imágenes y texto en un mismo espacio para buscar por significado, y la intuición detrás de los modelos generativos y la difusión, que convierten ruido en una imagen paso a paso."
+   }
+  },
+  {
+   "id": "ai-using-llms-responsibly",
+   "title": "Building with Language Models Responsibly",
+   "description": "From chatting with a model to building with one: fitting instructions, history and documents into a token budget, retrieval-augmented generation that grounds answers in your own sources, tools and agents that act in a loop with limits and human approval, testing outputs with an evaluation set instead of gut feeling, and guardrails for privacy, prompt injection and high-stakes decisions, ending with a capstone study assistant.",
+   "difficulty": "beginner",
+   "topics": [
+    "Context Windows and Token Budgets",
+    "Retrieval-Augmented Generation",
+    "Tools and Agents",
+    "Testing AI Outputs",
+    "Safety, Privacy and Prompt Injection"
+   ],
+   "es": {
+    "title": "Construir con modelos de lenguaje de forma responsable",
+    "description": "De conversar con un modelo a construir con él: hacer caber instrucciones, historial y documentos en un presupuesto de tokens, generación aumentada por recuperación que basa las respuestas en tus propias fuentes, herramientas y agentes que actúan en un ciclo con límites y aprobación humana, probar las salidas con un conjunto de evaluación en lugar de la intuición, y salvaguardas para la privacidad, la inyección de prompts y las decisiones de alto impacto, terminando con un asistente de estudio como proyecto final."
    }
   },
   {

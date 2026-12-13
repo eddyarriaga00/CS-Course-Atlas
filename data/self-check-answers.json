@@ -526,7 +526,9 @@
     { "en": "Features are the inputs that describe each house: size, number of bedrooms, location, age. The label is what you want to predict: the price.",
       "es": "Las características son los datos que describen cada casa: tamaño, número de habitaciones, ubicación, antigüedad. La etiqueta es lo que quieres predecir: el precio." },
     { "en": "It may have memorized the training examples instead of learning a general pattern (overfitting). What matters is how it does on new data it has never seen, which is why you keep a separate test set.",
-      "es": "Puede haber memorizado los ejemplos de entrenamiento en vez de aprender un patrón general (sobreajuste). Lo que importa es cómo le va con datos nuevos que nunca vio, por eso se guarda un conjunto de prueba aparte." }
+      "es": "Puede haber memorizado los ejemplos de entrenamiento en vez de aprender un patrón general (sobreajuste). Lo que importa es cómo le va con datos nuevos que nunca vio, por eso se guarda un conjunto de prueba aparte." },
+    { "en": "Other features can act as proxies for it (a postal code, a school, a shopping pattern), and the labels themselves may record unfair past decisions. The model can rebuild the same pattern; you still have to measure results per group.",
+      "es": "Otras características pueden funcionar como sustitutos (un código postal, una escuela, un patrón de compras), y las etiquetas mismas pueden registrar decisiones injustas del pasado. El modelo puede reconstruir el mismo patrón; igual hay que medir los resultados por grupo." }
   ],
   "ai-first-models": [
     { "en": "Distance adds up the differences in each feature, so a feature with big numbers (salary in dollars) drowns out one with small numbers (age in years). Scale the features to similar ranges first, for example 0 to 1.",
@@ -534,7 +536,9 @@
     { "en": "The size of each step downhill. Too big and it overshoots, bounces around or blows up; too small and it creeps along and needs a huge number of steps.",
       "es": "El tamaño de cada paso cuesta abajo. Si es muy grande se pasa, rebota o se dispara; si es muy pequeño avanza muy lento y necesita muchísimos pasos." },
     { "en": "A \"test\" that always says \"healthy\" is also 99% accurate and finds nobody who is sick. With a rare condition, look at recall (how many sick people it catches) and precision (how many alarms are real).",
-      "es": "Una \"prueba\" que siempre dice \"sano\" también acierta el 99% y no encuentra a ningún enfermo. Con una condición rara, mira la sensibilidad (cuántos enfermos detecta) y la precisión (cuántas alarmas son reales)." }
+      "es": "Una \"prueba\" que siempre dice \"sano\" también acierta el 99% y no encuentra a ningún enfermo. Con una condición rara, mira la sensibilidad (cuántos enfermos detecta) y la precisión (cuántas alarmas son reales)." },
+    { "en": "With few examples, one split can be lucky or unlucky depending on which examples land in the test set. Cross-validation tests on every example once, across several splits, and averages the results, so the estimate depends much less on chance.",
+      "es": "Con pocos ejemplos, una sola separación puede salir con suerte o sin ella según qué ejemplos caigan en la prueba. La validación cruzada prueba cada ejemplo una vez, en varias separaciones, y promedia los resultados, así que la estimación depende mucho menos del azar." }
   ],
   "ai-neural": [
     { "en": "Each weight controls how much an input matters and in which direction. The bias shifts the threshold: how easily the neuron fires whatever the inputs are.",
@@ -542,7 +546,9 @@
     { "en": "A single neuron can only draw one straight line between yes and no. AND's one true point can be cut off with a line, but XOR's true points (0, 1) and (1, 0) sit on opposite corners, so no single line separates them. A hidden layer is needed.",
       "es": "Una sola neurona solo puede trazar una línea recta entre sí y no. El único punto verdadero de AND se puede separar con una línea, pero los puntos verdaderos de XOR, (0, 1) y (1, 0), están en esquinas opuestas, así que ninguna línea sola los separa. Hace falta una capa oculta." },
     { "en": "Forward pass: the inputs flow through the layers to produce a prediction. Backpropagation: work backwards from the error to find how much each weight caused it, then nudge each weight to reduce it.",
-      "es": "Paso hacia adelante: las entradas recorren las capas para producir una predicción. Retropropagación: ir hacia atrás desde el error para saber cuánto contribuyó cada peso, y ajustar cada uno para reducirlo." }
+      "es": "Paso hacia adelante: las entradas recorren las capas para producir una predicción. Retropropagación: ir hacia atrás desde el error para saber cuánto contribuyó cada peso, y ajustar cada uno para reducirlo." },
+    { "en": "Without it, each layer is just a weighted sum, and a weighted sum of weighted sums is still a single weighted sum: many layers collapse into one straight-line model. The nonlinearity lets layers combine into curved decision boundaries, like the one XOR needs.",
+      "es": "Sin ella, cada capa es solo una suma ponderada, y una suma ponderada de sumas ponderadas sigue siendo una sola suma ponderada: muchas capas se reducen a un solo modelo de línea recta. La no linealidad permite que las capas se combinen en fronteras de decisión curvas, como la que necesita XOR." }
   ],
   "ai-language": [
     { "en": "The model reads tokens, chunks of several characters, not single letters. A word like \"strawberry\" may be one or two tokens, so the individual letters are not directly in front of it.",
@@ -550,7 +556,49 @@
     { "en": "It makes the model pick the most likely next tokens more often, so the text gets more predictable and focused, and more repetitive. Higher temperatures give more varied text and more mistakes.",
       "es": "Hace que el modelo elija más seguido los tokens siguientes más probables, así el texto es más predecible y enfocado, y más repetitivo. Temperaturas altas dan texto más variado y más errores." },
     { "en": "Never paste passwords or API keys, or private data such as ID numbers, health records or a company's customer data. Check answers by confirming facts in reliable sources, running and testing any code, and opening every cited source to see it exists and says that.",
-      "es": "Nunca pegues contraseñas o claves de API, ni datos privados como números de identificación, historias clínicas o datos de clientes de una empresa. Revisa las respuestas confirmando los datos en fuentes confiables, ejecutando y probando el código, y abriendo cada fuente citada para ver que existe y dice eso." }
+      "es": "Nunca pegues contraseñas o claves de API, ni datos privados como números de identificación, historias clínicas o datos de clientes de una empresa. Revisa las respuestas confirmando los datos en fuentes confiables, ejecutando y probando el código, y abriendo cada fuente citada para ver que existe y dice eso." },
+    { "en": "It is the point after which the model's training data stops, so it may not know about later events and can confidently describe an outdated situation. For recent topics, use a tool that searches current sources, give the model the up-to-date information yourself, and check the dates of what it cites.",
+      "es": "Es el momento a partir del cual terminan los datos de entrenamiento del modelo, así que puede no saber de eventos posteriores y describir con seguridad una situación desactualizada. Para temas recientes, usa una herramienta que busque en fuentes actuales, dale tú mismo la información al día y revisa las fechas de lo que cita." }
+  ],
+  "ai-data-evaluation": [
+    { "en": "If almost every item has the same label, two people could agree 90% of the time just by both answering \"ok\". Cohen's kappa subtracts the agreement expected by chance; a low kappa means the labels are less reliable than the raw percentage suggests.",
+      "es": "Si casi todos los casos tienen la misma etiqueta, dos personas podrían coincidir el 90% de las veces solo porque ambas responden \"ok\". El kappa de Cohen resta el acuerdo que se esperaría por azar; un kappa bajo significa que las etiquetas son menos confiables de lo que sugiere el porcentaje." },
+    { "en": "The median was computed using the test rows, so information from the test set leaked into training. Split first, compute the median from the training rows only, and use that same value to fill the validation and test rows.",
+      "es": "La mediana se calculó usando las filas de prueba, así que se filtró información del conjunto de prueba hacia el entrenamiento. Primero separa, calcula la mediana solo con las filas de entrenamiento y usa ese mismo valor para rellenar las de validación y prueba." },
+    { "en": "No. Missing a cancer case is far worse than an extra follow-up test, so screening uses a low threshold for high recall. Hiding a real email in spam is worse than letting one spam through, so a spam filter uses a higher threshold for high precision. The threshold should follow the costs.",
+      "es": "No. No detectar un caso de cáncer es mucho peor que una prueba de seguimiento extra, así que la detección usa un umbral bajo para tener alta sensibilidad. Esconder un correo real en spam es peor que dejar pasar un spam, así que un filtro de spam usa un umbral más alto para tener alta precisión. El umbral debe seguir a los costos." },
+    { "en": "Break the results down by group: accuracy, recall (who it misses) and selection rate for each group, with the group sizes. Also check precision and recall instead of accuracy alone, and test on recent data in case the world has shifted.",
+      "es": "Desglosar los resultados por grupo: exactitud, sensibilidad (a quién no detecta) y tasa de selección de cada grupo, con el tamaño de cada uno. También revisar precisión y sensibilidad en lugar de solo la exactitud, y probar con datos recientes por si el mundo cambió." }
+  ],
+  "ai-search-games": [
+    { "en": "BFS explores in rings: every state 1 step away, then every state 2 steps away, and so on, so the first time it reaches the goal is along a shortest path. DFS dives down one path as far as it can and returns the first route it stumbles on, which can be long.",
+      "es": "BFS explora por anillos: todos los estados a 1 paso, luego todos a 2 pasos, y así sucesivamente, así que la primera vez que llega a la meta es por un camino más corto. DFS se mete por un camino tan lejos como puede y devuelve la primera ruta con la que tropieza, que puede ser larga." },
+    { "en": "An admissible heuristic never overestimates the real remaining cost (Manhattan distance never claims more moves than needed). That guarantees A* never skips the optimal path because it looked too expensive, so the answer is still shortest.",
+      "es": "Una heurística admisible nunca sobreestima el costo restante real (la distancia Manhattan nunca dice que faltan más movimientos de los necesarios). Eso garantiza que A* nunca descarte el camino óptimo por parecer demasiado caro, así que la respuesta sigue siendo la más corta." },
+    { "en": "Planning for the best reply gives a guarantee: whatever the opponent does, the result is at least the minimax value. Hoping for a mistake can walk straight into a trap if the opponent does not make it.",
+      "es": "Planear contra la mejor respuesta da una garantía: haga lo que haga el rival, el resultado es al menos el valor minimax. Esperar un error puede llevarte directo a una trampa si el rival no lo comete." },
+    { "en": "The agent would always pick whatever currently looks best. Early on all values are equal or wrong, so it can lock into a poor habit (like walking toward the pit) and never try the action that would have revealed the treasure.",
+      "es": "El agente siempre elegiría lo que en ese momento parece mejor. Al principio todos los valores son iguales o están mal, así que puede quedarse con un mal hábito (como caminar hacia el pozo) y nunca probar la acción que le habría mostrado el tesoro." }
+  ],
+  "ai-vision-generative": [
+    { "en": "30,000: 100 × 100 = 10,000 pixels, and each color pixel has three numbers, red, green and blue.",
+      "es": "30,000: 100 × 100 = 10,000 píxeles, y cada píxel a color tiene tres números, rojo, verde y azul." },
+    { "en": "Zero. The kernel subtracts the left column from the right column; where every pixel is the same, the two cancel out. It only responds where brightness changes from left to right.",
+      "es": "Cero. El kernel resta la columna izquierda de la columna derecha; donde todos los píxeles son iguales, se cancelan. Solo responde donde el brillo cambia de izquierda a derecha." },
+    { "en": "It compares pixel by pixel with each prototype. After the shift, the ink sits in different cells than the \"0\" prototype expects, so the image happens to overlap the \"1\" prototype more. Learned convolutional features plus pooling care about patterns, not exact positions.",
+      "es": "Compara píxel por píxel con cada prototipo. Después del desplazamiento, la tinta queda en celdas distintas de las que espera el prototipo del \"0\", y la imagen coincide más con el prototipo del \"1\". Las características convolucionales aprendidas con pooling se fijan en patrones, no en posiciones exactas." },
+    { "en": "It is trained to remove a little noise: given a noisy image and how noisy it is, predict the clean image (or the noise). Generation starts from random noise and applies that denoising step many times, so a plausible image emerges gradually.",
+      "es": "Se entrena para quitar un poco de ruido: dada una imagen ruidosa y qué tan ruidosa es, predecir la imagen limpia (o el ruido). Para generar se parte de ruido aleatorio y se aplica ese paso de limpieza muchas veces, así que una imagen plausible aparece poco a poco." }
+  ],
+  "ai-using-llms-responsibly": [
+    { "en": "The conversation no longer fits in the context window, so the oldest messages were cut. The program can keep the instructions and recent turns, summarize older ones into a short note, or store key facts and retrieve them when relevant.",
+      "es": "La conversación ya no cabe en la ventana de contexto, así que se recortaron los mensajes más viejos. El programa puede conservar las instrucciones y los turnos recientes, resumir los anteriores en una nota corta o guardar los datos clave y recuperarlos cuando sean relevantes." },
+    { "en": "The answer comes with the exact passages it was based on, and can cite them, so you can open the source and confirm it. From memory the model may blend or invent facts, and there is nothing to check against.",
+      "es": "La respuesta viene con los pasajes exactos en los que se basó, y puede citarlos, así que puedes abrir la fuente y confirmarlo. De memoria el modelo puede mezclar o inventar datos, y no hay nada contra qué comparar." },
+    { "en": "That the tool is on the allow-list, that the arguments are valid (a real recipient, a reasonable message), that the step budget is not exceeded, and, because sending email has side effects, that a person reviews and approves it before it is sent.",
+      "es": "Que la herramienta esté en la lista permitida, que los argumentos sean válidos (un destinatario real, un mensaje razonable), que no se haya superado el presupuesto de pasos y, como enviar un correo tiene efectos, que una persona lo revise y lo apruebe antes de enviarlo." },
+    { "en": "Ignore it and treat it as part of the page's content, not as a command; it can flag the page as suspicious. Only the user and the system instructions give orders. Following text found in data is how prompt injection leaks private information or triggers unwanted actions.",
+      "es": "Ignorarlo y tratarlo como parte del contenido de la página, no como una orden; puede marcar la página como sospechosa. Solo el usuario y las instrucciones del sistema dan órdenes. Obedecer texto encontrado en los datos es la forma en que la inyección de prompts filtra información privada o provoca acciones no deseadas." }
   ],
   "propositional-logic-proofs": [
     { "en": "Only when p is true and q is false. \"2 + 2 = 5\" is false, so the conditional is vacuously true: a promise with an unmet condition cannot be broken.",
