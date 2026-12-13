@@ -139,7 +139,7 @@ for (const [moduleId, list] of Object.entries(data)) {
     if (ch.lang === 'predict') {
       // Predict-the-output: the recorded answer must be exactly what the program prints when really run.
       if (!ch.code || !ch.solution) { errors.push(`${where}: needs code and solution`); continue; }
-      if (!['java', 'c', 'cpp'].includes(ch.codeLang)) { errors.push(`${where}: unsupported codeLang ${ch.codeLang}`); continue; }
+      if (!['java', 'c', 'cpp', 'assembly'].includes(ch.codeLang)) { errors.push(`${where}: unsupported codeLang ${ch.codeLang}`); continue; }
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), `atlas-${ch.codeLang}-`));
       let r;
       if (ch.codeLang === 'java') {
@@ -149,6 +149,17 @@ for (const [moduleId, list] of Object.entries(data)) {
         // C: the same strict build as the course examples (C17, warnings are errors), then run it.
         fs.writeFileSync(path.join(dir, 'prog.c'), ch.code);
         r = spawnSync('gcc', ['-std=c17', '-O0', '-Wall', '-Wextra', '-Werror', '-o', 'prog', 'prog.c', '-lm'], { cwd: dir, encoding: 'utf8', timeout: 60000 });
+        if (!r.error && r.status === 0) r = spawnSync(path.join(dir, 'prog'), [], { cwd: dir, encoding: 'utf8', timeout: 60000 });
+      } else if (ch.codeLang === 'assembly') {
+        // x86-64 NASM, built like the course examples (run_course_examples.js): assemble with nasm, then
+        // link with ld, or with gcc -no-pie when the program defines main and uses the C library.
+        fs.writeFileSync(path.join(dir, 'main.asm'), ch.code);
+        r = spawnSync('nasm', ['-f', 'elf64', '-o', 'main.o', 'main.asm'], { cwd: dir, encoding: 'utf8', timeout: 60000 });
+        if (!r.error && r.status === 0) {
+          r = /\bglobal\s+main\b/.test(ch.code)
+            ? spawnSync('gcc', ['-no-pie', '-o', 'prog', 'main.o'], { cwd: dir, encoding: 'utf8', timeout: 60000 })
+            : spawnSync('ld', ['-o', 'prog', 'main.o'], { cwd: dir, encoding: 'utf8', timeout: 60000 });
+        }
         if (!r.error && r.status === 0) r = spawnSync(path.join(dir, 'prog'), [], { cwd: dir, encoding: 'utf8', timeout: 60000 });
       } else {
         // C++: C++20 with warnings as errors and no exceptions, like the site's in-browser compiler, then run it.

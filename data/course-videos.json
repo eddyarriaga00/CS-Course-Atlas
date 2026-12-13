@@ -27,11 +27,10 @@
    "count": "16"
   },
   "assembly": {
-   "id": "PLKK11Ligqitg9MOX3-0tFT1Rmh3uJp7kA",
+   "id": "PLUFkSN0XLZ-m9B0DhHjkXd8foIMuZO1Gd",
    "type": "playlist",
-   "title": "Modern x64 Assembly",
-   "channel": "Creel",
-   "count": "16"
+   "title": "Architecture 1001: Intel x86-64 Assembly",
+   "channel": "OpenSecurityTraining2"
   },
   "python": {
    "id": "PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V",
@@ -2192,20 +2191,164 @@
    }
   },
   "assembly-registers-memory": {
-   "series": null,
-   "topics": {}
+   "series": {
+    "id": "PL2EF13wm-hWCoj6tUBGUmrkJmH1972dBB",
+    "type": "playlist",
+    "title": "x86 Assembly with NASM",
+    "channel": "OliveStem"
+   },
+   "topics": {
+    "Program Structure and System Calls": {
+     "id": "6S5KRJv-7RU",
+     "type": "video",
+     "title": "you can learn assembly in 10 minutes (try it RIGHT NOW)",
+     "channel": "Low Level"
+    },
+    "Registers and Sub-registers": {
+     "id": "Dh7GQ_joeE4",
+     "type": "video",
+     "title": "Modern x64 Assembly 3: 32 and 64 bit Registers",
+     "channel": "Creel"
+    },
+    "Data Directives and Little-Endian Layout": {
+     "id": "NcaiHcBvDR4",
+     "type": "video",
+     "title": "Endianness Explained With an Egg - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Integer Arithmetic and Division": {
+     "id": "uZl_6aQ-FwI",
+     "type": "video",
+     "title": "x86-64 Assembly Programming Part 2: Arithmetic/Logic Instructions",
+     "channel": "Gedare Bloom"
+    },
+    "Converting Integers to Text": {
+     "id": "yHL4_D6AKSg",
+     "type": "video",
+     "title": "Convert Integers to Strings in Assembly | Beginner Tutorial for x86-64 | itoa() Assembly Programming",
+     "channel": "Mxy"
+    }
+   }
   },
   "assembly-control-flow-procedures": {
-   "series": null,
-   "topics": {}
+   "series": {
+    "id": "PLKK11Ligqitg9MOX3-0tFT1Rmh3uJp7kA",
+    "type": "playlist",
+    "title": "Modern x64 Assembly",
+    "channel": "Creel"
+   },
+   "topics": {
+    "Flags, CMP and TEST": {
+     "id": "yEBfsbNvkhs",
+     "type": "video",
+     "title": "Modern x64 Assembly 9: The rFlags Register (Flags, pushfq, popfq, pushf, popf)",
+     "channel": "Creel"
+    },
+    "Signed and Unsigned Jumps": {
+     "id": "wsRHbXX8YJo",
+     "type": "video",
+     "title": "Modern x64 Assembly 10: Conditional Jumps, Moves and Set Byte",
+     "channel": "Creel"
+    },
+    "Loops": {
+     "id": "H5yGg3SlpZo",
+     "type": "video",
+     "title": "Modern x64 Assembly 13: Control Structures (If statements, do while, while and for loops)",
+     "channel": "Creel"
+    },
+    "The Stack: push and pop": {
+     "id": "zGyoPl11mvs",
+     "type": "video",
+     "title": "x64 Assembly Tutorial 26: Intro to the Stack",
+     "channel": "Creel"
+    },
+    "Procedures with call and ret": {
+     "id": "QZt9dQ-3B9U",
+     "type": "video",
+     "title": "x86-64 Assembly Programming Part 4: Procedures and the Call Stack",
+     "channel": "Gedare Bloom"
+    }
+   }
   },
   "assembly-addressing-modes": {
-   "series": null,
-   "topics": {}
+   "series": {
+    "id": "PLjCrdTxPv8nCz28U3BTtl5jOFq-RtREaR",
+    "type": "playlist",
+    "title": "64 Bit Intel ASM for Linux Course",
+    "channel": "Christopher Cleghorn"
+   },
+   "topics": {
+    "Immediate, Register and Memory Operands": {
+     "id": "lUbPUWtmVUU",
+     "type": "video",
+     "title": "x86-64 Assembly Programming Part 1: Registers, Data Movement, and Addressing Modes",
+     "channel": "Gedare Bloom"
+    },
+    "Effective Addresses: Base, Index, Scale": {
+     "id": "rSoi3qrHmSU",
+     "type": "video",
+     "title": "x64 Assembly Tutorial 20: Addressing Modes",
+     "channel": "Creel"
+    },
+    "LEA for Address Arithmetic": {
+     "id": "mKcWIA1vKOw",
+     "type": "video",
+     "title": "Modern x64 Assembly 5: MOV and LEA",
+     "channel": "Creel"
+    },
+    "Stack Frames and Local Variables": {
+     "id": "S94CHJWBSfw",
+     "type": "video",
+     "title": "Stack Frames, RSP and RBP",
+     "channel": "hexdump"
+    },
+    "Recursion and the System V ABI": {
+     "id": "lFViftXbJsE",
+     "type": "video",
+     "title": "x86-64 Assembly - Factorial - Recursive Approach",
+     "channel": "NetSecProf"
+    }
+   }
   },
   "assembly-arrays-strings-io": {
-   "series": null,
-   "topics": {}
+   "series": {
+    "id": "PL9o2C-4xGfjHl5PF-Xt-yWH2zc4wjJ3AW",
+    "type": "playlist",
+    "title": "Learn Assembly for Beginners | x86-64 Tutorials",
+    "channel": "Mxy"
+   },
+   "topics": {
+    "Array Traversal with Pointers": {
+     "id": "J-7y5cuyEl8",
+     "type": "video",
+     "title": "64 Bit Intel Assembler for Linux Course: Arrays (9 of 14)",
+     "channel": "Christopher Cleghorn"
+    },
+    "Linear and Binary Search": {
+     "id": "MFhxShGxHWc",
+     "type": "video",
+     "title": "Binary Search Algorithm in 100 Seconds",
+     "channel": "Fireship"
+    },
+    "Null-Terminated Strings": {
+     "id": "6igA8Hrofb4",
+     "type": "video",
+     "title": "String Length Function | Assembly Tutorial for Beginners | x86-64 Architecture | Learn Programming",
+     "channel": "Mxy"
+    },
+    "String Instructions": {
+     "id": "y3EtJ29U20I",
+     "type": "video",
+     "title": "EEE342-MP-9a: String instructions MOVS, CMPS and prefix REP",
+     "channel": "Virtual Engineering"
+    },
+    "Buffered Output": {
+     "id": "UQylMzFiWXc",
+     "type": "video",
+     "title": "64 Bit Intel Assembler for Linux Course: System Calls (10 of 14)",
+     "channel": "Christopher Cleghorn"
+    }
+   }
   },
   "python-first-programs": {
    "series": {
@@ -9844,6 +9987,46 @@
      "type": "video",
      "title": "Automated Testing of Gameplay Features in 'Sea of Thieves'",
      "channel": "GDC Festival of Gaming"
+    }
+   }
+  },
+  "assembly-c-interop": {
+   "series": {
+    "id": "PLRU_t-SgTrYgfHZyIyVX4o8drBY7zFXvS",
+    "type": "playlist",
+    "title": "Intro to Assembly Language x86-64 Bit Linux Intel Syntax for Complete Beginners",
+    "channel": "Software Nuggets"
+   },
+   "topics": {
+    "Calling printf from Assembly": {
+     "id": "ldHKyWiyoLk",
+     "type": "video",
+     "title": "x86-64 Assembly - printf - integer",
+     "channel": "NetSecProf"
+    },
+    "The 16-Byte Stack Alignment Rule": {
+     "id": "sh1_gjf8ViA",
+     "type": "video",
+     "title": "x86-64 Assembly #11 — The Stack and Multi-Argument printf()",
+     "channel": "Software Nuggets"
+    },
+    "Callee-Saved Registers in Practice": {
+     "id": "V_ig_VVmsBc",
+     "type": "video",
+     "title": "x86-64 Assembly Programming: Registers, Calling Conventions, and Loops",
+     "channel": "David Broman"
+    },
+    "Callbacks: qsort with an Assembly Comparator": {
+     "id": "axngwDJ79GY",
+     "type": "video",
+     "title": "Understanding and Using Function Pointers in C",
+     "channel": "Jacob Sorber"
+    },
+    "Structs and Data Layout Across the Boundary": {
+     "id": "aROgtACPjjg",
+     "type": "video",
+     "title": "Structure Padding in C",
+     "channel": "Neso Academy"
     }
    }
   }

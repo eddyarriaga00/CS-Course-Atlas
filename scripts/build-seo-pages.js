@@ -93,7 +93,7 @@ const CATEGORY_LABEL_MAP = {
     dsa: 'Data Structures and Algorithms',
     java: 'Java',
     git: 'Git',
-    assembly: 'Assembly',
+    assembly: 'x86-64 Assembly',
     discrete: 'Discrete Math',
     python: 'Python',
     cli: 'Command Line & Linux',
@@ -196,10 +196,10 @@ const ROUTE_PAGES = [
     {
         route: '/assembly',
         filename: 'assembly.html',
-        title: 'Assembly Track | CS Course Atlas',
-        description: 'Study assembly registers, memory, control flow, and low-level reasoning through dedicated module pages.',
-        heading: 'Assembly Track',
-        lead: 'Low-level computing foundations for CS students.',
+        title: 'x86-64 Assembly | CS Course Atlas',
+        description: 'Learn x86-64 assembly with complete NASM programs for Linux: system calls, registers and little-endian memory, flags and jumps, procedures and the stack, addressing modes, stack frames and recursion under the System V ABI, arrays, C strings and buffered output, and calling printf and qsort from assembly.',
+        heading: 'x86-64 Assembly',
+        lead: 'What your C code really turns into, written by hand.',
         moduleCategory: 'assembly'
     },
     {

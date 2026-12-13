@@ -207,28 +207,29 @@ window.COURSE_CURRICULUM = {
           "es": "El modelo de la máquina"
         },
         "modules": [
-          "assembly-registers-memory"
+          "assembly-registers-memory",
+          "assembly-control-flow-procedures"
         ]
       },
       {
-        "id": "asm-procedures",
+        "id": "asm-memory",
         "title": {
-          "en": "Control Flow and Procedures",
-          "es": "Flujo de control y procedimientos"
+          "en": "Memory, Data and Procedures",
+          "es": "Memoria, datos y procedimientos"
         },
         "modules": [
-          "assembly-control-flow-procedures",
-          "assembly-addressing-modes"
-        ]
-      },
-      {
-        "id": "asm-data",
-        "title": {
-          "en": "Data and I/O",
-          "es": "Datos y E/S"
-        },
-        "modules": [
+          "assembly-addressing-modes",
           "assembly-arrays-strings-io"
+        ]
+      },
+      {
+        "id": "asm-c",
+        "title": {
+          "en": "Assembly and C",
+          "es": "Ensamblador y C"
+        },
+        "modules": [
+          "assembly-c-interop"
         ]
       }
     ],
@@ -11473,163 +11474,183 @@ window.COURSE_CURRICULUM = {
       ]
     },
     "assembly-registers-memory": {
-      "minutes": 75,
+      "minutes": 115,
       "prerequisites": [
-        "java-basics"
+        "c-pointers",
+        "arch-isa"
       ],
       "whyItMatters": {
-        "en": "Systems, architecture and security courses (and debuggers like GDB showing disassembly) assume you can read registers and memory operands; it is also how you understand why Java `int` overflow wraps and why network byte order differs from x86.",
-        "es": "Los cursos de sistemas, arquitectura y seguridad (y depuradores como GDB que muestran código desensamblado) suponen que sabes leer registros y operandos de memoria; también es la forma de entender por qué el `int` de Java se desborda circularmente y por qué el orden de bytes de red difiere del de x86."
+        "en": "Every C program you have written runs as x86-64 (or ARM) machine code, and every crash you debug in GDB eventually shows you registers and disassembly. Computer Architecture taught you what an instruction set is; this module makes you fluent in a real one. You write programs with no C library at all, just the CPU and two requests to the Linux kernel, so nothing is hidden: you decide which register holds each value, how many bytes each variable takes, how numbers sit in memory and how 2026 becomes the four characters `2`, `0`, `2`, `6`. That is the foundation for reading compiler output, writing fast inner loops, understanding exploits in a security course and building a compiler back end.",
+        "es": "Cada programa en C que has escrito se ejecuta como código máquina x86-64 (o ARM), y cada fallo que depuras en GDB termina mostrándote registros y código desensamblado. Arquitectura de computadoras te enseñó qué es un conjunto de instrucciones; este módulo te da soltura en uno real. Escribes programas sin ninguna biblioteca de C, solo la CPU y dos peticiones al kernel de Linux, así que nada queda oculto: tú decides qué registro guarda cada valor, cuántos bytes ocupa cada variable, cómo quedan los números en memoria y cómo 2026 se convierte en los cuatro caracteres `2`, `0`, `2`, `6`. Es la base para leer la salida de un compilador, escribir ciclos internos rápidos, entender exploits en un curso de seguridad y construir el back end de un compilador."
       },
       "objectives": {
         "en": [
-          "Identify the 64/32/16/8-bit names of the same x86-64 register (`rax`/`eax`/`ax`/`al`) and predict which bits a write to each one changes.",
-          "Trace a sequence of `mov`, `add` and `sub` instructions with register and memory operands, writing the value of each register after every step.",
-          "Explain the difference between `mov rax, [num]` (load the value) and `mov rax, num` (load the address) in NASM syntax.",
-          "Determine the byte-by-byte memory layout of a multi-byte integer stored on a little-endian x86-64 machine."
+          "Assemble, link and run a NASM program for x86-64 Linux that prints text with the `write` system call and ends with `exit`.",
+          "Name the 64-, 32-, 16- and 8-bit parts of a general-purpose register and predict which bits a write to each one changes.",
+          "Declare data with `db`, `dw`, `dd` and `dq`, compute sizes with `$ - label`, and read a multi-byte value byte by byte in little-endian order.",
+          "Use `add`, `sub`, `imul`, `neg`, `div` and `idiv` correctly, including clearing `rdx` or using `cqo` before a division.",
+          "Explain and write the divide-by-10 routine that converts a signed 64-bit integer to decimal text."
         ],
         "es": [
-          "Identificar los nombres de 64/32/16/8 bits de un mismo registro x86-64 (`rax`/`eax`/`ax`/`al`) y predecir qué bits modifica una escritura en cada uno.",
-          "Rastrear una secuencia de instrucciones `mov`, `add` y `sub` con operandos de registro y memoria, anotando el valor de cada registro después de cada paso.",
-          "Explicar la diferencia entre `mov rax, [num]` (cargar el valor) y `mov rax, num` (cargar la dirección) en sintaxis NASM.",
-          "Determinar la disposición byte por byte en memoria de un entero de varios bytes almacenado en una máquina x86-64 little-endian."
+          "Ensamblar, enlazar y ejecutar un programa NASM para Linux x86-64 que imprime texto con la llamada al sistema `write` y termina con `exit`.",
+          "Nombrar las partes de 64, 32, 16 y 8 bits de un registro de propósito general y predecir qué bits cambia una escritura en cada una.",
+          "Declarar datos con `db`, `dw`, `dd` y `dq`, calcular tamaños con `$ - etiqueta` y leer un valor de varios bytes byte por byte en orden little-endian.",
+          "Usar correctamente `add`, `sub`, `imul`, `neg`, `div` e `idiv`, incluyendo limpiar `rdx` o usar `cqo` antes de una división.",
+          "Explicar y escribir la rutina de dividir entre 10 que convierte un entero de 64 bits con signo en texto decimal."
         ]
       },
       "skillsNeeded": {
         "en": [
-          "Convert between decimal, binary and hexadecimal by hand",
-          "Trace variable values through a short program line by line"
+          "C pointers, arrays and strings (C Programming)",
+          "Binary, hexadecimal and two's complement, and what an ISA is (Computer Architecture)",
+          "Running commands in a Linux terminal"
         ],
         "es": [
-          "Convertir a mano entre decimal, binario y hexadecimal",
-          "Rastrear los valores de las variables en un programa corto línea por línea"
+          "Punteros, arreglos y cadenas en C (Programación en C)",
+          "Binario, hexadecimal y complemento a dos, y qué es una ISA (Arquitectura de computadoras)",
+          "Ejecutar comandos en una terminal de Linux"
         ]
       },
       "keyTakeaways": {
         "en": [
-          "x86-64 has 16 general-purpose 64-bit registers: `rax rbx rcx rdx rsi rdi rbp rsp r8–r15`; `rsp` is the stack pointer and should not be used for general data.",
-          "Writing a 32-bit register (e.g. `mov eax, 1`) zero-extends into the full 64-bit register; writing an 8- or 16-bit register (`al`, `ax`) leaves the other bits unchanged.",
-          "Sizes: byte = 1, word = 2, dword = 4, qword = 8 bytes (NASM data directives `db dw dd dq`).",
-          "x86 is little-endian: the least significant byte is stored at the lowest address, so 0x12345678 is stored as 78 56 34 12."
+          "A program with no C library starts at `_start` and talks to the kernel with `syscall`: number in `rax`, arguments in `rdi`, `rsi`, `rdx`; `write` is 1 and `exit` is 60.",
+          "x86-64 has 16 general-purpose 64-bit registers. Writing a 32-bit name (`eax`) zero-extends into the whole register; writing an 8- or 16-bit name (`al`, `ax`) leaves the other bits alone.",
+          "Sizes are byte 1, word 2, dword 4, qword 8. x86 is little-endian: the least significant byte is stored at the lowest address.",
+          "`div` and `idiv` divide `rdx:rax`. Clear `rdx` (`xor edx, edx`) before `div` and sign-extend with `cqo` before `idiv`, or you divide the wrong number or crash.",
+          "Printing a number means converting it: repeatedly divide by 10, turn each remainder into `'0' + digit`, and store the digits right to left."
         ],
         "es": [
-          "x86-64 tiene 16 registros de propósito general de 64 bits: `rax rbx rcx rdx rsi rdi rbp rsp r8–r15`; `rsp` es el puntero de pila y no debe usarse para datos generales.",
-          "Escribir en un registro de 32 bits (p. ej. `mov eax, 1`) extiende con ceros al registro completo de 64 bits; escribir en uno de 8 o 16 bits (`al`, `ax`) deja los demás bits sin cambios.",
-          "Tamaños: byte = 1, word = 2, dword = 4, qword = 8 bytes (directivas de datos NASM `db dw dd dq`).",
-          "x86 es little-endian: el byte menos significativo se guarda en la dirección más baja, así que 0x12345678 se almacena como 78 56 34 12."
+          "Un programa sin biblioteca de C empieza en `_start` y habla con el kernel mediante `syscall`: el número va en `rax` y los argumentos en `rdi`, `rsi`, `rdx`; `write` es 1 y `exit` es 60.",
+          "x86-64 tiene 16 registros de propósito general de 64 bits. Escribir un nombre de 32 bits (`eax`) extiende con ceros a todo el registro; escribir un nombre de 8 o 16 bits (`al`, `ax`) deja intactos los demás bits.",
+          "Los tamaños son byte 1, word 2, dword 4, qword 8. x86 es little-endian: el byte menos significativo se guarda en la dirección más baja.",
+          "`div` e `idiv` dividen `rdx:rax`. Limpia `rdx` (`xor edx, edx`) antes de `div` y extiende el signo con `cqo` antes de `idiv`, o dividirás otro número o el programa fallará.",
+          "Imprimir un número significa convertirlo: divide repetidamente entre 10, convierte cada residuo en `'0' + dígito` y guarda los dígitos de derecha a izquierda."
         ]
       },
       "pitfalls": {
         "en": [
-          "Forgetting the brackets: `mov rax, num` puts the address of `num` in `rax`, not its value; use `mov rax, [num]` to load the contents.",
-          "Writing `mov [rbx], 5` without a size, which NASM rejects as ambiguous; specify the width, e.g. `mov dword [rbx], 5`.",
-          "Trying a memory-to-memory move like `mov [a], [b]`, which x86 does not encode; load into a register first (`mov rax, [b]` then `mov [a], rax`)."
+          "Forgetting the brackets: `mov rax, value` loads the address of `value`, while `mov rax, [value]` loads what is stored there.",
+          "Running `div` with garbage left in `rdx`: the CPU divides the 128-bit `rdx:rax`, and a quotient that does not fit raises a divide error (the program dies with SIGFPE).",
+          "Expecting `mov al, 5` to clear the rest of `rax`. Only 32-bit writes zero the upper half; use `movzx eax, byte [...]` to load a byte into a clean register.",
+          "Falling off the end of `_start` without the `exit` system call: the CPU keeps executing whatever bytes follow and the program crashes."
         ],
         "es": [
-          "Olvidar los corchetes: `mov rax, num` pone en `rax` la dirección de `num`, no su valor; usa `mov rax, [num]` para cargar el contenido.",
-          "Escribir `mov [rbx], 5` sin tamaño, lo que NASM rechaza por ambiguo; especifica el ancho, p. ej. `mov dword [rbx], 5`.",
-          "Intentar un movimiento de memoria a memoria como `mov [a], [b]`, que x86 no puede codificar; carga primero en un registro (`mov rax, [b]` y luego `mov [a], rax`)."
+          "Olvidar los corchetes: `mov rax, value` carga la dirección de `value`, mientras que `mov rax, [value]` carga lo que está guardado ahí.",
+          "Ejecutar `div` con basura en `rdx`: la CPU divide el número de 128 bits `rdx:rax`, y un cociente que no cabe provoca un error de división (el programa muere con SIGFPE).",
+          "Esperar que `mov al, 5` limpie el resto de `rax`. Solo las escrituras de 32 bits ponen en cero la mitad superior; usa `movzx eax, byte [...]` para cargar un byte en un registro limpio.",
+          "Llegar al final de `_start` sin la llamada al sistema `exit`: la CPU sigue ejecutando los bytes que haya después y el programa falla."
         ]
       },
       "practice": {
         "en": [
-          "Warm-up: starting from `rax = 0x1122334455667788`, write the value of `rax` after each of these independent instructions: `mov al, 0xFF`, `mov ax, 0`, `mov eax, 0`.",
-          "Core: write a NASM program with `section .data` holding `a dq 7` and `b dq 5` that computes `a + b` into `rax`, stores it in `c dq 0`, and exits with `rdi` = the low byte of the sum; check the result with `echo $?`.",
-          "Stretch: store `dd 0x0A0B0C0D` at a label, then load each byte with `movzx eax, byte [label + i]` for i = 0..3 and print or inspect them in GDB (`x/4xb &label`) to confirm little-endian order.",
-          "Exam-style: given `rax = 0xFFFFFFFFFFFFFFFF`, trace `mov eax, 2` → `add rax, 3` → `mov al, 0x80` → `mov [buf], rax` and write `rax` after each step plus the 8 bytes at `buf` in address order."
+          "Warm-up: starting from `rax = 0x1122334455667788`, write the value of `rax` after each of these independent instructions: `mov al, 0`, `mov ax, 0x00FF`, `mov eax, 1`, `mov ah, 0xAA`. Check your answers by changing the Registers example.",
+          "Write a program that prints your name on one line and its length on the next, computing the length with `equ $ - name` rather than counting by hand.",
+          "Extend the receipt: add a fifth item, a 10% discount applied before tax, and print every amount with `print_money`. Check that a total such as 1205 cents prints as `12.05`.",
+          "Write `print_bin`, which prints the low 8 bits of `rdi` as eight `0`/`1` characters, using `shr` and `and` instead of division.",
+          "Exam-style: given `rax = -17` and `rcx = 5`, explain what happens if you run `idiv rcx` after `xor edx, edx` instead of `cqo`, and compute the quotient the CPU actually produces (or whether it faults)."
         ],
         "es": [
-          "Calentamiento: partiendo de `rax = 0x1122334455667788`, escribe el valor de `rax` después de cada una de estas instrucciones independientes: `mov al, 0xFF`, `mov ax, 0`, `mov eax, 0`.",
-          "Núcleo: escribe un programa NASM con `section .data` que contenga `a dq 7` y `b dq 5`, calcule `a + b` en `rax`, lo guarde en `c dq 0` y termine con `rdi` = el byte bajo de la suma; comprueba el resultado con `echo $?`.",
-          "Extensión: guarda `dd 0x0A0B0C0D` en una etiqueta, luego carga cada byte con `movzx eax, byte [label + i]` para i = 0..3 e inspecciónalos en GDB (`x/4xb &label`) para confirmar el orden little-endian.",
-          "Estilo examen: con `rax = 0xFFFFFFFFFFFFFFFF`, rastrea `mov eax, 2` → `add rax, 3` → `mov al, 0x80` → `mov [buf], rax` y escribe `rax` después de cada paso, además de los 8 bytes en `buf` en orden de dirección."
+          "Calentamiento: partiendo de `rax = 0x1122334455667788`, escribe el valor de `rax` después de cada una de estas instrucciones independientes: `mov al, 0`, `mov ax, 0x00FF`, `mov eax, 1`, `mov ah, 0xAA`. Comprueba tus respuestas modificando el ejemplo de registros.",
+          "Escribe un programa que imprima tu nombre en una línea y su longitud en la siguiente, calculando la longitud con `equ $ - nombre` en vez de contar a mano.",
+          "Amplía el recibo: agrega un quinto artículo y un descuento del 10% aplicado antes del impuesto, e imprime cada monto con `print_money`. Comprueba que un total como 1205 centavos se imprime como `12.05`.",
+          "Escribe `print_bin`, que imprima los 8 bits bajos de `rdi` como ocho caracteres `0`/`1`, usando `shr` y `and` en lugar de divisiones.",
+          "Tipo examen: con `rax = -17` y `rcx = 5`, explica qué pasa si ejecutas `idiv rcx` después de `xor edx, edx` en lugar de `cqo`, y calcula el cociente que realmente produce la CPU (o si genera un fallo)."
         ]
       },
       "selfCheck": {
         "en": [
-          "Which bits of `rax` does `mov ax, 7` change, and which does `mov eax, 7` change?",
-          "What is the difference between `[num]` and `num` as an operand in NASM?",
-          "In what order are the bytes of 0xCAFEBABE stored in memory on x86-64?"
+          "Which bits of `rbx` does `mov bx, 7` change, and which does `mov ebx, 7` change?",
+          "In what order are the bytes of the dword 0xCAFEBABE stored in memory on x86-64, starting at the lowest address?",
+          "Why must `rdx` be prepared before `div rcx`, and what is the difference between `xor edx, edx` and `cqo`?",
+          "Why does the integer-to-text routine fill its buffer from right to left?"
         ],
         "es": [
-          "¿Qué bits de `rax` cambia `mov ax, 7` y cuáles cambia `mov eax, 7`?",
-          "¿Cuál es la diferencia entre `[num]` y `num` como operando en NASM?",
-          "¿En qué orden se almacenan en memoria los bytes de 0xCAFEBABE en x86-64?"
+          "¿Qué bits de `rbx` cambia `mov bx, 7` y cuáles cambia `mov ebx, 7`?",
+          "¿En qué orden se guardan en memoria los bytes del dword 0xCAFEBABE en x86-64, empezando por la dirección más baja?",
+          "¿Por qué hay que preparar `rdx` antes de `div rcx`, y cuál es la diferencia entre `xor edx, edx` y `cqo`?",
+          "¿Por qué la rutina que convierte enteros en texto llena su búfer de derecha a izquierda?"
         ]
       },
       "definitions": [
         {
           "term": {
-            "en": "CPU Registers",
-            "es": "Registros de la CPU"
+            "en": "Program Structure and System Calls",
+            "es": "Estructura del programa y llamadas al sistema"
           },
           "definition": {
-            "en": "Small, fixed-size storage locations inside the processor that instructions read and write directly; x86-64 has 16 general-purpose 64-bit registers (`rax` … `r15`) plus special ones such as the instruction pointer `rip` and the flags register `rflags`.",
-            "es": "Ubicaciones de almacenamiento pequeñas y de tamaño fijo dentro del procesador que las instrucciones leen y escriben directamente; x86-64 tiene 16 registros de propósito general de 64 bits (`rax` … `r15`) además de registros especiales como el puntero de instrucción `rip` y el registro de banderas `rflags`."
+            "en": "A NASM program is split into sections: `.data` for initialised variables, `.bss` for zeroed space, `.rodata` for constants and `.text` for code. Execution starts at the label exported with `global _start`. A system call (`syscall`) asks the Linux kernel to do something the program cannot do itself, such as `write` (rax = 1) or `exit` (rax = 60).",
+            "es": "Un programa NASM se divide en secciones: `.data` para variables inicializadas, `.bss` para espacio en cero, `.rodata` para constantes y `.text` para el código. La ejecución empieza en la etiqueta exportada con `global _start`. Una llamada al sistema (`syscall`) le pide al kernel de Linux algo que el programa no puede hacer por sí solo, como `write` (rax = 1) o `exit` (rax = 60)."
           }
         },
         {
           "term": {
-            "en": "Memory Addresses",
-            "es": "Direcciones de memoria"
+            "en": "Registers and Sub-registers",
+            "es": "Registros y subregistros"
           },
           "definition": {
-            "en": "Numbers that identify individual bytes in a program's (virtual) memory; on x86-64 each address is a 64-bit value, and a multi-byte value is referred to by the address of its lowest byte.",
-            "es": "Números que identifican bytes individuales en la memoria (virtual) de un programa; en x86-64 cada dirección es un valor de 64 bits, y un valor de varios bytes se identifica por la dirección de su byte más bajo."
+            "en": "The 16 general-purpose 64-bit registers are `rax rbx rcx rdx rsi rdi rbp rsp r8`–`r15`. Each has smaller names for its low part: `eax` (32 bits), `ax` (16), `al` (8) and, for the first four, `ah` (bits 15–8). A 32-bit write zero-extends to 64 bits; 8- and 16-bit writes keep the other bits.",
+            "es": "Los 16 registros de propósito general de 64 bits son `rax rbx rcx rdx rsi rdi rbp rsp r8`–`r15`. Cada uno tiene nombres más pequeños para su parte baja: `eax` (32 bits), `ax` (16), `al` (8) y, en los cuatro primeros, `ah` (bits 15–8). Una escritura de 32 bits extiende con ceros a 64 bits; las de 8 y 16 bits conservan los demás bits."
           }
         },
         {
           "term": {
-            "en": "Load/Store",
-            "es": "Carga/almacenamiento"
+            "en": "Data Directives and Little-Endian Layout",
+            "es": "Directivas de datos y disposición little-endian"
           },
           "definition": {
-            "en": "Moving data between memory and registers: a load copies bytes from a memory address into a register (`mov rax, [rbx]`) and a store copies a register's bytes to memory (`mov [rbx], rax`).",
-            "es": "Mover datos entre memoria y registros: una carga copia bytes de una dirección de memoria a un registro (`mov rax, [rbx]`) y un almacenamiento copia los bytes de un registro a memoria (`mov [rbx], rax`)."
+            "en": "`db`, `dw`, `dd` and `dq` place 1-, 2-, 4- and 8-byte values in memory; `resb`/`resq` reserve space in `.bss`; `equ` names a constant without using memory, and `$ - label` computes a size. x86 stores multi-byte values little-endian: 0x12345678 becomes the bytes 78 56 34 12.",
+            "es": "`db`, `dw`, `dd` y `dq` colocan en memoria valores de 1, 2, 4 y 8 bytes; `resb`/`resq` reservan espacio en `.bss`; `equ` le da nombre a una constante sin usar memoria, y `$ - etiqueta` calcula un tamaño. x86 guarda los valores de varios bytes en little-endian: 0x12345678 se convierte en los bytes 78 56 34 12."
           }
         },
         {
           "term": {
-            "en": "Data Sizes",
-            "es": "Tamaños de datos"
+            "en": "Integer Arithmetic and Division",
+            "es": "Aritmética entera y división"
           },
           "definition": {
-            "en": "The width of an operand: byte (8 bits), word (16), dword (32) and qword (64); the size determines how many bytes an instruction reads or writes and which register name (`al`, `ax`, `eax`, `rax`) is used.",
-            "es": "El ancho de un operando: byte (8 bits), word (16), dword (32) y qword (64); el tamaño determina cuántos bytes lee o escribe una instrucción y qué nombre de registro (`al`, `ax`, `eax`, `rax`) se usa."
+            "en": "`add`, `sub`, `inc`, `dec`, `neg` and `imul` work the same for signed and unsigned values (two's complement). Division differs: `div` is unsigned and `idiv` signed; both divide the 128-bit `rdx:rax` by the operand and leave the quotient in `rax` and the remainder in `rdx`. `idiv` truncates toward zero, like C.",
+            "es": "`add`, `sub`, `inc`, `dec`, `neg` e `imul` funcionan igual para valores con y sin signo (complemento a dos). La división es distinta: `div` es sin signo e `idiv` con signo; ambas dividen el número de 128 bits `rdx:rax` entre el operando y dejan el cociente en `rax` y el residuo en `rdx`. `idiv` trunca hacia cero, como C."
           }
         },
         {
           "term": {
-            "en": "Endian Awareness",
-            "es": "Conciencia del orden de bytes (endianness)"
+            "en": "Converting Integers to Text",
+            "es": "Convertir enteros en texto"
           },
           "definition": {
-            "en": "Knowing the byte order a machine uses for multi-byte values: little-endian (x86-64) stores the least significant byte at the lowest address, while big-endian (network byte order) stores the most significant byte first.",
-            "es": "Saber qué orden de bytes usa una máquina para valores de varios bytes: little-endian (x86-64) guarda el byte menos significativo en la dirección más baja, mientras que big-endian (orden de bytes de red) guarda primero el byte más significativo."
+            "en": "The kernel prints bytes, not numbers, so a number must become ASCII digits. Dividing by 10 gives the last digit as the remainder; adding `'0'` (48) gives its character. Repeating until the quotient is 0 produces the digits from right to left, so they are stored backwards into a buffer and written in one call.",
+            "es": "El kernel imprime bytes, no números, así que un número debe convertirse en dígitos ASCII. Dividir entre 10 da el último dígito como residuo; sumarle `'0'` (48) da su carácter. Repetir hasta que el cociente sea 0 produce los dígitos de derecha a izquierda, así que se guardan al revés en un búfer y se escriben en una sola llamada."
           }
         }
       ],
       "resources": [
         {
           "label": {
-            "en": "x86 instruction reference: MOV (felixcloutier.com)",
-            "es": "Referencia de instrucciones x86: MOV (felixcloutier.com)"
+            "en": "x86-64 Assembly Language Programming with Ubuntu, Ed Jorgensen (free textbook)",
+            "es": "x86-64 Assembly Language Programming with Ubuntu, Ed Jorgensen (libro de texto gratuito, en inglés)"
           },
-          "url": "https://www.felixcloutier.com/x86/mov"
+          "url": "https://open.umn.edu/opentextbooks/textbooks/733"
         },
         {
           "label": {
             "en": "NASM documentation (official manual)",
-            "es": "Documentación de NASM (manual oficial)"
+            "es": "Documentación de NASM (manual oficial, en inglés)"
           },
           "url": "https://www.nasm.us/doc/"
         },
         {
           "label": {
-            "en": "x86 instruction reference index (derived from the Intel SDM)",
-            "es": "Índice de referencia de instrucciones x86 (derivado del Intel SDM)"
+            "en": "Linux system calls: syscalls(2) manual page",
+            "es": "Llamadas al sistema de Linux: página de manual syscalls(2) (en inglés)"
           },
-          "url": "https://www.felixcloutier.com/x86/"
+          "url": "https://man7.org/linux/man-pages/man2/syscalls.2.html"
+        },
+        {
+          "label": {
+            "en": "Intel 64 and IA-32 Architectures Software Developer Manuals",
+            "es": "Manuales para desarrolladores de las arquitecturas Intel 64 e IA-32 (en inglés)"
+          },
+          "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
         }
       ],
       "quiz": [
@@ -11640,122 +11661,172 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "0x0000000000000001",
               "0xFFFFFFFF00000001",
+              "0x0000000000000001",
               "0xFFFFFFFFFFFFFF01",
               "0x00000000FFFFFFFF"
             ],
             "es": [
-              "0x0000000000000001",
               "0xFFFFFFFF00000001",
+              "0x0000000000000001",
               "0xFFFFFFFFFFFFFF01",
               "0x00000000FFFFFFFF"
-            ]
-          },
-          "correct": 0,
-          "explanation": {
-            "en": "In 64-bit mode, writing a 32-bit register zero-extends the result into the upper 32 bits. The tempting 0xFFFFFFFF00000001 is what you would expect if upper bits were preserved, which only happens for 8- and 16-bit writes.",
-            "es": "En modo de 64 bits, escribir un registro de 32 bits extiende el resultado con ceros en los 32 bits superiores. La opción tentadora 0xFFFFFFFF00000001 sería lo esperado si se conservaran los bits altos, lo que solo ocurre con escrituras de 8 y 16 bits."
-          }
-        },
-        {
-          "question": {
-            "en": "The 32-bit value 0x12345678 is stored at address 0x1000 on x86-64. Which byte is at address 0x1000?",
-            "es": "El valor de 32 bits 0x12345678 se almacena en la dirección 0x1000 en x86-64. ¿Qué byte está en la dirección 0x1000?"
-          },
-          "options": {
-            "en": [
-              "0x12",
-              "0x34",
-              "0x56",
-              "0x78"
-            ],
-            "es": [
-              "0x12",
-              "0x34",
-              "0x56",
-              "0x78"
-            ]
-          },
-          "correct": 3,
-          "explanation": {
-            "en": "x86 is little-endian, so the least significant byte (0x78) goes at the lowest address. 0x12 would be at 0x1000 on a big-endian machine.",
-            "es": "x86 es little-endian, así que el byte menos significativo (0x78) va en la dirección más baja. 0x12 estaría en 0x1000 en una máquina big-endian."
-          }
-        },
-        {
-          "question": {
-            "en": "Which of these NASM instructions cannot be encoded on x86-64?",
-            "es": "¿Cuál de estas instrucciones NASM no se puede codificar en x86-64?"
-          },
-          "options": {
-            "en": [
-              "`mov rax, [rbx]`",
-              "`mov [rbx], rax`",
-              "`mov [rbx], [rcx]`",
-              "`mov rax, 42`"
-            ],
-            "es": [
-              "`mov rax, [rbx]`",
-              "`mov [rbx], rax`",
-              "`mov [rbx], [rcx]`",
-              "`mov rax, 42`"
-            ]
-          },
-          "correct": 2,
-          "explanation": {
-            "en": "`mov` allows at most one memory operand; memory-to-memory needs a register in between. The other three are register←memory, memory←register and register←immediate, all valid.",
-            "es": "`mov` permite como máximo un operando de memoria; de memoria a memoria se necesita un registro intermedio. Las otras tres son registro←memoria, memoria←registro y registro←inmediato, todas válidas."
-          }
-        },
-        {
-          "question": {
-            "en": "In x86 terminology, how large is a dword?",
-            "es": "En la terminología x86, ¿qué tamaño tiene un dword?"
-          },
-          "options": {
-            "en": [
-              "4 bytes",
-              "2 bytes",
-              "8 bytes",
-              "16 bytes"
-            ],
-            "es": [
-              "4 bytes",
-              "2 bytes",
-              "8 bytes",
-              "16 bytes"
-            ]
-          },
-          "correct": 0,
-          "explanation": {
-            "en": "x86 kept the 16-bit 8086 meaning of \"word\" (2 bytes), so a double word is 4 bytes and a quad word (qword) is 8. Choosing 8 bytes confuses dword with the 64-bit register width.",
-            "es": "x86 conservó el significado de \"word\" del 8086 de 16 bits (2 bytes), así que una doble palabra son 4 bytes y una cuádruple palabra (qword) son 8. Elegir 8 bytes confunde dword con el ancho de los registros de 64 bits."
-          }
-        },
-        {
-          "question": {
-            "en": "Given `num dq 99` in `.data`, what is the difference between `mov rax, [num]` and `mov rax, num` in NASM?",
-            "es": "Dado `num dq 99` en `.data`, ¿cuál es la diferencia entre `mov rax, [num]` y `mov rax, num` en NASM?"
-          },
-          "options": {
-            "en": [
-              "Both load 99 into `rax`",
-              "`mov rax, [num]` loads the 8 bytes stored at `num` (99); `mov rax, num` loads the address of `num`",
-              "`mov rax, num` loads 99; the brackets load the address",
-              "The brackets mean the operand is a register"
-            ],
-            "es": [
-              "Ambas cargan 99 en `rax`",
-              "`mov rax, [num]` carga los 8 bytes almacenados en `num` (99); `mov rax, num` carga la dirección de `num`",
-              "`mov rax, num` carga 99; los corchetes cargan la dirección",
-              "Los corchetes indican que el operando es un registro"
             ]
           },
           "correct": 1,
           "explanation": {
-            "en": "In NASM, square brackets mean \"memory at this address\"; a bare label is just its address as an immediate. (MASM treats bare labels differently, which is why some students expect option 1.)",
-            "es": "En NASM, los corchetes significan \"la memoria en esta dirección\"; una etiqueta sola es simplemente su dirección como valor inmediato. (MASM trata las etiquetas de otra forma, por eso algunos estudiantes esperan la primera opción.)"
+            "en": "A write to a 32-bit register zero-extends into the upper 32 bits. Keeping the upper bits (0xFFFFFFFF00000001) is what happens with 8- and 16-bit writes, not 32-bit ones.",
+            "es": "Una escritura en un registro de 32 bits extiende con ceros los 32 bits superiores. Conservar los bits altos (0xFFFFFFFF00000001) es lo que pasa con las escrituras de 8 y 16 bits, no con las de 32."
+          }
+        },
+        {
+          "question": {
+            "en": "`rax` holds 0x1122334455667788. After `mov al, 0`, what is `rax`?",
+            "es": "`rax` contiene 0x1122334455667788. Después de `mov al, 0`, ¿cuánto vale `rax`?"
+          },
+          "options": {
+            "en": [
+              "0x0000000000000000",
+              "0x0000000000000088",
+              "0x0022334455667788",
+              "0x1122334455667700"
+            ],
+            "es": [
+              "0x0000000000000000",
+              "0x0000000000000088",
+              "0x0022334455667788",
+              "0x1122334455667700"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "`al` is the lowest byte of `rax`, and 8-bit writes leave the other 56 bits unchanged, so only the final 88 becomes 00.",
+            "es": "`al` es el byte más bajo de `rax`, y las escrituras de 8 bits dejan sin cambios los otros 56 bits, así que solo el 88 final pasa a 00."
+          }
+        },
+        {
+          "question": {
+            "en": "In memory, starting at the lowest address, how is `dd 0x0A0B0C0D` stored on x86-64?",
+            "es": "En memoria, empezando por la dirección más baja, ¿cómo se guarda `dd 0x0A0B0C0D` en x86-64?"
+          },
+          "options": {
+            "en": [
+              "0D 0C 0B 0A",
+              "0A 0B 0C 0D",
+              "0C 0D 0A 0B",
+              "D0 C0 B0 A0"
+            ],
+            "es": [
+              "0D 0C 0B 0A",
+              "0A 0B 0C 0D",
+              "0C 0D 0A 0B",
+              "D0 C0 B0 A0"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Little-endian puts the least significant byte (0D) at the lowest address. Whole bytes are reversed; the hex digits inside a byte are not swapped.",
+            "es": "Little-endian pone el byte menos significativo (0D) en la dirección más baja. Se invierten bytes completos; los dígitos hexadecimales dentro de un byte no se intercambian."
+          }
+        },
+        {
+          "question": {
+            "en": "Which sequence correctly computes -17 / 5 with the quotient in `rax`?",
+            "es": "¿Qué secuencia calcula correctamente -17 / 5 con el cociente en `rax`?"
+          },
+          "options": {
+            "en": [
+              "`mov rax, -17` / `xor edx, edx` / `mov ecx, 5` / `idiv rcx`",
+              "`mov rax, -17` / `cqo` / `mov ecx, 5` / `div rcx`",
+              "`mov rax, -17` / `cqo` / `mov ecx, 5` / `idiv rcx`",
+              "`mov rax, -17` / `mov ecx, 5` / `idiv rax, rcx`"
+            ],
+            "es": [
+              "`mov rax, -17` / `xor edx, edx` / `mov ecx, 5` / `idiv rcx`",
+              "`mov rax, -17` / `cqo` / `mov ecx, 5` / `div rcx`",
+              "`mov rax, -17` / `cqo` / `mov ecx, 5` / `idiv rcx`",
+              "`mov rax, -17` / `mov ecx, 5` / `idiv rax, rcx`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`idiv` divides the 128-bit `rdx:rax`, so `cqo` must fill `rdx` with copies of the sign bit. With `rdx = 0` the dividend becomes a huge positive number; `div` is unsigned; and `idiv` takes only one operand.",
+            "es": "`idiv` divide el número de 128 bits `rdx:rax`, así que `cqo` debe llenar `rdx` con copias del bit de signo. Con `rdx = 0` el dividendo se vuelve un número positivo enorme; `div` es sin signo; e `idiv` recibe un solo operando."
+          }
+        },
+        {
+          "question": {
+            "en": "After `mov rax, -17`, `cqo`, `mov ecx, 5`, `idiv rcx`, what are `rax` and `rdx`?",
+            "es": "Después de `mov rax, -17`, `cqo`, `mov ecx, 5`, `idiv rcx`, ¿cuánto valen `rax` y `rdx`?"
+          },
+          "options": {
+            "en": [
+              "rax = -4, rdx = 3",
+              "rax = -3, rdx = 2",
+              "rax = -3, rdx = -2",
+              "rax = 3, rdx = -2"
+            ],
+            "es": [
+              "rax = -4, rdx = 3",
+              "rax = -3, rdx = 2",
+              "rax = -3, rdx = -2",
+              "rax = 3, rdx = -2"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`idiv` truncates toward zero, as C does: -17 / 5 = -3.4 becomes -3, and the remainder takes the sign of the dividend: -17 - (-3 × 5) = -2. Rounding down to -4 with remainder 3 is what Python's `//` does, not x86.",
+            "es": "`idiv` trunca hacia cero, como C: -17 / 5 = -3.4 se vuelve -3, y el residuo toma el signo del dividendo: -17 - (-3 × 5) = -2. Redondear hacia abajo a -4 con residuo 3 es lo que hace `//` en Python, no x86."
+          }
+        },
+        {
+          "question": {
+            "en": "With `msg: db \"Hi\", 10` followed by `len equ $ - msg`, what is `len`, and how much memory does `len` itself use?",
+            "es": "Con `msg: db \"Hi\", 10` seguido de `len equ $ - msg`, ¿cuánto vale `len` y cuánta memoria ocupa `len`?"
+          },
+          "options": {
+            "en": [
+              "3, and no memory",
+              "2, and 8 bytes",
+              "3, and 8 bytes",
+              "4, because of a terminating 0"
+            ],
+            "es": [
+              "3, y nada de memoria",
+              "2, y 8 bytes",
+              "3, y 8 bytes",
+              "4, por un 0 final"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`$` is the current address, right after the three bytes `H`, `i` and newline, so the difference is 3. `equ` defines an assembly-time constant and reserves nothing; NASM adds no terminating 0 unless you write one.",
+            "es": "`$` es la dirección actual, justo después de los tres bytes `H`, `i` y el salto de línea, así que la diferencia es 3. `equ` define una constante en tiempo de ensamblado y no reserva nada; NASM no agrega un 0 final a menos que lo escribas."
+          }
+        },
+        {
+          "question": {
+            "en": "In the integer-to-text routine, what does `add dl, '0'` do?",
+            "es": "En la rutina que convierte enteros en texto, ¿qué hace `add dl, '0'`?"
+          },
+          "options": {
+            "en": [
+              "Clears `dl` so the next division works",
+              "Adds a terminating zero byte to the string",
+              "Converts the number to hexadecimal",
+              "Turns the remainder 0–9 into its ASCII character"
+            ],
+            "es": [
+              "Limpia `dl` para que la siguiente división funcione",
+              "Agrega un byte cero final a la cadena",
+              "Convierte el número a hexadecimal",
+              "Convierte el residuo 0–9 en su carácter ASCII"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The digit characters `'0'`–`'9'` have codes 48–57, so adding 48 to a value 0–9 gives its character. It is the same trick as `c - '0'` in C, run in the other direction.",
+            "es": "Los caracteres de dígito `'0'`–`'9'` tienen códigos 48–57, así que sumar 48 a un valor 0–9 da su carácter. Es el mismo truco que `c - '0'` en C, aplicado en la dirección contraria."
           }
         }
       ]
@@ -12049,109 +12120,119 @@ window.COURSE_CURRICULUM = {
       ]
     },
     "assembly-control-flow-procedures": {
-      "minutes": 100,
+      "minutes": 120,
       "prerequisites": [
         "assembly-registers-memory"
       ],
       "whyItMatters": {
-        "en": "Reading compiler output, debugging a crash in GDB, and calling C library functions from assembly all require knowing how `if`/`while` become `cmp`+`jcc` and how the System V calling convention passes arguments; these are standard exam questions in computer organization courses.",
-        "es": "Leer la salida de un compilador, depurar un fallo en GDB y llamar funciones de la biblioteca de C desde ensamblador requieren saber cómo `if`/`while` se convierten en `cmp`+`jcc` y cómo la convención de llamadas System V pasa los argumentos; son preguntas habituales de examen en cursos de organización de computadoras."
+        "en": "There are no `if` statements or loops in machine code, only flags and jumps. Every branch in your C programs, every bounds check, every `for` loop and every function call is built from the handful of instructions in this module, and reading compiler output or a disassembly in GDB is mostly a matter of recognising these patterns. Getting a signed jump where an unsigned one belongs is a classic source of security bugs, and understanding how `call` and `ret` use the stack is the key to stack traces, debuggers and buffer-overflow attacks. By the end you can translate any C control structure into assembly by hand, and back.",
+        "es": "En el código máquina no hay sentencias `if` ni ciclos, solo banderas y saltos. Cada bifurcación de tus programas en C, cada verificación de límites, cada ciclo `for` y cada llamada a función se construye con el puñado de instrucciones de este módulo, y leer la salida de un compilador o un desensamblado en GDB consiste sobre todo en reconocer estos patrones. Usar un salto con signo donde corresponde uno sin signo es una fuente clásica de fallas de seguridad, y entender cómo `call` y `ret` usan la pila es la clave de los rastros de pila, los depuradores y los ataques de desbordamiento de búfer. Al final podrás traducir a mano cualquier estructura de control de C a ensamblador, y de vuelta."
       },
       "objectives": {
         "en": [
-          "Explain how `cmp` and `test` set ZF, SF, CF and OF, and which flags `je`, `jne`, `jl`, `jg`, `jb` and `ja` read.",
-          "Translate Java `if/else`, `while` and `for` statements into NASM using `cmp`, conditional jumps and labels.",
-          "Trace the stack and `rsp` through `call`, a `push rbp; mov rbp, rsp` prologue, the matching epilogue and `ret`.",
-          "Implement a function that follows the System V AMD64 ABI: arguments in `rdi, rsi, rdx, rcx, r8, r9`, result in `rax`, and callee-saved registers preserved."
+          "Predict ZF, SF, CF and OF after `cmp` and `test`, and name the flags each conditional jump reads.",
+          "Choose between signed (`jl`, `jg`) and unsigned (`jb`, `ja`) jumps and `cmov` for a given C comparison.",
+          "Translate C `if/else`, `while`, `do-while` and `for` loops, including `break` and `continue`, into labels and jumps.",
+          "Trace `rsp` and the stack contents through `push`, `pop`, `call` and `ret`.",
+          "Write procedures that take arguments in `rdi`, `rsi`, `rdx`, return a value in `rax` and save registers they must preserve."
         ],
         "es": [
-          "Explicar cómo `cmp` y `test` modifican ZF, SF, CF y OF, y qué banderas leen `je`, `jne`, `jl`, `jg`, `jb` y `ja`.",
-          "Traducir sentencias `if/else`, `while` y `for` de Java a NASM usando `cmp`, saltos condicionales y etiquetas.",
-          "Rastrear la pila y `rsp` a través de `call`, un prólogo `push rbp; mov rbp, rsp`, el epílogo correspondiente y `ret`.",
-          "Implementar una función que cumpla el ABI System V AMD64: argumentos en `rdi, rsi, rdx, rcx, r8, r9`, resultado en `rax` y registros preservados por el llamado (callee-saved) intactos."
+          "Predecir ZF, SF, CF y OF después de `cmp` y `test`, y nombrar las banderas que lee cada salto condicional.",
+          "Elegir entre saltos con signo (`jl`, `jg`), sin signo (`jb`, `ja`) y `cmov` para una comparación dada de C.",
+          "Traducir `if/else`, `while`, `do-while` y ciclos `for` de C, incluyendo `break` y `continue`, a etiquetas y saltos.",
+          "Rastrear `rsp` y el contenido de la pila a través de `push`, `pop`, `call` y `ret`.",
+          "Escribir procedimientos que reciban argumentos en `rdi`, `rsi`, `rdx`, devuelvan un valor en `rax` y guarden los registros que deben conservar."
         ]
       },
       "skillsNeeded": {
         "en": [
-          "Trace `mov`/`add`/`sub` on registers and memory and read NASM syntax",
-          "Represent negative numbers in two's complement"
+          "Registers, `mov`, arithmetic and the output helpers (module 1)",
+          "C `if`, loops and functions"
         ],
         "es": [
-          "Rastrear `mov`/`add`/`sub` sobre registros y memoria y leer sintaxis NASM",
-          "Representar números negativos en complemento a dos"
+          "Registros, `mov`, aritmética y las rutinas de salida (módulo 1)",
+          "`if`, ciclos y funciones de C"
         ]
       },
       "keyTakeaways": {
         "en": [
-          "`cmp a, b` computes a − b only to set flags; use `jl/jg/jle/jge` for signed comparisons and `jb/ja/jbe/jae` for unsigned ones.",
-          "`call f` pushes the return address (rsp −= 8) and jumps; `ret` pops it into `rip`. A `push` must be matched by a `pop` before `ret`.",
-          "System V AMD64: integer args in `rdi, rsi, rdx, rcx, r8, r9`, return in `rax`; callee-saved = `rbx, rbp, r12–r15`; everything else may be clobbered by a call.",
-          "`rsp` must be 16-byte aligned at every `call` instruction; on function entry it is therefore 8 mod 16 because of the pushed return address."
+          "`cmp a, b` computes `a - b` and `test a, b` computes `a AND b`; both throw the result away and keep only the flags for the next jump.",
+          "Signed comparisons use less/greater (`jl jle jg jge`, read SF and OF); unsigned ones use below/above (`jb jbe ja jae`, read CF). Equality is `je`/`jne` for both.",
+          "A loop is a label plus a conditional jump back. Putting the test at the bottom (after one initial check) runs a single jump per iteration.",
+          "The stack grows down: `push` subtracts 8 from `rsp` then stores, `pop` loads then adds 8. Every push needs a matching pop.",
+          "`call` pushes the return address and jumps; `ret` pops it and jumps back. Arguments go in `rdi`, `rsi`, `rdx`, `rcx`, `r8`, `r9` and the result comes back in `rax`."
         ],
         "es": [
-          "`cmp a, b` calcula a − b solo para modificar las banderas; usa `jl/jg/jle/jge` para comparaciones con signo y `jb/ja/jbe/jae` para comparaciones sin signo.",
-          "`call f` apila la dirección de retorno (rsp −= 8) y salta; `ret` la desapila en `rip`. Cada `push` debe tener su `pop` antes de `ret`.",
-          "System V AMD64: argumentos enteros en `rdi, rsi, rdx, rcx, r8, r9`, retorno en `rax`; preservados por el llamado = `rbx, rbp, r12–r15`; cualquier otro puede ser modificado por una llamada.",
-          "`rsp` debe estar alineado a 16 bytes en cada instrucción `call`; por eso al entrar a una función vale 8 mod 16, debido a la dirección de retorno apilada."
+          "`cmp a, b` calcula `a - b` y `test a, b` calcula `a AND b`; ambas descartan el resultado y solo conservan las banderas para el siguiente salto.",
+          "Las comparaciones con signo usan menor/mayor (`jl jle jg jge`, leen SF y OF); las sin signo usan debajo/encima (`jb jbe ja jae`, leen CF). La igualdad es `je`/`jne` para ambas.",
+          "Un ciclo es una etiqueta más un salto condicional hacia atrás. Poner la condición al final (después de una revisión inicial) ejecuta un solo salto por iteración.",
+          "La pila crece hacia abajo: `push` resta 8 a `rsp` y luego guarda, `pop` carga y luego suma 8. Cada push necesita su pop.",
+          "`call` apila la dirección de retorno y salta; `ret` la saca y regresa. Los argumentos van en `rdi`, `rsi`, `rdx`, `rcx`, `r8`, `r9` y el resultado regresa en `rax`."
         ]
       },
       "pitfalls": {
         "en": [
-          "Using `ja`/`jb` on signed values (or `jg`/`jl` on unsigned ones), so −1 compares as larger than 1; pick the jump family that matches the data's signedness.",
-          "Keeping a loop counter in `rcx`, `rdx` or `rsi` across a `call` to `printf` or another function, which may overwrite it; keep it in a callee-saved register like `rbx` or `r12` (and save/restore that register yourself).",
-          "Calling a C function with a misaligned stack (e.g. after a single `push`), which can crash inside `printf` on SSE instructions; keep `rsp` 16-byte aligned before every `call`."
+          "Using `jl`/`jg` on unsigned values (sizes, addresses, array indexes) or `jb`/`ja` on signed ones: -1 is below 1 when signed but above it when unsigned.",
+          "Putting an instruction that changes the flags (`add`, `inc`, a `call`) between the `cmp` and its jump.",
+          "Pushing a register inside a procedure and returning without popping it: `ret` then pops your saved value as the return address and jumps to it.",
+          "Keeping a loop counter in `rcx`, `rsi` or another scratch register across a `call`: the procedure is allowed to overwrite it."
         ],
         "es": [
-          "Usar `ja`/`jb` con valores con signo (o `jg`/`jl` con valores sin signo), de modo que −1 resulta mayor que 1; elige la familia de saltos según el signo de los datos.",
-          "Mantener un contador de ciclo en `rcx`, `rdx` o `rsi` a través de una llamada a `printf` u otra función, que puede sobrescribirlo; guárdalo en un registro preservado como `rbx` o `r12` (y guarda/restaura ese registro tú mismo).",
-          "Llamar a una función de C con la pila desalineada (p. ej. después de un solo `push`), lo que puede provocar un fallo dentro de `printf` en instrucciones SSE; mantén `rsp` alineado a 16 bytes antes de cada `call`."
+          "Usar `jl`/`jg` con valores sin signo (tamaños, direcciones, índices de arreglos) o `jb`/`ja` con valores con signo: -1 es menor que 1 con signo pero mayor sin signo.",
+          "Poner una instrucción que cambia las banderas (`add`, `inc`, un `call`) entre el `cmp` y su salto.",
+          "Apilar un registro dentro de un procedimiento y regresar sin sacarlo: `ret` saca entonces tu valor guardado como dirección de retorno y salta ahí.",
+          "Guardar un contador de ciclo en `rcx`, `rsi` u otro registro temporal a través de un `call`: el procedimiento tiene permitido sobrescribirlo."
         ]
       },
       "practice": {
         "en": [
-          "Warm-up: for each pair (5, 7), (7, 7), (−1, 1) as signed 64-bit values, write the ZF, SF, CF and OF values after `cmp rax, rbx` and say whether `jl`, `jb` and `je` are taken.",
-          "Core: implement `sum_to_n` in NASM (argument in `rdi`, result in `rax`) as a `while (n != 0) { total += n; n--; }` loop, and call it from a C `main` or from `_start` to verify `sum_to_n(5) = 15`.",
-          "Stretch: implement `max3(a, b, c)` returning the largest of three signed 64-bit arguments using only `cmp` and conditional jumps; then rewrite it with `cmovg` and compare instruction counts.",
-          "Exam-style: implement recursive `fact(n)` in NASM following System V (save `n` in `rbx`, push/pop it, keep the stack aligned). Draw the stack after the third nested call for `fact(4)`, labeling return addresses and saved registers."
+          "Warm-up: for `cmp rax, rbx` with (rax, rbx) = (2, 7), (7, 2), (-3, 2) and (0x8000000000000000, 1), write the values of ZF, SF, CF and OF, then check them with the flags example.",
+          "Translate this C into NASM and print the result: `long s = 0; for (long i = 1; i <= 50; i++) { if (i % 7 == 0) continue; if (s > 1000) break; s += i; }`.",
+          "Write a procedure `is_prime(rdi) -> rax` (1 or 0) using trial division, and use it to print every prime below 100 on one line.",
+          "Extend the Collatz explorer: also report the largest peak value reached by any n below 1000, keeping every running value in callee-saved registers.",
+          "Exam-style: draw the stack (addresses relative to the initial `rsp`) after each instruction of `push 1; push 2; call f` where `f` begins with `push rbx`, and give the value `ret` will jump to."
         ],
         "es": [
-          "Calentamiento: para cada par (5, 7), (7, 7), (−1, 1) como valores con signo de 64 bits, escribe los valores de ZF, SF, CF y OF después de `cmp rax, rbx` e indica si se toman `jl`, `jb` y `je`.",
-          "Núcleo: implementa `sum_to_n` en NASM (argumento en `rdi`, resultado en `rax`) como un ciclo `while (n != 0) { total += n; n--; }`, y llámala desde un `main` en C o desde `_start` para verificar que `sum_to_n(5) = 15`.",
-          "Extensión: implementa `max3(a, b, c)` que devuelva el mayor de tres argumentos con signo de 64 bits usando solo `cmp` y saltos condicionales; luego reescríbela con `cmovg` y compara la cantidad de instrucciones.",
-          "Estilo examen: implementa `fact(n)` recursiva en NASM siguiendo System V (guarda `n` en `rbx`, haz push/pop de él, mantén la pila alineada). Dibuja la pila después de la tercera llamada anidada de `fact(4)`, marcando direcciones de retorno y registros guardados."
+          "Calentamiento: para `cmp rax, rbx` con (rax, rbx) = (2, 7), (7, 2), (-3, 2) y (0x8000000000000000, 1), escribe los valores de ZF, SF, CF y OF, y compruébalos con el ejemplo de banderas.",
+          "Traduce este C a NASM e imprime el resultado: `long s = 0; for (long i = 1; i <= 50; i++) { if (i % 7 == 0) continue; if (s > 1000) break; s += i; }`.",
+          "Escribe un procedimiento `is_prime(rdi) -> rax` (1 o 0) con división de prueba, y úsalo para imprimir en una línea todos los primos menores que 100.",
+          "Amplía el explorador de Collatz: reporta también el pico más alto alcanzado por cualquier n menor que 1000, guardando todos los valores en registros que se conservan entre llamadas.",
+          "Tipo examen: dibuja la pila (direcciones relativas al `rsp` inicial) después de cada instrucción de `push 1; push 2; call f`, donde `f` empieza con `push rbx`, e indica a qué valor saltará `ret`."
         ]
       },
       "selfCheck": {
         "en": [
-          "Which jump would you use after `cmp` to test `a < b` for signed integers, and which for unsigned?",
-          "What exactly does `call` push, and what does `ret` do with it?",
-          "Which registers must a function restore before returning under System V, and which may it overwrite freely?"
+          "After `mov rax, -1` and `cmp rax, 1`, which of `jl` and `jb` jumps, and why do they disagree?",
+          "Why do compilers usually put a loop's condition at the bottom, and what extra check does that require for a `while` loop?",
+          "What exactly do `call f` and `ret` do to `rsp` and to the stack?",
+          "A procedure needs a value to survive a `call` to another procedure. Where can it keep it?"
         ],
         "es": [
-          "¿Qué salto usarías después de `cmp` para probar `a < b` con enteros con signo, y cuál con enteros sin signo?",
-          "¿Qué apila exactamente `call` y qué hace `ret` con ese valor?",
-          "¿Qué registros debe restaurar una función antes de retornar según System V y cuáles puede sobrescribir libremente?"
+          "Después de `mov rax, -1` y `cmp rax, 1`, ¿cuál de `jl` y `jb` salta, y por qué no coinciden?",
+          "¿Por qué los compiladores suelen poner la condición de un ciclo al final, y qué revisión extra requiere eso en un ciclo `while`?",
+          "¿Qué hacen exactamente `call f` y `ret` con `rsp` y con la pila?",
+          "Un procedimiento necesita que un valor sobreviva a un `call` a otro procedimiento. ¿Dónde puede guardarlo?"
         ]
       },
       "definitions": [
         {
           "term": {
-            "en": "CMP and Flags",
-            "es": "CMP y banderas"
+            "en": "Flags, CMP and TEST",
+            "es": "Banderas, CMP y TEST"
           },
           "definition": {
-            "en": "`cmp a, b` subtracts b from a without storing the result and updates status flags in `rflags`: ZF (result zero, i.e. equal), SF (result negative), CF (unsigned borrow, a < b unsigned) and OF (signed overflow).",
-            "es": "`cmp a, b` resta b de a sin guardar el resultado y actualiza las banderas de estado en `rflags`: ZF (resultado cero, es decir, iguales), SF (resultado negativo), CF (préstamo sin signo, a < b sin signo) y OF (desbordamiento con signo)."
+            "en": "Arithmetic and logic instructions set bits in `rflags`: ZF (result was zero), SF (top bit of the result), CF (unsigned carry or borrow) and OF (signed overflow). `cmp a, b` sets them as `sub` would and `test a, b` as `and` would, without storing a result. `setcc` copies a condition into a byte.",
+            "es": "Las instrucciones aritméticas y lógicas activan bits en `rflags`: ZF (el resultado fue cero), SF (bit más alto del resultado), CF (acarreo o préstamo sin signo) y OF (desbordamiento con signo). `cmp a, b` las activa como lo haría `sub` y `test a, b` como lo haría `and`, sin guardar un resultado. `setcc` copia una condición en un byte."
           }
         },
         {
           "term": {
-            "en": "Conditional Jumps",
-            "es": "Saltos condicionales"
+            "en": "Signed and Unsigned Jumps",
+            "es": "Saltos con y sin signo"
           },
           "definition": {
-            "en": "Instructions (`jcc`, such as `je`, `jne`, `jl`, `jge`, `jb`, `ja`) that transfer control to a label only if a specific combination of flags holds; otherwise execution falls through to the next instruction.",
-            "es": "Instrucciones (`jcc`, como `je`, `jne`, `jl`, `jge`, `jb`, `ja`) que transfieren el control a una etiqueta solo si se cumple una combinación específica de banderas; de lo contrario, la ejecución continúa con la siguiente instrucción."
+            "en": "A conditional jump (`jcc`) goes to a label only if its condition holds. Signed conditions are less/greater (`jl`, `jle`, `jg`, `jge`) and unsigned ones below/above (`jb`, `jbe`, `ja`, `jae`); `cmovcc` copies a value under the same conditions without jumping.",
+            "es": "Un salto condicional (`jcc`) va a una etiqueta solo si su condición se cumple. Las condiciones con signo son menor/mayor (`jl`, `jle`, `jg`, `jge`) y las sin signo debajo/encima (`jb`, `jbe`, `ja`, `jae`); `cmovcc` copia un valor bajo las mismas condiciones sin saltar."
           }
         },
         {
@@ -12160,574 +12241,708 @@ window.COURSE_CURRICULUM = {
             "es": "Ciclos"
           },
           "definition": {
-            "en": "Repetition built from a label, a body, an update and a conditional jump back to the label (e.g. `dec rcx` / `jnz top`); a `while` loop tests the condition before the body, typically with a jump to the test at the bottom.",
-            "es": "Repetición construida con una etiqueta, un cuerpo, una actualización y un salto condicional de regreso a la etiqueta (p. ej. `dec rcx` / `jnz top`); un ciclo `while` evalúa la condición antes del cuerpo, normalmente saltando a la prueba ubicada al final."
+            "en": "A loop is a label and a jump back to it. A `while` loop tests before the body, a `do-while` after it, and a `for` loop adds an initialisation and a step. `break` is a jump past the loop and `continue` a jump to the step or test.",
+            "es": "Un ciclo es una etiqueta y un salto hacia ella. Un ciclo `while` evalúa antes del cuerpo, un `do-while` después, y un `for` agrega una inicialización y un paso. `break` es un salto más allá del ciclo y `continue` un salto al paso o a la condición."
           }
         },
         {
           "term": {
-            "en": "Call/Ret",
-            "es": "Call/Ret"
+            "en": "The Stack: push and pop",
+            "es": "La pila: push y pop"
           },
           "definition": {
-            "en": "`call target` pushes the address of the next instruction onto the stack and jumps to `target`; `ret` pops that return address into `rip`, resuming the caller right after the call.",
-            "es": "`call destino` apila la dirección de la siguiente instrucción y salta a `destino`; `ret` desapila esa dirección de retorno en `rip`, reanudando al llamador justo después de la llamada."
+            "en": "The stack is memory addressed by `rsp` that grows toward lower addresses. `push x` does `rsp -= 8` and stores x at `[rsp]`; `pop r` loads `[rsp]` into r and does `rsp += 8`. It holds return addresses, saved registers and local variables, last in, first out.",
+            "es": "La pila es memoria direccionada por `rsp` que crece hacia direcciones más bajas. `push x` hace `rsp -= 8` y guarda x en `[rsp]`; `pop r` carga `[rsp]` en r y hace `rsp += 8`. Guarda direcciones de retorno, registros guardados y variables locales: el último en entrar es el primero en salir."
           }
         },
         {
           "term": {
-            "en": "Calling Conventions",
-            "es": "Convenciones de llamada"
+            "en": "Procedures with call and ret",
+            "es": "Procedimientos con call y ret"
           },
           "definition": {
-            "en": "An agreement (ABI) on how functions pass arguments, return values and share registers; on Linux x86-64 the System V AMD64 ABI passes the first six integer arguments in `rdi, rsi, rdx, rcx, r8, r9`, returns in `rax`, and requires `rbx, rbp, r12–r15` to be preserved.",
-            "es": "Un acuerdo (ABI) sobre cómo las funciones pasan argumentos, devuelven valores y comparten registros; en Linux x86-64 el ABI System V AMD64 pasa los primeros seis argumentos enteros en `rdi, rsi, rdx, rcx, r8, r9`, devuelve en `rax` y exige preservar `rbx, rbp, r12–r15`."
+            "en": "A procedure is a labelled block of code ending in `ret`. `call label` pushes the address of the next instruction and jumps; `ret` pops that address into `rip`. By convention arguments arrive in `rdi`, `rsi`, `rdx`, `rcx`, `r8`, `r9` and the result returns in `rax`.",
+            "es": "Un procedimiento es un bloque de código con etiqueta que termina en `ret`. `call etiqueta` apila la dirección de la siguiente instrucción y salta; `ret` saca esa dirección y la pone en `rip`. Por convención los argumentos llegan en `rdi`, `rsi`, `rdx`, `rcx`, `r8`, `r9` y el resultado regresa en `rax`."
           }
         }
       ],
       "resources": [
         {
           "label": {
-            "en": "x86 reference: Jcc (conditional jumps and the flags they test)",
-            "es": "Referencia x86: Jcc (saltos condicionales y las banderas que evalúan)"
+            "en": "x86 instruction reference: Jcc (jump if condition is met)",
+            "es": "Referencia de instrucciones x86: Jcc (saltar si se cumple la condición, en inglés)"
           },
           "url": "https://www.felixcloutier.com/x86/jcc"
         },
         {
           "label": {
-            "en": "x86 reference: CALL",
-            "es": "Referencia x86: CALL"
+            "en": "x86 instruction reference: CALL",
+            "es": "Referencia de instrucciones x86: CALL (en inglés)"
           },
           "url": "https://www.felixcloutier.com/x86/call"
         },
         {
           "label": {
-            "en": "System V AMD64 psABI (official source repository)",
-            "es": "psABI System V AMD64 (repositorio oficial)"
+            "en": "x86-64 Assembly Language Programming with Ubuntu, Ed Jorgensen (free textbook)",
+            "es": "x86-64 Assembly Language Programming with Ubuntu, Ed Jorgensen (libro de texto gratuito, en inglés)"
           },
-          "url": "https://gitlab.com/x86-psABIs/x86-64-ABI"
+          "url": "https://open.umn.edu/opentextbooks/textbooks/733"
+        },
+        {
+          "label": {
+            "en": "Brown CS 33: x64 cheat sheet (registers, flags, jumps)",
+            "es": "Brown CS 33: hoja de referencia x64 (registros, banderas, saltos; en inglés)"
+          },
+          "url": "https://cs.brown.edu/courses/cs033/docs/guides/x64_cheatsheet.pdf"
         }
       ],
       "quiz": [
         {
           "question": {
-            "en": "After `mov eax, 5` and `cmp eax, 7`, is `jl less` taken?",
-            "es": "Después de `mov eax, 5` y `cmp eax, 7`, ¿se toma `jl less`?"
+            "en": "After `mov eax, 3` and `cmp rax, 5`, which flags are set?",
+            "es": "Después de `mov eax, 3` y `cmp rax, 5`, ¿qué banderas quedan activas?"
           },
           "options": {
             "en": [
-              "Yes: 5 − 7 is negative without overflow, so SF ≠ OF and the signed less-than condition holds",
-              "No: `cmp` only sets ZF, and 5 ≠ 7",
-              "No: `jl` compares unsigned values",
-              "It depends only on CF"
+              "ZF only",
+              "SF and CF",
+              "OF only",
+              "None of them"
             ],
             "es": [
-              "Sí: 5 − 7 es negativo sin desbordamiento, así que SF ≠ OF y se cumple la condición de menor con signo",
-              "No: `cmp` solo modifica ZF, y 5 ≠ 7",
-              "No: `jl` compara valores sin signo",
-              "Depende solo de CF"
-            ]
-          },
-          "correct": 0,
-          "explanation": {
-            "en": "`jl` jumps when SF ≠ OF, which is the signed \"less than\" test. `cmp` sets all arithmetic flags, not just ZF, and the unsigned test is `jb` (CF = 1).",
-            "es": "`jl` salta cuando SF ≠ OF, que es la prueba de \"menor que\" con signo. `cmp` modifica todas las banderas aritméticas, no solo ZF, y la prueba sin signo es `jb` (CF = 1)."
-          }
-        },
-        {
-          "question": {
-            "en": "After `mov eax, -1` and `cmp eax, 1`, which of `ja` and `jg` would jump?",
-            "es": "Después de `mov eax, -1` y `cmp eax, 1`, ¿cuál de `ja` y `jg` saltaría?"
-          },
-          "options": {
-            "en": [
-              "Neither `ja` nor `jg`",
-              "Only `jg`",
-              "Only `ja`",
-              "Both"
-            ],
-            "es": [
-              "Ni `ja` ni `jg`",
-              "Solo `jg`",
-              "Solo `ja`",
-              "Ambos"
-            ]
-          },
-          "correct": 2,
-          "explanation": {
-            "en": "Unsigned, −1 is 0xFFFFFFFF, the largest 32-bit value, so `ja` (above) is taken. Signed, −1 < 1, so `jg` is not. Expecting `jg` comes from forgetting that `ja` treats the bits as unsigned.",
-            "es": "Sin signo, −1 es 0xFFFFFFFF, el mayor valor de 32 bits, así que `ja` (above) se toma. Con signo, −1 < 1, así que `jg` no. Esperar `jg` proviene de olvidar que `ja` interpreta los bits sin signo."
-          }
-        },
-        {
-          "question": {
-            "en": "What does `call func` do on x86-64?",
-            "es": "¿Qué hace `call func` en x86-64?"
-          },
-          "options": {
-            "en": [
-              "Jumps to `func` and stores the return address in `rbp`",
-              "Pushes the address of the next instruction onto the stack (rsp decreases by 8) and jumps to `func`",
-              "Pushes all general-purpose registers, then jumps",
-              "Copies `func`'s machine code onto the stack"
-            ],
-            "es": [
-              "Salta a `func` y guarda la dirección de retorno en `rbp`",
-              "Apila la dirección de la siguiente instrucción (rsp disminuye en 8) y salta a `func`",
-              "Apila todos los registros de propósito general y luego salta",
-              "Copia el código máquina de `func` a la pila"
+              "Solo ZF",
+              "SF y CF",
+              "Solo OF",
+              "Ninguna"
             ]
           },
           "correct": 1,
           "explanation": {
-            "en": "`call` only pushes the 8-byte return address; saving `rbp` or other registers is the callee's prologue's job, not the instruction's.",
-            "es": "`call` solo apila la dirección de retorno de 8 bytes; guardar `rbp` u otros registros es tarea del prólogo de la función llamada, no de la instrucción."
+            "en": "3 - 5 = -2: the result is negative (SF) and, as unsigned numbers, subtracting a larger value borrows (CF). It is not zero and fits easily in 64 bits, so ZF and OF stay clear.",
+            "es": "3 - 5 = -2: el resultado es negativo (SF) y, como números sin signo, restar un valor mayor pide prestado (CF). No es cero y cabe sin problema en 64 bits, así que ZF y OF quedan apagadas."
           }
         },
         {
           "question": {
-            "en": "Under the System V AMD64 ABI, in which register does a function receive its third integer argument?",
-            "es": "Según el ABI System V AMD64, ¿en qué registro recibe una función su tercer argumento entero?"
+            "en": "`rax = -1`. After `cmp rax, 1`, which jump is taken?",
+            "es": "`rax = -1`. Después de `cmp rax, 1`, ¿qué salto se toma?"
           },
           "options": {
             "en": [
-              "`rcx`",
-              "`r8`",
-              "`rsi`",
-              "`rdx`"
+              "`jl` and `ja`",
+              "`jl` and `jb`",
+              "`jg` and `jb`",
+              "`jg` and `ja`"
             ],
             "es": [
-              "`rcx`",
-              "`r8`",
-              "`rsi`",
-              "`rdx`"
-            ]
-          },
-          "correct": 3,
-          "explanation": {
-            "en": "The order is `rdi, rsi, rdx, rcx, r8, r9`, so the third is `rdx`. `rcx` is the fourth (and the first argument on Windows x64, a common source of confusion).",
-            "es": "El orden es `rdi, rsi, rdx, rcx, r8, r9`, así que el tercero es `rdx`. `rcx` es el cuarto (y el primero en Windows x64, una fuente común de confusión)."
-          }
-        },
-        {
-          "question": {
-            "en": "How many times does the body execute?\n```\n    mov ecx, 10\ntop:\n    ; body (does not touch ecx)\n    dec ecx\n    jnz top\n```",
-            "es": "¿Cuántas veces se ejecuta el cuerpo?\n```\n    mov ecx, 10\ntop:\n    ; cuerpo (no modifica ecx)\n    dec ecx\n    jnz top\n```"
-          },
-          "options": {
-            "en": [
-              "10",
-              "9",
-              "11",
-              "Infinitely many"
-            ],
-            "es": [
-              "10",
-              "9",
-              "11",
-              "Infinitas"
+              "`jl` y `ja`",
+              "`jl` y `jb`",
+              "`jg` y `jb`",
+              "`jg` y `ja`"
             ]
           },
           "correct": 0,
           "explanation": {
-            "en": "The body runs with ecx = 10, 9, …, 1; after the tenth `dec`, ecx = 0 sets ZF and `jnz` falls through. Answering 9 forgets that the test happens after the body (a do-while shape).",
-            "es": "El cuerpo se ejecuta con ecx = 10, 9, …, 1; tras el décimo `dec`, ecx = 0 activa ZF y `jnz` no salta. Responder 9 olvida que la prueba ocurre después del cuerpo (forma do-while)."
+            "en": "Signed, -1 is less than 1, so `jl` jumps. Unsigned, the same bits are 2^64 - 1, far above 1, so `ja` jumps and `jb` does not.",
+            "es": "Con signo, -1 es menor que 1, así que `jl` salta. Sin signo, los mismos bits son 2^64 - 1, muy por encima de 1, así que `ja` salta y `jb` no."
+          }
+        },
+        {
+          "question": {
+            "en": "Which instruction checks whether `rdi` is odd without changing `rdi`?",
+            "es": "¿Qué instrucción revisa si `rdi` es impar sin cambiar `rdi`?"
+          },
+          "options": {
+            "en": [
+              "`and rdi, 1`",
+              "`cmp rdi, 1`",
+              "`test rdi, 1`",
+              "`shr rdi, 1`"
+            ],
+            "es": [
+              "`and rdi, 1`",
+              "`cmp rdi, 1`",
+              "`test rdi, 1`",
+              "`shr rdi, 1`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`test` performs the AND only to set ZF: ZF = 0 means bit 0 is 1 (odd). `and` would overwrite `rdi`, `cmp rdi, 1` checks for the value 1, and `shr` changes the register.",
+            "es": "`test` hace el AND solo para activar ZF: ZF = 0 significa que el bit 0 es 1 (impar). `and` sobrescribiría `rdi`, `cmp rdi, 1` revisa el valor 1 y `shr` cambia el registro."
+          }
+        },
+        {
+          "question": {
+            "en": "An array index in `rcx` must satisfy 0 <= i < n (n in `rdx`). Which single check rejects every bad index?",
+            "es": "Un índice de arreglo en `rcx` debe cumplir 0 <= i < n (n en `rdx`). ¿Qué verificación única rechaza todos los índices inválidos?"
+          },
+          "options": {
+            "en": [
+              "`cmp rcx, rdx` then `jge bad`",
+              "`cmp rcx, rdx` then `jae bad`",
+              "`cmp rcx, rdx` then `jg bad`",
+              "`test rcx, rcx` then `js bad`"
+            ],
+            "es": [
+              "`cmp rcx, rdx` y luego `jge bad`",
+              "`cmp rcx, rdx` y luego `jae bad`",
+              "`cmp rcx, rdx` y luego `jg bad`",
+              "`test rcx, rcx` y luego `js bad`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Read as unsigned, a negative index is a huge number, so one unsigned compare catches both i < 0 and i >= n. The signed `jge` misses negative indexes, `jg` also lets i = n through, and `js` checks only the lower bound.",
+            "es": "Leído sin signo, un índice negativo es un número enorme, así que una sola comparación sin signo atrapa tanto i < 0 como i >= n. El `jge` con signo deja pasar índices negativos, `jg` además deja pasar i = n, y `js` solo revisa el límite inferior."
+          }
+        },
+        {
+          "question": {
+            "en": "`rsp` is 0x7FF0. After `push rax`, `push rbx`, `pop rcx`, what are `rsp` and `rcx`?",
+            "es": "`rsp` vale 0x7FF0. Después de `push rax`, `push rbx`, `pop rcx`, ¿cuánto valen `rsp` y `rcx`?"
+          },
+          "options": {
+            "en": [
+              "rsp = 0x7FF8, rcx = the old rax",
+              "rsp = 0x7FE8, rcx = the old rax",
+              "rsp = 0x7FE0, rcx = the old rbx",
+              "rsp = 0x7FE8, rcx = the old rbx"
+            ],
+            "es": [
+              "rsp = 0x7FF8, rcx = el rax anterior",
+              "rsp = 0x7FE8, rcx = el rax anterior",
+              "rsp = 0x7FE0, rcx = el rbx anterior",
+              "rsp = 0x7FE8, rcx = el rbx anterior"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Each push subtracts 8 (0x7FE8, then 0x7FE0) and the pop adds 8 back (0x7FE8). The stack is last in, first out, so the pop returns the value pushed last: the old `rbx`.",
+            "es": "Cada push resta 8 (0x7FE8 y luego 0x7FE0) y el pop vuelve a sumar 8 (0x7FE8). La pila es último en entrar, primero en salir, así que el pop devuelve el último valor apilado: el `rbx` anterior."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `ret` do?",
+            "es": "¿Qué hace `ret`?"
+          },
+          "options": {
+            "en": [
+              "Jumps back to the label that was called",
+              "Pops the 8 bytes at `[rsp]` into `rip`",
+              "Restores every register to its value before the call",
+              "Copies `rax` into the caller's variable"
+            ],
+            "es": [
+              "Salta de vuelta a la etiqueta que se llamó",
+              "Saca los 8 bytes de `[rsp]` y los pone en `rip`",
+              "Restaura todos los registros a su valor antes de la llamada",
+              "Copia `rax` en la variable de quien llamó"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`ret` trusts the stack completely: whatever 8 bytes are at `[rsp]` become the next instruction address. That is why an unbalanced push, or a buffer overflow that overwrites the return address, sends the program somewhere else. It restores nothing else.",
+            "es": "`ret` confía totalmente en la pila: los 8 bytes que haya en `[rsp]` se vuelven la dirección de la siguiente instrucción. Por eso un push sin su pop, o un desbordamiento de búfer que sobrescribe la dirección de retorno, manda al programa a otro lado. No restaura nada más."
+          }
+        },
+        {
+          "question": {
+            "en": "A loop calls `print_int` on every iteration. Which register is a safe place for its counter?",
+            "es": "Un ciclo llama a `print_int` en cada iteración. ¿Qué registro es un lugar seguro para su contador?"
+          },
+          "options": {
+            "en": [
+              "`rcx`",
+              "`rsi`",
+              "`r11`",
+              "`rbx`"
+            ],
+            "es": [
+              "`rcx`",
+              "`rsi`",
+              "`r11`",
+              "`rbx`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "`rbx` (like `rbp` and `r12`–`r15`) is callee-saved: any procedure that uses it must restore it. `rcx`, `rsi` and `r11` are scratch registers that a called procedure may destroy, and `syscall` itself overwrites `rcx` and `r11`.",
+            "es": "`rbx` (como `rbp` y `r12`–`r15`) se conserva entre llamadas: cualquier procedimiento que lo use debe restaurarlo. `rcx`, `rsi` y `r11` son registros temporales que un procedimiento llamado puede destruir, y `syscall` mismo sobrescribe `rcx` y `r11`."
           }
         }
       ]
     },
     "assembly-addressing-modes": {
-      "minutes": 90,
+      "minutes": 125,
       "prerequisites": [
         "assembly-control-flow-procedures"
       ],
       "whyItMatters": {
-        "en": "Every array access, struct field and local variable in compiled C or JIT-compiled Java becomes an effective address like `[rbp - 8]` or `[rdi + rsi*4]`; reading these fluently is what lets you follow disassembly in GDB or reason about buffer overflows in a security course.",
-        "es": "Cada acceso a arreglo, campo de struct y variable local en C compilado o en Java compilado por el JIT se convierte en una dirección efectiva como `[rbp - 8]` o `[rdi + rsi*4]`; leerlas con soltura es lo que te permite seguir el desensamblado en GDB o razonar sobre desbordamientos de búfer en un curso de seguridad."
+        "en": "Every `a[i]`, `p->field` and local variable in your C code turns into an effective address such as `[rdi + rsi*4]` or `[rbp - 8]`. Reading these fluently is what makes disassembly and compiler output make sense, and it is what a security course assumes when it shows how a buffer overflow walks up a stack frame to the saved return address. This module also pins down the System V AMD64 calling convention, the contract that lets code from different compilers and languages call each other on Linux and macOS, and uses it for real recursion, where every call needs its own frame.",
+        "es": "Cada `a[i]`, `p->campo` y variable local de tu código en C se convierte en una dirección efectiva como `[rdi + rsi*4]` o `[rbp - 8]`. Leerlas con soltura es lo que da sentido al desensamblado y a la salida del compilador, y es lo que da por hecho un curso de seguridad cuando muestra cómo un desbordamiento de búfer sube por un marco de pila hasta la dirección de retorno guardada. Este módulo también fija la convención de llamadas System V AMD64, el contrato que permite que código de distintos compiladores y lenguajes se llame entre sí en Linux y macOS, y la usa para recursión real, donde cada llamada necesita su propio marco."
       },
       "objectives": {
         "en": [
-          "Classify operands as immediate, register or memory and compute the effective address of `[base + index*scale + disp]` for given register values.",
-          "Translate Java expressions such as `nums[i]` and `nums[i + 1]` on an `int[]` into a single `mov` with scaled-index addressing.",
-          "Explain the difference between `lea` (computes an address) and `mov` with a memory operand (loads from it), and use `lea` for arithmetic like `x*5`.",
-          "Draw a stack frame built by `push rbp; mov rbp, rsp; sub rsp, N` and locate the return address, saved `rbp` and locals at offsets from `rbp`."
+          "Classify operands as immediate, register or memory, and know which combinations an instruction accepts.",
+          "Compute the effective address of `[base + index*scale + disp]` and use it to access array elements, struct fields and 2D array cells.",
+          "Use `lea` to compute addresses and small arithmetic expressions, and explain how it differs from `mov` with the same operand.",
+          "Build and tear down a stack frame, and locate the return address, the saved `rbp` and each local at an offset from `rbp`.",
+          "Write recursive functions that follow the System V AMD64 ABI, including callee-saved registers and 16-byte stack alignment."
         ],
         "es": [
-          "Clasificar operandos como inmediatos, de registro o de memoria y calcular la dirección efectiva de `[base + index*scale + disp]` para valores dados de los registros.",
-          "Traducir expresiones de Java como `nums[i]` y `nums[i + 1]` sobre un `int[]` a un único `mov` con direccionamiento indexado escalado.",
-          "Explicar la diferencia entre `lea` (calcula una dirección) y `mov` con operando de memoria (carga desde ella), y usar `lea` para aritmética como `x*5`.",
-          "Dibujar el marco de pila creado por `push rbp; mov rbp, rsp; sub rsp, N` y ubicar la dirección de retorno, el `rbp` guardado y las variables locales con desplazamientos respecto a `rbp`."
+          "Clasificar operandos como inmediatos, de registro o de memoria, y saber qué combinaciones acepta una instrucción.",
+          "Calcular la dirección efectiva de `[base + índice*escala + desp]` y usarla para acceder a elementos de arreglos, campos de structs y celdas de arreglos 2D.",
+          "Usar `lea` para calcular direcciones y expresiones aritméticas pequeñas, y explicar en qué se diferencia de `mov` con el mismo operando.",
+          "Construir y desmontar un marco de pila, y ubicar la dirección de retorno, el `rbp` guardado y cada variable local en un desplazamiento respecto de `rbp`.",
+          "Escribir funciones recursivas que sigan la ABI System V AMD64, incluyendo los registros que se conservan entre llamadas y la alineación de la pila a 16 bytes."
         ]
       },
       "skillsNeeded": {
         "en": [
-          "Trace `call`/`ret` and `push`/`pop` effects on `rsp`",
-          "Do hexadecimal addition and multiplication by 2, 4 and 8"
+          "Jumps, loops, the stack and `call`/`ret` (module 2)",
+          "C arrays, structs and recursion"
         ],
         "es": [
-          "Rastrear los efectos de `call`/`ret` y `push`/`pop` sobre `rsp`",
-          "Sumar en hexadecimal y multiplicar por 2, 4 y 8"
+          "Saltos, ciclos, la pila y `call`/`ret` (módulo 2)",
+          "Arreglos, structs y recursión en C"
         ]
       },
       "keyTakeaways": {
         "en": [
-          "General x86-64 effective address: `base + index × scale + displacement`, with scale ∈ {1, 2, 4, 8} and a signed 32-bit displacement.",
-          "Element i of an array with element size s starts at `base + i × s`, so `int[]` uses `*4` and `long[]`/pointers use `*8`.",
-          "`lea` computes the address expression without touching memory or flags; it is often used for cheap arithmetic (`lea rax, [rdi + rdi*4]` = 5·rdi).",
-          "With a standard frame: `[rbp]` = saved rbp, `[rbp + 8]` = return address, `[rbp − 8]`, `[rbp − 16]`, … = locals; System V also gives leaf functions a 128-byte red zone below `rsp`."
+          "An instruction has at most one memory operand; when no register fixes the size, say it (`qword`, `dword`, `byte`).",
+          "A memory operand is `[base + index*scale + disp]` with scale 1, 2, 4 or 8: `a[i]` for 4-byte ints is `[rbx + rcx*4]`, and a struct field adds its offset as the displacement.",
+          "`lea` computes the address and stops; it reads no memory and changes no flags, so compilers use it for sums like `x*5 + 3`.",
+          "A frame is built with `push rbp; mov rbp, rsp; sub rsp, N` and removed with `leave; ret`: return address at `[rbp + 8]`, saved `rbp` at `[rbp]`, locals below.",
+          "System V AMD64: arguments in `rdi rsi rdx rcx r8 r9`, result in `rax`; `rbx rbp r12–r15` must be preserved; `rsp` must be a multiple of 16 at every `call`."
         ],
         "es": [
-          "Dirección efectiva general en x86-64: `base + índice × escala + desplazamiento`, con escala ∈ {1, 2, 4, 8} y un desplazamiento con signo de 32 bits.",
-          "El elemento i de un arreglo con elementos de tamaño s empieza en `base + i × s`, así que `int[]` usa `*4` y `long[]`/punteros usan `*8`.",
-          "`lea` calcula la expresión de dirección sin acceder a memoria ni modificar banderas; suele usarse para aritmética barata (`lea rax, [rdi + rdi*4]` = 5·rdi).",
-          "Con un marco estándar: `[rbp]` = rbp guardado, `[rbp + 8]` = dirección de retorno, `[rbp − 8]`, `[rbp − 16]`, … = variables locales; System V además da a las funciones hoja una zona roja de 128 bytes debajo de `rsp`."
+          "Una instrucción tiene como máximo un operando de memoria; cuando ningún registro fija el tamaño, indícalo (`qword`, `dword`, `byte`).",
+          "Un operando de memoria es `[base + índice*escala + desp]` con escala 1, 2, 4 u 8: `a[i]` para ints de 4 bytes es `[rbx + rcx*4]`, y un campo de struct suma su desplazamiento.",
+          "`lea` calcula la dirección y se detiene; no lee memoria ni cambia banderas, así que los compiladores la usan para sumas como `x*5 + 3`.",
+          "Un marco se construye con `push rbp; mov rbp, rsp; sub rsp, N` y se quita con `leave; ret`: dirección de retorno en `[rbp + 8]`, `rbp` guardado en `[rbp]`, locales debajo.",
+          "System V AMD64: argumentos en `rdi rsi rdx rcx r8 r9`, resultado en `rax`; `rbx rbp r12–r15` deben conservarse; `rsp` debe ser múltiplo de 16 en cada `call`."
         ]
       },
       "pitfalls": {
         "en": [
-          "Forgetting to scale the index (`[rdi + rsi]` instead of `[rdi + rsi*4]` for an `int[]`), which reads misaligned bytes from the middle of elements; always multiply by the element size.",
-          "Reading a 32-bit `int` element with a 64-bit register (`mov rax, [rdi + rsi*4]`), which loads two adjacent elements at once; match the register size to the element (`mov eax, …` or `movsxd rax, dword […]`).",
-          "Returning a pointer to a local variable at `[rbp - 8]`, which becomes garbage after the epilogue releases the frame; return values in `rax` or use memory owned by the caller."
+          "Scaling by the wrong element size: `[rbx + rcx*8]` on an array of 4-byte ints reads every other element and runs off the end.",
+          "Expecting `lea rax, [rbx]` to load from memory; it copies the address. Use `mov rax, [rbx]` for the contents.",
+          "Storing a local below `rsp` without reserving space with `sub rsp, N`: the next `call` or `push` overwrites it.",
+          "Using `rbx` or `r12`–`r15` in a function without saving and restoring them, which silently corrupts the caller's variables."
         ],
         "es": [
-          "Olvidar escalar el índice (`[rdi + rsi]` en lugar de `[rdi + rsi*4]` para un `int[]`), lo que lee bytes desalineados del medio de los elementos; multiplica siempre por el tamaño del elemento.",
-          "Leer un elemento `int` de 32 bits con un registro de 64 bits (`mov rax, [rdi + rsi*4]`), lo que carga dos elementos contiguos a la vez; haz coincidir el tamaño del registro con el elemento (`mov eax, …` o `movsxd rax, dword […]`).",
-          "Devolver un puntero a una variable local en `[rbp - 8]`, que se vuelve basura cuando el epílogo libera el marco; devuelve valores en `rax` o usa memoria que pertenezca al llamador."
+          "Escalar con el tamaño de elemento equivocado: `[rbx + rcx*8]` sobre un arreglo de ints de 4 bytes lee un elemento sí y otro no y se sale del final.",
+          "Esperar que `lea rax, [rbx]` cargue de memoria; copia la dirección. Usa `mov rax, [rbx]` para el contenido.",
+          "Guardar una variable local por debajo de `rsp` sin reservar espacio con `sub rsp, N`: el siguiente `call` o `push` la sobrescribe.",
+          "Usar `rbx` o `r12`–`r15` en una función sin guardarlos y restaurarlos, lo que corrompe en silencio las variables de quien llama."
         ]
       },
       "practice": {
         "en": [
-          "Warm-up: with `rbx = 0x2000`, `rcx = 5`, compute the effective address of `[rbx]`, `[rbx + 16]`, `[rbx + rcx*8]` and `[rbx + rcx*4 - 4]`.",
-          "Core: write `int get(int *a, long i)` in NASM (System V: `a` in `rdi`, `i` in `rsi`) that returns `a[i]` in `eax` with one `mov`; then write `set(a, i, v)` that stores `edx` at `a[i]`.",
-          "Stretch: write a function with two 8-byte locals at `[rbp - 8]` and `[rbp - 16]` that computes `x = a + b; y = x * 3` with locals, returns `y`, and keeps `rsp` 16-byte aligned; inspect the frame in GDB with `x/4gx $rbp-16`.",
-          "Exam-style: given `struct Point { int x; int y; }` stored in an array `pts` (8 bytes per element) with base in `rdi` and index in `rsi`, write single instructions to load `pts[i].y` into `eax` and to compute `&pts[i+1]` into `rax` without a `mul`."
+          "Warm-up: with `rbx = 1000` and `rcx = 3`, compute the address of `[rbx + rcx*8 + 16]`, `[rbx + rcx*4 - 4]` and `[rcx*2 + 7]`, then decide which of `mov rax, [rbx + rcx*3]` and `mov [rax], [rbx]` NASM will accept.",
+          "Write `sum_column(rdi = matrix, rsi = rows, rdx = cols, rcx = c)` for a row-major matrix of dwords and print the sum of column 2 of a 4×5 test matrix.",
+          "Rewrite `factorial` iteratively and recursively with a local array that records each partial product, and print the array from inside the frame.",
+          "Write recursive `power(x, n)` using fast exponentiation (square the result of `power(x, n/2)`), keeping values that must survive calls in callee-saved registers, and count the calls for n = 1000.",
+          "Exam-style: given the disassembly of a function that starts `push rbp; mov rbp, rsp; push rbx; sub rsp, 24`, draw its frame with the offset of every slot from `rbp` and show that `rsp` is 16-byte aligned at its calls."
         ],
         "es": [
-          "Calentamiento: con `rbx = 0x2000`, `rcx = 5`, calcula la dirección efectiva de `[rbx]`, `[rbx + 16]`, `[rbx + rcx*8]` y `[rbx + rcx*4 - 4]`.",
-          "Núcleo: escribe `int get(int *a, long i)` en NASM (System V: `a` en `rdi`, `i` en `rsi`) que devuelva `a[i]` en `eax` con un solo `mov`; luego escribe `set(a, i, v)` que guarde `edx` en `a[i]`.",
-          "Extensión: escribe una función con dos variables locales de 8 bytes en `[rbp - 8]` y `[rbp - 16]` que calcule `x = a + b; y = x * 3` usando las locales, devuelva `y` y mantenga `rsp` alineado a 16 bytes; inspecciona el marco en GDB con `x/4gx $rbp-16`.",
-          "Estilo examen: dada `struct Point { int x; int y; }` almacenada en un arreglo `pts` (8 bytes por elemento) con la base en `rdi` y el índice en `rsi`, escribe instrucciones únicas para cargar `pts[i].y` en `eax` y para calcular `&pts[i+1]` en `rax` sin usar `mul`."
+          "Calentamiento: con `rbx = 1000` y `rcx = 3`, calcula la dirección de `[rbx + rcx*8 + 16]`, `[rbx + rcx*4 - 4]` y `[rcx*2 + 7]`, y decide cuál de `mov rax, [rbx + rcx*3]` y `mov [rax], [rbx]` aceptará NASM.",
+          "Escribe `sum_column(rdi = matriz, rsi = filas, rdx = columnas, rcx = c)` para una matriz de dwords guardada por filas e imprime la suma de la columna 2 de una matriz de prueba de 4×5.",
+          "Reescribe `factorial` de forma iterativa y recursiva con un arreglo local que registre cada producto parcial, e imprime el arreglo desde dentro del marco.",
+          "Escribe `power(x, n)` recursiva con exponenciación rápida (elevar al cuadrado el resultado de `power(x, n/2)`), guardando en registros que se conservan los valores que deben sobrevivir a las llamadas, y cuenta las llamadas para n = 1000.",
+          "Tipo examen: dado el desensamblado de una función que empieza con `push rbp; mov rbp, rsp; push rbx; sub rsp, 24`, dibuja su marco con el desplazamiento de cada posición respecto de `rbp` y muestra que `rsp` está alineado a 16 bytes en sus llamadas."
         ]
       },
       "selfCheck": {
         "en": [
-          "Which scale factors are allowed in an x86-64 effective address, and why do they match common element sizes?",
-          "What does `lea rax, [rdi + 8]` put in `rax`, and how does that differ from `mov rax, [rdi + 8]`?",
-          "After a standard prologue, what is stored at `[rbp]` and at `[rbp + 8]`?"
+          "Which memory operand reads `records[i].score` when each record is 16 bytes, `score` is at offset 8, the array starts at `rbx` and `rcx = i * 16`?",
+          "What is the difference between `lea rax, [rbx + 8]` and `mov rax, [rbx + 8]`?",
+          "In a frame built with `push rbp; mov rbp, rsp; sub rsp, 16`, what is at `[rbp + 8]`, at `[rbp]` and at `[rbp - 8]`?",
+          "Why does the recursive `fib` keep fib(n - 1) in `rbx`, and what does it have to do because of that?"
         ],
         "es": [
-          "¿Qué factores de escala se permiten en una dirección efectiva x86-64 y por qué coinciden con los tamaños comunes de los elementos?",
-          "¿Qué pone `lea rax, [rdi + 8]` en `rax` y en qué se diferencia de `mov rax, [rdi + 8]`?",
-          "Después de un prólogo estándar, ¿qué hay almacenado en `[rbp]` y en `[rbp + 8]`?"
+          "¿Qué operando de memoria lee `records[i].score` si cada registro mide 16 bytes, `score` está en el desplazamiento 8, el arreglo empieza en `rbx` y `rcx = i * 16`?",
+          "¿Cuál es la diferencia entre `lea rax, [rbx + 8]` y `mov rax, [rbx + 8]`?",
+          "En un marco construido con `push rbp; mov rbp, rsp; sub rsp, 16`, ¿qué hay en `[rbp + 8]`, en `[rbp]` y en `[rbp - 8]`?",
+          "¿Por qué el `fib` recursivo guarda fib(n - 1) en `rbx`, y qué tiene que hacer por eso?"
         ]
       },
       "definitions": [
         {
           "term": {
-            "en": "Immediate/Register/Memory Modes",
-            "es": "Modos inmediato/registro/memoria"
+            "en": "Immediate, Register and Memory Operands",
+            "es": "Operandos inmediatos, de registro y de memoria"
           },
           "definition": {
-            "en": "The three kinds of operands: an immediate is a constant encoded in the instruction (`mov eax, 5`), a register operand names a register (`mov eax, ebx`), and a memory operand is an address expression in brackets whose bytes are read or written (`mov eax, [rbx]`).",
-            "es": "Los tres tipos de operandos: un inmediato es una constante codificada en la instrucción (`mov eax, 5`), un operando de registro nombra un registro (`mov eax, ebx`) y un operando de memoria es una expresión de dirección entre corchetes cuyos bytes se leen o escriben (`mov eax, [rbx]`)."
+            "en": "An immediate is a constant encoded in the instruction (`42`), a register operand names a register (`rbx`), and a memory operand is an address in brackets (`[rel value]`, `[rsi]`). At most one operand may be in memory, and an instruction with only a memory operand and an immediate needs an explicit size such as `qword`.",
+            "es": "Un inmediato es una constante codificada en la instrucción (`42`), un operando de registro nombra un registro (`rbx`) y un operando de memoria es una dirección entre corchetes (`[rel value]`, `[rsi]`). Como máximo un operando puede estar en memoria, y una instrucción con solo un operando de memoria y un inmediato necesita un tamaño explícito como `qword`."
           }
         },
         {
           "term": {
-            "en": "Base + Offset Addressing",
-            "es": "Direccionamiento base + desplazamiento"
+            "en": "Effective Addresses: Base, Index, Scale",
+            "es": "Direcciones efectivas: base, índice, escala"
           },
           "definition": {
-            "en": "A memory operand whose address is a register plus a constant (`[rbx + 12]`), optionally plus a scaled index (`[rbx + rcx*4 + 12]`); it is how compilers reach struct fields, array elements and stack slots.",
-            "es": "Un operando de memoria cuya dirección es un registro más una constante (`[rbx + 12]`), opcionalmente más un índice escalado (`[rbx + rcx*4 + 12]`); así es como los compiladores acceden a campos de structs, elementos de arreglos y espacios de la pila."
+            "en": "The effective address of a memory operand is base + index × scale + displacement, where base and index are registers, scale is 1, 2, 4 or 8 and the displacement is a signed 32-bit constant. It maps directly to `a[i]` (scale = element size), `p->field` (displacement = field offset) and combinations of both.",
+            "es": "La dirección efectiva de un operando de memoria es base + índice × escala + desplazamiento, donde base e índice son registros, la escala es 1, 2, 4 u 8 y el desplazamiento es una constante de 32 bits con signo. Corresponde directamente a `a[i]` (escala = tamaño del elemento), `p->campo` (desplazamiento = posición del campo) y combinaciones de ambos."
           }
         },
         {
           "term": {
-            "en": "Stack Frames",
-            "es": "Marcos de pila"
+            "en": "LEA for Address Arithmetic",
+            "es": "LEA para aritmética de direcciones"
           },
           "definition": {
-            "en": "The region of the stack owned by one function call, typically holding the return address, the saved caller `rbp`, saved callee-saved registers and local variables; it is created by the prologue and released by the epilogue (`leave` or `mov rsp, rbp; pop rbp`).",
-            "es": "La región de la pila que pertenece a una llamada de función, que normalmente contiene la dirección de retorno, el `rbp` guardado del llamador, los registros preservados guardados y las variables locales; la crea el prólogo y la libera el epílogo (`leave` o `mov rsp, rbp; pop rbp`)."
+            "en": "`lea dest, [address expression]` stores the computed effective address in `dest` without reading memory and without changing the flags. It yields pointers such as `&a[i]` and, because any base + index × scale + constant fits, also cheap multiplications by 2, 3, 4, 5, 8 and 9.",
+            "es": "`lea destino, [expresión de dirección]` guarda en `destino` la dirección efectiva calculada sin leer memoria y sin cambiar las banderas. Produce punteros como `&a[i]` y, como cabe cualquier base + índice × escala + constante, también multiplicaciones baratas por 2, 3, 4, 5, 8 y 9."
           }
         },
         {
           "term": {
-            "en": "Call Conventions",
-            "es": "Convenciones de llamada"
+            "en": "Stack Frames and Local Variables",
+            "es": "Marcos de pila y variables locales"
           },
           "definition": {
-            "en": "The ABI rules a caller and callee both follow: on Linux x86-64 (System V) the first six integer/pointer arguments go in `rdi, rsi, rdx, rcx, r8, r9`, extra ones on the stack, the result in `rax`, and `rsp` must be 16-byte aligned at each `call`.",
-            "es": "Las reglas del ABI que siguen tanto el llamador como el llamado: en Linux x86-64 (System V) los primeros seis argumentos enteros/punteros van en `rdi, rsi, rdx, rcx, r8, r9`, los demás en la pila, el resultado en `rax`, y `rsp` debe estar alineado a 16 bytes en cada `call`."
+            "en": "A stack frame is the region of stack owned by one call: the return address pushed by `call`, the caller's `rbp` saved by the prologue, saved registers and locals. With `rbp` as frame pointer, locals sit at fixed negative offsets (`[rbp - 8]`) however `rsp` moves; `leave` and `ret` release it.",
+            "es": "Un marco de pila es la región de la pila que pertenece a una llamada: la dirección de retorno apilada por `call`, el `rbp` de quien llama guardado por el prólogo, los registros guardados y las variables locales. Con `rbp` como puntero de marco, las locales quedan en desplazamientos negativos fijos (`[rbp - 8]`) aunque `rsp` se mueva; `leave` y `ret` lo liberan."
           }
         },
         {
           "term": {
-            "en": "Local Variable Access",
-            "es": "Acceso a variables locales"
+            "en": "Recursion and the System V ABI",
+            "es": "Recursión y la ABI System V"
           },
           "definition": {
-            "en": "Reading and writing a function's locals at fixed offsets in its stack frame, usually negative offsets from `rbp` (`[rbp - 8]`) or positive offsets from `rsp` when no frame pointer is used.",
-            "es": "Leer y escribir las variables locales de una función en desplazamientos fijos dentro de su marco de pila, normalmente desplazamientos negativos respecto a `rbp` (`[rbp - 8]`) o positivos respecto a `rsp` cuando no se usa puntero de marco."
+            "en": "The System V AMD64 ABI is the calling convention of Linux, macOS and BSD: integer arguments in `rdi, rsi, rdx, rcx, r8, r9`, the result in `rax`, `rbx, rbp, r12–r15` preserved by the callee, and `rsp` 16-byte aligned at each `call`. Recursion works because every call gets a fresh frame for its own copies of its values.",
+            "es": "La ABI System V AMD64 es la convención de llamadas de Linux, macOS y BSD: argumentos enteros en `rdi, rsi, rdx, rcx, r8, r9`, el resultado en `rax`, `rbx, rbp, r12–r15` conservados por la función llamada y `rsp` alineado a 16 bytes en cada `call`. La recursión funciona porque cada llamada recibe un marco nuevo para sus propias copias de sus valores."
           }
         }
       ],
       "resources": [
         {
           "label": {
-            "en": "x86 reference: LEA",
-            "es": "Referencia x86: LEA"
+            "en": "System V AMD64 ABI (official psABI repository)",
+            "es": "ABI System V AMD64 (repositorio oficial del psABI, en inglés)"
+          },
+          "url": "https://gitlab.com/x86-psABIs/x86-64-ABI"
+        },
+        {
+          "label": {
+            "en": "Agner Fog: Calling conventions for different C++ compilers and operating systems (PDF)",
+            "es": "Agner Fog: convenciones de llamada de distintos compiladores de C++ y sistemas operativos (PDF, en inglés)"
+          },
+          "url": "https://www.agner.org/optimize/calling_conventions.pdf"
+        },
+        {
+          "label": {
+            "en": "x86 instruction reference: LEA",
+            "es": "Referencia de instrucciones x86: LEA (en inglés)"
           },
           "url": "https://www.felixcloutier.com/x86/lea"
         },
         {
           "label": {
-            "en": "NASM manual (effective addresses are covered in the language chapter)",
-            "es": "Manual de NASM (las direcciones efectivas se explican en el capítulo del lenguaje)"
+            "en": "x86-64 Assembly Language Programming with Ubuntu, Ed Jorgensen (free textbook)",
+            "es": "x86-64 Assembly Language Programming with Ubuntu, Ed Jorgensen (libro de texto gratuito, en inglés)"
           },
-          "url": "https://www.nasm.us/doc/"
-        },
-        {
-          "label": {
-            "en": "System V AMD64 psABI (stack frame and red zone rules)",
-            "es": "psABI System V AMD64 (reglas del marco de pila y la zona roja)"
-          },
-          "url": "https://gitlab.com/x86-psABIs/x86-64-ABI"
+          "url": "https://open.umn.edu/opentextbooks/textbooks/733"
         }
       ],
       "quiz": [
         {
           "question": {
-            "en": "With `rbx = 0x1000` and `rcx = 3`, what does `lea rax, [rbx + rcx*4 + 8]` leave in `rax`?",
-            "es": "Con `rbx = 0x1000` y `rcx = 3`, ¿qué deja `lea rax, [rbx + rcx*4 + 8]` en `rax`?"
+            "en": "Which instruction will NASM reject?",
+            "es": "¿Qué instrucción rechazará NASM?"
           },
           "options": {
             "en": [
-              "0x1014, and no memory is read",
-              "The 8-byte value stored at address 0x1014",
-              "0x1020",
-              "0x100C"
+              "`mov [rel a], [rel b]`",
+              "`mov rax, [rel b]`",
+              "`add qword [rel a], 5`",
+              "`mov [rel a], rax`"
             ],
             "es": [
-              "0x1014, y no se lee memoria",
-              "El valor de 8 bytes almacenado en la dirección 0x1014",
-              "0x1020",
-              "0x100C"
+              "`mov [rel a], [rel b]`",
+              "`mov rax, [rel b]`",
+              "`add qword [rel a], 5`",
+              "`mov [rel a], rax`"
             ]
           },
           "correct": 0,
           "explanation": {
-            "en": "0x1000 + 3·4 + 8 = 0x1000 + 20 = 0x1014. `lea` only computes the address; loading the value stored there is what `mov rax, [rbx + rcx*4 + 8]` would do.",
-            "es": "0x1000 + 3·4 + 8 = 0x1000 + 20 = 0x1014. `lea` solo calcula la dirección; cargar el valor almacenado allí es lo que haría `mov rax, [rbx + rcx*4 + 8]`."
+            "en": "x86 instructions can have at most one memory operand, so a memory-to-memory copy must go through a register. The other three each have a single memory operand, and `add` has the explicit size it needs.",
+            "es": "Las instrucciones x86 pueden tener como máximo un operando de memoria, así que una copia de memoria a memoria debe pasar por un registro. Las otras tres tienen un solo operando de memoria, y `add` tiene el tamaño explícito que necesita."
           }
         },
         {
           "question": {
-            "en": "Which memory operand is NOT a valid x86-64 effective address?",
-            "es": "¿Cuál operando de memoria NO es una dirección efectiva válida en x86-64?"
+            "en": "`rbx` points to an array of 4-byte ints and `rcx = 3`. Which operand reads the element `a[3]`?",
+            "es": "`rbx` apunta a un arreglo de ints de 4 bytes y `rcx = 3`. ¿Qué operando lee el elemento `a[3]`?"
           },
           "options": {
             "en": [
-              "`[rax + rbx*8]`",
-              "`[rbp - 16]`",
-              "`[rax + rbx*3]`",
-              "`[rbx]`"
+              "`dword [rbx + rcx]`",
+              "`qword [rbx + rcx*8]`",
+              "`dword [rbx + rcx*4]`",
+              "`dword [rbx + 3]`"
             ],
             "es": [
-              "`[rax + rbx*8]`",
-              "`[rbp - 16]`",
-              "`[rax + rbx*3]`",
-              "`[rbx]`"
+              "`dword [rbx + rcx]`",
+              "`qword [rbx + rcx*8]`",
+              "`dword [rbx + rcx*4]`",
+              "`dword [rbx + 3]`"
             ]
           },
           "correct": 2,
           "explanation": {
-            "en": "The index scale can only be 1, 2, 4 or 8. (NASM accepts `[rbx*3]` alone by rewriting it as `[rbx + rbx*2]`, but with a separate base register there is no encoding for ×3.)",
-            "es": "La escala del índice solo puede ser 1, 2, 4 u 8. (NASM acepta `[rbx*3]` solo, reescribiéndolo como `[rbx + rbx*2]`, pero con un registro base distinto no existe codificación para ×3.)"
+            "en": "The scale is the element size: element 3 starts 12 bytes in. `[rbx + rcx]` and `[rbx + 3]` point 3 bytes in, into the middle of `a[0]`; scale 8 reads 8 bytes at offset 24, which is `a[6]` and `a[7]`.",
+            "es": "La escala es el tamaño del elemento: el elemento 3 empieza 12 bytes adelante. `[rbx + rcx]` y `[rbx + 3]` apuntan 3 bytes adelante, a la mitad de `a[0]`; la escala 8 lee 8 bytes en el desplazamiento 24, que son `a[6]` y `a[7]`."
           }
         },
         {
           "question": {
-            "en": "After `push rbp`, `mov rbp, rsp`, `sub rsp, 16` at the start of a function, where is the return address?",
-            "es": "Después de `push rbp`, `mov rbp, rsp`, `sub rsp, 16` al inicio de una función, ¿dónde está la dirección de retorno?"
+            "en": "With `rdi = 6`, what does `lea rax, [rdi + rdi*4 + 2]` leave in `rax`?",
+            "es": "Con `rdi = 6`, ¿qué deja `lea rax, [rdi + rdi*4 + 2]` en `rax`?"
           },
           "options": {
             "en": [
-              "`[rbp]`",
-              "`[rbp + 8]`",
-              "`[rbp - 8]`",
-              "`[rsp + 16]`"
+              "The 8 bytes stored at address 32",
+              "26",
+              "32",
+              "42"
             ],
             "es": [
-              "`[rbp]`",
-              "`[rbp + 8]`",
-              "`[rbp - 8]`",
-              "`[rsp + 16]`"
+              "Los 8 bytes guardados en la dirección 32",
+              "26",
+              "32",
+              "42"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
-            "en": "`call` pushed the return address, then `push rbp` stored the old rbp 8 bytes lower, and rbp now points at that saved value. So `[rbp]` (and `[rsp + 16]`, which equals rbp) is the saved rbp, and the return address is one slot above.",
-            "es": "`call` apiló la dirección de retorno, luego `push rbp` guardó el rbp anterior 8 bytes más abajo, y rbp ahora apunta a ese valor guardado. Así que `[rbp]` (y `[rsp + 16]`, que es igual a rbp) es el rbp guardado, y la dirección de retorno está una posición arriba."
+            "en": "`lea` evaluates the address expression, 6 + 6 × 4 + 2 = 32, and stores that number; it never touches memory. That is why compilers use it to compute `x * 5 + 2` in one instruction.",
+            "es": "`lea` evalúa la expresión de dirección, 6 + 6 × 4 + 2 = 32, y guarda ese número; nunca toca la memoria. Por eso los compiladores la usan para calcular `x * 5 + 2` en una sola instrucción."
           }
         },
         {
           "question": {
-            "en": "A Java `int[] nums` has its base address in `rdi` and a 64-bit index `i` in `rsi`. Which instruction loads `nums[i]` into `eax`?",
-            "es": "Un `int[] nums` de Java tiene su dirección base en `rdi` y un índice `i` de 64 bits en `rsi`. ¿Qué instrucción carga `nums[i]` en `eax`?"
+            "en": "Right after `push rbp` and `mov rbp, rsp` at the start of a function, what is at `[rbp + 8]`?",
+            "es": "Justo después de `push rbp` y `mov rbp, rsp` al inicio de una función, ¿qué hay en `[rbp + 8]`?"
           },
           "options": {
             "en": [
-              "`mov eax, [rdi + rsi]`",
-              "`lea eax, [rdi + rsi*4]`",
-              "`mov rax, [rdi + rsi*8]`",
-              "`mov eax, [rdi + rsi*4]`"
+              "The return address",
+              "The caller's rbp",
+              "The first local variable",
+              "The first argument"
             ],
             "es": [
-              "`mov eax, [rdi + rsi]`",
-              "`lea eax, [rdi + rsi*4]`",
-              "`mov rax, [rdi + rsi*8]`",
-              "`mov eax, [rdi + rsi*4]`"
+              "La dirección de retorno",
+              "El rbp de quien llama",
+              "La primera variable local",
+              "El primer argumento"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`call` pushed the return address, then the prologue pushed the old `rbp` below it and pointed `rbp` at that slot. So `[rbp]` is the saved `rbp` and `[rbp + 8]` the return address. Locals go below `rbp`, and the first arguments arrive in registers, not on the stack.",
+            "es": "`call` apiló la dirección de retorno, luego el prólogo apiló el `rbp` anterior debajo de ella y apuntó `rbp` a esa posición. Así, `[rbp]` es el `rbp` guardado y `[rbp + 8]` la dirección de retorno. Las locales van debajo de `rbp`, y los primeros argumentos llegan en registros, no en la pila."
+          }
+        },
+        {
+          "question": {
+            "en": "Under the System V AMD64 ABI, which registers must a function restore before it returns if it changes them?",
+            "es": "Bajo la ABI System V AMD64, ¿qué registros debe restaurar una función antes de regresar si los cambia?"
+          },
+          "options": {
+            "en": [
+              "`rdi`, `rsi`, `rdx`, `rcx`",
+              "`rax` and `rdx`",
+              "All sixteen general-purpose registers",
+              "`rbx`, `rbp`, `r12`–`r15`"
+            ],
+            "es": [
+              "`rdi`, `rsi`, `rdx`, `rcx`",
+              "`rax` y `rdx`",
+              "Los dieciséis registros de propósito general",
+              "`rbx`, `rbp`, `r12`–`r15`"
             ]
           },
           "correct": 3,
           "explanation": {
-            "en": "An `int` is 4 bytes, so element i is at base + 4i and is read into a 32-bit register. The `lea` version computes the address instead of loading, and the unscaled version reads from the wrong bytes. (Real JVM arrays also have a header before element 0; here `rdi` is assumed to point at element 0.)",
-            "es": "Un `int` ocupa 4 bytes, así que el elemento i está en base + 4i y se lee en un registro de 32 bits. La versión con `lea` calcula la dirección en vez de cargar, y la versión sin escala lee bytes equivocados. (Los arreglos reales de la JVM tienen además un encabezado antes del elemento 0; aquí se supone que `rdi` apunta al elemento 0.)"
+            "en": "These are the callee-saved registers (plus `rsp`, which must come back balanced). The argument registers, `rax`, `r10` and `r11` are caller-saved scratch registers: a caller that needs them after a call must save them itself.",
+            "es": "Estos son los registros que conserva la función llamada (además de `rsp`, que debe regresar balanceado). Los registros de argumentos, `rax`, `r10` y `r11` son temporales que guarda quien llama: si los necesita después de una llamada, debe guardarlos él mismo."
           }
         },
         {
           "question": {
-            "en": "Why are local variables typically accessed at negative offsets such as `[rbp - 8]`?",
-            "es": "¿Por qué las variables locales suelen accederse con desplazamientos negativos como `[rbp - 8]`?"
+            "en": "A function is entered with `rsp % 16 == 8`. It executes `push rbp`, `push rbx`, `push r12`, `push r13` and then calls another function. What must happen before the call?",
+            "es": "Una función se ejecuta con `rsp % 16 == 8` al entrar. Hace `push rbp`, `push rbx`, `push r12`, `push r13` y luego llama a otra función. ¿Qué debe pasar antes de la llamada?"
           },
           "options": {
             "en": [
-              "Positive offsets from `rbp` are reserved for the heap",
-              "The CPU forbids positive displacements with `rbp`",
-              "The stack grows toward lower addresses, so space reserved by `sub rsp, N` lies below the saved `rbp`",
-              "Locals are stored in the caller's frame"
+              "Nothing: an even number of pushes keeps the stack aligned",
+              "`sub rsp, 8` (or one more push), so `rsp` is a multiple of 16 at the call",
+              "`and rsp, 7` to clear the low bits",
+              "`sub rsp, 16`, because every function needs 16 spare bytes"
             ],
             "es": [
-              "Los desplazamientos positivos respecto a `rbp` están reservados para el montículo",
-              "La CPU prohíbe desplazamientos positivos con `rbp`",
-              "La pila crece hacia direcciones menores, así que el espacio reservado con `sub rsp, N` queda debajo del `rbp` guardado",
-              "Las variables locales se guardan en el marco del llamador"
+              "Nada: un número par de push mantiene la pila alineada",
+              "`sub rsp, 8` (o un push más), para que `rsp` sea múltiplo de 16 en la llamada",
+              "`and rsp, 7` para limpiar los bits bajos",
+              "`sub rsp, 16`, porque toda función necesita 16 bytes de reserva"
             ]
           },
-          "correct": 2,
+          "correct": 1,
           "explanation": {
-            "en": "`sub rsp, N` moves the stack pointer down, so the new local slots sit between `rsp` and `rbp`. Positive offsets are perfectly legal; they reach the return address and stack-passed arguments.",
-            "es": "`sub rsp, N` mueve el puntero de pila hacia abajo, así que los nuevos espacios locales quedan entre `rsp` y `rbp`. Los desplazamientos positivos son perfectamente válidos; alcanzan la dirección de retorno y los argumentos pasados por la pila."
+            "en": "The return address leaves `rsp` at 8 mod 16. Four pushes add 32 bytes, so it is still 8 mod 16; another 8 bytes make it a multiple of 16. With an odd number of pushes after entry (as in a function that saves only `rbp`) no adjustment is needed. `sub rsp, 16` keeps the misalignment, and `and rsp, 7` would corrupt the stack pointer.",
+            "es": "La dirección de retorno deja `rsp` en 8 módulo 16. Cuatro push suman 32 bytes, así que sigue en 8 módulo 16; otros 8 bytes lo vuelven múltiplo de 16. Con un número impar de push después de entrar (como en una función que solo guarda `rbp`) no hace falta ajustar. `sub rsp, 16` conserva la desalineación, y `and rsp, 7` corrompería el puntero de pila."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the recursive factorial store `n` at `[rbp - 8]` instead of keeping it in `rdi`?",
+            "es": "¿Por qué el factorial recursivo guarda `n` en `[rbp - 8]` en lugar de dejarlo en `rdi`?"
+          },
+          "options": {
+            "en": [
+              "The recursive call reuses `rdi` for its own argument",
+              "`imul` cannot take a register operand",
+              "Locals must always live in memory",
+              "Because `rdi` is callee-saved"
+            ],
+            "es": [
+              "La llamada recursiva reutiliza `rdi` para su propio argumento",
+              "`imul` no acepta un operando de registro",
+              "Las locales siempre deben vivir en memoria",
+              "Porque `rdi` se conserva entre llamadas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`rdi` is the first-argument register, so the call `factorial(n - 1)` overwrites it, and every level of the recursion needs its own `n` after the call returns. Each frame has its own `[rbp - 8]`, so each level keeps its own copy. (`rdi` is caller-saved, not callee-saved.)",
+            "es": "`rdi` es el registro del primer argumento, así que la llamada `factorial(n - 1)` lo sobrescribe, y cada nivel de la recursión necesita su propio `n` cuando la llamada regresa. Cada marco tiene su propio `[rbp - 8]`, así que cada nivel conserva su copia. (`rdi` lo guarda quien llama, no la función llamada.)"
           }
         }
       ]
     },
     "assembly-arrays-strings-io": {
-      "minutes": 100,
+      "minutes": 125,
       "prerequisites": [
         "assembly-addressing-modes"
       ],
       "whyItMatters": {
-        "en": "C's `strlen`, `memcpy` and `printf` ultimately reduce to pointer loops and the `write` system call, and many buffer-overflow bugs come from getting a length or terminator wrong; systems courses routinely ask you to write these loops by hand.",
-        "es": "`strlen`, `memcpy` y `printf` de C se reducen en última instancia a ciclos con punteros y a la llamada al sistema `write`, y muchos desbordamientos de búfer provienen de equivocarse con una longitud o un terminador; los cursos de sistemas suelen pedir escribir estos ciclos a mano."
+        "en": "C's `strlen`, `memcpy`, `memset` and `printf` are, at the bottom, exactly the loops in this module: a pointer stepping through bytes until a terminator, a counted copy, a buffer handed to the `write` system call. Writing them yourself shows why an off-by-one length or a missing terminator becomes a buffer overflow, why C strings make `strlen` cost O(n), why binary search needs sorted data, and why the C library buffers output instead of calling the kernel for every character. It is also the code that systems and security courses expect you to read in a debugger, and the place where assembly is still written by hand today: in the string and memory routines of every C library.",
+        "es": "`strlen`, `memcpy`, `memset` y `printf` de C son, en el fondo, exactamente los ciclos de este módulo: un puntero que avanza por bytes hasta un terminador, una copia con contador, un búfer que se entrega a la llamada al sistema `write`. Escribirlos tú mismo muestra por qué una longitud con error por uno o un terminador faltante se vuelve un desbordamiento de búfer, por qué las cadenas de C hacen que `strlen` cueste O(n), por qué la búsqueda binaria necesita datos ordenados y por qué la biblioteca de C acumula la salida en un búfer en lugar de llamar al kernel por cada carácter. También es el código que los cursos de sistemas y de seguridad esperan que leas en un depurador, y el lugar donde todavía se escribe ensamblador a mano: en las rutinas de cadenas y memoria de toda biblioteca de C."
       },
       "objectives": {
         "en": [
-          "Implement an array-sum loop in NASM that advances a pointer by the element size and stops at `base + n × size`.",
-          "Implement `strlen` by scanning bytes with `cmp byte [rsi], 0` until the null terminator, and return the length in `rax`.",
-          "Write a Linux x86-64 program that prints a message with the `write` system call (`rax = 1`) and exits with `exit` (`rax = 60`).",
-          "Choose the right load for byte and word data (`movzx`, `movsx`, sized `mov`) and explain how each affects the upper register bits."
+          "Traverse an array both with a scaled index and with a pointer that advances by the element size up to an end pointer.",
+          "Implement linear search, binary search and bubble sort with an early exit, and count their comparisons.",
+          "Process null-terminated strings: compute lengths, convert case in place and count characters with nested loops.",
+          "Use `rep movsb`, `rep stosb`, `repne scasb` and `repe cmpsb`, setting `rsi`, `rdi`, `rcx` and the direction flag correctly.",
+          "Build text in a memory buffer and output it with one `write` system call, explaining why buffering matters."
         ],
         "es": [
-          "Implementar en NASM un ciclo que sume un arreglo avanzando un puntero según el tamaño del elemento y se detenga en `base + n × tamaño`.",
-          "Implementar `strlen` recorriendo bytes con `cmp byte [rsi], 0` hasta el terminador nulo y devolver la longitud en `rax`.",
-          "Escribir un programa para Linux x86-64 que imprima un mensaje con la llamada al sistema `write` (`rax = 1`) y termine con `exit` (`rax = 60`).",
-          "Elegir la carga adecuada para datos de tipo byte y word (`movzx`, `movsx`, `mov` con tamaño) y explicar cómo afecta cada una a los bits superiores del registro."
+          "Recorrer un arreglo tanto con un índice escalado como con un puntero que avanza según el tamaño del elemento hasta un puntero final.",
+          "Implementar búsqueda lineal, búsqueda binaria y el método de la burbuja con salida anticipada, y contar sus comparaciones.",
+          "Procesar cadenas terminadas en nulo: calcular longitudes, convertir a mayúsculas en su lugar y contar caracteres con ciclos anidados.",
+          "Usar `rep movsb`, `rep stosb`, `repne scasb` y `repe cmpsb`, preparando correctamente `rsi`, `rdi`, `rcx` y la bandera de dirección.",
+          "Armar texto en un búfer de memoria y enviarlo con una sola llamada al sistema `write`, explicando por qué importa usar un búfer."
         ]
       },
       "skillsNeeded": {
         "en": [
-          "Compute effective addresses of the form `[base + index*scale + disp]`",
-          "Write a loop with `cmp` and conditional jumps in NASM"
+          "Addressing modes, stack frames and the calling convention (module 3)",
+          "Searching and sorting algorithms at the level of Data Structures & Algorithms"
         ],
         "es": [
-          "Calcular direcciones efectivas de la forma `[base + index*scale + disp]`",
-          "Escribir un ciclo con `cmp` y saltos condicionales en NASM"
+          "Modos de direccionamiento, marcos de pila y la convención de llamadas (módulo 3)",
+          "Algoritmos de búsqueda y ordenamiento al nivel de Estructuras de datos y algoritmos"
         ]
       },
       "keyTakeaways": {
         "en": [
-          "Linux x86-64 `syscall`: number in `rax`, args in `rdi, rsi, rdx, r10, r8, r9`, result in `rax` (negative errno on error); it clobbers `rcx` and `r11`.",
-          "Common syscall numbers: `read` = 0, `write` = 1, `exit` = 60; fd 0/1/2 = stdin/stdout/stderr.",
-          "Array traversal and `strlen` are O(n); a C string's length excludes the terminating 0 byte, but its storage needs n + 1 bytes.",
-          "`movzx` zero-extends and `movsx` sign-extends a byte/word into a larger register; a plain `mov al, …` leaves the other bits of `rax` untouched."
+          "A pointer walk advances by the element size (`add rsi, 4` for an `int`) and stops at an end pointer, `base + n * size`, the same as `for (p = a; p != a + n; p++)`.",
+          "Load narrow elements with the right extension: `movsxd`/`movsx` for signed values, `movzx` for unsigned ones and bytes.",
+          "A C string has no stored length; every length is found by scanning for the 0 byte, so it costs time proportional to the string.",
+          "String instructions use `rsi` (source), `rdi` (destination) and `rcx` (count) and step forward when the direction flag is clear, which the ABI guarantees.",
+          "System calls are expensive; building output in a buffer and writing it once is how `printf` and every logging library stay fast."
         ],
         "es": [
-          "`syscall` en Linux x86-64: número en `rax`, argumentos en `rdi, rsi, rdx, r10, r8, r9`, resultado en `rax` (errno negativo si hay error); modifica `rcx` y `r11`.",
-          "Números de llamadas al sistema comunes: `read` = 0, `write` = 1, `exit` = 60; los fd 0/1/2 son stdin/stdout/stderr.",
-          "Recorrer un arreglo y `strlen` son O(n); la longitud de una cadena C no incluye el byte 0 final, pero su almacenamiento necesita n + 1 bytes.",
-          "`movzx` extiende con ceros y `movsx` extiende con signo un byte/word a un registro más grande; un `mov al, …` simple deja intactos los demás bits de `rax`."
+          "Un recorrido con puntero avanza según el tamaño del elemento (`add rsi, 4` para un `int`) y se detiene en un puntero final, `base + n * tamaño`, igual que `for (p = a; p != a + n; p++)`.",
+          "Carga los elementos estrechos con la extensión correcta: `movsxd`/`movsx` para valores con signo, `movzx` para valores sin signo y bytes.",
+          "Una cadena de C no guarda su longitud; cada longitud se encuentra buscando el byte 0, así que cuesta un tiempo proporcional a la cadena.",
+          "Las instrucciones de cadenas usan `rsi` (origen), `rdi` (destino) y `rcx` (cantidad) y avanzan hacia delante cuando la bandera de dirección está apagada, algo que garantiza la ABI.",
+          "Las llamadas al sistema son caras; armar la salida en un búfer y escribirla una vez es lo que mantiene rápidos a `printf` y a toda biblioteca de registro."
         ]
       },
       "pitfalls": {
         "en": [
-          "Using the old 32-bit `int 0x80` convention (`eax = 4` for write, args in `ebx`, `ecx`, `edx`) in a 64-bit program, which calls the wrong syscalls and truncates pointers; use `syscall` with the 64-bit numbers and registers.",
-          "Putting the fourth syscall argument in `rcx` (as in function calls) instead of `r10`, so system calls like `mmap` receive garbage; remember that `syscall` overwrites `rcx`.",
-          "Comparing a whole register to 0 when scanning a string (`cmp rax, 0` after `mov al, [rsi]`), which fails because the upper bits hold leftovers; compare the byte directly (`cmp byte [rsi], 0`) or load with `movzx`."
+          "Stepping a pointer by the wrong size, such as `add rsi, 8` over 4-byte ints, which skips elements and reads past the end.",
+          "Testing the end of the loop with `jne` when the pointer can jump over the end pointer; use `jb` (unsigned below) for pointer comparisons.",
+          "Forgetting that the 0 terminator is not part of the length but needs a byte of space: a 5-character string needs 6 bytes.",
+          "Calling `rep movsb` with `rsi` and `rdi` swapped, or with `rcx` left over from earlier code, which copies the wrong way or far too much."
         ],
         "es": [
-          "Usar la antigua convención de 32 bits `int 0x80` (`eax = 4` para write, argumentos en `ebx`, `ecx`, `edx`) en un programa de 64 bits, lo que invoca llamadas equivocadas y trunca punteros; usa `syscall` con los números y registros de 64 bits.",
-          "Poner el cuarto argumento de una llamada al sistema en `rcx` (como en las llamadas a funciones) en lugar de `r10`, de modo que llamadas como `mmap` reciben basura; recuerda que `syscall` sobrescribe `rcx`.",
-          "Comparar el registro completo con 0 al recorrer una cadena (`cmp rax, 0` después de `mov al, [rsi]`), lo que falla porque los bits superiores tienen restos; compara el byte directamente (`cmp byte [rsi], 0`) o carga con `movzx`."
+          "Avanzar un puntero con el tamaño equivocado, como `add rsi, 8` sobre ints de 4 bytes, lo que salta elementos y lee más allá del final.",
+          "Evaluar el fin del ciclo con `jne` cuando el puntero puede saltarse el puntero final; usa `jb` (debajo, sin signo) para comparar punteros.",
+          "Olvidar que el terminador 0 no forma parte de la longitud pero necesita un byte de espacio: una cadena de 5 caracteres necesita 6 bytes.",
+          "Llamar a `rep movsb` con `rsi` y `rdi` intercambiados, o con un `rcx` sobrante de código anterior, lo que copia en sentido contrario o muchísimo de más."
         ]
       },
       "practice": {
         "en": [
-          "Warm-up: write a NASM program with `msg db \"Hello, Atlas!\", 10` and `len equ $ - msg` that prints the message using `write` and exits with status 0 using `exit`.",
-          "Core: implement `long sum(long *a, long n)` (System V) that walks a pointer from `a` to `a + 8n` adding each qword, and test it on `dq 3, 4, 5, 6` (expected 18).",
-          "Stretch: implement `strlen(const char *s)` and use it to print a null-terminated string with `write` without hard-coding its length; then implement `to_upper` in place for ASCII letters 'a'–'z' (subtract 32).",
-          "Exam-style: implement `reverse(char *s)` in place using two pointers (start and end − 1) that swap bytes until they meet; state its time and extra-space complexity and test it on \"HELLO\" and on the empty string."
+          "Warm-up: for `dd 4, -2, 9, 0` at address `a`, list the addresses and values the pointer walk visits, then the values a walk with `add rsi, 8` would visit by mistake.",
+          "Write `reverse_array(rdi = a, rsi = n)` for qwords that swaps from both ends with two pointers, and print an 8-element array before and after.",
+          "Change the bubble sort into insertion sort, count shifts instead of swaps, and compare both counts on the same data.",
+          "Write `strcmp(rdi, rsi) -> rax` (negative, 0 or positive, like C) with a byte loop, then again with `repe cmpsb` after computing the shorter length.",
+          "Write `word_count`, which counts the words in a sentence (runs of non-space characters), and build a report of each word and its length in a buffer printed with a single `write`."
         ],
         "es": [
-          "Calentamiento: escribe un programa NASM con `msg db \"Hello, Atlas!\", 10` y `len equ $ - msg` que imprima el mensaje con `write` y termine con estado 0 usando `exit`.",
-          "Núcleo: implementa `long sum(long *a, long n)` (System V) que recorra un puntero desde `a` hasta `a + 8n` sumando cada qword, y pruébala con `dq 3, 4, 5, 6` (resultado esperado 18).",
-          "Extensión: implementa `strlen(const char *s)` y úsala para imprimir con `write` una cadena terminada en nulo sin fijar su longitud a mano; luego implementa `to_upper` sobre la misma cadena para letras ASCII 'a'–'z' (restando 32).",
-          "Estilo examen: implementa `reverse(char *s)` en el lugar usando dos punteros (inicio y fin − 1) que intercambian bytes hasta encontrarse; indica su complejidad de tiempo y de espacio extra y pruébala con \"HELLO\" y con la cadena vacía."
+          "Calentamiento: para `dd 4, -2, 9, 0` en la dirección `a`, lista las direcciones y valores que visita el recorrido con puntero, y luego los valores que visitaría por error un recorrido con `add rsi, 8`.",
+          "Escribe `reverse_array(rdi = a, rsi = n)` para qwords, que intercambie desde ambos extremos con dos punteros, e imprime un arreglo de 8 elementos antes y después.",
+          "Convierte el método de la burbuja en ordenamiento por inserción, cuenta desplazamientos en lugar de intercambios y compara ambas cuentas con los mismos datos.",
+          "Escribe `strcmp(rdi, rsi) -> rax` (negativo, 0 o positivo, como en C) con un ciclo de bytes, y luego otra vez con `repe cmpsb` después de calcular la longitud menor.",
+          "Escribe `word_count`, que cuente las palabras de una oración (secuencias de caracteres que no son espacio), y arma en un búfer un reporte de cada palabra y su longitud que se imprima con un solo `write`."
         ]
       },
       "selfCheck": {
         "en": [
-          "Which registers hold the syscall number and the first three arguments for `write` on Linux x86-64?",
-          "By how many bytes do you advance a pointer to step through `dw`, `dd` and `dq` arrays?",
-          "Why does a null-terminated string of length 5 need 6 bytes of storage?"
+          "In the pointer walk over `dd` values, why is the step `add r12, 4` and the element loaded with `movsxd`?",
+          "Why does binary search need at most 4 comparisons on 15 sorted values, and what does it require of the data?",
+          "How does `strlen` know where a string ends, and why is that the reason C string bugs are so common?",
+          "What do `rsi`, `rdi`, `rcx` and the direction flag control in `rep movsb`?"
         ],
         "es": [
-          "¿Qué registros contienen el número de llamada y los tres primeros argumentos de `write` en Linux x86-64?",
-          "¿Cuántos bytes avanzas un puntero para recorrer arreglos `dw`, `dd` y `dq`?",
-          "¿Por qué una cadena terminada en nulo de longitud 5 necesita 6 bytes de almacenamiento?"
+          "En el recorrido con puntero sobre valores `dd`, ¿por qué el paso es `add r12, 4` y el elemento se carga con `movsxd`?",
+          "¿Por qué la búsqueda binaria necesita como máximo 4 comparaciones en 15 valores ordenados, y qué exige de los datos?",
+          "¿Cómo sabe `strlen` dónde termina una cadena, y por qué esa es la razón de que los errores con cadenas de C sean tan comunes?",
+          "¿Qué controlan `rsi`, `rdi`, `rcx` y la bandera de dirección en `rep movsb`?"
         ]
       },
       "definitions": [
         {
           "term": {
-            "en": "Pointer Arithmetic",
-            "es": "Aritmética de punteros"
+            "en": "Array Traversal with Pointers",
+            "es": "Recorrido de arreglos con punteros"
           },
           "definition": {
-            "en": "Computing new addresses by adding byte offsets to a pointer; in assembly you must scale by the element size yourself (add 4 to move one `dd`, 8 to move one `dq`), unlike C where `p + 1` scales automatically.",
-            "es": "Calcular nuevas direcciones sumando desplazamientos en bytes a un puntero; en ensamblador debes escalar tú mismo según el tamaño del elemento (sumar 4 para avanzar un `dd`, 8 para un `dq`), a diferencia de C, donde `p + 1` escala automáticamente."
+            "en": "Visiting each element either with an index scaled by the element size (`[rbx + rcx*4]`) or with a pointer register that is advanced by the element size after each element and compared with an end pointer one past the last element. It is the machine form of `for (int *p = a; p != a + n; p++)`.",
+            "es": "Visitar cada elemento ya sea con un índice escalado por el tamaño del elemento (`[rbx + rcx*4]`) o con un registro puntero que avanza según el tamaño del elemento después de cada uno y se compara con un puntero final, una posición después del último elemento. Es la forma en máquina de `for (int *p = a; p != a + n; p++)`."
           }
         },
         {
           "term": {
-            "en": "Array Traversal",
-            "es": "Recorrido de arreglos"
+            "en": "Linear and Binary Search",
+            "es": "Búsqueda lineal y binaria"
           },
           "definition": {
-            "en": "Visiting each element of a contiguous block of memory, either with a base register plus a scaled index (`[rdi + rcx*8]`) or by advancing a pointer until it reaches one past the last element.",
-            "es": "Visitar cada elemento de un bloque contiguo de memoria, ya sea con un registro base más un índice escalado (`[rdi + rcx*8]`) o avanzando un puntero hasta que llegue a la posición siguiente al último elemento."
+            "en": "Linear search compares the target with each element in turn: up to n comparisons, on any data. Binary search keeps a range lo..hi of a sorted array, compares the middle element and discards half the range each step: about log2(n) comparisons, but only on sorted data.",
+            "es": "La búsqueda lineal compara el objetivo con cada elemento por turno: hasta n comparaciones, con cualquier dato. La búsqueda binaria mantiene un rango lo..hi de un arreglo ordenado, compara el elemento del medio y descarta la mitad del rango en cada paso: unas log2(n) comparaciones, pero solo con datos ordenados."
           }
         },
         {
@@ -12736,178 +12951,235 @@ window.COURSE_CURRICULUM = {
             "es": "Cadenas terminadas en nulo"
           },
           "definition": {
-            "en": "A string representation (used by C and by most OS interfaces) that stores the characters' bytes followed by a single 0 byte; the length is not stored, so finding it requires scanning for the terminator in O(n).",
-            "es": "Una representación de cadenas (usada por C y por la mayoría de las interfaces del sistema operativo) que guarda los bytes de los caracteres seguidos de un único byte 0; la longitud no se almacena, así que obtenerla requiere buscar el terminador en O(n)."
+            "en": "C's string representation: the characters in consecutive bytes followed by a byte with value 0. The length is not stored, so functions find it by scanning for the terminator, and the terminator needs one byte of space beyond the characters.",
+            "es": "La representación de cadenas de C: los caracteres en bytes consecutivos seguidos por un byte de valor 0. La longitud no se guarda, así que las funciones la encuentran buscando el terminador, y el terminador necesita un byte de espacio además de los caracteres."
           }
         },
         {
           "term": {
-            "en": "System Calls",
-            "es": "Llamadas al sistema"
+            "en": "String Instructions",
+            "es": "Instrucciones de cadenas"
           },
           "definition": {
-            "en": "Requests from a user program to the operating-system kernel (e.g. `read`, `write`, `exit`); on Linux x86-64 you put the call number in `rax`, arguments in `rdi, rsi, rdx, r10, r8, r9`, and execute `syscall`.",
-            "es": "Solicitudes de un programa de usuario al kernel del sistema operativo (p. ej. `read`, `write`, `exit`); en Linux x86-64 se coloca el número de la llamada en `rax`, los argumentos en `rdi, rsi, rdx, r10, r8, r9` y se ejecuta `syscall`."
+            "en": "Instructions that work on memory through implicit registers and advance them: `movsb` copies a byte from `[rsi]` to `[rdi]`, `stosb` stores `al` at `[rdi]`, `scasb` compares `al` with `[rdi]` and `cmpsb` compares `[rsi]` with `[rdi]`. The prefixes `rep`, `repe` and `repne` repeat them while `rcx` counts down.",
+            "es": "Instrucciones que trabajan con memoria mediante registros implícitos y los hacen avanzar: `movsb` copia un byte de `[rsi]` a `[rdi]`, `stosb` guarda `al` en `[rdi]`, `scasb` compara `al` con `[rdi]` y `cmpsb` compara `[rsi]` con `[rdi]`. Los prefijos `rep`, `repe` y `repne` las repiten mientras `rcx` disminuye."
           }
         },
         {
           "term": {
-            "en": "Byte/Word Access",
-            "es": "Acceso a bytes/words"
+            "en": "Buffered Output",
+            "es": "Salida con búfer"
           },
           "definition": {
-            "en": "Reading or writing 1-byte or 2-byte units with sized operands (`byte [rsi]`, `word [rsi]`) or 8/16-bit registers, and widening them with `movzx` (unsigned) or `movsx` (signed) so the full register holds the correct value.",
-            "es": "Leer o escribir unidades de 1 o 2 bytes con operandos con tamaño (`byte [rsi]`, `word [rsi]`) o registros de 8/16 bits, y ampliarlas con `movzx` (sin signo) o `movsx` (con signo) para que el registro completo contenga el valor correcto."
+            "en": "Collecting output in a memory buffer, advancing a write position, and passing the whole buffer to one `write` system call instead of calling the kernel for every piece. Each system call costs a switch into the kernel and back, so buffering is much faster for many small writes.",
+            "es": "Acumular la salida en un búfer de memoria, avanzando una posición de escritura, y pasar el búfer completo a una sola llamada al sistema `write` en lugar de llamar al kernel por cada pedazo. Cada llamada al sistema cuesta un cambio al kernel y de vuelta, así que el búfer es mucho más rápido cuando hay muchas escrituras pequeñas."
           }
         }
       ],
       "resources": [
         {
           "label": {
-            "en": "Linux man page: syscall(2) (register conventions per architecture)",
-            "es": "Página man de Linux: syscall(2) (convenciones de registros por arquitectura)"
+            "en": "x86 instruction reference: MOVS/MOVSB (string move)",
+            "es": "Referencia de instrucciones x86: MOVS/MOVSB (movimiento de cadenas, en inglés)"
           },
-          "url": "https://man7.org/linux/man-pages/man2/syscall.2.html"
+          "url": "https://www.felixcloutier.com/x86/movs:movsb:movsw:movsd:movsq"
         },
         {
           "label": {
-            "en": "Linux man page: write(2)",
-            "es": "Página man de Linux: write(2)"
+            "en": "x86 instruction reference: REP/REPE/REPNE prefixes",
+            "es": "Referencia de instrucciones x86: prefijos REP/REPE/REPNE (en inglés)"
+          },
+          "url": "https://www.felixcloutier.com/x86/rep:repe:repz:repne:repnz"
+        },
+        {
+          "label": {
+            "en": "write(2) Linux manual page",
+            "es": "Página de manual de Linux write(2) (en inglés)"
           },
           "url": "https://man7.org/linux/man-pages/man2/write.2.html"
         },
         {
           "label": {
-            "en": "x86 reference: MOVZX",
-            "es": "Referencia x86: MOVZX"
+            "en": "x86-64 Assembly Language Programming with Ubuntu, Ed Jorgensen (free textbook)",
+            "es": "x86-64 Assembly Language Programming with Ubuntu, Ed Jorgensen (libro de texto gratuito, en inglés)"
           },
-          "url": "https://www.felixcloutier.com/x86/movzx"
+          "url": "https://open.umn.edu/opentextbooks/textbooks/733"
         }
       ],
       "quiz": [
         {
           "question": {
-            "en": "What does this Linux x86-64 snippet do?\n```\nmov rax, 1\nmov rdi, 1\nmov rsi, msg\nmov rdx, 6\nsyscall\n```",
-            "es": "¿Qué hace este fragmento para Linux x86-64?\n```\nmov rax, 1\nmov rdi, 1\nmov rsi, msg\nmov rdx, 6\nsyscall\n```"
+            "en": "`rsi` points to an array of 2-byte shorts. Which instruction moves it to the next element?",
+            "es": "`rsi` apunta a un arreglo de shorts de 2 bytes. ¿Qué instrucción lo mueve al siguiente elemento?"
           },
           "options": {
             "en": [
-              "Reads 6 bytes from stdin into `msg`",
-              "Writes 6 bytes starting at `msg` to stdout (fd 1)",
-              "Exits the program with status 1",
-              "Writes `msg` to stdout until it finds a null byte"
+              "`inc rsi`",
+              "`add rsi, 8`",
+              "`add rsi, 2`",
+              "`add rsi, 16`"
             ],
             "es": [
-              "Lee 6 bytes de stdin y los guarda en `msg`",
-              "Escribe en stdout (fd 1) 6 bytes a partir de `msg`",
-              "Termina el programa con estado 1",
-              "Escribe `msg` en stdout hasta encontrar un byte nulo"
-            ]
-          },
-          "correct": 1,
-          "explanation": {
-            "en": "rax = 1 is `write(fd = rdi, buf = rsi, count = rdx)`. `write` uses the explicit count and ignores null bytes; reading would be rax = 0 and exit would be rax = 60.",
-            "es": "rax = 1 es `write(fd = rdi, buf = rsi, count = rdx)`. `write` usa la cantidad explícita e ignora los bytes nulos; leer sería rax = 0 y terminar sería rax = 60."
-          }
-        },
-        {
-          "question": {
-            "en": "`rdi` points to the bytes \"HELLO\" followed by 0. What is in `rax` after this code?\n```\n    mov rax, rdi\n.next:\n    cmp byte [rax], 0\n    je .done\n    inc rax\n    jmp .next\n.done:\n    sub rax, rdi\n```",
-            "es": "`rdi` apunta a los bytes \"HELLO\" seguidos de 0. ¿Qué hay en `rax` después de este código?\n```\n    mov rax, rdi\n.next:\n    cmp byte [rax], 0\n    je .done\n    inc rax\n    jmp .next\n.done:\n    sub rax, rdi\n```"
-          },
-          "options": {
-            "en": [
-              "6",
-              "The address of the null byte",
-              "5",
-              "4"
-            ],
-            "es": [
-              "6",
-              "La dirección del byte nulo",
-              "5",
-              "4"
+              "`inc rsi`",
+              "`add rsi, 8`",
+              "`add rsi, 2`",
+              "`add rsi, 16`"
             ]
           },
           "correct": 2,
           "explanation": {
-            "en": "The loop stops with `rax` pointing at the 0 byte, which is rdi + 5; subtracting the start gives the length 5. Without the final `sub`, `rax` would be the address of the terminator; 6 counts the terminator, which `strlen` excludes.",
-            "es": "El ciclo se detiene con `rax` apuntando al byte 0, que es rdi + 5; restar el inicio da la longitud 5. Sin el `sub` final, `rax` sería la dirección del terminador; 6 cuenta el terminador, que `strlen` excluye."
+            "en": "Registers hold byte addresses, so the pointer must advance by the element size, 2 bytes. In C, `p++` on a `short *` adds 2 for you; in assembly you add it yourself. `inc` moves one byte, into the middle of an element.",
+            "es": "Los registros guardan direcciones de bytes, así que el puntero debe avanzar según el tamaño del elemento, 2 bytes. En C, `p++` sobre un `short *` suma 2 por ti; en ensamblador lo sumas tú. `inc` avanza un byte, a la mitad de un elemento."
           }
         },
         {
           "question": {
-            "en": "You sum an array of n qwords by advancing a pointer. What are the running time and the per-iteration pointer increment?",
-            "es": "Sumas un arreglo de n qwords avanzando un puntero. ¿Cuál es el tiempo de ejecución y el incremento del puntero por iteración?"
+            "en": "Which instruction correctly loads the signed byte at `[rsi]` into `rax` for arithmetic?",
+            "es": "¿Qué instrucción carga correctamente el byte con signo de `[rsi]` en `rax` para hacer aritmética?"
           },
           "options": {
             "en": [
-              "O(n), add 8 each iteration",
-              "O(n), add 1 each iteration",
-              "O(n²), add 8 each iteration",
-              "O(log n), add 8 each iteration"
+              "`mov al, [rsi]`",
+              "`movsx rax, byte [rsi]`",
+              "`movzx rax, byte [rsi]`",
+              "`mov rax, [rsi]`"
             ],
             "es": [
-              "O(n), sumar 8 en cada iteración",
-              "O(n), sumar 1 en cada iteración",
-              "O(n²), sumar 8 en cada iteración",
-              "O(log n), sumar 8 en cada iteración"
-            ]
-          },
-          "correct": 0,
-          "explanation": {
-            "en": "Each element is visited once, and a qword is 8 bytes, so the byte address must advance by 8. Adding 1 would step through the middle of elements.",
-            "es": "Cada elemento se visita una vez, y un qword ocupa 8 bytes, así que la dirección en bytes debe avanzar 8. Sumar 1 avanzaría por el medio de los elementos."
-          }
-        },
-        {
-          "question": {
-            "en": "`rax` holds 0xFFFFFFFFFFFFFFFF and the byte at `[rsi]` is 0x41. Which statement is correct?",
-            "es": "`rax` contiene 0xFFFFFFFFFFFFFFFF y el byte en `[rsi]` es 0x41. ¿Qué afirmación es correcta?"
-          },
-          "options": {
-            "en": [
-              "`movzx eax, byte [rsi]` and `mov al, [rsi]` both give rax = 0x41",
-              "`movzx eax, byte [rsi]` sign-extends, giving rax = 0xFFFFFFFFFFFFFF41",
-              "`mov al, [rsi]` reads 4 bytes from memory",
-              "`movzx eax, byte [rsi]` gives rax = 0x41, while `mov al, [rsi]` gives rax = 0xFFFFFFFFFFFFFF41"
-            ],
-            "es": [
-              "`movzx eax, byte [rsi]` y `mov al, [rsi]` dejan ambas rax = 0x41",
-              "`movzx eax, byte [rsi]` extiende con signo, dejando rax = 0xFFFFFFFFFFFFFF41",
-              "`mov al, [rsi]` lee 4 bytes de memoria",
-              "`movzx eax, byte [rsi]` deja rax = 0x41, mientras que `mov al, [rsi]` deja rax = 0xFFFFFFFFFFFFFF41"
-            ]
-          },
-          "correct": 3,
-          "explanation": {
-            "en": "`movzx` zero-extends into eax, and the 32-bit write also clears the upper half of rax. Writing `al` only replaces the lowest byte. Sign extension is `movsx`, and 0x41 would not change anyway since its top bit is 0.",
-            "es": "`movzx` extiende con ceros en eax, y la escritura de 32 bits también limpia la mitad superior de rax. Escribir `al` solo reemplaza el byte más bajo. La extensión con signo es `movsx`, y además 0x41 no cambiaría porque su bit más alto es 0."
-          }
-        },
-        {
-          "question": {
-            "en": "Which registers does the `syscall` instruction itself overwrite on x86-64, so you must not rely on them across it?",
-            "es": "¿Qué registros sobrescribe la propia instrucción `syscall` en x86-64, de modo que no debes confiar en ellos después de ella?"
-          },
-          "options": {
-            "en": [
-              "`rbx` and `rbp`",
-              "`rcx` and `r11`",
-              "`rdi` and `rsi`",
-              "`r12` and `r13`"
-            ],
-            "es": [
-              "`rbx` y `rbp`",
-              "`rcx` y `r11`",
-              "`rdi` y `rsi`",
-              "`r12` y `r13`"
+              "`mov al, [rsi]`",
+              "`movsx rax, byte [rsi]`",
+              "`movzx rax, byte [rsi]`",
+              "`mov rax, [rsi]`"
             ]
           },
           "correct": 1,
           "explanation": {
-            "en": "The CPU saves the return `rip` in `rcx` and `rflags` in `r11` when executing `syscall` (and `rax` receives the result). The Linux kernel preserves the argument registers such as `rdi` and `rsi`.",
-            "es": "La CPU guarda el `rip` de retorno en `rcx` y `rflags` en `r11` al ejecutar `syscall` (y `rax` recibe el resultado). El kernel de Linux conserva los registros de argumentos como `rdi` y `rsi`."
+            "en": "`movsx` copies the sign bit into all the upper bits, so the byte -3 (0xFD) becomes -3 in 64 bits. `movzx` would give 253, `mov al` leaves the old upper bits in place, and `mov rax` reads 8 bytes.",
+            "es": "`movsx` copia el bit de signo en todos los bits altos, así que el byte -3 (0xFD) se vuelve -3 en 64 bits. `movzx` daría 253, `mov al` deja los bits altos viejos y `mov rax` lee 8 bytes."
+          }
+        },
+        {
+          "question": {
+            "en": "At most how many comparisons does binary search need on a sorted array of 1000 elements?",
+            "es": "¿Cuántas comparaciones necesita como máximo la búsqueda binaria en un arreglo ordenado de 1000 elementos?"
+          },
+          "options": {
+            "en": [
+              "500",
+              "1000",
+              "32",
+              "10"
+            ],
+            "es": [
+              "500",
+              "1000",
+              "32",
+              "10"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Each comparison halves the remaining range, and 2^10 = 1024 ≥ 1000, so 10 steps suffice. Linear search could need all 1000, or 500 on average when the value is present.",
+            "es": "Cada comparación reduce a la mitad el rango restante, y 2^10 = 1024 ≥ 1000, así que bastan 10 pasos. La búsqueda lineal podría necesitar las 1000, o 500 en promedio cuando el valor está presente."
+          }
+        },
+        {
+          "question": {
+            "en": "How many bytes does `db \"hello\", 0` occupy, and what does `strlen` return for it?",
+            "es": "¿Cuántos bytes ocupa `db \"hello\", 0` y qué devuelve `strlen` para esa cadena?"
+          },
+          "options": {
+            "en": [
+              "5 bytes; strlen returns 5",
+              "6 bytes; strlen returns 5",
+              "6 bytes; strlen returns 6",
+              "7 bytes; strlen returns 6"
+            ],
+            "es": [
+              "5 bytes; strlen devuelve 5",
+              "6 bytes; strlen devuelve 5",
+              "6 bytes; strlen devuelve 6",
+              "7 bytes; strlen devuelve 6"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Five characters plus the 0 terminator make 6 bytes. `strlen` counts the bytes before the terminator. Forgetting the extra byte when sizing a buffer is the classic off-by-one overflow.",
+            "es": "Cinco caracteres más el terminador 0 suman 6 bytes. `strlen` cuenta los bytes antes del terminador. Olvidar el byte extra al dimensionar un búfer es el clásico desbordamiento por uno."
+          }
+        },
+        {
+          "question": {
+            "en": "Which setup copies 10 bytes from `src` to `dst` with `rep movsb`?",
+            "es": "¿Qué preparación copia 10 bytes de `src` a `dst` con `rep movsb`?"
+          },
+          "options": {
+            "en": [
+              "`rdi` = src, `rsi` = dst, `rcx` = 10, direction flag clear",
+              "`rsi` = src, `rdi` = dst, `rax` = 10, direction flag set",
+              "`rsi` = src, `rdi` = dst, `rdx` = 10, direction flag set",
+              "`rsi` = src, `rdi` = dst, `rcx` = 10, direction flag clear"
+            ],
+            "es": [
+              "`rdi` = src, `rsi` = dst, `rcx` = 10, bandera de dirección apagada",
+              "`rsi` = src, `rdi` = dst, `rax` = 10, bandera de dirección encendida",
+              "`rsi` = src, `rdi` = dst, `rdx` = 10, bandera de dirección encendida",
+              "`rsi` = src, `rdi` = dst, `rcx` = 10, bandera de dirección apagada"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "`rsi` is the source index, `rdi` the destination index and `rcx` the count. With the direction flag clear (`cld`, the state the ABI guarantees) both pointers move forward; set, they move backward.",
+            "es": "`rsi` es el índice de origen, `rdi` el de destino y `rcx` la cantidad. Con la bandera de dirección apagada (`cld`, el estado que garantiza la ABI) ambos punteros avanzan; encendida, retroceden."
+          }
+        },
+        {
+          "question": {
+            "en": "A loop prints 1000 numbers. Why is building them in a buffer and calling `write` once faster than calling `write` for each number?",
+            "es": "Un ciclo imprime 1000 números. ¿Por qué armarlos en un búfer y llamar a `write` una vez es más rápido que llamar a `write` por cada número?"
+          },
+          "options": {
+            "en": [
+              "Each system call has a large fixed cost to enter and leave the kernel",
+              "The kernel can only print one line per call",
+              "Buffers make the digit conversion faster",
+              "`write` copies its data twice when the length is small"
+            ],
+            "es": [
+              "Cada llamada al sistema tiene un costo fijo grande por entrar y salir del kernel",
+              "El kernel solo puede imprimir una línea por llamada",
+              "Los búferes hacen más rápida la conversión de dígitos",
+              "`write` copia sus datos dos veces cuando la longitud es pequeña"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Switching into the kernel and back costs far more than copying a few bytes, so 1 call instead of 1000 saves almost all of that overhead. This is why the C library's `stdout` is buffered. A `write` can carry any number of lines.",
+            "es": "Cambiar al kernel y regresar cuesta mucho más que copiar unos bytes, así que 1 llamada en lugar de 1000 ahorra casi todo ese costo. Por eso el `stdout` de la biblioteca de C usa un búfer. Un `write` puede llevar cualquier cantidad de líneas."
+          }
+        },
+        {
+          "question": {
+            "en": "In the bubble sort, what does the early exit check?",
+            "es": "En el método de la burbuja, ¿qué revisa la salida anticipada?"
+          },
+          "options": {
+            "en": [
+              "Whether the first element is the smallest",
+              "Whether half the passes have run",
+              "Whether the last pass made no swaps",
+              "Whether the last two elements are equal"
+            ],
+            "es": [
+              "Si el primer elemento es el menor",
+              "Si ya se hizo la mitad de las pasadas",
+              "Si la última pasada no hizo intercambios",
+              "Si los dos últimos elementos son iguales"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A pass with no swaps means every neighbouring pair is in order, so the array is sorted and further passes would change nothing. On nearly sorted data this turns the O(n²) worst case into far fewer passes.",
+            "es": "Una pasada sin intercambios significa que cada par de vecinos está en orden, así que el arreglo está ordenado y más pasadas no cambiarían nada. Con datos casi ordenados esto convierte el peor caso O(n²) en muchas menos pasadas."
           }
         }
       ]
@@ -79770,6 +80042,361 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "In the operations example the median tick is 20.6 ms, well under the 33.3 ms budget, yet the p95 is 35.1 ms. Requiring the per-second p95 to stay above 30 ms for 3 seconds fires once, during the real load spike, and ignores isolated pauses.",
             "es": "En el ejemplo de operación la mediana del tick es de 20.6 ms, muy por debajo del presupuesto de 33.3 ms, pero el p95 es de 35.1 ms. Exigir que el p95 por segundo siga por encima de 30 ms durante 3 segundos dispara una sola vez, durante el pico real de carga, e ignora las pausas aisladas."
+          }
+        }
+      ]
+    },
+    "assembly-c-interop": {
+      "minutes": 110,
+      "prerequisites": [
+        "assembly-arrays-strings-io"
+      ],
+      "whyItMatters": {
+        "en": "Hardly anyone writes whole programs in assembly any more; they write the few functions that need it (a cryptographic kernel, a SIMD loop, a context switch, a system-call wrapper) and call them from C, or call C from assembly. That only works if both sides honour the same contract: which registers carry arguments, which survive a call, how the stack must be aligned, and how structs are laid out byte by byte. Getting any of it wrong produces the worst kind of bug, a crash inside `printf` or a corrupted variable far from the cause. This module puts everything from the previous four to work against real C library functions, so you can read and write mixed C/assembly code with confidence.",
+        "es": "Casi nadie escribe ya programas completos en ensamblador; se escriben las pocas funciones que lo necesitan (un núcleo criptográfico, un ciclo SIMD, un cambio de contexto, un envoltorio de llamadas al sistema) y se llaman desde C, o se llama a C desde ensamblador. Eso solo funciona si ambos lados respetan el mismo contrato: qué registros llevan los argumentos, cuáles sobreviven a una llamada, cómo debe alinearse la pila y cómo se disponen los structs byte por byte. Equivocarse en cualquiera de esos puntos produce el peor tipo de error, un fallo dentro de `printf` o una variable corrompida lejos de la causa. Este módulo pone a trabajar todo lo de los cuatro anteriores contra funciones reales de la biblioteca de C, para que puedas leer y escribir código mixto de C y ensamblador con confianza."
+      },
+      "objectives": {
+        "en": [
+          "Write a NASM `main`, call C library functions such as `printf`, `qsort` and `strlen`, and link with `gcc -no-pie`.",
+          "Pass integer, pointer and `double` arguments in the right registers and set `al` for variadic calls.",
+          "Keep `rsp` 16-byte aligned at every call by counting pushes and adjusting with `sub rsp, 8` when needed.",
+          "Write a function that C calls back through a function pointer, honouring the ABI on both sides.",
+          "Describe C struct layout with NASM `struc`/`alignb` and access fields by name, including padding."
+        ],
+        "es": [
+          "Escribir un `main` en NASM, llamar funciones de la biblioteca de C como `printf`, `qsort` y `strlen`, y enlazar con `gcc -no-pie`.",
+          "Pasar argumentos enteros, punteros y `double` en los registros correctos y preparar `al` en las llamadas variádicas.",
+          "Mantener `rsp` alineado a 16 bytes en cada llamada contando los push y ajustando con `sub rsp, 8` cuando haga falta.",
+          "Escribir una función a la que C llama de vuelta mediante un puntero a función, respetando la ABI en ambos lados.",
+          "Describir la disposición de un struct de C con `struc`/`alignb` de NASM y acceder a los campos por nombre, incluido el relleno."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Everything from modules 1–4, especially the System V calling convention (module 3)",
+          "C function pointers, `printf` formats and `struct` layout"
+        ],
+        "es": [
+          "Todo lo de los módulos 1–4, en especial la convención de llamadas System V (módulo 3)",
+          "Punteros a función, formatos de `printf` y disposición de `struct` en C"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "With the C library, the program defines `main` (called by the C start-up code), declares functions `extern`, links with gcc, and returns from `main` so buffered output is flushed.",
+          "Integer and pointer arguments go in `rdi, rsi, rdx, rcx, r8, r9`, `double` arguments in `xmm0`–`xmm7`; a variadic call such as `printf` also needs `al` = the number of vector registers used.",
+          "At every `call`, `rsp` must be a multiple of 16. A function starts at 8 mod 16, so it needs an odd number of 8-byte pushes or adjustments before calling.",
+          "Library functions may destroy `rax, rcx, rdx, rsi, rdi, r8–r11` and all `xmm` registers; values that must survive go in `rbx, rbp, r12–r15`, saved and restored by your function.",
+          "C aligns each field to its size and pads the struct to a multiple of its largest member; `struc` with `alignb` reproduces that layout and names every offset."
+        ],
+        "es": [
+          "Con la biblioteca de C, el programa define `main` (al que llama el código de arranque de C), declara las funciones como `extern`, enlaza con gcc y regresa de `main` para que se vacíe la salida acumulada.",
+          "Los argumentos enteros y punteros van en `rdi, rsi, rdx, rcx, r8, r9` y los `double` en `xmm0`–`xmm7`; una llamada variádica como `printf` necesita además `al` = cantidad de registros vectoriales usados.",
+          "En cada `call`, `rsp` debe ser múltiplo de 16. Una función empieza en 8 módulo 16, así que necesita un número impar de push o ajustes de 8 bytes antes de llamar.",
+          "Las funciones de biblioteca pueden destruir `rax, rcx, rdx, rsi, rdi, r8–r11` y todos los registros `xmm`; los valores que deben sobrevivir van en `rbx, rbp, r12–r15`, guardados y restaurados por tu función.",
+          "C alinea cada campo a su tamaño y rellena el struct hasta un múltiplo de su miembro más grande; `struc` con `alignb` reproduce esa disposición y le da nombre a cada desplazamiento."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Calling `printf` with a misaligned stack: it may work for integers and then crash with a segmentation fault as soon as a `%f` argument makes it use aligned SSE instructions.",
+          "Leaving `al` with garbage before a variadic call. With `al` too small, floating-point arguments are not saved and print wrongly; always set it explicitly (`xor eax, eax` when there are none).",
+          "Ending a program that used `printf` with the raw `exit` system call: output still in the C library's buffer is lost when stdout is a pipe or a file.",
+          "Assuming a struct field's offset by adding up field sizes, forgetting the padding C inserts, so assembly and C read different bytes."
+        ],
+        "es": [
+          "Llamar a `printf` con la pila desalineada: puede funcionar con enteros y luego fallar con una violación de segmento en cuanto un argumento `%f` le hace usar instrucciones SSE alineadas.",
+          "Dejar basura en `al` antes de una llamada variádica. Con `al` demasiado pequeño, los argumentos de punto flotante no se guardan y se imprimen mal; ponlo siempre explícitamente (`xor eax, eax` cuando no hay ninguno).",
+          "Terminar un programa que usó `printf` con la llamada al sistema `exit` directa: la salida que siga en el búfer de la biblioteca de C se pierde cuando stdout es una tubería o un archivo.",
+          "Suponer el desplazamiento de un campo de struct sumando tamaños de campos y olvidar el relleno que inserta C, de modo que ensamblador y C leen bytes distintos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for a function that saves `rbp`, `rbx`, `r12` and `r13` and then calls `printf`, write the value of `rsp % 16` after each push and decide whether it needs `sub rsp, 8`.",
+          "Print a table of n, n² and √n for n = 1..10 with `printf(\"%2d %3d %.4f\\n\", ...)`, computing √n with `cvtsi2sd` and `sqrtsd`.",
+          "Write `long sum_array(const long *a, long n)` in NASM (no `main`, `global sum_array`), plus a C file that declares and calls it, and build them together with `gcc -no-pie main.c sum.o`.",
+          "Sort an array of C strings (`char *names[]`) with `qsort`, writing the comparator in assembly so that it calls `strcmp` on the two dereferenced pointers.",
+          "Define `struct point3 { char tag; double x, y, z; short id; }` in NASM with `struc`, print every offset and the size, and check them against `offsetof` and `sizeof` in a C program."
+        ],
+        "es": [
+          "Calentamiento: para una función que guarda `rbp`, `rbx`, `r12` y `r13` y luego llama a `printf`, escribe el valor de `rsp % 16` después de cada push y decide si necesita `sub rsp, 8`.",
+          "Imprime una tabla de n, n² y √n para n = 1..10 con `printf(\"%2d %3d %.4f\\n\", ...)`, calculando √n con `cvtsi2sd` y `sqrtsd`.",
+          "Escribe `long sum_array(const long *a, long n)` en NASM (sin `main`, con `global sum_array`), más un archivo de C que la declare y la llame, y compílalos juntos con `gcc -no-pie main.c sum.o`.",
+          "Ordena un arreglo de cadenas de C (`char *names[]`) con `qsort`, escribiendo la función de comparación en ensamblador para que llame a `strcmp` con los dos punteros desreferenciados.",
+          "Define `struct point3 { char tag; double x, y, z; short id; }` en NASM con `struc`, imprime cada desplazamiento y el tamaño, y compáralos con `offsetof` y `sizeof` en un programa de C."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why must `al` be set before calling `printf`, and what value does it need for `printf(\"%d %f\", n, x)`?",
+          "A function is entered with `rsp % 16 == 8`. Why does it need an odd number of 8-byte pushes or adjustments before it calls `printf`?",
+          "Why can a loop counter kept in `rcx` go wrong when the loop body calls `printf`, while one in `rbx` is safe?",
+          "For `struct item { char tag; int qty; long price; }`, why is `qty` at offset 4 and the size 16 rather than 13?"
+        ],
+        "es": [
+          "¿Por qué hay que preparar `al` antes de llamar a `printf`, y qué valor necesita para `printf(\"%d %f\", n, x)`?",
+          "Una función se ejecuta con `rsp % 16 == 8` al entrar. ¿Por qué necesita un número impar de push o ajustes de 8 bytes antes de llamar a `printf`?",
+          "¿Por qué un contador de ciclo guardado en `rcx` puede fallar cuando el cuerpo del ciclo llama a `printf`, mientras que uno en `rbx` es seguro?",
+          "Para `struct item { char tag; int qty; long price; }`, ¿por qué `qty` está en el desplazamiento 4 y el tamaño es 16 y no 13?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Calling printf from Assembly",
+            "es": "Llamar a printf desde ensamblador"
+          },
+          "definition": {
+            "en": "A NASM program that uses the C library defines `global main`, declares library functions with `extern`, and is linked with `gcc -no-pie`, which adds the C start-up code that calls `main`. Calls follow the System V ABI: format string in `rdi`, further arguments in `rsi, rdx, rcx, r8, r9` (doubles in `xmm0`–`xmm7`), and `al` = number of vector registers for variadic functions.",
+            "es": "Un programa NASM que usa la biblioteca de C define `global main`, declara las funciones de biblioteca con `extern` y se enlaza con `gcc -no-pie`, que agrega el código de arranque de C que llama a `main`. Las llamadas siguen la ABI System V: la cadena de formato en `rdi`, los demás argumentos en `rsi, rdx, rcx, r8, r9` (los double en `xmm0`–`xmm7`) y `al` = cantidad de registros vectoriales en las funciones variádicas."
+          }
+        },
+        {
+          "term": {
+            "en": "The 16-Byte Stack Alignment Rule",
+            "es": "La regla de alineación de la pila a 16 bytes"
+          },
+          "definition": {
+            "en": "The System V AMD64 ABI requires `rsp` to be a multiple of 16 whenever a `call` executes, so the callee starts with `rsp % 16 == 8`. Library code relies on it for aligned SSE loads and stores; a misaligned call may work by luck and then crash inside the library.",
+            "es": "La ABI System V AMD64 exige que `rsp` sea múltiplo de 16 cada vez que se ejecuta un `call`, así que la función llamada empieza con `rsp % 16 == 8`. El código de biblioteca depende de eso para cargas y escrituras SSE alineadas; una llamada desalineada puede funcionar por suerte y luego fallar dentro de la biblioteca."
+          }
+        },
+        {
+          "term": {
+            "en": "Callee-Saved Registers in Practice",
+            "es": "Registros que se conservan, en la práctica"
+          },
+          "definition": {
+            "en": "Under System V, `rbx, rbp, r12–r15` (and `rsp`) must hold the same values when a function returns as when it was called; every other general-purpose register and every `xmm` register may be changed by any call. Values that must survive a library call belong in callee-saved registers, which your own function saves on entry and restores before returning.",
+            "es": "Bajo System V, `rbx, rbp, r12–r15` (y `rsp`) deben tener los mismos valores al regresar una función que cuando se la llamó; cualquier otro registro de propósito general y todos los `xmm` pueden cambiar en cualquier llamada. Los valores que deben sobrevivir a una llamada a la biblioteca van en registros que se conservan, que tu propia función guarda al entrar y restaura antes de regresar."
+          }
+        },
+        {
+          "term": {
+            "en": "Callbacks: qsort with an Assembly Comparator",
+            "es": "Retrollamadas: qsort con una función de comparación en ensamblador"
+          },
+          "definition": {
+            "en": "A callback is a function passed by address for other code to call. `qsort(base, n, size, cmp)` calls `cmp(a, b)` with two element pointers in `rdi` and `rsi` and expects a negative, zero or positive `int` in `eax`; an assembly comparator must follow the ABI because C code calls it.",
+            "es": "Una retrollamada (callback) es una función que se pasa por su dirección para que otro código la llame. `qsort(base, n, size, cmp)` llama a `cmp(a, b)` con dos punteros a elementos en `rdi` y `rsi` y espera un `int` negativo, cero o positivo en `eax`; una función de comparación en ensamblador debe seguir la ABI porque la llama código de C."
+          }
+        },
+        {
+          "term": {
+            "en": "Structs and Data Layout Across the Boundary",
+            "es": "Structs y disposición de datos a través de la frontera"
+          },
+          "definition": {
+            "en": "C places struct fields in declaration order, aligns each one to its natural size and pads the total to a multiple of the largest alignment. NASM's `struc`/`endstruc` defines named offsets (`item.qty`) and the size (`item_size`), `alignb` inserts the same padding, and `istruc`/`at`/`iend` builds initialised instances.",
+            "es": "C coloca los campos de un struct en el orden de declaración, alinea cada uno a su tamaño natural y rellena el total hasta un múltiplo de la mayor alineación. `struc`/`endstruc` de NASM define desplazamientos con nombre (`item.qty`) y el tamaño (`item_size`), `alignb` inserta el mismo relleno, e `istruc`/`at`/`iend` construye instancias inicializadas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "System V AMD64 ABI (official psABI repository)",
+            "es": "ABI System V AMD64 (repositorio oficial del psABI, en inglés)"
+          },
+          "url": "https://gitlab.com/x86-psABIs/x86-64-ABI"
+        },
+        {
+          "label": {
+            "en": "Agner Fog: Calling conventions for different C++ compilers and operating systems (PDF)",
+            "es": "Agner Fog: convenciones de llamada de distintos compiladores de C++ y sistemas operativos (PDF, en inglés)"
+          },
+          "url": "https://www.agner.org/optimize/calling_conventions.pdf"
+        },
+        {
+          "label": {
+            "en": "NASM manual: macros, including struc and istruc",
+            "es": "Manual de NASM: macros, incluidos struc e istruc (en inglés)"
+          },
+          "url": "https://www.nasm.us/doc/nasmdoc5.html"
+        },
+        {
+          "label": {
+            "en": "x86-64 Assembly Language Programming with Ubuntu, Ed Jorgensen (free textbook)",
+            "es": "x86-64 Assembly Language Programming with Ubuntu, Ed Jorgensen (libro de texto gratuito, en inglés)"
+          },
+          "url": "https://open.umn.edu/opentextbooks/textbooks/733"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which registers carry the arguments of `printf(\"%s %d\", name, n)`?",
+            "es": "¿Qué registros llevan los argumentos de `printf(\"%s %d\", name, n)`?"
+          },
+          "options": {
+            "en": [
+              "rax = format, rbx = name, rcx = n",
+              "rdi = name, rsi = n, rdx = format",
+              "rdi = format, rsi = name, edx = n",
+              "All three are pushed onto the stack"
+            ],
+            "es": [
+              "rax = formato, rbx = name, rcx = n",
+              "rdi = name, rsi = n, rdx = formato",
+              "rdi = formato, rsi = name, edx = n",
+              "Los tres se apilan en la pila"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The format string is simply the first argument, so it goes in `rdi`, followed by `rsi`, `rdx`, `rcx`, `r8`, `r9`. Only from the seventh integer argument on does System V use the stack (the old 32-bit convention pushed everything).",
+            "es": "La cadena de formato es simplemente el primer argumento, así que va en `rdi`, seguida de `rsi`, `rdx`, `rcx`, `r8`, `r9`. System V solo usa la pila a partir del séptimo argumento entero (la vieja convención de 32 bits apilaba todo)."
+          }
+        },
+        {
+          "question": {
+            "en": "Before `printf(\"%.2f\\n\", x)` with x in `xmm0`, what should `al` be?",
+            "es": "Antes de `printf(\"%.2f\\n\", x)` con x en `xmm0`, ¿cuánto debe valer `al`?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "0",
+              "2",
+              "It does not matter"
+            ],
+            "es": [
+              "1",
+              "0",
+              "2",
+              "No importa"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "For variadic functions `al` tells the callee how many vector registers hold arguments, so it knows which `xmm` registers to save. One double means `al = 1`; with no floating-point arguments it is 0.",
+            "es": "En las funciones variádicas, `al` le dice a la función cuántos registros vectoriales llevan argumentos, para que sepa qué registros `xmm` guardar. Un double significa `al = 1`; sin argumentos de punto flotante es 0."
+          }
+        },
+        {
+          "question": {
+            "en": "`main` starts with `push rbx` and then calls `printf`. Is the stack aligned at the call?",
+            "es": "`main` empieza con `push rbx` y luego llama a `printf`. ¿La pila está alineada en la llamada?"
+          },
+          "options": {
+            "en": [
+              "No: one push always misaligns the stack",
+              "Only if `main` also executes `sub rsp, 16`",
+              "Alignment only matters for functions with more than six arguments",
+              "Yes: entry is 8 mod 16, and one push makes it 0"
+            ],
+            "es": [
+              "No: un push siempre desalinea la pila",
+              "Solo si `main` también ejecuta `sub rsp, 16`",
+              "La alineación solo importa en funciones con más de seis argumentos",
+              "Sí: al entrar está en 8 módulo 16 y un push lo deja en 0"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The `call` into `main` pushed an 8-byte return address, leaving `rsp % 16 == 8`. One more 8-byte push brings it back to a multiple of 16. An extra `sub rsp, 16` would keep it aligned too, but it is not needed.",
+            "es": "El `call` hacia `main` apiló una dirección de retorno de 8 bytes, dejando `rsp % 16 == 8`. Un push más de 8 bytes lo devuelve a un múltiplo de 16. Un `sub rsp, 16` extra también lo mantendría alineado, pero no hace falta."
+          }
+        },
+        {
+          "question": {
+            "en": "A loop keeps its counter in `rcx` and calls `printf` in its body. What can happen?",
+            "es": "Un ciclo guarda su contador en `rcx` y llama a `printf` en su cuerpo. ¿Qué puede pasar?"
+          },
+          "options": {
+            "en": [
+              "Nothing: `printf` saves every register it uses",
+              "`printf` may overwrite `rcx`, so the loop can run the wrong number of times",
+              "`printf` refuses to run while `rcx` is non-zero",
+              "The counter is copied to `rbx` automatically"
+            ],
+            "es": [
+              "Nada: `printf` guarda todos los registros que usa",
+              "`printf` puede sobrescribir `rcx`, así que el ciclo puede ejecutarse un número equivocado de veces",
+              "`printf` se niega a ejecutarse mientras `rcx` no sea cero",
+              "El contador se copia automáticamente a `rbx`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`rcx` is a caller-saved (scratch) register: it is the fourth argument register and the library may use it freely. Only `rbx`, `rbp` and `r12`–`r15` are guaranteed to survive a call.",
+            "es": "`rcx` es un registro temporal que guarda quien llama: es el registro del cuarto argumento y la biblioteca puede usarlo libremente. Solo `rbx`, `rbp` y `r12`–`r15` tienen garantizado sobrevivir a una llamada."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is `return a - b;` a risky `qsort` comparator for `int` values?",
+            "es": "¿Por qué `return a - b;` es una función de comparación arriesgada para `qsort` con valores `int`?"
+          },
+          "options": {
+            "en": [
+              "The subtraction can overflow and return a value with the wrong sign",
+              "qsort requires the result to be exactly -1, 0 or 1",
+              "Subtraction is slower than comparison",
+              "It sorts in descending order"
+            ],
+            "es": [
+              "La resta puede desbordarse y devolver un valor con el signo equivocado",
+              "qsort exige que el resultado sea exactamente -1, 0 o 1",
+              "La resta es más lenta que la comparación",
+              "Ordena de forma descendente"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`2147483647 - (-2147483648)` does not fit in 32 bits and wraps to -1, telling qsort that the larger value is smaller. Any negative, zero or positive result is allowed, which is why `(a > b) - (a < b)` is the safe idiom.",
+            "es": "`2147483647 - (-2147483648)` no cabe en 32 bits y da la vuelta a -1, diciéndole a qsort que el valor mayor es el menor. Cualquier resultado negativo, cero o positivo está permitido, y por eso `(a > b) - (a < b)` es el idioma seguro."
+          }
+        },
+        {
+          "question": {
+            "en": "For `struct s { char c; double d; int i; };` on x86-64 Linux, what is `sizeof(struct s)`?",
+            "es": "Para `struct s { char c; double d; int i; };` en Linux x86-64, ¿cuánto vale `sizeof(struct s)`?"
+          },
+          "options": {
+            "en": [
+              "13",
+              "16",
+              "24",
+              "17"
+            ],
+            "es": [
+              "13",
+              "16",
+              "24",
+              "17"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`c` is at 0, `d` must be 8-aligned so it goes at 8 (7 padding bytes), `i` at 16, and the total 20 is padded to a multiple of 8, giving 24. Reordering the fields as `d, i, c` would shrink it to 16.",
+            "es": "`c` va en 0, `d` debe estar alineado a 8 así que va en 8 (7 bytes de relleno), `i` en 16, y el total de 20 se rellena hasta un múltiplo de 8, lo que da 24. Reordenar los campos como `d, i, c` lo reduciría a 16."
+          }
+        },
+        {
+          "question": {
+            "en": "A program prints with `printf` and then ends with `mov eax, 60 / xor edi, edi / syscall`. Run as `./prog > out.txt`, what can happen?",
+            "es": "Un programa imprime con `printf` y luego termina con `mov eax, 60 / xor edi, edi / syscall`. Ejecutado como `./prog > out.txt`, ¿qué puede pasar?"
+          },
+          "options": {
+            "en": [
+              "The output is duplicated",
+              "out.txt can be empty, because the buffered output is never flushed",
+              "The kernel flushes printf's buffer automatically",
+              "The exit status becomes the number of characters printed"
+            ],
+            "es": [
+              "La salida se duplica",
+              "out.txt puede quedar vacío, porque la salida acumulada nunca se vacía",
+              "El kernel vacía automáticamente el búfer de printf",
+              "El código de salida se vuelve la cantidad de caracteres impresos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "When stdout is a file or pipe, the C library collects output in a buffer that is flushed at `exit()` or when `main` returns. The raw system call ends the process immediately, and the kernel knows nothing about the library's buffer. On a terminal the output is line-buffered, which hides the bug.",
+            "es": "Cuando stdout es un archivo o una tubería, la biblioteca de C acumula la salida en un búfer que se vacía en `exit()` o cuando `main` regresa. La llamada al sistema directa termina el proceso de inmediato, y el kernel no sabe nada del búfer de la biblioteca. En una terminal la salida se vacía por líneas, lo que esconde el error."
           }
         }
       ]

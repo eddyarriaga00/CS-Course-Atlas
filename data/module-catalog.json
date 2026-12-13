@@ -53,7 +53,8 @@
   "game-math",
   "game-engines",
   "game-ai",
-  "multiplayer-games"
+  "multiplayer-games",
+  "assembly"
  ],
  "sequence": [
   "python-first-programs",
@@ -121,11 +122,7 @@
   "greedy-algorithms",
   "dynamic-programming",
   "testing-junit",
-  "assembly-registers-memory",
   "bit-manipulation",
-  "assembly-control-flow-procedures",
-  "assembly-addressing-modes",
-  "assembly-arrays-strings-io",
   "jdbc-basics",
   "multithreading",
   "java-memory-jvm",
@@ -178,6 +175,11 @@
   "arch-datapath",
   "arch-memory",
   "arch-performance",
+  "assembly-registers-memory",
+  "assembly-control-flow-procedures",
+  "assembly-addressing-modes",
+  "assembly-arrays-strings-io",
+  "assembly-c-interop",
   "la-vectors",
   "la-matrices",
   "la-systems",
@@ -549,7 +551,8 @@
   "mp-foundations": "multiplayer-games",
   "mp-lag": "multiplayer-games",
   "mp-sync": "multiplayer-games",
-  "mp-production": "multiplayer-games"
+  "mp-production": "multiplayer-games",
+  "assembly-c-interop": "assembly"
  },
  "modules": [
   {
@@ -939,53 +942,70 @@
   },
   {
    "id": "assembly-registers-memory",
-   "title": "Assembly Registers and Memory Basics",
-   "description": "This starter module introduces register roles, immediate values, and memory addressing by tracing simple load/add/store sequences side by side with high-level equivalents.",
-   "difficulty": "beginner",
+   "title": "Registers, Memory and Your First Program",
+   "description": "A complete x86-64 Linux program from nothing: sections, labels and the write and exit system calls, the sixteen general-purpose registers and their 32-, 16- and 8-bit names, data directives and little-endian byte order, integer arithmetic with add, imul, div and idiv, and the routine that turns a number into the characters you can print.",
+   "difficulty": "intermediate",
    "topics": [
-    "CPU Registers",
-    "Memory Addresses",
-    "Load/Store",
-    "Data Sizes",
-    "Endian Awareness"
+    "Program Structure and System Calls",
+    "Registers and Sub-registers",
+    "Data Directives and Little-Endian Layout",
+    "Integer Arithmetic and Division",
+    "Converting Integers to Text"
    ],
    "es": {
-    "title": "Registros de ensamblaje y conceptos básicos de memoria",
-    "description": "Este módulo inicial presenta funciones de registro, valores inmediatos y direccionamiento de memoria mediante el seguimiento de secuencias simples de carga/agregación/almacenamiento al lado de equivalentes de alto nivel."
+    "title": "Registros, memoria y tu primer programa",
+    "description": "Un programa completo para Linux x86-64 desde cero: secciones, etiquetas y las llamadas al sistema write y exit, los dieciséis registros de propósito general y sus nombres de 32, 16 y 8 bits, las directivas de datos y el orden de bytes little-endian, la aritmética entera con add, imul, div e idiv, y la rutina que convierte un número en los caracteres que puedes imprimir."
    }
   },
   {
    "id": "assembly-control-flow-procedures",
-   "title": "Assembly Control Flow and Procedures",
-   "description": "Branch flags, loop counters, and call/return frames are demonstrated in short routines so you can see how high-level `if`, `while`, and function calls are represented in assembly.",
+   "title": "Control Flow and Procedures",
+   "description": "How if, while and for become compares and jumps: the flags that cmp and test set, signed versus unsigned conditional jumps and cmov, loops with the test at the top or the bottom, break and continue, the stack with push and pop, and procedures with call and ret that take arguments in registers and return a result in rax.",
    "difficulty": "intermediate",
    "topics": [
-    "CMP and Flags",
-    "Conditional Jumps",
+    "Flags, CMP and TEST",
+    "Signed and Unsigned Jumps",
     "Loops",
-    "Call/Ret",
-    "Calling Conventions"
+    "The Stack: push and pop",
+    "Procedures with call and ret"
    ],
    "es": {
-    "title": "Procedimientos y flujo de control de montaje",
-    "description": "Los indicadores de bifurcación, los contadores de bucle y los marcos de llamada/retorno se demuestran en rutinas breves para que pueda ver cómo se representan las llamadas de alto nivel \"if\", \"mientras\" y funciones en el ensamblado."
+    "title": "Flujo de control y procedimientos",
+    "description": "Cómo if, while y for se convierten en comparaciones y saltos: las banderas que activan cmp y test, los saltos condicionales con y sin signo y cmov, ciclos con la condición al inicio o al final, break y continue, la pila con push y pop, y procedimientos con call y ret que reciben argumentos en registros y devuelven un resultado en rax."
    }
   },
   {
    "id": "assembly-arrays-strings-io",
-   "title": "Assembly Arrays, Strings, and Basic I/O",
-   "description": "Pointer stepping over arrays, null-terminated string scans, and minimal I/O patterns are broken into small examples so data traversal in assembly feels concrete.",
+   "title": "Arrays, Strings and System-Call I/O",
+   "description": "Data processing by hand: walking arrays with indexes and with pointers, linear and binary search, sorting in place with bubble sort, null-terminated strings (strlen, case conversion, character counts), the string instructions rep movsb, rep stosb, repne scasb and repe cmpsb, and building output in a buffer so a whole report needs a single write system call.",
    "difficulty": "intermediate",
    "topics": [
-    "Pointer Arithmetic",
-    "Array Traversal",
+    "Array Traversal with Pointers",
+    "Linear and Binary Search",
     "Null-Terminated Strings",
-    "System Calls",
-    "Byte/Word Access"
+    "String Instructions",
+    "Buffered Output"
    ],
    "es": {
-    "title": "Matrices de ensamblaje, cadenas y E/S básicas",
-    "description": "El puntero que pasa por encima de matrices, escaneos de cadenas terminadas en nulo y patrones mínimos de E/S se dividen en pequeños ejemplos para que el recorrido de datos en el ensamblaje se sienta concreto."
+    "title": "Arreglos, cadenas y E/S con llamadas al sistema",
+    "description": "Procesamiento de datos a mano: recorrer arreglos con índices y con punteros, búsqueda lineal y binaria, ordenar en su lugar con el método de la burbuja, cadenas terminadas en nulo (strlen, conversión a mayúsculas, conteo de caracteres), las instrucciones de cadenas rep movsb, rep stosb, repne scasb y repe cmpsb, y armar la salida en un búfer para que un reporte completo necesite una sola llamada al sistema write."
+   }
+  },
+  {
+   "id": "assembly-c-interop",
+   "title": "Assembly and C: Calling Conventions in Practice",
+   "description": "Assembly working together with C on Linux: calling printf with integer, string and floating-point arguments, the 16-byte stack alignment rule, callee-saved registers across library calls, writing a comparator that qsort calls back, and matching C struct layout and padding with NASM struc. Programs define main and are linked with gcc against the C library.",
+   "difficulty": "advanced",
+   "topics": [
+    "Calling printf from Assembly",
+    "The 16-Byte Stack Alignment Rule",
+    "Callee-Saved Registers in Practice",
+    "Callbacks: qsort with an Assembly Comparator",
+    "Structs and Data Layout Across the Boundary"
+   ],
+   "es": {
+    "title": "Ensamblador y C: convenciones de llamada en la práctica",
+    "description": "Ensamblador trabajando junto con C en Linux: llamar a printf con argumentos enteros, cadenas y de punto flotante, la regla de alineación de la pila a 16 bytes, los registros que se conservan a través de llamadas a la biblioteca, escribir una función de comparación a la que qsort llama de vuelta, y reproducir la disposición y el relleno de los structs de C con struc de NASM. Los programas definen main y se enlazan con gcc contra la biblioteca de C."
    }
   },
   {
@@ -1280,19 +1300,19 @@
   },
   {
    "id": "assembly-addressing-modes",
-   "title": "Assembly Addressing Modes and Stack Frames",
-   "description": "Read and write memory using immediate, register, and base+offset addressing while understanding how stack frames support function calls.",
+   "title": "Addressing Modes and Stack Frames",
+   "description": "How compiled code finds its data: immediate, register and memory operands, effective addresses of the form base + index*scale + displacement for arrays, structs and 2D arrays, lea as an address calculator, stack frames with rbp, locals and saved registers, and recursion under the System V AMD64 calling convention.",
    "difficulty": "intermediate",
    "topics": [
-    "Immediate/Register/Memory Modes",
-    "Base + Offset Addressing",
-    "Stack Frames",
-    "Call Conventions",
-    "Local Variable Access"
+    "Immediate, Register and Memory Operands",
+    "Effective Addresses: Base, Index, Scale",
+    "LEA for Address Arithmetic",
+    "Stack Frames and Local Variables",
+    "Recursion and the System V ABI"
    ],
    "es": {
-    "title": "Modos de direccionamiento de ensamblaje y marcos de pila",
-    "description": "Lea y escriba memoria usando direccionamiento inmediato, de registro y de base+desplazamiento mientras comprende cómo los marcos de pila admiten llamadas a funciones."
+    "title": "Modos de direccionamiento y marcos de pila",
+    "description": "Cómo encuentra sus datos el código compilado: operandos inmediatos, de registro y de memoria, direcciones efectivas de la forma base + índice*escala + desplazamiento para arreglos, structs y arreglos 2D, lea como calculadora de direcciones, marcos de pila con rbp, variables locales y registros guardados, y la recursión bajo la convención de llamadas System V AMD64."
    }
   },
   {
