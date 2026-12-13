@@ -55,7 +55,8 @@
   "game-ai",
   "multiplayer-games",
   "assembly",
-  "information-retrieval"
+  "information-retrieval",
+  "formal-methods"
  ],
  "sequence": [
   "python-first-programs",
@@ -308,7 +309,11 @@
   "ir-indexing",
   "ir-ranking",
   "ir-evaluation",
-  "ir-web"
+  "ir-web",
+  "fm-specification",
+  "fm-hoare",
+  "fm-model-checking",
+  "fm-solvers"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -561,7 +566,11 @@
   "ir-indexing": "information-retrieval",
   "ir-ranking": "information-retrieval",
   "ir-evaluation": "information-retrieval",
-  "ir-web": "information-retrieval"
+  "ir-web": "information-retrieval",
+  "fm-specification": "formal-methods",
+  "fm-hoare": "formal-methods",
+  "fm-model-checking": "formal-methods",
+  "fm-solvers": "formal-methods"
  },
  "modules": [
   {
@@ -4824,6 +4833,74 @@
    "es": {
     "title": "Búsqueda web y recuperación moderna",
     "description": "Qué cambia cuando la colección es la web y la consulta es una oración, construido desde cero en Python con la biblioteca estándar sobre una web en memoria y vectores con semilla: un rastreador cortés con normalización de URL, robots.txt, esperas por servidor y huellas de contenido, detección de casi duplicados con shingles, firmas MinHash y bandas LSH, análisis de enlaces con PageRank (teletransporte, páginas sin salida, granjas de enlaces) y concentradores y autoridades de HITS, recuperación densa con un bi-codificador de juguete y similitud coseno, búsqueda aproximada de vecinos más cercanos con un índice IVF y un grafo navegable de dos capas medida con recall@10, y búsqueda híbrida que fusiona los rankings de BM25 y densos con fusión por rango recíproco antes de una etapa de reordenamiento."
+   }
+  },
+  {
+   "id": "fm-specification",
+   "title": "Specifying Software",
+   "description": "Saying exactly what a program must do before proving that it does it: why testing alone cannot give guarantees and where industry uses formal methods (TLA+ at AWS, the seL4 kernel, the CompCert compiler), propositional and predicate logic as a specification language with quantifiers over arrays, preconditions, postconditions and contracts, invariants of data structures, and how to write specifications that are neither too weak nor too strong.",
+   "difficulty": "advanced",
+   "topics": [
+    "Why Formal Methods",
+    "Logic for Specifications",
+    "Preconditions, Postconditions and Contracts",
+    "Data Structure Invariants",
+    "Writing Good Specifications"
+   ],
+   "es": {
+    "title": "Especificar software",
+    "description": "Decir con exactitud qué debe hacer un programa antes de demostrar que lo hace: por qué las pruebas por sí solas no dan garantías y dónde usa la industria los métodos formales (TLA+ en AWS, el núcleo seL4, el compilador CompCert), la lógica proposicional y de predicados como lenguaje de especificación con cuantificadores sobre arreglos, precondiciones, poscondiciones y contratos, invariantes de estructuras de datos, y cómo escribir especificaciones que no sean ni demasiado débiles ni demasiado fuertes."
+   }
+  },
+  {
+   "id": "fm-hoare",
+   "title": "Program Verification with Hoare Logic",
+   "description": "Proving small imperative programs correct by hand: Hoare triples and the rules for assignment, sequence, conditionals and consequence, weakest preconditions calculated backwards step by step, loops proved with invariants (and how to find them), total correctness with variants, and verified array algorithms (maximum, linear search, a bubble-sort pass), ending with the same proofs written as Dafny annotations.",
+   "difficulty": "advanced",
+   "topics": [
+    "Hoare Triples and Proof Rules",
+    "Weakest Preconditions",
+    "Loop Invariants",
+    "Total Correctness and Variants",
+    "Verifying Array Algorithms"
+   ],
+   "es": {
+    "title": "Verificación de programas con lógica de Hoare",
+    "description": "Demostrar a mano que programas imperativos pequeños son correctos: triples de Hoare y las reglas de asignación, secuencia, condicionales y consecuencia, precondiciones más débiles calculadas hacia atrás paso a paso, ciclos demostrados con invariantes (y cómo encontrarlos), corrección total con variantes, y algoritmos sobre arreglos verificados (máximo, búsqueda lineal, una pasada de burbuja), terminando con las mismas demostraciones escritas como anotaciones de Dafny."
+   }
+  },
+  {
+   "id": "fm-model-checking",
+   "title": "Model Checking",
+   "description": "Checking every reachable state of a system automatically: transition systems and state spaces (and why they explode), linear temporal logic on traces (always, eventually, until, next), CTL and branching time (EX, AF, EG, AG EF), the explicit-state labelling algorithm with counterexamples, and modelling concurrent protocols, with Peterson's mutual exclusion checked for safety and liveness and specifications in TLA+ style.",
+   "difficulty": "advanced",
+   "topics": [
+    "Transition Systems and State Spaces",
+    "Linear Temporal Logic",
+    "CTL and Branching Time",
+    "Explicit-State Model Checking",
+    "Modelling Concurrent Protocols"
+   ],
+   "es": {
+    "title": "Verificación de modelos",
+    "description": "Revisar automáticamente cada estado alcanzable de un sistema: sistemas de transición y espacios de estados (y por qué explotan), lógica temporal lineal sobre trazas (siempre, eventualmente, hasta, siguiente), CTL y tiempo ramificado (EX, AF, EG, AG EF), el algoritmo de etiquetado de estados explícitos con contraejemplos, y el modelado de protocolos concurrentes, con la exclusión mutua de Peterson revisada en seguridad y vivacidad y especificaciones al estilo de TLA+."
+   }
+  },
+  {
+   "id": "fm-solvers",
+   "title": "SAT, SMT and Automated Reasoning",
+   "description": "The engines underneath modern verification tools: SAT and CNF encodings with the Tseitin transformation, DPLL and CDCL (unit propagation, conflict analysis and clause learning traced by hand), SMT solvers and their theories (linear arithmetic, bit-vectors with an overflow found, arrays), bounded model checking and symbolic execution with path conditions, and the limits of automation: Rice's theorem, abstraction and false alarms, and where formal methods pay off compared with testing.",
+   "difficulty": "advanced",
+   "topics": [
+    "SAT and CNF",
+    "DPLL and CDCL",
+    "SMT and Theories",
+    "Bounded Model Checking and Symbolic Execution",
+    "Testing, Proving and the Limits"
+   ],
+   "es": {
+    "title": "SAT, SMT y razonamiento automático",
+    "description": "Los motores debajo de las herramientas de verificación modernas: SAT y codificaciones en CNF con la transformación de Tseitin, DPLL y CDCL (propagación unitaria, análisis de conflictos y aprendizaje de cláusulas trazados a mano), solucionadores SMT y sus teorías (aritmética lineal, vectores de bits con un desbordamiento encontrado, arreglos), verificación de modelos acotada y ejecución simbólica con condiciones de camino, y los límites de la automatización: el teorema de Rice, la abstracción y las falsas alarmas, y dónde rinden los métodos formales frente a las pruebas."
    }
   }
  ]

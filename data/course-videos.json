@@ -339,6 +339,12 @@
    "type": "playlist",
    "title": "Advanced Information Retrieval 2021 - TU Wien",
    "channel": "Sebastian Hofstätter"
+  },
+  "formal-methods": {
+   "id": "PLWAv2Etpa7AOAwkreYImYt0gIpOdWQevD",
+   "type": "playlist",
+   "title": "Leslie Lamport's The TLA+ Video Course",
+   "channel": "TLA+ Video Course"
   }
  },
  "modules": {
@@ -10169,6 +10175,142 @@
      "type": "video",
      "title": "HNSW for Vector Search Explained and Implemented with Faiss (Python)",
      "channel": "James Briggs"
+    }
+   }
+  },
+  "fm-specification": {
+   "topics": {
+    "Why Formal Methods": {
+     "id": "-4Yp3j_jk8Q",
+     "type": "video",
+     "title": "Leslie Lamport: Thinking Above the Code",
+     "channel": "Microsoft Research"
+    },
+    "Logic for Specifications": {
+     "id": "GJpezCUMOxA",
+     "type": "video",
+     "title": "Universal and Existential Quantifiers,  ∀ \"For All\" and ∃ \"There Exists\"",
+     "channel": "Dr. Trefor Bazett"
+    },
+    "Preconditions, Postconditions and Contracts": {
+     "id": "oLS_y842fMc",
+     "type": "video",
+     "title": "Basics of specification and verification: Lecture 0, Pre- and postconditions",
+     "channel": "Verification Corner"
+    },
+    "Data Structure Invariants": {
+     "id": "4Qyu8uBrRUs",
+     "type": "video",
+     "title": "Preconditions, Postconditions, Invariants: How They Help Write Robust Programs - Andrzej Krzemieński",
+     "channel": "CppNow"
+    },
+    "Writing Good Specifications": {
+     "id": "p54W-XOIEF8",
+     "type": "video",
+     "title": "Lamport TLA+ Course Lecture 1: Introduction to TLA+ (HD)",
+     "channel": "TLA+ Video Course"
+    }
+   }
+  },
+  "fm-hoare": {
+   "topics": {
+    "Hoare Triples and Proof Rules": {
+     "id": "t-Mj4ji3tCw",
+     "type": "video",
+     "title": "06 01 intro to hoare logic",
+     "channel": "COMP1600 Foundation of Computing"
+    },
+    "Weakest Preconditions": {
+     "id": "VjSaQ6Yk_1w",
+     "type": "video",
+     "title": "[HD] EECS4315 W23 - 2023-03-30 - Hoare Triple, Predicate Transformer, Weakest Precondition Rules",
+     "channel": "Jackie Wang"
+    },
+    "Loop Invariants": {
+     "id": "J0FGb6PyO_k",
+     "type": "video",
+     "title": "Basics of specification and verification: Lecture 1, loop invariants",
+     "channel": "Verification Corner"
+    },
+    "Total Correctness and Variants": {
+     "id": "kbJO-U9Wp-s",
+     "type": "video",
+     "title": "Loop termination",
+     "channel": "Verification Corner"
+    },
+    "Verifying Array Algorithms": {
+     "id": "-_tx3lk7yn4",
+     "type": "video",
+     "title": "Basics of specification and verification: Lecture 2, binary search",
+     "channel": "Verification Corner"
+    }
+   }
+  },
+  "fm-model-checking": {
+   "topics": {
+    "Transition Systems and State Spaces": {
+     "id": "4snwZl726c4",
+     "type": "video",
+     "title": "Lamport TLA+ Course Lecture 2: State Machines in TLA+ (HD)",
+     "channel": "TLA+ Video Course"
+    },
+    "Linear Temporal Logic": {
+     "id": "a9fo3dUly8A",
+     "type": "video",
+     "title": "Introduction to LTL. Part 1: Basic Intuition",
+     "channel": "Andrei Popescu"
+    },
+    "CTL and Branching Time": {
+     "id": "9RNjQn4mWJk",
+     "type": "video",
+     "title": "Lec 26: CTL Introduction",
+     "channel": "NPTEL IIT Guwahati"
+    },
+    "Explicit-State Model Checking": {
+     "id": "oqxIZ45v0Gs",
+     "type": "video",
+     "title": "Lec 30: CTL Model Checking Algorithms",
+     "channel": "NPTEL IIT Guwahati"
+    },
+    "Modelling Concurrent Protocols": {
+     "id": "_9B__0S21y8",
+     "type": "video",
+     "title": "\"Tackling Concurrency Bugs with TLA+\" by Hillel Wayne",
+     "channel": "Strange Loop Conference"
+    }
+   }
+  },
+  "fm-solvers": {
+   "topics": {
+    "SAT and CNF": {
+     "id": "I-HcMxPkhJI",
+     "type": "video",
+     "title": "Lecture 07-2 Tseitin's encoding",
+     "channel": "Automated Reasoning"
+    },
+    "DPLL and CDCL": {
+     "id": "YUqR-8rZ_gQ",
+     "type": "video",
+     "title": "Lecture 10-3 CDCL (Lecture 5 in CS433)",
+     "channel": "Automated Reasoning"
+    },
+    "SMT and Theories": {
+     "id": "TgAVIqraCHo",
+     "type": "video",
+     "title": "Programming Z3",
+     "channel": "Simons Institute for the Theory of Computing"
+    },
+    "Bounded Model Checking and Symbolic Execution": {
+     "id": "yRVZPvHYHzw",
+     "type": "video",
+     "title": "10. Symbolic Execution",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Testing, Proving and the Limits": {
+     "id": "HxP4wi4DhA0",
+     "type": "video",
+     "title": "Keynote Fifteen years of formal methods at AWS    Marc Brooker, Amazon AWS",
+     "channel": "TLA+ - The Temporal Logic of Actions"
     }
    }
   }

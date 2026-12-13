@@ -1600,6 +1600,30 @@ window.COURSE_CURRICULUM = {
           "ir-web"
         ]
       }
+    ],
+    "formal-methods": [
+      {
+        "id": "fm-proofs",
+        "title": {
+          "en": "Specifying and Proving Programs",
+          "es": "Especificar y demostrar programas"
+        },
+        "modules": [
+          "fm-specification",
+          "fm-hoare"
+        ]
+      },
+      {
+        "id": "fm-automation",
+        "title": {
+          "en": "Automated Verification",
+          "es": "Verificación automática"
+        },
+        "modules": [
+          "fm-model-checking",
+          "fm-solvers"
+        ]
+      }
     ]
   },
   "modules": {
@@ -81742,6 +81766,1428 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "RRF adds 1 / (k + rank) over the lists a document appears in and ignores raw scores, which live on incomparable scales. Appearing near the top of both lists beats topping only one, which is exactly the consensus behaviour hybrid search wants.",
             "es": "RRF suma 1 / (k + rango) sobre las listas en las que aparece un documento e ignora los puntajes crudos, que están en escalas incomparables. Aparecer arriba en ambas listas le gana a encabezar solo una, que es justo el comportamiento de consenso que busca la búsqueda híbrida."
+          }
+        }
+      ]
+    },
+    "fm-specification": {
+      "minutes": 110,
+      "prerequisites": [
+        "propositional-logic-proofs",
+        "discrete-induction-recursion"
+      ],
+      "whyItMatters": {
+        "en": "Software Engineering taught you to test; Discrete Math taught you to prove; Theory of Computation showed you that machines can be described exactly. Formal methods join the three: you write down precisely what a system must do and then check, by proof or by exhaustive search, that it does it for every input, not just the ones you tried. This module is the foundation for the rest of the course, because every proof, model check and solver query starts with a specification, and a wrong specification makes a correct proof worthless. Engineers at AWS, the seL4 and CompCert teams, chip designers and avionics teams use exactly these skills.",
+        "es": "Ingeniería de software te enseñó a probar; Matemáticas discretas, a demostrar; Teoría de la computación te mostró que las máquinas se pueden describir con exactitud. Los métodos formales unen las tres cosas: escribes con precisión qué debe hacer un sistema y luego revisas, con una demostración o con una búsqueda exhaustiva, que lo hace para toda entrada y no solo para las que probaste. Este módulo es la base del resto del curso, porque toda demostración, verificación de modelos y consulta a un solucionador empieza con una especificación, y una especificación equivocada vuelve inútil una demostración correcta. Los ingenieros de AWS, los equipos de seL4 y CompCert, quienes diseñan chips y los equipos de aviónica usan exactamente estas habilidades."
+      },
+      "objectives": {
+        "en": [
+          "Explain with numbers why testing cannot cover the input space, and describe accurately how AWS, seL4 and CompCert use formal methods.",
+          "Write and evaluate predicate-logic formulas over arrays, using ∀ with → and ∃ with ∧, and negate them to find counterexamples.",
+          "Specify functions with preconditions and postconditions (including old()) and reason about calls using only the contract.",
+          "State a representation invariant and abstraction for a data structure and prove that each operation preserves the invariant.",
+          "Judge a specification as too weak or too strong by counting what it allows on concrete inputs, and repair it."
+        ],
+        "es": [
+          "Explicar con números por qué las pruebas no pueden cubrir el espacio de entradas, y describir con precisión cómo usan los métodos formales AWS, seL4 y CompCert.",
+          "Escribir y evaluar fórmulas de lógica de predicados sobre arreglos, usando ∀ con → y ∃ con ∧, y negarlas para encontrar contraejemplos.",
+          "Especificar funciones con precondiciones y poscondiciones (incluido old()) y razonar sobre llamadas usando solo el contrato.",
+          "Enunciar el invariante de representación y la abstracción de una estructura de datos y demostrar que cada operación preserva el invariante.",
+          "Juzgar si una especificación es demasiado débil o demasiado fuerte contando lo que permite con entradas concretas, y corregirla."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Propositional logic, quantifiers and their negation from Discrete Math (Logic and Proofs)",
+          "Induction from Discrete Math (Induction and Recursion)",
+          "Testing practice and interfaces from Software Engineering"
+        ],
+        "es": [
+          "Lógica proposicional, cuantificadores y su negación de Matemáticas discretas (Lógica y demostraciones)",
+          "Inducción de Matemáticas discretas (Inducción y recursión)",
+          "Práctica de pruebas e interfaces de Ingeniería de software"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Two 32-bit inputs already give 2⁶⁴ cases (about 584 years at 10⁹ tests per second): tests sample, proofs and model checks cover everything relative to a spec.",
+          "Universal claims have the shape ∀i. range → property; existential claims have the shape ∃i. range ∧ property; ∀ over an empty range is true and ∃ is false.",
+          "A contract is requires (the caller's duty) plus ensures (the callee's promise); old() names the state before the call; a replacement may weaken requires and strengthen ensures.",
+          "A data structure is correct relative to an invariant that the constructor establishes and every operation preserves, together with an abstraction saying what the fields mean.",
+          "A spec that is too weak lets wrong code verify; one that is too strong rejects good code. Count the outputs it allows on a concrete input."
+        ],
+        "es": [
+          "Dos entradas de 32 bits ya dan 2⁶⁴ casos (unos 584 años a 10⁹ pruebas por segundo): las pruebas muestrean, las demostraciones y la verificación de modelos lo cubren todo respecto de una especificación.",
+          "Las afirmaciones universales tienen la forma ∀i. rango → propiedad; las existenciales, ∃i. rango ∧ propiedad; ∀ sobre un rango vacío es verdadero y ∃ es falso.",
+          "Un contrato es requires (el deber de quien llama) más ensures (la promesa de quien es llamado); old() nombra el estado antes de la llamada; un reemplazo puede debilitar requires y fortalecer ensures.",
+          "Una estructura de datos es correcta respecto de un invariante que el constructor establece y cada operación preserva, junto con una abstracción que dice qué significan los campos.",
+          "Una especificación demasiado débil deja que el código incorrecto se verifique; una demasiado fuerte rechaza código bueno. Cuenta las salidas que permite con una entrada concreta."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing ∀i. (0 ≤ i < n ∧ P(i)) or ∃i. (0 ≤ i < n → P(i)): the first is always false, the second is trivially true.",
+          "Reading a[r] in a postcondition without first requiring 0 ≤ r < n, so the spec talks about memory outside the array.",
+          "Writing balance = balance − amt instead of balance = old(balance) − amt, which no implementation can satisfy.",
+          "Specifying sort as \"the output is sorted\", which the function returning an empty array satisfies."
+        ],
+        "es": [
+          "Escribir ∀i. (0 ≤ i < n ∧ P(i)) o ∃i. (0 ≤ i < n → P(i)): la primera siempre es falsa y la segunda es trivialmente verdadera.",
+          "Leer a[r] en una poscondición sin exigir antes 0 ≤ r < n, de modo que la especificación habla de memoria fuera del arreglo.",
+          "Escribir balance = balance − amt en lugar de balance = old(balance) − amt, que ninguna implementación puede cumplir.",
+          "Especificar el ordenamiento como \"la salida está ordenada\", lo que cumple la función que devuelve un arreglo vacío."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Write predicate-logic formulas for: \"a has no duplicates\", \"every even index holds an even value\", \"b is a rotation of a\", and \"x occurs exactly once in a\". Evaluate each on a = 4 1 4 2.",
+          "Proof writing: prove that ∀i. 0 ≤ i < n − 1 → a[i] ≤ a[i+1] implies ∀i, j. 0 ≤ i < j < n → a[i] ≤ a[j], by induction on j − i.",
+          "Write requires and ensures for: integer division (q, r) of n by d, removing the first occurrence of x from a list, and a function that returns the index of the maximum. Then list two silly implementations each spec would wrongly accept if you dropped one clause.",
+          "Proof writing: for a stack stored in an array with a field top, state the invariant, give push and pop with preconditions, and prove that each operation preserves the invariant.",
+          "Take a specification you wrote for a past assignment and classify each clause as necessary, too weak or overspecified; rewrite it and explain one bug the new version would catch."
+        ],
+        "es": [
+          "Escribe fórmulas de lógica de predicados para: \"a no tiene repetidos\", \"todo índice par guarda un valor par\", \"b es una rotación de a\" y \"x aparece exactamente una vez en a\". Evalúa cada una con a = 4 1 4 2.",
+          "Redacción de demostraciones: demuestra que ∀i. 0 ≤ i < n − 1 → a[i] ≤ a[i+1] implica ∀i, j. 0 ≤ i < j < n → a[i] ≤ a[j], por inducción sobre j − i.",
+          "Escribe requires y ensures para: la división entera (q, r) de n entre d, quitar la primera aparición de x de una lista y una función que devuelve el índice del máximo. Luego enumera dos implementaciones absurdas que cada especificación aceptaría por error si quitaras una cláusula.",
+          "Redacción de demostraciones: para una pila guardada en un arreglo con un campo top, enuncia el invariante, da push y pop con sus precondiciones y demuestra que cada operación preserva el invariante.",
+          "Toma una especificación que hayas escrito para una tarea anterior y clasifica cada cláusula como necesaria, demasiado débil o sobreespecificada; reescríbela y explica un error que la nueva versión atraparía."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does ∃i. (0 ≤ i < n → a[i] = x) not express \"x occurs in a\"?",
+          "In the contract for Isqrt, which clauses are the caller's responsibility and which are the callee's, and what may the callee do when the caller breaks its part?",
+          "What two things must you prove to show that a data-structure operation preserves its invariant, and where does the operation's precondition get used?",
+          "How do you tell, on a concrete input, whether a specification is too weak?"
+        ],
+        "es": [
+          "¿Por qué ∃i. (0 ≤ i < n → a[i] = x) no expresa \"x aparece en a\"?",
+          "En el contrato de Isqrt, ¿qué cláusulas son responsabilidad de quien llama y cuáles de quien es llamado, y qué puede hacer quien es llamado cuando quien llama incumple su parte?",
+          "¿Qué dos cosas debes demostrar para mostrar que una operación de una estructura de datos preserva su invariante, y dónde se usa la precondición de la operación?",
+          "¿Cómo saber, con una entrada concreta, si una especificación es demasiado débil?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Why Formal Methods",
+            "es": "Por qué métodos formales"
+          },
+          "definition": {
+            "en": "Formal methods are mathematically based techniques for specifying systems and checking them against the specification for every behaviour, by proof or exhaustive exploration, rather than sampling behaviours with tests.",
+            "es": "Los métodos formales son técnicas con base matemática para especificar sistemas y revisarlos contra la especificación en todo comportamiento, con demostraciones o exploración exhaustiva, en lugar de muestrear comportamientos con pruebas."
+          }
+        },
+        {
+          "term": {
+            "en": "Logic for Specifications",
+            "es": "Lógica para especificaciones"
+          },
+          "definition": {
+            "en": "Propositional connectives and quantifiers used to state properties of program data, with bound variables ranging over indices: ∀i. range → property and ∃i. range ∧ property.",
+            "es": "Conectivos proposicionales y cuantificadores usados para enunciar propiedades de los datos de un programa, con variables ligadas que recorren índices: ∀i. rango → propiedad y ∃i. rango ∧ propiedad."
+          }
+        },
+        {
+          "term": {
+            "en": "Preconditions, Postconditions and Contracts",
+            "es": "Precondiciones, poscondiciones y contratos"
+          },
+          "definition": {
+            "en": "A contract pairs a precondition the caller must establish with a postcondition the callee guarantees whenever the precondition held on entry; old(e) refers to the value of e at entry.",
+            "es": "Un contrato junta una precondición que quien llama debe establecer con una poscondición que quien es llamado garantiza siempre que la precondición se cumplió al entrar; old(e) se refiere al valor de e al entrar."
+          }
+        },
+        {
+          "term": {
+            "en": "Data Structure Invariants",
+            "es": "Invariantes de estructuras de datos"
+          },
+          "definition": {
+            "en": "A representation invariant is a condition on a data structure's fields that the constructor establishes and every public operation preserves; an abstraction function maps each legal state to the abstract value it represents.",
+            "es": "Un invariante de representación es una condición sobre los campos de una estructura de datos que el constructor establece y que toda operación pública preserva; una función de abstracción asigna a cada estado legal el valor abstracto que representa."
+          }
+        },
+        {
+          "term": {
+            "en": "Writing Good Specifications",
+            "es": "Escribir buenas especificaciones"
+          },
+          "definition": {
+            "en": "A good specification allows every acceptable behaviour and nothing else: an underspecified one admits wrong implementations, an overspecified one constrains how rather than what and rejects correct ones.",
+            "es": "Una buena especificación permite todo comportamiento aceptable y nada más: una subespecificada admite implementaciones incorrectas y una sobreespecificada restringe el cómo en lugar del qué y rechaza implementaciones correctas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Leslie Lamport, The TLA+ Home Page: the language, the tools and learning material",
+            "es": "Leslie Lamport, página de TLA+: el lenguaje, las herramientas y material para aprender (en inglés)"
+          },
+          "url": "https://lamport.azurewebsites.net/tla/tla.html"
+        },
+        {
+          "label": {
+            "en": "Newcombe et al., Use of Formal Methods at Amazon Web Services (technical report)",
+            "es": "Newcombe et al., Use of Formal Methods at Amazon Web Services (reporte técnico, en inglés)"
+          },
+          "url": "https://lamport.azurewebsites.net/tla/formal-methods-amazon.pdf"
+        },
+        {
+          "label": {
+            "en": "The seL4 microkernel: the verified kernel, its proofs and publications",
+            "es": "El micronúcleo seL4: el núcleo verificado, sus demostraciones y publicaciones (en inglés)"
+          },
+          "url": "https://sel4.systems/"
+        },
+        {
+          "label": {
+            "en": "Alloy: the language and the Analyzer for lightweight modelling",
+            "es": "Alloy: el lenguaje y el Analyzer para modelado ligero (en inglés)"
+          },
+          "url": "https://alloytools.org/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which formula says \"every element of a (length n) is positive\"?",
+            "es": "¿Qué fórmula dice \"todo elemento de a (de longitud n) es positivo\"?"
+          },
+          "options": {
+            "en": [
+              "∀i. 0 ≤ i < n → a[i] > 0",
+              "∀i. 0 ≤ i < n ∧ a[i] > 0",
+              "∃i. 0 ≤ i < n ∧ a[i] > 0",
+              "∃i. 0 ≤ i < n → a[i] > 0"
+            ],
+            "es": [
+              "∀i. 0 ≤ i < n → a[i] > 0",
+              "∀i. 0 ≤ i < n ∧ a[i] > 0",
+              "∃i. 0 ≤ i < n ∧ a[i] > 0",
+              "∃i. 0 ≤ i < n → a[i] > 0"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Universal claims use →. With ∧, an index such as i = −1 makes the body false, so the formula is false for every array.",
+            "es": "Las afirmaciones universales usan →. Con ∧, un índice como i = −1 vuelve falso el cuerpo, así que la fórmula es falsa para todo arreglo."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the negation of ∀i. 0 ≤ i < n → a[i] ≤ m?",
+            "es": "¿Cuál es la negación de ∀i. 0 ≤ i < n → a[i] ≤ m?"
+          },
+          "options": {
+            "en": [
+              "∃i. 0 ≤ i < n ∧ a[i] > m",
+              "∀i. 0 ≤ i < n → a[i] > m",
+              "∃i. 0 ≤ i < n → a[i] > m",
+              "∃i. i < 0 ∨ i ≥ n"
+            ],
+            "es": [
+              "∃i. 0 ≤ i < n ∧ a[i] > m",
+              "∀i. 0 ≤ i < n → a[i] > m",
+              "∃i. 0 ≤ i < n → a[i] > m",
+              "∃i. i < 0 ∨ i ≥ n"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "¬∀ becomes ∃, and ¬(P → Q) is P ∧ ¬Q: some valid index holds a value above m.",
+            "es": "¬∀ se vuelve ∃, y ¬(P → Q) es P ∧ ¬Q: algún índice válido guarda un valor mayor que m."
+          }
+        },
+        {
+          "question": {
+            "en": "A caller invokes a method whose precondition is false. What does the contract guarantee?",
+            "es": "Quien llama invoca un método cuya precondición es falsa. ¿Qué garantiza el contrato?"
+          },
+          "options": {
+            "en": [
+              "Nothing: the callee may do anything, so the bug is the caller's",
+              "The postcondition still holds",
+              "The method throws an exception",
+              "The method returns a default value"
+            ],
+            "es": [
+              "Nada: quien es llamado puede hacer cualquier cosa, así que el error es de quien llama",
+              "La poscondición se sigue cumpliendo",
+              "El método lanza una excepción",
+              "El método devuelve un valor por defecto"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A contract promises the postcondition only when the precondition held on entry. Defensive checks are an implementation choice, not part of the contract.",
+            "es": "Un contrato promete la poscondición solo cuando la precondición se cumplió al entrar. Las revisiones defensivas son una decisión de implementación, no parte del contrato."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the postcondition balance == balance − amt (with requires 0 < amt) make the method impossible to implement?",
+            "es": "¿Por qué la poscondición balance == balance − amt (con requires 0 < amt) hace imposible implementar el método?"
+          },
+          "options": {
+            "en": [
+              "Both sides refer to the final balance, so it forces amt = 0, contradicting 0 < amt",
+              "Dafny does not allow subtraction in postconditions",
+              "It is fine; it means the balance decreases",
+              "Postconditions cannot mention fields"
+            ],
+            "es": [
+              "Ambos lados se refieren al saldo final, así que obliga a amt = 0, lo que contradice 0 < amt",
+              "Dafny no permite restas en las poscondiciones",
+              "Está bien; significa que el saldo disminuye",
+              "Las poscondiciones no pueden mencionar campos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Without old(), both occurrences of balance mean the value after the call. The intended spec is balance == old(balance) − amt.",
+            "es": "Sin old(), ambas apariciones de balance significan el valor después de la llamada. La especificación buscada es balance == old(balance) − amt."
+          }
+        },
+        {
+          "question": {
+            "en": "For a circular buffer with Inv ≡ 0 ≤ head < N ∧ 0 ≤ count ≤ N, which precondition does Enqueue need to preserve Inv?",
+            "es": "Para un búfer circular con Inv ≡ 0 ≤ head < N ∧ 0 ≤ count ≤ N, ¿qué precondición necesita Enqueue para preservar Inv?"
+          },
+          "options": {
+            "en": [
+              "count < N",
+              "count > 0",
+              "head = 0",
+              "None: Inv is preserved anyway"
+            ],
+            "es": [
+              "count < N",
+              "count > 0",
+              "head = 0",
+              "Ninguna: Inv se preserva de todos modos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Enqueue increments count; count + 1 ≤ N holds only if count < N before the call.",
+            "es": "Enqueue incrementa count; count + 1 ≤ N solo vale si count < N antes de la llamada."
+          }
+        },
+        {
+          "question": {
+            "en": "For input 3 1 2, how many outputs does \"Sorted(b) ∧ |b| = |a|\" allow over values {1, 2, 3}?",
+            "es": "Para la entrada 3 1 2, ¿cuántas salidas permite \"Ordenado(b) ∧ |b| = |a|\" con valores en {1, 2, 3}?"
+          },
+          "options": {
+            "en": [
+              "10",
+              "1",
+              "6",
+              "27"
+            ],
+            "es": [
+              "10",
+              "1",
+              "6",
+              "27"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Non-decreasing sequences of length 3 over 3 values: C(5, 3) = 10. Adding \"b is a permutation of a\" leaves only 1 2 3.",
+            "es": "Sucesiones no decrecientes de longitud 3 sobre 3 valores: C(5, 3) = 10. Agregar \"b es una permutación de a\" deja solo 1 2 3."
+          }
+        },
+        {
+          "question": {
+            "en": "Which statement about formal methods in industry is accurate?",
+            "es": "¿Qué afirmación sobre los métodos formales en la industria es precisa?"
+          },
+          "options": {
+            "en": [
+              "AWS engineers model-check TLA+ specifications of designs such as DynamoDB; seL4 has a machine-checked proof that its C code meets its specification",
+              "AWS proves all of its production code correct in Coq",
+              "seL4 was verified by exhaustive testing",
+              "CompCert is a model checker for C programs"
+            ],
+            "es": [
+              "Los ingenieros de AWS verifican con un verificador de modelos especificaciones en TLA+ de diseños como DynamoDB; seL4 tiene una demostración revisada por máquina de que su código C cumple su especificación",
+              "AWS demuestra en Coq que todo su código de producción es correcto",
+              "seL4 se verificó con pruebas exhaustivas",
+              "CompCert es un verificador de modelos para programas en C"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "AWS uses TLA+ and TLC on designs, not proofs of all code; seL4's proof is in Isabelle/HOL; CompCert is a C compiler proved correct in Coq.",
+            "es": "AWS usa TLA+ y TLC sobre diseños, no demostraciones de todo su código; la demostración de seL4 está en Isabelle/HOL; CompCert es un compilador de C demostrado correcto en Coq."
+          }
+        }
+      ]
+    },
+    "fm-hoare": {
+      "minutes": 125,
+      "prerequisites": [
+        "fm-specification"
+      ],
+      "whyItMatters": {
+        "en": "Hoare logic is the mathematics behind every program verifier: Dafny, Frama-C, SPARK, VeriFast and the verification-condition generators inside industrial tools all turn annotated code into Hoare-style proof obligations. Learning to do it by hand teaches you to read a loop and see its invariant, which also makes you better at writing and reviewing ordinary code, because most off-by-one errors are broken invariants. This module takes the contracts of the previous one and proves that real code meets them, including that the code terminates.",
+        "es": "La lógica de Hoare es la matemática detrás de todo verificador de programas: Dafny, Frama-C, SPARK, VeriFast y los generadores de condiciones de verificación dentro de herramientas industriales convierten código anotado en obligaciones de prueba al estilo de Hoare. Aprender a hacerlo a mano te enseña a leer un ciclo y ver su invariante, lo que también te hace mejor para escribir y revisar código común, porque la mayoría de los errores por uno son invariantes rotos. Este módulo toma los contratos del anterior y demuestra que código real los cumple, incluido que el código termina."
+      },
+      "objectives": {
+        "en": [
+          "Apply the assignment, sequence, conditional and consequence rules to prove or refute Hoare triples.",
+          "Calculate weakest preconditions for assignments, sequences and conditionals and simplify them to a canonical form.",
+          "Find loop invariants by tabulating states and generalising the postcondition, and check initialisation, preservation and exit.",
+          "Prove termination with a variant that is bounded below and strictly decreases on every path through the loop body.",
+          "Verify array algorithms (maximum, linear search, a bubble pass) and express the proof as Dafny invariants and decreases clauses."
+        ],
+        "es": [
+          "Aplicar las reglas de asignación, secuencia, condicional y consecuencia para demostrar o refutar triples de Hoare.",
+          "Calcular precondiciones más débiles para asignaciones, secuencias y condicionales y simplificarlas a una forma canónica.",
+          "Encontrar invariantes de ciclo tabulando estados y generalizando la poscondición, y revisar inicialización, preservación y salida.",
+          "Demostrar la terminación con una variante acotada inferiormente que decrece estrictamente en todo camino del cuerpo del ciclo.",
+          "Verificar algoritmos sobre arreglos (máximo, búsqueda lineal, una pasada de burbuja) y expresar la demostración como invariantes y cláusulas decreases de Dafny."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Contracts and quantified specifications from Specifying Software",
+          "Induction from Discrete Math (a loop-invariant proof is induction on iterations)",
+          "Reading simple imperative code with while loops and arrays"
+        ],
+        "es": [
+          "Contratos y especificaciones cuantificadas de Especificar software",
+          "Inducción de Matemáticas discretas (una demostración con invariante es inducción sobre las iteraciones)",
+          "Leer código imperativo sencillo con ciclos while y arreglos"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The assignment axiom {Q[E/x]} x := E {Q} works backwards; sequences compose, conditionals add the test to each branch, consequence strengthens pre and weakens post.",
+          "{P} S {Q} holds exactly when P → wp(S, Q); wp is computed right to left from the program text and should be simplified to a canonical form.",
+          "A loop invariant is usually the postcondition generalised to the processed part, plus the range of the loop counter; check initialisation, preservation and exit.",
+          "Total correctness needs a variant: an integer bounded below that decreases on every iteration, on every path of the body.",
+          "Verifiers like Dafny need exactly the invariants and variants you would write on paper; a postcondition failure usually means the invariant is too weak."
+        ],
+        "es": [
+          "El axioma de asignación {Q[E/x]} x := E {Q} funciona hacia atrás; las secuencias se componen, los condicionales agregan la condición a cada rama y la consecuencia fortalece la pre y debilita la pos.",
+          "{P} S {Q} vale exactamente cuando P → wp(S, Q); wp se calcula de derecha a izquierda a partir del texto del programa y conviene simplificarla a una forma canónica.",
+          "Un invariante de ciclo suele ser la poscondición generalizada a la parte procesada, más el rango del contador; revisa inicialización, preservación y salida.",
+          "La corrección total necesita una variante: un entero acotado inferiormente que decrece en cada iteración, en todo camino del cuerpo.",
+          "Los verificadores como Dafny necesitan exactamente los invariantes y variantes que escribirías en papel; una falla en la poscondición suele significar que el invariante es demasiado débil."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Applying the assignment rule forwards, which gives wrong preconditions as soon as the right-hand side mentions the assigned variable.",
+          "Computing wp of a sequence left to right instead of pushing the postcondition back through the last statement first.",
+          "Leaving the counter bound (i ≤ n) out of the invariant, so the exit condition only gives i ≥ n and the postcondition does not follow.",
+          "Choosing a variant that decreases on one branch but not the other, or one that can decrease forever because nothing bounds it below."
+        ],
+        "es": [
+          "Aplicar la regla de asignación hacia adelante, lo que da precondiciones equivocadas en cuanto el lado derecho menciona la variable asignada.",
+          "Calcular la wp de una secuencia de izquierda a derecha en lugar de empujar primero la poscondición hacia atrás a través de la última instrucción.",
+          "Dejar fuera del invariante la cota del contador (i ≤ n), de modo que la condición de salida solo da i ≥ n y la poscondición no se sigue.",
+          "Elegir una variante que decrece en una rama pero no en la otra, o una que puede decrecer para siempre porque nada la acota por abajo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Compute and simplify: wp(x := x − 3; y := x·2, y ≥ 4), wp(if x ≥ 0 then y := x else y := −x, y < 5), and wp(x := x + y; y := x − y, x > y).",
+          "Proof writing: give a full proof outline for a loop computing p = 2ⁿ by repeated doubling, stating the invariant and the variant and checking all obligations.",
+          "Proof writing: prove the linear-search loop correct, including the case where x is absent, and give its variant.",
+          "Find invariants for: computing the product x·y by repeated addition, counting the zeros of an array, and reversing an array in place with two indices.",
+          "Write the integer-division program in Dafny syntax with invariant and decreases clauses; then remove one clause at a time and predict, from the proof, which obligation Dafny would report."
+        ],
+        "es": [
+          "Calcula y simplifica: wp(x := x − 3; y := x·2, y ≥ 4), wp(if x ≥ 0 then y := x else y := −x, y < 5) y wp(x := x + y; y := x − y, x > y).",
+          "Redacción de demostraciones: da un esquema de demostración completo para un ciclo que calcula p = 2ⁿ duplicando, enunciando el invariante y la variante y revisando todas las obligaciones.",
+          "Redacción de demostraciones: demuestra que el ciclo de búsqueda lineal es correcto, incluido el caso en que x no está, y da su variante.",
+          "Encuentra invariantes para: calcular el producto x·y sumando repetidamente, contar los ceros de un arreglo e invertir un arreglo en sitio con dos índices.",
+          "Escribe el programa de división entera con sintaxis de Dafny con cláusulas invariant y decreases; luego quita una cláusula a la vez y predice, a partir de la demostración, qué obligación reportaría Dafny."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is the assignment axiom stated as {Q[E/x]} x := E {Q} and not forwards from the precondition?",
+          "What single implication do you check to prove {P} S {Q} once you know wp(S, Q)?",
+          "Why does the summation invariant need 0 ≤ i ≤ n in addition to s = i(i+1)/2?",
+          "Why is a + b a valid variant for subtraction-based Euclid while a alone is not?"
+        ],
+        "es": [
+          "¿Por qué el axioma de asignación se enuncia como {Q[E/x]} x := E {Q} y no hacia adelante desde la precondición?",
+          "¿Qué única implicación revisas para demostrar {P} S {Q} una vez que conoces wp(S, Q)?",
+          "¿Por qué el invariante de la suma necesita 0 ≤ i ≤ n además de s = i(i+1)/2?",
+          "¿Por qué a + b es una variante válida para Euclides por restas y a sola no lo es?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Hoare Triples and Proof Rules",
+            "es": "Triples de Hoare y reglas de prueba"
+          },
+          "definition": {
+            "en": "{P} S {Q} asserts that if S starts in a state satisfying P and terminates, it ends in a state satisfying Q; one rule per statement form (assignment, sequence, conditional, while) plus consequence derives such triples.",
+            "es": "{P} S {Q} afirma que si S empieza en un estado que cumple P y termina, acaba en un estado que cumple Q; una regla por forma de instrucción (asignación, secuencia, condicional, while) más la consecuencia derivan esos triples."
+          }
+        },
+        {
+          "term": {
+            "en": "Weakest Preconditions",
+            "es": "Precondiciones más débiles"
+          },
+          "definition": {
+            "en": "wp(S, Q) is the weakest condition on the initial state guaranteeing that S terminates in a state satisfying Q; {P} S {Q} holds (for loop-free S) exactly when P → wp(S, Q).",
+            "es": "wp(S, Q) es la condición más débil sobre el estado inicial que garantiza que S termina en un estado que cumple Q; {P} S {Q} vale (para S sin ciclos) exactamente cuando P → wp(S, Q)."
+          }
+        },
+        {
+          "term": {
+            "en": "Loop Invariants",
+            "es": "Invariantes de ciclo"
+          },
+          "definition": {
+            "en": "An assertion I that holds before the loop and is preserved by the body when the loop test is true, so I together with the negated test holds on exit.",
+            "es": "Una aserción I que vale antes del ciclo y que el cuerpo preserva cuando la condición del ciclo es verdadera, de modo que I junto con la condición negada vale a la salida."
+          }
+        },
+        {
+          "term": {
+            "en": "Total Correctness and Variants",
+            "es": "Corrección total y variantes"
+          },
+          "definition": {
+            "en": "Total correctness is partial correctness plus termination; a variant is an integer expression bounded below while the loop runs that strictly decreases on every iteration.",
+            "es": "La corrección total es corrección parcial más terminación; una variante es una expresión entera acotada inferiormente mientras el ciclo corre que decrece estrictamente en cada iteración."
+          }
+        },
+        {
+          "term": {
+            "en": "Verifying Array Algorithms",
+            "es": "Verificación de algoritmos sobre arreglos"
+          },
+          "definition": {
+            "en": "Proving loops over arrays by invariants that restrict a quantified postcondition to the processed prefix, often with a permutation clause, as written in Dafny with invariant and decreases annotations.",
+            "es": "Demostrar ciclos sobre arreglos con invariantes que restringen una poscondición cuantificada al prefijo procesado, muchas veces con una cláusula de permutación, como se escribe en Dafny con anotaciones invariant y decreases."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Software Foundations vol. 2, Programming Language Foundations: Hoare Logic, Part I",
+            "es": "Software Foundations vol. 2, Programming Language Foundations: Hoare Logic, parte I (en inglés)"
+          },
+          "url": "https://softwarefoundations.cis.upenn.edu/plf-current/Hoare.html"
+        },
+        {
+          "label": {
+            "en": "Software Foundations vol. 2: Hoare Logic, Part II (decorated programs, finding invariants, weakest preconditions)",
+            "es": "Software Foundations vol. 2: Hoare Logic, parte II (programas decorados, encontrar invariantes, precondiciones más débiles; en inglés)"
+          },
+          "url": "https://softwarefoundations.cis.upenn.edu/plf-current/Hoare2.html"
+        },
+        {
+          "label": {
+            "en": "Dafny: getting started guide (methods, contracts, loop invariants, termination)",
+            "es": "Dafny: guía de inicio (métodos, contratos, invariantes de ciclo, terminación; en inglés)"
+          },
+          "url": "https://dafny.org/latest/OnlineTutorial/guide"
+        },
+        {
+          "label": {
+            "en": "E. W. Dijkstra, EWD472: Guarded commands, nondeterminacy and formal derivation of programs (weakest preconditions)",
+            "es": "E. W. Dijkstra, EWD472: Guarded commands, nondeterminacy and formal derivation of programs (precondiciones más débiles; en inglés)"
+          },
+          "url": "https://www.cs.utexas.edu/~EWD/ewd04xx/EWD472.PDF"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What is wp(x := x + 2, x > 5)?",
+            "es": "¿Cuánto vale wp(x := x + 2, x > 5)?"
+          },
+          "options": {
+            "en": [
+              "x > 3",
+              "x > 7",
+              "x > 5",
+              "x + 2 > 7"
+            ],
+            "es": [
+              "x > 3",
+              "x > 7",
+              "x > 5",
+              "x + 2 > 7"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Substitute x + 2 for x in the postcondition: x + 2 > 5, which simplifies to x > 3.",
+            "es": "Sustituye x + 2 por x en la poscondición: x + 2 > 5, que se simplifica a x > 3."
+          }
+        },
+        {
+          "question": {
+            "en": "Is {x > 0} x := x − 1 {x ≥ 0} valid?",
+            "es": "¿Es válido {x > 0} x := x − 1 {x ≥ 0}?"
+          },
+          "options": {
+            "en": [
+              "Yes: wp is x ≥ 1, which x > 0 implies over the integers",
+              "No: x = 1 gives 0",
+              "No: x = 0 is a counterexample",
+              "Only for even x"
+            ],
+            "es": [
+              "Sí: wp es x ≥ 1, que x > 0 implica en los enteros",
+              "No: x = 1 da 0",
+              "No: x = 0 es un contraejemplo",
+              "Solo para x par"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "wp(x := x − 1, x ≥ 0) = x − 1 ≥ 0 = x ≥ 1, and over the integers x > 0 is the same. x = 1 ends at 0, which satisfies x ≥ 0; x = 0 is excluded by the precondition.",
+            "es": "wp(x := x − 1, x ≥ 0) = x − 1 ≥ 0 = x ≥ 1, y en los enteros x > 0 es lo mismo. x = 1 termina en 0, que cumple x ≥ 0; x = 0 queda excluido por la precondición."
+          }
+        },
+        {
+          "question": {
+            "en": "Which rule lets you conclude {x > 10} S {x > 0} from {x > 4} S {x > 5}?",
+            "es": "¿Qué regla permite concluir {x > 10} S {x > 0} a partir de {x > 4} S {x > 5}?"
+          },
+          "options": {
+            "en": [
+              "Consequence",
+              "Sequence",
+              "Assignment",
+              "While"
+            ],
+            "es": [
+              "Consecuencia",
+              "Secuencia",
+              "Asignación",
+              "While"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Consequence strengthens the precondition (x > 10 → x > 4) and weakens the postcondition (x > 5 → x > 0).",
+            "es": "La consecuencia fortalece la precondición (x > 10 → x > 4) y debilita la poscondición (x > 5 → x > 0)."
+          }
+        },
+        {
+          "question": {
+            "en": "For \"i := 0; s := 0; while i < n do i := i+1; s := s+i\", which invariant proves s = n(n+1)/2?",
+            "es": "Para \"i := 0; s := 0; while i < n do i := i+1; s := s+i\", ¿qué invariante demuestra s = n(n+1)/2?"
+          },
+          "options": {
+            "en": [
+              "s = i(i+1)/2 ∧ 0 ≤ i ≤ n",
+              "s = i(i+1)/2",
+              "s ≥ 0",
+              "s = n(n+1)/2"
+            ],
+            "es": [
+              "s = i(i+1)/2 ∧ 0 ≤ i ≤ n",
+              "s = i(i+1)/2",
+              "s ≥ 0",
+              "s = n(n+1)/2"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Without i ≤ n the exit only gives i ≥ n; s ≥ 0 is too weak; s = n(n+1)/2 fails initialisation for n > 0.",
+            "es": "Sin i ≤ n la salida solo da i ≥ n; s ≥ 0 es demasiado débil; s = n(n+1)/2 falla en la inicialización para n > 0."
+          }
+        },
+        {
+          "question": {
+            "en": "What must a loop variant satisfy?",
+            "es": "¿Qué debe cumplir una variante de ciclo?"
+          },
+          "options": {
+            "en": [
+              "It is an integer bounded below while the loop runs and strictly decreases on every iteration",
+              "It is true before and after every iteration",
+              "It decreases on at least one path of the body",
+              "It equals zero when the loop exits"
+            ],
+            "es": [
+              "Es un entero acotado inferiormente mientras el ciclo corre y decrece estrictamente en cada iteración",
+              "Es verdadera antes y después de cada iteración",
+              "Decrece en al menos un camino del cuerpo",
+              "Vale cero cuando el ciclo termina"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Bounded below plus strict decrease means only finitely many iterations. \"True before and after\" describes an invariant, not a variant.",
+            "es": "Acotada inferiormente más decrecimiento estricto significa solo un número finito de iteraciones. \"Verdadera antes y después\" describe un invariante, no una variante."
+          }
+        },
+        {
+          "question": {
+            "en": "What is wp(if x > 0 then y := x else y := 0, y > 3)?",
+            "es": "¿Cuánto vale wp(if x > 0 then y := x else y := 0, y > 3)?"
+          },
+          "options": {
+            "en": [
+              "x > 3",
+              "true",
+              "x > 0",
+              "false"
+            ],
+            "es": [
+              "x > 3",
+              "true",
+              "x > 0",
+              "false"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "(x > 0 → x > 3) ∧ (x ≤ 0 → 0 > 3). The second conjunct is false unless x > 0, so x > 0 is required, and then x > 3: the result is x > 3.",
+            "es": "(x > 0 → x > 3) ∧ (x ≤ 0 → 0 > 3). El segundo conjunto es falso a menos que x > 0, así que se necesita x > 0, y entonces x > 3: el resultado es x > 3."
+          }
+        },
+        {
+          "question": {
+            "en": "Dafny verifies a loop but reports that a postcondition might not hold. What is the most likely cause?",
+            "es": "Dafny verifica un ciclo pero reporta que una poscondición podría no cumplirse. ¿Cuál es la causa más probable?"
+          },
+          "options": {
+            "en": [
+              "The loop invariant is true but too weak to imply the postcondition at exit",
+              "The loop does not terminate",
+              "The precondition is too weak at the call site",
+              "Dafny cannot handle arrays"
+            ],
+            "es": [
+              "El invariante del ciclo es verdadero pero demasiado débil para implicar la poscondición a la salida",
+              "El ciclo no termina",
+              "La precondición es demasiado débil en el punto de llamada",
+              "Dafny no puede manejar arreglos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "After the loop Dafny only knows the invariant and the negated test. If they do not imply the postcondition, it reports the postcondition; strengthen the invariant.",
+            "es": "Después del ciclo Dafny solo conoce el invariante y la condición negada. Si no implican la poscondición, reporta la poscondición; fortalece el invariante."
+          }
+        }
+      ]
+    },
+    "fm-model-checking": {
+      "minutes": 125,
+      "prerequisites": [
+        "fm-hoare"
+      ],
+      "whyItMatters": {
+        "en": "Hoare logic proves sequential code with human-written invariants; model checking flips the trade-off: you describe a finite model of a system and a property in temporal logic, and a tool checks every reachable state automatically, printing a counterexample trace when something is wrong. This is how hardware is verified, how AWS, Azure and MongoDB engineers check distributed protocols in TLA+, and how concurrency bugs that appear once in a billion runs are found before release. Theory of Computation's automata reappear here: Kripke structures are labelled state machines and LTL checking is built on automata over infinite words.",
+        "es": "La lógica de Hoare demuestra código secuencial con invariantes escritos por personas; la verificación de modelos invierte el compromiso: describes un modelo finito de un sistema y una propiedad en lógica temporal, y una herramienta revisa automáticamente cada estado alcanzable, imprimiendo una traza de contraejemplo cuando algo está mal. Así se verifica el hardware, así revisan los ingenieros de AWS, Azure y MongoDB protocolos distribuidos en TLA+, y así se encuentran antes del lanzamiento errores de concurrencia que aparecen una vez en mil millones de ejecuciones. Los autómatas de Teoría de la computación reaparecen aquí: las estructuras de Kripke son máquinas de estados etiquetadas y la verificación de LTL se construye sobre autómatas de palabras infinitas."
+      },
+      "objectives": {
+        "en": [
+          "Model a system as a transition system (variables, initial states, next-state relation), explore its reachable states and estimate state explosion.",
+          "Evaluate LTL formulas with X, F, G and U on lasso traces, and classify properties as safety or liveness.",
+          "Evaluate CTL formulas on Kripke structures using the A/E dualities, and recognise properties that only one of LTL and CTL can express.",
+          "Run the labelling algorithm for EX, E[U], EG and AF by hand and extract a counterexample path when a universal property fails.",
+          "Model a mutual-exclusion protocol, prove safety with an inductive invariant, argue liveness under fairness, and read a TLA+ action."
+        ],
+        "es": [
+          "Modelar un sistema como sistema de transición (variables, estados iniciales, relación de siguiente estado), explorar sus estados alcanzables y estimar la explosión de estados.",
+          "Evaluar fórmulas LTL con X, F, G y U sobre trazas en lazo y clasificar propiedades como de seguridad o de vivacidad.",
+          "Evaluar fórmulas CTL sobre estructuras de Kripke usando las dualidades A/E y reconocer propiedades que solo una de LTL y CTL puede expresar.",
+          "Ejecutar a mano el algoritmo de etiquetado para EX, E[U], EG y AF y extraer un camino de contraejemplo cuando falla una propiedad universal.",
+          "Modelar un protocolo de exclusión mutua, demostrar la seguridad con un invariante inductivo, argumentar la vivacidad bajo equidad y leer una acción de TLA+."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Invariants and proofs from Program Verification with Hoare Logic",
+          "Finite automata and state diagrams from Theory of Computation",
+          "Breadth-first search and strongly connected components"
+        ],
+        "es": [
+          "Invariantes y demostraciones de Verificación de programas con lógica de Hoare",
+          "Autómatas finitos y diagramas de estados de Teoría de la computación",
+          "Búsqueda a lo ancho y componentes fuertemente conexas"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A system is a state machine; a model checker explores every reachable state (breadth first in TLC, so counterexamples are shortest), and state counts grow like kⁿ with n processes.",
+          "LTL talks about single runs: X next, F eventually, G always, U strong until; on a lasso, G F and F G depend only on the loop.",
+          "CTL pairs each temporal operator with A or E; AF φ ≡ ¬EG ¬φ and AG φ ≡ ¬EF ¬φ; AG EF reset is CTL-only, F G p is LTL-only.",
+          "The labelling algorithm computes each subformula as a fixpoint over state sets in O(|S| + |R|); a failed universal property yields a lasso from the dual existential set.",
+          "Safety violations have finite counterexamples, liveness violations need infinite ones and fairness assumptions; Peterson's algorithm is safe and live under weak fairness."
+        ],
+        "es": [
+          "Un sistema es una máquina de estados; un verificador de modelos explora cada estado alcanzable (a lo ancho en TLC, así que los contraejemplos son los más cortos), y la cantidad de estados crece como kⁿ con n procesos.",
+          "LTL habla de ejecuciones individuales: X siguiente, F eventualmente, G siempre, U hasta fuerte; en un lazo, G F y F G solo dependen del ciclo.",
+          "CTL empareja cada operador temporal con A o E; AF φ ≡ ¬EG ¬φ y AG φ ≡ ¬EF ¬φ; AG EF reset es exclusiva de CTL y F G p es exclusiva de LTL.",
+          "El algoritmo de etiquetado calcula cada subfórmula como un punto fijo sobre conjuntos de estados en O(|S| + |R|); una propiedad universal que falla da un lazo a partir del conjunto existencial dual.",
+          "Las violaciones de seguridad tienen contraejemplos finitos y las de vivacidad necesitan infinitos y suposiciones de equidad; el algoritmo de Peterson es seguro y vivo bajo equidad débil."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reading p U q as weak until: strong until requires q to occur, so a run with p forever and no q falsifies it.",
+          "Confusing EF with AF (possible vs inevitable), or checking AF directly instead of through ¬EG ¬.",
+          "Stopping a fixpoint iteration before a full round with no change, which labels too few (or too many) states.",
+          "Checking only safety: a protocol in which no process ever enters the critical section satisfies mutual exclusion trivially."
+        ],
+        "es": [
+          "Leer p U q como hasta débil: el hasta fuerte exige que q ocurra, así que una ejecución con p para siempre y sin q lo falsifica.",
+          "Confundir EF con AF (posible frente a inevitable), o revisar AF directamente en lugar de mediante ¬EG ¬.",
+          "Detener una iteración de punto fijo antes de una ronda completa sin cambios, lo que etiqueta muy pocos (o demasiados) estados.",
+          "Revisar solo la seguridad: un protocolo en el que ningún proceso entra nunca a la sección crítica cumple trivialmente la exclusión mutua."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Model a traffic light with a pedestrian button as a Kripke structure of at most 6 states, then write and check by hand: \"red and green are never on together\" and \"after the button, walk eventually shows\".",
+          "On the trace stem {a}, {a, b}, loop {b}, {} evaluate G(a → F b), F G ¬a, a U b, X X ¬b and G F (a ∨ b).",
+          "Proof writing: prove the dualities AF φ ≡ ¬EG ¬φ and AG φ ≡ ¬EF ¬φ from the path semantics of CTL.",
+          "Run the labelling algorithm for AG(p → AF q) on a five-state structure of your own design in which it fails, and extract the counterexample lasso.",
+          "Proof writing: for the \"flags only\" protocol (set flag[i], wait until ¬flag[j], enter), show mutual exclusion holds but find a deadlock trace; then explain which part of Peterson's algorithm removes it."
+        ],
+        "es": [
+          "Modela un semáforo con botón peatonal como estructura de Kripke de a lo sumo 6 estados, y luego escribe y revisa a mano: \"rojo y verde nunca están encendidos a la vez\" y \"después del botón, eventualmente se muestra cruzar\".",
+          "Sobre la traza con tallo {a}, {a, b} y ciclo {b}, {} evalúa G(a → F b), F G ¬a, a U b, X X ¬b y G F (a ∨ b).",
+          "Redacción de demostraciones: demuestra las dualidades AF φ ≡ ¬EG ¬φ y AG φ ≡ ¬EF ¬φ a partir de la semántica de caminos de CTL.",
+          "Ejecuta el algoritmo de etiquetado para AG(p → AF q) en una estructura de cinco estados diseñada por ti en la que falle, y extrae el lazo de contraejemplo.",
+          "Redacción de demostraciones: para el protocolo \"solo banderas\" (poner flag[i], esperar hasta ¬flag[j], entrar), muestra que la exclusión mutua se cumple pero encuentra una traza de interbloqueo; luego explica qué parte del algoritmo de Peterson lo elimina."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a breadth-first model checker such as TLC print a shortest counterexample, and why does that matter?",
+          "On a lasso trace, how do you decide G F q and F G q?",
+          "Give a state where EF q is true but AF q is false, and say what the counterexample to AF q looks like.",
+          "Why does a liveness property of Peterson's algorithm need a fairness assumption while mutual exclusion does not?"
+        ],
+        "es": [
+          "¿Por qué un verificador de modelos a lo ancho como TLC imprime un contraejemplo de longitud mínima, y por qué importa?",
+          "En una traza en lazo, ¿cómo decides G F q y F G q?",
+          "Da un estado donde EF q sea verdadera pero AF q sea falsa, y di cómo se ve el contraejemplo de AF q.",
+          "¿Por qué una propiedad de vivacidad del algoritmo de Peterson necesita una suposición de equidad y la exclusión mutua no?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Transition Systems and State Spaces",
+            "es": "Sistemas de transición y espacios de estados"
+          },
+          "definition": {
+            "en": "A transition system has states (values of all variables), initial states and a next-state relation; its state space is the set of states reachable from the initial ones, which grows exponentially with the number of components.",
+            "es": "Un sistema de transición tiene estados (valores de todas las variables), estados iniciales y una relación de siguiente estado; su espacio de estados es el conjunto de estados alcanzables desde los iniciales, que crece exponencialmente con el número de componentes."
+          }
+        },
+        {
+          "term": {
+            "en": "Linear Temporal Logic",
+            "es": "Lógica temporal lineal"
+          },
+          "definition": {
+            "en": "LTL adds X (next), F (eventually), G (always) and U (until) to propositional logic; a formula is evaluated on each infinite run, and a system satisfies it when every run does.",
+            "es": "LTL agrega X (siguiente), F (eventualmente), G (siempre) y U (hasta) a la lógica proposicional; una fórmula se evalúa en cada ejecución infinita y un sistema la cumple cuando toda ejecución la cumple."
+          }
+        },
+        {
+          "term": {
+            "en": "CTL and Branching Time",
+            "es": "CTL y tiempo ramificado"
+          },
+          "definition": {
+            "en": "CTL evaluates formulas on states of the computation tree, prefixing every temporal operator with A (all paths) or E (some path), as in AG, EF, AF and E[p U q].",
+            "es": "CTL evalúa fórmulas en los estados del árbol de computación, anteponiendo a cada operador temporal A (todos los caminos) o E (algún camino), como en AG, EF, AF y E[p U q]."
+          }
+        },
+        {
+          "term": {
+            "en": "Explicit-State Model Checking",
+            "es": "Verificación de modelos con estados explícitos"
+          },
+          "definition": {
+            "en": "Checking a property by enumerating states explicitly; for CTL the labelling algorithm marks the states satisfying each subformula by fixpoint iterations, in time linear in the size of the structure.",
+            "es": "Revisar una propiedad enumerando los estados explícitamente; para CTL el algoritmo de etiquetado marca los estados que cumplen cada subfórmula mediante iteraciones de punto fijo, en tiempo lineal en el tamaño de la estructura."
+          }
+        },
+        {
+          "term": {
+            "en": "Modelling Concurrent Protocols",
+            "es": "Modelado de protocolos concurrentes"
+          },
+          "definition": {
+            "en": "Representing each process by a program counter and the shared variables, so interleavings become paths; safety is checked as an invariant and liveness as a temporal property under fairness assumptions.",
+            "es": "Representar cada proceso con un contador de programa y las variables compartidas, de modo que los intercalados se vuelven caminos; la seguridad se revisa como invariante y la vivacidad como propiedad temporal bajo suposiciones de equidad."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Leslie Lamport, The TLA+ Video Course: lectures, specifications and exercises",
+            "es": "Leslie Lamport, The TLA+ Video Course: clases, especificaciones y ejercicios (en inglés)"
+          },
+          "url": "https://lamport.azurewebsites.net/video/videos.html"
+        },
+        {
+          "label": {
+            "en": "Hillel Wayne, Learn TLA+: a practical guide to PlusCal, TLA+ and TLC",
+            "es": "Hillel Wayne, Learn TLA+: guía práctica de PlusCal, TLA+ y TLC (en inglés)"
+          },
+          "url": "https://learntla.com/"
+        },
+        {
+          "label": {
+            "en": "CMU 15-414 Bug Catching: Automated Program Verification (temporal logic, model checking, SAT)",
+            "es": "CMU 15-414 Bug Catching: verificación automática de programas (lógica temporal, verificación de modelos, SAT; en inglés)"
+          },
+          "url": "https://www.cs.cmu.edu/~15414/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Why does TLC report a shortest counterexample when an invariant fails?",
+            "es": "¿Por qué TLC reporta un contraejemplo de longitud mínima cuando falla un invariante?"
+          },
+          "options": {
+            "en": [
+              "It explores reachable states breadth first, so the first violating state found is at minimum depth",
+              "It sorts traces by length after finding all of them",
+              "It uses a SAT solver to minimise the trace",
+              "Counterexamples are always one step long"
+            ],
+            "es": [
+              "Explora los estados alcanzables a lo ancho, así que el primer estado que viola el invariante está a profundidad mínima",
+              "Ordena las trazas por longitud después de encontrarlas todas",
+              "Usa un solucionador SAT para minimizar la traza",
+              "Los contraejemplos siempre tienen un paso"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Breadth-first search visits all states at depth d before depth d + 1, so the first violation is reached by a shortest path.",
+            "es": "La búsqueda a lo ancho visita todos los estados de profundidad d antes de los de profundidad d + 1, así que la primera violación se alcanza por un camino más corto."
+          }
+        },
+        {
+          "question": {
+            "en": "On the lasso stem {p}, {p, q}, loop {q}, {}, which formula is false at position 0?",
+            "es": "En el lazo con tallo {p}, {p, q} y ciclo {q}, {}, ¿qué fórmula es falsa en la posición 0?"
+          },
+          "options": {
+            "en": [
+              "G(q → X q)",
+              "G F q",
+              "p U q",
+              "F G ¬p"
+            ],
+            "es": [
+              "G(q → X q)",
+              "G F q",
+              "p U q",
+              "F G ¬p"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "In the loop q holds and the next state {} does not, so q → X q fails there. q recurs in the loop, p holds until q at position 1, and the loop never has p.",
+            "es": "En el ciclo vale q y el siguiente estado {} no la tiene, así que q → X q falla ahí. q se repite en el ciclo, p vale hasta q en la posición 1 y el ciclo nunca tiene p."
+          }
+        },
+        {
+          "question": {
+            "en": "Which property is a liveness property?",
+            "es": "¿Cuál es una propiedad de vivacidad?"
+          },
+          "options": {
+            "en": [
+              "G(request → F grant)",
+              "G ¬(c1 ∧ c2)",
+              "G(x ≥ 0)",
+              "G(open → ¬moving)"
+            ],
+            "es": [
+              "G(request → F grant)",
+              "G ¬(c1 ∧ c2)",
+              "G(x ≥ 0)",
+              "G(open → ¬moving)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "It promises that something good eventually happens; a violation needs an infinite run where the grant never comes. The others forbid a bad state and have finite counterexamples.",
+            "es": "Promete que algo bueno eventualmente ocurre; una violación necesita una ejecución infinita donde la concesión nunca llega. Las demás prohíben un estado malo y tienen contraejemplos finitos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which equivalence is correct in CTL?",
+            "es": "¿Qué equivalencia es correcta en CTL?"
+          },
+          "options": {
+            "en": [
+              "AF φ ≡ ¬EG ¬φ",
+              "AF φ ≡ ¬AG ¬φ",
+              "EF φ ≡ ¬EG ¬φ",
+              "AG φ ≡ ¬AF ¬φ"
+            ],
+            "es": [
+              "AF φ ≡ ¬EG ¬φ",
+              "AF φ ≡ ¬AG ¬φ",
+              "EF φ ≡ ¬EG ¬φ",
+              "AG φ ≡ ¬AF ¬φ"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "φ is unavoidable exactly when no path avoids it forever. The others mix up which quantifier flips.",
+            "es": "φ es inevitable exactamente cuando ningún camino la evita para siempre. Las demás confunden qué cuantificador se invierte."
+          }
+        },
+        {
+          "question": {
+            "en": "In the labelling algorithm for EG p, what happens in each round?",
+            "es": "En el algoritmo de etiquetado para EG p, ¿qué pasa en cada ronda?"
+          },
+          "options": {
+            "en": [
+              "Starting from the p-states, delete every state with no successor left in the set",
+              "Add every p-state with some labelled successor",
+              "Add every state all of whose successors are labelled",
+              "Label the initial state and stop"
+            ],
+            "es": [
+              "Partiendo de los estados con p, se elimina todo estado que ya no tenga sucesor en el conjunto",
+              "Se agrega todo estado con p que tenga algún sucesor etiquetado",
+              "Se agrega todo estado cuyos sucesores estén todos etiquetados",
+              "Se etiqueta el estado inicial y se termina"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "EG p is a greatest fixpoint: shrink the p-states until every remaining state can continue inside the set forever. The second option describes E[p U q], the third AF.",
+            "es": "EG p es un punto fijo máximo: se encogen los estados con p hasta que todo estado restante pueda seguir dentro del conjunto para siempre. La segunda opción describe E[p U q] y la tercera AF."
+          }
+        },
+        {
+          "question": {
+            "en": "Which property can CTL express but LTL cannot?",
+            "es": "¿Qué propiedad puede expresar CTL pero no LTL?"
+          },
+          "options": {
+            "en": [
+              "AG EF reset: from every reachable state a reset is still possible",
+              "G F p: p holds infinitely often",
+              "F G p: eventually p holds forever",
+              "G(p → F q)"
+            ],
+            "es": [
+              "AG EF reset: desde todo estado alcanzable todavía es posible un reinicio",
+              "G F p: p vale infinitas veces",
+              "F G p: eventualmente p vale para siempre",
+              "G(p → F q)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "AG EF needs \"there exists a continuation\" inside a universal statement, which LTL cannot say. F G p is the classic LTL property with no CTL equivalent.",
+            "es": "AG EF necesita \"existe una continuación\" dentro de una afirmación universal, lo que LTL no puede decir. F G p es la propiedad clásica de LTL sin equivalente en CTL."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does checking \"process 0 eventually enters\" for Peterson's algorithm require a fairness assumption?",
+            "es": "¿Por qué revisar \"el proceso 0 eventualmente entra\" en el algoritmo de Peterson requiere una suposición de equidad?"
+          },
+          "options": {
+            "en": [
+              "Without it, a run where the scheduler never executes process 0 is legal and violates the property",
+              "Because mutual exclusion fails without fairness",
+              "Because TLC cannot check liveness at all",
+              "Because the state space is infinite"
+            ],
+            "es": [
+              "Sin ella, una ejecución donde el planificador nunca ejecuta al proceso 0 es legal y viola la propiedad",
+              "Porque la exclusión mutua falla sin equidad",
+              "Porque TLC no puede revisar vivacidad",
+              "Porque el espacio de estados es infinito"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Weak fairness rules out runs in which an action stays enabled forever but is never taken. Mutual exclusion is a safety property and needs no fairness.",
+            "es": "La equidad débil descarta ejecuciones en las que una acción sigue habilitada para siempre pero nunca se toma. La exclusión mutua es de seguridad y no necesita equidad."
+          }
+        }
+      ]
+    },
+    "fm-solvers": {
+      "minutes": 130,
+      "prerequisites": [
+        "fm-model-checking"
+      ],
+      "whyItMatters": {
+        "en": "Every tool in this course rests on automated reasoning engines: Dafny sends its verification conditions to the Z3 SMT solver, bounded model checkers such as CBMC hand formulas to SAT solvers, symbolic executors like KLEE query solvers at every branch, and AWS runs SMT-based checks on access policies at enormous scale. Understanding how SAT and SMT solvers work, what they can and cannot decide, and how to encode a problem for them lets you use these tools well and explains their failures. The module ends by connecting back to Theory of Computation: Rice's theorem explains why every verifier must trade off automation, completeness or precision.",
+        "es": "Todas las herramientas de este curso descansan en motores de razonamiento automático: Dafny envía sus condiciones de verificación al solucionador SMT Z3, los verificadores de modelos acotados como CBMC entregan fórmulas a solucionadores SAT, los ejecutores simbólicos como KLEE consultan solucionadores en cada rama, y AWS corre revisiones basadas en SMT sobre políticas de acceso a una escala enorme. Entender cómo funcionan los solucionadores SAT y SMT, qué pueden y qué no pueden decidir, y cómo codificar un problema para ellos te permite usar bien estas herramientas y explica sus fallas. El módulo termina conectando con Teoría de la computación: el teorema de Rice explica por qué todo verificador debe sacrificar automatización, completitud o precisión."
+      },
+      "objectives": {
+        "en": [
+          "Convert formulas to CNF by distribution and by the Tseitin transformation, count models, and encode constraints such as at-most-one.",
+          "Trace DPLL with unit propagation and backtracking, and derive a CDCL learned clause from an implication graph by resolution.",
+          "Explain DPLL(T) and use the theories of linear arithmetic, bit-vectors and arrays to decide small queries and find overflow bugs.",
+          "Write bounded model checking formulas and symbolic path conditions, solve them for counterexamples, and explain why induction is needed for proofs.",
+          "Explain Rice's theorem, run an interval analysis with widening, recognise false alarms, and choose a technique for a given risk."
+        ],
+        "es": [
+          "Convertir fórmulas a CNF por distribución y con la transformación de Tseitin, contar modelos y codificar restricciones como a lo sumo uno.",
+          "Trazar DPLL con propagación unitaria y retroceso, y derivar una cláusula aprendida de CDCL a partir de un grafo de implicaciones por resolución.",
+          "Explicar DPLL(T) y usar las teorías de aritmética lineal, vectores de bits y arreglos para decidir consultas pequeñas y encontrar errores de desbordamiento.",
+          "Escribir fórmulas de verificación de modelos acotada y condiciones de camino simbólicas, resolverlas para obtener contraejemplos y explicar por qué hace falta inducción para demostrar.",
+          "Explicar el teorema de Rice, ejecutar un análisis de intervalos con ensanchamiento, reconocer falsas alarmas y elegir una técnica según el riesgo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Temporal properties and counterexamples from Model Checking",
+          "Undecidability, reductions and Rice's theorem from Theory of Computation",
+          "Two's-complement integers and overflow from computer architecture"
+        ],
+        "es": [
+          "Propiedades temporales y contraejemplos de Verificación de modelos",
+          "Indecidibilidad, reducciones y el teorema de Rice de Teoría de la computación",
+          "Enteros en complemento a dos y desbordamiento de arquitectura de computadoras"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Distribution can blow CNF up to 2ⁿ clauses; Tseitin adds one variable per gate and stays linear, giving an equisatisfiable (not equivalent) formula.",
+          "DPLL = decide, propagate units to a fixpoint, backtrack on conflict; CDCL learns a clause by resolving back from the conflict and backjumps non-chronologically.",
+          "SMT solvers combine a SAT engine with theory solvers that return conflicts as clauses; choose the theory that matches the code (bit-vectors for machine integers).",
+          "A satisfiable BMC or path-condition query is a concrete counterexample; unsat only covers the bound, so proofs need inductive invariants.",
+          "By Rice's theorem no verifier is automatic, complete and precise at once; testing, model checking, SMT, proofs and static analysis trade these differently."
+        ],
+        "es": [
+          "La distribución puede inflar la CNF hasta 2ⁿ cláusulas; Tseitin agrega una variable por compuerta y se mantiene lineal, dando una fórmula equisatisfacible (no equivalente).",
+          "DPLL = decidir, propagar unitarias hasta un punto fijo, retroceder ante un conflicto; CDCL aprende una cláusula resolviendo hacia atrás desde el conflicto y salta atrás de forma no cronológica.",
+          "Los solucionadores SMT combinan un motor SAT con solucionadores de teorías que devuelven conflictos como cláusulas; elige la teoría que corresponda al código (vectores de bits para enteros de máquina).",
+          "Una consulta de BMC o de condición de camino satisfacible es un contraejemplo concreto; unsat solo cubre la cota, así que las demostraciones necesitan invariantes inductivos.",
+          "Por el teorema de Rice ningún verificador es a la vez automático, completo y preciso; las pruebas, la verificación de modelos, SMT, las demostraciones y el análisis estático equilibran esto de formas distintas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Negating a Tseitin encoding to check validity instead of encoding the negated original formula.",
+          "Forgetting to keep propagating after each forced assignment when tracing DPLL, and so missing a conflict or a forced value.",
+          "Verifying arithmetic over mathematical integers when the code uses 32-bit words, which hides overflow bugs such as the binary-search midpoint.",
+          "Reading \"BMC found nothing up to depth k\" as a proof that the bad state is unreachable."
+        ],
+        "es": [
+          "Negar una codificación de Tseitin para revisar validez en lugar de codificar la fórmula original negada.",
+          "Olvidar seguir propagando después de cada asignación forzada al trazar DPLL, y así perder un conflicto o un valor forzado.",
+          "Verificar aritmética en los enteros matemáticos cuando el código usa palabras de 32 bits, lo que esconde errores de desbordamiento como el del punto medio de la búsqueda binaria.",
+          "Leer \"BMC no encontró nada hasta la profundidad k\" como una demostración de que el estado malo es inalcanzable."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Apply Tseitin to (a ∨ b) → (c ∧ ¬d) using one variable per gate, count the clauses, and check equisatisfiability on two assignments.",
+          "Trace DPLL (smallest variable first, true first) on (x1 ∨ x2) ∧ (¬x1 ∨ x3) ∧ (¬x3 ∨ ¬x2) ∧ (x2 ∨ ¬x4) ∧ (¬x1 ∨ x4), counting decisions and conflicts; then derive the learned clause at the first conflict, if any.",
+          "Proof writing: prove that resolution is sound, that is, from (A ∨ x) and (B ∨ ¬x) every model satisfies (A ∨ B), and conclude that CDCL learned clauses never remove models.",
+          "Write the path conditions of a function that classifies a triangle from three side lengths, and give one satisfying input per path.",
+          "Proof writing: show that the unsigned 32-bit test x + y < x is true exactly when the mathematical sum x + y is at least 2³²."
+        ],
+        "es": [
+          "Aplica Tseitin a (a ∨ b) → (c ∧ ¬d) usando una variable por compuerta, cuenta las cláusulas y revisa la equisatisfacibilidad con dos asignaciones.",
+          "Traza DPLL (primero la menor variable, primero verdadero) sobre (x1 ∨ x2) ∧ (¬x1 ∨ x3) ∧ (¬x3 ∨ ¬x2) ∧ (x2 ∨ ¬x4) ∧ (¬x1 ∨ x4), contando decisiones y conflictos; luego deriva la cláusula aprendida en el primer conflicto, si lo hay.",
+          "Redacción de demostraciones: demuestra que la resolución es correcta, es decir, que de (A ∨ x) y (B ∨ ¬x) todo modelo cumple (A ∨ B), y concluye que las cláusulas aprendidas de CDCL nunca quitan modelos.",
+          "Escribe las condiciones de camino de una función que clasifica un triángulo a partir de las longitudes de sus tres lados y da una entrada que satisfaga cada camino.",
+          "Redacción de demostraciones: muestra que la prueba sin signo de 32 bits x + y < x es verdadera exactamente cuando la suma matemática x + y es al menos 2³²."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is the Tseitin encoding of a formula equisatisfiable but not equivalent to it?",
+          "In the DPLL trace, how did one decision prove that a must be false, and what does CDCL keep from that conflict?",
+          "Why can (lo + hi)/2 fall outside [lo, hi] in a program but not in mathematics, and how does an SMT solver see the difference?",
+          "Why can bounded model checking find a bug but not prove that a state is unreachable?"
+        ],
+        "es": [
+          "¿Por qué la codificación de Tseitin de una fórmula es equisatisfacible pero no equivalente a ella?",
+          "En la traza de DPLL, ¿cómo demostró una sola decisión que a debe ser falsa, y qué conserva CDCL de ese conflicto?",
+          "¿Por qué (lo + hi)/2 puede caer fuera de [lo, hi] en un programa pero no en matemáticas, y cómo ve la diferencia un solucionador SMT?",
+          "¿Por qué la verificación de modelos acotada puede encontrar un error pero no demostrar que un estado es inalcanzable?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "SAT and CNF",
+            "es": "SAT y CNF"
+          },
+          "definition": {
+            "en": "SAT asks whether a propositional formula has a satisfying assignment; solvers take conjunctive normal form, and the Tseitin transformation produces an equisatisfiable CNF of linear size by naming subformulas.",
+            "es": "SAT pregunta si una fórmula proposicional tiene una asignación que la satisface; los solucionadores reciben forma normal conjuntiva, y la transformación de Tseitin produce una CNF equisatisfacible de tamaño lineal nombrando subfórmulas."
+          }
+        },
+        {
+          "term": {
+            "en": "DPLL and CDCL",
+            "es": "DPLL y CDCL"
+          },
+          "definition": {
+            "en": "DPLL searches assignments with decisions, unit propagation and backtracking; conflict-driven clause learning (CDCL) analyses each conflict, adds a learned clause and backjumps non-chronologically.",
+            "es": "DPLL busca asignaciones con decisiones, propagación unitaria y retroceso; el aprendizaje de cláusulas guiado por conflictos (CDCL) analiza cada conflicto, agrega una cláusula aprendida y salta atrás de forma no cronológica."
+          }
+        },
+        {
+          "term": {
+            "en": "SMT and Theories",
+            "es": "SMT y teorías"
+          },
+          "definition": {
+            "en": "Satisfiability modulo theories decides formulas over interpreted symbols (integers, bit-vectors, arrays) by combining a SAT engine with decision procedures for each theory, as in DPLL(T).",
+            "es": "La satisfacibilidad módulo teorías decide fórmulas sobre símbolos interpretados (enteros, vectores de bits, arreglos) combinando un motor SAT con procedimientos de decisión para cada teoría, como en DPLL(T)."
+          }
+        },
+        {
+          "term": {
+            "en": "Bounded Model Checking and Symbolic Execution",
+            "es": "Verificación de modelos acotada y ejecución simbólica"
+          },
+          "definition": {
+            "en": "BMC unrolls the transition relation k times into one formula whose models are counterexample traces; symbolic execution runs code on symbolic inputs and solves each path condition to find inputs that reach a target.",
+            "es": "BMC desenrolla la relación de transición k veces en una sola fórmula cuyos modelos son trazas de contraejemplo; la ejecución simbólica corre código sobre entradas simbólicas y resuelve cada condición de camino para encontrar entradas que llegan a un objetivo."
+          }
+        },
+        {
+          "term": {
+            "en": "Testing, Proving and the Limits",
+            "es": "Pruebas, demostraciones y los límites"
+          },
+          "definition": {
+            "en": "By Rice's theorem no tool decides non-trivial program properties in general, so verification techniques trade automation, completeness and precision; testing shows bugs, proofs and sound analyses show their absence.",
+            "es": "Por el teorema de Rice ninguna herramienta decide en general propiedades no triviales de los programas, así que las técnicas de verificación equilibran automatización, completitud y precisión; las pruebas muestran errores y las demostraciones y los análisis correctos muestran su ausencia."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Bjørner, de Moura, Nachmanson and Wintersteiger, Programming Z3 (tutorial with SMT examples)",
+            "es": "Bjørner, de Moura, Nachmanson y Wintersteiger, Programming Z3 (tutorial con ejemplos de SMT; en inglés)"
+          },
+          "url": "https://theory.stanford.edu/~nikolaj/programmingz3.html"
+        },
+        {
+          "label": {
+            "en": "Dennis Yurichev, SAT/SMT by Example (free book of encodings and puzzles)",
+            "es": "Dennis Yurichev, SAT/SMT by Example (libro gratuito de codificaciones y acertijos; en inglés)"
+          },
+          "url": "https://sat-smt.codes/"
+        },
+        {
+          "label": {
+            "en": "CMU 15-414 Bug Catching: SAT, SMT, bounded model checking and symbolic execution lectures",
+            "es": "CMU 15-414 Bug Catching: clases de SAT, SMT, verificación de modelos acotada y ejecución simbólica (en inglés)"
+          },
+          "url": "https://www.cs.cmu.edu/~15414/"
+        },
+        {
+          "label": {
+            "en": "CompCert: the formally verified C compiler (papers and documentation)",
+            "es": "CompCert: el compilador de C verificado formalmente (artículos y documentación; en inglés)"
+          },
+          "url": "https://compcert.org/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "How many clauses does distributing (x₁ ∧ y₁) ∨ (x₂ ∧ y₂) ∨ (x₃ ∧ y₃) ∨ (x₄ ∧ y₄) into CNF produce?",
+            "es": "¿Cuántas cláusulas produce distribuir (x₁ ∧ y₁) ∨ (x₂ ∧ y₂) ∨ (x₃ ∧ y₃) ∨ (x₄ ∧ y₄) a CNF?"
+          },
+          "options": {
+            "en": [
+              "16",
+              "8",
+              "4",
+              "12"
+            ],
+            "es": [
+              "16",
+              "8",
+              "4",
+              "12"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each clause picks xᵢ or yᵢ from every pair: 2⁴ = 16. Tseitin would need only a linear number of clauses.",
+            "es": "Cada cláusula elige xᵢ o yᵢ de cada par: 2⁴ = 16. Tseitin necesitaría solo un número lineal de cláusulas."
+          }
+        },
+        {
+          "question": {
+            "en": "What does it mean that the Tseitin encoding T(φ) is equisatisfiable with φ?",
+            "es": "¿Qué significa que la codificación de Tseitin T(φ) sea equisatisfacible con φ?"
+          },
+          "options": {
+            "en": [
+              "T(φ) is satisfiable exactly when φ is, though it has extra variables and is not equivalent",
+              "T(φ) and φ have the same truth table",
+              "T(φ) is always satisfiable",
+              "T(φ) is the negation of φ in CNF"
+            ],
+            "es": [
+              "T(φ) es satisfacible exactamente cuando φ lo es, aunque tiene variables extra y no es equivalente",
+              "T(φ) y φ tienen la misma tabla de verdad",
+              "T(φ) siempre es satisfacible",
+              "T(φ) es la negación de φ en CNF"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The fresh variables mean the two formulas are over different variables, so equivalence does not even make sense; satisfiability is what is preserved.",
+            "es": "Las variables nuevas hacen que las dos fórmulas estén sobre variables distintas, así que la equivalencia ni siquiera tiene sentido; lo que se preserva es la satisfacibilidad."
+          }
+        },
+        {
+          "question": {
+            "en": "With a = 1 and b = 0 assigned, what does unit propagation do with the clause (¬a ∨ b ∨ c)?",
+            "es": "Con a = 1 y b = 0 asignadas, ¿qué hace la propagación unitaria con la cláusula (¬a ∨ b ∨ c)?"
+          },
+          "options": {
+            "en": [
+              "Forces c = 1",
+              "Forces c = 0",
+              "Reports a conflict",
+              "Nothing until c is decided"
+            ],
+            "es": [
+              "Fuerza c = 1",
+              "Fuerza c = 0",
+              "Reporta un conflicto",
+              "Nada hasta que se decida c"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "¬a and b are false, so c is the only literal left that can satisfy the clause.",
+            "es": "¬a y b son falsas, así que c es el único literal que queda para satisfacer la cláusula."
+          }
+        },
+        {
+          "question": {
+            "en": "Resolving (¬d ∨ ¬a) with (¬a ∨ ¬c ∨ d) on d gives which clause?",
+            "es": "Resolver (¬d ∨ ¬a) con (¬a ∨ ¬c ∨ d) sobre d da qué cláusula?"
+          },
+          "options": {
+            "en": [
+              "(¬a ∨ ¬c)",
+              "(¬a ∨ ¬c ∨ d)",
+              "(¬d ∨ ¬c)",
+              "(a ∨ c)"
+            ],
+            "es": [
+              "(¬a ∨ ¬c)",
+              "(¬a ∨ ¬c ∨ d)",
+              "(¬d ∨ ¬c)",
+              "(a ∨ c)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Resolution removes d and ¬d and joins the rest: ¬a, ¬a, ¬c, which is (¬a ∨ ¬c). This is the first step of deriving the learned clause.",
+            "es": "La resolución quita d y ¬d y une el resto: ¬a, ¬a, ¬c, que es (¬a ∨ ¬c). Es el primer paso para derivar la cláusula aprendida."
+          }
+        },
+        {
+          "question": {
+            "en": "In 8-bit two's complement, what is (100 + 120) / 2 with truncating division?",
+            "es": "En complemento a dos de 8 bits, ¿cuánto es (100 + 120) / 2 con división truncada?"
+          },
+          "options": {
+            "en": [
+              "−18",
+              "110",
+              "−36",
+              "127"
+            ],
+            "es": [
+              "−18",
+              "110",
+              "−36",
+              "127"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "220 wraps to 220 − 256 = −36, and −36 / 2 = −18. The safe midpoint lo + (hi − lo)/2 gives 110.",
+            "es": "220 da la vuelta a 220 − 256 = −36, y −36 / 2 = −18. El punto medio seguro lo + (hi − lo)/2 da 110."
+          }
+        },
+        {
+          "question": {
+            "en": "A BMC run finds no counterexample for k = 0, 1, …, 50. What can you conclude?",
+            "es": "Una corrida de BMC no encuentra contraejemplo para k = 0, 1, …, 50. ¿Qué puedes concluir?"
+          },
+          "options": {
+            "en": [
+              "No bad state is reachable within 50 steps; deeper bugs are not ruled out",
+              "The system is correct",
+              "The property is inductive",
+              "The solver timed out"
+            ],
+            "es": [
+              "Ningún estado malo es alcanzable en 50 pasos; no se descartan errores más profundos",
+              "El sistema es correcto",
+              "La propiedad es inductiva",
+              "El solucionador se quedó sin tiempo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each BMC query only covers paths up to its bound. A proof needs an inductive invariant, k-induction or a completeness threshold.",
+            "es": "Cada consulta de BMC solo cubre caminos hasta su cota. Una demostración necesita un invariante inductivo, k-inducción o un umbral de completitud."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a sound static analyser sometimes report errors that cannot happen?",
+            "es": "¿Por qué un analizador estático correcto a veces reporta errores que no pueden ocurrir?"
+          },
+          "options": {
+            "en": [
+              "It over-approximates program behaviour with an abstract domain, which can include impossible states",
+              "Because it runs the program with random inputs",
+              "Because it is unsound",
+              "Because Rice's theorem makes every report wrong"
+            ],
+            "es": [
+              "Sobreaproxima el comportamiento del programa con un dominio abstracto, que puede incluir estados imposibles",
+              "Porque ejecuta el programa con entradas aleatorias",
+              "Porque no es correcto",
+              "Porque el teorema de Rice vuelve falso todo reporte"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Soundness means every real error is reported; to stay automatic and terminating it must lose precision, as when the sign domain cannot see that x·x ≥ 0.",
+            "es": "Ser correcto significa que todo error real se reporta; para seguir siendo automático y terminar debe perder precisión, como cuando el dominio de signos no ve que x·x ≥ 0."
           }
         }
       ]

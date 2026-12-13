@@ -87,7 +87,8 @@ const CATEGORY_ROUTE_MAP = {
     'game-engines': '/game-engines',
     'game-ai': '/game-ai',
     'multiplayer-games': '/multiplayer-games',
-    'information-retrieval': '/information-retrieval'
+    'information-retrieval': '/information-retrieval',
+    'formal-methods': '/formal-methods'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -146,7 +147,8 @@ const CATEGORY_LABEL_MAP = {
     'game-engines': 'Building Games with Godot',
     'game-ai': 'AI for Games',
     'multiplayer-games': 'Multiplayer Game Networking',
-    'information-retrieval': 'Information Retrieval & Search Engines'
+    'information-retrieval': 'Information Retrieval & Search Engines',
+    'formal-methods': 'Formal Methods & Verification'
 };
 
 const ROUTE_PAGES = [
@@ -671,6 +673,15 @@ const ROUTE_PAGES = [
         heading: 'Information Retrieval & Search Engines',
         lead: 'How search engines find, rank and evaluate: inverted indexes, BM25 and language models, evaluation and feedback, crawling, PageRank and vector search, all built from scratch.',
         moduleCategory: 'information-retrieval'
+    },
+    {
+        route: '/formal-methods',
+        filename: 'formal-methods.html',
+        title: 'Formal Methods & Verification | CS Course Atlas',
+        description: 'Learn to prove software correct, worked by hand on paper step by step: specifications in predicate logic, preconditions, postconditions and contracts, data-structure invariants, Hoare logic, weakest preconditions, loop invariants and variants, verified array algorithms in Dafny, transition systems and state explosion, LTL and CTL, the model-checking labelling algorithm, Peterson\'s mutual exclusion in TLA+ style, SAT and the Tseitin transformation, DPLL and CDCL, SMT with linear arithmetic, bit-vectors and arrays, bounded model checking, symbolic execution, abstract interpretation and Rice\'s theorem.',
+        heading: 'Formal Methods & Verification',
+        lead: 'Specify what software must do and prove that it does it: Hoare logic and invariants, model checking with temporal logic, and SAT and SMT solvers.',
+        moduleCategory: 'formal-methods'
     },
     {
         route: '/flashcards',

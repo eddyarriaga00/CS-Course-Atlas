@@ -31,7 +31,7 @@ const errors = [];
 const isText = (value) => typeof value === 'string' && value.trim().length > 0;
 
 // Tracks taught on paper: every example is a worked problem ({ en, es } steps separated by "---" lines).
-const PAPER_TRACKS = ['discrete', 'algorithms', 'game-design'];
+const PAPER_TRACKS = ['discrete', 'algorithms', 'game-design', 'formal-methods'];
 
 function checkCode(where, example, langs) {
     for (const lang of langs) {

@@ -33387,5 +33387,652 @@
     ]
    ]
   }
+ ],
+ "fm-specification": [
+  {
+   "id": "fm-spec-search-answers",
+   "lang": "paper",
+   "title": {
+    "en": "How many answers are allowed?",
+    "es": "¿Cuántas respuestas se permiten?"
+   },
+   "prompt": {
+    "en": "The search specification is (0 ≤ r < n ∧ a[r] = x) ∨ (r = −1 ∧ ∀i. 0 ≤ i < n → a[i] ≠ x). For a = 1 4 4 4 9 (indices 0 to 4) and x = 4, how many different values of r does it allow?",
+    "es": "La especificación de búsqueda es (0 ≤ r < n ∧ a[r] = x) ∨ (r = −1 ∧ ∀i. 0 ≤ i < n → a[i] ≠ x). Para a = 1 4 4 4 9 (índices 0 a 4) y x = 4, ¿cuántos valores distintos de r permite?"
+   },
+   "hint": {
+    "en": "Check each disjunct separately. Can r = −1 work when 4 is in the array?",
+    "es": "Revisa cada disyunto por separado. ¿Puede servir r = −1 si el 4 está en el arreglo?"
+   },
+   "answer": [
+    "3",
+    "three",
+    "tres"
+   ],
+   "answerLabel": {
+    "en": "Allowed values of r",
+    "es": "Valores permitidos de r"
+   },
+   "starter": "",
+   "solution": {
+    "en": "First disjunct: indices with a[r] = 4.\n| r  a[r]  allowed\n| 0  1     no\n| 1  4     yes\n| 2  4     yes\n| 3  4     yes\n| 4  9     no\n---\nSecond disjunct needs ∀i. a[i] ≠ 4, which is false (i = 1), so r = −1 is not allowed.\n∴ 3 values: r ∈ {1, 2, 3}",
+    "es": "Primer disyunto: índices con a[r] = 4.\n| r  a[r]  permitido\n| 0  1     no\n| 1  4     sí\n| 2  4     sí\n| 3  4     sí\n| 4  9     no\n---\nEl segundo disyunto necesita ∀i. a[i] ≠ 4, que es falso (i = 1), así que r = −1 no se permite.\n∴ 3 valores: r ∈ {1, 2, 3}"
+   }
+  },
+  {
+   "id": "fm-spec-quantifier-count",
+   "lang": "paper",
+   "title": {
+    "en": "Evaluate a quantified formula",
+    "es": "Evalúa una fórmula cuantificada"
+   },
+   "prompt": {
+    "en": "For a = 2 7 1 8 2 8 (indices 0 to 5), how many indices i satisfy ∃j. i < j < 6 ∧ a[j] = a[i]?",
+    "es": "Para a = 2 7 1 8 2 8 (índices 0 a 5), ¿cuántos índices i cumplen ∃j. i < j < 6 ∧ a[j] = a[i]?"
+   },
+   "hint": {
+    "en": "For each position, ask whether the same value appears again later.",
+    "es": "Para cada posición, pregúntate si el mismo valor vuelve a aparecer más adelante."
+   },
+   "answer": [
+    "2",
+    "two",
+    "dos"
+   ],
+   "answerLabel": {
+    "en": "Indices",
+    "es": "Índices"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| i  a[i]  later copy?\n| 0  2     yes, j = 4\n| 1  7     no\n| 2  1     no\n| 3  8     yes, j = 5\n| 4  2     no\n| 5  8     no\n---\nThe last copies of 2 and 8 (i = 4, 5) have no later copy.\n∴ 2 indices: i = 0 and i = 3",
+    "es": "| i  a[i]  ¿copia después?\n| 0  2     sí, j = 4\n| 1  7     no\n| 2  1     no\n| 3  8     sí, j = 5\n| 4  2     no\n| 5  8     no\n---\nLas últimas copias de 2 y 8 (i = 4, 5) no tienen copia posterior.\n∴ 2 índices: i = 0 e i = 3"
+   }
+  },
+  {
+   "id": "fm-spec-isqrt-range",
+   "lang": "paper",
+   "title": {
+    "en": "Read a postcondition backwards",
+    "es": "Lee una poscondición al revés"
+   },
+   "prompt": {
+    "en": "Isqrt ensures r·r ≤ n < (r+1)·(r+1). For how many integers n with 0 ≤ n ≤ 50 does the specification force r = 5?",
+    "es": "Isqrt asegura r·r ≤ n < (r+1)·(r+1). ¿Para cuántos enteros n con 0 ≤ n ≤ 50 la especificación obliga a que r = 5?"
+   },
+   "hint": {
+    "en": "Substitute r = 5 into both inequalities and count the integers in the resulting interval.",
+    "es": "Sustituye r = 5 en ambas desigualdades y cuenta los enteros del intervalo resultante."
+   },
+   "answer": [
+    "11",
+    "eleven",
+    "once"
+   ],
+   "answerLabel": {
+    "en": "Values of n",
+    "es": "Valores de n"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= r = 5: 25 ≤ n < 36\nSo n ∈ {25, 26, …, 35}, all within 0..50.\n---\n= 35 − 25 + 1 = 11\n∴ 11 values of n",
+    "es": "= r = 5: 25 ≤ n < 36\nAsí que n ∈ {25, 26, …, 35}, todos dentro de 0..50.\n---\n= 35 − 25 + 1 = 11\n∴ 11 valores de n"
+   }
+  },
+  {
+   "id": "fm-spec-ring-index",
+   "lang": "paper",
+   "title": {
+    "en": "Where does it land?",
+    "es": "¿Dónde cae?"
+   },
+   "prompt": {
+    "en": "A circular buffer has N = 5 and starts with head = 3, count = 0. Enqueue writes buf[(head + count) mod N]; dequeue sets head := (head + 1) mod N. After enq a, enq b, enq c, deq, enq d, which index of buf holds d?",
+    "es": "Un búfer circular tiene N = 5 y empieza con head = 3, count = 0. Encolar escribe buf[(head + count) mod N]; desencolar hace head := (head + 1) mod N. Después de enc a, enc b, enc c, des, enc d, ¿qué índice de buf guarda d?"
+   },
+   "hint": {
+    "en": "Keep a table of head and count after each operation.",
+    "es": "Lleva una tabla de head y count después de cada operación."
+   },
+   "answer": [
+    "1",
+    "one",
+    "uno",
+    "buf[1]"
+   ],
+   "answerLabel": {
+    "en": "Index",
+    "es": "Índice"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| op     write at   head cnt\n| enq a  3          3    1\n| enq b  4          3    2\n| enq c  0          3    3\n| deq    (reads 3)  4    2\n---\n= enq d writes (4 + 2) mod 5 = 1\n∴ buf[1] holds d",
+    "es": "| op     escribe en head cnt\n| enc a  3          3    1\n| enc b  4          3    2\n| enc c  0          3    3\n| des    (lee 3)    4    2\n---\n= enc d escribe en (4 + 2) mod 5 = 1\n∴ buf[1] guarda d"
+   }
+  },
+  {
+   "id": "fm-spec-weak-max",
+   "lang": "paper",
+   "title": {
+    "en": "A weak maximum spec",
+    "es": "Una especificación débil del máximo"
+   },
+   "prompt": {
+    "en": "Someone specifies max(a) with only ensures ∀i. 0 ≤ i < n → a[i] ≤ m. For a = 3 9 4, how many integers m with 0 ≤ m ≤ 20 satisfy this weak specification?",
+    "es": "Alguien especifica max(a) solo con ensures ∀i. 0 ≤ i < n → a[i] ≤ m. Para a = 3 9 4, ¿cuántos enteros m con 0 ≤ m ≤ 20 cumplen esta especificación débil?"
+   },
+   "hint": {
+    "en": "The clause only says m is an upper bound. What is the smallest upper bound?",
+    "es": "La cláusula solo dice que m es una cota superior. ¿Cuál es la menor cota superior?"
+   },
+   "answer": [
+    "12",
+    "twelve",
+    "doce"
+   ],
+   "answerLabel": {
+    "en": "Values of m",
+    "es": "Valores de m"
+   },
+   "starter": "",
+   "solution": {
+    "en": "The weak spec says m ≥ 3, m ≥ 9 and m ≥ 4, that is m ≥ 9.\n= m ∈ {9, 10, …, 20}: 20 − 9 + 1 = 12\n---\nAdding ∃i. 0 ≤ i < n ∧ a[i] = m forces m ∈ {3, 9, 4}, and with the upper bound only m = 9 remains.\n∴ 12 values (the full spec allows 1)",
+    "es": "La especificación débil dice m ≥ 3, m ≥ 9 y m ≥ 4, es decir, m ≥ 9.\n= m ∈ {9, 10, …, 20}: 20 − 9 + 1 = 12\n---\nAgregar ∃i. 0 ≤ i < n ∧ a[i] = m obliga a m ∈ {3, 9, 4}, y con la cota superior solo queda m = 9.\n∴ 12 valores (la especificación completa permite 1)"
+   }
+  }
+ ],
+ "fm-hoare": [
+  {
+   "id": "fm-hoare-wp-sequence",
+   "lang": "paper",
+   "title": {
+    "en": "wp of a sequence",
+    "es": "wp de una secuencia"
+   },
+   "prompt": {
+    "en": "All variables are integers. Compute wp(x := x + 3; y := 2·x, y > 10) and simplify it to a condition on x.",
+    "es": "Todas las variables son enteras. Calcula wp(x := x + 3; y := 2·x, y > 10) y simplifícala a una condición sobre x."
+   },
+   "hint": {
+    "en": "Push y > 10 back through the second assignment first, then through the first.",
+    "es": "Empuja y > 10 hacia atrás primero por la segunda asignación y luego por la primera."
+   },
+   "answer": [
+    "x > 2",
+    "x>2",
+    "2 < x",
+    "x ≥ 3",
+    "x >= 3",
+    "3 ≤ x",
+    "3 <= x",
+    "x>=3"
+   ],
+   "answerLabel": {
+    "en": "wp =",
+    "es": "wp ="
+   },
+   "starter": "",
+   "solution": {
+    "en": "= wp(y := 2x, y > 10) = 2x > 10 ≡ x > 5\n---\n= wp(x := x + 3, x > 5) = x + 3 > 5 ≡ x > 2\n∴ x > 2 (over the integers, x ≥ 3)",
+    "es": "= wp(y := 2x, y > 10) = 2x > 10 ≡ x > 5\n---\n= wp(x := x + 3, x > 5) = x + 3 > 5 ≡ x > 2\n∴ x > 2 (en los enteros, x ≥ 3)"
+   }
+  },
+  {
+   "id": "fm-hoare-valid-triple",
+   "lang": "paper",
+   "title": {
+    "en": "Valid or not?",
+    "es": "¿Válido o no?"
+   },
+   "prompt": {
+    "en": "Is the Hoare triple {x ≥ 0} x := x·x − 1 {x ≥ 0} valid over the integers? Answer yes or no.",
+    "es": "¿Es válido el triple de Hoare {x ≥ 0} x := x·x − 1 {x ≥ 0} en los enteros? Responde sí o no."
+   },
+   "hint": {
+    "en": "Compute the wp and compare it with x ≥ 0, or try the smallest allowed x.",
+    "es": "Calcula la wp y compárala con x ≥ 0, o prueba el menor x permitido."
+   },
+   "answer": [
+    "no",
+    "invalid",
+    "not valid",
+    "false",
+    "inválido",
+    "invalido",
+    "no es válido",
+    "falso"
+   ],
+   "answerLabel": {
+    "en": "Valid?",
+    "es": "¿Válido?"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= wp(x := x² − 1, x ≥ 0) = x² − 1 ≥ 0 ≡ x ≥ 1 ∨ x ≤ −1\n---\nx ≥ 0 does not imply it: x = 0 satisfies the precondition and ends with x = −1.\n∴ no (counterexample x = 0)",
+    "es": "= wp(x := x² − 1, x ≥ 0) = x² − 1 ≥ 0 ≡ x ≥ 1 ∨ x ≤ −1\n---\nx ≥ 0 no la implica: x = 0 cumple la precondición y termina con x = −1.\n∴ no (contraejemplo x = 0)"
+   }
+  },
+  {
+   "id": "fm-hoare-wp-if",
+   "lang": "paper",
+   "title": {
+    "en": "wp of a conditional",
+    "es": "wp de un condicional"
+   },
+   "prompt": {
+    "en": "Compute wp(if x > 5 then y := x − 5 else y := 5 − x, y > 2) over the integers and simplify it to a condition on x.",
+    "es": "Calcula wp(if x > 5 then y := x − 5 else y := 5 − x, y > 2) en los enteros y simplifícala a una condición sobre x."
+   },
+   "hint": {
+    "en": "Each branch gives an implication; simplify both and combine.",
+    "es": "Cada rama da una implicación; simplifica ambas y combínalas."
+   },
+   "answer": [
+    "x < 3 ∨ x > 7",
+    "x > 7 ∨ x < 3",
+    "x<3 or x>7",
+    "x>7 or x<3",
+    "x < 3 or x > 7",
+    "x > 7 or x < 3",
+    "x<3||x>7",
+    "x>7||x<3",
+    "x ≤ 2 ∨ x ≥ 8",
+    "x ≥ 8 ∨ x ≤ 2",
+    "x<=2 or x>=8",
+    "x>=8 or x<=2",
+    "x<3∨x>7",
+    "x>7∨x<3",
+    "x < 3 o x > 7",
+    "x > 7 o x < 3",
+    "x<3 o x>7",
+    "x>7 o x<3",
+    "|x-5|>2",
+    "|x − 5| > 2"
+   ],
+   "answerLabel": {
+    "en": "wp =",
+    "es": "wp ="
+   },
+   "starter": "",
+   "solution": {
+    "en": "= then: x > 5 → x − 5 > 2, i.e. x > 5 → x > 7\n= else: x ≤ 5 → 5 − x > 2, i.e. x ≤ 5 → x < 3\n---\nCases: x > 7 ✓; 6 or 7 ✗ (first fails); 3, 4, 5 ✗ (second fails); x < 3 ✓.\n∴ x < 3 ∨ x > 7",
+    "es": "= then: x > 5 → x − 5 > 2, o sea x > 5 → x > 7\n= else: x ≤ 5 → 5 − x > 2, o sea x ≤ 5 → x < 3\n---\nCasos: x > 7 ✓; 6 o 7 ✗ (falla la primera); 3, 4, 5 ✗ (falla la segunda); x < 3 ✓.\n∴ x < 3 ∨ x > 7"
+   }
+  },
+  {
+   "id": "fm-hoare-variant-value",
+   "lang": "paper",
+   "title": {
+    "en": "Follow the variant",
+    "es": "Sigue la variante"
+   },
+   "prompt": {
+    "en": "Run subtraction-based Euclid (while a ≠ b: if a > b then a := a − b else b := b − a) from a = 35, b = 10 with variant V = a + b. What is V after exactly 3 iterations?",
+    "es": "Ejecuta Euclides por restas (while a ≠ b: if a > b then a := a − b else b := b − a) desde a = 35, b = 10 con variante V = a + b. ¿Cuánto vale V después de exactamente 3 iteraciones?"
+   },
+   "hint": {
+    "en": "Tabulate a, b and a + b after each iteration.",
+    "es": "Tabula a, b y a + b después de cada iteración."
+   },
+   "answer": [
+    "15",
+    "fifteen",
+    "quince",
+    "V=15"
+   ],
+   "answerLabel": {
+    "en": "V",
+    "es": "V"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| it  a   b   V\n| 0   35  10  45\n| 1   25  10  35\n| 2   15  10  25\n| 3   5   10  15\n---\nEach then-branch step removed b = 10 from V.\n∴ V = 15 (and the loop goes on to 5 5, gcd 5)",
+    "es": "| it  a   b   V\n| 0   35  10  45\n| 1   25  10  35\n| 2   15  10  25\n| 3   5   10  15\n---\nCada paso por la rama then le quitó b = 10 a V.\n∴ V = 15 (y el ciclo sigue hasta 5 5, mcd 5)"
+   }
+  },
+  {
+   "id": "fm-hoare-find-invariant",
+   "lang": "paper",
+   "title": {
+    "en": "Find the invariant, get the answer",
+    "es": "Encuentra el invariante y obtén la respuesta"
+   },
+   "prompt": {
+    "en": "Program: x := 0; y := 0; while x < 10 do { x := x + 1; y := y + 2·x − 1 }. Find an invariant relating x and y and use it to give the value of y when the loop exits.",
+    "es": "Programa: x := 0; y := 0; while x < 10 do { x := x + 1; y := y + 2·x − 1 }. Encuentra un invariante que relacione x e y y úsalo para dar el valor de y cuando el ciclo termina."
+   },
+   "hint": {
+    "en": "Tabulate the first few (x, y) pairs. Odd numbers 1, 3, 5, … add up to something familiar.",
+    "es": "Tabula los primeros pares (x, y). Los impares 1, 3, 5, … suman algo conocido."
+   },
+   "answer": [
+    "100",
+    "one hundred",
+    "cien",
+    "y=100"
+   ],
+   "answerLabel": {
+    "en": "y at exit",
+    "es": "y a la salida"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| x  0  1  2  3  4\n| y  0  1  4  9  16\nGuess I ≡ y = x² ∧ 0 ≤ x ≤ 10.\n---\nPreservation: after x := x + 1, y + 2x − 1 = (x − 1)² + 2x − 1 = x². ✓\nExit: x = 10, so y = 10².\n∴ y = 100",
+    "es": "| x  0  1  2  3  4\n| y  0  1  4  9  16\nConjetura I ≡ y = x² ∧ 0 ≤ x ≤ 10.\n---\nPreservación: después de x := x + 1, y + 2x − 1 = (x − 1)² + 2x − 1 = x². ✓\nSalida: x = 10, así que y = 10².\n∴ y = 100"
+   }
+  }
+ ],
+ "fm-model-checking": [
+  {
+   "id": "fm-mc-jugs-steps",
+   "lang": "paper",
+   "title": {
+    "en": "A shortest counterexample",
+    "es": "Un contraejemplo más corto"
+   },
+   "prompt": {
+    "en": "Jugs of 3 and 4 litres start empty. Each step fills a jug, empties a jug, or pours one into the other until it is empty or the other is full. A model checker checks the invariant \"the 4-litre jug never holds exactly 2 litres\". How many steps does its shortest counterexample have?",
+    "es": "Jarras de 3 y 4 litros empiezan vacías. Cada paso llena una jarra, vacía una jarra o vierte una en la otra hasta que quede vacía o la otra llena. Un verificador de modelos revisa el invariante \"la jarra de 4 litros nunca tiene exactamente 2 litros\". ¿Cuántos pasos tiene su contraejemplo más corto?"
+   },
+   "hint": {
+    "en": "Do a breadth-first search over (small, big) pairs and stop at the first state with big = 2.",
+    "es": "Haz una búsqueda a lo ancho sobre pares (small, big) y detente en el primer estado con big = 2."
+   },
+   "answer": [
+    "6",
+    "six",
+    "seis"
+   ],
+   "answerLabel": {
+    "en": "Steps",
+    "es": "Pasos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| depth  new (small,big)\n| 0      (0,0)\n| 1      (3,0) (0,4)\n| 2      (3,4) (0,3) (3,1)\n| 3      (3,3) (0,1)\n| 4      (2,4) (1,0)\n| 5      (2,0) (1,4)\n| 6      (0,2) …\n---\nOne shortest trace:\n| fill small    (3,0)\n| small→big     (0,3)\n| fill small    (3,3)\n| small→big     (2,4)\n| empty big     (2,0)\n| small→big     (0,2)\n∴ 6 steps",
+    "es": "| prof.  nuevos (small,big)\n| 0      (0,0)\n| 1      (3,0) (0,4)\n| 2      (3,4) (0,3) (3,1)\n| 3      (3,3) (0,1)\n| 4      (2,4) (1,0)\n| 5      (2,0) (1,4)\n| 6      (0,2) …\n---\nUna traza más corta:\n| llenar small  (3,0)\n| small→big     (0,3)\n| llenar small  (3,3)\n| small→big     (2,4)\n| vaciar big    (2,0)\n| small→big     (0,2)\n∴ 6 pasos"
+   }
+  },
+  {
+   "id": "fm-mc-ltl-count",
+   "lang": "paper",
+   "title": {
+    "en": "How many LTL formulas hold?",
+    "es": "¿Cuántas fórmulas LTL valen?"
+   },
+   "prompt": {
+    "en": "A lasso trace has stem {a}, {a, b}, {b} (positions 0, 1, 2) and then the loop {}, {a} repeated forever. At position 0, how many of these hold: a U b; G F a; F G a; G(b → X ¬b); X X b; G(a → F b)?",
+    "es": "Una traza en lazo tiene tallo {a}, {a, b}, {b} (posiciones 0, 1, 2) y luego el ciclo {}, {a} repetido para siempre. En la posición 0, ¿cuántas de estas valen: a U b; G F a; F G a; G(b → X ¬b); X X b; G(a → F b)?"
+   },
+   "hint": {
+    "en": "Formulas starting with G F or F G depend only on the loop. For the G formulas, look for a single position where the inner formula fails.",
+    "es": "Las fórmulas que empiezan con G F o F G solo dependen del ciclo. En las fórmulas con G, busca una sola posición donde falle la fórmula interna."
+   },
+   "answer": [
+    "3",
+    "three",
+    "tres"
+   ],
+   "answerLabel": {
+    "en": "Formulas that hold",
+    "es": "Fórmulas que valen"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| formula       holds?\n| a U b         yes (b at 1)\n| G F a         yes (loop)\n| F G a         no\n| G(b → X ¬b)   no (1 → 2)\n| X X b         yes (b at 2)\n| G(a → F b)    no\n---\nG(b → X ¬b) fails at 1: b there and b again at 2. G(a → F b) fails at the loop state {a}: b never occurs again.\n∴ 3",
+    "es": "| fórmula       ¿vale?\n| a U b         sí (b en 1)\n| G F a         sí (ciclo)\n| F G a         no\n| G(b → X ¬b)   no (1 → 2)\n| X X b         sí (b en 2)\n| G(a → F b)    no\n---\nG(b → X ¬b) falla en 1: ahí hay b y otra vez b en 2. G(a → F b) falla en el estado {a} del ciclo: b nunca vuelve a ocurrir.\n∴ 3"
+   }
+  },
+  {
+   "id": "fm-mc-label-eu",
+   "lang": "paper",
+   "title": {
+    "en": "Label E[p U q]",
+    "es": "Etiqueta E[p U q]"
+   },
+   "prompt": {
+    "en": "Kripke structure: s0 {p} → s1, s2; s1 {p} → s1, s3; s2 {q} → s0; s3 {} → s3. Run the labelling algorithm for E[p U q]. How many states are labelled?",
+    "es": "Estructura de Kripke: s0 {p} → s1, s2; s1 {p} → s1, s3; s2 {q} → s0; s3 {} → s3. Ejecuta el algoritmo de etiquetado para E[p U q]. ¿Cuántos estados quedan etiquetados?"
+   },
+   "hint": {
+    "en": "Start from the q-states and repeatedly add p-states that have some successor already labelled.",
+    "es": "Empieza con los estados con q y agrega repetidamente estados con p que tengan algún sucesor ya etiquetado."
+   },
+   "answer": [
+    "2",
+    "two",
+    "dos"
+   ],
+   "answerLabel": {
+    "en": "States",
+    "es": "Estados"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| round  set     why\n| 0      s2      q\n| 1      s2 s0   p, s0→s2\n| 2      no change\n---\ns1 has p but its successors s1, s3 are not labelled; s3 has no p.\n∴ 2 states: s0 and s2",
+    "es": "| ronda  conj.   por qué\n| 0      s2      q\n| 1      s2 s0   p, s0→s2\n| 2      sin cambio\n---\ns1 tiene p pero sus sucesores s1 y s3 no están etiquetados; s3 no tiene p.\n∴ 2 estados: s0 y s2"
+   }
+  },
+  {
+   "id": "fm-mc-explosion",
+   "lang": "paper",
+   "title": {
+    "en": "Count the state space",
+    "es": "Cuenta el espacio de estados"
+   },
+   "prompt": {
+    "en": "A protocol has 3 processes, each with a program counter over 4 locations, plus one shared variable turn ∈ {0, 1, 2}. What is the size of the full state space (all combinations, reachable or not)?",
+    "es": "Un protocolo tiene 3 procesos, cada uno con un contador de programa sobre 4 ubicaciones, más una variable compartida turn ∈ {0, 1, 2}. ¿Cuál es el tamaño del espacio de estados completo (todas las combinaciones, alcanzables o no)?"
+   },
+   "hint": {
+    "en": "Multiply the number of values of every variable.",
+    "es": "Multiplica el número de valores de cada variable."
+   },
+   "answer": [
+    "192",
+    "4^3*3",
+    "4³·3",
+    "4^3·3",
+    "64*3",
+    "one hundred ninety-two",
+    "ciento noventa y dos"
+   ],
+   "answerLabel": {
+    "en": "States",
+    "es": "Estados"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= program counters: 4 × 4 × 4 = 4³ = 64\n= turn: 3 values\n---\n= 64 × 3 = 192\n∴ 192 states (a fourth process would make it 768)",
+    "es": "= contadores de programa: 4 × 4 × 4 = 4³ = 64\n= turn: 3 valores\n---\n= 64 × 3 = 192\n∴ 192 estados (un cuarto proceso lo llevaría a 768)"
+   }
+  },
+  {
+   "id": "fm-mc-starvation-state",
+   "lang": "paper",
+   "title": {
+    "en": "Where does it starve?",
+    "es": "¿Dónde se queda esperando?"
+   },
+   "prompt": {
+    "en": "An arbiter: s0 {} → s1; s1 {req} → s2, s3; s2 {req, grant} → s0; s3 {req} → s3. The property AG(req → AF grant) fails. The counterexample is a lasso that ends by repeating one state forever. Which state?",
+    "es": "Un árbitro: s0 {} → s1; s1 {req} → s2, s3; s2 {req, grant} → s0; s3 {req} → s3. La propiedad AG(req → AF grant) falla. El contraejemplo es un lazo que termina repitiendo un estado para siempre. ¿Qué estado?"
+   },
+   "hint": {
+    "en": "Compute EG ¬grant and follow it from a state where req holds.",
+    "es": "Calcula EG ¬grant y síguelo desde un estado donde valga req."
+   },
+   "answer": [
+    "s3",
+    "3",
+    "state s3",
+    "estado s3"
+   ],
+   "answerLabel": {
+    "en": "State",
+    "es": "Estado"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= ¬grant states: s0, s1, s3\nShrink for EG ¬grant: s0 → s1 ✓, s1 → s3 ✓, s3 → s3 ✓\n= EG ¬grant = {s0, s1, s3}\n---\ns1 has req and EG ¬grant, so req → AF grant fails there.\n| s0 → s1 → s3 → s3 → …\n∴ s3 (the request waits there forever)",
+    "es": "= estados con ¬grant: s0, s1, s3\nEncoge para EG ¬grant: s0 → s1 ✓, s1 → s3 ✓, s3 → s3 ✓\n= EG ¬grant = {s0, s1, s3}\n---\ns1 tiene req y EG ¬grant, así que req → AF grant falla ahí.\n| s0 → s1 → s3 → s3 → …\n∴ s3 (la solicitud espera ahí para siempre)"
+   }
+  }
+ ],
+ "fm-solvers": [
+  {
+   "id": "fm-sat-model-count",
+   "lang": "paper",
+   "title": {
+    "en": "Count the models",
+    "es": "Cuenta los modelos"
+   },
+   "prompt": {
+    "en": "How many assignments to a, b, c satisfy (a ∨ b) ∧ (¬a ∨ c) ∧ (¬b ∨ ¬c)?",
+    "es": "¿Cuántas asignaciones de a, b, c satisfacen (a ∨ b) ∧ (¬a ∨ c) ∧ (¬b ∨ ¬c)?"
+   },
+   "hint": {
+    "en": "Split on a. If a is true, what do the second and third clauses force?",
+    "es": "Divide según a. Si a es verdadera, ¿qué fuerzan la segunda y la tercera cláusula?"
+   },
+   "answer": [
+    "2",
+    "two",
+    "dos"
+   ],
+   "answerLabel": {
+    "en": "Models",
+    "es": "Modelos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Case a = 1: (¬a ∨ c) forces c = 1, then (¬b ∨ ¬c) forces b = 0. (a ∨ b) holds. One model: 1 0 1.\n---\nCase a = 0: (a ∨ b) forces b = 1, then (¬b ∨ ¬c) forces c = 0. (¬a ∨ c) holds. One model: 0 1 0.\n∴ 2 models",
+    "es": "Caso a = 1: (¬a ∨ c) fuerza c = 1, luego (¬b ∨ ¬c) fuerza b = 0. (a ∨ b) se cumple. Un modelo: 1 0 1.\n---\nCaso a = 0: (a ∨ b) fuerza b = 1, luego (¬b ∨ ¬c) fuerza c = 0. (¬a ∨ c) se cumple. Un modelo: 0 1 0.\n∴ 2 modelos"
+   }
+  },
+  {
+   "id": "fm-sat-distribution-size",
+   "lang": "paper",
+   "title": {
+    "en": "The cost of distribution",
+    "es": "El costo de distribuir"
+   },
+   "prompt": {
+    "en": "Converting (a ∧ b) ∨ (c ∧ d) ∨ (e ∧ f) to CNF by distribution (without simplifying), how many clauses do you get?",
+    "es": "Al convertir (a ∧ b) ∨ (c ∧ d) ∨ (e ∧ f) a CNF por distribución (sin simplificar), ¿cuántas cláusulas obtienes?"
+   },
+   "hint": {
+    "en": "Each clause picks one literal from each conjunction.",
+    "es": "Cada cláusula elige un literal de cada conjunción."
+   },
+   "answer": [
+    "8",
+    "eight",
+    "ocho",
+    "2^3",
+    "2³"
+   ],
+   "answerLabel": {
+    "en": "Clauses",
+    "es": "Cláusulas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Every clause has the form (x ∨ y ∨ z) with x ∈ {a, b}, y ∈ {c, d}, z ∈ {e, f}:\n| (a∨c∨e) (a∨c∨f) (a∨d∨e)\n| (a∨d∨f) (b∨c∨e) (b∨c∨f)\n| (b∨d∨e) (b∨d∨f)\n---\n= 2 × 2 × 2 = 8\n∴ 8 clauses; with three literals per conjunction it would be 3³ = 27, while Tseitin stays linear",
+    "es": "Cada cláusula tiene la forma (x ∨ y ∨ z) con x ∈ {a, b}, y ∈ {c, d}, z ∈ {e, f}:\n| (a∨c∨e) (a∨c∨f) (a∨d∨e)\n| (a∨d∨f) (b∨c∨e) (b∨c∨f)\n| (b∨d∨e) (b∨d∨f)\n---\n= 2 × 2 × 2 = 8\n∴ 8 cláusulas; con tres literales por conjunción serían 3³ = 27, mientras que Tseitin se mantiene lineal"
+   }
+  },
+  {
+   "id": "fm-sat-dpll-decisions",
+   "lang": "paper",
+   "title": {
+    "en": "Count the DPLL decisions",
+    "es": "Cuenta las decisiones de DPLL"
+   },
+   "prompt": {
+    "en": "Run DPLL with unit propagation (no pure-literal rule) on (¬a ∨ b ∨ c) ∧ (¬a ∨ b ∨ ¬c) ∧ (¬a ∨ ¬b ∨ c) ∧ (¬a ∨ ¬b ∨ ¬c) ∧ (a ∨ b) ∧ (a ∨ ¬b ∨ c). Decide the first unassigned variable in the order a, b, c, trying true first. Count every branching choice as a decision, including the retry with the opposite value. How many decisions until a model is found?",
+    "es": "Ejecuta DPLL con propagación unitaria (sin la regla del literal puro) sobre (¬a ∨ b ∨ c) ∧ (¬a ∨ b ∨ ¬c) ∧ (¬a ∨ ¬b ∨ c) ∧ (¬a ∨ ¬b ∨ ¬c) ∧ (a ∨ b) ∧ (a ∨ ¬b ∨ c). Decide la primera variable sin asignar en el orden a, b, c, probando primero verdadero. Cuenta cada elección de rama como una decisión, incluido el reintento con el valor opuesto. ¿Cuántas decisiones hasta encontrar un modelo?"
+   },
+   "hint": {
+    "en": "After a = 1 nothing is forced yet, so b must be decided. Each value of b then forces c both ways.",
+    "es": "Después de a = 1 todavía nada queda forzado, así que hay que decidir b. Luego cada valor de b fuerza c en ambos sentidos."
+   },
+   "answer": [
+    "4",
+    "four",
+    "cuatro"
+   ],
+   "answerLabel": {
+    "en": "Decisions",
+    "es": "Decisiones"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| # decision  propagation\n| 1 a = 1     none\n| 2 b = 1     c (C3), C4 ✗\n| 3 b = 0     c (C1), C2 ✗\n---\nBoth values of b fail, so back to a.\n| 4 a = 0     b (C5), c (C6)\nAll clauses hold: a = 0, b = 1, c = 1.\n∴ 4 decisions (2 conflicts)",
+    "es": "| # decisión  propagación\n| 1 a = 1     ninguna\n| 2 b = 1     c (C3), C4 ✗\n| 3 b = 0     c (C1), C2 ✗\n---\nAmbos valores de b fallan, así que se regresa a a.\n| 4 a = 0     b (C5), c (C6)\nTodas las cláusulas se cumplen: a = 0, b = 1, c = 1.\n∴ 4 decisiones (2 conflictos)"
+   }
+  },
+  {
+   "id": "fm-smt-midpoint",
+   "lang": "paper",
+   "title": {
+    "en": "An 8-bit midpoint",
+    "es": "Un punto medio de 8 bits"
+   },
+   "prompt": {
+    "en": "In 8-bit two's-complement arithmetic (values −128..127, wrapping modulo 256), lo = 90 and hi = 110. What does mid = (lo + hi) / 2 evaluate to, with division truncating toward zero?",
+    "es": "En aritmética de complemento a dos de 8 bits (valores −128..127, con vuelta módulo 256), lo = 90 y hi = 110. ¿Cuánto vale mid = (lo + hi) / 2, con división truncada hacia cero?"
+   },
+   "hint": {
+    "en": "Compute lo + hi, subtract 256 if it is above 127, then divide.",
+    "es": "Calcula lo + hi, réstale 256 si pasa de 127 y luego divide."
+   },
+   "answer": [
+    "-28",
+    "−28",
+    "minus 28",
+    "menos 28"
+   ],
+   "answerLabel": {
+    "en": "mid",
+    "es": "mid"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= lo + hi = 200 > 127, so it wraps: 200 − 256 = −56\n= −56 / 2 = −28\n---\nThe safe form gives lo + (hi − lo)/2 = 90 + 10 = 100.\n∴ mid = −28",
+    "es": "= lo + hi = 200 > 127, así que da la vuelta: 200 − 256 = −56\n= −56 / 2 = −28\n---\nLa forma segura da lo + (hi − lo)/2 = 90 + 10 = 100.\n∴ mid = −28"
+   }
+  },
+  {
+   "id": "fm-bmc-depth",
+   "lang": "paper",
+   "title": {
+    "en": "At what bound does BMC find it?",
+    "es": "¿Con qué cota lo encuentra BMC?"
+   },
+   "prompt": {
+    "en": "A 3-bit counter has I(x) ≡ x = 1 and T(x, x′) ≡ x′ = (x + 3) mod 8. Bounded model checking checks the bad state x = 0 for k = 0, 1, 2, … What is the smallest k for which the BMC formula is satisfiable?",
+    "es": "Un contador de 3 bits tiene I(x) ≡ x = 1 y T(x, x′) ≡ x′ = (x + 3) mod 8. La verificación de modelos acotada revisa el estado malo x = 0 para k = 0, 1, 2, … ¿Cuál es el menor k para el que la fórmula de BMC es satisfacible?"
+   },
+   "hint": {
+    "en": "The transition is deterministic: list x₀, x₁, x₂, … until you hit 0.",
+    "es": "La transición es determinista: enumera x₀, x₁, x₂, … hasta llegar a 0."
+   },
+   "answer": [
+    "5",
+    "five",
+    "cinco",
+    "k=5"
+   ],
+   "answerLabel": {
+    "en": "k",
+    "es": "k"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| k   0  1  2  3  4  5\n| xₖ  1  4  7  2  5  0\n---\nFor k ≤ 4 no state is 0 (unsat); at k = 5, x₅ = 0 (sat).\n∴ k = 5",
+    "es": "| k   0  1  2  3  4  5\n| xₖ  1  4  7  2  5  0\n---\nPara k ≤ 4 ningún estado es 0 (unsat); con k = 5, x₅ = 0 (sat).\n∴ k = 5"
+   }
+  }
  ]
 }
