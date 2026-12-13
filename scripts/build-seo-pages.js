@@ -225,7 +225,7 @@ const ROUTE_PAGES = [
         route: '/python',
         filename: 'python.html',
         title: 'Intro to Programming with Python | CS Course Atlas',
-        description: 'A first programming course in Python: variables, decisions, loops, functions, lists and dictionaries, with runnable examples.',
+        description: 'A first programming course in Python, from zero to a solid CS1: variables, decisions, loops, functions, lists and dictionaries, files and exceptions, text processing and JSON, classes and objects, recursion, searching and sorting, and a capstone project, with runnable examples.',
         heading: 'Intro to Programming with Python',
         lead: 'A true first course for complete beginners.',
         moduleCategory: 'python'

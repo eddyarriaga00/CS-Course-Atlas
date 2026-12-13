@@ -132,6 +132,72 @@
      "'!'"
     ]
    ]
+  },
+  {
+   "id": "seconds-clock",
+   "title": {
+    "en": "Seconds to a clock",
+    "es": "Segundos a reloj"
+   },
+   "prompt": {
+    "en": "Write `clock(seconds)` that turns a number of seconds into a `'H:MM:SS'` string, for example `clock(3725)` is `'1:02:05'`. Use `//`, `%` and the format spec `:02d`.",
+    "es": "Escribe `clock(seconds)` que convierta una cantidad de segundos en una cadena `'H:MM:SS'`, por ejemplo `clock(3725)` es `'1:02:05'`. Usa `//`, `%` y el especificador de formato `:02d`."
+   },
+   "starter": "def clock(seconds):\n    return f'{seconds // 3600}:{seconds // 60}:{seconds}'\n",
+   "solution": "def clock(seconds):\n    hours = seconds // 3600\n    minutes = seconds % 3600 // 60\n    secs = seconds % 60\n    return f'{hours}:{minutes:02d}:{secs:02d}'\n",
+   "hint": {
+    "en": "Hours are `seconds // 3600`; the minutes left are `seconds % 3600 // 60`; the seconds left are `seconds % 60`. `:02d` pads with a zero, so 5 becomes `05`.",
+    "es": "Las horas son `seconds // 3600`; los minutos que quedan son `seconds % 3600 // 60`; los segundos que quedan son `seconds % 60`. `:02d` rellena con un cero, así que 5 se convierte en `05`."
+   },
+   "tests": [
+    [
+     "clock(3725)",
+     "'1:02:05'"
+    ],
+    [
+     "clock(59)",
+     "'0:00:59'"
+    ],
+    [
+     "clock(3600)",
+     "'1:00:00'"
+    ],
+    [
+     "clock(86399)",
+     "'23:59:59'"
+    ]
+   ]
+  },
+  {
+   "id": "email-user",
+   "title": {
+    "en": "Username from an email",
+    "es": "Usuario a partir de un correo"
+   },
+   "prompt": {
+    "en": "Write `username(email)` that returns the part before the `@`, in lower case and without surrounding spaces. Example: `username('  Ana.Ruiz@Example.com ')` is `'ana.ruiz'`.",
+    "es": "Escribe `username(email)` que devuelva la parte antes de la `@`, en minúsculas y sin espacios alrededor. Ejemplo: `username('  Ana.Ruiz@Example.com ')` es `'ana.ruiz'`."
+   },
+   "starter": "def username(email):\n    return email\n",
+   "solution": "def username(email):\n    return email.strip().lower().split('@')[0]\n",
+   "hint": {
+    "en": "Chain the methods: `strip()` the spaces, `lower()` the letters, then `split('@')` gives a list whose item 0 is the username.",
+    "es": "Encadena los métodos: `strip()` quita los espacios, `lower()` pasa a minúsculas y luego `split('@')` da una lista cuyo elemento 0 es el usuario."
+   },
+   "tests": [
+    [
+     "username('  Ana.Ruiz@Example.com ')",
+     "'ana.ruiz'"
+    ],
+    [
+     "username('BEN@school.edu')",
+     "'ben'"
+    ],
+    [
+     "username('x@y')",
+     "'x'"
+    ]
+   ]
   }
  ],
  "python-decisions-loops": [
@@ -278,6 +344,76 @@
      "0"
     ]
    ]
+  },
+  {
+   "id": "fizzbuzz-list",
+   "title": {
+    "en": "FizzBuzz as a list",
+    "es": "FizzBuzz en una lista"
+   },
+   "prompt": {
+    "en": "Write `fizzbuzz(n)` that returns a list of strings for the numbers 1 to `n`: `'Fizz'` for multiples of 3, `'Buzz'` for multiples of 5, `'FizzBuzz'` for multiples of both, and otherwise the number as a string.",
+    "es": "Escribe `fizzbuzz(n)` que devuelva una lista de cadenas para los números del 1 al `n`: `'Fizz'` para los múltiplos de 3, `'Buzz'` para los de 5, `'FizzBuzz'` para los múltiplos de ambos y, si no, el número como cadena."
+   },
+   "starter": "def fizzbuzz(n):\n    result = []\n    for i in range(1, n + 1):\n        if i % 3 == 0:\n            result.append('Fizz')\n        elif i % 5 == 0:\n            result.append('Buzz')\n        elif i % 15 == 0:\n            result.append('FizzBuzz')\n        else:\n            result.append(str(i))\n    return result\n",
+   "solution": "def fizzbuzz(n):\n    result = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            result.append('FizzBuzz')\n        elif i % 3 == 0:\n            result.append('Fizz')\n        elif i % 5 == 0:\n            result.append('Buzz')\n        else:\n            result.append(str(i))\n    return result\n",
+   "hint": {
+    "en": "The starter checks `% 3` first, so 15 becomes `'Fizz'` and the `% 15` branch never runs. Test the most specific case (multiple of 15) first.",
+    "es": "El código inicial revisa `% 3` primero, así que el 15 queda como `'Fizz'` y la rama de `% 15` nunca se ejecuta. Revisa primero el caso más específico (múltiplo de 15)."
+   },
+   "tests": [
+    [
+     "fizzbuzz(5)",
+     "['1', '2', 'Fizz', '4', 'Buzz']"
+    ],
+    [
+     "fizzbuzz(15)[-1]",
+     "'FizzBuzz'"
+    ],
+    [
+     "fizzbuzz(15).count('Fizz')",
+     "4"
+    ],
+    [
+     "fizzbuzz(0)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "collatz-steps",
+   "title": {
+    "en": "Collatz steps",
+    "es": "Pasos de Collatz"
+   },
+   "prompt": {
+    "en": "Write `collatz_steps(n)` that counts how many steps it takes for `n` (a positive integer) to reach 1, where each step replaces `n` by `n // 2` if it is even or by `3 * n + 1` if it is odd. Use a `while` loop.",
+    "es": "Escribe `collatz_steps(n)` que cuente cuántos pasos tarda `n` (un entero positivo) en llegar a 1, donde cada paso reemplaza `n` por `n // 2` si es par o por `3 * n + 1` si es impar. Usa un ciclo `while`."
+   },
+   "starter": "def collatz_steps(n):\n    steps = 0\n    return steps\n",
+   "solution": "def collatz_steps(n):\n    steps = 0\n    while n != 1:\n        if n % 2 == 0:\n            n = n // 2\n        else:\n            n = 3 * n + 1\n        steps += 1\n    return steps\n",
+   "hint": {
+    "en": "Loop `while n != 1:`, update `n` with an `if`/`else` on `n % 2`, and add 1 to `steps` each time round.",
+    "es": "Repite `while n != 1:`, actualiza `n` con un `if`/`else` según `n % 2` y suma 1 a `steps` en cada vuelta."
+   },
+   "tests": [
+    [
+     "collatz_steps(1)",
+     "0"
+    ],
+    [
+     "collatz_steps(6)",
+     "8"
+    ],
+    [
+     "collatz_steps(7)",
+     "16"
+    ],
+    [
+     "collatz_steps(27)",
+     "111"
+    ]
+   ]
   }
  ],
  "python-functions": [
@@ -416,6 +552,76 @@
      "(1, 2, 1.5)"
     ]
    ]
+  },
+  {
+   "id": "min-max",
+   "title": {
+    "en": "Smallest and largest",
+    "es": "Menor y mayor"
+   },
+   "prompt": {
+    "en": "Write `min_max(numbers)` that returns a tuple `(smallest, largest)` for a non-empty list, without using the built-in `min`, `max` or `sorted`.",
+    "es": "Escribe `min_max(numbers)` que devuelva una tupla `(menor, mayor)` para una lista no vacía, sin usar `min`, `max` ni `sorted` integrados."
+   },
+   "starter": "def min_max(numbers):\n    return numbers[0], numbers[-1]\n",
+   "solution": "def min_max(numbers):\n    low = high = numbers[0]\n    for n in numbers[1:]:\n        if n < low:\n            low = n\n        if n > high:\n            high = n\n    return low, high\n",
+   "hint": {
+    "en": "Start with `low = high = numbers[0]`, loop over the rest updating each one when you find something smaller or larger, and `return low, high`.",
+    "es": "Empieza con `low = high = numbers[0]`, recorre el resto actualizando cada uno cuando encuentres algo menor o mayor y haz `return low, high`."
+   },
+   "tests": [
+    [
+     "min_max([3, 9, 1, 7])",
+     "(1, 9)"
+    ],
+    [
+     "min_max([5])",
+     "(5, 5)"
+    ],
+    [
+     "min_max([-2, -8, 0])",
+     "(-8, 0)"
+    ],
+    [
+     "min_max([4, 4, 4])",
+     "(4, 4)"
+    ]
+   ]
+  },
+  {
+   "id": "make-tag",
+   "title": {
+    "en": "Defaults and keywords",
+    "es": "Valores por defecto y por nombre"
+   },
+   "prompt": {
+    "en": "Write `tag(text, name='p', css=None)` that returns an HTML element as a string: `tag('Hi')` is `'<p>Hi</p>'`, `tag('Hi', 'h1')` is `'<h1>Hi</h1>'` and `tag('Hi', css='big')` is `'<p class=\"big\">Hi</p>'`.",
+    "es": "Escribe `tag(text, name='p', css=None)` que devuelva un elemento HTML como cadena: `tag('Hi')` es `'<p>Hi</p>'`, `tag('Hi', 'h1')` es `'<h1>Hi</h1>'` y `tag('Hi', css='big')` es `'<p class=\"big\">Hi</p>'`."
+   },
+   "starter": "def tag(text, name, css):\n    return f'<{name}>{text}</{name}>'\n",
+   "solution": "def tag(text, name='p', css=None):\n    if css is None:\n        return f'<{name}>{text}</{name}>'\n    return f'<{name} class=\"{css}\">{text}</{name}>'\n",
+   "hint": {
+    "en": "Give the parameters defaults in the `def` line. Check `if css is None:` to decide whether to add the `class` attribute.",
+    "es": "Dales valores por defecto a los parámetros en la línea del `def`. Revisa `if css is None:` para decidir si agregar el atributo `class`."
+   },
+   "tests": [
+    [
+     "tag('Hi')",
+     "'<p>Hi</p>'"
+    ],
+    [
+     "tag('Hi', 'h1')",
+     "'<h1>Hi</h1>'"
+    ],
+    [
+     "tag('Hi', css='big')",
+     "'<p class=\"big\">Hi</p>'"
+    ],
+    [
+     "tag(css='x', text='Go', name='a')",
+     "'<a class=\"x\">Go</a>'"
+    ]
+   ]
   }
  ],
  "python-collections": [
@@ -540,6 +746,948 @@
     [
      "group_by_grade({'Zed': 'C', 'Al': 'C'})",
      "{'C': ['Al', 'Zed']}"
+    ]
+   ]
+  },
+  {
+   "id": "merge-inventory",
+   "title": {
+    "en": "Merge two inventories",
+    "es": "Unir dos inventarios"
+   },
+   "prompt": {
+    "en": "Write `merge(a, b)` that takes two dictionaries `{item: count}` and returns a NEW dictionary with every item from both and the counts added together. Do not change `a` or `b`.",
+    "es": "Escribe `merge(a, b)` que reciba dos diccionarios `{articulo: cantidad}` y devuelva un diccionario NUEVO con todos los artículos de ambos y las cantidades sumadas. No cambies `a` ni `b`."
+   },
+   "starter": "def merge(a, b):\n    a.update(b)\n    return a\n",
+   "solution": "def merge(a, b):\n    result = dict(a)\n    for item, count in b.items():\n        result[item] = result.get(item, 0) + count\n    return result\n",
+   "hint": {
+    "en": "Start from a copy, `result = dict(a)`, then loop over `b.items()` adding with `result.get(item, 0) + count`.",
+    "es": "Empieza con una copia, `result = dict(a)`, y luego recorre `b.items()` sumando con `result.get(item, 0) + count`."
+   },
+   "tests": [
+    [
+     "merge({'pen': 3, 'pad': 1}, {'pen': 2, 'ink': 5})",
+     "{'pen': 5, 'pad': 1, 'ink': 5}"
+    ],
+    [
+     "merge({}, {'a': 1})",
+     "{'a': 1}"
+    ],
+    [
+     "(lambda a, b: (merge(a, b), a))({'x': 1}, {'x': 1})",
+     "({'x': 2}, {'x': 1})"
+    ]
+   ]
+  },
+  {
+   "id": "common-friends",
+   "title": {
+    "en": "Friends in common",
+    "es": "Amigos en común"
+   },
+   "prompt": {
+    "en": "Write `common(a, b)` that takes two lists of names and returns a sorted list of the names that appear in both, without duplicates. Use sets.",
+    "es": "Escribe `common(a, b)` que reciba dos listas de nombres y devuelva una lista ordenada con los nombres que aparecen en ambas, sin duplicados. Usa conjuntos."
+   },
+   "starter": "def common(a, b):\n    return [name for name in a if name in b]\n",
+   "solution": "def common(a, b):\n    return sorted(set(a) & set(b))\n",
+   "hint": {
+    "en": "Turn both lists into sets, take the intersection with `&`, and wrap it in `sorted(...)` to get a list in order.",
+    "es": "Convierte ambas listas en conjuntos, toma la intersección con `&` y envuélvela en `sorted(...)` para obtener una lista en orden."
+   },
+   "tests": [
+    [
+     "common(['Ana', 'Ben', 'Cy'], ['Cy', 'Ana', 'Dee'])",
+     "['Ana', 'Cy']"
+    ],
+    [
+     "common(['Ana', 'Ana'], ['Ana'])",
+     "['Ana']"
+    ],
+    [
+     "common(['Zoe', 'Al'], ['Al', 'Zoe'])",
+     "['Al', 'Zoe']"
+    ],
+    [
+     "common([], ['x'])",
+     "[]"
+    ]
+   ]
+  }
+ ],
+ "python-files-errors": [
+  {
+   "id": "safe-int",
+   "title": {
+    "en": "A safe conversion",
+    "es": "Una conversión segura"
+   },
+   "prompt": {
+    "en": "Write `safe_int(text, default=0)` that returns `int(text)` when `text` is a whole number (spaces around it are fine) and returns `default` when the conversion raises `ValueError`.",
+    "es": "Escribe `safe_int(text, default=0)` que devuelva `int(text)` cuando `text` es un número entero (se permiten espacios alrededor) y devuelva `default` cuando la conversión lanza `ValueError`."
+   },
+   "starter": "def safe_int(text, default=0):\n    pass\n",
+   "solution": "def safe_int(text, default=0):\n    try:\n        return int(text)\n    except ValueError:\n        return default\n",
+   "hint": {
+    "en": "Put `return int(text)` inside `try:` and `return default` inside `except ValueError:`. `int()` already ignores surrounding spaces.",
+    "es": "Pon `return int(text)` dentro de `try:` y `return default` dentro de `except ValueError:`. `int()` ya ignora los espacios alrededor."
+   },
+   "tests": [
+    [
+     "safe_int('42')",
+     "42"
+    ],
+    [
+     "safe_int(' 7 ')",
+     "7"
+    ],
+    [
+     "safe_int('abc')",
+     "0"
+    ],
+    [
+     "safe_int('', -1)",
+     "-1"
+    ],
+    [
+     "safe_int('3.5', None)",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "safe-divide",
+   "title": {
+    "en": "Divide without crashing",
+    "es": "Dividir sin fallar"
+   },
+   "prompt": {
+    "en": "Write `safe_divide(a, b)` that returns `a / b` rounded to 2 decimals, or the string `'undefined'` when `b` is zero. Use `try`/`except ZeroDivisionError`, not an `if`.",
+    "es": "Escribe `safe_divide(a, b)` que devuelva `a / b` redondeado a 2 decimales, o la cadena `'undefined'` cuando `b` es cero. Usa `try`/`except ZeroDivisionError`, no un `if`."
+   },
+   "starter": "def safe_divide(a, b):\n    return round(a / b, 2)\n",
+   "solution": "def safe_divide(a, b):\n    try:\n        return round(a / b, 2)\n    except ZeroDivisionError:\n        return 'undefined'\n",
+   "hint": {
+    "en": "Wrap the division in `try:` and return `'undefined'` from `except ZeroDivisionError:`.",
+    "es": "Envuelve la división en `try:` y devuelve `'undefined'` desde `except ZeroDivisionError:`."
+   },
+   "tests": [
+    [
+     "safe_divide(10, 4)",
+     "2.5"
+    ],
+    [
+     "safe_divide(1, 3)",
+     "0.33"
+    ],
+    [
+     "safe_divide(5, 0)",
+     "'undefined'"
+    ],
+    [
+     "safe_divide(0, 7)",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "parse-scores",
+   "title": {
+    "en": "Keep the good lines",
+    "es": "Quedarse con las líneas buenas"
+   },
+   "prompt": {
+    "en": "Write `parse_scores(lines)` that takes a list of strings like `'Ana,91'` and returns a dictionary `{name: score}` with the score as an `int`. Skip blank lines and any line that does not split into exactly a name and a whole number. Strip spaces around names.",
+    "es": "Escribe `parse_scores(lines)` que reciba una lista de cadenas como `'Ana,91'` y devuelva un diccionario `{nombre: nota}` con la nota como `int`. Salta las líneas vacías y cualquier línea que no se separe exactamente en un nombre y un número entero. Quita los espacios alrededor de los nombres."
+   },
+   "starter": "def parse_scores(lines):\n    result = {}\n    for line in lines:\n        name, score = line.split(',')\n        result[name] = int(score)\n    return result\n",
+   "solution": "def parse_scores(lines):\n    result = {}\n    for line in lines:\n        line = line.strip()\n        if not line:\n            continue\n        try:\n            name, score = line.split(',')\n            result[name.strip()] = int(score)\n        except ValueError:\n            continue\n    return result\n",
+   "hint": {
+    "en": "Inside the loop, `strip()` the line and `continue` if it is empty. Both `name, score = line.split(',')` (wrong number of parts) and `int(score)` raise `ValueError`, so one `try`/`except ValueError` around them handles both.",
+    "es": "Dentro del ciclo, aplica `strip()` a la línea y haz `continue` si está vacía. Tanto `name, score = line.split(',')` (cantidad incorrecta de partes) como `int(score)` lanzan `ValueError`, así que un solo `try`/`except ValueError` alrededor de ambos los cubre."
+   },
+   "tests": [
+    [
+     "parse_scores(['Ana,91', 'Ben,78'])",
+     "{'Ana': 91, 'Ben': 78}"
+    ],
+    [
+     "parse_scores(['Ana,91', '', 'Chen,ninety', 'Fay;70', ' Eva , 88 '])",
+     "{'Ana': 91, 'Eva': 88}"
+    ],
+    [
+     "parse_scores(['a,b,c', '1,2'])",
+     "{'1': 2}"
+    ],
+    [
+     "parse_scores([])",
+     "{}"
+    ]
+   ]
+  },
+  {
+   "id": "check-age",
+   "title": {
+    "en": "Validate with raise",
+    "es": "Validar con raise"
+   },
+   "prompt": {
+    "en": "Write `check_age(age)` that raises `TypeError` if `age` is not an `int`, raises `ValueError` if it is below 0 or above 130, and otherwise returns `age`. (The tests call it through a helper that returns the name of the exception raised.)",
+    "es": "Escribe `check_age(age)` que lance `TypeError` si `age` no es un `int`, lance `ValueError` si es menor que 0 o mayor que 130 y, si no, devuelva `age`. (Las pruebas la llaman con una función auxiliar que devuelve el nombre de la excepción lanzada.)"
+   },
+   "starter": "def check_age(age):\n    return age\n\n\ndef outcome(value):\n    try:\n        return check_age(value)\n    except Exception as err:\n        return type(err).__name__\n",
+   "solution": "def check_age(age):\n    if not isinstance(age, int):\n        raise TypeError('age must be an int')\n    if age < 0 or age > 130:\n        raise ValueError('age must be between 0 and 130')\n    return age\n\n\ndef outcome(value):\n    try:\n        return check_age(value)\n    except Exception as err:\n        return type(err).__name__\n",
+   "hint": {
+    "en": "Check the type first with `isinstance(age, int)`, then the range. Use `raise TypeError(...)` and `raise ValueError(...)` with a short message. Leave `outcome` as it is.",
+    "es": "Revisa primero el tipo con `isinstance(age, int)` y después el rango. Usa `raise TypeError(...)` y `raise ValueError(...)` con un mensaje corto. Deja `outcome` como está."
+   },
+   "tests": [
+    [
+     "outcome(30)",
+     "30"
+    ],
+    [
+     "outcome(0)",
+     "0"
+    ],
+    [
+     "outcome(-1)",
+     "'ValueError'"
+    ],
+    [
+     "outcome(131)",
+     "'ValueError'"
+    ],
+    [
+     "outcome('30')",
+     "'TypeError'"
+    ],
+    [
+     "outcome(30.5)",
+     "'TypeError'"
+    ]
+   ]
+  },
+  {
+   "id": "count-lines",
+   "title": {
+    "en": "Lines, words and characters",
+    "es": "Líneas, palabras y caracteres"
+   },
+   "prompt": {
+    "en": "Write `stats(text)` that receives the full text of a file (as `f.read()` would return it) and returns a tuple `(lines, words, chars)`: the number of lines, of words (split on whitespace) and of characters, like the Unix `wc` command. An empty string has 0 lines.",
+    "es": "Escribe `stats(text)` que reciba el texto completo de un archivo (como lo devolvería `f.read()`) y devuelva una tupla `(lineas, palabras, caracteres)`: la cantidad de líneas, de palabras (separando por espacios) y de caracteres, como el comando `wc` de Unix. Una cadena vacía tiene 0 líneas."
+   },
+   "starter": "def stats(text):\n    return (0, 0, 0)\n",
+   "solution": "def stats(text):\n    return (len(text.splitlines()), len(text.split()), len(text))\n",
+   "hint": {
+    "en": "`text.splitlines()` gives one item per line (and an empty list for an empty string), `text.split()` gives the words and `len(text)` counts every character, newlines included.",
+    "es": "`text.splitlines()` da un elemento por línea (y una lista vacía para una cadena vacía), `text.split()` da las palabras y `len(text)` cuenta todos los caracteres, incluidos los saltos de línea."
+   },
+   "tests": [
+    [
+     "stats('milk\\nbread\\n')",
+     "(2, 2, 11)"
+    ],
+    [
+     "stats('one two three')",
+     "(1, 3, 13)"
+    ],
+    [
+     "stats('')",
+     "(0, 0, 0)"
+    ],
+    [
+     "stats('a b\\n\\nc\\n')",
+     "(3, 3, 7)"
+    ]
+   ]
+  },
+  {
+   "id": "fix-average",
+   "title": {
+    "en": "Fix the bug",
+    "es": "Corrige el error"
+   },
+   "prompt": {
+    "en": "This `average(numbers)` should return the mean of the list rounded to 1 decimal, and `None` for an empty list. It has two bugs: it skips the first number and crashes on an empty list. Fix it.",
+    "es": "Esta función `average(numbers)` debería devolver el promedio de la lista redondeado a 1 decimal, y `None` para una lista vacía. Tiene dos errores: se salta el primer número y falla con una lista vacía. Corrígela."
+   },
+   "starter": "def average(numbers):\n    total = 0\n    for i in range(1, len(numbers)):\n        total += numbers[i]\n    return round(total / len(numbers), 1)\n",
+   "solution": "def average(numbers):\n    if not numbers:\n        return None\n    total = 0\n    for i in range(len(numbers)):\n        total += numbers[i]\n    return round(total / len(numbers), 1)\n",
+   "hint": {
+    "en": "Run it in your head with `[10, 20]`: `range(1, 2)` only visits index 1. Start the range at 0 (or loop over the numbers directly), and return `None` before dividing when the list is empty.",
+    "es": "Ejecútala mentalmente con `[10, 20]`: `range(1, 2)` solo visita el índice 1. Empieza el rango en 0 (o recorre los números directamente) y devuelve `None` antes de dividir cuando la lista está vacía."
+   },
+   "tests": [
+    [
+     "average([10, 20])",
+     "15.0"
+    ],
+    [
+     "average([7])",
+     "7.0"
+    ],
+    [
+     "average([1, 2, 2])",
+     "1.7"
+    ],
+    [
+     "average([])",
+     "None"
+    ]
+   ]
+  }
+ ],
+ "python-strings-data": [
+  {
+   "id": "format-row",
+   "title": {
+    "en": "A receipt row",
+    "es": "Una fila de recibo"
+   },
+   "prompt": {
+    "en": "Write `row(item, qty, price)` that returns a 24-character line: the item left-aligned in 10 characters, the quantity right-aligned in 3, the text ` x `, and the total `qty * price` right-aligned in 8 characters with 2 decimals. Example: `row('Tea', 2, 1.5)` is `'Tea         2 x     3.00'`.",
+    "es": "Escribe `row(item, qty, price)` que devuelva una línea de 24 caracteres: el artículo alineado a la izquierda en 10 caracteres, la cantidad alineada a la derecha en 3, el texto ` x ` y el total `qty * price` alineado a la derecha en 8 caracteres con 2 decimales. Ejemplo: `row('Tea', 2, 1.5)` es `'Tea         2 x     3.00'`."
+   },
+   "starter": "def row(item, qty, price):\n    return f'{item} {qty} x {qty * price}'\n",
+   "solution": "def row(item, qty, price):\n    return f'{item:<10}{qty:>3} x {qty * price:>8.2f}'\n",
+   "hint": {
+    "en": "Use one f-string with three format specs: `{item:<10}`, `{qty:>3}` and `{qty * price:>8.2f}`, with ` x ` between the last two.",
+    "es": "Usa una f-string con tres especificadores: `{item:<10}`, `{qty:>3}` y `{qty * price:>8.2f}`, con ` x ` entre los dos últimos."
+   },
+   "tests": [
+    [
+     "row('Tea', 2, 1.5)",
+     "'Tea         2 x     3.00'"
+    ],
+    [
+     "row('Croissant', 1, 3.1)",
+     "'Croissant   1 x     3.10'"
+    ],
+    [
+     "len(row('Juice', 12, 4))",
+     "24"
+    ],
+    [
+     "row('Cake', 10, 12.25)",
+     "'Cake       10 x   122.50'"
+    ]
+   ]
+  },
+  {
+   "id": "long-words",
+   "title": {
+    "en": "Long words, shouted",
+    "es": "Palabras largas, en mayúsculas"
+   },
+   "prompt": {
+    "en": "Write `long_words(text, n)` that returns, using a list comprehension, the words of `text` (split on whitespace) that have more than `n` letters, in upper case and in their original order.",
+    "es": "Escribe `long_words(text, n)` que devuelva, usando una comprensión de lista, las palabras de `text` (separadas por espacios) que tienen más de `n` letras, en mayúsculas y en su orden original."
+   },
+   "starter": "def long_words(text, n):\n    return []\n",
+   "solution": "def long_words(text, n):\n    return [w.upper() for w in text.split() if len(w) > n]\n",
+   "hint": {
+    "en": "`[w.upper() for w in text.split() if len(w) > n]`: the transformation first, the filter at the end.",
+    "es": "`[w.upper() for w in text.split() if len(w) > n]`: primero la transformación y el filtro al final."
+   },
+   "tests": [
+    [
+     "long_words('the quick brown fox jumps', 4)",
+     "['QUICK', 'BROWN', 'JUMPS']"
+    ],
+    [
+     "long_words('a bb ccc', 1)",
+     "['BB', 'CCC']"
+    ],
+    [
+     "long_words('tiny', 10)",
+     "[]"
+    ],
+    [
+     "long_words('', 0)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "rank-players",
+   "title": {
+    "en": "Leaderboard",
+    "es": "Tabla de posiciones"
+   },
+   "prompt": {
+    "en": "Write `leaderboard(scores)` that takes a dictionary `{name: points}` and returns a list of names ordered by points from highest to lowest, with ties in alphabetical order.",
+    "es": "Escribe `leaderboard(scores)` que reciba un diccionario `{nombre: puntos}` y devuelva una lista de nombres ordenada por puntos de mayor a menor, con los empates en orden alfabético."
+   },
+   "starter": "def leaderboard(scores):\n    return sorted(scores)\n",
+   "solution": "def leaderboard(scores):\n    return [name for name, pts in sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))]\n",
+   "hint": {
+    "en": "Sort `scores.items()` with `key=lambda kv: (-kv[1], kv[0])`, then keep only the names with a comprehension.",
+    "es": "Ordena `scores.items()` con `key=lambda kv: (-kv[1], kv[0])` y luego conserva solo los nombres con una comprensión."
+   },
+   "tests": [
+    [
+     "leaderboard({'Ana': 30, 'Ben': 45, 'Cy': 30})",
+     "['Ben', 'Ana', 'Cy']"
+    ],
+    [
+     "leaderboard({'zoe': 1, 'al': 1, 'mo': 2})",
+     "['mo', 'al', 'zoe']"
+    ],
+    [
+     "leaderboard({})",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "word-freq",
+   "title": {
+    "en": "Top words",
+    "es": "Palabras más frecuentes"
+   },
+   "prompt": {
+    "en": "Write `top_words(text, k)` that returns the `k` most frequent words as a list of `(word, count)` tuples. Ignore case, treat every non-letter character as a separator, and order by count (highest first), then alphabetically.",
+    "es": "Escribe `top_words(text, k)` que devuelva las `k` palabras más frecuentes como una lista de tuplas `(palabra, cantidad)`. Ignora las mayúsculas, trata todo carácter que no sea letra como separador y ordena por cantidad (de mayor a menor) y luego alfabéticamente."
+   },
+   "starter": "def top_words(text, k):\n    counts = {}\n    for w in text.split():\n        counts[w] = counts.get(w, 0) + 1\n    return list(counts.items())[:k]\n",
+   "solution": "def top_words(text, k):\n    cleaned = ''.join(ch.lower() if ch.isalpha() else ' ' for ch in text)\n    counts = {}\n    for w in cleaned.split():\n        counts[w] = counts.get(w, 0) + 1\n    return sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:k]\n",
+   "hint": {
+    "en": "First clean: `''.join(ch.lower() if ch.isalpha() else ' ' for ch in text)`. Count with a dictionary, then `sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:k]`.",
+    "es": "Primero limpia: `''.join(ch.lower() if ch.isalpha() else ' ' for ch in text)`. Cuenta con un diccionario y luego usa `sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:k]`."
+   },
+   "tests": [
+    [
+     "top_words('The cat and the hat. The END!', 2)",
+     "[('the', 3), ('and', 1)]"
+    ],
+    [
+     "top_words('b a b a c', 3)",
+     "[('a', 2), ('b', 2), ('c', 1)]"
+    ],
+    [
+     "top_words('Hi-hi, HI!', 1)",
+     "[('hi', 3)]"
+    ],
+    [
+     "top_words('', 2)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "json-titles",
+   "title": {
+    "en": "Read JSON",
+    "es": "Leer JSON"
+   },
+   "prompt": {
+    "en": "Write `titles_after(json_text, year)` that parses a JSON array of book objects (each with `\"title\"` and `\"year\"`) and returns the titles of books published after `year`, sorted alphabetically.",
+    "es": "Escribe `titles_after(json_text, year)` que interprete un arreglo JSON de objetos libro (cada uno con `\"title\"` y `\"year\"`) y devuelva los títulos de los libros publicados después de `year`, en orden alfabético."
+   },
+   "starter": "def titles_after(json_text, year):\n    return []\n",
+   "solution": "import json\n\n\ndef titles_after(json_text, year):\n    books = json.loads(json_text)\n    return sorted(b['title'] for b in books if b['year'] > year)\n",
+   "hint": {
+    "en": "`import json`, then `books = json.loads(json_text)` gives a list of dictionaries. Filter with a comprehension and wrap it in `sorted(...)`.",
+    "es": "`import json` y luego `books = json.loads(json_text)` te da una lista de diccionarios. Filtra con una comprensión y envuélvela en `sorted(...)`."
+   },
+   "tests": [
+    [
+     "titles_after('[{\"title\": \"Holes\", \"year\": 1998}, {\"title\": \"Emma\", \"year\": 1815}, {\"title\": \"Dune\", \"year\": 1965}]', 1900)",
+     "['Dune', 'Holes']"
+    ],
+    [
+     "titles_after('[]', 2000)",
+     "[]"
+    ],
+    [
+     "titles_after('[{\"title\": \"B\", \"year\": 2001}, {\"title\": \"A\", \"year\": 2001}]', 2000)",
+     "['A', 'B']"
+    ]
+   ]
+  },
+  {
+   "id": "group-averages",
+   "title": {
+    "en": "Averages by group",
+    "es": "Promedios por grupo"
+   },
+   "prompt": {
+    "en": "Write `averages(lines)` where each line looks like `'ana,math,90'`. Return a dictionary `{subject: average}` with each average rounded to 1 decimal.",
+    "es": "Escribe `averages(lines)` donde cada línea tiene la forma `'ana,math,90'`. Devuelve un diccionario `{materia: promedio}` con cada promedio redondeado a 1 decimal."
+   },
+   "starter": "def averages(lines):\n    return {}\n",
+   "solution": "def averages(lines):\n    groups = {}\n    for line in lines:\n        name, subject, score = line.split(',')\n        groups.setdefault(subject, []).append(int(score))\n    return {s: round(sum(v) / len(v), 1) for s, v in groups.items()}\n",
+   "hint": {
+    "en": "Group first: `groups.setdefault(subject, []).append(int(score))`. Then a dict comprehension computes `round(sum(v) / len(v), 1)` for each subject.",
+    "es": "Agrupa primero: `groups.setdefault(subject, []).append(int(score))`. Luego una comprensión de diccionario calcula `round(sum(v) / len(v), 1)` para cada materia."
+   },
+   "tests": [
+    [
+     "averages(['ana,math,90', 'ben,math,72', 'ana,art,85'])",
+     "{'math': 81.0, 'art': 85.0}"
+    ],
+    [
+     "averages(['a,x,1', 'b,x,2', 'c,x,2'])",
+     "{'x': 1.7}"
+    ],
+    [
+     "averages([])",
+     "{}"
+    ]
+   ]
+  }
+ ],
+ "python-oop": [
+  {
+   "id": "rectangle",
+   "title": {
+    "en": "A Rectangle class",
+    "es": "Una clase Rectangle"
+   },
+   "prompt": {
+    "en": "Write a class `Rectangle` whose `__init__` takes `width` and `height`, with methods `area()` and `perimeter()`, and `is_square()` that returns `True` when both sides are equal.",
+    "es": "Escribe una clase `Rectangle` cuyo `__init__` recibe `width` y `height`, con los métodos `area()` y `perimeter()`, y `is_square()` que devuelve `True` cuando los dos lados son iguales."
+   },
+   "starter": "class Rectangle:\n    def __init__(self, width, height):\n        pass\n",
+   "solution": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\n    def perimeter(self):\n        return 2 * (self.width + self.height)\n\n    def is_square(self):\n        return self.width == self.height\n",
+   "hint": {
+    "en": "Store the sizes with `self.width = width` and `self.height = height`, then use `self.width` and `self.height` inside each method.",
+    "es": "Guarda las medidas con `self.width = width` y `self.height = height`, y luego usa `self.width` y `self.height` dentro de cada método."
+   },
+   "tests": [
+    [
+     "Rectangle(3, 4).area()",
+     "12"
+    ],
+    [
+     "Rectangle(3, 4).perimeter()",
+     "14"
+    ],
+    [
+     "Rectangle(5, 5).is_square()",
+     "True"
+    ],
+    [
+     "Rectangle(2, 7).is_square()",
+     "False"
+    ],
+    [
+     "Rectangle(2.5, 2).area()",
+     "5.0"
+    ]
+   ]
+  },
+  {
+   "id": "counter-class",
+   "title": {
+    "en": "A click counter",
+    "es": "Un contador de clics"
+   },
+   "prompt": {
+    "en": "Write a class `Clicker` with a `count` attribute starting at 0, a method `click(times=1)` that adds `times` and returns the new count, and `reset()` that sets it back to 0. Two clickers must not share their count.",
+    "es": "Escribe una clase `Clicker` con un atributo `count` que empieza en 0, un método `click(times=1)` que suma `times` y devuelve la nueva cuenta, y `reset()` que la vuelve a 0. Dos contadores no deben compartir su cuenta."
+   },
+   "starter": "class Clicker:\n    count = 0\n\n    def click(self, times=1):\n        Clicker.count += times\n        return Clicker.count\n\n    def reset(self):\n        Clicker.count = 0\n",
+   "solution": "class Clicker:\n    def __init__(self):\n        self.count = 0\n\n    def click(self, times=1):\n        self.count += times\n        return self.count\n\n    def reset(self):\n        self.count = 0\n",
+   "hint": {
+    "en": "The starter keeps the count on the class, so every clicker shares it. Create it in `__init__` with `self.count = 0` and use `self.count` in the methods.",
+    "es": "El código inicial guarda la cuenta en la clase, así que todos los contadores la comparten. Créala en `__init__` con `self.count = 0` y usa `self.count` en los métodos."
+   },
+   "tests": [
+    [
+     "Clicker().click()",
+     "1"
+    ],
+    [
+     "(lambda c: (c.click(), c.click(3)))(Clicker())",
+     "(1, 4)"
+    ],
+    [
+     "(lambda a, b: (a.click(5), b.click(), a.count))(Clicker(), Clicker())",
+     "(5, 1, 5)"
+    ],
+    [
+     "(lambda c: (c.click(2), c.reset(), c.count))(Clicker())",
+     "(2, None, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "point-dunder",
+   "title": {
+    "en": "Points that add up",
+    "es": "Puntos que se suman"
+   },
+   "prompt": {
+    "en": "Write a class `Point` with `x` and `y`, plus `__repr__` returning `'Point(x, y)'` (for example `'Point(1, 2)'`), `__eq__` comparing both coordinates, and `__add__` returning a new `Point` with the coordinates added.",
+    "es": "Escribe una clase `Point` con `x` e `y`, además de `__repr__` que devuelva `'Point(x, y)'` (por ejemplo `'Point(1, 2)'`), `__eq__` que compare ambas coordenadas y `__add__` que devuelva un `Point` nuevo con las coordenadas sumadas."
+   },
+   "starter": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n",
+   "solution": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __repr__(self):\n        return f'Point({self.x}, {self.y})'\n\n    def __eq__(self, other):\n        return isinstance(other, Point) and self.x == other.x and self.y == other.y\n\n    def __add__(self, other):\n        return Point(self.x + other.x, self.y + other.y)\n",
+   "hint": {
+    "en": "`__repr__` returns an f-string; `__eq__` compares `self.x == other.x and self.y == other.y`; `__add__` returns `Point(self.x + other.x, self.y + other.y)`.",
+    "es": "`__repr__` devuelve una f-string; `__eq__` compara `self.x == other.x and self.y == other.y`; `__add__` devuelve `Point(self.x + other.x, self.y + other.y)`."
+   },
+   "tests": [
+    [
+     "repr(Point(1, 2))",
+     "'Point(1, 2)'"
+    ],
+    [
+     "Point(1, 2) == Point(1, 2)",
+     "True"
+    ],
+    [
+     "Point(1, 2) == Point(2, 1)",
+     "False"
+    ],
+    [
+     "repr(Point(1, 2) + Point(3, 4))",
+     "'Point(4, 6)'"
+    ],
+    [
+     "str([Point(0, 0)])",
+     "'[Point(0, 0)]'"
+    ]
+   ]
+  },
+  {
+   "id": "shapes-inherit",
+   "title": {
+    "en": "Shapes and inheritance",
+    "es": "Figuras y herencia"
+   },
+   "prompt": {
+    "en": "A class `Shape` is given, with `name` and an `area()` that returns 0 and a `describe()` method. Write subclasses `Square(side)` and `Circle(radius)` that call `super().__init__` with the names `'square'` and `'circle'` and override `area()`. Use `3.14159` for pi. Do not change `Shape`.",
+    "es": "Se da una clase `Shape` con `name`, un `area()` que devuelve 0 y un método `describe()`. Escribe las subclases `Square(side)` y `Circle(radius)` que llamen a `super().__init__` con los nombres `'square'` y `'circle'` y reemplacen `area()`. Usa `3.14159` como pi. No cambies `Shape`."
+   },
+   "starter": "class Shape:\n    def __init__(self, name):\n        self.name = name\n\n    def area(self):\n        return 0\n\n    def describe(self):\n        return f'{self.name} with area {self.area():.2f}'\n\n\nclass Square(Shape):\n    pass\n\n\nclass Circle(Shape):\n    pass\n",
+   "solution": "class Shape:\n    def __init__(self, name):\n        self.name = name\n\n    def area(self):\n        return 0\n\n    def describe(self):\n        return f'{self.name} with area {self.area():.2f}'\n\n\nclass Square(Shape):\n    def __init__(self, side):\n        super().__init__('square')\n        self.side = side\n\n    def area(self):\n        return self.side * self.side\n\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        super().__init__('circle')\n        self.radius = radius\n\n    def area(self):\n        return 3.14159 * self.radius ** 2\n",
+   "hint": {
+    "en": "Each subclass needs its own `__init__` that calls `super().__init__('square')` (or `'circle'`) and stores its size, plus an `area()` method. `describe()` is inherited and calls your `area()` automatically.",
+    "es": "Cada subclase necesita su propio `__init__` que llame a `super().__init__('square')` (o `'circle'`) y guarde su medida, además de un método `area()`. `describe()` se hereda y llama a tu `area()` automáticamente."
+   },
+   "tests": [
+    [
+     "Square(3).area()",
+     "9"
+    ],
+    [
+     "Square(3).describe()",
+     "'square with area 9.00'"
+    ],
+    [
+     "Circle(1).describe()",
+     "'circle with area 3.14'"
+    ],
+    [
+     "isinstance(Circle(2), Shape)",
+     "True"
+    ],
+    [
+     "[s.name for s in [Square(1), Circle(1)]]",
+     "['square', 'circle']"
+    ]
+   ]
+  },
+  {
+   "id": "stack-class",
+   "title": {
+    "en": "A stack of plates",
+    "es": "Una pila de platos"
+   },
+   "prompt": {
+    "en": "Write a class `Stack` with `push(item)`, `pop()` that removes and returns the top item (or returns `None` if the stack is empty), `peek()` that returns the top item without removing it (or `None`), and `__len__`.",
+    "es": "Escribe una clase `Stack` con `push(item)`, `pop()` que quita y devuelve el elemento de arriba (o devuelve `None` si la pila está vacía), `peek()` que devuelve el elemento de arriba sin quitarlo (o `None`) y `__len__`."
+   },
+   "starter": "class Stack:\n    def __init__(self):\n        self.items = []\n",
+   "solution": "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def push(self, item):\n        self.items.append(item)\n\n    def pop(self):\n        return self.items.pop() if self.items else None\n\n    def peek(self):\n        return self.items[-1] if self.items else None\n\n    def __len__(self):\n        return len(self.items)\n",
+   "hint": {
+    "en": "Keep a list in `self.items`: `append` to push, `pop()` to take the last item, `[-1]` to peek. Check `if self.items` first to return `None` when it is empty.",
+    "es": "Guarda una lista en `self.items`: `append` para apilar, `pop()` para sacar el último y `[-1]` para mirarlo. Revisa primero `if self.items` para devolver `None` cuando está vacía."
+   },
+   "tests": [
+    [
+     "(lambda s: (s.push(1), s.push(2), s.pop(), s.pop(), s.pop()))(Stack())",
+     "(None, None, 2, 1, None)"
+    ],
+    [
+     "(lambda s: (s.push('a'), s.peek(), len(s)))(Stack())",
+     "(None, 'a', 1)"
+    ],
+    [
+     "len(Stack())",
+     "0"
+    ],
+    [
+     "Stack().peek()",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "dataclass-order",
+   "title": {
+    "en": "Orders with a dataclass",
+    "es": "Pedidos con una dataclass"
+   },
+   "prompt": {
+    "en": "Using `@dataclass`, write `Item` with fields `name: str`, `price: float` and `qty: int = 1`. Then write a function `order_total(items)` that returns the total of `price * qty` rounded to 2 decimals.",
+    "es": "Usando `@dataclass`, escribe `Item` con los campos `name: str`, `price: float` y `qty: int = 1`. Luego escribe una función `order_total(items)` que devuelva el total de `price * qty` redondeado a 2 decimales."
+   },
+   "starter": "from dataclasses import dataclass\n\n\nclass Item:\n    pass\n\n\ndef order_total(items):\n    return 0\n",
+   "solution": "from dataclasses import dataclass\n\n\n@dataclass\nclass Item:\n    name: str\n    price: float\n    qty: int = 1\n\n\ndef order_total(items):\n    return round(sum(i.price * i.qty for i in items), 2)\n",
+   "hint": {
+    "en": "Put `@dataclass` above the class and list the fields with type annotations; `qty: int = 1` gives the default. The total is `sum(i.price * i.qty for i in items)`.",
+    "es": "Pon `@dataclass` encima de la clase y lista los campos con anotaciones de tipo; `qty: int = 1` da el valor por defecto. El total es `sum(i.price * i.qty for i in items)`."
+   },
+   "tests": [
+    [
+     "Item('pen', 1.5).qty",
+     "1"
+    ],
+    [
+     "repr(Item('pen', 1.5, 3))",
+     "\"Item(name='pen', price=1.5, qty=3)\""
+    ],
+    [
+     "Item('a', 2.0) == Item('a', 2.0)",
+     "True"
+    ],
+    [
+     "order_total([Item('pen', 1.5, 3), Item('pad', 2.25)])",
+     "6.75"
+    ],
+    [
+     "order_total([])",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "python-algorithms-projects": [
+  {
+   "id": "rec-sum-digits",
+   "title": {
+    "en": "Sum of digits, recursively",
+    "es": "Suma de dígitos, con recursión"
+   },
+   "prompt": {
+    "en": "Write a recursive function `digit_sum(n)` that returns the sum of the digits of a non-negative integer `n` (for example `digit_sum(1234)` is 10). Use `n % 10` for the last digit and `n // 10` for the rest; do not convert to a string.",
+    "es": "Escribe una función recursiva `digit_sum(n)` que devuelva la suma de los dígitos de un entero no negativo `n` (por ejemplo `digit_sum(1234)` es 10). Usa `n % 10` para el último dígito y `n // 10` para el resto; no lo conviertas en cadena."
+   },
+   "starter": "def digit_sum(n):\n    return n % 10\n",
+   "solution": "def digit_sum(n):\n    if n < 10:\n        return n\n    return n % 10 + digit_sum(n // 10)\n",
+   "hint": {
+    "en": "Base case: a number below 10 is its own digit sum. Recursive case: the last digit plus `digit_sum(n // 10)`.",
+    "es": "Caso base: un número menor que 10 es su propia suma de dígitos. Caso recursivo: el último dígito más `digit_sum(n // 10)`."
+   },
+   "tests": [
+    [
+     "digit_sum(1234)",
+     "10"
+    ],
+    [
+     "digit_sum(7)",
+     "7"
+    ],
+    [
+     "digit_sum(0)",
+     "0"
+    ],
+    [
+     "digit_sum(99999)",
+     "45"
+    ],
+    [
+     "digit_sum(1000001)",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "rec-flatten",
+   "title": {
+    "en": "Flatten nested lists",
+    "es": "Aplanar listas anidadas"
+   },
+   "prompt": {
+    "en": "Write a recursive `flatten(items)` that takes a list which may contain numbers and other lists (nested to any depth) and returns one flat list with every number in order.",
+    "es": "Escribe una función recursiva `flatten(items)` que reciba una lista que puede contener números y otras listas (anidadas a cualquier profundidad) y devuelva una sola lista plana con todos los números en orden."
+   },
+   "starter": "def flatten(items):\n    result = []\n    for item in items:\n        if isinstance(item, list):\n            result.extend(item)\n        else:\n            result.append(item)\n    return result\n",
+   "solution": "def flatten(items):\n    result = []\n    for item in items:\n        if isinstance(item, list):\n            result.extend(flatten(item))\n        else:\n            result.append(item)\n    return result\n",
+   "hint": {
+    "en": "The starter only handles one level. Replace `result.extend(item)` with `result.extend(flatten(item))` so inner lists are flattened too.",
+    "es": "El código inicial solo maneja un nivel. Cambia `result.extend(item)` por `result.extend(flatten(item))` para que las listas internas también se aplanen."
+   },
+   "tests": [
+    [
+     "flatten([1, [2, 3]])",
+     "[1, 2, 3]"
+    ],
+    [
+     "flatten([1, [2, [3, [4]]], 5])",
+     "[1, 2, 3, 4, 5]"
+    ],
+    [
+     "flatten([[], [[]], 6])",
+     "[6]"
+    ],
+    [
+     "flatten([])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "binary-search",
+   "title": {
+    "en": "Binary search with a step count",
+    "es": "Búsqueda binaria contando pasos"
+   },
+   "prompt": {
+    "en": "Write `binary_search(items, target)` for a sorted list. Return a tuple `(index, steps)`: the index of `target` (or `-1` if it is missing) and how many times the middle item was compared. Use `mid = (low + high) // 2`.",
+    "es": "Escribe `binary_search(items, target)` para una lista ordenada. Devuelve una tupla `(indice, pasos)`: el índice de `target` (o `-1` si no está) y cuántas veces se comparó con el elemento del medio. Usa `mid = (low + high) // 2`."
+   },
+   "starter": "def binary_search(items, target):\n    for i, value in enumerate(items):\n        if value == target:\n            return i, i + 1\n    return -1, len(items)\n",
+   "solution": "def binary_search(items, target):\n    low, high, steps = 0, len(items) - 1, 0\n    while low <= high:\n        steps += 1\n        mid = (low + high) // 2\n        if items[mid] == target:\n            return mid, steps\n        if items[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1, steps\n",
+   "hint": {
+    "en": "Keep `low` and `high`. In a `while low <= high` loop: count a step, compute `mid`, return if found, otherwise move `low = mid + 1` or `high = mid - 1`.",
+    "es": "Mantén `low` y `high`. En un ciclo `while low <= high`: cuenta un paso, calcula `mid`, devuelve si lo encontraste y si no mueve `low = mid + 1` o `high = mid - 1`."
+   },
+   "tests": [
+    [
+     "binary_search([1, 3, 5, 7, 9, 11, 13], 7)",
+     "(3, 1)"
+    ],
+    [
+     "binary_search([1, 3, 5, 7, 9, 11, 13], 13)",
+     "(6, 3)"
+    ],
+    [
+     "binary_search([1, 3, 5, 7, 9, 11, 13], 4)",
+     "(-1, 3)"
+    ],
+    [
+     "binary_search(list(range(0, 2000, 2)), 1998)",
+     "(999, 10)"
+    ],
+    [
+     "binary_search([], 5)",
+     "(-1, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "selection-sort",
+   "title": {
+    "en": "Selection sort",
+    "es": "Ordenamiento por selección"
+   },
+   "prompt": {
+    "en": "Write `selection_sort(items)` that returns a NEW sorted list (ascending) using selection sort: for each position, find the smallest remaining item and swap it into place. Do not use `sorted` or `.sort()`, and do not change the original list.",
+    "es": "Escribe `selection_sort(items)` que devuelva una lista NUEVA ordenada (de menor a mayor) usando ordenamiento por selección: para cada posición, busca el menor elemento restante e intercámbialo a su lugar. No uses `sorted` ni `.sort()`, y no cambies la lista original."
+   },
+   "starter": "def selection_sort(items):\n    return items\n",
+   "solution": "def selection_sort(items):\n    items = items[:]\n    for i in range(len(items) - 1):\n        smallest = i\n        for j in range(i + 1, len(items)):\n            if items[j] < items[smallest]:\n                smallest = j\n        items[i], items[smallest] = items[smallest], items[i]\n    return items\n",
+   "hint": {
+    "en": "Copy first with `items[:]`. The outer loop picks the position `i`; the inner loop finds the index of the smallest item from `i` on; then swap with `a, b = b, a`.",
+    "es": "Copia primero con `items[:]`. El ciclo externo elige la posición `i`; el interno encuentra el índice del menor elemento desde `i` en adelante; luego intercambia con `a, b = b, a`."
+   },
+   "tests": [
+    [
+     "selection_sort([29, 10, 14, 37, 13])",
+     "[10, 13, 14, 29, 37]"
+    ],
+    [
+     "selection_sort([3, 1, 2, 1])",
+     "[1, 1, 2, 3]"
+    ],
+    [
+     "selection_sort([])",
+     "[]"
+    ],
+    [
+     "(lambda a: (selection_sort(a), a))([2, 1])",
+     "([1, 2], [2, 1])"
+    ]
+   ]
+  },
+  {
+   "id": "seeded-dice",
+   "title": {
+    "en": "Repeatable dice",
+    "es": "Dados repetibles"
+   },
+   "prompt": {
+    "en": "Write `roll_totals(seed, n)` that creates `random.Random(seed)`, rolls two six-sided dice `n` times with `randint(1, 6)` (first die, then second die each time) and returns a list of the `n` totals. The same seed must always give the same list.",
+    "es": "Escribe `roll_totals(seed, n)` que cree `random.Random(seed)`, tire dos dados de seis caras `n` veces con `randint(1, 6)` (primero un dado y luego el otro cada vez) y devuelva una lista con los `n` totales. La misma semilla siempre debe dar la misma lista."
+   },
+   "starter": "import random\n\n\ndef roll_totals(seed, n):\n    return [random.randint(1, 6) + random.randint(1, 6) for _ in range(n)]\n",
+   "solution": "import random\n\n\ndef roll_totals(seed, n):\n    rng = random.Random(seed)\n    return [rng.randint(1, 6) + rng.randint(1, 6) for _ in range(n)]\n",
+   "hint": {
+    "en": "Create the generator once, `rng = random.Random(seed)`, and call `rng.randint(1, 6)` instead of `random.randint`.",
+    "es": "Crea el generador una sola vez, `rng = random.Random(seed)`, y llama a `rng.randint(1, 6)` en vez de `random.randint`."
+   },
+   "tests": [
+    [
+     "roll_totals(7, 5)",
+     "[5, 10, 2, 6, 8]"
+    ],
+    [
+     "roll_totals(7, 5) == roll_totals(7, 5)",
+     "True"
+    ],
+    [
+     "len(roll_totals(1, 100))",
+     "100"
+    ],
+    [
+     "all(2 <= t <= 12 for t in roll_totals(3, 200))",
+     "True"
+    ],
+    [
+     "roll_totals(42, 3)",
+     "[7, 7, 5]"
+    ]
+   ]
+  },
+  {
+   "id": "days-until",
+   "title": {
+    "en": "Days until",
+    "es": "Días que faltan"
+   },
+   "prompt": {
+    "en": "Write `days_until(year, month, day, from_year, from_month, from_day)` that returns how many days there are from the second date to the first, using `datetime.date`. It is negative if the first date is earlier.",
+    "es": "Escribe `days_until(year, month, day, from_year, from_month, from_day)` que devuelva cuántos días hay desde la segunda fecha hasta la primera, usando `datetime.date`. Es negativo si la primera fecha es anterior."
+   },
+   "starter": "def days_until(year, month, day, from_year, from_month, from_day):\n    return (year - from_year) * 365 + (month - from_month) * 30 + (day - from_day)\n",
+   "solution": "from datetime import date\n\n\ndef days_until(year, month, day, from_year, from_month, from_day):\n    return (date(year, month, day) - date(from_year, from_month, from_day)).days\n",
+   "hint": {
+    "en": "Build two `date` objects and subtract them; the result is a `timedelta`, and `.days` gives the number. `datetime` knows every month length and leap year.",
+    "es": "Construye dos objetos `date` y réstalos; el resultado es un `timedelta` y `.days` da el número. `datetime` conoce el largo de cada mes y los años bisiestos."
+   },
+   "tests": [
+    [
+     "days_until(2026, 12, 25, 2026, 3, 14)",
+     "286"
+    ],
+    [
+     "days_until(2024, 3, 1, 2024, 2, 1)",
+     "29"
+    ],
+    [
+     "days_until(2026, 1, 1, 2025, 1, 1)",
+     "365"
+    ],
+    [
+     "days_until(2026, 1, 1, 2026, 1, 11)",
+     "-10"
     ]
    ]
   }

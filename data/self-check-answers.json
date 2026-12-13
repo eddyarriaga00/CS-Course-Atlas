@@ -6,7 +6,9 @@
     { "en": "`input()` always returns text, so `\"20\" + 1` mixes a string and a number and raises `TypeError`. Convert first: `int(input(\"Age? \")) + 1`.",
       "es": "`input()` siempre devuelve texto, así que `\"20\" + 1` mezcla un string con un número y lanza `TypeError`. Convierte primero: `int(input(\"Edad? \")) + 1`." },
     { "en": "`name` is a variable: Python looks up the value stored under that name (and fails with `NameError` if there is none). `\"name\"` is just the four letters n-a-m-e as text.",
-      "es": "`name` es una variable: Python busca el valor guardado con ese nombre (y falla con `NameError` si no existe). `\"name\"` es solo el texto de cuatro letras n-a-m-e." }
+      "es": "`name` es una variable: Python busca el valor guardado con ese nombre (y falla con `NameError` si no existe). `\"name\"` es solo el texto de cuatro letras n-a-m-e." },
+    { "en": "`+` between a `str` and an `int` is not defined, so Python raises `TypeError` instead of guessing. An f-string converts every value inside `{}` to text for you; `\"Total: \" + str(5)` also works.",
+      "es": "`+` entre un `str` y un `int` no está definido, así que Python lanza `TypeError` en vez de adivinar. Una f-string convierte a texto cada valor dentro de `{}` por ti; `\"Total: \" + str(5)` también funciona." }
   ],
   "python-decisions-loops": [
     { "en": "`False`. `3 > 2` is `True` but `2 > 5` is `False`, and `and` is only `True` when both sides are.",
@@ -14,7 +16,9 @@
     { "en": "Python runs only the first branch whose condition is true and skips the rest. If `score >= 60` comes before `score >= 90`, a 95 gets the lower grade. Check the highest thresholds first.",
       "es": "Python ejecuta solo la primera rama cuya condición es verdadera y salta el resto. Si `score >= 60` va antes que `score >= 90`, un 95 recibe la nota más baja. Revisa primero los umbrales más altos." },
     { "en": "Three times: 2, 5 and 8. `range(2, 10, 3)` starts at 2, adds 3 each step and stops before 10.",
-      "es": "Tres veces: 2, 5 y 8. `range(2, 10, 3)` empieza en 2, suma 3 en cada paso y se detiene antes de 10." }
+      "es": "Tres veces: 2, 5 y 8. `range(2, 10, 3)` empieza en 2, suma 3 en cada paso y se detiene antes de 10." },
+    { "en": "Use `for` when you know what to loop over (a range, a list, a string). Use `while` when you repeat until a condition changes and do not know how many times in advance, such as asking until the input is valid or a game ends.",
+      "es": "Usa `for` cuando sabes qué recorrer (un rango, una lista, una cadena). Usa `while` cuando repites hasta que una condición cambie y no sabes de antemano cuántas veces, como preguntar hasta que la entrada sea válida o hasta que termine un juego." }
   ],
   "python-functions": [
     { "en": "Printing only shows the value on the screen; the function still returns `None`, so the caller cannot use the result. `return` hands the value back, so you can store it, do math with it or print it later.",
@@ -22,7 +26,9 @@
     { "en": "Only the function's own `x`. Assigning inside a function creates a local variable, so the main program's `x` keeps its value (unless you use `global`, which is rarely a good idea).",
       "es": "Solo la `x` propia de la función. Asignar dentro de una función crea una variable local, así que la `x` del programa principal conserva su valor (salvo que uses `global`, que casi nunca es buena idea)." },
     { "en": "`math.sqrt` is already written, tested and fast, and it handles the tricky cases for you. Less code of your own means fewer bugs. (It prints `4.0`.)",
-      "es": "`math.sqrt` ya está escrita, probada y es rápida, y maneja los casos difíciles por ti. Menos código propio significa menos errores. (Imprime `4.0`.)" }
+      "es": "`math.sqrt` ya está escrita, probada y es rápida, y maneja los casos difíciles por ti. Menos código propio significa menos errores. (Imprime `4.0`.)" },
+    { "en": "A docstring is the string on the first line inside a function. It explains what the function does, its parameters and what it returns; `help(function)` and editors show it, so people can use the function without reading its code.",
+      "es": "Un docstring es la cadena en la primera línea dentro de una función. Explica qué hace la función, sus parámetros y qué devuelve; `help(funcion)` y los editores lo muestran, así se puede usar la función sin leer su código." }
   ],
   "python-collections": [
     { "en": "`items.sort()` sorts that list in place and returns `None`. `sorted(items)` leaves the original alone and returns a new sorted list; it also works on tuples, strings and other collections.",
@@ -30,7 +36,49 @@
     { "en": "When you look things up by a name instead of a position: a phone book, word counts, a student's grade by name. A dictionary finds a key directly instead of searching the whole list.",
       "es": "Cuando buscas por un nombre en vez de por posición: una agenda, conteo de palabras, la nota de un alumno por su nombre. Un diccionario encuentra la clave directamente en vez de recorrer toda la lista." },
     { "en": "`b = a` does not copy the list; it gives the same list a second name, so a change through either name shows in both. Make a real copy with `b = a.copy()`, `list(a)` or `a[:]`.",
-      "es": "`b = a` no copia la lista; le da un segundo nombre a la misma lista, así que un cambio por cualquiera de los dos nombres se ve en ambos. Haz una copia real con `b = a.copy()`, `list(a)` o `a[:]`." }
+      "es": "`b = a` no copia la lista; le da un segundo nombre a la misma lista, así que un cambio por cualquiera de los dos nombres se ve en ambos. Haz una copia real con `b = a.copy()`, `list(a)` o `a[:]`." },
+    { "en": "Dictionary keys must never change, because the dictionary files each entry by the key's hash. A tuple is immutable, so its hash stays the same; a list can be changed after it is stored, so Python refuses it with `TypeError: unhashable type`.",
+      "es": "Las claves de un diccionario nunca deben cambiar, porque el diccionario archiva cada entrada según el hash de la clave. Una tupla es inmutable, así que su hash no cambia; una lista se puede modificar después de guardarla, así que Python la rechaza con `TypeError: unhashable type`." }
+  ],
+  "python-files-errors": [
+    { "en": "`\"w\"` creates the file if needed and empties it if it exists, so writing starts from nothing. `\"a\"` also creates it if needed, but keeps the old contents and writes at the end.",
+      "es": "`\"w\"` crea el archivo si hace falta y lo vacía si ya existe, así que se escribe desde cero. `\"a\"` también lo crea si hace falta, pero conserva el contenido anterior y escribe al final." },
+    { "en": "With no error: `try`, then `else`, then `finally`. With an error that is caught: part of `try`, then the matching `except`, then `finally`. `finally` runs in both cases.",
+      "es": "Sin error: `try`, luego `else` y luego `finally`. Con un error atrapado: parte del `try`, luego el `except` correspondiente y luego `finally`. `finally` se ejecuta en los dos casos." },
+    { "en": "`except ValueError:` handles only the problem you expected. A bare `except:` also catches unrelated mistakes such as a misspelled name (`NameError`), so real bugs are silently hidden and much harder to find.",
+      "es": "`except ValueError:` maneja solo el problema que esperabas. Un `except:` vacío también atrapa errores que no tienen nada que ver, como un nombre mal escrito (`NameError`), así que los fallos reales quedan escondidos y son mucho más difíciles de encontrar." },
+    { "en": "The dictionary `user` has no key `\"email\"`. Fix it by checking first (`if \"email\" in user:`), by using `user.get(\"email\", \"\")` with a default, or by catching `KeyError`; also check why the data arrived without that key.",
+      "es": "El diccionario `usuario` no tiene la clave `\"email\"`. Se arregla revisando antes (`if \"email\" in usuario:`), usando `usuario.get(\"email\", \"\")` con un valor por defecto o atrapando `KeyError`; también conviene revisar por qué los datos llegaron sin esa clave." }
+  ],
+  "python-strings-data": [
+    { "en": "It prints `[    3.14]`: `>` aligns to the right, `8` is the total width, and `.2f` means fixed-point with 2 decimals, so 3.14159 becomes `3.14` padded with four spaces on the left.",
+      "es": "Imprime `[    3.14]`: `>` alinea a la derecha, `8` es el ancho total y `.2f` significa punto fijo con 2 decimales, así que 3.14159 se convierte en `3.14` con cuatro espacios a la izquierda." },
+    { "en": "`result = [w.upper() for w in words if len(w) > 3]`: the expression comes first, then the `for`, and the filter `if` goes at the end.",
+      "es": "`resultado = [p.upper() for p in palabras if len(p) > 3]`: primero va la expresión, luego el `for` y el filtro `if` va al final." },
+    { "en": "`sorted(pairs, key=lambda p: (-p[1], p[0]))`. The key returns a tuple: the negated score puts high scores first, and the name orders ties alphabetically.",
+      "es": "`sorted(pares, key=lambda p: (-p[1], p[0]))`. La clave devuelve una tupla: la nota negada pone primero las notas altas y el nombre ordena los empates alfabéticamente." },
+    { "en": "The dictionary `{'ok': True, 'tags': ['a'], 'next': None}`: JSON `true` becomes `True`, arrays become lists and `null` becomes `None`.",
+      "es": "El diccionario `{'ok': True, 'tags': ['a'], 'next': None}`: el `true` de JSON pasa a ser `True`, los arreglos pasan a ser listas y `null` pasa a ser `None`." }
+  ],
+  "python-oop": [
+    { "en": "A class is the blueprint (`Pet`); an object is one thing built from it (`rex`). An instance attribute such as `rex.age` belongs to one object, while a class attribute such as `Pet.kind` is defined in the class body and shared by all instances.",
+      "es": "Una clase es el plano (`Pet`); un objeto es una cosa construida a partir de él (`rex`). Un atributo de instancia como `rex.age` pertenece a un objeto, mientras que un atributo de clase como `Pet.kind` se define en el cuerpo de la clase y lo comparten todas las instancias." },
+    { "en": "The method needs to know which object it is working on. When you write `ana.deposit(50)`, Python calls `Account.deposit(ana, 50)`, so the object before the dot is passed automatically as the first argument, `self`.",
+      "es": "El método necesita saber sobre qué objeto trabaja. Cuando escribes `ana.deposit(50)`, Python llama a `Account.deposit(ana, 50)`, así que el objeto antes del punto se pasa automáticamente como primer argumento, `self`." },
+    { "en": "`__str__` is used by `print(obj)`, `str(obj)` and f-strings, and should be friendly for users. `__repr__` is used in the interactive console, when the object is inside a list or dictionary, and by `repr()`; it should be precise, ideally looking like the code that recreates the object.",
+      "es": "`__str__` lo usan `print(obj)`, `str(obj)` y las f-strings, y debe ser amigable para los usuarios. `__repr__` se usa en la consola interactiva, cuando el objeto está dentro de una lista o diccionario, y en `repr()`; debe ser preciso, idealmente parecido al código que vuelve a crear el objeto." },
+    { "en": "Inherit when the new class truly is a special kind of the old one (a savings account is an account) and should work anywhere the parent works. Use composition when the relationship is \"has a\" (a shop has products, a library has books); it keeps classes smaller and easier to change.",
+      "es": "Hereda cuando la clase nueva de verdad es un tipo especial de la anterior (una cuenta de ahorro es una cuenta) y debe funcionar en cualquier lugar donde funcione el padre. Usa composición cuando la relación es \"tiene un\" (una tienda tiene productos, una biblioteca tiene libros); mantiene las clases más pequeñas y fáciles de cambiar." }
+  ],
+  "python-algorithms-projects": [
+    { "en": "A base case that returns an answer directly for the smallest input, and a recursive case that calls the function on a smaller input. Without the base case the calls never stop, and Python raises `RecursionError` (or an `IndexError` when the input runs out first).",
+      "es": "Un caso base que devuelve la respuesta directamente para la entrada más pequeña, y un caso recursivo que llama a la función con una entrada más pequeña. Sin el caso base las llamadas nunca se detienen y Python lanza `RecursionError` (o un `IndexError` si la entrada se acaba antes)." },
+    { "en": "Each comparison with the middle item discards half of the remaining numbers: 1,000, 500, 250, ... reaches one item after about 10 halvings, since 2^10 = 1,024. On an unsorted list, \"the target is bigger than the middle, so it is on the right\" is no longer true, so it can discard the half that holds the target.",
+      "es": "Cada comparación con el elemento del medio descarta la mitad de los números restantes: 1.000, 500, 250, ... llega a un elemento después de unas 10 mitades, porque 2^10 = 1.024. En una lista desordenada, \"el objetivo es mayor que el del medio, así que está a la derecha\" ya no es cierto, así que puede descartar la mitad donde está el objetivo." },
+    { "en": "For 10 items it makes 9 + 8 + ... + 1 = 45 comparisons, n(n-1)/2. For 20 items it makes 190, about four times as many: doubling the list roughly quadruples the work, which is why it is too slow for large lists.",
+      "es": "Con 10 elementos hace 9 + 8 + ... + 1 = 45 comparaciones, n(n-1)/2. Con 20 elementos hace 190, unas cuatro veces más: duplicar la lista multiplica el trabajo por casi cuatro, por eso es demasiado lento para listas grandes." },
+    { "en": "So the output is exactly the same on every run, on any computer, today or next year. That makes it possible to record the expected output, compare it automatically and debug a specific run; unseeded randomness and the real date change every time.",
+      "es": "Para que la salida sea exactamente igual en cada ejecución, en cualquier computadora, hoy o el año que viene. Así se puede guardar la salida esperada, compararla automáticamente y depurar una ejecución concreta; el azar sin semilla y la fecha real cambian cada vez." }
   ],
   "cli-files-folders": [
     { "en": "`/home/ana`. Each `cd ..` goes up one folder: `math` → `school` → `ana`.",

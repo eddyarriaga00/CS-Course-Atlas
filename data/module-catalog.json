@@ -66,6 +66,10 @@
   "python-decisions-loops",
   "python-functions",
   "python-collections",
+  "python-files-errors",
+  "python-strings-data",
+  "python-oop",
+  "python-algorithms-projects",
   "cli-files-folders",
   "cli-text-pipes",
   "cli-permissions-env",
@@ -381,6 +385,10 @@
   "python-decisions-loops": "python",
   "python-functions": "python",
   "python-collections": "python",
+  "python-files-errors": "python",
+  "python-strings-data": "python",
+  "python-oop": "python",
+  "python-algorithms-projects": "python",
   "cli-files-folders": "cli",
   "cli-text-pipes": "cli",
   "cli-permissions-env": "cli",
@@ -1460,6 +1468,74 @@
    "es": {
     "title": "Listas y diccionarios",
     "description": "Guarda muchos valores en un solo lugar: crea y modifica listas, usa métodos y rebanadas de listas, agrupa valores en tuplas, busca datos en diccionarios y quita duplicados con conjuntos."
+   }
+  },
+  {
+   "id": "python-files-errors",
+   "title": "Files, Errors and Debugging",
+   "description": "Make programs that keep their data and survive mistakes: read and write text files with the with statement, catch exceptions with try and except, clean up with finally, raise your own errors, and read tracebacks to find and fix bugs.",
+   "difficulty": "beginner",
+   "topics": [
+    "Reading and Writing Text Files",
+    "Exceptions and try/except",
+    "finally and Cleanup",
+    "Raising Your Own Errors",
+    "Reading Tracebacks and Debugging"
+   ],
+   "es": {
+    "title": "Archivos, errores y depuración",
+    "description": "Crea programas que guardan sus datos y sobreviven a los errores: lee y escribe archivos de texto con la sentencia with, atrapa excepciones con try y except, limpia con finally, lanza tus propios errores y lee los tracebacks para encontrar y corregir fallos."
+   }
+  },
+  {
+   "id": "python-strings-data",
+   "title": "Working with Text and Data",
+   "description": "Turn raw text and records into answers: string methods and format specs in depth, list, dict and set comprehensions, sorting with key functions and lambdas, nested data and JSON, and small data-processing programs such as word counts and gradebooks.",
+   "difficulty": "beginner",
+   "topics": [
+    "String Methods and Formatting",
+    "Comprehensions",
+    "Sorting with Keys and Lambdas",
+    "Nested Data and JSON",
+    "Processing Data Step by Step"
+   ],
+   "es": {
+    "title": "Trabajar con texto y datos",
+    "description": "Convierte texto y registros en bruto en respuestas: métodos de cadenas y especificadores de formato a fondo, comprensiones de listas, diccionarios y conjuntos, ordenamiento con funciones clave y lambdas, datos anidados y JSON, y pequeños programas de procesamiento de datos como conteos de palabras y libretas de notas."
+   }
+  },
+  {
+   "id": "python-oop",
+   "title": "Objects and Classes",
+   "description": "Model the things your program is about as objects: define classes with attributes and methods, set them up with __init__, make them print and compare nicely with special methods, protect their data and reuse code with inheritance, and design small programs such as a bank or a shop from cooperating classes and dataclasses.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Classes and Objects",
+    "Methods and self",
+    "Special Methods",
+    "Encapsulation and Inheritance",
+    "Designing Programs with Classes"
+   ],
+   "es": {
+    "title": "Objetos y clases",
+    "description": "Modela como objetos las cosas de las que trata tu programa: define clases con atributos y métodos, prepáralas con __init__, haz que se impriman y comparen bien con métodos especiales, protege sus datos y reutiliza código con herencia, y diseña programas pequeños como un banco o una tienda a partir de clases y dataclasses que colaboran."
+   }
+  },
+  {
+   "id": "python-algorithms-projects",
+   "title": "Thinking Like a Programmer",
+   "description": "Solve problems you have never seen before: break them into small tested steps, use recursion, search and sort by hand while counting the steps, reach for the standard library (random with a seed, math, statistics and datetime), and build a complete capstone program from everything in the course.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Problem Decomposition",
+    "Recursion",
+    "Searching and Sorting",
+    "The Standard Library",
+    "Capstone: A Complete Program"
+   ],
+   "es": {
+    "title": "Pensar como programador",
+    "description": "Resuelve problemas que nunca has visto: divídelos en pasos pequeños y probados, usa recursión, busca y ordena a mano contando los pasos, aprovecha la biblioteca estándar (random con semilla, math, statistics y datetime) y construye un programa final completo con todo lo del curso."
    }
   },
   {

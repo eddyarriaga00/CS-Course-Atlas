@@ -273,6 +273,28 @@ window.COURSE_CURRICULUM = {
         "modules": [
           "python-collections"
         ]
+      },
+      {
+        "id": "python-robust-programs",
+        "title": {
+          "en": "Files, Errors and Data",
+          "es": "Archivos, errores y datos"
+        },
+        "modules": [
+          "python-files-errors",
+          "python-strings-data"
+        ]
+      },
+      {
+        "id": "python-objects-algorithms",
+        "title": {
+          "en": "Objects and Algorithms",
+          "es": "Objetos y algoritmos"
+        },
+        "modules": [
+          "python-oop",
+          "python-algorithms-projects"
+        ]
       }
     ],
     "cli": [
@@ -15643,12 +15665,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: print your name, your favorite food and your age on three lines, then on one line separated by ` | ` using `sep`.",
           "Core: given `minutes = 135`, print it as hours and minutes (`2 h 15 min`) using `//` and `%`.",
           "Core: ask for a price and a quantity with `input()`, and print the total with two decimals, for example `Total: $7.50`.",
+          "Core: given `price = 1234.5`, print it as `$1,234.50` and the number 7 as `007` with format specs, then print a 20-character line of `=` signs using `*`.",
           "Stretch: ask for a full name and print the initials in upper case, for example `Ana María Ruiz` becomes `AMR` (use `split()` and indexing)."
         ],
         "es": [
           "Calentamiento: imprime tu nombre, tu comida favorita y tu edad en tres líneas, y luego en una sola línea separadas por ` | ` usando `sep`.",
           "Núcleo: dado `minutos = 135`, imprímelo en horas y minutos (`2 h 15 min`) usando `//` y `%`.",
           "Núcleo: pide un precio y una cantidad con `input()` e imprime el total con dos decimales, por ejemplo `Total: $7.50`.",
+          "Núcleo: dado `precio = 1234.5`, imprímelo como `$1,234.50` y el número 7 como `007` con especificadores de formato, y luego imprime una línea de 20 signos `=` usando `*`.",
           "Extensión: pide un nombre completo e imprime las iniciales en mayúsculas, por ejemplo `Ana María Ruiz` da `AMR` (usa `split()` e índices)."
         ]
       },
@@ -15656,12 +15680,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "What does `print(7 / 2, 7 // 2, 7 % 2)` print, and why are the three results different?",
           "Why does `input(\"Age? \") + 1` fail, and how do you fix it?",
-          "What is the difference between `name` and `\"name\"` in Python code?"
+          "What is the difference between `name` and `\"name\"` in Python code?",
+          "Why does `\"Total: \" + 5` raise an error while `f\"Total: {5}\"` works?"
         ],
         "es": [
           "¿Qué imprime `print(7 / 2, 7 // 2, 7 % 2)` y por qué los tres resultados son distintos?",
           "¿Por qué falla `input(\"¿Edad? \") + 1` y cómo se arregla?",
-          "¿Cuál es la diferencia entre `nombre` y `\"nombre\"` en el código de Python?"
+          "¿Cuál es la diferencia entre `nombre` y `\"nombre\"` en el código de Python?",
+          "¿Por qué `\"Total: \" + 5` lanza un error mientras que `f\"Total: {5}\"` funciona?"
         ]
       },
       "definitions": [
@@ -15864,6 +15890,81 @@ window.COURSE_CURRICULUM = {
             "en": "An f-string evaluates what is inside the braces, and `:.2f` formats it with two decimals. The first option raises TypeError, and the others print the braces or the word literally.",
             "es": "Una f-string evalúa lo que está entre llaves, y `:.2f` le da formato con dos decimales. La primera opción lanza TypeError y las otras imprimen las llaves o la palabra tal cual."
           }
+        },
+        {
+          "question": {
+            "en": "What does `print(\"a\", \"b\", \"c\", sep=\"-\")` print?",
+            "es": "¿Qué imprime `print(\"a\", \"b\", \"c\", sep=\"-\")`?"
+          },
+          "options": {
+            "en": [
+              "a b c",
+              "a-b-c",
+              "abc-",
+              "a-b-c-"
+            ],
+            "es": [
+              "a b c",
+              "a-b-c",
+              "abc-",
+              "a-b-c-"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`sep` replaces the space that `print` normally puts between values; it is not added after the last one (that is `end`).",
+            "es": "`sep` reemplaza el espacio que `print` pone normalmente entre los valores; no se agrega después del último (para eso está `end`)."
+          }
+        },
+        {
+          "question": {
+            "en": "What is `2 + 3 * 2 ** 2`?",
+            "es": "¿Cuánto es `2 + 3 * 2 ** 2`?"
+          },
+          "options": {
+            "en": [
+              "100",
+              "20",
+              "14",
+              "36"
+            ],
+            "es": [
+              "100",
+              "20",
+              "14",
+              "36"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Powers first (`2 ** 2` is 4), then multiplication (`3 * 4` is 12), then addition: 2 + 12 = 14.",
+            "es": "Primero la potencia (`2 ** 2` es 4), luego la multiplicación (`3 * 4` es 12) y al final la suma: 2 + 12 = 14."
+          }
+        },
+        {
+          "question": {
+            "en": "After `s = \"hello\"` and `s.upper()`, what is `s`?",
+            "es": "Después de `s = \"hello\"` y `s.upper()`, ¿qué vale `s`?"
+          },
+          "options": {
+            "en": [
+              "\"hello\"",
+              "\"HELLO\"",
+              "\"Hello\"",
+              "None"
+            ],
+            "es": [
+              "\"hello\"",
+              "\"HELLO\"",
+              "\"Hello\"",
+              "None"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "String methods return a new string and never change the original. Write `s = s.upper()` to keep the result.",
+            "es": "Los métodos de cadenas devuelven una cadena nueva y nunca cambian la original. Escribe `s = s.upper()` para conservar el resultado."
+          }
         }
       ]
     },
@@ -15933,12 +16034,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: ask for a number and print whether it is positive, negative or zero.",
           "Core: print the multiplication table of 7 from 7 × 1 to 7 × 10 with a `for` loop and `range`.",
           "Core: write FizzBuzz for 1 to 20: print \"Fizz\" for multiples of 3, \"Buzz\" for multiples of 5, \"FizzBuzz\" for both, otherwise the number.",
+          "Core: print a right-angled triangle of `*` with 5 rows using two nested loops (or one loop and `\"*\" * i`), then the same triangle upside down.",
           "Stretch: keep asking for a password until the user types the right one or has failed 3 times, then print \"Welcome\" or \"Locked\"."
         ],
         "es": [
           "Calentamiento: pide un número e imprime si es positivo, negativo o cero.",
           "Núcleo: imprime la tabla del 7, de 7 × 1 a 7 × 10, con un ciclo `for` y `range`.",
           "Núcleo: escribe FizzBuzz del 1 al 20: imprime \"Fizz\" para múltiplos de 3, \"Buzz\" para múltiplos de 5, \"FizzBuzz\" para ambos y si no, el número.",
+          "Núcleo: imprime un triángulo rectángulo de `*` con 5 filas usando dos ciclos anidados (o un ciclo y `\"*\" * i`), y luego el mismo triángulo al revés.",
           "Extensión: pide una contraseña hasta que el usuario escriba la correcta o falle 3 veces, y luego imprime \"Bienvenido\" o \"Bloqueado\"."
         ]
       },
@@ -15946,12 +16049,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "What does `print(3 > 2 and 2 > 5)` print, and why?",
           "Why does the order of `elif` branches matter in a grading program?",
-          "How many times does `for i in range(2, 10, 3): print(i)` print, and which numbers?"
+          "How many times does `for i in range(2, 10, 3): print(i)` print, and which numbers?",
+          "When would you choose a `while` loop instead of a `for` loop?"
         ],
         "es": [
           "¿Qué imprime `print(3 > 2 and 2 > 5)` y por qué?",
           "¿Por qué importa el orden de las ramas `elif` en un programa de calificaciones?",
-          "¿Cuántas veces imprime `for i in range(2, 10, 3): print(i)` y qué números?"
+          "¿Cuántas veces imprime `for i in range(2, 10, 3): print(i)` y qué números?",
+          "¿Cuándo elegirías un ciclo `while` en vez de un ciclo `for`?"
         ]
       },
       "definitions": [
@@ -16154,6 +16259,81 @@ window.COURSE_CURRICULUM = {
             "en": "`continue` skips the rest of the current round; `break` is the one that leaves the loop.",
             "es": "`continue` salta el resto de la vuelta actual; `break` es el que sale del ciclo."
           }
+        },
+        {
+          "question": {
+            "en": "How many times does `for i in range(3): for j in range(2): print(i, j)` print?",
+            "es": "¿Cuántas veces imprime `for i in range(3): for j in range(2): print(i, j)`?"
+          },
+          "options": {
+            "en": [
+              "5",
+              "6",
+              "3",
+              "2"
+            ],
+            "es": [
+              "5",
+              "6",
+              "3",
+              "2"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The inner loop runs completely (2 times) for each of the 3 outer values: 3 × 2 = 6 lines.",
+            "es": "El ciclo interno se ejecuta completo (2 veces) por cada uno de los 3 valores del externo: 3 × 2 = 6 líneas."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `print(not (5 > 3 or 2 > 4))` print?",
+            "es": "¿Qué imprime `print(not (5 > 3 or 2 > 4))`?"
+          },
+          "options": {
+            "en": [
+              "True",
+              "None",
+              "False",
+              "An error"
+            ],
+            "es": [
+              "True",
+              "None",
+              "False",
+              "An error"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`5 > 3` is `True`, so the `or` is `True`, and `not True` is `False`.",
+            "es": "`5 > 3` es `True`, así que el `or` es `True`, y `not True` es `False`."
+          }
+        },
+        {
+          "question": {
+            "en": "What is printed? `total = 0` / `for n in range(1, 5): total += n` / `print(total)`",
+            "es": "¿Qué se imprime? `total = 0` / `for n in range(1, 5): total += n` / `print(total)`"
+          },
+          "options": {
+            "en": [
+              "10",
+              "15",
+              "4",
+              "5"
+            ],
+            "es": [
+              "10",
+              "15",
+              "4",
+              "5"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`range(1, 5)` is 1, 2, 3, 4 (the end is excluded), and 1 + 2 + 3 + 4 = 10.",
+            "es": "`range(1, 5)` es 1, 2, 3, 4 (el final no se incluye), y 1 + 2 + 3 + 4 = 10."
+          }
         }
       ]
     },
@@ -16223,12 +16403,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write `square(n)` that returns n × n, and print `square(4)` and `square(12)`.",
           "Core: write `celsius_to_fahrenheit(c)` and use it in a loop to print a table from 0 °C to 100 °C in steps of 20.",
           "Core: write `is_even(n)` that returns `True` or `False`, then use it to count the even numbers in a list.",
+          "Core: write `min_max(numbers)` that returns the smallest and largest value as a tuple without using `min` or `max`, and unpack the result into two variables.",
           "Stretch: write `describe(name, age, city=\"unknown\")` and call it three ways: with all arguments, without `city`, and with keyword arguments in a different order."
         ],
         "es": [
           "Calentamiento: escribe `cuadrado(n)` que devuelva n × n e imprime `cuadrado(4)` y `cuadrado(12)`.",
           "Núcleo: escribe `celsius_a_fahrenheit(c)` y úsala en un ciclo para imprimir una tabla de 0 °C a 100 °C de 20 en 20.",
           "Núcleo: escribe `es_par(n)` que devuelva `True` o `False` y úsala para contar los números pares de una lista.",
+          "Núcleo: escribe `min_max(numeros)` que devuelva el menor y el mayor valor como una tupla sin usar `min` ni `max`, y desempaqueta el resultado en dos variables.",
           "Extensión: escribe `describir(nombre, edad, ciudad=\"desconocida\")` y llámala de tres formas: con todos los argumentos, sin `ciudad` y con argumentos por nombre en otro orden."
         ]
       },
@@ -16236,12 +16418,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "What is the difference between a function that prints its result and one that returns it?",
           "If a function sets `x = 5` and the main program also has an `x`, which one changes?",
-          "Why is `import math` followed by `math.sqrt(16)` better than writing your own square root?"
+          "Why is `import math` followed by `math.sqrt(16)` better than writing your own square root?",
+          "What does a docstring do, and why write one?"
         ],
         "es": [
           "¿Cuál es la diferencia entre una función que imprime su resultado y una que lo devuelve?",
           "Si una función asigna `x = 5` y el programa principal también tiene una `x`, ¿cuál cambia?",
-          "¿Por qué `import math` seguido de `math.sqrt(16)` es mejor que escribir tu propia raíz cuadrada?"
+          "¿Por qué `import math` seguido de `math.sqrt(16)` es mejor que escribir tu propia raíz cuadrada?",
+          "¿Para qué sirve un docstring y por qué escribir uno?"
         ]
       },
       "definitions": [
@@ -16444,6 +16628,81 @@ window.COURSE_CURRICULUM = {
             "en": "`import math` keeps the functions inside the `math` name, so you write `math.sqrt`. `from math import sqrt` would let you write `sqrt(25)`.",
             "es": "`import math` mantiene las funciones dentro del nombre `math`, así que escribes `math.sqrt`. `from math import sqrt` te dejaría escribir `sqrt(25)`."
           }
+        },
+        {
+          "question": {
+            "en": "What does a function return if it reaches the end without a `return` statement?",
+            "es": "¿Qué devuelve una función si llega al final sin una sentencia `return`?"
+          },
+          "options": {
+            "en": [
+              "0",
+              "None",
+              "An empty string",
+              "The last value it computed"
+            ],
+            "es": [
+              "0",
+              "None",
+              "Una cadena vacía",
+              "El último valor que calculó"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Every function returns something; without an explicit `return` it returns `None`. That is why `x = print(\"hi\")` stores `None`.",
+            "es": "Toda función devuelve algo; sin un `return` explícito devuelve `None`. Por eso `x = print(\"hola\")` guarda `None`."
+          }
+        },
+        {
+          "question": {
+            "en": "Given `def f(a, b=2, c=3): return a + b + c`, what is `f(1, c=10)`?",
+            "es": "Dado `def f(a, b=2, c=3): return a + b + c`, ¿cuánto es `f(1, c=10)`?"
+          },
+          "options": {
+            "en": [
+              "14",
+              "6",
+              "13",
+              "An error"
+            ],
+            "es": [
+              "14",
+              "6",
+              "13",
+              "An error"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`a` is 1, `b` keeps its default 2 and `c` is given by keyword as 10: 1 + 2 + 10 = 13.",
+            "es": "`a` es 1, `b` conserva su valor por defecto 2 y `c` se da por nombre como 10: 1 + 2 + 10 = 13."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `return a, b` return?",
+            "es": "¿Qué devuelve `return a, b`?"
+          },
+          "options": {
+            "en": [
+              "A tuple `(a, b)`",
+              "Only `a`",
+              "A list `[a, b]`",
+              "It is a syntax error"
+            ],
+            "es": [
+              "Una tupla `(a, b)`",
+              "Solo `a`",
+              "Una lista `[a, b]`",
+              "Es un error de sintaxis"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The comma builds a tuple, so the function returns `(a, b)`, which the caller can unpack: `low, high = min_max(nums)`.",
+            "es": "La coma construye una tupla, así que la función devuelve `(a, b)`, que quien llama puede desempaquetar: `menor, mayor = min_max(nums)`."
+          }
         }
       ]
     },
@@ -16513,12 +16772,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: make a list of five favorite movies, print the first and the last, then add one and remove one.",
           "Core: given a list of test scores, print the highest, the lowest, the average and the scores sorted from best to worst.",
           "Core: count how many times each word appears in a sentence using a dictionary, then print the word counts.",
+          "Core: store a small phone book as a dictionary, then add a contact, update a number, delete one, and print the contacts in alphabetical order with `sorted(phone_book.items())`.",
           "Stretch: given two lists of students (math club, science club), print who is in both, who is only in math, and the total number of different students, using sets."
         ],
         "es": [
           "Calentamiento: crea una lista de cinco películas favoritas, imprime la primera y la última, y luego agrega una y quita otra.",
           "Núcleo: dada una lista de notas, imprime la más alta, la más baja, el promedio y las notas ordenadas de mejor a peor.",
           "Núcleo: cuenta cuántas veces aparece cada palabra de una oración usando un diccionario, y luego imprime los conteos.",
+          "Núcleo: guarda una pequeña agenda telefónica como un diccionario, luego agrega un contacto, actualiza un número, borra uno e imprime los contactos en orden alfabético con `sorted(agenda.items())`.",
           "Extensión: dadas dos listas de estudiantes (club de matemáticas y club de ciencias), imprime quiénes están en ambos, quiénes solo en matemáticas y el total de estudiantes distintos, usando conjuntos."
         ]
       },
@@ -16526,12 +16787,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "What is the difference between `items.sort()` and `sorted(items)`?",
           "When would you choose a dictionary instead of a list?",
-          "Why does changing `b` also change `a` after `b = a`, and how do you avoid it?"
+          "Why does changing `b` also change `a` after `b = a`, and how do you avoid it?",
+          "Why can a tuple be a dictionary key while a list cannot?"
         ],
         "es": [
           "¿Cuál es la diferencia entre `elementos.sort()` y `sorted(elementos)`?",
           "¿Cuándo elegirías un diccionario en lugar de una lista?",
-          "¿Por qué cambiar `b` también cambia `a` después de `b = a`, y cómo se evita?"
+          "¿Por qué cambiar `b` también cambia `a` después de `b = a`, y cómo se evita?",
+          "¿Por qué una tupla puede ser clave de un diccionario y una lista no?"
         ]
       },
       "definitions": [
@@ -16733,6 +16996,1591 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "`b = a` makes both names refer to the same list, so appending through `b` changes what `a` sees. Use `b = a.copy()` for an independent list.",
             "es": "`b = a` hace que ambos nombres se refieran a la misma lista, así que agregar mediante `b` cambia lo que ve `a`. Usa `b = a.copy()` para una lista independiente."
+          }
+        },
+        {
+          "question": {
+            "en": "What is `[1, 2, 3, 4, 5][::-1]`?",
+            "es": "¿Qué es `[1, 2, 3, 4, 5][::-1]`?"
+          },
+          "options": {
+            "en": [
+              "[1, 2, 3, 4, 5]",
+              "[5, 4, 3, 2, 1]",
+              "[5]",
+              "[1, 3, 5]"
+            ],
+            "es": [
+              "[1, 2, 3, 4, 5]",
+              "[5, 4, 3, 2, 1]",
+              "[5]",
+              "[1, 3, 5]"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A step of -1 walks the list backwards, giving a reversed copy. `[::2]` would take every second item.",
+            "es": "Un paso de -1 recorre la lista hacia atrás y da una copia invertida. `[::2]` tomaría uno de cada dos elementos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these can be a dictionary key?",
+            "es": "¿Cuál de estos puede ser una clave de diccionario?"
+          },
+          "options": {
+            "en": [
+              "[1, 2]",
+              "{\"a\": 1}",
+              "(1, 2)",
+              "{1, 2}"
+            ],
+            "es": [
+              "[1, 2]",
+              "{\"a\": 1}",
+              "(1, 2)",
+              "{1, 2}"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Keys must be immutable (hashable). A tuple of numbers qualifies; lists, dictionaries and sets can change, so they cannot be keys.",
+            "es": "Las claves deben ser inmutables (hashables). Una tupla de números sirve; las listas, los diccionarios y los conjuntos pueden cambiar, así que no pueden ser claves."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `{1, 2, 3} & {2, 3, 4}` give?",
+            "es": "¿Qué da `{1, 2, 3} & {2, 3, 4}`?"
+          },
+          "options": {
+            "en": [
+              "{2, 3}",
+              "{1, 2, 3, 4}",
+              "{1, 4}",
+              "{1}"
+            ],
+            "es": [
+              "{2, 3}",
+              "{1, 2, 3, 4}",
+              "{1, 4}",
+              "{1}"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`&` is intersection: the items in both sets. `|` would be the union and `-` the difference.",
+            "es": "`&` es la intersección: los elementos que están en ambos conjuntos. `|` sería la unión y `-` la diferencia."
+          }
+        }
+      ]
+    },
+    "python-files-errors": {
+      "minutes": 110,
+      "prerequisites": [
+        "python-collections"
+      ],
+      "whyItMatters": {
+        "en": "Until now every program forgot everything the moment it ended, and one bad value (a typo, an empty list, a missing key) crashed it with a wall of red text. Real programs read data that someone else typed, save their results for tomorrow, and keep going when a single line of input is wrong. This module gives you the three tools that make that possible: files, so data outlives the program; exceptions, so you decide what happens when something goes wrong instead of crashing; and debugging, so that when the program does misbehave you can read the traceback, find the exact line and fix it calmly instead of guessing. These are the skills that separate a script that works once on your machine from a program other people can use.",
+        "es": "Hasta ahora cada programa olvidaba todo apenas terminaba, y un solo valor malo (un error de tipeo, una lista vacía, una clave que no existe) lo hacía fallar con un muro de texto rojo. Los programas reales leen datos que escribió otra persona, guardan sus resultados para mañana y siguen funcionando cuando una línea de la entrada viene mal. Este módulo te da las tres herramientas que lo hacen posible: los archivos, para que los datos sobrevivan al programa; las excepciones, para que tú decidas qué pasa cuando algo sale mal en vez de que el programa se caiga; y la depuración, para que cuando el programa se porte mal puedas leer el traceback, encontrar la línea exacta y corregirla con calma en vez de adivinar. Son las habilidades que separan un script que funciona una vez en tu computadora de un programa que otras personas pueden usar."
+      },
+      "objectives": {
+        "en": [
+          "Read a text file whole, line by line and with `readlines()`, and write or append to one, always inside a `with` block.",
+          "Catch specific exceptions such as `ValueError`, `KeyError` and `ZeroDivisionError` with `try`/`except`, and keep asking until the input is valid.",
+          "Explain when `else` and `finally` run, and why `with` closes a file even when an error happens inside it.",
+          "Validate arguments by raising `ValueError` or `TypeError` with a clear message, and define a custom exception class.",
+          "Read a traceback from the bottom up, locate the failing line, and fix wrong-answer bugs with print debugging and `assert` checks."
+        ],
+        "es": [
+          "Leer un archivo de texto completo, línea por línea y con `readlines()`, y escribir o agregar texto, siempre dentro de un bloque `with`.",
+          "Atrapar excepciones específicas como `ValueError`, `KeyError` y `ZeroDivisionError` con `try`/`except`, y seguir preguntando hasta que la entrada sea válida.",
+          "Explicar cuándo se ejecutan `else` y `finally`, y por qué `with` cierra un archivo incluso si ocurre un error dentro del bloque.",
+          "Validar argumentos lanzando `ValueError` o `TypeError` con un mensaje claro, y definir una clase de excepción propia.",
+          "Leer un traceback de abajo hacia arriba, ubicar la línea que falla y corregir errores de resultado con depuración por impresión y comprobaciones `assert`."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Python functions, loops and `if`/`elif`/`else` (the earlier modules of this course)",
+          "Lists, dictionaries and string methods such as `split()` and `strip()`"
+        ],
+        "es": [
+          "Funciones, ciclos e `if`/`elif`/`else` de Python (los módulos anteriores de este curso)",
+          "Listas, diccionarios y métodos de cadenas como `split()` y `strip()`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "`with open(path, mode, encoding=\"utf-8\") as f:` opens a file and closes it automatically; `\"r\"` reads, `\"w\"` overwrites, `\"a\"` appends.",
+          "Each line read from a file ends in `\"\\n\"`; use `strip()` or `rstrip(\"\\n\")` before splitting or comparing it.",
+          "Catch the specific exception you expect (`except ValueError:`), keep the `try` block small, and never hide errors with a bare `except:`.",
+          "`raise ValueError(\"message\")` reports a problem to the caller; a traceback is read bottom up: error type and message, then the line, then who called it."
+        ],
+        "es": [
+          "`with open(ruta, modo, encoding=\"utf-8\") as f:` abre un archivo y lo cierra automáticamente; `\"r\"` lee, `\"w\"` sobrescribe y `\"a\"` agrega al final.",
+          "Cada línea leída de un archivo termina en `\"\\n\"`; usa `strip()` o `rstrip(\"\\n\")` antes de separarla o compararla.",
+          "Atrapa la excepción específica que esperas (`except ValueError:`), mantén pequeño el bloque `try` y nunca escondas errores con un `except:` vacío.",
+          "`raise ValueError(\"mensaje\")` le avisa del problema a quien llamó; un traceback se lee de abajo hacia arriba: tipo y mensaje del error, luego la línea y luego quién la llamó."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Opening an existing file with `\"w\"` when you meant `\"a\"`: `\"w\"` empties the file first, so yesterday's data is gone.",
+          "Writing `except:` or `except Exception: pass`: it also swallows typos like `NameError`, so the bug is still there but now silent.",
+          "Putting too much inside `try`: if ten lines are protected you cannot tell which one failed; wrap only the line that can raise.",
+          "Forgetting that `f.write()` does not add a newline: `f.write(\"a\")` then `f.write(\"b\")` stores `ab` on one line; write `\"a\\n\"`."
+        ],
+        "es": [
+          "Abrir un archivo existente con `\"w\"` cuando querías `\"a\"`: `\"w\"` vacía el archivo primero, así que los datos de ayer desaparecen.",
+          "Escribir `except:` o `except Exception: pass`: también se traga errores de tipeo como `NameError`, así que el fallo sigue ahí pero ahora en silencio.",
+          "Meter demasiado dentro del `try`: si proteges diez líneas no sabes cuál falló; envuelve solo la línea que puede lanzar el error.",
+          "Olvidar que `f.write()` no agrega salto de línea: `f.write(\"a\")` y luego `f.write(\"b\")` guarda `ab` en una sola línea; escribe `\"a\\n\"`."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write three lines of your choice to `notes.txt`, then read the file back and print each line with its line number.",
+          "Core: write `safe_int(text, default=0)` that returns `int(text)` or the default when the text is not a whole number, and test it on `\"12\"`, `\"x\"` and `\"\"`.",
+          "Core: read a file of `name,score` lines, skip blank lines, report bad lines with their line number, and print the average of the good scores.",
+          "Core: write `set_age(age)` that raises `TypeError` for non-integers and `ValueError` for ages outside 0 to 130; call it inside `try`/`except` with five test values.",
+          "Stretch: take a buggy function from an earlier exercise, run it on an edge case (an empty list, a single item), read the traceback, fix it, and add three `assert` checks so the bug cannot come back."
+        ],
+        "es": [
+          "Calentamiento: escribe tres líneas a tu gusto en `notas.txt`, luego lee el archivo y muestra cada línea con su número.",
+          "Núcleo: escribe `entero_seguro(texto, por_defecto=0)` que devuelva `int(texto)` o el valor por defecto cuando el texto no es un entero, y pruébala con `\"12\"`, `\"x\"` y `\"\"`.",
+          "Núcleo: lee un archivo con líneas `nombre,nota`, salta las líneas vacías, informa las líneas malas con su número y muestra el promedio de las notas válidas.",
+          "Núcleo: escribe `fijar_edad(edad)` que lance `TypeError` si no es entero y `ValueError` si la edad está fuera de 0 a 130; llámala dentro de `try`/`except` con cinco valores de prueba.",
+          "Extensión: toma una función con errores de un ejercicio anterior, ejecútala con un caso límite (una lista vacía, un solo elemento), lee el traceback, corrígela y agrega tres comprobaciones `assert` para que el error no vuelva."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What is the difference between opening a file with `\"w\"` and with `\"a\"`?",
+          "In `try`/`except`/`else`/`finally`, which blocks run when no error happens, and which run when one does?",
+          "Why is `except ValueError:` better than a bare `except:`?",
+          "A traceback ends with `KeyError: 'email'` and the line above it is `user[\"email\"]`. What went wrong, and what are two ways to fix it?"
+        ],
+        "es": [
+          "¿Cuál es la diferencia entre abrir un archivo con `\"w\"` y con `\"a\"`?",
+          "En `try`/`except`/`else`/`finally`, ¿qué bloques se ejecutan cuando no hay error y cuáles cuando sí lo hay?",
+          "¿Por qué `except ValueError:` es mejor que un `except:` vacío?",
+          "Un traceback termina con `KeyError: 'email'` y la línea de arriba es `usuario[\"email\"]`. ¿Qué salió mal y cuáles son dos formas de arreglarlo?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Reading and Writing Text Files",
+            "es": "Leer y escribir archivos de texto"
+          },
+          "definition": {
+            "en": "`open(path, mode)` connects your program to a file: mode `\"r\"` reads (the default), `\"w\"` creates or empties the file and writes, `\"a\"` appends to the end. `f.read()` returns the whole text, looping over `f` gives one line at a time, and `f.write(text)` writes text without adding a newline. Pass `encoding=\"utf-8\"` so accents work everywhere.",
+            "es": "`open(ruta, modo)` conecta tu programa con un archivo: el modo `\"r\"` lee (es el predeterminado), `\"w\"` crea o vacía el archivo y escribe, `\"a\"` agrega al final. `f.read()` devuelve todo el texto, recorrer `f` con un ciclo da una línea a la vez y `f.write(texto)` escribe texto sin agregar salto de línea. Pasa `encoding=\"utf-8\"` para que los acentos funcionen en todas partes."
+          }
+        },
+        {
+          "term": {
+            "en": "Exceptions and try/except",
+            "es": "Excepciones y try/except"
+          },
+          "definition": {
+            "en": "An exception is Python's way of reporting that something went wrong at run time, such as `ValueError` (bad value), `ZeroDivisionError`, `KeyError` (missing dictionary key), `IndexError` or `TypeError`. Code inside `try:` runs normally; if a listed exception happens, Python jumps to the matching `except` block instead of crashing.",
+            "es": "Una excepción es la forma en que Python avisa que algo salió mal durante la ejecución, como `ValueError` (valor inválido), `ZeroDivisionError`, `KeyError` (clave que no está en el diccionario), `IndexError` o `TypeError`. El código dentro de `try:` se ejecuta normalmente; si ocurre una de las excepciones indicadas, Python salta al bloque `except` correspondiente en vez de detenerse."
+          }
+        },
+        {
+          "term": {
+            "en": "finally and Cleanup",
+            "es": "finally y limpieza"
+          },
+          "definition": {
+            "en": "`else:` after the `except` blocks runs only if the `try` block raised nothing; `finally:` always runs, error or not, even after `return`, which makes it the place for cleanup such as closing a file. The `with` statement does that cleanup for you: the file is closed when the block ends, however it ends.",
+            "es": "`else:` después de los bloques `except` se ejecuta solo si el bloque `try` no lanzó nada; `finally:` se ejecuta siempre, haya error o no, incluso después de un `return`, por eso es el lugar para limpiar, por ejemplo cerrar un archivo. La sentencia `with` hace esa limpieza por ti: el archivo se cierra cuando termina el bloque, termine como termine."
+          }
+        },
+        {
+          "term": {
+            "en": "Raising Your Own Errors",
+            "es": "Lanzar tus propios errores"
+          },
+          "definition": {
+            "en": "`raise ValueError(\"message\")` stops the current function and sends the error to its caller, who can catch it. Use it when a function receives a value it cannot work with. A custom exception is a class that inherits from `Exception` (`class InsufficientFunds(Exception): pass`), so callers can catch exactly that problem. A bare `raise` inside `except` re-raises the current error.",
+            "es": "`raise ValueError(\"mensaje\")` detiene la función actual y envía el error a quien la llamó, que puede atraparlo. Úsalo cuando una función recibe un valor con el que no puede trabajar. Una excepción propia es una clase que hereda de `Exception` (`class FondosInsuficientes(Exception): pass`), para que quien llama pueda atrapar exactamente ese problema. Un `raise` solo, dentro de `except`, vuelve a lanzar el error actual."
+          }
+        },
+        {
+          "term": {
+            "en": "Reading Tracebacks and Debugging",
+            "es": "Leer tracebacks y depurar"
+          },
+          "definition": {
+            "en": "A traceback is the report Python prints when an exception is not caught: the chain of calls from the main program down to the failing line, ending with the error type and message. Read it from the bottom up. Debugging means finding why the program does something different from what you expect: reproduce the problem, print the values you are assuming, fix one thing, and add `assert` checks so it stays fixed.",
+            "es": "Un traceback es el informe que Python imprime cuando una excepción no se atrapa: la cadena de llamadas desde el programa principal hasta la línea que falla, terminando con el tipo y el mensaje del error. Se lee de abajo hacia arriba. Depurar es encontrar por qué el programa hace algo distinto de lo que esperas: reproducir el problema, imprimir los valores que estás suponiendo, corregir una cosa a la vez y agregar comprobaciones `assert` para que siga corregido."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "The Python Tutorial: Reading and Writing Files (python.org)",
+            "es": "El tutorial de Python: lectura y escritura de archivos (python.org)"
+          },
+          "url": "https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files"
+        },
+        {
+          "label": {
+            "en": "The Python Tutorial: Errors and Exceptions (python.org)",
+            "es": "El tutorial de Python: errores y excepciones (python.org)"
+          },
+          "url": "https://docs.python.org/3/tutorial/errors.html"
+        },
+        {
+          "label": {
+            "en": "Built-in exceptions reference (python.org)",
+            "es": "Referencia de excepciones integradas (python.org)"
+          },
+          "url": "https://docs.python.org/3/library/exceptions.html"
+        },
+        {
+          "label": {
+            "en": "CS50P Lecture 3: Exceptions and Lecture 6: File I/O (Harvard)",
+            "es": "CS50P clase 3: excepciones y clase 6: archivos (Harvard)"
+          },
+          "url": "https://cs50.harvard.edu/python/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A file `log.txt` already contains 10 lines. What does `open(\"log.txt\", \"w\")` do to it?",
+            "es": "Un archivo `log.txt` ya tiene 10 líneas. ¿Qué le hace `open(\"log.txt\", \"w\")`?"
+          },
+          "options": {
+            "en": [
+              "Empties it, so writing starts from nothing",
+              "Adds new text after the 10 lines",
+              "Raises FileExistsError",
+              "Opens it read-only"
+            ],
+            "es": [
+              "Lo vacía, así que se escribe desde cero",
+              "Agrega texto nuevo después de las 10 líneas",
+              "Lanza FileExistsError",
+              "Lo abre solo para lectura"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Mode `\"w\"` truncates an existing file to zero length before writing. Use `\"a\"` to append; `\"x\"` is the mode that refuses to overwrite.",
+            "es": "El modo `\"w\"` deja el archivo existente en cero antes de escribir. Usa `\"a\"` para agregar al final; `\"x\"` es el modo que se niega a sobrescribir."
+          }
+        },
+        {
+          "question": {
+            "en": "Looping `for line in f:` over a file with the lines `ana` and `ben`, what is the first value of `line`?",
+            "es": "Al recorrer `for linea in f:` un archivo con las líneas `ana` y `ben`, ¿cuál es el primer valor de `linea`?"
+          },
+          "options": {
+            "en": [
+              "\"ana\"",
+              "[\"ana\"]",
+              "\"ana\\n\"",
+              "\"ana ben\""
+            ],
+            "es": [
+              "\"ana\"",
+              "[\"ana\"]",
+              "\"ana\\n\"",
+              "\"ana ben\""
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each line keeps its newline character, so it is `\"ana\\n\"`. Call `line.strip()` (or `rstrip(\"\\n\")`) before comparing or splitting.",
+            "es": "Cada línea conserva su salto de línea, así que es `\"ana\\n\"`. Usa `linea.strip()` (o `rstrip(\"\\n\")`) antes de comparar o separar."
+          }
+        },
+        {
+          "question": {
+            "en": "What does this print? `try: x = int(\"7a\")` / `except ValueError: x = -1` / `print(x)`",
+            "es": "¿Qué imprime? `try: x = int(\"7a\")` / `except ValueError: x = -1` / `print(x)`"
+          },
+          "options": {
+            "en": [
+              "7",
+              "7a",
+              "A traceback with ValueError",
+              "-1"
+            ],
+            "es": [
+              "7",
+              "7a",
+              "Un traceback con ValueError",
+              "-1"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "`int(\"7a\")` raises `ValueError`, Python jumps to the matching `except` block, and `x` becomes -1. The program keeps running.",
+            "es": "`int(\"7a\")` lanza `ValueError`, Python salta al bloque `except` correspondiente y `x` queda en -1. El programa sigue funcionando."
+          }
+        },
+        {
+          "question": {
+            "en": "When does the `finally` block run?",
+            "es": "¿Cuándo se ejecuta el bloque `finally`?"
+          },
+          "options": {
+            "en": [
+              "Only when an exception happened",
+              "Always, whether or not an exception happened",
+              "Only when no exception happened",
+              "Only if there is no `return` in `try`"
+            ],
+            "es": [
+              "Solo cuando ocurrió una excepción",
+              "Siempre, haya ocurrido una excepción o no",
+              "Solo cuando no ocurrió ninguna excepción",
+              "Solo si no hay `return` en el `try`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`finally` always runs, even after `return` or an uncaught exception, which is why it is used for cleanup. `else` is the block that runs only when there was no exception.",
+            "es": "`finally` se ejecuta siempre, incluso después de `return` o de una excepción no atrapada; por eso se usa para limpiar. `else` es el bloque que se ejecuta solo cuando no hubo excepción."
+          }
+        },
+        {
+          "question": {
+            "en": "Which exception does `{\"a\": 1}[\"b\"]` raise?",
+            "es": "¿Qué excepción lanza `{\"a\": 1}[\"b\"]`?"
+          },
+          "options": {
+            "en": [
+              "IndexError",
+              "ValueError",
+              "KeyError",
+              "NameError"
+            ],
+            "es": [
+              "IndexError",
+              "ValueError",
+              "KeyError",
+              "NameError"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A missing dictionary key raises `KeyError`. `IndexError` is for list positions out of range, and `d.get(\"b\")` avoids the error by returning `None`.",
+            "es": "Una clave que no existe en un diccionario lanza `KeyError`. `IndexError` es para posiciones de lista fuera de rango, y `d.get(\"b\")` evita el error devolviendo `None`."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is `except:` with nothing after it considered bad practice?",
+            "es": "¿Por qué se considera mala práctica escribir `except:` sin nada después?"
+          },
+          "options": {
+            "en": [
+              "It catches every error, including typos like NameError, hiding real bugs",
+              "It is slower than `except ValueError:`",
+              "It only works inside functions",
+              "It cannot be combined with `finally`"
+            ],
+            "es": [
+              "Atrapa todos los errores, incluidos errores de tipeo como NameError, y esconde fallos reales",
+              "Es más lento que `except ValueError:`",
+              "Solo funciona dentro de funciones",
+              "No se puede combinar con `finally`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A bare `except:` catches everything, so a misspelled variable or a logic bug is silently treated like the expected problem. Catch the specific type you expect.",
+            "es": "Un `except:` vacío atrapa todo, así que una variable mal escrita o un error de lógica se trata en silencio como si fuera el problema esperado. Atrapa el tipo específico que esperas."
+          }
+        },
+        {
+          "question": {
+            "en": "Which line correctly reports that an argument is out of range?",
+            "es": "¿Qué línea informa correctamente que un argumento está fuera de rango?"
+          },
+          "options": {
+            "en": [
+              "return ValueError(\"too big\")",
+              "except ValueError(\"too big\")",
+              "print(ValueError, \"too big\")",
+              "raise ValueError(\"too big\")"
+            ],
+            "es": [
+              "return ValueError(\"muy grande\")",
+              "except ValueError(\"muy grande\")",
+              "print(ValueError, \"muy grande\")",
+              "raise ValueError(\"muy grande\")"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "`raise` stops the function and sends the exception to the caller. Returning an exception object just returns a value, and nobody is forced to notice it.",
+            "es": "`raise` detiene la función y envía la excepción a quien llamó. Devolver un objeto de excepción solo devuelve un valor, y nadie está obligado a darse cuenta."
+          }
+        },
+        {
+          "question": {
+            "en": "A traceback shows three lines: `in <module>`, then `in report`, then `in average`, and ends with `ZeroDivisionError`. Where did the division by zero happen?",
+            "es": "Un traceback muestra tres líneas: `in <module>`, luego `in report`, luego `in average`, y termina con `ZeroDivisionError`. ¿Dónde ocurrió la división entre cero?"
+          },
+          "options": {
+            "en": [
+              "In the main program",
+              "In average",
+              "In report",
+              "It cannot be known from a traceback"
+            ],
+            "es": [
+              "En el programa principal",
+              "En average",
+              "En report",
+              "No se puede saber con un traceback"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Tracebacks list calls from the outermost to the innermost; the last frame, just above the error message, is where the exception was raised. Read from the bottom up.",
+            "es": "Los tracebacks listan las llamadas desde la más externa hasta la más interna; el último marco, justo arriba del mensaje de error, es donde se lanzó la excepción. Se leen de abajo hacia arriba."
+          }
+        }
+      ]
+    },
+    "python-strings-data": {
+      "minutes": 110,
+      "prerequisites": [
+        "python-files-errors"
+      ],
+      "whyItMatters": {
+        "en": "Most programs spend their time moving data around: reading a line of text, picking out the useful parts, grouping and counting them, and printing a tidy report. You already know the building blocks (strings, lists, dictionaries, loops). This module teaches the idioms that make that work short and readable: string methods and format specs that line up a table in one line, comprehensions that build a list in one expression, `sorted` with a `key` that ranks anything by any rule, and JSON, the text format nearly every web service and app uses to exchange data. By the end you will write the kind of small, practical program people actually need, such as a word-frequency report or a class gradebook, in a few clear lines instead of a page of loops.",
+        "es": "La mayoría de los programas se la pasan moviendo datos: leen una línea de texto, sacan las partes útiles, las agrupan y las cuentan, e imprimen un informe ordenado. Ya conoces las piezas (cadenas, listas, diccionarios, ciclos). Este módulo te enseña los modismos que hacen ese trabajo corto y legible: métodos de cadenas y especificadores de formato que alinean una tabla en una línea, comprensiones que construyen una lista en una sola expresión, `sorted` con una `key` que ordena cualquier cosa con cualquier regla, y JSON, el formato de texto que casi todos los servicios web y apps usan para intercambiar datos. Al final escribirás el tipo de programa pequeño y práctico que la gente realmente necesita, como un informe de frecuencia de palabras o una libreta de notas de una clase, en unas pocas líneas claras en vez de una página de ciclos."
+      },
+      "objectives": {
+        "en": [
+          "Clean and take apart text with `strip`, `split`, `partition`, `find`, `startswith` and `join`, and format numbers with width, alignment, `,` and `.2f`.",
+          "Rewrite simple loops as list, dict and set comprehensions, with and without an `if` filter.",
+          "Sort lists of strings, tuples and dictionaries with `key=`, `reverse=True` and `lambda`, including ties broken by a second field.",
+          "Navigate nested lists and dictionaries, and convert between Python data and JSON with `json.dumps`, `json.loads`, `json.dump` and `json.load`.",
+          "Build a small pipeline (clean, split, count, report) for word frequencies and grouped averages, using `Counter` where it helps."
+        ],
+        "es": [
+          "Limpiar y separar texto con `strip`, `split`, `partition`, `find`, `startswith` y `join`, y dar formato a números con ancho, alineación, `,` y `.2f`.",
+          "Reescribir ciclos simples como comprensiones de listas, diccionarios y conjuntos, con y sin un filtro `if`.",
+          "Ordenar listas de cadenas, tuplas y diccionarios con `key=`, `reverse=True` y `lambda`, incluso desempatando con un segundo campo.",
+          "Recorrer listas y diccionarios anidados, y convertir entre datos de Python y JSON con `json.dumps`, `json.loads`, `json.dump` y `json.load`.",
+          "Construir una pequeña cadena de pasos (limpiar, separar, contar, informar) para frecuencias de palabras y promedios por grupo, usando `Counter` cuando ayuda."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Lists, tuples, dictionaries and sets (Lists and Dictionaries module)",
+          "Functions, loops and `try`/`except`; reading text files is helpful"
+        ],
+        "es": [
+          "Listas, tuplas, diccionarios y conjuntos (módulo Listas y diccionarios)",
+          "Funciones, ciclos y `try`/`except`; saber leer archivos de texto ayuda"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "String methods return new strings; `line.split(\",\")` takes text apart and `\", \".join(items)` puts a list of strings back together.",
+          "`f\"{x:>8.2f}\"` means right-aligned, 8 wide, 2 decimals; `:,` adds thousands separators and `:.1%` shows a percentage.",
+          "`[f(x) for x in items if cond(x)]` builds a list; `{k: v for ...}` a dictionary; a filter `if` goes at the end, a choice `a if c else b` at the start.",
+          "`sorted(items, key=lambda r: (-r[\"score\"], r[\"name\"]))` ranks by score descending, then name; JSON maps to dicts, lists, strings, numbers, `True`/`False` and `None`."
+        ],
+        "es": [
+          "Los métodos de cadenas devuelven cadenas nuevas; `linea.split(\",\")` separa el texto y `\", \".join(elementos)` vuelve a unir una lista de cadenas.",
+          "`f\"{x:>8.2f}\"` significa alineado a la derecha, 8 de ancho y 2 decimales; `:,` agrega separadores de miles y `:.1%` muestra un porcentaje.",
+          "`[f(x) for x in elementos if cond(x)]` construye una lista; `{k: v for ...}` un diccionario; el filtro `if` va al final y una elección `a if c else b` va al principio.",
+          "`sorted(elementos, key=lambda r: (-r[\"nota\"], r[\"nombre\"]))` ordena por nota de mayor a menor y luego por nombre; JSON se traduce a dicts, listas, cadenas, números, `True`/`False` y `None`."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing `items = items.sort()`: `sort()` changes the list in place and returns `None`, so `items` is lost; use `items.sort()` alone or `items = sorted(items)`.",
+          "Calling the key function yourself: `sorted(names, key=len())` fails; pass the function itself, `key=len` or `key=lambda n: n[-1]`.",
+          "Cramming a long loop with several steps into one comprehension: if it needs nested conditions or side effects such as `print`, a normal loop is clearer.",
+          "Forgetting that JSON keys are always strings and that tuples come back as lists: `json.loads(json.dumps({1: (2, 3)}))` is `{\"1\": [2, 3]}`."
+        ],
+        "es": [
+          "Escribir `elementos = elementos.sort()`: `sort()` cambia la lista en su lugar y devuelve `None`, así que pierdes `elementos`; usa solo `elementos.sort()` o `elementos = sorted(elementos)`.",
+          "Llamar tú mismo a la función clave: `sorted(nombres, key=len())` falla; pasa la función en sí, `key=len` o `key=lambda n: n[-1]`.",
+          "Meter en una sola comprensión un ciclo largo con varios pasos: si necesita condiciones anidadas o efectos como `print`, un ciclo normal es más claro.",
+          "Olvidar que las claves de JSON siempre son cadenas y que las tuplas vuelven como listas: `json.loads(json.dumps({1: (2, 3)}))` es `{\"1\": [2, 3]}`."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: given `\"  Ana Ruiz , Lima ,PE \"`, print the three cleaned parts with `split(\",\")` and `strip()`, then join them back with ` | `.",
+          "Core: rewrite three loops from earlier modules (squares, filtering even numbers, building a dictionary of word lengths) as comprehensions.",
+          "Core: sort a list of `(name, age, city)` tuples by city, then by age from oldest to youngest, using one `key` function.",
+          "Core: write a list of three books as dictionaries to a JSON file with `indent=2`, read it back, and print the titles of books published after 1950.",
+          "Stretch: read a paragraph, count word frequencies ignoring case and punctuation, and print the top 5 as a text bar chart with aligned columns."
+        ],
+        "es": [
+          "Calentamiento: dado `\"  Ana Ruiz , Lima ,PE \"`, imprime las tres partes limpias con `split(\",\")` y `strip()`, y luego vuelve a unirlas con ` | `.",
+          "Núcleo: reescribe tres ciclos de módulos anteriores (cuadrados, filtrar números pares, armar un diccionario con el largo de cada palabra) como comprensiones.",
+          "Núcleo: ordena una lista de tuplas `(nombre, edad, ciudad)` por ciudad y luego por edad de mayor a menor, usando una sola función `key`.",
+          "Núcleo: escribe una lista de tres libros como diccionarios en un archivo JSON con `indent=2`, léelo de nuevo e imprime los títulos de los libros publicados después de 1950.",
+          "Extensión: lee un párrafo, cuenta la frecuencia de las palabras sin distinguir mayúsculas ni signos de puntuación e imprime las 5 más comunes como un gráfico de barras de texto con columnas alineadas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What does `f\"[{3.14159:>8.2f}]\"` print, and what does each part of the format spec mean?",
+          "Rewrite `result = []` / `for w in words:` / `if len(w) > 3: result.append(w.upper())` as one comprehension.",
+          "How do you sort a list of `(name, score)` pairs from highest score to lowest, keeping names in alphabetical order when scores tie?",
+          "What Python value do you get from `json.loads('{\"ok\": true, \"tags\": [\"a\"], \"next\": null}')`?"
+        ],
+        "es": [
+          "¿Qué imprime `f\"[{3.14159:>8.2f}]\"` y qué significa cada parte del especificador de formato?",
+          "Reescribe `resultado = []` / `for p in palabras:` / `if len(p) > 3: resultado.append(p.upper())` como una sola comprensión.",
+          "¿Cómo ordenas una lista de pares `(nombre, nota)` de la nota más alta a la más baja, manteniendo los nombres en orden alfabético cuando las notas empatan?",
+          "¿Qué valor de Python obtienes con `json.loads('{\"ok\": true, \"tags\": [\"a\"], \"next\": null}')`?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "String Methods and Formatting",
+            "es": "Métodos de cadenas y formato"
+          },
+          "definition": {
+            "en": "String methods are functions attached to every string: `strip`, `lower`, `title`, `find`, `count`, `startswith`, `split`, `partition`, `replace` and many more. They never change the original; they return a new string. A format spec after a colon in an f-string controls how a value is shown: `{x:<10}` left-aligns in 10 characters, `{x:8.2f}` shows 2 decimals in 8 characters, `{x:,}` adds thousands separators.",
+            "es": "Los métodos de cadenas son funciones que vienen con cada cadena: `strip`, `lower`, `title`, `find`, `count`, `startswith`, `split`, `partition`, `replace` y muchas más. Nunca cambian la original; devuelven una cadena nueva. Un especificador de formato después de los dos puntos en una f-string controla cómo se muestra un valor: `{x:<10}` alinea a la izquierda en 10 caracteres, `{x:8.2f}` muestra 2 decimales en 8 caracteres y `{x:,}` agrega separadores de miles."
+          }
+        },
+        {
+          "term": {
+            "en": "Comprehensions",
+            "es": "Comprensiones"
+          },
+          "definition": {
+            "en": "A comprehension builds a new collection from an existing one in a single expression: `[n * n for n in nums]` (a list), `{w: len(w) for w in words}` (a dictionary) or `{w[0] for w in words}` (a set). An `if` at the end keeps only some items. It does the same as a loop that appends, but reads as a description of the result.",
+            "es": "Una comprensión construye una colección nueva a partir de otra en una sola expresión: `[n * n for n in nums]` (una lista), `{p: len(p) for p in palabras}` (un diccionario) o `{p[0] for p in palabras}` (un conjunto). Un `if` al final conserva solo algunos elementos. Hace lo mismo que un ciclo que va agregando, pero se lee como una descripción del resultado."
+          }
+        },
+        {
+          "term": {
+            "en": "Sorting with Keys and Lambdas",
+            "es": "Ordenar con claves y lambdas"
+          },
+          "definition": {
+            "en": "`sorted(items)` returns a new sorted list and `items.sort()` sorts in place. The `key=` argument is a function applied to each item to decide its position, such as `key=len` or `key=str.lower`. A `lambda` is a short unnamed function written inline, like `lambda pair: pair[1]`. Returning a tuple from the key sorts by several fields, and Python's sort is stable: equal keys keep their original order.",
+            "es": "`sorted(elementos)` devuelve una lista nueva ordenada y `elementos.sort()` ordena en su lugar. El argumento `key=` es una función que se aplica a cada elemento para decidir su posición, como `key=len` o `key=str.lower`. Una `lambda` es una función corta sin nombre escrita en la misma línea, como `lambda par: par[1]`. Si la clave devuelve una tupla se ordena por varios campos, y el ordenamiento de Python es estable: las claves iguales conservan su orden original."
+          }
+        },
+        {
+          "term": {
+            "en": "Nested Data and JSON",
+            "es": "Datos anidados y JSON"
+          },
+          "definition": {
+            "en": "Nested data puts collections inside collections, such as a list of dictionaries or a dictionary whose values are lists; you reach inside one step at a time, as in `data[\"books\"][0][\"title\"]`. JSON is a text format for exactly this kind of data. The `json` module converts Python data to JSON text (`dumps`, or `dump` to a file) and back (`loads`, or `load` from a file).",
+            "es": "Los datos anidados ponen colecciones dentro de colecciones, como una lista de diccionarios o un diccionario cuyos valores son listas; entras paso a paso, como en `datos[\"libros\"][0][\"titulo\"]`. JSON es un formato de texto para exactamente este tipo de datos. El módulo `json` convierte datos de Python a texto JSON (`dumps`, o `dump` hacia un archivo) y de vuelta (`loads`, o `load` desde un archivo)."
+          }
+        },
+        {
+          "term": {
+            "en": "Processing Data Step by Step",
+            "es": "Procesar datos paso a paso"
+          },
+          "definition": {
+            "en": "Most data tasks follow the same pipeline: load the raw data, clean it (case, spaces, punctuation, bad rows), split it into fields, group or count it, and report the result. `collections.Counter` counts items and `most_common(n)` returns the top n; `dict.setdefault(key, [])` starts a list the first time a group is seen.",
+            "es": "La mayoría de las tareas con datos siguen la misma cadena de pasos: cargar los datos en bruto, limpiarlos (mayúsculas, espacios, signos de puntuación, filas malas), separarlos en campos, agruparlos o contarlos e informar el resultado. `collections.Counter` cuenta elementos y `most_common(n)` devuelve los n más frecuentes; `dict.setdefault(clave, [])` crea una lista la primera vez que aparece un grupo."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Format specification mini-language (python.org)",
+            "es": "Minilenguaje de especificación de formato (python.org)"
+          },
+          "url": "https://docs.python.org/3/library/string.html#format-specification-mini-language"
+        },
+        {
+          "label": {
+            "en": "The Python Tutorial: List comprehensions (python.org)",
+            "es": "El tutorial de Python: comprensiones de listas (python.org)"
+          },
+          "url": "https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions"
+        },
+        {
+          "label": {
+            "en": "Sorting Techniques HOWTO (python.org)",
+            "es": "Guía de técnicas de ordenamiento (python.org)"
+          },
+          "url": "https://docs.python.org/3/howto/sorting.html"
+        },
+        {
+          "label": {
+            "en": "json: JSON encoder and decoder (python.org)",
+            "es": "json: codificador y decodificador de JSON (python.org)"
+          },
+          "url": "https://docs.python.org/3/library/json.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does `\"a,b,,c\".split(\",\")` return?",
+            "es": "¿Qué devuelve `\"a,b,,c\".split(\",\")`?"
+          },
+          "options": {
+            "en": [
+              "['a', 'b', '', 'c']",
+              "['a', 'b', 'c']",
+              "['a,b,,c']",
+              "('a', 'b', '', 'c')"
+            ],
+            "es": [
+              "['a', 'b', '', 'c']",
+              "['a', 'b', 'c']",
+              "['a,b,,c']",
+              "('a', 'b', '', 'c')"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Splitting on a comma keeps an empty string between two commas that touch. Only `split()` with no argument collapses runs of whitespace.",
+            "es": "Separar por coma conserva una cadena vacía entre dos comas seguidas. Solo `split()` sin argumento junta varios espacios seguidos."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `f\"{1234.5:,.2f}\"` produce?",
+            "es": "¿Qué produce `f\"{1234.5:,.2f}\"`?"
+          },
+          "options": {
+            "en": [
+              "1234.50",
+              "1,234.5",
+              "1,234.50",
+              "1.234,50"
+            ],
+            "es": [
+              "1234.50",
+              "1,234.5",
+              "1,234.50",
+              "1.234,50"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`,` adds a thousands separator and `.2f` shows exactly two decimals, giving `1,234.50`. Python always uses the comma and dot here, whatever the language of the computer.",
+            "es": "`,` agrega separador de miles y `.2f` muestra exactamente dos decimales, lo que da `1,234.50`. Python siempre usa aquí la coma y el punto, sin importar el idioma de la computadora."
+          }
+        },
+        {
+          "question": {
+            "en": "What is `[n * 2 for n in range(5) if n % 2 == 1]`?",
+            "es": "¿Qué es `[n * 2 for n in range(5) if n % 2 == 1]`?"
+          },
+          "options": {
+            "en": [
+              "[2, 6, 10]",
+              "[0, 4, 8]",
+              "[1, 3]",
+              "[2, 6]"
+            ],
+            "es": [
+              "[2, 6, 10]",
+              "[0, 4, 8]",
+              "[1, 3]",
+              "[2, 6]"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "`range(5)` is 0 to 4; the filter keeps the odd numbers 1 and 3, and the expression doubles them: `[2, 6]`.",
+            "es": "`range(5)` va de 0 a 4; el filtro conserva los impares 1 y 3, y la expresión los duplica: `[2, 6]`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which comprehension builds `{'ana': 3, 'ben': 3, 'chen': 4}` from `names = ['ana', 'ben', 'chen']`?",
+            "es": "¿Qué comprensión construye `{'ana': 3, 'ben': 3, 'chen': 4}` a partir de `names = ['ana', 'ben', 'chen']`?"
+          },
+          "options": {
+            "en": [
+              "[n: len(n) for n in names]",
+              "{n: len(n) for n in names}",
+              "{len(n): n for n in names}",
+              "dict(n, len(n) for n in names)"
+            ],
+            "es": [
+              "[n: len(n) for n in names]",
+              "{n: len(n) for n in names}",
+              "{len(n): n for n in names}",
+              "dict(n, len(n) for n in names)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A dictionary comprehension uses braces and `key: value`. Swapping them (`{len(n): n ...}`) would make lengths the keys, and two names of length 3 would collide.",
+            "es": "Una comprensión de diccionario usa llaves y `clave: valor`. Invertirlos (`{len(n): n ...}`) haría que los largos fueran las claves, y dos nombres de largo 3 chocarían."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `sorted([\"bb\", \"a\", \"ccc\"], key=len, reverse=True)` return?",
+            "es": "¿Qué devuelve `sorted([\"bb\", \"a\", \"ccc\"], key=len, reverse=True)`?"
+          },
+          "options": {
+            "en": [
+              "['a', 'bb', 'ccc']",
+              "['bb', 'a', 'ccc']",
+              "['ccc', 'bb', 'a']",
+              "[3, 2, 1]"
+            ],
+            "es": [
+              "['a', 'bb', 'ccc']",
+              "['bb', 'a', 'ccc']",
+              "['ccc', 'bb', 'a']",
+              "[3, 2, 1]"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`key=len` sorts by length and `reverse=True` puts the longest first. The result still contains the strings, not their lengths.",
+            "es": "`key=len` ordena por largo y `reverse=True` pone primero los más largos. El resultado sigue teniendo las cadenas, no sus largos."
+          }
+        },
+        {
+          "question": {
+            "en": "To rank `(name, score)` pairs by score from high to low, with ties in alphabetical order, which key works?",
+            "es": "Para ordenar pares `(nombre, nota)` por nota de mayor a menor, con los empates en orden alfabético, ¿qué clave sirve?"
+          },
+          "options": {
+            "en": [
+              "key=lambda p: (-p[1], p[0])",
+              "key=lambda p: (p[1], p[0])",
+              "key=lambda p: -p[0]",
+              "key=lambda p: (p[0], -p[1])"
+            ],
+            "es": [
+              "key=lambda p: (-p[1], p[0])",
+              "key=lambda p: (p[1], p[0])",
+              "key=lambda p: -p[0]",
+              "key=lambda p: (p[0], -p[1])"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Tuples compare field by field. Negating the score makes higher scores sort first, and the name breaks ties in normal A to Z order.",
+            "es": "Las tuplas se comparan campo por campo. Negar la nota hace que las notas altas queden primero, y el nombre desempata en orden normal de la A a la Z."
+          }
+        },
+        {
+          "question": {
+            "en": "Given `data = {\"users\": [{\"name\": \"Ana\", \"langs\": [\"py\", \"js\"]}]}`, what is `data[\"users\"][0][\"langs\"][1]`?",
+            "es": "Dado `data = {\"users\": [{\"name\": \"Ana\", \"langs\": [\"py\", \"js\"]}]}`, ¿qué es `data[\"users\"][0][\"langs\"][1]`?"
+          },
+          "options": {
+            "en": [
+              "\"py\"",
+              "KeyError",
+              "\"Ana\"",
+              "\"js\""
+            ],
+            "es": [
+              "\"py\"",
+              "KeyError",
+              "\"Ana\"",
+              "\"js\""
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Step by step: `data[\"users\"]` is a list, `[0]` is Ana's dictionary, `[\"langs\"]` is her list, and index 1 is `\"js\"`.",
+            "es": "Paso a paso: `data[\"users\"]` es una lista, `[0]` es el diccionario de Ana, `[\"langs\"]` es su lista y el índice 1 es `\"js\"`."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `json.dumps({\"done\": True, \"note\": None})` return?",
+            "es": "¿Qué devuelve `json.dumps({\"done\": True, \"note\": None})`?"
+          },
+          "options": {
+            "en": [
+              "'{\"done\": True, \"note\": None}'",
+              "'{\"done\": true, \"note\": null}'",
+              "{'done': True, 'note': None}",
+              "'{done: true, note: null}'"
+            ],
+            "es": [
+              "'{\"done\": True, \"note\": None}'",
+              "'{\"done\": true, \"note\": null}'",
+              "{'done': True, 'note': None}",
+              "'{done: true, note: null}'"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`dumps` returns a string of JSON text, where `True` becomes `true` and `None` becomes `null`, and keys keep their double quotes.",
+            "es": "`dumps` devuelve una cadena con texto JSON, donde `True` pasa a ser `true` y `None` pasa a ser `null`, y las claves conservan sus comillas dobles."
+          }
+        }
+      ]
+    },
+    "python-oop": {
+      "minutes": 120,
+      "prerequisites": [
+        "python-strings-data"
+      ],
+      "whyItMatters": {
+        "en": "As programs grow, a pile of loose variables and functions becomes hard to follow: which dictionary holds the balance, which function is allowed to change it? Object-oriented programming groups data with the functions that work on it. An `Account` object knows its own balance and has `deposit` and `withdraw` methods that keep it valid; a `Shop` object holds its products and knows how to sell them. You have been using objects since the first day (every string, list and file is one, which is why you write `name.upper()` or `f.read()`), and now you will write your own classes. This is how most large Python programs, games and libraries are organised, and it is the foundation for the Java, data structures and object-oriented design courses that come later.",
+        "es": "Cuando los programas crecen, un montón de variables y funciones sueltas se vuelve difícil de seguir: ¿qué diccionario guarda el saldo y qué función puede cambiarlo? La programación orientada a objetos agrupa los datos con las funciones que trabajan sobre ellos. Un objeto `Account` conoce su propio saldo y tiene métodos `deposit` y `withdraw` que lo mantienen válido; un objeto `Shop` guarda sus productos y sabe cómo venderlos. Usas objetos desde el primer día (cada cadena, lista y archivo es uno, por eso escribes `nombre.upper()` o `f.read()`), y ahora vas a escribir tus propias clases. Así se organizan la mayoría de los programas grandes, juegos y bibliotecas de Python, y es la base de los cursos de Java, estructuras de datos y diseño orientado a objetos que vienen después."
+      },
+      "objectives": {
+        "en": [
+          "Define a class with `__init__`, create several instances and explain the difference between instance and class attributes.",
+          "Write methods that read and change an object's state through `self`, including methods that call other methods.",
+          "Add `__str__`, `__repr__`, `__eq__`, `__lt__`, `__len__` and `__add__` so objects print, compare, sort and combine naturally.",
+          "Protect state with the underscore convention and a read-only `@property`, and build a subclass with `super().__init__` that overrides or extends a method.",
+          "Design a small program from cooperating classes (composition) and use `@dataclass` for classes that mainly hold data."
+        ],
+        "es": [
+          "Definir una clase con `__init__`, crear varias instancias y explicar la diferencia entre atributos de instancia y de clase.",
+          "Escribir métodos que leen y cambian el estado de un objeto mediante `self`, incluidos métodos que llaman a otros métodos.",
+          "Agregar `__str__`, `__repr__`, `__eq__`, `__lt__`, `__len__` y `__add__` para que los objetos se impriman, comparen, ordenen y combinen de forma natural.",
+          "Proteger el estado con la convención del guion bajo y una `@property` de solo lectura, y crear una subclase con `super().__init__` que reemplaza o amplía un método.",
+          "Diseñar un programa pequeño a partir de clases que colaboran (composición) y usar `@dataclass` para clases que sobre todo guardan datos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Functions, dictionaries, lists and comprehensions",
+          "Raising and catching exceptions (Files, Errors and Debugging module)"
+        ],
+        "es": [
+          "Funciones, diccionarios, listas y comprensiones",
+          "Lanzar y atrapar excepciones (módulo Archivos, errores y depuración)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A class is a blueprint and each object is an instance with its own attributes; `__init__` runs automatically when you write `Account(\"Ana\", 100)`.",
+          "Every method receives the object as its first parameter, `self`; `ana.deposit(50)` is the same as `Account.deposit(ana, 50)`.",
+          "`__str__` is for people (`print`), `__repr__` is for programmers (lists, the console); define `__eq__` if equal data should mean equal objects.",
+          "A subclass inherits everything, calls `super().__init__(...)` to set up the parent part, and overrides only what differs; prefer composition (\"has a\") when \"is a\" does not fit."
+        ],
+        "es": [
+          "Una clase es un plano y cada objeto es una instancia con sus propios atributos; `__init__` se ejecuta solo cuando escribes `Account(\"Ana\", 100)`.",
+          "Todo método recibe el objeto como primer parámetro, `self`; `ana.deposit(50)` es lo mismo que `Account.deposit(ana, 50)`.",
+          "`__str__` es para las personas (`print`), `__repr__` es para los programadores (listas, la consola); define `__eq__` si datos iguales deben significar objetos iguales.",
+          "Una subclase hereda todo, llama a `super().__init__(...)` para preparar la parte del padre y reemplaza solo lo que cambia; prefiere la composición (\"tiene un\") cuando \"es un\" no encaja."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Forgetting `self`: writing `def deposit(amount):` or `balance += amount` inside a method; the method needs `self` as the first parameter and `self.balance` to reach the attribute.",
+          "Using a mutable default or a class attribute for per-object data: `history = []` at class level is shared by every account; create it in `__init__` (or use `field(default_factory=list)` in a dataclass).",
+          "Calling the class without the arguments `__init__` expects, or misspelling it as `__int__` or `_init_`, which Python silently treats as an ordinary method.",
+          "Overriding `__init__` in a subclass and forgetting `super().__init__(...)`, so the attributes the parent sets up never exist."
+        ],
+        "es": [
+          "Olvidar `self`: escribir `def deposit(amount):` o `balance += amount` dentro de un método; el método necesita `self` como primer parámetro y `self.balance` para llegar al atributo.",
+          "Usar un valor por defecto mutable o un atributo de clase para datos de cada objeto: `history = []` a nivel de clase lo comparten todas las cuentas; créalo en `__init__` (o usa `field(default_factory=list)` en una dataclass).",
+          "Llamar a la clase sin los argumentos que espera `__init__`, o escribirlo mal como `__int__` o `_init_`, que Python trata en silencio como un método cualquiera.",
+          "Reemplazar `__init__` en una subclase y olvidar `super().__init__(...)`, así que los atributos que prepara el padre nunca existen."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write a `Book` class with `title`, `author` and `pages`, create three books and print the title of the longest one.",
+          "Core: write a `Counter` class (do not import one) with `increment()`, `reset()` and a `value` attribute, and use two independent counters.",
+          "Core: give a `Point` class `__repr__`, `__eq__` and `__add__`, so `Point(1, 2) + Point(3, 4) == Point(4, 6)` is `True` and a list of points prints readably.",
+          "Core: write `Shape` with an `area()` method returning 0, and subclasses `Rectangle` and `Circle` that override it; print the area of each shape in a list.",
+          "Stretch: design a to-do app with a `Task` dataclass (title, done, priority) and a `TodoList` class with `add`, `complete`, `pending()` sorted by priority, and a `__str__` that prints a checklist."
+        ],
+        "es": [
+          "Calentamiento: escribe una clase `Libro` con `titulo`, `autor` y `paginas`, crea tres libros e imprime el título del más largo.",
+          "Núcleo: escribe una clase `Contador` (sin importar ninguna) con `incrementar()`, `reiniciar()` y un atributo `valor`, y usa dos contadores independientes.",
+          "Núcleo: dale a una clase `Punto` los métodos `__repr__`, `__eq__` y `__add__`, para que `Punto(1, 2) + Punto(3, 4) == Punto(4, 6)` sea `True` y una lista de puntos se imprima de forma legible.",
+          "Núcleo: escribe `Figura` con un método `area()` que devuelve 0, y las subclases `Rectangulo` y `Circulo` que lo reemplazan; imprime el área de cada figura de una lista.",
+          "Extensión: diseña una app de tareas con una dataclass `Tarea` (titulo, hecha, prioridad) y una clase `ListaTareas` con `agregar`, `completar`, `pendientes()` ordenadas por prioridad y un `__str__` que imprima una lista de verificación."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What is the difference between a class and an object, and between an instance attribute and a class attribute?",
+          "Why does every method have `self` as its first parameter, and where does its value come from?",
+          "When does Python use `__str__` and when does it use `__repr__`?",
+          "When should a new class inherit from an existing one, and when should it just hold an instance of it instead?"
+        ],
+        "es": [
+          "¿Cuál es la diferencia entre una clase y un objeto, y entre un atributo de instancia y un atributo de clase?",
+          "¿Por qué todo método tiene `self` como primer parámetro y de dónde sale su valor?",
+          "¿Cuándo usa Python `__str__` y cuándo usa `__repr__`?",
+          "¿Cuándo debería una clase nueva heredar de una existente y cuándo debería simplemente guardar una instancia de ella?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Classes and Objects",
+            "es": "Clases y objetos"
+          },
+          "definition": {
+            "en": "A class is a blueprint that describes what data its objects hold and what they can do; `class Pet:` creates one. Calling the class, as in `Pet(\"Rex\", \"dog\", 3)`, creates an object (an instance) and runs `__init__` to fill in its attributes. Each instance has its own attributes (`rex.age`), while a class attribute is shared by all of them.",
+            "es": "Una clase es un plano que describe qué datos guardan sus objetos y qué pueden hacer; `class Pet:` crea una. Llamar a la clase, como en `Pet(\"Rex\", \"perro\", 3)`, crea un objeto (una instancia) y ejecuta `__init__` para llenar sus atributos. Cada instancia tiene sus propios atributos (`rex.age`), mientras que un atributo de clase lo comparten todas."
+          }
+        },
+        {
+          "term": {
+            "en": "Methods and self",
+            "es": "Métodos y self"
+          },
+          "definition": {
+            "en": "A method is a function defined inside a class. Its first parameter, by convention `self`, is the object the method was called on: in `ana.deposit(50)`, `self` is `ana`. Through `self` a method reads and changes that object's attributes and can call its other methods, so the object's state stays consistent.",
+            "es": "Un método es una función definida dentro de una clase. Su primer parámetro, por convención `self`, es el objeto sobre el que se llamó el método: en `ana.deposit(50)`, `self` es `ana`. A través de `self` un método lee y cambia los atributos de ese objeto y puede llamar a sus otros métodos, así el estado del objeto se mantiene coherente."
+          }
+        },
+        {
+          "term": {
+            "en": "Special Methods",
+            "es": "Métodos especiales"
+          },
+          "definition": {
+            "en": "Special (or \"dunder\") methods have names with two underscores on each side, and Python calls them for you: `__init__` when an object is created, `__str__` for `print` and `str()`, `__repr__` for the console and lists, `__eq__` for `==`, `__lt__` for `<` and sorting, `__len__` for `len()` and `__add__` for `+`. They let your objects behave like built-in types.",
+            "es": "Los métodos especiales (o \"dunder\") tienen nombres con dos guiones bajos a cada lado, y Python los llama por ti: `__init__` al crear un objeto, `__str__` para `print` y `str()`, `__repr__` para la consola y las listas, `__eq__` para `==`, `__lt__` para `<` y el ordenamiento, `__len__` para `len()` y `__add__` para `+`. Permiten que tus objetos se comporten como los tipos integrados."
+          }
+        },
+        {
+          "term": {
+            "en": "Encapsulation and Inheritance",
+            "es": "Encapsulamiento y herencia"
+          },
+          "definition": {
+            "en": "Encapsulation means an object guards its own data: other code uses its methods instead of changing attributes directly. Python marks internal attributes with a leading underscore (`_balance`) and can expose them read-only with `@property`. Inheritance (`class Savings(Account):`) creates a subclass that gets all the parent's methods; it can override a method or extend it by calling `super()`.",
+            "es": "Encapsulamiento significa que un objeto cuida sus propios datos: el resto del código usa sus métodos en vez de cambiar los atributos directamente. Python marca los atributos internos con un guion bajo al principio (`_balance`) y puede exponerlos como solo lectura con `@property`. La herencia (`class Savings(Account):`) crea una subclase que recibe todos los métodos del padre; puede reemplazar un método o ampliarlo llamando a `super()`."
+          }
+        },
+        {
+          "term": {
+            "en": "Designing Programs with Classes",
+            "es": "Diseñar programas con clases"
+          },
+          "definition": {
+            "en": "Designing with classes means finding the nouns of a problem (book, member, library) and giving each one a class with clear responsibilities. Composition means one object holds others (a library has books), which is usually more flexible than inheritance. `@dataclass` from the `dataclasses` module writes `__init__`, `__repr__` and `__eq__` automatically for classes that mostly store data.",
+            "es": "Diseñar con clases significa encontrar los sustantivos del problema (libro, socio, biblioteca) y darle a cada uno una clase con responsabilidades claras. La composición significa que un objeto guarda a otros (una biblioteca tiene libros), lo que suele ser más flexible que la herencia. `@dataclass` del módulo `dataclasses` escribe `__init__`, `__repr__` y `__eq__` automáticamente para clases que sobre todo guardan datos."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "The Python Tutorial: Classes (python.org)",
+            "es": "El tutorial de Python: clases (python.org)"
+          },
+          "url": "https://docs.python.org/3/tutorial/classes.html"
+        },
+        {
+          "label": {
+            "en": "Data model: special method names (python.org)",
+            "es": "Modelo de datos: nombres de métodos especiales (python.org)"
+          },
+          "url": "https://docs.python.org/3/reference/datamodel.html#special-method-names"
+        },
+        {
+          "label": {
+            "en": "dataclasses: Data Classes (python.org)",
+            "es": "dataclasses: clases de datos (python.org)"
+          },
+          "url": "https://docs.python.org/3/library/dataclasses.html"
+        },
+        {
+          "label": {
+            "en": "CS50P Lecture 8: Object-Oriented Programming (Harvard)",
+            "es": "CS50P clase 8: programación orientada a objetos (Harvard)"
+          },
+          "url": "https://cs50.harvard.edu/python/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What happens when you run `p = Pet(\"Rex\", \"dog\", 3)`?",
+            "es": "¿Qué pasa cuando ejecutas `p = Pet(\"Rex\", \"perro\", 3)`?"
+          },
+          "options": {
+            "en": [
+              "Python creates a new Pet object and runs `__init__` with those arguments",
+              "Python changes the Pet class so all pets are named Rex",
+              "Nothing until you call `p.__init__()`",
+              "Python raises an error because classes cannot be called"
+            ],
+            "es": [
+              "Python crea un nuevo objeto Pet y ejecuta `__init__` con esos argumentos",
+              "Python cambia la clase Pet para que todas las mascotas se llamen Rex",
+              "Nada hasta que llames a `p.__init__()`",
+              "Python lanza un error porque las clases no se pueden llamar"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Calling a class creates an instance and automatically calls `__init__(self, \"Rex\", \"dog\", 3)` on it, where `self` is the new object.",
+            "es": "Llamar a una clase crea una instancia y llama automáticamente a `__init__(self, \"Rex\", \"perro\", 3)` sobre ella, donde `self` es el objeto nuevo."
+          }
+        },
+        {
+          "question": {
+            "en": "Inside a method, how do you change the object's `balance` attribute?",
+            "es": "Dentro de un método, ¿cómo cambias el atributo `balance` del objeto?"
+          },
+          "options": {
+            "en": [
+              "balance += amount",
+              "Account.balance += amount",
+              "self.balance += amount",
+              "this.balance += amount"
+            ],
+            "es": [
+              "balance += amount",
+              "Account.balance += amount",
+              "self.balance += amount",
+              "this.balance += amount"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Attributes live on the object, which the method receives as `self`. A bare `balance` would be a local variable, and `Account.balance` would change a class attribute shared by everyone.",
+            "es": "Los atributos viven en el objeto, que el método recibe como `self`. Un `balance` solo sería una variable local, y `Account.balance` cambiaría un atributo de clase compartido por todos."
+          }
+        },
+        {
+          "question": {
+            "en": "`ana.deposit(50)` is equivalent to which call?",
+            "es": "¿A qué llamada equivale `ana.deposit(50)`?"
+          },
+          "options": {
+            "en": [
+              "deposit(ana, 50)",
+              "ana.deposit(ana, 50)",
+              "Account.deposit(50)",
+              "Account.deposit(ana, 50)"
+            ],
+            "es": [
+              "deposit(ana, 50)",
+              "ana.deposit(ana, 50)",
+              "Account.deposit(50)",
+              "Account.deposit(ana, 50)"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Python looks up `deposit` on the object's class and passes the object as the first argument, `self`.",
+            "es": "Python busca `deposit` en la clase del objeto y pasa el objeto como primer argumento, `self`."
+          }
+        },
+        {
+          "question": {
+            "en": "A class defines only `__repr__`, returning `\"Money(375)\"`. What does `print([Money(375)])` show?",
+            "es": "Una clase define solo `__repr__`, que devuelve `\"Money(375)\"`. ¿Qué muestra `print([Money(375)])`?"
+          },
+          "options": {
+            "en": [
+              "[$3.75]",
+              "[Money(375)]",
+              "[<Money object>]",
+              "An error, because `__str__` is missing"
+            ],
+            "es": [
+              "[$3.75]",
+              "[Money(375)]",
+              "[<Money object>]",
+              "Un error, porque falta `__str__`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Printing a list shows the `repr` of each item. (When `__str__` is missing, `print(obj)` also falls back to `__repr__`.)",
+            "es": "Imprimir una lista muestra el `repr` de cada elemento. (Cuando falta `__str__`, `print(obj)` también usa `__repr__`.)"
+          }
+        },
+        {
+          "question": {
+            "en": "Two `Pet` objects were created with exactly the same data and the class has no `__eq__`. What is `a == b`?",
+            "es": "Se crearon dos objetos `Pet` con exactamente los mismos datos y la clase no tiene `__eq__`. ¿Qué da `a == b`?"
+          },
+          "options": {
+            "en": [
+              "True",
+              "An error",
+              "False",
+              "It depends on the attribute order"
+            ],
+            "es": [
+              "True",
+              "Un error",
+              "False",
+              "Depende del orden de los atributos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Without `__eq__`, `==` checks identity, like `is`: two separate objects are not equal even with the same data. Define `__eq__` (or use a dataclass) to compare by value.",
+            "es": "Sin `__eq__`, `==` revisa la identidad, como `is`: dos objetos distintos no son iguales aunque tengan los mismos datos. Define `__eq__` (o usa una dataclass) para comparar por valor."
+          }
+        },
+        {
+          "question": {
+            "en": "In `class Savings(Account):`, what does `super().__init__(owner, balance)` inside `Savings.__init__` do?",
+            "es": "En `class Savings(Account):`, ¿qué hace `super().__init__(owner, balance)` dentro de `Savings.__init__`?"
+          },
+          "options": {
+            "en": [
+              "Runs Account's `__init__` on this same object so it sets up owner and balance",
+              "Creates a separate Account object",
+              "Copies all Account objects into Savings",
+              "Makes Savings stop inheriting from Account"
+            ],
+            "es": [
+              "Ejecuta el `__init__` de Account sobre este mismo objeto para que prepare owner y balance",
+              "Crea un objeto Account aparte",
+              "Copia todos los objetos Account dentro de Savings",
+              "Hace que Savings deje de heredar de Account"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`super()` gives access to the parent class's methods for the current object, so the parent's setup runs and then the subclass adds its own attributes.",
+            "es": "`super()` da acceso a los métodos de la clase padre para el objeto actual, así se ejecuta la preparación del padre y luego la subclase agrega sus propios atributos."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a leading underscore, as in `self._balance`, mean in Python?",
+            "es": "¿Qué significa en Python un guion bajo al principio, como en `self._balance`?"
+          },
+          "options": {
+            "en": [
+              "Python makes the attribute impossible to read from outside",
+              "It turns the attribute into a constant",
+              "It makes the attribute shared by all objects",
+              "It is a convention: internal, use the class's methods instead"
+            ],
+            "es": [
+              "Python hace imposible leer el atributo desde afuera",
+              "Convierte el atributo en una constante",
+              "Hace que todos los objetos compartan el atributo",
+              "Es una convención: es interno, usa los métodos de la clase"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Python does not enforce privacy; the underscore tells other programmers not to touch the attribute directly. A `@property` can then offer safe read access.",
+            "es": "Python no obliga a la privacidad; el guion bajo les dice a otros programadores que no toquen el atributo directamente. Luego una `@property` puede ofrecer lectura segura."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `@dataclass` write for you?",
+            "es": "¿Qué escribe `@dataclass` por ti?"
+          },
+          "options": {
+            "en": [
+              "Only `__str__`",
+              "`__init__`, `__repr__` and `__eq__` from the listed fields",
+              "A database table for the class",
+              "Getters and setters for every attribute"
+            ],
+            "es": [
+              "Solo `__str__`",
+              "`__init__`, `__repr__` y `__eq__` a partir de los campos indicados",
+              "Una tabla de base de datos para la clase",
+              "Getters y setters para cada atributo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "From annotated fields such as `title: str`, a dataclass generates the constructor, a readable `repr` and value equality, which removes a lot of boilerplate.",
+            "es": "A partir de campos anotados como `title: str`, una dataclass genera el constructor, un `repr` legible y la igualdad por valor, lo que elimina mucho código repetitivo."
+          }
+        }
+      ]
+    },
+    "python-algorithms-projects": {
+      "minutes": 130,
+      "prerequisites": [
+        "python-oop"
+      ],
+      "whyItMatters": {
+        "en": "Knowing the syntax of a language is not the same as being able to program. The hard part is the blank page: a problem you have never seen, with no example to copy. Programmers handle it with a set of habits: they split the problem into pieces small enough to test, they recognise patterns such as \"this is a search\" or \"this has the same shape at every level, so recursion fits\", they count how much work an approach does before choosing it, and they reuse well-tested code from the standard library instead of reinventing it. This last module of the course practises those habits, introduces the first real algorithms (binary search, selection sort, recursion) that the data structures and algorithms courses build on, and ends with a capstone that puts every earlier module to work in one complete program.",
+        "es": "Conocer la sintaxis de un lenguaje no es lo mismo que saber programar. Lo difícil es la página en blanco: un problema que nunca has visto, sin un ejemplo para copiar. Los programadores lo enfrentan con un conjunto de hábitos: dividen el problema en piezas lo bastante pequeñas para probarlas, reconocen patrones como \"esto es una búsqueda\" o \"esto tiene la misma forma en cada nivel, así que la recursión encaja\", cuentan cuánto trabajo hace una solución antes de elegirla y reutilizan código bien probado de la biblioteca estándar en vez de reinventarlo. Este último módulo del curso practica esos hábitos, presenta los primeros algoritmos de verdad (búsqueda binaria, ordenamiento por selección, recursión) sobre los que se construyen los cursos de estructuras de datos y algoritmos, y termina con un proyecto final que pone a trabajar todos los módulos anteriores en un programa completo."
+      },
+      "objectives": {
+        "en": [
+          "Turn a problem statement into a plan of small functions, write and test each one with `assert` before combining them.",
+          "Write recursive functions with a clear base case and a recursive case that shrinks the problem, and trace their calls.",
+          "Implement linear search, binary search and selection sort, count their steps, and explain why binary search needs a sorted list.",
+          "Use `random.Random(seed)`, `math`, `statistics` and `datetime` with fixed dates to write programs whose output is repeatable.",
+          "Build a complete program from functions, classes, data, error handling and a main loop driven by scripted input."
+        ],
+        "es": [
+          "Convertir el enunciado de un problema en un plan de funciones pequeñas, y escribir y probar cada una con `assert` antes de combinarlas.",
+          "Escribir funciones recursivas con un caso base claro y un caso recursivo que achica el problema, y seguir sus llamadas.",
+          "Implementar búsqueda lineal, búsqueda binaria y ordenamiento por selección, contar sus pasos y explicar por qué la búsqueda binaria necesita una lista ordenada.",
+          "Usar `random.Random(semilla)`, `math`, `statistics` y `datetime` con fechas fijas para escribir programas cuya salida se pueda repetir.",
+          "Construir un programa completo con funciones, clases, datos, manejo de errores y un ciclo principal guiado por entradas simuladas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Everything from the earlier modules of this course: functions, collections, files and errors, text processing and classes"
+        ],
+        "es": [
+          "Todo lo de los módulos anteriores de este curso: funciones, colecciones, archivos y errores, procesamiento de texto y clases"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Plan in plain words first, then write one small function per step and test it before moving on; most bugs are caught at the step where they appear.",
+          "Every recursive function needs a base case that stops and a recursive call on a smaller input; forgetting either leads to `RecursionError`.",
+          "Linear search checks up to n items; binary search halves a sorted list each step, so 1,000 items need at most 10 steps and 1,000,000 need about 20.",
+          "Seed randomness (`random.Random(42)`) and use fixed dates (`date(2026, 3, 14)`) whenever output must be repeatable, as in tests and examples."
+        ],
+        "es": [
+          "Planifica primero con palabras simples, luego escribe una función pequeña por paso y pruébala antes de seguir; la mayoría de los errores se detectan en el paso donde aparecen.",
+          "Toda función recursiva necesita un caso base que se detiene y una llamada recursiva con una entrada más pequeña; olvidar cualquiera de los dos lleva a `RecursionError`.",
+          "La búsqueda lineal revisa hasta n elementos; la binaria parte a la mitad una lista ordenada en cada paso, así que 1.000 elementos necesitan como máximo 10 pasos y 1.000.000 unos 20.",
+          "Usa semillas para el azar (`random.Random(42)`) y fechas fijas (`date(2026, 3, 14)`) cuando la salida deba poder repetirse, como en pruebas y ejemplos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing the whole program before running any of it: when it fails you cannot tell which of fifty lines is wrong; build and test one piece at a time.",
+          "A recursive function with no base case, or one whose argument never gets smaller, such as `f(n)` calling `f(n)`: it recurses until Python raises `RecursionError`.",
+          "Running binary search on an unsorted list: it returns wrong answers without any error, because it assumes everything left of the middle is smaller.",
+          "Using `date.today()` or an unseeded `random` in code you want to test: the output changes on every run, so you cannot check it against an expected answer."
+        ],
+        "es": [
+          "Escribir todo el programa antes de ejecutar algo: cuando falla no sabes cuál de cincuenta líneas está mal; construye y prueba una pieza a la vez.",
+          "Una función recursiva sin caso base, o cuyo argumento nunca se achica, como `f(n)` llamando a `f(n)`: se llama a sí misma hasta que Python lanza `RecursionError`.",
+          "Usar búsqueda binaria en una lista desordenada: devuelve respuestas incorrectas sin ningún error, porque supone que todo lo que está a la izquierda del centro es menor.",
+          "Usar `date.today()` o un `random` sin semilla en código que quieres probar: la salida cambia en cada ejecución, así que no puedes compararla con una respuesta esperada."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write a recursive `countdown(n)` that prints n down to 1 and then `Liftoff!`, and a recursive `power(base, exp)` for whole exponents.",
+          "Core: plan and write a password checker in small tested functions (length, has a digit, has an uppercase letter, not in a list of common passwords) that returns every rule a password breaks.",
+          "Core: write binary search that counts its steps, then run it for every number in a sorted list of 1,000 values and print the largest number of steps it ever needed.",
+          "Core: using `random.Random(5)`, simulate 1,000 rolls of two dice and print how often each total from 2 to 12 appears, as a text bar chart.",
+          "Stretch: extend the quiz game or the text adventure with a new feature of your choice (a high-score file, a timer using fixed dates, a new room with a puzzle), planning it first and adding asserts for each new function."
+        ],
+        "es": [
+          "Calentamiento: escribe una función recursiva `cuenta_regresiva(n)` que imprima de n a 1 y luego `¡Despegue!`, y una función recursiva `potencia(base, exp)` para exponentes enteros.",
+          "Núcleo: planifica y escribe un verificador de contraseñas en funciones pequeñas y probadas (largo, tiene un dígito, tiene una mayúscula, no está en una lista de contraseñas comunes) que devuelva todas las reglas que una contraseña no cumple.",
+          "Núcleo: escribe una búsqueda binaria que cuente sus pasos, ejecútala para cada número de una lista ordenada de 1.000 valores e imprime la mayor cantidad de pasos que llegó a necesitar.",
+          "Núcleo: usando `random.Random(5)`, simula 1.000 tiradas de dos dados e imprime cuántas veces aparece cada total de 2 a 12, como un gráfico de barras de texto.",
+          "Extensión: amplía el juego de preguntas o la aventura de texto con una función nueva a tu elección (un archivo de récords, un temporizador con fechas fijas, una sala nueva con un acertijo), planificándola primero y agregando asserts para cada función nueva."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What are the two parts every recursive function needs, and what happens if the first one is missing?",
+          "Why can binary search find an item among 1,000 sorted numbers in at most 10 steps, and why does it fail on an unsorted list?",
+          "How many comparisons does selection sort make on a list of 10 items, and how does that number grow when the list doubles?",
+          "Why do the examples use `random.Random(7)` and `date(2026, 9, 1)` instead of plain `random` and `date.today()`?"
+        ],
+        "es": [
+          "¿Cuáles son las dos partes que necesita toda función recursiva y qué pasa si falta la primera?",
+          "¿Por qué la búsqueda binaria puede encontrar un elemento entre 1.000 números ordenados en a lo sumo 10 pasos, y por qué falla con una lista desordenada?",
+          "¿Cuántas comparaciones hace el ordenamiento por selección con una lista de 10 elementos y cómo crece ese número cuando la lista se duplica?",
+          "¿Por qué los ejemplos usan `random.Random(7)` y `date(2026, 9, 1)` en vez de `random` a secas y `date.today()`?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Problem Decomposition",
+            "es": "Descomposición de problemas"
+          },
+          "definition": {
+            "en": "Decomposition means breaking a problem into smaller sub-problems until each one is easy to solve and test on its own, usually one function each. You plan the steps in plain words (or pseudocode) first, build and test the pieces from the bottom up, and then combine them. Bigger problems can then reuse the tested pieces.",
+            "es": "Descomponer significa dividir un problema en subproblemas más pequeños hasta que cada uno sea fácil de resolver y probar por separado, normalmente una función cada uno. Primero planificas los pasos con palabras simples (o pseudocódigo), construyes y pruebas las piezas de abajo hacia arriba y luego las combinas. Así los problemas más grandes pueden reutilizar las piezas ya probadas."
+          }
+        },
+        {
+          "term": {
+            "en": "Recursion",
+            "es": "Recursión"
+          },
+          "definition": {
+            "en": "A recursive function solves a problem by calling itself on a smaller version of the same problem. It needs a base case, an input small enough to answer directly (such as `n <= 1` or an empty list), and a recursive case that moves toward it. Recursion fits naturally when data is nested, like folders inside folders.",
+            "es": "Una función recursiva resuelve un problema llamándose a sí misma con una versión más pequeña del mismo problema. Necesita un caso base, una entrada lo bastante pequeña para responder directamente (como `n <= 1` o una lista vacía), y un caso recursivo que avanza hacia él. La recursión encaja de forma natural cuando los datos están anidados, como carpetas dentro de carpetas."
+          }
+        },
+        {
+          "term": {
+            "en": "Searching and Sorting",
+            "es": "Búsqueda y ordenamiento"
+          },
+          "definition": {
+            "en": "Linear search checks items one by one, up to n steps for n items. Binary search works only on sorted data: it compares with the middle item and discards half of the remaining range each step, so it needs about log2(n) steps. Selection sort repeatedly finds the smallest remaining item and swaps it into place, making n(n-1)/2 comparisons. Counting steps like this is the start of algorithm analysis (Big O).",
+            "es": "La búsqueda lineal revisa los elementos uno por uno, hasta n pasos para n elementos. La búsqueda binaria funciona solo con datos ordenados: compara con el elemento del medio y descarta la mitad del rango restante en cada paso, así que necesita unos log2(n) pasos. El ordenamiento por selección busca una y otra vez el menor elemento restante y lo intercambia a su lugar, con n(n-1)/2 comparaciones. Contar pasos así es el comienzo del análisis de algoritmos (Big O)."
+          }
+        },
+        {
+          "term": {
+            "en": "The Standard Library",
+            "es": "La biblioteca estándar"
+          },
+          "definition": {
+            "en": "The standard library is the large set of modules that comes with every Python installation, ready to `import`: `random` for random choices (seed it with `random.Random(n)` for repeatable results), `math` for functions such as `sqrt`, `ceil` and `gcd`, `statistics` for `mean` and `median`, `datetime` for dates and time spans, plus `json`, `collections` and many more.",
+            "es": "La biblioteca estándar es el gran conjunto de módulos que viene con toda instalación de Python, listo para `import`: `random` para elecciones al azar (con semilla mediante `random.Random(n)` para resultados repetibles), `math` para funciones como `sqrt`, `ceil` y `gcd`, `statistics` para `mean` y `median`, `datetime` para fechas y lapsos de tiempo, además de `json`, `collections` y muchos más."
+          }
+        },
+        {
+          "term": {
+            "en": "Capstone: A Complete Program",
+            "es": "Proyecto final: un programa completo"
+          },
+          "definition": {
+            "en": "A capstone project combines the course's ideas into one working program: data loaded from a structured format, classes or dictionaries that model the problem, small functions with clear jobs, input validation with exceptions, and a main loop that reacts to the user's commands. Writing it in small, tested steps is the same process as decomposition, applied at full size.",
+            "es": "Un proyecto final combina las ideas del curso en un programa que funciona: datos cargados desde un formato estructurado, clases o diccionarios que modelan el problema, funciones pequeñas con tareas claras, validación de la entrada con excepciones y un ciclo principal que reacciona a los comandos del usuario. Escribirlo en pasos pequeños y probados es el mismo proceso de descomposición, aplicado a tamaño completo."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MIT 6.100L Introduction to CS and Programming Using Python (MIT OpenCourseWare)",
+            "es": "MIT 6.100L Introducción a la computación y la programación con Python (MIT OpenCourseWare)"
+          },
+          "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/"
+        },
+        {
+          "label": {
+            "en": "The Python Standard Library reference (python.org)",
+            "es": "Referencia de la biblioteca estándar de Python (python.org)"
+          },
+          "url": "https://docs.python.org/3/library/index.html"
+        },
+        {
+          "label": {
+            "en": "random: generate pseudo-random numbers (python.org)",
+            "es": "random: generar números pseudoaleatorios (python.org)"
+          },
+          "url": "https://docs.python.org/3/library/random.html"
+        },
+        {
+          "label": {
+            "en": "Think Python, 3rd edition, by Allen Downey (free online)",
+            "es": "Think Python, 3.ª edición, de Allen Downey (gratis en línea)"
+          },
+          "url": "https://allendowney.github.io/ThinkPython/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "You are asked to write a program that checks whether a password is strong. What is the best first step?",
+            "es": "Te piden un programa que revise si una contraseña es segura. ¿Cuál es el mejor primer paso?"
+          },
+          "options": {
+            "en": [
+              "List the rules in plain words and plan one small function per rule",
+              "Write the whole program in one function and run it at the end",
+              "Search online for a finished program and paste it",
+              "Start with the user interface and colours"
+            ],
+            "es": [
+              "Listar las reglas con palabras simples y planificar una función pequeña por regla",
+              "Escribir todo el programa en una función y ejecutarlo al final",
+              "Buscar en internet un programa terminado y pegarlo",
+              "Empezar por la interfaz y los colores"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Decomposition: name the sub-problems first, then write and test each piece. Each small function is easy to check with an `assert` before you combine them.",
+            "es": "Descomposición: primero nombra los subproblemas, luego escribe y prueba cada pieza. Cada función pequeña es fácil de comprobar con un `assert` antes de combinarlas."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `f(4)` return for `def f(n): return 1 if n <= 1 else n * f(n - 1)`?",
+            "es": "¿Qué devuelve `f(4)` para `def f(n): return 1 if n <= 1 else n * f(n - 1)`?"
+          },
+          "options": {
+            "en": [
+              "4",
+              "10",
+              "24",
+              "RecursionError"
+            ],
+            "es": [
+              "4",
+              "10",
+              "24",
+              "RecursionError"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "It is factorial: 4 × f(3) = 4 × 3 × f(2) = 4 × 3 × 2 × f(1) = 4 × 3 × 2 × 1 = 24. `n <= 1` is the base case.",
+            "es": "Es el factorial: 4 × f(3) = 4 × 3 × f(2) = 4 × 3 × 2 × f(1) = 4 × 3 × 2 × 1 = 24. `n <= 1` es el caso base."
+          }
+        },
+        {
+          "question": {
+            "en": "What is wrong with `def total(items): return items[0] + total(items[1:])`?",
+            "es": "¿Qué está mal en `def total(items): return items[0] + total(items[1:])`?"
+          },
+          "options": {
+            "en": [
+              "Nothing, it works for every list",
+              "It should use `while` instead",
+              "Slicing is not allowed in recursion",
+              "It has no base case, so it fails when the list becomes empty"
+            ],
+            "es": [
+              "Nada, funciona con cualquier lista",
+              "Debería usar `while`",
+              "No se permite rebanar en una recursión",
+              "No tiene caso base, así que falla cuando la lista queda vacía"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Each call shortens the list, but nothing stops at the empty list, so `items[0]` raises `IndexError` there. Add `if not items: return 0`.",
+            "es": "Cada llamada acorta la lista, pero nada se detiene en la lista vacía, así que `items[0]` lanza `IndexError` en ese punto. Agrega `if not items: return 0`."
+          }
+        },
+        {
+          "question": {
+            "en": "About how many steps does binary search need, at most, to search 1,000,000 sorted numbers?",
+            "es": "¿Más o menos cuántos pasos necesita, como máximo, la búsqueda binaria para buscar entre 1.000.000 de números ordenados?"
+          },
+          "options": {
+            "en": [
+              "About 1,000",
+              "About 20",
+              "About 500,000",
+              "1,000,000"
+            ],
+            "es": [
+              "Unos 1.000",
+              "Unos 20",
+              "Unos 500.000",
+              "1.000.000"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each step halves the range, and 2^20 is a little over a million, so about 20 steps. Linear search could need all 1,000,000.",
+            "es": "Cada paso parte el rango a la mitad, y 2^20 es un poco más de un millón, así que unos 20 pasos. La búsqueda lineal podría necesitar los 1.000.000."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does binary search require the list to be sorted?",
+            "es": "¿Por qué la búsqueda binaria necesita que la lista esté ordenada?"
+          },
+          "options": {
+            "en": [
+              "Python refuses to index unsorted lists",
+              "Sorting makes the list shorter",
+              "It decides which half to discard by comparing with the middle item, which only works if smaller items are on the left",
+              "It does not; it works on any list"
+            ],
+            "es": [
+              "Python no deja usar índices en listas desordenadas",
+              "Ordenar hace la lista más corta",
+              "Decide qué mitad descartar comparando con el elemento del medio, y eso solo funciona si los menores están a la izquierda",
+              "No lo necesita; funciona con cualquier lista"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "If the target is bigger than the middle item, binary search throws away the left half. On an unsorted list the target might be in that half, so it silently misses it.",
+            "es": "Si el objetivo es mayor que el elemento del medio, la búsqueda binaria descarta la mitad izquierda. En una lista desordenada el objetivo podría estar en esa mitad, así que lo pierde sin avisar."
+          }
+        },
+        {
+          "question": {
+            "en": "How many comparisons does selection sort make on a list of 6 items?",
+            "es": "¿Cuántas comparaciones hace el ordenamiento por selección con una lista de 6 elementos?"
+          },
+          "options": {
+            "en": [
+              "15",
+              "6",
+              "30",
+              "36"
+            ],
+            "es": [
+              "15",
+              "6",
+              "30",
+              "36"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Pass 1 compares 5 pairs, pass 2 compares 4, and so on: 5 + 4 + 3 + 2 + 1 = 15 = 6 × 5 / 2. Doubling the list roughly quadruples the work.",
+            "es": "La pasada 1 compara 5 pares, la pasada 2 compara 4, y así: 5 + 4 + 3 + 2 + 1 = 15 = 6 × 5 / 2. Duplicar la lista multiplica el trabajo por casi cuatro."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `random.Random(42)` give you that plain `random.randint` does not?",
+            "es": "¿Qué te da `random.Random(42)` que `random.randint` a secas no te da?"
+          },
+          "options": {
+            "en": [
+              "Truly unpredictable numbers",
+              "Numbers between 0 and 42 only",
+              "Faster numbers",
+              "A generator that produces the same sequence every run, so results can be tested"
+            ],
+            "es": [
+              "Números realmente impredecibles",
+              "Solo números entre 0 y 42",
+              "Números más rápidos",
+              "Un generador que produce la misma secuencia en cada ejecución, así los resultados se pueden probar"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A seed fixes the starting point of the pseudo-random sequence. The numbers still look random, but they repeat exactly, which makes games and simulations testable.",
+            "es": "Una semilla fija el punto de partida de la secuencia pseudoaleatoria. Los números siguen pareciendo al azar, pero se repiten exactamente, lo que permite probar juegos y simulaciones."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `(date(2026, 3, 14) + timedelta(days=30)).isoformat()` return?",
+            "es": "¿Qué devuelve `(date(2026, 3, 14) + timedelta(days=30)).isoformat()`?"
+          },
+          "options": {
+            "en": [
+              "'2026-04-14'",
+              "'2026-04-13'",
+              "'2026-03-44'",
+              "'2026-04-15'"
+            ],
+            "es": [
+              "'2026-04-14'",
+              "'2026-04-13'",
+              "'2026-03-44'",
+              "'2026-04-15'"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "March has 31 days: 17 days take you to March 31, and 13 more reach April 13. `datetime` handles month lengths and leap years for you.",
+            "es": "Marzo tiene 31 días: 17 días te llevan al 31 de marzo y 13 más llegan al 13 de abril. `datetime` maneja por ti el largo de los meses y los años bisiestos."
           }
         }
       ]

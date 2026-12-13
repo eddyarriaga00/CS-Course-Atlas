@@ -35,7 +35,7 @@
   "python": {
    "id": "PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V",
    "type": "playlist",
-   "title": "CS50's Introduction to Programming with Python (CS50P) 2022",
+   "title": "CS50's Introduction to Programming with Python (CS50P)",
    "channel": "CS50",
    "count": ""
   },
@@ -2561,6 +2561,166 @@
      "title": "What are Sets in Python? Python Tutorial for Absolute Beginners | Mosh",
      "channel": "Programming with Mosh",
      "length": "4:31"
+    }
+   }
+  },
+  "python-files-errors": {
+   "series": {
+    "id": "LW7g1169v7w",
+    "type": "video",
+    "title": "CS50P - Lecture 3 - Exceptions",
+    "channel": "CS50"
+   },
+   "topics": {
+    "Reading and Writing Text Files": {
+     "id": "Uh2ebFW8OYM",
+     "type": "video",
+     "title": "Python Tutorial: File Objects - Reading and Writing to Files",
+     "channel": "Corey Schafer"
+    },
+    "Exceptions and try/except": {
+     "id": "NIWwJbo-9_8",
+     "type": "video",
+     "title": "Python Tutorial: Using Try/Except Blocks for Error Handling",
+     "channel": "Corey Schafer"
+    },
+    "finally and Cleanup": {
+     "id": "-aKFBoZpiqA",
+     "type": "video",
+     "title": "Python Tutorial: Context Managers - Efficiently Managing Resources",
+     "channel": "Corey Schafer"
+    },
+    "Raising Your Own Errors": {
+     "id": "CK0wc85inxk",
+     "type": "video",
+     "title": "How To Create Custom Exceptions In Python",
+     "channel": "Indently"
+    },
+    "Reading Tracebacks and Debugging": {
+     "id": "Qmj5UQRkL4s",
+     "type": "video",
+     "title": "Traceback (most recent call last): Python's tracebacks explained",
+     "channel": "Python Morsels"
+    }
+   }
+  },
+  "python-strings-data": {
+   "series": {
+    "id": "PL-osiE80TeTskrapNbzXhwoFUiLCjGgY7",
+    "type": "playlist",
+    "title": "Python Programming Beginner Tutorials",
+    "channel": "Corey Schafer"
+   },
+   "topics": {
+    "String Methods and Formatting": {
+     "id": "vTX3IwquFkc",
+     "type": "video",
+     "title": "Python Tutorial: String Formatting - Advanced Operations for Dicts, Lists, Numbers, and Dates",
+     "channel": "Corey Schafer"
+    },
+    "Comprehensions": {
+     "id": "3dt4OGnU5sM",
+     "type": "video",
+     "title": "Python Tutorial: Comprehensions - How they work and why you should be using them",
+     "channel": "Corey Schafer"
+    },
+    "Sorting with Keys and Lambdas": {
+     "id": "D3JvDWO-BY4",
+     "type": "video",
+     "title": "Python Tutorial: Sorting Lists, Tuples, and Objects",
+     "channel": "Corey Schafer"
+    },
+    "Nested Data and JSON": {
+     "id": "9N6a-VLBa2I",
+     "type": "video",
+     "title": "Python Tutorial: Working with JSON Data using the json Module",
+     "channel": "Corey Schafer"
+    },
+    "Processing Data Step by Step": {
+     "id": "cgDRugJzBfM",
+     "type": "video",
+     "title": "Intermediate Python Tutorial #6 - Collections /Counter()",
+     "channel": "Tech With Tim"
+    }
+   }
+  },
+  "python-oop": {
+   "series": {
+    "id": "e4fwY9ZsxPw",
+    "type": "video",
+    "title": "CS50P - Lecture 8 - Object-Oriented Programming",
+    "channel": "CS50"
+   },
+   "topics": {
+    "Classes and Objects": {
+     "id": "ZDa-Z5JzLYM",
+     "type": "video",
+     "title": "Python OOP Tutorial 1: Classes and Instances",
+     "channel": "Corey Schafer"
+    },
+    "Methods and self": {
+     "id": "JH4q65dZPvY",
+     "type": "video",
+     "title": "What exactly is 'self' in Python? [Easy explanation]",
+     "channel": "Indently"
+    },
+    "Special Methods": {
+     "id": "3ohzBxoFHAY",
+     "type": "video",
+     "title": "Python OOP Tutorial 5: Special (Magic/Dunder) Methods",
+     "channel": "Corey Schafer"
+    },
+    "Encapsulation and Inheritance": {
+     "id": "RSl87lqOXDE",
+     "type": "video",
+     "title": "Python OOP Tutorial 4: Inheritance - Creating Subclasses",
+     "channel": "Corey Schafer"
+    },
+    "Designing Programs with Classes": {
+     "id": "5mMpM8zK4pY",
+     "type": "video",
+     "title": "Python Data Classes Are AMAZING! Here's Why",
+     "channel": "Tech With Tim"
+    }
+   }
+  },
+  "python-algorithms-projects": {
+   "series": {
+    "id": "PLhQjrBD2T3817j24-GogXmWqO5Q5vYy0V",
+    "type": "playlist",
+    "title": "CS50's Introduction to Programming with Python (CS50P)",
+    "channel": "CS50"
+   },
+   "topics": {
+    "Problem Decomposition": {
+     "id": "Qf6OVR8MLnU",
+     "type": "video",
+     "title": "Lecture 7: Decomposition, Abstraction, and Functions",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Recursion": {
+     "id": "ngCos392W4w",
+     "type": "video",
+     "title": "5 Simple Steps for Solving Any Recursive Problem",
+     "channel": "Reducible"
+    },
+    "Searching and Sorting": {
+     "id": "T98PIp4omUA",
+     "type": "video",
+     "title": "Binary Search - CS50 Shorts",
+     "channel": "CS50"
+    },
+    "The Standard Library": {
+     "id": "KzqSDvzOFNA",
+     "type": "video",
+     "title": "Python Tutorial: Generate Random Numbers and Data Using the random Module",
+     "channel": "Corey Schafer"
+    },
+    "Capstone: A Complete Program": {
+     "id": "zehwgTB0vV8",
+     "type": "video",
+     "title": "Create a QUIZ GAME with Python 💯",
+     "channel": "Bro Code"
     }
    }
   },

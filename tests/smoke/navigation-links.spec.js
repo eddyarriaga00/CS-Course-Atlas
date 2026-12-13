@@ -17,7 +17,7 @@ const CRITICAL_PAGES = [
     '/sitemap.xml'
 ];
 
-const ROUTES = ['home', 'courses', 'course-python', 'm-python-first-programs', 'm-python-collections', 'course-cli', 'm-cli-files-folders', 'm-cli-shell-scripts', 'course-web', 'm-web-html', 'm-web-project', 'course-sql', 'm-sql-joins', 'course-how-computers-work', 'm-hcw-hardware', 'course-cybersecurity', 'm-sec-attacks', 'course-ai', 'm-ai-neural', 'm-ai-language', 'course-networks', 'm-net-ip', 'm-net-web', 'course-javascript', 'm-js-foundations', 'm-js-async', 'course-data-analysis', 'm-da-loading', 'm-da-telling', 'course-c', 'm-c-basics', 'm-c-pointers', 'course-cpp', 'm-cpp-basics', 'm-cpp-memory', 'course-backend', 'm-be-http', 'm-be-production', 'course-software-engineering', 'm-se-testing', 'm-se-teamwork', 'course-docker', 'm-dk-containers', 'm-dk-compose', 'course-machine-learning', 'm-ml-workflow', 'm-ml-classification', 'course-interview-prep', 'm-ip-approach', 'm-ip-advanced', 'course-os', 'm-os-processes', 'm-os-memory-files', 'course-architecture', 'm-arch-isa', 'm-arch-memory', 'course-linear-algebra', 'm-la-vectors', 'm-la-applications', 'course-statistics', 'm-st-probability', 'm-st-testing', 'course-compilers', 'm-cmp-lexing', 'm-cmp-codegen', 'course-distributed-systems', 'm-ds-foundations', 'm-ds-scale', 'course-theory', 'm-toc-automata', 'm-toc-complexity', 'course-calculus', 'm-calc-limits', 'm-calc-integrals', 'course-digital-logic', 'm-dl-boolean', 'm-dl-fsm', 'course-oop-design', 'm-ood-modelling', 'm-ood-case-studies', 'course-systems-programming', 'm-sp-tooling', 'm-sp-processes', 'course-hci', 'm-hci-foundations', 'm-hci-research', 'course-programming-languages', 'm-pl-paradigms', 'm-pl-features', 'course-numerical-computing', 'm-nc-floats', 'm-nc-calculus-odes', 'course-cloud-computing', 'm-cl-foundations', 'm-cl-operations', 'course-computer-graphics', 'm-cg-raster', 'm-cg-advanced', 'course-mobile-dev', 'm-mob-foundations', 'm-mob-shipping', 'course-game-dev', 'm-gd-loop', 'm-gd-ship', 'course-embedded-systems', 'm-emb-foundations', 'm-emb-comms', 'course-algorithms', 'm-alg-analysis', 'm-alg-hardness', 'course-database-systems', 'm-dbs-storage', 'm-dbs-transactions', 'course-parallel-programming', 'm-par-foundations', 'm-par-concurrency-models', 'course-cryptography', 'm-cry-foundations', 'm-cry-protocols', 'course-deep-learning', 'm-dl-foundations', 'm-dl-transformers', 'course-nlp', 'm-nlp-text', 'm-nlp-llms', 'course-computer-vision', 'm-cv-images', 'm-cv-deep', 'course-capstone', 'm-cap-planning', 'm-cap-shipping', 'course-game-design', 'm-gdes-foundations', 'm-gdes-testing', 'course-game-math', 'm-gm-vectors-trig', 'm-gm-curves-procedural', 'course-game-engines', 'm-godot-basics', 'm-godot-ship', 'course-game-ai', 'm-gai-decisions', 'm-gai-advanced', 'course-multiplayer-games', 'm-mp-foundations', 'm-mp-production', 'course-information-retrieval', 'm-ir-indexing', 'm-ir-web', 'course-formal-methods', 'm-fm-specification', 'm-fm-model-checking', 'course-quantum-computing', 'm-qc-qubits', 'm-qc-algorithms', 'course-robotics', 'm-rob-kinematics', 'm-rob-estimation', 'course-bioinformatics', 'm-bio-sequences', 'm-bio-genomes', 'course-assembly', 'm-assembly-registers-memory', 'm-assembly-c-interop', 'course-ethics', 'm-eth-foundations', 'm-eth-society', 'course-java', 'course-git', 'course-discrete', 'course-dsa', 'm-java-basics', 'm-git-basics-workflow', 'm-discrete-graph-theory', 'm-discrete-induction-recursion', 'm-discrete-number-theory', 'practice', 'quizzes', 'flashcards', 'challenges', 'playground', 'plan', 'notes', 'glossary', 'roadmap'];
+const ROUTES = ['home', 'courses', 'course-python', 'm-python-first-programs', 'm-python-collections', 'm-python-files-errors', 'm-python-algorithms-projects', 'course-cli', 'm-cli-files-folders', 'm-cli-shell-scripts', 'course-web', 'm-web-html', 'm-web-project', 'course-sql', 'm-sql-joins', 'course-how-computers-work', 'm-hcw-hardware', 'course-cybersecurity', 'm-sec-attacks', 'course-ai', 'm-ai-neural', 'm-ai-language', 'course-networks', 'm-net-ip', 'm-net-web', 'course-javascript', 'm-js-foundations', 'm-js-async', 'course-data-analysis', 'm-da-loading', 'm-da-telling', 'course-c', 'm-c-basics', 'm-c-pointers', 'course-cpp', 'm-cpp-basics', 'm-cpp-memory', 'course-backend', 'm-be-http', 'm-be-production', 'course-software-engineering', 'm-se-testing', 'm-se-teamwork', 'course-docker', 'm-dk-containers', 'm-dk-compose', 'course-machine-learning', 'm-ml-workflow', 'm-ml-classification', 'course-interview-prep', 'm-ip-approach', 'm-ip-advanced', 'course-os', 'm-os-processes', 'm-os-memory-files', 'course-architecture', 'm-arch-isa', 'm-arch-memory', 'course-linear-algebra', 'm-la-vectors', 'm-la-applications', 'course-statistics', 'm-st-probability', 'm-st-testing', 'course-compilers', 'm-cmp-lexing', 'm-cmp-codegen', 'course-distributed-systems', 'm-ds-foundations', 'm-ds-scale', 'course-theory', 'm-toc-automata', 'm-toc-complexity', 'course-calculus', 'm-calc-limits', 'm-calc-integrals', 'course-digital-logic', 'm-dl-boolean', 'm-dl-fsm', 'course-oop-design', 'm-ood-modelling', 'm-ood-case-studies', 'course-systems-programming', 'm-sp-tooling', 'm-sp-processes', 'course-hci', 'm-hci-foundations', 'm-hci-research', 'course-programming-languages', 'm-pl-paradigms', 'm-pl-features', 'course-numerical-computing', 'm-nc-floats', 'm-nc-calculus-odes', 'course-cloud-computing', 'm-cl-foundations', 'm-cl-operations', 'course-computer-graphics', 'm-cg-raster', 'm-cg-advanced', 'course-mobile-dev', 'm-mob-foundations', 'm-mob-shipping', 'course-game-dev', 'm-gd-loop', 'm-gd-ship', 'course-embedded-systems', 'm-emb-foundations', 'm-emb-comms', 'course-algorithms', 'm-alg-analysis', 'm-alg-hardness', 'course-database-systems', 'm-dbs-storage', 'm-dbs-transactions', 'course-parallel-programming', 'm-par-foundations', 'm-par-concurrency-models', 'course-cryptography', 'm-cry-foundations', 'm-cry-protocols', 'course-deep-learning', 'm-dl-foundations', 'm-dl-transformers', 'course-nlp', 'm-nlp-text', 'm-nlp-llms', 'course-computer-vision', 'm-cv-images', 'm-cv-deep', 'course-capstone', 'm-cap-planning', 'm-cap-shipping', 'course-game-design', 'm-gdes-foundations', 'm-gdes-testing', 'course-game-math', 'm-gm-vectors-trig', 'm-gm-curves-procedural', 'course-game-engines', 'm-godot-basics', 'm-godot-ship', 'course-game-ai', 'm-gai-decisions', 'm-gai-advanced', 'course-multiplayer-games', 'm-mp-foundations', 'm-mp-production', 'course-information-retrieval', 'm-ir-indexing', 'm-ir-web', 'course-formal-methods', 'm-fm-specification', 'm-fm-model-checking', 'course-quantum-computing', 'm-qc-qubits', 'm-qc-algorithms', 'course-robotics', 'm-rob-kinematics', 'm-rob-estimation', 'course-bioinformatics', 'm-bio-sequences', 'm-bio-genomes', 'course-assembly', 'm-assembly-registers-memory', 'm-assembly-c-interop', 'course-ethics', 'm-eth-foundations', 'm-eth-society', 'course-java', 'course-git', 'course-discrete', 'course-dsa', 'm-java-basics', 'm-git-basics-workflow', 'm-discrete-graph-theory', 'm-discrete-induction-recursion', 'm-discrete-number-theory', 'practice', 'quizzes', 'flashcards', 'challenges', 'playground', 'plan', 'notes', 'glossary', 'roadmap'];
 
 test.describe('Navigation', () => {
     test('critical pages return non-error HTTP responses', async ({ request }) => {
@@ -234,9 +234,9 @@ test.describe('Navigation', () => {
         await mockApi(page);
         await page.goto('/index.html#quizzes');
         await expect(page.locator('.option').first()).toBeVisible();
-        for (let i = 0; i < 5; i += 1) {
+        for (let i = 0; i < 8; i += 1) {
             const right = await page.evaluate(() => roundItems(state.quiz)[state.quiz.i].correct);
-            await page.locator('.option').nth(i < 3 ? right : (right + 1) % 4).click();
+            await page.locator('.option').nth(i < 6 ? right : (right + 1) % 4).click();
             await page.locator('[data-action="quiz-next"]').click();
         }
         await expect(page.locator('[data-action="quiz-missed"]')).toHaveText('Retry the 2 I missed');
@@ -294,7 +294,7 @@ test.describe('Navigation', () => {
         await mockApi(page);
         await page.goto('/index.html#m-python-first-programs');
         await page.locator('.tab[data-tab="practice"]').click();
-        await expect(page.locator('details.check')).toHaveCount(3);
+        await expect(page.locator('details.check')).toHaveCount(4);
         await expect(page.locator('.check-lead')).toBeVisible();
         await page.locator('details.check summary').first().click();
         await expect(page.locator('details.check .check-answer').first()).toContainText('3.5 3 1');
@@ -317,18 +317,18 @@ test.describe('Navigation', () => {
         await page.goto('/index.html#quizzes');
         await page.locator('#quiz-module').selectOption('mix');
         await expect(page.locator('.q-from')).toContainText('Your First Python Programs');
-        for (let i = 0; i < 5; i += 1) {
+        for (let i = 0; i < 8; i += 1) {
             await page.locator('.option').first().click();
             await page.locator('[data-action="quiz-next"]').click();
         }
-        await expect(page.locator('.score')).toContainText('/5');
+        await expect(page.locator('.score')).toContainText('/8');
     });
 
     test('python modules have challenges with an editor that keeps drafts', async ({ page }) => {
         await mockApi(page);
         await page.goto('/index.html#m-python-collections');
         await page.locator('.tab[data-tab="challenges"]').click();
-        await expect(page.locator('.challenge')).toHaveCount(4);
+        await expect(page.locator('.challenge')).toHaveCount(6);
         await page.locator('#ch-code-0').fill('def word_counts(text):\n    return {}\n');
         await page.reload();
         await page.locator('.tab[data-tab="challenges"]').click();

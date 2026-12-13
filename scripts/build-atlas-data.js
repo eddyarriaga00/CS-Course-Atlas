@@ -12,7 +12,7 @@ const byId = Object.fromEntries(catalog.map((m) => [m.id, m]));
 
 const TRACK_META = {
   python: { title: { en: 'Intro to Programming with Python', es: 'Introducción a la programación con Python' }, icon: 'Py', level: 'beginner',
-    blurb: { en: 'A true first course: print, variables, decisions, loops, functions, lists and dictionaries, all in runnable Python.', es: 'Un verdadero primer curso: print, variables, decisiones, ciclos, funciones, listas y diccionarios, todo en Python ejecutable.' } },
+    blurb: { en: 'A true first course, from your first print to a solid CS1: decisions, loops, functions, collections, files and errors, text and JSON, classes, recursion and sorting, and a capstone project, all in runnable Python.', es: 'Un verdadero primer curso, desde tu primer print hasta un CS1 sólido: decisiones, ciclos, funciones, colecciones, archivos y errores, texto y JSON, clases, recursión y ordenamiento, y un proyecto final, todo en Python ejecutable.' } },
   cli: { title: { en: 'Command Line & Linux', es: 'Línea de comandos y Linux' }, icon: '$_', level: 'beginner',
     blurb: { en: 'Move around the file system, search and combine text with pipes, handle permissions and PATH, and automate with shell scripts.', es: 'Muévete por el sistema de archivos, busca y combina texto con tuberías, maneja permisos y PATH, y automatiza con scripts de shell.' } },
   web: { title: { en: 'Web Basics: HTML, CSS & JavaScript', es: 'Web básica: HTML, CSS y JavaScript' }, icon: '</>', level: 'beginner',
