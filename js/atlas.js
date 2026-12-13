@@ -36,7 +36,7 @@ const UI = {
     topics: 'topics', examples4: 'Examples in 4 languages', examples2: 'Examples in Java and Python', overview: 'Overview', examples: 'Examples', terms: 'Terms', quiz: 'Quiz',
     why: 'Why it matters', objectives: 'By the end you can', before: 'Before you start', pitfalls: 'Common mistakes', takeaways: 'Key takeaways', resources: 'Further reading',
     prereq: 'Builds on', seeExamples: 'See the examples →', fullProgram: 'Full program', output: 'Output', copy: 'Copy', copied: 'Copied', explanation: 'What’s happening',
-    practiceProblems: 'Practice problems', selfCheck: 'Check yourself', selfCheckHint: 'Answer out loud first, then check the lesson and examples.', selfCheckLead: 'Answer each one in your head first, then open it to compare with the answer.', answerLabel: 'Answer',
+    practiceProblems: 'Practice problems', selfCheck: 'Check yourself', selfCheckHint: 'Answer out loud first, then check the lesson and examples.', selfCheckLead: 'Answer each one in your head first, then open it to compare with the answer.', fullWorked: 'Full worked problem', paperExamples: 'Worked examples on paper', stepOfN: (a, b) => `Step ${a} of ${b}`, nextStep: 'Next step', showAllSteps: 'Show all steps', startOver: 'Start over', yourScratch: 'Your scratch paper', scratchPlaceholder: 'Work it out here, the way you would on paper…', notepad: 'Notepad', finalAnswer: 'Final answer', paperRight: 'Correct! Compare your working with the full solution below.', paperWrong: 'Not quite. Check your working, or open the hint.', paperEmpty: 'Type your final answer first.', answerLabel: 'Answer',
     markDone: 'Mark module complete', marked: 'Completed ✓', unmarked: 'Marked as not complete', prev: '← Previous', next: 'Next →', nextCourse: (c) => `Next course: ${c} →`, reviewBtn: 'Review', wholePath: 'Whole beginner path (9 courses)', courseFinished: (c) => `🎉 You finished ${c}! Every module is complete.`,
     question: (a, b) => `Question ${a} of ${b}`, correct: 'Correct.', notQuite: 'Not quite.', nextQ: 'Next question', finish: 'See score', retry: 'Try again',
     scoreText: (a, b) => `${a} of ${b} correct`, again: 'Still learning', gotIt: 'I know it', tapFlip: 'Tap to see the definition', cardOf: (a, b) => `Card ${a} of ${b}`,
@@ -106,7 +106,7 @@ const UI = {
     topics: 'temas', examples4: 'Ejemplos en 4 lenguajes', examples2: 'Ejemplos en Java y Python', overview: 'Resumen', examples: 'Ejemplos', terms: 'Términos', quiz: 'Cuestionario',
     why: 'Por qué importa', objectives: 'Al terminar podrás', before: 'Antes de empezar', pitfalls: 'Errores comunes', takeaways: 'Ideas clave', resources: 'Lecturas recomendadas',
     prereq: 'Se basa en', seeExamples: 'Ver los ejemplos →', fullProgram: 'Programa completo', output: 'Salida', copy: 'Copiar', copied: 'Copiado', explanation: 'Qué está pasando',
-    practiceProblems: 'Ejercicios', selfCheck: 'Ponte a prueba', selfCheckHint: 'Responde primero en voz alta y luego revisa la lección y los ejemplos.', selfCheckLead: 'Responde cada una mentalmente primero y luego ábrela para comparar con la respuesta.', answerLabel: 'Respuesta',
+    practiceProblems: 'Ejercicios', selfCheck: 'Ponte a prueba', selfCheckHint: 'Responde primero en voz alta y luego revisa la lección y los ejemplos.', selfCheckLead: 'Responde cada una mentalmente primero y luego ábrela para comparar con la respuesta.', fullWorked: 'Problema resuelto completo', paperExamples: 'Ejemplos resueltos en papel', stepOfN: (a, b) => `Paso ${a} de ${b}`, nextStep: 'Siguiente paso', showAllSteps: 'Ver todos los pasos', startOver: 'Empezar de nuevo', yourScratch: 'Tu hoja de borrador', scratchPlaceholder: 'Resuélvelo aquí, como lo harías en papel…', notepad: 'Libreta', finalAnswer: 'Respuesta final', paperRight: '¡Correcto! Compara tu procedimiento con la solución completa de abajo.', paperWrong: 'Todavía no. Revisa tu procedimiento o abre la pista.', paperEmpty: 'Primero escribe tu respuesta final.', answerLabel: 'Respuesta',
     markDone: 'Marcar módulo como completado', marked: 'Completado ✓', unmarked: 'Marcado como no completado', prev: '← Anterior', next: 'Siguiente →', nextCourse: (c) => `Siguiente curso: ${c} →`, reviewBtn: 'Repasar', wholePath: 'Toda la ruta para principiantes (9 cursos)', courseFinished: (c) => `🎉 ¡Terminaste ${c}! Completaste todos los módulos.`,
     question: (a, b) => `Pregunta ${a} de ${b}`, correct: 'Correcto.', notQuite: 'No exactamente.', nextQ: 'Siguiente pregunta', finish: 'Ver resultado', retry: 'Intentar de nuevo',
     scoreText: (a, b) => `${a} de ${b} correctas`, again: 'Aún aprendiendo', gotIt: 'La sé', tapFlip: 'Toca para ver la definición', cardOf: (a, b) => `Tarjeta ${a} de ${b}`,
@@ -148,7 +148,7 @@ const state = {
   lang: store.get('lang', (navigator.language || '').toLowerCase().startsWith('es') ? 'es' : 'en'), user: null, authReady: false, syncedAt: null, done: new Set(store.get('done', [])),
   codeLang: store.get('codeLang', 'java'), notified: new Set(store.get('notified', [])), tab: 'overview', exIndex: 0, quiz: null, flash: null,
   notes: store.get('notes', {}), aces: new Set(store.get('aces', [])), langsSeen: new Set(store.get('langsSeen', ['java'])), votes: new Set(store.get('votes', [])),
-  plan: store.get('plan', { hours: 4, start: new Date().toISOString().slice(0, 10) }), quizBest: store.get('quizBest', {}), cardsKnown: new Set(store.get('cardsKnown', [])), cardBox: store.get('cardBox', {}), predictMode: store.get('predictMode', false), revealed: new Set(), quizTimed: store.get('quizTimed', false), certs: store.get('certs', {}), solved: new Set(store.get('solved', [])), chTries: {}, chModule: null, quizModule: null, flashModule: null, activity: store.get('activity', []), pg: null, sideCollapsed: new Set(), noteModule: null, glossLetter: 'all', glossQuery: '', glossCourse: 'all'
+  plan: store.get('plan', { hours: 4, start: new Date().toISOString().slice(0, 10) }), quizBest: store.get('quizBest', {}), cardsKnown: new Set(store.get('cardsKnown', [])), cardBox: store.get('cardBox', {}), predictMode: store.get('predictMode', false), paperShown: {}, revealed: new Set(), quizTimed: store.get('quizTimed', false), certs: store.get('certs', {}), solved: new Set(store.get('solved', [])), chTries: {}, chModule: null, quizModule: null, flashModule: null, activity: store.get('activity', []), pg: null, sideCollapsed: new Set(), noteModule: null, glossLetter: 'all', glossQuery: '', glossCourse: 'all'
 };
 let DATA = null;
 const $ = (s, r = document) => r.querySelector(s);
@@ -252,7 +252,7 @@ function routeTrack(route) {
   if (route.startsWith('course-') && track(route.slice(7))?.status === 'available') return route.slice(7);
   return currentTrack();
 }
-const LANG_LABEL = { java: 'Java', cpp: 'C++', c: 'C', python: 'Python', javascript: 'JavaScript', assembly: 'Assembly', bash: 'Terminal', html: 'HTML · CSS · JS', sql: 'SQL' };
+const LANG_LABEL = { paper: 'Paper', java: 'Java', cpp: 'C++', c: 'C', python: 'Python', javascript: 'JavaScript', assembly: 'Assembly', bash: 'Terminal', html: 'HTML · CSS · JS', sql: 'SQL' };
 const exampleLangs = (ex) => Object.keys(LANG_LABEL).filter((k) => ex.code && ex.code[k]);
 // Selects lessons/quizzes grouped by course.
 const moduleOptions = (selected) => orderedTracks().map((tr) => `<optgroup label="${esc(L(tr.title))}">${trackIds(tr.id).map((m) => `<option value="${m}" ${m === selected ? 'selected' : ''}>${esc(moduleTitle(m))}</option>`).join('')}</optgroup>`).join('');
@@ -674,7 +674,7 @@ function viewModule(id) {
   if (!c) return viewCourse(meta.track);
   const tr = track(meta.track), unit = tr.units.find((u) => u.modules.includes(id)), ids = trackIds(tr.id), idx = ids.indexOf(id);
   store.set('lastTrack', tr.id);
-  const terminal = exampleLangs(c.examples.main).includes('bash');
+  const terminal = exampleLangs(c.examples.main).includes('bash'), onPaper = exampleLangs(c.examples.main).join() === 'paper';
   const sets = c.examples.sets;
   const tabs = [['overview', t('overview')], ['examples', t('examples'), sets.length + 1], ['terms', t('terms'), (c.definitions || []).length], ['practice', t('practice'), LL(c.practice).length], ['quiz', t('quiz'), (c.quiz || []).length], ...((c.challenges || []).length ? [['challenges', t('challenges'), c.challenges.length]] : []), ['videos', t('videos'), Object.keys(modVideos(id)?.topics || {}).length + (seriesFor(id) ? 1 : 0)]];
   let body;
@@ -692,17 +692,17 @@ function viewModule(id) {
   } else if (state.tab === 'examples') {
     const ex = state.exIndex === 0 ? c.examples.main : sets[state.exIndex - 1];
     const langs = exampleLangs(ex), lang = langs.includes(state.codeLang) ? state.codeLang : langs[0];
-    const code = ex.code[lang], out = (ex.output && ex.output[lang]) || '';
-    body = `<div class="chips" role="group" aria-label="${t('examples')}">${[terminal ? t('fullSession') : t('fullProgram'), ...sets.map((s) => L(s.title) || s.topic)].map((label, i) => `<button class="chip" data-ex="${i}" aria-pressed="${i === state.exIndex}">${esc(label)}</button>`).join('')}</div>
-      <div class="ex-head"><h2>${state.exIndex === 0 ? (terminal ? t('fullSession') : t('fullProgram')) : esc(L(ex.title))}</h2><p>${fmt(L(state.exIndex === 0 ? meta.description : ex.description))}</p></div>
+    const paper = lang === 'paper', code = paper ? '' : ex.code[lang], out = (ex.output && ex.output[lang]) || '';
+    body = `<div class="chips" role="group" aria-label="${t('examples')}">${[terminal ? t('fullSession') : onPaper ? t('fullWorked') : t('fullProgram'), ...sets.map((s) => L(s.title) || s.topic)].map((label, i) => `<button class="chip" data-ex="${i}" aria-pressed="${i === state.exIndex}">${esc(label)}</button>`).join('')}</div>
+      <div class="ex-head"><h2>${state.exIndex === 0 ? (terminal ? t('fullSession') : onPaper ? t('fullWorked') : t('fullProgram')) : esc(L(ex.title))}</h2><p>${fmt(L(state.exIndex === 0 ? meta.description : ex.description))}</p></div>
       ${lang === 'bash' ? `<p class="term-hint">${t('terminalHint')}</p>` : ''}
-      <div class="code-card"><div class="code-bar">${langs.map((k) => `<button class="lang" data-code-lang="${k}" aria-pressed="${k === lang}">${LANG_LABEL[k]}</button>`).join('')}<button class="lang copy" data-action="copy">${t('copy')}</button>${lang === 'python' ? `<button class="lang" data-action="try-step" data-id="${id}" title="${t('vizHint')}">⇥ ${t('vizStep')}</button>` : ''}${lang === 'bash' ? '' : `<button class="lang run" data-action="try-it" data-id="${id}">${t('tryIt')}</button>`}</div>
+      ${paper ? paperHtml(L(ex.code.paper), `ex:${id}:${state.exIndex}`) : `      <div class="code-card"><div class="code-bar">${langs.map((k) => `<button class="lang" data-code-lang="${k}" aria-pressed="${k === lang}">${LANG_LABEL[k]}</button>`).join('')}<button class="lang copy" data-action="copy">${t('copy')}</button>${lang === 'python' ? `<button class="lang" data-action="try-step" data-id="${id}" title="${t('vizHint')}">⇥ ${t('vizStep')}</button>` : ''}${lang === 'bash' ? '' : `<button class="lang run" data-action="try-it" data-id="${id}">${t('tryIt')}</button>`}</div>
         ${lang === 'bash' ? `<code id="code-block" hidden>${esc(code)}</code><pre tabindex="0" class="code term">${transcriptHtml(out)}</pre>`
           : lang === 'html' ? `<pre tabindex="0" class="code"><code id="code-block" class="language-html">${esc(code)}</code></pre>
         <div class="output preview"><div class="output-label">${t('preview')}</div><iframe class="web-preview" sandbox="allow-scripts allow-forms allow-modals" title="${t('preview')}" src="preview.html" data-html="${esc(code)}"></iframe></div>`
           : `<pre tabindex="0" class="code"><code id="code-block" class="language-${lang}">${esc(code)}</code></pre>
         ${(() => { const veil = state.predictMode && !state.revealed.has(`${id}:${state.exIndex}:${lang}`);
-          return `<div class="output${veil ? ' veiled' : ''}"><div class="output-label">${t('output')}<label class="predict-toggle"><input type="checkbox" data-action="predict-mode" ${state.predictMode ? 'checked' : ''}> ${t('predictMode')}</label></div>${veil ? `<div class="veil"><p>${t('predictFirst')}</p><button class="btn btn-sm" data-action="reveal-output" data-key="${id}:${state.exIndex}:${lang}">${t('showOutput')}</button></div>` : `<pre tabindex="0">${esc(out)}</pre>`}</div>`; })()}`}</div>
+          return `<div class="output${veil ? ' veiled' : ''}"><div class="output-label">${t('output')}<label class="predict-toggle"><input type="checkbox" data-action="predict-mode" ${state.predictMode ? 'checked' : ''}> ${t('predictMode')}</label></div>${veil ? `<div class="veil"><p>${t('predictFirst')}</p><button class="btn btn-sm" data-action="reveal-output" data-key="${id}:${state.exIndex}:${lang}">${t('showOutput')}</button></div>` : `<pre tabindex="0">${esc(out)}</pre>`}</div>`; })()}`}</div>`}
       ${state.exIndex > 0 ? `<div class="card explain prose"><h2 class="h3">${t('explanation')}</h2>${rich(L(ex.explanation))}</div>` : ''}
       ${(() => { const v = state.exIndex === 0 ? null : modVideos(id)?.topics[ex.topic]; const list = v ? null : seriesFor(id);
         return v || list ? `<div class="watch"><div class="watch-label">${v ? t('watchTopic') : t('fullSeries')}</div>${v ? vidCard(v) : vidCard(list, true)}</div>` : ''; })()}`;
@@ -728,7 +728,7 @@ function viewModule(id) {
   return `<section class="wrap lesson-studio">
     <div class="crumbs"><a href="#course-${tr.id}">${esc(L(tr.title))}</a><span>/</span><span>${esc(L(unit.title))}</span><span>/</span><span style="color:var(--text)">${esc(moduleTitle(id))}</span></div>
     <header class="reader-heading"><div class="reader-toolbar"><span>${t('trackPosition',idx+1,ids.length)}</span><button class="focus-control" data-action="reader-focus" aria-pressed="${Boolean(store.get('readerFocus', false))}">${t(store.get('readerFocus',false)?'readerExit':'readerFocus')}</button></div><h1>${esc(moduleTitle(id))}</h1><p class="lead">${fmt(L(meta.description))}</p>
-    <div class="mod-meta"><span class="pill">${t('difficulty')[meta.difficulty] || meta.difficulty}</span>${meta.minutes ? `<span class="pill">≈ ${meta.minutes} ${t('min')}</span>` : ''}<span class="pill">${meta.topics.length} ${t('topics')}</span><span class="pill ok">${terminal ? t('terminalExamples') : exampleLangs(c.examples.main).includes('html') ? t('webExamples') : exampleLangs(c.examples.main).includes('sql') ? t('sqlExamples') : exampleLangs(c.examples.main).join() === 'javascript' ? t('jsExamples') : exampleLangs(c.examples.main).join() === 'c' ? t('cExamples') : exampleLangs(c.examples.main).join() === 'cpp' ? t('cppExamples') : exampleLangs(c.examples.main).join() === 'java' ? t('javaExamples') : exampleLangs(c.examples.main).length === 1 ? t('pythonExamples') : exampleLangs(c.examples.main).length === 2 ? t('examples2') : t('examples4')}</span>${done ? `<span class="pill accent">${t('marked')}</span>` : ''}</div>
+    <div class="mod-meta"><span class="pill">${t('difficulty')[meta.difficulty] || meta.difficulty}</span>${meta.minutes ? `<span class="pill">≈ ${meta.minutes} ${t('min')}</span>` : ''}<span class="pill">${meta.topics.length} ${t('topics')}</span><span class="pill ok">${terminal ? t('terminalExamples') : onPaper ? t('paperExamples') : exampleLangs(c.examples.main).includes('html') ? t('webExamples') : exampleLangs(c.examples.main).includes('sql') ? t('sqlExamples') : exampleLangs(c.examples.main).join() === 'javascript' ? t('jsExamples') : exampleLangs(c.examples.main).join() === 'c' ? t('cExamples') : exampleLangs(c.examples.main).join() === 'cpp' ? t('cppExamples') : exampleLangs(c.examples.main).join() === 'java' ? t('javaExamples') : exampleLangs(c.examples.main).length === 1 ? t('pythonExamples') : exampleLangs(c.examples.main).length === 2 ? t('examples2') : t('examples4')}</span>${done ? `<span class="pill accent">${t('marked')}</span>` : ''}</div>
     </header>
     <div class="tabs" role="tablist">${tabs.map(([k, label, n]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${state.tab === k}">${label}${n ? `<span class="count">${n}</span>` : ''}</button>`).join('')}</div>
     ${body}
@@ -1513,6 +1513,47 @@ function vizGo(i) { const v = state.viz; if (!v) return; v.i = Math.max(0, Math.
 function vizClose() { state.viz = null; $('#pg-viz')?.remove(); const out = $('#pg-out'); if (out) out.hidden = false; $('#pg-status').textContent = ''; }
 const chKey = (id, ch) => `${id}/${ch.id}`;
 const chDraft = (id, ch) => (store.get('chDrafts', {})[chKey(id, ch)] ?? ch.starter);
+// Paper courses (math and theory): worked problems written out step by step on a ruled notepad.
+// Steps are separated by a line of three dashes. A step's lines are prose with `code` and **bold**;
+// a line starting with "= " is a derivation line, "> " a margin note, and "∴ " a boxed result.
+function paperLines(text) {
+  return text.split('\n').map((line) => {
+    if (!line.trim()) return '<div class="pl gap"></div>';
+    if (line.startsWith('= ')) return `<div class="pl eq">${fmt(line.slice(2))}</div>`;
+    if (line.startsWith('> ')) return `<div class="pl note">${fmt(line.slice(2))}</div>`;
+    if (line.startsWith('∴ ')) return `<div class="pl result">${fmt(line)}</div>`;
+    return `<div class="pl">${fmt(line)}</div>`;
+  }).join('');
+}
+function paperHtml(text, key, all) {
+  const steps = String(text || '').split(/\n-{3,}\n/).map((x) => x.trim()).filter(Boolean);
+  const shown = all ? steps.length : Math.min(state.paperShown[key] || 1, steps.length);
+  return `<div class="paper" data-key="${esc(key)}"><div class="paper-sheet">${steps.map((st, n) => `<section class="paper-step"${n < shown ? '' : ' hidden'}><span class="paper-no">${n + 1}</span><div>${paperLines(st)}</div></section>`).join('')}</div>
+    ${all || steps.length < 2 ? '' : `<div class="paper-bar"><span class="muted">${t('stepOfN', shown, steps.length)}</span>${shown < steps.length ? `<button class="btn btn-sm" data-action="paper-next" data-key="${esc(key)}">${t('nextStep')}</button><button class="btn btn-sm btn-ghost" data-action="paper-all" data-key="${esc(key)}" data-n="${steps.length}">${t('showAllSteps')}</button>` : `<button class="btn btn-sm btn-ghost" data-action="paper-reset" data-key="${esc(key)}">${t('startOver')}</button>`}</div>`}
+    ${all ? '' : `<details class="paper-scratch"><summary>${t('yourScratch')}</summary><textarea class="paper-notes" data-scratch="${esc(key)}" placeholder="${t('scratchPlaceholder')}" spellcheck="false">${esc(store.get('paperScratch', {})[key] || '')}</textarea></details>`}</div>`;
+}
+// Paper challenges: the learner works on a notepad, then types a final answer that is compared with the accepted answers
+// (numbers and fractions by value, anything else ignoring case, spaces and a trailing period).
+const normAnswer = (x) => String(x).toLowerCase().normalize('NFKC').replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/\s+/g, '').replace(/^(answer|respuesta)[:=]/, '').replace(/[.。]+$/, '');
+function answerValue(x) {
+  const m = normAnswer(x).match(/^(-?\d+(?:\.\d+)?)(?:\/(-?\d+(?:\.\d+)?))?$/);
+  return m ? Number(m[1]) / (m[2] ? Number(m[2]) : 1) : null;
+}
+function answerMatches(given, accepted) {
+  if (!normAnswer(given)) return false;
+  return accepted.some((a) => {
+    const n1 = answerValue(given), n2 = answerValue(a);
+    return n1 !== null && n2 !== null ? Math.abs(n1 - n2) < 1e-9 * Math.max(1, Math.abs(n2)) : normAnswer(given) === normAnswer(a);
+  });
+}
+function runPaperChallenge(i, id, ch, key, box) {
+  const given = $('#ch-ans-' + i).value;
+  state.chTries[key] = (state.chTries[key] || 0) + 1;
+  const ok = answerMatches(given, ch.answer);
+  box.innerHTML = `<div class="ch-status ${ok ? 'ok' : 'err'}">${ok ? '🎉 ' + t('paperRight') : given.trim() ? t('paperWrong') : t('paperEmpty')}</div>`;
+  if (ok) markSolved(i, id, ch, key);
+  refreshChallengeHelp(i);
+}
 function challengeHtml(id, ch, i) {
   const key = chKey(id, ch), solved = state.solved.has(key), tries = state.chTries[key] || 0;
   return `<div class="card challenge${solved ? ' solved' : ''}" id="ch-${i}">
@@ -1521,11 +1562,12 @@ function challengeHtml(id, ch, i) {
     ${ch.lang === 'bash' ? `<details class="ch-tables" open><summary>${t('startingFiles')}</summary><pre tabindex="0" class="code ch-setup" data-shell-setup="${i}"><code>${t('loadingWord')}</code></pre></details>` : ''}
     ${ch.lang === 'predict' ? `<div class="code-card ch-program"><div class="code-bar"><span class="lang is-on">${LANG_LABEL[ch.codeLang] || ch.codeLang}</span></div><pre tabindex="0" class="code"><code class="language-${ch.codeLang}">${esc(ch.code)}</code></pre></div>` : ''}
     ${ch.lang === 'sql' ? `<details class="ch-tables"><summary>${t('seeTables')}</summary><pre tabindex="0" class="code"><code>${esc(ch.setup)}</code></pre></details>` : ''}
-    <div class="ch-editor"><div class="code-bar"><span class="lang is-on">${{ sql: 'SQL', html: 'HTML', css: 'HTML · CSS', js: 'JavaScript', java: 'Java', bash: t('terminal'), predict: t('yourAnswer') }[ch.lang] || 'Python'}</span><button class="lang" data-action="ch-reset" data-i="${i}">${t('reset')}</button>${!ch.lang ? `<button class="lang" data-action="ch-step" data-i="${i}" title="${t('chStepHint')}">⇥ ${t('vizStep')}</button>` : ''}<button class="lang run" data-action="ch-run" data-i="${i}">▶ ${ch.lang === 'predict' ? t('checkAnswer') : t('runTests')}</button></div>
-      <textarea class="ch-code" id="ch-code-${i}" data-key="${esc(key)}" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="${esc(L(ch.title))}: ${ch.lang === 'predict' ? t('yourAnswer') : t('yourCode')}"${ch.lang === 'predict' ? ` placeholder="${t('predictPlaceholder')}"` : ''}>${esc(chDraft(id, ch))}</textarea></div>
+    ${ch.lang === 'paper' ? `<div class="paper-pad"><label class="paper-pad-label" for="ch-code-${i}">${t('notepad')}</label><textarea class="ch-code paper-notes" id="ch-code-${i}" data-key="${esc(key)}" spellcheck="false" placeholder="${t('scratchPlaceholder')}">${esc(chDraft(id, ch))}</textarea>
+      <div class="paper-answer"><label for="ch-ans-${i}">${esc(L(ch.answerLabel) || t('finalAnswer'))}</label><input id="ch-ans-${i}" class="paper-ans" autocomplete="off" spellcheck="false" data-ans="${i}"><button class="btn btn-sm" data-action="ch-run" data-i="${i}">${t('checkAnswer')}</button></div></div>` : `<div class="ch-editor"><div class="code-bar"><span class="lang is-on">${{ sql: 'SQL', html: 'HTML', css: 'HTML · CSS', js: 'JavaScript', java: 'Java', bash: t('terminal'), predict: t('yourAnswer') }[ch.lang] || 'Python'}</span><button class="lang" data-action="ch-reset" data-i="${i}">${t('reset')}</button>${!ch.lang ? `<button class="lang" data-action="ch-step" data-i="${i}" title="${t('chStepHint')}">⇥ ${t('vizStep')}</button>` : ''}<button class="lang run" data-action="ch-run" data-i="${i}">▶ ${ch.lang === 'predict' ? t('checkAnswer') : t('runTests')}</button></div>
+      <textarea class="ch-code" id="ch-code-${i}" data-key="${esc(key)}" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="${esc(L(ch.title))}: ${ch.lang === 'predict' ? t('yourAnswer') : t('yourCode')}"${ch.lang === 'predict' ? ` placeholder="${t('predictPlaceholder')}"` : ''}>${esc(chDraft(id, ch))}</textarea></div>`}
     <div class="ch-result" id="ch-res-${i}" aria-live="polite"></div>
     <div class="ch-help"><details><summary>${t('hint')}</summary><p>${fmt(L(ch.hint))}</p></details>
-      ${solved || tries >= 2 ? `<details><summary>${t('showSolution')}</summary><pre tabindex="0" class="code"><code>${esc(ch.solution)}</code></pre></details>` : `<span class="muted ch-lock">${t('solutionAfter')}</span>`}</div>
+      ${solved || tries >= 2 ? `<details><summary>${t('showSolution')}</summary>${ch.lang === 'paper' ? paperHtml(L(ch.solution), 'sol:' + key, true) : `<pre tabindex="0" class="code"><code>${esc(ch.solution)}</code></pre>`}</details>` : `<span class="muted ch-lock">${t('solutionAfter')}</span>`}</div>
   </div>`;
 }
 // SQL challenges: run the setup and the learner's statements in sql.js and compare the last result
@@ -1650,6 +1692,7 @@ async function runChallenge(i) {
   const id = state.chModule, ch = DATA.full[id].challenges[i], key = chKey(id, ch), box = $('#ch-res-' + i), code = $('#ch-code-' + i).value;
   if (ch.lang === 'sql') return runSqlChallenge(i, id, ch, key, box, code);
   if (ch.lang === 'bash') return runShellChallenge(i, id, ch, key, box, code);
+  if (ch.lang === 'paper') return runPaperChallenge(i, id, ch, key, box);
   if (ch.lang === 'predict') return runPredictChallenge(i, id, ch, key, box, code);
   if (ch.lang === 'html' || ch.lang === 'css') return runWebChallenge(i, id, ch, key, box, code);
   if (ch.lang === 'js') return runJsChallenge(i, id, ch, key, box, code);
@@ -1713,7 +1756,7 @@ function pyTip(text) {
 function refreshChallengeHelp(i) {
   const id = state.chModule, ch = DATA.full[id].challenges[i], key = chKey(id, ch);
   const lock = $('#ch-' + i + ' .ch-lock');
-  if (lock && (state.solved.has(key) || (state.chTries[key] || 0) >= 2)) lock.outerHTML = `<details><summary>${t('showSolution')}</summary><pre tabindex="0" class="code"><code>${esc(ch.solution)}</code></pre></details>`;
+  if (lock && (state.solved.has(key) || (state.chTries[key] || 0) >= 2)) lock.outerHTML = `<details><summary>${t('showSolution')}</summary>${ch.lang === 'paper' ? paperHtml(L(ch.solution), 'sol:' + key, true) : `<pre tabindex="0" class="code"><code>${esc(ch.solution)}</code></pre>`}</details>`;
 }
 // SQL runs in the browser with sql.js (SQLite compiled to WebAssembly), loaded on first use. Each run
 // starts from an empty database and prints results the same way the course examples do.
@@ -2327,6 +2370,9 @@ document.addEventListener('click', (e) => {
   else if (a === 'pg-share') sharePlayground();
   else if (a === 'shortcuts') openShortcuts();
   else if (a === 'reveal-output') { state.revealed.add(el.dataset.key); render(true); }
+  else if (a === 'paper-next') { state.paperShown[el.dataset.key] = (state.paperShown[el.dataset.key] || 1) + 1; render(true); }
+  else if (a === 'paper-all') { state.paperShown[el.dataset.key] = Number(el.dataset.n); render(true); }
+  else if (a === 'paper-reset') { state.paperShown[el.dataset.key] = 1; render(true); }
   else if (a === 'predict-mode') { state.predictMode = el.checked; store.set('predictMode', state.predictMode); render(true); }
   else if (a === 'ch-step') {
     // Debug your own challenge code: open it in the playground with the first test call and step through it.
@@ -2375,6 +2421,7 @@ function selectCode() { const r = document.createRange(); r.selectNodeContents($
 document.addEventListener('input', (e) => {
   if (e.target.id === 'viz-range') { vizGo(+e.target.value); $('#viz-range').focus(); return; }
   if (e.target.id === 'cert-name') { store.set('certName', e.target.value.trim()); $('#cert-name-out').innerHTML = esc(e.target.value.trim()) || '&nbsp;'; return; }
+  if (e.target.dataset?.scratch) { const pads = store.get('paperScratch', {}); pads[e.target.dataset.scratch] = e.target.value; store.set('paperScratch', pads); return; }
   if (e.target.classList?.contains('ch-code')) { const drafts = store.get('chDrafts', {}); drafts[e.target.dataset.key] = e.target.value; store.set('chDrafts', drafts); }
   if (e.target.id === 'mod-note') { const mid = e.target.dataset.id, fresh = !(state.notes[mid] || '').trim(); state.notes[mid] = e.target.value; if (fresh && e.target.value.trim()) logActivity('note', mid); save(); $('#mod-note-status').textContent = e.target.value.trim() ? (state.user ? t('savedAccount') : t('savedDevice')) : ''; return; }
   if (e.target.id === 'note-text') { const fresh = !(state.notes[state.noteModule] || '').trim(); state.notes[state.noteModule] = e.target.value; if (fresh && e.target.value.trim()) logActivity('note', state.noteModule); save(); const n = e.target.value.trim() ? e.target.value.trim().split(/\s+/).length : 0; $('#note-status').textContent = n ? `${state.user ? t('savedAccount') : t('savedDevice')} · ${n} ${t('words')}` : ''; }
@@ -2390,6 +2437,7 @@ document.addEventListener('change', (e) => {
   if (e.target.id === 'plan-hours' || e.target.id === 'plan-start' || e.target.id === 'plan-track') { state.plan[e.target.id.slice(5)] = e.target.value; store.set('planTouched', true); save(); render(true); }
 });
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.classList?.contains('paper-ans')) { e.preventDefault(); runChallenge(Number(e.target.dataset.ans)); return; }
   if (e.key === 'Tab' && !e.shiftKey && (e.target.classList?.contains('ch-code') || e.target.id === 'pg-code')) {
     e.preventDefault();
     const el = e.target, a = el.selectionStart;

@@ -129,6 +129,13 @@ for (const [moduleId, list] of Object.entries(data)) {
       else if (start.results.every((r) => r.ok)) errors.push(`${where}: starter already passes every test`);
       continue;
     }
+    if (ch.lang === 'paper') {
+      // Paper challenges: worked by hand; the final answer is checked against a list of accepted answers.
+      if (!Array.isArray(ch.answer) || !ch.answer.length || ch.answer.some((x) => typeof x !== 'string' || !x.trim())) errors.push(`${where}: needs answer: a non-empty list of accepted answers`);
+      for (const lang of ['en', 'es']) if (!ch.solution?.[lang]?.trim()) errors.push(`${where}: missing worked solution.${lang}`);
+      else if (ch.solution[lang].split(/\n-{3,}\n/).filter((x) => x.trim()).length < 2) errors.push(`${where}: solution.${lang} needs at least 2 steps`);
+      continue;
+    }
     if (ch.lang === 'predict') {
       // Predict-the-output: the recorded answer must be exactly what the program prints when really run.
       if (!ch.code || !ch.solution) { errors.push(`${where}: needs code and solution`); continue; }

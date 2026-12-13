@@ -30,8 +30,21 @@ function loadExamples() {
 const errors = [];
 const isText = (value) => typeof value === 'string' && value.trim().length > 0;
 
+// Tracks taught on paper: every example is a worked problem ({ en, es } steps separated by "---" lines).
+const PAPER_TRACKS = [];
+
 function checkCode(where, example, langs) {
     for (const lang of langs) {
+        if (lang === 'paper') {
+            for (const l of ['en', 'es']) {
+                const text = example?.code?.paper?.[l];
+                if (!isText(text)) { errors.push(`${where}: missing paper.${l} worked steps`); continue; }
+                const steps = text.split(/\n-{3,}\n/).filter((x) => x.trim());
+                if (steps.length < 2) errors.push(`${where}: paper.${l} needs at least 2 steps (separate them with a line of ---)`);
+            }
+            if (example?.code?.paper?.en && example?.code?.paper?.es && example.code.paper.en.split(/\n-{3,}\n/).length !== example.code.paper.es.split(/\n-{3,}\n/).length) errors.push(`${where}: paper en and es have a different number of steps`);
+            continue;
+        }
         const code = example?.code?.[lang];
         if (!isText(code)) {
             errors.push(`${where}: missing ${lang} code`);
@@ -61,7 +74,8 @@ function main() {
         // Git and the command line are taught as terminal sessions, Web Basics and Human-Computer Interaction as live pages, the Python course
         // and the Python-taught courses (How Computers Work, Cybersecurity, AI, Networks, Data Analysis, Software Engineering, Docker & Deployment, Machine Learning, Coding Interview Prep, Operating Systems, Computer Architecture) only in Python
         // JavaScript in Depth and Backend & APIs only in JavaScript, C Programming and Systems Programming only in C, C++ only in C++, Object-Oriented Design only in Java, and Data Structures & Algorithms in Java and Python.
-        const langs = track === 'git' || track === 'cli' ? ['bash'] : track === 'web' || track === 'hci' || track === 'computer-graphics' ? ['html'] : track === 'sql' ? ['sql'] : ['how-computers-work', 'cybersecurity', 'ai', 'networks', 'data-analysis', 'software-engineering', 'docker', 'machine-learning', 'interview-prep', 'os', 'architecture', 'linear-algebra', 'statistics', 'compilers', 'distributed-systems', 'theory', 'calculus', 'digital-logic', 'programming-languages', 'ethics', 'numerical-computing', 'cloud-computing'].includes(track) ? ['python'] : track === 'python' ? ['python'] : track === 'javascript' || track === 'backend' ? ['javascript'] : track === 'c' || track === 'systems-programming' ? ['c'] : track === 'cpp' ? ['cpp'] : track === 'dsa' ? ['java', 'python'] : track === 'oop-design' ? ['java'] : track === 'assembly' ? ['assembly', ...LANGS] : LANGS;
+        // Paper courses (math and theory) teach with worked problems written out step by step, not code.
+        const langs = PAPER_TRACKS.includes(track) ? ['paper'] : track === 'git' || track === 'cli' ? ['bash'] : track === 'web' || track === 'hci' || track === 'computer-graphics' ? ['html'] : track === 'sql' ? ['sql'] : ['how-computers-work', 'cybersecurity', 'ai', 'networks', 'data-analysis', 'software-engineering', 'docker', 'machine-learning', 'interview-prep', 'os', 'architecture', 'linear-algebra', 'statistics', 'compilers', 'distributed-systems', 'theory', 'calculus', 'digital-logic', 'programming-languages', 'ethics', 'numerical-computing', 'cloud-computing'].includes(track) ? ['python'] : track === 'python' ? ['python'] : track === 'javascript' || track === 'backend' ? ['javascript'] : track === 'c' || track === 'systems-programming' ? ['c'] : track === 'cpp' ? ['cpp'] : track === 'dsa' ? ['java', 'python'] : track === 'oop-design' ? ['java'] : track === 'assembly' ? ['assembly', ...LANGS] : LANGS;
         checkCode(`${module.id} main`, entry.main, langs);
         programCount += langs.length;
         const topics = Array.isArray(module.topics) ? module.topics : [];
