@@ -613,6 +613,28 @@ window.COURSE_CURRICULUM = {
         "modules": [
           "sec-defense"
         ]
+      },
+      {
+        "id": "sec-applications",
+        "title": {
+          "en": "Securing Applications",
+          "es": "Proteger las aplicaciones"
+        },
+        "modules": [
+          "sec-web-security",
+          "sec-identity-access"
+        ]
+      },
+      {
+        "id": "sec-operations",
+        "title": {
+          "en": "Networks and Security Operations",
+          "es": "Redes y operaciones de seguridad"
+        },
+        "modules": [
+          "sec-network-security",
+          "sec-incident-response"
+        ]
       }
     ],
     "ai": [
@@ -31674,7 +31696,7 @@ window.COURSE_CURRICULUM = {
       ]
     },
     "sec-passwords": {
-      "minutes": 75,
+      "minutes": 95,
       "prerequisites": [
         "python-functions"
       ],
@@ -31737,27 +31759,31 @@ window.COURSE_CURRICULUM = {
       "practice": {
         "en": [
           "Warm-up: hash \"hello\" and \"Hello\" with SHA-256 and count how many hex characters differ.",
-          "Core: write `register(username, password)` and `login(username, password)` that store a random salt and a PBKDF2 hash per user and check logins correctly.",
+          "Core: write `register(username, password)` and `login(username, password)` that store a random salt and a PBKDF2 hash per user (reuse `pbkdf2_sha256` from the main example) and check logins correctly.",
           "Core: write `strength(password)` that estimates guesses from length and character types, and rate five passwords of your choice.",
-          "Stretch: implement TOTP from the example as a function and check that two codes 30 seconds apart differ while the same window repeats."
+          "Stretch: implement TOTP from the example as a function and check that two codes 30 seconds apart differ while the same window repeats.",
+          "Core: replace the fixed salts in the main example with `os.urandom(16)` and the hard-coded round count with a constant, then measure (outside the browser) how the login time changes from 20,000 to 600,000 rounds."
         ],
         "es": [
           "Calentamiento: calcula el hash SHA-256 de \"hello\" y \"Hello\" y cuenta cuántos caracteres hex son distintos.",
-          "Núcleo: escribe `register(usuario, contraseña)` y `login(usuario, contraseña)` que guarden una sal aleatoria y un hash PBKDF2 por usuario y comprueben bien los inicios de sesión.",
+          "Núcleo: escribe `register(usuario, contraseña)` y `login(usuario, contraseña)` que guarden una sal aleatoria y un hash PBKDF2 por usuario (reutiliza `pbkdf2_sha256` del ejemplo principal) y comprueben bien los inicios de sesión.",
           "Núcleo: escribe `strength(contraseña)` que estime los intentos a partir de la longitud y los tipos de caracteres, y califica cinco contraseñas que elijas.",
-          "Extensión: implementa el TOTP del ejemplo como función y comprueba que dos códigos separados por 30 segundos son distintos mientras que la misma ventana se repite."
+          "Extensión: implementa el TOTP del ejemplo como función y comprueba que dos códigos separados por 30 segundos son distintos mientras que la misma ventana se repite.",
+          "Núcleo: reemplaza las sales fijas del ejemplo principal por `os.urandom(16)` y el número de rondas escrito a mano por una constante, y luego mide (fuera del navegador) cómo cambia el tiempo de inicio de sesión de 20,000 a 600,000 rondas."
         ]
       },
       "selfCheck": {
         "en": [
           "If a site can email you your current password, what does that tell you about how it stores passwords?",
           "Why does a unique salt per user make cracking a whole database much slower?",
-          "Name one factor from each category: something you know, something you have, something you are."
+          "Name one factor from each category: something you know, something you have, something you are.",
+          "Why should a login form show the same message for \"unknown user\" and \"wrong password\"?"
         ],
         "es": [
           "Si un sitio puede enviarte por correo tu contraseña actual, ¿qué te dice eso sobre cómo guarda las contraseñas?",
           "¿Por qué una sal única por usuario hace mucho más lento descifrar toda una base de datos?",
-          "Nombra un factor de cada categoría: algo que sabes, algo que tienes, algo que eres."
+          "Nombra un factor de cada categoría: algo que sabes, algo que tienes, algo que eres.",
+          "¿Por qué un formulario de inicio de sesión debe mostrar el mismo mensaje para \"usuario desconocido\" y \"contraseña incorrecta\"?"
         ]
       },
       "definitions": [
@@ -31833,6 +31859,13 @@ window.COURSE_CURRICULUM = {
             "es": "Have I Been Pwned: revisa si tu correo estuvo en una filtración"
           },
           "url": "https://haveibeenpwned.com/"
+        },
+        {
+          "label": {
+            "en": "OWASP Multifactor Authentication Cheat Sheet",
+            "es": "OWASP: guía de autenticación multifactor"
+          },
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html"
         }
       ],
       "quiz": [
@@ -31960,11 +31993,86 @@ window.COURSE_CURRICULUM = {
             "en": "A user logs in once and barely notices 0.1 s; an attacker making billions of guesses is slowed down enormously.",
             "es": "Un usuario inicia sesión una vez y apenas nota 0.1 s; un atacante que hace miles de millones de intentos se frena enormemente."
           }
+        },
+        {
+          "question": {
+            "en": "Why is reusing one password on many sites dangerous even if each site hashes passwords correctly?",
+            "es": "¿Por qué es peligroso reutilizar una contraseña en muchos sitios aunque cada sitio use hash correctamente?"
+          },
+          "options": {
+            "en": [
+              "Hashes expire",
+              "If one site is breached or phished, attackers try the same email and password everywhere (credential stuffing)",
+              "Sites share their databases",
+              "It makes the password shorter"
+            ],
+            "es": [
+              "Los hashes vencen",
+              "Si un sitio se filtra o cae en phishing, los atacantes prueban el mismo correo y contraseña en todas partes (relleno de credenciales)",
+              "Los sitios comparten sus bases de datos",
+              "Hace la contraseña más corta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A weakly protected or phished site reveals the password itself; automated tools then try it on email, banks and shops within minutes.",
+            "es": "Un sitio mal protegido o víctima de phishing revela la contraseña misma; luego herramientas automáticas la prueban en correo, bancos y tiendas en minutos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which is the best way to compare a submitted password hash with the stored one?",
+            "es": "¿Cuál es la mejor forma de comparar el hash de una contraseña enviada con el guardado?"
+          },
+          "options": {
+            "en": [
+              "`attempt == stored`",
+              "`hmac.compare_digest(attempt, stored)`",
+              "Compare only the first 8 characters",
+              "Decrypt the stored hash first"
+            ],
+            "es": [
+              "`attempt == stored`",
+              "`hmac.compare_digest(attempt, stored)`",
+              "Comparar solo los primeros 8 caracteres",
+              "Descifrar primero el hash guardado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`compare_digest` takes the same time however many characters match, so response timing cannot leak how close a guess was.",
+            "es": "`compare_digest` tarda lo mismo sin importar cuántos caracteres coincidan, así que el tiempo de respuesta no puede revelar qué tan cerca estuvo un intento."
+          }
+        },
+        {
+          "question": {
+            "en": "How does checking a password against a breach list with only the first 5 hex characters of its SHA-1 hash protect privacy?",
+            "es": "¿Cómo protege la privacidad revisar una contraseña contra una lista de filtraciones enviando solo los primeros 5 caracteres hex de su hash SHA-1?"
+          },
+          "options": {
+            "en": [
+              "It encrypts the password",
+              "Thousands of different passwords share those 5 characters, so the service cannot tell which one you have",
+              "The service deletes it afterwards",
+              "SHA-1 cannot be computed by others"
+            ],
+            "es": [
+              "Cifra la contraseña",
+              "Miles de contraseñas distintas comparten esos 5 caracteres, así que el servicio no puede saber cuál tienes",
+              "El servicio la borra después",
+              "Nadie más puede calcular SHA-1"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "This is k-anonymity: the service returns every breached hash with that prefix and your computer finishes the comparison locally.",
+            "es": "Esto es k-anonimato: el servicio devuelve todos los hashes filtrados con ese prefijo y tu computadora termina la comparación localmente."
+          }
         }
       ]
     },
     "sec-crypto": {
-      "minutes": 90,
+      "minutes": 105,
       "prerequisites": [
         "sec-passwords"
       ],
@@ -32031,25 +32139,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: encrypt your name with a Caesar shift of 7, then decrypt it with a shift of −7.",
           "Core: write a function that tries all 26 shifts on a ciphertext and picks the one whose result contains the most common English words.",
           "Core: with p = 17, q = 23 and e = 3, compute n, φ and d like the RSA example, then encrypt and decrypt the number 42.",
-          "Stretch: sign the message \"pay 10\" with the toy RSA key, change it to \"pay 99\", and show that verification fails."
+          "Stretch: sign the message \"pay 10\" with the toy RSA key, change it to \"pay 99\", and show that verification fails.",
+          "Core: in the symmetric example, encrypt two messages with different nonces and show that XOR-ing the ciphertexts no longer reveals the XOR of the plaintexts."
         ],
         "es": [
           "Calentamiento: cifra tu nombre con un desplazamiento César de 7 y luego descífralo con un desplazamiento de −7.",
           "Núcleo: escribe una función que pruebe los 26 desplazamientos sobre un texto cifrado y elija aquel cuyo resultado tenga más palabras comunes del inglés.",
           "Núcleo: con p = 17, q = 23 y e = 3, calcula n, φ y d como en el ejemplo RSA, y luego cifra y descifra el número 42.",
-          "Extensión: firma el mensaje \"pay 10\" con la clave RSA de juguete, cámbialo a \"pay 99\" y muestra que la verificación falla."
+          "Extensión: firma el mensaje \"pay 10\" con la clave RSA de juguete, cámbialo a \"pay 99\" y muestra que la verificación falla.",
+          "Núcleo: en el ejemplo simétrico, cifra dos mensajes con nonces distintos y muestra que hacer XOR de los textos cifrados ya no revela el XOR de los textos claros."
         ]
       },
       "selfCheck": {
         "en": [
           "Why can the Caesar cipher be broken in seconds, even without knowing the key?",
           "If Ana wants to send Ben a secret, whose public key does she use, and who can read it?",
-          "What does the padlock icon guarantee, and what does it not guarantee?"
+          "What does the padlock icon guarantee, and what does it not guarantee?",
+          "Why do real systems use public-key cryptography only to agree on a key, and then switch to symmetric encryption?"
         ],
         "es": [
           "¿Por qué el cifrado César se puede romper en segundos, incluso sin conocer la clave?",
           "Si Ana quiere enviarle un secreto a Ben, ¿la clave pública de quién usa, y quién puede leerlo?",
-          "¿Qué garantiza el ícono del candado y qué no garantiza?"
+          "¿Qué garantiza el ícono del candado y qué no garantiza?",
+          "¿Por qué los sistemas reales usan la criptografía de clave pública solo para acordar una clave y luego cambian al cifrado simétrico?"
         ]
       },
       "definitions": [
@@ -32125,6 +32237,13 @@ window.COURSE_CURRICULUM = {
             "es": "Biblioteca cryptography de Python (para proyectos reales)"
           },
           "url": "https://cryptography.io/en/latest/"
+        },
+        {
+          "label": {
+            "en": "Cloudflare Learning Center: what is asymmetric encryption?",
+            "es": "Cloudflare Learning Center: ¿qué es el cifrado asimétrico?"
+          },
+          "url": "https://www.cloudflare.com/learning/ssl/what-is-asymmetric-encryption/"
         }
       ],
       "quiz": [
@@ -32252,11 +32371,86 @@ window.COURSE_CURRICULUM = {
             "en": "TLS protects the connection to the named domain. A phishing site can have a valid padlock for its own look-alike domain.",
             "es": "TLS protege la conexión con el dominio indicado. Un sitio de phishing puede tener un candado válido para su propio dominio parecido."
           }
+        },
+        {
+          "question": {
+            "en": "Two messages are encrypted with the same keystream. What can an attacker learn?",
+            "es": "Dos mensajes se cifran con el mismo flujo de clave. ¿Qué puede saber un atacante?"
+          },
+          "options": {
+            "en": [
+              "Nothing",
+              "The XOR of the two plaintexts, and the second message if the first is known",
+              "Only their lengths",
+              "The key directly"
+            ],
+            "es": [
+              "Nada",
+              "El XOR de los dos textos claros, y el segundo mensaje si conoce el primero",
+              "Solo sus longitudes",
+              "La clave directamente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "c1 XOR c2 = m1 XOR m2, because the keystream cancels out. That is why every message needs a fresh nonce.",
+            "es": "c1 XOR c2 = m1 XOR m2, porque el flujo de clave se cancela. Por eso cada mensaje necesita un nonce nuevo."
+          }
+        },
+        {
+          "question": {
+            "en": "In RSA, which number must stay secret?",
+            "es": "En RSA, ¿qué número debe mantenerse secreto?"
+          },
+          "options": {
+            "en": [
+              "n",
+              "e",
+              "d",
+              "The message length"
+            ],
+            "es": [
+              "n",
+              "e",
+              "d",
+              "La longitud del mensaje"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "(n, e) is the public key. d is the private exponent, and the primes p and q must also stay secret because they reveal d.",
+            "es": "(n, e) es la clave pública. d es el exponente privado, y los primos p y q también deben mantenerse secretos porque revelan d."
+          }
+        },
+        {
+          "question": {
+            "en": "What does Diffie-Hellman key exchange achieve?",
+            "es": "¿Qué logra el intercambio de claves Diffie-Hellman?"
+          },
+          "options": {
+            "en": [
+              "It signs messages",
+              "Two parties agree on a shared secret while an eavesdropper sees only public values",
+              "It hashes passwords",
+              "It replaces certificates"
+            ],
+            "es": [
+              "Firma mensajes",
+              "Dos partes acuerdan un secreto compartido mientras un espía solo ve valores públicos",
+              "Calcula el hash de contraseñas",
+              "Reemplaza a los certificados"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each side combines its private number with the other's public value and both reach the same key. On its own it does not prove who the other side is; certificates do that.",
+            "es": "Cada lado combina su número privado con el valor público del otro y ambos llegan a la misma clave. Por sí solo no demuestra quién es el otro lado; eso lo hacen los certificados."
+          }
         }
       ]
     },
     "sec-attacks": {
-      "minutes": 90,
+      "minutes": 105,
       "prerequisites": [
         "sec-crypto"
       ],
@@ -32323,25 +32517,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: list five warning signs in a suspicious email you invent (sender, urgency, link, attachment, request).",
           "Core: write `real_domain(url)` that returns the registrable domain of a link and flag ones that do not match a list of trusted sites.",
           "Core: take the vulnerable login from the SQL injection example, attack it with `' OR 1=1 --`, then fix it with a parameterized query and show the attack fails.",
-          "Stretch: add per-IP rate limiting to the brute-force example so one address cannot try more than 5 passwords a minute across all accounts."
+          "Stretch: add per-IP rate limiting to the brute-force example so one address cannot try more than 5 passwords a minute across all accounts.",
+          "Core: add a stored XSS test to the cross-site scripting example: save three comments in a list, render the page twice (unsafe and safe), and count how many `<script` tags each version contains."
         ],
         "es": [
           "Calentamiento: lista cinco señales de alerta en un correo sospechoso que inventes (remitente, urgencia, enlace, adjunto, petición).",
           "Núcleo: escribe `real_domain(url)` que devuelva el dominio registrable de un enlace y marque los que no coinciden con una lista de sitios de confianza.",
           "Núcleo: toma el inicio de sesión vulnerable del ejemplo de inyección SQL, atácalo con `' OR 1=1 --` y luego arréglalo con una consulta parametrizada y muestra que el ataque falla.",
-          "Extensión: agrega un límite por IP al ejemplo de fuerza bruta para que una dirección no pueda probar más de 5 contraseñas por minuto entre todas las cuentas."
+          "Extensión: agrega un límite por IP al ejemplo de fuerza bruta para que una dirección no pueda probar más de 5 contraseñas por minuto entre todas las cuentas.",
+          "Núcleo: agrega una prueba de XSS almacenado al ejemplo de cross-site scripting: guarda tres comentarios en una lista, muestra la página dos veces (insegura y segura) y cuenta cuántas etiquetas `<script` contiene cada versión."
         ]
       },
       "selfCheck": {
         "en": [
           "In `https://paypal.com.secure-login.net/account`, which company controls the site?",
           "Why does a parameterized query stop SQL injection even if the input contains quotes and SQL keywords?",
-          "What is the difference between brute force and credential stuffing, and which defense helps against both?"
+          "What is the difference between brute force and credential stuffing, and which defense helps against both?",
+          "Why is a successful phishing email so dangerous even for a company with strong firewalls and patched servers?"
         ],
         "es": [
           "En `https://paypal.com.secure-login.net/account`, ¿qué empresa controla el sitio?",
           "¿Por qué una consulta parametrizada detiene la inyección SQL aunque la entrada tenga comillas y palabras clave de SQL?",
-          "¿Cuál es la diferencia entre fuerza bruta y relleno de credenciales, y qué defensa ayuda contra ambos?"
+          "¿Cuál es la diferencia entre fuerza bruta y relleno de credenciales, y qué defensa ayuda contra ambos?",
+          "¿Por qué un correo de phishing exitoso es tan peligroso incluso para una empresa con firewalls fuertes y servidores actualizados?"
         ]
       },
       "definitions": [
@@ -32417,6 +32615,13 @@ window.COURSE_CURRICULUM = {
             "es": "CISA: reconocer y reportar phishing"
           },
           "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+        },
+        {
+          "label": {
+            "en": "PortSwigger Web Security Academy: SQL injection (free labs)",
+            "es": "PortSwigger Web Security Academy: inyección SQL (laboratorios gratuitos)"
+          },
+          "url": "https://portswigger.net/web-security/sql-injection"
         }
       ],
       "quiz": [
@@ -32544,11 +32749,86 @@ window.COURSE_CURRICULUM = {
             "en": "Billions of guesses become a handful per minute, which makes online guessing hopeless for strong passwords.",
             "es": "Miles de millones de intentos se vuelven unos pocos por minuto, lo que hace inútil adivinar en línea contraseñas fuertes."
           }
+        },
+        {
+          "question": {
+            "en": "What makes credential stuffing work?",
+            "es": "¿Qué hace que funcione el relleno de credenciales?"
+          },
+          "options": {
+            "en": [
+              "Weak encryption on HTTPS",
+              "People reusing the same email and password on many sites",
+              "Open Wi-Fi",
+              "Old browsers"
+            ],
+            "es": [
+              "Un cifrado débil en HTTPS",
+              "Que la gente reutiliza el mismo correo y contraseña en muchos sitios",
+              "El Wi-Fi abierto",
+              "Los navegadores viejos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Attackers take pairs leaked from one breach and try them everywhere. Unique passwords and MFA defeat it; rate limiting slows it.",
+            "es": "Los atacantes toman pares filtrados de una brecha y los prueban en todas partes. Las contraseñas únicas y el MFA lo derrotan; limitar intentos lo frena."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does changing one byte of a malware file defeat a hash-based antivirus signature?",
+            "es": "¿Por qué cambiar un byte de un archivo malicioso derrota una firma de antivirus basada en hash?"
+          },
+          "options": {
+            "en": [
+              "Antivirus ignores small files",
+              "Any change gives a completely different hash, so it no longer matches the known-bad list",
+              "The file becomes encrypted",
+              "Hashes only cover the file name"
+            ],
+            "es": [
+              "El antivirus ignora archivos pequeños",
+              "Cualquier cambio da un hash completamente distinto, así que ya no coincide con la lista de archivos malos conocidos",
+              "El archivo queda cifrado",
+              "Los hashes solo cubren el nombre del archivo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "That is why modern tools add pattern and behavior detection, which look at what the file contains or does, not its exact bytes.",
+            "es": "Por eso las herramientas modernas agregan detección por patrones y por comportamiento, que miran lo que el archivo contiene o hace, no sus bytes exactos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which input is the classic SQL injection that turns a WHERE clause into \"always true\"?",
+            "es": "¿Qué entrada es la inyección SQL clásica que convierte una cláusula WHERE en \"siempre verdadera\"?"
+          },
+          "options": {
+            "en": [
+              "`ana`",
+              "`' OR '1'='1`",
+              "`<script>`",
+              "`../../etc`"
+            ],
+            "es": [
+              "`ana`",
+              "`' OR '1'='1`",
+              "`<script>`",
+              "`../../etc`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The quote closes the string and `OR '1'='1'` is true for every row. A parameterized query treats the whole input as a plain value.",
+            "es": "La comilla cierra el texto y `OR '1'='1'` es verdadero para cada fila. Una consulta parametrizada trata toda la entrada como un valor simple."
+          }
         }
       ]
     },
     "sec-defense": {
-      "minutes": 80,
+      "minutes": 100,
       "prerequisites": [
         "sec-attacks"
       ],
@@ -32615,25 +32895,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: list every account on your phone or computer that has admin rights and decide which really need them.",
           "Core: write `validate_signup(form)` that checks a username (3–20 letters, digits or underscores), an email and an age (13–120), returning a list of errors.",
           "Core: write a script that copies a folder to a backup folder, records a SHA-256 checksum for every file, and later reports any file whose checksum changed.",
-          "Stretch: take a list of user records and produce an analytics export with names removed, emails replaced by keyed hashes and ages grouped into ranges."
+          "Stretch: take a list of user records and produce an analytics export with names removed, emails replaced by keyed hashes and ages grouped into ranges.",
+          "Core: extend the updates example so it reads the advisories from a JSON string and also reports how many days each vulnerable package has been out of date, given a fixed \"today\" date."
         ],
         "es": [
           "Calentamiento: lista cada cuenta de tu teléfono o computadora que tenga permisos de administrador y decide cuáles los necesitan de verdad.",
           "Núcleo: escribe `validate_signup(formulario)` que compruebe un usuario (3–20 letras, dígitos o guiones bajos), un correo y una edad (13–120), devolviendo una lista de errores.",
           "Núcleo: escribe un script que copie una carpeta a una carpeta de respaldo, registre una suma SHA-256 de cada archivo y después informe cualquier archivo cuya suma haya cambiado.",
-          "Extensión: toma una lista de registros de usuarios y produce una exportación para análisis sin nombres, con los correos reemplazados por hashes con clave y las edades agrupadas en rangos."
+          "Extensión: toma una lista de registros de usuarios y produce una exportación para análisis sin nombres, con los correos reemplazados por hashes con clave y las edades agrupadas en rangos.",
+          "Núcleo: amplía el ejemplo de actualizaciones para que lea los avisos desde un texto JSON y además informe cuántos días lleva desactualizado cada paquete vulnerable, dada una fecha fija de \"hoy\"."
         ]
       },
       "selfCheck": {
         "en": [
           "A web app's database account can drop tables. Why is that a problem, and what should it be allowed to do?",
           "Why is an allow-list usually safer than a deny-list for validating input?",
-          "What is the 3-2-1 backup rule, and why should one copy be offline?"
+          "What is the 3-2-1 backup rule, and why should one copy be offline?",
+          "Why should you test restoring a backup, not just making one?"
         ],
         "es": [
           "La cuenta de base de datos de una app web puede borrar tablas. ¿Por qué es un problema, y qué debería poder hacer?",
           "¿Por qué una lista de permitidos suele ser más segura que una lista de prohibidos para validar datos?",
-          "¿Qué es la regla de respaldo 3-2-1, y por qué una copia debe estar fuera de línea?"
+          "¿Qué es la regla de respaldo 3-2-1, y por qué una copia debe estar fuera de línea?",
+          "¿Por qué hay que probar restaurar un respaldo, y no solo hacerlo?"
         ]
       },
       "definitions": [
@@ -32709,6 +32993,13 @@ window.COURSE_CURRICULUM = {
             "es": "Marco de ciberseguridad del NIST"
           },
           "url": "https://www.nist.gov/cyberframework"
+        },
+        {
+          "label": {
+            "en": "CISA: Secure by Design",
+            "es": "CISA: seguro desde el diseño"
+          },
+          "url": "https://www.cisa.gov/securebydesign"
         }
       ],
       "quiz": [
@@ -32835,6 +33126,1612 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Data you never collect cannot leak. It is one of the core principles of privacy laws like the GDPR.",
             "es": "Los datos que nunca recopilas no se pueden filtrar. Es uno de los principios centrales de leyes de privacidad como el RGPD."
+          }
+        },
+        {
+          "question": {
+            "en": "A support agent's account only needs to read tickets. Under least privilege, what should happen when it tries to delete a user?",
+            "es": "La cuenta de un agente de soporte solo necesita leer tickets. Con mínimo privilegio, ¿qué debe pasar cuando intenta borrar un usuario?"
+          },
+          "options": {
+            "en": [
+              "It succeeds but is logged",
+              "It is denied, because the role does not include that permission",
+              "It asks for a password",
+              "It succeeds on weekends"
+            ],
+            "es": [
+              "Funciona pero queda registrado",
+              "Se niega, porque el rol no incluye ese permiso",
+              "Pide una contraseña",
+              "Funciona los fines de semana"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Least privilege means an account can do only what its job needs, so a stolen support login cannot delete users.",
+            "es": "Mínimo privilegio significa que una cuenta solo puede hacer lo que necesita su trabajo, así que un acceso de soporte robado no puede borrar usuarios."
+          }
+        },
+        {
+          "question": {
+            "en": "As plain text, \"1.10.0\" < \"1.9.2\" is True. Why does that matter for security?",
+            "es": "Como texto, \"1.10.0\" < \"1.9.2\" es True. ¿Por qué importa eso para la seguridad?"
+          },
+          "options": {
+            "en": [
+              "It does not matter",
+              "A scanner comparing versions as text can wrongly call a patched version vulnerable, or a vulnerable one patched",
+              "Version numbers are secret",
+              "It slows the computer"
+            ],
+            "es": [
+              "No importa",
+              "Un escáner que compara versiones como texto puede llamar vulnerable a una versión corregida, o corregida a una vulnerable",
+              "Los números de versión son secretos",
+              "Hace más lenta la computadora"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Versions must be compared as numbers per part: (1, 10, 0) > (1, 9, 2). Text comparison goes character by character.",
+            "es": "Las versiones se deben comparar como números por partes: (1, 10, 0) > (1, 9, 2). La comparación de texto va carácter por carácter."
+          }
+        },
+        {
+          "question": {
+            "en": "What makes a pseudonym made with HMAC and a secret key better than a plain SHA-256 of an email?",
+            "es": "¿Qué hace que un seudónimo hecho con HMAC y una clave secreta sea mejor que un SHA-256 simple de un correo?"
+          },
+          "options": {
+            "en": [
+              "It is shorter",
+              "Without the key, nobody can hash a list of known emails to re-identify people",
+              "It can be reversed",
+              "It is faster"
+            ],
+            "es": [
+              "Es más corto",
+              "Sin la clave, nadie puede calcular el hash de una lista de correos conocidos para volver a identificar a las personas",
+              "Se puede revertir",
+              "Es más rápido"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Emails are guessable, so a plain hash can be matched against a list. The HMAC key, kept in a secret store, blocks that.",
+            "es": "Los correos se pueden adivinar, así que un hash simple se puede comparar contra una lista. La clave del HMAC, guardada en un almacén secreto, lo impide."
+          }
+        }
+      ]
+    },
+    "sec-web-security": {
+      "minutes": 110,
+      "prerequisites": [
+        "sec-attacks",
+        "sec-defense"
+      ],
+      "whyItMatters": {
+        "en": "How Attacks Work showed SQL injection and XSS in their simplest form. Real applications fail in more places: a file download that accepts `../`, a \"ping this server\" feature that hands input to a shell, a link that lets `javascript:` through, a bank form any other site can submit for you, an invoice page that never checks whose invoice it is. The OWASP Top 10 is the industry's shared list of these risks, and broken access control has sat at number one in the most recent editions. Every example in this module shows the vulnerable version next to the fixed one, so you learn to spot the pattern in code reviews and to write the safe version by default. This is the security knowledge employers expect from any web or backend developer.",
+        "es": "Cómo funcionan los ataques mostró la inyección SQL y el XSS en su forma más simple. Las aplicaciones reales fallan en más lugares: una descarga de archivos que acepta `../`, una función de \"hacer ping a este servidor\" que le pasa la entrada a una shell, un enlace que deja pasar `javascript:`, un formulario del banco que cualquier otro sitio puede enviar por ti, una página de facturas que nunca revisa de quién es la factura. El OWASP Top 10 es la lista compartida de la industria con estos riesgos, y el control de acceso roto ha estado en el primer lugar en las ediciones más recientes. Cada ejemplo de este módulo muestra la versión vulnerable junto a la corregida, para que aprendas a reconocer el patrón en una revisión de código y a escribir la versión segura por costumbre. Es el conocimiento de seguridad que las empresas esperan de cualquier desarrollador web o backend."
+      },
+      "objectives": {
+        "en": [
+          "Use the OWASP Top 10 categories to classify security findings and rank them by likelihood and impact.",
+          "Recognize command injection and path traversal, and fix them with argument lists, allow-list validation and resolved-path checks.",
+          "Choose the right output encoding for HTML text, attributes, URLs and JavaScript, and explain what a Content Security Policy adds.",
+          "Explain how cross-site request forgery works and defend against it with CSRF tokens and SameSite cookies.",
+          "Find broken access control such as IDOR and fix it with server-side ownership and role checks that deny by default."
+        ],
+        "es": [
+          "Usar las categorías del OWASP Top 10 para clasificar hallazgos de seguridad y ordenarlos por probabilidad e impacto.",
+          "Reconocer la inyección de comandos y el recorrido de directorios, y corregirlos con listas de argumentos, validación con lista permitida y revisión de la ruta resuelta.",
+          "Elegir la codificación de salida correcta para texto HTML, atributos, URL y JavaScript, y explicar qué agrega una Content Security Policy.",
+          "Explicar cómo funciona la falsificación de peticiones entre sitios y defenderse con tokens CSRF y cookies SameSite.",
+          "Encontrar control de acceso roto como el IDOR y corregirlo con revisiones de propiedad y de rol en el servidor que niegan por defecto."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "SQL injection, XSS and input validation (How Attacks Work; Staying Safe and Building Safely)",
+          "HTTP requests, cookies and HTML forms at a basic level (Web Basics helps)",
+          "Python functions, dictionaries and string formatting"
+        ],
+        "es": [
+          "Inyección SQL, XSS y validación de entradas (Cómo funcionan los ataques; Mantenerse seguro y programar con seguridad)",
+          "Peticiones HTTP, cookies y formularios HTML a nivel básico (Web básica ayuda)",
+          "Funciones, diccionarios y formato de textos en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Injection always has the same root: data is pasted into something that will be interpreted (SQL, a shell, a file path). Keep data separate: parameters, argument lists, resolved-path checks.",
+          "Encode output for the exact context it lands in: HTML text, attribute, URL or script. A Content Security Policy is a second wall, not a replacement.",
+          "Browsers attach cookies to requests other sites trigger, so every state-changing request needs a CSRF token or SameSite cookies.",
+          "Authorization must be checked on the server for every request and every object: who is asking, and do they own this? Hiding a button is not a check.",
+          "Use the OWASP Top 10 to find and rank risks, then fix the highest likelihood-times-impact items first."
+        ],
+        "es": [
+          "La inyección siempre tiene la misma raíz: se pegan datos dentro de algo que se va a interpretar (SQL, una shell, una ruta de archivo). Mantén los datos aparte: parámetros, listas de argumentos, revisión de la ruta resuelta.",
+          "Codifica la salida para el contexto exacto donde aparece: texto HTML, atributo, URL o script. Una Content Security Policy es una segunda barrera, no un reemplazo.",
+          "Los navegadores adjuntan cookies a peticiones que provocan otros sitios, así que cada petición que cambia algo necesita un token CSRF o cookies SameSite.",
+          "La autorización se revisa en el servidor en cada petición y para cada objeto: ¿quién pregunta y es dueño de esto? Ocultar un botón no es una revisión.",
+          "Usa el OWASP Top 10 para encontrar y ordenar riesgos, y luego corrige primero lo de mayor probabilidad por impacto."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Blocking \"bad\" characters like `;` or `../` with a deny-list: attackers encode them in endless ways. Validate against what is allowed and check the final resolved value.",
+          "Using one escaping function everywhere: `html.escape` does not make a value safe inside a URL or a `<script>` block.",
+          "Protecting state changes with GET requests or relying on the Referer header alone: CSRF needs a token or SameSite cookies, and GET must never change data.",
+          "Checking that a user is logged in but not that the object belongs to them: changing `?id=1001` to `?id=1002` is the most common bug bounty finding."
+        ],
+        "es": [
+          "Bloquear caracteres \"malos\" como `;` o `../` con una lista de prohibidos: los atacantes los codifican de infinitas maneras. Valida contra lo permitido y revisa el valor final ya resuelto.",
+          "Usar una sola función de escape en todas partes: `html.escape` no hace seguro un valor dentro de una URL o de un bloque `<script>`.",
+          "Proteger cambios de estado con peticiones GET o confiar solo en el encabezado Referer: CSRF necesita un token o cookies SameSite, y GET nunca debe cambiar datos.",
+          "Revisar que el usuario inició sesión pero no que el objeto le pertenece: cambiar `?id=1001` por `?id=1002` es el hallazgo más común en los programas de recompensas por errores."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: add three findings of your own to the OWASP example (for example \"session id in the URL\") with rules that categorize them, and rerun the ranking.",
+          "Core: extend the path traversal example with `..%2f` style input: decode it with `urllib.parse.unquote` before resolving and show that the safe version still blocks it.",
+          "Core: add a fifth context to the XSS example, a value placed inside a CSS `style` attribute, and decide which characters must be blocked or encoded there.",
+          "Core: give the CSRF example a second state-changing form (change email) and make both forms share one token check function.",
+          "Stretch: rewrite the access control example so every route in a small app goes through one `authorize(user, action, resource)` function, and write tests that prove a customer can never reach another customer's invoice."
+        ],
+        "es": [
+          "Calentamiento: agrega tres hallazgos tuyos al ejemplo de OWASP (por ejemplo \"id de sesión en la URL\") con reglas que los clasifiquen, y vuelve a ordenar.",
+          "Núcleo: amplía el ejemplo de recorrido de directorios con entradas tipo `..%2f`: decodifícalas con `urllib.parse.unquote` antes de resolver la ruta y muestra que la versión segura las sigue bloqueando.",
+          "Núcleo: agrega un quinto contexto al ejemplo de XSS, un valor dentro de un atributo CSS `style`, y decide qué caracteres hay que bloquear o codificar ahí.",
+          "Núcleo: dale al ejemplo de CSRF un segundo formulario que cambie datos (cambiar el correo) y haz que ambos usen una sola función de revisión del token.",
+          "Extensión: reescribe el ejemplo de control de acceso para que cada ruta de una app pequeña pase por una función `authorize(user, action, resource)`, y escribe pruebas que demuestren que un cliente nunca puede llegar a la factura de otro cliente."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What do SQL injection, command injection and path traversal have in common, and what is the general fix?",
+          "Why is `html.escape` not enough for a value placed in `<a href=\"...\">`?",
+          "An attacker cannot read your bank cookie, yet a CSRF attack can still move your money. How?",
+          "Your app checks that the user is logged in before showing `/invoices/1002`. Why can that still be broken access control?"
+        ],
+        "es": [
+          "¿Qué tienen en común la inyección SQL, la inyección de comandos y el recorrido de directorios, y cuál es la corrección general?",
+          "¿Por qué `html.escape` no basta para un valor colocado en `<a href=\"...\">`?",
+          "Un atacante no puede leer tu cookie del banco y, aun así, un ataque CSRF puede mover tu dinero. ¿Cómo?",
+          "Tu app revisa que el usuario haya iniciado sesión antes de mostrar `/invoices/1002`. ¿Por qué eso todavía puede ser control de acceso roto?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "The OWASP Top 10",
+            "es": "El OWASP Top 10"
+          },
+          "definition": {
+            "en": "A regularly updated list, published by the Open Worldwide Application Security Project, of the ten most critical web application security risk categories, such as broken access control, cryptographic failures and injection. Teams use it as a shared vocabulary and a checklist for reviews and training.",
+            "es": "Una lista que se actualiza periódicamente, publicada por el Open Worldwide Application Security Project, con las diez categorías de riesgo más críticas para aplicaciones web, como control de acceso roto, fallas criptográficas e inyección. Los equipos la usan como vocabulario común y como lista de revisión y capacitación."
+          }
+        },
+        {
+          "term": {
+            "en": "Injection Beyond SQL",
+            "es": "Inyección más allá de SQL"
+          },
+          "definition": {
+            "en": "Any bug where untrusted input is pasted into something that gets interpreted: shell commands (command injection), file paths (path traversal), templates, LDAP or XML queries. The fix is to keep data separate from code: argument lists instead of shell strings, allow-list validation, and checking the final resolved path.",
+            "es": "Cualquier error en el que una entrada no confiable se pega dentro de algo que se interpreta: comandos de shell (inyección de comandos), rutas de archivos (recorrido de directorios), plantillas, consultas LDAP o XML. La corrección es separar los datos del código: listas de argumentos en vez de textos de shell, validación con lista permitida y revisar la ruta final resuelta."
+          }
+        },
+        {
+          "term": {
+            "en": "XSS and Output Encoding",
+            "es": "XSS y codificación de salida"
+          },
+          "definition": {
+            "en": "Output encoding converts characters that have special meaning in a context (`<` in HTML, `&` in a URL, `\"` in a JavaScript string) into a harmless form right before the data is written into the page. Each context needs its own encoder; a Content Security Policy header adds a second layer by refusing to run scripts the page did not explicitly allow.",
+            "es": "La codificación de salida convierte los caracteres que tienen un significado especial en un contexto (`<` en HTML, `&` en una URL, `\"` en un texto de JavaScript) en una forma inofensiva justo antes de escribir el dato en la página. Cada contexto necesita su propio codificador; el encabezado Content Security Policy agrega una segunda capa al negarse a ejecutar scripts que la página no permitió explícitamente."
+          }
+        },
+        {
+          "term": {
+            "en": "Cross-Site Request Forgery",
+            "es": "Falsificación de peticiones entre sitios"
+          },
+          "definition": {
+            "en": "CSRF tricks a logged-in user's browser into sending a state-changing request (a transfer, a password change) to a site that trusts the user's cookies. Defenses are a secret per-session token that other sites cannot read and must include, and SameSite cookies that the browser does not send on cross-site requests.",
+            "es": "CSRF engaña al navegador de un usuario con sesión iniciada para que envíe una petición que cambia algo (una transferencia, un cambio de contraseña) a un sitio que confía en sus cookies. Las defensas son un token secreto por sesión que otros sitios no pueden leer y deben incluir, y cookies SameSite que el navegador no envía en peticiones entre sitios."
+          }
+        },
+        {
+          "term": {
+            "en": "Broken Access Control",
+            "es": "Control de acceso roto"
+          },
+          "definition": {
+            "en": "Failing to enforce what each user may do or see, for example reading another user's record by changing an id in the URL (insecure direct object reference, IDOR) or calling an admin function as a normal user. Access must be checked on the server for every request, denying by default.",
+            "es": "No hacer cumplir lo que cada usuario puede hacer o ver, por ejemplo leer el registro de otro usuario cambiando un id en la URL (referencia directa insegura a objetos, IDOR) o llamar a una función de administrador como usuario normal. El acceso se debe revisar en el servidor en cada petición, negando por defecto."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OWASP Top 10:2021, the full list with examples",
+            "es": "OWASP Top 10:2021, la lista completa con ejemplos"
+          },
+          "url": "https://owasp.org/Top10/"
+        },
+        {
+          "label": {
+            "en": "OWASP Cross Site Scripting Prevention Cheat Sheet",
+            "es": "OWASP: guía para prevenir el cross-site scripting"
+          },
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+        },
+        {
+          "label": {
+            "en": "OWASP Cross-Site Request Forgery Prevention Cheat Sheet",
+            "es": "OWASP: guía para prevenir la falsificación de peticiones entre sitios"
+          },
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+        },
+        {
+          "label": {
+            "en": "PortSwigger Web Security Academy: access control (free labs)",
+            "es": "PortSwigger Web Security Academy: control de acceso (laboratorios gratuitos)"
+          },
+          "url": "https://portswigger.net/web-security/access-control"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which category has been number one in the most recent OWASP Top 10 lists?",
+            "es": "¿Qué categoría ha estado en el primer lugar de las listas más recientes del OWASP Top 10?"
+          },
+          "options": {
+            "en": [
+              "Injection",
+              "Broken access control",
+              "Cryptographic failures",
+              "Security misconfiguration"
+            ],
+            "es": [
+              "Inyección",
+              "Control de acceso roto",
+              "Fallas criptográficas",
+              "Configuración de seguridad incorrecta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Broken access control moved to the top in the 2021 edition: testers found some form of it in almost every application they examined.",
+            "es": "El control de acceso roto subió al primer lugar en la edición 2021: los evaluadores encontraron alguna forma de él en casi todas las aplicaciones que examinaron."
+          }
+        },
+        {
+          "question": {
+            "en": "A server runs `ping -c 1 ` + host through a shell. What input runs a second command?",
+            "es": "Un servidor ejecuta `ping -c 1 ` + host a través de una shell. ¿Qué entrada ejecuta un segundo comando?"
+          },
+          "options": {
+            "en": [
+              "`8.8.8.8`",
+              "`8.8.8.8; cat /etc/passwd`",
+              "`localhost`",
+              "`ping`"
+            ],
+            "es": [
+              "`8.8.8.8`",
+              "`8.8.8.8; cat /etc/passwd`",
+              "`localhost`",
+              "`ping`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The shell treats `;` as the end of one command and the start of another. Passing an argument list without a shell, after validating the IP address, removes the problem.",
+            "es": "La shell trata `;` como el final de un comando y el inicio de otro. Pasar una lista de argumentos sin shell, después de validar la dirección IP, elimina el problema."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the safest way to serve a user-chosen file from an uploads folder?",
+            "es": "¿Cuál es la forma más segura de entregar un archivo elegido por el usuario desde una carpeta de subidas?"
+          },
+          "options": {
+            "en": [
+              "Remove every `../` from the name",
+              "Resolve the full path and check it is still inside the uploads folder",
+              "Only allow names shorter than 20 characters",
+              "Use HTTPS"
+            ],
+            "es": [
+              "Quitar cada `../` del nombre",
+              "Resolver la ruta completa y revisar que siga dentro de la carpeta de subidas",
+              "Permitir solo nombres de menos de 20 caracteres",
+              "Usar HTTPS"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Stripping `../` can be bypassed (`....//`, encoded forms, absolute paths). Checking the final resolved path catches every variation.",
+            "es": "Quitar `../` se puede evadir (`....//`, formas codificadas, rutas absolutas). Revisar la ruta final resuelta atrapa todas las variantes."
+          }
+        },
+        {
+          "question": {
+            "en": "Which encoder fits a value placed in a URL query string, like `/search?q=VALUE`?",
+            "es": "¿Qué codificador corresponde a un valor colocado en la consulta de una URL, como `/search?q=VALOR`?"
+          },
+          "options": {
+            "en": [
+              "`html.escape`",
+              "`urllib.parse.quote(value, safe=\"\")`",
+              "`json.dumps`",
+              "None, browsers handle it"
+            ],
+            "es": [
+              "`html.escape`",
+              "`urllib.parse.quote(value, safe=\"\")`",
+              "`json.dumps`",
+              "Ninguno, el navegador se encarga"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Percent-encoding turns `&`, `=`, spaces and quotes into `%26`, `%3D`, `%20` and `%22`, so the value cannot add parameters or break out of the attribute.",
+            "es": "La codificación porcentual convierte `&`, `=`, espacios y comillas en `%26`, `%3D`, `%20` y `%22`, así que el valor no puede agregar parámetros ni salirse del atributo."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a CSRF attack work even though the attacker never sees your cookie?",
+            "es": "¿Por qué funciona un ataque CSRF aunque el atacante nunca ve tu cookie?"
+          },
+          "options": {
+            "en": [
+              "The attacker guesses it",
+              "The browser attaches the cookie automatically to the forged request",
+              "Cookies are sent in the URL",
+              "HTTPS leaks it"
+            ],
+            "es": [
+              "El atacante la adivina",
+              "El navegador adjunta la cookie automáticamente a la petición falsificada",
+              "Las cookies se envían en la URL",
+              "HTTPS la filtra"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Cookies are attached by the browser to every request to that site, whichever page started it. CSRF tokens and SameSite cookies break that assumption.",
+            "es": "El navegador adjunta las cookies a cada petición a ese sitio, sin importar qué página la inició. Los tokens CSRF y las cookies SameSite rompen esa suposición."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `SameSite=Lax` on a session cookie do?",
+            "es": "¿Qué hace `SameSite=Lax` en una cookie de sesión?"
+          },
+          "options": {
+            "en": [
+              "Encrypts the cookie",
+              "Stops the browser from sending it on cross-site POST requests",
+              "Makes it expire faster",
+              "Hides it from the server"
+            ],
+            "es": [
+              "Cifra la cookie",
+              "Evita que el navegador la envíe en peticiones POST entre sitios",
+              "Hace que venza más rápido",
+              "La oculta del servidor"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With Lax, the cookie still goes along when you click a normal link to the site, but not on forms or scripts that another site submits.",
+            "es": "Con Lax, la cookie se sigue enviando cuando haces clic en un enlace normal al sitio, pero no en formularios o scripts que envía otro sitio."
+          }
+        },
+        {
+          "question": {
+            "en": "Ana changes `/invoices/1001` to `/invoices/1002` and sees Ben's invoice. What should the server do?",
+            "es": "Ana cambia `/invoices/1001` por `/invoices/1002` y ve la factura de Ben. ¿Qué debería hacer el servidor?"
+          },
+          "options": {
+            "en": [
+              "Use random-looking ids and nothing else",
+              "Check on every request that the invoice belongs to the logged-in user",
+              "Hide the id from the URL bar with JavaScript",
+              "Ask Ana to log in again"
+            ],
+            "es": [
+              "Usar ids que parezcan aleatorios y nada más",
+              "Revisar en cada petición que la factura pertenezca al usuario con sesión iniciada",
+              "Ocultar el id de la barra de direcciones con JavaScript",
+              "Pedirle a Ana que vuelva a iniciar sesión"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Unguessable ids only make the bug harder to find. The real fix is an ownership check on the server, answering 404 (or 403) when the object is not yours.",
+            "es": "Los ids difíciles de adivinar solo hacen el error más difícil de encontrar. La corrección real es una revisión de propiedad en el servidor que responda 404 (o 403) cuando el objeto no es tuyo."
+          }
+        },
+        {
+          "question": {
+            "en": "Which Content-Security-Policy stops an injected inline `<script>` from running?",
+            "es": "¿Qué Content-Security-Policy impide que se ejecute un `<script>` en línea inyectado?"
+          },
+          "options": {
+            "en": [
+              "No header at all",
+              "`script-src 'self' 'unsafe-inline'`",
+              "`default-src 'self'`",
+              "`script-src *`"
+            ],
+            "es": [
+              "Ningún encabezado",
+              "`script-src 'self' 'unsafe-inline'`",
+              "`default-src 'self'`",
+              "`script-src *`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Inline scripts only run when the policy explicitly allows them with `'unsafe-inline'` (or a nonce or hash). `default-src 'self'` allows only script files from the site itself.",
+            "es": "Los scripts en línea solo se ejecutan cuando la política los permite explícitamente con `'unsafe-inline'` (o un nonce o hash). `default-src 'self'` permite solo archivos de script del propio sitio."
+          }
+        }
+      ]
+    },
+    "sec-identity-access": {
+      "minutes": 115,
+      "prerequisites": [
+        "sec-passwords",
+        "sec-web-security"
+      ],
+      "whyItMatters": {
+        "en": "Passwords and Authentication covered how to store a password. But a password check is only the first second of a login. After it, the app must decide whether to ask for a second factor, remember who you are on every later request, decide what you are allowed to do, and maybe let you \"Sign in with Google\" without ever seeing your Google password. Each step has well-known failure modes: session ids that never expire, tokens anyone can edit, authenticator codes that can be replayed, OAuth redirects that send codes to an attacker. Almost every app you build will have a login, and identity bugs are among the most damaging and most frequently exploited, so this module builds each piece by hand, small enough to read in one sitting.",
+        "es": "Contraseñas y autenticación explicó cómo guardar una contraseña. Pero revisar la contraseña es solo el primer segundo de un inicio de sesión. Después, la app debe decidir si pide un segundo factor, recordar quién eres en cada petición siguiente, decidir qué puedes hacer y tal vez dejarte \"Iniciar sesión con Google\" sin ver nunca tu contraseña de Google. Cada paso tiene fallas bien conocidas: ids de sesión que nunca vencen, tokens que cualquiera puede editar, códigos del autenticador que se pueden repetir, redirecciones de OAuth que mandan códigos a un atacante. Casi todas las apps que construyas tendrán inicio de sesión, y los errores de identidad están entre los más dañinos y más explotados, así que este módulo construye cada pieza a mano, lo bastante pequeña para leerla de una sentada."
+      },
+      "objectives": {
+        "en": [
+          "Separate authentication from authorization in code and return 401 or 403 correctly.",
+          "Set up TOTP from an otpauth URI, verify codes with clock drift and replay protection, and handle single-use backup codes.",
+          "Manage server-side sessions with random ids, safe cookie flags, rotation on login, idle and absolute timeouts and real logout.",
+          "Build and verify an HS256 JSON Web Token, and reject tampered, expired and `alg: none` tokens.",
+          "Trace the OAuth 2.0 authorization code flow and explain what state, exact redirect URIs, scopes and PKCE protect against."
+        ],
+        "es": [
+          "Separar la autenticación de la autorización en el código y devolver 401 o 403 correctamente.",
+          "Configurar TOTP desde una URI otpauth, verificar códigos con desfase de reloj y protección contra repeticiones, y manejar códigos de respaldo de un solo uso.",
+          "Manejar sesiones del lado del servidor con ids aleatorios, banderas de cookie seguras, rotación al iniciar sesión, expiración por inactividad y absoluta, y un cierre de sesión real.",
+          "Construir y verificar un JSON Web Token HS256, y rechazar tokens alterados, vencidos y con `alg: none`.",
+          "Seguir el flujo de código de autorización de OAuth 2.0 y explicar contra qué protegen state, las URI de redirección exactas, los scopes y PKCE."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Password hashing, salts and TOTP basics (Passwords and Authentication)",
+          "Cookies, CSRF and access control (Web Application Security)",
+          "Python dictionaries, base64 and the hmac module"
+        ],
+        "es": [
+          "Hash de contraseñas, sal y nociones de TOTP (Contraseñas y autenticación)",
+          "Cookies, CSRF y control de acceso (Seguridad de aplicaciones web)",
+          "Diccionarios de Python, base64 y el módulo hmac"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Authentication proves who you are (fail: 401); authorization decides what you may do (fail: 403). Check both on every request.",
+          "TOTP is HMAC over the current 30-second step; accept a small drift window, refuse codes already used, and store backup codes hashed.",
+          "A session id is a long random secret in an `HttpOnly; Secure; SameSite` cookie; rotate it at login, expire it, and delete it on the server at logout.",
+          "A JWT is signed, not encrypted: anyone can read it. Verify the signature with a fixed algorithm and check `exp` before trusting any claim.",
+          "OAuth lets an app act for you without your password; the redirect URI must match exactly, `state` stops CSRF, and PKCE makes a stolen code useless."
+        ],
+        "es": [
+          "La autenticación demuestra quién eres (si falla: 401); la autorización decide qué puedes hacer (si falla: 403). Revisa ambas en cada petición.",
+          "TOTP es un HMAC sobre el paso actual de 30 segundos; acepta un pequeño margen de desfase, rechaza códigos ya usados y guarda los códigos de respaldo con hash.",
+          "Un id de sesión es un secreto largo y aleatorio en una cookie `HttpOnly; Secure; SameSite`; cámbialo al iniciar sesión, haz que venza y bórralo en el servidor al cerrar sesión.",
+          "Un JWT está firmado, no cifrado: cualquiera puede leerlo. Verifica la firma con un algoritmo fijo y revisa `exp` antes de confiar en cualquier dato.",
+          "OAuth deja que una app actúe por ti sin tu contraseña; la URI de redirección debe coincidir exactamente, `state` frena el CSRF y PKCE hace inútil un código robado."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Keeping the same session id from before login to after login, which lets an attacker who planted that id ride the new session (session fixation).",
+          "Putting secrets or personal data in a JWT payload because it \"looks encrypted\": base64url is an encoding anyone can reverse.",
+          "Letting the token header choose the algorithm, so `alg: none` or a swapped algorithm is accepted without a real signature.",
+          "Logging out by only deleting the cookie in the browser while the session stays valid on the server."
+        ],
+        "es": [
+          "Mantener el mismo id de sesión de antes del inicio de sesión a después, lo que deja que un atacante que plantó ese id use la nueva sesión (fijación de sesión).",
+          "Poner secretos o datos personales en el contenido de un JWT porque \"parece cifrado\": base64url es una codificación que cualquiera puede revertir.",
+          "Dejar que el encabezado del token elija el algoritmo, de modo que se acepte `alg: none` o un algoritmo cambiado sin una firma real.",
+          "Cerrar sesión borrando solo la cookie en el navegador mientras la sesión sigue siendo válida en el servidor."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: add a `librarian` role to the authentication example with a new permission and show one 200 and one 403 for it.",
+          "Core: give the MFA example a rule that locks the second step after 5 wrong codes, and show that even the right code is then refused until an unlock.",
+          "Core: add a `logout_everywhere(user)` function to the sessions example that deletes every session that belongs to one user, as after a password change.",
+          "Core: extend the JWT example with an `aud` (audience) claim and reject tokens issued for a different app.",
+          "Stretch: in the OAuth example, add a refresh token that can be exchanged once for a new access token and is then invalidated (refresh token rotation)."
+        ],
+        "es": [
+          "Calentamiento: agrega un rol `librarian` al ejemplo de autenticación con un permiso nuevo y muestra un 200 y un 403 para él.",
+          "Núcleo: dale al ejemplo de MFA una regla que bloquee el segundo paso después de 5 códigos incorrectos, y muestra que entonces incluso el código correcto se rechaza hasta un desbloqueo.",
+          "Núcleo: agrega al ejemplo de sesiones una función `logout_everywhere(user)` que borre todas las sesiones de un usuario, como después de un cambio de contraseña.",
+          "Núcleo: amplía el ejemplo de JWT con un dato `aud` (audiencia) y rechaza los tokens emitidos para otra app.",
+          "Extensión: en el ejemplo de OAuth, agrega un token de actualización que se pueda canjear una sola vez por un token de acceso nuevo y luego quede invalidado (rotación de tokens de actualización)."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A logged-in student opens the teacher's grading page. Should the server answer 401 or 403, and why?",
+          "Why does a TOTP server remember the last time step each user's code came from?",
+          "What does the `HttpOnly` flag protect a session cookie from, and what does it not protect against?",
+          "An attacker steals an OAuth authorization code from a redirect. Why can't they exchange it for a token when the app uses PKCE?"
+        ],
+        "es": [
+          "Un estudiante con sesión iniciada abre la página de calificaciones del profesor. ¿El servidor debe responder 401 o 403, y por qué?",
+          "¿Por qué un servidor de TOTP recuerda el último paso de tiempo del que vino el código de cada usuario?",
+          "¿De qué protege la bandera `HttpOnly` a una cookie de sesión, y contra qué no protege?",
+          "Un atacante roba un código de autorización de OAuth de una redirección. ¿Por qué no puede canjearlo por un token cuando la app usa PKCE?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Authentication vs Authorization",
+            "es": "Autenticación frente a autorización"
+          },
+          "definition": {
+            "en": "Authentication (authn) verifies identity, for example with a password and a second factor; a request with no valid identity gets HTTP 401 Unauthorized. Authorization (authz) decides what an identified user may do, often through roles and permissions; a known user asking for something not allowed gets 403 Forbidden.",
+            "es": "La autenticación (authn) verifica la identidad, por ejemplo con una contraseña y un segundo factor; una petición sin identidad válida recibe HTTP 401 Unauthorized. La autorización (authz) decide qué puede hacer un usuario identificado, a menudo mediante roles y permisos; un usuario conocido que pide algo no permitido recibe 403 Forbidden."
+          }
+        },
+        {
+          "term": {
+            "en": "MFA in Practice",
+            "es": "MFA en la práctica"
+          },
+          "definition": {
+            "en": "Deploying multi-factor authentication well: sharing a TOTP secret through an `otpauth://` QR code, accepting codes within a small clock-drift window, refusing a code that was already used, offering single-use backup codes stored as hashes, and preferring phishing-resistant passkeys or security keys where possible.",
+            "es": "Implementar bien la autenticación multifactor: compartir un secreto TOTP mediante un código QR `otpauth://`, aceptar códigos dentro de un pequeño margen de desfase del reloj, rechazar un código ya usado, ofrecer códigos de respaldo de un solo uso guardados como hash y preferir llaves de acceso (passkeys) o llaves de seguridad resistentes al phishing cuando sea posible."
+          }
+        },
+        {
+          "term": {
+            "en": "Sessions and Cookies",
+            "es": "Sesiones y cookies"
+          },
+          "definition": {
+            "en": "After login the server creates a session record and gives the browser a long random session id in a cookie. Flags limit the cookie: `HttpOnly` hides it from JavaScript, `Secure` sends it only over HTTPS, and `SameSite` keeps it off cross-site requests. Sessions must be rotated at login, expire, and be deleted at logout.",
+            "es": "Después del inicio de sesión, el servidor crea un registro de sesión y le da al navegador un id de sesión largo y aleatorio en una cookie. Las banderas limitan la cookie: `HttpOnly` la oculta de JavaScript, `Secure` la envía solo por HTTPS y `SameSite` la deja fuera de las peticiones entre sitios. Las sesiones deben cambiarse al iniciar sesión, vencer y borrarse al cerrar sesión."
+          }
+        },
+        {
+          "term": {
+            "en": "Tokens and JWTs",
+            "es": "Tokens y JWT"
+          },
+          "definition": {
+            "en": "A JSON Web Token is `header.payload.signature`, each part base64url-encoded. The payload holds claims such as `sub` (who), `exp` (expiry) and roles; the signature (for HS256, an HMAC with a server key) lets the server detect any change. JWTs are readable by anyone, so they must not carry secrets.",
+            "es": "Un JSON Web Token es `encabezado.contenido.firma`, cada parte codificada en base64url. El contenido guarda datos (claims) como `sub` (quién), `exp` (vencimiento) y roles; la firma (en HS256, un HMAC con una clave del servidor) permite al servidor detectar cualquier cambio. Cualquiera puede leer un JWT, así que no debe llevar secretos."
+          }
+        },
+        {
+          "term": {
+            "en": "OAuth and Single Sign-On",
+            "es": "OAuth e inicio de sesión único"
+          },
+          "definition": {
+            "en": "OAuth 2.0 lets a user grant an app limited access (scopes) to an account at another service without sharing the password; the app receives an authorization code through a registered redirect URI and exchanges it for an access token. OpenID Connect adds identity on top, which powers single sign-on buttons like \"Sign in with Google\".",
+            "es": "OAuth 2.0 permite que un usuario le dé a una app acceso limitado (scopes) a una cuenta en otro servicio sin compartir la contraseña; la app recibe un código de autorización a través de una URI de redirección registrada y lo canjea por un token de acceso. OpenID Connect agrega identidad encima, y eso hace funcionar botones de inicio de sesión único como \"Iniciar sesión con Google\"."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OWASP Authentication Cheat Sheet",
+            "es": "OWASP: guía de autenticación"
+          },
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+        },
+        {
+          "label": {
+            "en": "OWASP Session Management Cheat Sheet",
+            "es": "OWASP: guía de manejo de sesiones"
+          },
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+        },
+        {
+          "label": {
+            "en": "RFC 7519: JSON Web Token (JWT)",
+            "es": "RFC 7519: JSON Web Token (JWT)"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc7519"
+        },
+        {
+          "label": {
+            "en": "OAuth.net: the OAuth 2.0 framework, flows and PKCE",
+            "es": "OAuth.net: el marco OAuth 2.0, sus flujos y PKCE"
+          },
+          "url": "https://oauth.net/2/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A request arrives with no session cookie at all. Which status code fits?",
+            "es": "Llega una petición sin ninguna cookie de sesión. ¿Qué código de estado corresponde?"
+          },
+          "options": {
+            "en": [
+              "200 OK",
+              "401 Unauthorized",
+              "403 Forbidden",
+              "404 Not Found"
+            ],
+            "es": [
+              "200 OK",
+              "401 Unauthorized",
+              "403 Forbidden",
+              "404 Not Found"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "401 means the server does not know who you are yet (authentication failed or missing). 403 is for a known user who is not allowed.",
+            "es": "401 significa que el servidor todavía no sabe quién eres (la autenticación falló o falta). 403 es para un usuario conocido que no tiene permiso."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a TOTP server also accept the code from the previous 30-second step?",
+            "es": "¿Por qué un servidor de TOTP también acepta el código del paso de 30 segundos anterior?"
+          },
+          "options": {
+            "en": [
+              "To make guessing easier",
+              "Phone and server clocks drift and typing takes time",
+              "Codes repeat every minute",
+              "It is required for backup codes"
+            ],
+            "es": [
+              "Para facilitar adivinar",
+              "Los relojes del teléfono y del servidor se desfasan y escribir toma tiempo",
+              "Los códigos se repiten cada minuto",
+              "Es obligatorio para los códigos de respaldo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A small window of ±1 step tolerates clock drift and the seconds it takes to type; a larger window would give attackers more valid codes.",
+            "es": "Una ventana pequeña de ±1 paso tolera el desfase de reloj y los segundos que toma escribir; una ventana mayor daría a los atacantes más códigos válidos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which cookie flag stops JavaScript on the page (for example, injected by XSS) from reading the session id?",
+            "es": "¿Qué bandera de cookie impide que JavaScript de la página (por ejemplo, inyectado con XSS) lea el id de sesión?"
+          },
+          "options": {
+            "en": [
+              "`Secure`",
+              "`HttpOnly`",
+              "`SameSite=Lax`",
+              "`Path=/`"
+            ],
+            "es": [
+              "`Secure`",
+              "`HttpOnly`",
+              "`SameSite=Lax`",
+              "`Path=/`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`HttpOnly` hides the cookie from `document.cookie`. `Secure` limits it to HTTPS and `SameSite` limits cross-site sending; each flag covers a different risk.",
+            "es": "`HttpOnly` oculta la cookie de `document.cookie`. `Secure` la limita a HTTPS y `SameSite` limita el envío entre sitios; cada bandera cubre un riesgo distinto."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should an app issue a brand-new session id right after a successful login?",
+            "es": "¿Por qué una app debe emitir un id de sesión totalmente nuevo justo después de un inicio de sesión exitoso?"
+          },
+          "options": {
+            "en": [
+              "To make the cookie shorter",
+              "To defeat session fixation, where an attacker planted a known id beforehand",
+              "Because old ids are slower",
+              "To log the user out"
+            ],
+            "es": [
+              "Para que la cookie sea más corta",
+              "Para derrotar la fijación de sesión, en la que un atacante plantó antes un id conocido",
+              "Porque los ids viejos son más lentos",
+              "Para cerrar la sesión del usuario"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If the pre-login id stayed valid, an attacker who set it (through a link or a shared computer) would be logged in as the victim afterwards.",
+            "es": "Si el id de antes del inicio de sesión siguiera siendo válido, un atacante que lo fijó (con un enlace o en una computadora compartida) quedaría con la sesión de la víctima."
+          }
+        },
+        {
+          "question": {
+            "en": "What can anyone holding a JWT do without the server's key?",
+            "es": "¿Qué puede hacer cualquiera que tenga un JWT sin la clave del servidor?"
+          },
+          "options": {
+            "en": [
+              "Nothing, it is encrypted",
+              "Read its payload, but not change it without breaking the signature",
+              "Change the role and keep the signature valid",
+              "Extend its expiry"
+            ],
+            "es": [
+              "Nada, está cifrado",
+              "Leer su contenido, pero no cambiarlo sin romper la firma",
+              "Cambiar el rol y mantener la firma válida",
+              "Extender su vencimiento"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The header and payload are just base64url-encoded JSON. The signature makes tampering detectable, which is why the server must always verify it.",
+            "es": "El encabezado y el contenido son solo JSON codificado en base64url. La firma hace detectable cualquier alteración, por eso el servidor siempre debe verificarla."
+          }
+        },
+        {
+          "question": {
+            "en": "A JWT arrives with header `{\"alg\": \"none\"}` and no signature. What should a server do?",
+            "es": "Llega un JWT con el encabezado `{\"alg\": \"none\"}` y sin firma. ¿Qué debe hacer un servidor?"
+          },
+          "options": {
+            "en": [
+              "Accept it, since nothing to check",
+              "Reject it: the server decides the algorithm, not the token",
+              "Accept it if `exp` is in the future",
+              "Ask the user to log in with it again"
+            ],
+            "es": [
+              "Aceptarlo, porque no hay nada que revisar",
+              "Rechazarlo: el servidor decide el algoritmo, no el token",
+              "Aceptarlo si `exp` está en el futuro",
+              "Pedir al usuario que vuelva a entrar con él"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Several real libraries once accepted unsigned tokens this way. Always verify with the one algorithm and key you expect.",
+            "es": "Varias bibliotecas reales llegaron a aceptar tokens sin firma de esta forma. Verifica siempre con el único algoritmo y la clave que esperas."
+          }
+        },
+        {
+          "question": {
+            "en": "In OAuth, what does the `state` parameter protect against?",
+            "es": "En OAuth, ¿contra qué protege el parámetro `state`?"
+          },
+          "options": {
+            "en": [
+              "Expired tokens",
+              "An attacker tricking your browser into finishing a login with the attacker's code (CSRF)",
+              "Weak passwords",
+              "Too many scopes"
+            ],
+            "es": [
+              "Tokens vencidos",
+              "Que un atacante engañe a tu navegador para terminar un inicio de sesión con el código del atacante (CSRF)",
+              "Contraseñas débiles",
+              "Demasiados scopes"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The app stores a random `state` before redirecting and refuses any callback whose `state` does not match, so it only accepts logins it started itself.",
+            "es": "La app guarda un `state` aleatorio antes de redirigir y rechaza cualquier respuesta cuyo `state` no coincida, así que solo acepta inicios de sesión que ella misma empezó."
+          }
+        },
+        {
+          "question": {
+            "en": "With PKCE, what does the app send when it first redirects the user to the authorization server?",
+            "es": "Con PKCE, ¿qué envía la app cuando redirige al usuario por primera vez al servidor de autorización?"
+          },
+          "options": {
+            "en": [
+              "The code verifier in plain text",
+              "The SHA-256 hash of the verifier (the code challenge)",
+              "The user's password",
+              "The access token"
+            ],
+            "es": [
+              "El verificador de código en texto plano",
+              "El hash SHA-256 del verificador (el desafío de código)",
+              "La contraseña del usuario",
+              "El token de acceso"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Only the hash travels through the browser. The verifier is sent later, directly to the token endpoint, so a thief with just the code cannot complete the exchange.",
+            "es": "Solo el hash viaja por el navegador. El verificador se envía después, directamente al endpoint de tokens, así que un ladrón que solo tiene el código no puede completar el canje."
+          }
+        }
+      ]
+    },
+    "sec-network-security": {
+      "minutes": 115,
+      "prerequisites": [
+        "sec-crypto",
+        "sec-identity-access"
+      ],
+      "whyItMatters": {
+        "en": "Every login, payment and message you send crosses networks you do not control: a café's Wi-Fi, your internet provider, routers in other countries. Encryption Basics explained the math behind HTTPS; this module is about how that math is deployed and where it still leaks. Why does your browser trust one certificate and reject another? What should a firewall let in, and why is \"deny by default\" the only sane rule? What does a VPN actually hide, and from whom? How can someone on the same Wi-Fi redirect you to a fake bank? And when something looks wrong, how do you read the raw packets to find out? These are the questions network and security engineers answer every day, and the reasoning applies to cloud networks just as much as to a home router.",
+        "es": "Cada inicio de sesión, pago y mensaje que envías cruza redes que no controlas: el Wi-Fi de un café, tu proveedor de internet, routers en otros países. Fundamentos de cifrado explicó las matemáticas detrás de HTTPS; este módulo trata de cómo se despliegan esas matemáticas y por dónde todavía se filtra información. ¿Por qué tu navegador confía en un certificado y rechaza otro? ¿Qué debe dejar pasar un firewall, y por qué \"negar por defecto\" es la única regla sensata? ¿Qué oculta en realidad una VPN, y de quién? ¿Cómo puede alguien en el mismo Wi-Fi redirigirte a un banco falso? Y cuando algo se ve mal, ¿cómo lees los paquetes crudos para averiguarlo? Son las preguntas que responden a diario los ingenieros de redes y de seguridad, y el razonamiento sirve tanto para redes en la nube como para el router de tu casa."
+      },
+      "objectives": {
+        "en": [
+          "Validate a certificate chain the way a browser does: signatures up to a trusted root, validity dates, host name (including wildcards) and revocation.",
+          "Write firewall rules with first-match ordering and default deny, and explain how stateful connection tracking lets replies back in.",
+          "Explain what a VPN tunnel encrypts and authenticates, and what the local network, the VPN provider and the website can each still see.",
+          "Explain how DNS spoofing works and what query ids, random ports and DNSSEC do against it, and how WPA2/WPA3 protect Wi-Fi.",
+          "Parse IPv4 and TCP headers from raw bytes and use them to detect a port scan and a password sent in clear text."
+        ],
+        "es": [
+          "Validar una cadena de certificados como lo hace un navegador: firmas hasta una raíz de confianza, fechas de validez, nombre del host (incluidos los comodines) y revocación.",
+          "Escribir reglas de firewall con orden de primera coincidencia y negación por defecto, y explicar cómo el seguimiento de conexiones deja entrar las respuestas.",
+          "Explicar qué cifra y autentica un túnel VPN, y qué pueden seguir viendo la red local, el proveedor de VPN y el sitio web.",
+          "Explicar cómo funciona la suplantación de DNS y qué hacen contra ella los ids de consulta, los puertos aleatorios y DNSSEC, y cómo protegen el Wi-Fi WPA2 y WPA3.",
+          "Interpretar encabezados IPv4 y TCP a partir de bytes crudos y usarlos para detectar un escaneo de puertos y una contraseña enviada en texto claro."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Public-key cryptography, signatures and HTTPS (Encryption Basics)",
+          "IP addresses, ports, DNS and TCP at a basic level (How Computers Work or Computer Networks help)",
+          "Python bytes, the struct and ipaddress modules"
+        ],
+        "es": [
+          "Criptografía de clave pública, firmas y HTTPS (Fundamentos de cifrado)",
+          "Direcciones IP, puertos, DNS y TCP a nivel básico (Cómo funcionan las computadoras o Redes de computadoras ayudan)",
+          "Bytes de Python y los módulos struct e ipaddress"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A certificate is trusted only if every signature checks out up to a root in the trust store, it is within its dates, its name matches the host, and it is not revoked.",
+          "Firewalls read rules top to bottom and stop at the first match; end with deny-all, open only what you serve, and let stateful tracking handle replies.",
+          "A VPN encrypts everything between you and the VPN server; it moves trust from the local network to the VPN provider and does not make you anonymous.",
+          "DNS answers are accepted only when they match the question; random ports and DNSSEC make spoofing much harder, and WPA2/WPA3 keys depend on both passphrase and network name.",
+          "Packet headers are just bytes at fixed offsets; reading them reveals scans, and any payload you can read on the wire, an attacker can read too."
+        ],
+        "es": [
+          "Un certificado es confiable solo si cada firma se verifica hasta una raíz del almacén de confianza, está dentro de sus fechas, su nombre coincide con el host y no fue revocado.",
+          "Los firewalls leen las reglas de arriba abajo y se detienen en la primera coincidencia; termina con negar todo, abre solo lo que sirves y deja que el seguimiento de conexiones maneje las respuestas.",
+          "Una VPN cifra todo entre tú y el servidor VPN; traslada la confianza de la red local al proveedor de VPN y no te vuelve anónimo.",
+          "Las respuestas de DNS se aceptan solo cuando coinciden con la pregunta; los puertos aleatorios y DNSSEC dificultan mucho la suplantación, y las claves WPA2/WPA3 dependen de la frase de acceso y del nombre de la red.",
+          "Los encabezados de los paquetes son solo bytes en posiciones fijas; leerlos revela escaneos, y cualquier contenido que puedas leer en el cable, también lo puede leer un atacante."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Clicking through certificate warnings or disabling certificate checks in code (`verify=False`) to make an error go away: that is exactly what a man-in-the-middle needs.",
+          "Writing firewall rules in the wrong order, so a broad \"allow\" above a specific \"deny\" makes the deny unreachable, or forgetting the final default deny.",
+          "Believing a VPN makes you anonymous or protects you from phishing and malware: it only protects the path to the VPN server.",
+          "Treating open café Wi-Fi as safe because the network name looks right: anyone can create a network with the same name (an evil twin)."
+        ],
+        "es": [
+          "Saltarse las advertencias de certificado o desactivar la revisión de certificados en el código (`verify=False`) para que desaparezca un error: es justo lo que necesita un intermediario malicioso.",
+          "Escribir las reglas del firewall en el orden equivocado, de modo que un \"permitir\" amplio arriba de un \"negar\" específico deja el negar inalcanzable, u olvidar la negación final por defecto.",
+          "Creer que una VPN te vuelve anónimo o te protege del phishing y el malware: solo protege el camino hasta el servidor VPN.",
+          "Tratar el Wi-Fi abierto de un café como seguro porque el nombre de la red parece correcto: cualquiera puede crear una red con el mismo nombre (un gemelo malvado)."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the TLS example, add a certificate for `api.example.com` that is not valid until next year and predict the result before running it.",
+          "Core: add a rule to the firewall example that blocks one abusive address completely, and place it so it wins even over the HTTPS rule.",
+          "Core: in the VPN example, flip a byte in the authentication tag instead of the body and show the packet is still dropped.",
+          "Core: extend the traffic example with UDP: build and parse an 8-byte UDP header and flag a DNS query (port 53) for a suspicious domain.",
+          "Stretch: in the main audit, add a rule that flags any service still using TLS 1.0 or 1.1, and a check that every public web service redirects port 80 to 443."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de TLS, agrega un certificado para `api.example.com` que no sea válido hasta el próximo año y predice el resultado antes de ejecutarlo.",
+          "Núcleo: agrega al ejemplo del firewall una regla que bloquee por completo una dirección abusiva, y colócala de forma que gane incluso sobre la regla de HTTPS.",
+          "Núcleo: en el ejemplo de la VPN, cambia un byte de la etiqueta de autenticación en vez del cuerpo y muestra que el paquete se descarta igual.",
+          "Núcleo: amplía el ejemplo de tráfico con UDP: construye e interpreta un encabezado UDP de 8 bytes y marca una consulta DNS (puerto 53) a un dominio sospechoso.",
+          "Extensión: en la auditoría principal, agrega una regla que marque cualquier servicio que siga usando TLS 1.0 o 1.1, y una revisión de que cada servicio web público redirija el puerto 80 al 443."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A certificate for `*.example.com` is presented by `example.com`. Will the browser accept it? Why or why not?",
+          "Why does a firewall rule list usually end with \"deny everything else\" instead of listing the bad ports?",
+          "You use a VPN on café Wi-Fi and log in to a site over plain HTTP. Who can read your password?",
+          "Why can a packet capture show the password from an HTTP login but not from an HTTPS one?"
+        ],
+        "es": [
+          "Un certificado para `*.example.com` lo presenta `example.com`. ¿El navegador lo aceptará? ¿Por qué?",
+          "¿Por qué una lista de reglas de firewall suele terminar con \"negar todo lo demás\" en vez de listar los puertos malos?",
+          "Usas una VPN en el Wi-Fi de un café e inicias sesión en un sitio por HTTP simple. ¿Quién puede leer tu contraseña?",
+          "¿Por qué una captura de paquetes puede mostrar la contraseña de un inicio de sesión por HTTP pero no la de uno por HTTPS?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "TLS and Certificates",
+            "es": "TLS y certificados"
+          },
+          "definition": {
+            "en": "TLS encrypts and authenticates a connection. The server proves its identity with a certificate: a signed statement binding a domain name to a public key, issued by a certificate authority. The client checks the signature chain up to a root it already trusts, the validity dates, the host name and revocation status.",
+            "es": "TLS cifra y autentica una conexión. El servidor demuestra su identidad con un certificado: una declaración firmada que liga un nombre de dominio con una clave pública, emitida por una autoridad de certificación. El cliente revisa la cadena de firmas hasta una raíz en la que ya confía, las fechas de validez, el nombre del host y el estado de revocación."
+          }
+        },
+        {
+          "term": {
+            "en": "Firewalls",
+            "es": "Firewalls"
+          },
+          "definition": {
+            "en": "A firewall filters network traffic with an ordered list of rules matching addresses, ports and protocols; the first matching rule decides, and a final default rule denies everything else. Stateful firewalls also track connections, so replies to traffic you started are allowed back in automatically.",
+            "es": "Un firewall filtra el tráfico de red con una lista ordenada de reglas que coinciden con direcciones, puertos y protocolos; la primera regla que coincide decide, y una regla final por defecto niega todo lo demás. Los firewalls con estado también siguen las conexiones, así que las respuestas al tráfico que tú iniciaste entran automáticamente."
+          }
+        },
+        {
+          "term": {
+            "en": "VPNs and Tunnels",
+            "es": "VPN y túneles"
+          },
+          "definition": {
+            "en": "A virtual private network wraps your packets inside encrypted, authenticated packets addressed to a VPN server, which unwraps and forwards them. Observers on the local network see only traffic to the VPN server; the VPN provider sees where your traffic goes, and websites see the VPN server's address.",
+            "es": "Una red privada virtual envuelve tus paquetes dentro de paquetes cifrados y autenticados dirigidos a un servidor VPN, que los desenvuelve y los reenvía. Quien observa la red local solo ve tráfico hacia el servidor VPN; el proveedor de VPN ve a dónde va tu tráfico, y los sitios web ven la dirección del servidor VPN."
+          }
+        },
+        {
+          "term": {
+            "en": "DNS and Wi-Fi Security",
+            "es": "Seguridad de DNS y Wi-Fi"
+          },
+          "definition": {
+            "en": "DNS spoofing feeds a resolver a fake answer so a name points to an attacker's address; resolvers defend by matching query ids and random source ports, and DNSSEC adds signatures to records. On Wi-Fi, WPA2 and WPA3 encrypt traffic with keys derived from the passphrase; open networks and look-alike evil twins offer no such protection.",
+            "es": "La suplantación de DNS le da a un resolutor una respuesta falsa para que un nombre apunte a la dirección de un atacante; los resolutores se defienden comparando ids de consulta y puertos de origen aleatorios, y DNSSEC agrega firmas a los registros. En el Wi-Fi, WPA2 y WPA3 cifran el tráfico con claves derivadas de la frase de acceso; las redes abiertas y los gemelos malvados que las imitan no ofrecen esa protección."
+          }
+        },
+        {
+          "term": {
+            "en": "Reading Network Traffic",
+            "es": "Leer el tráfico de red"
+          },
+          "definition": {
+            "en": "Packet capture tools such as tcpdump and Wireshark record the raw bytes on a network interface and decode each layer's header: addresses and TTL in IP, ports and flags in TCP, then the payload. Defenders use captures to diagnose problems and spot attacks like port scans or data sent unencrypted.",
+            "es": "Las herramientas de captura de paquetes como tcpdump y Wireshark registran los bytes crudos de una interfaz de red y decodifican el encabezado de cada capa: direcciones y TTL en IP, puertos y banderas en TCP, y luego el contenido. Los defensores usan las capturas para diagnosticar problemas y detectar ataques como escaneos de puertos o datos enviados sin cifrar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Cloudflare Learning Center: what is TLS?",
+            "es": "Cloudflare Learning Center: ¿qué es TLS?"
+          },
+          "url": "https://www.cloudflare.com/learning/ssl/transport-layer-security-tls/"
+        },
+        {
+          "label": {
+            "en": "Let's Encrypt: how it works (certificates and validation)",
+            "es": "Let's Encrypt: cómo funciona (certificados y validación)"
+          },
+          "url": "https://letsencrypt.org/how-it-works/"
+        },
+        {
+          "label": {
+            "en": "Wireshark User's Guide",
+            "es": "Guía del usuario de Wireshark"
+          },
+          "url": "https://www.wireshark.org/docs/wsug_html_chunked/"
+        },
+        {
+          "label": {
+            "en": "CISA: Securing Wireless Networks",
+            "es": "CISA: proteger las redes inalámbricas"
+          },
+          "url": "https://www.cisa.gov/news-events/news/securing-wireless-networks"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What makes a browser trust a website's certificate?",
+            "es": "¿Qué hace que un navegador confíe en el certificado de un sitio web?"
+          },
+          "options": {
+            "en": [
+              "The site says it is trusted",
+              "A chain of valid signatures ending at a root certificate already in its trust store",
+              "The certificate is long",
+              "The padlock icon"
+            ],
+            "es": [
+              "El sitio dice que es confiable",
+              "Una cadena de firmas válidas que termina en un certificado raíz que ya está en su almacén de confianza",
+              "El certificado es largo",
+              "El ícono del candado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Browsers and operating systems ship with a set of root CAs. A certificate is trusted only if each signature in its chain verifies up to one of them, plus dates and name checks.",
+            "es": "Los navegadores y sistemas operativos traen un conjunto de autoridades raíz. Un certificado es confiable solo si cada firma de su cadena se verifica hasta una de ellas, además de las revisiones de fechas y nombre."
+          }
+        },
+        {
+          "question": {
+            "en": "Which host does a certificate for `*.example.com` cover?",
+            "es": "¿Qué host cubre un certificado para `*.example.com`?"
+          },
+          "options": {
+            "en": [
+              "`example.com`",
+              "`shop.example.com`",
+              "`a.b.example.com`",
+              "All three"
+            ],
+            "es": [
+              "`example.com`",
+              "`shop.example.com`",
+              "`a.b.example.com`",
+              "Los tres"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A wildcard matches exactly one label. The bare domain and deeper subdomains need their own names on the certificate.",
+            "es": "Un comodín coincide exactamente con una etiqueta. El dominio sin subdominio y los subdominios más profundos necesitan sus propios nombres en el certificado."
+          }
+        },
+        {
+          "question": {
+            "en": "A firewall's rules are: allow 0.0.0.0/0 port 22, then deny 203.0.113.9 port 22. Can 203.0.113.9 reach port 22?",
+            "es": "Las reglas de un firewall son: permitir 0.0.0.0/0 puerto 22, luego negar 203.0.113.9 puerto 22. ¿Puede 203.0.113.9 llegar al puerto 22?"
+          },
+          "options": {
+            "en": [
+              "No, deny always wins",
+              "Yes, the first matching rule (allow) decides",
+              "Only on weekends",
+              "It depends on the payload"
+            ],
+            "es": [
+              "No, negar siempre gana",
+              "Sí, decide la primera regla que coincide (permitir)",
+              "Solo los fines de semana",
+              "Depende del contenido"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Rules are evaluated top to bottom and the first match wins, so the specific deny must come before the broad allow.",
+            "es": "Las reglas se evalúan de arriba abajo y gana la primera coincidencia, así que el negar específico debe ir antes del permitir amplio."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a stateful firewall remember?",
+            "es": "¿Qué recuerda un firewall con estado?"
+          },
+          "options": {
+            "en": [
+              "Every password",
+              "Connections that were started from inside, so their replies can come back in",
+              "The content of web pages",
+              "Nothing; that is a stateless firewall"
+            ],
+            "es": [
+              "Todas las contraseñas",
+              "Las conexiones que se iniciaron desde dentro, para que sus respuestas puedan volver a entrar",
+              "El contenido de las páginas web",
+              "Nada; eso es un firewall sin estado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Connection tracking lets replies to your own requests in without opening those high ports to the whole internet.",
+            "es": "El seguimiento de conexiones deja entrar las respuestas a tus propias peticiones sin abrir esos puertos altos a todo internet."
+          }
+        },
+        {
+          "question": {
+            "en": "On café Wi-Fi with a VPN on, what can the café's network still see?",
+            "es": "En el Wi-Fi de un café con una VPN encendida, ¿qué puede seguir viendo la red del café?"
+          },
+          "options": {
+            "en": [
+              "The websites you visit",
+              "That you connect to the VPN server, and how much and when",
+              "Your passwords",
+              "Nothing at all"
+            ],
+            "es": [
+              "Los sitios que visitas",
+              "Que te conectas al servidor VPN, y cuánto y cuándo",
+              "Tus contraseñas",
+              "Nada en absoluto"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Everything inside the tunnel is encrypted, but the outer packets still go to the VPN server, so their size and timing are visible.",
+            "es": "Todo lo que va dentro del túnel está cifrado, pero los paquetes exteriores siguen yendo al servidor VPN, así que su tamaño y su momento son visibles."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do resolvers send DNS queries from a random source port?",
+            "es": "¿Por qué los resolutores envían las consultas DNS desde un puerto de origen aleatorio?"
+          },
+          "options": {
+            "en": [
+              "To go faster",
+              "So a spoofer must guess the port as well as the 16-bit query id",
+              "Because port 53 is closed",
+              "To encrypt the query"
+            ],
+            "es": [
+              "Para ir más rápido",
+              "Para que un suplantador tenga que adivinar el puerto además del id de consulta de 16 bits",
+              "Porque el puerto 53 está cerrado",
+              "Para cifrar la consulta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With only a 16-bit id, about 32,768 forged answers give a 50% chance. A random port multiplies the work by tens of thousands; DNSSEC adds real signatures.",
+            "es": "Con solo un id de 16 bits, unas 32,768 respuestas falsas dan un 50% de probabilidad. Un puerto aleatorio multiplica el trabajo por decenas de miles; DNSSEC agrega firmas reales."
+          }
+        },
+        {
+          "question": {
+            "en": "In WPA2-Personal, what is the Wi-Fi key derived from?",
+            "es": "En WPA2-Personal, ¿de qué se deriva la clave del Wi-Fi?"
+          },
+          "options": {
+            "en": [
+              "The router's MAC address only",
+              "The passphrase and the network name (SSID), with PBKDF2",
+              "The time of day",
+              "Your device's IP address"
+            ],
+            "es": [
+              "Solo de la dirección MAC del router",
+              "De la frase de acceso y el nombre de la red (SSID), con PBKDF2",
+              "De la hora del día",
+              "De la dirección IP de tu dispositivo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "PBKDF2-HMAC-SHA1 with 4,096 rounds and the SSID as salt turns the passphrase into the key, so the same passphrase on another network gives another key, and short passphrases can still be guessed offline.",
+            "es": "PBKDF2-HMAC-SHA1 con 4,096 rondas y el SSID como sal convierte la frase de acceso en la clave, así que la misma frase en otra red da otra clave, y las frases cortas todavía se pueden adivinar sin conexión."
+          }
+        },
+        {
+          "question": {
+            "en": "A capture shows one address sending SYN packets to ports 21, 22, 23, 25, 80 and 443 within a second. What is it most likely?",
+            "es": "Una captura muestra que una dirección envía paquetes SYN a los puertos 21, 22, 23, 25, 80 y 443 en un segundo. ¿Qué es lo más probable?"
+          },
+          "options": {
+            "en": [
+              "A normal web visit",
+              "A port scan looking for open services",
+              "A DNS lookup",
+              "A backup job"
+            ],
+            "es": [
+              "Una visita web normal",
+              "Un escaneo de puertos buscando servicios abiertos",
+              "Una consulta DNS",
+              "Una tarea de respaldo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A normal client connects to one or two ports. Many SYNs to different ports from one source is the signature of a scanner such as nmap.",
+            "es": "Un cliente normal se conecta a uno o dos puertos. Muchos SYN a puertos distintos desde un mismo origen es la firma de un escáner como nmap."
+          }
+        }
+      ]
+    },
+    "sec-incident-response": {
+      "minutes": 120,
+      "prerequisites": [
+        "sec-network-security"
+      ],
+      "whyItMatters": {
+        "en": "No system is perfectly secure. Passwords get phished, a dependency ships a bug, someone misconfigures a storage bucket. What separates a minor event from a headline breach is usually what happens next: whether anyone notices, how fast, and whether the team knows what to do. Studies of real breaches regularly find attackers inside networks for weeks before anyone notices. This module covers the defender's side of the job: writing logs that make attacks visible without leaking secrets, turning those logs into alerts, thinking through threats before code is written, and handling an incident calmly from first alert to lessons learned. It ends with a capstone that pulls the whole course together: take a vulnerable app, fix it, and prove the fixes with automated security tests.",
+        "es": "Ningún sistema es perfectamente seguro. Las contraseñas se roban con phishing, una dependencia trae un error, alguien configura mal un depósito de almacenamiento. Lo que separa un evento menor de una filtración de primera plana suele ser lo que pasa después: si alguien lo nota, qué tan rápido y si el equipo sabe qué hacer. Los estudios de filtraciones reales encuentran con frecuencia atacantes dentro de las redes durante semanas antes de que alguien lo note. Este módulo cubre el lado defensivo del trabajo: escribir registros que hagan visibles los ataques sin filtrar secretos, convertir esos registros en alertas, pensar en las amenazas antes de escribir el código y manejar un incidente con calma desde la primera alerta hasta las lecciones aprendidas. Termina con un proyecto final que une todo el curso: tomar una app vulnerable, corregirla y demostrar las correcciones con pruebas de seguridad automáticas."
+      },
+      "objectives": {
+        "en": [
+          "Write structured security logs that record the right events, redact secrets, resist log injection and make tampering detectable with a hash chain.",
+          "Turn authentication logs into alerts for brute force, password spraying, compromise after failures and impossible travel.",
+          "Threat-model a small system with STRIDE per element and rank threats in a likelihood-times-impact risk register.",
+          "Run an incident through preparation, detection and analysis, containment, eradication and recovery, and post-incident review, and compute time to detect and contain.",
+          "Secure a small vulnerable app end to end and prove each fix with an automated security test."
+        ],
+        "es": [
+          "Escribir registros de seguridad estructurados que guarden los eventos correctos, oculten secretos, resistan la inyección en registros y hagan detectable cualquier alteración con una cadena de hashes.",
+          "Convertir registros de autenticación en alertas de fuerza bruta, rociado de contraseñas, compromiso después de fallos y viaje imposible.",
+          "Modelar las amenazas de un sistema pequeño con STRIDE por elemento y ordenarlas en un registro de riesgos de probabilidad por impacto.",
+          "Llevar un incidente por preparación, detección y análisis, contención, erradicación y recuperación, y revisión posterior, y calcular el tiempo para detectar y contener.",
+          "Proteger de punta a punta una app pequeña y vulnerable y demostrar cada corrección con una prueba de seguridad automática."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Every earlier module of this course, especially web security and identity",
+          "Python dictionaries, JSON, sorting with keys and the datetime module",
+          "Reading other people's code and thinking about how it could be misused"
+        ],
+        "es": [
+          "Todos los módulos anteriores de este curso, en especial seguridad web e identidad",
+          "Diccionarios de Python, JSON, ordenar con claves y el módulo datetime",
+          "Leer código ajeno y pensar en cómo se podría usar mal"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Log security events (logins, permission changes, admin actions) as structured records with time, who and where; never log passwords, tokens or card numbers.",
+          "Detection rules are counts over time windows: many failures for one user, one address failing on many users, a success right after failures, logins too far apart to travel.",
+          "Threat modeling asks \"what could go wrong?\" for each part of a design before it is built; STRIDE gives six questions and a risk score orders the fixes.",
+          "Incident response is a practiced process: contain first, preserve evidence, fix the root cause, and learn without blame.",
+          "Security fixes are only done when a test proves them: write a failing test for each vulnerability, fix it, and keep the test forever."
+        ],
+        "es": [
+          "Registra los eventos de seguridad (inicios de sesión, cambios de permisos, acciones de administración) como registros estructurados con hora, quién y desde dónde; nunca registres contraseñas, tokens ni números de tarjeta.",
+          "Las reglas de detección son conteos en ventanas de tiempo: muchos fallos para un usuario, una dirección que falla en muchos usuarios, un acierto justo después de fallos, inicios de sesión demasiado lejanos para viajar.",
+          "El modelado de amenazas pregunta \"¿qué podría salir mal?\" para cada parte de un diseño antes de construirlo; STRIDE da seis preguntas y una calificación de riesgo ordena las correcciones.",
+          "La respuesta a incidentes es un proceso practicado: primero contener, preservar la evidencia, corregir la causa raíz y aprender sin culpar.",
+          "Una corrección de seguridad solo está terminada cuando una prueba la demuestra: escribe una prueba que falle para cada vulnerabilidad, corrígela y conserva la prueba para siempre."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Logging whole request bodies or headers \"for debugging\", which copies passwords, session cookies and tokens into log files that many people can read.",
+          "Alerting on every single failed login, so analysts drown in noise and ignore the one alert that matters (alert fatigue).",
+          "Wiping and rebuilding a compromised server immediately, destroying the evidence needed to learn how the attacker got in and what they took.",
+          "Running a post-incident review to find someone to blame: people then hide mistakes, and the real causes stay unfixed."
+        ],
+        "es": [
+          "Registrar cuerpos de petición o encabezados completos \"para depurar\", lo que copia contraseñas, cookies de sesión y tokens en archivos de registro que mucha gente puede leer.",
+          "Generar una alerta por cada inicio de sesión fallido, de modo que los analistas se ahogan en ruido e ignoran la única alerta que importa (fatiga de alertas).",
+          "Borrar y reconstruir de inmediato un servidor comprometido, destruyendo la evidencia necesaria para saber cómo entró el atacante y qué se llevó.",
+          "Hacer una revisión posterior al incidente para encontrar a quién culpar: la gente empieza a esconder errores y las causas reales quedan sin corregir."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: add `card_number` and `authorization` fields to an event in the logging example and check that both are redacted.",
+          "Core: add a rule to the detection example that flags a user who logs in successfully from more than three different IP addresses in one hour.",
+          "Core: threat-model a password reset feature with STRIDE: list its elements, at least five threats, a score and a mitigation for each.",
+          "Core: write a one-page incident response playbook for \"a laptop with customer data was stolen\", using the five phases from the example.",
+          "Stretch: add two more vulnerabilities to the capstone app (for example, session ids that never expire and an open redirect), write a failing security test for each, then fix them until every test passes."
+        ],
+        "es": [
+          "Calentamiento: agrega los campos `card_number` y `authorization` a un evento del ejemplo de registros y comprueba que ambos se ocultan.",
+          "Núcleo: agrega al ejemplo de detección una regla que marque a un usuario que inicia sesión con éxito desde más de tres direcciones IP distintas en una hora.",
+          "Núcleo: modela con STRIDE las amenazas de una función para restablecer la contraseña: lista sus elementos, al menos cinco amenazas, una calificación y una mitigación para cada una.",
+          "Núcleo: escribe un plan de respuesta a incidentes de una página para \"robaron una laptop con datos de clientes\", usando las cinco fases del ejemplo.",
+          "Extensión: agrega dos vulnerabilidades más a la app del proyecto final (por ejemplo, ids de sesión que nunca vencen y una redirección abierta), escribe una prueba de seguridad que falle para cada una y corrígelas hasta que pasen todas las pruebas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is writing one JSON object per log line safer than writing `f\"login_failed user={username}\"`?",
+          "What is the difference between brute force and password spraying, and why does a per-user lockout miss spraying?",
+          "Pick one element of a web app (say, its database). Which STRIDE threats apply to it, and give one example of each.",
+          "During an incident, why do responders contain first and preserve evidence before cleaning up?"
+        ],
+        "es": [
+          "¿Por qué escribir un objeto JSON por línea de registro es más seguro que escribir `f\"login_failed user={username}\"`?",
+          "¿Cuál es la diferencia entre la fuerza bruta y el rociado de contraseñas, y por qué un bloqueo por usuario no detecta el rociado?",
+          "Elige un elemento de una app web (por ejemplo, su base de datos). ¿Qué amenazas de STRIDE se le aplican? Da un ejemplo de cada una.",
+          "Durante un incidente, ¿por qué los equipos de respuesta primero contienen y preservan la evidencia antes de limpiar?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Security Logging",
+            "es": "Registros de seguridad"
+          },
+          "definition": {
+            "en": "Recording security-relevant events, such as logins, failures, permission changes and admin actions, as structured, timestamped records sent to a central place. Good security logs say who, what, when and from where, never contain secrets, cannot be forged through user input, and are protected from tampering.",
+            "es": "Guardar los eventos relevantes para la seguridad, como inicios de sesión, fallos, cambios de permisos y acciones de administración, como registros estructurados y con hora enviados a un lugar central. Los buenos registros de seguridad dicen quién, qué, cuándo y desde dónde, nunca contienen secretos, no se pueden falsificar con la entrada del usuario y están protegidos contra alteraciones."
+          }
+        },
+        {
+          "term": {
+            "en": "Detecting Attacks",
+            "es": "Detectar ataques"
+          },
+          "definition": {
+            "en": "Turning logs and network data into alerts with rules or models, usually in a SIEM (security information and event management) system watched by a security operations center. Typical rules count events in time windows: repeated failures, many accounts from one address, unusual locations or data volumes.",
+            "es": "Convertir registros y datos de red en alertas con reglas o modelos, normalmente en un sistema SIEM (gestión de información y eventos de seguridad) que vigila un centro de operaciones de seguridad. Las reglas típicas cuentan eventos en ventanas de tiempo: fallos repetidos, muchas cuentas desde una dirección, ubicaciones o volúmenes de datos inusuales."
+          }
+        },
+        {
+          "term": {
+            "en": "Threat Modeling",
+            "es": "Modelado de amenazas"
+          },
+          "definition": {
+            "en": "A structured way to find security problems in a design before building it: describe the system (often as a data flow diagram), ask what can go wrong with each part (for example with STRIDE: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege), rank the threats and decide on mitigations.",
+            "es": "Una forma estructurada de encontrar problemas de seguridad en un diseño antes de construirlo: describir el sistema (a menudo como un diagrama de flujo de datos), preguntar qué puede salir mal en cada parte (por ejemplo con STRIDE: suplantación, alteración, repudio, divulgación de información, denegación de servicio, elevación de privilegios), ordenar las amenazas y decidir las mitigaciones."
+          }
+        },
+        {
+          "term": {
+            "en": "Incident Response",
+            "es": "Respuesta a incidentes"
+          },
+          "definition": {
+            "en": "The planned process for handling a security incident. NIST's classic lifecycle is preparation; detection and analysis; containment, eradication and recovery; and post-incident activity. Teams track time to detect and time to contain, preserve evidence, communicate with those affected and learn through blameless reviews.",
+            "es": "El proceso planificado para manejar un incidente de seguridad. El ciclo clásico de NIST es preparación; detección y análisis; contención, erradicación y recuperación; y actividades posteriores al incidente. Los equipos miden el tiempo para detectar y el tiempo para contener, preservan la evidencia, se comunican con los afectados y aprenden con revisiones sin culpas."
+          }
+        },
+        {
+          "term": {
+            "en": "Capstone: Securing a Small App",
+            "es": "Proyecto final: proteger una app pequeña"
+          },
+          "definition": {
+            "en": "Applying the whole course to one application: find its vulnerabilities (injection, weak password storage, missing escaping, broken access control, no rate limiting, no logging), write a security test that fails for each one, fix the code, and keep the tests so the bugs can never silently return.",
+            "es": "Aplicar todo el curso a una aplicación: encontrar sus vulnerabilidades (inyección, almacenamiento débil de contraseñas, falta de escape, control de acceso roto, sin límite de intentos, sin registros), escribir una prueba de seguridad que falle para cada una, corregir el código y conservar las pruebas para que los errores nunca vuelvan en silencio."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OWASP Logging Cheat Sheet",
+            "es": "OWASP: guía de registros"
+          },
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+        },
+        {
+          "label": {
+            "en": "OWASP Threat Modeling Cheat Sheet",
+            "es": "OWASP: guía de modelado de amenazas"
+          },
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
+        },
+        {
+          "label": {
+            "en": "NIST SP 800-61: Computer Security Incident Handling Guide",
+            "es": "NIST SP 800-61: guía para manejar incidentes de seguridad informática"
+          },
+          "url": "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+        },
+        {
+          "label": {
+            "en": "OWASP Application Security Verification Standard (ASVS)",
+            "es": "OWASP Application Security Verification Standard (ASVS)"
+          },
+          "url": "https://owasp.org/www-project-application-security-verification-standard/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which of these should never appear in a security log?",
+            "es": "¿Cuál de estos nunca debe aparecer en un registro de seguridad?"
+          },
+          "options": {
+            "en": [
+              "The username of a failed login",
+              "The source IP address",
+              "The password that was tried",
+              "The time of the event"
+            ],
+            "es": [
+              "El nombre de usuario de un inicio de sesión fallido",
+              "La dirección IP de origen",
+              "La contraseña que se intentó",
+              "La hora del evento"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Logs are read by many people and kept for a long time. A failed password is often a real password with a typo, or the user's password for another site.",
+            "es": "Muchas personas leen los registros y se guardan mucho tiempo. Una contraseña fallida suele ser la contraseña real con un error de dedo, o la contraseña del usuario para otro sitio."
+          }
+        },
+        {
+          "question": {
+            "en": "A username contains a newline followed by a fake `login_success` line. What attack is this?",
+            "es": "Un nombre de usuario contiene un salto de línea seguido de una línea falsa de `login_success`. ¿Qué ataque es?"
+          },
+          "options": {
+            "en": [
+              "SQL injection",
+              "Log injection (forging log entries)",
+              "CSRF",
+              "A port scan"
+            ],
+            "es": [
+              "Inyección SQL",
+              "Inyección en registros (falsificar entradas del registro)",
+              "CSRF",
+              "Un escaneo de puertos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If input is written raw into a line-based log, a newline starts a new, forged entry. Structured formats like JSON escape it.",
+            "es": "Si la entrada se escribe tal cual en un registro basado en líneas, un salto de línea empieza una entrada nueva y falsa. Los formatos estructurados como JSON lo escapan."
+          }
+        },
+        {
+          "question": {
+            "en": "One IP address fails to log in once each on 200 different accounts. What is this?",
+            "es": "Una dirección IP falla una vez al iniciar sesión en cada una de 200 cuentas distintas. ¿Qué es esto?"
+          },
+          "options": {
+            "en": [
+              "Brute force on one account",
+              "Password spraying",
+              "Impossible travel",
+              "Normal traffic"
+            ],
+            "es": [
+              "Fuerza bruta contra una cuenta",
+              "Rociado de contraseñas",
+              "Viaje imposible",
+              "Tráfico normal"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Spraying tries one or two common passwords against many accounts, staying under per-account lockout limits. Detect it by counting distinct users per source.",
+            "es": "El rociado prueba una o dos contraseñas comunes contra muchas cuentas, quedándose por debajo de los límites de bloqueo por cuenta. Se detecta contando usuarios distintos por origen."
+          }
+        },
+        {
+          "question": {
+            "en": "Which alert most strongly suggests an account was actually compromised?",
+            "es": "¿Qué alerta sugiere con más fuerza que una cuenta realmente fue comprometida?"
+          },
+          "options": {
+            "en": [
+              "Five failed logins",
+              "A successful login right after many failures from the same address",
+              "A password change by the user",
+              "A login from the usual city"
+            ],
+            "es": [
+              "Cinco inicios de sesión fallidos",
+              "Un inicio de sesión exitoso justo después de muchos fallos desde la misma dirección",
+              "Un cambio de contraseña hecho por el usuario",
+              "Un inicio de sesión desde la ciudad de siempre"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Failures alone mean someone is trying; a success at the end of a run of failures means the guessing probably worked.",
+            "es": "Los fallos solos significan que alguien lo está intentando; un acierto al final de una serie de fallos significa que probablemente adivinó."
+          }
+        },
+        {
+          "question": {
+            "en": "In STRIDE, a user claiming \"I never submitted that order\" when there is no reliable record is which threat?",
+            "es": "En STRIDE, un usuario que dice \"yo nunca hice ese pedido\" cuando no hay un registro confiable es ¿qué amenaza?"
+          },
+          "options": {
+            "en": [
+              "Spoofing",
+              "Tampering",
+              "Repudiation",
+              "Denial of service"
+            ],
+            "es": [
+              "Suplantación",
+              "Alteración",
+              "Repudio",
+              "Denegación de servicio"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Repudiation is denying an action that cannot be proven. Signed, timestamped audit logs provide non-repudiation.",
+            "es": "El repudio es negar una acción que no se puede demostrar. Los registros de auditoría firmados y con hora dan no repudio."
+          }
+        },
+        {
+          "question": {
+            "en": "When is threat modeling most useful?",
+            "es": "¿Cuándo es más útil el modelado de amenazas?"
+          },
+          "options": {
+            "en": [
+              "After a breach, to assign blame",
+              "While designing, before the code is written",
+              "Only for military systems",
+              "Never, testing finds everything"
+            ],
+            "es": [
+              "Después de una filtración, para culpar a alguien",
+              "Durante el diseño, antes de escribir el código",
+              "Solo para sistemas militares",
+              "Nunca, las pruebas lo encuentran todo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Design flaws are cheapest to fix on a whiteboard. Threat models should then be revisited whenever the design changes.",
+            "es": "Los defectos de diseño son más baratos de corregir en un pizarrón. Luego hay que revisar el modelo de amenazas cada vez que cambia el diseño."
+          }
+        },
+        {
+          "question": {
+            "en": "An attacker is active in an account right now. What should responders do first?",
+            "es": "Un atacante está activo en una cuenta en este momento. ¿Qué deben hacer primero los equipos de respuesta?"
+          },
+          "options": {
+            "en": [
+              "Write the post-incident report",
+              "Contain: revoke sessions, reset credentials and block access",
+              "Delete all the logs",
+              "Wait to see what else they do"
+            ],
+            "es": [
+              "Escribir el informe posterior al incidente",
+              "Contener: revocar las sesiones, restablecer las credenciales y bloquear el acceso",
+              "Borrar todos los registros",
+              "Esperar a ver qué más hace"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Containment limits the damage while preserving evidence. Eradication, recovery and the review come after.",
+            "es": "La contención limita el daño mientras se preserva la evidencia. La erradicación, la recuperación y la revisión vienen después."
+          }
+        },
+        {
+          "question": {
+            "en": "Why keep a security test after the vulnerability is fixed?",
+            "es": "¿Por qué conservar una prueba de seguridad después de corregir la vulnerabilidad?"
+          },
+          "options": {
+            "en": [
+              "It makes the code faster",
+              "So a future change cannot reintroduce the bug without the test failing",
+              "Tests are required by law",
+              "It is not useful; delete it"
+            ],
+            "es": [
+              "Hace el código más rápido",
+              "Para que un cambio futuro no pueda volver a introducir el error sin que la prueba falle",
+              "La ley exige las pruebas",
+              "No sirve; hay que borrarla"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Regressions are common: refactors and new features quietly undo old fixes. A test in the automated suite catches that the moment it happens.",
+            "es": "Las regresiones son comunes: las reestructuraciones y las funciones nuevas deshacen en silencio correcciones viejas. Una prueba en el conjunto automático lo detecta en el momento en que pasa."
           }
         }
       ]

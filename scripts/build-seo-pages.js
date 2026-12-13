@@ -270,7 +270,7 @@ const ROUTE_PAGES = [
         route: '/cybersecurity',
         filename: 'cybersecurity.html',
         title: 'Cybersecurity Fundamentals | CS Course Atlas',
-        description: 'Learn cybersecurity from zero: password hashing and two-factor login, encryption and HTTPS, phishing, SQL injection and XSS, and defenses, with runnable Python.',
+        description: 'Learn cybersecurity from zero: password hashing and two-factor login, encryption and HTTPS, phishing, SQL injection and XSS, the OWASP Top 10, sessions, JWTs and OAuth, TLS certificates, firewalls and VPNs, logging, threat modeling and incident response, with runnable Python.',
         heading: 'Cybersecurity Fundamentals',
         lead: 'How attacks work and how to stop them.',
         moduleCategory: 'cybersecurity'

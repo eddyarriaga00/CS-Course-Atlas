@@ -130,6 +130,10 @@
   "sec-crypto",
   "sec-attacks",
   "sec-defense",
+  "sec-web-security",
+  "sec-identity-access",
+  "sec-network-security",
+  "sec-incident-response",
   "ai-what",
   "ai-first-models",
   "ai-neural",
@@ -641,7 +645,11 @@
   "hcw-logic-gates": "how-computers-work",
   "hcw-cpu-memory": "how-computers-work",
   "hcw-operating-systems": "how-computers-work",
-  "hcw-networks-internet": "how-computers-work"
+  "hcw-networks-internet": "how-computers-work",
+  "sec-web-security": "cybersecurity",
+  "sec-identity-access": "cybersecurity",
+  "sec-network-security": "cybersecurity",
+  "sec-incident-response": "cybersecurity"
  },
  "modules": [
   {
@@ -2218,6 +2226,74 @@
    "es": {
     "title": "Mantenerse seguro y programar con seguridad",
     "description": "Los hábitos que evitan la mayoría de los incidentes: mínimo privilegio, validar los datos de entrada, mantener el software actualizado, respaldos que de verdad se restauran y proteger los datos personales de la gente."
+   }
+  },
+  {
+   "id": "sec-web-security",
+   "title": "Web Application Security: the OWASP Top 10",
+   "description": "The bugs that break real web apps and how to fix each one in code: the OWASP Top 10 as a checklist for ranking findings, command injection and path traversal, encoding output for every place it lands plus Content Security Policy, cross-site request forgery with tokens and SameSite cookies, and broken access control, shown side by side as vulnerable and fixed versions.",
+   "difficulty": "beginner",
+   "topics": [
+    "The OWASP Top 10",
+    "Injection Beyond SQL",
+    "XSS and Output Encoding",
+    "Cross-Site Request Forgery",
+    "Broken Access Control"
+   ],
+   "es": {
+    "title": "Seguridad de aplicaciones web: el OWASP Top 10",
+    "description": "Los errores que rompen aplicaciones web reales y cómo corregir cada uno en el código: el OWASP Top 10 como lista para priorizar hallazgos, la inyección de comandos y el recorrido de directorios, codificar la salida según el lugar donde aparece junto con Content Security Policy, la falsificación de peticiones entre sitios con tokens y cookies SameSite, y el control de acceso roto, siempre con la versión vulnerable y la corregida lado a lado."
+   }
+  },
+  {
+   "id": "sec-identity-access",
+   "title": "Identity and Access: Logins, Sessions and Tokens",
+   "description": "How real login systems work behind the form: authentication versus authorization and the 401/403 difference, setting up two-factor codes with replay protection and backup codes, server-side sessions with safe cookie flags and timeouts, JSON Web Tokens built and checked by hand, and OAuth sign-in with state and PKCE.",
+   "difficulty": "beginner",
+   "topics": [
+    "Authentication vs Authorization",
+    "MFA in Practice",
+    "Sessions and Cookies",
+    "Tokens and JWTs",
+    "OAuth and Single Sign-On"
+   ],
+   "es": {
+    "title": "Identidad y acceso: inicios de sesión, sesiones y tokens",
+    "description": "Cómo funcionan por dentro los sistemas de inicio de sesión reales: autenticación frente a autorización y la diferencia entre 401 y 403, configurar códigos de dos pasos con protección contra repeticiones y códigos de respaldo, sesiones del lado del servidor con banderas de cookie seguras y tiempos de expiración, JSON Web Tokens construidos y revisados a mano, y el inicio de sesión con OAuth usando state y PKCE."
+   }
+  },
+  {
+   "id": "sec-network-security",
+   "title": "Network Security: TLS, Firewalls, VPNs and Traffic",
+   "description": "Protecting data as it crosses networks: how browsers validate TLS certificate chains, names and dates, firewalls with ordered rules, default deny and connection tracking, what VPN tunnels hide and from whom, DNS spoofing defenses and how WPA2 turns a Wi-Fi password into a key, and reading raw packets to spot port scans and cleartext passwords.",
+   "difficulty": "beginner",
+   "topics": [
+    "TLS and Certificates",
+    "Firewalls",
+    "VPNs and Tunnels",
+    "DNS and Wi-Fi Security",
+    "Reading Network Traffic"
+   ],
+   "es": {
+    "title": "Seguridad de redes: TLS, firewalls, VPN y tráfico",
+    "description": "Proteger los datos mientras cruzan las redes: cómo los navegadores validan cadenas de certificados TLS, nombres y fechas, firewalls con reglas ordenadas, negación por defecto y seguimiento de conexiones, qué ocultan los túneles VPN y de quién, defensas contra la suplantación de DNS y cómo WPA2 convierte una contraseña de Wi-Fi en una clave, y leer paquetes crudos para detectar escaneos de puertos y contraseñas en texto claro."
+   }
+  },
+  {
+   "id": "sec-incident-response",
+   "title": "Detection, Response and Secure Design",
+   "description": "What defenders do when prevention is not enough: security logs that are structured, redacted and tamper-evident, detection rules for brute force, password spraying and impossible travel, threat modeling with STRIDE and a risk register, running an incident from detection to lessons learned, and a capstone that secures a small app and proves it with security tests.",
+   "difficulty": "beginner",
+   "topics": [
+    "Security Logging",
+    "Detecting Attacks",
+    "Threat Modeling",
+    "Incident Response",
+    "Capstone: Securing a Small App"
+   ],
+   "es": {
+    "title": "Detección, respuesta y diseño seguro",
+    "description": "Lo que hacen los defensores cuando prevenir no basta: registros de seguridad estructurados, sin datos sensibles y a prueba de alteraciones, reglas de detección para fuerza bruta, rociado de contraseñas y viajes imposibles, modelado de amenazas con STRIDE y un registro de riesgos, manejar un incidente desde la detección hasta las lecciones aprendidas, y un proyecto final que protege una app pequeña y lo demuestra con pruebas de seguridad."
    }
   },
   {

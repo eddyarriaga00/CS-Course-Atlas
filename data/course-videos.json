@@ -4263,18 +4263,16 @@
    },
    "topics": {
     "Phishing and Social Engineering": {
-     "id": "o0btqyGWIQw",
+     "id": "9SD6DRCKZFU",
      "type": "video",
-     "title": "Spot Phishing Emails | Here is how",
-     "channel": "GRC Solutions",
-     "length": "2:18"
+     "title": "Phishing - CompTIA Security+ SY0-701 - 2.2",
+     "channel": "Professor Messer"
     },
     "Malware": {
-     "id": "fkchAkdC-TQ",
+     "id": "-eZs8wjjGGE",
      "type": "video",
-     "title": "What is Malware? Types of Malware and What To Look For",
-     "channel": "Eye on Tech",
-     "length": "3:06"
+     "title": "An Overview of Malware - CompTIA Security+ SY0-701 - 2.4",
+     "channel": "Professor Messer"
     },
     "SQL Injection": {
      "id": "_jKylhJtPmI",
@@ -4291,11 +4289,10 @@
      "length": "11:27"
     },
     "Brute Force and Rate Limiting": {
-     "id": "4FGJcP6hp0k",
+     "id": "-ZfbifHwEVE",
      "type": "video",
-     "title": "Brute Force vs. Password Spraying vs. Credential Stuffing Explained",
-     "channel": "BadRoot99",
-     "length": "5:20"
+     "title": "Password Attacks - CompTIA Security+ SY0-701 - 2.4",
+     "channel": "Professor Messer"
     }
    }
   },
@@ -4341,6 +4338,166 @@
      "title": "Data protection explained in three minutes",
      "channel": "Information Commission's Office (ICO)",
      "length": "2:54"
+    }
+   }
+  },
+  "sec-web-security": {
+   "series": {
+    "id": "PLOspHqNVtKADkWLFt9OcziQF7EatuANSY",
+    "type": "playlist",
+    "title": "Cybersecurity Architecture Series",
+    "channel": "IBM Technology"
+   },
+   "topics": {
+    "The OWASP Top 10": {
+     "id": "wUaeKEl1RCw",
+     "type": "video",
+     "title": "OWASP Top 10 Web Application Security Risks",
+     "channel": "Telusko"
+    },
+    "Injection Beyond SQL": {
+     "id": "8PDDjCW5XWw",
+     "type": "video",
+     "title": "What is command injection? - Web Security Academy",
+     "channel": "PortSwigger"
+    },
+    "XSS and Output Encoding": {
+     "id": "L5l9lSnNMxg",
+     "type": "video",
+     "title": "Cracking Websites with Cross Site Scripting - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Cross-Site Request Forgery": {
+     "id": "vRBihr41JTo",
+     "type": "video",
+     "title": "Cross Site Request Forgery - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Broken Access Control": {
+     "id": "rloqMGcPMkI",
+     "type": "video",
+     "title": "Insecure Direct Object Reference (IDOR) Explained",
+     "channel": "PwnFunction"
+    }
+   }
+  },
+  "sec-identity-access": {
+   "series": {
+    "id": "PLOspHqNVtKADkWLFt9OcziQF7EatuANSY",
+    "type": "playlist",
+    "title": "Cybersecurity Architecture Series",
+    "channel": "IBM Technology"
+   },
+   "topics": {
+    "Authentication vs Authorization": {
+     "id": "AhaZtj5P2a8",
+     "type": "video",
+     "title": "Authentication, Authorization, and Accounting - CompTIA Security+ SY0-701 - 1.2",
+     "channel": "Professor Messer"
+    },
+    "MFA in Practice": {
+     "id": "ZXFYT-BG2So",
+     "type": "video",
+     "title": "2FA: Two Factor Authentication - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Sessions and Cookies": {
+     "id": "UBUNrFtufWo",
+     "type": "video",
+     "title": "Session vs Token Authentication in 100 Seconds",
+     "channel": "Fireship"
+    },
+    "Tokens and JWTs": {
+     "id": "P2CPd9ynFLg",
+     "type": "video",
+     "title": "Why is JWT popular?",
+     "channel": "ByteByteGo"
+    },
+    "OAuth and Single Sign-On": {
+     "id": "996OiexHze0",
+     "type": "video",
+     "title": "OAuth 2.0 and OpenID Connect (in plain English)",
+     "channel": "OktaDev"
+    }
+   }
+  },
+  "sec-network-security": {
+   "series": {
+    "id": "PLOspHqNVtKADkWLFt9OcziQF7EatuANSY",
+    "type": "playlist",
+    "title": "Cybersecurity Architecture Series",
+    "channel": "IBM Technology"
+   },
+   "topics": {
+    "TLS and Certificates": {
+     "id": "cLa94BZH_9s",
+     "type": "video",
+     "title": "Certificates - CompTIA Security+ SY0-701 - 1.4",
+     "channel": "Professor Messer"
+    },
+    "Firewalls": {
+     "id": "kDEX1HXybrU",
+     "type": "video",
+     "title": "What is a Firewall?",
+     "channel": "PowerCert Animated Videos"
+    },
+    "VPNs and Tunnels": {
+     "id": "R-JUOpCgTZc",
+     "type": "video",
+     "title": "VPN (Virtual Private Network) Explained",
+     "channel": "PowerCert Animated Videos"
+    },
+    "DNS and Wi-Fi Security": {
+     "id": "7MT1F0O3_Yw",
+     "type": "video",
+     "title": "DNS Cache Poisoning - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Reading Network Traffic": {
+     "id": "OU-A2EmVrKQ",
+     "type": "video",
+     "title": "Learn Wireshark! Tutorial for BEGINNERS",
+     "channel": "Chris Greer"
+    }
+   }
+  },
+  "sec-incident-response": {
+   "series": {
+    "id": "PLOspHqNVtKADkWLFt9OcziQF7EatuANSY",
+    "type": "playlist",
+    "title": "Cybersecurity Architecture Series",
+    "channel": "IBM Technology"
+   },
+   "topics": {
+    "Security Logging": {
+     "id": "9RfsRn7m7OE",
+     "type": "video",
+     "title": "What Is SIEM?",
+     "channel": "IBM Technology"
+    },
+    "Detecting Attacks": {
+     "id": "OHkWXFheSKM",
+     "type": "video",
+     "title": "Security Operations Center (SOC) Explained",
+     "channel": "IBM Technology"
+    },
+    "Threat Modeling": {
+     "id": "h_BC6QMWDbA",
+     "type": "video",
+     "title": "What is Threat Modeling and Why Is It Important?",
+     "channel": "CBT Nuggets"
+    },
+    "Incident Response": {
+     "id": "X2UiMLxRdhE",
+     "type": "video",
+     "title": "Incident Response - CompTIA Security+ SY0-701 - 4.8",
+     "channel": "Professor Messer"
+    },
+    "Capstone: Securing a Small App": {
+     "id": "nthEXs12nFE",
+     "type": "video",
+     "title": "Cybersecurity Architecture: Application Security",
+     "channel": "IBM Technology"
     }
    }
   },

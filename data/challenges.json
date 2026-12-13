@@ -3569,6 +3569,115 @@
      "False"
     ]
    ]
+  },
+  {
+   "id": "entropy-bits",
+   "title": {
+    "en": "Bits of entropy",
+    "es": "Bits de entropía"
+   },
+   "prompt": {
+    "en": "Write `entropy_bits(length, pool)` that returns the strength of a random password in bits, `length * log2(pool)`, rounded to one decimal place. A 4-word passphrase from a 7,776-word list is `entropy_bits(4, 7776)`.",
+    "es": "Escribe `entropy_bits(length, pool)` que devuelva la fortaleza de una contraseña aleatoria en bits, `length * log2(pool)`, redondeada a un decimal. Una frase de 4 palabras de una lista de 7,776 palabras es `entropy_bits(4, 7776)`."
+   },
+   "starter": "import math\n\ndef entropy_bits(length, pool):\n    return length * pool\n",
+   "solution": "import math\n\ndef entropy_bits(length, pool):\n    return round(length * math.log2(pool), 1)\n",
+   "hint": {
+    "en": "`math.log2(pool)` is the bits per symbol; multiply by `length` and `round(..., 1)`.",
+    "es": "`math.log2(pool)` son los bits por símbolo; multiplica por `length` y usa `round(..., 1)`."
+   },
+   "tests": [
+    [
+     "entropy_bits(4, 7776)",
+     "51.7"
+    ],
+    [
+     "entropy_bits(8, 26)",
+     "37.6"
+    ],
+    [
+     "entropy_bits(16, 95)",
+     "105.1"
+    ],
+    [
+     "entropy_bits(1, 2)",
+     "1.0"
+    ]
+   ]
+  },
+  {
+   "id": "totp-window",
+   "title": {
+    "en": "Same 30-second window?",
+    "es": "¿La misma ventana de 30 segundos?"
+   },
+   "prompt": {
+    "en": "Write `time_step(unix_time)` that returns the TOTP counter `unix_time // 30`, and `same_code(t1, t2)` that returns whether two moments fall in the same 30-second step (and so show the same code).",
+    "es": "Escribe `time_step(unix_time)` que devuelva el contador TOTP `unix_time // 30`, y `same_code(t1, t2)` que diga si dos momentos caen en el mismo paso de 30 segundos (y por eso muestran el mismo código)."
+   },
+   "starter": "def time_step(unix_time):\n    return unix_time / 30\n\ndef same_code(t1, t2):\n    return abs(t1 - t2) < 30\n",
+   "solution": "def time_step(unix_time):\n    return unix_time // 30\n\ndef same_code(t1, t2):\n    return time_step(t1) == time_step(t2)\n",
+   "hint": {
+    "en": "Use integer division `//`. Two times 10 seconds apart can still be in different steps if a boundary lies between them, so compare the steps, not the difference.",
+    "es": "Usa la división entera `//`. Dos momentos separados por 10 segundos pueden estar en pasos distintos si entre ellos hay un límite, así que compara los pasos, no la diferencia."
+   },
+   "tests": [
+    [
+     "time_step(59)",
+     "1"
+    ],
+    [
+     "time_step(1767225600)",
+     "58907520"
+    ],
+    [
+     "same_code(0, 29)",
+     "True"
+    ],
+    [
+     "same_code(25, 35)",
+     "False"
+    ],
+    [
+     "same_code(60, 89)",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "breach-prefix",
+   "title": {
+    "en": "Check a breach list privately",
+    "es": "Revisar una lista de filtraciones en privado"
+   },
+   "prompt": {
+    "en": "Write `prefix_and_suffix(password)` that returns a tuple `(prefix, suffix)`: the upper-case SHA-1 hex digest of the password split into its first 5 characters (sent to the service) and the remaining 35 (kept on your computer).",
+    "es": "Escribe `prefix_and_suffix(password)` que devuelva una tupla `(prefix, suffix)`: el resumen SHA-1 hex en mayúsculas de la contraseña dividido en sus primeros 5 caracteres (los que se envían al servicio) y los 35 restantes (los que se quedan en tu computadora)."
+   },
+   "starter": "import hashlib\n\ndef prefix_and_suffix(password):\n    digest = hashlib.sha1(password.encode()).hexdigest()\n    return digest[:5], digest[5:]\n",
+   "solution": "import hashlib\n\ndef prefix_and_suffix(password):\n    digest = hashlib.sha1(password.encode()).hexdigest().upper()\n    return digest[:5], digest[5:]\n",
+   "hint": {
+    "en": "`hashlib.sha1(password.encode()).hexdigest().upper()`, then slice `[:5]` and `[5:]`.",
+    "es": "`hashlib.sha1(password.encode()).hexdigest().upper()`, y luego corta `[:5]` y `[5:]`."
+   },
+   "tests": [
+    [
+     "prefix_and_suffix('password')[0]",
+     "'5BAA6'"
+    ],
+    [
+     "prefix_and_suffix('password')[1]",
+     "'1E4C9B93F3F0682250B6CF8331B7EE68FD8'"
+    ],
+    [
+     "len(prefix_and_suffix('anything')[1])",
+     "35"
+    ],
+    [
+     "prefix_and_suffix('Sunny2026!')[0]",
+     "'2AE02'"
+    ]
+   ]
   }
  ],
  "sec-crypto": [
@@ -3668,6 +3777,99 @@
      "'AA'"
     ]
    ]
+  },
+  {
+   "id": "crack-caesar",
+   "title": {
+    "en": "Crack a Caesar cipher",
+    "es": "Romper un cifrado César"
+   },
+   "prompt": {
+    "en": "Write `crack(cipher)` that breaks an upper-case Caesar cipher by frequency analysis: find the most common letter (ignore spaces and punctuation; on a tie take the alphabetically first), assume it stands for `E`, and return the decrypted text with non-letters unchanged.",
+    "es": "Escribe `crack(cipher)` que rompa un cifrado César en mayúsculas con análisis de frecuencias: encuentra la letra más común (ignora espacios y puntuación; si hay empate toma la primera en orden alfabético), supón que representa a la `E` y devuelve el texto descifrado sin cambiar lo que no sean letras."
+   },
+   "starter": "def crack(cipher):\n    return cipher\n",
+   "solution": "import string\n\ndef crack(cipher):\n    letters = [c for c in cipher if c in string.ascii_uppercase]\n    top = min(set(letters), key=lambda c: (-letters.count(c), c))\n    shift = (ord(top) - ord(\"E\")) % 26\n    return \"\".join(chr((ord(c) - 65 - shift) % 26 + 65) if c in string.ascii_uppercase else c for c in cipher)\n",
+   "hint": {
+    "en": "Count letters, pick the top one with `min(set(letters), key=lambda c: (-letters.count(c), c))`, compute the shift from `E`, then shift every letter back.",
+    "es": "Cuenta las letras, elige la principal con `min(set(letters), key=lambda c: (-letters.count(c), c))`, calcula el desplazamiento desde la `E` y luego regresa cada letra."
+   },
+   "tests": [
+    [
+     "crack('PHHW PH EHKLQG WKH JUHHQ GRRU')",
+     "'MEET ME BEHIND THE GREEN DOOR'"
+    ],
+    [
+     "crack('HHH')",
+     "'EEE'"
+    ],
+    [
+     "crack('WKHVH DUH WKH HDVLHVW VHFUHWV.')",
+     "'THESE ARE THE EASIEST SECRETS.'"
+    ]
+   ]
+  },
+  {
+   "id": "rsa-private",
+   "title": {
+    "en": "Compute an RSA private key",
+    "es": "Calcular una clave privada RSA"
+   },
+   "prompt": {
+    "en": "Write `private_exponent(p, q, e)` that returns the RSA private exponent `d`, the inverse of `e` modulo `(p - 1) * (q - 1)`. Use `pow(e, -1, phi)`.",
+    "es": "Escribe `private_exponent(p, q, e)` que devuelva el exponente privado RSA `d`, el inverso de `e` módulo `(p - 1) * (q - 1)`. Usa `pow(e, -1, phi)`."
+   },
+   "starter": "def private_exponent(p, q, e):\n    return pow(e, -1, p * q)\n",
+   "solution": "def private_exponent(p, q, e):\n    phi = (p - 1) * (q - 1)\n    return pow(e, -1, phi)\n",
+   "hint": {
+    "en": "The modulus for the inverse is φ = (p − 1)(q − 1), not n = p·q.",
+    "es": "El módulo para el inverso es φ = (p − 1)(q − 1), no n = p·q."
+   },
+   "tests": [
+    [
+     "private_exponent(61, 53, 17)",
+     "2753"
+    ],
+    [
+     "private_exponent(17, 23, 3)",
+     "235"
+    ],
+    [
+     "(17 * private_exponent(61, 53, 17)) % 3120",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "rsa-verify",
+   "title": {
+    "en": "Verify a toy signature",
+    "es": "Verificar una firma de juguete"
+   },
+   "prompt": {
+    "en": "Write `verify(message, signature, e, n)` that returns whether `signature` is a valid toy RSA signature on `message`: compute `digest = int(sha256(message.encode()).hexdigest(), 16) % n` and check that `pow(signature, e, n) == digest`.",
+    "es": "Escribe `verify(message, signature, e, n)` que diga si `signature` es una firma RSA de juguete válida sobre `message`: calcula `digest = int(sha256(message.encode()).hexdigest(), 16) % n` y revisa que `pow(signature, e, n) == digest`."
+   },
+   "starter": "import hashlib\n\ndef verify(message, signature, e, n):\n    return signature > 0\n",
+   "solution": "import hashlib\n\ndef verify(message, signature, e, n):\n    digest = int(hashlib.sha256(message.encode()).hexdigest(), 16) % n\n    return pow(signature, e, n) == digest\n",
+   "hint": {
+    "en": "Hash the message to a number below `n`, then undo the signature with the public exponent: `pow(signature, e, n)`.",
+    "es": "Convierte el hash del mensaje en un número menor que `n` y luego deshaz la firma con el exponente público: `pow(signature, e, n)`."
+   },
+   "tests": [
+    [
+     "verify('Pay Ben $10. - Ana', 1554, 17, 3233)",
+     "True"
+    ],
+    [
+     "verify('Pay Ben $90. - Ana', 1554, 17, 3233)",
+     "False"
+    ],
+    [
+     "verify('Pay Ben $10. - Ana', 1555, 17, 3233)",
+     "False"
+    ]
+   ]
   }
  ],
  "sec-attacks": [
@@ -3765,6 +3967,115 @@
     [
      "blocked([], 3)",
      "[]"
+    ]
+   ]
+  },
+  {
+   "id": "lookalike",
+   "title": {
+    "en": "Spot a look-alike domain",
+    "es": "Detectar un dominio que imita a otro"
+   },
+   "prompt": {
+    "en": "Write `looks_like(domain, trusted)` that returns `True` when `domain` is **not** exactly `trusted` but becomes equal to it after replacing the look-alike characters `0`→`o`, `1`→`l`, `3`→`e`, `5`→`s` and `rn`→`m` (compare in lower case).",
+    "es": "Escribe `looks_like(domain, trusted)` que devuelva `True` cuando `domain` **no** es exactamente `trusted` pero se vuelve igual a él después de reemplazar los caracteres que se parecen `0`→`o`, `1`→`l`, `3`→`e`, `5`→`s` y `rn`→`m` (compara en minúsculas)."
+   },
+   "starter": "def looks_like(domain, trusted):\n    return domain != trusted\n",
+   "solution": "def looks_like(domain, trusted):\n    d, t = domain.lower(), trusted.lower()\n    if d == t:\n        return False\n    for fake, real in [(\"0\", \"o\"), (\"1\", \"l\"), (\"3\", \"e\"), (\"5\", \"s\"), (\"rn\", \"m\")]:\n        d = d.replace(fake, real)\n    return d == t\n",
+   "hint": {
+    "en": "Lower-case both, return `False` if they are already equal, then apply each `replace` and compare again.",
+    "es": "Pasa ambos a minúsculas, devuelve `False` si ya son iguales, luego aplica cada `replace` y vuelve a comparar."
+   },
+   "tests": [
+    [
+     "looks_like('g00gle.com', 'google.com')",
+     "True"
+    ],
+    [
+     "looks_like('google.com', 'google.com')",
+     "False"
+    ],
+    [
+     "looks_like('rnybank.com', 'mybank.com')",
+     "True"
+    ],
+    [
+     "looks_like('example.org', 'google.com')",
+     "False"
+    ],
+    [
+     "looks_like('PAYPA1.com', 'paypal.com')",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "param-query",
+   "title": {
+    "en": "Build a parameterized query",
+    "es": "Armar una consulta parametrizada"
+   },
+   "prompt": {
+    "en": "Write `search_query(name, max_age)` that returns a tuple `(sql, params)` for sqlite3: `sql` must be exactly `\"SELECT name FROM users WHERE name = ? AND age <= ?\"` and `params` the tuple `(name, max_age)`. Never put the values into the SQL string.",
+    "es": "Escribe `search_query(name, max_age)` que devuelva una tupla `(sql, params)` para sqlite3: `sql` debe ser exactamente `\"SELECT name FROM users WHERE name = ? AND age <= ?\"` y `params` la tupla `(name, max_age)`. Nunca pongas los valores dentro del texto SQL."
+   },
+   "starter": "def search_query(name, max_age):\n    return (f\"SELECT name FROM users WHERE name = '{name}' AND age <= {max_age}\", ())\n",
+   "solution": "def search_query(name, max_age):\n    return (\"SELECT name FROM users WHERE name = ? AND age <= ?\", (name, max_age))\n",
+   "hint": {
+    "en": "Return the fixed SQL text with two `?` placeholders and the values separately as a tuple.",
+    "es": "Devuelve el texto SQL fijo con dos marcadores `?` y los valores aparte en una tupla."
+   },
+   "tests": [
+    [
+     "search_query('ana', 30)",
+     "('SELECT name FROM users WHERE name = ? AND age <= ?', ('ana', 30))"
+    ],
+    [
+     "search_query(\"x' OR '1'='1\", 99)[1]",
+     "(\"x' OR '1'='1\", 99)"
+    ],
+    [
+     "\"?\" in search_query(\"ana\", 30)[0] and \"ana\" not in search_query(\"ana\", 30)[0]",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "lockout-delay",
+   "title": {
+    "en": "Growing lockout delay",
+    "es": "Bloqueo con espera creciente"
+   },
+   "prompt": {
+    "en": "Write `lockout_seconds(lockouts)` that returns how long an account stays locked after its n-th lockout: 30 seconds the first time, doubling each time (30, 60, 120, ...), but never more than 3600 seconds. For `lockouts` of 0, return 0.",
+    "es": "Escribe `lockout_seconds(lockouts)` que devuelva cuánto tiempo queda bloqueada una cuenta después de su bloqueo número n: 30 segundos la primera vez, duplicándose cada vez (30, 60, 120, ...), pero nunca más de 3600 segundos. Si `lockouts` es 0, devuelve 0."
+   },
+   "starter": "def lockout_seconds(lockouts):\n    return 30 * lockouts\n",
+   "solution": "def lockout_seconds(lockouts):\n    if lockouts <= 0:\n        return 0\n    return min(3600, 30 * 2 ** (lockouts - 1))\n",
+   "hint": {
+    "en": "`30 * 2 ** (lockouts - 1)` doubles each time; wrap it in `min(3600, ...)` and handle 0 first.",
+    "es": "`30 * 2 ** (lockouts - 1)` se duplica cada vez; envuélvelo en `min(3600, ...)` y maneja primero el 0."
+   },
+   "tests": [
+    [
+     "lockout_seconds(1)",
+     "30"
+    ],
+    [
+     "lockout_seconds(3)",
+     "120"
+    ],
+    [
+     "lockout_seconds(0)",
+     "0"
+    ],
+    [
+     "lockout_seconds(10)",
+     "3600"
+    ],
+    [
+     "lockout_seconds(7)",
+     "1920"
     ]
    ]
   }
@@ -3872,6 +4183,1003 @@
     [
      "mask_email('chen@mail.co')",
      "'c***@mail.co'"
+    ]
+   ]
+  },
+  {
+   "id": "role-check",
+   "title": {
+    "en": "Check a role permission",
+    "es": "Revisar un permiso de rol"
+   },
+   "prompt": {
+    "en": "Write `allowed(roles, role, action)` where `roles` maps role names to sets of actions. Return `True` only if `role` exists and its set contains `action`; unknown roles are denied (never raise an error).",
+    "es": "Escribe `allowed(roles, role, action)` donde `roles` asocia nombres de roles con conjuntos de acciones. Devuelve `True` solo si `role` existe y su conjunto contiene `action`; los roles desconocidos se niegan (nunca lances un error)."
+   },
+   "starter": "def allowed(roles, role, action):\n    return action in roles[role]\n",
+   "solution": "def allowed(roles, role, action):\n    return action in roles.get(role, set())\n",
+   "hint": {
+    "en": "`roles.get(role, set())` returns an empty set for unknown roles, so the check denies by default instead of crashing.",
+    "es": "`roles.get(role, set())` devuelve un conjunto vacío para roles desconocidos, así que la revisión niega por defecto en vez de fallar."
+   },
+   "tests": [
+    [
+     "allowed({'viewer': {'read'}}, 'viewer', 'read')",
+     "True"
+    ],
+    [
+     "allowed({'viewer': {'read'}}, 'viewer', 'delete')",
+     "False"
+    ],
+    [
+     "allowed({'viewer': {'read'}}, 'hacker', 'read')",
+     "False"
+    ],
+    [
+     "allowed({}, 'admin', 'delete')",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "rule-321",
+   "title": {
+    "en": "Check the 3-2-1 rule",
+    "es": "Revisar la regla 3-2-1"
+   },
+   "prompt": {
+    "en": "Write `passes_321(copies)` where `copies` is a list of dicts with `\"type\"` (like `\"SSD\"`, `\"HDD\"`, `\"cloud\"`) and `\"offsite\"` (bool). Return `True` if there are at least 3 copies, at least 2 different types, and at least 1 off-site copy.",
+    "es": "Escribe `passes_321(copies)` donde `copies` es una lista de diccionarios con `\"type\"` (como `\"SSD\"`, `\"HDD\"`, `\"cloud\"`) y `\"offsite\"` (booleano). Devuelve `True` si hay al menos 3 copias, al menos 2 tipos distintos y al menos 1 copia fuera del sitio."
+   },
+   "starter": "def passes_321(copies):\n    return len(copies) >= 3\n",
+   "solution": "def passes_321(copies):\n    return (len(copies) >= 3 and len({c[\"type\"] for c in copies}) >= 2\n            and any(c[\"offsite\"] for c in copies))\n",
+   "hint": {
+    "en": "Three checks joined with `and`: `len(copies) >= 3`, a set of types with at least 2 members, and `any(c[\"offsite\"] for c in copies)`.",
+    "es": "Tres revisiones unidas con `and`: `len(copies) >= 3`, un conjunto de tipos con al menos 2 elementos y `any(c[\"offsite\"] for c in copies)`."
+   },
+   "tests": [
+    [
+     "passes_321([{'type': 'SSD', 'offsite': False}, {'type': 'HDD', 'offsite': False}, {'type': 'cloud', 'offsite': True}])",
+     "True"
+    ],
+    [
+     "passes_321([{'type': 'SSD', 'offsite': False}, {'type': 'SSD', 'offsite': False}, {'type': 'SSD', 'offsite': True}])",
+     "False"
+    ],
+    [
+     "passes_321([{'type': 'SSD', 'offsite': False}, {'type': 'HDD', 'offsite': False}, {'type': 'HDD', 'offsite': False}])",
+     "False"
+    ],
+    [
+     "passes_321([{'type': 'cloud', 'offsite': True}, {'type': 'HDD', 'offsite': False}])",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "keyed-pseudonym",
+   "title": {
+    "en": "A keyed pseudonym",
+    "es": "Un seudónimo con clave"
+   },
+   "prompt": {
+    "en": "Write `pseudonym(key, email)` that returns the first 10 hex characters of `HMAC-SHA256(key, email in lower case)`, with `key` given as bytes. The same person must get the same pseudonym whatever the capitalization of their email.",
+    "es": "Escribe `pseudonym(key, email)` que devuelva los primeros 10 caracteres hex de `HMAC-SHA256(key, correo en minúsculas)`, con `key` dada como bytes. La misma persona debe recibir el mismo seudónimo sin importar las mayúsculas de su correo."
+   },
+   "starter": "import hashlib\n\ndef pseudonym(key, email):\n    return hashlib.sha256(email.encode()).hexdigest()[:10]\n",
+   "solution": "import hashlib\nimport hmac\n\ndef pseudonym(key, email):\n    return hmac.new(key, email.lower().encode(), hashlib.sha256).hexdigest()[:10]\n",
+   "hint": {
+    "en": "`hmac.new(key, email.lower().encode(), hashlib.sha256).hexdigest()[:10]`.",
+    "es": "`hmac.new(key, email.lower().encode(), hashlib.sha256).hexdigest()[:10]`."
+   },
+   "tests": [
+    [
+     "pseudonym(b'stored-in-a-key-vault-not-in-code', 'ana@example.com')",
+     "'c749b5e112'"
+    ],
+    [
+     "pseudonym(b'k', 'Ana@Example.com') == pseudonym(b'k', 'ana@example.com')",
+     "True"
+    ],
+    [
+     "pseudonym(b'k1', 'ana@example.com') != pseudonym(b'k2', 'ana@example.com')",
+     "True"
+    ]
+   ]
+  }
+ ],
+ "sec-web-security": [
+  {
+   "id": "rank-findings",
+   "title": {
+    "en": "Rank findings by risk",
+    "es": "Ordenar hallazgos por riesgo"
+   },
+   "prompt": {
+    "en": "Write `rank(findings)` that takes a list of `(name, likelihood, impact)` tuples and returns the names ordered by `likelihood * impact`, highest first; break ties alphabetically by name.",
+    "es": "Escribe `rank(findings)` que reciba una lista de tuplas `(name, likelihood, impact)` y devuelva los nombres ordenados por `likelihood * impact`, de mayor a menor; desempata alfabéticamente por nombre."
+   },
+   "starter": "def rank(findings):\n    return [name for name, likelihood, impact in findings]\n",
+   "solution": "def rank(findings):\n    ordered = sorted(findings, key=lambda f: (-f[1] * f[2], f[0]))\n    return [name for name, likelihood, impact in ordered]\n",
+   "hint": {
+    "en": "Sort with a key tuple: `(-likelihood * impact, name)`. The minus sign puts the biggest risk first, and the name breaks ties.",
+    "es": "Ordena con una tupla como clave: `(-likelihood * impact, name)`. El signo menos pone primero el riesgo mayor y el nombre desempata."
+   },
+   "tests": [
+    [
+     "rank([('xss', 3, 4), ('idor', 5, 4), ('debug', 4, 2)])",
+     "['idor', 'xss', 'debug']"
+    ],
+    [
+     "rank([('b', 2, 2), ('a', 4, 1), ('c', 1, 1)])",
+     "['a', 'b', 'c']"
+    ],
+    [
+     "rank([])",
+     "[]"
+    ],
+    [
+     "rank([('only', 1, 5)])",
+     "['only']"
+    ]
+   ]
+  },
+  {
+   "id": "safe-ping",
+   "title": {
+    "en": "A safe ping command",
+    "es": "Un comando ping seguro"
+   },
+   "prompt": {
+    "en": "Write `ping_args(host)` that returns the argument list `[\"ping\", \"-c\", \"1\", host]` only if `host` is a valid IP address (use `ipaddress.ip_address`), and returns `None` for anything else, such as `\"8.8.8.8; rm -rf ~\"`.",
+    "es": "Escribe `ping_args(host)` que devuelva la lista de argumentos `[\"ping\", \"-c\", \"1\", host]` solo si `host` es una dirección IP válida (usa `ipaddress.ip_address`), y que devuelva `None` para cualquier otra cosa, como `\"8.8.8.8; rm -rf ~\"`."
+   },
+   "starter": "import ipaddress\n\ndef ping_args(host):\n    return [\"ping\", \"-c\", \"1\", host]\n",
+   "solution": "import ipaddress\n\ndef ping_args(host):\n    try:\n        ipaddress.ip_address(host)\n    except ValueError:\n        return None\n    return [\"ping\", \"-c\", \"1\", host]\n",
+   "hint": {
+    "en": "`ipaddress.ip_address(host)` raises `ValueError` for anything that is not an IP address. Catch it with `try`/`except` and return `None`.",
+    "es": "`ipaddress.ip_address(host)` lanza `ValueError` para cualquier cosa que no sea una dirección IP. Atrápalo con `try`/`except` y devuelve `None`."
+   },
+   "tests": [
+    [
+     "ping_args('8.8.8.8')",
+     "['ping', '-c', '1', '8.8.8.8']"
+    ],
+    [
+     "ping_args('8.8.8.8; rm -rf ~')",
+     "None"
+    ],
+    [
+     "ping_args('2001:db8::1')",
+     "['ping', '-c', '1', '2001:db8::1']"
+    ],
+    [
+     "ping_args('example.com && whoami')",
+     "None"
+    ],
+    [
+     "ping_args('')",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "safe-path",
+   "title": {
+    "en": "Stay inside the folder",
+    "es": "Quedarse dentro de la carpeta"
+   },
+   "prompt": {
+    "en": "Write `safe_path(base, name)` that joins `name` onto the folder `base` with `posixpath.join`, resolves it with `posixpath.normpath`, and returns the resolved path only if it is still inside `base` (it starts with `base + \"/\"`); otherwise return `None`.",
+    "es": "Escribe `safe_path(base, name)` que una `name` a la carpeta `base` con `posixpath.join`, la resuelva con `posixpath.normpath` y devuelva la ruta resuelta solo si sigue dentro de `base` (empieza con `base + \"/\"`); si no, devuelve `None`."
+   },
+   "starter": "import posixpath\n\ndef safe_path(base, name):\n    return base + \"/\" + name.replace(\"../\", \"\")\n",
+   "solution": "import posixpath\n\ndef safe_path(base, name):\n    full = posixpath.normpath(posixpath.join(base, name))\n    if full.startswith(base + \"/\"):\n        return full\n    return None\n",
+   "hint": {
+    "en": "Resolve first, check second: `full = posixpath.normpath(posixpath.join(base, name))`, then test `full.startswith(base + \"/\")`.",
+    "es": "Primero resuelve y después revisa: `full = posixpath.normpath(posixpath.join(base, name))`, y luego prueba `full.startswith(base + \"/\")`."
+   },
+   "tests": [
+    [
+     "safe_path('/srv/up', 'cat.png')",
+     "'/srv/up/cat.png'"
+    ],
+    [
+     "safe_path('/srv/up', '../../etc/passwd')",
+     "None"
+    ],
+    [
+     "safe_path('/srv/up', '/etc/passwd')",
+     "None"
+    ],
+    [
+     "safe_path('/srv/up', 'a/../b.txt')",
+     "'/srv/up/b.txt'"
+    ],
+    [
+     "safe_path('/srv/up', '....//....//etc/passwd')",
+     "'/srv/up/..../..../etc/passwd'"
+    ],
+    [
+     "safe_path('/srv/up', '../up2/x')",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "safe-href",
+   "title": {
+    "en": "Allow only safe links",
+    "es": "Permitir solo enlaces seguros"
+   },
+   "prompt": {
+    "en": "Write `safe_href(url)` that returns `url` unchanged when its scheme (from `urllib.parse.urlparse`) is `http` or `https`, or when it is a relative link starting with `/` but not `//`; return `\"#\"` for anything else, such as `javascript:` links.",
+    "es": "Escribe `safe_href(url)` que devuelva `url` sin cambios cuando su esquema (de `urllib.parse.urlparse`) sea `http` o `https`, o cuando sea un enlace relativo que empiece con `/` pero no con `//`; devuelve `\"#\"` para cualquier otra cosa, como los enlaces `javascript:`."
+   },
+   "starter": "from urllib.parse import urlparse\n\ndef safe_href(url):\n    return url\n",
+   "solution": "from urllib.parse import urlparse\n\ndef safe_href(url):\n    if urlparse(url).scheme.lower() in (\"http\", \"https\"):\n        return url\n    if url.startswith(\"/\") and not url.startswith(\"//\"):\n        return url\n    return \"#\"\n",
+   "hint": {
+    "en": "`urlparse(url).scheme` is the part before the colon, already lower-case for `JavaScript:` too. Handle relative links (`/page`) separately, but reject `//evil.example`, which browsers treat as another site.",
+    "es": "`urlparse(url).scheme` es la parte antes de los dos puntos, ya en minúsculas incluso para `JavaScript:`. Maneja aparte los enlaces relativos (`/page`), pero rechaza `//evil.example`, que los navegadores tratan como otro sitio."
+   },
+   "tests": [
+    [
+     "safe_href('https://example.com/a')",
+     "'https://example.com/a'"
+    ],
+    [
+     "safe_href('javascript:alert(1)')",
+     "'#'"
+    ],
+    [
+     "safe_href('JavaScript:alert(1)')",
+     "'#'"
+    ],
+    [
+     "safe_href('/profile')",
+     "'/profile'"
+    ],
+    [
+     "safe_href('//evil.example')",
+     "'#'"
+    ],
+    [
+     "safe_href('data:text/html,hi')",
+     "'#'"
+    ]
+   ]
+  },
+  {
+   "id": "csrf-check",
+   "title": {
+    "en": "Check a CSRF token",
+    "es": "Revisar un token CSRF"
+   },
+   "prompt": {
+    "en": "Write `make_token(secret, session)` that returns the first 20 hex characters of `HMAC-SHA256(secret, session)` (both are `bytes`), and `check_token(secret, session, sent)` that returns whether `sent` equals the expected token, compared with `hmac.compare_digest`.",
+    "es": "Escribe `make_token(secret, session)` que devuelva los primeros 20 caracteres hex de `HMAC-SHA256(secret, session)` (ambos son `bytes`), y `check_token(secret, session, sent)` que diga si `sent` es igual al token esperado, comparando con `hmac.compare_digest`."
+   },
+   "starter": "import hashlib\nimport hmac\n\ndef make_token(secret, session):\n    return session.hex()[:20]\n\ndef check_token(secret, session, sent):\n    return True\n",
+   "solution": "import hashlib\nimport hmac\n\ndef make_token(secret, session):\n    return hmac.new(secret, session, hashlib.sha256).hexdigest()[:20]\n\ndef check_token(secret, session, sent):\n    return hmac.compare_digest(sent, make_token(secret, session))\n",
+   "hint": {
+    "en": "`hmac.new(secret, session, hashlib.sha256).hexdigest()[:20]` makes the token; to check, rebuild it and compare with `hmac.compare_digest(sent, expected)`.",
+    "es": "`hmac.new(secret, session, hashlib.sha256).hexdigest()[:20]` crea el token; para revisarlo, vuelve a crearlo y compara con `hmac.compare_digest(sent, expected)`."
+   },
+   "tests": [
+    [
+     "make_token(b'k', b's1')",
+     "__import__('hmac').new(b'k', b's1', 'sha256').hexdigest()[:20]"
+    ],
+    [
+     "check_token(b'k', b's1', make_token(b'k', b's1'))",
+     "True"
+    ],
+    [
+     "check_token(b'k', b's2', make_token(b'k', b's1'))",
+     "False"
+    ],
+    [
+     "check_token(b'other', b's1', make_token(b'k', b's1'))",
+     "False"
+    ],
+    [
+     "check_token(b'k', b's1', '')",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "owner-check",
+   "title": {
+    "en": "Only the owner sees it",
+    "es": "Solo el dueño lo ve"
+   },
+   "prompt": {
+    "en": "Write `view_invoice(user, invoice_id, invoices)` where `invoices` maps ids to dicts with `\"owner\"` and `\"total\"`. Return the total if the invoice exists and belongs to `user`, and the string `\"404\"` otherwise (missing or someone else's).",
+    "es": "Escribe `view_invoice(user, invoice_id, invoices)` donde `invoices` asocia ids con diccionarios que tienen `\"owner\"` y `\"total\"`. Devuelve el total si la factura existe y pertenece a `user`, y el texto `\"404\"` en cualquier otro caso (si no existe o es de otra persona)."
+   },
+   "starter": "def view_invoice(user, invoice_id, invoices):\n    invoice = invoices.get(invoice_id)\n    return invoice[\"total\"] if invoice else \"404\"\n",
+   "solution": "def view_invoice(user, invoice_id, invoices):\n    invoice = invoices.get(invoice_id)\n    if invoice is None or invoice[\"owner\"] != user:\n        return \"404\"\n    return invoice[\"total\"]\n",
+   "hint": {
+    "en": "Look the invoice up with `.get`, then return `\"404\"` if it is `None` **or** its owner is not `user`. Using the same answer for both hides which ids exist.",
+    "es": "Busca la factura con `.get` y devuelve `\"404\"` si es `None` **o** si su dueño no es `user`. Usar la misma respuesta para ambos casos oculta qué ids existen."
+   },
+   "tests": [
+    [
+     "view_invoice('ana', 1, {1: {'owner': 'ana', 'total': 120}})",
+     "120"
+    ],
+    [
+     "view_invoice('ana', 2, {2: {'owner': 'ben', 'total': 980}})",
+     "'404'"
+    ],
+    [
+     "view_invoice('ana', 3, {1: {'owner': 'ana', 'total': 120}})",
+     "'404'"
+    ],
+    [
+     "view_invoice('ben', 2, {2: {'owner': 'ben', 'total': 980}})",
+     "980"
+    ]
+   ]
+  }
+ ],
+ "sec-identity-access": [
+  {
+   "id": "status-code",
+   "title": {
+    "en": "401 or 403?",
+    "es": "¿401 o 403?"
+   },
+   "prompt": {
+    "en": "Write `status(user, permission, perms)` where `user` is a username or `None` and `perms` maps usernames to sets of permissions. Return `401` if `user` is `None` or not in `perms`, `403` if the user lacks `permission`, and `200` otherwise.",
+    "es": "Escribe `status(user, permission, perms)` donde `user` es un nombre de usuario o `None` y `perms` asocia nombres de usuario con conjuntos de permisos. Devuelve `401` si `user` es `None` o no está en `perms`, `403` si al usuario le falta `permission`, y `200` en los demás casos."
+   },
+   "starter": "def status(user, permission, perms):\n    if permission in perms.get(user, set()):\n        return 200\n    return 403\n",
+   "solution": "def status(user, permission, perms):\n    if user is None or user not in perms:\n        return 401\n    if permission not in perms[user]:\n        return 403\n    return 200\n",
+   "hint": {
+    "en": "Check identity first (401), then permission (403). The order matters: an unknown user should never get a 403.",
+    "es": "Revisa primero la identidad (401) y después el permiso (403). El orden importa: un usuario desconocido nunca debe recibir un 403."
+   },
+   "tests": [
+    [
+     "status(None, 'read', {'ana': {'read'}})",
+     "401"
+    ],
+    [
+     "status('zoe', 'read', {'ana': {'read'}})",
+     "401"
+    ],
+    [
+     "status('ana', 'write', {'ana': {'read'}})",
+     "403"
+    ],
+    [
+     "status('ana', 'read', {'ana': {'read'}})",
+     "200"
+    ],
+    [
+     "status('ana', 'read', {'ana': set()})",
+     "403"
+    ]
+   ]
+  },
+  {
+   "id": "hotp",
+   "title": {
+    "en": "Implement HOTP",
+    "es": "Implementar HOTP"
+   },
+   "prompt": {
+    "en": "Write `hotp(key, counter)` that returns the 6-digit HOTP code as a string (RFC 4226): HMAC-SHA1 of the counter packed as 8 big-endian bytes, take `offset = mac[-1] & 0x0F`, read 4 bytes from there as a big-endian integer, clear the top bit with `& 0x7FFFFFFF`, and keep the last 6 digits with leading zeros.",
+    "es": "Escribe `hotp(key, counter)` que devuelva el código HOTP de 6 dígitos como texto (RFC 4226): HMAC-SHA1 del contador empaquetado como 8 bytes big-endian, toma `offset = mac[-1] & 0x0F`, lee 4 bytes desde ahí como entero big-endian, borra el bit más alto con `& 0x7FFFFFFF` y conserva los últimos 6 dígitos con ceros a la izquierda."
+   },
+   "starter": "import hashlib\nimport hmac\nimport struct\n\ndef hotp(key, counter):\n    mac = hmac.new(key, struct.pack(\">Q\", counter), hashlib.sha1).digest()\n    return str(int.from_bytes(mac[:4], \"big\") % 1000000)\n",
+   "solution": "import hashlib\nimport hmac\nimport struct\n\ndef hotp(key, counter):\n    mac = hmac.new(key, struct.pack(\">Q\", counter), hashlib.sha1).digest()\n    offset = mac[-1] & 0x0F\n    number = struct.unpack(\">I\", mac[offset:offset + 4])[0] & 0x7FFFFFFF\n    return str(number % 1000000).zfill(6)\n",
+   "hint": {
+    "en": "`struct.unpack(\">I\", mac[offset:offset + 4])[0]` reads the 4 bytes; finish with `str(number % 1000000).zfill(6)` so codes like 012345 keep their zero.",
+    "es": "`struct.unpack(\">I\", mac[offset:offset + 4])[0]` lee los 4 bytes; termina con `str(number % 1000000).zfill(6)` para que códigos como 012345 conserven su cero."
+   },
+   "tests": [
+    [
+     "hotp(b'12345678901234567890', 0)",
+     "'755224'"
+    ],
+    [
+     "hotp(b'12345678901234567890', 1)",
+     "'287082'"
+    ],
+    [
+     "hotp(b'12345678901234567890', 4)",
+     "'338314'"
+    ],
+    [
+     "hotp(b'12345678901234567890', 9)",
+     "'520489'"
+    ],
+    [
+     "len(hotp(b'k', 123))",
+     "6"
+    ]
+   ]
+  },
+  {
+   "id": "cookie-header",
+   "title": {
+    "en": "A hardened cookie",
+    "es": "Una cookie reforzada"
+   },
+   "prompt": {
+    "en": "Write `session_cookie(sid, max_age)` that returns the header value `\"sid=<sid>; Max-Age=<max_age>; Path=/; HttpOnly; Secure; SameSite=Lax\"`, or `None` if `sid` is shorter than 20 characters (too short to be unguessable).",
+    "es": "Escribe `session_cookie(sid, max_age)` que devuelva el valor del encabezado `\"sid=<sid>; Max-Age=<max_age>; Path=/; HttpOnly; Secure; SameSite=Lax\"`, o `None` si `sid` tiene menos de 20 caracteres (demasiado corto para que no se pueda adivinar)."
+   },
+   "starter": "def session_cookie(sid, max_age):\n    return f\"sid={sid}\"\n",
+   "solution": "def session_cookie(sid, max_age):\n    if len(sid) < 20:\n        return None\n    return f\"sid={sid}; Max-Age={max_age}; Path=/; HttpOnly; Secure; SameSite=Lax\"\n",
+   "hint": {
+    "en": "Check the length first and return `None`; then build the string with an f-string in exactly the order shown.",
+    "es": "Revisa primero la longitud y devuelve `None`; luego arma el texto con un f-string exactamente en el orden indicado."
+   },
+   "tests": [
+    [
+     "session_cookie('a' * 24, 900)",
+     "'sid=aaaaaaaaaaaaaaaaaaaaaaaa; Max-Age=900; Path=/; HttpOnly; Secure; SameSite=Lax'"
+    ],
+    [
+     "'HttpOnly; Secure' in session_cookie('x' * 32, 60)",
+     "True"
+    ],
+    [
+     "session_cookie('short', 60)",
+     "None"
+    ],
+    [
+     "session_cookie('b' * 20, 0).endswith('SameSite=Lax')",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "session-alive",
+   "title": {
+    "en": "Is the session still valid?",
+    "es": "¿La sesión sigue siendo válida?"
+   },
+   "prompt": {
+    "en": "Write `alive(created, last_seen, now, idle=900, absolute=28800)` that returns `True` only if fewer than `idle` seconds have passed since `last_seen` **and** fewer than `absolute` seconds since `created` (use `<=` for the limits: exactly the limit is still alive).",
+    "es": "Escribe `alive(created, last_seen, now, idle=900, absolute=28800)` que devuelva `True` solo si han pasado como máximo `idle` segundos desde `last_seen` **y** como máximo `absolute` segundos desde `created` (usa `<=` en los límites: justo en el límite todavía está viva)."
+   },
+   "starter": "def alive(created, last_seen, now, idle=900, absolute=28800):\n    return now - last_seen <= idle\n",
+   "solution": "def alive(created, last_seen, now, idle=900, absolute=28800):\n    return now - last_seen <= idle and now - created <= absolute\n",
+   "hint": {
+    "en": "Two conditions joined with `and`: `now - last_seen <= idle` and `now - created <= absolute`.",
+    "es": "Dos condiciones unidas con `and`: `now - last_seen <= idle` y `now - created <= absolute`."
+   },
+   "tests": [
+    [
+     "alive(0, 600, 1400)",
+     "True"
+    ],
+    [
+     "alive(0, 0, 901)",
+     "False"
+    ],
+    [
+     "alive(0, 28700, 28900)",
+     "False"
+    ],
+    [
+     "alive(0, 28000, 28800)",
+     "True"
+    ],
+    [
+     "alive(100, 100, 130, idle=30)",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "jwt-payload",
+   "title": {
+    "en": "Read a JWT payload",
+    "es": "Leer el contenido de un JWT"
+   },
+   "prompt": {
+    "en": "Write `payload(token)` that returns the middle part of a JWT decoded into a Python dict. Add back the `=` padding that base64url removes (`\"=\" * (-len(part) % 4)`) before calling `base64.urlsafe_b64decode`, then `json.loads` the result.",
+    "es": "Escribe `payload(token)` que devuelva la parte central de un JWT decodificada como diccionario de Python. Agrega de vuelta el relleno `=` que base64url quita (`\"=\" * (-len(part) % 4)`) antes de llamar a `base64.urlsafe_b64decode`, y luego aplica `json.loads` al resultado."
+   },
+   "starter": "import base64\nimport json\n\ndef payload(token):\n    return token.split(\".\")[1]\n",
+   "solution": "import base64\nimport json\n\ndef payload(token):\n    part = token.split(\".\")[1]\n    data = base64.urlsafe_b64decode(part + \"=\" * (-len(part) % 4))\n    return json.loads(data)\n",
+   "hint": {
+    "en": "Split on `.` and take index 1; pad with `\"=\" * (-len(part) % 4)`; decode with `urlsafe_b64decode`; parse with `json.loads`. Remember: reading a payload is not verifying it.",
+    "es": "Separa por `.` y toma el índice 1; rellena con `\"=\" * (-len(part) % 4)`; decodifica con `urlsafe_b64decode`; interpreta con `json.loads`. Recuerda: leer el contenido no es verificarlo."
+   },
+   "tests": [
+    [
+     "payload('eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbmEiLCJyb2xlIjoic3R1ZGVudCJ9.sig')",
+     "{'sub': 'ana', 'role': 'student'}"
+    ],
+    [
+     "payload('x.eyJhIjoxfQ.y')",
+     "{'a': 1}"
+    ],
+    [
+     "payload('x.eyJleHAiOjEwMDA5MDB9.y')['exp']",
+     "1000900"
+    ]
+   ]
+  },
+  {
+   "id": "pkce",
+   "title": {
+    "en": "Compute a PKCE challenge",
+    "es": "Calcular un desafío PKCE"
+   },
+   "prompt": {
+    "en": "Write `code_challenge(verifier)` that returns the PKCE S256 challenge: the SHA-256 digest of the verifier (as ASCII bytes), base64url-encoded with the trailing `=` padding removed, as a string.",
+    "es": "Escribe `code_challenge(verifier)` que devuelva el desafío PKCE S256: el resumen SHA-256 del verificador (como bytes ASCII), codificado en base64url sin el relleno `=` final, como texto."
+   },
+   "starter": "import base64\nimport hashlib\n\ndef code_challenge(verifier):\n    return base64.b64encode(verifier.encode()).decode()\n",
+   "solution": "import base64\nimport hashlib\n\ndef code_challenge(verifier):\n    digest = hashlib.sha256(verifier.encode()).digest()\n    return base64.urlsafe_b64encode(digest).rstrip(b\"=\").decode()\n",
+   "hint": {
+    "en": "`hashlib.sha256(verifier.encode()).digest()` gives 32 raw bytes; then `base64.urlsafe_b64encode(...).rstrip(b\"=\").decode()`.",
+    "es": "`hashlib.sha256(verifier.encode()).digest()` da 32 bytes crudos; luego `base64.urlsafe_b64encode(...).rstrip(b\"=\").decode()`."
+   },
+   "tests": [
+    [
+     "code_challenge('dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk')",
+     "'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM'"
+    ],
+    [
+     "len(code_challenge('a' * 43))",
+     "43"
+    ],
+    [
+     "'=' in code_challenge('abc')",
+     "False"
+    ],
+    [
+     "code_challenge('x') != code_challenge('y')",
+     "True"
+    ]
+   ]
+  }
+ ],
+ "sec-network-security": [
+  {
+   "id": "cert-name",
+   "title": {
+    "en": "Does the certificate name match?",
+    "es": "¿Coincide el nombre del certificado?"
+   },
+   "prompt": {
+    "en": "Write `name_matches(pattern, host)` for certificate names. An exact name matches only itself (ignore upper/lower case). A wildcard `*.example.com` matches a host with exactly one extra label in front, such as `shop.example.com`, but not `example.com` or `a.b.example.com`.",
+    "es": "Escribe `name_matches(pattern, host)` para nombres de certificados. Un nombre exacto coincide solo consigo mismo (sin importar mayúsculas o minúsculas). Un comodín `*.example.com` coincide con un host que tenga exactamente una etiqueta extra adelante, como `shop.example.com`, pero no con `example.com` ni con `a.b.example.com`."
+   },
+   "starter": "def name_matches(pattern, host):\n    return host.endswith(pattern.replace(\"*\", \"\"))\n",
+   "solution": "def name_matches(pattern, host):\n    pattern, host = pattern.lower(), host.lower()\n    if pattern.startswith(\"*.\"):\n        first, _, rest = host.partition(\".\")\n        return first != \"\" and rest == pattern[2:]\n    return pattern == host\n",
+   "hint": {
+    "en": "Lower-case both. For a wildcard, split the host at its first dot with `partition(\".\")`: the left part must be non-empty and the right part must equal the pattern without `*.`.",
+    "es": "Pasa ambos a minúsculas. Para un comodín, separa el host en su primer punto con `partition(\".\")`: la parte izquierda no debe estar vacía y la derecha debe ser igual al patrón sin `*.`."
+   },
+   "tests": [
+    [
+     "name_matches('*.example.com', 'shop.example.com')",
+     "True"
+    ],
+    [
+     "name_matches('*.example.com', 'example.com')",
+     "False"
+    ],
+    [
+     "name_matches('*.example.com', 'a.b.example.com')",
+     "False"
+    ],
+    [
+     "name_matches('www.example.com', 'WWW.Example.com')",
+     "True"
+    ],
+    [
+     "name_matches('*.example.com', 'shop.badexample.com')",
+     "False"
+    ],
+    [
+     "name_matches('example.com', 'evil-example.com')",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "first-match",
+   "title": {
+    "en": "First matching rule wins",
+    "es": "Gana la primera regla que coincide"
+   },
+   "prompt": {
+    "en": "Write `decide(rules, src, port)` where `rules` is a list of `(action, network, port)` tuples such as `(\"allow\", \"10.0.0.0/24\", 22)`. Return the action of the first rule whose port equals `port` and whose network contains `src` (use `ipaddress`); return `\"deny\"` if none matches.",
+    "es": "Escribe `decide(rules, src, port)` donde `rules` es una lista de tuplas `(action, network, port)` como `(\"allow\", \"10.0.0.0/24\", 22)`. Devuelve la acción de la primera regla cuyo puerto sea igual a `port` y cuya red contenga a `src` (usa `ipaddress`); devuelve `\"deny\"` si ninguna coincide."
+   },
+   "starter": "import ipaddress\n\ndef decide(rules, src, port):\n    for action, network, rule_port in rules:\n        if rule_port == port:\n            return action\n    return \"allow\"\n",
+   "solution": "import ipaddress\n\ndef decide(rules, src, port):\n    address = ipaddress.ip_address(src)\n    for action, network, rule_port in rules:\n        if rule_port == port and address in ipaddress.ip_network(network):\n            return action\n    return \"deny\"\n",
+   "hint": {
+    "en": "`ipaddress.ip_address(src) in ipaddress.ip_network(network)` tests membership. Return inside the loop at the first match, and `\"deny\"` after it.",
+    "es": "`ipaddress.ip_address(src) in ipaddress.ip_network(network)` comprueba la pertenencia. Devuelve dentro del ciclo en la primera coincidencia, y `\"deny\"` después de él."
+   },
+   "tests": [
+    [
+     "decide([('allow', '0.0.0.0/0', 443)], '203.0.113.9', 443)",
+     "'allow'"
+    ],
+    [
+     "decide([('allow', '10.0.0.0/24', 22)], '203.0.113.9', 22)",
+     "'deny'"
+    ],
+    [
+     "decide([('deny', '203.0.113.9/32', 22), ('allow', '0.0.0.0/0', 22)], '203.0.113.9', 22)",
+     "'deny'"
+    ],
+    [
+     "decide([('allow', '0.0.0.0/0', 22), ('deny', '203.0.113.9/32', 22)], '203.0.113.9', 22)",
+     "'allow'"
+    ],
+    [
+     "decide([], '10.0.0.1', 80)",
+     "'deny'"
+    ]
+   ]
+  },
+  {
+   "id": "dns-accept",
+   "title": {
+    "en": "Accept only the right DNS answer",
+    "es": "Aceptar solo la respuesta DNS correcta"
+   },
+   "prompt": {
+    "en": "Write `accept(query, answer)` where both are dicts with keys `\"id\"`, `\"port\"` and `\"name\"`. Return `True` only if all three match; DNS names are case-insensitive, so compare names in lower case.",
+    "es": "Escribe `accept(query, answer)` donde ambos son diccionarios con las claves `\"id\"`, `\"port\"` y `\"name\"`. Devuelve `True` solo si las tres coinciden; los nombres DNS no distinguen mayúsculas, así que compara los nombres en minúsculas."
+   },
+   "starter": "def accept(query, answer):\n    return query[\"name\"] == answer[\"name\"]\n",
+   "solution": "def accept(query, answer):\n    return (query[\"id\"] == answer[\"id\"] and query[\"port\"] == answer[\"port\"]\n            and query[\"name\"].lower() == answer[\"name\"].lower())\n",
+   "hint": {
+    "en": "Join three comparisons with `and`, using `.lower()` on both names.",
+    "es": "Une tres comparaciones con `and`, usando `.lower()` en ambos nombres."
+   },
+   "tests": [
+    [
+     "accept({'id': 7, 'port': 5353, 'name': 'bank.example'}, {'id': 7, 'port': 5353, 'name': 'bank.example'})",
+     "True"
+    ],
+    [
+     "accept({'id': 7, 'port': 5353, 'name': 'bank.example'}, {'id': 8, 'port': 5353, 'name': 'bank.example'})",
+     "False"
+    ],
+    [
+     "accept({'id': 7, 'port': 5353, 'name': 'bank.example'}, {'id': 7, 'port': 53, 'name': 'bank.example'})",
+     "False"
+    ],
+    [
+     "accept({'id': 7, 'port': 5353, 'name': 'bank.example'}, {'id': 7, 'port': 5353, 'name': 'BANK.example'})",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "tcp-ports",
+   "title": {
+    "en": "Read the ports from a TCP header",
+    "es": "Leer los puertos de un encabezado TCP"
+   },
+   "prompt": {
+    "en": "Write `ports(packet)` that takes the raw bytes of an IPv4 packet carrying TCP and returns `(source_port, destination_port)`. The IP header length in bytes is `(packet[0] & 0x0F) * 4`; the two ports are the first 4 bytes after it, as big-endian 16-bit numbers.",
+    "es": "Escribe `ports(packet)` que reciba los bytes crudos de un paquete IPv4 que lleva TCP y devuelva `(source_port, destination_port)`. La longitud del encabezado IP en bytes es `(packet[0] & 0x0F) * 4`; los dos puertos son los primeros 4 bytes después de él, como números big-endian de 16 bits."
+   },
+   "starter": "import struct\n\ndef ports(packet):\n    return struct.unpack(\">HH\", packet[20:24])[::-1]\n",
+   "solution": "import struct\n\ndef ports(packet):\n    start = (packet[0] & 0x0F) * 4\n    return struct.unpack(\">HH\", packet[start:start + 4])\n",
+   "hint": {
+    "en": "Compute `start = (packet[0] & 0x0F) * 4` instead of assuming 20 (IP options can make the header longer), then `struct.unpack(\">HH\", packet[start:start + 4])`.",
+    "es": "Calcula `start = (packet[0] & 0x0F) * 4` en vez de suponer 20 (las opciones de IP pueden alargar el encabezado), y luego `struct.unpack(\">HH\", packet[start:start + 4])`."
+   },
+   "tests": [
+    [
+     "ports(bytes([0x45] + [0] * 19) + bytes([0xC3, 0x50, 0x00, 0x50]) + bytes(16))",
+     "(50000, 80)"
+    ],
+    [
+     "ports(bytes([0x46] + [0] * 23) + bytes([0x01, 0xBB, 0xD4, 0x31]) + bytes(16))",
+     "(443, 54321)"
+    ],
+    [
+     "ports(bytes([0x45] + [0] * 19) + bytes([0x00, 0x16, 0x00, 0x16]))",
+     "(22, 22)"
+    ]
+   ]
+  },
+  {
+   "id": "find-scanners",
+   "title": {
+    "en": "Find port scanners",
+    "es": "Encontrar escáneres de puertos"
+   },
+   "prompt": {
+    "en": "Write `scanners(packets, threshold)` where `packets` is a list of `(src, dport, flags)` tuples. Return a sorted list of sources that sent `\"SYN\"` packets to at least `threshold` **different** destination ports.",
+    "es": "Escribe `scanners(packets, threshold)` donde `packets` es una lista de tuplas `(src, dport, flags)`. Devuelve una lista ordenada de los orígenes que enviaron paquetes `\"SYN\"` a por lo menos `threshold` puertos de destino **distintos**."
+   },
+   "starter": "def scanners(packets, threshold):\n    counts = {}\n    for src, dport, flags in packets:\n        counts[src] = counts.get(src, 0) + 1\n    return sorted(s for s, c in counts.items() if c >= threshold)\n",
+   "solution": "def scanners(packets, threshold):\n    ports = {}\n    for src, dport, flags in packets:\n        if flags == \"SYN\":\n            ports.setdefault(src, set()).add(dport)\n    return sorted(src for src, seen in ports.items() if len(seen) >= threshold)\n",
+   "hint": {
+    "en": "Keep a set of ports per source (`setdefault(src, set()).add(dport)`) and count only `SYN` packets; repeated SYNs to the same port must not count twice.",
+    "es": "Guarda un conjunto de puertos por origen (`setdefault(src, set()).add(dport)`) y cuenta solo los paquetes `SYN`; los SYN repetidos al mismo puerto no deben contar dos veces."
+   },
+   "tests": [
+    [
+     "scanners([('a', p, 'SYN') for p in range(20, 26)], 5)",
+     "['a']"
+    ],
+    [
+     "scanners([('b', 443, 'SYN')] * 10, 5)",
+     "[]"
+    ],
+    [
+     "scanners([('c', p, 'ACK') for p in range(10)], 5)",
+     "[]"
+    ],
+    [
+     "scanners([('z', p, 'SYN') for p in range(5)] + [('m', p, 'SYN') for p in range(7)] + [('k', 1, 'SYN')], 5)",
+     "['m', 'z']"
+    ]
+   ]
+  },
+  {
+   "id": "cleartext",
+   "title": {
+    "en": "Spot a cleartext password",
+    "es": "Detectar una contraseña en texto claro"
+   },
+   "prompt": {
+    "en": "Write `leaked_password(payload)` that takes a TCP payload as `bytes`. If it contains `pass=`, return the text after it up to the next `&` (or the end) as a string; otherwise return `None`.",
+    "es": "Escribe `leaked_password(payload)` que reciba el contenido TCP como `bytes`. Si contiene `pass=`, devuelve el texto que sigue hasta el próximo `&` (o el final) como texto; si no, devuelve `None`."
+   },
+   "starter": "def leaked_password(payload):\n    if b\"pass=\" in payload:\n        return payload.split(b\"pass=\")[1].decode()\n    return \"\"\n",
+   "solution": "def leaked_password(payload):\n    if b\"pass=\" not in payload:\n        return None\n    after = payload.split(b\"pass=\", 1)[1]\n    return after.split(b\"&\", 1)[0].decode()\n",
+   "hint": {
+    "en": "Split once on `b\"pass=\"`, then split the rest once on `b\"&\"` and keep the first piece; `.decode()` turns bytes into text.",
+    "es": "Separa una vez por `b\"pass=\"`, luego separa el resto una vez por `b\"&\"` y quédate con la primera parte; `.decode()` convierte los bytes en texto."
+   },
+   "tests": [
+    [
+     "leaked_password(b'user=ana&pass=tulip42')",
+     "'tulip42'"
+    ],
+    [
+     "leaked_password(b'pass=s3cret&remember=1')",
+     "'s3cret'"
+    ],
+    [
+     "leaked_password(bytes([23, 3, 3, 0, 5, 1, 2, 3, 4, 5]))",
+     "None"
+    ],
+    [
+     "leaked_password(b'GET / HTTP/1.1')",
+     "None"
+    ]
+   ]
+  }
+ ],
+ "sec-incident-response": [
+  {
+   "id": "redact",
+   "title": {
+    "en": "Redact a log record",
+    "es": "Ocultar datos de un registro"
+   },
+   "prompt": {
+    "en": "Write `redact(record)` that returns a **new** dict where the values of the keys `\"password\"`, `\"token\"` and `\"card_number\"` are replaced by `\"[REDACTED]\"` (match keys case-insensitively); other keys keep their values and the original dict is not changed.",
+    "es": "Escribe `redact(record)` que devuelva un diccionario **nuevo** donde los valores de las claves `\"password\"`, `\"token\"` y `\"card_number\"` se reemplacen por `\"[REDACTED]\"` (compara las claves sin importar mayúsculas); las demás claves conservan sus valores y el diccionario original no cambia."
+   },
+   "starter": "def redact(record):\n    record.pop(\"password\", None)\n    return record\n",
+   "solution": "SENSITIVE = {\"password\", \"token\", \"card_number\"}\n\ndef redact(record):\n    return {k: (\"[REDACTED]\" if k.lower() in SENSITIVE else v) for k, v in record.items()}\n",
+   "hint": {
+    "en": "A dict comprehension builds a new dict: `{k: (\"[REDACTED]\" if k.lower() in SENSITIVE else v) for k, v in record.items()}`.",
+    "es": "Una comprensión de diccionario crea uno nuevo: `{k: (\"[REDACTED]\" if k.lower() in SENSITIVE else v) for k, v in record.items()}`."
+   },
+   "tests": [
+    [
+     "redact({'user': 'ana', 'password': 'x'})",
+     "{'user': 'ana', 'password': '[REDACTED]'}"
+    ],
+    [
+     "redact({'Token': 'abc', 'ip': '1.2.3.4'})",
+     "{'Token': '[REDACTED]', 'ip': '1.2.3.4'}"
+    ],
+    [
+     "(lambda r: (redact(r), r)[1])({'password': 'p'})",
+     "{'password': 'p'}"
+    ],
+    [
+     "redact({})",
+     "{}"
+    ]
+   ]
+  },
+  {
+   "id": "brute-window",
+   "title": {
+    "en": "Brute force in a window",
+    "es": "Fuerza bruta en una ventana"
+   },
+   "prompt": {
+    "en": "Write `brute_force(times, window, limit)` where `times` is a sorted list of failure times in seconds for one user. Return `True` if some `limit` failures fall within `window` seconds of each other (last minus first `<= window`), otherwise `False`.",
+    "es": "Escribe `brute_force(times, window, limit)` donde `times` es una lista ordenada de las horas en segundos de los fallos de un usuario. Devuelve `True` si algunos `limit` fallos caen dentro de `window` segundos entre sí (último menos primero `<= window`), y `False` en otro caso."
+   },
+   "starter": "def brute_force(times, window, limit):\n    return len(times) >= limit\n",
+   "solution": "def brute_force(times, window, limit):\n    for i in range(len(times) - limit + 1):\n        if times[i + limit - 1] - times[i] <= window:\n            return True\n    return False\n",
+   "hint": {
+    "en": "Slide over the list: for each start `i`, compare `times[i + limit - 1] - times[i]` with `window`.",
+    "es": "Recorre la lista: para cada inicio `i`, compara `times[i + limit - 1] - times[i]` con `window`."
+   },
+   "tests": [
+    [
+     "brute_force([0, 4, 9, 13, 16], 60, 5)",
+     "True"
+    ],
+    [
+     "brute_force([0, 30, 70, 110, 150], 60, 5)",
+     "False"
+    ],
+    [
+     "brute_force([0, 100, 101, 102, 103, 104], 10, 5)",
+     "True"
+    ],
+    [
+     "brute_force([1, 2, 3], 60, 5)",
+     "False"
+    ],
+    [
+     "brute_force([0, 60], 60, 2)",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "spraying",
+   "title": {
+    "en": "Catch password spraying",
+    "es": "Detectar el rociado de contraseñas"
+   },
+   "prompt": {
+    "en": "Write `sprayers(events, n)` where `events` is a list of `(ip, user, result)` tuples with result `\"fail\"` or `\"ok\"`. Return a sorted list of IPs that failed on at least `n` **different** users.",
+    "es": "Escribe `sprayers(events, n)` donde `events` es una lista de tuplas `(ip, user, result)` con resultado `\"fail\"` u `\"ok\"`. Devuelve una lista ordenada de las IP que fallaron en por lo menos `n` usuarios **distintos**."
+   },
+   "starter": "def sprayers(events, n):\n    fails = {}\n    for ip, user, result in events:\n        fails[ip] = fails.get(ip, 0) + 1\n    return sorted(ip for ip, c in fails.items() if c >= n)\n",
+   "solution": "def sprayers(events, n):\n    users = {}\n    for ip, user, result in events:\n        if result == \"fail\":\n            users.setdefault(ip, set()).add(user)\n    return sorted(ip for ip, seen in users.items() if len(seen) >= n)\n",
+   "hint": {
+    "en": "Keep a set of users per IP for failed events only; many failures on the same user are brute force, not spraying.",
+    "es": "Guarda un conjunto de usuarios por IP solo para los eventos fallidos; muchos fallos sobre el mismo usuario son fuerza bruta, no rociado."
+   },
+   "tests": [
+    [
+     "sprayers([('9.9.9.9', u, 'fail') for u in 'abcd'], 4)",
+     "['9.9.9.9']"
+    ],
+    [
+     "sprayers([('9.9.9.9', 'ana', 'fail')] * 10, 4)",
+     "[]"
+    ],
+    [
+     "sprayers([('1.1.1.1', u, 'ok') for u in 'abcdef'], 4)",
+     "[]"
+    ],
+    [
+     "sprayers([('b', u, 'fail') for u in 'wxyz'] + [('a', u, 'fail') for u in 'pqrst'], 4)",
+     "['a', 'b']"
+    ]
+   ]
+  },
+  {
+   "id": "risk-register",
+   "title": {
+    "en": "Sort a risk register",
+    "es": "Ordenar un registro de riesgos"
+   },
+   "prompt": {
+    "en": "Write `top_risks(threats, k)` where `threats` is a list of dicts with `\"name\"`, `\"likelihood\"` and `\"impact\"`. Return the names of the `k` highest-risk threats (likelihood times impact), highest first, breaking ties by name alphabetically.",
+    "es": "Escribe `top_risks(threats, k)` donde `threats` es una lista de diccionarios con `\"name\"`, `\"likelihood\"` e `\"impact\"`. Devuelve los nombres de las `k` amenazas de mayor riesgo (probabilidad por impacto), de mayor a menor, desempatando alfabéticamente por nombre."
+   },
+   "starter": "def top_risks(threats, k):\n    return [t[\"name\"] for t in threats][:k]\n",
+   "solution": "def top_risks(threats, k):\n    ordered = sorted(threats, key=lambda t: (-t[\"likelihood\"] * t[\"impact\"], t[\"name\"]))\n    return [t[\"name\"] for t in ordered[:k]]\n",
+   "hint": {
+    "en": "Sort with `key=lambda t: (-t[\"likelihood\"] * t[\"impact\"], t[\"name\"])`, then slice the first `k`.",
+    "es": "Ordena con `key=lambda t: (-t[\"likelihood\"] * t[\"impact\"], t[\"name\"])` y luego toma los primeros `k`."
+   },
+   "tests": [
+    [
+     "top_risks([{'name': 'dos', 'likelihood': 2, 'impact': 2}, {'name': 'idor', 'likelihood': 3, 'impact': 3}], 1)",
+     "['idor']"
+    ],
+    [
+     "top_risks([{'name': 'b', 'likelihood': 2, 'impact': 3}, {'name': 'a', 'likelihood': 3, 'impact': 2}, {'name': 'c', 'likelihood': 1, 'impact': 1}], 2)",
+     "['a', 'b']"
+    ],
+    [
+     "top_risks([], 3)",
+     "[]"
+    ],
+    [
+     "top_risks([{'name': 'x', 'likelihood': 1, 'impact': 3}], 5)",
+     "['x']"
+    ]
+   ]
+  },
+  {
+   "id": "time-to-contain",
+   "title": {
+    "en": "Time to contain",
+    "es": "Tiempo para contener"
+   },
+   "prompt": {
+    "en": "Write `minutes_between(start, end)` that takes two timestamps like `\"2026-12-01 07:55\"` and returns the whole number of minutes from `start` to `end`. Use `datetime.strptime` with the format `\"%Y-%m-%d %H:%M\"`.",
+    "es": "Escribe `minutes_between(start, end)` que reciba dos marcas de tiempo como `\"2026-12-01 07:55\"` y devuelva el número entero de minutos de `start` a `end`. Usa `datetime.strptime` con el formato `\"%Y-%m-%d %H:%M\"`."
+   },
+   "starter": "from datetime import datetime\n\ndef minutes_between(start, end):\n    return int(end[-2:]) - int(start[-2:])\n",
+   "solution": "from datetime import datetime\n\ndef minutes_between(start, end):\n    fmt = \"%Y-%m-%d %H:%M\"\n    delta = datetime.strptime(end, fmt) - datetime.strptime(start, fmt)\n    return int(delta.total_seconds() // 60)\n",
+   "hint": {
+    "en": "Subtracting two `datetime` objects gives a `timedelta`; `delta.total_seconds() // 60` turns it into minutes, even across midnight.",
+    "es": "Restar dos objetos `datetime` da un `timedelta`; `delta.total_seconds() // 60` lo convierte en minutos, incluso pasando la medianoche."
+   },
+   "tests": [
+    [
+     "minutes_between('2026-12-01 07:55', '2026-12-01 08:35')",
+     "40"
+    ],
+    [
+     "minutes_between('2026-12-01 02:14', '2026-12-01 07:55')",
+     "341"
+    ],
+    [
+     "minutes_between('2026-12-31 23:50', '2027-01-01 00:10')",
+     "20"
+    ],
+    [
+     "minutes_between('2026-12-01 10:00', '2026-12-01 10:00')",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "hash-chain",
+   "title": {
+    "en": "Verify a hash chain",
+    "es": "Verificar una cadena de hashes"
+   },
+   "prompt": {
+    "en": "Write `first_bad(entries)` where `entries` is a list of `(line, digest)` pairs. Starting from `h = \"0\" * 64`, each correct digest is `sha256((h + line).encode()).hexdigest()`, which then becomes the new `h`. Return the index of the first entry whose digest is wrong, or `-1` if the chain is intact.",
+    "es": "Escribe `first_bad(entries)` donde `entries` es una lista de pares `(line, digest)`. Empezando con `h = \"0\" * 64`, cada resumen correcto es `sha256((h + line).encode()).hexdigest()`, que luego pasa a ser el nuevo `h`. Devuelve el índice de la primera entrada cuyo resumen esté mal, o `-1` si la cadena está intacta."
+   },
+   "starter": "import hashlib\n\ndef first_bad(entries):\n    return -1\n",
+   "solution": "import hashlib\n\ndef first_bad(entries):\n    h = \"0\" * 64\n    for i, (line, digest) in enumerate(entries):\n        h = hashlib.sha256((h + line).encode()).hexdigest()\n        if h != digest:\n            return i\n    return -1\n",
+   "hint": {
+    "en": "Recompute the chain yourself with `enumerate`: update `h` from the line, compare with the stored digest, and return `i` at the first mismatch.",
+    "es": "Vuelve a calcular la cadena tú mismo con `enumerate`: actualiza `h` a partir de la línea, compárala con el resumen guardado y devuelve `i` en la primera diferencia."
+   },
+   "tests": [
+    [
+     "(lambda H: first_bad([('a', H('0' * 64 + 'a'))]))(lambda s: __import__('hashlib').sha256(s.encode()).hexdigest())",
+     "-1"
+    ],
+    [
+     "(lambda H: first_bad([('a', H('0' * 64 + 'a')), ('b', H(H('0' * 64 + 'a') + 'b'))]))(lambda s: __import__('hashlib').sha256(s.encode()).hexdigest())",
+     "-1"
+    ],
+    [
+     "(lambda H: first_bad([('a', H('0' * 64 + 'a')), ('EDITED', H(H('0' * 64 + 'a') + 'b'))]))(lambda s: __import__('hashlib').sha256(s.encode()).hexdigest())",
+     "1"
+    ],
+    [
+     "first_bad([('a', 'not a real digest')])",
+     "0"
+    ],
+    [
+     "first_bad([])",
+     "-1"
     ]
    ]
   }
