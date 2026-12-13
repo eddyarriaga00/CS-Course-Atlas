@@ -106,6 +106,10 @@
   "web-css",
   "web-javascript",
   "web-project",
+  "web-forms-accessibility",
+  "web-responsive-layout",
+  "web-dom-events",
+  "web-tooling-deploy",
   "sql-first-queries",
   "sql-summarizing",
   "sql-joins",
@@ -409,6 +413,10 @@
   "web-css": "web",
   "web-javascript": "web",
   "web-project": "web",
+  "web-forms-accessibility": "web",
+  "web-responsive-layout": "web",
+  "web-dom-events": "web",
+  "web-tooling-deploy": "web",
   "sql-first-queries": "sql",
   "sql-summarizing": "sql",
   "sql-joins": "sql",
@@ -1786,6 +1794,74 @@
    "es": {
     "title": "Construye y publica un sitio",
     "description": "Junta todo: estructura semántica de la página, accesibilidad, trabajar con datos JSON, una pequeña app interactiva y publicar tu sitio en internet gratis."
+   }
+  },
+  {
+   "id": "web-forms-accessibility",
+   "title": "Forms and Accessibility in Depth",
+   "description": "Build pages everyone can use: landmarks and a clean heading outline, every kind of form control with a real label, the browser's built-in validation and the Constraint Validation API, ARIA roles, states and live regions used only where HTML falls short, and full keyboard support with visible focus.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Semantic HTML and Landmarks",
+    "Form Controls and Labels",
+    "Built-in Validation",
+    "ARIA Roles, States and Properties",
+    "Keyboard and Focus"
+   ],
+   "es": {
+    "title": "Formularios y accesibilidad a fondo",
+    "description": "Construye páginas que todos puedan usar: regiones de referencia y un esquema de títulos limpio, todo tipo de control de formulario con una etiqueta de verdad, la validación integrada del navegador y la API de validación de restricciones, roles, estados y regiones vivas de ARIA usados solo donde HTML no alcanza, y soporte completo de teclado con foco visible."
+   }
+  },
+  {
+   "id": "web-responsive-layout",
+   "title": "Responsive Layout with Flexbox and Grid",
+   "description": "Lay out any page for any screen: how flex items grow and shrink, two-dimensional layouts with CSS Grid, fr, minmax and named areas, mobile-first media queries, components that adapt to their container with container queries, and images that load the right size with srcset, sizes and picture.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Flexbox in Depth",
+    "CSS Grid",
+    "Media Queries and Mobile First",
+    "Container Queries",
+    "Responsive Images"
+   ],
+   "es": {
+    "title": "Diseño adaptable con Flexbox y Grid",
+    "description": "Diseña cualquier página para cualquier pantalla: cómo crecen y se encogen los elementos flex, diseños en dos dimensiones con CSS Grid, fr, minmax y áreas con nombre, media queries pensadas primero para móviles, componentes que se adaptan a su contenedor con container queries, e imágenes que cargan el tamaño justo con srcset, sizes y picture."
+   }
+  },
+  {
+   "id": "web-dom-events",
+   "title": "DOM, Events and Data",
+   "description": "Make pages that load and remember data: walk and rebuild the DOM with templates and fragments, handle whole lists with one delegated listener, understand the event loop, promises and async/await, fetch JSON from an API with proper error handling, and keep state across visits with localStorage.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Traversing and Updating the DOM",
+    "Event Delegation and Propagation",
+    "Promises and async/await",
+    "Fetching JSON",
+    "Saving State with localStorage"
+   ],
+   "es": {
+    "title": "DOM, eventos y datos",
+    "description": "Haz páginas que cargan y recuerdan datos: recorre y reconstruye el DOM con plantillas y fragmentos, maneja listas completas con un solo listener delegado, entiende el bucle de eventos, las promesas y async/await, obtén JSON de una API con un manejo de errores como se debe, y conserva el estado entre visitas con localStorage."
+   }
+  },
+  {
+   "id": "web-tooling-deploy",
+   "title": "Tooling, Performance and Shipping a Project",
+   "description": "Work like a professional front-end developer: split code into ES modules, find bugs with DevTools instead of guessing, measure and cut page weight, layout work and wasted requests, deploy a static site with sensible caching and paths, and finish with a complete, accessible, responsive app audited before launch.",
+   "difficulty": "intermediate",
+   "topics": [
+    "JavaScript Modules",
+    "DevTools and Debugging",
+    "Performance Basics",
+    "Deploying a Static Site",
+    "Capstone: Ship a Complete App"
+   ],
+   "es": {
+    "title": "Herramientas, rendimiento y publicar un proyecto",
+    "description": "Trabaja como una persona profesional de front-end: divide el código en módulos ES, encuentra errores con DevTools en vez de adivinar, mide y reduce el peso de la página, el trabajo de diseño y las peticiones de más, publica un sitio estático con caché y rutas sensatas, y termina con una app completa, accesible y adaptable, auditada antes del lanzamiento."
    }
   },
   {

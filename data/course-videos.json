@@ -3146,9 +3146,9 @@
   },
   "web-html": {
    "series": {
-    "id": "PL4-IK0AVhVjPRj8P56TtFX2hg33BlbT3x",
+    "id": "PL4-IK0AVhVjOJs_UjdQeyEZ_cmEV3uJvx",
     "type": "playlist",
-    "title": "CSS Fundamentals",
+    "title": "HTML & CSS for Absolute Beginners",
     "channel": "Kevin Powell"
    },
    "topics": {
@@ -3321,6 +3321,166 @@
      "title": "How to Host a Website On Github Pages",
      "channel": "Kenny Yip Coding",
      "length": "6:57"
+    }
+   }
+  },
+  "web-forms-accessibility": {
+   "series": {
+    "id": "PLNYkxOF6rcICWx0C9LVWWVqvHlYJyqw7g",
+    "type": "playlist",
+    "title": "A11ycasts with Rob Dodson",
+    "channel": "Chrome for Developers"
+   },
+   "topics": {
+    "Semantic HTML and Landmarks": {
+     "id": "vAAzdi1xuUY",
+     "type": "video",
+     "title": "Why headings and landmarks are so important -- A11ycasts #18",
+     "channel": "Chrome for Developers"
+    },
+    "Form Controls and Labels": {
+     "id": "fNcJuPIZ2WE",
+     "type": "video",
+     "title": "Learn HTML Forms In 25 Minutes",
+     "channel": "Web Dev Simplified"
+    },
+    "Built-in Validation": {
+     "id": "h5qqmE83Tes",
+     "type": "video",
+     "title": "How to set custom error messages for your HTML forms",
+     "channel": "Kevin Powell"
+    },
+    "ARIA Roles, States and Properties": {
+     "id": "g9Qff0b-lHk",
+     "type": "video",
+     "title": "Intro to ARIA -- A11ycasts #13",
+     "channel": "Chrome for Developers"
+    },
+    "Keyboard and Focus": {
+     "id": "Pe0Ce1WtnUM",
+     "type": "video",
+     "title": "Controlling focus with tabindex -- A11ycasts #04",
+     "channel": "Chrome for Developers"
+    }
+   }
+  },
+  "web-responsive-layout": {
+   "series": {
+    "id": "PL4-IK0AVhVjODqX-gN6KH68Tt_zrYiTwA",
+    "type": "playlist",
+    "title": "Responsive CSS tutorials",
+    "channel": "Kevin Powell"
+   },
+   "topics": {
+    "Flexbox in Depth": {
+     "id": "u044iM9xsWU",
+     "type": "video",
+     "title": "Learn flexbox the easy way",
+     "channel": "Kevin Powell"
+    },
+    "CSS Grid": {
+     "id": "9zBsdzdE4sM",
+     "type": "video",
+     "title": "Learn CSS Grid in 20 Minutes",
+     "channel": "Web Dev Simplified"
+    },
+    "Media Queries and Mobile First": {
+     "id": "yU7jJ3NbPdA",
+     "type": "video",
+     "title": "Learn CSS Media Query In 7 Minutes",
+     "channel": "Web Dev Simplified"
+    },
+    "Container Queries": {
+     "id": "2rlWBZ17Wes",
+     "type": "video",
+     "title": "Learn how to use Media queries & Container queries",
+     "channel": "Kevin Powell"
+    },
+    "Responsive Images": {
+     "id": "2QYpkrX2N48",
+     "type": "video",
+     "title": "srcset and sizes attributes - [ images on the web | part one ]",
+     "channel": "Kevin Powell"
+    }
+   }
+  },
+  "web-dom-events": {
+   "series": {
+    "id": "PL4cUxeGkcC9jx2TTZk3IGWKSbtugYdrlu",
+    "type": "playlist",
+    "title": "Asynchronous JavaScript (2020 version)",
+    "channel": "Net Ninja"
+   },
+   "topics": {
+    "Traversing and Updating the DOM": {
+     "id": "v7rSSy8CaYE",
+     "type": "video",
+     "title": "Learn JavaScript DOM Traversal In 15 Minutes",
+     "channel": "Web Dev Simplified"
+    },
+    "Event Delegation and Propagation": {
+     "id": "cOoP8-NPLSo",
+     "type": "video",
+     "title": "Learn Event Delegation In 10 Minutes",
+     "channel": "Web Dev Simplified"
+    },
+    "Promises and async/await": {
+     "id": "V_Kr9OSfDeU",
+     "type": "video",
+     "title": "JavaScript Async Await",
+     "channel": "Web Dev Simplified"
+    },
+    "Fetching JSON": {
+     "id": "cuEtnrL9-H0",
+     "type": "video",
+     "title": "Learn Fetch API In 6 Minutes",
+     "channel": "Web Dev Simplified"
+    },
+    "Saving State with localStorage": {
+     "id": "GihQAC1I39Q",
+     "type": "video",
+     "title": "JavaScript Cookies vs Local Storage vs Session Storage",
+     "channel": "Web Dev Simplified"
+    }
+   }
+  },
+  "web-tooling-deploy": {
+   "series": {
+    "id": "PLNYkxOF6rcICVl6Vb-AFlw81bQLuv6a_P",
+    "type": "playlist",
+    "title": "Top Tips to Improve Web Performance",
+    "channel": "Chrome for Developers"
+   },
+   "topics": {
+    "JavaScript Modules": {
+     "id": "cRHQNNcYf6s",
+     "type": "video",
+     "title": "JavaScript ES6 Modules",
+     "channel": "Web Dev Simplified"
+    },
+    "DevTools and Debugging": {
+     "id": "H0XScE08hy8",
+     "type": "video",
+     "title": "Debugging JavaScript - Chrome DevTools 101",
+     "channel": "Chrome for Developers"
+    },
+    "Performance Basics": {
+     "id": "0fONene3OIA",
+     "type": "video",
+     "title": "The ultimate guide to web performance",
+     "channel": "Beyond Fireship"
+    },
+    "Deploying a Static Site": {
+     "id": "AD-3nVI3-_U",
+     "type": "video",
+     "title": "How to Deploy a Static Website to GitHub Pages - Free Hosting Tutorial",
+     "channel": "Corey Schafer"
+    },
+    "Capstone: Ship a Complete App": {
+     "id": "krfUjg0S2uI",
+     "type": "video",
+     "title": "Build a Simple Website with HTML, CSS, JavaScript – Course for Beginners",
+     "channel": "freeCodeCamp.org"
     }
    }
   },

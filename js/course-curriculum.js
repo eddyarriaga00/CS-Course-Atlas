@@ -421,6 +421,28 @@ window.COURSE_CURRICULUM = {
         "modules": [
           "web-project"
         ]
+      },
+      {
+        "id": "web-accessible-responsive",
+        "title": {
+          "en": "Accessible, Responsive Pages",
+          "es": "Páginas accesibles y adaptables"
+        },
+        "modules": [
+          "web-forms-accessibility",
+          "web-responsive-layout"
+        ]
+      },
+      {
+        "id": "web-apps",
+        "title": {
+          "en": "Data-Driven Apps and Shipping",
+          "es": "Apps con datos y publicación"
+        },
+        "modules": [
+          "web-dom-events",
+          "web-tooling-deploy"
+        ]
       }
     ],
     "sql": [
@@ -22601,12 +22623,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: make `about.html` with your name as an `<h1>`, a short paragraph about you and a list of three hobbies; open it in a browser.",
           "Core: add a \"Favorite links\" section with three links that open real sites, and an image with good `alt` text.",
           "Core: make a table of your weekly class schedule with a header row, days as columns and at least three rows.",
+          "Core: add a `<figure>` with a `<figcaption>`, and a \"Back to top\" link at the bottom that jumps to an `id` on your `<h1>`.",
           "Stretch: build a \"Contact me\" form with name, email, a topic `<select>`, a message `<textarea>` and a submit button, where every field has a label and name and email are `required`."
         ],
         "es": [
           "Calentamiento: crea `sobre-mi.html` con tu nombre como `<h1>`, un párrafo corto sobre ti y una lista de tres pasatiempos; ábrelo en un navegador.",
           "Núcleo: agrega una sección \"Enlaces favoritos\" con tres enlaces a sitios reales y una imagen con un buen texto `alt`.",
           "Núcleo: haz una tabla con tu horario semanal de clases, con fila de encabezado, los días como columnas y al menos tres filas.",
+          "Núcleo: agrega un `<figure>` con su `<figcaption>`, y un enlace \"Volver arriba\" al final que salte a un `id` en tu `<h1>`.",
           "Extensión: construye un formulario \"Contáctame\" con nombre, correo, un `<select>` de tema, un `<textarea>` de mensaje y un botón de enviar, donde cada campo tenga etiqueta y nombre y correo sean `required`."
         ]
       },
@@ -22614,12 +22638,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "What is the difference between an element, a tag and an attribute in `<a href=\"/home\">Home</a>`?",
           "Why should a page have exactly one `<h1>`, and what goes in `<head>` instead of `<body>`?",
-          "What happens when you click a `<label for=\"email\">` and why does that matter?"
+          "What happens when you click a `<label for=\"email\">` and why does that matter?",
+          "When should an image have an empty `alt=\"\"` instead of a description?"
         ],
         "es": [
           "¿Cuál es la diferencia entre un elemento, una etiqueta y un atributo en `<a href=\"/home\">Inicio</a>`?",
           "¿Por qué una página debe tener exactamente un `<h1>`, y qué va en `<head>` en lugar de `<body>`?",
-          "¿Qué pasa cuando haces clic en un `<label for=\"email\">` y por qué importa?"
+          "¿Qué pasa cuando haces clic en un `<label for=\"email\">` y por qué importa?",
+          "¿Cuándo debería una imagen tener un `alt=\"\"` vacío en lugar de una descripción?"
         ]
       },
       "definitions": [
@@ -22695,6 +22721,13 @@ window.COURSE_CURRICULUM = {
             "es": "web.dev: aprende HTML"
           },
           "url": "https://web.dev/learn/html"
+        },
+        {
+          "label": {
+            "en": "MDN: HTML table basics",
+            "es": "MDN: conceptos básicos de tablas HTML"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/HTML_table_basics"
         }
       ],
       "quiz": [
@@ -22822,6 +22855,81 @@ window.COURSE_CURRICULUM = {
             "en": "The label's `for` must match the input's `id`. (Wrapping the input inside the label also works.)",
             "es": "El `for` de la etiqueta debe coincidir con el `id` del campo. (Poner el campo dentro de la etiqueta también funciona.)"
           }
+        },
+        {
+          "question": {
+            "en": "Which of these is an empty (void) element with no closing tag?",
+            "es": "¿Cuál de estos es un elemento vacío, sin etiqueta de cierre?"
+          },
+          "options": {
+            "en": [
+              "<p>",
+              "<li>",
+              "<img>",
+              "<a>"
+            ],
+            "es": [
+              "<p>",
+              "<li>",
+              "<img>",
+              "<a>"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`<img>`, `<br>`, `<input>` and `<meta>` are void elements: they cannot have content, so they have no closing tag.",
+            "es": "`<img>`, `<br>`, `<input>` y `<meta>` son elementos vacíos: no pueden tener contenido, así que no tienen etiqueta de cierre."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `<a href=\"#faq\">FAQ</a>` do when clicked?",
+            "es": "¿Qué hace `<a href=\"#faq\">Preguntas</a>` al pulsarlo?"
+          },
+          "options": {
+            "en": [
+              "Opens a site called faq",
+              "Jumps to the element with `id=\"faq\"` on the same page",
+              "Downloads a file named faq",
+              "Nothing, `#` links are broken"
+            ],
+            "es": [
+              "Abre un sitio llamado faq",
+              "Salta al elemento con `id=\"faq\"` en la misma página",
+              "Descarga un archivo llamado faq",
+              "Nada, los enlaces con `#` están rotos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A `#` followed by an id is a fragment link: the browser scrolls to that element and updates the address bar, so the spot can be shared.",
+            "es": "Un `#` seguido de un id es un enlace a un fragmento: el navegador se desplaza hasta ese elemento y actualiza la barra de direcciones, así que se puede compartir ese punto."
+          }
+        },
+        {
+          "question": {
+            "en": "Which element gives a table a title that screen readers announce with it?",
+            "es": "¿Qué elemento le da a una tabla un título que los lectores de pantalla anuncian junto con ella?"
+          },
+          "options": {
+            "en": [
+              "<th>",
+              "<caption>",
+              "<title>",
+              "<thead>"
+            ],
+            "es": [
+              "<th>",
+              "<caption>",
+              "<title>",
+              "<thead>"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`<caption>` goes right after `<table>` and names the whole table. `<title>` belongs in the `<head>` and names the page.",
+            "es": "`<caption>` va justo después de `<table>` y nombra toda la tabla. `<title>` va en el `<head>` y nombra la página."
+          }
         }
       ]
     },
@@ -22891,12 +22999,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: style your \"about me\" page: a background color, a font for the body, a different color for headings and links that change color on hover.",
           "Core: turn your three hobbies into cards with padding, a border, rounded corners and a shadow, using one `.card` class.",
           "Core: put the cards in a row with flexbox and `gap`, and make them wrap onto new lines on narrow screens.",
+          "Core: set up a type scale with `rem` units and `line-height: 1.5`, then change the root font size in `html { font-size: ... }` and watch every heading and paragraph scale together.",
           "Stretch: add a navigation bar with your name on the left and three links on the right, which stacks vertically under 600px wide."
         ],
         "es": [
           "Calentamiento: da estilo a tu página \"sobre mí\": un color de fondo, una fuente para el cuerpo, otro color para los títulos y enlaces que cambien de color al pasar el ratón.",
           "Núcleo: convierte tus tres pasatiempos en tarjetas con padding, borde, esquinas redondeadas y sombra, usando una sola clase `.card`.",
           "Núcleo: pon las tarjetas en una fila con flexbox y `gap`, y haz que pasen a nuevas líneas en pantallas angostas.",
+          "Núcleo: arma una escala tipográfica con unidades `rem` y `line-height: 1.5`, luego cambia el tamaño de letra raíz en `html { font-size: ... }` y mira cómo todos los títulos y párrafos se escalan juntos.",
           "Extensión: agrega una barra de navegación con tu nombre a la izquierda y tres enlaces a la derecha, que se apile en vertical por debajo de 600px de ancho."
         ]
       },
@@ -22904,12 +23014,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "An element has `class=\"note\"` and `id=\"first\"`. `.note { color: blue }` and `#first { color: red }` both apply. Which color wins and why?",
           "A box has `width: 200px; padding: 20px; border: 5px solid`. How wide is it with and without `box-sizing: border-box`?",
-          "What is the difference between `justify-content` and `align-items` in a flex row?"
+          "What is the difference between `justify-content` and `align-items` in a flex row?",
+          "Why are `rem` units usually better than `px` for font sizes?"
         ],
         "es": [
           "Un elemento tiene `class=\"note\"` e `id=\"first\"`. Se aplican `.note { color: blue }` y `#first { color: red }`. ¿Qué color gana y por qué?",
           "Una caja tiene `width: 200px; padding: 20px; border: 5px solid`. ¿Qué tan ancha es con y sin `box-sizing: border-box`?",
-          "¿Cuál es la diferencia entre `justify-content` y `align-items` en una fila flex?"
+          "¿Cuál es la diferencia entre `justify-content` y `align-items` en una fila flex?",
+          "¿Por qué las unidades `rem` suelen ser mejores que `px` para el tamaño de letra?"
         ]
       },
       "definitions": [
@@ -22985,6 +23097,13 @@ window.COURSE_CURRICULUM = {
             "es": "web.dev: aprende CSS"
           },
           "url": "https://web.dev/learn/css"
+        },
+        {
+          "label": {
+            "en": "MDN: CSS values and units",
+            "es": "MDN: valores y unidades de CSS"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units"
         }
       ],
       "quiz": [
@@ -23112,6 +23231,81 @@ window.COURSE_CURRICULUM = {
             "en": "A media query is a condition: its rules only apply while the window matches, which is how layouts change on phones.",
             "es": "Una consulta de medios es una condición: sus reglas solo se aplican mientras la ventana coincide, que es como cambian los diseños en los teléfonos."
           }
+        },
+        {
+          "question": {
+            "en": "With the browser's default settings, how big is `2rem`?",
+            "es": "Con la configuración predeterminada del navegador, ¿cuánto mide `2rem`?"
+          },
+          "options": {
+            "en": [
+              "2px",
+              "32px",
+              "20px",
+              "Twice the parent's font size"
+            ],
+            "es": [
+              "2px",
+              "32px",
+              "20px",
+              "El doble de la letra del padre"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`rem` is relative to the root (`html`) font size, 16px by default. `em` is the one relative to the parent.",
+            "es": "`rem` es relativo al tamaño de letra de la raíz (`html`), 16px por defecto. `em` es el que es relativo al padre."
+          }
+        },
+        {
+          "question": {
+            "en": "Which selector is more specific: `.menu a` or `#nav`?",
+            "es": "¿Qué selector es más específico: `.menu a` o `#nav`?"
+          },
+          "options": {
+            "en": [
+              "`.menu a`, because it has two parts",
+              "`#nav`, because one id beats any number of classes and elements",
+              "They are equal",
+              "Whichever comes last"
+            ],
+            "es": [
+              "`.menu a`, porque tiene dos partes",
+              "`#nav`, porque un id le gana a cualquier cantidad de clases y elementos",
+              "Son iguales",
+              "El que aparezca último"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Specificity compares ids, then classes, then elements. One id outranks any number of classes; source order only breaks ties.",
+            "es": "La especificidad compara ids, luego clases y luego elementos. Un id supera a cualquier cantidad de clases; el orden en el código solo desempata."
+          }
+        },
+        {
+          "question": {
+            "en": "Which properties have no effect on a plain `display: inline` element such as a `<span>`?",
+            "es": "¿Qué propiedades no tienen efecto en un elemento `display: inline` común como un `<span>`?"
+          },
+          "options": {
+            "en": [
+              "color and font-weight",
+              "width and height",
+              "text-decoration",
+              "background-color"
+            ],
+            "es": [
+              "color y font-weight",
+              "width y height",
+              "text-decoration",
+              "background-color"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Inline boxes flow with the text and size to their content. Use `display: inline-block` or `block` to give them a width and height.",
+            "es": "Las cajas en línea fluyen con el texto y se ajustan a su contenido. Usa `display: inline-block` o `block` para darles ancho y alto."
+          }
         }
       ]
     },
@@ -23183,12 +23377,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: a page with a heading and a button; clicking the button changes the heading text to the current time.",
           "Core: a \"dark mode\" button that toggles a `dark` class on `<body>`, with CSS for both looks.",
           "Core: show a list of 5 movies from an array of objects (title, year), newest first, each as an `<li>`.",
+          "Core: a character counter under a `<textarea>` that updates on every `input` event and turns red once the text passes 140 characters.",
           "Stretch: a tip calculator form (bill, tip %, people) that validates the inputs and shows the amount per person, updating as you type."
         ],
         "es": [
           "Calentamiento: una página con un título y un botón; al pulsarlo, el título cambia a la hora actual.",
           "Núcleo: un botón de \"modo oscuro\" que activa y desactiva una clase `dark` en `<body>`, con CSS para ambos aspectos.",
           "Núcleo: muestra una lista de 5 películas a partir de un arreglo de objetos (título, año), de la más nueva a la más vieja, cada una como `<li>`.",
+          "Núcleo: un contador de caracteres debajo de un `<textarea>` que se actualice en cada evento `input` y se ponga rojo cuando el texto pase de 140 caracteres.",
           "Extensión: un formulario de calculadora de propinas (cuenta, % de propina, personas) que valide los datos y muestre el monto por persona, actualizándose mientras escribes."
         ]
       },
@@ -23196,12 +23392,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "What does `document.querySelector(\"#total\")` return if no element has that id, and what error follows if you use it anyway?",
           "Why is `classList.toggle(\"open\")` usually better than setting `style.display` from JavaScript?",
-          "What happens when you submit a form without calling `preventDefault()`?"
+          "What happens when you submit a form without calling `preventDefault()`?",
+          "Why does a script in the `<head>` without `defer` often fail to find elements with `querySelector`?"
         ],
         "es": [
           "¿Qué devuelve `document.querySelector(\"#total\")` si ningún elemento tiene ese id, y qué error sigue si lo usas de todos modos?",
           "¿Por qué `classList.toggle(\"open\")` suele ser mejor que poner `style.display` desde JavaScript?",
-          "¿Qué pasa cuando envías un formulario sin llamar a `preventDefault()`?"
+          "¿Qué pasa cuando envías un formulario sin llamar a `preventDefault()`?",
+          "¿Por qué un script en el `<head>` sin `defer` a menudo no encuentra elementos con `querySelector`?"
         ]
       },
       "definitions": [
@@ -23277,6 +23475,13 @@ window.COURSE_CURRICULUM = {
             "es": "javascript.info: el documento"
           },
           "url": "https://javascript.info/document"
+        },
+        {
+          "label": {
+            "en": "javascript.info: Introduction to browser events",
+            "es": "javascript.info: introducción a los eventos del navegador"
+          },
+          "url": "https://javascript.info/introduction-browser-events"
         }
       ],
       "quiz": [
@@ -23404,6 +23609,81 @@ window.COURSE_CURRICULUM = {
             "en": "By default a submit navigates away. Preventing it lets your JavaScript handle the data on the same page.",
             "es": "Por defecto, enviar navega a otra página. Evitarlo deja que tu JavaScript maneje los datos en la misma página."
           }
+        },
+        {
+          "question": {
+            "en": "Which event fires every time the text in an input changes, including when pasting?",
+            "es": "¿Qué evento se dispara cada vez que cambia el texto de un campo, incluso al pegar?"
+          },
+          "options": {
+            "en": [
+              "change",
+              "input",
+              "submit",
+              "load"
+            ],
+            "es": [
+              "change",
+              "input",
+              "submit",
+              "load"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`input` fires on every edit. `change` on a text field waits until it loses focus, and `submit` belongs to the form.",
+            "es": "`input` se dispara en cada edición. `change` en un campo de texto espera hasta que pierde el foco, y `submit` es del formulario."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `el.classList.add('done')` do if `el` already has the class `done`?",
+            "es": "¿Qué hace `el.classList.add('done')` si `el` ya tiene la clase `done`?"
+          },
+          "options": {
+            "en": [
+              "Adds it a second time",
+              "Throws an error",
+              "Nothing: classList never duplicates a class",
+              "Removes it"
+            ],
+            "es": [
+              "La agrega por segunda vez",
+              "Lanza un error",
+              "Nada: classList nunca duplica una clase",
+              "La quita"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`classList` behaves like a set. Use `toggle` to flip a class and `contains` to test for it.",
+            "es": "`classList` se comporta como un conjunto. Usa `toggle` para alternar una clase y `contains` para comprobarla."
+          }
+        },
+        {
+          "question": {
+            "en": "A `<script>` in the `<head>` runs `document.querySelector('#list')` and gets `null`. What is the simplest fix?",
+            "es": "Un `<script>` en el `<head>` ejecuta `document.querySelector('#list')` y obtiene `null`. ¿Cuál es el arreglo más simple?"
+          },
+          "options": {
+            "en": [
+              "Use `getElementById` instead",
+              "Add `defer` to the script (or move it to the end of `<body>`)",
+              "Wrap the code in `try`/`catch`",
+              "Give the list a class"
+            ],
+            "es": [
+              "Usar `getElementById` en su lugar",
+              "Agregar `defer` al script (o moverlo al final del `<body>`)",
+              "Envolver el código en `try`/`catch`",
+              "Darle una clase a la lista"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The script ran before the parser reached `#list`. `defer` (or `type=\"module\"`) waits until the whole page is parsed.",
+            "es": "El script corrió antes de que el intérprete llegara a `#list`. `defer` (o `type=\"module\"`) espera hasta que toda la página esté interpretada."
+          }
         }
       ]
     },
@@ -23475,12 +23755,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: rewrite your \"about me\" page with `<header>`, `<nav>`, `<main>` and `<footer>`, keeping the same look.",
           "Core: test your page using only the keyboard (Tab, Shift+Tab, Enter) and fix anything you cannot reach or see focused.",
           "Core: store your hobbies as a JSON string, parse it, and build the list from the data instead of typing it in HTML.",
+          "Core: run Lighthouse (DevTools, Lighthouse tab) on your page and fix one accessibility and one performance issue it reports.",
           "Stretch: publish your site with GitHub Pages, then add a second page linked from the nav and push again."
         ],
         "es": [
           "Calentamiento: reescribe tu página \"sobre mí\" con `<header>`, `<nav>`, `<main>` y `<footer>`, conservando el mismo aspecto.",
           "Núcleo: prueba tu página usando solo el teclado (Tab, Shift+Tab, Enter) y arregla todo lo que no puedas alcanzar o que no se vea enfocado.",
           "Núcleo: guarda tus pasatiempos como texto JSON, interprétalo y construye la lista a partir de los datos en lugar de escribirla en el HTML.",
+          "Núcleo: ejecuta Lighthouse (DevTools, pestaña Lighthouse) en tu página y arregla un problema de accesibilidad y uno de rendimiento que informe.",
           "Extensión: publica tu sitio con GitHub Pages, luego agrega una segunda página enlazada desde la navegación y vuelve a hacer push."
         ]
       },
@@ -23488,12 +23770,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "What is the difference between `<section>`, `<article>` and `<div>`, and when would you use each?",
           "Name three things you can check in two minutes to make a page more accessible.",
-          "What does `JSON.stringify({ a: 1 })` return, and what type is it?"
+          "What does `JSON.stringify({ a: 1 })` return, and what type is it?",
+          "Why should a `render()` function rebuild the list from the state instead of editing individual elements by hand in each event handler?"
         ],
         "es": [
           "¿Cuál es la diferencia entre `<section>`, `<article>` y `<div>`, y cuándo usarías cada uno?",
           "Nombra tres cosas que puedes revisar en dos minutos para hacer una página más accesible.",
-          "¿Qué devuelve `JSON.stringify({ a: 1 })` y de qué tipo es?"
+          "¿Qué devuelve `JSON.stringify({ a: 1 })` y de qué tipo es?",
+          "¿Por qué una función `render()` debería reconstruir la lista a partir del estado en lugar de editar elementos sueltos a mano en cada manejador de eventos?"
         ]
       },
       "definitions": [
@@ -23569,6 +23853,13 @@ window.COURSE_CURRICULUM = {
             "es": "GitHub Docs: crear un sitio de GitHub Pages"
           },
           "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site"
+        },
+        {
+          "label": {
+            "en": "MDN: Working with JSON",
+            "es": "MDN: trabajar con JSON"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON"
         }
       ],
       "quiz": [
@@ -23695,6 +23986,1593 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Project sites live under `/repository-name/`, so `/style.css` points to the wrong place. A relative path like `style.css` works in both.",
             "es": "Los sitios de proyecto viven bajo `/nombre-repositorio/`, así que `/style.css` apunta al lugar equivocado. Una ruta relativa como `style.css` funciona en ambos."
+          }
+        },
+        {
+          "question": {
+            "en": "How many `<main>` elements should a page normally have?",
+            "es": "¿Cuántos elementos `<main>` debería tener normalmente una página?"
+          },
+          "options": {
+            "en": [
+              "One, holding the content unique to that page",
+              "One per section",
+              "None, it is optional decoration",
+              "As many as you like"
+            ],
+            "es": [
+              "Uno, con el contenido propio de esa página",
+              "Uno por sección",
+              "Ninguno, es decoración opcional",
+              "Los que quieras"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`<main>` is the main landmark that \"skip to content\" links and screen readers jump to, so there should be exactly one visible at a time.",
+            "es": "`<main>` es la región principal a la que saltan los enlaces de \"saltar al contenido\" y los lectores de pantalla, así que debe haber exactamente uno visible a la vez."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these is valid JSON?",
+            "es": "¿Cuál de estos es JSON válido?"
+          },
+          "options": {
+            "en": [
+              "{name: 'Ana'}",
+              "{\"name\": \"Ana\"}",
+              "{'name': 'Ana'}",
+              "{\"name\": \"Ana\",}"
+            ],
+            "es": [
+              "{name: 'Ana'}",
+              "{\"name\": \"Ana\"}",
+              "{'name': 'Ana'}",
+              "{\"name\": \"Ana\",}"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "JSON needs double quotes around keys and strings and allows no trailing commas, which is stricter than a JavaScript object literal.",
+            "es": "JSON exige comillas dobles en las claves y las cadenas y no permite comas finales, así que es más estricto que un objeto literal de JavaScript."
+          }
+        },
+        {
+          "question": {
+            "en": "Before publishing, why check your page at 320px wide?",
+            "es": "Antes de publicar, ¿por qué revisar tu página a 320px de ancho?"
+          },
+          "options": {
+            "en": [
+              "It is the size Google uses for ranking",
+              "Small phones are about that wide, and nothing should overflow or need sideways scrolling there",
+              "Browsers cannot go narrower",
+              "To test printing"
+            ],
+            "es": [
+              "Es el tamaño que usa Google para clasificar",
+              "Los teléfonos pequeños miden más o menos eso, y ahí nada debería desbordarse ni pedir desplazamiento lateral",
+              "Los navegadores no pueden ser más angostos",
+              "Para probar la impresión"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "320px also matches a desktop zoomed to 400%, a WCAG reflow requirement. DevTools' device toolbar lets you test it in seconds.",
+            "es": "320px también equivale a un escritorio con zoom al 400%, un requisito de reajuste de WCAG. La barra de dispositivos de DevTools te deja probarlo en segundos."
+          }
+        }
+      ]
+    },
+    "web-forms-accessibility": {
+      "minutes": 110,
+      "prerequisites": [
+        "web-project"
+      ],
+      "whyItMatters": {
+        "en": "About one in six people lives with a disability, and many more use the web one-handed on a phone, with a broken trackpad, in bright sunlight or through a screen reader. Forms are where this matters most: sign-ups, checkouts, applications and contact pages are how people get things done, and a form that cannot be completed with a keyboard or that hides its errors simply shuts people out. In many countries accessibility is also a legal requirement (WCAG is the standard courts and governments point to). The good news is that most of the work is choosing the right HTML: real labels, real buttons, landmarks, and the validation the browser already gives you. ARIA and JavaScript then fill the few gaps HTML leaves.",
+        "es": "Cerca de una de cada seis personas vive con alguna discapacidad, y muchas más usan la web con una sola mano en el teléfono, con un touchpad que falla, bajo el sol o con un lector de pantalla. Los formularios son donde más importa: registros, pagos, solicitudes y páginas de contacto son la forma en que la gente resuelve cosas, y un formulario que no se puede completar con el teclado o que esconde sus errores simplemente deja gente afuera. En muchos países la accesibilidad además es un requisito legal (WCAG es el estándar al que apuntan tribunales y gobiernos). La buena noticia es que la mayor parte del trabajo consiste en elegir el HTML correcto: etiquetas reales, botones reales, regiones de referencia y la validación que el navegador ya te da. ARIA y JavaScript llenan después los pocos huecos que HTML deja."
+      },
+      "objectives": {
+        "en": [
+          "Structure a page with `header`, `nav`, `main`, `aside`, `footer` and a logical heading outline, and explain the landmark roles they map to.",
+          "Choose the right control (`type=\"email\"`, `tel`, `number`, `date`, checkbox, radio group in a `fieldset`, `select`, `textarea`) and label every one, using `autocomplete` where it helps.",
+          "Use `required`, `pattern`, `min`, `max`, `step` and `type` for validation, and read `validity`, `checkValidity()` and `setCustomValidity()` from JavaScript.",
+          "Apply ARIA correctly: `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-expanded`, `aria-pressed`, `aria-invalid` and live regions, following the first rule of ARIA.",
+          "Make custom widgets keyboard-operable with `tabindex`, roving focus and arrow-key handling, and keep focus visible with `:focus-visible`."
+        ],
+        "es": [
+          "Estructurar una página con `header`, `nav`, `main`, `aside`, `footer` y un esquema de títulos lógico, y explicar los roles de región a los que corresponden.",
+          "Elegir el control correcto (`type=\"email\"`, `tel`, `number`, `date`, casillas, un grupo de radios en un `fieldset`, `select`, `textarea`) y etiquetar cada uno, usando `autocomplete` donde ayude.",
+          "Usar `required`, `pattern`, `min`, `max`, `step` y `type` para validar, y leer `validity`, `checkValidity()` y `setCustomValidity()` desde JavaScript.",
+          "Aplicar ARIA correctamente: `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-expanded`, `aria-pressed`, `aria-invalid` y regiones vivas, siguiendo la primera regla de ARIA.",
+          "Hacer que los widgets propios se manejen con teclado usando `tabindex`, foco itinerante y flechas, y mantener el foco visible con `:focus-visible`."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Build a page with HTML, CSS and a little JavaScript (the first four modules of this course)",
+          "Select elements and handle events with `querySelector` and `addEventListener`"
+        ],
+        "es": [
+          "Construir una página con HTML, CSS y un poco de JavaScript (los primeros cuatro módulos de este curso)",
+          "Seleccionar elementos y manejar eventos con `querySelector` y `addEventListener`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Native HTML comes with roles, names, states and keyboard support for free: a `<button>` beats a `<div role=\"button\">` every time.",
+          "Every control needs an accessible name, usually a visible `<label>`; group related radios and checkboxes in a `<fieldset>` with a `<legend>`.",
+          "Let the browser validate with attributes, then use the Constraint Validation API to show your own clear messages next to each field and in a summary.",
+          "ARIA changes only what assistive technology hears, never behaviour: when you add a role or state, you must also add the keyboard handling and keep the state in sync."
+        ],
+        "es": [
+          "El HTML nativo trae roles, nombres, estados y soporte de teclado gratis: un `<button>` le gana siempre a un `<div role=\"button\">`.",
+          "Todo control necesita un nombre accesible, normalmente un `<label>` visible; agrupa radios y casillas relacionadas en un `<fieldset>` con su `<legend>`.",
+          "Deja que el navegador valide con atributos y luego usa la API de validación de restricciones para mostrar tus propios mensajes claros junto a cada campo y en un resumen.",
+          "ARIA solo cambia lo que oye la tecnología de asistencia, nunca el comportamiento: si agregas un rol o un estado, también debes agregar el manejo de teclado y mantener el estado sincronizado."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using `placeholder` instead of a label: it disappears as soon as someone types, has low contrast and is not reliably read out.",
+          "Adding `role` or `aria-*` to fix something a native element already does, or leaving `aria-expanded` stuck at `false` after the panel opens.",
+          "Positive `tabindex` values (`tabindex=\"3\"`): they jump the Tab order around the page. Use `0` to add an element and `-1` to remove it.",
+          "Removing focus outlines with `outline: none` and nothing in their place, so keyboard users cannot see where they are."
+        ],
+        "es": [
+          "Usar `placeholder` en lugar de una etiqueta: desaparece en cuanto alguien escribe, tiene poco contraste y no siempre se lee en voz alta.",
+          "Agregar `role` o `aria-*` para arreglar algo que un elemento nativo ya hace, o dejar `aria-expanded` atascado en `false` después de abrir el panel.",
+          "Valores positivos de `tabindex` (`tabindex=\"3\"`): hacen saltar el orden de tabulación por toda la página. Usa `0` para agregar un elemento y `-1` para quitarlo.",
+          "Quitar el contorno de foco con `outline: none` sin poner nada en su lugar, de modo que quien usa teclado no ve dónde está."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: take a page you built earlier, replace the outer `div`s with `header`, `nav`, `main` and `footer`, and check the heading outline has one `h1` and no skipped levels.",
+          "Core: build a delivery address form with labels, the right `type` and `autocomplete` value on every field, and a `fieldset` of radio buttons for the delivery speed.",
+          "Core: add validation with `required`, `pattern` and `min`/`max`, then replace the browser bubbles with your own messages linked by `aria-describedby` and an error summary at the top.",
+          "Core: build an FAQ with disclosure buttons that toggle `aria-expanded` and `hidden`, and test it with only the keyboard (Tab, Enter, Space).",
+          "Stretch: build an accessible tabs widget with roving `tabindex`, arrow keys, Home and End, then try it with a screen reader (VoiceOver on a Mac with Cmd+F5, NVDA on Windows) and write down what it announces."
+        ],
+        "es": [
+          "Calentamiento: toma una página que hayas hecho antes, cambia los `div` exteriores por `header`, `nav`, `main` y `footer`, y revisa que el esquema de títulos tenga un solo `h1` y ningún nivel saltado.",
+          "Núcleo: construye un formulario de dirección de entrega con etiquetas, el `type` y el valor de `autocomplete` correctos en cada campo, y un `fieldset` de botones de radio para la velocidad de envío.",
+          "Núcleo: agrega validación con `required`, `pattern` y `min`/`max`, y luego reemplaza los globos del navegador con tus propios mensajes enlazados con `aria-describedby` y un resumen de errores arriba.",
+          "Núcleo: construye unas preguntas frecuentes con botones de despliegue que cambien `aria-expanded` y `hidden`, y pruébalas solo con el teclado (Tab, Enter, Espacio).",
+          "Extensión: construye un widget de pestañas accesible con `tabindex` itinerante, flechas, Inicio y Fin, pruébalo con un lector de pantalla (VoiceOver en Mac con Cmd+F5, NVDA en Windows) y anota lo que anuncia."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What does the first rule of ARIA say, and why does a native `<button>` beat `<div role=\"button\" tabindex=\"0\">`?",
+          "Why is a `placeholder` not a replacement for a `<label>`, and how do you give a field an extra hint that is read out with it?",
+          "What is the difference between `checkValidity()`, `validity.valueMissing` and `setCustomValidity()`?",
+          "In a tabs widget with roving `tabindex`, which tab has `tabindex=\"0\"` and why do the others get `-1`?"
+        ],
+        "es": [
+          "¿Qué dice la primera regla de ARIA, y por qué un `<button>` nativo le gana a `<div role=\"button\" tabindex=\"0\">`?",
+          "¿Por qué un `placeholder` no reemplaza a un `<label>`, y cómo le das a un campo una pista adicional que se lea junto con él?",
+          "¿Qué diferencia hay entre `checkValidity()`, `validity.valueMissing` y `setCustomValidity()`?",
+          "En un widget de pestañas con `tabindex` itinerante, ¿qué pestaña tiene `tabindex=\"0\"` y por qué las demás reciben `-1`?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Semantic HTML and Landmarks",
+            "es": "HTML semántico y regiones de referencia"
+          },
+          "definition": {
+            "en": "Semantic elements describe what content is, not how it looks. `header`, `nav`, `main`, `aside` and `footer` become the landmarks `banner`, `navigation`, `main`, `complementary` and `contentinfo`, which screen-reader users jump between, and headings `h1` to `h6` form the page outline.",
+            "es": "Los elementos semánticos describen qué es el contenido, no cómo se ve. `header`, `nav`, `main`, `aside` y `footer` se convierten en las regiones `banner`, `navigation`, `main`, `complementary` y `contentinfo`, entre las que saltan quienes usan lector de pantalla, y los títulos `h1` a `h6` forman el esquema de la página."
+          }
+        },
+        {
+          "term": {
+            "en": "Form Controls and Labels",
+            "es": "Controles de formulario y etiquetas"
+          },
+          "definition": {
+            "en": "Form controls are `input` (with types such as `email`, `tel`, `number`, `date`, `checkbox`, `radio`), `select`, `textarea` and `button`. Each needs an accessible name, normally a `<label for=\"id\">`; a `name` decides what is submitted, and `autocomplete` lets the browser fill known values.",
+            "es": "Los controles de formulario son `input` (con tipos como `email`, `tel`, `number`, `date`, `checkbox`, `radio`), `select`, `textarea` y `button`. Cada uno necesita un nombre accesible, normalmente un `<label for=\"id\">`; el `name` decide qué se envía y `autocomplete` permite que el navegador rellene datos conocidos."
+          }
+        },
+        {
+          "term": {
+            "en": "Built-in Validation",
+            "es": "Validación integrada"
+          },
+          "definition": {
+            "en": "Browsers check `required`, `type`, `pattern`, `min`, `max`, `step`, `minlength` and `maxlength` before submitting. The Constraint Validation API exposes the result: `input.validity` holds flags like `valueMissing` and `typeMismatch`, `checkValidity()` returns true or false, and `setCustomValidity(message)` adds your own rule.",
+            "es": "Los navegadores revisan `required`, `type`, `pattern`, `min`, `max`, `step`, `minlength` y `maxlength` antes de enviar. La API de validación de restricciones expone el resultado: `input.validity` guarda indicadores como `valueMissing` y `typeMismatch`, `checkValidity()` devuelve verdadero o falso y `setCustomValidity(mensaje)` agrega tu propia regla."
+          }
+        },
+        {
+          "term": {
+            "en": "ARIA Roles, States and Properties",
+            "es": "Roles, estados y propiedades de ARIA"
+          },
+          "definition": {
+            "en": "ARIA (Accessible Rich Internet Applications) attributes tell assistive technology what a custom element is (`role`), what it is called (`aria-label`, `aria-labelledby`), extra description (`aria-describedby`), its current state (`aria-expanded`, `aria-pressed`, `aria-invalid`) and which changes to announce (`aria-live`). It adds no behaviour.",
+            "es": "Los atributos ARIA (Accessible Rich Internet Applications) le dicen a la tecnología de asistencia qué es un elemento propio (`role`), cómo se llama (`aria-label`, `aria-labelledby`), una descripción adicional (`aria-describedby`), su estado actual (`aria-expanded`, `aria-pressed`, `aria-invalid`) y qué cambios anunciar (`aria-live`). No agrega comportamiento."
+          }
+        },
+        {
+          "term": {
+            "en": "Keyboard and Focus",
+            "es": "Teclado y foco"
+          },
+          "definition": {
+            "en": "Keyboard users move with Tab and Shift+Tab between focusable elements and act with Enter, Space and the arrow keys. `tabindex=\"0\"` adds an element to the Tab order, `-1` makes it focusable only from code, and `:focus-visible` styles the focus ring that shows where you are.",
+            "es": "Quienes usan teclado se mueven con Tab y Mayús+Tab entre los elementos enfocables y actúan con Enter, Espacio y las flechas. `tabindex=\"0\"` agrega un elemento al orden de tabulación, `-1` lo hace enfocable solo desde código y `:focus-visible` da estilo al anillo de foco que muestra dónde estás."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MDN: Accessibility",
+            "es": "MDN: accesibilidad"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility"
+        },
+        {
+          "label": {
+            "en": "web.dev: Learn Forms",
+            "es": "web.dev: aprende formularios"
+          },
+          "url": "https://web.dev/learn/forms"
+        },
+        {
+          "label": {
+            "en": "WAI-ARIA Authoring Practices Guide (patterns)",
+            "es": "Guía de prácticas de autoría WAI-ARIA (patrones)"
+          },
+          "url": "https://www.w3.org/WAI/ARIA/apg/patterns/"
+        },
+        {
+          "label": {
+            "en": "MDN: Client-side form validation",
+            "es": "MDN: validación de formularios en el cliente"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which landmark role does a top-level `<aside>` get?",
+            "es": "¿Qué rol de región recibe un `<aside>` de primer nivel?"
+          },
+          "options": {
+            "en": [
+              "navigation",
+              "complementary",
+              "contentinfo",
+              "region"
+            ],
+            "es": [
+              "navigation",
+              "complementary",
+              "contentinfo",
+              "region"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`<aside>` maps to `complementary`: related content that still makes sense on its own. `contentinfo` is the page `<footer>` and `navigation` is `<nav>`.",
+            "es": "`<aside>` corresponde a `complementary`: contenido relacionado que tiene sentido por sí mismo. `contentinfo` es el `<footer>` de la página y `navigation` es `<nav>`."
+          }
+        },
+        {
+          "question": {
+            "en": "A group of radio buttons asks \"Delivery speed\". What is the best way to label the group?",
+            "es": "Un grupo de botones de radio pregunta \"Velocidad de entrega\". ¿Cuál es la mejor manera de etiquetar el grupo?"
+          },
+          "options": {
+            "en": [
+              "A `<p>` above the radios",
+              "A `placeholder` on the first radio",
+              "A `<fieldset>` with a `<legend>`",
+              "`aria-label` on each radio"
+            ],
+            "es": [
+              "Un `<p>` arriba de los radios",
+              "Un `placeholder` en el primer radio",
+              "Un `<fieldset>` con un `<legend>`",
+              "`aria-label` en cada radio"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The `<legend>` names the whole `<fieldset>`, so a screen reader says \"Delivery speed, group\" before each option's own label.",
+            "es": "El `<legend>` nombra todo el `<fieldset>`, así que un lector de pantalla dice \"Velocidad de entrega, grupo\" antes de la etiqueta de cada opción."
+          }
+        },
+        {
+          "question": {
+            "en": "`<input type=\"number\" min=\"1\" max=\"10\">` holds the value `12`. Which validity flag is true?",
+            "es": "`<input type=\"number\" min=\"1\" max=\"10\">` tiene el valor `12`. ¿Qué indicador de validez es verdadero?"
+          },
+          "options": {
+            "en": [
+              "rangeOverflow",
+              "rangeUnderflow",
+              "tooLong",
+              "typeMismatch"
+            ],
+            "es": [
+              "rangeOverflow",
+              "rangeUnderflow",
+              "tooLong",
+              "typeMismatch"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Above `max` is `rangeOverflow`; below `min` is `rangeUnderflow`. `tooLong` is about `maxlength` on text.",
+            "es": "Por encima de `max` es `rangeOverflow`; por debajo de `min` es `rangeUnderflow`. `tooLong` tiene que ver con `maxlength` en texto."
+          }
+        },
+        {
+          "question": {
+            "en": "How do you make a \"passwords must match\" rule part of the browser's validation?",
+            "es": "¿Cómo haces que la regla \"las contraseñas deben coincidir\" sea parte de la validación del navegador?"
+          },
+          "options": {
+            "en": [
+              "Add `pattern` with the first password",
+              "Call `setCustomValidity()` with a message when they differ and `''` when they match",
+              "Set `aria-invalid=\"true\"`",
+              "Call `reportValidity()` on load"
+            ],
+            "es": [
+              "Agregar `pattern` con la primera contraseña",
+              "Llamar a `setCustomValidity()` con un mensaje cuando difieren y con `''` cuando coinciden",
+              "Poner `aria-invalid=\"true\"`",
+              "Llamar a `reportValidity()` al cargar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A non-empty custom message makes the field invalid (`validity.customError`); an empty string clears it. `aria-invalid` only informs screen readers.",
+            "es": "Un mensaje personalizado no vacío vuelve inválido el campo (`validity.customError`); una cadena vacía lo limpia. `aria-invalid` solo informa a los lectores de pantalla."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the first rule of ARIA recommend?",
+            "es": "¿Qué recomienda la primera regla de ARIA?"
+          },
+          "options": {
+            "en": [
+              "Add a role to every element",
+              "Use a native HTML element with the behaviour you need instead of re-creating it with ARIA",
+              "Always use `aria-label` instead of visible text",
+              "Put `aria-live` on the body"
+            ],
+            "es": [
+              "Agregar un rol a cada elemento",
+              "Usar un elemento HTML nativo con el comportamiento que necesitas en vez de recrearlo con ARIA",
+              "Usar siempre `aria-label` en lugar de texto visible",
+              "Poner `aria-live` en el body"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Native elements already have the role, keyboard support and states. ARIA is for the gaps, and \"no ARIA is better than bad ARIA\".",
+            "es": "Los elementos nativos ya tienen el rol, el soporte de teclado y los estados. ARIA es para los huecos, y \"nada de ARIA es mejor que ARIA mal usado\"."
+          }
+        },
+        {
+          "question": {
+            "en": "A button opens and closes a menu. Which attribute tells screen-reader users whether it is open?",
+            "es": "Un botón abre y cierra un menú. ¿Qué atributo les dice a quienes usan lector de pantalla si está abierto?"
+          },
+          "options": {
+            "en": [
+              "aria-pressed",
+              "aria-hidden",
+              "aria-expanded",
+              "aria-selected"
+            ],
+            "es": [
+              "aria-pressed",
+              "aria-hidden",
+              "aria-expanded",
+              "aria-selected"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`aria-expanded=\"true\"`/`\"false\"` on the button reports the state of what it controls. `aria-pressed` is for on/off toggle buttons.",
+            "es": "`aria-expanded=\"true\"`/`\"false\"` en el botón informa el estado de lo que controla. `aria-pressed` es para botones de activar y desactivar."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should you avoid `tabindex=\"5\"`?",
+            "es": "¿Por qué deberías evitar `tabindex=\"5\"`?"
+          },
+          "options": {
+            "en": [
+              "It hides the element",
+              "Positive values move the element ahead of everything with 0, so the Tab order no longer follows the page",
+              "It only works in Chrome",
+              "It disables the element"
+            ],
+            "es": [
+              "Oculta el elemento",
+              "Los valores positivos adelantan el elemento a todo lo que tiene 0, así que el orden de tabulación ya no sigue a la página",
+              "Solo funciona en Chrome",
+              "Desactiva el elemento"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Positive tabindex elements are visited first, in number order, then the rest. Keep DOM order logical and use only `0` and `-1`.",
+            "es": "Los elementos con tabindex positivo se visitan primero, en orden numérico, y después el resto. Mantén lógico el orden del DOM y usa solo `0` y `-1`."
+          }
+        },
+        {
+          "question": {
+            "en": "Your status message updates after a form is sent. How do you make screen readers announce it without moving focus?",
+            "es": "Tu mensaje de estado cambia después de enviar un formulario. ¿Cómo haces que los lectores de pantalla lo anuncien sin mover el foco?"
+          },
+          "options": {
+            "en": [
+              "Put it in an element with `role=\"status\"` (or `aria-live=\"polite\"`) that exists before the update",
+              "Add `tabindex=\"0\"` to it",
+              "Use `alert()`",
+              "Give it `aria-hidden=\"true\"`"
+            ],
+            "es": [
+              "Ponerlo en un elemento con `role=\"status\"` (o `aria-live=\"polite\"`) que exista antes del cambio",
+              "Agregarle `tabindex=\"0\"`",
+              "Usar `alert()`",
+              "Darle `aria-hidden=\"true\"`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A live region announces changes to its content. It must already be in the page; a region inserted together with its text is often not read.",
+            "es": "Una región viva anuncia los cambios de su contenido. Debe estar ya en la página; una región insertada junto con su texto a menudo no se lee."
+          }
+        }
+      ]
+    },
+    "web-responsive-layout": {
+      "minutes": 115,
+      "prerequisites": [
+        "web-forms-accessibility"
+      ],
+      "whyItMatters": {
+        "en": "More than half of all web traffic comes from phones, and the same page is also opened on tablets, laptops and 4K monitors. A layout that only works at one width forces people to pinch, zoom and scroll sideways, and they leave. Flexbox and Grid replaced decades of float and table hacks: with a few lines you can describe how space is shared and let the browser do the arithmetic for every screen. Container queries go one step further, letting a card adapt to the slot it is placed in, which is exactly how design systems are built today. And responsive images are the biggest single speed win on most pages: a phone should never download a picture sized for a desktop.",
+        "es": "Más de la mitad del tráfico web viene de teléfonos, y la misma página también se abre en tabletas, laptops y monitores 4K. Un diseño que solo funciona en un ancho obliga a la gente a pellizcar, hacer zoom y desplazarse de lado, y se van. Flexbox y Grid reemplazaron décadas de trucos con floats y tablas: con unas pocas líneas describes cómo se reparte el espacio y dejas que el navegador haga las cuentas para cada pantalla. Las container queries van un paso más allá y permiten que una tarjeta se adapte al espacio donde la pongas, que es justo como se construyen hoy los sistemas de diseño. Y las imágenes adaptables son la mayor mejora de velocidad en la mayoría de las páginas: un teléfono nunca debería descargar una foto pensada para escritorio."
+      },
+      "objectives": {
+        "en": [
+          "Predict how flex items share space from `flex-grow`, `flex-shrink` and `flex-basis`, and use `flex-wrap`, `gap`, `align-items` and auto margins.",
+          "Build two-dimensional layouts with `display: grid`, `fr`, `repeat()`, `minmax()`, `auto-fill`/`auto-fit`, spanning and `grid-template-areas`.",
+          "Write mobile-first CSS with `min-width` media queries in `em`, and respect user preferences such as `prefers-reduced-motion`.",
+          "Make components adapt to their container with `container-type`, `@container` and container units such as `cqi`.",
+          "Serve the right image with `srcset`, `sizes` and `<picture>`, reserve space with `width` and `height`, and defer offscreen images with `loading=\"lazy\"`."
+        ],
+        "es": [
+          "Predecir cómo se reparten el espacio los elementos flex a partir de `flex-grow`, `flex-shrink` y `flex-basis`, y usar `flex-wrap`, `gap`, `align-items` y márgenes automáticos.",
+          "Construir diseños en dos dimensiones con `display: grid`, `fr`, `repeat()`, `minmax()`, `auto-fill`/`auto-fit`, celdas que abarcan varias columnas y `grid-template-areas`.",
+          "Escribir CSS pensado primero para móviles con media queries `min-width` en `em`, y respetar preferencias del usuario como `prefers-reduced-motion`.",
+          "Hacer que los componentes se adapten a su contenedor con `container-type`, `@container` y unidades de contenedor como `cqi`.",
+          "Servir la imagen correcta con `srcset`, `sizes` y `<picture>`, reservar el espacio con `width` y `height` y diferir las imágenes fuera de pantalla con `loading=\"lazy\"`."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "CSS selectors, the box model and basic flexbox (the CSS module of this course)",
+          "Reading a little JavaScript, used here to measure layouts"
+        ],
+        "es": [
+          "Selectores de CSS, el modelo de caja y flexbox básico (el módulo de CSS de este curso)",
+          "Leer un poco de JavaScript, que aquí se usa para medir los diseños"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Flexbox lays things out in one direction and is driven by content; Grid lays out rows and columns together and is driven by the container. Many pages use Grid for the page and Flexbox inside components.",
+          "`repeat(auto-fill, minmax(200px, 1fr))` gives a responsive grid with no media queries: as many columns as fit, each at least 200px wide.",
+          "Start with the phone layout and add `min-width` media queries as space appears; use container queries when a component should depend on its own width rather than the screen's.",
+          "Every image needs `width` and `height` (to stop layout shift) and, when it is large, a `srcset` with `sizes` so small screens download small files."
+        ],
+        "es": [
+          "Flexbox acomoda las cosas en una dirección y lo guía el contenido; Grid acomoda filas y columnas a la vez y lo guía el contenedor. Muchas páginas usan Grid para la página y Flexbox dentro de los componentes.",
+          "`repeat(auto-fill, minmax(200px, 1fr))` da una cuadrícula adaptable sin media queries: tantas columnas como quepan, cada una de al menos 200px.",
+          "Empieza con el diseño del teléfono y agrega media queries `min-width` a medida que aparece espacio; usa container queries cuando un componente deba depender de su propio ancho y no del de la pantalla.",
+          "Toda imagen necesita `width` y `height` (para evitar saltos del diseño) y, si es grande, un `srcset` con `sizes` para que las pantallas pequeñas descarguen archivos pequeños."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Forgetting `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">`: phones then render the page at about 980px wide and your media queries never match.",
+          "Setting fixed widths like `width: 800px` on containers; prefer `max-width` with percentages, `fr` or `minmax()` so things can shrink.",
+          "Using `w` descriptors in `srcset` without a `sizes` attribute: the browser assumes the image fills the whole viewport and may download one far too big.",
+          "Expecting a container query to work without `container-type: inline-size` on an ancestor, or putting `container-type` on the element you are trying to style."
+        ],
+        "es": [
+          "Olvidar `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">`: los teléfonos dibujan la página a unos 980px de ancho y tus media queries nunca se cumplen.",
+          "Poner anchos fijos como `width: 800px` en los contenedores; prefiere `max-width` con porcentajes, `fr` o `minmax()` para que puedan encogerse.",
+          "Usar descriptores `w` en `srcset` sin el atributo `sizes`: el navegador supone que la imagen ocupa todo el viewport y puede descargar una demasiado grande.",
+          "Esperar que una container query funcione sin `container-type: inline-size` en un ancestro, o poner `container-type` en el mismo elemento al que intentas dar estilo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: build a navigation bar with flexbox where the logo stays left, the links go right with `margin-left: auto`, and everything wraps neatly on a narrow screen.",
+          "Core: build a photo gallery with `grid-template-columns: repeat(auto-fill, minmax(160px, 1fr))` and make the first photo span two columns and two rows.",
+          "Core: lay out a full page (header, sidebar, content, footer) with `grid-template-areas`, stacked in one column on phones and with the sidebar beside the content from `48em` up.",
+          "Core: make a product card that is stacked when narrow and side by side when its container is at least 400px wide, then place it in a sidebar and a main column to see both.",
+          "Stretch: export one photo at 480, 960 and 1600 pixels wide, use them in a `srcset` with an accurate `sizes`, and check in DevTools (Network tab, with device emulation) which file each screen downloads."
+        ],
+        "es": [
+          "Calentamiento: construye una barra de navegación con flexbox donde el logo quede a la izquierda, los enlaces a la derecha con `margin-left: auto` y todo se acomode bien en una pantalla angosta.",
+          "Núcleo: construye una galería de fotos con `grid-template-columns: repeat(auto-fill, minmax(160px, 1fr))` y haz que la primera foto abarque dos columnas y dos filas.",
+          "Núcleo: diseña una página completa (encabezado, barra lateral, contenido, pie) con `grid-template-areas`, apilada en una columna en teléfonos y con la barra lateral junto al contenido desde `48em`.",
+          "Núcleo: haz una tarjeta de producto que se apile cuando es angosta y quede lado a lado cuando su contenedor mida al menos 400px, y colócala en una barra lateral y en una columna principal para ver ambos casos.",
+          "Extensión: exporta una foto a 480, 960 y 1600 píxeles de ancho, úsalas en un `srcset` con un `sizes` preciso y revisa en DevTools (pestaña Network, con emulación de dispositivos) qué archivo descarga cada pantalla."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Three flex items have `flex: 1 1 60px`, `flex: 2 1 60px` and `flex: 0 0 60px` in a 300px container. How wide is each, and why?",
+          "What is the difference between `auto-fill` and `auto-fit` in `repeat(auto-fill, minmax(150px, 1fr))`?",
+          "Why do mobile-first stylesheets use `min-width` queries, and when would you reach for a container query instead?",
+          "What do `srcset` and `sizes` each tell the browser, and why should an image still have `width` and `height`?"
+        ],
+        "es": [
+          "Tres elementos flex tienen `flex: 1 1 60px`, `flex: 2 1 60px` y `flex: 0 0 60px` en un contenedor de 300px. ¿Cuánto mide cada uno y por qué?",
+          "¿Qué diferencia hay entre `auto-fill` y `auto-fit` en `repeat(auto-fill, minmax(150px, 1fr))`?",
+          "¿Por qué las hojas de estilo pensadas primero para móviles usan consultas `min-width`, y cuándo usarías una container query en su lugar?",
+          "¿Qué le dicen al navegador `srcset` y `sizes` por separado, y por qué una imagen igual debería tener `width` y `height`?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Flexbox in Depth",
+            "es": "Flexbox a fondo"
+          },
+          "definition": {
+            "en": "Flexbox arranges items along one axis. Each item starts at its `flex-basis`; leftover space is shared in proportion to `flex-grow`, and overflow is removed in proportion to `flex-shrink` times the basis. `flex-wrap`, `gap`, `justify-content`, `align-items` and auto margins control the rest.",
+            "es": "Flexbox acomoda elementos a lo largo de un eje. Cada elemento empieza en su `flex-basis`; el espacio sobrante se reparte en proporción a `flex-grow` y lo que sobra se quita en proporción a `flex-shrink` por la base. `flex-wrap`, `gap`, `justify-content`, `align-items` y los márgenes automáticos controlan el resto."
+          }
+        },
+        {
+          "term": {
+            "en": "CSS Grid",
+            "es": "CSS Grid"
+          },
+          "definition": {
+            "en": "CSS Grid places items in rows and columns at once. `grid-template-columns` defines tracks with lengths, `fr` (a share of free space), `repeat()` and `minmax()`; items can span tracks with `grid-column: span 2` or be placed in named `grid-template-areas`.",
+            "es": "CSS Grid coloca elementos en filas y columnas a la vez. `grid-template-columns` define las pistas con longitudes, `fr` (una parte del espacio libre), `repeat()` y `minmax()`; los elementos pueden abarcar varias pistas con `grid-column: span 2` o ubicarse en `grid-template-areas` con nombre."
+          }
+        },
+        {
+          "term": {
+            "en": "Media Queries and Mobile First",
+            "es": "Media queries y primero móvil"
+          },
+          "definition": {
+            "en": "A media query (`@media (min-width: 40em) { ... }`) applies rules only when the viewport or device matches. Mobile first means the base CSS targets small screens and `min-width` queries add layout for larger ones; queries can also test preferences like `prefers-reduced-motion`.",
+            "es": "Una media query (`@media (min-width: 40em) { ... }`) aplica reglas solo cuando el viewport o el dispositivo cumplen la condición. Primero móvil significa que el CSS base apunta a pantallas pequeñas y las consultas `min-width` agregan diseño para las grandes; también pueden consultar preferencias como `prefers-reduced-motion`."
+          }
+        },
+        {
+          "term": {
+            "en": "Container Queries",
+            "es": "Container queries"
+          },
+          "definition": {
+            "en": "Container queries style an element based on the size of an ancestor marked with `container-type: inline-size`, using `@container (min-width: 400px) { ... }`. Container units such as `cqi` (1% of the container's inline size) size things relative to that container.",
+            "es": "Las container queries dan estilo a un elemento según el tamaño de un ancestro marcado con `container-type: inline-size`, usando `@container (min-width: 400px) { ... }`. Las unidades de contenedor como `cqi` (1% del tamaño en línea del contenedor) miden en relación con ese contenedor."
+          }
+        },
+        {
+          "term": {
+            "en": "Responsive Images",
+            "es": "Imágenes adaptables"
+          },
+          "definition": {
+            "en": "`srcset` lists the same image in several widths (`photo-960.jpg 960w`), `sizes` says how wide it will be displayed (`(min-width: 800px) 50vw, 100vw`), and the browser picks the smallest file that is sharp enough. `<picture>` with `<source media>` swaps different crops, and `loading=\"lazy\"` defers offscreen images.",
+            "es": "`srcset` lista la misma imagen en varios anchos (`foto-960.jpg 960w`), `sizes` dice qué tan ancha se mostrará (`(min-width: 800px) 50vw, 100vw`) y el navegador elige el archivo más pequeño que se vea nítido. `<picture>` con `<source media>` cambia entre recortes distintos, y `loading=\"lazy\"` difiere las imágenes fuera de pantalla."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "web.dev: Learn CSS (Flexbox, Grid and layout)",
+            "es": "web.dev: aprende CSS (Flexbox, Grid y diseño)"
+          },
+          "url": "https://web.dev/learn/css"
+        },
+        {
+          "label": {
+            "en": "MDN: CSS grid layout",
+            "es": "MDN: diseño con CSS grid"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout"
+        },
+        {
+          "label": {
+            "en": "MDN: CSS container queries",
+            "es": "MDN: container queries de CSS"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries"
+        },
+        {
+          "label": {
+            "en": "MDN: Responsive images",
+            "es": "MDN: imágenes adaptables"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Items `a` (`flex: 1 1 100px`) and `b` (`flex: 3 1 100px`) sit in a 400px flex container. How wide is `b`?",
+            "es": "Los elementos `a` (`flex: 1 1 100px`) y `b` (`flex: 3 1 100px`) están en un contenedor flex de 400px. ¿Cuánto mide `b`?"
+          },
+          "options": {
+            "en": [
+              "200px",
+              "250px",
+              "300px",
+              "150px"
+            ],
+            "es": [
+              "200px",
+              "250px",
+              "300px",
+              "150px"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Free space is 400 − 200 = 200px, shared 1 : 3, so `b` gets 150px on top of its 100px basis: 250px. `a` ends at 150px.",
+            "es": "El espacio libre es 400 − 200 = 200px, repartido 1 : 3, así que `b` recibe 150px además de su base de 100px: 250px. `a` termina en 150px."
+          }
+        },
+        {
+          "question": {
+            "en": "Which declaration pushes the last item of a flex row to the far right?",
+            "es": "¿Qué declaración empuja el último elemento de una fila flex al extremo derecho?"
+          },
+          "options": {
+            "en": [
+              "`float: right`",
+              "`margin-left: auto` on that item",
+              "`align-items: end` on the container",
+              "`order: -1`"
+            ],
+            "es": [
+              "`float: right`",
+              "`margin-left: auto` en ese elemento",
+              "`align-items: end` en el contenedor",
+              "`order: -1`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An auto margin in a flex container absorbs all the free space on that side. `align-items` works on the cross (vertical) axis, and floats are ignored on flex items.",
+            "es": "Un margen automático en un contenedor flex absorbe todo el espacio libre de ese lado. `align-items` trabaja en el eje cruzado (vertical) y los floats se ignoran en los elementos flex."
+          }
+        },
+        {
+          "question": {
+            "en": "In a 300px grid with `gap: 12px` and `grid-template-columns: 1fr 2fr`, how wide is the second column?",
+            "es": "En una cuadrícula de 300px con `gap: 12px` y `grid-template-columns: 1fr 2fr`, ¿cuánto mide la segunda columna?"
+          },
+          "options": {
+            "en": [
+              "200px",
+              "192px",
+              "188px",
+              "196px"
+            ],
+            "es": [
+              "200px",
+              "192px",
+              "188px",
+              "196px"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The gap is removed first: 300 − 12 = 288px of free space split into 3 parts of 96px, so the columns are 96px and 192px.",
+            "es": "Primero se quita el espacio entre columnas: 300 − 12 = 288px libres, divididos en 3 partes de 96px, así que las columnas miden 96px y 192px."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `grid-template-columns: repeat(auto-fill, minmax(150px, 1fr))` do?",
+            "es": "¿Qué hace `grid-template-columns: repeat(auto-fill, minmax(150px, 1fr))`?"
+          },
+          "options": {
+            "en": [
+              "Always makes 150 columns",
+              "Creates as many columns of at least 150px as fit, stretching them to fill the row",
+              "Makes one 150px column and one flexible column",
+              "Only works inside a media query"
+            ],
+            "es": [
+              "Siempre crea 150 columnas",
+              "Crea tantas columnas de al menos 150px como quepan y las estira para llenar la fila",
+              "Crea una columna de 150px y otra flexible",
+              "Solo funciona dentro de una media query"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`auto-fill` repeats the track as often as it fits; `minmax(150px, 1fr)` keeps each at least 150px and lets them share leftover space.",
+            "es": "`auto-fill` repite la pista tantas veces como quepa; `minmax(150px, 1fr)` mantiene cada una en al menos 150px y les permite repartirse el espacio sobrante."
+          }
+        },
+        {
+          "question": {
+            "en": "A mobile-first stylesheet has its base rules for phones. Which query adds the tablet layout?",
+            "es": "Una hoja de estilo pensada primero para móviles tiene sus reglas base para teléfonos. ¿Qué consulta agrega el diseño para tableta?"
+          },
+          "options": {
+            "en": [
+              "`@media (max-width: 600px)`",
+              "`@media (min-width: 37.5em)`",
+              "`@media screen and (orientation: portrait)`",
+              "`@media print`"
+            ],
+            "es": [
+              "`@media (max-width: 600px)`",
+              "`@media (min-width: 37.5em)`",
+              "`@media screen and (orientation: portrait)`",
+              "`@media print`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Mobile first adds layout as the screen grows, so it uses `min-width`. `em` breakpoints also respond when people enlarge their default font size.",
+            "es": "Primero móvil agrega diseño a medida que crece la pantalla, así que usa `min-width`. Los cortes en `em` además responden cuando la persona agranda su tamaño de letra predeterminado."
+          }
+        },
+        {
+          "question": {
+            "en": "Why might a container query be better than a media query for a product card?",
+            "es": "¿Por qué una container query podría ser mejor que una media query para una tarjeta de producto?"
+          },
+          "options": {
+            "en": [
+              "It is faster to download",
+              "The same card can sit in a narrow sidebar and a wide main column on the same screen, and should adapt to each",
+              "Media queries do not work on phones",
+              "Container queries do not need CSS"
+            ],
+            "es": [
+              "Se descarga más rápido",
+              "La misma tarjeta puede estar en una barra lateral angosta y en una columna principal ancha en la misma pantalla, y debe adaptarse a cada una",
+              "Las media queries no funcionan en teléfonos",
+              "Las container queries no necesitan CSS"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A media query only knows the viewport width. A container query reacts to the space the component actually has, so it works wherever you place it.",
+            "es": "Una media query solo conoce el ancho del viewport. Una container query reacciona al espacio que realmente tiene el componente, así que funciona donde sea que lo pongas."
+          }
+        },
+        {
+          "question": {
+            "en": "An image has `srcset=\"a.jpg 480w, b.jpg 960w, c.jpg 1600w\"` and `sizes=\"100vw\"`. A 375px-wide phone has a 2x screen. Which file does it need?",
+            "es": "Una imagen tiene `srcset=\"a.jpg 480w, b.jpg 960w, c.jpg 1600w\"` y `sizes=\"100vw\"`. Un teléfono de 375px de ancho tiene pantalla 2x. ¿Qué archivo necesita?"
+          },
+          "options": {
+            "en": [
+              "a.jpg",
+              "b.jpg",
+              "c.jpg",
+              "All three"
+            ],
+            "es": [
+              "a.jpg",
+              "b.jpg",
+              "c.jpg",
+              "Los tres"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The slot is 375px and the density 2x, so it needs about 750 real pixels: the smallest candidate at least that wide is the 960w file.",
+            "es": "El espacio mide 375px y la densidad es 2x, así que necesita unos 750 píxeles reales: el candidato más pequeño con al menos ese ancho es el archivo de 960w."
+          }
+        },
+        {
+          "question": {
+            "en": "What do the `width` and `height` attributes on an `<img>` mainly prevent today?",
+            "es": "¿Qué evitan principalmente hoy los atributos `width` y `height` en un `<img>`?"
+          },
+          "options": {
+            "en": [
+              "The image being stretched on phones",
+              "Layout shift while the image loads, because the browser can reserve the right aspect ratio",
+              "Downloading the image twice",
+              "Screen readers skipping the image"
+            ],
+            "es": [
+              "Que la imagen se estire en los teléfonos",
+              "Que el diseño salte mientras carga la imagen, porque el navegador puede reservar la proporción correcta",
+              "Descargar la imagen dos veces",
+              "Que los lectores de pantalla se salten la imagen"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Browsers turn them into an `aspect-ratio`, so with `max-width: 100%; height: auto` the space is reserved at the right shape before any bytes arrive.",
+            "es": "Los navegadores los convierten en un `aspect-ratio`, así que con `max-width: 100%; height: auto` el espacio queda reservado con la forma correcta antes de que llegue un solo byte."
+          }
+        }
+      ]
+    },
+    "web-dom-events": {
+      "minutes": 120,
+      "prerequisites": [
+        "web-responsive-layout"
+      ],
+      "whyItMatters": {
+        "en": "Almost every modern site is a page that talks to a server: a feed that loads more posts, a search box that filters as you type, a cart that survives closing the tab. Behind each of these are the same few skills: changing the DOM efficiently, listening for events without attaching hundreds of handlers, waiting for slow things like network requests without freezing the page, reading JSON from an API, and saving small amounts of data in the browser. Getting them right is the difference between an app that feels instant and one that flickers, loses data or breaks the first time the network hiccups. These are also exactly the ideas that frameworks like React and Vue are built on, so learning them in plain JavaScript makes any framework easier later.",
+        "es": "Casi todo sitio moderno es una página que conversa con un servidor: un muro que carga más publicaciones, una búsqueda que filtra mientras escribes, un carrito que sobrevive aunque cierres la pestaña. Detrás de cada uno están las mismas pocas habilidades: cambiar el DOM con eficiencia, escuchar eventos sin pegar cientos de manejadores, esperar cosas lentas como las peticiones de red sin congelar la página, leer JSON de una API y guardar pequeñas cantidades de datos en el navegador. Hacerlo bien es la diferencia entre una app que se siente instantánea y una que parpadea, pierde datos o se rompe la primera vez que la red falla. Además son justo las ideas sobre las que se construyen frameworks como React y Vue, así que aprenderlas en JavaScript puro hace más fácil cualquier framework después."
+      },
+      "objectives": {
+        "en": [
+          "Navigate the DOM with `parentElement`, `children`, siblings and `closest()`, and build elements efficiently with `<template>`, `cloneNode` and `DocumentFragment`.",
+          "Handle events for many elements with one delegated listener, and explain capture, bubbling, `stopPropagation()` and `preventDefault()`.",
+          "Explain the event loop (synchronous code, microtasks, timers) and write asynchronous code with promises, `async`/`await`, `try`/`catch`, `Promise.all`, `allSettled` and `race`.",
+          "Fetch JSON with `fetch()`, check `res.ok`, send a POST with a JSON body, and show loading, error and empty states.",
+          "Save and restore state with `localStorage` and `JSON`, with defaults, versioned keys and a fallback when storage is unavailable."
+        ],
+        "es": [
+          "Recorrer el DOM con `parentElement`, `children`, los hermanos y `closest()`, y construir elementos con eficiencia usando `<template>`, `cloneNode` y `DocumentFragment`.",
+          "Manejar eventos de muchos elementos con un solo listener delegado, y explicar la captura, el burbujeo, `stopPropagation()` y `preventDefault()`.",
+          "Explicar el bucle de eventos (código síncrono, microtareas, temporizadores) y escribir código asíncrono con promesas, `async`/`await`, `try`/`catch`, `Promise.all`, `allSettled` y `race`.",
+          "Obtener JSON con `fetch()`, revisar `res.ok`, enviar un POST con un cuerpo JSON y mostrar los estados de carga, error y vacío.",
+          "Guardar y restaurar el estado con `localStorage` y `JSON`, con valores por defecto, claves con versión y un respaldo cuando el almacenamiento no está disponible."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Select elements, change text and handle click and submit events (the JavaScript module of this course)",
+          "Arrays, objects, arrow functions and `JSON.parse`/`JSON.stringify`"
+        ],
+        "es": [
+          "Seleccionar elementos, cambiar texto y manejar eventos de clic y envío (el módulo de JavaScript de este curso)",
+          "Arreglos, objetos, funciones flecha y `JSON.parse`/`JSON.stringify`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Keep your data in plain JavaScript state and redraw the DOM from it with one `render()` function; never treat the DOM as your database.",
+          "Put one listener on a stable parent and use `event.target.closest('[data-action]')` to find what was clicked; it keeps working for elements added later.",
+          "`await` pauses only the current async function, not the page; wrap awaits in `try`/`catch` and start independent requests together with `Promise.all`.",
+          "`fetch` only rejects on network failure, so always check `res.ok`; and `localStorage` stores strings, so use `JSON.stringify` to save and a guarded `JSON.parse` to load."
+        ],
+        "es": [
+          "Guarda tus datos en un estado de JavaScript simple y vuelve a dibujar el DOM a partir de él con una función `render()`; nunca uses el DOM como base de datos.",
+          "Pon un solo listener en un padre estable y usa `event.target.closest('[data-action]')` para encontrar lo que se pulsó; sigue funcionando con los elementos agregados después.",
+          "`await` pausa solo la función async actual, no la página; envuelve los await en `try`/`catch` y lanza juntas las peticiones independientes con `Promise.all`.",
+          "`fetch` solo se rechaza cuando falla la red, así que revisa siempre `res.ok`; y `localStorage` guarda cadenas, así que usa `JSON.stringify` para guardar y un `JSON.parse` protegido para cargar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Building HTML strings from user input with `innerHTML`: a name like `<img src=x onerror=...>` runs code. Use `textContent` or escape the text.",
+          "Forgetting `await` (or `return`) so you get a pending `Promise` instead of the data, or awaiting requests one by one when they could run together.",
+          "Assuming `fetch` throws on a 404 or 500 and then calling `res.json()` on an error page.",
+          "Calling `JSON.parse(localStorage.getItem(key))` without handling `null` or corrupted text, so one bad value breaks the whole page on every visit."
+        ],
+        "es": [
+          "Armar HTML con `innerHTML` a partir de lo que escribe el usuario: un nombre como `<img src=x onerror=...>` ejecuta código. Usa `textContent` o escapa el texto.",
+          "Olvidar `await` (o `return`) y recibir una `Promise` pendiente en vez de los datos, o esperar las peticiones una por una cuando podían correr juntas.",
+          "Suponer que `fetch` lanza un error ante un 404 o un 500 y luego llamar a `res.json()` sobre una página de error.",
+          "Llamar a `JSON.parse(localStorage.getItem(clave))` sin manejar `null` ni texto corrupto, de modo que un solo valor malo rompe toda la página en cada visita."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: given a nested list in HTML, write code that prints each item's parent, its siblings and the closest section heading, using only traversal properties.",
+          "Core: build a to-do list where adding, completing and deleting all go through one delegated click listener and a single `render()` function.",
+          "Core: write `wait(ms)` with a promise and use it to show the order of synchronous code, a promise callback and a `setTimeout`, then run three fake requests with `Promise.all` and with `for...of` + `await` and compare.",
+          "Core: build a page that fetches a JSON list (use a stand-in `fetch` that returns `new Response(...)`, or a public API on your own computer), with loading, error, empty and success states.",
+          "Stretch: save the to-do list to `localStorage` under a versioned key with defaults and a corrupted-data fallback, and sync two open tabs using the `storage` event."
+        ],
+        "es": [
+          "Calentamiento: dada una lista anidada en HTML, escribe código que imprima el padre de cada elemento, sus hermanos y el título de sección más cercano, usando solo propiedades de recorrido.",
+          "Núcleo: construye una lista de tareas donde agregar, completar y borrar pasen por un solo listener de clic delegado y una única función `render()`.",
+          "Núcleo: escribe `wait(ms)` con una promesa y úsala para mostrar el orden entre código síncrono, un callback de promesa y un `setTimeout`; luego ejecuta tres peticiones falsas con `Promise.all` y con `for...of` + `await` y compáralas.",
+          "Núcleo: construye una página que obtenga una lista JSON (usa un `fetch` de reemplazo que devuelva `new Response(...)`, o una API pública en tu propia computadora), con estados de carga, error, vacío y éxito.",
+          "Extensión: guarda la lista de tareas en `localStorage` con una clave con versión, valores por defecto y un respaldo para datos corruptos, y sincroniza dos pestañas abiertas con el evento `storage`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a delegated listener keep working for list items added after the page loaded, and what does `closest()` do in it?",
+          "In what order do `console.log('a')`, `Promise.resolve().then(() => console.log('b'))` and `setTimeout(() => console.log('c'), 0)` print, and why?",
+          "A `fetch` to a missing URL returns status 404. Does the promise reject? What should your code check?",
+          "Why do you need `JSON.stringify` to save an object in `localStorage`, and what should loading do if the saved text is broken?"
+        ],
+        "es": [
+          "¿Por qué un listener delegado sigue funcionando con elementos de la lista agregados después de cargar la página, y qué hace `closest()` en él?",
+          "¿En qué orden se imprimen `console.log('a')`, `Promise.resolve().then(() => console.log('b'))` y `setTimeout(() => console.log('c'), 0)`, y por qué?",
+          "Un `fetch` a una URL que no existe devuelve el estado 404. ¿Se rechaza la promesa? ¿Qué debería revisar tu código?",
+          "¿Por qué necesitas `JSON.stringify` para guardar un objeto en `localStorage`, y qué debería hacer la carga si el texto guardado está roto?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Traversing and Updating the DOM",
+            "es": "Recorrer y actualizar el DOM"
+          },
+          "definition": {
+            "en": "The DOM is the tree of objects the browser builds from HTML. You move through it with `parentElement`, `children`, `previousElementSibling`/`nextElementSibling` and `closest()`, and change it with `append`, `replaceWith`, `remove`, `<template>` clones and `DocumentFragment`s that insert many nodes at once.",
+            "es": "El DOM es el árbol de objetos que el navegador construye a partir del HTML. Te mueves por él con `parentElement`, `children`, `previousElementSibling`/`nextElementSibling` y `closest()`, y lo cambias con `append`, `replaceWith`, `remove`, clones de `<template>` y `DocumentFragment` que insertan muchos nodos de una vez."
+          }
+        },
+        {
+          "term": {
+            "en": "Event Delegation and Propagation",
+            "es": "Delegación y propagación de eventos"
+          },
+          "definition": {
+            "en": "An event travels down from the document to the target (capture) and back up (bubbling). Delegation uses bubbling: one listener on a parent checks `event.target.closest(selector)` to handle clicks on any child, including ones added later. `stopPropagation()` stops the journey; `preventDefault()` cancels the browser's default action.",
+            "es": "Un evento viaja desde el documento hasta el objetivo (captura) y vuelve a subir (burbujeo). La delegación usa el burbujeo: un listener en un padre revisa `event.target.closest(selector)` para manejar clics en cualquier hijo, incluidos los que se agregan después. `stopPropagation()` detiene el viaje; `preventDefault()` cancela la acción predeterminada del navegador."
+          }
+        },
+        {
+          "term": {
+            "en": "Promises and async/await",
+            "es": "Promesas y async/await"
+          },
+          "definition": {
+            "en": "A promise represents a value that will arrive later: it is pending, then fulfilled or rejected. `async` functions return promises, and `await` pauses the function until a promise settles, throwing if it rejects. `Promise.all`, `allSettled` and `race` combine several promises; promise callbacks run as microtasks before timers.",
+            "es": "Una promesa representa un valor que llegará después: está pendiente y luego se cumple o se rechaza. Las funciones `async` devuelven promesas, y `await` pausa la función hasta que la promesa se resuelve, lanzando un error si se rechaza. `Promise.all`, `allSettled` y `race` combinan varias promesas; los callbacks de promesas corren como microtareas antes que los temporizadores."
+          }
+        },
+        {
+          "term": {
+            "en": "Fetching JSON",
+            "es": "Obtener JSON"
+          },
+          "definition": {
+            "en": "`fetch(url, options)` makes an HTTP request and resolves to a `Response` with `ok`, `status` and methods like `json()`. It rejects only when the network fails, so check `res.ok` for HTTP errors. Send data with `method: 'POST'`, a `Content-Type: application/json` header and `body: JSON.stringify(data)`.",
+            "es": "`fetch(url, opciones)` hace una petición HTTP y se resuelve con un `Response` que tiene `ok`, `status` y métodos como `json()`. Solo se rechaza cuando falla la red, así que revisa `res.ok` para los errores HTTP. Envía datos con `method: 'POST'`, un encabezado `Content-Type: application/json` y `body: JSON.stringify(datos)`."
+          }
+        },
+        {
+          "term": {
+            "en": "Saving State with localStorage",
+            "es": "Guardar el estado con localStorage"
+          },
+          "definition": {
+            "en": "`localStorage` keeps string key-value pairs in the browser for a site, across reloads and restarts (`sessionStorage` only for the tab). Use `setItem`, `getItem` and `removeItem`, store objects as JSON, and expect it to be empty, full or blocked; never store passwords or tokens there.",
+            "es": "`localStorage` guarda pares clave-valor de texto en el navegador para un sitio, aunque recargues o reinicies (`sessionStorage` solo para la pestaña). Usa `setItem`, `getItem` y `removeItem`, guarda los objetos como JSON y espera que pueda estar vacío, lleno o bloqueado; nunca guardes ahí contraseñas ni tokens."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "javascript.info: Document and events",
+            "es": "javascript.info: el documento y los eventos"
+          },
+          "url": "https://javascript.info/ui"
+        },
+        {
+          "label": {
+            "en": "javascript.info: Promises, async/await",
+            "es": "javascript.info: promesas y async/await"
+          },
+          "url": "https://javascript.info/async"
+        },
+        {
+          "label": {
+            "en": "MDN: Using the Fetch API",
+            "es": "MDN: usar la API Fetch"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+        },
+        {
+          "label": {
+            "en": "MDN: Window.localStorage",
+            "es": "MDN: Window.localStorage"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "You add 50 rows to a list. Which is usually the most efficient approach?",
+            "es": "Agregas 50 filas a una lista. ¿Cuál suele ser la forma más eficiente?"
+          },
+          "options": {
+            "en": [
+              "Append each row to the live list inside the loop",
+              "Build them in a `DocumentFragment` and append it once",
+              "Set `innerHTML +=` for each row",
+              "Reload the page"
+            ],
+            "es": [
+              "Agregar cada fila a la lista en vivo dentro del ciclo",
+              "Construirlas en un `DocumentFragment` y agregarlo una sola vez",
+              "Hacer `innerHTML +=` por cada fila",
+              "Recargar la página"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A fragment is an off-page container: the page changes once. `innerHTML +=` re-parses the whole list every time and destroys existing listeners and input state.",
+            "es": "Un fragmento es un contenedor fuera de la página: la página cambia una sola vez. `innerHTML +=` vuelve a interpretar toda la lista cada vez y destruye los listeners y el estado de los campos que ya existían."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `event.target.closest('li')` return when someone clicks an icon inside a button inside an `<li>`?",
+            "es": "¿Qué devuelve `event.target.closest('li')` cuando alguien hace clic en un ícono dentro de un botón dentro de un `<li>`?"
+          },
+          "options": {
+            "en": [
+              "The icon",
+              "The button",
+              "The nearest `<li>` ancestor (or the element itself if it is an `li`)",
+              "`null` always"
+            ],
+            "es": [
+              "El ícono",
+              "El botón",
+              "El `<li>` ancestro más cercano (o el propio elemento si es un `li`)",
+              "Siempre `null`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`closest()` walks up from the element through its ancestors and returns the first match, which is why delegation does not care which inner element was clicked.",
+            "es": "`closest()` sube desde el elemento por sus ancestros y devuelve la primera coincidencia; por eso a la delegación no le importa qué elemento interior se pulsó."
+          }
+        },
+        {
+          "question": {
+            "en": "During bubbling, in which order do click listeners on `document`, a `ul` and a `button` inside it run?",
+            "es": "Durante el burbujeo, ¿en qué orden corren los listeners de clic en `document`, en un `ul` y en un `button` dentro de él?"
+          },
+          "options": {
+            "en": [
+              "document, ul, button",
+              "button, ul, document",
+              "ul, button, document",
+              "Only the button's"
+            ],
+            "es": [
+              "document, ul, button",
+              "button, ul, document",
+              "ul, button, document",
+              "Solo el del botón"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Bubbling goes from the target up to the root. Capture-phase listeners (`{ capture: true }`) run on the way down, before the target.",
+            "es": "El burbujeo va desde el objetivo hacia la raíz. Los listeners de la fase de captura (`{ capture: true }`) corren en el camino de bajada, antes del objetivo."
+          }
+        },
+        {
+          "question": {
+            "en": "What prints first?\n`setTimeout(() => log('T'), 0); Promise.resolve().then(() => log('P')); log('S');`",
+            "es": "¿Qué se imprime primero?\n`setTimeout(() => log('T'), 0); Promise.resolve().then(() => log('P')); log('S');`"
+          },
+          "options": {
+            "en": [
+              "T",
+              "P",
+              "S",
+              "It is random"
+            ],
+            "es": [
+              "T",
+              "P",
+              "S",
+              "Es aleatorio"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Synchronous code always finishes first (S), then all microtasks such as promise callbacks (P), then the next timer task (T).",
+            "es": "El código síncrono siempre termina primero (S), luego todas las microtareas como los callbacks de promesas (P) y después la siguiente tarea de temporizador (T)."
+          }
+        },
+        {
+          "question": {
+            "en": "Three independent requests take 300, 200 and 100 ms. About how long does `await Promise.all([...])` take?",
+            "es": "Tres peticiones independientes tardan 300, 200 y 100 ms. ¿Más o menos cuánto tarda `await Promise.all([...])`?"
+          },
+          "options": {
+            "en": [
+              "600 ms",
+              "300 ms",
+              "100 ms",
+              "200 ms"
+            ],
+            "es": [
+              "600 ms",
+              "300 ms",
+              "100 ms",
+              "200 ms"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "They run at the same time, so the total is the slowest one. Awaiting them one after another would take the sum, 600 ms.",
+            "es": "Corren al mismo tiempo, así que el total es el de la más lenta. Esperarlas una tras otra tomaría la suma, 600 ms."
+          }
+        },
+        {
+          "question": {
+            "en": "`const res = await fetch('/api/items')` gets a 500 response. What happens?",
+            "es": "`const res = await fetch('/api/items')` recibe una respuesta 500. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "The await throws a TypeError",
+              "`res.ok` is `false` and `res.status` is 500; nothing throws unless you throw",
+              "The browser retries automatically",
+              "`res.json()` returns `null`"
+            ],
+            "es": [
+              "El await lanza un TypeError",
+              "`res.ok` es `false` y `res.status` es 500; nada lanza error a menos que tú lo lances",
+              "El navegador reintenta solo",
+              "`res.json()` devuelve `null`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "HTTP errors are still responses. `fetch` rejects only for network failures (offline, DNS, CORS), so check `res.ok` and throw your own error.",
+            "es": "Los errores HTTP siguen siendo respuestas. `fetch` solo se rechaza ante fallas de red (sin conexión, DNS, CORS), así que revisa `res.ok` y lanza tu propio error."
+          }
+        },
+        {
+          "question": {
+            "en": "After `localStorage.setItem('n', 5)`, what is `localStorage.getItem('n') + 1`?",
+            "es": "Después de `localStorage.setItem('n', 5)`, ¿cuánto es `localStorage.getItem('n') + 1`?"
+          },
+          "options": {
+            "en": [
+              "6",
+              "\"51\"",
+              "NaN",
+              "null"
+            ],
+            "es": [
+              "6",
+              "\"51\"",
+              "NaN",
+              "null"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Storage converts every value to a string, so `getItem` returns `\"5\"` and `+ 1` joins text. Convert with `Number()` or store JSON.",
+            "es": "El almacenamiento convierte todo valor en cadena, así que `getItem` devuelve `\"5\"` y `+ 1` une texto. Convierte con `Number()` o guarda JSON."
+          }
+        },
+        {
+          "question": {
+            "en": "Which data should NOT be kept in `localStorage`?",
+            "es": "¿Qué datos NO deberían guardarse en `localStorage`?"
+          },
+          "options": {
+            "en": [
+              "A theme preference",
+              "A draft of a comment",
+              "An authentication token or password",
+              "Which tab was open last"
+            ],
+            "es": [
+              "Una preferencia de tema",
+              "El borrador de un comentario",
+              "Un token de autenticación o una contraseña",
+              "Qué pestaña estaba abierta la última vez"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Any script on the page can read localStorage, so a single XSS bug would leak it. Session secrets belong in `HttpOnly` cookies set by the server.",
+            "es": "Cualquier script de la página puede leer localStorage, así que un solo error de XSS lo filtraría. Los secretos de sesión van en cookies `HttpOnly` que pone el servidor."
+          }
+        }
+      ]
+    },
+    "web-tooling-deploy": {
+      "minutes": 130,
+      "prerequisites": [
+        "web-dom-events"
+      ],
+      "whyItMatters": {
+        "en": "Writing code that works on your laptop is half the job; the other half is everything between that and real people using it. Modules keep a growing project understandable, DevTools turn \"it doesn't work\" into a specific line and value, performance work decides whether visitors on a cheap phone and a slow connection wait one second or ten (and Google ranks pages partly on it), and deployment is where small mistakes like a root-relative path or a cached old file break a site for everyone. Finishing and shipping a complete project, checked against an accessibility and quality list, is also what turns a course into a portfolio piece you can show an employer or a client.",
+        "es": "Escribir código que funciona en tu laptop es la mitad del trabajo; la otra mitad es todo lo que hay entre eso y que personas reales lo usen. Los módulos mantienen entendible un proyecto que crece, DevTools convierten un \"no funciona\" en una línea y un valor concretos, el trabajo de rendimiento decide si quienes visitan desde un teléfono barato y una conexión lenta esperan un segundo o diez (y Google clasifica las páginas en parte por eso), y la publicación es donde errores pequeños, como una ruta relativa a la raíz o un archivo viejo en caché, rompen un sitio para todo el mundo. Terminar y publicar un proyecto completo, revisado con una lista de accesibilidad y calidad, también es lo que convierte un curso en una pieza de portafolio que puedes mostrarle a un empleador o a un cliente."
+      },
+      "objectives": {
+        "en": [
+          "Split code into ES modules with `export` and `import`, load them with `<script type=\"module\">`, and explain module scope, strict mode and deferred execution.",
+          "Debug systematically with DevTools: reproduce, inspect values and types in the Console, set breakpoints, read error names and messages, and confirm the fix.",
+          "Estimate page weight and download time, reduce DOM work with batching, debounce expensive handlers, and use `defer`, lazy loading and compressed images.",
+          "Deploy a static site to a host such as GitHub Pages or Netlify, predict how URLs map to files, choose cache rules, and avoid root-relative path bugs.",
+          "Plan, build, audit and ship a complete app that combines semantic HTML, accessible forms, responsive layout, delegated events, fetched data and saved state."
+        ],
+        "es": [
+          "Dividir el código en módulos ES con `export` e `import`, cargarlos con `<script type=\"module\">` y explicar el alcance de módulo, el modo estricto y la ejecución diferida.",
+          "Depurar con método usando DevTools: reproducir, inspeccionar valores y tipos en la consola, poner puntos de interrupción, leer el nombre y el mensaje de los errores y confirmar el arreglo.",
+          "Estimar el peso de la página y el tiempo de descarga, reducir el trabajo en el DOM agrupando cambios, aplicar debounce a los manejadores costosos y usar `defer`, carga diferida e imágenes comprimidas.",
+          "Publicar un sitio estático en un servicio como GitHub Pages o Netlify, predecir cómo las URL corresponden a archivos, elegir reglas de caché y evitar errores de rutas relativas a la raíz.",
+          "Planificar, construir, auditar y publicar una app completa que combine HTML semántico, formularios accesibles, diseño adaptable, eventos delegados, datos obtenidos y estado guardado."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Everything from the earlier modules of this course: semantic HTML, forms, flexbox and grid, DOM events, fetch and localStorage",
+          "Basic Git and a GitHub account help for deploying, but are optional"
+        ],
+        "es": [
+          "Todo lo de los módulos anteriores de este curso: HTML semántico, formularios, flexbox y grid, eventos del DOM, fetch y localStorage",
+          "Git básico y una cuenta de GitHub ayudan para publicar, pero son opcionales"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "One `<script type=\"module\" src=\"main.js\">` loads a whole graph of files; each module has its own scope, runs in strict mode, and is deferred until the HTML is parsed.",
+          "Debugging is a method, not luck: reproduce the bug, inspect the real values (types included), form a hypothesis, fix the cause, and add a check so it cannot come back.",
+          "Measure before optimising: bytes (especially images and JavaScript), requests, and work on the main thread. Batch DOM changes and debounce handlers that fire on every keystroke or scroll.",
+          "A static host maps URLs to files; hash file names for long caching, keep HTML revalidated, use relative paths, and audit accessibility and metadata before every launch."
+        ],
+        "es": [
+          "Un solo `<script type=\"module\" src=\"main.js\">` carga todo un grafo de archivos; cada módulo tiene su propio alcance, corre en modo estricto y se difiere hasta que se interpreta el HTML.",
+          "Depurar es un método, no suerte: reproduce el error, inspecciona los valores reales (tipos incluidos), plantea una hipótesis, arregla la causa y agrega una verificación para que no vuelva.",
+          "Mide antes de optimizar: bytes (sobre todo imágenes y JavaScript), peticiones y trabajo en el hilo principal. Agrupa los cambios al DOM y aplica debounce a los manejadores que se disparan en cada tecla o desplazamiento.",
+          "Un servicio estático corresponde URL con archivos; pon un hash en los nombres para cachear por mucho tiempo, mantén el HTML revalidado, usa rutas relativas y audita la accesibilidad y los metadatos antes de cada lanzamiento."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Opening an `index.html` that uses modules straight from the file system (`file://`): browsers block module imports there. Serve the folder with a local server such as `npx serve` or VS Code Live Server.",
+          "Debugging by adding random changes until it works, or leaving `console.log` calls and `debugger` statements in the code you ship.",
+          "Shipping a 4000px photo resized only with CSS, or a large script in `<head>` without `defer`, which blocks the page from showing anything.",
+          "Using root-relative links (`/css/style.css`) on a GitHub Pages project site, which lives under `/repo-name/`, so every stylesheet and image 404s after deploying."
+        ],
+        "es": [
+          "Abrir un `index.html` que usa módulos directo desde el sistema de archivos (`file://`): los navegadores bloquean ahí las importaciones de módulos. Sirve la carpeta con un servidor local como `npx serve` o Live Server de VS Code.",
+          "Depurar haciendo cambios al azar hasta que funcione, o dejar llamadas a `console.log` y sentencias `debugger` en el código que publicas.",
+          "Publicar una foto de 4000px achicada solo con CSS, o un script grande en `<head>` sin `defer`, que impide que la página muestre algo.",
+          "Usar enlaces relativos a la raíz (`/css/style.css`) en un sitio de proyecto de GitHub Pages, que vive bajo `/nombre-del-repo/`, de modo que todas las hojas de estilo e imágenes dan 404 después de publicar."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: split the to-do app from the previous module into `storage.js`, `render.js` and `main.js` with `export`/`import`, and serve the folder with a local server to check it still works.",
+          "Core: plant a bug (a string where a number should be), then find it with the DevTools Sources panel: set a breakpoint, step through, and watch the variable change. Write down each step.",
+          "Core: run Lighthouse (DevTools, Lighthouse tab) on one of your pages, fix the top two performance and accessibility findings, and compare the scores before and after.",
+          "Core: deploy a page to GitHub Pages or Netlify, add a custom `404.html`, and check that every link, stylesheet and image works under the published URL.",
+          "Stretch (capstone): plan, build and ship your own small app (a habit tracker, a recipe box, a study planner) with semantic HTML, an accessible validated form, a responsive grid, delegated events, data from a JSON file and localStorage, then audit it and publish the link."
+        ],
+        "es": [
+          "Calentamiento: divide la app de tareas del módulo anterior en `storage.js`, `render.js` y `main.js` con `export`/`import`, y sirve la carpeta con un servidor local para comprobar que sigue funcionando.",
+          "Núcleo: siembra un error (una cadena donde debería ir un número) y encuéntralo con el panel Sources de DevTools: pon un punto de interrupción, avanza paso a paso y observa cómo cambia la variable. Anota cada paso.",
+          "Núcleo: ejecuta Lighthouse (DevTools, pestaña Lighthouse) sobre una de tus páginas, arregla los dos primeros hallazgos de rendimiento y accesibilidad, y compara los puntajes antes y después.",
+          "Núcleo: publica una página en GitHub Pages o Netlify, agrega un `404.html` propio y verifica que cada enlace, hoja de estilo e imagen funcione con la URL publicada.",
+          "Extensión (proyecto final): planifica, construye y publica tu propia app pequeña (un registro de hábitos, un recetario, un planificador de estudio) con HTML semántico, un formulario accesible y validado, una cuadrícula adaptable, eventos delegados, datos de un archivo JSON y localStorage, y luego audítala y comparte el enlace."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Name three ways a `<script type=\"module\">` behaves differently from a classic `<script>`.",
+          "A total shows \"23\" instead of 5. Describe how you would find the cause with DevTools rather than by guessing.",
+          "What does debouncing a search box do, and why does it reduce work?",
+          "Why can a file like `app.4f9c2a1b.js` be cached for a year while `index.html` should be revalidated on every visit?"
+        ],
+        "es": [
+          "Nombra tres formas en que un `<script type=\"module\">` se comporta distinto de un `<script>` clásico.",
+          "Un total muestra \"23\" en lugar de 5. Describe cómo encontrarías la causa con DevTools en vez de adivinar.",
+          "¿Qué hace aplicar debounce a una caja de búsqueda, y por qué reduce el trabajo?",
+          "¿Por qué un archivo como `app.4f9c2a1b.js` puede quedarse en caché un año mientras que `index.html` debería revalidarse en cada visita?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "JavaScript Modules",
+            "es": "Módulos de JavaScript"
+          },
+          "definition": {
+            "en": "An ES module is a JavaScript file that shares values with `export` and uses other files' values with `import { name } from './file.js'`. Loaded with `<script type=\"module\">`, modules have their own top-level scope, always run in strict mode, are deferred until the page is parsed, and run once however many times they are imported.",
+            "es": "Un módulo ES es un archivo de JavaScript que comparte valores con `export` y usa los de otros archivos con `import { nombre } from './archivo.js'`. Cargados con `<script type=\"module\">`, los módulos tienen su propio alcance de nivel superior, siempre corren en modo estricto, se difieren hasta que se interpreta la página y se ejecutan una sola vez sin importar cuántas veces se importen."
+          }
+        },
+        {
+          "term": {
+            "en": "DevTools and Debugging",
+            "es": "DevTools y depuración"
+          },
+          "definition": {
+            "en": "Browser DevTools (F12) include the Elements panel to inspect HTML and CSS, the Console for logs and errors, Sources for breakpoints and stepping through code, Network for requests, and Lighthouse for audits. Debugging means reproducing a bug, inspecting real values, finding the cause and verifying the fix.",
+            "es": "Las DevTools del navegador (F12) incluyen el panel Elements para inspeccionar HTML y CSS, la consola para mensajes y errores, Sources para puntos de interrupción y avanzar por el código paso a paso, Network para las peticiones y Lighthouse para auditorías. Depurar significa reproducir un error, inspeccionar los valores reales, encontrar la causa y verificar el arreglo."
+          }
+        },
+        {
+          "term": {
+            "en": "Performance Basics",
+            "es": "Fundamentos de rendimiento"
+          },
+          "definition": {
+            "en": "Web performance is how fast a page loads and responds. The main levers are fewer and smaller bytes (compressed text, modern image formats and sizes), not blocking rendering (`defer`, lazy loading), and less main-thread work (batched DOM updates, debounced handlers). Core Web Vitals (LCP, INP, CLS) measure the result.",
+            "es": "El rendimiento web es qué tan rápido carga y responde una página. Las palancas principales son menos bytes y más pequeños (texto comprimido, formatos y tamaños de imagen modernos), no bloquear el dibujado (`defer`, carga diferida) y menos trabajo en el hilo principal (cambios al DOM agrupados, manejadores con debounce). Las Core Web Vitals (LCP, INP, CLS) miden el resultado."
+          }
+        },
+        {
+          "term": {
+            "en": "Deploying a Static Site",
+            "es": "Publicar un sitio estático"
+          },
+          "definition": {
+            "en": "A static site is a folder of HTML, CSS, JavaScript and images served as files, with no server code. Hosts such as GitHub Pages, Netlify and Cloudflare Pages map each URL to a file, serve `404.html` for missing ones, and send cache headers; you deploy by pushing to Git or uploading the folder.",
+            "es": "Un sitio estático es una carpeta de HTML, CSS, JavaScript e imágenes que se sirven como archivos, sin código de servidor. Servicios como GitHub Pages, Netlify y Cloudflare Pages hacen corresponder cada URL con un archivo, sirven `404.html` para los que faltan y envían encabezados de caché; publicas subiendo a Git o cargando la carpeta."
+          }
+        },
+        {
+          "term": {
+            "en": "Capstone: Ship a Complete App",
+            "es": "Proyecto final: publicar una app completa"
+          },
+          "definition": {
+            "en": "The capstone combines the whole course in one small, real app: semantic and accessible HTML, a validated form, a responsive layout, state rendered to the DOM, delegated events, data loaded with fetch and saved in localStorage, checked with an automated and manual audit before it is deployed.",
+            "es": "El proyecto final combina todo el curso en una app pequeña y real: HTML semántico y accesible, un formulario validado, un diseño adaptable, un estado que se dibuja en el DOM, eventos delegados, datos cargados con fetch y guardados en localStorage, revisada con una auditoría automática y manual antes de publicarla."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MDN: JavaScript modules",
+            "es": "MDN: módulos de JavaScript"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules"
+        },
+        {
+          "label": {
+            "en": "Chrome DevTools documentation",
+            "es": "Documentación de Chrome DevTools"
+          },
+          "url": "https://developer.chrome.com/docs/devtools"
+        },
+        {
+          "label": {
+            "en": "web.dev: Learn Performance",
+            "es": "web.dev: aprende rendimiento"
+          },
+          "url": "https://web.dev/learn/performance"
+        },
+        {
+          "label": {
+            "en": "GitHub Pages documentation",
+            "es": "Documentación de GitHub Pages"
+          },
+          "url": "https://docs.github.com/en/pages"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A module declares `const secret = 1;` at its top level. Is `window.secret` defined?",
+            "es": "Un módulo declara `const secret = 1;` en su nivel superior. ¿Está definido `window.secret`?"
+          },
+          "options": {
+            "en": [
+              "Yes, like any global",
+              "No, each module has its own top-level scope",
+              "Only in strict mode",
+              "Only after an import"
+            ],
+            "es": [
+              "Sí, como cualquier global",
+              "No, cada módulo tiene su propio alcance de nivel superior",
+              "Solo en modo estricto",
+              "Solo después de un import"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Module top-level variables stay inside the module; share them with `export`. (In classic scripts even a top-level `const` is not on `window`, but `var` is.)",
+            "es": "Las variables de nivel superior de un módulo se quedan dentro del módulo; compártelas con `export`. (En los scripts clásicos tampoco un `const` de nivel superior queda en `window`, pero un `var` sí.)"
+          }
+        },
+        {
+          "question": {
+            "en": "Where does an inline `<script type=\"module\">` written at the top of the body run, compared with a classic script below it?",
+            "es": "¿Cuándo corre un `<script type=\"module\">` en línea escrito al principio del body, comparado con un script clásico debajo de él?"
+          },
+          "options": {
+            "en": [
+              "Before it, because it comes first",
+              "After it, because module scripts are deferred until parsing finishes",
+              "At the same time, in parallel",
+              "Never, inline modules are not allowed"
+            ],
+            "es": [
+              "Antes, porque aparece primero",
+              "Después, porque los scripts de módulo se difieren hasta que termina la interpretación",
+              "Al mismo tiempo, en paralelo",
+              "Nunca, los módulos en línea no están permitidos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Module scripts behave like `defer`: they run after the document is parsed, in order. Classic scripts run as soon as the parser reaches them.",
+            "es": "Los scripts de módulo se comportan como `defer`: corren después de interpretar el documento, en orden. Los scripts clásicos corren apenas el intérprete llega a ellos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which DevTools panel lets you pause on a line and step through the code while watching variables?",
+            "es": "¿Qué panel de DevTools te permite pausar en una línea y avanzar por el código paso a paso mientras miras las variables?"
+          },
+          "options": {
+            "en": [
+              "Elements",
+              "Network",
+              "Sources (breakpoints)",
+              "Application"
+            ],
+            "es": [
+              "Elements",
+              "Network",
+              "Sources (puntos de interrupción)",
+              "Application"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Set a breakpoint in Sources (or write `debugger;`) and the page pauses there; you can inspect scope, step over or into calls, and resume.",
+            "es": "Pon un punto de interrupción en Sources (o escribe `debugger;`) y la página se detiene ahí; puedes inspeccionar el alcance, avanzar sobre o dentro de las llamadas y continuar."
+          }
+        },
+        {
+          "question": {
+            "en": "`input.value + other.value` gives `\"23\"` for 2 and 3. What is the cause?",
+            "es": "`input.value + other.value` da `\"23\"` para 2 y 3. ¿Cuál es la causa?"
+          },
+          "options": {
+            "en": [
+              "The inputs are disabled",
+              "`.value` is always a string, so `+` joins text",
+              "Numbers above 9 are not allowed",
+              "The form was not submitted"
+            ],
+            "es": [
+              "Los campos están desactivados",
+              "`.value` siempre es una cadena, así que `+` une texto",
+              "No se permiten números mayores que 9",
+              "El formulario no se envió"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Convert first: `Number(input.value)`, or `input.valueAsNumber` for `type=\"number\"`. Logging `typeof` reveals this in seconds.",
+            "es": "Convierte primero: `Number(input.value)`, o `input.valueAsNumber` para `type=\"number\"`. Imprimir `typeof` lo revela en segundos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which change usually cuts the most bytes from a typical slow page?",
+            "es": "¿Qué cambio suele quitar más bytes de una página lenta típica?"
+          },
+          "options": {
+            "en": [
+              "Removing comments from the HTML",
+              "Serving correctly sized, compressed images (for example WebP or AVIF with srcset)",
+              "Renaming CSS classes to shorter names",
+              "Using `let` instead of `var`"
+            ],
+            "es": [
+              "Quitar los comentarios del HTML",
+              "Servir imágenes del tamaño correcto y comprimidas (por ejemplo WebP o AVIF con srcset)",
+              "Cambiar las clases de CSS por nombres más cortos",
+              "Usar `let` en lugar de `var`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Images are often more than half of a page's weight, and a photo exported at the displayed size in a modern format can be ten times smaller.",
+            "es": "Las imágenes suelen ser más de la mitad del peso de una página, y una foto exportada al tamaño en que se muestra y en un formato moderno puede ser diez veces más pequeña."
+          }
+        },
+        {
+          "question": {
+            "en": "A search box calls the API on every keystroke. With a 300 ms debounce, when does the request happen?",
+            "es": "Una caja de búsqueda llama a la API en cada tecla. Con un debounce de 300 ms, ¿cuándo ocurre la petición?"
+          },
+          "options": {
+            "en": [
+              "On every keystroke, 300 ms late",
+              "Once, 300 ms after the user stops typing",
+              "Every 300 ms while typing",
+              "Only when the page reloads"
+            ],
+            "es": [
+              "En cada tecla, con 300 ms de retraso",
+              "Una vez, 300 ms después de que la persona deja de escribir",
+              "Cada 300 ms mientras escribe",
+              "Solo cuando la página se recarga"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each new event cancels the pending timer and starts a new one, so the call runs only after a pause. (Running at most every 300 ms is throttling.)",
+            "es": "Cada evento nuevo cancela el temporizador pendiente y arranca otro, así que la llamada corre solo después de una pausa. (Correr como mucho cada 300 ms es throttling.)"
+          }
+        },
+        {
+          "question": {
+            "en": "Your project site is published at `https://ana.github.io/portfolio/`. Which stylesheet link breaks on it?",
+            "es": "Tu sitio de proyecto está publicado en `https://ana.github.io/portfolio/`. ¿Qué enlace a la hoja de estilo se rompe ahí?"
+          },
+          "options": {
+            "en": [
+              "`href=\"css/style.css\"` from index.html",
+              "`href=\"/css/style.css\"`",
+              "`href=\"./css/style.css\"` from index.html",
+              "`href=\"../css/style.css\"` from blog/post.html"
+            ],
+            "es": [
+              "`href=\"css/style.css\"` desde index.html",
+              "`href=\"/css/style.css\"`",
+              "`href=\"./css/style.css\"` desde index.html",
+              "`href=\"../css/style.css\"` desde blog/post.html"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A leading `/` means the domain root, `https://ana.github.io/css/style.css`, which is outside the `/portfolio/` folder. Relative paths resolve from the current page.",
+            "es": "Una `/` al principio significa la raíz del dominio, `https://ana.github.io/css/style.css`, que está fuera de la carpeta `/portfolio/`. Las rutas relativas se resuelven desde la página actual."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do build tools put a content hash in file names like `app.4f9c2a1b.js`?",
+            "es": "¿Por qué las herramientas de construcción ponen un hash del contenido en nombres como `app.4f9c2a1b.js`?"
+          },
+          "options": {
+            "en": [
+              "To hide the code from users",
+              "So the file can be cached for a long time: any change produces a new name, so browsers never use a stale copy",
+              "Because hosts require it",
+              "To make the file smaller"
+            ],
+            "es": [
+              "Para ocultar el código a los usuarios",
+              "Para poder cachear el archivo por mucho tiempo: cualquier cambio produce un nombre nuevo, así los navegadores nunca usan una copia vieja",
+              "Porque los servicios lo exigen",
+              "Para que el archivo sea más pequeño"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Hashed assets get `Cache-Control: max-age=31536000, immutable`; the HTML that references them is revalidated, so a new deploy switches everyone to the new names at once.",
+            "es": "Los recursos con hash reciben `Cache-Control: max-age=31536000, immutable`; el HTML que los referencia se revalida, así que una nueva publicación cambia a todos a los nombres nuevos de una vez."
           }
         }
       ]

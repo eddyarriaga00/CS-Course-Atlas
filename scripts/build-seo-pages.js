@@ -243,7 +243,7 @@ const ROUTE_PAGES = [
         route: '/web',
         filename: 'web.html',
         title: 'Web Basics: HTML, CSS & JavaScript | CS Course Atlas',
-        description: 'Build real web pages from zero: HTML structure, CSS styling and layout, interactive JavaScript, and publishing your site, with live previews.',
+        description: 'Build real web pages from zero to a shipped app: HTML structure, CSS styling, interactive JavaScript, accessible forms with validation, ARIA and keyboard support, flexbox, grid, media and container queries, responsive images, DOM events and delegation, fetch, async/await and localStorage, ES modules, DevTools, performance and deploying a static site, with live previews.',
         heading: 'Web Basics: HTML, CSS & JavaScript',
         lead: 'Build pages you can see and share.',
         moduleCategory: 'web'

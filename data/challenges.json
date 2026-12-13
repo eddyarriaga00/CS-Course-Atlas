@@ -3598,6 +3598,132 @@
      }
     }
    ]
+  },
+  {
+   "id": "schedule-table",
+   "lang": "html",
+   "title": {
+    "en": "A table with a caption",
+    "es": "Una tabla con título"
+   },
+   "prompt": {
+    "en": "Build a `<table>` with a `<caption>`, a `<thead>` row of at least three `<th>` headers and a `<tbody>` with at least two rows of `<td>` cells.",
+    "es": "Construye una `<table>` con un `<caption>`, una fila de `<thead>` con al menos tres encabezados `<th>` y un `<tbody>` con al menos dos filas de celdas `<td>`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Club schedule</h1>\n  <!-- your table goes here -->\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Club schedule</h1>\n  <table>\n    <caption>Practice times</caption>\n    <thead><tr><th>Day</th><th>Time</th><th>Room</th></tr></thead>\n    <tbody>\n      <tr><td>Monday</td><td>4 pm</td><td>12</td></tr>\n      <tr><td>Thursday</td><td>5 pm</td><td>8</td></tr>\n    </tbody>\n  </table>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`<table><caption>...</caption><thead><tr><th>...</th></tr></thead><tbody><tr><td>...</td></tr></tbody></table>`.",
+    "es": "`<table><caption>...</caption><thead><tr><th>...</th></tr></thead><tbody><tr><td>...</td></tr></tbody></table>`."
+   },
+   "checks": [
+    {
+     "sel": "table > caption",
+     "count": 1,
+     "label": {
+      "en": "a <caption> in the table",
+      "es": "un <caption> en la tabla"
+     }
+    },
+    {
+     "sel": "thead th",
+     "min": 3,
+     "label": {
+      "en": "at least 3 <th> in <thead>",
+      "es": "al menos 3 <th> en <thead>"
+     }
+    },
+    {
+     "sel": "tbody tr",
+     "min": 2,
+     "label": {
+      "en": "at least 2 rows in <tbody>",
+      "es": "al menos 2 filas en <tbody>"
+     }
+    },
+    {
+     "sel": "tbody td",
+     "min": 4,
+     "label": {
+      "en": "data cells in <tbody>",
+      "es": "celdas de datos en <tbody>"
+     }
+    }
+   ]
+  },
+  {
+   "id": "jump-link",
+   "lang": "html",
+   "title": {
+    "en": "Jump to a section",
+    "es": "Salta a una sección"
+   },
+   "prompt": {
+    "en": "Add a link with `href=\"#faq\"` near the top, and give the FAQ heading `id=\"faq\"` so the link jumps to it.",
+    "es": "Agrega un enlace con `href=\"#faq\"` cerca del principio y dale al título de preguntas frecuentes `id=\"faq\"` para que el enlace salte hasta él."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Summer camp</h1>\n  <p>Everything you need to know.</p>\n  <h2>Dates</h2>\n  <p>July 1 to July 20.</p>\n  <h2>FAQ</h2>\n  <p>Bring a water bottle.</p>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Summer camp</h1>\n  <p>Everything you need to know. <a href=\"#faq\">Jump to the FAQ</a>.</p>\n  <h2>Dates</h2>\n  <p>July 1 to July 20.</p>\n  <h2 id=\"faq\">FAQ</h2>\n  <p>Bring a water bottle.</p>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`<a href=\"#faq\">Jump to the FAQ</a>` and `<h2 id=\"faq\">FAQ</h2>`; the part after `#` must equal the `id`.",
+    "es": "`<a href=\"#faq\">Ir a las preguntas</a>` y `<h2 id=\"faq\">FAQ</h2>`; lo que va después de `#` debe ser igual al `id`."
+   },
+   "checks": [
+    {
+     "sel": "a[href='#faq']",
+     "min": 1,
+     "label": {
+      "en": "a link to #faq",
+      "es": "un enlace a #faq"
+     }
+    },
+    {
+     "sel": "h2#faq",
+     "count": 1,
+     "text": "FAQ",
+     "label": {
+      "en": "the FAQ heading has id=\"faq\"",
+      "es": "el título FAQ tiene id=\"faq\""
+     }
+    }
+   ]
+  },
+  {
+   "id": "figure-caption",
+   "lang": "html",
+   "title": {
+    "en": "A picture with a caption",
+    "es": "Una imagen con pie de foto"
+   },
+   "prompt": {
+    "en": "Wrap the image in a `<figure>`, keep a meaningful `alt` on the `<img>`, and add a `<figcaption>` under it.",
+    "es": "Envuelve la imagen en un `<figure>`, conserva un `alt` significativo en el `<img>` y agrega un `<figcaption>` debajo."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Our garden</h1>\n  <img src=\"tomatoes.jpg\">\n  <p>Our first tomatoes of the year.</p>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Our garden</h1>\n  <figure>\n    <img src=\"tomatoes.jpg\" alt=\"Three red tomatoes on the vine\">\n    <figcaption>Our first tomatoes of the year.</figcaption>\n  </figure>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`<figure><img src=\"...\" alt=\"...\"><figcaption>...</figcaption></figure>`.",
+    "es": "`<figure><img src=\"...\" alt=\"...\"><figcaption>...</figcaption></figure>`."
+   },
+   "checks": [
+    {
+     "sel": "figure > img",
+     "count": 1,
+     "attr": "alt",
+     "label": {
+      "en": "an <img> with alt inside a <figure>",
+      "es": "un <img> con alt dentro de un <figure>"
+     }
+    },
+    {
+     "sel": "figure > figcaption",
+     "count": 1,
+     "label": {
+      "en": "a <figcaption> in the figure",
+      "es": "un <figcaption> en la figura"
+     }
+    }
+   ]
   }
  ],
  "web-css": [
@@ -3760,6 +3886,169 @@
      }
     }
    ]
+  },
+  {
+   "id": "type-scale",
+   "lang": "css",
+   "title": {
+    "en": "Readable type",
+    "es": "Tipografía legible"
+   },
+   "prompt": {
+    "en": "Set the `body` font to `system-ui, sans-serif`, make `h1` `2rem`, and give paragraphs a `line-height` of `1.5`.",
+    "es": "Pon la letra del `body` en `system-ui, sans-serif`, haz que `h1` mida `2rem` y dale a los párrafos un `line-height` de `1.5`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n  <style>\n    /* your CSS here */\n  </style>\n</head>\n<body>\n  <h1>Field notes</h1>\n  <p>Long paragraphs are easier to read with more space between lines.</p>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n  <style>\n    body { font-family: system-ui, sans-serif; }\n    h1 { font-size: 2rem; }\n    p { line-height: 1.5; }\n  </style>\n</head>\n<body>\n  <h1>Field notes</h1>\n  <p>Long paragraphs are easier to read with more space between lines.</p>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Three rules: `body { font-family: system-ui, sans-serif; }`, `h1 { font-size: 2rem; }` and `p { line-height: 1.5; }`.",
+    "es": "Tres reglas: `body { font-family: system-ui, sans-serif; }`, `h1 { font-size: 2rem; }` y `p { line-height: 1.5; }`."
+   },
+   "checks": [
+    {
+     "sel": "body",
+     "count": 1,
+     "style": {
+      "fontFamily": "system-ui, sans-serif"
+     },
+     "label": {
+      "en": "body uses system-ui, sans-serif",
+      "es": "el body usa system-ui, sans-serif"
+     }
+    },
+    {
+     "sel": "h1",
+     "count": 1,
+     "style": {
+      "fontSize": "32px"
+     },
+     "label": {
+      "en": "h1 is 2rem (32px)",
+      "es": "h1 mide 2rem (32px)"
+     }
+    },
+    {
+     "sel": "p",
+     "count": 1,
+     "style": {
+      "lineHeight": "24px"
+     },
+     "label": {
+      "en": "paragraph line-height is 1.5 (24px)",
+      "es": "el interlineado del párrafo es 1.5 (24px)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nav-bar",
+   "lang": "css",
+   "title": {
+    "en": "A navigation bar",
+    "es": "Una barra de navegación"
+   },
+   "prompt": {
+    "en": "Make `nav` a flex container with `justify-content: space-between` and `align-items: center`, and lay out the links in `.links` in a row with `display: flex` and a `gap` of 16px.",
+    "es": "Haz que `nav` sea un contenedor flex con `justify-content: space-between` y `align-items: center`, y acomoda los enlaces de `.links` en fila con `display: flex` y un `gap` de 16px."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n  <style>\n    /* your CSS here */\n  </style>\n</head>\n<body>\n  <nav>\n    <strong>Ana Ruiz</strong>\n    <div class=\"links\"><a href=\"#\">Work</a><a href=\"#\">About</a><a href=\"#\">Contact</a></div>\n  </nav>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n  <style>\n    nav { display: flex; justify-content: space-between; align-items: center; }\n    .links { display: flex; gap: 16px; }\n  </style>\n</head>\n<body>\n  <nav>\n    <strong>Ana Ruiz</strong>\n    <div class=\"links\"><a href=\"#\">Work</a><a href=\"#\">About</a><a href=\"#\">Contact</a></div>\n  </nav>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`nav { display: flex; justify-content: space-between; align-items: center; }` and `.links { display: flex; gap: 16px; }`.",
+    "es": "`nav { display: flex; justify-content: space-between; align-items: center; }` y `.links { display: flex; gap: 16px; }`."
+   },
+   "checks": [
+    {
+     "sel": "nav",
+     "count": 1,
+     "style": {
+      "display": "flex",
+      "justifyContent": "space-between"
+     },
+     "label": {
+      "en": "nav is a flex container with space-between",
+      "es": "nav es un contenedor flex con space-between"
+     }
+    },
+    {
+     "sel": "nav",
+     "count": 1,
+     "style": {
+      "alignItems": "center"
+     },
+     "label": {
+      "en": "items are vertically centered",
+      "es": "los elementos están centrados verticalmente"
+     }
+    },
+    {
+     "sel": ".links",
+     "count": 1,
+     "style": {
+      "display": "flex",
+      "columnGap": "16px"
+     },
+     "label": {
+      "en": ".links is a flex row with a 16px gap",
+      "es": ".links es una fila flex con gap de 16px"
+     }
+    }
+   ]
+  },
+  {
+   "id": "border-box",
+   "lang": "css",
+   "title": {
+    "en": "Predictable box sizes",
+    "es": "Tamaños de caja predecibles"
+   },
+   "prompt": {
+    "en": "Give `.panel` `box-sizing: border-box`, a `width` of 300px, `padding` of 20px and a 2px solid border, so its total width stays exactly 300px.",
+    "es": "Dale a `.panel` `box-sizing: border-box`, un `width` de 300px, un `padding` de 20px y un borde sólido de 2px, para que su ancho total quede en exactamente 300px."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n  <style>\n    .panel { width: 300px; }\n  </style>\n</head>\n<body>\n  <div class=\"panel\">Settings</div>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n  <style>\n    .panel { box-sizing: border-box; width: 300px; padding: 20px; border: 2px solid #4f46e5; }\n  </style>\n</head>\n<body>\n  <div class=\"panel\">Settings</div>\n</body>\n</html>\n",
+   "hint": {
+    "en": "With `box-sizing: border-box` the `width` includes padding and border. Add `padding: 20px; border: 2px solid #4f46e5;` too.",
+    "es": "Con `box-sizing: border-box` el `width` incluye el relleno y el borde. Agrega también `padding: 20px; border: 2px solid #4f46e5;`."
+   },
+   "checks": [
+    {
+     "sel": ".panel",
+     "count": 1,
+     "style": {
+      "boxSizing": "border-box"
+     },
+     "label": {
+      "en": "box-sizing is border-box",
+      "es": "box-sizing es border-box"
+     }
+    },
+    {
+     "sel": ".panel",
+     "count": 1,
+     "style": {
+      "paddingLeft": "20px",
+      "paddingTop": "20px"
+     },
+     "label": {
+      "en": "padding is 20px",
+      "es": "el padding es 20px"
+     }
+    },
+    {
+     "sel": ".panel",
+     "count": 1,
+     "style": {
+      "borderTopWidth": "2px",
+      "borderTopStyle": "solid"
+     },
+     "label": {
+      "en": "a 2px solid border",
+      "es": "un borde sólido de 2px"
+     }
+    }
+   ]
   }
  ],
  "web-javascript": [
@@ -3866,6 +4155,110 @@
      "0"
     ]
    ]
+  },
+  {
+   "id": "format-price",
+   "lang": "js",
+   "title": {
+    "en": "Show a price",
+    "es": "Muestra un precio"
+   },
+   "prompt": {
+    "en": "Prices are stored in cents to avoid rounding errors. Write `formatPrice(cents)` that returns a string like `'$12.50'`: a dollar sign, the dollars, a dot and exactly two digits of cents.",
+    "es": "Los precios se guardan en centavos para evitar errores de redondeo. Escribe `formatPrice(cents)` que devuelva una cadena como `'$12.50'`: un signo de dólar, los dólares, un punto y exactamente dos dígitos de centavos."
+   },
+   "starter": "function formatPrice(cents) {\n  return '$' + cents;\n}\n",
+   "solution": "function formatPrice(cents) {\n  return '$' + (cents / 100).toFixed(2);\n}\n",
+   "hint": {
+    "en": "Divide by 100 and use `.toFixed(2)`, which always gives two decimals as a string.",
+    "es": "Divide entre 100 y usa `.toFixed(2)`, que siempre da dos decimales como cadena."
+   },
+   "tests": [
+    [
+     "formatPrice(1250)",
+     "\"$12.50\""
+    ],
+    [
+     "formatPrice(5)",
+     "\"$0.05\""
+    ],
+    [
+     "formatPrice(300)",
+     "\"$3.00\""
+    ],
+    [
+     "formatPrice(0)",
+     "\"$0.00\""
+    ]
+   ]
+  },
+  {
+   "id": "username-error",
+   "lang": "js",
+   "title": {
+    "en": "Check a username as they type",
+    "es": "Revisa un nombre de usuario mientras escriben"
+   },
+   "prompt": {
+    "en": "Write `usernameError(name)` for an `input` handler. Trim the name, then return `'Required'` if it is empty, `'Too short'` if it has fewer than 3 characters, `'Letters and digits only'` if it contains anything but letters a-z (any case) and digits, and `''` when it is fine.",
+    "es": "Escribe `usernameError(name)` para un manejador de `input`. Quita los espacios del nombre y devuelve `'Required'` si está vacío, `'Too short'` si tiene menos de 3 caracteres, `'Letters and digits only'` si tiene algo distinto de letras a-z (mayúsculas o minúsculas) y dígitos, y `''` cuando está bien."
+   },
+   "starter": "function usernameError(name) {\n  return '';\n}\n",
+   "solution": "function usernameError(name) {\n  const n = name.trim();\n  if (n === '') return 'Required';\n  if (n.length < 3) return 'Too short';\n  if (!/^[a-z0-9]+$/i.test(n)) return 'Letters and digits only';\n  return '';\n}\n",
+   "hint": {
+    "en": "Check in order: empty, length, then a regular expression like `/^[a-z0-9]+$/i`.",
+    "es": "Revisa en orden: vacío, largo y luego una expresión regular como `/^[a-z0-9]+$/i`."
+   },
+   "tests": [
+    [
+     "usernameError('   ')",
+     "\"Required\""
+    ],
+    [
+     "usernameError('al')",
+     "\"Too short\""
+    ],
+    [
+     "usernameError('ana_99')",
+     "\"Letters and digits only\""
+    ],
+    [
+     "usernameError(' Ana99 ')",
+     "\"\""
+    ]
+   ]
+  },
+  {
+   "id": "tally-clicks",
+   "lang": "js",
+   "title": {
+    "en": "Count the votes",
+    "es": "Cuenta los votos"
+   },
+   "prompt": {
+    "en": "A poll records each button click as a string in an array. Write `tally(votes)` that returns an object counting each option, with keys in the order they first appear: `tally(['cats', 'dogs', 'cats'])` is `{ cats: 2, dogs: 1 }`.",
+    "es": "Una encuesta guarda cada clic en un botón como una cadena en un arreglo. Escribe `tally(votes)` que devuelva un objeto que cuente cada opción, con las claves en el orden en que aparecen por primera vez: `tally(['cats', 'dogs', 'cats'])` es `{ cats: 2, dogs: 1 }`."
+   },
+   "starter": "function tally(votes) {\n  const counts = {};\n  return counts;\n}\n",
+   "solution": "function tally(votes) {\n  const counts = {};\n  for (const v of votes) counts[v] = (counts[v] || 0) + 1;\n  return counts;\n}\n",
+   "hint": {
+    "en": "Loop over the votes and do `counts[v] = (counts[v] || 0) + 1`.",
+    "es": "Recorre los votos y haz `counts[v] = (counts[v] || 0) + 1`."
+   },
+   "tests": [
+    [
+     "tally(['cats', 'dogs', 'cats'])",
+     "{\"cats\":2,\"dogs\":1}"
+    ],
+    [
+     "tally([])",
+     "{}"
+    ],
+    [
+     "tally(['a', 'b', 'b', 'c', 'b'])",
+     "{\"a\":1,\"b\":3,\"c\":1}"
+    ]
+   ]
   }
  ],
  "web-project": [
@@ -3962,6 +4355,1214 @@
     [
      "search([{name:'Ruler'}], 'x')",
      "[]"
+    ]
+   ]
+  },
+  {
+   "id": "semantic-page",
+   "lang": "html",
+   "title": {
+    "en": "A page with real structure",
+    "es": "Una página con estructura real"
+   },
+   "prompt": {
+    "en": "Rewrite the page with semantic elements: a `<header>` containing a `<nav>` with at least two links, one `<main>` with an `<article>` inside, and a `<footer>`.",
+    "es": "Reescribe la página con elementos semánticos: un `<header>` que contenga un `<nav>` con al menos dos enlaces, un único `<main>` con un `<article>` adentro y un `<footer>`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <div class=\"top\">\n    <b>Ana's blog</b>\n    <a href=\"#\">Home</a> <a href=\"#\">About</a>\n  </div>\n  <div class=\"post\">\n    <h1>My first post</h1>\n    <p>Hello, world!</p>\n  </div>\n  <div class=\"bottom\">Written by Ana</div>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <header>\n    <p>Ana's blog</p>\n    <nav><a href=\"#\">Home</a> <a href=\"#\">About</a></nav>\n  </header>\n  <main>\n    <article>\n      <h1>My first post</h1>\n      <p>Hello, world!</p>\n    </article>\n  </main>\n  <footer>Written by Ana</footer>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Replace the outer `div`s: `<header>` with `<nav>` inside for the links, `<main><article>...</article></main>` for the post, and `<footer>`.",
+    "es": "Reemplaza los `div` exteriores: `<header>` con `<nav>` adentro para los enlaces, `<main><article>...</article></main>` para la publicación y `<footer>`."
+   },
+   "checks": [
+    {
+     "sel": "header nav a",
+     "min": 2,
+     "label": {
+      "en": "a <nav> with links inside the <header>",
+      "es": "un <nav> con enlaces dentro del <header>"
+     }
+    },
+    {
+     "sel": "main",
+     "count": 1,
+     "label": {
+      "en": "exactly one <main>",
+      "es": "exactamente un <main>"
+     }
+    },
+    {
+     "sel": "main article h1",
+     "count": 1,
+     "label": {
+      "en": "the post is an <article> in <main>",
+      "es": "la publicación es un <article> en <main>"
+     }
+    },
+    {
+     "sel": "footer",
+     "count": 1,
+     "label": {
+      "en": "a <footer>",
+      "es": "un <footer>"
+     }
+    }
+   ]
+  },
+  {
+   "id": "task-summary",
+   "lang": "js",
+   "title": {
+    "en": "Summarise the state",
+    "es": "Resume el estado"
+   },
+   "prompt": {
+    "en": "Write `summary(tasks)` for the status line of a to-do app: given `[{ text, done }]`, return `'2 of 3 done'`, or `'No tasks yet'` for an empty list, or `'All 3 done!'` when every task is done.",
+    "es": "Escribe `summary(tasks)` para la línea de estado de una app de tareas: dado `[{ text, done }]`, devuelve `'2 of 3 done'`, o `'No tasks yet'` para una lista vacía, o `'All 3 done!'` cuando todas están hechas."
+   },
+   "starter": "function summary(tasks) {\n  return '';\n}\n",
+   "solution": "function summary(tasks) {\n  if (tasks.length === 0) return 'No tasks yet';\n  const done = tasks.filter((t) => t.done).length;\n  if (done === tasks.length) return 'All ' + done + ' done!';\n  return done + ' of ' + tasks.length + ' done';\n}\n",
+   "hint": {
+    "en": "Count with `tasks.filter((t) => t.done).length`, then handle the empty and all-done cases first.",
+    "es": "Cuenta con `tasks.filter((t) => t.done).length` y maneja primero los casos de lista vacía y todo hecho."
+   },
+   "tests": [
+    [
+     "summary([{ text: 'a', done: true }, { text: 'b', done: false }, { text: 'c', done: true }])",
+     "\"2 of 3 done\""
+    ],
+    [
+     "summary([])",
+     "\"No tasks yet\""
+    ],
+    [
+     "summary([{ text: 'a', done: true }, { text: 'b', done: true }])",
+     "\"All 2 done!\""
+    ],
+    [
+     "summary([{ text: 'a', done: false }])",
+     "\"0 of 1 done\""
+    ]
+   ]
+  },
+  {
+   "id": "load-tasks",
+   "lang": "js",
+   "title": {
+    "en": "Load saved tasks safely",
+    "es": "Carga las tareas guardadas con seguridad"
+   },
+   "prompt": {
+    "en": "Write `loadTasks(text)` that turns saved JSON text back into an array of tasks. Return `[]` if the text is `null`, is not valid JSON, or does not contain an array.",
+    "es": "Escribe `loadTasks(text)` que convierta un texto JSON guardado de vuelta en un arreglo de tareas. Devuelve `[]` si el texto es `null`, no es JSON válido o no contiene un arreglo."
+   },
+   "starter": "function loadTasks(text) {\n  return JSON.parse(text);\n}\n",
+   "solution": "function loadTasks(text) {\n  if (text === null) return [];\n  try {\n    const data = JSON.parse(text);\n    return Array.isArray(data) ? data : [];\n  } catch (error) {\n    return [];\n  }\n}\n",
+   "hint": {
+    "en": "Wrap `JSON.parse` in `try`/`catch` and check the result with `Array.isArray`.",
+    "es": "Envuelve `JSON.parse` en `try`/`catch` y revisa el resultado con `Array.isArray`."
+   },
+   "tests": [
+    [
+     "loadTasks('[{\"text\":\"Read\",\"done\":false}]')",
+     "[{\"text\":\"Read\",\"done\":false}]"
+    ],
+    [
+     "loadTasks(null)",
+     "[]"
+    ],
+    [
+     "loadTasks('{not json')",
+     "[]"
+    ],
+    [
+     "loadTasks('{\"text\":\"Read\"}')",
+     "[]"
+    ]
+   ]
+  }
+ ],
+ "web-forms-accessibility": [
+  {
+   "id": "labelled-fields",
+   "lang": "html",
+   "title": {
+    "en": "Label every field",
+    "es": "Etiqueta cada campo"
+   },
+   "prompt": {
+    "en": "Make the form accessible: give the name input `id=\"name\"` and the email input `id=\"email\"`, connect a `<label>` to each with `for`, make the email input `type=\"email\"`, and mark both `required`.",
+    "es": "Haz accesible el formulario: dale `id=\"name\"` al campo de nombre e `id=\"email\"` al de correo, conecta un `<label>` a cada uno con `for`, haz que el de correo sea `type=\"email\"` y marca ambos como `required`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Newsletter</h1>\n  <form>\n    <input name=\"name\" placeholder=\"Name\">\n    <input name=\"email\" placeholder=\"Email\">\n    <button>Subscribe</button>\n  </form>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Newsletter</h1>\n  <form>\n    <label for=\"name\">Name</label>\n    <input id=\"name\" name=\"name\" required autocomplete=\"name\">\n    <label for=\"email\">Email</label>\n    <input id=\"email\" name=\"email\" type=\"email\" required autocomplete=\"email\">\n    <button>Subscribe</button>\n  </form>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`<label for=\"email\">Email</label>` then `<input id=\"email\" name=\"email\" type=\"email\" required>`; the `for` must equal the `id`.",
+    "es": "`<label for=\"email\">Correo</label>` y luego `<input id=\"email\" name=\"email\" type=\"email\" required>`; el `for` debe ser igual al `id`."
+   },
+   "checks": [
+    {
+     "sel": "label[for='name']",
+     "count": 1,
+     "label": {
+      "en": "a <label for=\"name\">",
+      "es": "un <label for=\"name\">"
+     }
+    },
+    {
+     "sel": "input#name[required]",
+     "count": 1,
+     "label": {
+      "en": "a required input with id=\"name\"",
+      "es": "un campo obligatorio con id=\"name\""
+     }
+    },
+    {
+     "sel": "label[for='email']",
+     "count": 1,
+     "label": {
+      "en": "a <label for=\"email\">",
+      "es": "un <label for=\"email\">"
+     }
+    },
+    {
+     "sel": "input#email[type='email'][required]",
+     "count": 1,
+     "label": {
+      "en": "a required email input with id=\"email\"",
+      "es": "un campo de correo obligatorio con id=\"email\""
+     }
+    }
+   ]
+  },
+  {
+   "id": "fieldset-radios",
+   "lang": "html",
+   "title": {
+    "en": "Group the radio buttons",
+    "es": "Agrupa los botones de radio"
+   },
+   "prompt": {
+    "en": "Wrap the shirt-size choices in a `<fieldset>` with a `<legend>` that says \"Shirt size\". Each of the three radios must share `name=\"size\"` and have its own `<label>`.",
+    "es": "Envuelve las opciones de talla de camiseta en un `<fieldset>` con un `<legend>` que diga \"Shirt size\". Los tres radios deben compartir `name=\"size\"` y tener cada uno su propio `<label>`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Team shirt</h1>\n  <form>\n    <p>Shirt size</p>\n    <input type=\"radio\" value=\"s\"> S\n    <input type=\"radio\" value=\"m\"> M\n    <input type=\"radio\" value=\"l\"> L\n    <button>Order</button>\n  </form>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Team shirt</h1>\n  <form>\n    <fieldset>\n      <legend>Shirt size</legend>\n      <input type=\"radio\" id=\"s\" name=\"size\" value=\"s\"><label for=\"s\">S</label>\n      <input type=\"radio\" id=\"m\" name=\"size\" value=\"m\"><label for=\"m\">M</label>\n      <input type=\"radio\" id=\"l\" name=\"size\" value=\"l\"><label for=\"l\">L</label>\n    </fieldset>\n    <button>Order</button>\n  </form>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`<fieldset><legend>Shirt size</legend> ... </fieldset>`; give each radio an `id` and `name=\"size\"`, and a `<label for>` with that id (or wrap the radio in the label).",
+    "es": "`<fieldset><legend>Shirt size</legend> ... </fieldset>`; dale a cada radio un `id` y `name=\"size\"`, y un `<label for>` con ese id (o envuelve el radio en la etiqueta)."
+   },
+   "checks": [
+    {
+     "sel": "fieldset > legend",
+     "count": 1,
+     "text": "Shirt size",
+     "label": {
+      "en": "a <fieldset> with a <legend> saying Shirt size",
+      "es": "un <fieldset> con un <legend> que diga Shirt size"
+     }
+    },
+    {
+     "sel": "fieldset input[type='radio'][name='size']",
+     "count": 3,
+     "label": {
+      "en": "three radios named size inside the fieldset",
+      "es": "tres radios con name=\"size\" dentro del fieldset"
+     }
+    },
+    {
+     "sel": "fieldset label",
+     "min": 3,
+     "label": {
+      "en": "a label for each radio",
+      "es": "una etiqueta para cada radio"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hint-describedby",
+   "lang": "html",
+   "title": {
+    "en": "A hint that is read out",
+    "es": "Una pista que se lee en voz alta"
+   },
+   "prompt": {
+    "en": "Give the password field a rule and a hint: add `minlength=\"8\"` and `required`, and connect the hint paragraph (give it `id=\"pw-hint\"`) to the input with `aria-describedby=\"pw-hint\"`.",
+    "es": "Dale al campo de contraseña una regla y una pista: agrega `minlength=\"8\"` y `required`, y conecta el párrafo de la pista (dale `id=\"pw-hint\"`) al campo con `aria-describedby=\"pw-hint\"`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Sign up</h1>\n  <form>\n    <label for=\"pw\">Password</label>\n    <input id=\"pw\" name=\"pw\" type=\"password\">\n    <p>At least 8 characters.</p>\n    <button>Create account</button>\n  </form>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Sign up</h1>\n  <form>\n    <label for=\"pw\">Password</label>\n    <input id=\"pw\" name=\"pw\" type=\"password\" required minlength=\"8\" aria-describedby=\"pw-hint\">\n    <p id=\"pw-hint\">At least 8 characters.</p>\n    <button>Create account</button>\n  </form>\n</body>\n</html>\n",
+   "hint": {
+    "en": "The input gets `aria-describedby=\"pw-hint\"`, and the paragraph gets `id=\"pw-hint\"`. Screen readers then read the label, then the hint.",
+    "es": "El campo recibe `aria-describedby=\"pw-hint\"` y el párrafo `id=\"pw-hint\"`. Así los lectores de pantalla leen la etiqueta y después la pista."
+   },
+   "checks": [
+    {
+     "sel": "input#pw[required][minlength='8']",
+     "count": 1,
+     "label": {
+      "en": "the password input is required with minlength=\"8\"",
+      "es": "el campo de contraseña es obligatorio con minlength=\"8\""
+     }
+    },
+    {
+     "sel": "input#pw[aria-describedby='pw-hint']",
+     "count": 1,
+     "label": {
+      "en": "aria-describedby=\"pw-hint\" on the input",
+      "es": "aria-describedby=\"pw-hint\" en el campo"
+     }
+    },
+    {
+     "sel": "p#pw-hint",
+     "count": 1,
+     "text": "8 characters",
+     "label": {
+      "en": "the hint paragraph has id=\"pw-hint\"",
+      "es": "el párrafo de la pista tiene id=\"pw-hint\""
+     }
+    }
+   ]
+  },
+  {
+   "id": "error-state",
+   "lang": "html",
+   "title": {
+    "en": "Show an error properly",
+    "es": "Muestra un error como se debe"
+   },
+   "prompt": {
+    "en": "The email below was rejected. Mark the input with `aria-invalid=\"true\"`, give the error text `id=\"email-error\"` and link it with `aria-describedby`, and add an error summary `<div role=\"alert\">` at the top of the form containing a link to `#email`.",
+    "es": "El correo de abajo fue rechazado. Marca el campo con `aria-invalid=\"true\"`, dale al texto del error `id=\"email-error\"` y enlázalo con `aria-describedby`, y agrega un resumen de errores `<div role=\"alert\">` arriba del formulario con un enlace a `#email`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Contact</h1>\n  <form>\n    <label for=\"email\">Email</label>\n    <input id=\"email\" name=\"email\" type=\"email\" value=\"ana.example.com\">\n    <p class=\"error\">Enter an email like ana@example.com.</p>\n    <button>Send</button>\n  </form>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Contact</h1>\n  <form>\n    <div role=\"alert\">\n      <p>Please fix 1 problem:</p>\n      <ul><li><a href=\"#email\">Enter an email like ana@example.com.</a></li></ul>\n    </div>\n    <label for=\"email\">Email</label>\n    <input id=\"email\" name=\"email\" type=\"email\" value=\"ana.example.com\" aria-invalid=\"true\" aria-describedby=\"email-error\">\n    <p class=\"error\" id=\"email-error\">Enter an email like ana@example.com.</p>\n    <button>Send</button>\n  </form>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Three pieces: `aria-invalid=\"true\"` and `aria-describedby=\"email-error\"` on the input, `id=\"email-error\"` on the message, and `<div role=\"alert\">` with `<a href=\"#email\">` inside the form.",
+    "es": "Tres piezas: `aria-invalid=\"true\"` y `aria-describedby=\"email-error\"` en el campo, `id=\"email-error\"` en el mensaje, y `<div role=\"alert\">` con `<a href=\"#email\">` dentro del formulario."
+   },
+   "checks": [
+    {
+     "sel": "input#email[aria-invalid='true'][aria-describedby='email-error']",
+     "count": 1,
+     "label": {
+      "en": "the input has aria-invalid=\"true\" and aria-describedby=\"email-error\"",
+      "es": "el campo tiene aria-invalid=\"true\" y aria-describedby=\"email-error\""
+     }
+    },
+    {
+     "sel": "#email-error",
+     "count": 1,
+     "label": {
+      "en": "the message has id=\"email-error\"",
+      "es": "el mensaje tiene id=\"email-error\""
+     }
+    },
+    {
+     "sel": "form [role='alert'] a[href='#email']",
+     "min": 1,
+     "label": {
+      "en": "an error summary (role=\"alert\") linking to #email",
+      "es": "un resumen de errores (role=\"alert\") con enlace a #email"
+     }
+    }
+   ]
+  },
+  {
+   "id": "landmarks-skip",
+   "lang": "html",
+   "title": {
+    "en": "Landmarks and a skip link",
+    "es": "Regiones y un enlace para saltar"
+   },
+   "prompt": {
+    "en": "Rebuild this div soup with landmarks: a `<header>`, a `<nav aria-label=\"Main\">` for the links, one `<main id=\"main\">` and a `<footer>`. Add a first link `<a href=\"#main\">Skip to content</a>` at the top of the body.",
+    "es": "Reconstruye esta sopa de divs con regiones: un `<header>`, un `<nav aria-label=\"Main\">` para los enlaces, un único `<main id=\"main\">` y un `<footer>`. Agrega como primer enlace del body `<a href=\"#main\">Skip to content</a>`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <div class=\"top\">\n    <div class=\"logo\">Bike Club</div>\n    <div class=\"links\"><a href=\"#\">Rides</a> <a href=\"#\">Join</a></div>\n  </div>\n  <div class=\"content\">\n    <h1>Sunday rides</h1>\n    <p>We meet at 8 am by the fountain.</p>\n  </div>\n  <div class=\"bottom\">Bike Club 2025</div>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <a href=\"#main\">Skip to content</a>\n  <header>\n    <p>Bike Club</p>\n    <nav aria-label=\"Main\"><a href=\"#\">Rides</a> <a href=\"#\">Join</a></nav>\n  </header>\n  <main id=\"main\">\n    <h1>Sunday rides</h1>\n    <p>We meet at 8 am by the fountain.</p>\n  </main>\n  <footer>Bike Club 2025</footer>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Replace each outer `div` with the element that describes it. The skip link's `href=\"#main\"` must match `id=\"main\"` on `<main>`.",
+    "es": "Reemplaza cada `div` exterior por el elemento que lo describe. El `href=\"#main\"` del enlace debe coincidir con `id=\"main\"` en `<main>`."
+   },
+   "checks": [
+    {
+     "sel": "header",
+     "min": 1,
+     "label": {
+      "en": "a <header>",
+      "es": "un <header>"
+     }
+    },
+    {
+     "sel": "nav[aria-label='Main'] a",
+     "min": 2,
+     "label": {
+      "en": "the links inside <nav aria-label=\"Main\">",
+      "es": "los enlaces dentro de <nav aria-label=\"Main\">"
+     }
+    },
+    {
+     "sel": "main#main",
+     "count": 1,
+     "label": {
+      "en": "exactly one <main id=\"main\">",
+      "es": "exactamente un <main id=\"main\">"
+     }
+    },
+    {
+     "sel": "body > a[href='#main']:first-child",
+     "count": 1,
+     "label": {
+      "en": "a skip link to #main as the first thing in the body",
+      "es": "un enlace para saltar a #main como primer elemento del body"
+     }
+    },
+    {
+     "sel": "footer",
+     "min": 1,
+     "label": {
+      "en": "a <footer>",
+      "es": "un <footer>"
+     }
+    }
+   ]
+  },
+  {
+   "id": "validate-signup",
+   "lang": "js",
+   "title": {
+    "en": "Your own validation messages",
+    "es": "Tus propios mensajes de validación"
+   },
+   "prompt": {
+    "en": "Write `validateSignup(data)` for an object `{ name, email, age }` that returns an array of messages, in this order: `'Name is required'` if the trimmed name is empty, `'Email looks wrong'` if the email has no `@` with text on both sides, and `'Age must be 13 to 120'` unless age is a whole number from 13 to 120. Return `[]` when everything is fine.",
+    "es": "Escribe `validateSignup(data)` para un objeto `{ name, email, age }` que devuelva un arreglo de mensajes, en este orden: `'Name is required'` si el nombre sin espacios está vacío, `'Email looks wrong'` si el correo no tiene una `@` con texto a ambos lados, y `'Age must be 13 to 120'` salvo que la edad sea un entero de 13 a 120. Devuelve `[]` cuando todo está bien."
+   },
+   "starter": "function validateSignup(data) {\n  const errors = [];\n  // check name, then email, then age\n  return errors;\n}\n",
+   "solution": "function validateSignup(data) {\n  const errors = [];\n  if (!String(data.name || '').trim()) errors.push('Name is required');\n  if (!/^[^@\\s]+@[^@\\s]+$/.test(String(data.email || ''))) errors.push('Email looks wrong');\n  if (!Number.isInteger(data.age) || data.age < 13 || data.age > 120) errors.push('Age must be 13 to 120');\n  return errors;\n}\n",
+   "hint": {
+    "en": "Check each rule in order and `push` its message. A regular expression like `/^[^@\\s]+@[^@\\s]+$/` tests the email; `Number.isInteger` rejects `14.5` and strings.",
+    "es": "Revisa cada regla en orden y haz `push` de su mensaje. Una expresión regular como `/^[^@\\s]+@[^@\\s]+$/` prueba el correo; `Number.isInteger` rechaza `14.5` y las cadenas."
+   },
+   "tests": [
+    [
+     "validateSignup({ name: 'Ana', email: 'ana@example.com', age: 16 })",
+     "[]"
+    ],
+    [
+     "validateSignup({ name: '   ', email: 'ana.example.com', age: 16 })",
+     "[\"Name is required\",\"Email looks wrong\"]"
+    ],
+    [
+     "validateSignup({ name: 'Ben', email: '@example.com', age: 12 })",
+     "[\"Email looks wrong\",\"Age must be 13 to 120\"]"
+    ],
+    [
+     "validateSignup({ name: 'Chen', email: 'c@x.io', age: 14.5 })",
+     "[\"Age must be 13 to 120\"]"
+    ]
+   ]
+  }
+ ],
+ "web-responsive-layout": [
+  {
+   "id": "flex-wrap-cards",
+   "lang": "css",
+   "title": {
+    "en": "Cards that wrap",
+    "es": "Tarjetas que se acomodan"
+   },
+   "prompt": {
+    "en": "Make `.cards` a flex container that wraps, with a `gap` of 16px, and give every `.card` `flex: 1 1 200px` so cards grow to fill the row but drop to a new line below 200px.",
+    "es": "Haz que `.cards` sea un contenedor flex que se acomode en varias líneas, con un `gap` de 16px, y dale a cada `.card` `flex: 1 1 200px` para que crezcan hasta llenar la fila pero bajen a una nueva línea por debajo de 200px."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n  <style>\n    /* your CSS here */\n  </style>\n</head>\n<body>\n  <div class=\"cards\">\n    <div class=\"card\">One</div>\n    <div class=\"card\">Two</div>\n    <div class=\"card\">Three</div>\n  </div>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n  <style>\n    .cards { display: flex; flex-wrap: wrap; gap: 16px; }\n    .card { flex: 1 1 200px; }\n  </style>\n</head>\n<body>\n  <div class=\"cards\">\n    <div class=\"card\">One</div>\n    <div class=\"card\">Two</div>\n    <div class=\"card\">Three</div>\n  </div>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`.cards { display: flex; flex-wrap: wrap; gap: 16px; }` and `.card { flex: 1 1 200px; }`.",
+    "es": "`.cards { display: flex; flex-wrap: wrap; gap: 16px; }` y `.card { flex: 1 1 200px; }`."
+   },
+   "checks": [
+    {
+     "sel": ".cards",
+     "count": 1,
+     "style": {
+      "display": "flex",
+      "flexWrap": "wrap"
+     },
+     "label": {
+      "en": ".cards is a wrapping flex container",
+      "es": ".cards es un contenedor flex que se acomoda"
+     }
+    },
+    {
+     "sel": ".cards",
+     "count": 1,
+     "style": {
+      "rowGap": "16px",
+      "columnGap": "16px"
+     },
+     "label": {
+      "en": "gap is 16px",
+      "es": "el gap es 16px"
+     }
+    },
+    {
+     "sel": ".card",
+     "count": 3,
+     "style": {
+      "flexGrow": "1",
+      "flexShrink": "1",
+      "flexBasis": "200px"
+     },
+     "label": {
+      "en": "each card has flex: 1 1 200px",
+      "es": "cada tarjeta tiene flex: 1 1 200px"
+     }
+    }
+   ]
+  },
+  {
+   "id": "grid-span",
+   "lang": "css",
+   "title": {
+    "en": "A grid with a wide item",
+    "es": "Una cuadrícula con un elemento ancho"
+   },
+   "prompt": {
+    "en": "Turn `.gallery` into a grid with `grid-template-columns: repeat(3, 1fr)` and a `gap` of 12px, and make the `.wide` photo span two columns with `grid-column: span 2`.",
+    "es": "Convierte `.gallery` en una cuadrícula con `grid-template-columns: repeat(3, 1fr)` y un `gap` de 12px, y haz que la foto `.wide` abarque dos columnas con `grid-column: span 2`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n  <style>\n    /* your CSS here */\n  </style>\n</head>\n<body>\n  <div class=\"gallery\">\n    <div class=\"photo wide\">Beach</div>\n    <div class=\"photo\">Forest</div>\n    <div class=\"photo\">City</div>\n    <div class=\"photo\">Desert</div>\n  </div>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n  <style>\n    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }\n    .wide { grid-column: span 2; }\n  </style>\n</head>\n<body>\n  <div class=\"gallery\">\n    <div class=\"photo wide\">Beach</div>\n    <div class=\"photo\">Forest</div>\n    <div class=\"photo\">City</div>\n    <div class=\"photo\">Desert</div>\n  </div>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }` and `.wide { grid-column: span 2; }`.",
+    "es": "`.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }` y `.wide { grid-column: span 2; }`."
+   },
+   "checks": [
+    {
+     "sel": ".gallery",
+     "count": 1,
+     "style": {
+      "display": "grid"
+     },
+     "label": {
+      "en": ".gallery is a grid",
+      "es": ".gallery es una cuadrícula"
+     }
+    },
+    {
+     "sel": ".gallery",
+     "count": 1,
+     "style": {
+      "columnGap": "12px",
+      "rowGap": "12px"
+     },
+     "label": {
+      "en": "gap is 12px",
+      "es": "el gap es 12px"
+     }
+    },
+    {
+     "sel": ".wide",
+     "count": 1,
+     "style": {
+      "gridColumnStart": "span 2"
+     },
+     "label": {
+      "en": ".wide spans two columns",
+      "es": ".wide abarca dos columnas"
+     }
+    }
+   ]
+  },
+  {
+   "id": "grid-areas",
+   "lang": "css",
+   "title": {
+    "en": "Name the areas",
+    "es": "Ponle nombre a las áreas"
+   },
+   "prompt": {
+    "en": "Lay out `.page` as a grid with two columns, `grid-template-columns: 200px 1fr`, and the areas `\"head head\" \"side main\"`. Put `header` in `head`, `nav` in `side` and `main` in `main` with `grid-area`.",
+    "es": "Diseña `.page` como una cuadrícula de dos columnas, `grid-template-columns: 200px 1fr`, con las áreas `\"head head\" \"side main\"`. Pon `header` en `head`, `nav` en `side` y `main` en `main` con `grid-area`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n  <style>\n    /* your CSS here */\n  </style>\n</head>\n<body>\n  <div class=\"page\">\n    <header>Header</header>\n    <nav>Menu</nav>\n    <main>Content</main>\n  </div>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n  <style>\n    .page {\n      display: grid;\n      grid-template-columns: 200px 1fr;\n      grid-template-areas: \"head head\" \"side main\";\n    }\n    header { grid-area: head; }\n    nav { grid-area: side; }\n    main { grid-area: main; }\n  </style>\n</head>\n<body>\n  <div class=\"page\">\n    <header>Header</header>\n    <nav>Menu</nav>\n    <main>Content</main>\n  </div>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`grid-template-areas: \"head head\" \"side main\";` on `.page`, then `header { grid-area: head; }` and so on for `nav` and `main`.",
+    "es": "`grid-template-areas: \"head head\" \"side main\";` en `.page`, y luego `header { grid-area: head; }` y lo mismo para `nav` y `main`."
+   },
+   "checks": [
+    {
+     "sel": ".page",
+     "count": 1,
+     "style": {
+      "display": "grid",
+      "gridTemplateAreas": "\"head head\" \"side main\""
+     },
+     "label": {
+      "en": ".page is a grid with the two areas rows",
+      "es": ".page es una cuadrícula con las dos filas de áreas"
+     }
+    },
+    {
+     "sel": "header",
+     "count": 1,
+     "style": {
+      "gridRowStart": "head",
+      "gridColumnStart": "head"
+     },
+     "label": {
+      "en": "header is in the head area",
+      "es": "header está en el área head"
+     }
+    },
+    {
+     "sel": "nav",
+     "count": 1,
+     "style": {
+      "gridRowStart": "side"
+     },
+     "label": {
+      "en": "nav is in the side area",
+      "es": "nav está en el área side"
+     }
+    },
+    {
+     "sel": "main",
+     "count": 1,
+     "style": {
+      "gridRowStart": "main"
+     },
+     "label": {
+      "en": "main is in the main area",
+      "es": "main está en el área main"
+     }
+    }
+   ]
+  },
+  {
+   "id": "container-card",
+   "lang": "css",
+   "title": {
+    "en": "A card that reads its container",
+    "es": "Una tarjeta que lee su contenedor"
+   },
+   "prompt": {
+    "en": "The `.slot` is 500px wide. Make it a size container with `container-type: inline-size`, and add `@container (min-width: 400px) { .card { display: flex; gap: 12px; } }` so the card lays out in a row when its slot is wide enough.",
+    "es": "El `.slot` mide 500px de ancho. Conviértelo en un contenedor de tamaño con `container-type: inline-size` y agrega `@container (min-width: 400px) { .card { display: flex; gap: 12px; } }` para que la tarjeta quede en fila cuando su espacio sea lo bastante ancho."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n  <style>\n    .slot { width: 500px; }\n    /* your CSS here */\n  </style>\n</head>\n<body>\n  <div class=\"slot\">\n    <div class=\"card\"><div class=\"thumb\">Photo</div><p>Lentil soup, 25 min</p></div>\n  </div>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n  <style>\n    .slot { width: 500px; container-type: inline-size; }\n    @container (min-width: 400px) {\n      .card { display: flex; gap: 12px; }\n    }\n  </style>\n</head>\n<body>\n  <div class=\"slot\">\n    <div class=\"card\"><div class=\"thumb\">Photo</div><p>Lentil soup, 25 min</p></div>\n  </div>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Add `container-type: inline-size;` to `.slot`, then write the `@container (min-width: 400px)` block with the `.card` rule inside it.",
+    "es": "Agrega `container-type: inline-size;` a `.slot` y luego escribe el bloque `@container (min-width: 400px)` con la regla de `.card` adentro."
+   },
+   "checks": [
+    {
+     "sel": ".slot",
+     "count": 1,
+     "style": {
+      "containerType": "inline-size"
+     },
+     "label": {
+      "en": ".slot is an inline-size container",
+      "es": ".slot es un contenedor inline-size"
+     }
+    },
+    {
+     "sel": ".card",
+     "count": 1,
+     "style": {
+      "display": "flex"
+     },
+     "label": {
+      "en": "the container query makes .card a flex row",
+      "es": "la container query convierte .card en una fila flex"
+     }
+    },
+    {
+     "sel": ".card",
+     "count": 1,
+     "style": {
+      "columnGap": "12px"
+     },
+     "label": {
+      "en": "gap is 12px inside the query",
+      "es": "el gap es 12px dentro de la consulta"
+     }
+    }
+   ]
+  },
+  {
+   "id": "responsive-img",
+   "lang": "html",
+   "title": {
+    "en": "A responsive, lazy image",
+    "es": "Una imagen adaptable y diferida"
+   },
+   "prompt": {
+    "en": "Upgrade the image: keep its `alt`, add `width=\"800\"` and `height=\"600\"`, a `srcset` with `lake-400.jpg 400w, lake-800.jpg 800w, lake-1600.jpg 1600w`, a `sizes` attribute (for example `(min-width: 700px) 50vw, 100vw`) and `loading=\"lazy\"` because it is far down the page.",
+    "es": "Mejora la imagen: conserva su `alt`, agrega `width=\"800\"` y `height=\"600\"`, un `srcset` con `lake-400.jpg 400w, lake-800.jpg 800w, lake-1600.jpg 1600w`, un atributo `sizes` (por ejemplo `(min-width: 700px) 50vw, 100vw`) y `loading=\"lazy\"` porque está muy abajo en la página."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Our trip</h1>\n  <p>A long story about the hike...</p>\n  <img src=\"lake-1600.jpg\" alt=\"A blue lake surrounded by pine trees\">\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Our trip</h1>\n  <p>A long story about the hike...</p>\n  <img src=\"lake-800.jpg\" alt=\"A blue lake surrounded by pine trees\"\n    width=\"800\" height=\"600\" loading=\"lazy\"\n    srcset=\"lake-400.jpg 400w, lake-800.jpg 800w, lake-1600.jpg 1600w\"\n    sizes=\"(min-width: 700px) 50vw, 100vw\">\n</body>\n</html>\n",
+   "hint": {
+    "en": "All of it goes on the one `<img>` tag: `width`, `height`, `loading=\"lazy\"`, `srcset=\"lake-400.jpg 400w, ...\"` and `sizes=\"(min-width: 700px) 50vw, 100vw\"`.",
+    "es": "Todo va en la misma etiqueta `<img>`: `width`, `height`, `loading=\"lazy\"`, `srcset=\"lake-400.jpg 400w, ...\"` y `sizes=\"(min-width: 700px) 50vw, 100vw\"`."
+   },
+   "checks": [
+    {
+     "sel": "img[width='800'][height='600']",
+     "count": 1,
+     "attr": "alt",
+     "label": {
+      "en": "width=\"800\" and height=\"600\"",
+      "es": "width=\"800\" y height=\"600\""
+     }
+    },
+    {
+     "sel": "img[srcset*='lake-400.jpg 400w'][srcset*='lake-1600.jpg 1600w']",
+     "count": 1,
+     "attr": "sizes",
+     "label": {
+      "en": "a srcset with the 400w to 1600w files",
+      "es": "un srcset con los archivos de 400w a 1600w"
+     }
+    },
+    {
+     "sel": "img[loading='lazy']",
+     "count": 1,
+     "label": {
+      "en": "loading=\"lazy\"",
+      "es": "loading=\"lazy\""
+     }
+    }
+   ]
+  },
+  {
+   "id": "columns-for",
+   "lang": "js",
+   "title": {
+    "en": "How many columns fit?",
+    "es": "¿Cuántas columnas caben?"
+   },
+   "prompt": {
+    "en": "`repeat(auto-fill, minmax(min, 1fr))` with a `gap` fits as many columns as possible. Write `columnsFor(width, min, gap)` that returns that number: the largest `n` with `n * min + (n - 1) * gap <= width`, and never less than 1.",
+    "es": "`repeat(auto-fill, minmax(min, 1fr))` con un `gap` mete tantas columnas como puede. Escribe `columnsFor(width, min, gap)` que devuelva ese número: el mayor `n` con `n * min + (n - 1) * gap <= width`, y nunca menos de 1."
+   },
+   "starter": "function columnsFor(width, min, gap) {\n  // how many columns of at least `min` px fit, with `gap` px between them?\n}\n",
+   "solution": "function columnsFor(width, min, gap) {\n  return Math.max(1, Math.floor((width + gap) / (min + gap)));\n}\n",
+   "hint": {
+    "en": "Add one gap to the width so every column \"owns\" a column plus a gap: `Math.floor((width + gap) / (min + gap))`, then `Math.max(1, ...)`.",
+    "es": "Súmale un gap al ancho para que cada columna \"tenga\" su columna más un gap: `Math.floor((width + gap) / (min + gap))`, y luego `Math.max(1, ...)`."
+   },
+   "tests": [
+    [
+     "columnsFor(300, 80, 12)",
+     "3"
+    ],
+    [
+     "columnsFor(500, 150, 12)",
+     "3"
+    ],
+    [
+     "columnsFor(928, 150, 12)",
+     "5"
+    ],
+    [
+     "columnsFor(120, 150, 12)",
+     "1"
+    ],
+    [
+     "columnsFor(474, 150, 12)",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "web-dom-events": [
+  {
+   "id": "closest-action",
+   "lang": "js",
+   "title": {
+    "en": "Which action was clicked?",
+    "es": "¿Qué acción se pulsó?"
+   },
+   "prompt": {
+    "en": "A delegated handler gets the click path from the clicked element up to the list, as an array like `[{ tag: 'svg' }, { tag: 'button', action: 'delete' }, { tag: 'li', id: 7 }]`. Write `closestAction(path)` that returns `{ action, id }`: the `action` of the first element that has one and the `id` of the first `li` above it. Return `null` if no element has an action.",
+    "es": "Un manejador delegado recibe el camino del clic desde el elemento pulsado hasta la lista, como un arreglo del tipo `[{ tag: 'svg' }, { tag: 'button', action: 'delete' }, { tag: 'li', id: 7 }]`. Escribe `closestAction(path)` que devuelva `{ action, id }`: la `action` del primer elemento que tenga una y el `id` del primer `li` que esté por encima. Devuelve `null` si ningún elemento tiene acción."
+   },
+   "starter": "function closestAction(path) {\n  // like event.target.closest('[data-action]') and then .closest('li')\n}\n",
+   "solution": "function closestAction(path) {\n  const i = path.findIndex((el) => el.action);\n  if (i === -1) return null;\n  const li = path.slice(i).find((el) => el.tag === 'li');\n  return { action: path[i].action, id: li ? li.id : null };\n}\n",
+   "hint": {
+    "en": "`findIndex` finds the first element with an `action`; then search `path.slice(i)` for the first `tag === 'li'`.",
+    "es": "`findIndex` encuentra el primer elemento con `action`; luego busca en `path.slice(i)` el primer `tag === 'li'`."
+   },
+   "tests": [
+    [
+     "closestAction([{ tag: 'svg' }, { tag: 'button', action: 'delete' }, { tag: 'li', id: 7 }, { tag: 'ul' }])",
+     "{\"action\":\"delete\",\"id\":7}"
+    ],
+    [
+     "closestAction([{ tag: 'button', action: 'done' }, { tag: 'li', id: 2 }])",
+     "{\"action\":\"done\",\"id\":2}"
+    ],
+    [
+     "closestAction([{ tag: 'span' }, { tag: 'li', id: 3 }, { tag: 'ul' }])",
+     "null"
+    ],
+    [
+     "closestAction([{ tag: 'li', id: 1 }, { tag: 'div', action: 'clear' }, { tag: 'ul' }])",
+     "{\"action\":\"clear\",\"id\":null}"
+    ]
+   ]
+  },
+  {
+   "id": "group-by-day",
+   "lang": "js",
+   "title": {
+    "en": "Group data before rendering",
+    "es": "Agrupa los datos antes de dibujar"
+   },
+   "prompt": {
+    "en": "Write `groupBy(items, key)` that returns an object whose keys are the values of `item[key]` (in the order they first appear) and whose values are arrays of the matching items' `title`s.",
+    "es": "Escribe `groupBy(items, key)` que devuelva un objeto cuyas claves sean los valores de `item[key]` (en el orden en que aparecen por primera vez) y cuyos valores sean arreglos con los `title` de los elementos que coinciden."
+   },
+   "starter": "function groupBy(items, key) {\n  const groups = {};\n  // add each item's title to groups[item[key]]\n  return groups;\n}\n",
+   "solution": "function groupBy(items, key) {\n  const groups = {};\n  for (const item of items) {\n    const k = item[key];\n    if (!groups[k]) groups[k] = [];\n    groups[k].push(item.title);\n  }\n  return groups;\n}\n",
+   "hint": {
+    "en": "Loop over the items; create `groups[k] = []` the first time you see a key, then `push(item.title)`.",
+    "es": "Recorre los elementos; crea `groups[k] = []` la primera vez que veas una clave y luego haz `push(item.title)`."
+   },
+   "tests": [
+    [
+     "groupBy([{ title: 'Yoga', day: 'Mon' }, { title: 'Swim', day: 'Tue' }, { title: 'Run', day: 'Mon' }], 'day')",
+     "{\"Mon\":[\"Yoga\",\"Run\"],\"Tue\":[\"Swim\"]}"
+    ],
+    [
+     "groupBy([], 'day')",
+     "{}"
+    ],
+    [
+     "groupBy([{ title: 'A', room: 'R1' }, { title: 'B', room: 'R2' }], 'room')",
+     "{\"R1\":[\"A\"],\"R2\":[\"B\"]}"
+    ]
+   ]
+  },
+  {
+   "id": "escape-html",
+   "lang": "js",
+   "title": {
+    "en": "Make user text safe for innerHTML",
+    "es": "Haz seguro el texto del usuario para innerHTML"
+   },
+   "prompt": {
+    "en": "Write `escapeHtml(text)` that replaces `&`, `<`, `>`, `\"` and `'` with `&amp;`, `&lt;`, `&gt;`, `&quot;` and `&#39;`, so a comment like `<img src=x onerror=alert(1)>` is shown as text instead of running.",
+    "es": "Escribe `escapeHtml(text)` que reemplace `&`, `<`, `>`, `\"` y `'` por `&amp;`, `&lt;`, `&gt;`, `&quot;` y `&#39;`, para que un comentario como `<img src=x onerror=alert(1)>` se muestre como texto en lugar de ejecutarse."
+   },
+   "starter": "function escapeHtml(text) {\n  return text;\n}\n",
+   "solution": "function escapeHtml(text) {\n  const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' };\n  return String(text).replace(/[&<>\"']/g, (ch) => map[ch]);\n}\n",
+   "hint": {
+    "en": "One `replace` with the regular expression `/[&<>\"']/g` and a function that looks the character up in a map. `&` must be handled in the same pass so it is not escaped twice.",
+    "es": "Un solo `replace` con la expresión regular `/[&<>\"']/g` y una función que busque el carácter en un mapa. El `&` debe tratarse en la misma pasada para no escaparlo dos veces."
+   },
+   "tests": [
+    [
+     "escapeHtml('<img src=x onerror=alert(1)>')",
+     "\"&lt;img src=x onerror=alert(1)&gt;\""
+    ],
+    [
+     "escapeHtml('Tom & Jerry')",
+     "\"Tom &amp; Jerry\""
+    ],
+    [
+     "escapeHtml('She said \"hi\" and it\\'s fine')",
+     "\"She said &quot;hi&quot; and it&#39;s fine\""
+    ],
+    [
+     "escapeHtml('plain text')",
+     "\"plain text\""
+    ]
+   ]
+  },
+  {
+   "id": "describe-response",
+   "lang": "js",
+   "title": {
+    "en": "A message for every response",
+    "es": "Un mensaje para cada respuesta"
+   },
+   "prompt": {
+    "en": "Write `describeResponse(res)` for an object with `ok` and `status`. Return `'Loaded'` when `ok` is true, `'Not found'` for 404, `'Please sign in'` for 401 or 403, `'Server error, try again later'` for any status of 500 or more, and otherwise `'Request failed (' + status + ')'`.",
+    "es": "Escribe `describeResponse(res)` para un objeto con `ok` y `status`. Devuelve `'Loaded'` cuando `ok` es verdadero, `'Not found'` para 404, `'Please sign in'` para 401 o 403, `'Server error, try again later'` para cualquier estado de 500 o más, y si no `'Request failed (' + status + ')'`."
+   },
+   "starter": "function describeResponse(res) {\n  // check res.ok first, then res.status\n}\n",
+   "solution": "function describeResponse(res) {\n  if (res.ok) return 'Loaded';\n  if (res.status === 404) return 'Not found';\n  if (res.status === 401 || res.status === 403) return 'Please sign in';\n  if (res.status >= 500) return 'Server error, try again later';\n  return 'Request failed (' + res.status + ')';\n}\n",
+   "hint": {
+    "en": "Check `res.ok` first; `fetch` does not throw on these statuses, so your code has to look at them.",
+    "es": "Revisa primero `res.ok`; `fetch` no lanza errores con estos estados, así que tu código tiene que mirarlos."
+   },
+   "tests": [
+    [
+     "describeResponse({ ok: true, status: 200 })",
+     "\"Loaded\""
+    ],
+    [
+     "describeResponse({ ok: false, status: 404 })",
+     "\"Not found\""
+    ],
+    [
+     "describeResponse({ ok: false, status: 403 })",
+     "\"Please sign in\""
+    ],
+    [
+     "describeResponse({ ok: false, status: 503 })",
+     "\"Server error, try again later\""
+    ],
+    [
+     "describeResponse({ ok: false, status: 429 })",
+     "\"Request failed (429)\""
+    ]
+   ]
+  },
+  {
+   "id": "build-query",
+   "lang": "js",
+   "title": {
+    "en": "Build a search URL",
+    "es": "Arma una URL de búsqueda"
+   },
+   "prompt": {
+    "en": "Write `buildQuery(params)` that turns an object into a query string for `fetch`: `{ q: 'red shoes', page: 2 }` gives `'?q=red%20shoes&page=2'`. Encode keys and values with `encodeURIComponent`, skip entries whose value is `''`, `null` or `undefined`, and return `''` when nothing is left.",
+    "es": "Escribe `buildQuery(params)` que convierta un objeto en una cadena de consulta para `fetch`: `{ q: 'red shoes', page: 2 }` da `'?q=red%20shoes&page=2'`. Codifica claves y valores con `encodeURIComponent`, omite las entradas cuyo valor sea `''`, `null` o `undefined`, y devuelve `''` cuando no quede nada."
+   },
+   "starter": "function buildQuery(params) {\n  // Object.entries, filter, map with encodeURIComponent, join with '&'\n}\n",
+   "solution": "function buildQuery(params) {\n  const parts = Object.entries(params)\n    .filter(([, v]) => v !== '' && v !== null && v !== undefined)\n    .map(([k, v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v));\n  return parts.length ? '?' + parts.join('&') : '';\n}\n",
+   "hint": {
+    "en": "`Object.entries(params)` gives `[key, value]` pairs; filter out the empty ones, map each to `encodeURIComponent(k) + '=' + encodeURIComponent(v)` and join with `&`.",
+    "es": "`Object.entries(params)` da pares `[clave, valor]`; filtra los vacíos, convierte cada uno en `encodeURIComponent(k) + '=' + encodeURIComponent(v)` y únelos con `&`."
+   },
+   "tests": [
+    [
+     "buildQuery({ q: 'red shoes', page: 2 })",
+     "\"?q=red%20shoes&page=2\""
+    ],
+    [
+     "buildQuery({ q: 'café & tea' })",
+     "\"?q=caf%C3%A9%20%26%20tea\""
+    ],
+    [
+     "buildQuery({ q: '', sort: null, size: 'M' })",
+     "\"?size=M\""
+    ],
+    [
+     "buildQuery({})",
+     "\"\""
+    ]
+   ]
+  },
+  {
+   "id": "load-settings",
+   "lang": "js",
+   "title": {
+    "en": "Load saved settings safely",
+    "es": "Carga la configuración guardada con seguridad"
+   },
+   "prompt": {
+    "en": "Write `loadSettings(storage, key, defaults)`. `storage` has a `getItem(key)` method like `localStorage`. Return a copy of `defaults` when nothing is saved or the saved text is not valid JSON; otherwise return the defaults with the saved fields on top.",
+    "es": "Escribe `loadSettings(storage, key, defaults)`. `storage` tiene un método `getItem(key)` como `localStorage`. Devuelve una copia de `defaults` cuando no hay nada guardado o el texto guardado no es JSON válido; si no, devuelve los valores por defecto con los campos guardados encima."
+   },
+   "starter": "function loadSettings(storage, key, defaults) {\n  return JSON.parse(storage.getItem(key));\n}\n",
+   "solution": "function loadSettings(storage, key, defaults) {\n  const text = storage.getItem(key);\n  if (text === null) return { ...defaults };\n  try {\n    return { ...defaults, ...JSON.parse(text) };\n  } catch (error) {\n    return { ...defaults };\n  }\n}\n",
+   "hint": {
+    "en": "`getItem` returns `null` when the key is missing. Wrap `JSON.parse` in `try`/`catch`, and merge with `{ ...defaults, ...saved }`.",
+    "es": "`getItem` devuelve `null` cuando falta la clave. Envuelve `JSON.parse` en `try`/`catch` y mezcla con `{ ...defaults, ...guardado }`."
+   },
+   "tests": [
+    [
+     "loadSettings({ getItem: () => '{\"theme\":\"dark\"}' }, 'settings', { theme: 'light', size: 16 })",
+     "{\"theme\":\"dark\",\"size\":16}"
+    ],
+    [
+     "loadSettings({ getItem: () => null }, 'settings', { theme: 'light', size: 16 })",
+     "{\"theme\":\"light\",\"size\":16}"
+    ],
+    [
+     "loadSettings({ getItem: () => '{oops' }, 'settings', { theme: 'light' })",
+     "{\"theme\":\"light\"}"
+    ],
+    [
+     "(() => { const d = { n: 1 }; const r = loadSettings({ getItem: () => null }, 'k', d); r.n = 2; return d.n; })()",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "web-tooling-deploy": [
+  {
+   "id": "launch-head",
+   "lang": "html",
+   "title": {
+    "en": "A head ready for launch",
+    "es": "Un head listo para el lanzamiento"
+   },
+   "prompt": {
+    "en": "Complete the `<head>`: add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">`, a `<meta name=\"description\">` with some `content`, change the `<title>` to `Corner Bakery`, and add a favicon with `<link rel=\"icon\" href=\"favicon.svg\">`.",
+    "es": "Completa el `<head>`: agrega `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">`, un `<meta name=\"description\">` con algo de `content`, cambia el `<title>` a `Corner Bakery` y agrega un favicon con `<link rel=\"icon\" href=\"favicon.svg\">`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <h1>Corner Bakery</h1>\n  <p>Fresh bread every morning.</p>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"description\" content=\"Fresh bread and pastries baked every morning on Elm Street.\">\n  <title>Corner Bakery</title>\n  <link rel=\"icon\" href=\"favicon.svg\">\n</head>\n<body>\n  <h1>Corner Bakery</h1>\n  <p>Fresh bread every morning.</p>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Four tags in the `<head>`: the viewport `meta`, the description `meta` with a `content` attribute, the `title`, and `<link rel=\"icon\" href=\"favicon.svg\">`.",
+    "es": "Cuatro etiquetas en el `<head>`: el `meta` viewport, el `meta` description con un atributo `content`, el `title` y `<link rel=\"icon\" href=\"favicon.svg\">`."
+   },
+   "checks": [
+    {
+     "sel": "meta[name='viewport'][content*='width=device-width']",
+     "count": 1,
+     "label": {
+      "en": "a viewport meta with width=device-width",
+      "es": "un meta viewport con width=device-width"
+     }
+    },
+    {
+     "sel": "meta[name='description']",
+     "count": 1,
+     "attr": "content",
+     "label": {
+      "en": "a meta description with content",
+      "es": "un meta description con content"
+     }
+    },
+    {
+     "sel": "title",
+     "count": 1,
+     "text": "Corner Bakery",
+     "label": {
+      "en": "the title says Corner Bakery",
+      "es": "el título dice Corner Bakery"
+     }
+    },
+    {
+     "sel": "link[rel='icon'][href='favicon.svg']",
+     "count": 1,
+     "label": {
+      "en": "a favicon link",
+      "es": "un enlace al favicon"
+     }
+    }
+   ]
+  },
+  {
+   "id": "non-blocking-scripts",
+   "lang": "html",
+   "title": {
+    "en": "Scripts that do not block",
+    "es": "Scripts que no bloquean"
+   },
+   "prompt": {
+    "en": "The two scripts in the `<head>` stop the page from showing until they download. Load `app.js` as a module (`type=\"module\"`) and `analytics.js` with `defer`, keeping them in the head.",
+    "es": "Los dos scripts del `<head>` impiden que la página se muestre hasta que se descargan. Carga `app.js` como módulo (`type=\"module\"`) y `analytics.js` con `defer`, dejándolos en el head."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n  <script src=\"analytics.js\"></script>\n  <script src=\"app.js\"></script>\n</head>\n<body>\n  <h1>Dashboard</h1>\n  <p>Your stats load here.</p>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n  <script defer src=\"analytics.js\"></script>\n  <script type=\"module\" src=\"app.js\"></script>\n</head>\n<body>\n  <h1>Dashboard</h1>\n  <p>Your stats load here.</p>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`<script type=\"module\" src=\"app.js\"></script>` is deferred automatically; add the `defer` attribute to the analytics script.",
+    "es": "`<script type=\"module\" src=\"app.js\"></script>` se difiere solo; agrega el atributo `defer` al script de analíticas."
+   },
+   "checks": [
+    {
+     "sel": "head script[type='module'][src='app.js']",
+     "count": 1,
+     "label": {
+      "en": "app.js is loaded as a module",
+      "es": "app.js se carga como módulo"
+     }
+    },
+    {
+     "sel": "head script[defer][src='analytics.js']",
+     "count": 1,
+     "label": {
+      "en": "analytics.js has defer",
+      "es": "analytics.js tiene defer"
+     }
+    },
+    {
+     "sel": "head script[src]:not([defer]):not([async]):not([type='module'])",
+     "count": 0,
+     "label": {
+      "en": "no render-blocking scripts left",
+      "es": "no quedan scripts que bloqueen el dibujado"
+     }
+    }
+   ]
+  },
+  {
+   "id": "image-priorities",
+   "lang": "html",
+   "title": {
+    "en": "Load the right images first",
+    "es": "Carga primero las imágenes correctas"
+   },
+   "prompt": {
+    "en": "Give every `<img>` a `width` and `height`. The `.hero` image is the first thing people see: give it `fetchpriority=\"high\"` and do NOT lazy-load it. The three images in `.gallery` are far down the page: give them `loading=\"lazy\"`.",
+    "es": "Dale a cada `<img>` un `width` y un `height`. La imagen `.hero` es lo primero que se ve: dale `fetchpriority=\"high\"` y NO la cargues en diferido. Las tres imágenes de `.gallery` están muy abajo en la página: dales `loading=\"lazy\"`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <img class=\"hero\" src=\"hero.webp\" alt=\"Our cafe at sunrise\">\n  <h1>Cafe Luna</h1>\n  <p>A long menu and story...</p>\n  <div class=\"gallery\">\n    <img src=\"a.webp\" alt=\"Latte art\">\n    <img src=\"b.webp\" alt=\"Croissants\">\n    <img src=\"c.webp\" alt=\"The terrace\">\n  </div>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>My page</title>\n</head>\n<body>\n  <img class=\"hero\" src=\"hero.webp\" alt=\"Our cafe at sunrise\" width=\"1200\" height=\"600\" fetchpriority=\"high\">\n  <h1>Cafe Luna</h1>\n  <p>A long menu and story...</p>\n  <div class=\"gallery\">\n    <img src=\"a.webp\" alt=\"Latte art\" width=\"400\" height=\"300\" loading=\"lazy\">\n    <img src=\"b.webp\" alt=\"Croissants\" width=\"400\" height=\"300\" loading=\"lazy\">\n    <img src=\"c.webp\" alt=\"The terrace\" width=\"400\" height=\"300\" loading=\"lazy\">\n  </div>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Hero: `width`, `height` and `fetchpriority=\"high\"`. Gallery images: `width`, `height` and `loading=\"lazy\"`.",
+    "es": "Imagen principal: `width`, `height` y `fetchpriority=\"high\"`. Imágenes de la galería: `width`, `height` y `loading=\"lazy\"`."
+   },
+   "checks": [
+    {
+     "sel": "img.hero[fetchpriority='high']:not([loading='lazy'])",
+     "count": 1,
+     "label": {
+      "en": "the hero has fetchpriority=\"high\" and is not lazy",
+      "es": "la imagen principal tiene fetchpriority=\"high\" y no es diferida"
+     }
+    },
+    {
+     "sel": ".gallery img[loading='lazy']",
+     "count": 3,
+     "label": {
+      "en": "the three gallery images are lazy",
+      "es": "las tres imágenes de la galería son diferidas"
+     }
+    },
+    {
+     "sel": "img[width][height]",
+     "count": 4,
+     "label": {
+      "en": "every image has width and height",
+      "es": "cada imagen tiene width y height"
+     }
+    }
+   ]
+  },
+  {
+   "id": "format-bytes",
+   "lang": "js",
+   "title": {
+    "en": "Readable file sizes",
+    "es": "Tamaños de archivo legibles"
+   },
+   "prompt": {
+    "en": "Write `formatBytes(n)` for a performance budget report: below 1024 return `'<n> B'`; below 1024 × 1024 return kilobytes with one decimal, like `'1.5 KB'`; otherwise megabytes with one decimal, like `'2.0 MB'` (1 KB = 1024 bytes).",
+    "es": "Escribe `formatBytes(n)` para un reporte de presupuesto de rendimiento: por debajo de 1024 devuelve `'<n> B'`; por debajo de 1024 × 1024 devuelve kilobytes con un decimal, como `'1.5 KB'`; si no, megabytes con un decimal, como `'2.0 MB'` (1 KB = 1024 bytes)."
+   },
+   "starter": "function formatBytes(n) {\n  return n + ' B';\n}\n",
+   "solution": "function formatBytes(n) {\n  if (n < 1024) return n + ' B';\n  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';\n  return (n / (1024 * 1024)).toFixed(1) + ' MB';\n}\n",
+   "hint": {
+    "en": "Two thresholds, `1024` and `1024 * 1024`; divide and use `.toFixed(1)` for one decimal.",
+    "es": "Dos límites, `1024` y `1024 * 1024`; divide y usa `.toFixed(1)` para un decimal."
+   },
+   "tests": [
+    [
+     "formatBytes(512)",
+     "\"512 B\""
+    ],
+    [
+     "formatBytes(1536)",
+     "\"1.5 KB\""
+    ],
+    [
+     "formatBytes(2097152)",
+     "\"2.0 MB\""
+    ],
+    [
+     "formatBytes(1023)",
+     "\"1023 B\""
+    ],
+    [
+     "formatBytes(491520)",
+     "\"480.0 KB\""
+    ]
+   ]
+  },
+  {
+   "id": "cache-rule",
+   "lang": "js",
+   "title": {
+    "en": "Pick a cache rule",
+    "es": "Elige una regla de caché"
+   },
+   "prompt": {
+    "en": "Write `cacheControl(path)` for a static host: paths ending in `.html` get `'no-cache'`; `.js` or `.css` files with an 8-character hex hash before the extension (like `app.4f9c2a1b.js`) get `'public, max-age=31536000, immutable'`; everything else gets `'public, max-age=3600'`.",
+    "es": "Escribe `cacheControl(path)` para un servicio estático: las rutas que terminan en `.html` reciben `'no-cache'`; los archivos `.js` o `.css` con un hash hexadecimal de 8 caracteres antes de la extensión (como `app.4f9c2a1b.js`) reciben `'public, max-age=31536000, immutable'`; todo lo demás recibe `'public, max-age=3600'`."
+   },
+   "starter": "function cacheControl(path) {\n  return 'public, max-age=3600';\n}\n",
+   "solution": "function cacheControl(path) {\n  if (path.endsWith('.html')) return 'no-cache';\n  if (/\\.[0-9a-f]{8}\\.(js|css)$/.test(path)) return 'public, max-age=31536000, immutable';\n  return 'public, max-age=3600';\n}\n",
+   "hint": {
+    "en": "Check `.html` first with `endsWith`, then a regular expression such as `/\\.[0-9a-f]{8}\\.(js|css)$/`.",
+    "es": "Revisa primero `.html` con `endsWith` y luego una expresión regular como `/\\.[0-9a-f]{8}\\.(js|css)$/`."
+   },
+   "tests": [
+    [
+     "cacheControl('index.html')",
+     "\"no-cache\""
+    ],
+    [
+     "cacheControl('assets/app.4f9c2a1b.js')",
+     "\"public, max-age=31536000, immutable\""
+    ],
+    [
+     "cacheControl('assets/style.0a1b2c3d.css')",
+     "\"public, max-age=31536000, immutable\""
+    ],
+    [
+     "cacheControl('css/style.css')",
+     "\"public, max-age=3600\""
+    ],
+    [
+     "cacheControl('img/logo.svg')",
+     "\"public, max-age=3600\""
+    ]
+   ]
+  },
+  {
+   "id": "resolve-path",
+   "lang": "js",
+   "title": {
+    "en": "Which file does a URL serve?",
+    "es": "¿Qué archivo sirve una URL?"
+   },
+   "prompt": {
+    "en": "Write `resolvePath(path, files)` like a static host with clean URLs. Strip leading slashes; `''` means `index.html`; a path ending in `/` means that folder's `index.html`; otherwise try the path itself, then path + `.html`, then path + `/index.html`. Return the first that is in `files`, or `'404.html'`.",
+    "es": "Escribe `resolvePath(path, files)` como un servicio estático con URL limpias. Quita las barras iniciales; `''` significa `index.html`; una ruta que termina en `/` significa el `index.html` de esa carpeta; si no, prueba la ruta tal cual, luego la ruta + `.html` y luego la ruta + `/index.html`. Devuelve la primera que esté en `files`, o `'404.html'`."
+   },
+   "starter": "function resolvePath(path, files) {\n  return files.includes(path) ? path : '404.html';\n}\n",
+   "solution": "function resolvePath(path, files) {\n  const p = path.replace(/^\\/+/, '');\n  const tries = p === '' ? ['index.html'] : p.endsWith('/') ? [p + 'index.html'] : [p, p + '.html', p + '/index.html'];\n  return tries.find((f) => files.includes(f)) || '404.html';\n}\n",
+   "hint": {
+    "en": "Build a list of candidate file names for the path, then `tries.find((f) => files.includes(f)) || '404.html'`.",
+    "es": "Arma una lista de nombres de archivo candidatos para la ruta y luego `tries.find((f) => files.includes(f)) || '404.html'`."
+   },
+   "tests": [
+    [
+     "resolvePath('/', ['index.html', '404.html'])",
+     "\"index.html\""
+    ],
+    [
+     "resolvePath('/about', ['index.html', 'about.html'])",
+     "\"about.html\""
+    ],
+    [
+     "resolvePath('/blog/', ['blog/index.html'])",
+     "\"blog/index.html\""
+    ],
+    [
+     "resolvePath('/docs', ['docs/index.html'])",
+     "\"docs/index.html\""
+    ],
+    [
+     "resolvePath('/contact', ['index.html', '404.html'])",
+     "\"404.html\""
     ]
    ]
   }
