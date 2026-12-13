@@ -1551,6 +1551,30 @@ window.COURSE_CURRICULUM = {
           "gai-advanced"
         ]
       }
+    ],
+    "multiplayer-games": [
+      {
+        "id": "mp-netcode",
+        "title": {
+          "en": "Netcode Fundamentals",
+          "es": "Fundamentos del código de red"
+        },
+        "modules": [
+          "mp-foundations",
+          "mp-lag"
+        ]
+      },
+      {
+        "id": "mp-live",
+        "title": {
+          "en": "Sync Models and Live Games",
+          "es": "Modelos de sincronización y juegos en vivo"
+        },
+        "modules": [
+          "mp-sync",
+          "mp-production"
+        ]
+      }
     ]
   },
   "modules": {
@@ -78433,6 +78457,1319 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "A capped adjustment keeps the race close (largest gap 12.5 s instead of 23.0 s) while the player's improvement still decides the result. Big, visible corrections tell players their driving does not matter.",
             "es": "Un ajuste con tope mantiene pareja la carrera (mayor distancia 12.5 s en lugar de 23.0 s) mientras la mejora del jugador sigue decidiendo el resultado. Las correcciones grandes y visibles les dicen a los jugadores que su manejo no importa."
+          }
+        }
+      ]
+    },
+    "mp-foundations": {
+      "minutes": 120,
+      "prerequisites": [
+        "gd-loop",
+        "net-transport"
+      ],
+      "whyItMatters": {
+        "en": "In Game Development every object lived in one process, so the player's position was simply a variable. Online, there are several copies of the world on machines tens or hundreds of milliseconds apart, joined by a network that delays, reorders and drops packets and charges for every byte. Nothing in a single-player loop prepares you for a key press that takes 183 ms to show up, or for two screens that disagree about where a player is. Before any clever technique (prediction, interpolation, rollback) you need the numbers that bound the problem: how slow and how irregular real connections are, who is allowed to decide what happens, which transport to use, how often the server should simulate and send, and how many bytes a snapshot costs. This module builds a tiny server and two clients on a simulated network and measures each of those, so the rest of the course has a solid floor to stand on.",
+        "es": "En Desarrollo de videojuegos todos los objetos vivían en un solo proceso, así que la posición del jugador era simplemente una variable. En línea hay varias copias del mundo en máquinas separadas por decenas o cientos de milisegundos, unidas por una red que retrasa, desordena y pierde paquetes y cobra por cada byte. Nada en un ciclo de un solo jugador te prepara para una tecla que tarda 183 ms en verse, ni para dos pantallas que no se ponen de acuerdo sobre dónde está un jugador. Antes de cualquier técnica ingeniosa (predicción, interpolación, rollback) necesitas los números que acotan el problema: qué tan lentas e irregulares son las conexiones reales, quién tiene permiso para decidir qué pasa, qué transporte usar, cada cuánto debe simular y enviar el servidor, y cuántos bytes cuesta un snapshot. Este módulo construye un servidor pequeño y dos clientes sobre una red simulada y mide cada una de esas cosas, para que el resto del curso tenga un piso firme."
+      },
+      "objectives": {
+        "en": [
+          "Measure round-trip time, jitter, loss and reordering, and explain how each one shows up on a player's screen.",
+          "Compare peer-to-peer, client-server and relay architectures by latency, upload cost, NAT traversal and who has authority.",
+          "Explain head-of-line blocking and choose between UDP, TCP, WebSockets and WebRTC, adding reliability only to the messages that need it.",
+          "Write a fixed-tick server loop with an accumulator, and reason about tick rate, frame rate, CPU budget and bandwidth.",
+          "Serialise a snapshot with a bit writer, quantise positions and angles, and delta-compress against an acknowledged baseline."
+        ],
+        "es": [
+          "Medir el tiempo de ida y vuelta, el jitter, la pérdida y el desorden, y explicar cómo se nota cada uno en la pantalla de un jugador.",
+          "Comparar las arquitecturas entre pares, cliente-servidor y con relé por latencia, costo de subida, paso de NAT y quién tiene la autoridad.",
+          "Explicar el bloqueo de cabeza de línea y elegir entre UDP, TCP, WebSockets y WebRTC, agregando confiabilidad solo a los mensajes que la necesitan.",
+          "Escribir el ciclo de un servidor con ticks fijos y un acumulador, y razonar sobre tasa de ticks, tasa de cuadros, presupuesto de CPU y ancho de banda.",
+          "Serializar un snapshot con un escritor de bits, cuantizar posiciones y ángulos, y comprimir con deltas respecto de una base confirmada."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Write a fixed-timestep game loop with update and draw on a canvas (Game Development: The Game Loop)",
+          "Explain UDP datagrams, TCP's reliable ordered stream, ports and sockets (Computer Networks: Transport)"
+        ],
+        "es": [
+          "Escribir un ciclo de juego con paso de tiempo fijo, update y draw sobre un canvas (Desarrollo de videojuegos: El ciclo de juego)",
+          "Explicar los datagramas UDP, el flujo confiable y ordenado de TCP, los puertos y los sockets (Redes de computadoras: Transporte)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Latency is not one number: report minimum, average and 95th percentile round trip, plus jitter, loss and reordering, because a mobile link with a 121 ms average can still spike past 200 ms.",
+          "An authoritative server simulates the game and clients only send inputs, which costs one extra hop but lets the server reject impossible claims; a mesh or relay leaves each peer in charge of its own results.",
+          "TCP delivers everything in order, so one lost packet freezes every later one; fast games send state over UDP where the newest packet wins, and add acks and resends only for events that must arrive.",
+          "The server advances in fixed ticks driven by an accumulator, independent of anyone's frame rate; tick rate trades accuracy and freshness against CPU time and bandwidth.",
+          "Bandwidth is designed, not discovered: quantise to the precision the game needs, pack bits, send only what changed since the last acknowledged snapshot, and remember the 28-byte header on every packet."
+        ],
+        "es": [
+          "La latencia no es un solo número: reporta el tiempo de ida y vuelta mínimo, promedio y del percentil 95, además del jitter, la pérdida y el desorden, porque un enlace móvil con un promedio de 121 ms igual puede saltar por encima de 200 ms.",
+          "Un servidor autoritativo simula el juego y los clientes solo envían entradas, lo que cuesta un salto extra pero le permite al servidor rechazar afirmaciones imposibles; una malla o un relé dejan a cada par a cargo de sus propios resultados.",
+          "TCP entrega todo en orden, así que un paquete perdido congela todos los siguientes; los juegos rápidos envían el estado por UDP, donde gana el paquete más nuevo, y agregan confirmaciones y reenvíos solo para los eventos que sí deben llegar.",
+          "El servidor avanza en ticks fijos impulsados por un acumulador, sin depender de la tasa de cuadros de nadie; la tasa de ticks intercambia precisión y frescura por tiempo de CPU y ancho de banda.",
+          "El ancho de banda se diseña, no se descubre: cuantiza a la precisión que el juego necesita, empaqueta bits, envía solo lo que cambió desde el último snapshot confirmado y recuerda el encabezado de 28 bytes de cada paquete."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Testing only on localhost or a LAN, where the round trip is under a millisecond, and discovering latency, jitter and loss after launch.",
+          "Sending game state over a reliable ordered stream (TCP or a WebSocket) and then fighting the stalls caused by head-of-line blocking.",
+          "Tying the server simulation to frame time or to the arrival of packets instead of a fixed tick, so the game runs differently on a slow or busy machine.",
+          "Sending full-precision floats or JSON for every entity every tick, so the bandwidth grows with players times entities times tick rate until the connection saturates."
+        ],
+        "es": [
+          "Probar solo en localhost o en una LAN, donde la ida y vuelta tarda menos de un milisegundo, y descubrir la latencia, el jitter y la pérdida después del lanzamiento.",
+          "Enviar el estado del juego por un flujo confiable y ordenado (TCP o un WebSocket) y luego pelear contra los congelamientos que causa el bloqueo de cabeza de línea.",
+          "Atar la simulación del servidor al tiempo de cuadro o a la llegada de paquetes en lugar de a un tick fijo, de modo que el juego corre distinto en una máquina lenta u ocupada.",
+          "Enviar floats de precisión completa o JSON para cada entidad en cada tick, con lo que el ancho de banda crece con jugadores por entidades por tasa de ticks hasta saturar la conexión."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the main example raise client B's link to 150 ms and predict how long B's own move takes to appear before running it.",
+          "Core: in the measurement example add a fourth link (satellite: 300 ms, jitter 30, 1% loss) and report its numbers; which ones change most?",
+          "Core: give the snapshot encoder a 6-bit health field instead of 7 (health in steps of 2) and recompute the bytes for quantised and delta encodings.",
+          "Stretch: implement real acks for the reliable events over UDP: the client acknowledges the highest packet it received, and the sender drops an event once a packet that carried it is acknowledged."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo principal sube el enlace del cliente B a 150 ms y predice cuánto tarda en aparecer el movimiento propio de B antes de ejecutarlo.",
+          "Núcleo: en el ejemplo de medición agrega un cuarto enlace (satelital: 300 ms, jitter 30, 1% de pérdida) y reporta sus números; ¿cuáles cambian más?",
+          "Núcleo: dale al codificador de snapshots un campo de salud de 6 bits en lugar de 7 (salud en pasos de 2) y recalcula los bytes de las codificaciones cuantizada y delta.",
+          "Desafío: implementa confirmaciones reales para los eventos confiables sobre UDP: el cliente confirma el paquete más alto que recibió y el emisor descarta un evento cuando se confirma un paquete que lo llevaba."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In the main example, why does player B see their own key press 183 ms later while player A sees theirs after 83 ms, even though both run the same code?",
+          "Why does the client-server topology have a worse one-way latency than the mesh (70.5 ms against 65.5 ms) and still get chosen for competitive games?",
+          "Over TCP the worst state age is 295 ms but over UDP it is 140 ms with the same lost packets. Where do the extra 155 ms come from?",
+          "The delta snapshot is 32 bytes and the full quantised one 92. Why can the server only send the delta when it knows which snapshot the client acknowledged?"
+        ],
+        "es": [
+          "En el ejemplo principal, ¿por qué el jugador B ve su propia tecla 183 ms después mientras que el jugador A ve la suya a los 83 ms, si ambos ejecutan el mismo código?",
+          "¿Por qué la topología cliente-servidor tiene peor latencia de ida que la malla (70.5 ms frente a 65.5 ms) y aun así se elige para los juegos competitivos?",
+          "Por TCP la peor antigüedad del estado es de 295 ms, pero por UDP es de 140 ms con los mismos paquetes perdidos. ¿De dónde salen los 155 ms extra?",
+          "El snapshot delta pesa 32 bytes y el cuantizado completo 92. ¿Por qué el servidor solo puede enviar el delta cuando sabe qué snapshot confirmó el cliente?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Latency, Jitter and Loss",
+            "es": "Latencia, jitter y pérdida"
+          },
+          "definition": {
+            "en": "The three ways a network hurts a game. Latency is the time a packet takes (usually reported as the round-trip time, RTT); jitter is how much that time varies from packet to packet; loss is the share of packets that never arrive. Reordering, when a later packet overtakes an earlier one, comes with high jitter. Report percentiles, not only averages.",
+            "es": "Las tres maneras en que una red daña un juego. La latencia es el tiempo que tarda un paquete (normalmente se reporta como tiempo de ida y vuelta, RTT); el jitter es cuánto varía ese tiempo de un paquete a otro; la pérdida es la proporción de paquetes que nunca llegan. El desorden, cuando un paquete posterior adelanta a uno anterior, viene con un jitter alto. Reporta percentiles, no solo promedios."
+          }
+        },
+        {
+          "term": {
+            "en": "Network Architectures",
+            "es": "Arquitecturas de red"
+          },
+          "definition": {
+            "en": "How the machines in a match are connected and who decides what is true. In a peer-to-peer mesh every player sends to every other player; in client-server everyone talks to one server, which is usually authoritative (it runs the simulation and clients send inputs); a relay forwards packets between peers without deciding anything, which helps with NAT but not with cheating.",
+            "es": "Cómo se conectan las máquinas de una partida y quién decide qué es verdad. En una malla entre pares cada jugador envía a todos los demás; en cliente-servidor todos hablan con un servidor, que normalmente es autoritativo (ejecuta la simulación y los clientes envían entradas); un relé reenvía paquetes entre pares sin decidir nada, lo que ayuda con NAT pero no con las trampas."
+          }
+        },
+        {
+          "term": {
+            "en": "Transport: UDP, TCP and Reliability",
+            "es": "Transporte: UDP, TCP y confiabilidad"
+          },
+          "definition": {
+            "en": "UDP sends independent datagrams with no ordering or retransmission; TCP provides a reliable ordered byte stream, so one loss delays all later data (head-of-line blocking). Fast games send state over UDP and build a thin layer on top: sequence numbers to drop stale packets, acks, and resends or redundancy only for messages that must arrive. In browsers, WebSockets run over TCP while WebRTC data channels can be unreliable and unordered.",
+            "es": "UDP envía datagramas independientes sin orden ni retransmisión; TCP ofrece un flujo de bytes confiable y ordenado, así que una pérdida retrasa todos los datos siguientes (bloqueo de cabeza de línea). Los juegos rápidos envían el estado por UDP y construyen una capa delgada encima: números de secuencia para descartar paquetes viejos, confirmaciones, y reenvíos o redundancia solo para los mensajes que deben llegar. En los navegadores, los WebSockets van sobre TCP, mientras que los canales de datos de WebRTC pueden ser no confiables y sin orden."
+          }
+        },
+        {
+          "term": {
+            "en": "Ticks, Snapshots and the Server Loop",
+            "es": "Ticks, snapshots y el ciclo del servidor"
+          },
+          "definition": {
+            "en": "A game server advances the world in fixed steps called ticks (for example 20, 30, 60 or 128 per second). Each tick it applies the inputs that arrived, simulates one step and sends each client a snapshot of the state it needs. An accumulator turns irregular wake-ups into whole ticks. Tick rate is independent of each client's frame rate and trades accuracy and freshness against CPU and bandwidth.",
+            "es": "Un servidor de juego avanza el mundo en pasos fijos llamados ticks (por ejemplo 20, 30, 60 o 128 por segundo). En cada tick aplica las entradas que llegaron, simula un paso y le envía a cada cliente un snapshot del estado que necesita. Un acumulador convierte los despertares irregulares en ticks completos. La tasa de ticks es independiente de la tasa de cuadros de cada cliente e intercambia precisión y frescura por CPU y ancho de banda."
+          }
+        },
+        {
+          "term": {
+            "en": "Serialisation and Bandwidth",
+            "es": "Serialización y ancho de banda"
+          },
+          "definition": {
+            "en": "Turning game state into bytes and back. Games avoid text formats on the hot path: they quantise values to the precision gameplay needs (a position to 1/16 unit, an angle to 256 steps), write them with a bit packer, and delta-compress against a snapshot the client has acknowledged, so unchanged entities cost one bit. Every UDP packet also pays about 28 bytes of IP and UDP headers.",
+            "es": "Convertir el estado del juego en bytes y de vuelta. Los juegos evitan los formatos de texto en el camino crítico: cuantizan los valores a la precisión que necesita la jugabilidad (una posición a 1/16 de unidad, un ángulo a 256 pasos), los escriben con un empaquetador de bits y comprimen con deltas respecto de un snapshot que el cliente confirmó, así que una entidad sin cambios cuesta un bit. Cada paquete UDP además paga unos 28 bytes de encabezados IP y UDP."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Valve Developer Community: Source Multiplayer Networking",
+            "es": "Valve Developer Community: Source Multiplayer Networking (en inglés)"
+          },
+          "url": "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+        },
+        {
+          "label": {
+            "en": "Glenn Fiedler: UDP vs. TCP",
+            "es": "Glenn Fiedler: UDP vs. TCP (en inglés)"
+          },
+          "url": "https://gafferongames.com/post/udp_vs_tcp/"
+        },
+        {
+          "label": {
+            "en": "Glenn Fiedler: Reading and Writing Packets",
+            "es": "Glenn Fiedler: Reading and Writing Packets (en inglés)"
+          },
+          "url": "https://gafferongames.com/post/reading_and_writing_packets/"
+        },
+        {
+          "label": {
+            "en": "Glenn Fiedler: Snapshot Compression",
+            "es": "Glenn Fiedler: Snapshot Compression (en inglés)"
+          },
+          "url": "https://gafferongames.com/post/snapshot_compression/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Two links both average 60 ms round trip. Link X has a jitter of 2 ms, link Y of 40 ms. Which is worse for a fast action game, and why?",
+            "es": "Dos enlaces promedian 60 ms de ida y vuelta. El enlace X tiene un jitter de 2 ms y el Y de 40 ms. ¿Cuál es peor para un juego de acción rápido, y por qué?"
+          },
+          "options": {
+            "en": [
+              "Y: packets arrive irregularly, so buffers must be deeper and updates arrive out of order",
+              "X: low jitter means packets bunch up",
+              "Neither: only the average matters",
+              "Y, but only because it must also lose more packets"
+            ],
+            "es": [
+              "Y: los paquetes llegan de forma irregular, así que los búferes deben ser más profundos y las actualizaciones llegan desordenadas",
+              "X: un jitter bajo significa que los paquetes se amontonan",
+              "Ninguno: solo importa el promedio",
+              "Y, pero solo porque también debe perder más paquetes"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "High jitter means some packets are much later than the average and later ones can overtake earlier ones. In the measurement example the mobile link reorders 36 pongs and 14 one-way trips exceed 100 ms. Jitter and loss are separate properties.",
+            "es": "Un jitter alto significa que algunos paquetes llegan mucho después del promedio y que los posteriores pueden adelantar a los anteriores. En el ejemplo de medición el enlace móvil desordena 36 respuestas y 14 viajes de ida superan los 100 ms. El jitter y la pérdida son propiedades distintas."
+          }
+        },
+        {
+          "question": {
+            "en": "What does it mean for a server to be authoritative?",
+            "es": "¿Qué significa que un servidor sea autoritativo?"
+          },
+          "options": {
+            "en": [
+              "It runs the simulation and decides the true game state; clients send inputs and display results",
+              "It forwards packets between players without reading them",
+              "It stores player accounts and passwords",
+              "It is the machine with the lowest ping"
+            ],
+            "es": [
+              "Ejecuta la simulación y decide el estado verdadero del juego; los clientes envían entradas y muestran resultados",
+              "Reenvía paquetes entre jugadores sin leerlos",
+              "Guarda las cuentas y contraseñas de los jugadores",
+              "Es la máquina con el menor ping"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Authority is about who decides. Because the server simulates, it can refuse impossible claims such as a hit from 204 units with an 80-unit weapon. A relay forwards packets but decides nothing.",
+            "es": "La autoridad tiene que ver con quién decide. Como el servidor simula, puede rechazar afirmaciones imposibles, como un impacto desde 204 unidades con un arma de 80 unidades de alcance. Un relé reenvía paquetes pero no decide nada."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do most fast-paced games send position updates over UDP rather than TCP?",
+            "es": "¿Por qué la mayoría de los juegos rápidos envían las actualizaciones de posición por UDP y no por TCP?"
+          },
+          "options": {
+            "en": [
+              "A newer update makes an older lost one useless, and TCP would stall everything until the lost one is resent",
+              "UDP packets travel faster through the network cables",
+              "TCP cannot carry binary data",
+              "UDP guarantees delivery with less overhead"
+            ],
+            "es": [
+              "Una actualización más nueva vuelve inútil a una vieja que se perdió, y TCP congelaría todo hasta reenviar la perdida",
+              "Los paquetes UDP viajan más rápido por los cables de la red",
+              "TCP no puede transportar datos binarios",
+              "UDP garantiza la entrega con menos sobrecarga"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Both use the same wires; the difference is ordering and retransmission. In the head-of-line example TCP holds 12 good updates behind 3 lost ones and the worst state age reaches 295 ms, against 140 ms over UDP.",
+            "es": "Ambos usan los mismos cables; la diferencia está en el orden y la retransmisión. En el ejemplo de bloqueo de cabeza de línea TCP retiene 12 actualizaciones buenas detrás de 3 perdidas y la peor antigüedad del estado llega a 295 ms, contra 140 ms por UDP."
+          }
+        },
+        {
+          "question": {
+            "en": "A server ticks at 20 Hz and a client renders at 144 fps. What is true?",
+            "es": "Un servidor corre a 20 Hz y un cliente dibuja a 144 fps. ¿Qué es cierto?"
+          },
+          "options": {
+            "en": [
+              "The client draws about 7 frames per server tick, so it must interpolate or predict to look smooth",
+              "The server must raise its tick rate to 144 Hz",
+              "The client will only render 20 frames per second",
+              "The client runs the game 7 times faster than the server"
+            ],
+            "es": [
+              "El cliente dibuja unos 7 cuadros por tick del servidor, así que debe interpolar o predecir para verse fluido",
+              "El servidor debe subir su tasa de ticks a 144 Hz",
+              "El cliente solo dibujará 20 cuadros por segundo",
+              "El cliente ejecuta el juego 7 veces más rápido que el servidor"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Tick rate and frame rate are independent. The client keeps rendering at its own rate and fills the gaps between snapshots, which is the subject of the next module.",
+            "es": "La tasa de ticks y la tasa de cuadros son independientes. El cliente sigue dibujando a su propio ritmo y llena los huecos entre snapshots, que es el tema del próximo módulo."
+          }
+        },
+        {
+          "question": {
+            "en": "In the tick-rate example, why does the 10 Hz server see none of the puck's 3 sensor crossings?",
+            "es": "En el ejemplo de tasa de ticks, ¿por qué el servidor a 10 Hz no ve ninguno de los 3 cruces del disco por el sensor?"
+          },
+          "options": {
+            "en": [
+              "The puck moves 24 units per tick and jumps over a 6-unit sensor between samples",
+              "The sensor only works at 60 Hz",
+              "Packets from the puck were lost",
+              "The accumulator skipped ticks"
+            ],
+            "es": [
+              "El disco se mueve 24 unidades por tick y salta por encima de un sensor de 6 unidades entre muestras",
+              "El sensor solo funciona a 60 Hz",
+              "Se perdieron paquetes del disco",
+              "El acumulador se saltó ticks"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A naive overlap test only checks positions at ticks, so a fast object tunnels through thin objects when its step is larger than the object. Higher tick rates or swept tests (checking the segment between ticks) fix it.",
+            "es": "Una prueba ingenua de superposición solo revisa las posiciones en los ticks, así que un objeto rápido atraviesa objetos delgados cuando su paso es mayor que el objeto. Una tasa de ticks más alta o pruebas de barrido (revisar el segmento entre ticks) lo solucionan."
+          }
+        },
+        {
+          "question": {
+            "en": "A position in a 1024-unit world is quantised to 1/16 unit. How many bits does each coordinate need?",
+            "es": "Una posición en un mundo de 1024 unidades se cuantiza a 1/16 de unidad. ¿Cuántos bits necesita cada coordenada?"
+          },
+          "options": {
+            "en": [
+              "14",
+              "10",
+              "16",
+              "32"
+            ],
+            "es": [
+              "14",
+              "10",
+              "16",
+              "32"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "1024 x 16 = 16384 distinct values = 2^14, so 14 bits, with a maximum rounding error of 1/32 unit. A float32 would spend 32 bits on precision the game does not use.",
+            "es": "1024 x 16 = 16384 valores distintos = 2^14, así que 14 bits, con un error de redondeo máximo de 1/32 de unidad. Un float32 gastaría 32 bits en una precisión que el juego no usa."
+          }
+        }
+      ]
+    },
+    "mp-lag": {
+      "minutes": 125,
+      "prerequisites": [
+        "mp-foundations"
+      ],
+      "whyItMatters": {
+        "en": "In the previous module every screen simply drew the newest snapshot, and you measured the cost: player B waited 183 ms to see their own key press, remote players moved in jerky 20 Hz steps, and nothing about the network can be made faster. Every successful online action game hides this delay with the same handful of tricks. Your own character moves the moment you press a key because your machine predicts what the server will do; when the server disagrees, your machine quietly rewinds and replays. Other players are drawn a little in the past, smoothly, from a buffer of snapshots. And when you shoot what you see, the server rewinds time to check. Each trick trades one artefact for another (corrections, delay, dying behind a wall), so you need to know exactly what each one costs. This module builds all of them on the same simulated network and finishes with a small duel that uses every one.",
+        "es": "En el módulo anterior cada pantalla simplemente dibujaba el snapshot más nuevo, y mediste el costo: el jugador B esperó 183 ms para ver su propia tecla, los jugadores remotos se movían a saltos de 20 Hz, y nada de la red se puede acelerar. Todos los juegos de acción en línea exitosos esconden ese retraso con el mismo puñado de trucos. Tu personaje se mueve en el momento en que presionas una tecla porque tu máquina predice lo que hará el servidor; cuando el servidor no está de acuerdo, tu máquina retrocede y reproduce en silencio. A los otros jugadores se los dibuja un poco en el pasado, con suavidad, a partir de un búfer de snapshots. Y cuando disparas a lo que ves, el servidor rebobina el tiempo para comprobarlo. Cada truco cambia un defecto por otro (correcciones, retraso, morir detrás de una pared), así que necesitas saber exactamente cuánto cuesta cada uno. Este módulo los construye todos sobre la misma red simulada y termina con un pequeño duelo que los usa todos."
+      },
+      "objectives": {
+        "en": [
+          "Implement client-side prediction by running the shared movement code on local inputs before the server answers.",
+          "Reconcile with the server by resetting to the acknowledged state, replaying pending inputs and smoothing the visible error.",
+          "Interpolate remote entities from a snapshot buffer at a chosen delay, and size the buffer against jitter and loss.",
+          "Explain server-side lag compensation, rewind a hit check to the shooter's render time and cap how far the server will rewind.",
+          "Compare extrapolation with interpolation and use dead reckoning thresholds to trade bandwidth against error."
+        ],
+        "es": [
+          "Implementar la predicción del lado del cliente ejecutando el código de movimiento compartido sobre las entradas locales antes de que responda el servidor.",
+          "Reconciliar con el servidor volviendo al estado confirmado, reproduciendo las entradas pendientes y suavizando el error visible.",
+          "Interpolar entidades remotas desde un búfer de snapshots con un retraso elegido, y dimensionar el búfer según el jitter y la pérdida.",
+          "Explicar la compensación de lag en el servidor, rebobinar una comprobación de impacto al tiempo de dibujo de quien dispara y limitar cuánto rebobina el servidor.",
+          "Comparar la extrapolación con la interpolación y usar umbrales de navegación por estima para intercambiar ancho de banda por error."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Run an authoritative server loop with sequence-numbered inputs and snapshots on a simulated network (Multiplayer Game Networking: Networking for Games)",
+          "Interpolate linearly between two values and move an object with velocity and acceleration (Game Development: Physics)"
+        ],
+        "es": [
+          "Ejecutar el ciclo de un servidor autoritativo con entradas numeradas y snapshots sobre una red simulada (Redes para juegos multijugador: Redes para videojuegos)",
+          "Interpolar linealmente entre dos valores y mover un objeto con velocidad y aceleración (Desarrollo de videojuegos: Física)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Prediction runs the same deterministic movement code on the client as on the server, so your own character responds in the same frame as the key press instead of a round trip later.",
+          "Reconciliation keeps a list of inputs the server has not acknowledged; on each snapshot it resets to the server state and replays them, so only genuine mispredictions cause corrections, which can then be smoothed.",
+          "Interpolation draws remote entities a fixed delay in the past, between two received snapshots; the delay must cover the tick interval plus jitter and an occasional lost packet, or the buffer runs dry.",
+          "Lag compensation keeps a short history of positions so the server can check a shot against what the shooter saw; it favours the shooter, so victims sometimes die after reaching cover, and the rewind must be capped.",
+          "Extrapolation guesses the present from position and velocity and is wrong at every turn and stop; dead reckoning on the sender only transmits when that shared guess drifts past a threshold."
+        ],
+        "es": [
+          "La predicción ejecuta en el cliente el mismo código de movimiento determinista que en el servidor, así que tu personaje responde en el mismo cuadro en que presionas la tecla y no una ida y vuelta después.",
+          "La reconciliación guarda una lista de entradas que el servidor aún no confirmó; con cada snapshot vuelve al estado del servidor y las reproduce, así que solo los errores reales de predicción causan correcciones, que luego se pueden suavizar.",
+          "La interpolación dibuja las entidades remotas con un retraso fijo en el pasado, entre dos snapshots recibidos; el retraso debe cubrir el intervalo entre ticks más el jitter y algún paquete perdido, o el búfer se vacía.",
+          "La compensación de lag guarda un historial corto de posiciones para que el servidor compruebe un disparo contra lo que vio quien disparó; favorece al que dispara, así que a veces la víctima muere después de llegar a cubierto, y el rebobinado debe tener un límite.",
+          "La extrapolación adivina el presente a partir de la posición y la velocidad y se equivoca en cada giro y en cada parada; la navegación por estima en el emisor solo transmite cuando esa estimación compartida se aleja más de un umbral."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Snapping the predicted player to each snapshot without replaying pending inputs, which drags them back by a round trip every tick and causes constant rubber-banding.",
+          "Using different movement code (or a different timestep) on client and server, so every prediction is slightly wrong and corrections never stop.",
+          "Interpolating with a delay shorter than the snapshot interval plus jitter, so the buffer runs dry and remote players freeze and jump.",
+          "Rewinding without a limit, so a player with a 500 ms ping can hit targets that left their position half a second ago; cap the rewind and let high-ping players lead their shots."
+        ],
+        "es": [
+          "Ajustar al jugador predicho a cada snapshot sin reproducir las entradas pendientes, lo que lo arrastra hacia atrás una ida y vuelta en cada tick y provoca un efecto de goma constante.",
+          "Usar código de movimiento distinto (o un paso de tiempo distinto) en el cliente y en el servidor, de modo que cada predicción está un poco mal y las correcciones nunca terminan.",
+          "Interpolar con un retraso menor que el intervalo entre snapshots más el jitter, con lo que el búfer se vacía y los jugadores remotos se congelan y saltan.",
+          "Rebobinar sin límite, de modo que un jugador con 500 ms de ping puede acertar a objetivos que se fueron de esa posición hace medio segundo; limita el rebobinado y deja que los jugadores con ping alto se adelanten al disparar."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the prediction example change the round trip to 300 ms and predict both \"starts moving\" numbers before running it.",
+          "Core: in the reconciliation example make the glue cover x 60 to 130 and explain why the reconcile row now shows more corrections.",
+          "Core: add a 150 ms interpolation buffer to the interpolation example and find the smallest buffer with zero empty frames for this link.",
+          "Stretch: in the duel, add a second shot by B at A and print both rewinds; which player gains more from lag compensation and why?"
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de predicción cambia la ida y vuelta a 300 ms y predice los dos valores de \"starts moving\" antes de ejecutarlo.",
+          "Núcleo: en el ejemplo de reconciliación haz que el pegamento cubra de x 60 a 130 y explica por qué la fila de reconcile ahora muestra más correcciones.",
+          "Núcleo: agrega un búfer de interpolación de 150 ms al ejemplo de interpolación y encuentra el búfer más pequeño sin cuadros vacíos para este enlace.",
+          "Desafío: en el duelo agrega un segundo disparo de B hacia A e imprime ambos rebobinados; ¿qué jugador gana más con la compensación de lag y por qué?"
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In the prediction example the predicting client runs up to 11.7 units ahead of the server. Why is that not an error?",
+          "Why does the snap strategy produce 17 corrections even before any glue appears, while reconcile produces only one?",
+          "The 100 ms buffer has no uneven frames but draws the remote player 17.7 units behind; the newest-snapshot mode is only 8.9 behind. Why do games still choose the buffer?",
+          "Two of A's shots hit B after B was already behind cover on the server. Is this a bug, and what would removing lag compensation cost?"
+        ],
+        "es": [
+          "En el ejemplo de predicción el cliente que predice va hasta 11.7 unidades por delante del servidor. ¿Por qué eso no es un error?",
+          "¿Por qué la estrategia snap produce 17 correcciones incluso antes de que aparezca el pegamento, mientras que reconcile produce solo una?",
+          "El búfer de 100 ms no tiene cuadros irregulares pero dibuja al jugador remoto 17.7 unidades atrás; el modo del snapshot más nuevo solo va 8.9 atrás. ¿Por qué los juegos igual eligen el búfer?",
+          "Dos de los disparos de A le dan a B cuando B ya estaba a cubierto en el servidor. ¿Es un error, y qué costaría quitar la compensación de lag?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Client-Side Prediction",
+            "es": "Predicción del lado del cliente"
+          },
+          "definition": {
+            "en": "Running the player's own inputs through the same movement code the server uses, immediately on the client, instead of waiting for the server's answer. The client shows where the server will put the player once the input arrives, so controls feel instant. It only works for things the client can simulate deterministically; other players and server-only events are not predicted this way.",
+            "es": "Ejecutar las entradas del propio jugador con el mismo código de movimiento que usa el servidor, de inmediato en el cliente, en lugar de esperar la respuesta del servidor. El cliente muestra dónde pondrá el servidor al jugador cuando llegue la entrada, así que los controles se sienten instantáneos. Solo funciona para lo que el cliente puede simular de forma determinista; los otros jugadores y los eventos que solo conoce el servidor no se predicen así."
+          }
+        },
+        {
+          "term": {
+            "en": "Server Reconciliation",
+            "es": "Reconciliación con el servidor"
+          },
+          "definition": {
+            "en": "Correcting a prediction without losing responsiveness. The client numbers its inputs and keeps those the server has not acknowledged. When a snapshot arrives with the last processed sequence number, the client resets to the server's state, drops acknowledged inputs and replays the rest. Any remaining difference is a real misprediction, often hidden by blending the visual position over a few frames.",
+            "es": "Corregir una predicción sin perder capacidad de respuesta. El cliente numera sus entradas y guarda las que el servidor no confirmó. Cuando llega un snapshot con el último número de secuencia procesado, el cliente vuelve al estado del servidor, descarta las entradas confirmadas y reproduce las demás. Cualquier diferencia que quede es un error real de predicción, que suele esconderse mezclando la posición visual durante algunos cuadros."
+          }
+        },
+        {
+          "term": {
+            "en": "Entity Interpolation",
+            "es": "Interpolación de entidades"
+          },
+          "definition": {
+            "en": "Drawing other players a fixed delay in the past (commonly 100 ms, or two snapshot intervals) by blending between the two buffered snapshots that surround that render time. Motion is smooth even with jitter and an occasional lost packet, at the cost of showing remote players slightly late. If no newer snapshot has arrived, the buffer has run dry and the client must hold or extrapolate.",
+            "es": "Dibujar a los otros jugadores con un retraso fijo en el pasado (normalmente 100 ms, o dos intervalos de snapshot) mezclando los dos snapshots guardados que rodean ese tiempo de dibujo. El movimiento es fluido incluso con jitter y algún paquete perdido, a costa de mostrar a los jugadores remotos un poco tarde. Si no llegó ningún snapshot más nuevo, el búfer se vació y el cliente debe mantener la posición o extrapolar."
+          }
+        },
+        {
+          "term": {
+            "en": "Lag Compensation",
+            "es": "Compensación de lag"
+          },
+          "definition": {
+            "en": "Server-side rewinding for hit detection. The server keeps a short history of every hitbox; when a shot arrives it moves targets back to where the shooter saw them (their latency plus their interpolation delay), checks the hit, and restores them. It lets players aim at what is on their screen, but favours the shooter, so it is capped at a maximum rewind (often 200 to 250 ms).",
+            "es": "Rebobinado en el servidor para detectar impactos. El servidor guarda un historial corto de cada caja de impacto; cuando llega un disparo, mueve los objetivos a donde los vio quien disparó (su latencia más su retraso de interpolación), comprueba el impacto y los devuelve a su lugar. Permite apuntar a lo que hay en pantalla, pero favorece al que dispara, así que se limita a un rebobinado máximo (a menudo de 200 a 250 ms)."
+          }
+        },
+        {
+          "term": {
+            "en": "Extrapolation and Dead Reckoning",
+            "es": "Extrapolación y navegación por estima"
+          },
+          "definition": {
+            "en": "Extrapolation draws a remote entity at its last known position plus velocity times the time since, guessing the present instead of showing the past; it overshoots at every stop and turn. Dead reckoning also runs on the sender: the owner simulates the receivers' guess and only sends an update when the true state differs from it by more than a threshold, which saves bandwidth for vehicles and slow objects.",
+            "es": "La extrapolación dibuja una entidad remota en su última posición conocida más la velocidad por el tiempo transcurrido, adivinando el presente en lugar de mostrar el pasado; se pasa de largo en cada parada y cada giro. La navegación por estima también corre en el emisor: el dueño simula la estimación de los receptores y solo envía una actualización cuando el estado real se aleja de ella más que un umbral, lo que ahorra ancho de banda para vehículos y objetos lentos."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Gabriel Gambetta: Client-Side Prediction and Server Reconciliation",
+            "es": "Gabriel Gambetta: predicción en el cliente y reconciliación con el servidor (en inglés)"
+          },
+          "url": "https://www.gabrielgambetta.com/client-side-prediction-server-reconciliation.html"
+        },
+        {
+          "label": {
+            "en": "Gabriel Gambetta: Entity Interpolation",
+            "es": "Gabriel Gambetta: interpolación de entidades (en inglés)"
+          },
+          "url": "https://www.gabrielgambetta.com/entity-interpolation.html"
+        },
+        {
+          "label": {
+            "en": "Gabriel Gambetta: Lag Compensation",
+            "es": "Gabriel Gambetta: compensación de lag (en inglés)"
+          },
+          "url": "https://www.gabrielgambetta.com/lag-compensation.html"
+        },
+        {
+          "label": {
+            "en": "Valve Developer Community: Lag Compensation",
+            "es": "Valve Developer Community: Lag Compensation (en inglés)"
+          },
+          "url": "https://developer.valvesoftware.com/wiki/Lag_Compensation"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What must be true for client-side prediction to work without constant corrections?",
+            "es": "¿Qué debe cumplirse para que la predicción del lado del cliente funcione sin correcciones constantes?"
+          },
+          "options": {
+            "en": [
+              "Client and server run the same deterministic movement code on the same inputs",
+              "The client must have a lower ping than the server",
+              "The server must send snapshots every frame",
+              "The client must ignore all snapshots for its own player"
+            ],
+            "es": [
+              "El cliente y el servidor ejecutan el mismo código de movimiento determinista sobre las mismas entradas",
+              "El cliente debe tener menos ping que el servidor",
+              "El servidor debe enviar snapshots en cada cuadro",
+              "El cliente debe ignorar todos los snapshots de su propio jugador"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Prediction is a guess at what the server will compute. If both sides share the movement function and timestep, the guess is exact, as in the prediction example where both end at 120.0.",
+            "es": "La predicción es una apuesta sobre lo que calculará el servidor. Si ambos lados comparten la función de movimiento y el paso de tiempo, la apuesta es exacta, como en el ejemplo de predicción donde ambos terminan en 120.0."
+          }
+        },
+        {
+          "question": {
+            "en": "A snapshot says \"last input processed: 40\" and the client has pending inputs 38 to 49. What does reconciliation do?",
+            "es": "Un snapshot dice \"última entrada procesada: 40\" y el cliente tiene entradas pendientes de la 38 a la 49. ¿Qué hace la reconciliación?"
+          },
+          "options": {
+            "en": [
+              "Drops 38 to 40, sets the state to the snapshot, replays 41 to 49",
+              "Replays 38 to 49 on top of the snapshot",
+              "Ignores the snapshot because the client is ahead",
+              "Sets the state to the snapshot and drops all pending inputs"
+            ],
+            "es": [
+              "Descarta de la 38 a la 40, toma el estado del snapshot y reproduce de la 41 a la 49",
+              "Reproduce de la 38 a la 49 sobre el snapshot",
+              "Ignora el snapshot porque el cliente va adelante",
+              "Toma el estado del snapshot y descarta todas las entradas pendientes"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The snapshot already includes inputs up to 40, so replaying them would apply them twice. Inputs 41 to 49 are still in flight and must be replayed to get back to the present.",
+            "es": "El snapshot ya incluye las entradas hasta la 40, así que reproducirlas las aplicaría dos veces. Las entradas de la 41 a la 49 siguen en camino y hay que reproducirlas para volver al presente."
+          }
+        },
+        {
+          "question": {
+            "en": "Snapshots arrive at 20 Hz with up to 20 ms of jitter and occasional loss. Which interpolation delay is the most sensible starting point?",
+            "es": "Los snapshots llegan a 20 Hz con hasta 20 ms de jitter y alguna pérdida. ¿Qué retraso de interpolación es el punto de partida más razonable?"
+          },
+          "options": {
+            "en": [
+              "About 100 ms: two snapshot intervals, so one lost packet still leaves a snapshot to blend towards",
+              "10 ms, to keep remote players as fresh as possible",
+              "Exactly 50 ms, one snapshot interval",
+              "1 second, to be safe"
+            ],
+            "es": [
+              "Unos 100 ms: dos intervalos de snapshot, para que con un paquete perdido igual quede un snapshot hacia el cual mezclar",
+              "10 ms, para que los jugadores remotos estén lo más frescos posible",
+              "Exactamente 50 ms, un intervalo de snapshot",
+              "1 segundo, por las dudas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With 50 ms the buffer ran dry in 45 frames in the example; with 100 ms never. A full second would be smooth but would make every remote player a second late, and lag compensation would need a huge rewind.",
+            "es": "Con 50 ms el búfer se vació en 45 cuadros en el ejemplo; con 100 ms nunca. Un segundo entero sería fluido, pero haría que cada jugador remoto llegue un segundo tarde, y la compensación de lag necesitaría un rebobinado enorme."
+          }
+        },
+        {
+          "question": {
+            "en": "With lag compensation, how far back does the server rewind for a shot from a player with a 120 ms round trip and a 100 ms interpolation delay?",
+            "es": "Con compensación de lag, ¿cuánto rebobina el servidor para un disparo de un jugador con 120 ms de ida y vuelta y 100 ms de retraso de interpolación?"
+          },
+          "options": {
+            "en": [
+              "About 220 ms: the round trip plus the interpolation delay",
+              "60 ms: half the round trip",
+              "100 ms: only the interpolation delay",
+              "It does not rewind; it checks the current positions"
+            ],
+            "es": [
+              "Unos 220 ms: la ida y vuelta más el retraso de interpolación",
+              "60 ms: la mitad de la ida y vuelta",
+              "100 ms: solo el retraso de interpolación",
+              "No rebobina; comprueba las posiciones actuales"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The shooter saw a snapshot that was 60 ms old when it arrived, drawn 100 ms in the past, and the shot takes another 60 ms to reach the server: 60 + 100 + 60 = 220 ms, which is what the example prints.",
+            "es": "Quien dispara vio un snapshot que tenía 60 ms al llegar, dibujado 100 ms en el pasado, y el disparo tarda otros 60 ms en llegar al servidor: 60 + 100 + 60 = 220 ms, que es lo que imprime el ejemplo."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does extrapolation draw the hovercraft 8.4 units past the point where it stopped?",
+            "es": "¿Por qué la extrapolación dibuja al aerodeslizador 8.4 unidades más allá del punto donde se detuvo?"
+          },
+          "options": {
+            "en": [
+              "It keeps applying the last known velocity until a snapshot announcing the stop arrives",
+              "The snapshots were quantised too coarsely",
+              "Interpolation added an extra delay",
+              "The server simulated the stop late"
+            ],
+            "es": [
+              "Sigue aplicando la última velocidad conocida hasta que llega un snapshot que anuncia la parada",
+              "Los snapshots se cuantizaron demasiado gruesos",
+              "La interpolación agregó un retraso extra",
+              "El servidor simuló la parada tarde"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Extrapolation assumes the future looks like the last snapshot. A stop, a turn or a collision is only learned a tick plus the latency later, so the guess overshoots and then has to be pulled back.",
+            "es": "La extrapolación supone que el futuro se parece al último snapshot. Una parada, un giro o un choque solo se conocen un tick más la latencia después, así que la estimación se pasa y después hay que traerla de vuelta."
+          }
+        },
+        {
+          "question": {
+            "en": "In dead reckoning on the sender, what does a larger threshold buy and cost?",
+            "es": "En la navegación por estima en el emisor, ¿qué se gana y qué se pierde con un umbral más grande?"
+          },
+          "options": {
+            "en": [
+              "Fewer messages, but receivers may be further from the true position",
+              "Lower latency, but more messages",
+              "More accurate positions, but more CPU",
+              "Nothing: the threshold only affects the server"
+            ],
+            "es": [
+              "Menos mensajes, pero los receptores pueden estar más lejos de la posición real",
+              "Menos latencia, pero más mensajes",
+              "Posiciones más precisas, pero más CPU",
+              "Nada: el umbral solo afecta al servidor"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "In the example a 1-unit threshold sends 11 messages, a 10-unit threshold only 6, against 31 at a fixed 10 Hz, and the guess can be up to the threshold away from the truth.",
+            "es": "En el ejemplo, un umbral de 1 unidad envía 11 mensajes y uno de 10 unidades solo 6, frente a 31 con 10 Hz fijos, y la estimación puede alejarse de la realidad hasta el umbral."
+          }
+        }
+      ]
+    },
+    "mp-sync": {
+      "minutes": 130,
+      "prerequisites": [
+        "mp-lag"
+      ],
+      "whyItMatters": {
+        "en": "The previous modules used one model: an authoritative server streaming snapshots. It is the right choice for a shooter, but an RTS with two thousand units cannot send every unit twenty times a second, a fighting game cannot afford 100 ms of interpolation, and a co-op physics game feels wrong if every kick waits for the server. Each genre settled on a different synchronisation model, and each one has a failure mode you must design for: lockstep desyncs on a single different bit, rollback needs a simulation cheap enough to replay five frames in one, state sync drowns in bandwidth without interest management, client ownership needs rules for who wins a race, and all of them need clocks that agree. This module builds each model in miniature, shows its failure on purpose, and ends with a lockstep match that detects a desync and repairs it, which is exactly what shipped RTS games do.",
+        "es": "Los módulos anteriores usaron un solo modelo: un servidor autoritativo que transmite snapshots. Es la opción correcta para un shooter, pero un juego de estrategia con dos mil unidades no puede enviar cada unidad veinte veces por segundo, un juego de peleas no puede darse el lujo de 100 ms de interpolación, y un juego cooperativo con física se siente mal si cada patada espera al servidor. Cada género se quedó con un modelo de sincronización distinto, y cada uno tiene un modo de falla para el que hay que diseñar: el lockstep se desincroniza por un solo bit distinto, el rollback necesita una simulación tan barata que se puedan repetir cinco cuadros en uno, la sincronización de estado se ahoga en ancho de banda sin gestión de interés, la propiedad en el cliente necesita reglas para decidir quién gana una carrera, y todos necesitan relojes que coincidan. Este módulo construye cada modelo en miniatura, muestra su falla a propósito y termina con una partida en lockstep que detecta una desincronización y la repara, que es exactamente lo que hacen los juegos de estrategia publicados."
+      },
+      "objectives": {
+        "en": [
+          "Build a deterministic lockstep simulation, choose an input delay, and detect desyncs with state checksums.",
+          "Explain and avoid determinism pitfalls: floating-point summation order, iteration order and shared random number generators.",
+          "Implement GGPO-style rollback: save states, predict remote inputs, roll back and resimulate when a misprediction arrives.",
+          "Reduce state-sync bandwidth with areas of interest, a spatial grid and a priority accumulator under a byte budget.",
+          "Design object ownership with server-granted epochs, and estimate clock offset and round trip from NTP-style timestamps."
+        ],
+        "es": [
+          "Construir una simulación en lockstep determinista, elegir un retraso de entrada y detectar desincronizaciones con sumas de verificación del estado.",
+          "Explicar y evitar las trampas del determinismo: el orden de suma en punto flotante, el orden de iteración y los generadores aleatorios compartidos.",
+          "Implementar rollback al estilo GGPO: guardar estados, predecir entradas remotas, retroceder y volver a simular cuando llega una predicción equivocada.",
+          "Reducir el ancho de banda de la sincronización de estado con áreas de interés, una cuadrícula espacial y un acumulador de prioridad bajo un presupuesto de bytes.",
+          "Diseñar la propiedad de objetos con épocas otorgadas por el servidor, y estimar el desfase de reloj y la ida y vuelta a partir de marcas de tiempo al estilo NTP."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Predict, reconcile and interpolate on a simulated network (Multiplayer Game Networking: Hiding Latency)",
+          "Reason about clocks, timestamps and RPC round trips (Distributed Systems: Why Distributed Systems Are Hard)"
+        ],
+        "es": [
+          "Predecir, reconciliar e interpolar sobre una red simulada (Redes para juegos multijugador: Ocultar la latencia)",
+          "Razonar sobre relojes, marcas de tiempo e idas y vueltas de RPC (Sistemas distribuidos: Por qué los sistemas distribuidos son difíciles)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Lockstep sends only commands, so bandwidth does not grow with the number of units, but every peer must produce bit-identical states: integer or fixed-point maths, a fixed iteration order and a random generator used only by gameplay.",
+          "Checksums of the game state, compared every few turns, turn a silent desync into a detected one; the authority can then send a full state to resynchronise.",
+          "Rollback runs local inputs at once, predicts remote ones by repeating the last, and on a misprediction restores the saved state and resimulates; a little input delay makes rollbacks shorter and rarer.",
+          "State sync scales with interest management: send each client only what is relevant, found with a spatial grid, and spend a fixed byte budget by priority so near objects refresh more often.",
+          "Ownership lets the player who touches an object simulate it without lag; the server grants ownership with increasing epochs so a race has exactly one winner, and NTP-style sampling with the lowest round trip gives each client the server's clock."
+        ],
+        "es": [
+          "El lockstep solo envía comandos, así que el ancho de banda no crece con la cantidad de unidades, pero cada par debe producir estados idénticos bit a bit: aritmética entera o de punto fijo, un orden de iteración fijo y un generador aleatorio que solo usa la jugabilidad.",
+          "Las sumas de verificación del estado del juego, comparadas cada pocos turnos, convierten una desincronización silenciosa en una detectada; la autoridad puede entonces enviar el estado completo para resincronizar.",
+          "El rollback ejecuta las entradas locales de inmediato, predice las remotas repitiendo la última y, ante una predicción equivocada, restaura el estado guardado y vuelve a simular; un poco de retraso de entrada hace que los rollbacks sean más cortos y menos frecuentes.",
+          "La sincronización de estado escala con la gestión de interés: envía a cada cliente solo lo relevante, encontrado con una cuadrícula espacial, y gasta un presupuesto fijo de bytes por prioridad para que los objetos cercanos se actualicen más seguido.",
+          "La propiedad permite que el jugador que toca un objeto lo simule sin lag; el servidor otorga la propiedad con épocas crecientes para que una carrera tenga un solo ganador, y el muestreo al estilo NTP con la menor ida y vuelta le da a cada cliente el reloj del servidor."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using floating-point maths in a lockstep or rollback simulation and assuming two machines (or two loop orders) will round the same way.",
+          "Letting cosmetic code (particles, sounds, UI) draw from the same random generator as gameplay, so one peer's settings change every later random event.",
+          "Iterating a hash map or set whose order is not guaranteed in simulation code, so peers process units in different orders.",
+          "Estimating clock offset from a single sample or an average, instead of the sample with the lowest round trip, and jumping the game clock instead of slewing it gradually."
+        ],
+        "es": [
+          "Usar aritmética de punto flotante en una simulación de lockstep o rollback y suponer que dos máquinas (o dos órdenes de recorrido) redondearán igual.",
+          "Dejar que el código cosmético (partículas, sonidos, interfaz) saque números del mismo generador aleatorio que la jugabilidad, de modo que la configuración de un par cambia todos los eventos aleatorios posteriores.",
+          "Recorrer en el código de simulación un mapa o conjunto cuyo orden no está garantizado, de modo que los pares procesan las unidades en órdenes distintos.",
+          "Estimar el desfase de reloj con una sola muestra o con un promedio, en lugar de la muestra con menor ida y vuelta, y saltar el reloj del juego en lugar de ajustarlo gradualmente."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the lockstep example change the turn of the cosmetic random call from 20 to 45 and predict the first turn where checksums differ.",
+          "Core: in the rollback example give player B a 100 ms one-way link instead of 50 ms and report how the deepest rollback and the resimulated frames change.",
+          "Core: in the interest example raise the byte budget until near entities are refreshed every 2 ticks; what does that cost per client?",
+          "Stretch: in the main example compare checksums every turn instead of every 10 and resync the peer as soon as a mismatch is seen; how many turns of wrong state remain?"
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de lockstep cambia el turno de la llamada aleatoria cosmética de 20 a 45 y predice el primer turno en que las sumas de verificación difieren.",
+          "Núcleo: en el ejemplo de rollback dale al jugador B un enlace de 100 ms de ida en lugar de 50 ms y reporta cómo cambian el rollback más profundo y los cuadros resimulados.",
+          "Núcleo: en el ejemplo de interés sube el presupuesto de bytes hasta que las entidades cercanas se actualicen cada 2 ticks; ¿cuánto cuesta eso por cliente?",
+          "Desafío: en el ejemplo principal compara las sumas de verificación en cada turno en lugar de cada 10 y resincroniza al par en cuanto aparezca una diferencia; ¿cuántos turnos de estado incorrecto quedan?"
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "The float peers differ by only 2.91e-14 units after 60 turns. Why does lockstep treat that as a fatal desync?",
+          "Why does adding 2 frames of input delay reduce the deepest rollback from 5 frames to 3?",
+          "Why can interest management also act as a defence against wallhacks, while server-side validation cannot?",
+          "In the ownership example B's request is refused even though B kicked only 20 ms after A. What would go wrong without epochs?"
+        ],
+        "es": [
+          "Los pares con floats difieren en solo 2.91e-14 unidades después de 60 turnos. ¿Por qué el lockstep lo trata como una desincronización fatal?",
+          "¿Por qué agregar 2 cuadros de retraso de entrada reduce el rollback más profundo de 5 cuadros a 3?",
+          "¿Por qué la gestión de interés también puede funcionar como defensa contra los wallhacks, mientras que la validación en el servidor no?",
+          "En el ejemplo de propiedad la solicitud de B se rechaza aunque B pateó solo 20 ms después de A. ¿Qué saldría mal sin épocas?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Deterministic Lockstep",
+            "es": "Lockstep determinista"
+          },
+          "definition": {
+            "en": "A model where peers exchange only player commands and each runs the full simulation, advancing a turn only when it has every player's commands for that turn. Commands are scheduled a few turns ahead (input delay) to hide latency. It needs bit-identical determinism, so simulations use integer or fixed-point maths, fixed iteration order and gameplay-only random generators, and compare state checksums to detect desyncs.",
+            "es": "Un modelo en el que los pares intercambian solo los comandos de los jugadores y cada uno ejecuta la simulación completa, avanzando un turno solo cuando tiene los comandos de todos para ese turno. Los comandos se programan unos turnos adelante (retraso de entrada) para esconder la latencia. Necesita determinismo idéntico bit a bit, así que las simulaciones usan aritmética entera o de punto fijo, un orden de iteración fijo y generadores aleatorios solo para la jugabilidad, y comparan sumas de verificación del estado para detectar desincronizaciones."
+          }
+        },
+        {
+          "term": {
+            "en": "Rollback Netcode",
+            "es": "Netcode con rollback"
+          },
+          "definition": {
+            "en": "A peer-to-peer model popularised by GGPO and used in fighting games. Each frame the game runs with the local input and a prediction of the remote input (usually the last one received), saving the state. When the real remote input for a past frame arrives and differs, the game restores that frame's state and resimulates up to the present in a single frame. A small input delay reduces how far it has to roll back.",
+            "es": "Un modelo entre pares popularizado por GGPO y usado en juegos de peleas. En cada cuadro el juego corre con la entrada local y una predicción de la entrada remota (normalmente la última recibida), guardando el estado. Cuando llega la entrada remota real de un cuadro pasado y es distinta, el juego restaura el estado de ese cuadro y vuelve a simular hasta el presente dentro de un solo cuadro. Un pequeño retraso de entrada reduce cuánto tiene que retroceder."
+          }
+        },
+        {
+          "term": {
+            "en": "State Sync and Interest Management",
+            "es": "Sincronización de estado y gestión de interés"
+          },
+          "definition": {
+            "en": "In state synchronisation the authority sends object states rather than inputs, so clients need not be deterministic. Interest management limits what each client receives to relevant objects (an area of interest around the player, line of sight, team), usually found with a spatial grid, and a priority accumulator spends a fixed per-packet byte budget on the objects that most need an update.",
+            "es": "En la sincronización de estado la autoridad envía estados de objetos en lugar de entradas, así que los clientes no necesitan ser deterministas. La gestión de interés limita lo que recibe cada cliente a los objetos relevantes (un área de interés alrededor del jugador, línea de visión, equipo), que suelen encontrarse con una cuadrícula espacial, y un acumulador de prioridad gasta un presupuesto fijo de bytes por paquete en los objetos que más necesitan una actualización."
+          }
+        },
+        {
+          "term": {
+            "en": "Authority and Ownership",
+            "es": "Autoridad y propiedad"
+          },
+          "definition": {
+            "en": "Rules for which machine decides the state of each object. The server can own everything, or grant ownership of an object to the client interacting with it so that client simulates it without lag and streams its state. Ownership requests are arbitrated by the server, and every grant carries an increasing epoch or sequence number so stale requests and states from a previous owner are rejected.",
+            "es": "Las reglas sobre qué máquina decide el estado de cada objeto. El servidor puede ser dueño de todo, u otorgar la propiedad de un objeto al cliente que interactúa con él para que ese cliente lo simule sin lag y transmita su estado. El servidor arbitra las solicitudes de propiedad, y cada otorgamiento lleva una época o número de secuencia creciente para rechazar solicitudes y estados viejos de un dueño anterior."
+          }
+        },
+        {
+          "term": {
+            "en": "Clock Synchronisation",
+            "es": "Sincronización de relojes"
+          },
+          "definition": {
+            "en": "Estimating the server's clock on a client. The client sends its time t0, the server records receipt t1 and reply t2, and the client records arrival t3. The offset is ((t1 - t0) + (t2 - t3)) / 2 and the round trip (t3 - t0) - (t2 - t1). Repeating this and keeping the sample with the lowest round trip limits the error, which can never be smaller than half the difference between the two one-way delays.",
+            "es": "Estimar el reloj del servidor en un cliente. El cliente envía su hora t0, el servidor registra la recepción t1 y la respuesta t2, y el cliente registra la llegada t3. El desfase es ((t1 - t0) + (t2 - t3)) / 2 y la ida y vuelta (t3 - t0) - (t2 - t1). Repetirlo y quedarse con la muestra de menor ida y vuelta limita el error, que nunca puede ser menor que la mitad de la diferencia entre los dos retrasos de ida."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Glenn Fiedler: Deterministic Lockstep",
+            "es": "Glenn Fiedler: Deterministic Lockstep (en inglés)"
+          },
+          "url": "https://gafferongames.com/post/deterministic_lockstep/"
+        },
+        {
+          "label": {
+            "en": "1500 Archers on a 28.8: Network Programming in Age of Empires and Beyond",
+            "es": "1500 Archers on a 28.8: la programación de red de Age of Empires (en inglés)"
+          },
+          "url": "https://www.gamedeveloper.com/programming/1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond"
+        },
+        {
+          "label": {
+            "en": "GGPO: rollback networking SDK",
+            "es": "GGPO: SDK de red con rollback (en inglés)"
+          },
+          "url": "https://www.ggpo.net/"
+        },
+        {
+          "label": {
+            "en": "Glenn Fiedler: State Synchronization",
+            "es": "Glenn Fiedler: State Synchronization (en inglés)"
+          },
+          "url": "https://gafferongames.com/post/state_synchronization/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Why does deterministic lockstep suit a real-time strategy game with thousands of units?",
+            "es": "¿Por qué el lockstep determinista le sirve a un juego de estrategia en tiempo real con miles de unidades?"
+          },
+          "options": {
+            "en": [
+              "Only commands are sent, so bandwidth does not depend on the number of units",
+              "It has no input delay",
+              "It tolerates small differences between peers",
+              "The server can validate every unit's position"
+            ],
+            "es": [
+              "Solo se envían comandos, así que el ancho de banda no depende de la cantidad de unidades",
+              "No tiene retraso de entrada",
+              "Tolera pequeñas diferencias entre pares",
+              "El servidor puede validar la posición de cada unidad"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "In the main example the whole match costs 5440 bytes of commands. The price is strict determinism and an input delay (200 ms there), not tolerance: any difference is a desync.",
+            "es": "En el ejemplo principal toda la partida cuesta 5440 bytes de comandos. El precio es un determinismo estricto y un retraso de entrada (200 ms allí), no tolerancia: cualquier diferencia es una desincronización."
+          }
+        },
+        {
+          "question": {
+            "en": "Which change is most likely to cause a lockstep desync?",
+            "es": "¿Qué cambio tiene más probabilidades de causar una desincronización en lockstep?"
+          },
+          "options": {
+            "en": [
+              "Summing floating-point forces in a different order on one peer",
+              "Drawing units with a different colour on one peer",
+              "Raising the input delay on both peers",
+              "Sending each turn's commands twice"
+            ],
+            "es": [
+              "Sumar fuerzas en punto flotante en otro orden en uno de los pares",
+              "Dibujar las unidades con otro color en uno de los pares",
+              "Subir el retraso de entrada en ambos pares",
+              "Enviar dos veces los comandos de cada turno"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Floating-point addition is not associative, so a different order can round differently, as in the example where checksums differ from turn 52. Rendering and redundancy do not touch the simulation state.",
+            "es": "La suma en punto flotante no es asociativa, así que otro orden puede redondear distinto, como en el ejemplo donde las sumas de verificación difieren desde el turno 52. El dibujo y la redundancia no tocan el estado de la simulación."
+          }
+        },
+        {
+          "question": {
+            "en": "In rollback netcode, what happens when the real remote input for frame 40 arrives at frame 44 and differs from the prediction?",
+            "es": "En el netcode con rollback, ¿qué pasa cuando la entrada remota real del cuadro 40 llega en el cuadro 44 y es distinta de la predicción?"
+          },
+          "options": {
+            "en": [
+              "Restore the saved state of frame 40 and resimulate frames 40 to 43 with the corrected input",
+              "Pause the game until both players agree",
+              "Ignore it, because frame 40 is in the past",
+              "Ask the server for a snapshot of frame 44"
+            ],
+            "es": [
+              "Restaurar el estado guardado del cuadro 40 y volver a simular los cuadros 40 a 43 con la entrada corregida",
+              "Pausar el juego hasta que ambos jugadores estén de acuerdo",
+              "Ignorarla, porque el cuadro 40 está en el pasado",
+              "Pedirle al servidor un snapshot del cuadro 44"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "That is the core of GGPO-style rollback. The replay happens within one frame, so the simulation must be fast and deterministic; the player sees at most a small jump.",
+            "es": "Ese es el núcleo del rollback al estilo GGPO. La repetición ocurre dentro de un cuadro, así que la simulación debe ser rápida y determinista; el jugador ve a lo sumo un pequeño salto."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a priority accumulator do in state synchronisation?",
+            "es": "¿Qué hace un acumulador de prioridad en la sincronización de estado?"
+          },
+          "options": {
+            "en": [
+              "Raises each object's priority every tick and sends the highest ones until the byte budget is used, then resets those",
+              "Sends objects in the order they were created",
+              "Compresses the snapshot with a priority queue",
+              "Drops packets with low priority when the network is congested"
+            ],
+            "es": [
+              "Sube la prioridad de cada objeto en cada tick y envía los más altos hasta gastar el presupuesto de bytes, y luego reinicia esos",
+              "Envía los objetos en el orden en que se crearon",
+              "Comprime el snapshot con una cola de prioridad",
+              "Descarta los paquetes de baja prioridad cuando la red está congestionada"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Near objects gain priority faster, so they are refreshed more often (every 9 ticks or better in the example) while far ones still get an update eventually (every 15), all within a fixed budget.",
+            "es": "Los objetos cercanos ganan prioridad más rápido, así que se actualizan más seguido (cada 9 ticks o mejor en el ejemplo) mientras los lejanos igual reciben una actualización tarde o temprano (cada 15), todo dentro de un presupuesto fijo."
+          }
+        },
+        {
+          "question": {
+            "en": "A clock-sync sample gives t0 = 1000, t1 = 6040, t2 = 6041, t3 = 1081. What are the offset and round trip?",
+            "es": "Una muestra de sincronización da t0 = 1000, t1 = 6040, t2 = 6041 y t3 = 1081. ¿Cuáles son el desfase y la ida y vuelta?"
+          },
+          "options": {
+            "en": [
+              "Offset 5000, round trip 80",
+              "Offset 5040, round trip 81",
+              "Offset 4960, round trip 80",
+              "Offset 5000, round trip 81"
+            ],
+            "es": [
+              "Desfase 5000, ida y vuelta 80",
+              "Desfase 5040, ida y vuelta 81",
+              "Desfase 4960, ida y vuelta 80",
+              "Desfase 5000, ida y vuelta 81"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Offset = ((6040 - 1000) + (6041 - 1081)) / 2 = (5040 + 4960) / 2 = 5000. Round trip = (1081 - 1000) - (6041 - 6040) = 81 - 1 = 80, the server's processing time removed.",
+            "es": "Desfase = ((6040 - 1000) + (6041 - 1081)) / 2 = (5040 + 4960) / 2 = 5000. Ida y vuelta = (1081 - 1000) - (6041 - 6040) = 81 - 1 = 80, quitando el tiempo de procesamiento del servidor."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does client C2 still start the round 22.5 ms late after picking its best sample?",
+            "es": "¿Por qué el cliente C2 igual empieza la ronda 22.5 ms tarde después de elegir su mejor muestra?"
+          },
+          "options": {
+            "en": [
+              "Its path is asymmetric (20 ms up, 70 ms down), and NTP-style estimates assume both directions take equally long",
+              "It took too few samples",
+              "Its clock drifts too fast",
+              "The server answered too slowly"
+            ],
+            "es": [
+              "Su camino es asimétrico (20 ms de subida, 70 ms de bajada), y las estimaciones al estilo NTP suponen que ambos sentidos tardan lo mismo",
+              "Tomó muy pocas muestras",
+              "Su reloj se desvía demasiado rápido",
+              "El servidor respondió demasiado lento"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The formula splits the round trip in half, so an asymmetry of 50 ms produces up to 25 ms of error that no number of samples can remove. More samples only fight jitter.",
+            "es": "La fórmula divide la ida y vuelta por la mitad, así que una asimetría de 50 ms produce hasta 25 ms de error que ninguna cantidad de muestras puede eliminar. Más muestras solo combaten el jitter."
+          }
+        }
+      ]
+    },
+    "mp-production": {
+      "minutes": 120,
+      "prerequisites": [
+        "mp-sync"
+      ],
+      "whyItMatters": {
+        "en": "A perfect netcode is useless if players wait five minutes for a match, get paired with someone far above their level on a server across an ocean, meet a speedhacker in the first round, lose their progress when their Wi-Fi hiccups, or find that the servers fall over at 8 pm on launch day. Those are the problems that decide whether an online game survives its first month, and they are engineering problems with numbers: rating updates, queue windows, ping thresholds, boot times and headroom, validation limits, tick-time percentiles, retry backoff and test coverage under bad networks. This module builds each piece on the same seeded simulations used throughout the course, so you can see the trade-offs move: a wider rating window shortens waits but makes worse matches, less headroom saves machines but makes players wait, a stricter kick threshold catches cheaters sooner but risks honest players. It ends with a small launch night that runs the whole pipeline.",
+        "es": "Un código de red perfecto no sirve de nada si los jugadores esperan cinco minutos por una partida, quedan emparejados con alguien muy por encima de su nivel en un servidor al otro lado del océano, se cruzan con alguien que usa un speedhack en la primera ronda, pierden su progreso cuando se corta el wifi, o ven que los servidores se caen a las 8 de la noche del día del lanzamiento. Esos son los problemas que deciden si un juego en línea sobrevive su primer mes, y son problemas de ingeniería con números: actualizaciones de rating, ventanas de cola, umbrales de ping, tiempos de arranque y margen, límites de validación, percentiles del tiempo de tick, espera entre reintentos y cobertura de pruebas con redes malas. Este módulo construye cada pieza sobre las mismas simulaciones con semilla que se usaron en todo el curso, para que veas moverse los compromisos: una ventana de rating más amplia acorta las esperas pero empeora las partidas, menos margen ahorra máquinas pero hace esperar a los jugadores, un umbral de expulsión más estricto atrapa antes a los tramposos pero arriesga a los jugadores honestos. Termina con una pequeña noche de lanzamiento que ejecuta todo el proceso."
+      },
+      "objectives": {
+        "en": [
+          "Update Elo ratings from match results, explain expected scores and K, and build a queue whose rating window widens with waiting time.",
+          "Choose a server region from player pings with a latency limit, and size an autoscaled fleet of dedicated servers against boot time and headroom.",
+          "Validate client messages on the server (speed, fire rate with a token bucket, rewind limits) and explain what validation and obfuscation cannot stop.",
+          "Monitor server tick time with percentiles and alerts, and design reconnects with backoff, a grace period and a full-state resync.",
+          "Test networked code under simulated latency, jitter and loss with bots, invariants, fuzzing over seeds and deterministic replays."
+        ],
+        "es": [
+          "Actualizar ratings Elo a partir de resultados, explicar el puntaje esperado y K, y construir una cola cuya ventana de rating se amplía con el tiempo de espera.",
+          "Elegir la región del servidor a partir de los pings de los jugadores con un límite de latencia, y dimensionar una flota autoescalada de servidores dedicados según el tiempo de arranque y el margen.",
+          "Validar en el servidor los mensajes de los clientes (velocidad, cadencia de disparo con un cubo de fichas, límites de rebobinado) y explicar lo que la validación y la ofuscación no pueden detener.",
+          "Monitorear el tiempo de tick del servidor con percentiles y alertas, y diseñar reconexiones con espera creciente, un período de gracia y una resincronización del estado completo.",
+          "Probar el código de red con latencia, jitter y pérdida simulados usando bots, invariantes, fuzzing sobre semillas y repeticiones deterministas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Use lockstep, rollback, interest management and clock synchronisation in a networked game (Multiplayer Game Networking: Synchronisation Models)",
+          "Read percentiles, averages and simple probability from simulated data (Statistics or Data Analysis basics)"
+        ],
+        "es": [
+          "Usar lockstep, rollback, gestión de interés y sincronización de relojes en un juego en red (Redes para juegos multijugador: Modelos de sincronización)",
+          "Leer percentiles, promedios y probabilidades simples a partir de datos simulados (bases de Estadística o Análisis de datos)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Elo predicts a win probability from the rating gap, E = 1 / (1 + 10^((Rb - Ra) / 400)), and moves K x (result - E) points from loser to winner, so upsets move ratings most and the total never changes.",
+          "Matchmaking balances wait time, rating gap and ping: widen the rating window as players wait, refuse regions above a ping limit, and pick the region that is best for the worst-connected player.",
+          "Dedicated servers run in regional fleets; autoscaling with headroom covers the time a new machine takes to boot, and a fleet sized for the peak all day costs almost twice as much.",
+          "Never trust the client: the server accepts inputs and checks every claim against what is physically possible, rate-limits with a token bucket and caps rewinds; information cheats and aimbots need interest management and behavioural detection instead.",
+          "Operate on percentiles and tested failure paths: alert on sustained p95 or p99 tick time, hold a disconnected player's slot during a grace period, and test under simulated bad networks with seeds so every failure can be replayed exactly."
+        ],
+        "es": [
+          "Elo predice una probabilidad de victoria a partir de la diferencia de rating, E = 1 / (1 + 10^((Rb - Ra) / 400)), y pasa K x (resultado - E) puntos del perdedor al ganador, así que las sorpresas mueven más los ratings y el total nunca cambia.",
+          "El emparejamiento equilibra tiempo de espera, diferencia de rating y ping: amplía la ventana de rating a medida que los jugadores esperan, rechaza las regiones por encima de un límite de ping y elige la región que es mejor para el jugador peor conectado.",
+          "Los servidores dedicados corren en flotas regionales; el autoescalado con margen cubre el tiempo que tarda en arrancar una máquina nueva, y una flota dimensionada para el pico todo el día cuesta casi el doble.",
+          "Nunca confíes en el cliente: el servidor acepta entradas y comprueba cada afirmación contra lo físicamente posible, limita la tasa con un cubo de fichas y pone un tope a los rebobinados; las trampas de información y los aimbots necesitan gestión de interés y detección por comportamiento.",
+          "Opera con percentiles y con caminos de falla probados: alerta sobre el p95 o el p99 sostenido del tiempo de tick, guarda el lugar de un jugador desconectado durante un período de gracia y prueba con redes malas simuladas con semillas para que cada falla se pueda repetir exactamente."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Matching purely on rating with a fixed window, so players at the extremes of the ladder or in quiet regions wait forever.",
+          "Trusting positions, hit claims or timestamps sent by clients, or relying on client-side obfuscation as the main anti-cheat.",
+          "Monitoring average tick time, which hides the spikes players actually feel, and paging people on a single slow tick.",
+          "Testing only on a fast local network, or with real randomness, so a bug seen once under packet loss can never be reproduced."
+        ],
+        "es": [
+          "Emparejar solo por rating con una ventana fija, de modo que los jugadores de los extremos de la tabla o de regiones tranquilas esperan para siempre.",
+          "Confiar en posiciones, impactos o marcas de tiempo enviados por los clientes, o depender de la ofuscación en el cliente como principal defensa contra las trampas.",
+          "Monitorear el tiempo de tick promedio, que esconde los picos que de verdad sienten los jugadores, y despertar a alguien por un solo tick lento.",
+          "Probar solo en una red local rápida, o con aleatoriedad real, de modo que un error visto una vez con pérdida de paquetes nunca se puede reproducir."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: compute by hand the Elo change when a 1800 player loses to a 1600 player with K = 32, then check it against the matchmaking example's formula.",
+          "Core: in the queue simulation make the window grow 5 rating points per second instead of 10 and compare the average wait and the widest match.",
+          "Core: in the cheating example add a fifth cheat (a client that claims hits on enemies outside its area of interest) and decide which server check catches it.",
+          "Stretch: in the testing example add a profile with 30% loss and find the smallest number of repeated inputs per packet that keeps every fuzzed seed passing."
+        ],
+        "es": [
+          "Calentamiento: calcula a mano el cambio de Elo cuando un jugador de 1800 pierde contra uno de 1600 con K = 32 y compruébalo con la fórmula del ejemplo de emparejamiento.",
+          "Núcleo: en la simulación de la cola haz que la ventana crezca 5 puntos de rating por segundo en lugar de 10 y compara la espera promedio y la partida más desigual.",
+          "Núcleo: en el ejemplo de trampas agrega una quinta trampa (un cliente que afirma impactos sobre enemigos fuera de su área de interés) y decide qué comprobación del servidor la atrapa.",
+          "Desafío: en el ejemplo de pruebas agrega un perfil con 30% de pérdida y encuentra la menor cantidad de entradas repetidas por paquete que mantiene todas las semillas del fuzzing en verde."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a 1500 player who beats a 1700 player gain 24.3 points, while beating another 1500 player would give only 16?",
+          "The eu fleet used 516 machine-hours with autoscaling against 936 for a fleet sized for the peak. Why does it still keep 20% headroom instead of 3%?",
+          "The teleport cheater was never kicked, yet the cheat did not work. What did the server do, and why is that enough?",
+          "Why did the fuzzing find a bug that the four network profiles missed, and why did the seed matter for fixing it?"
+        ],
+        "es": [
+          "¿Por qué un jugador de 1500 que le gana a uno de 1700 suma 24.3 puntos, mientras que ganarle a otro de 1500 le daría solo 16?",
+          "La flota de eu usó 516 horas-máquina con autoescalado contra 936 de una flota dimensionada para el pico. ¿Por qué igual mantiene un 20% de margen en lugar de un 3%?",
+          "Al tramposo del teletransporte nunca lo expulsaron, y aun así la trampa no funcionó. ¿Qué hizo el servidor, y por qué alcanza con eso?",
+          "¿Por qué el fuzzing encontró un error que los cuatro perfiles de red no vieron, y por qué la semilla importó para arreglarlo?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Matchmaking and Skill Ratings",
+            "es": "Emparejamiento y ratings de habilidad"
+          },
+          "definition": {
+            "en": "Matchmaking groups queued players into matches, trading wait time against match quality and connection quality. Skill ratings such as Elo estimate strength: the expected score is 1 / (1 + 10^((Rb - Ra) / 400)) and after a match each rating moves by K x (result - expected). Queues widen their rating window as players wait, and pick a region every player can reach under a ping limit.",
+            "es": "El emparejamiento agrupa a los jugadores en cola en partidas, equilibrando el tiempo de espera con la calidad de la partida y de la conexión. Los ratings de habilidad como Elo estiman la fuerza: el puntaje esperado es 1 / (1 + 10^((Rb - Ra) / 400)) y después de una partida cada rating se mueve K x (resultado - esperado). Las colas amplían su ventana de rating a medida que los jugadores esperan, y eligen una región a la que todos lleguen por debajo de un límite de ping."
+          }
+        },
+        {
+          "term": {
+            "en": "Lobbies, Sessions and Dedicated Servers",
+            "es": "Lobbies, sesiones y servidores dedicados"
+          },
+          "definition": {
+            "en": "A lobby gathers players before a match; a session is one match from allocation to results. Dedicated servers are game-server processes run by the developer in data-centre regions, packed several per machine and allocated from a ready pool. Fleets autoscale with demand through the day, keeping headroom because booting a new machine takes minutes.",
+            "es": "Un lobby reúne a los jugadores antes de una partida; una sesión es una partida desde la asignación hasta los resultados. Los servidores dedicados son procesos de servidor de juego que el desarrollador ejecuta en regiones de centros de datos, varios por máquina, y que se asignan desde un grupo de procesos listos. Las flotas se autoescalan con la demanda a lo largo del día, manteniendo margen porque arrancar una máquina nueva tarda minutos."
+          }
+        },
+        {
+          "term": {
+            "en": "Cheating and Security",
+            "es": "Trampas y seguridad"
+          },
+          "definition": {
+            "en": "The rule is never trust the client. Clients send inputs; the authoritative server checks every claim against what is possible (movement speed, fire rate, line of sight, rewind window), refuses the rest, rate-limits messages with a token bucket and escalates repeated violations. Client-side obfuscation and anti-tamper only raise the cost of cheating, information cheats are limited by not sending hidden data, and aimbots need behavioural detection.",
+            "es": "La regla es nunca confiar en el cliente. Los clientes envían entradas; el servidor autoritativo comprueba cada afirmación contra lo posible (velocidad de movimiento, cadencia de disparo, línea de visión, ventana de rebobinado), rechaza el resto, limita la tasa de mensajes con un cubo de fichas y escala las violaciones repetidas. La ofuscación y la protección contra manipulación en el cliente solo encarecen las trampas, las trampas de información se limitan no enviando datos ocultos, y los aimbots necesitan detección por comportamiento."
+          }
+        },
+        {
+          "term": {
+            "en": "Reliability and Operations",
+            "es": "Confiabilidad y operación"
+          },
+          "definition": {
+            "en": "Keeping live servers healthy and players connected. Teams watch percentiles of server tick time against the tick budget and alert only on sustained problems; clients reconnect with exponential backoff while the server holds their slot for a grace period and then resyncs them with a full snapshot. In peer-hosted games, host migration elects a new host and continues from the latest shared state.",
+            "es": "Mantener sanos los servidores en vivo y conectados a los jugadores. Los equipos vigilan percentiles del tiempo de tick del servidor contra el presupuesto de tick y solo alertan ante problemas sostenidos; los clientes se reconectan con espera exponencial mientras el servidor guarda su lugar durante un período de gracia y luego los resincroniza con un snapshot completo. En los juegos alojados por un jugador, la migración de anfitrión elige un nuevo anfitrión y continúa desde el último estado compartido."
+          }
+        },
+        {
+          "term": {
+            "en": "Testing Networked Games",
+            "es": "Pruebas de juegos en red"
+          },
+          "definition": {
+            "en": "Networked code is tested under controlled bad conditions: a network simulator adds latency, jitter and loss, bots play scripted matches, and automated checks assert invariants such as bounded corrections and agreement between client and server. Seeding every random choice makes each run reproducible, so fuzzing over many seeds finds rare bugs and a failing seed replays the exact run for debugging.",
+            "es": "El código de red se prueba en malas condiciones controladas: un simulador de red agrega latencia, jitter y pérdida, los bots juegan partidas programadas y las comprobaciones automáticas verifican invariantes como correcciones acotadas y acuerdo entre cliente y servidor. Usar semilla en cada elección aleatoria hace que cada ejecución sea reproducible, así que el fuzzing sobre muchas semillas encuentra errores raros y una semilla que falla repite exactamente la ejecución para depurarla."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Wikipedia: Elo rating system",
+            "es": "Wikipedia: sistema de puntuación Elo"
+          },
+          "url": "https://en.wikipedia.org/wiki/Elo_rating_system"
+        },
+        {
+          "label": {
+            "en": "Agones: open-source dedicated game server hosting on Kubernetes",
+            "es": "Agones: alojamiento de servidores de juego dedicados en Kubernetes (en inglés)"
+          },
+          "url": "https://agones.dev/site/docs/"
+        },
+        {
+          "label": {
+            "en": "Steamworks documentation: Anti-cheat",
+            "es": "Documentación de Steamworks: antitrampas (en inglés)"
+          },
+          "url": "https://partner.steamgames.com/doc/features/anticheat"
+        },
+        {
+          "label": {
+            "en": "Unity Multiplayer Tools: Network Simulator",
+            "es": "Unity Multiplayer Tools: simulador de red (en inglés)"
+          },
+          "url": "https://docs-multiplayer.unity3d.com/tools/current/tools-network-simulator/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Two players rated 1600 and 1600 play, K = 32, and the first wins. What are the new ratings?",
+            "es": "Dos jugadores con 1600 y 1600 juegan, K = 32, y gana el primero. ¿Cuáles son los nuevos ratings?"
+          },
+          "options": {
+            "en": [
+              "1616 and 1584",
+              "1632 and 1568",
+              "1608 and 1592",
+              "1616 and 1600"
+            ],
+            "es": [
+              "1616 y 1584",
+              "1632 y 1568",
+              "1608 y 1592",
+              "1616 y 1600"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Equal ratings give an expected score of 0.5 each. The winner gains 32 x (1 - 0.5) = 16 and the loser loses 16, so the total stays 3200.",
+            "es": "Ratings iguales dan un puntaje esperado de 0.5 para cada uno. El ganador suma 32 x (1 - 0.5) = 16 y el perdedor pierde 16, así que el total sigue en 3200."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the queue widen each player's rating window as they wait?",
+            "es": "¿Por qué la cola amplía la ventana de rating de cada jugador a medida que espera?"
+          },
+          "options": {
+            "en": [
+              "To trade match quality for wait time, so rare ratings still find a match",
+              "To make every match equally balanced",
+              "Because Elo ratings become more accurate over time",
+              "To reduce the server's CPU usage"
+            ],
+            "es": [
+              "Para cambiar calidad de partida por tiempo de espera, de modo que los ratings poco comunes igual encuentren partida",
+              "Para que todas las partidas estén igual de equilibradas",
+              "Porque los ratings Elo se vuelven más precisos con el tiempo",
+              "Para reducir el uso de CPU del servidor"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Most players match quickly in a narrow window (13 s and a gap of 81 on average in the example), while the rare ones are eventually matched with a wider gap (741 after about 70 s) instead of waiting forever.",
+            "es": "La mayoría de los jugadores encuentra partida rápido con una ventana estrecha (13 s y una diferencia de 81 en promedio en el ejemplo), mientras que los poco comunes terminan emparejados con una diferencia mayor (741 después de unos 70 s) en lugar de esperar para siempre."
+          }
+        },
+        {
+          "question": {
+            "en": "Two players have pings eu 30/110, us-east 70/60 and us-west 120/90. Which region gives the fairest match?",
+            "es": "Dos jugadores tienen pings eu 30/110, us-east 70/60 y us-west 120/90. ¿Qué región da la partida más justa?"
+          },
+          "options": {
+            "en": [
+              "us-east: the worst ping there is 70 ms, the lowest worst case",
+              "eu: one player has 30 ms",
+              "us-west: the average is lowest",
+              "Any: ping does not affect fairness"
+            ],
+            "es": [
+              "us-east: el peor ping allí es de 70 ms, el peor caso más bajo",
+              "eu: uno de los jugadores tiene 30 ms",
+              "us-west: el promedio es el más bajo",
+              "Cualquiera: el ping no afecta la justicia"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The matchmakers in this module pick the region that minimises the larger of the two pings: eu has a worst case of 110, us-east 70, us-west 120.",
+            "es": "Los emparejadores de este módulo eligen la región que minimiza el mayor de los dos pings: eu tiene un peor caso de 110, us-east de 70 y us-west de 120."
+          }
+        },
+        {
+          "question": {
+            "en": "A token bucket allows 10 shots per second with a burst of 3. A client sends 25 shots per second. Roughly how many per second does the server accept?",
+            "es": "Un cubo de fichas permite 10 disparos por segundo con una ráfaga de 3. Un cliente envía 25 disparos por segundo. ¿Aproximadamente cuántos por segundo acepta el servidor?"
+          },
+          "options": {
+            "en": [
+              "About 10",
+              "About 25",
+              "About 3",
+              "None, because the client exceeded the limit"
+            ],
+            "es": [
+              "Unos 10",
+              "Unos 25",
+              "Unos 3",
+              "Ninguno, porque el cliente superó el límite"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Tokens refill at 10 per second, so after the initial burst of 3 the server accepts 10 shots per second and refuses the rest, as with the rapid-fire cheater (20 of 45 accepted before the kick).",
+            "es": "Las fichas se recargan a 10 por segundo, así que después de la ráfaga inicial de 3 el servidor acepta 10 disparos por segundo y rechaza el resto, como con el tramposo de disparo rápido (20 de 45 aceptados antes de la expulsión)."
+          }
+        },
+        {
+          "question": {
+            "en": "Which cheat cannot be stopped by server-side validation of client messages?",
+            "es": "¿Qué trampa no se puede detener validando en el servidor los mensajes de los clientes?"
+          },
+          "options": {
+            "en": [
+              "A wallhack that draws enemies the client already received",
+              "A speedhack",
+              "Firing faster than the weapon allows",
+              "Claiming a hit from 600 ms in the past"
+            ],
+            "es": [
+              "Un wallhack que dibuja enemigos que el cliente ya recibió",
+              "Un speedhack",
+              "Disparar más rápido de lo que permite el arma",
+              "Afirmar un impacto de hace 600 ms"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A wallhack sends nothing unusual: it only displays data already on the machine. The defence is not to send hidden enemies (interest management); the other three are refused by speed, rate and rewind checks.",
+            "es": "Un wallhack no envía nada raro: solo muestra datos que ya están en la máquina. La defensa es no enviar enemigos ocultos (gestión de interés); las otras tres se rechazan con comprobaciones de velocidad, tasa y rebobinado."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should an alert on server tick time use a sustained percentile rather than the average or a single tick?",
+            "es": "¿Por qué una alerta sobre el tiempo de tick del servidor debe usar un percentil sostenido y no el promedio o un solo tick?"
+          },
+          "options": {
+            "en": [
+              "Averages hide the spikes players feel, while a single slow tick (a GC pause) is not worth waking someone",
+              "Percentiles are cheaper to compute",
+              "Averages are always higher than percentiles",
+              "A single tick is too short to measure"
+            ],
+            "es": [
+              "Los promedios esconden los picos que sienten los jugadores, mientras que un solo tick lento (una pausa de recolección de basura) no justifica despertar a nadie",
+              "Los percentiles son más baratos de calcular",
+              "Los promedios siempre son más altos que los percentiles",
+              "Un solo tick es demasiado corto para medirlo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "In the operations example the median tick is 20.6 ms, well under the 33.3 ms budget, yet the p95 is 35.1 ms. Requiring the per-second p95 to stay above 30 ms for 3 seconds fires once, during the real load spike, and ignores isolated pauses.",
+            "es": "En el ejemplo de operación la mediana del tick es de 20.6 ms, muy por debajo del presupuesto de 33.3 ms, pero el p95 es de 35.1 ms. Exigir que el p95 por segundo siga por encima de 30 ms durante 3 segundos dispara una sola vez, durante el pico real de carga, e ignora las pausas aisladas."
           }
         }
       ]

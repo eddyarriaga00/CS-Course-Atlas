@@ -85,7 +85,8 @@ const CATEGORY_ROUTE_MAP = {
     'game-design': '/game-design',
     'game-math': '/game-math',
     'game-engines': '/game-engines',
-    'game-ai': '/game-ai'
+    'game-ai': '/game-ai',
+    'multiplayer-games': '/multiplayer-games'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -142,7 +143,8 @@ const CATEGORY_LABEL_MAP = {
     'game-design': 'Game Design Fundamentals',
     'game-math': 'Math and Physics for Games',
     'game-engines': 'Building Games with Godot',
-    'game-ai': 'AI for Games'
+    'game-ai': 'AI for Games',
+    'multiplayer-games': 'Multiplayer Game Networking'
 };
 
 const ROUTE_PAGES = [
@@ -651,6 +653,15 @@ const ROUTE_PAGES = [
         moduleCategory: 'game-ai'
     },
     {
+        route: '/multiplayer-games',
+        filename: 'multiplayer-games.html',
+        title: 'Multiplayer Game Networking | CS Course Atlas',
+        description: 'Learn how online games stay responsive and in sync in JavaScript with live pages that simulate a server and its clients on a lossy network: latency, jitter and packet loss, client-server, peer-to-peer and relay architectures, UDP versus TCP and reliability layers, tick rate and snapshots, bit packing, quantisation and delta compression, client-side prediction, server reconciliation, entity interpolation, lag compensation, extrapolation and dead reckoning, deterministic lockstep, rollback netcode, interest management, object ownership, clock synchronisation, Elo matchmaking, dedicated servers, anti-cheat validation, server operations and testing with simulated bad networks.',
+        heading: 'Multiplayer Game Networking',
+        lead: 'Make online games feel instant and fair: measure the network, hide latency with prediction and interpolation, keep worlds in sync, and run matchmaking, servers and anti-cheat.',
+        moduleCategory: 'multiplayer-games'
+    },
+    {
         route: '/flashcards',
         filename: 'flashcards.html',
         title: 'Flashcards | CS Course Atlas',
@@ -915,7 +926,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic'], ['oop-design', 'oop-design.html', 'OOD'], ['programming-languages', 'programming-languages.html', 'Programming Languages'], ['systems-programming', 'systems-programming.html', 'Systems Programming'], ['hci', 'hci.html', 'Human-Computer Interaction'], ['ethics', 'ethics.html', 'Ethics & Society'], ['numerical-computing', 'numerical-computing.html', 'Numerical Computing'], ['cloud-computing', 'cloud-computing.html', 'Cloud Computing'], ['computer-graphics', 'computer-graphics.html', 'Computer Graphics'], ['mobile-dev', 'mobile-dev.html', 'Mobile App Development'], ['game-dev', 'game-dev.html', 'Game Development'], ['game-design', 'game-design.html', 'Game Design'], ['game-math', 'game-math.html', 'Math and Physics for Games'], ['game-engines', 'game-engines.html', 'Building Games with Godot'], ['game-ai', 'game-ai.html', 'AI for Games'], ['embedded-systems', 'embedded-systems.html', 'Embedded Systems'], ['algorithms', 'algorithms.html', 'Algorithms'], ['database-systems', 'database-systems.html', 'Database Systems'], ['parallel-programming', 'parallel-programming.html', 'Parallel & Concurrent Programming'], ['cryptography', 'cryptography.html', 'Cryptography'], ['deep-learning', 'deep-learning.html', 'Deep Learning'], ['nlp', 'nlp.html', 'Natural Language Processing'], ['computer-vision', 'computer-vision.html', 'Computer Vision'], ['capstone', 'capstone.html', 'Senior Capstone Project']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic'], ['oop-design', 'oop-design.html', 'OOD'], ['programming-languages', 'programming-languages.html', 'Programming Languages'], ['systems-programming', 'systems-programming.html', 'Systems Programming'], ['hci', 'hci.html', 'Human-Computer Interaction'], ['ethics', 'ethics.html', 'Ethics & Society'], ['numerical-computing', 'numerical-computing.html', 'Numerical Computing'], ['cloud-computing', 'cloud-computing.html', 'Cloud Computing'], ['computer-graphics', 'computer-graphics.html', 'Computer Graphics'], ['mobile-dev', 'mobile-dev.html', 'Mobile App Development'], ['game-dev', 'game-dev.html', 'Game Development'], ['game-design', 'game-design.html', 'Game Design'], ['game-math', 'game-math.html', 'Math and Physics for Games'], ['game-engines', 'game-engines.html', 'Building Games with Godot'], ['game-ai', 'game-ai.html', 'AI for Games'], ['multiplayer-games', 'multiplayer-games.html', 'Multiplayer Game Networking'], ['embedded-systems', 'embedded-systems.html', 'Embedded Systems'], ['algorithms', 'algorithms.html', 'Algorithms'], ['database-systems', 'database-systems.html', 'Database Systems'], ['parallel-programming', 'parallel-programming.html', 'Parallel & Concurrent Programming'], ['cryptography', 'cryptography.html', 'Cryptography'], ['deep-learning', 'deep-learning.html', 'Deep Learning'], ['nlp', 'nlp.html', 'Natural Language Processing'], ['computer-vision', 'computer-vision.html', 'Computer Vision'], ['capstone', 'capstone.html', 'Senior Capstone Project']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

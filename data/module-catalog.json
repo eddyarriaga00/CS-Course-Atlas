@@ -52,7 +52,8 @@
   "game-design",
   "game-math",
   "game-engines",
-  "game-ai"
+  "game-ai",
+  "multiplayer-games"
  ],
  "sequence": [
   "python-first-programs",
@@ -296,7 +297,11 @@
   "gai-decisions",
   "gai-movement",
   "gai-pathfinding",
-  "gai-advanced"
+  "gai-advanced",
+  "mp-foundations",
+  "mp-lag",
+  "mp-sync",
+  "mp-production"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -540,7 +545,11 @@
   "gai-decisions": "game-ai",
   "gai-movement": "game-ai",
   "gai-pathfinding": "game-ai",
-  "gai-advanced": "game-ai"
+  "gai-advanced": "game-ai",
+  "mp-foundations": "multiplayer-games",
+  "mp-lag": "multiplayer-games",
+  "mp-sync": "multiplayer-games",
+  "mp-production": "multiplayer-games"
  },
  "modules": [
   {
@@ -4650,6 +4659,74 @@
    "es": {
     "title": "Percepción, estrategia y aprendizaje",
     "description": "Cómo la IA de un juego percibe, razona sobre el espacio, juega juegos por turnos y se adapta: percepción con conos de visión enfocada y periférica, línea de visión, oído que rodea las paredes, medidores de alerta y memoria de la última posición conocida, mapas de búsqueda para objetivos perdidos, mapas de influencia para control, tensión y líneas de frente, minimax con poda alfa-beta y ordenamiento de jugadas en un juego original de tesoros, búsqueda de árbol Monte Carlo con UCB1 y simulaciones con semilla, Q-learning tabular y ajuste dinámico de dificultad que mantiene las carreras parejas sin sentirse injusto."
+   }
+  },
+  {
+   "id": "mp-foundations",
+   "title": "Networking for Games",
+   "description": "Why online play is hard and how a game server is put together: latency, jitter, loss and bandwidth measured on simulated connections, peer-to-peer meshes versus authoritative client-server versus relays (and NAT), UDP versus TCP and how games add only the reliability they need, the fixed-tick server loop with snapshots and why tick rate is not frame rate, and serialisation with bit packing, quantisation and delta compression, with every byte counted. Every example is a live page that runs a server and its clients over a seeded simulated network and draws each point of view side by side.",
+   "difficulty": "advanced",
+   "topics": [
+    "Latency, Jitter and Loss",
+    "Network Architectures",
+    "Transport: UDP, TCP and Reliability",
+    "Ticks, Snapshots and the Server Loop",
+    "Serialisation and Bandwidth"
+   ],
+   "es": {
+    "title": "Redes para videojuegos",
+    "description": "Por qué el juego en línea es difícil y cómo se arma un servidor de juego: latencia, jitter, pérdida y ancho de banda medidos sobre conexiones simuladas, mallas entre pares frente a cliente-servidor autoritativo frente a relés (y NAT), UDP frente a TCP y cómo los juegos agregan solo la confiabilidad que necesitan, el ciclo del servidor con ticks fijos y snapshots y por qué la tasa de ticks no es la tasa de cuadros, y la serialización con empaquetado de bits, cuantización y compresión delta, contando cada byte. Cada ejemplo es una página en vivo que ejecuta un servidor y sus clientes sobre una red simulada con semilla y dibuja cada punto de vista lado a lado."
+   }
+  },
+  {
+   "id": "mp-lag",
+   "title": "Hiding Latency",
+   "description": "The techniques that make a game with a 150 ms round trip feel instant: client-side prediction that runs your own inputs immediately, server reconciliation that resets to the authoritative state and replays unacknowledged inputs, entity interpolation that buffers remote players and draws them slightly in the past, lag compensation where the server rewinds its history to judge a shot by what the shooter saw, and extrapolation and dead reckoning, with the overshoots and corrections they cause. Each live page shows the server and every client side by side so the lag, the correction and the smoothing are visible.",
+   "difficulty": "advanced",
+   "topics": [
+    "Client-Side Prediction",
+    "Server Reconciliation",
+    "Entity Interpolation",
+    "Lag Compensation",
+    "Extrapolation and Dead Reckoning"
+   ],
+   "es": {
+    "title": "Ocultar la latencia",
+    "description": "Las técnicas que hacen que un juego con 150 ms de ida y vuelta se sienta instantáneo: la predicción del lado del cliente, que ejecuta tus propias entradas de inmediato; la reconciliación con el servidor, que vuelve al estado autoritativo y reproduce las entradas sin confirmar; la interpolación de entidades, que guarda en un búfer a los jugadores remotos y los dibuja un poco en el pasado; la compensación de lag, en la que el servidor rebobina su historial para juzgar un disparo según lo que vio quien disparó; y la extrapolación y la navegación por estima, con los excesos y correcciones que provocan. Cada página en vivo muestra el servidor y cada cliente lado a lado para que se vean el retraso, la corrección y el suavizado."
+   }
+  },
+  {
+   "id": "mp-sync",
+   "title": "Synchronisation Models",
+   "description": "The different ways to keep several copies of a game in agreement: deterministic lockstep, where only commands travel and every peer must compute bit-identical results (and the float, ordering and random-number traps that break it), rollback netcode in the style of GGPO that predicts remote inputs and resimulates when they arrive, state synchronisation with areas of interest and priority under a bandwidth budget, authority and ownership of objects with epoch-numbered handoffs, and clock synchronisation that estimates offset and round trip like NTP. The main example runs a lockstep skirmish that detects a desync with checksums and recovers from it.",
+   "difficulty": "advanced",
+   "topics": [
+    "Deterministic Lockstep",
+    "Rollback Netcode",
+    "State Sync and Interest Management",
+    "Authority and Ownership",
+    "Clock Synchronisation"
+   ],
+   "es": {
+    "title": "Modelos de sincronización",
+    "description": "Las distintas maneras de mantener de acuerdo varias copias de un juego: el lockstep determinista, en el que solo viajan comandos y cada par debe calcular resultados idénticos bit a bit (y las trampas de los floats, el orden y los números aleatorios que lo rompen), el netcode con rollback al estilo GGPO, que predice las entradas remotas y vuelve a simular cuando llegan, la sincronización de estado con áreas de interés y prioridades bajo un presupuesto de ancho de banda, la autoridad y la propiedad de los objetos con traspasos numerados por épocas, y la sincronización de relojes que estima el desfase y la ida y vuelta como NTP. El ejemplo principal ejecuta una escaramuza en lockstep que detecta una desincronización con sumas de verificación y se recupera."
+   }
+  },
+  {
+   "id": "mp-production",
+   "title": "Running Online Games",
+   "description": "Everything around the netcode that a live multiplayer game needs: matchmaking with Elo ratings, queues whose rating window widens with waiting time and region choice by ping; lobbies, sessions and fleets of dedicated servers scaled through a day of traffic; cheating and security, where the server validates speed, fire rate and rewind claims, rate-limits with a token bucket and accepts that obfuscation and validation cannot stop every cheat; reliability and operations with tick-time percentiles, alerts, reconnects with a grace period and host migration; and testing with simulated network conditions, bots, fuzzing over seeds and deterministic replays.",
+   "difficulty": "advanced",
+   "topics": [
+    "Matchmaking and Skill Ratings",
+    "Lobbies, Sessions and Dedicated Servers",
+    "Cheating and Security",
+    "Reliability and Operations",
+    "Testing Networked Games"
+   ],
+   "es": {
+    "title": "Operar juegos en línea",
+    "description": "Todo lo que rodea al código de red y que necesita un juego multijugador en vivo: emparejamiento con ratings Elo, colas cuya ventana de rating se amplía con el tiempo de espera y elección de región por ping; lobbies, sesiones y flotas de servidores dedicados escaladas a lo largo de un día de tráfico; trampas y seguridad, donde el servidor valida la velocidad, la cadencia de disparo y los pedidos de rebobinado, limita la tasa con un cubo de fichas y acepta que la ofuscación y la validación no pueden detener todas las trampas; confiabilidad y operación con percentiles del tiempo de tick, alertas, reconexiones con período de gracia y migración de anfitrión; y pruebas con condiciones de red simuladas, bots, fuzzing sobre semillas y repeticiones deterministas."
    }
   }
  ]

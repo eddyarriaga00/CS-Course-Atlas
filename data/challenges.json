@@ -31729,5 +31729,637 @@
     ]
    ]
   }
+ ],
+ "mp-foundations": [
+  {
+   "id": "mp-link-stats",
+   "lang": "js",
+   "title": {
+    "en": "Measure a connection",
+    "es": "Medir una conexión"
+   },
+   "prompt": {
+    "en": "Write `linkStats(rtts)`. `rtts` lists round-trip times in milliseconds in the order the pings were sent; a lost ping is `null`. Return `{ lossPct, avg, jitter }`: the percentage of lost pings, the average of the received round trips, and the jitter, defined as the average absolute difference between consecutive received round trips (skip the nulls). Round all three to 1 decimal with `Math.round(x * 10) / 10`. If fewer than two pings were received, jitter is 0; if none were received, avg is 0.",
+    "es": "Escribe `linkStats(rtts)`. `rtts` enumera tiempos de ida y vuelta en milisegundos en el orden en que se enviaron los pings; un ping perdido es `null`. Devuelve `{ lossPct, avg, jitter }`: el porcentaje de pings perdidos, el promedio de las idas y vueltas recibidas y el jitter, definido como el promedio de la diferencia absoluta entre idas y vueltas recibidas consecutivas (salta los null). Redondea los tres a 1 decimal con `Math.round(x * 10) / 10`. Si se recibieron menos de dos pings, el jitter es 0; si no se recibió ninguno, avg es 0."
+   },
+   "starter": "function linkStats(rtts) {\n  const got = rtts.filter((r) => r !== null);\n  const avg = got.reduce((a, b) => a + b, 0) / rtts.length;\n  return { lossPct: 0, avg, jitter: 0 };\n}\n",
+   "solution": "function linkStats(rtts) {\n  const r1 = (x) => Math.round(x * 10) / 10;\n  const got = rtts.filter((r) => r !== null);\n  const lossPct = rtts.length ? (rtts.length - got.length) / rtts.length * 100 : 0;\n  const avg = got.length ? got.reduce((a, b) => a + b, 0) / got.length : 0;\n  let sum = 0;\n  for (let i = 1; i < got.length; i++) sum += Math.abs(got[i] - got[i - 1]);\n  const jitter = got.length > 1 ? sum / (got.length - 1) : 0;\n  return { lossPct: r1(lossPct), avg: r1(avg), jitter: r1(jitter) };\n}\n",
+   "hint": {
+    "en": "Filter out the nulls first. Loss uses the full length, the average uses only the received values, and jitter walks the received list comparing each value with the previous one.",
+    "es": "Primero filtra los null. La pérdida usa el largo completo, el promedio usa solo los valores recibidos, y el jitter recorre la lista de recibidos comparando cada valor con el anterior."
+   },
+   "tests": [
+    [
+     "linkStats([50, 60, 40, 50])",
+     "{\"lossPct\":0,\"avg\":50,\"jitter\":13.3}"
+    ],
+    [
+     "linkStats([20, null, 30, null])",
+     "{\"lossPct\":50,\"avg\":25,\"jitter\":10}"
+    ],
+    [
+     "linkStats([100])",
+     "{\"lossPct\":0,\"avg\":100,\"jitter\":0}"
+    ],
+    [
+     "linkStats([null, null])",
+     "{\"lossPct\":100,\"avg\":0,\"jitter\":0}"
+    ],
+    [
+     "linkStats([33, 35, null, 31, 90, 32])",
+     "{\"lossPct\":16.7,\"avg\":44.2,\"jitter\":30.8}"
+    ]
+   ]
+  },
+  {
+   "id": "mp-bits-for-range",
+   "lang": "js",
+   "title": {
+    "en": "Bits for a quantised value",
+    "es": "Bits para un valor cuantizado"
+   },
+   "prompt": {
+    "en": "Write `bitsFor(min, max, step)`: the number of bits needed to send a value in `[min, max]` quantised to multiples of `step` from `min`. The number of distinct values is `Math.round((max - min) / step) + 1`; return the smallest `b` with `2 ** b` at least that count (a single possible value needs 0 bits). Do not use `Math.log2`, which can round badly near powers of two.",
+    "es": "Escribe `bitsFor(min, max, step)`: la cantidad de bits necesaria para enviar un valor en `[min, max]` cuantizado a múltiplos de `step` desde `min`. La cantidad de valores distintos es `Math.round((max - min) / step) + 1`; devuelve el menor `b` tal que `2 ** b` sea al menos esa cantidad (un único valor posible necesita 0 bits). No uses `Math.log2`, que puede redondear mal cerca de las potencias de dos."
+   },
+   "starter": "function bitsFor(min, max, step) {\n  return Math.ceil((max - min) / step);\n}\n",
+   "solution": "function bitsFor(min, max, step) {\n  const count = Math.round((max - min) / step) + 1;\n  let bits = 0;\n  while (2 ** bits < count) bits++;\n  return bits;\n}\n",
+   "hint": {
+    "en": "Count the values first, then double a counter until it covers them: start at `bits = 0` and loop while `2 ** bits < count`.",
+    "es": "Primero cuenta los valores y luego duplica un contador hasta cubrirlos: empieza con `bits = 0` y repite mientras `2 ** bits < count`."
+   },
+   "tests": [
+    [
+     "bitsFor(0, 1023, 1)",
+     "10"
+    ],
+    [
+     "bitsFor(0, 1024, 1)",
+     "11"
+    ],
+    [
+     "bitsFor(0, 100, 1)",
+     "7"
+    ],
+    [
+     "bitsFor(-1, 1, 0.01)",
+     "8"
+    ],
+    [
+     "bitsFor(5, 5, 1)",
+     "0"
+    ],
+    [
+     "bitsFor(0, 1023.9375, 0.0625)",
+     "14"
+    ]
+   ]
+  },
+  {
+   "id": "mp-snapshot-bytes",
+   "lang": "js",
+   "title": {
+    "en": "Snapshot bandwidth",
+    "es": "Ancho de banda de un snapshot"
+   },
+   "prompt": {
+    "en": "Write `snapshotBandwidth(entities, bitsPerEntity, headerBits, tickRate)`. One snapshot holds `headerBits` plus `bitsPerEntity` for every entity, rounded up to whole bytes; every packet also pays 28 bytes of IP and UDP headers. Return `{ bytes, bytesPerSecond }` where `bytes` is the packet size including the 28 bytes and `bytesPerSecond` is `bytes * tickRate`.",
+    "es": "Escribe `snapshotBandwidth(entities, bitsPerEntity, headerBits, tickRate)`. Un snapshot contiene `headerBits` más `bitsPerEntity` por cada entidad, redondeado hacia arriba a bytes completos; cada paquete además paga 28 bytes de encabezados IP y UDP. Devuelve `{ bytes, bytesPerSecond }`, donde `bytes` es el tamaño del paquete incluidos los 28 bytes y `bytesPerSecond` es `bytes * tickRate`."
+   },
+   "starter": "function snapshotBandwidth(entities, bitsPerEntity, headerBits, tickRate) {\n  const bytes = entities * bitsPerEntity / 8;\n  return { bytes, bytesPerSecond: bytes * tickRate };\n}\n",
+   "solution": "function snapshotBandwidth(entities, bitsPerEntity, headerBits, tickRate) {\n  const bytes = Math.ceil((headerBits + entities * bitsPerEntity) / 8) + 28;\n  return { bytes, bytesPerSecond: bytes * tickRate };\n}\n",
+   "hint": {
+    "en": "Add the header bits to the entity bits before dividing by 8, round up with `Math.ceil`, then add the 28 header bytes.",
+    "es": "Suma los bits del encabezado a los de las entidades antes de dividir entre 8, redondea hacia arriba con `Math.ceil` y luego suma los 28 bytes de encabezado."
+   },
+   "tests": [
+    [
+     "snapshotBandwidth(16, 50, 0, 20)",
+     "{\"bytes\":128,\"bytesPerSecond\":2560}"
+    ],
+    [
+     "snapshotBandwidth(2, 20, 16, 20)",
+     "{\"bytes\":35,\"bytesPerSecond\":700}"
+    ],
+    [
+     "snapshotBandwidth(0, 50, 16, 60)",
+     "{\"bytes\":30,\"bytesPerSecond\":1800}"
+    ],
+    [
+     "snapshotBandwidth(10, 33, 3, 30)",
+     "{\"bytes\":70,\"bytesPerSecond\":2100}"
+    ]
+   ]
+  },
+  {
+   "id": "mp-fixed-tick",
+   "lang": "js",
+   "title": {
+    "en": "A fixed-tick server step",
+    "es": "Un paso de servidor con ticks fijos"
+   },
+   "prompt": {
+    "en": "Write `serverWake(acc, elapsedMs, tickMs, maxTicks)` for one wake-up of a fixed-tick server. Add `elapsedMs` to the accumulator `acc`, then run whole ticks while `acc >= tickMs`, subtracting `tickMs` each time, but never more than `maxTicks` in one wake-up; if the limit is hit, drop the leftover time (set `acc` to 0) so the server does not spiral. Return `{ ticks, acc }`.",
+    "es": "Escribe `serverWake(acc, elapsedMs, tickMs, maxTicks)` para un despertar de un servidor con ticks fijos. Suma `elapsedMs` al acumulador `acc` y luego ejecuta ticks completos mientras `acc >= tickMs`, restando `tickMs` cada vez, pero nunca más de `maxTicks` en un despertar; si se alcanza el límite, descarta el tiempo sobrante (pon `acc` en 0) para que el servidor no entre en espiral. Devuelve `{ ticks, acc }`."
+   },
+   "starter": "function serverWake(acc, elapsedMs, tickMs, maxTicks) {\n  return { ticks: Math.floor(elapsedMs / tickMs), acc: 0 };\n}\n",
+   "solution": "function serverWake(acc, elapsedMs, tickMs, maxTicks) {\n  acc += elapsedMs;\n  let ticks = 0;\n  while (acc >= tickMs) {\n    if (ticks === maxTicks) { acc = 0; break; }\n    acc -= tickMs;\n    ticks++;\n  }\n  return { ticks, acc };\n}\n",
+   "hint": {
+    "en": "Keep the leftover in `acc` between wake-ups: 30 ms leftover plus 25 ms elapsed is one 50 ms tick with 5 ms left. Check the limit inside the loop before running another tick.",
+    "es": "Guarda el sobrante en `acc` entre despertares: 30 ms de sobrante más 25 ms transcurridos son un tick de 50 ms con 5 ms de sobra. Revisa el límite dentro del ciclo antes de ejecutar otro tick."
+   },
+   "tests": [
+    [
+     "serverWake(30, 25, 50, 5)",
+     "{\"ticks\":1,\"acc\":5}"
+    ],
+    [
+     "serverWake(0, 49, 50, 5)",
+     "{\"ticks\":0,\"acc\":49}"
+    ],
+    [
+     "serverWake(10, 140, 50, 5)",
+     "{\"ticks\":3,\"acc\":0}"
+    ],
+    [
+     "serverWake(0, 1000, 50, 4)",
+     "{\"ticks\":4,\"acc\":0}"
+    ],
+    [
+     "serverWake(20, 200, 50, 4)",
+     "{\"ticks\":4,\"acc\":20}"
+    ]
+   ]
+  }
+ ],
+ "mp-lag": [
+  {
+   "id": "mp-interpolate",
+   "lang": "js",
+   "title": {
+    "en": "Interpolate a remote player",
+    "es": "Interpolar a un jugador remoto"
+   },
+   "prompt": {
+    "en": "Write `interpolate(snapshots, renderTime)`. `snapshots` is an array of `{t, x, y}` sorted by `t`. Find the two snapshots `a` and `b` with `a.t <= renderTime < b.t` and return `{x, y}` blended linearly between them. If `renderTime` is before the first snapshot return the first one's position; if no snapshot is newer than `renderTime` (the buffer ran dry) return the last one's position. Round `x` and `y` to 2 decimals with `Math.round(v * 100) / 100`.",
+    "es": "Escribe `interpolate(snapshots, renderTime)`. `snapshots` es un arreglo de `{t, x, y}` ordenado por `t`. Encuentra los dos snapshots `a` y `b` con `a.t <= renderTime < b.t` y devuelve `{x, y}` mezclado linealmente entre ellos. Si `renderTime` es anterior al primer snapshot, devuelve la posición del primero; si ningún snapshot es más nuevo que `renderTime` (el búfer se vació), devuelve la posición del último. Redondea `x` e `y` a 2 decimales con `Math.round(v * 100) / 100`."
+   },
+   "starter": "function interpolate(snapshots, renderTime) {\n  const last = snapshots[snapshots.length - 1];\n  return { x: last.x, y: last.y };\n}\n",
+   "solution": "function interpolate(snapshots, renderTime) {\n  const r2 = (v) => Math.round(v * 100) / 100;\n  const first = snapshots[0], last = snapshots[snapshots.length - 1];\n  if (renderTime < first.t) return { x: first.x, y: first.y };\n  for (let i = 0; i + 1 < snapshots.length; i++) {\n    const a = snapshots[i], b = snapshots[i + 1];\n    if (a.t <= renderTime && renderTime < b.t) {\n      const f = (renderTime - a.t) / (b.t - a.t);\n      return { x: r2(a.x + (b.x - a.x) * f), y: r2(a.y + (b.y - a.y) * f) };\n    }\n  }\n  return { x: last.x, y: last.y };\n}\n",
+   "hint": {
+    "en": "Walk consecutive pairs. The blend factor is `(renderTime - a.t) / (b.t - a.t)`, between 0 and 1. Handle the two edge cases before or after the loop.",
+    "es": "Recorre pares consecutivos. El factor de mezcla es `(renderTime - a.t) / (b.t - a.t)`, entre 0 y 1. Resuelve los dos casos límite antes o después del ciclo."
+   },
+   "tests": [
+    [
+     "interpolate([{t:0,x:0,y:0},{t:50,x:10,y:20},{t:100,x:20,y:20}], 25)",
+     "{\"x\":5,\"y\":10}"
+    ],
+    [
+     "interpolate([{t:0,x:0,y:0},{t:50,x:10,y:20},{t:100,x:20,y:20}], 60)",
+     "{\"x\":12,\"y\":20}"
+    ],
+    [
+     "interpolate([{t:100,x:3,y:4},{t:150,x:5,y:4}], 80)",
+     "{\"x\":3,\"y\":4}"
+    ],
+    [
+     "interpolate([{t:0,x:0,y:0},{t:50,x:10,y:20}], 70)",
+     "{\"x\":10,\"y\":20}"
+    ],
+    [
+     "interpolate([{t:0,x:1,y:1},{t:30,x:2,y:-1}], 10)",
+     "{\"x\":1.33,\"y\":0.33}"
+    ]
+   ]
+  },
+  {
+   "id": "mp-reconcile",
+   "lang": "js",
+   "title": {
+    "en": "Reconcile with the server",
+    "es": "Reconciliar con el servidor"
+   },
+   "prompt": {
+    "en": "Write `reconcile(serverX, ackSeq, pending)`. The server says the player is at `serverX` after processing every input up to and including sequence number `ackSeq`. `pending` is the client's list of `{seq, dx}` inputs not yet known to be processed, in order. Drop the acknowledged inputs, replay the others on top of `serverX` (each adds `dx`), and return `{ x, pending }` where `pending` lists the remaining sequence numbers.",
+    "es": "Escribe `reconcile(serverX, ackSeq, pending)`. El servidor dice que el jugador está en `serverX` después de procesar todas las entradas hasta el número de secuencia `ackSeq` inclusive. `pending` es la lista del cliente de entradas `{seq, dx}` que todavía no sabe si se procesaron, en orden. Descarta las entradas confirmadas, reproduce las demás sobre `serverX` (cada una suma `dx`) y devuelve `{ x, pending }`, donde `pending` enumera los números de secuencia que quedan."
+   },
+   "starter": "function reconcile(serverX, ackSeq, pending) {\n  return { x: serverX, pending: [] };\n}\n",
+   "solution": "function reconcile(serverX, ackSeq, pending) {\n  const rest = pending.filter((i) => i.seq > ackSeq);\n  let x = serverX;\n  for (const i of rest) x += i.dx;\n  return { x, pending: rest.map((i) => i.seq) };\n}\n",
+   "hint": {
+    "en": "Keep only inputs with `seq > ackSeq`; the server state already includes the others. Then start from `serverX` and add each remaining `dx` in order.",
+    "es": "Quédate solo con las entradas con `seq > ackSeq`; el estado del servidor ya incluye las otras. Luego empieza en `serverX` y suma cada `dx` restante en orden."
+   },
+   "tests": [
+    [
+     "reconcile(10, 3, [{seq:2,dx:1},{seq:3,dx:1},{seq:4,dx:2},{seq:5,dx:-1}])",
+     "{\"x\":11,\"pending\":[4,5]}"
+    ],
+    [
+     "reconcile(0, 9, [{seq:8,dx:5},{seq:9,dx:5}])",
+     "{\"x\":0,\"pending\":[]}"
+    ],
+    [
+     "reconcile(7, 0, [{seq:1,dx:3},{seq:2,dx:3}])",
+     "{\"x\":13,\"pending\":[1,2]}"
+    ],
+    [
+     "reconcile(-4, 5, [])",
+     "{\"x\":-4,\"pending\":[]}"
+    ]
+   ]
+  },
+  {
+   "id": "mp-rewind-hit",
+   "lang": "js",
+   "title": {
+    "en": "Rewind a hit check",
+    "es": "Rebobinar una comprobación de impacto"
+   },
+   "prompt": {
+    "en": "Write `rewindHit(history, shotTime, aim, radius, now, maxRewind)`. `history` is the target's positions `{t, x, y}` sorted by time. The server rewinds to `shotTime`, but never further back than `now - maxRewind`. Interpolate the target's position at that time between the surrounding history entries (clamp to the first or last entry outside the range) and return `true` if the distance from `aim` `{x, y}` is at most `radius`. Use `Math.sqrt`.",
+    "es": "Escribe `rewindHit(history, shotTime, aim, radius, now, maxRewind)`. `history` son las posiciones del objetivo `{t, x, y}` ordenadas por tiempo. El servidor rebobina hasta `shotTime`, pero nunca más atrás que `now - maxRewind`. Interpola la posición del objetivo en ese tiempo entre las entradas del historial que lo rodean (usa la primera o la última fuera del rango) y devuelve `true` si la distancia a `aim` `{x, y}` es como mucho `radius`. Usa `Math.sqrt`."
+   },
+   "starter": "function rewindHit(history, shotTime, aim, radius, now, maxRewind) {\n  const p = history[history.length - 1];\n  return Math.sqrt((p.x - aim.x) ** 2 + (p.y - aim.y) ** 2) <= radius;\n}\n",
+   "solution": "function rewindHit(history, shotTime, aim, radius, now, maxRewind) {\n  const t = Math.max(shotTime, now - maxRewind);\n  let p = history[history.length - 1];\n  if (t <= history[0].t) p = history[0];\n  else for (let i = 0; i + 1 < history.length; i++) {\n    const a = history[i], b = history[i + 1];\n    if (a.t <= t && t <= b.t) { const f = (t - a.t) / (b.t - a.t); p = { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f }; break; }\n  }\n  return Math.sqrt((p.x - aim.x) ** 2 + (p.y - aim.y) ** 2) <= radius;\n}\n",
+   "hint": {
+    "en": "First clamp the time: `Math.max(shotTime, now - maxRewind)`. Then find the pair of history entries around it and blend, exactly like interpolation on the client.",
+    "es": "Primero limita el tiempo: `Math.max(shotTime, now - maxRewind)`. Luego busca el par de entradas del historial que lo rodean y mezcla, igual que la interpolación en el cliente."
+   },
+   "tests": [
+    [
+     "rewindHit([{t:0,x:0,y:0},{t:50,x:10,y:0},{t:100,x:20,y:0}], 25, {x:5,y:0}, 2, 100, 250)",
+     "true"
+    ],
+    [
+     "rewindHit([{t:0,x:0,y:0},{t:50,x:10,y:0},{t:100,x:20,y:0}], 25, {x:5,y:0}, 2, 300, 250)",
+     "false"
+    ],
+    [
+     "rewindHit([{t:0,x:0,y:0},{t:50,x:10,y:0},{t:100,x:20,y:0}], 25, {x:20,y:0}, 2, 100, 250)",
+     "false"
+    ],
+    [
+     "rewindHit([{t:0,x:0,y:0},{t:100,x:0,y:30}], 50, {x:4,y:15}, 5, 120, 200)",
+     "true"
+    ],
+    [
+     "rewindHit([{t:200,x:0,y:0},{t:250,x:10,y:0}], 100, {x:0,y:1}, 1, 260, 300)",
+     "true"
+    ]
+   ]
+  },
+  {
+   "id": "mp-dead-reckon",
+   "lang": "js",
+   "title": {
+    "en": "When to send an update",
+    "es": "Cuándo enviar una actualización"
+   },
+   "prompt": {
+    "en": "Write `needsUpdate(lastSent, now, threshold)` for dead reckoning on the sender. `lastSent` is `{t, x, y, vx, vy}` (time in ms, velocity in units per second), `now` is `{t, x, y}`, the true current state. Receivers guess `x = lastSent.x + lastSent.vx * dt` (and the same for `y`) with `dt` in seconds since `lastSent.t`. Return `true` if the guess is more than `threshold` away from the true position, or if 1000 ms or more have passed since `lastSent.t` (a heartbeat).",
+    "es": "Escribe `needsUpdate(lastSent, now, threshold)` para la navegación por estima en el emisor. `lastSent` es `{t, x, y, vx, vy}` (tiempo en ms, velocidad en unidades por segundo) y `now` es `{t, x, y}`, el estado real actual. Los receptores estiman `x = lastSent.x + lastSent.vx * dt` (y lo mismo para `y`) con `dt` en segundos desde `lastSent.t`. Devuelve `true` si la estimación está a más de `threshold` de la posición real, o si pasaron 1000 ms o más desde `lastSent.t` (un latido)."
+   },
+   "starter": "function needsUpdate(lastSent, now, threshold) {\n  return Math.abs(now.x - lastSent.x) > threshold;\n}\n",
+   "solution": "function needsUpdate(lastSent, now, threshold) {\n  if (now.t - lastSent.t >= 1000) return true;\n  const dt = (now.t - lastSent.t) / 1000;\n  const gx = lastSent.x + lastSent.vx * dt, gy = lastSent.y + lastSent.vy * dt;\n  return Math.sqrt((now.x - gx) ** 2 + (now.y - gy) ** 2) > threshold;\n}\n",
+   "hint": {
+    "en": "Convert the elapsed milliseconds to seconds before multiplying by the velocity, then compare the distance between guess and truth with the threshold. Check the heartbeat first.",
+    "es": "Convierte los milisegundos transcurridos a segundos antes de multiplicar por la velocidad y luego compara la distancia entre la estimación y la realidad con el umbral. Revisa primero el latido."
+   },
+   "tests": [
+    [
+     "needsUpdate({t:0,x:0,y:0,vx:100,vy:0}, {t:500,x:50,y:0}, 2)",
+     "false"
+    ],
+    [
+     "needsUpdate({t:0,x:0,y:0,vx:100,vy:0}, {t:500,x:50,y:3}, 2)",
+     "true"
+    ],
+    [
+     "needsUpdate({t:0,x:0,y:0,vx:100,vy:0}, {t:1000,x:100,y:0}, 2)",
+     "true"
+    ],
+    [
+     "needsUpdate({t:200,x:10,y:10,vx:0,vy:-40}, {t:450,x:10,y:0}, 0.5)",
+     "false"
+    ],
+    [
+     "needsUpdate({t:0,x:0,y:0,vx:30,vy:40}, {t:100,x:0,y:0}, 4)",
+     "true"
+    ]
+   ]
+  }
+ ],
+ "mp-sync": [
+  {
+   "id": "mp-clock-offset",
+   "lang": "js",
+   "title": {
+    "en": "Estimate the server clock",
+    "es": "Estimar el reloj del servidor"
+   },
+   "prompt": {
+    "en": "Write `estimateClock(samples)`. Each sample is `[t0, t1, t2, t3]`: client send time, server receive time, server reply time and client receive time. For each sample `rtt = (t3 - t0) - (t2 - t1)` and `offset = ((t1 - t0) + (t2 - t3)) / 2`. Return `{ offset, rtt }` of the sample with the lowest round trip (the first one on a tie).",
+    "es": "Escribe `estimateClock(samples)`. Cada muestra es `[t0, t1, t2, t3]`: hora de envío del cliente, hora de recepción del servidor, hora de respuesta del servidor y hora de recepción del cliente. Para cada muestra `rtt = (t3 - t0) - (t2 - t1)` y `offset = ((t1 - t0) + (t2 - t3)) / 2`. Devuelve `{ offset, rtt }` de la muestra con la menor ida y vuelta (la primera en caso de empate)."
+   },
+   "starter": "function estimateClock(samples) {\n  const [t0, t1, t2, t3] = samples[0];\n  return { offset: t1 - t0, rtt: t3 - t0 };\n}\n",
+   "solution": "function estimateClock(samples) {\n  let best = null;\n  for (const [t0, t1, t2, t3] of samples) {\n    const rtt = (t3 - t0) - (t2 - t1);\n    const offset = ((t1 - t0) + (t2 - t3)) / 2;\n    if (best === null || rtt < best.rtt) best = { offset, rtt };\n  }\n  return best;\n}\n",
+   "hint": {
+    "en": "Compute both values for every sample and keep the one whose `rtt` is strictly smaller than the best so far, so ties keep the earlier sample.",
+    "es": "Calcula ambos valores para cada muestra y quédate con la que tenga un `rtt` estrictamente menor que el mejor hasta ahora, así los empates conservan la muestra anterior."
+   },
+   "tests": [
+    [
+     "estimateClock([[1000, 6040, 6041, 1081]])",
+     "{\"offset\":5000,\"rtt\":80}"
+    ],
+    [
+     "estimateClock([[0, 5100, 5102, 150], [200, 5240, 5241, 281], [400, 5470, 5470, 520]])",
+     "{\"offset\":5000,\"rtt\":80}"
+    ],
+    [
+     "estimateClock([[100, 20, 22, 160], [300, 225, 226, 357]])",
+     "{\"offset\":-103,\"rtt\":56}"
+    ],
+    [
+     "estimateClock([[0, 30, 30, 60], [100, 140, 140, 160]])",
+     "{\"offset\":0,\"rtt\":60}"
+    ]
+   ]
+  },
+  {
+   "id": "mp-first-desync",
+   "lang": "js",
+   "title": {
+    "en": "Find the first desync",
+    "es": "Encontrar la primera desincronización"
+   },
+   "prompt": {
+    "en": "Write `firstDesync(turnsA, turnsB)`. Each argument lists, per turn, the units of one peer as `{id, x, y}` objects, in whatever order that peer stores them. Two peers agree on a turn when they have the same set of units with the same integer positions, regardless of order. Return the index of the first turn where they disagree, or `-1` if they agree on every turn. Hint: sort by `id` and compare, or compute an order-independent checksum.",
+    "es": "Escribe `firstDesync(turnsA, turnsB)`. Cada argumento enumera, por turno, las unidades de un par como objetos `{id, x, y}`, en el orden en que ese par las guarda. Dos pares coinciden en un turno cuando tienen el mismo conjunto de unidades con las mismas posiciones enteras, sin importar el orden. Devuelve el índice del primer turno en que no coinciden, o `-1` si coinciden en todos. Pista: ordena por `id` y compara, o calcula una suma de verificación que no dependa del orden."
+   },
+   "starter": "function firstDesync(turnsA, turnsB) {\n  for (let t = 0; t < turnsA.length; t++) {\n    if (JSON.stringify(turnsA[t]) !== JSON.stringify(turnsB[t])) return t;\n  }\n  return -1;\n}\n",
+   "solution": "function firstDesync(turnsA, turnsB) {\n  const key = (units) => units.slice().sort((a, b) => a.id - b.id).map((u) => u.id + \":\" + u.x + \":\" + u.y).join(\"|\");\n  for (let t = 0; t < turnsA.length; t++) {\n    if (key(turnsA[t]) !== key(turnsB[t])) return t;\n  }\n  return -1;\n}\n",
+   "hint": {
+    "en": "Build a canonical key for each turn: copy the list, sort it by `id`, and join `id:x:y` strings. Equal keys mean the peers agree.",
+    "es": "Arma una clave canónica para cada turno: copia la lista, ordénala por `id` y une cadenas `id:x:y`. Claves iguales significan que los pares coinciden."
+   },
+   "tests": [
+    [
+     "firstDesync([[{id:1,x:0,y:0},{id:2,x:5,y:5}]], [[{id:2,x:5,y:5},{id:1,x:0,y:0}]])",
+     "-1"
+    ],
+    [
+     "firstDesync([[{id:1,x:0,y:0}],[{id:1,x:1,y:0}],[{id:1,x:2,y:0}]], [[{id:1,x:0,y:0}],[{id:1,x:1,y:0}],[{id:1,x:3,y:0}]])",
+     "2"
+    ],
+    [
+     "firstDesync([[{id:1,x:0,y:0},{id:2,x:1,y:1}],[{id:2,x:1,y:2},{id:1,x:0,y:1}]], [[{id:2,x:1,y:1},{id:1,x:0,y:0}],[{id:1,x:0,y:1},{id:2,x:2,y:1}]])",
+     "1"
+    ],
+    [
+     "firstDesync([[{id:1,x:0,y:0}]], [[{id:1,x:0,y:0},{id:2,x:0,y:0}]])",
+     "0"
+    ],
+    [
+     "firstDesync([], [])",
+     "-1"
+    ]
+   ]
+  },
+  {
+   "id": "mp-rollback-plan",
+   "lang": "js",
+   "title": {
+    "en": "How far to roll back",
+    "es": "Cuánto retroceder"
+   },
+   "prompt": {
+    "en": "Write `rollbackPlan(predicted, actual, currentFrame)`. `predicted[f]` is the remote input the game assumed for frame `f`, and `actual` maps frame numbers (as keys) to the real inputs that have just arrived. Find the earliest frame in `actual` whose real input differs from `predicted`. Return `{ from, resimulate }` where `from` is that frame and `resimulate` is `currentFrame - from` (the frames to replay). If no arrived input differs, return `{ from: -1, resimulate: 0 }`.",
+    "es": "Escribe `rollbackPlan(predicted, actual, currentFrame)`. `predicted[f]` es la entrada remota que el juego supuso para el cuadro `f`, y `actual` asocia números de cuadro (como claves) con las entradas reales que acaban de llegar. Encuentra el cuadro más temprano de `actual` cuya entrada real difiere de `predicted`. Devuelve `{ from, resimulate }`, donde `from` es ese cuadro y `resimulate` es `currentFrame - from` (los cuadros a repetir). Si ninguna entrada recibida difiere, devuelve `{ from: -1, resimulate: 0 }`."
+   },
+   "starter": "function rollbackPlan(predicted, actual, currentFrame) {\n  const frames = Object.keys(actual).map(Number);\n  if (!frames.length) return { from: -1, resimulate: 0 };\n  return { from: frames[0], resimulate: currentFrame - frames[0] };\n}\n",
+   "solution": "function rollbackPlan(predicted, actual, currentFrame) {\n  let from = -1;\n  for (const key of Object.keys(actual)) {\n    const f = Number(key);\n    if (actual[key] !== predicted[f] && (from === -1 || f < from)) from = f;\n  }\n  return from === -1 ? { from: -1, resimulate: 0 } : { from, resimulate: currentFrame - from };\n}\n",
+   "hint": {
+    "en": "Object keys are strings: convert them with `Number` before comparing frames. Only frames where the real input differs from the prediction matter, and you want the smallest one.",
+    "es": "Las claves de un objeto son cadenas: conviértelas con `Number` antes de comparar cuadros. Solo importan los cuadros donde la entrada real difiere de la predicción, y quieres el menor."
+   },
+   "tests": [
+    [
+     "rollbackPlan([0,0,1,1,1,1], {3:1, 4:2}, 6)",
+     "{\"from\":4,\"resimulate\":2}"
+    ],
+    [
+     "rollbackPlan([0,0,1,1,1,1], {2:1, 3:1}, 6)",
+     "{\"from\":-1,\"resimulate\":0}"
+    ],
+    [
+     "rollbackPlan([1,1,1,1,1,1,1,1], {5:0, 2:0, 3:1}, 8)",
+     "{\"from\":2,\"resimulate\":6}"
+    ],
+    [
+     "rollbackPlan([2,2,2], {}, 3)",
+     "{\"from\":-1,\"resimulate\":0}"
+    ]
+   ]
+  },
+  {
+   "id": "mp-aoi",
+   "lang": "js",
+   "title": {
+    "en": "Area of interest",
+    "es": "Área de interés"
+   },
+   "prompt": {
+    "en": "Write `visibleTo(player, entities, radius)`. `player` is `{x, y}` and `entities` is an array of `{id, x, y, team}`. Return the ids of the entities within `radius` of the player (distance at most `radius`, compared with squared distances so no square root is needed), sorted ascending. Entities with `team` equal to `\"spectator\"` are never sent.",
+    "es": "Escribe `visibleTo(player, entities, radius)`. `player` es `{x, y}` y `entities` es un arreglo de `{id, x, y, team}`. Devuelve los ids de las entidades que están a `radius` o menos del jugador (compara distancias al cuadrado para no necesitar raíz cuadrada), ordenados de menor a mayor. Las entidades con `team` igual a `\"spectator\"` nunca se envían."
+   },
+   "starter": "function visibleTo(player, entities, radius) {\n  return entities.map((e) => e.id);\n}\n",
+   "solution": "function visibleTo(player, entities, radius) {\n  return entities\n    .filter((e) => e.team !== \"spectator\")\n    .filter((e) => (e.x - player.x) ** 2 + (e.y - player.y) ** 2 <= radius * radius)\n    .map((e) => e.id)\n    .sort((a, b) => a - b);\n}\n",
+   "hint": {
+    "en": "Compare `dx * dx + dy * dy` with `radius * radius`. Sort the ids numerically with `(a, b) => a - b`, not the default string sort.",
+    "es": "Compara `dx * dx + dy * dy` con `radius * radius`. Ordena los ids numéricamente con `(a, b) => a - b`, no con el orden de texto por defecto."
+   },
+   "tests": [
+    [
+     "visibleTo({x:0,y:0}, [{id:3,x:3,y:4,team:\"red\"},{id:1,x:6,y:0,team:\"red\"},{id:2,x:0,y:-5,team:\"blue\"}], 5)",
+     "[2,3]"
+    ],
+    [
+     "visibleTo({x:10,y:10}, [{id:10,x:10,y:10,team:\"red\"},{id:9,x:11,y:10,team:\"spectator\"}], 1)",
+     "[10]"
+    ],
+    [
+     "visibleTo({x:0,y:0}, [{id:12,x:1,y:1,team:\"a\"},{id:2,x:-1,y:0,team:\"a\"},{id:100,x:0,y:2,team:\"b\"}], 2)",
+     "[2,12,100]"
+    ],
+    [
+     "visibleTo({x:0,y:0}, [], 50)",
+     "[]"
+    ]
+   ]
+  }
+ ],
+ "mp-production": [
+  {
+   "id": "mp-elo",
+   "lang": "js",
+   "title": {
+    "en": "Update Elo ratings",
+    "es": "Actualizar ratings Elo"
+   },
+   "prompt": {
+    "en": "Write `eloUpdate(ra, rb, scoreA, k)`. `scoreA` is 1 if A won, 0 if A lost and 0.5 for a draw. The expected score of A is `1 / (1 + 10 ** ((rb - ra) / 400))` and B's is `1 - ` that. Each rating changes by `k * (actual - expected)`. Return `[newA, newB]`, each rounded to the nearest integer.",
+    "es": "Escribe `eloUpdate(ra, rb, scoreA, k)`. `scoreA` es 1 si ganó A, 0 si perdió y 0.5 si empató. El puntaje esperado de A es `1 / (1 + 10 ** ((rb - ra) / 400))` y el de B es `1 - ` eso. Cada rating cambia en `k * (real - esperado)`. Devuelve `[newA, newB]`, cada uno redondeado al entero más cercano."
+   },
+   "starter": "function eloUpdate(ra, rb, scoreA, k) {\n  return [ra + k * scoreA, rb - k * scoreA];\n}\n",
+   "solution": "function eloUpdate(ra, rb, scoreA, k) {\n  const ea = 1 / (1 + 10 ** ((rb - ra) / 400));\n  const newA = ra + k * (scoreA - ea);\n  const newB = rb + k * ((1 - scoreA) - (1 - ea));\n  return [Math.round(newA), Math.round(newB)];\n}\n",
+   "hint": {
+    "en": "Compute A's expected score first. B's actual score is `1 - scoreA` and its expected score is `1 - ea`, so B's change is exactly the negative of A's.",
+    "es": "Calcula primero el puntaje esperado de A. El puntaje real de B es `1 - scoreA` y su esperado es `1 - ea`, así que el cambio de B es exactamente el negativo del de A."
+   },
+   "tests": [
+    [
+     "eloUpdate(1600, 1600, 1, 32)",
+     "[1616,1584]"
+    ],
+    [
+     "eloUpdate(1500, 1700, 1, 32)",
+     "[1524,1676]"
+    ],
+    [
+     "eloUpdate(1800, 1600, 0, 32)",
+     "[1776,1624]"
+    ],
+    [
+     "eloUpdate(2000, 1000, 1, 20)",
+     "[2000,1000]"
+    ],
+    [
+     "eloUpdate(1400, 1500, 0.5, 40)",
+     "[1406,1494]"
+    ]
+   ]
+  },
+  {
+   "id": "mp-region",
+   "lang": "js",
+   "title": {
+    "en": "Pick a server region",
+    "es": "Elegir la región del servidor"
+   },
+   "prompt": {
+    "en": "Write `chooseRegion(pings, maxPing)`. `pings` is an array with one object per player mapping region names to that player's ping in ms. Consider only regions every player has a ping for. For each region take the worst (largest) ping among the players, and choose the region with the smallest worst ping; break ties alphabetically. If that worst ping is above `maxPing`, or no region is shared, return `null`. Otherwise return `{ region, ping }`.",
+    "es": "Escribe `chooseRegion(pings, maxPing)`. `pings` es un arreglo con un objeto por jugador que asocia nombres de región con el ping de ese jugador en ms. Considera solo las regiones para las que todos los jugadores tienen ping. Para cada región toma el peor ping (el más alto) entre los jugadores y elige la región con el menor peor ping; desempata alfabéticamente. Si ese peor ping supera `maxPing`, o no hay ninguna región en común, devuelve `null`. Si no, devuelve `{ region, ping }`."
+   },
+   "starter": "function chooseRegion(pings, maxPing) {\n  const first = pings[0];\n  const region = Object.keys(first).sort((a, b) => first[a] - first[b])[0];\n  return { region, ping: first[region] };\n}\n",
+   "solution": "function chooseRegion(pings, maxPing) {\n  if (!pings.length) return null;\n  const regions = Object.keys(pings[0]).filter((r) => pings.every((p) => r in p)).sort();\n  let best = null;\n  for (const r of regions) {\n    const worst = Math.max(...pings.map((p) => p[r]));\n    if (best === null || worst < best.ping) best = { region: r, ping: worst };\n  }\n  return best && best.ping <= maxPing ? best : null;\n}\n",
+   "hint": {
+    "en": "Sort the shared region names first; then a strict `<` comparison keeps the alphabetically first region on ties. The worst ping of a region is `Math.max` over the players.",
+    "es": "Ordena primero los nombres de las regiones en común; así una comparación estricta con `<` conserva la primera alfabéticamente en los empates. El peor ping de una región es `Math.max` sobre los jugadores."
+   },
+   "tests": [
+    [
+     "chooseRegion([{eu:30,use:70,usw:120},{eu:110,use:60,usw:90}], 100)",
+     "{\"region\":\"use\",\"ping\":70}"
+    ],
+    [
+     "chooseRegion([{eu:30,use:70},{eu:140,use:150}], 100)",
+     "null"
+    ],
+    [
+     "chooseRegion([{b:50,a:50},{a:40,b:40}], 80)",
+     "{\"region\":\"a\",\"ping\":50}"
+    ],
+    [
+     "chooseRegion([{eu:20,asia:200},{asia:90}], 300)",
+     "{\"region\":\"asia\",\"ping\":200}"
+    ],
+    [
+     "chooseRegion([{eu:20},{use:30}], 300)",
+     "null"
+    ]
+   ]
+  },
+  {
+   "id": "mp-token-bucket",
+   "lang": "js",
+   "title": {
+    "en": "Rate-limit with a token bucket",
+    "es": "Limitar la tasa con un cubo de fichas"
+   },
+   "prompt": {
+    "en": "Write `acceptShots(times, rate, burst)`. `times` lists the times in ms (ascending, starting at 0 or later) at which a client fired. The bucket starts full with `burst` tokens and refills continuously at `rate` tokens per second, never holding more than `burst`. Each shot uses one token if at least one is available (accepted) and is refused otherwise. Return an array of booleans, one per shot.",
+    "es": "Escribe `acceptShots(times, rate, burst)`. `times` enumera los tiempos en ms (ascendentes, desde 0 o más) en que un cliente disparó. El cubo empieza lleno con `burst` fichas y se recarga de forma continua a `rate` fichas por segundo, sin guardar nunca más de `burst`. Cada disparo usa una ficha si hay al menos una disponible (se acepta) y se rechaza en caso contrario. Devuelve un arreglo de booleanos, uno por disparo."
+   },
+   "starter": "function acceptShots(times, rate, burst) {\n  return times.map((t, i) => i < burst);\n}\n",
+   "solution": "function acceptShots(times, rate, burst) {\n  let tokens = burst, last = 0;\n  return times.map((t) => {\n    tokens = Math.min(burst, tokens + (t - last) / 1000 * rate);\n    last = t;\n    if (tokens >= 1) { tokens -= 1; return true; }\n    return false;\n  });\n}\n",
+   "hint": {
+    "en": "Before each shot add `(t - last) / 1000 * rate` tokens, cap at `burst`, and remember `last = t`. Then spend a token if `tokens >= 1`.",
+    "es": "Antes de cada disparo suma `(t - last) / 1000 * rate` fichas, limita a `burst` y recuerda `last = t`. Luego gasta una ficha si `tokens >= 1`."
+   },
+   "tests": [
+    [
+     "acceptShots([0, 10, 20, 30], 10, 3)",
+     "[true,true,true,false]"
+    ],
+    [
+     "acceptShots([0, 100, 200, 300], 10, 1)",
+     "[true,true,true,true]"
+    ],
+    [
+     "acceptShots([0, 50, 100, 150], 10, 1)",
+     "[true,false,true,false]"
+    ],
+    [
+     "acceptShots([0, 0, 1000, 1000, 1000], 2, 2)",
+     "[true,true,true,true,false]"
+    ],
+    [
+     "acceptShots([], 10, 3)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "mp-validate-moves",
+   "lang": "js",
+   "title": {
+    "en": "Validate movement on the server",
+    "es": "Validar el movimiento en el servidor"
+   },
+   "prompt": {
+    "en": "Write `validateMoves(start, moves, maxSpeed)`. `start` is `{x, y}` and `moves` is a list of claimed positions `{t, x, y}` (time in ms, ascending, the first measured from `t = 0` at `start`). A move is accepted if the distance from the last ACCEPTED position, divided by the time since that accepted position in seconds, is at most `maxSpeed`; otherwise it is refused and the server keeps the last accepted position. Return `{ x, y, refused }`: the final accepted position and how many moves were refused. Use `Math.sqrt`.",
+    "es": "Escribe `validateMoves(start, moves, maxSpeed)`. `start` es `{x, y}` y `moves` es una lista de posiciones afirmadas `{t, x, y}` (tiempo en ms, ascendente, la primera medida desde `t = 0` en `start`). Un movimiento se acepta si la distancia desde la última posición ACEPTADA, dividida por el tiempo transcurrido desde esa posición en segundos, es como mucho `maxSpeed`; si no, se rechaza y el servidor conserva la última posición aceptada. Devuelve `{ x, y, refused }`: la posición aceptada final y cuántos movimientos se rechazaron. Usa `Math.sqrt`."
+   },
+   "starter": "function validateMoves(start, moves, maxSpeed) {\n  const last = moves.length ? moves[moves.length - 1] : start;\n  return { x: last.x, y: last.y, refused: 0 };\n}\n",
+   "solution": "function validateMoves(start, moves, maxSpeed) {\n  let x = start.x, y = start.y, t = 0, refused = 0;\n  for (const m of moves) {\n    const dist = Math.sqrt((m.x - x) ** 2 + (m.y - y) ** 2);\n    const dt = (m.t - t) / 1000;\n    if (dt > 0 && dist / dt <= maxSpeed) { x = m.x; y = m.y; t = m.t; }\n    else refused++;\n  }\n  return { x, y, refused };\n}\n",
+   "hint": {
+    "en": "Keep the last accepted position AND its time. A refused move does not update either, so the next move is measured from the older accepted point over a longer time.",
+    "es": "Guarda la última posición aceptada Y su tiempo. Un movimiento rechazado no actualiza ninguno de los dos, así que el siguiente se mide desde el punto aceptado anterior sobre un tiempo más largo."
+   },
+   "tests": [
+    [
+     "validateMoves({x:0,y:0}, [{t:100,x:10,y:0},{t:200,x:20,y:0}], 100)",
+     "{\"x\":20,\"y\":0,\"refused\":0}"
+    ],
+    [
+     "validateMoves({x:0,y:0}, [{t:100,x:10,y:0},{t:200,x:220,y:0},{t:300,x:30,y:0}], 100)",
+     "{\"x\":30,\"y\":0,\"refused\":1}"
+    ],
+    [
+     "validateMoves({x:0,y:0}, [{t:50,x:30,y:40}], 1000)",
+     "{\"x\":30,\"y\":40,\"refused\":0}"
+    ],
+    [
+     "validateMoves({x:5,y:5}, [{t:100,x:50,y:5},{t:200,x:60,y:5}], 100)",
+     "{\"x\":5,\"y\":5,\"refused\":2}"
+    ],
+    [
+     "validateMoves({x:5,y:5}, [{t:100,x:50,y:5},{t:600,x:50,y:5}], 100)",
+     "{\"x\":50,\"y\":5,\"refused\":1}"
+    ]
+   ]
+  }
  ]
 }

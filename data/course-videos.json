@@ -328,6 +328,12 @@
    "type": "video",
    "title": "How AI is Actually Used in the Video Games Industry | AI 101",
    "channel": "AI and Games"
+  },
+  "multiplayer-games": {
+   "id": "hiHP0N-jMx8",
+   "type": "video",
+   "title": "Netcode 101 - What You Need To Know",
+   "channel": "Battle(non)sense"
   }
  },
  "modules": {
@@ -9702,6 +9708,142 @@
      "type": "video",
      "title": "Director AI for Balancing In-Game Experiences | AI 101",
      "channel": "AI and Games"
+    }
+   }
+  },
+  "mp-foundations": {
+   "topics": {
+    "Latency, Jitter and Loss": {
+     "id": "BZFMKvvRkeY",
+     "type": "video",
+     "title": "What is Latency, Packet Loss, and Jitter?",
+     "channel": "CBT Nuggets"
+    },
+    "Network Architectures": {
+     "id": "LLINECdWaik",
+     "type": "video",
+     "title": "Client / Server Versus Peer to Peer - What's the Difference?",
+     "channel": "Mark Darrah on Games"
+    },
+    "Transport: UDP, TCP and Reliability": {
+     "id": "tHq3PzmjhLw",
+     "type": "video",
+     "title": "Netcode for Multiplayer Games | Glenn Fiedler, Avinash Pandey, and Chris Wegman",
+     "channel": "GameMakers"
+    },
+    "Ticks, Snapshots and the Server Loop": {
+     "id": "_Cu97mr7zcM",
+     "type": "video",
+     "title": "Netcode & 128-Servers // Dev Diaries - VALORANT",
+     "channel": "VALORANT"
+    },
+    "Serialisation and Bandwidth": {
+     "id": "LRJclCVrvQI",
+     "type": "video",
+     "title": "Computer Science 101: Bit Packing",
+     "channel": "Sneaky Kitty Game Dev"
+    }
+   }
+  },
+  "mp-lag": {
+   "topics": {
+    "Client-Side Prediction": {
+     "id": "W3aieHjyNvw",
+     "type": "video",
+     "title": "Overwatch Gameplay Architecture and Netcode",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Server Reconciliation": {
+     "id": "ueEmiDM94IE",
+     "type": "video",
+     "title": "It IS Rocket Science! The Physics of Rocket League Detailed",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Entity Interpolation": {
+     "id": "6EwaW2iz4iA",
+     "type": "video",
+     "title": "How It Works: Lag compensation and Interp in CS:GO",
+     "channel": "DevinDTV"
+    },
+    "Lag Compensation": {
+     "id": "h47zZrqjgLc",
+     "type": "video",
+     "title": "I Shot You First: Networking the Gameplay of Halo: Reach",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Extrapolation and Dead Reckoning": {
+     "id": "YR6Bc0-6YJA",
+     "type": "video",
+     "title": "Fast Moving Game Objects - NetCode & Extrapolation",
+     "channel": "Jason Weimann (GameDev)"
+    }
+   }
+  },
+  "mp-sync": {
+   "topics": {
+    "Deterministic Lockstep": {
+     "id": "ftpw20pTnZ0",
+     "type": "video",
+     "title": "How Multiplayer Games Stay in Sync | Deterministic Lockstep",
+     "channel": "Pragmatic Game Developer"
+    },
+    "Rollback Netcode": {
+     "id": "7jb0FOcImdg",
+     "type": "video",
+     "title": "8 Frames in 16ms: Rollback Networking in Mortal Kombat and Injustice 2",
+     "channel": "GDC Festival of Gaming"
+    },
+    "State Sync and Interest Management": {
+     "id": "JOJP0CvpB8w",
+     "type": "video",
+     "title": "Multiplayer in Unreal Engine: How to Understand Network Replication",
+     "channel": "Alex Forsythe"
+    },
+    "Authority and Ownership": {
+     "id": "Iryq1WA3bzw",
+     "type": "video",
+     "title": "Shared World Shooter: Destiny's Networked Mission Architecture",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Clock Synchronisation": {
+     "id": "mAyW-4LeXZo",
+     "type": "video",
+     "title": "Distributed Systems 3.2: Clock synchronisation",
+     "channel": "Martin Kleppmann"
+    }
+   }
+  },
+  "mp-production": {
+   "topics": {
+    "Matchmaking and Skill Ratings": {
+     "id": "VnOVLBbYlU0",
+     "type": "video",
+     "title": "Ranking Systems: Elo, TrueSkill and Your Own",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Lobbies, Sessions and Dedicated Servers": {
+     "id": "ArdKxWZXBuE",
+     "type": "video",
+     "title": "Scaling Multiplayer Game Servers with Kubernetes - Mark Mandel, Google Cloud Platform",
+     "channel": "The Linux Foundation"
+    },
+    "Cheating and Security": {
+     "id": "hI7V60r7Jco",
+     "type": "video",
+     "title": "Anti-Cheat for Multiplayer Games",
+     "channel": "Steamworks Development"
+    },
+    "Reliability and Operations": {
+     "id": "fYCcxHwPRXo",
+     "type": "video",
+     "title": "How to Launch an Online Game and Still Attend the Launch Party",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Testing Networked Games": {
+     "id": "X673tOi8pU8",
+     "type": "video",
+     "title": "Automated Testing of Gameplay Features in 'Sea of Thieves'",
+     "channel": "GDC Festival of Gaming"
     }
    }
   }
