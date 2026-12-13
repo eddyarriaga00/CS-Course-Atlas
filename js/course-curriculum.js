@@ -1287,6 +1287,30 @@ window.COURSE_CURRICULUM = {
           "alg-hardness"
         ]
       }
+    ],
+    "database-systems": [
+      {
+        "id": "dbs-engine",
+        "title": {
+          "en": "Inside the Engine",
+          "es": "Dentro del motor"
+        },
+        "modules": [
+          "dbs-storage",
+          "dbs-query"
+        ]
+      },
+      {
+        "id": "dbs-correctness",
+        "title": {
+          "en": "Transactions, Recovery and Design",
+          "es": "Transacciones, recuperación y diseño"
+        },
+        "modules": [
+          "dbs-transactions",
+          "dbs-recovery-design"
+        ]
+      }
     ]
   },
   "modules": {
@@ -63526,6 +63550,1319 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "The decision tree needs 4! = 24 leaves and 2⁴ = 16 < 24 ≤ 32 = 2⁵, so height ≥ 5; 5 comparisons are also achievable.",
             "es": "El árbol de decisión necesita 4! = 24 hojas y 2⁴ = 16 < 24 ≤ 32 = 2⁵, así que la altura es ≥ 5; además 5 comparaciones son alcanzables."
+          }
+        }
+      ]
+    },
+    "dbs-storage": {
+      "minutes": 120,
+      "prerequisites": [
+        "sql-design",
+        "os-memory-files"
+      ],
+      "whyItMatters": {
+        "en": "When you write `SELECT * FROM orders WHERE id = 42`, the database does not search a Python list in memory. The table lives on disk in fixed-size pages, only a small fraction of it fits in RAM, and reading one page from a disk can cost as much time as a million CPU instructions. Every design decision inside a database engine follows from that gap: records are packed into slotted pages so they can move without breaking references, a buffer pool decides which pages stay in memory, and indexes such as B+ trees and hash tables turn a scan of millions of pages into three or four page reads. This module builds each of those pieces in miniature so you can count the page reads yourself. Once you can predict I/O, you can explain why an index helps one query and not another, why a clustered index makes range queries fast, and why sequential scans can still beat an index.",
+        "es": "Cuando escribes `SELECT * FROM orders WHERE id = 42`, la base de datos no busca en una lista de Python en memoria. La tabla vive en disco en páginas de tamaño fijo, solo una pequeña parte cabe en RAM, y leer una página de disco puede costar tanto tiempo como un millón de instrucciones del procesador. Cada decisión de diseño dentro de un motor de bases de datos sale de esa diferencia: los registros se acomodan en páginas con ranuras para poder moverlos sin romper referencias, un buffer pool decide qué páginas se quedan en memoria, e índices como los árboles B+ y las tablas hash convierten un recorrido de millones de páginas en tres o cuatro lecturas. Este módulo construye cada pieza en miniatura para que cuentes tú mismo las lecturas de páginas. Cuando puedes predecir la E/S, puedes explicar por qué un índice ayuda a una consulta y no a otra, por qué un índice agrupado acelera las consultas por rango y por qué un recorrido secuencial todavía puede ganarle a un índice."
+      },
+      "objectives": {
+        "en": [
+          "Estimate the cost of a query in page I/Os from the storage hierarchy, page size and record size, and explain why sequential access beats random access.",
+          "Implement a slotted page with insert, delete and compaction, and explain why record ids (page, slot) survive compaction.",
+          "Simulate LRU, clock, FIFO and MRU replacement in a buffer pool, including pin counts and dirty-page write-back, and recognise sequential flooding.",
+          "Insert keys into a B+ tree by hand and in code, distinguishing leaf splits (copy up) from inner splits (push up), and compare clustered and unclustered range scans.",
+          "Trace extendible hashing through bucket splits and directory doubling using global and local depth."
+        ],
+        "es": [
+          "Estimar el costo de una consulta en E/S de páginas a partir de la jerarquía de almacenamiento, el tamaño de página y el tamaño del registro, y explicar por qué el acceso secuencial le gana al aleatorio.",
+          "Implementar una página con ranuras con inserción, borrado y compactación, y explicar por qué los identificadores de registro (página, ranura) sobreviven a la compactación.",
+          "Simular los reemplazos LRU, clock, FIFO y MRU en un buffer pool, con contadores de pines y escritura de páginas sucias, y reconocer la inundación secuencial.",
+          "Insertar claves en un árbol B+ a mano y en código, distinguiendo la división de hojas (se copia la clave hacia arriba) de la división de nodos internos (se sube la clave), y comparar recorridos por rango agrupados y no agrupados.",
+          "Seguir el hashing extensible a través de divisiones de cubetas y duplicaciones del directorio usando la profundidad global y la local."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "SQL tables, primary keys and `CREATE INDEX` at the level of SQL & Databases",
+          "Binary search trees and hash tables from Data Structures & Algorithms",
+          "Pages, page replacement and file caching from Operating Systems"
+        ],
+        "es": [
+          "Tablas SQL, claves primarias y `CREATE INDEX` al nivel de SQL y bases de datos",
+          "Árboles binarios de búsqueda y tablas hash de Estructuras de datos y algoritmos",
+          "Páginas, reemplazo de páginas y caché de archivos de Sistemas operativos"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The unit of disk I/O is the page (typically 4-16 KB). Query cost is measured in page reads and writes, because one random disk access costs as much as millions of CPU operations.",
+          "A slotted page keeps a slot array at the front and records at the back; a record id is (page, slot), so records can move inside the page during compaction without changing their id.",
+          "The buffer pool caches pages in frames; pinned pages cannot be evicted and dirty pages must be written back first. LRU fails on repeated sequential scans larger than the pool, where MRU or scan-resistant policies win.",
+          "A B+ tree keeps all keys in linked leaves and only routing keys in inner nodes. With a fan-out of hundreds, three or four levels index billions of rows; a leaf split copies the separator up, an inner split pushes it up.",
+          "Extendible hashing doubles only a directory of pointers, never all the data: a full bucket splits on one more hash bit, and the directory doubles only when local depth equals global depth."
+        ],
+        "es": [
+          "La unidad de E/S de disco es la página (normalmente de 4 a 16 KB). El costo de una consulta se mide en lecturas y escrituras de páginas, porque un acceso aleatorio a disco cuesta tanto como millones de operaciones del procesador.",
+          "Una página con ranuras guarda un arreglo de ranuras al frente y los registros al final; un identificador de registro es (página, ranura), así que los registros pueden moverse dentro de la página al compactarla sin cambiar su identificador.",
+          "El buffer pool guarda páginas en marcos; las páginas con pin no se pueden desalojar y las páginas sucias deben escribirse antes. LRU falla con recorridos secuenciales repetidos más grandes que el pool, donde ganan MRU o políticas resistentes a recorridos.",
+          "Un árbol B+ guarda todas las claves en hojas enlazadas y solo claves de enrutamiento en los nodos internos. Con un abanico (fan-out) de cientos, tres o cuatro niveles indexan miles de millones de filas; al dividir una hoja se copia el separador hacia arriba y al dividir un nodo interno se sube.",
+          "El hashing extensible solo duplica un directorio de punteros, nunca todos los datos: una cubeta llena se divide usando un bit más del hash y el directorio se duplica solo cuando la profundidad local es igual a la global."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Counting rows instead of pages: an index that returns 10% of the rows of an unclustered table can touch almost every page, which is slower than one sequential scan.",
+          "Assuming LRU is always best: a scan of a table bigger than the buffer pool evicts every page just before it is needed again (sequential flooding).",
+          "Forgetting that a leaf split copies the separator up while an inner split moves it up; drawing the separator in both halves of an inner node breaks the search invariant.",
+          "Doubling the extendible-hash directory on every split: if the full bucket's local depth is smaller than the global depth, only the bucket splits and pointers are redistributed."
+        ],
+        "es": [
+          "Contar filas en lugar de páginas: un índice que devuelve el 10% de las filas de una tabla no agrupada puede tocar casi todas las páginas, lo que es más lento que un solo recorrido secuencial.",
+          "Suponer que LRU siempre es lo mejor: un recorrido de una tabla más grande que el buffer pool desaloja cada página justo antes de volver a necesitarla (inundación secuencial).",
+          "Olvidar que al dividir una hoja el separador se copia hacia arriba, mientras que al dividir un nodo interno se mueve hacia arriba; dibujar el separador en las dos mitades de un nodo interno rompe la invariante de búsqueda.",
+          "Duplicar el directorio del hashing extensible en cada división: si la profundidad local de la cubeta llena es menor que la global, solo se divide la cubeta y se reparten los punteros."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: with 8 KB pages, a 32-byte header and 4-byte slots, how many 120-byte records fit per page, and how many pages does a table of 5 million rows need?",
+          "Core: run the buffer pool example with 4 frames instead of 3 on both traces and explain which policy changes most and why.",
+          "Core: insert 5, 15, 25, 35, 45, 55 into an empty B+ tree with at most 3 keys per node by hand, then check your drawing with the B+ tree example.",
+          "Stretch: add `delete(key)` to the extendible hash example that merges a bucket with its buddy (same bits except the top local bit) when both together fit in one bucket."
+        ],
+        "es": [
+          "Calentamiento: con páginas de 8 KB, un encabezado de 32 bytes y ranuras de 4 bytes, ¿cuántos registros de 120 bytes caben por página y cuántas páginas necesita una tabla de 5 millones de filas?",
+          "Núcleo: ejecuta el ejemplo del buffer pool con 4 marcos en lugar de 3 en las dos trazas y explica qué política cambia más y por qué.",
+          "Núcleo: inserta 5, 15, 25, 35, 45, 55 en un árbol B+ vacío con a lo sumo 3 claves por nodo a mano y luego compara tu dibujo con el ejemplo del árbol B+.",
+          "Extensión: agrega `delete(key)` al ejemplo de hashing extensible que fusione una cubeta con su compañera (los mismos bits salvo el bit local más alto) cuando juntas caben en una sola cubeta."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a database use its own buffer pool instead of relying only on the operating system's file cache?",
+          "A table has 10,000 pages and 1,000,000 rows. A query selects 5% of the rows through an unclustered B+ tree index. Roughly how many page reads might it cost, and when would a full scan be better?",
+          "In extendible hashing, what does it mean when a bucket's local depth is smaller than the global depth, and what happens when that bucket overflows?"
+        ],
+        "es": [
+          "¿Por qué una base de datos usa su propio buffer pool en lugar de depender solo de la caché de archivos del sistema operativo?",
+          "Una tabla tiene 10,000 páginas y 1,000,000 de filas. Una consulta selecciona el 5% de las filas mediante un índice B+ no agrupado. ¿Aproximadamente cuántas lecturas de páginas podría costar y cuándo sería mejor un recorrido completo?",
+          "En el hashing extensible, ¿qué significa que la profundidad local de una cubeta sea menor que la global y qué pasa cuando esa cubeta se desborda?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Disks, Pages and the Storage Hierarchy",
+            "es": "Discos, páginas y jerarquía de almacenamiento"
+          },
+          "definition": {
+            "en": "Storage ranges from tiny, fast and volatile (registers, caches, DRAM) to large, slow and persistent (SSD, HDD). A database stores tables as files of fixed-size pages and moves whole pages between disk and memory, so cost is counted in page I/Os.",
+            "es": "El almacenamiento va de lo diminuto, rápido y volátil (registros, cachés, DRAM) a lo grande, lento y persistente (SSD, disco duro). Una base de datos guarda las tablas como archivos de páginas de tamaño fijo y mueve páginas completas entre disco y memoria, así que el costo se cuenta en E/S de páginas."
+          }
+        },
+        {
+          "term": {
+            "en": "Slotted Pages and Record Layout",
+            "es": "Páginas con ranuras y formato de registros"
+          },
+          "definition": {
+            "en": "A page layout where a header and an array of slots (offset, length) grow from the start of the page and variable-length records grow from the end. A record is identified by its record id (page number, slot number), which stays valid when records move inside the page.",
+            "es": "Un formato de página en el que un encabezado y un arreglo de ranuras (desplazamiento, longitud) crecen desde el inicio de la página y los registros de longitud variable crecen desde el final. Un registro se identifica por su identificador (número de página, número de ranura), que sigue siendo válido cuando los registros se mueven dentro de la página."
+          }
+        },
+        {
+          "term": {
+            "en": "Buffer Pool Management",
+            "es": "Gestión del buffer pool"
+          },
+          "definition": {
+            "en": "The buffer pool is the database's page cache: a fixed array of frames, a page table from page id to frame, and per-frame pin counts and dirty bits. A replacement policy (LRU, clock, MRU) picks an unpinned victim when a new page must be read.",
+            "es": "El buffer pool es la caché de páginas de la base de datos: un arreglo fijo de marcos, una tabla de páginas que va del id de página al marco, y por cada marco un contador de pines y un bit de sucio. Una política de reemplazo (LRU, clock, MRU) elige una víctima sin pin cuando hay que leer una página nueva."
+          }
+        },
+        {
+          "term": {
+            "en": "B+ Tree Indexes",
+            "es": "Índices B+"
+          },
+          "definition": {
+            "en": "A balanced search tree whose inner nodes hold only routing keys and whose leaves hold every key with its record id, linked left to right for range scans. Nodes are pages, so the fan-out is in the hundreds and the height stays at 3 or 4 levels even for billions of keys.",
+            "es": "Un árbol de búsqueda balanceado cuyos nodos internos solo tienen claves de enrutamiento y cuyas hojas tienen todas las claves con su identificador de registro, enlazadas de izquierda a derecha para los recorridos por rango. Los nodos son páginas, así que el abanico es de cientos y la altura se mantiene en 3 o 4 niveles incluso con miles de millones de claves."
+          }
+        },
+        {
+          "term": {
+            "en": "Hash Indexes",
+            "es": "Índices hash"
+          },
+          "definition": {
+            "en": "An index that maps a key to a bucket page with a hash function, giving about one page read per equality lookup but no support for ranges. Extendible hashing grows gracefully with a directory of 2^global depth pointers; linear hashing splits buckets one at a time in round-robin order.",
+            "es": "Un índice que lleva una clave a una página cubeta con una función hash, con más o menos una lectura de página por búsqueda de igualdad pero sin soporte para rangos. El hashing extensible crece sin sobresaltos con un directorio de 2^profundidad global punteros; el hashing lineal divide las cubetas de a una en orden circular."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "CMU 15-445/645 Intro to Database Systems: lecture notes and slides",
+            "es": "CMU 15-445/645 Introducción a sistemas de bases de datos: apuntes y diapositivas (en inglés)"
+          },
+          "url": "https://15445.courses.cs.cmu.edu/"
+        },
+        {
+          "label": {
+            "en": "SQLite: Database File Format (pages, B-trees, cells)",
+            "es": "SQLite: formato del archivo de base de datos (páginas, árboles B, celdas) (en inglés)"
+          },
+          "url": "https://www.sqlite.org/fileformat2.html"
+        },
+        {
+          "label": {
+            "en": "PostgreSQL docs: Database Page Layout",
+            "es": "Documentación de PostgreSQL: formato de página de la base de datos (en inglés)"
+          },
+          "url": "https://www.postgresql.org/docs/current/storage-page-layout.html"
+        },
+        {
+          "label": {
+            "en": "Berkeley CS186 course notes: Disks, Buffers, Files and B+ Trees",
+            "es": "Apuntes del curso CS186 de Berkeley: discos, buffers, archivos y árboles B+ (en inglés)"
+          },
+          "url": "https://cs186berkeley.net/notes/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A query reads 1,000 pages. Which access pattern is fastest on a hard disk?",
+            "es": "Una consulta lee 1,000 páginas. ¿Qué patrón de acceso es el más rápido en un disco duro?"
+          },
+          "options": {
+            "en": [
+              "1,000 random pages scattered over the file",
+              "1,000 consecutive pages in one sequential read",
+              "It makes no difference; only the byte count matters",
+              "Reading the pages in descending page-number order at random offsets"
+            ],
+            "es": [
+              "1,000 páginas aleatorias repartidas por el archivo",
+              "1,000 páginas consecutivas en una lectura secuencial",
+              "Da igual; solo importa la cantidad de bytes",
+              "Leer las páginas en orden descendente de número de página en posiciones aleatorias"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "On an HDD each random access pays a seek and rotational delay of milliseconds, while a sequential read pays it once and then streams. That is why scans are cheap per page and unclustered index lookups are expensive.",
+            "es": "En un disco duro cada acceso aleatorio paga una búsqueda y una espera de rotación de milisegundos, mientras que una lectura secuencial lo paga una vez y luego transmite de corrido. Por eso los recorridos son baratos por página y las búsquedas por índices no agrupados son caras."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a slotted page identify records by (page, slot) instead of by byte offset?",
+            "es": "¿Por qué una página con ranuras identifica los registros por (página, ranura) en lugar de por desplazamiento en bytes?"
+          },
+          "options": {
+            "en": [
+              "Slots make records fixed-length",
+              "Records can be moved inside the page (compaction, growth) by updating only the slot, so indexes pointing at the record id stay valid",
+              "Byte offsets cannot exceed 255",
+              "The slot number encodes the primary key"
+            ],
+            "es": [
+              "Las ranuras hacen que los registros tengan longitud fija",
+              "Los registros pueden moverse dentro de la página (compactación, crecimiento) actualizando solo la ranura, así que los índices que apuntan al identificador siguen siendo válidos",
+              "Los desplazamientos en bytes no pueden pasar de 255",
+              "El número de ranura codifica la clave primaria"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The slot is a level of indirection. Compaction rewrites offsets in the slot array, but the slot number, and therefore every index entry that stores the record id, never changes.",
+            "es": "La ranura es un nivel de indirección. La compactación reescribe los desplazamientos en el arreglo de ranuras, pero el número de ranura, y por lo tanto cada entrada de índice que guarda el identificador del registro, nunca cambia."
+          }
+        },
+        {
+          "question": {
+            "en": "A buffer pool has 3 frames and a query scans a 5-page table three times in a row (0,1,2,3,4,0,1,2,3,4,...). How many hits does LRU get?",
+            "es": "Un buffer pool tiene 3 marcos y una consulta recorre una tabla de 5 páginas tres veces seguidas (0,1,2,3,4,0,1,2,3,4,...). ¿Cuántos aciertos obtiene LRU?"
+          },
+          "options": {
+            "en": [
+              "0",
+              "6",
+              "9",
+              "12"
+            ],
+            "es": [
+              "0",
+              "6",
+              "9",
+              "12"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Sequential flooding: each page is evicted just before it is requested again, so LRU never hits. MRU, which evicts the page just used, gets 6 hits on this trace, as the buffer pool example shows.",
+            "es": "Inundación secuencial: cada página se desaloja justo antes de volver a pedirse, así que LRU nunca acierta. MRU, que desaloja la página recién usada, logra 6 aciertos en esta traza, como muestra el ejemplo del buffer pool."
+          }
+        },
+        {
+          "question": {
+            "en": "A B+ tree leaf with at most 3 keys holds [10 20 30] and 25 is inserted. With the left half keeping the first half of the keys, what happens?",
+            "es": "Una hoja de un árbol B+ con a lo sumo 3 claves tiene [10 20 30] y se inserta 25. Si la mitad izquierda se queda con la primera mitad de las claves, ¿qué pasa?"
+          },
+          "options": {
+            "en": [
+              "The leaf becomes [10 20] and [25 30], and 25 is copied into the parent",
+              "The leaf becomes [10 20] and [30], and 25 moves to the parent only",
+              "The tree rejects the key until a rebuild",
+              "The leaf becomes [10] and [20 25 30], and 20 moves up"
+            ],
+            "es": [
+              "La hoja queda [10 20] y [25 30], y 25 se copia en el padre",
+              "La hoja queda [10 20] y [30], y 25 se mueve solo al padre",
+              "El árbol rechaza la clave hasta reconstruirlo",
+              "La hoja queda [10] y [20 25 30], y 20 sube"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "[10 20 25 30] overflows and splits into [10 20] and [25 30]. In a leaf the separator is copied up, because every key must remain in a leaf; only inner-node splits move the middle key up.",
+            "es": "[10 20 25 30] se desborda y se divide en [10 20] y [25 30]. En una hoja el separador se copia hacia arriba, porque toda clave debe seguir en una hoja; solo al dividir nodos internos la clave del medio se sube."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are B+ trees in databases short (3-4 levels) even for a billion keys?",
+            "es": "¿Por qué los árboles B+ de las bases de datos son bajos (3-4 niveles) incluso con mil millones de claves?"
+          },
+          "options": {
+            "en": [
+              "They store only the first billion keys",
+              "Each node is a whole page with hundreds of children, so capacity grows as fan-out^height",
+              "They are rebalanced to height 3 every night",
+              "Leaves are stored in a hash table"
+            ],
+            "es": [
+              "Solo guardan las primeras mil millones de claves",
+              "Cada nodo es una página completa con cientos de hijos, así que la capacidad crece como abanico^altura",
+              "Se rebalancean a altura 3 cada noche",
+              "Las hojas se guardan en una tabla hash"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With a fan-out of about 300, three levels address 300^3 = 27 million leaves' worth of entries and four levels about 8 billion. A lookup is then 3-4 page reads, and the top levels usually stay in the buffer pool.",
+            "es": "Con un abanico de unos 300, tres niveles direccionan 300^3 = 27 millones de entradas y cuatro niveles unas 8 mil millones. Una búsqueda cuesta entonces 3-4 lecturas de páginas, y los niveles superiores suelen quedarse en el buffer pool."
+          }
+        },
+        {
+          "question": {
+            "en": "In extendible hashing with global depth 2, a full bucket with local depth 1 receives a new key. What happens?",
+            "es": "En el hashing extensible con profundidad global 2, una cubeta llena con profundidad local 1 recibe una clave nueva. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "The directory doubles to 8 entries",
+              "The bucket splits into two buckets of local depth 2 and the two directory entries that pointed to it are redistributed; the directory stays at 4",
+              "All buckets are rehashed with a new function",
+              "The key goes to an overflow chain and nothing splits"
+            ],
+            "es": [
+              "El directorio se duplica a 8 entradas",
+              "La cubeta se divide en dos cubetas de profundidad local 2 y las dos entradas del directorio que apuntaban a ella se reparten; el directorio se queda en 4",
+              "Todas las cubetas se vuelven a calcular con una función nueva",
+              "La clave va a una cadena de desborde y nada se divide"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Local depth 1 < global depth 2 means two directory slots share this bucket. Splitting on bit 1 gives each slot its own bucket without growing the directory. Doubling is needed only when local depth equals global depth.",
+            "es": "Profundidad local 1 < profundidad global 2 significa que dos entradas del directorio comparten esta cubeta. Dividir usando el bit 1 le da a cada entrada su propia cubeta sin agrandar el directorio. Duplicar solo hace falta cuando la profundidad local es igual a la global."
+          }
+        }
+      ]
+    },
+    "dbs-query": {
+      "minutes": 125,
+      "prerequisites": [
+        "dbs-storage"
+      ],
+      "whyItMatters": {
+        "en": "SQL is declarative: you say what you want, not how to get it. The same query can be answered by plans whose costs differ by a factor of a million, depending on which table is read first, which join algorithm is used and whether an index is touched. Choosing among those plans is the job of the query optimiser, and running the chosen plan is the job of the executor. Understanding both is what lets you read an `EXPLAIN` output, see why a query suddenly became slow after the data grew, and know when adding an index, rewriting a predicate or updating statistics will help. In this module you translate SQL into relational algebra, implement the classic sort and join algorithms while counting page I/Os, build a small cost-based optimiser that estimates selectivities and chooses a join order, and execute plans with the same pull-based iterator model that PostgreSQL, MySQL and SQLite use.",
+        "es": "SQL es declarativo: dices qué quieres, no cómo obtenerlo. La misma consulta puede responderse con planes cuyos costos difieren en un factor de un millón, según qué tabla se lea primero, qué algoritmo de join se use y si se toca un índice o no. Elegir entre esos planes es el trabajo del optimizador de consultas, y ejecutar el plan elegido es el trabajo del ejecutor. Entender ambos es lo que te permite leer la salida de `EXPLAIN`, ver por qué una consulta de pronto se volvió lenta cuando crecieron los datos y saber cuándo ayudará agregar un índice, reescribir un predicado o actualizar las estadísticas. En este módulo traduces SQL a álgebra relacional, implementas los algoritmos clásicos de ordenamiento y de join contando las E/S de páginas, construyes un pequeño optimizador basado en costos que estima selectividades y elige el orden de los joins, y ejecutas planes con el mismo modelo de iteradores por demanda que usan PostgreSQL, MySQL y SQLite."
+      },
+      "objectives": {
+        "en": [
+          "Translate SELECT-FROM-WHERE queries into relational algebra (selection, projection, join, union, difference) and apply equivalences such as pushing selections below joins.",
+          "Compute the passes and page I/Os of external merge sort for N pages and B buffers, and implement it.",
+          "Implement simple, block nested-loop, sort-merge and hash joins, and derive their I/O costs in terms of M, N and B.",
+          "Estimate selectivities and join cardinalities from statistics, and choose a left-deep join order with dynamic programming.",
+          "Explain the iterator (Volcano) model, pipelining versus pipeline breakers, and read the high-level shape of an SQLite query plan."
+        ],
+        "es": [
+          "Traducir consultas SELECT-FROM-WHERE a álgebra relacional (selección, proyección, join, unión, diferencia) y aplicar equivalencias como empujar las selecciones por debajo de los joins.",
+          "Calcular las pasadas y las E/S de páginas del ordenamiento externo por mezcla para N páginas y B búferes, e implementarlo.",
+          "Implementar los joins de ciclos anidados simple y por bloques, de ordenamiento y mezcla y hash, y deducir sus costos de E/S en función de M, N y B.",
+          "Estimar selectividades y cardinalidades de joins a partir de estadísticas, y elegir un orden de joins de profundidad izquierda con programación dinámica.",
+          "Explicar el modelo de iteradores (Volcano), el procesamiento en tubería frente a los operadores que rompen la tubería, y leer la forma general de un plan de consulta de SQLite."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Joins, GROUP BY and subqueries in SQL",
+          "Merge sort, hash tables and big-O analysis",
+          "Pages, buffer pools and B+ tree indexes from the previous module"
+        ],
+        "es": [
+          "Joins, GROUP BY y subconsultas en SQL",
+          "Ordenamiento por mezcla, tablas hash y análisis de O grande",
+          "Páginas, buffer pools e índices B+ del módulo anterior"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Relational algebra is the optimiser's language: SQL is parsed into an algebra tree, and equivalences (push selections and projections down, reorder joins) produce cheaper trees with the same result.",
+          "External merge sort with B buffers needs 1 + ceil(log_{B-1}(ceil(N/B))) passes, each reading and writing all N pages; with realistic memory, even terabytes sort in 2-3 passes.",
+          "Join costs for outer R (M pages) and inner S (N pages): page nested loop M + M*N, block nested loop M + ceil(M/(B-2))*N, sort-merge about sort(R) + sort(S) + M + N, Grace hash join about 3(M+N).",
+          "Cost-based optimisers estimate cardinalities with statistics and simplifying assumptions (uniform values, independent predicates, containment of join keys), then search join orders, usually left-deep plans with dynamic programming.",
+          "Executors use the iterator model: each operator's next() pulls rows from its children, so pipelines stream rows and LIMIT can stop early, while sort, hash build and aggregation must consume their whole input."
+        ],
+        "es": [
+          "El álgebra relacional es el idioma del optimizador: SQL se convierte en un árbol de álgebra, y las equivalencias (bajar selecciones y proyecciones, reordenar joins) producen árboles más baratos con el mismo resultado.",
+          "El ordenamiento externo por mezcla con B búferes necesita 1 + ceil(log_{B-1}(ceil(N/B))) pasadas, y cada una lee y escribe las N páginas; con una memoria realista, incluso terabytes se ordenan en 2-3 pasadas.",
+          "Costos de join con R exterior (M páginas) y S interior (N páginas): ciclos anidados por página M + M*N, por bloques M + ceil(M/(B-2))*N, ordenamiento y mezcla cerca de ord(R) + ord(S) + M + N, join hash de Grace cerca de 3(M+N).",
+          "Los optimizadores basados en costos estiman cardinalidades con estadísticas y suposiciones simplificadoras (valores uniformes, predicados independientes, contención de las claves de join), y luego buscan órdenes de join, normalmente planes de profundidad izquierda con programación dinámica.",
+          "Los ejecutores usan el modelo de iteradores: el next() de cada operador pide filas a sus hijos, así que las tuberías transmiten filas y LIMIT puede parar antes, mientras que el ordenamiento, la construcción de la tabla hash y la agregación deben consumir toda su entrada."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Putting the bigger table on the outside of a nested-loop join: the outer table is read once, the inner once per block of the outer, so the smaller relation belongs outside.",
+          "Treating cost estimates as facts: correlated columns break the independence assumption and can make estimates off by orders of magnitude, which leads to bad join orders.",
+          "Forgetting that a hash join needs the build side's partitions to fit in memory; skewed keys can overflow a partition and force recursive partitioning.",
+          "Believing `LIMIT 10` always makes a query cheap: with `ORDER BY` on an unindexed column the sort still consumes every input row before the first one comes out."
+        ],
+        "es": [
+          "Poner la tabla más grande afuera en un join de ciclos anidados: la tabla exterior se lee una vez y la interior una vez por cada bloque de la exterior, así que la relación más chica va afuera.",
+          "Tratar las estimaciones de costo como hechos: las columnas correlacionadas rompen la suposición de independencia y pueden equivocar las estimaciones por órdenes de magnitud, lo que lleva a malos órdenes de join.",
+          "Olvidar que un join hash necesita que las particiones del lado de construcción quepan en memoria; claves con sesgo pueden desbordar una partición y obligar a particionar de forma recursiva.",
+          "Creer que `LIMIT 10` siempre abarata una consulta: con `ORDER BY` sobre una columna sin índice, el ordenamiento igual consume todas las filas de entrada antes de que salga la primera."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write the relational algebra for `SELECT name FROM student WHERE major = 'CS' AND sid IN (SELECT sid FROM enrolled WHERE course = 'OS')` and check it with the algebra example.",
+          "Core: how many passes and page I/Os does external sort need for N = 1,000,000 pages with B = 100 and with B = 1,000? Verify with `predicted_passes`.",
+          "Core: in the join example, swap R and S as outer and inner and predict each algorithm's new I/O count before running it.",
+          "Stretch: add a sort-merge join operator to the iterator example (two sorted children, one output stream) and use it in a plan."
+        ],
+        "es": [
+          "Calentamiento: escribe el álgebra relacional de `SELECT name FROM student WHERE major = 'CS' AND sid IN (SELECT sid FROM enrolled WHERE course = 'OS')` y compruébala con el ejemplo de álgebra.",
+          "Núcleo: ¿cuántas pasadas y E/S de páginas necesita el ordenamiento externo para N = 1,000,000 páginas con B = 100 y con B = 1,000? Compruébalo con `predicted_passes`.",
+          "Núcleo: en el ejemplo de joins, intercambia R y S como exterior e interior y predice el nuevo número de E/S de cada algoritmo antes de ejecutarlo.",
+          "Extensión: agrega un operador de join por ordenamiento y mezcla al ejemplo de iteradores (dos hijos ordenados, una salida) y úsalo en un plan."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is pushing a selection below a join always correct, and why does it usually reduce cost?",
+          "R has 1,000 pages, S has 500 pages and you have 102 buffer pages. Which of block nested loop (R outer), block nested loop (S outer) and Grace hash join is cheapest, and by how much?",
+          "Why do optimisers usually consider only left-deep join trees, and what does the independence assumption do to estimates for correlated predicates such as `city = 'Lima' AND country = 'Peru'`?"
+        ],
+        "es": [
+          "¿Por qué empujar una selección por debajo de un join siempre es correcto y por qué normalmente reduce el costo?",
+          "R tiene 1,000 páginas, S tiene 500 páginas y tienes 102 páginas de búfer. ¿Cuál es más barato entre ciclos anidados por bloques (R afuera), ciclos anidados por bloques (S afuera) y el join hash de Grace, y por cuánto?",
+          "¿Por qué los optimizadores normalmente solo consideran árboles de join de profundidad izquierda y qué le hace la suposición de independencia a las estimaciones de predicados correlacionados como `city = 'Lima' AND country = 'Peru'`?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Relational Algebra",
+            "es": "Álgebra relacional"
+          },
+          "definition": {
+            "en": "A small set of operators on relations (sets of tuples) whose results are again relations: selection (sigma), projection (pi), Cartesian product and join, union, difference and renaming. Query optimisers represent SQL as trees of these operators and rewrite them with algebraic equivalences.",
+            "es": "Un pequeño conjunto de operadores sobre relaciones (conjuntos de tuplas) cuyos resultados vuelven a ser relaciones: selección (sigma), proyección (pi), producto cartesiano y join, unión, diferencia y renombrado. Los optimizadores representan SQL como árboles de estos operadores y los reescriben con equivalencias algebraicas."
+          }
+        },
+        {
+          "term": {
+            "en": "External Sorting",
+            "es": "Ordenamiento externo"
+          },
+          "definition": {
+            "en": "Sorting data larger than memory. External merge sort reads B pages at a time to create sorted runs (pass 0), then repeatedly merges B-1 runs into one using one output buffer, so each pass reads and writes every page once.",
+            "es": "Ordenar datos más grandes que la memoria. El ordenamiento externo por mezcla lee B páginas a la vez para crear tramos ordenados (pasada 0) y luego mezcla repetidamente B-1 tramos en uno usando un búfer de salida, así que cada pasada lee y escribe cada página una vez."
+          }
+        },
+        {
+          "term": {
+            "en": "Join Algorithms",
+            "es": "Algoritmos de join"
+          },
+          "definition": {
+            "en": "Physical methods to compute R JOIN S: nested loops (tuple, page or block at a time, or using an index on the inner table), sort-merge (sort both inputs on the key, then merge), and hash join (build a hash table on one input, probe with the other, partitioning first when it does not fit).",
+            "es": "Métodos físicos para calcular R JOIN S: ciclos anidados (por tupla, por página o por bloque, o usando un índice sobre la tabla interior), ordenamiento y mezcla (ordenar ambas entradas por la clave y luego mezclar), y join hash (construir una tabla hash con una entrada y sondearla con la otra, particionando antes cuando no cabe)."
+          }
+        },
+        {
+          "term": {
+            "en": "Query Optimisation",
+            "es": "Optimización de consultas"
+          },
+          "definition": {
+            "en": "Choosing the cheapest physical plan for a query. A cost-based optimiser estimates the size of every intermediate result from statistics (row counts, distinct values, histograms), assigns each plan a cost in I/O and CPU, and searches the space of join orders and algorithms, typically with dynamic programming.",
+            "es": "Elegir el plan físico más barato para una consulta. Un optimizador basado en costos estima el tamaño de cada resultado intermedio a partir de estadísticas (cantidad de filas, valores distintos, histogramas), le asigna a cada plan un costo en E/S y CPU, y explora el espacio de órdenes y algoritmos de join, normalmente con programación dinámica."
+          }
+        },
+        {
+          "term": {
+            "en": "Iterator Model and Query Plans",
+            "es": "Modelo de iteradores y planes de consulta"
+          },
+          "definition": {
+            "en": "The standard way to execute a plan tree: every operator implements open(), next() and close(), and next() pulls one row at a time from its children. Operators that can emit rows before seeing all input form pipelines; sort, hash build and aggregation are pipeline breakers.",
+            "es": "La forma estándar de ejecutar un árbol de plan: cada operador implementa open(), next() y close(), y next() pide una fila a la vez a sus hijos. Los operadores que pueden emitir filas antes de ver toda la entrada forman tuberías; el ordenamiento, la construcción de la tabla hash y la agregación rompen la tubería."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "CMU 15-445/645: lecture notes on sorting, joins, execution and optimisation",
+            "es": "CMU 15-445/645: apuntes sobre ordenamiento, joins, ejecución y optimización (en inglés)"
+          },
+          "url": "https://15445.courses.cs.cmu.edu/"
+        },
+        {
+          "label": {
+            "en": "SQLite: The Query Optimizer Overview",
+            "es": "SQLite: panorama del optimizador de consultas (en inglés)"
+          },
+          "url": "https://www.sqlite.org/optoverview.html"
+        },
+        {
+          "label": {
+            "en": "SQLite: EXPLAIN QUERY PLAN",
+            "es": "SQLite: EXPLAIN QUERY PLAN (en inglés)"
+          },
+          "url": "https://www.sqlite.org/eqp.html"
+        },
+        {
+          "label": {
+            "en": "PostgreSQL docs: Using EXPLAIN",
+            "es": "Documentación de PostgreSQL: cómo usar EXPLAIN (en inglés)"
+          },
+          "url": "https://www.postgresql.org/docs/current/using-explain.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which rewrite of sigma_{grade='A'}(Student JOIN Enrolled) is always equivalent and usually cheaper, given that grade is a column of Enrolled?",
+            "es": "¿Qué reescritura de sigma_{grade='A'}(Student JOIN Enrolled) es siempre equivalente y normalmente más barata, si grade es una columna de Enrolled?"
+          },
+          "options": {
+            "en": [
+              "Student JOIN sigma_{grade='A'}(Enrolled)",
+              "sigma_{grade='A'}(Student) JOIN Enrolled",
+              "pi_{grade}(Student JOIN Enrolled)",
+              "Student UNION sigma_{grade='A'}(Enrolled)"
+            ],
+            "es": [
+              "Student JOIN sigma_{grade='A'}(Enrolled)",
+              "sigma_{grade='A'}(Student) JOIN Enrolled",
+              "pi_{grade}(Student JOIN Enrolled)",
+              "Student UNION sigma_{grade='A'}(Enrolled)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A selection that mentions only Enrolled's columns can be applied to Enrolled before the join: rows it removes would be removed afterwards anyway, and the join now processes fewer tuples. Student has no grade column, so the second option is not even well-formed.",
+            "es": "Una selección que solo menciona columnas de Enrolled puede aplicarse a Enrolled antes del join: las filas que elimina se eliminarían después de todos modos, y el join procesa menos tuplas. Student no tiene la columna grade, así que la segunda opción ni siquiera está bien formada."
+          }
+        },
+        {
+          "question": {
+            "en": "External merge sort of N = 108 pages with B = 5 buffer pages. How many passes are needed?",
+            "es": "Ordenamiento externo por mezcla de N = 108 páginas con B = 5 páginas de búfer. ¿Cuántas pasadas se necesitan?"
+          },
+          "options": {
+            "en": [
+              "2",
+              "3",
+              "4",
+              "7"
+            ],
+            "es": [
+              "2",
+              "3",
+              "4",
+              "7"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Pass 0 makes ceil(108/5) = 22 runs. Each merge pass is 4-way: 22 -> 6 -> 2 -> 1, three merge passes. Total 1 + 3 = 4, and the I/O cost is 2 x 108 x 4 = 864 pages.",
+            "es": "La pasada 0 crea ceil(108/5) = 22 tramos. Cada pasada de mezcla es de 4 vías: 22 -> 6 -> 2 -> 1, tres pasadas de mezcla. En total 1 + 3 = 4, y el costo de E/S es 2 x 108 x 4 = 864 páginas."
+          }
+        },
+        {
+          "question": {
+            "en": "R has M = 6 pages, S has N = 10 pages and B = 4 buffers. What is the I/O cost of block nested-loop join with R as the outer table?",
+            "es": "R tiene M = 6 páginas, S tiene N = 10 páginas y B = 4 búferes. ¿Cuál es el costo de E/S del join de ciclos anidados por bloques con R como tabla exterior?"
+          },
+          "options": {
+            "en": [
+              "66",
+              "36",
+              "16",
+              "60"
+            ],
+            "es": [
+              "66",
+              "36",
+              "16",
+              "60"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "B - 2 = 2 pages of R per block (one buffer for S, one for output), so there are ceil(6/2) = 3 blocks and S is scanned 3 times: 6 + 3 x 10 = 36, as the join example measures. 66 is the page nested loop.",
+            "es": "B - 2 = 2 páginas de R por bloque (un búfer para S y uno para la salida), así que hay ceil(6/2) = 3 bloques y S se recorre 3 veces: 6 + 3 x 10 = 36, como mide el ejemplo de joins. 66 es el de ciclos anidados por página."
+          }
+        },
+        {
+          "question": {
+            "en": "When is sort-merge join a particularly good choice?",
+            "es": "¿Cuándo es una opción especialmente buena el join por ordenamiento y mezcla?"
+          },
+          "options": {
+            "en": [
+              "When both inputs are already sorted on the join key, or the output must be sorted on it",
+              "When the join condition is `R.a <> S.b`",
+              "When one input has a single row",
+              "Never; hash join always dominates it"
+            ],
+            "es": [
+              "Cuando ambas entradas ya están ordenadas por la clave del join, o la salida debe quedar ordenada por ella",
+              "Cuando la condición del join es `R.a <> S.b`",
+              "Cuando una entrada tiene una sola fila",
+              "Nunca; el join hash siempre le gana"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "If the inputs come sorted (from a clustered index or an earlier sort) the sort cost disappears and the merge costs only M + N; the sorted output can also satisfy an `ORDER BY` for free. Neither sort-merge nor hash join helps with inequality joins.",
+            "es": "Si las entradas llegan ordenadas (de un índice agrupado o de un ordenamiento anterior) el costo de ordenar desaparece y la mezcla cuesta solo M + N; además la salida ordenada puede cumplir un `ORDER BY` gratis. Ni el join por mezcla ni el hash sirven para joins con desigualdad."
+          }
+        },
+        {
+          "question": {
+            "en": "Statistics say orders has 1,500,000 rows with V(custkey) = 100,000, and customer has 150,000 rows with V(custkey) = 150,000. What is the estimated size of orders JOIN customer ON custkey?",
+            "es": "Las estadísticas dicen que orders tiene 1,500,000 filas con V(custkey) = 100,000, y customer tiene 150,000 filas con V(custkey) = 150,000. ¿Cuál es el tamaño estimado de orders JOIN customer ON custkey?"
+          },
+          "options": {
+            "en": [
+              "225,000,000,000",
+              "1,500,000",
+              "15",
+              "150,000"
+            ],
+            "es": [
+              "225,000,000,000",
+              "1,500,000",
+              "15",
+              "150,000"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "|R||S| / max(V(R,a), V(S,a)) = 1,500,000 x 150,000 / 150,000 = 1,500,000: each order matches about one customer. The first option is the Cartesian product.",
+            "es": "|R||S| / max(V(R,a), V(S,a)) = 1,500,000 x 150,000 / 150,000 = 1,500,000: cada orden coincide con más o menos un cliente. La primera opción es el producto cartesiano."
+          }
+        },
+        {
+          "question": {
+            "en": "In the iterator model, which operator must read all of its input before returning its first row?",
+            "es": "En el modelo de iteradores, ¿qué operador debe leer toda su entrada antes de devolver su primera fila?"
+          },
+          "options": {
+            "en": [
+              "Filter",
+              "Projection",
+              "Sort",
+              "Limit"
+            ],
+            "es": [
+              "Filtro",
+              "Proyección",
+              "Ordenamiento",
+              "Límite"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Sort is a pipeline breaker: the smallest row could be the last one read. Filter and projection handle one row at a time, and Limit stops pulling once it has enough rows, as the iterator example counts.",
+            "es": "El ordenamiento rompe la tubería: la fila más chica podría ser la última que se lee. El filtro y la proyección trabajan de a una fila, y el límite deja de pedir filas en cuanto tiene suficientes, como cuenta el ejemplo de iteradores."
+          }
+        }
+      ]
+    },
+    "dbs-transactions": {
+      "minutes": 125,
+      "prerequisites": [
+        "dbs-query"
+      ],
+      "whyItMatters": {
+        "en": "A bank, a ticket site or a shopping cart runs thousands of transactions per second against the same rows. If they simply took turns, throughput would collapse; if they interleaved freely, money would appear and vanish, seats would be sold twice and stock counts would drift. Concurrency control is the part of the database that lets transactions overlap while making the result look as if they ran one at a time. Getting it right needs a precise definition of correct (serializability), mechanisms that enforce it (locking or multiversioning), a way out when transactions wait for each other forever (deadlock handling), and an honest understanding of the weaker isolation levels that most applications actually run with. In this module you check schedules for serializability with precedence graphs, build a lock manager, detect deadlocks, reproduce each classic anomaly under each isolation level, and implement snapshot reads with MVCC.",
+        "es": "Un banco, un sitio de boletos o un carrito de compras ejecutan miles de transacciones por segundo sobre las mismas filas. Si simplemente se turnaran, el rendimiento se desplomaría; si se intercalaran sin control, aparecería y desaparecería dinero, se venderían asientos dos veces y los inventarios se irían descuadrando. El control de concurrencia es la parte de la base de datos que deja que las transacciones se superpongan y a la vez hace que el resultado parezca como si hubieran corrido de a una. Hacerlo bien requiere una definición precisa de lo correcto (la serializabilidad), mecanismos que la impongan (candados o múltiples versiones), una salida cuando las transacciones se esperan unas a otras para siempre (manejo de interbloqueos) y una comprensión honesta de los niveles de aislamiento más débiles con los que realmente corren la mayoría de las aplicaciones. En este módulo compruebas la serializabilidad de planificaciones con grafos de precedencia, construyes un administrador de candados, detectas interbloqueos, reproduces cada anomalía clásica en cada nivel de aislamiento e implementas lecturas de instantánea con MVCC."
+      },
+      "objectives": {
+        "en": [
+          "State the ACID properties and decide whether a schedule is conflict serializable by building its precedence graph and finding an equivalent serial order.",
+          "Implement shared and exclusive locks and explain how two-phase locking guarantees serializability and why strict 2PL also prevents cascading aborts.",
+          "Detect deadlocks by finding cycles in a waits-for graph and choose a victim, and apply wait-die and wound-wait prevention.",
+          "Reproduce dirty reads, non-repeatable reads, phantoms, lost updates and write skew, and say which isolation level prevents each.",
+          "Implement MVCC version chains with snapshot visibility, first-committer-wins conflicts and garbage collection of old versions."
+        ],
+        "es": [
+          "Enunciar las propiedades ACID y decidir si una planificación es serializable por conflictos construyendo su grafo de precedencia y encontrando un orden serial equivalente.",
+          "Implementar candados compartidos y exclusivos y explicar cómo el bloqueo en dos fases garantiza la serializabilidad y por qué el 2PL estricto además evita los abortos en cascada.",
+          "Detectar interbloqueos buscando ciclos en un grafo de espera y elegir una víctima, y aplicar la prevención con wait-die y wound-wait.",
+          "Reproducir lecturas sucias, lecturas no repetibles, fantasmas, actualizaciones perdidas y sesgo de escritura, y decir qué nivel de aislamiento evita cada uno.",
+          "Implementar cadenas de versiones de MVCC con visibilidad por instantánea, conflictos en los que gana el primero en confirmar y recolección de versiones viejas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "`BEGIN`, `COMMIT` and `ROLLBACK` in SQL",
+          "Directed graphs, cycle detection and topological sort",
+          "Threads, race conditions and mutexes at the level of Operating Systems"
+        ],
+        "es": [
+          "`BEGIN`, `COMMIT` y `ROLLBACK` en SQL",
+          "Grafos dirigidos, detección de ciclos y orden topológico",
+          "Hilos, condiciones de carrera y mutex al nivel de Sistemas operativos"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A schedule is conflict serializable exactly when its precedence graph (an edge Ti -> Tj for each conflicting pair where Ti acts first) has no cycle; a topological order of the graph is an equivalent serial order.",
+          "Two-phase locking (no lock after the first unlock) guarantees conflict serializability; strict 2PL holds exclusive locks until commit, so nobody reads uncommitted data and aborts never cascade.",
+          "Locking can deadlock. Detection builds a waits-for graph and aborts a victim in each cycle; prevention (wait-die, wound-wait) uses transaction age to forbid one direction of waiting.",
+          "SQL isolation levels trade anomalies for concurrency: READ UNCOMMITTED allows dirty reads, READ COMMITTED allows non-repeatable reads and lost updates, snapshot isolation still allows write skew, and only SERIALIZABLE prevents them all.",
+          "MVCC keeps several versions of each row so readers never block writers: a transaction reads the newest version committed before its snapshot, writers conflict only with writers, and old versions are removed once no snapshot can see them."
+        ],
+        "es": [
+          "Una planificación es serializable por conflictos exactamente cuando su grafo de precedencia (una arista Ti -> Tj por cada par en conflicto donde Ti actúa primero) no tiene ciclos; un orden topológico del grafo es un orden serial equivalente.",
+          "El bloqueo en dos fases (ningún candado después del primer desbloqueo) garantiza la serializabilidad por conflictos; el 2PL estricto mantiene los candados exclusivos hasta el commit, así que nadie lee datos sin confirmar y los abortos nunca se propagan en cascada.",
+          "Los candados pueden producir interbloqueos. La detección construye un grafo de espera y aborta una víctima en cada ciclo; la prevención (wait-die, wound-wait) usa la antigüedad de la transacción para prohibir una dirección de espera.",
+          "Los niveles de aislamiento de SQL cambian anomalías por concurrencia: READ UNCOMMITTED permite lecturas sucias, READ COMMITTED permite lecturas no repetibles y actualizaciones perdidas, el aislamiento por instantánea todavía permite el sesgo de escritura, y solo SERIALIZABLE las evita todas.",
+          "MVCC guarda varias versiones de cada fila para que los lectores nunca bloqueen a los escritores: una transacción lee la versión más nueva confirmada antes de su instantánea, los escritores solo chocan con otros escritores y las versiones viejas se borran cuando ninguna instantánea puede verlas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Assuming the default isolation level is serializable: PostgreSQL, Oracle and SQL Server default to READ COMMITTED, and MySQL InnoDB to REPEATABLE READ.",
+          "Implementing read-modify-write in the application (`SELECT balance`, then `UPDATE ... SET balance = :new`) under READ COMMITTED, which silently loses updates; use `UPDATE ... SET balance = balance - 30`, `SELECT ... FOR UPDATE` or a stronger level.",
+          "Believing snapshot isolation is serializable: two transactions that each read a condition and write different rows (write skew) can both commit and break an invariant.",
+          "Retrying a deadlocked or serialization-failed transaction without restarting it from the beginning; the whole transaction must be re-run, because its earlier reads may now be stale."
+        ],
+        "es": [
+          "Suponer que el nivel de aislamiento por defecto es serializable: PostgreSQL, Oracle y SQL Server usan READ COMMITTED por defecto, y MySQL InnoDB usa REPEATABLE READ.",
+          "Implementar leer-modificar-escribir en la aplicación (`SELECT balance` y luego `UPDATE ... SET balance = :nuevo`) en READ COMMITTED, lo que pierde actualizaciones sin avisar; usa `UPDATE ... SET balance = balance - 30`, `SELECT ... FOR UPDATE` o un nivel más fuerte.",
+          "Creer que el aislamiento por instantánea es serializable: dos transacciones que leen una condición y escriben filas distintas (sesgo de escritura) pueden confirmar las dos y romper una invariante.",
+          "Reintentar una transacción que sufrió un interbloqueo o un fallo de serialización sin volver a empezarla desde el principio; hay que volver a ejecutar toda la transacción, porque sus lecturas anteriores pueden estar desactualizadas."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: draw the precedence graph of R1(A) R2(B) W2(A) R3(A) W1(B) W3(B) by hand and decide whether it is conflict serializable; check with the first example.",
+          "Core: change the bank example so that all transfers lock accounts in alphabetical order, and confirm that the deadlock disappears.",
+          "Core: add a 'read committed with first-updater-wins' level to the isolation example and fill in its row of the anomaly table.",
+          "Stretch: extend the MVCC store with separate `write` and `commit` steps, so a transaction can write several keys and abort, and readers never see its versions."
+        ],
+        "es": [
+          "Calentamiento: dibuja a mano el grafo de precedencia de R1(A) R2(B) W2(A) R3(A) W1(B) W3(B) y decide si es serializable por conflictos; compruébalo con el primer ejemplo.",
+          "Núcleo: cambia el ejemplo del banco para que todas las transferencias bloqueen las cuentas en orden alfabético y confirma que el interbloqueo desaparece.",
+          "Núcleo: agrega un nivel 'read committed en el que gana el primero en actualizar' al ejemplo de aislamiento y completa su fila en la tabla de anomalías.",
+          "Extensión: amplía el almacén MVCC con pasos separados de `write` y `commit`, para que una transacción pueda escribir varias claves y abortar sin que los lectores vean nunca sus versiones."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does two-phase locking guarantee conflict serializability, and what extra problem does strict 2PL solve?",
+          "In wait-die, an old transaction requests a lock held by a young one, and later a young transaction requests a lock held by an old one. What happens in each case, and why can no deadlock form?",
+          "Give a concrete write-skew example and explain why snapshot isolation lets both transactions commit while serializable isolation does not."
+        ],
+        "es": [
+          "¿Por qué el bloqueo en dos fases garantiza la serializabilidad por conflictos y qué problema adicional resuelve el 2PL estricto?",
+          "En wait-die, una transacción vieja pide un candado que tiene una joven, y luego una transacción joven pide un candado que tiene una vieja. ¿Qué pasa en cada caso y por qué no se puede formar un interbloqueo?",
+          "Da un ejemplo concreto de sesgo de escritura y explica por qué el aislamiento por instantánea deja confirmar a las dos transacciones y el aislamiento serializable no."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "ACID and Serializability",
+            "es": "ACID y serializabilidad"
+          },
+          "definition": {
+            "en": "ACID: atomicity (all or nothing), consistency (invariants hold), isolation (concurrent transactions do not see each other's partial work) and durability (committed data survives crashes). A schedule is serializable if its effect equals some serial order; conflict serializability checks this with a precedence graph.",
+            "es": "ACID: atomicidad (todo o nada), consistencia (las invariantes se cumplen), aislamiento (las transacciones concurrentes no ven el trabajo a medias de las otras) y durabilidad (los datos confirmados sobreviven a las caídas). Una planificación es serializable si su efecto es igual al de algún orden serial; la serializabilidad por conflictos lo comprueba con un grafo de precedencia."
+          }
+        },
+        {
+          "term": {
+            "en": "Two-Phase Locking",
+            "es": "Bloqueo en dos fases"
+          },
+          "definition": {
+            "en": "A locking protocol in which each transaction first acquires locks (growing phase) and then releases them (shrinking phase), never acquiring a lock after releasing one. Strict 2PL keeps exclusive locks until commit or abort, which avoids cascading aborts.",
+            "es": "Un protocolo de candados en el que cada transacción primero adquiere candados (fase de crecimiento) y luego los libera (fase de reducción), sin adquirir nunca un candado después de liberar uno. El 2PL estricto conserva los candados exclusivos hasta el commit o el aborto, lo que evita los abortos en cascada."
+          }
+        },
+        {
+          "term": {
+            "en": "Deadlocks",
+            "es": "Interbloqueos"
+          },
+          "definition": {
+            "en": "A cycle of transactions in which each waits for a lock held by the next, so none can proceed. Databases detect them by finding cycles in a waits-for graph and aborting a victim, or prevent them with timestamp rules such as wait-die and wound-wait.",
+            "es": "Un ciclo de transacciones en el que cada una espera un candado que tiene la siguiente, así que ninguna puede avanzar. Las bases de datos los detectan buscando ciclos en un grafo de espera y abortando una víctima, o los previenen con reglas de marcas de tiempo como wait-die y wound-wait."
+          }
+        },
+        {
+          "term": {
+            "en": "Isolation Levels and Anomalies",
+            "es": "Niveles de aislamiento y anomalías"
+          },
+          "definition": {
+            "en": "Weaker-than-serializable guarantees offered by SQL engines for performance. Each level is defined by the anomalies it rules out: dirty reads (READ COMMITTED and above), non-repeatable reads and phantoms (REPEATABLE READ or snapshot), write skew (only SERIALIZABLE).",
+            "es": "Garantías más débiles que la serializable que ofrecen los motores SQL por rendimiento. Cada nivel se define por las anomalías que descarta: lecturas sucias (READ COMMITTED y superiores), lecturas no repetibles y fantasmas (REPEATABLE READ o instantánea), sesgo de escritura (solo SERIALIZABLE)."
+          }
+        },
+        {
+          "term": {
+            "en": "MVCC and Snapshot Isolation",
+            "es": "MVCC y aislamiento por instantánea"
+          },
+          "definition": {
+            "en": "Multi-version concurrency control stores several timestamped versions of each row. Under snapshot isolation a transaction reads the database as of its start time and may commit only if no concurrent committed transaction wrote the same rows (first committer wins).",
+            "es": "El control de concurrencia multiversión guarda varias versiones con marca de tiempo de cada fila. Con aislamiento por instantánea una transacción lee la base de datos tal como estaba al empezar y solo puede confirmar si ninguna transacción concurrente ya confirmada escribió las mismas filas (gana el primero en confirmar)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "CMU 15-445/645: concurrency control lecture notes",
+            "es": "CMU 15-445/645: apuntes sobre control de concurrencia (en inglés)"
+          },
+          "url": "https://15445.courses.cs.cmu.edu/"
+        },
+        {
+          "label": {
+            "en": "PostgreSQL docs: Transaction Isolation",
+            "es": "Documentación de PostgreSQL: aislamiento de transacciones (en inglés)"
+          },
+          "url": "https://www.postgresql.org/docs/current/transaction-iso.html"
+        },
+        {
+          "label": {
+            "en": "Berenson et al., A Critique of ANSI SQL Isolation Levels (Microsoft Research)",
+            "es": "Berenson et al., A Critique of ANSI SQL Isolation Levels (Microsoft Research) (en inglés)"
+          },
+          "url": "https://www.microsoft.com/en-us/research/publication/a-critique-of-ansi-sql-isolation-levels/"
+        },
+        {
+          "label": {
+            "en": "SQLite: Isolation In SQLite",
+            "es": "SQLite: aislamiento en SQLite (en inglés)"
+          },
+          "url": "https://www.sqlite.org/isolation.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Schedule: R1(A) R2(A) W1(A) W2(A). Is it conflict serializable?",
+            "es": "Planificación: R1(A) R2(A) W1(A) W2(A). ¿Es serializable por conflictos?"
+          },
+          "options": {
+            "en": [
+              "Yes, equivalent to T1 then T2",
+              "Yes, equivalent to T2 then T1",
+              "No: R2(A) before W1(A) gives T2 -> T1 and R1(A) before W2(A) gives T1 -> T2, a cycle",
+              "It cannot be decided without the data values"
+            ],
+            "es": [
+              "Sí, equivale a T1 y luego T2",
+              "Sí, equivale a T2 y luego T1",
+              "No: R2(A) antes de W1(A) da T2 -> T1 y R1(A) antes de W2(A) da T1 -> T2, un ciclo",
+              "No se puede decidir sin los valores de los datos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "This is the lost update. The precedence graph has edges in both directions, so no serial order has the same conflicts, and on real values one of the two updates disappears.",
+            "es": "Es la actualización perdida. El grafo de precedencia tiene aristas en ambas direcciones, así que ningún orden serial tiene los mismos conflictos, y con valores reales una de las dos actualizaciones desaparece."
+          }
+        },
+        {
+          "question": {
+            "en": "What does strict two-phase locking add to basic two-phase locking?",
+            "es": "¿Qué le agrega el bloqueo en dos fases estricto al bloqueo en dos fases básico?"
+          },
+          "options": {
+            "en": [
+              "It allows locks to be acquired after an unlock",
+              "Exclusive locks are held until the transaction commits or aborts, which prevents cascading aborts",
+              "It removes the need for shared locks",
+              "It guarantees that deadlocks cannot happen"
+            ],
+            "es": [
+              "Permite adquirir candados después de un desbloqueo",
+              "Los candados exclusivos se mantienen hasta que la transacción confirma o aborta, lo que evita los abortos en cascada",
+              "Elimina la necesidad de candados compartidos",
+              "Garantiza que no puede haber interbloqueos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Basic 2PL is already serializable but may release a written item before commit, letting others read data that may be rolled back. Strict 2PL closes that window. Neither prevents deadlocks.",
+            "es": "El 2PL básico ya es serializable, pero puede liberar un dato escrito antes del commit y dejar que otros lean datos que quizá se deshagan. El 2PL estricto cierra esa ventana. Ninguno de los dos evita los interbloqueos."
+          }
+        },
+        {
+          "question": {
+            "en": "A waits-for graph has edges T1 -> T2, T2 -> T3, T3 -> T1 and T4 -> T1. Which transactions are deadlocked?",
+            "es": "Un grafo de espera tiene las aristas T1 -> T2, T2 -> T3, T3 -> T1 y T4 -> T1. ¿Qué transacciones están en interbloqueo?"
+          },
+          "options": {
+            "en": [
+              "Only T4",
+              "T1, T2 and T3; T4 is merely waiting and will proceed once the cycle is broken",
+              "All four",
+              "None, because T4 breaks the cycle"
+            ],
+            "es": [
+              "Solo T4",
+              "T1, T2 y T3; T4 solo está esperando y avanzará cuando se rompa el ciclo",
+              "Las cuatro",
+              "Ninguna, porque T4 rompe el ciclo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The deadlock is the cycle T1 -> T2 -> T3 -> T1. T4 waits for T1 but is not on the cycle, so aborting a cycle member (usually the youngest) unblocks everyone, as the deadlock example shows.",
+            "es": "El interbloqueo es el ciclo T1 -> T2 -> T3 -> T1. T4 espera a T1 pero no está en el ciclo, así que abortar a un miembro del ciclo (normalmente el más joven) desbloquea a todos, como muestra el ejemplo de interbloqueos."
+          }
+        },
+        {
+          "question": {
+            "en": "Under wound-wait, an older transaction requests a lock held by a younger one. What happens?",
+            "es": "Con wound-wait, una transacción más vieja pide un candado que tiene una más joven. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "The older one waits",
+              "The older one aborts itself",
+              "The younger holder is aborted (wounded) and the older one gets the lock",
+              "Both abort"
+            ],
+            "es": [
+              "La más vieja espera",
+              "La más vieja se aborta a sí misma",
+              "La más joven que tiene el candado se aborta (se hiere) y la más vieja obtiene el candado",
+              "Las dos abortan"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Wound-wait: older requesters wound younger holders, younger requesters wait for older holders. Waiting only goes from young to old, so a cycle is impossible. In wait-die the older one would wait instead.",
+            "es": "Wound-wait: los solicitantes viejos hieren a los poseedores jóvenes y los solicitantes jóvenes esperan a los poseedores viejos. Las esperas solo van de joven a viejo, así que un ciclo es imposible. En wait-die la más vieja esperaría."
+          }
+        },
+        {
+          "question": {
+            "en": "Two on-call doctors each run: count doctors on call; if count >= 2, set myself off call. Both run concurrently under snapshot isolation. What can happen?",
+            "es": "Dos médicas de guardia ejecutan cada una: contar las médicas de guardia; si son >= 2, salir de guardia. Las dos corren a la vez con aislamiento por instantánea. ¿Qué puede pasar?"
+          },
+          "options": {
+            "en": [
+              "One is blocked until the other commits",
+              "Both see 2, both go off call, both commit, and nobody is on call: write skew",
+              "The second commit fails because they wrote the same row",
+              "A dirty read"
+            ],
+            "es": [
+              "Una queda bloqueada hasta que la otra confirma",
+              "Las dos ven 2, las dos salen de guardia, las dos confirman y nadie queda de guardia: sesgo de escritura",
+              "El segundo commit falla porque escribieron la misma fila",
+              "Una lectura sucia"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each reads the same snapshot and writes a different row, so first-committer-wins sees no write-write conflict. Only serializable isolation (for example PostgreSQL's SSI) detects the read-write dependency cycle and aborts one.",
+            "es": "Cada una lee la misma instantánea y escribe una fila distinta, así que la regla de que gana el primero en confirmar no ve conflicto de escritura. Solo el aislamiento serializable (por ejemplo, el SSI de PostgreSQL) detecta el ciclo de dependencias lectura-escritura y aborta una."
+          }
+        },
+        {
+          "question": {
+            "en": "In MVCC, a version of a row is valid for timestamps [7, 9). Which snapshot sees it?",
+            "es": "En MVCC, una versión de una fila es válida para las marcas de tiempo [7, 9). ¿Qué instantánea la ve?"
+          },
+          "options": {
+            "en": [
+              "A snapshot taken at 6",
+              "A snapshot taken at 8",
+              "A snapshot taken at 9",
+              "Every snapshot after 7"
+            ],
+            "es": [
+              "Una instantánea tomada en 6",
+              "Una instantánea tomada en 8",
+              "Una instantánea tomada en 9",
+              "Toda instantánea después de 7"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A snapshot at ts sees the version with begin <= ts < end. At 6 the row still had its older version, and at 9 the next version (created at 9) is visible instead.",
+            "es": "Una instantánea en ts ve la versión con inicio <= ts < fin. En 6 la fila todavía tenía su versión anterior, y en 9 se ve en cambio la versión siguiente (creada en 9)."
+          }
+        }
+      ]
+    },
+    "dbs-recovery-design": {
+      "minutes": 130,
+      "prerequisites": [
+        "dbs-transactions"
+      ],
+      "whyItMatters": {
+        "en": "Durability is the promise behind every `COMMIT`: once the database says yes, the change survives a power cut a millisecond later. Keeping that promise cheaply is subtle, because writing every changed page at commit would be far too slow and writing pages early can put uncommitted data on disk. Write-ahead logging and the ARIES recovery algorithm solve both problems and are used, in some form, by PostgreSQL, MySQL, SQL Server, DB2 and SQLite's WAL mode. The second half of the module turns to theory that decides what tables should exist at all: functional dependencies, keys and normal forms explain precisely when a schema stores the same fact twice and how to split it without losing information. Finally you look past the classic row store at the designs behind modern systems, LSM trees for write-heavy workloads, column stores for analytics and partitioned key-value stores for scale, so you can judge when each fits.",
+        "es": "La durabilidad es la promesa detrás de cada `COMMIT`: cuando la base de datos dice que sí, el cambio sobrevive a un corte de luz un milisegundo después. Cumplir esa promesa a bajo costo es sutil, porque escribir cada página modificada en el commit sería demasiado lento y escribir páginas antes de tiempo puede dejar en disco datos sin confirmar. El registro de escritura anticipada y el algoritmo de recuperación ARIES resuelven ambos problemas y los usan, de alguna forma, PostgreSQL, MySQL, SQL Server, DB2 y el modo WAL de SQLite. La segunda mitad del módulo pasa a la teoría que decide qué tablas deben existir: las dependencias funcionales, las claves y las formas normales explican con precisión cuándo un esquema guarda el mismo hecho dos veces y cómo dividirlo sin perder información. Por último miras más allá del almacenamiento por filas clásico, a los diseños detrás de los sistemas modernos: árboles LSM para cargas con muchas escrituras, almacenes por columnas para análisis y almacenes clave-valor particionados para escalar, para que puedas juzgar cuándo conviene cada uno."
+      },
+      "objectives": {
+        "en": [
+          "Explain steal/no-force buffer policies and the two write-ahead logging rules, and show what goes wrong when a dirty page reaches disk before its log record.",
+          "Run ARIES recovery by hand and in code: rebuild the transaction and dirty page tables in analysis, repeat history in redo using pageLSNs, and roll back losers in undo with compensation log records.",
+          "Compute attribute closures, test implied functional dependencies and find every candidate key of a schema.",
+          "Decompose a schema into BCNF, test a binary decomposition for a lossless join, check dependency preservation and synthesise a 3NF schema when BCNF would lose a dependency.",
+          "Compare B+ tree row stores with LSM trees, column stores and hash-partitioned key-value stores, and pick one for a given workload."
+        ],
+        "es": [
+          "Explicar las políticas de búfer steal/no-force y las dos reglas del registro de escritura anticipada, y mostrar qué sale mal cuando una página sucia llega al disco antes que su registro de log.",
+          "Ejecutar la recuperación de ARIES a mano y en código: reconstruir las tablas de transacciones y de páginas sucias en el análisis, repetir la historia en el rehacer usando los pageLSN y deshacer las perdedoras con registros de compensación.",
+          "Calcular cierres de atributos, comprobar dependencias funcionales implicadas y encontrar todas las claves candidatas de un esquema.",
+          "Descomponer un esquema en FNBC, comprobar si una descomposición en dos partes tiene join sin pérdida, verificar la preservación de dependencias y sintetizar un esquema en 3FN cuando FNBC perdería una dependencia.",
+          "Comparar los almacenes por filas con árboles B+ con los árboles LSM, los almacenes por columnas y los almacenes clave-valor con particionamiento por hash, y elegir uno para una carga de trabajo dada."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Transactions, commit and abort from the previous module",
+          "Normalization and primary/foreign keys at the level of SQL & Databases",
+          "Sets, subsets and simple proofs by contradiction"
+        ],
+        "es": [
+          "Transacciones, commit y aborto del módulo anterior",
+          "Normalización y claves primarias y foráneas al nivel de SQL y bases de datos",
+          "Conjuntos, subconjuntos y demostraciones sencillas por contradicción"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Steal (dirty pages may be written before commit) needs undo information; no-force (pages need not be written at commit) needs redo information. The WAL rules: log records reach disk before the page they describe, and a transaction commits when its COMMIT record is durable.",
+          "ARIES recovers in three passes: analysis rebuilds the active transactions and dirty pages from the last checkpoint, redo repeats all history from the smallest recLSN (skipping pages whose pageLSN shows the change is there), and undo rolls back losers newest-first, logging CLRs so recovery is itself crash-safe.",
+          "X -> Y holds exactly when Y is inside the closure X+, computed by repeatedly applying FDs; X is a superkey when X+ contains every attribute, and a candidate key when no proper subset is.",
+          "BCNF requires every nontrivial FD X -> Y to have a superkey X. Splitting R into X+ and X ∪ (R - X+) is always lossless, but BCNF can lose dependencies; 3NF synthesis from a minimal cover always preserves them.",
+          "LSM trees turn random writes into sequential flushes of sorted runs and pay with read and compaction costs; column stores read only the columns a query needs and compress them well; distributed stores partition by key and trade consistency, latency and availability."
+        ],
+        "es": [
+          "Steal (las páginas sucias pueden escribirse antes del commit) necesita información para deshacer; no-force (las páginas no tienen que escribirse en el commit) necesita información para rehacer. Las reglas del WAL: los registros de log llegan al disco antes que la página que describen, y una transacción confirma cuando su registro COMMIT es durable.",
+          "ARIES recupera en tres pasadas: el análisis reconstruye las transacciones activas y las páginas sucias desde el último checkpoint, el rehacer repite toda la historia desde el menor recLSN (saltando las páginas cuyo pageLSN muestra que el cambio ya está) y el deshacer revierte a las perdedoras de la más nueva a la más vieja, registrando CLR para que la propia recuperación resista caídas.",
+          "X -> Y se cumple exactamente cuando Y está dentro del cierre X+, que se calcula aplicando las DF una y otra vez; X es superclave cuando X+ contiene todos los atributos, y clave candidata cuando ningún subconjunto propio lo es.",
+          "FNBC exige que toda DF no trivial X -> Y tenga una superclave X. Dividir R en X+ y X ∪ (R - X+) siempre es sin pérdida, pero FNBC puede perder dependencias; la síntesis en 3FN a partir de un recubrimiento mínimo siempre las preserva.",
+          "Los árboles LSM convierten escrituras aleatorias en volcados secuenciales de tramos ordenados y lo pagan con costos de lectura y de compactación; los almacenes por columnas leen solo las columnas que necesita la consulta y las comprimen bien; los almacenes distribuidos particionan por clave y negocian entre consistencia, latencia y disponibilidad."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Forcing data pages to disk at every commit to be safe: it multiplies random writes, while forcing the sequential log is enough for durability.",
+          "Skipping redo for loser transactions: ARIES repeats all history first, losers included, so that undo starts from the exact pre-crash state and CLRs line up.",
+          "Deciding normal forms from sample rows: data can disprove an FD but never prove one; FDs come from the meaning of the attributes.",
+          "Assuming any split of a table is fine: if the shared attributes are not a key of one side, joining the pieces back creates spurious rows (a lossy decomposition)."
+        ],
+        "es": [
+          "Forzar las páginas de datos al disco en cada commit para ir a lo seguro: multiplica las escrituras aleatorias, cuando forzar el log secuencial basta para la durabilidad.",
+          "Saltarse el rehacer de las transacciones perdedoras: ARIES primero repite toda la historia, perdedoras incluidas, para que el deshacer empiece desde el estado exacto previo a la caída y los CLR cuadren.",
+          "Decidir las formas normales a partir de filas de ejemplo: los datos pueden refutar una DF pero nunca demostrarla; las DF salen del significado de los atributos.",
+          "Suponer que cualquier división de una tabla sirve: si los atributos compartidos no son clave de alguno de los lados, al volver a unir las partes aparecen filas espurias (una descomposición con pérdida)."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: compute {A}+, {B}+ and the candidate keys of R(A, B, C, D) with A -> B, B -> C, CD -> A, and check with the closure example.",
+          "Core: in the ARIES example, move the crash before LSN 70 (delete it from the log and set P3's pageLSN to 0) and predict the analysis tables, redo actions and losers before running it.",
+          "Core: decompose R(A, B, C, D, E) with A -> B, BC -> D, D -> E into BCNF with the normalisation example and check whether any dependency is lost.",
+          "Stretch: add a Bloom filter per sorted run to the LSM example and count how many runs a lookup of a missing key still has to search."
+        ],
+        "es": [
+          "Calentamiento: calcula {A}+, {B}+ y las claves candidatas de R(A, B, C, D) con A -> B, B -> C, CD -> A, y compruébalo con el ejemplo de cierres.",
+          "Núcleo: en el ejemplo de ARIES, mueve la caída antes de LSN 70 (bórralo del log y pon en 0 el pageLSN de P3) y predice las tablas del análisis, las acciones de rehacer y las perdedoras antes de ejecutarlo.",
+          "Núcleo: descompón R(A, B, C, D, E) con A -> B, BC -> D, D -> E en FNBC con el ejemplo de normalización y comprueba si se pierde alguna dependencia.",
+          "Extensión: agrega un filtro de Bloom por tramo ordenado al ejemplo del LSM y cuenta cuántos tramos todavía tiene que revisar la búsqueda de una clave que no existe."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a steal/no-force buffer manager need both undo and redo information in the log, and which of the two would a no-steal/force system need?",
+          "During ARIES redo, a log record's LSN is 60 and the page's on-disk pageLSN is 70. Why is the record skipped, and why is redo still started from the smallest recLSN instead of the checkpoint?",
+          "R(A, B, C) has FDs AB -> C and C -> A. Is it in BCNF? Is it in 3NF? What does a BCNF decomposition lose?"
+        ],
+        "es": [
+          "¿Por qué un administrador de búferes steal/no-force necesita en el log información tanto para deshacer como para rehacer, y cuál de las dos necesitaría un sistema no-steal/force?",
+          "Durante el rehacer de ARIES, el LSN de un registro de log es 60 y el pageLSN de la página en disco es 70. ¿Por qué se salta el registro y por qué el rehacer igual empieza en el menor recLSN y no en el checkpoint?",
+          "R(A, B, C) tiene las DF AB -> C y C -> A. ¿Está en FNBC? ¿Está en 3FN? ¿Qué pierde una descomposición en FNBC?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Write-Ahead Logging",
+            "es": "Registro de escritura anticipada (WAL)"
+          },
+          "definition": {
+            "en": "A durability technique in which every change is first described in an append-only log with a log sequence number (LSN). A data page may be written only after the log up to its pageLSN is on disk, and a commit is acknowledged once its COMMIT record is on disk.",
+            "es": "Una técnica de durabilidad en la que cada cambio se describe primero en un log de solo agregado con un número de secuencia (LSN). Una página de datos solo puede escribirse después de que el log hasta su pageLSN esté en disco, y un commit se confirma cuando su registro COMMIT está en disco."
+          }
+        },
+        {
+          "term": {
+            "en": "ARIES Crash Recovery",
+            "es": "Recuperación ARIES tras una caída"
+          },
+          "definition": {
+            "en": "The standard recovery algorithm (Mohan et al., 1992). After a crash it runs analysis (rebuild the active transaction table and dirty page table from the last checkpoint), redo (repeat history from the smallest recLSN) and undo (roll back uncommitted transactions, writing compensation log records).",
+            "es": "El algoritmo estándar de recuperación (Mohan y otros, 1992). Tras una caída ejecuta el análisis (reconstruir la tabla de transacciones activas y la de páginas sucias desde el último checkpoint), el rehacer (repetir la historia desde el menor recLSN) y el deshacer (revertir las transacciones sin confirmar escribiendo registros de compensación)."
+          }
+        },
+        {
+          "term": {
+            "en": "Functional Dependencies and Keys",
+            "es": "Dependencias funcionales y claves"
+          },
+          "definition": {
+            "en": "X -> Y means any two rows that agree on attributes X agree on Y. The closure X+ is the set of attributes determined by X; X is a superkey if X+ is the whole schema, and a candidate key if it is a minimal superkey.",
+            "es": "X -> Y significa que dos filas que coinciden en los atributos X coinciden en Y. El cierre X+ es el conjunto de atributos que determina X; X es superclave si X+ es todo el esquema, y clave candidata si es una superclave mínima."
+          }
+        },
+        {
+          "term": {
+            "en": "Normalisation and BCNF",
+            "es": "Normalización y FNBC"
+          },
+          "definition": {
+            "en": "Restructuring a schema to remove redundancy caused by functional dependencies. BCNF requires the left side of every nontrivial FD to be a superkey; 3NF also allows FDs whose right side is part of a candidate key. Good decompositions are lossless and, ideally, dependency preserving.",
+            "es": "Reestructurar un esquema para quitar la redundancia que causan las dependencias funcionales. FNBC exige que el lado izquierdo de toda DF no trivial sea superclave; 3FN además permite DF cuyo lado derecho forma parte de una clave candidata. Las buenas descomposiciones son sin pérdida e, idealmente, preservan las dependencias."
+          }
+        },
+        {
+          "term": {
+            "en": "Column Stores, LSM Trees and NoSQL",
+            "es": "Almacenes por columnas, árboles LSM y NoSQL"
+          },
+          "definition": {
+            "en": "Storage designs beyond the B+ tree row store. Column stores keep each column contiguous for fast scans and compression; LSM trees buffer writes in memory and flush sorted runs that are compacted later; NoSQL and distributed stores relax the relational model or consistency to partition data across machines.",
+            "es": "Diseños de almacenamiento más allá del almacén por filas con árboles B+. Los almacenes por columnas guardan cada columna de forma contigua para recorridos rápidos y buena compresión; los árboles LSM acumulan escrituras en memoria y vuelcan tramos ordenados que luego se compactan; los almacenes NoSQL y distribuidos relajan el modelo relacional o la consistencia para repartir los datos entre máquinas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Mohan et al., ARIES: A Transaction Recovery Method (ACM TODS 1992)",
+            "es": "Mohan y otros, ARIES: A Transaction Recovery Method (ACM TODS 1992) (en inglés)"
+          },
+          "url": "https://dl.acm.org/doi/10.1145/128765.128770"
+        },
+        {
+          "label": {
+            "en": "SQLite: Write-Ahead Logging",
+            "es": "SQLite: registro de escritura anticipada (en inglés)"
+          },
+          "url": "https://www.sqlite.org/wal.html"
+        },
+        {
+          "label": {
+            "en": "PostgreSQL docs: Reliability and the Write-Ahead Log",
+            "es": "Documentación de PostgreSQL: confiabilidad y el registro de escritura anticipada (en inglés)"
+          },
+          "url": "https://www.postgresql.org/docs/current/wal-intro.html"
+        },
+        {
+          "label": {
+            "en": "CMU 15-445/645: logging, recovery and distributed databases lecture notes",
+            "es": "CMU 15-445/645: apuntes sobre logging, recuperación y bases de datos distribuidas (en inglés)"
+          },
+          "url": "https://15445.courses.cs.cmu.edu/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Under the write-ahead logging rule, when may the buffer manager write a dirty page to disk?",
+            "es": "Con la regla del registro de escritura anticipada, ¿cuándo puede el administrador de búferes escribir una página sucia en disco?"
+          },
+          "options": {
+            "en": [
+              "Only after the transaction that dirtied it commits",
+              "Once the log is flushed up to the page's pageLSN",
+              "Any time, as long as it writes the log afterwards",
+              "Only during a checkpoint"
+            ],
+            "es": [
+              "Solo después de que confirme la transacción que la ensució",
+              "Cuando el log se haya escrito hasta el pageLSN de la página",
+              "En cualquier momento, siempre que después escriba el log",
+              "Solo durante un checkpoint"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Steal allows writing before commit, but the log records describing every change on the page must already be durable, so recovery can undo them if the transaction never commits.",
+            "es": "Steal permite escribir antes del commit, pero los registros de log que describen cada cambio de la página ya deben ser durables, para que la recuperación pueda deshacerlos si la transacción nunca confirma."
+          }
+        },
+        {
+          "question": {
+            "en": "In the ARIES analysis pass, what does the dirty page table's recLSN of a page mean?",
+            "es": "En la pasada de análisis de ARIES, ¿qué significa el recLSN de una página en la tabla de páginas sucias?"
+          },
+          "options": {
+            "en": [
+              "The LSN of the most recent change to the page",
+              "The LSN of the first log record that may have dirtied the page since it was last written to disk",
+              "The LSN at which the page was created",
+              "The LSN of the page's last checkpoint"
+            ],
+            "es": [
+              "El LSN del cambio más reciente de la página",
+              "El LSN del primer registro de log que pudo haber ensuciado la página desde la última vez que se escribió en disco",
+              "El LSN en que se creó la página",
+              "El LSN del último checkpoint de la página"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Changes older than recLSN are already on disk, so redo can start at the smallest recLSN over all dirty pages. The most recent change is tracked by the pageLSN stored on the page itself.",
+            "es": "Los cambios anteriores al recLSN ya están en disco, así que el rehacer puede empezar en el menor recLSN de todas las páginas sucias. El cambio más reciente se sigue con el pageLSN que guarda la propia página."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does ARIES write a compensation log record (CLR) for each change it undoes?",
+            "es": "¿Por qué ARIES escribe un registro de compensación (CLR) por cada cambio que deshace?"
+          },
+          "options": {
+            "en": [
+              "To make the log easier to read",
+              "So that if the system crashes during recovery, the undo work already done is redone instead of being undone twice",
+              "Because CLRs replace the COMMIT record",
+              "To notify the application"
+            ],
+            "es": [
+              "Para que el log sea más fácil de leer",
+              "Para que, si el sistema se cae durante la recuperación, el trabajo de deshacer ya hecho se rehaga en lugar de deshacerse dos veces",
+              "Porque los CLR reemplazan al registro COMMIT",
+              "Para avisar a la aplicación"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A CLR records the undo as a redo-only change and points (undoNext) to the next record to undo. After a second crash, redo replays the CLRs and undo continues from undoNext, so recovery always makes progress.",
+            "es": "Un CLR registra el deshacer como un cambio que solo se rehace y apunta (undoNext) al siguiente registro por deshacer. Tras una segunda caída, el rehacer repite los CLR y el deshacer continúa desde undoNext, así que la recuperación siempre avanza."
+          }
+        },
+        {
+          "question": {
+            "en": "R(S, N, C, T, R, G) has FDs S -> N, C -> T, T -> R, SC -> G. What is {C}+?",
+            "es": "R(S, N, C, T, R, G) tiene las DF S -> N, C -> T, T -> R, SC -> G. ¿Cuánto vale {C}+?"
+          },
+          "options": {
+            "en": [
+              "{C}",
+              "{C, T}",
+              "{C, T, R}",
+              "{C, T, R, G}"
+            ],
+            "es": [
+              "{C}",
+              "{C, T}",
+              "{C, T, R}",
+              "{C, T, R, G}"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Start with C; C -> T adds T; T -> R adds R; SC -> G needs S, which is not in the set. So {C}+ = {C, R, T}, exactly as the closure example prints.",
+            "es": "Empieza con C; C -> T agrega T; T -> R agrega R; SC -> G necesita S, que no está en el conjunto. Así que {C}+ = {C, R, T}, justo como lo imprime el ejemplo de cierres."
+          }
+        },
+        {
+          "question": {
+            "en": "R(A, B, C) is split into R1(A, B) and R2(B, C). When is this decomposition lossless?",
+            "es": "R(A, B, C) se divide en R1(A, B) y R2(B, C). ¿Cuándo es sin pérdida esta descomposición?"
+          },
+          "options": {
+            "en": [
+              "Always",
+              "When B -> A or B -> C holds",
+              "When A -> C holds",
+              "Only when R has no duplicate rows"
+            ],
+            "es": [
+              "Siempre",
+              "Cuando se cumple B -> A o B -> C",
+              "Cuando se cumple A -> C",
+              "Solo cuando R no tiene filas duplicadas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A binary decomposition is lossless when the common attributes functionally determine all attributes of one side: here B -> AB or B -> BC. Otherwise joining R1 and R2 can produce spurious tuples.",
+            "es": "Una descomposición en dos partes es sin pérdida cuando los atributos comunes determinan funcionalmente todos los atributos de un lado: aquí B -> AB o B -> BC. Si no, al unir R1 y R2 pueden aparecer tuplas espurias."
+          }
+        },
+        {
+          "question": {
+            "en": "A workload inserts millions of sensor readings per second and rarely reads old ones. Which storage design fits best?",
+            "es": "Una carga inserta millones de lecturas de sensores por segundo y casi nunca lee las viejas. ¿Qué diseño de almacenamiento encaja mejor?"
+          },
+          "options": {
+            "en": [
+              "A B+ tree updated in place on every insert",
+              "An LSM tree that buffers writes in memory and flushes sorted runs sequentially",
+              "A column store rebuilt after every insert",
+              "A hash index with one bucket"
+            ],
+            "es": [
+              "Un árbol B+ que se actualiza en su lugar en cada inserción",
+              "Un árbol LSM que acumula escrituras en memoria y vuelca tramos ordenados de forma secuencial",
+              "Un almacén por columnas reconstruido después de cada inserción",
+              "Un índice hash con una sola cubeta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "LSM trees (RocksDB, Cassandra, LevelDB) turn many small random writes into large sequential ones, at the cost of extra work on reads and background compaction, which this workload rarely pays.",
+            "es": "Los árboles LSM (RocksDB, Cassandra, LevelDB) convierten muchas escrituras aleatorias pequeñas en escrituras secuenciales grandes, a costa de trabajo extra en las lecturas y de compactación en segundo plano, que esta carga casi nunca paga."
           }
         }
       ]

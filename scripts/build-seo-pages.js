@@ -74,7 +74,8 @@ const CATEGORY_ROUTE_MAP = {
     'mobile-dev': '/mobile-dev',
     'game-dev': '/game-dev',
     'embedded-systems': '/embedded-systems',
-    algorithms: '/algorithms'
+    algorithms: '/algorithms',
+    'database-systems': '/database-systems'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -120,7 +121,8 @@ const CATEGORY_LABEL_MAP = {
     'mobile-dev': 'Mobile App Development',
     'game-dev': 'Game Development',
     'embedded-systems': 'Embedded Systems',
-    algorithms: 'Algorithm Design & Analysis'
+    algorithms: 'Algorithm Design & Analysis',
+    'database-systems': 'Database Systems'
 };
 
 const ROUTE_PAGES = [
@@ -530,6 +532,15 @@ const ROUTE_PAGES = [
         moduleCategory: 'algorithms'
     },
     {
+        route: '/database-systems',
+        filename: 'database-systems.html',
+        title: 'Database Systems | CS Course Atlas',
+        description: 'Learn how databases work inside with runnable Python: disks and pages, slotted pages, buffer pools with LRU and clock, B+ tree indexes and extendible hashing, relational algebra, external merge sort, nested-loop, sort-merge and hash joins with I/O costs, cost-based query optimization and join ordering, the iterator model and SQLite query plans, ACID and conflict serializability, two-phase locking, deadlock detection, isolation levels and anomalies, MVCC and snapshot isolation, write-ahead logging and ARIES recovery, functional dependencies, BCNF and 3NF, LSM trees and column stores.',
+        heading: 'Database Systems',
+        lead: 'How a database engine stores, finds, protects and recovers your data, built in miniature.',
+        moduleCategory: 'database-systems'
+    },
+    {
         route: '/flashcards',
         filename: 'flashcards.html',
         title: 'Flashcards | CS Course Atlas',
@@ -794,7 +805,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic'], ['oop-design', 'oop-design.html', 'OOD'], ['programming-languages', 'programming-languages.html', 'Programming Languages'], ['systems-programming', 'systems-programming.html', 'Systems Programming'], ['hci', 'hci.html', 'Human-Computer Interaction'], ['ethics', 'ethics.html', 'Ethics & Society'], ['numerical-computing', 'numerical-computing.html', 'Numerical Computing'], ['cloud-computing', 'cloud-computing.html', 'Cloud Computing'], ['computer-graphics', 'computer-graphics.html', 'Computer Graphics'], ['mobile-dev', 'mobile-dev.html', 'Mobile App Development'], ['game-dev', 'game-dev.html', 'Game Development'], ['embedded-systems', 'embedded-systems.html', 'Embedded Systems'], ['algorithms', 'algorithms.html', 'Algorithms']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic'], ['oop-design', 'oop-design.html', 'OOD'], ['programming-languages', 'programming-languages.html', 'Programming Languages'], ['systems-programming', 'systems-programming.html', 'Systems Programming'], ['hci', 'hci.html', 'Human-Computer Interaction'], ['ethics', 'ethics.html', 'Ethics & Society'], ['numerical-computing', 'numerical-computing.html', 'Numerical Computing'], ['cloud-computing', 'cloud-computing.html', 'Cloud Computing'], ['computer-graphics', 'computer-graphics.html', 'Computer Graphics'], ['mobile-dev', 'mobile-dev.html', 'Mobile App Development'], ['game-dev', 'game-dev.html', 'Game Development'], ['embedded-systems', 'embedded-systems.html', 'Embedded Systems'], ['algorithms', 'algorithms.html', 'Algorithms'], ['database-systems', 'database-systems.html', 'Database Systems']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

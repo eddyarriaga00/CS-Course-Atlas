@@ -262,6 +262,12 @@
    "type": "playlist",
    "title": "MIT 6.046J Design and Analysis of Algorithms, Spring 2015",
    "channel": "MIT OpenCourseWare"
+  },
+  "database-systems": {
+   "id": "v4bU6n97Vr8",
+   "type": "video",
+   "title": "01 - Course Introduction & Relational Model (CMU Intro to Database Systems / Fall 2021)",
+   "channel": "CMU Database Group"
   }
  },
  "modules": {
@@ -8104,6 +8110,142 @@
      "type": "video",
      "title": "18. Complexity: Fixed-Parameter Algorithms",
      "channel": "MIT OpenCourseWare"
+    }
+   }
+  },
+  "dbs-storage": {
+   "topics": {
+    "Disks, Pages and the Storage Hierarchy": {
+     "id": "DJ5u5HrbcMk",
+     "type": "video",
+     "title": "F2023 #03 - Database Storage Part 1 (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "Slotted Pages and Record Layout": {
+     "id": "PRLXdIMJhOg",
+     "type": "video",
+     "title": "#03 - Database Storage: Files, Pages, Tuples (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "Buffer Pool Management": {
+     "id": "8-2yv4z0VZc",
+     "type": "video",
+     "title": "#04 - Memory Management & Buffer Pools (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "B+ Tree Indexes": {
+     "id": "u7ii_Lvm9rM",
+     "type": "video",
+     "title": "#08 - B+Trees: The Best Data Structure in the World (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "Hash Indexes": {
+     "id": "nuNW8IfgPNU",
+     "type": "video",
+     "title": "#07 - Database Hash Tables ✸ YugabyteDB Database Talk (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    }
+   }
+  },
+  "dbs-query": {
+   "topics": {
+    "Relational Algebra": {
+     "id": "7NPIENPr-zk",
+     "type": "video",
+     "title": "#01 - Relational Model & Algebra (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "External Sorting": {
+     "id": "LzyKTpeIgts",
+     "type": "video",
+     "title": "#11 - Sorting & Aggregation Algorithms ✸ MotherDuck Database Talk (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "Join Algorithms": {
+     "id": "MFazkaZKs1s",
+     "type": "video",
+     "title": "#12 - Join Algorithms: Hash, Sort-Merge, Nested Loop Joins (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "Query Optimisation": {
+     "id": "X8EHO8VLeG0",
+     "type": "video",
+     "title": "#15 - Query Planning & Optimization (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "Iterator Model and Query Plans": {
+     "id": "E-UUd6cB57w",
+     "type": "video",
+     "title": "#13 - Query Execution Part 1 (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    }
+   }
+  },
+  "dbs-transactions": {
+   "topics": {
+    "ACID and Serializability": {
+     "id": "tMFAgvDViAI",
+     "type": "video",
+     "title": "#17 - Concurrency Control Theory (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "Two-Phase Locking": {
+     "id": "bXpkEt5P_Js",
+     "type": "video",
+     "title": "#17 - Two-Phase Locking Concurrency Control (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "Deadlocks": {
+     "id": "9uvn9STdKvA",
+     "type": "video",
+     "title": "F2023 #16 - Two-Phase Locking Concurrency Control (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "Isolation Levels and Anomalies": {
+     "id": "pomxJOFVcQs",
+     "type": "video",
+     "title": "Relational Database ACID Transactions (Explained by Example)",
+     "channel": "Hussein Nasser"
+    },
+    "MVCC and Snapshot Isolation": {
+     "id": "tUFha9-DuSk",
+     "type": "video",
+     "title": "#20 - MVCC: Multi-Version Concurrency Control (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    }
+   }
+  },
+  "dbs-recovery-design": {
+   "topics": {
+    "Write-Ahead Logging": {
+     "id": "CedEy54pe3g",
+     "type": "video",
+     "title": "#21 - Write-Ahead Logging + Shadow Paging (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "ARIES Crash Recovery": {
+     "id": "yVpzHdAP0TY",
+     "type": "video",
+     "title": "#21 - Database Recovery with ARIES (CMU Intro to Database Systems)",
+     "channel": "CMU Database Group"
+    },
+    "Functional Dependencies and Keys": {
+     "id": "AGFUfLPFJ7w",
+     "type": "video",
+     "title": "Lec6:What is Attribute Closure |Closure set of Attribute in DBMS | How to find Closure of Attributes",
+     "channel": "Jenny's Lectures CS IT"
+    },
+    "Normalisation and BCNF": {
+     "id": "VWnKUKH4tLg",
+     "type": "video",
+     "title": "Learn Boyce-Codd Normal Form (BCNF)",
+     "channel": "Decomplexify"
+    },
+    "Column Stores, LSM Trees and NoSQL": {
+     "id": "I6jB0nM9SKU",
+     "type": "video",
+     "title": "The Secret Sauce Behind NoSQL: LSM Tree",
+     "channel": "ByteByteGo"
     }
    }
   }

@@ -41,7 +41,8 @@
   "mobile-dev",
   "game-dev",
   "embedded-systems",
-  "algorithms"
+  "algorithms",
+  "database-systems"
  ],
  "sequence": [
   "python-first-programs",
@@ -241,7 +242,11 @@
   "alg-analysis",
   "alg-greedy-dp",
   "alg-graphs-flows",
-  "alg-hardness"
+  "alg-hardness",
+  "dbs-storage",
+  "dbs-query",
+  "dbs-transactions",
+  "dbs-recovery-design"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -441,7 +446,11 @@
   "alg-analysis": "algorithms",
   "alg-greedy-dp": "algorithms",
   "alg-graphs-flows": "algorithms",
-  "alg-hardness": "algorithms"
+  "alg-hardness": "algorithms",
+  "dbs-storage": "database-systems",
+  "dbs-query": "database-systems",
+  "dbs-transactions": "database-systems",
+  "dbs-recovery-design": "database-systems"
  },
  "modules": [
   {
@@ -3803,6 +3812,74 @@
    "es": {
     "title": "Aleatorización, dificultad y aproximación",
     "description": "Qué hacer cuando no se puede tener a la vez determinismo, exactitud y rapidez: algoritmos aleatorizados analizados con variables indicadoras (quicksort, la verificación de Freivalds, Las Vegas frente a Monte Carlo), reducciones en tiempo polinomial demostradas en ambas direcciones (3-SAT a conjunto independiente, cobertura de vértices, cobertura de conjuntos), la receta para demostrar NP-completitud, algoritmos de aproximación con garantías demostradas (cobertura de vértices 2, cobertura de conjuntos voraz ln n, TSP métrico 2), y estrategias y límites: ramificación de parámetro fijo, búsqueda local y la cota inferior Ω(n log n) por árboles de decisión para ordenar."
+   }
+  },
+  {
+   "id": "dbs-storage",
+   "title": "Storage and Indexing",
+   "description": "How a database lays data out on disk and finds it again: the storage hierarchy and why everything is read in pages, heap files and slotted pages with record ids, a buffer pool with LRU, clock and MRU replacement, pin counts and dirty pages, B+ tree indexes with splits, range scans and clustering, and extendible hashing, all built in miniature in Python.",
+   "difficulty": "advanced",
+   "topics": [
+    "Disks, Pages and the Storage Hierarchy",
+    "Slotted Pages and Record Layout",
+    "Buffer Pool Management",
+    "B+ Tree Indexes",
+    "Hash Indexes"
+   ],
+   "es": {
+    "title": "Almacenamiento e índices",
+    "description": "Cómo organiza una base de datos los datos en disco y cómo vuelve a encontrarlos: la jerarquía de almacenamiento y por qué todo se lee por páginas, archivos heap y páginas con ranuras con identificadores de registro, un buffer pool con reemplazo LRU, clock y MRU, contadores de pines y páginas sucias, índices B+ con divisiones, recorridos por rango y agrupamiento (clustering), y hashing extensible, todo construido en miniatura en Python."
+   }
+  },
+  {
+   "id": "dbs-query",
+   "title": "Query Processing and Optimisation",
+   "description": "What happens between SQL text and the answer: relational algebra and translating SQL into it, external merge sort with a fixed page budget, nested-loop, block nested-loop, sort-merge and hash joins with their page-I/O costs, cost-based optimisation with selectivity estimates and dynamic programming over join orders, and executing plans with the iterator (Volcano) model, checked against SQLite.",
+   "difficulty": "advanced",
+   "topics": [
+    "Relational Algebra",
+    "External Sorting",
+    "Join Algorithms",
+    "Query Optimisation",
+    "Iterator Model and Query Plans"
+   ],
+   "es": {
+    "title": "Procesamiento y optimización de consultas",
+    "description": "Lo que pasa entre el texto SQL y la respuesta: el álgebra relacional y cómo traducir SQL a ella, el ordenamiento externo por mezcla con un presupuesto fijo de páginas, los joins de ciclos anidados, de ciclos anidados por bloques, de ordenamiento y mezcla y hash con sus costos en E/S de páginas, la optimización basada en costos con estimaciones de selectividad y programación dinámica sobre el orden de los joins, y la ejecución de planes con el modelo de iteradores (Volcano), todo comparado con SQLite."
+   }
+  },
+  {
+   "id": "dbs-transactions",
+   "title": "Transactions and Concurrency",
+   "description": "How a database runs many transactions at once without corrupting data: ACID, schedules and conflict serializability with precedence graphs, a lock manager with shared and exclusive locks under two-phase and strict two-phase locking, deadlock detection with waits-for graphs and prevention with wait-die and wound-wait, isolation levels and the anomalies each allows (dirty read, non-repeatable read, phantom, lost update, write skew), and MVCC with snapshot reads and garbage collection.",
+   "difficulty": "advanced",
+   "topics": [
+    "ACID and Serializability",
+    "Two-Phase Locking",
+    "Deadlocks",
+    "Isolation Levels and Anomalies",
+    "MVCC and Snapshot Isolation"
+   ],
+   "es": {
+    "title": "Transacciones y concurrencia",
+    "description": "Cómo ejecuta una base de datos muchas transacciones a la vez sin corromper los datos: ACID, planificaciones y serializabilidad por conflictos con grafos de precedencia, un administrador de candados con candados compartidos y exclusivos bajo bloqueo en dos fases y en dos fases estricto, detección de interbloqueos con grafos de espera y prevención con wait-die y wound-wait, niveles de aislamiento y las anomalías que permite cada uno (lectura sucia, lectura no repetible, fantasma, actualización perdida, sesgo de escritura), y MVCC con lecturas de instantánea y recolección de versiones viejas."
+   }
+  },
+  {
+   "id": "dbs-recovery-design",
+   "title": "Recovery, Design Theory and Beyond",
+   "description": "How committed data survives crashes and how good schemas are derived: write-ahead logging with steal and no-force, ARIES restart recovery (analysis, redo, undo with compensation records), functional dependencies, attribute closure and candidate keys, BCNF decomposition, lossless joins, dependency preservation and 3NF synthesis, and beyond the relational row store: LSM trees, column stores and hash-partitioned distributed key-value stores.",
+   "difficulty": "advanced",
+   "topics": [
+    "Write-Ahead Logging",
+    "ARIES Crash Recovery",
+    "Functional Dependencies and Keys",
+    "Normalisation and BCNF",
+    "Column Stores, LSM Trees and NoSQL"
+   ],
+   "es": {
+    "title": "Recuperación, teoría de diseño y más allá",
+    "description": "Cómo sobreviven a las caídas los datos confirmados y cómo se deducen buenos esquemas: el registro de escritura anticipada (WAL) con steal y no-force, la recuperación de ARIES al reiniciar (análisis, rehacer y deshacer con registros de compensación), dependencias funcionales, cierre de atributos y claves candidatas, descomposición en FNBC, joins sin pérdida, preservación de dependencias y síntesis en 3FN, y más allá del almacenamiento por filas relacional: árboles LSM, almacenes por columnas y almacenes clave-valor distribuidos con particionamiento por hash."
    }
   }
  ]

@@ -24816,5 +24816,621 @@
     "es": "| AD 2 sí  BC 2 sí\n| AB 3 sí (o CD 3): 3 aristas\n= w(AEM) = 2 + 2 + 3 = 7\n---\n= cota = 2 · 7 = 14, y OPT ≥ 7\n> El recorrido A B C D A mide 3 + 2 + 3 + 2 = 10, muy dentro de la cota.\n∴ 14"
    }
   }
+ ],
+ "dbs-storage": [
+  {
+   "id": "dbs-lru-misses",
+   "title": {
+    "en": "Buffer pool misses under LRU",
+    "es": "Fallos del buffer pool con LRU"
+   },
+   "prompt": {
+    "en": "Write `lru_misses(frames, trace)` that simulates a buffer pool with `frames` frames and LRU replacement over the list of page ids `trace`, and returns the number of misses (page reads from disk). The pool starts empty.",
+    "es": "Escribe `lru_misses(frames, trace)` que simule un buffer pool con `frames` marcos y reemplazo LRU sobre la lista de ids de página `trace`, y devuelva la cantidad de fallos (lecturas de página desde disco). El pool empieza vacío."
+   },
+   "starter": "def lru_misses(frames, trace):\n    pool, misses = [], 0\n    for p in trace:\n        if p not in pool:\n            misses += 1\n            if len(pool) == frames:\n                pool.pop(0)\n            pool.append(p)\n        # TODO: a hit should make p the most recently used\n    return misses\n",
+   "solution": "def lru_misses(frames, trace):\n    pool, misses = [], 0\n    for p in trace:\n        if p in pool:\n            pool.remove(p)\n        else:\n            misses += 1\n            if len(pool) == frames:\n                pool.pop(0)\n        pool.append(p)\n    return misses\n",
+   "hint": {
+    "en": "Keep a list ordered from least to most recently used. On a hit, move the page to the end; on a miss, evict index 0 if the pool is full, then append.",
+    "es": "Mantén una lista ordenada de la menos a la más recientemente usada. En un acierto, mueve la página al final; en un fallo, desaloja el índice 0 si el pool está lleno y luego agrega."
+   },
+   "tests": [
+    [
+     "lru_misses(3, [0, 1, 2, 0, 3, 0, 4, 0, 1, 0, 5, 0, 2, 0, 3, 0])",
+     "9"
+    ],
+    [
+     "lru_misses(3, [0, 1, 2, 3, 4] * 3)",
+     "15"
+    ],
+    [
+     "lru_misses(2, [1, 2, 1, 3, 1, 2])",
+     "4"
+    ],
+    [
+     "lru_misses(4, [7, 7, 7])",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-pages-needed",
+   "title": {
+    "en": "How many pages does a table need?",
+    "es": "¿Cuántas páginas necesita una tabla?"
+   },
+   "prompt": {
+    "en": "Write `pages_needed(rows, record_size, page_size=4096, header=24, slot=4)` that returns how many slotted pages are needed to store `rows` fixed-size records. Each page holds `(page_size - header) // (record_size + slot)` records; return 0 for 0 rows.",
+    "es": "Escribe `pages_needed(rows, record_size, page_size=4096, header=24, slot=4)` que devuelva cuántas páginas con ranuras se necesitan para guardar `rows` registros de tamaño fijo. Cada página guarda `(page_size - header) // (record_size + slot)` registros; devuelve 0 si hay 0 filas."
+   },
+   "starter": "def pages_needed(rows, record_size, page_size=4096, header=24, slot=4):\n    per_page = page_size // record_size   # TODO: header and slots use space too\n    return rows // per_page\n",
+   "solution": "def pages_needed(rows, record_size, page_size=4096, header=24, slot=4):\n    per_page = (page_size - header) // (record_size + slot)\n    return -(-rows // per_page)\n",
+   "hint": {
+    "en": "Subtract the header from the page and add the slot to each record before dividing, then round the number of pages up with `-(-a // b)`.",
+    "es": "Resta el encabezado a la página y suma la ranura a cada registro antes de dividir, y luego redondea hacia arriba la cantidad de páginas con `-(-a // b)`."
+   },
+   "tests": [
+    [
+     "pages_needed(1_000_000, 100)",
+     "25642"
+    ],
+    [
+     "pages_needed(1_000_000, 40)",
+     "10870"
+    ],
+    [
+     "pages_needed(5, 1500)",
+     "3"
+    ],
+    [
+     "pages_needed(0, 100)",
+     "0"
+    ],
+    [
+     "pages_needed(5_000_000, 120, page_size=8192, header=32)",
+     "76924"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-split-leaf",
+   "title": {
+    "en": "Split an overflowing B+ tree leaf",
+    "es": "Dividir una hoja desbordada de un árbol B+"
+   },
+   "prompt": {
+    "en": "Write `split_leaf(keys)` for a B+ tree leaf that has just overflowed. `keys` is sorted. Return a tuple `(left, right, separator)` where `left` keeps the first `len(keys) // 2` keys, `right` gets the rest, and `separator` is the key copied up to the parent.",
+    "es": "Escribe `split_leaf(keys)` para una hoja de árbol B+ que acaba de desbordarse. `keys` está ordenada. Devuelve una tupla `(left, right, separator)` donde `left` se queda con las primeras `len(keys) // 2` claves, `right` recibe el resto y `separator` es la clave que se copia al padre."
+   },
+   "starter": "def split_leaf(keys):\n    mid = len(keys) // 2\n    # TODO: this pushes the middle key up like an inner node\n    return keys[:mid], keys[mid + 1:], keys[mid]\n",
+   "solution": "def split_leaf(keys):\n    mid = len(keys) // 2\n    left, right = keys[:mid], keys[mid:]\n    return left, right, right[0]\n",
+   "hint": {
+    "en": "In a leaf every key must stay in a leaf, so the separator is copied: it is the first key of the right half and also appears in the parent.",
+    "es": "En una hoja toda clave debe seguir en una hoja, así que el separador se copia: es la primera clave de la mitad derecha y además aparece en el padre."
+   },
+   "tests": [
+    [
+     "split_leaf([10, 20, 30, 40])",
+     "([10, 20], [30, 40], 30)"
+    ],
+    [
+     "split_leaf([5, 7, 9, 11, 13])",
+     "([5, 7], [9, 11, 13], 9)"
+    ],
+    [
+     "split_leaf([1, 2])",
+     "([1], [2], 2)"
+    ],
+    [
+     "split_leaf(list(range(0, 80, 10)))",
+     "([0, 10, 20, 30], [40, 50, 60, 70], 40)"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-global-depth",
+   "title": {
+    "en": "Global depth after extendible hashing",
+    "es": "Profundidad global tras hashing extensible"
+   },
+   "prompt": {
+    "en": "Write `global_depth(keys, capacity)` that inserts the non-negative integers `keys` (in order, all distinct) into an extendible hash table that uses the key itself as the hash and its low bits for the directory, with buckets of `capacity` keys, and returns the final global depth. Start with global depth 0 and one bucket of local depth 0. A full bucket splits on bit `local_depth`; double the directory first only if local depth equals global depth; repeat until the key fits.",
+    "es": "Escribe `global_depth(keys, capacity)` que inserte los enteros no negativos `keys` (en orden, todos distintos) en una tabla de hashing extensible que usa la propia clave como hash y sus bits bajos para el directorio, con cubetas de `capacity` claves, y devuelva la profundidad global final. Empieza con profundidad global 0 y una cubeta de profundidad local 0. Una cubeta llena se divide usando el bit `local_depth`; duplica primero el directorio solo si la profundidad local es igual a la global; repite hasta que la clave quepa."
+   },
+   "starter": "def global_depth(keys, capacity):\n    # TODO: this assumes every split doubles the directory\n    depth, size = 0, 0\n    for k in keys:\n        size += 1\n        if size > capacity * 2 ** depth:\n            depth += 1\n    return depth\n",
+   "solution": "def global_depth(keys, capacity):\n    gd = 0\n    directory = [{'depth': 0, 'keys': []}]\n    for k in keys:\n        while True:\n            b = directory[k & ((1 << gd) - 1)]\n            if len(b['keys']) < capacity:\n                b['keys'].append(k)\n                break\n            if b['depth'] == gd:\n                directory = directory + directory\n                gd += 1\n            d = b['depth']\n            b0 = {'depth': d + 1, 'keys': [x for x in b['keys'] if not x >> d & 1]}\n            b1 = {'depth': d + 1, 'keys': [x for x in b['keys'] if x >> d & 1]}\n            for i, ptr in enumerate(directory):\n                if ptr is b:\n                    directory[i] = b1 if i >> d & 1 else b0\n    return gd\n",
+   "hint": {
+    "en": "Keep a list `directory` of bucket dicts with their own `depth`. Doubling is `directory + directory`; after splitting bucket `b` on bit `d`, every slot `i` that pointed to `b` now points to the half chosen by bit `d` of `i`.",
+    "es": "Mantén una lista `directory` de diccionarios de cubeta con su propia `depth`. Duplicar es `directory + directory`; después de dividir la cubeta `b` con el bit `d`, cada entrada `i` que apuntaba a `b` pasa a apuntar a la mitad que elige el bit `d` de `i`."
+   },
+   "tests": [
+    [
+     "global_depth([4, 9, 6, 13, 8, 21, 12], 2)",
+     "3"
+    ],
+    [
+     "global_depth([1, 2, 3], 4)",
+     "0"
+    ],
+    [
+     "global_depth([0, 8, 16], 2)",
+     "4"
+    ],
+    [
+     "global_depth([0, 1, 2, 3], 2)",
+     "1"
+    ],
+    [
+     "global_depth(list(range(16)), 2)",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "dbs-query": [
+  {
+   "id": "dbs-sort-passes",
+   "title": {
+    "en": "Passes of external merge sort",
+    "es": "Pasadas del ordenamiento externo"
+   },
+   "prompt": {
+    "en": "Write `sort_passes(n_pages, buffers)` that returns the total number of passes (including pass 0) external merge sort needs for `n_pages` pages with `buffers` buffer pages (`buffers >= 3`). Pass 0 creates runs of `buffers` pages; each later pass merges `buffers - 1` runs. Use integer arithmetic only.",
+    "es": "Escribe `sort_passes(n_pages, buffers)` que devuelva la cantidad total de pasadas (incluida la pasada 0) que necesita el ordenamiento externo para `n_pages` páginas con `buffers` páginas de búfer (`buffers >= 3`). La pasada 0 crea tramos de `buffers` páginas; cada pasada siguiente mezcla `buffers - 1` tramos. Usa solo aritmética entera."
+   },
+   "starter": "def sort_passes(n_pages, buffers):\n    runs = -(-n_pages // buffers)\n    passes = 1\n    while runs > 1:\n        runs = -(-runs // buffers)   # TODO: one buffer is for output\n        passes += 1\n    return passes\n",
+   "solution": "def sort_passes(n_pages, buffers):\n    runs = -(-n_pages // buffers)\n    passes = 1\n    while runs > 1:\n        runs = -(-runs // (buffers - 1))\n        passes += 1\n    return passes\n",
+   "hint": {
+    "en": "After pass 0 there are `ceil(N / B)` runs. Each merge pass divides the run count by `B - 1`, rounding up, until one run is left.",
+    "es": "Después de la pasada 0 hay `ceil(N / B)` tramos. Cada pasada de mezcla divide la cantidad de tramos entre `B - 1`, redondeando hacia arriba, hasta que queda uno."
+   },
+   "tests": [
+    [
+     "sort_passes(108, 5)",
+     "4"
+    ],
+    [
+     "sort_passes(27, 3)",
+     "5"
+    ],
+    [
+     "sort_passes(27, 28)",
+     "1"
+    ],
+    [
+     "sort_passes(1_000_000, 100)",
+     "4"
+    ],
+    [
+     "sort_passes(10, 4)",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-bnlj-cost",
+   "title": {
+    "en": "Cost of block nested-loop join",
+    "es": "Costo del join de ciclos anidados por bloques"
+   },
+   "prompt": {
+    "en": "Write `bnlj_cost(m, n, b)` that returns the page-I/O cost of block nested-loop join with an outer table of `m` pages, an inner table of `n` pages and `b` buffer pages (one buffer for the inner page, one for output, the rest for the outer block). Do not count writing the result.",
+    "es": "Escribe `bnlj_cost(m, n, b)` que devuelva el costo en E/S de páginas del join de ciclos anidados por bloques con una tabla exterior de `m` páginas, una interior de `n` páginas y `b` páginas de búfer (un búfer para la página interior, uno para la salida y el resto para el bloque exterior). No cuentes la escritura del resultado."
+   },
+   "starter": "def bnlj_cost(m, n, b):\n    # TODO: this is page-at-a-time nested loop\n    return m + m * n\n",
+   "solution": "def bnlj_cost(m, n, b):\n    blocks = -(-m // (b - 2))\n    return m + blocks * n\n",
+   "hint": {
+    "en": "The outer table is read once in blocks of `b - 2` pages; the inner table is scanned once per block, so the cost is `m + ceil(m / (b - 2)) * n`.",
+    "es": "La tabla exterior se lee una vez en bloques de `b - 2` páginas; la interior se recorre una vez por bloque, así que el costo es `m + ceil(m / (b - 2)) * n`."
+   },
+   "tests": [
+    [
+     "bnlj_cost(6, 10, 4)",
+     "36"
+    ],
+    [
+     "bnlj_cost(1000, 500, 102)",
+     "6000"
+    ],
+    [
+     "bnlj_cost(500, 1000, 102)",
+     "5500"
+    ],
+    [
+     "bnlj_cost(10, 10, 12)",
+     "20"
+    ],
+    [
+     "bnlj_cost(7, 3, 3)",
+     "28"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-join-card",
+   "title": {
+    "en": "Estimated join cardinality",
+    "es": "Cardinalidad estimada de un join"
+   },
+   "prompt": {
+    "en": "Write `join_size(r_rows, s_rows, v_r, v_s)` that estimates the number of rows of `R JOIN S ON R.a = S.a` from the row counts and the numbers of distinct values of `a` in each table, using |R| x |S| / max(V(R,a), V(S,a)). Return an integer rounded down.",
+    "es": "Escribe `join_size(r_rows, s_rows, v_r, v_s)` que estime la cantidad de filas de `R JOIN S ON R.a = S.a` a partir de la cantidad de filas y de valores distintos de `a` en cada tabla, usando |R| x |S| / max(V(R,a), V(S,a)). Devuelve un entero redondeado hacia abajo."
+   },
+   "starter": "def join_size(r_rows, s_rows, v_r, v_s):\n    # TODO: should divide by the larger number of distinct values\n    return r_rows * s_rows // min(v_r, v_s)\n",
+   "solution": "def join_size(r_rows, s_rows, v_r, v_s):\n    return r_rows * s_rows // max(v_r, v_s)\n",
+   "hint": {
+    "en": "Assume every value of the side with fewer distinct values finds matches on the other side (containment), so divide the product by the larger distinct count.",
+    "es": "Supón que cada valor del lado con menos valores distintos encuentra coincidencias en el otro lado (contención), así que divide el producto entre la mayor cantidad de valores distintos."
+   },
+   "tests": [
+    [
+     "join_size(1_500_000, 150_000, 100_000, 150_000)",
+     "1500000"
+    ],
+    [
+     "join_size(1000, 50, 20, 50)",
+     "1000"
+    ],
+    [
+     "join_size(6_000_000, 1_500_000, 1_500_000, 1_500_000)",
+     "6000000"
+    ],
+    [
+     "join_size(10, 10, 1, 1)",
+     "100"
+    ],
+    [
+     "join_size(300, 40, 30, 8)",
+     "400"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-hash-join",
+   "title": {
+    "en": "A hash join",
+    "es": "Un join hash"
+   },
+   "prompt": {
+    "en": "Write `hash_join(r, s)` where `r` and `s` are lists of tuples whose first element is the join key. Build a dict on `r`, probe it with each tuple of `s`, and return the sorted list of pairs `(rt, st)` with `rt[0] == st[0]`. Duplicate keys must produce every matching pair.",
+    "es": "Escribe `hash_join(r, s)` donde `r` y `s` son listas de tuplas cuyo primer elemento es la clave del join. Construye un diccionario con `r`, sondéalo con cada tupla de `s` y devuelve la lista ordenada de pares `(rt, st)` con `rt[0] == st[0]`. Las claves duplicadas deben producir todos los pares que coinciden."
+   },
+   "starter": "def hash_join(r, s):\n    table = {}\n    for rt in r:\n        table[rt[0]] = rt          # TODO: duplicates overwrite each other\n    out = [(table[st[0]], st) for st in s if st[0] in table]\n    return sorted(out)\n",
+   "solution": "def hash_join(r, s):\n    table = {}\n    for rt in r:\n        table.setdefault(rt[0], []).append(rt)\n    out = [(rt, st) for st in s for rt in table.get(st[0], [])]\n    return sorted(out)\n",
+   "hint": {
+    "en": "Map each key to a list of tuples with `table.setdefault(key, []).append(t)`, then for each probe tuple emit a pair with every tuple in its bucket.",
+    "es": "Asocia cada clave a una lista de tuplas con `table.setdefault(clave, []).append(t)` y luego, por cada tupla que sondea, emite un par con cada tupla de su cubeta."
+   },
+   "tests": [
+    [
+     "hash_join([(1, 'a'), (2, 'b')], [(2, 'x'), (3, 'y')])",
+     "[((2, 'b'), (2, 'x'))]"
+    ],
+    [
+     "hash_join([(1, 'a'), (1, 'b')], [(1, 'x')])",
+     "[((1, 'a'), (1, 'x')), ((1, 'b'), (1, 'x'))]"
+    ],
+    [
+     "len(hash_join([(k % 3, k) for k in range(9)], [(k % 3, k) for k in range(6)]))",
+     "18"
+    ],
+    [
+     "hash_join([], [(1, 'x')])",
+     "[]"
+    ]
+   ]
+  }
+ ],
+ "dbs-transactions": [
+  {
+   "id": "dbs-conflict-serializable",
+   "title": {
+    "en": "Is the schedule conflict serializable?",
+    "es": "¿La planificación es serializable por conflictos?"
+   },
+   "prompt": {
+    "en": "Write `conflict_serializable(schedule)` where `schedule` is a list of `(txn, op, item)` tuples with `op` in `'R'`/`'W'`. Build the precedence graph (edge Ti -> Tj when an operation of Ti conflicts with a later operation of Tj) and return True if it has no cycle.",
+    "es": "Escribe `conflict_serializable(schedule)` donde `schedule` es una lista de tuplas `(txn, op, item)` con `op` en `'R'`/`'W'`. Construye el grafo de precedencia (arista Ti -> Tj cuando una operación de Ti choca con una operación posterior de Tj) y devuelve True si no tiene ciclos."
+   },
+   "starter": "def conflict_serializable(schedule):\n    edges = set()\n    for i, (t1, op1, x1) in enumerate(schedule):\n        for t2, op2, x2 in schedule[i + 1:]:\n            if t1 != t2 and x1 == x2 and op1 == 'W' and op2 == 'W':  # TODO\n                edges.add((t1, t2))\n    return not any((b, a) in edges for a, b in edges)\n",
+   "solution": "def conflict_serializable(schedule):\n    edges = {}\n    for i, (t1, op1, x1) in enumerate(schedule):\n        for t2, op2, x2 in schedule[i + 1:]:\n            if t1 != t2 and x1 == x2 and 'W' in (op1, op2):\n                edges.setdefault(t1, set()).add(t2)\n    state = {}\n    def has_cycle(t):\n        state[t] = 1\n        for u in edges.get(t, ()):\n            if state.get(u) == 1 or (u not in state and has_cycle(u)):\n                return True\n        state[t] = 2\n        return False\n    return not any(t not in state and has_cycle(t) for t in list(edges))\n",
+   "hint": {
+    "en": "A pair conflicts if it is from different transactions, on the same item, and at least one is a write. Then look for a cycle of any length with a depth-first search that marks nodes on the current path.",
+    "es": "Un par está en conflicto si es de transacciones distintas, sobre el mismo dato y al menos una operación es una escritura. Después busca un ciclo de cualquier longitud con una búsqueda en profundidad que marque los nodos del camino actual."
+   },
+   "tests": [
+    [
+     "conflict_serializable([(1, 'R', 'A'), (2, 'R', 'A'), (1, 'W', 'A'), (2, 'W', 'A')])",
+     "False"
+    ],
+    [
+     "conflict_serializable([(1, 'R', 'A'), (1, 'W', 'A'), (2, 'R', 'A'), (2, 'W', 'A')])",
+     "True"
+    ],
+    [
+     "conflict_serializable([(1, 'R', 'A'), (2, 'W', 'A'), (2, 'R', 'B'), (3, 'W', 'B'), (3, 'R', 'C'), (1, 'W', 'C')])",
+     "False"
+    ],
+    [
+     "conflict_serializable([(1, 'R', 'A'), (2, 'R', 'A'), (3, 'R', 'A')])",
+     "True"
+    ],
+    [
+     "conflict_serializable([(2, 'R', 'A'), (1, 'R', 'B'), (2, 'W', 'A'), (3, 'R', 'A'), (1, 'W', 'B'), (3, 'W', 'A'), (2, 'R', 'B')])",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-two-phase",
+   "title": {
+    "en": "Does a transaction follow 2PL?",
+    "es": "¿Una transacción sigue 2PL?"
+   },
+   "prompt": {
+    "en": "Write `is_two_phase(actions)` where `actions` is the list of lock actions of one transaction, each `('lock', item)` or `('unlock', item)`. Return True if no `lock` appears after the first `unlock`.",
+    "es": "Escribe `is_two_phase(actions)` donde `actions` es la lista de acciones de candado de una transacción, cada una `('lock', item)` o `('unlock', item)`. Devuelve True si ningún `lock` aparece después del primer `unlock`."
+   },
+   "starter": "def is_two_phase(actions):\n    # TODO: only checks that every lock is eventually unlocked\n    locked = [x for a, x in actions if a == 'lock']\n    unlocked = [x for a, x in actions if a == 'unlock']\n    return sorted(locked) == sorted(unlocked)\n",
+   "solution": "def is_two_phase(actions):\n    shrinking = False\n    for action, _ in actions:\n        if action == 'unlock':\n            shrinking = True\n        elif shrinking:\n            return False\n    return True\n",
+   "hint": {
+    "en": "Keep a flag that becomes True at the first unlock; any lock seen while the flag is set breaks the rule.",
+    "es": "Mantén una bandera que se vuelve True en el primer unlock; cualquier lock que aparezca con la bandera activa rompe la regla."
+   },
+   "tests": [
+    [
+     "is_two_phase([('lock', 'A'), ('lock', 'B'), ('unlock', 'A'), ('unlock', 'B')])",
+     "True"
+    ],
+    [
+     "is_two_phase([('lock', 'A'), ('unlock', 'A'), ('lock', 'B'), ('unlock', 'B')])",
+     "False"
+    ],
+    [
+     "is_two_phase([('lock', 'A'), ('lock', 'B')])",
+     "True"
+    ],
+    [
+     "is_two_phase([])",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-deadlock",
+   "title": {
+    "en": "Detect a deadlock",
+    "es": "Detectar un interbloqueo"
+   },
+   "prompt": {
+    "en": "Write `has_deadlock(waits_for)` where `waits_for` maps each waiting transaction to the list of transactions it waits for. Return True if the waits-for graph contains a cycle (of any length, including a transaction waiting for itself).",
+    "es": "Escribe `has_deadlock(waits_for)` donde `waits_for` asocia cada transacción que espera con la lista de transacciones a las que espera. Devuelve True si el grafo de espera contiene un ciclo (de cualquier longitud, incluida una transacción que se espera a sí misma)."
+   },
+   "starter": "def has_deadlock(waits_for):\n    # TODO: only finds cycles of length 2\n    return any(a in waits_for.get(b, []) for a, bs in waits_for.items() for b in bs)\n",
+   "solution": "def has_deadlock(waits_for):\n    state = {}\n    def visit(t):\n        state[t] = 'active'\n        for u in waits_for.get(t, []):\n            if state.get(u) == 'active':\n                return True\n            if u not in state and visit(u):\n                return True\n        state[t] = 'done'\n        return False\n    return any(t not in state and visit(t) for t in list(waits_for))\n",
+   "hint": {
+    "en": "Run a depth-first search from every unvisited transaction, marking nodes 'active' while they are on the current path; reaching an active node again means a cycle.",
+    "es": "Haz una búsqueda en profundidad desde cada transacción no visitada, marcando los nodos como 'active' mientras están en el camino actual; volver a llegar a un nodo activo significa un ciclo."
+   },
+   "tests": [
+    [
+     "has_deadlock({1: [2], 2: [1]})",
+     "True"
+    ],
+    [
+     "has_deadlock({1: [2], 2: [3], 3: [1], 4: [1]})",
+     "True"
+    ],
+    [
+     "has_deadlock({1: [2], 2: [3], 4: [1]})",
+     "False"
+    ],
+    [
+     "has_deadlock({5: [5]})",
+     "True"
+    ],
+    [
+     "has_deadlock({})",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-mvcc-visible",
+   "title": {
+    "en": "Which version does a snapshot see?",
+    "es": "¿Qué versión ve una instantánea?"
+   },
+   "prompt": {
+    "en": "Write `visible(versions, ts)` where `versions` is a list of `(begin, end, value)` tuples for one row (`end` is `None` for the current version). Return the value of the version with `begin <= ts < end` (treat `None` as infinity), or `None` if the row did not exist at `ts`.",
+    "es": "Escribe `visible(versions, ts)` donde `versions` es una lista de tuplas `(begin, end, value)` de una fila (`end` es `None` para la versión actual). Devuelve el valor de la versión con `begin <= ts < end` (trata `None` como infinito), o `None` si la fila no existía en `ts`."
+   },
+   "starter": "def visible(versions, ts):\n    # TODO: always returns the newest version\n    return versions[-1][2] if versions else None\n",
+   "solution": "def visible(versions, ts):\n    for begin, end, value in versions:\n        if begin <= ts and (end is None or ts < end):\n            return value\n    return None\n",
+   "hint": {
+    "en": "Check each version's interval: it is visible when `begin <= ts` and either `end is None` or `ts < end`.",
+    "es": "Revisa el intervalo de cada versión: es visible cuando `begin <= ts` y además `end is None` o `ts < end`."
+   },
+   "tests": [
+    [
+     "visible([(2, 7, 100), (7, 9, 120), (9, None, 150)], 5)",
+     "100"
+    ],
+    [
+     "visible([(2, 7, 100), (7, 9, 120), (9, None, 150)], 7)",
+     "120"
+    ],
+    [
+     "visible([(2, 7, 100), (7, 9, 120), (9, None, 150)], 20)",
+     "150"
+    ],
+    [
+     "visible([(2, 7, 100), (7, 9, 120), (9, None, 150)], 1)",
+     "None"
+    ],
+    [
+     "visible([(3, 5, 'old')], 6)",
+     "None"
+    ]
+   ]
+  }
+ ],
+ "dbs-recovery-design": [
+  {
+   "id": "dbs-attr-closure",
+   "title": {
+    "en": "Attribute closure",
+    "es": "Cierre de atributos"
+   },
+   "prompt": {
+    "en": "Write `closure(attrs, fds)` where `attrs` is a string of single-letter attributes and `fds` is a list of `(lhs, rhs)` string pairs. Return the closure as a string with its letters sorted.",
+    "es": "Escribe `closure(attrs, fds)` donde `attrs` es una cadena de atributos de una letra y `fds` es una lista de pares de cadenas `(lhs, rhs)`. Devuelve el cierre como una cadena con sus letras ordenadas."
+   },
+   "starter": "def closure(attrs, fds):\n    result = set(attrs)\n    for lhs, rhs in fds:          # TODO: one pass is not enough\n        if set(lhs) <= result:\n            result |= set(rhs)\n    return ''.join(sorted(result))\n",
+   "solution": "def closure(attrs, fds):\n    result = set(attrs)\n    changed = True\n    while changed:\n        changed = False\n        for lhs, rhs in fds:\n            if set(lhs) <= result and not set(rhs) <= result:\n                result |= set(rhs)\n                changed = True\n    return ''.join(sorted(result))\n",
+   "hint": {
+    "en": "Repeat the pass over all FDs until a full pass adds nothing; an FD that did not apply early may apply after a later FD adds attributes.",
+    "es": "Repite la pasada por todas las DF hasta que una pasada completa no agregue nada; una DF que no aplicaba al principio puede aplicar después de que otra DF agregue atributos."
+   },
+   "tests": [
+    [
+     "closure('C', [('S', 'N'), ('C', 'T'), ('T', 'R'), ('SC', 'G')])",
+     "'CRT'"
+    ],
+    [
+     "closure('SC', [('S', 'N'), ('C', 'T'), ('T', 'R'), ('SC', 'G')])",
+     "'CGNRST'"
+    ],
+    [
+     "closure('A', [('B', 'C'), ('A', 'B'), ('CD', 'E')])",
+     "'ABC'"
+    ],
+    [
+     "closure('D', [('C', 'E'), ('B', 'C'), ('A', 'B'), ('D', 'A')])",
+     "'ABCDE'"
+    ],
+    [
+     "closure('X', [])",
+     "'X'"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-is-bcnf",
+   "title": {
+    "en": "Is the relation in BCNF?",
+    "es": "¿La relación está en FNBC?"
+   },
+   "prompt": {
+    "en": "Write `is_bcnf(attrs, fds)` that returns True if relation `attrs` (a string of attributes) is in BCNF with respect to `fds` (a list of `(lhs, rhs)` pairs, all using attributes of `attrs`): for every FD whose right side is not contained in its left side, the left side must be a superkey.",
+    "es": "Escribe `is_bcnf(attrs, fds)` que devuelva True si la relación `attrs` (una cadena de atributos) está en FNBC respecto de `fds` (una lista de pares `(lhs, rhs)`, todos con atributos de `attrs`): para toda DF cuyo lado derecho no esté contenido en el izquierdo, el lado izquierdo debe ser superclave."
+   },
+   "starter": "def is_bcnf(attrs, fds):\n    # TODO: checks that every left side is a single attribute, not a superkey\n    return all(len(lhs) == 1 for lhs, rhs in fds)\n",
+   "solution": "def closure(attrs, fds):\n    result, changed = set(attrs), True\n    while changed:\n        changed = False\n        for lhs, rhs in fds:\n            if set(lhs) <= result and not set(rhs) <= result:\n                result |= set(rhs)\n                changed = True\n    return result\n\ndef is_bcnf(attrs, fds):\n    for lhs, rhs in fds:\n        if set(rhs) <= set(lhs):\n            continue\n        if not set(attrs) <= closure(lhs, fds):\n            return False\n    return True\n",
+   "hint": {
+    "en": "Write a closure helper first. A nontrivial FD is fine only if the closure of its left side contains every attribute of the relation.",
+    "es": "Escribe primero una función auxiliar de cierre. Una DF no trivial está bien solo si el cierre de su lado izquierdo contiene todos los atributos de la relación."
+   },
+   "tests": [
+    [
+     "is_bcnf('ABC', [('AB', 'C'), ('C', 'A')])",
+     "False"
+    ],
+    [
+     "is_bcnf('NS', [('S', 'N')])",
+     "True"
+    ],
+    [
+     "is_bcnf('SNCTRG', [('S', 'N'), ('C', 'T'), ('T', 'R'), ('SC', 'G')])",
+     "False"
+    ],
+    [
+     "is_bcnf('CGS', [('SC', 'G')])",
+     "True"
+    ],
+    [
+     "is_bcnf('ABCD', [('A', 'BCD'), ('BC', 'AD')])",
+     "True"
+    ],
+    [
+     "is_bcnf('AB', [('AB', 'A')])",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-lossless",
+   "title": {
+    "en": "Lossless-join test for two tables",
+    "es": "Prueba de join sin pérdida para dos tablas"
+   },
+   "prompt": {
+    "en": "Write `lossless(r1, r2, fds)` that returns True if decomposing into `r1` and `r2` (strings of attributes) is lossless with respect to `fds`: the common attributes must functionally determine all of `r1` or all of `r2`.",
+    "es": "Escribe `lossless(r1, r2, fds)` que devuelva True si descomponer en `r1` y `r2` (cadenas de atributos) es sin pérdida respecto de `fds`: los atributos comunes deben determinar funcionalmente todo `r1` o todo `r2`."
+   },
+   "starter": "def lossless(r1, r2, fds):\n    # TODO: sharing an attribute is not enough\n    return bool(set(r1) & set(r2))\n",
+   "solution": "def closure(attrs, fds):\n    result, changed = set(attrs), True\n    while changed:\n        changed = False\n        for lhs, rhs in fds:\n            if set(lhs) <= result and not set(rhs) <= result:\n                result |= set(rhs)\n                changed = True\n    return result\n\ndef lossless(r1, r2, fds):\n    c = closure(set(r1) & set(r2), fds)\n    return set(r1) <= c or set(r2) <= c\n",
+   "hint": {
+    "en": "Compute the closure of the intersection of the two attribute sets and check whether it contains one whole side.",
+    "es": "Calcula el cierre de la intersección de los dos conjuntos de atributos y comprueba si contiene un lado completo."
+   },
+   "tests": [
+    [
+     "lossless('CRT', 'CGNS', [('S', 'N'), ('C', 'T'), ('T', 'R'), ('SC', 'G')])",
+     "True"
+    ],
+    [
+     "lossless('NS', 'CGRT', [('S', 'N'), ('C', 'T'), ('T', 'R'), ('SC', 'G')])",
+     "False"
+    ],
+    [
+     "lossless('AB', 'BC', [('A', 'B')])",
+     "False"
+    ],
+    [
+     "lossless('AB', 'BC', [('B', 'C')])",
+     "True"
+    ],
+    [
+     "lossless('AC', 'BC', [('AB', 'C'), ('C', 'A')])",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "dbs-aries-losers",
+   "title": {
+    "en": "Find the losers after a crash",
+    "es": "Encontrar las perdedoras tras una caída"
+   },
+   "prompt": {
+    "en": "Write `losers(log)` where `log` is a list of `(lsn, txn, kind)` records with `kind` one of `'UPDATE'`, `'COMMIT'`, `'ABORT'`, `'CLR'` or `'END'`. Return the sorted list of transactions that must be rolled back by recovery: those that appear in the log but have neither a COMMIT nor an END record. (An aborted transaction without END still needs its undo finished.)",
+    "es": "Escribe `losers(log)` donde `log` es una lista de registros `(lsn, txn, kind)` con `kind` igual a `'UPDATE'`, `'COMMIT'`, `'ABORT'`, `'CLR'` o `'END'`. Devuelve la lista ordenada de transacciones que la recuperación debe revertir: las que aparecen en el log pero no tienen ni un registro COMMIT ni uno END. (Una transacción abortada sin END todavía necesita terminar su deshacer.)"
+   },
+   "starter": "def losers(log):\n    seen = {txn for _, txn, _ in log}\n    done = {txn for _, txn, kind in log if kind in ('COMMIT', 'ABORT')}  # TODO\n    return sorted(seen - done)\n",
+   "solution": "def losers(log):\n    seen = {txn for _, txn, _ in log}\n    done = {txn for _, txn, kind in log if kind in ('COMMIT', 'END')}\n    return sorted(seen - done)\n",
+   "hint": {
+    "en": "A committed transaction is a winner even without END; an ABORT record only means rollback started, so only COMMIT or END removes a transaction from the losers.",
+    "es": "Una transacción confirmada es ganadora aunque no tenga END; un registro ABORT solo significa que empezó la reversión, así que solo COMMIT o END sacan a una transacción de las perdedoras."
+   },
+   "tests": [
+    [
+     "losers([(10, 'T1', 'UPDATE'), (20, 'T2', 'UPDATE'), (30, 'T1', 'COMMIT')])",
+     "['T2']"
+    ],
+    [
+     "losers([(10, 'T1', 'UPDATE'), (20, 'T1', 'ABORT'), (30, 'T1', 'CLR')])",
+     "['T1']"
+    ],
+    [
+     "losers([(10, 'T1', 'UPDATE'), (20, 'T1', 'ABORT'), (30, 'T1', 'CLR'), (40, 'T1', 'END')])",
+     "[]"
+    ],
+    [
+     "losers([(1, 'T3', 'UPDATE'), (2, 'T1', 'UPDATE'), (3, 'T2', 'UPDATE'), (4, 'T2', 'COMMIT')])",
+     "['T1', 'T3']"
+    ]
+   ]
+  }
  ]
 }
