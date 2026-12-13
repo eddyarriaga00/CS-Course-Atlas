@@ -1648,6 +1648,30 @@ window.COURSE_CURRICULUM = {
           "qc-reality"
         ]
       }
+    ],
+    "robotics": [
+      {
+        "id": "rob-body",
+        "title": {
+          "en": "Moving and Controlling a Robot",
+          "es": "Mover y controlar un robot"
+        },
+        "modules": [
+          "rob-kinematics",
+          "rob-control"
+        ]
+      },
+      {
+        "id": "rob-autonomy",
+        "title": {
+          "en": "Perception and Autonomy",
+          "es": "Percepción y autonomía"
+        },
+        "modules": [
+          "rob-estimation",
+          "rob-planning"
+        ]
+      }
     ]
   },
   "modules": {
@@ -84513,6 +84537,1315 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Shor gives a superpolynomial speedup on factoring and discrete logarithms; Grover turns 2^k key search into about 2^(k/2) sequential steps, so AES-256 keeps about 128-bit security. Current resource estimates for RSA-2048 are around a million noisy qubits running for days; post-quantum algorithms such as ML-KEM run on ordinary computers.",
             "es": "Shor da una aceleración superpolinomial para factorizar y para logaritmos discretos; Grover convierte una búsqueda de clave de 2^k en unos 2^(k/2) pasos secuenciales, así que AES-256 conserva unos 128 bits de seguridad. Las estimaciones actuales de recursos para RSA-2048 rondan el millón de qubits ruidosos funcionando durante días; los algoritmos poscuánticos como ML-KEM corren en computadoras ordinarias."
+          }
+        }
+      ]
+    },
+    "rob-kinematics": {
+      "minutes": 120,
+      "prerequisites": [
+        "la-matrices",
+        "calc-optimisation"
+      ],
+      "whyItMatters": {
+        "en": "Every robot, from a warehouse arm to a planetary rover, has to answer two questions all the time: \"given my joint angles or wheel turns, where am I and where is my tool?\" and \"which joint angles or wheel speeds get me where I want to go?\". That is kinematics. It is the layer under everything else in this course: controllers track joint angles computed by inverse kinematics, filters fuse odometry computed by forward kinematics, and planners search a configuration space defined by the robot's degrees of freedom. The maths is the linear algebra and calculus you already know (rotation matrices, chains of matrix products, Jacobians and Newton-style iterations), applied to machines whose mistakes you can watch on a canvas.",
+        "es": "Todo robot, desde un brazo de almacén hasta un rover planetario, tiene que responder dos preguntas todo el tiempo: \"dados los ángulos de mis articulaciones o las vueltas de mis ruedas, ¿dónde estoy y dónde está mi herramienta?\" y \"¿qué ángulos o velocidades de rueda me llevan a donde quiero ir?\". Eso es la cinemática. Es la capa sobre la que se apoya todo lo demás del curso: los controladores siguen ángulos calculados con cinemática inversa, los filtros fusionan odometría calculada con cinemática directa y los planificadores buscan en un espacio de configuraciones definido por los grados de libertad del robot. Las matemáticas son el álgebra lineal y el cálculo que ya conoces (matrices de rotación, productos de matrices en cadena, jacobianos e iteraciones al estilo de Newton), aplicadas a máquinas cuyos errores puedes ver en un canvas."
+      },
+      "objectives": {
+        "en": [
+          "Describe a robot as a sense-plan-act loop, count its degrees of freedom with Grubler's formula and draw the configuration space of a two-link arm with an obstacle.",
+          "Build 2D rotation and homogeneous transformation matrices, compose them between world, robot and sensor frames, and invert them with the transpose.",
+          "Compute the forward kinematics of a planar serial arm both as a product of transforms and with cumulative angles, and describe its reachable workspace.",
+          "Solve the inverse kinematics of a two-link arm analytically (both elbow solutions, unreachable targets, singularities) and of a redundant arm numerically with the Jacobian and damped least squares.",
+          "Convert wheel speeds of a differential-drive robot to forward and turning velocity, integrate encoder odometry and explain why its error grows without bound."
+        ],
+        "es": [
+          "Describir un robot como un ciclo percibir-planificar-actuar, contar sus grados de libertad con la fórmula de Grübler y dibujar el espacio de configuraciones de un brazo de dos eslabones con un obstáculo.",
+          "Construir matrices de rotación y de transformación homogénea en 2D, componerlas entre los marcos del mundo, del robot y del sensor, e invertirlas con la transpuesta.",
+          "Calcular la cinemática directa de un brazo serial plano como producto de transformaciones y con ángulos acumulados, y describir su espacio de trabajo alcanzable.",
+          "Resolver la cinemática inversa de un brazo de dos eslabones analíticamente (ambas soluciones de codo, objetivos inalcanzables, singularidades) y la de un brazo redundante numéricamente con el jacobiano y mínimos cuadrados amortiguados.",
+          "Convertir las velocidades de rueda de un robot diferencial en velocidad de avance y de giro, integrar la odometría de los encoders y explicar por qué su error crece sin límite."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Multiply matrices and vectors, and use the transpose and determinant (Linear Algebra for CS: Matrices and Transformations)",
+          "Take derivatives and run gradient-style iterations (Calculus for CS: Optimisation)",
+          "Read and change short JavaScript programs that draw on a canvas"
+        ],
+        "es": [
+          "Multiplicar matrices y vectores, y usar la transpuesta y el determinante (Álgebra lineal para computación: Matrices y transformaciones)",
+          "Derivar y ejecutar iteraciones de tipo gradiente (Cálculo para computación: Optimización)",
+          "Leer y modificar programas cortos de JavaScript que dibujan en un canvas"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The configuration space has one dimension per degree of freedom; a simple obstacle in the workspace becomes a large, oddly shaped region there, and joint angles wrap around like a torus.",
+          "A 2D pose is a 3 x 3 homogeneous matrix [R p; 0 0 1]; frames compose by multiplying left to right, and the inverse is [R^T, -R^T p], never a general matrix inversion.",
+          "Forward kinematics is easy and unique; inverse kinematics can have two solutions, infinitely many (redundant arms), or none, and it misbehaves near singularities where det J = 0.",
+          "Damped least squares, dq = J^T (J J^T + lambda^2 I)^-1 e, is the workhorse numerical IK step: stable near singularities at the price of smaller steps.",
+          "Odometry integrates wheel motion, so every small model error (tyre radius, track width, slip) keeps adding up; heading errors are the worst because they bend every later metre."
+        ],
+        "es": [
+          "El espacio de configuraciones tiene una dimensión por cada grado de libertad; un obstáculo sencillo en el espacio de trabajo se convierte allí en una región grande y de forma extraña, y los ángulos dan la vuelta como en un toro.",
+          "Una pose 2D es una matriz homogénea de 3 x 3 [R p; 0 0 1]; los marcos se componen multiplicando de izquierda a derecha y la inversa es [R^T, -R^T p], nunca una inversión general de matrices.",
+          "La cinemática directa es fácil y única; la inversa puede tener dos soluciones, infinitas (brazos redundantes) o ninguna, y se porta mal cerca de las singularidades, donde det J = 0.",
+          "Los mínimos cuadrados amortiguados, dq = J^T (J J^T + lambda^2 I)^-1 e, son el paso de cinemática inversa numérica más usado: estables cerca de las singularidades a cambio de pasos más cortos.",
+          "La odometría integra el movimiento de las ruedas, así que cada pequeño error del modelo (radio de la llanta, separación entre ruedas, deslizamiento) se va sumando; los errores de orientación son los peores porque tuercen cada metro posterior."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Composing transforms in the wrong order: T_sb T_bc gives the sensor in the world; T_bc T_sb is a meaningless pose.",
+          "Mixing degrees and radians, or using atan(y / x) instead of atan2(y, x) and losing the quadrant.",
+          "Calling acos on a value slightly outside [-1, 1] after rounding errors (NaN), or forgetting that the target may be unreachable.",
+          "Trusting odometry over long distances: without an external reference (landmarks, GPS, a map) the pose estimate only gets worse."
+        ],
+        "es": [
+          "Componer transformaciones en el orden equivocado: T_sb T_bc da el sensor en el mundo; T_bc T_sb es una pose sin sentido.",
+          "Mezclar grados y radianes, o usar atan(y / x) en lugar de atan2(y, x) y perder el cuadrante.",
+          "Llamar a acos con un valor un poco fuera de [-1, 1] por errores de redondeo (NaN), u olvidar que el objetivo puede ser inalcanzable.",
+          "Confiar en la odometría durante distancias largas: sin una referencia externa (marcas, GPS, un mapa) la estimación de la pose solo empeora."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the frames example, mount the lidar 0.25 m behind the robot centre and predict where the detected point lands in the world before running it.",
+          "Core: in the configuration-space example, add a second obstacle and count how many C-space cells become blocked; check whether A and B are still connected.",
+          "Core: in the inverse-kinematics example, set lambda to 0.01 and to 2 and compare how many iterations the 3-link arm needs and how wildly it moves.",
+          "Stretch: in the odometry example, estimate the real track width from the heading error after one lap (UMBmark-style calibration) and rerun with the corrected value."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de marcos, monta el lidar 0.25 m detrás del centro del robot y predice dónde cae el punto detectado en el mundo antes de ejecutarlo.",
+          "Núcleo: en el ejemplo del espacio de configuraciones, agrega un segundo obstáculo y cuenta cuántas celdas del espacio C quedan bloqueadas; comprueba si A y B siguen conectadas.",
+          "Núcleo: en el ejemplo de cinemática inversa, pon lambda en 0.01 y en 2 y compara cuántas iteraciones necesita el brazo de 3 eslabones y qué tan bruscamente se mueve.",
+          "Desafío: en el ejemplo de odometría, estima la separación real entre ruedas a partir del error de orientación tras una vuelta (calibración al estilo UMBmark) y vuelve a ejecutar con el valor corregido."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "How many degrees of freedom does a planar four-bar linkage have, and how does Grubler's formula give that number?",
+          "A robot is at (2, 1) with heading 90 deg. Where in the world is a point 1 m straight ahead of it and 0.5 m to its left?",
+          "Why does a two-link arm usually have two inverse-kinematics solutions, and when does it have exactly one?",
+          "A differential-drive robot has r = 0.05 m and L = 0.3 m. With the left wheel at 4 rad/s and the right wheel at 8 rad/s, what are v and omega?"
+        ],
+        "es": [
+          "¿Cuántos grados de libertad tiene un mecanismo plano de cuatro barras y cómo se obtiene ese número con la fórmula de Grübler?",
+          "Un robot está en (2, 1) con orientación de 90 grados. ¿Dónde está en el mundo un punto 1 m justo delante de él y 0.5 m a su izquierda?",
+          "¿Por qué un brazo de dos eslabones suele tener dos soluciones de cinemática inversa y cuándo tiene exactamente una?",
+          "Un robot diferencial tiene r = 0.05 m y L = 0.3 m. Con la rueda izquierda a 4 rad/s y la derecha a 8 rad/s, ¿cuánto valen v y omega?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Robots, Degrees of Freedom and Configuration Space",
+            "es": "Robots, grados de libertad y espacio de configuraciones"
+          },
+          "definition": {
+            "en": "A robot senses, plans and acts in a loop. Its configuration is the smallest set of numbers that fixes the position of every point of it (joint angles for an arm, x, y and heading for a mobile base); the number of those coordinates is its degrees of freedom, which Grubler's formula counts for linkages. The set of all configurations is the configuration space (C-space), where obstacles become forbidden regions and planning happens.",
+            "es": "Un robot percibe, planifica y actúa en un ciclo. Su configuración es el conjunto mínimo de números que fija la posición de cada uno de sus puntos (ángulos de las articulaciones en un brazo; x, y y orientación en una base móvil); la cantidad de esas coordenadas son sus grados de libertad, que la fórmula de Grübler cuenta en los mecanismos. El conjunto de todas las configuraciones es el espacio de configuraciones (espacio C), donde los obstáculos se vuelven regiones prohibidas y donde se planifica."
+          }
+        },
+        {
+          "term": {
+            "en": "Rigid-Body Transforms in 2D",
+            "es": "Transformaciones de cuerpo rígido en 2D"
+          },
+          "definition": {
+            "en": "A frame attached to a body is described by a rotation matrix R (orthonormal, det 1) and an origin p. The 3 x 3 homogeneous matrix T = [R p; 0 0 1] maps coordinates from that frame to its parent, transforms chain by multiplication (T_sc = T_sb T_bc), and the inverse is [R^T, -R^T p].",
+            "es": "Un marco unido a un cuerpo se describe con una matriz de rotación R (ortonormal, determinante 1) y un origen p. La matriz homogénea de 3 x 3 T = [R p; 0 0 1] lleva coordenadas de ese marco a su marco padre, las transformaciones se encadenan multiplicando (T_sc = T_sb T_bc) y la inversa es [R^T, -R^T p]."
+          }
+        },
+        {
+          "term": {
+            "en": "Forward Kinematics of a Planar Arm",
+            "es": "Cinemática directa de un brazo plano"
+          },
+          "definition": {
+            "en": "Forward kinematics maps joint angles to the pose of the end effector. For a planar serial arm the tip is the sum of the link vectors with cumulative angles, x = sum l_i cos(theta_1 + ... + theta_i), and the orientation is the sum of the angles; equivalently, a product of one rotation and one translation per joint.",
+            "es": "La cinemática directa lleva los ángulos de las articulaciones a la pose del efector final. En un brazo serial plano la punta es la suma de los vectores de los eslabones con ángulos acumulados, x = suma de l_i cos(theta_1 + ... + theta_i), y la orientación es la suma de los ángulos; equivale a un producto de una rotación y una traslación por articulación."
+          }
+        },
+        {
+          "term": {
+            "en": "Inverse Kinematics",
+            "es": "Cinemática inversa"
+          },
+          "definition": {
+            "en": "Inverse kinematics finds joint angles that place the end effector at a desired pose. Two-link arms have a closed-form solution from the law of cosines (elbow-up and elbow-down); general arms are solved numerically by iterating with the Jacobian J = d(tip) / d(q), for example with damped least squares, which stays stable near singularities.",
+            "es": "La cinemática inversa encuentra ángulos de articulación que colocan el efector final en una pose deseada. Los brazos de dos eslabones tienen una solución cerrada a partir de la ley de cosenos (codo arriba y codo abajo); los brazos generales se resuelven numéricamente iterando con el jacobiano J = d(punta) / d(q), por ejemplo con mínimos cuadrados amortiguados, que se mantienen estables cerca de las singularidades."
+          }
+        },
+        {
+          "term": {
+            "en": "Differential Drive and Odometry",
+            "es": "Tracción diferencial y odometría"
+          },
+          "definition": {
+            "en": "A differential-drive robot has two independently driven wheels on one axle: v = r (wR + wL) / 2 and omega = r (wR - wL) / L. It cannot move sideways (a nonholonomic constraint). Odometry integrates encoder counts into a pose estimate, which drifts because errors in wheel radius, track width and slip accumulate.",
+            "es": "Un robot de tracción diferencial tiene dos ruedas motrices independientes en un mismo eje: v = r (wD + wI) / 2 y omega = r (wD - wI) / L. No puede moverse de lado (una restricción no holónoma). La odometría integra las cuentas de los encoders en una estimación de la pose, que deriva porque se acumulan los errores de radio de rueda, de separación entre ruedas y de deslizamiento."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Lynch & Park: Modern Robotics (free book and videos)",
+            "es": "Lynch y Park: Modern Robotics (libro y videos gratuitos, en inglés)"
+          },
+          "url": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics"
+        },
+        {
+          "label": {
+            "en": "Peter Corke: Robotics, Vision and Control (book site)",
+            "es": "Peter Corke: Robotics, Vision and Control (sitio del libro, en inglés)"
+          },
+          "url": "https://petercorke.com/rvc/"
+        },
+        {
+          "label": {
+            "en": "Robotics Toolbox for Python (Peter Corke)",
+            "es": "Robotics Toolbox para Python (Peter Corke, en inglés)"
+          },
+          "url": "https://petercorke.github.io/robotics-toolbox-python/"
+        },
+        {
+          "label": {
+            "en": "Kris Hauser: Robotic Systems (free online textbook)",
+            "es": "Kris Hauser: Robotic Systems (libro gratuito en línea, en inglés)"
+          },
+          "url": "https://motion.cs.illinois.edu/RoboticSystems/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "How many degrees of freedom does a rigid body have when it moves freely in 3D space?",
+            "es": "¿Cuántos grados de libertad tiene un cuerpo rígido que se mueve libremente en el espacio 3D?"
+          },
+          "options": {
+            "en": [
+              "3",
+              "6",
+              "9",
+              "12"
+            ],
+            "es": [
+              "3",
+              "6",
+              "9",
+              "12"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Three for position (x, y, z) and three for orientation (for example roll, pitch and yaw). In the plane it is three: x, y and one angle. A rotation matrix has 9 entries, but the orthonormality constraints leave only 3 free.",
+            "es": "Tres de posición (x, y, z) y tres de orientación (por ejemplo alabeo, cabeceo y guiñada). En el plano son tres: x, y y un ángulo. Una matriz de rotación tiene 9 entradas, pero las restricciones de ortonormalidad dejan solo 3 libres."
+          }
+        },
+        {
+          "question": {
+            "en": "T_sb is the robot's pose in the world and T_bc the camera's pose on the robot. Which product gives the camera's pose in the world?",
+            "es": "T_sb es la pose del robot en el mundo y T_bc la pose de la cámara sobre el robot. ¿Qué producto da la pose de la cámara en el mundo?"
+          },
+          "options": {
+            "en": [
+              "T_bc T_sb",
+              "T_sb^-1 T_bc",
+              "T_sb + T_bc",
+              "T_sb T_bc"
+            ],
+            "es": [
+              "T_bc T_sb",
+              "T_sb^-1 T_bc",
+              "T_sb + T_bc",
+              "T_sb T_bc"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Subscripts cancel when they touch: s-b times b-c gives s-c. T_bc first takes camera coordinates to the robot frame, then T_sb takes robot coordinates to the world.",
+            "es": "Los subíndices se cancelan cuando se tocan: s-b por b-c da s-c. T_bc lleva primero coordenadas de la cámara al marco del robot y luego T_sb lleva las del robot al mundo."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the inverse of the homogeneous transform [R p; 0 0 1]?",
+            "es": "¿Cuál es la inversa de la transformación homogénea [R p; 0 0 1]?"
+          },
+          "options": {
+            "en": [
+              "[R^T, -R^T p; 0 0 1]",
+              "[R^T, -p; 0 0 1]",
+              "[R, -p; 0 0 1]",
+              "[-R, -p; 0 0 1]"
+            ],
+            "es": [
+              "[R^T, -R^T p; 0 0 1]",
+              "[R^T, -p; 0 0 1]",
+              "[R, -p; 0 0 1]",
+              "[-R, -p; 0 0 1]"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Rotation matrices satisfy R^-1 = R^T. Undoing x' = R x + p gives x = R^T x' - R^T p: the translation has to be rotated back too; writing just -p is the classic bug.",
+            "es": "Las matrices de rotación cumplen R^-1 = R^T. Deshacer x' = R x + p da x = R^T x' - R^T p: la traslación también hay que rotarla de vuelta; escribir solo -p es el error clásico."
+          }
+        },
+        {
+          "question": {
+            "en": "A two-link arm has l1 = 1.0 m and l2 = 0.8 m. Which target can it NOT reach?",
+            "es": "Un brazo de dos eslabones tiene l1 = 1.0 m y l2 = 0.8 m. ¿A qué objetivo NO puede llegar?"
+          },
+          "options": {
+            "en": [
+              "(1.2, 0.6)",
+              "(0, 1.5)",
+              "(0.1, 0.1)",
+              "(1.8, 0)"
+            ],
+            "es": [
+              "(1.2, 0.6)",
+              "(0, 1.5)",
+              "(0.1, 0.1)",
+              "(1.8, 0)"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The reachable set is the ring |l1 - l2| <= r <= l1 + l2, that is 0.2 m to 1.8 m. (0.1, 0.1) is only 0.14 m from the base, inside the hole; (1.8, 0) is on the outer edge, reachable with the arm straight.",
+            "es": "El conjunto alcanzable es el anillo |l1 - l2| <= r <= l1 + l2, es decir, de 0.2 m a 1.8 m. (0.1, 0.1) está a solo 0.14 m de la base, dentro del hueco; (1.8, 0) está en el borde exterior y se alcanza con el brazo estirado."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do numerical IK solvers often use damped least squares instead of plain J^-1 or the pseudo-inverse?",
+            "es": "¿Por qué los métodos numéricos de cinemática inversa suelen usar mínimos cuadrados amortiguados en lugar de J^-1 o la pseudoinversa simple?"
+          },
+          "options": {
+            "en": [
+              "Damping makes the solution exact in one step",
+              "Near a singularity the plain step becomes huge; the damping term lambda^2 keeps it bounded",
+              "It avoids computing the Jacobian",
+              "It only works for two-link arms"
+            ],
+            "es": [
+              "El amortiguamiento hace que la solución sea exacta en un paso",
+              "Cerca de una singularidad el paso simple se vuelve enorme; el término de amortiguamiento lambda^2 lo mantiene acotado",
+              "Evita calcular el jacobiano",
+              "Solo funciona para brazos de dos eslabones"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "When J J^T is nearly singular its inverse blows up and the joints jump. Adding lambda^2 I trades a little accuracy per step for stability; the example converges in 9 steps with lambda = 0.5, while lambda = 0.1 jumps wildly at first.",
+            "es": "Cuando J J^T es casi singular su inversa explota y las articulaciones saltan. Sumar lambda^2 I cambia un poco de precisión por paso a cambio de estabilidad; el ejemplo converge en 9 pasos con lambda = 0.5, mientras que con lambda = 0.1 salta bruscamente al principio."
+          }
+        },
+        {
+          "question": {
+            "en": "A differential-drive robot sets both wheels to 6 rad/s, forward. What happens?",
+            "es": "Un robot diferencial pone ambas ruedas a 6 rad/s hacia adelante. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "It spins in place",
+              "It moves sideways",
+              "It drives straight, omega = 0",
+              "It turns on a circle of radius L"
+            ],
+            "es": [
+              "Gira en el lugar",
+              "Se mueve de lado",
+              "Avanza en línea recta, omega = 0",
+              "Gira en un círculo de radio L"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "omega = r (wR - wL) / L = 0 and v = r * 6. Opposite wheel speeds spin it in place, and no wheel speeds move it sideways: that is the nonholonomic constraint.",
+            "es": "omega = r (wD - wI) / L = 0 y v = r * 6. Velocidades opuestas lo hacen girar en el lugar, y ninguna combinación lo mueve de lado: esa es la restricción no holónoma."
+          }
+        }
+      ]
+    },
+    "rob-control": {
+      "minutes": 120,
+      "prerequisites": [
+        "rob-kinematics"
+      ],
+      "whyItMatters": {
+        "en": "Kinematics tells a robot which joint angle or wheel speed it needs; control is how it actually gets there when the motor is weaker than the datasheet says, the load changes and the sensor is a little late. Nearly every motor in a robot runs a feedback loop, very often a PID loop, hundreds or thousands of times per second: the joints of an arm, the wheels of a rover, the attitude of a drone. Understanding why feedback beats a perfect-looking open-loop command, what each PID term does, how to shape a smooth trajectory, and why saturation, sampling and delay destabilise loops is what separates a robot that twitches and overshoots from one that moves crisply and safely.",
+        "es": "La cinemática le dice al robot qué ángulo o qué velocidad de rueda necesita; el control es cómo llega de verdad cuando el motor es más débil de lo que dice la hoja de datos, la carga cambia y el sensor llega un poco tarde. Casi todos los motores de un robot ejecutan un lazo de realimentación, muy a menudo un PID, cientos o miles de veces por segundo: las articulaciones de un brazo, las ruedas de un rover, la orientación de un dron. Entender por qué la realimentación le gana a un comando en lazo abierto que parece perfecto, qué hace cada término del PID, cómo dar forma a una trayectoria suave y por qué la saturación, el muestreo y el retardo desestabilizan los lazos es lo que separa a un robot que tiembla y se pasa de largo de uno que se mueve con precisión y seguridad."
+      },
+      "objectives": {
+        "en": [
+          "Explain the difference between open-loop and closed-loop control and show how feedback rejects model errors and disturbances.",
+          "Implement a discrete PID controller and tune it, measuring overshoot, 2% settling time and steady-state error, and explain what P, I and D each contribute.",
+          "Model simple robot dynamics (mass, damping, stiffness, gravity) as second-order differential equations and integrate them with a fixed time step.",
+          "Generate rest-to-rest trajectories with cubic and quintic polynomials and trapezoidal velocity profiles, and compare their velocity, acceleration and jerk.",
+          "Recognise and mitigate real-world control problems: actuator saturation and integral windup, slow sampling, sensor delay and the value of model-based feedforward."
+        ],
+        "es": [
+          "Explicar la diferencia entre control en lazo abierto y en lazo cerrado y mostrar cómo la realimentación rechaza errores del modelo y perturbaciones.",
+          "Implementar un controlador PID discreto y ajustarlo, midiendo el sobreimpulso, el tiempo de establecimiento al 2% y el error en estado estacionario, y explicar qué aporta cada término P, I y D.",
+          "Modelar dinámicas sencillas de robots (masa, amortiguamiento, rigidez, gravedad) como ecuaciones diferenciales de segundo orden e integrarlas con un paso de tiempo fijo.",
+          "Generar trayectorias de reposo a reposo con polinomios cúbicos y quínticos y perfiles de velocidad trapezoidales, y comparar su velocidad, aceleración y jerk.",
+          "Reconocer y mitigar problemas reales de control: saturación del actuador y acumulación integral, muestreo lento, retardo del sensor y el valor de la prealimentación basada en un modelo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Compute joint angles with inverse kinematics and integrate a robot pose step by step (Robotics: Robot Motion and Kinematics)",
+          "Read derivatives and integrals as rates and accumulated sums (Calculus for CS)",
+          "Read a plotted time series and reason about its shape"
+        ],
+        "es": [
+          "Calcular ángulos de articulación con cinemática inversa e integrar la pose de un robot paso a paso (Robótica: Movimiento y cinemática de robots)",
+          "Leer derivadas e integrales como tasas y sumas acumuladas (Cálculo para computación)",
+          "Leer una serie de tiempo graficada y razonar sobre su forma"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Open loop is only as good as the model; feedback measures the result and corrects it, so it rejects model errors and disturbances the designer never predicted.",
+          "P reacts to the present error, I to its accumulated past (removing steady offsets) and D to its trend (adding damping); more of one usually costs something elsewhere.",
+          "A second-order system is summarised by its natural frequency and damping ratio: zeta < 1 overshoots by exp(-zeta pi / sqrt(1 - zeta^2)), zeta = 1 is the fastest without overshoot.",
+          "Quintic polynomials start and stop with zero velocity and acceleration (no jerk spikes); trapezoidal profiles respect a speed limit; cubic profiles are simple but kick at the ends.",
+          "Saturation, sampling and delay are where controllers fail in practice: use anti-windup, run the loop fast enough and keep delays small compared with the loop's response time."
+        ],
+        "es": [
+          "El lazo abierto solo es tan bueno como el modelo; la realimentación mide el resultado y lo corrige, así que rechaza errores de modelo y perturbaciones que el diseñador nunca previó.",
+          "P reacciona al error presente, I a su pasado acumulado (elimina desviaciones constantes) y D a su tendencia (agrega amortiguamiento); aumentar uno casi siempre cuesta algo en otro lado.",
+          "Un sistema de segundo orden se resume con su frecuencia natural y su razón de amortiguamiento: con zeta < 1 se pasa en exp(-zeta pi / sqrt(1 - zeta^2)), y zeta = 1 es lo más rápido sin sobreimpulso.",
+          "Los polinomios quínticos arrancan y frenan con velocidad y aceleración cero (sin picos de jerk); los perfiles trapezoidales respetan un límite de velocidad; los cúbicos son simples pero dan un tirón en los extremos.",
+          "La saturación, el muestreo y el retardo son donde los controladores fallan en la práctica: usa anti-windup, ejecuta el lazo lo bastante rápido y mantén los retardos pequeños frente al tiempo de respuesta del lazo."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Tuning gains on a simulation without the motor limit and then being surprised by windup on the real robot.",
+          "Taking the derivative of a noisy, quantised measurement without filtering it: D then amplifies noise into motor chatter.",
+          "Changing the controller period without rescaling the I and D terms (they contain dt), or forgetting dt entirely in the integral.",
+          "Commanding a step change in position: the controller saturates and overshoots; give it a smooth trajectory to follow instead."
+        ],
+        "es": [
+          "Ajustar ganancias en una simulación sin el límite del motor y después sorprenderse por la acumulación integral en el robot real.",
+          "Derivar una medición ruidosa y cuantizada sin filtrarla: el término D convierte entonces el ruido en vibración del motor.",
+          "Cambiar el período del controlador sin reescalar los términos I y D (contienen dt), u olvidar dt por completo en la integral.",
+          "Ordenar un salto brusco de posición: el controlador se satura y se pasa; dale en cambio una trayectoria suave para seguir."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the open-loop example, set the real motor gain equal to the datasheet value and check which controllers now reach exactly 50 rad/s before the load appears.",
+          "Core: in the PID example, find gains that keep the PID overshoot under 5% while settling in less than 3 s; record what you changed and why.",
+          "Core: in the trajectory example, add a septic (7th-order) profile with zero jerk at both ends and compare its peak velocity with the quintic one.",
+          "Stretch: in the real-world example, add a first-order low-pass filter to the delayed measurement and find the largest delay the PD loop tolerates with less than 20% overshoot."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de lazo abierto, pon la ganancia real del motor igual a la de la hoja de datos y comprueba qué controladores llegan exactamente a 50 rad/s antes de que aparezca la carga.",
+          "Núcleo: en el ejemplo de PID, encuentra ganancias que mantengan el sobreimpulso del PID por debajo de 5% y que se establezcan en menos de 3 s; anota qué cambiaste y por qué.",
+          "Núcleo: en el ejemplo de trayectorias, agrega un perfil de grado 7 con jerk cero en ambos extremos y compara su velocidad máxima con la del quíntico.",
+          "Desafío: en el ejemplo de problemas reales, agrega un filtro pasa bajas de primer orden a la medición retrasada y encuentra el mayor retardo que tolera el lazo PD con menos de 20% de sobreimpulso."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a P-only controller leave a steady error on the cart that is pushed back by a ramp, and how big is it?",
+          "A joint is modelled as J q'' + b q' = tau with J = 0.02 and b = 0.1. Under PD control tau = Kp e - Kd q', which Kd gives critical damping when Kp = 2?",
+          "What are the quintic coefficients a3, a4 and a5 for a rest-to-rest move of D = 2 rad in T = 1 s?",
+          "What is integral windup, and how does clamping the integrator prevent it?"
+        ],
+        "es": [
+          "¿Por qué un controlador solo P deja un error constante en el carrito que la rampa empuja hacia atrás, y de qué tamaño es?",
+          "Una articulación se modela como J q'' + b q' = tau con J = 0.02 y b = 0.1. Con control PD tau = Kp e - Kd q', ¿qué Kd da amortiguamiento crítico cuando Kp = 2?",
+          "¿Cuáles son los coeficientes quínticos a3, a4 y a5 de un movimiento de reposo a reposo de D = 2 rad en T = 1 s?",
+          "¿Qué es la acumulación integral (windup) y cómo la evita limitar el integrador?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Open-Loop and Closed-Loop Control",
+            "es": "Control en lazo abierto y en lazo cerrado"
+          },
+          "definition": {
+            "en": "An open-loop controller computes its command from a model and the goal alone, without measuring the result. A closed-loop (feedback) controller measures the output, compares it with the reference and acts on the error, so it corrects model errors and disturbances, at the cost of needing a sensor and of possible instability.",
+            "es": "Un controlador en lazo abierto calcula su comando solo a partir de un modelo y del objetivo, sin medir el resultado. Un controlador en lazo cerrado (con realimentación) mide la salida, la compara con la referencia y actúa sobre el error, así que corrige errores del modelo y perturbaciones, a cambio de necesitar un sensor y de poder volverse inestable."
+          }
+        },
+        {
+          "term": {
+            "en": "PID Control",
+            "es": "Control PID"
+          },
+          "definition": {
+            "en": "A PID controller outputs u = Kp e + Ki (integral of e) + Kd (derivative of e). The proportional term reacts to the current error, the integral removes steady-state error caused by constant loads, and the derivative adds damping. Performance is described by overshoot, settling time and steady-state error.",
+            "es": "Un controlador PID entrega u = Kp e + Ki (integral de e) + Kd (derivada de e). El término proporcional reacciona al error actual, el integral elimina el error en estado estacionario causado por cargas constantes y el derivativo agrega amortiguamiento. El desempeño se describe con el sobreimpulso, el tiempo de establecimiento y el error en estado estacionario."
+          }
+        },
+        {
+          "term": {
+            "en": "Dynamics: Mass, Damping and Pendulums",
+            "es": "Dinámica: masa, amortiguamiento y péndulos"
+          },
+          "definition": {
+            "en": "Dynamics relates forces and torques to accelerations (m x'' = F). Many robot axes behave like a mass-spring-damper, characterised by the natural frequency wn = sqrt(k / m) and damping ratio zeta = b / (2 sqrt(k m)); gravity adds nonlinear terms such as m g l sin(q) in a pendulum or arm joint.",
+            "es": "La dinámica relaciona fuerzas y torques con aceleraciones (m x'' = F). Muchos ejes de robots se comportan como un sistema masa-resorte-amortiguador, caracterizado por la frecuencia natural wn = sqrt(k / m) y la razón de amortiguamiento zeta = b / (2 sqrt(k m)); la gravedad agrega términos no lineales como m g l sen(q) en un péndulo o en la articulación de un brazo."
+          }
+        },
+        {
+          "term": {
+            "en": "Trajectory Generation",
+            "es": "Generación de trayectorias"
+          },
+          "definition": {
+            "en": "Trajectory generation turns a start and goal into a time-parameterised reference q(t). Cubic polynomials match positions and velocities at both ends, quintic polynomials also match accelerations, and trapezoidal velocity profiles accelerate, cruise at a maximum speed and decelerate.",
+            "es": "La generación de trayectorias convierte un inicio y una meta en una referencia parametrizada en el tiempo, q(t). Los polinomios cúbicos igualan posiciones y velocidades en ambos extremos, los quínticos además igualan aceleraciones, y los perfiles de velocidad trapezoidales aceleran, navegan a una velocidad máxima y frenan."
+          }
+        },
+        {
+          "term": {
+            "en": "Stability and Real-World Issues",
+            "es": "Estabilidad y problemas del mundo real"
+          },
+          "definition": {
+            "en": "A closed loop is stable if errors die out instead of growing. In practice stability margins are eaten by actuator saturation (and the integral windup it causes), discrete sampling with a zero-order hold, sensor delay and noise; anti-windup, faster loops, filtering and feedforward are the usual remedies.",
+            "es": "Un lazo cerrado es estable si los errores se extinguen en lugar de crecer. En la práctica, los márgenes de estabilidad se los comen la saturación del actuador (y la acumulación integral que provoca), el muestreo discreto con retenedor de orden cero, el retardo y el ruido del sensor; el anti-windup, los lazos más rápidos, el filtrado y la prealimentación son los remedios habituales."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Astrom & Murray: Feedback Systems (free book)",
+            "es": "Astrom y Murray: Feedback Systems (libro gratuito, en inglés)"
+          },
+          "url": "https://fbswiki.org/wiki/index.php/Feedback_Systems:_An_Introduction_for_Scientists_and_Engineers"
+        },
+        {
+          "label": {
+            "en": "Lynch & Park: Modern Robotics, chapters 8, 9 and 11 (dynamics, trajectories, control)",
+            "es": "Lynch y Park: Modern Robotics, capítulos 8, 9 y 11 (dinámica, trayectorias, control; en inglés)"
+          },
+          "url": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics"
+        },
+        {
+          "label": {
+            "en": "MIT OpenCourseWare 2.12: Introduction to Robotics",
+            "es": "MIT OpenCourseWare 2.12: Introduction to Robotics (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A wheel motor is driven open loop with the voltage the datasheet says gives 50 rad/s. Which problem can feedback fix that open loop cannot?",
+            "es": "Un motor de rueda se maneja en lazo abierto con el voltaje que, según la hoja de datos, da 50 rad/s. ¿Qué problema puede arreglar la realimentación y el lazo abierto no?"
+          },
+          "options": {
+            "en": [
+              "The motor needs a power supply",
+              "The real motor gain differs from the datasheet and the load changes",
+              "The datasheet uses rad/s instead of rpm",
+              "Nothing: open loop is always as accurate"
+            ],
+            "es": [
+              "El motor necesita una fuente de alimentación",
+              "La ganancia real del motor difiere de la hoja de datos y la carga cambia",
+              "La hoja de datos usa rad/s en vez de rpm",
+              "Nada: el lazo abierto siempre es igual de preciso"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Open loop cannot see its own result. In the example it reached only 40 rad/s and then 30 rad/s on the ramp, while PI feedback held 50 rad/s through both errors.",
+            "es": "El lazo abierto no puede ver su propio resultado. En el ejemplo llegó solo a 40 rad/s y luego a 30 rad/s en la rampa, mientras que la realimentación PI mantuvo 50 rad/s frente a ambos errores."
+          }
+        },
+        {
+          "question": {
+            "en": "Which PID term removes a constant steady-state error caused by gravity or a slope?",
+            "es": "¿Qué término del PID elimina un error constante en estado estacionario causado por la gravedad o una pendiente?"
+          },
+          "options": {
+            "en": [
+              "Proportional",
+              "Derivative",
+              "None of them; you need a bigger motor",
+              "Integral"
+            ],
+            "es": [
+              "Proporcional",
+              "Derivativo",
+              "Ninguno; hace falta un motor más grande",
+              "Integral"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The integral keeps growing while any error remains, so it can supply a constant force with zero error. P needs an error to produce force (10 cm on the ramp), and D is zero at rest.",
+            "es": "La integral sigue creciendo mientras quede error, así que puede aportar una fuerza constante con error cero. P necesita un error para producir fuerza (10 cm en la rampa) y D vale cero en reposo."
+          }
+        },
+        {
+          "question": {
+            "en": "Increasing Kd on the cart (P = 20, D from 0 to 6) mostly...",
+            "es": "Aumentar Kd en el carrito (P = 20, D de 0 a 6) principalmente..."
+          },
+          "options": {
+            "en": [
+              "Reduces overshoot by adding damping",
+              "Removes the steady-state error",
+              "Makes the response oscillate more",
+              "Has no effect at all"
+            ],
+            "es": [
+              "Reduce el sobreimpulso al agregar amortiguamiento",
+              "Elimina el error en estado estacionario",
+              "Hace que la respuesta oscile más",
+              "No tiene ningún efecto"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "D opposes velocity: overshoot fell from 48.5% to 0.1% and settling from 3.75 s to 1.05 s, but the 10 cm offset stayed because D is zero at rest.",
+            "es": "D se opone a la velocidad: el sobreimpulso bajó de 48.5% a 0.1% y el establecimiento de 3.75 s a 1.05 s, pero la desviación de 10 cm siguió porque D vale cero en reposo."
+          }
+        },
+        {
+          "question": {
+            "en": "A mass-spring-damper has damping ratio zeta = 0.2. Released from x = 1, how far past zero does it swing?",
+            "es": "Un sistema masa-resorte-amortiguador tiene zeta = 0.2. Soltado desde x = 1, ¿cuánto se pasa del cero?"
+          },
+          "options": {
+            "en": [
+              "About 0.05",
+              "It never crosses zero",
+              "About 0.53",
+              "About 0.95"
+            ],
+            "es": [
+              "Unos 0.05",
+              "Nunca cruza el cero",
+              "Unos 0.53",
+              "Unos 0.95"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The overshoot ratio is exp(-zeta pi / sqrt(1 - zeta^2)) = exp(-0.641) = 0.527, which the RK4 simulation reproduces to three decimals. Only zeta >= 1 never crosses zero.",
+            "es": "La razón de sobreimpulso es exp(-zeta pi / sqrt(1 - zeta^2)) = exp(-0.641) = 0.527, y la simulación con RK4 lo reproduce con tres decimales. Solo con zeta >= 1 nunca cruza el cero."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are quintic time scalings popular for robot arms compared with cubic ones?",
+            "es": "¿Por qué los perfiles quínticos son populares en brazos robóticos frente a los cúbicos?"
+          },
+          "options": {
+            "en": [
+              "They are always faster",
+              "They start and end with zero acceleration, so there is no jump in force (no infinite jerk)",
+              "They need a lower peak velocity",
+              "They need no boundary conditions"
+            ],
+            "es": [
+              "Siempre son más rápidos",
+              "Empiezan y terminan con aceleración cero, así que no hay saltos de fuerza (ni jerk infinito)",
+              "Necesitan una velocidad máxima menor",
+              "No necesitan condiciones de frontera"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A cubic profile jumps from 0 to 1.8 rad/s^2 at t = 0, which shakes the structure. The quintic starts at zero acceleration, though its peak velocity is higher (1.125 vs 0.9 rad/s in the example).",
+            "es": "Un perfil cúbico salta de 0 a 1.8 rad/s^2 en t = 0, lo que sacude la estructura. El quíntico arranca con aceleración cero, aunque su velocidad máxima es mayor (1.125 frente a 0.9 rad/s en el ejemplo)."
+          }
+        },
+        {
+          "question": {
+            "en": "A PD loop that settles nicely with fresh measurements starts oscillating when the sensor is delayed by 120 ms. Why?",
+            "es": "Un lazo PD que se establece bien con mediciones frescas empieza a oscilar cuando el sensor se retrasa 120 ms. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "Delay reduces the motor torque",
+              "Delay only adds a constant offset",
+              "The controller reacts to where the robot was, so its corrections arrive late and push in phase with the motion",
+              "The derivative term becomes zero"
+            ],
+            "es": [
+              "El retardo reduce el torque del motor",
+              "El retardo solo agrega una desviación constante",
+              "El controlador reacciona a donde estaba el robot, así que sus correcciones llegan tarde y empujan a favor del movimiento",
+              "El término derivativo se vuelve cero"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Delay adds phase lag without changing gain. In the example overshoot grows from 5.7% to 10.8% at 60 ms and 62% at 120 ms, where the loop no longer settles; a controller run only every 250 ms diverges for the same reason.",
+            "es": "El retardo agrega desfase sin cambiar la ganancia. En el ejemplo el sobreimpulso pasa de 5.7% a 10.8% con 60 ms y a 62% con 120 ms, donde el lazo ya no se establece; un controlador ejecutado solo cada 250 ms diverge por la misma razón."
+          }
+        }
+      ]
+    },
+    "rob-estimation": {
+      "minutes": 130,
+      "prerequisites": [
+        "rob-control",
+        "st-distributions"
+      ],
+      "whyItMatters": {
+        "en": "A robot never knows its state; it estimates it. Wheels slip, gyros drift, lidars miss glass and GPS jumps by metres between buildings. Everything a robot decides, from which way to turn to whether it is safe to grasp, rests on an estimate of where it is and how uncertain that estimate is. Probabilistic state estimation, the core of Thrun, Burgard and Fox's Probabilistic Robotics, gives one recipe for all of it: predict with a motion model, correct with a sensor model, repeat. The Kalman filter runs in phones, cars and spacecraft; particle filters localise warehouse robots in known maps; occupancy grids and SLAM let vacuum cleaners and rovers build the maps in the first place.",
+        "es": "Un robot nunca conoce su estado; lo estima. Las ruedas patinan, los giroscopios derivan, los lidars no ven el vidrio y el GPS salta metros entre edificios. Todo lo que decide un robot, desde hacia dónde girar hasta si es seguro agarrar algo, se apoya en una estimación de dónde está y de qué tan incierta es esa estimación. La estimación probabilística de estado, el núcleo de Probabilistic Robotics de Thrun, Burgard y Fox, da una sola receta para todo: predecir con un modelo de movimiento, corregir con un modelo del sensor y repetir. El filtro de Kalman funciona en teléfonos, autos y naves espaciales; los filtros de partículas localizan robots de almacén en mapas conocidos; las cuadrículas de ocupación y el SLAM permiten a aspiradoras y rovers construir esos mapas desde el principio."
+      },
+      "objectives": {
+        "en": [
+          "Describe the noise of common robot sensors (encoders, gyros, lidar) and simulate them, including quantisation, bias, Gaussian noise and max-range readings.",
+          "Implement a discrete Bayes filter on a grid with a prediction (convolution with the motion model) and a correction (Bayes rule) step, and track its entropy.",
+          "Implement 1D and multivariate Kalman filters with predict and update steps and explain the role of the gain, the process noise Q and the measurement noise R.",
+          "Implement a particle filter with importance weights, effective sample size and systematic resampling, and use it for Monte Carlo localisation, including recovery from a kidnapping.",
+          "Build an occupancy grid from lidar scans with log-odds updates, and explain why unknown poses turn mapping into the SLAM problem."
+        ],
+        "es": [
+          "Describir el ruido de sensores comunes de robots (encoders, giroscopios, lidar) y simularlo, incluyendo cuantización, sesgo, ruido gaussiano y lecturas de rango máximo.",
+          "Implementar un filtro de Bayes discreto sobre una cuadrícula con un paso de predicción (convolución con el modelo de movimiento) y uno de corrección (regla de Bayes), y seguir su entropía.",
+          "Implementar filtros de Kalman en 1D y multivariados con pasos de predicción y actualización, y explicar el papel de la ganancia, del ruido de proceso Q y del ruido de medición R.",
+          "Implementar un filtro de partículas con pesos de importancia, tamaño efectivo de muestra y remuestreo sistemático, y usarlo para localización Monte Carlo, incluida la recuperación de un secuestro.",
+          "Construir una cuadrícula de ocupación a partir de escaneos de lidar con actualizaciones en log-odds, y explicar por qué las poses desconocidas convierten el mapeo en el problema de SLAM."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Integrate odometry and reason about drift (Robotics: Robot Motion and Kinematics)",
+          "Simulate a dynamic system with a fixed time step (Robotics: Feedback Control)",
+          "Use conditional probability, Bayes' rule and the normal distribution (Statistics for CS: Distributions)"
+        ],
+        "es": [
+          "Integrar odometría y razonar sobre la deriva (Robótica: Movimiento y cinemática de robots)",
+          "Simular un sistema dinámico con un paso de tiempo fijo (Robótica: Control por realimentación)",
+          "Usar probabilidad condicional, la regla de Bayes y la distribución normal (Estadística para computación: Distribuciones)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Every Bayes filter alternates two steps: prediction pushes the belief through the motion model and makes it wider; correction multiplies by the sensor likelihood, renormalises and makes it sharper.",
+          "The Kalman filter is the Bayes filter for linear models with Gaussian noise: the gain K = P / (P + R) decides how far to move toward each measurement, and it estimates unmeasured states such as velocity.",
+          "Particle filters represent any belief, including several separate hypotheses, with weighted samples; resampling focuses them, and injecting random particles lets them recover from a kidnapping.",
+          "Occupancy grids store log-odds per cell so evidence from many scans simply adds up; free space along each beam matters as much as the hit at its end.",
+          "Mapping needs poses and localisation needs a map; SLAM estimates both, and loop closures are what correct the accumulated drift."
+        ],
+        "es": [
+          "Todo filtro de Bayes alterna dos pasos: la predicción empuja la creencia a través del modelo de movimiento y la ensancha; la corrección multiplica por la verosimilitud del sensor, renormaliza y la afina.",
+          "El filtro de Kalman es el filtro de Bayes para modelos lineales con ruido gaussiano: la ganancia K = P / (P + R) decide cuánto acercarse a cada medición, y estima estados que no se miden, como la velocidad.",
+          "Los filtros de partículas representan cualquier creencia, incluso varias hipótesis separadas, con muestras ponderadas; el remuestreo las concentra, e inyectar partículas aleatorias les permite recuperarse de un secuestro.",
+          "Las cuadrículas de ocupación guardan log-odds por celda, así que la evidencia de muchos escaneos simplemente se suma; el espacio libre a lo largo de cada haz importa tanto como el impacto al final.",
+          "El mapeo necesita poses y la localización necesita un mapa; el SLAM estima ambos, y los cierres de lazo son los que corrigen la deriva acumulada."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Setting the sensor noise too small in the model: the filter becomes overconfident, rejects the truth and never recovers.",
+          "Forgetting to normalise weights or beliefs, or multiplying hundreds of small likelihoods until they underflow to zero (use logs or a likelihood floor).",
+          "Resampling every step with few, very informative measurements, which collapses the particle set to copies of one particle (sample impoverishment).",
+          "Treating a max-range reading as an obstacle at max range; it means \"nothing seen\", and the map update must treat it that way."
+        ],
+        "es": [
+          "Poner un ruido del sensor demasiado pequeño en el modelo: el filtro se vuelve demasiado confiado, rechaza la verdad y nunca se recupera.",
+          "Olvidar normalizar los pesos o las creencias, o multiplicar cientos de verosimilitudes pequeñas hasta que se vuelven cero (usa logaritmos o un piso de verosimilitud).",
+          "Remuestrear en cada paso con pocas mediciones muy informativas, lo que reduce el conjunto de partículas a copias de una sola (empobrecimiento de la muestra).",
+          "Tratar una lectura de rango máximo como un obstáculo a esa distancia; significa \"no vi nada\", y la actualización del mapa debe tratarla así."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the Bayes filter example, make the door detector worse (P_FALSE = 0.3) and see how many more steps the robot needs before p(true) passes 0.5.",
+          "Core: in the Kalman example, set Q ten times larger and ten times smaller and compare the steady-state gain and the RMS error; explain the trade-off you see.",
+          "Core: in the Monte Carlo localisation example, cut the particles to 100 and use only 4 beams; how often does the filter lock onto the wrong place?",
+          "Stretch: in the mapping example, add a crude loop closure: when the odometry pose returns near the start, spread the final pose error linearly back over the trajectory and rebuild the map."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo del filtro de Bayes, empeora el detector de puertas (P_FALSE = 0.3) y observa cuántos pasos más necesita el robot antes de que p(verdadera) pase de 0.5.",
+          "Núcleo: en el ejemplo de Kalman, haz Q diez veces mayor y diez veces menor y compara la ganancia estacionaria y el error RMS; explica el compromiso que observas.",
+          "Núcleo: en el ejemplo de localización Monte Carlo, reduce las partículas a 100 y usa solo 4 haces; ¿qué tan seguido se engancha el filtro en el lugar equivocado?",
+          "Desafío: en el ejemplo de mapeo, agrega un cierre de lazo rudimentario: cuando la pose de odometría vuelva cerca del inicio, reparte linealmente el error final de pose a lo largo de la trayectoria y reconstruye el mapa."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A 1D Kalman filter has prior variance P = 0.09 and measurement variance R = 0.16. What are the gain and the posterior variance after one update?",
+          "In the grid Bayes filter, why does the entropy sometimes go UP after a step even though a measurement was received?",
+          "What does an effective sample size of 1 out of 500 particles tell you, and what should the filter do?",
+          "A cell has log-odds 0. Three beams pass through it (-0.4 each) and then one beam ends in it (+0.85). What is its occupancy probability now?"
+        ],
+        "es": [
+          "Un filtro de Kalman 1D tiene varianza previa P = 0.09 y varianza de medición R = 0.16. ¿Cuánto valen la ganancia y la varianza posterior tras una actualización?",
+          "En el filtro de Bayes sobre la cuadrícula, ¿por qué a veces la entropía SUBE después de un paso aunque se recibió una medición?",
+          "¿Qué te dice un tamaño efectivo de muestra de 1 entre 500 partículas, y qué debe hacer el filtro?",
+          "Una celda tiene log-odds 0. Tres haces pasan por ella (-0.4 cada uno) y luego un haz termina en ella (+0.85). ¿Cuál es ahora su probabilidad de ocupación?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Sensors and Noise",
+            "es": "Sensores y ruido"
+          },
+          "definition": {
+            "en": "Robot sensors are either proprioceptive (encoders, IMUs: they measure the robot itself) or exteroceptive (lidar, sonar, cameras: they measure the world). Their errors include quantisation, constant bias, random noise usually modelled as Gaussian, outliers and max-range readings; a sensor model p(z | x) describes them for the filter.",
+            "es": "Los sensores de un robot son propioceptivos (encoders, IMU: miden al propio robot) o exteroceptivos (lidar, sonar, cámaras: miden el mundo). Sus errores incluyen cuantización, sesgo constante, ruido aleatorio que suele modelarse como gaussiano, valores atípicos y lecturas de rango máximo; un modelo del sensor p(z | x) los describe para el filtro."
+          }
+        },
+        {
+          "term": {
+            "en": "Bayes Filters on a Grid",
+            "es": "Filtros de Bayes sobre una cuadrícula"
+          },
+          "definition": {
+            "en": "A Bayes filter keeps a belief, a probability distribution over states, and updates it recursively: prediction sums over previous states with the motion model p(x' | x, u), correction multiplies by the measurement likelihood p(z | x') and normalises. On a discrete grid both steps are short loops over the cells.",
+            "es": "Un filtro de Bayes mantiene una creencia, una distribución de probabilidad sobre los estados, y la actualiza de forma recursiva: la predicción suma sobre los estados anteriores con el modelo de movimiento p(x' | x, u) y la corrección multiplica por la verosimilitud de la medición p(z | x') y normaliza. En una cuadrícula discreta ambos pasos son ciclos cortos sobre las celdas."
+          }
+        },
+        {
+          "term": {
+            "en": "Kalman Filters",
+            "es": "Filtros de Kalman"
+          },
+          "definition": {
+            "en": "The Kalman filter is the exact Bayes filter for linear motion and measurement models with Gaussian noise. It tracks a mean and a covariance: predict with x = F x + B u, P = F P F^T + Q; update with K = P H^T (H P H^T + R)^-1, x = x + K (z - H x), P = (I - K H) P. Extended and unscented variants handle mild nonlinearity.",
+            "es": "El filtro de Kalman es el filtro de Bayes exacto para modelos lineales de movimiento y medición con ruido gaussiano. Sigue una media y una covarianza: predice con x = F x + B u, P = F P F^T + Q; actualiza con K = P H^T (H P H^T + R)^-1, x = x + K (z - H x), P = (I - K H) P. Las variantes extendida y unscented manejan no linealidades moderadas."
+          }
+        },
+        {
+          "term": {
+            "en": "Particle Filters and Monte Carlo Localisation",
+            "es": "Filtros de partículas y localización Monte Carlo"
+          },
+          "definition": {
+            "en": "A particle filter represents the belief with many sampled states. Each step moves every particle through a noisy motion model, weights it by the likelihood of the measurement, and resamples in proportion to the weights. Used for robot localisation in a known map it is called Monte Carlo localisation (MCL); it can track several hypotheses and solve global localisation.",
+            "es": "Un filtro de partículas representa la creencia con muchos estados muestreados. En cada paso mueve cada partícula con un modelo de movimiento ruidoso, la pondera con la verosimilitud de la medición y remuestrea en proporción a los pesos. Usado para localizar un robot en un mapa conocido se llama localización Monte Carlo (MCL); puede seguir varias hipótesis y resolver la localización global."
+          }
+        },
+        {
+          "term": {
+            "en": "Occupancy Grids and SLAM",
+            "es": "Cuadrículas de ocupación y SLAM"
+          },
+          "definition": {
+            "en": "An occupancy grid divides space into cells and stores, for each, the probability that it is occupied, usually as log-odds so that independent scans add up. With known poses, mapping is easy; when poses are also unknown, the robot must solve simultaneous localisation and mapping (SLAM), typically with filters or pose-graph optimisation and loop closures.",
+            "es": "Una cuadrícula de ocupación divide el espacio en celdas y guarda, para cada una, la probabilidad de que esté ocupada, normalmente como log-odds para que los escaneos independientes se sumen. Con poses conocidas, mapear es fácil; cuando las poses también son desconocidas, el robot debe resolver la localización y el mapeo simultáneos (SLAM), por lo general con filtros u optimización de grafos de poses y cierres de lazo."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Roger Labbe: Kalman and Bayesian Filters in Python (free interactive book)",
+            "es": "Roger Labbe: Kalman and Bayesian Filters in Python (libro interactivo gratuito, en inglés)"
+          },
+          "url": "https://github.com/rlabbe/Kalman-and-Bayesian-Filters-in-Python"
+        },
+        {
+          "label": {
+            "en": "Peter Corke: Robotics, Vision and Control (localisation and mapping chapters)",
+            "es": "Peter Corke: Robotics, Vision and Control (capítulos de localización y mapeo, en inglés)"
+          },
+          "url": "https://petercorke.com/rvc/"
+        },
+        {
+          "label": {
+            "en": "Kris Hauser: Robotic Systems, state estimation chapter",
+            "es": "Kris Hauser: Robotic Systems, capítulo de estimación de estado (en inglés)"
+          },
+          "url": "https://motion.cs.illinois.edu/RoboticSystems/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A robot integrates a gyro with a small constant bias while standing still. What happens to its heading estimate?",
+            "es": "Un robot integra un giroscopio con un pequeño sesgo constante mientras está quieto. ¿Qué le pasa a su estimación de orientación?"
+          },
+          "options": {
+            "en": [
+              "It stays at zero because the robot is not moving",
+              "It drifts steadily, growing with time",
+              "It jumps randomly but stays bounded",
+              "It converges to the true heading"
+            ],
+            "es": [
+              "Se queda en cero porque el robot no se mueve",
+              "Deriva de forma constante, creciendo con el tiempo",
+              "Salta al azar pero se mantiene acotada",
+              "Converge a la orientación verdadera"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Integrating a constant bias gives an angle that grows linearly: 0.05 deg/s became 5.95 deg in 120 s in the example. Estimating the bias at rest removed most of it (0.81 deg left).",
+            "es": "Integrar un sesgo constante da un ángulo que crece linealmente: 0.05 grados/s se volvieron 5.95 grados en 120 s en el ejemplo. Estimar el sesgo en reposo eliminó casi todo (quedaron 0.81 grados)."
+          }
+        },
+        {
+          "question": {
+            "en": "In a grid Bayes filter, what does the prediction (motion) step do to the belief?",
+            "es": "En un filtro de Bayes sobre una cuadrícula, ¿qué le hace el paso de predicción (movimiento) a la creencia?"
+          },
+          "options": {
+            "en": [
+              "Shifts it and sharpens it",
+              "Multiplies it by the measurement likelihood",
+              "Resets it to uniform",
+              "Shifts it and spreads it out (more uncertainty)"
+            ],
+            "es": [
+              "La desplaza y la afina",
+              "La multiplica por la verosimilitud de la medición",
+              "La reinicia a uniforme",
+              "La desplaza y la ensancha (más incertidumbre)"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Prediction is a convolution with the motion model: each cell's probability flows to the cells the robot may reach, which blurs the belief. Only the correction step can sharpen it.",
+            "es": "La predicción es una convolución con el modelo de movimiento: la probabilidad de cada celda fluye hacia las celdas a las que el robot puede llegar, lo que difumina la creencia. Solo el paso de corrección puede afinarla."
+          }
+        },
+        {
+          "question": {
+            "en": "In a 1D Kalman filter the measurement noise R is much larger than the predicted variance P. The gain K is...",
+            "es": "En un filtro de Kalman 1D el ruido de medición R es mucho mayor que la varianza predicha P. La ganancia K es..."
+          },
+          "options": {
+            "en": [
+              "Close to 0: the filter mostly trusts its prediction",
+              "Close to 1: the filter mostly trusts the measurement",
+              "Exactly 0.5",
+              "Negative"
+            ],
+            "es": [
+              "Cercana a 0: el filtro confía sobre todo en su predicción",
+              "Cercana a 1: el filtro confía sobre todo en la medición",
+              "Exactamente 0.5",
+              "Negativa"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "K = P / (P + R). In the rail example K fell from 0.862 at the start (P large) to 0.049 in steady state, which cut the RMS error from 0.379 m (raw fixes) to 0.073 m.",
+            "es": "K = P / (P + R). En el ejemplo del riel K bajó de 0.862 al inicio (P grande) a 0.049 en estado estacionario, lo que redujo el error RMS de 0.379 m (mediciones crudas) a 0.073 m."
+          }
+        },
+        {
+          "question": {
+            "en": "A constant-velocity Kalman tracker only measures position. Can it estimate velocity?",
+            "es": "Un rastreador de Kalman de velocidad constante solo mide posición. ¿Puede estimar la velocidad?"
+          },
+          "options": {
+            "en": [
+              "No: unmeasured states stay at their initial value",
+              "Only if velocity is also measured",
+              "Yes: velocity is linked to position through the motion model F, so successive positions reveal it",
+              "Only with a particle filter"
+            ],
+            "es": [
+              "No: los estados no medidos se quedan en su valor inicial",
+              "Solo si también se mide la velocidad",
+              "Sí: la velocidad está ligada a la posición mediante el modelo de movimiento F, así que las posiciones sucesivas la revelan",
+              "Solo con un filtro de partículas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The covariance P couples position and velocity, so each position innovation also corrects the velocity. In the example the estimate (0.93, -0.44) m/s approaches the true (1.00, -0.59) m/s, lagging a little because the target accelerates.",
+            "es": "La covarianza P acopla posición y velocidad, así que cada innovación de posición también corrige la velocidad. En el ejemplo la estimación (0.93, -0.44) m/s se acerca a la verdadera (1.00, -0.59) m/s, con un poco de retraso porque el objetivo acelera."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a plain particle filter struggle after the robot is kidnapped (moved without odometry)?",
+            "es": "¿Por qué un filtro de partículas simple tiene problemas después de que el robot es secuestrado (movido sin odometría)?"
+          },
+          "options": {
+            "en": [
+              "The sensor stops working",
+              "Resampling has removed every particle near the new position, so nothing can win there",
+              "The weights stop being normalised",
+              "Particle filters cannot represent more than one hypothesis"
+            ],
+            "es": [
+              "El sensor deja de funcionar",
+              "El remuestreo eliminó todas las partículas cercanas a la nueva posición, así que ninguna puede ganar allí",
+              "Los pesos dejan de normalizarse",
+              "Los filtros de partículas no pueden representar más de una hipótesis"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A filter can only reweight hypotheses it still has. In the corridor the plain filter stayed 3.4 to 3.7 m off for 60 steps, while injecting 5% random particles recovered to 0.06 m.",
+            "es": "Un filtro solo puede reponderar las hipótesis que todavía tiene. En el pasillo el filtro simple siguió a entre 3.4 y 3.7 m de distancia durante 60 pasos, mientras que inyectar 5% de partículas aleatorias lo llevó de vuelta a 0.06 m."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do occupancy grids store log-odds instead of probabilities?",
+            "es": "¿Por qué las cuadrículas de ocupación guardan log-odds en lugar de probabilidades?"
+          },
+          "options": {
+            "en": [
+              "Log-odds use less memory",
+              "Probabilities cannot be shown as images",
+              "Independent evidence then adds instead of multiplying and normalising, and values do not saturate at 0 or 1",
+              "Lidar sensors report log-odds directly"
+            ],
+            "es": [
+              "Los log-odds usan menos memoria",
+              "Las probabilidades no se pueden mostrar como imágenes",
+              "Así la evidencia independiente se suma en vez de multiplicarse y normalizarse, y los valores no se saturan en 0 o 1",
+              "Los lidars reportan log-odds directamente"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Bayes' rule for a binary cell becomes l = l + l_measurement in log-odds, a cheap addition per beam. Clamping (here at +-4) keeps cells able to change when the world changes.",
+            "es": "La regla de Bayes para una celda binaria se vuelve l = l + l_medición en log-odds, una suma barata por haz. Limitar los valores (aquí a +-4) permite que las celdas cambien cuando cambia el mundo."
+          }
+        }
+      ]
+    },
+    "rob-planning": {
+      "minutes": 120,
+      "prerequisites": [
+        "rob-estimation",
+        "gai-pathfinding"
+      ],
+      "whyItMatters": {
+        "en": "Kinematics, control and estimation give a robot a body that moves where it is told and knows roughly where it is. Autonomy is everything that decides what to tell it: which route avoids the racks and the wet floor, how to steer along that route, when to stop for a person, when to go and recharge, and how dozens of software components share sensor data while all of this happens. These are the parts that make a robot useful in a warehouse, a hospital or a field, and also the parts where mistakes hurt people. This module connects the grid search you met in AI for Games to real robot planning, shows how robots are actually structured in software (behaviour trees, ROS 2), and ends with the safety engineering and ethical questions that every robot deployed among people must answer.",
+        "es": "La cinemática, el control y la estimación le dan al robot un cuerpo que se mueve adonde se le ordena y que sabe más o menos dónde está. La autonomía es todo lo que decide qué ordenarle: qué ruta evita los estantes y el piso mojado, cómo conducir a lo largo de esa ruta, cuándo detenerse por una persona, cuándo ir a recargar y cómo decenas de componentes de software comparten los datos de los sensores mientras todo eso ocurre. Son las partes que hacen útil a un robot en un almacén, un hospital o un campo, y también las partes donde los errores lastiman a personas. Este módulo conecta la búsqueda en cuadrículas que viste en IA para videojuegos con la planificación real de robots, muestra cómo se estructuran de verdad los robots en software (árboles de comportamiento, ROS 2) y termina con la ingeniería de seguridad y las preguntas éticas que todo robot desplegado entre personas tiene que responder."
+      },
+      "objectives": {
+        "en": [
+          "Build the configuration space of a disc robot by inflating an occupancy grid, and decide which gaps it can pass.",
+          "Plan on grids with A* and terrain costs, and in continuous space with a probabilistic roadmap and an RRT, including collision-checked edges and path shortcutting.",
+          "Implement pure-pursuit path following for a differential-drive robot and explain how the lookahead distance trades tracking accuracy for smoothness.",
+          "Structure robot behaviour with finite-state machines and behaviour trees, and explain ROS 2 nodes, topics, services and actions accurately.",
+          "Apply basic safety engineering (speed and separation monitoring, watchdogs, safe states) and discuss the ethical and social questions raised by robots among people."
+        ],
+        "es": [
+          "Construir el espacio de configuraciones de un robot circular inflando una cuadrícula de ocupación, y decidir por qué huecos puede pasar.",
+          "Planificar sobre cuadrículas con A* y costos de terreno, y en espacio continuo con un mapa de rutas probabilístico y un RRT, incluyendo aristas verificadas contra colisiones y atajos en el camino.",
+          "Implementar el seguimiento de caminos por persecución pura en un robot diferencial y explicar cómo la distancia de anticipación cambia precisión por suavidad.",
+          "Estructurar el comportamiento de un robot con máquinas de estados finitos y árboles de comportamiento, y explicar con precisión los nodos, tópicos, servicios y acciones de ROS 2.",
+          "Aplicar ingeniería de seguridad básica (monitoreo de velocidad y separación, watchdogs, estados seguros) y discutir las preguntas éticas y sociales que plantean los robots entre personas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Localise a robot and build an occupancy grid (Robotics: Sensors and State Estimation)",
+          "Run A* with an admissible heuristic on a grid (AI for Games: Pathfinding)",
+          "Integrate differential-drive kinematics step by step (Robotics: Robot Motion and Kinematics)"
+        ],
+        "es": [
+          "Localizar un robot y construir una cuadrícula de ocupación (Robótica: Sensores y estimación de estado)",
+          "Ejecutar A* con una heurística admisible sobre una cuadrícula (IA para videojuegos: Búsqueda de caminos)",
+          "Integrar la cinemática diferencial paso a paso (Robótica: Movimiento y cinemática de robots)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Plan in configuration space: inflating obstacles by the robot radius turns a disc robot into a point, and a gap is passable only if it is wider than 2r.",
+          "A* with costs trades metres for comfort or safety; sampling-based planners (PRM for many queries, RRT for one) scale to high-dimensional C-spaces by only asking \"is this free?\".",
+          "Pure pursuit steers along the arc through a point one lookahead distance ahead (kappa = 2 y / Ld^2): short lookahead tracks tightly but twitches, long lookahead is smooth but cuts corners.",
+          "Behaviour trees make priorities explicit and reactive; ROS 2 connects nodes through typed topics (streams), services (request-response) and actions (long goals with feedback).",
+          "Safety comes from layered engineering (risk assessment, certified sensors and controllers, speed and separation limits, watchdogs), not from clever code alone; deployment also raises questions of accountability, privacy and work."
+        ],
+        "es": [
+          "Planifica en el espacio de configuraciones: inflar los obstáculos con el radio del robot convierte a un robot circular en un punto, y un hueco solo se puede cruzar si mide más de 2r.",
+          "A* con costos cambia metros por comodidad o seguridad; los planificadores por muestreo (PRM para muchas consultas, RRT para una) escalan a espacios C de muchas dimensiones preguntando solo \"¿esto está libre?\".",
+          "La persecución pura conduce por el arco que pasa por un punto a una distancia de anticipación (kappa = 2 y / Ld^2): una anticipación corta sigue de cerca pero da tirones, una larga es suave pero recorta las curvas.",
+          "Los árboles de comportamiento hacen explícitas y reactivas las prioridades; ROS 2 conecta nodos mediante tópicos tipados (flujos), servicios (petición-respuesta) y acciones (metas largas con retroalimentación).",
+          "La seguridad viene de una ingeniería en capas (evaluación de riesgos, sensores y controladores certificados, límites de velocidad y separación, watchdogs), no solo de un código ingenioso; el despliegue además plantea preguntas de responsabilidad, privacidad y trabajo."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Planning for the robot centre on the raw map, so the path scrapes along walls and through gaps the robot cannot fit.",
+          "Checking only the endpoints of an edge for collisions; the middle of a straight segment can cross an obstacle.",
+          "Using an inadmissible heuristic (for example ignoring that diagonal moves are cheaper than two straight ones) and silently losing A*'s optimality.",
+          "Treating a software check as a safety function: real stops need safety-rated hardware and a fail-safe default when messages stop arriving."
+        ],
+        "es": [
+          "Planificar para el centro del robot sobre el mapa crudo, de modo que el camino roza las paredes y cruza huecos por los que el robot no cabe.",
+          "Revisar colisiones solo en los extremos de una arista; el medio de un segmento recto puede atravesar un obstáculo.",
+          "Usar una heurística no admisible (por ejemplo, ignorar que un movimiento diagonal cuesta menos que dos rectos) y perder sin darse cuenta la optimalidad de A*.",
+          "Tratar una comprobación de software como una función de seguridad: las paradas reales necesitan hardware con clasificación de seguridad y un estado seguro por defecto cuando dejan de llegar mensajes."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the inflation example, find the largest robot radius that still fits through the 0.8 m gap and check your answer against 2r < 0.8.",
+          "Core: in the main mission, change the wet-floor cost from 4 to 1.5 and explain why A* now drives through it.",
+          "Core: in the RRT example, try goal bias 0, 0.1 and 0.5 and record samples, tree size and path length; when does a high bias hurt?",
+          "Stretch: in the behaviour-tree example, add a \"dock and wait for an operator\" branch triggered by a /emergency topic and decide where it belongs in the priority order."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de inflado, encuentra el mayor radio de robot que todavía cabe por el hueco de 0.8 m y compara tu respuesta con 2r < 0.8.",
+          "Núcleo: en la misión principal, cambia el costo del piso mojado de 4 a 1.5 y explica por qué A* ahora pasa por encima.",
+          "Núcleo: en el ejemplo de RRT, prueba un sesgo hacia la meta de 0, 0.1 y 0.5 y anota las muestras, el tamaño del árbol y la longitud del camino; ¿cuándo perjudica un sesgo alto?",
+          "Desafío: en el ejemplo del árbol de comportamiento, agrega una rama \"acoplarse y esperar a un operador\" activada por un tópico /emergency y decide en qué lugar del orden de prioridades va."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A corridor is 0.9 m wide and the robot is a disc of radius 0.4 m. After inflating the walls, how wide is the free corridor for the robot centre?",
+          "Why does an RRT usually return a jagged, longer-than-necessary path, and what are two ways to improve it?",
+          "A robot at the origin facing +x pursues a lookahead point at (1, 0.5). What curvature and turning radius does pure pursuit command?",
+          "In ROS 2, would you use a topic, a service or an action for (a) a lidar scan, (b) \"reset the odometry\", (c) \"drive to the loading dock\"?"
+        ],
+        "es": [
+          "Un pasillo mide 0.9 m de ancho y el robot es un disco de radio 0.4 m. Después de inflar las paredes, ¿qué ancho libre le queda al centro del robot?",
+          "¿Por qué un RRT suele devolver un camino quebrado y más largo de lo necesario, y cuáles son dos maneras de mejorarlo?",
+          "Un robot en el origen mirando hacia +x persigue un punto de anticipación en (1, 0.5). ¿Qué curvatura y qué radio de giro ordena la persecución pura?",
+          "En ROS 2, ¿usarías un tópico, un servicio o una acción para (a) un escaneo de lidar, (b) \"reiniciar la odometría\", (c) \"ir al muelle de carga\"?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Configuration Space and Obstacles",
+            "es": "Espacio de configuraciones y obstáculos"
+          },
+          "definition": {
+            "en": "Planning happens in the robot's configuration space, where obstacles become C-space obstacles: every configuration in which the robot would touch something. For a disc robot that translates, the C-space obstacle is the workspace obstacle grown by the robot radius (Minkowski sum), so inflating the map lets planners treat the robot as a point.",
+            "es": "La planificación ocurre en el espacio de configuraciones del robot, donde los obstáculos se convierten en obstáculos C: todas las configuraciones en las que el robot tocaría algo. Para un robot circular que se traslada, el obstáculo C es el obstáculo del espacio de trabajo agrandado en el radio del robot (suma de Minkowski), así que inflar el mapa permite a los planificadores tratar al robot como un punto."
+          }
+        },
+        {
+          "term": {
+            "en": "Graph and Sampling-Based Planners",
+            "es": "Planificadores en grafos y por muestreo"
+          },
+          "definition": {
+            "en": "Graph planners such as A* search a discretised C-space with edge costs and an admissible heuristic, returning optimal paths on that graph. Sampling-based planners build the graph from random collision-free samples: a probabilistic roadmap (PRM) connects many samples once for repeated queries, while a rapidly-exploring random tree (RRT) grows a tree from the start toward random samples in short steps.",
+            "es": "Los planificadores en grafos como A* buscan en un espacio C discretizado con costos en las aristas y una heurística admisible, y devuelven caminos óptimos en ese grafo. Los planificadores por muestreo construyen el grafo con muestras aleatorias libres de colisión: un mapa de rutas probabilístico (PRM) conecta muchas muestras una sola vez para consultas repetidas, mientras que un árbol aleatorio de exploración rápida (RRT) hace crecer un árbol desde el inicio hacia muestras aleatorias con pasos cortos."
+          }
+        },
+        {
+          "term": {
+            "en": "Path Following with Pure Pursuit",
+            "es": "Seguimiento de caminos con persecución pura"
+          },
+          "definition": {
+            "en": "Pure pursuit is a geometric path-tracking controller: it picks the path point one lookahead distance Ld ahead, expresses it in the robot frame and commands the circular arc through it, with curvature kappa = 2 y / Ld^2 and turn rate omega = v kappa. The lookahead trades tracking accuracy against smoothness.",
+            "es": "La persecución pura es un controlador geométrico de seguimiento de caminos: elige el punto del camino a una distancia de anticipación Ld, lo expresa en el marco del robot y ordena el arco circular que pasa por él, con curvatura kappa = 2 y / Ld^2 y velocidad de giro omega = v kappa. La anticipación cambia precisión de seguimiento por suavidad."
+          }
+        },
+        {
+          "term": {
+            "en": "Behaviour Architectures and ROS 2",
+            "es": "Arquitecturas de comportamiento y ROS 2"
+          },
+          "definition": {
+            "en": "Robot behaviour is organised as finite-state machines or behaviour trees (sequences, fallbacks, conditions and actions ticked repeatedly). ROS 2 is a middleware and tool set in which programs called nodes exchange typed messages over topics (publish-subscribe), services (request-response) and actions (goals with feedback), built on DDS.",
+            "es": "El comportamiento de un robot se organiza como máquinas de estados finitos o árboles de comportamiento (secuencias, alternativas, condiciones y acciones que se evalúan repetidamente). ROS 2 es un middleware y conjunto de herramientas en el que programas llamados nodos intercambian mensajes tipados mediante tópicos (publicación-suscripción), servicios (petición-respuesta) y acciones (metas con retroalimentación), construido sobre DDS."
+          }
+        },
+        {
+          "term": {
+            "en": "Robots in the World: Safety and Ethics",
+            "es": "Robots en el mundo: seguridad y ética"
+          },
+          "definition": {
+            "en": "Robots working near people need a risk assessment and safety functions such as protective stops, speed and separation monitoring and power and force limiting, described in standards like ISO 10218 and ISO/TS 15066. Beyond safety, deployment raises questions of accountability, privacy, labour and trust that engineers share responsibility for.",
+            "es": "Los robots que trabajan cerca de personas necesitan una evaluación de riesgos y funciones de seguridad como paros de protección, monitoreo de velocidad y separación y limitación de potencia y fuerza, descritas en normas como ISO 10218 e ISO/TS 15066. Más allá de la seguridad, el despliegue plantea preguntas de responsabilidad, privacidad, trabajo y confianza de las que los ingenieros también son responsables."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Steven LaValle: Planning Algorithms (free book)",
+            "es": "Steven LaValle: Planning Algorithms (libro gratuito, en inglés)"
+          },
+          "url": "https://lavalle.pl/planning/"
+        },
+        {
+          "label": {
+            "en": "ROS 2 documentation: basic concepts (nodes, topics, services, actions)",
+            "es": "Documentación de ROS 2: conceptos básicos (nodos, tópicos, servicios, acciones; en inglés)"
+          },
+          "url": "https://docs.ros.org/en/jazzy/Concepts/Basic.html"
+        },
+        {
+          "label": {
+            "en": "BehaviorTree.CPP documentation (used by Nav2)",
+            "es": "Documentación de BehaviorTree.CPP (usado por Nav2, en inglés)"
+          },
+          "url": "https://www.behaviortree.dev/"
+        },
+        {
+          "label": {
+            "en": "Stanford Encyclopedia of Philosophy: Ethics of Artificial Intelligence and Robotics",
+            "es": "Stanford Encyclopedia of Philosophy: Ética de la inteligencia artificial y la robótica (en inglés)"
+          },
+          "url": "https://plato.stanford.edu/entries/ethics-ai/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A disc robot of radius 0.3 m must pass between two pillars 0.5 m apart. What does the inflated map show?",
+            "es": "Un robot circular de radio 0.3 m debe pasar entre dos columnas separadas 0.5 m. ¿Qué muestra el mapa inflado?"
+          },
+          "options": {
+            "en": [
+              "The gap is open because 0.3 m < 0.5 m",
+              "The gap is closed: 0.5 m is less than the robot's 0.6 m diameter",
+              "The gap is open but only diagonally",
+              "Inflation does not change gaps"
+            ],
+            "es": [
+              "El hueco está abierto porque 0.3 m < 0.5 m",
+              "El hueco está cerrado: 0.5 m es menos que los 0.6 m de diámetro del robot",
+              "El hueco está abierto pero solo en diagonal",
+              "Inflar no cambia los huecos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each pillar grows by r, so the gap shrinks by 2r = 0.6 m and disappears. In the example the r = 0.3 m robot had to take the 0.8 m gap, a 6.80 m path instead of 3.30 m.",
+            "es": "Cada columna crece r, así que el hueco se reduce 2r = 0.6 m y desaparece. En el ejemplo el robot de r = 0.3 m tuvo que usar el hueco de 0.8 m, un camino de 6.80 m en lugar de 3.30 m."
+          }
+        },
+        {
+          "question": {
+            "en": "A* plans across a grid where wet floor costs 4 per metre. Why might it pick a longer route?",
+            "es": "A* planifica sobre una cuadrícula donde el piso mojado cuesta 4 por metro. ¿Por qué podría elegir una ruta más larga?"
+          },
+          "options": {
+            "en": [
+              "Wet cells are treated as obstacles",
+              "The heuristic overestimates",
+              "A* never returns the shortest path",
+              "It minimises total cost, not distance, and the dry detour costs less"
+            ],
+            "es": [
+              "Las celdas mojadas se tratan como obstáculos",
+              "La heurística sobreestima",
+              "A* nunca devuelve el camino más corto",
+              "Minimiza el costo total, no la distancia, y el desvío seco cuesta menos"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Ignoring the cost, the route is 4.56 m with 1.5 m of wet floor (about 4.56 + 3 * 1.5 = 9 once wet metres count four times); the dry route is 6.07 m at cost 6.07, so A* takes it. Wet cells stay passable if nothing cheaper exists.",
+            "es": "Sin el costo, la ruta mide 4.56 m con 1.5 m de piso mojado (cerca de 4.56 + 3 * 1.5 = 9 cuando los metros mojados cuentan cuatro veces); la ruta seca mide 6.07 m con costo 6.07, así que A* la elige. Las celdas mojadas siguen siendo transitables si no hay algo más barato."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the main advantage of sampling-based planners such as PRM and RRT?",
+            "es": "¿Cuál es la principal ventaja de los planificadores por muestreo como PRM y RRT?"
+          },
+          "options": {
+            "en": [
+              "They only need a collision checker, so they scale to high-dimensional C-spaces like 7-joint arms",
+              "They always return the optimal path",
+              "They need no randomness",
+              "They work only in 2D"
+            ],
+            "es": [
+              "Solo necesitan un verificador de colisiones, así que escalan a espacios C de muchas dimensiones como brazos de 7 articulaciones",
+              "Siempre devuelven el camino óptimo",
+              "No necesitan aleatoriedad",
+              "Solo funcionan en 2D"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A grid over 7 joint angles is astronomically large, while sampling only asks whether individual configurations and edges are free. The price: paths are not optimal (RRT gave 6.95 m, 6.28 m after shortcutting) and completeness is only probabilistic.",
+            "es": "Una cuadrícula sobre 7 ángulos es astronómicamente grande, mientras que el muestreo solo pregunta si configuraciones y aristas individuales están libres. El precio: los caminos no son óptimos (el RRT dio 6.95 m, 6.28 m tras los atajos) y la completitud es solo probabilística."
+          }
+        },
+        {
+          "question": {
+            "en": "Increasing the pure-pursuit lookahead distance on a curvy path usually...",
+            "es": "Aumentar la distancia de anticipación de la persecución pura en un camino con curvas normalmente..."
+          },
+          "options": {
+            "en": [
+              "Reduces tracking error everywhere",
+              "Makes the robot oscillate more",
+              "Smooths the steering but cuts corners, increasing tracking error",
+              "Has no effect at constant speed"
+            ],
+            "es": [
+              "Reduce el error de seguimiento en todas partes",
+              "Hace que el robot oscile más",
+              "Suaviza la dirección pero recorta las curvas, aumentando el error de seguimiento",
+              "No tiene efecto a velocidad constante"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "In the example the maximum error went from 2.6 cm (Ld 0.3 m) to 16.5 cm (0.6 m) and 53.9 cm (1.2 m). Short lookaheads track tightly in simulation but oscillate on real robots with delay, so Ld is often scaled with speed.",
+            "es": "En el ejemplo el error máximo pasó de 2.6 cm (Ld 0.3 m) a 16.5 cm (0.6 m) y 53.9 cm (1.2 m). Las anticipaciones cortas siguen de cerca en simulación pero oscilan en robots reales con retardo, por eso Ld suele escalarse con la velocidad."
+          }
+        },
+        {
+          "question": {
+            "en": "In a behaviour tree, a Fallback node ticks its children in order. When does it return SUCCESS?",
+            "es": "En un árbol de comportamiento, un nodo Fallback evalúa a sus hijos en orden. ¿Cuándo devuelve SUCCESS?"
+          },
+          "options": {
+            "en": [
+              "Only when every child returns SUCCESS",
+              "As soon as one child returns SUCCESS (RUNNING is passed up too)",
+              "When the first child fails",
+              "Never; only actions return SUCCESS"
+            ],
+            "es": [
+              "Solo cuando todos los hijos devuelven SUCCESS",
+              "En cuanto un hijo devuelve SUCCESS (RUNNING también se pasa hacia arriba)",
+              "Cuando falla el primer hijo",
+              "Nunca; solo las acciones devuelven SUCCESS"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A Fallback tries alternatives in priority order until one does not fail; a Sequence runs steps until one does not succeed. Re-ticking from the root at 10 Hz is what makes the tree react: the battery branch took over at 25% without any explicit transition.",
+            "es": "Un Fallback prueba alternativas en orden de prioridad hasta que una no falla; una Sequence ejecuta pasos hasta que uno no tiene éxito. Volver a evaluar desde la raíz a 10 Hz es lo que hace reaccionar al árbol: la rama de la batería tomó el control al 25% sin ninguna transición explícita."
+          }
+        },
+        {
+          "question": {
+            "en": "A robot's safety monitor stops receiving sensor data. What should a well-designed system do?",
+            "es": "El monitor de seguridad de un robot deja de recibir datos del sensor. ¿Qué debería hacer un sistema bien diseñado?"
+          },
+          "options": {
+            "en": [
+              "Keep using the last reading until data returns",
+              "Speed up to finish the task sooner",
+              "Go to a safe state (stop) after a short timeout, and resume only when fresh data arrives",
+              "Log a warning and continue"
+            ],
+            "es": [
+              "Seguir usando la última lectura hasta que vuelvan los datos",
+              "Acelerar para terminar antes la tarea",
+              "Pasar a un estado seguro (detenerse) tras un tiempo de espera corto, y reanudar solo cuando lleguen datos frescos",
+              "Registrar una advertencia y continuar"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Missing data must be treated as dangerous, not as \"nothing changed\". In the example a 200 ms watchdog braked the robot to 0 m/s during the outage and let it accelerate again only at 1.51 s, once heartbeats returned.",
+            "es": "La falta de datos debe tratarse como peligrosa, no como \"nada cambió\". En el ejemplo un watchdog de 200 ms frenó el robot a 0 m/s durante la falla y solo lo dejó acelerar de nuevo en 1.51 s, cuando volvieron los latidos."
           }
         }
       ]

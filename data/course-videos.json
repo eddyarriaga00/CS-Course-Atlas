@@ -351,6 +351,12 @@
    "type": "playlist",
    "title": "Understanding Quantum Information & Computation With John Watrous",
    "channel": "Qiskit"
+  },
+  "robotics": {
+   "id": "csYtU2GY7FY",
+   "type": "video",
+   "title": "Modern Robotics, Chapters 2 and 3:  Foundations of Robot Motion",
+   "channel": "Northwestern Robotics"
   }
  },
  "modules": {
@@ -10453,6 +10459,142 @@
      "type": "video",
      "title": "Prof. Scott Aaronson - Quantum Computing and the Limits of the Efficiently Computable",
      "channel": "The University of Edinburgh"
+    }
+   }
+  },
+  "rob-kinematics": {
+   "topics": {
+    "Robots, Degrees of Freedom and Configuration Space": {
+     "id": "z29hYlagOYM",
+     "type": "video",
+     "title": "Modern Robotics, Chapter 2.1:  Degrees of Freedom of a Rigid Body",
+     "channel": "Northwestern Robotics"
+    },
+    "Rigid-Body Transforms in 2D": {
+     "id": "vlb3P7arbkU",
+     "type": "video",
+     "title": "Modern Robotics, Chapter 3.3.1:  Homogeneous Transformation Matrices",
+     "channel": "Northwestern Robotics"
+    },
+    "Forward Kinematics of a Planar Arm": {
+     "id": "cKHsil0V6Qk",
+     "type": "video",
+     "title": "Modern Robotics, Chapter 4:  Forward Kinematics Example",
+     "channel": "Northwestern Robotics"
+    },
+    "Inverse Kinematics": {
+     "id": "VhUA0jf7tI8",
+     "type": "video",
+     "title": "Modern Robotics, Chapter 6.2:  Numerical Inverse Kinematics (Part 1 of 2)",
+     "channel": "Northwestern Robotics"
+    },
+    "Differential Drive and Odometry": {
+     "id": "fPHVhlRFFCk",
+     "type": "video",
+     "title": "Modern Robotics, Chapter 13.3.1:  Modeling of Nonholonomic Wheeled Mobile Robots",
+     "channel": "Northwestern Robotics"
+    }
+   }
+  },
+  "rob-control": {
+   "topics": {
+    "Open-Loop and Closed-Loop Control": {
+     "id": "mGuDXlZEoSc",
+     "type": "video",
+     "title": "Modern Robotics, Chapter 11.1:  Control System Overview",
+     "channel": "Northwestern Robotics"
+    },
+    "PID Control": {
+     "id": "wkfEZmsQqiA",
+     "type": "video",
+     "title": "What Is PID Control? | Understanding PID Control, Part 1",
+     "channel": "MATLAB"
+    },
+    "Dynamics: Mass, Damping and Pendulums": {
+     "id": "4zOGHJWuxlg",
+     "type": "video",
+     "title": "Modern Robotics, Chapter 11.2.2.2:  Second-Order Error Dynamics",
+     "channel": "Northwestern Robotics"
+    },
+    "Trajectory Generation": {
+     "id": "1JRMqfEm79c",
+     "type": "video",
+     "title": "Modern Robotics, Chapters 9.1 and 9.2:  Point-to-Point Trajectories (Part 1 of 2)",
+     "channel": "Northwestern Robotics"
+    },
+    "Stability and Real-World Issues": {
+     "id": "NVLXCwc8HzM",
+     "type": "video",
+     "title": "Anti-windup for PID control | Understanding PID Control, Part 2",
+     "channel": "MATLAB"
+    }
+   }
+  },
+  "rob-estimation": {
+   "topics": {
+    "Sensors and Noise": {
+     "id": "rjpbE-X23wc",
+     "type": "video",
+     "title": "MSR Course - 05 Motion and Sensor Models (Stachniss)",
+     "channel": "Cyrill Stachniss"
+    },
+    "Bayes Filters on a Grid": {
+     "id": "oUq0a8jHSQg",
+     "type": "video",
+     "title": "Bayes Filter - 5 Minutes with Cyrill",
+     "channel": "Cyrill Stachniss"
+    },
+    "Kalman Filters": {
+     "id": "o_HW6GnLqvg",
+     "type": "video",
+     "title": "Kalman Filter - 5 Minutes with Cyrill",
+     "channel": "Cyrill Stachniss"
+    },
+    "Particle Filters and Monte Carlo Localisation": {
+     "id": "MsYlueVDLI0",
+     "type": "video",
+     "title": "Particle Filter and Monte Carlo Localization (Cyrill Stachniss)",
+     "channel": "Cyrill Stachniss"
+    },
+    "Occupancy Grids and SLAM": {
+     "id": "8ckhPViqneg",
+     "type": "video",
+     "title": "Occupancy Grid - 5 Minutes with Cyrill",
+     "channel": "Cyrill Stachniss"
+    }
+   }
+  },
+  "rob-planning": {
+   "topics": {
+    "Configuration Space and Obstacles": {
+     "id": "s2qrMwqm4D0",
+     "type": "video",
+     "title": "Modern Robotics, Chapter 10.2:  C-Space Obstacles",
+     "channel": "Northwestern Robotics"
+    },
+    "Graph and Sampling-Based Planners": {
+     "id": "rKe6HO8LDu0",
+     "type": "video",
+     "title": "Modern Robotics, Chapter 10.5:  Sampling Methods for Motion Planning (Part 1 of 2)",
+     "channel": "Northwestern Robotics"
+    },
+    "Path Following with Pure Pursuit": {
+     "id": "zMdoLO4kRKg",
+     "type": "video",
+     "title": "Vehicle Path Tracking Using Pure Pursuit Controller",
+     "channel": "MATLAB"
+    },
+    "Behaviour Architectures and ROS 2": {
+     "id": "KeShMInMjro",
+     "type": "video",
+     "title": "5 minute Behavior Tree tutorial",
+     "channel": "Petter Ögren"
+    },
+    "Robots in the World: Safety and Ethics": {
+     "id": "7PKx3kS7f4A",
+     "type": "video",
+     "title": "Why Asimov's Laws of Robotics Don't Work - Computerphile",
+     "channel": "Computerphile"
     }
    }
   }

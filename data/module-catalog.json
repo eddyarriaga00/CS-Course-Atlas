@@ -57,7 +57,8 @@
   "assembly",
   "information-retrieval",
   "formal-methods",
-  "quantum-computing"
+  "quantum-computing",
+  "robotics"
  ],
  "sequence": [
   "python-first-programs",
@@ -318,7 +319,11 @@
   "qc-qubits",
   "qc-entanglement",
   "qc-algorithms",
-  "qc-reality"
+  "qc-reality",
+  "rob-kinematics",
+  "rob-control",
+  "rob-estimation",
+  "rob-planning"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -579,7 +584,11 @@
   "qc-qubits": "quantum-computing",
   "qc-entanglement": "quantum-computing",
   "qc-algorithms": "quantum-computing",
-  "qc-reality": "quantum-computing"
+  "qc-reality": "quantum-computing",
+  "rob-kinematics": "robotics",
+  "rob-control": "robotics",
+  "rob-estimation": "robotics",
+  "rob-planning": "robotics"
  },
  "modules": [
   {
@@ -4978,6 +4987,74 @@
    "es": {
     "title": "La computación cuántica en la práctica",
     "description": "Lo que hace falta para ejecutar algoritmos cuánticos en máquinas reales y ruidosas, y lo que cambiarán y no cambiarán, simulado en Python con la biblioteca estándar: matrices de densidad y canales de Kraus (inversión de bit, inversión de fase, despolarizante, amortiguamiento de amplitud), decoherencia T1 y T2 y fidelidad, el código de inversión de bit de 3 qubits con medición del síndrome y su tasa de error lógica, Monte Carlo con marco de errores y la regla de escalamiento del código de superficie, plataformas de hardware y límites de la era NISQ con cifras fechadas con cautela y una simulación de GHZ ruidoso, VQE con la regla de desplazamiento de parámetros y QAOA para MaxCut, y una mirada honesta a la criptografía y la migración poscuántica, Grover contra AES, BQP frente a NP y las afirmaciones de ventaja cuántica."
+   }
+  },
+  {
+   "id": "rob-kinematics",
+   "title": "Robot Motion and Kinematics",
+   "description": "How a robot's joints and wheels map to where it is and what it touches: the sense-plan-act loop, degrees of freedom with Grubler's formula and the configuration space of an arm, rigid-body transforms with 2D rotation and homogeneous matrices between world, robot and sensor frames, forward kinematics of planar arms as a chain of transforms, inverse kinematics solved analytically for two links and numerically with the Jacobian, and differential-drive kinematics with encoder odometry and its drift, all simulated in live canvas pages.",
+   "difficulty": "advanced",
+   "topics": [
+    "Robots, Degrees of Freedom and Configuration Space",
+    "Rigid-Body Transforms in 2D",
+    "Forward Kinematics of a Planar Arm",
+    "Inverse Kinematics",
+    "Differential Drive and Odometry"
+   ],
+   "es": {
+    "title": "Movimiento y cinemática de robots",
+    "description": "Cómo las articulaciones y ruedas de un robot se traducen en dónde está y qué toca: el ciclo percibir-planificar-actuar, los grados de libertad con la fórmula de Grübler y el espacio de configuraciones de un brazo, las transformaciones de cuerpo rígido con matrices de rotación y homogéneas en 2D entre los marcos del mundo, del robot y del sensor, la cinemática directa de brazos planos como cadena de transformaciones, la cinemática inversa resuelta analíticamente para dos eslabones y numéricamente con el jacobiano, y la cinemática diferencial con odometría por encoders y su deriva, todo simulado en páginas con canvas en vivo."
+   }
+  },
+  {
+   "id": "rob-control",
+   "title": "Feedback Control",
+   "description": "How a robot makes its motors do what the planner asked: open-loop versus closed-loop control on a motor with the wrong model and a load, PID control tuned term by term on a cart with overshoot, settling time and steady-state error measured, dynamics basics with a mass-spring-damper and a pendulum integrated by RK4, trajectory generation with cubic and quintic polynomials and trapezoidal velocity profiles, and the real-world problems that break textbook controllers: actuator saturation and integral windup, slow sampling and sensor delay, all simulated with fixed time steps in live canvas pages.",
+   "difficulty": "advanced",
+   "topics": [
+    "Open-Loop and Closed-Loop Control",
+    "PID Control",
+    "Dynamics: Mass, Damping and Pendulums",
+    "Trajectory Generation",
+    "Stability and Real-World Issues"
+   ],
+   "es": {
+    "title": "Control por realimentación",
+    "description": "Cómo consigue un robot que sus motores hagan lo que pidió el planificador: control en lazo abierto frente a lazo cerrado en un motor con un modelo equivocado y una carga, control PID ajustado término a término en un carrito midiendo sobreimpulso, tiempo de establecimiento y error en estado estacionario, fundamentos de dinámica con un sistema masa-resorte-amortiguador y un péndulo integrados con RK4, generación de trayectorias con polinomios cúbicos y quínticos y perfiles de velocidad trapezoidales, y los problemas reales que rompen a los controladores de libro: saturación del actuador y acumulación integral (windup), muestreo lento y retardo del sensor, todo simulado con pasos de tiempo fijos en páginas con canvas en vivo."
+   }
+  },
+  {
+   "id": "rob-estimation",
+   "title": "Sensors and State Estimation",
+   "description": "How a robot works out where it is from noisy sensors and imperfect motion: encoder quantisation, gyro bias and lidar range noise against a map, the Bayes filter on a 1D grid world with motion blur and door measurements, Kalman filters from a 1D rail robot to a 2D constant-velocity tracker, particle filters with systematic resampling, Monte Carlo localisation with a lidar and the kidnapped-robot problem, and occupancy-grid mapping with log-odds updates that shows why mapping and localisation must be solved together (SLAM), all with seeded noise in live canvas pages.",
+   "difficulty": "advanced",
+   "topics": [
+    "Sensors and Noise",
+    "Bayes Filters on a Grid",
+    "Kalman Filters",
+    "Particle Filters and Monte Carlo Localisation",
+    "Occupancy Grids and SLAM"
+   ],
+   "es": {
+    "title": "Sensores y estimación de estado",
+    "description": "Cómo deduce un robot dónde está a partir de sensores ruidosos y de un movimiento imperfecto: cuantización de encoders, sesgo del giroscopio y ruido de rango del lidar contra un mapa, el filtro de Bayes en un mundo de cuadrícula 1D con difuminado por movimiento y mediciones de puertas, filtros de Kalman desde un robot sobre un riel en 1D hasta un rastreador 2D de velocidad constante, filtros de partículas con remuestreo sistemático, localización Monte Carlo con lidar y el problema del robot secuestrado, y mapeo con cuadrículas de ocupación y actualizaciones en log-odds que muestra por qué el mapeo y la localización deben resolverse juntos (SLAM), todo con ruido de semilla fija en páginas con canvas en vivo."
+   }
+  },
+  {
+   "id": "rob-planning",
+   "title": "Planning and Autonomy",
+   "description": "How a robot decides where to go and what to do, and how it does so safely: configuration space for a disc robot by inflating obstacles, A* with terrain costs on an occupancy grid, sampling-based planners (a probabilistic roadmap and an RRT with seeded sampling, steering and shortcutting), pure-pursuit path following with the lookahead trade-off, finite-state missions and behaviour trees publishing on ROS 2-style topics, and robots among people: speed and separation monitoring, watchdogs, human-robot interaction, ethics and a cautious look at the state of the art, all simulated in live canvas pages.",
+   "difficulty": "advanced",
+   "topics": [
+    "Configuration Space and Obstacles",
+    "Graph and Sampling-Based Planners",
+    "Path Following with Pure Pursuit",
+    "Behaviour Architectures and ROS 2",
+    "Robots in the World: Safety and Ethics"
+   ],
+   "es": {
+    "title": "Planificación y autonomía",
+    "description": "Cómo decide un robot adónde ir y qué hacer, y cómo lo hace de forma segura: espacio de configuraciones para un robot circular inflando los obstáculos, A* con costos de terreno sobre una cuadrícula de ocupación, planificadores basados en muestreo (un mapa de rutas probabilístico y un RRT con muestreo de semilla fija, avance limitado y atajos), seguimiento de caminos con persecución pura y el compromiso de la distancia de anticipación, misiones como máquinas de estados y árboles de comportamiento que publican en tópicos al estilo de ROS 2, y robots entre personas: monitoreo de velocidad y separación, watchdogs, interacción humano-robot, ética y una mirada prudente al estado del arte, todo simulado en páginas con canvas en vivo."
    }
   }
  ]

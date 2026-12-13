@@ -89,7 +89,8 @@ const CATEGORY_ROUTE_MAP = {
     'multiplayer-games': '/multiplayer-games',
     'information-retrieval': '/information-retrieval',
     'formal-methods': '/formal-methods',
-    'quantum-computing': '/quantum-computing'
+    'quantum-computing': '/quantum-computing',
+    'robotics': '/robotics'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -150,7 +151,8 @@ const CATEGORY_LABEL_MAP = {
     'multiplayer-games': 'Multiplayer Game Networking',
     'information-retrieval': 'Information Retrieval & Search Engines',
     'formal-methods': 'Formal Methods & Verification',
-    'quantum-computing': 'Quantum Computing'
+    'quantum-computing': 'Quantum Computing',
+    'robotics': 'Robotics'
 };
 
 const ROUTE_PAGES = [
@@ -693,6 +695,15 @@ const ROUTE_PAGES = [
         heading: 'Quantum Computing',
         lead: 'What quantum computers can and cannot do: qubits, entanglement, Grover and Shor on a simulator you build yourself, then noise, error correction and an honest look at today\'s hardware.',
         moduleCategory: 'quantum-computing'
+    },
+    {
+        route: '/robotics',
+        filename: 'robotics.html',
+        title: 'Robotics | CS Course Atlas',
+        description: 'Learn robotics with live simulations you can watch in the browser: degrees of freedom and configuration space, 2D rotation and homogeneous transforms, forward and inverse kinematics with the Jacobian, differential-drive odometry, open and closed-loop control, PID tuning, dynamics, cubic, quintic and trapezoidal trajectories, integral windup and sensor delay, sensor noise, Bayes filters, Kalman filters, particle filters and Monte Carlo localisation, occupancy grids and SLAM, configuration-space planning with A*, PRM and RRT, pure pursuit, behaviour trees, ROS 2 concepts, and robot safety and ethics.',
+        heading: 'Robotics',
+        lead: 'Make machines move, sense and decide: kinematics and feedback control, Kalman and particle filters, mapping, motion planning and behaviour, all simulated in live canvas pages.',
+        moduleCategory: 'robotics'
     },
     {
         route: '/flashcards',

@@ -34686,5 +34686,621 @@
     ]
    ]
   }
+ ],
+ "rob-kinematics": [
+  {
+   "id": "rob-transform-point",
+   "lang": "js",
+   "title": {
+    "en": "Transform a point to the world frame",
+    "es": "Transformar un punto al marco del mundo"
+   },
+   "prompt": {
+    "en": "A robot is at pose `(x, y, theta)` in the world (theta in radians). Write `toWorld(x, y, theta, px, py)` that takes a point `(px, py)` given in the robot's own frame and returns its world coordinates `[X, Y]`, each rounded to 3 decimals (`Math.round(v * 1000) / 1000`). Rotate the point by theta, then add the robot position.",
+    "es": "Un robot está en la pose `(x, y, theta)` en el mundo (theta en radianes). Escribe `toWorld(x, y, theta, px, py)` que reciba un punto `(px, py)` dado en el marco propio del robot y devuelva sus coordenadas en el mundo `[X, Y]`, cada una redondeada a 3 decimales (`Math.round(v * 1000) / 1000`). Rota el punto por theta y luego suma la posición del robot."
+   },
+   "starter": "function toWorld(x, y, theta, px, py) {\n  // TODO: rotate (px, py) by theta first\n  const r3 = (v) => Math.round(v * 1000) / 1000;\n  return [r3(x + px), r3(y + py)];\n}\n",
+   "solution": "function toWorld(x, y, theta, px, py) {\n  const c = Math.cos(theta), s = Math.sin(theta);\n  const r3 = (v) => Math.round(v * 1000) / 1000;\n  return [r3(x + c * px - s * py), r3(y + s * px + c * py)];\n}\n",
+   "hint": {
+    "en": "With R = [[cos, -sin], [sin, cos]], the world point is R [px, py] + [x, y]: X = x + cos(theta) px - sin(theta) py and Y = y + sin(theta) px + cos(theta) py.",
+    "es": "Con R = [[cos, -sen], [sen, cos]], el punto en el mundo es R [px, py] + [x, y]: X = x + cos(theta) px - sen(theta) py e Y = y + sen(theta) px + cos(theta) py."
+   },
+   "tests": [
+    [
+     "toWorld(0, 0, 0, 1, 2)",
+     "[1,2]"
+    ],
+    [
+     "toWorld(2, 1, Math.PI / 2, 1, 0.5)",
+     "[1.5,2]"
+    ],
+    [
+     "toWorld(1, 1, Math.PI, 1, 1)",
+     "[0,0]"
+    ],
+    [
+     "toWorld(2, 1, Math.PI / 6, 1.479, 0.96)",
+     "[2.801,2.571]"
+    ],
+    [
+     "toWorld(-1, 3, -Math.PI / 4, 2, 0)",
+     "[0.414,1.586]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-fk2",
+   "lang": "js",
+   "title": {
+    "en": "Forward kinematics of a 2-link arm",
+    "es": "Cinemática directa de un brazo de 2 eslabones"
+   },
+   "prompt": {
+    "en": "Write `fk2(l1, l2, t1, t2)` for a planar arm with its base at the origin: link 1 has length `l1` at angle `t1`, and joint 2 adds `t2` relative to link 1 (radians). Return the tip position `[x, y]`, each value rounded to 3 decimals.",
+    "es": "Escribe `fk2(l1, l2, t1, t2)` para un brazo plano con la base en el origen: el eslabón 1 mide `l1` y forma el ángulo `t1`, y la articulación 2 agrega `t2` respecto al eslabón 1 (radianes). Devuelve la posición de la punta `[x, y]`, cada valor redondeado a 3 decimales."
+   },
+   "starter": "function fk2(l1, l2, t1, t2) {\n  const r3 = (v) => Math.round(v * 1000) / 1000;\n  return [r3(l1 * Math.cos(t1) + l2 * Math.cos(t2)), r3(l1 * Math.sin(t1) + l2 * Math.sin(t2))];\n}\n",
+   "solution": "function fk2(l1, l2, t1, t2) {\n  const r3 = (v) => Math.round(v * 1000) / 1000;\n  const x = l1 * Math.cos(t1) + l2 * Math.cos(t1 + t2);\n  const y = l1 * Math.sin(t1) + l2 * Math.sin(t1 + t2);\n  return [r3(x), r3(y)];\n}\n",
+   "hint": {
+    "en": "Link 2 points along the cumulative angle t1 + t2, not t2: joint 2 is measured from link 1, which has already turned by t1.",
+    "es": "El eslabón 2 apunta según el ángulo acumulado t1 + t2, no t2: la articulación 2 se mide desde el eslabón 1, que ya giró t1."
+   },
+   "tests": [
+    [
+     "fk2(1, 0.8, 0, 0)",
+     "[1.8,0]"
+    ],
+    [
+     "fk2(1, 0.8, 0, Math.PI / 2)",
+     "[1,0.8]"
+    ],
+    [
+     "fk2(1, 0.8, Math.PI / 2, -Math.PI / 2)",
+     "[0.8,1]"
+    ],
+    [
+     "fk2(0.35, 0.25, 0.2147, 0.9093)",
+     "[0.45,0.3]"
+    ],
+    [
+     "fk2(2, 1, Math.PI / 3, Math.PI / 3)",
+     "[0.5,2.598]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-ik2",
+   "lang": "js",
+   "title": {
+    "en": "Analytic IK, elbow-down",
+    "es": "Cinemática inversa analítica, codo abajo"
+   },
+   "prompt": {
+    "en": "Write `ik2(l1, l2, x, y)` returning joint angles `[t1, t2]` (radians, rounded to 4 decimals) that put the tip of a 2-link arm at `(x, y)`, choosing the elbow-down solution `t2 >= 0`. Use `c2 = (x^2 + y^2 - l1^2 - l2^2) / (2 l1 l2)`, `t2 = acos(c2)`, `t1 = atan2(y, x) - atan2(l2 sin t2, l1 + l2 cos t2)`. Return `null` when the target is unreachable (`c2` outside [-1, 1]).",
+    "es": "Escribe `ik2(l1, l2, x, y)` que devuelva los ángulos `[t1, t2]` (radianes, redondeados a 4 decimales) que ponen la punta de un brazo de 2 eslabones en `(x, y)`, eligiendo la solución codo abajo `t2 >= 0`. Usa `c2 = (x^2 + y^2 - l1^2 - l2^2) / (2 l1 l2)`, `t2 = acos(c2)`, `t1 = atan2(y, x) - atan2(l2 sen t2, l1 + l2 cos t2)`. Devuelve `null` cuando el objetivo es inalcanzable (`c2` fuera de [-1, 1])."
+   },
+   "starter": "function ik2(l1, l2, x, y) {\n  const c2 = (x * x + y * y - l1 * l1 - l2 * l2) / (2 * l1 * l2);\n  const t2 = Math.acos(c2);\n  const r4 = (v) => Math.round(v * 10000) / 10000;\n  return [r4(Math.atan2(y, x)), r4(t2)];\n}\n",
+   "solution": "function ik2(l1, l2, x, y) {\n  const c2 = (x * x + y * y - l1 * l1 - l2 * l2) / (2 * l1 * l2);\n  if (c2 < -1 || c2 > 1) return null;\n  const t2 = Math.acos(c2);\n  const t1 = Math.atan2(y, x) - Math.atan2(l2 * Math.sin(t2), l1 + l2 * Math.cos(t2));\n  const r4 = (v) => Math.round(v * 10000) / 10000;\n  return [r4(t1), r4(t2)];\n}\n",
+   "hint": {
+    "en": "atan2(y, x) is the direction to the target; the elbow bends the tip away from that line by atan2(l2 sin t2, l1 + l2 cos t2), so subtract it. Check reachability before calling acos.",
+    "es": "atan2(y, x) es la dirección hacia el objetivo; el codo desvía la punta de esa recta en atan2(l2 sen t2, l1 + l2 cos t2), así que hay que restarlo. Comprueba que sea alcanzable antes de llamar a acos."
+   },
+   "tests": [
+    [
+     "ik2(1, 0.8, 1.0, 0.8)",
+     "[0,1.5708]"
+    ],
+    [
+     "ik2(1, 0.8, 1.2, 0.6)",
+     "[-0.1715,1.4706]"
+    ],
+    [
+     "ik2(1, 0.8, 0.3, 1.5)",
+     "[0.8838,1.118]"
+    ],
+    [
+     "ik2(1, 0.8, 2.0, 0.5)",
+     "null"
+    ],
+    [
+     "ik2(1, 1, 0, 1)",
+     "[0.5236,2.0944]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-odometry-step",
+   "lang": "js",
+   "title": {
+    "en": "One odometry step",
+    "es": "Un paso de odometría"
+   },
+   "prompt": {
+    "en": "Write `odomStep(x, y, th, dl, dr, L)` that updates a differential-drive pose from the distances `dl` and `dr` travelled by the left and right wheels since the last step (track width `L`). Use `ds = (dl + dr) / 2`, `dth = (dr - dl) / L` and the midpoint heading `th + dth / 2` for the position update. Return `[x, y, th]`, each rounded to 4 decimals.",
+    "es": "Escribe `odomStep(x, y, th, dl, dr, L)` que actualice la pose de un robot diferencial a partir de las distancias `dl` y `dr` recorridas por las ruedas izquierda y derecha desde el último paso (separación entre ruedas `L`). Usa `ds = (dl + dr) / 2`, `dth = (dr - dl) / L` y la orientación del punto medio `th + dth / 2` para actualizar la posición. Devuelve `[x, y, th]`, cada valor redondeado a 4 decimales."
+   },
+   "starter": "function odomStep(x, y, th, dl, dr, L) {\n  const r4 = (v) => Math.round(v * 10000) / 10000;\n  const ds = (dl + dr) / 2;\n  return [r4(x + ds * Math.cos(th)), r4(y + ds * Math.sin(th)), r4(th)];\n}\n",
+   "solution": "function odomStep(x, y, th, dl, dr, L) {\n  const r4 = (v) => Math.round(v * 10000) / 10000;\n  const ds = (dl + dr) / 2, dth = (dr - dl) / L;\n  const mid = th + dth / 2;\n  return [r4(x + ds * Math.cos(mid)), r4(y + ds * Math.sin(mid)), r4(th + dth)];\n}\n",
+   "hint": {
+    "en": "The heading changes by (dr - dl) / L during the step. Using the heading halfway through the step for the cos and sin is far more accurate than using the old heading.",
+    "es": "La orientación cambia (dr - dl) / L durante el paso. Usar la orientación de la mitad del paso para el coseno y el seno es mucho más preciso que usar la orientación anterior."
+   },
+   "tests": [
+    [
+     "odomStep(0, 0, 0, 0.1, 0.1, 0.3)",
+     "[0.1,0,0]"
+    ],
+    [
+     "odomStep(0, 0, 0, -0.1, 0.1, 0.3)",
+     "[0,0,0.6667]"
+    ],
+    [
+     "odomStep(1, 2, Math.PI / 2, 0.2, 0.25, 0.3)",
+     "[0.9813,2.2242,1.7375]"
+    ],
+    [
+     "odomStep(0.5, -0.5, 1, 0.05, 0.02, 0.25)",
+     "[0.5206,-0.4717,0.88]"
+    ]
+   ]
+  }
+ ],
+ "rob-control": [
+  {
+   "id": "rob-pid-step",
+   "lang": "js",
+   "title": {
+    "en": "One PID update",
+    "es": "Una actualización de PID"
+   },
+   "prompt": {
+    "en": "Write `pidStep(kp, ki, kd, dt, integral, prevError, error)` for one tick of a discrete PID controller. First update the integral (`integral + error * dt`), compute the derivative `(error - prevError) / dt`, then return `[u, newIntegral]` where `u = kp * error + ki * newIntegral + kd * derivative`. Round both to 4 decimals.",
+    "es": "Escribe `pidStep(kp, ki, kd, dt, integral, prevError, error)` para un ciclo de un controlador PID discreto. Primero actualiza la integral (`integral + error * dt`), calcula la derivada `(error - prevError) / dt` y devuelve `[u, nuevaIntegral]` con `u = kp * error + ki * nuevaIntegral + kd * derivada`. Redondea ambos a 4 decimales."
+   },
+   "starter": "function pidStep(kp, ki, kd, dt, integral, prevError, error) {\n  const r4 = (v) => Math.round(v * 10000) / 10000;\n  const newIntegral = integral + error;\n  const u = kp * error + ki * newIntegral + kd * (error - prevError);\n  return [r4(u), r4(newIntegral)];\n}\n",
+   "solution": "function pidStep(kp, ki, kd, dt, integral, prevError, error) {\n  const r4 = (v) => Math.round(v * 10000) / 10000;\n  const newIntegral = integral + error * dt;\n  const derivative = (error - prevError) / dt;\n  const u = kp * error + ki * newIntegral + kd * derivative;\n  return [r4(u), r4(newIntegral)];\n}\n",
+   "hint": {
+    "en": "Both the integral and the derivative involve the time step: the integral adds error * dt, the derivative divides the change in error by dt.",
+    "es": "Tanto la integral como la derivada dependen del paso de tiempo: la integral suma error * dt y la derivada divide el cambio del error entre dt."
+   },
+   "tests": [
+    [
+     "pidStep(20, 0, 0, 0.01, 0, 1, 1)",
+     "[20,0.01]"
+    ],
+    [
+     "pidStep(20, 15, 6, 0.01, 0, 1, 0.98)",
+     "[7.747,0.0098]"
+    ],
+    [
+     "pidStep(2, 1, 0.5, 0.1, 0.4, 0.3, 0.25)",
+     "[0.675,0.425]"
+    ],
+    [
+     "pidStep(1, 10, 0, 0.002, -0.05, 0, -0.2)",
+     "[-0.704,-0.0504]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-pid-antiwindup",
+   "lang": "js",
+   "title": {
+    "en": "PID with a clamped integrator",
+    "es": "PID con integrador limitado"
+   },
+   "prompt": {
+    "en": "Write `pidClamped(kp, ki, dt, integral, error, umax)` for a PI controller with an actuator limit `|u| <= umax`. Compute the candidate integral `integral + error * dt` and the raw output `kp * error + ki * candidate`. If `|raw| <= umax`, accept both. Otherwise clamp the output to `+umax` or `-umax` and KEEP the old integral (anti-windup by conditional integration). Return `[u, integral]` rounded to 4 decimals.",
+    "es": "Escribe `pidClamped(kp, ki, dt, integral, error, umax)` para un controlador PI con un límite del actuador `|u| <= umax`. Calcula la integral candidata `integral + error * dt` y la salida cruda `kp * error + ki * candidata`. Si `|cruda| <= umax`, acepta ambas. Si no, limita la salida a `+umax` o `-umax` y CONSERVA la integral anterior (anti-windup por integración condicional). Devuelve `[u, integral]` redondeados a 4 decimales."
+   },
+   "starter": "function pidClamped(kp, ki, dt, integral, error, umax) {\n  const r4 = (v) => Math.round(v * 10000) / 10000;\n  const next = integral + error * dt;\n  const u = Math.max(-umax, Math.min(umax, kp * error + ki * next));\n  return [r4(u), r4(next)];\n}\n",
+   "solution": "function pidClamped(kp, ki, dt, integral, error, umax) {\n  const r4 = (v) => Math.round(v * 10000) / 10000;\n  const next = integral + error * dt;\n  const raw = kp * error + ki * next;\n  if (Math.abs(raw) <= umax) return [r4(raw), r4(next)];\n  return [r4(Math.sign(raw) * umax), r4(integral)];\n}\n",
+   "hint": {
+    "en": "Clamping only the output is not enough: the starter still lets the integral grow while saturated. Decide first whether the raw output fits, then decide whether to keep the new integral.",
+    "es": "Limitar solo la salida no basta: el código inicial sigue dejando crecer la integral mientras está saturado. Decide primero si la salida cruda cabe y luego si conservas la nueva integral."
+   },
+   "tests": [
+    [
+     "pidClamped(6, 4, 0.01, 0, 0.1, 2)",
+     "[0.604,0.001]"
+    ],
+    [
+     "pidClamped(6, 4, 0.01, 0.5, 1, 2)",
+     "[2,0.5]"
+    ],
+    [
+     "pidClamped(6, 4, 0.01, -0.2, -0.5, 2)",
+     "[-2,-0.2]"
+    ],
+    [
+     "pidClamped(1, 2, 0.1, 0.3, 0.2, 5)",
+     "[0.84,0.32]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-quintic",
+   "lang": "js",
+   "title": {
+    "en": "Quintic rest-to-rest coefficients",
+    "es": "Coeficientes quínticos de reposo a reposo"
+   },
+   "prompt": {
+    "en": "Write `quintic(q0, qf, T)` returning the six coefficients `[a0, a1, a2, a3, a4, a5]` of `q(t) = a0 + a1 t + ... + a5 t^5` that goes from `q0` to `qf` in time `T` with zero velocity and zero acceleration at both ends. Round each to 6 decimals.",
+    "es": "Escribe `quintic(q0, qf, T)` que devuelva los seis coeficientes `[a0, a1, a2, a3, a4, a5]` de `q(t) = a0 + a1 t + ... + a5 t^5` que va de `q0` a `qf` en el tiempo `T` con velocidad y aceleración cero en ambos extremos. Redondea cada uno a 6 decimales."
+   },
+   "starter": "function quintic(q0, qf, T) {\n  // this is the CUBIC profile; extend it\n  const D = qf - q0, r6 = (v) => Math.round(v * 1e6) / 1e6;\n  return [q0, 0, 3 * D / (T * T), -2 * D / (T * T * T), 0, 0].map(r6);\n}\n",
+   "solution": "function quintic(q0, qf, T) {\n  const D = qf - q0, r6 = (v) => Math.round(v * 1e6) / 1e6;\n  return [q0, 0, 0, 10 * D / T ** 3, -15 * D / T ** 4, 6 * D / T ** 5].map(r6);\n}\n",
+   "hint": {
+    "en": "Zero velocity and acceleration at t = 0 force a1 = a2 = 0. With D = qf - q0 the remaining three are 10 D / T^3, -15 D / T^4 and 6 D / T^5 (the s(u) = 10 u^3 - 15 u^4 + 6 u^5 shape scaled by D and stretched over T).",
+    "es": "Velocidad y aceleración cero en t = 0 obligan a que a1 = a2 = 0. Con D = qf - q0, los otros tres son 10 D / T^3, -15 D / T^4 y 6 D / T^5 (la forma s(u) = 10 u^3 - 15 u^4 + 6 u^5 escalada por D y estirada en T)."
+   },
+   "tests": [
+    [
+     "quintic(0, 1, 1)",
+     "[0,0,0,10,-15,6]"
+    ],
+    [
+     "quintic(0, 1.2, 2)",
+     "[0,0,0,1.5,-1.125,0.225]"
+    ],
+    [
+     "quintic(0.5, -0.5, 4)",
+     "[0.5,0,0,-0.15625,0.058594,-0.005859]"
+    ],
+    [
+     "quintic(1, 3, 0.5)",
+     "[1,0,0,160,-480,384]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-trapezoid",
+   "lang": "js",
+   "title": {
+    "en": "Trapezoidal velocity profile",
+    "es": "Perfil de velocidad trapezoidal"
+   },
+   "prompt": {
+    "en": "Write `trapVel(D, T, vmax, t)` giving the velocity at time `t` of a trapezoidal move of distance `D > 0` in time `T` that cruises at `vmax` (assume `D / T < vmax <= 2 D / T`). The ramp time is `ta = T - D / vmax` and the acceleration `a = vmax / ta`: speed rises linearly for `t < ta`, stays at `vmax` until `T - ta`, then falls to 0 at `T`. Return 0 outside `[0, T]`. Round to 4 decimals.",
+    "es": "Escribe `trapVel(D, T, vmax, t)` que dé la velocidad en el tiempo `t` de un movimiento trapezoidal de distancia `D > 0` en el tiempo `T` que navega a `vmax` (supón `D / T < vmax <= 2 D / T`). El tiempo de rampa es `ta = T - D / vmax` y la aceleración `a = vmax / ta`: la velocidad sube linealmente para `t < ta`, se queda en `vmax` hasta `T - ta` y luego baja a 0 en `T`. Devuelve 0 fuera de `[0, T]`. Redondea a 4 decimales."
+   },
+   "starter": "function trapVel(D, T, vmax, t) {\n  return vmax;\n}\n",
+   "solution": "function trapVel(D, T, vmax, t) {\n  const r4 = (v) => Math.round(v * 10000) / 10000;\n  if (t <= 0 || t >= T) return 0;\n  const ta = T - D / vmax, a = vmax / ta;\n  if (t < ta) return r4(a * t);\n  if (t <= T - ta) return r4(vmax);\n  return r4(a * (T - t));\n}\n",
+   "hint": {
+    "en": "The area under the velocity curve must be D: vmax * (T - ta) = D gives ta = T - D / vmax. Handle the three phases with if statements.",
+    "es": "El área bajo la curva de velocidad debe ser D: vmax * (T - ta) = D da ta = T - D / vmax. Maneja las tres fases con if."
+   },
+   "tests": [
+    [
+     "trapVel(1.2, 2, 0.8, 0.25)",
+     "0.4"
+    ],
+    [
+     "trapVel(1.2, 2, 0.8, 1)",
+     "0.8"
+    ],
+    [
+     "trapVel(1.2, 2, 0.8, 1.9)",
+     "0.16"
+    ],
+    [
+     "trapVel(1.2, 2, 0.8, 3)",
+     "0"
+    ],
+    [
+     "trapVel(3, 4, 1, 0.5)",
+     "0.5"
+    ]
+   ]
+  }
+ ],
+ "rob-estimation": [
+  {
+   "id": "rob-kalman-1d",
+   "lang": "js",
+   "title": {
+    "en": "One 1D Kalman step",
+    "es": "Un paso de Kalman en 1D"
+   },
+   "prompt": {
+    "en": "Write `kalmanStep(x, P, u, Q, z, R)` for a 1D Kalman filter. Predict: `x = x + u`, `P = P + Q`. Update with the measurement `z` of variance `R`: `K = P / (P + R)`, `x = x + K (z - x)`, `P = (1 - K) P`. Return `[x, P]`, each rounded to 4 decimals.",
+    "es": "Escribe `kalmanStep(x, P, u, Q, z, R)` para un filtro de Kalman 1D. Predice: `x = x + u`, `P = P + Q`. Actualiza con la medición `z` de varianza `R`: `K = P / (P + R)`, `x = x + K (z - x)`, `P = (1 - K) P`. Devuelve `[x, P]`, cada uno redondeado a 4 decimales."
+   },
+   "starter": "function kalmanStep(x, P, u, Q, z, R) {\n  const r4 = (v) => Math.round(v * 10000) / 10000;\n  // averaging is not a Kalman update\n  return [r4((x + u + z) / 2), r4(P)];\n}\n",
+   "solution": "function kalmanStep(x, P, u, Q, z, R) {\n  const r4 = (v) => Math.round(v * 10000) / 10000;\n  x += u; P += Q;\n  const K = P / (P + R);\n  x += K * (z - x);\n  P *= 1 - K;\n  return [r4(x), r4(P)];\n}\n",
+   "hint": {
+    "en": "Do the prediction first: the gain must use the predicted variance P + Q, not the old P. The posterior variance is always smaller than both P + Q and R.",
+    "es": "Haz primero la predicción: la ganancia debe usar la varianza predicha P + Q, no la P anterior. La varianza posterior siempre es menor que P + Q y que R."
+   },
+   "tests": [
+    [
+     "kalmanStep(0, 1, 0, 0, 1, 1)",
+     "[0.5,0.5]"
+    ],
+    [
+     "kalmanStep(0, 0.08, 0.05, 0.01, 0.3, 0.16)",
+     "[0.14,0.0576]"
+    ],
+    [
+     "kalmanStep(5, 0.0078, 0.05, 0.0004, 4.9, 0.16)",
+     "[5.0427,0.0078]"
+    ],
+    [
+     "kalmanStep(2, 4, -1, 1, 0, 0.25)",
+     "[0.0476,0.2381]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-normalize-weights",
+   "lang": "js",
+   "title": {
+    "en": "Normalise particle weights",
+    "es": "Normalizar los pesos de las partículas"
+   },
+   "prompt": {
+    "en": "Write `normalize(weights)` that returns the weights divided by their sum, each rounded to 4 decimals. If every weight is 0 (no particle explains the measurement), return equal weights `1 / n` instead of dividing by zero.",
+    "es": "Escribe `normalize(weights)` que devuelva los pesos divididos entre su suma, cada uno redondeado a 4 decimales. Si todos los pesos son 0 (ninguna partícula explica la medición), devuelve pesos iguales `1 / n` en lugar de dividir entre cero."
+   },
+   "starter": "function normalize(weights) {\n  const r4 = (v) => Math.round(v * 10000) / 10000;\n  return weights.map((w) => r4(w / weights.length));\n}\n",
+   "solution": "function normalize(weights) {\n  const r4 = (v) => Math.round(v * 10000) / 10000;\n  let total = 0;\n  for (const w of weights) total += w;\n  if (total === 0) return weights.map(() => r4(1 / weights.length));\n  return weights.map((w) => r4(w / total));\n}\n",
+   "hint": {
+    "en": "Sum the weights with a loop, then divide each by the sum. Check the zero case before dividing.",
+    "es": "Suma los pesos con un ciclo y luego divide cada uno entre la suma. Revisa el caso cero antes de dividir."
+   },
+   "tests": [
+    [
+     "normalize([1, 1, 2])",
+     "[0.25,0.25,0.5]"
+    ],
+    [
+     "normalize([0.2, 0.05, 0.05, 0.1])",
+     "[0.5,0.125,0.125,0.25]"
+    ],
+    [
+     "normalize([0, 0, 0, 0])",
+     "[0.25,0.25,0.25,0.25]"
+    ],
+    [
+     "normalize([3e-9, 1e-9])",
+     "[0.75,0.25]"
+    ],
+    [
+     "normalize([5])",
+     "[1]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-bayes-sense",
+   "lang": "js",
+   "title": {
+    "en": "Bayes filter correction step",
+    "es": "Paso de corrección del filtro de Bayes"
+   },
+   "prompt": {
+    "en": "Write `sense(belief, isDoor, sawDoor, pHit, pFalse)`. `belief[i]` is the prior probability of cell i and `isDoor[i]` says whether cell i has a door. The detector reports a door with probability `pHit` at a door and `pFalse` at a wall. Multiply each prior by the likelihood of the reading `sawDoor` (true or false), normalise, and return the posterior rounded to 4 decimals.",
+    "es": "Escribe `sense(belief, isDoor, sawDoor, pHit, pFalse)`. `belief[i]` es la probabilidad previa de la celda i e `isDoor[i]` dice si la celda i tiene puerta. El detector reporta puerta con probabilidad `pHit` frente a una puerta y `pFalse` frente a una pared. Multiplica cada previa por la verosimilitud de la lectura `sawDoor` (true o false), normaliza y devuelve la posterior redondeada a 4 decimales."
+   },
+   "starter": "function sense(belief, isDoor, sawDoor, pHit, pFalse) {\n  const r4 = (v) => Math.round(v * 10000) / 10000;\n  const post = belief.map((b, i) => b * (isDoor[i] ? pHit : pFalse));\n  const s = post.reduce((a, b) => a + b, 0);\n  return post.map((p) => r4(p / s));\n}\n",
+   "solution": "function sense(belief, isDoor, sawDoor, pHit, pFalse) {\n  const r4 = (v) => Math.round(v * 10000) / 10000;\n  const post = belief.map((b, i) => {\n    const pDoorReading = isDoor[i] ? pHit : pFalse;\n    return b * (sawDoor ? pDoorReading : 1 - pDoorReading);\n  });\n  let s = 0;\n  for (const p of post) s += p;\n  return post.map((p) => r4(p / s));\n}\n",
+   "hint": {
+    "en": "The likelihood of seeing NO door is 1 - pHit at a door and 1 - pFalse at a wall. The starter only handles sawDoor = true.",
+    "es": "La verosimilitud de NO ver puerta es 1 - pHit frente a una puerta y 1 - pFalse frente a una pared. El código inicial solo maneja sawDoor = true."
+   },
+   "tests": [
+    [
+     "sense([0.25, 0.25, 0.25, 0.25], [true, false, false, true], true, 0.9, 0.1)",
+     "[0.45,0.05,0.05,0.45]"
+    ],
+    [
+     "sense([0.25, 0.25, 0.25, 0.25], [true, false, false, true], false, 0.9, 0.1)",
+     "[0.05,0.45,0.45,0.05]"
+    ],
+    [
+     "sense([0.7, 0.2, 0.1], [false, true, false], true, 0.8, 0.2)",
+     "[0.4375,0.5,0.0625]"
+    ],
+    [
+     "sense([0.5, 0.5], [true, true], false, 0.9, 0.15)",
+     "[0.5,0.5]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-log-odds",
+   "lang": "js",
+   "title": {
+    "en": "Occupancy log-odds update",
+    "es": "Actualización de log-odds de ocupación"
+   },
+   "prompt": {
+    "en": "Write `updateCell(l, events)` for one occupancy-grid cell. Start from log-odds `l`; for each event in the array add `0.85` for `\"hit\"` and `-0.4` for `\"pass\"`, clamping to `[-4, 4]` after every event. Return `[l, p]` where `p = 1 - 1 / (1 + Math.exp(l))` is the occupancy probability; round `l` to 2 decimals and `p` to 3.",
+    "es": "Escribe `updateCell(l, events)` para una celda de una cuadrícula de ocupación. Empieza con los log-odds `l`; por cada evento del arreglo suma `0.85` para `\"hit\"` y `-0.4` para `\"pass\"`, limitando a `[-4, 4]` después de cada evento. Devuelve `[l, p]` donde `p = 1 - 1 / (1 + Math.exp(l))` es la probabilidad de ocupación; redondea `l` a 2 decimales y `p` a 3."
+   },
+   "starter": "function updateCell(l, events) {\n  for (const e of events) l += e === 'hit' ? 0.85 : -0.4;\n  return [Math.round(l * 100) / 100, Math.round(l * 1000) / 1000];\n}\n",
+   "solution": "function updateCell(l, events) {\n  for (const e of events) {\n    l += e === 'hit' ? 0.85 : -0.4;\n    l = Math.max(-4, Math.min(4, l));\n  }\n  const p = 1 - 1 / (1 + Math.exp(l));\n  return [Math.round(l * 100) / 100, Math.round(p * 1000) / 1000];\n}\n",
+   "hint": {
+    "en": "Clamp inside the loop, not only at the end, so a long run of hits cannot push the cell so far that later evidence never changes it. Convert log-odds to probability only at the end.",
+    "es": "Limita dentro del ciclo, no solo al final, para que una racha larga de impactos no lleve la celda tan lejos que la evidencia posterior nunca la cambie. Convierte los log-odds a probabilidad solo al final."
+   },
+   "tests": [
+    [
+     "updateCell(0, [])",
+     "[0,0.5]"
+    ],
+    [
+     "updateCell(0, [\"hit\"])",
+     "[0.85,0.701]"
+    ],
+    [
+     "updateCell(0, [\"pass\", \"pass\", \"pass\", \"hit\"])",
+     "[-0.35,0.413]"
+    ],
+    [
+     "updateCell(0, [\"hit\", \"hit\", \"hit\", \"hit\", \"hit\", \"hit\", \"pass\"])",
+     "[3.6,0.973]"
+    ],
+    [
+     "updateCell(-3.8, [\"pass\", \"pass\"])",
+     "[-4,0.018]"
+    ]
+   ]
+  }
+ ],
+ "rob-planning": [
+  {
+   "id": "rob-rrt-steer",
+   "lang": "js",
+   "title": {
+    "en": "RRT steer step",
+    "es": "Paso de avance de un RRT"
+   },
+   "prompt": {
+    "en": "Write `steer(from, to, step)` for an RRT. `from` and `to` are `[x, y]`. If `to` is within `step` of `from`, return `to`; otherwise return the point exactly `step` away from `from` in the direction of `to`. Round both coordinates to 4 decimals.",
+    "es": "Escribe `steer(from, to, step)` para un RRT. `from` y `to` son `[x, y]`. Si `to` está a una distancia de `from` menor o igual a `step`, devuelve `to`; si no, devuelve el punto que está exactamente a `step` de `from` en la dirección de `to`. Redondea ambas coordenadas a 4 decimales."
+   },
+   "starter": "function steer(from, to, step) {\n  return [from[0] + step, from[1] + step];\n}\n",
+   "solution": "function steer(from, to, step) {\n  const r4 = (v) => Math.round(v * 10000) / 10000;\n  const dx = to[0] - from[0], dy = to[1] - from[1];\n  const d = Math.sqrt(dx * dx + dy * dy);\n  if (d <= step) return [r4(to[0]), r4(to[1])];\n  return [r4(from[0] + dx * step / d), r4(from[1] + dy * step / d)];\n}\n",
+   "hint": {
+    "en": "Compute the distance d with Math.sqrt(dx * dx + dy * dy). The unit direction is (dx / d, dy / d); move step along it.",
+    "es": "Calcula la distancia d con Math.sqrt(dx * dx + dy * dy). La dirección unitaria es (dx / d, dy / d); avanza step a lo largo de ella."
+   },
+   "tests": [
+    [
+     "steer([0, 0], [0.1, 0.2], 0.3)",
+     "[0.1,0.2]"
+    ],
+    [
+     "steer([0, 0], [3, 4], 0.5)",
+     "[0.3,0.4]"
+    ],
+    [
+     "steer([1, 1], [1, -5], 0.3)",
+     "[1,0.7]"
+    ],
+    [
+     "steer([0.4, 0.4], [5.6, 3.6], 0.3)",
+     "[0.6555,0.5572]"
+    ]
+   ]
+  },
+  {
+   "id": "rob-pursuit-curvature",
+   "lang": "js",
+   "title": {
+    "en": "Pure-pursuit curvature",
+    "es": "Curvatura de la persecución pura"
+   },
+   "prompt": {
+    "en": "Write `curvature(x, y, th, tx, ty)`: the robot is at `(x, y)` with heading `th` (radians) and the lookahead point is `(tx, ty)` in the world. Express the point in the robot frame, take its lateral offset `yr` (positive to the left), and return `kappa = 2 * yr / L^2` where `L` is the distance to the point. Round to 4 decimals.",
+    "es": "Escribe `curvature(x, y, th, tx, ty)`: el robot está en `(x, y)` con orientación `th` (radianes) y el punto de anticipación es `(tx, ty)` en el mundo. Expresa el punto en el marco del robot, toma su desplazamiento lateral `yr` (positivo a la izquierda) y devuelve `kappa = 2 * yr / L^2`, donde `L` es la distancia al punto. Redondea a 4 decimales."
+   },
+   "starter": "function curvature(x, y, th, tx, ty) {\n  const dx = tx - x, dy = ty - y;\n  // the world y-offset is not the robot-frame lateral offset\n  return Math.round(2 * dy / (dx * dx + dy * dy) * 10000) / 10000;\n}\n",
+   "solution": "function curvature(x, y, th, tx, ty) {\n  const dx = tx - x, dy = ty - y;\n  const yr = -Math.sin(th) * dx + Math.cos(th) * dy;\n  return Math.round(2 * yr / (dx * dx + dy * dy) * 10000) / 10000;\n}\n",
+   "hint": {
+    "en": "Rotating the world offset (dx, dy) by -th gives the robot-frame point: xr = cos(th) dx + sin(th) dy, yr = -sin(th) dx + cos(th) dy. The distance L is the same in both frames.",
+    "es": "Rotar el desplazamiento (dx, dy) en -th da el punto en el marco del robot: xr = cos(th) dx + sen(th) dy, yr = -sen(th) dx + cos(th) dy. La distancia L es la misma en ambos marcos."
+   },
+   "tests": [
+    [
+     "curvature(0, 0, 0, 1, 0.5)",
+     "0.8"
+    ],
+    [
+     "curvature(0, 0, 0, 1, 0)",
+     "0"
+    ],
+    [
+     "curvature(2, 1, Math.PI / 2, 1.5, 2)",
+     "0.8"
+    ],
+    [
+     "curvature(1, 1, Math.PI, 0, 1.4)",
+     "-0.6897"
+    ]
+   ]
+  },
+  {
+   "id": "rob-edge-clear",
+   "lang": "js",
+   "title": {
+    "en": "Is this edge collision-free?",
+    "es": "¿Esta arista está libre de colisiones?"
+   },
+   "prompt": {
+    "en": "Write `edgeFree(a, b, obstacles)` where `a` and `b` are `[x, y]` and `obstacles` is a list of discs `[cx, cy, r]`. Return `true` if every point of the segment from `a` to `b` is strictly farther than `r` from every disc centre, `false` otherwise. Find the closest point of the segment to each centre (clamp the projection parameter to [0, 1]).",
+    "es": "Escribe `edgeFree(a, b, obstacles)` donde `a` y `b` son `[x, y]` y `obstacles` es una lista de discos `[cx, cy, r]`. Devuelve `true` si todos los puntos del segmento de `a` a `b` están a una distancia estrictamente mayor que `r` de cada centro, y `false` si no. Busca el punto del segmento más cercano a cada centro (limita el parámetro de la proyección a [0, 1])."
+   },
+   "starter": "function edgeFree(a, b, obstacles) {\n  const free = ([x, y]) => obstacles.every(([cx, cy, r]) => (x - cx) ** 2 + (y - cy) ** 2 > r * r);\n  return free(a) && free(b);   // only checks the endpoints!\n}\n",
+   "solution": "function edgeFree(a, b, obstacles) {\n  const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy;\n  return obstacles.every(([cx, cy, r]) => {\n    let t = L2 === 0 ? 0 : ((cx - a[0]) * dx + (cy - a[1]) * dy) / L2;\n    t = Math.max(0, Math.min(1, t));\n    const px = a[0] + t * dx - cx, py = a[1] + t * dy - cy;\n    return px * px + py * py > r * r;\n  });\n}\n",
+   "hint": {
+    "en": "The closest point is a + t (b - a) with t = ((c - a) . (b - a)) / |b - a|^2, clamped to [0, 1]. Compare squared distances to avoid square roots.",
+    "es": "El punto más cercano es a + t (b - a) con t = ((c - a) . (b - a)) / |b - a|^2, limitado a [0, 1]. Compara distancias al cuadrado para evitar raíces."
+   },
+   "tests": [
+    [
+     "edgeFree([0, 0], [4, 0], [[2, 0.5, 0.4]])",
+     "true"
+    ],
+    [
+     "edgeFree([0, 0], [4, 0], [[2, 0.3, 0.4]])",
+     "false"
+    ],
+    [
+     "edgeFree([0, 0], [1, 1], [[3, 3, 1]])",
+     "true"
+    ],
+    [
+     "edgeFree([0, 0], [1, 0], [[1.3, 0, 0.4]])",
+     "false"
+    ],
+    [
+     "edgeFree([0.4, 0.4], [5.6, 3.6], [[1.5, 1.2, 0.6], [3.0, 2.8, 0.7]])",
+     "false"
+    ]
+   ]
+  },
+  {
+   "id": "rob-bt-tick",
+   "lang": "js",
+   "title": {
+    "en": "Tick a behaviour tree",
+    "es": "Evaluar un árbol de comportamiento"
+   },
+   "prompt": {
+    "en": "Write `tick(node, bb)` returning `\"SUCCESS\"`, `\"FAILURE\"` or `\"RUNNING\"`. Nodes are objects: `{ type: \"condition\", key }` succeeds if `bb[key]` is truthy, else fails; `{ type: \"action\", result }` returns `result`; `{ type: \"sequence\", children }` ticks children in order and returns the first status that is not SUCCESS (SUCCESS if all succeed); `{ type: \"fallback\", children }` returns the first status that is not FAILURE (FAILURE if all fail).",
+    "es": "Escribe `tick(node, bb)` que devuelva `\"SUCCESS\"`, `\"FAILURE\"` o `\"RUNNING\"`. Los nodos son objetos: `{ type: \"condition\", key }` tiene éxito si `bb[key]` es verdadero y falla si no; `{ type: \"action\", result }` devuelve `result`; `{ type: \"sequence\", children }` evalúa los hijos en orden y devuelve el primer estado que no sea SUCCESS (SUCCESS si todos tienen éxito); `{ type: \"fallback\", children }` devuelve el primer estado que no sea FAILURE (FAILURE si todos fallan)."
+   },
+   "starter": "function tick(node, bb) {\n  if (node.type === 'condition') return bb[node.key] ? 'SUCCESS' : 'FAILURE';\n  if (node.type === 'action') return node.result;\n  // treats RUNNING like SUCCESS and both composites the same way\n  for (const child of node.children) if (tick(child, bb) === 'FAILURE') return 'FAILURE';\n  return 'SUCCESS';\n}\n",
+   "solution": "function tick(node, bb) {\n  if (node.type === 'condition') return bb[node.key] ? 'SUCCESS' : 'FAILURE';\n  if (node.type === 'action') return node.result;\n  const skip = node.type === 'sequence' ? 'SUCCESS' : 'FAILURE';\n  for (const child of node.children) {\n    const status = tick(child, bb);\n    if (status !== skip) return status;\n  }\n  return skip;\n}\n",
+   "hint": {
+    "en": "A sequence keeps going while children succeed; a fallback keeps going while children fail. In both, RUNNING stops the loop and is returned immediately.",
+    "es": "Una secuencia sigue mientras los hijos tienen éxito; un fallback sigue mientras los hijos fallan. En ambos, RUNNING detiene el ciclo y se devuelve de inmediato."
+   },
+   "tests": [
+    [
+     "tick({ type: \"sequence\", children: [{ type: \"condition\", key: \"low\" }, { type: \"action\", result: \"RUNNING\" }] }, { low: true })",
+     "\"RUNNING\""
+    ],
+    [
+     "tick({ type: \"fallback\", children: [{ type: \"condition\", key: \"low\" }, { type: \"action\", result: \"RUNNING\" }] }, { low: false })",
+     "\"RUNNING\""
+    ],
+    [
+     "tick({ type: \"fallback\", children: [{ type: \"sequence\", children: [{ type: \"condition\", key: \"low\" }, { type: \"action\", result: \"RUNNING\" }] }, { type: \"action\", result: \"SUCCESS\" }] }, { low: false })",
+     "\"SUCCESS\""
+    ],
+    [
+     "tick({ type: \"fallback\", children: [{ type: \"condition\", key: \"a\" }, { type: \"condition\", key: \"b\" }] }, {})",
+     "\"FAILURE\""
+    ],
+    [
+     "tick({ type: \"sequence\", children: [{ type: \"action\", result: \"SUCCESS\" }, { type: \"action\", result: \"FAILURE\" }, { type: \"action\", result: \"RUNNING\" }] }, {})",
+     "\"FAILURE\""
+    ]
+   ]
+  }
  ]
 }
