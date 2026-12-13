@@ -1484,3 +1484,4 @@ a.card:hover, .start-grid .start-card:hover, .hub-card:hover, a.course:hover { b
   .topbar #signin-open { height: 32px; padding: 0 11px; font-size: 13px; }
 }
 @media (max-width: 340px) { .brand-name { display: none; } }
+.chip code { font: 500 .88em var(--font-code); background: none; padding: 0; }
