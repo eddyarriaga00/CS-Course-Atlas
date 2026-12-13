@@ -183,6 +183,21 @@ for (const t of tracks) for (const u of t.units) for (const id of u.modules) {
   modules[id] = { track: t.id, title: { en: m.title, es: m.es.title }, description: { en: m.description, es: m.es.description },
     difficulty: m.difficulty, topics: m.topics, minutes: cur.modules[id]?.minutes || null };
 }
+// Quiz options are authored with the right answer mostly first or second; shuffle each question's options
+// (same permutation for every language, stable across builds) so the answer position carries no hint.
+// Questions whose options refer to each other ("all of the above", "both A and B") or whose explanation
+// names a letter keep their authored order.
+function shuffleQuiz(q, seedKey) {
+  const opts = Object.values(q.options || {});
+  if (!opts.length || opts.some((list) => /\b(all|none) of the above\b|\bboth (a|b)\b|\ba and b\b|\btodas las anteriores\b|\bninguna de las anteriores\b/i.test(list.join(' | '))) ||
+      /\b(option|answer|opción|respuesta) [A-D]\b|\([A-D]\)/.test(JSON.stringify(q.explanation || ''))) return q;
+  let h = 2166136261;
+  for (const ch of seedKey) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  const n = opts[0].length, order = [...Array(n).keys()];
+  for (let i = n - 1; i > 0; i--) { h = (Math.imul(h, 1103515245) + 12345) >>> 0; const j = h % (i + 1); [order[i], order[j]] = [order[j], order[i]]; }
+  const options = Object.fromEntries(Object.entries(q.options).map(([lang, list]) => [lang, order.map((k) => list[k])]));
+  return { ...q, options, correct: order.indexOf(q.correct) };
+}
 // Full lesson content for every module of an available track.
 const full = {};
 for (const id of tracks.filter((t) => t.status === 'available').flatMap((t) => t.units.flatMap((u) => u.modules))) {
@@ -191,7 +206,7 @@ for (const id of tracks.filter((t) => t.status === 'available').flatMap((t) => t
   full[id] = {
     prerequisites: c.prerequisites, whyItMatters: c.whyItMatters, objectives: c.objectives, skillsNeeded: c.skillsNeeded,
     keyTakeaways: c.keyTakeaways, pitfalls: c.pitfalls, practice: c.practice, selfCheck: c.selfCheck,
-    definitions: c.definitions, resources: c.resources, quiz: c.quiz,
+    definitions: c.definitions, resources: c.resources, quiz: (c.quiz || []).map((q, i) => shuffleQuiz(q, `${id}:${i}`)),
     examples: { main: strip(e.main), sets: e.sets.map((s) => ({ topic: s.topic, title: s.title, description: s.description, explanation: s.explanation, ...strip(s) })) }
   };
 }
