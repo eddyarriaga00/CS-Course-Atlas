@@ -100,6 +100,8 @@
   "hash-tables",
   "trees-basics",
   "git-branching-merging",
+  "git-history-undo",
+  "git-collaboration",
   "web-html",
   "web-css",
   "web-javascript",
@@ -341,6 +343,8 @@
  "categoryById": {
   "git-basics-workflow": "git",
   "git-branching-merging": "git",
+  "git-history-undo": "git",
+  "git-collaboration": "git",
   "java-basics": "java",
   "java-memory-jvm": "java",
   "control-flow": "java",
@@ -1323,6 +1327,40 @@
    "es": {
     "title": "Ramas, merge y pull requests en Git",
     "description": "El flujo de trabajo en equipo: una rama por cambio, rebase o merge a propósito, resolver conflictos durante un rebase, ordenar una rama con commits fixup y fusionarla como un pull request limpio."
+   }
+  },
+  {
+   "id": "git-history-undo",
+   "title": "Exploring History and Undoing Mistakes",
+   "description": "Read a project's past like an investigator: filter git log by author, message, file and content, compare any two snapshots with git diff and blame, hunt a regression with git bisect, and repair local history with amend, the three kinds of reset, the reflog and the stash.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Reading History",
+    "Comparing Changes",
+    "Reset and Amend",
+    "Reflog Recovery",
+    "Stashing Work"
+   ],
+   "es": {
+    "title": "Explorar el historial y deshacer errores",
+    "description": "Lee el pasado de un proyecto como un investigador: filtra git log por autor, mensaje, archivo y contenido, compara dos instantáneas cualesquiera con git diff y blame, encuentra una regresión con git bisect y repara el historial local con amend, los tres tipos de reset, el reflog y el stash."
+   }
+  },
+  {
+   "id": "git-collaboration",
+   "title": "Open Source Collaboration and Releases",
+   "description": "The workflow of real open-source projects: fork a repository and keep it in sync with upstream, send a pull request from your fork, backport fixes with cherry-pick, publish versions with annotated tags and semantic versioning, keep secrets and clutter out with .gitignore, and automate checks with Git hooks.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Forks and Upstream Remotes",
+    "Cherry-pick and Backports",
+    "Tags and Releases",
+    "Ignore Rules and Repository Hygiene",
+    "Hooks and Automation"
+   ],
+   "es": {
+    "title": "Colaboración open source y versiones",
+    "description": "El flujo de trabajo de los proyectos open source reales: haz un fork de un repositorio y mantenlo sincronizado con upstream, envía un pull request desde tu fork, lleva correcciones a otras ramas con cherry-pick, publica versiones con etiquetas anotadas y versionado semántico, deja fuera secretos y basura con .gitignore y automatiza revisiones con hooks de Git."
    }
   },
   {

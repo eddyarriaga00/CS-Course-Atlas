@@ -7659,6 +7659,69 @@
     "es": "`git restore README.md` descarta el cambio del archivo; `git restore --staged secret.txt` lo saca del área de preparación pero lo deja en el disco."
    },
    "output": false
+  },
+  {
+   "id": "ignore-build-output",
+   "lang": "bash",
+   "title": {
+    "en": "Ignore build output",
+    "es": "Ignora lo que genera la compilación"
+   },
+   "prompt": {
+    "en": "In `app`, a build left a `build/` folder and a `debug.log` file next to `main.py`. Create a `.gitignore` that ignores the `build/` folder and every `.log` file, then commit `.gitignore` and `main.py` together with the message `Add app and ignore rules`. The build output must not be committed.",
+    "es": "En `app`, una compilación dejó una carpeta `build/` y un archivo `debug.log` junto a `main.py`. Crea un `.gitignore` que ignore la carpeta `build/` y todos los archivos `.log`, y luego haz commit de `.gitignore` y `main.py` juntos con el mensaje `Add app and ignore rules`. Lo generado por la compilación no debe entrar al commit."
+   },
+   "setup": "mkdir app\ncd app\ngit init -q\necho \"print('hi')\" > main.py\nmkdir build\necho 'binary' > build/app.bin\necho 'started' > debug.log\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd app\nprintf 'build/\\n*.log\\n' > .gitignore\ngit add .\ngit commit -q -m \"Add app and ignore rules\"\n",
+   "hint": {
+    "en": "Write two lines into `.gitignore` (`build/` and `*.log`), check with `git status -s` that only `.gitignore` and `main.py` are offered, then `git add .` and commit.",
+    "es": "Escribe dos líneas en `.gitignore` (`build/` y `*.log`), comprueba con `git status -s` que solo aparecen `.gitignore` y `main.py`, y luego `git add .` y commit."
+   },
+   "output": false,
+   "loose": [
+    "app/.gitignore"
+   ]
+  },
+  {
+   "id": "revert-bad-commit",
+   "lang": "bash",
+   "title": {
+    "en": "Revert a published commit",
+    "es": "Revierte un commit publicado"
+   },
+   "prompt": {
+    "en": "The last commit in `site`, `Add broken banner`, was already pushed and breaks the page. Undo it **without rewriting history**: add a new commit that reverses it, keeping Git's default message.",
+    "es": "El último commit de `site`, `Add broken banner`, ya se publicó y rompe la página. Deshazlo **sin reescribir el historial**: agrega un commit nuevo que lo invierta, con el mensaje que Git propone por defecto."
+   },
+   "setup": "mkdir site\ncd site\ngit init -q\necho '<h1>Shop</h1>' > index.html\ngit add index.html\ngit commit -q -m 'Add home page'\necho '<marquee>SALE' >> index.html\ngit commit -q -am 'Add broken banner'\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd site\ngit revert --no-edit HEAD\n",
+   "hint": {
+    "en": "`git revert --no-edit HEAD` creates `Revert \"Add broken banner\"` on top of the history; `git log --oneline` should then show three commits.",
+    "es": "`git revert --no-edit HEAD` crea `Revert \"Add broken banner\"` encima del historial; después `git log --oneline` debería mostrar tres commits."
+   },
+   "output": false
+  },
+  {
+   "id": "restore-old-version",
+   "lang": "bash",
+   "title": {
+    "en": "Bring back an older version of one file",
+    "es": "Recupera una versión anterior de un archivo"
+   },
+   "prompt": {
+    "en": "In `docs`, the last commit rewrote `guide.md` and the team prefers the previous wording. Put `guide.md` back exactly as it was in the commit before the last one (leave other files alone) and commit it with the message `Restore the old guide`.",
+    "es": "En `docs`, el último commit reescribió `guide.md` y el equipo prefiere la redacción anterior. Deja `guide.md` exactamente como estaba en el commit anterior al último (sin tocar otros archivos) y haz commit con el mensaje `Restore the old guide`."
+   },
+   "setup": "mkdir docs\ncd docs\ngit init -q\necho 'Install with pip.' > guide.md\necho 'MIT' > LICENSE\ngit add .\ngit commit -q -m 'Write the guide'\necho 'Installation is performed via the package manager.' > guide.md\necho 'Apache-2.0' > LICENSE\ngit commit -q -am 'Rewrite guide and license'\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd docs\ngit restore --source=HEAD~1 guide.md\ngit commit -q -am \"Restore the old guide\"\n",
+   "hint": {
+    "en": "`git restore --source=HEAD~1 guide.md` copies that one file from the older commit into your working tree. Commit only `guide.md` (`LICENSE` keeps its new text).",
+    "es": "`git restore --source=HEAD~1 guide.md` copia ese único archivo del commit anterior a tu directorio de trabajo. Haz commit solo de `guide.md` (`LICENSE` conserva su texto nuevo)."
+   },
+   "output": false
   }
  ],
  "git-branching-merging": [
@@ -7719,6 +7782,313 @@
    "hint": {
     "en": "`git switch -c experiment`, create and commit the file, then `git switch main`. Run `ls` to see `try.md` disappear: it lives only on the branch.",
     "es": "`git switch -c experiment`, crea el archivo y haz commit, luego `git switch main`. Ejecuta `ls` para ver que `try.md` desaparece: solo vive en la rama."
+   },
+   "output": false
+  },
+  {
+   "id": "rebase-onto-main",
+   "lang": "bash",
+   "title": {
+    "en": "Rebase a feature branch",
+    "es": "Haz rebase de una rama"
+   },
+   "prompt": {
+    "en": "In `app`, `main` got a new commit after you started `feature/login`. Replay your branch's commits on top of the latest `main` with a **rebase** (no merge commit), and stay on `feature/login`.",
+    "es": "En `app`, `main` recibió un commit nuevo después de que empezaste `feature/login`. Vuelve a aplicar los commits de tu rama encima del `main` más reciente con un **rebase** (sin commit de merge) y quédate en `feature/login`."
+   },
+   "setup": "mkdir app\ncd app\ngit init -q\necho 'app' > README.md\ngit add README.md\ngit commit -q -m 'Start app'\ngit switch -q -c feature/login\necho 'form' > login.html\ngit add login.html\ngit commit -q -m 'Add login form'\necho 'check' > login.js\ngit add login.js\ngit commit -q -m 'Validate login'\ngit switch -q main\necho 'MIT' > LICENSE\ngit add LICENSE\ngit commit -q -m 'Add license'\ngit switch -q feature/login\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd app\ngit rebase -q main\n",
+   "hint": {
+    "en": "While on `feature/login`, run `git rebase main`. Afterwards `git log --oneline` shows your two commits on top of `Add license`, in a straight line.",
+    "es": "Estando en `feature/login`, ejecuta `git rebase main`. Después `git log --oneline` muestra tus dos commits encima de `Add license`, en línea recta."
+   },
+   "output": false
+  },
+  {
+   "id": "resolve-conflict",
+   "lang": "bash",
+   "title": {
+    "en": "Resolve a merge conflict",
+    "es": "Resuelve un conflicto de merge"
+   },
+   "prompt": {
+    "en": "In `config`, `git merge dev` stopped with a conflict in `settings.txt`: `main` raised the timeout and `dev` raised the retries. Resolve it so `settings.txt` contains exactly these two lines:\n```\ntimeout = 60\nretries = 3\n```\nThen mark it resolved and finish the merge with Git's default merge message.",
+    "es": "En `config`, `git merge dev` se detuvo con un conflicto en `settings.txt`: `main` subió el timeout y `dev` subió los reintentos. Resuélvelo para que `settings.txt` contenga exactamente estas dos líneas:\n```\ntimeout = 60\nretries = 3\n```\nLuego márcalo como resuelto y termina el merge con el mensaje de merge que Git propone por defecto."
+   },
+   "setup": "mkdir config\ncd config\ngit init -q\nprintf 'timeout = 30\\nretries = 1\\n' > settings.txt\ngit add settings.txt\ngit commit -q -m 'Default settings'\ngit switch -q -c dev\nprintf 'timeout = 30\\nretries = 3\\n' > settings.txt\ngit commit -q -am 'More retries'\ngit switch -q main\nprintf 'timeout = 60\\nretries = 1\\n' > settings.txt\ngit commit -q -am 'Longer timeout'\ngit merge dev > /dev/null\ntrue\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd config\nprintf 'timeout = 60\\nretries = 3\\n' > settings.txt\ngit add settings.txt\ngit commit --no-edit\n",
+   "hint": {
+    "en": "Run `cat settings.txt` to see the markers, overwrite the file with the two final lines, then `git add settings.txt` and `git commit --no-edit`.",
+    "es": "Ejecuta `cat settings.txt` para ver los marcadores, sobrescribe el archivo con las dos líneas finales y luego `git add settings.txt` y `git commit --no-edit`."
+   },
+   "output": false
+  },
+  {
+   "id": "squash-merge-feature",
+   "lang": "bash",
+   "title": {
+    "en": "Squash a branch into one commit",
+    "es": "Integra una rama como un solo commit"
+   },
+   "prompt": {
+    "en": "In `site`, bring all the work from `feature/search` into `main` as **one** new commit with the message `Add search`, using a squash merge. Keep the `feature/search` branch.",
+    "es": "En `site`, trae todo el trabajo de `feature/search` a `main` como **un solo** commit nuevo con el mensaje `Add search`, usando un squash merge. Conserva la rama `feature/search`."
+   },
+   "setup": "mkdir site\ncd site\ngit init -q\necho '<h1>Home</h1>' > index.html\ngit add index.html\ngit commit -q -m 'Home page'\ngit switch -q -c feature/search\necho '<input>' > search.html\ngit add search.html\ngit commit -q -m 'wip'\necho 'find()' > search.js\ngit add search.js\ngit commit -q -m 'more wip'\ngit switch -q main\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd site\ngit merge --squash feature/search\ngit commit -q -m \"Add search\"\n",
+   "hint": {
+    "en": "`git merge --squash feature/search` stages the combined changes without committing; then `git commit -m \"Add search\"`.",
+    "es": "`git merge --squash feature/search` prepara los cambios combinados sin hacer commit; luego `git commit -m \"Add search\"`."
+   },
+   "output": false
+  }
+ ],
+ "git-history-undo": [
+  {
+   "id": "fix-last-message",
+   "lang": "bash",
+   "title": {
+    "en": "Fix the last commit message",
+    "es": "Corrige el mensaje del último commit"
+   },
+   "prompt": {
+    "en": "The last commit in `blog` has a typo in its message: `Add frist post`. Change the message to `Add first post` without creating an extra commit (it has not been pushed).",
+    "es": "El último commit de `blog` tiene un error en el mensaje: `Add frist post`. Cambia el mensaje a `Add first post` sin crear un commit adicional (todavía no se publicó)."
+   },
+   "setup": "mkdir blog\ncd blog\ngit init -q\necho 'Blog' > README.md\ngit add README.md\ngit commit -q -m 'Start blog'\necho 'Hello!' > post1.md\ngit add post1.md\ngit commit -q -m 'Add frist post'\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd blog\ngit commit -q --amend -m \"Add first post\"\n",
+   "hint": {
+    "en": "`git commit --amend -m \"Add first post\"` replaces the last commit with a corrected copy.",
+    "es": "`git commit --amend -m \"Add first post\"` reemplaza el último commit por una copia corregida."
+   },
+   "output": false
+  },
+  {
+   "id": "amend-forgotten-file",
+   "lang": "bash",
+   "title": {
+    "en": "Add a forgotten file to the last commit",
+    "es": "Agrega un archivo olvidado al último commit"
+   },
+   "prompt": {
+    "en": "You committed `Add styles` in `site` but forgot `style.css`, which is still untracked. Put `style.css` into that same commit and keep its message.",
+    "es": "Hiciste el commit `Add styles` en `site` pero olvidaste `style.css`, que sigue sin seguimiento. Mete `style.css` en ese mismo commit y conserva su mensaje."
+   },
+   "setup": "mkdir site\ncd site\ngit init -q\necho '<h1>Hi</h1>' > index.html\ngit add index.html\ngit commit -q -m 'Home page'\necho '<link rel=stylesheet href=style.css>' >> index.html\ngit commit -q -am 'Add styles'\necho 'h1 { color: teal; }' > style.css\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd site\ngit add style.css\ngit commit -q --amend --no-edit\n",
+   "hint": {
+    "en": "Stage the file with `git add style.css`, then `git commit --amend --no-edit`.",
+    "es": "Prepara el archivo con `git add style.css` y luego `git commit --amend --no-edit`."
+   },
+   "output": false
+  },
+  {
+   "id": "squash-last-two",
+   "lang": "bash",
+   "title": {
+    "en": "Combine the last two commits",
+    "es": "Combina los dos últimos commits"
+   },
+   "prompt": {
+    "en": "The last two commits in `notes`, `WIP` and `WIP again`, are really one change. Replace them with a single commit with the message `Add study schedule`, using `git reset --soft`.",
+    "es": "Los dos últimos commits de `notes`, `WIP` y `WIP again`, son en realidad un solo cambio. Reemplázalos por un único commit con el mensaje `Add study schedule`, usando `git reset --soft`."
+   },
+   "setup": "mkdir notes\ncd notes\ngit init -q\necho 'Notes' > README.md\ngit add README.md\ngit commit -q -m 'Start notes'\necho 'Mon: Git' > schedule.txt\ngit add schedule.txt\ngit commit -q -m 'WIP'\necho 'Tue: SQL' >> schedule.txt\ngit commit -q -am 'WIP again'\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd notes\ngit reset --soft HEAD~2\ngit commit -q -m \"Add study schedule\"\n",
+   "hint": {
+    "en": "`git reset --soft HEAD~2` moves the branch back two commits but keeps everything staged; one `git commit` then records it all.",
+    "es": "`git reset --soft HEAD~2` mueve la rama dos commits atrás pero deja todo preparado; un solo `git commit` lo registra todo."
+   },
+   "output": false
+  },
+  {
+   "id": "undo-commit-keep-changes",
+   "lang": "bash",
+   "title": {
+    "en": "Undo a commit but keep the work",
+    "es": "Deshaz un commit pero conserva el trabajo"
+   },
+   "prompt": {
+    "en": "The last commit in `app`, `Change port`, was made too early. Undo the commit but keep the edit to `app.txt` in your working tree, **unstaged**.",
+    "es": "El último commit de `app`, `Change port`, se hizo demasiado pronto. Deshaz el commit pero conserva el cambio de `app.txt` en tu directorio de trabajo, **sin preparar**."
+   },
+   "setup": "mkdir app\ncd app\ngit init -q\necho 'port = 80' > app.txt\ngit add app.txt\ngit commit -q -m 'Add app config'\necho 'port = 8080' > app.txt\ngit commit -q -am 'Change port'\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd app\ngit reset -q HEAD~1\n",
+   "hint": {
+    "en": "Plain `git reset HEAD~1` is the `--mixed` mode: it moves the branch back and unstages the change, but leaves the file as you edited it. `git status -s` should show ` M app.txt`.",
+    "es": "`git reset HEAD~1` sin opciones es el modo `--mixed`: mueve la rama hacia atrás y saca el cambio del índice, pero deja el archivo como lo editaste. `git status -s` debería mostrar ` M app.txt`."
+   },
+   "output": false
+  },
+  {
+   "id": "stash-for-hotfix",
+   "lang": "bash",
+   "title": {
+    "en": "Stash work for a quick fix",
+    "es": "Guarda trabajo a un lado para un arreglo rápido"
+   },
+   "prompt": {
+    "en": "In `site` you are halfway through editing `index.html` when a bug report arrives: `about.html` says `Abuot`. Set your unfinished work aside, fix the typo to `About` in `about.html`, commit only that fix as `Fix typo on about page`, then bring your unfinished work back (it should end up modified again, not committed).",
+    "es": "En `site` estás a mitad de editar `index.html` cuando llega un reporte: `about.html` dice `Abuot`. Guarda a un lado tu trabajo sin terminar, corrige el error a `About` en `about.html`, haz commit solo de esa corrección como `Fix typo on about page` y luego recupera tu trabajo sin terminar (debe quedar modificado otra vez, sin commit)."
+   },
+   "setup": "mkdir site\ncd site\ngit init -q\necho '<h1>Home</h1>' > index.html\necho '<h1>Abuot us</h1>' > about.html\ngit add .\ngit commit -q -m 'First pages'\necho '<nav>menu</nav>' >> index.html\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd site\ngit stash -q\nsed -i 's/Abuot/About/' about.html\ngit commit -q -am \"Fix typo on about page\"\ngit stash pop -q\n",
+   "hint": {
+    "en": "`git stash` cleans the working tree; fix and commit `about.html`; `git stash pop` puts the `index.html` edit back.",
+    "es": "`git stash` deja limpio el directorio de trabajo; corrige y haz commit de `about.html`; `git stash pop` devuelve la edición de `index.html`."
+   },
+   "output": false
+  },
+  {
+   "id": "recover-lost-commits",
+   "lang": "bash",
+   "title": {
+    "en": "Recover commits with the reflog",
+    "es": "Recupera commits con el reflog"
+   },
+   "prompt": {
+    "en": "In `essay`, someone ran `git reset --hard HEAD~2` and the last two commits vanished from `git log`. Use the reflog to move `main` back to exactly where it was before that reset.",
+    "es": "En `essay`, alguien ejecutó `git reset --hard HEAD~2` y los dos últimos commits desaparecieron de `git log`. Usa el reflog para devolver `main` exactamente a donde estaba antes de ese reset."
+   },
+   "setup": "mkdir essay\ncd essay\ngit init -q\nfor n in 1 2 3 4; do echo \"Paragraph $n\" >> essay.txt; git add essay.txt; git commit -q -m \"Write paragraph $n\"; done\ngit reset -q --hard HEAD~2\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd essay\ngit reset -q --hard HEAD@{1}\n",
+   "hint": {
+    "en": "`git reflog` lists where HEAD has been; `HEAD@{1}` is the position just before the reset. `git reset --hard HEAD@{1}` (or `ORIG_HEAD`) jumps back there.",
+    "es": "`git reflog` muestra por dónde pasó HEAD; `HEAD@{1}` es la posición justo antes del reset. `git reset --hard HEAD@{1}` (u `ORIG_HEAD`) vuelve allí."
+   },
+   "output": false
+  }
+ ],
+ "git-collaboration": [
+  {
+   "id": "sync-with-upstream",
+   "lang": "bash",
+   "title": {
+    "en": "Sync your fork with upstream",
+    "es": "Sincroniza tu fork con upstream"
+   },
+   "prompt": {
+    "en": "`mine` is your clone of your fork. It already has a remote called `upstream` that points to the original project (`project`), which has new commits. Fetch from `upstream` and fast-forward your `main` to `upstream/main`.",
+    "es": "`mine` es tu clon de tu fork. Ya tiene un remoto llamado `upstream` que apunta al proyecto original (`project`), que tiene commits nuevos. Haz fetch desde `upstream` y avanza tu `main` en fast-forward hasta `upstream/main`."
+   },
+   "setup": "git init -q project\ncd project\necho 'v1' > lib.txt\ngit add lib.txt\ngit commit -q -m 'First version'\ncd ..\ngit clone -q project fork\ngit clone -q fork mine\ncd mine\ngit remote add upstream ../project\ncd ../project\necho 'v2' >> lib.txt\ngit commit -q -am 'Second version'\necho 'docs' > README.md\ngit add README.md\ngit commit -q -m 'Add README'\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd mine\ngit fetch -q upstream\ngit merge -q --ff-only upstream/main\n",
+   "hint": {
+    "en": "`git fetch upstream` downloads the new commits into `upstream/main`; `git merge --ff-only upstream/main` moves your `main` forward without a merge commit.",
+    "es": "`git fetch upstream` descarga los commits nuevos en `upstream/main`; `git merge --ff-only upstream/main` avanza tu `main` sin commit de merge."
+   },
+   "output": false
+  },
+  {
+   "id": "push-branch-to-fork",
+   "lang": "bash",
+   "title": {
+    "en": "Publish a branch to your fork",
+    "es": "Publica una rama en tu fork"
+   },
+   "prompt": {
+    "en": "In `mine` you committed a fix on the branch `fix-typo`. Publish the branch to your fork (the remote `origin`) under the same name, and set `origin/fix-typo` as its upstream so later pushes need no arguments.",
+    "es": "En `mine` hiciste commit de una corrección en la rama `fix-typo`. Publica la rama en tu fork (el remoto `origin`) con el mismo nombre y configura `origin/fix-typo` como su upstream para que los próximos push no necesiten argumentos."
+   },
+   "setup": "git init -q fork\ncd fork\necho 'Welcom' > README.md\ngit add README.md\ngit commit -q -m 'Start'\ncd ..\ngit clone -q fork mine\ncd mine\ngit switch -q -c fix-typo\necho 'Welcome' > README.md\ngit commit -q -am 'Fix typo in README'\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd mine\ngit push -q -u origin fix-typo\n",
+   "hint": {
+    "en": "`git push -u origin fix-typo` creates the branch on the remote and remembers it as the upstream. Check with `git branch -vv`.",
+    "es": "`git push -u origin fix-typo` crea la rama en el remoto y la recuerda como upstream. Compruébalo con `git branch -vv`."
+   },
+   "output": false
+  },
+  {
+   "id": "backport-fix",
+   "lang": "bash",
+   "title": {
+    "en": "Backport a fix with cherry-pick",
+    "es": "Lleva una corrección a otra rama con cherry-pick"
+   },
+   "prompt": {
+    "en": "In `app`, the commit `fix: handle empty input` is the newest commit on `main`. Copy **only** that commit onto the `release-1.0` branch and finish on `release-1.0` (do not bring `feat: add export`).",
+    "es": "En `app`, el commit `fix: handle empty input` es el más reciente de `main`. Copia **solo** ese commit a la rama `release-1.0` y termina en `release-1.0` (no traigas `feat: add export`)."
+   },
+   "setup": "mkdir app\ncd app\ngit init -q\nprintf 'def load(path):\\n    return open(path).read()\\n\\n\\ndef main():\\n    print(load(\"data.txt\"))\\n' > app.py\ngit add app.py\ngit commit -q -m 'First release'\ngit branch release-1.0\nprintf '\\n\\ndef export(rows):\\n    return \",\".join(rows)\\n' >> app.py\ngit commit -q -am 'feat: add export'\nsed -i 's/return open(path).read()/return open(path).read() or \"\"/' app.py\ngit commit -q -am 'fix: handle empty input'\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd app\ngit switch -q release-1.0\ngit cherry-pick main\n",
+   "hint": {
+    "en": "Switch to `release-1.0`, then `git cherry-pick main` (the tip of `main` is the fix). Add `-x` if you want the message to record where it came from.",
+    "es": "Cámbiate a `release-1.0` y luego `git cherry-pick main` (la punta de `main` es la corrección). Agrega `-x` si quieres que el mensaje registre de dónde viene."
+   },
+   "output": false
+  },
+  {
+   "id": "tag-the-release",
+   "lang": "bash",
+   "title": {
+    "en": "Tag a release",
+    "es": "Etiqueta una versión"
+   },
+   "prompt": {
+    "en": "In `tool`, create an **annotated** tag `v1.0.0` with the message `First release` on the current commit, and a **lightweight** tag `v0.9` on the commit before it. Then print the tags with their messages using `git tag -n`.",
+    "es": "En `tool`, crea una etiqueta **anotada** `v1.0.0` con el mensaje `First release` en el commit actual, y una etiqueta **ligera** `v0.9` en el commit anterior. Luego muestra las etiquetas con sus mensajes usando `git tag -n`."
+   },
+   "setup": "mkdir tool\ncd tool\ngit init -q\necho '0.9' > VERSION\ngit add VERSION\ngit commit -q -m 'Beta build'\necho '1.0' > VERSION\ngit commit -q -am 'Stable build'\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd tool\ngit tag -a v1.0.0 -m \"First release\"\ngit tag v0.9 HEAD~1\ngit tag -n\n",
+   "hint": {
+    "en": "`git tag -a v1.0.0 -m \"First release\"` makes the annotated tag; `git tag v0.9 HEAD~1` the lightweight one. `git tag -n` shows each tag with its message (a lightweight tag shows its commit's subject).",
+    "es": "`git tag -a v1.0.0 -m \"First release\"` crea la etiqueta anotada; `git tag v0.9 HEAD~1`, la ligera. `git tag -n` muestra cada etiqueta con su mensaje (una ligera muestra el asunto de su commit)."
+   },
+   "output": true
+  },
+  {
+   "id": "untrack-secret",
+   "lang": "bash",
+   "title": {
+    "en": "Stop tracking a committed secret",
+    "es": "Deja de seguir un secreto ya confirmado"
+   },
+   "prompt": {
+    "en": "`api` has `secrets.env` committed by mistake. Stop tracking it but keep the file on disk, add a `.gitignore` containing `secrets.env` so it is never offered again, and commit both changes with the message `Stop tracking secrets`.",
+    "es": "`api` tiene `secrets.env` confirmado por error. Deja de seguirlo pero conserva el archivo en el disco, agrega un `.gitignore` que contenga `secrets.env` para que no vuelva a aparecer, y haz commit de ambos cambios con el mensaje `Stop tracking secrets`."
+   },
+   "setup": "mkdir api\ncd api\ngit init -q\necho 'TOKEN=abc123' > secrets.env\necho \"print('api')\" > app.py\ngit add .\ngit commit -q -m 'First commit'\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd api\ngit rm -q --cached secrets.env\necho \"secrets.env\" > .gitignore\ngit add .gitignore\ngit commit -q -m \"Stop tracking secrets\"\n",
+   "hint": {
+    "en": "`git rm --cached secrets.env` removes it from the index only. Write the `.gitignore`, `git add .gitignore`, and commit. The token is still in the first commit, so in real life you must also revoke it.",
+    "es": "`git rm --cached secrets.env` lo quita solo del índice. Escribe el `.gitignore`, `git add .gitignore` y haz commit. El token sigue en el primer commit, así que en la vida real también debes revocarlo."
+   },
+   "output": false,
+   "loose": [
+    "api/.gitignore"
+   ]
+  },
+  {
+   "id": "clean-untracked",
+   "lang": "bash",
+   "title": {
+    "en": "Clean up untracked files",
+    "es": "Limpia archivos sin seguimiento"
+   },
+   "prompt": {
+    "en": "`game` is full of untracked junk: `tmp1.txt`, `tmp2.txt` and a `cache/` folder. Preview what `git clean` would delete, then delete the untracked files **and** folders. Tracked files and the ignored `notes.txt` must survive.",
+    "es": "`game` está lleno de basura sin seguimiento: `tmp1.txt`, `tmp2.txt` y una carpeta `cache/`. Mira primero qué borraría `git clean` y luego borra los archivos **y** carpetas sin seguimiento. Los archivos con seguimiento y el `notes.txt` ignorado deben sobrevivir."
+   },
+   "setup": "mkdir game\ncd game\ngit init -q\necho 'notes.txt' > .gitignore\necho 'print(1)' > main.py\ngit add .\ngit commit -q -m 'Start game'\necho 'my notes' > notes.txt\ntouch tmp1.txt tmp2.txt\nmkdir cache\necho 'x' > cache/level1.bin\n",
+   "starter": "# Type one command per line, then press Run.\n",
+   "solution": "cd game\ngit clean -n -d\ngit clean -f -d\n",
+   "hint": {
+    "en": "`git clean -n -d` is a dry run; `git clean -f -d` deletes untracked files and folders. Ignored files are kept unless you add `-x`.",
+    "es": "`git clean -n -d` es una prueba sin borrar; `git clean -f -d` borra archivos y carpetas sin seguimiento. Los ignorados se conservan salvo que agregues `-x`."
    },
    "output": false
   }

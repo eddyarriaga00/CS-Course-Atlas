@@ -198,9 +198,9 @@ const ROUTE_PAGES = [
         route: '/git',
         filename: 'git.html',
         title: 'Git Track | CS Course Atlas',
-        description: 'Build reliable Git and version control workflows with focused CS Course Atlas module pages.',
+        description: 'Learn Git and GitHub from your first commit to running an open-source project: staging, branches, merge conflicts, rebase and pull requests, git log, diff, blame and bisect, amend, reset, reflog and stash, forks and upstream, cherry-pick backports, tags and releases, .gitignore and hooks, with real recorded sessions and a practice terminal.',
         heading: 'Git Track',
-        lead: 'Version control fundamentals for students and teams.',
+        lead: 'Version control from first commit to open-source releases, for students and teams.',
         moduleCategory: 'git'
     },
     {

@@ -166,7 +166,9 @@
     { "en": "`git fetch` downloads new commits and updates `origin/main`, but leaves your own branch and files alone. `git pull` is fetch plus a merge (or rebase) into your current branch.",
       "es": "`git fetch` descarga commits nuevos y actualiza `origin/main`, pero no toca tu rama ni tus archivos. `git pull` es fetch más un merge (o rebase) en tu rama actual." },
     { "en": "`git revert` adds a new commit that undoes the change, so history only grows and teammates' copies still match. `git reset --hard` moves the branch back and throws commits away; pushing it rewrites history that others already have.",
-      "es": "`git revert` agrega un commit nuevo que deshace el cambio, así el historial solo crece y las copias del equipo siguen coincidiendo. `git reset --hard` mueve la rama hacia atrás y descarta commits; publicarlo reescribe historial que otros ya tienen." }
+      "es": "`git revert` agrega un commit nuevo que deshace el cambio, así el historial solo crece y las copias del equipo siguen coincidiendo. `git reset --hard` mueve la rama hacia atrás y descarta commits; publicarlo reescribe historial que otros ya tienen." },
+    { "en": "Ignore rules only affect untracked files. Anything already committed (build output, `.env`) stays tracked and stays in history until you `git rm --cached` it, and a committed secret must be treated as leaked.",
+      "es": "Las reglas de ignorado solo afectan a archivos sin seguimiento. Lo que ya se confirmó (resultados de compilación, `.env`) sigue con seguimiento y en el historial hasta que lo quites con `git rm --cached`, y un secreto confirmado debe tratarse como filtrado." }
   ],
   "git-branching-merging": [
     { "en": "When your branch has no commits of its own since the other branch split off, so its tip is an ancestor of the branch you merge. Git just moves the pointer forward; there is nothing to combine.",
@@ -174,7 +176,29 @@
     { "en": "A commit's hash covers its parent, so replaying it on a new base makes a new commit with a new hash. Teammates who already have the old commits now have a different history, so only rebase commits you have not shared.",
       "es": "El hash de un commit incluye a su padre, así que reaplicarlo sobre otra base crea un commit nuevo con otro hash. Quien ya tenía los commits viejos ahora tiene un historial distinto, así que solo haz rebase de commits que no hayas compartido." },
     { "en": "`--force` overwrites the remote branch no matter what is there, deleting any commits teammates pushed since your last fetch. `--force-with-lease` refuses if the remote branch moved since you last saw it.",
-      "es": "`--force` sobrescribe la rama remota sin importar lo que haya, borrando commits que tus compañeros subieron desde tu último fetch. `--force-with-lease` se niega si la rama remota cambió desde la última vez que la viste." }
+      "es": "`--force` sobrescribe la rama remota sin importar lo que haya, borrando commits que tus compañeros subieron desde tu último fetch. `--force-with-lease` se niega si la rama remota cambió desde la última vez que la viste." },
+    { "en": "A squash merge turns the whole branch into one new commit on the target, so individual commits disappear from the target's history. A rebase merge replays each commit of the branch on top of the target, keeping them as separate commits (with new hashes) and a linear history.",
+      "es": "Un squash merge convierte toda la rama en un solo commit nuevo en la rama destino, así que los commits individuales desaparecen de su historial. Un rebase merge vuelve a aplicar cada commit de la rama encima del destino, conservándolos como commits separados (con hashes nuevos) y un historial lineal." }
+  ],
+  "git-history-undo": [
+    { "en": "`git diff` compares the working tree with the index (unstaged changes), `git diff --staged` compares the index with `HEAD` (what the next commit will contain), and `git diff HEAD` compares the working tree with the last commit (both together).",
+      "es": "`git diff` compara el directorio de trabajo con el índice (cambios sin preparar), `git diff --staged` compara el índice con `HEAD` (lo que contendrá el próximo commit) y `git diff HEAD` compara el directorio de trabajo con el último commit (ambos juntos)." },
+    { "en": "With `--soft` the change stays staged; with the default `--mixed` it stays in the working tree but unstaged; with `--hard` it is discarded from both index and working tree (recoverable only through the reflog, because it had been committed).",
+      "es": "Con `--soft` el cambio queda preparado; con `--mixed`, el modo por defecto, queda en el directorio de trabajo pero sin preparar; con `--hard` se descarta del índice y del directorio de trabajo (recuperable solo con el reflog, porque ya se había confirmado)." },
+    { "en": "Run `git reflog`, find the entry just before the reset (usually `HEAD@{1}`) and run `git reset --hard HEAD@{1}` (or `ORIG_HEAD`). It works because reset only moved the branch pointer; the commits are still in the object database and the reflog remembers their hash.",
+      "es": "Ejecuta `git reflog`, busca la entrada justo antes del reset (normalmente `HEAD@{1}`) y ejecuta `git reset --hard HEAD@{1}` (u `ORIG_HEAD`). Funciona porque reset solo movió el puntero de la rama; los commits siguen en la base de objetos y el reflog recuerda su hash." },
+    { "en": "Each test halves the range of candidate commits, so after k tests about 100 / 2^k candidates remain; 2^7 = 128 ≥ 100, so about 7 tests are enough (log2 of the number of commits).",
+      "es": "Cada prueba divide a la mitad el rango de commits candidatos, así que después de k pruebas quedan unos 100 / 2^k; 2^7 = 128 ≥ 100, de modo que bastan unas 7 pruebas (log2 de la cantidad de commits)." }
+  ],
+  "git-collaboration": [
+    { "en": "`origin` is your fork (the copy under your account, where you have write access) and `upstream` is the original project. You push only to `origin` and fetch from `upstream` to stay in sync; changes reach upstream through pull requests.",
+      "es": "`origin` es tu fork (la copia bajo tu cuenta, donde tienes permiso de escritura) y `upstream` es el proyecto original. Solo haces push a `origin` y haces fetch de `upstream` para mantenerte sincronizado; los cambios llegan a upstream mediante pull requests." },
+    { "en": "The hash covers the parent commit and the tree; on another branch both differ, so the copy is a new commit. `-x` appends `(cherry picked from commit <hash>)` to the message so anyone can trace the backport to the original.",
+      "es": "El hash incluye el commit padre y el árbol; en otra rama ambos cambian, así que la copia es un commit nuevo. `-x` agrega `(cherry picked from commit <hash>)` al mensaje para que cualquiera pueda rastrear el backport hasta el original." },
+    { "en": "A lightweight tag is only a name that points at a commit. An annotated tag is a stored object with the tagger, a date and a message (and can be signed). Releases should use annotated tags; `git describe` also uses only annotated tags by default.",
+      "es": "Una etiqueta ligera es solo un nombre que apunta a un commit. Una anotada es un objeto guardado con quien la creó, una fecha y un mensaje (y se puede firmar). Las versiones deberían usar etiquetas anotadas; `git describe` además usa solo etiquetas anotadas por defecto." },
+    { "en": "`.gitignore` only applies to untracked files, and `secrets.env` is already tracked. Run `git rm --cached secrets.env` and commit (the file stays on disk), and because the secret is still in history and on the remote, revoke and replace it.",
+      "es": "`.gitignore` solo se aplica a archivos sin seguimiento, y `secrets.env` ya tiene seguimiento. Ejecuta `git rm --cached secrets.env` y confirma (el archivo sigue en el disco), y como el secreto sigue en el historial y en el remoto, revócalo y reemplázalo." }
   ],
   "web-html": [
     { "en": "The whole thing is an element. `<a>` and `</a>` are its opening and closing tags. `href=\"/home\"` is an attribute: a name and value that add information, here where the link goes.",

@@ -2220,6 +2220,86 @@
     }
    }
   },
+  "git-history-undo": {
+   "series": {
+    "id": "qsTthZi23VE",
+    "type": "video",
+    "title": "Advanced Git Tutorial - Interactive Rebase, Cherry-Picking, Reflog, Submodules and more",
+    "channel": "freeCodeCamp.org"
+   },
+   "topics": {
+    "Reading History": {
+     "id": "8yjCjakdGQs",
+     "type": "video",
+     "title": "Git log options - oneline, graph, stat | Advanced Git - 02",
+     "channel": "Bogdan Stashchuk"
+    },
+    "Comparing Changes": {
+     "id": "F1van9nShjA",
+     "type": "video",
+     "title": "git diff: everything you need to know",
+     "channel": "Andrew Burgess"
+    },
+    "Reset and Amend": {
+     "id": "s1idhUiCk38",
+     "type": "video",
+     "title": "Git Tutorial #34: How to Use Git Reset Soft, Mixed, and Hard | Learn Git",
+     "channel": "GitKraken"
+    },
+    "Reflog Recovery": {
+     "id": "atNg-nPhxJ8",
+     "type": "video",
+     "title": "You need to try git reflog",
+     "channel": "Boot dev"
+    },
+    "Stashing Work": {
+     "id": "KLEDKgMmbBI",
+     "type": "video",
+     "title": "Git Tutorial: Using the Stash Command",
+     "channel": "Corey Schafer"
+    }
+   }
+  },
+  "git-collaboration": {
+   "series": {
+    "id": "x24fOAPclL4",
+    "type": "video",
+    "title": "How to Contribute to Open Source Projects on Github (pull requests)",
+    "channel": "Jacob Sorber"
+   },
+   "topics": {
+    "Forks and Upstream Remotes": {
+     "id": "deEYHVpE1c8",
+     "type": "video",
+     "title": "Git Forking & Fetch: How to Keep your Fork in Sync with an Upstream Repository",
+     "channel": "Faraday Academy"
+    },
+    "Cherry-pick and Backports": {
+     "id": "Q3Hg6PIghws",
+     "type": "video",
+     "title": "What is git cherry pick?",
+     "channel": "Boot dev"
+    },
+    "Tags and Releases": {
+     "id": "4wPjo5C-v8Y",
+     "type": "video",
+     "title": "How to Manage Releases with Semantic Versioning and Git Tags",
+     "channel": "GitKraken"
+    },
+    "Ignore Rules and Repository Hygiene": {
+     "id": "Oh6SeuOMnV4",
+     "type": "video",
+     "title": "Git Crash Course #9 - .gitignore File",
+     "channel": "Net Ninja"
+    },
+    "Hooks and Automation": {
+     "id": "r_le07f_rfQ",
+     "type": "video",
+     "title": "Git Hooks: We’re Not Using Them Enough!",
+     "channel": "ArjanCodes"
+    }
+   }
+  },
   "assembly-registers-memory": {
    "series": {
     "id": "PL2EF13wm-hWCoj6tUBGUmrkJmH1972dBB",

@@ -197,6 +197,26 @@ window.COURSE_CURRICULUM = {
         "modules": [
           "git-branching-merging"
         ]
+      },
+      {
+        "id": "git-history",
+        "title": {
+          "en": "History and Recovery",
+          "es": "Historial y recuperación"
+        },
+        "modules": [
+          "git-history-undo"
+        ]
+      },
+      {
+        "id": "git-open-source",
+        "title": {
+          "en": "Open Source and Releases",
+          "es": "Open source y versiones"
+        },
+        "modules": [
+          "git-collaboration"
+        ]
       }
     ],
     "assembly": [
@@ -2381,25 +2401,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in a new folder run `git init`, create `README.md`, and run `git status` after each of these steps: create the file, `git add README.md`, edit it again, `git commit -m \"docs: add readme\"`. Write down which state the file is in each time (untracked, staged, modified, clean).",
           "Core: make two unrelated edits in one file, use `git add -p` to stage only the first hunk, commit it, then commit the second separately. Verify with `git log -p -2` that each commit contains exactly one change.",
           "Stretch: create branch `feature/greeting`, change line 1 of `README.md` there and commit; switch to `main`, change the same line differently and commit; run `git merge feature/greeting`, resolve the conflict so both ideas survive, and finish the merge.",
-          "Exam-style: a teammate pushed commit `a1b2c3d` to `main` that breaks the build, and two more commits were pushed after it. Write the exact commands to undo only `a1b2c3d` on `main` without rewriting history, and explain why `git reset --hard a1b2c3d~1` followed by a push would be wrong."
+          "Exam-style: a teammate pushed commit `a1b2c3d` to `main` that breaks the build, and two more commits were pushed after it. Write the exact commands to undo only `a1b2c3d` on `main` without rewriting history, and explain why `git reset --hard a1b2c3d~1` followed by a push would be wrong.",
+          "Undo lab: in a scratch repository make four commits, then (1) restore one file from two commits ago with `git restore --source`, (2) unstage a file with `git restore --staged`, and (3) undo the third commit with `git revert`. After each step write down what `git log --oneline` and `git status -s` show."
         ],
         "es": [
           "Calentamiento: en una carpeta nueva ejecuta `git init`, crea `README.md` y ejecuta `git status` después de cada paso: crear el archivo, `git add README.md`, editarlo otra vez, `git commit -m \"docs: add readme\"`. Anota en qué estado está el archivo cada vez (sin seguimiento, en el índice, modificado, limpio).",
           "Núcleo: haz dos cambios no relacionados en un mismo archivo, usa `git add -p` para agregar al índice solo el primer bloque, haz commit, y luego confirma el segundo por separado. Verifica con `git log -p -2` que cada commit contiene exactamente un cambio.",
           "Extensión: crea la rama `feature/greeting`, cambia la línea 1 de `README.md` y haz commit; vuelve a `main`, cambia la misma línea de otra forma y haz commit; ejecuta `git merge feature/greeting`, resuelve el conflicto de modo que ambas ideas se conserven y termina el merge.",
-          "Estilo examen: un compañero subió a `main` el commit `a1b2c3d`, que rompe la compilación, y después se subieron dos commits más. Escribe los comandos exactos para deshacer solo `a1b2c3d` en `main` sin reescribir el historial, y explica por qué `git reset --hard a1b2c3d~1` seguido de un push sería incorrecto."
+          "Estilo examen: un compañero subió a `main` el commit `a1b2c3d`, que rompe la compilación, y después se subieron dos commits más. Escribe los comandos exactos para deshacer solo `a1b2c3d` en `main` sin reescribir el historial, y explica por qué `git reset --hard a1b2c3d~1` seguido de un push sería incorrecto.",
+          "Laboratorio de deshacer: en un repositorio de prueba haz cuatro commits y luego (1) recupera un archivo de hace dos commits con `git restore --source`, (2) saca un archivo del índice con `git restore --staged` y (3) deshaz el tercer commit con `git revert`. Después de cada paso anota qué muestran `git log --oneline` y `git status -s`."
         ]
       },
       "selfCheck": {
         "en": [
           "If you edit a file after `git add` and then commit, which version ends up in the commit?",
           "What is the difference between `git fetch` and `git pull`?",
-          "Why is `git revert` safe on a shared branch while `git reset --hard` is not?"
+          "Why is `git revert` safe on a shared branch while `git reset --hard` is not?",
+          "Why should `.gitignore` be written before the first commit rather than after?"
         ],
         "es": [
           "Si editas un archivo después de `git add` y luego haces commit, ¿qué versión queda en el commit?",
           "¿Cuál es la diferencia entre `git fetch` y `git pull`?",
-          "¿Por qué `git revert` es seguro en una rama compartida y `git reset --hard` no lo es?"
+          "¿Por qué `git revert` es seguro en una rama compartida y `git reset --hard` no lo es?",
+          "¿Por qué conviene escribir `.gitignore` antes del primer commit y no después?"
         ]
       },
       "definitions": [
@@ -2621,6 +2645,81 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Revert appends a new commit that undoes B's changes, so existing commit IDs stay the same and teammates can pull normally. Removing B from the middle (first option) would require rewriting history.",
             "es": "Revert agrega un commit nuevo que deshace los cambios de B, así que los IDs existentes no cambian y tus compañeros pueden hacer pull con normalidad. Quitar B del medio (primera opción) requeriría reescribir el historial."
+          }
+        },
+        {
+          "question": {
+            "en": "A `.gitignore` contains `build/` and `*.log`. Which file would `git add .` still stage?",
+            "es": "Un `.gitignore` contiene `build/` y `*.log`. ¿Qué archivo seguiría preparando `git add .`?"
+          },
+          "options": {
+            "en": [
+              "`notes/build.txt`",
+              "`build/app.bin`",
+              "`logs/server.log`",
+              "`debug.log`"
+            ],
+            "es": [
+              "`notes/build.txt`",
+              "`build/app.bin`",
+              "`logs/server.log`",
+              "`debug.log`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`build/` matches only a folder named `build` (anywhere), and `*.log` matches any file ending in `.log` at any depth. `notes/build.txt` is a file whose name merely contains `build`, so it is not ignored.",
+            "es": "`build/` coincide solo con una carpeta llamada `build` (en cualquier lugar) y `*.log` con cualquier archivo que termine en `.log` a cualquier profundidad. `notes/build.txt` es un archivo cuyo nombre solo contiene `build`, así que no se ignora."
+          }
+        },
+        {
+          "question": {
+            "en": "You want `config.yml` back exactly as it was two commits ago, without moving the branch. Which command does that?",
+            "es": "Quieres recuperar `config.yml` exactamente como estaba hace dos commits, sin mover la rama. ¿Qué comando lo hace?"
+          },
+          "options": {
+            "en": [
+              "`git reset --hard HEAD~2`",
+              "`git revert HEAD~2`",
+              "`git restore --source=HEAD~2 config.yml`",
+              "`git switch HEAD~2`"
+            ],
+            "es": [
+              "`git reset --hard HEAD~2`",
+              "`git revert HEAD~2`",
+              "`git restore --source=HEAD~2 config.yml`",
+              "`git switch HEAD~2`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`restore --source` copies one path from any commit into the working tree, and you then commit it like any edit. `reset --hard` would move the whole branch, revert would undo that commit's changes, and switch needs a branch.",
+            "es": "`restore --source` copia una ruta desde cualquier commit al directorio de trabajo, y luego la confirmas como cualquier edición. `reset --hard` movería toda la rama, revert desharía los cambios de ese commit y switch necesita una rama."
+          }
+        },
+        {
+          "question": {
+            "en": "`git push` is rejected with `! [rejected] main -> main (fetch first)`. What is the right next step?",
+            "es": "`git push` es rechazado con `! [rejected] main -> main (fetch first)`. ¿Cuál es el siguiente paso correcto?"
+          },
+          "options": {
+            "en": [
+              "`git push --force`",
+              "Delete your local `main` and clone again",
+              "`git commit --amend` and push again",
+              "`git pull` (or `git pull --rebase`), check the result, then push"
+            ],
+            "es": [
+              "`git push --force`",
+              "Borrar tu `main` local y clonar otra vez",
+              "`git commit --amend` y volver a hacer push",
+              "`git pull` (o `git pull --rebase`), revisar el resultado y luego hacer push"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The remote has commits you do not have yet. Integrate them first; forcing would delete your teammates' work, and amending changes nothing about the missing commits.",
+            "es": "El remoto tiene commits que tú todavía no tienes. Intégralos primero; forzar borraría el trabajo de tus compañeros, y hacer amend no cambia nada respecto a los commits que faltan."
           }
         }
       ]
@@ -8158,25 +8257,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: create branches `a` and `b` from `main`, make one commit on each, and draw the graph by hand; then confirm it with `git log --oneline --graph --all`.",
           "Core: on `feature/login` make three commits while a classmate (or a second clone) pushes two commits to `main` that touch the same file. Run `git fetch` and `git rebase origin/main`, resolve each conflict, and verify the final graph is linear.",
           "Stretch: your branch has the commits \"add form\", \"fix typo\", \"wip\", \"add tests\". Use `git rebase -i main` to squash \"fix typo\" and \"wip\" into \"add form\" and reword the result to a clear message; push with `--force-with-lease`.",
-          "Exam-style: given a graph where `main` = A–B–E and `feature` = A–B–C–D, write the resulting graphs after (1) `git merge feature` on `main`, (2) `git rebase main` on `feature` followed by a fast-forward merge, and (3) a squash merge. State how many new commits each creates."
+          "Exam-style: given a graph where `main` = A–B–E and `feature` = A–B–C–D, write the resulting graphs after (1) `git merge feature` on `main`, (2) `git rebase main` on `feature` followed by a fast-forward merge, and (3) a squash merge. State how many new commits each creates.",
+          "Conflict drill: create a file with five lines, change line 2 differently on two branches and merge; resolve it, then repeat with changes on lines 2 and 3 (adjacent) and on lines 1 and 5 (far apart). Record which pairs conflict and explain why adjacent changes conflict even though they touch different lines."
         ],
         "es": [
           "Calentamiento: crea las ramas `a` y `b` desde `main`, haz un commit en cada una y dibuja el grafo a mano; luego confírmalo con `git log --oneline --graph --all`.",
           "Núcleo: en `feature/login` haz tres commits mientras un compañero (o un segundo clon) sube a `main` dos commits que modifican el mismo archivo. Ejecuta `git fetch` y `git rebase origin/main`, resuelve cada conflicto y verifica que el grafo final sea lineal.",
           "Extensión: tu rama tiene los commits \"add form\", \"fix typo\", \"wip\", \"add tests\". Usa `git rebase -i main` para fusionar \"fix typo\" y \"wip\" dentro de \"add form\" y cambia el mensaje por uno claro; publica con `--force-with-lease`.",
-          "Estilo examen: dado un grafo donde `main` = A–B–E y `feature` = A–B–C–D, escribe los grafos resultantes tras (1) `git merge feature` en `main`, (2) `git rebase main` en `feature` seguido de un merge fast-forward y (3) un squash merge. Indica cuántos commits nuevos crea cada opción."
+          "Estilo examen: dado un grafo donde `main` = A–B–E y `feature` = A–B–C–D, escribe los grafos resultantes tras (1) `git merge feature` en `main`, (2) `git rebase main` en `feature` seguido de un merge fast-forward y (3) un squash merge. Indica cuántos commits nuevos crea cada opción.",
+          "Práctica de conflictos: crea un archivo de cinco líneas, cambia la línea 2 de forma distinta en dos ramas y haz merge; resuélvelo y luego repite con cambios en las líneas 2 y 3 (contiguas) y en las líneas 1 y 5 (lejanas). Anota qué pares generan conflicto y explica por qué los cambios contiguos chocan aunque toquen líneas distintas."
         ]
       },
       "selfCheck": {
         "en": [
           "When does `git merge` fast-forward instead of creating a merge commit?",
           "Why do rebased commits get new hashes, and why does that matter for teammates?",
-          "What does `--force-with-lease` protect you from that `--force` does not?"
+          "What does `--force-with-lease` protect you from that `--force` does not?",
+          "What is the difference between a squash merge and a rebase merge of a pull request?"
         ],
         "es": [
           "¿Cuándo hace `git merge` fast-forward en lugar de crear un commit de merge?",
           "¿Por qué los commits reescritos por rebase obtienen hashes nuevos y por qué eso importa para tus compañeros?",
-          "¿De qué te protege `--force-with-lease` que `--force` no?"
+          "¿De qué te protege `--force-with-lease` que `--force` no?",
+          "¿Cuál es la diferencia entre integrar un pull request con squash merge y con rebase merge?"
         ]
       },
       "definitions": [
@@ -8378,6 +8481,839 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Staging marks the conflict as resolved and `--continue` applies the remaining commits. `--abort` would throw away the whole rebase, and `git merge --continue` only applies to an in-progress merge.",
             "es": "Agregar al índice marca el conflicto como resuelto y `--continue` aplica los commits restantes. `--abort` descartaría todo el rebase, y `git merge --continue` solo aplica a un merge en curso."
+          }
+        },
+        {
+          "question": {
+            "en": "During a merge, `git status -s` shows `UU settings.txt`. What does it mean?",
+            "es": "Durante un merge, `git status -s` muestra `UU settings.txt`. ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "The file is untracked on both branches",
+              "Both sides modified the file and the conflict is not resolved yet",
+              "The file was deleted by both branches",
+              "The file is ignored"
+            ],
+            "es": [
+              "El archivo no tiene seguimiento en ninguna rama",
+              "Ambos lados modificaron el archivo y el conflicto todavía no está resuelto",
+              "Ambas ramas borraron el archivo",
+              "El archivo está ignorado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`UU` means \"unmerged, both modified\". After you edit the file and `git add` it, it becomes `M ` (staged) and `git commit` can finish the merge.",
+            "es": "`UU` significa \"sin fusionar, modificado por ambos\". Después de editar el archivo y hacerle `git add`, pasa a `M ` (preparado) y `git commit` puede terminar el merge."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `git merge --squash feature` do?",
+            "es": "¿Qué hace `git merge --squash feature`?"
+          },
+          "options": {
+            "en": [
+              "Stages the combined changes of `feature` without committing, so the next commit adds them as one ordinary commit",
+              "Deletes `feature` after merging",
+              "Creates a merge commit with two parents",
+              "Rebases `feature` onto the current branch"
+            ],
+            "es": [
+              "Prepara los cambios combinados de `feature` sin confirmar, así que el siguiente commit los agrega como un solo commit normal",
+              "Borra `feature` después del merge",
+              "Crea un commit de merge con dos padres",
+              "Hace rebase de `feature` sobre la rama actual"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Squash merges produce a single-parent commit containing all of the branch's changes; the branch itself is not deleted and is not recorded as merged, which is why `git branch -d` later complains.",
+            "es": "Un squash merge produce un commit con un solo padre que contiene todos los cambios de la rama; la rama no se borra ni queda registrada como integrada, por eso después `git branch -d` se queja."
+          }
+        },
+        {
+          "question": {
+            "en": "Your branch has the commits `add form`, `fix typo` and `wip`, not yet pushed. Which is the most direct way to turn them into one commit `Add login form`?",
+            "es": "Tu rama tiene los commits `add form`, `fix typo` y `wip`, todavía sin publicar. ¿Cuál es la forma más directa de convertirlos en un solo commit `Add login form`?"
+          },
+          "options": {
+            "en": [
+              "`git revert HEAD~3..HEAD`",
+              "`git merge --no-ff`",
+              "`git reset --soft HEAD~3` then `git commit -m \"Add login form\"`",
+              "`git cherry-pick HEAD~3`"
+            ],
+            "es": [
+              "`git revert HEAD~3..HEAD`",
+              "`git merge --no-ff`",
+              "`git reset --soft HEAD~3` y luego `git commit -m \"Add login form\"`",
+              "`git cherry-pick HEAD~3`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A soft reset moves the branch back three commits but keeps all their changes staged, so one commit records them. `git rebase -i` with squash/fixup gets the same result interactively.",
+            "es": "Un reset suave mueve la rama tres commits atrás pero deja todos sus cambios preparados, así que un solo commit los registra. `git rebase -i` con squash/fixup logra lo mismo de forma interactiva."
+          }
+        }
+      ]
+    },
+    "git-history-undo": {
+      "minutes": 105,
+      "prerequisites": [
+        "git-basics-workflow",
+        "git-branching-merging"
+      ],
+      "whyItMatters": {
+        "en": "Every bug report eventually becomes a history question: when did this break, who changed this line and why, what exactly is different between the release and today? Developers who can search and compare history answer those questions in minutes instead of hours, and the same knowledge lets you fix your own mistakes (a typo in a commit message, a forgotten file, a commit on the wrong branch, a reset that went too far) without panicking or losing work.",
+        "es": "Todo reporte de error termina siendo una pregunta sobre el historial: ¿cuándo se rompió esto, quién cambió esta línea y por qué, qué es exactamente distinto entre la versión publicada y la de hoy? Quien sabe buscar y comparar el historial responde esas preguntas en minutos y no en horas, y ese mismo conocimiento te permite arreglar tus propios errores (un error en el mensaje de un commit, un archivo olvidado, un commit en la rama equivocada, un reset que fue demasiado lejos) sin entrar en pánico ni perder trabajo."
+      },
+      "objectives": {
+        "en": [
+          "Filter `git log` by count, author, message (`--grep`), path (`-- file`), content (`-S`) and range (`main..feature`), and inspect one commit with `git show`.",
+          "Compare the working tree, the index, `HEAD` and any two commits with `git diff` (and `--staged`, `--stat`, `--name-only`), and attribute lines with `git blame`.",
+          "Locate the commit that introduced a bug with `git bisect start`, `good`/`bad` and `git bisect run`.",
+          "Choose between `git commit --amend`, `git reset --soft`, `--mixed` and `--hard`, `git restore --source` and `git revert` depending on whether the commits are shared.",
+          "Recover lost commits and deleted branches with `git reflog`, `HEAD@{n}` and `ORIG_HEAD`, and park unfinished work with `git stash push`, `list`, `show`, `pop` and `-u`."
+        ],
+        "es": [
+          "Filtrar `git log` por cantidad, autor, mensaje (`--grep`), ruta (`-- archivo`), contenido (`-S`) y rango (`main..feature`), e inspeccionar un commit con `git show`.",
+          "Comparar el directorio de trabajo, el índice, `HEAD` y dos commits cualesquiera con `git diff` (y `--staged`, `--stat`, `--name-only`), y atribuir líneas con `git blame`.",
+          "Encontrar el commit que introdujo un error con `git bisect start`, `good`/`bad` y `git bisect run`.",
+          "Elegir entre `git commit --amend`, `git reset --soft`, `--mixed` y `--hard`, `git restore --source` y `git revert` según si los commits ya están compartidos.",
+          "Recuperar commits perdidos y ramas borradas con `git reflog`, `HEAD@{n}` y `ORIG_HEAD`, y guardar trabajo sin terminar con `git stash push`, `list`, `show`, `pop` y `-u`."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Stage, commit, branch and merge from the command line (Git Basics module)",
+          "Read a unified diff: lines starting with `-` were removed and lines starting with `+` were added"
+        ],
+        "es": [
+          "Preparar, confirmar, crear ramas y hacer merge desde la línea de comandos (módulo de Git básico)",
+          "Leer un diff unificado: las líneas que empiezan con `-` se quitaron y las que empiezan con `+` se agregaron"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "`git log` is a query language: combine `-n`, `--author`, `--grep`, `-S`, `-- path` and `A..B` ranges instead of scrolling through hundreds of commits.",
+          "`git diff` compares the working tree with the index, `git diff --staged` compares the index with `HEAD`, and `git diff A B` compares any two commits; `git blame` tells you which commit last touched each line.",
+          "`reset --soft` moves only the branch, `--mixed` (the default) also resets the index, and `--hard` also overwrites the working tree; all three rewrite history, so use them only on commits you have not pushed.",
+          "Commits are almost never lost: the reflog records every position of `HEAD` for about 90 days, so `git reset --hard HEAD@{1}` or `git branch name <hash>` brings them back."
+        ],
+        "es": [
+          "`git log` es un lenguaje de consultas: combina `-n`, `--author`, `--grep`, `-S`, `-- ruta` y rangos `A..B` en lugar de recorrer cientos de commits.",
+          "`git diff` compara el directorio de trabajo con el índice, `git diff --staged` compara el índice con `HEAD` y `git diff A B` compara dos commits cualesquiera; `git blame` te dice qué commit tocó por última vez cada línea.",
+          "`reset --soft` mueve solo la rama, `--mixed` (el modo por defecto) también restablece el índice y `--hard` además sobrescribe el directorio de trabajo; los tres reescriben el historial, así que úsalos solo con commits que no hayas publicado.",
+          "Los commits casi nunca se pierden: el reflog registra cada posición de `HEAD` durante unos 90 días, así que `git reset --hard HEAD@{1}` o `git branch nombre <hash>` los recupera."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Running `git reset --hard` with uncommitted edits: changes that were never committed or stashed are not in the reflog and are gone for good. Run `git status` first, or `git stash` the work.",
+          "Amending or resetting a commit that is already on the shared remote, which forces teammates to untangle a rewritten history; for pushed commits use `git revert`.",
+          "Reading `git diff` with no arguments after `git add` and concluding nothing changed: staged changes only appear with `git diff --staged` (or `git diff HEAD` for both).",
+          "Forgetting that `git stash` ignores untracked files by default, so a brand-new file stays behind (and can be lost or committed by mistake); use `git stash -u`."
+        ],
+        "es": [
+          "Ejecutar `git reset --hard` con cambios sin confirmar: lo que nunca se confirmó ni se guardó con stash no está en el reflog y se pierde para siempre. Revisa antes `git status` o guarda el trabajo con `git stash`.",
+          "Hacer amend o reset de un commit que ya está en el remoto compartido, lo que obliga a tus compañeros a desenredar un historial reescrito; para commits publicados usa `git revert`.",
+          "Leer `git diff` sin argumentos después de `git add` y concluir que no cambió nada: los cambios preparados solo aparecen con `git diff --staged` (o `git diff HEAD` para ver ambos).",
+          "Olvidar que `git stash` ignora por defecto los archivos sin seguimiento, así que un archivo nuevo se queda atrás (y puede perderse o confirmarse por error); usa `git stash -u`."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in any repository you have, find the last 5 commits that touched one file (`git log --oneline -n 5 -- <file>`), then show the full diff of the oldest of them with `git show`.",
+          "Core: make three commits, then practise each reset on a throwaway branch: `git reset --soft HEAD~1`, `git reset HEAD~1` and `git reset --hard HEAD~1`. After each one run `git status -s` and `git log --oneline` and write down where the change went (index, working tree or nowhere).",
+          "Core: write a small script and a test (for example `test.sh` that exits 1 on failure), make 8 commits, deliberately break the test in commit 5, and let `git bisect run bash test.sh` find it. Note how many steps bisect needed compared with checking every commit.",
+          "Stretch: delete a branch that has unmerged commits with `git branch -D`, then recover it using only `git reflog` and `git branch`. Repeat after a `git reset --hard HEAD~3`.",
+          "Exam-style: a teammate says \"I amended a commit, but my push is rejected\". Explain why (what happened to the commit hash), list the two ways to proceed, and say which one is safe if others may have pulled the old commit."
+        ],
+        "es": [
+          "Calentamiento: en cualquier repositorio que tengas, encuentra los últimos 5 commits que tocaron un archivo (`git log --oneline -n 5 -- <archivo>`) y luego muestra el diff completo del más antiguo con `git show`.",
+          "Núcleo: haz tres commits y practica cada reset en una rama desechable: `git reset --soft HEAD~1`, `git reset HEAD~1` y `git reset --hard HEAD~1`. Después de cada uno ejecuta `git status -s` y `git log --oneline` y anota adónde fue el cambio (índice, directorio de trabajo o ninguna parte).",
+          "Núcleo: escribe un script pequeño y una prueba (por ejemplo `test.sh`, que termina con 1 si falla), haz 8 commits, rompe la prueba a propósito en el commit 5 y deja que `git bisect run bash test.sh` lo encuentre. Anota cuántos pasos necesitó bisect comparado con revisar cada commit.",
+          "Extensión: borra una rama con commits sin integrar usando `git branch -D` y recupérala usando solo `git reflog` y `git branch`. Repítelo después de un `git reset --hard HEAD~3`.",
+          "Estilo examen: un compañero dice \"hice amend de un commit, pero mi push es rechazado\". Explica por qué (qué le pasó al hash del commit), enumera las dos formas de continuar y di cuál es segura si otros pudieron descargar el commit viejo."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What is the difference between `git diff`, `git diff --staged` and `git diff HEAD`?",
+          "After `git reset --soft HEAD~1`, `git reset HEAD~1` and `git reset --hard HEAD~1`, where does the undone change end up in each case?",
+          "You ran `git reset --hard HEAD~2` by mistake. How do you get the two commits back, and why does that work?",
+          "Why does `git bisect` need only about 7 steps to search 100 commits?"
+        ],
+        "es": [
+          "¿Cuál es la diferencia entre `git diff`, `git diff --staged` y `git diff HEAD`?",
+          "Después de `git reset --soft HEAD~1`, `git reset HEAD~1` y `git reset --hard HEAD~1`, ¿dónde queda el cambio deshecho en cada caso?",
+          "Ejecutaste `git reset --hard HEAD~2` por error. ¿Cómo recuperas los dos commits y por qué funciona?",
+          "¿Por qué `git bisect` necesita solo unos 7 pasos para buscar entre 100 commits?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Reading History",
+            "es": "Leer el historial"
+          },
+          "definition": {
+            "en": "Querying the commit graph with `git log` (formats such as `--oneline` and `--graph`, filters such as `-n`, `--author`, `--grep`, `-S`, `-- path` and ranges like `main..feature`) and inspecting single commits with `git show`; `git bisect` extends this to a binary search for the commit that introduced a bug.",
+            "es": "Consultar el grafo de commits con `git log` (formatos como `--oneline` y `--graph`, filtros como `-n`, `--author`, `--grep`, `-S`, `-- ruta` y rangos como `main..feature`) e inspeccionar commits individuales con `git show`; `git bisect` lleva esto a una búsqueda binaria del commit que introdujo un error."
+          }
+        },
+        {
+          "term": {
+            "en": "Comparing Changes",
+            "es": "Comparar cambios"
+          },
+          "definition": {
+            "en": "Showing what differs between two snapshots: working tree vs index (`git diff`), index vs `HEAD` (`git diff --staged`), working tree vs a commit (`git diff HEAD`) or two commits (`git diff A B`), as a patch, a `--stat` summary or `--name-only`; `git blame` annotates each line with the commit that last changed it.",
+            "es": "Mostrar qué cambia entre dos instantáneas: directorio de trabajo contra índice (`git diff`), índice contra `HEAD` (`git diff --staged`), directorio de trabajo contra un commit (`git diff HEAD`) o dos commits (`git diff A B`), como parche, resumen `--stat` o `--name-only`; `git blame` anota cada línea con el commit que la cambió por última vez."
+          }
+        },
+        {
+          "term": {
+            "en": "Reset and Amend",
+            "es": "Reset y amend"
+          },
+          "definition": {
+            "en": "Rewriting recent local history: `git commit --amend` replaces the last commit with a corrected one, and `git reset <commit>` moves the current branch to another commit, leaving the undone changes staged (`--soft`), unstaged (`--mixed`, the default) or discarded (`--hard`).",
+            "es": "Reescribir el historial local reciente: `git commit --amend` reemplaza el último commit por uno corregido y `git reset <commit>` mueve la rama actual a otro commit, dejando los cambios deshechos preparados (`--soft`), sin preparar (`--mixed`, el modo por defecto) o descartados (`--hard`)."
+          }
+        },
+        {
+          "term": {
+            "en": "Reflog Recovery",
+            "es": "Recuperación con el reflog"
+          },
+          "definition": {
+            "en": "The reflog is Git's local diary of every position `HEAD` (and each branch) has pointed to, with entries like `HEAD@{2}: reset: moving to HEAD~2`; because commits stay in the object database until garbage collection, any entry can be restored with `git reset --hard HEAD@{n}` or `git branch name HEAD@{n}`.",
+            "es": "El reflog es el diario local de Git con cada posición a la que apuntó `HEAD` (y cada rama), con entradas como `HEAD@{2}: reset: moving to HEAD~2`; como los commits permanecen en la base de objetos hasta la recolección de basura, cualquier entrada se puede restaurar con `git reset --hard HEAD@{n}` o `git branch nombre HEAD@{n}`."
+          }
+        },
+        {
+          "term": {
+            "en": "Stashing Work",
+            "es": "Guardar trabajo con stash"
+          },
+          "definition": {
+            "en": "Saving uncommitted changes onto a stack with `git stash push [-m message] [-u]` so the working tree becomes clean, then listing (`git stash list`), inspecting (`git stash show -p`) and reapplying them later with `git stash pop` (apply and drop) or `git stash apply` (apply and keep).",
+            "es": "Guardar cambios sin confirmar en una pila con `git stash push [-m mensaje] [-u]` para que el directorio de trabajo quede limpio, y luego listarlos (`git stash list`), revisarlos (`git stash show -p`) y volver a aplicarlos con `git stash pop` (aplica y descarta) o `git stash apply` (aplica y conserva)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Pro Git: Viewing the Commit History",
+            "es": "Pro Git: Ver el historial de commits"
+          },
+          "url": "https://git-scm.com/book/en/v2/Git-Basics-Viewing-the-Commit-History"
+        },
+        {
+          "label": {
+            "en": "Pro Git: Reset Demystified",
+            "es": "Pro Git: Reset desmitificado"
+          },
+          "url": "https://git-scm.com/book/en/v2/Git-Tools-Reset-Demystified"
+        },
+        {
+          "label": {
+            "en": "Pro Git: Stashing and Cleaning",
+            "es": "Pro Git: Stash y limpieza"
+          },
+          "url": "https://git-scm.com/book/en/v2/Git-Tools-Stashing-and-Cleaning"
+        },
+        {
+          "label": {
+            "en": "Git reference: git-bisect",
+            "es": "Referencia de Git: git-bisect"
+          },
+          "url": "https://git-scm.com/docs/git-bisect"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which command lists only the commits that are on `feature` but not on `main`?",
+            "es": "¿Qué comando lista solo los commits que están en `feature` pero no en `main`?"
+          },
+          "options": {
+            "en": [
+              "`git log feature..main`",
+              "`git log main..feature`",
+              "`git log main feature`",
+              "`git diff main feature`"
+            ],
+            "es": [
+              "`git log feature..main`",
+              "`git log main..feature`",
+              "`git log main feature`",
+              "`git diff main feature`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`A..B` means \"reachable from B but not from A\", so `main..feature` is exactly the work a pull request from `feature` would bring. Swapping the names shows the opposite set, and listing both names shows the union.",
+            "es": "`A..B` significa \"alcanzable desde B pero no desde A\", así que `main..feature` es justo el trabajo que traería un pull request desde `feature`. Invertir los nombres muestra el conjunto opuesto, y escribir ambos nombres muestra la unión."
+          }
+        },
+        {
+          "question": {
+            "en": "You edited `app.py` and ran `git add app.py`. Which command now shows that edit?",
+            "es": "Editaste `app.py` y ejecutaste `git add app.py`. ¿Qué comando muestra ahora esa edición?"
+          },
+          "options": {
+            "en": [
+              "`git diff`",
+              "`git diff --staged`",
+              "`git show`",
+              "`git log -p -1`"
+            ],
+            "es": [
+              "`git diff`",
+              "`git diff --staged`",
+              "`git show`",
+              "`git log -p -1`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Plain `git diff` compares the working tree with the index, and after `git add` they match, so it prints nothing. `--staged` (or `--cached`) compares the index with `HEAD`. `git show` and `git log -p` only show commits.",
+            "es": "`git diff` sin opciones compara el directorio de trabajo con el índice, y después de `git add` coinciden, así que no muestra nada. `--staged` (o `--cached`) compara el índice con `HEAD`. `git show` y `git log -p` solo muestran commits."
+          }
+        },
+        {
+          "question": {
+            "en": "After `git reset --soft HEAD~1`, where is the change from the undone commit?",
+            "es": "Después de `git reset --soft HEAD~1`, ¿dónde está el cambio del commit deshecho?"
+          },
+          "options": {
+            "en": [
+              "Deleted from the disk",
+              "In the working tree, unstaged",
+              "Still staged in the index, ready to commit again",
+              "Only in the reflog"
+            ],
+            "es": [
+              "Borrado del disco",
+              "En el directorio de trabajo, sin preparar",
+              "Todavía preparado en el índice, listo para confirmarlo otra vez",
+              "Solo en el reflog"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`--soft` moves only the branch pointer; index and working tree keep the content, so `git status` shows it as staged. `--mixed` would leave it unstaged and `--hard` would discard it.",
+            "es": "`--soft` mueve solo el puntero de la rama; el índice y el directorio de trabajo conservan el contenido, así que `git status` lo muestra como preparado. `--mixed` lo dejaría sin preparar y `--hard` lo descartaría."
+          }
+        },
+        {
+          "question": {
+            "en": "You forgot to add `style.css` to the commit you just made (not pushed yet). What is the cleanest fix?",
+            "es": "Olvidaste agregar `style.css` al commit que acabas de hacer (todavía sin publicar). ¿Cuál es la corrección más limpia?"
+          },
+          "options": {
+            "en": [
+              "`git add style.css` then `git commit --amend --no-edit`",
+              "`git revert HEAD` then commit again",
+              "`git reset --hard HEAD~1`",
+              "`git stash` then `git commit`"
+            ],
+            "es": [
+              "`git add style.css` y luego `git commit --amend --no-edit`",
+              "`git revert HEAD` y luego volver a confirmar",
+              "`git reset --hard HEAD~1`",
+              "`git stash` y luego `git commit`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Amending replaces the last commit with one that includes the file and keeps the message. Revert would add two extra commits, and `reset --hard` would throw away the work you just committed.",
+            "es": "Amend reemplaza el último commit por uno que incluye el archivo y conserva el mensaje. Revert agregaría dos commits extra, y `reset --hard` descartaría el trabajo que acabas de confirmar."
+          }
+        },
+        {
+          "question": {
+            "en": "`git reflog` shows `a1b2c3d HEAD@{1}: commit: Write paragraph 4` right after a bad `git reset --hard HEAD~2`. What does `git reset --hard HEAD@{1}` do?",
+            "es": "`git reflog` muestra `a1b2c3d HEAD@{1}: commit: Write paragraph 4` justo después de un `git reset --hard HEAD~2` equivocado. ¿Qué hace `git reset --hard HEAD@{1}`?"
+          },
+          "options": {
+            "en": [
+              "Moves HEAD one commit further back",
+              "Fails, because reset commits are deleted",
+              "Creates a revert commit",
+              "Moves the branch back to where HEAD was before the bad reset, restoring both commits"
+            ],
+            "es": [
+              "Mueve HEAD un commit más atrás",
+              "Falla, porque los commits del reset se borran",
+              "Crea un commit de revert",
+              "Devuelve la rama a donde estaba HEAD antes del reset equivocado, recuperando ambos commits"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "`HEAD@{1}` means \"where HEAD was one move ago\", not \"one commit back\" (that is `HEAD~1`). The commits still exist in the object database, so jumping there restores them.",
+            "es": "`HEAD@{1}` significa \"donde estaba HEAD hace un movimiento\", no \"un commit atrás\" (eso es `HEAD~1`). Los commits siguen existiendo en la base de objetos, así que saltar allí los recupera."
+          }
+        },
+        {
+          "question": {
+            "en": "You have a modified tracked file and a brand-new untracked file. What does a plain `git stash` save?",
+            "es": "Tienes un archivo con seguimiento modificado y un archivo nuevo sin seguimiento. ¿Qué guarda un `git stash` sin opciones?"
+          },
+          "options": {
+            "en": [
+              "Both files",
+              "Only the modification to the tracked file; the new file stays in the working tree",
+              "Only the new file",
+              "Nothing, because there is an untracked file"
+            ],
+            "es": [
+              "Ambos archivos",
+              "Solo la modificación del archivo con seguimiento; el archivo nuevo se queda en el directorio de trabajo",
+              "Solo el archivo nuevo",
+              "Nada, porque hay un archivo sin seguimiento"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "By default stash saves tracked changes (staged and unstaged) only. `git stash -u` (`--include-untracked`) also saves and removes untracked files.",
+            "es": "Por defecto stash guarda solo los cambios de archivos con seguimiento (preparados o no). `git stash -u` (`--include-untracked`) también guarda y quita los archivos sin seguimiento."
+          }
+        },
+        {
+          "question": {
+            "en": "A test passes at commit `v1.0` and fails at `HEAD`, with 120 commits in between. Roughly how many test runs does `git bisect` need to find the first bad commit?",
+            "es": "Una prueba pasa en el commit `v1.0` y falla en `HEAD`, con 120 commits entre ambos. ¿Cuántas ejecuciones de la prueba necesita aproximadamente `git bisect` para encontrar el primer commit malo?"
+          },
+          "options": {
+            "en": [
+              "About 7",
+              "About 60",
+              "120",
+              "It depends on how many files changed"
+            ],
+            "es": [
+              "Unas 7",
+              "Unas 60",
+              "120",
+              "Depende de cuántos archivos cambiaron"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Bisect halves the candidate range every step, so it needs about log2(120) ≈ 7 tests. Checking commits one by one could take all 120.",
+            "es": "Bisect divide a la mitad el rango de candidatos en cada paso, así que necesita unas log2(120) ≈ 7 pruebas. Revisar los commits uno por uno podría requerir los 120."
+          }
+        },
+        {
+          "question": {
+            "en": "Which situation calls for `git revert` rather than `git reset`?",
+            "es": "¿Qué situación requiere `git revert` en lugar de `git reset`?"
+          },
+          "options": {
+            "en": [
+              "Undoing a commit that only exists on your laptop",
+              "Combining your last two local commits into one",
+              "Undoing a commit that is already on the shared `main` branch",
+              "Unstaging a file you added by mistake"
+            ],
+            "es": [
+              "Deshacer un commit que solo existe en tu computadora",
+              "Combinar tus dos últimos commits locales en uno",
+              "Deshacer un commit que ya está en la rama compartida `main`",
+              "Sacar del índice un archivo que agregaste por error"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Revert adds a new inverse commit, so shared history only grows and teammates can pull normally. The other three are local operations where reset (or `git restore --staged`) is the right tool.",
+            "es": "Revert agrega un commit inverso nuevo, así que el historial compartido solo crece y tus compañeros pueden hacer pull con normalidad. Las otras tres son operaciones locales donde reset (o `git restore --staged`) es la herramienta adecuada."
+          }
+        }
+      ]
+    },
+    "git-collaboration": {
+      "minutes": 110,
+      "prerequisites": [
+        "git-branching-merging",
+        "git-history-undo"
+      ],
+      "whyItMatters": {
+        "en": "Most software you use is built in the open by people who never share an office: they fork, send pull requests, review, tag releases and backport fixes to old versions. The same mechanics power company repositories, so knowing how a fork stays in sync, what a tag really is, why a secret committed once lives on in history and how hooks catch mistakes before they land is what turns \"I can use Git\" into \"I can maintain a project\".",
+        "es": "La mayor parte del software que usas se construye en abierto por personas que nunca comparten oficina: hacen forks, envían pull requests, revisan, etiquetan versiones y llevan correcciones a versiones antiguas. Esa misma mecánica mueve los repositorios de las empresas, así que entender cómo un fork se mantiene sincronizado, qué es realmente una etiqueta, por qué un secreto confirmado una vez sigue vivo en el historial y cómo los hooks atrapan errores antes de que entren es lo que convierte \"sé usar Git\" en \"sé mantener un proyecto\"."
+      },
+      "objectives": {
+        "en": [
+          "Set up the fork workflow: clone your fork as `origin`, add the original as `upstream`, and keep `main` in sync with `git fetch upstream` and `git merge --ff-only upstream/main`.",
+          "Publish a branch to your fork with `git push -u origin <branch>`, explain what a pull request asks the maintainer to merge, and clean up merged branches locally and remotely.",
+          "Backport a single fix to a release branch with `git cherry-pick -x`, and explain why the copy has a different hash.",
+          "Create lightweight and annotated tags, choose version numbers with semantic versioning, write release notes from `git log v1.0.0..v1.1.0`, and read `git describe`.",
+          "Write `.gitignore` rules (globs, `dir/`, `!` negation), diagnose them with `git check-ignore -v`, untrack committed files with `git rm --cached`, and add pre-commit and commit-msg hooks."
+        ],
+        "es": [
+          "Configurar el flujo con fork: clonar tu fork como `origin`, agregar el original como `upstream` y mantener `main` sincronizado con `git fetch upstream` y `git merge --ff-only upstream/main`.",
+          "Publicar una rama en tu fork con `git push -u origin <rama>`, explicar qué le pide un pull request al mantenedor y limpiar las ramas ya integradas en local y en el remoto.",
+          "Llevar una sola corrección a una rama de versión con `git cherry-pick -x` y explicar por qué la copia tiene otro hash.",
+          "Crear etiquetas ligeras y anotadas, elegir números de versión con versionado semántico, escribir notas de versión a partir de `git log v1.0.0..v1.1.0` y leer `git describe`.",
+          "Escribir reglas de `.gitignore` (globs, `carpeta/`, negación con `!`), diagnosticarlas con `git check-ignore -v`, dejar de seguir archivos confirmados con `git rm --cached` y agregar hooks pre-commit y commit-msg."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Branch, merge and rebase confidently (Branching module)",
+          "Fetch, pull and push with a remote, and read `git log --oneline --graph`"
+        ],
+        "es": [
+          "Crear ramas, hacer merge y rebase con confianza (módulo de ramas)",
+          "Hacer fetch, pull y push con un remoto, y leer `git log --oneline --graph`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "In the fork workflow you push only to `origin` (your fork) and only pull from `upstream` (the original); a pull request is a request for the maintainer to merge a branch of your fork.",
+          "`git cherry-pick` copies the change of one commit onto the current branch as a new commit (new parent, new hash); `-x` records the original hash so the backport can be traced.",
+          "An annotated tag (`git tag -a`) is a real object with a tagger, date and message and is what releases should use; a lightweight tag is just a name for a commit. Tags are not pushed unless you push them.",
+          "`.gitignore` only affects untracked files: to stop tracking a committed file use `git rm --cached`, and treat any secret that was ever committed as leaked, because it remains in history."
+        ],
+        "es": [
+          "En el flujo con fork solo haces push a `origin` (tu fork) y solo traes cambios de `upstream` (el original); un pull request es una petición al mantenedor para que integre una rama de tu fork.",
+          "`git cherry-pick` copia el cambio de un commit en la rama actual como un commit nuevo (otro padre, otro hash); `-x` registra el hash original para poder rastrear el backport.",
+          "Una etiqueta anotada (`git tag -a`) es un objeto real con autor, fecha y mensaje, y es la que deben usar las versiones; una etiqueta ligera es solo un nombre para un commit. Las etiquetas no se publican a menos que las publiques.",
+          "`.gitignore` solo afecta a archivos sin seguimiento: para dejar de seguir un archivo confirmado usa `git rm --cached`, y trata cualquier secreto que se haya confirmado alguna vez como filtrado, porque sigue en el historial."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Working directly on your fork's `main`: once it diverges from upstream every sync needs a merge. Keep `main` identical to upstream and do all work on branches.",
+          "Adding a secret to `.gitignore` after committing it and believing it is gone; it is still in every earlier commit and on the remote, so revoke the credential first.",
+          "Creating a release tag locally and forgetting to push it (`git push origin v1.2.0` or `--follow-tags`), so nobody else sees the release.",
+          "Relying on hooks for enforcement: hooks in `.git/hooks` are not cloned and can be skipped with `--no-verify`, so the real gate must be CI on the server."
+        ],
+        "es": [
+          "Trabajar directamente en el `main` de tu fork: cuando diverge de upstream, cada sincronización necesita un merge. Mantén `main` idéntico a upstream y haz todo el trabajo en ramas.",
+          "Agregar un secreto a `.gitignore` después de confirmarlo y creer que desapareció; sigue en todos los commits anteriores y en el remoto, así que primero revoca la credencial.",
+          "Crear una etiqueta de versión en local y olvidar publicarla (`git push origin v1.2.0` o `--follow-tags`), de modo que nadie más ve la versión.",
+          "Confiar en los hooks para imponer reglas: los hooks de `.git/hooks` no se clonan y se pueden saltar con `--no-verify`, así que el control real debe ser la CI en el servidor."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: fork any small public repository on GitHub, clone your fork, add the original as `upstream`, and confirm with `git remote -v` that you have two remotes.",
+          "Core: in a local practice setup (two bare repositories playing the original and your fork), make upstream move ahead by two commits and sync your fork's `main` using only `fetch`, `merge --ff-only` and `push`.",
+          "Core: create a `release/1.0` branch from a tagged commit, make three commits on `main` (one of them a fix), and backport only the fix with `git cherry-pick -x`. Tag the result `v1.0.1` and check `git describe`.",
+          "Stretch: write a `.gitignore` for a Python project (virtual environment, `__pycache__/`, `.env`, build output, but keep one sample `.env.example`), and prove each rule with `git check-ignore -v`.",
+          "Exam-style: a teammate committed an API key in `config.js` three commits ago and pushed. List, in order, what must happen (credential, repository, history, team) and explain why `git rm --cached` alone is not enough."
+        ],
+        "es": [
+          "Calentamiento: haz un fork de cualquier repositorio público pequeño en GitHub, clona tu fork, agrega el original como `upstream` y confirma con `git remote -v` que tienes dos remotos.",
+          "Núcleo: en una práctica local (dos repositorios bare que hacen de original y de tu fork), haz que upstream avance dos commits y sincroniza el `main` de tu fork usando solo `fetch`, `merge --ff-only` y `push`.",
+          "Núcleo: crea una rama `release/1.0` desde un commit etiquetado, haz tres commits en `main` (uno de ellos una corrección) y lleva solo la corrección con `git cherry-pick -x`. Etiqueta el resultado como `v1.0.1` y revisa `git describe`.",
+          "Extensión: escribe un `.gitignore` para un proyecto de Python (entorno virtual, `__pycache__/`, `.env`, resultados de compilación, pero conservando un `.env.example` de muestra) y comprueba cada regla con `git check-ignore -v`.",
+          "Estilo examen: un compañero confirmó una clave de API en `config.js` hace tres commits y la publicó. Enumera en orden lo que debe pasar (credencial, repositorio, historial, equipo) y explica por qué `git rm --cached` por sí solo no basta."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In the fork workflow, what are `origin` and `upstream`, and which one do you push to?",
+          "Why does a cherry-picked commit get a different hash from the original, and what does `-x` add?",
+          "What is the difference between a lightweight tag and an annotated tag, and which should a release use?",
+          "You added `secrets.env` to `.gitignore`, but `git status` still shows it as modified. Why, and how do you fix it?"
+        ],
+        "es": [
+          "En el flujo con fork, ¿qué son `origin` y `upstream`, y a cuál le haces push?",
+          "¿Por qué un commit copiado con cherry-pick tiene un hash distinto del original y qué agrega `-x`?",
+          "¿Cuál es la diferencia entre una etiqueta ligera y una anotada, y cuál debería usar una versión?",
+          "Agregaste `secrets.env` a `.gitignore`, pero `git status` todavía lo muestra como modificado. ¿Por qué y cómo lo arreglas?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Forks and Upstream Remotes",
+            "es": "Forks y remotos upstream"
+          },
+          "definition": {
+            "en": "A fork is a server-side copy of someone else's repository under your account; locally you clone the fork as `origin`, register the original as a second remote called `upstream`, sync with `git fetch upstream` plus a fast-forward of `main`, and propose changes by pushing a branch to `origin` and opening a pull request.",
+            "es": "Un fork es una copia en el servidor del repositorio de otra persona, bajo tu cuenta; en local clonas el fork como `origin`, registras el original como un segundo remoto llamado `upstream`, sincronizas con `git fetch upstream` más un fast-forward de `main` y propones cambios publicando una rama en `origin` y abriendo un pull request."
+          }
+        },
+        {
+          "term": {
+            "en": "Cherry-pick and Backports",
+            "es": "Cherry-pick y backports"
+          },
+          "definition": {
+            "en": "`git cherry-pick <commit>` applies the change introduced by one commit on top of the current branch as a new commit; a backport uses it to copy a fix from `main` to an older release branch, usually with `-x` so the message records the original commit.",
+            "es": "`git cherry-pick <commit>` aplica el cambio que introdujo un commit encima de la rama actual como un commit nuevo; un backport lo usa para copiar una corrección de `main` a una rama de versión antigua, normalmente con `-x` para que el mensaje registre el commit original."
+          }
+        },
+        {
+          "term": {
+            "en": "Tags and Releases",
+            "es": "Etiquetas y versiones"
+          },
+          "definition": {
+            "en": "A tag is a fixed name for a commit: lightweight tags are bare references, while annotated tags (`git tag -a -m`) are objects with tagger, date and message; releases are tagged with semantic versions (MAJOR.MINOR.PATCH), described with `git describe` and announced with notes built from `git log previous..new`.",
+            "es": "Una etiqueta es un nombre fijo para un commit: las ligeras son referencias simples, mientras que las anotadas (`git tag -a -m`) son objetos con autor, fecha y mensaje; las versiones se etiquetan con versionado semántico (MAYOR.MENOR.PARCHE), se describen con `git describe` y se anuncian con notas construidas con `git log anterior..nueva`."
+          }
+        },
+        {
+          "term": {
+            "en": "Ignore Rules and Repository Hygiene",
+            "es": "Reglas de ignorado e higiene del repositorio"
+          },
+          "definition": {
+            "en": "Keeping generated files, local settings and secrets out of the repository with `.gitignore` patterns (globs, `dir/` for folders, `!` to re-include, `**` for any depth), checking them with `git check-ignore -v`, untracking already committed files with `git rm --cached` and removing untracked clutter with `git clean -n` then `-f`.",
+            "es": "Mantener fuera del repositorio los archivos generados, la configuración local y los secretos con patrones de `.gitignore` (globs, `carpeta/` para carpetas, `!` para volver a incluir, `**` para cualquier profundidad), comprobarlos con `git check-ignore -v`, dejar de seguir archivos ya confirmados con `git rm --cached` y quitar basura sin seguimiento con `git clean -n` y luego `-f`."
+          }
+        },
+        {
+          "term": {
+            "en": "Hooks and Automation",
+            "es": "Hooks y automatización"
+          },
+          "definition": {
+            "en": "Hooks are executable scripts Git runs at fixed moments, such as `pre-commit` (before a commit is created) and `commit-msg` (to validate the message); a non-zero exit cancels the operation. They live in `.git/hooks`, are not cloned, can be shared through `core.hooksPath`, and complement rather than replace server-side CI.",
+            "es": "Los hooks son scripts ejecutables que Git corre en momentos fijos, como `pre-commit` (antes de crear un commit) y `commit-msg` (para validar el mensaje); si terminan con un código distinto de cero, la operación se cancela. Viven en `.git/hooks`, no se clonan, se pueden compartir con `core.hooksPath` y complementan, sin reemplazar, a la CI del servidor."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Pro Git: Contributing to a Project",
+            "es": "Pro Git: Contribuir a un proyecto"
+          },
+          "url": "https://git-scm.com/book/en/v2/Distributed-Git-Contributing-to-a-Project"
+        },
+        {
+          "label": {
+            "en": "GitHub Docs: Syncing a fork",
+            "es": "Documentación de GitHub: Sincronizar un fork"
+          },
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork"
+        },
+        {
+          "label": {
+            "en": "Pro Git: Tagging",
+            "es": "Pro Git: Etiquetas"
+          },
+          "url": "https://git-scm.com/book/en/v2/Git-Basics-Tagging"
+        },
+        {
+          "label": {
+            "en": "Pro Git: Git Hooks",
+            "es": "Pro Git: Hooks de Git"
+          },
+          "url": "https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "You cloned your fork. Upstream (the original project) has new commits. Which sequence updates your local `main` and your fork without a merge commit?",
+            "es": "Clonaste tu fork. Upstream (el proyecto original) tiene commits nuevos. ¿Qué secuencia actualiza tu `main` local y tu fork sin commit de merge?"
+          },
+          "options": {
+            "en": [
+              "`git pull origin main` then `git push upstream main`",
+              "`git fetch upstream`, `git merge --ff-only upstream/main`, `git push origin main`",
+              "`git push --force origin main`",
+              "`git clone` the original again"
+            ],
+            "es": [
+              "`git pull origin main` y luego `git push upstream main`",
+              "`git fetch upstream`, `git merge --ff-only upstream/main`, `git push origin main`",
+              "`git push --force origin main`",
+              "Volver a hacer `git clone` del original"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Fetch brings upstream's commits into `upstream/main`, the fast-forward moves your `main` without a merge commit, and the push updates your fork. You normally have no permission to push to upstream at all.",
+            "es": "Fetch trae los commits de upstream a `upstream/main`, el fast-forward mueve tu `main` sin commit de merge y el push actualiza tu fork. Normalmente ni siquiera tienes permiso para hacer push a upstream."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a pull request from your fork actually ask for?",
+            "es": "¿Qué pide realmente un pull request desde tu fork?"
+          },
+          "options": {
+            "en": [
+              "That the maintainer merges a branch of your fork into a branch of the original repository",
+              "That GitHub copies your whole fork over the original",
+              "That Git runs `git pull` on the maintainer's laptop",
+              "That your fork is deleted after review"
+            ],
+            "es": [
+              "Que el mantenedor integre una rama de tu fork en una rama del repositorio original",
+              "Que GitHub copie tu fork completo encima del original",
+              "Que Git ejecute `git pull` en la computadora del mantenedor",
+              "Que tu fork se borre después de la revisión"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A pull request is a review-and-merge request between two branches (yours and the base). Nothing is copied until a maintainer merges it, and your fork stays.",
+            "es": "Un pull request es una petición de revisión e integración entre dos ramas (la tuya y la base). No se copia nada hasta que un mantenedor lo integra, y tu fork se conserva."
+          }
+        },
+        {
+          "question": {
+            "en": "You cherry-pick commit `c1ec285` from `main` onto `release/1.0`. Why is the new commit's hash different?",
+            "es": "Haces cherry-pick del commit `c1ec285` de `main` a `release/1.0`. ¿Por qué el hash del commit nuevo es distinto?"
+          },
+          "options": {
+            "en": [
+              "Because cherry-pick compresses the commit",
+              "Because the commit message is always changed",
+              "Because it has a different parent (and usually a different tree), and the hash covers both",
+              "It is not different; cherry-pick moves the original commit"
+            ],
+            "es": [
+              "Porque cherry-pick comprime el commit",
+              "Porque el mensaje del commit siempre cambia",
+              "Porque tiene otro padre (y normalmente otro árbol), y el hash cubre ambos",
+              "No es distinto; cherry-pick mueve el commit original"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A commit's hash is computed from its tree, parents, author, committer and message. On another branch the parent differs, so it is a new commit; the original stays on `main`.",
+            "es": "El hash de un commit se calcula a partir de su árbol, sus padres, el autor, quien confirma y el mensaje. En otra rama el padre es distinto, así que es un commit nuevo; el original sigue en `main`."
+          }
+        },
+        {
+          "question": {
+            "en": "Your project is at `v2.3.1`. You add a new option without breaking existing usage. Under semantic versioning, what is the next version?",
+            "es": "Tu proyecto está en `v2.3.1`. Agregas una opción nueva sin romper el uso existente. Según el versionado semántico, ¿cuál es la siguiente versión?"
+          },
+          "options": {
+            "en": [
+              "`v3.0.0`",
+              "`v2.3.2`",
+              "`v2.4.1`",
+              "`v2.4.0`"
+            ],
+            "es": [
+              "`v3.0.0`",
+              "`v2.3.2`",
+              "`v2.4.1`",
+              "`v2.4.0`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A backwards-compatible feature bumps MINOR and resets PATCH: 2.4.0. MAJOR is for breaking changes and PATCH for backwards-compatible bug fixes.",
+            "es": "Una funcionalidad compatible hacia atrás sube MENOR y reinicia PARCHE: 2.4.0. MAYOR es para cambios incompatibles y PARCHE para correcciones compatibles."
+          }
+        },
+        {
+          "question": {
+            "en": "`git describe` prints `v1.0.0-3-g0895a1c`. What does it mean?",
+            "es": "`git describe` muestra `v1.0.0-3-g0895a1c`. ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "Version 1.0.0 was released 3 times",
+              "HEAD is 3 commits after the tag `v1.0.0`, at commit `0895a1c`",
+              "The tag `v1.0.0` is 3 days old",
+              "There are 3 tags, the newest is `g0895a1c`"
+            ],
+            "es": [
+              "La versión 1.0.0 se publicó 3 veces",
+              "HEAD está 3 commits después de la etiqueta `v1.0.0`, en el commit `0895a1c`",
+              "La etiqueta `v1.0.0` tiene 3 días",
+              "Hay 3 etiquetas y la más reciente es `g0895a1c`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The format is `<nearest tag>-<commits since it>-g<abbreviated hash>` (the `g` stands for git). When HEAD is exactly on a tag, describe prints just the tag name.",
+            "es": "El formato es `<etiqueta más cercana>-<commits desde ella>-g<hash abreviado>` (la `g` significa git). Cuando HEAD está exactamente en una etiqueta, describe muestra solo su nombre."
+          }
+        },
+        {
+          "question": {
+            "en": "`.env` was committed last week. Today you add `.env` to `.gitignore`. What happens?",
+            "es": "`.env` se confirmó la semana pasada. Hoy agregas `.env` a `.gitignore`. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "Git keeps tracking `.env`; you must run `git rm --cached .env` and commit, and the old commits still contain it",
+              "Git deletes `.env` from all previous commits",
+              "Git deletes `.env` from your disk",
+              "Git stops tracking it automatically on the next commit"
+            ],
+            "es": [
+              "Git sigue siguiendo `.env`; debes ejecutar `git rm --cached .env` y confirmar, y los commits viejos todavía lo contienen",
+              "Git borra `.env` de todos los commits anteriores",
+              "Git borra `.env` de tu disco",
+              "Git deja de seguirlo automáticamente en el próximo commit"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Ignore rules only apply to untracked files. `git rm --cached` untracks it from now on, but history is unchanged, so a leaked secret must be revoked.",
+            "es": "Las reglas de ignorado solo se aplican a archivos sin seguimiento. `git rm --cached` deja de seguirlo desde ahora, pero el historial no cambia, así que un secreto filtrado debe revocarse."
+          }
+        },
+        {
+          "question": {
+            "en": "With this `.gitignore`:\n```\n*.log\n!keep.log\n```\nwhich files are ignored?",
+            "es": "Con este `.gitignore`:\n```\n*.log\n!keep.log\n```\n¿qué archivos se ignoran?"
+          },
+          "options": {
+            "en": [
+              "All `.log` files including `keep.log`",
+              "Only `keep.log`",
+              "No files, because the rules cancel out",
+              "Every `.log` file except `keep.log`"
+            ],
+            "es": [
+              "Todos los `.log`, incluido `keep.log`",
+              "Solo `keep.log`",
+              "Ningún archivo, porque las reglas se anulan",
+              "Todos los `.log` excepto `keep.log`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Rules are read top to bottom and the last matching rule wins: `*.log` ignores every log file, then `!keep.log` re-includes that one. `git check-ignore -v keep.log` shows the negation as the deciding rule.",
+            "es": "Las reglas se leen de arriba abajo y gana la última que coincide: `*.log` ignora todos los logs y luego `!keep.log` vuelve a incluir ese. `git check-ignore -v keep.log` muestra la negación como la regla decisiva."
+          }
+        },
+        {
+          "question": {
+            "en": "A `pre-commit` hook exits with status 1. What happens to the commit?",
+            "es": "Un hook `pre-commit` termina con estado 1. ¿Qué le pasa al commit?"
+          },
+          "options": {
+            "en": [
+              "It is created, and a warning is printed",
+              "It is created on a separate branch",
+              "It is not created; your staged changes stay staged",
+              "Git deletes the staged changes"
+            ],
+            "es": [
+              "Se crea y se muestra una advertencia",
+              "Se crea en una rama aparte",
+              "No se crea; tus cambios preparados siguen preparados",
+              "Git borra los cambios preparados"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Any non-zero exit from `pre-commit` aborts the commit and leaves the index untouched, so you can fix the problem and commit again. `git commit --no-verify` skips the hook, which is why CI must also check.",
+            "es": "Cualquier salida distinta de cero de `pre-commit` cancela el commit y deja el índice intacto, así que puedes corregir el problema y volver a confirmar. `git commit --no-verify` se salta el hook, por eso la CI también debe revisar."
           }
         }
       ]
