@@ -660,6 +660,66 @@
     { "en": "E[X + Y] = E[X] + E[Y] (and E[cX] = cE[X]). No: it holds for any random variables, which is what makes indicator-variable arguments work.",
       "es": "E[X + Y] = E[X] + E[Y] (y E[cX] = cE[X]). No: vale para cualesquiera variables aleatorias, y por eso funcionan los argumentos con variables indicadoras." }
   ],
+  "discrete-predicate-logic": [
+    { "en": "The first is true: for each x take y = x + 1. The second is false: it claims one integer larger than every integer, including itself. The first lets y depend on x; the second needs one y for all x.",
+      "es": "El primero es verdadero: para cada x toma y = x + 1. El segundo es falso: afirma que hay un entero mayor que todos los enteros, incluido él mismo. El primero deja que y dependa de x; el segundo necesita un solo y para todos los x." },
+    { "en": "There is an ε > 0 such that for every δ > 0 there is an x with |x| < δ and |f(x)| ≥ ε. Each quantifier flips and the inner conditional becomes \"hypothesis and not conclusion\".",
+      "es": "Existe un ε > 0 tal que para todo δ > 0 hay un x con |x| < δ y |f(x)| ≥ ε. Cada cuantificador se invierte y el condicional interior se vuelve \"hipótesis y no conclusión\"." },
+    { "en": "It affirms the consequent (p → q, q ⊢ p). The tests can run and the build still fail, so the premises can be true while the conclusion is false.",
+      "es": "Afirma el consecuente (p → q, q ⊢ p). Las pruebas pueden correr y la compilación fallar de todos modos, así que las premisas pueden ser verdaderas y la conclusión falsa." },
+    { "en": "Existence: some x satisfies P (exhibit it or argue it must exist). Uniqueness: if x and y both satisfy P, then x = y.",
+      "es": "Existencia: algún x cumple P (exhíbelo o argumenta que debe existir). Unicidad: si x e y cumplen P, entonces x = y." }
+  ],
+  "discrete-relations-orders": [
+    { "en": "Compute the Boolean square M² (entry ij is 1 when some k has mᵢₖ = mₖⱼ = 1). R is transitive exactly when every 1 of M² is already a 1 of M.",
+      "es": "Calcula el cuadrado booleano M² (la entrada ij es 1 cuando algún k cumple mᵢₖ = mₖⱼ = 1). R es transitiva exactamente cuando cada 1 de M² ya es un 1 de M." },
+    { "en": "In round k it sets wᵢⱼ = 1 whenever wᵢₖ = 1 and wₖⱼ = 1, so paths may now pass through vertex k. k must be the outer loop: after round k the matrix records every path whose intermediate vertices are among 1, …, k.",
+      "es": "En la ronda k pone wᵢⱼ = 1 siempre que wᵢₖ = 1 y wₖⱼ = 1, así que los caminos ahora pueden pasar por el vértice k. k debe ser el ciclo exterior: después de la ronda k la matriz registra todo camino cuyos vértices intermedios están entre 1, …, k." },
+    { "en": "14: each block of size k gives k² pairs, so 4 + 1 + 9 = 14.",
+      "es": "14: cada bloque de tamaño k da k² pares, así que 4 + 1 + 9 = 14." },
+    { "en": "Minimal: 2 and 3 (nothing else in the set divides them). Maximal: 8 and 12 (they divide nothing else in the set). There is no greatest element, because 8 and 12 do not divide each other.",
+      "es": "Minimales: 2 y 3 (nada más del conjunto los divide). Maximales: 8 y 12 (no dividen a nada más del conjunto). No hay máximo, porque 8 y 12 no se dividen entre sí." }
+  ],
+  "discrete-recurrences": [
+    { "en": "Split by the last bit. Strings ending in 1 are any valid string of length n − 1 followed by 1 (aₙ₋₁ of them). Strings ending in 0 must end in 10, so they are a valid string of length n − 2 followed by 10 (aₙ₋₂ of them). The two cases are disjoint.",
+      "es": "Separa según el último bit. Las cadenas que terminan en 1 son cualquier cadena válida de longitud n − 1 seguida de 1 (hay aₙ₋₁). Las que terminan en 0 deben terminar en 10, así que son una cadena válida de longitud n − 2 seguida de 10 (hay aₙ₋₂). Los dos casos son disjuntos." },
+    { "en": "aₙ = (α + βn)3ⁿ. With only 3ⁿ you would have one constant and could not match two initial values; for a double root, n·3ⁿ also satisfies the recurrence, giving the second independent solution.",
+      "es": "aₙ = (α + βn)3ⁿ. Solo con 3ⁿ tendrías una constante y no podrías ajustar dos valores iniciales; con raíz doble, n·3ⁿ también satisface la recurrencia y da la segunda solución independiente." },
+    { "en": "c·2ⁿ already solves the homogeneous recurrence aₙ = 2aₙ₋₁, so substituting gives c2ⁿ = c2ⁿ + 2ⁿ, impossible. Try c·n·2ⁿ: cn2ⁿ = c(n − 1)2ⁿ + 2ⁿ gives c = 1.",
+      "es": "c·2ⁿ ya resuelve la recurrencia homogénea aₙ = 2aₙ₋₁, así que al sustituir da c2ⁿ = c2ⁿ + 2ⁿ, imposible. Prueba c·n·2ⁿ: cn2ⁿ = c(n − 1)2ⁿ + 2ⁿ da c = 1." },
+    { "en": "a = 2, b = 2, d = 1 = log₂ 2, so Θ(n log n). Exactly, unrolling k levels gives T(n) = nT(1) + kn = n log₂ n + n.",
+      "es": "a = 2, b = 2, d = 1 = log₂ 2, así que Θ(n log n). Exactamente, desenrollar k niveles da T(n) = nT(1) + kn = n log₂ n + n." }
+  ],
+  "discrete-advanced-counting": [
+    { "en": "|A ∪ B ∪ C| = |A| + |B| + |C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|. An element in all three is counted 3 times by the singles and subtracted 3 times by the pairs, so it would be counted 0 times; adding the triple brings it back to exactly once.",
+      "es": "|A ∪ B ∪ C| = |A| + |B| + |C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|. Un elemento que está en los tres se cuenta 3 veces en los individuales y se resta 3 veces en los pares, así que quedaría contado 0 veces; sumar la triple lo devuelve a exactamente una vez." },
+    { "en": "A permutation in which no element stays in its own position. Dₙ/n! approaches 1/e ≈ 0.368, so a bit more than a third of all permutations are derangements.",
+      "es": "Una permutación en la que ningún elemento queda en su propia posición. Dₙ/n! tiende a 1/e ≈ 0.368, así que algo más de un tercio de todas las permutaciones son desarreglos." },
+    { "en": "37 = 12·3 + 1. With 36 people every month could have exactly 3; the 37th forces some month to have 4.",
+      "es": "37 = 12·3 + 1. Con 36 personas cada mes podría tener exactamente 3; la persona 37 obliga a que algún mes tenga 4." },
+    { "en": "Balanced strings of n pairs of parentheses, binary trees with n nodes, monotone lattice paths from (0,0) to (n,n) that never go above the diagonal, triangulations of an (n + 2)-gon. C₄ = C(8, 4)/5 = 70/5 = 14.",
+      "es": "Cadenas balanceadas de n pares de paréntesis, árboles binarios con n nodos, caminos monótonos en la cuadrícula de (0,0) a (n,n) que nunca pasan sobre la diagonal, triangulaciones de un polígono de n + 2 lados. C₄ = C(8, 4)/5 = 70/5 = 14." }
+  ],
+  "discrete-trees-graph-algorithms": [
+    { "en": "n = mi + 1 = 3·13 + 1 = 40 vertices, and l = (m − 1)i + 1 = 2·13 + 1 = 27 leaves (check: 13 + 27 = 40).",
+      "es": "n = mi + 1 = 3·13 + 1 = 40 vértices, y l = (m − 1)i + 1 = 2·13 + 1 = 27 hojas (comprobación: 13 + 27 = 40)." },
+    { "en": "For any split of the vertices into two sides, a lightest edge crossing between the sides belongs to some minimum spanning tree. When Kruskal adds an edge joining components C and D, it is the lightest edge crossing the cut (C, rest), so it is safe.",
+      "es": "Para cualquier división de los vértices en dos lados, una arista más ligera que cruza entre los lados pertenece a algún árbol generador mínimo. Cuando Kruskal agrega una arista que une las componentes C y D, es la más ligera que cruza el corte (C, resto), así que es segura." },
+    { "en": "It finalizes a vertex as soon as it has the smallest tentative distance, assuming no later path can be shorter. A negative edge found later can lower that distance, but the vertex is never revisited.",
+      "es": "Fija un vértice en cuanto tiene la menor distancia tentativa, suponiendo que ningún camino posterior puede ser más corto. Una arista negativa encontrada después puede bajar esa distancia, pero el vértice nunca se vuelve a visitar." },
+    { "en": "A path between two unmatched vertices whose edges alternate between not in M and in M. Flipping it increases the matching by one; Berge's theorem says M is maximum exactly when no augmenting path exists.",
+      "es": "Un camino entre dos vértices libres cuyas aristas alternan entre fuera de M y dentro de M. Invertirlo aumenta el emparejamiento en uno; el teorema de Berge dice que M es máximo exactamente cuando no existe camino aumentante." }
+  ],
+  "discrete-probability-expectation": [
+    { "en": "First 6 and sum 7: P = 1/36 = (1/6)(1/6), independent. First 6 and sum 8: P = 1/36 but (1/6)(5/36) = 5/216, so not independent: a 6 makes a sum of 8 more likely (1/6 instead of 5/36).",
+      "es": "Primer dado 6 y suma 7: P = 1/36 = (1/6)(1/6), independientes. Primer dado 6 y suma 8: P = 1/36 pero (1/6)(5/36) = 5/216, así que no son independientes: un 6 hace más probable la suma 8 (1/6 en lugar de 5/36)." },
+    { "en": "Because of the base rate. If only 10% have the condition and the test is positive for 90% of them and 10% of the rest, positives are 0.09 true and 0.09 false, so half of the positives are wrong.",
+      "es": "Por la tasa base. Si solo 10% tiene la condición y la prueba es positiva para 90% de ellos y 10% del resto, los positivos son 0.09 verdaderos y 0.09 falsos, así que la mitad de los positivos están equivocados." },
+    { "en": "Let Iᵢ = 1 if element i is fixed. P(Iᵢ = 1) = 1/n, so E[Iᵢ] = 1/n. The number of fixed points is Σ Iᵢ, and by linearity its expectation is n·(1/n) = 1, even though the Iᵢ are dependent.",
+      "es": "Sea Iᵢ = 1 si el elemento i queda fijo. P(Iᵢ = 1) = 1/n, así que E[Iᵢ] = 1/n. El número de puntos fijos es Σ Iᵢ, y por linealidad su esperanza es n·(1/n) = 1, aunque las Iᵢ sean dependientes." },
+    { "en": "P(|X − μ| ≥ t) ≤ Var(X)/t². Here μ = 50 and Var = 100·(1/4) = 25, so the bound is 25/100 = 1/4. The true probability is only about 0.057.",
+      "es": "P(|X − μ| ≥ t) ≤ Var(X)/t². Aquí μ = 50 y Var = 100·(1/4) = 25, así que la cota es 25/100 = 1/4. La probabilidad real es solo de unos 0.057." }
+  ],
   "js-foundations": [
     { "en": "`+` is both addition and string joining: if either side is a string, JavaScript converts the other side to a string and joins them, so you get `'53'`. `-` only means subtraction, so both sides are converted to numbers and the result is `2`.",
       "es": "`+` sirve tanto para sumar como para unir cadenas: si alguno de los lados es una cadena, JavaScript convierte el otro lado en cadena y los une, así que obtienes `'53'`. `-` solo significa resta, así que ambos lados se convierten en números y el resultado es `2`." },

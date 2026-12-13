@@ -154,6 +154,12 @@
   "lambda-streams",
   "file-io",
   "combinatorics-discrete-probability",
+  "discrete-predicate-logic",
+  "discrete-relations-orders",
+  "discrete-recurrences",
+  "discrete-advanced-counting",
+  "discrete-trees-graph-algorithms",
+  "discrete-probability-expectation",
   "greedy-algorithms",
   "dynamic-programming",
   "testing-junit",
@@ -383,6 +389,12 @@
   "discrete-induction-recursion": "discrete",
   "discrete-number-theory": "discrete",
   "combinatorics-discrete-probability": "discrete",
+  "discrete-predicate-logic": "discrete",
+  "discrete-relations-orders": "discrete",
+  "discrete-recurrences": "discrete",
+  "discrete-advanced-counting": "discrete",
+  "discrete-trees-graph-algorithms": "discrete",
+  "discrete-probability-expectation": "discrete",
   "discrete-graph-theory": "discrete",
   "assembly-registers-memory": "assembly",
   "assembly-control-flow-procedures": "assembly",
@@ -945,6 +957,108 @@
    "es": {
     "title": "Conteo y probabilidad",
     "description": "Contar sin enumerar: las reglas de la suma y del producto, permutaciones y combinaciones con y sin repetición (estrellas y barras), el teorema del binomio y las demostraciones combinatorias, el principio del palomar e inclusión–exclusión, y luego probabilidad discreta con probabilidad condicional, la regla de Bayes y el valor esperado."
+   }
+  },
+  {
+   "id": "discrete-predicate-logic",
+   "title": "Predicate Logic and Proof Strategies",
+   "description": "The second pass at logic that a university course makes: nested quantifiers read, evaluated and negated, valid arguments built from rules of inference and resolution, reasoning with quantified premises, existence and uniqueness proofs, and how to plan a proof and spot a fallacy, all worked by hand.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Nested Quantifiers",
+    "Rules of Inference",
+    "Inference with Quantifiers",
+    "Existence and Uniqueness Proofs",
+    "Proof Strategy and Fallacies"
+   ],
+   "es": {
+    "title": "Lógica de predicados y estrategias de demostración",
+    "description": "La segunda vuelta a la lógica que da un curso universitario: cuantificadores anidados leídos, evaluados y negados, argumentos válidos construidos con reglas de inferencia y resolución, razonamiento con premisas cuantificadas, demostraciones de existencia y unicidad, y cómo planear una demostración y detectar una falacia, todo resuelto a mano."
+   }
+  },
+  {
+   "id": "discrete-relations-orders",
+   "title": "Relations, Closures and Orders",
+   "description": "Relations as matrices and digraphs: composing relations with Boolean products, reflexive, symmetric and transitive closures with Warshall's algorithm, equivalence classes and the partitions they make, partial orders with bounds and lattices, and topological sorting, all worked by hand.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Relation Matrices and Composition",
+    "Closures and Warshall's Algorithm",
+    "Equivalence Classes and Partitions",
+    "Partial Orders and Lattices",
+    "Topological Sorting"
+   ],
+   "es": {
+    "title": "Relaciones, cerraduras y órdenes",
+    "description": "Las relaciones como matrices y dígrafos: composición de relaciones con productos booleanos, cerraduras reflexiva, simétrica y transitiva con el algoritmo de Warshall, clases de equivalencia y las particiones que forman, órdenes parciales con cotas y retículos, y ordenamiento topológico, todo resuelto a mano."
+   }
+  },
+  {
+   "id": "discrete-recurrences",
+   "title": "Solving Recurrences",
+   "description": "Turn counting problems and algorithms into recurrence relations and solve them exactly: characteristic equations with distinct and repeated roots, particular solutions for non-homogeneous recurrences, generating functions for sequences and counting, and the Master theorem with exact unrolling and proof by substitution, all worked by hand.",
+   "difficulty": "advanced",
+   "topics": [
+    "Modeling with Recurrences",
+    "Linear Homogeneous Recurrences",
+    "Nonhomogeneous Recurrences",
+    "Generating Functions",
+    "Master Theorem and Substitution"
+   ],
+   "es": {
+    "title": "Resolución de recurrencias",
+    "description": "Convierte problemas de conteo y algoritmos en relaciones de recurrencia y resuélvelas con exactitud: ecuaciones características con raíces distintas y repetidas, soluciones particulares para recurrencias no homogéneas, funciones generadoras para sucesiones y conteo, y el teorema maestro con desenrollado exacto y demostración por sustitución, todo resuelto a mano."
+   }
+  },
+  {
+   "id": "discrete-advanced-counting",
+   "title": "Advanced Counting",
+   "description": "The counting tools beyond permutations and combinations: inclusion–exclusion with derangements and onto functions, the generalized pigeonhole principle and Erdős–Szekeres, balls into boxes with Stirling numbers and integer partitions, combinatorial identities proved by double counting, and the Catalan numbers, all worked by hand.",
+   "difficulty": "advanced",
+   "topics": [
+    "Inclusion-Exclusion and Derangements",
+    "Generalized Pigeonhole",
+    "Distributions and Stirling Numbers",
+    "Combinatorial Identities",
+    "Catalan Numbers"
+   ],
+   "es": {
+    "title": "Conteo avanzado",
+    "description": "Las herramientas de conteo más allá de permutaciones y combinaciones: inclusión–exclusión con desarreglos y funciones sobreyectivas, el principio del palomar generalizado y Erdős–Szekeres, bolas en cajas con números de Stirling y particiones de enteros, identidades combinatorias demostradas contando de dos formas, y los números de Catalan, todo resuelto a mano."
+   }
+  },
+  {
+   "id": "discrete-trees-graph-algorithms",
+   "title": "Trees and Graph Algorithms",
+   "description": "Graph theory put to work, by hand: rooted and m-ary trees with traversals and Huffman codes, counting spanning trees with Cayley's formula and deletion–contraction, minimum spanning trees with Kruskal and Prim and why greedy works, Dijkstra's shortest paths, augmenting-path matchings, greedy coloring and chromatic polynomials.",
+   "difficulty": "advanced",
+   "topics": [
+    "Rooted Trees and Traversals",
+    "Spanning Trees",
+    "Minimum Spanning Trees",
+    "Shortest Paths",
+    "Matchings and Coloring"
+   ],
+   "es": {
+    "title": "Árboles y algoritmos en grafos",
+    "description": "La teoría de grafos puesta a trabajar, a mano: árboles con raíz y m-arios con recorridos y códigos de Huffman, conteo de árboles generadores con la fórmula de Cayley y borrado–contracción, árboles generadores mínimos con Kruskal y Prim y por qué funciona la estrategia voraz, caminos más cortos con Dijkstra, emparejamientos con caminos aumentantes, coloración voraz y polinomios cromáticos."
+   }
+  },
+  {
+   "id": "discrete-probability-expectation",
+   "title": "Probability and Expectation",
+   "description": "Discrete probability as a working tool: conditional probability and independence, the law of total probability and Bayes' theorem, random variables with expectation and linearity through indicator variables, variance with Markov and Chebyshev bounds, and the Bernoulli, binomial, geometric and uniform distributions, all worked by hand.",
+   "difficulty": "advanced",
+   "topics": [
+    "Conditional Probability and Independence",
+    "Bayes' Theorem and Total Probability",
+    "Random Variables and Expectation",
+    "Variance and Tail Bounds",
+    "Common Distributions"
+   ],
+   "es": {
+    "title": "Probabilidad y esperanza",
+    "description": "La probabilidad discreta como herramienta de trabajo: probabilidad condicional e independencia, la ley de probabilidad total y el teorema de Bayes, variables aleatorias con esperanza y linealidad mediante variables indicadoras, varianza con las cotas de Markov y Chebyshev, y las distribuciones de Bernoulli, binomial, geométrica y uniforme, todo resuelto a mano."
    }
   },
   {

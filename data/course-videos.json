@@ -2120,6 +2120,246 @@
     }
    }
   },
+  "discrete-predicate-logic": {
+   "series": null,
+   "topics": {
+    "Nested Quantifiers": {
+     "id": "Jth7m3j8uGA",
+     "type": "video",
+     "title": "Nested Quantifiers and Negations (1.5.1)",
+     "channel": "SawFin Mathematics",
+     "length": "18:20"
+    },
+    "Rules of Inference": {
+     "id": "8DW0K3mnc-0",
+     "type": "video",
+     "title": "RULES of INFERENCE - DISCRETE MATHEMATICS",
+     "channel": "TrevTutor",
+     "length": "12:59"
+    },
+    "Inference with Quantifiers": {
+     "id": "zMtToQelLN8",
+     "type": "video",
+     "title": "Rules of Inference for Quantified Statements (1.6.2)",
+     "channel": "SawFin Mathematics",
+     "length": "17:05"
+    },
+    "Existence and Uniqueness Proofs": {
+     "id": "uNbt-ABKpj4",
+     "type": "video",
+     "title": "Proofs of Existence And Uniqueness (1.8.2)",
+     "channel": "SawFin Mathematics",
+     "length": "8:59"
+    },
+    "Proof Strategy and Fallacies": {
+     "id": "HIkIqt_ytdc",
+     "type": "video",
+     "title": "Discrete Math Proofs in 22 Minutes (5 Types, 9 Examples)",
+     "channel": "TrevTutor",
+     "length": "22:09"
+    }
+   }
+  },
+  "discrete-relations-orders": {
+   "series": null,
+   "topics": {
+    "Relation Matrices and Composition": {
+     "id": "8_KtISM0000",
+     "type": "video",
+     "title": "Discrete Math 9.3.1 Representing Relations Using Matrices",
+     "channel": "SawFin Mathematics",
+     "length": "20:05"
+    },
+    "Closures and Warshall's Algorithm": {
+     "id": "_-p8zhizock",
+     "type": "video",
+     "title": "Warshall's Algorithm (Finding the Transitive Closure)",
+     "channel": "Neso Academy",
+     "length": "9:46"
+    },
+    "Equivalence Classes and Partitions": {
+     "id": "hrumNRQwTV8",
+     "type": "video",
+     "title": "Equivalence Classes and Partitions",
+     "channel": "Neso Academy",
+     "length": "13:10"
+    },
+    "Partial Orders and Lattices": {
+     "id": "R36F8CWAi2k",
+     "type": "video",
+     "title": "PARTIAL ORDERS - DISCRETE MATHEMATICS",
+     "channel": "TrevTutor",
+     "length": "19:06"
+    },
+    "Topological Sorting": {
+     "id": "eL-KzMXSXXI",
+     "type": "video",
+     "title": "Topological Sort Algorithm | Graph Theory",
+     "channel": "WilliamFiset",
+     "length": "14:09"
+    }
+   }
+  },
+  "discrete-recurrences": {
+   "series": null,
+   "topics": {
+    "Modeling with Recurrences": {
+     "id": "awR_p6J7Lyg",
+     "type": "video",
+     "title": "Modeling with Recurrence Relations (8.1.1)",
+     "channel": "SawFin Mathematics",
+     "length": "25:28"
+    },
+    "Linear Homogeneous Recurrences": {
+     "id": "d5jTxBNK6OU",
+     "type": "video",
+     "title": "How to Solve a Second Order Linear Homogeneous Recurrence Relation(Distinct Real Roots Case)",
+     "channel": "The Math Sorcerer",
+     "length": "5:59"
+    },
+    "Nonhomogeneous Recurrences": {
+     "id": "EfF_XSEX1Sk",
+     "type": "video",
+     "title": "NON-HOMOGENEOUS RECURRENCE RELATIONS - Discrete Mathematics",
+     "channel": "TrevTutor",
+     "length": "23:18"
+    },
+    "Generating Functions": {
+     "id": "-drdeNMoe8w",
+     "type": "video",
+     "title": "GENERATING FUNCTIONS - Discrete Mathematics",
+     "channel": "TrevTutor",
+     "length": "18:41"
+    },
+    "Master Theorem and Substitution": {
+     "id": "OynWkEj0S-s",
+     "type": "video",
+     "title": "2.4.1 Masters Theorem in Algorithms for Dividing Function #1",
+     "channel": "Abdul Bari",
+     "length": "16:50"
+    }
+   }
+  },
+  "discrete-advanced-counting": {
+   "series": null,
+   "topics": {
+    "Inclusion-Exclusion and Derangements": {
+     "id": "BOFWLhH0Igo",
+     "type": "video",
+     "title": "[Discrete Mathematics] Derangements",
+     "channel": "TrevTutor",
+     "length": "20:26"
+    },
+    "Generalized Pigeonhole": {
+     "id": "Z1zgrgstVAw",
+     "type": "video",
+     "title": "Lecture 1: Pigeonhole Principle",
+     "channel": "MIT OpenCourseWare",
+     "length": "1:13:47"
+    },
+    "Distributions and Stirling Numbers": {
+     "id": "hKYc9mwPJBA",
+     "type": "video",
+     "title": "What are Stirling Numbers of the Second Kind? [Discrete Mathematics]",
+     "channel": "Vital Sine",
+     "length": "6:59"
+    },
+    "Combinatorial Identities": {
+     "id": "0MwEOvKnvD4",
+     "type": "video",
+     "title": "Story Proofs Explained: Binomial Coefficients and Vandermonde's Identity",
+     "channel": "Harvard Online",
+     "length": "5:07"
+    },
+    "Catalan Numbers": {
+     "id": "GlI17WaMrtw",
+     "type": "video",
+     "title": "[Discrete Mathematics] Catalan Numbers",
+     "channel": "TrevTutor",
+     "length": "16:46"
+    }
+   }
+  },
+  "discrete-trees-graph-algorithms": {
+   "series": null,
+   "topics": {
+    "Rooted Trees and Traversals": {
+     "id": "gm8DUJJhmY4",
+     "type": "video",
+     "title": "Binary tree traversal: Preorder, Inorder, Postorder",
+     "channel": "mycodeschool",
+     "length": "14:29"
+    },
+    "Spanning Trees": {
+     "id": "Ve447EOW8ww",
+     "type": "video",
+     "title": "Graph Theory: 40. Cayley's Formula and Prufer Seqences part 1/2",
+     "channel": "Sarada Herke",
+     "length": "13:30"
+    },
+    "Minimum Spanning Trees": {
+     "id": "4ZlRH0eK-qQ",
+     "type": "video",
+     "title": "3.5 Prims and Kruskals Algorithms - Greedy Method",
+     "channel": "Abdul Bari",
+     "length": "20:12"
+    },
+    "Shortest Paths": {
+     "id": "EFg3u_E6eHU",
+     "type": "video",
+     "title": "How Dijkstra's Algorithm Works",
+     "channel": "Spanning Tree",
+     "length": "8:31"
+    },
+    "Matchings and Coloring": {
+     "id": "ory4WMX0rDU",
+     "type": "video",
+     "title": "The Augmenting Path Algorithm for Bipartite Matching",
+     "channel": "stoleemath",
+     "length": "7:26"
+    }
+   }
+  },
+  "discrete-probability-expectation": {
+   "series": null,
+   "topics": {
+    "Conditional Probability and Independence": {
+     "id": "P7NE4WF8j-Q",
+     "type": "video",
+     "title": "Lecture 4: Conditional Probability | Statistics 110",
+     "channel": "Harvard University",
+     "length": "49:45"
+    },
+    "Bayes' Theorem and Total Probability": {
+     "id": "XQoLVl31ZfQ",
+     "type": "video",
+     "title": "Bayes' Theorem - The Simplest Case",
+     "channel": "Dr. Trefor Bazett",
+     "length": "5:31"
+    },
+    "Random Variables and Expectation": {
+     "id": "feEXMWBQGZk",
+     "type": "video",
+     "title": "Linearity of Expectations",
+     "channel": "MIT OpenCourseWare",
+     "length": "12:55"
+    },
+    "Variance and Tail Bounds": {
+     "id": "d5pnfFvggYk",
+     "type": "video",
+     "title": "L18.3 The Chebyshev Inequality",
+     "channel": "MIT OpenCourseWare",
+     "length": "5:57"
+    },
+    "Common Distributions": {
+     "id": "UrOXRvG9oYE",
+     "type": "video",
+     "title": "Overview of Some Discrete Probability Distributions (Binomial,Geometric,Hypergeometric,Poisson,NegB)",
+     "channel": "jbstatistics",
+     "length": "6:21"
+    }
+   }
+  },
   "git-basics-workflow": {
    "series": {
     "id": "PL-osiE80TeTuRUfjRe54Eea17-YfnOOAx",

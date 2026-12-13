@@ -175,6 +175,39 @@ window.COURSE_CURRICULUM = {
           "discrete-graph-theory",
           "combinatorics-discrete-probability"
         ]
+      },
+      {
+        "id": "discrete-proofs-relations",
+        "title": {
+          "en": "Proofs and Relations in Depth",
+          "es": "Demostraciones y relaciones a fondo"
+        },
+        "modules": [
+          "discrete-predicate-logic",
+          "discrete-relations-orders"
+        ]
+      },
+      {
+        "id": "discrete-recurrences-counting",
+        "title": {
+          "en": "Recurrences and Advanced Counting",
+          "es": "Recurrencias y conteo avanzado"
+        },
+        "modules": [
+          "discrete-recurrences",
+          "discrete-advanced-counting"
+        ]
+      },
+      {
+        "id": "discrete-algorithms-probability",
+        "title": {
+          "en": "Graph Algorithms and Probability",
+          "es": "Algoritmos en grafos y probabilidad"
+        },
+        "modules": [
+          "discrete-trees-graph-algorithms",
+          "discrete-probability-expectation"
+        ]
       }
     ],
     "git": [
@@ -4582,7 +4615,7 @@ window.COURSE_CURRICULUM = {
       ]
     },
     "propositional-logic-proofs": {
-      "minutes": 130,
+      "minutes": 135,
       "prerequisites": [],
       "whyItMatters": {
         "en": "Logic is the grammar of every other topic in this course and of computer science itself: every if-condition, loop invariant, database query and correctness argument is a statement in logic. This module teaches you to read a mathematical claim precisely, to decide whether it is true with a truth table or a law of logic, to negate it correctly (the step most people get wrong), and to write a proof that a grader, a colleague or a future you can check line by line.",
@@ -4930,6 +4963,31 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "\"There is no…\" claims fit contradiction: assuming a solution gives 7 = 2(x + 2y), an even number, which is false. Checking a few values proves nothing about infinitely many.",
             "es": "Las afirmaciones \"no existe…\" encajan con la contradicción: suponer una solución da 7 = 2(x + 2y), un número par, lo cual es falso. Probar unos valores no demuestra nada sobre una infinidad."
+          }
+        },
+        {
+          "question": {
+            "en": "Which formula is logically equivalent to ¬(p → q)?",
+            "es": "¿Qué fórmula es lógicamente equivalente a ¬(p → q)?"
+          },
+          "options": {
+            "en": [
+              "p ∧ ¬q",
+              "¬p → ¬q",
+              "¬p ∧ q",
+              "q → p"
+            ],
+            "es": [
+              "p ∧ ¬q",
+              "¬p → ¬q",
+              "¬p ∧ q",
+              "q → p"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "p → q ≡ ¬p ∨ q, so by De Morgan ¬(p → q) ≡ p ∧ ¬q: the only way a conditional fails is a true hypothesis with a false conclusion. ¬p → ¬q is the inverse, and q → p the converse.",
+            "es": "p → q ≡ ¬p ∨ q, así que por De Morgan ¬(p → q) ≡ p ∧ ¬q: la única forma en que falla un condicional es con hipótesis verdadera y conclusión falsa. ¬p → ¬q es la inversa y q → p la recíproca."
           }
         }
       ]
@@ -5801,7 +5859,7 @@ window.COURSE_CURRICULUM = {
       ]
     },
     "sets-relations-functions": {
-      "minutes": 140,
+      "minutes": 145,
       "prerequisites": [
         "propositional-logic-proofs"
       ],
@@ -6152,11 +6210,36 @@ window.COURSE_CURRICULUM = {
             "en": "Solve y = 3x − 1 for x: x = (y + 1)/3. Check: f((y + 1)/3) = y + 1 − 1 = y. The reciprocal 1/f(x) is not the inverse.",
             "es": "Despeja x de y = 3x − 1: x = (y + 1)/3. Comprobación: f((y + 1)/3) = y + 1 − 1 = y. El recíproco 1/f(x) no es la inversa."
           }
+        },
+        {
+          "question": {
+            "en": "How many functions are there from a 3-element set to a 4-element set?",
+            "es": "¿Cuántas funciones hay de un conjunto de 3 elementos a uno de 4 elementos?"
+          },
+          "options": {
+            "en": [
+              "64",
+              "81",
+              "12",
+              "24"
+            ],
+            "es": [
+              "64",
+              "81",
+              "12",
+              "24"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each of the 3 inputs independently chooses one of 4 outputs: 4³ = 64. 81 = 3⁴ counts functions in the other direction, and 24 = 4·3·2 counts only the one-to-one functions.",
+            "es": "Cada una de las 3 entradas elige de forma independiente una de 4 salidas: 4³ = 64. 81 = 3⁴ cuenta las funciones en la otra dirección, y 24 = 4·3·2 cuenta solo las inyectivas."
+          }
         }
       ]
     },
     "discrete-induction-recursion": {
-      "minutes": 140,
+      "minutes": 145,
       "prerequisites": [
         "sets-relations-functions"
       ],
@@ -6509,11 +6592,36 @@ window.COURSE_CURRICULUM = {
             "en": "Unrolling multiplies by 3 each step: a_n = 3·3·…·3·a₀ = 3ⁿ·2. Check: a₁ = 6 = 3·2.",
             "es": "Al desenrollar se multiplica por 3 en cada paso: a_n = 3·3·…·3·a₀ = 3ⁿ·2. Comprobación: a₁ = 6 = 3·2."
           }
+        },
+        {
+          "question": {
+            "en": "You prove by strong induction that every integer n ≥ 12 is 4a + 5b for some a, b ≥ 0, with the inductive step \"write n = (n − 4) + 4\". How many base cases must you check?",
+            "es": "Demuestras por inducción fuerte que todo entero n ≥ 12 es 4a + 5b para algunos a, b ≥ 0, con el paso inductivo \"escribe n = (n − 4) + 4\". ¿Cuántos casos base debes revisar?"
+          },
+          "options": {
+            "en": [
+              "4: n = 12, 13, 14, 15",
+              "1: n = 12",
+              "2: n = 12, 13",
+              "5: n = 12 to 16"
+            ],
+            "es": [
+              "4: n = 12, 13, 14, 15",
+              "1: n = 12",
+              "2: n = 12, 13",
+              "5: n = 12 a 16"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The step reaches back 4, so it works only from n = 16 on; 12 = 4·3, 13 = 4·2 + 5, 14 = 4 + 2·5 and 15 = 3·5 must be checked directly. With fewer base cases some n would rest on an unproved case.",
+            "es": "El paso retrocede 4, así que solo funciona desde n = 16; 12 = 4·3, 13 = 4·2 + 5, 14 = 4 + 2·5 y 15 = 3·5 deben revisarse directamente. Con menos casos base algún n se apoyaría en un caso sin demostrar."
+          }
         }
       ]
     },
     "discrete-number-theory": {
-      "minutes": 145,
+      "minutes": 150,
       "prerequisites": [
         "discrete-induction-recursion"
       ],
@@ -6863,6 +6971,31 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "If n = ab with a ≤ b then a ≤ √n, so a composite n has a prime factor ≤ √n. Indeed 221 = 13·17.",
             "es": "Si n = ab con a ≤ b entonces a ≤ √n, así que un n compuesto tiene un factor primo ≤ √n. En efecto, 221 = 13·17."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the last digit of 7²²²?",
+            "es": "¿Cuál es el último dígito de 7²²²?"
+          },
+          "options": {
+            "en": [
+              "9",
+              "7",
+              "3",
+              "1"
+            ],
+            "es": [
+              "9",
+              "7",
+              "3",
+              "1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Modulo 10 the powers of 7 cycle 7, 9, 3, 1 with period 4 (7⁴ = 2401 ≡ 1). Since 222 = 4·55 + 2, 7²²² ≡ 7² = 49 ≡ 9.",
+            "es": "Módulo 10 las potencias de 7 ciclan 7, 9, 3, 1 con periodo 4 (7⁴ = 2401 ≡ 1). Como 222 = 4·55 + 2, 7²²² ≡ 7² = 49 ≡ 9."
           }
         }
       ]
@@ -10008,7 +10141,7 @@ window.COURSE_CURRICULUM = {
       ]
     },
     "discrete-graph-theory": {
-      "minutes": 140,
+      "minutes": 145,
       "prerequisites": [
         "discrete-number-theory"
       ],
@@ -10358,6 +10491,31 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "If some S had fewer than |S| neighbours, its members could not all get different partners; Hall proved that this obvious obstacle is the only one. Degree ≥ 1 is the case |S| = 1 only.",
             "es": "Si algún S tuviera menos de |S| vecinos, sus miembros no podrían recibir parejas distintas; Hall demostró que ese obstáculo evidente es el único. Grado ≥ 1 es solo el caso |S| = 1."
+          }
+        },
+        {
+          "question": {
+            "en": "How many edges does the complete bipartite graph K₃,₄ have?",
+            "es": "¿Cuántas aristas tiene el grafo bipartito completo K₃,₄?"
+          },
+          "options": {
+            "en": [
+              "12",
+              "7",
+              "21",
+              "6"
+            ],
+            "es": [
+              "12",
+              "7",
+              "21",
+              "6"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Every one of the 3 vertices on one side is joined to every one of the 4 on the other: 3·4 = 12. 21 = C(7, 2) would be the complete graph K₇.",
+            "es": "Cada uno de los 3 vértices de un lado se une con cada uno de los 4 del otro: 3·4 = 12. 21 = C(7, 2) sería el grafo completo K₇."
           }
         }
       ]
@@ -11499,7 +11657,7 @@ window.COURSE_CURRICULUM = {
       ]
     },
     "combinatorics-discrete-probability": {
-      "minutes": 150,
+      "minutes": 155,
       "prerequisites": [
         "discrete-graph-theory"
       ],
@@ -11849,6 +12007,2317 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "There are 36 equally likely ordered outcomes; (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) give 7, so 6/36 = 1/6. The 11 possible sums are not equally likely.",
             "es": "Hay 36 resultados ordenados equiprobables; (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) dan 7, así que 6/36 = 1/6. Las 11 sumas posibles no son equiprobables."
+          }
+        },
+        {
+          "question": {
+            "en": "In how many ways can 5 people sit around a round table if seatings that differ only by a rotation count as the same?",
+            "es": "¿De cuántas formas pueden sentarse 5 personas alrededor de una mesa redonda si los acomodos que solo difieren por una rotación cuentan como iguales?"
+          },
+          "options": {
+            "en": [
+              "24",
+              "120",
+              "60",
+              "5"
+            ],
+            "es": [
+              "24",
+              "120",
+              "60",
+              "5"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "There are 5! = 120 seatings in a row, and each circular seating appears 5 times (once per rotation): 120/5 = 4! = 24. Equivalently, fix one person and arrange the other 4.",
+            "es": "Hay 5! = 120 acomodos en fila, y cada acomodo circular aparece 5 veces (una por rotación): 120/5 = 4! = 24. Equivalentemente, fija a una persona y acomoda a las otras 4."
+          }
+        }
+      ]
+    },
+    "discrete-predicate-logic": {
+      "minutes": 140,
+      "prerequisites": [
+        "propositional-logic-proofs",
+        "discrete-number-theory"
+      ],
+      "whyItMatters": {
+        "en": "Almost every definition in computer science hides two or three quantifiers: \"an algorithm is O(n²) if there exist c and n₀ such that for all n ≥ n₀…\", \"a system is deadlock-free if for every state some process can move\", \"a password policy is safe if no user can reach every file\". Reading those definitions correctly, negating them to know what a counterexample looks like, and chaining facts into an argument that cannot be wrong is the skill this module trains. It is also what proof assistants, type checkers, SQL's EXISTS and database constraint checkers do mechanically, so the rules you practise here are the ones those tools apply.",
+        "es": "Casi toda definición en computación esconde dos o tres cuantificadores: \"un algoritmo es O(n²) si existen c y n₀ tales que para todo n ≥ n₀…\", \"un sistema está libre de bloqueos si en todo estado algún proceso puede avanzar\", \"una política de contraseñas es segura si ningún usuario puede llegar a todos los archivos\". Leer bien esas definiciones, negarlas para saber cómo luce un contraejemplo y encadenar hechos en un argumento que no puede fallar es la habilidad que entrena este módulo. Es también lo que hacen de forma mecánica los asistentes de demostración, los verificadores de tipos, el EXISTS de SQL y los verificadores de restricciones de una base de datos, así que las reglas que practicas aquí son las mismas que aplican esas herramientas."
+      },
+      "objectives": {
+        "en": [
+          "Translate sentences with two or three quantifiers into symbols, evaluate them over a small finite domain, and explain why swapping ∀ and ∃ changes the meaning.",
+          "Negate any quantified statement, including ε–δ style definitions, by flipping each quantifier and negating the inner formula correctly.",
+          "Build a numbered argument from premises to a conclusion using modus ponens, modus tollens, syllogisms and resolution, and test an argument's validity with a truth table.",
+          "Use universal and existential instantiation and generalization correctly, including the fresh-name rule for existential instantiation.",
+          "Write constructive and non-constructive existence proofs, uniqueness proofs and counterexamples, plan a proof by working backward, and name common fallacies."
+        ],
+        "es": [
+          "Traducir oraciones con dos o tres cuantificadores a símbolos, evaluarlas en un dominio finito pequeño y explicar por qué intercambiar ∀ y ∃ cambia el significado.",
+          "Negar cualquier enunciado cuantificado, incluidas definiciones al estilo ε–δ, invirtiendo cada cuantificador y negando bien la fórmula interior.",
+          "Construir un argumento numerado de las premisas a la conclusión con modus ponens, modus tollens, silogismos y resolución, y probar la validez de un argumento con una tabla de verdad.",
+          "Usar correctamente la instanciación y la generalización universal y existencial, incluida la regla del nombre nuevo para la instanciación existencial.",
+          "Escribir demostraciones de existencia constructivas y no constructivas, demostraciones de unicidad y contraejemplos, planear una demostración trabajando hacia atrás y nombrar las falacias comunes."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Truth tables, De Morgan's laws and the conditional p → q from Logic and Proofs",
+          "Divisibility, primes and even/odd arguments from Number Theory"
+        ],
+        "es": [
+          "Tablas de verdad, leyes de De Morgan y el condicional p → q de Lógica y demostraciones",
+          "Divisibilidad, primos y argumentos de par/impar de Teoría de números"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Negation flips every quantifier and pushes ¬ inside: ¬∀x ∃y P(x, y) ≡ ∃x ∀y ¬P(x, y); remember ¬(p → q) ≡ p ∧ ¬q for the inner formula.",
+          "∃y ∀x P(x, y) implies ∀x ∃y P(x, y), never the other way round: one y that works for everyone is much stronger than a y per x.",
+          "An argument is valid when no row of the truth table makes every premise true and the conclusion false; validity is about form, not about whether the premises are actually true.",
+          "To prove ∀x P(x), argue about an arbitrary x; to refute it, one counterexample is enough. To use ∃x P(x), name the witness with a new letter.",
+          "Uniqueness is two proofs: existence (exhibit or argue one exists) and \"if a and b both work then a = b\"."
+        ],
+        "es": [
+          "La negación invierte cada cuantificador y mete el ¬: ¬∀x ∃y P(x, y) ≡ ∃x ∀y ¬P(x, y); recuerda ¬(p → q) ≡ p ∧ ¬q para la fórmula interior.",
+          "∃y ∀x P(x, y) implica ∀x ∃y P(x, y), nunca al revés: un y que sirve para todos es mucho más fuerte que un y para cada x.",
+          "Un argumento es válido cuando ninguna fila de la tabla de verdad hace verdaderas todas las premisas y falsa la conclusión; la validez es cuestión de forma, no de si las premisas son verdaderas de hecho.",
+          "Para demostrar ∀x P(x), razona sobre un x arbitrario; para refutarlo basta un contraejemplo. Para usar ∃x P(x), nombra el testigo con una letra nueva.",
+          "La unicidad son dos demostraciones: existencia (exhibir uno o argumentar que existe) y \"si a y b cumplen, entonces a = b\"."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing ∃x (x ∈ S → P(x)) for \"some element of S has P\": it is true as soon as one x is outside S. Restricted ∃ uses ∧, restricted ∀ uses →.",
+          "Affirming the consequent (p → q, q, so p) and denying the antecedent (p → q, ¬p, so ¬q): both look reasonable and both are invalid.",
+          "Reusing a name in existential instantiation: from \"some number is even\" and \"some number is odd\" you cannot call both c and conclude that c is even and odd.",
+          "Offering examples as a proof of a universal statement, or a single example as a uniqueness proof: you must also show that no second object works."
+        ],
+        "es": [
+          "Escribir ∃x (x ∈ S → P(x)) para \"algún elemento de S cumple P\": es verdadero en cuanto un x queda fuera de S. El ∃ restringido usa ∧ y el ∀ restringido usa →.",
+          "Afirmar el consecuente (p → q, q, entonces p) y negar el antecedente (p → q, ¬p, entonces ¬q): ambos parecen razonables y ambos son inválidos.",
+          "Reutilizar un nombre en la instanciación existencial: de \"algún número es par\" y \"algún número es impar\" no puedes llamar c a los dos y concluir que c es par e impar.",
+          "Ofrecer ejemplos como demostración de un enunciado universal, o un solo ejemplo como demostración de unicidad: también debes mostrar que ningún segundo objeto cumple."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: over the domain {1, 2, 3, 4}, decide the truth value of ∀x ∃y (x < y), ∃y ∀x (x ≤ y), ∀x ∃y (x + y = 5) and ∃x ∀y (x + y ≥ 3). Then write the negation of each with ¬ pushed all the way in.",
+          "Translate and negate: \"every student has taken some course that every friend of theirs has also taken\". Use S(x), C(y), T(x, y) and F(x, z), then state in plain words what a counterexample would look like.",
+          "Arguments: from (p ∧ q) → r, ¬r ∨ s, ¬s and q, derive ¬p with numbered steps naming the rule at each step. Then show that p → q, q → r, r ⊢ p is invalid by giving a row of the truth table.",
+          "Existence and uniqueness: prove that there are integers x, y with 14x + 9y = 1 (find them with the Euclidean algorithm), and prove that every nonzero real number has exactly one multiplicative inverse.",
+          "Strategy: prove that for all real x, y ≥ 0, √(xy) ≤ (x + y)/2 by working backward first, then write the proof forward. Finally prove that for integers n the statements \"n is odd\", \"5n + 3 is even\" and \"n² is odd\" are equivalent using a cycle of three implications."
+        ],
+        "es": [
+          "Calentamiento: en el dominio {1, 2, 3, 4}, decide el valor de verdad de ∀x ∃y (x < y), ∃y ∀x (x ≤ y), ∀x ∃y (x + y = 5) y ∃x ∀y (x + y ≥ 3). Luego escribe la negación de cada uno con el ¬ metido hasta el fondo.",
+          "Traduce y niega: \"todo estudiante ha tomado algún curso que todos sus amigos también han tomado\". Usa S(x), C(y), T(x, y) y F(x, z), y luego di con palabras cómo luciría un contraejemplo.",
+          "Argumentos: a partir de (p ∧ q) → r, ¬r ∨ s, ¬s y q, deduce ¬p con pasos numerados que nombren la regla en cada paso. Luego muestra que p → q, q → r, r ⊢ p es inválido dando una fila de la tabla de verdad.",
+          "Existencia y unicidad: demuestra que existen enteros x, y con 14x + 9y = 1 (encuéntralos con el algoritmo de Euclides), y demuestra que todo número real distinto de cero tiene exactamente un inverso multiplicativo.",
+          "Estrategia: demuestra que para todos los reales x, y ≥ 0, √(xy) ≤ (x + y)/2 trabajando primero hacia atrás y luego escribe la demostración hacia adelante. Por último demuestra que para enteros n los enunciados \"n es impar\", \"5n + 3 es par\" y \"n² es impar\" son equivalentes con un ciclo de tres implicaciones."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Over the integers, is ∀x ∃y (y > x) true? Is ∃y ∀x (y > x) true? What is the difference in plain words?",
+          "What is the negation of \"for every ε > 0 there is a δ > 0 such that for all x, |x| < δ implies |f(x)| < ε\"?",
+          "Why is \"if the build passes then the tests ran; the tests ran; so the build passed\" not a valid argument?",
+          "What two things must you prove to show that \"there is exactly one x with P(x)\"?"
+        ],
+        "es": [
+          "En los enteros, ¿es verdadero ∀x ∃y (y > x)? ¿Es verdadero ∃y ∀x (y > x)? ¿Cuál es la diferencia en palabras?",
+          "¿Cuál es la negación de \"para todo ε > 0 existe un δ > 0 tal que para todo x, |x| < δ implica |f(x)| < ε\"?",
+          "¿Por qué \"si la compilación pasa entonces corrieron las pruebas; corrieron las pruebas; así que la compilación pasó\" no es un argumento válido?",
+          "¿Qué dos cosas debes demostrar para mostrar que \"existe exactamente un x con P(x)\"?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Nested Quantifiers",
+            "es": "Cuantificadores anidados"
+          },
+          "definition": {
+            "en": "A statement with one quantifier inside the scope of another, such as ∀x ∃y P(x, y). Quantifiers of the same kind commute; ∀ and ∃ do not: the inner variable may depend on the outer one.",
+            "es": "Un enunciado con un cuantificador dentro del alcance de otro, como ∀x ∃y P(x, y). Los cuantificadores del mismo tipo conmutan; ∀ y ∃ no: la variable interior puede depender de la exterior."
+          }
+        },
+        {
+          "term": {
+            "en": "Rules of Inference",
+            "es": "Reglas de inferencia"
+          },
+          "definition": {
+            "en": "Valid argument forms used as proof steps: modus ponens (p, p → q ⊢ q), modus tollens (¬q, p → q ⊢ ¬p), hypothetical syllogism, disjunctive syllogism, simplification, conjunction and resolution (p ∨ q, ¬p ∨ r ⊢ q ∨ r).",
+            "es": "Formas de argumento válidas usadas como pasos de una demostración: modus ponens (p, p → q ⊢ q), modus tollens (¬q, p → q ⊢ ¬p), silogismo hipotético, silogismo disyuntivo, simplificación, conjunción y resolución (p ∨ q, ¬p ∨ r ⊢ q ∨ r)."
+          }
+        },
+        {
+          "term": {
+            "en": "Inference with Quantifiers",
+            "es": "Inferencia con cuantificadores"
+          },
+          "definition": {
+            "en": "Universal instantiation (∀x P(x) ⊢ P(c)), universal generalization (P(c) for an arbitrary c ⊢ ∀x P(x)), existential instantiation (∃x P(x) ⊢ P(c) for a new name c) and existential generalization (P(c) ⊢ ∃x P(x)).",
+            "es": "Instanciación universal (∀x P(x) ⊢ P(c)), generalización universal (P(c) para un c arbitrario ⊢ ∀x P(x)), instanciación existencial (∃x P(x) ⊢ P(c) con un nombre nuevo c) y generalización existencial (P(c) ⊢ ∃x P(x))."
+          }
+        },
+        {
+          "term": {
+            "en": "Existence and Uniqueness Proofs",
+            "es": "Demostraciones de existencia y unicidad"
+          },
+          "definition": {
+            "en": "A constructive existence proof exhibits a witness; a non-constructive one shows a witness must exist without naming it. A uniqueness proof adds: if a and b both satisfy the property, then a = b.",
+            "es": "Una demostración de existencia constructiva exhibe un testigo; una no constructiva muestra que debe existir sin nombrarlo. Una demostración de unicidad añade: si a y b cumplen la propiedad, entonces a = b."
+          }
+        },
+        {
+          "term": {
+            "en": "Proof Strategy and Fallacies",
+            "es": "Estrategia de demostración y falacias"
+          },
+          "definition": {
+            "en": "Planning a proof by reasoning forward from the hypotheses and backward from the goal, splitting biconditionals and chains of equivalences into implications, and avoiding invalid patterns such as affirming the consequent, denying the antecedent and circular reasoning.",
+            "es": "Planear una demostración razonando hacia adelante desde las hipótesis y hacia atrás desde la meta, separar bicondicionales y cadenas de equivalencias en implicaciones, y evitar patrones inválidos como afirmar el consecuente, negar el antecedente y el razonamiento circular."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MIT OCW 6.042J Mathematics for Computer Science, Spring 2015 (proofs, quantifiers and logic readings)",
+            "es": "MIT OCW 6.042J Matemáticas para Ciencias de la Computación, primavera 2015 (lecturas de demostraciones, cuantificadores y lógica)"
+          },
+          "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+        },
+        {
+          "label": {
+            "en": "Levin, Discrete Mathematics: An Open Introduction, 1.2 Rules of Logic (free)",
+            "es": "Levin, Discrete Mathematics: An Open Introduction, 1.2 Reglas de la lógica (gratis, en inglés)"
+          },
+          "url": "https://discrete.openmathbooks.org/dmoi4/sec_logic-rules.html"
+        },
+        {
+          "label": {
+            "en": "Lehman, Leighton and Meyer, Mathematics for Computer Science (full PDF), Ch. 1 and 3",
+            "es": "Lehman, Leighton y Meyer, Mathematics for Computer Science (PDF completo), caps. 1 y 3"
+          },
+          "url": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf"
+        },
+        {
+          "label": {
+            "en": "Stanford CS103 Mathematical Foundations of Computing (proof-writing guides and first-order logic)",
+            "es": "Stanford CS103 Fundamentos matemáticos de la computación (guías de redacción de demostraciones y lógica de primer orden)"
+          },
+          "url": "https://web.stanford.edu/class/cs103/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Over the domain {1, 2, 3}, which statement is true?",
+            "es": "En el dominio {1, 2, 3}, ¿qué enunciado es verdadero?"
+          },
+          "options": {
+            "en": [
+              "∀x ∃y (x + y = 4)",
+              "∃y ∀x (x + y = 4)",
+              "∀x ∀y (x + y = 4)",
+              "∃x ∀y (x < y)"
+            ],
+            "es": [
+              "∀x ∃y (x + y = 4)",
+              "∃y ∀x (x + y = 4)",
+              "∀x ∀y (x + y = 4)",
+              "∃x ∀y (x < y)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "For each x pick y = 4 − x, which is in the domain. No single y works for every x, and no x is smaller than itself, so the other three are false.",
+            "es": "Para cada x elige y = 4 − x, que está en el dominio. Ningún y único sirve para todo x, y ningún x es menor que sí mismo, así que los otros tres son falsos."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the negation of ∀x (P(x) → Q(x))?",
+            "es": "¿Cuál es la negación de ∀x (P(x) → Q(x))?"
+          },
+          "options": {
+            "en": [
+              "∃x (P(x) ∧ ¬Q(x))",
+              "∀x (P(x) → ¬Q(x))",
+              "∃x (¬P(x) → ¬Q(x))",
+              "∀x (¬P(x) ∧ Q(x))"
+            ],
+            "es": [
+              "∃x (P(x) ∧ ¬Q(x))",
+              "∀x (P(x) → ¬Q(x))",
+              "∃x (¬P(x) → ¬Q(x))",
+              "∀x (¬P(x) ∧ Q(x))"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Flip ∀ to ∃ and negate the conditional: ¬(P → Q) ≡ P ∧ ¬Q. A counterexample is an x that has P but not Q.",
+            "es": "Cambia ∀ por ∃ y niega el condicional: ¬(P → Q) ≡ P ∧ ¬Q. Un contraejemplo es un x que cumple P pero no Q."
+          }
+        },
+        {
+          "question": {
+            "en": "From p → q and ¬q we conclude ¬p. Which rule is this?",
+            "es": "De p → q y ¬q concluimos ¬p. ¿Qué regla es?"
+          },
+          "options": {
+            "en": [
+              "Modus tollens",
+              "Modus ponens",
+              "Disjunctive syllogism",
+              "Hypothetical syllogism"
+            ],
+            "es": [
+              "Modus tollens",
+              "Modus ponens",
+              "Silogismo disyuntivo",
+              "Silogismo hipotético"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Modus tollens denies the consequent to deny the antecedent; it is the contrapositive ¬q → ¬p used with modus ponens.",
+            "es": "El modus tollens niega el consecuente para negar el antecedente; es la contrarrecíproca ¬q → ¬p usada con modus ponens."
+          }
+        },
+        {
+          "question": {
+            "en": "\"If the server is down, the site fails. The site fails. So the server is down.\" This argument is…",
+            "es": "\"Si el servidor está caído, el sitio falla. El sitio falla. Entonces el servidor está caído.\" Este argumento es…"
+          },
+          "options": {
+            "en": [
+              "Invalid: it affirms the consequent",
+              "Valid by modus ponens",
+              "Valid by modus tollens",
+              "Invalid: it denies the antecedent"
+            ],
+            "es": [
+              "Inválido: afirma el consecuente",
+              "Válido por modus ponens",
+              "Válido por modus tollens",
+              "Inválido: niega el antecedente"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The form p → q, q ⊢ p is invalid: the row p false, q true makes both premises true and the conclusion false (the site can fail for another reason).",
+            "es": "La forma p → q, q ⊢ p es inválida: la fila p falsa, q verdadera hace verdaderas ambas premisas y falsa la conclusión (el sitio puede fallar por otra razón)."
+          }
+        },
+        {
+          "question": {
+            "en": "Resolving the clauses p ∨ q and ¬q ∨ r gives…",
+            "es": "Resolver las cláusulas p ∨ q y ¬q ∨ r da…"
+          },
+          "options": {
+            "en": [
+              "p ∨ r",
+              "p ∧ r",
+              "q ∨ r",
+              "¬p ∨ r"
+            ],
+            "es": [
+              "p ∨ r",
+              "p ∧ r",
+              "q ∨ r",
+              "¬p ∨ r"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "q and ¬q cancel: if q is false the first clause gives p, if q is true the second gives r, so p ∨ r holds either way.",
+            "es": "q y ¬q se cancelan: si q es falsa la primera cláusula da p, si q es verdadera la segunda da r, así que p ∨ r vale en ambos casos."
+          }
+        },
+        {
+          "question": {
+            "en": "From ∃x P(x), when may you write P(c) as a proof step?",
+            "es": "A partir de ∃x P(x), ¿cuándo puedes escribir P(c) como paso de una demostración?"
+          },
+          "options": {
+            "en": [
+              "When c is a new name not used earlier in the proof",
+              "For any element c of the domain",
+              "Only if c already appeared in a universal instantiation",
+              "Never: existential statements cannot be used"
+            ],
+            "es": [
+              "Cuando c es un nombre nuevo no usado antes en la demostración",
+              "Para cualquier elemento c del dominio",
+              "Solo si c ya apareció en una instanciación universal",
+              "Nunca: los enunciados existenciales no se pueden usar"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Existential instantiation names the witness, but you know nothing else about it, so it must be a fresh letter that carries no earlier assumptions.",
+            "es": "La instanciación existencial le pone nombre al testigo, pero no sabes nada más de él, así que debe ser una letra nueva que no arrastre suposiciones anteriores."
+          }
+        },
+        {
+          "question": {
+            "en": "To prove \"there is exactly one x with P(x)\" you must show…",
+            "es": "Para demostrar \"existe exactamente un x con P(x)\" debes mostrar…"
+          },
+          "options": {
+            "en": [
+              "Some x has P, and any two elements with P are equal",
+              "One example x with P",
+              "That P(x) fails for all but finitely many x",
+              "That ¬P(x) holds for every x"
+            ],
+            "es": [
+              "Algún x cumple P, y dos elementos cualesquiera que cumplen P son iguales",
+              "Un ejemplo x que cumple P",
+              "Que P(x) falla para todos salvo un número finito de x",
+              "Que ¬P(x) vale para todo x"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Exactly one = at least one (existence) and at most one (uniqueness). An example gives only the first half.",
+            "es": "Exactamente uno = al menos uno (existencia) y a lo más uno (unicidad). Un ejemplo da solo la primera mitad."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the fewest number of implications you must prove to show that four statements are all equivalent?",
+            "es": "¿Cuál es el menor número de implicaciones que debes demostrar para mostrar que cuatro enunciados son todos equivalentes?"
+          },
+          "options": {
+            "en": [
+              "4",
+              "12",
+              "6",
+              "3"
+            ],
+            "es": [
+              "4",
+              "12",
+              "6",
+              "3"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A cycle p₁ → p₂ → p₃ → p₄ → p₁ lets you reach any statement from any other by following arrows; three arrows cannot get back to the start.",
+            "es": "Un ciclo p₁ → p₂ → p₃ → p₄ → p₁ permite llegar de cualquier enunciado a cualquier otro siguiendo flechas; con tres flechas no se puede volver al inicio."
+          }
+        }
+      ]
+    },
+    "discrete-relations-orders": {
+      "minutes": 145,
+      "prerequisites": [
+        "sets-relations-functions",
+        "discrete-predicate-logic"
+      ],
+      "whyItMatters": {
+        "en": "Relations are how software stores \"who is connected to whom\": prerequisites between courses, dependencies between packages, foreign keys between tables, reachability between servers. The questions you ask of them are the ones in this module. Which pairs are connected indirectly? That is the transitive closure, computed by Warshall's algorithm and by every build tool. Which items are \"the same\" for some purpose? Those are equivalence classes, used by union–find, type checkers and database normalisation. In what order can tasks run? That is a topological sort of a partial order, the core of make, package managers and spreadsheet recalculation.",
+        "es": "Las relaciones son la forma en que el software guarda \"quién está conectado con quién\": prerrequisitos entre cursos, dependencias entre paquetes, llaves foráneas entre tablas, alcanzabilidad entre servidores. Las preguntas que se les hacen son las de este módulo. ¿Qué pares están conectados de forma indirecta? Esa es la cerradura transitiva, que calculan el algoritmo de Warshall y cualquier herramienta de compilación. ¿Qué elementos son \"lo mismo\" para cierto propósito? Esas son las clases de equivalencia, que usan union–find, los verificadores de tipos y la normalización de bases de datos. ¿En qué orden pueden ejecutarse las tareas? Ese es un ordenamiento topológico de un orden parcial, el corazón de make, de los gestores de paquetes y del recálculo de una hoja de cálculo."
+      },
+      "objectives": {
+        "en": [
+          "Represent a relation as a 0–1 matrix and a digraph, compose relations with the Boolean matrix product, and read reflexivity, symmetry, antisymmetry and transitivity from the matrix.",
+          "Compute reflexive, symmetric and transitive closures, the last one with Warshall's algorithm, showing each intermediate matrix.",
+          "List the equivalence classes of an equivalence relation, convert between equivalence relations and partitions, and count pairs and partitions (Bell numbers).",
+          "Draw the Hasse diagram of a partial order and find its minimal, maximal, least and greatest elements, upper and lower bounds, least upper bounds and greatest lower bounds, and decide whether it is a lattice.",
+          "Produce a topological order of a partial order or DAG by repeatedly removing a minimal element, explain why a cycle makes this impossible, and count topological orders of small examples."
+        ],
+        "es": [
+          "Representar una relación como matriz de 0 y 1 y como dígrafo, componer relaciones con el producto booleano de matrices y leer en la matriz la reflexividad, simetría, antisimetría y transitividad.",
+          "Calcular las cerraduras reflexiva, simétrica y transitiva, esta última con el algoritmo de Warshall, mostrando cada matriz intermedia.",
+          "Enumerar las clases de equivalencia de una relación de equivalencia, pasar entre relaciones de equivalencia y particiones, y contar pares y particiones (números de Bell).",
+          "Dibujar el diagrama de Hasse de un orden parcial y hallar sus elementos minimales, maximales, mínimo y máximo, cotas superiores e inferiores, supremos e ínfimos, y decidir si es un retículo.",
+          "Producir un orden topológico de un orden parcial o de un DAG quitando repetidamente un elemento minimal, explicar por qué un ciclo lo hace imposible y contar los órdenes topológicos de ejemplos pequeños."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Relations and the reflexive, symmetric, antisymmetric and transitive properties from Sets, Relations and Functions",
+          "Quantifier reading from Predicate Logic (each property is a ∀ statement)"
+        ],
+        "es": [
+          "Relaciones y las propiedades reflexiva, simétrica, antisimétrica y transitiva de Conjuntos, relaciones y funciones",
+          "Lectura de cuantificadores de Lógica de predicados (cada propiedad es un enunciado ∀)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "R is transitive exactly when R∘R ⊆ R; in matrix terms, the Boolean square M² has no 1 where M has a 0.",
+          "The transitive closure R⁺ = R ∪ R² ∪ … ∪ Rⁿ on an n-element set; Warshall's algorithm computes it in n rounds of Θ(n²) work each.",
+          "Equivalence relations and partitions are the same thing: the classes partition the set, and \"being in the same block\" is an equivalence relation.",
+          "A Hasse diagram keeps only covering pairs; maximal ≠ greatest: a poset can have several maximal elements and no greatest one.",
+          "A finite partial order always has a topological order (a linear extension); a directed graph has one exactly when it has no directed cycle."
+        ],
+        "es": [
+          "R es transitiva exactamente cuando R∘R ⊆ R; en términos de matrices, el cuadrado booleano M² no tiene un 1 donde M tiene un 0.",
+          "La cerradura transitiva R⁺ = R ∪ R² ∪ … ∪ Rⁿ en un conjunto de n elementos; el algoritmo de Warshall la calcula en n rondas de trabajo Θ(n²) cada una.",
+          "Las relaciones de equivalencia y las particiones son lo mismo: las clases parten el conjunto, y \"estar en el mismo bloque\" es una relación de equivalencia.",
+          "Un diagrama de Hasse conserva solo los pares de cobertura; maximal ≠ máximo: un conjunto parcialmente ordenado puede tener varios maximales y ningún máximo.",
+          "Un orden parcial finito siempre tiene un orden topológico (una extensión lineal); un grafo dirigido tiene uno exactamente cuando no tiene ciclos dirigidos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Computing the transitive closure by adding only R²: paths of length 3 or more can create new pairs, so keep composing (or use Warshall) until nothing changes.",
+          "Running Warshall's loops in the wrong order: the intermediate vertex k must be the outer loop, otherwise some paths are missed.",
+          "Calling a maximal element \"the greatest\": maximal means nothing is above it, greatest means it is above everything, and only the second must be unique.",
+          "Drawing transitive or reflexive edges in a Hasse diagram, or drawing edges downward: keep only covering pairs, with the larger element higher."
+        ],
+        "es": [
+          "Calcular la cerradura transitiva agregando solo R²: los caminos de longitud 3 o más pueden crear pares nuevos, así que sigue componiendo (o usa Warshall) hasta que nada cambie.",
+          "Ejecutar los ciclos de Warshall en el orden equivocado: el vértice intermedio k debe ser el ciclo exterior; si no, se pierden caminos.",
+          "Llamar \"el máximo\" a un elemento maximal: maximal significa que nada está por encima, máximo significa que está por encima de todo, y solo el segundo debe ser único.",
+          "Dibujar aristas transitivas o reflexivas en un diagrama de Hasse, o dibujarlas hacia abajo: conserva solo los pares de cobertura, con el elemento mayor más arriba."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for R = {(1,1), (1,2), (2,3), (3,1)} on {1, 2, 3}, write the matrix M, compute M² and M³ with Boolean products, and decide whether R is reflexive, symmetric, antisymmetric or transitive.",
+          "Closures: find the reflexive, symmetric and transitive closures of R = {(a,b), (b,c), (c,d), (d,b)} on {a, b, c, d}. Run Warshall's algorithm and show the matrix after each value of k.",
+          "Equivalence: on ℤ define a ~ b when a² ≡ b² (mod 5). Prove it is an equivalence relation and list its classes. Then list all 15 partitions of {1, 2, 3, 4}, grouped by block sizes.",
+          "Posets: draw the Hasse diagram of the divisors of 72 under \"divides\". Find lub and glb of {8, 18} and of {6, 9, 12}, and explain why the divisors of any n form a lattice.",
+          "Scheduling: tasks A–G have dependencies A→C, B→C, C→E, D→E, E→F, D→G. Find a topological order with Kahn's method (always removing the alphabetically first minimal task), and count how many topological orders there are if you ignore task G."
+        ],
+        "es": [
+          "Calentamiento: para R = {(1,1), (1,2), (2,3), (3,1)} en {1, 2, 3}, escribe la matriz M, calcula M² y M³ con productos booleanos y decide si R es reflexiva, simétrica, antisimétrica o transitiva.",
+          "Cerraduras: halla las cerraduras reflexiva, simétrica y transitiva de R = {(a,b), (b,c), (c,d), (d,b)} en {a, b, c, d}. Ejecuta el algoritmo de Warshall y muestra la matriz después de cada valor de k.",
+          "Equivalencia: en ℤ define a ~ b cuando a² ≡ b² (mod 5). Demuestra que es una relación de equivalencia y enumera sus clases. Luego enumera las 15 particiones de {1, 2, 3, 4}, agrupadas por tamaños de bloque.",
+          "Órdenes parciales: dibuja el diagrama de Hasse de los divisores de 72 con \"divide\". Halla el supremo y el ínfimo de {8, 18} y de {6, 9, 12}, y explica por qué los divisores de cualquier n forman un retículo.",
+          "Planificación: las tareas A–G tienen dependencias A→C, B→C, C→E, D→E, E→F, D→G. Halla un orden topológico con el método de Kahn (quitando siempre la tarea minimal que va primero en orden alfabético) y cuenta cuántos órdenes topológicos hay si ignoras la tarea G."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "How can you tell from a relation's matrix M whether the relation is transitive?",
+          "What does Warshall's algorithm do in round k, and why does the order of the loops matter?",
+          "The partition {{1, 2}, {3}, {4, 5, 6}} of {1, …, 6} defines an equivalence relation. How many ordered pairs does it contain?",
+          "In the poset ({2, 3, 4, 6, 8, 12}, |), what are the minimal and maximal elements, and is there a greatest element?"
+        ],
+        "es": [
+          "¿Cómo saber a partir de la matriz M de una relación si la relación es transitiva?",
+          "¿Qué hace el algoritmo de Warshall en la ronda k, y por qué importa el orden de los ciclos?",
+          "La partición {{1, 2}, {3}, {4, 5, 6}} de {1, …, 6} define una relación de equivalencia. ¿Cuántos pares ordenados contiene?",
+          "En el conjunto parcialmente ordenado ({2, 3, 4, 6, 8, 12}, |), ¿cuáles son los elementos minimales y maximales, y hay un máximo?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Relation Matrices and Composition",
+            "es": "Matrices de relaciones y composición"
+          },
+          "definition": {
+            "en": "A relation R on {a₁, …, aₙ} is stored as the n×n matrix with 1 in row i, column j when aᵢ R aⱼ. The composition S∘R = {(a, c) : a R b and b S c for some b} has matrix M_R ⊙ M_S, the Boolean product (OR of ANDs).",
+            "es": "Una relación R en {a₁, …, aₙ} se guarda como la matriz n×n con 1 en la fila i, columna j cuando aᵢ R aⱼ. La composición S∘R = {(a, c) : a R b y b S c para algún b} tiene matriz M_R ⊙ M_S, el producto booleano (OR de AND)."
+          }
+        },
+        {
+          "term": {
+            "en": "Closures and Warshall's Algorithm",
+            "es": "Cerraduras y algoritmo de Warshall"
+          },
+          "definition": {
+            "en": "The closure of R for a property is the smallest relation containing R with that property: R ∪ Δ (reflexive), R ∪ R⁻¹ (symmetric), R ∪ R² ∪ R³ ∪ … (transitive). Warshall's algorithm builds the transitive closure by allowing intermediate vertices 1, 2, …, n one at a time.",
+            "es": "La cerradura de R para una propiedad es la relación más pequeña que contiene a R y tiene esa propiedad: R ∪ Δ (reflexiva), R ∪ R⁻¹ (simétrica), R ∪ R² ∪ R³ ∪ … (transitiva). El algoritmo de Warshall construye la cerradura transitiva permitiendo los vértices intermedios 1, 2, …, n uno a la vez."
+          }
+        },
+        {
+          "term": {
+            "en": "Equivalence Classes and Partitions",
+            "es": "Clases de equivalencia y particiones"
+          },
+          "definition": {
+            "en": "For an equivalence relation ~ on A, the class of a is [a] = {x ∈ A : x ~ a}. Two classes are equal or disjoint, and the classes form a partition of A; conversely every partition defines an equivalence relation. The number of partitions of an n-element set is the Bell number Bₙ.",
+            "es": "Para una relación de equivalencia ~ en A, la clase de a es [a] = {x ∈ A : x ~ a}. Dos clases son iguales o disjuntas, y las clases forman una partición de A; recíprocamente, toda partición define una relación de equivalencia. El número de particiones de un conjunto de n elementos es el número de Bell Bₙ."
+          }
+        },
+        {
+          "term": {
+            "en": "Partial Orders and Lattices",
+            "es": "Órdenes parciales y retículos"
+          },
+          "definition": {
+            "en": "A partial order is reflexive, antisymmetric and transitive. In a poset, an upper bound of S is above every element of S, and the least upper bound (lub, join) is the smallest such bound; glb (meet) is defined dually. A lattice is a poset where every pair has both a lub and a glb.",
+            "es": "Un orden parcial es reflexivo, antisimétrico y transitivo. En un conjunto parcialmente ordenado, una cota superior de S está por encima de cada elemento de S, y el supremo (lub, unión) es la menor de esas cotas; el ínfimo (glb, intersección) se define de forma dual. Un retículo es un conjunto parcialmente ordenado donde todo par tiene supremo e ínfimo."
+          }
+        },
+        {
+          "term": {
+            "en": "Topological Sorting",
+            "es": "Ordenamiento topológico"
+          },
+          "definition": {
+            "en": "A topological sort lists the elements of a partial order (or the vertices of a DAG) so that whenever a ≺ b, a comes before b. It is found by repeatedly removing a minimal element; it exists exactly when there is no directed cycle.",
+            "es": "Un ordenamiento topológico enumera los elementos de un orden parcial (o los vértices de un DAG) de modo que siempre que a ≺ b, a aparece antes que b. Se obtiene quitando repetidamente un elemento minimal; existe exactamente cuando no hay ciclos dirigidos."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MIT OCW 6.042J Mathematics for Computer Science (lectures 9 to 11: digraphs, relations and partial orders)",
+            "es": "MIT OCW 6.042J Matemáticas para Ciencias de la Computación (clases 9 a 11: dígrafos, relaciones y órdenes parciales)"
+          },
+          "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+        },
+        {
+          "label": {
+            "en": "Levin, Discrete Mathematics: An Open Introduction, Relations and Graphs (free)",
+            "es": "Levin, Discrete Mathematics: An Open Introduction, Relaciones y grafos (gratis, en inglés)"
+          },
+          "url": "https://discrete.openmathbooks.org/dmoi4/sec_gt-relations.html"
+        },
+        {
+          "label": {
+            "en": "Lehman, Leighton and Meyer, Mathematics for Computer Science (full PDF), Ch. 10 Directed Graphs and Partial Orders",
+            "es": "Lehman, Leighton y Meyer, Mathematics for Computer Science (PDF completo), cap. 10 Grafos dirigidos y órdenes parciales"
+          },
+          "url": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf"
+        },
+        {
+          "label": {
+            "en": "Rosen, Discrete Mathematics and Its Applications: companion site (Ch. 9 Relations)",
+            "es": "Rosen, Matemática discreta y sus aplicaciones: sitio complementario (cap. 9 Relaciones)"
+          },
+          "url": "https://highered.mheducation.com/sites/0073383090/information_center_view0/index.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A relation R is transitive exactly when…",
+            "es": "Una relación R es transitiva exactamente cuando…"
+          },
+          "options": {
+            "en": [
+              "R∘R ⊆ R",
+              "R∘R = R for every relation",
+              "R = R⁻¹",
+              "R ∩ R⁻¹ = ∅"
+            ],
+            "es": [
+              "R∘R ⊆ R",
+              "R∘R = R para toda relación",
+              "R = R⁻¹",
+              "R ∩ R⁻¹ = ∅"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "R∘R contains (a, c) whenever a R b and b R c for some b; transitivity says every such (a, c) is already in R. R = R⁻¹ is symmetry.",
+            "es": "R∘R contiene (a, c) siempre que a R b y b R c para algún b; la transitividad dice que todo ese (a, c) ya está en R. R = R⁻¹ es la simetría."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the symmetric closure of R = {(1,2), (2,3)} on {1, 2, 3}?",
+            "es": "¿Cuál es la cerradura simétrica de R = {(1,2), (2,3)} en {1, 2, 3}?"
+          },
+          "options": {
+            "en": [
+              "{(1,2), (2,1), (2,3), (3,2)}",
+              "{(1,2), (2,3), (1,3)}",
+              "{(1,1), (2,2), (3,3), (1,2), (2,3)}",
+              "{(1,2), (2,3)}"
+            ],
+            "es": [
+              "{(1,2), (2,1), (2,3), (3,2)}",
+              "{(1,2), (2,3), (1,3)}",
+              "{(1,1), (2,2), (3,3), (1,2), (2,3)}",
+              "{(1,2), (2,3)}"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Add the reverse of every pair: R ∪ R⁻¹. Adding (1,3) is the transitive closure; adding the diagonal is the reflexive closure.",
+            "es": "Agrega el inverso de cada par: R ∪ R⁻¹. Agregar (1,3) es la cerradura transitiva; agregar la diagonal es la reflexiva."
+          }
+        },
+        {
+          "question": {
+            "en": "How much work does Warshall's algorithm do on an n-element set?",
+            "es": "¿Cuánto trabajo hace el algoritmo de Warshall en un conjunto de n elementos?"
+          },
+          "options": {
+            "en": [
+              "Θ(n³) bit operations",
+              "Θ(n²)",
+              "Θ(n log n)",
+              "Θ(2ⁿ)"
+            ],
+            "es": [
+              "Θ(n³) operaciones de bits",
+              "Θ(n²)",
+              "Θ(n log n)",
+              "Θ(2ⁿ)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "There are n rounds (one per intermediate vertex k), and each round updates all n² entries: wᵢⱼ ← wᵢⱼ ∨ (wᵢₖ ∧ wₖⱼ).",
+            "es": "Hay n rondas (una por vértice intermedio k), y cada ronda actualiza las n² entradas: wᵢⱼ ← wᵢⱼ ∨ (wᵢₖ ∧ wₖⱼ)."
+          }
+        },
+        {
+          "question": {
+            "en": "How many equivalence classes does congruence modulo 6 have on ℤ?",
+            "es": "¿Cuántas clases de equivalencia tiene la congruencia módulo 6 en ℤ?"
+          },
+          "options": {
+            "en": [
+              "6",
+              "Infinitely many",
+              "5",
+              "2"
+            ],
+            "es": [
+              "6",
+              "Infinitas",
+              "5",
+              "2"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Every integer has exactly one remainder 0, 1, …, 5 when divided by 6, and two integers are related exactly when their remainders agree: classes [0], …, [5].",
+            "es": "Todo entero tiene exactamente un residuo 0, 1, …, 5 al dividirlo entre 6, y dos enteros están relacionados exactamente cuando sus residuos coinciden: clases [0], …, [5]."
+          }
+        },
+        {
+          "question": {
+            "en": "In the poset ({2, 3, 4, 6, 8, 12}, |), which elements are minimal?",
+            "es": "En el conjunto parcialmente ordenado ({2, 3, 4, 6, 8, 12}, |), ¿qué elementos son minimales?"
+          },
+          "options": {
+            "en": [
+              "2 and 3",
+              "Only 2",
+              "8 and 12",
+              "None"
+            ],
+            "es": [
+              "2 y 3",
+              "Solo 2",
+              "8 y 12",
+              "Ninguno"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "No other element of the set divides 2 or 3, so both are minimal; there is no least element because neither divides the other. 8 and 12 are the maximal elements.",
+            "es": "Ningún otro elemento del conjunto divide a 2 ni a 3, así que ambos son minimales; no hay mínimo porque ninguno divide al otro. 8 y 12 son los elementos maximales."
+          }
+        },
+        {
+          "question": {
+            "en": "In the lattice of divisors of 36 under \"divides\", what is lub(4, 6)?",
+            "es": "En el retículo de los divisores de 36 con \"divide\", ¿cuánto vale el supremo de 4 y 6?"
+          },
+          "options": {
+            "en": [
+              "12",
+              "24",
+              "2",
+              "36"
+            ],
+            "es": [
+              "12",
+              "24",
+              "2",
+              "36"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Upper bounds of {4, 6} among the divisors of 36 are the common multiples 12 and 36; the least is lcm(4, 6) = 12. The glb would be gcd(4, 6) = 2. 24 does not divide 36.",
+            "es": "Las cotas superiores de {4, 6} entre los divisores de 36 son los múltiplos comunes 12 y 36; la menor es mcm(4, 6) = 12. El ínfimo sería mcd(4, 6) = 2. 24 no divide a 36."
+          }
+        },
+        {
+          "question": {
+            "en": "A directed graph has a topological ordering exactly when…",
+            "es": "Un grafo dirigido tiene un ordenamiento topológico exactamente cuando…"
+          },
+          "options": {
+            "en": [
+              "It has no directed cycle",
+              "It is connected",
+              "It has a unique source",
+              "Every vertex has in-degree at most 1"
+            ],
+            "es": [
+              "No tiene ciclos dirigidos",
+              "Es conexo",
+              "Tiene una única fuente",
+              "Todo vértice tiene grado de entrada a lo más 1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "On a cycle every vertex would have to come before the next one and, going round, before itself. Without cycles there is always a vertex with no incoming edge to place first.",
+            "es": "En un ciclo cada vértice tendría que ir antes del siguiente y, dando la vuelta, antes de sí mismo. Sin ciclos siempre hay un vértice sin aristas de entrada para colocarlo primero."
+          }
+        },
+        {
+          "question": {
+            "en": "The partition {{1, 2}, {3}, {4, 5, 6}} defines an equivalence relation on {1, …, 6}. How many ordered pairs does it have?",
+            "es": "La partición {{1, 2}, {3}, {4, 5, 6}} define una relación de equivalencia en {1, …, 6}. ¿Cuántos pares ordenados tiene?"
+          },
+          "options": {
+            "en": [
+              "14",
+              "6",
+              "3",
+              "36"
+            ],
+            "es": [
+              "14",
+              "6",
+              "3",
+              "36"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A block of size k contributes all k² ordered pairs inside it: 2² + 1² + 3² = 4 + 1 + 9 = 14.",
+            "es": "Un bloque de tamaño k aporta los k² pares ordenados de su interior: 2² + 1² + 3² = 4 + 1 + 9 = 14."
+          }
+        }
+      ]
+    },
+    "discrete-recurrences": {
+      "minutes": 150,
+      "prerequisites": [
+        "discrete-induction-recursion",
+        "combinatorics-discrete-probability"
+      ],
+      "whyItMatters": {
+        "en": "Recursive algorithms and recursive counting problems both produce recurrences, and a recurrence is only useful once it is solved. \"How many valid strings of length n?\", \"how many moves does the puzzle need?\", \"how long does merge sort take on a million items?\" all start as \"the answer for n in terms of smaller answers\" and end as a formula you can evaluate or compare. The Induction module introduced the idea; this module gives you the complete toolkit a second-year course expects: modeling, the characteristic equation in every case, particular solutions, generating functions (which also count things directly) and the Master theorem with an exact check.",
+        "es": "Los algoritmos recursivos y los problemas de conteo recursivos producen recurrencias, y una recurrencia solo sirve una vez resuelta. \"¿Cuántas cadenas válidas de longitud n hay?\", \"¿cuántos movimientos necesita el rompecabezas?\", \"¿cuánto tarda merge sort con un millón de elementos?\" empiezan como \"la respuesta para n en términos de respuestas más pequeñas\" y terminan como una fórmula que puedes evaluar o comparar. El módulo de Inducción presentó la idea; este módulo te da el conjunto completo de herramientas que espera un curso de segundo año: modelado, la ecuación característica en todos sus casos, soluciones particulares, funciones generadoras (que además cuentan cosas directamente) y el teorema maestro con una comprobación exacta."
+      },
+      "objectives": {
+        "en": [
+          "Model a counting problem or a recursive procedure as a recurrence with the right initial conditions, by splitting on the first or last step.",
+          "Solve linear homogeneous recurrences of order 2 with distinct or repeated characteristic roots, and check the answer against the first terms.",
+          "Find a particular solution for a non-homogeneous recurrence with polynomial or exponential right-hand side, including the case where the exponential base is a characteristic root.",
+          "Use generating functions to solve a recurrence by partial fractions and to count solutions of equations with bounded variables.",
+          "Apply the Master theorem to divide-and-conquer recurrences, solve T(n) = aT(n/b) + f(n) exactly for powers of b by unrolling, and confirm a guess by induction."
+        ],
+        "es": [
+          "Modelar un problema de conteo o un procedimiento recursivo como una recurrencia con las condiciones iniciales correctas, separando según el primer o el último paso.",
+          "Resolver recurrencias lineales homogéneas de orden 2 con raíces características distintas o repetidas, y comprobar la respuesta con los primeros términos.",
+          "Hallar una solución particular de una recurrencia no homogénea con lado derecho polinomial o exponencial, incluido el caso en que la base exponencial es raíz característica.",
+          "Usar funciones generadoras para resolver una recurrencia por fracciones parciales y para contar soluciones de ecuaciones con variables acotadas.",
+          "Aplicar el teorema maestro a recurrencias de divide y vencerás, resolver T(n) = aT(n/b) + f(n) exactamente para potencias de b desenrollando, y confirmar una conjetura por inducción."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Induction, recursive definitions and the basic characteristic equation from Induction and Recursion",
+          "Binomial coefficients and stars and bars from Counting and Probability"
+        ],
+        "es": [
+          "Inducción, definiciones recursivas y la ecuación característica básica de Inducción y recursión",
+          "Coeficientes binomiales y estrellas y barras de Conteo y probabilidad"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "For aₙ = c₁aₙ₋₁ + c₂aₙ₋₂, solve r² = c₁r + c₂: distinct roots give αr₁ⁿ + βr₂ⁿ, a double root r gives (α + βn)rⁿ; the initial conditions fix α and β.",
+          "Non-homogeneous: general solution = homogeneous solution + one particular solution; guess the particular solution in the shape of f(n), multiplying by n when the guess already solves the homogeneous part.",
+          "A generating function A(x) = Σ aₙxⁿ turns a recurrence into an algebraic equation; 1/(1 − ax) = Σ aⁿxⁿ and partial fractions bring you back to a formula.",
+          "Master theorem for T(n) = aT(n/b) + Θ(nᵈ): compare d with log_b a; equal gives Θ(nᵈ log n), larger d gives Θ(nᵈ), smaller d gives Θ(n^(log_b a)).",
+          "Always check a closed form against the first few terms computed straight from the recurrence; it catches almost every algebra slip."
+        ],
+        "es": [
+          "Para aₙ = c₁aₙ₋₁ + c₂aₙ₋₂, resuelve r² = c₁r + c₂: raíces distintas dan αr₁ⁿ + βr₂ⁿ, una raíz doble r da (α + βn)rⁿ; las condiciones iniciales fijan α y β.",
+          "No homogénea: solución general = solución homogénea + una solución particular; propón la particular con la forma de f(n), multiplicando por n cuando la propuesta ya resuelve la parte homogénea.",
+          "Una función generadora A(x) = Σ aₙxⁿ convierte una recurrencia en una ecuación algebraica; 1/(1 − ax) = Σ aⁿxⁿ y las fracciones parciales te devuelven a una fórmula.",
+          "Teorema maestro para T(n) = aT(n/b) + Θ(nᵈ): compara d con log_b a; iguales da Θ(nᵈ log n), d mayor da Θ(nᵈ), d menor da Θ(n^(log_b a)).",
+          "Comprueba siempre una forma cerrada con los primeros términos calculados directamente de la recurrencia; atrapa casi cualquier error de álgebra."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Fitting the constants before adding the particular solution: α and β must be found from the full general solution, homogeneous plus particular.",
+          "Guessing c·2ⁿ as a particular solution when 2 is a characteristic root: it solves the homogeneous part and gives 0 = f(n); multiply by n.",
+          "Using the wrong number of initial conditions: an order-2 recurrence needs two consecutive starting values, and the indices must match the closed form you fit.",
+          "Applying the basic Master theorem to recurrences it does not cover, such as T(n) = T(n − 1) + n or T(n) = 2T(n/2) + n log n; unroll or use a recursion tree instead."
+        ],
+        "es": [
+          "Ajustar las constantes antes de sumar la solución particular: α y β se hallan con la solución general completa, homogénea más particular.",
+          "Proponer c·2ⁿ como solución particular cuando 2 es raíz característica: resuelve la parte homogénea y da 0 = f(n); multiplica por n.",
+          "Usar un número equivocado de condiciones iniciales: una recurrencia de orden 2 necesita dos valores iniciales consecutivos, y los índices deben coincidir con la forma cerrada que ajustas.",
+          "Aplicar el teorema maestro básico a recurrencias que no cubre, como T(n) = T(n − 1) + n o T(n) = 2T(n/2) + n log n; desenrolla o usa un árbol de recursión."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: find a recurrence and initial conditions for the number of ways to climb n stairs taking 1, 2 or 3 steps at a time, and compute the value for n = 7 from the recurrence.",
+          "Homogeneous: solve aₙ = 2aₙ₋₁ + 8aₙ₋₂ with a₀ = 4, a₁ = 10, and aₙ = −4aₙ₋₁ − 4aₙ₋₂ with a₀ = 0, a₁ = 2. Check each closed form for n = 2 and n = 3.",
+          "Non-homogeneous: solve aₙ = 3aₙ₋₁ + 4 with a₀ = 1, then aₙ = aₙ₋₁ + 2n with a₀ = 0 (guess a quadratic). Then solve aₙ = 4aₙ₋₁ − 4aₙ₋₂ + 2ⁿ with a₀ = a₁ = 1 and explain why the guess must be cn²2ⁿ.",
+          "Generating functions: solve aₙ = 3aₙ₋₁ + 2 with a₀ = 1 using A(x), and find the number of ways to make 25 cents from 1-, 5- and 10-cent coins as a coefficient.",
+          "Divide and conquer: classify T(n) = 4T(n/2) + n, 4T(n/2) + n², 4T(n/2) + n³ and 7T(n/2) + n² with the Master theorem, then solve T(n) = 3T(n/3) + n with T(1) = 1 exactly for n a power of 3 and prove your formula by induction."
+        ],
+        "es": [
+          "Calentamiento: halla una recurrencia y condiciones iniciales para el número de formas de subir n escalones dando pasos de 1, 2 o 3, y calcula el valor para n = 7 con la recurrencia.",
+          "Homogéneas: resuelve aₙ = 2aₙ₋₁ + 8aₙ₋₂ con a₀ = 4, a₁ = 10, y aₙ = −4aₙ₋₁ − 4aₙ₋₂ con a₀ = 0, a₁ = 2. Comprueba cada forma cerrada para n = 2 y n = 3.",
+          "No homogéneas: resuelve aₙ = 3aₙ₋₁ + 4 con a₀ = 1, luego aₙ = aₙ₋₁ + 2n con a₀ = 0 (propón una cuadrática). Después resuelve aₙ = 4aₙ₋₁ − 4aₙ₋₂ + 2ⁿ con a₀ = a₁ = 1 y explica por qué la propuesta debe ser cn²2ⁿ.",
+          "Funciones generadoras: resuelve aₙ = 3aₙ₋₁ + 2 con a₀ = 1 usando A(x), y halla el número de formas de juntar 25 centavos con monedas de 1, 5 y 10 como un coeficiente.",
+          "Divide y vencerás: clasifica T(n) = 4T(n/2) + n, 4T(n/2) + n², 4T(n/2) + n³ y 7T(n/2) + n² con el teorema maestro, y luego resuelve T(n) = 3T(n/3) + n con T(1) = 1 exactamente para n potencia de 3 y demuestra tu fórmula por inducción."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does the number of bit strings of length n with no two consecutive 0s satisfy aₙ = aₙ₋₁ + aₙ₋₂?",
+          "If the characteristic equation of an order-2 recurrence has the double root 3, what is the general solution, and why the extra factor n?",
+          "For aₙ = 2aₙ₋₁ + 2ⁿ, why does the guess c·2ⁿ fail, and what should you try instead?",
+          "What does the Master theorem give for T(n) = 2T(n/2) + n, and what is the exact value of T(n) when T(1) = 1 and n = 2ᵏ?"
+        ],
+        "es": [
+          "¿Por qué el número de cadenas de bits de longitud n sin dos 0 seguidos cumple aₙ = aₙ₋₁ + aₙ₋₂?",
+          "Si la ecuación característica de una recurrencia de orden 2 tiene la raíz doble 3, ¿cuál es la solución general y por qué aparece el factor n?",
+          "Para aₙ = 2aₙ₋₁ + 2ⁿ, ¿por qué falla la propuesta c·2ⁿ y qué debes probar en su lugar?",
+          "¿Qué da el teorema maestro para T(n) = 2T(n/2) + n, y cuál es el valor exacto de T(n) cuando T(1) = 1 y n = 2ᵏ?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Modeling with Recurrences",
+            "es": "Modelado con recurrencias"
+          },
+          "definition": {
+            "en": "Expressing the n-th term of a sequence in terms of earlier terms by splitting the objects counted (or the work done) according to the first or last step, together with enough initial conditions to start the recurrence.",
+            "es": "Expresar el n-ésimo término de una sucesión en términos de los anteriores separando los objetos contados (o el trabajo realizado) según el primer o el último paso, junto con suficientes condiciones iniciales para arrancar la recurrencia."
+          }
+        },
+        {
+          "term": {
+            "en": "Linear Homogeneous Recurrences",
+            "es": "Recurrencias lineales homogéneas"
+          },
+          "definition": {
+            "en": "Recurrences aₙ = c₁aₙ₋₁ + … + cₖaₙ₋ₖ with constant coefficients. Solutions come from the roots of the characteristic equation rᵏ = c₁rᵏ⁻¹ + … + cₖ; a root of multiplicity m contributes rⁿ, nrⁿ, …, nᵐ⁻¹rⁿ.",
+            "es": "Recurrencias aₙ = c₁aₙ₋₁ + … + cₖaₙ₋ₖ con coeficientes constantes. Las soluciones salen de las raíces de la ecuación característica rᵏ = c₁rᵏ⁻¹ + … + cₖ; una raíz de multiplicidad m aporta rⁿ, nrⁿ, …, nᵐ⁻¹rⁿ."
+          }
+        },
+        {
+          "term": {
+            "en": "Nonhomogeneous Recurrences",
+            "es": "Recurrencias no homogéneas"
+          },
+          "definition": {
+            "en": "Recurrences aₙ = c₁aₙ₋₁ + … + cₖaₙ₋ₖ + f(n). Every solution is one particular solution plus a solution of the associated homogeneous recurrence; the particular solution is guessed in the form of f(n).",
+            "es": "Recurrencias aₙ = c₁aₙ₋₁ + … + cₖaₙ₋ₖ + f(n). Toda solución es una solución particular más una solución de la recurrencia homogénea asociada; la particular se propone con la forma de f(n)."
+          }
+        },
+        {
+          "term": {
+            "en": "Generating Functions",
+            "es": "Funciones generadoras"
+          },
+          "definition": {
+            "en": "The generating function of a₀, a₁, a₂, … is the formal power series A(x) = Σ aₙxⁿ. Sums, shifts and products of series match operations on sequences, so recurrences and counting problems become algebra on A(x).",
+            "es": "La función generadora de a₀, a₁, a₂, … es la serie de potencias formal A(x) = Σ aₙxⁿ. Las sumas, desplazamientos y productos de series corresponden a operaciones con sucesiones, así que las recurrencias y los problemas de conteo se vuelven álgebra con A(x)."
+          }
+        },
+        {
+          "term": {
+            "en": "Master Theorem and Substitution",
+            "es": "Teorema maestro y sustitución"
+          },
+          "definition": {
+            "en": "For T(n) = aT(n/b) + Θ(nᵈ) with a ≥ 1, b > 1: T(n) is Θ(nᵈ) if d > log_b a, Θ(nᵈ log n) if d = log_b a, and Θ(n^(log_b a)) if d < log_b a. The substitution method guesses a solution and proves it by induction.",
+            "es": "Para T(n) = aT(n/b) + Θ(nᵈ) con a ≥ 1, b > 1: T(n) es Θ(nᵈ) si d > log_b a, Θ(nᵈ log n) si d = log_b a, y Θ(n^(log_b a)) si d < log_b a. El método de sustitución propone una solución y la demuestra por inducción."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MIT OCW 6.042J Mathematics for Computer Science, Spring 2015 (recurrences and generating functions)",
+            "es": "MIT OCW 6.042J Matemáticas para Ciencias de la Computación, primavera 2015 (recurrencias y funciones generadoras)"
+          },
+          "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+        },
+        {
+          "label": {
+            "en": "Keller and Trotter, Applied Combinatorics, Ch. 8 Generating Functions and Ch. 9 Recurrence Equations (free)",
+            "es": "Keller y Trotter, Applied Combinatorics, cap. 8 Funciones generadoras y cap. 9 Ecuaciones de recurrencia (gratis, en inglés)"
+          },
+          "url": "https://www.appliedcombinatorics.org/book/app-comb.html"
+        },
+        {
+          "label": {
+            "en": "Levin, Discrete Mathematics: An Open Introduction, Generating Functions (free)",
+            "es": "Levin, Discrete Mathematics: An Open Introduction, Funciones generadoras (gratis, en inglés)"
+          },
+          "url": "https://discrete.openmathbooks.org/dmoi4/sec_addtops-genfun.html"
+        },
+        {
+          "label": {
+            "en": "Lehman, Leighton and Meyer, Mathematics for Computer Science (full PDF), Ch. 16 Generating Functions and Ch. 22 Recurrences",
+            "es": "Lehman, Leighton y Meyer, Mathematics for Computer Science (PDF completo), cap. 16 Funciones generadoras y cap. 22 Recurrencias"
+          },
+          "url": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Let aₙ be the number of bit strings of length n with no two consecutive 0s. Which recurrence holds for n ≥ 3?",
+            "es": "Sea aₙ el número de cadenas de bits de longitud n sin dos 0 seguidos. ¿Qué recurrencia vale para n ≥ 3?"
+          },
+          "options": {
+            "en": [
+              "aₙ = aₙ₋₁ + aₙ₋₂",
+              "aₙ = 2aₙ₋₁",
+              "aₙ = aₙ₋₁ + 1",
+              "aₙ = 2aₙ₋₂"
+            ],
+            "es": [
+              "aₙ = aₙ₋₁ + aₙ₋₂",
+              "aₙ = 2aₙ₋₁",
+              "aₙ = aₙ₋₁ + 1",
+              "aₙ = 2aₙ₋₂"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Split on the last bit: ending in 1, any valid string of length n − 1 comes first; ending in 0, the bit before must be 1, so a valid string of length n − 2 then \"10\".",
+            "es": "Separa según el último bit: si termina en 1, antes va cualquier cadena válida de longitud n − 1; si termina en 0, el bit anterior debe ser 1, así que va una cadena válida de longitud n − 2 y luego \"10\"."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the characteristic equation of aₙ = 7aₙ₋₁ − 10aₙ₋₂?",
+            "es": "¿Cuál es la ecuación característica de aₙ = 7aₙ₋₁ − 10aₙ₋₂?"
+          },
+          "options": {
+            "en": [
+              "r² − 7r + 10 = 0",
+              "r² + 7r − 10 = 0",
+              "r² − 10r + 7 = 0",
+              "r − 7 = 0"
+            ],
+            "es": [
+              "r² − 7r + 10 = 0",
+              "r² + 7r − 10 = 0",
+              "r² − 10r + 7 = 0",
+              "r − 7 = 0"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Substitute aₙ = rⁿ and divide by rⁿ⁻²: r² = 7r − 10. Its roots are 2 and 5, so aₙ = α2ⁿ + β5ⁿ.",
+            "es": "Sustituye aₙ = rⁿ y divide entre rⁿ⁻²: r² = 7r − 10. Sus raíces son 2 y 5, así que aₙ = α2ⁿ + β5ⁿ."
+          }
+        },
+        {
+          "question": {
+            "en": "If the characteristic equation of an order-2 recurrence has a double root r, the general solution is…",
+            "es": "Si la ecuación característica de una recurrencia de orden 2 tiene una raíz doble r, la solución general es…"
+          },
+          "options": {
+            "en": [
+              "(α + βn)rⁿ",
+              "αrⁿ + βrⁿ",
+              "αrⁿ",
+              "αnʳ"
+            ],
+            "es": [
+              "(α + βn)rⁿ",
+              "αrⁿ + βrⁿ",
+              "αrⁿ",
+              "αnʳ"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "αrⁿ + βrⁿ is just (α + β)rⁿ, one free constant, which cannot match two initial values. With a double root, nrⁿ is a second independent solution.",
+            "es": "αrⁿ + βrⁿ es solo (α + β)rⁿ, una constante libre, que no puede ajustar dos valores iniciales. Con raíz doble, nrⁿ es una segunda solución independiente."
+          }
+        },
+        {
+          "question": {
+            "en": "For aₙ = 2aₙ₋₁ + 3ⁿ, what form should you try for a particular solution?",
+            "es": "Para aₙ = 2aₙ₋₁ + 3ⁿ, ¿qué forma debes probar para una solución particular?"
+          },
+          "options": {
+            "en": [
+              "c·3ⁿ",
+              "c·n·3ⁿ",
+              "c·2ⁿ",
+              "c·n"
+            ],
+            "es": [
+              "c·3ⁿ",
+              "c·n·3ⁿ",
+              "c·2ⁿ",
+              "c·n"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The right-hand side is 3ⁿ and 3 is not a root of r = 2, so c·3ⁿ works: c3ⁿ = 2c3ⁿ⁻¹ + 3ⁿ gives c = 3.",
+            "es": "El lado derecho es 3ⁿ y 3 no es raíz de r = 2, así que c·3ⁿ sirve: c3ⁿ = 2c3ⁿ⁻¹ + 3ⁿ da c = 3."
+          }
+        },
+        {
+          "question": {
+            "en": "For aₙ = 2aₙ₋₁ + 2ⁿ, what form should you try for a particular solution?",
+            "es": "Para aₙ = 2aₙ₋₁ + 2ⁿ, ¿qué forma debes probar para una solución particular?"
+          },
+          "options": {
+            "en": [
+              "c·n·2ⁿ",
+              "c·2ⁿ",
+              "c·n",
+              "c"
+            ],
+            "es": [
+              "c·n·2ⁿ",
+              "c·2ⁿ",
+              "c·n",
+              "c"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "2 is a root of the characteristic equation r = 2, so c·2ⁿ solves the homogeneous part and gives 0 = 2ⁿ. Multiplying by n fixes it: c = 1.",
+            "es": "2 es raíz de la ecuación característica r = 2, así que c·2ⁿ resuelve la parte homogénea y da 0 = 2ⁿ. Multiplicar por n lo arregla: c = 1."
+          }
+        },
+        {
+          "question": {
+            "en": "Which function is the generating function of the sequence 1, 1, 1, 1, …?",
+            "es": "¿Qué función es la función generadora de la sucesión 1, 1, 1, 1, …?"
+          },
+          "options": {
+            "en": [
+              "1/(1 − x)",
+              "1/(1 + x)",
+              "1/(1 − x)²",
+              "eˣ"
+            ],
+            "es": [
+              "1/(1 − x)",
+              "1/(1 + x)",
+              "1/(1 − x)²",
+              "eˣ"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "1 + x + x² + … = 1/(1 − x), the geometric series. 1/(1 + x) gives 1, −1, 1, …, and 1/(1 − x)² gives 1, 2, 3, …",
+            "es": "1 + x + x² + … = 1/(1 − x), la serie geométrica. 1/(1 + x) da 1, −1, 1, …, y 1/(1 − x)² da 1, 2, 3, …"
+          }
+        },
+        {
+          "question": {
+            "en": "What is the coefficient of x⁴ in 1/(1 − x)³?",
+            "es": "¿Cuál es el coeficiente de x⁴ en 1/(1 − x)³?"
+          },
+          "options": {
+            "en": [
+              "15",
+              "4",
+              "12",
+              "20"
+            ],
+            "es": [
+              "15",
+              "4",
+              "12",
+              "20"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "1/(1 − x)³ = Σ C(n + 2, 2)xⁿ, so the coefficient is C(6, 2) = 15: the number of ways to write 4 as an ordered sum of 3 non-negative integers (stars and bars).",
+            "es": "1/(1 − x)³ = Σ C(n + 2, 2)xⁿ, así que el coeficiente es C(6, 2) = 15: el número de formas de escribir 4 como suma ordenada de 3 enteros no negativos (estrellas y barras)."
+          }
+        },
+        {
+          "question": {
+            "en": "T(n) = 3T(n/2) + n (Karatsuba multiplication) solves to…",
+            "es": "T(n) = 3T(n/2) + n (multiplicación de Karatsuba) se resuelve como…"
+          },
+          "options": {
+            "en": [
+              "Θ(n^(log₂ 3)) ≈ Θ(n^1.585)",
+              "Θ(n log n)",
+              "Θ(n)",
+              "Θ(n²)"
+            ],
+            "es": [
+              "Θ(n^(log₂ 3)) ≈ Θ(n^1.585)",
+              "Θ(n log n)",
+              "Θ(n)",
+              "Θ(n²)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "a = 3, b = 2, d = 1 and log₂ 3 ≈ 1.585 > 1, so the leaves dominate: Θ(n^(log₂ 3)), better than the Θ(n²) of schoolbook multiplication.",
+            "es": "a = 3, b = 2, d = 1 y log₂ 3 ≈ 1.585 > 1, así que dominan las hojas: Θ(n^(log₂ 3)), mejor que el Θ(n²) de la multiplicación escolar."
+          }
+        }
+      ]
+    },
+    "discrete-advanced-counting": {
+      "minutes": 150,
+      "prerequisites": [
+        "combinatorics-discrete-probability",
+        "discrete-recurrences"
+      ],
+      "whyItMatters": {
+        "en": "Many questions in algorithms, testing and security come down to a count that the basic rules cannot reach directly. How many assignments leave no server idle? How many permutations move every element? How many ways can a load balancer spread identical requests with a cap per machine? How many shapes can a binary search tree on n keys take? The answers use inclusion–exclusion, Stirling and Catalan numbers, and they appear in the analysis of hashing, randomized algorithms and parsing. The pigeonhole principle, in its general form, is the tool for proving that something must happen, such as a collision or a long monotone run, no matter how the input is chosen.",
+        "es": "Muchas preguntas de algoritmos, pruebas y seguridad se reducen a un conteo que las reglas básicas no alcanzan directamente. ¿Cuántas asignaciones no dejan ningún servidor ocioso? ¿Cuántas permutaciones mueven todos los elementos? ¿De cuántas formas puede un balanceador repartir peticiones idénticas con un tope por máquina? ¿Cuántas formas puede tener un árbol binario de búsqueda con n llaves? Las respuestas usan inclusión–exclusión y los números de Stirling y Catalan, y aparecen en el análisis de hashing, algoritmos aleatorizados y análisis sintáctico. El principio del palomar, en su forma general, es la herramienta para demostrar que algo debe ocurrir, como una colisión o una racha monótona larga, sin importar cómo se elija la entrada."
+      },
+      "objectives": {
+        "en": [
+          "Apply inclusion–exclusion to three or more sets and to \"none of the properties\" counts, and derive the formulas for derangements and onto functions.",
+          "Use the generalized pigeonhole principle ⌈N/k⌉ to find guaranteed minimums, and explain the Erdős–Szekeres theorem on monotone subsequences.",
+          "Count distributions of distinct or identical objects into distinct or identical boxes, with and without empty boxes and caps, using kⁿ, Stirling numbers S(n, k), stars and bars and integer partitions.",
+          "Prove binomial identities such as Vandermonde's, the hockey stick and Σ k·C(n, k) = n·2ⁿ⁻¹ by counting one set in two ways.",
+          "Recognise Catalan structures (balanced parentheses, monotone lattice paths below the diagonal, binary trees, triangulations), and compute Cₙ with the formula, the reflection argument and the recurrence."
+        ],
+        "es": [
+          "Aplicar inclusión–exclusión a tres o más conjuntos y a conteos de \"ninguna de las propiedades\", y deducir las fórmulas de desarreglos y de funciones sobreyectivas.",
+          "Usar el principio del palomar generalizado ⌈N/k⌉ para hallar mínimos garantizados, y explicar el teorema de Erdős–Szekeres sobre subsucesiones monótonas.",
+          "Contar distribuciones de objetos distintos o idénticos en cajas distintas o idénticas, con y sin cajas vacías y con topes, usando kⁿ, los números de Stirling S(n, k), estrellas y barras y particiones de enteros.",
+          "Demostrar identidades binomiales como la de Vandermonde, la del palo de hockey y Σ k·C(n, k) = n·2ⁿ⁻¹ contando un conjunto de dos formas.",
+          "Reconocer estructuras de Catalan (paréntesis balanceados, caminos monótonos bajo la diagonal, árboles binarios, triangulaciones) y calcular Cₙ con la fórmula, el argumento de reflexión y la recurrencia."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Permutations, combinations, stars and bars and two-set inclusion–exclusion from Counting and Probability",
+          "Recurrences and their solution from Solving Recurrences"
+        ],
+        "es": [
+          "Permutaciones, combinaciones, estrellas y barras e inclusión–exclusión con dos conjuntos de Conteo y probabilidad",
+          "Recurrencias y su resolución de Resolución de recurrencias"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "|A₁ ∪ … ∪ Aₙ| = Σ|Aᵢ| − Σ|Aᵢ ∩ Aⱼ| + Σ|Aᵢ ∩ Aⱼ ∩ Aₖ| − …; \"none of the properties\" is the total minus that union.",
+          "Derangements: Dₙ = n!(1 − 1/1! + 1/2! − … + (−1)ⁿ/n!) ≈ n!/e; onto functions from n to k elements: Σⱼ (−1)ʲ C(k, j)(k − j)ⁿ = k!·S(n, k).",
+          "If N objects go into k boxes, some box gets at least ⌈N/k⌉; to force r in one box you need k(r − 1) + 1 objects.",
+          "Balls into boxes: distinct→distinct kⁿ; distinct→identical, none empty S(n, k); identical→distinct C(n + k − 1, k − 1); identical→identical: partitions of n.",
+          "Catalan numbers Cₙ = C(2n, n)/(n + 1) = 1, 1, 2, 5, 14, 42, … count balanced parentheses, binary trees with n nodes and triangulations of an (n + 2)-gon."
+        ],
+        "es": [
+          "|A₁ ∪ … ∪ Aₙ| = Σ|Aᵢ| − Σ|Aᵢ ∩ Aⱼ| + Σ|Aᵢ ∩ Aⱼ ∩ Aₖ| − …; \"ninguna de las propiedades\" es el total menos esa unión.",
+          "Desarreglos: Dₙ = n!(1 − 1/1! + 1/2! − … + (−1)ⁿ/n!) ≈ n!/e; funciones sobreyectivas de n en k elementos: Σⱼ (−1)ʲ C(k, j)(k − j)ⁿ = k!·S(n, k).",
+          "Si N objetos van en k cajas, alguna caja recibe al menos ⌈N/k⌉; para forzar r en una caja necesitas k(r − 1) + 1 objetos.",
+          "Bolas en cajas: distintas→distintas kⁿ; distintas→idénticas, ninguna vacía S(n, k); idénticas→distintas C(n + k − 1, k − 1); idénticas→idénticas: particiones de n.",
+          "Los números de Catalan Cₙ = C(2n, n)/(n + 1) = 1, 1, 2, 5, 14, 42, … cuentan paréntesis balanceados, árboles binarios con n nodos y triangulaciones de un polígono de n + 2 lados."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Stopping inclusion–exclusion after the pairwise terms: with three or more sets the triple intersections must be added back, and so on, with alternating signs.",
+          "Using ⌈N/k⌉ backwards: to guarantee r objects in one box you need k(r − 1) + 1, not kr; k(r − 1) objects can still be spread with r − 1 in every box.",
+          "Mixing up which objects are identical: \"6 jobs to 3 servers\" is kⁿ = 729 if jobs and servers are both distinct, but 28 if the jobs are interchangeable.",
+          "Forgetting to divide by k! when boxes become identical: k!·S(n, k) counts onto functions to labelled boxes, S(n, k) counts set partitions into unlabelled blocks."
+        ],
+        "es": [
+          "Detener la inclusión–exclusión tras los términos por pares: con tres o más conjuntos hay que volver a sumar las intersecciones triples, y así sucesivamente, con signos alternados.",
+          "Usar ⌈N/k⌉ al revés: para garantizar r objetos en una caja necesitas k(r − 1) + 1, no kr; con k(r − 1) objetos todavía se puede poner r − 1 en cada caja.",
+          "Confundir qué objetos son idénticos: \"6 trabajos en 3 servidores\" es kⁿ = 729 si trabajos y servidores son distintos, pero 28 si los trabajos son intercambiables.",
+          "Olvidar dividir entre k! cuando las cajas se vuelven idénticas: k!·S(n, k) cuenta funciones sobreyectivas a cajas etiquetadas, S(n, k) cuenta particiones en bloques sin etiqueta."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: how many integers from 1 to 1000 are divisible by none of 2, 3, 5 and 7? Check your answer against φ(210) = 48 and the fact that the pattern repeats every 210 numbers.",
+          "Derangements: list all 9 derangements of {1, 2, 3, 4}. Then prove Dₙ = (n − 1)(Dₙ₋₁ + Dₙ₋₂) by looking at where element 1 goes, and use it to compute D₇.",
+          "Pigeonhole: prove that among any 51 integers from 1 to 100, two are consecutive, and that one divides another (write each as 2ᵏ·m with m odd). Then give a sequence of 16 distinct numbers with no increasing or decreasing subsequence of length 5.",
+          "Distributions: in how many ways can 7 different books go to 3 students so that each gets at least one? To 3 identical shelves with none empty? How many ways can 7 identical coins go to 3 students with at most 4 each?",
+          "Identities and Catalan: give combinatorial proofs of C(n, 2) + C(n + 1, 2) = n² and Σₖ C(n, k)C(n, n − k) = C(2n, n). Then list the 14 balanced strings of 4 pairs of parentheses and draw the 5 binary trees with 3 nodes."
+        ],
+        "es": [
+          "Calentamiento: ¿cuántos enteros de 1 a 1000 no son divisibles entre 2, 3, 5 ni 7? Comprueba tu respuesta con φ(210) = 48 y el hecho de que el patrón se repite cada 210 números.",
+          "Desarreglos: enumera los 9 desarreglos de {1, 2, 3, 4}. Luego demuestra Dₙ = (n − 1)(Dₙ₋₁ + Dₙ₋₂) mirando adónde va el elemento 1, y úsala para calcular D₇.",
+          "Palomar: demuestra que entre 51 enteros cualesquiera de 1 a 100 hay dos consecutivos, y que uno divide a otro (escribe cada uno como 2ᵏ·m con m impar). Luego da una sucesión de 16 números distintos sin subsucesiones crecientes ni decrecientes de longitud 5.",
+          "Distribuciones: ¿de cuántas formas pueden ir 7 libros distintos a 3 estudiantes de modo que cada uno reciba al menos uno? ¿A 3 repisas idénticas sin ninguna vacía? ¿De cuántas formas pueden ir 7 monedas idénticas a 3 estudiantes con a lo más 4 cada uno?",
+          "Identidades y Catalan: da demostraciones combinatorias de C(n, 2) + C(n + 1, 2) = n² y Σₖ C(n, k)C(n, n − k) = C(2n, n). Luego enumera las 14 cadenas balanceadas de 4 pares de paréntesis y dibuja los 5 árboles binarios con 3 nodos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Write inclusion–exclusion for |A ∪ B ∪ C|. Why are the triple intersections added back?",
+          "What is a derangement, and roughly what fraction of all permutations are derangements when n is large?",
+          "How many people must be in a room to guarantee that at least 4 share a birth month?",
+          "What do the Catalan numbers count? Give two different families of objects, and the value C₄."
+        ],
+        "es": [
+          "Escribe la inclusión–exclusión para |A ∪ B ∪ C|. ¿Por qué se vuelven a sumar las intersecciones triples?",
+          "¿Qué es un desarreglo, y qué fracción aproximada de todas las permutaciones son desarreglos cuando n es grande?",
+          "¿Cuántas personas debe haber en una sala para garantizar que al menos 4 compartan mes de nacimiento?",
+          "¿Qué cuentan los números de Catalan? Da dos familias distintas de objetos y el valor de C₄."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Inclusion-Exclusion and Derangements",
+            "es": "Inclusión-exclusión y desarreglos"
+          },
+          "definition": {
+            "en": "Inclusion–exclusion computes the size of a union by alternately adding and subtracting the sizes of all intersections. A derangement is a permutation with no fixed point; there are Dₙ = n! Σₖ (−1)ᵏ/k! of them.",
+            "es": "La inclusión–exclusión calcula el tamaño de una unión sumando y restando alternadamente los tamaños de todas las intersecciones. Un desarreglo es una permutación sin puntos fijos; hay Dₙ = n! Σₖ (−1)ᵏ/k! de ellos."
+          }
+        },
+        {
+          "term": {
+            "en": "Generalized Pigeonhole",
+            "es": "Palomar generalizado"
+          },
+          "definition": {
+            "en": "If N objects are placed in k boxes, at least one box contains at least ⌈N/k⌉ objects. Consequences include the Erdős–Szekeres theorem: every sequence of n² + 1 distinct numbers has a monotone subsequence of length n + 1.",
+            "es": "Si se colocan N objetos en k cajas, al menos una caja contiene al menos ⌈N/k⌉ objetos. Entre sus consecuencias está el teorema de Erdős–Szekeres: toda sucesión de n² + 1 números distintos tiene una subsucesión monótona de longitud n + 1."
+          }
+        },
+        {
+          "term": {
+            "en": "Distributions and Stirling Numbers",
+            "es": "Distribuciones y números de Stirling"
+          },
+          "definition": {
+            "en": "Counting ways to place n objects into k boxes, depending on whether objects and boxes are distinguishable. The Stirling number of the second kind S(n, k) counts partitions of an n-set into k non-empty unlabelled blocks and satisfies S(n, k) = k·S(n − 1, k) + S(n − 1, k − 1).",
+            "es": "Contar formas de colocar n objetos en k cajas, según si los objetos y las cajas se distinguen. El número de Stirling de segunda especie S(n, k) cuenta las particiones de un conjunto de n elementos en k bloques no vacíos sin etiqueta y cumple S(n, k) = k·S(n − 1, k) + S(n − 1, k − 1)."
+          }
+        },
+        {
+          "term": {
+            "en": "Combinatorial Identities",
+            "es": "Identidades combinatorias"
+          },
+          "definition": {
+            "en": "Equalities between counting expressions, proved by showing both sides count the same set (double counting) or by a bijection. Examples: Vandermonde Σₖ C(m, k)C(n, r − k) = C(m + n, r) and the hockey stick Σᵢ C(i, r) = C(n + 1, r + 1).",
+            "es": "Igualdades entre expresiones de conteo, demostradas mostrando que ambos lados cuentan el mismo conjunto (doble conteo) o con una biyección. Ejemplos: Vandermonde Σₖ C(m, k)C(n, r − k) = C(m + n, r) y el palo de hockey Σᵢ C(i, r) = C(n + 1, r + 1)."
+          }
+        },
+        {
+          "term": {
+            "en": "Catalan Numbers",
+            "es": "Números de Catalan"
+          },
+          "definition": {
+            "en": "Cₙ = C(2n, n)/(n + 1) = C(2n, n) − C(2n, n + 1), with C₀ = 1 and Cₙ₊₁ = Σᵢ CᵢCₙ₋ᵢ. They count balanced strings of n pairs of parentheses, lattice paths that never cross the diagonal, binary trees with n nodes and many other structures.",
+            "es": "Cₙ = C(2n, n)/(n + 1) = C(2n, n) − C(2n, n + 1), con C₀ = 1 y Cₙ₊₁ = Σᵢ CᵢCₙ₋ᵢ. Cuentan las cadenas balanceadas de n pares de paréntesis, los caminos en la cuadrícula que nunca cruzan la diagonal, los árboles binarios con n nodos y muchas otras estructuras."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Keller and Trotter, Applied Combinatorics, Ch. 7 Inclusion-Exclusion and Ch. 2 Strings, Sets and Binomial Coefficients (free)",
+            "es": "Keller y Trotter, Applied Combinatorics, cap. 7 Inclusión-exclusión y cap. 2 Cadenas, conjuntos y coeficientes binomiales (gratis, en inglés)"
+          },
+          "url": "https://www.appliedcombinatorics.org/book/app-comb.html"
+        },
+        {
+          "label": {
+            "en": "Levin, Discrete Mathematics: An Open Introduction, Non-Disjoint Outcomes (inclusion–exclusion, free)",
+            "es": "Levin, Discrete Mathematics: An Open Introduction, Resultados no disjuntos (inclusión–exclusión, gratis, en inglés)"
+          },
+          "url": "https://discrete.openmathbooks.org/dmoi4/sec_counting-non-disjoint.html"
+        },
+        {
+          "label": {
+            "en": "Levin, Discrete Mathematics: An Open Introduction, Combinatorial Proofs (free)",
+            "es": "Levin, Discrete Mathematics: An Open Introduction, Demostraciones combinatorias (gratis, en inglés)"
+          },
+          "url": "https://discrete.openmathbooks.org/dmoi4/sec_comb-proofs.html"
+        },
+        {
+          "label": {
+            "en": "Lehman, Leighton and Meyer, Mathematics for Computer Science (full PDF), Ch. 15 Cardinality Rules",
+            "es": "Lehman, Leighton y Meyer, Mathematics for Computer Science (PDF completo), cap. 15 Reglas de cardinalidad"
+          },
+          "url": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "|A| = |B| = |C| = 10, every pairwise intersection has 4 elements and A ∩ B ∩ C has 1. What is |A ∪ B ∪ C|?",
+            "es": "|A| = |B| = |C| = 10, cada intersección por pares tiene 4 elementos y A ∩ B ∩ C tiene 1. ¿Cuánto vale |A ∪ B ∪ C|?"
+          },
+          "options": {
+            "en": [
+              "19",
+              "30",
+              "18",
+              "17"
+            ],
+            "es": [
+              "19",
+              "30",
+              "18",
+              "17"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "30 − 3·4 + 1 = 19. Subtracting the pairs removes the triple element three times after it was added three times, so it must be added back once.",
+            "es": "30 − 3·4 + 1 = 19. Restar los pares quita el elemento triple tres veces después de haberlo sumado tres veces, así que hay que volver a sumarlo una vez."
+          }
+        },
+        {
+          "question": {
+            "en": "How many derangements does {1, 2, 3, 4} have?",
+            "es": "¿Cuántos desarreglos tiene {1, 2, 3, 4}?"
+          },
+          "options": {
+            "en": [
+              "9",
+              "24",
+              "8",
+              "11"
+            ],
+            "es": [
+              "9",
+              "24",
+              "8",
+              "11"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "D₄ = 4!(1 − 1 + 1/2 − 1/6 + 1/24) = 24 − 24 + 12 − 4 + 1 = 9. Check with the recurrence: D₄ = 3(D₃ + D₂) = 3(2 + 1) = 9.",
+            "es": "D₄ = 4!(1 − 1 + 1/2 − 1/6 + 1/24) = 24 − 24 + 12 − 4 + 1 = 9. Comprueba con la recurrencia: D₄ = 3(D₃ + D₂) = 3(2 + 1) = 9."
+          }
+        },
+        {
+          "question": {
+            "en": "As n grows, the fraction of permutations of n elements that are derangements approaches…",
+            "es": "Al crecer n, la fracción de permutaciones de n elementos que son desarreglos tiende a…"
+          },
+          "options": {
+            "en": [
+              "1/e ≈ 0.368",
+              "1/2",
+              "0",
+              "1/n"
+            ],
+            "es": [
+              "1/e ≈ 0.368",
+              "1/2",
+              "0",
+              "1/n"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Dₙ/n! = Σₖ (−1)ᵏ/k!, the partial sums of the series for e⁻¹. The convergence is fast: already for n = 6 the fraction is 265/720 ≈ 0.368.",
+            "es": "Dₙ/n! = Σₖ (−1)ᵏ/k!, las sumas parciales de la serie de e⁻¹. La convergencia es rápida: ya con n = 6 la fracción es 265/720 ≈ 0.368."
+          }
+        },
+        {
+          "question": {
+            "en": "How many people guarantee that at least 4 share a birth month?",
+            "es": "¿Cuántas personas garantizan que al menos 4 compartan mes de nacimiento?"
+          },
+          "options": {
+            "en": [
+              "37",
+              "48",
+              "13",
+              "36"
+            ],
+            "es": [
+              "37",
+              "48",
+              "13",
+              "36"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With 36 people you can put exactly 3 in each of 12 months. One more forces a fourth somewhere: k(r − 1) + 1 = 12·3 + 1 = 37.",
+            "es": "Con 36 personas puedes poner exactamente 3 en cada uno de los 12 meses. Una más obliga a un cuarto en algún mes: k(r − 1) + 1 = 12·3 + 1 = 37."
+          }
+        },
+        {
+          "question": {
+            "en": "In how many ways can 5 different balls go into 3 identical boxes with no box empty?",
+            "es": "¿De cuántas formas pueden ir 5 bolas distintas en 3 cajas idénticas sin ninguna caja vacía?"
+          },
+          "options": {
+            "en": [
+              "25",
+              "150",
+              "6",
+              "10"
+            ],
+            "es": [
+              "25",
+              "150",
+              "6",
+              "10"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "That is S(5, 3) = 25. With labelled boxes it would be 3!·25 = 150 onto functions; 6 is C(4, 2), the count for identical balls into distinct boxes with none empty.",
+            "es": "Eso es S(5, 3) = 25. Con cajas etiquetadas serían 3!·25 = 150 funciones sobreyectivas; 6 es C(4, 2), el conteo de bolas idénticas en cajas distintas sin ninguna vacía."
+          }
+        },
+        {
+          "question": {
+            "en": "Σₖ k·C(n, k) (k from 0 to n) equals…",
+            "es": "Σₖ k·C(n, k) (k de 0 a n) es igual a…"
+          },
+          "options": {
+            "en": [
+              "n·2ⁿ⁻¹",
+              "2ⁿ",
+              "n²",
+              "C(2n, n)"
+            ],
+            "es": [
+              "n·2ⁿ⁻¹",
+              "2ⁿ",
+              "n²",
+              "C(2n, n)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Both sides count committees with a chair from n people: choose the committee size k, the committee and a chair inside it, or choose the chair first (n ways) and any subset of the other n − 1 people.",
+            "es": "Ambos lados cuentan comités con presidente entre n personas: elige el tamaño k, el comité y un presidente dentro, o elige primero al presidente (n formas) y cualquier subconjunto de las otras n − 1 personas."
+          }
+        },
+        {
+          "question": {
+            "en": "C(2, 2) + C(3, 2) + C(4, 2) + C(5, 2) equals…",
+            "es": "C(2, 2) + C(3, 2) + C(4, 2) + C(5, 2) es igual a…"
+          },
+          "options": {
+            "en": [
+              "C(6, 3) = 20",
+              "C(6, 2) = 15",
+              "C(5, 3) = 10",
+              "2⁵ = 32"
+            ],
+            "es": [
+              "C(6, 3) = 20",
+              "C(6, 2) = 15",
+              "C(5, 3) = 10",
+              "2⁵ = 32"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The hockey stick identity: 1 + 3 + 6 + 10 = 20 = C(6, 3). Choose 3 numbers from {1, …, 6} by their largest element i + 1, then 2 from the i below it.",
+            "es": "La identidad del palo de hockey: 1 + 3 + 6 + 10 = 20 = C(6, 3). Elige 3 números de {1, …, 6} según su elemento mayor i + 1 y luego 2 de los i menores."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the Catalan number C₃?",
+            "es": "¿Cuál es el número de Catalan C₃?"
+          },
+          "options": {
+            "en": [
+              "5",
+              "6",
+              "14",
+              "20"
+            ],
+            "es": [
+              "5",
+              "6",
+              "14",
+              "20"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "C₃ = C(6, 3)/4 = 20/4 = 5: ((())), (()()), (())(), ()(()), ()()(). 20 is C(6, 3) before dividing, and 14 is C₄.",
+            "es": "C₃ = C(6, 3)/4 = 20/4 = 5: ((())), (()()), (())(), ()(()), ()()(). 20 es C(6, 3) antes de dividir, y 14 es C₄."
+          }
+        }
+      ]
+    },
+    "discrete-trees-graph-algorithms": {
+      "minutes": 155,
+      "prerequisites": [
+        "discrete-graph-theory",
+        "discrete-relations-orders"
+      ],
+      "whyItMatters": {
+        "en": "The Graph Theory module was about what graphs are and what they cannot do; this one is about the classic algorithms you will meet in every data structures and networking course, run by hand so that you understand them before you code them. Expression trees and traversals are how compilers evaluate code, Huffman trees are inside ZIP, PNG and JPEG, minimum spanning trees design cheap networks and cluster data, Dijkstra's algorithm routes packets and plans trips, matchings assign jobs, students or ads, and coloring schedules exams and allocates registers. Tracing each algorithm on paper, and knowing why it is correct, is what lets you trust it, adapt it and spot when it does not apply.",
+        "es": "El módulo de Teoría de grafos trató de qué son los grafos y qué no pueden hacer; este trata de los algoritmos clásicos que encontrarás en todo curso de estructuras de datos y de redes, ejecutados a mano para que los entiendas antes de programarlos. Los árboles de expresiones y sus recorridos son la forma en que los compiladores evalúan el código, los árboles de Huffman están dentro de ZIP, PNG y JPEG, los árboles generadores mínimos diseñan redes baratas y agrupan datos, el algoritmo de Dijkstra enruta paquetes y planea viajes, los emparejamientos asignan trabajos, estudiantes o anuncios, y la coloración programa exámenes y asigna registros. Seguir cada algoritmo en papel, y saber por qué es correcto, es lo que te permite confiar en él, adaptarlo y darte cuenta de cuándo no aplica."
+      },
+      "objectives": {
+        "en": [
+          "Use the counting formulas for full m-ary trees, traverse a rooted tree in preorder, inorder and postorder, evaluate an expression tree, and build a Huffman code for given frequencies.",
+          "Count spanning trees with Cayley's formula nⁿ⁻², with direct arguments for small graphs, and with the deletion–contraction recurrence τ(G) = τ(G − e) + τ(G / e).",
+          "Run Kruskal's and Prim's algorithms on a weighted graph, record the edges chosen, and explain correctness with the cut property.",
+          "Run Dijkstra's algorithm in table form, recover shortest paths from predecessor links, and explain why negative weights break it.",
+          "Find a maximum bipartite matching with augmenting paths, color a graph greedily, and compute chromatic polynomials of paths and cycles."
+        ],
+        "es": [
+          "Usar las fórmulas de conteo de árboles m-arios completos, recorrer un árbol con raíz en preorden, inorden y postorden, evaluar un árbol de expresiones y construir un código de Huffman para frecuencias dadas.",
+          "Contar árboles generadores con la fórmula de Cayley nⁿ⁻², con argumentos directos en grafos pequeños y con la recurrencia de borrado–contracción τ(G) = τ(G − e) + τ(G / e).",
+          "Ejecutar los algoritmos de Kruskal y Prim en un grafo con pesos, registrar las aristas elegidas y explicar su corrección con la propiedad del corte.",
+          "Ejecutar el algoritmo de Dijkstra en forma de tabla, recuperar los caminos más cortos con los enlaces de predecesor y explicar por qué los pesos negativos lo rompen.",
+          "Hallar un emparejamiento bipartito máximo con caminos aumentantes, colorear un grafo de forma voraz y calcular polinomios cromáticos de caminos y ciclos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Graph vocabulary, trees (n − 1 edges), bipartite graphs and Hall's condition from Graph Theory",
+          "Comfort following an algorithm step by step and keeping a table"
+        ],
+        "es": [
+          "Vocabulario de grafos, árboles (n − 1 aristas), grafos bipartitos y la condición de Hall de Teoría de grafos",
+          "Soltura para seguir un algoritmo paso a paso y llevar una tabla"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A full m-ary tree with i internal vertices has n = mi + 1 vertices and l = (m − 1)i + 1 leaves; postorder of an expression tree is its postfix form.",
+          "Huffman's algorithm repeatedly merges the two lightest trees; the total cost (sum of frequency × depth) equals the sum of all merged weights.",
+          "Cut property: the lightest edge crossing any cut belongs to some minimum spanning tree, which is why Kruskal (global lightest safe edge) and Prim (lightest edge leaving the tree) are correct.",
+          "Dijkstra finalizes the closest unvisited vertex at each step; with non-negative weights that distance can never improve later.",
+          "A matching is maximum exactly when there is no augmenting path (Berge); the chromatic polynomial of a cycle is (k − 1)ⁿ + (−1)ⁿ(k − 1)."
+        ],
+        "es": [
+          "Un árbol m-ario completo con i vértices internos tiene n = mi + 1 vértices y l = (m − 1)i + 1 hojas; el postorden de un árbol de expresiones es su forma posfija.",
+          "El algoritmo de Huffman fusiona repetidamente los dos árboles más ligeros; el costo total (suma de frecuencia × profundidad) es igual a la suma de todos los pesos fusionados.",
+          "Propiedad del corte: la arista más ligera que cruza cualquier corte pertenece a algún árbol generador mínimo, y por eso Kruskal (la arista segura más ligera de todas) y Prim (la arista más ligera que sale del árbol) son correctos.",
+          "Dijkstra fija en cada paso el vértice no visitado más cercano; con pesos no negativos esa distancia nunca puede mejorar después.",
+          "Un emparejamiento es máximo exactamente cuando no hay camino aumentante (Berge); el polinomio cromático de un ciclo es (k − 1)ⁿ + (−1)ⁿ(k − 1)."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Assuming the minimum spanning tree contains shortest paths: the MST minimizes total cable, not the distance between two particular vertices.",
+          "Running Dijkstra with a negative edge, or finalizing a vertex before it is the smallest tentative distance: both can lock in a wrong answer.",
+          "In Kruskal, adding an edge whose endpoints are already connected through chosen edges: always check for a cycle (same component) first.",
+          "Trusting greedy coloring: its result depends on the vertex order and can use far more colors than the chromatic number."
+        ],
+        "es": [
+          "Suponer que el árbol generador mínimo contiene los caminos más cortos: el AGM minimiza el cable total, no la distancia entre dos vértices concretos.",
+          "Ejecutar Dijkstra con una arista negativa, o fijar un vértice antes de que sea la menor distancia tentativa: ambas cosas pueden dejar fija una respuesta equivocada.",
+          "En Kruskal, agregar una arista cuyos extremos ya están conectados por aristas elegidas: revisa siempre primero si forma un ciclo (misma componente).",
+          "Confiar en la coloración voraz: su resultado depende del orden de los vértices y puede usar muchos más colores que el número cromático."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: a full binary tree has 50 leaves. How many internal vertices and edges does it have? Draw the expression tree of (a − b)·(c + d/e) and write its preorder, inorder and postorder.",
+          "Huffman: build a Huffman code for frequencies A 45, B 13, C 12, D 16, E 9, F 5. Give each code word and the total number of bits for 100 characters, and compare with a fixed 3-bit code.",
+          "Spanning trees: use Cayley's formula to count labelled trees on 7 vertices, and use deletion–contraction to show that the 4-cycle with one diagonal has 8 spanning trees.",
+          "MST and shortest paths: on the graph with edges A–B 4, A–C 2, B–C 1, B–D 5, C–D 8, C–E 6, D–E 2, D–F 7, E–F 4, run Prim from A and Dijkstra from A. List the order in which vertices are added by each and explain why the two trees differ.",
+          "Matchings and coloring: find a maximum matching between students {1, 2, 3, 4, 5} and projects {a, b, c, d, e} with 1: a, b; 2: a; 3: b, c; 4: c, d, e; 5: d, using augmenting paths. Then find P(G, k) for the path on 5 vertices and for the 6-cycle, and the number of 3-colorings of each."
+        ],
+        "es": [
+          "Calentamiento: un árbol binario completo tiene 50 hojas. ¿Cuántos vértices internos y aristas tiene? Dibuja el árbol de expresiones de (a − b)·(c + d/e) y escribe su preorden, inorden y postorden.",
+          "Huffman: construye un código de Huffman para las frecuencias A 45, B 13, C 12, D 16, E 9, F 5. Da cada palabra de código y el número total de bits para 100 caracteres, y compáralo con un código fijo de 3 bits.",
+          "Árboles generadores: usa la fórmula de Cayley para contar los árboles etiquetados con 7 vértices, y usa borrado–contracción para mostrar que el 4-ciclo con una diagonal tiene 8 árboles generadores.",
+          "AGM y caminos más cortos: en el grafo con aristas A–B 4, A–C 2, B–C 1, B–D 5, C–D 8, C–E 6, D–E 2, D–F 7, E–F 4, ejecuta Prim desde A y Dijkstra desde A. Enumera el orden en que cada uno agrega vértices y explica por qué los dos árboles difieren.",
+          "Emparejamientos y coloración: halla un emparejamiento máximo entre estudiantes {1, 2, 3, 4, 5} y proyectos {a, b, c, d, e} con 1: a, b; 2: a; 3: b, c; 4: c, d, e; 5: d, usando caminos aumentantes. Luego halla P(G, k) para el camino de 5 vértices y para el 6-ciclo, y el número de 3-coloraciones de cada uno."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A full ternary tree has 13 internal vertices. How many vertices and leaves does it have?",
+          "What is the cut property, and how does it justify Kruskal's algorithm?",
+          "Why can Dijkstra's algorithm give a wrong answer when an edge has negative weight?",
+          "What is an augmenting path, and what does Berge's theorem say about it?"
+        ],
+        "es": [
+          "Un árbol ternario completo tiene 13 vértices internos. ¿Cuántos vértices y hojas tiene?",
+          "¿Qué es la propiedad del corte, y cómo justifica el algoritmo de Kruskal?",
+          "¿Por qué el algoritmo de Dijkstra puede dar una respuesta equivocada cuando una arista tiene peso negativo?",
+          "¿Qué es un camino aumentante, y qué dice el teorema de Berge sobre él?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Rooted Trees and Traversals",
+            "es": "Árboles con raíz y recorridos"
+          },
+          "definition": {
+            "en": "A rooted tree has a distinguished root, so every vertex has a parent (except the root) and children. Preorder visits root then subtrees, inorder left subtree, root, right subtree, postorder subtrees then root. A full m-ary tree has every internal vertex with exactly m children.",
+            "es": "Un árbol con raíz tiene una raíz distinguida, así que todo vértice tiene un padre (salvo la raíz) e hijos. El preorden visita la raíz y luego los subárboles, el inorden el subárbol izquierdo, la raíz y el derecho, el postorden los subárboles y luego la raíz. Un árbol m-ario completo tiene cada vértice interno con exactamente m hijos."
+          }
+        },
+        {
+          "term": {
+            "en": "Spanning Trees",
+            "es": "Árboles generadores"
+          },
+          "definition": {
+            "en": "A spanning tree of a connected graph G is a subgraph that is a tree and contains every vertex of G. Every connected graph has one; the number τ(G) satisfies τ(Kₙ) = nⁿ⁻² (Cayley) and τ(G) = τ(G − e) + τ(G / e).",
+            "es": "Un árbol generador de un grafo conexo G es un subgrafo que es un árbol y contiene todos los vértices de G. Todo grafo conexo tiene uno; el número τ(G) cumple τ(Kₙ) = nⁿ⁻² (Cayley) y τ(G) = τ(G − e) + τ(G / e)."
+          }
+        },
+        {
+          "term": {
+            "en": "Minimum Spanning Trees",
+            "es": "Árboles generadores mínimos"
+          },
+          "definition": {
+            "en": "In a weighted connected graph, a spanning tree of least total weight. Kruskal's algorithm adds the lightest edge that does not close a cycle; Prim's grows one tree by its lightest outgoing edge. Both are correct by the cut property.",
+            "es": "En un grafo conexo con pesos, un árbol generador de peso total mínimo. El algoritmo de Kruskal agrega la arista más ligera que no cierra un ciclo; el de Prim hace crecer un árbol con su arista saliente más ligera. Ambos son correctos por la propiedad del corte."
+          }
+        },
+        {
+          "term": {
+            "en": "Shortest Paths",
+            "es": "Caminos más cortos"
+          },
+          "definition": {
+            "en": "The distance d(s, v) is the least total weight of a path from s to v. Dijkstra's algorithm, for non-negative weights, repeatedly finalizes the unvisited vertex with the smallest tentative distance and relaxes its edges: d(v) ← min(d(v), d(u) + w(u, v)).",
+            "es": "La distancia d(s, v) es el menor peso total de un camino de s a v. El algoritmo de Dijkstra, para pesos no negativos, fija repetidamente el vértice no visitado con la menor distancia tentativa y relaja sus aristas: d(v) ← min(d(v), d(u) + w(u, v))."
+          }
+        },
+        {
+          "term": {
+            "en": "Matchings and Coloring",
+            "es": "Emparejamientos y coloración"
+          },
+          "definition": {
+            "en": "A matching is a set of edges with no shared endpoint; an augmenting path alternates unmatched and matched edges between two unmatched vertices and enlarges the matching by one. A proper k-coloring gives adjacent vertices different colors; P(G, k) counts them.",
+            "es": "Un emparejamiento es un conjunto de aristas sin extremos compartidos; un camino aumentante alterna aristas no emparejadas y emparejadas entre dos vértices libres y agranda el emparejamiento en uno. Una k-coloración propia da colores distintos a vértices adyacentes; P(G, k) las cuenta."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Levin, Discrete Mathematics: An Open Introduction, Trees (free)",
+            "es": "Levin, Discrete Mathematics: An Open Introduction, Árboles (gratis, en inglés)"
+          },
+          "url": "https://discrete.openmathbooks.org/dmoi4/sec_trees.html"
+        },
+        {
+          "label": {
+            "en": "Levin, Discrete Mathematics: An Open Introduction, Matching in Bipartite Graphs (free)",
+            "es": "Levin, Discrete Mathematics: An Open Introduction, Emparejamientos en grafos bipartitos (gratis, en inglés)"
+          },
+          "url": "https://discrete.openmathbooks.org/dmoi4/sec_matchings.html"
+        },
+        {
+          "label": {
+            "en": "Erickson, Algorithms (free book): minimum spanning trees and shortest paths chapters",
+            "es": "Erickson, Algorithms (libro gratis): capítulos de árboles generadores mínimos y caminos más cortos"
+          },
+          "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/"
+        },
+        {
+          "label": {
+            "en": "Lehman, Leighton and Meyer, Mathematics for Computer Science (full PDF), Ch. 12 Simple Graphs",
+            "es": "Lehman, Leighton y Meyer, Mathematics for Computer Science (PDF completo), cap. 12 Grafos simples"
+          },
+          "url": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A full binary tree has 15 internal vertices. How many leaves does it have?",
+            "es": "Un árbol binario completo tiene 15 vértices internos. ¿Cuántas hojas tiene?"
+          },
+          "options": {
+            "en": [
+              "16",
+              "15",
+              "31",
+              "30"
+            ],
+            "es": [
+              "16",
+              "15",
+              "31",
+              "30"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "l = (m − 1)i + 1 = 15 + 1 = 16, and the total is n = mi + 1 = 31 vertices. Each internal vertex adds one more leaf than it removes.",
+            "es": "l = (m − 1)i + 1 = 15 + 1 = 16, y el total es n = mi + 1 = 31 vértices. Cada vértice interno agrega una hoja más de las que quita."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the postorder traversal of the expression tree for (a + b)·c?",
+            "es": "¿Cuál es el recorrido en postorden del árbol de expresiones de (a + b)·c?"
+          },
+          "options": {
+            "en": [
+              "a b + c ·",
+              "· + a b c",
+              "a + b · c",
+              "c · b + a"
+            ],
+            "es": [
+              "a b + c ·",
+              "· + a b c",
+              "a + b · c",
+              "c · b + a"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Postorder visits both subtrees before the root: the subtree a + b gives \"a b +\", then c, then the root ·. This is postfix (reverse Polish) notation. \"· + a b c\" is the preorder.",
+            "es": "El postorden visita ambos subárboles antes que la raíz: el subárbol a + b da \"a b +\", luego c y luego la raíz ·. Es la notación posfija (polaca inversa). \"· + a b c\" es el preorden."
+          }
+        },
+        {
+          "question": {
+            "en": "How many labelled trees are there on 5 vertices?",
+            "es": "¿Cuántos árboles etiquetados hay con 5 vértices?"
+          },
+          "options": {
+            "en": [
+              "125",
+              "25",
+              "60",
+              "120"
+            ],
+            "es": [
+              "125",
+              "25",
+              "60",
+              "120"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Cayley's formula nⁿ⁻² gives 5³ = 125. Equivalently, K₅ has 125 spanning trees.",
+            "es": "La fórmula de Cayley nⁿ⁻² da 5³ = 125. Equivalentemente, K₅ tiene 125 árboles generadores."
+          }
+        },
+        {
+          "question": {
+            "en": "Kruskal's algorithm considers edges…",
+            "es": "El algoritmo de Kruskal considera las aristas…"
+          },
+          "options": {
+            "en": [
+              "In increasing order of weight, skipping any that would close a cycle",
+              "Leaving the current tree, choosing the lightest each time",
+              "In decreasing order of weight, deleting any that keep the graph connected",
+              "In the order given in the input"
+            ],
+            "es": [
+              "En orden creciente de peso, saltando las que cerrarían un ciclo",
+              "Que salen del árbol actual, eligiendo la más ligera cada vez",
+              "En orden decreciente de peso, borrando las que mantienen el grafo conexo",
+              "En el orden en que vienen en la entrada"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Kruskal scans all edges from lightest to heaviest and keeps an edge when it joins two different components. Growing one tree by its lightest outgoing edge is Prim; deleting heaviest edges is the reverse-delete algorithm.",
+            "es": "Kruskal recorre todas las aristas de la más ligera a la más pesada y conserva una arista cuando une dos componentes distintas. Hacer crecer un árbol con su arista saliente más ligera es Prim; borrar las más pesadas es el algoritmo de borrado inverso."
+          }
+        },
+        {
+          "question": {
+            "en": "Dijkstra's algorithm can give wrong distances when…",
+            "es": "El algoritmo de Dijkstra puede dar distancias equivocadas cuando…"
+          },
+          "options": {
+            "en": [
+              "Some edge has negative weight",
+              "The graph has cycles",
+              "The graph is undirected",
+              "Several edges have the same weight"
+            ],
+            "es": [
+              "Alguna arista tiene peso negativo",
+              "El grafo tiene ciclos",
+              "El grafo no es dirigido",
+              "Varias aristas tienen el mismo peso"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Dijkstra assumes a finalized distance can never improve; a later negative edge could make a longer-looking path shorter. Cycles and ties are fine; Bellman–Ford handles negative edges.",
+            "es": "Dijkstra supone que una distancia fijada nunca puede mejorar; una arista negativa posterior podría acortar un camino que parecía más largo. Los ciclos y los empates no son problema; Bellman–Ford maneja aristas negativas."
+          }
+        },
+        {
+          "question": {
+            "en": "Which statement about minimum spanning trees and shortest paths is true?",
+            "es": "¿Qué afirmación sobre árboles generadores mínimos y caminos más cortos es verdadera?"
+          },
+          "options": {
+            "en": [
+              "The path between two vertices in an MST need not be a shortest path",
+              "The MST always contains a shortest path between every pair",
+              "An MST is always unique",
+              "The MST and the shortest-path tree always have the same total weight"
+            ],
+            "es": [
+              "El camino entre dos vértices en un AGM no tiene por qué ser el más corto",
+              "El AGM siempre contiene un camino más corto entre cada par",
+              "Un AGM siempre es único",
+              "El AGM y el árbol de caminos más cortos siempre tienen el mismo peso total"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "An MST minimizes the sum of all its edges; a shortest-path tree minimizes distances from one source. In this module's example the MST path from A to F costs 14 while the shortest path costs 12.",
+            "es": "Un AGM minimiza la suma de todas sus aristas; un árbol de caminos más cortos minimiza las distancias desde una fuente. En el ejemplo de este módulo el camino de A a F en el AGM cuesta 14 y el más corto cuesta 12."
+          }
+        },
+        {
+          "question": {
+            "en": "An augmenting path with respect to a matching M…",
+            "es": "Un camino aumentante respecto a un emparejamiento M…"
+          },
+          "options": {
+            "en": [
+              "Starts and ends at unmatched vertices and alternates edges not in M and in M",
+              "Uses only edges of M",
+              "Is any path between two matched vertices",
+              "Is a cycle of even length"
+            ],
+            "es": [
+              "Empieza y termina en vértices libres y alterna aristas fuera de M y dentro de M",
+              "Usa solo aristas de M",
+              "Es cualquier camino entre dos vértices emparejados",
+              "Es un ciclo de longitud par"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Swapping the edges along such a path (in becomes out, out becomes in) gives a matching with one more edge. Berge: M is maximum exactly when no augmenting path exists.",
+            "es": "Intercambiar las aristas a lo largo de ese camino (las de dentro salen y las de fuera entran) da un emparejamiento con una arista más. Berge: M es máximo exactamente cuando no existe camino aumentante."
+          }
+        },
+        {
+          "question": {
+            "en": "How many proper colorings of a path with 4 vertices use at most 3 colors?",
+            "es": "¿Cuántas coloraciones propias de un camino con 4 vértices usan a lo más 3 colores?"
+          },
+          "options": {
+            "en": [
+              "24",
+              "81",
+              "18",
+              "12"
+            ],
+            "es": [
+              "24",
+              "81",
+              "18",
+              "12"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Color the vertices in order: 3 choices for the first, then 2 for each next one (anything but the previous color): 3·2³ = 24. 18 is the count for the 4-cycle.",
+            "es": "Colorea los vértices en orden: 3 opciones para el primero y luego 2 para cada siguiente (cualquiera menos el color anterior): 3·2³ = 24. 18 es el conteo para el 4-ciclo."
+          }
+        }
+      ]
+    },
+    "discrete-probability-expectation": {
+      "minutes": 155,
+      "prerequisites": [
+        "combinatorics-discrete-probability",
+        "discrete-advanced-counting"
+      ],
+      "whyItMatters": {
+        "en": "Randomness is everywhere in computing: randomized algorithms such as quicksort and hashing, flaky tests and failing hardware, spam filters and A/B tests, network delays and load balancing. The Counting and Probability module gave you the first definitions; this module gives you the reasoning tools that a second course on algorithms, machine learning or systems takes for granted. Conditional probability and Bayes' theorem tell you how much to trust a signal, linearity of expectation computes averages that would be hopeless by brute force, and variance with Chebyshev's inequality tells you how far from that average things can drift. These are the same calculations behind every \"expected O(n log n)\" claim you will read.",
+        "es": "La aleatoriedad está en todas partes en computación: algoritmos aleatorizados como quicksort y el hashing, pruebas intermitentes y hardware que falla, filtros de spam y pruebas A/B, retrasos de red y balanceo de carga. El módulo de Conteo y probabilidad te dio las primeras definiciones; este módulo te da las herramientas de razonamiento que un segundo curso de algoritmos, aprendizaje automático o sistemas da por sabidas. La probabilidad condicional y el teorema de Bayes te dicen cuánto confiar en una señal, la linealidad de la esperanza calcula promedios que serían imposibles por fuerza bruta, y la varianza con la desigualdad de Chebyshev te dice qué tan lejos de ese promedio pueden desviarse las cosas. Son los mismos cálculos detrás de cada afirmación de \"O(n log n) esperado\" que vas a leer."
+      },
+      "objectives": {
+        "en": [
+          "Compute conditional probabilities from a sample space or a tree, use the multiplication rule, and test events for independence, distinguishing pairwise from mutual independence.",
+          "Apply the law of total probability and Bayes' theorem to tests, filters and puzzles such as Monty Hall, and explain the role of the base rate.",
+          "Define random variables, compute expectations from a distribution, and use linearity of expectation with indicator variables to find expected counts.",
+          "Compute variances with E[X²] − E[X]², use the rules for scaling and for sums of independent variables, and bound tail probabilities with Markov's and Chebyshev's inequalities.",
+          "Recognise Bernoulli, binomial, geometric and uniform situations and use their formulas for probabilities, means and variances, including the coupon collector problem."
+        ],
+        "es": [
+          "Calcular probabilidades condicionales a partir de un espacio muestral o un árbol, usar la regla de la multiplicación y probar si dos eventos son independientes, distinguiendo la independencia por pares de la mutua.",
+          "Aplicar la ley de probabilidad total y el teorema de Bayes a pruebas, filtros y acertijos como Monty Hall, y explicar el papel de la tasa base.",
+          "Definir variables aleatorias, calcular esperanzas a partir de una distribución y usar la linealidad de la esperanza con variables indicadoras para hallar conteos esperados.",
+          "Calcular varianzas con E[X²] − E[X]², usar las reglas para escalar y para sumas de variables independientes, y acotar probabilidades de cola con las desigualdades de Markov y Chebyshev.",
+          "Reconocer situaciones de Bernoulli, binomiales, geométricas y uniformes y usar sus fórmulas de probabilidades, medias y varianzas, incluido el problema del coleccionista de cupones."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Sample spaces, P(E) = |E|/|S| and basic conditional probability from Counting and Probability",
+          "Binomial coefficients, inclusion–exclusion and sums of series from Advanced Counting"
+        ],
+        "es": [
+          "Espacios muestrales, P(E) = |E|/|S| y probabilidad condicional básica de Conteo y probabilidad",
+          "Coeficientes binomiales, inclusión–exclusión y sumas de series de Conteo avanzado"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "P(A | B) = P(A ∩ B)/P(B); A and B are independent when P(A ∩ B) = P(A)P(B), which is not the same as being disjoint.",
+          "Total probability: P(E) = Σ P(E | Hᵢ)P(Hᵢ) over a partition; Bayes: P(H | E) = P(E | H)P(H)/P(E). A rare hypothesis stays fairly unlikely after one positive test.",
+          "E[X + Y] = E[X] + E[Y] always; write a count as a sum of indicators and add their probabilities.",
+          "Var(X) = E[X²] − E[X]²; Var(aX + b) = a²Var(X); variances add for independent variables. Chebyshev: P(|X − μ| ≥ kσ) ≤ 1/k².",
+          "Binomial(n, p): mean np, variance np(1 − p); geometric(p): mean 1/p; coupon collector with n types: n(1 + 1/2 + … + 1/n) draws on average."
+        ],
+        "es": [
+          "P(A | B) = P(A ∩ B)/P(B); A y B son independientes cuando P(A ∩ B) = P(A)P(B), lo cual no es lo mismo que ser disjuntos.",
+          "Probabilidad total: P(E) = Σ P(E | Hᵢ)P(Hᵢ) sobre una partición; Bayes: P(H | E) = P(E | H)P(H)/P(E). Una hipótesis rara sigue siendo poco probable tras una sola prueba positiva.",
+          "E[X + Y] = E[X] + E[Y] siempre; escribe un conteo como suma de indicadoras y suma sus probabilidades.",
+          "Var(X) = E[X²] − E[X]²; Var(aX + b) = a²Var(X); las varianzas se suman para variables independientes. Chebyshev: P(|X − μ| ≥ kσ) ≤ 1/k².",
+          "Binomial(n, p): media np, varianza np(1 − p); geométrica(p): media 1/p; coleccionista de cupones con n tipos: n(1 + 1/2 + … + 1/n) extracciones en promedio."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Confusing P(A | B) with P(B | A): the chance of a positive test given illness is not the chance of illness given a positive test.",
+          "Treating disjoint events as independent: if A and B cannot both happen and each has positive probability, learning one happened makes the other impossible.",
+          "Multiplying expectations or adding variances for dependent variables: linearity of expectation always holds, but E[XY] = E[X]E[Y] and Var(X + Y) = Var X + Var Y need independence (or zero covariance).",
+          "Reading Markov or Chebyshev as an estimate: they are guaranteed upper bounds and are often far above the true probability."
+        ],
+        "es": [
+          "Confundir P(A | B) con P(B | A): la probabilidad de una prueba positiva dado que hay enfermedad no es la probabilidad de enfermedad dado que la prueba es positiva.",
+          "Tratar eventos disjuntos como independientes: si A y B no pueden ocurrir juntos y cada uno tiene probabilidad positiva, saber que ocurrió uno hace imposible el otro.",
+          "Multiplicar esperanzas o sumar varianzas con variables dependientes: la linealidad de la esperanza vale siempre, pero E[XY] = E[X]E[Y] y Var(X + Y) = Var X + Var Y necesitan independencia (o covarianza cero).",
+          "Leer Markov o Chebyshev como una estimación: son cotas superiores garantizadas y a menudo quedan muy por encima de la probabilidad real."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: two cards are drawn without replacement from a 52-card deck. Find P(both aces), P(second is an ace) and P(second is an ace | first is an ace). Are \"first is an ace\" and \"second is an ace\" independent?",
+          "Bayes: 1% of emails contain malware. A scanner flags 98% of malicious emails and 3% of clean ones. Find P(malware | flagged), then P(malware | flagged by two independent scanners of the same quality).",
+          "Expectation: n letters are put into n addressed envelopes at random. Use indicators to find the expected number of correct envelopes. Then find the expected number of empty bins when 20 balls go into 10 bins uniformly at random.",
+          "Variance: for one roll of a fair die find Var(X) and Var(2X + 3). For 600 rolls let S be the number of sixes; find E[S], Var(S) and a Chebyshev bound on P(|S − 100| ≥ 20).",
+          "Distributions: a server fails each day with probability 0.02, independently. Find the probability of no failures in 30 days, the expected number of failures in a year, and the expected number of days until the first failure. How many cereal boxes do you expect to buy to collect all 6 toys?"
+        ],
+        "es": [
+          "Calentamiento: se sacan dos cartas sin reemplazo de una baraja de 52. Halla P(ambas ases), P(la segunda es as) y P(la segunda es as | la primera es as). ¿Son independientes \"la primera es as\" y \"la segunda es as\"?",
+          "Bayes: 1% de los correos contiene malware. Un escáner marca 98% de los correos maliciosos y 3% de los limpios. Halla P(malware | marcado), y luego P(malware | marcado por dos escáneres independientes de la misma calidad).",
+          "Esperanza: n cartas se meten al azar en n sobres con dirección. Usa indicadoras para hallar el número esperado de sobres correctos. Luego halla el número esperado de cubetas vacías cuando 20 bolas van a 10 cubetas uniformemente al azar.",
+          "Varianza: para un lanzamiento de un dado justo halla Var(X) y Var(2X + 3). Para 600 lanzamientos sea S el número de seises; halla E[S], Var(S) y una cota de Chebyshev para P(|S − 100| ≥ 20).",
+          "Distribuciones: un servidor falla cada día con probabilidad 0.02, de forma independiente. Halla la probabilidad de cero fallas en 30 días, el número esperado de fallas en un año y el número esperado de días hasta la primera falla. ¿Cuántas cajas de cereal esperas comprar para juntar los 6 juguetes?"
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Two fair dice are rolled. Are \"the first die shows 6\" and \"the sum is 7\" independent? What about \"the first die shows 6\" and \"the sum is 8\"?",
+          "Why can a test that is 90% accurate still give P(condition | positive) of only 50%?",
+          "How do indicator variables and linearity give the expected number of fixed points of a random permutation without listing permutations?",
+          "What does Chebyshev's inequality say, and what bound does it give for P(|X − 50| ≥ 10) when X counts heads in 100 fair flips?"
+        ],
+        "es": [
+          "Se lanzan dos dados justos. ¿Son independientes \"el primer dado muestra 6\" y \"la suma es 7\"? ¿Y \"el primer dado muestra 6\" y \"la suma es 8\"?",
+          "¿Por qué una prueba con 90% de acierto puede dar P(condición | positivo) de solo 50%?",
+          "¿Cómo dan las variables indicadoras y la linealidad el número esperado de puntos fijos de una permutación aleatoria sin enumerar permutaciones?",
+          "¿Qué dice la desigualdad de Chebyshev, y qué cota da para P(|X − 50| ≥ 10) cuando X cuenta las caras en 100 lanzamientos de una moneda justa?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Conditional Probability and Independence",
+            "es": "Probabilidad condicional e independencia"
+          },
+          "definition": {
+            "en": "The probability of A given B is P(A | B) = P(A ∩ B)/P(B) for P(B) > 0. Events A and B are independent when P(A ∩ B) = P(A)P(B); a family of events is mutually independent when this product rule holds for every subfamily.",
+            "es": "La probabilidad de A dado B es P(A | B) = P(A ∩ B)/P(B) para P(B) > 0. Los eventos A y B son independientes cuando P(A ∩ B) = P(A)P(B); una familia de eventos es mutuamente independiente cuando esa regla del producto vale para toda subfamilia."
+          }
+        },
+        {
+          "term": {
+            "en": "Bayes' Theorem and Total Probability",
+            "es": "Teorema de Bayes y probabilidad total"
+          },
+          "definition": {
+            "en": "If H₁, …, Hₙ partition the sample space, P(E) = Σ P(E | Hᵢ)P(Hᵢ) (total probability) and P(Hⱼ | E) = P(E | Hⱼ)P(Hⱼ)/P(E) (Bayes), which turns a prior P(Hⱼ) into a posterior after observing E.",
+            "es": "Si H₁, …, Hₙ forman una partición del espacio muestral, P(E) = Σ P(E | Hᵢ)P(Hᵢ) (probabilidad total) y P(Hⱼ | E) = P(E | Hⱼ)P(Hⱼ)/P(E) (Bayes), que convierte una probabilidad previa P(Hⱼ) en una posterior tras observar E."
+          }
+        },
+        {
+          "term": {
+            "en": "Random Variables and Expectation",
+            "es": "Variables aleatorias y esperanza"
+          },
+          "definition": {
+            "en": "A random variable assigns a number to each outcome. Its expectation is E[X] = Σ x·P(X = x). Expectation is linear: E[aX + bY] = aE[X] + bE[Y] for any X and Y; for an indicator Iₐ of event A, E[Iₐ] = P(A).",
+            "es": "Una variable aleatoria asigna un número a cada resultado. Su esperanza es E[X] = Σ x·P(X = x). La esperanza es lineal: E[aX + bY] = aE[X] + bE[Y] para cualesquiera X e Y; para una indicadora Iₐ del evento A, E[Iₐ] = P(A)."
+          }
+        },
+        {
+          "term": {
+            "en": "Variance and Tail Bounds",
+            "es": "Varianza y cotas de cola"
+          },
+          "definition": {
+            "en": "Var(X) = E[(X − μ)²] = E[X²] − μ² measures spread; σ = √Var(X). Markov: P(X ≥ a) ≤ E[X]/a for X ≥ 0. Chebyshev: P(|X − μ| ≥ t) ≤ Var(X)/t².",
+            "es": "Var(X) = E[(X − μ)²] = E[X²] − μ² mide la dispersión; σ = √Var(X). Markov: P(X ≥ a) ≤ E[X]/a para X ≥ 0. Chebyshev: P(|X − μ| ≥ t) ≤ Var(X)/t²."
+          }
+        },
+        {
+          "term": {
+            "en": "Common Distributions",
+            "es": "Distribuciones comunes"
+          },
+          "definition": {
+            "en": "Bernoulli(p): one trial, success with probability p. Binomial(n, p): number of successes in n independent trials, P(X = k) = C(n, k)pᵏ(1 − p)ⁿ⁻ᵏ. Geometric(p): number of trials up to the first success, P(X = k) = (1 − p)ᵏ⁻¹p. Uniform: all values equally likely.",
+            "es": "Bernoulli(p): un ensayo, éxito con probabilidad p. Binomial(n, p): número de éxitos en n ensayos independientes, P(X = k) = C(n, k)pᵏ(1 − p)ⁿ⁻ᵏ. Geométrica(p): número de ensayos hasta el primer éxito, P(X = k) = (1 − p)ᵏ⁻¹p. Uniforme: todos los valores igual de probables."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Grinstead and Snell, Introduction to Probability (free PDF, Ch. 1 to 6)",
+            "es": "Grinstead y Snell, Introduction to Probability (PDF gratis, caps. 1 a 6)"
+          },
+          "url": "https://math.dartmouth.edu/~prob/prob/prob.pdf"
+        },
+        {
+          "label": {
+            "en": "Lehman, Leighton and Meyer, Mathematics for Computer Science (full PDF), Ch. 17 to 20 Probability",
+            "es": "Lehman, Leighton y Meyer, Mathematics for Computer Science (PDF completo), caps. 17 a 20 Probabilidad"
+          },
+          "url": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf"
+        },
+        {
+          "label": {
+            "en": "Pishro-Nik, Introduction to Probability, Statistics and Random Processes (free online)",
+            "es": "Pishro-Nik, Introduction to Probability, Statistics and Random Processes (gratis en línea, en inglés)"
+          },
+          "url": "https://www.probabilitycourse.com/"
+        },
+        {
+          "label": {
+            "en": "MIT OCW 6.042J Mathematics for Computer Science (lectures 18 to 23: probability and expectation)",
+            "es": "MIT OCW 6.042J Matemáticas para Ciencias de la Computación (clases 18 a 23: probabilidad y esperanza)"
+          },
+          "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "For P(B) > 0, the conditional probability P(A | B) is defined as…",
+            "es": "Para P(B) > 0, la probabilidad condicional P(A | B) se define como…"
+          },
+          "options": {
+            "en": [
+              "P(A ∩ B)/P(B)",
+              "P(A ∩ B)/P(A)",
+              "P(A)·P(B)",
+              "P(B | A)·P(B)"
+            ],
+            "es": [
+              "P(A ∩ B)/P(B)",
+              "P(A ∩ B)/P(A)",
+              "P(A)·P(B)",
+              "P(B | A)·P(B)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Knowing B happened shrinks the sample space to B; the part of A inside it is A ∩ B. Dividing by P(A) would give P(B | A).",
+            "es": "Saber que ocurrió B reduce el espacio muestral a B; la parte de A dentro de él es A ∩ B. Dividir entre P(A) daría P(B | A)."
+          }
+        },
+        {
+          "question": {
+            "en": "A and B are independent with P(A) = 0.5 and P(B) = 0.4. What is P(A ∪ B)?",
+            "es": "A y B son independientes con P(A) = 0.5 y P(B) = 0.4. ¿Cuánto vale P(A ∪ B)?"
+          },
+          "options": {
+            "en": [
+              "0.7",
+              "0.9",
+              "0.2",
+              "0.5"
+            ],
+            "es": [
+              "0.7",
+              "0.9",
+              "0.2",
+              "0.5"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Independence gives P(A ∩ B) = 0.2, and inclusion–exclusion gives 0.5 + 0.4 − 0.2 = 0.7. 0.9 would need A and B to be disjoint.",
+            "es": "La independencia da P(A ∩ B) = 0.2, y la inclusión–exclusión da 0.5 + 0.4 − 0.2 = 0.7. 0.9 requeriría que A y B fueran disjuntos."
+          }
+        },
+        {
+          "question": {
+            "en": "Two events A and B are disjoint and each has positive probability. Then they are…",
+            "es": "Dos eventos A y B son disjuntos y cada uno tiene probabilidad positiva. Entonces son…"
+          },
+          "options": {
+            "en": [
+              "Never independent",
+              "Always independent",
+              "Independent exactly when P(A) = P(B)",
+              "Independent if the sample space is finite"
+            ],
+            "es": [
+              "Nunca independientes",
+              "Siempre independientes",
+              "Independientes exactamente cuando P(A) = P(B)",
+              "Independientes si el espacio muestral es finito"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "P(A ∩ B) = 0 but P(A)P(B) > 0. Knowing A happened tells you B did not, which is the opposite of independence.",
+            "es": "P(A ∩ B) = 0 pero P(A)P(B) > 0. Saber que ocurrió A te dice que B no ocurrió, lo contrario de la independencia."
+          }
+        },
+        {
+          "question": {
+            "en": "In the Monty Hall game, after the host opens a goat door, switching wins with probability…",
+            "es": "En el juego de Monty Hall, después de que el presentador abre una puerta con cabra, cambiar gana con probabilidad…"
+          },
+          "options": {
+            "en": [
+              "2/3",
+              "1/2",
+              "1/3",
+              "1"
+            ],
+            "es": [
+              "2/3",
+              "1/2",
+              "1/3",
+              "1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Your first pick is right with probability 1/3, and the host's choice does not change that. Switching wins in the other 2/3 of cases; Bayes' theorem gives the same answer.",
+            "es": "Tu primera elección acierta con probabilidad 1/3, y la elección del presentador no cambia eso. Cambiar gana en el otro 2/3 de los casos; el teorema de Bayes da la misma respuesta."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the expected value of one roll of a fair six-sided die?",
+            "es": "¿Cuál es el valor esperado de un lanzamiento de un dado justo de seis caras?"
+          },
+          "options": {
+            "en": [
+              "3.5",
+              "3",
+              "6",
+              "21"
+            ],
+            "es": [
+              "3.5",
+              "3",
+              "6",
+              "21"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "(1 + 2 + 3 + 4 + 5 + 6)/6 = 21/6 = 3.5. The expected value need not be a possible outcome.",
+            "es": "(1 + 2 + 3 + 4 + 5 + 6)/6 = 21/6 = 3.5. El valor esperado no tiene por qué ser un resultado posible."
+          }
+        },
+        {
+          "question": {
+            "en": "When is Var(X + Y) = Var(X) + Var(Y) guaranteed?",
+            "es": "¿Cuándo está garantizado que Var(X + Y) = Var(X) + Var(Y)?"
+          },
+          "options": {
+            "en": [
+              "When X and Y are independent (or uncorrelated)",
+              "Always, like linearity of expectation",
+              "Never",
+              "Only when X = Y"
+            ],
+            "es": [
+              "Cuando X e Y son independientes (o no correlacionadas)",
+              "Siempre, como la linealidad de la esperanza",
+              "Nunca",
+              "Solo cuando X = Y"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Var(X + Y) = Var X + Var Y + 2Cov(X, Y), and the covariance vanishes for independent variables. For X = Y the variance of 2X is 4Var X, not 2Var X.",
+            "es": "Var(X + Y) = Var X + Var Y + 2Cov(X, Y), y la covarianza se anula para variables independientes. Para X = Y la varianza de 2X es 4Var X, no 2Var X."
+          }
+        },
+        {
+          "question": {
+            "en": "Each trial succeeds with probability p, independently. What is the expected number of trials up to and including the first success?",
+            "es": "Cada ensayo tiene éxito con probabilidad p, de forma independiente. ¿Cuál es el número esperado de ensayos hasta el primer éxito, incluido?"
+          },
+          "options": {
+            "en": [
+              "1/p",
+              "p",
+              "1 − p",
+              "(1 − p)/p"
+            ],
+            "es": [
+              "1/p",
+              "p",
+              "1 − p",
+              "(1 − p)/p"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "First-step analysis: E = 1 + (1 − p)E, so E = 1/p. (1 − p)/p is the expected number of failures before the first success.",
+            "es": "Análisis del primer paso: E = 1 + (1 − p)E, así que E = 1/p. (1 − p)/p es el número esperado de fracasos antes del primer éxito."
+          }
+        },
+        {
+          "question": {
+            "en": "X ≥ 0 and E[X] = 10. What does Markov's inequality say about P(X ≥ 50)?",
+            "es": "X ≥ 0 y E[X] = 10. ¿Qué dice la desigualdad de Markov sobre P(X ≥ 50)?"
+          },
+          "options": {
+            "en": [
+              "It is at most 1/5",
+              "It is at most 1/25",
+              "It is at most 1/2",
+              "It is 0"
+            ],
+            "es": [
+              "Es a lo más 1/5",
+              "Es a lo más 1/25",
+              "Es a lo más 1/2",
+              "Es 0"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "P(X ≥ a) ≤ E[X]/a = 10/50 = 1/5. 1/25 would need variance information (Chebyshev); Markov uses only the mean.",
+            "es": "P(X ≥ a) ≤ E[X]/a = 10/50 = 1/5. 1/25 requeriría información de la varianza (Chebyshev); Markov usa solo la media."
           }
         }
       ]

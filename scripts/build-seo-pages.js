@@ -216,7 +216,7 @@ const ROUTE_PAGES = [
         route: '/discrete-math',
         filename: 'discrete-math.html',
         title: 'Discrete Math Track | CS Course Atlas',
-        description: 'A full college discrete math course worked by hand on paper, step by step: logic and proofs, sets, relations and functions, induction and recursion, number theory and RSA, graph theory, counting and probability.',
+        description: 'A full college discrete math course in 12 modules worked by hand on paper, step by step: logic and proofs, predicate logic and rules of inference, sets, relations, closures and partial orders, induction, recurrences and generating functions, number theory and RSA, graph theory, spanning trees, Dijkstra and matchings, counting, inclusion–exclusion, Stirling and Catalan numbers, and probability with Bayes, expectation and variance.',
         heading: 'Discrete Math Track',
         lead: 'Math foundations for algorithms and systems, worked on paper like a notebook.',
         moduleCategory: 'discrete'

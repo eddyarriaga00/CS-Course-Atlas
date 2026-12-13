@@ -9491,6 +9491,36 @@
     "en": "Lines 2–4 multiply, subtract and factor: all valid.\nLine 5 divides both sides by (a − b).\n---\nBut a = b, so a − b = 0, and dividing by zero is not allowed.\nLine 4 is true (0 = 0); line 5 does not follow from it.\n∴ Line 5",
     "es": "Las líneas 2–4 multiplican, restan y factorizan: todo válido.\nLa línea 5 divide ambos lados entre (a − b).\n---\nPero a = b, así que a − b = 0, y no se permite dividir entre cero.\nLa línea 4 es verdadera (0 = 0); la línea 5 no se deduce de ella.\n∴ Línea 5"
    }
+  },
+  {
+   "id": "dm-four-var-rows",
+   "lang": "paper",
+   "title": {
+    "en": "Rows of a four-variable table",
+    "es": "Filas de una tabla de cuatro variables"
+   },
+   "prompt": {
+    "en": "The truth table of **(p ∨ q) ∧ (r ∨ s)** has 16 rows. In how many of them is the formula **true**?",
+    "es": "La tabla de verdad de **(p ∨ q) ∧ (r ∨ s)** tiene 16 filas. ¿En cuántas de ellas es **verdadera** la fórmula?"
+   },
+   "hint": {
+    "en": "The two brackets use different variables. Count the rows of (p, q) that make p ∨ q true and the rows of (r, s) that make r ∨ s true, then multiply.",
+    "es": "Los dos paréntesis usan variables distintas. Cuenta las filas de (p, q) que hacen verdadera p ∨ q y las de (r, s) que hacen verdadera r ∨ s, y multiplica."
+   },
+   "answer": [
+    "9",
+    "nine",
+    "nueve"
+   ],
+   "answerLabel": {
+    "en": "Number of rows",
+    "es": "Número de filas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= p ∨ q is false only for p = q = F: true in 4 − 1 = 3 of the (p, q) rows\n= likewise r ∨ s is true in 3 of the (r, s) rows\n---\nA row of the big table is a (p, q) row paired with an (r, s) row, and ∧ needs both true:\n= 3 · 3 = 9\n∴ 9",
+    "es": "= p ∨ q es falsa solo con p = q = F: verdadera en 4 − 1 = 3 de las filas de (p, q)\n= igualmente r ∨ s es verdadera en 3 de las filas de (r, s)\n---\nUna fila de la tabla grande es una fila de (p, q) junto con una de (r, s), y ∧ necesita ambas verdaderas:\n= 3 · 3 = 9\n∴ 9"
+   }
   }
  ],
  "sets-relations-functions": [
@@ -9645,6 +9675,36 @@
     "en": "Each of the 4 inputs has 2 possible outputs:\n= all functions = 2⁴ = 16\n---\nNot onto means everything goes to a, or everything goes to b: 2 functions.\n= 16 − 2 = 14\n∴ 14",
     "es": "Cada una de las 4 entradas tiene 2 salidas posibles:\n= todas las funciones = 2⁴ = 16\n---\nNo sobreyectiva significa que todo va a a, o todo va a b: 2 funciones.\n= 16 − 2 = 14\n∴ 14"
    }
+  },
+  {
+   "id": "dm-injective-count",
+   "lang": "paper",
+   "title": {
+    "en": "Counting one-to-one functions",
+    "es": "Contar funciones inyectivas"
+   },
+   "prompt": {
+    "en": "How many **one-to-one** (injective) functions are there from {1, 2, 3} to {a, b, c, d, e}?",
+    "es": "¿Cuántas funciones **inyectivas** hay de {1, 2, 3} a {a, b, c, d, e}?"
+   },
+   "hint": {
+    "en": "Choose f(1), then f(2) different from it, then f(3) different from both.",
+    "es": "Elige f(1), luego f(2) distinto de él y después f(3) distinto de ambos."
+   },
+   "answer": [
+    "60",
+    "sixty",
+    "sesenta"
+   ],
+   "answerLabel": {
+    "en": "Number of functions",
+    "es": "Número de funciones"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= f(1): 5 choices\n= f(2): 4 choices (not f(1))\n= f(3): 3 choices (not f(1), f(2))\n---\n= 5 · 4 · 3 = 60 = P(5, 3)\n> All functions: 5³ = 125, so 65 of them are not one-to-one.\n∴ 60",
+    "es": "= f(1): 5 opciones\n= f(2): 4 opciones (no f(1))\n= f(3): 3 opciones (ni f(1) ni f(2))\n---\n= 5 · 4 · 3 = 60 = P(5, 3)\n> Todas las funciones: 5³ = 125, así que 65 no son inyectivas.\n∴ 60"
+   }
   }
  ],
  "discrete-induction-recursion": [
@@ -9798,6 +9858,35 @@
    "solution": {
     "en": "= a = 4, b = 2, d = 1\n= log_b a = log₂ 4 = 2 > d = 1   (leaves dominate)\n---\n= T(n) = Θ(n^(log₂ 4)) = Θ(n²)\n∴ k = 2",
     "es": "= a = 4, b = 2, d = 1\n= log_b a = log₂ 4 = 2 > d = 1   (dominan las hojas)\n---\n= T(n) = Θ(n^(log₂ 4)) = Θ(n²)\n∴ k = 2"
+   }
+  },
+  {
+   "id": "dm-unroll-sum",
+   "lang": "paper",
+   "title": {
+    "en": "Unroll a recurrence",
+    "es": "Desenrolla una recurrencia"
+   },
+   "prompt": {
+    "en": "T(1) = 1 and **T(n) = T(n − 1) + n** for n ≥ 2. Find **T(20)**.",
+    "es": "T(1) = 1 y **T(n) = T(n − 1) + n** para n ≥ 2. Halla **T(20)**."
+   },
+   "hint": {
+    "en": "Unroll: T(n) = 1 + 2 + … + n. Guess the closed form n(n + 1)/2 and check it satisfies the recurrence.",
+    "es": "Desenrolla: T(n) = 1 + 2 + … + n. Propón la forma cerrada n(n + 1)/2 y comprueba que satisface la recurrencia."
+   },
+   "answer": [
+    "210",
+    "T(20)=210"
+   ],
+   "answerLabel": {
+    "en": "T(20)",
+    "es": "T(20)"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= T(n) = T(n − 1) + n = T(n − 2) + (n − 1) + n = … = 1 + 2 + … + n\n= closed form n(n + 1)/2; induction step: (n − 1)n/2 + n = n(n + 1)/2 ✓\n---\n= T(20) = 20·21/2 = 210\n∴ 210",
+    "es": "= T(n) = T(n − 1) + n = T(n − 2) + (n − 1) + n = … = 1 + 2 + … + n\n= forma cerrada n(n + 1)/2; paso inductivo: (n − 1)n/2 + n = n(n + 1)/2 ✓\n---\n= T(20) = 20·21/2 = 210\n∴ 210"
    }
   }
  ],
@@ -9956,6 +10045,37 @@
     "en": "= n = 33,  φ(n) = 2·10 = 20\nWe need 3d ≡ 1 (mod 20).\n---\n= 20 = 6·3 + 2,  3 = 1·2 + 1 ⟹ 1 = 3 − 2 = 3 − (20 − 6·3) = 7·3 − 20\n= check: 3·7 = 21 = 20 + 1 ✓\n∴ d = 7",
     "es": "= n = 33,  φ(n) = 2·10 = 20\nNecesitamos 3d ≡ 1 (mód 20).\n---\n= 20 = 6·3 + 2,  3 = 1·2 + 1 ⟹ 1 = 3 − 2 = 3 − (20 − 6·3) = 7·3 − 20\n= comprobación: 3·7 = 21 = 20 + 1 ✓\n∴ d = 7"
    }
+  },
+  {
+   "id": "dm-linear-congruence",
+   "lang": "paper",
+   "title": {
+    "en": "Solve a linear congruence",
+    "es": "Resuelve una congruencia lineal"
+   },
+   "prompt": {
+    "en": "Solve **7x ≡ 3 (mod 10)**: find the x with 0 ≤ x < 10.",
+    "es": "Resuelve **7x ≡ 3 (mód 10)**: halla el x con 0 ≤ x < 10."
+   },
+   "hint": {
+    "en": "gcd(7, 10) = 1, so 7 has an inverse mod 10. Find it (7·? ≡ 1), then multiply both sides by it.",
+    "es": "mcd(7, 10) = 1, así que 7 tiene inverso módulo 10. Hállalo (7·? ≡ 1) y multiplica ambos lados por él."
+   },
+   "answer": [
+    "9",
+    "x=9",
+    "nine",
+    "nueve"
+   ],
+   "answerLabel": {
+    "en": "x",
+    "es": "x"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= inverse of 7 mod 10: 7·3 = 21 ≡ 1, so 7⁻¹ ≡ 3\n= multiply both sides by 3: x ≡ 3·3 = 9 (mod 10)\n---\n= check: 7·9 = 63 ≡ 3 (mod 10) ✓\n∴ 9",
+    "es": "= inverso de 7 módulo 10: 7·3 = 21 ≡ 1, así que 7⁻¹ ≡ 3\n= multiplica ambos lados por 3: x ≡ 3·3 = 9 (mód 10)\n---\n= comprobación: 7·9 = 63 ≡ 3 (mód 10) ✓\n∴ 9"
+   }
   }
  ],
  "discrete-graph-theory": [
@@ -10110,6 +10230,36 @@
     "en": "= v − e + f = 2\n= 10 − 15 + f = 2\n---\n= f = 7\n∴ 7",
     "es": "= v − e + f = 2\n= 10 − 15 + f = 2\n---\n= f = 7\n∴ 7"
    }
+  },
+  {
+   "id": "dm-planar-max-edges",
+   "lang": "paper",
+   "title": {
+    "en": "How many edges can a planar graph have?",
+    "es": "¿Cuántas aristas puede tener un grafo plano?"
+   },
+   "prompt": {
+    "en": "What is the **largest number of edges** a simple planar graph with **12 vertices** can have?",
+    "es": "¿Cuál es el **mayor número de aristas** que puede tener un grafo plano simple con **12 vértices**?"
+   },
+   "hint": {
+    "en": "Combine Euler's formula v − e + f = 2 with the fact that every face of a simple planar graph (with at least 3 vertices) is bounded by at least 3 edges, so 2e ≥ 3f.",
+    "es": "Combina la fórmula de Euler v − e + f = 2 con el hecho de que cada cara de un grafo plano simple (con al menos 3 vértices) está bordeada por al menos 3 aristas, así que 2e ≥ 3f."
+   },
+   "answer": [
+    "30",
+    "thirty",
+    "treinta"
+   ],
+   "answerLabel": {
+    "en": "Number of edges",
+    "es": "Número de aristas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= each edge borders at most 2 faces, each face needs ≥ 3 edges: 2e ≥ 3f\n= Euler (connected case): f = 2 − v + e, so 2e ≥ 3(2 − v + e)\n= ⟹ e ≤ 3v − 6 = 3·12 − 6 = 30\n---\nThe bound is reached: the icosahedron's skeleton is planar with 12 vertices and 30 edges (every face a triangle). A disconnected graph has even fewer edges available.\n∴ 30",
+    "es": "= cada arista bordea a lo más 2 caras y cada cara necesita ≥ 3 aristas: 2e ≥ 3f\n= Euler (caso conexo): f = 2 − v + e, así que 2e ≥ 3(2 − v + e)\n= ⟹ e ≤ 3v − 6 = 3·12 − 6 = 30\n---\nLa cota se alcanza: el esqueleto del icosaedro es plano con 12 vértices y 30 aristas (todas las caras triangulares). Un grafo no conexo tiene todavía menos aristas posibles.\n∴ 30"
+   }
   }
  ],
  "combinatorics-discrete-probability": [
@@ -10258,6 +10408,1119 @@
    "solution": {
     "en": "Out of 100 people:\n= with the condition: 10, of whom 90% test positive: 9\n= without it: 90, of whom 10% test positive: 9\n---\n= P(condition | +) = 9/(9 + 9) = 1/2\n∴ 1/2",
     "es": "De 100 personas:\n= con la condición: 10, de las cuales el 90% da positivo: 9\n= sin ella: 90, de las cuales el 10% da positivo: 9\n---\n= P(condición | +) = 9/(9 + 9) = 1/2\n∴ 1/2"
+   }
+  },
+  {
+   "id": "dm-mississippi",
+   "lang": "paper",
+   "title": {
+    "en": "Rearranging MISSISSIPPI",
+    "es": "Reordenar MISSISSIPPI"
+   },
+   "prompt": {
+    "en": "How many distinct arrangements of the letters of **MISSISSIPPI** are there?",
+    "es": "¿Cuántos arreglos distintos de las letras de **MISSISSIPPI** hay?"
+   },
+   "hint": {
+    "en": "11 letters: M once, I four times, S four times, P twice. Divide 11! by the swaps of identical letters.",
+    "es": "11 letras: M una vez, I cuatro veces, S cuatro veces, P dos veces. Divide 11! entre los intercambios de letras iguales."
+   },
+   "answer": [
+    "34650",
+    "34 650",
+    "34,650"
+   ],
+   "answerLabel": {
+    "en": "Number of arrangements",
+    "es": "Número de arreglos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= 11!/(1!·4!·4!·2!) = 39916800/(24·24·2) = 39916800/1152\n= = 34650\n---\nSame count by choosing positions: C(11,1) · C(10,4) · C(6,4) · C(2,2) = 11·210·15·1 = 34650 ✓\n∴ 34650",
+    "es": "= 11!/(1!·4!·4!·2!) = 39916800/(24·24·2) = 39916800/1152\n= = 34650\n---\nEl mismo conteo eligiendo posiciones: C(11,1) · C(10,4) · C(6,4) · C(2,2) = 11·210·15·1 = 34650 ✓\n∴ 34650"
+   }
+  }
+ ],
+ "discrete-predicate-logic": [
+  {
+   "id": "dm-nested-divides",
+   "lang": "paper",
+   "title": {
+    "en": "A divisor with a partner",
+    "es": "Un divisor con pareja"
+   },
+   "prompt": {
+    "en": "Let D = {1, 2, …, 10}. For how many x ∈ D is the statement **∃y ∈ D (y ≠ x ∧ x | y)** true?",
+    "es": "Sea D = {1, 2, …, 10}. ¿Para cuántos x ∈ D es verdadero el enunciado **∃y ∈ D (y ≠ x ∧ x | y)**?"
+   },
+   "hint": {
+    "en": "For each x you need one witness y in D that is a different multiple of x. The smallest candidate is 2x.",
+    "es": "Para cada x necesitas un testigo y en D que sea un múltiplo distinto de x. El candidato más pequeño es 2x."
+   },
+   "answer": [
+    "5",
+    "five",
+    "cinco"
+   ],
+   "answerLabel": {
+    "en": "Number of values of x",
+    "es": "Número de valores de x"
+   },
+   "starter": "",
+   "solution": {
+    "en": "The statement holds for x exactly when some other multiple of x lies in D, and the smallest other multiple is 2x.\n= x = 1..5: 2x ≤ 10, witnesses 2, 4, 6, 8, 10 ✓\n= x = 6..10: 2x > 10, no other multiple in D ✗\n---\n∴ 5",
+    "es": "El enunciado vale para x exactamente cuando otro múltiplo de x está en D, y el menor de los otros múltiplos es 2x.\n= x = 1..5: 2x ≤ 10, testigos 2, 4, 6, 8, 10 ✓\n= x = 6..10: 2x > 10, no hay otro múltiplo en D ✗\n---\n∴ 5"
+   }
+  },
+  {
+   "id": "dm-valid-rows",
+   "lang": "paper",
+   "title": {
+    "en": "Rows that matter",
+    "es": "Las filas que importan"
+   },
+   "prompt": {
+    "en": "The argument has premises **p → q**, **q → r** and **¬r**, and conclusion ¬p. In how many of the 8 rows of the truth table (over p, q, r) are **all three premises true**?",
+    "es": "El argumento tiene premisas **p → q**, **q → r** y **¬r**, y conclusión ¬p. ¿En cuántas de las 8 filas de la tabla de verdad (en p, q, r) son **verdaderas las tres premisas**?"
+   },
+   "hint": {
+    "en": "Start from ¬r, then see what q → r forces, then p → q.",
+    "es": "Empieza por ¬r, luego mira qué obliga q → r y después p → q."
+   },
+   "answer": [
+    "1",
+    "one",
+    "uno"
+   ],
+   "answerLabel": {
+    "en": "Number of rows",
+    "es": "Número de filas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= ¬r true ⟹ r = F\n= q → r true with r = F ⟹ q = F\n= p → q true with q = F ⟹ p = F\n---\nOnly the row p = q = r = F survives, and there ¬p is true, so the argument is valid.\n∴ 1",
+    "es": "= ¬r verdadera ⟹ r = F\n= q → r verdadera con r = F ⟹ q = F\n= p → q verdadera con q = F ⟹ p = F\n---\nSolo sobrevive la fila p = q = r = F, y ahí ¬p es verdadera, así que el argumento es válido.\n∴ 1"
+   }
+  },
+  {
+   "id": "dm-which-valid",
+   "lang": "paper",
+   "title": {
+    "en": "Pick the valid argument",
+    "es": "Elige el argumento válido"
+   },
+   "prompt": {
+    "en": "Exactly one of these arguments is valid. Which one?\n\nA. If n is divisible by 6, then n is even. n is even. So n is divisible by 6.\nB. If it is sunny, we go hiking. It is not sunny. So we do not go hiking.\nC. Every square of an odd number is odd. 49 is odd. So 49 is the square of an odd number.\nD. If the cache is warm, the request is fast. The request is not fast. So the cache is not warm.\n\nAnswer with the letter.",
+    "es": "Exactamente uno de estos argumentos es válido. ¿Cuál?\n\nA. Si n es divisible entre 6, entonces n es par. n es par. Así que n es divisible entre 6.\nB. Si hace sol, vamos de excursión. No hace sol. Así que no vamos de excursión.\nC. Todo cuadrado de un número impar es impar. 49 es impar. Así que 49 es el cuadrado de un número impar.\nD. Si la caché está caliente, la petición es rápida. La petición no es rápida. Así que la caché no está caliente.\n\nResponde con la letra."
+   },
+   "hint": {
+    "en": "Write each in symbols. Which one is p → q, ¬q ⊢ ¬p?",
+    "es": "Escribe cada uno en símbolos. ¿Cuál es p → q, ¬q ⊢ ¬p?"
+   },
+   "answer": [
+    "D",
+    "d",
+    "d)",
+    "(d)"
+   ],
+   "answerLabel": {
+    "en": "Letter",
+    "es": "Letra"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= A: p → q, q ⊢ p   affirming the consequent ✗\n= B: p → q, ¬p ⊢ ¬q  denying the antecedent ✗\n= C: ∀x (P(x) → Q(x)), Q(49) ⊢ P(49)  affirming the consequent ✗\n= D: p → q, ¬q ⊢ ¬p  modus tollens ✓\n---\nC's conclusion happens to be true (49 = 7²), but the form is invalid: 15 is odd and is not a square.\n∴ D",
+    "es": "= A: p → q, q ⊢ p   afirmar el consecuente ✗\n= B: p → q, ¬p ⊢ ¬q  negar el antecedente ✗\n= C: ∀x (P(x) → Q(x)), Q(49) ⊢ P(49)  afirmar el consecuente ✗\n= D: p → q, ¬q ⊢ ¬p  modus tollens ✓\n---\nLa conclusión de C resulta verdadera (49 = 7²), pero la forma es inválida: 15 es impar y no es un cuadrado.\n∴ D"
+   }
+  },
+  {
+   "id": "dm-euler-41",
+   "lang": "paper",
+   "title": {
+    "en": "When the prime pattern breaks",
+    "es": "Cuando se rompe el patrón de primos"
+   },
+   "prompt": {
+    "en": "Find the **smallest integer n ≥ 0** for which **n² + n + 41** is not prime.",
+    "es": "Encuentra el **menor entero n ≥ 0** para el cual **n² + n + 41** no es primo."
+   },
+   "hint": {
+    "en": "Look for an n that makes every term share a factor of 41: try n = 40 and n = 41, and check that the values below are prime.",
+    "es": "Busca un n que haga que todos los términos compartan el factor 41: prueba n = 40 y n = 41, y revisa que los valores menores sean primos."
+   },
+   "answer": [
+    "40",
+    "n=40",
+    "forty",
+    "cuarenta"
+   ],
+   "answerLabel": {
+    "en": "n",
+    "es": "n"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= n = 40: 40² + 40 + 41 = 40·41 + 41 = 41·41 = 1681\n= n = 41: 41² + 41 + 41 = 41·43, also composite\n---\nFor n = 0, 1, …, 39 the values 41, 43, 47, 53, …, 1601 are all prime (checking each by trial division up to its square root, which is below 41 for every one of them).\n∴ 40",
+    "es": "= n = 40: 40² + 40 + 41 = 40·41 + 41 = 41·41 = 1681\n= n = 41: 41² + 41 + 41 = 41·43, también compuesto\n---\nPara n = 0, 1, …, 39 los valores 41, 43, 47, 53, …, 1601 son todos primos (se revisa cada uno por división de prueba hasta su raíz cuadrada, que es menor que 41 en todos los casos).\n∴ 40"
+   }
+  },
+  {
+   "id": "dm-true-count",
+   "lang": "paper",
+   "title": {
+    "en": "How many are true?",
+    "es": "¿Cuántos son verdaderos?"
+   },
+   "prompt": {
+    "en": "The domain is the integers ℤ. How many of these five statements are **true**?\n\n(a) ∀x ∃y (x + y = 0)\n(b) ∃y ∀x (x + y = x)\n(c) ∀x ∃y (xy = 1)\n(d) ∃x ∀y (xy = 0)\n(e) ∀x ∃y (y² = x)",
+    "es": "El dominio son los enteros ℤ. ¿Cuántos de estos cinco enunciados son **verdaderos**?\n\n(a) ∀x ∃y (x + y = 0)\n(b) ∃y ∀x (x + y = x)\n(c) ∀x ∃y (xy = 1)\n(d) ∃x ∀y (xy = 0)\n(e) ∀x ∃y (y² = x)"
+   },
+   "hint": {
+    "en": "For each ∀∃ statement, try to name a y as a function of x; for each ∃∀ statement, try to name one fixed value. Look for counterexamples among x = 2 and x = −1.",
+    "es": "Para cada enunciado ∀∃, intenta nombrar y en función de x; para cada ∃∀, intenta nombrar un valor fijo. Busca contraejemplos entre x = 2 y x = −1."
+   },
+   "answer": [
+    "3",
+    "three",
+    "tres"
+   ],
+   "answerLabel": {
+    "en": "Number of true statements",
+    "es": "Número de enunciados verdaderos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= (a) y = −x ✓\n= (b) y = 0 works for every x ✓\n= (c) x = 2: 2y = 1 has no integer solution ✗\n= (d) x = 0 gives 0·y = 0 for every y ✓\n= (e) x = −1: no integer square is negative ✗\n---\n∴ 3",
+    "es": "= (a) y = −x ✓\n= (b) y = 0 sirve para todo x ✓\n= (c) x = 2: 2y = 1 no tiene solución entera ✗\n= (d) x = 0 da 0·y = 0 para todo y ✓\n= (e) x = −1: ningún cuadrado entero es negativo ✗\n---\n∴ 3"
+   }
+  },
+  {
+   "id": "dm-only-counterexample",
+   "lang": "paper",
+   "title": {
+    "en": "The lone counterexample",
+    "es": "El contraejemplo solitario"
+   },
+   "prompt": {
+    "en": "Claim: \"for every positive integer n, 2ⁿ ≥ n²\". The claim is false, but it fails for **exactly one** positive integer. Which one?",
+    "es": "Afirmación: \"para todo entero positivo n, 2ⁿ ≥ n²\". La afirmación es falsa, pero falla para **exactamente un** entero positivo. ¿Cuál?"
+   },
+   "hint": {
+    "en": "Tabulate 2ⁿ and n² for n = 1 to 6. For n ≥ 4, going from n to n + 1 doubles the left side but multiplies the right side by ((n + 1)/n)², which is at most 25/16.",
+    "es": "Tabula 2ⁿ y n² para n = 1 a 6. Para n ≥ 4, pasar de n a n + 1 duplica el lado izquierdo pero multiplica el derecho por ((n + 1)/n)², que es a lo más 25/16."
+   },
+   "answer": [
+    "3",
+    "n=3",
+    "three",
+    "tres"
+   ],
+   "answerLabel": {
+    "en": "n",
+    "es": "n"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| n   1  2  3  4   5   6\n| 2ⁿ  2  4  8  16  32  64\n| n²  1  4  9  16  25  36\nOnly n = 3 fails (8 < 9).\n---\nFor n ≥ 4 the claim holds by induction: if 2ⁿ ≥ n², then 2ⁿ⁺¹ ≥ 2n², and 2n² ≥ (n + 1)² because n² ≥ 2n + 1 for n ≥ 3.\n∴ 3",
+    "es": "| n   1  2  3  4   5   6\n| 2ⁿ  2  4  8  16  32  64\n| n²  1  4  9  16  25  36\nSolo falla n = 3 (8 < 9).\n---\nPara n ≥ 4 la afirmación vale por inducción: si 2ⁿ ≥ n², entonces 2ⁿ⁺¹ ≥ 2n², y 2n² ≥ (n + 1)² porque n² ≥ 2n + 1 para n ≥ 3.\n∴ 3"
+   }
+  }
+ ],
+ "discrete-relations-orders": [
+  {
+   "id": "dm-symmetric-count",
+   "lang": "paper",
+   "title": {
+    "en": "Counting symmetric relations",
+    "es": "Contar relaciones simétricas"
+   },
+   "prompt": {
+    "en": "How many relations on a **4-element set** are **symmetric**?",
+    "es": "¿Cuántas relaciones en un **conjunto de 4 elementos** son **simétricas**?"
+   },
+   "hint": {
+    "en": "A symmetric relation is decided by the diagonal entries and by one entry from each mirrored pair above the diagonal.",
+    "es": "Una relación simétrica queda decidida por las entradas de la diagonal y por una entrada de cada par reflejado sobre la diagonal."
+   },
+   "answer": [
+    "1024",
+    "2^10",
+    "2¹⁰"
+   ],
+   "answerLabel": {
+    "en": "Number of relations",
+    "es": "Número de relaciones"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= diagonal entries: 4, each free\n= mirrored pairs {(i,j), (j,i)} with i < j: C(4, 2) = 6, each pair in or out together\n---\n= free choices: 4 + 6 = 10\n= 2¹⁰ = 1024\n∴ 1024",
+    "es": "= entradas de la diagonal: 4, cada una libre\n= pares reflejados {(i,j), (j,i)} con i < j: C(4, 2) = 6, cada par entra o sale junto\n---\n= elecciones libres: 4 + 6 = 10\n= 2¹⁰ = 1024\n∴ 1024"
+   }
+  },
+  {
+   "id": "dm-closure-size",
+   "lang": "paper",
+   "title": {
+    "en": "Size of a transitive closure",
+    "es": "Tamaño de una cerradura transitiva"
+   },
+   "prompt": {
+    "en": "R = {(1,2), (2,3), (3,1), (4,4)} on {1, 2, 3, 4}. How many ordered pairs are in the **transitive closure** R⁺?",
+    "es": "R = {(1,2), (2,3), (3,1), (4,4)} en {1, 2, 3, 4}. ¿Cuántos pares ordenados hay en la **cerradura transitiva** R⁺?"
+   },
+   "hint": {
+    "en": "1 → 2 → 3 → 1 is a cycle. Which vertices can each of 1, 2, 3 reach, including themselves by going round?",
+    "es": "1 → 2 → 3 → 1 es un ciclo. ¿A qué vértices llega cada uno de 1, 2, 3, incluidos ellos mismos al dar la vuelta?"
+   },
+   "answer": [
+    "10",
+    "ten",
+    "diez"
+   ],
+   "answerLabel": {
+    "en": "Number of pairs",
+    "es": "Número de pares"
+   },
+   "starter": "",
+   "solution": {
+    "en": "On the cycle 1 → 2 → 3 → 1 each of 1, 2, 3 reaches all three, itself included (go round once).\n= pairs among {1, 2, 3}: 3 · 3 = 9\n= 4 only reaches itself: (4,4)\n---\n= 9 + 1 = 10\n∴ 10",
+    "es": "En el ciclo 1 → 2 → 3 → 1 cada uno de 1, 2, 3 alcanza a los tres, incluido él mismo (dando una vuelta).\n= pares entre {1, 2, 3}: 3 · 3 = 9\n= 4 solo se alcanza a sí mismo: (4,4)\n---\n= 9 + 1 = 10\n∴ 10"
+   }
+  },
+  {
+   "id": "dm-bell-four",
+   "lang": "paper",
+   "title": {
+    "en": "Equivalence relations on four elements",
+    "es": "Relaciones de equivalencia en cuatro elementos"
+   },
+   "prompt": {
+    "en": "How many different **equivalence relations** are there on the set {1, 2, 3, 4}?",
+    "es": "¿Cuántas **relaciones de equivalencia** distintas hay en el conjunto {1, 2, 3, 4}?"
+   },
+   "hint": {
+    "en": "Count partitions instead, grouped by block sizes: 4, 3+1, 2+2, 2+1+1, 1+1+1+1.",
+    "es": "Cuenta particiones, agrupadas por tamaños de bloque: 4, 3+1, 2+2, 2+1+1, 1+1+1+1."
+   },
+   "answer": [
+    "15",
+    "fifteen",
+    "quince",
+    "B4=15"
+   ],
+   "answerLabel": {
+    "en": "Number of relations",
+    "es": "Número de relaciones"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Equivalence relations correspond to partitions. Count by block sizes:\n| 4        : 1\n| 3+1      : C(4,3) = 4\n| 2+2      : C(4,2)/2 = 3\n| 2+1+1    : C(4,2) = 6\n| 1+1+1+1  : 1\n---\n= 1 + 4 + 3 + 6 + 1 = 15 (the Bell number B₄)\n∴ 15",
+    "es": "Las relaciones de equivalencia corresponden a particiones. Cuenta por tamaños de bloque:\n| 4        : 1\n| 3+1      : C(4,3) = 4\n| 2+2      : C(4,2)/2 = 3\n| 2+1+1    : C(4,2) = 6\n| 1+1+1+1  : 1\n---\n= 1 + 4 + 3 + 6 + 1 = 15 (el número de Bell B₄)\n∴ 15"
+   }
+  },
+  {
+   "id": "dm-mod5-pairs",
+   "lang": "paper",
+   "title": {
+    "en": "Pairs in a congruence",
+    "es": "Pares en una congruencia"
+   },
+   "prompt": {
+    "en": "On A = {1, 2, …, 20} let a ~ b when **a ≡ b (mod 5)**. How many **ordered pairs** (a, b) ∈ A × A are in this relation?",
+    "es": "En A = {1, 2, …, 20} sea a ~ b cuando **a ≡ b (mód 5)**. ¿Cuántos **pares ordenados** (a, b) ∈ A × A están en esta relación?"
+   },
+   "hint": {
+    "en": "List the equivalence classes and their sizes; a class of size k contributes k² pairs.",
+    "es": "Enumera las clases de equivalencia y sus tamaños; una clase de tamaño k aporta k² pares."
+   },
+   "answer": [
+    "80",
+    "eighty",
+    "ochenta"
+   ],
+   "answerLabel": {
+    "en": "Number of pairs",
+    "es": "Número de pares"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= classes: remainders 0, 1, 2, 3, 4\n= each class has 20/5 = 4 elements, e.g. [1] = {1, 6, 11, 16}\n---\n= 5 classes · 4² pairs = 5 · 16 = 80\n∴ 80",
+    "es": "= clases: residuos 0, 1, 2, 3, 4\n= cada clase tiene 20/5 = 4 elementos, p. ej. [1] = {1, 6, 11, 16}\n---\n= 5 clases · 4² pares = 5 · 16 = 80\n∴ 80"
+   }
+  },
+  {
+   "id": "dm-hasse-60",
+   "lang": "paper",
+   "title": {
+    "en": "Edges in the divisor lattice of 60",
+    "es": "Aristas en el retículo de divisores de 60"
+   },
+   "prompt": {
+    "en": "Draw the Hasse diagram of the divisors of **60** ordered by \"divides\". How many **edges** (covering pairs) does it have?",
+    "es": "Dibuja el diagrama de Hasse de los divisores de **60** ordenados por \"divide\". ¿Cuántas **aristas** (pares de cobertura) tiene?"
+   },
+   "hint": {
+    "en": "60 = 2²·3·5. A divisor 2ᵃ3ᵇ5ᶜ is covered by multiplying it by one prime whose exponent can still go up. Count, prime by prime, how many divisors can take that step.",
+    "es": "60 = 2²·3·5. Un divisor 2ᵃ3ᵇ5ᶜ queda cubierto al multiplicarlo por un primo cuyo exponente todavía puede subir. Cuenta, primo por primo, cuántos divisores pueden dar ese paso."
+   },
+   "answer": [
+    "20",
+    "twenty",
+    "veinte"
+   ],
+   "answerLabel": {
+    "en": "Number of edges",
+    "es": "Número de aristas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Divisors are 2ᵃ3ᵇ5ᶜ with a ∈ {0,1,2}, b, c ∈ {0,1}: 3·2·2 = 12 of them. An edge raises exactly one exponent by 1.\n= ×2 possible when a < 2: 2 values of a · 2 · 2 = 8\n= ×3 possible when b = 0: 3 · 1 · 2 = 6\n= ×5 possible when c = 0: 3 · 2 · 1 = 6\n---\n= 8 + 6 + 6 = 20\n∴ 20",
+    "es": "Los divisores son 2ᵃ3ᵇ5ᶜ con a ∈ {0,1,2}, b, c ∈ {0,1}: 3·2·2 = 12. Una arista sube exactamente un exponente en 1.\n= ×2 posible cuando a < 2: 2 valores de a · 2 · 2 = 8\n= ×3 posible cuando b = 0: 3 · 1 · 2 = 6\n= ×5 posible cuando c = 0: 3 · 2 · 1 = 6\n---\n= 8 + 6 + 6 = 20\n∴ 20"
+   }
+  },
+  {
+   "id": "dm-topo-orders",
+   "lang": "paper",
+   "title": {
+    "en": "How many build orders?",
+    "es": "¿Cuántos órdenes de compilación?"
+   },
+   "prompt": {
+    "en": "Five build steps have these dependencies: **p before q**, **p before r**, **q before s**, **r before s**, and **t before s**. How many valid orders (topological sorts) of the five steps are there?",
+    "es": "Cinco pasos de compilación tienen estas dependencias: **p antes que q**, **p antes que r**, **q antes que s**, **r antes que s** y **t antes que s**. ¿Cuántos órdenes válidos (ordenamientos topológicos) de los cinco pasos hay?"
+   },
+   "hint": {
+    "en": "s must be last. Count the orders of p, q, r first, then insert t anywhere before s.",
+    "es": "s debe ir al final. Cuenta primero los órdenes de p, q, r y luego inserta t en cualquier lugar antes de s."
+   },
+   "answer": [
+    "8",
+    "eight",
+    "ocho"
+   ],
+   "answerLabel": {
+    "en": "Number of orders",
+    "es": "Número de órdenes"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Everything else must come before s, so s is last.\n= orders of p, q, r with p first: p q r, p r q → 2\n---\nt can go in any of the 4 gaps before s:\n= _ p _ q _ r _ s → 4 positions\n= 2 · 4 = 8\n∴ 8",
+    "es": "Todo lo demás debe ir antes de s, así que s va al final.\n= órdenes de p, q, r con p primero: p q r, p r q → 2\n---\nt puede ir en cualquiera de los 4 huecos antes de s:\n= _ p _ q _ r _ s → 4 posiciones\n= 2 · 4 = 8\n∴ 8"
+   }
+  }
+ ],
+ "discrete-recurrences": [
+  {
+   "id": "dm-no-double-zero",
+   "lang": "paper",
+   "title": {
+    "en": "Bit strings with no 00",
+    "es": "Cadenas de bits sin 00"
+   },
+   "prompt": {
+    "en": "How many bit strings of **length 8** contain **no two consecutive 0s**?",
+    "es": "¿Cuántas cadenas de bits de **longitud 8** **no tienen dos 0 seguidos**?"
+   },
+   "hint": {
+    "en": "Use aₙ = aₙ₋₁ + aₙ₋₂ with a₁ = 2 and a₂ = 3, and fill in a table up to n = 8.",
+    "es": "Usa aₙ = aₙ₋₁ + aₙ₋₂ con a₁ = 2 y a₂ = 3, y llena una tabla hasta n = 8."
+   },
+   "answer": [
+    "55",
+    "fifty-five",
+    "cincuenta y cinco"
+   ],
+   "answerLabel": {
+    "en": "Number of strings",
+    "es": "Número de cadenas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Split on the last bit: ending in 1 gives aₙ₋₁, ending in 10 gives aₙ₋₂.\n= aₙ = aₙ₋₁ + aₙ₋₂, a₁ = 2, a₂ = 3\n---\n| n   1  2  3  4  5\n| aₙ  2  3  5  8  13\n| n   6   7   8\n| aₙ  21  34  55\n∴ 55",
+    "es": "Separa según el último bit: terminar en 1 da aₙ₋₁, terminar en 10 da aₙ₋₂.\n= aₙ = aₙ₋₁ + aₙ₋₂, a₁ = 2, a₂ = 3\n---\n| n   1  2  3  4  5\n| aₙ  2  3  5  8  13\n| n   6   7   8\n| aₙ  21  34  55\n∴ 55"
+   }
+  },
+  {
+   "id": "dm-roots-3-neg1",
+   "lang": "paper",
+   "title": {
+    "en": "Roots 3 and −1",
+    "es": "Raíces 3 y −1"
+   },
+   "prompt": {
+    "en": "aₙ = 2aₙ₋₁ + 3aₙ₋₂ with a₀ = 2 and a₁ = 2. Find a closed form and use it to compute **a₆**.",
+    "es": "aₙ = 2aₙ₋₁ + 3aₙ₋₂ con a₀ = 2 y a₁ = 2. Halla una forma cerrada y úsala para calcular **a₆**."
+   },
+   "hint": {
+    "en": "The characteristic equation r² − 2r − 3 = 0 factors as (r − 3)(r + 1).",
+    "es": "La ecuación característica r² − 2r − 3 = 0 se factoriza como (r − 3)(r + 1)."
+   },
+   "answer": [
+    "730",
+    "a6=730",
+    "a₆=730"
+   ],
+   "answerLabel": {
+    "en": "a₆",
+    "es": "a₆"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= r² − 2r − 3 = (r − 3)(r + 1) ⟹ aₙ = α3ⁿ + β(−1)ⁿ\n= α + β = 2,  3α − β = 2 ⟹ 4α = 4, α = 1, β = 1\n= aₙ = 3ⁿ + (−1)ⁿ\n---\n= check a₂ = 2·2 + 3·2 = 10 = 9 + 1 ✓\n= a₆ = 729 + 1 = 730\n∴ 730",
+    "es": "= r² − 2r − 3 = (r − 3)(r + 1) ⟹ aₙ = α3ⁿ + β(−1)ⁿ\n= α + β = 2,  3α − β = 2 ⟹ 4α = 4, α = 1, β = 1\n= aₙ = 3ⁿ + (−1)ⁿ\n---\n= comprueba a₂ = 2·2 + 3·2 = 10 = 9 + 1 ✓\n= a₆ = 729 + 1 = 730\n∴ 730"
+   }
+  },
+  {
+   "id": "dm-double-root",
+   "lang": "paper",
+   "title": {
+    "en": "A double root",
+    "es": "Una raíz doble"
+   },
+   "prompt": {
+    "en": "aₙ = 4aₙ₋₁ − 4aₙ₋₂ with a₀ = 1 and a₁ = 6. Find a closed form and compute **a₄**.",
+    "es": "aₙ = 4aₙ₋₁ − 4aₙ₋₂ con a₀ = 1 y a₁ = 6. Halla una forma cerrada y calcula **a₄**."
+   },
+   "hint": {
+    "en": "r² − 4r + 4 = (r − 2)², so try aₙ = (α + βn)2ⁿ.",
+    "es": "r² − 4r + 4 = (r − 2)², así que prueba aₙ = (α + βn)2ⁿ."
+   },
+   "answer": [
+    "144",
+    "a4=144",
+    "a₄=144"
+   ],
+   "answerLabel": {
+    "en": "a₄",
+    "es": "a₄"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= (r − 2)² = 0 ⟹ aₙ = (α + βn)2ⁿ\n= n = 0: α = 1;  n = 1: 2(1 + β) = 6 ⟹ β = 2\n= aₙ = (1 + 2n)2ⁿ\n---\n= check a₂ = 4·6 − 4·1 = 20 = 5·4 ✓\n= a₄ = 9·16 = 144\n∴ 144",
+    "es": "= (r − 2)² = 0 ⟹ aₙ = (α + βn)2ⁿ\n= n = 0: α = 1;  n = 1: 2(1 + β) = 6 ⟹ β = 2\n= aₙ = (1 + 2n)2ⁿ\n---\n= comprueba a₂ = 4·6 − 4·1 = 20 = 5·4 ✓\n= a₄ = 9·16 = 144\n∴ 144"
+   }
+  },
+  {
+   "id": "dm-nonhomogeneous",
+   "lang": "paper",
+   "title": {
+    "en": "A particular solution",
+    "es": "Una solución particular"
+   },
+   "prompt": {
+    "en": "aₙ = 3aₙ₋₁ + 2ⁿ with a₀ = 1. Find a closed form and compute **a₄**.",
+    "es": "aₙ = 3aₙ₋₁ + 2ⁿ con a₀ = 1. Halla una forma cerrada y calcula **a₄**."
+   },
+   "hint": {
+    "en": "2 is not a root of r = 3, so try a particular solution c·2ⁿ. Fit α after adding it.",
+    "es": "2 no es raíz de r = 3, así que prueba una solución particular c·2ⁿ. Ajusta α después de sumarla."
+   },
+   "answer": [
+    "211",
+    "a4=211",
+    "a₄=211"
+   ],
+   "answerLabel": {
+    "en": "a₄",
+    "es": "a₄"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= particular c2ⁿ: c2ⁿ = 3c2ⁿ⁻¹ + 2ⁿ ⟹ c = 3c/2 + 1 ⟹ c = −2\n= general: aₙ = α3ⁿ − 2·2ⁿ = α3ⁿ − 2ⁿ⁺¹\n= a₀ = 1: α − 2 = 1 ⟹ α = 3, so aₙ = 3ⁿ⁺¹ − 2ⁿ⁺¹\n---\n= check: a₁ = 3 + 2 = 5 = 9 − 4 ✓, a₂ = 15 + 4 = 19 ✓, a₃ = 57 + 8 = 65 ✓\n= a₄ = 243 − 32 = 211\n∴ 211",
+    "es": "= particular c2ⁿ: c2ⁿ = 3c2ⁿ⁻¹ + 2ⁿ ⟹ c = 3c/2 + 1 ⟹ c = −2\n= general: aₙ = α3ⁿ − 2·2ⁿ = α3ⁿ − 2ⁿ⁺¹\n= a₀ = 1: α − 2 = 1 ⟹ α = 3, así que aₙ = 3ⁿ⁺¹ − 2ⁿ⁺¹\n---\n= comprueba: a₁ = 3 + 2 = 5 = 9 − 4 ✓, a₂ = 15 + 4 = 19 ✓, a₃ = 57 + 8 = 65 ✓\n= a₄ = 243 − 32 = 211\n∴ 211"
+   }
+  },
+  {
+   "id": "dm-coins-gf",
+   "lang": "paper",
+   "title": {
+    "en": "Making 10 cents",
+    "es": "Juntar 10 centavos"
+   },
+   "prompt": {
+    "en": "In how many ways can you make **10 cents** using any number of **1-, 2- and 5-cent coins** (order does not matter)? This is the coefficient of x¹⁰ in 1/((1 − x)(1 − x²)(1 − x⁵)).",
+    "es": "¿De cuántas formas puedes juntar **10 centavos** usando cualquier cantidad de **monedas de 1, 2 y 5 centavos** (el orden no importa)? Es el coeficiente de x¹⁰ en 1/((1 − x)(1 − x²)(1 − x⁵))."
+   },
+   "hint": {
+    "en": "Split by the number of 5-cent coins (0, 1 or 2); for each, count how many 2-cent coins can fill part of the rest, and 1-cent coins fill the remainder.",
+    "es": "Separa según el número de monedas de 5 (0, 1 o 2); para cada caso cuenta cuántas monedas de 2 pueden cubrir parte de lo que queda, y las de 1 completan el resto."
+   },
+   "answer": [
+    "10",
+    "ten",
+    "diez"
+   ],
+   "answerLabel": {
+    "en": "Number of ways",
+    "es": "Número de formas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Pick the number of 5s, then the number of 2s; the 1s are forced.\n= no 5s: 10 left, 2s can be 0..5 → 6 ways\n= one 5: 5 left, 2s can be 0..2 → 3 ways\n= two 5s: 0 left → 1 way\n---\n= 6 + 3 + 1 = 10\n∴ 10",
+    "es": "Elige el número de monedas de 5 y luego el de 2; las de 1 quedan forzadas.\n= sin 5: quedan 10, las de 2 pueden ser 0..5 → 6 formas\n= una de 5: quedan 5, las de 2 pueden ser 0..2 → 3 formas\n= dos de 5: quedan 0 → 1 forma\n---\n= 6 + 3 + 1 = 10\n∴ 10"
+   }
+  },
+  {
+   "id": "dm-mergesort-exact",
+   "lang": "paper",
+   "title": {
+    "en": "Merge sort, exactly",
+    "es": "Merge sort, con exactitud"
+   },
+   "prompt": {
+    "en": "T(1) = 1 and **T(n) = 2T(n/2) + n** for n a power of 2. Compute **T(64)** exactly.",
+    "es": "T(1) = 1 y **T(n) = 2T(n/2) + n** para n potencia de 2. Calcula **T(64)** con exactitud."
+   },
+   "hint": {
+    "en": "Unrolling gives T(n) = n log₂ n + n. Or build a table T(1), T(2), T(4), … directly.",
+    "es": "Desenrollar da T(n) = n log₂ n + n. O construye una tabla T(1), T(2), T(4), … directamente."
+   },
+   "answer": [
+    "448",
+    "T(64)=448"
+   ],
+   "answerLabel": {
+    "en": "T(64)",
+    "es": "T(64)"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= T(n) = 2ᵏT(1) + kn = n + n log₂ n for n = 2ᵏ\n= n = 64, k = 6: 64 + 64·6 = 64 + 384 = 448\n---\n| n     1  2  4   8\n| T(n)  1  4  12  32\n| n     16  32   64\n| T(n)  80  192  448\n∴ 448",
+    "es": "= T(n) = 2ᵏT(1) + kn = n + n log₂ n para n = 2ᵏ\n= n = 64, k = 6: 64 + 64·6 = 64 + 384 = 448\n---\n| n     1  2  4   8\n| T(n)  1  4  12  32\n| n     16  32   64\n| T(n)  80  192  448\n∴ 448"
+   }
+  }
+ ],
+ "discrete-advanced-counting": [
+  {
+   "id": "dm-derangements-6",
+   "lang": "paper",
+   "title": {
+    "en": "Secret Santa for six",
+    "es": "Amigo secreto para seis"
+   },
+   "prompt": {
+    "en": "Six friends each draw one name from a hat containing all six names. In how many of the 6! orders of drawing does **nobody draw their own name**?",
+    "es": "Seis amigos sacan cada uno un nombre de un sombrero con los seis nombres. ¿En cuántos de los 6! resultados posibles **nadie saca su propio nombre**?"
+   },
+   "hint": {
+    "en": "Count derangements: D₆ = 6!(1 − 1/1! + 1/2! − 1/3! + 1/4! − 1/5! + 1/6!), or use Dₙ = (n − 1)(Dₙ₋₁ + Dₙ₋₂) from D₄ = 9 and D₅ = 44.",
+    "es": "Cuenta desarreglos: D₆ = 6!(1 − 1/1! + 1/2! − 1/3! + 1/4! − 1/5! + 1/6!), o usa Dₙ = (n − 1)(Dₙ₋₁ + Dₙ₋₂) con D₄ = 9 y D₅ = 44."
+   },
+   "answer": [
+    "265",
+    "D6=265",
+    "D₆=265"
+   ],
+   "answerLabel": {
+    "en": "Number of draws",
+    "es": "Número de resultados"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= D₆ = 720 − 720 + 360 − 120 + 30 − 6 + 1\n= = 265\n---\nCheck with the recurrence: D₆ = 5(D₅ + D₄) = 5(44 + 9) = 265 ✓\n> 265/720 ≈ 0.368 ≈ 1/e.\n∴ 265",
+    "es": "= D₆ = 720 − 720 + 360 − 120 + 30 − 6 + 1\n= = 265\n---\nComprueba con la recurrencia: D₆ = 5(D₅ + D₄) = 5(44 + 9) = 265 ✓\n> 265/720 ≈ 0.368 ≈ 1/e.\n∴ 265"
+   }
+  },
+  {
+   "id": "dm-onto-6-to-3",
+   "lang": "paper",
+   "title": {
+    "en": "No idle server",
+    "es": "Ningún servidor ocioso"
+   },
+   "prompt": {
+    "en": "How many functions from a **6-element set onto a 3-element set** are there (every element of the 3-element set is hit)?",
+    "es": "¿Cuántas funciones **sobreyectivas** hay de un **conjunto de 6 elementos en uno de 3 elementos** (todo elemento del conjunto de 3 recibe al menos una imagen)?"
+   },
+   "hint": {
+    "en": "Start from all 3⁶ functions and subtract, with inclusion–exclusion, those that miss at least one target.",
+    "es": "Parte de las 3⁶ funciones y resta, con inclusión–exclusión, las que no alcanzan al menos un elemento."
+   },
+   "answer": [
+    "540"
+   ],
+   "answerLabel": {
+    "en": "Number of functions",
+    "es": "Número de funciones"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= all functions: 3⁶ = 729\n= miss one given target: 2⁶ = 64, three targets → 192\n= miss two given targets: 1⁶ = 1, three pairs → 3\n---\n= 729 − 192 + 3 = 540\n> Check: 3!·S(6, 3) = 6·90 = 540 ✓\n∴ 540",
+    "es": "= todas las funciones: 3⁶ = 729\n= no alcanzan un elemento dado: 2⁶ = 64, tres elementos → 192\n= no alcanzan dos elementos dados: 1⁶ = 1, tres pares → 3\n---\n= 729 − 192 + 3 = 540\n> Comprobación: 3!·S(6, 3) = 6·90 = 540 ✓\n∴ 540"
+   }
+  },
+  {
+   "id": "dm-capped-stars",
+   "lang": "paper",
+   "title": {
+    "en": "Stars and bars with a cap",
+    "es": "Estrellas y barras con tope"
+   },
+   "prompt": {
+    "en": "How many solutions in integers does **x₁ + x₂ + x₃ + x₄ = 15** have with **0 ≤ xᵢ ≤ 6** for every i?",
+    "es": "¿Cuántas soluciones enteras tiene **x₁ + x₂ + x₃ + x₄ = 15** con **0 ≤ xᵢ ≤ 6** para todo i?"
+   },
+   "hint": {
+    "en": "Count all non-negative solutions with stars and bars, then use inclusion–exclusion on the bad events \"xᵢ ≥ 7\" (substitute yᵢ = xᵢ − 7).",
+    "es": "Cuenta todas las soluciones no negativas con estrellas y barras y luego usa inclusión–exclusión con los eventos malos \"xᵢ ≥ 7\" (sustituye yᵢ = xᵢ − 7)."
+   },
+   "answer": [
+    "180"
+   ],
+   "answerLabel": {
+    "en": "Number of solutions",
+    "es": "Número de soluciones"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= no caps: C(15 + 3, 3) = C(18, 3) = 816\n= one given xᵢ ≥ 7: sum 8 left, C(11, 3) = 165, four choices → 660\n= two given ≥ 7: sum 1 left, C(4, 3) = 4, six pairs → 24\n= three ≥ 7 would need 21 > 15: 0\n---\n= 816 − 660 + 24 = 180\n∴ 180",
+    "es": "= sin topes: C(15 + 3, 3) = C(18, 3) = 816\n= un xᵢ dado ≥ 7: queda suma 8, C(11, 3) = 165, cuatro opciones → 660\n= dos dados ≥ 7: queda suma 1, C(4, 3) = 4, seis pares → 24\n= tres ≥ 7 necesitarían 21 > 15: 0\n---\n= 816 − 660 + 24 = 180\n∴ 180"
+   }
+  },
+  {
+   "id": "dm-erdos-szekeres",
+   "lang": "paper",
+   "title": {
+    "en": "Forcing a monotone run",
+    "es": "Forzar una racha monótona"
+   },
+   "prompt": {
+    "en": "What is the **smallest N** such that every sequence of N distinct numbers contains an increasing subsequence of length 5 or a decreasing subsequence of length 5?",
+    "es": "¿Cuál es el **menor N** tal que toda sucesión de N números distintos contiene una subsucesión creciente de longitud 5 o una decreciente de longitud 5?"
+   },
+   "hint": {
+    "en": "Erdős–Szekeres with n = 4 says n² + 1 terms suffice. Is n² terms enough? Try to build 16 numbers as 4 decreasing blocks of 4.",
+    "es": "Erdős–Szekeres con n = 4 dice que bastan n² + 1 términos. ¿Bastan n²? Intenta construir 16 números como 4 bloques decrecientes de 4."
+   },
+   "answer": [
+    "17",
+    "seventeen",
+    "diecisiete"
+   ],
+   "answerLabel": {
+    "en": "N",
+    "es": "N"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= Erdős–Szekeres, n = 4: any 4² + 1 = 17 distinct numbers have a monotone run of length 5\n---\n16 is not enough:\n| 4 3 2 1  8 7 6 5\n| 12 11 10 9  16 15 14 13\nIncreasing runs take at most one per block (length ≤ 4), decreasing runs stay inside one block (length ≤ 4).\n∴ 17",
+    "es": "= Erdős–Szekeres, n = 4: cualesquiera 4² + 1 = 17 números distintos tienen una racha monótona de longitud 5\n---\n16 no bastan:\n| 4 3 2 1  8 7 6 5\n| 12 11 10 9  16 15 14 13\nLas rachas crecientes toman a lo más uno por bloque (longitud ≤ 4), las decrecientes quedan dentro de un bloque (longitud ≤ 4).\n∴ 17"
+   }
+  },
+  {
+   "id": "dm-stirling-6-3",
+   "lang": "paper",
+   "title": {
+    "en": "Teams with no names",
+    "es": "Equipos sin nombre"
+   },
+   "prompt": {
+    "en": "In how many ways can **6 different people** be split into **3 non-empty groups**, where the groups have no names or order (only who is with whom matters)?",
+    "es": "¿De cuántas formas se pueden repartir **6 personas distintas** en **3 grupos no vacíos**, donde los grupos no tienen nombre ni orden (solo importa quién está con quién)?"
+   },
+   "hint": {
+    "en": "This is S(6, 3). Use S(n, k) = k·S(n − 1, k) + S(n − 1, k − 1), or divide the number of onto functions by 3!.",
+    "es": "Esto es S(6, 3). Usa S(n, k) = k·S(n − 1, k) + S(n − 1, k − 1), o divide el número de funciones sobreyectivas entre 3!."
+   },
+   "answer": [
+    "90",
+    "S(6,3)=90",
+    "ninety",
+    "noventa"
+   ],
+   "answerLabel": {
+    "en": "Number of ways",
+    "es": "Número de formas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= onto functions to 3 labelled groups: 3⁶ − 3·2⁶ + 3 = 540\n= unlabel the groups: 540/3! = 90\n---\nBy the recurrence: S(5,3) = 3·S(4,3) + S(4,2) = 18 + 7 = 25, S(5,2) = 15\n= S(6,3) = 3·25 + 15 = 90\n∴ 90",
+    "es": "= funciones sobreyectivas a 3 grupos etiquetados: 3⁶ − 3·2⁶ + 3 = 540\n= quita las etiquetas: 540/3! = 90\n---\nCon la recurrencia: S(5,3) = 3·S(4,3) + S(4,2) = 18 + 7 = 25, S(5,2) = 15\n= S(6,3) = 3·25 + 15 = 90\n∴ 90"
+   }
+  },
+  {
+   "id": "dm-catalan-5",
+   "lang": "paper",
+   "title": {
+    "en": "Five pairs of parentheses",
+    "es": "Cinco pares de paréntesis"
+   },
+   "prompt": {
+    "en": "How many strings of **5 pairs of parentheses** are balanced (every prefix has at least as many \"(\" as \")\")?",
+    "es": "¿Cuántas cadenas de **5 pares de paréntesis** están balanceadas (todo prefijo tiene al menos tantos \"(\" como \")\")?"
+   },
+   "hint": {
+    "en": "This is the Catalan number C₅ = C(10, 5)/6, or use Cₙ₊₁ = Σ CᵢCₙ₋ᵢ with C₀..C₄ = 1, 1, 2, 5, 14.",
+    "es": "Es el número de Catalan C₅ = C(10, 5)/6, o usa Cₙ₊₁ = Σ CᵢCₙ₋ᵢ con C₀..C₄ = 1, 1, 2, 5, 14."
+   },
+   "answer": [
+    "42",
+    "C5=42",
+    "forty-two",
+    "cuarenta y dos"
+   ],
+   "answerLabel": {
+    "en": "Number of strings",
+    "es": "Número de cadenas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= C₅ = C(10, 5)/6 = 252/6 = 42\n---\nBy the recurrence:\n= C₅ = C₀C₄ + C₁C₃ + C₂C₂ + C₃C₁ + C₄C₀\n= = 14 + 5 + 4 + 5 + 14 = 42 ✓\n∴ 42",
+    "es": "= C₅ = C(10, 5)/6 = 252/6 = 42\n---\nCon la recurrencia:\n= C₅ = C₀C₄ + C₁C₃ + C₂C₂ + C₃C₁ + C₄C₀\n= = 14 + 5 + 4 + 5 + 14 = 42 ✓\n∴ 42"
+   }
+  }
+ ],
+ "discrete-trees-graph-algorithms": [
+  {
+   "id": "dm-ternary-tree",
+   "lang": "paper",
+   "title": {
+    "en": "A full ternary tree",
+    "es": "Un árbol ternario completo"
+   },
+   "prompt": {
+    "en": "A **full ternary tree** (every internal vertex has exactly 3 children) has **41 leaves**. How many **vertices** does it have in total?",
+    "es": "Un **árbol ternario completo** (cada vértice interno tiene exactamente 3 hijos) tiene **41 hojas**. ¿Cuántos **vértices** tiene en total?"
+   },
+   "hint": {
+    "en": "Use l = (m − 1)i + 1 to find the number of internal vertices i, then n = mi + 1.",
+    "es": "Usa l = (m − 1)i + 1 para hallar el número de vértices internos i, y luego n = mi + 1."
+   },
+   "answer": [
+    "61",
+    "sixty-one",
+    "sesenta y uno"
+   ],
+   "answerLabel": {
+    "en": "Number of vertices",
+    "es": "Número de vértices"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= l = (m − 1)i + 1 ⟹ 41 = 2i + 1 ⟹ i = 20\n= n = mi + 1 = 3·20 + 1 = 61\n---\nCheck: n = i + l = 20 + 41 = 61 ✓\n∴ 61",
+    "es": "= l = (m − 1)i + 1 ⟹ 41 = 2i + 1 ⟹ i = 20\n= n = mi + 1 = 3·20 + 1 = 61\n---\nComprobación: n = i + l = 20 + 41 = 61 ✓\n∴ 61"
+   }
+  },
+  {
+   "id": "dm-k23-spanning",
+   "lang": "paper",
+   "title": {
+    "en": "Spanning trees of K₂,₃",
+    "es": "Árboles generadores de K₂,₃"
+   },
+   "prompt": {
+    "en": "The complete bipartite graph **K₂,₃** has vertices a, b on one side and 1, 2, 3 on the other, with all 6 edges between the sides. How many **spanning trees** does it have?",
+    "es": "El grafo bipartito completo **K₂,₃** tiene los vértices a, b de un lado y 1, 2, 3 del otro, con las 6 aristas entre los lados. ¿Cuántos **árboles generadores** tiene?"
+   },
+   "hint": {
+    "en": "A spanning tree has 4 edges on 5 vertices. Each of 1, 2, 3 needs at least one edge, and a and b must be joined through exactly one of them.",
+    "es": "Un árbol generador tiene 4 aristas en 5 vértices. Cada uno de 1, 2, 3 necesita al menos una arista, y a y b deben unirse a través de exactamente uno de ellos."
+   },
+   "answer": [
+    "12",
+    "twelve",
+    "doce"
+   ],
+   "answerLabel": {
+    "en": "Number of spanning trees",
+    "es": "Número de árboles generadores"
+   },
+   "starter": "",
+   "solution": {
+    "en": "4 edges, and each of 1, 2, 3 has degree ≥ 1, so degrees on the right are 2, 1, 1 in some order.\n= the degree-2 vertex joins a and b: 3 choices\n= each of the other two picks a or b: 2·2 = 4\n---\n= 3·4 = 12 (no cycle: a and b are joined only through one vertex)\n> Formula: τ(K_{m,n}) = mⁿ⁻¹·nᵐ⁻¹ = 2²·3¹ = 12 ✓\n∴ 12",
+    "es": "4 aristas, y cada uno de 1, 2, 3 tiene grado ≥ 1, así que los grados de la derecha son 2, 1, 1 en algún orden.\n= el vértice de grado 2 une a con b: 3 opciones\n= cada uno de los otros dos elige a o b: 2·2 = 4\n---\n= 3·4 = 12 (sin ciclos: a y b se unen solo por un vértice)\n> Fórmula: τ(K_{m,n}) = mⁿ⁻¹·nᵐ⁻¹ = 2²·3¹ = 12 ✓\n∴ 12"
+   }
+  },
+  {
+   "id": "dm-mst-weight",
+   "lang": "paper",
+   "title": {
+    "en": "Weight of a minimum spanning tree",
+    "es": "Peso de un árbol generador mínimo"
+   },
+   "prompt": {
+    "en": "A weighted graph has edges **S–A 7, S–B 2, A–B 3, A–C 4, B–C 8, B–D 5, C–D 1, C–T 6, D–T 9**. What is the total weight of a **minimum spanning tree**?",
+    "es": "Un grafo con pesos tiene las aristas **S–A 7, S–B 2, A–B 3, A–C 4, B–C 8, B–D 5, C–D 1, C–T 6, D–T 9**. ¿Cuál es el peso total de un **árbol generador mínimo**?"
+   },
+   "hint": {
+    "en": "Kruskal: sort the edges by weight and take each one that does not close a cycle, until you have 5 edges for the 6 vertices.",
+    "es": "Kruskal: ordena las aristas por peso y toma cada una que no cierre un ciclo, hasta tener 5 aristas para los 6 vértices."
+   },
+   "answer": [
+    "16",
+    "sixteen",
+    "dieciséis",
+    "dieciseis"
+   ],
+   "answerLabel": {
+    "en": "Total weight",
+    "es": "Peso total"
+   },
+   "starter": "",
+   "solution": {
+    "en": "| edge  w  action\n| C–D   1  take\n| S–B   2  take\n| A–B   3  take\n| A–C   4  take (joins groups)\n| B–D   5  skip (cycle)\n| C–T   6  take: 5 edges\n---\nB–D is skipped because B–A–C–D already connects B and D.\n= 1 + 2 + 3 + 4 + 6 = 16\n∴ 16",
+    "es": "| arista w  acción\n| C–D   1  tomar\n| S–B   2  tomar\n| A–B   3  tomar\n| A–C   4  tomar (une grupos)\n| B–D   5  saltar (ciclo)\n| C–T   6  tomar: 5 aristas\n---\nB–D se salta porque B–A–C–D ya conecta B y D.\n= 1 + 2 + 3 + 4 + 6 = 16\n∴ 16"
+   }
+  },
+  {
+   "id": "dm-dijkstra-st",
+   "lang": "paper",
+   "title": {
+    "en": "Shortest distance from S to T",
+    "es": "Distancia más corta de S a T"
+   },
+   "prompt": {
+    "en": "On the same graph (**S–A 7, S–B 2, A–B 3, A–C 4, B–C 8, B–D 5, C–D 1, C–T 6, D–T 9**, undirected), what is the **shortest distance from S to T**?",
+    "es": "En el mismo grafo (**S–A 7, S–B 2, A–B 3, A–C 4, B–C 8, B–D 5, C–D 1, C–T 6, D–T 9**, no dirigido), ¿cuál es la **distancia más corta de S a T**?"
+   },
+   "hint": {
+    "en": "Run Dijkstra from S: finalize B first (2), then update its neighbours. Watch C: it improves more than once.",
+    "es": "Ejecuta Dijkstra desde S: fija primero B (2) y actualiza sus vecinos. Fíjate en C: mejora más de una vez."
+   },
+   "answer": [
+    "14",
+    "fourteen",
+    "catorce"
+   ],
+   "answerLabel": {
+    "en": "Distance",
+    "es": "Distancia"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= fix S 0; B 2 (via S); A 5 (via B); D 7 (via B)\n= C: 10 via B, 9 via A, 8 via D → fix C 8\n= T: 16 via D, 14 via C → fix T 14\n---\nPath: S → B → D → C → T = 2 + 5 + 1 + 6 = 14\n∴ 14",
+    "es": "= fija S 0; B 2 (por S); A 5 (por B); D 7 (por B)\n= C: 10 por B, 9 por A, 8 por D → fija C 8\n= T: 16 por D, 14 por C → fija T 14\n---\nCamino: S → B → D → C → T = 2 + 5 + 1 + 6 = 14\n∴ 14"
+   }
+  },
+  {
+   "id": "dm-c5-colorings",
+   "lang": "paper",
+   "title": {
+    "en": "Coloring a pentagon",
+    "es": "Colorear un pentágono"
+   },
+   "prompt": {
+    "en": "How many **proper colorings** of the 5-cycle C₅ use colors from a set of **3 colors** (adjacent vertices must differ; not every color has to be used)?",
+    "es": "¿Cuántas **coloraciones propias** del 5-ciclo C₅ usan colores de un conjunto de **3 colores** (vértices adyacentes deben diferir; no hace falta usar todos los colores)?"
+   },
+   "hint": {
+    "en": "Use P(Cₙ, k) = (k − 1)ⁿ + (−1)ⁿ(k − 1), or color the path first and subtract the colorings where the two ends match.",
+    "es": "Usa P(Cₙ, k) = (k − 1)ⁿ + (−1)ⁿ(k − 1), o colorea primero el camino y resta las coloraciones donde los dos extremos coinciden."
+   },
+   "answer": [
+    "30",
+    "thirty",
+    "treinta"
+   ],
+   "answerLabel": {
+    "en": "Number of colorings",
+    "es": "Número de coloraciones"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= P(C₅, 3) = (3 − 1)⁵ + (−1)⁵(3 − 1) = 32 − 2 = 30\n---\nCheck by deletion–contraction: P(C₅) = P(P₅) − P(C₄)\n= P(P₅, 3) = 3·2⁴ = 48,  P(C₄, 3) = 2⁴ + 2 = 18\n= 48 − 18 = 30 ✓\n∴ 30",
+    "es": "= P(C₅, 3) = (3 − 1)⁵ + (−1)⁵(3 − 1) = 32 − 2 = 30\n---\nComprobación por borrado–contracción: P(C₅) = P(P₅) − P(C₄)\n= P(P₅, 3) = 3·2⁴ = 48,  P(C₄, 3) = 2⁴ + 2 = 18\n= 48 − 18 = 30 ✓\n∴ 30"
+   }
+  },
+  {
+   "id": "dm-huffman-bits",
+   "lang": "paper",
+   "title": {
+    "en": "Bits after Huffman coding",
+    "es": "Bits tras la codificación de Huffman"
+   },
+   "prompt": {
+    "en": "A 100-character text uses five letters with frequencies **A 10, B 15, C 30, D 16, E 29**. Build a Huffman code. How many **bits** does the encoded text use in total?",
+    "es": "Un texto de 100 caracteres usa cinco letras con frecuencias **A 10, B 15, C 30, D 16, E 29**. Construye un código de Huffman. ¿Cuántos **bits** usa en total el texto codificado?"
+   },
+   "hint": {
+    "en": "Merge the two smallest weights repeatedly. The total cost is the sum of all the merged weights.",
+    "es": "Fusiona repetidamente los dos pesos más pequeños. El costo total es la suma de todos los pesos fusionados."
+   },
+   "answer": [
+    "225"
+   ],
+   "answerLabel": {
+    "en": "Number of bits",
+    "es": "Número de bits"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= 10 + 15 → 25\n= 16 + 25 → 41\n= 29 + 30 → 59\n= 41 + 59 → 100\n= cost = 25 + 41 + 59 + 100 = 225\n---\nCode lengths: A 3, B 3, D 2, E 2, C 2.\n= 10·3 + 15·3 + 16·2 + 29·2 + 30·2 = 30 + 45 + 32 + 58 + 60 = 225 ✓\n> A fixed 3-bit code would use 300 bits.\n∴ 225",
+    "es": "= 10 + 15 → 25\n= 16 + 25 → 41\n= 29 + 30 → 59\n= 41 + 59 → 100\n= costo = 25 + 41 + 59 + 100 = 225\n---\nLongitudes de código: A 3, B 3, D 2, E 2, C 2.\n= 10·3 + 15·3 + 16·2 + 29·2 + 30·2 = 30 + 45 + 32 + 58 + 60 = 225 ✓\n> Un código fijo de 3 bits usaría 300 bits.\n∴ 225"
+   }
+  }
+ ],
+ "discrete-probability-expectation": [
+  {
+   "id": "dm-two-children",
+   "lang": "paper",
+   "title": {
+    "en": "At least one boy",
+    "es": "Al menos un niño"
+   },
+   "prompt": {
+    "en": "A family has two children; each is a boy or a girl with probability 1/2, independently. You learn that **at least one is a boy**. What is the probability that **both are boys**? Give a fraction.",
+    "es": "Una familia tiene dos hijos; cada uno es niño o niña con probabilidad 1/2, de forma independiente. Te enteras de que **al menos uno es niño**. ¿Cuál es la probabilidad de que **ambos sean niños**? Da una fracción."
+   },
+   "hint": {
+    "en": "List the four equally likely outcomes BB, BG, GB, GG, remove the ones the information rules out, and count.",
+    "es": "Enumera los cuatro resultados equiprobables BB, BG, GB, GG, quita los que la información descarta y cuenta."
+   },
+   "answer": [
+    "1/3"
+   ],
+   "answerLabel": {
+    "en": "Probability",
+    "es": "Probabilidad"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= outcomes: BB, BG, GB, GG, each 1/4\n= \"at least one boy\" removes GG: {BB, BG, GB}\n---\n= P(BB | at least one B) = (1/4)/(3/4) = 1/3\n∴ 1/3",
+    "es": "= resultados: BB, BG, GB, GG, cada uno 1/4\n= \"al menos un niño\" quita GG: {BB, BG, GB}\n---\n= P(BB | al menos un B) = (1/4)/(3/4) = 1/3\n∴ 1/3"
+   }
+  },
+  {
+   "id": "dm-three-machines",
+   "lang": "paper",
+   "title": {
+    "en": "Which machine made it?",
+    "es": "¿Qué máquina lo hizo?"
+   },
+   "prompt": {
+    "en": "Machines A, B and C make 50%, 30% and 20% of a factory's parts. Their defect rates are 1%, 2% and 3%. A part chosen at random is defective. What is the probability it came from **machine C**? Give a fraction.",
+    "es": "Las máquinas A, B y C fabrican 50%, 30% y 20% de las piezas de una fábrica. Sus tasas de defectos son 1%, 2% y 3%. Una pieza elegida al azar sale defectuosa. ¿Cuál es la probabilidad de que venga de la **máquina C**? Da una fracción."
+   },
+   "hint": {
+    "en": "Total probability gives P(defective); Bayes gives the share coming from C.",
+    "es": "La probabilidad total da P(defectuosa); Bayes da la parte que viene de C."
+   },
+   "answer": [
+    "6/17"
+   ],
+   "answerLabel": {
+    "en": "Probability",
+    "es": "Probabilidad"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= P(D) = 0.5·0.01 + 0.3·0.02 + 0.2·0.03\n= = 0.005 + 0.006 + 0.006 = 0.017\n---\n= P(C | D) = 0.006/0.017 = 6/17 ≈ 0.353\n> C makes only 20% of parts but 35% of defects.\n∴ 6/17",
+    "es": "= P(D) = 0.5·0.01 + 0.3·0.02 + 0.2·0.03\n= = 0.005 + 0.006 + 0.006 = 0.017\n---\n= P(C | D) = 0.006/0.017 = 6/17 ≈ 0.353\n> C fabrica solo 20% de las piezas pero 35% de los defectos.\n∴ 6/17"
+   }
+  },
+  {
+   "id": "dm-coupon-four",
+   "lang": "paper",
+   "title": {
+    "en": "Collect all four",
+    "es": "Junta los cuatro"
+   },
+   "prompt": {
+    "en": "Each pack contains one of **4 stickers**, each equally likely, independently. What is the **expected number of packs** you must open to collect all 4? Give a fraction.",
+    "es": "Cada sobre contiene una de **4 estampas**, todas igual de probables, de forma independiente. ¿Cuál es el **número esperado de sobres** que debes abrir para juntar las 4? Da una fracción."
+   },
+   "hint": {
+    "en": "With j stickers already collected, the wait for a new one is geometric with p = (4 − j)/4. Add the expected waits.",
+    "es": "Con j estampas ya reunidas, la espera por una nueva es geométrica con p = (4 − j)/4. Suma las esperas esperadas."
+   },
+   "answer": [
+    "25/3"
+   ],
+   "answerLabel": {
+    "en": "Expected packs",
+    "es": "Sobres esperados"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= waits: 4/4 + 4/3 + 4/2 + 4/1\n= = 1 + 4/3 + 2 + 4\n---\n= 4(1 + 1/2 + 1/3 + 1/4) = 4·25/12 = 25/3 ≈ 8.33\n∴ 25/3",
+    "es": "= esperas: 4/4 + 4/3 + 4/2 + 4/1\n= = 1 + 4/3 + 2 + 4\n---\n= 4(1 + 1/2 + 1/3 + 1/4) = 4·25/12 = 25/3 ≈ 8.33\n∴ 25/3"
+   }
+  },
+  {
+   "id": "dm-var-two-dice",
+   "lang": "paper",
+   "title": {
+    "en": "Variance of a dice total",
+    "es": "Varianza de la suma de dos dados"
+   },
+   "prompt": {
+    "en": "Two fair dice are rolled. What is the **variance of their sum**? Give a fraction.",
+    "es": "Se lanzan dos dados justos. ¿Cuál es la **varianza de su suma**? Da una fracción."
+   },
+   "hint": {
+    "en": "Find Var of one die with E[X²] − E[X]², then use that the dice are independent.",
+    "es": "Halla la Var de un dado con E[X²] − E[X]² y luego usa que los dados son independientes."
+   },
+   "answer": [
+    "35/6"
+   ],
+   "answerLabel": {
+    "en": "Variance",
+    "es": "Varianza"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= one die: E[X²] = 91/6, E[X] = 7/2\n= Var(X) = 91/6 − 49/4 = 35/12\n---\n= independent: Var(X₁ + X₂) = 35/12 + 35/12 = 35/6 ≈ 5.83\n∴ 35/6",
+    "es": "= un dado: E[X²] = 91/6, E[X] = 7/2\n= Var(X) = 91/6 − 49/4 = 35/12\n---\n= independientes: Var(X₁ + X₂) = 35/12 + 35/12 = 35/6 ≈ 5.83\n∴ 35/6"
+   }
+  },
+  {
+   "id": "dm-binomial-3-of-5",
+   "lang": "paper",
+   "title": {
+    "en": "Exactly three heads",
+    "es": "Exactamente tres caras"
+   },
+   "prompt": {
+    "en": "A fair coin is flipped **5 times**. What is the probability of **exactly 3 heads**? Give a fraction.",
+    "es": "Se lanza una moneda justa **5 veces**. ¿Cuál es la probabilidad de **exactamente 3 caras**? Da una fracción."
+   },
+   "hint": {
+    "en": "Binomial: C(5, 3)·(1/2)³·(1/2)².",
+    "es": "Binomial: C(5, 3)·(1/2)³·(1/2)²."
+   },
+   "answer": [
+    "5/16",
+    "10/32",
+    "0.3125"
+   ],
+   "answerLabel": {
+    "en": "Probability",
+    "es": "Probabilidad"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= choose which 3 flips are heads: C(5, 3) = 10\n= each sequence has probability (1/2)⁵ = 1/32\n---\n= 10/32 = 5/16\n∴ 5/16",
+    "es": "= elige cuáles 3 lanzamientos son cara: C(5, 3) = 10\n= cada secuencia tiene probabilidad (1/2)⁵ = 1/32\n---\n= 10/32 = 5/16\n∴ 5/16"
+   }
+  },
+  {
+   "id": "dm-chebyshev-bound",
+   "lang": "paper",
+   "title": {
+    "en": "A Chebyshev bound",
+    "es": "Una cota de Chebyshev"
+   },
+   "prompt": {
+    "en": "X is the number of heads in **100 fair coin flips**. What upper bound does **Chebyshev's inequality** give for P(|X − 50| ≥ 15)? Give a fraction.",
+    "es": "X es el número de caras en **100 lanzamientos de una moneda justa**. ¿Qué cota superior da la **desigualdad de Chebyshev** para P(|X − 50| ≥ 15)? Da una fracción."
+   },
+   "hint": {
+    "en": "Var(X) = n·p·(1 − p). Chebyshev: P(|X − μ| ≥ t) ≤ Var(X)/t².",
+    "es": "Var(X) = n·p·(1 − p). Chebyshev: P(|X − μ| ≥ t) ≤ Var(X)/t²."
+   },
+   "answer": [
+    "1/9",
+    "25/225"
+   ],
+   "answerLabel": {
+    "en": "Upper bound",
+    "es": "Cota superior"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= μ = 100·1/2 = 50\n= Var(X) = 100·(1/2)·(1/2) = 25\n---\n= P(|X − 50| ≥ 15) ≤ 25/15² = 25/225 = 1/9\n> The true value is about 0.0035, far below the bound.\n∴ 1/9",
+    "es": "= μ = 100·1/2 = 50\n= Var(X) = 100·(1/2)·(1/2) = 25\n---\n= P(|X − 50| ≥ 15) ≤ 25/15² = 25/225 = 1/9\n> El valor real es de unos 0.0035, muy por debajo de la cota.\n∴ 1/9"
    }
   }
  ],
