@@ -27884,5 +27884,621 @@
     ]
    ]
   }
+ ],
+ "cv-images": [
+  {
+   "id": "cv-luma",
+   "lang": "js",
+   "title": {
+    "en": "Luma greyscale",
+    "es": "Grises por luma"
+   },
+   "prompt": {
+    "en": "Write `luma(r, g, b)` that returns the greyscale value `0.299 r + 0.587 g + 0.114 b` rounded to the nearest integer. Use integer math to avoid floating-point surprises: `(299 * r + 587 * g + 114 * b) / 1000`, then round.",
+    "es": "Escribe `luma(r, g, b)` que devuelva el valor en grises `0.299 r + 0.587 g + 0.114 b` redondeado al entero más cercano. Usa aritmética entera para evitar sorpresas de punto flotante: `(299 * r + 587 * g + 114 * b) / 1000` y luego redondea."
+   },
+   "starter": "function luma(r, g, b) {\n  return Math.round((r + g + b) / 3);\n}\n",
+   "solution": "function luma(r, g, b) {\n  return Math.round((299 * r + 587 * g + 114 * b) / 1000);\n}\n",
+   "hint": {
+    "en": "The weights add up to 1000, so white (255, 255, 255) stays 255. Green has the largest weight, blue the smallest.",
+    "es": "Los pesos suman 1000, así que el blanco (255, 255, 255) sigue siendo 255. El verde tiene el mayor peso y el azul el menor."
+   },
+   "tests": [
+    [
+     "luma(255, 255, 255)",
+     "255"
+    ],
+    [
+     "luma(0, 255, 0)",
+     "150"
+    ],
+    [
+     "luma(0, 0, 255)",
+     "29"
+    ],
+    [
+     "luma(31, 139, 46)",
+     "96"
+    ],
+    [
+     "luma(200, 100, 50)",
+     "124"
+    ]
+   ]
+  },
+  {
+   "id": "cv-otsu",
+   "lang": "js",
+   "title": {
+    "en": "Otsu's threshold",
+    "es": "Umbral de Otsu"
+   },
+   "prompt": {
+    "en": "Write `otsu(hist)` where `hist[v]` counts the pixels with grey level `v`. Return the threshold `t` (pixels `<= t` form the first class) that maximises the between-class variance `wB * wF * (meanB - meanF)^2`, where `wB`, `wF` are the pixel counts of the two classes. Skip thresholds where a class is empty; on ties keep the smallest `t`.",
+    "es": "Escribe `otsu(hist)` donde `hist[v]` cuenta los píxeles con nivel de gris `v`. Devuelve el umbral `t` (los píxeles `<= t` forman la primera clase) que maximiza la varianza entre clases `wB * wF * (mediaB - mediaF)^2`, donde `wB` y `wF` son las cantidades de píxeles de las dos clases. Omite los umbrales con una clase vacía; en caso de empate quédate con el `t` más pequeño."
+   },
+   "starter": "function otsu(hist) {\n  // try every threshold and keep the best one\n  return 0;\n}\n",
+   "solution": "function otsu(hist) {\n  let total = 0, sum = 0;\n  hist.forEach((c, v) => { total += c; sum += v * c; });\n  let wB = 0, sB = 0, best = -1, bestT = 0;\n  for (let t = 0; t < hist.length; t++) {\n    wB += hist[t];\n    sB += t * hist[t];\n    const wF = total - wB;\n    if (wB === 0 || wF === 0) continue;\n    const v = wB * wF * (sB / wB - (sum - sB) / wF) ** 2;\n    if (v > best) { best = v; bestT = t; }\n  }\n  return bestT;\n}\n",
+   "hint": {
+    "en": "Keep running totals while t grows: the count `wB` and the sum `sB` of levels in the first class. The second class is the rest: `wF = total - wB`, mean `(sum - sB) / wF`. Use `>` (not `>=`) so ties keep the first t.",
+    "es": "Lleva totales acumulados mientras crece t: la cantidad `wB` y la suma `sB` de niveles de la primera clase. La segunda clase es el resto: `wF = total - wB`, media `(sum - sB) / wF`. Usa `>` (no `>=`) para que los empates conserven el primer t."
+   },
+   "tests": [
+    [
+     "otsu([0, 5, 0, 0, 0, 5, 0, 0])",
+     "1"
+    ],
+    [
+     "otsu([3, 3, 0, 0, 0, 0, 2, 4])",
+     "1"
+    ],
+    [
+     "otsu([1, 2, 6, 2, 1, 0, 0, 1, 3, 8, 3, 1])",
+     "4"
+    ],
+    [
+     "otsu([0, 0, 10, 1, 1, 1, 10, 0])",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "cv-sobel",
+   "lang": "js",
+   "title": {
+    "en": "Sobel gradient at a pixel",
+    "es": "Gradiente de Sobel en un píxel"
+   },
+   "prompt": {
+    "en": "Write `sobelAt(img, x, y)` for a greyscale image given as rows (`img[y][x]`) and an interior pixel. Return `[gx, gy]` using the kernels `gx: -1 0 1 / -2 0 2 / -1 0 1` and `gy: -1 -2 -1 / 0 0 0 / 1 2 1` (rows top to bottom), so `gx` is positive when brightness grows to the right and `gy` when it grows downwards.",
+    "es": "Escribe `sobelAt(img, x, y)` para una imagen en grises dada por filas (`img[y][x]`) y un píxel interior. Devuelve `[gx, gy]` usando los kernels `gx: -1 0 1 / -2 0 2 / -1 0 1` y `gy: -1 -2 -1 / 0 0 0 / 1 2 1` (filas de arriba abajo), de modo que `gx` sea positivo cuando el brillo crece hacia la derecha y `gy` cuando crece hacia abajo."
+   },
+   "starter": "function sobelAt(img, x, y) {\n  return [0, 0];\n}\n",
+   "solution": "function sobelAt(img, x, y) {\n  const KX = [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]];\n  const KY = [[-1, -2, -1], [0, 0, 0], [1, 2, 1]];\n  let gx = 0, gy = 0;\n  for (let j = -1; j <= 1; j++) {\n    for (let i = -1; i <= 1; i++) {\n      const v = img[y + j][x + i];\n      gx += KX[j + 1][i + 1] * v;\n      gy += KY[j + 1][i + 1] * v;\n    }\n  }\n  return [gx, gy];\n}\n",
+   "hint": {
+    "en": "Loop `j` and `i` from -1 to 1 and read `img[y + j][x + i]`; the kernel weight is at `K[j + 1][i + 1]`. Here we correlate (no kernel flip), which is what vision libraries mean by \"apply the Sobel kernel\".",
+    "es": "Recorre `j` e `i` de -1 a 1 y lee `img[y + j][x + i]`; el peso del kernel está en `K[j + 1][i + 1]`. Aquí correlacionamos (sin voltear el kernel), que es lo que las bibliotecas de visión llaman \"aplicar el kernel de Sobel\"."
+   },
+   "tests": [
+    [
+     "sobelAt([[0,0,9],[0,0,9],[0,0,9]], 1, 1)",
+     "[36,0]"
+    ],
+    [
+     "sobelAt([[5,5,5],[5,5,5],[5,5,5]], 1, 1)",
+     "[0,0]"
+    ],
+    [
+     "sobelAt([[0,0,0],[0,0,0],[10,10,10]], 1, 1)",
+     "[0,40]"
+    ],
+    [
+     "sobelAt([[1,2,3,4],[5,6,7,8],[9,10,11,12]], 2, 1)",
+     "[8,32]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-count-blobs",
+   "lang": "js",
+   "title": {
+    "en": "Count connected components",
+    "es": "Contar componentes conexas"
+   },
+   "prompt": {
+    "en": "Write `countBlobs(grid, eight)` for a binary grid given as an array of strings of `0` and `1`. Return how many connected groups of `1`s there are, using 8-connectivity when `eight` is true and 4-connectivity otherwise.",
+    "es": "Escribe `countBlobs(grid, eight)` para una cuadrícula binaria dada como un arreglo de cadenas de `0` y `1`. Devuelve cuántos grupos conectados de `1` hay, usando conectividad 8 cuando `eight` es verdadero y conectividad 4 en caso contrario."
+   },
+   "starter": "function countBlobs(grid, eight) {\n  let count = 0;\n  // flood fill from every unvisited 1\n  return count;\n}\n",
+   "solution": "function countBlobs(grid, eight) {\n  const h = grid.length, w = grid[0].length;\n  const seen = grid.map((row) => Array(row.length).fill(false));\n  const steps = eight\n    ? [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]\n    : [[1, 0], [-1, 0], [0, 1], [0, -1]];\n  let count = 0;\n  for (let y = 0; y < h; y++) {\n    for (let x = 0; x < w; x++) {\n      if (grid[y][x] !== '1' || seen[y][x]) continue;\n      count++;\n      const stack = [[x, y]];\n      seen[y][x] = true;\n      while (stack.length) {\n        const [cx, cy] = stack.pop();\n        for (const [dx, dy] of steps) {\n          const nx = cx + dx, ny = cy + dy;\n          if (nx >= 0 && ny >= 0 && nx < w && ny < h && grid[ny][nx] === '1' && !seen[ny][nx]) {\n            seen[ny][nx] = true;\n            stack.push([nx, ny]);\n          }\n        }\n      }\n    }\n  }\n  return count;\n}\n",
+   "hint": {
+    "en": "Scan every cell. When you find an unvisited `1`, add one to the count and flood-fill its whole group with a stack, marking cells as seen. The only difference between 4 and 8 is the list of neighbour steps.",
+    "es": "Recorre cada celda. Cuando encuentres un `1` no visitado, suma uno al conteo y rellena todo su grupo con una pila, marcando las celdas como vistas. La única diferencia entre 4 y 8 es la lista de pasos hacia los vecinos."
+   },
+   "tests": [
+    [
+     "countBlobs([\"110\", \"011\", \"000\"], false)",
+     "1"
+    ],
+    [
+     "countBlobs([\"100\", \"010\", \"001\"], false)",
+     "3"
+    ],
+    [
+     "countBlobs([\"100\", \"010\", \"001\"], true)",
+     "1"
+    ],
+    [
+     "countBlobs([\"11011\", \"10001\", \"00100\", \"11011\"], false)",
+     "5"
+    ],
+    [
+     "countBlobs([\"11011\", \"10001\", \"00100\", \"11011\"], true)",
+     "3"
+    ]
+   ]
+  }
+ ],
+ "cv-features": [
+  {
+   "id": "cv-harris-response",
+   "lang": "js",
+   "title": {
+    "en": "Harris response",
+    "es": "Respuesta de Harris"
+   },
+   "prompt": {
+    "en": "Write `harrisResponse(sxx, sxy, syy, k)` that takes the summed structure-tensor entries `M = [[sxx, sxy], [sxy, syy]]` and returns `R = det(M) - k * trace(M)^2`. Then write `classify(sxx, sxy, syy)` that returns `\"corner\"` when R (with k = 0.04) is above 1000, `\"edge\"` when R is below -1000 and `\"flat\"` otherwise.",
+    "es": "Escribe `harrisResponse(sxx, sxy, syy, k)` que reciba las entradas sumadas del tensor de estructura `M = [[sxx, sxy], [sxy, syy]]` y devuelva `R = det(M) - k * traza(M)^2`. Luego escribe `classify(sxx, sxy, syy)` que devuelva `\"corner\"` cuando R (con k = 0.04) sea mayor que 1000, `\"edge\"` cuando R sea menor que -1000 y `\"flat\"` en otro caso."
+   },
+   "starter": "function harrisResponse(sxx, sxy, syy, k) {\n  return 0;\n}\nfunction classify(sxx, sxy, syy) {\n  return \"flat\";\n}\n",
+   "solution": "function harrisResponse(sxx, sxy, syy, k) {\n  const det = sxx * syy - sxy * sxy;\n  const trace = sxx + syy;\n  return det - k * trace * trace;\n}\nfunction classify(sxx, sxy, syy) {\n  const r = harrisResponse(sxx, sxy, syy, 0.04);\n  if (r > 1000) return \"corner\";\n  if (r < -1000) return \"edge\";\n  return \"flat\";\n}\n",
+   "hint": {
+    "en": "`det = sxx * syy - sxy * sxy` and `trace = sxx + syy`. A strong gradient in one direction only makes det small and trace large, so R goes negative.",
+    "es": "`det = sxx * syy - sxy * sxy` y `traza = sxx + syy`. Un gradiente fuerte en una sola dirección hace el determinante pequeño y la traza grande, así que R se vuelve negativo."
+   },
+   "tests": [
+    [
+     "harrisResponse(10, 2, 5, 0.04)",
+     "37"
+    ],
+    [
+     "classify(2600, 0, 1230)",
+     "\"corner\""
+    ],
+    [
+     "classify(3546, 0, 2)",
+     "\"edge\""
+    ],
+    [
+     "classify(1, 0, 1)",
+     "\"flat\""
+    ],
+    [
+     "classify(500, 500, 500)",
+     "\"edge\""
+    ]
+   ]
+  },
+  {
+   "id": "cv-hamming",
+   "lang": "js",
+   "title": {
+    "en": "Hamming distance of descriptors",
+    "es": "Distancia de Hamming entre descriptores"
+   },
+   "prompt": {
+    "en": "A binary descriptor is stored as an array of 32-bit integers. Write `hamming(a, b)` that returns the number of bit positions where the two descriptors differ (XOR the words and count the set bits). Words may be negative numbers, because JavaScript bit operations are signed.",
+    "es": "Un descriptor binario se guarda como un arreglo de enteros de 32 bits. Escribe `hamming(a, b)` que devuelva la cantidad de posiciones de bit en que los dos descriptores difieren (haz XOR de las palabras y cuenta los bits encendidos). Las palabras pueden ser números negativos, porque las operaciones de bits en JavaScript son con signo."
+   },
+   "starter": "function hamming(a, b) {\n  return 0;\n}\n",
+   "solution": "function hamming(a, b) {\n  let count = 0;\n  for (let i = 0; i < a.length; i++) {\n    let x = (a[i] ^ b[i]) >>> 0;\n    while (x) {\n      x &= x - 1;\n      count++;\n    }\n  }\n  return count;\n}\n",
+   "hint": {
+    "en": "For each pair of words compute `(a[i] ^ b[i]) >>> 0` (the `>>> 0` makes it unsigned), then count bits with the loop `x &= x - 1`, which clears the lowest set bit each time.",
+    "es": "Para cada par de palabras calcula `(a[i] ^ b[i]) >>> 0` (el `>>> 0` lo vuelve sin signo) y luego cuenta los bits con el ciclo `x &= x - 1`, que apaga el bit encendido más bajo en cada vuelta."
+   },
+   "tests": [
+    [
+     "hamming([0], [0])",
+     "0"
+    ],
+    [
+     "hamming([0b1011], [0b0001])",
+     "2"
+    ],
+    [
+     "hamming([-1], [0])",
+     "32"
+    ],
+    [
+     "hamming([255, 1], [0, 3])",
+     "9"
+    ],
+    [
+     "hamming([0x5a3c223b, 0x14d314e6], [0x5a3c223a, 0x14d314e6])",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "cv-apply-homography",
+   "lang": "js",
+   "title": {
+    "en": "Apply a homography",
+    "es": "Aplicar una homografía"
+   },
+   "prompt": {
+    "en": "Write `applyH(H, x, y)` where `H` is a 3x3 matrix given as an array of rows. Multiply `[x, y, 1]` by H and divide by the third component. Return `[u, v]` with each value rounded to 2 decimals (`Math.round(v * 100) / 100`).",
+    "es": "Escribe `applyH(H, x, y)` donde `H` es una matriz de 3x3 dada como arreglo de filas. Multiplica `[x, y, 1]` por H y divide entre la tercera componente. Devuelve `[u, v]` con cada valor redondeado a 2 decimales (`Math.round(v * 100) / 100`)."
+   },
+   "starter": "function applyH(H, x, y) {\n  const u = H[0][0] * x + H[0][1] * y + H[0][2];\n  const v = H[1][0] * x + H[1][1] * y + H[1][2];\n  return [u, v];\n}\n",
+   "solution": "function applyH(H, x, y) {\n  const w = H[2][0] * x + H[2][1] * y + H[2][2];\n  const u = (H[0][0] * x + H[0][1] * y + H[0][2]) / w;\n  const v = (H[1][0] * x + H[1][1] * y + H[1][2]) / w;\n  const r = (n) => Math.round(n * 100) / 100;\n  return [r(u), r(v)];\n}\n",
+   "hint": {
+    "en": "Compute the third row first: `w = H[2][0] x + H[2][1] y + H[2][2]`. Divide the first two results by `w` (that division is what makes it perspective), then round.",
+    "es": "Calcula primero la tercera fila: `w = H[2][0] x + H[2][1] y + H[2][2]`. Divide los dos primeros resultados entre `w` (esa división es lo que la vuelve perspectiva) y luego redondea."
+   },
+   "tests": [
+    [
+     "applyH([[1,0,5],[0,1,-3],[0,0,1]], 2, 2)",
+     "[7,-1]"
+    ],
+    [
+     "applyH([[2,0,0],[0,2,0],[0,0,1]], 1.5, 4)",
+     "[3,8]"
+    ],
+    [
+     "applyH([[1,0,0],[0,1,0],[0.01,0,1]], 100, 50)",
+     "[50,25]"
+    ],
+    [
+     "applyH([[1.3453,-0.1553,10],[0.1313,0.8081,6],[0.0006,-0.0051,1]], 16, 16)",
+     "[31.29,22.66]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-ransac-iters",
+   "lang": "js",
+   "title": {
+    "en": "How many RANSAC iterations?",
+    "es": "¿Cuántas iteraciones de RANSAC?"
+   },
+   "prompt": {
+    "en": "Write `ransacIterations(p, w, s)`: the number of iterations needed so that, with probability `p`, at least one random sample of `s` points contains only inliers, when the inlier ratio is `w`. Use `N = log(1 - p) / log(1 - w^s)` rounded up. If `w` is 1, one iteration is enough.",
+    "es": "Escribe `ransacIterations(p, w, s)`: la cantidad de iteraciones necesarias para que, con probabilidad `p`, al menos una muestra aleatoria de `s` puntos contenga solo inliers, cuando la proporción de inliers es `w`. Usa `N = log(1 - p) / log(1 - w^s)` redondeado hacia arriba. Si `w` es 1, basta una iteración."
+   },
+   "starter": "function ransacIterations(p, w, s) {\n  return Math.round(1 / w);\n}\n",
+   "solution": "function ransacIterations(p, w, s) {\n  if (w >= 1) return 1;\n  return Math.ceil(Math.log(1 - p) / Math.log(1 - Math.pow(w, s)));\n}\n",
+   "hint": {
+    "en": "`w^s` is the chance that one sample is all inliers, so `(1 - w^s)^N` is the chance that N samples all fail. Set that equal to `1 - p` and solve for N with logarithms; use `Math.ceil`.",
+    "es": "`w^s` es la probabilidad de que una muestra tenga solo inliers, así que `(1 - w^s)^N` es la probabilidad de que fallen las N muestras. Iguala eso a `1 - p` y despeja N con logaritmos; usa `Math.ceil`."
+   },
+   "tests": [
+    [
+     "ransacIterations(0.99, 0.6, 2)",
+     "11"
+    ],
+    [
+     "ransacIterations(0.99, 0.6, 4)",
+     "34"
+    ],
+    [
+     "ransacIterations(0.99, 0.5, 4)",
+     "72"
+    ],
+    [
+     "ransacIterations(0.99, 0.3, 4)",
+     "567"
+    ],
+    [
+     "ransacIterations(0.99, 1, 4)",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "cv-deep": [
+  {
+   "id": "cv-conv-output",
+   "lang": "js",
+   "title": {
+    "en": "Convolution output size",
+    "es": "Tamaño de salida de una convolución"
+   },
+   "prompt": {
+    "en": "Write `convOut(n, k, stride, pad)` that returns the output width of a convolution (or pooling) layer on an input of width `n`, with kernel size `k`, the given stride and `pad` pixels of padding on each side: `floor((n + 2 * pad - k) / stride) + 1`.",
+    "es": "Escribe `convOut(n, k, stride, pad)` que devuelva el ancho de salida de una capa de convolución (o de pooling) sobre una entrada de ancho `n`, con kernel de tamaño `k`, el paso dado y `pad` píxeles de relleno en cada lado: `floor((n + 2 * pad - k) / stride) + 1`."
+   },
+   "starter": "function convOut(n, k, stride, pad) {\n  return n - k;\n}\n",
+   "solution": "function convOut(n, k, stride, pad) {\n  return Math.floor((n + 2 * pad - k) / stride) + 1;\n}\n",
+   "hint": {
+    "en": "Count how many positions the kernel can take: the padded input is `n + 2 * pad` wide, the kernel needs `k` of them, and it moves `stride` pixels at a time. Do not forget the `+ 1` for the first position.",
+    "es": "Cuenta cuántas posiciones puede tomar el kernel: la entrada con relleno mide `n + 2 * pad`, el kernel ocupa `k` y se mueve `stride` píxeles a la vez. No olvides el `+ 1` de la primera posición."
+   },
+   "tests": [
+    [
+     "convOut(32, 3, 1, 0)",
+     "30"
+    ],
+    [
+     "convOut(32, 3, 1, 1)",
+     "32"
+    ],
+    [
+     "convOut(30, 2, 2, 0)",
+     "15"
+    ],
+    [
+     "convOut(224, 7, 2, 3)",
+     "112"
+    ],
+    [
+     "convOut(224, 16, 16, 0)",
+     "14"
+    ]
+   ]
+  },
+  {
+   "id": "cv-iou",
+   "lang": "js",
+   "title": {
+    "en": "Intersection over union",
+    "es": "Intersección sobre unión"
+   },
+   "prompt": {
+    "en": "Write `iou(a, b)` for two boxes given as `[x, y, w, h]`. Return the area of their intersection divided by the area of their union, rounded to 3 decimals (`Math.round(v * 1000) / 1000`). Boxes that do not overlap have IoU 0.",
+    "es": "Escribe `iou(a, b)` para dos cajas dadas como `[x, y, ancho, alto]`. Devuelve el área de su intersección dividida entre el área de su unión, redondeada a 3 decimales (`Math.round(v * 1000) / 1000`). Las cajas que no se traslapan tienen IoU 0."
+   },
+   "starter": "function iou(a, b) {\n  const inter = Math.min(a[2], b[2]) * Math.min(a[3], b[3]);\n  return inter / (a[2] * a[3]);\n}\n",
+   "solution": "function iou(a, b) {\n  const ix = Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0]));\n  const iy = Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]));\n  const inter = ix * iy;\n  const union = a[2] * a[3] + b[2] * b[3] - inter;\n  return Math.round(inter / union * 1000) / 1000;\n}\n",
+   "hint": {
+    "en": "The overlap width is `min(right edges) - max(left edges)`, clamped at 0; the same for the height. Union = area A + area B - intersection, so the overlap is not counted twice.",
+    "es": "El ancho del traslape es `min(bordes derechos) - max(bordes izquierdos)`, limitado a 0; igual para el alto. Unión = área A + área B - intersección, para no contar dos veces el traslape."
+   },
+   "tests": [
+    [
+     "iou([0, 0, 10, 10], [0, 0, 10, 10])",
+     "1"
+    ],
+    [
+     "iou([0, 0, 10, 10], [5, 0, 10, 10])",
+     "0.333"
+    ],
+    [
+     "iou([6, 8, 12, 12], [8, 10, 12, 12])",
+     "0.532"
+    ],
+    [
+     "iou([0, 0, 4, 4], [10, 10, 4, 4])",
+     "0"
+    ],
+    [
+     "iou([0, 0, 10, 10], [2, 2, 4, 4])",
+     "0.16"
+    ]
+   ]
+  },
+  {
+   "id": "cv-nms",
+   "lang": "js",
+   "title": {
+    "en": "Non-maximum suppression",
+    "es": "Supresión de no máximos"
+   },
+   "prompt": {
+    "en": "Write `nms(boxes, scores, threshold)`. Boxes are `[x, y, w, h]`. Visit boxes from highest to lowest score (ties: lower index first) and keep a box only if its IoU with every box kept so far is `<= threshold`. Return the indices of the kept boxes in the order they were kept. A helper `iou(a, b)` is up to you.",
+    "es": "Escribe `nms(boxes, scores, threshold)`. Las cajas son `[x, y, ancho, alto]`. Recorre las cajas de mayor a menor puntuación (empates: primero el índice menor) y conserva una caja solo si su IoU con cada caja conservada hasta ahora es `<= threshold`. Devuelve los índices de las cajas conservadas en el orden en que se conservaron. La función auxiliar `iou(a, b)` corre por tu cuenta."
+   },
+   "starter": "function nms(boxes, scores, threshold) {\n  return boxes.map((_, i) => i);\n}\n",
+   "solution": "function iou(a, b) {\n  const ix = Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0]));\n  const iy = Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]));\n  const inter = ix * iy;\n  return inter / (a[2] * a[3] + b[2] * b[3] - inter);\n}\nfunction nms(boxes, scores, threshold) {\n  const order = boxes.map((_, i) => i).sort((p, q) => scores[q] - scores[p] || p - q);\n  const kept = [];\n  for (const i of order) {\n    if (kept.every((k) => iou(boxes[k], boxes[i]) <= threshold)) kept.push(i);\n  }\n  return kept;\n}\n",
+   "hint": {
+    "en": "Sort the indices with `(p, q) => scores[q] - scores[p] || p - q`. Then walk through them and use `kept.every(...)` to check the overlap with each box you already kept.",
+    "es": "Ordena los índices con `(p, q) => scores[q] - scores[p] || p - q`. Luego recórrelos y usa `kept.every(...)` para revisar el traslape con cada caja que ya conservaste."
+   },
+   "tests": [
+    [
+     "nms([[0,0,10,10],[1,1,10,10],[20,20,5,5]], [0.9, 0.8, 0.7], 0.5)",
+     "[0,2]"
+    ],
+    [
+     "nms([[0,0,10,10],[1,1,10,10],[20,20,5,5]], [0.6, 0.8, 0.7], 0.5)",
+     "[1,2]"
+    ],
+    [
+     "nms([[0,0,10,10],[5,0,10,10]], [0.9, 0.8], 0.3)",
+     "[0]"
+    ],
+    [
+     "nms([[0,0,10,10],[5,0,10,10]], [0.9, 0.8], 0.4)",
+     "[0,1]"
+    ],
+    [
+     "nms([], [], 0.5)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-miou",
+   "lang": "js",
+   "title": {
+    "en": "Mean IoU of a mask",
+    "es": "IoU medio de una máscara"
+   },
+   "prompt": {
+    "en": "Write `meanIoU(pred, truth, classes)` for two arrays of class ids of the same length. For each class `c` in `0..classes-1` compute IoU = |pred = c and truth = c| / |pred = c or truth = c|, skip classes that appear in neither array, and return the mean rounded to 3 decimals.",
+    "es": "Escribe `meanIoU(pred, truth, classes)` para dos arreglos de identificadores de clase del mismo largo. Para cada clase `c` en `0..classes-1` calcula IoU = |pred = c y truth = c| / |pred = c o truth = c|, omite las clases que no aparecen en ninguno de los dos arreglos y devuelve el promedio redondeado a 3 decimales."
+   },
+   "starter": "function meanIoU(pred, truth, classes) {\n  // this is pixel accuracy, not mean IoU\n  const same = pred.filter((p, i) => p === truth[i]).length;\n  return Math.round(same / pred.length * 1000) / 1000;\n}\n",
+   "solution": "function meanIoU(pred, truth, classes) {\n  const ious = [];\n  for (let c = 0; c < classes; c++) {\n    let inter = 0, union = 0;\n    for (let i = 0; i < pred.length; i++) {\n      if (pred[i] === c && truth[i] === c) inter++;\n      if (pred[i] === c || truth[i] === c) union++;\n    }\n    if (union > 0) ious.push(inter / union);\n  }\n  return Math.round(ious.reduce((a, b) => a + b, 0) / ious.length * 1000) / 1000;\n}\n",
+   "hint": {
+    "en": "Loop over classes; inside, loop over pixels counting the intersection (both equal c) and the union (either equals c). Only push an IoU when the union is not 0, then average the list.",
+    "es": "Recorre las clases; dentro, recorre los píxeles contando la intersección (ambos iguales a c) y la unión (alguno igual a c). Agrega un IoU solo cuando la unión no sea 0 y luego promedia la lista."
+   },
+   "tests": [
+    [
+     "meanIoU([0,0,1,1], [0,0,1,1], 2)",
+     "1"
+    ],
+    [
+     "meanIoU([0,0,0,0,0], [0,0,0,0,1], 2)",
+     "0.4"
+    ],
+    [
+     "meanIoU([0,1,1,2], [0,1,2,2], 3)",
+     "0.667"
+    ],
+    [
+     "meanIoU([0,0,1,1], [0,0,1,1], 5)",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "cv-applied": [
+  {
+   "id": "cv-integral-sum",
+   "lang": "js",
+   "title": {
+    "en": "Rectangle sum with an integral image",
+    "es": "Suma de un rectángulo con imagen integral"
+   },
+   "prompt": {
+    "en": "Write `rectSum(img, x, y, w, h)` for a greyscale image given as rows (`img[row][col]`). Build the integral image `I` of size (rows + 1) x (cols + 1) where `I[r][c]` is the sum of all pixels above and to the left of `(c, r)`, then return the sum of the `w` x `h` rectangle with top-left corner `(x, y)` using four lookups.",
+    "es": "Escribe `rectSum(img, x, y, w, h)` para una imagen en grises dada por filas (`img[fila][columna]`). Construye la imagen integral `I` de tamaño (filas + 1) x (columnas + 1), donde `I[r][c]` es la suma de todos los píxeles arriba y a la izquierda de `(c, r)`, y devuelve la suma del rectángulo de `w` x `h` con esquina superior izquierda `(x, y)` usando cuatro consultas."
+   },
+   "starter": "function rectSum(img, x, y, w, h) {\n  return img[y][x] * w * h;\n}\n",
+   "solution": "function rectSum(img, x, y, w, h) {\n  const rows = img.length, cols = img[0].length;\n  const I = Array.from({ length: rows + 1 }, () => new Array(cols + 1).fill(0));\n  for (let r = 0; r < rows; r++) {\n    for (let c = 0; c < cols; c++) {\n      I[r + 1][c + 1] = img[r][c] + I[r][c + 1] + I[r + 1][c] - I[r][c];\n    }\n  }\n  return I[y + h][x + w] - I[y][x + w] - I[y + h][x] + I[y][x];\n}\n",
+   "hint": {
+    "en": "Each integral entry is the pixel plus the entry above plus the entry to the left minus the diagonal one (counted twice). For the box: bottom-right - top-right - bottom-left + top-left.",
+    "es": "Cada entrada integral es el píxel más la entrada de arriba más la de la izquierda menos la diagonal (contada dos veces). Para la caja: abajo-derecha - arriba-derecha - abajo-izquierda + arriba-izquierda."
+   },
+   "tests": [
+    [
+     "rectSum([[1,2],[3,4]], 0, 0, 2, 2)",
+     "10"
+    ],
+    [
+     "rectSum([[1,2],[3,4]], 1, 1, 1, 1)",
+     "4"
+    ],
+    [
+     "rectSum([[1,2,3],[4,5,6],[7,8,9]], 1, 0, 2, 2)",
+     "16"
+    ],
+    [
+     "rectSum([[1,2,3],[4,5,6],[7,8,9]], 0, 1, 3, 2)",
+     "39"
+    ]
+   ]
+  },
+  {
+   "id": "cv-backproject",
+   "lang": "js",
+   "title": {
+    "en": "Back-project a depth pixel",
+    "es": "Retroproyectar un píxel con profundidad"
+   },
+   "prompt": {
+    "en": "Write `backproject(u, v, Z, f, cx, cy)` that returns the 3D point `[X, Y, Z]` seen at pixel `(u, v)` with depth `Z`, for a pinhole camera with focal length `f` (pixels) and principal point `(cx, cy)`. Round X and Y to 3 decimals.",
+    "es": "Escribe `backproject(u, v, Z, f, cx, cy)` que devuelva el punto 3D `[X, Y, Z]` que se ve en el píxel `(u, v)` con profundidad `Z`, para una cámara estenopeica con distancia focal `f` (en píxeles) y punto principal `(cx, cy)`. Redondea X e Y a 3 decimales."
+   },
+   "starter": "function backproject(u, v, Z, f, cx, cy) {\n  return [u, v, Z];\n}\n",
+   "solution": "function backproject(u, v, Z, f, cx, cy) {\n  const r = (n) => Math.round(n * 1000) / 1000;\n  return [r((u - cx) * Z / f), r((v - cy) * Z / f), Z];\n}\n",
+   "hint": {
+    "en": "Invert the projection `u = f X / Z + cx`: subtract the principal point, multiply by the depth and divide by the focal length. Same for v and Y.",
+    "es": "Invierte la proyección `u = f X / Z + cx`: resta el punto principal, multiplica por la profundidad y divide entre la distancia focal. Igual para v e Y."
+   },
+   "tests": [
+    [
+     "backproject(420, 240, 2, 500, 320, 240)",
+     "[0.4,0,2]"
+    ],
+    [
+     "backproject(320, 240, 5, 500, 320, 240)",
+     "[0,0,5]"
+    ],
+    [
+     "backproject(0, 0, 1.634, 40, 24, 18)",
+     "[-0.98,-0.735,1.634]"
+    ],
+    [
+     "backproject(100, 300, 3, 600, 400, 300)",
+     "[-1.5,0,3]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-add-noise",
+   "lang": "js",
+   "title": {
+    "en": "One jump of forward diffusion",
+    "es": "Un salto de difusión hacia adelante"
+   },
+   "prompt": {
+    "en": "Write `addNoise(x0, eps, alphaBar)` that returns `x_t = sqrt(alphaBar) * x0 + sqrt(1 - alphaBar) * eps` for every pixel (arrays of the same length), with each value rounded to 3 decimals.",
+    "es": "Escribe `addNoise(x0, eps, alphaBar)` que devuelva `x_t = sqrt(alphaBar) * x0 + sqrt(1 - alphaBar) * eps` para cada píxel (arreglos del mismo largo), con cada valor redondeado a 3 decimales."
+   },
+   "starter": "function addNoise(x0, eps, alphaBar) {\n  return x0.map((v, i) => v + eps[i]);\n}\n",
+   "solution": "function addNoise(x0, eps, alphaBar) {\n  const a = Math.sqrt(alphaBar), b = Math.sqrt(1 - alphaBar);\n  return x0.map((v, i) => Math.round((a * v + b * eps[i]) * 1000) / 1000);\n}\n",
+   "hint": {
+    "en": "Both factors are square roots: the signal keeps `sqrt(alphaBar)` and the noise gets `sqrt(1 - alphaBar)`, so the total variance stays about 1.",
+    "es": "Los dos factores son raíces cuadradas: la señal conserva `sqrt(alphaBar)` y el ruido recibe `sqrt(1 - alphaBar)`, así que la varianza total se mantiene cerca de 1."
+   },
+   "tests": [
+    [
+     "addNoise([1, -1], [0, 0], 1)",
+     "[1,-1]"
+    ],
+    [
+     "addNoise([1, -1], [0.5, 2], 0)",
+     "[0.5,2]"
+    ],
+    [
+     "addNoise([1, -1, 0], [1, 1, -2], 0.25)",
+     "[1.366,0.366,-1.732]"
+    ],
+    [
+     "addNoise([0.5], [-1], 0.81)",
+     "[0.014]"
+    ]
+   ]
+  },
+  {
+   "id": "cv-match-tracks",
+   "lang": "js",
+   "title": {
+    "en": "Greedy IoU track matching",
+    "es": "Emparejamiento voraz de pistas por IoU"
+   },
+   "prompt": {
+    "en": "Write `matchTracks(tracks, dets, minIou)`. Both are arrays of boxes `[x, y, w, h]`. Go through the tracks in order; give each one the unused detection with the highest IoU, but only if that IoU is greater than `minIou` (ties: lower detection index). Return an array with the chosen detection index for each track, or -1 when a track gets none.",
+    "es": "Escribe `matchTracks(tracks, dets, minIou)`. Ambos son arreglos de cajas `[x, y, ancho, alto]`. Recorre las pistas en orden; dale a cada una la detección libre con mayor IoU, pero solo si ese IoU es mayor que `minIou` (empates: el índice de detección menor). Devuelve un arreglo con el índice de detección elegido para cada pista, o -1 cuando una pista no recibe ninguna."
+   },
+   "starter": "function matchTracks(tracks, dets, minIou) {\n  return tracks.map((_, i) => (i < dets.length ? i : -1));\n}\n",
+   "solution": "function iou(a, b) {\n  const ix = Math.max(0, Math.min(a[0] + a[2], b[0] + b[2]) - Math.max(a[0], b[0]));\n  const iy = Math.max(0, Math.min(a[1] + a[3], b[1] + b[3]) - Math.max(a[1], b[1]));\n  const inter = ix * iy;\n  return inter / (a[2] * a[3] + b[2] * b[3] - inter);\n}\nfunction matchTracks(tracks, dets, minIou) {\n  const used = new Set();\n  return tracks.map((t) => {\n    let best = minIou, bi = -1;\n    dets.forEach((d, i) => {\n      const v = iou(t, d);\n      if (!used.has(i) && v > best) { best = v; bi = i; }\n    });\n    if (bi >= 0) used.add(bi);\n    return bi;\n  });\n}\n",
+   "hint": {
+    "en": "Keep a `Set` of used detection indices. For each track start with `best = minIou` and `bi = -1`, and only replace them when an unused detection has a strictly larger IoU.",
+    "es": "Guarda un `Set` con los índices de detección usados. Para cada pista empieza con `best = minIou` y `bi = -1`, y solo reemplázalos cuando una detección libre tenga un IoU estrictamente mayor."
+   },
+   "tests": [
+    [
+     "matchTracks([[0,0,10,10]], [[1,0,10,10]], 0.3)",
+     "[0]"
+    ],
+    [
+     "matchTracks([[0,0,10,10],[30,0,10,10]], [[31,0,10,10],[2,0,10,10]], 0.3)",
+     "[1,0]"
+    ],
+    [
+     "matchTracks([[0,0,10,10]], [[20,20,5,5]], 0.1)",
+     "[-1]"
+    ],
+    [
+     "matchTracks([[0,0,10,10],[1,0,10,10]], [[0,0,10,10]], 0.3)",
+     "[0,-1]"
+    ]
+   ]
+  }
  ]
 }

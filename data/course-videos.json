@@ -292,6 +292,12 @@
    "type": "playlist",
    "title": "Lecture Collection | Natural Language Processing with Deep Learning (Winter 2017)",
    "channel": "Stanford University School of Engineering"
+  },
+  "computer-vision": {
+   "id": "wVE8SFMSBJ0",
+   "type": "video",
+   "title": "What is Computer Vision? | Introduction",
+   "channel": "First Principles of Computer Vision"
   }
  },
  "modules": {
@@ -8850,6 +8856,142 @@
      "type": "video",
      "title": "Reinforcement Learning with Human Feedback (RLHF), Clearly Explained!!!",
      "channel": "StatQuest with Josh Starmer"
+    }
+   }
+  },
+  "cv-images": {
+   "topics": {
+    "Image Formation and the Pinhole Camera": {
+     "id": "_EhY31MSbNM",
+     "type": "video",
+     "title": "Pinhole and Perspective Projection | Image Formation",
+     "channel": "First Principles of Computer Vision"
+    },
+    "Colour Spaces for Vision": {
+     "id": "V4y3K6zoUQs",
+     "type": "video",
+     "title": "Sensing Color | Image Sensing",
+     "channel": "First Principles of Computer Vision"
+    },
+    "Histograms and Thresholding": {
+     "id": "f-5l8Cdcb8k",
+     "type": "video",
+     "title": "Pixel Processing | Image Processing I",
+     "channel": "First Principles of Computer Vision"
+    },
+    "Filtering and Edge Detection": {
+     "id": "hUC1uoigH6s",
+     "type": "video",
+     "title": "Canny Edge Detector | Edge Detection",
+     "channel": "First Principles of Computer Vision"
+    },
+    "Morphology and Connected Components": {
+     "id": "2ckNxEwF5YU",
+     "type": "video",
+     "title": "Segmenting Binary Images | Binary Images",
+     "channel": "First Principles of Computer Vision"
+    }
+   }
+  },
+  "cv-features": {
+   "topics": {
+    "Corner Detection": {
+     "id": "Z_HwkG90Yvw",
+     "type": "video",
+     "title": "Corner Detection | Edge Detection",
+     "channel": "First Principles of Computer Vision"
+    },
+    "Feature Descriptors and Matching": {
+     "id": "IBcsS8_gPzE",
+     "type": "video",
+     "title": "SIFT Descriptor | SIFT Detector",
+     "channel": "First Principles of Computer Vision"
+    },
+    "Geometric Transforms and Homographies": {
+     "id": "l_qjO4cM74o",
+     "type": "video",
+     "title": "Computing Homography | Image Stitching",
+     "channel": "First Principles of Computer Vision"
+    },
+    "RANSAC and Robust Fitting": {
+     "id": "EkYXjmiolBg",
+     "type": "video",
+     "title": "Dealing with Outliers: RANSAC | Image Stitching",
+     "channel": "First Principles of Computer Vision"
+    },
+    "Stereo, Depth and Optical Flow": {
+     "id": "hUVyDabn1Mg",
+     "type": "video",
+     "title": "Simple Stereo | Camera Calibration",
+     "channel": "First Principles of Computer Vision"
+    }
+   }
+  },
+  "cv-deep": {
+   "topics": {
+    "CNNs for Image Classification": {
+     "id": "pqIcoskUuWs",
+     "type": "video",
+     "title": "MIT 6.S191: Convolutional Neural Networks",
+     "channel": "Alexander Amini"
+    },
+    "Receptive Fields, Architectures and Augmentation": {
+     "id": "DAOcjicFr1Y",
+     "type": "video",
+     "title": "Lecture 9 | CNN Architectures",
+     "channel": "Stanford University School of Engineering"
+    },
+    "Object Detection": {
+     "id": "nDPWywWRIRo",
+     "type": "video",
+     "title": "Lecture 11 | Detection and Segmentation",
+     "channel": "Stanford University School of Engineering"
+    },
+    "Semantic and Instance Segmentation": {
+     "id": "oxcgx75k6yU",
+     "type": "video",
+     "title": "U-Net clearly explained | Image Segmentation with AI",
+     "channel": "TileStats"
+    },
+    "Vision Transformers and Transfer Learning": {
+     "id": "DVoHvmww2lQ",
+     "type": "video",
+     "title": "An image is worth 16x16 words: ViT | Vision Transformer explained",
+     "channel": "AI Coffee Break with Letitia"
+    }
+   }
+  },
+  "cv-applied": {
+   "topics": {
+    "Faces, Landmarks and Pose": {
+     "id": "uEJ71VlUmMQ",
+     "type": "video",
+     "title": "Detecting Faces (Viola Jones Algorithm) - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Multi-Object Tracking": {
+     "id": "vbGRUU_Xj1A",
+     "type": "video",
+     "title": "Tracking by Feature Detection | Object Tracking",
+     "channel": "First Principles of Computer Vision"
+    },
+    "3D Vision and Camera Calibration": {
+     "id": "qByYk6JggQU",
+     "type": "video",
+     "title": "Linear Camera Model | Camera Calibration",
+     "channel": "First Principles of Computer Vision"
+    },
+    "Generative Vision and Diffusion": {
+     "id": "1CIpzeNxIhU",
+     "type": "video",
+     "title": "How AI Image Generators Work (Stable Diffusion / Dall-E) - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Ethics, Robustness and Evaluation": {
+     "id": "gGIiechWEFs",
+     "type": "video",
+     "title": "Tricking AI Image Recognition - Computerphile",
+     "channel": "Computerphile"
     }
    }
   }

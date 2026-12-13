@@ -46,7 +46,8 @@
   "parallel-programming",
   "cryptography",
   "deep-learning",
-  "nlp"
+  "nlp",
+  "computer-vision"
  ],
  "sequence": [
   "python-first-programs",
@@ -266,7 +267,11 @@
   "nlp-text",
   "nlp-classic",
   "nlp-embeddings",
-  "nlp-llms"
+  "nlp-llms",
+  "cv-images",
+  "cv-features",
+  "cv-deep",
+  "cv-applied"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -486,7 +491,11 @@
   "nlp-text": "nlp",
   "nlp-classic": "nlp",
   "nlp-embeddings": "nlp",
-  "nlp-llms": "nlp"
+  "nlp-llms": "nlp",
+  "cv-images": "computer-vision",
+  "cv-features": "computer-vision",
+  "cv-deep": "computer-vision",
+  "cv-applied": "computer-vision"
  },
  "modules": [
   {
@@ -4188,6 +4197,74 @@
    "es": {
     "title": "Modelos de lenguaje grandes en la práctica",
     "description": "Cómo usar los modelos de lenguaje grandes bien y con honestidad, con cada mecanismo modelado en Python pequeño y verificable: estrategias de decodificación (voraz, búsqueda en haz, temperatura, muestreo top-k y de núcleo) sobre una distribución de juguete fija, prompting y aprendizaje en contexto con sus sesgos y su calibración, generación aumentada con recuperación con fragmentación, BM25 y citas, evaluación de texto generado (coincidencia exacta, F1 por tokens, BLEU y ROUGE y sus límites, acuerdo entre humanos, advertencias sobre usar un LLM como juez) y alineamiento, seguridad y limitaciones (ajuste por instrucciones, modelos de recompensa y RLHF, alucinaciones, brechas entre idiomas)."
+   }
+  },
+  {
+   "id": "cv-images",
+   "title": "Images and Classical Processing",
+   "description": "How a camera turns the 3D world into an array of numbers and how classical vision pulls structure out of it: the pinhole model and perspective projection, greyscale and HSV for robust colour thresholds, histograms, equalisation and Otsu's threshold, the full Canny edge detector with non-maximum suppression and hysteresis, and morphology with connected-component labelling to count objects, all computed on generated images in live canvas pages.",
+   "difficulty": "advanced",
+   "topics": [
+    "Image Formation and the Pinhole Camera",
+    "Colour Spaces for Vision",
+    "Histograms and Thresholding",
+    "Filtering and Edge Detection",
+    "Morphology and Connected Components"
+   ],
+   "es": {
+    "title": "Imágenes y procesamiento clásico",
+    "description": "Cómo una cámara convierte el mundo 3D en un arreglo de números y cómo la visión clásica extrae estructura de él: el modelo estenopeico y la proyección en perspectiva, escala de grises y HSV para umbrales de color robustos, histogramas, ecualización y el umbral de Otsu, el detector de bordes de Canny completo con supresión de no máximos e histéresis, y morfología con etiquetado de componentes conexas para contar objetos, todo calculado sobre imágenes generadas en páginas con canvas en vivo."
+   }
+  },
+  {
+   "id": "cv-features",
+   "title": "Features, Geometry and Matching",
+   "description": "How vision systems find the same point in two images and use it to recover geometry: Harris corners from the structure tensor, BRIEF-style binary descriptors with Hamming matching and Lowe's ratio test, homographies estimated with the DLT and used to warp images, RANSAC for robust fitting with outliers, and stereo block matching, depth from disparity and Lucas-Kanade optical flow, each built from scratch on generated images.",
+   "difficulty": "advanced",
+   "topics": [
+    "Corner Detection",
+    "Feature Descriptors and Matching",
+    "Geometric Transforms and Homographies",
+    "RANSAC and Robust Fitting",
+    "Stereo, Depth and Optical Flow"
+   ],
+   "es": {
+    "title": "Características, geometría y correspondencias",
+    "description": "Cómo los sistemas de visión encuentran el mismo punto en dos imágenes y lo usan para recuperar la geometría: esquinas de Harris a partir del tensor de estructura, descriptores binarios al estilo BRIEF con emparejamiento por distancia de Hamming y la prueba de razón de Lowe, homografías estimadas con DLT y usadas para deformar imágenes, RANSAC para ajustes robustos con valores atípicos, y emparejamiento por bloques en estéreo, profundidad a partir de la disparidad y flujo óptico de Lucas-Kanade, todo construido desde cero sobre imágenes generadas."
+   }
+  },
+  {
+   "id": "cv-deep",
+   "title": "Deep Learning for Vision",
+   "description": "How neural networks took over computer vision, built small enough to run in the page: training a tiny CNN with backpropagation on generated shapes, a forward pass with hand-set filters, receptive fields, VGG and ResNet ideas and data augmentation, object detection with sliding windows, IoU, non-maximum suppression and average precision, semantic and instance segmentation with pixel accuracy, IoU and the U-Net skip idea, and vision transformers with patch tokens and transfer learning from frozen features.",
+   "difficulty": "advanced",
+   "topics": [
+    "CNNs for Image Classification",
+    "Receptive Fields, Architectures and Augmentation",
+    "Object Detection",
+    "Semantic and Instance Segmentation",
+    "Vision Transformers and Transfer Learning"
+   ],
+   "es": {
+    "title": "Aprendizaje profundo para visión",
+    "description": "Cómo las redes neuronales conquistaron la visión por computadora, construidas lo bastante pequeñas para correr en la página: entrenar una CNN diminuta con retropropagación sobre figuras generadas, una pasada hacia adelante con filtros fijados a mano, campos receptivos, las ideas de VGG y ResNet y el aumento de datos, detección de objetos con ventanas deslizantes, IoU, supresión de no máximos y precisión promedio, segmentación semántica y de instancias con exactitud por píxel, IoU y la idea de las conexiones de salto de U-Net, y transformers de visión con parches como tokens y aprendizaje por transferencia desde características congeladas."
+   }
+  },
+  {
+   "id": "cv-applied",
+   "title": "Vision in the Real World",
+   "description": "Putting vision to work and judging it honestly: a traffic counter with background subtraction and an IoU tracker, Haar-feature cascades, landmark alignment and keypoint metrics for faces and pose, multi-object tracking through occlusion with motion prediction, depth maps turned into point clouds with plane fitting and camera calibration, the diffusion idea of adding and removing noise step by step, and evaluation that looks at subgroup error rates and adversarial robustness.",
+   "difficulty": "advanced",
+   "topics": [
+    "Faces, Landmarks and Pose",
+    "Multi-Object Tracking",
+    "3D Vision and Camera Calibration",
+    "Generative Vision and Diffusion",
+    "Ethics, Robustness and Evaluation"
+   ],
+   "es": {
+    "title": "La visión en el mundo real",
+    "description": "Poner la visión a trabajar y juzgarla con honestidad: un contador de tráfico con sustracción de fondo y un seguidor por IoU, cascadas de características de Haar, alineación por puntos de referencia y métricas de puntos clave para rostros y poses, seguimiento de varios objetos a través de oclusiones con predicción de movimiento, mapas de profundidad convertidos en nubes de puntos con ajuste de planos y calibración de cámara, la idea de la difusión de agregar y quitar ruido paso a paso, y una evaluación que mira las tasas de error por subgrupo y la robustez ante perturbaciones adversarias."
    }
   }
  ]
