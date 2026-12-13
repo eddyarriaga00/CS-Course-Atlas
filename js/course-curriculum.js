@@ -549,6 +549,28 @@ window.COURSE_CURRICULUM = {
         "modules": [
           "hcw-software"
         ]
+      },
+      {
+        "id": "hcw-building",
+        "title": {
+          "en": "Building a Computer",
+          "es": "Construir una computadora"
+        },
+        "modules": [
+          "hcw-logic-gates",
+          "hcw-cpu-memory"
+        ]
+      },
+      {
+        "id": "hcw-in-action",
+        "title": {
+          "en": "The System at Work",
+          "es": "El sistema en acción"
+        },
+        "modules": [
+          "hcw-operating-systems",
+          "hcw-networks-internet"
+        ]
       }
     ],
     "cybersecurity": [
@@ -28618,7 +28640,7 @@ window.COURSE_CURRICULUM = {
       ]
     },
     "hcw-binary": {
-      "minutes": 75,
+      "minutes": 90,
       "prerequisites": [
         "python-first-programs"
       ],
@@ -28685,12 +28707,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write the numbers 0 to 15 in 4-bit binary by hand, then check with `format(n, \"04b\")`.",
           "Core: convert 45, 100 and 255 to binary and hex by hand, then 0b101010 and 0x2F to decimal.",
           "Core: write a function `to_binary(n)` that builds the binary string using `% 2` and `// 2`, without `bin()`.",
+          "Core: write `from_hex(text)` that converts a hex string to decimal digit by digit with the lookup string `\"0123456789ABCDEF\"`, without `int(text, 16)`, and test it on \"FF\", \"1000\" and \"BEEF\".",
           "Stretch: write `add_bits(a, b)` that adds two binary strings column by column with a carry, and compare its result to `bin(int(a, 2) + int(b, 2))`."
         ],
         "es": [
           "Calentamiento: escribe a mano los números del 0 al 15 en binario de 4 bits y compruébalos con `format(n, \"04b\")`.",
           "Núcleo: convierte 45, 100 y 255 a binario y hex a mano, y luego 0b101010 y 0x2F a decimal.",
           "Núcleo: escribe una función `to_binary(n)` que construya el texto binario usando `% 2` y `// 2`, sin `bin()`.",
+          "Núcleo: escribe `from_hex(text)` que convierta un texto hexadecimal a decimal dígito por dígito con el texto de búsqueda `\"0123456789ABCDEF\"`, sin `int(text, 16)`, y pruébalo con \"FF\", \"1000\" y \"BEEF\".",
           "Extensión: escribe `add_bits(a, b)` que sume dos textos binarios columna por columna con acarreo, y compara su resultado con `bin(int(a, 2) + int(b, 2))`."
         ]
       },
@@ -28698,12 +28722,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "How many different values can 10 bits represent, and why is a kilobyte often 1024 bytes?",
           "What is 1011 in decimal, and what is 0xA in binary?",
-          "In 8-bit two's complement, why is 11111111 equal to −1?"
+          "In 8-bit two's complement, why is 11111111 equal to −1?",
+          "Why does 200 + 100 give 44 in an 8-bit register, and what happened to the missing value?"
         ],
         "es": [
           "¿Cuántos valores distintos pueden representar 10 bits, y por qué un kilobyte suele ser 1024 bytes?",
           "¿Cuánto es 1011 en decimal, y cuánto es 0xA en binario?",
-          "En complemento a dos de 8 bits, ¿por qué 11111111 es igual a −1?"
+          "En complemento a dos de 8 bits, ¿por qué 11111111 es igual a −1?",
+          "¿Por qué 200 + 100 da 44 en un registro de 8 bits, y qué pasó con el valor que falta?"
         ]
       },
       "definitions": [
@@ -28779,6 +28805,13 @@ window.COURSE_CURRICULUM = {
             "es": "Documentación de Python: funciones bin, hex, int"
           },
           "url": "https://docs.python.org/3/library/functions.html"
+        },
+        {
+          "label": {
+            "en": "Cornell notes: Two's complement, explained step by step",
+            "es": "Notas de Cornell: el complemento a dos, paso a paso"
+          },
+          "url": "https://www.cs.cornell.edu/~tomf/notes/cps104/twoscomp.html"
         }
       ],
       "quiz": [
@@ -28906,11 +28939,86 @@ window.COURSE_CURRICULUM = {
             "en": "6 + 3 = 9, and 9 in binary is 1001. Column by column: 0+1=1, 1+1=0 carry 1, 1+0+1=0 carry 1, 0+0+1=1.",
             "es": "6 + 3 = 9, y 9 en binario es 1001. Columna por columna: 0+1=1, 1+1=0 lleva 1, 1+0+1=0 lleva 1, 0+0+1=1."
           }
+        },
+        {
+          "question": {
+            "en": "What is `0b1100 << 2` (1100 shifted left by two places)?",
+            "es": "¿Cuánto es `0b1100 << 2` (1100 desplazado dos posiciones a la izquierda)?"
+          },
+          "options": {
+            "en": [
+              "3",
+              "24",
+              "48",
+              "1100"
+            ],
+            "es": [
+              "3",
+              "24",
+              "48",
+              "1100"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each shift left doubles the number: 12 → 24 → 48. In binary two zeros are appended: 110000.",
+            "es": "Cada desplazamiento a la izquierda duplica el número: 12 → 24 → 48. En binario se agregan dos ceros: 110000."
+          }
+        },
+        {
+          "question": {
+            "en": "What range does an 8-bit two's complement integer cover?",
+            "es": "¿Qué rango cubre un entero de 8 bits en complemento a dos?"
+          },
+          "options": {
+            "en": [
+              "0 to 255",
+              "−127 to 127",
+              "−128 to 127",
+              "−256 to 255"
+            ],
+            "es": [
+              "0 a 255",
+              "−127 a 127",
+              "−128 a 127",
+              "−256 a 255"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The top bit is worth −128, so the smallest value is 10000000 = −128 and the largest is 01111111 = 127: still 256 values in total.",
+            "es": "El bit superior vale −128, así que el menor valor es 10000000 = −128 y el mayor es 01111111 = 127: siguen siendo 256 valores en total."
+          }
+        },
+        {
+          "question": {
+            "en": "Which hex number equals binary 1010 1111?",
+            "es": "¿Qué número hexadecimal es igual al binario 1010 1111?"
+          },
+          "options": {
+            "en": [
+              "0xAF",
+              "0xFA",
+              "0x9F",
+              "0xA7"
+            ],
+            "es": [
+              "0xAF",
+              "0xFA",
+              "0x9F",
+              "0xA7"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Convert each group of 4 bits: 1010 = A and 1111 = F, so 0xAF (175).",
+            "es": "Convierte cada grupo de 4 bits: 1010 = A y 1111 = F, así que 0xAF (175)."
+          }
         }
       ]
     },
     "hcw-data": {
-      "minutes": 80,
+      "minutes": 95,
       "prerequisites": [
         "hcw-binary"
       ],
@@ -28977,25 +29085,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: print the code point of every letter in your name with `ord`, then rebuild the name from the numbers with `chr`.",
           "Core: show the UTF-8 bytes of \"año\", \"€\" and an emoji, and explain why each has a different number of bytes.",
           "Core: compute the raw size in megabytes of a 1920×1080 color image and of one minute of CD-quality stereo sound.",
-          "Stretch: write `rle_decode` for the run-length encoder in the examples and check that decoding an encoded string gives back the original."
+          "Core: write `to_gray(r, g, b)` that returns `round(0.299*r + 0.587*g + 0.114*b)`, apply it to every pixel of a 2 × 2 image stored as a list of rows, and print the result as a grid of numbers.",
+          "Stretch: write `rle_bytes(data)` that compresses a `bytes` object into (count, value) pairs with counts capped at 255, then measure how much a row of 1,000 pixels with only three colour changes shrinks, and how much a row of random-looking values grows."
         ],
         "es": [
           "Calentamiento: imprime el punto de código de cada letra de tu nombre con `ord`, y luego reconstruye el nombre a partir de los números con `chr`.",
           "Núcleo: muestra los bytes UTF-8 de \"año\", \"€\" y un emoji, y explica por qué cada uno tiene distinta cantidad de bytes.",
           "Núcleo: calcula el tamaño sin comprimir en megabytes de una imagen a color de 1920×1080 y de un minuto de sonido estéreo con calidad de CD.",
-          "Extensión: escribe `rle_decode` para el codificador por longitud de series de los ejemplos y comprueba que decodificar un texto codificado devuelve el original."
+          "Núcleo: escribe `to_gray(r, g, b)` que devuelva `round(0.299*r + 0.587*g + 0.114*b)`, aplícala a cada píxel de una imagen de 2 × 2 guardada como lista de filas e imprime el resultado como una cuadrícula de números.",
+          "Extensión: escribe `rle_bytes(data)` que comprima un objeto `bytes` en parejas (conteo, valor) con conteos de hasta 255, y luego mide cuánto se reduce una fila de 1,000 píxeles con solo tres cambios de color y cuánto crece una fila de valores que parecen aleatorios."
         ]
       },
       "selfCheck": {
         "en": [
           "What is the difference between a character, a code point and a byte?",
           "Why does `0.1 + 0.2` print `0.30000000000000004`?",
-          "Why does run-length encoding make \"aaaaabbb\" smaller but \"abcdef\" bigger?"
+          "Why does run-length encoding make \"aaaaabbb\" smaller but \"abcdef\" bigger?",
+          "A 12-megapixel photo is about 36 MB raw but only 3 MB as a JPEG. Where did the difference go?"
         ],
         "es": [
           "¿Cuál es la diferencia entre un carácter, un punto de código y un byte?",
           "¿Por qué `0.1 + 0.2` imprime `0.30000000000000004`?",
-          "¿Por qué la codificación por longitud de series hace más pequeño \"aaaaabbb\" pero más grande \"abcdef\"?"
+          "¿Por qué la codificación por longitud de series hace más pequeño \"aaaaabbb\" pero más grande \"abcdef\"?",
+          "Una foto de 12 megapíxeles ocupa unos 36 MB sin comprimir pero solo 3 MB como JPEG. ¿A dónde se fue la diferencia?"
         ]
       },
       "definitions": [
@@ -29071,6 +29183,13 @@ window.COURSE_CURRICULUM = {
             "es": "Khan Academy: guardar imágenes y sonido"
           },
           "url": "https://www.khanacademy.org/computing/computers-and-internet/xcae6f4a7ff015e7d:digital-information"
+        },
+        {
+          "label": {
+            "en": "MDN: Image file type and format guide",
+            "es": "MDN: guía de tipos y formatos de imagen"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
         }
       ],
       "quiz": [
@@ -29198,11 +29317,86 @@ window.COURSE_CURRICULUM = {
             "en": "Lossless compression keeps all the information. JPEG and MP3 are lossy: they throw some away for good.",
             "es": "La compresión sin pérdida conserva toda la información. JPEG y MP3 son con pérdida: descartan parte para siempre."
           }
+        },
+        {
+          "question": {
+            "en": "How many bits does one pixel of a typical RGB image use?",
+            "es": "¿Cuántos bits usa un píxel de una imagen RGB típica?"
+          },
+          "options": {
+            "en": [
+              "8",
+              "16",
+              "24",
+              "256"
+            ],
+            "es": [
+              "8",
+              "16",
+              "24",
+              "256"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Three channels (red, green, blue) of one byte each: 3 × 8 = 24 bits, which allows about 16.7 million colors.",
+            "es": "Tres canales (rojo, verde y azul) de un byte cada uno: 3 × 8 = 24 bits, lo que permite unos 16.7 millones de colores."
+          }
+        },
+        {
+          "question": {
+            "en": "About how big is one minute of uncompressed CD audio (44,100 samples per second, 16 bits, stereo)?",
+            "es": "¿Cuánto ocupa aproximadamente un minuto de audio de CD sin comprimir (44,100 muestras por segundo, 16 bits, estéreo)?"
+          },
+          "options": {
+            "en": [
+              "176 KB",
+              "1.4 MB",
+              "10.6 MB",
+              "650 MB"
+            ],
+            "es": [
+              "176 KB",
+              "1.4 MB",
+              "10.6 MB",
+              "650 MB"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "44,100 × 2 bytes × 2 channels × 60 s = 10,584,000 bytes, about 10.6 MB. An MP3 of the same minute is roughly 1 MB.",
+            "es": "44,100 × 2 bytes × 2 canales × 60 s = 10,584,000 bytes, unos 10.6 MB. Un MP3 del mismo minuto ocupa más o menos 1 MB."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is `0.1 + 0.2 == 0.3` False in Python?",
+            "es": "¿Por qué `0.1 + 0.2 == 0.3` da False en Python?"
+          },
+          "options": {
+            "en": [
+              "Python has a bug in addition",
+              "0.1 and 0.2 cannot be stored exactly in binary, so the sum is very slightly off",
+              "Floats are rounded to whole numbers",
+              "== does not work with floats"
+            ],
+            "es": [
+              "Python tiene un error en la suma",
+              "0.1 y 0.2 no se pueden guardar exactamente en binario, así que la suma queda un poquito desviada",
+              "Los float se redondean a enteros",
+              "== no funciona con float"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Like 1/3 in decimal, 0.1 is an endless fraction in binary and gets rounded. Compare floats with `math.isclose` instead.",
+            "es": "Como 1/3 en decimal, 0.1 es una fracción infinita en binario y se redondea. Compara los float con `math.isclose`."
+          }
         }
       ]
     },
     "hcw-hardware": {
-      "minutes": 90,
+      "minutes": 100,
       "prerequisites": [
         "hcw-data"
       ],
@@ -29269,12 +29463,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: print the truth table of NAND (NOT AND), then build NOT, AND and OR using only NAND.",
           "Core: use the full adder from the examples to build a 4-bit subtractor (hint: add the two's complement).",
           "Core: estimate how long 1 billion RAM reads take at 100 ns each, versus cache reads at 1 ns.",
+          "Core: trace the tiny CPU in the main example by hand for its first 8 instructions, writing down A, B and the program counter after each one, then check your table by adding a `print` to the loop.",
           "Stretch: add a `MUL` instruction to the tiny CPU and write a program that computes 5 factorial."
         ],
         "es": [
           "Calentamiento: imprime la tabla de verdad de NAND (NOT AND) y luego construye NOT, AND y OR usando solo NAND.",
           "Núcleo: usa el sumador completo de los ejemplos para construir un restador de 4 bits (pista: suma el complemento a dos).",
           "Núcleo: estima cuánto tardan mil millones de lecturas de RAM a 100 ns cada una, frente a lecturas de caché a 1 ns.",
+          "Núcleo: sigue a mano la CPU diminuta del ejemplo principal durante sus primeras 8 instrucciones, anotando A, B y el contador de programa después de cada una, y luego comprueba tu tabla agregando un `print` al ciclo.",
           "Extensión: agrega una instrucción `MUL` a la CPU pequeña y escribe un programa que calcule 5 factorial."
         ]
       },
@@ -29282,12 +29478,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "What are the outputs of XOR for the four input pairs, and why is XOR the \"sum\" bit of a half adder?",
           "Why do computers need both RAM and a disk?",
-          "What does the program counter hold, and what does a jump instruction change?"
+          "What does the program counter hold, and what does a jump instruction change?",
+          "Why does a 64-bit ripple-carry adder take longer to finish than an 8-bit one?"
         ],
         "es": [
           "¿Cuáles son las salidas de XOR para los cuatro pares de entradas, y por qué XOR es el bit de \"suma\" de un medio sumador?",
           "¿Por qué las computadoras necesitan tanto RAM como disco?",
-          "¿Qué guarda el contador de programa, y qué cambia una instrucción de salto?"
+          "¿Qué guarda el contador de programa, y qué cambia una instrucción de salto?",
+          "¿Por qué un sumador de 64 bits con acarreo en cascada tarda más en terminar que uno de 8 bits?"
         ]
       },
       "definitions": [
@@ -29363,6 +29561,13 @@ window.COURSE_CURRICULUM = {
             "es": "Latencias que todo programador debería conocer"
           },
           "url": "https://gist.github.com/jboner/2841832"
+        },
+        {
+          "label": {
+            "en": "Digital Logic Sim: build circuits from gates (free)",
+            "es": "Digital Logic Sim: construye circuitos con compuertas (gratis)"
+          },
+          "url": "https://sebastian.itch.io/digital-logic-sim"
         }
       ],
       "quiz": [
@@ -29490,11 +29695,86 @@ window.COURSE_CURRICULUM = {
             "en": "Loops are just conditional jumps backwards: \"if not done, go back to instruction 2\".",
             "es": "Los ciclos son solo saltos condicionales hacia atrás: \"si no terminaste, vuelve a la instrucción 2\"."
           }
+        },
+        {
+          "question": {
+            "en": "Which gate outputs 1 only when its two inputs are different?",
+            "es": "¿Qué compuerta da 1 solo cuando sus dos entradas son distintas?"
+          },
+          "options": {
+            "en": [
+              "AND",
+              "OR",
+              "XOR",
+              "NOT"
+            ],
+            "es": [
+              "AND",
+              "OR",
+              "XOR",
+              "NOT"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "XOR (exclusive or) gives 0 for 00 and 11 and 1 for 01 and 10, which is why it is the sum bit of an adder.",
+            "es": "XOR (o exclusivo) da 0 con 00 y 11 y 1 con 01 y 10, por eso es el bit de suma de un sumador."
+          }
+        },
+        {
+          "question": {
+            "en": "Which list goes from fastest to slowest?",
+            "es": "¿Qué lista va de la más rápida a la más lenta?"
+          },
+          "options": {
+            "en": [
+              "RAM, registers, cache, SSD",
+              "Registers, cache, RAM, SSD",
+              "SSD, RAM, cache, registers",
+              "Cache, registers, SSD, RAM"
+            ],
+            "es": [
+              "RAM, registros, caché, SSD",
+              "Registros, caché, RAM, SSD",
+              "SSD, RAM, caché, registros",
+              "Caché, registros, SSD, RAM"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Registers sit inside the CPU, caches next to it, RAM on the motherboard and storage farthest away; speed falls and size grows in that order.",
+            "es": "Los registros están dentro de la CPU, las cachés junto a ella, la RAM en la tarjeta madre y el almacenamiento más lejos; en ese orden baja la velocidad y crece el tamaño."
+          }
+        },
+        {
+          "question": {
+            "en": "A 3 GHz processor's clock ticks how many times per second?",
+            "es": "¿Cuántas veces por segundo hace tic el reloj de un procesador de 3 GHz?"
+          },
+          "options": {
+            "en": [
+              "3 thousand",
+              "3 million",
+              "3 billion",
+              "3 trillion"
+            ],
+            "es": [
+              "3 mil",
+              "3 millones",
+              "3 mil millones",
+              "3 billones"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Giga means a billion (10⁹), so 3 GHz is 3,000,000,000 cycles per second, a third of a nanosecond each.",
+            "es": "Giga significa mil millones (10⁹), así que 3 GHz son 3,000,000,000 de ciclos por segundo, un tercio de nanosegundo cada uno."
+          }
         }
       ]
     },
     "hcw-software": {
-      "minutes": 85,
+      "minutes": 95,
       "prerequisites": [
         "hcw-hardware"
       ],
@@ -29561,12 +29841,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: use `dis.dis` on a function that adds two numbers and on one with an `if`, and find the jump instruction.",
           "Core: write a program that saves a list of tasks to a text file, then reads it back and prints how many bytes the file takes.",
           "Core: write a recursive function, find out how deep it can go before `RecursionError`, and explain why with the stack.",
+          "Core: create a temporary folder with `tempfile.TemporaryDirectory()`, write three small files into it, then list them with `os.listdir` and print each name with its size from `os.path.getsize`.",
           "Stretch: split a message into numbered \"packets\" of 8 characters, shuffle them, and write code that puts them back in order, like TCP does."
         ],
         "es": [
           "Calentamiento: usa `dis.dis` en una función que suma dos números y en una con un `if`, y encuentra la instrucción de salto.",
           "Núcleo: escribe un programa que guarde una lista de tareas en un archivo de texto, luego la lea e imprima cuántos bytes ocupa el archivo.",
           "Núcleo: escribe una función recursiva, averigua qué tan profundo puede ir antes de `RecursionError` y explica por qué con la pila.",
+          "Núcleo: crea una carpeta temporal con `tempfile.TemporaryDirectory()`, escribe tres archivos pequeños en ella, luego lístalos con `os.listdir` e imprime cada nombre con su tamaño obtenido con `os.path.getsize`.",
           "Extensión: divide un mensaje en \"paquetes\" numerados de 8 caracteres, desordénalos y escribe código que los vuelva a ordenar, como hace TCP."
         ]
       },
@@ -29574,12 +29856,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why does a C program need to be recompiled for a different kind of CPU, while a Python script usually does not?",
           "What is a system call, and name two things a program needs the OS for?",
-          "What happens, step by step, between typing a web address and seeing the page?"
+          "What happens, step by step, between typing a web address and seeing the page?",
+          "In one sentence each: what lives on the stack, and what lives on the heap?"
         ],
         "es": [
           "¿Por qué un programa en C necesita recompilarse para otro tipo de CPU, mientras que un script de Python normalmente no?",
           "¿Qué es una llamada al sistema, y nombra dos cosas para las que un programa necesita al SO?",
-          "¿Qué pasa, paso a paso, entre escribir una dirección web y ver la página?"
+          "¿Qué pasa, paso a paso, entre escribir una dirección web y ver la página?",
+          "En una oración cada una: ¿qué vive en la pila y qué vive en el heap?"
         ]
       },
       "definitions": [
@@ -29655,6 +29939,13 @@ window.COURSE_CURRICULUM = {
             "es": "MDN: cómo funciona la web"
           },
           "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+        },
+        {
+          "label": {
+            "en": "Crafting Interpreters (free book): how languages are run",
+            "es": "Crafting Interpreters (libro gratuito): cómo se ejecutan los lenguajes"
+          },
+          "url": "https://craftinginterpreters.com/"
         }
       ],
       "quiz": [
@@ -29781,6 +30072,1603 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "TCP numbers every packet, reorders them on arrival and asks again for any that were lost.",
             "es": "TCP numera cada paquete, los reordena al llegar y vuelve a pedir los que se perdieron."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these needs a system call?",
+            "es": "¿Cuál de estas cosas necesita una llamada al sistema?"
+          },
+          "options": {
+            "en": [
+              "Adding two numbers in a register",
+              "Opening a file",
+              "Comparing two strings in memory",
+              "Calling a function you wrote"
+            ],
+            "es": [
+              "Sumar dos números en un registro",
+              "Abrir un archivo",
+              "Comparar dos textos en memoria",
+              "Llamar una función que escribiste"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Files live on devices the OS controls, so `open` asks the kernel. Arithmetic, comparisons and your own function calls run directly on the CPU.",
+            "es": "Los archivos viven en dispositivos que controla el SO, así que `open` le pide al kernel. La aritmética, las comparaciones y tus propias llamadas a funciones corren directamente en la CPU."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `dis.dis(f)` show you?",
+            "es": "¿Qué te muestra `dis.dis(f)`?"
+          },
+          "options": {
+            "en": [
+              "The machine code of the CPU",
+              "The Python bytecode instructions the interpreter runs for f",
+              "The source code of f with colors",
+              "How long f takes to run"
+            ],
+            "es": [
+              "El código máquina de la CPU",
+              "Las instrucciones de bytecode de Python que el intérprete ejecuta para f",
+              "El código fuente de f con colores",
+              "Cuánto tarda f en ejecutarse"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Python compiles your function to bytecode such as LOAD_FAST and BINARY_OP; `dis` lists those instructions.",
+            "es": "Python compila tu función a bytecode como LOAD_FAST y BINARY_OP; `dis` lista esas instrucciones."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does deep recursion end with `RecursionError`?",
+            "es": "¿Por qué una recursión muy profunda termina con `RecursionError`?"
+          },
+          "options": {
+            "en": [
+              "The heap is full of strings",
+              "Every active call needs a frame on the stack, and Python limits how many there can be",
+              "The disk runs out of space",
+              "The CPU overheats"
+            ],
+            "es": [
+              "El heap está lleno de textos",
+              "Cada llamada activa necesita un marco en la pila, y Python limita cuántos puede haber",
+              "El disco se queda sin espacio",
+              "La CPU se sobrecalienta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Frames pile up until calls return. Python stops at a limit (1,000 by default) instead of letting the stack overflow.",
+            "es": "Los marcos se apilan hasta que las llamadas regresan. Python se detiene en un límite (1,000 por defecto) en lugar de dejar que la pila se desborde."
+          }
+        }
+      ]
+    },
+    "hcw-logic-gates": {
+      "minutes": 100,
+      "prerequisites": [
+        "hcw-hardware"
+      ],
+      "whyItMatters": {
+        "en": "In Inside the Machine you met AND, OR, XOR and a ripple-carry adder. This module answers the next questions a computer-organization course asks: how do you design a circuit for any rule you can state in words, why can a chip factory get away with making just one kind of gate, how does a processor choose which result to keep, how does the same adder also subtract and compare, and what exactly is the ALU that sits at the center of every CPU? By the end you will have built an 8-bit ALU entirely from NAND gates, counted every gate it uses, and seen the Z, N and C flags that `if` statements and loops depend on. This is the bridge between \"a gate is a switch\" and \"a CPU runs my program\".",
+        "es": "En Dentro de la máquina conociste AND, OR, XOR y un sumador con acarreo en cascada. Este módulo responde las siguientes preguntas de un curso de organización de computadoras: cómo diseñar un circuito para cualquier regla que puedas decir con palabras, por qué una fábrica de chips puede hacer un solo tipo de compuerta, cómo elige un procesador qué resultado conservar, cómo el mismo sumador también resta y compara, y qué es exactamente la ALU que está en el centro de toda CPU. Al final habrás construido una ALU de 8 bits solo con compuertas NAND, contado cada compuerta que usa y visto las banderas Z, N y C de las que dependen los `if` y los ciclos. Es el puente entre \"una compuerta es un interruptor\" y \"una CPU ejecuta mi programa\"."
+      },
+      "objectives": {
+        "en": [
+          "Turn a rule stated in words into a Boolean expression and its truth table, and check two circuits for equivalence.",
+          "Apply De Morgan's laws and explain why NAND (or NOR) alone can build every circuit.",
+          "Use multiplexers to choose between signals and decoders to select one of several outputs.",
+          "Subtract and compare numbers with an adder by using two's complement and reading the flags.",
+          "Describe an ALU: opcode in, result and Z/N/C flags out, all operations computed in parallel."
+        ],
+        "es": [
+          "Convertir una regla dicha con palabras en una expresión booleana y su tabla de verdad, y comprobar si dos circuitos son equivalentes.",
+          "Aplicar las leyes de De Morgan y explicar por qué NAND (o NOR) por sí sola puede construir cualquier circuito.",
+          "Usar multiplexores para elegir entre señales y decodificadores para seleccionar una de varias salidas.",
+          "Restar y comparar números con un sumador usando complemento a dos y leyendo las banderas.",
+          "Describir una ALU: entra un código de operación, salen el resultado y las banderas Z/N/C, con todas las operaciones calculadas en paralelo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Gates, truth tables and the full adder (Inside the Machine)",
+          "Two's complement and binary addition (Bits, Bytes and Number Systems)",
+          "Python functions, loops and the bit operators `&`, `|`, `^`, `<<`, `>>`"
+        ],
+        "es": [
+          "Compuertas, tablas de verdad y el sumador completo (Dentro de la máquina)",
+          "Complemento a dos y suma binaria (Bits, bytes y sistemas numéricos)",
+          "Funciones, ciclos y los operadores de bits `&`, `|`, `^`, `<<`, `>>` de Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Any rule about bits is a truth table, and any truth table can be built from gates; two circuits are the same if their tables match.",
+          "De Morgan: NOT(a AND b) = NOT a OR NOT b. It is why NAND alone can make NOT, AND, OR and therefore everything.",
+          "A multiplexer is a switch made of gates: select bits choose which input reaches the output. A decoder turns a number into one active line.",
+          "Subtraction is addition of the two's complement (flip the bits, carry in 1), and comparing is subtracting and looking at the Zero and Carry flags.",
+          "An ALU computes every operation at once and a multiplexer keeps the one the opcode asks for; its flags feed the CPU's jumps."
+        ],
+        "es": [
+          "Cualquier regla sobre bits es una tabla de verdad, y cualquier tabla de verdad se puede construir con compuertas; dos circuitos son iguales si sus tablas coinciden.",
+          "De Morgan: NOT(a AND b) = NOT a OR NOT b. Por eso NAND sola puede formar NOT, AND, OR y, por lo tanto, todo.",
+          "Un multiplexor es un interruptor hecho de compuertas: los bits de selección eligen qué entrada llega a la salida. Un decodificador convierte un número en una sola línea activa.",
+          "Restar es sumar el complemento a dos (invertir los bits y meter un acarreo de 1), y comparar es restar y mirar las banderas de cero y de acarreo.",
+          "Una ALU calcula todas las operaciones a la vez y un multiplexor se queda con la que pide el código de operación; sus banderas alimentan los saltos de la CPU."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Negating each part but forgetting to swap AND and OR: NOT(a AND b) is NOT a OR NOT b, not NOT a AND NOT b.",
+          "Thinking a multiplexer only computes the chosen input: in hardware every input is computed all the time; the mux just decides which one gets through.",
+          "Reading the carry flag after subtraction the wrong way round: on most simple CPUs carry 1 means no borrow (x ≥ y) and carry 0 means x < y.",
+          "Mixing unsigned and signed views of the same bits: 11111110 is 254 or −2, and overflow means different things for each."
+        ],
+        "es": [
+          "Negar cada parte pero olvidar cambiar AND por OR: NOT(a AND b) es NOT a OR NOT b, no NOT a AND NOT b.",
+          "Pensar que un multiplexor solo calcula la entrada elegida: en hardware todas las entradas se calculan siempre; el mux solo decide cuál pasa.",
+          "Leer al revés la bandera de acarreo después de restar: en la mayoría de las CPU sencillas acarreo 1 significa que no hubo préstamo (x ≥ y) y acarreo 0 significa x < y.",
+          "Mezclar la vista sin signo y con signo de los mismos bits: 11111110 es 254 o −2, y el desbordamiento significa cosas distintas en cada caso."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write the truth table of \"the light is on if exactly one of the two switches is up\" and name the gate.",
+          "Core: build NOR from NAND gates only and count how many you need; then build NOT and OR from NOR only.",
+          "Core: write `mux8(inputs, s2, s1, s0)` from 2-to-1 muxes and use it as a lookup table for the majority function of three bits.",
+          "Core: extend the adder-subtractor example with a signed overflow flag V (inputs have the same sign, the result has the other) and test 100 + 50 and −100 − 50.",
+          "Stretch: add XOR and \"pass B through\" to the NAND-only ALU in the main example, using a third select bit, and check the NAND count is still the same for every operation."
+        ],
+        "es": [
+          "Calentamiento: escribe la tabla de verdad de \"la luz está encendida si exactamente uno de los dos interruptores está arriba\" y di qué compuerta es.",
+          "Núcleo: construye NOR solo con compuertas NAND y cuenta cuántas necesitas; luego construye NOT y OR solo con NOR.",
+          "Núcleo: escribe `mux8(inputs, s2, s1, s0)` con multiplexores 2 a 1 y úsalo como tabla de búsqueda para la función de mayoría de tres bits.",
+          "Núcleo: amplía el ejemplo del sumador-restador con una bandera de desbordamiento con signo V (las entradas tienen el mismo signo y el resultado el contrario) y prueba 100 + 50 y −100 − 50.",
+          "Extensión: agrega XOR y \"dejar pasar B\" a la ALU hecha solo con NAND del ejemplo principal, usando un tercer bit de selección, y comprueba que el número de NAND sigue siendo el mismo para cada operación."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Use De Morgan's law to rewrite NOT(a OR b) without an OR, and check it with one row of the truth table.",
+          "Why is NAND called a universal gate? Show how to make NOT from it.",
+          "A 4-to-1 multiplexer has data inputs 0, 1, 1, 1. Which familiar gate does it act as, if the two select bits are the inputs?",
+          "To compute 9 − 12 the adder-subtractor adds what to 9? What result and carry come out, and what does the carry tell you?"
+        ],
+        "es": [
+          "Usa la ley de De Morgan para reescribir NOT(a OR b) sin un OR, y compruébalo con una fila de la tabla de verdad.",
+          "¿Por qué se dice que NAND es una compuerta universal? Muestra cómo obtener NOT con ella.",
+          "Un multiplexor de 4 a 1 tiene entradas de datos 0, 1, 1, 1. ¿Como qué compuerta conocida se comporta si los dos bits de selección son las entradas?",
+          "Para calcular 9 − 12, ¿qué le suma a 9 el sumador-restador? ¿Qué resultado y qué acarreo salen, y qué te dice el acarreo?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Boolean Logic",
+            "es": "Lógica booleana"
+          },
+          "definition": {
+            "en": "The algebra of true/false values (1/0) with the operations AND, OR and NOT, named after George Boole. Every expression has a truth table, laws such as De Morgan's let you rewrite expressions, and two expressions are equivalent when their tables are identical.",
+            "es": "El álgebra de los valores verdadero/falso (1/0) con las operaciones AND, OR y NOT, llamada así por George Boole. Toda expresión tiene una tabla de verdad, leyes como las de De Morgan permiten reescribir expresiones, y dos expresiones son equivalentes cuando sus tablas son idénticas."
+          }
+        },
+        {
+          "term": {
+            "en": "NAND: The Universal Gate",
+            "es": "NAND: la compuerta universal"
+          },
+          "definition": {
+            "en": "NAND outputs 0 only when both inputs are 1. NOT, AND, OR, XOR and every other function can be built from NAND alone (NOR has the same property), so a whole processor can be made from copies of one cheap gate.",
+            "es": "NAND da 0 solo cuando ambas entradas son 1. NOT, AND, OR, XOR y cualquier otra función se pueden construir solo con NAND (NOR tiene la misma propiedad), así que un procesador entero se puede hacer con copias de una sola compuerta barata."
+          }
+        },
+        {
+          "term": {
+            "en": "Multiplexers and Decoders",
+            "es": "Multiplexores y decodificadores"
+          },
+          "definition": {
+            "en": "A multiplexer (mux) passes one of several inputs to its output, chosen by select bits: 2ⁿ inputs need n select bits. A decoder does the reverse job: it turns an n-bit number into 2ⁿ lines with exactly one set to 1, used to pick a register or a memory row.",
+            "es": "Un multiplexor (mux) deja pasar a su salida una de varias entradas, elegida por bits de selección: 2ⁿ entradas necesitan n bits de selección. Un decodificador hace el trabajo inverso: convierte un número de n bits en 2ⁿ líneas con exactamente una en 1, y se usa para elegir un registro o una fila de memoria."
+          }
+        },
+        {
+          "term": {
+            "en": "Subtracting and Comparing",
+            "es": "Restar y comparar"
+          },
+          "definition": {
+            "en": "x − y is computed as x + (NOT y) + 1, the two's complement, so one adder plus a row of XOR gates handles both. Comparing is a subtraction whose result is thrown away: the Zero flag says equal, and the Carry flag (no borrow) says x ≥ y for unsigned numbers.",
+            "es": "x − y se calcula como x + (NOT y) + 1, el complemento a dos, así que un solo sumador más una fila de compuertas XOR sirve para ambas cosas. Comparar es una resta cuyo resultado se descarta: la bandera de cero dice si son iguales, y la de acarreo (sin préstamo) dice si x ≥ y en números sin signo."
+          }
+        },
+        {
+          "term": {
+            "en": "Building an ALU",
+            "es": "Construir una ALU"
+          },
+          "definition": {
+            "en": "The arithmetic logic unit is the circuit that does a CPU's math and logic. It takes two operands and an opcode, computes every operation in parallel, uses multiplexers to output the chosen result, and sets flags: Z (result is zero), N (negative, the top bit) and C (carry out).",
+            "es": "La unidad aritmético-lógica es el circuito que hace las cuentas y la lógica de una CPU. Recibe dos operandos y un código de operación, calcula todas las operaciones en paralelo, usa multiplexores para entregar el resultado elegido y fija banderas: Z (el resultado es cero), N (negativo, el bit superior) y C (acarreo de salida)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "NandGame: build a computer from NAND gates",
+            "es": "NandGame: construye una computadora con compuertas NAND"
+          },
+          "url": "https://nandgame.com/"
+        },
+        {
+          "label": {
+            "en": "Nand2Tetris: projects 1–2 (gates and the ALU)",
+            "es": "Nand2Tetris: proyectos 1–2 (compuertas y la ALU)"
+          },
+          "url": "https://www.nand2tetris.org/course"
+        },
+        {
+          "label": {
+            "en": "CircuitVerse: free online circuit simulator",
+            "es": "CircuitVerse: simulador de circuitos gratuito en línea"
+          },
+          "url": "https://circuitverse.org/simulator"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which expression is equal to NOT(a AND b)?",
+            "es": "¿Qué expresión es igual a NOT(a AND b)?"
+          },
+          "options": {
+            "en": [
+              "NOT a AND NOT b",
+              "NOT a OR NOT b",
+              "a OR b",
+              "NOT(a OR b)"
+            ],
+            "es": [
+              "NOT a AND NOT b",
+              "NOT a OR NOT b",
+              "a OR b",
+              "NOT(a OR b)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "De Morgan's law: negate each input and swap AND for OR. NOT a AND NOT b is the common mistake (it equals NOT(a OR b)).",
+            "es": "Ley de De Morgan: niega cada entrada y cambia AND por OR. NOT a AND NOT b es el error típico (es igual a NOT(a OR b))."
+          }
+        },
+        {
+          "question": {
+            "en": "How many rows does the truth table of a 3-input circuit have?",
+            "es": "¿Cuántas filas tiene la tabla de verdad de un circuito de 3 entradas?"
+          },
+          "options": {
+            "en": [
+              "3",
+              "6",
+              "8",
+              "9"
+            ],
+            "es": [
+              "3",
+              "6",
+              "8",
+              "9"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each input is 0 or 1, so there are 2 × 2 × 2 = 2³ = 8 combinations.",
+            "es": "Cada entrada es 0 o 1, así que hay 2 × 2 × 2 = 2³ = 8 combinaciones."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is NAND called a universal gate?",
+            "es": "¿Por qué se dice que NAND es una compuerta universal?"
+          },
+          "options": {
+            "en": [
+              "It is the fastest gate",
+              "Every other gate and circuit can be built from NAND alone",
+              "It works with any voltage",
+              "It has three inputs"
+            ],
+            "es": [
+              "Es la compuerta más rápida",
+              "Cualquier otra compuerta y circuito se puede construir solo con NAND",
+              "Funciona con cualquier voltaje",
+              "Tiene tres entradas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "NOT a = NAND(a, a), AND = NOT(NAND), OR = NAND(NOT a, NOT b), and from those you can build anything.",
+            "es": "NOT a = NAND(a, a), AND = NOT(NAND), OR = NAND(NOT a, NOT b), y con ellas puedes construir cualquier cosa."
+          }
+        },
+        {
+          "question": {
+            "en": "A 2-to-1 multiplexer has a = 1, b = 0 and select s = 1. What is the output?",
+            "es": "Un multiplexor de 2 a 1 tiene a = 1, b = 0 y selección s = 1. ¿Cuál es la salida?"
+          },
+          "options": {
+            "en": [
+              "1, it always outputs a",
+              "0, s = 1 picks b",
+              "1, because a OR b is 1",
+              "It depends on the clock"
+            ],
+            "es": [
+              "1, siempre entrega a",
+              "0, s = 1 elige b",
+              "1, porque a OR b es 1",
+              "Depende del reloj"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The select bit chooses the input: s = 0 passes a, s = 1 passes b, and b is 0.",
+            "es": "El bit de selección elige la entrada: s = 0 deja pasar a, s = 1 deja pasar b, y b es 0."
+          }
+        },
+        {
+          "question": {
+            "en": "How many select bits does an 8-to-1 multiplexer need?",
+            "es": "¿Cuántos bits de selección necesita un multiplexor de 8 a 1?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "3",
+              "4",
+              "8"
+            ],
+            "es": [
+              "1",
+              "3",
+              "4",
+              "8"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "3 bits can name 2³ = 8 different inputs (000 to 111).",
+            "es": "3 bits pueden nombrar 2³ = 8 entradas distintas (de 000 a 111)."
+          }
+        },
+        {
+          "question": {
+            "en": "How does an adder-subtractor compute x − y?",
+            "es": "¿Cómo calcula x − y un sumador-restador?"
+          },
+          "options": {
+            "en": [
+              "It has a separate subtraction circuit",
+              "It adds x to NOT y with a carry-in of 1",
+              "It shifts y to the right",
+              "It adds y and then flips the result"
+            ],
+            "es": [
+              "Tiene un circuito de resta aparte",
+              "Suma x con NOT y, con un acarreo de entrada de 1",
+              "Desplaza y a la derecha",
+              "Suma y y luego invierte el resultado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "NOT y + 1 is the two's complement −y, so x + (NOT y) + 1 = x − y. XOR gates flip y when the subtract signal is 1.",
+            "es": "NOT y + 1 es el complemento a dos −y, así que x + (NOT y) + 1 = x − y. Las compuertas XOR invierten y cuando la señal de resta es 1."
+          }
+        },
+        {
+          "question": {
+            "en": "A CPU computes 12 − 12 to compare two values. Which flag tells it they were equal?",
+            "es": "Una CPU calcula 12 − 12 para comparar dos valores. ¿Qué bandera le dice que eran iguales?"
+          },
+          "options": {
+            "en": [
+              "N (negative)",
+              "C (carry)",
+              "Z (zero)",
+              "None, it must store the result"
+            ],
+            "es": [
+              "N (negativo)",
+              "C (acarreo)",
+              "Z (cero)",
+              "Ninguna, debe guardar el resultado"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The result is 0, so the Zero flag is set. A \"jump if zero\" instruction then acts as \"jump if equal\".",
+            "es": "El resultado es 0, así que se enciende la bandera de cero. Una instrucción \"saltar si es cero\" funciona entonces como \"saltar si son iguales\"."
+          }
+        },
+        {
+          "question": {
+            "en": "In the NAND-only ALU, why does every operation use the same number of gates?",
+            "es": "En la ALU hecha solo con NAND, ¿por qué todas las operaciones usan el mismo número de compuertas?"
+          },
+          "options": {
+            "en": [
+              "Python counts them wrong",
+              "All operations are computed in parallel and multiplexers pick one result",
+              "Only the chosen operation runs",
+              "Each operation is equally complicated by chance"
+            ],
+            "es": [
+              "Python las cuenta mal",
+              "Todas las operaciones se calculan en paralelo y los multiplexores eligen un resultado",
+              "Solo se ejecuta la operación elegida",
+              "Cada operación es igual de complicada por casualidad"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A circuit is wired once and every gate works all the time. The opcode only steers the multiplexers that choose which result reaches the output.",
+            "es": "Un circuito se cablea una vez y todas sus compuertas trabajan siempre. El código de operación solo dirige los multiplexores que eligen qué resultado llega a la salida."
+          }
+        }
+      ]
+    },
+    "hcw-cpu-memory": {
+      "minutes": 110,
+      "prerequisites": [
+        "hcw-logic-gates"
+      ],
+      "whyItMatters": {
+        "en": "The ALU from the last module can calculate, but it forgets everything the moment its inputs change. A computer also needs memory, a way to store a program, and something to step through it. This module builds those pieces: a latch that remembers one bit through feedback, registers that update on a clock tick, instructions that are just bytes, and a complete stored-program computer in the style of Ben Eater's 8-bit breadboard machine. Then it tackles the question every programmer eventually meets: why does the same amount of work run ten times slower when data is read in a different order? The answers, caches, locality, pipelines and multiple cores, explain real performance and prepare you for Computer Architecture and Assembly.",
+        "es": "La ALU del módulo anterior sabe calcular, pero olvida todo en cuanto cambian sus entradas. Una computadora también necesita memoria, una forma de guardar un programa y algo que lo recorra paso a paso. Este módulo construye esas piezas: un latch que recuerda un bit gracias a la retroalimentación, registros que se actualizan con cada tic del reloj, instrucciones que no son más que bytes y una computadora de programa almacenado completa al estilo de la máquina de 8 bits en protoboard de Ben Eater. Después aborda la pregunta que todo programador encuentra tarde o temprano: ¿por qué la misma cantidad de trabajo corre diez veces más lento cuando los datos se leen en otro orden? Las respuestas, cachés, localidad, pipelines y varios núcleos, explican el rendimiento real y te preparan para Arquitectura de computadoras y Ensamblador."
+      },
+      "objectives": {
+        "en": [
+          "Explain how feedback lets a latch remember a bit and how a clock makes a register update at one moment.",
+          "Encode and decode instructions as bytes with an opcode and an operand.",
+          "Trace a stored-program computer as it fetches, decodes and executes a loop held in the same memory as its data.",
+          "Simulate a direct-mapped cache and explain hits, misses, spatial and temporal locality.",
+          "Estimate the speedup from pipelining and from multiple cores, including the limit Amdahl's law sets."
+        ],
+        "es": [
+          "Explicar cómo la retroalimentación permite que un latch recuerde un bit y cómo un reloj hace que un registro se actualice en un momento preciso.",
+          "Codificar y decodificar instrucciones como bytes con un código de operación y un operando.",
+          "Seguir una computadora de programa almacenado mientras busca, decodifica y ejecuta un ciclo guardado en la misma memoria que sus datos.",
+          "Simular una caché de mapeo directo y explicar los aciertos, los fallos y la localidad espacial y temporal.",
+          "Estimar la aceleración que dan el pipeline y los varios núcleos, incluido el límite que fija la ley de Amdahl."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Gates, multiplexers and the ALU (Logic Gates to an ALU)",
+          "The fetch-decode-execute idea and the memory hierarchy (Inside the Machine)",
+          "Python classes, dictionaries and while loops"
+        ],
+        "es": [
+          "Compuertas, multiplexores y la ALU (De las compuertas lógicas a una ALU)",
+          "La idea de buscar-decodificar-ejecutar y la jerarquía de memoria (Dentro de la máquina)",
+          "Clases, diccionarios y ciclos while de Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Memory comes from feedback: two gates feeding each other hold a bit, and a clock decides the single instant a register copies its input.",
+          "An instruction is a number: some bits say what to do (opcode), the rest say what to do it to (operand). The same byte can be code, a number or a letter.",
+          "In a stored-program computer the program sits in memory next to its data, and the CPU just repeats fetch, decode, execute, guided by the program counter.",
+          "Caches keep recently used blocks close to the CPU; programs that reuse data (temporal locality) and read neighbours (spatial locality) run much faster.",
+          "Pipelines overlap the steps of many instructions and cores run work side by side, but the part that cannot be split limits the total speedup (Amdahl's law)."
+        ],
+        "es": [
+          "La memoria nace de la retroalimentación: dos compuertas que se alimentan entre sí guardan un bit, y un reloj decide el instante exacto en que un registro copia su entrada.",
+          "Una instrucción es un número: algunos bits dicen qué hacer (código de operación) y el resto dice sobre qué hacerlo (operando). El mismo byte puede ser código, un número o una letra.",
+          "En una computadora de programa almacenado el programa está en la memoria junto a sus datos, y la CPU solo repite buscar, decodificar y ejecutar, guiada por el contador de programa.",
+          "Las cachés mantienen cerca de la CPU los bloques usados recientemente; los programas que reutilizan datos (localidad temporal) y leen vecinos (localidad espacial) corren mucho más rápido.",
+          "Los pipelines solapan los pasos de muchas instrucciones y los núcleos ejecutan trabajo en paralelo, pero la parte que no se puede dividir limita la aceleración total (ley de Amdahl)."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Thinking registers and RAM are different kinds of thing: both are built from the same storage idea; registers are just few, inside the CPU and very fast.",
+          "Forgetting that the program counter moves on before the instruction runs, so a jump overwrites a PC that already points at the next instruction.",
+          "Judging speed by counting operations only: two loops with the same number of reads can differ hugely in cache misses.",
+          "Expecting 8 cores to make everything 8 times faster: serial parts, waiting for memory and coordination all eat into the gain."
+        ],
+        "es": [
+          "Pensar que los registros y la RAM son cosas de distinto tipo: ambos se construyen con la misma idea de almacenamiento; los registros solo son pocos, están dentro de la CPU y son muy rápidos.",
+          "Olvidar que el contador de programa avanza antes de que se ejecute la instrucción, así que un salto sobrescribe un PC que ya apunta a la siguiente instrucción.",
+          "Juzgar la velocidad solo contando operaciones: dos ciclos con el mismo número de lecturas pueden diferir muchísimo en fallos de caché.",
+          "Esperar que 8 núcleos hagan todo 8 veces más rápido: las partes secuenciales, la espera de memoria y la coordinación se comen parte de la ganancia."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: hand-assemble `LDA 9`, `SUB 10`, `OUT` and `HLT` into hex bytes using the opcode table, then check with the encoder example.",
+          "Core: write a program for the stored-program computer that counts down from 5 to 1, printing each number with `OUT`.",
+          "Core: add an 8-byte RAM to the latch example: eight 4-bit registers plus a 3-to-8 decoder that chooses which one a write goes to.",
+          "Core: in the cache example, change the grid walk to read every other column and predict the hit rate before running it.",
+          "Stretch: give the cache two \"ways\" per line (each line holds two blocks and evicts the least recently used one) and rerun the ping-pong test between addresses 0 and 16."
+        ],
+        "es": [
+          "Calentamiento: ensambla a mano `LDA 9`, `SUB 10`, `OUT` y `HLT` en bytes hexadecimales usando la tabla de códigos de operación, y compruébalo con el ejemplo del codificador.",
+          "Núcleo: escribe un programa para la computadora de programa almacenado que cuente hacia atrás de 5 a 1, imprimiendo cada número con `OUT`.",
+          "Núcleo: agrega una RAM de 8 bytes al ejemplo del latch: ocho registros de 4 bits más un decodificador de 3 a 8 que elige a cuál va una escritura.",
+          "Núcleo: en el ejemplo de la caché, cambia el recorrido de la cuadrícula para leer una columna sí y otra no, y predice la tasa de aciertos antes de ejecutarlo.",
+          "Extensión: dale a la caché dos \"vías\" por línea (cada línea guarda dos bloques y desaloja el que se usó hace más tiempo) y repite la prueba del ping-pong entre las direcciones 0 y 16."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "An SR latch has S = 0 and R = 0. What does it output, and why is that the whole point of a latch?",
+          "Decode the byte 0x3C with this module's instruction set. Could the same byte also be data?",
+          "Why does reading a grid row by row hit the cache far more often than reading it column by column?",
+          "A program spends 75% of its time in work that can be split across cores. What is the best speedup with 4 cores, and with infinitely many?"
+        ],
+        "es": [
+          "Un latch SR tiene S = 0 y R = 0. ¿Qué entrega, y por qué eso es justamente el objetivo de un latch?",
+          "Decodifica el byte 0x3C con el conjunto de instrucciones de este módulo. ¿Ese mismo byte podría ser un dato?",
+          "¿Por qué leer una cuadrícula fila por fila acierta en la caché mucho más que leerla columna por columna?",
+          "Un programa pasa el 75% de su tiempo en trabajo que se puede repartir entre núcleos. ¿Cuál es la mejor aceleración con 4 núcleos, y con infinitos?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Remembering a Bit",
+            "es": "Recordar un bit"
+          },
+          "definition": {
+            "en": "A latch stores one bit using feedback: two NOR (or NAND) gates whose outputs feed each other's inputs keep their state until told to change. A flip-flop or clocked register copies its input only at a clock edge, so every part of the CPU updates in step.",
+            "es": "Un latch guarda un bit usando retroalimentación: dos compuertas NOR (o NAND) cuyas salidas alimentan las entradas de la otra mantienen su estado hasta que se les ordena cambiar. Un flip-flop o registro con reloj copia su entrada solo en un flanco del reloj, para que todas las partes de la CPU se actualicen al mismo paso."
+          }
+        },
+        {
+          "term": {
+            "en": "Instructions as Numbers",
+            "es": "Instrucciones como números"
+          },
+          "definition": {
+            "en": "Machine code is instructions encoded in binary. An instruction set defines the format, for example 4 bits of opcode (what to do) and 4 bits of operand (an address or value). An assembler turns text like `ADD 13` into bytes; a disassembler turns bytes back into text.",
+            "es": "El código máquina son instrucciones codificadas en binario. Un conjunto de instrucciones define el formato, por ejemplo 4 bits de código de operación (qué hacer) y 4 bits de operando (una dirección o un valor). Un ensamblador convierte texto como `ADD 13` en bytes; un desensamblador convierte los bytes de nuevo en texto."
+          }
+        },
+        {
+          "term": {
+            "en": "A Stored-Program Computer",
+            "es": "Una computadora de programa almacenado"
+          },
+          "definition": {
+            "en": "The von Neumann design: instructions and data live in the same memory, and the CPU repeatedly fetches the instruction at the program counter, decodes it and executes it. Because programs are data, they can be loaded, copied and even generated by other programs.",
+            "es": "El diseño de von Neumann: las instrucciones y los datos viven en la misma memoria, y la CPU busca una y otra vez la instrucción que señala el contador de programa, la decodifica y la ejecuta. Como los programas son datos, se pueden cargar, copiar e incluso generar con otros programas."
+          }
+        },
+        {
+          "term": {
+            "en": "Caches and Locality",
+            "es": "Cachés y localidad"
+          },
+          "definition": {
+            "en": "A cache is a small, fast memory that keeps copies of recently used blocks of RAM. A hit is served in about a nanosecond, a miss costs a trip to RAM (about 100 ns). Caches work because programs reuse data soon (temporal locality) and use data stored next to it (spatial locality).",
+            "es": "Una caché es una memoria pequeña y rápida que guarda copias de bloques de RAM usados recientemente. Un acierto se atiende en cerca de un nanosegundo y un fallo cuesta un viaje a la RAM (unos 100 ns). Las cachés funcionan porque los programas reutilizan datos pronto (localidad temporal) y usan datos guardados junto a ellos (localidad espacial)."
+          }
+        },
+        {
+          "term": {
+            "en": "Pipelines and Multiple Cores",
+            "es": "Pipelines y varios núcleos"
+          },
+          "definition": {
+            "en": "A pipeline splits each instruction into stages (fetch, decode, execute, write back) and overlaps them, finishing about one instruction per cycle; wrong branch guesses flush the pipeline. Multiple cores run separate instruction streams at once, limited by Amdahl's law: speedup = 1 / (serial part + parallel part / cores).",
+            "es": "Un pipeline divide cada instrucción en etapas (buscar, decodificar, ejecutar, escribir) y las solapa, terminando cerca de una instrucción por ciclo; las predicciones de salto equivocadas vacían el pipeline. Varios núcleos ejecutan flujos de instrucciones distintos a la vez, con el límite de la ley de Amdahl: aceleración = 1 / (parte secuencial + parte paralela / núcleos)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Ben Eater: Build an 8-bit computer from scratch",
+            "es": "Ben Eater: construye una computadora de 8 bits desde cero"
+          },
+          "url": "https://eater.net/8bit"
+        },
+        {
+          "label": {
+            "en": "Nand2Tetris: projects 3–5 (memory, machine language, the CPU)",
+            "es": "Nand2Tetris: proyectos 3–5 (memoria, lenguaje máquina, la CPU)"
+          },
+          "url": "https://www.nand2tetris.org/course"
+        },
+        {
+          "label": {
+            "en": "Latency numbers every programmer should know",
+            "es": "Latencias que todo programador debería conocer"
+          },
+          "url": "https://gist.github.com/jboner/2841832"
+        },
+        {
+          "label": {
+            "en": "Cornell CS 3410: Computer System Organization (lecture slides)",
+            "es": "Cornell CS 3410: Organización de sistemas de cómputo (diapositivas)"
+          },
+          "url": "https://www.cs.cornell.edu/courses/cs3410/2019sp/schedule/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What lets a latch remember a bit after its inputs return to 0?",
+            "es": "¿Qué permite que un latch recuerde un bit después de que sus entradas vuelven a 0?"
+          },
+          "options": {
+            "en": [
+              "A tiny battery",
+              "Feedback: the gates' outputs feed back into each other's inputs",
+              "The hard disk",
+              "The program counter"
+            ],
+            "es": [
+              "Una pila diminuta",
+              "La retroalimentación: las salidas de las compuertas vuelven a entrar en la otra",
+              "El disco duro",
+              "El contador de programa"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With S = R = 0 each gate's output keeps the other gate in its current state, so the stored bit holds itself in place.",
+            "es": "Con S = R = 0 la salida de cada compuerta mantiene a la otra en su estado actual, así que el bit guardado se sostiene solo."
+          }
+        },
+        {
+          "question": {
+            "en": "When does a clocked register copy its input?",
+            "es": "¿Cuándo copia su entrada un registro con reloj?"
+          },
+          "options": {
+            "en": [
+              "Whenever the input changes",
+              "Only at the clock edge (here, when the clock rises from 0 to 1)",
+              "Once per second",
+              "When the program ends"
+            ],
+            "es": [
+              "Cada vez que cambia la entrada",
+              "Solo en el flanco del reloj (aquí, cuando el reloj sube de 0 a 1)",
+              "Una vez por segundo",
+              "Cuando termina el programa"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Updating only at the edge means every register in the CPU changes at the same instant, so values never race through half-finished circuits.",
+            "es": "Actualizar solo en el flanco hace que todos los registros de la CPU cambien en el mismo instante, así los valores nunca atraviesan circuitos a medio terminar."
+          }
+        },
+        {
+          "question": {
+            "en": "With 4 opcode bits and 4 operand bits, what is the byte for `ADD 13` if ADD is opcode 2?",
+            "es": "Con 4 bits de código de operación y 4 de operando, ¿qué byte corresponde a `ADD 13` si ADD es el código 2?"
+          },
+          "options": {
+            "en": [
+              "0x13",
+              "0x2D",
+              "0xD2",
+              "0x15"
+            ],
+            "es": [
+              "0x13",
+              "0x2D",
+              "0xD2",
+              "0x15"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Opcode 2 goes in the high 4 bits and 13 (D in hex) in the low 4 bits: 0010 1101 = 0x2D.",
+            "es": "El código 2 va en los 4 bits altos y 13 (D en hex) en los 4 bits bajos: 0010 1101 = 0x2D."
+          }
+        },
+        {
+          "question": {
+            "en": "What does \"stored-program computer\" mean?",
+            "es": "¿Qué significa \"computadora de programa almacenado\"?"
+          },
+          "options": {
+            "en": [
+              "The program is printed on paper",
+              "Instructions are kept in the same memory as data and fetched from there",
+              "Programs are stored only on the hard disk",
+              "The CPU has the program wired in permanently"
+            ],
+            "es": [
+              "El programa está impreso en papel",
+              "Las instrucciones se guardan en la misma memoria que los datos y se buscan ahí",
+              "Los programas se guardan solo en el disco duro",
+              "La CPU tiene el programa cableado de forma permanente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "That is the von Neumann idea: change the bytes in memory and you have a different program, without rewiring anything.",
+            "es": "Esa es la idea de von Neumann: cambia los bytes de la memoria y tienes un programa distinto, sin recablear nada."
+          }
+        },
+        {
+          "question": {
+            "en": "In the multiply program, why does `JZ 8` eventually jump?",
+            "es": "En el programa de multiplicar, ¿por qué `JZ 8` termina saltando?"
+          },
+          "options": {
+            "en": [
+              "Because the program counter reaches 8",
+              "Because SUB made the counter y reach 0, which set the zero flag",
+              "Because OUT was executed",
+              "Because memory is full"
+            ],
+            "es": [
+              "Porque el contador de programa llega a 8",
+              "Porque SUB hizo que el contador y llegara a 0, lo que encendió la bandera de cero",
+              "Porque se ejecutó OUT",
+              "Porque la memoria está llena"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each pass subtracts 1 from y; when the result is 0 the ALU sets Z and the conditional jump leaves the loop.",
+            "es": "Cada vuelta resta 1 a y; cuando el resultado es 0 la ALU enciende Z y el salto condicional sale del ciclo."
+          }
+        },
+        {
+          "question": {
+            "en": "A cache has a hit time of 1 ns, RAM takes 100 ns, and 90% of reads hit. What is the average read time?",
+            "es": "Una caché tarda 1 ns en un acierto, la RAM tarda 100 ns y el 90% de las lecturas aciertan. ¿Cuál es el tiempo promedio de lectura?"
+          },
+          "options": {
+            "en": [
+              "1 ns",
+              "10.9 ns",
+              "50.5 ns",
+              "90 ns"
+            ],
+            "es": [
+              "1 ns",
+              "10.9 ns",
+              "50.5 ns",
+              "90 ns"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "0.9 × 1 + 0.1 × 100 = 0.9 + 10 = 10.9 ns. Even a 10% miss rate dominates the average.",
+            "es": "0.9 × 1 + 0.1 × 100 = 0.9 + 10 = 10.9 ns. Incluso un 10% de fallos domina el promedio."
+          }
+        },
+        {
+          "question": {
+            "en": "Reading an array element by element, in order, mostly hits the cache because of...",
+            "es": "Leer un arreglo elemento por elemento, en orden, acierta casi siempre en la caché por..."
+          },
+          "options": {
+            "en": [
+              "temporal locality",
+              "spatial locality: a miss loads a whole block of neighbours",
+              "the pipeline",
+              "virtual memory"
+            ],
+            "es": [
+              "localidad temporal",
+              "localidad espacial: un fallo carga un bloque entero de vecinos",
+              "el pipeline",
+              "la memoria virtual"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The first read of a block misses and brings in the next few bytes too, so the following reads hit.",
+            "es": "La primera lectura de un bloque falla y trae también los siguientes bytes, así que las lecturas siguientes aciertan."
+          }
+        },
+        {
+          "question": {
+            "en": "90% of a job can run in parallel. Roughly what speedup do 64 cores give?",
+            "es": "El 90% de un trabajo puede correr en paralelo. ¿Qué aceleración dan aproximadamente 64 núcleos?"
+          },
+          "options": {
+            "en": [
+              "64×",
+              "About 8.8×",
+              "About 32×",
+              "None"
+            ],
+            "es": [
+              "64×",
+              "Cerca de 8.8×",
+              "Cerca de 32×",
+              "Ninguna"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Amdahl: 1 / (0.1 + 0.9/64) ≈ 8.8. The 10% that stays serial caps the speedup below 10× no matter how many cores you add.",
+            "es": "Amdahl: 1 / (0.1 + 0.9/64) ≈ 8.8. El 10% que sigue siendo secuencial limita la aceleración por debajo de 10× sin importar cuántos núcleos agregues."
+          }
+        }
+      ]
+    },
+    "hcw-operating-systems": {
+      "minutes": 105,
+      "prerequisites": [
+        "hcw-cpu-memory",
+        "hcw-software"
+      ],
+      "whyItMatters": {
+        "en": "The computer you built in the last module runs one program that owns the whole machine. Your laptop runs hundreds of processes at once, none of which can read another's memory, and all of which share one disk without trampling each other's files. The operating system makes that possible. From Code to Running Program gave you the overview; this module opens the hood with small, runnable simulations of what the kernel actually does: check and load an executable, juggle processes between ready, running and blocked, translate every memory address through a page table, find a file's bytes through its inode, and refuse a system call that breaks the permission rules. You will recognize these ideas in error messages like \"Segmentation fault\", \"Permission denied\" and \"Exec format error\", and they are the foundation of the Operating Systems course.",
+        "es": "La computadora que construiste en el módulo anterior ejecuta un solo programa que es dueño de toda la máquina. Tu computadora portátil ejecuta cientos de procesos a la vez, ninguno puede leer la memoria de otro y todos comparten un disco sin pisar los archivos de los demás. El sistema operativo lo hace posible. Del código al programa en ejecución te dio el panorama; este módulo levanta el capó con simulaciones pequeñas y ejecutables de lo que hace realmente el kernel: revisar y cargar un ejecutable, mover procesos entre listo, en ejecución y bloqueado, traducir cada dirección de memoria con una tabla de páginas, encontrar los bytes de un archivo a través de su inodo y rechazar una llamada al sistema que rompe las reglas de permisos. Reconocerás estas ideas en mensajes de error como \"Segmentation fault\", \"Permission denied\" y \"Exec format error\", y son la base del curso de Sistemas operativos."
+      },
+      "objectives": {
+        "en": [
+          "Explain the difference between a program and a process, and what the loader does when a program starts.",
+          "Trace processes through the ready, running and blocked states under round-robin scheduling.",
+          "Translate virtual addresses to physical ones with a page table, and explain page faults and protection.",
+          "Describe how a file system finds a file's bytes through directories, inodes and blocks, and what deleting really does.",
+          "Explain user mode, kernel mode and system calls, and check Unix read/write permissions."
+        ],
+        "es": [
+          "Explicar la diferencia entre un programa y un proceso, y qué hace el cargador cuando inicia un programa.",
+          "Seguir procesos por los estados listo, en ejecución y bloqueado con planificación round-robin.",
+          "Traducir direcciones virtuales a físicas con una tabla de páginas, y explicar los fallos de página y la protección.",
+          "Describir cómo un sistema de archivos encuentra los bytes de un archivo mediante directorios, inodos y bloques, y qué hace realmente borrar.",
+          "Explicar el modo usuario, el modo kernel y las llamadas al sistema, y comprobar permisos de lectura y escritura de Unix."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The OS overview: processes, files, system calls (From Code to Running Program)",
+          "Memory, addresses and the CPU loop (Inside the CPU: Memory, Machine Code and Caches)",
+          "Python dictionaries, classes, `divmod` and `collections.deque`"
+        ],
+        "es": [
+          "El panorama del SO: procesos, archivos y llamadas al sistema (Del código al programa en ejecución)",
+          "Memoria, direcciones y el ciclo de la CPU (Dentro de la CPU: memoria, código máquina y cachés)",
+          "Diccionarios, clases, `divmod` y `collections.deque` de Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A program is a file; a process is that program running, with its own PID, memory and state. One program can be many processes.",
+          "Processes move between ready, running and blocked; the scheduler hands out time slices and runs someone else while a process waits for I/O.",
+          "Every process sees its own virtual addresses; the page table maps them to physical frames, catches invalid or forbidden accesses and lets the OS load pages on demand.",
+          "A directory maps names to inodes, an inode lists a file's size and blocks, and deleting removes a name; the blocks are freed when the last name is gone.",
+          "Programs cannot touch hardware directly: they make system calls, the CPU switches to kernel mode, and the kernel checks permissions before acting."
+        ],
+        "es": [
+          "Un programa es un archivo; un proceso es ese programa en ejecución, con su propio PID, memoria y estado. Un programa puede ser muchos procesos.",
+          "Los procesos pasan entre listo, en ejecución y bloqueado; el planificador reparte turnos de tiempo y ejecuta a otro mientras un proceso espera E/S.",
+          "Cada proceso ve sus propias direcciones virtuales; la tabla de páginas las asigna a marcos físicos, detecta accesos inválidos o prohibidos y permite que el SO cargue páginas cuando se necesitan.",
+          "Un directorio asigna nombres a inodos, un inodo lista el tamaño y los bloques de un archivo, y borrar quita un nombre; los bloques se liberan cuando desaparece el último nombre.",
+          "Los programas no pueden tocar el hardware directamente: hacen llamadas al sistema, la CPU cambia a modo kernel y el kernel revisa los permisos antes de actuar."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using \"program\" and \"process\" as synonyms: two copies of the same program are two processes with separate memory.",
+          "Thinking a blocked process is using the CPU while it waits for the disk or network; it is not, and that is exactly when others get to run.",
+          "Assuming the address you see in a program is a real RAM location: it is virtual, and the same number means different memory in another process.",
+          "Believing deleting a file erases its bytes: usually only the name and inode go, and the blocks are reused later."
+        ],
+        "es": [
+          "Usar \"programa\" y \"proceso\" como sinónimos: dos copias del mismo programa son dos procesos con memoria separada.",
+          "Pensar que un proceso bloqueado usa la CPU mientras espera al disco o a la red; no la usa, y justo entonces les toca a los demás.",
+          "Suponer que la dirección que ves en un programa es una posición real de la RAM: es virtual, y el mismo número significa otra memoria en otro proceso.",
+          "Creer que borrar un archivo elimina sus bytes: normalmente solo se van el nombre y el inodo, y los bloques se reutilizan después."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the scheduling example, change the time slice to 1 and then to 4, and explain how the timeline and finish times change.",
+          "Core: in the paging example, map page 2 of process B as read-only and show that reading 0x2010 works while writing to it fails.",
+          "Core: add `rename(old, new)` to the file-system example and show that renaming never touches the disk blocks.",
+          "Core: add an \"execute\" permission check (bit value 1) to the system-call example and a `run` syscall that needs it.",
+          "Stretch: give the mini OS in the main example a third program that waits for I/O for 2 ticks, and make the scheduler skip it while it is blocked."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de planificación, cambia el turno de tiempo a 1 y luego a 4, y explica cómo cambian la línea de tiempo y los tiempos de término.",
+          "Núcleo: en el ejemplo de paginación, asigna la página 2 del proceso B como solo lectura y muestra que leer 0x2010 funciona mientras que escribir en ella falla.",
+          "Núcleo: agrega `rename(old, new)` al ejemplo del sistema de archivos y muestra que renombrar nunca toca los bloques del disco.",
+          "Núcleo: agrega al ejemplo de llamadas al sistema una revisión del permiso de \"ejecución\" (bit de valor 1) y una llamada `run` que lo necesite.",
+          "Extensión: dale al mini SO del ejemplo principal un tercer programa que espere E/S durante 2 tics, y haz que el planificador lo salte mientras está bloqueado."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "You open the same text editor twice. How many programs and how many processes are there, and do they share their data?",
+          "Why does a CPU-bound process get preempted while an I/O-bound one gives up the CPU on its own?",
+          "With 4096-byte pages, which page and offset does virtual address 0x3010 have, and what happens if that page is not in the page table?",
+          "A file has two hard links and you delete one name. What happens to its inode and its blocks?"
+        ],
+        "es": [
+          "Abres dos veces el mismo editor de texto. ¿Cuántos programas y cuántos procesos hay, y comparten sus datos?",
+          "¿Por qué a un proceso que usa mucha CPU se le quita el turno, mientras que uno que hace mucha E/S cede la CPU por su cuenta?",
+          "Con páginas de 4096 bytes, ¿qué página y qué desplazamiento tiene la dirección virtual 0x3010, y qué pasa si esa página no está en la tabla de páginas?",
+          "Un archivo tiene dos enlaces duros y borras uno de los nombres. ¿Qué pasa con su inodo y sus bloques?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "From Program to Process",
+            "es": "Del programa al proceso"
+          },
+          "definition": {
+            "en": "A program is an executable file on disk; a process is one running instance of it. To start one, the OS checks the file's format (Linux executables begin with the bytes 7F 45 4C 46, \"ELF\"), creates a process with a PID, maps the code, data, heap and stack into memory and jumps to the entry point.",
+            "es": "Un programa es un archivo ejecutable en el disco; un proceso es una instancia de él en ejecución. Para iniciarlo, el SO revisa el formato del archivo (los ejecutables de Linux empiezan con los bytes 7F 45 4C 46, \"ELF\"), crea un proceso con un PID, coloca en memoria el código, los datos, el heap y la pila y salta al punto de entrada."
+          }
+        },
+        {
+          "term": {
+            "en": "Process States and Scheduling",
+            "es": "Estados de los procesos y planificación"
+          },
+          "definition": {
+            "en": "A process is ready (waiting for the CPU), running, or blocked (waiting for I/O). The scheduler picks which ready process runs next; round-robin gives each a fixed time slice and moves it to the back of the queue, so many processes share one CPU and the CPU keeps working while others wait for devices.",
+            "es": "Un proceso está listo (esperando la CPU), en ejecución o bloqueado (esperando E/S). El planificador elige qué proceso listo se ejecuta después; round-robin le da a cada uno un turno de tiempo fijo y lo manda al final de la fila, así muchos procesos comparten una CPU y la CPU sigue trabajando mientras otros esperan a los dispositivos."
+          }
+        },
+        {
+          "term": {
+            "en": "Virtual Memory and Paging",
+            "es": "Memoria virtual y paginación"
+          },
+          "definition": {
+            "en": "Each process uses virtual addresses. Memory is split into pages (usually 4 KiB), and a per-process page table maps each virtual page to a physical frame. Unmapped pages cause a page fault that the OS can handle by loading the page; forbidden accesses, like writing to code, stop the program with a segmentation fault.",
+            "es": "Cada proceso usa direcciones virtuales. La memoria se divide en páginas (normalmente de 4 KiB), y una tabla de páginas por proceso asigna cada página virtual a un marco físico. Las páginas sin asignar provocan un fallo de página que el SO puede atender cargando la página; los accesos prohibidos, como escribir en el código, detienen el programa con un fallo de segmentación."
+          }
+        },
+        {
+          "term": {
+            "en": "Inside a File System",
+            "es": "Dentro de un sistema de archivos"
+          },
+          "definition": {
+            "en": "Storage is divided into fixed-size blocks. Each file has an inode recording its size, owner, permissions and the list of blocks holding its bytes; a directory is a table from names to inode numbers. A hard link is a second name for the same inode, and blocks are freed only when the last link is removed.",
+            "es": "El almacenamiento se divide en bloques de tamaño fijo. Cada archivo tiene un inodo que registra su tamaño, dueño, permisos y la lista de bloques que guardan sus bytes; un directorio es una tabla de nombres a números de inodo. Un enlace duro es un segundo nombre para el mismo inodo, y los bloques se liberan solo cuando se quita el último enlace."
+          }
+        },
+        {
+          "term": {
+            "en": "System Calls and Permissions",
+            "es": "Llamadas al sistema y permisos"
+          },
+          "definition": {
+            "en": "User programs run in user mode and cannot touch devices or other processes. A system call (open, read, write, exit ...) traps into the kernel, which runs in kernel mode and checks the request first. Unix permissions give read, write and execute bits to the owner, the group and everyone else, written like `-rw-r-----` or 640.",
+            "es": "Los programas de usuario corren en modo usuario y no pueden tocar dispositivos ni otros procesos. Una llamada al sistema (open, read, write, exit ...) entra al kernel, que corre en modo kernel y revisa primero la solicitud. Los permisos de Unix dan bits de lectura, escritura y ejecución al dueño, al grupo y a todos los demás, escritos como `-rw-r-----` o 640."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Operating Systems: Three Easy Pieces (free book)",
+            "es": "Operating Systems: Three Easy Pieces (libro gratuito)"
+          },
+          "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+        },
+        {
+          "label": {
+            "en": "The Linux Command Line: permissions chapter (free book)",
+            "es": "The Linux Command Line: capítulo de permisos (libro gratuito)"
+          },
+          "url": "https://linuxcommand.org/tlcl.php"
+        },
+        {
+          "label": {
+            "en": "Linux man page: syscalls(2), the list of system calls",
+            "es": "Página de manual de Linux: syscalls(2), la lista de llamadas al sistema"
+          },
+          "url": "https://man7.org/linux/man-pages/man2/syscalls.2.html"
+        },
+        {
+          "label": {
+            "en": "Python docs: the os module (real system calls from Python)",
+            "es": "Documentación de Python: el módulo os (llamadas al sistema reales desde Python)"
+          },
+          "url": "https://docs.python.org/3/library/os.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What is the difference between a program and a process?",
+            "es": "¿Cuál es la diferencia entre un programa y un proceso?"
+          },
+          "options": {
+            "en": [
+              "None, they are the same thing",
+              "A program is a file on disk; a process is a running instance of it",
+              "A process is a program written in C",
+              "A program runs in kernel mode, a process in user mode"
+            ],
+            "es": [
+              "Ninguna, son lo mismo",
+              "Un programa es un archivo en el disco; un proceso es una instancia de él en ejecución",
+              "Un proceso es un programa escrito en C",
+              "Un programa corre en modo kernel y un proceso en modo usuario"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Starting the same program twice gives two processes, each with its own PID and memory.",
+            "es": "Iniciar dos veces el mismo programa da dos procesos, cada uno con su propio PID y su memoria."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does Linux print \"exec format error\" when you try to run a text file?",
+            "es": "¿Por qué Linux imprime \"exec format error\" cuando intentas ejecutar un archivo de texto?"
+          },
+          "options": {
+            "en": [
+              "The file is too big",
+              "The loader checks the file's first bytes and they are not a known executable format",
+              "Text files are read-only",
+              "The CPU is busy"
+            ],
+            "es": [
+              "El archivo es demasiado grande",
+              "El cargador revisa los primeros bytes del archivo y no son un formato ejecutable conocido",
+              "Los archivos de texto son de solo lectura",
+              "La CPU está ocupada"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Executables start with a magic number (7F 45 4C 46 for ELF). Without it the loader refuses to build a process.",
+            "es": "Los ejecutables empiezan con un número mágico (7F 45 4C 46 en ELF). Sin él, el cargador se niega a crear un proceso."
+          }
+        },
+        {
+          "question": {
+            "en": "A running process asks to read from the disk. What state does it move to?",
+            "es": "Un proceso en ejecución pide leer del disco. ¿A qué estado pasa?"
+          },
+          "options": {
+            "en": [
+              "Ready",
+              "Blocked (waiting)",
+              "Finished",
+              "It stays running and waits"
+            ],
+            "es": [
+              "Listo",
+              "Bloqueado (en espera)",
+              "Terminado",
+              "Sigue en ejecución y espera"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It cannot continue until the data arrives, so the OS marks it blocked and gives the CPU to a ready process.",
+            "es": "No puede continuar hasta que lleguen los datos, así que el SO lo marca como bloqueado y le da la CPU a un proceso listo."
+          }
+        },
+        {
+          "question": {
+            "en": "In round-robin scheduling, what happens when a process uses up its time slice and others are ready?",
+            "es": "En la planificación round-robin, ¿qué pasa cuando un proceso agota su turno y hay otros listos?"
+          },
+          "options": {
+            "en": [
+              "It is killed",
+              "It goes to the back of the ready queue",
+              "It keeps running until it finishes",
+              "It becomes blocked"
+            ],
+            "es": [
+              "Se termina a la fuerza",
+              "Va al final de la fila de listos",
+              "Sigue ejecutándose hasta terminar",
+              "Pasa a bloqueado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It is preempted and rejoins the queue, so every ready process gets a turn.",
+            "es": "Se le quita el turno y vuelve a la fila, así cada proceso listo recibe su turno."
+          }
+        },
+        {
+          "question": {
+            "en": "With 4096-byte pages, what are the page number and offset of virtual address 8200?",
+            "es": "Con páginas de 4096 bytes, ¿cuáles son el número de página y el desplazamiento de la dirección virtual 8200?"
+          },
+          "options": {
+            "en": [
+              "page 2, offset 8",
+              "page 8, offset 200",
+              "page 1, offset 4104",
+              "page 0, offset 8200"
+            ],
+            "es": [
+              "página 2, desplazamiento 8",
+              "página 8, desplazamiento 200",
+              "página 1, desplazamiento 4104",
+              "página 0, desplazamiento 8200"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "divmod(8200, 4096) = (2, 8): two full pages and 8 bytes into the third.",
+            "es": "divmod(8200, 4096) = (2, 8): dos páginas completas y 8 bytes dentro de la tercera."
+          }
+        },
+        {
+          "question": {
+            "en": "Two processes use the same virtual address. What happens?",
+            "es": "Dos procesos usan la misma dirección virtual. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "They overwrite each other's data",
+              "Each page table maps it to a different physical frame, so they stay separate",
+              "The second process crashes",
+              "The OS merges the two processes"
+            ],
+            "es": [
+              "Se sobrescriben los datos",
+              "Cada tabla de páginas la asigna a un marco físico distinto, así que se mantienen separados",
+              "El segundo proceso falla",
+              "El SO une los dos procesos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Virtual memory gives every process its own address space; isolation comes from separate page tables.",
+            "es": "La memoria virtual le da a cada proceso su propio espacio de direcciones; el aislamiento viene de tablas de páginas separadas."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a directory actually store?",
+            "es": "¿Qué guarda realmente un directorio?"
+          },
+          "options": {
+            "en": [
+              "The bytes of every file in it",
+              "A table from file names to inode numbers",
+              "Only file sizes",
+              "A copy of each file's inode"
+            ],
+            "es": [
+              "Los bytes de cada archivo que contiene",
+              "Una tabla de nombres de archivo a números de inodo",
+              "Solo los tamaños de los archivos",
+              "Una copia del inodo de cada archivo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The inode holds the size, permissions and block list; the directory only connects names to inode numbers.",
+            "es": "El inodo guarda el tamaño, los permisos y la lista de bloques; el directorio solo conecta nombres con números de inodo."
+          }
+        },
+        {
+          "question": {
+            "en": "A file has permissions `-rw-r-----` (640). Who may read it?",
+            "es": "Un archivo tiene permisos `-rw-r-----` (640). ¿Quién puede leerlo?"
+          },
+          "options": {
+            "en": [
+              "Everyone",
+              "Only the owner",
+              "The owner and members of the file's group",
+              "Nobody, it is write-only"
+            ],
+            "es": [
+              "Todos",
+              "Solo el dueño",
+              "El dueño y los miembros del grupo del archivo",
+              "Nadie, es de solo escritura"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "6 = rw- for the owner, 4 = r-- for the group, 0 = --- for others.",
+            "es": "6 = rw- para el dueño, 4 = r-- para el grupo, 0 = --- para los demás."
+          }
+        }
+      ]
+    },
+    "hcw-networks-internet": {
+      "minutes": 105,
+      "prerequisites": [
+        "hcw-software"
+      ],
+      "whyItMatters": {
+        "en": "Typing a web address and pressing Enter is one of the most complicated things you do every day, and it usually takes less than half a second. In that time your computer asks a chain of DNS servers for an address, opens a TCP connection, agrees on encryption keys, sends an HTTP request that is cut into packets, and those packets hop through a dozen routers owned by different companies, some getting lost and resent along the way. From Code to Running Program sketched this in one topic; this module walks through every stage with small, deterministic simulations you can run and change. It is the classic interview question \"what happens when you type a URL?\", the foundation for web development, backend and cybersecurity, and a gentle first step before the full Computer Networks course.",
+        "es": "Escribir una dirección web y presionar Enter es una de las cosas más complicadas que haces cada día, y casi siempre tarda menos de medio segundo. En ese tiempo tu computadora le pide una dirección a una cadena de servidores DNS, abre una conexión TCP, acuerda claves de cifrado, envía una petición HTTP cortada en paquetes, y esos paquetes saltan por una docena de routers de distintas empresas, y algunos se pierden y se reenvían en el camino. Del código al programa en ejecución lo esbozó en un tema; este módulo recorre cada etapa con simulaciones pequeñas y deterministas que puedes ejecutar y modificar. Es la clásica pregunta de entrevista \"¿qué pasa cuando escribes una URL?\", la base para desarrollo web, backend y ciberseguridad, y un primer paso amable antes del curso completo de Redes de computadoras."
+      },
+      "objectives": {
+        "en": [
+          "Explain the four internet layers and how each wraps the data from the layer above in its own header.",
+          "Decide whether an address is on the local network, and trace a packet hop by hop through routing tables and its TTL.",
+          "Trace a DNS lookup through root, TLD and authoritative servers, and explain how caching and TTLs speed it up.",
+          "Explain how TCP's handshake, sequence numbers, ACKs and retransmissions deliver data reliably over a lossy network.",
+          "Read and build HTTP requests and responses, follow a redirect, and describe what HTTPS adds."
+        ],
+        "es": [
+          "Explicar las cuatro capas de internet y cómo cada una envuelve los datos de la capa de arriba con su propio encabezado.",
+          "Decidir si una dirección está en la red local y seguir un paquete salto por salto a través de tablas de enrutamiento y su TTL.",
+          "Seguir una consulta DNS por los servidores raíz, de dominio de nivel superior y autoritativos, y explicar cómo la caché y los TTL la aceleran.",
+          "Explicar cómo el saludo inicial, los números de secuencia, los ACK y las retransmisiones de TCP entregan datos de forma confiable sobre una red que pierde paquetes.",
+          "Leer y construir peticiones y respuestas HTTP, seguir una redirección y describir qué agrega HTTPS."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Packets, IP addresses and DNS at overview level (From Code to Running Program)",
+          "Bytes, hexadecimal and text encoding (Bits, Bytes and Number Systems; How Data Is Represented)",
+          "Python strings, dictionaries and classes"
+        ],
+        "es": [
+          "Paquetes, direcciones IP y DNS a nivel general (Del código al programa en ejecución)",
+          "Bytes, hexadecimal y codificación de texto (Bits, bytes y sistemas numéricos; Cómo se representan los datos)",
+          "Textos, diccionarios y clases de Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Data goes down the layers (HTTP → TCP → IP → Ethernet), each adding a header, and comes back up at the other end; big data is cut into packets of about 1,500 bytes.",
+          "An IP address plus a mask says which network a machine is on. Routers only know the next hop, choose the most specific matching route, and lower the TTL so lost packets cannot loop forever.",
+          "DNS is a distributed, cached hierarchy: root → .com → example.com. Caching with TTLs makes most lookups instant.",
+          "TCP turns unreliable packets into a reliable byte stream with a handshake, sequence numbers, acknowledgements and retransmission.",
+          "HTTP is readable text: a request line and headers, a status line and a body. HTTPS sends the same HTTP inside a TLS-encrypted channel."
+        ],
+        "es": [
+          "Los datos bajan por las capas (HTTP → TCP → IP → Ethernet), cada una agrega un encabezado, y vuelven a subir en el otro extremo; los datos grandes se cortan en paquetes de unos 1,500 bytes.",
+          "Una dirección IP más una máscara dice en qué red está una máquina. Los routers solo conocen el siguiente salto, eligen la ruta coincidente más específica y bajan el TTL para que los paquetes perdidos no den vueltas para siempre.",
+          "DNS es una jerarquía distribuida y con caché: raíz → .com → example.com. La caché con TTL hace que la mayoría de las consultas sean instantáneas.",
+          "TCP convierte paquetes poco confiables en un flujo de bytes confiable con un saludo inicial, números de secuencia, confirmaciones y retransmisión.",
+          "HTTP es texto legible: una línea de petición y encabezados, una línea de estado y un cuerpo. HTTPS envía el mismo HTTP dentro de un canal cifrado con TLS."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Thinking a router knows the whole path to the destination: each one only picks the next hop.",
+          "Assuming DNS is asked every time you open a page: answers are cached in the browser, the OS and the resolver until their TTL runs out.",
+          "Believing packets arrive in the order they were sent, or arrive at all: TCP exists precisely because IP promises neither.",
+          "Thinking HTTPS hides which site you visit: it encrypts the content and the page path, but the server's address (and usually its name) is still visible."
+        ],
+        "es": [
+          "Pensar que un router conoce todo el camino hasta el destino: cada uno solo elige el siguiente salto.",
+          "Suponer que se consulta el DNS cada vez que abres una página: las respuestas se guardan en caché en el navegador, el SO y el resolutor hasta que vence su TTL.",
+          "Creer que los paquetes llegan en el orden en que se enviaron, o que siempre llegan: TCP existe justamente porque IP no promete ninguna de las dos cosas.",
+          "Pensar que HTTPS oculta qué sitio visitas: cifra el contenido y la ruta de la página, pero la dirección del servidor (y normalmente su nombre) sigue siendo visible."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the layers example, compute the header overhead for a 1,460-byte segment and for a 1-byte keystroke sent over SSH.",
+          "Core: add a second route `203.0.113.0/25` to a new router in the routing example and show that longest-prefix match sends 203.0.113.10 one way and 203.0.113.200 the other.",
+          "Core: add an `MX` record (the mail server) for example.com to the DNS example and look it up through the resolver.",
+          "Core: in the TCP example, drop the first attempt of two different segments and count the transmissions; then make one segment get lost twice.",
+          "Stretch: change the page-load model in the main example so the three extra files download in parallel over three connections, and compare the totals."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de capas, calcula el costo de los encabezados para un segmento de 1,460 bytes y para la pulsación de una tecla de 1 byte enviada por SSH.",
+          "Núcleo: agrega en el ejemplo de enrutamiento una segunda ruta `203.0.113.0/25` hacia un router nuevo y muestra que la coincidencia del prefijo más largo manda 203.0.113.10 por un lado y 203.0.113.200 por el otro.",
+          "Núcleo: agrega un registro `MX` (el servidor de correo) para example.com al ejemplo de DNS y consúltalo a través del resolutor.",
+          "Núcleo: en el ejemplo de TCP, pierde el primer intento de dos segmentos distintos y cuenta las transmisiones; luego haz que un segmento se pierda dos veces.",
+          "Extensión: cambia el modelo de carga de página del ejemplo principal para que los tres archivos extra se descarguen en paralelo por tres conexiones, y compara los totales."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Which layer adds the port numbers, and which adds the IP addresses? Why does a router need only the IP header?",
+          "Is 192.168.1.200 on the network 192.168.1.0/24? Is 192.168.2.5? What does your computer do differently in each case?",
+          "Why does the second visit to a site usually skip almost all of the DNS work?",
+          "TCP segment 5 is lost but 10, 15 and 20 arrive. What does the receiver acknowledge, what does it do with the later segments, and what does the sender resend?"
+        ],
+        "es": [
+          "¿Qué capa agrega los números de puerto y cuál agrega las direcciones IP? ¿Por qué a un router le basta con el encabezado IP?",
+          "¿Está 192.168.1.200 en la red 192.168.1.0/24? ¿Y 192.168.2.5? ¿Qué hace distinto tu computadora en cada caso?",
+          "¿Por qué la segunda visita a un sitio normalmente se salta casi todo el trabajo de DNS?",
+          "Se pierde el segmento TCP 5 pero llegan el 10, el 15 y el 20. ¿Qué confirma el receptor, qué hace con los segmentos posteriores y qué reenvía el emisor?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Layers and Encapsulation",
+            "es": "Capas y encapsulamiento"
+          },
+          "definition": {
+            "en": "The internet is organized in layers: application (HTTP, DNS), transport (TCP, UDP), network (IP) and link (Ethernet, Wi-Fi). Sending wraps the data in one header per layer (encapsulation); receiving removes them in reverse order. Each layer only talks to its counterpart on the other machine.",
+            "es": "Internet se organiza en capas: aplicación (HTTP, DNS), transporte (TCP, UDP), red (IP) y enlace (Ethernet, Wi-Fi). Al enviar, los datos se envuelven con un encabezado por capa (encapsulamiento); al recibir, se quitan en orden inverso. Cada capa solo habla con su equivalente en la otra máquina."
+          }
+        },
+        {
+          "term": {
+            "en": "IP Addresses and Routing",
+            "es": "Direcciones IP y enrutamiento"
+          },
+          "definition": {
+            "en": "An IPv4 address is 32 bits written as four numbers (203.0.113.10); a prefix such as /24 says how many leading bits name the network. Hosts on the same network talk directly; otherwise packets go to a router. Each router forwards by its routing table, choosing the longest matching prefix, and lowers the TTL by one.",
+            "es": "Una dirección IPv4 tiene 32 bits escritos como cuatro números (203.0.113.10); un prefijo como /24 dice cuántos bits iniciales nombran la red. Los equipos de la misma red se hablan directamente; si no, los paquetes van a un router. Cada router reenvía según su tabla de enrutamiento, eligiendo el prefijo coincidente más largo, y baja el TTL en uno."
+          }
+        },
+        {
+          "term": {
+            "en": "DNS: Names to Addresses",
+            "es": "DNS: de nombres a direcciones"
+          },
+          "definition": {
+            "en": "The Domain Name System translates names like www.example.com into IP addresses. A resolver asks a root server which servers handle .com, asks those which servers handle example.com, and asks those for the record (A for an address, CNAME for an alias). Answers are cached for their TTL.",
+            "es": "El sistema de nombres de dominio traduce nombres como www.example.com a direcciones IP. Un resolutor le pregunta a un servidor raíz qué servidores manejan .com, les pregunta a esos qué servidores manejan example.com y a esos les pide el registro (A para una dirección, CNAME para un alias). Las respuestas se guardan en caché durante su TTL."
+          }
+        },
+        {
+          "term": {
+            "en": "TCP: Reliable Delivery",
+            "es": "TCP: entrega confiable"
+          },
+          "definition": {
+            "en": "TCP builds a reliable, ordered byte stream on top of IP, which may lose, duplicate or reorder packets. It opens a connection with a three-way handshake (SYN, SYN-ACK, ACK), numbers every byte, has the receiver acknowledge what arrived in order, buffers out-of-order data and resends what was lost.",
+            "es": "TCP construye un flujo de bytes confiable y ordenado sobre IP, que puede perder, duplicar o desordenar paquetes. Abre una conexión con un saludo de tres pasos (SYN, SYN-ACK, ACK), numera cada byte, hace que el receptor confirme lo que llegó en orden, guarda los datos que llegan desordenados y reenvía lo que se perdió."
+          }
+        },
+        {
+          "term": {
+            "en": "HTTP and HTTPS",
+            "es": "HTTP y HTTPS"
+          },
+          "definition": {
+            "en": "HTTP is the web's request/response protocol: the browser sends a method, path and headers (GET /about HTTP/1.1), the server answers with a status code (200 OK, 301 redirect, 404 Not Found), headers and a body. HTTPS is HTTP sent through TLS, which agrees on secret keys and encrypts everything after the handshake.",
+            "es": "HTTP es el protocolo de petición y respuesta de la web: el navegador envía un método, una ruta y encabezados (GET /about HTTP/1.1), y el servidor responde con un código de estado (200 OK, 301 redirección, 404 Not Found), encabezados y un cuerpo. HTTPS es HTTP enviado a través de TLS, que acuerda claves secretas y cifra todo después del saludo inicial."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MDN: How the web works",
+            "es": "MDN: cómo funciona la web"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+        },
+        {
+          "label": {
+            "en": "MDN: An overview of HTTP",
+            "es": "MDN: una visión general de HTTP"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview"
+        },
+        {
+          "label": {
+            "en": "Cloudflare Learning: What is DNS?",
+            "es": "Cloudflare Learning: ¿qué es DNS?"
+          },
+          "url": "https://www.cloudflare.com/learning/dns/what-is-dns/"
+        },
+        {
+          "label": {
+            "en": "Python docs: the ipaddress module",
+            "es": "Documentación de Python: el módulo ipaddress"
+          },
+          "url": "https://docs.python.org/3/library/ipaddress.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "When a browser sends a request, in which order are headers added?",
+            "es": "Cuando un navegador envía una petición, ¿en qué orden se agregan los encabezados?"
+          },
+          "options": {
+            "en": [
+              "Ethernet, IP, TCP, HTTP",
+              "HTTP data, then TCP, then IP, then Ethernet",
+              "IP, TCP, Ethernet",
+              "All at once by the router"
+            ],
+            "es": [
+              "Ethernet, IP, TCP, HTTP",
+              "Los datos HTTP, luego TCP, luego IP y luego Ethernet",
+              "IP, TCP, Ethernet",
+              "Todos a la vez en el router"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Going down the stack, each layer wraps what it got from the layer above; Ethernet is the outermost wrapper on the wire.",
+            "es": "Al bajar por la pila, cada capa envuelve lo que recibió de la capa de arriba; Ethernet es la envoltura más externa en el cable."
+          }
+        },
+        {
+          "question": {
+            "en": "Your computer is 192.168.1.20/24. Where does it send a packet for 192.168.1.37?",
+            "es": "Tu computadora es 192.168.1.20/24. ¿A dónde envía un paquete para 192.168.1.37?"
+          },
+          "options": {
+            "en": [
+              "To the router",
+              "Directly to 192.168.1.37 on the local network",
+              "To a DNS server",
+              "To the internet backbone"
+            ],
+            "es": [
+              "Al router",
+              "Directamente a 192.168.1.37 en la red local",
+              "A un servidor DNS",
+              "A la red troncal de internet"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The first 24 bits (192.168.1) match, so both machines are on the same network and can talk directly.",
+            "es": "Los primeros 24 bits (192.168.1) coinciden, así que ambas máquinas están en la misma red y pueden hablarse directamente."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the TTL field in an IP packet for?",
+            "es": "¿Para qué sirve el campo TTL de un paquete IP?"
+          },
+          "options": {
+            "en": [
+              "It encrypts the packet",
+              "Each router lowers it by one and drops the packet at 0, so packets cannot loop forever",
+              "It stores the time of day",
+              "It counts the bytes in the packet"
+            ],
+            "es": [
+              "Cifra el paquete",
+              "Cada router lo baja en uno y descarta el paquete al llegar a 0, para que los paquetes no den vueltas para siempre",
+              "Guarda la hora del día",
+              "Cuenta los bytes del paquete"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Traceroute uses this: packets with TTL 1, 2, 3 ... expire at successive routers, which report back and reveal the path.",
+            "es": "Traceroute lo aprovecha: paquetes con TTL 1, 2, 3 ... vencen en routers sucesivos, que avisan y revelan el camino."
+          }
+        },
+        {
+          "question": {
+            "en": "A router has routes for 0.0.0.0/0 and 203.0.113.0/24. Which does it use for 203.0.113.10?",
+            "es": "Un router tiene rutas para 0.0.0.0/0 y 203.0.113.0/24. ¿Cuál usa para 203.0.113.10?"
+          },
+          "options": {
+            "en": [
+              "0.0.0.0/0, because it is listed first",
+              "203.0.113.0/24, the longest matching prefix",
+              "Both, it duplicates the packet",
+              "Neither, it drops it"
+            ],
+            "es": [
+              "0.0.0.0/0, porque aparece primero",
+              "203.0.113.0/24, el prefijo coincidente más largo",
+              "Las dos, duplica el paquete",
+              "Ninguna, lo descarta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Both match, and the most specific route (the longer prefix, /24) wins. /0 is the default route for everything else.",
+            "es": "Ambas coinciden, y gana la ruta más específica (el prefijo más largo, /24). /0 es la ruta predeterminada para todo lo demás."
+          }
+        },
+        {
+          "question": {
+            "en": "In a full DNS lookup of example.com with an empty cache, who is asked first?",
+            "es": "En una consulta DNS completa de example.com con la caché vacía, ¿a quién se le pregunta primero?"
+          },
+          "options": {
+            "en": [
+              "The example.com name server",
+              "A root server, which points to the .com servers",
+              "The web server",
+              "Your router's TCP stack"
+            ],
+            "es": [
+              "El servidor de nombres de example.com",
+              "Un servidor raíz, que señala a los servidores de .com",
+              "El servidor web",
+              "La pila TCP de tu router"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The resolver walks down the hierarchy: root → .com → example.com's own name server, then caches every answer.",
+            "es": "El resolutor baja por la jerarquía: raíz → .com → el servidor de nombres de example.com, y luego guarda cada respuesta en caché."
+          }
+        },
+        {
+          "question": {
+            "en": "What are the three messages of the TCP handshake?",
+            "es": "¿Cuáles son los tres mensajes del saludo inicial de TCP?"
+          },
+          "options": {
+            "en": [
+              "GET, POST, PUT",
+              "SYN, SYN-ACK, ACK",
+              "HELLO, KEY, DONE",
+              "DNS, IP, HTTP"
+            ],
+            "es": [
+              "GET, POST, PUT",
+              "SYN, SYN-ACK, ACK",
+              "HELLO, KEY, DONE",
+              "DNS, IP, HTTP"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each side announces its starting sequence number and confirms the other's, which takes one round trip before data flows.",
+            "es": "Cada lado anuncia su número de secuencia inicial y confirma el del otro, lo que toma un viaje de ida y vuelta antes de que fluyan los datos."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the status code 404 mean?",
+            "es": "¿Qué significa el código de estado 404?"
+          },
+          "options": {
+            "en": [
+              "The request succeeded",
+              "The page moved permanently",
+              "The server could not find the requested path",
+              "The server crashed"
+            ],
+            "es": [
+              "La petición tuvo éxito",
+              "La página se movió de forma permanente",
+              "El servidor no encontró la ruta pedida",
+              "El servidor falló"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "4xx codes are client errors; 404 Not Found means the path does not exist. 200 is success, 301 a permanent redirect, 5xx a server error.",
+            "es": "Los códigos 4xx son errores del cliente; 404 Not Found significa que la ruta no existe. 200 es éxito, 301 una redirección permanente y 5xx un error del servidor."
+          }
+        },
+        {
+          "question": {
+            "en": "What does HTTPS add to HTTP?",
+            "es": "¿Qué le agrega HTTPS a HTTP?"
+          },
+          "options": {
+            "en": [
+              "Faster downloads",
+              "Encryption and server authentication through TLS",
+              "Compression of images",
+              "A different set of status codes"
+            ],
+            "es": [
+              "Descargas más rápidas",
+              "Cifrado y autenticación del servidor mediante TLS",
+              "Compresión de imágenes",
+              "Un conjunto distinto de códigos de estado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The HTTP messages are the same; TLS agrees on keys, checks the server's certificate and encrypts everything, so eavesdroppers see only scrambled bytes.",
+            "es": "Los mensajes HTTP son los mismos; TLS acuerda claves, revisa el certificado del servidor y cifra todo, así que quien espía solo ve bytes revueltos."
           }
         }
       ]

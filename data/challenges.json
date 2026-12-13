@@ -1801,6 +1801,123 @@
      "'BEEF'"
     ]
    ]
+  },
+  {
+   "id": "from-binary",
+   "title": {
+    "en": "Binary to decimal",
+    "es": "Binario a decimal"
+   },
+   "prompt": {
+    "en": "Write `from_binary(text)` that converts a string of 0s and 1s to its decimal value without `int(text, 2)`. `from_binary(\"1101\")` is `13`.",
+    "es": "Escribe `from_binary(text)` que convierta un texto de 0 y 1 a su valor decimal sin `int(text, 2)`. `from_binary(\"1101\")` es `13`."
+   },
+   "starter": "def from_binary(text):\n    pass\n",
+   "solution": "def from_binary(text):\n    value = 0\n    for digit in text:\n        value = value * 2 + (1 if digit == \"1\" else 0)\n    return value\n",
+   "hint": {
+    "en": "Read left to right: each new digit doubles what you have so far and adds 0 or 1, the same way reading \"472\" is ((4 × 10) + 7) × 10 + 2.",
+    "es": "Lee de izquierda a derecha: cada dígito nuevo duplica lo que llevas y suma 0 o 1, igual que leer \"472\" es ((4 × 10) + 7) × 10 + 2."
+   },
+   "tests": [
+    [
+     "from_binary('1101')",
+     "13"
+    ],
+    [
+     "from_binary('0')",
+     "0"
+    ],
+    [
+     "from_binary('11111111')",
+     "255"
+    ],
+    [
+     "from_binary('10000000000')",
+     "1024"
+    ],
+    [
+     "from_binary('0101')",
+     "5"
+    ]
+   ]
+  },
+  {
+   "id": "to-signed",
+   "title": {
+    "en": "Read a signed byte",
+    "es": "Lee un byte con signo"
+   },
+   "prompt": {
+    "en": "Write `to_signed(bits)` that reads an 8-character string of 0s and 1s as an 8-bit two's complement number. `to_signed(\"11111110\")` is `-2` and `to_signed(\"01111111\")` is `127`.",
+    "es": "Escribe `to_signed(bits)` que lea un texto de 8 caracteres de 0 y 1 como un número de 8 bits en complemento a dos. `to_signed(\"11111110\")` es `-2` y `to_signed(\"01111111\")` es `127`."
+   },
+   "starter": "def to_signed(bits):\n    pass\n",
+   "solution": "def to_signed(bits):\n    value = int(bits, 2)\n    return value - 256 if bits[0] == \"1\" else value\n",
+   "hint": {
+    "en": "Read it as an ordinary unsigned number first. If the top bit is 1, the top bit was really worth −128 instead of +128, so subtract 256.",
+    "es": "Léelo primero como un número sin signo normal. Si el bit superior es 1, en realidad valía −128 en lugar de +128, así que resta 256."
+   },
+   "tests": [
+    [
+     "to_signed('11111110')",
+     "-2"
+    ],
+    [
+     "to_signed('01111111')",
+     "127"
+    ],
+    [
+     "to_signed('10000000')",
+     "-128"
+    ],
+    [
+     "to_signed('11111111')",
+     "-1"
+    ],
+    [
+     "to_signed('00000101')",
+     "5"
+    ]
+   ]
+  },
+  {
+   "id": "bits-needed",
+   "title": {
+    "en": "How many bits?",
+    "es": "¿Cuántos bits?"
+   },
+   "prompt": {
+    "en": "Write `bits_needed(n)` that returns how many bits it takes to write the non-negative integer `n` in binary (0 needs 1 bit). `bits_needed(255)` is `8` and `bits_needed(256)` is `9`. Use a loop that keeps halving `n`.",
+    "es": "Escribe `bits_needed(n)` que devuelva cuántos bits se necesitan para escribir el entero no negativo `n` en binario (0 necesita 1 bit). `bits_needed(255)` es `8` y `bits_needed(256)` es `9`. Usa un ciclo que vaya dividiendo `n` entre 2."
+   },
+   "starter": "def bits_needed(n):\n    pass\n",
+   "solution": "def bits_needed(n):\n    count = 1\n    while n > 1:\n        n //= 2\n        count += 1\n    return count\n",
+   "hint": {
+    "en": "Every `n //= 2` removes one binary digit from the right; count how many digits there were until only one is left.",
+    "es": "Cada `n //= 2` quita un dígito binario por la derecha; cuenta cuántos dígitos había hasta que solo quede uno."
+   },
+   "tests": [
+    [
+     "bits_needed(255)",
+     "8"
+    ],
+    [
+     "bits_needed(256)",
+     "9"
+    ],
+    [
+     "bits_needed(0)",
+     "1"
+    ],
+    [
+     "bits_needed(1)",
+     "1"
+    ],
+    [
+     "bits_needed(1000)",
+     "10"
+    ]
+   ]
   }
  ],
  "hcw-data": [
@@ -1902,6 +2019,119 @@
     [
      "hex_to_rgb('#000000')",
      "(0, 0, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "utf8-length",
+   "title": {
+    "en": "Count UTF-8 bytes",
+    "es": "Cuenta los bytes de UTF-8"
+   },
+   "prompt": {
+    "en": "Without calling `.encode()`, write `utf8_bytes(text)` that returns how many bytes the text takes in UTF-8. Code points below 128 take 1 byte, below 2,048 take 2, below 65,536 take 3, and the rest take 4.",
+    "es": "Sin llamar a `.encode()`, escribe `utf8_bytes(text)` que devuelva cuántos bytes ocupa el texto en UTF-8. Los puntos de código menores que 128 ocupan 1 byte, los menores que 2,048 ocupan 2, los menores que 65,536 ocupan 3 y el resto ocupa 4."
+   },
+   "starter": "def utf8_bytes(text):\n    total = 0\n    return total\n",
+   "solution": "def utf8_bytes(text):\n    total = 0\n    for ch in text:\n        cp = ord(ch)\n        if cp < 128:\n            total += 1\n        elif cp < 2048:\n            total += 2\n        elif cp < 65536:\n            total += 3\n        else:\n            total += 4\n    return total\n",
+   "hint": {
+    "en": "Loop over the characters, get each code point with `ord`, and add 1, 2, 3 or 4 depending on which range it falls in.",
+    "es": "Recorre los caracteres, obtén cada punto de código con `ord` y suma 1, 2, 3 o 4 según el rango en que caiga."
+   },
+   "tests": [
+    [
+     "utf8_bytes('A')",
+     "1"
+    ],
+    [
+     "utf8_bytes('é')",
+     "2"
+    ],
+    [
+     "utf8_bytes('€')",
+     "3"
+    ],
+    [
+     "utf8_bytes('😀')",
+     "4"
+    ],
+    [
+     "utf8_bytes('año')",
+     "4"
+    ],
+    [
+     "utf8_bytes('')",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "audio-bytes",
+   "title": {
+    "en": "How big is the sound?",
+    "es": "¿Cuánto ocupa el sonido?"
+   },
+   "prompt": {
+    "en": "Write `audio_bytes(seconds, sample_rate=44100, bits=16, channels=2)` that returns the raw size in bytes of a digital recording: samples per second × bytes per sample × channels × seconds.",
+    "es": "Escribe `audio_bytes(seconds, sample_rate=44100, bits=16, channels=2)` que devuelva el tamaño sin comprimir en bytes de una grabación digital: muestras por segundo × bytes por muestra × canales × segundos."
+   },
+   "starter": "def audio_bytes(seconds, sample_rate=44100, bits=16, channels=2):\n    pass\n",
+   "solution": "def audio_bytes(seconds, sample_rate=44100, bits=16, channels=2):\n    return sample_rate * (bits // 8) * channels * seconds\n",
+   "hint": {
+    "en": "16 bits is 2 bytes, so divide `bits` by 8 with `//` to keep an integer, then multiply everything.",
+    "es": "16 bits son 2 bytes, así que divide `bits` entre 8 con `//` para mantener un entero, y luego multiplica todo."
+   },
+   "tests": [
+    [
+     "audio_bytes(60)",
+     "10584000"
+    ],
+    [
+     "audio_bytes(1)",
+     "176400"
+    ],
+    [
+     "audio_bytes(10, 8000, 8, 1)",
+     "80000"
+    ],
+    [
+     "audio_bytes(0)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "rle-decode",
+   "title": {
+    "en": "Undo run-length encoding",
+    "es": "Deshaz la codificación por longitud"
+   },
+   "prompt": {
+    "en": "Write `rle_decode(code)` that reverses run-length encoding: `\"3a1b2c\"` becomes `\"aaabcc\"`. Counts can have more than one digit, so `\"12W1B\"` is twelve `W`s and one `B`.",
+    "es": "Escribe `rle_decode(code)` que revierta la codificación por longitud de series: `\"3a1b2c\"` se vuelve `\"aaabcc\"`. Los conteos pueden tener más de un dígito, así que `\"12W1B\"` son doce `W` y una `B`."
+   },
+   "starter": "def rle_decode(code):\n    pass\n",
+   "solution": "def rle_decode(code):\n    out, number = \"\", \"\"\n    for ch in code:\n        if ch.isdigit():\n            number += ch\n        else:\n            out += ch * int(number)\n            number = \"\"\n    return out\n",
+   "hint": {
+    "en": "Collect digits in a string until you meet a non-digit; then repeat that character `int(number)` times and reset the digits.",
+    "es": "Junta los dígitos en un texto hasta encontrar algo que no sea dígito; entonces repite ese carácter `int(number)` veces y reinicia los dígitos."
+   },
+   "tests": [
+    [
+     "rle_decode('3a1b2c')",
+     "'aaabcc'"
+    ],
+    [
+     "rle_decode('')",
+     "''"
+    ],
+    [
+     "rle_decode('12W1B')",
+     "'WWWWWWWWWWWWB'"
+    ],
+    [
+     "rle_decode('1a1b1c')",
+     "'abc'"
     ]
    ]
   }
@@ -2011,6 +2241,115 @@
      "'10000'"
     ]
    ]
+  },
+  {
+   "id": "majority",
+   "title": {
+    "en": "Majority vote",
+    "es": "Voto mayoritario"
+   },
+   "prompt": {
+    "en": "Using only the given `AND` and `OR` functions, write `majority(a, b, c)` that returns 1 when at least two of the three input bits are 1.",
+    "es": "Usando solo las funciones `AND` y `OR` dadas, escribe `majority(a, b, c)` que devuelva 1 cuando al menos dos de los tres bits de entrada son 1."
+   },
+   "starter": "def AND(a, b): return a & b\ndef OR(a, b): return a | b\n\n\ndef majority(a, b, c):\n    pass\n",
+   "solution": "def AND(a, b): return a & b\ndef OR(a, b): return a | b\n\n\ndef majority(a, b, c):\n    return OR(OR(AND(a, b), AND(a, c)), AND(b, c))\n",
+   "hint": {
+    "en": "At least two are 1 exactly when some pair is 1: (a AND b) OR (a AND c) OR (b AND c).",
+    "es": "Al menos dos valen 1 exactamente cuando alguna pareja vale 1: (a AND b) OR (a AND c) OR (b AND c)."
+   },
+   "tests": [
+    [
+     "majority(0, 0, 0)",
+     "0"
+    ],
+    [
+     "majority(1, 0, 0)",
+     "0"
+    ],
+    [
+     "majority(1, 1, 0)",
+     "1"
+    ],
+    [
+     "majority(0, 1, 1)",
+     "1"
+    ],
+    [
+     "majority(1, 0, 1)",
+     "1"
+    ],
+    [
+     "majority(1, 1, 1)",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "run-program",
+   "title": {
+    "en": "Run the tiny CPU",
+    "es": "Ejecuta la CPU diminuta"
+   },
+   "prompt": {
+    "en": "Write `run(program)` for the tiny CPU in the main example: instructions are tuples `(\"SET\", reg, value)`, `(\"ADD\", reg, other)`, `(\"DEC\", reg)`, `(\"JNZ\", reg, target)` and `(\"HALT\",)`. Registers A and B start at 0. Return `(A, steps)` where steps counts the instructions executed before HALT.",
+    "es": "Escribe `run(program)` para la CPU diminuta del ejemplo principal: las instrucciones son tuplas `(\"SET\", reg, value)`, `(\"ADD\", reg, other)`, `(\"DEC\", reg)`, `(\"JNZ\", reg, target)` y `(\"HALT\",)`. Los registros A y B empiezan en 0. Devuelve `(A, steps)` donde steps cuenta las instrucciones ejecutadas antes de HALT."
+   },
+   "starter": "def run(program):\n    reg, pc, steps = {\"A\": 0, \"B\": 0}, 0, 0\n    return reg[\"A\"], steps\n",
+   "solution": "def run(program):\n    reg, pc, steps = {\"A\": 0, \"B\": 0}, 0, 0\n    while program[pc][0] != \"HALT\":\n        op, *args = program[pc]\n        pc += 1\n        steps += 1\n        if op == \"SET\":\n            reg[args[0]] = args[1]\n        elif op == \"ADD\":\n            reg[args[0]] += reg[args[1]]\n        elif op == \"DEC\":\n            reg[args[0]] -= 1\n        elif op == \"JNZ\" and reg[args[0]] != 0:\n            pc = args[1]\n    return reg[\"A\"], steps\n",
+   "hint": {
+    "en": "Loop until the instruction at `pc` is HALT. Fetch it, move `pc` on, count the step, then execute; a taken JNZ sets `pc` to its target.",
+    "es": "Repite hasta que la instrucción en `pc` sea HALT. Búscala, avanza `pc`, cuenta el paso y luego ejecútala; un JNZ que salta asigna su destino a `pc`."
+   },
+   "tests": [
+    [
+     "run([('SET', 'A', 0), ('SET', 'B', 5), ('ADD', 'A', 'B'), ('DEC', 'B'), ('JNZ', 'B', 2), ('HALT',)])",
+     "(15, 17)"
+    ],
+    [
+     "run([('SET', 'A', 7), ('HALT',)])",
+     "(7, 1)"
+    ],
+    [
+     "run([('SET', 'B', 3), ('SET', 'A', 1), ('ADD', 'A', 'A'), ('DEC', 'B'), ('JNZ', 'B', 2), ('HALT',)])",
+     "(8, 11)"
+    ]
+   ]
+  },
+  {
+   "id": "run-time",
+   "title": {
+    "en": "How long does it take?",
+    "es": "¿Cuánto tarda?"
+   },
+   "prompt": {
+    "en": "Write `seconds(instructions, ghz, cycles_per_instruction=1)` that returns how many seconds a CPU running at `ghz` gigahertz needs for that many instructions, rounded to 3 decimals. A 1 GHz clock ticks a billion times per second.",
+    "es": "Escribe `seconds(instructions, ghz, cycles_per_instruction=1)` que devuelva cuántos segundos necesita una CPU de `ghz` gigahercios para esa cantidad de instrucciones, redondeado a 3 decimales. Un reloj de 1 GHz hace tic mil millones de veces por segundo."
+   },
+   "starter": "def seconds(instructions, ghz, cycles_per_instruction=1):\n    pass\n",
+   "solution": "def seconds(instructions, ghz, cycles_per_instruction=1):\n    cycles = instructions * cycles_per_instruction\n    return round(cycles / (ghz * 1_000_000_000), 3)\n",
+   "hint": {
+    "en": "Total cycles = instructions × cycles per instruction; cycles per second = ghz × 1,000,000,000. Divide and round.",
+    "es": "Ciclos totales = instrucciones × ciclos por instrucción; ciclos por segundo = ghz × 1,000,000,000. Divide y redondea."
+   },
+   "tests": [
+    [
+     "seconds(3_000_000_000, 3)",
+     "1.0"
+    ],
+    [
+     "seconds(1_000_000_000, 2, 4)",
+     "2.0"
+    ],
+    [
+     "seconds(500_000_000, 4)",
+     "0.125"
+    ],
+    [
+     "seconds(0, 3)",
+     "0.0"
+    ]
+   ]
   }
  ],
  "hcw-software": [
@@ -2104,6 +2443,1023 @@
     [
      "resolve('/a/b/c/../../d')",
      "'/a/d'"
+    ]
+   ]
+  },
+  {
+   "id": "packetize",
+   "title": {
+    "en": "Cut into packets",
+    "es": "Corta en paquetes"
+   },
+   "prompt": {
+    "en": "Write `packetize(message, size)` that cuts a message into numbered packets: a list of `(sequence_number, text)` tuples with at most `size` characters each, numbered from 0. It is the opposite of `reassemble`.",
+    "es": "Escribe `packetize(message, size)` que corte un mensaje en paquetes numerados: una lista de tuplas `(sequence_number, text)` de como máximo `size` caracteres cada una, numeradas desde 0. Es lo contrario de `reassemble`."
+   },
+   "starter": "def packetize(message, size):\n    pass\n",
+   "solution": "def packetize(message, size):\n    return [(i, message[start:start + size]) for i, start in enumerate(range(0, len(message), size))]\n",
+   "hint": {
+    "en": "`range(0, len(message), size)` gives the start of each piece; slice `message[start:start + size]` and number the pieces with `enumerate`.",
+    "es": "`range(0, len(message), size)` da el inicio de cada pieza; corta `message[start:start + size]` y numera las piezas con `enumerate`."
+   },
+   "tests": [
+    [
+     "packetize('hello', 2)",
+     "[(0, 'he'), (1, 'll'), (2, 'o')]"
+    ],
+    [
+     "packetize('', 3)",
+     "[]"
+    ],
+    [
+     "packetize('abc', 3)",
+     "[(0, 'abc')]"
+    ],
+    [
+     "len(packetize('x' * 100, 8))",
+     "13"
+    ]
+   ]
+  },
+  {
+   "id": "stack-depth",
+   "title": {
+    "en": "How deep is the stack?",
+    "es": "¿Qué tan profunda es la pila?"
+   },
+   "prompt": {
+    "en": "A trace lists events in order: `\"call f\"` pushes a frame and `\"return\"` pops one. Write `max_depth(events)` that returns the largest number of frames on the stack at any moment.",
+    "es": "Un rastreo lista eventos en orden: `\"call f\"` agrega un marco y `\"return\"` quita uno. Escribe `max_depth(events)` que devuelva el mayor número de marcos que hubo en la pila en algún momento."
+   },
+   "starter": "def max_depth(events):\n    pass\n",
+   "solution": "def max_depth(events):\n    depth = deepest = 0\n    for event in events:\n        if event.startswith(\"call\"):\n            depth += 1\n            deepest = max(deepest, depth)\n        else:\n            depth -= 1\n    return deepest\n",
+   "hint": {
+    "en": "Keep a running `depth`: +1 on a call, −1 on a return, and remember the biggest value it reached.",
+    "es": "Lleva una `depth` actual: +1 en una llamada, −1 en un regreso, y recuerda el valor más grande que alcanzó."
+   },
+   "tests": [
+    [
+     "max_depth(['call main', 'call f', 'return', 'call g', 'call h', 'return', 'return', 'return'])",
+     "3"
+    ],
+    [
+     "max_depth([])",
+     "0"
+    ],
+    [
+     "max_depth(['call a', 'return', 'call b', 'return'])",
+     "1"
+    ],
+    [
+     "max_depth(['call f'] * 5 + ['return'] * 5)",
+     "5"
+    ]
+   ]
+  },
+  {
+   "id": "file-size",
+   "title": {
+    "en": "Size of a saved list",
+    "es": "Tamaño de una lista guardada"
+   },
+   "prompt": {
+    "en": "A program saves a list of tasks to a text file, one per line, each line ending in `\\n`, encoded as UTF-8. Write `saved_size(tasks)` that returns the file size in bytes without writing a file.",
+    "es": "Un programa guarda una lista de tareas en un archivo de texto, una por línea, cada línea terminada en `\\n` y codificada en UTF-8. Escribe `saved_size(tasks)` que devuelva el tamaño del archivo en bytes sin escribir ningún archivo."
+   },
+   "starter": "def saved_size(tasks):\n    pass\n",
+   "solution": "def saved_size(tasks):\n    return sum(len((task + \"\\n\").encode(\"utf-8\")) for task in tasks)\n",
+   "hint": {
+    "en": "Each line is the task plus `\"\\n\"`; `.encode(\"utf-8\")` gives its bytes, and accented letters take 2 bytes.",
+    "es": "Cada línea es la tarea más `\"\\n\"`; `.encode(\"utf-8\")` da sus bytes, y las letras con acento ocupan 2 bytes."
+   },
+   "tests": [
+    [
+     "saved_size(['buy milk', 'call ana'])",
+     "18"
+    ],
+    [
+     "saved_size([])",
+     "0"
+    ],
+    [
+     "saved_size(['año'])",
+     "5"
+    ],
+    [
+     "saved_size(['', ''])",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "hcw-logic-gates": [
+  {
+   "id": "truth-table",
+   "title": {
+    "en": "List a truth table",
+    "es": "Lista una tabla de verdad"
+   },
+   "prompt": {
+    "en": "Write `truth_table(f, n)` that returns the outputs of the `n`-input function `f` for every input row in order, from all zeros to all ones (000, 001, 010, ...). `truth_table(lambda a, b: a & b, 2)` is `[0, 0, 0, 1]`.",
+    "es": "Escribe `truth_table(f, n)` que devuelva las salidas de la función `f` de `n` entradas para cada fila de entradas en orden, desde todo ceros hasta todo unos (000, 001, 010, ...). `truth_table(lambda a, b: a & b, 2)` es `[0, 0, 0, 1]`."
+   },
+   "starter": "from itertools import product\n\n\ndef truth_table(f, n):\n    # one output per row: product((0, 1), repeat=n) gives the rows in order\n    pass\n",
+   "solution": "from itertools import product\n\n\ndef truth_table(f, n):\n    return [f(*row) for row in product((0, 1), repeat=n)]\n",
+   "hint": {
+    "en": "`product((0, 1), repeat=n)` yields tuples like `(0, 1, 0)`; call `f(*row)` to spread a tuple into separate arguments.",
+    "es": "`product((0, 1), repeat=n)` produce tuplas como `(0, 1, 0)`; llama `f(*row)` para repartir la tupla en argumentos separados."
+   },
+   "tests": [
+    [
+     "truth_table(lambda a, b: a & b, 2)",
+     "[0, 0, 0, 1]"
+    ],
+    [
+     "truth_table(lambda a, b: a | b, 2)",
+     "[0, 1, 1, 1]"
+    ],
+    [
+     "truth_table(lambda a: 1 - a, 1)",
+     "[1, 0]"
+    ],
+    [
+     "truth_table(lambda a, b, c: (a & b) | c, 3)",
+     "[0, 1, 0, 1, 0, 1, 1, 1]"
+    ]
+   ]
+  },
+  {
+   "id": "equivalent",
+   "title": {
+    "en": "Same circuit?",
+    "es": "¿El mismo circuito?"
+   },
+   "prompt": {
+    "en": "Write `equivalent(f, g, n)` that returns `True` when the `n`-input functions `f` and `g` give the same output on every input row, and `False` otherwise. Use it to check De Morgan's law.",
+    "es": "Escribe `equivalent(f, g, n)` que devuelva `True` cuando las funciones `f` y `g` de `n` entradas dan la misma salida en cada fila de entradas, y `False` si no. Úsala para comprobar la ley de De Morgan."
+   },
+   "starter": "from itertools import product\n\n\ndef equivalent(f, g, n):\n    pass\n",
+   "solution": "from itertools import product\n\n\ndef equivalent(f, g, n):\n    return all(f(*row) == g(*row) for row in product((0, 1), repeat=n))\n",
+   "hint": {
+    "en": "Loop over every row from `product((0, 1), repeat=n)` and return `False` as soon as the two outputs differ; `all(...)` does this in one line.",
+    "es": "Recorre cada fila de `product((0, 1), repeat=n)` y devuelve `False` en cuanto las dos salidas difieran; `all(...)` lo hace en una línea."
+   },
+   "tests": [
+    [
+     "equivalent(lambda a, b: 1 - (a & b), lambda a, b: (1 - a) | (1 - b), 2)",
+     "True"
+    ],
+    [
+     "equivalent(lambda a, b: 1 - (a & b), lambda a, b: (1 - a) & (1 - b), 2)",
+     "False"
+    ],
+    [
+     "equivalent(lambda a, b: a | (a & b), lambda a, b: a, 2)",
+     "True"
+    ],
+    [
+     "equivalent(lambda a, b, c: a & (b | c), lambda a, b, c: (a & b) | (a & c), 3)",
+     "True"
+    ],
+    [
+     "equivalent(lambda a, b, c: a | (b & c), lambda a, b, c: (a | b) & c, 3)",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "xor-from-nand",
+   "title": {
+    "en": "XOR from NAND",
+    "es": "XOR con NAND"
+   },
+   "prompt": {
+    "en": "Using only the given `NAND` function (no `^`, `&` or `|` of your own), write `XOR(a, b)`. It should return 1 when exactly one input is 1. Four NAND calls are enough.",
+    "es": "Usando solo la función `NAND` dada (sin `^`, `&` ni `|` propios), escribe `XOR(a, b)`. Debe devolver 1 cuando exactamente una entrada es 1. Bastan cuatro llamadas a NAND."
+   },
+   "starter": "def NAND(a, b):\n    return 1 - (a & b)\n\n\ndef XOR(a, b):\n    pass\n",
+   "solution": "def NAND(a, b):\n    return 1 - (a & b)\n\n\ndef XOR(a, b):\n    n = NAND(a, b)\n    return NAND(NAND(a, n), NAND(b, n))\n",
+   "hint": {
+    "en": "Compute `n = NAND(a, b)` once, then combine `NAND(a, n)` and `NAND(b, n)` with one more NAND.",
+    "es": "Calcula `n = NAND(a, b)` una vez y luego combina `NAND(a, n)` y `NAND(b, n)` con una NAND más."
+   },
+   "tests": [
+    [
+     "XOR(0, 0)",
+     "0"
+    ],
+    [
+     "XOR(0, 1)",
+     "1"
+    ],
+    [
+     "XOR(1, 0)",
+     "1"
+    ],
+    [
+     "XOR(1, 1)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "mux4",
+   "title": {
+    "en": "A 4-to-1 multiplexer",
+    "es": "Un multiplexor de 4 a 1"
+   },
+   "prompt": {
+    "en": "Write `mux4(d0, d1, d2, d3, s1, s0)` that returns the data input whose number is the select bits `s1 s0` read as binary: `00` gives `d0`, `01` gives `d1`, `10` gives `d2`, `11` gives `d3`. Build it from a 2-to-1 `mux2`.",
+    "es": "Escribe `mux4(d0, d1, d2, d3, s1, s0)` que devuelva la entrada de datos cuyo número son los bits de selección `s1 s0` leídos en binario: `00` da `d0`, `01` da `d1`, `10` da `d2`, `11` da `d3`. Constrúyelo con un `mux2` de 2 a 1."
+   },
+   "starter": "def mux2(a, b, s):\n    return (a & (1 - s)) | (b & s)\n\n\ndef mux4(d0, d1, d2, d3, s1, s0):\n    pass\n",
+   "solution": "def mux2(a, b, s):\n    return (a & (1 - s)) | (b & s)\n\n\ndef mux4(d0, d1, d2, d3, s1, s0):\n    return mux2(mux2(d0, d1, s0), mux2(d2, d3, s0), s1)\n",
+   "hint": {
+    "en": "Use `s0` to choose within each pair (`d0`/`d1` and `d2`/`d3`), then `s1` to choose between the two winners.",
+    "es": "Usa `s0` para elegir dentro de cada pareja (`d0`/`d1` y `d2`/`d3`) y luego `s1` para elegir entre las dos ganadoras."
+   },
+   "tests": [
+    [
+     "mux4(1, 0, 0, 0, 0, 0)",
+     "1"
+    ],
+    [
+     "mux4(0, 1, 0, 0, 0, 1)",
+     "1"
+    ],
+    [
+     "mux4(0, 0, 1, 0, 1, 0)",
+     "1"
+    ],
+    [
+     "mux4(1, 1, 1, 0, 1, 1)",
+     "0"
+    ],
+    [
+     "[mux4(0, 1, 1, 0, a, b) for a in (0, 1) for b in (0, 1)]",
+     "[0, 1, 1, 0]"
+    ]
+   ]
+  },
+  {
+   "id": "sub8",
+   "title": {
+    "en": "Subtract with an adder",
+    "es": "Resta con un sumador"
+   },
+   "prompt": {
+    "en": "Write `sub8(x, y)` for bytes 0–255 that returns `(result, carry)` the way an adder-subtractor does: add `x`, the bits of `y` flipped, and 1, keep the low 8 bits as the result and bit 8 as the carry. `sub8(5, 7)` is `(254, 0)`.",
+    "es": "Escribe `sub8(x, y)` para bytes de 0 a 255 que devuelva `(result, carry)` como lo hace un sumador-restador: suma `x`, los bits de `y` invertidos y 1, conserva los 8 bits bajos como resultado y el bit 8 como acarreo. `sub8(5, 7)` es `(254, 0)`."
+   },
+   "starter": "def sub8(x, y):\n    pass\n",
+   "solution": "def sub8(x, y):\n    total = x + (~y & 0xFF) + 1\n    return total & 0xFF, total >> 8\n",
+   "hint": {
+    "en": "Flip the 8 bits of y with `~y & 0xFF`, add `x` and 1, then split the total with `& 0xFF` (result) and `>> 8` (carry).",
+    "es": "Invierte los 8 bits de y con `~y & 0xFF`, suma `x` y 1, y luego separa el total con `& 0xFF` (resultado) y `>> 8` (acarreo)."
+   },
+   "tests": [
+    [
+     "sub8(7, 5)",
+     "(2, 1)"
+    ],
+    [
+     "sub8(5, 7)",
+     "(254, 0)"
+    ],
+    [
+     "sub8(100, 100)",
+     "(0, 1)"
+    ],
+    [
+     "sub8(0, 1)",
+     "(255, 0)"
+    ],
+    [
+     "sub8(255, 0)",
+     "(255, 1)"
+    ]
+   ]
+  },
+  {
+   "id": "mini-alu",
+   "title": {
+    "en": "A small ALU with flags",
+    "es": "Una ALU pequeña con banderas"
+   },
+   "prompt": {
+    "en": "Write `alu(op, a, b)` for bytes that supports `\"ADD\"`, `\"SUB\"`, `\"AND\"` and `\"OR\"` and returns `(result, z, n)`: the 8-bit result, `z` = 1 if the result is 0, and `n` = the top bit (bit 7) of the result. Results wrap around like a real byte.",
+    "es": "Escribe `alu(op, a, b)` para bytes que admita `\"ADD\"`, `\"SUB\"`, `\"AND\"` y `\"OR\"` y devuelva `(result, z, n)`: el resultado de 8 bits, `z` = 1 si el resultado es 0, y `n` = el bit superior (bit 7) del resultado. Los resultados dan la vuelta como en un byte real."
+   },
+   "starter": "def alu(op, a, b):\n    result = 0\n    # compute the result, keep 8 bits, then the flags\n    return result\n",
+   "solution": "def alu(op, a, b):\n    if op == \"ADD\":\n        result = a + b\n    elif op == \"SUB\":\n        result = a - b\n    elif op == \"AND\":\n        result = a & b\n    else:\n        result = a | b\n    result &= 0xFF\n    return result, int(result == 0), result >> 7\n",
+   "hint": {
+    "en": "Compute the plain result, then `result &= 0xFF` keeps 8 bits (and turns negatives into their two's complement). `z` is `int(result == 0)` and `n` is `result >> 7`.",
+    "es": "Calcula el resultado normal y luego `result &= 0xFF` conserva 8 bits (y convierte los negativos en su complemento a dos). `z` es `int(result == 0)` y `n` es `result >> 7`."
+   },
+   "tests": [
+    [
+     "alu('ADD', 45, 27)",
+     "(72, 0, 0)"
+    ],
+    [
+     "alu('ADD', 200, 100)",
+     "(44, 0, 0)"
+    ],
+    [
+     "alu('SUB', 9, 9)",
+     "(0, 1, 0)"
+    ],
+    [
+     "alu('SUB', 5, 7)",
+     "(254, 0, 1)"
+    ],
+    [
+     "alu('AND', 12, 10)",
+     "(8, 0, 0)"
+    ],
+    [
+     "alu('OR', 128, 1)",
+     "(129, 0, 1)"
+    ]
+   ]
+  }
+ ],
+ "hcw-cpu-memory": [
+  {
+   "id": "encode",
+   "title": {
+    "en": "Encode an instruction",
+    "es": "Codifica una instrucción"
+   },
+   "prompt": {
+    "en": "Using the given `OPCODES` table, write `encode(text)` that turns an instruction like `\"ADD 13\"` into its byte: opcode in the high 4 bits, operand in the low 4 bits. Instructions without an operand, like `\"HLT\"`, use operand 0.",
+    "es": "Usando la tabla `OPCODES` dada, escribe `encode(text)` que convierta una instrucción como `\"ADD 13\"` en su byte: el código de operación en los 4 bits altos y el operando en los 4 bits bajos. Las instrucciones sin operando, como `\"HLT\"`, usan operando 0."
+   },
+   "starter": "OPCODES = {\"NOP\": 0, \"LDA\": 1, \"ADD\": 2, \"SUB\": 3, \"STA\": 4, \"LDI\": 5,\n           \"JMP\": 6, \"JZ\": 8, \"OUT\": 14, \"HLT\": 15}\n\n\ndef encode(text):\n    pass\n",
+   "solution": "OPCODES = {\"NOP\": 0, \"LDA\": 1, \"ADD\": 2, \"SUB\": 3, \"STA\": 4, \"LDI\": 5,\n           \"JMP\": 6, \"JZ\": 8, \"OUT\": 14, \"HLT\": 15}\n\n\ndef encode(text):\n    parts = text.split()\n    operand = int(parts[1]) if len(parts) > 1 else 0\n    return (OPCODES[parts[0]] << 4) | operand\n",
+   "hint": {
+    "en": "Split the text, look up the opcode, shift it left by 4 and combine it with the operand using `|`.",
+    "es": "Separa el texto, busca el código de operación, desplázalo 4 bits a la izquierda y combínalo con el operando usando `|`."
+   },
+   "tests": [
+    [
+     "encode('ADD 13')",
+     "0x2D"
+    ],
+    [
+     "encode('LDA 14')",
+     "0x1E"
+    ],
+    [
+     "encode('HLT')",
+     "0xF0"
+    ],
+    [
+     "encode('OUT')",
+     "0xE0"
+    ],
+    [
+     "encode('JZ 8')",
+     "0x88"
+    ]
+   ]
+  },
+  {
+   "id": "decode",
+   "title": {
+    "en": "Decode a byte",
+    "es": "Decodifica un byte"
+   },
+   "prompt": {
+    "en": "Write `decode(byte)` that returns `(name, operand)` for a one-byte instruction, using the `NAMES` table (opcode number → name). `decode(0x3C)` is `(\"SUB\", 12)`. Unknown opcodes give the name `\"???\"`.",
+    "es": "Escribe `decode(byte)` que devuelva `(name, operand)` para una instrucción de un byte, usando la tabla `NAMES` (número de código → nombre). `decode(0x3C)` es `(\"SUB\", 12)`. Los códigos desconocidos dan el nombre `\"???\"`."
+   },
+   "starter": "NAMES = {0: \"NOP\", 1: \"LDA\", 2: \"ADD\", 3: \"SUB\", 4: \"STA\", 5: \"LDI\",\n         6: \"JMP\", 8: \"JZ\", 14: \"OUT\", 15: \"HLT\"}\n\n\ndef decode(byte):\n    pass\n",
+   "solution": "NAMES = {0: \"NOP\", 1: \"LDA\", 2: \"ADD\", 3: \"SUB\", 4: \"STA\", 5: \"LDI\",\n         6: \"JMP\", 8: \"JZ\", 14: \"OUT\", 15: \"HLT\"}\n\n\ndef decode(byte):\n    return NAMES.get(byte >> 4, \"???\"), byte & 0x0F\n",
+   "hint": {
+    "en": "`byte >> 4` is the opcode and `byte & 0x0F` the operand; `NAMES.get(code, \"???\")` handles unknown codes.",
+    "es": "`byte >> 4` es el código de operación y `byte & 0x0F` el operando; `NAMES.get(code, \"???\")` maneja los códigos desconocidos."
+   },
+   "tests": [
+    [
+     "decode(0x3C)",
+     "('SUB', 12)"
+    ],
+    [
+     "decode(0x2D)",
+     "('ADD', 13)"
+    ],
+    [
+     "decode(0xF0)",
+     "('HLT', 0)"
+    ],
+    [
+     "decode(0x97)",
+     "('???', 7)"
+    ]
+   ]
+  },
+  {
+   "id": "run-cpu",
+   "title": {
+    "en": "Run the tiny CPU",
+    "es": "Ejecuta la CPU diminuta"
+   },
+   "prompt": {
+    "en": "Write `run(memory)` for the 16-byte computer from the examples (opcodes LDA 1, ADD 2, SUB 3, STA 4, LDI 5, JMP 6, JZ 8, OUT 14, HLT 15; ADD and SUB set the zero flag and wrap at 256). Start with A = 0 and PC = 0, and return the list of values printed by `OUT` when the CPU reaches `HLT`.",
+    "es": "Escribe `run(memory)` para la computadora de 16 bytes de los ejemplos (códigos LDA 1, ADD 2, SUB 3, STA 4, LDI 5, JMP 6, JZ 8, OUT 14, HLT 15; ADD y SUB fijan la bandera de cero y dan la vuelta en 256). Empieza con A = 0 y PC = 0, y devuelve la lista de valores impresos por `OUT` cuando la CPU llegue a `HLT`."
+   },
+   "starter": "def run(memory):\n    memory = list(memory)\n    a, pc, zero, out = 0, 0, 0, []\n    # fetch memory[pc], advance pc, decode, execute\n    return out\n",
+   "solution": "def run(memory):\n    memory = list(memory)\n    a, pc, zero, out = 0, 0, 0, []\n    while True:\n        ir = memory[pc]\n        pc = (pc + 1) % 16\n        op, arg = ir >> 4, ir & 15\n        if op == 1: a = memory[arg]\n        elif op == 2: a = (a + memory[arg]) % 256; zero = int(a == 0)\n        elif op == 3: a = (a - memory[arg]) % 256; zero = int(a == 0)\n        elif op == 4: memory[arg] = a\n        elif op == 5: a = arg\n        elif op == 6: pc = arg\n        elif op == 8 and zero: pc = arg\n        elif op == 14: out.append(a)\n        elif op == 15: return out\n",
+   "hint": {
+    "en": "Loop forever: `ir = memory[pc]`, then `pc += 1`, split `ir` into `ir >> 4` and `ir & 15`, and handle each opcode with `if`/`elif`. Return `out` on opcode 15.",
+    "es": "Repite sin fin: `ir = memory[pc]`, luego `pc += 1`, separa `ir` en `ir >> 4` e `ir & 15`, y maneja cada código con `if`/`elif`. Devuelve `out` con el código 15."
+   },
+   "tests": [
+    [
+     "run([0x1E, 0x2F, 0xE0, 0xF0] + [0] * 10 + [20, 22])",
+     "[42]"
+    ],
+    [
+     "run([0x53, 0xE0, 0x3F, 0x85, 0x61, 0xF0] + [0] * 9 + [1])",
+     "[3, 2, 1]"
+    ],
+    [
+     "run([0x1E, 0x2D, 0x4E, 0x1C, 0x3F, 0x4C, 0x88, 0x60, 0x1E, 0xE0, 0xF0, 0, 5, 7, 0, 1])",
+     "[35]"
+    ]
+   ]
+  },
+  {
+   "id": "cache-hits",
+   "title": {
+    "en": "Count cache hits",
+    "es": "Cuenta los aciertos de caché"
+   },
+   "prompt": {
+    "en": "Write `simulate(addresses, lines, block_size)` for a direct-mapped cache that starts empty. A block is `addr // block_size` and it lives in line `block % lines`. Return `(hits, misses)`.",
+    "es": "Escribe `simulate(addresses, lines, block_size)` para una caché de mapeo directo que empieza vacía. Un bloque es `addr // block_size` y vive en la línea `block % lines`. Devuelve `(hits, misses)`."
+   },
+   "starter": "def simulate(addresses, lines, block_size):\n    hits = misses = 0\n    return hits, misses\n",
+   "solution": "def simulate(addresses, lines, block_size):\n    tags = [None] * lines\n    hits = misses = 0\n    for addr in addresses:\n        block = addr // block_size\n        line = block % lines\n        if tags[line] == block:\n            hits += 1\n        else:\n            tags[line] = block\n            misses += 1\n    return hits, misses\n",
+   "hint": {
+    "en": "Keep a list `tags` with the block stored in each line (start with `None`). A hit is when `tags[line] == block`; on a miss, store the block there.",
+    "es": "Guarda una lista `tags` con el bloque que hay en cada línea (empieza con `None`). Es un acierto cuando `tags[line] == block`; en un fallo, guarda ahí el bloque."
+   },
+   "tests": [
+    [
+     "simulate(range(8), 4, 4)",
+     "(6, 2)"
+    ],
+    [
+     "simulate(list(range(16)) * 2, 4, 4)",
+     "(28, 4)"
+    ],
+    [
+     "simulate([0, 16] * 4, 4, 4)",
+     "(0, 8)"
+    ],
+    [
+     "simulate([0, 16] * 4, 8, 4)",
+     "(6, 2)"
+    ],
+    [
+     "simulate([], 4, 4)",
+     "(0, 0)"
+    ]
+   ]
+  },
+  {
+   "id": "avg-time",
+   "title": {
+    "en": "Average memory time",
+    "es": "Tiempo promedio de memoria"
+   },
+   "prompt": {
+    "en": "Write `average_ns(hit_rate, hit_ns, miss_ns)` that returns the average time of one memory read: the fraction `hit_rate` of reads takes `hit_ns`, the rest take `miss_ns`. Round the result to 2 decimals.",
+    "es": "Escribe `average_ns(hit_rate, hit_ns, miss_ns)` que devuelva el tiempo promedio de una lectura de memoria: la fracción `hit_rate` de las lecturas tarda `hit_ns` y el resto tarda `miss_ns`. Redondea el resultado a 2 decimales."
+   },
+   "starter": "def average_ns(hit_rate, hit_ns, miss_ns):\n    pass\n",
+   "solution": "def average_ns(hit_rate, hit_ns, miss_ns):\n    return round(hit_rate * hit_ns + (1 - hit_rate) * miss_ns, 2)\n",
+   "hint": {
+    "en": "It is a weighted average: `hit_rate * hit_ns + (1 - hit_rate) * miss_ns`, then `round(..., 2)`.",
+    "es": "Es un promedio ponderado: `hit_rate * hit_ns + (1 - hit_rate) * miss_ns`, y luego `round(..., 2)`."
+   },
+   "tests": [
+    [
+     "average_ns(0.9, 1, 100)",
+     "10.9"
+    ],
+    [
+     "average_ns(1.0, 1, 100)",
+     "1.0"
+    ],
+    [
+     "average_ns(0.0, 1, 100)",
+     "100.0"
+    ],
+    [
+     "average_ns(0.99, 2, 120)",
+     "3.18"
+    ]
+   ]
+  },
+  {
+   "id": "amdahl",
+   "title": {
+    "en": "Amdahl's law",
+    "es": "La ley de Amdahl"
+   },
+   "prompt": {
+    "en": "Write `speedup(parallel, cores)` that returns the speedup from Amdahl's law, `1 / ((1 - parallel) + parallel / cores)`, rounded to 2 decimals. `parallel` is the fraction of the work that can be split (0 to 1).",
+    "es": "Escribe `speedup(parallel, cores)` que devuelva la aceleración según la ley de Amdahl, `1 / ((1 - parallel) + parallel / cores)`, redondeada a 2 decimales. `parallel` es la fracción del trabajo que se puede repartir (de 0 a 1)."
+   },
+   "starter": "def speedup(parallel, cores):\n    pass\n",
+   "solution": "def speedup(parallel, cores):\n    return round(1 / ((1 - parallel) + parallel / cores), 2)\n",
+   "hint": {
+    "en": "Translate the formula directly and wrap it in `round(..., 2)`.",
+    "es": "Traduce la fórmula directamente y envuélvela en `round(..., 2)`."
+   },
+   "tests": [
+    [
+     "speedup(0.9, 4)",
+     "3.08"
+    ],
+    [
+     "speedup(0.9, 64)",
+     "8.77"
+    ],
+    [
+     "speedup(0.75, 4)",
+     "2.29"
+    ],
+    [
+     "speedup(0.0, 8)",
+     "1.0"
+    ],
+    [
+     "speedup(1.0, 8)",
+     "8.0"
+    ]
+   ]
+  }
+ ],
+ "hcw-operating-systems": [
+  {
+   "id": "translate",
+   "title": {
+    "en": "Translate an address",
+    "es": "Traduce una dirección"
+   },
+   "prompt": {
+    "en": "Write `translate(vaddr, table, page_size=4096)` that splits the virtual address into page and offset and returns the physical address `frame * page_size + offset`, where `table` maps page numbers to frames. If the page is missing, return the string `\"page fault\"`.",
+    "es": "Escribe `translate(vaddr, table, page_size=4096)` que separe la dirección virtual en página y desplazamiento y devuelva la dirección física `frame * page_size + offset`, donde `table` asigna números de página a marcos. Si la página no está, devuelve el texto `\"page fault\"`."
+   },
+   "starter": "def translate(vaddr, table, page_size=4096):\n    pass\n",
+   "solution": "def translate(vaddr, table, page_size=4096):\n    page, offset = divmod(vaddr, page_size)\n    if page not in table:\n        return \"page fault\"\n    return table[page] * page_size + offset\n",
+   "hint": {
+    "en": "`divmod(vaddr, page_size)` gives `(page, offset)` in one step. Check `page in table` before looking it up.",
+    "es": "`divmod(vaddr, page_size)` da `(page, offset)` en un paso. Revisa `page in table` antes de buscarla."
+   },
+   "tests": [
+    [
+     "translate(0x1234, {0: 7, 1: 3})",
+     "0x3234"
+    ],
+    [
+     "translate(16, {0: 7, 1: 3})",
+     "0x7010"
+    ],
+    [
+     "translate(0x5008, {0: 7, 1: 3})",
+     "'page fault'"
+    ],
+    [
+     "translate(100, {6: 2}, page_size=16)",
+     "36"
+    ],
+    [
+     "translate(4095, {0: 1})",
+     "8191"
+    ]
+   ]
+  },
+  {
+   "id": "can-access",
+   "title": {
+    "en": "Check a permission",
+    "es": "Revisa un permiso"
+   },
+   "prompt": {
+    "en": "Write `can(user, user_groups, owner, group, mode, want)` that returns `True` if the user may perform `want` (`\"r\"`, `\"w\"` or `\"x\"`) on a file with the given owner, group and octal `mode` such as `0o640`. Use the owner bits if the user is the owner, else the group bits if the file's group is in `user_groups`, else the other bits.",
+    "es": "Escribe `can(user, user_groups, owner, group, mode, want)` que devuelva `True` si el usuario puede hacer `want` (`\"r\"`, `\"w\"` o `\"x\"`) sobre un archivo con el dueño, el grupo y el `mode` octal dados, como `0o640`. Usa los bits del dueño si el usuario es el dueño, si no los del grupo si el grupo del archivo está en `user_groups`, y si no los de los demás."
+   },
+   "starter": "def can(user, user_groups, owner, group, mode, want):\n    pass\n",
+   "solution": "def can(user, user_groups, owner, group, mode, want):\n    if user == owner:\n        bits = mode >> 6\n    elif group in user_groups:\n        bits = mode >> 3\n    else:\n        bits = mode\n    return bool(bits & {\"r\": 4, \"w\": 2, \"x\": 1}[want])\n",
+   "hint": {
+    "en": "Shift `mode` right by 6 (owner), 3 (group) or 0 (others) so the three bits you need are at the bottom, then test r = 4, w = 2 or x = 1 with `&`.",
+    "es": "Desplaza `mode` a la derecha 6 (dueño), 3 (grupo) o 0 (demás) para que los tres bits que necesitas queden abajo, y luego prueba r = 4, w = 2 o x = 1 con `&`."
+   },
+   "tests": [
+    [
+     "can('ana', ['staff'], 'ana', 'staff', 0o640, 'w')",
+     "True"
+    ],
+    [
+     "can('ben', ['staff'], 'ana', 'staff', 0o640, 'r')",
+     "True"
+    ],
+    [
+     "can('ben', ['staff'], 'ana', 'staff', 0o640, 'w')",
+     "False"
+    ],
+    [
+     "can('eve', ['guests'], 'ana', 'staff', 0o640, 'r')",
+     "False"
+    ],
+    [
+     "can('eve', ['guests'], 'root', 'root', 0o755, 'x')",
+     "True"
+    ],
+    [
+     "can('ana', ['staff'], 'ana', 'staff', 0o070, 'r')",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "filemode",
+   "title": {
+    "en": "Write it like ls -l",
+    "es": "Escríbelo como ls -l"
+   },
+   "prompt": {
+    "en": "Write `mode_string(mode)` that turns the 9 permission bits of an octal mode into the `rwxrwxrwx` text that `ls -l` shows, with `-` for each missing permission. `mode_string(0o640)` is `\"rw-r-----\"`. Do not use the `stat` module.",
+    "es": "Escribe `mode_string(mode)` que convierta los 9 bits de permiso de un modo octal en el texto `rwxrwxrwx` que muestra `ls -l`, con `-` por cada permiso que falte. `mode_string(0o640)` es `\"rw-r-----\"`. No uses el módulo `stat`."
+   },
+   "starter": "def mode_string(mode):\n    pass\n",
+   "solution": "def mode_string(mode):\n    out = \"\"\n    for i in range(8, -1, -1):\n        letter = \"rwx\"[(8 - i) % 3]\n        out += letter if mode >> i & 1 else \"-\"\n    return out\n",
+   "hint": {
+    "en": "Go through bit 8 down to bit 0; the letters repeat `r`, `w`, `x`. Bit i is set when `mode >> i & 1` is 1.",
+    "es": "Recorre del bit 8 al bit 0; las letras se repiten `r`, `w`, `x`. El bit i está encendido cuando `mode >> i & 1` vale 1."
+   },
+   "tests": [
+    [
+     "mode_string(0o640)",
+     "'rw-r-----'"
+    ],
+    [
+     "mode_string(0o755)",
+     "'rwxr-xr-x'"
+    ],
+    [
+     "mode_string(0o600)",
+     "'rw-------'"
+    ],
+    [
+     "mode_string(0o777)",
+     "'rwxrwxrwx'"
+    ],
+    [
+     "mode_string(0)",
+     "'---------'"
+    ]
+   ]
+  },
+  {
+   "id": "blocks-needed",
+   "title": {
+    "en": "How many blocks?",
+    "es": "¿Cuántos bloques?"
+   },
+   "prompt": {
+    "en": "A file system stores files in fixed-size blocks, and even a 1-byte file uses a whole block (an empty file uses none). Write `blocks_needed(size, block=4096)` and `wasted(size, block=4096)`, the number of blocks and the unused bytes in the last block.",
+    "es": "Un sistema de archivos guarda los archivos en bloques de tamaño fijo, e incluso un archivo de 1 byte usa un bloque entero (un archivo vacío no usa ninguno). Escribe `blocks_needed(size, block=4096)` y `wasted(size, block=4096)`, el número de bloques y los bytes sin usar del último bloque."
+   },
+   "starter": "def blocks_needed(size, block=4096):\n    pass\n\n\ndef wasted(size, block=4096):\n    pass\n",
+   "solution": "def blocks_needed(size, block=4096):\n    return -(-size // block)\n\n\ndef wasted(size, block=4096):\n    return blocks_needed(size, block) * block - size\n",
+   "hint": {
+    "en": "Round up the division: `-(-size // block)` or `(size + block - 1) // block`. The waste is the space of all the blocks minus the file size.",
+    "es": "Redondea la división hacia arriba: `-(-size // block)` o `(size + block - 1) // block`. El desperdicio es el espacio de todos los bloques menos el tamaño del archivo."
+   },
+   "tests": [
+    [
+     "blocks_needed(1)",
+     "1"
+    ],
+    [
+     "blocks_needed(4096)",
+     "1"
+    ],
+    [
+     "blocks_needed(4097)",
+     "2"
+    ],
+    [
+     "blocks_needed(0)",
+     "0"
+    ],
+    [
+     "wasted(1)",
+     "4095"
+    ],
+    [
+     "wasted(20, 8)",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": "scheduler-trace",
+   "title": {
+    "en": "Round-robin timeline",
+    "es": "Línea de tiempo round-robin"
+   },
+   "prompt": {
+    "en": "Processes need only CPU time (no I/O). Write `timeline(jobs, slice)` where `jobs` is a list of `(name, ticks)` in arrival order, returning a string with the name of the process that runs in each tick under round-robin. `timeline([(\"A\", 3), (\"B\", 2)], 2)` is `\"AABBA\"`.",
+    "es": "Los procesos solo necesitan tiempo de CPU (sin E/S). Escribe `timeline(jobs, slice)` donde `jobs` es una lista de `(name, ticks)` en orden de llegada, que devuelva un texto con el nombre del proceso que corre en cada tic con round-robin. `timeline([(\"A\", 3), (\"B\", 2)], 2)` es `\"AABBA\"`."
+   },
+   "starter": "from collections import deque\n\n\ndef timeline(jobs, slice):\n    out = \"\"\n    return out\n",
+   "solution": "from collections import deque\n\n\ndef timeline(jobs, slice):\n    queue = deque([name, ticks] for name, ticks in jobs)\n    out = \"\"\n    while queue:\n        job = queue.popleft()\n        run = min(slice, job[1])\n        out += job[0] * run\n        job[1] -= run\n        if job[1]:\n            queue.append(job)\n    return out\n",
+   "hint": {
+    "en": "Keep a `deque` of `[name, ticks_left]`. Pop the front, run it for `min(slice, ticks_left)` ticks, and append it again if it still has work.",
+    "es": "Mantén un `deque` de `[name, ticks_left]`. Saca el del frente, ejecútalo `min(slice, ticks_left)` tics y vuelve a agregarlo si aún le queda trabajo."
+   },
+   "tests": [
+    [
+     "timeline([('A', 3), ('B', 2)], 2)",
+     "'AABBA'"
+    ],
+    [
+     "timeline([('A', 5), ('B', 3), ('C', 4)], 2)",
+     "'AABBCCAABCCA'"
+    ],
+    [
+     "timeline([('X', 4)], 3)",
+     "'XXXX'"
+    ],
+    [
+     "timeline([('A', 2), ('B', 2)], 1)",
+     "'ABAB'"
+    ],
+    [
+     "timeline([], 2)",
+     "''"
+    ]
+   ]
+  },
+  {
+   "id": "link-count",
+   "title": {
+    "en": "Links and deleting",
+    "es": "Enlaces y borrado"
+   },
+   "prompt": {
+    "en": "A directory maps names to inode numbers. Write `freed_after(directory, removals)` that deletes each name in `removals` (in order) and returns the sorted list of inode numbers whose last name was removed, meaning their blocks can now be freed.",
+    "es": "Un directorio asigna nombres a números de inodo. Escribe `freed_after(directory, removals)` que borre cada nombre de `removals` (en orden) y devuelva la lista ordenada de números de inodo a los que se les quitó su último nombre, es decir, cuyos bloques ya pueden liberarse."
+   },
+   "starter": "def freed_after(directory, removals):\n    pass\n",
+   "solution": "def freed_after(directory, removals):\n    directory = dict(directory)\n    links = {}\n    for inode in directory.values():\n        links[inode] = links.get(inode, 0) + 1\n    freed = []\n    for name in removals:\n        inode = directory.pop(name)\n        links[inode] -= 1\n        if links[inode] == 0:\n            freed.append(inode)\n    return sorted(freed)\n",
+   "hint": {
+    "en": "First count how many names point at each inode. Then, for each removal, pop the name, lower its inode's count, and record the inode when the count hits 0.",
+    "es": "Primero cuenta cuántos nombres apuntan a cada inodo. Luego, en cada borrado, quita el nombre, baja el contador de su inodo y registra el inodo cuando el contador llegue a 0."
+   },
+   "tests": [
+    [
+     "freed_after({'a.txt': 1, 'b.txt': 2}, ['a.txt'])",
+     "[1]"
+    ],
+    [
+     "freed_after({'todo': 2, 'today': 2}, ['todo'])",
+     "[]"
+    ],
+    [
+     "freed_after({'todo': 2, 'today': 2, 'x': 5}, ['todo', 'x', 'today'])",
+     "[2, 5]"
+    ],
+    [
+     "freed_after({'a': 1}, [])",
+     "[]"
+    ]
+   ]
+  }
+ ],
+ "hcw-networks-internet": [
+  {
+   "id": "same-network",
+   "title": {
+    "en": "Same network?",
+    "es": "¿La misma red?"
+   },
+   "prompt": {
+    "en": "Write `same_network(a, b, prefix)` that returns `True` when the IPv4 addresses `a` and `b` (strings like `\"192.168.1.20\"`) share their first `prefix` bits. Do it with plain integers: turn each address into a 32-bit number first.",
+    "es": "Escribe `same_network(a, b, prefix)` que devuelva `True` cuando las direcciones IPv4 `a` y `b` (textos como `\"192.168.1.20\"`) comparten sus primeros `prefix` bits. Hazlo con enteros simples: convierte primero cada dirección en un número de 32 bits."
+   },
+   "starter": "def to_int(addr):\n    # \"192.168.1.20\" -> one 32-bit number\n    pass\n\n\ndef same_network(a, b, prefix):\n    pass\n",
+   "solution": "def to_int(addr):\n    n = 0\n    for part in addr.split(\".\"):\n        n = n * 256 + int(part)\n    return n\n\n\ndef same_network(a, b, prefix):\n    shift = 32 - prefix\n    return to_int(a) >> shift == to_int(b) >> shift\n",
+   "hint": {
+    "en": "Build the number with `n = n * 256 + int(part)` for each of the four parts. Shifting right by `32 - prefix` throws away the host bits, so compare what is left.",
+    "es": "Construye el número con `n = n * 256 + int(part)` para cada una de las cuatro partes. Desplazar a la derecha `32 - prefix` bits descarta los bits del equipo, así que compara lo que queda."
+   },
+   "tests": [
+    [
+     "same_network('192.168.1.20', '192.168.1.37', 24)",
+     "True"
+    ],
+    [
+     "same_network('192.168.1.20', '192.168.2.37', 24)",
+     "False"
+    ],
+    [
+     "same_network('192.168.1.20', '192.168.2.37', 16)",
+     "True"
+    ],
+    [
+     "same_network('10.0.0.1', '10.0.0.200', 25)",
+     "False"
+    ],
+    [
+     "same_network('8.8.8.8', '1.1.1.1', 0)",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "longest-prefix",
+   "title": {
+    "en": "Pick the route",
+    "es": "Elige la ruta"
+   },
+   "prompt": {
+    "en": "A routing table is a list of `(network, prefix, next_hop)` where `network` is a 32-bit integer. Write `route(table, dest)` that returns the `next_hop` of the matching entry with the longest prefix (`dest` is also an integer). A route matches when the top `prefix` bits of `dest` and `network` are equal.",
+    "es": "Una tabla de enrutamiento es una lista de `(network, prefix, next_hop)` donde `network` es un entero de 32 bits. Escribe `route(table, dest)` que devuelva el `next_hop` de la entrada coincidente con el prefijo más largo (`dest` también es un entero). Una ruta coincide cuando los `prefix` bits superiores de `dest` y `network` son iguales."
+   },
+   "starter": "def route(table, dest):\n    pass\n",
+   "solution": "def route(table, dest):\n    best = None\n    for network, prefix, hop in table:\n        shift = 32 - prefix\n        if dest >> shift == network >> shift:\n            if best is None or prefix > best[0]:\n                best = (prefix, hop)\n    return best[1]\n",
+   "hint": {
+    "en": "Check each entry with `dest >> (32 - prefix) == network >> (32 - prefix)` and remember the matching one with the biggest prefix.",
+    "es": "Revisa cada entrada con `dest >> (32 - prefix) == network >> (32 - prefix)` y recuerda la coincidente con el prefijo más grande."
+   },
+   "tests": [
+    [
+     "route([(0, 0, 'isp'), (0xC0A80100, 24, 'lan')], 0xC0A80125)",
+     "'lan'"
+    ],
+    [
+     "route([(0, 0, 'isp'), (0xC0A80100, 24, 'lan')], 0x08080808)",
+     "'isp'"
+    ],
+    [
+     "route([(0, 0, 'isp'), (0xCB007100, 24, 'dc'), (0xCB007180, 25, 'dc-b')], 0xCB0071C8)",
+     "'dc-b'"
+    ],
+    [
+     "route([(0, 0, 'isp'), (0xCB007100, 24, 'dc'), (0xCB007180, 25, 'dc-b')], 0xCB00710A)",
+     "'dc'"
+    ]
+   ]
+  },
+  {
+   "id": "dns-resolve",
+   "title": {
+    "en": "Follow the aliases",
+    "es": "Sigue los alias"
+   },
+   "prompt": {
+    "en": "`records` maps names to `(kind, value)` with kind `\"A\"` (an address) or `\"CNAME\"` (an alias for another name). Write `resolve(name, records)` that follows aliases until it reaches an A record and returns the address, or returns `None` if a name is missing.",
+    "es": "`records` asigna nombres a `(kind, value)` con kind `\"A\"` (una dirección) o `\"CNAME\"` (un alias de otro nombre). Escribe `resolve(name, records)` que siga los alias hasta llegar a un registro A y devuelva la dirección, o devuelva `None` si falta algún nombre."
+   },
+   "starter": "def resolve(name, records):\n    pass\n",
+   "solution": "def resolve(name, records):\n    while name in records:\n        kind, value = records[name]\n        if kind == \"A\":\n            return value\n        name = value\n    return None\n",
+   "hint": {
+    "en": "Loop while the name is in `records`: return the value of an A record, or replace `name` with the CNAME's target and keep going.",
+    "es": "Repite mientras el nombre esté en `records`: devuelve el valor de un registro A, o reemplaza `name` por el destino del CNAME y sigue."
+   },
+   "tests": [
+    [
+     "resolve('example.com', {'example.com': ('A', '203.0.113.10')})",
+     "'203.0.113.10'"
+    ],
+    [
+     "resolve('www.example.com', {'www.example.com': ('CNAME', 'example.com'), 'example.com': ('A', '203.0.113.10')})",
+     "'203.0.113.10'"
+    ],
+    [
+     "resolve('a.test', {'a.test': ('CNAME', 'b.test'), 'b.test': ('CNAME', 'c.test'), 'c.test': ('A', '198.51.100.7')})",
+     "'198.51.100.7'"
+    ],
+    [
+     "resolve('missing.test', {})",
+     "None"
+    ],
+    [
+     "resolve('a.test', {'a.test': ('CNAME', 'gone.test')})",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "tcp-ack",
+   "title": {
+    "en": "Cumulative ACKs",
+    "es": "ACK acumulados"
+   },
+   "prompt": {
+    "en": "Segments arrive as `(seq, data)` in any order, where `seq` is the position of the first byte. Write `acks(arrivals)` that returns the list of ACK numbers the receiver sends after each arrival: the position of the first byte it does not have yet, counting from 0.",
+    "es": "Los segmentos llegan como `(seq, data)` en cualquier orden, donde `seq` es la posición del primer byte. Escribe `acks(arrivals)` que devuelva la lista de números de ACK que envía el receptor después de cada llegada: la posición del primer byte que todavía no tiene, contando desde 0."
+   },
+   "starter": "def acks(arrivals):\n    result = []\n    return result\n",
+   "solution": "def acks(arrivals):\n    received, expected, result = {}, 0, []\n    for seq, data in arrivals:\n        received[seq] = data\n        while expected in received:\n            expected += len(received[expected])\n        result.append(expected)\n    return result\n",
+   "hint": {
+    "en": "Store every segment in a dict by `seq`. After each arrival, advance `expected` while a segment starts exactly at `expected`, adding its length.",
+    "es": "Guarda cada segmento en un diccionario por `seq`. Después de cada llegada, avanza `expected` mientras haya un segmento que empiece justo en `expected`, sumando su longitud."
+   },
+   "tests": [
+    [
+     "acks([(0, 'hello'), (5, 'world')])",
+     "[5, 10]"
+    ],
+    [
+     "acks([(5, 'world'), (0, 'hello')])",
+     "[0, 10]"
+    ],
+    [
+     "acks([(0, 'Packe'), (10, 'n get'), (15, ' lost'), (5, 'ts ca'), (20, '!')])",
+     "[5, 5, 5, 20, 21]"
+    ],
+    [
+     "acks([])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "parse-response",
+   "title": {
+    "en": "Parse an HTTP response",
+    "es": "Analiza una respuesta HTTP"
+   },
+   "prompt": {
+    "en": "Write `parse(response)` that splits a raw HTTP response into `(status_code, headers, body)`: the code as an `int`, the headers as a dict, and the body as a string. Lines end with `\\r\\n` and a blank line separates the head from the body.",
+    "es": "Escribe `parse(response)` que separe una respuesta HTTP cruda en `(status_code, headers, body)`: el código como `int`, los encabezados como diccionario y el cuerpo como texto. Las líneas terminan en `\\r\\n` y una línea en blanco separa la cabecera del cuerpo."
+   },
+   "starter": "def parse(response):\n    pass\n",
+   "solution": "def parse(response):\n    head, body = response.split(\"\\r\\n\\r\\n\", 1)\n    status_line, *lines = head.split(\"\\r\\n\")\n    headers = dict(line.split(\": \", 1) for line in lines)\n    return int(status_line.split(\" \")[1]), headers, body\n",
+   "hint": {
+    "en": "`response.split(\"\\r\\n\\r\\n\", 1)` separates head and body. The first head line is the status line; its second word is the code. Split each other line on `\": \"` once.",
+    "es": "`response.split(\"\\r\\n\\r\\n\", 1)` separa cabecera y cuerpo. La primera línea de la cabecera es la línea de estado; su segunda palabra es el código. Divide cada una de las otras líneas en `\": \"` una sola vez."
+   },
+   "tests": [
+    [
+     "parse('HTTP/1.1 200 OK\\r\\nContent-Type: text/html\\r\\n\\r\\n<h1>Hi</h1>')",
+     "(200, {'Content-Type': 'text/html'}, '<h1>Hi</h1>')"
+    ],
+    [
+     "parse('HTTP/1.1 301 Moved Permanently\\r\\nLocation: /\\r\\n\\r\\n')",
+     "(301, {'Location': '/'}, '')"
+    ],
+    [
+     "parse('HTTP/1.1 404 Not Found\\r\\nContent-Length: 9\\r\\nServer: tiny\\r\\n\\r\\nNot found')[1]['Server']",
+     "'tiny'"
+    ],
+    [
+     "parse('HTTP/1.1 204 No Content\\r\\n\\r\\n')",
+     "(204, {}, '')"
+    ]
+   ]
+  },
+  {
+   "id": "page-time",
+   "title": {
+    "en": "Page load budget",
+    "es": "Presupuesto de carga"
+   },
+   "prompt": {
+    "en": "Write `load_ms(rtt, dns_queries, dns_rtt, new_connection, files)` that estimates a page load: `dns_queries × dns_rtt`, plus 2 round trips (TCP and TLS handshakes) if `new_connection` is true, plus one round trip per file in `files` (a list of sizes in bytes) plus `size // 10000` ms of transfer each.",
+    "es": "Escribe `load_ms(rtt, dns_queries, dns_rtt, new_connection, files)` que estime la carga de una página: `dns_queries × dns_rtt`, más 2 viajes de ida y vuelta (saludos de TCP y TLS) si `new_connection` es verdadero, más un viaje de ida y vuelta por cada archivo de `files` (una lista de tamaños en bytes) más `size // 10000` ms de transferencia por cada uno."
+   },
+   "starter": "def load_ms(rtt, dns_queries, dns_rtt, new_connection, files):\n    pass\n",
+   "solution": "def load_ms(rtt, dns_queries, dns_rtt, new_connection, files):\n    total = dns_queries * dns_rtt\n    if new_connection:\n        total += 2 * rtt\n    for size in files:\n        total += rtt + size // 10000\n    return total\n",
+   "hint": {
+    "en": "Add the parts one by one: DNS, the two handshakes only for a new connection, then `rtt + size // 10000` for every file.",
+    "es": "Suma las partes una por una: el DNS, los dos saludos solo para una conexión nueva y luego `rtt + size // 10000` por cada archivo."
+   },
+   "tests": [
+    [
+     "load_ms(40, 3, 30, True, [30000])",
+     "213"
+    ],
+    [
+     "load_ms(40, 0, 30, False, [30000, 12000, 45000, 400000])",
+     "208"
+    ],
+    [
+     "load_ms(100, 1, 20, True, [])",
+     "220"
+    ],
+    [
+     "load_ms(10, 0, 0, False, [9999])",
+     "10"
     ]
    ]
   }

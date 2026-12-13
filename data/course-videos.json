@@ -4004,6 +4004,166 @@
     }
    }
   },
+  "hcw-logic-gates": {
+   "series": {
+    "id": "PLFt_AvWsXl0dPhqVsKt1Ni_46ARyiCGSq",
+    "type": "playlist",
+    "title": "Exploring How Computers Work",
+    "channel": "Sebastian Lague"
+   },
+   "topics": {
+    "Boolean Logic": {
+     "id": "gI-qXk7XojA",
+     "type": "video",
+     "title": "Boolean Logic & Logic Gates: Crash Course Computer Science #3",
+     "channel": "CrashCourse"
+    },
+    "NAND: The Universal Gate": {
+     "id": "ChtmE09BSy0",
+     "type": "video",
+     "title": "NAND Gate as Universal Gate (Part 1)",
+     "channel": "Neso Academy"
+    },
+    "Multiplexers and Decoders": {
+     "id": "FKvnmxte98A",
+     "type": "video",
+     "title": "Introduction to Multiplexers | MUX Basic",
+     "channel": "Neso Academy"
+    },
+    "Subtracting and Comparing": {
+     "id": "mOVOS9AjgFs",
+     "type": "video",
+     "title": "ALU Design",
+     "channel": "Ben Eater"
+    },
+    "Building an ALU": {
+     "id": "1I5ZMmrOfnA",
+     "type": "video",
+     "title": "How Computers Calculate - the ALU: Crash Course Computer Science #5",
+     "channel": "CrashCourse"
+    }
+   }
+  },
+  "hcw-cpu-memory": {
+   "series": {
+    "id": "PLowKtXNTBypGqImE405J2565dvjafglHU",
+    "type": "playlist",
+    "title": "Building an 8-bit breadboard computer!",
+    "channel": "Ben Eater"
+   },
+   "topics": {
+    "Remembering a Bit": {
+     "id": "fpnE6UAfbtU",
+     "type": "video",
+     "title": "Registers and RAM: Crash Course Computer Science #6",
+     "channel": "CrashCourse"
+    },
+    "Instructions as Numbers": {
+     "id": "zltgXvg6r3k",
+     "type": "video",
+     "title": "Instructions & Programs: Crash Course Computer Science #8",
+     "channel": "CrashCourse"
+    },
+    "A Stored-Program Computer": {
+     "id": "FZGugFqdr60",
+     "type": "video",
+     "title": "The Central Processing Unit (CPU): Crash Course Computer Science #7",
+     "channel": "CrashCourse"
+    },
+    "Caches and Locality": {
+     "id": "6JpLD3PUAZk",
+     "type": "video",
+     "title": "Why do CPUs Need Caches? - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Pipelines and Multiple Cores": {
+     "id": "rtAlC5J1U40",
+     "type": "video",
+     "title": "Advanced CPU Designs: Crash Course Computer Science #9",
+     "channel": "CrashCourse"
+    }
+   }
+  },
+  "hcw-operating-systems": {
+   "series": {
+    "id": "PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",
+    "type": "playlist",
+    "title": "Operating System",
+    "channel": "Neso Academy"
+   },
+   "topics": {
+    "From Program to Process": {
+     "id": "7ge7u5VUSbE",
+     "type": "video",
+     "title": "A PROGRAM is not a PROCESS.",
+     "channel": "Core Dumped"
+    },
+    "Process States and Scheduling": {
+     "id": "26QPDBe-NB8",
+     "type": "video",
+     "title": "Operating Systems: Crash Course Computer Science #18",
+     "channel": "CrashCourse"
+    },
+    "Virtual Memory and Paging": {
+     "id": "fGP6VHxqkIM",
+     "type": "video",
+     "title": "Virtual Memory Explained (including Paging)",
+     "channel": "BitLemon"
+    },
+    "Inside a File System": {
+     "id": "6KjMlm8hhFA",
+     "type": "video",
+     "title": "Linux inodes Explained",
+     "channel": "tutoriaLinux"
+    },
+    "System Calls and Permissions": {
+     "id": "2beOYY4S0B8",
+     "type": "video",
+     "title": "How Operating Systems ACTUALLY work (kernel mode vs. user mode)",
+     "channel": "Ben Dicken"
+    }
+   }
+  },
+  "hcw-networks-internet": {
+   "series": {
+    "id": "PLzdnOPI1iJNfMRZm5DDxco3UdsFegvuB7",
+    "type": "playlist",
+    "title": "How The Internet Works",
+    "channel": "CodeAI"
+   },
+   "topics": {
+    "Layers and Encapsulation": {
+     "id": "IZ_PnVXtMeY",
+     "type": "video",
+     "title": "1.5 Layering, encapsulation",
+     "channel": "JimKurose"
+    },
+    "IP Addresses and Routing": {
+     "id": "rYodcvhh7b8",
+     "type": "video",
+     "title": "Packet Traveling - How Packets Move Through a Network",
+     "channel": "Practical Networking"
+    },
+    "DNS: Names to Addresses": {
+     "id": "uOfonONtIuk",
+     "type": "video",
+     "title": "How DNS Works - Computerphile",
+     "channel": "Computerphile"
+    },
+    "TCP: Reliable Delivery": {
+     "id": "IADOV8UZO34",
+     "type": "video",
+     "title": "TCP a : Ensuring Your Data Gets There & in the Right Order! - Computerphile",
+     "channel": "Computerphile"
+    },
+    "HTTP and HTTPS": {
+     "id": "j9QmMEWmcfo",
+     "type": "video",
+     "title": "SSL, TLS, HTTPS Explained",
+     "channel": "ByteByteGo"
+    }
+   }
+  },
   "sec-passwords": {
    "series": {
     "id": "PLOspHqNVtKADkWLFt9OcziQF7EatuANSY",

@@ -261,7 +261,7 @@ const ROUTE_PAGES = [
         route: '/how-computers-work',
         filename: 'how-computers-work.html',
         title: 'How Computers Work | CS Course Atlas',
-        description: 'Bits and bytes, binary and hex, how text, images and sound are stored, logic gates, a CPU built step by step, operating systems and the internet, with runnable Python.',
+        description: 'Bits and bytes, binary and hex, how text, images and sound are stored, logic gates and an ALU built from NAND, latches, machine code, a stored-program CPU, caches and pipelines, how the operating system runs programs with processes, virtual memory and files, and what happens when you open a web page, with runnable Python.',
         heading: 'How Computers Work',
         lead: 'From bits to a running program.',
         moduleCategory: 'how-computers-work'

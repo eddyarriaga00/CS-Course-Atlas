@@ -122,6 +122,10 @@
   "hcw-data",
   "hcw-hardware",
   "hcw-software",
+  "hcw-logic-gates",
+  "hcw-cpu-memory",
+  "hcw-operating-systems",
+  "hcw-networks-internet",
   "sec-passwords",
   "sec-crypto",
   "sec-attacks",
@@ -633,7 +637,11 @@
   "bio-sequences": "bioinformatics",
   "bio-alignment": "bioinformatics",
   "bio-genomes": "bioinformatics",
-  "bio-evolution": "bioinformatics"
+  "bio-evolution": "bioinformatics",
+  "hcw-logic-gates": "how-computers-work",
+  "hcw-cpu-memory": "how-computers-work",
+  "hcw-operating-systems": "how-computers-work",
+  "hcw-networks-internet": "how-computers-work"
  },
  "modules": [
   {
@@ -2074,6 +2082,74 @@
    "es": {
     "title": "Del código al programa en ejecución",
     "description": "Qué pasa entre pulsar Ejecutar y ver la salida: compiladores e intérpretes, el sistema operativo, procesos y memoria, archivos y sistemas de archivos, y cómo viajan los datos por internet."
+   }
+  },
+  {
+   "id": "hcw-logic-gates",
+   "title": "Logic Gates to an ALU",
+   "description": "Build the calculating heart of a processor from a single kind of gate: Boolean logic and truth tables, De Morgan's laws, why NAND alone can build everything, multiplexers and decoders that choose between signals, subtraction and comparison with the same adder, and an 8-bit ALU with status flags.",
+   "difficulty": "beginner",
+   "topics": [
+    "Boolean Logic",
+    "NAND: The Universal Gate",
+    "Multiplexers and Decoders",
+    "Subtracting and Comparing",
+    "Building an ALU"
+   ],
+   "es": {
+    "title": "De las compuertas lógicas a una ALU",
+    "description": "Construye el corazón de cálculo de un procesador con un solo tipo de compuerta: lógica booleana y tablas de verdad, las leyes de De Morgan, por qué NAND por sí sola puede construirlo todo, multiplexores y decodificadores que eligen entre señales, restar y comparar con el mismo sumador, y una ALU de 8 bits con banderas de estado."
+   }
+  },
+  {
+   "id": "hcw-cpu-memory",
+   "title": "Inside the CPU: Memory, Machine Code and Caches",
+   "description": "How a processor remembers and runs a program: latches and registers built from gates, instructions encoded as bytes, a stored-program computer whose code and data share one memory, caches and locality, and how pipelines and multiple cores make CPUs faster.",
+   "difficulty": "beginner",
+   "topics": [
+    "Remembering a Bit",
+    "Instructions as Numbers",
+    "A Stored-Program Computer",
+    "Caches and Locality",
+    "Pipelines and Multiple Cores"
+   ],
+   "es": {
+    "title": "Dentro de la CPU: memoria, código máquina y cachés",
+    "description": "Cómo un procesador recuerda y ejecuta un programa: latches y registros construidos con compuertas, instrucciones codificadas como bytes, una computadora de programa almacenado cuyo código y datos comparten una sola memoria, las cachés y la localidad, y cómo los pipelines y los varios núcleos hacen más rápidas a las CPU."
+   }
+  },
+  {
+   "id": "hcw-operating-systems",
+   "title": "How the Operating System Runs Your Program",
+   "description": "What the operating system does from the moment you start a program: loading an executable into a new process, sharing one CPU between many processes with states and time slices, giving each process its own virtual memory, storing files as inodes and blocks, and guarding everything with system calls and permissions.",
+   "difficulty": "beginner",
+   "topics": [
+    "From Program to Process",
+    "Process States and Scheduling",
+    "Virtual Memory and Paging",
+    "Inside a File System",
+    "System Calls and Permissions"
+   ],
+   "es": {
+    "title": "Cómo el sistema operativo ejecuta tu programa",
+    "description": "Lo que hace el sistema operativo desde que inicias un programa: cargar un ejecutable en un proceso nuevo, repartir una CPU entre muchos procesos con estados y turnos de tiempo, dar a cada proceso su propia memoria virtual, guardar archivos como inodos y bloques, y protegerlo todo con llamadas al sistema y permisos."
+   }
+  },
+  {
+   "id": "hcw-networks-internet",
+   "title": "What Happens When You Open a Web Page",
+   "description": "Follow one page load across the internet: layers and encapsulation, IP addresses, routers and the TTL behind traceroute, DNS turning names into addresses with caching, TCP delivering every byte in order over a lossy network, and HTTP requests and responses wrapped in HTTPS encryption.",
+   "difficulty": "beginner",
+   "topics": [
+    "Layers and Encapsulation",
+    "IP Addresses and Routing",
+    "DNS: Names to Addresses",
+    "TCP: Reliable Delivery",
+    "HTTP and HTTPS"
+   ],
+   "es": {
+    "title": "Qué pasa cuando abres una página web",
+    "description": "Sigue la carga de una página a través de internet: capas y encapsulamiento, direcciones IP, routers y el TTL detrás de traceroute, DNS convirtiendo nombres en direcciones con caché, TCP entregando cada byte en orden sobre una red que pierde paquetes, y peticiones y respuestas HTTP envueltas en el cifrado de HTTPS."
    }
   },
   {

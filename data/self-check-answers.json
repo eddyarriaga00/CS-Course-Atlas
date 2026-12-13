@@ -366,7 +366,9 @@
     { "en": "1011 = 8 + 0 + 2 + 1 = 11. `0xA` is 10, which is `1010` in binary.",
       "es": "1011 = 8 + 0 + 2 + 1 = 11. `0xA` es 10, que en binario es `1010`." },
     { "en": "In two's complement the top bit is worth −128 instead of +128, so 11111111 = −128 + 127 = −1. Check: adding 1 gives 00000000 once the extra carry is dropped.",
-      "es": "En complemento a dos el bit más alto vale −128 en vez de +128, así que 11111111 = −128 + 127 = −1. Compruébalo: sumarle 1 da 00000000 al descartar el acarreo sobrante." }
+      "es": "En complemento a dos el bit más alto vale −128 en vez de +128, así que 11111111 = −128 + 127 = −1. Compruébalo: sumarle 1 da 00000000 al descartar el acarreo sobrante." },
+    { "en": "300 needs 9 bits (1 0010 1100). The register keeps only the low 8 bits, 0010 1100 = 44, which is 300 − 256. The 9th bit falls off as the carry, which is exactly what overflow means.",
+      "es": "300 necesita 9 bits (1 0010 1100). El registro conserva solo los 8 bits bajos, 0010 1100 = 44, que es 300 − 256. El noveno bit se cae como acarreo, que es exactamente lo que significa desbordamiento." }
   ],
   "hcw-data": [
     { "en": "A character is the symbol you see, like `é`. Its code point is the number Unicode gives it (U+00E9, 233). Bytes are how that number is stored in an encoding; in UTF-8, `é` takes two bytes.",
@@ -374,7 +376,9 @@
     { "en": "0.1 and 0.2 have no exact binary form, just as 1/3 has no exact decimal form, so each is stored slightly off. The tiny errors add up and show when the sum is printed in full.",
       "es": "0.1 y 0.2 no tienen una forma binaria exacta, igual que 1/3 no tiene una forma decimal exacta, así que cada uno se guarda un poco desviado. Los pequeños errores se suman y se notan al imprimir el resultado completo." },
     { "en": "Run-length encoding stores each run as a count plus a character. `aaaaabbb` has two long runs, so it shrinks to `5a3b` (8 → 4 characters). In `abcdef` every run has length 1, so it becomes `1a1b1c1d1e1f` (6 → 12): each letter gains a count.",
-      "es": "La codificación por longitud de racha guarda cada racha como un conteo más un carácter. `aaaaabbb` tiene dos rachas largas, así que se reduce a `5a3b` (de 8 a 4 caracteres). En `abcdef` cada racha mide 1, así que se vuelve `1a1b1c1d1e1f` (de 6 a 12): cada letra suma un conteo." }
+      "es": "La codificación por longitud de racha guarda cada racha como un conteo más un carácter. `aaaaabbb` tiene dos rachas largas, así que se reduce a `5a3b` (de 8 a 4 caracteres). En `abcdef` cada racha mide 1, así que se vuelve `1a1b1c1d1e1f` (de 6 a 12): cada letra suma un conteo." },
+    { "en": "Raw it is 12 million pixels × 3 bytes = 36 MB. JPEG is lossy: it throws away fine detail and color precision that eyes barely notice and stores the rest compactly. The discarded detail is gone for good, so re-saving a JPEG many times slowly degrades it.",
+      "es": "Sin comprimir son 12 millones de píxeles × 3 bytes = 36 MB. JPEG es con pérdida: descarta detalle fino y precisión de color que el ojo casi no nota y guarda el resto de forma compacta. El detalle descartado se pierde para siempre, por eso guardar un JPEG muchas veces lo va degradando." }
   ],
   "hcw-hardware": [
     { "en": "0 XOR 0 = 0, 0 XOR 1 = 1, 1 XOR 0 = 1, 1 XOR 1 = 0. Adding two bits gives a 1 in the sum column exactly when one of them is 1, and 1 + 1 = 10 leaves 0 in that column with a carry (the carry is the AND).",
@@ -382,7 +386,9 @@
     { "en": "RAM is fast but forgets everything when the power goes off, and it is smaller and more expensive. A disk keeps data without power and holds far more, but is much slower. Programs run from RAM; files live on the disk.",
       "es": "La RAM es rápida pero olvida todo al apagarse, y es más pequeña y cara. Un disco guarda los datos sin energía y almacena mucho más, pero es mucho más lento. Los programas se ejecutan desde la RAM; los archivos viven en el disco." },
     { "en": "The address of the next instruction to run. It normally moves to the following instruction; a jump puts a different address in it, which is how loops and `if` statements work.",
-      "es": "La dirección de la siguiente instrucción a ejecutar. Normalmente avanza a la instrucción siguiente; un salto pone otra dirección en él, y así funcionan los bucles y los `if`." }
+      "es": "La dirección de la siguiente instrucción a ejecutar. Normalmente avanza a la instrucción siguiente; un salto pone otra dirección en él, y así funcionan los bucles y los `if`." },
+    { "en": "Each full adder must wait for the carry from the column to its right, so in the worst case (like 0111...1 + 1) the carry ripples through all 64 columns one after another. Real CPUs use carry-lookahead tricks that compute carries for groups of bits in parallel.",
+      "es": "Cada sumador completo debe esperar el acarreo de la columna de su derecha, así que en el peor caso (como 0111...1 + 1) el acarreo recorre las 64 columnas una tras otra. Las CPU reales usan trucos de acarreo anticipado que calculan los acarreos de grupos de bits en paralelo." }
   ],
   "hcw-software": [
     { "en": "A compiler turns C into machine code for one kind of CPU (and operating system), so an x86 program will not run on ARM. A Python script is run by the Python interpreter, which is itself compiled for each CPU, so the same script runs wherever Python is installed.",
@@ -390,7 +396,49 @@
     { "en": "A request from a program to the operating system to do something it is not allowed to do directly. Examples: reading and writing files, opening a network connection, getting more memory, starting another program.",
       "es": "Una petición de un programa al sistema operativo para hacer algo que no puede hacer directamente. Ejemplos: leer y escribir archivos, abrir una conexión de red, pedir más memoria, iniciar otro programa." },
     { "en": "The browser looks up the name with DNS to get an IP address, opens a connection to that server (with a TLS handshake for https), sends an HTTP request, gets back HTML, then downloads the CSS, scripts and images it mentions and draws the page.",
-      "es": "El navegador busca el nombre con DNS para obtener una dirección IP, abre una conexión con ese servidor (con un intercambio TLS si es https), envía una petición HTTP, recibe HTML, y luego descarga el CSS, los scripts y las imágenes que menciona y dibuja la página." }
+      "es": "El navegador busca el nombre con DNS para obtener una dirección IP, abre una conexión con ese servidor (con un intercambio TLS si es https), envía una petición HTTP, recibe HTML, y luego descarga el CSS, los scripts y las imágenes que menciona y dibuja la página." },
+    { "en": "The stack holds one frame per active function call, with its local variables and where to return, and each frame disappears when its call returns. The heap holds objects that must outlive a single call, such as lists and dictionaries, and they stay until nothing refers to them.",
+      "es": "La pila guarda un marco por cada llamada a función activa, con sus variables locales y a dónde regresar, y cada marco desaparece cuando su llamada termina. El heap guarda los objetos que deben vivir más que una sola llamada, como listas y diccionarios, y se quedan hasta que nada los referencia." }
+  ],
+  "hcw-logic-gates": [
+    { "en": "NOT(a OR b) = NOT a AND NOT b. Row a = 1, b = 0: a OR b = 1, so the left side is 0; NOT a AND NOT b = 0 AND 1 = 0. Both are 0, and the other three rows match too.",
+      "es": "NOT(a OR b) = NOT a AND NOT b. Fila a = 1, b = 0: a OR b = 1, así que el lado izquierdo es 0; NOT a AND NOT b = 0 AND 1 = 0. Ambos dan 0, y las otras tres filas también coinciden." },
+    { "en": "Because NOT, AND and OR, and therefore every possible circuit, can be built from NAND gates alone. NOT a is NAND(a, a): if a is 1 both inputs are 1 and the output is 0; if a is 0 the output is 1.",
+      "es": "Porque NOT, AND y OR, y por lo tanto cualquier circuito posible, se pueden construir solo con compuertas NAND. NOT a es NAND(a, a): si a es 1 ambas entradas son 1 y la salida es 0; si a es 0 la salida es 1." },
+    { "en": "OR: the select bits form the row number, and the output is 0 only for row 00 and 1 for rows 01, 10 and 11, which is exactly the OR truth table.",
+      "es": "OR: los bits de selección forman el número de fila, y la salida es 0 solo en la fila 00 y 1 en las filas 01, 10 y 11, que es justo la tabla de verdad de OR." },
+    { "en": "It adds NOT 12 + 1, the two's complement of 12 (11110100 = 244). 9 + 244 = 253 = 11111101, which is −3 as a signed byte, and the carry out is 0. Carry 0 means a borrow was needed, so 9 < 12.",
+      "es": "Suma NOT 12 + 1, el complemento a dos de 12 (11110100 = 244). 9 + 244 = 253 = 11111101, que es −3 como byte con signo, y el acarreo de salida es 0. Acarreo 0 significa que hizo falta un préstamo, así que 9 < 12." }
+  ],
+  "hcw-cpu-memory": [
+    { "en": "It keeps outputting whatever it stored last (Q stays 1 after a set, 0 after a reset). Holding a value with no input pushing it is exactly what memory means.",
+      "es": "Sigue entregando lo último que guardó (Q se queda en 1 después de un set y en 0 después de un reset). Mantener un valor sin que ninguna entrada lo empuje es justamente lo que significa memoria." },
+    { "en": "0x3C is 0011 1100: opcode 3 is SUB and the operand is 12, so it means `SUB 12`. Yes: as data the same byte is the number 60 (or the character '<'); only how the CPU uses it decides.",
+      "es": "0x3C es 0011 1100: el código 3 es SUB y el operando es 12, así que significa `SUB 12`. Sí: como dato el mismo byte es el número 60 (o el carácter '<'); solo el uso que le da la CPU lo decide." },
+    { "en": "The grid is stored row by row, so neighbours in a row share a cache block: one miss loads 8 cells and the next 7 reads hit. Going down a column jumps a whole row each time, so every read lands in a different block and, with a small cache, evicts the block it will need next.",
+      "es": "La cuadrícula se guarda fila por fila, así que los vecinos de una fila comparten un bloque de caché: un fallo carga 8 celdas y las 7 lecturas siguientes aciertan. Bajar por una columna salta una fila entera cada vez, así que cada lectura cae en un bloque distinto y, con una caché pequeña, desaloja el bloque que necesitará después." },
+    { "en": "With 4 cores: 1 / (0.25 + 0.75/4) = 1 / 0.4375 ≈ 2.29×. With infinitely many cores the parallel part takes no time, so the limit is 1 / 0.25 = 4×.",
+      "es": "Con 4 núcleos: 1 / (0.25 + 0.75/4) = 1 / 0.4375 ≈ 2.29×. Con infinitos núcleos la parte paralela no toma tiempo, así que el límite es 1 / 0.25 = 4×." }
+  ],
+  "hcw-operating-systems": [
+    { "en": "One program (one executable file) and two processes. Each process has its own PID and its own copy of the data and stack, so typing in one window does not change the other; only read-only code can be shared.",
+      "es": "Un programa (un archivo ejecutable) y dos procesos. Cada proceso tiene su propio PID y su propia copia de los datos y la pila, así que escribir en una ventana no cambia la otra; solo se puede compartir el código de solo lectura." },
+    { "en": "A CPU-bound process would keep the CPU forever, so the scheduler takes it away when its time slice ends. An I/O-bound process soon asks for I/O and blocks, giving the CPU up voluntarily before its slice is over.",
+      "es": "Un proceso que usa mucha CPU la retendría para siempre, así que el planificador se la quita cuando termina su turno. Un proceso que hace mucha E/S pronto pide E/S y se bloquea, cediendo la CPU por su cuenta antes de que acabe su turno." },
+    { "en": "0x3010 = 12304 = 3 × 4096 + 16, so page 3, offset 16 (0x010). If page 3 is not mapped, the CPU raises a page fault: the OS either loads or allocates the page and retries, or, if the address is invalid, stops the program with a segmentation fault.",
+      "es": "0x3010 = 12304 = 3 × 4096 + 16, así que página 3, desplazamiento 16 (0x010). Si la página 3 no está asignada, la CPU provoca un fallo de página: el SO carga o reserva la página y reintenta, o, si la dirección no es válida, detiene el programa con un fallo de segmentación." },
+    { "en": "Only that directory entry is removed and the inode's link count drops from 2 to 1. The inode and its blocks stay, and the file is still reachable through the other name; the blocks are freed only when the count reaches 0.",
+      "es": "Solo se quita esa entrada del directorio y el contador de enlaces del inodo baja de 2 a 1. El inodo y sus bloques se quedan, y el archivo sigue accesible por el otro nombre; los bloques se liberan solo cuando el contador llega a 0." }
+  ],
+  "hcw-networks-internet": [
+    { "en": "The transport layer (TCP or UDP) adds the ports, and the network layer (IP) adds the source and destination addresses. A router's only job is to choose the next hop toward the destination address, so it reads the IP header and leaves the TCP and HTTP inside untouched.",
+      "es": "La capa de transporte (TCP o UDP) agrega los puertos y la capa de red (IP) agrega las direcciones de origen y destino. El único trabajo de un router es elegir el siguiente salto hacia la dirección de destino, así que lee el encabezado IP y deja intactos el TCP y el HTTP de adentro." },
+    { "en": "192.168.1.200 is on 192.168.1.0/24 because its first 24 bits (192.168.1) match, so the computer sends to it directly on the local network. 192.168.2.5 is not, so the computer hands the packet to its router (the default gateway) to forward.",
+      "es": "192.168.1.200 sí está en 192.168.1.0/24 porque sus primeros 24 bits (192.168.1) coinciden, así que la computadora le envía directamente por la red local. 192.168.2.5 no lo está, así que la computadora le entrega el paquete a su router (la puerta de enlace predeterminada) para que lo reenvíe." },
+    { "en": "The answers from the first visit are cached in the browser, the operating system and the resolver, and the resolver also remembers which name servers handle the domain. Until the records' TTLs expire, the name is answered from a cache with no queries at all, or with one short query instead of three.",
+      "es": "Las respuestas de la primera visita quedan en caché en el navegador, el sistema operativo y el resolutor, y el resolutor también recuerda qué servidores de nombres manejan el dominio. Hasta que venzan los TTL de los registros, el nombre se responde desde una caché sin ninguna consulta, o con una consulta corta en vez de tres." },
+    { "en": "It keeps acknowledging 5, the first byte it is still missing. Segments 10, 15 and 20 are stored in a buffer, not delivered yet. The sender, seeing no acknowledgement past 5, resends segment 5; when it arrives the receiver delivers everything and the ACK jumps straight to the end.",
+      "es": "Sigue confirmando 5, el primer byte que todavía le falta. Los segmentos 10, 15 y 20 se guardan en un búfer, sin entregarse aún. El emisor, al no recibir confirmación más allá de 5, reenvía el segmento 5; cuando llega, el receptor entrega todo y el ACK salta directamente al final." }
   ],
   "sec-passwords": [
     { "en": "It keeps passwords in plain text or in a reversible form instead of hashing them. If its database leaks, everyone's password leaks with it. A site that hashes properly can only let you reset a password, never send it.",
