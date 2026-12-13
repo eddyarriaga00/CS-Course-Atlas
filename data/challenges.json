@@ -3265,8 +3265,8 @@
     "es": "Ciudades, una vez cada una"
    },
    "prompt": {
-    "en": "List each `city` that appears in `students` only once, in alphabetical order.",
-    "es": "Lista cada `city` que aparece en `students` una sola vez, en orden alfabético."
+    "en": "List each `city` that appears in `students`, each one only once, in alphabetical order.",
+    "es": "Lista cada `city` que aparece en `students`, sin repetir ninguna, en orden alfabético."
    },
    "setup": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, grade INTEGER, city TEXT, score REAL);\nINSERT INTO students VALUES (1, 'Ana', 10, 'Austin', 91.5), (2, 'Ben', 11, 'Denver', 78.0), (3, 'Chen', 10, 'Austin', 85.5),\n  (4, 'Dara', 12, 'Boston', 95.0), (5, 'Eli', 11, 'Austin', 62.5), (6, 'Fay', 12, 'Denver', 88.0);",
    "starter": "-- Write your query here\n",
@@ -3275,6 +3275,66 @@
    "hint": {
     "en": "`SELECT DISTINCT city` removes repeated rows; add `ORDER BY city`.",
     "es": "`SELECT DISTINCT city` quita las filas repetidas; agrega `ORDER BY city`."
+   }
+  },
+  {
+   "id": "second-page",
+   "lang": "sql",
+   "title": {
+    "en": "The second page",
+    "es": "La segunda página"
+   },
+   "prompt": {
+    "en": "Results are shown 3 per page, best score first. Show the `name` and `score` of the students on page 2.",
+    "es": "Los resultados se muestran de 3 en 3, con la mejor calificación primero. Muestra el `name` y el `score` de los estudiantes de la página 2."
+   },
+   "setup": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, grade INTEGER, city TEXT, score REAL);\nINSERT INTO students VALUES (1, 'Ana', 10, 'Austin', 91.5), (2, 'Ben', 11, 'Denver', 78.0), (3, 'Chen', 10, 'Austin', 85.5),\n  (4, 'Dara', 12, 'Boston', 95.0), (5, 'Eli', 11, 'Austin', 62.5), (6, 'Fay', 12, 'Denver', 88.0);",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT name, score FROM students ORDER BY score DESC LIMIT 3 OFFSET 3;",
+   "ordered": true,
+   "hint": {
+    "en": "Sort with `ORDER BY score DESC`, skip the first page with `OFFSET 3` and keep `LIMIT 3`.",
+    "es": "Ordena con `ORDER BY score DESC`, sáltate la primera página con `OFFSET 3` y quédate con `LIMIT 3`."
+   }
+  },
+  {
+   "id": "grade-and-city",
+   "lang": "sql",
+   "title": {
+    "en": "Two lists of options",
+    "es": "Dos listas de opciones"
+   },
+   "prompt": {
+    "en": "List the `name`, `grade` and `city` of students in grade 11 or 12 who live in Denver or Boston, ordered by name.",
+    "es": "Lista el `name`, el `grade` y la `city` de los estudiantes de grado 11 o 12 que viven en Denver o Boston, ordenados por nombre."
+   },
+   "setup": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, grade INTEGER, city TEXT, score REAL);\nINSERT INTO students VALUES (1, 'Ana', 10, 'Austin', 91.5), (2, 'Ben', 11, 'Denver', 78.0), (3, 'Chen', 10, 'Austin', 85.5),\n  (4, 'Dara', 12, 'Boston', 95.0), (5, 'Eli', 11, 'Austin', 62.5), (6, 'Fay', 12, 'Denver', 88.0);",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT name, grade, city FROM students WHERE grade IN (11, 12) AND city IN ('Denver', 'Boston') ORDER BY name;",
+   "ordered": true,
+   "hint": {
+    "en": "Two `IN` lists joined with `AND`: `grade IN (11, 12) AND city IN ('Denver', 'Boston')`.",
+    "es": "Dos listas `IN` unidas con `AND`: `grade IN (11, 12) AND city IN ('Denver', 'Boston')`."
+   }
+  },
+  {
+   "id": "curved-scores",
+   "lang": "sql",
+   "title": {
+    "en": "Curve the low scores",
+    "es": "Subir las calificaciones bajas"
+   },
+   "prompt": {
+    "en": "For students who scored under 80, show their `name`, their `score` and the score plus 5 points as `curved`, highest curved score first.",
+    "es": "Para los estudiantes con menos de 80, muestra su `name`, su `score` y la calificación más 5 puntos como `curved`, de la más alta a la más baja."
+   },
+   "setup": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, grade INTEGER, city TEXT, score REAL);\nINSERT INTO students VALUES (1, 'Ana', 10, 'Austin', 91.5), (2, 'Ben', 11, 'Denver', 78.0), (3, 'Chen', 10, 'Austin', 85.5),\n  (4, 'Dara', 12, 'Boston', 95.0), (5, 'Eli', 11, 'Austin', 62.5), (6, 'Fay', 12, 'Denver', 88.0);",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT name, score, score + 5 AS curved FROM students WHERE score < 80 ORDER BY curved DESC;",
+   "ordered": true,
+   "hint": {
+    "en": "A calculated column `score + 5 AS curved`; you can sort by the alias.",
+    "es": "Una columna calculada `score + 5 AS curved`; puedes ordenar por el alias."
    }
   }
  ],
@@ -3338,6 +3398,66 @@
     "en": "`ROUND(AVG(score), 1) AS avg_score` with `GROUP BY grade`, then `ORDER BY grade`.",
     "es": "`ROUND(AVG(score), 1) AS avg_score` con `GROUP BY grade` y luego `ORDER BY grade`."
    }
+  },
+  {
+   "id": "biggest-order",
+   "lang": "sql",
+   "title": {
+    "en": "Each customer's biggest order",
+    "es": "El pedido más grande de cada cliente"
+   },
+   "prompt": {
+    "en": "Show each `customer` and the value of their single biggest order line (quantity × price) as `biggest`, ordered by customer.",
+    "es": "Muestra cada `customer` y el valor de su línea de pedido más grande (cantidad × precio) como `biggest`, ordenados por cliente."
+   },
+   "setup": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer TEXT, product TEXT, category TEXT, quantity INTEGER, price REAL);\nINSERT INTO orders VALUES (1, 'Ana', 'Notebook', 'school', 3, 2.50), (2, 'Ben', 'Headphones', 'tech', 1, 25.00),\n  (3, 'Ana', 'Pens', 'school', 2, 4.00), (4, 'Chen', 'Mouse', 'tech', 1, 15.00), (5, 'Dara', 'Backpack', 'school', 1, 30.00),\n  (6, 'Ben', 'Notebook', 'school', 5, 2.50), (7, 'Chen', 'Cable', 'tech', 2, 6.00), (8, 'Ana', 'Headphones', 'tech', 1, 25.00);",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT customer, MAX(quantity * price) AS biggest FROM orders GROUP BY customer ORDER BY customer;",
+   "ordered": true,
+   "hint": {
+    "en": "`MAX(quantity * price)` with `GROUP BY customer`.",
+    "es": "`MAX(quantity * price)` con `GROUP BY customer`."
+   }
+  },
+  {
+   "id": "both-categories",
+   "lang": "sql",
+   "title": {
+    "en": "Bought from both categories",
+    "es": "Compraron en ambas categorías"
+   },
+   "prompt": {
+    "en": "List the `customer` names who bought from both the school and the tech category, alphabetically.",
+    "es": "Lista los nombres de `customer` que compraron tanto en la categoría school como en tech, en orden alfabético."
+   },
+   "setup": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer TEXT, product TEXT, category TEXT, quantity INTEGER, price REAL);\nINSERT INTO orders VALUES (1, 'Ana', 'Notebook', 'school', 3, 2.50), (2, 'Ben', 'Headphones', 'tech', 1, 25.00),\n  (3, 'Ana', 'Pens', 'school', 2, 4.00), (4, 'Chen', 'Mouse', 'tech', 1, 15.00), (5, 'Dara', 'Backpack', 'school', 1, 30.00),\n  (6, 'Ben', 'Notebook', 'school', 5, 2.50), (7, 'Chen', 'Cable', 'tech', 2, 6.00), (8, 'Ana', 'Headphones', 'tech', 1, 25.00);",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT customer FROM orders GROUP BY customer HAVING COUNT(DISTINCT category) = 2 ORDER BY customer;",
+   "ordered": true,
+   "hint": {
+    "en": "Group by customer and keep groups with `HAVING COUNT(DISTINCT category) = 2`.",
+    "es": "Agrupa por cliente y conserva los grupos con `HAVING COUNT(DISTINCT category) = 2`."
+   }
+  },
+  {
+   "id": "best-way-to-reach",
+   "lang": "sql",
+   "title": {
+    "en": "The best way to reach each contact",
+    "es": "La mejor forma de contactar a cada uno"
+   },
+   "prompt": {
+    "en": "Show each contact's `name` and a column `reach`: their phone if they have one, otherwise their email, otherwise `'no contact'`. Order by name.",
+    "es": "Muestra el `name` de cada contacto y una columna `reach`: su teléfono si tiene, si no su correo, y si no `'no contact'`. Ordena por nombre."
+   },
+   "setup": "CREATE TABLE contacts (name TEXT, phone TEXT, email TEXT, age INTEGER);\nINSERT INTO contacts VALUES ('Ana', '555-0101', 'ana@example.com', 16), ('Ben', NULL, 'ben@example.com', 18),\n  ('Chen', '555-0199', NULL, 20), ('Dara', NULL, NULL, NULL);",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT name, COALESCE(phone, email, 'no contact') AS reach FROM contacts ORDER BY name;",
+   "ordered": true,
+   "hint": {
+    "en": "`COALESCE` takes any number of values and returns the first one that is not `NULL`.",
+    "es": "`COALESCE` recibe cualquier cantidad de valores y devuelve el primero que no es `NULL`."
+   }
   }
  ],
  "sql-joins": [
@@ -3400,6 +3520,66 @@
     "en": "`LEFT JOIN` keeps courses with no enrollments, and `COUNT(e.student_id)` counts only real matches, so they get 0.",
     "es": "`LEFT JOIN` conserva los cursos sin inscripciones, y `COUNT(e.student_id)` solo cuenta coincidencias reales, así que quedan en 0."
    }
+  },
+  {
+   "id": "teacher-averages",
+   "lang": "sql",
+   "title": {
+    "en": "Average grade per teacher",
+    "es": "Calificación promedio por profesor"
+   },
+   "prompt": {
+    "en": "Show each `teacher` who has enrolled students and the average grade across all their courses as `average`, rounded to 1 decimal, ordered by teacher.",
+    "es": "Muestra a cada `teacher` que tiene estudiantes inscritos y la calificación promedio de todos sus cursos como `average`, redondeada a 1 decimal, ordenados por profesor."
+   },
+   "setup": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, city TEXT);\nCREATE TABLE courses (id INTEGER PRIMARY KEY, title TEXT, teacher TEXT);\nCREATE TABLE enrollments (student_id INTEGER, course_id INTEGER, grade INTEGER);\nINSERT INTO students VALUES (1, 'Ana', 'Austin'), (2, 'Ben', 'Denver'), (3, 'Chen', 'Austin'), (4, 'Dara', 'Boston');\nINSERT INTO courses VALUES (10, 'Python', 'Ms. Lee'), (20, 'Web Basics', 'Mr. Diaz'), (30, 'SQL', 'Ms. Lee'), (40, 'Art', 'Mr. Kim');\nINSERT INTO enrollments VALUES (1, 10, 95), (1, 30, 88), (2, 10, 72), (2, 20, 81), (3, 30, 90), (3, 20, 77);",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT c.teacher, ROUND(AVG(e.grade), 1) AS average FROM courses c JOIN enrollments e ON e.course_id = c.id GROUP BY c.teacher ORDER BY c.teacher;",
+   "ordered": true,
+   "hint": {
+    "en": "Join `courses` and `enrollments`, then `GROUP BY c.teacher` with `ROUND(AVG(e.grade), 1)`.",
+    "es": "Une `courses` y `enrollments`, y luego usa `GROUP BY c.teacher` con `ROUND(AVG(e.grade), 1)`."
+   }
+  },
+  {
+   "id": "not-enrolled",
+   "lang": "sql",
+   "title": {
+    "en": "Students with no courses",
+    "es": "Estudiantes sin cursos"
+   },
+   "prompt": {
+    "en": "List the `name` of every student who is not enrolled in any course.",
+    "es": "Lista el `name` de cada estudiante que no está inscrito en ningún curso."
+   },
+   "setup": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, city TEXT);\nCREATE TABLE courses (id INTEGER PRIMARY KEY, title TEXT, teacher TEXT);\nCREATE TABLE enrollments (student_id INTEGER, course_id INTEGER, grade INTEGER);\nINSERT INTO students VALUES (1, 'Ana', 'Austin'), (2, 'Ben', 'Denver'), (3, 'Chen', 'Austin'), (4, 'Dara', 'Boston');\nINSERT INTO courses VALUES (10, 'Python', 'Ms. Lee'), (20, 'Web Basics', 'Mr. Diaz'), (30, 'SQL', 'Ms. Lee'), (40, 'Art', 'Mr. Kim');\nINSERT INTO enrollments VALUES (1, 10, 95), (1, 30, 88), (2, 10, 72), (2, 20, 81), (3, 30, 90), (3, 20, 77);",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT s.name FROM students s LEFT JOIN enrollments e ON e.student_id = s.id WHERE e.student_id IS NULL;",
+   "ordered": false,
+   "hint": {
+    "en": "`LEFT JOIN enrollments` onto students and keep the rows where `e.student_id IS NULL`.",
+    "es": "Haz `LEFT JOIN enrollments` sobre students y conserva las filas donde `e.student_id IS NULL`."
+   }
+  },
+  {
+   "id": "above-course-average",
+   "lang": "sql",
+   "title": {
+    "en": "Above the course average",
+    "es": "Por encima del promedio del curso"
+   },
+   "prompt": {
+    "en": "List each student `name` and course `title` where the student's grade is above that course's average grade, ordered by name.",
+    "es": "Lista el `name` de cada estudiante y el `title` del curso donde su calificación está por encima del promedio de ese curso, ordenados por nombre."
+   },
+   "setup": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, city TEXT);\nCREATE TABLE courses (id INTEGER PRIMARY KEY, title TEXT, teacher TEXT);\nCREATE TABLE enrollments (student_id INTEGER, course_id INTEGER, grade INTEGER);\nINSERT INTO students VALUES (1, 'Ana', 'Austin'), (2, 'Ben', 'Denver'), (3, 'Chen', 'Austin'), (4, 'Dara', 'Boston');\nINSERT INTO courses VALUES (10, 'Python', 'Ms. Lee'), (20, 'Web Basics', 'Mr. Diaz'), (30, 'SQL', 'Ms. Lee'), (40, 'Art', 'Mr. Kim');\nINSERT INTO enrollments VALUES (1, 10, 95), (1, 30, 88), (2, 10, 72), (2, 20, 81), (3, 30, 90), (3, 20, 77);",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT s.name, c.title FROM enrollments e JOIN students s ON s.id = e.student_id JOIN courses c ON c.id = e.course_id WHERE e.grade > (SELECT AVG(x.grade) FROM enrollments x WHERE x.course_id = e.course_id) ORDER BY s.name;",
+   "ordered": true,
+   "hint": {
+    "en": "Join the three tables and compare `e.grade` with `(SELECT AVG(x.grade) FROM enrollments x WHERE x.course_id = e.course_id)`.",
+    "es": "Une las tres tablas y compara `e.grade` con `(SELECT AVG(x.grade) FROM enrollments x WHERE x.course_id = e.course_id)`."
+   }
   }
  ],
  "sql-design": [
@@ -3461,6 +3641,554 @@
    "hint": {
     "en": "`INSERT INTO products VALUES (5, 'Ruler', 1.25, 50);` (text in single quotes), then a `SELECT ... WHERE stock > 10 ORDER BY name`.",
     "es": "`INSERT INTO products VALUES (5, 'Ruler', 1.25, 50);` (texto entre comillas simples) y luego un `SELECT ... WHERE stock > 10 ORDER BY name`."
+   }
+  },
+  {
+   "id": "price-rise",
+   "lang": "sql",
+   "title": {
+    "en": "Raise the cheap prices",
+    "es": "Subir los precios baratos"
+   },
+   "prompt": {
+    "en": "Raise the price of every product that costs less than 10 by 10% (rounded to 2 decimals). Then show `name` and `price` of all products ordered by id.",
+    "es": "Sube un 10% el precio de cada producto que cueste menos de 10 (redondeado a 2 decimales). Luego muestra `name` y `price` de todos los productos ordenados por id."
+   },
+   "setup": "CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price REAL, stock INTEGER);\nINSERT INTO products VALUES (1, 'Notebook', 2.50, 100), (2, 'Headphones', 25.00, 0), (3, 'Pens', 4.00, 40), (4, 'Backpack', 30.00, 3);",
+   "starter": "-- Write your query here\n",
+   "solution": "UPDATE products SET price = ROUND(price * 1.1, 2) WHERE price < 10;\nSELECT name, price FROM products ORDER BY id;",
+   "ordered": true,
+   "hint": {
+    "en": "`UPDATE products SET price = ROUND(price * 1.1, 2) WHERE price < 10;` then the `SELECT`.",
+    "es": "`UPDATE products SET price = ROUND(price * 1.1, 2) WHERE price < 10;` y luego el `SELECT`."
+   }
+  },
+  {
+   "id": "transfer-transaction",
+   "lang": "sql",
+   "title": {
+    "en": "A transfer in a transaction",
+    "es": "Una transferencia en una transacción"
+   },
+   "prompt": {
+    "en": "Inside a transaction, move 20 from Ana's balance to Ben's and commit. Then show `name` and `balance` ordered by name.",
+    "es": "Dentro de una transacción, pasa 20 del saldo de Ana al de Ben y confirma. Luego muestra `name` y `balance` ordenados por nombre."
+   },
+   "setup": "CREATE TABLE accounts (name TEXT PRIMARY KEY, balance INTEGER NOT NULL);\nINSERT INTO accounts VALUES ('Ana', 100), ('Ben', 50), ('Chen', 10);",
+   "starter": "-- Write your query here\n",
+   "solution": "BEGIN;\nUPDATE accounts SET balance = balance - 20 WHERE name = 'Ana';\nUPDATE accounts SET balance = balance + 20 WHERE name = 'Ben';\nCOMMIT;\nSELECT name, balance FROM accounts ORDER BY name;",
+   "ordered": true,
+   "hint": {
+    "en": "`BEGIN;`, two `UPDATE`s (one `- 20`, one `+ 20`), `COMMIT;`, then the `SELECT`.",
+    "es": "`BEGIN;`, dos `UPDATE` (uno `- 20` y otro `+ 20`), `COMMIT;` y luego el `SELECT`."
+   }
+  },
+  {
+   "id": "movies-table",
+   "lang": "sql",
+   "title": {
+    "en": "Create your own table",
+    "es": "Crea tu propia tabla"
+   },
+   "prompt": {
+    "en": "Create a table `movies` with `id INTEGER PRIMARY KEY`, `title TEXT NOT NULL` and `rating REAL` that must be between 0 and 10. Insert (1, 'Up', 8.3), (2, 'Cats', 2.8) and (3, 'Coco', 8.4). Then list the `title` of movies rated at least 8, highest rating first.",
+    "es": "Crea una tabla `movies` con `id INTEGER PRIMARY KEY`, `title TEXT NOT NULL` y `rating REAL` que debe estar entre 0 y 10. Inserta (1, 'Up', 8.3), (2, 'Cats', 2.8) y (3, 'Coco', 8.4). Luego lista el `title` de las películas con calificación de al menos 8, de la más alta a la más baja."
+   },
+   "setup": "-- An empty database: create the table yourself.",
+   "starter": "-- Write your query here\n",
+   "solution": "CREATE TABLE movies (id INTEGER PRIMARY KEY, title TEXT NOT NULL, rating REAL CHECK (rating BETWEEN 0 AND 10));\nINSERT INTO movies VALUES (1, 'Up', 8.3), (2, 'Cats', 2.8), (3, 'Coco', 8.4);\nSELECT title FROM movies WHERE rating >= 8 ORDER BY rating DESC;",
+   "ordered": true,
+   "hint": {
+    "en": "`rating REAL CHECK (rating BETWEEN 0 AND 10)` in the `CREATE TABLE`, one `INSERT` with three rows, then the `SELECT`.",
+    "es": "`rating REAL CHECK (rating BETWEEN 0 AND 10)` en el `CREATE TABLE`, un `INSERT` con tres filas y luego el `SELECT`."
+   }
+  }
+ ],
+ "sql-subqueries-ctes": [
+  {
+   "id": "above-company-average",
+   "lang": "sql",
+   "title": {
+    "en": "Above the company average",
+    "es": "Por encima del promedio de la empresa"
+   },
+   "prompt": {
+    "en": "List the `name` and `salary` of every employee who earns more than the company-wide average salary, highest salary first.",
+    "es": "Lista el `name` y el `salary` de cada empleado que gana más que el salario promedio de toda la empresa, del salario más alto al más bajo."
+   },
+   "setup": "CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT NOT NULL, budget INTEGER);\nCREATE TABLE employees (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  dept_id INTEGER REFERENCES departments(id),\n  manager_id INTEGER REFERENCES employees(id),\n  salary INTEGER,\n  hired TEXT\n);\nINSERT INTO departments VALUES (1, 'Engineering', 600000), (2, 'Sales', 300000), (3, 'Support', 150000), (4, 'Research', 200000);\nINSERT INTO employees VALUES\n  (1, 'Maya', 1, NULL, 150000, '2015-03-01'),\n  (2, 'Omar', 1, 1, 120000, '2017-06-15'),\n  (3, 'Lena', 2, 1, 110000, '2016-09-01'),\n  (4, 'Raj', 1, 2, 95000, '2019-01-10'),\n  (5, 'Sofia', 1, 2, 98000, '2020-04-20'),\n  (6, 'Tom', 2, 3, 70000, '2021-02-01'),\n  (7, 'Ines', 2, 3, 82000, '2018-11-05'),\n  (8, 'Kai', 3, 3, 56000, '2022-07-18'),\n  (9, 'Nora', 3, 8, 52000, '2023-01-09'),\n  (10, 'Ben', 1, 4, 88000, '2022-03-14');",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT name, salary FROM employees WHERE salary > (SELECT AVG(salary) FROM employees) ORDER BY salary DESC;",
+   "ordered": true,
+   "hint": {
+    "en": "Compare `salary` with a scalar subquery: `WHERE salary > (SELECT AVG(salary) FROM employees)`.",
+    "es": "Compara `salary` con una subconsulta escalar: `WHERE salary > (SELECT AVG(salary) FROM employees)`."
+   }
+  },
+  {
+   "id": "direct-reports",
+   "lang": "sql",
+   "title": {
+    "en": "Count direct reports",
+    "es": "Contar subordinados directos"
+   },
+   "prompt": {
+    "en": "For every employee who manages at least one person, show their `name` and the number of people who report directly to them as `reports`. Order by `reports` (most first), then by name.",
+    "es": "Para cada empleado que dirige al menos a una persona, muestra su `name` y el número de personas que dependen directamente de él como `reports`. Ordena por `reports` (de más a menos) y luego por nombre."
+   },
+   "setup": "CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT NOT NULL, budget INTEGER);\nCREATE TABLE employees (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  dept_id INTEGER REFERENCES departments(id),\n  manager_id INTEGER REFERENCES employees(id),\n  salary INTEGER,\n  hired TEXT\n);\nINSERT INTO departments VALUES (1, 'Engineering', 600000), (2, 'Sales', 300000), (3, 'Support', 150000), (4, 'Research', 200000);\nINSERT INTO employees VALUES\n  (1, 'Maya', 1, NULL, 150000, '2015-03-01'),\n  (2, 'Omar', 1, 1, 120000, '2017-06-15'),\n  (3, 'Lena', 2, 1, 110000, '2016-09-01'),\n  (4, 'Raj', 1, 2, 95000, '2019-01-10'),\n  (5, 'Sofia', 1, 2, 98000, '2020-04-20'),\n  (6, 'Tom', 2, 3, 70000, '2021-02-01'),\n  (7, 'Ines', 2, 3, 82000, '2018-11-05'),\n  (8, 'Kai', 3, 3, 56000, '2022-07-18'),\n  (9, 'Nora', 3, 8, 52000, '2023-01-09'),\n  (10, 'Ben', 1, 4, 88000, '2022-03-14');",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT m.name, (SELECT COUNT(*) FROM employees e WHERE e.manager_id = m.id) AS reports FROM employees m WHERE EXISTS (SELECT 1 FROM employees e WHERE e.manager_id = m.id) ORDER BY reports DESC, m.name;",
+   "ordered": true,
+   "hint": {
+    "en": "A correlated `COUNT(*)` with `WHERE e.manager_id = m.id`, and `EXISTS` (or `HAVING`) to drop people with no reports. A self-join with `GROUP BY` works too.",
+    "es": "Un `COUNT(*)` correlacionado con `WHERE e.manager_id = m.id`, y `EXISTS` (o `HAVING`) para quitar a quienes no tienen subordinados. Un self-join con `GROUP BY` también sirve."
+   }
+  },
+  {
+   "id": "never-ordered",
+   "lang": "sql",
+   "title": {
+    "en": "Customers who never ordered",
+    "es": "Clientes que nunca compraron"
+   },
+   "prompt": {
+    "en": "List the `name` of every customer with no orders, alphabetically. Careful: one order has no customer recorded (`customer_id` is `NULL`).",
+    "es": "Lista el `name` de cada cliente sin pedidos, en orden alfabético. Cuidado: un pedido no tiene cliente registrado (`customer_id` es `NULL`)."
+   },
+   "setup": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, total INTEGER);\nINSERT INTO customers VALUES (1, 'Ana'), (2, 'Ben'), (3, 'Chen'), (4, 'Dara'), (5, 'Eli');\nINSERT INTO orders VALUES (1, 1, 30), (2, 3, 12), (3, 1, 8), (4, NULL, 50), (5, 5, 21);",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id) ORDER BY name;",
+   "ordered": true,
+   "hint": {
+    "en": "`NOT IN (SELECT customer_id FROM orders)` returns nothing here because of the `NULL`. Use `NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)`.",
+    "es": "`NOT IN (SELECT customer_id FROM orders)` no devuelve nada aquí por culpa del `NULL`. Usa `NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)`."
+   }
+  },
+  {
+   "id": "came-back",
+   "lang": "sql",
+   "title": {
+    "en": "Came back both years",
+    "es": "Volvieron ambos años"
+   },
+   "prompt": {
+    "en": "List the `name` of everyone who signed up for the fair in both 2025 and 2026, each name once, alphabetically.",
+    "es": "Lista el `name` de todas las personas que se inscribieron en la feria tanto en 2025 como en 2026, cada nombre una vez, en orden alfabético."
+   },
+   "setup": "CREATE TABLE fair_2025 (name TEXT, school TEXT);\nCREATE TABLE fair_2026 (name TEXT, school TEXT);\nINSERT INTO fair_2025 VALUES ('Ana', 'North'), ('Ben', 'South'), ('Chen', 'North'), ('Dara', 'East'), ('Gus', 'West');\nINSERT INTO fair_2026 VALUES ('Ben', 'South'), ('Chen', 'North'), ('Eli', 'East'), ('Gus', 'West'), ('Chen', 'North');",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT name FROM fair_2025 INTERSECT SELECT name FROM fair_2026 ORDER BY name;",
+   "ordered": true,
+   "hint": {
+    "en": "`INTERSECT` keeps the rows found in both queries (and removes duplicates). Put `ORDER BY name` at the very end.",
+    "es": "`INTERSECT` conserva las filas que están en ambas consultas (y elimina duplicados). Pon `ORDER BY name` al final de todo."
+   }
+  },
+  {
+   "id": "top-payroll-dept",
+   "lang": "sql",
+   "title": {
+    "en": "The most expensive department",
+    "es": "El departamento más caro"
+   },
+   "prompt": {
+    "en": "Using a CTE, show the `name` of the department with the highest total salary and that total as `payroll` (one row).",
+    "es": "Usando una CTE, muestra el `name` del departamento con la mayor suma de salarios y esa suma como `payroll` (una fila)."
+   },
+   "setup": "CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT NOT NULL, budget INTEGER);\nCREATE TABLE employees (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  dept_id INTEGER REFERENCES departments(id),\n  manager_id INTEGER REFERENCES employees(id),\n  salary INTEGER,\n  hired TEXT\n);\nINSERT INTO departments VALUES (1, 'Engineering', 600000), (2, 'Sales', 300000), (3, 'Support', 150000), (4, 'Research', 200000);\nINSERT INTO employees VALUES\n  (1, 'Maya', 1, NULL, 150000, '2015-03-01'),\n  (2, 'Omar', 1, 1, 120000, '2017-06-15'),\n  (3, 'Lena', 2, 1, 110000, '2016-09-01'),\n  (4, 'Raj', 1, 2, 95000, '2019-01-10'),\n  (5, 'Sofia', 1, 2, 98000, '2020-04-20'),\n  (6, 'Tom', 2, 3, 70000, '2021-02-01'),\n  (7, 'Ines', 2, 3, 82000, '2018-11-05'),\n  (8, 'Kai', 3, 3, 56000, '2022-07-18'),\n  (9, 'Nora', 3, 8, 52000, '2023-01-09'),\n  (10, 'Ben', 1, 4, 88000, '2022-03-14');",
+   "starter": "-- Write your query here\n",
+   "solution": "WITH dept_pay AS (SELECT dept_id, SUM(salary) AS payroll FROM employees GROUP BY dept_id)\nSELECT d.name, p.payroll FROM dept_pay p JOIN departments d ON d.id = p.dept_id ORDER BY p.payroll DESC LIMIT 1;",
+   "ordered": true,
+   "hint": {
+    "en": "`WITH dept_pay AS (SELECT dept_id, SUM(salary) AS payroll FROM employees GROUP BY dept_id)`, then join `departments`, sort by payroll and keep 1 row.",
+    "es": "`WITH dept_pay AS (SELECT dept_id, SUM(salary) AS payroll FROM employees GROUP BY dept_id)`, luego une con `departments`, ordena por nómina y quédate con 1 fila."
+   }
+  },
+  {
+   "id": "lena-team",
+   "lang": "sql",
+   "title": {
+    "en": "Lena's whole team",
+    "es": "Todo el equipo de Lena"
+   },
+   "prompt": {
+    "en": "With a recursive CTE, list everyone who reports to Lena directly or indirectly (not Lena herself) with their `name` and `depth` (1 for direct reports, 2 for their reports, and so on). Order by depth, then name.",
+    "es": "Con una CTE recursiva, lista a todas las personas que dependen de Lena directa o indirectamente (sin incluir a Lena) con su `name` y su `depth` (1 para los subordinados directos, 2 para los de ellos, y así). Ordena por profundidad y luego por nombre."
+   },
+   "setup": "CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT NOT NULL, budget INTEGER);\nCREATE TABLE employees (\n  id INTEGER PRIMARY KEY,\n  name TEXT NOT NULL,\n  dept_id INTEGER REFERENCES departments(id),\n  manager_id INTEGER REFERENCES employees(id),\n  salary INTEGER,\n  hired TEXT\n);\nINSERT INTO departments VALUES (1, 'Engineering', 600000), (2, 'Sales', 300000), (3, 'Support', 150000), (4, 'Research', 200000);\nINSERT INTO employees VALUES\n  (1, 'Maya', 1, NULL, 150000, '2015-03-01'),\n  (2, 'Omar', 1, 1, 120000, '2017-06-15'),\n  (3, 'Lena', 2, 1, 110000, '2016-09-01'),\n  (4, 'Raj', 1, 2, 95000, '2019-01-10'),\n  (5, 'Sofia', 1, 2, 98000, '2020-04-20'),\n  (6, 'Tom', 2, 3, 70000, '2021-02-01'),\n  (7, 'Ines', 2, 3, 82000, '2018-11-05'),\n  (8, 'Kai', 3, 3, 56000, '2022-07-18'),\n  (9, 'Nora', 3, 8, 52000, '2023-01-09'),\n  (10, 'Ben', 1, 4, 88000, '2022-03-14');",
+   "starter": "-- Write your query here\n",
+   "solution": "WITH RECURSIVE team(id, name, depth) AS (\n  SELECT id, name, 0 FROM employees WHERE name = 'Lena'\n  UNION ALL\n  SELECT e.id, e.name, t.depth + 1 FROM employees e JOIN team t ON e.manager_id = t.id\n)\nSELECT name, depth FROM team WHERE depth > 0 ORDER BY depth, name;",
+   "ordered": true,
+   "hint": {
+    "en": "Anchor: Lena with depth 0. Recursive part: `JOIN team t ON e.manager_id = t.id` with `t.depth + 1`. Filter `depth > 0` at the end.",
+    "es": "Ancla: Lena con profundidad 0. Parte recursiva: `JOIN team t ON e.manager_id = t.id` con `t.depth + 1`. Filtra `depth > 0` al final."
+   }
+  }
+ ],
+ "sql-window-functions": [
+  {
+   "id": "february-share",
+   "lang": "sql",
+   "title": {
+    "en": "February's shares",
+    "es": "Porcentajes de febrero"
+   },
+   "prompt": {
+    "en": "For February (`'2026-02'`), show each `rep`, their `amount` and their share of the month's total as `pct`, rounded to 1 decimal. Order by rep.",
+    "es": "Para febrero (`'2026-02'`), muestra cada `rep`, su `amount` y su porcentaje del total del mes como `pct`, redondeado a 1 decimal. Ordena por vendedor."
+   },
+   "setup": "CREATE TABLE sales (rep TEXT, region TEXT, month TEXT, amount INTEGER);\nINSERT INTO sales VALUES\n  ('Ana', 'North', '2026-01', 120), ('Ana', 'North', '2026-02', 150), ('Ana', 'North', '2026-03', 90), ('Ana', 'North', '2026-04', 160),\n  ('Ben', 'North', '2026-01', 100), ('Ben', 'North', '2026-02', 100), ('Ben', 'North', '2026-03', 130), ('Ben', 'North', '2026-04', 110),\n  ('Cleo', 'South', '2026-01', 200), ('Cleo', 'South', '2026-02', 80), ('Cleo', 'South', '2026-03', 140), ('Cleo', 'South', '2026-04', 150),\n  ('Dev', 'South', '2026-01', 90), ('Dev', 'South', '2026-02', 120), ('Dev', 'South', '2026-03', 140), ('Dev', 'South', '2026-04', 95);",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT rep, amount, ROUND(100.0 * amount / SUM(amount) OVER (), 1) AS pct FROM sales WHERE month = '2026-02' ORDER BY rep;",
+   "ordered": true,
+   "hint": {
+    "en": "`SUM(amount) OVER ()` is the month total on every row (after the `WHERE`). Multiply by `100.0` before dividing.",
+    "es": "`SUM(amount) OVER ()` es el total del mes en cada fila (después del `WHERE`). Multiplica por `100.0` antes de dividir."
+   }
+  },
+  {
+   "id": "march-dense-rank",
+   "lang": "sql",
+   "title": {
+    "en": "March leaderboard",
+    "es": "Tabla de posiciones de marzo"
+   },
+   "prompt": {
+    "en": "For March (`'2026-03'`), show each `rep`, their `amount` and their `place` using `DENSE_RANK` (highest amount is 1). Order by place, then rep.",
+    "es": "Para marzo (`'2026-03'`), muestra cada `rep`, su `amount` y su `place` usando `DENSE_RANK` (el monto más alto es 1). Ordena por puesto y luego por vendedor."
+   },
+   "setup": "CREATE TABLE sales (rep TEXT, region TEXT, month TEXT, amount INTEGER);\nINSERT INTO sales VALUES\n  ('Ana', 'North', '2026-01', 120), ('Ana', 'North', '2026-02', 150), ('Ana', 'North', '2026-03', 90), ('Ana', 'North', '2026-04', 160),\n  ('Ben', 'North', '2026-01', 100), ('Ben', 'North', '2026-02', 100), ('Ben', 'North', '2026-03', 130), ('Ben', 'North', '2026-04', 110),\n  ('Cleo', 'South', '2026-01', 200), ('Cleo', 'South', '2026-02', 80), ('Cleo', 'South', '2026-03', 140), ('Cleo', 'South', '2026-04', 150),\n  ('Dev', 'South', '2026-01', 90), ('Dev', 'South', '2026-02', 120), ('Dev', 'South', '2026-03', 140), ('Dev', 'South', '2026-04', 95);",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT rep, amount, DENSE_RANK() OVER (ORDER BY amount DESC) AS place FROM sales WHERE month = '2026-03' ORDER BY place, rep;",
+   "ordered": true,
+   "hint": {
+    "en": "`DENSE_RANK() OVER (ORDER BY amount DESC) AS place`, then `ORDER BY place, rep` outside.",
+    "es": "`DENSE_RANK() OVER (ORDER BY amount DESC) AS place`, y luego `ORDER BY place, rep` afuera."
+   }
+  },
+  {
+   "id": "ana-running-total",
+   "lang": "sql",
+   "title": {
+    "en": "Ana's running total",
+    "es": "El total acumulado de Ana"
+   },
+   "prompt": {
+    "en": "Show Ana's `month`, `amount` and her running total as `running`, in month order.",
+    "es": "Muestra el `month`, el `amount` y el total acumulado de Ana como `running`, en orden de mes."
+   },
+   "setup": "CREATE TABLE sales (rep TEXT, region TEXT, month TEXT, amount INTEGER);\nINSERT INTO sales VALUES\n  ('Ana', 'North', '2026-01', 120), ('Ana', 'North', '2026-02', 150), ('Ana', 'North', '2026-03', 90), ('Ana', 'North', '2026-04', 160),\n  ('Ben', 'North', '2026-01', 100), ('Ben', 'North', '2026-02', 100), ('Ben', 'North', '2026-03', 130), ('Ben', 'North', '2026-04', 110),\n  ('Cleo', 'South', '2026-01', 200), ('Cleo', 'South', '2026-02', 80), ('Cleo', 'South', '2026-03', 140), ('Cleo', 'South', '2026-04', 150),\n  ('Dev', 'South', '2026-01', 90), ('Dev', 'South', '2026-02', 120), ('Dev', 'South', '2026-03', 140), ('Dev', 'South', '2026-04', 95);",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT month, amount, SUM(amount) OVER (ORDER BY month) AS running FROM sales WHERE rep = 'Ana' ORDER BY month;",
+   "ordered": true,
+   "hint": {
+    "en": "Filter Ana with `WHERE`, then `SUM(amount) OVER (ORDER BY month)`.",
+    "es": "Filtra a Ana con `WHERE` y luego usa `SUM(amount) OVER (ORDER BY month)`."
+   }
+  },
+  {
+   "id": "april-change",
+   "lang": "sql",
+   "title": {
+    "en": "April's change",
+    "es": "El cambio de abril"
+   },
+   "prompt": {
+    "en": "For every rep, show `rep`, their April amount as `amount` and the change from March as `change` (April minus March). Order by rep. Hint: `LAG` must see March, so filter April afterwards.",
+    "es": "Para cada vendedor, muestra `rep`, su monto de abril como `amount` y el cambio respecto a marzo como `change` (abril menos marzo). Ordena por vendedor. Pista: `LAG` tiene que ver marzo, así que filtra abril después."
+   },
+   "setup": "CREATE TABLE sales (rep TEXT, region TEXT, month TEXT, amount INTEGER);\nINSERT INTO sales VALUES\n  ('Ana', 'North', '2026-01', 120), ('Ana', 'North', '2026-02', 150), ('Ana', 'North', '2026-03', 90), ('Ana', 'North', '2026-04', 160),\n  ('Ben', 'North', '2026-01', 100), ('Ben', 'North', '2026-02', 100), ('Ben', 'North', '2026-03', 130), ('Ben', 'North', '2026-04', 110),\n  ('Cleo', 'South', '2026-01', 200), ('Cleo', 'South', '2026-02', 80), ('Cleo', 'South', '2026-03', 140), ('Cleo', 'South', '2026-04', 150),\n  ('Dev', 'South', '2026-01', 90), ('Dev', 'South', '2026-02', 120), ('Dev', 'South', '2026-03', 140), ('Dev', 'South', '2026-04', 95);",
+   "starter": "-- Write your query here\n",
+   "solution": "WITH c AS (\n  SELECT rep, month, amount, amount - LAG(amount) OVER (PARTITION BY rep ORDER BY month) AS change FROM sales\n)\nSELECT rep, amount, change FROM c WHERE month = '2026-04' ORDER BY rep;",
+   "ordered": true,
+   "hint": {
+    "en": "In a CTE over all rows compute `amount - LAG(amount) OVER (PARTITION BY rep ORDER BY month) AS change`; then select April from the CTE.",
+    "es": "En una CTE sobre todas las filas calcula `amount - LAG(amount) OVER (PARTITION BY rep ORDER BY month) AS change`; luego selecciona abril desde la CTE."
+   }
+  },
+  {
+   "id": "best-month",
+   "lang": "sql",
+   "title": {
+    "en": "Best month per rep",
+    "es": "El mejor mes de cada vendedor"
+   },
+   "prompt": {
+    "en": "Show each `rep` with the `month` and `amount` of their best month (one row per rep). Order by rep.",
+    "es": "Muestra cada `rep` con el `month` y el `amount` de su mejor mes (una fila por vendedor). Ordena por vendedor."
+   },
+   "setup": "CREATE TABLE sales (rep TEXT, region TEXT, month TEXT, amount INTEGER);\nINSERT INTO sales VALUES\n  ('Ana', 'North', '2026-01', 120), ('Ana', 'North', '2026-02', 150), ('Ana', 'North', '2026-03', 90), ('Ana', 'North', '2026-04', 160),\n  ('Ben', 'North', '2026-01', 100), ('Ben', 'North', '2026-02', 100), ('Ben', 'North', '2026-03', 130), ('Ben', 'North', '2026-04', 110),\n  ('Cleo', 'South', '2026-01', 200), ('Cleo', 'South', '2026-02', 80), ('Cleo', 'South', '2026-03', 140), ('Cleo', 'South', '2026-04', 150),\n  ('Dev', 'South', '2026-01', 90), ('Dev', 'South', '2026-02', 120), ('Dev', 'South', '2026-03', 140), ('Dev', 'South', '2026-04', 95);",
+   "starter": "-- Write your query here\n",
+   "solution": "WITH r AS (\n  SELECT rep, month, amount, ROW_NUMBER() OVER (PARTITION BY rep ORDER BY amount DESC, month) AS rn FROM sales\n)\nSELECT rep, month, amount FROM r WHERE rn = 1 ORDER BY rep;",
+   "ordered": true,
+   "hint": {
+    "en": "Number each rep's months with `ROW_NUMBER() OVER (PARTITION BY rep ORDER BY amount DESC)` in a CTE and keep `rn = 1`.",
+    "es": "Numera los meses de cada vendedor con `ROW_NUMBER() OVER (PARTITION BY rep ORDER BY amount DESC)` en una CTE y quédate con `rn = 1`."
+   }
+  },
+  {
+   "id": "cleo-moving-average",
+   "lang": "sql",
+   "title": {
+    "en": "Cleo's 2-month average",
+    "es": "El promedio de 2 meses de Cleo"
+   },
+   "prompt": {
+    "en": "Show Cleo's `month`, `amount` and the average of that month and the one before it as `avg2`, rounded to 1 decimal, in month order (January averages just itself).",
+    "es": "Muestra el `month`, el `amount` de Cleo y el promedio de ese mes y el anterior como `avg2`, redondeado a 1 decimal, en orden de mes (enero se promedia solo a sí mismo)."
+   },
+   "setup": "CREATE TABLE sales (rep TEXT, region TEXT, month TEXT, amount INTEGER);\nINSERT INTO sales VALUES\n  ('Ana', 'North', '2026-01', 120), ('Ana', 'North', '2026-02', 150), ('Ana', 'North', '2026-03', 90), ('Ana', 'North', '2026-04', 160),\n  ('Ben', 'North', '2026-01', 100), ('Ben', 'North', '2026-02', 100), ('Ben', 'North', '2026-03', 130), ('Ben', 'North', '2026-04', 110),\n  ('Cleo', 'South', '2026-01', 200), ('Cleo', 'South', '2026-02', 80), ('Cleo', 'South', '2026-03', 140), ('Cleo', 'South', '2026-04', 150),\n  ('Dev', 'South', '2026-01', 90), ('Dev', 'South', '2026-02', 120), ('Dev', 'South', '2026-03', 140), ('Dev', 'South', '2026-04', 95);",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT month, amount, ROUND(AVG(amount) OVER (ORDER BY month ROWS BETWEEN 1 PRECEDING AND CURRENT ROW), 1) AS avg2 FROM sales WHERE rep = 'Cleo' ORDER BY month;",
+   "ordered": true,
+   "hint": {
+    "en": "A frame of `ROWS BETWEEN 1 PRECEDING AND CURRENT ROW` covers this month and the previous one.",
+    "es": "Un marco `ROWS BETWEEN 1 PRECEDING AND CURRENT ROW` cubre este mes y el anterior."
+   }
+  }
+ ],
+ "sql-modifying-data": [
+  {
+   "id": "not-urgent",
+   "lang": "sql",
+   "title": {
+    "en": "Not urgent, including unknown",
+    "es": "No urgentes, incluidos los desconocidos"
+   },
+   "prompt": {
+    "en": "List the `title` of every ticket whose priority is not 1, including tickets with no priority at all, ordered by id.",
+    "es": "Lista el `title` de cada ticket cuya prioridad no es 1, incluidos los tickets que no tienen prioridad, ordenados por id."
+   },
+   "setup": "CREATE TABLE tickets (id INTEGER PRIMARY KEY, title TEXT, priority INTEGER, assignee TEXT);\nINSERT INTO tickets VALUES (1, 'Login fails', 1, 'ana'), (2, 'Typo on home page', 3, NULL), (3, 'Slow search', 2, 'ben'), (4, 'Broken link', NULL, NULL), (5, 'Export to CSV', 2, 'ana'), (6, 'Dark mode', NULL, 'ben');",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT title FROM tickets WHERE priority <> 1 OR priority IS NULL ORDER BY id;",
+   "ordered": true,
+   "hint": {
+    "en": "`priority <> 1` alone skips `NULL` priorities. Add `OR priority IS NULL` (or write `priority IS NOT 1`).",
+    "es": "`priority <> 1` solo se salta las prioridades `NULL`. Agrega `OR priority IS NULL` (o escribe `priority IS NOT 1`)."
+   }
+  },
+  {
+   "id": "owner-label",
+   "lang": "sql",
+   "title": {
+    "en": "Who owns each ticket",
+    "es": "De quién es cada ticket"
+   },
+   "prompt": {
+    "en": "Show each ticket's `title` and its `owner`: the assignee, or `'unassigned'` when there is none. Order by id.",
+    "es": "Muestra el `title` de cada ticket y su `owner`: la persona asignada, o `'unassigned'` cuando no hay ninguna. Ordena por id."
+   },
+   "setup": "CREATE TABLE tickets (id INTEGER PRIMARY KEY, title TEXT, priority INTEGER, assignee TEXT);\nINSERT INTO tickets VALUES (1, 'Login fails', 1, 'ana'), (2, 'Typo on home page', 3, NULL), (3, 'Slow search', 2, 'ben'), (4, 'Broken link', NULL, NULL), (5, 'Export to CSV', 2, 'ana'), (6, 'Dark mode', NULL, 'ben');",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT title, COALESCE(assignee, 'unassigned') AS owner FROM tickets ORDER BY id;",
+   "ordered": true,
+   "hint": {
+    "en": "`COALESCE(assignee, 'unassigned') AS owner` returns the first value that is not `NULL`.",
+    "es": "`COALESCE(assignee, 'unassigned') AS owner` devuelve el primer valor que no es `NULL`."
+   }
+  },
+  {
+   "id": "apply-price-list",
+   "lang": "sql",
+   "title": {
+    "en": "Apply a price list",
+    "es": "Aplicar una lista de precios"
+   },
+   "prompt": {
+    "en": "Update `products` with the prices in `new_prices` (only the products listed there; the others must keep their price). Then show `name` and `price` of every product ordered by id.",
+    "es": "Actualiza `products` con los precios de `new_prices` (solo los productos que aparecen ahí; los demás deben conservar su precio). Luego muestra `name` y `price` de todos los productos ordenados por id."
+   },
+   "setup": "CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price REAL);\nCREATE TABLE new_prices (product_id INTEGER, price REAL);\nINSERT INTO products VALUES (1, 'Pens', 3.5), (2, 'Stapler', 12.0), (3, 'Mouse', 19.99), (4, 'Cable', 6.5);\nINSERT INTO new_prices VALUES (2, 13.5), (4, 5.75);",
+   "starter": "-- Write your query here\n",
+   "solution": "UPDATE products SET price = (SELECT n.price FROM new_prices n WHERE n.product_id = products.id)\nWHERE id IN (SELECT product_id FROM new_prices);\nSELECT name, price FROM products ORDER BY id;",
+   "ordered": true,
+   "hint": {
+    "en": "`SET price = (SELECT n.price FROM new_prices n WHERE n.product_id = products.id)` plus `WHERE id IN (SELECT product_id FROM new_prices)`, or Pens and Mouse become `NULL`.",
+    "es": "`SET price = (SELECT n.price FROM new_prices n WHERE n.product_id = products.id)` más `WHERE id IN (SELECT product_id FROM new_prices)`, o Pens y Mouse quedan en `NULL`."
+   }
+  },
+  {
+   "id": "merge-delivery",
+   "lang": "sql",
+   "title": {
+    "en": "Merge a delivery",
+    "es": "Incorporar una entrega"
+   },
+   "prompt": {
+    "en": "A delivery brings 6 Pens (`'A1'`) and 4 Rulers (`'D4'`, a new product). With one `INSERT ... ON CONFLICT`, add the quantities to existing stock and insert new products. Then show `sku` and `qty` for every row ordered by sku.",
+    "es": "Llega una entrega con 6 Pens (`'A1'`) y 4 Rulers (`'D4'`, un producto nuevo). Con un solo `INSERT ... ON CONFLICT`, suma las cantidades al stock existente e inserta los productos nuevos. Luego muestra `sku` y `qty` de cada fila ordenados por sku."
+   },
+   "setup": "CREATE TABLE inventory (sku TEXT PRIMARY KEY, name TEXT NOT NULL, qty INTEGER NOT NULL);\nINSERT INTO inventory VALUES ('A1', 'Pens', 10), ('B2', 'Paper', 5), ('C3', 'Stapler', 2);",
+   "starter": "-- Write your query here\n",
+   "solution": "INSERT INTO inventory (sku, name, qty) VALUES ('A1', 'Pens', 6), ('D4', 'Rulers', 4)\nON CONFLICT (sku) DO UPDATE SET qty = qty + excluded.qty;\nSELECT sku, qty FROM inventory ORDER BY sku;",
+   "ordered": true,
+   "hint": {
+    "en": "`ON CONFLICT (sku) DO UPDATE SET qty = qty + excluded.qty`: `excluded.qty` is the delivered amount.",
+    "es": "`ON CONFLICT (sku) DO UPDATE SET qty = qty + excluded.qty`: `excluded.qty` es la cantidad entregada."
+   }
+  },
+  {
+   "id": "cascade-order",
+   "lang": "sql",
+   "title": {
+    "en": "Delete an order and its items",
+    "es": "Borrar un pedido y sus líneas"
+   },
+   "prompt": {
+    "en": "The items reference orders with `ON DELETE CASCADE`. Delete order 2, then show how many item rows are left per order as `order_id` and `items`, ordered by order_id.",
+    "es": "Las líneas hacen referencia a los pedidos con `ON DELETE CASCADE`. Borra el pedido 2 y luego muestra cuántas líneas quedan por pedido como `order_id` e `items`, ordenadas por order_id."
+   },
+   "setup": "PRAGMA foreign_keys = ON;\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer TEXT);\nCREATE TABLE order_items (order_id INTEGER REFERENCES orders(id) ON DELETE CASCADE, product TEXT, qty INTEGER);\nINSERT INTO orders VALUES (1, 'Ana'), (2, 'Ben'), (3, 'Chen');\nINSERT INTO order_items VALUES (1, 'Pens', 2), (1, 'Paper', 1), (2, 'Mouse', 1), (2, 'Cable', 3), (3, 'Pens', 5);",
+   "starter": "-- Write your query here\n",
+   "solution": "DELETE FROM orders WHERE id = 2;\nSELECT order_id, COUNT(*) AS items FROM order_items GROUP BY order_id ORDER BY order_id;",
+   "ordered": true,
+   "hint": {
+    "en": "Just `DELETE FROM orders WHERE id = 2;` (the cascade removes its items), then group `order_items` by `order_id`.",
+    "es": "Solo `DELETE FROM orders WHERE id = 2;` (la cascada quita sus líneas) y luego agrupa `order_items` por `order_id`."
+   }
+  },
+  {
+   "id": "undo-the-bonus",
+   "lang": "sql",
+   "title": {
+    "en": "Undo only the bonus",
+    "es": "Deshacer solo el bono"
+   },
+   "prompt": {
+    "en": "In one transaction: take a fee of 5 from Ana, set a savepoint, give Ben a bonus of 500, roll back to the savepoint, then commit. Finally show `name` and `balance` ordered by name.",
+    "es": "En una transacción: cobra una comisión de 5 a Ana, crea un punto de guardado, dale a Ben un bono de 500, vuelve al punto de guardado y confirma. Por último muestra `name` y `balance` ordenados por nombre."
+   },
+   "setup": "CREATE TABLE accounts (name TEXT PRIMARY KEY, balance INTEGER NOT NULL);\nINSERT INTO accounts VALUES ('Ana', 100), ('Ben', 50);",
+   "starter": "-- Write your query here\n",
+   "solution": "BEGIN;\nUPDATE accounts SET balance = balance - 5 WHERE name = 'Ana';\nSAVEPOINT bonus;\nUPDATE accounts SET balance = balance + 500 WHERE name = 'Ben';\nROLLBACK TO bonus;\nCOMMIT;\nSELECT name, balance FROM accounts ORDER BY name;",
+   "ordered": true,
+   "hint": {
+    "en": "`BEGIN;` fee `UPDATE`, `SAVEPOINT bonus;`, bonus `UPDATE`, `ROLLBACK TO bonus;`, `COMMIT;`, then the `SELECT`.",
+    "es": "`BEGIN;` el `UPDATE` de la comisión, `SAVEPOINT bonus;`, el `UPDATE` del bono, `ROLLBACK TO bonus;`, `COMMIT;` y luego el `SELECT`."
+   }
+  }
+ ],
+ "sql-indexes-performance": [
+  {
+   "id": "index-and-check",
+   "lang": "sql",
+   "title": {
+    "en": "Add an index",
+    "es": "Agregar un índice"
+   },
+   "prompt": {
+    "en": "Create an index named `idx_orders_customer` on `orders(customer_id)`. Then list the names of all indexes from `sqlite_master` (`SELECT name FROM sqlite_master WHERE type = 'index' ORDER BY name;`).",
+    "es": "Crea un índice llamado `idx_orders_customer` sobre `orders(customer_id)`. Luego lista los nombres de todos los índices desde `sqlite_master` (`SELECT name FROM sqlite_master WHERE type = 'index' ORDER BY name;`)."
+   },
+   "setup": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), total INTEGER, placed TEXT);\nINSERT INTO customers VALUES (1, 'Ana', 'Austin'), (2, 'Ben', 'Denver'), (3, 'Chen', 'Austin'), (4, 'Dara', 'Boston');\nINSERT INTO orders VALUES (1, 1, 30, '2026-02-27'), (2, 2, 45, '2026-03-02'), (3, 1, 12, '2026-03-04'), (4, 3, 80, '2026-03-04'), (5, 2, 20, '2026-03-16'), (6, 1, 25, '2026-04-01');",
+   "starter": "-- Write your query here\n",
+   "solution": "CREATE INDEX idx_orders_customer ON orders(customer_id);\nSELECT name FROM sqlite_master WHERE type = 'index' ORDER BY name;",
+   "ordered": true,
+   "hint": {
+    "en": "`CREATE INDEX idx_orders_customer ON orders(customer_id);` and then the given `SELECT`.",
+    "es": "`CREATE INDEX idx_orders_customer ON orders(customer_id);` y luego el `SELECT` indicado."
+   }
+  },
+  {
+   "id": "march-range",
+   "lang": "sql",
+   "title": {
+    "en": "March without functions",
+    "es": "Marzo sin funciones"
+   },
+   "prompt": {
+    "en": "List the `id` and `total` of orders placed in March 2026, ordered by id, comparing `placed` with a range (no `substr` or `strftime`), so an index on `placed` could be used.",
+    "es": "Lista el `id` y el `total` de los pedidos hechos en marzo de 2026, ordenados por id, comparando `placed` con un rango (sin `substr` ni `strftime`), para que se pueda usar un índice sobre `placed`."
+   },
+   "setup": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), total INTEGER, placed TEXT);\nINSERT INTO customers VALUES (1, 'Ana', 'Austin'), (2, 'Ben', 'Denver'), (3, 'Chen', 'Austin'), (4, 'Dara', 'Boston');\nINSERT INTO orders VALUES (1, 1, 30, '2026-02-27'), (2, 2, 45, '2026-03-02'), (3, 1, 12, '2026-03-04'), (4, 3, 80, '2026-03-04'), (5, 2, 20, '2026-03-16'), (6, 1, 25, '2026-04-01');",
+   "starter": "-- Write your query here\n",
+   "solution": "SELECT id, total FROM orders WHERE placed >= '2026-03-01' AND placed < '2026-04-01' ORDER BY id;",
+   "ordered": true,
+   "hint": {
+    "en": "`WHERE placed >= '2026-03-01' AND placed < '2026-04-01'`: ISO dates sort correctly as text.",
+    "es": "`WHERE placed >= '2026-03-01' AND placed < '2026-04-01'`: las fechas ISO se ordenan bien como texto."
+   }
+  },
+  {
+   "id": "city-view",
+   "lang": "sql",
+   "title": {
+    "en": "A view per city",
+    "es": "Una vista por ciudad"
+   },
+   "prompt": {
+    "en": "Create a view `city_sales` with each customer `city` and the total of their orders as `revenue` (cities with no orders can be left out). Then select everything from the view, highest revenue first.",
+    "es": "Crea una vista `city_sales` con la `city` de cada cliente y el total de sus pedidos como `revenue` (las ciudades sin pedidos pueden quedar fuera). Luego selecciona todo desde la vista, de mayor a menor ingreso."
+   },
+   "setup": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), total INTEGER, placed TEXT);\nINSERT INTO customers VALUES (1, 'Ana', 'Austin'), (2, 'Ben', 'Denver'), (3, 'Chen', 'Austin'), (4, 'Dara', 'Boston');\nINSERT INTO orders VALUES (1, 1, 30, '2026-02-27'), (2, 2, 45, '2026-03-02'), (3, 1, 12, '2026-03-04'), (4, 3, 80, '2026-03-04'), (5, 2, 20, '2026-03-16'), (6, 1, 25, '2026-04-01');",
+   "starter": "-- Write your query here\n",
+   "solution": "CREATE VIEW city_sales AS SELECT c.city, SUM(o.total) AS revenue FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.city;\nSELECT * FROM city_sales ORDER BY revenue DESC;",
+   "ordered": true,
+   "hint": {
+    "en": "`CREATE VIEW city_sales AS SELECT c.city, SUM(o.total) AS revenue FROM customers c JOIN orders o ... GROUP BY c.city;` then query it.",
+    "es": "`CREATE VIEW city_sales AS SELECT c.city, SUM(o.total) AS revenue FROM customers c JOIN orders o ... GROUP BY c.city;` y luego consúltala."
+   }
+  },
+  {
+   "id": "price-log-trigger",
+   "lang": "sql",
+   "title": {
+    "en": "Log price changes",
+    "es": "Registrar cambios de precio"
+   },
+   "prompt": {
+    "en": "Write a trigger that inserts `(product id, old price, new price)` into `price_log` after a product's price changes. Then run `UPDATE products SET price = 4 WHERE id = 1;` and `UPDATE products SET price = 22 WHERE id = 2;` and finally `SELECT * FROM price_log ORDER BY product_id;`.",
+    "es": "Escribe un trigger que inserte `(id del producto, precio viejo, precio nuevo)` en `price_log` después de que cambie el precio de un producto. Luego ejecuta `UPDATE products SET price = 4 WHERE id = 1;` y `UPDATE products SET price = 22 WHERE id = 2;` y por último `SELECT * FROM price_log ORDER BY product_id;`."
+   },
+   "setup": "CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER);\nCREATE TABLE price_log (product_id INTEGER, old_price INTEGER, new_price INTEGER);\nINSERT INTO products VALUES (1, 'Notebook', 3), (2, 'Headphones', 25), (3, 'Backpack', 30);",
+   "starter": "-- Write your query here\n",
+   "solution": "CREATE TRIGGER log_price AFTER UPDATE OF price ON products\nBEGIN\n  INSERT INTO price_log VALUES (NEW.id, OLD.price, NEW.price);\nEND;\nUPDATE products SET price = 4 WHERE id = 1;\nUPDATE products SET price = 22 WHERE id = 2;\nSELECT * FROM price_log ORDER BY product_id;",
+   "ordered": true,
+   "hint": {
+    "en": "`CREATE TRIGGER log_price AFTER UPDATE OF price ON products BEGIN INSERT INTO price_log VALUES (NEW.id, OLD.price, NEW.price); END;`",
+    "es": "`CREATE TRIGGER log_price AFTER UPDATE OF price ON products BEGIN INSERT INTO price_log VALUES (NEW.id, OLD.price, NEW.price); END;`"
+   }
+  },
+  {
+   "id": "monthly-growth",
+   "lang": "sql",
+   "title": {
+    "en": "Monthly revenue and growth",
+    "es": "Ingresos mensuales y crecimiento"
+   },
+   "prompt": {
+    "en": "From the shop tables, show each `month` (`'YYYY-MM'`), its `revenue` (sum of qty × price) and `growth` compared with the previous month (NULL for the first), in month order.",
+    "es": "A partir de las tablas de la tienda, muestra cada `month` (`'YYYY-MM'`), sus ingresos como `revenue` (suma de qty × price) y el crecimiento respecto al mes anterior como `growth` (NULL para el primero), en orden de mes."
+   },
+   "setup": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT, joined TEXT);\nCREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, category TEXT, price INTEGER);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), ordered_on TEXT);\nCREATE TABLE order_items (order_id INTEGER REFERENCES orders(id), product_id INTEGER REFERENCES products(id), qty INTEGER);\nINSERT INTO customers VALUES (1, 'Ana', 'Austin', '2025-11-03'), (2, 'Ben', 'Denver', '2025-12-10'), (3, 'Chen', 'Austin', '2026-01-05'),\n  (4, 'Dara', 'Boston', '2026-01-20'), (5, 'Eli', 'Denver', '2026-02-02'), (6, 'Fay', 'Austin', '2026-02-14');\nINSERT INTO products VALUES (1, 'Notebook', 'school', 3), (2, 'Pens', 'school', 2), (3, 'Backpack', 'school', 30),\n  (4, 'Headphones', 'tech', 25), (5, 'Mouse', 'tech', 15), (6, 'Cable', 'tech', 6);\nINSERT INTO orders VALUES (1, 1, '2026-01-04'), (2, 2, '2026-01-09'), (3, 3, '2026-01-15'), (4, 1, '2026-01-28'),\n  (5, 4, '2026-02-03'), (6, 2, '2026-02-11'), (7, 5, '2026-02-15'), (8, 1, '2026-02-22'),\n  (9, 3, '2026-03-02'), (10, 6, '2026-03-08'), (11, 2, '2026-03-14'), (12, 5, '2026-03-21'), (13, 1, '2026-03-29');\nINSERT INTO order_items VALUES (1, 1, 4), (1, 2, 3), (2, 4, 1), (3, 3, 1), (3, 1, 2), (4, 5, 1), (4, 6, 2),\n  (5, 2, 10), (6, 1, 5), (6, 6, 1), (7, 4, 1), (7, 5, 1), (8, 3, 1), (9, 1, 3), (9, 2, 2),\n  (10, 4, 2), (11, 5, 1), (11, 1, 2), (12, 6, 3), (13, 4, 1), (13, 2, 5);",
+   "starter": "-- Write your query here\n",
+   "solution": "WITH monthly AS (\n  SELECT substr(o.ordered_on, 1, 7) AS month, SUM(i.qty * p.price) AS revenue\n  FROM orders o JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id\n  GROUP BY month\n)\nSELECT month, revenue, revenue - LAG(revenue) OVER (ORDER BY month) AS growth FROM monthly ORDER BY month;",
+   "ordered": true,
+   "hint": {
+    "en": "Join orders, order_items and products, group by `substr(ordered_on, 1, 7)` in a CTE, then `revenue - LAG(revenue) OVER (ORDER BY month)`.",
+    "es": "Une orders, order_items y products, agrupa por `substr(ordered_on, 1, 7)` en una CTE y luego usa `revenue - LAG(revenue) OVER (ORDER BY month)`."
+   }
+  },
+  {
+   "id": "top-customer-per-city",
+   "lang": "sql",
+   "title": {
+    "en": "Top customer in each city",
+    "es": "El mejor cliente de cada ciudad"
+   },
+   "prompt": {
+    "en": "From the shop tables, show each `city`, the `name` of the customer who spent the most there, and their total as `spent`. Order by city.",
+    "es": "A partir de las tablas de la tienda, muestra cada `city`, el `name` del cliente que más gastó ahí y su total como `spent`. Ordena por ciudad."
+   },
+   "setup": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT, joined TEXT);\nCREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, category TEXT, price INTEGER);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), ordered_on TEXT);\nCREATE TABLE order_items (order_id INTEGER REFERENCES orders(id), product_id INTEGER REFERENCES products(id), qty INTEGER);\nINSERT INTO customers VALUES (1, 'Ana', 'Austin', '2025-11-03'), (2, 'Ben', 'Denver', '2025-12-10'), (3, 'Chen', 'Austin', '2026-01-05'),\n  (4, 'Dara', 'Boston', '2026-01-20'), (5, 'Eli', 'Denver', '2026-02-02'), (6, 'Fay', 'Austin', '2026-02-14');\nINSERT INTO products VALUES (1, 'Notebook', 'school', 3), (2, 'Pens', 'school', 2), (3, 'Backpack', 'school', 30),\n  (4, 'Headphones', 'tech', 25), (5, 'Mouse', 'tech', 15), (6, 'Cable', 'tech', 6);\nINSERT INTO orders VALUES (1, 1, '2026-01-04'), (2, 2, '2026-01-09'), (3, 3, '2026-01-15'), (4, 1, '2026-01-28'),\n  (5, 4, '2026-02-03'), (6, 2, '2026-02-11'), (7, 5, '2026-02-15'), (8, 1, '2026-02-22'),\n  (9, 3, '2026-03-02'), (10, 6, '2026-03-08'), (11, 2, '2026-03-14'), (12, 5, '2026-03-21'), (13, 1, '2026-03-29');\nINSERT INTO order_items VALUES (1, 1, 4), (1, 2, 3), (2, 4, 1), (3, 3, 1), (3, 1, 2), (4, 5, 1), (4, 6, 2),\n  (5, 2, 10), (6, 1, 5), (6, 6, 1), (7, 4, 1), (7, 5, 1), (8, 3, 1), (9, 1, 3), (9, 2, 2),\n  (10, 4, 2), (11, 5, 1), (11, 1, 2), (12, 6, 3), (13, 4, 1), (13, 2, 5);",
+   "starter": "-- Write your query here\n",
+   "solution": "WITH spend AS (\n  SELECT c.city, c.name, SUM(i.qty * p.price) AS spent,\n    RANK() OVER (PARTITION BY c.city ORDER BY SUM(i.qty * p.price) DESC) AS r\n  FROM customers c JOIN orders o ON o.customer_id = c.id JOIN order_items i ON i.order_id = o.id JOIN products p ON p.id = i.product_id\n  GROUP BY c.id\n)\nSELECT city, name, spent FROM spend WHERE r = 1 ORDER BY city;",
+   "ordered": true,
+   "hint": {
+    "en": "Total spend per customer with `GROUP BY c.id`, rank inside each city with `RANK() OVER (PARTITION BY c.city ORDER BY SUM(...) DESC)` in a CTE, keep rank 1.",
+    "es": "Gasto total por cliente con `GROUP BY c.id`, rankea dentro de cada ciudad con `RANK() OVER (PARTITION BY c.city ORDER BY SUM(...) DESC)` en una CTE y quédate con el puesto 1."
    }
   }
  ],

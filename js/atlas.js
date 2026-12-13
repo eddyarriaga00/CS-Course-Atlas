@@ -1781,39 +1781,78 @@ function sqlTable(columns, rows) {
   const fmt = (vals) => '| ' + vals.map((v, i) => v.padEnd(widths[i])).join(' | ') + ' |';
   return [line, fmt(columns), line, ...cells.map(fmt), line].join('\n');
 }
-// Results are separated by blank lines; BEGIN/COMMIT/ROLLBACK lines sit directly under the line above.
-function joinSqlParts(parts) {
-  return parts.reduce((acc, p, i) => acc + (i === 0 ? '' : (typeof parts[i - 1] === 'object' ? '\n' : '\n\n')) + (typeof p === 'object' ? p.quiet : p), '');
+// Values print like the sqlite3 tool (and the recorded examples): REAL keeps its decimal point (78.0),
+// INTEGER does not. sql.js returns INTEGER as BigInt when asked, so the two can be told apart.
+function sqlValue(v) {
+  if (typeof v !== 'number') return v === null ? null : String(v);
+  if (!Number.isFinite(v)) return v > 0 ? 'inf' : v < 0 ? '-inf' : 'nan';
+  const a = Math.abs(v);
+  if (a !== 0 && (a < 1e-4 || a >= 1e16)) return v.toExponential().replace(/e([+-])(\d)$/, 'e$10$2');
+  return Number.isInteger(v) ? v.toFixed(1) : String(v);
+}
+// After a statement fails to compile, skip to the end of it (quotes, comments and trigger bodies aware).
+function skipSqlStatement(sql) {
+  const trigger = /^(\s|--[^\n]*\n)*CREATE\s+(TEMP\w*\s+)?TRIGGER\b/i.test(sql);
+  for (let i = 0; i < sql.length; i++) {
+    const c = sql[i];
+    if (c === "'" || c === '"' || c === '`' || c === '[') { const close = c === '[' ? ']' : c; i = sql.indexOf(close, i + 1); if (i < 0) return ''; }
+    else if (c === '-' && sql[i + 1] === '-') { i = sql.indexOf('\n', i); if (i < 0) return ''; }
+    else if (c === '/' && sql[i + 1] === '*') { i = sql.indexOf('*/', i + 2); if (i < 0) return ''; i++; }
+    else if (c === ';' && (!trigger || /\bEND\s*$/i.test(sql.slice(0, i)))) return sql.slice(i + 1);
+  }
+  return '';
 }
 async function runSql(code, out, status) {
   out.textContent = ''; status.textContent = t('sqlLoading');
   let SQL;
   try { SQL = await loadSqlJs(); } catch (e) { status.textContent = t('sqlFailed'); return; }
   const started = performance.now(), db = new SQL.Database(), parts = [];
+  const quietKw = ['BEGIN', 'COMMIT', 'ROLLBACK', 'SAVEPOINT', 'RELEASE'], shownKw = ['SELECT', 'WITH', 'UPDATE', 'DELETE', 'EXPLAIN', ...quietKw];
+  // Leading blank and comment lines are not part of what the tool echoes.
+  const clean = (text) => text.replace(/^(\s*(--[^\n]*)?\n)+/, '').trim();
+  const echo = (text) => { const lines = text.split('\n'); return 'sqlite> ' + lines[0] + lines.slice(1).map((l) => '\n   ...> ' + l).join(''); };
+  let firstError = null;
+  // Like the sqlite3 tool reading a file, an error is printed and the next statement still runs.
+  const fail = (block, e) => { firstError = firstError || e.message; parts.push({ err: block + '\n', msg: 'Error: ' + e.message }); };
   try {
     db.run('PRAGMA foreign_keys = ON');
-    for (const stmt of db.iterateStatements(code)) {
-      const text = stmt.getSQL().trim(), kw = text.replace(/^[(\s]+/, '').split(/[\s;]/)[0].toUpperCase();
-      const shown = ['SELECT', 'WITH', 'UPDATE', 'DELETE', 'EXPLAIN', 'BEGIN', 'COMMIT', 'ROLLBACK'].includes(kw), quiet = ['BEGIN', 'COMMIT', 'ROLLBACK'].includes(kw);
-      const rows = [];
-      while (stmt.step()) rows.push(stmt.get());
-      const cols = stmt.getColumnNames();
-      stmt.free();
-      if (!shown) continue;
-      const lines = text.split('\n');
-      let block = 'sqlite> ' + lines[0] + lines.slice(1).map((l) => '\n   ...> ' + l).join('') + '\n';
-      if (kw === 'EXPLAIN') block += 'QUERY PLAN' + rows.map((r) => '\n`--' + r[r.length - 1]).join('');
-      else if (cols.length) block += rows.length ? sqlTable(cols, rows) : '(no rows)';
-      else if (!quiet) { const n = db.getRowsModified(); block += `(${n} row${n === 1 ? '' : 's'} ${kw === 'UPDATE' ? 'updated' : 'deleted'})`; }
-      parts.push(quiet ? { quiet: block.trimEnd() } : block);
+    let rest = code;
+    while (rest.trim()) {
+      const it = db.iterateStatements(rest);
+      let stmt;
+      for (;;) {
+        try { const n = it.next(); if (n.done) { rest = ''; break; } stmt = n.value; } catch (e) {
+          // The statement did not compile: show it the way the sqlite3 tool does, then go on after it.
+          const left = it.getRemainingSQL(), after = skipSqlStatement(left);
+          const text = clean(left.slice(0, left.length - after.length));
+          const kw = text.replace(/^[(\s]+/, '').split(/[\s;]/)[0].toUpperCase();
+          fail(shownKw.includes(kw) ? echo(text) : 'sqlite> ' + text.split('\n')[0] + (text.includes('\n') ? ' ...' : ''), e);
+          rest = after; break;
+        }
+        const text = clean(stmt.getSQL()), kw = text.replace(/^[(\s]+/, '').split(/[\s;]/)[0].toUpperCase();
+        const shown = shownKw.includes(kw), quiet = quietKw.includes(kw);
+        const rows = [];
+        try { while (stmt.step()) rows.push(stmt.get(null, { useBigInt: true }).map(sqlValue)); } catch (e) {
+          stmt.free();
+          fail(shown ? echo(text) : 'sqlite> ' + text.split('\n')[0] + (text.includes('\n') ? ' ...' : ''), e);
+          continue;
+        }
+        const cols = stmt.getColumnNames();
+        stmt.free();
+        if (!shown) continue;
+        let block = echo(text) + '\n';
+        if (kw === 'EXPLAIN') block += 'QUERY PLAN' + rows.map((r) => '\n`--' + r[r.length - 1]).join('');
+        else if (cols.length) block += rows.length ? sqlTable(cols, rows) : '(no rows)';
+        else if (!quiet) { const n = db.getRowsModified(); block += `(${n} row${n === 1 ? '' : 's'} ${kw === 'UPDATE' ? 'updated' : 'deleted'})`; }
+        parts.push(quiet ? { quiet: block.trimEnd() } : block);
+      }
     }
-    out.textContent = joinSqlParts(parts);
-    status.textContent = t('pgDone', Math.round(performance.now() - started));
-  } catch (e) {
-    out.textContent = joinSqlParts(parts);
-    out.insertAdjacentHTML('beforeend', (parts.length ? '\n\n' : '') + `<span class="err">Error: ${esc(e.message)}</span>` + tipFrom(SQL_TIPS, e.message));
-    status.textContent = '';
   } finally { db.close(); }
+  // Results are separated by blank lines; transaction lines (BEGIN, COMMIT, ...) sit directly under the line above.
+  // Error parts print in red; they count as output, so the next result gets a blank line before it.
+  out.innerHTML = parts.map((p, i) => (i === 0 ? '' : (typeof parts[i - 1] === 'object' && !parts[i - 1].err ? '\n' : '\n\n')) + (p.err ? esc(p.err) + `<span class="err">${esc(p.msg)}</span>` : esc(typeof p === 'object' ? p.quiet : p))).join('');
+  if (firstError) out.insertAdjacentHTML('beforeend', tipFrom(SQL_TIPS, firstError));
+  status.textContent = t('pgDone', Math.round(performance.now() - started));
   if (!out.textContent) out.innerHTML = `<span class="info">${t('pgEmpty')}</span>`;
 }
 function runPython(code, out, status) {
@@ -1873,6 +1912,7 @@ const ROADMAP = [
   ['live', 'python', { en: 'Intro to Programming with Python course', es: 'Curso de Introducción a la programación con Python' }, { en: '8 beginner modules from your first print to a solid CS1, all runnable in the browser: variables, decisions, loops, functions, lists and dictionaries, files, exceptions and debugging, string processing, comprehensions and JSON, classes and inheritance, recursion, searching and sorting with step counts, and a capstone game.', es: '8 módulos para principiantes desde tu primer print hasta un CS1 sólido, todos ejecutables en el navegador: variables, decisiones, ciclos, funciones, listas y diccionarios, archivos, excepciones y depuración, procesamiento de texto, comprensiones y JSON, clases y herencia, recursión, búsqueda y ordenamiento contando pasos, y un juego como proyecto final.' }, ['Courses']],
   ['live', 'cli', { en: 'Command Line & Linux course', es: 'Curso de Línea de comandos y Linux' }, { en: '8 modules taught through real recorded terminal sessions, from your first cd to real automation: files, pipes, permissions and scripts, then find and regular expressions, sed, awk and sort, processes, jobs and signals, strict-mode scripts, getopts, cron, SSH and dotfiles, with auto-graded challenges in a practice terminal.', es: '8 módulos enseñados con sesiones reales de terminal grabadas, de tu primer cd a la automatización real: archivos, tuberías, permisos y scripts, y luego find y expresiones regulares, sed, awk y sort, procesos, trabajos y señales, scripts en modo estricto, getopts, cron, SSH y dotfiles, con desafíos autocorregidos en una terminal de práctica.' }, ['Courses']],
   ['live', 'web', { en: 'Web Basics course', es: 'Curso de Web básica' }, { en: '8 modules where every example is a live page, from your first tag to a shipped app: HTML, CSS and JavaScript, then accessible forms with validation, ARIA and keyboard support, flexbox, grid, container queries and responsive images, the DOM, event delegation, fetch and localStorage, modules, DevTools, performance and deployment, ending with a complete project.', es: '8 módulos donde cada ejemplo es una página en vivo, de tu primera etiqueta a una app publicada: HTML, CSS y JavaScript, y luego formularios accesibles con validación, ARIA y soporte de teclado, flexbox, grid, container queries e imágenes adaptables, el DOM, la delegación de eventos, fetch y localStorage, módulos, DevTools, rendimiento y publicación, terminando con un proyecto completo.' }, ['Courses']],
+  ['live', 'sql', { en: 'SQL & Databases course', es: 'Curso de SQL y bases de datos' }, { en: '8 modules where every query runs on real SQLite in the browser, from your first SELECT to a full analytics project: filtering, grouping, joins and table design, then subqueries and recursive CTEs, window functions, NULL logic, upserts, cascading foreign keys and savepoints, and indexes, EXPLAIN QUERY PLAN, views and triggers, with auto-graded query challenges.', es: '8 módulos donde cada consulta se ejecuta en SQLite real dentro del navegador, desde tu primer SELECT hasta un proyecto de análisis completo: filtrar, agrupar, joins y diseño de tablas, y luego subconsultas y CTE recursivas, funciones de ventana, la lógica de NULL, upserts, llaves foráneas en cascada y puntos de guardado, e índices, EXPLAIN QUERY PLAN, vistas y triggers, con desafíos de consultas autocorregidos.' }, ['Courses']],
   ['live', 'git', { en: 'Git course', es: 'Curso de Git' }, { en: '4 modules taught through real terminal sessions, each one run with real Git to record its output: commits, branches and pull requests, then history, bisect, reset, the reflog and the stash, then forks, cherry-pick backports, tagged releases, .gitignore and hooks, with auto-graded challenges in a practice terminal that runs a faithful Git simulation.', es: '4 módulos enseñados con sesiones reales de terminal, cada una ejecutada con Git real para grabar su salida: commits, ramas y pull requests, luego historial, bisect, reset, el reflog y el stash, y después forks, backports con cherry-pick, versiones etiquetadas, .gitignore y hooks, con desafíos autocorregidos en una terminal de práctica que simula Git con fidelidad.' }, ['Courses']],
   ['live', 'discrete', { en: 'Discrete Math course', es: 'Curso de Matemáticas discretas' }, { en: 'A full college discrete math course worked by hand on paper: logic and proofs, sets and relations, induction and recursion, number theory and RSA, graph theory, counting and probability.', es: 'Un curso universitario completo de matemáticas discretas resuelto a mano en papel: lógica y demostraciones, conjuntos y relaciones, inducción y recursión, teoría de números y RSA, teoría de grafos, conteo y probabilidad.' }, ['Courses']],
   ['live', 'networks', { en: 'Computer Networks course', es: 'Curso de Redes de computadoras' }, { en: '4 modules from packets to the web: IP and routing, TCP and UDP, DNS, HTTP and HTTPS, each simulated in runnable Python.', es: '4 módulos de los paquetes a la web: IP y enrutamiento, TCP y UDP, DNS, HTTP y HTTPS, cada uno simulado en Python ejecutable.' }, ['Courses']],

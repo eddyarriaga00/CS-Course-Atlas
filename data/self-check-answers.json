@@ -286,7 +286,9 @@
     { "en": "`WHERE` first keeps the matching rows, then `ORDER BY` sorts them, then `LIMIT` keeps the first few. That is why `LIMIT 3` after `ORDER BY score DESC` gives the top three.",
       "es": "Primero `WHERE` se queda con las filas que cumplen, luego `ORDER BY` las ordena y al final `LIMIT` se queda con las primeras. Por eso `LIMIT 3` después de `ORDER BY score DESC` da los tres mejores." },
     { "en": "Without quotes, `Austin` is read as a column name, and there is no such column. Text values go in single quotes: `WHERE city = 'Austin'`.",
-      "es": "Sin comillas, `Austin` se lee como el nombre de una columna, y esa columna no existe. Los valores de texto van entre comillas simples: `WHERE city = 'Austin'`." }
+      "es": "Sin comillas, `Austin` se lee como el nombre de una columna, y esa columna no existe. Los valores de texto van entre comillas simples: `WHERE city = 'Austin'`." },
+    { "en": "With `ORDER BY`, `LIMIT 3` keeps the first three rows of a defined order (for example the top three scores). Without it, the database may return any three rows, and which ones can change, so the result means nothing.",
+      "es": "Con `ORDER BY`, `LIMIT 3` conserva las tres primeras filas de un orden definido (por ejemplo, las tres mejores calificaciones). Sin él, la base de datos puede devolver tres filas cualesquiera, y cuáles pueden cambiar, así que el resultado no significa nada." }
   ],
   "sql-summarizing": [
     { "en": "`COUNT(*)` counts every row. `COUNT(phone)` counts only the rows where `phone` is not `NULL`.",
@@ -294,7 +296,9 @@
     { "en": "`WHERE` filters single rows before they are grouped, so the counts do not exist yet. Filter groups after `GROUP BY` with `HAVING COUNT(*) > 2`.",
       "es": "`WHERE` filtra filas sueltas antes de agruparlas, así que los conteos todavía no existen. Filtra grupos después de `GROUP BY` con `HAVING COUNT(*) > 2`." },
     { "en": "`SUM` is 30, `AVG` is 15 and `COUNT` of the column is 2: aggregates skip `NULL`, so the average is 30 / 2. (`COUNT(*)` would be 3.)",
-      "es": "`SUM` es 30, `AVG` es 15 y el `COUNT` de la columna es 2: las funciones de agregado ignoran `NULL`, así que el promedio es 30 / 2. (`COUNT(*)` daría 3.)" }
+      "es": "`SUM` es 30, `AVG` es 15 y el `COUNT` de la columna es 2: las funciones de agregado ignoran `NULL`, así que el promedio es 30 / 2. (`COUNT(*)` daría 3.)" },
+    { "en": "`WHERE` filters individual rows first, `GROUP BY` then builds groups from the remaining rows, and `HAVING` filters the finished groups. So conditions on single rows belong in `WHERE`, and conditions on totals (`COUNT`, `SUM`) can only go in `HAVING`.",
+      "es": "`WHERE` filtra primero las filas individuales, luego `GROUP BY` arma grupos con las filas que quedan, y `HAVING` filtra los grupos terminados. Así, las condiciones sobre filas individuales van en `WHERE`, y las condiciones sobre totales (`COUNT`, `SUM`) solo pueden ir en `HAVING`." }
   ],
   "sql-joins": [
     { "en": "Names repeat and change; an id is unique and stable. Storing the id means a name lives in one place only, so fixing it updates every enrollment, and a foreign key can check the student really exists.",
@@ -302,7 +306,9 @@
     { "en": "Not in the `INNER JOIN`, which keeps only rows that match on both sides. In the `LEFT JOIN` she appears once, with `NULL` in the enrollment columns.",
       "es": "No aparece en el `INNER JOIN`, que solo conserva filas con coincidencia en ambos lados. En el `LEFT JOIN` aparece una vez, con `NULL` en las columnas de inscripción." },
     { "en": "You get every student paired with every course (students × courses rows), almost all of them meaningless pairs. That is a cross join.",
-      "es": "Obtienes cada alumno emparejado con cada curso (alumnos × cursos filas), casi todos pares sin sentido. Eso es un cross join." }
+      "es": "Obtienes cada alumno emparejado con cada curso (alumnos × cursos filas), casi todos pares sin sentido. Eso es un cross join." },
+    { "en": "The `LEFT JOIN` keeps one row for that student, with `NULL` in every enrollment column. `COUNT(*)` counts rows, so it sees 1; `COUNT(column)` counts only non-NULL values, so it sees 0, which is the real number of courses.",
+      "es": "El `LEFT JOIN` conserva una fila para ese estudiante, con `NULL` en todas las columnas de inscripción. `COUNT(*)` cuenta filas, así que ve 1; `COUNT(columna)` cuenta solo valores que no son NULL, así que ve 0, que es la cantidad real de cursos." }
   ],
   "sql-design": [
     { "en": "With no `WHERE`, it sets the price of every product to 0. There is no undo unless you have a backup or were inside a transaction. Run the same `WHERE` as a `SELECT` first.",
@@ -310,7 +316,49 @@
     { "en": "Any three of: `NOT NULL` stops required values from being missing; `UNIQUE` stops duplicates such as two accounts with one email; `CHECK (price >= 0)` stops impossible values; `PRIMARY KEY` stops missing or repeated ids; `FOREIGN KEY` stops references to rows that do not exist.",
       "es": "Tres de estas: `NOT NULL` evita que falten valores obligatorios; `UNIQUE` evita duplicados como dos cuentas con el mismo correo; `CHECK (price >= 0)` evita valores imposibles; `PRIMARY KEY` evita ids vacíos o repetidos; `FOREIGN KEY` evita referencias a filas que no existen." },
     { "en": "The same facts are copied onto many rows. When a customer moves you must update every one of their orders, and if you miss one the data contradicts itself. Keep customers in their own table and store only `customer_id` in orders.",
-      "es": "Los mismos datos se copian en muchas filas. Si un cliente se muda hay que actualizar cada uno de sus pedidos, y si se olvida uno los datos se contradicen. Guarda los clientes en su propia tabla y en los pedidos solo `customer_id`." }
+      "es": "Los mismos datos se copian en muchas filas. Si un cliente se muda hay que actualizar cada uno de sus pedidos, y si se olvida uno los datos se contradicen. Guarda los clientes en su propia tabla y en los pedidos solo `customer_id`." },
+    { "en": "The `SELECT` shows exactly which rows the change will hit. If it returns more (or fewer) rows than you expected, you fix the `WHERE` before any data is changed, instead of discovering the mistake afterwards with no undo.",
+      "es": "El `SELECT` muestra exactamente qué filas afectará el cambio. Si devuelve más (o menos) filas de las que esperabas, corriges el `WHERE` antes de cambiar ningún dato, en lugar de descubrir el error después sin poder deshacerlo." }
+  ],
+  "sql-subqueries-ctes": [
+    { "en": "In `WHERE` (or `SELECT`) the subquery acts as a value or a list that the outer query compares against. In `FROM` it acts as a whole table: the outer query selects and filters its columns, and it needs an alias.",
+      "es": "En `WHERE` (o `SELECT`) la subconsulta actúa como un valor o una lista con la que la consulta externa compara. En `FROM` actúa como una tabla completa: la consulta externa selecciona y filtra sus columnas, y necesita alias." },
+    { "en": "`x NOT IN (a, b, NULL)` means `x <> a AND x <> b AND x <> NULL`; the last comparison is unknown, so the whole condition is never true and no row is returned. Write `NOT EXISTS (SELECT 1 ... WHERE inner.col = outer.col)` or filter the NULLs out of the subquery.",
+      "es": "`x NOT IN (a, b, NULL)` significa `x <> a AND x <> b AND x <> NULL`; la última comparación es desconocida, así que la condición completa nunca es verdadera y no vuelve ninguna fila. Escribe `NOT EXISTS (SELECT 1 ... WHERE interna.col = externa.col)` o quita los NULL de la subconsulta." },
+    { "en": "When repeated rows are meaningful (two identical sales) or when you know there are no duplicates: `UNION ALL` keeps every row and skips the duplicate-removal step, so it is also faster.",
+      "es": "Cuando las filas repetidas significan algo (dos ventas idénticas) o cuando sabes que no hay duplicados: `UNION ALL` conserva todas las filas y se salta el paso de eliminar duplicados, así que además es más rápido." },
+    { "en": "An anchor query that produces the starting rows and a recursive query (after `UNION ALL`) that refers to the CTE and builds new rows from the previous round. It stops when a round adds no rows, which a condition like `WHERE x < 5` or a depth limit guarantees.",
+      "es": "Una consulta ancla que produce las filas iniciales y una consulta recursiva (después de `UNION ALL`) que se refiere a la CTE y construye filas nuevas a partir de la vuelta anterior. Se detiene cuando una vuelta no agrega filas, algo que garantiza una condición como `WHERE x < 5` o un límite de profundidad." }
+  ],
+  "sql-window-functions": [
+    { "en": "The `GROUP BY` query returns one row per region and loses the individual sales. The window query keeps every sale and puts its region's total next to it, so you can compare or divide row by row.",
+      "es": "La consulta con `GROUP BY` devuelve una fila por región y pierde las ventas individuales. La consulta con ventana conserva cada venta y pone el total de su región al lado, así puedes comparar o dividir fila por fila." },
+    { "en": "`ROW_NUMBER`: 1, 2, 3 (the tie is broken arbitrarily unless you add a tie-breaker). `RANK`: 1, 1, 3. `DENSE_RANK`: 1, 1, 2.",
+      "es": "`ROW_NUMBER`: 1, 2, 3 (el empate se rompe al azar salvo que agregues un desempate). `RANK`: 1, 1, 3. `DENSE_RANK`: 1, 1, 2." },
+    { "en": "With `ORDER BY` the frame runs from the first row up to the current row, so each row sums everything so far. With an empty `OVER ()` the window is all rows, so every row gets the same grand total.",
+      "es": "Con `ORDER BY` el marco va desde la primera fila hasta la fila actual, así que cada fila suma todo lo anterior. Con un `OVER ()` vacío la ventana son todas las filas, así que cada fila recibe el mismo total general." },
+    { "en": "Window functions are evaluated after `WHERE` (and `GROUP BY`), so the rank does not exist yet when `WHERE` runs. Compute it in a CTE or subquery (`... RANK() OVER (...) AS r`) and filter `WHERE r <= 3` in the outer query.",
+      "es": "Las funciones de ventana se evalúan después de `WHERE` (y de `GROUP BY`), así que el ranking todavía no existe cuando se ejecuta `WHERE`. Calcúlalo en una CTE o subconsulta (`... RANK() OVER (...) AS r`) y filtra `WHERE r <= 3` en la consulta externa." }
+  ],
+  "sql-modifying-data": [
+    { "en": "`NULL = NULL` is `NULL` (unknown), because two unknown values cannot be known to be equal. `NULL OR 1` is 1 (true), since OR with true is true whatever the other side is. `NULL AND 0` is 0 (false), since AND with false is false whatever the other side is.",
+      "es": "`NULL = NULL` es `NULL` (desconocido), porque no se puede saber si dos valores desconocidos son iguales. `NULL OR 1` es 1 (verdadero), ya que OR con verdadero es verdadero sea cual sea el otro lado. `NULL AND 0` es 0 (falso), ya que AND con falso es falso sea cual sea el otro lado." },
+    { "en": "The subquery runs for every product. Products that have no row in `new_prices` get the subquery's empty result, `NULL`, so their prices are wiped. Add `WHERE id IN (SELECT product_id FROM new_prices)` (and preview inside a transaction).",
+      "es": "La subconsulta se ejecuta para cada producto. Los productos sin fila en `new_prices` reciben el resultado vacío de la subconsulta, `NULL`, así que sus precios se borran. Agrega `WHERE id IN (SELECT product_id FROM new_prices)` (y revisa antes dentro de una transacción)." },
+    { "en": "`ON CONFLICT DO UPDATE` changes the existing row in place, only the columns you set, and keeps its other values. `INSERT OR REPLACE` deletes the existing row and inserts a brand-new one, so unspecified columns fall back to `NULL` or defaults and `ON DELETE` actions fire.",
+      "es": "`ON CONFLICT DO UPDATE` modifica la fila existente en su lugar, solo las columnas que indicas, y conserva sus otros valores. `INSERT OR REPLACE` borra la fila existente e inserta una completamente nueva, así que las columnas no indicadas vuelven a `NULL` o a su valor por defecto y se disparan las acciones `ON DELETE`." },
+    { "en": "Only the failing statement is undone; earlier statements in the transaction stay applied and the transaction is still open. Run `ROLLBACK` to discard everything (or fix the problem and continue), and never `COMMIT` a transaction after an error you did not handle.",
+      "es": "Solo se deshace la sentencia que falló; las sentencias anteriores de la transacción siguen aplicadas y la transacción sigue abierta. Ejecuta `ROLLBACK` para descartar todo (o corrige el problema y sigue), y nunca hagas `COMMIT` de una transacción después de un error que no manejaste." }
+  ],
+  "sql-indexes-performance": [
+    { "en": "Without the index SQLite scans every row; with it, it searches a sorted B-tree of customer ids and jumps to the few matching rows. The cost is disk space and slower writes, because every INSERT, UPDATE and DELETE must also update the index.",
+      "es": "Sin el índice, SQLite recorre cada fila; con él, busca en un B-tree ordenado de ids de cliente y salta a las pocas filas que coinciden. El costo es espacio en disco y escrituras más lentas, porque cada INSERT, UPDATE y DELETE también debe actualizar el índice." },
+    { "en": "`WHERE customer_id = 7` and `WHERE customer_id = 7 AND placed > '2026-03-01'` can use it, because they constrain the leftmost column. `WHERE placed > '2026-03-01'` alone cannot search it, since the dates are spread across all customers.",
+      "es": "`WHERE customer_id = 7` y `WHERE customer_id = 7 AND placed > '2026-03-01'` pueden usarlo, porque restringen la columna de la izquierda. `WHERE placed > '2026-03-01'` sola no puede buscar en él, porque las fechas están repartidas entre todos los clientes." },
+    { "en": "A view stores only its `SELECT` statement, not data. Each time you query it, the query runs on the current tables, so its results always reflect the latest changes.",
+      "es": "Una vista guarda solo su sentencia `SELECT`, no datos. Cada vez que la consultas, la consulta se ejecuta sobre las tablas actuales, así que sus resultados siempre reflejan los últimos cambios." },
+    { "en": "`BEFORE`: validate or reject a change before it happens, for example `RAISE(ABORT, ...)` when stock would go negative. `AFTER`: react to a change that happened, for example writing an audit log row or updating a related table such as stock after an order item is inserted.",
+      "es": "`BEFORE`: validar o rechazar un cambio antes de que ocurra, por ejemplo `RAISE(ABORT, ...)` cuando el stock quedaría en negativo. `AFTER`: reaccionar a un cambio que ya ocurrió, por ejemplo escribir una fila de auditoría o actualizar una tabla relacionada, como el stock después de insertar una línea de pedido." }
   ],
   "hcw-binary": [
     { "en": "2¹⁰ = 1024 values (0 to 1023). Memory comes in powers of two, and 1024 is close to 1000, so it was called a \"kilo\". Today 1024 bytes is properly a kibibyte (KiB) and a kilobyte (kB) is 1000.",

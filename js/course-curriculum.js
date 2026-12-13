@@ -485,6 +485,28 @@ window.COURSE_CURRICULUM = {
         "modules": [
           "sql-design"
         ]
+      },
+      {
+        "id": "sql-advanced-queries",
+        "title": {
+          "en": "Advanced Queries",
+          "es": "Consultas avanzadas"
+        },
+        "modules": [
+          "sql-subqueries-ctes",
+          "sql-window-functions"
+        ]
+      },
+      {
+        "id": "sql-production",
+        "title": {
+          "en": "Reliable, Fast Databases",
+          "es": "Bases de datos confiables y rápidas"
+        },
+        "modules": [
+          "sql-modifying-data",
+          "sql-indexes-performance"
+        ]
       }
     ],
     "how-computers-work": [
@@ -25645,12 +25667,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: list every student's name and city, then only the students from Denver.",
           "Core: find students in grade 11 or 12 with a score of at least 80, sorted from highest score to lowest.",
           "Core: show the top 3 scores with each student's name, and the bottom score separately.",
+          "Core: list the students whose name ends in `a` or whose city starts with `B`, using `LIKE` with `%`, sorted by name.",
           "Stretch: show each student as one line of text like `Ana (Austin): 92`, using `||` and `ROUND`, sorted by name."
         ],
         "es": [
           "Calentamiento: lista el nombre y la ciudad de cada estudiante, y luego solo los estudiantes de Denver.",
           "Núcleo: encuentra estudiantes de grado 11 o 12 con una calificación de al menos 80, ordenados de mayor a menor calificación.",
           "Núcleo: muestra las 3 mejores calificaciones con el nombre de cada estudiante, y la peor calificación por separado.",
+          "Núcleo: lista a los estudiantes cuyo nombre termina en `a` o cuya ciudad empieza con `B`, usando `LIKE` con `%`, ordenados por nombre.",
           "Extensión: muestra cada estudiante como una línea de texto como `Ana (Austin): 92`, usando `||` y `ROUND`, ordenados por nombre."
         ]
       },
@@ -25658,12 +25682,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "What is a primary key, and why can two students share a name but not an id?",
           "In what order does the database apply `WHERE`, `ORDER BY` and `LIMIT`?",
-          "Why does `WHERE city = Austin` (without quotes) fail?"
+          "Why does `WHERE city = Austin` (without quotes) fail?",
+          "What is the difference between `LIMIT 3` with and without `ORDER BY`?"
         ],
         "es": [
           "¿Qué es una llave primaria, y por qué dos estudiantes pueden compartir nombre pero no id?",
           "¿En qué orden aplica la base de datos `WHERE`, `ORDER BY` y `LIMIT`?",
-          "¿Por qué falla `WHERE city = Austin` (sin comillas)?"
+          "¿Por qué falla `WHERE city = Austin` (sin comillas)?",
+          "¿Qué diferencia hay entre `LIMIT 3` con y sin `ORDER BY`?"
         ]
       },
       "definitions": [
@@ -25739,6 +25765,13 @@ window.COURSE_CURRICULUM = {
             "es": "Khan Academy: introducción a SQL"
           },
           "url": "https://www.khanacademy.org/computing/computer-programming/sql"
+        },
+        {
+          "label": {
+            "en": "SQLite: Built-in functions such as ROUND, UPPER and LENGTH",
+            "es": "SQLite: funciones integradas como ROUND, UPPER y LENGTH"
+          },
+          "url": "https://www.sqlite.org/lang_corefunc.html"
         }
       ],
       "quiz": [
@@ -25866,6 +25899,81 @@ window.COURSE_CURRICULUM = {
             "en": "`AND` binds tighter than `OR`, like × before +. Write `(grade = 10 OR grade = 11) AND score > 90` for the first meaning.",
             "es": "`AND` se aplica antes que `OR`, como × antes que +. Escribe `(grade = 10 OR grade = 11) AND score > 90` para el primer significado."
           }
+        },
+        {
+          "question": {
+            "en": "In which order does the database apply the parts of `SELECT name FROM students WHERE city = 'Austin' ORDER BY score DESC LIMIT 2`?",
+            "es": "¿En qué orden aplica la base de datos las partes de `SELECT name FROM students WHERE city = 'Austin' ORDER BY score DESC LIMIT 2`?"
+          },
+          "options": {
+            "en": [
+              "FROM, WHERE, SELECT, ORDER BY, LIMIT",
+              "SELECT, FROM, WHERE, LIMIT, ORDER BY",
+              "LIMIT, ORDER BY, WHERE, FROM, SELECT",
+              "In the order they are written"
+            ],
+            "es": [
+              "FROM, WHERE, SELECT, ORDER BY, LIMIT",
+              "SELECT, FROM, WHERE, LIMIT, ORDER BY",
+              "LIMIT, ORDER BY, WHERE, FROM, SELECT",
+              "En el orden en que están escritas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Rows are taken from the table, filtered, turned into the chosen columns, sorted, and only then cut to 2. That is why `LIMIT` after `ORDER BY` gives the top 2 Austin students.",
+            "es": "Las filas se toman de la tabla, se filtran, se convierten en las columnas elegidas, se ordenan y solo entonces se recortan a 2. Por eso `LIMIT` después de `ORDER BY` da los 2 mejores estudiantes de Austin."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `ORDER BY city, score DESC` do?",
+            "es": "¿Qué hace `ORDER BY city, score DESC`?"
+          },
+          "options": {
+            "en": [
+              "Sorts by city A to Z and, within each city, by score from highest to lowest",
+              "Sorts both city and score from highest to lowest",
+              "Sorts by score only, because DESC applies to everything",
+              "Sorts by city, then ignores score"
+            ],
+            "es": [
+              "Ordena por ciudad de la A a la Z y, dentro de cada ciudad, por calificación de mayor a menor",
+              "Ordena ciudad y calificación de mayor a menor",
+              "Ordena solo por calificación, porque DESC se aplica a todo",
+              "Ordena por ciudad y luego ignora la calificación"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each column in `ORDER BY` has its own direction (`ASC` is the default). The second column only breaks ties in the first.",
+            "es": "Cada columna de `ORDER BY` tiene su propia dirección (`ASC` es la predeterminada). La segunda columna solo desempata a la primera."
+          }
+        },
+        {
+          "question": {
+            "en": "Which query returns the 4th and 5th highest scores?",
+            "es": "¿Qué consulta devuelve la 4.ª y la 5.ª calificación más altas?"
+          },
+          "options": {
+            "en": [
+              "`SELECT name, score FROM students ORDER BY score DESC LIMIT 2 OFFSET 3`",
+              "`SELECT name, score FROM students ORDER BY score DESC LIMIT 4, 5`",
+              "`SELECT name, score FROM students LIMIT 2 OFFSET 3`",
+              "`SELECT name, score FROM students ORDER BY score DESC OFFSET 4`"
+            ],
+            "es": [
+              "`SELECT name, score FROM students ORDER BY score DESC LIMIT 2 OFFSET 3`",
+              "`SELECT name, score FROM students ORDER BY score DESC LIMIT 4, 5`",
+              "`SELECT name, score FROM students LIMIT 2 OFFSET 3`",
+              "`SELECT name, score FROM students ORDER BY score DESC OFFSET 4`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`OFFSET 3` skips the top three rows and `LIMIT 2` keeps the next two. Without `ORDER BY` the skipped rows would be arbitrary. This is how pages of results work.",
+            "es": "`OFFSET 3` se salta las tres primeras filas y `LIMIT 2` conserva las dos siguientes. Sin `ORDER BY`, las filas saltadas serían arbitrarias. Así funcionan las páginas de resultados."
+          }
         }
       ]
     },
@@ -25935,12 +26043,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: how many orders are there, and what is the most expensive single item price?",
           "Core: show each category with its number of orders and its total revenue (quantity × price), highest revenue first.",
           "Core: list customers who spent more than $30 in total.",
+          "Core: show the customers with at least 2 orders in the tech category, filtering rows with `WHERE` and groups with `HAVING` in the same query.",
           "Stretch: for each customer, show how many different products they bought and their average order value rounded to 2 decimals."
         ],
         "es": [
           "Calentamiento: ¿cuántos pedidos hay y cuál es el precio unitario más caro?",
           "Núcleo: muestra cada categoría con su número de pedidos y sus ingresos totales (cantidad × precio), de mayor a menor ingreso.",
           "Núcleo: lista los clientes que gastaron más de $30 en total.",
+          "Núcleo: muestra a los clientes con al menos 2 pedidos en la categoría tech, filtrando filas con `WHERE` y grupos con `HAVING` en la misma consulta.",
           "Extensión: para cada cliente, muestra cuántos productos distintos compró y el valor promedio de sus pedidos redondeado a 2 decimales."
         ]
       },
@@ -25948,12 +26058,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "What is the difference between `COUNT(*)` and `COUNT(phone)`?",
           "Why can you not use `WHERE COUNT(*) > 2`, and what do you write instead?",
-          "A column has values 10, NULL and 20. What are its `SUM`, `AVG` and `COUNT`?"
+          "A column has values 10, NULL and 20. What are its `SUM`, `AVG` and `COUNT`?",
+          "In which order are `WHERE`, `GROUP BY` and `HAVING` applied, and why does it matter?"
         ],
         "es": [
           "¿Cuál es la diferencia entre `COUNT(*)` y `COUNT(phone)`?",
           "¿Por qué no puedes usar `WHERE COUNT(*) > 2`, y qué escribes en su lugar?",
-          "Una columna tiene los valores 10, NULL y 20. ¿Cuáles son su `SUM`, `AVG` y `COUNT`?"
+          "Una columna tiene los valores 10, NULL y 20. ¿Cuáles son su `SUM`, `AVG` y `COUNT`?",
+          "¿En qué orden se aplican `WHERE`, `GROUP BY` y `HAVING`, y por qué importa?"
         ]
       },
       "definitions": [
@@ -26029,6 +26141,13 @@ window.COURSE_CURRICULUM = {
             "es": "Tutorial de SQL de Mode: GROUP BY"
           },
           "url": "https://mode.com/sql-tutorial/sql-group-by"
+        },
+        {
+          "label": {
+            "en": "SQLBolt: Queries with aggregates, part 2 (HAVING and execution order)",
+            "es": "SQLBolt: consultas con agregaciones, parte 2 (HAVING y orden de ejecución)"
+          },
+          "url": "https://sqlbolt.com/lesson/select_queries_with_aggregates_pt_2"
         }
       ],
       "quiz": [
@@ -26156,6 +26275,81 @@ window.COURSE_CURRICULUM = {
             "en": "Comparisons with NULL are never true; `IS NULL` is the special test for it.",
             "es": "Las comparaciones con NULL nunca son verdaderas; `IS NULL` es la prueba especial para eso."
           }
+        },
+        {
+          "question": {
+            "en": "In which order are `WHERE`, `GROUP BY` and `HAVING` applied?",
+            "es": "¿En qué orden se aplican `WHERE`, `GROUP BY` y `HAVING`?"
+          },
+          "options": {
+            "en": [
+              "WHERE filters rows, then GROUP BY forms groups, then HAVING filters groups",
+              "HAVING, then WHERE, then GROUP BY",
+              "GROUP BY, then WHERE, then HAVING",
+              "All at the same time"
+            ],
+            "es": [
+              "WHERE filtra filas, luego GROUP BY arma los grupos y luego HAVING filtra grupos",
+              "HAVING, luego WHERE, luego GROUP BY",
+              "GROUP BY, luego WHERE, luego HAVING",
+              "Todos al mismo tiempo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "That is why a condition on single rows (`category = 'tech'`) goes in `WHERE` and a condition on a total (`SUM(quantity) > 3`) goes in `HAVING`.",
+            "es": "Por eso una condición sobre filas individuales (`category = 'tech'`) va en `WHERE` y una condición sobre un total (`SUM(quantity) > 3`) va en `HAVING`."
+          }
+        },
+        {
+          "question": {
+            "en": "What is wrong with `SELECT customer, product, SUM(quantity) FROM orders GROUP BY customer`?",
+            "es": "¿Qué tiene de malo `SELECT customer, product, SUM(quantity) FROM orders GROUP BY customer`?"
+          },
+          "options": {
+            "en": [
+              "`product` is neither grouped nor aggregated, so its value is meaningless (SQLite picks one row's value; most databases reject it)",
+              "Nothing: it lists every product of each customer",
+              "SUM cannot be used with GROUP BY",
+              "GROUP BY must list every column, including quantity"
+            ],
+            "es": [
+              "`product` no está agrupada ni agregada, así que su valor no significa nada (SQLite toma el de alguna fila; la mayoría de las bases de datos la rechazan)",
+              "Nada: lista todos los productos de cada cliente",
+              "SUM no se puede usar con GROUP BY",
+              "GROUP BY debe listar todas las columnas, incluida quantity"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each group becomes one row, so every selected column must be one of the grouping columns or an aggregate such as `COUNT(product)`.",
+            "es": "Cada grupo se convierte en una fila, así que cada columna seleccionada debe ser una de las columnas de agrupación o una agregación como `COUNT(product)`."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `COUNT(DISTINCT customer)` count?",
+            "es": "¿Qué cuenta `COUNT(DISTINCT customer)`?"
+          },
+          "options": {
+            "en": [
+              "How many different customers appear (ignoring NULL)",
+              "How many orders there are",
+              "How many customers ordered exactly once",
+              "How many rows have a NULL customer"
+            ],
+            "es": [
+              "Cuántos clientes distintos aparecen (ignorando NULL)",
+              "Cuántos pedidos hay",
+              "Cuántos clientes compraron exactamente una vez",
+              "Cuántas filas tienen un cliente NULL"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Ana appears three times but is counted once. `COUNT(*)` would count every row.",
+            "es": "Ana aparece tres veces pero se cuenta una sola vez. `COUNT(*)` contaría todas las filas."
+          }
         }
       ]
     },
@@ -26225,12 +26419,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: list every enrollment as student name and course title.",
           "Core: list every student with the number of courses they take, including students with none (they should show 0).",
           "Core: show each teacher with the average grade across all their courses.",
+          "Core: list every course with its teacher and each enrolled student's name (one row per student and course), including courses with no students, which should show `NULL`.",
           "Stretch: find the students whose grade in a course is above that course's average grade."
         ],
         "es": [
           "Calentamiento: lista cada inscripción como nombre de estudiante y título de curso.",
           "Núcleo: lista a cada estudiante con el número de cursos que toma, incluidos los que no toman ninguno (deben mostrar 0).",
           "Núcleo: muestra a cada profesor con la calificación promedio de todos sus cursos.",
+          "Núcleo: lista cada curso con su profesor y el nombre de cada estudiante inscrito (una fila por estudiante y curso), incluidos los cursos sin estudiantes, que deben mostrar `NULL`.",
           "Extensión: encuentra a los estudiantes cuya calificación en un curso está por encima del promedio de ese curso."
         ]
       },
@@ -26238,12 +26434,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why does `enrollments` store `student_id` instead of the student's name?",
           "Dara has no enrollments. Does she appear in `students INNER JOIN enrollments`? In `students LEFT JOIN enrollments`?",
-          "What would happen if you joined `students` and `courses` with no `ON` condition?"
+          "What would happen if you joined `students` and `courses` with no `ON` condition?",
+          "In a `LEFT JOIN`, why does `COUNT(e.course_id)` give 0 for a student with no enrollments while `COUNT(*)` gives 1?"
         ],
         "es": [
           "¿Por qué `enrollments` guarda `student_id` en lugar del nombre del estudiante?",
           "Dara no tiene inscripciones. ¿Aparece en `students INNER JOIN enrollments`? ¿Y en `students LEFT JOIN enrollments`?",
-          "¿Qué pasaría si unieras `students` y `courses` sin condición `ON`?"
+          "¿Qué pasaría si unieras `students` y `courses` sin condición `ON`?",
+          "En un `LEFT JOIN`, ¿por qué `COUNT(e.course_id)` da 0 para un estudiante sin inscripciones mientras que `COUNT(*)` da 1?"
         ]
       },
       "definitions": [
@@ -26319,6 +26517,13 @@ window.COURSE_CURRICULUM = {
             "es": "Tutorial de SQL de Mode: joins"
           },
           "url": "https://mode.com/sql-tutorial/sql-joins"
+        },
+        {
+          "label": {
+            "en": "Coding Horror: A visual explanation of SQL joins",
+            "es": "Coding Horror: una explicación visual de los joins de SQL"
+          },
+          "url": "https://blog.codinghorror.com/a-visual-explanation-of-sql-joins/"
         }
       ],
       "quiz": [
@@ -26446,6 +26651,81 @@ window.COURSE_CURRICULUM = {
             "en": "Without a condition every student is paired with every course: 4 × 4 = 16 rows, a cross join.",
             "es": "Sin condición, cada estudiante se empareja con cada curso: 4 × 4 = 16 filas, un cross join."
           }
+        },
+        {
+          "question": {
+            "en": "Dara has no enrollments. In `students s LEFT JOIN enrollments e ... GROUP BY s.id`, what are `COUNT(*)` and `COUNT(e.course_id)` for Dara?",
+            "es": "Dara no tiene inscripciones. En `students s LEFT JOIN enrollments e ... GROUP BY s.id`, ¿cuánto valen `COUNT(*)` y `COUNT(e.course_id)` para Dara?"
+          },
+          "options": {
+            "en": [
+              "1 and 0",
+              "0 and 0",
+              "1 and 1",
+              "0 and 1"
+            ],
+            "es": [
+              "1 y 0",
+              "0 y 0",
+              "1 y 1",
+              "0 y 1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The LEFT JOIN keeps one row for Dara with `NULL` enrollment columns. `COUNT(*)` counts that row; `COUNT(e.course_id)` skips the `NULL`, giving the honest 0.",
+            "es": "El LEFT JOIN conserva una fila para Dara con las columnas de inscripción en `NULL`. `COUNT(*)` cuenta esa fila; `COUNT(e.course_id)` se salta el `NULL` y da el 0 correcto."
+          }
+        },
+        {
+          "question": {
+            "en": "How many rows does `SELECT * FROM students, courses` return with 4 students and 4 courses?",
+            "es": "¿Cuántas filas devuelve `SELECT * FROM students, courses` con 4 estudiantes y 4 cursos?"
+          },
+          "options": {
+            "en": [
+              "16",
+              "8",
+              "4",
+              "0"
+            ],
+            "es": [
+              "16",
+              "8",
+              "4",
+              "0"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Without a join condition every student is paired with every course: 4 × 4. This cross join is almost always a mistake.",
+            "es": "Sin condición de unión, cada estudiante se empareja con cada curso: 4 × 4. Este cross join casi siempre es un error."
+          }
+        },
+        {
+          "question": {
+            "en": "What does plain `JOIN` (with no other word) mean?",
+            "es": "¿Qué significa `JOIN` a secas (sin otra palabra)?"
+          },
+          "options": {
+            "en": [
+              "INNER JOIN",
+              "LEFT JOIN",
+              "CROSS JOIN",
+              "FULL OUTER JOIN"
+            ],
+            "es": [
+              "INNER JOIN",
+              "LEFT JOIN",
+              "CROSS JOIN",
+              "FULL OUTER JOIN"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`JOIN` and `INNER JOIN` are the same: only matching pairs are kept. Write `LEFT JOIN` explicitly when you need unmatched rows too.",
+            "es": "`JOIN` e `INNER JOIN` son lo mismo: solo se conservan las parejas que coinciden. Escribe `LEFT JOIN` explícitamente cuando también necesites las filas sin pareja."
+          }
         }
       ]
     },
@@ -26515,12 +26795,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: create a `movies` table with id, title (required), year and rating (between 0 and 10), and insert five movies.",
           "Core: raise every rating from before 2000 by 0.5, then delete movies rated below 3, checking each `WHERE` with a `SELECT` first.",
           "Core: design tables for a small library: books, members and loans. Write the `CREATE TABLE` statements with keys and constraints.",
+          "Core: add a `CHECK (stock >= 0)` rule to a products table you create, then try an `UPDATE` that would make stock negative and read the error.",
           "Stretch: write a transaction that moves a book loan from one member to another and rolls back if the new member does not exist."
         ],
         "es": [
           "Calentamiento: crea una tabla `movies` con id, título (obligatorio), año y calificación (entre 0 y 10), e inserta cinco películas.",
           "Núcleo: sube 0.5 la calificación de las películas anteriores a 2000 y luego borra las calificadas por debajo de 3, revisando cada `WHERE` con un `SELECT` antes.",
           "Núcleo: diseña tablas para una biblioteca pequeña: libros, socios y préstamos. Escribe las sentencias `CREATE TABLE` con llaves y restricciones.",
+          "Núcleo: agrega una regla `CHECK (stock >= 0)` a una tabla de productos que crees, luego intenta un `UPDATE` que dejaría el stock en negativo y lee el error.",
           "Extensión: escribe una transacción que pase el préstamo de un libro de un socio a otro y que se revierta si el socio nuevo no existe."
         ]
       },
@@ -26528,12 +26810,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "What happens if you run `UPDATE products SET price = 0;` and why is it dangerous?",
           "Name three constraints and the mistake each one prevents.",
-          "Why is it a problem to store the customer's name and city on every row of an orders table?"
+          "Why is it a problem to store the customer's name and city on every row of an orders table?",
+          "Why should you run a `SELECT` with the same `WHERE` before an `UPDATE` or `DELETE`?"
         ],
         "es": [
           "¿Qué pasa si ejecutas `UPDATE products SET price = 0;` y por qué es peligroso?",
           "Nombra tres restricciones y el error que evita cada una.",
-          "¿Por qué es un problema guardar el nombre y la ciudad del cliente en cada fila de una tabla de pedidos?"
+          "¿Por qué es un problema guardar el nombre y la ciudad del cliente en cada fila de una tabla de pedidos?",
+          "¿Por qué conviene ejecutar un `SELECT` con el mismo `WHERE` antes de un `UPDATE` o un `DELETE`?"
         ]
       },
       "definitions": [
@@ -26609,6 +26893,13 @@ window.COURSE_CURRICULUM = {
             "es": "Microsoft Learn: fundamentos de normalización"
           },
           "url": "https://learn.microsoft.com/en-us/office/troubleshoot/access/database-normalization-description"
+        },
+        {
+          "label": {
+            "en": "SQLite: Datatypes in SQLite (type affinity and dates)",
+            "es": "SQLite: tipos de datos en SQLite (afinidad de tipos y fechas)"
+          },
+          "url": "https://www.sqlite.org/datatype3.html"
         }
       ],
       "quiz": [
@@ -26735,6 +27026,1593 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "The index keeps emails sorted so lookups by email skip the full table scan. Inserts get slightly slower because the index must be updated too.",
             "es": "El índice mantiene ordenados los correos para que las búsquedas por correo eviten recorrer toda la tabla. Las inserciones se vuelven algo más lentas porque también hay que actualizar el índice."
+          }
+        },
+        {
+          "question": {
+            "en": "SQLite has no DATE type. How should you store dates so that comparing and sorting work?",
+            "es": "SQLite no tiene un tipo DATE. ¿Cómo conviene guardar las fechas para que compararlas y ordenarlas funcione?"
+          },
+          "options": {
+            "en": [
+              "As ISO text `'YYYY-MM-DD'`, which sorts in date order",
+              "As text like `'03/14/2026'`",
+              "As text like `'14 March 2026'`",
+              "Dates cannot be stored in SQLite"
+            ],
+            "es": [
+              "Como texto ISO `'YYYY-MM-DD'`, que se ordena en orden de fecha",
+              "Como texto tipo `'03/14/2026'`",
+              "Como texto tipo `'14 March 2026'`",
+              "En SQLite no se pueden guardar fechas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "ISO dates compare correctly as text (`'2026-03-02' < '2026-11-01'`) and work with SQLite's `date()` functions. `'03/14/2026'` would sort by month first and mix up years.",
+            "es": "Las fechas ISO se comparan bien como texto (`'2026-03-02' < '2026-11-01'`) y funcionan con las funciones `date()` de SQLite. `'03/14/2026'` se ordenaría primero por mes y mezclaría los años."
+          }
+        },
+        {
+          "question": {
+            "en": "What happens to existing rows after `ALTER TABLE events ADD COLUMN room TEXT`?",
+            "es": "¿Qué pasa con las filas existentes después de `ALTER TABLE events ADD COLUMN room TEXT`?"
+          },
+          "options": {
+            "en": [
+              "They get the new column set to NULL (or its DEFAULT)",
+              "They are deleted",
+              "The command fails while the table has rows",
+              "They get an empty string"
+            ],
+            "es": [
+              "Reciben la nueva columna en NULL (o en su DEFAULT)",
+              "Se borran",
+              "El comando falla mientras la tabla tenga filas",
+              "Reciben un texto vacío"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Adding a column never touches existing data; fill it afterwards with `UPDATE`, or give the column a `DEFAULT`.",
+            "es": "Agregar una columna nunca toca los datos existentes; llénala después con `UPDATE`, o dale a la columna un `DEFAULT`."
+          }
+        },
+        {
+          "question": {
+            "en": "A `students` table has a column `clubs` with values like `'Chess, Robotics'`. What is the design problem?",
+            "es": "Una tabla `students` tiene una columna `clubs` con valores como `'Chess, Robotics'`. ¿Cuál es el problema de diseño?"
+          },
+          "options": {
+            "en": [
+              "One cell holds a list, so you cannot easily count, join or validate clubs; use a separate table with one row per membership",
+              "The column name is plural",
+              "TEXT columns cannot contain commas",
+              "There is no problem as long as the list is sorted"
+            ],
+            "es": [
+              "Una celda guarda una lista, así que no puedes contar, unir ni validar los clubes con facilidad; usa una tabla aparte con una fila por membresía",
+              "El nombre de la columna está en plural",
+              "Las columnas TEXT no pueden tener comas",
+              "No hay problema mientras la lista esté ordenada"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "First normal form asks for one value per cell. A `memberships(student_id, club_id)` table makes \"who is in Chess?\" a simple join.",
+            "es": "La primera forma normal pide un valor por celda. Una tabla `memberships(student_id, club_id)` convierte \"¿quién está en Chess?\" en un join simple."
+          }
+        }
+      ]
+    },
+    "sql-subqueries-ctes": {
+      "minutes": 100,
+      "prerequisites": [
+        "sql-design"
+      ],
+      "whyItMatters": {
+        "en": "Real questions rarely fit in one `SELECT`. \"Who earns more than the average of their own department?\", \"Which customers never ordered?\", \"Who is in Nora's chain of command?\" all need an intermediate answer first. Subqueries and common table expressions (CTEs) let you build that answer step by step inside one statement, and recursive CTEs let SQL follow relationships of any depth, like an org chart, a folder tree or a list of dates. These are the tools analysts, backend developers and data engineers use every day, and they are a fixture of SQL interviews. Learning them also teaches you to think in sets: name a result, then query it like a table.",
+        "es": "Las preguntas reales casi nunca caben en un solo `SELECT`. \"¿Quién gana más que el promedio de su propio departamento?\", \"¿Qué clientes nunca compraron?\", \"¿Quiénes están en la cadena de mando de Nora?\" necesitan primero una respuesta intermedia. Las subconsultas y las expresiones de tabla comunes (CTE) te permiten construir esa respuesta paso a paso dentro de una sola sentencia, y las CTE recursivas dejan que SQL siga relaciones de cualquier profundidad, como un organigrama, un árbol de carpetas o una lista de fechas. Son herramientas que analistas, desarrolladores backend e ingenieros de datos usan todos los días, y aparecen siempre en entrevistas de SQL. Aprenderlas también te enseña a pensar en conjuntos: ponle nombre a un resultado y luego consúltalo como si fuera una tabla."
+      },
+      "objectives": {
+        "en": [
+          "Use a subquery that returns one value, a list for `IN`, or a derived table in `FROM`, and know which one a question needs.",
+          "Write correlated subqueries and `EXISTS` / `NOT EXISTS`, and explain why `NOT IN` breaks when the list contains `NULL`.",
+          "Combine result sets with `UNION`, `UNION ALL`, `INTERSECT` and `EXCEPT`, following the rule that both sides have matching columns.",
+          "Break a long query into named steps with `WITH`, including several CTEs that build on each other.",
+          "Write a recursive CTE with an anchor and a recursive part to generate a series or walk a hierarchy, and make sure it stops."
+        ],
+        "es": [
+          "Usar una subconsulta que devuelve un valor, una lista para `IN` o una tabla derivada en `FROM`, y saber cuál necesita cada pregunta.",
+          "Escribir subconsultas correlacionadas y `EXISTS` / `NOT EXISTS`, y explicar por qué `NOT IN` falla cuando la lista contiene `NULL`.",
+          "Combinar resultados con `UNION`, `UNION ALL`, `INTERSECT` y `EXCEPT`, respetando la regla de que ambos lados tengan columnas compatibles.",
+          "Dividir una consulta larga en pasos con nombre usando `WITH`, incluidas varias CTE que se apoyan unas en otras.",
+          "Escribir una CTE recursiva con una parte ancla y una parte recursiva para generar una serie o recorrer una jerarquía, y asegurarte de que termine."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "SELECT, WHERE, GROUP BY, HAVING and aggregates (modules 1 and 2)",
+          "Joins and keys between tables (module 3)"
+        ],
+        "es": [
+          "SELECT, WHERE, GROUP BY, HAVING y agregaciones (módulos 1 y 2)",
+          "Joins y llaves entre tablas (módulo 3)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A subquery is just a query in parentheses: in `WHERE` or `SELECT` it acts as a value or a list, in `FROM` it acts as a table that needs an alias.",
+          "A correlated subquery mentions the outer row, so it is evaluated once per row; `EXISTS` asks only whether any row comes back.",
+          "Prefer `NOT EXISTS` over `NOT IN` when the inner column can be `NULL`: one `NULL` makes `NOT IN` return no rows at all.",
+          "`WITH name AS (...)` names an intermediate result for one statement; `WITH RECURSIVE` repeats its second part until it adds no new rows."
+        ],
+        "es": [
+          "Una subconsulta es solo una consulta entre paréntesis: en `WHERE` o `SELECT` actúa como un valor o una lista, y en `FROM` actúa como una tabla que necesita alias.",
+          "Una subconsulta correlacionada menciona la fila externa, así que se evalúa una vez por fila; `EXISTS` solo pregunta si vuelve alguna fila.",
+          "Prefiere `NOT EXISTS` sobre `NOT IN` cuando la columna interna puede ser `NULL`: un solo `NULL` hace que `NOT IN` no devuelva ninguna fila.",
+          "`WITH nombre AS (...)` le pone nombre a un resultado intermedio durante una sentencia; `WITH RECURSIVE` repite su segunda parte hasta que ya no agrega filas nuevas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "`WHERE id NOT IN (SELECT manager_id FROM employees)` when `manager_id` has a `NULL`: the comparison becomes unknown for every row and the result is empty.",
+          "Forgetting the alias on a derived table or reusing a CTE name outside its statement: a CTE exists only for the one query that follows `WITH`.",
+          "Using `UNION` when you meant `UNION ALL`: `UNION` removes duplicates (and costs a sort), which can silently drop legitimate repeated rows.",
+          "A recursive CTE without a stopping condition (`WHERE x < 5`, a depth limit) runs until it hits a limit or never finishes."
+        ],
+        "es": [
+          "`WHERE id NOT IN (SELECT manager_id FROM employees)` cuando `manager_id` tiene un `NULL`: la comparación queda desconocida para cada fila y el resultado sale vacío.",
+          "Olvidar el alias de una tabla derivada o reusar el nombre de una CTE fuera de su sentencia: una CTE solo existe para la consulta que sigue al `WITH`.",
+          "Usar `UNION` cuando querías `UNION ALL`: `UNION` elimina duplicados (y cuesta un ordenamiento), lo que puede quitar en silencio filas repetidas legítimas.",
+          "Una CTE recursiva sin condición de parada (`WHERE x < 5`, un límite de profundidad) corre hasta chocar con un límite o nunca termina."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: list the employees whose salary is above the overall average, highest first, and then the ones below it.",
+          "Core: for each department, show its name and its highest-paid employee using a correlated subquery, then rewrite it with a CTE.",
+          "Core: list departments that have at least one employee hired in 2022 or later using `EXISTS`, and departments with none using `NOT EXISTS`.",
+          "Core: combine two attendance lists with `UNION`, `INTERSECT` and `EXCEPT` and explain each result in one sentence.",
+          "Stretch: with a recursive CTE, print every employee with their depth below Maya and the full path of names from Maya down to them, ordered by path."
+        ],
+        "es": [
+          "Calentamiento: lista a los empleados cuyo salario está por encima del promedio general, del más alto al más bajo, y luego a los que están por debajo.",
+          "Núcleo: para cada departamento, muestra su nombre y su empleado mejor pagado usando una subconsulta correlacionada, y luego reescríbelo con una CTE.",
+          "Núcleo: lista los departamentos que tienen al menos un empleado contratado en 2022 o después usando `EXISTS`, y los que no tienen ninguno usando `NOT EXISTS`.",
+          "Núcleo: combina dos listas de asistencia con `UNION`, `INTERSECT` y `EXCEPT` y explica cada resultado en una frase.",
+          "Extensión: con una CTE recursiva, imprime a cada empleado con su profundidad por debajo de Maya y la ruta completa de nombres desde Maya hasta él, ordenada por ruta."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What is the difference between a subquery in `WHERE` and one in `FROM`?",
+          "Why does `NOT IN` return no rows when the subquery's column contains a `NULL`, and what should you write instead?",
+          "When would you choose `UNION ALL` over `UNION`?",
+          "What are the two parts of a recursive CTE, and what makes it stop?"
+        ],
+        "es": [
+          "¿Qué diferencia hay entre una subconsulta en `WHERE` y una en `FROM`?",
+          "¿Por qué `NOT IN` no devuelve filas cuando la columna de la subconsulta contiene un `NULL`, y qué deberías escribir en su lugar?",
+          "¿Cuándo elegirías `UNION ALL` en lugar de `UNION`?",
+          "¿Cuáles son las dos partes de una CTE recursiva y qué hace que se detenga?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Scalar and List Subqueries",
+            "es": "Subconsultas escalares y de lista"
+          },
+          "definition": {
+            "en": "A scalar subquery returns a single value and can stand wherever a value goes (`salary > (SELECT AVG(salary) ...)`); a list subquery returns one column of many rows for `IN`; a subquery in `FROM` (a derived table) returns a whole table and needs an alias.",
+            "es": "Una subconsulta escalar devuelve un solo valor y puede ir donde va un valor (`salary > (SELECT AVG(salary) ...)`); una subconsulta de lista devuelve una columna de muchas filas para `IN`; una subconsulta en `FROM` (tabla derivada) devuelve una tabla entera y necesita alias."
+          }
+        },
+        {
+          "term": {
+            "en": "Correlated Subqueries and EXISTS",
+            "es": "Subconsultas correlacionadas y EXISTS"
+          },
+          "definition": {
+            "en": "A correlated subquery refers to a column of the outer query, so it is evaluated for each outer row. `EXISTS (subquery)` is true when the subquery returns at least one row; `NOT EXISTS` is true when it returns none, and unlike `NOT IN` it is not confused by `NULL`.",
+            "es": "Una subconsulta correlacionada hace referencia a una columna de la consulta externa, así que se evalúa para cada fila externa. `EXISTS (subconsulta)` es verdadero cuando la subconsulta devuelve al menos una fila; `NOT EXISTS` lo es cuando no devuelve ninguna y, a diferencia de `NOT IN`, no se confunde con `NULL`."
+          }
+        },
+        {
+          "term": {
+            "en": "Set Operations",
+            "es": "Operaciones de conjuntos"
+          },
+          "definition": {
+            "en": "`UNION` stacks two results and removes duplicates, `UNION ALL` stacks them and keeps everything, `INTERSECT` keeps rows found in both and `EXCEPT` keeps rows of the first that are not in the second. Both sides need the same number of columns; one `ORDER BY` at the end sorts the combined result.",
+            "es": "`UNION` apila dos resultados y elimina duplicados, `UNION ALL` los apila y conserva todo, `INTERSECT` conserva las filas que están en ambos y `EXCEPT` conserva las filas del primero que no están en el segundo. Ambos lados necesitan el mismo número de columnas; un solo `ORDER BY` al final ordena el resultado combinado."
+          }
+        },
+        {
+          "term": {
+            "en": "Common Table Expressions",
+            "es": "Expresiones de tabla comunes"
+          },
+          "definition": {
+            "en": "A CTE is a named subquery written before the main query: `WITH name AS (SELECT ...) SELECT ... FROM name`. Several CTEs can be separated by commas, later ones can use earlier ones, and a CTE can be referenced more than once. It exists only for that statement.",
+            "es": "Una CTE es una subconsulta con nombre escrita antes de la consulta principal: `WITH nombre AS (SELECT ...) SELECT ... FROM nombre`. Se pueden separar varias CTE con comas, las últimas pueden usar las anteriores y una CTE se puede referenciar más de una vez. Solo existe durante esa sentencia."
+          }
+        },
+        {
+          "term": {
+            "en": "Recursive CTEs",
+            "es": "CTE recursivas"
+          },
+          "definition": {
+            "en": "`WITH RECURSIVE` defines a CTE as an anchor query `UNION ALL` a recursive query that refers to the CTE itself. The anchor gives the first rows; the recursive part runs on the newest rows again and again until it returns nothing. Used for number and date series and for hierarchies such as org charts.",
+            "es": "`WITH RECURSIVE` define una CTE como una consulta ancla `UNION ALL` una consulta recursiva que se refiere a la propia CTE. El ancla da las primeras filas; la parte recursiva se ejecuta sobre las filas más nuevas una y otra vez hasta que no devuelve nada. Se usa para series de números y fechas y para jerarquías como organigramas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "SQLite: The WITH clause (CTEs and recursive queries)",
+            "es": "SQLite: la cláusula WITH (CTE y consultas recursivas)"
+          },
+          "url": "https://www.sqlite.org/lang_with.html"
+        },
+        {
+          "label": {
+            "en": "SQLite: SELECT, compound queries and subqueries",
+            "es": "SQLite: SELECT, consultas compuestas y subconsultas"
+          },
+          "url": "https://www.sqlite.org/lang_select.html#compound_select_statements"
+        },
+        {
+          "label": {
+            "en": "Mode SQL Tutorial: Writing subqueries",
+            "es": "Tutorial de SQL de Mode: escribir subconsultas"
+          },
+          "url": "https://mode.com/sql-tutorial/sql-sub-queries"
+        },
+        {
+          "label": {
+            "en": "PostgreSQL docs: WITH queries (a clear tour of CTEs)",
+            "es": "Documentación de PostgreSQL: consultas WITH (un buen recorrido por las CTE)"
+          },
+          "url": "https://www.postgresql.org/docs/current/queries-with.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which of these is a correlated subquery?",
+            "es": "¿Cuál de estas es una subconsulta correlacionada?"
+          },
+          "options": {
+            "en": [
+              "`WHERE e.salary > (SELECT AVG(x.salary) FROM employees x WHERE x.dept_id = e.dept_id)`",
+              "`WHERE salary > (SELECT AVG(salary) FROM employees)`",
+              "`WHERE dept_id IN (SELECT id FROM departments)`",
+              "`FROM (SELECT dept_id, COUNT(*) AS n FROM employees GROUP BY dept_id) AS t`"
+            ],
+            "es": [
+              "`WHERE e.salary > (SELECT AVG(x.salary) FROM employees x WHERE x.dept_id = e.dept_id)`",
+              "`WHERE salary > (SELECT AVG(salary) FROM employees)`",
+              "`WHERE dept_id IN (SELECT id FROM departments)`",
+              "`FROM (SELECT dept_id, COUNT(*) AS n FROM employees GROUP BY dept_id) AS t`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "It mentions `e.dept_id`, a column of the outer row, so it gives a different average for each employee's department. The others can run once on their own.",
+            "es": "Menciona `e.dept_id`, una columna de la fila externa, así que da un promedio distinto según el departamento de cada empleado. Las demás pueden ejecutarse una sola vez por su cuenta."
+          }
+        },
+        {
+          "question": {
+            "en": "`manager_id` contains one `NULL`. What does `SELECT COUNT(*) FROM employees WHERE id NOT IN (SELECT manager_id FROM employees)` return?",
+            "es": "`manager_id` contiene un `NULL`. ¿Qué devuelve `SELECT COUNT(*) FROM employees WHERE id NOT IN (SELECT manager_id FROM employees)`?"
+          },
+          "options": {
+            "en": [
+              "The number of employees who manage nobody",
+              "0",
+              "An error",
+              "The number of employees minus one"
+            ],
+            "es": [
+              "El número de empleados que no dirigen a nadie",
+              "0",
+              "Un error",
+              "El número de empleados menos uno"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`x NOT IN (..., NULL)` can never be true: comparing with `NULL` is unknown, so no row passes and the count is 0. `NOT EXISTS` gives the intended answer.",
+            "es": "`x NOT IN (..., NULL)` nunca puede ser verdadero: comparar con `NULL` da desconocido, así que ninguna fila pasa y el conteo es 0. `NOT EXISTS` da la respuesta esperada."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the difference between `UNION` and `UNION ALL`?",
+            "es": "¿Qué diferencia hay entre `UNION` y `UNION ALL`?"
+          },
+          "options": {
+            "en": [
+              "`UNION` removes duplicate rows; `UNION ALL` keeps every row",
+              "`UNION ALL` removes duplicates; `UNION` keeps every row",
+              "`UNION` joins columns side by side",
+              "There is none"
+            ],
+            "es": [
+              "`UNION` elimina filas duplicadas; `UNION ALL` conserva todas",
+              "`UNION ALL` elimina duplicados; `UNION` conserva todas",
+              "`UNION` junta columnas lado a lado",
+              "No hay ninguna"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Both stack rows vertically. `UNION ALL` is faster and keeps repeats, which matters when the repeats are real (two sales of the same amount).",
+            "es": "Ambos apilan filas verticalmente. `UNION ALL` es más rápido y conserva las repeticiones, lo que importa cuando son reales (dos ventas por el mismo monto)."
+          }
+        },
+        {
+          "question": {
+            "en": "`SELECT name FROM fair_2025 EXCEPT SELECT name FROM fair_2026` returns…",
+            "es": "`SELECT name FROM fair_2025 EXCEPT SELECT name FROM fair_2026` devuelve…"
+          },
+          "options": {
+            "en": [
+              "Names that came in 2025 but not in 2026",
+              "Names that came both years",
+              "Names that came only in 2026",
+              "Every name from both years"
+            ],
+            "es": [
+              "Los nombres que vinieron en 2025 pero no en 2026",
+              "Los nombres que vinieron ambos años",
+              "Los nombres que vinieron solo en 2026",
+              "Todos los nombres de ambos años"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`EXCEPT` keeps rows of the first query that do not appear in the second. Swap the two queries to get the newcomers of 2026.",
+            "es": "`EXCEPT` conserva las filas de la primera consulta que no aparecen en la segunda. Intercambia las dos consultas para obtener a los nuevos de 2026."
+          }
+        },
+        {
+          "question": {
+            "en": "You define `WITH dept_pay AS (...)` and run a SELECT that uses it. What happens if the next statement is `SELECT * FROM dept_pay;`?",
+            "es": "Defines `WITH dept_pay AS (...)` y ejecutas un SELECT que la usa. ¿Qué pasa si la siguiente sentencia es `SELECT * FROM dept_pay;`?"
+          },
+          "options": {
+            "en": [
+              "It fails: no such table, because a CTE lasts for one statement",
+              "It returns the same rows again",
+              "It returns the rows, but empty",
+              "It creates the table permanently"
+            ],
+            "es": [
+              "Falla: no existe la tabla, porque una CTE dura una sola sentencia",
+              "Devuelve otra vez las mismas filas",
+              "Devuelve la tabla, pero vacía",
+              "Crea la tabla de forma permanente"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A CTE is part of the statement that follows `WITH`. To keep a named query around, create a view (module 8).",
+            "es": "Una CTE es parte de la sentencia que sigue al `WITH`. Para conservar una consulta con nombre, crea una vista (módulo 8)."
+          }
+        },
+        {
+          "question": {
+            "en": "In `WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM n WHERE x < 5) SELECT x FROM n;` what stops the recursion?",
+            "es": "En `WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM n WHERE x < 5) SELECT x FROM n;` ¿qué detiene la recursión?"
+          },
+          "options": {
+            "en": [
+              "`WHERE x < 5`: when x is 5 the recursive part returns no rows",
+              "`UNION ALL` removes the extra rows",
+              "SQLite stops after five rows by default",
+              "The outer `SELECT x FROM n`"
+            ],
+            "es": [
+              "`WHERE x < 5`: cuando x vale 5, la parte recursiva no devuelve filas",
+              "`UNION ALL` elimina las filas de más",
+              "SQLite se detiene a las cinco filas por defecto",
+              "El `SELECT x FROM n` externo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The recursive part runs on the newest row. From x = 5 it produces nothing, so the CTE is complete with 1 to 5.",
+            "es": "La parte recursiva se ejecuta sobre la fila más nueva. Con x = 5 no produce nada, así que la CTE queda completa con 1 a 5."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `EXISTS (SELECT 1 FROM employees e WHERE e.manager_id = m.id)` check?",
+            "es": "¿Qué comprueba `EXISTS (SELECT 1 FROM employees e WHERE e.manager_id = m.id)`?"
+          },
+          "options": {
+            "en": [
+              "Whether employee m manages at least one person",
+              "Whether the value 1 is in the table",
+              "How many people m manages",
+              "Whether m has a manager"
+            ],
+            "es": [
+              "Si el empleado m dirige al menos a una persona",
+              "Si el valor 1 está en la tabla",
+              "A cuántas personas dirige m",
+              "Si m tiene un jefe"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`EXISTS` only cares whether any row comes back; what you select (`1`, `*`) does not matter. To count reports you need `COUNT(*)` in a subquery instead.",
+            "es": "A `EXISTS` solo le importa si vuelve alguna fila; lo que selecciones (`1`, `*`) da igual. Para contar subordinados necesitas `COUNT(*)` en una subconsulta."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does `SELECT name FROM fair_2025 UNION SELECT name, school FROM fair_2026` fail?",
+            "es": "¿Por qué falla `SELECT name FROM fair_2025 UNION SELECT name, school FROM fair_2026`?"
+          },
+          "options": {
+            "en": [
+              "The two sides return a different number of columns",
+              "`UNION` cannot be used with `TEXT` columns",
+              "The tables have different names",
+              "`school` is a reserved word"
+            ],
+            "es": [
+              "Los dos lados devuelven un número distinto de columnas",
+              "`UNION` no se puede usar con columnas `TEXT`",
+              "Las tablas tienen nombres distintos",
+              "`school` es una palabra reservada"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Set operations stack rows, so every row must have the same shape: the same number of columns on both sides, matched by position.",
+            "es": "Las operaciones de conjuntos apilan filas, así que todas deben tener la misma forma: el mismo número de columnas en ambos lados, emparejadas por posición."
+          }
+        }
+      ]
+    },
+    "sql-window-functions": {
+      "minutes": 100,
+      "prerequisites": [
+        "sql-subqueries-ctes"
+      ],
+      "whyItMatters": {
+        "en": "`GROUP BY` answers \"what is the total per rep?\" but throws the individual rows away. Many real questions need both at once: each sale next to its region's total, each month next to the month before, each rep's place in a leaderboard, a running balance, a seven-day average. Window functions do exactly that: they look at a \"window\" of related rows for every row and keep every row in the result. They power dashboards, financial reports, leaderboards and product analytics, they replace long self-joins and correlated subqueries with one clear line, and \"rank within each group\" is one of the most common SQL interview questions.",
+        "es": "`GROUP BY` responde \"¿cuál es el total por vendedor?\" pero descarta las filas individuales. Muchas preguntas reales necesitan las dos cosas a la vez: cada venta junto al total de su región, cada mes junto al mes anterior, el puesto de cada vendedor en una tabla de posiciones, un saldo acumulado, un promedio de siete días. Las funciones de ventana hacen justo eso: para cada fila miran una \"ventana\" de filas relacionadas y conservan todas las filas en el resultado. Están detrás de tableros, reportes financieros, tablas de posiciones y analítica de productos, reemplazan self-joins largos y subconsultas correlacionadas por una línea clara, y \"rankear dentro de cada grupo\" es una de las preguntas de SQL más comunes en entrevistas."
+      },
+      "objectives": {
+        "en": [
+          "Add group totals and percentages next to each row with `SUM(...) OVER ()` and `OVER (PARTITION BY ...)`, and explain how this differs from `GROUP BY`.",
+          "Rank rows with `ROW_NUMBER`, `RANK` and `DENSE_RANK`, and predict how each one treats ties.",
+          "Compute running totals and moving averages with `ORDER BY` inside `OVER` and frames such as `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW`.",
+          "Compare each row with the previous or next one using `LAG`, `LEAD` and `FIRST_VALUE`.",
+          "Filter on a window result by computing it in a CTE first, to get the top N rows per group."
+        ],
+        "es": [
+          "Agregar totales de grupo y porcentajes junto a cada fila con `SUM(...) OVER ()` y `OVER (PARTITION BY ...)`, y explicar en qué se diferencia de `GROUP BY`.",
+          "Rankear filas con `ROW_NUMBER`, `RANK` y `DENSE_RANK`, y predecir cómo trata cada una los empates.",
+          "Calcular totales acumulados y promedios móviles con `ORDER BY` dentro de `OVER` y marcos como `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW`.",
+          "Comparar cada fila con la anterior o la siguiente usando `LAG`, `LEAD` y `FIRST_VALUE`.",
+          "Filtrar por el resultado de una ventana calculándolo primero en una CTE, para obtener las N mejores filas por grupo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "GROUP BY and aggregate functions (module 2)",
+          "CTEs and subqueries (module 5)"
+        ],
+        "es": [
+          "GROUP BY y funciones de agregación (módulo 2)",
+          "CTE y subconsultas (módulo 5)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A window function is `function(...) OVER (PARTITION BY ... ORDER BY ... frame)`: it computes over related rows but returns one value per row, so no rows disappear.",
+          "`PARTITION BY` splits rows into independent groups; `ORDER BY` inside `OVER` gives each group an order and turns aggregates into running aggregates.",
+          "`ROW_NUMBER` never ties, `RANK` ties and then skips (1, 1, 3), `DENSE_RANK` ties without gaps (1, 1, 2). Add a tie-breaker to `ROW_NUMBER` so results are repeatable.",
+          "Window functions run after `WHERE` and `GROUP BY`, so you cannot filter on them in `WHERE`: compute them in a CTE or subquery, then filter outside."
+        ],
+        "es": [
+          "Una función de ventana es `función(...) OVER (PARTITION BY ... ORDER BY ... marco)`: calcula sobre filas relacionadas pero devuelve un valor por fila, así que no desaparece ninguna fila.",
+          "`PARTITION BY` divide las filas en grupos independientes; `ORDER BY` dentro de `OVER` le da un orden a cada grupo y convierte las agregaciones en agregaciones acumuladas.",
+          "`ROW_NUMBER` nunca empata, `RANK` empata y luego salta (1, 1, 3), `DENSE_RANK` empata sin huecos (1, 1, 2). Agrega un desempate a `ROW_NUMBER` para que los resultados sean repetibles.",
+          "Las funciones de ventana se ejecutan después de `WHERE` y `GROUP BY`, así que no puedes filtrar por ellas en `WHERE`: calcúlalas en una CTE o subconsulta y filtra afuera."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Putting a window function in `WHERE` (`WHERE ROW_NUMBER() OVER (...) = 1`): SQLite reports \"misuse of window function\". Wrap the query in a CTE and filter there.",
+          "Using `ROW_NUMBER() OVER (ORDER BY amount DESC)` with ties and no tie-breaker: which tied row gets 1 is arbitrary and can change between runs or databases.",
+          "Forgetting that adding `ORDER BY` inside `OVER` changes `SUM` from a group total to a running total, and that with duplicate order values the default frame (`RANGE`) adds all tied rows at once.",
+          "Expecting a window to see rows that `WHERE` removed: windows only work on the rows left after `WHERE` (and after `GROUP BY` when there is one)."
+        ],
+        "es": [
+          "Poner una función de ventana en `WHERE` (`WHERE ROW_NUMBER() OVER (...) = 1`): SQLite reporta \"misuse of window function\". Envuelve la consulta en una CTE y filtra ahí.",
+          "Usar `ROW_NUMBER() OVER (ORDER BY amount DESC)` con empates y sin desempate: cuál de las filas empatadas recibe el 1 es arbitrario y puede cambiar entre ejecuciones o bases de datos.",
+          "Olvidar que agregar `ORDER BY` dentro de `OVER` convierte `SUM` de un total del grupo en un total acumulado, y que con valores de orden repetidos el marco por defecto (`RANGE`) suma todas las filas empatadas de una vez.",
+          "Esperar que una ventana vea filas que `WHERE` quitó: las ventanas solo trabajan con las filas que quedan después de `WHERE` (y después de `GROUP BY` cuando lo hay)."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for April, show each rep's amount next to the month's total and their share of it as a percentage with one decimal.",
+          "Core: rank the reps by total sales with `RANK` and `DENSE_RANK`, then add a tie in the data and compare the two columns.",
+          "Core: show each rep's running total by month and a two-month moving average (`ROWS BETWEEN 1 PRECEDING AND CURRENT ROW`).",
+          "Core: for each rep and month, show the change from the previous month with `LAG`, and flag months where sales dropped.",
+          "Stretch: find each region's top two months (any rep) by amount, keeping ties, using `RANK` in a CTE."
+        ],
+        "es": [
+          "Calentamiento: para abril, muestra el monto de cada vendedor junto al total del mes y su porcentaje con un decimal.",
+          "Núcleo: rankea a los vendedores por ventas totales con `RANK` y `DENSE_RANK`, luego agrega un empate en los datos y compara las dos columnas.",
+          "Núcleo: muestra el total acumulado de cada vendedor por mes y un promedio móvil de dos meses (`ROWS BETWEEN 1 PRECEDING AND CURRENT ROW`).",
+          "Núcleo: para cada vendedor y mes, muestra el cambio respecto al mes anterior con `LAG` y marca los meses en que bajaron las ventas.",
+          "Extensión: encuentra los dos mejores meses de cada región (de cualquier vendedor) por monto, conservando empates, usando `RANK` en una CTE."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What is the difference between `SELECT region, SUM(amount) FROM sales GROUP BY region` and `SELECT region, amount, SUM(amount) OVER (PARTITION BY region) FROM sales`?",
+          "Three reps sold 140, 140 and 130. What do `ROW_NUMBER`, `RANK` and `DENSE_RANK` give them (ordered by amount, highest first)?",
+          "Why does `SUM(amount) OVER (ORDER BY month)` give a running total, while `SUM(amount) OVER ()` gives the same total on every row?",
+          "Why can you not write `WHERE RANK() OVER (...) <= 3`, and what do you write instead?"
+        ],
+        "es": [
+          "¿Qué diferencia hay entre `SELECT region, SUM(amount) FROM sales GROUP BY region` y `SELECT region, amount, SUM(amount) OVER (PARTITION BY region) FROM sales`?",
+          "Tres vendedores vendieron 140, 140 y 130. ¿Qué les dan `ROW_NUMBER`, `RANK` y `DENSE_RANK` (ordenando por monto, de mayor a menor)?",
+          "¿Por qué `SUM(amount) OVER (ORDER BY month)` da un total acumulado, mientras que `SUM(amount) OVER ()` da el mismo total en cada fila?",
+          "¿Por qué no puedes escribir `WHERE RANK() OVER (...) <= 3`, y qué escribes en su lugar?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "OVER and PARTITION BY",
+            "es": "OVER y PARTITION BY"
+          },
+          "definition": {
+            "en": "`OVER (...)` turns a function into a window function that returns a value for every row. `OVER ()` uses all rows; `OVER (PARTITION BY region)` computes separately for each region, like `GROUP BY` but without collapsing the rows.",
+            "es": "`OVER (...)` convierte una función en una función de ventana que devuelve un valor para cada fila. `OVER ()` usa todas las filas; `OVER (PARTITION BY region)` calcula por separado para cada región, como `GROUP BY` pero sin colapsar las filas."
+          }
+        },
+        {
+          "term": {
+            "en": "ROW_NUMBER, RANK and DENSE_RANK",
+            "es": "ROW_NUMBER, RANK y DENSE_RANK"
+          },
+          "definition": {
+            "en": "Ranking functions that need `ORDER BY` in `OVER`. `ROW_NUMBER()` numbers rows 1, 2, 3 with no ties; `RANK()` gives tied rows the same number and skips the next ones (1, 1, 3); `DENSE_RANK()` gives ties the same number without gaps (1, 1, 2).",
+            "es": "Funciones de ranking que necesitan `ORDER BY` en `OVER`. `ROW_NUMBER()` numera las filas 1, 2, 3 sin empates; `RANK()` da el mismo número a las filas empatadas y salta los siguientes (1, 1, 3); `DENSE_RANK()` da el mismo número a los empates sin dejar huecos (1, 1, 2)."
+          }
+        },
+        {
+          "term": {
+            "en": "Running Totals and Frames",
+            "es": "Totales acumulados y marcos"
+          },
+          "definition": {
+            "en": "With `ORDER BY` inside `OVER`, an aggregate runs over a frame of rows that ends at the current row, giving a running total. A frame clause such as `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` limits the window to a fixed number of rows, for moving averages.",
+            "es": "Con `ORDER BY` dentro de `OVER`, una agregación se calcula sobre un marco de filas que termina en la fila actual, lo que da un total acumulado. Una cláusula de marco como `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` limita la ventana a una cantidad fija de filas, para promedios móviles."
+          }
+        },
+        {
+          "term": {
+            "en": "LAG and LEAD",
+            "es": "LAG y LEAD"
+          },
+          "definition": {
+            "en": "`LAG(col)` returns the value of `col` from the previous row in the window's order and `LEAD(col)` from the next row; both return `NULL` (or a given default, as in `LAG(col, 1, 0)`) when there is no such row. Used for change from last period.",
+            "es": "`LAG(col)` devuelve el valor de `col` de la fila anterior según el orden de la ventana y `LEAD(col)` el de la fila siguiente; ambas devuelven `NULL` (o un valor por defecto, como en `LAG(col, 1, 0)`) cuando esa fila no existe. Se usan para el cambio respecto al periodo anterior."
+          }
+        },
+        {
+          "term": {
+            "en": "Top N per Group",
+            "es": "Los N mejores por grupo"
+          },
+          "definition": {
+            "en": "A pattern for questions like \"each rep's best month\": number or rank the rows inside each partition in a CTE (`ROW_NUMBER() OVER (PARTITION BY rep ORDER BY amount DESC)`), then keep the rows with a number up to N in the outer query.",
+            "es": "Un patrón para preguntas como \"el mejor mes de cada vendedor\": numerar o rankear las filas dentro de cada partición en una CTE (`ROW_NUMBER() OVER (PARTITION BY rep ORDER BY amount DESC)`) y luego quedarse con las filas cuyo número sea hasta N en la consulta externa."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "SQLite: Window functions",
+            "es": "SQLite: funciones de ventana"
+          },
+          "url": "https://www.sqlite.org/windowfunctions.html"
+        },
+        {
+          "label": {
+            "en": "PostgreSQL tutorial: Window functions",
+            "es": "Tutorial de PostgreSQL: funciones de ventana"
+          },
+          "url": "https://www.postgresql.org/docs/current/tutorial-window.html"
+        },
+        {
+          "label": {
+            "en": "Mode SQL Tutorial: Window functions",
+            "es": "Tutorial de SQL de Mode: funciones de ventana"
+          },
+          "url": "https://mode.com/sql-tutorial/sql-window-functions"
+        },
+        {
+          "label": {
+            "en": "PostgreSQL Exercises: aggregates and window functions",
+            "es": "PostgreSQL Exercises: agregaciones y funciones de ventana"
+          },
+          "url": "https://pgexercises.com/questions/aggregates/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "How is `SUM(amount) OVER (PARTITION BY region)` different from `SUM(amount) ... GROUP BY region`?",
+            "es": "¿En qué se diferencia `SUM(amount) OVER (PARTITION BY region)` de `SUM(amount) ... GROUP BY region`?"
+          },
+          "options": {
+            "en": [
+              "It keeps every row and repeats the region total on each one",
+              "It returns one row per region, like GROUP BY",
+              "It sums only the first row of each region",
+              "It is the same, just slower"
+            ],
+            "es": [
+              "Conserva todas las filas y repite el total de la región en cada una",
+              "Devuelve una fila por región, como GROUP BY",
+              "Suma solo la primera fila de cada región",
+              "Es lo mismo, solo que más lento"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A window function never collapses rows. That is what lets you show each sale next to its region's total, or divide one by the other for a share.",
+            "es": "Una función de ventana nunca colapsa filas. Eso es lo que permite mostrar cada venta junto al total de su región, o dividir una por otro para obtener un porcentaje."
+          }
+        },
+        {
+          "question": {
+            "en": "Amounts 140, 140, 130 ordered from highest. What does `RANK()` give?",
+            "es": "Montos 140, 140, 130 ordenados de mayor a menor. ¿Qué da `RANK()`?"
+          },
+          "options": {
+            "en": [
+              "1, 1, 3",
+              "1, 2, 3",
+              "1, 1, 2",
+              "1, 1, 1"
+            ],
+            "es": [
+              "1, 1, 3",
+              "1, 2, 3",
+              "1, 1, 2",
+              "1, 1, 1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`RANK` gives ties the same rank and then skips as many places as there were tied rows. `DENSE_RANK` would give 1, 1, 2 and `ROW_NUMBER` 1, 2, 3.",
+            "es": "`RANK` da el mismo puesto a los empates y luego salta tantos lugares como filas empatadas hubo. `DENSE_RANK` daría 1, 1, 2 y `ROW_NUMBER` 1, 2, 3."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `SUM(amount) OVER (PARTITION BY rep ORDER BY month)` compute?",
+            "es": "¿Qué calcula `SUM(amount) OVER (PARTITION BY rep ORDER BY month)`?"
+          },
+          "options": {
+            "en": [
+              "Each rep's running total up to that month",
+              "Each rep's total for all months on every row",
+              "The total of all reps for that month",
+              "The amount of the previous month"
+            ],
+            "es": [
+              "El total acumulado de cada vendedor hasta ese mes",
+              "El total de todos los meses de cada vendedor en cada fila",
+              "El total de todos los vendedores en ese mes",
+              "El monto del mes anterior"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`ORDER BY` inside `OVER` makes the frame run from the start of the partition to the current row, so the sum grows month by month and restarts for each rep.",
+            "es": "`ORDER BY` dentro de `OVER` hace que el marco vaya desde el inicio de la partición hasta la fila actual, así que la suma crece mes a mes y vuelve a empezar con cada vendedor."
+          }
+        },
+        {
+          "question": {
+            "en": "Which frame gives a 3-month moving average?",
+            "es": "¿Qué marco da un promedio móvil de 3 meses?"
+          },
+          "options": {
+            "en": [
+              "`ROWS BETWEEN 2 PRECEDING AND CURRENT ROW`",
+              "`ROWS BETWEEN 3 PRECEDING AND 3 FOLLOWING`",
+              "`ROWS UNBOUNDED PRECEDING`",
+              "`PARTITION BY 3`"
+            ],
+            "es": [
+              "`ROWS BETWEEN 2 PRECEDING AND CURRENT ROW`",
+              "`ROWS BETWEEN 3 PRECEDING AND 3 FOLLOWING`",
+              "`ROWS UNBOUNDED PRECEDING`",
+              "`PARTITION BY 3`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Two rows before plus the current row is three rows. The first two months average fewer rows because there is nothing before them.",
+            "es": "Dos filas antes más la fila actual son tres filas. Los dos primeros meses promedian menos filas porque no hay nada antes de ellos."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `LAG(amount) OVER (PARTITION BY rep ORDER BY month)` return for each rep's first month?",
+            "es": "¿Qué devuelve `LAG(amount) OVER (PARTITION BY rep ORDER BY month)` en el primer mes de cada vendedor?"
+          },
+          "options": {
+            "en": [
+              "NULL",
+              "0",
+              "The rep's last month",
+              "The previous rep's last month"
+            ],
+            "es": [
+              "NULL",
+              "0",
+              "El último mes del vendedor",
+              "El último mes del vendedor anterior"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "There is no earlier row in that partition, so `LAG` returns `NULL` (and so does `amount - LAG(amount)`). Pass a default, `LAG(amount, 1, 0)`, if you want 0 instead.",
+            "es": "No hay una fila anterior en esa partición, así que `LAG` devuelve `NULL` (y también `amount - LAG(amount)`). Pasa un valor por defecto, `LAG(amount, 1, 0)`, si prefieres 0."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does `SELECT ... FROM sales WHERE ROW_NUMBER() OVER (ORDER BY amount DESC) = 1` fail?",
+            "es": "¿Por qué falla `SELECT ... FROM sales WHERE ROW_NUMBER() OVER (ORDER BY amount DESC) = 1`?"
+          },
+          "options": {
+            "en": [
+              "Window functions are computed after WHERE, so they cannot be used in it",
+              "ROW_NUMBER needs PARTITION BY",
+              "You must write `= '1'` as text",
+              "SQLite has no ROW_NUMBER"
+            ],
+            "es": [
+              "Las funciones de ventana se calculan después de WHERE, así que no se pueden usar ahí",
+              "ROW_NUMBER necesita PARTITION BY",
+              "Hay que escribir `= '1'` como texto",
+              "SQLite no tiene ROW_NUMBER"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Compute the number in a CTE or subquery, then filter in the outer query: `WITH r AS (SELECT ..., ROW_NUMBER() OVER (...) AS rn FROM sales) SELECT ... FROM r WHERE rn = 1`.",
+            "es": "Calcula el número en una CTE o subconsulta y luego filtra en la consulta externa: `WITH r AS (SELECT ..., ROW_NUMBER() OVER (...) AS rn FROM sales) SELECT ... FROM r WHERE rn = 1`."
+          }
+        },
+        {
+          "question": {
+            "en": "You need each rep's single best month, and a rep may have two months with the same top amount. Which is safest for exactly one row per rep?",
+            "es": "Necesitas el mejor mes de cada vendedor, y un vendedor puede tener dos meses con el mismo monto máximo. ¿Qué es lo más seguro para obtener exactamente una fila por vendedor?"
+          },
+          "options": {
+            "en": [
+              "`ROW_NUMBER() OVER (PARTITION BY rep ORDER BY amount DESC, month)` and keep 1",
+              "`RANK() OVER (PARTITION BY rep ORDER BY amount DESC)` and keep 1",
+              "`DENSE_RANK() OVER (ORDER BY amount DESC)` and keep 1",
+              "`MAX(amount) OVER ()`"
+            ],
+            "es": [
+              "`ROW_NUMBER() OVER (PARTITION BY rep ORDER BY amount DESC, month)` y quedarse con 1",
+              "`RANK() OVER (PARTITION BY rep ORDER BY amount DESC)` y quedarse con 1",
+              "`DENSE_RANK() OVER (ORDER BY amount DESC)` y quedarse con 1",
+              "`MAX(amount) OVER ()`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`ROW_NUMBER` never ties, and the tie-breaker (`month`) makes the choice repeatable. `RANK` would return both tied months.",
+            "es": "`ROW_NUMBER` nunca empata, y el desempate (`month`) hace que la elección sea repetible. `RANK` devolvería los dos meses empatados."
+          }
+        },
+        {
+          "question": {
+            "en": "A query filters `WHERE month = '2026-02'` and computes `MAX(amount) OVER (PARTITION BY rep)`. What does the window see?",
+            "es": "Una consulta filtra `WHERE month = '2026-02'` y calcula `MAX(amount) OVER (PARTITION BY rep)`. ¿Qué ve la ventana?"
+          },
+          "options": {
+            "en": [
+              "Only February rows, so the max is February's amount",
+              "All months of each rep",
+              "All reps' February rows together",
+              "Nothing: WHERE and OVER cannot be combined"
+            ],
+            "es": [
+              "Solo las filas de febrero, así que el máximo es el monto de febrero",
+              "Todos los meses de cada vendedor",
+              "Las filas de febrero de todos los vendedores juntas",
+              "Nada: WHERE y OVER no se pueden combinar"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`WHERE` runs first. To compare February with each rep's best month ever, compute the window in a CTE over all rows and filter February afterwards.",
+            "es": "`WHERE` se ejecuta primero. Para comparar febrero con el mejor mes histórico de cada vendedor, calcula la ventana en una CTE sobre todas las filas y filtra febrero después."
+          }
+        }
+      ]
+    },
+    "sql-modifying-data": {
+      "minutes": 105,
+      "prerequisites": [
+        "sql-window-functions"
+      ],
+      "whyItMatters": {
+        "en": "Reading data can never hurt it; changing data can. A missing `WHERE`, a `NULL` you did not expect, or a crash halfway through a two-step update can leave a database wrong in ways nobody notices for weeks. Real applications change data constantly: importing a supplier's price list, syncing stock from a warehouse, deleting a customer and everything that belongs to them, moving money between accounts. This module teaches the habits and features professionals rely on to make those changes correct: understanding `NULL` logic, set-based `INSERT ... SELECT` and `UPDATE` with subqueries, upserts that make imports safe to repeat, foreign key actions that keep related tables consistent, and transactions that make a group of changes all-or-nothing.",
+        "es": "Leer datos nunca los daña; cambiarlos, sí. Un `WHERE` olvidado, un `NULL` que no esperabas o una caída a mitad de una actualización de dos pasos pueden dejar una base de datos mal de formas que nadie nota durante semanas. Las aplicaciones reales cambian datos todo el tiempo: importar la lista de precios de un proveedor, sincronizar el stock desde un almacén, borrar a un cliente y todo lo que le pertenece, mover dinero entre cuentas. Este módulo enseña los hábitos y las herramientas en los que confían los profesionales para que esos cambios sean correctos: entender la lógica de `NULL`, `INSERT ... SELECT` y `UPDATE` con subconsultas que trabajan por conjuntos, upserts que hacen que una importación se pueda repetir sin riesgo, acciones de llaves foráneas que mantienen consistentes las tablas relacionadas y transacciones que hacen que un grupo de cambios sea todo o nada."
+      },
+      "objectives": {
+        "en": [
+          "Predict the result of comparisons and `AND`/`OR`/`NOT` with `NULL` (true, false or unknown), and handle missing values with `IS`, `COALESCE`, `NULLIF` and `NULLS LAST`.",
+          "Copy rows with `INSERT ... SELECT`, update rows from another table with a correlated subquery, and delete rows chosen by a subquery.",
+          "Write upserts with `INSERT ... ON CONFLICT DO NOTHING` and `DO UPDATE SET ... excluded.col`, and explain why `INSERT OR REPLACE` can lose data.",
+          "Declare foreign keys with `ON DELETE CASCADE`, `SET NULL` and `RESTRICT` and `ON UPDATE CASCADE`, and predict what a delete will do.",
+          "Group changes in a transaction, recover from a failed statement with `ROLLBACK`, and undo part of a transaction with `SAVEPOINT` and `ROLLBACK TO`."
+        ],
+        "es": [
+          "Predecir el resultado de comparaciones y de `AND`/`OR`/`NOT` con `NULL` (verdadero, falso o desconocido), y manejar valores faltantes con `IS`, `COALESCE`, `NULLIF` y `NULLS LAST`.",
+          "Copiar filas con `INSERT ... SELECT`, actualizar filas a partir de otra tabla con una subconsulta correlacionada y borrar filas elegidas por una subconsulta.",
+          "Escribir upserts con `INSERT ... ON CONFLICT DO NOTHING` y `DO UPDATE SET ... excluded.col`, y explicar por qué `INSERT OR REPLACE` puede perder datos.",
+          "Declarar llaves foráneas con `ON DELETE CASCADE`, `SET NULL` y `RESTRICT` y `ON UPDATE CASCADE`, y predecir qué hará un borrado.",
+          "Agrupar cambios en una transacción, recuperarse de una sentencia fallida con `ROLLBACK` y deshacer parte de una transacción con `SAVEPOINT` y `ROLLBACK TO`."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "INSERT, UPDATE, DELETE, constraints and BEGIN/COMMIT (module 4)",
+          "Subqueries and EXISTS (module 5)"
+        ],
+        "es": [
+          "INSERT, UPDATE, DELETE, restricciones y BEGIN/COMMIT (módulo 4)",
+          "Subconsultas y EXISTS (módulo 5)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Any comparison with `NULL` is unknown, and `WHERE` keeps only rows that are true: `priority <> 1` silently skips rows where priority is `NULL`.",
+          "An `UPDATE` with a subquery in `SET` needs a matching `WHERE`, or every row without a match is set to `NULL`.",
+          "`ON CONFLICT (key) DO UPDATE SET col = excluded.col` updates the existing row in place; `INSERT OR REPLACE` deletes it and inserts a new one, losing the columns you did not supply.",
+          "A failed statement inside a transaction undoes only itself: the transaction stays open with the earlier changes, so you must `ROLLBACK` (or fix and `COMMIT`) yourself."
+        ],
+        "es": [
+          "Cualquier comparación con `NULL` es desconocida, y `WHERE` solo conserva las filas verdaderas: `priority <> 1` se salta en silencio las filas donde priority es `NULL`.",
+          "Un `UPDATE` con una subconsulta en `SET` necesita un `WHERE` que coincida, o cada fila sin pareja queda en `NULL`.",
+          "`ON CONFLICT (llave) DO UPDATE SET col = excluded.col` actualiza la fila existente en su lugar; `INSERT OR REPLACE` la borra e inserta una nueva, y pierde las columnas que no indicaste.",
+          "Una sentencia que falla dentro de una transacción solo se deshace a sí misma: la transacción sigue abierta con los cambios anteriores, así que tú debes hacer `ROLLBACK` (o corregir y hacer `COMMIT`)."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing `WHERE assignee = NULL` or `<> NULL`: it is never true. Use `IS NULL`, `IS NOT NULL`, or `IS` / `IS NOT` to compare values that may be `NULL`.",
+          "Running `UPDATE t SET price = (SELECT ...)` without `WHERE id IN (...)`: rows with no match get `NULL`. Preview the change with a `SELECT` or inside a transaction first.",
+          "Using `INSERT OR REPLACE` as an upsert: it deletes the old row (firing `ON DELETE` actions) and resets every column you did not list.",
+          "Forgetting that SQLite enforces foreign keys only after `PRAGMA foreign_keys = ON` (this course's runner turns it on); without it, cascades silently do nothing."
+        ],
+        "es": [
+          "Escribir `WHERE assignee = NULL` o `<> NULL`: nunca es verdadero. Usa `IS NULL`, `IS NOT NULL`, o `IS` / `IS NOT` para comparar valores que pueden ser `NULL`.",
+          "Ejecutar `UPDATE t SET price = (SELECT ...)` sin `WHERE id IN (...)`: las filas sin pareja quedan en `NULL`. Revisa el cambio antes con un `SELECT` o dentro de una transacción.",
+          "Usar `INSERT OR REPLACE` como upsert: borra la fila vieja (disparando las acciones `ON DELETE`) y reinicia todas las columnas que no listaste.",
+          "Olvidar que SQLite solo hace cumplir las llaves foráneas después de `PRAGMA foreign_keys = ON` (el ejecutor de este curso lo activa); sin eso, las cascadas no hacen nada en silencio."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the tickets table, list open tickets whose priority is not 1, making sure tickets with no priority are included.",
+          "Core: archive every discontinued product with `INSERT ... SELECT`, then delete them from `products` using a subquery, checking counts before and after.",
+          "Core: import a price list twice with `INSERT ... ON CONFLICT DO UPDATE` and confirm the second run changes nothing.",
+          "Core: design `customers`, `orders` and `order_items` so that deleting an order deletes its items but deleting a customer with orders is refused.",
+          "Stretch: write a transfer between two accounts inside a transaction that uses a savepoint for an optional fee, and roll back only the fee when it would overdraw the account."
+        ],
+        "es": [
+          "Calentamiento: en la tabla de tickets, lista los tickets abiertos cuya prioridad no es 1, asegurándote de incluir los que no tienen prioridad.",
+          "Núcleo: archiva todos los productos descontinuados con `INSERT ... SELECT` y luego bórralos de `products` usando una subconsulta, revisando los conteos antes y después.",
+          "Núcleo: importa una lista de precios dos veces con `INSERT ... ON CONFLICT DO UPDATE` y confirma que la segunda vez no cambia nada.",
+          "Núcleo: diseña `customers`, `orders` y `order_items` para que borrar un pedido borre sus líneas, pero borrar un cliente con pedidos sea rechazado.",
+          "Extensión: escribe una transferencia entre dos cuentas dentro de una transacción que use un punto de guardado para una comisión opcional, y deshaz solo la comisión cuando dejaría la cuenta en negativo."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What are the results of `NULL = NULL`, `NULL OR 1` and `NULL AND 0`, and why?",
+          "What goes wrong if you run `UPDATE products SET price = (SELECT n.price FROM new_prices n WHERE n.product_id = products.id);` without a `WHERE`?",
+          "What is the difference between `ON CONFLICT DO UPDATE` and `INSERT OR REPLACE` when a row with the same key exists?",
+          "A statement fails in the middle of a transaction. Which changes are undone, and what should you do next?"
+        ],
+        "es": [
+          "¿Cuáles son los resultados de `NULL = NULL`, `NULL OR 1` y `NULL AND 0`, y por qué?",
+          "¿Qué sale mal si ejecutas `UPDATE products SET price = (SELECT n.price FROM new_prices n WHERE n.product_id = products.id);` sin un `WHERE`?",
+          "¿Qué diferencia hay entre `ON CONFLICT DO UPDATE` e `INSERT OR REPLACE` cuando ya existe una fila con la misma llave?",
+          "Una sentencia falla a mitad de una transacción. ¿Qué cambios se deshacen y qué deberías hacer después?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "NULL and Three-Valued Logic",
+            "es": "NULL y la lógica de tres valores"
+          },
+          "definition": {
+            "en": "In SQL a condition can be true, false or unknown. Comparing anything with `NULL` gives unknown; `NULL AND false` is false, `NULL OR true` is true, and the rest stay unknown. `WHERE` keeps only true rows, so use `IS NULL`, `IS NOT`, `COALESCE` or `NULLIF` to handle missing values on purpose.",
+            "es": "En SQL una condición puede ser verdadera, falsa o desconocida. Comparar cualquier cosa con `NULL` da desconocido; `NULL AND falso` es falso, `NULL OR verdadero` es verdadero, y el resto queda desconocido. `WHERE` solo conserva las filas verdaderas, así que usa `IS NULL`, `IS NOT`, `COALESCE` o `NULLIF` para manejar los valores faltantes a propósito."
+          }
+        },
+        {
+          "term": {
+            "en": "INSERT from SELECT and UPDATE with Subqueries",
+            "es": "INSERT desde SELECT y UPDATE con subconsultas"
+          },
+          "definition": {
+            "en": "`INSERT INTO t (cols) SELECT ...` inserts every row a query returns. `UPDATE t SET col = (SELECT ... WHERE other.key = t.key) WHERE t.key IN (SELECT key FROM other)` updates rows from another table, and `DELETE FROM t WHERE id IN (SELECT ...)` deletes rows chosen by a query.",
+            "es": "`INSERT INTO t (cols) SELECT ...` inserta todas las filas que devuelve una consulta. `UPDATE t SET col = (SELECT ... WHERE otra.llave = t.llave) WHERE t.llave IN (SELECT llave FROM otra)` actualiza filas a partir de otra tabla, y `DELETE FROM t WHERE id IN (SELECT ...)` borra las filas que elige una consulta."
+          }
+        },
+        {
+          "term": {
+            "en": "Upserts with ON CONFLICT",
+            "es": "Upserts con ON CONFLICT"
+          },
+          "definition": {
+            "en": "An upsert inserts a row or, if it would violate a unique key, does something else: `ON CONFLICT (key) DO NOTHING` skips it, `ON CONFLICT (key) DO UPDATE SET col = excluded.col` updates the existing row using the values that were being inserted (`excluded`), optionally only `WHERE` a condition holds.",
+            "es": "Un upsert inserta una fila o, si violaría una llave única, hace otra cosa: `ON CONFLICT (llave) DO NOTHING` la omite, `ON CONFLICT (llave) DO UPDATE SET col = excluded.col` actualiza la fila existente usando los valores que se intentaban insertar (`excluded`), opcionalmente solo si se cumple una condición `WHERE`."
+          }
+        },
+        {
+          "term": {
+            "en": "Foreign Key Actions",
+            "es": "Acciones de llaves foráneas"
+          },
+          "definition": {
+            "en": "Clauses on a foreign key that say what happens to child rows when the parent changes: `ON DELETE CASCADE` deletes them, `ON DELETE SET NULL` clears the reference, `ON DELETE RESTRICT` refuses the delete, and `ON UPDATE CASCADE` follows a changed key. SQLite applies them when `PRAGMA foreign_keys = ON`.",
+            "es": "Cláusulas de una llave foránea que indican qué pasa con las filas hijas cuando cambia la madre: `ON DELETE CASCADE` las borra, `ON DELETE SET NULL` limpia la referencia, `ON DELETE RESTRICT` rechaza el borrado y `ON UPDATE CASCADE` sigue a una llave modificada. SQLite las aplica cuando está activo `PRAGMA foreign_keys = ON`."
+          }
+        },
+        {
+          "term": {
+            "en": "Transactions and Savepoints",
+            "es": "Transacciones y puntos de guardado"
+          },
+          "definition": {
+            "en": "A transaction (`BEGIN` ... `COMMIT`) makes several statements one all-or-nothing change; `ROLLBACK` undoes all of it. A savepoint (`SAVEPOINT name`) marks a point inside it: `ROLLBACK TO name` undoes only the work after that point, and `RELEASE name` keeps it.",
+            "es": "Una transacción (`BEGIN` ... `COMMIT`) convierte varias sentencias en un solo cambio de todo o nada; `ROLLBACK` lo deshace por completo. Un punto de guardado (`SAVEPOINT nombre`) marca un punto dentro de ella: `ROLLBACK TO nombre` deshace solo el trabajo posterior a ese punto y `RELEASE nombre` lo conserva."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "SQLite: UPSERT (INSERT ... ON CONFLICT)",
+            "es": "SQLite: UPSERT (INSERT ... ON CONFLICT)"
+          },
+          "url": "https://www.sqlite.org/lang_upsert.html"
+        },
+        {
+          "label": {
+            "en": "SQLite: Foreign key support and actions",
+            "es": "SQLite: soporte y acciones de llaves foráneas"
+          },
+          "url": "https://www.sqlite.org/foreignkeys.html"
+        },
+        {
+          "label": {
+            "en": "SQLite: Transactions and savepoints",
+            "es": "SQLite: transacciones y puntos de guardado"
+          },
+          "url": "https://www.sqlite.org/lang_savepoint.html"
+        },
+        {
+          "label": {
+            "en": "SQLite: NULL handling in SQLite versus other engines",
+            "es": "SQLite: manejo de NULL en SQLite frente a otros motores"
+          },
+          "url": "https://www.sqlite.org/nulls.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A ticket's `priority` is `NULL`. Is it returned by `WHERE priority <> 1`?",
+            "es": "La `priority` de un ticket es `NULL`. ¿La devuelve `WHERE priority <> 1`?"
+          },
+          "options": {
+            "en": [
+              "No: `NULL <> 1` is unknown, and WHERE keeps only true rows",
+              "Yes: NULL is not equal to 1",
+              "Only if the column allows NULL",
+              "It causes an error"
+            ],
+            "es": [
+              "No: `NULL <> 1` es desconocido, y WHERE solo conserva las filas verdaderas",
+              "Sí: NULL no es igual a 1",
+              "Solo si la columna permite NULL",
+              "Provoca un error"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Add `OR priority IS NULL` (or use `priority IS NOT 1`) to include rows with a missing priority.",
+            "es": "Agrega `OR priority IS NULL` (o usa `priority IS NOT 1`) para incluir las filas sin prioridad."
+          }
+        },
+        {
+          "question": {
+            "en": "What is `NULL OR 1` in SQL?",
+            "es": "¿Cuánto vale `NULL OR 1` en SQL?"
+          },
+          "options": {
+            "en": [
+              "1 (true)",
+              "NULL (unknown)",
+              "0 (false)",
+              "An error"
+            ],
+            "es": [
+              "1 (verdadero)",
+              "NULL (desconocido)",
+              "0 (falso)",
+              "Un error"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Whatever the unknown value is, OR with true is true. Likewise `NULL AND 0` is false, but `NULL AND 1` and `NULL OR 0` stay unknown.",
+            "es": "Sea cual sea el valor desconocido, OR con verdadero es verdadero. Del mismo modo `NULL AND 0` es falso, pero `NULL AND 1` y `NULL OR 0` siguen desconocidos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which statement copies all discontinued products into `archive`?",
+            "es": "¿Qué sentencia copia todos los productos descontinuados en `archive`?"
+          },
+          "options": {
+            "en": [
+              "`INSERT INTO archive (id, name, price) SELECT id, name, price FROM products WHERE discontinued = 1;`",
+              "`INSERT INTO archive VALUES (SELECT * FROM products WHERE discontinued = 1);`",
+              "`UPDATE archive SET * = products WHERE discontinued = 1;`",
+              "`SELECT * INTO archive FROM products;` (works in every database)"
+            ],
+            "es": [
+              "`INSERT INTO archive (id, name, price) SELECT id, name, price FROM products WHERE discontinued = 1;`",
+              "`INSERT INTO archive VALUES (SELECT * FROM products WHERE discontinued = 1);`",
+              "`UPDATE archive SET * = products WHERE discontinued = 1;`",
+              "`SELECT * INTO archive FROM products;` (funciona en todas las bases de datos)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`INSERT ... SELECT` inserts every row the query returns, matching columns by position. `SELECT INTO` exists in some databases but not in SQLite.",
+            "es": "`INSERT ... SELECT` inserta todas las filas que devuelve la consulta, emparejando las columnas por posición. `SELECT INTO` existe en algunas bases de datos pero no en SQLite."
+          }
+        },
+        {
+          "question": {
+            "en": "In `ON CONFLICT (sku) DO UPDATE SET qty = qty + excluded.qty`, what is `excluded.qty`?",
+            "es": "En `ON CONFLICT (sku) DO UPDATE SET qty = qty + excluded.qty`, ¿qué es `excluded.qty`?"
+          },
+          "options": {
+            "en": [
+              "The qty from the row you tried to insert",
+              "The qty of the row that already exists",
+              "The qty of a deleted row",
+              "Always 0"
+            ],
+            "es": [
+              "La qty de la fila que intentaste insertar",
+              "La qty de la fila que ya existe",
+              "La qty de una fila borrada",
+              "Siempre 0"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`excluded` is the row that was rejected by the conflict; the bare column name (`qty`) is the existing row. Adding them merges a delivery into stock.",
+            "es": "`excluded` es la fila que el conflicto rechazó; el nombre de columna solo (`qty`) es la fila existente. Sumarlas incorpora una entrega al stock."
+          }
+        },
+        {
+          "question": {
+            "en": "`INSERT OR REPLACE INTO inventory (sku, qty) VALUES ('B2', 7)` and B2 already exists with a name. What happens to its name?",
+            "es": "`INSERT OR REPLACE INTO inventory (sku, qty) VALUES ('B2', 7)` y B2 ya existe con un nombre. ¿Qué pasa con su nombre?"
+          },
+          "options": {
+            "en": [
+              "It becomes NULL: the old row is deleted and a new one inserted",
+              "It is kept: only qty changes",
+              "The insert fails with a UNIQUE error",
+              "It is copied to a new row"
+            ],
+            "es": [
+              "Queda en NULL: la fila vieja se borra y se inserta una nueva",
+              "Se conserva: solo cambia qty",
+              "La inserción falla con un error UNIQUE",
+              "Se copia a una fila nueva"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "REPLACE resolves the conflict by deleting the old row. Use `ON CONFLICT (sku) DO UPDATE SET qty = excluded.qty` to change only qty.",
+            "es": "REPLACE resuelve el conflicto borrando la fila vieja. Usa `ON CONFLICT (sku) DO UPDATE SET qty = excluded.qty` para cambiar solo qty."
+          }
+        },
+        {
+          "question": {
+            "en": "`loans.member_id` is declared `REFERENCES members(id) ON DELETE SET NULL`. What happens to Ben's loans when Ben is deleted?",
+            "es": "`loans.member_id` está declarada como `REFERENCES members(id) ON DELETE SET NULL`. ¿Qué les pasa a los préstamos de Ben cuando se borra a Ben?"
+          },
+          "options": {
+            "en": [
+              "They stay, with member_id set to NULL",
+              "They are deleted too",
+              "The delete is refused",
+              "Nothing: member_id still says Ben's id"
+            ],
+            "es": [
+              "Se quedan, con member_id en NULL",
+              "También se borran",
+              "El borrado se rechaza",
+              "Nada: member_id sigue con el id de Ben"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`SET NULL` keeps the child rows but clears their link. `CASCADE` would delete them and `RESTRICT` would refuse the delete.",
+            "es": "`SET NULL` conserva las filas hijas pero limpia su enlace. `CASCADE` las borraría y `RESTRICT` rechazaría el borrado."
+          }
+        },
+        {
+          "question": {
+            "en": "Inside `BEGIN`, the first UPDATE succeeds and the second fails a CHECK constraint. What is the state?",
+            "es": "Dentro de `BEGIN`, el primer UPDATE funciona y el segundo falla una restricción CHECK. ¿En qué estado queda todo?"
+          },
+          "options": {
+            "en": [
+              "The transaction is still open and the first UPDATE is still applied",
+              "Both UPDATEs were undone automatically and the transaction ended",
+              "Both UPDATEs were committed",
+              "The database is locked until restart"
+            ],
+            "es": [
+              "La transacción sigue abierta y el primer UPDATE sigue aplicado",
+              "Ambos UPDATE se deshicieron solos y la transacción terminó",
+              "Ambos UPDATE se confirmaron",
+              "La base de datos queda bloqueada hasta reiniciar"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "SQLite undoes just the failing statement. Your program must notice the error and `ROLLBACK`, or the half-done change could be committed later.",
+            "es": "SQLite deshace solo la sentencia que falló. Tu programa debe notar el error y hacer `ROLLBACK`, o el cambio a medias podría confirmarse después."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `ROLLBACK TO bonus` do?",
+            "es": "¿Qué hace `ROLLBACK TO bonus`?"
+          },
+          "options": {
+            "en": [
+              "Undoes the changes made after `SAVEPOINT bonus`, keeping the transaction open",
+              "Undoes the whole transaction",
+              "Deletes the savepoint and keeps the changes",
+              "Commits everything before the savepoint"
+            ],
+            "es": [
+              "Deshace los cambios hechos después de `SAVEPOINT bonus`, manteniendo abierta la transacción",
+              "Deshace toda la transacción",
+              "Borra el punto de guardado y conserva los cambios",
+              "Confirma todo lo anterior al punto de guardado"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Work before the savepoint stays pending; you still finish with `COMMIT` (or a full `ROLLBACK`). `RELEASE bonus` is what removes a savepoint while keeping its changes.",
+            "es": "El trabajo anterior al punto de guardado sigue pendiente; igual terminas con `COMMIT` (o un `ROLLBACK` completo). `RELEASE bonus` es lo que quita un punto de guardado conservando sus cambios."
+          }
+        }
+      ]
+    },
+    "sql-indexes-performance": {
+      "minutes": 115,
+      "prerequisites": [
+        "sql-modifying-data"
+      ],
+      "whyItMatters": {
+        "en": "A query that takes 2 milliseconds on 100 rows can take minutes on 10 million rows if the database has to read every row to answer it. Indexes are the main tool for keeping queries fast as data grows, and `EXPLAIN QUERY PLAN` shows you whether the database is actually using them, so you can stop guessing. Views and triggers make a database easier and safer to share: a view gives a complicated report a simple name, and a trigger enforces a rule or keeps a log no matter which program changes the data. The module ends with an analytics project on a small online shop, the kind of work data analysts, product managers and backend developers do every week, combining joins, CTEs, window functions and views into real answers.",
+        "es": "Una consulta que tarda 2 milisegundos con 100 filas puede tardar minutos con 10 millones si la base de datos tiene que leer cada fila para responderla. Los índices son la herramienta principal para que las consultas sigan siendo rápidas cuando los datos crecen, y `EXPLAIN QUERY PLAN` te muestra si la base de datos realmente los usa, así dejas de adivinar. Las vistas y los triggers hacen que una base de datos sea más fácil y segura de compartir: una vista le da un nombre simple a un reporte complicado, y un trigger hace cumplir una regla o guarda un registro sin importar qué programa cambie los datos. El módulo termina con un proyecto de análisis sobre una pequeña tienda en línea, el tipo de trabajo que analistas de datos, gerentes de producto y desarrolladores backend hacen cada semana, combinando joins, CTE, funciones de ventana y vistas para obtener respuestas reales."
+      },
+      "objectives": {
+        "en": [
+          "Explain how a B-tree index turns a full table scan into a search, and create single-column, composite, unique and expression indexes.",
+          "Read `EXPLAIN QUERY PLAN` output (SCAN, SEARCH, COVERING INDEX, TEMP B-TREE) and rewrite conditions so they can use an index.",
+          "Create and query views, and explain that a view stores a query, not data.",
+          "Write `AFTER` and `BEFORE` triggers that log changes, keep related data in sync and reject invalid changes with `RAISE`.",
+          "Answer business questions on a shop database end to end: monthly revenue and growth, best sellers per category, repeat customers and customer segments."
+        ],
+        "es": [
+          "Explicar cómo un índice B-tree convierte un recorrido completo de la tabla en una búsqueda, y crear índices de una columna, compuestos, únicos y de expresión.",
+          "Leer la salida de `EXPLAIN QUERY PLAN` (SCAN, SEARCH, COVERING INDEX, TEMP B-TREE) y reescribir condiciones para que puedan usar un índice.",
+          "Crear y consultar vistas, y explicar que una vista guarda una consulta, no datos.",
+          "Escribir triggers `AFTER` y `BEFORE` que registran cambios, mantienen sincronizados datos relacionados y rechazan cambios inválidos con `RAISE`.",
+          "Responder preguntas de negocio sobre la base de datos de una tienda de principio a fin: ingresos mensuales y crecimiento, los más vendidos por categoría, clientes que repiten y segmentos de clientes."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Joins, GROUP BY and CTEs (modules 3 and 5)",
+          "Window functions (module 6) and changing data safely (module 7)"
+        ],
+        "es": [
+          "Joins, GROUP BY y CTE (módulos 3 y 5)",
+          "Funciones de ventana (módulo 6) y modificar datos con seguridad (módulo 7)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "An index is a sorted copy of some columns that points back to the rows; it makes lookups, ranges and sorting on those columns fast and costs space and some write speed.",
+          "A composite index on `(a, b)` helps conditions on `a`, or on `a` and `b`, but not on `b` alone; wrapping a column in a function hides it from a normal index.",
+          "`EXPLAIN QUERY PLAN` is the ground truth: SCAN reads the whole table, SEARCH uses an index, and USE TEMP B-TREE means an extra sort.",
+          "Views name queries so everyone gets the same numbers; triggers run automatically on INSERT, UPDATE or DELETE, which makes them powerful and easy to forget, so keep them small."
+        ],
+        "es": [
+          "Un índice es una copia ordenada de algunas columnas que apunta de vuelta a las filas; hace rápidas las búsquedas, los rangos y el ordenamiento por esas columnas, y cuesta espacio y algo de velocidad de escritura.",
+          "Un índice compuesto sobre `(a, b)` ayuda a condiciones sobre `a`, o sobre `a` y `b`, pero no sobre `b` sola; envolver una columna en una función la esconde de un índice normal.",
+          "`EXPLAIN QUERY PLAN` es la verdad: SCAN lee toda la tabla, SEARCH usa un índice y USE TEMP B-TREE significa un ordenamiento extra.",
+          "Las vistas le ponen nombre a consultas para que todos obtengan los mismos números; los triggers se ejecutan solos en INSERT, UPDATE o DELETE, lo que los hace poderosos y fáciles de olvidar, así que mantenlos pequeños."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Indexing every column \"just in case\": each index slows down every INSERT, UPDATE and DELETE and takes space. Index the columns your frequent queries filter, join or sort on.",
+          "Writing `WHERE lower(email) = ...` or `WHERE substr(placed, 1, 7) = '2026-03'`: the function hides the column from its index. Compare the bare column with a range, or create an expression index.",
+          "Treating a view as a stored table: it is recomputed every time you query it, so a slow query behind a view is still slow, and in SQLite you cannot INSERT into it directly.",
+          "Hiding important business logic in triggers nobody knows about, or writing triggers that fire other triggers in long chains that are hard to debug."
+        ],
+        "es": [
+          "Indexar todas las columnas \"por si acaso\": cada índice hace más lento cada INSERT, UPDATE y DELETE y ocupa espacio. Indexa las columnas por las que tus consultas frecuentes filtran, unen u ordenan.",
+          "Escribir `WHERE lower(email) = ...` o `WHERE substr(placed, 1, 7) = '2026-03'`: la función esconde la columna de su índice. Compara la columna sola con un rango, o crea un índice de expresión.",
+          "Tratar una vista como una tabla guardada: se vuelve a calcular cada vez que la consultas, así que una consulta lenta detrás de una vista sigue siendo lenta, y en SQLite no puedes hacer INSERT directamente en ella.",
+          "Esconder lógica de negocio importante en triggers que nadie conoce, o escribir triggers que disparan otros triggers en cadenas largas difíciles de depurar."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: on the 5000-order table, run `EXPLAIN QUERY PLAN` for a lookup by `status`, add an index, and run it again.",
+          "Core: create a composite index on `orders(customer_id, placed)` and test which of five different `WHERE` clauses can use it.",
+          "Core: create a view `monthly_revenue` for the shop and use it in two different reports without repeating the join.",
+          "Core: write a trigger that logs every stock change to a `stock_log` table with the old and new value.",
+          "Stretch: extend the analytics project: for each month, find the share of revenue from customers who joined that same month, and the best-selling product of each month."
+        ],
+        "es": [
+          "Calentamiento: en la tabla de 5000 pedidos, ejecuta `EXPLAIN QUERY PLAN` para una búsqueda por `status`, agrega un índice y ejecútalo otra vez.",
+          "Núcleo: crea un índice compuesto sobre `orders(customer_id, placed)` y prueba cuáles de cinco cláusulas `WHERE` distintas pueden usarlo.",
+          "Núcleo: crea una vista `monthly_revenue` para la tienda y úsala en dos reportes distintos sin repetir el join.",
+          "Núcleo: escribe un trigger que registre cada cambio de stock en una tabla `stock_log` con el valor viejo y el nuevo.",
+          "Extensión: amplía el proyecto de análisis: para cada mes, encuentra el porcentaje de ingresos de clientes que se registraron ese mismo mes y el producto más vendido de cada mes."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a query with `WHERE customer_id = 42` become faster after `CREATE INDEX ... ON orders(customer_id)`, and what does it cost?",
+          "You have an index on `orders(customer_id, placed)`. Which of these can use it: `WHERE customer_id = 7`, `WHERE placed > '2026-03-01'`, `WHERE customer_id = 7 AND placed > '2026-03-01'`?",
+          "What does a view store, and what happens to its results when the underlying tables change?",
+          "Give one good use for a `BEFORE` trigger and one for an `AFTER` trigger."
+        ],
+        "es": [
+          "¿Por qué una consulta con `WHERE customer_id = 42` se vuelve más rápida después de `CREATE INDEX ... ON orders(customer_id)`, y qué cuesta?",
+          "Tienes un índice sobre `orders(customer_id, placed)`. ¿Cuáles de estas pueden usarlo: `WHERE customer_id = 7`, `WHERE placed > '2026-03-01'`, `WHERE customer_id = 7 AND placed > '2026-03-01'`?",
+          "¿Qué guarda una vista y qué pasa con sus resultados cuando cambian las tablas de las que depende?",
+          "Da un buen uso para un trigger `BEFORE` y uno para un trigger `AFTER`."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "How Indexes Work",
+            "es": "Cómo funcionan los índices"
+          },
+          "definition": {
+            "en": "An index is a separate B-tree that keeps chosen column values sorted together with a pointer (the rowid) to each row, so the database can find matching rows in a few steps instead of scanning the table. Composite indexes sort by several columns, left to right; a covering index contains every column a query needs.",
+            "es": "Un índice es un B-tree aparte que guarda ordenados los valores de las columnas elegidas junto con un puntero (el rowid) a cada fila, para que la base de datos encuentre las filas que coinciden en pocos pasos en lugar de recorrer la tabla. Los índices compuestos ordenan por varias columnas, de izquierda a derecha; un índice de cobertura contiene todas las columnas que una consulta necesita."
+          }
+        },
+        {
+          "term": {
+            "en": "Reading Query Plans",
+            "es": "Leer planes de consulta"
+          },
+          "definition": {
+            "en": "`EXPLAIN QUERY PLAN` shows how SQLite will run a query without running it. `SCAN t` reads every row, `SEARCH t USING INDEX i (col=?)` jumps to matching rows, `COVERING INDEX` means the table itself is never read, and `USE TEMP B-TREE FOR ORDER BY` means an extra sort.",
+            "es": "`EXPLAIN QUERY PLAN` muestra cómo ejecutará SQLite una consulta sin ejecutarla. `SCAN t` lee cada fila, `SEARCH t USING INDEX i (col=?)` salta a las filas que coinciden, `COVERING INDEX` significa que nunca se lee la tabla misma y `USE TEMP B-TREE FOR ORDER BY` significa un ordenamiento extra."
+          }
+        },
+        {
+          "term": {
+            "en": "Views",
+            "es": "Vistas"
+          },
+          "definition": {
+            "en": "A view is a saved `SELECT` with a name: `CREATE VIEW v AS SELECT ...`. You query it like a table, and it is recomputed from the current data each time. It simplifies repeated joins and reports, and it can hide columns some users should not see.",
+            "es": "Una vista es un `SELECT` guardado con nombre: `CREATE VIEW v AS SELECT ...`. Se consulta como una tabla y se vuelve a calcular con los datos actuales cada vez. Simplifica joins y reportes repetidos, y puede ocultar columnas que algunos usuarios no deberían ver."
+          }
+        },
+        {
+          "term": {
+            "en": "Triggers",
+            "es": "Triggers"
+          },
+          "definition": {
+            "en": "A trigger is SQL that runs automatically `BEFORE` or `AFTER` an `INSERT`, `UPDATE` or `DELETE` on a table, optionally only `WHEN` a condition holds. Inside, `OLD` and `NEW` are the row before and after the change, and `RAISE(ABORT, 'message')` cancels the statement.",
+            "es": "Un trigger es SQL que se ejecuta automáticamente `BEFORE` o `AFTER` un `INSERT`, `UPDATE` o `DELETE` sobre una tabla, opcionalmente solo `WHEN` se cumple una condición. Adentro, `OLD` y `NEW` son la fila antes y después del cambio, y `RAISE(ABORT, 'mensaje')` cancela la sentencia."
+          }
+        },
+        {
+          "term": {
+            "en": "Analytics Project",
+            "es": "Proyecto de análisis"
+          },
+          "definition": {
+            "en": "An end-to-end analysis of a shop database: a view joins orders, items and products into one line per item sold, then CTEs, GROUP BY, window functions and CASE turn it into monthly revenue and growth, best sellers per category, repeat-customer revenue and customer segments.",
+            "es": "Un análisis de principio a fin de la base de datos de una tienda: una vista une pedidos, líneas y productos en una fila por artículo vendido, y luego CTE, GROUP BY, funciones de ventana y CASE la convierten en ingresos mensuales y crecimiento, los más vendidos por categoría, los ingresos de clientes que repiten y segmentos de clientes."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "SQLite: Query planning (how indexes are used)",
+            "es": "SQLite: planificación de consultas (cómo se usan los índices)"
+          },
+          "url": "https://www.sqlite.org/queryplanner.html"
+        },
+        {
+          "label": {
+            "en": "SQLite: EXPLAIN QUERY PLAN",
+            "es": "SQLite: EXPLAIN QUERY PLAN"
+          },
+          "url": "https://www.sqlite.org/eqp.html"
+        },
+        {
+          "label": {
+            "en": "Use The Index, Luke: a free guide to SQL indexing",
+            "es": "Use The Index, Luke: una guía gratuita sobre índices en SQL"
+          },
+          "url": "https://use-the-index-luke.com/"
+        },
+        {
+          "label": {
+            "en": "SQLite: CREATE TRIGGER",
+            "es": "SQLite: CREATE TRIGGER"
+          },
+          "url": "https://www.sqlite.org/lang_createtrigger.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Before any index, `EXPLAIN QUERY PLAN SELECT * FROM orders WHERE customer_id = 42` shows `SCAN orders`. What does that mean?",
+            "es": "Sin ningún índice, `EXPLAIN QUERY PLAN SELECT * FROM orders WHERE customer_id = 42` muestra `SCAN orders`. ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "SQLite will read every row of orders to find the matches",
+              "SQLite found the row with id 42 directly",
+              "The query has an error",
+              "The table is empty"
+            ],
+            "es": [
+              "SQLite leerá cada fila de orders para encontrar las que coinciden",
+              "SQLite encontró directamente la fila con id 42",
+              "La consulta tiene un error",
+              "La tabla está vacía"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "SCAN is a full table scan: fine for small tables, slow for big ones. After `CREATE INDEX ... ON orders(customer_id)` the plan becomes `SEARCH orders USING INDEX ...`.",
+            "es": "SCAN es un recorrido completo de la tabla: está bien para tablas chicas y es lento para las grandes. Después de `CREATE INDEX ... ON orders(customer_id)` el plan pasa a ser `SEARCH orders USING INDEX ...`."
+          }
+        },
+        {
+          "question": {
+            "en": "With an index on `orders(customer_id, placed)`, which condition can NOT use it to search?",
+            "es": "Con un índice sobre `orders(customer_id, placed)`, ¿qué condición NO puede usarlo para buscar?"
+          },
+          "options": {
+            "en": [
+              "`WHERE placed >= '2026-03-01'`",
+              "`WHERE customer_id = 42`",
+              "`WHERE customer_id = 42 AND placed >= '2026-03-01'`",
+              "`WHERE customer_id IN (1, 2)`"
+            ],
+            "es": [
+              "`WHERE placed >= '2026-03-01'`",
+              "`WHERE customer_id = 42`",
+              "`WHERE customer_id = 42 AND placed >= '2026-03-01'`",
+              "`WHERE customer_id IN (1, 2)`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The index is sorted by customer first, like a phone book sorted by last name then first name. Without the leftmost column, the matching dates are scattered across the whole index.",
+            "es": "El índice está ordenado primero por cliente, como una guía telefónica ordenada por apellido y luego por nombre. Sin la columna de la izquierda, las fechas que coinciden están dispersas por todo el índice."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does `WHERE lower(email) = 'ana@example.com'` not use an index on `email`?",
+            "es": "¿Por qué `WHERE lower(email) = 'ana@example.com'` no usa un índice sobre `email`?"
+          },
+          "options": {
+            "en": [
+              "The index is sorted by email, not by lower(email)",
+              "Indexes never work with text",
+              "lower() is not allowed in WHERE",
+              "It does use it in every case"
+            ],
+            "es": [
+              "El índice está ordenado por email, no por lower(email)",
+              "Los índices nunca funcionan con texto",
+              "lower() no está permitido en WHERE",
+              "Sí lo usa en todos los casos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Either store emails already lowercased, or create an expression index `CREATE INDEX ... ON customers(lower(email))`, which the plan then shows as `(<expr>=?)`.",
+            "es": "O guardas los correos ya en minúsculas, o creas un índice de expresión `CREATE INDEX ... ON customers(lower(email))`, que el plan muestra luego como `(<expr>=?)`."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `USING COVERING INDEX` in a plan mean?",
+            "es": "¿Qué significa `USING COVERING INDEX` en un plan?"
+          },
+          "options": {
+            "en": [
+              "Every column the query needs is in the index, so the table is not read",
+              "The index covers the whole database",
+              "The query will be cached",
+              "The index is unique"
+            ],
+            "es": [
+              "Todas las columnas que necesita la consulta están en el índice, así que no se lee la tabla",
+              "El índice cubre toda la base de datos",
+              "La consulta quedará en caché",
+              "El índice es único"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Covering indexes save the extra lookup from index entry to table row, which is why selecting only the columns you need can make a query faster.",
+            "es": "Los índices de cobertura ahorran el paso extra de la entrada del índice a la fila de la tabla, por eso seleccionar solo las columnas que necesitas puede acelerar una consulta."
+          }
+        },
+        {
+          "question": {
+            "en": "What is a cost of adding an index?",
+            "es": "¿Cuál es un costo de agregar un índice?"
+          },
+          "options": {
+            "en": [
+              "Every INSERT, UPDATE and DELETE must also update the index",
+              "SELECT queries become slower",
+              "The table can no longer have a primary key",
+              "Rows are stored twice in the table"
+            ],
+            "es": [
+              "Cada INSERT, UPDATE y DELETE también debe actualizar el índice",
+              "Las consultas SELECT se vuelven más lentas",
+              "La tabla ya no puede tener llave primaria",
+              "Las filas se guardan dos veces en la tabla"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Indexes trade write speed and disk space for read speed. Add them for real, frequent queries, and check with `EXPLAIN QUERY PLAN` that they are used.",
+            "es": "Los índices cambian velocidad de escritura y espacio en disco por velocidad de lectura. Agrégalos para consultas reales y frecuentes, y comprueba con `EXPLAIN QUERY PLAN` que se usen."
+          }
+        },
+        {
+          "question": {
+            "en": "After `CREATE VIEW customer_totals AS SELECT ...`, a new order is inserted. What does `SELECT * FROM customer_totals` show?",
+            "es": "Después de `CREATE VIEW customer_totals AS SELECT ...`, se inserta un pedido nuevo. ¿Qué muestra `SELECT * FROM customer_totals`?"
+          },
+          "options": {
+            "en": [
+              "The new totals: a view runs its query on the current data every time",
+              "The old totals from when the view was created",
+              "An error until the view is refreshed",
+              "Only the new order"
+            ],
+            "es": [
+              "Los totales nuevos: una vista ejecuta su consulta sobre los datos actuales cada vez",
+              "Los totales viejos de cuando se creó la vista",
+              "Un error hasta refrescar la vista",
+              "Solo el pedido nuevo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A view stores the query, not the result. (Some databases also offer materialized views that store results and must be refreshed; SQLite does not.)",
+            "es": "Una vista guarda la consulta, no el resultado. (Algunas bases de datos también ofrecen vistas materializadas que guardan resultados y deben refrescarse; SQLite no.)"
+          }
+        },
+        {
+          "question": {
+            "en": "In a trigger on `UPDATE OF price`, what are `OLD.price` and `NEW.price`?",
+            "es": "En un trigger sobre `UPDATE OF price`, ¿qué son `OLD.price` y `NEW.price`?"
+          },
+          "options": {
+            "en": [
+              "The price before and after the update",
+              "The first and last price ever stored",
+              "The price in two different tables",
+              "Two columns you must create"
+            ],
+            "es": [
+              "El precio antes y después de la actualización",
+              "El primer y el último precio que se guardaron",
+              "El precio en dos tablas distintas",
+              "Dos columnas que tienes que crear"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`OLD` is the row as it was and `NEW` the row as it will be (INSERT triggers only have `NEW`, DELETE triggers only `OLD`).",
+            "es": "`OLD` es la fila como era y `NEW` la fila como quedará (los triggers de INSERT solo tienen `NEW`, y los de DELETE solo `OLD`)."
+          }
+        },
+        {
+          "question": {
+            "en": "A `BEFORE UPDATE` trigger runs `SELECT RAISE(ABORT, 'not enough stock')`. What happens to the INSERT into `order_items` that caused the stock update?",
+            "es": "Un trigger `BEFORE UPDATE` ejecuta `SELECT RAISE(ABORT, 'not enough stock')`. ¿Qué pasa con el INSERT en `order_items` que provocó la actualización del stock?"
+          },
+          "options": {
+            "en": [
+              "It is cancelled too: the whole statement fails with that message",
+              "It is kept, only the stock update is skipped",
+              "It is retried later",
+              "It succeeds with a warning"
+            ],
+            "es": [
+              "También se cancela: toda la sentencia falla con ese mensaje",
+              "Se conserva, solo se omite la actualización del stock",
+              "Se reintenta más tarde",
+              "Funciona con una advertencia"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`ABORT` undoes everything the statement did, including work done by other triggers it fired, so the item row is not inserted.",
+            "es": "`ABORT` deshace todo lo que hizo la sentencia, incluido el trabajo de otros triggers que disparó, así que la línea del pedido no se inserta."
           }
         }
       ]

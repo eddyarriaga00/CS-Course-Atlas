@@ -252,7 +252,7 @@ const ROUTE_PAGES = [
         route: '/sql',
         filename: 'sql.html',
         title: 'SQL & Databases | CS Course Atlas',
-        description: 'Learn SQL from zero with real SQLite: SELECT, WHERE, GROUP BY, joins, and designing tables with keys and constraints. Run every query in your browser.',
+        description: 'Learn SQL from zero with real SQLite: SELECT, WHERE, GROUP BY, joins, designing tables with keys and constraints, subqueries and recursive CTEs, window functions, NULL logic, upserts and transactions, indexes and query plans, views and triggers, and an analytics project. Run every query in your browser.',
         heading: 'SQL & Databases',
         lead: 'Ask questions of data, then design your own database.',
         moduleCategory: 'sql'

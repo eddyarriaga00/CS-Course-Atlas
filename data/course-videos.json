@@ -3664,6 +3664,166 @@
     }
    }
   },
+  "sql-subqueries-ctes": {
+   "series": {
+    "id": "PLUaB-1hjhk8EBZNL4nx4Otoa5Wb--rEpU",
+    "type": "playlist",
+    "title": "Advanced SQL Tutorials",
+    "channel": "Alex The Analyst"
+   },
+   "topics": {
+    "Scalar and List Subqueries": {
+     "id": "tvBp81WVrCA",
+     "type": "video",
+     "title": "SQL Subquery (Visually Explained) | Complete Guide with Correlated Subquery | #SQL Course 27",
+     "channel": "Data with Baraa"
+    },
+    "Correlated Subqueries and EXISTS": {
+     "id": "nJIEIzF7tDw",
+     "type": "video",
+     "title": "Subquery in SQL | Correlated Subquery + Complete SQL Subqueries Tutorial",
+     "channel": "techTFQ"
+    },
+    "Set Operations": {
+     "id": "LUSPRn2zxSo",
+     "type": "video",
+     "title": "SQL SET Operators (Visually Explained) | UNION, UNION ALL, EXCEPT, INTERSECT | #SQL Course 11",
+     "channel": "Data with Baraa"
+    },
+    "Common Table Expressions": {
+     "id": "5x1uodxEIaM",
+     "type": "video",
+     "title": "SQL CTE (Common Table Expression) Visually Explained | Full Guide WITH Clause | #SQL Course 28",
+     "channel": "Data with Baraa"
+    },
+    "Recursive CTEs": {
+     "id": "7hZYh9qXxe4",
+     "type": "video",
+     "title": "Recursive SQL Queries Tutorial | Learn to write SQL Queries using Recursion",
+     "channel": "techTFQ"
+    }
+   }
+  },
+  "sql-window-functions": {
+   "series": {
+    "id": "PLavw5C92dz9GbmgiW4TWVnxhjMFOIf0Q7",
+    "type": "playlist",
+    "title": "SQL Tutorial - Advance concepts",
+    "channel": "techTFQ"
+   },
+   "topics": {
+    "OVER and PARTITION BY": {
+     "id": "o666k19mZwE",
+     "type": "video",
+     "title": "SQL Window Functions Basics (Visually Explained) | PARTITION BY, ORDER BY, FRAME | #SQL Course 22",
+     "channel": "Data with Baraa"
+    },
+    "ROW_NUMBER, RANK and DENSE_RANK": {
+     "id": "cXhv4kmIzFw",
+     "type": "video",
+     "title": "SQL Ranking Window Functions | ROW_NUMBER, RANK, DENSE_RANK, NTILE | #SQL Course 24",
+     "channel": "Data with Baraa"
+    },
+    "Running Totals and Frames": {
+     "id": "GzRyOsQsugk",
+     "type": "video",
+     "title": "Running & Rolling Total | Moving & Rolling Average |  SQL Key Data Analysis Concepts",
+     "channel": "Data with Baraa"
+    },
+    "LAG and LEAD": {
+     "id": "Jag6Eb2i-bQ",
+     "type": "video",
+     "title": "SQL Value Window Functions | LEAD, LAG, FIRST_VALUE, LAST_VALUE | #SQL Course 25",
+     "channel": "Data with Baraa"
+    },
+    "Top N per Group": {
+     "id": "Ww71knvhQ-s",
+     "type": "video",
+     "title": "SQL Window Function | How to write SQL Query using RANK, DENSE RANK, LEAD/LAG | SQL Queries Tutorial",
+     "channel": "techTFQ"
+    }
+   }
+  },
+  "sql-modifying-data": {
+   "series": {
+    "id": "PLNcg_FV9n7qZY_2eAtUzEUulNjTJREhQe",
+    "type": "playlist",
+    "title": "SQL Ultimate Course",
+    "channel": "Data with Baraa"
+   },
+   "topics": {
+    "NULL and Three-Valued Logic": {
+     "id": "X_cPXHV2NQ4",
+     "type": "video",
+     "title": "SQL NULL Functions | COALESCE, ISNULL, NULLIF, IS (NOT) NULL | #SQL Course 18",
+     "channel": "Data with Baraa"
+    },
+    "INSERT from SELECT and UPDATE with Subqueries": {
+     "id": "ku3vMAP0h0s",
+     "type": "video",
+     "title": "SQL DML Commands (Visually Explained) | INSERT, UPDATE, DELETE | #SQL Course 6",
+     "channel": "Data with Baraa"
+    },
+    "Upserts with ON CONFLICT": {
+     "id": "pBlkfiELg7k",
+     "type": "video",
+     "title": "What is an UPSERT and how to do them in MySQL, Postgres, & CockroachDB",
+     "channel": "CockroachDB"
+    },
+    "Foreign Key Actions": {
+     "id": "vANfY96ccOY",
+     "type": "video",
+     "title": "MySQL: ON DELETE",
+     "channel": "Bro Code"
+    },
+    "Transactions and Savepoints": {
+     "id": "wHUOeXbZCYA",
+     "type": "video",
+     "title": "What is a Database Transaction? Be ACID compliant!",
+     "channel": "Be A Better Dev"
+    }
+   }
+  },
+  "sql-indexes-performance": {
+   "series": {
+    "id": "PLNcg_FV9n7qZY_2eAtUzEUulNjTJREhQe",
+    "type": "playlist",
+    "title": "SQL Ultimate Course",
+    "channel": "Data with Baraa"
+   },
+   "topics": {
+    "How Indexes Work": {
+     "id": "Jemuod4wKWo",
+     "type": "video",
+     "title": "what is a database index?",
+     "channel": "Hussein Nasser"
+    },
+    "Reading Query Plans": {
+     "id": "O7AzUDogXsw",
+     "type": "video",
+     "title": "SQL Execution Plans (Visually Explained) | SQL Hints | #SQL Course 40",
+     "channel": "Data with Baraa"
+    },
+    "Views": {
+     "id": "n17RCiV5xpA",
+     "type": "video",
+     "title": "SQL Views (Visually Explained) | 6 Top Use Cases | #SQL Course 29",
+     "channel": "Data with Baraa"
+    },
+    "Triggers": {
+     "id": "V81Smc6xrBY",
+     "type": "video",
+     "title": "SQL Triggers (Visually Explained) | Audit Logs Use Case | #SQL Course 34",
+     "channel": "Data with Baraa"
+    },
+    "Analytics Project": {
+     "id": "6cJ5Ji8zSDg",
+     "type": "video",
+     "title": "SQL Exploratory Data Analysis (EDA) Project | Full Hands-On Portfolio Project",
+     "channel": "Data with Baraa"
+    }
+   }
+  },
   "hcw-binary": {
    "series": {
     "id": "PLzdnOPI1iJNcsRwJhvksEo1tJqjIqWbN-",

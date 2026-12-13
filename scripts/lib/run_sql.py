@@ -1,6 +1,7 @@
 """Runs a .sql file against a fresh in-memory SQLite database and prints it like a terminal
 session: each SELECT (and each UPDATE/DELETE) is shown after "sqlite> ", followed by its result
-as a table. CREATE and INSERT statements run silently. Used by run_course_examples.js."""
+as a table; transaction statements (BEGIN, COMMIT, ROLLBACK, SAVEPOINT, RELEASE) are shown without
+one. CREATE and INSERT statements run silently. Used by run_course_examples.js."""
 import sqlite3
 import sys
 
@@ -36,13 +37,13 @@ def main():
     had_output = False
     for stmt in statements(source):
         keyword = stmt.lstrip("(").split(None, 1)[0].rstrip(";").upper()
-        shown = keyword in ("SELECT", "WITH", "UPDATE", "DELETE", "EXPLAIN", "BEGIN", "COMMIT", "ROLLBACK")
+        shown = keyword in ("SELECT", "WITH", "UPDATE", "DELETE", "EXPLAIN", "BEGIN", "COMMIT", "ROLLBACK", "SAVEPOINT", "RELEASE")
         if shown:
             # A blank line separates a statement from the result above it.
             if not first and had_output:
                 print()
             first = False
-            had_output = keyword not in ("BEGIN", "COMMIT", "ROLLBACK")
+            had_output = keyword not in ("BEGIN", "COMMIT", "ROLLBACK", "SAVEPOINT", "RELEASE")
             lines = stmt.splitlines()
             print("sqlite> " + lines[0])
             for more in lines[1:]:

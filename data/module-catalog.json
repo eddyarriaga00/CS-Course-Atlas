@@ -114,6 +114,10 @@
   "sql-summarizing",
   "sql-joins",
   "sql-design",
+  "sql-subqueries-ctes",
+  "sql-window-functions",
+  "sql-modifying-data",
+  "sql-indexes-performance",
   "hcw-binary",
   "hcw-data",
   "hcw-hardware",
@@ -421,6 +425,10 @@
   "sql-summarizing": "sql",
   "sql-joins": "sql",
   "sql-design": "sql",
+  "sql-subqueries-ctes": "sql",
+  "sql-window-functions": "sql",
+  "sql-modifying-data": "sql",
+  "sql-indexes-performance": "sql",
   "hcw-binary": "how-computers-work",
   "hcw-data": "how-computers-work",
   "hcw-hardware": "how-computers-work",
@@ -1930,6 +1938,74 @@
    "es": {
     "title": "Diseñar y modificar una base de datos",
     "description": "Construye tu propia base de datos: crea tablas con buenos tipos, inserta, actualiza y borra filas con seguridad, protege los datos con restricciones, divide los datos en tablas bien diseñadas y usa índices y transacciones."
+   }
+  },
+  {
+   "id": "sql-subqueries-ctes",
+   "title": "Subqueries and CTEs",
+   "description": "Answer questions in several steps: subqueries that return a value, a list or a table, correlated subqueries and EXISTS, combining results with UNION, INTERSECT and EXCEPT, readable multi-step queries with WITH, and recursive CTEs that walk hierarchies and generate series.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Scalar and List Subqueries",
+    "Correlated Subqueries and EXISTS",
+    "Set Operations",
+    "Common Table Expressions",
+    "Recursive CTEs"
+   ],
+   "es": {
+    "title": "Subconsultas y CTE",
+    "description": "Responde preguntas en varios pasos: subconsultas que devuelven un valor, una lista o una tabla, subconsultas correlacionadas y EXISTS, combinar resultados con UNION, INTERSECT y EXCEPT, consultas de varios pasos legibles con WITH, y CTE recursivas que recorren jerarquías y generan series."
+   }
+  },
+  {
+   "id": "sql-window-functions",
+   "title": "Window Functions",
+   "description": "Compute across related rows without collapsing them: totals and shares with OVER and PARTITION BY, rankings with ROW_NUMBER, RANK and DENSE_RANK, running totals and moving averages with frames, month-over-month change with LAG and LEAD, and the classic top-N-per-group query.",
+   "difficulty": "intermediate",
+   "topics": [
+    "OVER and PARTITION BY",
+    "ROW_NUMBER, RANK and DENSE_RANK",
+    "Running Totals and Frames",
+    "LAG and LEAD",
+    "Top N per Group"
+   ],
+   "es": {
+    "title": "Funciones de ventana",
+    "description": "Calcula sobre filas relacionadas sin colapsarlas: totales y porcentajes con OVER y PARTITION BY, rankings con ROW_NUMBER, RANK y DENSE_RANK, totales acumulados y promedios móviles con marcos, el cambio mes a mes con LAG y LEAD, y la clásica consulta de los N mejores por grupo."
+   }
+  },
+  {
+   "id": "sql-modifying-data",
+   "title": "Changing Data Safely",
+   "description": "Change many rows with confidence: how NULL really behaves in comparisons and logic, copying and updating rows from other queries, inserting or updating in one step with ON CONFLICT, cascading deletes and updates through foreign keys, and transactions with savepoints that undo exactly what went wrong.",
+   "difficulty": "intermediate",
+   "topics": [
+    "NULL and Three-Valued Logic",
+    "INSERT from SELECT and UPDATE with Subqueries",
+    "Upserts with ON CONFLICT",
+    "Foreign Key Actions",
+    "Transactions and Savepoints"
+   ],
+   "es": {
+    "title": "Modificar datos con seguridad",
+    "description": "Cambia muchas filas con confianza: cómo se comporta realmente NULL en comparaciones y lógica, copiar y actualizar filas a partir de otras consultas, insertar o actualizar en un solo paso con ON CONFLICT, borrados y actualizaciones en cascada a través de llaves foráneas, y transacciones con puntos de guardado que deshacen exactamente lo que salió mal."
+   }
+  },
+  {
+   "id": "sql-indexes-performance",
+   "title": "Indexes, Views and Triggers",
+   "description": "Make a database fast and pleasant to work with: how indexes turn scans into searches, composite and covering indexes, reading EXPLAIN QUERY PLAN and keeping queries index-friendly, saving queries as views, automating rules with triggers, and a complete analytics project that uses everything in the course.",
+   "difficulty": "intermediate",
+   "topics": [
+    "How Indexes Work",
+    "Reading Query Plans",
+    "Views",
+    "Triggers",
+    "Analytics Project"
+   ],
+   "es": {
+    "title": "Índices, vistas y triggers",
+    "description": "Haz que una base de datos sea rápida y cómoda de usar: cómo los índices convierten recorridos en búsquedas, índices compuestos y de cobertura, leer EXPLAIN QUERY PLAN y escribir consultas que aprovechen los índices, guardar consultas como vistas, automatizar reglas con triggers, y un proyecto de análisis completo que usa todo lo del curso."
    }
   },
   {
