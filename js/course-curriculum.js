@@ -1215,6 +1215,30 @@ window.COURSE_CURRICULUM = {
           "mob-shipping"
         ]
       }
+    ],
+    "game-dev": [
+      {
+        "id": "gd-core",
+        "title": {
+          "en": "Core Mechanics",
+          "es": "Mecánicas básicas"
+        },
+        "modules": [
+          "gd-loop",
+          "gd-physics"
+        ]
+      },
+      {
+        "id": "gd-finish",
+        "title": {
+          "en": "From Systems to a Finished Game",
+          "es": "De los sistemas al juego terminado"
+        },
+        "modules": [
+          "gd-systems",
+          "gd-ship"
+        ]
+      }
     ]
   },
   "modules": {
@@ -59326,6 +59350,1393 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Both stores reject a build number that is not higher than the last uploaded one (versionCode on Android, CFBundleVersion on iOS). The marketing version is separate.",
             "es": "Ambas tiendas rechazan un número de compilación que no sea mayor que el último subido (versionCode en Android, CFBundleVersion en iOS). La versión comercial es aparte."
+          }
+        }
+      ]
+    },
+    "gd-loop": {
+      "minutes": 110,
+      "prerequisites": [
+        "js-functions-scope"
+      ],
+      "whyItMatters": {
+        "en": "Every game, from a phone puzzle to a huge 3D world, is the same small machine underneath: some state, a function that advances it by a slice of time, a function that draws it, and a loop that keeps calling both many times per second while reading the player's input. Get that skeleton right and everything else in this course (physics, enemies, particles, menus) plugs into it. Get it wrong and you get games that run faster on better monitors, keys that stick, jumps that change height when the laptop is busy, and bugs you can never reproduce. In this module you build the skeleton by hand on an HTML canvas, without an engine, so you know exactly what an engine like Godot does for you later.",
+        "es": "Cualquier juego, desde un puzle para el teléfono hasta un mundo 3D enorme, es por dentro la misma maquinita: un estado, una función que lo hace avanzar un poquito de tiempo, una función que lo dibuja y un ciclo que llama a ambas muchas veces por segundo mientras lee lo que hace el jugador. Si ese esqueleto está bien, todo lo demás del curso (física, enemigos, partículas, menús) se conecta a él. Si está mal, aparecen juegos que corren más rápido en monitores mejores, teclas que se quedan pegadas, saltos que cambian de altura cuando la laptop está ocupada y errores que nunca logras reproducir. En este módulo construyes el esqueleto a mano sobre un canvas de HTML, sin motor, para que después sepas exactamente qué hace por ti un motor como Godot."
+      },
+      "objectives": {
+        "en": [
+          "Structure a game as state (plain data), update(state, input, dt) and draw(state), and explain why draw must never change the state.",
+          "Write a requestAnimationFrame loop with a fixed timestep, an accumulator, a clamp for long frames and interpolation for smooth drawing.",
+          "Read keyboard and mouse input as a per-tick snapshot of held keys, fresh presses and clicks, mapped from physical keys to game actions.",
+          "Generate pixel-art sprites and sprite sheets in code and pick animation frames from elapsed time so they look the same at any frame rate.",
+          "Organise title, playing, paused and game-over screens as a state machine with explicit transitions."
+        ],
+        "es": [
+          "Estructurar un juego como estado (datos simples), update(state, input, dt) y draw(state), y explicar por qué draw nunca debe cambiar el estado.",
+          "Escribir un ciclo con requestAnimationFrame y paso de tiempo fijo, con acumulador, un límite para los cuadros largos e interpolación para dibujar con suavidad.",
+          "Leer la entrada de teclado y mouse como una instantánea por tick de teclas sostenidas, pulsaciones nuevas y clics, traduciendo teclas físicas a acciones del juego.",
+          "Generar sprites de pixel art y hojas de sprites en código y elegir los cuadros de animación según el tiempo transcurrido, para que se vean igual a cualquier tasa de cuadros.",
+          "Organizar las pantallas de título, juego, pausa y fin del juego como una máquina de estados con transiciones explícitas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Write JavaScript functions, closures, objects and arrays, and handle DOM events (JavaScript in Depth)",
+          "Optional: draw on a canvas and think in pixels and coordinates (Computer Graphics)"
+        ],
+        "es": [
+          "Escribir funciones, closures, objetos y arreglos en JavaScript y manejar eventos del DOM (JavaScript a fondo)",
+          "Opcional: dibujar en un canvas y pensar en píxeles y coordenadas (Gráficos por computadora)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A game is state + update + draw in a loop; keep the state as plain data and you can save it, copy it, replay it and test it.",
+          "Step the simulation by a fixed dt (for example 1/60 s) using an accumulator, so physics and timing do not depend on the monitor or on hiccups.",
+          "Clamp very long frames (a tab in the background, a breakpoint) so the loop does not try to catch up thousands of steps at once.",
+          "Treat input as data: held keys, presses this tick and clicks, read once per update; map e.code to actions and clear held keys on blur.",
+          "Animate by time, not by counting frames, and make every screen of the game an explicit state with known transitions."
+        ],
+        "es": [
+          "Un juego es estado + actualización + dibujo dentro de un ciclo; si guardas el estado como datos simples puedes guardarlo, copiarlo, repetirlo y probarlo.",
+          "Avanza la simulación con un dt fijo (por ejemplo 1/60 s) usando un acumulador, así la física y los tiempos no dependen del monitor ni de los tirones.",
+          "Limita los cuadros muy largos (una pestaña en segundo plano, un punto de interrupción) para que el ciclo no intente ponerse al día con miles de pasos de golpe.",
+          "Trata la entrada como datos: teclas sostenidas, pulsaciones de este tick y clics, leídos una vez por actualización; traduce e.code a acciones y suelta las teclas cuando se pierde el foco.",
+          "Anima según el tiempo, no contando cuadros, y haz que cada pantalla del juego sea un estado explícito con transiciones conocidas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Moving things by a fixed amount per frame (x += 2), which makes the game twice as fast on a 120 Hz screen.",
+          "Using the raw frame time as dt for physics: jump heights and collisions change with the frame rate and the game cannot be replayed.",
+          "Reacting to keydown events directly inside the handler instead of updating an input state, and forgetting that key repeat fires keydown again and again.",
+          "Changing state inside draw(), or scattering if (paused) checks everywhere instead of having a clear pause state."
+        ],
+        "es": [
+          "Mover las cosas una cantidad fija por cuadro (x += 2), con lo que el juego va al doble de velocidad en una pantalla de 120 Hz.",
+          "Usar el tiempo crudo de cada cuadro como dt para la física: la altura de los saltos y las colisiones cambian con la tasa de cuadros y el juego no se puede repetir.",
+          "Reaccionar a keydown directamente dentro del manejador en vez de actualizar un estado de entrada, y olvidar que la repetición de teclas dispara keydown una y otra vez.",
+          "Cambiar el estado dentro de draw(), o regar comprobaciones if (paused) por todos lados en lugar de tener un estado de pausa claro."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in Meteor Dodge, make the ship 25% faster and predict whether the bot survives longer before you run it.",
+          "Core: add a lives counter to Meteor Dodge (3 lives, 1 second of invulnerability after a hit) without touching draw() except for the HUD.",
+          "Core: record the player's input in the live game (tick -> keys) and replay it into a fresh newGame() to check you get the same score.",
+          "Stretch: add interpolation to Meteor Dodge: keep the previous positions and draw at prev + (current - prev) * alpha."
+        ],
+        "es": [
+          "Calentamiento: en Meteor Dodge, haz la nave un 25% más rápida y predice si el bot sobrevive más tiempo antes de ejecutarlo.",
+          "Núcleo: agrega un contador de vidas a Meteor Dodge (3 vidas y 1 segundo de invulnerabilidad después de un golpe) sin tocar draw() salvo para el HUD.",
+          "Núcleo: graba la entrada del jugador en el juego en vivo (tick -> teclas) y repítela en un newGame() nuevo para comprobar que obtienes el mismo puntaje.",
+          "Desafío: agrega interpolación a Meteor Dodge: guarda las posiciones anteriores y dibuja en prev + (actual - prev) * alpha."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Your game moves a ship with x += 3 every animation frame. What happens on a 144 Hz monitor, and how do you fix it?",
+          "With STEP = 1/60 s, a frame took 25 ms. How many updates run, and what is left in the accumulator?",
+          "Why does a dash triggered on keydown fire several times when the player holds Space, and how does a pressed-this-tick set fix it?",
+          "A walk cycle has 4 frames at 8 frames per second. Which frame shows 0.6 s after the walk started?"
+        ],
+        "es": [
+          "Tu juego mueve una nave con x += 3 en cada cuadro de animación. ¿Qué pasa en un monitor de 144 Hz y cómo lo arreglas?",
+          "Con STEP = 1/60 s, un cuadro tardó 25 ms. ¿Cuántas actualizaciones se ejecutan y qué queda en el acumulador?",
+          "¿Por qué un impulso que se activa en keydown se dispara varias veces cuando el jugador mantiene Espacio, y cómo lo arregla un conjunto de pulsaciones de este tick?",
+          "Un ciclo de caminata tiene 4 cuadros a 8 cuadros por segundo. ¿Qué cuadro se ve 0.6 s después de empezar a caminar?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "State, Update and Draw",
+            "es": "Estado, actualización y dibujo"
+          },
+          "definition": {
+            "en": "The three parts of every game program. The state is plain data describing the world (positions, scores, which screen is showing); update(state, input, dt) advances it by a slice of time; draw(state) paints it without changing it. Keeping them apart makes games testable and replayable.",
+            "es": "Las tres partes de todo programa de juego. El estado son datos simples que describen el mundo (posiciones, puntajes, qué pantalla se muestra); update(state, input, dt) lo hace avanzar un poco de tiempo; draw(state) lo pinta sin cambiarlo. Mantenerlas separadas hace que los juegos se puedan probar y repetir."
+          }
+        },
+        {
+          "term": {
+            "en": "The Game Loop and Fixed Timestep",
+            "es": "El ciclo de juego y el paso de tiempo fijo"
+          },
+          "definition": {
+            "en": "The loop that repeatedly reads input, updates and draws, usually driven by requestAnimationFrame. With a fixed timestep the real frame time is added to an accumulator and the simulation advances in equal steps (for example 1/60 s), so it behaves identically at any frame rate.",
+            "es": "El ciclo que lee la entrada, actualiza y dibuja una y otra vez, normalmente impulsado por requestAnimationFrame. Con un paso de tiempo fijo, el tiempo real de cada cuadro se suma a un acumulador y la simulación avanza en pasos iguales (por ejemplo 1/60 s), así que se comporta igual a cualquier tasa de cuadros."
+          }
+        },
+        {
+          "term": {
+            "en": "Handling Input",
+            "es": "Manejo de la entrada"
+          },
+          "definition": {
+            "en": "Turning browser events (keydown, keyup, pointerdown) into an input state the game reads once per tick: which actions are held, which were pressed this tick and where the pointer clicked. Physical keys (e.code) are mapped to actions so controls can be rebound.",
+            "es": "Convertir los eventos del navegador (keydown, keyup, pointerdown) en un estado de entrada que el juego lee una vez por tick: qué acciones están sostenidas, cuáles se pulsaron en este tick y dónde hizo clic el puntero. Las teclas físicas (e.code) se traducen a acciones para poder reasignar los controles."
+          }
+        },
+        {
+          "term": {
+            "en": "Sprites and Animation",
+            "es": "Sprites y animación"
+          },
+          "definition": {
+            "en": "A sprite is a small image of a game object; a sprite sheet packs several frames into one image and drawImage copies one rectangle of it. Animation chooses the frame from elapsed time (frame = floor(t x fps) mod count), and mirroring with a negative scale avoids storing left-facing copies.",
+            "es": "Un sprite es una imagen pequeña de un objeto del juego; una hoja de sprites junta varios cuadros en una sola imagen y drawImage copia un rectángulo de ella. La animación elige el cuadro según el tiempo transcurrido (cuadro = floor(t x fps) mod cantidad), y reflejar con una escala negativa evita guardar copias mirando a la izquierda."
+          }
+        },
+        {
+          "term": {
+            "en": "Game States",
+            "es": "Estados del juego"
+          },
+          "definition": {
+            "en": "The screens or modes a game can be in, such as title, playing, paused and game over, organised as a finite state machine: one current state, its own update and draw, and a table of events that move to another state. Events that mean nothing in the current state are ignored.",
+            "es": "Las pantallas o modos en que puede estar un juego, como título, jugando, pausa y fin del juego, organizados como una máquina de estados finitos: un estado actual, su propia actualización y dibujo, y una tabla de eventos que llevan a otro estado. Los eventos que no significan nada en el estado actual se ignoran."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Game Programming Patterns: Game Loop (Robert Nystrom)",
+            "es": "Game Programming Patterns: Game Loop, de Robert Nystrom (en inglés)"
+          },
+          "url": "https://gameprogrammingpatterns.com/game-loop.html"
+        },
+        {
+          "label": {
+            "en": "Gaffer On Games: Fix Your Timestep!",
+            "es": "Gaffer On Games: Fix Your Timestep! (en inglés)"
+          },
+          "url": "https://gafferongames.com/post/fix_your_timestep/"
+        },
+        {
+          "label": {
+            "en": "MDN: window.requestAnimationFrame()",
+            "es": "MDN: window.requestAnimationFrame()"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame"
+        },
+        {
+          "label": {
+            "en": "MDN: KeyboardEvent.code",
+            "es": "MDN: KeyboardEvent.code"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which split of responsibilities is the healthiest for a game?",
+            "es": "¿Qué reparto de responsabilidades es el más sano para un juego?"
+          },
+          "options": {
+            "en": [
+              "update() changes the state, draw() only reads it",
+              "draw() moves objects so they appear where they are drawn",
+              "Event handlers move objects directly when keys are pressed",
+              "Each object updates and draws itself whenever its timer fires"
+            ],
+            "es": [
+              "update() cambia el estado y draw() solo lo lee",
+              "draw() mueve los objetos para que aparezcan donde se dibujan",
+              "Los manejadores de eventos mueven los objetos directamente al pulsar teclas",
+              "Cada objeto se actualiza y se dibuja solo cuando su temporizador se dispara"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Keeping changes in update() and drawing in draw() means you can run the game headless, draw the same state twice, pause by skipping update, and test the logic without a screen.",
+            "es": "Si los cambios quedan en update() y el dibujo en draw(), puedes ejecutar el juego sin pantalla, dibujar dos veces el mismo estado, pausar saltándote update y probar la lógica sin pantalla."
+          }
+        },
+        {
+          "question": {
+            "en": "A ball moves with x += speed * frameDt using each frame's real duration. What is still wrong?",
+            "es": "Una pelota se mueve con x += speed * frameDt usando la duración real de cada cuadro. ¿Qué sigue estando mal?"
+          },
+          "options": {
+            "en": [
+              "Nothing, that is the correct approach for all game logic",
+              "Accelerating motion and collisions still give different results at different frame rates",
+              "The ball will move at different speeds on different monitors",
+              "requestAnimationFrame does not provide a timestamp"
+            ],
+            "es": [
+              "Nada, es el enfoque correcto para toda la lógica del juego",
+              "El movimiento acelerado y las colisiones siguen dando resultados distintos según la tasa de cuadros",
+              "La pelota se moverá a distintas velocidades en distintos monitores",
+              "requestAnimationFrame no da una marca de tiempo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Constant speed works with a variable dt, but integrating acceleration (gravity, jumps) gives different heights per frame rate, and fast objects tunnel through walls on long frames. A fixed timestep makes every run identical.",
+            "es": "La velocidad constante funciona con un dt variable, pero integrar aceleración (gravedad, saltos) da alturas distintas según la tasa de cuadros, y los objetos rápidos atraviesan paredes en cuadros largos. Un paso fijo hace que todas las ejecuciones sean idénticas."
+          }
+        },
+        {
+          "question": {
+            "en": "Why clamp the frame time (for example to 0.25 s) before adding it to the accumulator?",
+            "es": "¿Por qué limitar el tiempo del cuadro (por ejemplo a 0.25 s) antes de sumarlo al acumulador?"
+          },
+          "options": {
+            "en": [
+              "To make the game run at exactly 4 fps",
+              "So that after a long pause the loop does not run hundreds of catch-up updates in one frame",
+              "Because requestAnimationFrame timestamps are wrong",
+              "To save battery on phones"
+            ],
+            "es": [
+              "Para que el juego corra exactamente a 4 fps",
+              "Para que después de una pausa larga el ciclo no ejecute cientos de actualizaciones de recuperación en un solo cuadro",
+              "Porque las marcas de tiempo de requestAnimationFrame están mal",
+              "Para ahorrar batería en los teléfonos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A tab in the background or a breakpoint can produce a frame of several seconds. Without a clamp the loop tries to simulate all of it at once, freezing the page (the spiral of death); with it the game simply resumes.",
+            "es": "Una pestaña en segundo plano o un punto de interrupción pueden producir un cuadro de varios segundos. Sin límite, el ciclo intenta simular todo de una vez y congela la página (la espiral de la muerte); con el límite el juego simplemente continúa."
+          }
+        },
+        {
+          "question": {
+            "en": "The player holds Space. Which input data should trigger a single jump?",
+            "es": "El jugador mantiene Espacio. ¿Qué dato de entrada debería disparar un solo salto?"
+          },
+          "options": {
+            "en": [
+              "Every keydown event for Space",
+              "Space being in the held set",
+              "Space being in the pressed-this-tick set, filled only when it was not already held",
+              "A keyup event for Space"
+            ],
+            "es": [
+              "Cada evento keydown de Espacio",
+              "Que Espacio esté en el conjunto de teclas sostenidas",
+              "Que Espacio esté en el conjunto de pulsaciones de este tick, que solo se llena si no estaba ya sostenida",
+              "Un evento keyup de Espacio"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Held tells you the key is down now (good for walking); pressed tells you it went down this tick (good for one-off actions). Key repeat sends more keydown events, so it must be filtered.",
+            "es": "Sostenida te dice que la tecla está abajo ahora (útil para caminar); pulsada te dice que bajó en este tick (útil para acciones únicas). La repetición de teclas manda más eventos keydown, así que hay que filtrarla."
+          }
+        },
+        {
+          "question": {
+            "en": "Why map e.code (like KeyW) instead of e.key (like w) for movement keys?",
+            "es": "¿Por qué traducir e.code (como KeyW) en lugar de e.key (como w) para las teclas de movimiento?"
+          },
+          "options": {
+            "en": [
+              "e.code names the physical key, so WASD stays in the same place on AZERTY or Dvorak layouts",
+              "e.key does not work in Chrome",
+              "e.code is faster to compare",
+              "e.key changes when Caps Lock is on but e.code never exists on laptops"
+            ],
+            "es": [
+              "e.code nombra la tecla física, así que WASD queda en el mismo lugar en distribuciones AZERTY o Dvorak",
+              "e.key no funciona en Chrome",
+              "e.code es más rápido de comparar",
+              "e.key cambia con Bloq Mayús y e.code no existe en laptops"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Movement keys are about position under the fingers. On a French keyboard the key in the W position types z, so e.key would break WASD while e.code still says KeyW.",
+            "es": "Las teclas de movimiento dependen de la posición bajo los dedos. En un teclado francés la tecla en la posición de la W escribe z, así que e.key rompería WASD mientras e.code sigue diciendo KeyW."
+          }
+        },
+        {
+          "question": {
+            "en": "An animation uses frame = Math.floor(time * 8) % 4. What happens if the game runs at 120 Hz instead of 60 Hz?",
+            "es": "Una animación usa frame = Math.floor(time * 8) % 4. ¿Qué pasa si el juego corre a 120 Hz en lugar de 60 Hz?"
+          },
+          "options": {
+            "en": [
+              "It plays twice as fast",
+              "It plays at the same speed, each frame is just shown on more ticks",
+              "It plays half as fast",
+              "It skips every other frame"
+            ],
+            "es": [
+              "Se reproduce al doble de velocidad",
+              "Se reproduce a la misma velocidad; cada cuadro simplemente se muestra en más ticks",
+              "Se reproduce a la mitad de velocidad",
+              "Se salta un cuadro de cada dos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The frame depends on elapsed time, not on how many ticks ran. Counting ticks (advance every 8 ticks) would be the version that speeds up on faster screens.",
+            "es": "El cuadro depende del tiempo transcurrido, no de cuántos ticks pasaron. Contar ticks (avanzar cada 8 ticks) sería la versión que se acelera en pantallas más rápidas."
+          }
+        },
+        {
+          "question": {
+            "en": "In the state machine title -> playing -> paused, what should a 'pause' event do while on the title screen?",
+            "es": "En la máquina de estados título -> jugando -> pausa, ¿qué debe hacer un evento 'pause' mientras se está en la pantalla de título?"
+          },
+          "options": {
+            "en": [
+              "Switch to paused anyway",
+              "Throw an error",
+              "Nothing: the event has no transition from title, so it is ignored",
+              "Start the game"
+            ],
+            "es": [
+              "Pasar a pausa de todos modos",
+              "Lanzar un error",
+              "Nada: el evento no tiene transición desde el título, así que se ignora",
+              "Empezar el juego"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A transition table lists only the moves that make sense. Ignoring the rest prevents impossible states such as 'paused' with no game running.",
+            "es": "Una tabla de transiciones solo enumera los movimientos que tienen sentido. Ignorar el resto evita estados imposibles, como 'pausa' sin ningún juego en marcha."
+          }
+        }
+      ]
+    },
+    "gd-physics": {
+      "minutes": 120,
+      "prerequisites": [
+        "gd-loop"
+      ],
+      "whyItMatters": {
+        "en": "Movement is what the player feels most directly. A jump that is a little floaty, a wall the character sometimes sinks into or a camera that jerks around can make a game feel broken even when everything else is good. Underneath, all of it is small, precise code: a few vector operations, gravity added every tick, overlap tests between boxes and circles, a push-out step against the tiles of a level, and a camera offset subtracted when drawing. This module builds each piece by hand and shows the tricks that make platformers feel fair, such as coyote time and jump buffering, so you can tune them with numbers instead of guessing. Math and Physics for Games goes deeper into the math; here the goal is a level that plays well.",
+        "es": "El movimiento es lo que el jugador siente de forma más directa. Un salto un poco flotante, una pared en la que el personaje a veces se hunde o una cámara que da tirones pueden hacer que un juego parezca roto aunque todo lo demás esté bien. Por debajo, todo eso es código pequeño y preciso: unas cuantas operaciones con vectores, gravedad sumada en cada tick, pruebas de superposición entre cajas y círculos, un paso para empujar hacia fuera contra los tiles de un nivel y un desplazamiento de cámara que se resta al dibujar. Este módulo construye cada pieza a mano y muestra los trucos que hacen que los juegos de plataformas se sientan justos, como el tiempo coyote y el búfer de salto, para que los ajustes con números y no a ojo. Matemáticas y física para videojuegos profundiza en las matemáticas; aquí la meta es un nivel que se juegue bien."
+      },
+      "objectives": {
+        "en": [
+          "Use 2D vectors (add, scale, length, normalise, dot product) for position, velocity, acceleration and direction.",
+          "Build a platformer controller with gravity, acceleration and friction, variable jump height, coyote time and a jump buffer.",
+          "Detect overlaps between axis-aligned boxes, circles, and circles and boxes, and recognise and prevent tunnelling.",
+          "Resolve collisions against a tile map by moving and correcting one axis at a time, and know when the body is grounded.",
+          "Implement a camera that follows the player with a dead zone and smoothing, clamps to the world, culls off-screen tiles and adds parallax."
+        ],
+        "es": [
+          "Usar vectores 2D (suma, escala, longitud, normalización, producto punto) para la posición, la velocidad, la aceleración y la dirección.",
+          "Construir un controlador de plataformas con gravedad, aceleración y fricción, altura de salto variable, tiempo coyote y búfer de salto.",
+          "Detectar superposiciones entre cajas alineadas a los ejes, círculos, y círculos con cajas, y reconocer y prevenir el efecto túnel.",
+          "Resolver colisiones contra un mapa de tiles moviendo y corrigiendo un eje a la vez, y saber cuándo el cuerpo está en el suelo.",
+          "Implementar una cámara que sigue al jugador con zona muerta y suavizado, se limita al mundo, descarta los tiles fuera de pantalla y agrega parallax."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Write a fixed-timestep game loop with separate update and draw functions (The Game Loop)",
+          "Use basic algebra and the Pythagorean theorem; vectors from Computer Graphics or Linear Algebra help but are not required"
+        ],
+        "es": [
+          "Escribir un ciclo de juego con paso fijo y funciones separadas de actualización y dibujo (El ciclo de juego)",
+          "Usar álgebra básica y el teorema de Pitágoras; los vectores de Gráficos por computadora o Álgebra lineal ayudan, pero no son obligatorios"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Acceleration changes velocity and velocity changes position, each multiplied by dt; normalise direction vectors so diagonals are not faster.",
+          "Good platformer feel comes from numbers you can tune: jump velocity, gravity, run acceleration, friction, a jump cut on release, coyote time and a jump buffer.",
+          "Boxes overlap when they overlap on both axes; circles when the squared distance is below the squared sum of radii; fast objects need sub-steps or swept tests.",
+          "Against tiles, move on x and resolve, then move on y and resolve: the axis you moved on tells you which way to push back and whether you landed.",
+          "A camera is an offset: screen = world - camera. Follow with a dead zone and exponential smoothing, clamp it to the level and only draw what is visible."
+        ],
+        "es": [
+          "La aceleración cambia la velocidad y la velocidad cambia la posición, cada una multiplicada por dt; normaliza los vectores de dirección para que las diagonales no sean más rápidas.",
+          "La buena sensación en un juego de plataformas viene de números que puedes ajustar: velocidad de salto, gravedad, aceleración al correr, fricción, cortar el salto al soltar, tiempo coyote y búfer de salto.",
+          "Dos cajas se superponen cuando se superponen en ambos ejes; dos círculos cuando la distancia al cuadrado es menor que la suma de radios al cuadrado; los objetos rápidos necesitan subpasos o pruebas de barrido.",
+          "Contra los tiles, mueve en x y resuelve, luego mueve en y y resuelve: el eje en que te moviste dice hacia dónde empujar de vuelta y si aterrizaste.",
+          "Una cámara es un desplazamiento: pantalla = mundo - cámara. Haz que siga al jugador con zona muerta y suavizado exponencial, limítala al nivel y dibuja solo lo visible."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Adding the raw input vector to the position, so diagonal movement is about 41% faster than straight movement.",
+          "Resolving both axes at once against tiles, which makes bodies snag on the seams between floor tiles or get pushed the wrong way at corners.",
+          "Treating touching edges as overlapping (using <= instead of <), so a box resting on the floor counts as stuck inside it.",
+          "Moving the camera by exactly the player's position every frame (jittery) or letting it show past the edges of the level."
+        ],
+        "es": [
+          "Sumar el vector de entrada crudo a la posición, con lo que moverse en diagonal es un 41% más rápido que en línea recta.",
+          "Resolver los dos ejes a la vez contra los tiles, lo que hace que los cuerpos se atoren en las uniones entre tiles del piso o salgan empujados hacia el lado equivocado en las esquinas.",
+          "Considerar que los bordes que se tocan se superponen (usar <= en vez de <), de modo que una caja apoyada en el piso cuenta como atrapada dentro de él.",
+          "Mover la cámara exactamente a la posición del jugador en cada cuadro (con temblores) o dejar que muestre más allá de los bordes del nivel."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in Lantern Run, change JUMP_V to -420 and predict how many coins the scripted runner collects before you run it.",
+          "Core: add a moving platform to the platformer controller example and carry the player with it while grounded on it.",
+          "Core: add a second hazard type to the Lantern Run tile map (water that slows the player to half speed) using tileAt().",
+          "Stretch: replace the bullet sub-steps in the collision example with a swept test of the segment from the old to the new position against the wall."
+        ],
+        "es": [
+          "Calentamiento: en Lantern Run, cambia JUMP_V a -420 y predice cuántas monedas recoge el corredor programado antes de ejecutarlo.",
+          "Núcleo: agrega una plataforma móvil al ejemplo del controlador de plataformas y lleva al jugador con ella mientras está parado encima.",
+          "Núcleo: agrega un segundo tipo de peligro al mapa de tiles de Lantern Run (agua que reduce la velocidad del jugador a la mitad) usando tileAt().",
+          "Desafío: reemplaza los subpasos de la bala del ejemplo de colisiones por una prueba de barrido del segmento entre la posición anterior y la nueva contra la pared."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A ship faces 90 degrees (straight down on a canvas) and thrusts at 120 px/s^2 for 0.5 s from rest, without drag. What is its velocity?",
+          "Why does a platformer cut the upward velocity when the jump button is released early?",
+          "Box A is x 0..10, y 0..10 and box B is x 10..20, y 5..15. Do they overlap with the strict test, and why does that choice matter?",
+          "The view is 320 px wide and the level 768 px. The player is at x = 700. Where is a centred, clamped camera?"
+        ],
+        "es": [
+          "Una nave mira a 90 grados (hacia abajo en un canvas) y acelera a 120 px/s^2 durante 0.5 s desde el reposo, sin resistencia. ¿Cuál es su velocidad?",
+          "¿Por qué un juego de plataformas recorta la velocidad hacia arriba cuando se suelta antes el botón de salto?",
+          "La caja A va de x 0..10, y 0..10 y la caja B de x 10..20, y 5..15. ¿Se superponen con la prueba estricta y por qué importa esa elección?",
+          "La vista mide 320 px de ancho y el nivel 768 px. El jugador está en x = 700. ¿Dónde queda una cámara centrada y limitada?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Vectors and Motion",
+            "es": "Vectores y movimiento"
+          },
+          "definition": {
+            "en": "A 2D vector (x, y) describes a position, a velocity (change of position per second) or an acceleration (change of velocity per second). Games use addition, scaling, length, normalisation (length 1, keeping the direction) and the dot product (how aligned two directions are).",
+            "es": "Un vector 2D (x, y) describe una posición, una velocidad (cambio de posición por segundo) o una aceleración (cambio de velocidad por segundo). Los juegos usan la suma, la escala, la longitud, la normalización (longitud 1 conservando la dirección) y el producto punto (qué tan alineadas están dos direcciones)."
+          }
+        },
+        {
+          "term": {
+            "en": "Gravity, Jumping and Friction",
+            "es": "Gravedad, salto y fricción"
+          },
+          "definition": {
+            "en": "A platformer controller adds gravity to vertical velocity every tick, starts a jump with an upward velocity, accelerates and brakes horizontally, and adds forgiving rules: cutting the jump on release, coyote time (jumping just after leaving a ledge) and a jump buffer (a press just before landing still counts).",
+            "es": "Un controlador de plataformas suma gravedad a la velocidad vertical en cada tick, inicia un salto con una velocidad hacia arriba, acelera y frena en horizontal y agrega reglas indulgentes: cortar el salto al soltar, tiempo coyote (saltar justo después de dejar una cornisa) y búfer de salto (una pulsación justo antes de aterrizar igual cuenta)."
+          }
+        },
+        {
+          "term": {
+            "en": "Collision Detection",
+            "es": "Detección de colisiones"
+          },
+          "definition": {
+            "en": "Testing whether two shapes overlap. Axis-aligned boxes (AABB) overlap when their intervals overlap on both axes; circles when the distance between centres is less than the sum of the radii; a circle and a box by clamping the centre into the box. Fast objects can skip over thin obstacles (tunnelling) unless you sub-step or sweep.",
+            "es": "Comprobar si dos figuras se superponen. Las cajas alineadas a los ejes (AABB) se superponen cuando sus intervalos se superponen en ambos ejes; los círculos cuando la distancia entre centros es menor que la suma de los radios; un círculo y una caja, llevando el centro al punto más cercano de la caja. Los objetos rápidos pueden saltarse obstáculos delgados (efecto túnel) si no usas subpasos o barridos."
+          }
+        },
+        {
+          "term": {
+            "en": "Collision Response and Tile Maps",
+            "es": "Respuesta a colisiones y mapas de tiles"
+          },
+          "definition": {
+            "en": "A tile map stores a level as a grid of tile codes, so the tile under a world position is a division away. Collision response moves a body along one axis, and if it now overlaps a solid tile snaps it back to that tile's edge and stops its velocity on that axis; landing on a tile from above sets the grounded flag.",
+            "es": "Un mapa de tiles guarda un nivel como una cuadrícula de códigos de tile, así que el tile bajo una posición del mundo está a una división de distancia. La respuesta a colisiones mueve un cuerpo por un eje y, si ahora se superpone con un tile sólido, lo devuelve al borde de ese tile y detiene su velocidad en ese eje; caer sobre un tile desde arriba activa la marca de estar en el suelo."
+          }
+        },
+        {
+          "term": {
+            "en": "Cameras and Scrolling",
+            "es": "Cámaras y desplazamiento"
+          },
+          "definition": {
+            "en": "A 2D camera is an offset subtracted from world coordinates when drawing. It usually follows the player with a dead zone and smoothing, is clamped to the level bounds, draws only the visible tiles and moves background layers more slowly (parallax) to suggest depth.",
+            "es": "Una cámara 2D es un desplazamiento que se resta a las coordenadas del mundo al dibujar. Normalmente sigue al jugador con una zona muerta y suavizado, se limita a los bordes del nivel, dibuja solo los tiles visibles y mueve las capas del fondo más despacio (parallax) para sugerir profundidad."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MDN: 2D collision detection",
+            "es": "MDN: Detección de colisiones en 2D (en inglés)"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Games/Techniques/2D_collision_detection"
+        },
+        {
+          "label": {
+            "en": "MDN: Tiles and tilemaps overview",
+            "es": "MDN: Introducción a los tiles y mapas de tiles (en inglés)"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Games/Techniques/Tilemaps"
+        },
+        {
+          "label": {
+            "en": "The Nature of Code: Vectors (Daniel Shiffman)",
+            "es": "The Nature of Code: Vectores, de Daniel Shiffman (en inglés)"
+          },
+          "url": "https://natureofcode.com/vectors/"
+        },
+        {
+          "label": {
+            "en": "Red Blob Games: Introduction to grids",
+            "es": "Red Blob Games: Introducción a las cuadrículas (en inglés)"
+          },
+          "url": "https://www.redblobgames.com/grids/parts/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "The player presses right and down together and the code adds (1, 1) * speed to the position. What is the problem?",
+            "es": "El jugador pulsa derecha y abajo a la vez y el código suma (1, 1) * speed a la posición. ¿Cuál es el problema?"
+          },
+          "options": {
+            "en": [
+              "None, diagonal movement should be faster",
+              "The diagonal speed is about 1.41 times the straight speed; normalise the direction first",
+              "The y axis points up on a canvas",
+              "Vectors cannot be multiplied by a number"
+            ],
+            "es": [
+              "Ninguno, moverse en diagonal debería ser más rápido",
+              "La velocidad diagonal es unas 1.41 veces la velocidad recta; primero hay que normalizar la dirección",
+              "El eje y apunta hacia arriba en un canvas",
+              "Los vectores no se pueden multiplicar por un número"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The length of (1, 1) is the square root of 2. Dividing by the length gives a unit vector, so every direction moves at the same speed.",
+            "es": "La longitud de (1, 1) es la raíz cuadrada de 2. Dividir por la longitud da un vector unitario, así todas las direcciones se mueven a la misma velocidad."
+          }
+        },
+        {
+          "question": {
+            "en": "With jump velocity v and gravity g, what is the ideal jump height?",
+            "es": "Con velocidad de salto v y gravedad g, ¿cuál es la altura ideal del salto?"
+          },
+          "options": {
+            "en": [
+              "v / g",
+              "v^2 / (2g)",
+              "2g / v",
+              "v * g"
+            ],
+            "es": [
+              "v / g",
+              "v^2 / (2g)",
+              "2g / v",
+              "v * g"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "From v^2 = 2gh. With v = 360 and g = 1200 that is 54 px; a fixed-step simulation lands slightly lower (51 px in the example) because it integrates in discrete steps.",
+            "es": "Sale de v^2 = 2gh. Con v = 360 y g = 1200 da 54 px; una simulación con paso fijo queda un poco más abajo (51 px en el ejemplo) porque integra en pasos discretos."
+          }
+        },
+        {
+          "question": {
+            "en": "What is coyote time?",
+            "es": "¿Qué es el tiempo coyote?"
+          },
+          "options": {
+            "en": [
+              "A short window after walking off a ledge in which a jump still works",
+              "A slow-motion effect when the player dies",
+              "The delay before an enemy notices the player",
+              "Extra gravity at the top of a jump"
+            ],
+            "es": [
+              "Una ventana corta después de salir de una cornisa en la que todavía se puede saltar",
+              "Un efecto de cámara lenta cuando el jugador muere",
+              "La demora antes de que un enemigo note al jugador",
+              "Gravedad extra en la parte más alta del salto"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Players press jump a few frames late at the edge of a platform. Remembering that the player was grounded for about 0.1 s makes those jumps work, which feels fair rather than easier.",
+            "es": "Los jugadores pulsan saltar unos cuadros tarde al borde de una plataforma. Recordar que el jugador estaba en el suelo durante unos 0.1 s hace que esos saltos funcionen, y se siente justo, no más fácil."
+          }
+        },
+        {
+          "question": {
+            "en": "Two circles have centres 10 px apart and radii 4 and 5. Do they overlap?",
+            "es": "Dos círculos tienen los centros a 10 px y radios 4 y 5. ¿Se superponen?"
+          },
+          "options": {
+            "en": [
+              "Yes, because 10 < 4 * 5",
+              "No, because 10 is not less than 4 + 5 = 9",
+              "Yes, because the boxes around them overlap",
+              "It depends on the frame rate"
+            ],
+            "es": [
+              "Sí, porque 10 < 4 * 5",
+              "No, porque 10 no es menor que 4 + 5 = 9",
+              "Sí, porque las cajas que los rodean se superponen",
+              "Depende de la tasa de cuadros"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Circles overlap when the distance is less than the sum of the radii. In code, compare dx*dx + dy*dy with (r1 + r2)^2 to avoid a square root: 100 is not less than 81.",
+            "es": "Los círculos se superponen cuando la distancia es menor que la suma de los radios. En código se compara dx*dx + dy*dy con (r1 + r2)^2 para evitar la raíz cuadrada: 100 no es menor que 81."
+          }
+        },
+        {
+          "question": {
+            "en": "A bullet moves 20 px per tick and a wall is 6 px thick. What can happen?",
+            "es": "Una bala se mueve 20 px por tick y una pared mide 6 px de grosor. ¿Qué puede pasar?"
+          },
+          "options": {
+            "en": [
+              "The bullet always hits the wall",
+              "The bullet can be on one side at one tick and past the wall at the next, never overlapping it",
+              "The wall moves",
+              "The game crashes"
+            ],
+            "es": [
+              "La bala siempre choca con la pared",
+              "La bala puede estar de un lado en un tick y pasada la pared en el siguiente, sin superponerse nunca",
+              "La pared se mueve",
+              "El juego se cae"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "This is tunnelling. Fixes are sub-stepping (several smaller moves per tick), a swept test along the movement segment, or keeping speed per tick below the thinnest obstacle.",
+            "es": "Esto es el efecto túnel. Se arregla con subpasos (varios movimientos más pequeños por tick), una prueba de barrido a lo largo del segmento del movimiento, o manteniendo la velocidad por tick por debajo del obstáculo más delgado."
+          }
+        },
+        {
+          "question": {
+            "en": "Why resolve tile collisions one axis at a time?",
+            "es": "¿Por qué resolver las colisiones con tiles un eje a la vez?"
+          },
+          "options": {
+            "en": [
+              "It is faster to compute",
+              "After moving on one axis you know the direction of the hit, so you can push back correctly and keep sliding along the other axis",
+              "Canvas can only draw one axis per frame",
+              "So gravity does not apply while walking"
+            ],
+            "es": [
+              "Es más rápido de calcular",
+              "Después de moverte en un eje sabes la dirección del choque, así que puedes empujar de vuelta correctamente y seguir deslizándote por el otro eje",
+              "El canvas solo puede dibujar un eje por cuadro",
+              "Para que la gravedad no se aplique al caminar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With both axes moved at once, an overlap at a corner is ambiguous and bodies snag on seams. Separating the axes turns each case into a simple 'snap to this edge' rule and sets grounded when the y move hits from above.",
+            "es": "Si se mueven los dos ejes a la vez, una superposición en una esquina es ambigua y los cuerpos se atoran en las uniones. Separar los ejes convierte cada caso en una regla simple de 'pegarse a este borde' y marca el suelo cuando el movimiento en y choca desde arriba."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a camera dead zone do?",
+            "es": "¿Qué hace la zona muerta de una cámara?"
+          },
+          "options": {
+            "en": [
+              "Hides enemies outside the screen",
+              "Lets the player move a little without the camera moving, which avoids constant small scrolling",
+              "Stops the player from leaving the level",
+              "Slows the game down near the edges"
+            ],
+            "es": [
+              "Oculta a los enemigos fuera de la pantalla",
+              "Deja que el jugador se mueva un poco sin que la cámara se mueva, evitando un desplazamiento pequeño y constante",
+              "Impide que el jugador salga del nivel",
+              "Hace más lento el juego cerca de los bordes"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Inside the zone the camera stays put; once the player leaves it the camera follows, usually with smoothing. Clamping to the level is a separate step.",
+            "es": "Dentro de la zona la cámara no se mueve; cuando el jugador sale, la cámara lo sigue, normalmente con suavizado. Limitarla al nivel es un paso aparte."
+          }
+        }
+      ]
+    },
+    "gd-systems": {
+      "minutes": 120,
+      "prerequisites": [
+        "gd-physics"
+      ],
+      "whyItMatters": {
+        "en": "Once something moves and collides, the game still feels empty. What makes players stay is the layer of systems around it: things appearing at the right pace and getting harder over time, a score that rewards skill, lives that forgive one mistake but not ten, progress that is still there tomorrow, and feedback (particles, a little shake, a sound) that makes every action feel like it mattered. These systems also decide how your code grows. With dozens of kinds of objects, a component-based design keeps you from building a tangle of class hierarchies, and seeded randomness keeps every bug reproducible. This module builds each system small and testable, then joins them in one game. Game Design Fundamentals covers why these choices work for players; AI for Games covers smarter enemies.",
+        "es": "Cuando algo ya se mueve y choca, el juego todavía se siente vacío. Lo que hace que los jugadores se queden es la capa de sistemas que lo rodea: cosas que aparecen al ritmo correcto y se ponen más difíciles con el tiempo, un puntaje que premia la habilidad, vidas que perdonan un error pero no diez, un progreso que sigue ahí mañana, y retroalimentación (partículas, una pequeña sacudida, un sonido) que hace que cada acción se sienta importante. Estos sistemas también deciden cómo crece tu código. Con decenas de tipos de objetos, un diseño basado en componentes evita una maraña de jerarquías de clases, y la aleatoriedad con semilla hace que cada error se pueda reproducir. Este módulo construye cada sistema pequeño y comprobable y luego los une en un juego. Fundamentos de diseño de videojuegos explica por qué estas decisiones funcionan para los jugadores; IA para videojuegos trata enemigos más inteligentes."
+      },
+      "objectives": {
+        "en": [
+          "Model game objects as entities with data components and write systems that run over the entities that have the components they need.",
+          "Spawn objects with drift-free timers, a seeded random generator, weighted spawn tables and a difficulty curve driven by one level value.",
+          "Track score with combo multipliers, lives with invulnerability windows and level thresholds, and save versioned progress safely in localStorage.",
+          "Add juice with pooled particles, trauma-based screen shake, hit-stop and easing functions, without allocating in the game loop.",
+          "Synthesise sound effects with oscillators and gain envelopes in the Web Audio API, respecting autoplay rules and rate-limiting repeated sounds."
+        ],
+        "es": [
+          "Modelar los objetos del juego como entidades con componentes de datos y escribir sistemas que recorren las entidades que tienen los componentes que necesitan.",
+          "Generar objetos con temporizadores sin deriva, un generador aleatorio con semilla, tablas de aparición ponderadas y una curva de dificultad controlada por un solo valor de nivel.",
+          "Llevar el puntaje con multiplicadores de combo, las vidas con ventanas de invulnerabilidad y umbrales de nivel, y guardar el progreso con versión de forma segura en localStorage.",
+          "Agregar jugo con partículas desde un pool, sacudida de pantalla basada en trauma, pausa de impacto y funciones de suavizado, sin crear objetos dentro del ciclo de juego.",
+          "Sintetizar efectos de sonido con osciladores y envolventes de ganancia en la Web Audio API, respetando las reglas de reproducción automática y limitando la frecuencia de los sonidos repetidos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Write a fixed-timestep loop with input, movement and collisions (The Game Loop; Movement, Collisions and Physics)",
+          "Use JavaScript Maps, Sets, JSON and try/catch (JavaScript in Depth)"
+        ],
+        "es": [
+          "Escribir un ciclo con paso fijo, entrada, movimiento y colisiones (El ciclo de juego; Movimiento, colisiones y física)",
+          "Usar Map, Set, JSON y try/catch de JavaScript (JavaScript a fondo)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Entities are ids, components are plain data, systems are functions over queries; new behaviour often means adding a component, not a class.",
+          "Repeating timers should subtract their interval, not reset to it, and all gameplay randomness should come from a seeded generator.",
+          "Drive difficulty from one number (level or time) through a table of formulas with floors and caps, so it is easy to read and tune.",
+          "Score, lives and progress are small state machines too; save them as versioned JSON and always guard localStorage with try/catch.",
+          "Juice (particles, shake, hit-stop, easing, sound) is cheap to add and changes how a game feels more than almost anything else; keep it out of the gameplay state."
+        ],
+        "es": [
+          "Las entidades son ids, los componentes son datos simples y los sistemas son funciones sobre consultas; un comportamiento nuevo muchas veces significa agregar un componente, no una clase.",
+          "Los temporizadores que se repiten deben restar su intervalo, no reiniciarse, y toda la aleatoriedad del juego debe venir de un generador con semilla.",
+          "Controla la dificultad con un solo número (nivel o tiempo) mediante una tabla de fórmulas con pisos y topes, para que sea fácil de leer y de ajustar.",
+          "El puntaje, las vidas y el progreso también son pequeñas máquinas de estados; guárdalos como JSON con versión y protege siempre localStorage con try/catch.",
+          "El jugo (partículas, sacudidas, pausa de impacto, suavizado, sonido) es barato de agregar y cambia la sensación del juego más que casi cualquier otra cosa; mantenlo fuera del estado de juego."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "A deep class hierarchy (Enemy > FlyingEnemy > FlyingShootingEnemy) that breaks the first time a design needs a mix nobody planned.",
+          "Calling Math.random() for gameplay, so a bug that happened once can never be reproduced and two players never see the same run.",
+          "Reading localStorage without try/catch or a version number, so a private window, a full disk or an old save format crashes the game at start-up.",
+          "Screen shake or particles driven by Math.random() inside the simulation, or sounds created before the first user gesture (they stay silent)."
+        ],
+        "es": [
+          "Una jerarquía de clases profunda (Enemigo > EnemigoVolador > EnemigoVoladorQueDispara) que se rompe la primera vez que el diseño pide una mezcla que nadie planeó.",
+          "Llamar a Math.random() para la jugabilidad, con lo que un error que ocurrió una vez nunca se puede reproducir y dos jugadores nunca ven la misma partida.",
+          "Leer localStorage sin try/catch ni número de versión, con lo que una ventana privada, un disco lleno o un formato de guardado viejo hacen que el juego falle al arrancar.",
+          "Sacudidas o partículas controladas por Math.random() dentro de la simulación, o sonidos creados antes del primer gesto del usuario (quedan en silencio)."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in Seed Keeper, change the round to 30 seconds and predict how the best score saved after the two runs changes.",
+          "Core: add a 'shield' pickup to Seed Keeper as a new tag plus a component, giving 3 seconds of invulnerability, without touching the movement system.",
+          "Core: in the spawner example, add a 'gold' rock that only appears from level 3 with weight 1, and check the counts per level in the report.",
+          "Stretch: make particles a component in the ECS example (a lifetime plus a velocity) and emit a burst whenever a pickup is collected."
+        ],
+        "es": [
+          "Calentamiento: en Seed Keeper, cambia la ronda a 30 segundos y predice cómo cambia el mejor puntaje guardado después de las dos partidas.",
+          "Núcleo: agrega un objeto 'escudo' a Seed Keeper como una etiqueta nueva más un componente, que dé 3 segundos de invulnerabilidad, sin tocar el sistema de movimiento.",
+          "Núcleo: en el ejemplo de generación, agrega una roca 'dorada' que solo aparezca desde el nivel 3 con peso 1, y revisa los conteos por nivel en el informe.",
+          "Desafío: convierte las partículas en un componente dentro del ejemplo de ECS (un tiempo de vida más una velocidad) y emite una ráfaga cada vez que se recoge un objeto."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Your design adds an enemy that both flies and shoots. How do you add it in an ECS, and how in a class hierarchy?",
+          "A 100 ms timer is driven by 16 ms frames and resets to 100 when it fires. Why does it fire fewer than 10 times per second?",
+          "A player is hit twice within 0.5 seconds while the invulnerability window is 1.5 seconds. How many lives do they lose, and why is that design choice common?",
+          "Why should screen shake use trauma squared rather than trauma directly?"
+        ],
+        "es": [
+          "Tu diseño agrega un enemigo que vuela y dispara a la vez. ¿Cómo lo agregas en un ECS y cómo en una jerarquía de clases?",
+          "Un temporizador de 100 ms recibe cuadros de 16 ms y se reinicia a 100 cuando se dispara. ¿Por qué se dispara menos de 10 veces por segundo?",
+          "Un jugador recibe dos golpes en menos de 0.5 segundos y la ventana de invulnerabilidad es de 1.5 segundos. ¿Cuántas vidas pierde y por qué es común esa decisión de diseño?",
+          "¿Por qué la sacudida de pantalla debe usar el trauma al cuadrado en lugar del trauma directamente?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Entities and Components",
+            "es": "Entidades y componentes"
+          },
+          "definition": {
+            "en": "An architecture where game objects are plain ids (entities), their data lives in components (position, velocity, health, sprite) stored per kind, and behaviour lives in systems that process every entity having a given set of components. It favours composition over inheritance and is known as ECS.",
+            "es": "Una arquitectura en la que los objetos del juego son simples ids (entidades), sus datos viven en componentes (posición, velocidad, salud, sprite) guardados por tipo, y el comportamiento vive en sistemas que procesan cada entidad que tiene cierto conjunto de componentes. Prefiere la composición a la herencia y se conoce como ECS."
+          }
+        },
+        {
+          "term": {
+            "en": "Spawning, Timers and Difficulty",
+            "es": "Aparición, temporizadores y dificultad"
+          },
+          "definition": {
+            "en": "Spawners create objects over time from timers (which subtract their interval to avoid drift), a seeded pseudo-random generator so runs are reproducible, weighted tables that choose what appears, and a difficulty curve: formulas from a level or time value to intervals, speeds and weights, with floors and caps.",
+            "es": "Los generadores crean objetos con el tiempo a partir de temporizadores (que restan su intervalo para evitar la deriva), un generador pseudoaleatorio con semilla para que las partidas se puedan reproducir, tablas ponderadas que eligen qué aparece y una curva de dificultad: fórmulas que van de un valor de nivel o tiempo a intervalos, velocidades y pesos, con pisos y topes."
+          }
+        },
+        {
+          "term": {
+            "en": "Score, Lives, Levels and Saving",
+            "es": "Puntaje, vidas, niveles y guardado"
+          },
+          "definition": {
+            "en": "The meta-state of a game: score (often with combo multipliers), lives with a short invulnerability window after each hit, level thresholds, and progress saved between sessions, typically as versioned JSON in localStorage, read and written inside try/catch and migrated when the format changes.",
+            "es": "El metaestado de un juego: el puntaje (muchas veces con multiplicadores de combo), las vidas con una ventana corta de invulnerabilidad después de cada golpe, los umbrales de nivel y el progreso guardado entre sesiones, normalmente como JSON con versión en localStorage, leído y escrito dentro de try/catch y migrado cuando cambia el formato."
+          }
+        },
+        {
+          "term": {
+            "en": "Particles and Juice",
+            "es": "Partículas y jugo"
+          },
+          "definition": {
+            "en": "Juice is extra feedback that makes actions feel satisfying without changing the rules: particle bursts (best drawn from a preallocated pool), screen shake scaled by trauma squared, a few frames of hit-stop on big impacts, and easing functions that make motion start or settle smoothly or overshoot.",
+            "es": "El jugo es retroalimentación extra que hace satisfactorias las acciones sin cambiar las reglas: ráfagas de partículas (mejor sacadas de un pool reservado de antemano), sacudida de pantalla proporcional al trauma al cuadrado, unos cuadros de pausa en los impactos fuertes y funciones de suavizado que hacen que el movimiento arranque o se asiente con suavidad o se pase un poco."
+          }
+        },
+        {
+          "term": {
+            "en": "Sound with WebAudio",
+            "es": "Sonido con WebAudio"
+          },
+          "definition": {
+            "en": "The Web Audio API builds sound from a graph of nodes. A game sound effect can be an OscillatorNode (square, sawtooth, triangle or sine wave) with a frequency ramp, through a GainNode with an attack and decay envelope, to the destination. The AudioContext must be created or resumed after a user gesture.",
+            "es": "La Web Audio API construye el sonido a partir de un grafo de nodos. Un efecto de sonido de un juego puede ser un OscillatorNode (onda cuadrada, de sierra, triangular o senoidal) con una rampa de frecuencia, pasando por un GainNode con una envolvente de ataque y caída, hasta el destino. El AudioContext debe crearse o reanudarse después de un gesto del usuario."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Game Programming Patterns: Component (Robert Nystrom)",
+            "es": "Game Programming Patterns: Component, de Robert Nystrom (en inglés)"
+          },
+          "url": "https://gameprogrammingpatterns.com/component.html"
+        },
+        {
+          "label": {
+            "en": "Game Programming Patterns: Object Pool",
+            "es": "Game Programming Patterns: Object Pool (en inglés)"
+          },
+          "url": "https://gameprogrammingpatterns.com/object-pool.html"
+        },
+        {
+          "label": {
+            "en": "MDN: Web Audio API",
+            "es": "MDN: Web Audio API"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API"
+        },
+        {
+          "label": {
+            "en": "MDN: Window.localStorage",
+            "es": "MDN: Window.localStorage"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In an ECS, what does a system usually do?",
+            "es": "En un ECS, ¿qué hace normalmente un sistema?"
+          },
+          "options": {
+            "en": [
+              "Stores the data of one entity",
+              "Runs logic over every entity that has a particular set of components",
+              "Draws the menu",
+              "Assigns ids to new entities"
+            ],
+            "es": [
+              "Guarda los datos de una entidad",
+              "Ejecuta lógica sobre cada entidad que tiene cierto conjunto de componentes",
+              "Dibuja el menú",
+              "Asigna ids a las entidades nuevas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Components hold data and systems hold behaviour: a movement system updates every entity with position and velocity, whatever else it is. Entities are just ids that tie components together.",
+            "es": "Los componentes guardan datos y los sistemas el comportamiento: un sistema de movimiento actualiza cada entidad con posición y velocidad, sea lo que sea. Las entidades son solo ids que unen componentes."
+          }
+        },
+        {
+          "question": {
+            "en": "Why seed the random generator used for spawning?",
+            "es": "¿Por qué usar semilla en el generador aleatorio de las apariciones?"
+          },
+          "options": {
+            "en": [
+              "Seeded generators are more random",
+              "The same seed reproduces the same run, which makes bugs, replays, daily challenges and tests possible",
+              "Math.random() is not allowed in games",
+              "It makes the game faster"
+            ],
+            "es": [
+              "Los generadores con semilla son más aleatorios",
+              "La misma semilla reproduce la misma partida, lo que hace posibles la depuración, las repeticiones, los desafíos diarios y las pruebas",
+              "Math.random() no está permitido en los juegos",
+              "Hace que el juego sea más rápido"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A seeded LCG gives a fixed sequence for each seed. Log the seed with a bug report and you can replay the exact run; give everyone the same seed and they all get the same daily level.",
+            "es": "Un LCG con semilla da una secuencia fija para cada semilla. Guarda la semilla junto al reporte de un error y puedes repetir la partida exacta; da a todos la misma semilla y todos juegan el mismo nivel del día."
+          }
+        },
+        {
+          "question": {
+            "en": "A spawn interval is max(0.3, 1.2 * 0.85^level). What is the role of max(0.3, ...)?",
+            "es": "Un intervalo de aparición es max(0.3, 1.2 * 0.85^nivel). ¿Qué papel cumple max(0.3, ...)?"
+          },
+          "options": {
+            "en": [
+              "It makes the first level harder",
+              "It sets a floor so that at high levels spawns never come faster than every 0.3 s",
+              "It converts seconds to milliseconds",
+              "It adds randomness"
+            ],
+            "es": [
+              "Hace más difícil el primer nivel",
+              "Pone un piso para que en niveles altos las apariciones nunca lleguen más rápido que cada 0.3 s",
+              "Convierte segundos en milisegundos",
+              "Agrega aleatoriedad"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Exponential curves keep shrinking forever. A floor (and caps on speeds) keeps the late game hard but possible instead of an impossible flood.",
+            "es": "Las curvas exponenciales siguen achicándose para siempre. Un piso (y topes en las velocidades) mantiene el final del juego difícil pero posible, en lugar de una avalancha imposible."
+          }
+        },
+        {
+          "question": {
+            "en": "What should a game do when localStorage.getItem throws or returns broken JSON?",
+            "es": "¿Qué debe hacer un juego cuando localStorage.getItem lanza un error o devuelve JSON roto?"
+          },
+          "options": {
+            "en": [
+              "Show an error and stop",
+              "Catch it and start from default progress, so the game is still playable",
+              "Retry in a loop until it works",
+              "Delete all site data"
+            ],
+            "es": [
+              "Mostrar un error y detenerse",
+              "Atraparlo y empezar con el progreso por defecto, para que el juego siga siendo jugable",
+              "Reintentar en un ciclo hasta que funcione",
+              "Borrar todos los datos del sitio"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Storage can be blocked (private windows, settings) or full, and saves can be corrupted or from an older version. Wrap access in try/catch, fall back to defaults and migrate old versions.",
+            "es": "El almacenamiento puede estar bloqueado (ventanas privadas, configuración) o lleno, y los datos guardados pueden estar dañados o venir de una versión vieja. Envuelve el acceso en try/catch, usa valores por defecto y migra las versiones viejas."
+          }
+        },
+        {
+          "question": {
+            "en": "Why reuse particles from a pool instead of creating new objects for each burst?",
+            "es": "¿Por qué reutilizar partículas de un pool en lugar de crear objetos nuevos en cada ráfaga?"
+          },
+          "options": {
+            "en": [
+              "Pooled particles look nicer",
+              "Creating and discarding many objects every frame makes the garbage collector pause the game at random moments",
+              "Canvas can only draw 64 particles",
+              "Pools make particles move faster"
+            ],
+            "es": [
+              "Las partículas del pool se ven mejor",
+              "Crear y descartar muchos objetos en cada cuadro hace que el recolector de basura pause el juego en momentos al azar",
+              "El canvas solo puede dibujar 64 partículas",
+              "Los pools hacen que las partículas se muevan más rápido"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Allocation itself is cheap, but garbage collection pauses can cause visible stutters. A fixed pool also caps the cost: when it is full, extra particles are simply dropped.",
+            "es": "Crear objetos en sí es barato, pero las pausas del recolector de basura pueden causar tirones visibles. Un pool fijo además pone un tope al costo: cuando está lleno, las partículas extra simplemente se descartan."
+          }
+        },
+        {
+          "question": {
+            "en": "Your game tries to play a sound as soon as the page loads, but nothing is heard. Why?",
+            "es": "Tu juego intenta reproducir un sonido apenas carga la página, pero no se oye nada. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "Oscillators need an audio file",
+              "Browsers keep the AudioContext suspended until the user clicks, taps or presses a key",
+              "WebAudio only works on phones",
+              "The gain must be greater than 1"
+            ],
+            "es": [
+              "Los osciladores necesitan un archivo de audio",
+              "Los navegadores mantienen suspendido el AudioContext hasta que el usuario hace clic, toca o pulsa una tecla",
+              "WebAudio solo funciona en teléfonos",
+              "La ganancia debe ser mayor que 1"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Autoplay policies block sound without a user gesture. Create (or resume) the AudioContext in the first click or keydown handler, which a 'click to start' title screen gives you for free.",
+            "es": "Las políticas de reproducción automática bloquean el sonido sin un gesto del usuario. Crea (o reanuda) el AudioContext en el primer manejador de clic o de tecla, algo que una pantalla de título con 'haz clic para empezar' te da gratis."
+          }
+        }
+      ]
+    },
+    "gd-ship": {
+      "minutes": 130,
+      "prerequisites": [
+        "gd-systems"
+      ],
+      "whyItMatters": {
+        "en": "Most game projects are never finished. Not because the programming is too hard, but because the idea was too big, the game was never fun at its core, the difficulty was guessed, or the last 10% (menus, pause, a game-over screen, a build that loads on someone else's computer) never got done. This module is about finishing. You decide what the player does every 20 seconds and protect that, cut everything else to fit a real time budget, give enemies readable behaviour, wrap the game in a HUD and menus, use numbers and simulated players to find difficulty spikes, then polish, optimise and upload it. The main example is a complete small game built only from the pieces of this course. Game Design Fundamentals goes deeper on design and playtesting, Building Games with Godot shows how an engine handles the same jobs, and AI for Games and Multiplayer Game Networking take enemies and online play much further.",
+        "es": "La mayoría de los proyectos de juegos nunca se terminan. No porque la programación sea demasiado difícil, sino porque la idea era demasiado grande, el juego nunca fue divertido en su núcleo, la dificultad se adivinó, o el último 10% (menús, pausa, una pantalla de fin del juego, una versión que cargue en la computadora de otra persona) nunca se hizo. Este módulo trata de terminar. Decides qué hace el jugador cada 20 segundos y lo proteges, recortas todo lo demás para que quepa en un presupuesto de tiempo real, das a los enemigos un comportamiento legible, envuelves el juego en un HUD y menús, usas números y jugadores simulados para encontrar picos de dificultad, y luego lo pules, lo optimizas y lo subes. El ejemplo principal es un juego pequeño y completo hecho solo con las piezas de este curso. Fundamentos de diseño de videojuegos profundiza en el diseño y las pruebas con jugadores, Crear videojuegos con Godot muestra cómo un motor resuelve las mismas tareas, e IA para videojuegos y Redes para juegos multijugador llevan a los enemigos y el juego en línea mucho más lejos."
+      },
+      "objectives": {
+        "en": [
+          "Describe a game's core loop, model its risk and reward with numbers, and cut a feature list to fit a time budget with a safety buffer.",
+          "Write enemy behaviour as a finite state machine with timers, line of sight and readable telegraphing.",
+          "Build keyboard- and mouse-driven menus with wrapping and disabled items, and HUD layouts anchored to the edges of any screen size.",
+          "Put difficulty in tables, simulate players of different skill against them, find difficulty spikes and tune them away.",
+          "Polish and optimise a web game (spatial grids, object pools, high-DPI canvases, pausing when hidden) and package it for itch.io or GitHub Pages."
+        ],
+        "es": [
+          "Describir el ciclo principal de un juego, modelar su riesgo y recompensa con números, y recortar una lista de funciones para que quepa en un presupuesto de tiempo con un margen de seguridad.",
+          "Escribir el comportamiento de los enemigos como una máquina de estados finitos con temporizadores, línea de visión y avisos legibles.",
+          "Construir menús manejados con teclado y mouse, que den la vuelta y salten opciones desactivadas, y diseños de HUD anclados a los bordes de cualquier tamaño de pantalla.",
+          "Poner la dificultad en tablas, simular jugadores de distinta habilidad contra ellas, encontrar picos de dificultad y ajustarlos.",
+          "Pulir y optimizar un juego web (cuadrículas espaciales, pools de objetos, canvas para pantallas de alta densidad, pausa cuando la página se oculta) y empaquetarlo para itch.io o GitHub Pages."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Build a game loop, movement, collisions and game systems (the first three modules of this course)",
+          "Comfort with JavaScript objects, arrays and switch statements (JavaScript in Depth)"
+        ],
+        "es": [
+          "Construir un ciclo de juego, movimiento, colisiones y sistemas de juego (los tres primeros módulos de este curso)",
+          "Soltura con objetos, arreglos y sentencias switch de JavaScript (JavaScript a fondo)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Find the core loop (what the player does every 10 to 30 seconds), make it fun first, and scope everything else around it with a buffer for the unknown.",
+          "Enemy brains are small state machines; telegraph state changes (an alert pause, a colour, a sound) so players can read and outplay them.",
+          "Menus and HUDs are game code too: wrap focus, skip disabled items, support keys and pointer, and anchor elements to screen edges.",
+          "Keep balance numbers in tables, measure them with simulated or real players, and smooth out drops in pass rate between levels.",
+          "Finish the last 10%: pause on blur, a crisp canvas, no garbage in the hot loop, relative paths and an index.html at the root of the upload."
+        ],
+        "es": [
+          "Encuentra el ciclo principal (lo que el jugador hace cada 10 a 30 segundos), haz que sea divertido primero, y planea todo lo demás alrededor con un margen para lo imprevisto.",
+          "El cerebro de los enemigos son pequeñas máquinas de estados; avisa los cambios de estado (una pausa de alerta, un color, un sonido) para que los jugadores puedan leerlos y superarlos.",
+          "Los menús y el HUD también son código del juego: el foco da la vuelta, se saltan las opciones desactivadas, se aceptan teclas y puntero, y los elementos se anclan a los bordes de la pantalla.",
+          "Guarda los números de balance en tablas, mídelos con jugadores simulados o reales y suaviza las caídas de la tasa de éxito entre niveles.",
+          "Termina el último 10%: pausa al perder el foco, un canvas nítido, nada de basura en el ciclo principal, rutas relativas y un index.html en la raíz de lo que subes."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Starting with the biggest feature (an editor, online play, a story) before the core loop is fun, so the project runs out of time with nothing playable.",
+          "Enemies that switch from idle to attacking in a single frame with no warning, which feels unfair even when the numbers are generous.",
+          "Balancing only by playing it yourself: the developer is the most skilled player the game will ever have.",
+          "Absolute paths like /sprites.png, a game that keeps running in a background tab, or a blurry canvas on phones and high-DPI laptops."
+        ],
+        "es": [
+          "Empezar por la función más grande (un editor, juego en línea, una historia) antes de que el ciclo principal sea divertido, con lo que el proyecto se queda sin tiempo y sin nada jugable.",
+          "Enemigos que pasan de quietos a atacar en un solo cuadro sin aviso, algo que se siente injusto aunque los números sean generosos.",
+          "Balancear solo jugándolo tú: quien desarrolla es el jugador más hábil que el juego va a tener jamás.",
+          "Rutas absolutas como /sprites.png, un juego que sigue corriendo en una pestaña en segundo plano, o un canvas borroso en teléfonos y laptops de alta densidad."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in Glowfly, change CARRY_MAX to 5 and predict whether the scripted bot does better or worse on normal before you run it.",
+          "Core: add a fourth level to Glowfly's LEVELS table and check with the bot that the jump in difficulty from level 3 is not a spike.",
+          "Core: give the guard in the state-machine example a 'search' state that walks to the last seen position and looks around for 2 seconds before returning.",
+          "Stretch: publish one of your games: put index.html and its files in a folder with relative paths, zip it for itch.io or push it to a GitHub Pages repository, and test it from a phone."
+        ],
+        "es": [
+          "Calentamiento: en Glowfly, cambia CARRY_MAX a 5 y predice si al bot programado le va mejor o peor en normal antes de ejecutarlo.",
+          "Núcleo: agrega un cuarto nivel a la tabla LEVELS de Glowfly y comprueba con el bot que el salto de dificultad desde el nivel 3 no sea un pico.",
+          "Núcleo: dale al guardia del ejemplo de la máquina de estados un estado 'buscar' que camine a la última posición vista y mire alrededor 2 segundos antes de volver.",
+          "Desafío: publica uno de tus juegos: pon index.html y sus archivos en una carpeta con rutas relativas, comprime la carpeta para itch.io o súbela a un repositorio de GitHub Pages, y pruébalo desde un teléfono."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Your feature list needs 28 hours and you have 30. Why is that plan still risky, and what would you do?",
+          "Why does the guard pause in an 'alert' state before chasing, instead of chasing the moment it sees the player?",
+          "A menu has the items Play, Options, Online (disabled), Quit. The focus is on Quit and the player presses Down. Where does it go?",
+          "Simulated new players pass level 3 85% of the time and level 4 only 20%. What does that suggest, and what could you change?"
+        ],
+        "es": [
+          "Tu lista de funciones necesita 28 horas y tienes 30. ¿Por qué ese plan sigue siendo arriesgado y qué harías?",
+          "¿Por qué el guardia se detiene en un estado de 'alerta' antes de perseguir, en lugar de perseguir apenas ve al jugador?",
+          "Un menú tiene las opciones Jugar, Opciones, En línea (desactivada) y Salir. El foco está en Salir y el jugador pulsa Abajo. ¿A dónde va?",
+          "Los jugadores nuevos simulados superan el nivel 3 el 85% de las veces y el nivel 4 solo el 20%. ¿Qué sugiere eso y qué podrías cambiar?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Core Loop and Scope",
+            "es": "Ciclo principal y alcance"
+          },
+          "definition": {
+            "en": "The core loop is the short cycle of actions the player repeats all game (for example explore, collect, return, upgrade); it must be fun on its own. Scope is how much you plan to build: list features with estimates and priorities (must, should, could, won't) and keep a buffer, cutting from the bottom.",
+            "es": "El ciclo principal es la secuencia corta de acciones que el jugador repite todo el juego (por ejemplo explorar, recoger, volver, mejorar); tiene que ser divertida por sí sola. El alcance es cuánto planeas construir: enumera las funciones con estimaciones y prioridades (imprescindible, deseable, opcional, descartada) y guarda un margen, recortando desde abajo."
+          }
+        },
+        {
+          "term": {
+            "en": "Enemy State Machines",
+            "es": "Máquinas de estados de enemigos"
+          },
+          "definition": {
+            "en": "A finite state machine controls an enemy with one current state (patrol, alert, chase, attack, return) and rules for leaving it, based on distance, line of sight and timers. Each state only has to handle its own behaviour, and transitions can be telegraphed to the player.",
+            "es": "Una máquina de estados finitos controla a un enemigo con un estado actual (patrullar, alerta, perseguir, atacar, volver) y reglas para salir de él según la distancia, la línea de visión y temporizadores. Cada estado solo se ocupa de su propio comportamiento, y las transiciones se pueden avisar al jugador."
+          }
+        },
+        {
+          "term": {
+            "en": "HUD and Menus",
+            "es": "HUD y menús"
+          },
+          "definition": {
+            "en": "The HUD (heads-up display) shows score, lives, timers and bars over the game, anchored to the screen edges; menus let the player start, configure and leave. In a canvas game both are drawn by hand, with keyboard focus that wraps and skips disabled items, pointer hit-testing and formatted numbers.",
+            "es": "El HUD (visualización frontal) muestra el puntaje, las vidas, los temporizadores y las barras encima del juego, anclados a los bordes de la pantalla; los menús permiten empezar, configurar y salir. En un juego con canvas ambos se dibujan a mano, con un foco de teclado que da la vuelta y salta las opciones desactivadas, detección de clics con el puntero y números con formato."
+          }
+        },
+        {
+          "term": {
+            "en": "Playtesting and Balancing",
+            "es": "Pruebas con jugadores y balance"
+          },
+          "definition": {
+            "en": "Playtesting is watching real people play to find confusion, frustration and boredom. Balancing tunes the numbers (speeds, windows, counts, rewards) kept in difficulty tables, often helped by telemetry and by simulated players of different skill that reveal difficulty spikes before release.",
+            "es": "Las pruebas con jugadores consisten en ver jugar a personas reales para encontrar confusión, frustración y aburrimiento. El balance ajusta los números (velocidades, ventanas, cantidades, recompensas) guardados en tablas de dificultad, muchas veces con ayuda de telemetría y de jugadores simulados de distinta habilidad que revelan picos de dificultad antes del lanzamiento."
+          }
+        },
+        {
+          "term": {
+            "en": "Polish, Performance and Publishing",
+            "es": "Pulido, rendimiento y publicación"
+          },
+          "definition": {
+            "en": "The last stretch of a game: polish (feedback, transitions, pause on blur), performance (spatial partitioning instead of all-pairs checks, object pools, staying within the 16.7 ms frame budget, high-DPI canvases) and publishing a web build with an index.html at the root and relative paths on itch.io or GitHub Pages.",
+            "es": "El último tramo de un juego: pulido (retroalimentación, transiciones, pausa al perder el foco), rendimiento (particionado espacial en lugar de revisar todos los pares, pools de objetos, mantenerse dentro del presupuesto de 16.7 ms por cuadro, canvas para alta densidad) y publicación de una versión web con un index.html en la raíz y rutas relativas en itch.io o GitHub Pages."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Game Programming Patterns: State (Robert Nystrom)",
+            "es": "Game Programming Patterns: State, de Robert Nystrom (en inglés)"
+          },
+          "url": "https://gameprogrammingpatterns.com/state.html"
+        },
+        {
+          "label": {
+            "en": "itch.io: Uploading HTML5 games",
+            "es": "itch.io: Cómo subir juegos HTML5 (en inglés)"
+          },
+          "url": "https://itch.io/docs/creators/html5"
+        },
+        {
+          "label": {
+            "en": "GitHub Docs: Creating a GitHub Pages site",
+            "es": "GitHub Docs: Crear un sitio de GitHub Pages"
+          },
+          "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site"
+        },
+        {
+          "label": {
+            "en": "MDN: Optimizing canvas",
+            "es": "MDN: Optimizar el canvas (en inglés)"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What should you build first in a small game project?",
+            "es": "¿Qué deberías construir primero en un proyecto de juego pequeño?"
+          },
+          "options": {
+            "en": [
+              "The title screen and menus",
+              "The core loop in its simplest playable form",
+              "A level editor so levels are faster to make later",
+              "The save system"
+            ],
+            "es": [
+              "La pantalla de título y los menús",
+              "El ciclo principal en su forma jugable más simple",
+              "Un editor de niveles para que después sea más rápido hacerlos",
+              "El sistema de guardado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If the core loop is not fun with grey boxes, menus and art will not save it. Build it first, play it, then add the shell around it.",
+            "es": "Si el ciclo principal no es divertido con cajas grises, los menús y el arte no lo van a salvar. Constrúyelo primero, juégalo y después agrega la envoltura."
+          }
+        },
+        {
+          "question": {
+            "en": "A guard in 'chase' loses sight of the player. What does a good state machine usually do?",
+            "es": "Un guardia en 'persecución' pierde de vista al jugador. ¿Qué hace normalmente una buena máquina de estados?"
+          },
+          "options": {
+            "en": [
+              "Teleports back to its post",
+              "Keeps chasing the player's exact current position through walls",
+              "Goes to the last seen position and, after a timeout, returns to patrol",
+              "Stops forever"
+            ],
+            "es": [
+              "Se teletransporta a su puesto",
+              "Sigue persiguiendo la posición exacta del jugador a través de las paredes",
+              "Va a la última posición vista y, después de un tiempo, vuelve a patrullar",
+              "Se detiene para siempre"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Chasing the last seen position makes hiding meaningful, and the timeout plus a 'return' state brings the enemy back without cheating.",
+            "es": "Perseguir la última posición vista hace que esconderse tenga sentido, y el tiempo límite más un estado de 'volver' devuelven al enemigo sin hacer trampa."
+          }
+        },
+        {
+          "question": {
+            "en": "Why add an 'alert' state with a short pause between 'patrol' and 'chase'?",
+            "es": "¿Por qué agregar un estado de 'alerta' con una pausa corta entre 'patrullar' y 'perseguir'?"
+          },
+          "options": {
+            "en": [
+              "To save CPU",
+              "To telegraph the change so the player can read it and react",
+              "Because state machines need at least four states",
+              "To make the enemy faster"
+            ],
+            "es": [
+              "Para ahorrar CPU",
+              "Para avisar del cambio y que el jugador pueda leerlo y reaccionar",
+              "Porque las máquinas de estados necesitan al menos cuatro estados",
+              "Para que el enemigo sea más rápido"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Readable enemies feel fair. The '!' and the pause are information for the player, and the second check after the pause also filters out false alarms.",
+            "es": "Los enemigos legibles se sienten justos. El '!' y la pausa son información para el jugador, y la segunda comprobación después de la pausa también descarta falsas alarmas."
+          }
+        },
+        {
+          "question": {
+            "en": "Where should a score counter go so it works on both 320x180 and 640x360 canvases?",
+            "es": "¿Dónde debe ir un contador de puntaje para que funcione tanto en canvas de 320x180 como de 640x360?"
+          },
+          "options": {
+            "en": [
+              "At a fixed position such as (300, 20)",
+              "Anchored to an edge: x = width - margin, right-aligned, with the margin scaled to the screen",
+              "In the centre of the screen",
+              "Outside the canvas"
+            ],
+            "es": [
+              "En una posición fija como (300, 20)",
+              "Anclado a un borde: x = ancho - margen, alineado a la derecha, con el margen proporcional a la pantalla",
+              "En el centro de la pantalla",
+              "Fuera del canvas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Fixed coordinates break when the size changes. Anchoring to the right edge with right-aligned text keeps it in the corner however wide the score or the screen is.",
+            "es": "Las coordenadas fijas fallan cuando cambia el tamaño. Anclarlo al borde derecho con el texto alineado a la derecha lo mantiene en la esquina sin importar el ancho del puntaje o de la pantalla."
+          }
+        },
+        {
+          "question": {
+            "en": "Why simulate players of different skill against the difficulty table?",
+            "es": "¿Por qué simular jugadores de distinta habilidad contra la tabla de dificultad?"
+          },
+          "options": {
+            "en": [
+              "To replace playtesting with real people entirely",
+              "To quickly see how pass rates change from level to level and spot spikes before real playtests",
+              "Because the simulation is always more accurate than real players",
+              "To generate the level art"
+            ],
+            "es": [
+              "Para reemplazar por completo las pruebas con personas reales",
+              "Para ver rápido cómo cambian las tasas de éxito de un nivel a otro y detectar picos antes de las pruebas reales",
+              "Porque la simulación siempre es más precisa que los jugadores reales",
+              "Para generar el arte de los niveles"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A model is cheap and fast, so you can try many tables. It cannot tell you whether the game is fun or confusing, which is what real playtests are for.",
+            "es": "Un modelo es barato y rápido, así que puedes probar muchas tablas. No te puede decir si el juego es divertido o confuso; para eso están las pruebas con personas reales."
+          }
+        },
+        {
+          "question": {
+            "en": "With 1,000 moving objects, why use a spatial grid for collisions?",
+            "es": "Con 1,000 objetos en movimiento, ¿por qué usar una cuadrícula espacial para las colisiones?"
+          },
+          "options": {
+            "en": [
+              "It finds collisions that the all-pairs check misses",
+              "It only tests objects in the same or neighbouring cells, cutting about 500,000 checks to tens of thousands with the same results",
+              "It makes objects move faster",
+              "Canvas requires it"
+            ],
+            "es": [
+              "Encuentra colisiones que la revisión de todos los pares no ve",
+              "Solo prueba objetos en la misma celda o en las vecinas, reduciendo unas 500,000 comprobaciones a decenas de miles con los mismos resultados",
+              "Hace que los objetos se muevan más rápido",
+              "El canvas lo exige"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "All pairs grows as n(n-1)/2. Objects far apart cannot touch, so bucketing them by cell skips almost every pair; the example finds the same 859 hits with about 59,000 checks instead of 499,500.",
+            "es": "Revisar todos los pares crece como n(n-1)/2. Los objetos lejanos no pueden tocarse, así que agruparlos por celda evita casi todos los pares; el ejemplo encuentra los mismos 859 choques con unas 59,000 comprobaciones en lugar de 499,500."
+          }
+        },
+        {
+          "question": {
+            "en": "Your game works locally but shows a blank page on itch.io. Which is the most likely cause?",
+            "es": "Tu juego funciona en tu computadora pero en itch.io muestra una página en blanco. ¿Cuál es la causa más probable?"
+          },
+          "options": {
+            "en": [
+              "itch.io does not support JavaScript",
+              "Absolute paths such as /game.js, which point to the site root instead of your game's folder",
+              "The canvas is too big",
+              "You used requestAnimationFrame"
+            ],
+            "es": [
+              "itch.io no admite JavaScript",
+              "Rutas absolutas como /game.js, que apuntan a la raíz del sitio en lugar de a la carpeta de tu juego",
+              "El canvas es demasiado grande",
+              "Usaste requestAnimationFrame"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Hosted games are served from a sub-folder (and GitHub Pages project sites from /repo-name/). Relative paths like game.js work everywhere; the zip also needs index.html at its root.",
+            "es": "Los juegos alojados se sirven desde una subcarpeta (y los sitios de proyecto de GitHub Pages desde /nombre-del-repo/). Las rutas relativas como game.js funcionan en todos lados; el zip además necesita index.html en su raíz."
           }
         }
       ]

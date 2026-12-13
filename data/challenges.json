@@ -23209,5 +23209,661 @@
     ]
    ]
   }
+ ],
+ "gd-loop": [
+  {
+   "id": "gd-fixed-steps",
+   "lang": "js",
+   "title": {
+    "en": "Fixed-timestep accumulator",
+    "es": "Acumulador de paso fijo"
+   },
+   "prompt": {
+    "en": "Write `fixedSteps(acc, frameMs, stepMs, maxFrameMs)` for one frame of a fixed-timestep loop (all times in milliseconds). Clamp `frameMs` to at most `maxFrameMs`, add it to `acc`, then count how many whole steps of `stepMs` fit, removing each from the accumulator. Return `{ steps, acc }` with the leftover.",
+    "es": "Escribe `fixedSteps(acc, frameMs, stepMs, maxFrameMs)` para un cuadro de un ciclo con paso fijo (todos los tiempos en milisegundos). Limita `frameMs` a como máximo `maxFrameMs`, súmalo a `acc` y cuenta cuántos pasos completos de `stepMs` caben, restando cada uno del acumulador. Devuelve `{ steps, acc }` con el sobrante."
+   },
+   "starter": "function fixedSteps(acc, frameMs, stepMs, maxFrameMs) {\n  // one update per frame, whatever the frame took\n  return { steps: 1, acc: 0 };\n}\n",
+   "solution": "function fixedSteps(acc, frameMs, stepMs, maxFrameMs) {\n  acc += Math.min(frameMs, maxFrameMs);\n  let steps = 0;\n  while (acc >= stepMs) {\n    acc -= stepMs;\n    steps++;\n  }\n  return { steps, acc };\n}\n",
+   "hint": {
+    "en": "Use `Math.min(frameMs, maxFrameMs)` for the clamp, then a `while (acc >= stepMs)` loop that subtracts `stepMs` and counts.",
+    "es": "Usa `Math.min(frameMs, maxFrameMs)` para el límite y luego un ciclo `while (acc >= stepMs)` que reste `stepMs` y cuente."
+   },
+   "tests": [
+    [
+     "fixedSteps(0, 16, 16, 250)",
+     "{\"steps\":1,\"acc\":0}"
+    ],
+    [
+     "fixedSteps(0, 40, 16, 250)",
+     "{\"steps\":2,\"acc\":8}"
+    ],
+    [
+     "fixedSteps(10, 8, 16, 250)",
+     "{\"steps\":1,\"acc\":2}"
+    ],
+    [
+     "fixedSteps(0, 5, 16, 250)",
+     "{\"steps\":0,\"acc\":5}"
+    ],
+    [
+     "fixedSteps(0, 2000, 10, 250)",
+     "{\"steps\":25,\"acc\":0}"
+    ]
+   ]
+  },
+  {
+   "id": "gd-pressed-keys",
+   "lang": "js",
+   "title": {
+    "en": "Keys pressed this tick",
+    "es": "Teclas pulsadas en este tick"
+   },
+   "prompt": {
+    "en": "Write `pressedThisTick(prevHeld, nowHeld)`: both are arrays of action names held down on the previous tick and on this tick. Return the actions in `nowHeld` that were not in `prevHeld`, in the order they appear in `nowHeld`. These are the one-off presses (jump, dash, pause).",
+    "es": "Escribe `pressedThisTick(prevHeld, nowHeld)`: ambos son arreglos con los nombres de las acciones sostenidas en el tick anterior y en este tick. Devuelve las acciones de `nowHeld` que no estaban en `prevHeld`, en el orden en que aparecen en `nowHeld`. Son las pulsaciones únicas (saltar, impulsarse, pausar)."
+   },
+   "starter": "function pressedThisTick(prevHeld, nowHeld) {\n  return nowHeld;\n}\n",
+   "solution": "function pressedThisTick(prevHeld, nowHeld) {\n  const before = new Set(prevHeld);\n  return nowHeld.filter((a) => !before.has(a));\n}\n",
+   "hint": {
+    "en": "Put `prevHeld` in a `Set` and `filter` `nowHeld` to the actions the set does not contain.",
+    "es": "Pon `prevHeld` en un `Set` y filtra `nowHeld` con `filter` para quedarte con las acciones que el conjunto no contiene."
+   },
+   "tests": [
+    [
+     "pressedThisTick([], [\"jump\"])",
+     "[\"jump\"]"
+    ],
+    [
+     "pressedThisTick([\"jump\"], [\"jump\"])",
+     "[]"
+    ],
+    [
+     "pressedThisTick([\"left\"], [\"left\", \"jump\", \"dash\"])",
+     "[\"jump\",\"dash\"]"
+    ],
+    [
+     "pressedThisTick([\"left\", \"jump\"], [\"right\"])",
+     "[\"right\"]"
+    ],
+    [
+     "pressedThisTick([\"a\", \"b\"], [])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "gd-anim-frame",
+   "lang": "js",
+   "title": {
+    "en": "Animation frame from time",
+    "es": "Cuadro de animación según el tiempo"
+   },
+   "prompt": {
+    "en": "Write `animFrame(time, fps, frameCount, loop)` that returns the frame index to show `time` seconds after an animation started. The index is `Math.floor(time * fps)`. If `loop` is true, wrap it with `% frameCount`; otherwise stop on the last frame (`frameCount - 1`).",
+    "es": "Escribe `animFrame(time, fps, frameCount, loop)`, que devuelva el índice del cuadro que se muestra `time` segundos después de empezar una animación. El índice es `Math.floor(time * fps)`. Si `loop` es true, vuelve a empezar con `% frameCount`; si no, quédate en el último cuadro (`frameCount - 1`)."
+   },
+   "starter": "function animFrame(time, fps, frameCount, loop) {\n  return 0;\n}\n",
+   "solution": "function animFrame(time, fps, frameCount, loop) {\n  const i = Math.floor(time * fps);\n  return loop ? i % frameCount : Math.min(i, frameCount - 1);\n}\n",
+   "hint": {
+    "en": "Compute `Math.floor(time * fps)` once, then either `% frameCount` or `Math.min(i, frameCount - 1)`.",
+    "es": "Calcula `Math.floor(time * fps)` una vez y luego aplica `% frameCount` o `Math.min(i, frameCount - 1)`."
+   },
+   "tests": [
+    [
+     "animFrame(0, 8, 4, true)",
+     "0"
+    ],
+    [
+     "animFrame(0.3, 8, 4, true)",
+     "2"
+    ],
+    [
+     "animFrame(0.6, 8, 4, true)",
+     "0"
+    ],
+    [
+     "animFrame(0.6, 8, 4, false)",
+     "3"
+    ],
+    [
+     "animFrame(1.25, 10, 6, true)",
+     "0"
+    ],
+    [
+     "animFrame(0.45, 10, 6, false)",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": "gd-screen-state",
+   "lang": "js",
+   "title": {
+    "en": "Game screen state machine",
+    "es": "Máquina de estados de pantallas"
+   },
+   "prompt": {
+    "en": "Write `nextScreen(state, event)`. Transitions: `\"title\"` + `\"start\"` -> `\"playing\"`; `\"playing\"` + `\"pause\"` -> `\"paused\"`; `\"playing\"` + `\"die\"` -> `\"gameover\"`; `\"paused\"` + `\"pause\"` -> `\"playing\"`; `\"paused\"` + `\"quit\"` -> `\"title\"`; `\"gameover\"` + `\"start\"` -> `\"playing\"`; `\"gameover\"` + `\"quit\"` -> `\"title\"`. Any other event leaves the state unchanged.",
+    "es": "Escribe `nextScreen(state, event)`. Transiciones: `\"title\"` + `\"start\"` -> `\"playing\"`; `\"playing\"` + `\"pause\"` -> `\"paused\"`; `\"playing\"` + `\"die\"` -> `\"gameover\"`; `\"paused\"` + `\"pause\"` -> `\"playing\"`; `\"paused\"` + `\"quit\"` -> `\"title\"`; `\"gameover\"` + `\"start\"` -> `\"playing\"`; `\"gameover\"` + `\"quit\"` -> `\"title\"`. Cualquier otro evento deja el estado igual."
+   },
+   "starter": "function nextScreen(state, event) {\n  if (event === \"start\") return \"playing\";\n  return state;\n}\n",
+   "solution": "function nextScreen(state, event) {\n  const T = {\n    title: { start: \"playing\" },\n    playing: { pause: \"paused\", die: \"gameover\" },\n    paused: { pause: \"playing\", quit: \"title\" },\n    gameover: { start: \"playing\", quit: \"title\" }\n  };\n  return (T[state] && T[state][event]) || state;\n}\n",
+   "hint": {
+    "en": "A table of tables: `T[state][event]` is the next state. Fall back to `state` when there is no entry.",
+    "es": "Una tabla de tablas: `T[state][event]` es el siguiente estado. Si no hay entrada, devuelve `state`."
+   },
+   "tests": [
+    [
+     "nextScreen(\"title\", \"start\")",
+     "\"playing\""
+    ],
+    [
+     "nextScreen(\"paused\", \"start\")",
+     "\"paused\""
+    ],
+    [
+     "nextScreen(\"playing\", \"die\")",
+     "\"gameover\""
+    ],
+    [
+     "nextScreen(\"title\", \"pause\")",
+     "\"title\""
+    ],
+    [
+     "[\"start\", \"pause\", \"pause\", \"die\", \"quit\"].reduce(nextScreen, \"title\")",
+     "\"title\""
+    ]
+   ]
+  }
+ ],
+ "gd-physics": [
+  {
+   "id": "gd-aabb-overlap",
+   "lang": "js",
+   "title": {
+    "en": "Do two boxes overlap?",
+    "es": "¿Se superponen dos cajas?"
+   },
+   "prompt": {
+    "en": "Write `overlaps(a, b)` for axis-aligned boxes `{x, y, w, h}` (x, y is the top-left corner). Return true when they overlap on both axes. Boxes that only touch along an edge or a corner do NOT overlap.",
+    "es": "Escribe `overlaps(a, b)` para cajas alineadas a los ejes `{x, y, w, h}` (x, y es la esquina superior izquierda). Devuelve true cuando se superponen en ambos ejes. Las cajas que solo se tocan por un borde o una esquina NO se superponen."
+   },
+   "starter": "function overlaps(a, b) {\n  return a.x <= b.x + b.w && b.x <= a.x + a.w;\n}\n",
+   "solution": "function overlaps(a, b) {\n  return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;\n}\n",
+   "hint": {
+    "en": "Four strict comparisons joined with `&&`: each box's left edge must be left of the other's right edge, and the same for top and bottom.",
+    "es": "Cuatro comparaciones estrictas unidas con `&&`: el borde izquierdo de cada caja debe quedar a la izquierda del borde derecho de la otra, y lo mismo para arriba y abajo."
+   },
+   "tests": [
+    [
+     "overlaps({x:0,y:0,w:10,h:10},{x:5,y:5,w:10,h:10})",
+     "true"
+    ],
+    [
+     "overlaps({x:0,y:0,w:10,h:10},{x:10,y:0,w:10,h:10})",
+     "false"
+    ],
+    [
+     "overlaps({x:0,y:0,w:10,h:10},{x:3,y:20,w:4,h:4})",
+     "false"
+    ],
+    [
+     "overlaps({x:0,y:0,w:10,h:10},{x:10,y:10,w:5,h:5})",
+     "false"
+    ],
+    [
+     "overlaps({x:0,y:0,w:100,h:100},{x:40,y:40,w:5,h:5})",
+     "true"
+    ]
+   ]
+  },
+  {
+   "id": "gd-tile-at",
+   "lang": "js",
+   "title": {
+    "en": "Tile at a world position",
+    "es": "Tile en una posición del mundo"
+   },
+   "prompt": {
+    "en": "Write `tileAt(map, tileSize, x, y)`. `map` is an array of equal-length strings (rows), `x` and `y` are world pixels. Return the character of the tile that contains the point. Anything outside the map counts as solid: return `\"#\"`.",
+    "es": "Escribe `tileAt(map, tileSize, x, y)`. `map` es un arreglo de cadenas del mismo largo (filas), y `x` e `y` son píxeles del mundo. Devuelve el carácter del tile que contiene el punto. Todo lo que quede fuera del mapa cuenta como sólido: devuelve `\"#\"`."
+   },
+   "starter": "function tileAt(map, tileSize, x, y) {\n  return map[y][x];\n}\n",
+   "solution": "function tileAt(map, tileSize, x, y) {\n  const c = Math.floor(x / tileSize), r = Math.floor(y / tileSize);\n  if (r < 0 || r >= map.length || c < 0 || c >= map[0].length) return \"#\";\n  return map[r][c];\n}\n",
+   "hint": {
+    "en": "Column is `Math.floor(x / tileSize)`, row is `Math.floor(y / tileSize)`. Check both are inside the map before indexing `map[row][col]`.",
+    "es": "La columna es `Math.floor(x / tileSize)` y la fila `Math.floor(y / tileSize)`. Comprueba que ambas estén dentro del mapa antes de indexar `map[fila][columna]`."
+   },
+   "tests": [
+    [
+     "tileAt([\"....\", \".#o.\", \"####\"], 16, 20, 20)",
+     "\"#\""
+    ],
+    [
+     "tileAt([\"....\", \".#o.\", \"####\"], 16, 40, 31)",
+     "\"o\""
+    ],
+    [
+     "tileAt([\"....\", \".#o.\", \"####\"], 16, 63.9, 0)",
+     "\".\""
+    ],
+    [
+     "tileAt([\"....\", \".#o.\", \"####\"], 16, 64, 0)",
+     "\"#\""
+    ],
+    [
+     "tileAt([\"....\", \".#o.\", \"####\"], 16, 5, -1)",
+     "\"#\""
+    ]
+   ]
+  },
+  {
+   "id": "gd-move-x",
+   "lang": "js",
+   "title": {
+    "en": "Move and stop at a wall",
+    "es": "Moverse y detenerse en una pared"
+   },
+   "prompt": {
+    "en": "Write `moveX(box, dx, walls)`. `box` and each wall are `{x, y, w, h}`. Move the box horizontally by `dx` and return its new x. If it would then overlap a wall (strict overlap on both axes), stop it flush against that wall instead: moving right, its right edge ends at the wall's left edge; moving left, its left edge ends at the wall's right edge. If several walls are hit, stop at the closest one.",
+    "es": "Escribe `moveX(box, dx, walls)`. `box` y cada pared son `{x, y, w, h}`. Mueve la caja en horizontal `dx` y devuelve su nueva x. Si entonces se superpone con una pared (superposición estricta en ambos ejes), detenla pegada a esa pared: al moverse a la derecha, su borde derecho termina en el borde izquierdo de la pared; al moverse a la izquierda, su borde izquierdo termina en el borde derecho de la pared. Si choca con varias paredes, detenla en la más cercana."
+   },
+   "starter": "function moveX(box, dx, walls) {\n  return box.x + dx;\n}\n",
+   "solution": "function moveX(box, dx, walls) {\n  let x = box.x + dx;\n  const hit = (w) => x < w.x + w.w && w.x < x + box.w && box.y < w.y + w.h && w.y < box.y + box.h;\n  for (const w of walls) {\n    if (!hit(w)) continue;\n    x = dx > 0 ? Math.min(x, w.x - box.w) : Math.max(x, w.x + w.w);\n  }\n  return x;\n}\n",
+   "hint": {
+    "en": "Compute the moved x, then for every wall it overlaps clamp it: `Math.min(x, wall.x - box.w)` when moving right, `Math.max(x, wall.x + wall.w)` when moving left.",
+    "es": "Calcula la x movida y luego, por cada pared con la que se superpone, limítala: `Math.min(x, pared.x - box.w)` al moverse a la derecha y `Math.max(x, pared.x + pared.w)` al moverse a la izquierda."
+   },
+   "tests": [
+    [
+     "moveX({x:0,y:0,w:10,h:10}, 5, [{x:30,y:0,w:10,h:10}])",
+     "5"
+    ],
+    [
+     "moveX({x:15,y:0,w:10,h:10}, 8, [{x:30,y:0,w:10,h:10}])",
+     "20"
+    ],
+    [
+     "moveX({x:50,y:0,w:10,h:10}, -15, [{x:30,y:0,w:10,h:10}])",
+     "40"
+    ],
+    [
+     "moveX({x:15,y:20,w:10,h:10}, 8, [{x:30,y:0,w:10,h:10}])",
+     "23"
+    ],
+    [
+     "moveX({x:0,y:0,w:10,h:10}, 40, [{x:45,y:0,w:5,h:10},{x:42,y:0,w:10,h:10}])",
+     "32"
+    ]
+   ]
+  },
+  {
+   "id": "gd-camera-clamp",
+   "lang": "js",
+   "title": {
+    "en": "Clamp the camera",
+    "es": "Limita la cámara"
+   },
+   "prompt": {
+    "en": "Write `cameraX(targetX, viewW, worldW)` that centres the view on `targetX` (camera x = targetX - viewW / 2) but never shows outside the world: clamp it to `0..worldW - viewW`. If the world is narrower than the view, centre the world instead: return `(worldW - viewW) / 2`.",
+    "es": "Escribe `cameraX(targetX, viewW, worldW)`, que centre la vista en `targetX` (x de la cámara = targetX - viewW / 2) sin mostrar nunca nada fuera del mundo: limítala a `0..worldW - viewW`. Si el mundo es más angosto que la vista, centra el mundo: devuelve `(worldW - viewW) / 2`."
+   },
+   "starter": "function cameraX(targetX, viewW, worldW) {\n  return targetX - viewW / 2;\n}\n",
+   "solution": "function cameraX(targetX, viewW, worldW) {\n  if (worldW < viewW) return (worldW - viewW) / 2;\n  return Math.max(0, Math.min(worldW - viewW, targetX - viewW / 2));\n}\n",
+   "hint": {
+    "en": "Handle the narrow-world case first, then `Math.max(0, Math.min(worldW - viewW, targetX - viewW / 2))`.",
+    "es": "Resuelve primero el caso del mundo angosto y luego usa `Math.max(0, Math.min(worldW - viewW, targetX - viewW / 2))`."
+   },
+   "tests": [
+    [
+     "cameraX(400, 320, 768)",
+     "240"
+    ],
+    [
+     "cameraX(50, 320, 768)",
+     "0"
+    ],
+    [
+     "cameraX(700, 320, 768)",
+     "448"
+    ],
+    [
+     "cameraX(100, 320, 200)",
+     "-60"
+    ],
+    [
+     "cameraX(160, 320, 320)",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "gd-systems": [
+  {
+   "id": "gd-lcg-sequence",
+   "lang": "js",
+   "title": {
+    "en": "A seeded random sequence",
+    "es": "Una secuencia aleatoria con semilla"
+   },
+   "prompt": {
+    "en": "Write `lcgSequence(seed, n)` that returns the first `n` states of a 32-bit linear congruential generator. Start with `s = seed`; for each value compute `s = (s * 1664525 + 1013904223) % 4294967296` and push `s`. All products stay below 2^53, so plain JavaScript numbers are exact.",
+    "es": "Escribe `lcgSequence(seed, n)`, que devuelva los primeros `n` estados de un generador congruencial lineal de 32 bits. Empieza con `s = seed`; para cada valor calcula `s = (s * 1664525 + 1013904223) % 4294967296` y agrega `s`. Todos los productos quedan por debajo de 2^53, así que los números comunes de JavaScript son exactos."
+   },
+   "starter": "function lcgSequence(seed, n) {\n  const out = [];\n  for (let i = 0; i < n; i++) out.push(Math.floor(Math.random() * 4294967296));\n  return out;\n}\n",
+   "solution": "function lcgSequence(seed, n) {\n  const out = [];\n  let s = seed;\n  for (let i = 0; i < n; i++) {\n    s = (s * 1664525 + 1013904223) % 4294967296;\n    out.push(s);\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Keep `s` outside the loop so each step uses the previous state. Do not call `Math.random()`.",
+    "es": "Deja `s` fuera del ciclo para que cada paso use el estado anterior. No llames a `Math.random()`."
+   },
+   "tests": [
+    [
+     "lcgSequence(0, 3)",
+     "[1013904223,1196435762,3519870697]"
+    ],
+    [
+     "lcgSequence(42, 2)",
+     "[1083814273,378494188]"
+    ],
+    [
+     "lcgSequence(7, 0)",
+     "[]"
+    ],
+    [
+     "lcgSequence(4294967295, 1)",
+     "[1012239698]"
+    ]
+   ]
+  },
+  {
+   "id": "gd-spawn-times",
+   "lang": "js",
+   "title": {
+    "en": "A speeding-up spawn schedule",
+    "es": "Un calendario de apariciones que se acelera"
+   },
+   "prompt": {
+    "en": "Write `spawnTimes(durationMs, firstMs, shrinkMs, minMs)`. The first spawn happens at `firstMs`. After each spawn, the next interval is the previous interval minus `shrinkMs`, but never below `minMs`; the first interval (from the first to the second spawn) is `firstMs - shrinkMs`. Return every spawn time that is less than or equal to `durationMs`.",
+    "es": "Escribe `spawnTimes(durationMs, firstMs, shrinkMs, minMs)`. La primera aparición ocurre en `firstMs`. Después de cada aparición, el siguiente intervalo es el anterior menos `shrinkMs`, pero nunca menor que `minMs`; el primer intervalo (de la primera a la segunda aparición) es `firstMs - shrinkMs`. Devuelve todos los tiempos de aparición menores o iguales a `durationMs`."
+   },
+   "starter": "function spawnTimes(durationMs, firstMs, shrinkMs, minMs) {\n  const out = [];\n  for (let t = firstMs; t <= durationMs; t += firstMs) out.push(t);\n  return out;\n}\n",
+   "solution": "function spawnTimes(durationMs, firstMs, shrinkMs, minMs) {\n  const out = [];\n  let t = firstMs, interval = firstMs;\n  while (t <= durationMs) {\n    out.push(t);\n    interval = Math.max(minMs, interval - shrinkMs);\n    t += interval;\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Keep `t` and `interval`. In the loop: push `t`, shrink the interval with `Math.max(minMs, interval - shrinkMs)`, then add it to `t`.",
+    "es": "Lleva `t` e `interval`. En el ciclo: agrega `t`, reduce el intervalo con `Math.max(minMs, interval - shrinkMs)` y luego súmalo a `t`."
+   },
+   "tests": [
+    [
+     "spawnTimes(3000, 1000, 100, 500)",
+     "[1000,1900,2700]"
+    ],
+    [
+     "spawnTimes(5000, 1000, 300, 400)",
+     "[1000,1700,2100,2500,2900,3300,3700,4100,4500,4900]"
+    ],
+    [
+     "spawnTimes(900, 1000, 100, 500)",
+     "[]"
+    ],
+    [
+     "spawnTimes(2000, 500, 0, 100)",
+     "[500,1000,1500,2000]"
+    ]
+   ]
+  },
+  {
+   "id": "gd-combo-score",
+   "lang": "js",
+   "title": {
+    "en": "Score a run with combos",
+    "es": "Calcula el puntaje de una partida con combos"
+   },
+   "prompt": {
+    "en": "Write `scoreRun(events)` where `events` is an array of `\"hit\"` and `\"miss\"`. Keep a streak of consecutive hits. Each hit first adds 1 to the streak, then scores `10 * multiplier` where `multiplier = Math.min(4, 1 + Math.floor(streak / 4))`. A miss resets the streak to 0. Return the total score.",
+    "es": "Escribe `scoreRun(events)`, donde `events` es un arreglo de `\"hit\"` y `\"miss\"`. Lleva una racha de aciertos consecutivos. Cada acierto primero suma 1 a la racha y luego da `10 * multiplicador` puntos, donde `multiplicador = Math.min(4, 1 + Math.floor(racha / 4))`. Un fallo reinicia la racha a 0. Devuelve el puntaje total."
+   },
+   "starter": "function scoreRun(events) {\n  return events.filter((e) => e === \"hit\").length * 10;\n}\n",
+   "solution": "function scoreRun(events) {\n  let streak = 0, score = 0;\n  for (const e of events) {\n    if (e === \"hit\") {\n      streak++;\n      score += 10 * Math.min(4, 1 + Math.floor(streak / 4));\n    } else {\n      streak = 0;\n    }\n  }\n  return score;\n}\n",
+   "hint": {
+    "en": "Increase the streak before computing the multiplier, so the 4th hit in a row already scores x2.",
+    "es": "Aumenta la racha antes de calcular el multiplicador, así el 4.º acierto seguido ya da x2."
+   },
+   "tests": [
+    [
+     "scoreRun([\"hit\", \"hit\", \"hit\"])",
+     "30"
+    ],
+    [
+     "scoreRun([\"hit\", \"hit\", \"hit\", \"hit\", \"hit\"])",
+     "70"
+    ],
+    [
+     "scoreRun([\"hit\", \"hit\", \"hit\", \"miss\", \"hit\"])",
+     "40"
+    ],
+    [
+     "scoreRun([])",
+     "0"
+    ],
+    [
+     "scoreRun(Array(20).fill(\"hit\"))",
+     "590"
+    ]
+   ]
+  },
+  {
+   "id": "gd-particles-step",
+   "lang": "js",
+   "title": {
+    "en": "Step a particle list",
+    "es": "Avanza una lista de partículas"
+   },
+   "prompt": {
+    "en": "Write `stepParticles(particles, steps)`. Each particle is `{x, y, vx, vy, life}` with integers. Repeat `steps` times: for every particle, `x += vx`, `y += vy`, then `vy += 1` (gravity), then `life -= 1`; remove particles whose life reaches 0. Return the remaining particles as new objects (do not change the input).",
+    "es": "Escribe `stepParticles(particles, steps)`. Cada partícula es `{x, y, vx, vy, life}` con enteros. Repite `steps` veces: para cada partícula, `x += vx`, `y += vy`, luego `vy += 1` (gravedad) y luego `life -= 1`; elimina las partículas cuya vida llegue a 0. Devuelve las partículas que quedan como objetos nuevos (sin cambiar la entrada)."
+   },
+   "starter": "function stepParticles(particles, steps) {\n  return particles;\n}\n",
+   "solution": "function stepParticles(particles, steps) {\n  let ps = particles.map((p) => ({ ...p }));\n  for (let s = 0; s < steps; s++) {\n    for (const p of ps) {\n      p.x += p.vx;\n      p.y += p.vy;\n      p.vy += 1;\n      p.life -= 1;\n    }\n    ps = ps.filter((p) => p.life > 0);\n  }\n  return ps;\n}\n",
+   "hint": {
+    "en": "Copy each particle with `{ ...p }` first, update them in a loop, and `filter` out those with `life <= 0` after each step.",
+    "es": "Copia primero cada partícula con `{ ...p }`, actualízalas en un ciclo y usa `filter` para quitar las que tengan `life <= 0` después de cada paso."
+   },
+   "tests": [
+    [
+     "stepParticles([{x:0,y:0,vx:2,vy:-3,life:5}], 1)",
+     "[{\"x\":2,\"y\":-3,\"vx\":2,\"vy\":-2,\"life\":4}]"
+    ],
+    [
+     "stepParticles([{x:0,y:0,vx:2,vy:-3,life:5}], 3)",
+     "[{\"x\":6,\"y\":-6,\"vx\":2,\"vy\":0,\"life\":2}]"
+    ],
+    [
+     "stepParticles([{x:0,y:0,vx:1,vy:0,life:2},{x:5,y:5,vx:0,vy:0,life:4}], 2)",
+     "[{\"x\":5,\"y\":6,\"vx\":0,\"vy\":2,\"life\":2}]"
+    ],
+    [
+     "stepParticles([{x:0,y:0,vx:1,vy:1,life:1}], 5)",
+     "[]"
+    ],
+    [
+     "(() => { const a = [{x:0,y:0,vx:1,vy:1,life:3}]; stepParticles(a, 2); return a[0].x; })()",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "gd-ship": [
+  {
+   "id": "gd-enemy-fsm",
+   "lang": "js",
+   "title": {
+    "en": "An enemy state machine",
+    "es": "Una máquina de estados para un enemigo"
+   },
+   "prompt": {
+    "en": "Write `enemyNext(state, dist, atHome)` that returns the enemy's next state. Rules: `\"patrol\"`: if `dist <= 80` -> `\"chase\"`. `\"chase\"`: if `dist <= 16` -> `\"attack\"`; else if `dist > 120` -> `\"return\"`. `\"attack\"`: if `dist > 16` -> `\"chase\"`. `\"return\"`: if `dist <= 80` -> `\"chase\"`; else if `atHome` -> `\"patrol\"`. Otherwise the state stays the same.",
+    "es": "Escribe `enemyNext(state, dist, atHome)`, que devuelva el siguiente estado del enemigo. Reglas: `\"patrol\"`: si `dist <= 80` -> `\"chase\"`. `\"chase\"`: si `dist <= 16` -> `\"attack\"`; si no, si `dist > 120` -> `\"return\"`. `\"attack\"`: si `dist > 16` -> `\"chase\"`. `\"return\"`: si `dist <= 80` -> `\"chase\"`; si no, si `atHome` -> `\"patrol\"`. En cualquier otro caso el estado no cambia."
+   },
+   "starter": "function enemyNext(state, dist, atHome) {\n  return dist <= 80 ? \"chase\" : \"patrol\";\n}\n",
+   "solution": "function enemyNext(state, dist, atHome) {\n  switch (state) {\n    case \"patrol\": return dist <= 80 ? \"chase\" : state;\n    case \"chase\": return dist <= 16 ? \"attack\" : dist > 120 ? \"return\" : state;\n    case \"attack\": return dist > 16 ? \"chase\" : state;\n    case \"return\": return dist <= 80 ? \"chase\" : atHome ? \"patrol\" : state;\n    default: return state;\n  }\n}\n",
+   "hint": {
+    "en": "Use a `switch (state)` with one case per state, and check the conditions in the order given.",
+    "es": "Usa un `switch (state)` con un caso por estado y revisa las condiciones en el orden indicado."
+   },
+   "tests": [
+    [
+     "enemyNext(\"patrol\", 100, true)",
+     "\"patrol\""
+    ],
+    [
+     "enemyNext(\"patrol\", 60, true)",
+     "\"chase\""
+    ],
+    [
+     "enemyNext(\"chase\", 10, false)",
+     "\"attack\""
+    ],
+    [
+     "enemyNext(\"chase\", 150, false)",
+     "\"return\""
+    ],
+    [
+     "enemyNext(\"attack\", 30, false)",
+     "\"chase\""
+    ],
+    [
+     "enemyNext(\"return\", 50, true)",
+     "\"chase\""
+    ],
+    [
+     "enemyNext(\"return\", 200, true)",
+     "\"patrol\""
+    ],
+    [
+     "enemyNext(\"return\", 200, false)",
+     "\"return\""
+    ]
+   ]
+  },
+  {
+   "id": "gd-level-settings",
+   "lang": "js",
+   "title": {
+    "en": "A difficulty table row",
+    "es": "Una fila de la tabla de dificultad"
+   },
+   "prompt": {
+    "en": "Write `levelSettings(level)` for levels starting at 1. Return `{ spawnMs, speed, enemies }` where `spawnMs = 1500 - 150 * (level - 1)` but never below `400`, `speed = 60 + 10 * (level - 1)` but never above `140`, and `enemies = 1 + Math.floor(level / 3)`.",
+    "es": "Escribe `levelSettings(level)` para niveles que empiezan en 1. Devuelve `{ spawnMs, speed, enemies }`, donde `spawnMs = 1500 - 150 * (level - 1)` pero nunca menor que `400`, `speed = 60 + 10 * (level - 1)` pero nunca mayor que `140`, y `enemies = 1 + Math.floor(level / 3)`."
+   },
+   "starter": "function levelSettings(level) {\n  return { spawnMs: 1500 - 150 * (level - 1), speed: 60 + 10 * (level - 1), enemies: 1 };\n}\n",
+   "solution": "function levelSettings(level) {\n  return {\n    spawnMs: Math.max(400, 1500 - 150 * (level - 1)),\n    speed: Math.min(140, 60 + 10 * (level - 1)),\n    enemies: 1 + Math.floor(level / 3)\n  };\n}\n",
+   "hint": {
+    "en": "A floor is `Math.max(400, ...)` and a cap is `Math.min(140, ...)`. Keep the keys in the order spawnMs, speed, enemies.",
+    "es": "Un piso es `Math.max(400, ...)` y un tope es `Math.min(140, ...)`. Mantén las claves en el orden spawnMs, speed, enemies."
+   },
+   "tests": [
+    [
+     "levelSettings(1)",
+     "{\"spawnMs\":1500,\"speed\":60,\"enemies\":1}"
+    ],
+    [
+     "levelSettings(3)",
+     "{\"spawnMs\":1200,\"speed\":80,\"enemies\":2}"
+    ],
+    [
+     "levelSettings(8)",
+     "{\"spawnMs\":450,\"speed\":130,\"enemies\":3}"
+    ],
+    [
+     "levelSettings(12)",
+     "{\"spawnMs\":400,\"speed\":140,\"enemies\":5}"
+    ]
+   ]
+  },
+  {
+   "id": "gd-menu-move",
+   "lang": "js",
+   "title": {
+    "en": "Menu focus that wraps",
+    "es": "Un foco de menú que da la vuelta"
+   },
+   "prompt": {
+    "en": "Write `menuMove(index, key, items)`. `items` is an array of `{ label, disabled }` (with at least one enabled item). For `\"down\"` move to the next item and for `\"up\"` to the previous one, wrapping around at both ends and skipping disabled items. Any other key returns `index` unchanged.",
+    "es": "Escribe `menuMove(index, key, items)`. `items` es un arreglo de `{ label, disabled }` (con al menos una opción activada). Con `\"down\"` pasa a la opción siguiente y con `\"up\"` a la anterior, dando la vuelta en ambos extremos y saltando las opciones desactivadas. Cualquier otra tecla devuelve `index` sin cambios."
+   },
+   "starter": "function menuMove(index, key, items) {\n  if (key === \"down\") return index + 1;\n  if (key === \"up\") return index - 1;\n  return index;\n}\n",
+   "solution": "function menuMove(index, key, items) {\n  const d = key === \"down\" ? 1 : key === \"up\" ? -1 : 0;\n  if (!d) return index;\n  let i = index;\n  do { i = (i + d + items.length) % items.length; } while (items[i].disabled);\n  return i;\n}\n",
+   "hint": {
+    "en": "Step with `(i + d + items.length) % items.length` inside a `do ... while (items[i].disabled)` loop.",
+    "es": "Avanza con `(i + d + items.length) % items.length` dentro de un ciclo `do ... while (items[i].disabled)`."
+   },
+   "tests": [
+    [
+     "menuMove(0, \"down\", [{label:\"Play\"},{label:\"Options\"},{label:\"Quit\"}])",
+     "1"
+    ],
+    [
+     "menuMove(2, \"down\", [{label:\"Play\"},{label:\"Options\"},{label:\"Quit\"}])",
+     "0"
+    ],
+    [
+     "menuMove(0, \"up\", [{label:\"Play\"},{label:\"Options\"},{label:\"Quit\"}])",
+     "2"
+    ],
+    [
+     "menuMove(1, \"down\", [{label:\"Play\"},{label:\"Options\"},{label:\"Online\",disabled:true},{label:\"Quit\"}])",
+     "3"
+    ],
+    [
+     "menuMove(3, \"up\", [{label:\"Play\"},{label:\"Options\"},{label:\"Online\",disabled:true},{label:\"Quit\"}])",
+     "1"
+    ],
+    [
+     "menuMove(1, \"enter\", [{label:\"Play\"},{label:\"Options\"}])",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "gd-grid-cells",
+   "lang": "js",
+   "title": {
+    "en": "Spatial grid cells for a box",
+    "es": "Celdas de la cuadrícula para una caja"
+   },
+   "prompt": {
+    "en": "Write `cellsFor(box, cellSize)` for a spatial grid. `box` is `{x, y, w, h}` in whole pixels and covers the pixels from `x` to `x + w - 1` and from `y` to `y + h - 1`. Return the keys `\"cx,cy\"` of every cell it touches, row by row (top row first, left to right inside a row), where `cx = Math.floor(px / cellSize)` and `cy = Math.floor(py / cellSize)`.",
+    "es": "Escribe `cellsFor(box, cellSize)` para una cuadrícula espacial. `box` es `{x, y, w, h}` en píxeles enteros y cubre los píxeles de `x` a `x + w - 1` y de `y` a `y + h - 1`. Devuelve las claves `\"cx,cy\"` de cada celda que toca, fila por fila (primero la fila de arriba, de izquierda a derecha dentro de cada fila), donde `cx = Math.floor(px / cellSize)` y `cy = Math.floor(py / cellSize)`."
+   },
+   "starter": "function cellsFor(box, cellSize) {\n  return [Math.floor(box.x / cellSize) + \",\" + Math.floor(box.y / cellSize)];\n}\n",
+   "solution": "function cellsFor(box, cellSize) {\n  const out = [];\n  const x0 = Math.floor(box.x / cellSize), x1 = Math.floor((box.x + box.w - 1) / cellSize);\n  const y0 = Math.floor(box.y / cellSize), y1 = Math.floor((box.y + box.h - 1) / cellSize);\n  for (let cy = y0; cy <= y1; cy++) {\n    for (let cx = x0; cx <= x1; cx++) out.push(cx + \",\" + cy);\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Find the first and last cell on each axis from the first and last covered pixel, then loop y outside and x inside.",
+    "es": "Encuentra la primera y la última celda de cada eje a partir del primer y el último píxel cubierto, y luego recorre y por fuera y x por dentro."
+   },
+   "tests": [
+    [
+     "cellsFor({x:5,y:5,w:10,h:10}, 32)",
+     "[\"0,0\"]"
+    ],
+    [
+     "cellsFor({x:30,y:5,w:10,h:10}, 32)",
+     "[\"0,0\",\"1,0\"]"
+    ],
+    [
+     "cellsFor({x:30,y:30,w:4,h:4}, 32)",
+     "[\"0,0\",\"1,0\",\"0,1\",\"1,1\"]"
+    ],
+    [
+     "cellsFor({x:32,y:0,w:32,h:32}, 32)",
+     "[\"1,0\"]"
+    ],
+    [
+     "cellsFor({x:-4,y:64,w:8,h:1}, 32)",
+     "[\"-1,2\",\"0,2\"]"
+    ]
+   ]
+  }
  ]
 }

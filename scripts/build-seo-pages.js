@@ -71,7 +71,8 @@ const CATEGORY_ROUTE_MAP = {
     'numerical-computing': '/numerical-computing',
     'cloud-computing': '/cloud-computing',
     'computer-graphics': '/computer-graphics',
-    'mobile-dev': '/mobile-dev'
+    'mobile-dev': '/mobile-dev',
+    'game-dev': '/game-dev'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -114,7 +115,8 @@ const CATEGORY_LABEL_MAP = {
     'numerical-computing': 'Numerical Computing',
     'cloud-computing': 'Cloud Computing',
     'computer-graphics': 'Computer Graphics',
-    'mobile-dev': 'Mobile App Development'
+    'mobile-dev': 'Mobile App Development',
+    'game-dev': 'Game Development'
 };
 
 const ROUTE_PAGES = [
@@ -497,6 +499,15 @@ const ROUTE_PAGES = [
         moduleCategory: 'mobile-dev'
     },
     {
+        route: '/game-dev',
+        filename: 'game-dev.html',
+        title: 'Game Development | CS Course Atlas',
+        description: 'Learn game development by making complete 2D games from scratch in JavaScript on an HTML canvas, with every example a playable original game: state, update and draw, the game loop with requestAnimationFrame and a fixed timestep, keyboard and mouse input, pixel-art sprites and animation frames, game states and pause screens, vectors for movement, a platformer controller with gravity, variable jumps, coyote time and jump buffering, AABB and circle collision detection, tunnelling, tile-map collision response, cameras with dead zones and parallax, entity-component systems, seeded spawning and difficulty curves, score, lives, levels and localStorage saves, particles, screen shake, hit-stop and easing, Web Audio sound effects, enemy state machines, HUDs and menus, playtesting and balancing with simulated players, spatial grids and object pools, and publishing on itch.io or GitHub Pages.',
+        heading: 'Game Development',
+        lead: 'Make a complete 2D game from scratch: the game loop, physics and collisions, game systems, enemies, menus and publishing.',
+        moduleCategory: 'game-dev'
+    },
+    {
         route: '/flashcards',
         filename: 'flashcards.html',
         title: 'Flashcards | CS Course Atlas',
@@ -761,7 +772,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic'], ['oop-design', 'oop-design.html', 'OOD'], ['programming-languages', 'programming-languages.html', 'Programming Languages'], ['systems-programming', 'systems-programming.html', 'Systems Programming'], ['hci', 'hci.html', 'Human-Computer Interaction'], ['ethics', 'ethics.html', 'Ethics & Society'], ['numerical-computing', 'numerical-computing.html', 'Numerical Computing'], ['cloud-computing', 'cloud-computing.html', 'Cloud Computing'], ['computer-graphics', 'computer-graphics.html', 'Computer Graphics'], ['mobile-dev', 'mobile-dev.html', 'Mobile App Development']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic'], ['oop-design', 'oop-design.html', 'OOD'], ['programming-languages', 'programming-languages.html', 'Programming Languages'], ['systems-programming', 'systems-programming.html', 'Systems Programming'], ['hci', 'hci.html', 'Human-Computer Interaction'], ['ethics', 'ethics.html', 'Ethics & Society'], ['numerical-computing', 'numerical-computing.html', 'Numerical Computing'], ['cloud-computing', 'cloud-computing.html', 'Cloud Computing'], ['computer-graphics', 'computer-graphics.html', 'Computer Graphics'], ['mobile-dev', 'mobile-dev.html', 'Mobile App Development'], ['game-dev', 'game-dev.html', 'Game Development']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

@@ -244,6 +244,12 @@
    "type": "video",
    "title": "React Native vs Flutter - I built the same chat app with both",
    "channel": "Fireship"
+  },
+  "game-dev": {
+   "id": "3EMxBkqC4z0",
+   "type": "video",
+   "title": "Intro to Game Development with JavaScript - Full Tutorial",
+   "channel": "freeCodeCamp.org"
   }
  },
  "modules": {
@@ -7674,6 +7680,142 @@
      "type": "video",
      "title": "TestFlight - How to Upload and Distribute Your App | App Store 2021",
      "channel": "Sean Allen"
+    }
+   }
+  },
+  "gd-loop": {
+   "topics": {
+    "State, Update and Draw": {
+     "id": "50Vp2y1ArJY",
+     "type": "video",
+     "title": "Game Loops Explained in 5 Minutes (With Code)",
+     "channel": "Dylan Falconer"
+    },
+    "The Game Loop and Fixed Timestep": {
+     "id": "yGhfUcPjXuE",
+     "type": "video",
+     "title": "Dear Game Developers, Stop Messing This Up!",
+     "channel": "Jonas Tyroller"
+    },
+    "Handling Input": {
+     "id": "EYf_JwzwTlQ",
+     "type": "video",
+     "title": "How to Make a Game with JavaScript and HTML Canvas | Keyboard Input & Sprite Animation [Vanilla JS]",
+     "channel": "Franks laboratory"
+    },
+    "Sprites and Animation": {
+     "id": "CY0HE277IBM",
+     "type": "video",
+     "title": "Sprite Animation in JavaScript",
+     "channel": "Franks laboratory"
+    },
+    "Game States": {
+     "id": "GFO_txvwK_c",
+     "type": "video",
+     "title": "JavaScript Game Development Course for Beginners",
+     "channel": "freeCodeCamp.org"
+    }
+   }
+  },
+  "gd-physics": {
+   "topics": {
+    "Vectors and Motion": {
+     "id": "mWJkvxQXIa8",
+     "type": "video",
+     "title": "1.1: Vectors - The Nature of Code",
+     "channel": "The Coding Train"
+    },
+    "Gravity, Jumping and Friction": {
+     "id": "rTVoyWu8r6g",
+     "type": "video",
+     "title": "Vertical Platformer Game Tutorial with JavaScript and HTML Canvas",
+     "channel": "Chris Courses"
+    },
+    "Collision Detection": {
+     "id": "_MyPLZSGS3s",
+     "type": "video",
+     "title": "How to Code: Rectangular Collision Detection with JavaScript",
+     "channel": "Chris Courses"
+    },
+    "Collision Response and Tile Maps": {
+     "id": "GN2Eh7UauwU",
+     "type": "video",
+     "title": "2D Tile Based Collision Detection Basics",
+     "channel": "PothOnProgramming"
+    },
+    "Cameras and Scrolling": {
+     "id": "pdvCO97jOQk",
+     "type": "video",
+     "title": "How Cameras in Side-Scrollers Work",
+     "channel": "GDC Festival of Gaming"
+    }
+   }
+  },
+  "gd-systems": {
+   "topics": {
+    "Entities and Components": {
+     "id": "8_DeUkjQcSU",
+     "type": "video",
+     "title": "COMP4300 - Game Programming - Lecture 04 - Intro to ECS in C++ (Entities, Components, Systems)",
+     "channel": "Dave Churchill"
+    },
+    "Spawning, Timers and Difficulty": {
+     "id": "gkvyYTSKTQY",
+     "type": "video",
+     "title": "Super Mario's Invisible Difficulty Settings",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Score, Lives, Levels and Saving": {
+     "id": "v898ZuE10gc",
+     "type": "video",
+     "title": "Make a JavaScript Game High Score List",
+     "channel": "Coding Commanders"
+    },
+    "Particles and Juice": {
+     "id": "Fy0aCDmgnxg",
+     "type": "video",
+     "title": "Juice it or lose it - a talk by Martin Jonasson & Petri Purho",
+     "channel": "grapefrukt"
+    },
+    "Sound with WebAudio": {
+     "id": "Bk8rLzzSink",
+     "type": "video",
+     "title": "17.6: Sound Synthesis - p5.js Sound Tutorial",
+     "channel": "The Coding Train"
+    }
+   }
+  },
+  "gd-ship": {
+   "topics": {
+    "Core Loop and Scope": {
+     "id": "mGL5YGcAxEI",
+     "type": "video",
+     "title": "The Real Core Loop - What Every Game Has In Common - Extra Credits",
+     "channel": "Extra Credits"
+    },
+    "Enemy State Machines": {
+     "id": "JyF0oyarz4U",
+     "type": "video",
+     "title": "The AI of Half-Life: Finite State Machines | AI 101",
+     "channel": "AI and Games"
+    },
+    "HUD and Menus": {
+     "id": "4Bv45aPMGyI",
+     "type": "video",
+     "title": "The Power of Video Game HUDs",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Playtesting and Balancing": {
+     "id": "on7endO4lPY",
+     "type": "video",
+     "title": "Playtesting - How to Get Good Feedback on Your Game - Extra Credits",
+     "channel": "Extra Credits"
+    },
+    "Polish, Performance and Publishing": {
+     "id": "gPCTLkA_qCM",
+     "type": "video",
+     "title": "HTML to ITCH.io",
+     "channel": "CODE FORTRESS"
     }
    }
   }

@@ -38,7 +38,8 @@
   "numerical-computing",
   "cloud-computing",
   "computer-graphics",
-  "mobile-dev"
+  "mobile-dev",
+  "game-dev"
  ],
  "sequence": [
   "python-first-programs",
@@ -226,7 +227,11 @@
   "mob-foundations",
   "mob-ui-navigation",
   "mob-data",
-  "mob-shipping"
+  "mob-shipping",
+  "gd-loop",
+  "gd-physics",
+  "gd-systems",
+  "gd-ship"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -414,7 +419,11 @@
   "mob-foundations": "mobile-dev",
   "mob-ui-navigation": "mobile-dev",
   "mob-data": "mobile-dev",
-  "mob-shipping": "mobile-dev"
+  "mob-shipping": "mobile-dev",
+  "gd-loop": "game-dev",
+  "gd-physics": "game-dev",
+  "gd-systems": "game-dev",
+  "gd-ship": "game-dev"
  },
  "modules": [
   {
@@ -3572,6 +3581,74 @@
    "es": {
     "title": "Funciones del dispositivo y publicación",
     "description": "Llevar una app de una versión que funciona a los teléfonos de la gente: flujos de permisos en tiempo de ejecución y privacidad en iOS y Android, cómo viajan las notificaciones push por APNs y FCM y cómo se enrutan en el dispositivo, presupuestos de tiempo por cuadro, arranque, batería y tamaño de descarga, pruebas con tests unitarios, pruebas de UI guiadas por etiquetas de accesibilidad y una matriz de dispositivos, y publicación con versiones y números de compilación, canales de prueba y TestFlight, revisión de las tiendas, lanzamientos graduales controlados por los reportes de fallos y actualizaciones obligatorias."
+   }
+  },
+  {
+   "id": "gd-loop",
+   "title": "The Game Loop",
+   "description": "What a game is in code and the loop that runs it: game state kept as plain data, separate update and draw functions, a requestAnimationFrame loop with a fixed timestep and an accumulator so the game behaves the same at any frame rate, keyboard and mouse input read as per-tick snapshots, pixel-art sprites and animation frames generated in code, and game states (title, playing, paused, game over) as a small state machine, ending with a complete original dodge game.",
+   "difficulty": "intermediate",
+   "topics": [
+    "State, Update and Draw",
+    "The Game Loop and Fixed Timestep",
+    "Handling Input",
+    "Sprites and Animation",
+    "Game States"
+   ],
+   "es": {
+    "title": "El ciclo de juego",
+    "description": "Qué es un juego en código y el ciclo que lo hace funcionar: el estado del juego como datos simples, funciones de actualización y de dibujo separadas, un ciclo con requestAnimationFrame y paso de tiempo fijo con acumulador para que el juego se comporte igual a cualquier tasa de cuadros, la entrada de teclado y mouse leída como una instantánea por tick, sprites de pixel art y cuadros de animación generados en código, y los estados del juego (título, jugando, pausa, fin del juego) como una pequeña máquina de estados, para terminar con un juego de esquivar completo y original."
+   }
+  },
+  {
+   "id": "gd-physics",
+   "title": "Movement, Collisions and Physics",
+   "description": "How things move and bump into each other in a 2D game: vectors for position, velocity and acceleration, a platformer controller with gravity, variable jump height, friction, coyote time and jump buffering, collision detection for boxes and circles and the tunnelling problem, collision response against a tile map one axis at a time, and cameras with dead zones, smoothing, clamping and parallax, combined in an original platformer level.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Vectors and Motion",
+    "Gravity, Jumping and Friction",
+    "Collision Detection",
+    "Collision Response and Tile Maps",
+    "Cameras and Scrolling"
+   ],
+   "es": {
+    "title": "Movimiento, colisiones y física",
+    "description": "Cómo se mueven y chocan las cosas en un juego 2D: vectores para la posición, la velocidad y la aceleración, un controlador de plataformas con gravedad, altura de salto variable, fricción, tiempo coyote y búfer de salto, detección de colisiones entre cajas y círculos y el problema del túnel, respuesta a colisiones contra un mapa de tiles eje por eje, y cámaras con zona muerta, suavizado, límites y parallax, todo combinado en un nivel de plataformas original."
+   }
+  },
+  {
+   "id": "gd-systems",
+   "title": "Game Systems",
+   "description": "The systems around the core movement that turn a toy into a game: entities and components with a small ECS, spawners driven by drift-free timers, seeded randomness and difficulty curves, score with combos, lives with invulnerability, levels and versioned save data in localStorage, particles from an object pool with screen shake, hit-stop and easing, and sound effects synthesised with the Web Audio API, combined in an original top-down collector.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Entities and Components",
+    "Spawning, Timers and Difficulty",
+    "Score, Lives, Levels and Saving",
+    "Particles and Juice",
+    "Sound with WebAudio"
+   ],
+   "es": {
+    "title": "Sistemas de juego",
+    "description": "Los sistemas alrededor del movimiento básico que convierten un juguete en un juego: entidades y componentes con un ECS pequeño, generadores impulsados por temporizadores sin deriva, aleatoriedad con semilla y curvas de dificultad, puntaje con combos, vidas con invulnerabilidad, niveles y datos guardados con versión en localStorage, partículas desde un pool de objetos con sacudida de pantalla, pausa de impacto y suavizado, y efectos de sonido sintetizados con la Web Audio API, todo combinado en un juego de recolección original visto desde arriba."
+   }
+  },
+  {
+   "id": "gd-ship",
+   "title": "Building a Complete Game",
+   "description": "Taking a small game from idea to a finished, published web game: choosing a core loop and cutting scope to fit the time you have, enemy behaviour with finite state machines (patrol, alert, chase, attack, return), HUDs and keyboard- and mouse-driven menus, balancing with difficulty tables and simulated players, and the polish, performance work and packaging needed to publish on itch.io or GitHub Pages, with a complete original game as the main example.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Core Loop and Scope",
+    "Enemy State Machines",
+    "HUD and Menus",
+    "Playtesting and Balancing",
+    "Polish, Performance and Publishing"
+   ],
+   "es": {
+    "title": "Construir un juego completo",
+    "description": "Llevar un juego pequeño de la idea a un juego web terminado y publicado: elegir un ciclo principal y recortar el alcance para que quepa en el tiempo disponible, el comportamiento de los enemigos con máquinas de estados finitos (patrullar, alertarse, perseguir, atacar, volver), HUD y menús manejados con teclado y mouse, balance con tablas de dificultad y jugadores simulados, y el pulido, el trabajo de rendimiento y el empaquetado necesarios para publicar en itch.io o GitHub Pages, con un juego completo y original como ejemplo principal."
    }
   }
  ]

@@ -1217,5 +1217,45 @@
       "es": "No: a 120 Hz cada cuadro tiene 1000 / 120 = 8.3 ms, así que 12 ms es un cuadro perdido. Las tasas de refresco más altas dan menos tiempo a cada cuadro, así que código fluido a 60 Hz puede trabarse a 120 Hz." },
     { "en": "Because 0.6% of sessions crashing is far worse than the previous release (around 0.1%) and would hit thousands of users at 100%. Halting at 5% protects the other 95% while you ship a fix.",
       "es": "Porque que falle el 0.6% de las sesiones es mucho peor que la versión anterior (alrededor del 0.1%) y al 100% afectaría a miles de usuarios. Detener en el 5% protege al otro 95% mientras publicas una corrección." }
+  ],
+  "gd-loop": [
+    { "en": "The ship moves 144 x 3 = 432 px per second instead of 180, so the game is 2.4 times faster. Give it a speed in px per second and move by speed * dt inside a fixed-timestep update.",
+      "es": "La nave se mueve 144 x 3 = 432 px por segundo en lugar de 180, así que el juego va 2.4 veces más rápido. Dale una velocidad en px por segundo y muévela speed * dt dentro de una actualización con paso fijo." },
+    { "en": "One update (16.7 ms fits once); about 8.3 ms stay in the accumulator, which is alpha = 0.5 of a step. The next frame adds its time to that remainder.",
+      "es": "Una actualización (16.7 ms cabe una vez); quedan unos 8.3 ms en el acumulador, es decir alpha = 0.5 de un paso. El siguiente cuadro suma su tiempo a ese sobrante." },
+    { "en": "The browser repeats keydown while a key is held. If the game records a press only when the key was not already held (or when e.repeat is false) and clears the set after each update, the dash happens once per physical press.",
+      "es": "El navegador repite keydown mientras se mantiene una tecla. Si el juego registra una pulsación solo cuando la tecla no estaba ya sostenida (o cuando e.repeat es false) y vacía el conjunto después de cada actualización, el impulso ocurre una vez por cada pulsación real." },
+    { "en": "floor(0.6 x 8) = 4, and 4 mod 4 = 0, so it shows the first frame of the cycle again: the cycle took exactly 0.5 s and started over.",
+      "es": "floor(0.6 x 8) = 4, y 4 mod 4 = 0, así que se ve otra vez el primer cuadro del ciclo: el ciclo duró exactamente 0.5 s y volvió a empezar." }
+  ],
+  "gd-physics": [
+    { "en": "(0, 60) px/s: the direction is (cos 90, sin 90) = (0, 1), the acceleration (0, 120), and 120 x 0.5 = 60 px/s downwards.",
+      "es": "(0, 60) px/s: la dirección es (cos 90, sen 90) = (0, 1), la aceleración (0, 120), y 120 x 0.5 = 60 px/s hacia abajo." },
+    { "en": "So a tap gives a short hop and a long press a full jump. The player controls the height after leaving the ground, which makes precise platforming possible.",
+      "es": "Para que un toque dé un saltito y una pulsación larga un salto completo. El jugador controla la altura después de despegar, lo que hace posible el plataformeo preciso." },
+    { "en": "No: they only touch at x = 10 (0 < 20 is true but 10 < 10 is false). With <= a box standing on the floor would count as colliding every tick and be pushed or stopped for no reason.",
+      "es": "No: solo se tocan en x = 10 (0 < 20 es verdadero, pero 10 < 10 es falso). Con <= una caja parada sobre el piso contaría como chocando en cada tick y sería empujada o detenida sin razón." },
+    { "en": "Centred it would be 700 - 160 = 540, but the maximum is 768 - 320 = 448, so the camera stays at 448 and the player is drawn at 252 on screen.",
+      "es": "Centrada sería 700 - 160 = 540, pero el máximo es 768 - 320 = 448, así que la cámara se queda en 448 y el jugador se dibuja en 252 en la pantalla." }
+  ],
+  "gd-systems": [
+    { "en": "In an ECS you create an entity with both the flying (velocity, hover) and shooting (weapon) components; existing systems handle it. In a hierarchy you need a new class that inherits from one and copies the other, or multiple inheritance.",
+      "es": "En un ECS creas una entidad con los componentes de volar (velocidad, flotación) y de disparar (arma); los sistemas existentes se encargan. En una jerarquía necesitas una clase nueva que herede de una y copie la otra, o herencia múltiple." },
+    { "en": "It fires on the 7th frame (112 ms) and throws away the extra 12 ms each time, so it fires every 112 ms (about 8.9 times per second). Subtracting the interval keeps the leftover and averages exactly 10.",
+      "es": "Se dispara en el 7.º cuadro (112 ms) y tira los 12 ms sobrantes cada vez, así que se dispara cada 112 ms (unas 8.9 veces por segundo). Restar el intervalo conserva el sobrante y promedia exactamente 10." },
+    { "en": "One life: the second hit lands inside the invulnerability window and is ignored. It prevents one mistake (or one crowd of enemies) from wiping out every life at once, and the blinking tells the player they are safe for a moment.",
+      "es": "Una vida: el segundo golpe cae dentro de la ventana de invulnerabilidad y se ignora. Evita que un solo error (o un grupo de enemigos) borre todas las vidas de golpe, y el parpadeo le avisa al jugador que está a salvo por un momento." },
+    { "en": "Squaring keeps small trauma almost still and makes big hits shake hard, and as trauma decays linearly the shake fades out smoothly instead of stopping abruptly.",
+      "es": "Elevar al cuadrado deja casi quieto el trauma pequeño y hace que los golpes grandes sacudan fuerte, y como el trauma decae de forma lineal, la sacudida se apaga con suavidad en lugar de cortarse de golpe." }
+  ],
+  "gd-ship": [
+    { "en": "Estimates are optimistic and bugs, polish and publishing always take longer, so there is no buffer. Keep 20 to 30% in reserve: plan about 22 hours of musts and shoulds and move the rest to a later version.",
+      "es": "Las estimaciones son optimistas y los errores, el pulido y la publicación siempre tardan más, así que no hay margen. Reserva entre un 20 y un 30%: planea unas 22 horas de lo imprescindible y lo deseable y deja el resto para una versión posterior." },
+    { "en": "The pause telegraphs the change: the player sees the '!' and has a moment to react or hide. It makes the enemy readable and the game feel fair, and it filters out a glimpse that ends immediately (a false alarm).",
+      "es": "La pausa avisa del cambio: el jugador ve el '!' y tiene un momento para reaccionar o esconderse. Hace que el enemigo sea legible y que el juego se sienta justo, y descarta un vistazo que termina enseguida (una falsa alarma)." },
+    { "en": "It wraps around to Play, the first item. If it landed on a disabled item it would keep moving in the same direction until it found an enabled one.",
+      "es": "Da la vuelta hasta Jugar, la primera opción. Si cayera en una opción desactivada, seguiría avanzando en la misma dirección hasta encontrar una activada." },
+    { "en": "A difficulty spike: a 65-point drop means level 4 asks for a much bigger jump in skill than the previous ones. Smooth it by changing one knob at a time (a slightly wider reaction window, fewer hazards) and measure again, or add an intermediate level.",
+      "es": "Un pico de dificultad: una caída de 65 puntos significa que el nivel 4 pide un salto de habilidad mucho mayor que los anteriores. Suavízalo cambiando un parámetro a la vez (una ventana de reacción un poco más amplia, menos peligros) y vuelve a medir, o agrega un nivel intermedio." }
   ]
 }
