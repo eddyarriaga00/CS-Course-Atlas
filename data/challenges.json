@@ -22457,5 +22457,757 @@
     ]
    ]
   }
+ ],
+ "mob-foundations": [
+  {
+   "id": "mob-lifecycle",
+   "lang": "js",
+   "title": {
+    "en": "Lifecycle state machine",
+    "es": "Máquina de estados del ciclo de vida"
+   },
+   "prompt": {
+    "en": "Write `nextPhase(phase, event)` for the app lifecycle. Allowed moves: `\"not running\"` + `\"launch\"` -> `\"active\"`; `\"active\"` + `\"interrupt\"` -> `\"inactive\"`; `\"active\"` or `\"inactive\"` + `\"home\"` -> `\"background\"`; `\"inactive\"` + `\"resume\"` -> `\"active\"`; `\"background\"` + `\"suspend\"` -> `\"suspended\"`; `\"background\"` or `\"suspended\"` + `\"open\"` -> `\"active\"`; `\"background\"` or `\"suspended\"` + `\"kill\"` -> `\"not running\"`. Any other event leaves the phase unchanged.",
+    "es": "Escribe `nextPhase(phase, event)` para el ciclo de vida de la app. Movimientos permitidos: `\"not running\"` + `\"launch\"` -> `\"active\"`; `\"active\"` + `\"interrupt\"` -> `\"inactive\"`; `\"active\"` o `\"inactive\"` + `\"home\"` -> `\"background\"`; `\"inactive\"` + `\"resume\"` -> `\"active\"`; `\"background\"` + `\"suspend\"` -> `\"suspended\"`; `\"background\"` o `\"suspended\"` + `\"open\"` -> `\"active\"`; `\"background\"` o `\"suspended\"` + `\"kill\"` -> `\"not running\"`. Cualquier otro evento deja la fase igual."
+   },
+   "starter": "function nextPhase(phase, event) {\n  // look the move up in a table of allowed transitions\n  return phase;\n}\n",
+   "solution": "function nextPhase(phase, event) {\n  const NEXT = {\n    'not running': { launch: 'active' },\n    active: { interrupt: 'inactive', home: 'background' },\n    inactive: { resume: 'active', home: 'background' },\n    background: { open: 'active', suspend: 'suspended', kill: 'not running' },\n    suspended: { open: 'active', kill: 'not running' }\n  };\n  return (NEXT[phase] && NEXT[phase][event]) || phase;\n}\n",
+   "hint": {
+    "en": "Build an object of objects: `NEXT[phase][event]` gives the new phase. Return it if it exists, otherwise return `phase`.",
+    "es": "Arma un objeto de objetos: `NEXT[phase][event]` da la nueva fase. Devuélvela si existe y, si no, devuelve `phase`."
+   },
+   "tests": [
+    [
+     "nextPhase(\"not running\", \"launch\")",
+     "\"active\""
+    ],
+    [
+     "nextPhase(\"active\", \"home\")",
+     "\"background\""
+    ],
+    [
+     "nextPhase(\"suspended\", \"kill\")",
+     "\"not running\""
+    ],
+    [
+     "nextPhase(\"suspended\", \"interrupt\")",
+     "\"suspended\""
+    ],
+    [
+     "[\"launch\", \"interrupt\", \"resume\", \"home\", \"suspend\", \"open\"].reduce(nextPhase, \"not running\")",
+     "\"active\""
+    ]
+   ]
+  },
+  {
+   "id": "mob-classify-gesture",
+   "lang": "js",
+   "title": {
+    "en": "Classify a gesture",
+    "es": "Clasifica un gesto"
+   },
+   "prompt": {
+    "en": "Write `classify(samples)` where `samples` is a list of `{x, y, t}` touch points (dp and ms). Let `moved` be the largest distance of any sample from the first one. If `moved <= 8`: return `\"long-press\"` when the duration is at least 500ms, else `\"tap\"`. Otherwise, using the first and last samples: if `|dy| > |dx|` return `\"scroll\"`; if `|dx| >= 64` or `|dx| / dt >= 0.5` return `\"swipe-left\"` or `\"swipe-right\"` by the sign of `dx`; else return `\"cancelled\"`.",
+    "es": "Escribe `classify(samples)`, donde `samples` es una lista de puntos de contacto `{x, y, t}` (dp y ms). Sea `moved` la mayor distancia de cualquier muestra a la primera. Si `moved <= 8`: devuelve `\"long-press\"` cuando la duración sea de al menos 500ms y, si no, `\"tap\"`. Si no, usando la primera y la última muestra: si `|dy| > |dx|` devuelve `\"scroll\"`; si `|dx| >= 64` o `|dx| / dt >= 0.5` devuelve `\"swipe-left\"` o `\"swipe-right\"` según el signo de `dx`; si no, devuelve `\"cancelled\"`."
+   },
+   "starter": "function classify(samples) {\n  return \"tap\";\n}\n",
+   "solution": "function classify(samples) {\n  const a = samples[0], b = samples[samples.length - 1];\n  const dx = b.x - a.x, dy = b.y - a.y, dt = b.t - a.t;\n  const moved = Math.max(...samples.map((s) => Math.hypot(s.x - a.x, s.y - a.y)));\n  if (moved <= 8) return dt >= 500 ? \"long-press\" : \"tap\";\n  if (Math.abs(dy) > Math.abs(dx)) return \"scroll\";\n  if (Math.abs(dx) >= 64 || Math.abs(dx) / dt >= 0.5) return dx < 0 ? \"swipe-left\" : \"swipe-right\";\n  return \"cancelled\";\n}\n",
+   "hint": {
+    "en": "Use `Math.hypot(s.x - a.x, s.y - a.y)` for each sample and take the maximum. Check stillness first, then direction, then distance or speed.",
+    "es": "Usa `Math.hypot(s.x - a.x, s.y - a.y)` en cada muestra y toma el máximo. Revisa primero si está quieto, luego la dirección y luego la distancia o la velocidad."
+   },
+   "tests": [
+    [
+     "classify([{x:10,y:10,t:0},{x:12,y:11,t:90}])",
+     "\"tap\""
+    ],
+    [
+     "classify([{x:10,y:10,t:0},{x:13,y:14,t:300},{x:12,y:12,t:700}])",
+     "\"long-press\""
+    ],
+    [
+     "classify([{x:300,y:50,t:0},{x:200,y:55,t:200}])",
+     "\"swipe-left\""
+    ],
+    [
+     "classify([{x:100,y:50,t:0},{x:140,y:52,t:50}])",
+     "\"swipe-right\""
+    ],
+    [
+     "classify([{x:100,y:300,t:0},{x:110,y:150,t:200}])",
+     "\"scroll\""
+    ],
+    [
+     "classify([{x:100,y:50,t:0},{x:130,y:52,t:400}])",
+     "\"cancelled\""
+    ]
+   ]
+  },
+  {
+   "id": "mob-viewport-meta",
+   "lang": "html",
+   "title": {
+    "en": "Make the page phone-sized",
+    "es": "Haz la página del tamaño del teléfono"
+   },
+   "prompt": {
+    "en": "Without a viewport tag, phone browsers render this page about 980px wide and shrink it. Add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` inside `<head>` so CSS pixels match the phone's width in dp.",
+    "es": "Sin una etiqueta viewport, los navegadores de teléfono dibujan esta página con unos 980px de ancho y la achican. Agrega `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">` dentro de `<head>` para que los píxeles CSS coincidan con el ancho del teléfono en dp."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Order status</title>\n</head>\n<body>\n  <h1>Your order is on its way</h1>\n  <p>Arriving in about 20 minutes.</p>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Order status</title>\n</head>\n<body>\n  <h1>Your order is on its way</h1>\n  <p>Arriving in about 20 minutes.</p>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Put the `<meta name=\"viewport\" ...>` line right after the charset line. Do not add `maximum-scale=1`: people must still be able to zoom.",
+    "es": "Pon la línea `<meta name=\"viewport\" ...>` justo después de la del charset. No agregues `maximum-scale=1`: la gente debe poder seguir haciendo zoom."
+   },
+   "checks": [
+    {
+     "sel": "meta[name='viewport'][content*='width=device-width']",
+     "count": 1,
+     "label": {
+      "en": "a viewport meta tag with width=device-width",
+      "es": "una etiqueta meta viewport con width=device-width"
+     }
+    },
+    {
+     "sel": "meta[name='viewport'][content*='initial-scale=1']",
+     "count": 1,
+     "label": {
+      "en": "the viewport sets initial-scale=1",
+      "es": "el viewport fija initial-scale=1"
+     }
+    },
+    {
+     "sel": "meta[name='viewport'][content*='maximum-scale'], meta[name='viewport'][content*='user-scalable']",
+     "count": 0,
+     "label": {
+      "en": "zoom is not disabled",
+      "es": "el zoom no está desactivado"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mob-tap-target",
+   "lang": "css",
+   "title": {
+    "en": "A finger-sized icon button",
+    "es": "Un botón de ícono del tamaño de un dedo"
+   },
+   "prompt": {
+    "en": "The `.icon-btn` close button is only 24x24px, below the 48dp Android minimum. Give `.icon-btn` a `min-width` and `min-height` of `48px` while keeping the 24px icon (`font-size: 24px`).",
+    "es": "El botón de cerrar `.icon-btn` mide solo 24x24px, por debajo del mínimo de 48dp de Android. Dale a `.icon-btn` un `min-width` y un `min-height` de `48px` sin cambiar el ícono de 24px (`font-size: 24px`)."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Banner</title>\n  <style>\n    .banner { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; background: #fde68a; }\n    .icon-btn { width: 24px; height: 24px; padding: 0; border: 0; background: none; font-size: 24px; line-height: 1; }\n  </style>\n</head>\n<body>\n  <div class=\"banner\">\n    <span>New version available</span>\n    <button class=\"icon-btn\" aria-label=\"Close\">&times;</button>\n  </div>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Banner</title>\n  <style>\n    .banner { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; background: #fde68a; }\n    .icon-btn { min-width: 48px; min-height: 48px; padding: 0; border: 0; background: none; font-size: 24px; line-height: 1; }\n  </style>\n</head>\n<body>\n  <div class=\"banner\">\n    <span>New version available</span>\n    <button class=\"icon-btn\" aria-label=\"Close\">&times;</button>\n  </div>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Replace `width: 24px; height: 24px;` with `min-width: 48px; min-height: 48px;`. The glyph stays 24px because `font-size` does not change.",
+    "es": "Reemplaza `width: 24px; height: 24px;` por `min-width: 48px; min-height: 48px;`. El símbolo sigue en 24px porque `font-size` no cambia."
+   },
+   "checks": [
+    {
+     "sel": ".icon-btn",
+     "count": 1,
+     "style": {
+      "minWidth": "48px",
+      "minHeight": "48px"
+     },
+     "label": {
+      "en": "the button is at least 48x48px",
+      "es": "el botón mide al menos 48x48px"
+     }
+    },
+    {
+     "sel": ".icon-btn",
+     "count": 1,
+     "style": {
+      "fontSize": "24px"
+     },
+     "label": {
+      "en": "the icon is still 24px",
+      "es": "el ícono sigue en 24px"
+     }
+    },
+    {
+     "sel": ".icon-btn[aria-label]",
+     "count": 1,
+     "attr": "aria-label",
+     "label": {
+      "en": "the button keeps its accessible name",
+      "es": "el botón conserva su nombre accesible"
+     }
+    }
+   ]
+  }
+ ],
+ "mob-ui-navigation": [
+  {
+   "id": "mob-nav-reducer",
+   "lang": "js",
+   "title": {
+    "en": "A navigation stack reducer",
+    "es": "Un reducer de pila de navegación"
+   },
+   "prompt": {
+    "en": "Write `navigate(stack, action)` that returns a NEW array (do not change `stack`). Actions: `{type: \"push\", screen}` adds the screen on top; `{type: \"pop\"}` removes the top screen but never the root (a one-screen stack stays as it is); `{type: \"popToRoot\"}` keeps only the first screen; `{type: \"replace\", screen}` swaps the top screen. Unknown actions return the stack unchanged.",
+    "es": "Escribe `navigate(stack, action)` que devuelva un arreglo NUEVO (no modifiques `stack`). Acciones: `{type: \"push\", screen}` agrega la pantalla arriba; `{type: \"pop\"}` quita la pantalla de arriba pero nunca la raíz (una pila de una pantalla queda igual); `{type: \"popToRoot\"}` deja solo la primera pantalla; `{type: \"replace\", screen}` cambia la pantalla de arriba. Las acciones desconocidas devuelven la pila sin cambios."
+   },
+   "starter": "function navigate(stack, action) {\n  if (action.type === \"push\") stack.push(action.screen);\n  return stack;\n}\n",
+   "solution": "function navigate(stack, action) {\n  switch (action.type) {\n    case \"push\": return stack.concat([action.screen]);\n    case \"pop\": return stack.length > 1 ? stack.slice(0, -1) : stack.slice();\n    case \"popToRoot\": return stack.slice(0, 1);\n    case \"replace\": return stack.slice(0, -1).concat([action.screen]);\n    default: return stack.slice();\n  }\n}\n",
+   "hint": {
+    "en": "Use `concat`, `slice(0, -1)` and `slice(0, 1)`: they all return new arrays. Guard `pop` with `stack.length > 1`.",
+    "es": "Usa `concat`, `slice(0, -1)` y `slice(0, 1)`: todos devuelven arreglos nuevos. Protege `pop` con `stack.length > 1`."
+   },
+   "tests": [
+    [
+     "navigate([\"Home\"], {type: \"push\", screen: \"Product\"})",
+     "[\"Home\",\"Product\"]"
+    ],
+    [
+     "navigate([\"Home\", \"Product\", \"Reviews\"], {type: \"pop\"})",
+     "[\"Home\",\"Product\"]"
+    ],
+    [
+     "navigate([\"Home\"], {type: \"pop\"})",
+     "[\"Home\"]"
+    ],
+    [
+     "navigate([\"Home\", \"A\", \"B\"], {type: \"popToRoot\"})",
+     "[\"Home\"]"
+    ],
+    [
+     "navigate([\"Home\", \"Login\"], {type: \"replace\", screen: \"Account\"})",
+     "[\"Home\",\"Account\"]"
+    ],
+    [
+     "(() => { const s = [\"Home\"]; navigate(s, {type: \"push\", screen: \"X\"}); return s; })()",
+     "[\"Home\"]"
+    ]
+   ]
+  },
+  {
+   "id": "mob-visible-range",
+   "lang": "js",
+   "title": {
+    "en": "Visible rows of a virtualised list",
+    "es": "Filas visibles de una lista virtualizada"
+   },
+   "prompt": {
+    "en": "Write `visibleRange(scrollTop, viewportHeight, rowHeight, count, overscan)` returning `[first, last]`, the indexes of the rows to build. `first = floor(scrollTop / rowHeight) - overscan`, `last = ceil((scrollTop + viewportHeight) / rowHeight) - 1 + overscan`, both clamped to `0 .. count - 1`.",
+    "es": "Escribe `visibleRange(scrollTop, viewportHeight, rowHeight, count, overscan)` que devuelva `[first, last]`, los índices de las filas que hay que construir. `first = floor(scrollTop / rowHeight) - overscan`, `last = ceil((scrollTop + viewportHeight) / rowHeight) - 1 + overscan`, ambos acotados a `0 .. count - 1`."
+   },
+   "starter": "function visibleRange(scrollTop, viewportHeight, rowHeight, count, overscan) {\n  return [0, count - 1];\n}\n",
+   "solution": "function visibleRange(scrollTop, viewportHeight, rowHeight, count, overscan) {\n  const first = Math.max(0, Math.floor(scrollTop / rowHeight) - overscan);\n  const last = Math.min(count - 1, Math.ceil((scrollTop + viewportHeight) / rowHeight) - 1 + overscan);\n  return [first, last];\n}\n",
+   "hint": {
+    "en": "Compute both ends with `Math.floor` and `Math.ceil`, then clamp with `Math.max(0, ...)` and `Math.min(count - 1, ...)`.",
+    "es": "Calcula ambos extremos con `Math.floor` y `Math.ceil` y luego acótalos con `Math.max(0, ...)` y `Math.min(count - 1, ...)`."
+   },
+   "tests": [
+    [
+     "visibleRange(0, 512, 64, 10000, 3)",
+     "[0,10]"
+    ],
+    [
+     "visibleRange(640, 512, 64, 10000, 3)",
+     "[7,20]"
+    ],
+    [
+     "visibleRange(32, 512, 64, 10000, 0)",
+     "[0,8]"
+    ],
+    [
+     "visibleRange(639488, 512, 64, 10000, 3)",
+     "[9989,9999]"
+    ],
+    [
+     "visibleRange(0, 512, 64, 5, 3)",
+     "[0,4]"
+    ]
+   ]
+  },
+  {
+   "id": "mob-cart-reducer",
+   "lang": "js",
+   "title": {
+    "en": "Cart reducer (unidirectional data flow)",
+    "es": "Reducer del carrito (flujo de datos unidireccional)"
+   },
+   "prompt": {
+    "en": "Write `cart(state, action)` where `state` is an object `{productId: quantity}`. Return a NEW object. `{type: \"add\", id}` adds 1; `{type: \"remove\", id}` subtracts 1 and deletes the key when it reaches 0 (removing a missing id changes nothing); `{type: \"clear\"}` returns `{}`.",
+    "es": "Escribe `cart(state, action)` donde `state` es un objeto `{productId: cantidad}`. Devuelve un objeto NUEVO. `{type: \"add\", id}` suma 1; `{type: \"remove\", id}` resta 1 y borra la clave cuando llega a 0 (quitar un id que no está no cambia nada); `{type: \"clear\"}` devuelve `{}`."
+   },
+   "starter": "function cart(state, action) {\n  state[action.id] = (state[action.id] || 0) + 1;\n  return state;\n}\n",
+   "solution": "function cart(state, action) {\n  const next = Object.assign({}, state);\n  if (action.type === \"add\") next[action.id] = (next[action.id] || 0) + 1;\n  else if (action.type === \"remove\" && next[action.id]) {\n    next[action.id] -= 1;\n    if (next[action.id] === 0) delete next[action.id];\n  } else if (action.type === \"clear\") return {};\n  return next;\n}\n",
+   "hint": {
+    "en": "Start with `const next = Object.assign({}, state)` and only change `next`. For remove, check the key exists, subtract, and `delete` it at 0.",
+    "es": "Empieza con `const next = Object.assign({}, state)` y cambia solo `next`. Para remove, revisa que la clave exista, resta y bórrala con `delete` al llegar a 0."
+   },
+   "tests": [
+    [
+     "cart({}, {type: \"add\", id: 7})",
+     "{\"7\":1}"
+    ],
+    [
+     "cart({\"7\": 1}, {type: \"add\", id: 7})",
+     "{\"7\":2}"
+    ],
+    [
+     "cart({\"7\": 1, \"9\": 2}, {type: \"remove\", id: 7})",
+     "{\"9\":2}"
+    ],
+    [
+     "cart({\"9\": 2}, {type: \"remove\", id: 5})",
+     "{\"9\":2}"
+    ],
+    [
+     "cart({\"9\": 2}, {type: \"clear\"})",
+     "{}"
+    ],
+    [
+     "(() => { const s = {\"1\": 1}; cart(s, {type: \"add\", id: 1}); return s; })()",
+     "{\"1\":1}"
+    ]
+   ]
+  },
+  {
+   "id": "mob-label-icon",
+   "lang": "html",
+   "title": {
+    "en": "Name the icon buttons",
+    "es": "Ponle nombre a los botones de ícono"
+   },
+   "prompt": {
+    "en": "VoiceOver and TalkBack read these two icon buttons as just \"button\". Give the search button `aria-label=\"Search\"` and the cart button `aria-label=\"Cart, 2 items\"`. Keep them as `<button>` elements.",
+    "es": "VoiceOver y TalkBack leen estos dos botones de ícono solo como \"botón\". Dale al botón de búsqueda `aria-label=\"Search\"` y al del carrito `aria-label=\"Cart, 2 items\"`. Mantenlos como elementos `<button>`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Toolbar</title>\n</head>\n<body>\n  <header class=\"appbar\">\n    <h1>Shop</h1>\n    <button class=\"icon search\">&#128269;</button>\n    <button class=\"icon cart\">&#128722;<span class=\"badge\">2</span></button>\n  </header>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Toolbar</title>\n</head>\n<body>\n  <header class=\"appbar\">\n    <h1>Shop</h1>\n    <button class=\"icon search\" aria-label=\"Search\">&#128269;</button>\n    <button class=\"icon cart\" aria-label=\"Cart, 2 items\">&#128722;<span class=\"badge\">2</span></button>\n  </header>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Add the attribute to each opening tag, for example `<button class=\"icon search\" aria-label=\"Search\">`. The label replaces the emoji as the button's name.",
+    "es": "Agrega el atributo a cada etiqueta de apertura, por ejemplo `<button class=\"icon search\" aria-label=\"Search\">`. La etiqueta reemplaza al emoji como nombre del botón."
+   },
+   "checks": [
+    {
+     "sel": "button.search[aria-label='Search']",
+     "count": 1,
+     "label": {
+      "en": "the search button is named \"Search\"",
+      "es": "el botón de búsqueda se llama \"Search\""
+     }
+    },
+    {
+     "sel": "button.cart[aria-label='Cart, 2 items']",
+     "count": 1,
+     "label": {
+      "en": "the cart button is named \"Cart, 2 items\"",
+      "es": "el botón del carrito se llama \"Cart, 2 items\""
+     }
+    },
+    {
+     "sel": "button.icon",
+     "count": 2,
+     "label": {
+      "en": "both are still <button> elements",
+      "es": "ambos siguen siendo elementos <button>"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mob-email-field",
+   "lang": "html",
+   "title": {
+    "en": "An email field that helps the thumb",
+    "es": "Un campo de correo que ayuda al pulgar"
+   },
+   "prompt": {
+    "en": "Turn the plain text input into a mobile-friendly email field: add `type=\"email\"`, `autocomplete=\"email\"` and `enterkeyhint=\"next\"`, and connect the existing `<label>` by giving the input `id=\"email\"`.",
+    "es": "Convierte el campo de texto simple en un campo de correo amigable para el teléfono: agrega `type=\"email\"`, `autocomplete=\"email\"` y `enterkeyhint=\"next\"`, y conecta la `<label>` existente dándole al campo `id=\"email\"`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Sign in</title>\n</head>\n<body>\n  <form>\n    <label for=\"email\">Email</label>\n    <input name=\"email\">\n    <button>Continue</button>\n  </form>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Sign in</title>\n</head>\n<body>\n  <form>\n    <label for=\"email\">Email</label>\n    <input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" enterkeyhint=\"next\">\n    <button>Continue</button>\n  </form>\n</body>\n</html>\n",
+   "hint": {
+    "en": "All four attributes go on the `<input>`: `id=\"email\" type=\"email\" autocomplete=\"email\" enterkeyhint=\"next\"`.",
+    "es": "Los cuatro atributos van en el `<input>`: `id=\"email\" type=\"email\" autocomplete=\"email\" enterkeyhint=\"next\"`."
+   },
+   "checks": [
+    {
+     "sel": "input#email[type='email']",
+     "count": 1,
+     "label": {
+      "en": "an input with id=\"email\" and type=\"email\"",
+      "es": "un campo con id=\"email\" y type=\"email\""
+     }
+    },
+    {
+     "sel": "input#email[autocomplete='email']",
+     "count": 1,
+     "label": {
+      "en": "autocomplete=\"email\" for autofill",
+      "es": "autocomplete=\"email\" para el autocompletado"
+     }
+    },
+    {
+     "sel": "input#email[enterkeyhint='next']",
+     "count": 1,
+     "label": {
+      "en": "the return key says Next",
+      "es": "la tecla de retorno dice Siguiente"
+     }
+    }
+   ]
+  }
+ ],
+ "mob-data": [
+  {
+   "id": "mob-backoff",
+   "lang": "js",
+   "title": {
+    "en": "Exponential backoff schedule",
+    "es": "Calendario de espera exponencial"
+   },
+   "prompt": {
+    "en": "Write `backoffDelays(retries, base, cap)` that returns the waiting time in ms before each of `retries` retries: `base * 2^i` for `i = 0, 1, ...`, but never more than `cap`.",
+    "es": "Escribe `backoffDelays(retries, base, cap)` que devuelva el tiempo de espera en ms antes de cada uno de los `retries` reintentos: `base * 2^i` para `i = 0, 1, ...`, pero nunca más que `cap`."
+   },
+   "starter": "function backoffDelays(retries, base, cap) {\n  const delays = [];\n  for (let i = 0; i < retries; i++) delays.push(base);\n  return delays;\n}\n",
+   "solution": "function backoffDelays(retries, base, cap) {\n  const delays = [];\n  for (let i = 0; i < retries; i++) delays.push(Math.min(cap, base * Math.pow(2, i)));\n  return delays;\n}\n",
+   "hint": {
+    "en": "Each delay is `Math.min(cap, base * Math.pow(2, i))`.",
+    "es": "Cada espera es `Math.min(cap, base * Math.pow(2, i))`."
+   },
+   "tests": [
+    [
+     "backoffDelays(4, 1000, 30000)",
+     "[1000,2000,4000,8000]"
+    ],
+    [
+     "backoffDelays(6, 500, 8000)",
+     "[500,1000,2000,4000,8000,8000]"
+    ],
+    [
+     "backoffDelays(0, 1000, 8000)",
+     "[]"
+    ],
+    [
+     "backoffDelays(3, 250, 600)",
+     "[250,500,600]"
+    ]
+   ]
+  },
+  {
+   "id": "mob-cache-decision",
+   "lang": "js",
+   "title": {
+    "en": "Stale-while-revalidate decision",
+    "es": "Decisión de stale-while-revalidate"
+   },
+   "prompt": {
+    "en": "Write `cacheDecision(age, maxAge, swr, online)`. `age` is the cached entry's age in seconds, or `null` if nothing is cached. Return `\"fetch\"` (no cache, online), `\"error\"` (no cache, offline), `\"fresh\"` (age <= maxAge), `\"stale-revalidate\"` (online and age <= maxAge + swr), `\"offline-stale\"` (offline with an older entry) or `\"fetch\"` (online and older than maxAge + swr).",
+    "es": "Escribe `cacheDecision(age, maxAge, swr, online)`. `age` es la antigüedad de la entrada guardada en segundos, o `null` si no hay nada guardado. Devuelve `\"fetch\"` (sin caché, con conexión), `\"error\"` (sin caché, sin conexión), `\"fresh\"` (age <= maxAge), `\"stale-revalidate\"` (con conexión y age <= maxAge + swr), `\"offline-stale\"` (sin conexión con una entrada más vieja) o `\"fetch\"` (con conexión y más vieja que maxAge + swr)."
+   },
+   "starter": "function cacheDecision(age, maxAge, swr, online) {\n  return online ? \"fetch\" : \"error\";\n}\n",
+   "solution": "function cacheDecision(age, maxAge, swr, online) {\n  if (age === null) return online ? \"fetch\" : \"error\";\n  if (age <= maxAge) return \"fresh\";\n  if (!online) return \"offline-stale\";\n  return age <= maxAge + swr ? \"stale-revalidate\" : \"fetch\";\n}\n",
+   "hint": {
+    "en": "Check in this order: no entry, fresh, offline, then the stale window.",
+    "es": "Revisa en este orden: sin entrada, fresca, sin conexión y luego la ventana de tolerancia."
+   },
+   "tests": [
+    [
+     "cacheDecision(null, 60, 300, true)",
+     "\"fetch\""
+    ],
+    [
+     "cacheDecision(null, 60, 300, false)",
+     "\"error\""
+    ],
+    [
+     "cacheDecision(30, 60, 300, false)",
+     "\"fresh\""
+    ],
+    [
+     "cacheDecision(200, 60, 300, true)",
+     "\"stale-revalidate\""
+    ],
+    [
+     "cacheDecision(800, 60, 300, false)",
+     "\"offline-stale\""
+    ],
+    [
+     "cacheDecision(900, 60, 300, true)",
+     "\"fetch\""
+    ]
+   ]
+  },
+  {
+   "id": "mob-three-way-merge",
+   "lang": "js",
+   "title": {
+    "en": "Field-level three-way merge",
+    "es": "Fusión por campo a tres vías"
+   },
+   "prompt": {
+    "en": "Write `merge3(base, mine, theirs)`. All three objects have the same keys. For each key of `base`, in order: if `mine` equals `base` take `theirs`; else if `theirs` equals `base` take `mine`; else if `mine` equals `theirs` take it; otherwise it is a conflict: take `theirs` and add the key to `conflicts`. Return `{merged, conflicts}`. Values are strings, numbers or booleans.",
+    "es": "Escribe `merge3(base, mine, theirs)`. Los tres objetos tienen las mismas claves. Para cada clave de `base`, en orden: si `mine` es igual a `base` toma `theirs`; si no, si `theirs` es igual a `base` toma `mine`; si no, si `mine` es igual a `theirs` tómalo; si no, es un conflicto: toma `theirs` y agrega la clave a `conflicts`. Devuelve `{merged, conflicts}`. Los valores son textos, números o booleanos."
+   },
+   "starter": "function merge3(base, mine, theirs) {\n  return { merged: Object.assign({}, mine), conflicts: [] };\n}\n",
+   "solution": "function merge3(base, mine, theirs) {\n  const merged = {}, conflicts = [];\n  for (const k of Object.keys(base)) {\n    if (mine[k] === base[k]) merged[k] = theirs[k];\n    else if (theirs[k] === base[k] || mine[k] === theirs[k]) merged[k] = mine[k];\n    else { merged[k] = theirs[k]; conflicts.push(k); }\n  }\n  return { merged, conflicts };\n}\n",
+   "hint": {
+    "en": "Loop over `Object.keys(base)` and build a new `merged` object; only when both sides changed the field to different values is it a conflict.",
+    "es": "Recorre `Object.keys(base)` y arma un objeto `merged` nuevo; solo es conflicto cuando ambos lados cambiaron el campo a valores distintos."
+   },
+   "tests": [
+    [
+     "merge3({t:\"A\",n:1}, {t:\"B\",n:1}, {t:\"A\",n:2})",
+     "{\"merged\":{\"t\":\"B\",\"n\":2},\"conflicts\":[]}"
+    ],
+    [
+     "merge3({t:\"A\",n:1}, {t:\"B\",n:1}, {t:\"C\",n:1})",
+     "{\"merged\":{\"t\":\"C\",\"n\":1},\"conflicts\":[\"t\"]}"
+    ],
+    [
+     "merge3({t:\"A\",d:false}, {t:\"B\",d:true}, {t:\"B\",d:false})",
+     "{\"merged\":{\"t\":\"B\",\"d\":true},\"conflicts\":[]}"
+    ],
+    [
+     "merge3({x:1}, {x:1}, {x:1})",
+     "{\"merged\":{\"x\":1},\"conflicts\":[]}"
+    ]
+   ]
+  },
+  {
+   "id": "mob-token-plan",
+   "lang": "js",
+   "title": {
+    "en": "Send, refresh or sign in?",
+    "es": "¿Enviar, renovar o iniciar sesión?"
+   },
+   "prompt": {
+    "en": "Write `planRequest(tokens, now)`. `tokens` is `{accessExp, refreshExp}` (ms timestamps, or `null` when missing). Return `\"send\"` if the access token is still valid for more than 30,000 ms, otherwise `\"refresh\"` if the refresh token has not expired (`now < refreshExp`), otherwise `\"sign-in\"`.",
+    "es": "Escribe `planRequest(tokens, now)`. `tokens` es `{accessExp, refreshExp}` (marcas de tiempo en ms, o `null` si faltan). Devuelve `\"send\"` si al token de acceso le quedan más de 30,000 ms de validez; si no, `\"refresh\"` si el token de actualización no venció (`now < refreshExp`); si no, `\"sign-in\"`."
+   },
+   "starter": "function planRequest(tokens, now) {\n  return \"send\";\n}\n",
+   "solution": "function planRequest(tokens, now) {\n  if (tokens.accessExp !== null && tokens.accessExp - now > 30000) return \"send\";\n  if (tokens.refreshExp !== null && now < tokens.refreshExp) return \"refresh\";\n  return \"sign-in\";\n}\n",
+   "hint": {
+    "en": "Compare `tokens.accessExp - now` with 30000 first, then `now < tokens.refreshExp`. Treat `null` as missing.",
+    "es": "Compara primero `tokens.accessExp - now` con 30000 y luego `now < tokens.refreshExp`. Trata `null` como ausente."
+   },
+   "tests": [
+    [
+     "planRequest({accessExp: 900000, refreshExp: 9000000}, 0)",
+     "\"send\""
+    ],
+    [
+     "planRequest({accessExp: 900000, refreshExp: 9000000}, 880000)",
+     "\"refresh\""
+    ],
+    [
+     "planRequest({accessExp: null, refreshExp: 9000000}, 5000)",
+     "\"refresh\""
+    ],
+    [
+     "planRequest({accessExp: 900000, refreshExp: 9000000}, 9000000)",
+     "\"sign-in\""
+    ],
+    [
+     "planRequest({accessExp: null, refreshExp: null}, 0)",
+     "\"sign-in\""
+    ]
+   ]
+  }
+ ],
+ "mob-shipping": [
+  {
+   "id": "mob-permission-ui",
+   "lang": "js",
+   "title": {
+    "en": "What to show for a permission",
+    "es": "Qué mostrar para un permiso"
+   },
+   "prompt": {
+    "en": "Write `permissionUi(platform, status, denials)`. Return `\"use\"` when `status` is `\"granted\"`, `\"explain-then-ask\"` when it is `\"not-asked\"`. When it is `\"denied\"`: on `\"android\"` with fewer than 2 denials return `\"rationale-then-ask\"`; otherwise (iOS, or Android denied twice) return `\"settings-or-fallback\"`.",
+    "es": "Escribe `permissionUi(platform, status, denials)`. Devuelve `\"use\"` cuando `status` sea `\"granted\"` y `\"explain-then-ask\"` cuando sea `\"not-asked\"`. Cuando sea `\"denied\"`: en `\"android\"` con menos de 2 negativas devuelve `\"rationale-then-ask\"`; en otro caso (iOS, o Android negado dos veces) devuelve `\"settings-or-fallback\"`."
+   },
+   "starter": "function permissionUi(platform, status, denials) {\n  return status === \"granted\" ? \"use\" : \"explain-then-ask\";\n}\n",
+   "solution": "function permissionUi(platform, status, denials) {\n  if (status === \"granted\") return \"use\";\n  if (status === \"not-asked\") return \"explain-then-ask\";\n  if (platform === \"android\" && denials < 2) return \"rationale-then-ask\";\n  return \"settings-or-fallback\";\n}\n",
+   "hint": {
+    "en": "Handle granted and not-asked first. For denied, only Android with `denials < 2` may ask again.",
+    "es": "Resuelve primero granted y not-asked. Para denied, solo Android con `denials < 2` puede volver a pedir."
+   },
+   "tests": [
+    [
+     "permissionUi(\"ios\", \"granted\", 0)",
+     "\"use\""
+    ],
+    [
+     "permissionUi(\"android\", \"not-asked\", 0)",
+     "\"explain-then-ask\""
+    ],
+    [
+     "permissionUi(\"ios\", \"denied\", 1)",
+     "\"settings-or-fallback\""
+    ],
+    [
+     "permissionUi(\"android\", \"denied\", 1)",
+     "\"rationale-then-ask\""
+    ],
+    [
+     "permissionUi(\"android\", \"denied\", 2)",
+     "\"settings-or-fallback\""
+    ]
+   ]
+  },
+  {
+   "id": "mob-route-push",
+   "lang": "js",
+   "title": {
+    "en": "Route a push message",
+    "es": "Enruta un mensaje push"
+   },
+   "prompt": {
+    "en": "Write `routePush(appState, msg)`. `msg` has `channelOn` (boolean) and an optional `title`. Return `\"drop\"` if `channelOn` is false; `\"background-refresh\"` if there is no `title` (data-only message); `\"in-app-banner\"` if `appState` is `\"foreground\"`; otherwise `\"system-tray\"`.",
+    "es": "Escribe `routePush(appState, msg)`. `msg` tiene `channelOn` (booleano) y un `title` opcional. Devuelve `\"drop\"` si `channelOn` es false; `\"background-refresh\"` si no hay `title` (mensaje solo de datos); `\"in-app-banner\"` si `appState` es `\"foreground\"`; si no, `\"system-tray\"`."
+   },
+   "starter": "function routePush(appState, msg) {\n  return \"system-tray\";\n}\n",
+   "solution": "function routePush(appState, msg) {\n  if (!msg.channelOn) return \"drop\";\n  if (!msg.title) return \"background-refresh\";\n  return appState === \"foreground\" ? \"in-app-banner\" : \"system-tray\";\n}\n",
+   "hint": {
+    "en": "Check the channel first, then whether it is data-only, then the app state.",
+    "es": "Revisa primero el canal, luego si es solo de datos y luego el estado de la app."
+   },
+   "tests": [
+    [
+     "routePush(\"background\", {title: \"Shipped\", channelOn: true})",
+     "\"system-tray\""
+    ],
+    [
+     "routePush(\"foreground\", {title: \"Shipped\", channelOn: true})",
+     "\"in-app-banner\""
+    ],
+    [
+     "routePush(\"background\", {channelOn: true})",
+     "\"background-refresh\""
+    ],
+    [
+     "routePush(\"foreground\", {title: \"Sale\", channelOn: false})",
+     "\"drop\""
+    ]
+   ]
+  },
+  {
+   "id": "mob-jank",
+   "lang": "js",
+   "title": {
+    "en": "Count janky frames",
+    "es": "Cuenta los cuadros con tirones"
+   },
+   "prompt": {
+    "en": "Write `jankReport(frames, hz)` for a list of frame times in ms. A frame is late when it takes longer than `1000 / hz` ms. Return `{late, percent}` where `percent` is the share of late frames rounded to a whole number.",
+    "es": "Escribe `jankReport(frames, hz)` para una lista de tiempos por cuadro en ms. Un cuadro llega tarde cuando tarda más de `1000 / hz` ms. Devuelve `{late, percent}`, donde `percent` es el porcentaje de cuadros tardíos redondeado a un entero."
+   },
+   "starter": "function jankReport(frames, hz) {\n  return { late: 0, percent: 0 };\n}\n",
+   "solution": "function jankReport(frames, hz) {\n  const late = frames.filter((ms) => ms > 1000 / hz).length;\n  return { late, percent: Math.round(100 * late / frames.length) };\n}\n",
+   "hint": {
+    "en": "Filter with `ms > 1000 / hz`, then `Math.round(100 * late / frames.length)`.",
+    "es": "Filtra con `ms > 1000 / hz` y luego usa `Math.round(100 * late / frames.length)`."
+   },
+   "tests": [
+    [
+     "jankReport([10, 12, 20, 15], 60)",
+     "{\"late\":1,\"percent\":25}"
+    ],
+    [
+     "jankReport([10, 12, 20, 15], 120)",
+     "{\"late\":4,\"percent\":100}"
+    ],
+    [
+     "jankReport([16, 17, 16.6, 16.7], 60)",
+     "{\"late\":2,\"percent\":50}"
+    ],
+    [
+     "jankReport([5, 6, 7], 90)",
+     "{\"late\":0,\"percent\":0}"
+    ]
+   ]
+  },
+  {
+   "id": "mob-compare-versions",
+   "lang": "js",
+   "title": {
+    "en": "Compare app versions",
+    "es": "Compara versiones de la app"
+   },
+   "prompt": {
+    "en": "Write `compareVersions(a, b)` for versions like `\"2.10.0\"`. Compare major, then minor, then patch as numbers. Return `-1` if `a` is older, `1` if newer and `0` if equal.",
+    "es": "Escribe `compareVersions(a, b)` para versiones como `\"2.10.0\"`. Compara major, luego minor y luego patch como números. Devuelve `-1` si `a` es más vieja, `1` si es más nueva y `0` si son iguales."
+   },
+   "starter": "function compareVersions(a, b) {\n  return a < b ? -1 : a > b ? 1 : 0;\n}\n",
+   "solution": "function compareVersions(a, b) {\n  const x = a.split(\".\").map(Number), y = b.split(\".\").map(Number);\n  for (let i = 0; i < 3; i++) {\n    if (x[i] !== y[i]) return x[i] < y[i] ? -1 : 1;\n  }\n  return 0;\n}\n",
+   "hint": {
+    "en": "Split on `.` and map to `Number`; comparing the strings would put \"2.10.0\" before \"2.9.3\".",
+    "es": "Separa por `.` y convierte con `Number`; comparar los textos pondría \"2.10.0\" antes que \"2.9.3\"."
+   },
+   "tests": [
+    [
+     "compareVersions(\"2.10.0\", \"2.9.3\")",
+     "1"
+    ],
+    [
+     "compareVersions(\"2.3.0\", \"2.3.1\")",
+     "-1"
+    ],
+    [
+     "compareVersions(\"1.0.0\", \"1.0.0\")",
+     "0"
+    ],
+    [
+     "compareVersions(\"3.0.0\", \"2.99.99\")",
+     "1"
+    ],
+    [
+     "compareVersions(\"2.3.0\", \"10.0.0\")",
+     "-1"
+    ]
+   ]
+  },
+  {
+   "id": "mob-rollout",
+   "lang": "js",
+   "title": {
+    "en": "Next step of a staged rollout",
+    "es": "Siguiente paso de un lanzamiento gradual"
+   },
+   "prompt": {
+    "en": "Write `nextRollout(percent, crashFree)`. The steps are `[1, 2, 5, 10, 20, 50, 100]` and `percent` is the current step (or 0 before starting). If `crashFree` is below 99.5 return `\"halt\"`. Otherwise return the next step, staying at 100 once there.",
+    "es": "Escribe `nextRollout(percent, crashFree)`. Los pasos son `[1, 2, 5, 10, 20, 50, 100]` y `percent` es el paso actual (o 0 antes de empezar). Si `crashFree` es menor que 99.5 devuelve `\"halt\"`. Si no, devuelve el siguiente paso, quedándote en 100 una vez ahí."
+   },
+   "starter": "function nextRollout(percent, crashFree) {\n  return 100;\n}\n",
+   "solution": "function nextRollout(percent, crashFree) {\n  if (crashFree < 99.5) return \"halt\";\n  const steps = [1, 2, 5, 10, 20, 50, 100];\n  const next = steps.find((s) => s > percent);\n  return next === undefined ? 100 : next;\n}\n",
+   "hint": {
+    "en": "Check the crash-free rate first, then use `steps.find((s) => s > percent)`; it returns `undefined` at 100.",
+    "es": "Revisa primero la tasa sin fallos y luego usa `steps.find((s) => s > percent)`; devuelve `undefined` en 100."
+   },
+   "tests": [
+    [
+     "nextRollout(0, 99.9)",
+     "1"
+    ],
+    [
+     "nextRollout(5, 99.7)",
+     "10"
+    ],
+    [
+     "nextRollout(20, 99.4)",
+     "\"halt\""
+    ],
+    [
+     "nextRollout(50, 99.5)",
+     "100"
+    ],
+    [
+     "nextRollout(100, 99.9)",
+     "100"
+    ]
+   ]
+  }
  ]
 }

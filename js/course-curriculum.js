@@ -1191,6 +1191,30 @@ window.COURSE_CURRICULUM = {
           "cg-advanced"
         ]
       }
+    ],
+    "mobile-dev": [
+      {
+        "id": "mob-building",
+        "title": {
+          "en": "Building the App",
+          "es": "Construir la app"
+        },
+        "modules": [
+          "mob-foundations",
+          "mob-ui-navigation"
+        ]
+      },
+      {
+        "id": "mob-shipping-unit",
+        "title": {
+          "en": "Data and Shipping",
+          "es": "Datos y publicación"
+        },
+        "modules": [
+          "mob-data",
+          "mob-shipping"
+        ]
+      }
     ]
   },
   "modules": {
@@ -57989,6 +58013,1319 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Reproducibility lets you share worlds by seed, test generators and debug them. A seed does not make numbers more random; it makes them repeatable.",
             "es": "La reproducibilidad permite compartir mundos por su semilla, probar los generadores y depurarlos. Una semilla no hace los números más aleatorios; los hace repetibles."
+          }
+        }
+      ]
+    },
+    "mob-foundations": {
+      "minutes": 110,
+      "prerequisites": [
+        "js-functions-scope",
+        "hci-design"
+      ],
+      "whyItMatters": {
+        "en": "A phone app lives in a much harsher world than a web page on a laptop. The operating system can freeze or kill it at any moment, the screen is small and comes in hundreds of sizes and densities, and people use it with a thumb while walking. Before you write a line of Swift, Kotlin, React Native or Flutter you have to choose one of those stacks, and then every framework asks you to think the same way: describe the screen from state, save work when the app leaves the foreground, lay out in density-independent units inside the safe area and make every target big enough for a finger. Learn these ideas once and they transfer to any of the four toolkits.",
+        "es": "Una app de teléfono vive en un mundo mucho más duro que una página web en una laptop. El sistema operativo puede congelarla o cerrarla en cualquier momento, la pantalla es chica y viene en cientos de tamaños y densidades, y la gente la usa con el pulgar mientras camina. Antes de escribir una línea de Swift, Kotlin, React Native o Flutter tienes que elegir una de esas tecnologías, y después todos los frameworks te piden pensar igual: describir la pantalla a partir del estado, guardar el trabajo cuando la app sale del primer plano, maquetar con unidades independientes de la densidad dentro del área segura y hacer que cada zona de toque sea lo bastante grande para un dedo. Aprende estas ideas una vez y te sirven en cualquiera de los cuatro kits."
+      },
+      "objectives": {
+        "en": [
+          "Compare native, cross-platform and web/PWA apps on performance, device access, cost, reach and feel, and justify a choice for a given project.",
+          "Model the app lifecycle (active, inactive, background, suspended, not running) and save and restore state at the right transitions.",
+          "Explain declarative UI as view = f(state) and recognise it in SwiftUI, Jetpack Compose, React Native and Flutter.",
+          "Lay out screens with stacks and flex in density-independent units, respecting safe-area insets and user font scaling.",
+          "Size tap targets to platform minimums and classify taps, long presses, swipes and scrolls with distance, time and velocity thresholds."
+        ],
+        "es": [
+          "Comparar apps nativas, multiplataforma y web/PWA en rendimiento, acceso al dispositivo, costo, alcance y sensación, y justificar una elección para un proyecto concreto.",
+          "Modelar el ciclo de vida de la app (activa, inactiva, en segundo plano, suspendida, sin ejecutar) y guardar y restaurar el estado en las transiciones correctas.",
+          "Explicar la UI declarativa como vista = f(estado) y reconocerla en SwiftUI, Jetpack Compose, React Native y Flutter.",
+          "Maquetar pantallas con pilas y flex en unidades independientes de la densidad, respetando las áreas seguras y la escala de fuente del usuario.",
+          "Dimensionar las zonas de toque según los mínimos de cada plataforma y clasificar toques, pulsaciones largas, deslizamientos y desplazamientos con umbrales de distancia, tiempo y velocidad."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Write JavaScript functions, closures and objects and update the DOM (JavaScript in Depth)",
+          "Apply visual hierarchy, contrast and feedback states to an interface (Human-Computer Interaction)"
+        ],
+        "es": [
+          "Escribir funciones, closures y objetos en JavaScript y actualizar el DOM (JavaScript a fondo)",
+          "Aplicar jerarquía visual, contraste y estados de retroalimentación a una interfaz (Interacción humano-computadora)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Native gives the best performance and device access, cross-platform halves the UI work, and the web wins on reach; pick by the needs that differ most.",
+          "Your app does not decide when it runs: save state when it leaves the foreground, because a suspended app can be killed without another callback.",
+          "Declarative UI means writing view(state) once; the framework re-runs it and patches only what changed, so the screen cannot drift out of sync.",
+          "Lay out in dp or points, never physical pixels; keep content inside the safe area and let text grow with the user's font size.",
+          "Make touch targets at least 48dp (Android) or 44pt (iOS), and tell gestures apart with slop, time and velocity thresholds."
+        ],
+        "es": [
+          "Lo nativo da el mejor rendimiento y acceso al dispositivo, lo multiplataforma reduce a la mitad el trabajo de UI y la web gana en alcance; elige según las necesidades que más difieren.",
+          "Tu app no decide cuándo se ejecuta: guarda el estado cuando sale del primer plano, porque una app suspendida puede cerrarse sin ningún otro aviso.",
+          "UI declarativa significa escribir vista(estado) una vez; el framework la vuelve a ejecutar y solo aplica lo que cambió, así que la pantalla no puede desincronizarse.",
+          "Maqueta en dp o puntos, nunca en píxeles físicos; mantén el contenido dentro del área segura y deja que el texto crezca con el tamaño de fuente del usuario.",
+          "Haz las zonas de toque de al menos 48dp (Android) o 44pt (iOS), y distingue los gestos con umbrales de tolerancia, tiempo y velocidad."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Choosing a stack because it is popular instead of listing what the app really needs (device APIs, offline, store presence, team skills).",
+          "Saving data only in onDestroy or when the user taps Save: the OS often kills a background app without calling anything.",
+          "Hard-coding pixel sizes or a fixed height for text, which breaks on other densities and when the user enlarges the font.",
+          "Tiny icon buttons and gestures with no visible alternative, such as delete only by swiping."
+        ],
+        "es": [
+          "Elegir una tecnología porque está de moda en vez de listar lo que la app realmente necesita (APIs del dispositivo, modo sin conexión, presencia en tiendas, habilidades del equipo).",
+          "Guardar los datos solo en onDestroy o cuando el usuario toca Guardar: el sistema muchas veces cierra una app en segundo plano sin llamar a nada.",
+          "Fijar tamaños en píxeles o una altura fija para el texto, lo que falla en otras densidades y cuando el usuario agranda la fuente.",
+          "Botones de ícono diminutos y gestos sin alternativa visible, como borrar solo deslizando."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the lifecycle example, add an \"interrupt\" right after the relaunch and predict the new log before running it.",
+          "Core: add a fourth project to the stack picker (a fitness tracker that reads step counts in the background) and check whether the scores match your intuition.",
+          "Core: extend the gesture recogniser with a \"double-tap\" (two taps less than 300ms apart) and make it star a mail.",
+          "Stretch: rewrite the imperative half of the cart example so it is driven by a single render(state) function, and count the DOM operations again."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo del ciclo de vida, agrega un \"interrupt\" justo después del nuevo lanzamiento y predice el registro antes de ejecutarlo.",
+          "Núcleo: agrega un cuarto proyecto al selector de tecnología (una app de ejercicio que lee los pasos en segundo plano) y revisa si los puntajes coinciden con tu intuición.",
+          "Núcleo: amplía el reconocedor de gestos con un \"doble toque\" (dos toques con menos de 300ms entre sí) y haz que marque un correo con estrella.",
+          "Desafío: reescribe la mitad imperativa del ejemplo del carrito para que la controle una sola función render(state), y vuelve a contar las operaciones del DOM."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Name one need that pushes a project towards native and one that pushes it towards a web app.",
+          "Why is the move to the background, not app termination, the moment to save a draft?",
+          "In a declarative framework, what do you change to update a badge on screen?",
+          "A 48dp button is shown on a 3x (xxhdpi) phone. How many physical pixels wide is it, and why do we not write that number in code?"
+        ],
+        "es": [
+          "Nombra una necesidad que empuja un proyecto hacia lo nativo y otra que lo empuja hacia una app web.",
+          "¿Por qué el paso a segundo plano, y no el cierre de la app, es el momento de guardar un borrador?",
+          "En un framework declarativo, ¿qué cambias para actualizar un contador en pantalla?",
+          "Un botón de 48dp se muestra en un teléfono 3x (xxhdpi). ¿Cuántos píxeles físicos mide de ancho, y por qué no escribimos ese número en el código?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Native, Cross-Platform and Web Apps",
+            "es": "Apps nativas, multiplataforma y web"
+          },
+          "definition": {
+            "en": "Native apps are written with each platform's own language and UI toolkit (Swift and SwiftUI on iOS, Kotlin and Jetpack Compose on Android). Cross-platform frameworks share one codebase: React Native maps JavaScript components to native widgets, Flutter draws its own widgets with Dart. Web apps and PWAs run in the browser and can be installed, with less device access.",
+            "es": "Las apps nativas se escriben con el lenguaje y el kit de UI de cada plataforma (Swift y SwiftUI en iOS, Kotlin y Jetpack Compose en Android). Los frameworks multiplataforma comparten un solo código: React Native traduce componentes de JavaScript a widgets nativos y Flutter dibuja sus propios widgets con Dart. Las apps web y las PWA corren en el navegador y se pueden instalar, con menos acceso al dispositivo."
+          }
+        },
+        {
+          "term": {
+            "en": "The App Lifecycle",
+            "es": "El ciclo de vida de la app"
+          },
+          "definition": {
+            "en": "The sequence of states the operating system moves an app through: not running, active (in front and receiving touches), inactive (visible but interrupted), background and suspended. The app gets callbacks on these transitions and must save its state before it can be killed.",
+            "es": "La secuencia de estados por los que el sistema operativo lleva a una app: sin ejecutar, activa (al frente y recibiendo toques), inactiva (visible pero interrumpida), en segundo plano y suspendida. La app recibe avisos en estas transiciones y debe guardar su estado antes de que puedan cerrarla."
+          }
+        },
+        {
+          "term": {
+            "en": "Declarative UI",
+            "es": "UI declarativa"
+          },
+          "definition": {
+            "en": "A style where you describe what the screen should look like for a given state (view = f(state)) instead of writing the steps to change it. SwiftUI, Jetpack Compose, React Native and Flutter re-run the description when state changes and apply only the differences.",
+            "es": "Un estilo en el que describes cómo debe verse la pantalla para un estado dado (vista = f(estado)) en lugar de escribir los pasos para cambiarla. SwiftUI, Jetpack Compose, React Native y Flutter vuelven a ejecutar la descripción cuando cambia el estado y aplican solo las diferencias."
+          }
+        },
+        {
+          "term": {
+            "en": "Layout for Small Screens",
+            "es": "Diseño para pantallas chicas"
+          },
+          "definition": {
+            "en": "Arranging a screen with vertical and horizontal stacks or flex boxes measured in density-independent units (dp on Android, points on iOS), keeping content inside the safe area away from notches and system bars, and letting text grow with the user's font setting.",
+            "es": "Organizar una pantalla con pilas verticales y horizontales o cajas flex medidas en unidades independientes de la densidad (dp en Android, puntos en iOS), manteniendo el contenido dentro del área segura, lejos de muescas y barras del sistema, y dejando que el texto crezca con la configuración de fuente del usuario."
+          }
+        },
+        {
+          "term": {
+            "en": "Touch Input and Gestures",
+            "es": "Entrada táctil y gestos"
+          },
+          "definition": {
+            "en": "Turning streams of touch points into meanings such as tap, long press, swipe or scroll using thresholds for movement (touch slop), time and velocity, with touch targets of at least 48dp on Android or 44pt on iOS.",
+            "es": "Convertir secuencias de puntos de contacto en significados como toque, pulsación larga, deslizamiento o desplazamiento usando umbrales de movimiento (tolerancia táctil), tiempo y velocidad, con zonas de toque de al menos 48dp en Android o 44pt en iOS."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Android Developers: The activity lifecycle",
+            "es": "Android Developers: El ciclo de vida de una actividad"
+          },
+          "url": "https://developer.android.com/guide/components/activities/activity-lifecycle"
+        },
+        {
+          "label": {
+            "en": "Apple: Managing your app's life cycle",
+            "es": "Apple: Cómo gestionar el ciclo de vida de tu app (en inglés)"
+          },
+          "url": "https://developer.apple.com/documentation/uikit/managing-your-app-s-life-cycle"
+        },
+        {
+          "label": {
+            "en": "Material Design: Accessibility and touch targets",
+            "es": "Material Design: Accesibilidad y zonas de toque (en inglés)"
+          },
+          "url": "https://m3.material.io/foundations/designing/structure"
+        },
+        {
+          "label": {
+            "en": "Flutter: Introduction to declarative UI",
+            "es": "Flutter: Introducción a la UI declarativa (en inglés)"
+          },
+          "url": "https://docs.flutter.dev/get-started/flutter-for/declarative"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A team of three JavaScript developers must ship the same shopping app on iOS and Android in three months. Which approach fits best?",
+            "es": "Un equipo de tres desarrolladores de JavaScript debe publicar la misma app de compras en iOS y Android en tres meses. ¿Qué enfoque encaja mejor?"
+          },
+          "options": {
+            "en": [
+              "Two native apps, one in Swift and one in Kotlin",
+              "A cross-platform app with React Native",
+              "A web page with no installable version",
+              "A native iOS app first, Android next year"
+            ],
+            "es": [
+              "Dos apps nativas, una en Swift y otra en Kotlin",
+              "Una app multiplataforma con React Native",
+              "Una página web sin versión instalable",
+              "Primero una app nativa de iOS y Android el año siguiente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "One codebase in a language the team already knows covers both stores and keeps push notifications and store listings. Two native apps double the work; a plain web page loses the store presence the project needs.",
+            "es": "Un solo código en un lenguaje que el equipo ya conoce cubre ambas tiendas y conserva las notificaciones push y la presencia en las tiendas. Dos apps nativas duplican el trabajo; una página web simple pierde la presencia en tiendas que el proyecto necesita."
+          }
+        },
+        {
+          "question": {
+            "en": "Where should a notes app save an unsent draft so it survives the OS killing the app?",
+            "es": "¿Dónde debe guardar una app de notas un borrador sin enviar para que sobreviva si el sistema cierra la app?"
+          },
+          "options": {
+            "en": [
+              "Only when the user taps Save",
+              "In the callback for termination (onDestroy / applicationWillTerminate)",
+              "When the app moves to the background",
+              "Nowhere: the OS keeps RAM for suspended apps forever"
+            ],
+            "es": [
+              "Solo cuando el usuario toca Guardar",
+              "En el aviso de cierre (onDestroy / applicationWillTerminate)",
+              "Cuando la app pasa a segundo plano",
+              "En ningún lado: el sistema conserva la RAM de las apps suspendidas para siempre"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A suspended app can be killed with no further callback, so the termination callback is not reliable. The move to the background is the last guaranteed chance to persist state.",
+            "es": "Una app suspendida puede cerrarse sin ningún otro aviso, así que el aviso de cierre no es confiable. El paso a segundo plano es la última oportunidad garantizada de guardar el estado."
+          }
+        },
+        {
+          "question": {
+            "en": "What does \"UI is a function of state\" mean in SwiftUI, Compose, React Native or Flutter?",
+            "es": "¿Qué significa \"la UI es una función del estado\" en SwiftUI, Compose, React Native o Flutter?"
+          },
+          "options": {
+            "en": [
+              "You describe the screen for the current state and the framework updates it when the state changes",
+              "Each button must be updated by hand in its event handler",
+              "The UI is drawn once at launch and never changes",
+              "State is stored inside the widgets themselves"
+            ],
+            "es": [
+              "Describes la pantalla para el estado actual y el framework la actualiza cuando el estado cambia",
+              "Cada botón debe actualizarse a mano en su manejador de eventos",
+              "La UI se dibuja una vez al iniciar y nunca cambia",
+              "El estado se guarda dentro de los propios widgets"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "You write body, a composable, a component or build() from state; when state changes the framework re-runs it and applies the differences. Updating widgets by hand is the imperative style the frameworks replace.",
+            "es": "Escribes body, un composable, un componente o build() a partir del estado; cuando el estado cambia el framework lo vuelve a ejecutar y aplica las diferencias. Actualizar widgets a mano es el estilo imperativo que estos frameworks reemplazan."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do layouts use dp (Android) or points (iOS) instead of pixels?",
+            "es": "¿Por qué los diseños usan dp (Android) o puntos (iOS) en lugar de píxeles?"
+          },
+          "options": {
+            "en": [
+              "Pixels are slower to draw",
+              "So a button has about the same physical size on screens with different pixel densities",
+              "Because dp are always larger than pixels",
+              "Only to support landscape mode"
+            ],
+            "es": [
+              "Los píxeles son más lentos de dibujar",
+              "Para que un botón tenga más o menos el mismo tamaño físico en pantallas con distinta densidad de píxeles",
+              "Porque los dp siempre son más grandes que los píxeles",
+              "Solo para soportar el modo horizontal"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The system multiplies dp by the density (1x, 2x, 3x...). A 48px button would be tiny on a 3x phone; 48dp becomes 144 physical pixels there and stays finger-sized.",
+            "es": "El sistema multiplica los dp por la densidad (1x, 2x, 3x...). Un botón de 48px sería diminuto en un teléfono 3x; 48dp se convierten ahí en 144 píxeles físicos y siguen teniendo el tamaño de un dedo."
+          }
+        },
+        {
+          "question": {
+            "en": "A finger touches down, moves 4dp and lifts after 650ms. With an 8dp slop and a 500ms long-press timeout, what is it?",
+            "es": "Un dedo toca, se mueve 4dp y se levanta después de 650ms. Con una tolerancia de 8dp y un límite de 500ms para la pulsación larga, ¿qué gesto es?"
+          },
+          "options": {
+            "en": [
+              "A tap",
+              "A swipe",
+              "A long press",
+              "A scroll"
+            ],
+            "es": [
+              "Un toque",
+              "Un deslizamiento",
+              "Una pulsación larga",
+              "Un desplazamiento"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "4dp is within the slop, so the finger counts as stationary, and 650ms is past the long-press timeout. Under 500ms it would be a tap; beyond the slop it would be a swipe or a scroll.",
+            "es": "4dp está dentro de la tolerancia, así que el dedo cuenta como quieto, y 650ms supera el límite de la pulsación larga. Con menos de 500ms sería un toque; más allá de la tolerancia sería un deslizamiento o un desplazamiento."
+          }
+        },
+        {
+          "question": {
+            "en": "Which minimum touch target sizes do the platform guidelines recommend?",
+            "es": "¿Qué tamaños mínimos de zona de toque recomiendan las guías de cada plataforma?"
+          },
+          "options": {
+            "en": [
+              "24x24 on both",
+              "44x44pt on iOS and 48x48dp on Android",
+              "100x100 pixels",
+              "No minimum, as long as the icon is clear"
+            ],
+            "es": [
+              "24x24 en ambas",
+              "44x44pt en iOS y 48x48dp en Android",
+              "100x100 píxeles",
+              "Ningún mínimo, siempre que el ícono sea claro"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Apple's Human Interface Guidelines ask for 44x44 points and Material Design for 48x48dp. The icon can be smaller than the target; padding or hit slop makes up the rest.",
+            "es": "Las Human Interface Guidelines de Apple piden 44x44 puntos y Material Design 48x48dp. El ícono puede ser más chico que la zona; el relleno o el margen de toque completan el resto."
+          }
+        }
+      ]
+    },
+    "mob-ui-navigation": {
+      "minutes": 120,
+      "prerequisites": [
+        "mob-foundations"
+      ],
+      "whyItMatters": {
+        "en": "Real apps are not one screen: they are dozens of screens, reached through tabs, stacks and links from notifications, all showing the same data. Most of the bugs people notice live here: the cart badge that does not update, Back that jumps somewhere strange, a list that stutters after a few hundred rows, a keyboard that hides the field you are typing in, an icon button that a screen reader announces only as \"button\". The patterns in this module (components with clear inputs, a stack per tab, one source of truth for shared state, virtualised lists and labelled, well-typed form fields) are the same in SwiftUI, Compose, React Native and Flutter, so they are worth learning as ideas.",
+        "es": "Las apps reales no son una sola pantalla: son decenas de pantallas, a las que se llega por pestañas, pilas y enlaces desde notificaciones, y todas muestran los mismos datos. La mayoría de los errores que la gente nota viven aquí: el contador del carrito que no se actualiza, el botón Atrás que salta a un lugar extraño, una lista que se traba después de unos cientos de filas, un teclado que tapa el campo en el que escribes, un botón de ícono que el lector de pantalla anuncia solo como \"botón\". Los patrones de este módulo (componentes con entradas claras, una pila por pestaña, una sola fuente de verdad para el estado compartido, listas virtualizadas y campos de formulario etiquetados y con el tipo correcto) son iguales en SwiftUI, Compose, React Native y Flutter, así que vale la pena aprenderlos como ideas."
+      },
+      "objectives": {
+        "en": [
+          "Split a screen into reusable components that take data as parameters, report events through callbacks and accept content through slots.",
+          "Implement per-tab navigation stacks with push, pop, Android-style Back and deep links that build a sensible back stack.",
+          "Decide whether state is local or shared, keep shared state in one store and update it through actions (unidirectional data flow).",
+          "Explain why long lists must be virtualised, compute the visible range of rows and use stable keys.",
+          "Build mobile forms with the right keyboard types, autofill hints and return keys, keep focused fields above the keyboard and label every control for VoiceOver and TalkBack."
+        ],
+        "es": [
+          "Dividir una pantalla en componentes reutilizables que reciben datos como parámetros, informan eventos con callbacks y aceptan contenido mediante slots.",
+          "Implementar pilas de navegación por pestaña con push, pop, el Atrás de Android y enlaces profundos que construyen una pila coherente.",
+          "Decidir si un estado es local o compartido, mantener el estado compartido en un solo store y actualizarlo mediante acciones (flujo de datos unidireccional).",
+          "Explicar por qué las listas largas deben virtualizarse, calcular el rango de filas visibles y usar claves estables.",
+          "Construir formularios móviles con los tipos de teclado, pistas de autocompletado y teclas de retorno correctos, mantener el campo enfocado por encima del teclado y etiquetar cada control para VoiceOver y TalkBack."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Explain the app lifecycle, declarative UI and dp layouts (module 1)",
+          "Use arrays, objects, reduce and closures in JavaScript (JavaScript in Depth)"
+        ],
+        "es": [
+          "Explicar el ciclo de vida de la app, la UI declarativa y los diseños en dp (módulo 1)",
+          "Usar arreglos, objetos, reduce y closures en JavaScript (JavaScript a fondo)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Components take data down and send events up; slots let one component serve many screens.",
+          "Give every tab its own stack, and make deep links build the whole stack so Back still makes sense.",
+          "Keep each piece of shared state in exactly one place and change it only through actions; copies go stale.",
+          "Virtualised lists keep a handful of row views alive and recycle them; stable keys avoid re-rendering every row.",
+          "Every input needs a visible label, the right keyboard and autofill hint, and every icon button needs an accessible name."
+        ],
+        "es": [
+          "Los componentes reciben datos de arriba y envían eventos hacia arriba; los slots permiten que un componente sirva a muchas pantallas.",
+          "Dale a cada pestaña su propia pila y haz que los enlaces profundos construyan la pila completa para que Atrás siga teniendo sentido.",
+          "Guarda cada dato compartido en un solo lugar y cámbialo solo con acciones; las copias se quedan desactualizadas.",
+          "Las listas virtualizadas mantienen vivas unas pocas vistas de fila y las reciclan; las claves estables evitan volver a dibujar todas las filas.",
+          "Cada campo necesita una etiqueta visible, el teclado y la pista de autocompletado correctos, y cada botón de ícono necesita un nombre accesible."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "A single global stack, so switching tabs loses the user's place, or deep links that open a detail screen with nothing behind it.",
+          "Copying shared data into each screen's local state and trying to keep the copies in sync by hand.",
+          "Rendering a long list with a plain stack or ScrollView, or using the row index as its key.",
+          "Placeholder-only fields, number keyboards for email, and icon buttons with no label."
+        ],
+        "es": [
+          "Una sola pila global, de modo que cambiar de pestaña hace perder el lugar del usuario, o enlaces profundos que abren una pantalla de detalle sin nada detrás.",
+          "Copiar datos compartidos en el estado local de cada pantalla e intentar mantener las copias sincronizadas a mano.",
+          "Dibujar una lista larga con una pila simple o un ScrollView, o usar el índice de la fila como clave.",
+          "Campos con solo placeholder, teclados numéricos para el correo y botones de ícono sin etiqueta."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the stacks example, open the deep link myapp://orders/77 (no /track) and predict the stack before running it.",
+          "Core: add a \"Remove\" action to the shop app reducer and a button on each cart row that dispatches it.",
+          "Core: change the virtualised list so rows have two heights (64dp and 96dp for messages with photos) and recompute the visible range from cumulative offsets.",
+          "Stretch: turn on VoiceOver or TalkBack on your own phone, use one of your favourite apps for five minutes with your eyes closed, and write down three problems."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de pilas, abre el enlace profundo myapp://orders/77 (sin /track) y predice la pila antes de ejecutarlo.",
+          "Núcleo: agrega una acción \"Remove\" al reducer de la app de compras y un botón en cada fila del carrito que la despache.",
+          "Núcleo: cambia la lista virtualizada para que las filas tengan dos alturas (64dp y 96dp para mensajes con foto) y recalcula el rango visible con desplazamientos acumulados.",
+          "Desafío: activa VoiceOver o TalkBack en tu teléfono, usa una de tus apps favoritas cinco minutos con los ojos cerrados y anota tres problemas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What is the difference between a prop and a slot?",
+          "The user is three screens deep in the Home tab, switches to Orders and back. What should they see, and what data structure makes that work?",
+          "Why does keeping a copy of the favourites list in two screens lead to bugs?",
+          "A list has 10,000 rows of 64dp in a 512dp viewport with 3 rows of overscan. About how many row views exist at once?"
+        ],
+        "es": [
+          "¿Cuál es la diferencia entre una prop y un slot?",
+          "El usuario está tres pantallas adentro en la pestaña Home, cambia a Orders y regresa. ¿Qué debería ver y qué estructura de datos lo hace posible?",
+          "¿Por qué guardar una copia de la lista de favoritos en dos pantallas lleva a errores?",
+          "Una lista tiene 10,000 filas de 64dp en una ventana de 512dp con 3 filas de margen extra. ¿Cuántas vistas de fila existen aproximadamente a la vez?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Components and Composition",
+            "es": "Componentes y composición"
+          },
+          "definition": {
+            "en": "Building screens out of small, reusable UI functions or classes (SwiftUI views, composables, React components, Flutter widgets). Data goes in as parameters, events come out through callbacks, and slots let a parent pass whole pieces of UI into a component.",
+            "es": "Construir pantallas con funciones o clases de UI pequeñas y reutilizables (vistas de SwiftUI, composables, componentes de React, widgets de Flutter). Los datos entran como parámetros, los eventos salen por callbacks y los slots permiten que un padre pase pedazos completos de UI a un componente."
+          }
+        },
+        {
+          "term": {
+            "en": "Navigation Stacks and Tabs",
+            "es": "Pilas de navegación y pestañas"
+          },
+          "definition": {
+            "en": "A navigation stack is a last-in, first-out list of screens: push shows a new screen, pop (Back) returns to the previous one. Tab bars hold one stack per tab, and deep links are URLs that open the app at a specific screen with a sensible stack behind it.",
+            "es": "Una pila de navegación es una lista de pantallas en la que la última en entrar es la primera en salir: push muestra una pantalla nueva y pop (Atrás) vuelve a la anterior. Las barras de pestañas tienen una pila por pestaña, y los enlaces profundos son URLs que abren la app en una pantalla específica con una pila coherente detrás."
+          }
+        },
+        {
+          "term": {
+            "en": "Managing State",
+            "es": "Gestión del estado"
+          },
+          "definition": {
+            "en": "Deciding where each piece of data lives: local state inside one component, shared state in a single store or view model. In unidirectional data flow, views send actions, a reducer or view model produces the new state, and every view that reads it re-renders.",
+            "es": "Decidir dónde vive cada dato: el estado local dentro de un componente y el compartido en un solo store o view model. En el flujo de datos unidireccional, las vistas envían acciones, un reducer o view model produce el nuevo estado y cada vista que lo lee se vuelve a dibujar."
+          }
+        },
+        {
+          "term": {
+            "en": "Lists and Performance",
+            "es": "Listas y rendimiento"
+          },
+          "definition": {
+            "en": "Long lists are virtualised: only the rows in the visible range (plus some overscan) exist as views, and views that scroll off are recycled for new rows (List/LazyVStack, LazyColumn, FlatList, ListView.builder). Stable keys tell the framework which row is which.",
+            "es": "Las listas largas se virtualizan: solo las filas del rango visible (más un margen extra) existen como vistas, y las que salen de la pantalla se reciclan para filas nuevas (List/LazyVStack, LazyColumn, FlatList, ListView.builder). Las claves estables le dicen al framework qué fila es cuál."
+          }
+        },
+        {
+          "term": {
+            "en": "Forms, Keyboards and Accessibility",
+            "es": "Formularios, teclados y accesibilidad"
+          },
+          "definition": {
+            "en": "Mobile forms choose the keyboard (email, phone, numeric), autofill hints and the return key for each field, keep the focused field above the on-screen keyboard and give every control an accessible name, role and state for screen readers such as VoiceOver and TalkBack.",
+            "es": "Los formularios móviles eligen el teclado (correo, teléfono, numérico), las pistas de autocompletado y la tecla de retorno de cada campo, mantienen el campo enfocado por encima del teclado en pantalla y dan a cada control un nombre, un rol y un estado accesibles para lectores de pantalla como VoiceOver y TalkBack."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Android Developers: Guide to app architecture (UI layer and state)",
+            "es": "Android Developers: Guía de arquitectura de apps (capa de UI y estado)"
+          },
+          "url": "https://developer.android.com/topic/architecture/ui-layer"
+        },
+        {
+          "label": {
+            "en": "React Navigation: Getting started",
+            "es": "React Navigation: Primeros pasos (en inglés)"
+          },
+          "url": "https://reactnavigation.org/docs/getting-started"
+        },
+        {
+          "label": {
+            "en": "Apple: NavigationStack",
+            "es": "Apple: NavigationStack (en inglés)"
+          },
+          "url": "https://developer.apple.com/documentation/swiftui/navigationstack"
+        },
+        {
+          "label": {
+            "en": "Flutter: Accessibility",
+            "es": "Flutter: Accesibilidad (en inglés)"
+          },
+          "url": "https://docs.flutter.dev/ui/accessibility-and-internationalization/accessibility"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A ListRow component should show either an unread badge or an \"Edit\" label on the right, depending on the screen. What is the cleanest design?",
+            "es": "Un componente ListRow debe mostrar a la derecha un contador de no leídos o una etiqueta \"Edit\", según la pantalla. ¿Cuál es el diseño más limpio?"
+          },
+          "options": {
+            "en": [
+              "Two copies of ListRow with different code",
+              "A trailing slot the parent fills with any view",
+              "A global variable that ListRow reads",
+              "A boolean prop for every possible trailing element"
+            ],
+            "es": [
+              "Dos copias de ListRow con distinto código",
+              "Un slot final que el padre llena con cualquier vista",
+              "Una variable global que ListRow lee",
+              "Una prop booleana para cada posible elemento final"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A slot (@ViewBuilder in SwiftUI, a composable lambda in Compose, a React element or a Flutter Widget) lets one component serve every screen. Copies drift apart and a boolean per case does not scale.",
+            "es": "Un slot (@ViewBuilder en SwiftUI, una lambda composable en Compose, un elemento de React o un Widget de Flutter) permite que un componente sirva a todas las pantallas. Las copias se van separando y una booleana por caso no escala."
+          }
+        },
+        {
+          "question": {
+            "en": "A push notification opens \"Order 1234 > Tracking\". The user presses Back. Where should they go?",
+            "es": "Una notificación push abre \"Order 1234 > Tracking\". El usuario presiona Atrás. ¿A dónde debería ir?"
+          },
+          "options": {
+            "en": [
+              "Out of the app immediately",
+              "To Order 1234, because the deep link built the stack Orders > Order 1234 > Tracking",
+              "To the screen they used last, days ago",
+              "Nowhere: Back is disabled after deep links"
+            ],
+            "es": [
+              "Fuera de la app de inmediato",
+              "A Order 1234, porque el enlace profundo construyó la pila Orders > Order 1234 > Tracking",
+              "A la pantalla que usó por última vez, hace días",
+              "A ningún lado: Atrás se desactiva después de un enlace profundo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A deep link should create the same stack the user would have built by hand, so Back moves up through the hierarchy instead of dumping them out of the app.",
+            "es": "Un enlace profundo debe crear la misma pila que el usuario habría armado a mano, para que Atrás suba por la jerarquía en lugar de sacarlo de la app."
+          }
+        },
+        {
+          "question": {
+            "en": "Which piece of state should usually be local to one component?",
+            "es": "¿Qué dato debería ser normalmente local a un componente?"
+          },
+          "options": {
+            "en": [
+              "The signed-in user",
+              "The items in the shopping cart",
+              "Whether a \"Read more\" paragraph is expanded",
+              "The list of favourite recipes shown in two tabs"
+            ],
+            "es": [
+              "El usuario que inició sesión",
+              "Los artículos del carrito de compras",
+              "Si un párrafo \"Leer más\" está expandido",
+              "La lista de recetas favoritas que se muestra en dos pestañas"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Only that one component cares whether its text is expanded. The user, the cart and favourites are read by several screens, so they belong in shared state.",
+            "es": "Solo ese componente necesita saber si su texto está expandido. El usuario, el carrito y los favoritos los leen varias pantallas, así que van en el estado compartido."
+          }
+        },
+        {
+          "question": {
+            "en": "In unidirectional data flow, how does a button change what another screen shows?",
+            "es": "En el flujo de datos unidireccional, ¿cómo cambia un botón lo que muestra otra pantalla?"
+          },
+          "options": {
+            "en": [
+              "It edits the other screen's widgets directly",
+              "It dispatches an action; the store produces new state and every subscribed screen re-renders",
+              "It writes to a copy of the data inside its own component",
+              "It reloads the whole app"
+            ],
+            "es": [
+              "Edita directamente los widgets de la otra pantalla",
+              "Despacha una acción; el store produce un estado nuevo y cada pantalla suscrita se vuelve a dibujar",
+              "Escribe en una copia de los datos dentro de su propio componente",
+              "Recarga toda la app"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Data flows one way: action -> reducer or view model -> state -> views. Screens never reach into each other, which keeps changes traceable.",
+            "es": "Los datos fluyen en un solo sentido: acción -> reducer o view model -> estado -> vistas. Las pantallas nunca se meten unas con otras, lo que permite rastrear los cambios."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should list rows use a stable id as their key instead of their index?",
+            "es": "¿Por qué las filas de una lista deben usar un id estable como clave en lugar de su índice?"
+          },
+          "options": {
+            "en": [
+              "Indexes are slower to compare",
+              "When an item is inserted at the top, every index shifts, so every row looks changed and is re-rendered (and row state can attach to the wrong item)",
+              "Ids use less memory",
+              "Lists cannot be scrolled with index keys"
+            ],
+            "es": [
+              "Los índices son más lentos de comparar",
+              "Cuando se inserta un elemento arriba, todos los índices se desplazan, así que todas las filas parecen cambiadas y se vuelven a dibujar (y el estado de una fila puede quedar en el elemento equivocado)",
+              "Los ids usan menos memoria",
+              "Las listas no se pueden desplazar con claves de índice"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With id keys the framework sees one new row and keeps the others; with index keys all rows shift. The example measures 5 re-renders versus 1.",
+            "es": "Con claves de id el framework ve una sola fila nueva y conserva las demás; con claves de índice todas se desplazan. El ejemplo mide 5 redibujos frente a 1."
+          }
+        },
+        {
+          "question": {
+            "en": "Which attributes give an email field the email keyboard and autofill on a phone browser?",
+            "es": "¿Qué atributos le dan a un campo de correo el teclado de correo y el autocompletado en el navegador de un teléfono?"
+          },
+          "options": {
+            "en": [
+              "type=\"email\" and autocomplete=\"email\"",
+              "type=\"number\" and name=\"email\"",
+              "placeholder=\"Email\" only",
+              "maxlength=\"50\""
+            ],
+            "es": [
+              "type=\"email\" y autocomplete=\"email\"",
+              "type=\"number\" y name=\"email\"",
+              "Solo placeholder=\"Email\"",
+              "maxlength=\"50\""
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "type=\"email\" (or inputmode=\"email\") shows a keyboard with @ and ., and autocomplete=\"email\" lets the OS offer the saved address. The native equivalents are keyboardType plus textContentType or autofillHints.",
+            "es": "type=\"email\" (o inputmode=\"email\") muestra un teclado con @ y ., y autocomplete=\"email\" permite que el sistema ofrezca la dirección guardada. Los equivalentes nativos son keyboardType junto con textContentType o autofillHints."
+          }
+        }
+      ]
+    },
+    "mob-data": {
+      "minutes": 125,
+      "prerequisites": [
+        "mob-ui-navigation"
+      ],
+      "whyItMatters": {
+        "en": "A phone loses signal in elevators, tunnels and basements, switches between Wi-Fi and mobile data, and is closed and reopened dozens of times a day. Apps that assume a fast, permanent connection show spinners forever, lose the message you just typed and log you out at random. Apps people trust do the opposite: they show saved data instantly, keep your changes in a local outbox until the server confirms them, retry politely, resolve edits made on two devices, and keep your session alive without ever storing your password. These patterns are the same whether you write URLSession and SwiftData, Retrofit and Room, fetch and SQLite in React Native, or package:http and drift in Flutter.",
+        "es": "Un teléfono pierde la señal en ascensores, túneles y sótanos, cambia entre Wi-Fi y datos móviles, y se cierra y se vuelve a abrir decenas de veces al día. Las apps que suponen una conexión rápida y permanente muestran indicadores de carga eternos, pierden el mensaje que acabas de escribir y cierran tu sesión al azar. Las apps en las que la gente confía hacen lo contrario: muestran al instante los datos guardados, mantienen tus cambios en una bandeja de salida local hasta que el servidor los confirma, reintentan con cortesía, resuelven ediciones hechas en dos dispositivos y mantienen tu sesión sin guardar nunca tu contraseña. Estos patrones son los mismos si usas URLSession y SwiftData, Retrofit y Room, fetch y SQLite en React Native, o package:http y drift en Flutter."
+      },
+      "objectives": {
+        "en": [
+          "Model every data screen with loading, error, empty and success states, and retry only retryable failures with capped exponential backoff and jitter.",
+          "Build an offline-first read path with a local cache and stale-while-revalidate, and explain what the user sees in each case.",
+          "Choose between key-value storage, a SQLite database, files and secure storage, and name the API for each on iOS, Android, React Native and Flutter.",
+          "Detect sync conflicts with version numbers, compare last-writer-wins with field-level merging, and make operations idempotent.",
+          "Explain access and refresh tokens, store secrets in the Keychain or Keystore, share one token refresh between requests and gate it with biometrics."
+        ],
+        "es": [
+          "Modelar cada pantalla de datos con estados de carga, error, vacío y éxito, y reintentar solo los fallos que lo merecen con espera exponencial acotada y jitter.",
+          "Construir una ruta de lectura offline-first con caché local y stale-while-revalidate, y explicar qué ve el usuario en cada caso.",
+          "Elegir entre almacenamiento clave-valor, una base de datos SQLite, archivos y almacenamiento seguro, y nombrar la API de cada uno en iOS, Android, React Native y Flutter.",
+          "Detectar conflictos de sincronización con números de versión, comparar \"el último en escribir gana\" con la fusión por campo y hacer que las operaciones sean idempotentes.",
+          "Explicar los tokens de acceso y de actualización, guardar secretos en el Keychain o el Keystore, compartir una sola renovación de token entre peticiones y protegerla con biometría."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Use components, navigation and a shared store (module 2)",
+          "Explain HTTP status codes, REST APIs and token authentication (Backend & APIs)"
+        ],
+        "es": [
+          "Usar componentes, navegación y un store compartido (módulo 2)",
+          "Explicar los códigos de estado HTTP, las APIs REST y la autenticación con tokens (Backend y APIs)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Design four states for every data screen; retry timeouts and 5xx with exponential backoff and jitter, never 4xx.",
+          "Read from the local cache first and let the network update it: stale data shown instantly beats a spinner.",
+          "Settings go in key-value storage, records in a database, blobs in files and secrets in the Keychain or Keystore.",
+          "Version every record, send the version you edited, and merge per field; give each operation an id so retries are harmless.",
+          "Keep a short-lived access token in memory and a rotating refresh token in secure storage; never store the password."
+        ],
+        "es": [
+          "Diseña cuatro estados para cada pantalla de datos; reintenta los timeouts y los 5xx con espera exponencial y jitter, nunca los 4xx.",
+          "Lee primero de la caché local y deja que la red la actualice: datos algo viejos mostrados al instante son mejores que un indicador de carga.",
+          "La configuración va en clave-valor, los registros en una base de datos, los archivos grandes en archivos y los secretos en el Keychain o el Keystore.",
+          "Ponle versión a cada registro, envía la versión que editaste y fusiona por campo; dale un id a cada operación para que los reintentos no hagan daño.",
+          "Guarda un token de acceso de corta duración en memoria y un token de actualización rotativo en almacenamiento seguro; nunca guardes la contraseña."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "A screen that only knows \"loading\" and \"loaded\", so errors and empty results look like an endless spinner or a blank page.",
+          "Retrying immediately in a tight loop, or retrying requests that can never succeed (401, 404, validation errors).",
+          "Throwing away the user's change when a request fails instead of keeping it in an outbox.",
+          "Storing tokens or passwords in UserDefaults, SharedPreferences or AsyncStorage, which are not encrypted."
+        ],
+        "es": [
+          "Una pantalla que solo conoce \"cargando\" y \"cargado\", de modo que los errores y los resultados vacíos parecen un indicador eterno o una página en blanco.",
+          "Reintentar de inmediato en un ciclo cerrado, o reintentar peticiones que nunca pueden funcionar (401, 404, errores de validación).",
+          "Descartar el cambio del usuario cuando falla una petición en lugar de guardarlo en una bandeja de salida.",
+          "Guardar tokens o contraseñas en UserDefaults, SharedPreferences o AsyncStorage, que no están cifrados."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the retries example, change the seed of the jitter and check that only the waiting times change, not the states.",
+          "Core: add a \"pull to refresh\" read to the caching example that always goes to the network but still shows the cached value while it waits.",
+          "Core: extend the field-level merge so that a conflict on a list field (items) merges both lists instead of picking one.",
+          "Stretch: draw the sequence diagram of the main example (app, outbox, server) and mark where the user would see \"sending...\" and where it disappears."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de reintentos, cambia la semilla del jitter y comprueba que solo cambian los tiempos de espera, no los estados.",
+          "Núcleo: agrega al ejemplo de caché una lectura \"deslizar para actualizar\" que siempre vaya a la red pero siga mostrando el valor guardado mientras espera.",
+          "Núcleo: amplía la fusión por campo para que un conflicto en un campo de lista (items) combine ambas listas en lugar de elegir una.",
+          "Desafío: dibuja el diagrama de secuencia del ejemplo principal (app, bandeja de salida, servidor) y marca dónde el usuario vería \"sending...\" y dónde desaparece."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Which of these should be retried automatically: a timeout, HTTP 503, HTTP 401, HTTP 404?",
+          "With max-age 60s and stale-while-revalidate 300s, what happens on a read 200 seconds after the data was cached?",
+          "Where would you keep a 2 MB downloaded PDF, the user's chosen theme and 5,000 chat messages?",
+          "Why should an outbox operation carry a unique id?"
+        ],
+        "es": [
+          "¿Cuáles de estos fallos se deberían reintentar automáticamente: un timeout, HTTP 503, HTTP 401, HTTP 404?",
+          "Con max-age de 60s y stale-while-revalidate de 300s, ¿qué pasa en una lectura 200 segundos después de que se guardaron los datos?",
+          "¿Dónde guardarías un PDF descargado de 2 MB, el tema elegido por el usuario y 5,000 mensajes de chat?",
+          "¿Por qué una operación de la bandeja de salida debe llevar un id único?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Calling APIs",
+            "es": "Llamar APIs"
+          },
+          "definition": {
+            "en": "Requesting data from a server over HTTP (URLSession, Retrofit or Ktor, fetch, package:http) and turning the result into UI states: loading, error, empty and success. Failures that may be temporary are retried with exponential backoff and jitter.",
+            "es": "Pedir datos a un servidor por HTTP (URLSession, Retrofit o Ktor, fetch, package:http) y convertir el resultado en estados de la UI: carga, error, vacío y éxito. Los fallos que pueden ser temporales se reintentan con espera exponencial y jitter."
+          }
+        },
+        {
+          "term": {
+            "en": "Offline-First and Caching",
+            "es": "Offline-first y caché"
+          },
+          "definition": {
+            "en": "An approach where the app reads from local storage first and treats the network as a way to refresh it. Stale-while-revalidate shows cached data immediately, even if slightly old, while a background request updates it.",
+            "es": "Un enfoque en el que la app lee primero del almacenamiento local y trata la red como una forma de actualizarlo. Stale-while-revalidate muestra de inmediato los datos guardados, aunque estén un poco viejos, mientras una petición en segundo plano los actualiza."
+          }
+        },
+        {
+          "term": {
+            "en": "Local Storage Options",
+            "es": "Opciones de almacenamiento local"
+          },
+          "definition": {
+            "en": "The ways an app keeps data on the device: key-value stores for small settings (UserDefaults, DataStore, AsyncStorage, shared_preferences), SQLite databases for structured records (SwiftData/Core Data, Room, expo-sqlite, sqflite/drift), files for large blobs, and secure storage for secrets.",
+            "es": "Las formas en que una app guarda datos en el dispositivo: almacenes clave-valor para configuraciones pequeñas (UserDefaults, DataStore, AsyncStorage, shared_preferences), bases de datos SQLite para registros estructurados (SwiftData/Core Data, Room, expo-sqlite, sqflite/drift), archivos para datos grandes y almacenamiento seguro para secretos."
+          }
+        },
+        {
+          "term": {
+            "en": "Syncing and Conflicts",
+            "es": "Sincronización y conflictos"
+          },
+          "definition": {
+            "en": "Sending local changes to the server and pulling remote ones. Version numbers or ETags detect when two devices edited the same record; conflicts are resolved by last-writer-wins, field-level merging or asking the user, and operations carry ids so retries are idempotent.",
+            "es": "Enviar los cambios locales al servidor y traer los remotos. Los números de versión o los ETags detectan cuándo dos dispositivos editaron el mismo registro; los conflictos se resuelven con \"el último en escribir gana\", fusión por campo o preguntando al usuario, y las operaciones llevan ids para que los reintentos sean idempotentes."
+          }
+        },
+        {
+          "term": {
+            "en": "Authentication on Mobile",
+            "es": "Autenticación en móviles"
+          },
+          "definition": {
+            "en": "Proving who the user is without keeping their password: the app holds a short-lived access token in memory and a refresh token in the Keychain or Keystore, renews tokens when they expire, can require Face ID or a fingerprint to unlock them, and uses OAuth with PKCE in the system browser for third-party sign-in.",
+            "es": "Demostrar quién es el usuario sin guardar su contraseña: la app tiene un token de acceso de corta duración en memoria y un token de actualización en el Keychain o el Keystore, renueva los tokens cuando vencen, puede pedir Face ID o la huella para desbloquearlos y usa OAuth con PKCE en el navegador del sistema para iniciar sesión con terceros."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Android Developers: Build an offline-first app",
+            "es": "Android Developers: Crea una app offline-first"
+          },
+          "url": "https://developer.android.com/topic/architecture/data-layer/offline-first"
+        },
+        {
+          "label": {
+            "en": "Apple: Keychain services",
+            "es": "Apple: Servicios de llavero (en inglés)"
+          },
+          "url": "https://developer.apple.com/documentation/security/keychain-services"
+        },
+        {
+          "label": {
+            "en": "Flutter: Persist data with SQLite",
+            "es": "Flutter: Guardar datos con SQLite (en inglés)"
+          },
+          "url": "https://docs.flutter.dev/cookbook/persistence/sqlite"
+        },
+        {
+          "label": {
+            "en": "RFC 8252: OAuth 2.0 for Native Apps",
+            "es": "RFC 8252: OAuth 2.0 para apps nativas (en inglés)"
+          },
+          "url": "https://www.rfc-editor.org/rfc/rfc8252"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A request fails with a timeout three times in a row. What should the app do?",
+            "es": "Una petición falla por timeout tres veces seguidas. ¿Qué debería hacer la app?"
+          },
+          "options": {
+            "en": [
+              "Retry immediately in a loop until it works",
+              "Wait longer before each retry (for example 1s, 2s, 4s with jitter), then show an error with a retry button",
+              "Log the user out",
+              "Show an empty list as if there were no data"
+            ],
+            "es": [
+              "Reintentar de inmediato en un ciclo hasta que funcione",
+              "Esperar más antes de cada reintento (por ejemplo 1s, 2s, 4s con jitter) y luego mostrar un error con un botón para reintentar",
+              "Cerrar la sesión del usuario",
+              "Mostrar una lista vacía como si no hubiera datos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Exponential backoff with jitter avoids hammering a struggling server and draining the battery. After a few attempts the user should see a clear error, not a fake empty state.",
+            "es": "La espera exponencial con jitter evita castigar a un servidor con problemas y gastar la batería. Después de unos intentos el usuario debe ver un error claro, no un estado vacío falso."
+          }
+        },
+        {
+          "question": {
+            "en": "What does stale-while-revalidate show the user when the cached data is a few minutes old?",
+            "es": "¿Qué le muestra stale-while-revalidate al usuario cuando los datos guardados tienen unos minutos?"
+          },
+          "options": {
+            "en": [
+              "A spinner until fresh data arrives",
+              "The cached data at once, then the fresh data when the background request returns",
+              "An error saying the cache expired",
+              "Nothing until the user pulls to refresh"
+            ],
+            "es": [
+              "Un indicador de carga hasta que llegan datos nuevos",
+              "Los datos guardados de inmediato y luego los nuevos cuando responde la petición en segundo plano",
+              "Un error que dice que la caché venció",
+              "Nada hasta que el usuario desliza para actualizar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "That is the point of the pattern: instant content from the cache and a quiet refresh. Only data older than the stale window has to wait for the network.",
+            "es": "Ese es el objetivo del patrón: contenido instantáneo desde la caché y una actualización silenciosa. Solo los datos más viejos que la ventana de tolerancia tienen que esperar a la red."
+          }
+        },
+        {
+          "question": {
+            "en": "Where should an app keep a refresh token?",
+            "es": "¿Dónde debería guardar una app un token de actualización?"
+          },
+          "options": {
+            "en": [
+              "In UserDefaults or SharedPreferences",
+              "In the iOS Keychain or the Android Keystore (secure storage)",
+              "In a JavaScript variable only",
+              "In the app bundle, hard-coded"
+            ],
+            "es": [
+              "En UserDefaults o SharedPreferences",
+              "En el Keychain de iOS o el Keystore de Android (almacenamiento seguro)",
+              "Solo en una variable de JavaScript",
+              "Dentro del paquete de la app, escrito en el código"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Secure storage encrypts the value with keys protected by the OS (and optionally biometrics). Key-value stores are plain files, a memory-only variable is lost on restart, and a hard-coded token is shared by everyone.",
+            "es": "El almacenamiento seguro cifra el valor con claves que protege el sistema (y opcionalmente la biometría). Los almacenes clave-valor son archivos sin cifrar, una variable solo en memoria se pierde al reiniciar y un token escrito en el código lo comparte todo el mundo."
+          }
+        },
+        {
+          "question": {
+            "en": "Phone A changes a note's title and phone B changes its items, both offline from version 1. Which strategy keeps both edits?",
+            "es": "El teléfono A cambia el título de una nota y el B cambia sus elementos, ambos sin conexión desde la versión 1. ¿Qué estrategia conserva ambas ediciones?"
+          },
+          "options": {
+            "en": [
+              "Last-writer-wins on the whole record",
+              "A field-level three-way merge against version 1",
+              "Rejecting both edits",
+              "Keeping whichever phone synced first"
+            ],
+            "es": [
+              "\"El último en escribir gana\" sobre el registro completo",
+              "Una fusión por campo a tres vías contra la versión 1",
+              "Rechazar ambas ediciones",
+              "Quedarse con el teléfono que sincronizó primero"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Comparing each field with the common base shows the edits touch different fields, so both apply. Record-level last-writer-wins replaces A's title with the old one.",
+            "es": "Comparar cada campo con la base común muestra que las ediciones tocan campos distintos, así que ambas se aplican. \"El último en escribir gana\" a nivel de registro reemplaza el título de A por el viejo."
+          }
+        },
+        {
+          "question": {
+            "en": "Which storage fits 5,000 chat messages that the app searches and sorts?",
+            "es": "¿Qué almacenamiento sirve para 5,000 mensajes de chat que la app busca y ordena?"
+          },
+          "options": {
+            "en": [
+              "Key-value storage, one big JSON string",
+              "A SQLite database (Room, SwiftData/Core Data, sqflite, expo-sqlite)",
+              "The Keychain",
+              "One image file per message"
+            ],
+            "es": [
+              "Almacenamiento clave-valor, en un gran texto JSON",
+              "Una base de datos SQLite (Room, SwiftData/Core Data, sqflite, expo-sqlite)",
+              "El Keychain",
+              "Un archivo de imagen por mensaje"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A database stores records, supports indexes and queries, and updates rows without rewriting everything. A giant JSON value must be read and written in full on every change.",
+            "es": "Una base de datos guarda registros, admite índices y consultas, y actualiza filas sin reescribir todo. Un valor JSON gigante debe leerse y escribirse completo en cada cambio."
+          }
+        },
+        {
+          "question": {
+            "en": "Two screens hit an expired access token at the same moment. What should happen?",
+            "es": "Dos pantallas se encuentran con un token de acceso vencido al mismo tiempo. ¿Qué debería pasar?"
+          },
+          "options": {
+            "en": [
+              "Each screen refreshes the token separately",
+              "One refresh runs and both requests wait for it, then retry with the new token",
+              "Both screens log the user out",
+              "The requests are sent with the expired token anyway"
+            ],
+            "es": [
+              "Cada pantalla renueva el token por separado",
+              "Se ejecuta una sola renovación, ambas peticiones la esperan y luego reintentan con el token nuevo",
+              "Ambas pantallas cierran la sesión",
+              "Las peticiones se envían igual con el token vencido"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With rotating refresh tokens, two parallel refreshes would invalidate each other. Sharing one in-flight refresh is the standard fix in OkHttp authenticators, interceptors and similar layers.",
+            "es": "Con tokens de actualización rotativos, dos renovaciones en paralelo se invalidarían entre sí. Compartir una sola renovación en curso es la solución estándar en los authenticators de OkHttp, los interceptores y capas similares."
+          }
+        }
+      ]
+    },
+    "mob-shipping": {
+      "minutes": 115,
+      "prerequisites": [
+        "mob-data"
+      ],
+      "whyItMatters": {
+        "en": "Building the screens is only half of a mobile app. The other half is what the stores and the operating system demand before people can use it, and what keeps it working once millions of different phones are running it. Users deny permissions they do not understand, mute apps that send noisy notifications, uninstall apps that drain the battery or take too long to open, and leave one-star reviews when an update crashes. Unlike the web, you cannot fix a release in seconds: every build goes through review and users update when they like. Planning permissions, notifications, performance budgets, tests and staged rollouts is what separates a demo from a product.",
+        "es": "Construir las pantallas es solo la mitad de una app móvil. La otra mitad es lo que exigen las tiendas y el sistema operativo antes de que la gente pueda usarla, y lo que la mantiene funcionando cuando millones de teléfonos distintos la ejecutan. Los usuarios niegan los permisos que no entienden, silencian las apps que mandan notificaciones molestas, desinstalan las que gastan batería o tardan en abrir, y dejan reseñas de una estrella cuando una actualización falla. A diferencia de la web, no puedes arreglar una versión en segundos: cada compilación pasa por revisión y los usuarios actualizan cuando quieren. Planear los permisos, las notificaciones, los presupuestos de rendimiento, las pruebas y los lanzamientos graduales es lo que separa una demo de un producto."
+      },
+      "objectives": {
+        "en": [
+          "Design runtime permission flows that ask in context, explain first, handle denial on iOS and Android and fall back gracefully.",
+          "Explain the push pipeline (device token, backend, APNs/FCM, device) and route notifications by payload type, app state and channel.",
+          "Set and check budgets for frame time, cold start, radio usage and download size, and name the profiling tools on each platform.",
+          "Write unit tests for app logic and UI tests that find elements by label, and choose a device matrix that covers most users.",
+          "Version releases with semantic versions and increasing build numbers, move builds through test tracks and review, and run a staged rollout with crash-based halts and forced updates."
+        ],
+        "es": [
+          "Diseñar flujos de permisos en tiempo de ejecución que piden en contexto, explican primero, manejan la negativa en iOS y Android y ofrecen una alternativa.",
+          "Explicar el recorrido de una notificación push (token del dispositivo, backend, APNs/FCM, dispositivo) y enrutar notificaciones según el tipo de contenido, el estado de la app y el canal.",
+          "Definir y revisar presupuestos de tiempo por cuadro, arranque en frío, uso de la radio y tamaño de descarga, y nombrar las herramientas de perfilado de cada plataforma.",
+          "Escribir pruebas unitarias para la lógica de la app y pruebas de UI que encuentran elementos por su etiqueta, y elegir una matriz de dispositivos que cubra a la mayoría de los usuarios.",
+          "Versionar las publicaciones con versiones semánticas y números de compilación crecientes, pasar las compilaciones por canales de prueba y revisión, y hacer un lanzamiento gradual con detenciones según los fallos y actualizaciones obligatorias."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Handle API states, caching, storage and tokens (module 3)",
+          "Write and run automated tests (Software Engineering, or the testing examples in JavaScript in Depth)"
+        ],
+        "es": [
+          "Manejar estados de API, caché, almacenamiento y tokens (módulo 3)",
+          "Escribir y ejecutar pruebas automatizadas (Ingeniería de software, o los ejemplos de pruebas de JavaScript a fondo)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Ask for a permission when the user reaches the feature, explain why first, request the least access that works and always offer a fallback.",
+          "Push goes app -> token -> your backend -> APNs/FCM -> device; the OS shows it in the background, the app decides in the foreground.",
+          "Budget everything you can measure: 16.7 ms (or 8.3 ms) per frame, startup time, radio wake-ups and download size.",
+          "Most tests should be fast unit tests of plain logic; UI tests should find elements by accessible label, like users do.",
+          "Every release needs a higher build number, goes through test tracks and review, and reaches users gradually while you watch crash-free rates."
+        ],
+        "es": [
+          "Pide un permiso cuando el usuario llega a la función, explica primero por qué, solicita el menor acceso que sirva y ofrece siempre una alternativa.",
+          "Una push va app -> token -> tu backend -> APNs/FCM -> dispositivo; en segundo plano la muestra el sistema, en primer plano decide la app.",
+          "Ponle presupuesto a todo lo que puedas medir: 16.7 ms (u 8.3 ms) por cuadro, el tiempo de arranque, los despertares de la radio y el tamaño de descarga.",
+          "La mayoría de las pruebas deben ser tests unitarios rápidos de lógica simple; las pruebas de UI deben encontrar elementos por su etiqueta accesible, como lo hace la gente.",
+          "Cada versión necesita un número de compilación mayor, pasa por canales de prueba y revisión, y llega a los usuarios de forma gradual mientras vigilas la tasa de sesiones sin fallos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Asking for every permission on the first launch, before the user knows what the app does.",
+          "Sending promotional pushes on the same channel as important ones, so users turn all of them off.",
+          "Initialising every SDK at startup and sending each analytics event immediately, which slows launch and drains the battery.",
+          "Releasing to 100% of users at once, reusing a build number, or having no way to force users off a broken version."
+        ],
+        "es": [
+          "Pedir todos los permisos en el primer arranque, antes de que el usuario sepa qué hace la app.",
+          "Enviar notificaciones promocionales por el mismo canal que las importantes, de modo que el usuario apaga todas.",
+          "Inicializar todos los SDK al arrancar y enviar cada evento de analítica de inmediato, lo que hace lento el inicio y gasta la batería.",
+          "Publicar al 100% de los usuarios de una vez, reutilizar un número de compilación o no tener forma de obligar a salir de una versión rota."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the rollout example, change the crash-free rate on day 4 to 99.6% and predict how far the rollout gets.",
+          "Core: add a \"camera for scanning receipts\" permission to the permissions example with its own pre-prompt and fallback (manual entry).",
+          "Core: add a notification type with a \"quiet hours\" rule (no sound between 22:00 and 7:00 on the fake clock) to the push router.",
+          "Stretch: profile one of your own web pages on a mid-range phone with remote debugging and write down its cold-load time, its longest frame and its transfer size against a budget."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo del lanzamiento, cambia la tasa sin fallos del día 4 a 99.6% y predice hasta dónde llega el lanzamiento.",
+          "Núcleo: agrega al ejemplo de permisos un permiso de \"cámara para escanear recibos\" con su propia explicación previa y su alternativa (ingreso manual).",
+          "Núcleo: agrega al enrutador de push un tipo de notificación con una regla de \"horas de silencio\" (sin sonido entre las 22:00 y las 7:00 en el reloj falso).",
+          "Desafío: perfila una de tus propias páginas web en un teléfono de gama media con depuración remota y anota su tiempo de carga en frío, su cuadro más largo y su tamaño de transferencia frente a un presupuesto."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "On Android, what should the app show after the user denies a permission once? And after twice?",
+          "Your app is in the foreground when a notification arrives. Who decides how it is shown, and how?",
+          "At 120 Hz, is a 12 ms frame on time? Why do budgets get tighter on newer phones?",
+          "Why does a crash-free rate of 99.4% at 5% rollout justify halting, even though 99.4% sounds high?"
+        ],
+        "es": [
+          "En Android, ¿qué debería mostrar la app después de que el usuario niega un permiso una vez? ¿Y después de dos?",
+          "Tu app está en primer plano cuando llega una notificación. ¿Quién decide cómo se muestra y cómo?",
+          "A 120 Hz, ¿un cuadro de 12 ms llega a tiempo? ¿Por qué los presupuestos son más estrictos en los teléfonos nuevos?",
+          "¿Por qué una tasa sin fallos de 99.4% con el 5% del lanzamiento justifica detenerlo, aunque 99.4% suene alto?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Permissions and Privacy",
+            "es": "Permisos y privacidad"
+          },
+          "definition": {
+            "en": "Sensitive capabilities such as location, camera, contacts and notifications need the user's consent at runtime. Apps declare them (Info.plist purpose strings, the Android manifest), ask in context with a clear reason, request the least access that works (approximate location, while in use) and handle denial with a fallback.",
+            "es": "Las capacidades sensibles como la ubicación, la cámara, los contactos y las notificaciones necesitan el consentimiento del usuario en tiempo de ejecución. Las apps las declaran (textos de propósito en Info.plist, el manifiesto de Android), las piden en contexto con una razón clara, solicitan el menor acceso que sirva (ubicación aproximada, solo mientras se usa) y manejan la negativa con una alternativa."
+          }
+        },
+        {
+          "term": {
+            "en": "Push Notifications",
+            "es": "Notificaciones push"
+          },
+          "definition": {
+            "en": "Messages sent from a server to a device through the platform push service: Apple Push Notification service (APNs) or Firebase Cloud Messaging (FCM). The app registers for a device token, your backend sends token plus payload to the service, and the OS shows the notification or wakes the app depending on the payload and the app's state.",
+            "es": "Mensajes enviados desde un servidor a un dispositivo por el servicio push de la plataforma: Apple Push Notification service (APNs) o Firebase Cloud Messaging (FCM). La app se registra para obtener un token del dispositivo, tu backend envía el token y el contenido al servicio, y el sistema muestra la notificación o despierta la app según el contenido y el estado de la app."
+          }
+        },
+        {
+          "term": {
+            "en": "Battery, Performance and App Size",
+            "es": "Batería, rendimiento y tamaño de la app"
+          },
+          "definition": {
+            "en": "The resource budgets a mobile app must respect: a frame every 16.7 ms at 60 Hz (8.3 ms at 120 Hz), a fast cold start, few radio and CPU wake-ups to save battery, and a small download, measured with tools like Instruments, Android Studio Profiler and Flutter DevTools.",
+            "es": "Los presupuestos de recursos que una app móvil debe respetar: un cuadro cada 16.7 ms a 60 Hz (8.3 ms a 120 Hz), un arranque en frío rápido, pocos despertares de la radio y la CPU para ahorrar batería, y una descarga pequeña, medidos con herramientas como Instruments, Android Studio Profiler y Flutter DevTools."
+          }
+        },
+        {
+          "term": {
+            "en": "Testing Mobile Apps",
+            "es": "Pruebas de apps móviles"
+          },
+          "definition": {
+            "en": "A pyramid of many fast unit tests of plain logic, fewer UI tests that drive screens by finding elements by label (XCUITest, Compose UI tests, React Native Testing Library, Flutter widget tests) and a few end-to-end runs on a matrix of real devices, often in a device farm.",
+            "es": "Una pirámide de muchas pruebas unitarias rápidas de lógica simple, menos pruebas de UI que manejan las pantallas encontrando elementos por su etiqueta (XCUITest, pruebas de UI de Compose, React Native Testing Library, widget tests de Flutter) y unas pocas pruebas de extremo a extremo en una matriz de dispositivos reales, muchas veces en una granja de dispositivos."
+          }
+        },
+        {
+          "term": {
+            "en": "Publishing and Updates",
+            "es": "Publicación y actualizaciones"
+          },
+          "definition": {
+            "en": "Releasing through the App Store and Google Play: a user-facing semantic version plus an always-increasing build number, internal and beta test tracks (TestFlight, Play testing tracks), store review, staged or phased rollouts watched with crash reporting, and in-app checks that ask or force users to update.",
+            "es": "Publicar a través de la App Store y Google Play: una versión semántica visible para el usuario más un número de compilación que siempre aumenta, canales de prueba internos y beta (TestFlight, canales de prueba de Play), revisión de la tienda, lanzamientos graduales o por fases vigilados con reportes de fallos, y comprobaciones dentro de la app que piden u obligan a actualizar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Android Developers: Request runtime permissions",
+            "es": "Android Developers: Solicitar permisos en tiempo de ejecución"
+          },
+          "url": "https://developer.android.com/training/permissions/requesting"
+        },
+        {
+          "label": {
+            "en": "Firebase Cloud Messaging documentation",
+            "es": "Documentación de Firebase Cloud Messaging (en inglés)"
+          },
+          "url": "https://firebase.google.com/docs/cloud-messaging"
+        },
+        {
+          "label": {
+            "en": "Apple: App Review Guidelines",
+            "es": "Apple: Pautas de revisión de la App Store (en inglés)"
+          },
+          "url": "https://developer.apple.com/app-store/review/guidelines/"
+        },
+        {
+          "label": {
+            "en": "Google Play Console Help: Release app updates with staged rollouts",
+            "es": "Ayuda de Play Console: Publicar actualizaciones con lanzamientos graduales"
+          },
+          "url": "https://support.google.com/googleplay/android-developer/answer/6346149"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "When should a store-finder app ask for location permission?",
+            "es": "¿Cuándo debería pedir permiso de ubicación una app para encontrar tiendas?"
+          },
+          "options": {
+            "en": [
+              "On first launch, before showing anything",
+              "When the user taps \"Stores near me\", after a short explanation, asking for approximate location while in use",
+              "Never: read the IP address instead",
+              "Every time the app opens until the user says yes"
+            ],
+            "es": [
+              "En el primer arranque, antes de mostrar nada",
+              "Cuando el usuario toca \"Tiendas cerca de mí\", después de una breve explicación, pidiendo ubicación aproximada mientras se usa",
+              "Nunca: leer la dirección IP en su lugar",
+              "Cada vez que se abre la app hasta que el usuario diga que sí"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Asking in context with a reason gets far more \"Allow\" answers, and approximate, while-in-use access is all the feature needs. On iOS you only get one system prompt, so wasting it at launch is costly.",
+            "es": "Pedir en contexto y con una razón consigue muchas más respuestas \"Permitir\", y el acceso aproximado mientras se usa es todo lo que la función necesita. En iOS solo tienes un diálogo del sistema, así que desperdiciarlo al arrancar sale caro."
+          }
+        },
+        {
+          "question": {
+            "en": "What does your backend need to send a push notification to one phone?",
+            "es": "¿Qué necesita tu backend para enviar una notificación push a un teléfono?"
+          },
+          "options": {
+            "en": [
+              "The phone's IP address",
+              "The device token the app registered and sent to it, plus credentials for APNs or FCM",
+              "The user's phone number",
+              "Nothing: the app keeps a connection open to your server"
+            ],
+            "es": [
+              "La dirección IP del teléfono",
+              "El token del dispositivo que la app registró y le envió, más las credenciales de APNs o FCM",
+              "El número de teléfono del usuario",
+              "Nada: la app mantiene una conexión abierta con tu servidor"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Phones are reached only through the platform push service, addressed by device token. The OS keeps one shared connection to APNs/FCM, which is why apps do not need their own.",
+            "es": "A los teléfonos solo se llega a través del servicio push de la plataforma, usando el token del dispositivo. El sistema mantiene una sola conexión compartida con APNs/FCM, por eso las apps no necesitan la suya."
+          }
+        },
+        {
+          "question": {
+            "en": "APNs answers 410 Unregistered for a token. What should the backend do?",
+            "es": "APNs responde 410 Unregistered para un token. ¿Qué debería hacer el backend?"
+          },
+          "options": {
+            "en": [
+              "Retry every minute",
+              "Delete the token: the app was uninstalled or the token is no longer valid",
+              "Send the message by email",
+              "Ignore it and keep sending"
+            ],
+            "es": [
+              "Reintentar cada minuto",
+              "Borrar el token: la app se desinstaló o el token ya no es válido",
+              "Enviar el mensaje por correo",
+              "Ignorarlo y seguir enviando"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "410 (and FCM's UNREGISTERED) means the token will never work again. Keeping dead tokens wastes requests and can get your sender throttled.",
+            "es": "410 (y el UNREGISTERED de FCM) significa que el token no volverá a funcionar. Conservar tokens muertos desperdicia peticiones y puede hacer que limiten tus envíos."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does batching analytics events save battery?",
+            "es": "¿Por qué agrupar los eventos de analítica ahorra batería?"
+          },
+          "options": {
+            "en": [
+              "Batched JSON is smaller",
+              "Each request wakes the cellular radio, which stays in a high-power state for seconds; fewer wake-ups means less time with the radio on",
+              "The server responds faster to batches",
+              "It does not; it only saves data"
+            ],
+            "es": [
+              "El JSON agrupado es más chico",
+              "Cada petición despierta la radio celular, que se queda en un estado de alto consumo varios segundos; menos despertares significan menos tiempo con la radio encendida",
+              "El servidor responde más rápido a los grupos",
+              "No ahorra; solo ahorra datos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The radio's tail time dominates small requests. In the example, 12 separate sends keep it awake far longer than 3 batched ones.",
+            "es": "El tiempo de cola de la radio domina en las peticiones pequeñas. En el ejemplo, 12 envíos separados la mantienen despierta mucho más que 3 agrupados."
+          }
+        },
+        {
+          "question": {
+            "en": "Which test is best for checking that a price is rounded correctly?",
+            "es": "¿Qué prueba es mejor para revisar que un precio se redondea correctamente?"
+          },
+          "options": {
+            "en": [
+              "A manual check on five phones",
+              "A unit test of the pure formatting function",
+              "An end-to-end test through the store checkout",
+              "A screenshot comparison"
+            ],
+            "es": [
+              "Una revisión manual en cinco teléfonos",
+              "Una prueba unitaria de la función pura de formato",
+              "Una prueba de extremo a extremo por el pago de la tienda",
+              "Una comparación de capturas de pantalla"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Logic like rounding belongs in fast, deterministic unit tests at the bottom of the pyramid. UI and end-to-end tests are slower and should check flows, not arithmetic.",
+            "es": "La lógica como el redondeo va en pruebas unitarias rápidas y deterministas en la base de la pirámide. Las pruebas de UI y de extremo a extremo son más lentas y deben revisar flujos, no aritmética."
+          }
+        },
+        {
+          "question": {
+            "en": "You uploaded build 2.3.0 (230) and found a bug before release. What must the fixed build have?",
+            "es": "Subiste la compilación 2.3.0 (230) y encontraste un error antes de publicar. ¿Qué debe tener la compilación corregida?"
+          },
+          "options": {
+            "en": [
+              "The same build number 230",
+              "A higher build number, such as 231 (the version may stay 2.3.0 or become 2.3.1)",
+              "A lower version, 2.2.9",
+              "No number at all"
+            ],
+            "es": [
+              "El mismo número de compilación 230",
+              "Un número de compilación mayor, como 231 (la versión puede seguir en 2.3.0 o pasar a 2.3.1)",
+              "Una versión menor, 2.2.9",
+              "Ningún número"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Both stores reject a build number that is not higher than the last uploaded one (versionCode on Android, CFBundleVersion on iOS). The marketing version is separate.",
+            "es": "Ambas tiendas rechazan un número de compilación que no sea mayor que el último subido (versionCode en Android, CFBundleVersion en iOS). La versión comercial es aparte."
           }
         }
       ]

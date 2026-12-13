@@ -1177,5 +1177,45 @@
       "es": "B(0) = P0 y B(1) = P3: la curva pasa por el primer y el último punto de control, mientras que P1 y P2 solo la jalan hacia ellos." },
     { "en": "120 px/s at 60 fps and 288 px/s at 144 fps. Store a speed in pixels per second and move by speed * dt, where dt is the time since the last frame.",
       "es": "120 px/s a 60 fps y 288 px/s a 144 fps. Guarda una velocidad en píxeles por segundo y avanza velocidad * dt, donde dt es el tiempo desde el cuadro anterior." }
+  ],
+  "mob-foundations": [
+    { "en": "Native: heavy graphics or deep device APIs such as widgets, Bluetooth or background processing. Web: people should open it instantly from a link or QR code without installing anything.",
+      "es": "Nativo: gráficos exigentes o APIs profundas del dispositivo como widgets, Bluetooth o procesamiento en segundo plano. Web: la gente debe abrirla al instante desde un enlace o un código QR sin instalar nada." },
+    { "en": "Once in the background the app can be suspended and then killed to free memory without any further callback, so going to the background is the last moment you are sure to run code.",
+      "es": "Una vez en segundo plano la app puede suspenderse y luego cerrarse para liberar memoria sin ningún aviso adicional, así que el paso a segundo plano es el último momento en que es seguro que tu código se ejecuta." },
+    { "en": "You change the state (for example the list of items); the framework re-runs the view function and updates the badge itself. You never set the badge text directly.",
+      "es": "Cambias el estado (por ejemplo la lista de artículos); el framework vuelve a ejecutar la función de vista y actualiza el contador por su cuenta. Nunca asignas el texto del contador directamente." },
+    { "en": "144 physical pixels (48 x 3). Code uses dp so the same layout has the same physical size on every density; the system multiplies by the density for you.",
+      "es": "144 píxeles físicos (48 x 3). El código usa dp para que el mismo diseño tenga el mismo tamaño físico en cualquier densidad; el sistema multiplica por la densidad por ti." }
+  ],
+  "mob-ui-navigation": [
+    { "en": "A prop is data passed in (a title, a count); a slot is a piece of UI passed in (any view for the trailing area), so the parent decides what is shown inside the component.",
+      "es": "Una prop es un dato que se pasa (un título, un número); un slot es un pedazo de UI que se pasa (cualquier vista para el área final), así que el padre decide qué se muestra dentro del componente." },
+    { "en": "The same third screen they left. Each tab keeps its own navigation stack, and switching tabs only changes which stack is shown.",
+      "es": "La misma tercera pantalla que dejó. Cada pestaña guarda su propia pila de navegación, y cambiar de pestaña solo cambia qué pila se muestra." },
+    { "en": "When one screen changes its copy, nothing updates the other copy, so the screens disagree. One store that both screens subscribe to keeps a single source of truth.",
+      "es": "Cuando una pantalla cambia su copia, nada actualiza la otra, así que las pantallas no coinciden. Un solo store al que ambas pantallas se suscriben mantiene una única fuente de verdad." },
+    { "en": "About 14: 512 / 64 = 8 visible rows, plus 3 above and 3 below. That number stays the same however long the list is.",
+      "es": "Unas 14: 512 / 64 = 8 filas visibles, más 3 arriba y 3 abajo. Ese número no cambia por más larga que sea la lista." }
+  ],
+  "mob-data": [
+    { "en": "The timeout and 503, with backoff: they may go away. 401 needs a token refresh or a new sign-in, and 404 will not change by repeating the request.",
+      "es": "El timeout y el 503, con espera exponencial: pueden resolverse solos. El 401 necesita renovar el token o iniciar sesión otra vez, y el 404 no cambia por repetir la petición." },
+    { "en": "The cached value is shown immediately (it is stale but within the 60 + 300 s window) and a background request refreshes the cache; the screen updates when it returns.",
+      "es": "El valor guardado se muestra de inmediato (está viejo pero dentro de la ventana de 60 + 300 s) y una petición en segundo plano actualiza la caché; la pantalla se actualiza cuando responde." },
+    { "en": "The PDF in a file (in the caches folder if it can be downloaded again), the theme in key-value storage and the chat messages in a SQLite database (Room, SwiftData/Core Data, sqflite, expo-sqlite).",
+      "es": "El PDF en un archivo (en la carpeta de caché si se puede volver a descargar), el tema en almacenamiento clave-valor y los mensajes en una base de datos SQLite (Room, SwiftData/Core Data, sqflite, expo-sqlite)." },
+    { "en": "So the server can recognise a retry of an operation it already applied (for example after a timeout where the response was lost) and ignore it instead of applying it twice.",
+      "es": "Para que el servidor reconozca el reintento de una operación que ya aplicó (por ejemplo después de un timeout en el que se perdió la respuesta) y lo ignore en lugar de aplicarlo dos veces." }
+  ],
+  "mob-shipping": [
+    { "en": "After one denial, a rationale explaining why the feature needs it, then the system dialog again. After two denials Android stops showing the dialog, so the app offers a fallback and an \"Open Settings\" button.",
+      "es": "Después de una negativa, una explicación de por qué la función lo necesita y luego otra vez el diálogo del sistema. Después de dos, Android deja de mostrar el diálogo, así que la app ofrece una alternativa y un botón \"Abrir configuración\"." },
+    { "en": "The app does: the OS hands it the message (willPresent on iOS, onMessageReceived on Android, onMessage in Flutter) and the app usually shows an in-app banner or updates the screen instead of a system notification.",
+      "es": "La app: el sistema le entrega el mensaje (willPresent en iOS, onMessageReceived en Android, onMessage en Flutter) y la app normalmente muestra un aviso dentro de la app o actualiza la pantalla en lugar de una notificación del sistema." },
+    { "en": "No: at 120 Hz each frame has 1000 / 120 = 8.3 ms, so 12 ms is a dropped frame. Higher refresh rates give each frame less time, so code that was smooth at 60 Hz can stutter at 120 Hz.",
+      "es": "No: a 120 Hz cada cuadro tiene 1000 / 120 = 8.3 ms, así que 12 ms es un cuadro perdido. Las tasas de refresco más altas dan menos tiempo a cada cuadro, así que código fluido a 60 Hz puede trabarse a 120 Hz." },
+    { "en": "Because 0.6% of sessions crashing is far worse than the previous release (around 0.1%) and would hit thousands of users at 100%. Halting at 5% protects the other 95% while you ship a fix.",
+      "es": "Porque que falle el 0.6% de las sesiones es mucho peor que la versión anterior (alrededor del 0.1%) y al 100% afectaría a miles de usuarios. Detener en el 5% protege al otro 95% mientras publicas una corrección." }
   ]
 }

@@ -238,6 +238,12 @@
    "type": "video",
    "title": "How do Video Game Graphics Work?",
    "channel": "Branch Education"
+  },
+  "mobile-dev": {
+   "id": "X8ipUgXH6jw",
+   "type": "video",
+   "title": "React Native vs Flutter - I built the same chat app with both",
+   "channel": "Fireship"
   }
  },
  "modules": {
@@ -7532,6 +7538,142 @@
      "type": "video",
      "title": "Coding Challenge 21: Mandelbrot Set",
      "channel": "The Coding Train"
+    }
+   }
+  },
+  "mob-foundations": {
+   "topics": {
+    "Native, Cross-Platform and Web Apps": {
+     "id": "KFULlIuqcsA",
+     "type": "video",
+     "title": "Mobile Development in 2025 - Native or Cross Platform?",
+     "channel": "Stefan Mischook"
+    },
+    "The App Lifecycle": {
+     "id": "SJw3Nu_h8kk",
+     "type": "video",
+     "title": "Activities & the Activity Lifecycle - Android Basics 2023",
+     "channel": "Philipp Lackner"
+    },
+    "Declarative UI": {
+     "id": "SMOhl9RK0BA",
+     "type": "video",
+     "title": "Thinking in Compose",
+     "channel": "Android Developers"
+    },
+    "Layout for Small Screens": {
+     "id": "zhszwkcay2A",
+     "type": "video",
+     "title": "DesignBytes: Density-independent Pixels",
+     "channel": "Android Developers"
+    },
+    "Touch Input and Gestures": {
+     "id": "Dqqbe8IFBA4",
+     "type": "video",
+     "title": "Touch targets - Accessibility on Android",
+     "channel": "Android Developers"
+    }
+   }
+  },
+  "mob-ui-navigation": {
+   "topics": {
+    "Components and Composition": {
+     "id": "Gk6RF5k3C2M",
+     "type": "video",
+     "title": "React Native - Lecture 3 - CS50's Mobile App Development with React Native 2018",
+     "channel": "CS50"
+    },
+    "Navigation Stacks and Tabs": {
+     "id": "QHorNUuEXc0",
+     "type": "video",
+     "title": "Navigation - Lecture 6 - CS50's Mobile App Development with React Native 2018",
+     "channel": "CS50"
+    },
+    "Managing State": {
+     "id": "48JYBb5yJ0s",
+     "type": "video",
+     "title": "SwiftUI - @State Property Wrapper Explained",
+     "channel": "Sean Allen"
+    },
+    "Lists and Performance": {
+     "id": "1Thp0bB5Ev0",
+     "type": "video",
+     "title": "Lists - Android Jetpack Compose - Part 8",
+     "channel": "Philipp Lackner"
+    },
+    "Forms, Keyboards and Accessibility": {
+     "id": "_1yRVwhEv5I",
+     "type": "video",
+     "title": "TalkBack - Accessibility on Android",
+     "channel": "Android Developers"
+    }
+   }
+  },
+  "mob-data": {
+   "topics": {
+    "Calling APIs": {
+     "id": "t6Sql3WMAnk",
+     "type": "video",
+     "title": "The Ultimate Retrofit Crash Course",
+     "channel": "Philipp Lackner"
+    },
+    "Offline-First and Caching": {
+     "id": "jaZ2gLMGUsM",
+     "type": "video",
+     "title": "Create offline-first apps",
+     "channel": "Android Developers"
+    },
+    "Local Storage Options": {
+     "id": "bOd3wO0uFr8",
+     "type": "video",
+     "title": "The FULL Beginner Guide for Room in Android | Local Database Tutorial for Android",
+     "channel": "Philipp Lackner"
+    },
+    "Syncing and Conflicts": {
+     "id": "vpJIH1vSv0g",
+     "type": "video",
+     "title": "Offline First Architecture - Android Developers Office Hours",
+     "channel": "Android Developers"
+    },
+    "Authentication on Mobile": {
+     "id": "_dCRQ9wta-I",
+     "type": "video",
+     "title": "How to Implement Biometric Auth in Your Android App",
+     "channel": "Philipp Lackner"
+    }
+   }
+  },
+  "mob-shipping": {
+   "topics": {
+    "Permissions and Privacy": {
+     "id": "D3JCtaK8LSU",
+     "type": "video",
+     "title": "The ULTIMATE Permission Handling Guide (Showing rationale + Permanently Declined)",
+     "channel": "Philipp Lackner"
+    },
+    "Push Notifications": {
+     "id": "q6TL2RyysV4",
+     "type": "video",
+     "title": "How to Implement Firebase Push Notifications on Android (FCM + Backend)",
+     "channel": "Philipp Lackner"
+    },
+    "Battery, Performance and App Size": {
+     "id": "jS46zP8kQ3k",
+     "type": "video",
+     "title": "How to improve battery efficiency of background work on Android",
+     "channel": "Android Developers"
+    },
+    "Testing Mobile Apps": {
+     "id": "vka33yBz5e4",
+     "type": "video",
+     "title": "UI tests #DecodingFlutter",
+     "channel": "Flutter"
+    },
+    "Publishing and Updates": {
+     "id": "DLvdZtTAJrE",
+     "type": "video",
+     "title": "TestFlight - How to Upload and Distribute Your App | App Store 2021",
+     "channel": "Sean Allen"
     }
    }
   }

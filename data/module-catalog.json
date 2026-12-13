@@ -37,7 +37,8 @@
   "ethics",
   "numerical-computing",
   "cloud-computing",
-  "computer-graphics"
+  "computer-graphics",
+  "mobile-dev"
  ],
  "sequence": [
   "python-first-programs",
@@ -221,7 +222,11 @@
   "cg-raster",
   "cg-transforms",
   "cg-3d",
-  "cg-advanced"
+  "cg-advanced",
+  "mob-foundations",
+  "mob-ui-navigation",
+  "mob-data",
+  "mob-shipping"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -405,7 +410,11 @@
   "cg-raster": "computer-graphics",
   "cg-transforms": "computer-graphics",
   "cg-3d": "computer-graphics",
-  "cg-advanced": "computer-graphics"
+  "cg-advanced": "computer-graphics",
+  "mob-foundations": "mobile-dev",
+  "mob-ui-navigation": "mobile-dev",
+  "mob-data": "mobile-dev",
+  "mob-shipping": "mobile-dev"
  },
  "modules": [
   {
@@ -3495,6 +3504,74 @@
    "es": {
     "title": "Trazado de rayos y animación",
     "description": "Más allá del rasterizador: trazado de rayos con intersección rayo–esfera, rayos de sombra y reflejos de espejo, curvas suaves con Bézier y de Casteljau, animación con lerp, funciones de suavizado, fotogramas clave y movimiento independiente de la tasa de cuadros, y gráficos procedimentales con ruido de valores con semilla y el conjunto de Mandelbrot, todo renderizado en vivo en un canvas."
+   }
+  },
+  {
+   "id": "mob-foundations",
+   "title": "How Mobile Apps Work",
+   "description": "What makes mobile different: choosing between native (Swift/SwiftUI, Kotlin/Jetpack Compose), cross-platform (React Native, Flutter) and web apps, the app lifecycle the operating system controls, declarative UI where the screen is a function of state, layouts for small screens with density-independent units and safe areas, and touch input with tap targets and gesture thresholds, each shown in a live phone-sized mock app.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Native, Cross-Platform and Web Apps",
+    "The App Lifecycle",
+    "Declarative UI",
+    "Layout for Small Screens",
+    "Touch Input and Gestures"
+   ],
+   "es": {
+    "title": "Cómo funcionan las apps móviles",
+    "description": "Qué hace distinto al desarrollo móvil: elegir entre apps nativas (Swift/SwiftUI, Kotlin/Jetpack Compose), multiplataforma (React Native, Flutter) y web, el ciclo de vida de la app que controla el sistema operativo, la UI declarativa en la que la pantalla es una función del estado, diseños para pantallas chicas con unidades independientes de la densidad y áreas seguras, y la entrada táctil con zonas de toque y umbrales de gestos, todo mostrado en una app de prueba del tamaño de un teléfono."
+   }
+  },
+  {
+   "id": "mob-ui-navigation",
+   "title": "Screens, Navigation and State",
+   "description": "How the screens of an app fit together: building UIs from small components with props, callbacks and slots, navigation stacks and tabs with push, pop, the back button and deep links, local versus shared state with unidirectional data flow, virtualised lists that render only the visible rows, and mobile forms with the right keyboards, autofill and VoiceOver/TalkBack labels, compared across SwiftUI, Jetpack Compose, React Native and Flutter.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Components and Composition",
+    "Navigation Stacks and Tabs",
+    "Managing State",
+    "Lists and Performance",
+    "Forms, Keyboards and Accessibility"
+   ],
+   "es": {
+    "title": "Pantallas, navegación y estado",
+    "description": "Cómo encajan las pantallas de una app: construir interfaces con componentes pequeños usando props, callbacks y slots, pilas de navegación y pestañas con push, pop, el botón Atrás y enlaces profundos, estado local frente a compartido con flujo de datos unidireccional, listas virtualizadas que solo dibujan las filas visibles, y formularios móviles con el teclado correcto, autocompletado y etiquetas para VoiceOver/TalkBack, comparando SwiftUI, Jetpack Compose, React Native y Flutter."
+   }
+  },
+  {
+   "id": "mob-data",
+   "title": "Data, Networking and Storage",
+   "description": "Getting data into an app and keeping it there: calling APIs with loading, error and empty states and retries with exponential backoff, offline-first caching with stale-while-revalidate, the local storage each platform provides (key-value, SQLite databases, files), syncing edits from several devices with versions, merges and idempotent operations, and mobile authentication with short-lived tokens, refresh tokens in the Keychain or Keystore and biometric unlock, all simulated on a fake clock.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Calling APIs",
+    "Offline-First and Caching",
+    "Local Storage Options",
+    "Syncing and Conflicts",
+    "Authentication on Mobile"
+   ],
+   "es": {
+    "title": "Datos, red y almacenamiento",
+    "description": "Cómo llevar datos a una app y conservarlos: llamar APIs con estados de carga, error y vacío y reintentos con espera exponencial, caché con enfoque offline-first y stale-while-revalidate, el almacenamiento local que ofrece cada plataforma (clave-valor, bases de datos SQLite, archivos), sincronizar ediciones de varios dispositivos con versiones, fusiones y operaciones idempotentes, y autenticación móvil con tokens de corta duración, tokens de actualización en el Keychain o el Keystore y desbloqueo biométrico, todo simulado con un reloj falso."
+   }
+  },
+  {
+   "id": "mob-shipping",
+   "title": "Device Features and Shipping",
+   "description": "Taking an app from a working build to people's phones: runtime permission flows and privacy on iOS and Android, how push notifications travel through APNs and FCM and are routed on the device, budgets for frame time, startup, battery and download size, testing with unit tests, UI tests driven by accessibility labels and a device matrix, and publishing with versions and build numbers, test tracks and TestFlight, store review, staged rollouts gated on crash reports and forced updates.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Permissions and Privacy",
+    "Push Notifications",
+    "Battery, Performance and App Size",
+    "Testing Mobile Apps",
+    "Publishing and Updates"
+   ],
+   "es": {
+    "title": "Funciones del dispositivo y publicación",
+    "description": "Llevar una app de una versión que funciona a los teléfonos de la gente: flujos de permisos en tiempo de ejecución y privacidad en iOS y Android, cómo viajan las notificaciones push por APNs y FCM y cómo se enrutan en el dispositivo, presupuestos de tiempo por cuadro, arranque, batería y tamaño de descarga, pruebas con tests unitarios, pruebas de UI guiadas por etiquetas de accesibilidad y una matriz de dispositivos, y publicación con versiones y números de compilación, canales de prueba y TestFlight, revisión de las tiendas, lanzamientos graduales controlados por los reportes de fallos y actualizaciones obligatorias."
    }
   }
  ]
