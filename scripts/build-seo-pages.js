@@ -65,7 +65,8 @@ const CATEGORY_ROUTE_MAP = {
     'digital-logic': '/digital-logic',
     'oop-design': '/oop-design',
     'programming-languages': '/programming-languages',
-    'systems-programming': '/systems-programming'
+    'systems-programming': '/systems-programming',
+    hci: '/hci'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -102,7 +103,8 @@ const CATEGORY_LABEL_MAP = {
     'digital-logic': 'Digital Logic Design',
     'oop-design': 'Object-Oriented Design',
     'programming-languages': 'Programming Languages',
-    'systems-programming': 'Systems Programming'
+    'systems-programming': 'Systems Programming',
+    hci: 'Human-Computer Interaction'
 };
 
 const ROUTE_PAGES = [
@@ -431,6 +433,15 @@ const ROUTE_PAGES = [
         moduleCategory: 'systems-programming'
     },
     {
+        route: '/hci',
+        filename: 'hci.html',
+        title: 'Human-Computer Interaction | CS Course Atlas',
+        description: 'Learn human-computer interaction and evidence-based UX design with live web pages: usability and how to measure it, mental models, affordances and signifiers, Nielsen\'s 10 heuristics, Hick\'s and Fitts\'s laws, visual hierarchy and Gestalt, typography, WCAG colour contrast, forms and error messages, loading and empty states, semantic HTML, screen readers, keyboard focus, ARIA, accessibility testing, user research, card sorting, prototyping, usability testing and dark patterns.',
+        heading: 'Human-Computer Interaction',
+        lead: 'Design interfaces people can actually use, and test that they can.',
+        moduleCategory: 'hci'
+    },
+    {
         route: '/flashcards',
         filename: 'flashcards.html',
         title: 'Flashcards | CS Course Atlas',
@@ -695,7 +706,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic'], ['oop-design', 'oop-design.html', 'OOD'], ['programming-languages', 'programming-languages.html', 'Programming Languages'], ['systems-programming', 'systems-programming.html', 'Systems Programming']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic'], ['oop-design', 'oop-design.html', 'OOD'], ['programming-languages', 'programming-languages.html', 'Programming Languages'], ['systems-programming', 'systems-programming.html', 'Systems Programming'], ['hci', 'hci.html', 'Human-Computer Interaction']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

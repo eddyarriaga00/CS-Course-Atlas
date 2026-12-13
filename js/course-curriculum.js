@@ -1078,6 +1078,30 @@ window.COURSE_CURRICULUM = {
           "sp-processes"
         ]
       }
+    ],
+    "hci": [
+      {
+        "id": "hci-principles",
+        "title": {
+          "en": "Principles and Visual Design",
+          "es": "Principios y diseño visual"
+        },
+        "modules": [
+          "hci-foundations",
+          "hci-design"
+        ]
+      },
+      {
+        "id": "hci-practice",
+        "title": {
+          "en": "Accessibility and Evidence",
+          "es": "Accesibilidad y evidencia"
+        },
+        "modules": [
+          "hci-accessibility",
+          "hci-research"
+        ]
+      }
     ]
   },
   "modules": {
@@ -50367,6 +50391,1316 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "As with pipes and files, 0 means end of stream. Errors return -1, and \"no data yet\" on a non-blocking socket is -1 with `EAGAIN`.",
             "es": "Como con las tuberías y los archivos, 0 significa fin del flujo. Los errores devuelven -1, y \"todavía no hay datos\" en un socket no bloqueante es -1 con `EAGAIN`."
+          }
+        }
+      ]
+    },
+    "hci-foundations": {
+      "minutes": 100,
+      "prerequisites": [
+        "web-css"
+      ],
+      "whyItMatters": {
+        "en": "Software that works but confuses people still fails: they abandon the sign-up, call support or make costly mistakes. Human-computer interaction (HCI) gives you ways to predict and measure those problems instead of arguing about taste. A few well-tested ideas, how people form mental models, what makes a control look clickable, why more choices slow decisions and why small, distant targets are hard to hit, explain most of the \"it just feels hard to use\" complaints you will ever hear, and turn them into fixes you can justify.",
+        "es": "Un software que funciona pero confunde a la gente igual fracasa: abandonan el registro, llaman a soporte o cometen errores costosos. La interacción humano-computadora (IHC) te da formas de predecir y medir esos problemas en lugar de discutir sobre gustos. Unas pocas ideas bien probadas, cómo la gente arma modelos mentales, qué hace que un control parezca clicable, por qué más opciones hacen más lenta la decisión y por qué los objetivos pequeños y lejanos cuestan más, explican casi todas las quejas de \"se siente difícil de usar\" que vas a escuchar, y las convierten en arreglos que puedes justificar."
+      },
+      "objectives": {
+        "en": [
+          "Explain what HCI studies and define usability through effectiveness, efficiency and satisfaction, measured with success rate and time on task.",
+          "Use mental models, affordances and signifiers to explain why people misread an interface, and add signifiers that fix it.",
+          "Run a small heuristic evaluation with Nielsen's 10 heuristics and rank the findings by severity.",
+          "Apply Hick's law and cognitive load to reduce and group choices.",
+          "Use Fitts's law and the 24 px / 44 px guidelines to size and place targets."
+        ],
+        "es": [
+          "Explicar qué estudia la IHC y definir la usabilidad mediante eficacia, eficiencia y satisfacción, medidas con la tasa de éxito y el tiempo por tarea.",
+          "Usar los modelos mentales, las affordances y los significantes para explicar por qué la gente malinterpreta una interfaz, y agregar significantes que lo arreglen.",
+          "Hacer una pequeña evaluación heurística con las 10 heurísticas de Nielsen y ordenar los hallazgos por gravedad.",
+          "Aplicar la ley de Hick y la carga cognitiva para reducir y agrupar opciones.",
+          "Usar la ley de Fitts y las pautas de 24 px / 44 px para dimensionar y ubicar los objetivos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Write an HTML page with forms, buttons and links (Web Basics)",
+          "Style elements with CSS classes, sizes and colours (Web Basics)"
+        ],
+        "es": [
+          "Escribir una página HTML con formularios, botones y enlaces (Fundamentos de la web)",
+          "Dar estilo a elementos con clases, tamaños y colores de CSS (Fundamentos de la web)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Usability is measurable: success rate, time on task, errors and satisfaction beat opinions.",
+          "People act on their mental model; signifiers (shape, colour, underline, labels) tell them what an element affords.",
+          "Nielsen's heuristics are a checklist for finding problems fast; rank findings by severity so the worst get fixed first.",
+          "Decision time grows with the number of choices (Hick's law), and pointing time grows as targets get smaller or farther (Fitts's law)."
+        ],
+        "es": [
+          "La usabilidad se puede medir: la tasa de éxito, el tiempo por tarea, los errores y la satisfacción le ganan a las opiniones.",
+          "La gente actúa según su modelo mental; los significantes (forma, color, subrayado, etiquetas) le dicen qué permite hacer un elemento.",
+          "Las heurísticas de Nielsen son una lista para encontrar problemas rápido; ordena los hallazgos por gravedad para arreglar primero los peores.",
+          "El tiempo de decisión crece con la cantidad de opciones (ley de Hick), y el tiempo de apuntar crece cuando los objetivos son más pequeños o están más lejos (ley de Fitts)."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Designing for yourself: you know how it works, so you cannot see what a newcomer misreads. Test with real people.",
+          "Removing signifiers for a \"clean\" look: flat text buttons and links without underlines look like plain text.",
+          "Treating heuristics as rules to obey blindly instead of a lens for spotting problems that you then verify.",
+          "Tiny icon buttons packed together: they fail on touch screens and for anyone with a tremor."
+        ],
+        "es": [
+          "Diseñar para ti: como sabes cómo funciona, no ves lo que una persona nueva malinterpreta. Prueba con gente real.",
+          "Quitar significantes para lograr un aspecto \"limpio\": botones de texto plano y enlaces sin subrayado parecen texto común.",
+          "Tratar las heurísticas como reglas a obedecer a ciegas en lugar de un lente para detectar problemas que luego verificas.",
+          "Botones de ícono diminutos y amontonados: fallan en pantallas táctiles y para cualquiera con temblor en las manos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: pick an app you use daily and write down one moment where it did not do what you expected. What was your mental model?",
+          "Core: evaluate a sign-up page of a real site against all 10 heuristics; list at least five findings with a severity from 0 to 4.",
+          "Core: find a menu or dropdown with more than 15 options and redesign it with groups, defaults or search.",
+          "Stretch: measure every button on one of your Web Basics pages with DevTools and enlarge any smaller than 44 px on touch layouts."
+        ],
+        "es": [
+          "Calentamiento: elige una app que uses a diario y anota un momento en que no hizo lo que esperabas. ¿Cuál era tu modelo mental?",
+          "Núcleo: evalúa la página de registro de un sitio real con las 10 heurísticas; anota al menos cinco hallazgos con una gravedad de 0 a 4.",
+          "Núcleo: busca un menú o lista desplegable con más de 15 opciones y rediséñalo con grupos, valores por defecto o búsqueda.",
+          "Extensión: mide cada botón de una de tus páginas de Fundamentos de la web con DevTools y agranda los que midan menos de 44 px en diseños táctiles."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Six people try a task; four finish, in 20, 30, 25 and 25 seconds. What are the success rate and the mean time on task?",
+          "What is the difference between an affordance and a signifier? Give one example of each.",
+          "Why is \"undo\" often better than an \"Are you sure?\" dialog? Which heuristic does it serve?",
+          "According to Fitts's law, name two ways to make a button faster to hit."
+        ],
+        "es": [
+          "Seis personas intentan una tarea; cuatro la terminan, en 20, 30, 25 y 25 segundos. ¿Cuáles son la tasa de éxito y el tiempo medio por tarea?",
+          "¿Cuál es la diferencia entre una affordance y un significante? Da un ejemplo de cada uno.",
+          "¿Por qué \"deshacer\" suele ser mejor que un diálogo de \"¿Estás seguro?\"? ¿A qué heurística sirve?",
+          "Según la ley de Fitts, nombra dos formas de hacer que un botón sea más rápido de alcanzar."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "What HCI Is and Why Usability Matters",
+            "es": "Qué es la IHC y por qué importa la usabilidad"
+          },
+          "definition": {
+            "en": "Human-computer interaction studies how people use technology and how to design it so they can. Usability is how well specific users reach specific goals: effectiveness (can they finish?), efficiency (how fast, with how many errors?) and satisfaction, measured with real tasks rather than opinions.",
+            "es": "La interacción humano-computadora estudia cómo la gente usa la tecnología y cómo diseñarla para que pueda hacerlo. La usabilidad es qué tan bien ciertas personas logran ciertos objetivos: eficacia (¿pueden terminar?), eficiencia (¿qué tan rápido y con cuántos errores?) y satisfacción, medidas con tareas reales y no con opiniones."
+          }
+        },
+        {
+          "term": {
+            "en": "Mental Models, Affordances and Signifiers",
+            "es": "Modelos mentales, affordances y significantes"
+          },
+          "definition": {
+            "en": "A mental model is what a person believes about how a system works. An affordance is an action an object makes possible; a signifier is the perceivable cue (shape, label, underline, cursor) that communicates it. Interfaces fail when signifiers are missing or point the wrong way.",
+            "es": "Un modelo mental es lo que una persona cree sobre cómo funciona un sistema. Una affordance es una acción que un objeto hace posible; un significante es la señal perceptible (forma, etiqueta, subrayado, cursor) que la comunica. Las interfaces fallan cuando faltan significantes o indican lo contrario."
+          }
+        },
+        {
+          "term": {
+            "en": "Nielsen's Usability Heuristics",
+            "es": "Las heurísticas de usabilidad de Nielsen"
+          },
+          "definition": {
+            "en": "Ten broad rules of thumb by Jakob Nielsen, such as visibility of system status, user control and freedom, error prevention and recognition rather than recall. In a heuristic evaluation a few reviewers inspect an interface against them and rate each problem's severity from 0 to 4.",
+            "es": "Diez reglas generales de Jakob Nielsen, como la visibilidad del estado del sistema, el control y la libertad del usuario, la prevención de errores y reconocer antes que recordar. En una evaluación heurística unas pocas personas revisan una interfaz con ellas y califican la gravedad de cada problema de 0 a 4."
+          }
+        },
+        {
+          "term": {
+            "en": "Cognitive Load and Hick's Law",
+            "es": "La carga cognitiva y la ley de Hick"
+          },
+          "definition": {
+            "en": "Cognitive load is the mental effort an interface demands; working memory holds only a few items. Hick's law says choice time grows with the logarithm of the number of options, T = a + b·log2(n + 1), so cut, group and default choices.",
+            "es": "La carga cognitiva es el esfuerzo mental que exige una interfaz; la memoria de trabajo retiene solo unos pocos elementos. La ley de Hick dice que el tiempo de elección crece con el logaritmo de la cantidad de opciones, T = a + b·log2(n + 1), así que reduce, agrupa y preselecciona opciones."
+          }
+        },
+        {
+          "term": {
+            "en": "Fitts's Law and Target Sizes",
+            "es": "La ley de Fitts y el tamaño de los objetivos"
+          },
+          "definition": {
+            "en": "Fitts's law predicts pointing time from distance D and target width W: MT = a + b·log2(D/W + 1). Bigger and closer targets are faster. WCAG 2.2 asks for at least 24×24 CSS px; platform guidelines recommend about 44–48 px for touch.",
+            "es": "La ley de Fitts predice el tiempo de apuntar a partir de la distancia D y el ancho del objetivo W: MT = a + b·log2(D/W + 1). Los objetivos más grandes y cercanos son más rápidos. WCAG 2.2 pide al menos 24×24 px de CSS; las guías de las plataformas recomiendan unos 44–48 px para pantallas táctiles."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "NN/g: Usability 101",
+            "es": "NN/g: Usabilidad 101 (en inglés)"
+          },
+          "url": "https://www.nngroup.com/articles/usability-101-introduction-to-usability/"
+        },
+        {
+          "label": {
+            "en": "NN/g: 10 Usability Heuristics for User Interface Design",
+            "es": "NN/g: 10 heurísticas de usabilidad (en inglés)"
+          },
+          "url": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+        },
+        {
+          "label": {
+            "en": "Laws of UX",
+            "es": "Laws of UX (en inglés)"
+          },
+          "url": "https://lawsofux.com/"
+        },
+        {
+          "label": {
+            "en": "W3C: Understanding Target Size (Minimum)",
+            "es": "W3C: Tamaño mínimo del objetivo (en inglés)"
+          },
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which pair of numbers best describes how usable a task is?",
+            "es": "¿Qué par de números describe mejor qué tan usable es una tarea?"
+          },
+          "options": {
+            "en": [
+              "Success rate and time on task",
+              "Number of pages and colours used",
+              "Lines of code and load time",
+              "Number of features and buttons"
+            ],
+            "es": [
+              "Tasa de éxito y tiempo por tarea",
+              "Cantidad de páginas y colores usados",
+              "Líneas de código y tiempo de carga",
+              "Cantidad de funciones y botones"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Usability is about people reaching goals: whether they succeed (effectiveness) and how quickly (efficiency). Code size or feature counts say nothing about that.",
+            "es": "La usabilidad trata de que la gente logre sus objetivos: si lo consigue (eficacia) y qué tan rápido (eficiencia). El tamaño del código o la cantidad de funciones no dicen nada de eso."
+          }
+        },
+        {
+          "question": {
+            "en": "A link has the same colour as the text around it and no underline. What is missing?",
+            "es": "Un enlace tiene el mismo color que el texto que lo rodea y no está subrayado. ¿Qué falta?"
+          },
+          "options": {
+            "en": [
+              "An affordance",
+              "A signifier",
+              "A mental model",
+              "A heuristic"
+            ],
+            "es": [
+              "Una affordance",
+              "Un significante",
+              "Un modelo mental",
+              "Una heurística"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It still affords clicking, but nothing signals that it does. Colour and underline are the signifiers people rely on to spot links.",
+            "es": "Sigue permitiendo el clic, pero nada lo indica. El color y el subrayado son los significantes con los que la gente detecta los enlaces."
+          }
+        },
+        {
+          "question": {
+            "en": "Pressing \"Pay\" shows nothing for three seconds, so people press it again. Which heuristic is violated?",
+            "es": "Al presionar \"Pagar\" no pasa nada durante tres segundos, así que la gente vuelve a presionar. ¿Qué heurística se viola?"
+          },
+          "options": {
+            "en": [
+              "Aesthetic and minimalist design",
+              "Help and documentation",
+              "Visibility of system status",
+              "Consistency and standards"
+            ],
+            "es": [
+              "Diseño estético y minimalista",
+              "Ayuda y documentación",
+              "Visibilidad del estado del sistema",
+              "Consistencia y estándares"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The system should always tell people what is happening. A spinner, a disabled state or a \"Processing payment\" message would prevent the double payment.",
+            "es": "El sistema siempre debe decir qué está pasando. Un indicador de carga, un estado deshabilitado o un mensaje de \"Procesando pago\" evitaría el doble cobro."
+          }
+        },
+        {
+          "question": {
+            "en": "By Hick's law, going from 3 to 15 menu options (T = a + b·log2(n+1)) makes the decision term...",
+            "es": "Según la ley de Hick, pasar de 3 a 15 opciones de menú (T = a + b·log2(n+1)) hace que el término de decisión..."
+          },
+          "options": {
+            "en": [
+              "five times longer",
+              "twice as long (log2 4 = 2, log2 16 = 4)",
+              "unchanged",
+              "shorter, because there is more to choose from"
+            ],
+            "es": [
+              "sea cinco veces más largo",
+              "sea el doble (log2 4 = 2, log2 16 = 4)",
+              "no cambie",
+              "sea más corto, porque hay más para elegir"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Decision time grows logarithmically, not linearly: log2(4) = 2 bits versus log2(16) = 4 bits, so the b·log2 term doubles.",
+            "es": "El tiempo de decisión crece de forma logarítmica, no lineal: log2(4) = 2 bits contra log2(16) = 4 bits, así que el término b·log2 se duplica."
+          }
+        },
+        {
+          "question": {
+            "en": "Which change makes a button faster to hit, according to Fitts's law?",
+            "es": "¿Qué cambio hace que un botón sea más rápido de alcanzar, según la ley de Fitts?"
+          },
+          "options": {
+            "en": [
+              "Making it smaller and moving it far away",
+              "Changing its colour",
+              "Making it larger and placing it closer to the pointer",
+              "Adding a tooltip"
+            ],
+            "es": [
+              "Hacerlo más pequeño y alejarlo",
+              "Cambiar su color",
+              "Hacerlo más grande y ponerlo más cerca del puntero",
+              "Agregar un tooltip"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Movement time depends on log2(D/W + 1): a larger width W or a smaller distance D lowers it. Colour affects noticing, not pointing.",
+            "es": "El tiempo de movimiento depende de log2(D/W + 1): un ancho W mayor o una distancia D menor lo reducen. El color influye en notarlo, no en apuntar."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the minimum target size WCAG 2.2 level AA asks for?",
+            "es": "¿Cuál es el tamaño mínimo de objetivo que pide WCAG 2.2 nivel AA?"
+          },
+          "options": {
+            "en": [
+              "8×8 CSS px",
+              "24×24 CSS px",
+              "100×100 CSS px",
+              "There is no size requirement"
+            ],
+            "es": [
+              "8×8 px de CSS",
+              "24×24 px de CSS",
+              "100×100 px de CSS",
+              "No hay requisito de tamaño"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Success criterion 2.5.8 sets 24×24 CSS pixels (or enough spacing). Touch guidelines from Apple and Google go further, to about 44–48 px.",
+            "es": "El criterio 2.5.8 fija 24×24 píxeles de CSS (o suficiente espacio alrededor). Las guías táctiles de Apple y Google van más allá, a unos 44–48 px."
+          }
+        }
+      ]
+    },
+    "hci-design": {
+      "minutes": 110,
+      "prerequisites": [
+        "hci-foundations"
+      ],
+      "whyItMatters": {
+        "en": "People do not read interfaces, they scan them. Within a second they decide where to look, what belongs together and what they can press, based on size, spacing, colour and wording. Good visual design is not decoration: it is how you tell people what matters, keep text readable for tired eyes on small screens, make forms that people actually finish and keep them informed while the system works. Each of these has measurable rules, such as contrast ratios or line lengths, so you can check a design instead of guessing.",
+        "es": "La gente no lee las interfaces, las recorre con la vista. En un segundo decide dónde mirar, qué va junto y qué puede presionar, según el tamaño, el espacio, el color y las palabras. El buen diseño visual no es decoración: es cómo le dices a la gente qué importa, mantienes el texto legible para ojos cansados en pantallas chicas, haces formularios que la gente sí termina y la mantienes informada mientras el sistema trabaja. Cada una de estas cosas tiene reglas medibles, como las razones de contraste o el largo de línea, así que puedes comprobar un diseño en lugar de adivinar."
+      },
+      "objectives": {
+        "en": [
+          "Build visual hierarchy with size, weight, colour and position, and group related items with proximity and similarity.",
+          "Set readable body text: size, line height, line length and alignment.",
+          "Compute WCAG contrast ratios in JavaScript and pick colours that meet AA (4.5:1, or 3:1 for large text).",
+          "Design forms with visible labels, hints, specific error messages placed next to the field, and accessible error states.",
+          "Design loading, empty, error and success states, and choose between skeletons, spinners and progress bars."
+        ],
+        "es": [
+          "Construir jerarquía visual con tamaño, peso, color y posición, y agrupar elementos relacionados con proximidad y similitud.",
+          "Configurar texto de cuerpo legible: tamaño, interlineado, largo de línea y alineación.",
+          "Calcular razones de contraste WCAG en JavaScript y elegir colores que cumplan AA (4.5:1, o 3:1 para texto grande).",
+          "Diseñar formularios con etiquetas visibles, pistas, mensajes de error específicos junto al campo y estados de error accesibles.",
+          "Diseñar estados de carga, vacío, error y éxito, y elegir entre esqueletos, indicadores giratorios y barras de progreso."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Explain usability, signifiers and the heuristics (module 1)",
+          "Use CSS font, colour and spacing properties and handle a form submit event in JavaScript (Web Basics)"
+        ],
+        "es": [
+          "Explicar la usabilidad, los significantes y las heurísticas (módulo 1)",
+          "Usar propiedades de fuente, color y espacio de CSS y manejar el evento submit de un formulario en JavaScript (Fundamentos de la web)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Hierarchy means a few clearly different levels; if everything is bold, nothing is.",
+          "Things that are close together, or look alike, are seen as a group: use spacing before you reach for borders.",
+          "Body text: 16px or more, line height around 1.5, 45–75 characters per line. Contrast: at least 4.5:1 for normal text.",
+          "Every form field needs a visible label, and every error must say what went wrong and how to fix it, next to the field.",
+          "Every view has more states than the happy path: design loading, empty, error and success on purpose."
+        ],
+        "es": [
+          "Jerarquía significa unos pocos niveles claramente distintos; si todo está en negrita, nada lo está.",
+          "Las cosas que están cerca, o se parecen, se perciben como grupo: usa el espacio antes de recurrir a bordes.",
+          "Texto de cuerpo: 16px o más, interlineado cercano a 1.5, entre 45 y 75 caracteres por línea. Contraste: al menos 4.5:1 para texto normal.",
+          "Cada campo de un formulario necesita una etiqueta visible, y cada error debe decir qué salió mal y cómo arreglarlo, junto al campo.",
+          "Cada vista tiene más estados que el camino feliz: diseña a propósito la carga, el vacío, el error y el éxito."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Light grey text on white because it \"looks elegant\": it often fails 4.5:1 and is hard to read outdoors.",
+          "Using placeholders instead of labels: the hint disappears as soon as people type, and many screen readers skip it.",
+          "Error messages like \"Invalid input\" or error codes, shown only at the top of the page after submit.",
+          "Showing a blank area while data loads, or an empty table with no explanation and no next step."
+        ],
+        "es": [
+          "Texto gris claro sobre blanco porque \"se ve elegante\": muchas veces no llega a 4.5:1 y cuesta leerlo al aire libre.",
+          "Usar placeholders en lugar de etiquetas: la pista desaparece en cuanto la persona escribe, y muchos lectores de pantalla la ignoran.",
+          "Mensajes de error como \"Entrada inválida\" o códigos de error, mostrados solo arriba de la página después de enviar.",
+          "Mostrar un área en blanco mientras cargan los datos, o una tabla vacía sin explicación ni próximo paso."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: squint at a page you built (or blur a screenshot). What stands out first? Is it the most important thing?",
+          "Core: check every text colour on one of your pages with the contrast function from this module and fix any pair below 4.5:1.",
+          "Core: rewrite three bad error messages from real sites so each says what happened and how to fix it, in plain words.",
+          "Stretch: take a list view in a project and design its loading, empty, error and success states, each with a clear next step."
+        ],
+        "es": [
+          "Calentamiento: entrecierra los ojos frente a una página que hiciste (o desenfoca una captura). ¿Qué resalta primero? ¿Es lo más importante?",
+          "Núcleo: revisa cada color de texto de una de tus páginas con la función de contraste de este módulo y arregla cualquier par por debajo de 4.5:1.",
+          "Núcleo: reescribe tres mensajes de error malos de sitios reales para que cada uno diga qué pasó y cómo arreglarlo, con palabras simples.",
+          "Extensión: toma una vista de lista de un proyecto y diseña sus estados de carga, vacío, error y éxito, cada uno con un próximo paso claro."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Which Gestalt principle explains why a label placed closer to the field below it than to the field above it is read as belonging to the lower one?",
+          "Grey text #999999 on white has a contrast of about 2.85:1. Does it pass WCAG AA for body text? For large text?",
+          "Why is a placeholder not a replacement for a label?",
+          "Name the four non-ideal states every data view should design for."
+        ],
+        "es": [
+          "¿Qué principio de la Gestalt explica por qué una etiqueta ubicada más cerca del campo de abajo que del de arriba se lee como parte del de abajo?",
+          "El texto gris #999999 sobre blanco tiene un contraste de alrededor de 2.85:1. ¿Cumple WCAG AA para texto de cuerpo? ¿Y para texto grande?",
+          "¿Por qué un placeholder no reemplaza a una etiqueta?",
+          "Nombra los cuatro estados no ideales para los que toda vista de datos debería tener un diseño."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Visual Hierarchy and Gestalt",
+            "es": "Jerarquía visual y Gestalt"
+          },
+          "definition": {
+            "en": "Visual hierarchy orders elements by importance using size, weight, colour, contrast and position, so the eye lands on the right thing first. The Gestalt principles (proximity, similarity, common region, continuity, closure) describe how people group what they see, which you use to show what belongs together.",
+            "es": "La jerarquía visual ordena los elementos por importancia con el tamaño, el peso, el color, el contraste y la posición, para que la vista caiga primero en lo correcto. Los principios de la Gestalt (proximidad, similitud, región común, continuidad, cierre) describen cómo la gente agrupa lo que ve, y los usas para mostrar qué va junto."
+          }
+        },
+        {
+          "term": {
+            "en": "Typography and Readability",
+            "es": "Tipografía y legibilidad"
+          },
+          "definition": {
+            "en": "Readability depends on font size (16px or more for body text), line height (about 1.4–1.6), line length (about 45–75 characters), left alignment for long text and enough contrast. Use a small, consistent type scale for headings.",
+            "es": "La legibilidad depende del tamaño de la fuente (16px o más para el cuerpo), el interlineado (cerca de 1.4–1.6), el largo de línea (unos 45–75 caracteres), la alineación a la izquierda para textos largos y suficiente contraste. Usa una escala tipográfica pequeña y consistente para los títulos."
+          }
+        },
+        {
+          "term": {
+            "en": "Colour and Contrast",
+            "es": "Color y contraste"
+          },
+          "definition": {
+            "en": "WCAG defines contrast as (L1 + 0.05) / (L2 + 0.05) from the relative luminance of two colours. Level AA requires 4.5:1 for normal text and 3:1 for large text and UI components; AAA requires 7:1. Colour must never be the only way information is shown.",
+            "es": "WCAG define el contraste como (L1 + 0.05) / (L2 + 0.05) a partir de la luminancia relativa de dos colores. El nivel AA exige 4.5:1 para texto normal y 3:1 para texto grande y componentes de interfaz; AAA exige 7:1. El color nunca debe ser la única forma de mostrar información."
+          }
+        },
+        {
+          "term": {
+            "en": "Forms and Error Messages",
+            "es": "Formularios y mensajes de error"
+          },
+          "definition": {
+            "en": "Good forms ask only what is needed, give every field a visible `<label>`, use the right input types, show format hints before people type, and report errors inline: specific, polite, next to the field, marked with `aria-invalid` and linked with `aria-describedby`.",
+            "es": "Los buenos formularios piden solo lo necesario, dan a cada campo un `<label>` visible, usan los tipos de entrada correctos, muestran pistas de formato antes de escribir e informan los errores en línea: específicos, amables, junto al campo, marcados con `aria-invalid` y vinculados con `aria-describedby`."
+          }
+        },
+        {
+          "term": {
+            "en": "Feedback and Interface States",
+            "es": "Retroalimentación y estados de la interfaz"
+          },
+          "definition": {
+            "en": "Every action needs a visible response, and every view needs designed states: loading (skeleton, spinner or progress bar), empty (explain and offer a next step), error (what failed and how to retry) and success. Microinteractions are the small animated responses that confirm an action.",
+            "es": "Cada acción necesita una respuesta visible, y cada vista necesita estados diseñados: carga (esqueleto, indicador giratorio o barra de progreso), vacío (explicar y ofrecer un próximo paso), error (qué falló y cómo reintentar) y éxito. Las microinteracciones son las pequeñas respuestas animadas que confirman una acción."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "NN/g: Visual Hierarchy in UX",
+            "es": "NN/g: Jerarquía visual en UX (en inglés)"
+          },
+          "url": "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/"
+        },
+        {
+          "label": {
+            "en": "W3C: Understanding Contrast (Minimum)",
+            "es": "W3C: Contraste mínimo (en inglés)"
+          },
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+        },
+        {
+          "label": {
+            "en": "NN/g: Error-Message Guidelines",
+            "es": "NN/g: Pautas para mensajes de error (en inglés)"
+          },
+          "url": "https://www.nngroup.com/articles/error-message-guidelines/"
+        },
+        {
+          "label": {
+            "en": "web.dev: Learn Forms",
+            "es": "web.dev: Aprende formularios (en inglés)"
+          },
+          "url": "https://web.dev/learn/forms"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which contrast ratio does WCAG AA require for normal-size body text?",
+            "es": "¿Qué razón de contraste exige WCAG AA para texto de cuerpo de tamaño normal?"
+          },
+          "options": {
+            "en": [
+              "2:1",
+              "3:1",
+              "4.5:1",
+              "10:1"
+            ],
+            "es": [
+              "2:1",
+              "3:1",
+              "4.5:1",
+              "10:1"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "AA asks for 4.5:1 for normal text and 3:1 for large text (24px, or about 18.66px bold) and for UI component boundaries. AAA raises normal text to 7:1.",
+            "es": "AA pide 4.5:1 para texto normal y 3:1 para texto grande (24px, o unos 18.66px en negrita) y para los bordes de componentes. AAA sube el texto normal a 7:1."
+          }
+        },
+        {
+          "question": {
+            "en": "Two buttons share colour and shape, a third looks different. People assume the first two do similar things. Which principle is at work?",
+            "es": "Dos botones comparten color y forma, un tercero se ve distinto. La gente supone que los dos primeros hacen cosas parecidas. ¿Qué principio actúa?"
+          },
+          "options": {
+            "en": [
+              "Fitts's law",
+              "Similarity",
+              "Closure",
+              "Hick's law"
+            ],
+            "es": [
+              "La ley de Fitts",
+              "La similitud",
+              "El cierre",
+              "La ley de Hick"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Similarity: elements that look alike are perceived as related. Use it deliberately, for example one style for all primary actions, and never style different things the same.",
+            "es": "La similitud: los elementos que se parecen se perciben como relacionados. Úsala a propósito, por ejemplo un estilo para todas las acciones principales, y nunca le des el mismo estilo a cosas distintas."
+          }
+        },
+        {
+          "question": {
+            "en": "Which error message is best?",
+            "es": "¿Qué mensaje de error es el mejor?"
+          },
+          "options": {
+            "en": [
+              "Error 0x3F",
+              "Invalid input",
+              "Something went wrong",
+              "The card number has 15 digits; it needs 16"
+            ],
+            "es": [
+              "Error 0x3F",
+              "Entrada inválida",
+              "Algo salió mal",
+              "El número de tarjeta tiene 15 dígitos; necesita 16"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A good message says what is wrong and how to fix it, in plain language, without blaming the user. Codes and generic messages leave people guessing.",
+            "es": "Un buen mensaje dice qué está mal y cómo arreglarlo, con palabras simples y sin culpar a la persona. Los códigos y los mensajes genéricos la dejan adivinando."
+          }
+        },
+        {
+          "question": {
+            "en": "Roughly how many characters per line make body text comfortable to read?",
+            "es": "¿Aproximadamente cuántos caracteres por línea hacen cómodo leer el texto de cuerpo?"
+          },
+          "options": {
+            "en": [
+              "10–20",
+              "45–75",
+              "120–160",
+              "As many as fit the window"
+            ],
+            "es": [
+              "10–20",
+              "45–75",
+              "120–160",
+              "Los que quepan en la ventana"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Very long lines make it hard to find the start of the next line; very short ones break the rhythm. Limit width with `max-width` in `em` or `ch`.",
+            "es": "Las líneas muy largas dificultan encontrar el inicio de la siguiente; las muy cortas rompen el ritmo. Limita el ancho con `max-width` en `em` o `ch`."
+          }
+        },
+        {
+          "question": {
+            "en": "A page loads a list that usually takes 1–3 seconds and has a predictable layout. What loading indicator fits best?",
+            "es": "Una página carga una lista que suele tardar de 1 a 3 segundos y tiene un diseño predecible. ¿Qué indicador de carga encaja mejor?"
+          },
+          "options": {
+            "en": [
+              "Nothing, a blank area",
+              "A skeleton screen",
+              "A full-page modal",
+              "An alert box when finished"
+            ],
+            "es": [
+              "Nada, un área en blanco",
+              "Una pantalla esqueleto",
+              "Un modal de pantalla completa",
+              "Un cuadro de alerta al terminar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Skeletons show the shape of the content to come, which makes short waits feel shorter and prevents layout jumps. Long waits of known length deserve a progress bar.",
+            "es": "Los esqueletos muestran la forma del contenido que viene, lo que hace que las esperas cortas se sientan más cortas y evita saltos de diseño. Las esperas largas de duración conocida merecen una barra de progreso."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should a red \"error\" border not be the only sign that a field is invalid?",
+            "es": "¿Por qué un borde rojo de \"error\" no debería ser la única señal de que un campo es inválido?"
+          },
+          "options": {
+            "en": [
+              "Red is not a web-safe colour",
+              "People with colour-vision deficiencies and screen-reader users may miss it",
+              "Borders slow down page loading",
+              "Browsers ignore red borders"
+            ],
+            "es": [
+              "El rojo no es un color seguro para la web",
+              "Las personas con deficiencias en la visión del color y quienes usan lectores de pantalla pueden no notarlo",
+              "Los bordes hacen más lenta la carga de la página",
+              "Los navegadores ignoran los bordes rojos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Colour alone fails WCAG 1.4.1. Add a text message, an icon and `aria-invalid=\"true\"` linked to the message with `aria-describedby`.",
+            "es": "El color solo no cumple WCAG 1.4.1. Agrega un mensaje de texto, un ícono y `aria-invalid=\"true\"` vinculado al mensaje con `aria-describedby`."
+          }
+        }
+      ]
+    },
+    "hci-accessibility": {
+      "minutes": 110,
+      "prerequisites": [
+        "hci-design"
+      ],
+      "whyItMatters": {
+        "en": "Accessibility decides whether someone can use your product at all. Blind people use screen readers, many people with motor disabilities use only a keyboard or switch, and everyone has moments with one hand busy, glare on the screen or no sound. In many countries accessibility is also a legal requirement (WCAG is the reference standard). The good news: most of it comes from using HTML as intended, keeping focus visible and logical, and testing, not from special features bolted on at the end.",
+        "es": "La accesibilidad decide si alguien puede usar tu producto o no. Las personas ciegas usan lectores de pantalla, muchas personas con discapacidades motoras usan solo el teclado o un pulsador, y todo el mundo tiene momentos con una mano ocupada, reflejos en la pantalla o sin sonido. En muchos países la accesibilidad también es un requisito legal (WCAG es la norma de referencia). La buena noticia: casi toda viene de usar HTML como se pensó, mantener el foco visible y lógico, y probar, no de funciones especiales agregadas al final."
+      },
+      "objectives": {
+        "en": [
+          "Describe the permanent, temporary and situational limits that accessible design serves, and the four WCAG principles (POUR).",
+          "Choose semantic elements (landmarks, headings, buttons, links, labels) and predict what a screen reader announces.",
+          "Keep a logical Tab order, visible focus, and move focus correctly when dialogs open and close.",
+          "Build a custom control with the right role, name and state, and explain when ARIA should not be used.",
+          "Audit a page with an automated script and a manual checklist, and know what each can and cannot find."
+        ],
+        "es": [
+          "Describir las limitaciones permanentes, temporales y situacionales a las que sirve el diseño accesible, y los cuatro principios de WCAG (POUR).",
+          "Elegir elementos semánticos (regiones, títulos, botones, enlaces, etiquetas) y predecir lo que anuncia un lector de pantalla.",
+          "Mantener un orden de tabulación lógico, el foco visible, y mover el foco correctamente al abrir y cerrar diálogos.",
+          "Construir un control personalizado con el rol, el nombre y el estado correctos, y explicar cuándo no se debe usar ARIA.",
+          "Auditar una página con un script automático y una lista manual, y saber qué puede y qué no puede encontrar cada uno."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Design forms, contrast and interface states (module 2)",
+          "Write HTML forms and handle click and keyboard events in JavaScript (Web Basics)"
+        ],
+        "es": [
+          "Diseñar formularios, contraste y estados de interfaz (módulo 2)",
+          "Escribir formularios HTML y manejar eventos de clic y teclado en JavaScript (Fundamentos de la web)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Accessibility serves permanent, temporary and situational limits, which means it improves things for everyone.",
+          "Native HTML elements come with roles, names, states and keyboard behaviour for free; a `<div>` comes with none.",
+          "Everything must work with a keyboard, in a logical order, with a visible focus indicator; never use positive `tabindex`.",
+          "First rule of ARIA: do not use ARIA if a native element does the job. ARIA changes what is announced, not how things behave.",
+          "Automated checks find only part of the problems; keyboard and screen-reader testing find the rest."
+        ],
+        "es": [
+          "La accesibilidad sirve a limitaciones permanentes, temporales y situacionales, lo que significa que mejora las cosas para todo el mundo.",
+          "Los elementos HTML nativos traen gratis su rol, nombre, estado y comportamiento con teclado; un `<div>` no trae nada.",
+          "Todo debe funcionar con teclado, en un orden lógico y con un indicador de foco visible; nunca uses `tabindex` positivo.",
+          "Primera regla de ARIA: no uses ARIA si un elemento nativo resuelve el problema. ARIA cambia lo que se anuncia, no cómo se comportan las cosas.",
+          "Las pruebas automáticas encuentran solo una parte de los problemas; las pruebas con teclado y lector de pantalla encuentran el resto."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Clickable `<div>`s and `<span>`s: no keyboard access, no role, nothing announced.",
+          "`outline: none` on `:focus` with no replacement, which leaves keyboard users lost.",
+          "Adding `role=\"button\"` or `aria-label` everywhere instead of using the right element, or ARIA that contradicts the HTML.",
+          "Trusting a 100 accessibility score: tools cannot tell whether alt text is meaningful or whether the focus order makes sense."
+        ],
+        "es": [
+          "Elementos `<div>` y `<span>` clicables: sin acceso con teclado, sin rol, sin nada que anunciar.",
+          "`outline: none` en `:focus` sin reemplazo, lo que deja perdidas a las personas que usan teclado.",
+          "Agregar `role=\"button\"` o `aria-label` por todos lados en lugar de usar el elemento correcto, o ARIA que contradice al HTML.",
+          "Confiar en un puntaje de accesibilidad de 100: las herramientas no saben si el texto alternativo tiene sentido o si el orden del foco es lógico."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: put your mouse away and use one of your Web Basics pages with Tab, Shift+Tab, Enter and Space only. Note every place you get stuck.",
+          "Core: turn on a screen reader (VoiceOver on Mac with Cmd+F5, Narrator on Windows with Ctrl+Win+Enter, or NVDA) and listen to your page. Fix unlabeled controls.",
+          "Core: replace every clickable `<div>` in a project with a `<button>` or `<a>`, and add a visible `:focus-visible` style.",
+          "Stretch: run Lighthouse or axe DevTools on your page, fix what it reports, then write down three problems it could not detect."
+        ],
+        "es": [
+          "Calentamiento: deja el ratón a un lado y usa una de tus páginas de Fundamentos de la web solo con Tab, Shift+Tab, Enter y Espacio. Anota cada lugar donde te trabas.",
+          "Núcleo: activa un lector de pantalla (VoiceOver en Mac con Cmd+F5, Narrador en Windows con Ctrl+Win+Enter, o NVDA) y escucha tu página. Arregla los controles sin etiqueta.",
+          "Núcleo: reemplaza cada `<div>` clicable de un proyecto por un `<button>` o un `<a>`, y agrega un estilo `:focus-visible` visible.",
+          "Extensión: ejecuta Lighthouse o axe DevTools en tu página, arregla lo que informe y luego anota tres problemas que no pudo detectar."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Give one permanent, one temporary and one situational example of someone who cannot use a mouse.",
+          "What does a screen reader announce for `<div onclick=\"save()\">Save</div>` compared with `<button>Save</button>`?",
+          "When a modal dialog closes, where should keyboard focus go, and why?",
+          "Why is `<button aria-pressed=\"false\">` usually better than `<div role=\"button\" tabindex=\"0\">`?"
+        ],
+        "es": [
+          "Da un ejemplo permanente, uno temporal y uno situacional de alguien que no puede usar un ratón.",
+          "¿Qué anuncia un lector de pantalla para `<div onclick=\"save()\">Save</div>` comparado con `<button>Save</button>`?",
+          "Cuando se cierra un diálogo modal, ¿a dónde debería ir el foco del teclado y por qué?",
+          "¿Por qué `<button aria-pressed=\"false\">` suele ser mejor que `<div role=\"button\" tabindex=\"0\">`?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Who Accessibility Serves",
+            "es": "A quién sirve la accesibilidad"
+          },
+          "definition": {
+            "en": "Accessibility means people with disabilities can perceive, understand, navigate and interact with a product. Limits can be permanent (blindness), temporary (a broken arm) or situational (bright sun, a noisy room), so accessible design helps far more people than it targets. WCAG organises requirements under four principles: perceivable, operable, understandable, robust.",
+            "es": "La accesibilidad significa que las personas con discapacidad pueden percibir, entender, navegar e interactuar con un producto. Las limitaciones pueden ser permanentes (ceguera), temporales (un brazo fracturado) o situacionales (sol fuerte, una sala ruidosa), así que el diseño accesible ayuda a mucha más gente de la que apunta. WCAG organiza los requisitos en cuatro principios: perceptible, operable, comprensible y robusto."
+          }
+        },
+        {
+          "term": {
+            "en": "Semantic HTML and Screen Readers",
+            "es": "HTML semántico y lectores de pantalla"
+          },
+          "definition": {
+            "en": "Semantic elements (`<nav>`, `<main>`, `<h1>`–`<h6>`, `<button>`, `<a>`, `<label>`) build the accessibility tree that screen readers read: each node has a role, an accessible name and a state. Users jump by landmarks, headings and controls, so structure is navigation.",
+            "es": "Los elementos semánticos (`<nav>`, `<main>`, `<h1>`–`<h6>`, `<button>`, `<a>`, `<label>`) arman el árbol de accesibilidad que leen los lectores de pantalla: cada nodo tiene un rol, un nombre accesible y un estado. La gente salta por regiones, títulos y controles, así que la estructura es la navegación."
+          }
+        },
+        {
+          "term": {
+            "en": "Keyboard Navigation and Focus",
+            "es": "Navegación con teclado y foco"
+          },
+          "definition": {
+            "en": "Everything interactive must be reachable with Tab and usable with Enter, Space and arrow keys, in an order that follows the visual layout, with a visible focus indicator. Focus management means moving focus deliberately, for example into a dialog when it opens and back to its opener when it closes.",
+            "es": "Todo lo interactivo debe alcanzarse con Tab y usarse con Enter, Espacio y las flechas, en un orden que siga el diseño visual y con un indicador de foco visible. Manejar el foco significa moverlo a propósito, por ejemplo dentro de un diálogo al abrirlo y de vuelta a quien lo abrió al cerrarlo."
+          }
+        },
+        {
+          "term": {
+            "en": "ARIA Done Right",
+            "es": "ARIA bien usado"
+          },
+          "definition": {
+            "en": "WAI-ARIA attributes add roles (`role=\"switch\"`), names (`aria-label`, `aria-labelledby`), states (`aria-checked`, `aria-expanded`) and live regions to the accessibility tree. They change only what is announced, not behaviour, so the first rule is to prefer native HTML and use ARIA to fill real gaps.",
+            "es": "Los atributos WAI-ARIA agregan roles (`role=\"switch\"`), nombres (`aria-label`, `aria-labelledby`), estados (`aria-checked`, `aria-expanded`) y regiones vivas al árbol de accesibilidad. Solo cambian lo que se anuncia, no el comportamiento, así que la primera regla es preferir HTML nativo y usar ARIA para cubrir huecos reales."
+          }
+        },
+        {
+          "term": {
+            "en": "Testing Accessibility",
+            "es": "Probar la accesibilidad"
+          },
+          "definition": {
+            "en": "Combine automated checks (Lighthouse, axe, or your own script) for missing alt text, labels, names and low contrast with manual testing: keyboard-only use, visible focus, zoom to 200%, screen-reader listening and, best of all, testing with disabled users.",
+            "es": "Combina pruebas automáticas (Lighthouse, axe o tu propio script) para detectar textos alternativos, etiquetas y nombres que faltan o bajo contraste, con pruebas manuales: uso solo con teclado, foco visible, zoom al 200%, escucha con lector de pantalla y, mejor aún, pruebas con personas con discapacidad."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "W3C WAI: Introduction to Web Accessibility",
+            "es": "W3C WAI: Introducción a la accesibilidad web (en español)"
+          },
+          "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/es"
+        },
+        {
+          "label": {
+            "en": "MDN: Accessibility",
+            "es": "MDN: Accesibilidad (en inglés)"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility"
+        },
+        {
+          "label": {
+            "en": "W3C: ARIA Authoring Practices Guide",
+            "es": "W3C: Guía de prácticas de ARIA (en inglés)"
+          },
+          "url": "https://www.w3.org/WAI/ARIA/apg/"
+        },
+        {
+          "label": {
+            "en": "web.dev: Learn Accessibility",
+            "es": "web.dev: Aprende accesibilidad (en inglés)"
+          },
+          "url": "https://web.dev/learn/accessibility"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A parent holding a baby uses their phone with one thumb. In inclusive design terms this is...",
+            "es": "Una madre que sostiene a su bebé usa el teléfono con un pulgar. En términos de diseño inclusivo, esto es..."
+          },
+          "options": {
+            "en": [
+              "a permanent disability",
+              "a temporary disability",
+              "a situational limitation",
+              "not an accessibility concern"
+            ],
+            "es": [
+              "una discapacidad permanente",
+              "una discapacidad temporal",
+              "una limitación situacional",
+              "algo que no tiene que ver con la accesibilidad"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Situational limits come from the context, not the person. Designing for one-handed use helps someone with one arm, someone with a cast and this parent alike.",
+            "es": "Las limitaciones situacionales vienen del contexto, no de la persona. Diseñar para usar con una mano ayuda por igual a alguien con un solo brazo, a alguien con un yeso y a esta madre."
+          }
+        },
+        {
+          "question": {
+            "en": "Which element gives you a focusable control that works with Enter and Space, with no extra code?",
+            "es": "¿Qué elemento te da un control enfocable que funciona con Enter y Espacio sin código extra?"
+          },
+          "options": {
+            "en": [
+              "<div class=\"btn\">",
+              "<span onclick>",
+              "<button>",
+              "<p tabindex=\"0\">"
+            ],
+            "es": [
+              "<div class=\"btn\">",
+              "<span onclick>",
+              "<button>",
+              "<p tabindex=\"0\">"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A native `<button>` is in the Tab order, has the button role and fires click on Enter and Space. The others need role, tabindex and key handling added by hand.",
+            "es": "Un `<button>` nativo está en el orden de tabulación, tiene el rol de botón y dispara el clic con Enter y Espacio. Los demás necesitan rol, tabindex y manejo de teclas agregados a mano."
+          }
+        },
+        {
+          "question": {
+            "en": "What is wrong with `tabindex=\"5\"` on a link?",
+            "es": "¿Qué tiene de malo `tabindex=\"5\"` en un enlace?"
+          },
+          "options": {
+            "en": [
+              "Nothing, it is best practice",
+              "It removes the link from the Tab order",
+              "It jumps the link ahead of all normal elements, breaking the visual order",
+              "It hides the link from screen readers"
+            ],
+            "es": [
+              "Nada, es una buena práctica",
+              "Saca el enlace del orden de tabulación",
+              "Adelanta el enlace a todos los elementos normales y rompe el orden visual",
+              "Oculta el enlace a los lectores de pantalla"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Positive tabindex values are visited before everything else, in numeric order, so focus jumps around the page. Use DOM order, `tabindex=\"0\"` to add, and `-1` for programmatic focus.",
+            "es": "Los valores positivos de tabindex se visitan antes que todo lo demás, en orden numérico, así que el foco salta por la página. Usa el orden del DOM, `tabindex=\"0\"` para agregar y `-1` para el foco programático."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the first rule of ARIA say?",
+            "es": "¿Qué dice la primera regla de ARIA?"
+          },
+          "options": {
+            "en": [
+              "Add ARIA to every element",
+              "If a native HTML element with the needed semantics exists, use it instead of ARIA",
+              "ARIA replaces the need for keyboard support",
+              "Always use aria-label instead of visible text"
+            ],
+            "es": [
+              "Agrega ARIA a cada elemento",
+              "Si existe un elemento HTML nativo con la semántica necesaria, úsalo en lugar de ARIA",
+              "ARIA reemplaza la necesidad de soporte con teclado",
+              "Usa siempre aria-label en lugar de texto visible"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "ARIA only changes the accessibility tree. Native elements also bring behaviour (focus, keys, form submission). Bad ARIA is worse than none.",
+            "es": "ARIA solo cambia el árbol de accesibilidad. Los elementos nativos también traen comportamiento (foco, teclas, envío de formularios). Un ARIA mal usado es peor que nada."
+          }
+        },
+        {
+          "question": {
+            "en": "Which problem can an automated checker NOT reliably detect?",
+            "es": "¿Qué problema NO puede detectar de forma confiable un verificador automático?"
+          },
+          "options": {
+            "en": [
+              "An image without an alt attribute",
+              "An input without a label",
+              "Alt text that is present but meaningless, like \"image123.png\"",
+              "Text with a contrast ratio of 2:1"
+            ],
+            "es": [
+              "Una imagen sin atributo alt",
+              "Un campo sin etiqueta",
+              "Un texto alternativo presente pero sin sentido, como \"image123.png\"",
+              "Texto con una razón de contraste de 2:1"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Tools can see that an attribute exists, not whether it is useful. Meaningful alt text, logical order and understandable wording need human judgement.",
+            "es": "Las herramientas pueden ver que un atributo existe, no si es útil. Un texto alternativo con sentido, un orden lógico y un texto comprensible necesitan criterio humano."
+          }
+        },
+        {
+          "question": {
+            "en": "A status message \"Saved\" appears after a form is submitted. How do screen-reader users hear it without moving focus?",
+            "es": "Aparece un mensaje de estado \"Guardado\" después de enviar un formulario. ¿Cómo lo escuchan quienes usan lector de pantalla sin mover el foco?"
+          },
+          "options": {
+            "en": [
+              "Make the text red",
+              "Put it in an element with role=\"status\" (a polite live region)",
+              "Use a bigger font",
+              "Add tabindex=\"-1\""
+            ],
+            "es": [
+              "Poner el texto en rojo",
+              "Ponerlo en un elemento con role=\"status\" (una región viva educada)",
+              "Usar una fuente más grande",
+              "Agregar tabindex=\"-1\""
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Live regions (`role=\"status\"` or `aria-live=\"polite\"`) are announced when their content changes. The region should exist in the page before the text is inserted.",
+            "es": "Las regiones vivas (`role=\"status\"` o `aria-live=\"polite\"`) se anuncian cuando cambia su contenido. La región debe existir en la página antes de insertar el texto."
+          }
+        }
+      ]
+    },
+    "hci-research": {
+      "minutes": 120,
+      "prerequisites": [
+        "hci-accessibility"
+      ],
+      "whyItMatters": {
+        "en": "The most expensive design mistake is building the wrong thing well. Research tells you what people actually need before you build, cheap prototypes let you test ideas in hours instead of weeks, and usability tests show where real people get stuck, with numbers you can compare between versions. This loop, learn, sketch, test, change, is what \"design thinking\" means in practice. It also gives you the language to push back on designs that trick users, which may lift a metric briefly but destroys trust.",
+        "es": "El error de diseño más caro es construir bien lo equivocado. La investigación te dice qué necesita realmente la gente antes de construir, los prototipos baratos te permiten probar ideas en horas en lugar de semanas, y las pruebas de usabilidad muestran dónde se traba la gente real, con números que puedes comparar entre versiones. Este ciclo, aprender, bosquejar, probar, cambiar, es lo que significa en la práctica el \"design thinking\". También te da el lenguaje para oponerte a diseños que engañan a la gente, que quizás suban una métrica por un tiempo pero destruyen la confianza."
+      },
+      "objectives": {
+        "en": [
+          "Choose between interviews, surveys and observation, write non-leading questions, and turn findings into themes and a persona.",
+          "Run and analyse a card sort, and turn the result into a sitemap and navigation labels.",
+          "Pick the right prototype fidelity (paper, wireframe, interactive) for the question you need answered.",
+          "Plan and run a small usability test with realistic tasks and think-aloud, and report success rate, time on task and SUS.",
+          "Recognise common dark patterns and argue for honest alternatives."
+        ],
+        "es": [
+          "Elegir entre entrevistas, encuestas y observación, escribir preguntas que no induzcan respuestas y convertir los hallazgos en temas y una persona.",
+          "Hacer y analizar una clasificación de tarjetas, y convertir el resultado en un mapa del sitio y etiquetas de navegación.",
+          "Elegir la fidelidad de prototipo adecuada (papel, wireframe, interactivo) para la pregunta que necesitas responder.",
+          "Planear y hacer una pequeña prueba de usabilidad con tareas realistas y pensamiento en voz alta, e informar la tasa de éxito, el tiempo por tarea y SUS.",
+          "Reconocer los patrones oscuros comunes y defender alternativas honestas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Evaluate interfaces with heuristics and accessibility checks (modules 1–3)",
+          "Use JavaScript arrays and objects to compute counts and averages (Web Basics)"
+        ],
+        "es": [
+          "Evaluar interfaces con heurísticas y pruebas de accesibilidad (módulos 1–3)",
+          "Usar arreglos y objetos de JavaScript para calcular conteos y promedios (Fundamentos de la web)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Watch what people do, not just what they say: interviews and observation explain why, surveys measure how many.",
+          "Card sorting shows how people group your content; build navigation from their groups and their words.",
+          "Prototype at the lowest fidelity that answers your question; test early, when changes are cheap.",
+          "About five participants per round reveal most big problems; report success rate and time on task, then iterate.",
+          "Dark patterns trade long-term trust for short-term numbers; honest design makes the user's choice as easy as yours."
+        ],
+        "es": [
+          "Observa lo que la gente hace, no solo lo que dice: las entrevistas y la observación explican por qué, las encuestas miden cuántos.",
+          "La clasificación de tarjetas muestra cómo agrupa la gente tu contenido; arma la navegación con sus grupos y sus palabras.",
+          "Haz el prototipo con la menor fidelidad que responda tu pregunta; prueba temprano, cuando los cambios son baratos.",
+          "Unas cinco personas por ronda revelan la mayoría de los problemas grandes; informa la tasa de éxito y el tiempo por tarea, y luego itera.",
+          "Los patrones oscuros cambian confianza a largo plazo por números a corto plazo; el diseño honesto hace la elección de la persona tan fácil como la tuya."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Leading questions (\"Wouldn't it be great if...?\") and asking people to predict their future behaviour.",
+          "Personas invented in a meeting without research: they just restate the team's assumptions.",
+          "Polishing a high-fidelity prototype so long that the team is too invested to change it after testing.",
+          "Helping participants during a test, or giving tasks that contain the answer (\"Click Addresses to change your address\")."
+        ],
+        "es": [
+          "Preguntas que inducen la respuesta (\"¿No sería genial si...?\") y pedirle a la gente que prediga su comportamiento futuro.",
+          "Personas inventadas en una reunión sin investigación: solo repiten las suposiciones del equipo.",
+          "Pulir tanto un prototipo de alta fidelidad que el equipo queda demasiado comprometido para cambiarlo después de probar.",
+          "Ayudar a los participantes durante una prueba, o dar tareas que contienen la respuesta (\"Haz clic en Direcciones para cambiar tu dirección\")."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write five interview questions about how classmates plan their study week. Rewrite any that are leading or yes/no.",
+          "Core: run an open card sort with 15 cards from a site you know and three friends (paper is fine), then draw a sitemap.",
+          "Core: sketch three different paper versions of one screen in 15 minutes, pick one and make a clickable version.",
+          "Stretch: run a usability test with five people on one of your projects: three tasks, think-aloud, success rate, time on task and SUS. Fix the top problem and test again."
+        ],
+        "es": [
+          "Calentamiento: escribe cinco preguntas de entrevista sobre cómo tus compañeros planean su semana de estudio. Reescribe las que induzcan la respuesta o sean de sí/no.",
+          "Núcleo: haz una clasificación de tarjetas abierta con 15 tarjetas de un sitio que conozcas y tres amigos (en papel está bien), y luego dibuja un mapa del sitio.",
+          "Núcleo: bosqueja en papel tres versiones distintas de una pantalla en 15 minutos, elige una y haz una versión clicable.",
+          "Extensión: haz una prueba de usabilidad con cinco personas en uno de tus proyectos: tres tareas, pensamiento en voz alta, tasa de éxito, tiempo por tarea y SUS. Arregla el problema principal y vuelve a probar."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Rewrite the leading question \"Don't you find the checkout confusing?\" as a neutral one.",
+          "In a card sort, 4 of 5 participants grouped \"Parking\" with \"Opening hours\". What does that suggest for your navigation?",
+          "Why test a paper prototype before writing code?",
+          "Five participants: success, success, fail, partial, success. What is the success rate, counting partial as half?"
+        ],
+        "es": [
+          "Reescribe la pregunta inductiva \"¿No te parece confuso el proceso de pago?\" como una neutral.",
+          "En una clasificación de tarjetas, 4 de 5 participantes agruparon \"Estacionamiento\" con \"Horarios\". ¿Qué sugiere eso para tu navegación?",
+          "¿Por qué probar un prototipo en papel antes de escribir código?",
+          "Cinco participantes: éxito, éxito, fracaso, parcial, éxito. ¿Cuál es la tasa de éxito, contando lo parcial como la mitad?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "User Research Methods",
+            "es": "Métodos de investigación de usuarios"
+          },
+          "definition": {
+            "en": "Ways to learn about users before and during design: interviews and contextual observation (qualitative: why), surveys and analytics (quantitative: how many). Findings are grouped into themes (affinity mapping) and summarised as personas, research-based archetypes with goals and frustrations.",
+            "es": "Formas de conocer a las personas usuarias antes y durante el diseño: entrevistas y observación en contexto (cualitativas: por qué), encuestas y analítica (cuantitativas: cuántos). Los hallazgos se agrupan en temas (mapa de afinidad) y se resumen como personas, arquetipos basados en la investigación con objetivos y frustraciones."
+          }
+        },
+        {
+          "term": {
+            "en": "Information Architecture and Navigation",
+            "es": "Arquitectura de la información y navegación"
+          },
+          "definition": {
+            "en": "Information architecture is how content is organised and labelled so people can find it. Card sorting asks participants to group content cards (open: they name the groups; closed: you supply them); tree testing checks the resulting structure. The outcome is a sitemap and navigation.",
+            "es": "La arquitectura de la información es cómo se organiza y nombra el contenido para que la gente lo encuentre. La clasificación de tarjetas pide a los participantes que agrupen tarjetas de contenido (abierta: ellos nombran los grupos; cerrada: tú los das); el tree testing comprueba la estructura resultante. El resultado es un mapa del sitio y la navegación."
+          }
+        },
+        {
+          "term": {
+            "en": "Prototyping",
+            "es": "Prototipos"
+          },
+          "definition": {
+            "en": "A prototype is a cheap, partial version of a design built to learn. Fidelity rises from paper sketches to wireframes (layout without visual design) to interactive click-throughs; choose the lowest fidelity that can answer the current question.",
+            "es": "Un prototipo es una versión barata y parcial de un diseño hecha para aprender. La fidelidad sube de los bocetos en papel a los wireframes (diseño sin estilo visual) y a los prototipos clicables; elige la menor fidelidad que pueda responder la pregunta actual."
+          }
+        },
+        {
+          "term": {
+            "en": "Usability Testing",
+            "es": "Pruebas de usabilidad"
+          },
+          "definition": {
+            "en": "Representative users try realistic tasks while thinking aloud and a facilitator observes without helping. Common measures are task success rate, time on task, errors and the System Usability Scale (SUS, 0–100, about 68 is average). Around five users per round, repeated after fixes, finds most major issues.",
+            "es": "Personas representativas intentan tareas realistas mientras piensan en voz alta y alguien facilita y observa sin ayudar. Las medidas comunes son la tasa de éxito, el tiempo por tarea, los errores y la System Usability Scale (SUS, de 0 a 100, alrededor de 68 es el promedio). Unas cinco personas por ronda, repitiendo después de cada arreglo, encuentran la mayoría de los problemas importantes."
+          }
+        },
+        {
+          "term": {
+            "en": "Dark Patterns and Ethics",
+            "es": "Patrones oscuros y ética"
+          },
+          "definition": {
+            "en": "Dark (deceptive) patterns are design choices that trick or pressure people into things they did not intend: pre-checked boxes, confirmshaming, hidden costs, roach motels that are easy to join and hard to leave. They are increasingly illegal (for example under EU and US consumer law) and erode trust.",
+            "es": "Los patrones oscuros (engañosos) son decisiones de diseño que engañan o presionan a la gente para que haga cosas que no quería: casillas premarcadas, avergonzar al que rechaza, costos ocultos, \"trampas\" fáciles de entrar y difíciles de salir. Cada vez son más ilegales (por ejemplo según las leyes de consumo de la UE y de EE. UU.) y erosionan la confianza."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "NN/g: When to Use Which User-Experience Research Methods",
+            "es": "NN/g: Cuándo usar cada método de investigación UX (en inglés)"
+          },
+          "url": "https://www.nngroup.com/articles/which-ux-research-methods/"
+        },
+        {
+          "label": {
+            "en": "NN/g: Card Sorting",
+            "es": "NN/g: Clasificación de tarjetas (en inglés)"
+          },
+          "url": "https://www.nngroup.com/articles/card-sorting-definition/"
+        },
+        {
+          "label": {
+            "en": "NN/g: Why You Only Need to Test with 5 Users",
+            "es": "NN/g: Por qué solo necesitas probar con 5 usuarios (en inglés)"
+          },
+          "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/"
+        },
+        {
+          "label": {
+            "en": "Deceptive Patterns (Harry Brignull)",
+            "es": "Deceptive Patterns de Harry Brignull (en inglés)"
+          },
+          "url": "https://www.deceptive.design/types"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "You want to know why people abandon sign-up. Which method fits best first?",
+            "es": "Quieres saber por qué la gente abandona el registro. ¿Qué método conviene primero?"
+          },
+          "options": {
+            "en": [
+              "A survey asking \"Do you like our sign-up?\"",
+              "Observing people sign up and interviewing them",
+              "Counting page views",
+              "Asking the team to vote"
+            ],
+            "es": [
+              "Una encuesta que pregunte \"¿Te gusta nuestro registro?\"",
+              "Observar a gente registrándose y entrevistarla",
+              "Contar las visitas a la página",
+              "Pedirle al equipo que vote"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "\"Why\" questions need qualitative methods: watching people and asking about what they just did. Analytics show where they drop off, not why.",
+            "es": "Las preguntas de \"por qué\" necesitan métodos cualitativos: observar a la gente y preguntar sobre lo que acaba de hacer. La analítica muestra dónde abandonan, no por qué."
+          }
+        },
+        {
+          "question": {
+            "en": "In an open card sort, participants...",
+            "es": "En una clasificación de tarjetas abierta, los participantes..."
+          },
+          "options": {
+            "en": [
+              "sort cards into categories you defined",
+              "group cards and name the groups themselves",
+              "rate each card from 1 to 5",
+              "find items in an existing menu"
+            ],
+            "es": [
+              "ordenan tarjetas en categorías que tú definiste",
+              "agrupan las tarjetas y nombran ellos mismos los grupos",
+              "califican cada tarjeta del 1 al 5",
+              "buscan elementos en un menú existente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Open sorts reveal people's own mental model and vocabulary. Closed sorts test your categories; finding items in a menu is tree testing.",
+            "es": "Las clasificaciones abiertas revelan el modelo mental y el vocabulario propios de la gente. Las cerradas ponen a prueba tus categorías; buscar elementos en un menú es tree testing."
+          }
+        },
+        {
+          "question": {
+            "en": "You need to know whether people understand the order of steps in a new checkout. Which prototype is enough?",
+            "es": "Necesitas saber si la gente entiende el orden de los pasos de un nuevo proceso de pago. ¿Qué prototipo alcanza?"
+          },
+          "options": {
+            "en": [
+              "A fully coded version with real payments",
+              "Paper sketches or a simple wireframe click-through",
+              "A polished visual mock-up with final colours",
+              "None; ask the developers"
+            ],
+            "es": [
+              "Una versión completamente programada con pagos reales",
+              "Bocetos en papel o un wireframe clicable simple",
+              "Una maqueta visual pulida con los colores finales",
+              "Ninguno; pregúntale a quienes programan"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Flow and order questions do not depend on visual polish. Low fidelity is faster, cheaper and invites honest criticism.",
+            "es": "Las preguntas de flujo y orden no dependen del pulido visual. La baja fidelidad es más rápida, más barata e invita a críticas honestas."
+          }
+        },
+        {
+          "question": {
+            "en": "During a usability test a participant asks \"Should I click here?\". What should the facilitator do?",
+            "es": "Durante una prueba de usabilidad un participante pregunta \"¿Debería hacer clic aquí?\". ¿Qué debería hacer quien facilita?"
+          },
+          "options": {
+            "en": [
+              "Say yes, to save time",
+              "Reflect it back: \"What would you expect to happen?\"",
+              "Take over the mouse",
+              "End the session"
+            ],
+            "es": [
+              "Decir que sí, para ahorrar tiempo",
+              "Devolver la pregunta: \"¿Qué esperarías que pase?\"",
+              "Tomar el ratón",
+              "Terminar la sesión"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Helping hides exactly the problem you are there to find. Neutral prompts keep people thinking aloud without steering them.",
+            "es": "Ayudar oculta justo el problema que viniste a encontrar. Las preguntas neutrales mantienen a la gente pensando en voz alta sin guiarla."
+          }
+        },
+        {
+          "question": {
+            "en": "A System Usability Scale (SUS) score of 68 means...",
+            "es": "Un puntaje de 68 en la System Usability Scale (SUS) significa..."
+          },
+          "options": {
+            "en": [
+              "68% of tasks succeeded",
+              "roughly average usability",
+              "excellent usability",
+              "the product failed"
+            ],
+            "es": [
+              "que el 68% de las tareas salieron bien",
+              "una usabilidad más o menos promedio",
+              "una usabilidad excelente",
+              "que el producto fracasó"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "SUS is a 0–100 score from ten questions, but it is not a percentage. Across many studies the average is about 68; above 80 is very good.",
+            "es": "SUS es un puntaje de 0 a 100 a partir de diez preguntas, pero no es un porcentaje. En muchos estudios el promedio ronda 68; más de 80 es muy bueno."
+          }
+        },
+        {
+          "question": {
+            "en": "A newsletter checkbox is ticked by default and the decline link says \"No, I prefer to stay uninformed\". These are...",
+            "es": "Una casilla del boletín está marcada por defecto y el enlace para rechazar dice \"No, prefiero seguir desinformado\". Esto es..."
+          },
+          "options": {
+            "en": [
+              "good defaults and friendly copy",
+              "sneaking (pre-checked consent) and confirmshaming",
+              "progressive disclosure",
+              "accessibility features"
+            ],
+            "es": [
+              "buenos valores por defecto y un texto amigable",
+              "consentimiento premarcado y confirmshaming (avergonzar al que rechaza)",
+              "divulgación progresiva",
+              "funciones de accesibilidad"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Both pressure people into something they did not choose. Under GDPR, consent must be an active opt-in; neutral wording respects the decision.",
+            "es": "Ambos presionan a la gente hacia algo que no eligió. Según el RGPD, el consentimiento debe ser una aceptación activa; un texto neutral respeta la decisión."
           }
         }
       ]

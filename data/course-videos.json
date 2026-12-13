@@ -208,6 +208,12 @@
    "type": "playlist",
    "title": "Network Programming",
    "channel": "Jacob Sorber"
+  },
+  "hci": {
+   "id": "6lmvCqvmjfE",
+   "type": "video",
+   "title": "Design Thinking 101",
+   "channel": "NNgroup"
   }
  },
  "modules": {
@@ -6742,6 +6748,142 @@
      "type": "video",
      "title": "Program your own web server in C. (sockets)",
      "channel": "Jacob Sorber"
+    }
+   }
+  },
+  "hci-foundations": {
+   "topics": {
+    "What HCI Is and Why Usability Matters": {
+     "id": "st9AEPOjGpU",
+     "type": "video",
+     "title": "Usability 101",
+     "channel": "NNgroup"
+    },
+    "Mental Models, Affordances and Signifiers": {
+     "id": "nAgXISssAws",
+     "type": "video",
+     "title": "What is a Mental Model?",
+     "channel": "NNgroup"
+    },
+    "Nielsen's Usability Heuristics": {
+     "id": "6Bw0n6Jvwxk",
+     "type": "video",
+     "title": "Heuristic Evaluation of User Interfaces",
+     "channel": "NNgroup"
+    },
+    "Cognitive Load and Hick's Law": {
+     "id": "pbbTOzArcWQ",
+     "type": "video",
+     "title": "Hick's Law: Designing Long Menu Lists",
+     "channel": "NNgroup"
+    },
+    "Fitts's Law and Target Sizes": {
+     "id": "M-9FbUJk6tI",
+     "type": "video",
+     "title": "Fitts's Law",
+     "channel": "NNgroup"
+    }
+   }
+  },
+  "hci-design": {
+   "topics": {
+    "Visual Hierarchy and Gestalt": {
+     "id": "8OTbyWndY9M",
+     "type": "video",
+     "title": "Visual Hierarchy",
+     "channel": "NNgroup"
+    },
+    "Typography and Readability": {
+     "id": "49qd15-q6lU",
+     "type": "video",
+     "title": "Graphic Design Theory #5 - Typography Part 1 (Legibility and Readability)",
+     "channel": "Yes I'm a Designer"
+    },
+    "Colour and Contrast": {
+     "id": "5uvU1-2xq3U",
+     "type": "video",
+     "title": "Checking color contrast for accessibility in Figma",
+     "channel": "Figma"
+    },
+    "Forms and Error Messages": {
+     "id": "sReni_EeZUM",
+     "type": "video",
+     "title": "Error Messages 101",
+     "channel": "NNgroup"
+    },
+    "Feedback and Interface States": {
+     "id": "4GWqJEfzvmg",
+     "type": "video",
+     "title": "Skeleton Screens vs. Progress Bars vs. Spinners",
+     "channel": "NNgroup"
+    }
+   }
+  },
+  "hci-accessibility": {
+   "topics": {
+    "Who Accessibility Serves": {
+     "id": "N_DVNB_QR3g",
+     "type": "video",
+     "title": "Accessible Solutions Benefit Everyone: Here's How",
+     "channel": "NNgroup"
+    },
+    "Semantic HTML and Screen Readers": {
+     "id": "g2tzEil5TL0",
+     "type": "video",
+     "title": "Why do semantics matter? -- #A11ycasts 08",
+     "channel": "Chrome for Developers"
+    },
+    "Keyboard Navigation and Focus": {
+     "id": "srLRSQg6Jgg",
+     "type": "video",
+     "title": "Managing Focus - A11ycasts #22",
+     "channel": "Chrome for Developers"
+    },
+    "ARIA Done Right": {
+     "id": "g9Qff0b-lHk",
+     "type": "video",
+     "title": "Intro to ARIA -- A11ycasts #13",
+     "channel": "Chrome for Developers"
+    },
+    "Testing Accessibility": {
+     "id": "cOmehxAU_4s",
+     "type": "video",
+     "title": "How I do an accessibility check -- A11ycasts #11",
+     "channel": "Chrome for Developers"
+    }
+   }
+  },
+  "hci-research": {
+   "topics": {
+    "User Research Methods": {
+     "id": "jy-QGuWE7PQ",
+     "type": "video",
+     "title": "The 3 Types of User Interviews: Structured, Semi-Structured, and Unstructured",
+     "channel": "NNgroup"
+    },
+    "Information Architecture and Navigation": {
+     "id": "B0IT9gJWpnw",
+     "type": "video",
+     "title": "Card Sorting: Why & When",
+     "channel": "NNgroup"
+    },
+    "Prototyping": {
+     "id": "fw42BYQmuJ4",
+     "type": "video",
+     "title": "Paper Prototyping 101",
+     "channel": "NNgroup"
+    },
+    "Usability Testing": {
+     "id": "n8MnoJyl3W4",
+     "type": "video",
+     "title": "Usability Testing 101",
+     "channel": "NNgroup"
+    },
+    "Dark Patterns and Ethics": {
+     "id": "82kdzHBzJVQ",
+     "type": "video",
+     "title": "What Makes a Dark UI Pattern?",
+     "channel": "NNgroup"
     }
    }
   }

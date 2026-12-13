@@ -32,7 +32,8 @@
   "digital-logic",
   "oop-design",
   "programming-languages",
-  "systems-programming"
+  "systems-programming",
+  "hci"
  ],
  "sequence": [
   "python-first-programs",
@@ -194,7 +195,11 @@
   "sp-tooling",
   "sp-memory",
   "sp-io",
-  "sp-processes"
+  "sp-processes",
+  "hci-foundations",
+  "hci-design",
+  "hci-accessibility",
+  "hci-research"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -356,7 +361,11 @@
   "sp-tooling": "systems-programming",
   "sp-memory": "systems-programming",
   "sp-io": "systems-programming",
-  "sp-processes": "systems-programming"
+  "sp-processes": "systems-programming",
+  "hci-foundations": "hci",
+  "hci-design": "hci",
+  "hci-accessibility": "hci",
+  "hci-research": "hci"
  },
  "modules": [
   {
@@ -3072,6 +3081,74 @@
    "es": {
     "title": "Procesos, hilos y señales",
     "description": "Las llamadas POSIX detrás de los shells y los servidores, cada una mostrada en C real y modelada con un programa determinista: fork, exec y wait con zombis, tuberías y redirección con dup2, señales, manejadores y seguridad ante señales asíncronas, pthreads con mutex y todas las intercalaciones de una condición de carrera, y sockets con un servidor de eco y un ciclo de eventos."
+   }
+  },
+  {
+   "id": "hci-foundations",
+   "title": "Thinking About Users",
+   "description": "Why usability matters and how to reason about it with evidence: what HCI studies, mental models, affordances and signifiers, Nielsen's 10 usability heuristics, cognitive load and Hick's law, and Fitts's law for target sizes, each shown as a live before-and-after page.",
+   "difficulty": "beginner",
+   "topics": [
+    "What HCI Is and Why Usability Matters",
+    "Mental Models, Affordances and Signifiers",
+    "Nielsen's Usability Heuristics",
+    "Cognitive Load and Hick's Law",
+    "Fitts's Law and Target Sizes"
+   ],
+   "es": {
+    "title": "Pensar en las personas usuarias",
+    "description": "Por qué importa la usabilidad y cómo razonar sobre ella con evidencia: qué estudia la IHC, los modelos mentales, las affordances y los significantes, las 10 heurísticas de usabilidad de Nielsen, la carga cognitiva y la ley de Hick, y la ley de Fitts para el tamaño de los objetivos, cada tema mostrado como una página en vivo de antes y después."
+   }
+  },
+  {
+   "id": "hci-design",
+   "title": "Designing Interfaces",
+   "description": "Turning principles into screens: visual hierarchy and the Gestalt principles of grouping, typography that is easy to read, colour and WCAG contrast ratios computed in JavaScript, forms with labels and helpful error messages, and feedback for every state, loading, empty, error and success.",
+   "difficulty": "beginner",
+   "topics": [
+    "Visual Hierarchy and Gestalt",
+    "Typography and Readability",
+    "Colour and Contrast",
+    "Forms and Error Messages",
+    "Feedback and Interface States"
+   ],
+   "es": {
+    "title": "Diseñar interfaces",
+    "description": "Llevar los principios a la pantalla: jerarquía visual y los principios de agrupación de la Gestalt, tipografía fácil de leer, color y razones de contraste WCAG calculadas en JavaScript, formularios con etiquetas y mensajes de error útiles, y retroalimentación para cada estado: carga, vacío, error y éxito."
+   }
+  },
+  {
+   "id": "hci-accessibility",
+   "title": "Accessible Design",
+   "description": "Designing for everyone: who accessibility serves (permanent, temporary and situational limits), semantic HTML and what screen readers announce, keyboard navigation and focus management, ARIA used correctly and only when needed, and testing with an in-page audit script plus a manual checklist.",
+   "difficulty": "beginner",
+   "topics": [
+    "Who Accessibility Serves",
+    "Semantic HTML and Screen Readers",
+    "Keyboard Navigation and Focus",
+    "ARIA Done Right",
+    "Testing Accessibility"
+   ],
+   "es": {
+    "title": "Diseño accesible",
+    "description": "Diseñar para todas las personas: a quién sirve la accesibilidad (limitaciones permanentes, temporales y situacionales), el HTML semántico y lo que anuncian los lectores de pantalla, la navegación con teclado y el manejo del foco, ARIA usado correctamente y solo cuando hace falta, y pruebas con un script de auditoría en la página más una lista de verificación manual."
+   }
+  },
+  {
+   "id": "hci-research",
+   "title": "Research, Prototyping and Testing",
+   "description": "The evidence side of design: user research with interviews, surveys and personas, information architecture with card sorting and a sitemap, prototyping from paper to wireframe to interactive, usability testing with tasks, think-aloud, success rate, time on task and SUS, and the ethics of dark patterns.",
+   "difficulty": "beginner",
+   "topics": [
+    "User Research Methods",
+    "Information Architecture and Navigation",
+    "Prototyping",
+    "Usability Testing",
+    "Dark Patterns and Ethics"
+   ],
+   "es": {
+    "title": "Investigación, prototipos y pruebas",
+    "description": "El lado de la evidencia en el diseño: investigación de usuarios con entrevistas, encuestas y personas, arquitectura de la información con clasificación de tarjetas y un mapa del sitio, prototipos del papel al wireframe y al interactivo, pruebas de usabilidad con tareas, pensamiento en voz alta, tasa de éxito, tiempo por tarea y SUS, y la ética de los patrones oscuros."
    }
   }
  ]

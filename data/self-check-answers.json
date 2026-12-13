@@ -965,5 +965,45 @@
       "es": "`read` sobre una tubería devuelve 0 (fin de archivo) solo cuando ningún proceso tiene abierto el extremo de escritura. Después de `fork`, el padre sigue teniendo una copia del descriptor de escritura, así que aunque el escritor termine, la tubería todavía tiene un escritor y `wc` sigue esperando más entrada. Cada proceso debe cerrar los extremos de la tubería que no usa." },
     { "en": "The signal can arrive while the main program is inside `printf` or `malloc`, holding a lock or with a half-updated buffer. Calling the same function from the handler can deadlock or corrupt that state. A handler should only set a `volatile sig_atomic_t` flag (or call async-signal-safe functions like `write`), and the main loop checks the flag and does the real work.",
       "es": "La señal puede llegar mientras el programa principal está dentro de `printf` o `malloc`, con un candado tomado o con un búfer a medio actualizar. Llamar a la misma función desde el manejador puede provocar un bloqueo mutuo o corromper ese estado. Un manejador solo debe poner una bandera `volatile sig_atomic_t` (o llamar a funciones seguras ante señales asíncronas como `write`), y el ciclo principal revisa la bandera y hace el trabajo real." }
+  ],
+  "hci-foundations": [
+    { "en": "Success rate is 4 / 6 ≈ 67%. Mean time on task, counting only successful attempts, is (20 + 30 + 25 + 25) / 4 = 25 seconds.",
+      "es": "La tasa de éxito es 4 / 6 ≈ 67%. El tiempo medio por tarea, contando solo los intentos exitosos, es (20 + 30 + 25 + 25) / 4 = 25 segundos." },
+    { "en": "An affordance is what an object lets you do (a button can be pressed); a signifier is the cue that tells you so (a raised, filled shape with a label, or an underline on a link).",
+      "es": "Una affordance es lo que un objeto te permite hacer (un botón se puede presionar); un significante es la señal que te lo indica (una forma rellena y en relieve con una etiqueta, o el subrayado de un enlace)." },
+    { "en": "Confirm dialogs interrupt every time, so people click OK by habit and still make mistakes. Undo lets them act quickly and recover when they slip: it serves \"User control and freedom\" (and error recovery).",
+      "es": "Los diálogos de confirmación interrumpen cada vez, así que la gente presiona Aceptar por costumbre y se sigue equivocando. Deshacer permite actuar rápido y recuperarse cuando hay un desliz: sirve a \"Control y libertad del usuario\" (y a la recuperación de errores)." },
+    { "en": "Make it bigger (larger width W) and put it closer to where the pointer or thumb already is (smaller distance D). Screen edges and corners also help because the pointer stops there.",
+      "es": "Hacerlo más grande (mayor ancho W) y ponerlo más cerca de donde ya está el puntero o el pulgar (menor distancia D). Los bordes y esquinas de la pantalla también ayudan porque el puntero se detiene ahí." }
+  ],
+  "hci-design": [
+    { "en": "Proximity: elements that are close together are perceived as a group. Put more space between fields than between a label and its own field.",
+      "es": "La proximidad: los elementos cercanos se perciben como grupo. Deja más espacio entre los campos que entre una etiqueta y su propio campo." },
+    { "en": "No for body text (AA needs 4.5:1) and no for large text either (AA needs 3:1 for text of at least 24px, or 18.66px bold). Darken it to about #767676 or darker.",
+      "es": "No para texto de cuerpo (AA pide 4.5:1) y tampoco para texto grande (AA pide 3:1 para texto de al menos 24px, o 18.66px en negrita). Oscurécelo a #767676 o más." },
+    { "en": "It disappears as soon as people start typing, so they cannot check what the field was for; it is usually low contrast; and it is not reliably announced as the field's name by assistive technology.",
+      "es": "Desaparece en cuanto la persona empieza a escribir, así que no puede revisar para qué era el campo; suele tener bajo contraste; y la tecnología de asistencia no siempre lo anuncia como el nombre del campo." },
+    { "en": "Loading, empty (no data yet), error (something failed, with a way to retry) and success or confirmation after an action. Plus partial states, such as only some data available.",
+      "es": "Carga, vacío (todavía no hay datos), error (algo falló, con una forma de reintentar) y éxito o confirmación después de una acción. También estados parciales, como cuando solo hay parte de los datos." }
+  ],
+  "hci-accessibility": [
+    { "en": "Permanent: someone with limited arm movement or who is blind. Temporary: a broken wrist. Situational: carrying a child or shopping bags, or using a laptop on a bumpy train.",
+      "es": "Permanente: alguien con movilidad limitada en los brazos o una persona ciega. Temporal: una muñeca fracturada. Situacional: llevar en brazos a un niño o bolsas de compras, o usar una laptop en un tren que se sacude." },
+    { "en": "The `<div>` is announced as plain text \"Save\" (if it is reached at all: it is not in the Tab order). The `<button>` is announced as \"Save, button\", is focusable and works with Enter and Space.",
+      "es": "El `<div>` se anuncia como texto común \"Save\" (si es que se alcanza: no está en el orden de tabulación). El `<button>` se anuncia como \"Save, botón\", recibe el foco y funciona con Enter y Espacio." },
+    { "en": "Back to the element that opened it (usually the button). Otherwise focus is lost at the top of the page and keyboard and screen-reader users have to find their place again.",
+      "es": "De vuelta al elemento que lo abrió (normalmente el botón). Si no, el foco se pierde al inicio de la página y quienes usan teclado o lector de pantalla tienen que volver a encontrar su lugar." },
+    { "en": "The native button already has the role, focus, and Enter/Space activation; you only add the state. The div version needs a role, tabindex and key handlers you must write and maintain, and is easy to get wrong.",
+      "es": "El botón nativo ya trae el rol, el foco y la activación con Enter y Espacio; solo agregas el estado. La versión con div necesita un rol, tabindex y manejadores de teclas que debes escribir y mantener, y es fácil equivocarse." }
+  ],
+  "hci-research": [
+    { "en": "For example: \"Tell me about the last time you bought something here. Walk me through what happened.\" Ask about past behaviour, open-ended, without suggesting an answer.",
+      "es": "Por ejemplo: \"Cuéntame la última vez que compraste algo aquí. Explícame paso a paso qué pasó.\" Pregunta por comportamientos pasados, de forma abierta y sin sugerir una respuesta." },
+    { "en": "An 80% similarity: people see them as one topic, so put them in the same section (for example \"Visit us\") and label it with words participants used.",
+      "es": "Una similitud del 80%: la gente los ve como un mismo tema, así que ponlos en la misma sección (por ejemplo \"Visítanos\") y nómbrala con las palabras que usaron los participantes." },
+    { "en": "It takes minutes, so you can test several ideas and throw away bad ones without regret; people also criticise rough sketches more freely than polished screens.",
+      "es": "Lleva minutos, así que puedes probar varias ideas y descartar las malas sin pena; además la gente critica los bocetos toscos con más libertad que las pantallas pulidas." },
+    { "en": "(1 + 1 + 0 + 0.5 + 1) / 5 = 3.5 / 5 = 70%.",
+      "es": "(1 + 1 + 0 + 0.5 + 1) / 5 = 3.5 / 5 = 70%." }
   ]
 }

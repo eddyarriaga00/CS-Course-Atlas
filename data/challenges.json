@@ -18938,5 +18938,658 @@
     "es": "En cada ronda cada proceso existente hace fork una vez, y los pid se reparten en orden. Ronda 1: 100 crea a 101. Ronda 2: 100 crea a 102 y luego 101 crea a 103."
    }
   }
+ ],
+ "hci-foundations": [
+  {
+   "id": "hci-target-size",
+   "lang": "css",
+   "title": {
+    "en": "A thumb-sized button",
+    "es": "Un botón del tamaño de un pulgar"
+   },
+   "prompt": {
+    "en": "The close button is a 20 px square, too small for touch. Using CSS only, make `.close` exactly `48px` wide and `48px` tall.",
+    "es": "El botón de cerrar es un cuadrado de 20 px, demasiado pequeño para pantallas táctiles. Solo con CSS, haz que `.close` mida exactamente `48px` de ancho y `48px` de alto."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Dialog</title>\n  <style>\n    .close { width: 20px; height: 20px; padding: 0; border: 0; border-radius: 6px; background: #e4e4ec; }\n    /* make the target 48px by 48px */\n  </style>\n</head>\n<body>\n  <button class=\"close\" aria-label=\"Close\">×</button>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Dialog</title>\n  <style>\n    .close { width: 20px; height: 20px; padding: 0; border: 0; border-radius: 6px; background: #e4e4ec; }\n    .close { width: 48px; height: 48px; }\n  </style>\n</head>\n<body>\n  <button class=\"close\" aria-label=\"Close\">×</button>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Add a later rule `.close { width: 48px; height: 48px; }` (or change the existing values).",
+    "es": "Agrega una regla posterior `.close { width: 48px; height: 48px; }` (o cambia los valores existentes)."
+   },
+   "checks": [
+    {
+     "sel": ".close",
+     "count": 1,
+     "style": {
+      "width": "48px"
+     },
+     "label": {
+      "en": "the button is 48px wide",
+      "es": "el botón mide 48px de ancho"
+     }
+    },
+    {
+     "sel": ".close",
+     "count": 1,
+     "style": {
+      "height": "48px"
+     },
+     "label": {
+      "en": "the button is 48px tall",
+      "es": "el botón mide 48px de alto"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hci-link-signifier",
+   "lang": "css",
+   "title": {
+    "en": "Make links look like links",
+    "es": "Que los enlaces parezcan enlaces"
+   },
+   "prompt": {
+    "en": "Links inside `.article` have lost their signifiers. Give `.article a` an underline (`text-decoration: underline`) and the colour `#1d4ed8`.",
+    "es": "Los enlaces dentro de `.article` perdieron sus significantes. Dale a `.article a` un subrayado (`text-decoration: underline`) y el color `#1d4ed8`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Article</title>\n  <style>\n    body { color: #1d1d24; }\n    .article a { color: inherit; text-decoration: none; }\n  </style>\n</head>\n<body>\n  <div class=\"article\">\n    <p>Read the <a href=\"#guide\">setup guide</a> before you start.</p>\n  </div>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Article</title>\n  <style>\n    body { color: #1d1d24; }\n    .article a { color: #1d4ed8; text-decoration: underline; }\n  </style>\n</head>\n<body>\n  <div class=\"article\">\n    <p>Read the <a href=\"#guide\">setup guide</a> before you start.</p>\n  </div>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`.article a { color: #1d4ed8; text-decoration: underline; }`",
+    "es": "`.article a { color: #1d4ed8; text-decoration: underline; }`"
+   },
+   "checks": [
+    {
+     "sel": ".article a",
+     "count": 1,
+     "style": {
+      "textDecorationLine": "underline"
+     },
+     "label": {
+      "en": "the link is underlined",
+      "es": "el enlace está subrayado"
+     }
+    },
+    {
+     "sel": ".article a",
+     "count": 1,
+     "style": {
+      "color": "rgb(29, 78, 216)"
+     },
+     "label": {
+      "en": "the link is blue (#1d4ed8)",
+      "es": "el enlace es azul (#1d4ed8)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hci-group-options",
+   "lang": "html",
+   "title": {
+    "en": "Group a long list",
+    "es": "Agrupa una lista larga"
+   },
+   "prompt": {
+    "en": "This `<select>` lists eight countries in one flat list. Wrap them in two `<optgroup>` elements with `label` attributes, `Europe` and `South America`, so people can skip a whole group.",
+    "es": "Este `<select>` muestra ocho países en una lista plana. Envuélvelos en dos elementos `<optgroup>` con atributo `label`, `Europe` y `South America`, para que la gente pueda saltar un grupo entero."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Shipping</title>\n</head>\n<body>\n  <label for=\"country\">Country</label>\n  <select id=\"country\">\n    <option>France</option>\n    <option>Germany</option>\n    <option>Italy</option>\n    <option>Spain</option>\n    <option>Argentina</option>\n    <option>Brazil</option>\n    <option>Chile</option>\n    <option>Peru</option>\n  </select>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Shipping</title>\n</head>\n<body>\n  <label for=\"country\">Country</label>\n  <select id=\"country\">\n    <optgroup label=\"Europe\">\n      <option>France</option>\n      <option>Germany</option>\n      <option>Italy</option>\n      <option>Spain</option>\n    </optgroup>\n    <optgroup label=\"South America\">\n      <option>Argentina</option>\n      <option>Brazil</option>\n      <option>Chile</option>\n      <option>Peru</option>\n    </optgroup>\n  </select>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`<optgroup label=\"Europe\"> ...four options... </optgroup>` and the same for South America, both inside the `<select>`.",
+    "es": "`<optgroup label=\"Europe\"> ...cuatro opciones... </optgroup>` y lo mismo para South America, ambos dentro del `<select>`."
+   },
+   "checks": [
+    {
+     "sel": "select#country optgroup",
+     "count": 2,
+     "attr": "label",
+     "label": {
+      "en": "two <optgroup> elements with a label",
+      "es": "dos elementos <optgroup> con label"
+     }
+    },
+    {
+     "sel": "optgroup[label='Europe'] option",
+     "count": 4,
+     "label": {
+      "en": "four options in Europe",
+      "es": "cuatro opciones en Europe"
+     }
+    },
+    {
+     "sel": "optgroup[label='South America'] option",
+     "count": 4,
+     "label": {
+      "en": "four options in South America",
+      "es": "cuatro opciones en South America"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hci-fitts-time",
+   "lang": "js",
+   "title": {
+    "en": "Fitts's law calculator",
+    "es": "Calculadora de la ley de Fitts"
+   },
+   "prompt": {
+    "en": "Write `fittsTime(distance, width)` that returns the predicted movement time in seconds, `0.1 + 0.15 * Math.log2(distance / width + 1)`, rounded to 2 decimal places (as a number).",
+    "es": "Escribe `fittsTime(distance, width)` que devuelva el tiempo de movimiento estimado en segundos, `0.1 + 0.15 * Math.log2(distance / width + 1)`, redondeado a 2 decimales (como número)."
+   },
+   "starter": "function fittsTime(distance, width) {\n  // your code\n}\n",
+   "solution": "function fittsTime(distance, width) {\n  const t = 0.1 + 0.15 * Math.log2(distance / width + 1);\n  return Math.round(t * 100) / 100;\n}\n",
+   "hint": {
+    "en": "Compute `t` with the formula, then `Math.round(t * 100) / 100`.",
+    "es": "Calcula `t` con la fórmula y luego `Math.round(t * 100) / 100`."
+   },
+   "tests": [
+    [
+     "fittsTime(300, 100)",
+     "0.4"
+    ],
+    [
+     "fittsTime(700, 100)",
+     "0.55"
+    ],
+    [
+     "fittsTime(400, 16)",
+     "0.81"
+    ],
+    [
+     "fittsTime(0, 50)",
+     "0.1"
+    ]
+   ]
+  }
+ ],
+ "hci-design": [
+  {
+   "id": "hci-raise-contrast",
+   "lang": "css",
+   "title": {
+    "en": "Raise the contrast",
+    "es": "Sube el contraste"
+   },
+   "prompt": {
+    "en": "The `.note` text is `#aaaaaa` on white, about 2.3:1. Change its `color` to `#595959`, which gives about 7:1 and passes both AA and AAA.",
+    "es": "El texto de `.note` es `#aaaaaa` sobre blanco, unos 2.3:1. Cambia su `color` a `#595959`, que da unos 7:1 y cumple AA y AAA."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Note</title>\n  <style>\n    body { background: #ffffff; }\n    .note { color: #aaaaaa; font-size: 16px; }\n  </style>\n</head>\n<body>\n  <p class=\"note\">Your trial ends in 3 days.</p>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Note</title>\n  <style>\n    body { background: #ffffff; }\n    .note { color: #595959; font-size: 16px; }\n  </style>\n</head>\n<body>\n  <p class=\"note\">Your trial ends in 3 days.</p>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Replace `#aaaaaa` with `#595959` in the `.note` rule.",
+    "es": "Reemplaza `#aaaaaa` por `#595959` en la regla `.note`."
+   },
+   "checks": [
+    {
+     "sel": ".note",
+     "count": 1,
+     "style": {
+      "color": "rgb(89, 89, 89)"
+     },
+     "label": {
+      "en": "the note colour is #595959",
+      "es": "el color de la nota es #595959"
+     }
+    },
+    {
+     "sel": ".note",
+     "count": 1,
+     "style": {
+      "fontSize": "16px"
+     },
+     "label": {
+      "en": "the font size is still 16px",
+      "es": "el tamaño de fuente sigue siendo 16px"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hci-label-error",
+   "lang": "html",
+   "title": {
+    "en": "Label the field and link its error",
+    "es": "Etiqueta el campo y vincula su error"
+   },
+   "prompt": {
+    "en": "The email input has only a placeholder. Add a visible `<label for=\"email\">Email</label>` before it, and give the input `aria-describedby=\"email-error\"` so the error paragraph is read with the field.",
+    "es": "El campo de correo solo tiene un placeholder. Agrega un `<label for=\"email\">Email</label>` visible antes de él, y dale al campo `aria-describedby=\"email-error\"` para que el párrafo de error se lea junto con el campo."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Sign in</title>\n</head>\n<body>\n  <form>\n    <input id=\"email\" type=\"email\" placeholder=\"Email\">\n    <p id=\"email-error\">Enter an email like name@example.com.</p>\n    <button>Continue</button>\n  </form>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Sign in</title>\n</head>\n<body>\n  <form>\n    <label for=\"email\">Email</label>\n    <input id=\"email\" type=\"email\" aria-describedby=\"email-error\">\n    <p id=\"email-error\">Enter an email like name@example.com.</p>\n    <button>Continue</button>\n  </form>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`<label for=\"email\">Email</label>` then `<input id=\"email\" type=\"email\" aria-describedby=\"email-error\">`. The placeholder can go.",
+    "es": "`<label for=\"email\">Email</label>` y luego `<input id=\"email\" type=\"email\" aria-describedby=\"email-error\">`. El placeholder puede irse."
+   },
+   "checks": [
+    {
+     "sel": "label[for='email']",
+     "count": 1,
+     "text": "Email",
+     "label": {
+      "en": "a <label for=\"email\"> that says Email",
+      "es": "un <label for=\"email\"> que diga Email"
+     }
+    },
+    {
+     "sel": "input#email[aria-describedby='email-error']",
+     "count": 1,
+     "label": {
+      "en": "the input points to the error with aria-describedby",
+      "es": "el campo apunta al error con aria-describedby"
+     }
+    },
+    {
+     "sel": "p#email-error",
+     "count": 1,
+     "label": {
+      "en": "the error paragraph is still there",
+      "es": "el párrafo de error sigue ahí"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hci-readable-text",
+   "lang": "css",
+   "title": {
+    "en": "Readable body text",
+    "es": "Texto de cuerpo legible"
+   },
+   "prompt": {
+    "en": "Make `.article` comfortable to read: `font-size: 18px`, `line-height: 1.6` and `max-width: 640px`.",
+    "es": "Haz que `.article` sea cómodo de leer: `font-size: 18px`, `line-height: 1.6` y `max-width: 640px`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Article</title>\n  <style>\n    .article { font-size: 12px; line-height: 1.1; }\n  </style>\n</head>\n<body>\n  <div class=\"article\">\n    <p>Good typography is invisible: readers notice the ideas, not the letters.</p>\n  </div>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Article</title>\n  <style>\n    .article { font-size: 18px; line-height: 1.6; max-width: 640px; }\n  </style>\n</head>\n<body>\n  <div class=\"article\">\n    <p>Good typography is invisible: readers notice the ideas, not the letters.</p>\n  </div>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`.article { font-size: 18px; line-height: 1.6; max-width: 640px; }`. A unitless line height is 1.6 times the font size, 28.8px here.",
+    "es": "`.article { font-size: 18px; line-height: 1.6; max-width: 640px; }`. Un interlineado sin unidad es 1.6 veces el tamaño de fuente, aquí 28.8px."
+   },
+   "checks": [
+    {
+     "sel": ".article",
+     "count": 1,
+     "style": {
+      "fontSize": "18px"
+     },
+     "label": {
+      "en": "font size is 18px",
+      "es": "el tamaño de fuente es 18px"
+     }
+    },
+    {
+     "sel": ".article",
+     "count": 1,
+     "style": {
+      "lineHeight": "28.8px"
+     },
+     "label": {
+      "en": "line height is 1.6 (28.8px)",
+      "es": "el interlineado es 1.6 (28.8px)"
+     }
+    },
+    {
+     "sel": ".article",
+     "count": 1,
+     "style": {
+      "maxWidth": "640px"
+     },
+     "label": {
+      "en": "max-width is 640px",
+      "es": "max-width es 640px"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hci-contrast-ratio",
+   "lang": "js",
+   "title": {
+    "en": "WCAG contrast ratio",
+    "es": "Razón de contraste WCAG"
+   },
+   "prompt": {
+    "en": "Write `contrastRatio(hexA, hexB)` for colours like `\"#4338ca\"`. Convert each channel `c = v / 255` to linear light (`c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4`), compute luminance `0.2126 R + 0.7152 G + 0.0722 B`, and return `(lighter + 0.05) / (darker + 0.05)` rounded to 2 decimals.",
+    "es": "Escribe `contrastRatio(hexA, hexB)` para colores como `\"#4338ca\"`. Convierte cada canal `c = v / 255` a luz lineal (`c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4`), calcula la luminancia `0.2126 R + 0.7152 G + 0.0722 B` y devuelve `(clara + 0.05) / (oscura + 0.05)` redondeado a 2 decimales."
+   },
+   "starter": "function contrastRatio(hexA, hexB) {\n  // luminance of each colour, then the ratio\n}\n",
+   "solution": "function luminance(hex) {\n  const n = parseInt(hex.slice(1), 16);\n  const [r, g, b] = [n >> 16, (n >> 8) & 255, n & 255].map((v) => {\n    const c = v / 255;\n    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;\n  });\n  return 0.2126 * r + 0.7152 * g + 0.0722 * b;\n}\nfunction contrastRatio(hexA, hexB) {\n  const a = luminance(hexA);\n  const b = luminance(hexB);\n  const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);\n  return Math.round(ratio * 100) / 100;\n}\n",
+   "hint": {
+    "en": "Read the three channels with `parseInt(hex.slice(1), 16)` and bit shifts (or `parseInt(hex.slice(1, 3), 16)` and so on). Use `Math.max`/`Math.min` so the order of the arguments does not matter.",
+    "es": "Lee los tres canales con `parseInt(hex.slice(1), 16)` y desplazamientos de bits (o `parseInt(hex.slice(1, 3), 16)` y así). Usa `Math.max`/`Math.min` para que no importe el orden de los argumentos."
+   },
+   "tests": [
+    [
+     "contrastRatio(\"#000000\", \"#ffffff\")",
+     "21"
+    ],
+    [
+     "contrastRatio(\"#ffffff\", \"#ffffff\")",
+     "1"
+    ],
+    [
+     "contrastRatio(\"#767676\", \"#ffffff\")",
+     "4.54"
+    ],
+    [
+     "contrastRatio(\"#ffffff\", \"#aaaaaa\")",
+     "2.32"
+    ]
+   ]
+  }
+ ],
+ "hci-accessibility": [
+  {
+   "id": "hci-native-button",
+   "lang": "html",
+   "title": {
+    "en": "Use a real button",
+    "es": "Usa un botón de verdad"
+   },
+   "prompt": {
+    "en": "The \"Save\" control is a `<div class=\"btn\">` styled to look like a button, but keyboards cannot reach it and screen readers do not announce it as a button. Replace it with a native `<button type=\"button\" class=\"btn\">Save</button>`.",
+    "es": "El control \"Save\" es un `<div class=\"btn\">` con aspecto de botón, pero el teclado no lo alcanza y los lectores de pantalla no lo anuncian como botón. Reemplázalo por un `<button type=\"button\" class=\"btn\">Save</button>` nativo."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Editor</title>\n  <style>\n    .btn { display: inline-block; padding: 10px 16px; background: #4338ca; color: #fff; border: 0; border-radius: 8px; font: inherit; }\n  </style>\n</head>\n<body>\n  <textarea aria-label=\"Note\"></textarea>\n  <div class=\"btn\">Save</div>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Editor</title>\n  <style>\n    .btn { display: inline-block; padding: 10px 16px; background: #4338ca; color: #fff; border: 0; border-radius: 8px; font: inherit; }\n  </style>\n</head>\n<body>\n  <textarea aria-label=\"Note\"></textarea>\n  <button type=\"button\" class=\"btn\">Save</button>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Change the tag from `div` to `button` (both opening and closing) and add `type=\"button\"`.",
+    "es": "Cambia la etiqueta de `div` a `button` (la de apertura y la de cierre) y agrega `type=\"button\"`."
+   },
+   "checks": [
+    {
+     "sel": "button.btn[type='button']",
+     "count": 1,
+     "text": "Save",
+     "label": {
+      "en": "a <button type=\"button\"> that says Save",
+      "es": "un <button type=\"button\"> que diga Save"
+     }
+    },
+    {
+     "sel": "div.btn",
+     "count": 0,
+     "label": {
+      "en": "no clickable <div> left",
+      "es": "no queda ningún <div> clicable"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hci-alt-text",
+   "lang": "html",
+   "title": {
+    "en": "Alt text: meaningful and decorative",
+    "es": "Texto alternativo: con significado y decorativo"
+   },
+   "prompt": {
+    "en": "Give the chart image (`img.chart`) a meaningful `alt` that describes what it shows, and mark the decorative divider (`img.divider`) with an empty `alt=\"\"` so screen readers skip it.",
+    "es": "Dale a la imagen del gráfico (`img.chart`) un `alt` con significado que describa lo que muestra, y marca el separador decorativo (`img.divider`) con un `alt=\"\"` vacío para que los lectores de pantalla lo salten."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Report</title>\n</head>\n<body>\n  <h1>Sign-ups this year</h1>\n  <img class=\"chart\" src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"400\" height=\"200\">\n  <img class=\"divider\" src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"400\" height=\"10\">\n  <p>Sign-ups doubled after the redesign.</p>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Report</title>\n</head>\n<body>\n  <h1>Sign-ups this year</h1>\n  <img class=\"chart\" src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"400\" height=\"200\" alt=\"Line chart: monthly sign-ups rise from 200 in January to 410 in December, with a jump after the June redesign\">\n  <img class=\"divider\" src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" width=\"400\" height=\"10\" alt=\"\">\n  <p>Sign-ups doubled after the redesign.</p>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Describe the information, not the picture: `alt=\"Line chart: sign-ups rise from 200 to 410...\"`. For the divider write `alt=\"\"` (present but empty).",
+    "es": "Describe la información, no la imagen: `alt=\"Gráfico de líneas: los registros suben de 200 a 410...\"`. Para el separador escribe `alt=\"\"` (presente pero vacío)."
+   },
+   "checks": [
+    {
+     "sel": "img.chart",
+     "count": 1,
+     "attr": "alt",
+     "label": {
+      "en": "the chart has non-empty alt text",
+      "es": "el gráfico tiene texto alternativo no vacío"
+     }
+    },
+    {
+     "sel": "img.divider[alt='']",
+     "count": 1,
+     "label": {
+      "en": "the divider has alt=\"\"",
+      "es": "el separador tiene alt=\"\""
+     }
+    }
+   ]
+  },
+  {
+   "id": "hci-skip-link",
+   "lang": "html",
+   "title": {
+    "en": "Add a skip link",
+    "es": "Agrega un enlace para saltar"
+   },
+   "prompt": {
+    "en": "Keyboard users must Tab through the whole menu on every page. Add `<a class=\"skip\" href=\"#main\">Skip to content</a>` as the first element in `<body>`, and wrap the article in `<main id=\"main\">`.",
+    "es": "Quienes usan teclado deben recorrer todo el menú con Tab en cada página. Agrega `<a class=\"skip\" href=\"#main\">Skip to content</a>` como primer elemento del `<body>`, y envuelve el artículo en `<main id=\"main\">`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Blog</title>\n</head>\n<body>\n  <nav>\n    <a href=\"/\">Home</a> <a href=\"/posts\">Posts</a> <a href=\"/tags\">Tags</a> <a href=\"/about\">About</a>\n  </nav>\n  <article>\n    <h1>Designing for one thumb</h1>\n    <p>Most phone use is one-handed...</p>\n  </article>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Blog</title>\n</head>\n<body>\n  <a class=\"skip\" href=\"#main\">Skip to content</a>\n  <nav>\n    <a href=\"/\">Home</a> <a href=\"/posts\">Posts</a> <a href=\"/tags\">Tags</a> <a href=\"/about\">About</a>\n  </nav>\n  <main id=\"main\">\n    <article>\n      <h1>Designing for one thumb</h1>\n      <p>Most phone use is one-handed...</p>\n    </article>\n  </main>\n</body>\n</html>\n",
+   "hint": {
+    "en": "The link goes right after `<body>`; `<main id=\"main\">` goes around the `<article>`.",
+    "es": "El enlace va justo después de `<body>`; `<main id=\"main\">` envuelve al `<article>`."
+   },
+   "checks": [
+    {
+     "sel": "body > a.skip:first-child[href='#main']",
+     "count": 1,
+     "label": {
+      "en": "the skip link is the first element of <body>",
+      "es": "el enlace para saltar es el primer elemento del <body>"
+     }
+    },
+    {
+     "sel": "main#main article",
+     "count": 1,
+     "label": {
+      "en": "the article is inside <main id=\"main\">",
+      "es": "el artículo está dentro de <main id=\"main\">"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hci-aria-pressed",
+   "lang": "html",
+   "title": {
+    "en": "A toggle button with state",
+    "es": "Un botón de alternar con estado"
+   },
+   "prompt": {
+    "en": "The \"Bold\" toggle is a `<span role=\"button\">`. Replace it with a native `<button type=\"button\" aria-pressed=\"false\">Bold</button>` so it is focusable and announces its pressed state.",
+    "es": "El botón para alternar \"Bold\" es un `<span role=\"button\">`. Reemplázalo por un `<button type=\"button\" aria-pressed=\"false\">Bold</button>` nativo para que reciba el foco y anuncie su estado presionado."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Toolbar</title>\n</head>\n<body>\n  <div class=\"toolbar\">\n    <span role=\"button\" class=\"toggle\">Bold</span>\n  </div>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Toolbar</title>\n</head>\n<body>\n  <div class=\"toolbar\">\n    <button type=\"button\" class=\"toggle\" aria-pressed=\"false\">Bold</button>\n  </div>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Use `<button type=\"button\" aria-pressed=\"false\">`; a script would flip it to `\"true\"` when pressed. Remove the `role` attribute: a button already has that role.",
+    "es": "Usa `<button type=\"button\" aria-pressed=\"false\">`; un script lo cambiaría a `\"true\"` al presionarlo. Quita el atributo `role`: un botón ya tiene ese rol."
+   },
+   "checks": [
+    {
+     "sel": "button[aria-pressed='false']",
+     "count": 1,
+     "text": "Bold",
+     "label": {
+      "en": "a <button aria-pressed=\"false\"> that says Bold",
+      "es": "un <button aria-pressed=\"false\"> que diga Bold"
+     }
+    },
+    {
+     "sel": "[role=button]",
+     "count": 0,
+     "label": {
+      "en": "no role=\"button\" left",
+      "es": "no queda ningún role=\"button\""
+     }
+    }
+   ]
+  }
+ ],
+ "hci-research": [
+  {
+   "id": "hci-success-rate",
+   "lang": "js",
+   "title": {
+    "en": "Task success rate",
+    "es": "Tasa de éxito de una tarea"
+   },
+   "prompt": {
+    "en": "Write `successRate(results)` where `results` is an array of `\"success\"`, `\"partial\"` or `\"fail\"`. Count success as 1, partial as 0.5 and fail as 0, and return the percentage rounded to a whole number. An empty array returns 0.",
+    "es": "Escribe `successRate(results)` donde `results` es un arreglo de `\"success\"`, `\"partial\"` o `\"fail\"`. Cuenta el éxito como 1, lo parcial como 0.5 y el fracaso como 0, y devuelve el porcentaje redondeado a un número entero. Un arreglo vacío devuelve 0."
+   },
+   "starter": "function successRate(results) {\n  // your code\n}\n",
+   "solution": "function successRate(results) {\n  if (results.length === 0) return 0;\n  const score = { success: 1, partial: 0.5, fail: 0 };\n  const total = results.reduce((sum, r) => sum + score[r], 0);\n  return Math.round(100 * total / results.length);\n}\n",
+   "hint": {
+    "en": "Map each result to a score with an object like `{ success: 1, partial: 0.5, fail: 0 }`, sum with `reduce`, divide by the length and use `Math.round(100 * ...)`.",
+    "es": "Convierte cada resultado en un puntaje con un objeto como `{ success: 1, partial: 0.5, fail: 0 }`, suma con `reduce`, divide por la longitud y usa `Math.round(100 * ...)`."
+   },
+   "tests": [
+    [
+     "successRate([\"success\", \"success\", \"fail\", \"partial\", \"success\"])",
+     "70"
+    ],
+    [
+     "successRate([\"fail\", \"fail\"])",
+     "0"
+    ],
+    [
+     "successRate([\"success\", \"partial\", \"partial\"])",
+     "67"
+    ],
+    [
+     "successRate([])",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "hci-sus-score",
+   "lang": "js",
+   "title": {
+    "en": "System Usability Scale",
+    "es": "System Usability Scale"
+   },
+   "prompt": {
+    "en": "Write `susScore(answers)` for an array of ten answers from 1 to 5. Odd-numbered items (index 0, 2, 4...) contribute `answer - 1`, even-numbered items (index 1, 3, 5...) contribute `5 - answer`. Return the sum times 2.5.",
+    "es": "Escribe `susScore(answers)` para un arreglo de diez respuestas de 1 a 5. Los ítems impares (índice 0, 2, 4...) aportan `respuesta - 1`, los pares (índice 1, 3, 5...) aportan `5 - respuesta`. Devuelve la suma multiplicada por 2.5."
+   },
+   "starter": "function susScore(answers) {\n  // your code\n}\n",
+   "solution": "function susScore(answers) {\n  let sum = 0;\n  answers.forEach((a, i) => { sum += i % 2 === 0 ? a - 1 : 5 - a; });\n  return sum * 2.5;\n}\n",
+   "hint": {
+    "en": "Loop with the index: `i % 2 === 0` is an odd-numbered item (item 1, 3, 5...) because indexes start at 0.",
+    "es": "Recorre con el índice: `i % 2 === 0` es un ítem impar (ítem 1, 3, 5...) porque los índices empiezan en 0."
+   },
+   "tests": [
+    [
+     "susScore([5, 1, 5, 1, 5, 1, 5, 1, 5, 1])",
+     "100"
+    ],
+    [
+     "susScore([1, 5, 1, 5, 1, 5, 1, 5, 1, 5])",
+     "0"
+    ],
+    [
+     "susScore([3, 3, 3, 3, 3, 3, 3, 3, 3, 3])",
+     "50"
+    ],
+    [
+     "susScore([4, 2, 4, 1, 4, 2, 5, 2, 4, 2])",
+     "80"
+    ]
+   ]
+  },
+  {
+   "id": "hci-honest-consent",
+   "lang": "html",
+   "title": {
+    "en": "Honest consent",
+    "es": "Consentimiento honesto"
+   },
+   "prompt": {
+    "en": "This form sneaks in consent with a pre-checked box. Remove the `checked` attribute from `#offers`, and give the checkbox a proper `<label for=\"offers\">` instead of the bare text.",
+    "es": "Este formulario cuela el consentimiento con una casilla premarcada. Quita el atributo `checked` de `#offers` y dale a la casilla un `<label for=\"offers\">` adecuado en lugar del texto suelto."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Checkout</title>\n</head>\n<body>\n  <form>\n    <input type=\"checkbox\" id=\"offers\" checked> Send me partner offers\n    <button>Place order</button>\n  </form>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Checkout</title>\n</head>\n<body>\n  <form>\n    <input type=\"checkbox\" id=\"offers\">\n    <label for=\"offers\">Send me partner offers</label>\n    <button>Place order</button>\n  </form>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`<input type=\"checkbox\" id=\"offers\">` (no `checked`) followed by `<label for=\"offers\">Send me partner offers</label>`.",
+    "es": "`<input type=\"checkbox\" id=\"offers\">` (sin `checked`) seguido de `<label for=\"offers\">Send me partner offers</label>`."
+   },
+   "checks": [
+    {
+     "sel": "input#offers[type=checkbox]:not([checked])",
+     "count": 1,
+     "label": {
+      "en": "the checkbox is not pre-checked",
+      "es": "la casilla no está premarcada"
+     }
+    },
+    {
+     "sel": "label[for='offers']",
+     "count": 1,
+     "text": "partner offers",
+     "label": {
+      "en": "a <label for=\"offers\"> for the checkbox",
+      "es": "un <label for=\"offers\"> para la casilla"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hci-current-page",
+   "lang": "html",
+   "title": {
+    "en": "Show where you are",
+    "es": "Muestra dónde estás"
+   },
+   "prompt": {
+    "en": "Good navigation tells people where they are. Mark the Pricing link as the current page with `aria-current=\"page\"`, and add `aria-label=\"Main\"` to the `<nav>`.",
+    "es": "Una buena navegación le dice a la gente dónde está. Marca el enlace Pricing como la página actual con `aria-current=\"page\"`, y agrega `aria-label=\"Main\"` al `<nav>`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Pricing</title>\n  <style>\n    nav a[aria-current=\"page\"] { font-weight: 700; text-decoration: underline; }\n  </style>\n</head>\n<body>\n  <nav>\n    <a href=\"/\">Home</a>\n    <a href=\"/features\">Features</a>\n    <a href=\"/pricing\">Pricing</a>\n    <a href=\"/help\">Help</a>\n  </nav>\n  <h1>Pricing</h1>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Pricing</title>\n  <style>\n    nav a[aria-current=\"page\"] { font-weight: 700; text-decoration: underline; }\n  </style>\n</head>\n<body>\n  <nav aria-label=\"Main\">\n    <a href=\"/\">Home</a>\n    <a href=\"/features\">Features</a>\n    <a href=\"/pricing\" aria-current=\"page\">Pricing</a>\n    <a href=\"/help\">Help</a>\n  </nav>\n  <h1>Pricing</h1>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`<nav aria-label=\"Main\">` and `<a href=\"/pricing\" aria-current=\"page\">Pricing</a>`. The CSS already styles the current link.",
+    "es": "`<nav aria-label=\"Main\">` y `<a href=\"/pricing\" aria-current=\"page\">Pricing</a>`. El CSS ya le da estilo al enlace actual."
+   },
+   "checks": [
+    {
+     "sel": "nav a[aria-current='page']",
+     "count": 1,
+     "text": "Pricing",
+     "label": {
+      "en": "Pricing has aria-current=\"page\"",
+      "es": "Pricing tiene aria-current=\"page\""
+     }
+    },
+    {
+     "sel": "nav[aria-label='Main']",
+     "count": 1,
+     "label": {
+      "en": "the nav is labelled Main",
+      "es": "el nav tiene la etiqueta Main"
+     }
+    },
+    {
+     "sel": "nav a[aria-current='page']",
+     "count": 1,
+     "style": {
+      "fontWeight": "700"
+     },
+     "label": {
+      "en": "the current link is bold",
+      "es": "el enlace actual está en negrita"
+     }
+    }
+   ]
+  }
  ]
 }
