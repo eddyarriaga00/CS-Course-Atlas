@@ -23865,5 +23865,333 @@
     ]
    ]
   }
+ ],
+ "emb-foundations": [
+  {
+   "id": "emb-register-bits",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Set, toggle and clear",
+    "es": "Encender, invertir y apagar"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\nint main(void) {\n    uint8_t reg = 0x00;\n    reg |= (1u << 0) | (1u << 4);      /* set bits 0 and 4 */\n    printf(\"0x%02X\\n\", reg);\n    reg ^= 0xF0;                        /* toggle the high nibble */\n    printf(\"0x%02X\\n\", reg);\n    reg &= (uint8_t) ~(1u << 0);        /* clear bit 0 */\n    printf(\"0x%02X\\n\", reg);\n    printf(\"%u %u\\n\", (unsigned) ((reg >> 5) & 1u), (unsigned) ((reg >> 4) & 1u));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0x11\n0xE1\n0xE0\n1 0\n",
+   "hint": {
+    "en": "Work in binary: 0x00 | 0x11 = 0x11. XOR with 0xF0 flips the high nibble (0x1 becomes 0xE). Clearing bit 0 turns 0xE1 into 0xE0. Then read bits 5 and 4 of 1110 0000.",
+    "es": "Trabaja en binario: 0x00 | 0x11 = 0x11. El XOR con 0xF0 invierte el nibble alto (0x1 pasa a 0xE). Apagar el bit 0 convierte 0xE1 en 0xE0. Luego lee los bits 5 y 4 de 1110 0000."
+   }
+  },
+  {
+   "id": "emb-moder-field",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Two-bit mode fields",
+    "es": "Campos de modo de dos bits"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\n/* 2-bit mode field per pin: 00 input, 01 output, 10 alternate, 11 analog */\nstatic void set_mode(uint32_t *moder, unsigned pin, uint32_t mode) {\n    *moder &= ~(3u << (2 * pin));\n    *moder |= (mode & 3u) << (2 * pin);\n}\n\nint main(void) {\n    uint32_t moder = 0x00000000u;\n    set_mode(&moder, 0, 1);\n    set_mode(&moder, 1, 3);\n    printf(\"0x%08X\\n\", (unsigned) moder);\n    set_mode(&moder, 1, 2);\n    set_mode(&moder, 4, 1);\n    printf(\"0x%08X\\n\", (unsigned) moder);\n    printf(\"pin 1 mode = %u\\n\", (unsigned) ((moder >> 2) & 3u));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0x0000000D\n0x00000109\npin 1 mode = 2\n",
+   "hint": {
+    "en": "Pin n uses bits 2n and 2n+1. Pin 0 = 01 (bits 1..0), pin 1 = 11 (bits 3..2) gives 0b1101 = 0xD. Then pin 1 becomes 10 (cleared first) and pin 4 = 01 sets bit 8: 0x100 + 0x8 + 0x1.",
+    "es": "El pin n usa los bits 2n y 2n+1. Pin 0 = 01 (bits 1..0), pin 1 = 11 (bits 3..2) da 0b1101 = 0xD. Luego el pin 1 pasa a 10 (se borra antes) y el pin 4 = 01 enciende el bit 8: 0x100 + 0x8 + 0x1."
+   }
+  },
+  {
+   "id": "emb-active-low",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Reading an active-low button",
+    "es": "Leer un botón activo en bajo"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\n/* Button on bit 2 with the pull-up enabled: pressed reads 0 (active low).\n   Each entry is a value read from the PIN register, one per loop pass. */\nint main(void) {\n    const uint8_t pin_reads[] = {0xFF, 0xFB, 0xFB, 0xFF, 0xFB, 0xFF};\n    int was_pressed = 0, presses = 0;\n    for (int i = 0; i < 6; i++) {\n        int pressed = !(pin_reads[i] & (1u << 2));\n        if (pressed && !was_pressed) presses++;\n        was_pressed = pressed;\n        printf(\"%d\", pressed);\n    }\n    printf(\"\\npresses: %d\\n\", presses);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "011010\npresses: 2\n",
+   "hint": {
+    "en": "0xFB is 1111 1011: bit 2 is 0, so the button is pressed. Print 1 for pressed, 0 for released, and count only the transitions from released to pressed.",
+    "es": "0xFB es 1111 1011: el bit 2 vale 0, así que el botón está presionado. Imprime 1 si está presionado y 0 si está suelto, y cuenta solo las transiciones de suelto a presionado."
+   }
+  },
+  {
+   "id": "emb-memory-budget",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Flash and RAM budget",
+    "es": "Presupuesto de flash y RAM"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* Section sizes from the linker map (bytes). */\nint main(void) {\n    unsigned text = 3000, rodata = 500, data = 120, bss = 400, stack = 256;\n    unsigned flash = text + rodata + data;     /* .data initial values live in flash */\n    unsigned ram = data + bss + stack;\n    printf(\"flash %u\\n\", flash);\n    printf(\"ram %u\\n\", ram);\n    printf(\"startup copies %u bytes and zeroes %u bytes\\n\", data, bss);\n    printf(\"%s\\n\", ram <= 1024 ? \"fits in 1 KB of RAM\" : \"too big for 1 KB of RAM\");\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "flash 3620\nram 776\nstartup copies 120 bytes and zeroes 400 bytes\nfits in 1 KB of RAM\n",
+   "hint": {
+    "en": "Flash holds `.text`, `.rodata` and the initial values of `.data`. RAM holds `.data`, `.bss` and the stack. The startup code copies `.data` and zeroes `.bss`.",
+    "es": "La flash guarda `.text`, `.rodata` y los valores iniciales de `.data`. La RAM guarda `.data`, `.bss` y la pila. El código de arranque copia `.data` y pone en cero `.bss`."
+   }
+  }
+ ],
+ "emb-io": [
+  {
+   "id": "emb-timer-prescaler",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Timer frequencies",
+    "es": "Frecuencias de un temporizador"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\nint main(void) {\n    const uint32_t clk = 16000000u;          /* 16 MHz */\n    uint32_t psc = 15, arr = 999;\n    uint32_t f_tim = clk / (psc + 1);\n    uint32_t f_upd = f_tim / (arr + 1);\n    printf(\"%u %u\\n\", (unsigned) f_tim, (unsigned) f_upd);\n    arr = 249;\n    printf(\"%u\\n\", (unsigned) (f_tim / (arr + 1)));\n    /* CNT after 2600 timer ticks: it counts 0..ARR and wraps */\n    printf(\"%u\\n\", (unsigned) (2600u % (arr + 1)));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "1000000 1000\n4000\n100\n",
+   "hint": {
+    "en": "16 MHz / (15 + 1) = 1 MHz. Divide by (ARR + 1) for the update rate. The counter runs 0..ARR and wraps, so after 2600 ticks with ARR = 249 it holds 2600 mod 250.",
+    "es": "16 MHz / (15 + 1) = 1 MHz. Divide entre (ARR + 1) para obtener la tasa de actualización. El contador va de 0 a ARR y vuelve a cero, así que tras 2600 ticks con ARR = 249 vale 2600 mod 250."
+   }
+  },
+  {
+   "id": "emb-debounce-count",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Count the debounced presses",
+    "es": "Cuenta las pulsaciones sin rebote"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* Accept a new level after 3 identical samples in a row. */\nint main(void) {\n    const char *raw = \"0101110011100010\";\n    int stable = 0, count = 0, presses = 0;\n    for (int i = 0; raw[i]; i++) {\n        int s = raw[i] - '0';\n        if (s == stable) { count = 0; continue; }\n        if (++count == 3) {\n            stable = s;\n            count = 0;\n            if (s) { presses++; printf(\"press at %d\\n\", i); }\n            else printf(\"release at %d\\n\", i);\n        }\n    }\n    printf(\"presses: %d\\n\", presses);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "press at 5\nrelease at 13\npresses: 1\n",
+   "hint": {
+    "en": "A sample equal to the stable level resets the counter. Three different samples in a row change the stable level. Walk the string index by index; the first run of three 1s ends at index 5.",
+    "es": "Una muestra igual al nivel estable reinicia el contador. Tres muestras distintas seguidas cambian el nivel estable. Recorre la cadena índice por índice; la primera racha de tres 1 termina en el índice 5."
+   }
+  },
+  {
+   "id": "emb-pwm-compare",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "PWM compare values",
+    "es": "Valores de comparación PWM"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\nint main(void) {\n    const uint32_t arr = 999;                /* period = ARR + 1 ticks */\n    const uint32_t duty[] = {25, 50, 10};\n    for (int i = 0; i < 3; i++)\n        printf(\"%u%% -> CCR=%u\\n\", (unsigned) duty[i], (unsigned) ((arr + 1) * duty[i] / 100));\n    /* servo: 1 us ticks, 1000..2000 us for 0..180 degrees */\n    printf(\"servo 90 -> %u\\n\", (unsigned) (1000u + 90u * 1000u / 180u));\n    printf(\"servo 36 -> %u\\n\", (unsigned) (1000u + 36u * 1000u / 180u));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "25% -> CCR=250\n50% -> CCR=500\n10% -> CCR=100\nservo 90 -> 1500\nservo 36 -> 1200\n",
+   "hint": {
+    "en": "The period is ARR + 1 = 1000 ticks, so CCR = 1000 x duty / 100. For the servo, 1000 us plus angle x 1000 / 180 (integer division).",
+    "es": "El periodo es ARR + 1 = 1000 ticks, así que CCR = 1000 x ciclo / 100. Para el servo, 1000 us más ángulo x 1000 / 180 (división entera)."
+   }
+  },
+  {
+   "id": "emb-irq-priority",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Which interrupt runs next?",
+    "es": "¿Qué interrupción se ejecuta después?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* Lower number = higher priority. Each pass, the CPU services ONE pending\n   interrupt: the highest-priority one. */\nint main(void) {\n    const char *name[4] = {\"TIMER\", \"UART\", \"ADC\", \"BUTTON\"};\n    const int prio[4] = {2, 0, 3, 1};\n    int pending[4] = {1, 0, 1, 1};\n    for (int pass = 0; pass < 4; pass++) {\n        if (pass == 1) pending[1] = 1;            /* UART fires during pass 1 */\n        int best = -1;\n        for (int i = 0; i < 4; i++)\n            if (pending[i] && (best < 0 || prio[i] < prio[best])) best = i;\n        if (best < 0) { printf(\"idle\\n\"); continue; }\n        pending[best] = 0;\n        printf(\"%s\\n\", name[best]);\n    }\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "BUTTON\nUART\nTIMER\nADC\n",
+   "hint": {
+    "en": "Pending at the start: TIMER (2), ADC (3), BUTTON (1). Lowest number wins each pass. UART (0) becomes pending at the start of pass 1.",
+    "es": "Pendientes al inicio: TIMER (2), ADC (3), BUTTON (1). En cada pasada gana el número más bajo. UART (0) queda pendiente al empezar la pasada 1."
+   }
+  }
+ ],
+ "emb-comms": [
+  {
+   "id": "emb-ring-buffer",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Ring buffer state",
+    "es": "Estado de un búfer circular"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\n#define SIZE 4\nstatic uint8_t buf[SIZE];\nstatic unsigned head = 0, tail = 0, count = 0, dropped = 0;\n\nstatic void put(uint8_t b) {\n    if (count == SIZE) { dropped++; return; }\n    buf[head] = b;\n    head = (head + 1) % SIZE;\n    count++;\n}\nstatic int get(void) {\n    if (count == 0) return -1;\n    int b = buf[tail];\n    tail = (tail + 1) % SIZE;\n    count--;\n    return b;\n}\n\nint main(void) {\n    put('a'); put('b'); put('c');\n    printf(\"%c\", get());\n    put('d'); put('e'); put('f');\n    printf(\"%c\\n\", get());\n    printf(\"head=%u tail=%u count=%u dropped=%u\\n\", head, tail, count, dropped);\n    while (count) printf(\"%c\", get());\n    printf(\"\\n%d\\n\", get());\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "ab\nhead=1 tail=2 count=3 dropped=1\ncde\n-1\n",
+   "hint": {
+    "en": "Track head, tail and count after each call. Capacity is 4, so when four bytes are stored the next put is dropped. Indexes wrap with % 4.",
+    "es": "Sigue head, tail y count después de cada llamada. La capacidad es 4, así que con cuatro bytes guardados el siguiente put se descarta. Los índices dan la vuelta con % 4."
+   }
+  },
+  {
+   "id": "emb-crc8",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "CRC-8 by hand",
+    "es": "CRC-8 a mano"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\n/* CRC-8, polynomial 0x07, initial value 0x00 */\nstatic uint8_t crc8(const uint8_t *p, int n) {\n    uint8_t crc = 0;\n    for (int i = 0; i < n; i++) {\n        crc ^= p[i];\n        for (int b = 0; b < 8; b++)\n            crc = (crc & 0x80) ? (uint8_t) ((crc << 1) ^ 0x07) : (uint8_t) (crc << 1);\n    }\n    return crc;\n}\n\nint main(void) {\n    const uint8_t one[] = {0x01};\n    const uint8_t two[] = {0x01, 0x02};\n    const uint8_t zero[] = {0x00, 0x00};\n    printf(\"%02X\\n\", crc8(one, 1));\n    printf(\"%02X\\n\", crc8(two, 2));\n    printf(\"%02X\\n\", crc8(zero, 2));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "07\n1B\n00\n",
+   "hint": {
+    "en": "For one byte 0x01: seven shifts move the 1 to bit 7 with no XOR, the eighth shift pushes it out and XORs 0x07. For 0x01 0x02, start the second byte from the first CRC: 0x07 ^ 0x02 = 0x05, then shift eight times. All zeros stay zero.",
+    "es": "Para un byte 0x01: siete desplazamientos llevan el 1 al bit 7 sin XOR, el octavo lo saca y aplica XOR con 0x07. Para 0x01 0x02, el segundo byte parte del primer CRC: 0x07 ^ 0x02 = 0x05, y luego se desplaza ocho veces. Todo ceros se queda en cero."
+   }
+  },
+  {
+   "id": "emb-uart-frame",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "UART frames with parity",
+    "es": "Tramas UART con paridad"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\n/* Print the UART frame for one byte: start bit, 8 data bits LSB first,\n   an even-parity bit, stop bit. */\nstatic void frame(uint8_t b) {\n    int ones = 0;\n    printf(\"0\");\n    for (int i = 0; i < 8; i++) {\n        int bit = (b >> i) & 1;\n        ones += bit;\n        printf(\"%d\", bit);\n    }\n    printf(\"%d1\\n\", ones % 2);\n}\n\nint main(void) {\n    frame(0x01);\n    frame(0x55);\n    frame(0x0F);\n    printf(\"%u\\n\", 11u * 1000000u / 9600u);   /* microseconds per 8E1 frame */\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "01000000011\n01010101001\n01111000001\n1145\n",
+   "hint": {
+    "en": "Each line is: start 0, the 8 data bits from bit 0 up to bit 7, the parity bit (count of 1s mod 2) and stop 1. The last line is 11 bit times at 9600 baud in microseconds, integer division.",
+    "es": "Cada línea es: inicio 0, los 8 bits de datos del bit 0 al bit 7, el bit de paridad (cantidad de unos módulo 2) y parada 1. La última línea son 11 tiempos de bit a 9600 baudios en microsegundos, con división entera."
+   }
+  },
+  {
+   "id": "emb-spi-exchange",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "SPI full-duplex exchange",
+    "es": "Intercambio full duplex en SPI"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\n/* SPI exchange, MSB first: each clock, the master's top bit goes to the\n   slave and the slave's top bit goes to the master. */\nstatic void exchange(uint8_t *m, uint8_t *s, int clocks) {\n    for (int i = 0; i < clocks; i++) {\n        int mosi = (*m >> 7) & 1, miso = (*s >> 7) & 1;\n        *m = (uint8_t) ((*m << 1) | miso);\n        *s = (uint8_t) ((*s << 1) | mosi);\n    }\n}\n\nint main(void) {\n    uint8_t m = 0xA0, s = 0x0F;\n    exchange(&m, &s, 8);\n    printf(\"%02X %02X\\n\", m, s);\n    m = 0xA0; s = 0x0F;\n    exchange(&m, &s, 4);\n    printf(\"%02X %02X\\n\", m, s);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0F A0\n00 FA\n",
+   "hint": {
+    "en": "Each clock moves the top bit of each register into the bottom of the other. After 8 clocks the bytes have swapped. After 4, each keeps its low nibble moved up and receives the other's high nibble.",
+    "es": "Cada pulso mueve el bit más alto de cada registro a la parte baja del otro. Tras 8 pulsos los bytes se intercambiaron. Tras 4, cada uno conserva su nibble bajo movido hacia arriba y recibe el nibble alto del otro."
+   }
+  }
+ ],
+ "emb-systems": [
+  {
+   "id": "emb-scheduler-order",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Cooperative scheduler order",
+    "es": "Orden de un planificador cooperativo"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* Cooperative scheduler: every tick, run each due task in table order. */\ntypedef struct { char id; int period, next; } Task;\n\nint main(void) {\n    Task t[3] = {{'A', 2, 0}, {'B', 3, 1}, {'C', 5, 4}};\n    for (int tick = 0; tick < 8; tick++) {\n        printf(\"%d:\", tick);\n        for (int i = 0; i < 3; i++) {\n            if (tick >= t[i].next) {\n                printf(\"%c\", t[i].id);\n                t[i].next += t[i].period;\n            }\n        }\n        printf(\"\\n\");\n    }\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0:A\n1:B\n2:A\n3:\n4:ABC\n5:\n6:A\n7:B\n",
+   "hint": {
+    "en": "A runs at 0, 2, 4, 6; B at 1, 4, 7; C at 4. Within a tick, tasks run in table order, so tick 4 prints all three.",
+    "es": "A se ejecuta en 0, 2, 4, 6; B en 1, 4, 7; C en 4. Dentro de un tick, las tareas corren en el orden de la tabla, así que el tick 4 imprime las tres."
+   }
+  },
+  {
+   "id": "emb-response-time",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Response-time analysis",
+    "es": "Análisis del tiempo de respuesta"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* Rate-monotonic tasks (shorter period = higher priority), C = worst-case\n   execution time, T = period = deadline. Response-time analysis. */\nint main(void) {\n    const int C[3] = {1, 2, 3}, T[3] = {4, 6, 12};\n    int u = 0;\n    for (int i = 0; i < 3; i++) u += C[i] * 1200 / T[i];   /* in 1/1200ths */\n    printf(\"U = %d/1200\\n\", u);\n    for (int i = 0; i < 3; i++) {\n        int R = C[i], prev = 0;\n        while (R != prev && R <= T[i]) {\n            prev = R;\n            R = C[i];\n            for (int j = 0; j < i; j++) R += ((prev + T[j] - 1) / T[j]) * C[j];\n        }\n        printf(\"task %d: R=%d %s\\n\", i, R, R <= T[i] ? \"ok\" : \"miss\");\n    }\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "U = 1000/1200\ntask 0: R=1 ok\ntask 1: R=3 ok\ntask 2: R=10 ok\n",
+   "hint": {
+    "en": "U in 1200ths: 300 + 400 + 300. For task 2 iterate R = 3 + ceil(R/4) x 1 + ceil(R/6) x 2 starting from R = 3: 6, 7, 9, 10, 10.",
+    "es": "U en milésimas de 1200: 300 + 400 + 300. Para la tarea 2 itera R = 3 + techo(R/4) x 1 + techo(R/6) x 2 empezando en R = 3: 6, 7, 9, 10, 10."
+   }
+  },
+  {
+   "id": "emb-battery-life",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Battery-life estimate",
+    "es": "Estimación de la duración de la batería"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* One 10-second cycle of a sensor: microamps and milliseconds. */\nint main(void) {\n    const unsigned run_ua = 5000, run_ms = 20;       /* 5 mA for 20 ms   */\n    const unsigned tx_ua = 20000, tx_ms = 5;         /* 20 mA for 5 ms   */\n    const unsigned sleep_ua = 5, period_ms = 10000;  /* 5 uA otherwise   */\n    unsigned sleep_ms = period_ms - run_ms - tx_ms;\n    unsigned charge = run_ua * run_ms + tx_ua * tx_ms + sleep_ua * sleep_ms;  /* uA*ms */\n    unsigned avg_ua = charge / period_ms;\n    printf(\"sleep %u ms\\n\", sleep_ms);\n    printf(\"charge %u uA*ms\\n\", charge);\n    printf(\"average %u uA\\n\", avg_ua);\n    printf(\"1000 mAh lasts %u hours\\n\", 1000u * 1000u / avg_ua);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "sleep 9975 ms\ncharge 249875 uA*ms\naverage 24 uA\n1000 mAh lasts 41666 hours\n",
+   "hint": {
+    "en": "Charge = 5000 x 20 + 20000 x 5 + 5 x 9975 uA*ms. Divide by 10000 ms for the average (integer division), then 1,000,000 uA*h / average for hours.",
+    "es": "Carga = 5000 x 20 + 20000 x 5 + 5 x 9975 uA*ms. Divide entre 10000 ms para el promedio (división entera) y luego 1,000,000 uA*h / promedio para las horas."
+   }
+  },
+  {
+   "id": "emb-watchdog-timing",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "When does the watchdog bite?",
+    "es": "¿Cuándo actúa el watchdog?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* A watchdog with a 4 ms timeout. The main loop kicks it each millisecond\n   while healthy; from t=5 the code is stuck and stops kicking. */\nint main(void) {\n    int wdt = 4, resets = 0;\n    for (int t = 1; t <= 14; t++) {\n        int stuck = (t >= 5 && resets == 0);\n        if (!stuck) wdt = 4;\n        if (--wdt == 0) {\n            resets++;\n            printf(\"reset at t=%d\\n\", t);\n            wdt = 4;\n        }\n    }\n    printf(\"resets: %d, wdt=%d\\n\", resets, wdt);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "reset at t=7\nresets: 1, wdt=3\n",
+   "hint": {
+    "en": "Until t = 4 every pass reloads 4 and then decrements to 3. From t = 5 nothing reloads: 2, 1, 0 at t = 7. After the reset the code is healthy again, so each pass ends at 3.",
+    "es": "Hasta t = 4 cada pasada recarga 4 y luego decrementa a 3. Desde t = 5 nadie recarga: 2, 1, 0 en t = 7. Después del reinicio el código vuelve a estar sano, así que cada pasada termina en 3."
+   }
+  }
  ]
 }

@@ -250,6 +250,12 @@
    "type": "video",
    "title": "Intro to Game Development with JavaScript - Full Tutorial",
    "channel": "freeCodeCamp.org"
+  },
+  "embedded-systems": {
+   "id": "PLPW8O6W-1chwyTzI3BHwBLbGQoPFxPAPM",
+   "type": "playlist",
+   "title": "Modern Embedded Systems Programming Course",
+   "channel": "Quantum Leaps, LLC"
   }
  },
  "modules": {
@@ -7816,6 +7822,142 @@
      "type": "video",
      "title": "HTML to ITCH.io",
      "channel": "CODE FORTRESS"
+    }
+   }
+  },
+  "emb-foundations": {
+   "topics": {
+    "What Is an Embedded System": {
+     "id": "hnj-7XwTYRI",
+     "type": "video",
+     "title": "#0 Modern Embedded Systems Programming: Getting Started",
+     "channel": "Quantum Leaps, LLC"
+    },
+    "Memory Map and Memory-Mapped I/O": {
+     "id": "1Kjh0CAgnl4",
+     "type": "video",
+     "title": "#4 How to control the world outside?",
+     "channel": "Quantum Leaps, LLC"
+    },
+    "Bit Manipulation for Registers": {
+     "id": "F9742wnBWRc",
+     "type": "video",
+     "title": "How do I Set, Clear, and Toggle a Single Bit?",
+     "channel": "Jacob Sorber"
+    },
+    "GPIO: Inputs, Outputs and Pull-ups": {
+     "id": "hyZS2p1tW-g",
+     "type": "video",
+     "title": "Getting Started with STM32 and Nucleo Part 1: Introduction to STM32CubeIDE and Blinky – Digi-Key",
+     "channel": "DigiKey"
+    },
+    "Toolchain, Linker Scripts and Startup Code": {
+     "id": "zFAnW7Tzu4U",
+     "type": "video",
+     "title": "#13 Startup Code Part-1: What is startup code and how the CPU gets from reset to main?",
+     "channel": "Quantum Leaps, LLC"
+    }
+   }
+  },
+  "emb-io": {
+   "topics": {
+    "Clocks and Timers": {
+     "id": "VfbW6nfG4kw",
+     "type": "video",
+     "title": "Getting Started with STM32 and Nucleo Part 6: Timers and Timer Interrupts | Digi-Key Electronics",
+     "channel": "DigiKey"
+    },
+    "Interrupts and ISRs": {
+     "id": "DlEa8kd7n3Q",
+     "type": "video",
+     "title": "Hardware interrupts",
+     "channel": "Ben Eater"
+    },
+    "Debouncing Inputs": {
+     "id": "IvU8m_30iK0",
+     "type": "video",
+     "title": "What is Switch Bounce and How to Debounce – ATM | Digi-Key Electronics",
+     "channel": "DigiKey"
+    },
+    "PWM: Duty Cycle, LEDs and Servos": {
+     "id": "YmPziPfaByw",
+     "type": "video",
+     "title": "What is PWM? Pulse Width Modulation tutorial!",
+     "channel": "Afrotechmods"
+    },
+    "ADC and Sensors": {
+     "id": "g4BvbAKNQ90",
+     "type": "video",
+     "title": "How Do ADCs Work? - The Learning Circuit",
+     "channel": "element14 presents"
+    }
+   }
+  },
+  "emb-comms": {
+   "topics": {
+    "UART Serial and Ring Buffers": {
+     "id": "AHYNxpqKqwo",
+     "type": "video",
+     "title": "The RS-232 protocol",
+     "channel": "Ben Eater"
+    },
+    "I2C: Addresses, Start/Stop and ACK": {
+     "id": "CAvawEcxoPU",
+     "type": "video",
+     "title": "Understanding I2C",
+     "channel": "Rohde & Schwarz"
+    },
+    "SPI: Clock Modes and Full Duplex": {
+     "id": "MCi7dCBhVpQ",
+     "type": "video",
+     "title": "SPI: The serial peripheral interface",
+     "channel": "Ben Eater"
+    },
+    "Parsing Protocols and CRC-8": {
+     "id": "izG7qT0EpBw",
+     "type": "video",
+     "title": "How do CRCs work?",
+     "channel": "Ben Eater"
+    },
+    "Drivers and Hardware Abstraction Layers": {
+     "id": "ysORoOeIzHY",
+     "type": "video",
+     "title": "How To Write A Driver (Audio CODEC & I2C) - Phil's Lab #142",
+     "channel": "Phil’s Lab"
+    }
+   }
+  },
+  "emb-systems": {
+   "topics": {
+    "Super-Loop vs RTOS": {
+     "id": "F321087yYy4",
+     "type": "video",
+     "title": "Introduction to RTOS Part 1 - What is a Real-Time Operating System (RTOS)? | Digi-Key Electronics",
+     "channel": "DigiKey"
+    },
+    "Deadlines and Timing Analysis": {
+     "id": "95yUbClyf3E",
+     "type": "video",
+     "title": "Introduction to RTOS Part 3 - Task Scheduling | Digi-Key Electronics",
+     "channel": "DigiKey"
+    },
+    "Power Management and Sleep Modes": {
+     "id": "g_VH8jd39Nc",
+     "type": "video",
+     "title": "EEVblog 1533 - How To Estimate Product Battery Life",
+     "channel": "EEVblog"
+    },
+    "Watchdogs and Defensive Code": {
+     "id": "cnEhFwo4u5g",
+     "type": "video",
+     "title": "#47 Assertions and Design by Contract, Part-1",
+     "channel": "Quantum Leaps, LLC"
+    },
+    "Testing Embedded Code": {
+     "id": "kcpHuuEt1xs",
+     "type": "video",
+     "title": "#49 Embedded Unit Testing",
+     "channel": "Quantum Leaps, LLC"
     }
    }
   }

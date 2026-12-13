@@ -39,7 +39,8 @@
   "cloud-computing",
   "computer-graphics",
   "mobile-dev",
-  "game-dev"
+  "game-dev",
+  "embedded-systems"
  ],
  "sequence": [
   "python-first-programs",
@@ -231,7 +232,11 @@
   "gd-loop",
   "gd-physics",
   "gd-systems",
-  "gd-ship"
+  "gd-ship",
+  "emb-foundations",
+  "emb-io",
+  "emb-comms",
+  "emb-systems"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -423,7 +428,11 @@
   "gd-loop": "game-dev",
   "gd-physics": "game-dev",
   "gd-systems": "game-dev",
-  "gd-ship": "game-dev"
+  "gd-ship": "game-dev",
+  "emb-foundations": "embedded-systems",
+  "emb-io": "embedded-systems",
+  "emb-comms": "embedded-systems",
+  "emb-systems": "embedded-systems"
  },
  "modules": [
   {
@@ -3649,6 +3658,74 @@
    "es": {
     "title": "Construir un juego completo",
     "description": "Llevar un juego pequeño de la idea a un juego web terminado y publicado: elegir un ciclo principal y recortar el alcance para que quepa en el tiempo disponible, el comportamiento de los enemigos con máquinas de estados finitos (patrullar, alertarse, perseguir, atacar, volver), HUD y menús manejados con teclado y mouse, balance con tablas de dificultad y jugadores simulados, y el pulido, el trabajo de rendimiento y el empaquetado necesarios para publicar en itch.io o GitHub Pages, con un juego completo y original como ejemplo principal."
+   }
+  },
+  {
+   "id": "emb-foundations",
+   "title": "Microcontrollers and Bare Metal",
+   "description": "What makes a system embedded and how firmware touches hardware with no operating system in between: microcontrollers versus desktop CPUs and their limits on memory, power and time, the memory map and memory-mapped registers accessed through volatile, bit manipulation with masks and bit fields, GPIO inputs and outputs with pull-ups, LEDs and buttons, and the cross-compiling toolchain, linker scripts, vector table and startup code that run before main().",
+   "difficulty": "intermediate",
+   "topics": [
+    "What Is an Embedded System",
+    "Memory Map and Memory-Mapped I/O",
+    "Bit Manipulation for Registers",
+    "GPIO: Inputs, Outputs and Pull-ups",
+    "Toolchain, Linker Scripts and Startup Code"
+   ],
+   "es": {
+    "title": "Microcontroladores y bare metal",
+    "description": "Qué hace que un sistema sea embebido y cómo el firmware toca el hardware sin un sistema operativo de por medio: microcontroladores frente a CPU de escritorio y sus límites de memoria, energía y tiempo, el mapa de memoria y los registros mapeados en memoria a los que se accede con volatile, la manipulación de bits con máscaras y campos de bits, entradas y salidas GPIO con resistencias pull-up, LED y botones, y la cadena de compilación cruzada, los scripts del enlazador, la tabla de vectores y el código de arranque que se ejecutan antes de main()."
+   }
+  },
+  {
+   "id": "emb-io",
+   "title": "Timers, Interrupts and Peripherals",
+   "description": "Making firmware react to time and the outside world: clocks, prescalers and timer registers for periodic ticks, interrupts and ISRs with priorities, nesting, latency, volatile shared data and critical sections, debouncing mechanical buttons with a sampling state machine, PWM duty cycles for dimming LEDs and positioning servos, and reading sensors through an ADC with integer scaling and moving-average, exponential and median filters.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Clocks and Timers",
+    "Interrupts and ISRs",
+    "Debouncing Inputs",
+    "PWM: Duty Cycle, LEDs and Servos",
+    "ADC and Sensors"
+   ],
+   "es": {
+    "title": "Temporizadores, interrupciones y periféricos",
+    "description": "Hacer que el firmware reaccione al tiempo y al mundo exterior: relojes, preescaladores y registros de temporizadores para ticks periódicos, interrupciones e ISR con prioridades, anidamiento, latencia, datos compartidos volatile y secciones críticas, eliminación del rebote de botones mecánicos con una máquina de estados que muestrea, ciclos de trabajo PWM para atenuar LED y posicionar servos, y lectura de sensores con un ADC con escalado entero y filtros de promedio móvil, exponencial y de mediana."
+   }
+  },
+  {
+   "id": "emb-comms",
+   "title": "Communication Protocols",
+   "description": "How microcontrollers talk to sensors, chips and computers: UART serial with baud-rate math, framing, parity and interrupt-fed ring buffers, I2C addressing, START and STOP conditions and ACK bits simulated bit by bit, SPI clock modes and full-duplex shift registers, robust framed protocols with a byte-at-a-time parser and CRC-8, and layered device drivers behind a hardware abstraction interface that also runs against fakes.",
+   "difficulty": "intermediate",
+   "topics": [
+    "UART Serial and Ring Buffers",
+    "I2C: Addresses, Start/Stop and ACK",
+    "SPI: Clock Modes and Full Duplex",
+    "Parsing Protocols and CRC-8",
+    "Drivers and Hardware Abstraction Layers"
+   ],
+   "es": {
+    "title": "Protocolos de comunicación",
+    "description": "Cómo hablan los microcontroladores con sensores, chips y computadoras: UART serie con el cálculo de la tasa de baudios, el formato de trama, la paridad y búferes circulares alimentados por interrupciones, direccionamiento I2C, condiciones START y STOP y bits ACK simulados bit a bit, modos de reloj de SPI y registros de desplazamiento full duplex, protocolos con tramas robustos con un analizador byte a byte y CRC-8, y controladores de dispositivo en capas detrás de una interfaz de abstracción de hardware que también funciona con dobles de prueba."
+   }
+  },
+  {
+   "id": "emb-systems",
+   "title": "Real-Time and Reliable Systems",
+   "description": "Turning working firmware into a product that meets its deadlines, lasts on a battery and recovers from faults: super-loops versus cooperative schedulers and preemptive RTOS tasks, real-time deadlines with worst-case execution time, rate-monotonic priorities and response-time analysis, sleep modes, duty cycling and battery-life estimates, watchdog timers, brown-out detection, reset causes and defensive coding in the spirit of MISRA C, and testing firmware on the host with fakes before hardware-in-the-loop tests.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Super-Loop vs RTOS",
+    "Deadlines and Timing Analysis",
+    "Power Management and Sleep Modes",
+    "Watchdogs and Defensive Code",
+    "Testing Embedded Code"
+   ],
+   "es": {
+    "title": "Sistemas de tiempo real y confiables",
+    "description": "Convertir un firmware que funciona en un producto que cumple sus plazos, dura con una batería y se recupera de las fallas: super-loops frente a planificadores cooperativos y tareas de un RTOS expropiativo, plazos de tiempo real con tiempo de ejecución en el peor caso, prioridades monotónicas por tasa y análisis del tiempo de respuesta, modos de bajo consumo, ciclos de trabajo y estimación de la duración de la batería, temporizadores watchdog, detección de caída de voltaje, causas de reinicio y programación defensiva al estilo de MISRA C, y pruebas del firmware en la computadora con dobles antes de las pruebas con hardware en el lazo."
    }
   }
  ]

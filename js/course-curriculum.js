@@ -1239,6 +1239,30 @@ window.COURSE_CURRICULUM = {
           "gd-ship"
         ]
       }
+    ],
+    "embedded-systems": [
+      {
+        "id": "emb-hardware",
+        "title": {
+          "en": "Programming the Hardware",
+          "es": "Programar el hardware"
+        },
+        "modules": [
+          "emb-foundations",
+          "emb-io"
+        ]
+      },
+      {
+        "id": "emb-products",
+        "title": {
+          "en": "Connected, Real-Time Products",
+          "es": "Productos conectados y de tiempo real"
+        },
+        "modules": [
+          "emb-comms",
+          "emb-systems"
+        ]
+      }
     ]
   },
   "modules": {
@@ -60737,6 +60761,1315 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Hosted games are served from a sub-folder (and GitHub Pages project sites from /repo-name/). Relative paths like game.js work everywhere; the zip also needs index.html at its root.",
             "es": "Los juegos alojados se sirven desde una subcarpeta (y los sitios de proyecto de GitHub Pages desde /nombre-del-repo/). Las rutas relativas como game.js funcionan en todos lados; el zip además necesita index.html en su raíz."
+          }
+        }
+      ]
+    },
+    "emb-foundations": {
+      "minutes": 110,
+      "prerequisites": [
+        "c-pointers",
+        "dl-sequential"
+      ],
+      "whyItMatters": {
+        "en": "Most computers in the world are not laptops or servers: they are the microcontrollers inside washing machines, cars, thermostats, insulin pumps and keyboards, billions of them shipped every year. Programming them is C at its most direct. There is no operating system to open a file or print for you; you turn on an LED by writing a bit at a fixed address, and a single wrong mask can switch off the clock to half the chip. This module connects the C course (pointers, bit operators) with Digital Logic (registers, flip-flops) and Computer Architecture (memory maps, the fetch cycle) and shows how a program gets from a cross-compiler to running on a chip with 2 KB of RAM.",
+        "es": "La mayoría de las computadoras del mundo no son laptops ni servidores: son los microcontroladores dentro de lavadoras, autos, termostatos, bombas de insulina y teclados, miles de millones que se fabrican cada año. Programarlos es C en su forma más directa. No hay sistema operativo que abra un archivo o imprima por ti; enciendes un LED escribiendo un bit en una dirección fija, y una sola máscara equivocada puede apagar el reloj de medio chip. Este módulo une el curso de C (punteros, operadores de bits) con Lógica digital (registros, flip-flops) y Arquitectura de computadoras (mapas de memoria, el ciclo de búsqueda) y muestra cómo un programa pasa de un compilador cruzado a ejecutarse en un chip con 2 KB de RAM."
+      },
+      "objectives": {
+        "en": [
+          "Describe what distinguishes a microcontroller from a desktop CPU and budget a design's flash, RAM and CPU cycles.",
+          "Explain memory-mapped I/O and why hardware registers must be accessed through `volatile`.",
+          "Set, clear, toggle and read bits and multi-bit fields in a register without disturbing the others.",
+          "Configure GPIO pins as inputs or outputs, use pull-up resistors and read active-low buttons.",
+          "Trace a firmware image from cross-compilation and linking to the vector table and the startup code that runs before `main()`."
+        ],
+        "es": [
+          "Describir qué distingue a un microcontrolador de una CPU de escritorio y presupuestar la flash, la RAM y los ciclos de CPU de un diseño.",
+          "Explicar la E/S mapeada en memoria y por qué hay que acceder a los registros de hardware con `volatile`.",
+          "Encender, apagar, invertir y leer bits y campos de varios bits en un registro sin alterar los demás.",
+          "Configurar pines GPIO como entradas o salidas, usar resistencias pull-up y leer botones activos en bajo.",
+          "Seguir una imagen de firmware desde la compilación cruzada y el enlazado hasta la tabla de vectores y el código de arranque que se ejecuta antes de `main()`."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Pointers, structs and bitwise operators in C (C Programming)",
+          "Registers and flip-flops (Digital Logic Design, module 3)",
+          "Memory and the fetch-execute cycle (Computer Architecture)"
+        ],
+        "es": [
+          "Punteros, structs y operadores de bits en C (Programación en C)",
+          "Registros y flip-flops (Diseño de lógica digital, módulo 3)",
+          "La memoria y el ciclo de búsqueda y ejecución (Arquitectura de computadoras)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A microcontroller is a whole computer on one chip; firmware must fit kilobytes of flash and RAM and meet deadlines measured in cycles.",
+          "Peripherals are registers at fixed addresses; a pointer to a `volatile` struct laid out like the datasheet is how C talks to hardware.",
+          "Change one field with read-modify-write: clear it with `&= ~(mask << pos)`, then OR in the new value. Prefer atomic set/reset registers when the chip has them.",
+          "An input pin needs a defined level: enable a pull-up (or pull-down), and remember that a button to ground reads 0 when pressed.",
+          "The linker script decides where every section lives; startup code copies `.data` from flash to RAM and zeroes `.bss` before `main()` runs."
+        ],
+        "es": [
+          "Un microcontrolador es una computadora completa en un chip; el firmware debe caber en kilobytes de flash y RAM y cumplir plazos medidos en ciclos.",
+          "Los periféricos son registros en direcciones fijas; un puntero a un struct `volatile` con la misma disposición que la hoja de datos es la forma en que C habla con el hardware.",
+          "Cambia un campo con lectura-modificación-escritura: bórralo con `&= ~(mask << pos)` y luego aplica OR con el valor nuevo. Prefiere los registros atómicos de set/reset cuando el chip los tenga.",
+          "Un pin de entrada necesita un nivel definido: activa una pull-up (o pull-down) y recuerda que un botón conectado a tierra lee 0 cuando está presionado.",
+          "El script del enlazador decide dónde vive cada sección; el código de arranque copia `.data` de la flash a la RAM y pone en cero `.bss` antes de que se ejecute `main()`."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Forgetting `volatile` on a register or flag, so the optimiser reads it once and the loop never sees the hardware change.",
+          "OR-ing a new value into a multi-bit field without clearing the old bits first.",
+          "Leaving an input pin floating, then chasing \"random\" button presses that are really electrical noise.",
+          "Writing to a peripheral before enabling its clock (RCC on STM32): the writes are silently ignored."
+        ],
+        "es": [
+          "Olvidar `volatile` en un registro o una bandera, de modo que el optimizador lo lee una vez y el ciclo nunca ve el cambio del hardware.",
+          "Aplicar OR con un valor nuevo sobre un campo de varios bits sin borrar antes los bits viejos.",
+          "Dejar un pin de entrada flotando y luego perseguir pulsaciones \"aleatorias\" que en realidad son ruido eléctrico.",
+          "Escribir en un periférico antes de habilitar su reloj (RCC en STM32): las escrituras se ignoran sin ningún aviso."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write `BIT`, `SET_BIT`, `CLEAR_BIT`, `TOGGLE_BIT` and `READ_BIT` macros and print a byte in binary after each operation.",
+          "Download the datasheet or reference manual of a board you know (Arduino Uno, Raspberry Pi Pico, an STM32 Nucleo) and find the GPIO register addresses and the reset value of the mode register.",
+          "Extend the light-bar program with a fourth pattern and a second button that reverses direction, keeping every LED change to a single `BSRR` write.",
+          "Challenge: write a tiny `Reset_Handler` simulation with three globals in `.data` and two in `.bss`, and print a memory map like `arm-none-eabi-size -A` would."
+        ],
+        "es": [
+          "Calentamiento: escribe las macros `BIT`, `SET_BIT`, `CLEAR_BIT`, `TOGGLE_BIT` y `READ_BIT` e imprime un byte en binario después de cada operación.",
+          "Descarga la hoja de datos o el manual de referencia de una placa que conozcas (Arduino Uno, Raspberry Pi Pico, una STM32 Nucleo) y encuentra las direcciones de los registros GPIO y el valor de reinicio del registro de modo.",
+          "Amplía el programa de la barra de luces con un cuarto patrón y un segundo botón que invierta la dirección, haciendo cada cambio de LED con una sola escritura a `BSRR`.",
+          "Reto: escribe una pequeña simulación de `Reset_Handler` con tres globales en `.data` y dos en `.bss`, e imprime un mapa de memoria como lo haría `arm-none-eabi-size -A`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does `while (!(UART->SR & RXNE)) {}` hang forever when `SR` is not declared `volatile`, even though the hardware sets the bit?",
+          "A pin's 2-bit mode field holds `11` and you want `01`. Why does `MODER |= 1u << (2 * pin)` not work, and what is the correct code?",
+          "Your global `int counter = 5;` reads as garbage inside `main()` on a new board bring-up. Which part of the startup code is probably missing?"
+        ],
+        "es": [
+          "¿Por qué `while (!(UART->SR & RXNE)) {}` se queda colgado para siempre cuando `SR` no está declarado `volatile`, aunque el hardware ponga el bit en 1?",
+          "El campo de modo de 2 bits de un pin vale `11` y quieres `01`. ¿Por qué no funciona `MODER |= 1u << (2 * pin)` y cuál es el código correcto?",
+          "Tu global `int counter = 5;` se lee como basura dentro de `main()` al poner en marcha una placa nueva. ¿Qué parte del código de arranque probablemente falta?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "What Is an Embedded System",
+            "es": "Qué es un sistema embebido"
+          },
+          "definition": {
+            "en": "A computer built into a device to do one dedicated job, usually on a microcontroller: a single chip with CPU, flash, RAM and peripherals. It works under tight limits on memory, power, cost and response time, often with no operating system.",
+            "es": "Una computadora integrada en un dispositivo para hacer una tarea específica, normalmente en un microcontrolador: un solo chip con CPU, flash, RAM y periféricos. Funciona con límites estrictos de memoria, energía, costo y tiempo de respuesta, a menudo sin sistema operativo."
+          }
+        },
+        {
+          "term": {
+            "en": "Memory Map and Memory-Mapped I/O",
+            "es": "Mapa de memoria y E/S mapeada en memoria"
+          },
+          "definition": {
+            "en": "The layout of the address space: which ranges are flash, RAM and peripheral registers. With memory-mapped I/O, ordinary loads and stores to a register's address control the hardware, so registers are accessed through `volatile` pointers.",
+            "es": "La distribución del espacio de direcciones: qué rangos son flash, RAM y registros de periféricos. Con la E/S mapeada en memoria, las lecturas y escrituras normales a la dirección de un registro controlan el hardware, por eso se accede a los registros con punteros `volatile`."
+          }
+        },
+        {
+          "term": {
+            "en": "Bit Manipulation for Registers",
+            "es": "Manipulación de bits en registros"
+          },
+          "definition": {
+            "en": "Using masks and shifts to change individual bits or multi-bit fields of a register: `|=` to set, `&= ~` to clear, `^=` to toggle, `(r >> n) & 1` to read, and clear-then-OR to write a field.",
+            "es": "Usar máscaras y desplazamientos para cambiar bits individuales o campos de varios bits de un registro: `|=` para encender, `&= ~` para apagar, `^=` para invertir, `(r >> n) & 1` para leer, y borrar y luego aplicar OR para escribir un campo."
+          }
+        },
+        {
+          "term": {
+            "en": "GPIO: Inputs, Outputs and Pull-ups",
+            "es": "GPIO: entradas, salidas y pull-ups"
+          },
+          "definition": {
+            "en": "General-purpose input/output pins configured by software. As outputs they drive a level (an LED); as inputs they read one (a button). A pull-up resistor holds an unconnected input high, so a button to ground reads 0 when pressed (active low).",
+            "es": "Pines de entrada y salida de propósito general que se configuran por software. Como salidas fijan un nivel (un LED); como entradas lo leen (un botón). Una resistencia pull-up mantiene en alto una entrada desconectada, así que un botón conectado a tierra lee 0 al presionarse (activo en bajo)."
+          }
+        },
+        {
+          "term": {
+            "en": "Toolchain, Linker Scripts and Startup Code",
+            "es": "Cadena de herramientas, scripts del enlazador y código de arranque"
+          },
+          "definition": {
+            "en": "A cross-compiler builds code for the target CPU; the linker script places `.text`, `.data` and `.bss` in flash and RAM; the vector table gives the initial stack pointer and reset handler; startup code copies `.data`, zeroes `.bss` and calls `main()`.",
+            "es": "Un compilador cruzado genera código para la CPU destino; el script del enlazador coloca `.text`, `.data` y `.bss` en la flash y la RAM; la tabla de vectores da el puntero de pila inicial y el manejador de reinicio; el código de arranque copia `.data`, pone en cero `.bss` y llama a `main()`."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "CMSIS-Core documentation (Arm)",
+            "es": "Documentación de CMSIS-Core (Arm)"
+          },
+          "url": "https://arm-software.github.io/CMSIS_5/Core/html/index.html"
+        },
+        {
+          "label": {
+            "en": "Memfault Interrupt: From Zero to main()",
+            "es": "Memfault Interrupt: de cero a main()"
+          },
+          "url": "https://interrupt.memfault.com/blog/zero-to-main-1"
+        },
+        {
+          "label": {
+            "en": "Memfault Interrupt: How to write linker scripts for firmware",
+            "es": "Memfault Interrupt: cómo escribir scripts del enlazador para firmware"
+          },
+          "url": "https://interrupt.memfault.com/blog/how-to-write-linker-scripts-for-firmware"
+        },
+        {
+          "label": {
+            "en": "Arduino docs: Digital pins",
+            "es": "Documentación de Arduino: pines digitales"
+          },
+          "url": "https://docs.arduino.cc/learn/microcontrollers/digital-pins/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "An MCU has 2 KB of RAM. The firmware has 260 B of `.data`, 1650 B of `.bss` and reserves 512 B of stack. What happens?",
+            "es": "Un MCU tiene 2 KB de RAM. El firmware tiene 260 B de `.data`, 1650 B de `.bss` y reserva 512 B de pila. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "It does not fit: it needs 2422 B of RAM",
+              "It fits, because `.data` lives in flash",
+              "It fits, because `.bss` takes no space",
+              "It fits if you compile with -O2"
+            ],
+            "es": [
+              "No cabe: necesita 2422 B de RAM",
+              "Cabe, porque `.data` vive en la flash",
+              "Cabe, porque `.bss` no ocupa espacio",
+              "Cabe si compilas con -O2"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`.data` needs RAM at run time (its initial values are also stored in flash), and `.bss` and the stack need RAM too: 260 + 1650 + 512 = 2422 B > 2048 B.",
+            "es": "`.data` necesita RAM al ejecutarse (sus valores iniciales también se guardan en la flash), y `.bss` y la pila también necesitan RAM: 260 + 1650 + 512 = 2422 B > 2048 B."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are hardware registers declared `volatile`?",
+            "es": "¿Por qué se declaran `volatile` los registros de hardware?"
+          },
+          "options": {
+            "en": [
+              "To make accesses atomic",
+              "Because their value can change, or an access can have side effects, outside the program's control",
+              "To place them in RAM instead of flash",
+              "To stop interrupts while they are accessed"
+            ],
+            "es": [
+              "Para que los accesos sean atómicos",
+              "Porque su valor puede cambiar, o un acceso puede tener efectos secundarios, fuera del control del programa",
+              "Para colocarlos en la RAM en lugar de la flash",
+              "Para detener las interrupciones mientras se accede a ellos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`volatile` tells the compiler every read and write must really happen, in order. It does not make anything atomic or disable interrupts.",
+            "es": "`volatile` le dice al compilador que cada lectura y escritura debe ocurrir realmente y en orden. No hace nada atómico ni desactiva interrupciones."
+          }
+        },
+        {
+          "question": {
+            "en": "`reg` is `0x88`. What is it after `reg ^= (1u << 7); reg |= (1u << 1);`?",
+            "es": "`reg` vale `0x88`. ¿Cuánto vale después de `reg ^= (1u << 7); reg |= (1u << 1);`?"
+          },
+          "options": {
+            "en": [
+              "0x8A",
+              "0x0A",
+              "0x0B",
+              "0x82"
+            ],
+            "es": [
+              "0x8A",
+              "0x0A",
+              "0x0B",
+              "0x82"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Toggling bit 7 of 0x88 gives 0x08; setting bit 1 adds 0x02, so 0x0A.",
+            "es": "Invertir el bit 7 de 0x88 da 0x08; encender el bit 1 suma 0x02, así que queda 0x0A."
+          }
+        },
+        {
+          "question": {
+            "en": "A button connects an input pin to ground, and the internal pull-up is enabled. What does the pin read while the button is pressed?",
+            "es": "Un botón conecta un pin de entrada a tierra y la pull-up interna está activada. ¿Qué lee el pin mientras el botón está presionado?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "A random value",
+              "0",
+              "It depends on the clock speed"
+            ],
+            "es": [
+              "1",
+              "Un valor aleatorio",
+              "0",
+              "Depende de la velocidad del reloj"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The pull-up holds the pin at 1 when the button is open; pressing it connects the pin to ground, so it reads 0. That is why such buttons are called active low.",
+            "es": "La pull-up mantiene el pin en 1 cuando el botón está abierto; al presionarlo conecta el pin a tierra, así que lee 0. Por eso estos botones se llaman activos en bajo."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the first thing a Cortex-M CPU does after reset?",
+            "es": "¿Qué es lo primero que hace una CPU Cortex-M después de un reinicio?"
+          },
+          "options": {
+            "en": [
+              "Calls `main()`",
+              "Loads the stack pointer from vector[0] and jumps to the address in vector[1]",
+              "Copies `.data` to RAM",
+              "Waits for the debugger"
+            ],
+            "es": [
+              "Llama a `main()`",
+              "Carga el puntero de pila desde vector[0] y salta a la dirección de vector[1]",
+              "Copia `.data` a la RAM",
+              "Espera al depurador"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The hardware reads the vector table: word 0 is the initial stack pointer, word 1 the reset handler. Copying `.data` and calling `main()` is what that handler (software) does next.",
+            "es": "El hardware lee la tabla de vectores: la palabra 0 es el puntero de pila inicial y la palabra 1 el manejador de reinicio. Copiar `.data` y llamar a `main()` es lo que ese manejador (software) hace después."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does STM32 offer a write-only `BSRR` register in addition to `ODR`?",
+            "es": "¿Por qué STM32 ofrece un registro `BSRR` de solo escritura además de `ODR`?"
+          },
+          "options": {
+            "en": [
+              "To save power",
+              "To set or reset pins in one atomic write, with no read-modify-write that an interrupt could break",
+              "Because `ODR` is read-only",
+              "To make pins switch faster than the clock"
+            ],
+            "es": [
+              "Para ahorrar energía",
+              "Para encender o apagar pines con una sola escritura atómica, sin una lectura-modificación-escritura que una interrupción pueda romper",
+              "Porque `ODR` es de solo lectura",
+              "Para que los pines cambien más rápido que el reloj"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`ODR |= mask` is read, modify, write: an ISR changing the same port between the read and the write loses its change. A single `BSRR` store cannot be interrupted halfway.",
+            "es": "`ODR |= mask` es leer, modificar y escribir: si una ISR cambia el mismo puerto entre la lectura y la escritura, su cambio se pierde. Una sola escritura a `BSRR` no se puede interrumpir a la mitad."
+          }
+        }
+      ]
+    },
+    "emb-io": {
+      "minutes": 120,
+      "prerequisites": [
+        "emb-foundations"
+      ],
+      "whyItMatters": {
+        "en": "A thermostat, a drone or a keyboard does not run a program from start to finish: it waits for things to happen and must respond within a known time. Timers give firmware a sense of time, interrupts let the hardware get its attention the instant something happens, and peripherals like PWM and the ADC turn numbers into motor speeds and voltages into numbers. These are also the areas with the nastiest bugs in embedded work: a missing `volatile`, a flag shared with an interrupt handler without protection, or a button that registers three presses. This module builds each piece on simulated hardware so you can watch exactly what happens, cycle by cycle.",
+        "es": "Un termostato, un dron o un teclado no ejecutan un programa de principio a fin: esperan a que pasen cosas y deben responder en un tiempo conocido. Los temporizadores le dan al firmware la noción del tiempo, las interrupciones permiten que el hardware capte su atención en el instante en que algo ocurre, y periféricos como el PWM y el ADC convierten números en velocidades de motor y voltajes en números. También son las áreas con los errores más traicioneros del trabajo embebido: un `volatile` que falta, una bandera compartida con una rutina de interrupción sin protección o un botón que registra tres pulsaciones. Este módulo construye cada pieza sobre hardware simulado para que veas exactamente qué pasa, ciclo por ciclo."
+      },
+      "objectives": {
+        "en": [
+          "Compute prescaler and auto-reload values for a timer to produce a given tick or update frequency, and estimate the error when no exact pair exists.",
+          "Explain how an interrupt controller prioritises and nests ISRs, and keep ISRs short by deferring work to the main loop through flags.",
+          "Protect data shared between an ISR and the main loop with `volatile` and critical sections, and recognise torn reads.",
+          "Debounce a mechanical input with a sampling state machine and choose a sensible threshold.",
+          "Calculate PWM compare values for a duty cycle or servo angle, and convert ADC counts into physical units with integer math and simple filters."
+        ],
+        "es": [
+          "Calcular los valores de preescalador y de recarga automática de un temporizador para producir una frecuencia de tick o de actualización dada, y estimar el error cuando no existe un par exacto.",
+          "Explicar cómo un controlador de interrupciones prioriza y anida las ISR, y mantener las ISR cortas delegando trabajo al ciclo principal mediante banderas.",
+          "Proteger los datos compartidos entre una ISR y el ciclo principal con `volatile` y secciones críticas, y reconocer las lecturas partidas.",
+          "Eliminar el rebote de una entrada mecánica con una máquina de estados que muestrea y elegir un umbral razonable.",
+          "Calcular los valores de comparación PWM para un ciclo de trabajo o un ángulo de servo, y convertir las cuentas del ADC en unidades físicas con aritmética entera y filtros sencillos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Registers, bit manipulation and GPIO (module 1)",
+          "Finite state machines (Digital Logic Design, module 4)"
+        ],
+        "es": [
+          "Registros, manipulación de bits y GPIO (módulo 1)",
+          "Máquinas de estados finitos (Diseño de lógica digital, módulo 4)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Timer frequency is f_clk / (PSC + 1) / (ARR + 1); both registers are typically 16-bit, so large divisions need both.",
+          "An interrupt runs when it is pending, enabled and more urgent than the current code; on Cortex-M a lower priority number wins and can preempt a running ISR.",
+          "ISRs should be short: capture data, set a flag, return. Shared variables must be `volatile`, and multi-byte or read-modify-write accesses need a critical section.",
+          "Debounce by sampling at a fixed rate and accepting a new level only after it has been stable for several samples.",
+          "PWM average = VCC x CCR / (ARR + 1); ADC value = Vin x (2^bits - 1) / VREF. Do the scaling in integers and filter before you decide."
+        ],
+        "es": [
+          "La frecuencia del temporizador es f_clk / (PSC + 1) / (ARR + 1); ambos registros suelen ser de 16 bits, así que las divisiones grandes necesitan los dos.",
+          "Una interrupción se ejecuta cuando está pendiente, habilitada y es más urgente que el código actual; en Cortex-M gana el número de prioridad más bajo, que puede interrumpir a una ISR en curso.",
+          "Las ISR deben ser cortas: capturar datos, poner una bandera y volver. Las variables compartidas deben ser `volatile`, y los accesos de varios bytes o de lectura-modificación-escritura necesitan una sección crítica.",
+          "Elimina el rebote muestreando a una tasa fija y aceptando un nivel nuevo solo cuando se mantuvo estable durante varias muestras.",
+          "Promedio del PWM = VCC x CCR / (ARR + 1); valor del ADC = Vin x (2^bits - 1) / VREF. Haz el escalado con enteros y filtra antes de decidir."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Doing slow work inside an ISR (printing, floating point, waiting on another peripheral), which delays every other interrupt.",
+          "Reading a 16- or 32-bit counter that an ISR updates without a critical section, getting a torn value once in a few thousand reads.",
+          "Debouncing with a fixed `delay()` after the first edge, which blocks the whole program and still fails on noisy contacts.",
+          "Computing `counts * 3300 / 4095` in a 16-bit `int` on an 8-bit MCU, which overflows; use 32-bit arithmetic."
+        ],
+        "es": [
+          "Hacer trabajo lento dentro de una ISR (imprimir, usar punto flotante, esperar a otro periférico), lo que retrasa todas las demás interrupciones.",
+          "Leer un contador de 16 o 32 bits que actualiza una ISR sin una sección crítica, y obtener un valor partido una vez cada pocos miles de lecturas.",
+          "Eliminar el rebote con un `delay()` fijo después del primer flanco, lo que bloquea todo el programa y aun así falla con contactos ruidosos.",
+          "Calcular `counts * 3300 / 4095` en un `int` de 16 bits en un MCU de 8 bits, lo que se desborda; usa aritmética de 32 bits."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for a 48 MHz clock, find PSC and ARR for 1 kHz, 50 Hz and 2 Hz. Which ones need a prescaler greater than 0?",
+          "Change the debouncer threshold from 5 to 2 and to 15 samples. What breaks at each extreme with the same input trace?",
+          "Add a \"hold for 1 second\" action to the fan controller: a long press enters a boost mode that runs the fan at 100% for 5 seconds.",
+          "Challenge: write a 32-bit tick counter that an ISR increments, and a `get_ticks()` for an 8-bit CPU that reads it safely without disabling interrupts (hint: read twice until two reads agree)."
+        ],
+        "es": [
+          "Calentamiento: para un reloj de 48 MHz, encuentra PSC y ARR para 1 kHz, 50 Hz y 2 Hz. ¿Cuáles necesitan un preescalador mayor que 0?",
+          "Cambia el umbral del filtro antirrebote de 5 a 2 y a 15 muestras. ¿Qué se rompe en cada extremo con la misma traza de entrada?",
+          "Agrega al controlador del ventilador una acción de \"mantener 1 segundo\": una pulsación larga entra a un modo turbo que pone el ventilador al 100% durante 5 segundos.",
+          "Reto: escribe un contador de ticks de 32 bits que incremente una ISR y una función `get_ticks()` para una CPU de 8 bits que lo lea de forma segura sin desactivar interrupciones (pista: lee dos veces hasta que dos lecturas coincidan)."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A 72 MHz timer must overflow every 20 ms. Why can you not just set ARR = 1,439,999, and what do you do instead?",
+          "An ISR sets `data_ready = 1` and the main loop spins on `while (!data_ready) {}`. It works at -O0 and hangs at -O2. Why, and what is the fix?",
+          "Why does a debounced button respond about 5 ms after the press instead of instantly, and why is that acceptable?"
+        ],
+        "es": [
+          "Un temporizador a 72 MHz debe desbordarse cada 20 ms. ¿Por qué no puedes simplemente poner ARR = 1,439,999 y qué haces en su lugar?",
+          "Una ISR pone `data_ready = 1` y el ciclo principal espera con `while (!data_ready) {}`. Funciona con -O0 y se cuelga con -O2. ¿Por qué y cómo se arregla?",
+          "¿Por qué un botón sin rebote responde unos 5 ms después de la pulsación en lugar de al instante, y por qué eso es aceptable?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Clocks and Timers",
+            "es": "Relojes y temporizadores"
+          },
+          "definition": {
+            "en": "A hardware timer is a counter clocked from the system clock through a prescaler (PSC). It counts to the auto-reload value (ARR), wraps and raises an update event, giving f = f_clk / (PSC + 1) / (ARR + 1). Periodic ticks, timeouts and PWM all come from timers.",
+            "es": "Un temporizador de hardware es un contador alimentado por el reloj del sistema a través de un preescalador (PSC). Cuenta hasta el valor de recarga automática (ARR), vuelve a cero y genera un evento de actualización, con f = f_clk / (PSC + 1) / (ARR + 1). Los ticks periódicos, los tiempos límite y el PWM salen de los temporizadores."
+          }
+        },
+        {
+          "term": {
+            "en": "Interrupts and ISRs",
+            "es": "Interrupciones e ISR"
+          },
+          "definition": {
+            "en": "An interrupt makes the CPU stop the current code, save its state and run an interrupt service routine (ISR) when a peripheral needs attention. An interrupt controller (the NVIC on Cortex-M) tracks pending and enabled flags and priorities and lets urgent ISRs preempt less urgent ones.",
+            "es": "Una interrupción hace que la CPU detenga el código actual, guarde su estado y ejecute una rutina de servicio de interrupción (ISR) cuando un periférico necesita atención. Un controlador de interrupciones (el NVIC en Cortex-M) lleva las banderas de pendiente y habilitada y las prioridades, y permite que las ISR urgentes interrumpan a las menos urgentes."
+          }
+        },
+        {
+          "term": {
+            "en": "Debouncing Inputs",
+            "es": "Eliminación de rebote en entradas"
+          },
+          "definition": {
+            "en": "Filtering the rapid on-off chatter of mechanical contacts so one press counts once: sample the input at a fixed rate and change the accepted state only after the raw level has been stable for several consecutive samples.",
+            "es": "Filtrar el parpadeo rápido de encendido y apagado de los contactos mecánicos para que una pulsación cuente una sola vez: muestrear la entrada a una tasa fija y cambiar el estado aceptado solo cuando el nivel crudo se mantuvo estable durante varias muestras seguidas."
+          }
+        },
+        {
+          "term": {
+            "en": "PWM: Duty Cycle, LEDs and Servos",
+            "es": "PWM: ciclo de trabajo, LED y servos"
+          },
+          "definition": {
+            "en": "Pulse-width modulation switches a pin on for CCR timer ticks out of every ARR + 1. The duty cycle sets the average power (LED brightness, motor speed), and the pulse width itself encodes a position for hobby servos (1 to 2 ms every 20 ms).",
+            "es": "La modulación por ancho de pulso enciende un pin durante CCR ticks del temporizador de cada ARR + 1. El ciclo de trabajo fija la potencia promedio (brillo de un LED, velocidad de un motor), y el propio ancho del pulso codifica una posición en los servos de modelismo (de 1 a 2 ms cada 20 ms)."
+          }
+        },
+        {
+          "term": {
+            "en": "ADC and Sensors",
+            "es": "ADC y sensores"
+          },
+          "definition": {
+            "en": "An analog-to-digital converter measures a voltage against a reference and returns an integer: counts = Vin x (2^bits - 1) / VREF. Firmware scales counts to physical units with the sensor's transfer function and filters the noise.",
+            "es": "Un convertidor analógico-digital mide un voltaje frente a una referencia y devuelve un entero: cuentas = Vin x (2^bits - 1) / VREF. El firmware convierte las cuentas a unidades físicas con la función de transferencia del sensor y filtra el ruido."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Arm Cortex-M4 Devices Generic User Guide (NVIC and SysTick)",
+            "es": "Guía de usuario genérica de los dispositivos Arm Cortex-M4 (NVIC y SysTick)"
+          },
+          "url": "https://developer.arm.com/documentation/dui0553/latest/"
+        },
+        {
+          "label": {
+            "en": "Jack Ganssle: A Guide to Debouncing",
+            "es": "Jack Ganssle: guía para eliminar el rebote"
+          },
+          "url": "https://www.ganssle.com/debouncing.htm"
+        },
+        {
+          "label": {
+            "en": "Arduino docs: Basics of PWM",
+            "es": "Documentación de Arduino: fundamentos del PWM"
+          },
+          "url": "https://docs.arduino.cc/learn/microcontrollers/analog-output/"
+        },
+        {
+          "label": {
+            "en": "Arduino docs: analogRead()",
+            "es": "Documentación de Arduino: analogRead()"
+          },
+          "url": "https://docs.arduino.cc/language-reference/en/functions/analog-io/analogRead/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A 16 MHz timer has PSC = 15 and ARR = 999. How often does it overflow?",
+            "es": "Un temporizador de 16 MHz tiene PSC = 15 y ARR = 999. ¿Con qué frecuencia se desborda?"
+          },
+          "options": {
+            "en": [
+              "Every 1 ms (1 kHz)",
+              "Every 1 us (1 MHz)",
+              "Every 15 ms",
+              "Every 16 ms"
+            ],
+            "es": [
+              "Cada 1 ms (1 kHz)",
+              "Cada 1 us (1 MHz)",
+              "Cada 15 ms",
+              "Cada 16 ms"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "16 MHz / (15 + 1) = 1 MHz timer clock; 1 MHz / (999 + 1) = 1 kHz, one overflow per millisecond.",
+            "es": "16 MHz / (15 + 1) = reloj de 1 MHz; 1 MHz / (999 + 1) = 1 kHz, un desbordamiento por milisegundo."
+          }
+        },
+        {
+          "question": {
+            "en": "On Cortex-M, a priority-3 ISR is running when a priority-1 interrupt becomes pending. What happens?",
+            "es": "En Cortex-M se está ejecutando una ISR de prioridad 3 cuando una interrupción de prioridad 1 queda pendiente. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "The priority-1 ISR waits until the priority-3 ISR finishes",
+              "The priority-1 ISR preempts it immediately",
+              "The priority-1 interrupt is lost",
+              "Both run at the same time"
+            ],
+            "es": [
+              "La ISR de prioridad 1 espera a que termine la de prioridad 3",
+              "La ISR de prioridad 1 la interrumpe de inmediato",
+              "La interrupción de prioridad 1 se pierde",
+              "Ambas se ejecutan al mismo tiempo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "On Cortex-M a lower number means more urgent, so priority 1 preempts priority 3; the priority-3 handler resumes when it returns.",
+            "es": "En Cortex-M un número más bajo significa más urgente, así que la prioridad 1 interrumpe a la 3; el manejador de prioridad 3 continúa cuando la otra termina."
+          }
+        },
+        {
+          "question": {
+            "en": "Which ISR is best written?",
+            "es": "¿Qué ISR está mejor escrita?"
+          },
+          "options": {
+            "en": [
+              "One that reads the UART byte, puts it in a ring buffer and returns",
+              "One that parses the whole command and prints a reply",
+              "One that waits in a loop for the next byte",
+              "One that calls `delay(10)` to debounce"
+            ],
+            "es": [
+              "Una que lee el byte de la UART, lo pone en un búfer circular y vuelve",
+              "Una que analiza el comando completo e imprime una respuesta",
+              "Una que espera en un ciclo al siguiente byte",
+              "Una que llama a `delay(10)` para eliminar el rebote"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "ISRs block other interrupts of equal or lower priority, so they should capture data and defer the work. Waiting or printing inside an ISR causes missed events.",
+            "es": "Las ISR bloquean otras interrupciones de igual o menor prioridad, así que deben capturar los datos y delegar el trabajo. Esperar o imprimir dentro de una ISR hace que se pierdan eventos."
+          }
+        },
+        {
+          "question": {
+            "en": "An 8-bit CPU reads a 16-bit counter that a timer ISR increments. It occasionally reads 0x01FF when the counter went from 0x00FF to 0x0100. Why?",
+            "es": "Una CPU de 8 bits lee un contador de 16 bits que incrementa una ISR del temporizador. A veces lee 0x01FF cuando el contador pasó de 0x00FF a 0x0100. ¿Por qué?"
+          },
+          "options": {
+            "en": [
+              "A bug in the timer hardware",
+              "The ISR ran between reading the low byte and the high byte",
+              "The counter is not `const`",
+              "The compiler reordered the increment"
+            ],
+            "es": [
+              "Un error en el hardware del temporizador",
+              "La ISR se ejecutó entre la lectura del byte bajo y la del byte alto",
+              "El contador no es `const`",
+              "El compilador reordenó el incremento"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The read takes two instructions. Low byte 0xFF, then the ISR increments to 0x0100, then high byte 0x01: a torn read. Disable interrupts around the read or read until two reads agree.",
+            "es": "La lectura toma dos instrucciones. Byte bajo 0xFF, luego la ISR incrementa a 0x0100, luego byte alto 0x01: una lectura partida. Desactiva las interrupciones alrededor de la lectura o lee hasta que dos lecturas coincidan."
+          }
+        },
+        {
+          "question": {
+            "en": "A servo expects a 1.0 to 2.0 ms pulse every 20 ms for 0 to 180 degrees. With a 1 MHz timer clock, what CCR gives 90 degrees?",
+            "es": "Un servo espera un pulso de 1.0 a 2.0 ms cada 20 ms para 0 a 180 grados. Con un reloj de temporizador de 1 MHz, ¿qué CCR da 90 grados?"
+          },
+          "options": {
+            "en": [
+              "90",
+              "1500",
+              "10000",
+              "15000"
+            ],
+            "es": [
+              "90",
+              "1500",
+              "10000",
+              "15000"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "90 degrees is the middle: 1.5 ms. At 1 MHz one tick is 1 us, so CCR = 1500 (with ARR = 19999 for the 20 ms period).",
+            "es": "90 grados es el punto medio: 1.5 ms. A 1 MHz un tick es 1 us, así que CCR = 1500 (con ARR = 19999 para el periodo de 20 ms)."
+          }
+        },
+        {
+          "question": {
+            "en": "A 10-bit ADC with VREF = 5.0 V returns 512. What is the input voltage, approximately?",
+            "es": "Un ADC de 10 bits con VREF = 5.0 V devuelve 512. ¿Cuál es aproximadamente el voltaje de entrada?"
+          },
+          "options": {
+            "en": [
+              "0.5 V",
+              "1.0 V",
+              "2.5 V",
+              "5.0 V"
+            ],
+            "es": [
+              "0.5 V",
+              "1.0 V",
+              "2.5 V",
+              "5.0 V"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A 10-bit ADC spans 0..1023, so 512 is about half of VREF: 512 x 5.0 / 1023 = 2.50 V.",
+            "es": "Un ADC de 10 bits abarca 0..1023, así que 512 es aproximadamente la mitad de VREF: 512 x 5.0 / 1023 = 2.50 V."
+          }
+        }
+      ]
+    },
+    "emb-comms": {
+      "minutes": 120,
+      "prerequisites": [
+        "emb-io"
+      ],
+      "whyItMatters": {
+        "en": "A microcontroller alone rarely does anything useful: it reads a temperature sensor over I2C, writes to a display or SD card over SPI, and reports to a PC or a radio module over a UART. Every one of these links has timing rules, and every one can fail: a wrong baud rate gives garbage, a missing pull-up freezes an I2C bus, the wrong SPI mode shifts every byte by one bit, and noise flips bits in transit. This module shows what really travels on the wires, how to receive bytes without losing them, how to build a message format that survives corruption, and how to structure driver code so it can be tested without the hardware.",
+        "es": "Un microcontrolador solo rara vez hace algo útil: lee un sensor de temperatura por I2C, escribe en una pantalla o una tarjeta SD por SPI y le reporta a una PC o a un módulo de radio por una UART. Cada uno de estos enlaces tiene reglas de tiempo y cada uno puede fallar: una tasa de baudios equivocada da basura, una pull-up que falta congela un bus I2C, el modo SPI equivocado desplaza cada byte un bit y el ruido invierte bits en el camino. Este módulo muestra qué viaja realmente por los cables, cómo recibir bytes sin perderlos, cómo construir un formato de mensaje que sobreviva a la corrupción y cómo estructurar el código de los controladores para poder probarlo sin el hardware."
+      },
+      "objectives": {
+        "en": [
+          "Compute a UART baud-rate divisor and its error, describe the frame on the wire, and buffer received bytes with an interrupt-safe ring buffer.",
+          "Follow an I2C transaction bit by bit: START, address and R/W, ACK and NACK, repeated START and STOP.",
+          "Explain SPI's full-duplex shift-register exchange and the four clock modes, and recognise the symptoms of a mode mismatch.",
+          "Design a framed binary protocol with a sync byte, length and CRC-8, and parse it robustly one byte at a time.",
+          "Layer firmware into application, device driver and bus interface so the same driver runs on hardware and against a fake."
+        ],
+        "es": [
+          "Calcular el divisor de la tasa de baudios de una UART y su error, describir la trama en el cable y guardar los bytes recibidos en un búfer circular seguro frente a interrupciones.",
+          "Seguir una transacción I2C bit a bit: START, dirección y R/W, ACK y NACK, START repetido y STOP.",
+          "Explicar el intercambio full duplex de registros de desplazamiento de SPI y sus cuatro modos de reloj, y reconocer los síntomas de un modo que no coincide.",
+          "Diseñar un protocolo binario con tramas que tenga byte de sincronía, longitud y CRC-8, y analizarlo de forma robusta byte por byte.",
+          "Organizar el firmware en capas de aplicación, controlador de dispositivo e interfaz de bus para que el mismo controlador funcione en el hardware y con un doble de prueba."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Interrupts, volatile data and state machines (module 2)",
+          "Bit manipulation and binary data (module 1)"
+        ],
+        "es": [
+          "Interrupciones, datos volatile y máquinas de estados (módulo 2)",
+          "Manipulación de bits y datos binarios (módulo 1)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "UART has no clock wire: both ends must agree on the baud rate within about 2%, and each byte is framed by a start bit and a stop bit, sent LSB first.",
+          "An RX interrupt that writes into a power-of-two ring buffer, read by the main loop, is the standard way to never lose incoming bytes.",
+          "I2C is two open-drain wires with pull-ups; every byte is followed by an ACK from the receiver, and a NACK after the address means nobody answered.",
+          "SPI swaps bytes between master and slave on every transfer; to read, you must send something, and CPOL/CPHA must match the device.",
+          "Robust protocols frame messages (sync, length, CRC), parse with a non-blocking state machine and resynchronise after any error."
+        ],
+        "es": [
+          "La UART no tiene cable de reloj: ambos extremos deben coincidir en la tasa de baudios con un margen de un 2%, y cada byte va entre un bit de inicio y uno de parada, enviado desde el bit menos significativo.",
+          "Una interrupción de recepción que escribe en un búfer circular de tamaño potencia de dos, leído por el ciclo principal, es la forma estándar de no perder nunca bytes entrantes.",
+          "I2C son dos cables de drenador abierto con pull-ups; cada byte va seguido de un ACK del receptor, y un NACK después de la dirección significa que nadie respondió.",
+          "SPI intercambia bytes entre maestro y esclavo en cada transferencia; para leer tienes que enviar algo, y CPOL/CPHA deben coincidir con el dispositivo.",
+          "Los protocolos robustos arman tramas (sincronía, longitud, CRC), las analizan con una máquina de estados que no bloquea y se resincronizan después de cualquier error."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Mixing up 7-bit and 8-bit I2C addresses: the TMP102 is 0x48, but on the wire the first byte is 0x90 or 0x91, and some APIs want one form, some the other.",
+          "Trusting a length field from the wire and copying that many bytes into a fixed buffer.",
+          "Swapping TX and RX, or forgetting a common ground between two boards, and blaming the baud rate.",
+          "Calling a vendor HAL function directly from application code everywhere, so nothing can be tested or ported without the hardware."
+        ],
+        "es": [
+          "Confundir direcciones I2C de 7 y de 8 bits: el TMP102 es 0x48, pero en el cable el primer byte es 0x90 o 0x91, y algunas API quieren una forma y otras la otra.",
+          "Confiar en un campo de longitud que llega por el cable y copiar esa cantidad de bytes en un búfer de tamaño fijo.",
+          "Intercambiar TX y RX, u olvidar una tierra común entre dos placas, y culpar a la tasa de baudios.",
+          "Llamar directamente a funciones del HAL del fabricante desde todo el código de la aplicación, de modo que nada se puede probar ni portar sin el hardware."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write out the 8N1 frame for the bytes `H` and `i`, and work out how long \"Hi\\r\\n\" takes at 9600 and at 115200 baud.",
+          "Make the ring buffer report its high-water mark (the maximum count ever reached) and use it to choose a buffer size for a 115200-baud stream read every 5 ms.",
+          "Add a `READ_REG <reg>` command to the sensor node that returns any TMP102 register, and a host-side function that builds frames with the right CRC.",
+          "Challenge: implement a CRC-8 lookup table (256 entries generated at start-up) and check that it gives the same results as the bitwise version for every byte of a test message."
+        ],
+        "es": [
+          "Calentamiento: escribe la trama 8N1 de los bytes `H` e `i`, y calcula cuánto tarda \"Hi\\r\\n\" a 9600 y a 115200 baudios.",
+          "Haz que el búfer circular reporte su nivel máximo (la mayor cantidad alcanzada) y úsalo para elegir el tamaño del búfer para un flujo a 115200 baudios que se lee cada 5 ms.",
+          "Agrega al nodo sensor un comando `READ_REG <reg>` que devuelva cualquier registro del TMP102, y una función del lado del host que arme tramas con el CRC correcto.",
+          "Reto: implementa una tabla de consulta para CRC-8 (256 entradas generadas al arrancar) y comprueba que da los mismos resultados que la versión bit a bit para cada byte de un mensaje de prueba."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a 16 MHz AVR talk reliably at 9600 baud but produce occasional garbage at 115200, and what are two ways to fix it?",
+          "Your I2C read always returns NACK right after the address byte. List three likely causes.",
+          "Why does the parser go back to waiting for the sync byte after a bad CRC instead of trying to use the bytes it already has?"
+        ],
+        "es": [
+          "¿Por qué un AVR a 16 MHz se comunica de forma confiable a 9600 baudios pero produce basura de vez en cuando a 115200, y cuáles son dos formas de arreglarlo?",
+          "Tu lectura I2C siempre devuelve NACK justo después del byte de dirección. Enumera tres causas probables.",
+          "¿Por qué el analizador vuelve a esperar el byte de sincronía después de un CRC incorrecto en lugar de intentar usar los bytes que ya tiene?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "UART Serial and Ring Buffers",
+            "es": "UART serie y búferes circulares"
+          },
+          "definition": {
+            "en": "A UART sends bytes asynchronously over one wire per direction: idle high, a start bit, data bits LSB first, optional parity and a stop bit, at a baud rate both ends agree on. Received bytes are usually pushed into a ring buffer by the RX interrupt and drained by the main loop.",
+            "es": "Una UART envía bytes de forma asíncrona por un cable en cada dirección: reposo en alto, un bit de inicio, los bits de datos empezando por el menos significativo, paridad opcional y un bit de parada, a una tasa de baudios acordada por ambos extremos. Normalmente la interrupción de recepción mete los bytes en un búfer circular y el ciclo principal los vacía."
+          }
+        },
+        {
+          "term": {
+            "en": "I2C: Addresses, Start/Stop and ACK",
+            "es": "I2C: direcciones, start/stop y ACK"
+          },
+          "definition": {
+            "en": "A two-wire bus (SDA data, SCL clock) with open-drain outputs and pull-up resistors. A transaction starts with START, sends a 7-bit address plus a read/write bit, gets an ACK from the addressed device after every byte and ends with STOP.",
+            "es": "Un bus de dos cables (SDA datos, SCL reloj) con salidas de drenador abierto y resistencias pull-up. Una transacción empieza con START, envía una dirección de 7 bits más un bit de lectura o escritura, recibe un ACK del dispositivo direccionado después de cada byte y termina con STOP."
+          }
+        },
+        {
+          "term": {
+            "en": "SPI: Clock Modes and Full Duplex",
+            "es": "SPI: modos de reloj y full duplex"
+          },
+          "definition": {
+            "en": "A fast synchronous bus with a clock (SCK), two data lines (MOSI, MISO) and a chip-select per device. Master and slave shift registers form a ring, so every transfer exchanges a byte in each direction. CPOL and CPHA select which clock edge samples data.",
+            "es": "Un bus síncrono rápido con un reloj (SCK), dos líneas de datos (MOSI, MISO) y una selección de chip por dispositivo. Los registros de desplazamiento del maestro y del esclavo forman un anillo, así que cada transferencia intercambia un byte en cada dirección. CPOL y CPHA eligen qué flanco del reloj muestrea los datos."
+          }
+        },
+        {
+          "term": {
+            "en": "Parsing Protocols and CRC-8",
+            "es": "Análisis de protocolos y CRC-8"
+          },
+          "definition": {
+            "en": "Framing messages on a byte stream with a sync byte, a length and a checksum, and decoding them with a non-blocking state machine. A CRC-8 is a polynomial checksum that detects all single-bit errors and short bursts that simple sums miss.",
+            "es": "Delimitar mensajes en un flujo de bytes con un byte de sincronía, una longitud y una suma de verificación, y decodificarlos con una máquina de estados que no bloquea. Un CRC-8 es una suma de verificación polinomial que detecta todos los errores de un bit y las ráfagas cortas que las sumas simples no ven."
+          }
+        },
+        {
+          "term": {
+            "en": "Drivers and Hardware Abstraction Layers",
+            "es": "Controladores y capas de abstracción de hardware"
+          },
+          "definition": {
+            "en": "Layering firmware so the application calls device drivers, drivers call a small bus interface, and only the lowest layer touches registers. A HAL (vendor or your own) lets the same driver run on different chips and against fakes in unit tests.",
+            "es": "Organizar el firmware en capas para que la aplicación llame a los controladores de dispositivo, los controladores llamen a una interfaz de bus pequeña y solo la capa más baja toque registros. Un HAL (del fabricante o propio) permite que el mismo controlador funcione en distintos chips y con dobles en pruebas unitarias."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "SparkFun: Serial Communication",
+            "es": "SparkFun: comunicación serie"
+          },
+          "url": "https://learn.sparkfun.com/tutorials/serial-communication/all"
+        },
+        {
+          "label": {
+            "en": "SparkFun: I2C",
+            "es": "SparkFun: I2C"
+          },
+          "url": "https://learn.sparkfun.com/tutorials/i2c/all"
+        },
+        {
+          "label": {
+            "en": "SparkFun: Serial Peripheral Interface (SPI)",
+            "es": "SparkFun: Serial Peripheral Interface (SPI)"
+          },
+          "url": "https://learn.sparkfun.com/tutorials/serial-peripheral-interface-spi/all"
+        },
+        {
+          "label": {
+            "en": "NXP UM10204: I2C-bus specification and user manual",
+            "es": "NXP UM10204: especificación y manual de usuario del bus I2C"
+          },
+          "url": "https://www.nxp.com/docs/en/user-guide/UM10204.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "At 9600 baud with 8N1 framing, about how many bytes per second can a UART send?",
+            "es": "A 9600 baudios con formato 8N1, ¿cuántos bytes por segundo puede enviar aproximadamente una UART?"
+          },
+          "options": {
+            "en": [
+              "1200",
+              "960",
+              "9600",
+              "800"
+            ],
+            "es": [
+              "1200",
+              "960",
+              "9600",
+              "800"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "8N1 sends 10 bits per byte (start, 8 data, stop), so 9600 / 10 = 960 bytes per second.",
+            "es": "8N1 envía 10 bits por byte (inicio, 8 de datos, parada), así que 9600 / 10 = 960 bytes por segundo."
+          }
+        },
+        {
+          "question": {
+            "en": "A ring buffer of size 8 uses free-running 8-bit `head` and `tail` counters. When is it full?",
+            "es": "Un búfer circular de tamaño 8 usa contadores `head` y `tail` de 8 bits que avanzan libremente. ¿Cuándo está lleno?"
+          },
+          "options": {
+            "en": [
+              "When head == tail",
+              "When (uint8_t)(head - tail) == 8",
+              "When head == 7",
+              "When tail > head"
+            ],
+            "es": [
+              "Cuando head == tail",
+              "Cuando (uint8_t)(head - tail) == 8",
+              "Cuando head == 7",
+              "Cuando tail > head"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The difference of the counters (mod 256) is the number of stored bytes, even after they wrap; head == tail means empty. The index into the array is counter & 7.",
+            "es": "La diferencia de los contadores (módulo 256) es la cantidad de bytes guardados, incluso cuando dan la vuelta; head == tail significa vacío. El índice en el arreglo es contador & 7."
+          }
+        },
+        {
+          "question": {
+            "en": "On I2C, what is the first byte the master sends to read from a device at 7-bit address 0x48?",
+            "es": "En I2C, ¿cuál es el primer byte que envía el maestro para leer de un dispositivo con dirección de 7 bits 0x48?"
+          },
+          "options": {
+            "en": [
+              "0x48",
+              "0x90",
+              "0x91",
+              "0x49"
+            ],
+            "es": [
+              "0x48",
+              "0x90",
+              "0x91",
+              "0x49"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The address is shifted left one bit and the R/W bit added: (0x48 << 1) | 1 = 0x91 for a read, 0x90 for a write.",
+            "es": "La dirección se desplaza un bit a la izquierda y se agrega el bit R/W: (0x48 << 1) | 1 = 0x91 para leer, 0x90 para escribir."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does I2C need pull-up resistors?",
+            "es": "¿Por qué I2C necesita resistencias pull-up?"
+          },
+          "options": {
+            "en": [
+              "To limit the clock speed",
+              "Because devices can only pull the lines low; the resistors return them high",
+              "To terminate reflections like Ethernet",
+              "To power the slave devices"
+            ],
+            "es": [
+              "Para limitar la velocidad del reloj",
+              "Porque los dispositivos solo pueden bajar las líneas; las resistencias las regresan a alto",
+              "Para terminar reflexiones como en Ethernet",
+              "Para alimentar a los dispositivos esclavos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Open-drain outputs let any device pull a line low without fighting another that drives it high, which is what makes ACKs and multiple masters possible. The pull-ups provide the high level.",
+            "es": "Las salidas de drenador abierto permiten que cualquier dispositivo baje una línea sin pelear con otro que la ponga en alto, y eso hace posibles los ACK y varios maestros. Las pull-ups dan el nivel alto."
+          }
+        },
+        {
+          "question": {
+            "en": "A master reads a byte from an SPI sensor. What must it do?",
+            "es": "Un maestro lee un byte de un sensor SPI. ¿Qué debe hacer?"
+          },
+          "options": {
+            "en": [
+              "Send a byte (often a dummy 0x00) so the clock shifts the answer in",
+              "Wait for the sensor to raise an ACK",
+              "Release the clock line and let the sensor drive it",
+              "Switch MOSI to an input"
+            ],
+            "es": [
+              "Enviar un byte (a menudo un 0x00 de relleno) para que el reloj desplace la respuesta hacia dentro",
+              "Esperar a que el sensor dé un ACK",
+              "Soltar la línea de reloj y dejar que el sensor la maneje",
+              "Cambiar MOSI a entrada"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "SPI is a ring of shift registers driven by the master's clock. Bits only move when the master clocks, and every clock moves one bit each way, so reading means writing a dummy byte.",
+            "es": "SPI es un anillo de registros de desplazamiento manejado por el reloj del maestro. Los bits solo se mueven cuando el maestro da pulsos de reloj, y cada pulso mueve un bit en cada dirección, así que leer implica escribir un byte de relleno."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a framed protocol include a CRC instead of relying on the sync byte alone?",
+            "es": "¿Por qué un protocolo con tramas incluye un CRC en lugar de depender solo del byte de sincronía?"
+          },
+          "options": {
+            "en": [
+              "The sync byte value can also appear inside data, and corrupted bytes look valid without a check",
+              "The CRC makes the frame shorter",
+              "The CRC encrypts the payload",
+              "The UART cannot send the sync byte reliably"
+            ],
+            "es": [
+              "El valor del byte de sincronía también puede aparecer dentro de los datos, y los bytes corruptos parecen válidos sin una verificación",
+              "El CRC hace más corta la trama",
+              "El CRC cifra la carga útil",
+              "La UART no puede enviar el byte de sincronía de forma confiable"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "0xAA can occur in a payload, so a receiver joining mid-stream may lock onto a false start, and bit errors change values silently. The CRC rejects both cases with very high probability.",
+            "es": "0xAA puede aparecer en una carga útil, así que un receptor que se une a mitad del flujo puede engancharse a un inicio falso, y los errores de bits cambian valores sin avisar. El CRC rechaza ambos casos con una probabilidad muy alta."
+          }
+        }
+      ]
+    },
+    "emb-systems": {
+      "minutes": 125,
+      "prerequisites": [
+        "emb-comms"
+      ],
+      "whyItMatters": {
+        "en": "Getting an LED to blink and a sensor to answer is the start. A shipped device must do several things at once without missing deadlines, run for years on a coin cell, survive brown-outs, cosmic-ray bit flips and its own bugs without anyone pressing reset, and be changed safely by the next engineer. That is the difference between a demo and a pacemaker, an airbag controller or a smart lock. This module covers the techniques the industry relies on: schedulers and RTOS tasks, timing analysis that proves deadlines are met, power budgets, watchdogs and defensive code, and test strategies that catch most bugs before firmware ever touches a board.",
+        "es": "Lograr que un LED parpadee y que un sensor responda es solo el comienzo. Un dispositivo que sale al mercado debe hacer varias cosas a la vez sin perder plazos, funcionar años con una pila de botón, sobrevivir a caídas de voltaje, a bits invertidos por radiación y a sus propios errores sin que nadie presione reset, y poder ser modificado con seguridad por el siguiente ingeniero. Esa es la diferencia entre una demostración y un marcapasos, el controlador de una bolsa de aire o una cerradura inteligente. Este módulo cubre las técnicas en las que confía la industria: planificadores y tareas de RTOS, análisis de tiempos que demuestra que se cumplen los plazos, presupuestos de energía, watchdogs y código defensivo, y estrategias de prueba que atrapan la mayoría de los errores antes de que el firmware toque una placa."
+      },
+      "objectives": {
+        "en": [
+          "Compare a super-loop, a cooperative scheduler and a preemptive RTOS, and write a drift-free cooperative scheduler on a 1 ms tick.",
+          "Check a periodic task set with utilisation, the rate-monotonic bound and exact response-time analysis.",
+          "Estimate average current and battery life from a duty cycle and choose sleep modes and wake-up intervals.",
+          "Use a watchdog correctly, read reset causes, and apply defensive coding: validated inputs, clamped outputs, safe defaults.",
+          "Structure firmware so logic is unit-tested on the host with fakes, and explain what hardware-in-the-loop testing adds."
+        ],
+        "es": [
+          "Comparar un super-loop, un planificador cooperativo y un RTOS expropiativo, y escribir un planificador cooperativo sin deriva sobre un tick de 1 ms.",
+          "Revisar un conjunto de tareas periódicas con la utilización, la cota monotónica por tasa y el análisis exacto del tiempo de respuesta.",
+          "Estimar la corriente promedio y la duración de la batería a partir de un ciclo de trabajo, y elegir modos de bajo consumo e intervalos de despertar.",
+          "Usar un watchdog correctamente, leer las causas de reinicio y aplicar programación defensiva: entradas validadas, salidas acotadas y valores seguros por defecto.",
+          "Estructurar el firmware para que la lógica se pruebe con pruebas unitarias en la computadora usando dobles, y explicar qué agregan las pruebas con hardware en el lazo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Timers, interrupts and shared data (module 2)",
+          "Drivers and abstraction layers (module 3)",
+          "Scheduling and processes (Operating Systems helps)"
+        ],
+        "es": [
+          "Temporizadores, interrupciones y datos compartidos (módulo 2)",
+          "Controladores y capas de abstracción (módulo 3)",
+          "Planificación y procesos (ayuda haber cursado Sistemas operativos)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A cooperative scheduler runs short, non-blocking tasks from a tick; schedule the next run as `next += period` so timing does not drift.",
+          "Real-time means provably on time: with WCETs C and periods T, check U = sum(C/T), then response-time analysis R = C + sum(ceil(R/Tj) Cj) <= T.",
+          "Average current, not peak, sets battery life: sleep as deeply and as long as possible, and wake briefly and rarely.",
+          "Kick the watchdog from the main loop only after every task has checked in; log the reset cause and fall back to a safe mode after repeated resets.",
+          "Keep hardware access behind thin interfaces so the logic can be unit-tested on a PC with fakes; use HIL tests for timing and electrical behaviour."
+        ],
+        "es": [
+          "Un planificador cooperativo ejecuta tareas cortas que no bloquean a partir de un tick; programa la siguiente ejecución como `next += period` para que el tiempo no se desvíe.",
+          "Tiempo real significa puntual de forma demostrable: con los WCET C y los periodos T, revisa U = suma(C/T) y luego el análisis de tiempo de respuesta R = C + suma(techo(R/Tj) Cj) <= T.",
+          "La corriente promedio, no la máxima, define la duración de la batería: duerme lo más profundo y lo más posible, y despierta poco tiempo y pocas veces.",
+          "Recarga el watchdog desde el ciclo principal solo después de que todas las tareas se reportaron; registra la causa de reinicio y pasa a un modo seguro tras reinicios repetidos.",
+          "Mantén el acceso al hardware detrás de interfaces delgadas para que la lógica se pruebe en una PC con dobles; usa pruebas HIL para los tiempos y el comportamiento eléctrico."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Scheduling with `next = now + period`, which accumulates every bit of lateness as drift.",
+          "Kicking the watchdog from a timer interrupt, which keeps firing while the main loop is stuck, so the watchdog never helps.",
+          "Estimating battery life from the active current only, or forgetting a peripheral or pull-up that leaks current during sleep.",
+          "Comparing tick counts with `if (now >= deadline)`, which breaks when the counter wraps; use `(int32_t)(now - deadline) >= 0` or unsigned differences."
+        ],
+        "es": [
+          "Planificar con `next = now + period`, que acumula cada retraso como deriva.",
+          "Recargar el watchdog desde una interrupción de temporizador, que sigue disparándose aunque el ciclo principal esté atorado, así que el watchdog nunca ayuda.",
+          "Estimar la duración de la batería solo con la corriente activa, u olvidar un periférico o una pull-up que fuga corriente durante el sueño.",
+          "Comparar cuentas de ticks con `if (now >= deadline)`, que falla cuando el contador da la vuelta; usa `(int32_t)(now - deadline) >= 0` o diferencias sin signo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: add a fourth task to the cooperative scheduler that runs every 70 ms and print how many times each task ran in 1 second.",
+          "Take three tasks with C = 1, 2, 4 ms and T = 5, 10, 20 ms. Compute U, compare with the RM bound, run response-time analysis and check the result with the simulator.",
+          "Measure (or look up) the run and sleep currents of a board you own and estimate its life on two AA cells when it wakes every 10 seconds.",
+          "Challenge: add a test to the door-alarm suite that fails if the alarm triggers at 29.999 s, then deliberately break the comparison with `>` and watch the suite catch it."
+        ],
+        "es": [
+          "Calentamiento: agrega al planificador cooperativo una cuarta tarea que se ejecute cada 70 ms e imprime cuántas veces se ejecutó cada tarea en 1 segundo.",
+          "Toma tres tareas con C = 1, 2, 4 ms y T = 5, 10, 20 ms. Calcula U, compárala con la cota RM, haz el análisis de tiempo de respuesta y comprueba el resultado con el simulador.",
+          "Mide (o busca) las corrientes en ejecución y en sueño de una placa que tengas y estima cuánto dura con dos pilas AA si despierta cada 10 segundos.",
+          "Reto: agrega a las pruebas de la alarma de puerta una que falle si la alarma se activa a los 29.999 s, luego rompe a propósito la comparación con `>` y mira cómo las pruebas lo detectan."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Two tasks have C = 2 ms, T = 5 ms and C = 5 ms, T = 10 ms. U = 0.9 is above the RM bound of 0.828. Is the set schedulable under rate-monotonic priorities?",
+          "A sensor wakes every 60 s and is active for 27 ms at about 4 mA, and sleeps at 1.2 uA. Which part dominates the average current?",
+          "Why should a watchdog be kicked from the main loop rather than from a 1 ms timer interrupt?"
+        ],
+        "es": [
+          "Dos tareas tienen C = 2 ms, T = 5 ms y C = 5 ms, T = 10 ms. U = 0.9 supera la cota RM de 0.828. ¿El conjunto es planificable con prioridades monotónicas por tasa?",
+          "Un sensor despierta cada 60 s y está activo 27 ms a unos 4 mA, y duerme a 1.2 uA. ¿Qué parte domina la corriente promedio?",
+          "¿Por qué hay que recargar un watchdog desde el ciclo principal y no desde una interrupción de temporizador de 1 ms?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Super-Loop vs RTOS",
+            "es": "Super-loop frente a RTOS"
+          },
+          "definition": {
+            "en": "A super-loop calls every job in order forever. A cooperative scheduler runs short, non-blocking tasks when their period comes due on a timer tick. A real-time operating system (FreeRTOS, Zephyr) gives each task its own stack and lets higher-priority tasks preempt lower ones and block on delays, queues and semaphores.",
+            "es": "Un super-loop llama a cada trabajo en orden para siempre. Un planificador cooperativo ejecuta tareas cortas que no bloquean cuando vence su periodo en un tick del temporizador. Un sistema operativo de tiempo real (FreeRTOS, Zephyr) le da a cada tarea su propia pila, permite que las tareas de mayor prioridad interrumpan a las de menor prioridad y que se bloqueen en esperas, colas y semáforos."
+          }
+        },
+        {
+          "term": {
+            "en": "Deadlines and Timing Analysis",
+            "es": "Plazos y análisis de tiempos"
+          },
+          "definition": {
+            "en": "Proving each task finishes before its deadline. With worst-case execution time C and period T, utilisation is sum(C/T); rate-monotonic priority gives shorter periods higher priority; response-time analysis computes each task's worst response including preemption.",
+            "es": "Demostrar que cada tarea termina antes de su plazo. Con el tiempo de ejecución en el peor caso C y el periodo T, la utilización es suma(C/T); la prioridad monotónica por tasa da más prioridad a los periodos más cortos; el análisis del tiempo de respuesta calcula la peor respuesta de cada tarea incluyendo las interrupciones de otras."
+          }
+        },
+        {
+          "term": {
+            "en": "Power Management and Sleep Modes",
+            "es": "Gestión de energía y modos de bajo consumo"
+          },
+          "definition": {
+            "en": "Lowering average current by stopping the CPU and clocks whenever there is no work: sleep, stop and standby modes trade wake-up time and retained state for lower current. Battery life is capacity divided by the time-weighted average current.",
+            "es": "Reducir la corriente promedio deteniendo la CPU y los relojes cuando no hay trabajo: los modos sleep, stop y standby cambian tiempo de despertar y estado conservado por menor corriente. La duración de la batería es la capacidad dividida entre la corriente promedio ponderada por el tiempo."
+          }
+        },
+        {
+          "term": {
+            "en": "Watchdogs and Defensive Code",
+            "es": "Watchdogs y código defensivo"
+          },
+          "definition": {
+            "en": "A watchdog timer resets the MCU unless software reloads it in time, recovering from hangs; a brown-out detector resets it cleanly on low voltage. Defensive code validates inputs, clamps outputs, checks return values and follows coding rules such as MISRA C to avoid undefined behaviour.",
+            "es": "Un temporizador watchdog reinicia el MCU a menos que el software lo recargue a tiempo, y así recupera el sistema de los cuelgues; un detector de caída de voltaje lo reinicia limpiamente cuando el voltaje es bajo. El código defensivo valida entradas, acota salidas, revisa valores de retorno y sigue reglas como MISRA C para evitar el comportamiento indefinido."
+          }
+        },
+        {
+          "term": {
+            "en": "Testing Embedded Code",
+            "es": "Pruebas de código embebido"
+          },
+          "definition": {
+            "en": "Separating logic from hardware access so most code is unit-tested on the host with fakes for clocks, pins and buses, then running the real firmware on the real board in hardware-in-the-loop tests where a rig drives inputs and checks outputs.",
+            "es": "Separar la lógica del acceso al hardware para que la mayor parte del código se pruebe con pruebas unitarias en la computadora usando dobles de relojes, pines y buses, y luego ejecutar el firmware real en la placa real con pruebas de hardware en el lazo, donde un banco de pruebas maneja las entradas y revisa las salidas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "FreeRTOS: Task scheduling",
+            "es": "FreeRTOS: planificación de tareas"
+          },
+          "url": "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/01-Tasks-and-co-routines/04-Task-scheduling"
+        },
+        {
+          "label": {
+            "en": "Memfault Interrupt: Firmware watchdog best practices",
+            "es": "Memfault Interrupt: buenas prácticas con el watchdog en firmware"
+          },
+          "url": "https://interrupt.memfault.com/blog/firmware-watchdog-best-practices"
+        },
+        {
+          "label": {
+            "en": "Memfault Interrupt: Unit testing basics for embedded software",
+            "es": "Memfault Interrupt: fundamentos de pruebas unitarias para software embebido"
+          },
+          "url": "https://interrupt.memfault.com/blog/unit-testing-basics"
+        },
+        {
+          "label": {
+            "en": "Barr Group Embedded C Coding Standard",
+            "es": "Estándar de codificación de C embebido de Barr Group"
+          },
+          "url": "https://barrgroup.com/embedded-systems/books/embedded-c-coding-standard"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A super-loop blinks an LED with `delay(500)` and also polls a button. What is the main problem?",
+            "es": "Un super-loop hace parpadear un LED con `delay(500)` y también consulta un botón. ¿Cuál es el problema principal?"
+          },
+          "options": {
+            "en": [
+              "The LED blinks at the wrong rate",
+              "Button presses shorter than the delay can be missed entirely",
+              "It uses too much flash",
+              "It cannot be compiled without an RTOS"
+            ],
+            "es": [
+              "El LED parpadea a la velocidad equivocada",
+              "Las pulsaciones más cortas que la espera se pueden perder por completo",
+              "Usa demasiada flash",
+              "No se puede compilar sin un RTOS"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "During `delay()` the CPU does nothing else, so any event that starts and ends inside the delay is never seen. Non-blocking tasks on a scheduler (or interrupts) fix it.",
+            "es": "Durante `delay()` la CPU no hace nada más, así que cualquier evento que empiece y termine dentro de la espera nunca se ve. Las tareas que no bloquean en un planificador (o las interrupciones) lo resuelven."
+          }
+        },
+        {
+          "question": {
+            "en": "Three tasks have C/T = 1/4, 2/8 and 3/16. What is the utilisation?",
+            "es": "Tres tareas tienen C/T = 1/4, 2/8 y 3/16. ¿Cuál es la utilización?"
+          },
+          "options": {
+            "en": [
+              "0.5",
+              "0.6875",
+              "0.75",
+              "1.0"
+            ],
+            "es": [
+              "0.5",
+              "0.6875",
+              "0.75",
+              "1.0"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "0.25 + 0.25 + 0.1875 = 0.6875, below the 3-task rate-monotonic bound of about 0.78, so the set is schedulable.",
+            "es": "0.25 + 0.25 + 0.1875 = 0.6875, por debajo de la cota monotónica por tasa para 3 tareas de aproximadamente 0.78, así que el conjunto es planificable."
+          }
+        },
+        {
+          "question": {
+            "en": "Under rate-monotonic scheduling, which task gets the highest priority?",
+            "es": "Con planificación monotónica por tasa, ¿qué tarea recibe la prioridad más alta?"
+          },
+          "options": {
+            "en": [
+              "The one with the longest execution time",
+              "The one with the shortest period",
+              "The one created first",
+              "The one with the most important function"
+            ],
+            "es": [
+              "La de mayor tiempo de ejecución",
+              "La de periodo más corto",
+              "La que se creó primero",
+              "La de función más importante"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "RM assigns priorities by rate: the most frequent task is the most urgent. It is optimal among fixed-priority schemes when deadlines equal periods.",
+            "es": "RM asigna prioridades por tasa: la tarea más frecuente es la más urgente. Es óptima entre los esquemas de prioridad fija cuando los plazos son iguales a los periodos."
+          }
+        },
+        {
+          "question": {
+            "en": "A device draws 3 mA for 10 ms every second and 5 uA the rest of the time. What is the average current, approximately?",
+            "es": "Un dispositivo consume 3 mA durante 10 ms cada segundo y 5 uA el resto del tiempo. ¿Cuál es aproximadamente la corriente promedio?"
+          },
+          "options": {
+            "en": [
+              "5 uA",
+              "35 uA",
+              "300 uA",
+              "3 mA"
+            ],
+            "es": [
+              "5 uA",
+              "35 uA",
+              "300 uA",
+              "3 mA"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "3000 uA x 0.01 + 5 uA x 0.99 = 30 + 4.95, about 35 uA. The short active burst dominates.",
+            "es": "3000 uA x 0.01 + 5 uA x 0.99 = 30 + 4.95, unos 35 uA. La ráfaga activa corta domina."
+          }
+        },
+        {
+          "question": {
+            "en": "After a reset, firmware reads the reset-cause register and finds the watchdog flag set for the third time in a row. What is a sensible reaction?",
+            "es": "Después de un reinicio, el firmware lee el registro de causa de reinicio y encuentra la bandera del watchdog por tercera vez seguida. ¿Qué reacción es razonable?"
+          },
+          "options": {
+            "en": [
+              "Disable the watchdog so it stops resetting",
+              "Log it and start in a reduced safe mode",
+              "Ignore it, resets are normal",
+              "Erase the flash"
+            ],
+            "es": [
+              "Desactivar el watchdog para que deje de reiniciar",
+              "Registrarlo y arrancar en un modo seguro reducido",
+              "Ignorarlo, los reinicios son normales",
+              "Borrar la flash"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Repeated watchdog resets mean something keeps hanging. Recording it (in RAM that survives reset or in flash) and running a minimal safe configuration keeps the device useful and debuggable.",
+            "es": "Los reinicios repetidos por watchdog significan que algo se sigue colgando. Registrarlo (en RAM que sobrevive al reinicio o en flash) y ejecutar una configuración mínima y segura mantiene el dispositivo útil y depurable."
+          }
+        },
+        {
+          "question": {
+            "en": "Why replace hardware access with fakes in unit tests?",
+            "es": "¿Por qué reemplazar el acceso al hardware con dobles en las pruebas unitarias?"
+          },
+          "options": {
+            "en": [
+              "To control time and inputs and reproduce rare cases quickly on a PC",
+              "Because fakes run the real timing exactly",
+              "To avoid writing tests for the logic",
+              "Because compilers cannot build firmware for PCs"
+            ],
+            "es": [
+              "Para controlar el tiempo y las entradas y reproducir casos raros rápidamente en una PC",
+              "Porque los dobles reproducen exactamente los tiempos reales",
+              "Para no tener que probar la lógica",
+              "Porque los compiladores no pueden generar firmware para PC"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A fake clock can jump 49 days to test counter wrap-around in microseconds. What fakes cannot show (real timing, noise, peripheral quirks) is covered by hardware-in-the-loop tests.",
+            "es": "Un reloj falso puede saltar 49 días para probar el desbordamiento del contador en microsegundos. Lo que los dobles no pueden mostrar (tiempos reales, ruido, peculiaridades de los periféricos) se cubre con pruebas de hardware en el lazo."
           }
         }
       ]

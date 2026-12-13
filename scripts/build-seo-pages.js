@@ -72,7 +72,8 @@ const CATEGORY_ROUTE_MAP = {
     'cloud-computing': '/cloud-computing',
     'computer-graphics': '/computer-graphics',
     'mobile-dev': '/mobile-dev',
-    'game-dev': '/game-dev'
+    'game-dev': '/game-dev',
+    'embedded-systems': '/embedded-systems'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -116,7 +117,8 @@ const CATEGORY_LABEL_MAP = {
     'cloud-computing': 'Cloud Computing',
     'computer-graphics': 'Computer Graphics',
     'mobile-dev': 'Mobile App Development',
-    'game-dev': 'Game Development'
+    'game-dev': 'Game Development',
+    'embedded-systems': 'Embedded Systems'
 };
 
 const ROUTE_PAGES = [
@@ -508,6 +510,15 @@ const ROUTE_PAGES = [
         moduleCategory: 'game-dev'
     },
     {
+        route: '/embedded-systems',
+        filename: 'embedded-systems.html',
+        title: 'Embedded Systems | CS Course Atlas',
+        description: 'Learn embedded systems programming in C on simulated microcontrollers, with real Arduino, AVR and STM32 HAL and CMSIS code alongside: microcontrollers versus CPUs, memory maps and memory-mapped registers with volatile, bit manipulation and register bit fields, GPIO inputs and outputs with pull-ups, cross-compiling, linker scripts, the vector table and startup code, timers and prescaler math, interrupts, ISR priorities, latency and critical sections, button debouncing state machines, PWM for LEDs and servos, ADC scaling and filters, UART baud rates and ring buffers, I2C start, stop and ACK, SPI clock modes, framed protocols with CRC-8, device drivers and hardware abstraction layers, cooperative schedulers and RTOS tasks, rate-monotonic scheduling and response-time analysis, sleep modes and battery-life estimates, watchdog timers, brown-out detection and defensive coding, and unit testing firmware with fakes and hardware-in-the-loop.',
+        heading: 'Embedded Systems',
+        lead: 'Program microcontrollers in C: registers and GPIO, timers and interrupts, serial protocols, and reliable real-time firmware.',
+        moduleCategory: 'embedded-systems'
+    },
+    {
         route: '/flashcards',
         filename: 'flashcards.html',
         title: 'Flashcards | CS Course Atlas',
@@ -772,7 +783,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic'], ['oop-design', 'oop-design.html', 'OOD'], ['programming-languages', 'programming-languages.html', 'Programming Languages'], ['systems-programming', 'systems-programming.html', 'Systems Programming'], ['hci', 'hci.html', 'Human-Computer Interaction'], ['ethics', 'ethics.html', 'Ethics & Society'], ['numerical-computing', 'numerical-computing.html', 'Numerical Computing'], ['cloud-computing', 'cloud-computing.html', 'Cloud Computing'], ['computer-graphics', 'computer-graphics.html', 'Computer Graphics'], ['mobile-dev', 'mobile-dev.html', 'Mobile App Development'], ['game-dev', 'game-dev.html', 'Game Development']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic'], ['oop-design', 'oop-design.html', 'OOD'], ['programming-languages', 'programming-languages.html', 'Programming Languages'], ['systems-programming', 'systems-programming.html', 'Systems Programming'], ['hci', 'hci.html', 'Human-Computer Interaction'], ['ethics', 'ethics.html', 'Ethics & Society'], ['numerical-computing', 'numerical-computing.html', 'Numerical Computing'], ['cloud-computing', 'cloud-computing.html', 'Cloud Computing'], ['computer-graphics', 'computer-graphics.html', 'Computer Graphics'], ['mobile-dev', 'mobile-dev.html', 'Mobile App Development'], ['game-dev', 'game-dev.html', 'Game Development'], ['embedded-systems', 'embedded-systems.html', 'Embedded Systems']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');
