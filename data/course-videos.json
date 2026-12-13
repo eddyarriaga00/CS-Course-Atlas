@@ -280,6 +280,12 @@
    "type": "video",
    "title": "Lecture 1: Introduction to Cryptography by Christof Paar",
    "channel": "Introduction to Cryptography by Christof Paar"
+  },
+  "deep-learning": {
+   "id": "PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ",
+   "type": "playlist",
+   "title": "Neural Networks: Zero to Hero",
+   "channel": "Andrej Karpathy"
   }
  },
  "modules": {
@@ -8542,6 +8548,166 @@
      "type": "video",
      "title": "Post Quantum Cryptography - Computerphile",
      "channel": "Computerphile"
+    }
+   }
+  },
+  "dl-foundations": {
+   "series": {
+    "id": "PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+    "type": "playlist",
+    "title": "Neural networks",
+    "channel": "3Blue1Brown"
+   },
+   "topics": {
+    "From Neurons to MLPs": {
+     "id": "CqOfi41LfDw",
+     "type": "video",
+     "title": "The Essential Main Ideas of Neural Networks",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Loss Functions": {
+     "id": "6ArSys5qHAU",
+     "type": "video",
+     "title": "Neural Networks Part 6: Cross Entropy",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Backpropagation and Computational Graphs": {
+     "id": "tIeHLnjs5U8",
+     "type": "video",
+     "title": "Backpropagation calculus | Deep Learning Chapter 4",
+     "channel": "3Blue1Brown"
+    },
+    "Building an Autograd Engine": {
+     "id": "VMj-3S1tku0",
+     "type": "video",
+     "title": "The spelled-out intro to neural networks and backpropagation: building micrograd",
+     "channel": "Andrej Karpathy"
+    },
+    "Training an MLP End to End": {
+     "id": "TCH_1BHY58I",
+     "type": "video",
+     "title": "Building makemore Part 2: MLP",
+     "channel": "Andrej Karpathy"
+    }
+   }
+  },
+  "dl-training": {
+   "series": {
+    "id": "PLkDaE6sCZn6Hn0vK8co82zjQtt3T2Nkqc",
+    "type": "playlist",
+    "title": "Improving Deep Neural Networks: Hyperparameter Tuning, Regularization and Optimization (Course 2 of the Deep Learning Specialization)",
+    "channel": "DeepLearningAI"
+   },
+   "topics": {
+    "Gradient Descent Variants": {
+     "id": "JXQT_vxqwIs",
+     "type": "video",
+     "title": "Adam Optimization Algorithm (C2W2L08)",
+     "channel": "DeepLearningAI"
+    },
+    "Initialisation and Vanishing Gradients": {
+     "id": "qhXZsFVxGKo",
+     "type": "video",
+     "title": "Vanishing/Exploding Gradients (C2W1L10)",
+     "channel": "DeepLearningAI"
+    },
+    "Regularisation": {
+     "id": "D8PJAL-MZv8",
+     "type": "video",
+     "title": "Dropout Regularization (C2W1L06)",
+     "channel": "DeepLearningAI"
+    },
+    "Batch and Layer Normalisation": {
+     "id": "P6sfmUTpUmc",
+     "type": "video",
+     "title": "Building makemore Part 3: Activations & Gradients, BatchNorm",
+     "channel": "Andrej Karpathy"
+    },
+    "Debugging Training": {
+     "id": "f1JRFu7X-c8",
+     "type": "video",
+     "title": "Lecture 7: Troubleshooting Deep Neural Networks (Full Stack Deep Learning - Spring 2021)",
+     "channel": "The Full Stack"
+    }
+   }
+  },
+  "dl-architectures": {
+   "series": {
+    "id": "PL3FW7Lu3i5JvHM8ljYj-zLfQRF3EO8sYv",
+    "type": "playlist",
+    "title": "Lecture Collection | Convolutional Neural Networks for Visual Recognition (Spring 2017)",
+    "channel": "Stanford University School of Engineering"
+   },
+   "topics": {
+    "Convolutions and Feature Maps": {
+     "id": "KuXjwB4LzSA",
+     "type": "video",
+     "title": "But what is a convolution?",
+     "channel": "3Blue1Brown"
+    },
+    "Pooling and CNN Architectures": {
+     "id": "DAOcjicFr1Y",
+     "type": "video",
+     "title": "Lecture 9 | CNN Architectures",
+     "channel": "Stanford University School of Engineering"
+    },
+    "Recurrent Networks and BPTT": {
+     "id": "AsNTP8Kwu80",
+     "type": "video",
+     "title": "Recurrent Neural Networks (RNNs), Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "LSTMs and GRUs": {
+     "id": "YCzL96nL7j0",
+     "type": "video",
+     "title": "Long Short-Term Memory (LSTM), Clearly Explained",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Embeddings and Representation Learning": {
+     "id": "viZrOnJclY0",
+     "type": "video",
+     "title": "Word Embedding and Word2Vec, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    }
+   }
+  },
+  "dl-transformers": {
+   "series": {
+    "id": "PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI",
+    "type": "playlist",
+    "title": "MIT 6.S191: Introduction to Deep Learning",
+    "channel": "Alexander Amini"
+   },
+   "topics": {
+    "The Attention Mechanism": {
+     "id": "eMlx5fFNoYc",
+     "type": "video",
+     "title": "Attention in transformers, step-by-step | Deep Learning Chapter 6",
+     "channel": "3Blue1Brown"
+    },
+    "Self-Attention and Multi-Head Attention": {
+     "id": "zxQyTK8quyY",
+     "type": "video",
+     "title": "Transformer Neural Networks, ChatGPT's foundation, Clearly Explained!!!",
+     "channel": "StatQuest with Josh Starmer"
+    },
+    "Positional Encoding and the Transformer Block": {
+     "id": "wjZofJX0v4M",
+     "type": "video",
+     "title": "Transformers, the tech behind LLMs | Deep Learning Chapter 5",
+     "channel": "3Blue1Brown"
+    },
+    "Language Models and Next-Token Prediction": {
+     "id": "PaCmpygFfXo",
+     "type": "video",
+     "title": "The spelled-out intro to language modeling: building makemore",
+     "channel": "Andrej Karpathy"
+    },
+    "Training at Scale and Responsible Use": {
+     "id": "zjkBMFhNj_g",
+     "type": "video",
+     "title": "[1hr Talk] Intro to Large Language Models",
+     "channel": "Andrej Karpathy"
     }
    }
   }

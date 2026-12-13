@@ -26672,5 +26672,593 @@
     ]
    ]
   }
+ ],
+ "dl-foundations": [
+  {
+   "id": "dl-softmax",
+   "title": {
+    "en": "A numerically stable softmax",
+    "es": "Una softmax numéricamente estable"
+   },
+   "prompt": {
+    "en": "Write `softmax(z)` that turns a list of logits into a list of probabilities: exp(z_i - max(z)) divided by the sum of those exponentials. It must work for huge logits such as `[1000.0, 1001.0]` without overflowing.",
+    "es": "Escribe `softmax(z)` que convierta una lista de logits en una lista de probabilidades: exp(z_i - max(z)) dividido entre la suma de esas exponenciales. Debe funcionar con logits enormes como `[1000.0, 1001.0]` sin desbordarse."
+   },
+   "starter": "import math\n\ndef softmax(z):\n    # TODO: exp(1000) overflows; subtract the max first\n    e = [math.exp(v) for v in z]\n    s = 0.0\n    for v in e:\n        s += v\n    return [v / s for v in e]\n",
+   "solution": "import math\n\ndef softmax(z):\n    m = max(z)\n    e = [math.exp(v - m) for v in z]\n    s = 0.0\n    for v in e:\n        s += v\n    return [v / s for v in e]\n",
+   "hint": {
+    "en": "Find `m = max(z)`, exponentiate `v - m` for every logit, add the exponentials with a loop and divide each one by the total.",
+    "es": "Calcula `m = max(z)`, aplica la exponencial a `v - m` para cada logit, suma las exponenciales con un ciclo y divide cada una entre el total."
+   },
+   "tests": [
+    [
+     "[round(p, 4) for p in softmax([1.0, 2.0, 3.0])]",
+     "[0.09, 0.2447, 0.6652]"
+    ],
+    [
+     "[round(p, 4) for p in softmax([0.0, 0.0])]",
+     "[0.5, 0.5]"
+    ],
+    [
+     "[round(p, 4) for p in softmax([1000.0, 1001.0])]",
+     "[0.2689, 0.7311]"
+    ],
+    [
+     "[round(p, 4) for p in softmax([-5.0, 0.0, 5.0, 10.0])]",
+     "[0.0, 0.0, 0.0067, 0.9933]"
+    ],
+    [
+     "round(sum(softmax([3.2, -1.0, 0.5])), 6)",
+     "1.0"
+    ]
+   ]
+  },
+  {
+   "id": "dl-cross-entropy",
+   "title": {
+    "en": "Cross-entropy from logits",
+    "es": "Entropía cruzada a partir de logits"
+   },
+   "prompt": {
+    "en": "Write `cross_entropy(logits, target)` that returns -log(softmax(logits)[target]) computed stably as log-sum-exp minus the target logit: m + log(sum of exp(z - m)) - z[target], where m is the largest logit.",
+    "es": "Escribe `cross_entropy(logits, target)` que devuelva -log(softmax(logits)[target]) calculado de forma estable como log-sum-exp menos el logit del objetivo: m + log(suma de exp(z - m)) - z[target], donde m es el logit más grande."
+   },
+   "starter": "import math\n\ndef cross_entropy(logits, target):\n    # TODO: the negative logit is not a probability\n    return -logits[target]\n",
+   "solution": "import math\n\ndef cross_entropy(logits, target):\n    m = max(logits)\n    s = 0.0\n    for v in logits:\n        s += math.exp(v - m)\n    return m + math.log(s) - logits[target]\n",
+   "hint": {
+    "en": "Compute the maximum, add up exp(v - m) over all logits, then return m + log(total) - logits[target]. For uniform logits the answer is log of the number of classes.",
+    "es": "Calcula el máximo, suma exp(v - m) sobre todos los logits y devuelve m + log(total) - logits[target]. Con logits uniformes la respuesta es el logaritmo del número de clases."
+   },
+   "tests": [
+    [
+     "round(cross_entropy([2.0, 1.0, 0.1], 0), 4)",
+     "0.417"
+    ],
+    [
+     "round(cross_entropy([2.0, 1.0, 0.1], 2), 4)",
+     "2.317"
+    ],
+    [
+     "round(cross_entropy([0.0, 0.0, 0.0, 0.0], 1), 4)",
+     "1.3863"
+    ],
+    [
+     "round(cross_entropy([1000.0, 0.0], 1), 4)",
+     "1000.0"
+    ],
+    [
+     "round(cross_entropy([5.0, -2.0], 0), 4)",
+     "0.0009"
+    ]
+   ]
+  },
+  {
+   "id": "dl-backward-graph",
+   "title": {
+    "en": "One backward pass by hand",
+    "es": "Una pasada hacia atrás a mano"
+   },
+   "prompt": {
+    "en": "For f = tanh(a * b + c), write `grads(a, b, c)` that returns the tuple `(df/da, df/db, df/dc)` using the chain rule: with t = tanh(a * b + c), df/dc = 1 - t**2, df/da = (1 - t**2) * b and df/db = (1 - t**2) * a.",
+    "es": "Para f = tanh(a * b + c), escribe `grads(a, b, c)` que devuelva la tupla `(df/da, df/db, df/dc)` usando la regla de la cadena: con t = tanh(a * b + c), df/dc = 1 - t**2, df/da = (1 - t**2) * b y df/db = (1 - t**2) * a."
+   },
+   "starter": "import math\n\ndef grads(a, b, c):\n    # TODO: this forgets the derivative of tanh\n    return (b, a, 1.0)\n",
+   "solution": "import math\n\ndef grads(a, b, c):\n    t = math.tanh(a * b + c)\n    local = 1 - t * t\n    return (local * b, local * a, local)\n",
+   "hint": {
+    "en": "Run the forward pass first to get t, compute the local derivative 1 - t*t once, then multiply it by the other input of the product for a and b.",
+    "es": "Haz primero la pasada hacia adelante para obtener t, calcula una vez la derivada local 1 - t*t y luego multiplícala por la otra entrada del producto para a y para b."
+   },
+   "tests": [
+    [
+     "[round(g, 4) for g in grads(2.0, -3.0, 6.5)]",
+     "[-2.3593, 1.5729, 0.7864]"
+    ],
+    [
+     "[round(g, 4) for g in grads(0.0, 0.0, 0.0)]",
+     "[0.0, 0.0, 1.0]"
+    ],
+    [
+     "[round(g, 4) for g in grads(1.0, 0.5, 0.2)]",
+     "[0.3174, 0.6347, 0.6347]"
+    ],
+    [
+     "[round(g, 4) for g in grads(0.5, 2.0, 0.3)]",
+     "[0.5149, 0.1287, 0.2574]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-dense-forward",
+   "title": {
+    "en": "A dense layer on a batch",
+    "es": "Una capa densa sobre un lote"
+   },
+   "prompt": {
+    "en": "Write `dense(X, W, b)` that returns X @ W + b as a list of lists, where X has shape (batch, inputs), W has shape (inputs, outputs) and b has one entry per output. Do not use any library.",
+    "es": "Escribe `dense(X, W, b)` que devuelva X @ W + b como lista de listas, donde X tiene forma (lote, entradas), W tiene forma (entradas, salidas) y b tiene una entrada por salida. No uses ninguna biblioteca."
+   },
+   "starter": "def dense(X, W, b):\n    # TODO: the bias is missing\n    return [[sum(row[k] * W[k][j] for k in range(len(W))) for j in range(len(W[0]))] for row in X]\n",
+   "solution": "def dense(X, W, b):\n    out = []\n    for row in X:\n        new = []\n        for j in range(len(W[0])):\n            s = b[j]\n            for k in range(len(W)):\n                s += row[k] * W[k][j]\n            new.append(s)\n        out.append(new)\n    return out\n",
+   "hint": {
+    "en": "For every row of X and every output column j, start from b[j] and add row[k] * W[k][j] over k. The result has one row per example and one column per output.",
+    "es": "Para cada fila de X y cada columna de salida j, empieza en b[j] y suma row[k] * W[k][j] sobre k. El resultado tiene una fila por ejemplo y una columna por salida."
+   },
+   "tests": [
+    [
+     "dense([[1, 2]], [[1, 0, 2], [0, 1, 3]], [0, 0, 0])",
+     "[[1, 2, 8]]"
+    ],
+    [
+     "dense([[1, 2], [3, 4]], [[1, 0], [0, 1]], [10, 20])",
+     "[[11, 22], [13, 24]]"
+    ],
+    [
+     "dense([[0.5, -1.0, 2.0]], [[1.0], [2.0], [0.5]], [0.25])",
+     "[[-0.25]]"
+    ],
+    [
+     "[[round(v, 4) for v in r] for r in dense([[1.5, 2.0]], [[0.1, -0.2], [0.3, 0.4]], [0.05, -0.05])]",
+     "[[0.8, 0.45]]"
+    ]
+   ]
+  }
+ ],
+ "dl-training": [
+  {
+   "id": "dl-momentum",
+   "title": {
+    "en": "SGD with momentum",
+    "es": "SGD con momento"
+   },
+   "prompt": {
+    "en": "Write `momentum_steps(p, grads, lr, beta)` that starts with velocity v = 0 and, for each gradient g in the list `grads`, does v = beta * v + g and then p = p - lr * v. Return the final p.",
+    "es": "Escribe `momentum_steps(p, grads, lr, beta)` que empiece con velocidad v = 0 y, para cada gradiente g de la lista `grads`, haga v = beta * v + g y luego p = p - lr * v. Devuelve el p final."
+   },
+   "starter": "def momentum_steps(p, grads, lr, beta):\n    # TODO: this is plain SGD; keep a velocity\n    for g in grads:\n        p = p - lr * g\n    return p\n",
+   "solution": "def momentum_steps(p, grads, lr, beta):\n    v = 0.0\n    for g in grads:\n        v = beta * v + g\n        p = p - lr * v\n    return p\n",
+   "hint": {
+    "en": "Keep one extra variable `v`, update it before the parameter on every step, and step the parameter with `lr * v` instead of `lr * g`.",
+    "es": "Guarda una variable extra `v`, actualízala antes que el parámetro en cada paso y mueve el parámetro con `lr * v` en lugar de `lr * g`."
+   },
+   "tests": [
+    [
+     "round(momentum_steps(1.0, [1.0, 1.0, 1.0], 0.1, 0.9), 4)",
+     "0.439"
+    ],
+    [
+     "round(momentum_steps(0.0, [2.0], 0.5, 0.9), 4)",
+     "-1.0"
+    ],
+    [
+     "round(momentum_steps(5.0, [1.0, -1.0, 1.0, -1.0], 0.1, 0.5), 4)",
+     "4.9375"
+    ],
+    [
+     "round(momentum_steps(2.0, [0.5, 0.5], 1.0, 0.0), 4)",
+     "1.0"
+    ]
+   ]
+  },
+  {
+   "id": "dl-adam-step",
+   "title": {
+    "en": "One Adam update",
+    "es": "Una actualización de Adam"
+   },
+   "prompt": {
+    "en": "Write `adam_step(p, g, m, v, t, lr=0.001, b1=0.9, b2=0.999, eps=1e-8)` for one scalar parameter at step t (starting at 1). Update m = b1*m + (1-b1)*g and v = b2*v + (1-b2)*g*g, bias-correct them with m_hat = m/(1-b1**t) and v_hat = v/(1-b2**t), and return the tuple `(new_p, m, v)` where new_p = p - lr * m_hat / (sqrt(v_hat) + eps).",
+    "es": "Escribe `adam_step(p, g, m, v, t, lr=0.001, b1=0.9, b2=0.999, eps=1e-8)` para un parámetro escalar en el paso t (que empieza en 1). Actualiza m = b1*m + (1-b1)*g y v = b2*v + (1-b2)*g*g, corrige su sesgo con m_hat = m/(1-b1**t) y v_hat = v/(1-b2**t), y devuelve la tupla `(new_p, m, v)` donde new_p = p - lr * m_hat / (sqrt(v_hat) + eps)."
+   },
+   "starter": "import math\n\ndef adam_step(p, g, m, v, t, lr=0.001, b1=0.9, b2=0.999, eps=1e-8):\n    m = b1 * m + (1 - b1) * g\n    v = b2 * v + (1 - b2) * g * g\n    # TODO: bias correction is missing\n    return (p - lr * m / (math.sqrt(v) + eps), m, v)\n",
+   "solution": "import math\n\ndef adam_step(p, g, m, v, t, lr=0.001, b1=0.9, b2=0.999, eps=1e-8):\n    m = b1 * m + (1 - b1) * g\n    v = b2 * v + (1 - b2) * g * g\n    m_hat = m / (1 - b1 ** t)\n    v_hat = v / (1 - b2 ** t)\n    return (p - lr * m_hat / (math.sqrt(v_hat) + eps), m, v)\n",
+   "hint": {
+    "en": "Return the raw (uncorrected) m and v so the next call can continue from them; only the parameter update uses m_hat and v_hat. At t = 1 the update size is exactly lr for any nonzero gradient.",
+    "es": "Devuelve m y v crudos (sin corregir) para que la siguiente llamada continúe desde ellos; solo la actualización del parámetro usa m_hat y v_hat. En t = 1 el tamaño de la actualización es exactamente lr para cualquier gradiente distinto de cero."
+   },
+   "tests": [
+    [
+     "[round(x, 6) for x in adam_step(1.0, 0.5, 0.0, 0.0, 1, lr=0.1)]",
+     "[0.9, 0.05, 0.00025]"
+    ],
+    [
+     "[round(x, 6) for x in adam_step(0.0, -2.0, 0.0, 0.0, 1, lr=0.01)]",
+     "[0.01, -0.2, 0.004]"
+    ],
+    [
+     "[round(x, 6) for x in adam_step(0.9, 0.3, 0.05, 0.00025, 2, lr=0.1)]",
+     "[0.804251, 0.075, 0.00034]"
+    ],
+    [
+     "[round(x, 6) for x in adam_step(2.0, 1.0, 0.2, 0.01, 10)]",
+     "[1.999591, 0.28, 0.01099]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-batch-norm",
+   "title": {
+    "en": "Batch norm for one feature",
+    "es": "Normalización por lotes para una característica"
+   },
+   "prompt": {
+    "en": "Write `batch_norm(xs, gamma, beta, eps=1e-5)` that normalises the list `xs` (one feature across a batch) with its mean and its biased variance (divide by n), then returns gamma * (x - mean) / sqrt(var + eps) + beta for each x.",
+    "es": "Escribe `batch_norm(xs, gamma, beta, eps=1e-5)` que normalice la lista `xs` (una característica a lo largo de un lote) con su media y su varianza sesgada (dividiendo entre n), y luego devuelva gamma * (x - media) / sqrt(var + eps) + beta para cada x."
+   },
+   "starter": "import math\n\ndef batch_norm(xs, gamma, beta, eps=1e-5):\n    # TODO: this only centres the values; divide by the std and apply gamma, beta\n    m = sum(xs) / len(xs)\n    return [x - m for x in xs]\n",
+   "solution": "import math\n\ndef batch_norm(xs, gamma, beta, eps=1e-5):\n    n = len(xs)\n    m = 0.0\n    for x in xs:\n        m += x\n    m /= n\n    var = 0.0\n    for x in xs:\n        var += (x - m) ** 2\n    var /= n\n    return [gamma * (x - m) / math.sqrt(var + eps) + beta for x in xs]\n",
+   "hint": {
+    "en": "Compute the mean, then the average squared deviation (not n - 1), then apply the formula to every value. With gamma = 1 and beta = 0 the output has mean 0 and variance close to 1.",
+    "es": "Calcula la media, luego el promedio de las desviaciones al cuadrado (no n - 1) y después aplica la fórmula a cada valor. Con gamma = 1 y beta = 0 la salida tiene media 0 y varianza cercana a 1."
+   },
+   "tests": [
+    [
+     "[round(v, 4) for v in batch_norm([1.0, 2.0, 3.0, 4.0], 1.0, 0.0)]",
+     "[-1.3416, -0.4472, 0.4472, 1.3416]"
+    ],
+    [
+     "[round(v, 4) for v in batch_norm([10.0, 20.0], 2.0, 1.0)]",
+     "[-1.0, 3.0]"
+    ],
+    [
+     "[round(v, 4) for v in batch_norm([5.0, 5.0, 5.0], 1.0, 0.5)]",
+     "[0.5, 0.5, 0.5]"
+    ],
+    [
+     "[round(v, 4) for v in batch_norm([-50.0, -40.0, -65.0, -45.0], 0.5, -1.0)]",
+     "[-1.0, -0.4655, -1.8018, -0.7327]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-dropout",
+   "title": {
+    "en": "Inverted dropout",
+    "es": "Dropout invertido"
+   },
+   "prompt": {
+    "en": "Write `dropout(h, mask, p, training)` that applies inverted dropout to the list of activations `h` with a given 0/1 `mask`: in training mode return h[i] * mask[i] / (1 - p) for each unit; when `training` is False return the activations unchanged.",
+    "es": "Escribe `dropout(h, mask, p, training)` que aplique dropout invertido a la lista de activaciones `h` con una `mask` de 0 y 1 dada: en modo de entrenamiento devuelve h[i] * mask[i] / (1 - p) para cada unidad; cuando `training` es False devuelve las activaciones sin cambios."
+   },
+   "starter": "def dropout(h, mask, p, training):\n    # TODO: survivors must be scaled, and evaluation must not drop anything\n    return [x * m for x, m in zip(h, mask)]\n",
+   "solution": "def dropout(h, mask, p, training):\n    if not training:\n        return list(h)\n    return [x * m / (1 - p) for x, m in zip(h, mask)]\n",
+   "hint": {
+    "en": "Check the `training` flag first. In training, multiply by the mask and divide by the keep probability 1 - p so the expected activation does not change.",
+    "es": "Revisa primero la bandera `training`. En entrenamiento, multiplica por la máscara y divide entre la probabilidad de conservar, 1 - p, para que la activación esperada no cambie."
+   },
+   "tests": [
+    [
+     "dropout([0.8, -0.3, 0.5, 1.2], [0, 1, 1, 0], 0.5, True)",
+     "[0.0, -0.6, 1.0, 0.0]"
+    ],
+    [
+     "dropout([0.8, -0.3, 0.5, 1.2], [0, 1, 1, 0], 0.5, False)",
+     "[0.8, -0.3, 0.5, 1.2]"
+    ],
+    [
+     "[round(v, 4) for v in dropout([1.0, 2.0, 3.0], [1, 1, 0], 0.25, True)]",
+     "[1.3333, 2.6667, 0.0]"
+    ],
+    [
+     "dropout([2.0, 4.0], [1, 1], 0.5, True)",
+     "[4.0, 8.0]"
+    ]
+   ]
+  }
+ ],
+ "dl-architectures": [
+  {
+   "id": "dl-conv-output-size",
+   "title": {
+    "en": "Output size of a conv layer",
+    "es": "Tamaño de salida de una capa convolucional"
+   },
+   "prompt": {
+    "en": "Write `conv_output_size(n, k, stride=1, padding=0)` that returns the side length of the output when a k x k kernel slides over an n x n input: floor((n + 2*padding - k) / stride) + 1.",
+    "es": "Escribe `conv_output_size(n, k, stride=1, padding=0)` que devuelva el lado de la salida cuando un kernel de k x k se desliza sobre una entrada de n x n: floor((n + 2*padding - k) / stride) + 1."
+   },
+   "starter": "def conv_output_size(n, k, stride=1, padding=0):\n    # TODO: this ignores stride and padding\n    return n - k + 1\n",
+   "solution": "def conv_output_size(n, k, stride=1, padding=0):\n    return (n + 2 * padding - k) // stride + 1\n",
+   "hint": {
+    "en": "Use integer division `//` for the floor. Padding adds `2 * padding` to the input size before subtracting the kernel size.",
+    "es": "Usa la división entera `//` para el piso. El relleno suma `2 * padding` al tamaño de la entrada antes de restar el tamaño del kernel."
+   },
+   "tests": [
+    [
+     "conv_output_size(8, 3)",
+     "6"
+    ],
+    [
+     "conv_output_size(8, 3, padding=1)",
+     "8"
+    ],
+    [
+     "conv_output_size(28, 3, stride=2, padding=1)",
+     "14"
+    ],
+    [
+     "conv_output_size(224, 7, stride=2, padding=3)",
+     "112"
+    ],
+    [
+     "conv_output_size(32, 5)",
+     "28"
+    ]
+   ]
+  },
+  {
+   "id": "dl-conv2d",
+   "title": {
+    "en": "A 2D convolution",
+    "es": "Una convolución 2D"
+   },
+   "prompt": {
+    "en": "Write `conv2d(img, kernel)` for a square image and a square kernel (stride 1, no padding) that returns the feature map: output[i][j] = sum over a, b of img[i + a][j + b] * kernel[a][b]. Do not flip the kernel.",
+    "es": "Escribe `conv2d(img, kernel)` para una imagen y un kernel cuadrados (paso 1, sin relleno) que devuelva el mapa de características: output[i][j] = suma sobre a, b de img[i + a][j + b] * kernel[a][b]. No voltees el kernel."
+   },
+   "starter": "def conv2d(img, kernel):\n    # TODO: slide the kernel over every position\n    return [[0]]\n",
+   "solution": "def conv2d(img, kernel):\n    k = len(kernel)\n    n = len(img) - k + 1\n    out = []\n    for i in range(n):\n        row = []\n        for j in range(n):\n            s = 0\n            for a in range(k):\n                for b in range(k):\n                    s += img[i + a][j + b] * kernel[a][b]\n            row.append(s)\n        out.append(row)\n    return out\n",
+   "hint": {
+    "en": "The output side is len(img) - len(kernel) + 1. Use four nested loops: two over output positions and two over kernel offsets.",
+    "es": "El lado de la salida es len(img) - len(kernel) + 1. Usa cuatro ciclos anidados: dos sobre las posiciones de salida y dos sobre los desplazamientos del kernel."
+   },
+   "tests": [
+    [
+     "conv2d([[1, 2, 3], [4, 5, 6], [7, 8, 9]], [[1, 0], [0, -1]])",
+     "[[-4, -4], [-4, -4]]"
+    ],
+    [
+     "conv2d([[0, 1, 0], [0, 1, 0], [0, 1, 0]], [[1, 0, -1], [1, 0, -1], [1, 0, -1]])",
+     "[[0]]"
+    ],
+    [
+     "conv2d([[0, 0, 1, 1], [0, 0, 1, 1], [0, 0, 1, 1], [0, 0, 1, 1]], [[1, 0, -1], [1, 0, -1], [1, 0, -1]])",
+     "[[-3, -3], [-3, -3]]"
+    ],
+    [
+     "conv2d([[1, 1, 1], [1, 1, 1], [1, 1, 1]], [[1]])",
+     "[[1, 1, 1], [1, 1, 1], [1, 1, 1]]"
+    ],
+    [
+     "conv2d([[2, 0, 1, 3], [1, 1, 0, 2], [0, 2, 1, 1], [3, 1, 0, 0]], [[1, 2], [0, 1]])",
+     "[[3, 2, 9], [5, 2, 5], [5, 4, 3]]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-max-pool",
+   "title": {
+    "en": "2x2 max pooling",
+    "es": "Max pooling de 2x2"
+   },
+   "prompt": {
+    "en": "Write `max_pool(fm, size=2)` that splits the feature map into non-overlapping size x size windows (stride equal to size) and returns the maximum of each window. Ignore leftover rows or columns that do not fill a window.",
+    "es": "Escribe `max_pool(fm, size=2)` que divida el mapa de características en ventanas de size x size que no se traslapan (paso igual a size) y devuelva el máximo de cada ventana. Ignora las filas o columnas sobrantes que no llenen una ventana."
+   },
+   "starter": "def max_pool(fm, size=2):\n    # TODO: this is average pooling, not max pooling\n    out = []\n    for i in range(0, len(fm) - size + 1, size):\n        row = []\n        for j in range(0, len(fm[0]) - size + 1, size):\n            vals = [fm[i + a][j + b] for a in range(size) for b in range(size)]\n            row.append(sum(vals) / len(vals))\n        out.append(row)\n    return out\n",
+   "solution": "def max_pool(fm, size=2):\n    out = []\n    for i in range(0, len(fm) - size + 1, size):\n        row = []\n        for j in range(0, len(fm[0]) - size + 1, size):\n            row.append(max(fm[i + a][j + b] for a in range(size) for b in range(size)))\n        out.append(row)\n    return out\n",
+   "hint": {
+    "en": "Step the window start by `size` in both directions with `range(0, len(fm) - size + 1, size)` and take `max` over the size * size cells.",
+    "es": "Avanza el inicio de la ventana de `size` en `size` en ambas direcciones con `range(0, len(fm) - size + 1, size)` y toma el `max` de las size * size celdas."
+   },
+   "tests": [
+    [
+     "max_pool([[1, 3, 2, 0], [4, 2, 1, 5], [0, 1, 7, 2], [3, 2, 1, 6]])",
+     "[[4, 5], [3, 7]]"
+    ],
+    [
+     "max_pool([[0, 0], [0, 9]])",
+     "[[9]]"
+    ],
+    [
+     "max_pool([[1, 2, 3], [4, 5, 6], [7, 8, 9]])",
+     "[[5]]"
+    ],
+    [
+     "max_pool([[1, 2, 3, 4, 5, 6], [6, 5, 4, 3, 2, 1], [0, 0, 0, 0, 0, 0], [1, 1, 1, 1, 1, 1], [2, 2, 2, 2, 2, 2], [3, 3, 3, 3, 3, 9]], 3)",
+     "[[6, 6], [3, 9]]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-rnn-gradient",
+   "title": {
+    "en": "Gradient through time in a scalar RNN",
+    "es": "Gradiente a través del tiempo en una RNN escalar"
+   },
+   "prompt": {
+    "en": "For the scalar RNN h_t = tanh(w * h_{t-1} + x_t), write `rnn_gradient(w, h0, xs)` that runs the RNN from h0 over the inputs `xs` and returns dh_T/dh_0, the product over all steps of w * (1 - h_t**2), where h_t is the new state at each step.",
+    "es": "Para la RNN escalar h_t = tanh(w * h_{t-1} + x_t), escribe `rnn_gradient(w, h0, xs)` que ejecute la RNN desde h0 sobre las entradas `xs` y devuelva dh_T/dh_0, el producto sobre todos los pasos de w * (1 - h_t**2), donde h_t es el estado nuevo en cada paso."
+   },
+   "starter": "import math\n\ndef rnn_gradient(w, h0, xs):\n    # TODO: this ignores the derivative of tanh\n    return w ** len(xs)\n",
+   "solution": "import math\n\ndef rnn_gradient(w, h0, xs):\n    h, g = h0, 1.0\n    for x in xs:\n        h = math.tanh(w * h + x)\n        g *= w * (1 - h * h)\n    return g\n",
+   "hint": {
+    "en": "Run the forward recurrence and, at every step, multiply the running gradient by the local factor w * (1 - h*h) using the state you just computed.",
+    "es": "Ejecuta la recurrencia hacia adelante y, en cada paso, multiplica el gradiente acumulado por el factor local w * (1 - h*h) usando el estado que acabas de calcular."
+   },
+   "tests": [
+    [
+     "round(rnn_gradient(0.9, 0.2, [0.5, -0.3, 0.2, 0.1, -0.4, 0.3]), 6)",
+     "0.212967"
+    ],
+    [
+     "round(rnn_gradient(0.5, 0.0, [0.0, 0.0, 0.0]), 6)",
+     "0.125"
+    ],
+    [
+     "round(rnn_gradient(2.0, 0.0, [1.0, 1.0]), 6)",
+     "0.042674"
+    ],
+    [
+     "round(rnn_gradient(1.0, 0.5, [0.0] * 10), 6)",
+     "0.22276"
+    ]
+   ]
+  }
+ ],
+ "dl-transformers": [
+  {
+   "id": "dl-attention-weights",
+   "title": {
+    "en": "Attention weights for small Q and K",
+    "es": "Pesos de atención para Q y K pequeñas"
+   },
+   "prompt": {
+    "en": "Write `attention_weights(Q, K)` that returns the matrix softmax(Q K^T / sqrt(d_k)) as a list of rows, where Q and K are lists of vectors (rows) of the same dimension d_k. Row i holds the weights query i gives to every key, and each row sums to 1.",
+    "es": "Escribe `attention_weights(Q, K)` que devuelva la matriz softmax(Q K^T / sqrt(d_k)) como lista de filas, donde Q y K son listas de vectores (filas) de la misma dimensión d_k. La fila i tiene los pesos que la consulta i da a cada clave, y cada fila suma 1."
+   },
+   "starter": "import math\n\ndef attention_weights(Q, K):\n    out = []\n    for q in Q:\n        # TODO: the scores are not divided by sqrt(d_k)\n        scores = [sum(a * b for a, b in zip(q, k)) for k in K]\n        m = max(scores)\n        e = [math.exp(s - m) for s in scores]\n        out.append([v / sum(e) for v in e])\n    return out\n",
+   "solution": "import math\n\ndef attention_weights(Q, K):\n    d = len(K[0])\n    out = []\n    for q in Q:\n        scores = []\n        for k in K:\n            s = 0.0\n            for a, b in zip(q, k):\n                s += a * b\n            scores.append(s / math.sqrt(d))\n        m = max(scores)\n        e = [math.exp(s - m) for s in scores]\n        total = 0.0\n        for v in e:\n            total += v\n        out.append([v / total for v in e])\n    return out\n",
+   "hint": {
+    "en": "For each query compute its dot product with every key, divide by sqrt(len(K[0])), then apply a stable softmax to that row.",
+    "es": "Para cada consulta calcula su producto punto con cada clave, divide entre sqrt(len(K[0])) y luego aplica una softmax estable a esa fila."
+   },
+   "tests": [
+    [
+     "[[round(w, 4) for w in r] for r in attention_weights([[2.0, 0.0, 2.0, 0.0]], [[1.0, 0.0, 1.0, 0.0], [0.0, 2.0, 0.0, 1.0], [0.5, 0.5, 0.5, 0.5]])]",
+     "[[0.6652, 0.09, 0.2447]]"
+    ],
+    [
+     "[[round(w, 4) for w in r] for r in attention_weights([[0.0, 0.0]], [[1.0, 2.0], [3.0, 4.0]])]",
+     "[[0.5, 0.5]]"
+    ],
+    [
+     "[[round(w, 4) for w in r] for r in attention_weights([[1.0, 0.0], [0.0, 1.0]], [[2.0, 0.0], [0.0, 2.0]])]",
+     "[[0.8044, 0.1956], [0.1956, 0.8044]]"
+    ],
+    [
+     "[[round(w, 4) for w in r] for r in attention_weights([[3.0]], [[1.0], [2.0], [-1.0]])]",
+     "[[0.0474, 0.9525, 0.0001]]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-positional-encoding",
+   "title": {
+    "en": "Sinusoidal positional encoding",
+    "es": "Codificación posicional sinusoidal"
+   },
+   "prompt": {
+    "en": "Write `positional_encoding(pos, d)` for an even d that returns a list of d numbers: for each i in 0, 2, 4, ..., d - 2, with angle = pos / 10000 ** (i / d), append sin(angle) and then cos(angle).",
+    "es": "Escribe `positional_encoding(pos, d)` para un d par que devuelva una lista de d números: para cada i en 0, 2, 4, ..., d - 2, con angle = pos / 10000 ** (i / d), agrega sin(angle) y luego cos(angle)."
+   },
+   "starter": "import math\n\ndef positional_encoding(pos, d):\n    # TODO: every dimension uses the same frequency and only sin\n    return [math.sin(pos) for _ in range(d)]\n",
+   "solution": "import math\n\ndef positional_encoding(pos, d):\n    pe = []\n    for i in range(0, d, 2):\n        angle = pos / 10000 ** (i / d)\n        pe.append(math.sin(angle))\n        pe.append(math.cos(angle))\n    return pe\n",
+   "hint": {
+    "en": "Loop over even indices with `range(0, d, 2)`; each one contributes a sin and a cos of the same angle, and the frequency falls as i grows.",
+    "es": "Recorre los índices pares con `range(0, d, 2)`; cada uno aporta un seno y un coseno del mismo ángulo, y la frecuencia baja a medida que crece i."
+   },
+   "tests": [
+    [
+     "[round(v, 4) for v in positional_encoding(0, 4)]",
+     "[0.0, 1.0, 0.0, 1.0]"
+    ],
+    [
+     "[round(v, 4) for v in positional_encoding(1, 4)]",
+     "[0.8415, 0.5403, 0.01, 1.0]"
+    ],
+    [
+     "[round(v, 4) for v in positional_encoding(2, 8)]",
+     "[0.9093, -0.4161, 0.1987, 0.9801, 0.02, 0.9998, 0.002, 1.0]"
+    ],
+    [
+     "[round(v, 4) for v in positional_encoding(10, 2)]",
+     "[-0.544, -0.8391]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-temperature",
+   "title": {
+    "en": "Probabilities with temperature",
+    "es": "Probabilidades con temperatura"
+   },
+   "prompt": {
+    "en": "Write `temperature_probs(logits, T)` that returns softmax(logits / T): divide every logit by the temperature T, then apply a numerically stable softmax. T below 1 sharpens the distribution and T above 1 flattens it.",
+    "es": "Escribe `temperature_probs(logits, T)` que devuelva softmax(logits / T): divide cada logit entre la temperatura T y luego aplica una softmax numéricamente estable. Una T menor que 1 agudiza la distribución y una mayor que 1 la aplana."
+   },
+   "starter": "import math\n\ndef temperature_probs(logits, T):\n    # TODO: temperature should divide the logits, not multiply them\n    z = [v * T for v in logits]\n    m = max(z)\n    e = [math.exp(v - m) for v in z]\n    s = 0.0\n    for v in e:\n        s += v\n    return [v / s for v in e]\n",
+   "solution": "import math\n\ndef temperature_probs(logits, T):\n    z = [v / T for v in logits]\n    m = max(z)\n    e = [math.exp(v - m) for v in z]\n    s = 0.0\n    for v in e:\n        s += v\n    return [v / s for v in e]\n",
+   "hint": {
+    "en": "Scale first (`v / T`), then subtract the maximum, exponentiate and normalise as in any softmax.",
+    "es": "Escala primero (`v / T`), luego resta el máximo, aplica la exponencial y normaliza como en cualquier softmax."
+   },
+   "tests": [
+    [
+     "[round(p, 4) for p in temperature_probs([2.0, 1.0, 0.1], 1.0)]",
+     "[0.659, 0.2424, 0.0986]"
+    ],
+    [
+     "[round(p, 4) for p in temperature_probs([2.0, 1.0, 0.1], 0.5)]",
+     "[0.8638, 0.1169, 0.0193]"
+    ],
+    [
+     "[round(p, 4) for p in temperature_probs([2.0, 1.0, 0.1], 2.0)]",
+     "[0.5017, 0.3043, 0.194]"
+    ],
+    [
+     "[round(p, 4) for p in temperature_probs([1.0, 1.0], 0.1)]",
+     "[0.5, 0.5]"
+    ],
+    [
+     "[round(p, 4) for p in temperature_probs([5.0, 0.0], 0.25)]",
+     "[1.0, 0.0]"
+    ]
+   ]
+  },
+  {
+   "id": "dl-causal-softmax",
+   "title": {
+    "en": "Causal masked softmax",
+    "es": "Softmax con máscara causal"
+   },
+   "prompt": {
+    "en": "Write `causal_softmax(scores)` that takes a square matrix of attention scores (list of rows) and returns the attention weights of a causal decoder: in row i, positions j > i get weight 0 and the softmax is taken over positions 0..i only.",
+    "es": "Escribe `causal_softmax(scores)` que reciba una matriz cuadrada de puntajes de atención (lista de filas) y devuelva los pesos de atención de un decodificador causal: en la fila i, las posiciones j > i reciben peso 0 y la softmax se calcula solo sobre las posiciones 0..i."
+   },
+   "starter": "import math\n\ndef causal_softmax(scores):\n    out = []\n    for i, row in enumerate(scores):\n        m = max(row)\n        e = [math.exp(v - m) for v in row]\n        s = sum(e)\n        # TODO: zeroing after the softmax leaves rows that do not sum to 1\n        out.append([v / s if j <= i else 0.0 for j, v in enumerate(e)])\n    return out\n",
+   "solution": "import math\n\ndef causal_softmax(scores):\n    out = []\n    for i, row in enumerate(scores):\n        visible = row[:i + 1]\n        m = max(visible)\n        e = [math.exp(v - m) for v in visible]\n        s = 0.0\n        for v in e:\n            s += v\n        out.append([v / s for v in e] + [0.0] * (len(row) - i - 1))\n    return out\n",
+   "hint": {
+    "en": "Mask before normalising: take only the first i + 1 scores of row i, apply a stable softmax to them, then pad the row with zeros for the future positions.",
+    "es": "Enmascara antes de normalizar: toma solo los primeros i + 1 puntajes de la fila i, aplícales una softmax estable y luego rellena la fila con ceros para las posiciones futuras."
+   },
+   "tests": [
+    [
+     "causal_softmax([[1.0, 5.0], [0.0, 0.0]])",
+     "[[1.0, 0.0], [0.5, 0.5]]"
+    ],
+    [
+     "[[round(w, 4) for w in r] for r in causal_softmax([[0.0, 9.0, 9.0], [1.0, 2.0, 9.0], [0.5, 0.5, 0.5]])]",
+     "[[1.0, 0.0, 0.0], [0.2689, 0.7311, 0.0], [0.3333, 0.3333, 0.3333]]"
+    ],
+    [
+     "[[round(w, 4) for w in r] for r in causal_softmax([[3.0]])]",
+     "[[1.0]]"
+    ],
+    [
+     "[round(sum(r), 6) for r in causal_softmax([[2.0, -1.0, 4.0, 0.0], [1.0, 3.0, -2.0, 5.0], [0.0, 1.0, 2.0, 3.0], [4.0, 3.0, 2.0, 1.0]])]",
+     "[1.0, 1.0, 1.0, 1.0]"
+    ]
+   ]
+  }
  ]
 }

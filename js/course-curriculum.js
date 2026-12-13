@@ -1359,6 +1359,30 @@ window.COURSE_CURRICULUM = {
           "cry-protocols"
         ]
       }
+    ],
+    "deep-learning": [
+      {
+        "id": "dl-core",
+        "title": {
+          "en": "Building and Training Networks",
+          "es": "Construir y entrenar redes"
+        },
+        "modules": [
+          "dl-foundations",
+          "dl-training"
+        ]
+      },
+      {
+        "id": "dl-models",
+        "title": {
+          "en": "Modern Architectures",
+          "es": "Arquitecturas modernas"
+        },
+        "modules": [
+          "dl-architectures",
+          "dl-transformers"
+        ]
+      }
     ]
   },
   "modules": {
@@ -67536,6 +67560,1352 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Shor solves factoring and discrete logs (in any group) in polynomial time. Grover gives a quadratic speedup on brute force, so AES-256 keeps about 128-bit security. Hence the move to lattice-based ML-KEM and ML-DSA for public-key operations.",
             "es": "Shor resuelve la factorización y los logaritmos discretos (en cualquier grupo) en tiempo polinomial. Grover da una aceleración cuadrática a la fuerza bruta, así que AES-256 conserva unos 128 bits de seguridad. De ahí el paso a ML-KEM y ML-DSA, basados en retículas, para las operaciones de clave pública."
+          }
+        }
+      ]
+    },
+    "dl-foundations": {
+      "minutes": 120,
+      "prerequisites": [
+        "ml-classification",
+        "la-matrices"
+      ],
+      "whyItMatters": {
+        "en": "Every modern model, from an image classifier to a large language model, is trained by the same loop: compute a prediction, measure a loss, get the gradient of that loss with respect to every parameter, and nudge the parameters downhill. Libraries such as PyTorch hide the middle step behind one call, `loss.backward()`, and that is exactly where beginners get stuck: shapes that do not line up, losses that turn into `nan`, gradients that are silently wrong. In AI Fundamentals you trained one neuron and a tiny XOR network with hand-derived formulas, and in Machine Learning you fitted logistic regression. This module rebuilds the whole machine at the level of an advanced course: layers as matrix products, softmax and cross-entropy written so they never overflow, backpropagation as the chain rule on a graph, and finally a small autograd engine in the spirit of Andrej Karpathy's micrograd that differentiates any expression you write. Once you have built it yourself, `backward()` stops being magic and you can debug real training code with confidence. Every example runs in plain Python and shows the PyTorch equivalent in comments.",
+        "es": "Todo modelo moderno, desde un clasificador de imágenes hasta un modelo de lenguaje grande, se entrena con el mismo ciclo: calcular una predicción, medir una pérdida, obtener el gradiente de esa pérdida respecto a cada parámetro y mover los parámetros cuesta abajo. Bibliotecas como PyTorch esconden el paso del medio detrás de una sola llamada, `loss.backward()`, y justo ahí se atoran los principiantes: dimensiones que no cuadran, pérdidas que se vuelven `nan`, gradientes que están mal sin avisar. En Fundamentos de IA entrenaste una neurona y una pequeña red para XOR con fórmulas deducidas a mano, y en Aprendizaje automático ajustaste una regresión logística. Este módulo reconstruye toda la máquina al nivel de un curso avanzado: capas como productos de matrices, softmax y entropía cruzada escritas para que nunca se desborden, la retropropagación como la regla de la cadena sobre un grafo y, al final, un pequeño motor de diferenciación automática inspirado en micrograd de Andrej Karpathy que deriva cualquier expresión que escribas. Cuando lo hayas construido tú mismo, `backward()` deja de ser magia y puedes depurar código de entrenamiento real con confianza. Cada ejemplo corre en Python puro y muestra el equivalente en PyTorch en comentarios."
+      },
+      "objectives": {
+        "en": [
+          "Write the forward pass of a multilayer perceptron as matrix products on a batch, track every shape, and explain why the nonlinearity between layers is essential.",
+          "Implement mean squared error, a numerically stable softmax and cross-entropy, and derive that the gradient of cross-entropy with respect to the logits is p - y.",
+          "Apply the chain rule node by node on a computational graph, compute the gradients of a linear layer (dW = X^T G, dX = G W^T) and verify them with finite differences.",
+          "Build a scalar autograd engine with operator overloading, local backward rules, a topological sort and gradient accumulation.",
+          "Train an MLP end to end (forward, loss, zero gradients, backward, update), reading the loss curve and checking the gradients before trusting them."
+        ],
+        "es": [
+          "Escribir la pasada hacia adelante de un perceptrón multicapa como productos de matrices sobre un lote, seguir cada dimensión y explicar por qué la no linealidad entre capas es esencial.",
+          "Implementar el error cuadrático medio, una softmax numéricamente estable y la entropía cruzada, y deducir que el gradiente de la entropía cruzada respecto a los logits es p - y.",
+          "Aplicar la regla de la cadena nodo por nodo en un grafo computacional, calcular los gradientes de una capa lineal (dW = X^T G, dX = G W^T) y verificarlos con diferencias finitas.",
+          "Construir un motor de diferenciación automática escalar con sobrecarga de operadores, reglas locales hacia atrás, un orden topológico y acumulación de gradientes.",
+          "Entrenar un MLP de principio a fin (pasada hacia adelante, pérdida, gradientes en cero, pasada hacia atrás, actualización), leyendo la curva de pérdida y verificando los gradientes antes de confiar en ellos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Logistic regression, the sigmoid and gradient descent from Machine Learning and AI Fundamentals",
+          "Matrix multiplication, transposes and shapes from Linear Algebra for CS",
+          "Derivatives and the chain rule from Calculus for CS"
+        ],
+        "es": [
+          "La regresión logística, la sigmoide y el descenso por gradiente de Aprendizaje automático y Fundamentos de IA",
+          "Multiplicación de matrices, traspuestas y dimensiones de Álgebra lineal para computación",
+          "Derivadas y la regla de la cadena de Cálculo para computación"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A layer computes X @ W + b for a whole batch at once; an MLP stacks layers with a nonlinearity between them, because without it any stack of linear layers collapses into a single linear map.",
+          "Classification uses softmax plus cross-entropy, computed with the log-sum-exp trick so large logits never overflow. Its gradient with respect to the logits is simply p - y, which stays large when the model is confidently wrong.",
+          "Backpropagation is the chain rule applied in reverse topological order: each node multiplies the incoming gradient by its local derivative and adds the result to its inputs' gradients.",
+          "An autograd engine records every operation in a graph as it runs; backward() sorts the graph and calls each node's local rule. Gradients must accumulate with += because a value can feed several operations.",
+          "Training repeats forward, loss, zero_grad, backward and step. Check the initial loss against chance, compare gradients with finite differences, and watch the loss curve before trusting any result."
+        ],
+        "es": [
+          "Una capa calcula X @ W + b para todo un lote a la vez; un MLP apila capas con una no linealidad entre ellas, porque sin ella cualquier pila de capas lineales se reduce a una sola transformación lineal.",
+          "La clasificación usa softmax más entropía cruzada, calculadas con el truco log-sum-exp para que los logits grandes nunca se desborden. Su gradiente respecto a los logits es simplemente p - y, que sigue siendo grande cuando el modelo se equivoca con mucha seguridad.",
+          "La retropropagación es la regla de la cadena aplicada en orden topológico inverso: cada nodo multiplica el gradiente que le llega por su derivada local y suma el resultado a los gradientes de sus entradas.",
+          "Un motor de diferenciación automática registra cada operación en un grafo mientras se ejecuta; backward() ordena el grafo y llama a la regla local de cada nodo. Los gradientes deben acumularse con += porque un valor puede alimentar varias operaciones.",
+          "Entrenar repite pasada hacia adelante, pérdida, zero_grad, pasada hacia atrás y paso. Compara la pérdida inicial con la del azar, contrasta los gradientes con diferencias finitas y observa la curva de pérdida antes de confiar en cualquier resultado."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Mixing up weight layouts (inputs x outputs versus outputs x inputs) and getting shapes that only work for square matrices; print shapes at every layer.",
+          "Computing softmax with a raw `exp`, or taking `log(softmax(z))` in two steps, so large logits overflow or tiny probabilities become log(0) = -inf.",
+          "Overwriting gradients with `=` instead of accumulating with `+=`, which is wrong as soon as a value is used twice (a + a, shared weights, a residual connection).",
+          "Forgetting to reset gradients to zero before each backward pass, so every step uses the sum of all previous gradients."
+        ],
+        "es": [
+          "Confundir la disposición de los pesos (entradas x salidas frente a salidas x entradas) y obtener dimensiones que solo funcionan con matrices cuadradas; imprime las dimensiones en cada capa.",
+          "Calcular softmax con un `exp` directo, o tomar `log(softmax(z))` en dos pasos, de modo que los logits grandes se desbordan o las probabilidades diminutas dan log(0) = -inf.",
+          "Sobrescribir los gradientes con `=` en lugar de acumularlos con `+=`, lo que falla en cuanto un valor se usa dos veces (a + a, pesos compartidos, una conexión residual).",
+          "Olvidar poner los gradientes en cero antes de cada pasada hacia atrás, así que cada paso usa la suma de todos los gradientes anteriores."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the neurons example, add a third layer (2 -> 2) and print its output shape; then remove both ReLUs and show the three layers still collapse into one matrix.",
+          "Core: add a `log` method to the autograd `Value` class (local derivative 1/x) and use it to compute cross-entropy for three logits; check the gradient against `p - y`.",
+          "Core: in the main example, replace tanh with ReLU in the hidden layer, update the backward pass, rerun the gradient check and compare the loss curves.",
+          "Stretch: extend the end-to-end example to three classes with a softmax output built from `Value` operations, and train it on the three-cluster data from the main example."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de neuronas, agrega una tercera capa (2 -> 2) e imprime la dimensión de su salida; luego quita ambas ReLU y muestra que las tres capas aún se reducen a una sola matriz.",
+          "Núcleo: agrega un método `log` a la clase `Value` del motor (derivada local 1/x) y úsalo para calcular la entropía cruzada de tres logits; compara el gradiente con `p - y`.",
+          "Núcleo: en el ejemplo principal, cambia tanh por ReLU en la capa oculta, actualiza la pasada hacia atrás, vuelve a ejecutar la verificación de gradientes y compara las curvas de pérdida.",
+          "Reto: extiende el ejemplo de entrenamiento completo a tres clases con una salida softmax construida con operaciones de `Value`, y entrénalo con los datos de tres grupos del ejemplo principal."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A batch X has shape (32, 784) and the first layer has 128 units. What shapes must W1 and b1 have, what is the output shape, and how many parameters does the layer have?",
+          "Why do we train classifiers with cross-entropy instead of mean squared error on the probabilities? Use the gradient with respect to the logit of a confidently wrong prediction.",
+          "In the graph f = tanh(a*b + c) * d, explain why df/da needs the value of b, and why the gradient of c equals the gradient of the sum node.",
+          "In an autograd engine, why must backward() visit the nodes in reverse topological order, and what goes wrong if a node's gradient is assigned instead of accumulated?"
+        ],
+        "es": [
+          "Un lote X tiene forma (32, 784) y la primera capa tiene 128 unidades. ¿Qué formas deben tener W1 y b1, cuál es la forma de la salida y cuántos parámetros tiene la capa?",
+          "¿Por qué entrenamos clasificadores con entropía cruzada en lugar de error cuadrático medio sobre las probabilidades? Usa el gradiente respecto al logit de una predicción equivocada con mucha seguridad.",
+          "En el grafo f = tanh(a*b + c) * d, explica por qué df/da necesita el valor de b, y por qué el gradiente de c es igual al gradiente del nodo de la suma.",
+          "En un motor de diferenciación automática, ¿por qué backward() debe recorrer los nodos en orden topológico inverso, y qué falla si el gradiente de un nodo se asigna en lugar de acumularse?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "From Neurons to MLPs",
+            "es": "De neuronas a MLP"
+          },
+          "definition": {
+            "en": "A neuron computes a weighted sum of its inputs plus a bias and passes it through a nonlinear activation. A layer is many neurons sharing the same input, written as X @ W + b for a batch X. A multilayer perceptron (MLP) stacks such layers with nonlinearities between them, which lets it represent functions that no linear model can.",
+            "es": "Una neurona calcula una suma ponderada de sus entradas más un sesgo y la pasa por una activación no lineal. Una capa son muchas neuronas que comparten la misma entrada, escrita como X @ W + b para un lote X. Un perceptrón multicapa (MLP) apila esas capas con no linealidades entre ellas, lo que le permite representar funciones que ningún modelo lineal puede."
+          }
+        },
+        {
+          "term": {
+            "en": "Loss Functions",
+            "es": "Funciones de pérdida"
+          },
+          "definition": {
+            "en": "A loss function turns predictions and targets into one number to minimise. Mean squared error averages squared differences and suits regression. For classification, softmax turns logits into probabilities and cross-entropy is the negative log-probability of the correct class; together their gradient with respect to the logits is p - y.",
+            "es": "Una función de pérdida convierte predicciones y objetivos en un solo número que se minimiza. El error cuadrático medio promedia las diferencias al cuadrado y sirve para regresión. Para clasificación, softmax convierte los logits en probabilidades y la entropía cruzada es el logaritmo negativo de la probabilidad de la clase correcta; juntas, su gradiente respecto a los logits es p - y."
+          }
+        },
+        {
+          "term": {
+            "en": "Backpropagation and Computational Graphs",
+            "es": "Retropropagación y grafos computacionales"
+          },
+          "definition": {
+            "en": "A computational graph records how each value was computed from others. Backpropagation computes the gradient of the output with respect to every node by applying the chain rule in reverse order: each node multiplies the gradient arriving from above by its local derivative and passes the result to its inputs, adding contributions when a value is used more than once.",
+            "es": "Un grafo computacional registra cómo se calculó cada valor a partir de otros. La retropropagación calcula el gradiente de la salida respecto a cada nodo aplicando la regla de la cadena en orden inverso: cada nodo multiplica el gradiente que llega de arriba por su derivada local y pasa el resultado a sus entradas, sumando las contribuciones cuando un valor se usa más de una vez."
+          }
+        },
+        {
+          "term": {
+            "en": "Building an Autograd Engine",
+            "es": "Construir un motor de diferenciación automática"
+          },
+          "definition": {
+            "en": "Reverse-mode automatic differentiation (autograd) builds the computational graph while the forward code runs: every operation returns a new value that remembers its inputs and a small backward function. Calling backward() on the output sorts the graph topologically and runs those functions in reverse, giving exact gradients for any program built from differentiable operations.",
+            "es": "La diferenciación automática en modo inverso (autograd) construye el grafo computacional mientras corre el código hacia adelante: cada operación devuelve un valor nuevo que recuerda sus entradas y una pequeña función hacia atrás. Llamar a backward() sobre la salida ordena el grafo topológicamente y ejecuta esas funciones en orden inverso, lo que da gradientes exactos para cualquier programa hecho de operaciones derivables."
+          }
+        },
+        {
+          "term": {
+            "en": "Training an MLP End to End",
+            "es": "Entrenar un MLP de principio a fin"
+          },
+          "definition": {
+            "en": "Training repeats one loop until the loss stops improving: run the model forward on a batch, compute the loss, reset gradients to zero, backpropagate, and move every parameter a small step against its gradient. Sanity checks such as the initial loss, a gradient check and the loss curve catch most bugs before they waste hours.",
+            "es": "Entrenar repite un mismo ciclo hasta que la pérdida deja de mejorar: correr el modelo hacia adelante sobre un lote, calcular la pérdida, poner los gradientes en cero, retropropagar y mover cada parámetro un paso pequeño en contra de su gradiente. Comprobaciones como la pérdida inicial, la verificación de gradientes y la curva de pérdida detectan la mayoría de los errores antes de que hagan perder horas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "micrograd: a tiny scalar-valued autograd engine (Andrej Karpathy)",
+            "es": "micrograd: un pequeño motor de diferenciación automática escalar (Andrej Karpathy) (en inglés)"
+          },
+          "url": "https://github.com/karpathy/micrograd"
+        },
+        {
+          "label": {
+            "en": "CS231n notes: Backpropagation, Intuitions",
+            "es": "Apuntes de CS231n: intuiciones sobre la retropropagación (en inglés)"
+          },
+          "url": "https://cs231n.github.io/optimization-2/"
+        },
+        {
+          "label": {
+            "en": "Deep Learning (Goodfellow, Bengio and Courville), free online, chapter 6",
+            "es": "Deep Learning (Goodfellow, Bengio y Courville), gratis en línea, capítulo 6 (en inglés)"
+          },
+          "url": "https://www.deeplearningbook.org/"
+        },
+        {
+          "label": {
+            "en": "Neural Networks and Deep Learning (Michael Nielsen), free online book",
+            "es": "Neural Networks and Deep Learning (Michael Nielsen), libro gratuito en línea (en inglés)"
+          },
+          "url": "https://neuralnetworksanddeeplearning.com/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A batch of 64 images, each flattened to 784 numbers, enters a layer with 256 units. What is the shape of the layer's output?",
+            "es": "Un lote de 64 imágenes, cada una aplanada a 784 números, entra a una capa de 256 unidades. ¿Qué forma tiene la salida de la capa?"
+          },
+          "options": {
+            "en": [
+              "(784, 256)",
+              "(64, 256)",
+              "(256, 64)",
+              "(64, 784)"
+            ],
+            "es": [
+              "(784, 256)",
+              "(64, 256)",
+              "(256, 64)",
+              "(64, 784)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "X has shape (64, 784) and W has shape (784, 256), so X @ W has shape (64, 256): one row per example and one column per unit. The bias of shape (256,) is added to every row.",
+            "es": "X tiene forma (64, 784) y W tiene forma (784, 256), así que X @ W tiene forma (64, 256): una fila por ejemplo y una columna por unidad. El sesgo de forma (256,) se suma a cada fila."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does an MLP need a nonlinear activation between its layers?",
+            "es": "¿Por qué un MLP necesita una activación no lineal entre sus capas?"
+          },
+          "options": {
+            "en": [
+              "To keep the weights small",
+              "Without it, any stack of linear layers is equivalent to a single linear layer",
+              "To make the loss function convex",
+              "Because matrix multiplication is not associative"
+            ],
+            "es": [
+              "Para mantener los pesos pequeños",
+              "Sin ella, cualquier pila de capas lineales equivale a una sola capa lineal",
+              "Para que la función de pérdida sea convexa",
+              "Porque la multiplicación de matrices no es asociativa"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "(X W1) W2 = X (W1 W2), so two linear layers are one linear layer with matrix W1 W2. Only a nonlinearity such as ReLU or tanh between them adds expressive power (as a side effect it makes the loss non-convex).",
+            "es": "(X W1) W2 = X (W1 W2), así que dos capas lineales son una sola capa lineal con matriz W1 W2. Solo una no linealidad como ReLU o tanh entre ellas agrega poder expresivo (como efecto secundario, la pérdida deja de ser convexa)."
+          }
+        },
+        {
+          "question": {
+            "en": "Softmax is computed as exp(z_i - max(z)) / sum_j exp(z_j - max(z)). Why subtract the maximum?",
+            "es": "Softmax se calcula como exp(z_i - max(z)) / sum_j exp(z_j - max(z)). ¿Por qué se resta el máximo?"
+          },
+          "options": {
+            "en": [
+              "It changes the probabilities so the largest one is 1",
+              "It avoids overflow; the probabilities are mathematically unchanged",
+              "It makes the gradient p - y",
+              "It normalises the logits to mean zero"
+            ],
+            "es": [
+              "Cambia las probabilidades para que la mayor sea 1",
+              "Evita el desbordamiento; las probabilidades no cambian matemáticamente",
+              "Hace que el gradiente sea p - y",
+              "Normaliza los logits para que tengan media cero"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Multiplying numerator and denominator by exp(-max) cancels, so the result is identical, but the largest exponent becomes exp(0) = 1 and nothing can overflow. exp(1000) on its own raises an OverflowError in Python.",
+            "es": "Multiplicar numerador y denominador por exp(-max) se cancela, así que el resultado es idéntico, pero el exponente mayor pasa a ser exp(0) = 1 y nada puede desbordarse. exp(1000) por sí solo lanza un OverflowError en Python."
+          }
+        },
+        {
+          "question": {
+            "en": "For logits z with softmax probabilities p and true class y (one-hot), what is the gradient of the cross-entropy loss with respect to z?",
+            "es": "Para logits z con probabilidades softmax p y clase verdadera y (one-hot), ¿cuál es el gradiente de la pérdida de entropía cruzada respecto a z?"
+          },
+          "options": {
+            "en": [
+              "-log p",
+              "p - y",
+              "(p - y) * p * (1 - p)",
+              "y / p"
+            ],
+            "es": [
+              "-log p",
+              "p - y",
+              "(p - y) * p * (1 - p)",
+              "y / p"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The softmax Jacobian and the derivative of the log cancel neatly, leaving p - y. The option with p(1 - p) is what you get with a sigmoid and mean squared error, whose extra factor makes the gradient vanish when the model is confidently wrong.",
+            "es": "El jacobiano de softmax y la derivada del logaritmo se cancelan limpiamente y queda p - y. La opción con p(1 - p) es lo que se obtiene con una sigmoide y error cuadrático medio, cuyo factor extra hace que el gradiente se desvanezca cuando el modelo se equivoca con mucha seguridad."
+          }
+        },
+        {
+          "question": {
+            "en": "In f = a * b with a = 3 and b = -2, and df/df = 1, what are df/da and df/db?",
+            "es": "En f = a * b con a = 3 y b = -2, y df/df = 1, ¿cuánto valen df/da y df/db?"
+          },
+          "options": {
+            "en": [
+              "3 and -2",
+              "-2 and 3",
+              "1 and 1",
+              "-6 and -6"
+            ],
+            "es": [
+              "3 y -2",
+              "-2 y 3",
+              "1 y 1",
+              "-6 y -6"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A multiplication node swaps its inputs: df/da = b = -2 and df/db = a = 3. An addition node would instead pass the upstream gradient unchanged to both inputs.",
+            "es": "Un nodo de multiplicación intercambia sus entradas: df/da = b = -2 y df/db = a = 3. Un nodo de suma, en cambio, pasaría el gradiente de arriba sin cambios a ambas entradas."
+          }
+        },
+        {
+          "question": {
+            "en": "In an autograd engine, y = a * a + a with a = 3. What must a.grad be after y.backward(), and what bug would give 1 instead?",
+            "es": "En un motor de diferenciación automática, y = a * a + a con a = 3. ¿Cuánto debe valer a.grad después de y.backward(), y qué error daría 1?"
+          },
+          "options": {
+            "en": [
+              "7; assigning gradients with = so the last contribution overwrites the others",
+              "6; forgetting the + node",
+              "9; using the value instead of the gradient",
+              "1; that is correct"
+            ],
+            "es": [
+              "7; asignar los gradientes con = de modo que la última contribución sobrescribe a las demás",
+              "6; olvidar el nodo +",
+              "9; usar el valor en lugar del gradiente",
+              "1; eso es correcto"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "dy/da = 2a + 1 = 7. The value a reaches y along three paths (twice through the product, once through the sum) and the contributions must be added. If backward rules write self.grad = ... instead of +=, only the last path survives.",
+            "es": "dy/da = 2a + 1 = 7. El valor a llega a y por tres caminos (dos por el producto y uno por la suma) y las contribuciones deben sumarse. Si las reglas hacia atrás escriben self.grad = ... en lugar de +=, solo sobrevive el último camino."
+          }
+        },
+        {
+          "question": {
+            "en": "A 3-class classifier starts training with a loss of 4.6. What does that suggest?",
+            "es": "Un clasificador de 3 clases empieza a entrenar con una pérdida de 4,6. ¿Qué sugiere eso?"
+          },
+          "options": {
+            "en": [
+              "Everything is fine; losses always start high",
+              "The initial logits are too large or there is a bug, since a fresh model should be near ln 3 = 1.10",
+              "The learning rate is too small",
+              "The model is already overfitting"
+            ],
+            "es": [
+              "Todo está bien; las pérdidas siempre empiezan altas",
+              "Los logits iniciales son demasiado grandes o hay un error, porque un modelo recién creado debería estar cerca de ln 3 = 1,10",
+              "La tasa de aprendizaje es demasiado pequeña",
+              "El modelo ya está sobreajustando"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With small random weights the softmax is nearly uniform, so the expected cross-entropy is -ln(1/3) = 1.10. A much larger value means the model is confidently wrong from the start, usually because of a bad initialisation, unscaled inputs or a bug in the loss.",
+            "es": "Con pesos aleatorios pequeños la softmax es casi uniforme, así que la entropía cruzada esperada es -ln(1/3) = 1,10. Un valor mucho mayor significa que el modelo se equivoca con seguridad desde el principio, por lo general por una mala inicialización, entradas sin escalar o un error en la pérdida."
+          }
+        }
+      ]
+    },
+    "dl-training": {
+      "minutes": 115,
+      "prerequisites": [
+        "dl-foundations"
+      ],
+      "whyItMatters": {
+        "en": "Knowing how backpropagation works is not the same as getting a deep network to train. In practice the same architecture can reach state-of-the-art accuracy or stay stuck at chance depending on choices that look minor: the learning rate, the optimiser, the scale of the initial weights, whether activations are normalised, how much regularisation is applied. These choices interact, and when something goes wrong the symptoms are vague: a loss that plateaus, explodes to `nan` or falls on the training set while the validation loss climbs. This module turns those choices into things you can reason about and measure. You will race four optimisers on the same narrow valley and see why momentum and Adam help, push a batch through eight layers to watch signals vanish or explode, regularise a model that has more parameters than data points, implement batch and layer normalisation, and run the checks experienced practitioners do before trusting a training run. Everything runs in seconds in plain Python, and each example names the PyTorch call you would use in real work.",
+        "es": "Saber cómo funciona la retropropagación no es lo mismo que lograr que una red profunda entrene. En la práctica, la misma arquitectura puede llegar a una exactitud de punta o quedarse atorada al nivel del azar según decisiones que parecen menores: la tasa de aprendizaje, el optimizador, la escala de los pesos iniciales, si las activaciones se normalizan, cuánta regularización se aplica. Esas decisiones interactúan, y cuando algo sale mal los síntomas son vagos: una pérdida que se estanca, que explota a `nan` o que baja en el entrenamiento mientras la de validación sube. Este módulo convierte esas decisiones en cosas que puedes razonar y medir. Vas a poner a competir cuatro optimizadores en el mismo valle angosto y verás por qué ayudan el momento y Adam, a empujar un lote por ocho capas para ver cómo las señales se desvanecen o explotan, a regularizar un modelo con más parámetros que datos, a implementar la normalización por lotes y por capa, y a hacer las comprobaciones que hacen los profesionales con experiencia antes de confiar en un entrenamiento. Todo corre en segundos en Python puro, y cada ejemplo nombra la llamada de PyTorch que usarías en un trabajo real."
+      },
+      "objectives": {
+        "en": [
+          "Implement SGD, momentum, RMSProp and Adam (with bias correction), compare them on an ill-conditioned problem and explain the role of each moment estimate.",
+          "Measure how activation and gradient scales evolve through depth, and choose Xavier or He initialisation to keep them stable for tanh or ReLU.",
+          "Apply weight decay, early stopping with patience, inverted dropout and data augmentation, and diagnose overfitting from the gap between training and validation loss.",
+          "Implement the batch-norm forward pass in training and evaluation modes (with running statistics) and layer norm, and explain when each is used.",
+          "Debug training systematically: check the initial loss, run a learning-rate range test, overfit a tiny batch, and recognise healthy, diverging and buggy loss curves."
+        ],
+        "es": [
+          "Implementar SGD, momento, RMSProp y Adam (con corrección de sesgo), compararlos en un problema mal condicionado y explicar el papel de cada estimación de momentos.",
+          "Medir cómo evolucionan las escalas de activaciones y gradientes con la profundidad, y elegir la inicialización de Xavier o de He para mantenerlas estables con tanh o ReLU.",
+          "Aplicar decaimiento de pesos, parada temprana con paciencia, dropout invertido y aumento de datos, y diagnosticar el sobreajuste por la brecha entre la pérdida de entrenamiento y la de validación.",
+          "Implementar la pasada hacia adelante de la normalización por lotes en modo de entrenamiento y de evaluación (con estadísticas acumuladas) y la normalización por capa, y explicar cuándo se usa cada una.",
+          "Depurar el entrenamiento de forma sistemática: revisar la pérdida inicial, hacer una prueba de rango de la tasa de aprendizaje, sobreajustar un lote diminuto y reconocer curvas de pérdida sanas, divergentes y con errores."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The training loop, softmax cross-entropy and backpropagation from Neural Networks from Scratch",
+          "Mean, variance and standard deviation from Statistics for CS",
+          "Overfitting, validation splits and regularisation from Machine Learning"
+        ],
+        "es": [
+          "El ciclo de entrenamiento, la softmax con entropía cruzada y la retropropagación de Redes neuronales desde cero",
+          "Media, varianza y desviación estándar de Estadística para computación",
+          "Sobreajuste, conjuntos de validación y regularización de Aprendizaje automático"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Plain SGD's learning rate is limited by the steepest direction, so it crawls along flat ones. Momentum averages gradients to build speed along consistent directions; RMSProp divides by a running RMS to equalise scales; Adam combines both with bias correction.",
+          "Signals shrink or grow geometrically with depth unless each layer preserves variance. Xavier (std 1/sqrt(fan_in)) suits tanh and He (std sqrt(2/fan_in)) suits ReLU; too small vanishes, too large saturates or explodes.",
+          "Regularisation trades a little training fit for better generalisation: weight decay shrinks weights every step, early stopping keeps the best validation checkpoint, dropout trains an ensemble of thinned networks, and augmentation adds plausible variations of the data.",
+          "Batch norm standardises each feature over the batch, then applies a learned scale and shift; at test time it uses running averages. Layer norm standardises each sample over its features and behaves the same in training and inference, which is why transformers use it.",
+          "Most failed runs are caught by cheap checks: the initial loss should match chance, a tiny batch should be overfit to near zero, the learning rate should come from a range test, and the loss curve should be plotted, not guessed."
+        ],
+        "es": [
+          "La tasa de aprendizaje de SGD simple está limitada por la dirección más empinada, así que avanza a paso de tortuga en las planas. El momento promedia gradientes para ganar velocidad en las direcciones consistentes; RMSProp divide entre una RMS acumulada para igualar escalas; Adam combina ambos con corrección de sesgo.",
+          "Las señales se encogen o crecen de forma geométrica con la profundidad a menos que cada capa conserve la varianza. Xavier (desviación 1/sqrt(fan_in)) va bien con tanh y He (desviación sqrt(2/fan_in)) con ReLU; si es demasiado pequeña se desvanece y si es demasiado grande se satura o explota.",
+          "La regularización cambia un poco de ajuste en el entrenamiento por mejor generalización: el decaimiento de pesos los encoge en cada paso, la parada temprana conserva el mejor punto de control en validación, dropout entrena un conjunto de redes adelgazadas y el aumento de datos agrega variaciones plausibles de los datos.",
+          "La normalización por lotes estandariza cada característica sobre el lote y luego aplica una escala y un desplazamiento aprendidos; en prueba usa promedios acumulados. La normalización por capa estandariza cada ejemplo sobre sus características y se comporta igual en entrenamiento e inferencia, por eso la usan los transformers.",
+          "La mayoría de los entrenamientos fallidos se detectan con comprobaciones baratas: la pérdida inicial debe coincidir con la del azar, un lote diminuto debe sobreajustarse casi a cero, la tasa de aprendizaje debe salir de una prueba de rango y la curva de pérdida se grafica, no se adivina."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Comparing optimisers at a single shared learning rate; each needs its own tuned rate, and Adam's good default (around 1e-3) is not SGD's.",
+          "Initialising every weight with the same value or with a fixed std such as 1.0 regardless of layer width, so units stay identical or saturate.",
+          "Forgetting `model.eval()` at test time, so dropout keeps zeroing units and batch norm uses the statistics of the test batch.",
+          "Adding L2 to Adam's gradient (classic L2 regularisation) when you meant decoupled weight decay (AdamW); with adaptive optimisers they behave differently."
+        ],
+        "es": [
+          "Comparar optimizadores con una sola tasa de aprendizaje compartida; cada uno necesita su propia tasa ajustada, y el buen valor por defecto de Adam (alrededor de 1e-3) no es el de SGD.",
+          "Inicializar todos los pesos con el mismo valor o con una desviación fija como 1,0 sin importar el ancho de la capa, de modo que las unidades quedan idénticas o se saturan.",
+          "Olvidar `model.eval()` en la etapa de prueba, de modo que dropout sigue anulando unidades y la normalización por lotes usa las estadísticas del lote de prueba.",
+          "Sumar L2 al gradiente de Adam (la regularización L2 clásica) cuando querías decaimiento de pesos desacoplado (AdamW); con optimizadores adaptativos se comportan distinto."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the optimiser race, add Nesterov momentum (evaluate the gradient at p - lr * beta * v) and report when it first reaches f < 0.001.",
+          "Core: in the initialisation example, add a ReLU network with std 1.0 and explain the activation and gradient rows using the factor sqrt(fan_in) * std * sqrt(1/2) per layer.",
+          "Core: in the regularisation example, sweep weight decay over 0.01, 0.03, 0.1 and 0.3, print train and validation MSE, and pick the value with the best validation loss.",
+          "Stretch: add dropout to the hidden layer of the main example (masks only in training) and compare the validation curves with and without it at the same number of epochs."
+        ],
+        "es": [
+          "Calentamiento: en la carrera de optimizadores, agrega momento de Nesterov (evalúa el gradiente en p - lr * beta * v) e informa cuándo llega por primera vez a f < 0,001.",
+          "Núcleo: en el ejemplo de inicialización, agrega una red ReLU con desviación 1,0 y explica las filas de activaciones y gradientes con el factor sqrt(fan_in) * desviación * sqrt(1/2) por capa.",
+          "Núcleo: en el ejemplo de regularización, recorre el decaimiento de pesos en 0,01, 0,03, 0,1 y 0,3, imprime el MSE de entrenamiento y validación y elige el valor con mejor pérdida de validación.",
+          "Reto: agrega dropout a la capa oculta del ejemplo principal (máscaras solo en entrenamiento) y compara las curvas de validación con y sin dropout con el mismo número de épocas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "On f(x, y) = 0.5 (x^2 + 100 y^2), why can plain gradient descent not simply use a larger learning rate to speed up along x, and how do momentum and Adam each get around this?",
+          "A 50-layer ReLU network initialised with std 0.01 trains extremely slowly. Explain what happens to activations and gradients layer by layer and what initialisation you would use instead.",
+          "Your training loss keeps falling while the validation loss starts rising at epoch 30. Name three different remedies from this module and what each one changes.",
+          "Why does batch norm need running statistics at test time, and why do transformers use layer norm instead of batch norm?"
+        ],
+        "es": [
+          "En f(x, y) = 0,5 (x^2 + 100 y^2), ¿por qué el descenso por gradiente simple no puede usar una tasa de aprendizaje más grande para avanzar más rápido en x, y cómo lo resuelven el momento y Adam?",
+          "Una red ReLU de 50 capas inicializada con desviación 0,01 entrena lentísimo. Explica qué les pasa a las activaciones y a los gradientes capa por capa y qué inicialización usarías en su lugar.",
+          "Tu pérdida de entrenamiento sigue bajando mientras la de validación empieza a subir en la época 30. Nombra tres remedios distintos de este módulo y qué cambia cada uno.",
+          "¿Por qué la normalización por lotes necesita estadísticas acumuladas en la etapa de prueba, y por qué los transformers usan normalización por capa en lugar de por lotes?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Gradient Descent Variants",
+            "es": "Variantes del descenso por gradiente"
+          },
+          "definition": {
+            "en": "Optimisers decide how gradients become parameter updates. SGD steps against the current (mini-batch) gradient; momentum keeps a velocity, a running sum of past gradients; RMSProp divides each step by a running root-mean-square of that parameter's gradients; Adam combines a momentum estimate and an RMS estimate, both bias-corrected, and is the common default.",
+            "es": "Los optimizadores deciden cómo se convierten los gradientes en actualizaciones de los parámetros. SGD da un paso en contra del gradiente actual (del minilote); el momento guarda una velocidad, una suma acumulada de gradientes pasados; RMSProp divide cada paso entre una raíz cuadrática media acumulada de los gradientes de ese parámetro; Adam combina una estimación de momento y una de RMS, ambas con corrección de sesgo, y es la opción por defecto más común."
+          }
+        },
+        {
+          "term": {
+            "en": "Initialisation and Vanishing Gradients",
+            "es": "Inicialización y gradientes que se desvanecen"
+          },
+          "definition": {
+            "en": "Because the forward signal and the backward gradient are multiplied by every layer's weights and activation slopes, their scale changes geometrically with depth. Vanishing gradients stop early layers from learning and exploding ones make training diverge. Variance-preserving initialisations (Xavier for tanh, He for ReLU), normalisation and residual connections keep the scales near 1.",
+            "es": "Como la señal hacia adelante y el gradiente hacia atrás se multiplican por los pesos y las pendientes de activación de cada capa, su escala cambia de forma geométrica con la profundidad. Los gradientes que se desvanecen impiden que las primeras capas aprendan y los que explotan hacen que el entrenamiento diverja. Las inicializaciones que conservan la varianza (Xavier para tanh, He para ReLU), la normalización y las conexiones residuales mantienen las escalas cerca de 1."
+          }
+        },
+        {
+          "term": {
+            "en": "Regularisation",
+            "es": "Regularización"
+          },
+          "definition": {
+            "en": "Regularisation is any technique that reduces overfitting, the gap between training and validation performance. Common forms in deep learning are weight decay (shrinking weights toward zero each step), early stopping (keeping the checkpoint with the best validation loss), dropout (randomly zeroing units during training) and data augmentation (training on label-preserving transformations of the inputs).",
+            "es": "La regularización es cualquier técnica que reduce el sobreajuste, la brecha entre el desempeño en entrenamiento y en validación. Las formas comunes en aprendizaje profundo son el decaimiento de pesos (encoger los pesos hacia cero en cada paso), la parada temprana (conservar el punto de control con la mejor pérdida de validación), dropout (anular unidades al azar durante el entrenamiento) y el aumento de datos (entrenar con transformaciones de las entradas que conservan la etiqueta)."
+          }
+        },
+        {
+          "term": {
+            "en": "Batch and Layer Normalisation",
+            "es": "Normalización por lotes y por capa"
+          },
+          "definition": {
+            "en": "Normalisation layers standardise activations to zero mean and unit variance and then apply a learned scale gamma and shift beta. Batch norm computes the statistics per feature across the mini-batch and switches to running averages at inference; layer norm computes them per example across its features, so it does not depend on the batch at all.",
+            "es": "Las capas de normalización estandarizan las activaciones a media cero y varianza uno y luego aplican una escala gamma y un desplazamiento beta aprendidos. La normalización por lotes calcula las estadísticas por característica a lo largo del minilote y en inferencia cambia a promedios acumulados; la normalización por capa las calcula por ejemplo a lo largo de sus características, así que no depende del lote en absoluto."
+          }
+        },
+        {
+          "term": {
+            "en": "Debugging Training",
+            "es": "Depuración del entrenamiento"
+          },
+          "definition": {
+            "en": "Debugging training means verifying each part of the pipeline with cheap experiments before running expensive ones: compare the initial loss with its expected value, overfit a handful of examples to confirm the model and loop can learn, pick the learning rate with a range test, and read training and validation loss curves to spot divergence, plateaus, bugs and overfitting.",
+            "es": "Depurar el entrenamiento significa verificar cada parte del proceso con experimentos baratos antes de lanzar los caros: comparar la pérdida inicial con su valor esperado, sobreajustar un puñado de ejemplos para confirmar que el modelo y el ciclo pueden aprender, elegir la tasa de aprendizaje con una prueba de rango y leer las curvas de pérdida de entrenamiento y validación para detectar divergencias, estancamientos, errores y sobreajuste."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "A Recipe for Training Neural Networks (Andrej Karpathy)",
+            "es": "A Recipe for Training Neural Networks (Andrej Karpathy) (en inglés)"
+          },
+          "url": "https://karpathy.github.io/2019/04/25/recipe/"
+        },
+        {
+          "label": {
+            "en": "CS231n notes: Neural Networks Part 3, learning and evaluation",
+            "es": "Apuntes de CS231n: redes neuronales, parte 3, aprendizaje y evaluación (en inglés)"
+          },
+          "url": "https://cs231n.github.io/neural-networks-3/"
+        },
+        {
+          "label": {
+            "en": "Adam: A Method for Stochastic Optimization (Kingma and Ba, 2014)",
+            "es": "Adam: A Method for Stochastic Optimization (Kingma y Ba, 2014) (en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1412.6980"
+        },
+        {
+          "label": {
+            "en": "Batch Normalization (Ioffe and Szegedy, 2015)",
+            "es": "Batch Normalization (Ioffe y Szegedy, 2015) (en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1502.03167"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "On f(x, y) = 0.5 (x^2 + 100 y^2), plain gradient descent diverges above which learning rate?",
+            "es": "En f(x, y) = 0,5 (x^2 + 100 y^2), ¿por encima de qué tasa de aprendizaje diverge el descenso por gradiente simple?"
+          },
+          "options": {
+            "en": [
+              "2",
+              "0.2",
+              "0.02",
+              "0.002"
+            ],
+            "es": [
+              "2",
+              "0,2",
+              "0,02",
+              "0,002"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Along y the update is y <- y (1 - 100 lr), which shrinks only if |1 - 100 lr| < 1, that is lr < 2/100 = 0.02. The steepest direction sets the limit, so along x, where the curvature is 1, each step can shrink the error by at most 2%.",
+            "es": "En y la actualización es y <- y (1 - 100 lr), que solo se encoge si |1 - 100 lr| < 1, es decir lr < 2/100 = 0,02. La dirección más empinada fija el límite, así que en x, donde la curvatura es 1, cada paso puede reducir el error como mucho un 2 %."
+          }
+        },
+        {
+          "question": {
+            "en": "What does Adam's bias correction m / (1 - beta1^t) fix?",
+            "es": "¿Qué corrige la corrección de sesgo de Adam, m / (1 - beta1^t)?"
+          },
+          "options": {
+            "en": [
+              "Gradients that are too large",
+              "The moment estimates start at zero, so early averages are biased toward zero",
+              "The learning rate decaying too fast",
+              "Numerical overflow in v"
+            ],
+            "es": [
+              "Gradientes demasiado grandes",
+              "Las estimaciones de momentos empiezan en cero, así que los primeros promedios están sesgados hacia cero",
+              "Que la tasa de aprendizaje decaiga demasiado rápido",
+              "El desbordamiento numérico en v"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "After one step m = (1 - beta1) g = 0.1 g, far smaller than g. Dividing by 1 - beta1^t (0.1 at t = 1) rescales it to g; as t grows the correction tends to 1 and disappears. The same applies to v with beta2.",
+            "es": "Después de un paso m = (1 - beta1) g = 0,1 g, mucho menor que g. Dividir entre 1 - beta1^t (0,1 en t = 1) lo reescala a g; a medida que t crece, la corrección tiende a 1 y desaparece. Lo mismo vale para v con beta2."
+          }
+        },
+        {
+          "question": {
+            "en": "Which initialisation keeps activations stable in a deep ReLU network with fan-in n?",
+            "es": "¿Qué inicialización mantiene estables las activaciones en una red ReLU profunda con fan-in n?"
+          },
+          "options": {
+            "en": [
+              "All weights 0",
+              "Gaussian with std 1",
+              "Gaussian with std sqrt(2/n) (He)",
+              "Gaussian with std 0.01"
+            ],
+            "es": [
+              "Todos los pesos en 0",
+              "Gaussiana con desviación 1",
+              "Gaussiana con desviación sqrt(2/n) (He)",
+              "Gaussiana con desviación 0,01"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "ReLU zeroes about half of its inputs, halving the variance, so He initialisation doubles the variance of Xavier's 1/n to compensate. All zeros makes every unit identical (no symmetry breaking), std 1 explodes for wide layers and 0.01 vanishes.",
+            "es": "ReLU anula cerca de la mitad de sus entradas y reduce la varianza a la mitad, así que la inicialización de He duplica la varianza 1/n de Xavier para compensar. Todo en cero hace que todas las unidades sean idénticas (no rompe la simetría), la desviación 1 explota en capas anchas y 0,01 se desvanece."
+          }
+        },
+        {
+          "question": {
+            "en": "With inverted dropout at p = 0.5, what happens at test time?",
+            "es": "Con dropout invertido y p = 0,5, ¿qué pasa en la etapa de prueba?"
+          },
+          "options": {
+            "en": [
+              "Half of the units are still zeroed at random",
+              "Nothing: all units are used unscaled, because training already scaled survivors by 2",
+              "Every activation is multiplied by 0.5",
+              "Dropout is replaced by batch norm"
+            ],
+            "es": [
+              "La mitad de las unidades se siguen anulando al azar",
+              "Nada: se usan todas las unidades sin escalar, porque en el entrenamiento ya se multiplicó a las sobrevivientes por 2",
+              "Cada activación se multiplica por 0,5",
+              "Dropout se reemplaza por normalización por lotes"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Inverted dropout divides surviving activations by 1 - p during training so their expected value matches the full network. At test time (model.eval()) dropout is the identity. The 'multiply by 0.5 at test time' option is the original, non-inverted formulation.",
+            "es": "El dropout invertido divide las activaciones sobrevivientes entre 1 - p durante el entrenamiento para que su valor esperado coincida con la red completa. En prueba (model.eval()) dropout es la identidad. La opción de «multiplicar por 0,5 en prueba» es la formulación original, no invertida."
+          }
+        },
+        {
+          "question": {
+            "en": "Batch norm in training mode normalises each feature using...",
+            "es": "La normalización por lotes en modo de entrenamiento normaliza cada característica usando..."
+          },
+          "options": {
+            "en": [
+              "The mean and variance of that feature across the current mini-batch",
+              "The mean and variance of each sample across its features",
+              "Fixed statistics computed once on the whole dataset",
+              "The learned parameters gamma and beta only"
+            ],
+            "es": [
+              "La media y la varianza de esa característica en el minilote actual",
+              "La media y la varianza de cada ejemplo a lo largo de sus características",
+              "Estadísticas fijas calculadas una vez sobre todo el conjunto de datos",
+              "Solo los parámetros aprendidos gamma y beta"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Batch norm uses per-feature statistics over the batch (and updates running averages for inference). Per-sample statistics across features describe layer norm. Gamma and beta are applied after normalising, to restore any useful scale and shift.",
+            "es": "La normalización por lotes usa estadísticas por característica sobre el lote (y actualiza promedios acumulados para la inferencia). Las estadísticas por ejemplo a lo largo de las características describen la normalización por capa. Gamma y beta se aplican después de normalizar, para recuperar cualquier escala y desplazamiento útiles."
+          }
+        },
+        {
+          "question": {
+            "en": "A new 10-class model's first loss is 2.30. Then you train on just 8 examples for 300 steps and the loss stays at 2.1. What is the most likely conclusion?",
+            "es": "La primera pérdida de un modelo nuevo de 10 clases es 2,30. Luego entrenas con solo 8 ejemplos durante 300 pasos y la pérdida se queda en 2,1. ¿Cuál es la conclusión más probable?"
+          },
+          "options": {
+            "en": [
+              "The model needs more data",
+              "There is a bug in the model, loss or training loop, because a working setup can memorise 8 examples",
+              "The learning rate schedule needs warm-up",
+              "The initial loss shows overfitting"
+            ],
+            "es": [
+              "El modelo necesita más datos",
+              "Hay un error en el modelo, la pérdida o el ciclo de entrenamiento, porque un sistema que funciona puede memorizar 8 ejemplos",
+              "El calendario de la tasa de aprendizaje necesita calentamiento",
+              "La pérdida inicial muestra sobreajuste"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The initial loss ln 10 = 2.30 is exactly what chance predicts, so that check passes. But any reasonable network should drive the loss on 8 examples close to zero; failing to do so points to a bug (labels misaligned, gradients not applied, zero_grad missing, wrong loss inputs) or a far too small learning rate.",
+            "es": "La pérdida inicial ln 10 = 2,30 es justo lo que predice el azar, así que esa comprobación pasa. Pero cualquier red razonable debería llevar la pérdida de 8 ejemplos casi a cero; no lograrlo apunta a un error (etiquetas desalineadas, gradientes que no se aplican, falta zero_grad, entradas equivocadas a la pérdida) o a una tasa de aprendizaje demasiado pequeña."
+          }
+        }
+      ]
+    },
+    "dl-architectures": {
+      "minutes": 125,
+      "prerequisites": [
+        "dl-training"
+      ],
+      "whyItMatters": {
+        "en": "A plain MLP treats its input as an unordered list of numbers: shift an image one pixel or reorder the words of a sentence and, as far as the first layer is concerned, it is a completely new input. The architectures in this module succeeded because they build structure into the network. Convolutional networks assume that useful patterns are local and can appear anywhere, so they slide the same small filter over the whole image; that single idea cut the parameters of vision models by orders of magnitude and drove the deep learning revolution from LeNet to AlexNet and ResNet. Recurrent networks assume that a sequence is read in order with a memory carried from step to step, which made speech recognition and machine translation work, and their failure modes, vanishing and exploding gradients, explain why LSTMs were invented and why transformers later replaced them. Embeddings turn discrete symbols such as words or product IDs into vectors whose geometry captures meaning, and they sit at the input of every language model you will build in the next module. Every architecture here is implemented from scratch on tiny inputs, including a CNN that learns to read 8x8 digits.",
+        "es": "Un MLP simple trata su entrada como una lista desordenada de números: desplaza una imagen un píxel o reordena las palabras de una oración y, para la primera capa, es una entrada completamente nueva. Las arquitecturas de este módulo triunfaron porque incorporan estructura a la red. Las redes convolucionales suponen que los patrones útiles son locales y pueden aparecer en cualquier lugar, así que deslizan el mismo filtro pequeño por toda la imagen; esa sola idea redujo los parámetros de los modelos de visión en órdenes de magnitud e impulsó la revolución del aprendizaje profundo, de LeNet a AlexNet y ResNet. Las redes recurrentes suponen que una secuencia se lee en orden con una memoria que pasa de un paso al siguiente, lo que hizo funcionar el reconocimiento de voz y la traducción automática, y sus modos de falla, los gradientes que se desvanecen o explotan, explican por qué se inventaron las LSTM y por qué después las reemplazaron los transformers. Los embeddings convierten símbolos discretos como palabras o identificadores de productos en vectores cuya geometría captura el significado, y están a la entrada de cada modelo de lenguaje que construirás en el siguiente módulo. Cada arquitectura se implementa desde cero con entradas diminutas, incluida una CNN que aprende a leer dígitos de 8x8."
+      },
+      "objectives": {
+        "en": [
+          "Compute 2D convolutions with stride and padding by hand, predict output sizes with floor((n + 2p - k)/s) + 1, and explain weight sharing and parameter counts.",
+          "Apply max pooling, trace the shapes and parameters of LeNet-5, and explain why residual connections make very deep networks trainable.",
+          "Run a recurrent network step by step, derive backpropagation through time for a scalar RNN, and explain vanishing and exploding gradients as a product of per-step factors, with gradient clipping as a remedy.",
+          "Compute the forward pass of LSTM and GRU cells gate by gate and explain how the additive cell-state update preserves gradients.",
+          "Use embeddings as lookup tables, train them from context with a skip-gram objective, and compare words with cosine similarity."
+        ],
+        "es": [
+          "Calcular convoluciones 2D con paso y relleno a mano, predecir tamaños de salida con floor((n + 2p - k)/s) + 1 y explicar los pesos compartidos y el conteo de parámetros.",
+          "Aplicar max pooling, seguir las formas y los parámetros de LeNet-5 y explicar por qué las conexiones residuales hacen entrenables a las redes muy profundas.",
+          "Ejecutar una red recurrente paso a paso, deducir la retropropagación a través del tiempo para una RNN escalar y explicar los gradientes que se desvanecen o explotan como un producto de factores por paso, con el recorte de gradientes como remedio.",
+          "Calcular la pasada hacia adelante de las celdas LSTM y GRU compuerta por compuerta y explicar cómo la actualización aditiva del estado de celda conserva los gradientes.",
+          "Usar los embeddings como tablas de consulta, entrenarlos a partir del contexto con un objetivo skip-gram y comparar palabras con la similitud coseno."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Initialisation, normalisation and the training loop from Training Deep Networks",
+          "Backpropagation and the chain rule from Neural Networks from Scratch",
+          "Dot products, norms and the cosine of an angle from Linear Algebra for CS"
+        ],
+        "es": [
+          "Inicialización, normalización y el ciclo de entrenamiento de Entrenamiento de redes profundas",
+          "La retropropagación y la regla de la cadena de Redes neuronales desde cero",
+          "Productos punto, normas y el coseno de un ángulo de Álgebra lineal para computación"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A convolution slides one small kernel over the input and computes a dot product at every position, so the same weights detect the same pattern anywhere. Output size is floor((n + 2p - k)/s) + 1, and a 3x3 filter has 9 weights no matter how big the image is.",
+          "Pooling summarises small neighbourhoods, shrinking feature maps and adding tolerance to small shifts. Classic CNNs alternate conv and pool layers then classify with dense layers; ResNets add skip connections y = x + f(x) so the gradient has an identity path.",
+          "An RNN reuses the same weights at every time step. Backpropagation through time multiplies one Jacobian factor per step, so gradients shrink or grow geometrically with sequence length; clipping fixes explosion but not vanishing.",
+          "LSTMs add a cell state updated additively, c = f * c + i * g, controlled by forget, input and output gates. When the forget gate is near 1 the gradient flows back almost unchanged, giving memory over long ranges; GRUs achieve similar behaviour with two gates.",
+          "An embedding layer is a learnable lookup table, equivalent to multiplying a one-hot vector by a matrix. Trained to predict context, embeddings place words that appear in similar contexts close together, measured by cosine similarity."
+        ],
+        "es": [
+          "Una convolución desliza un kernel pequeño sobre la entrada y calcula un producto punto en cada posición, así que los mismos pesos detectan el mismo patrón en cualquier lugar. El tamaño de salida es floor((n + 2p - k)/s) + 1, y un filtro de 3x3 tiene 9 pesos sin importar el tamaño de la imagen.",
+          "El pooling resume vecindarios pequeños, reduce los mapas de características y agrega tolerancia a desplazamientos pequeños. Las CNN clásicas alternan capas de convolución y pooling y luego clasifican con capas densas; las ResNet agregan conexiones residuales y = x + f(x) para que el gradiente tenga un camino identidad.",
+          "Una RNN reutiliza los mismos pesos en cada paso de tiempo. La retropropagación a través del tiempo multiplica un factor jacobiano por paso, así que los gradientes se encogen o crecen de forma geométrica con la longitud de la secuencia; el recorte arregla la explosión pero no el desvanecimiento.",
+          "Las LSTM agregan un estado de celda que se actualiza de forma aditiva, c = f * c + i * g, controlado por las compuertas de olvido, entrada y salida. Cuando la compuerta de olvido está cerca de 1, el gradiente fluye hacia atrás casi sin cambios, lo que da memoria de largo alcance; las GRU logran un comportamiento parecido con dos compuertas.",
+          "Una capa de embedding es una tabla de consulta que se aprende, equivalente a multiplicar un vector one-hot por una matriz. Entrenados para predecir el contexto, los embeddings colocan cerca las palabras que aparecen en contextos parecidos, lo que se mide con la similitud coseno."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Getting conv output sizes wrong by forgetting padding or stride, then hitting a shape mismatch at the first dense layer; compute the size of every layer before writing code.",
+          "Assuming pooling or convolution makes a network fully translation invariant; small shifts are tolerated, large ones and rotations need augmentation or more layers.",
+          "Training RNNs on long sequences without gradient clipping, so a single exploding batch turns the weights into `nan`.",
+          "Comparing embeddings with Euclidean distance or raw dot products when their norms differ a lot, instead of cosine similarity; and forgetting that embeddings inherit the biases of their training text."
+        ],
+        "es": [
+          "Calcular mal los tamaños de salida de una convolución por olvidar el relleno o el paso, y chocar con un error de dimensiones en la primera capa densa; calcula el tamaño de cada capa antes de escribir código.",
+          "Suponer que el pooling o la convolución hacen a una red totalmente invariante a traslaciones; se toleran desplazamientos pequeños, pero los grandes y las rotaciones necesitan aumento de datos o más capas.",
+          "Entrenar RNN con secuencias largas sin recortar gradientes, de modo que un solo lote que explota convierte los pesos en `nan`.",
+          "Comparar embeddings con distancia euclidiana o productos punto crudos cuando sus normas son muy distintas, en lugar de la similitud coseno; y olvidar que los embeddings heredan los sesgos del texto con el que se entrenaron."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the convolution example, draw the digit 4 as an 8x8 grid and print its three feature maps. Which kernel responds most, and where?",
+          "Core: in the pooling example, add global average pooling over each 6x6 map and compare how many values change after a 1-pixel shift, against 2x2 max pooling.",
+          "Core: in the RNN example, compute the BPTT gradient of h_6 with respect to the weight w (not h_0) by summing over time steps, and verify it with finite differences.",
+          "Stretch: in the main example, replace the 2x2 max-pool with global max pooling per filter (8 features), retrain, and compare train and test accuracy and the number of dense parameters."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de convolución, dibuja el dígito 4 en una cuadrícula de 8x8 e imprime sus tres mapas de características. ¿Qué kernel responde más y dónde?",
+          "Núcleo: en el ejemplo de pooling, agrega un pooling promedio global sobre cada mapa de 6x6 y compara cuántos valores cambian tras un desplazamiento de 1 píxel, frente al max pooling de 2x2.",
+          "Núcleo: en el ejemplo de RNN, calcula el gradiente BPTT de h_6 respecto al peso w (no a h_0) sumando sobre los pasos de tiempo, y verifícalo con diferencias finitas.",
+          "Reto: en el ejemplo principal, reemplaza el max pooling de 2x2 por un max pooling global por filtro (8 características), vuelve a entrenar y compara la exactitud en entrenamiento y prueba y el número de parámetros densos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A 32x32 RGB image goes through a conv layer with 16 filters of 5x5, stride 1 and no padding, then 2x2 max pooling. Give the output shape after each step and the number of parameters of the conv layer.",
+          "Why does adding a skip connection y = x + f(x) help gradients reach the early layers of a 100-layer network, even if f's own gradients are small?",
+          "In a vanilla RNN, write dh_T/dh_0 as a product and explain why long-range dependencies are hard to learn. Why does gradient clipping fix only half of the problem?",
+          "Explain how an embedding table is trained in skip-gram with negative sampling, and why 'cat' and 'dog' end up with a high cosine similarity even though they never appear in the same sentence in the example."
+        ],
+        "es": [
+          "Una imagen RGB de 32x32 pasa por una capa convolucional con 16 filtros de 5x5, paso 1 y sin relleno, y luego por max pooling de 2x2. Da la forma de la salida tras cada paso y el número de parámetros de la capa convolucional.",
+          "¿Por qué agregar una conexión residual y = x + f(x) ayuda a que los gradientes lleguen a las primeras capas de una red de 100 capas, aunque los gradientes propios de f sean pequeños?",
+          "En una RNN simple, escribe dh_T/dh_0 como un producto y explica por qué es difícil aprender dependencias de largo alcance. ¿Por qué el recorte de gradientes arregla solo la mitad del problema?",
+          "Explica cómo se entrena una tabla de embeddings en skip-gram con muestreo negativo, y por qué 'cat' y 'dog' terminan con una similitud coseno alta aunque en el ejemplo nunca aparecen en la misma oración."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Convolutions and Feature Maps",
+            "es": "Convoluciones y mapas de características"
+          },
+          "definition": {
+            "en": "A convolutional layer slides small learnable kernels over its input and computes a dot product at each position (technically a cross-correlation), producing one feature map per kernel. Because the same weights are shared across positions, a conv layer detects a pattern wherever it occurs and needs far fewer parameters than a dense layer; stride and padding control the output size.",
+            "es": "Una capa convolucional desliza kernels pequeños y aprendibles sobre su entrada y calcula un producto punto en cada posición (técnicamente una correlación cruzada), lo que produce un mapa de características por kernel. Como los mismos pesos se comparten entre posiciones, una capa convolucional detecta un patrón dondequiera que aparezca y necesita muchos menos parámetros que una capa densa; el paso y el relleno controlan el tamaño de la salida."
+          }
+        },
+        {
+          "term": {
+            "en": "Pooling and CNN Architectures",
+            "es": "Pooling y arquitecturas de CNN"
+          },
+          "definition": {
+            "en": "Pooling replaces each small window of a feature map by a summary, usually its maximum, which halves the resolution and tolerates small shifts. CNN architectures stack convolution, nonlinearity and pooling stages before a classifier: LeNet-5 for digits, then deeper designs such as VGG and ResNet, whose residual connections y = x + f(x) let networks with over a hundred layers train.",
+            "es": "El pooling reemplaza cada ventana pequeña de un mapa de características por un resumen, por lo general su máximo, lo que reduce la resolución a la mitad y tolera desplazamientos pequeños. Las arquitecturas CNN apilan etapas de convolución, no linealidad y pooling antes de un clasificador: LeNet-5 para dígitos y luego diseños más profundos como VGG y ResNet, cuyas conexiones residuales y = x + f(x) permiten entrenar redes de más de cien capas."
+          }
+        },
+        {
+          "term": {
+            "en": "Recurrent Networks and BPTT",
+            "es": "Redes recurrentes y BPTT"
+          },
+          "definition": {
+            "en": "A recurrent neural network processes a sequence one element at a time, updating a hidden state h_t = tanh(W_x x_t + W_h h_{t-1} + b) with the same weights at every step. It is trained by backpropagation through time (BPTT): unrolling the loop into a deep graph and applying ordinary backpropagation, which multiplies one factor per time step and causes vanishing or exploding gradients.",
+            "es": "Una red neuronal recurrente procesa una secuencia un elemento a la vez y actualiza un estado oculto h_t = tanh(W_x x_t + W_h h_{t-1} + b) con los mismos pesos en cada paso. Se entrena con retropropagación a través del tiempo (BPTT): se desenrolla el ciclo en un grafo profundo y se aplica la retropropagación normal, que multiplica un factor por paso de tiempo y provoca gradientes que se desvanecen o explotan."
+          }
+        },
+        {
+          "term": {
+            "en": "LSTMs and GRUs",
+            "es": "LSTM y GRU"
+          },
+          "definition": {
+            "en": "Long short-term memory (LSTM) cells add a cell state that is updated additively, c_t = f * c_{t-1} + i * g, where sigmoid gates decide what to forget (f), what to write (i) and what to output (o). Gated recurrent units (GRUs) merge this into two gates, update and reset. Both let gradients flow across many steps and learn long-range dependencies that vanilla RNNs miss.",
+            "es": "Las celdas de memoria de corto y largo plazo (LSTM) agregan un estado de celda que se actualiza de forma aditiva, c_t = f * c_{t-1} + i * g, donde compuertas sigmoides deciden qué olvidar (f), qué escribir (i) y qué mostrar (o). Las unidades recurrentes con compuertas (GRU) lo condensan en dos compuertas, de actualización y de reinicio. Ambas permiten que los gradientes fluyan por muchos pasos y aprendan dependencias de largo alcance que las RNN simples no captan."
+          }
+        },
+        {
+          "term": {
+            "en": "Embeddings and Representation Learning",
+            "es": "Embeddings y aprendizaje de representaciones"
+          },
+          "definition": {
+            "en": "An embedding maps each discrete token to a learned dense vector, implemented as a lookup table equivalent to a one-hot vector times a matrix. Representation learning means letting training discover such features: word2vec-style objectives that predict context place words used in similar contexts near each other, and similarity is measured with the cosine of the angle between vectors.",
+            "es": "Un embedding asigna a cada token discreto un vector denso aprendido, implementado como una tabla de consulta equivalente a un vector one-hot por una matriz. El aprendizaje de representaciones consiste en dejar que el entrenamiento descubra esas características: los objetivos al estilo word2vec, que predicen el contexto, colocan cerca las palabras usadas en contextos parecidos, y la similitud se mide con el coseno del ángulo entre los vectores."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "CS231n notes: Convolutional Neural Networks",
+            "es": "Apuntes de CS231n: redes neuronales convolucionales (en inglés)"
+          },
+          "url": "https://cs231n.github.io/convolutional-networks/"
+        },
+        {
+          "label": {
+            "en": "Understanding LSTM Networks (Christopher Olah)",
+            "es": "Understanding LSTM Networks (Christopher Olah) (en inglés)"
+          },
+          "url": "https://colah.github.io/posts/2015-08-Understanding-LSTMs/"
+        },
+        {
+          "label": {
+            "en": "Deep Residual Learning for Image Recognition (He et al., 2015)",
+            "es": "Deep Residual Learning for Image Recognition (He et al., 2015) (en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1512.03385"
+        },
+        {
+          "label": {
+            "en": "Dive into Deep Learning, free interactive textbook",
+            "es": "Dive into Deep Learning, libro interactivo gratuito (disponible en varios idiomas)"
+          },
+          "url": "https://d2l.ai/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "An input of 28x28 goes through a 3x3 convolution with stride 2 and padding 1. What is the output size?",
+            "es": "Una entrada de 28x28 pasa por una convolución de 3x3 con paso 2 y relleno 1. ¿Cuál es el tamaño de la salida?"
+          },
+          "options": {
+            "en": [
+              "26x26",
+              "14x14",
+              "13x13",
+              "28x28"
+            ],
+            "es": [
+              "26x26",
+              "14x14",
+              "13x13",
+              "28x28"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "floor((28 + 2*1 - 3) / 2) + 1 = floor(27 / 2) + 1 = 13 + 1 = 14. Without padding and with stride 1 it would be 26; padding 1 and stride 1 would keep 28.",
+            "es": "floor((28 + 2*1 - 3) / 2) + 1 = floor(27 / 2) + 1 = 13 + 1 = 14. Sin relleno y con paso 1 serían 26; con relleno 1 y paso 1 se conservarían los 28."
+          }
+        },
+        {
+          "question": {
+            "en": "How many parameters does a conv layer with 3 input channels, 64 filters of size 3x3 and biases have?",
+            "es": "¿Cuántos parámetros tiene una capa convolucional con 3 canales de entrada, 64 filtros de 3x3 y sesgos?"
+          },
+          "options": {
+            "en": [
+              "576",
+              "640",
+              "1,792",
+              "It depends on the image size"
+            ],
+            "es": [
+              "576",
+              "640",
+              "1.792",
+              "Depende del tamaño de la imagen"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each filter spans all input channels: 3*3*3 = 27 weights plus 1 bias, so (27 + 1) * 64 = 1,792. Thanks to weight sharing the count does not depend on the image size at all.",
+            "es": "Cada filtro abarca todos los canales de entrada: 3*3*3 = 27 pesos más 1 sesgo, así que (27 + 1) * 64 = 1.792. Gracias a los pesos compartidos, el conteo no depende en absoluto del tamaño de la imagen."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the main reason ResNet's skip connections allow very deep networks to train?",
+            "es": "¿Cuál es la razón principal por la que las conexiones residuales de ResNet permiten entrenar redes muy profundas?"
+          },
+          "options": {
+            "en": [
+              "They reduce the number of parameters",
+              "The gradient of y = x + f(x) includes an identity term, so it cannot vanish through the product of layers",
+              "They replace batch normalisation",
+              "They make every layer linear"
+            ],
+            "es": [
+              "Reducen el número de parámetros",
+              "El gradiente de y = x + f(x) incluye un término identidad, así que no puede desvanecerse en el producto de capas",
+              "Reemplazan a la normalización por lotes",
+              "Hacen lineal a cada capa"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "dy/dx = 1 + f'(x), so each block contributes a factor near 1 instead of a factor that may be much smaller than 1. Products of 1 + small terms stay usable over 100+ layers. ResNets still use batch norm and do not reduce parameters.",
+            "es": "dy/dx = 1 + f'(x), así que cada bloque aporta un factor cercano a 1 en lugar de uno que puede ser mucho menor que 1. Los productos de 1 + términos pequeños siguen siendo útiles a lo largo de más de 100 capas. Las ResNet siguen usando normalización por lotes y no reducen parámetros."
+          }
+        },
+        {
+          "question": {
+            "en": "In a scalar RNN h_t = tanh(w h_{t-1} + x_t), why does dh_50/dh_0 usually vanish when |w| < 1?",
+            "es": "En una RNN escalar h_t = tanh(w h_{t-1} + x_t), ¿por qué dh_50/dh_0 suele desvanecerse cuando |w| < 1?"
+          },
+          "options": {
+            "en": [
+              "Because tanh is not differentiable",
+              "It is a product of 50 factors w (1 - h_t^2), each with magnitude below 1",
+              "Because the learning rate is too small",
+              "Because the hidden state is reset every step"
+            ],
+            "es": [
+              "Porque tanh no es derivable",
+              "Es un producto de 50 factores w (1 - h_t^2), cada uno de magnitud menor que 1",
+              "Porque la tasa de aprendizaje es demasiado pequeña",
+              "Porque el estado oculto se reinicia en cada paso"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Backpropagation through time multiplies one local derivative per step. With |w| < 1 and tanh' at most 1, every factor is below 1 in magnitude, and 0.5^50 is about 1e-15. With large |w| and unsaturated units the product can instead explode.",
+            "es": "La retropropagación a través del tiempo multiplica una derivada local por paso. Con |w| < 1 y tanh' como máximo 1, cada factor tiene magnitud menor que 1, y 0,5^50 es más o menos 1e-15. Con |w| grande y unidades sin saturar, el producto puede en cambio explotar."
+          }
+        },
+        {
+          "question": {
+            "en": "In an LSTM, which part is most responsible for letting information and gradients survive over many steps?",
+            "es": "En una LSTM, ¿qué parte es la principal responsable de que la información y los gradientes sobrevivan muchos pasos?"
+          },
+          "options": {
+            "en": [
+              "The output gate",
+              "The additive cell-state update c_t = f * c_{t-1} + i * g with a forget gate near 1",
+              "The tanh applied to the hidden state",
+              "Having four times more parameters than an RNN"
+            ],
+            "es": [
+              "La compuerta de salida",
+              "La actualización aditiva del estado de celda c_t = f * c_{t-1} + i * g con una compuerta de olvido cercana a 1",
+              "La tanh aplicada al estado oculto",
+              "Tener cuatro veces más parámetros que una RNN"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Along the cell state, dc_t/dc_{t-1} = f, so the gradient is multiplied by the forget gate, which the network can learn to keep near 1 (0.99^100 is still 0.37). The extra parameters are a cost of the gates, not the reason they work.",
+            "es": "A lo largo del estado de celda, dc_t/dc_{t-1} = f, así que el gradiente se multiplica por la compuerta de olvido, que la red puede aprender a mantener cerca de 1 (0,99^100 todavía es 0,37). Los parámetros extra son un costo de las compuertas, no la razón por la que funcionan."
+          }
+        },
+        {
+          "question": {
+            "en": "Multiplying a one-hot vector for token 7 by an embedding matrix E of shape (V, d) gives...",
+            "es": "Multiplicar un vector one-hot del token 7 por una matriz de embeddings E de forma (V, d) da..."
+          },
+          "options": {
+            "en": [
+              "The sum of all rows of E",
+              "Row 7 of E",
+              "Column 7 of E",
+              "A vector of length V"
+            ],
+            "es": [
+              "La suma de todas las filas de E",
+              "La fila 7 de E",
+              "La columna 7 de E",
+              "Un vector de longitud V"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "All entries of the one-hot vector are zero except position 7, so the product selects row 7, a vector of length d. That is why frameworks implement embeddings as a fast table lookup instead of a matrix product, with identical gradients.",
+            "es": "Todas las entradas del vector one-hot son cero excepto la posición 7, así que el producto selecciona la fila 7, un vector de longitud d. Por eso los frameworks implementan los embeddings como una consulta rápida a una tabla en lugar de un producto de matrices, con gradientes idénticos."
+          }
+        }
+      ]
+    },
+    "dl-transformers": {
+      "minutes": 130,
+      "prerequisites": [
+        "dl-architectures"
+      ],
+      "whyItMatters": {
+        "en": "In 2017 a paper titled 'Attention Is All You Need' replaced recurrence with a mechanism that lets every position of a sequence look directly at every other position. Within a few years the resulting architecture, the transformer, had taken over machine translation, then language modelling (GPT, BERT), then vision, speech, protein folding and code. When people talk about large language models they are talking about stacks of the blocks you will build in this module, trained on one deceptively simple objective: predict the next token. Understanding the pieces is what lets you reason about these systems instead of treating them as oracles. You will see why attention is a soft, differentiable dictionary lookup, why the scores are divided by sqrt(d_k), how a causal mask turns an encoder into a text generator, why transformers need positional information, and how temperature changes what a model writes. The last topic steps back to the economics and the ethics: how much compute and memory training takes, what scaling laws do and do not promise, how fine-tuning reuses a pretrained model, and where these models fail. Everything is implemented on matrices small enough to print, in plain Python.",
+        "es": "En 2017, un artículo titulado «Attention Is All You Need» reemplazó la recurrencia con un mecanismo que deja a cada posición de una secuencia mirar directamente a todas las demás. En pocos años, la arquitectura resultante, el transformer, se apoderó de la traducción automática, luego del modelado del lenguaje (GPT, BERT) y después de la visión, el habla, el plegamiento de proteínas y el código. Cuando se habla de modelos de lenguaje grandes, se habla de pilas de los bloques que construirás en este módulo, entrenadas con un objetivo engañosamente simple: predecir el siguiente token. Entender las piezas es lo que te permite razonar sobre estos sistemas en lugar de tratarlos como oráculos. Verás por qué la atención es una consulta de diccionario suave y derivable, por qué los puntajes se dividen entre sqrt(d_k), cómo una máscara causal convierte un codificador en un generador de texto, por qué los transformers necesitan información posicional y cómo la temperatura cambia lo que escribe un modelo. El último tema da un paso atrás hacia la economía y la ética: cuánto cómputo y memoria requiere el entrenamiento, qué prometen y qué no las leyes de escalamiento, cómo el ajuste fino reutiliza un modelo preentrenado y dónde fallan estos modelos. Todo se implementa con matrices lo bastante pequeñas para imprimirlas, en Python puro."
+      },
+      "objectives": {
+        "en": [
+          "Compute scaled dot-product attention softmax(QK^T / sqrt(d_k)) V by hand, interpret the weights as a soft lookup, and explain the sqrt(d_k) scaling with the variance of dot products.",
+          "Implement self-attention with learned projections, split it into multiple heads, apply a causal mask and verify that outputs never depend on future tokens.",
+          "Compute sinusoidal positional encodings, explain why attention needs them, and assemble a pre-norm transformer block with residual connections, layer norm and an MLP, counting its 12 d^2 parameters.",
+          "Tokenise text, train a character-level next-token model with cross-entropy, sample from it with temperature, and trace a full GPT-style forward pass from token ids to next-token probabilities.",
+          "Estimate training compute (6ND), memory and compute-optimal data size, describe transfer learning and parameter-efficient fine-tuning, and discuss limitations and bias with concrete measurements."
+        ],
+        "es": [
+          "Calcular a mano la atención de producto punto escalado softmax(QK^T / sqrt(d_k)) V, interpretar los pesos como una consulta suave y explicar el escalado por sqrt(d_k) con la varianza de los productos punto.",
+          "Implementar la autoatención con proyecciones aprendidas, dividirla en varias cabezas, aplicar una máscara causal y verificar que las salidas nunca dependen de tokens futuros.",
+          "Calcular codificaciones posicionales sinusoidales, explicar por qué la atención las necesita y armar un bloque transformer pre-norm con conexiones residuales, normalización por capa y un MLP, contando sus 12 d^2 parámetros.",
+          "Tokenizar texto, entrenar un modelo de caracteres de predicción del siguiente token con entropía cruzada, muestrear de él con temperatura y seguir una pasada completa al estilo GPT desde los identificadores de tokens hasta las probabilidades del siguiente token.",
+          "Estimar el cómputo de entrenamiento (6ND), la memoria y el tamaño de datos óptimo en cómputo, describir el aprendizaje por transferencia y el ajuste fino eficiente en parámetros, y discutir limitaciones y sesgos con mediciones concretas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Embeddings, residual connections and the vanishing-gradient problem from Convolutional and Recurrent Networks",
+          "Layer normalisation, Adam and the training loop from Training Deep Networks",
+          "Softmax, cross-entropy and matrix products from Neural Networks from Scratch"
+        ],
+        "es": [
+          "Embeddings, conexiones residuales y el problema de los gradientes que se desvanecen de Redes convolucionales y recurrentes",
+          "Normalización por capa, Adam y el ciclo de entrenamiento de Entrenamiento de redes profundas",
+          "Softmax, entropía cruzada y productos de matrices de Redes neuronales desde cero"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Attention compares a query with every key, turns the scores into weights with softmax and returns the weighted average of the values. Dividing by sqrt(d_k) keeps the scores' variance near 1 so the softmax does not saturate as the dimension grows.",
+          "In self-attention, Q, K and V are learned projections of the same tokens. Multi-head attention runs several smaller attentions in parallel so different heads can track different relations; a causal mask (-inf above the diagonal) forbids looking at future tokens.",
+          "Attention ignores order, so positions are injected with sinusoidal or learned positional embeddings. A transformer block is x + Attention(LN(x)) followed by x + MLP(LN(x)); the residual stream keeps gradients flowing through dozens of blocks.",
+          "A language model predicts a probability distribution over the next token, trained with cross-entropy on every position at once. Generation samples one token at a time; temperature below 1 sharpens the distribution and above 1 flattens it.",
+          "Training compute is about 6 N D FLOPs, and compute-optimal training uses roughly 20 tokens per parameter. Loss falls as a power law with scale, but bigger models still hallucinate, inherit biases from their data and cost real energy; fine-tuning and careful evaluation matter as much as size."
+        ],
+        "es": [
+          "La atención compara una consulta con cada clave, convierte los puntajes en pesos con softmax y devuelve el promedio ponderado de los valores. Dividir entre sqrt(d_k) mantiene la varianza de los puntajes cerca de 1 para que la softmax no se sature cuando crece la dimensión.",
+          "En la autoatención, Q, K y V son proyecciones aprendidas de los mismos tokens. La atención multicabeza ejecuta varias atenciones más pequeñas en paralelo para que distintas cabezas sigan distintas relaciones; una máscara causal (-inf por encima de la diagonal) prohíbe mirar los tokens futuros.",
+          "La atención ignora el orden, así que las posiciones se inyectan con embeddings posicionales sinusoidales o aprendidos. Un bloque transformer es x + Atención(LN(x)) seguido de x + MLP(LN(x)); el flujo residual mantiene los gradientes circulando a través de decenas de bloques.",
+          "Un modelo de lenguaje predice una distribución de probabilidad sobre el siguiente token y se entrena con entropía cruzada en todas las posiciones a la vez. La generación muestrea un token a la vez; una temperatura menor que 1 agudiza la distribución y una mayor que 1 la aplana.",
+          "El cómputo de entrenamiento es de unos 6 N D FLOPs, y un entrenamiento óptimo en cómputo usa unos 20 tokens por parámetro. La pérdida baja como una ley de potencias con la escala, pero los modelos más grandes siguen alucinando, heredan sesgos de sus datos y cuestan energía real; el ajuste fino y la evaluación cuidadosa importan tanto como el tamaño."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Forgetting the 1/sqrt(d_k) scaling or applying the causal mask after the softmax (which leaks future information and breaks normalisation) instead of before it, with -inf.",
+          "Assuming a transformer knows word order without positional encodings; without them, shuffling the input tokens just shuffles the outputs.",
+          "Treating the model's softmax probabilities as calibrated confidence or its fluent output as factual; language models are trained to be plausible, not to be correct.",
+          "Quoting parameter counts as if they measured capability, or extrapolating scaling-law curves far beyond the range they were fitted on."
+        ],
+        "es": [
+          "Olvidar el escalado 1/sqrt(d_k) o aplicar la máscara causal después de la softmax (lo que filtra información futura y rompe la normalización) en lugar de antes, con -inf.",
+          "Suponer que un transformer conoce el orden de las palabras sin codificaciones posicionales; sin ellas, barajar los tokens de entrada solo baraja las salidas.",
+          "Tratar las probabilidades softmax del modelo como una confianza calibrada o su texto fluido como un hecho; los modelos de lenguaje se entrenan para ser plausibles, no para ser correctos.",
+          "Citar conteos de parámetros como si midieran capacidad, o extrapolar las curvas de las leyes de escalamiento mucho más allá del rango en el que se ajustaron."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the attention example, add a third query equal to key 1 and predict its output before running the code; then double every key and explain what happens to the weights.",
+          "Core: in the multi-head example, change to 4 heads of size 1 and to 1 head of size 4; compare the attention matrices and confirm the parameter count does not change.",
+          "Core: in the language-model example, add a trigram model (two characters of context) with counts, compare its loss with the bigram, and sample from it at temperature 0.8.",
+          "Stretch: in the main example, add a second transformer block with its own weights and check that the causality test still passes and the parameter count grows by 12 d^2."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de atención, agrega una tercera consulta igual a la clave 1 y predice su salida antes de ejecutar el código; luego duplica todas las claves y explica qué pasa con los pesos.",
+          "Núcleo: en el ejemplo multicabeza, cambia a 4 cabezas de tamaño 1 y a 1 cabeza de tamaño 4; compara las matrices de atención y confirma que el conteo de parámetros no cambia.",
+          "Núcleo: en el ejemplo de modelo de lenguaje, agrega un modelo de trigramas (dos caracteres de contexto) con conteos, compara su pérdida con la del bigrama y muestrea de él con temperatura 0,8.",
+          "Reto: en el ejemplo principal, agrega un segundo bloque transformer con sus propios pesos y comprueba que la prueba de causalidad sigue pasando y que el conteo de parámetros crece en 12 d^2."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Explain attention as a soft dictionary lookup. What do the queries, keys and values play, and why is the result differentiable while a real dictionary lookup is not?",
+          "Why do decoder-only language models such as GPT use a causal mask, and why does it make training efficient (many predictions per sequence) rather than slow?",
+          "If you remove positional encodings from a transformer, what happens to its output when the input tokens are shuffled? Why do RNNs and CNNs not have this problem?",
+          "A team wants to train a 7-billion-parameter model from scratch. Estimate the tokens, compute and training memory using this module's rules of thumb, and name two risks besides cost they should plan for."
+        ],
+        "es": [
+          "Explica la atención como una consulta suave a un diccionario. ¿Qué papel juegan las consultas, las claves y los valores, y por qué el resultado es derivable mientras que una consulta real a un diccionario no lo es?",
+          "¿Por qué los modelos de lenguaje solo decodificador como GPT usan una máscara causal, y por qué eso vuelve eficiente el entrenamiento (muchas predicciones por secuencia) en lugar de lento?",
+          "Si quitas las codificaciones posicionales de un transformer, ¿qué pasa con su salida cuando se barajan los tokens de entrada? ¿Por qué las RNN y las CNN no tienen este problema?",
+          "Un equipo quiere entrenar desde cero un modelo de 7 mil millones de parámetros. Estima los tokens, el cómputo y la memoria de entrenamiento con las reglas prácticas de este módulo, y nombra dos riesgos, además del costo, para los que deberían prepararse."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "The Attention Mechanism",
+            "es": "El mecanismo de atención"
+          },
+          "definition": {
+            "en": "Attention computes, for each query vector, a weighted average of value vectors, with weights given by the softmax of the query's similarity to each key. Scaled dot-product attention, softmax(QK^T / sqrt(d_k)) V, divides by the square root of the key dimension so the scores keep unit variance and the softmax does not saturate.",
+            "es": "La atención calcula, para cada vector de consulta, un promedio ponderado de vectores de valor, con pesos dados por la softmax de la similitud de la consulta con cada clave. La atención de producto punto escalado, softmax(QK^T / sqrt(d_k)) V, divide entre la raíz cuadrada de la dimensión de las claves para que los puntajes conserven varianza uno y la softmax no se sature."
+          }
+        },
+        {
+          "term": {
+            "en": "Self-Attention and Multi-Head Attention",
+            "es": "Autoatención y atención multicabeza"
+          },
+          "definition": {
+            "en": "In self-attention the queries, keys and values are all linear projections of the same sequence, so every token gathers information from every other token. Multi-head attention splits the model dimension into several heads that attend independently, concatenates their outputs and mixes them with an output projection; a causal mask restricts each token to earlier positions.",
+            "es": "En la autoatención, las consultas, las claves y los valores son proyecciones lineales de la misma secuencia, así que cada token reúne información de todos los demás. La atención multicabeza divide la dimensión del modelo en varias cabezas que atienden de forma independiente, concatena sus salidas y las mezcla con una proyección de salida; una máscara causal limita a cada token a las posiciones anteriores."
+          }
+        },
+        {
+          "term": {
+            "en": "Positional Encoding and the Transformer Block",
+            "es": "Codificación posicional y el bloque transformer"
+          },
+          "definition": {
+            "en": "Because attention treats its input as a set, transformers add a positional encoding to each token embedding, either fixed sinusoids of different frequencies or learned vectors. A transformer block combines multi-head self-attention and a position-wise MLP, each wrapped in a residual connection with layer normalisation; models stack dozens of identical blocks.",
+            "es": "Como la atención trata su entrada como un conjunto, los transformers suman una codificación posicional al embedding de cada token, ya sea con sinusoides fijas de distintas frecuencias o con vectores aprendidos. Un bloque transformer combina la autoatención multicabeza y un MLP aplicado por posición, cada uno envuelto en una conexión residual con normalización por capa; los modelos apilan decenas de bloques idénticos."
+          }
+        },
+        {
+          "term": {
+            "en": "Language Models and Next-Token Prediction",
+            "es": "Modelos de lenguaje y predicción del siguiente token"
+          },
+          "definition": {
+            "en": "A language model assigns probabilities to sequences by predicting each token from the ones before it. Text is first split into tokens (characters, or subwords produced by byte-pair encoding), the model is trained with cross-entropy on the true next token at every position, and text is generated by repeatedly sampling from the predicted distribution, often reshaped by a temperature.",
+            "es": "Un modelo de lenguaje asigna probabilidades a las secuencias prediciendo cada token a partir de los anteriores. Primero el texto se divide en tokens (caracteres, o subpalabras producidas por codificación por pares de bytes), el modelo se entrena con entropía cruzada sobre el siguiente token verdadero en cada posición y el texto se genera muestreando repetidamente de la distribución predicha, a menudo modificada por una temperatura."
+          }
+        },
+        {
+          "term": {
+            "en": "Training at Scale and Responsible Use",
+            "es": "Entrenamiento a gran escala y uso responsable"
+          },
+          "definition": {
+            "en": "Large models are pretrained on huge datasets with compute of roughly 6 FLOPs per parameter per token, following empirical scaling laws, then adapted to tasks by fine-tuning all or a small fraction of their weights. Responsible use means measuring and reporting their limitations (hallucination, bias inherited from data, privacy, energy cost) and evaluating them for the intended use.",
+            "es": "Los modelos grandes se preentrenan con conjuntos de datos enormes y un cómputo de unos 6 FLOPs por parámetro por token, siguiendo leyes de escalamiento empíricas, y luego se adaptan a tareas con ajuste fino de todos sus pesos o de una pequeña fracción. El uso responsable implica medir e informar sus limitaciones (alucinaciones, sesgos heredados de los datos, privacidad, costo energético) y evaluarlos para el uso previsto."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Attention Is All You Need (Vaswani et al., 2017)",
+            "es": "Attention Is All You Need (Vaswani et al., 2017) (en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1706.03762"
+        },
+        {
+          "label": {
+            "en": "The Illustrated Transformer (Jay Alammar)",
+            "es": "The Illustrated Transformer (Jay Alammar) (en inglés)"
+          },
+          "url": "https://jalammar.github.io/illustrated-transformer/"
+        },
+        {
+          "label": {
+            "en": "nanoGPT: the simplest repository for training medium-sized GPTs (Andrej Karpathy)",
+            "es": "nanoGPT: el repositorio más simple para entrenar GPT medianos (Andrej Karpathy) (en inglés)"
+          },
+          "url": "https://github.com/karpathy/nanoGPT"
+        },
+        {
+          "label": {
+            "en": "Training Compute-Optimal Large Language Models (Hoffmann et al., 2022)",
+            "es": "Training Compute-Optimal Large Language Models (Hoffmann et al., 2022) (en inglés)"
+          },
+          "url": "https://arxiv.org/abs/2203.15556"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In scaled dot-product attention, why are the scores divided by sqrt(d_k)?",
+            "es": "En la atención de producto punto escalado, ¿por qué se dividen los puntajes entre sqrt(d_k)?"
+          },
+          "options": {
+            "en": [
+              "To make the weights sum to 1",
+              "Dot products of random d_k-dimensional vectors have variance d_k, so without scaling the softmax saturates and gradients vanish",
+              "To reduce the number of parameters",
+              "To make attention causal"
+            ],
+            "es": [
+              "Para que los pesos sumen 1",
+              "Los productos punto de vectores aleatorios de dimensión d_k tienen varianza d_k, así que sin escalar la softmax se satura y los gradientes se desvanecen",
+              "Para reducir el número de parámetros",
+              "Para que la atención sea causal"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each dot product sums d_k terms of variance 1, so its standard deviation grows like sqrt(d_k). Large scores push the softmax toward one-hot weights whose gradients are almost zero. The softmax itself already makes the weights sum to 1.",
+            "es": "Cada producto punto suma d_k términos de varianza 1, así que su desviación estándar crece como sqrt(d_k). Los puntajes grandes empujan la softmax hacia pesos one-hot cuyos gradientes son casi cero. La softmax por sí sola ya hace que los pesos sumen 1."
+          }
+        },
+        {
+          "question": {
+            "en": "A query is orthogonal to every key (all scores are 0). What does attention return?",
+            "es": "Una consulta es ortogonal a todas las claves (todos los puntajes valen 0). ¿Qué devuelve la atención?"
+          },
+          "options": {
+            "en": [
+              "A zero vector",
+              "The plain average of all value vectors",
+              "The value with the largest norm",
+              "An error, because the softmax is undefined"
+            ],
+            "es": [
+              "Un vector cero",
+              "El promedio simple de todos los vectores de valor",
+              "El valor con la norma más grande",
+              "Un error, porque la softmax no está definida"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "softmax([0, 0, 0]) is uniform, so every value gets weight 1/n and the output is their mean. Attention returns zero only if the values themselves average to zero.",
+            "es": "softmax([0, 0, 0]) es uniforme, así que cada valor recibe peso 1/n y la salida es su promedio. La atención devuelve cero solo si los valores mismos promedian cero."
+          }
+        },
+        {
+          "question": {
+            "en": "How is a causal mask applied in a decoder's self-attention?",
+            "es": "¿Cómo se aplica una máscara causal en la autoatención de un decodificador?"
+          },
+          "options": {
+            "en": [
+              "Multiply the attention weights above the diagonal by 0 after the softmax",
+              "Set the scores for future positions (j > i) to -inf before the softmax",
+              "Remove the future tokens from the input",
+              "Use a separate head for future tokens"
+            ],
+            "es": [
+              "Multiplicar por 0 los pesos de atención por encima de la diagonal después de la softmax",
+              "Poner en -inf los puntajes de las posiciones futuras (j > i) antes de la softmax",
+              "Quitar los tokens futuros de la entrada",
+              "Usar una cabeza aparte para los tokens futuros"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Setting scores to -inf before the softmax gives exp(-inf) = 0 weight and the remaining weights still sum to 1. Zeroing after the softmax leaves rows that no longer sum to 1. Keeping all tokens in the input is what lets one forward pass train every position at once.",
+            "es": "Poner los puntajes en -inf antes de la softmax da un peso exp(-inf) = 0 y los pesos restantes siguen sumando 1. Anularlos después de la softmax deja filas que ya no suman 1. Conservar todos los tokens en la entrada es lo que permite entrenar todas las posiciones en una sola pasada."
+          }
+        },
+        {
+          "question": {
+            "en": "Roughly how many parameters does one transformer block with model width d have (ignoring biases and norms, MLP expansion 4)?",
+            "es": "¿Aproximadamente cuántos parámetros tiene un bloque transformer de ancho d (sin sesgos ni normalizaciones, con expansión 4 en el MLP)?"
+          },
+          "options": {
+            "en": [
+              "4 d^2",
+              "8 d^2",
+              "12 d^2",
+              "d^2 times the sequence length"
+            ],
+            "es": [
+              "4 d^2",
+              "8 d^2",
+              "12 d^2",
+              "d^2 por la longitud de la secuencia"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Attention has four d x d matrices (Wq, Wk, Wv, Wo) = 4 d^2, and the MLP has d x 4d plus 4d x d = 8 d^2, for 12 d^2 in total. The count does not depend on sequence length, because the same weights are applied at every position.",
+            "es": "La atención tiene cuatro matrices de d x d (Wq, Wk, Wv, Wo) = 4 d^2, y el MLP tiene d x 4d más 4d x d = 8 d^2, en total 12 d^2. El conteo no depende de la longitud de la secuencia, porque los mismos pesos se aplican en cada posición."
+          }
+        },
+        {
+          "question": {
+            "en": "Sampling with temperature T = 0.3 instead of T = 1.0 makes generated text...",
+            "es": "Muestrear con temperatura T = 0,3 en lugar de T = 1,0 hace que el texto generado sea..."
+          },
+          "options": {
+            "en": [
+              "More random and diverse",
+              "More repetitive and predictable, concentrating on the most likely tokens",
+              "Shorter",
+              "More factual, because low temperature checks facts"
+            ],
+            "es": [
+              "Más aleatorio y diverso",
+              "Más repetitivo y predecible, concentrado en los tokens más probables",
+              "Más corto",
+              "Más apegado a los hechos, porque la temperatura baja verifica datos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Dividing logits by T < 1 sharpens the softmax, so the top token dominates (in the example the entropy fell to 0.04 bits and the output became 'the the the'). Temperature changes only the sampling distribution; it adds no knowledge and does not make output true.",
+            "es": "Dividir los logits entre T < 1 agudiza la softmax, así que el token más probable domina (en el ejemplo la entropía bajó a 0,04 bits y la salida se volvió 'the the the'). La temperatura solo cambia la distribución de muestreo; no agrega conocimiento ni hace verdadera la salida."
+          }
+        },
+        {
+          "question": {
+            "en": "Using C = 6 N D and the compute-optimal rule D = 20 N, how much training compute does a 1-billion-parameter model need?",
+            "es": "Usando C = 6 N D y la regla óptima en cómputo D = 20 N, ¿cuánto cómputo de entrenamiento necesita un modelo de mil millones de parámetros?"
+          },
+          "options": {
+            "en": [
+              "About 1.2e20 FLOPs",
+              "About 6e9 FLOPs",
+              "About 2e10 FLOPs",
+              "About 1.2e30 FLOPs"
+            ],
+            "es": [
+              "Unos 1,2e20 FLOPs",
+              "Unos 6e9 FLOPs",
+              "Unos 2e10 FLOPs",
+              "Unos 1,2e30 FLOPs"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "D = 20 * 1e9 = 2e10 tokens, so C = 6 * 1e9 * 2e10 = 1.2e20 FLOPs, about 9 GPU-days at 40% utilisation of a 4e14 FLOP/s accelerator. These are rules of thumb; real budgets also pay for experiments, failed runs and evaluation.",
+            "es": "D = 20 * 1e9 = 2e10 tokens, así que C = 6 * 1e9 * 2e10 = 1,2e20 FLOPs, unos 9 días de GPU con un 40 % de aprovechamiento de un acelerador de 4e14 FLOP/s. Son reglas prácticas; los presupuestos reales también pagan experimentos, corridas fallidas y evaluación."
           }
         }
       ]

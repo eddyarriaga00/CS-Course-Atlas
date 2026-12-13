@@ -44,7 +44,8 @@
   "algorithms",
   "database-systems",
   "parallel-programming",
-  "cryptography"
+  "cryptography",
+  "deep-learning"
  ],
  "sequence": [
   "python-first-programs",
@@ -256,7 +257,11 @@
   "cry-foundations",
   "cry-integrity",
   "cry-public-key",
-  "cry-protocols"
+  "cry-protocols",
+  "dl-foundations",
+  "dl-training",
+  "dl-architectures",
+  "dl-transformers"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -468,7 +473,11 @@
   "cry-foundations": "cryptography",
   "cry-integrity": "cryptography",
   "cry-public-key": "cryptography",
-  "cry-protocols": "cryptography"
+  "cry-protocols": "cryptography",
+  "dl-foundations": "deep-learning",
+  "dl-training": "deep-learning",
+  "dl-architectures": "deep-learning",
+  "dl-transformers": "deep-learning"
  },
  "modules": [
   {
@@ -4034,6 +4043,74 @@
    "es": {
     "title": "Protocolos y criptografía en el mundo real",
     "description": "Cómo se combinan las primitivas en sistemas de los que depende la gente, y cómo fallan esos sistemas: un saludo de TLS 1.3 simulado con el calendario de claves HKDF real, hash de contraseñas y derivación de claves (sales, PBKDF2, scrypt y Argon2id), el secreto compartido de Shamir y los árboles de Merkle para repartir la confianza, compromisos con hash y de Pedersen con el protocolo de identificación de conocimiento cero de Schnorr, y la criptografía poscuántica (un esquema LWE de juguete) junto a las fallas clásicas del mundo real: mala aleatoriedad, canales laterales y reutilización de nonces."
+   }
+  },
+  {
+   "id": "dl-foundations",
+   "title": "Neural Networks from Scratch",
+   "description": "How a neural network really computes and learns, built from nothing but Python lists: neurons, layers and multilayer perceptrons written as matrix operations, loss functions (mean squared error, softmax and cross-entropy computed stably), backpropagation as the chain rule applied over a computational graph, a scalar autograd engine in the style of micrograd, and an MLP trained end to end with a gradient check.",
+   "difficulty": "advanced",
+   "topics": [
+    "From Neurons to MLPs",
+    "Loss Functions",
+    "Backpropagation and Computational Graphs",
+    "Building an Autograd Engine",
+    "Training an MLP End to End"
+   ],
+   "es": {
+    "title": "Redes neuronales desde cero",
+    "description": "Cómo calcula y aprende de verdad una red neuronal, construida solo con listas de Python: neuronas, capas y perceptrones multicapa escritos como operaciones con matrices, funciones de pérdida (error cuadrático medio, softmax y entropía cruzada calculadas de forma estable), la retropropagación como la regla de la cadena aplicada sobre un grafo computacional, un motor de diferenciación automática escalar al estilo de micrograd y un MLP entrenado de principio a fin con verificación de gradientes."
+   }
+  },
+  {
+   "id": "dl-training",
+   "title": "Training Deep Networks",
+   "description": "What separates a network that trains from one that does not: gradient descent variants (SGD, momentum, RMSProp and Adam) raced on the same ill-conditioned problem, weight initialisation and vanishing or exploding signals through depth (Xavier and He), regularisation with weight decay, early stopping, dropout and data augmentation, batch and layer normalisation, and the debugging habits practitioners rely on: the initial-loss check, the learning-rate range test, overfitting one batch and reading loss curves.",
+   "difficulty": "advanced",
+   "topics": [
+    "Gradient Descent Variants",
+    "Initialisation and Vanishing Gradients",
+    "Regularisation",
+    "Batch and Layer Normalisation",
+    "Debugging Training"
+   ],
+   "es": {
+    "title": "Entrenamiento de redes profundas",
+    "description": "Lo que separa una red que entrena de una que no: variantes del descenso por gradiente (SGD, momento, RMSProp y Adam) compitiendo en el mismo problema mal condicionado, la inicialización de pesos y las señales que se desvanecen o explotan con la profundidad (Xavier y He), la regularización con decaimiento de pesos, parada temprana, dropout y aumento de datos, la normalización por lotes y por capa, y los hábitos de depuración en los que confían los profesionales: revisar la pérdida inicial, la prueba de rango de la tasa de aprendizaje, sobreajustar un solo lote y leer las curvas de pérdida."
+   }
+  },
+  {
+   "id": "dl-architectures",
+   "title": "Convolutional and Recurrent Networks",
+   "description": "Architectures that build knowledge about the data into the network: convolutions and feature maps on 8x8 digit images (weight sharing, padding, stride and output sizes), pooling and the evolution of CNNs from LeNet-5 to ResNet's skip connections, recurrent networks with backpropagation through time and the product of factors that makes gradients vanish, LSTM and GRU cells with their gates, and embeddings learned from context and compared by cosine similarity.",
+   "difficulty": "advanced",
+   "topics": [
+    "Convolutions and Feature Maps",
+    "Pooling and CNN Architectures",
+    "Recurrent Networks and BPTT",
+    "LSTMs and GRUs",
+    "Embeddings and Representation Learning"
+   ],
+   "es": {
+    "title": "Redes convolucionales y recurrentes",
+    "description": "Arquitecturas que incorporan a la red lo que sabemos de los datos: convoluciones y mapas de características sobre imágenes de dígitos de 8x8 (pesos compartidos, relleno, paso y tamaños de salida), el pooling y la evolución de las CNN desde LeNet-5 hasta las conexiones residuales de ResNet, las redes recurrentes con retropropagación a través del tiempo y el producto de factores que hace desvanecerse a los gradientes, las celdas LSTM y GRU con sus compuertas, y los embeddings aprendidos a partir del contexto y comparados con la similitud coseno."
+   }
+  },
+  {
+   "id": "dl-transformers",
+   "title": "Attention and Transformers",
+   "description": "How the architecture behind modern language models works, from the inside: scaled dot-product attention with queries, keys and values (and why we divide by sqrt(d_k)), self-attention, multi-head attention and causal masking, sinusoidal positional encoding and the pre-norm transformer block with residuals, layer norm and an MLP, language modelling as next-token prediction (tokenisation, a trained character model, sampling with temperature, a full GPT-style forward pass), and training at scale responsibly: compute and memory estimates, scaling laws, fine-tuning, limitations and bias.",
+   "difficulty": "advanced",
+   "topics": [
+    "The Attention Mechanism",
+    "Self-Attention and Multi-Head Attention",
+    "Positional Encoding and the Transformer Block",
+    "Language Models and Next-Token Prediction",
+    "Training at Scale and Responsible Use"
+   ],
+   "es": {
+    "title": "Atención y transformers",
+    "description": "Cómo funciona por dentro la arquitectura detrás de los modelos de lenguaje modernos: la atención de producto punto escalado con consultas, claves y valores (y por qué se divide entre sqrt(d_k)), la autoatención, la atención multicabeza y el enmascaramiento causal, la codificación posicional sinusoidal y el bloque transformer pre-norm con residuales, normalización por capa y un MLP, el modelado del lenguaje como predicción del siguiente token (tokenización, un modelo de caracteres entrenado, muestreo con temperatura, una pasada completa al estilo GPT) y el entrenamiento a gran escala con responsabilidad: estimaciones de cómputo y memoria, leyes de escalamiento, ajuste fino, limitaciones y sesgos."
    }
   }
  ]
