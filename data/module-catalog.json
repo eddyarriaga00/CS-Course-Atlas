@@ -35,7 +35,8 @@
   "systems-programming",
   "hci",
   "ethics",
-  "numerical-computing"
+  "numerical-computing",
+  "cloud-computing"
  ],
  "sequence": [
   "python-first-programs",
@@ -209,7 +210,11 @@
   "nc-floats",
   "nc-roots-interp",
   "nc-linear",
-  "nc-calculus-odes"
+  "nc-calculus-odes",
+  "cl-foundations",
+  "cl-infrastructure",
+  "cl-scaling",
+  "cl-operations"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -383,7 +388,11 @@
   "nc-floats": "numerical-computing",
   "nc-roots-interp": "numerical-computing",
   "nc-linear": "numerical-computing",
-  "nc-calculus-odes": "numerical-computing"
+  "nc-calculus-odes": "numerical-computing",
+  "cl-foundations": "cloud-computing",
+  "cl-infrastructure": "cloud-computing",
+  "cl-scaling": "cloud-computing",
+  "cl-operations": "cloud-computing"
  },
  "modules": [
   {
@@ -3303,6 +3312,74 @@
    "es": {
     "title": "Integración y ecuaciones diferenciales",
     "description": "El cálculo hecho por computadoras: el compromiso entre truncamiento y redondeo en la derivación numérica y el tamaño de paso óptimo, la cuadratura adaptativa de Simpson y la de Gauss-Legendre, la integración de Monte Carlo con semilla y su error 1/sqrt(n), Euler y Runge-Kutta de cuarto orden para EDO con su error medido frente al tamaño de paso, y la estabilidad y la rigidez, donde Euler explícito explota y Euler implícito no."
+   }
+  },
+  {
+   "id": "cl-foundations",
+   "title": "Cloud Foundations",
+   "description": "What the cloud really is and how to reason about it before touching a console: on-demand, elastic, pay-as-you-go computing, IaaS, PaaS and SaaS with the shared responsibility model, regions, availability zones and edge locations, identity and access management with real JSON policies and an evaluator (explicit deny, allow, implicit deny, wildcards, least privilege), the core services mapped across AWS, Google Cloud and Azure, and pricing models from on-demand to reserved, spot and serverless.",
+   "difficulty": "intermediate",
+   "topics": [
+    "What the Cloud Is",
+    "Regions and Availability Zones",
+    "Identity and Access Management",
+    "Core Services Across Providers",
+    "Pricing Models and Cost Basics"
+   ],
+   "es": {
+    "title": "Fundamentos de la nube",
+    "description": "Qué es realmente la nube y cómo razonar sobre ella antes de tocar una consola: cómputo bajo demanda, elástico y de pago por uso, IaaS, PaaS y SaaS con el modelo de responsabilidad compartida, regiones, zonas de disponibilidad y ubicaciones de borde, gestión de identidades y accesos con políticas JSON reales y un evaluador (deny explícito, allow, deny implícito, comodines, mínimo privilegio), los servicios principales comparados entre AWS, Google Cloud y Azure, y los modelos de precios desde bajo demanda hasta reservado, spot y serverless."
+   }
+  },
+  {
+   "id": "cl-infrastructure",
+   "title": "Compute, Storage and Networking",
+   "description": "The infrastructure layer every cloud app stands on: virtual machines, instance families and picking a size, object versus block versus file storage with a bucket model that has versioning, lifecycle rules and expiring presigned URLs, virtual networks planned with Python's ipaddress module (VPC, subnets, CIDR, route tables with longest-prefix match, NAT), stateful security groups versus stateless network ACLs, and load balancers with health checks and DNS failover.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Virtual Machines and Instance Types",
+    "Object, Block and File Storage",
+    "Virtual Networks: VPC, Subnets and Routing",
+    "Security Groups and Firewalls",
+    "Load Balancers and DNS"
+   ],
+   "es": {
+    "title": "Cómputo, almacenamiento y redes",
+    "description": "La capa de infraestructura sobre la que se apoya toda aplicación en la nube: máquinas virtuales, familias de instancias y cómo elegir un tamaño, almacenamiento de objetos frente a bloques y archivos con un modelo de bucket que tiene versionado, reglas de ciclo de vida y URL prefirmadas que expiran, redes virtuales planeadas con el módulo ipaddress de Python (VPC, subredes, CIDR, tablas de rutas con coincidencia del prefijo más largo, NAT), grupos de seguridad con estado frente a ACL de red sin estado, y balanceadores de carga con chequeos de salud y conmutación por DNS."
+   }
+  },
+  {
+   "id": "cl-scaling",
+   "title": "Scalable and Serverless Architectures",
+   "description": "How cloud systems grow and shrink with demand: target-tracking autoscaling with bounds, cooldowns and boot time driven by a fixed load trace, serverless functions with cold starts, keep-warm windows, concurrency limits and event triggers, managed databases with read replicas, replication lag and an LRU cache-aside layer, queues with visibility timeouts, retries and dead-letter queues plus pub/sub fan-out, and Kubernetes concepts (pods, deployments, services, scheduling) modelled as a reconcile loop.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Autoscaling",
+    "Serverless Functions",
+    "Managed Databases and Caching",
+    "Queues, Pub/Sub and Event-Driven Design",
+    "Containers and Kubernetes"
+   ],
+   "es": {
+    "title": "Arquitecturas escalables y serverless",
+    "description": "Cómo crecen y se reducen los sistemas en la nube según la demanda: autoescalado por seguimiento de objetivo con límites, periodos de enfriamiento y tiempo de arranque, guiado por una traza de carga fija; funciones serverless con arranques en frío, ventanas en caliente, límites de concurrencia y disparadores de eventos; bases de datos administradas con réplicas de lectura, retraso de replicación y una capa de caché LRU tipo cache-aside; colas con tiempo de visibilidad, reintentos y colas de mensajes fallidos, además de difusión pub/sub; y conceptos de Kubernetes (pods, deployments, services, planificación) modelados como un ciclo de reconciliación."
+   }
+  },
+  {
+   "id": "cl-operations",
+   "title": "Operating in the Cloud",
+   "description": "Running cloud systems day after day: infrastructure as code with a Terraform-style plan/apply engine over desired versus actual state (dependencies, drift, replacements), observability with percentiles, structured logs, traces and alert rules, security and compliance (envelope encryption at rest, TLS in transit, secrets out of code, tamper-evident audit logs), reliability with multi-AZ and multi-region designs, backups, RTO and RPO and chaos experiments, and cost optimisation through right-sizing, commitment and spot mixes and budget forecasts.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Infrastructure as Code",
+    "Observability",
+    "Security and Compliance",
+    "Reliability: Multi-AZ, Multi-Region and Backups",
+    "Cost Optimisation"
+   ],
+   "es": {
+    "title": "Operar en la nube",
+    "description": "Operar sistemas en la nube día tras día: infraestructura como código con un motor de plan/apply al estilo Terraform sobre el estado deseado frente al real (dependencias, deriva, reemplazos), observabilidad con percentiles, registros estructurados, trazas y reglas de alerta, seguridad y cumplimiento (cifrado de sobre en reposo, TLS en tránsito, secretos fuera del código, registros de auditoría a prueba de alteraciones), confiabilidad con diseños multi-AZ y multirregión, respaldos, RTO y RPO y experimentos de caos, y optimización de costos con ajuste de tamaño, combinaciones de compromisos y spot y pronósticos de presupuesto."
    }
   }
  ]

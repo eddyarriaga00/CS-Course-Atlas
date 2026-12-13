@@ -68,7 +68,8 @@ const CATEGORY_ROUTE_MAP = {
     'systems-programming': '/systems-programming',
     hci: '/hci',
     ethics: '/ethics',
-    'numerical-computing': '/numerical-computing'
+    'numerical-computing': '/numerical-computing',
+    'cloud-computing': '/cloud-computing'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -108,7 +109,8 @@ const CATEGORY_LABEL_MAP = {
     'systems-programming': 'Systems Programming',
     hci: 'Human-Computer Interaction',
     ethics: 'Ethics & Society in Computing',
-    'numerical-computing': 'Numerical Computing'
+    'numerical-computing': 'Numerical Computing',
+    'cloud-computing': 'Cloud Computing'
 };
 
 const ROUTE_PAGES = [
@@ -464,6 +466,15 @@ const ROUTE_PAGES = [
         moduleCategory: 'numerical-computing'
     },
     {
+        route: '/cloud-computing',
+        filename: 'cloud-computing.html',
+        title: 'Cloud Computing | CS Course Atlas',
+        description: 'Learn cloud computing with runnable Python models, vendor-neutral across AWS, Google Cloud and Azure: IaaS, PaaS and SaaS, the shared responsibility model, regions and availability zones, IAM policy evaluation and least privilege, pricing models, virtual machines, object, block and file storage, VPC subnet planning with CIDR, route tables and NAT, security groups and network ACLs, load balancers and DNS failover, autoscaling, serverless cold starts, managed databases and caching, queues and pub/sub, Kubernetes, Terraform plan and apply, observability, encryption and audit logs, disaster recovery with RTO and RPO, and cost optimisation.',
+        heading: 'Cloud Computing',
+        lead: 'Run software on rented infrastructure, reason about it with models, and keep it secure, reliable and affordable.',
+        moduleCategory: 'cloud-computing'
+    },
+    {
         route: '/flashcards',
         filename: 'flashcards.html',
         title: 'Flashcards | CS Course Atlas',
@@ -728,7 +739,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic'], ['oop-design', 'oop-design.html', 'OOD'], ['programming-languages', 'programming-languages.html', 'Programming Languages'], ['systems-programming', 'systems-programming.html', 'Systems Programming'], ['hci', 'hci.html', 'Human-Computer Interaction'], ['ethics', 'ethics.html', 'Ethics & Society'], ['numerical-computing', 'numerical-computing.html', 'Numerical Computing']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic'], ['oop-design', 'oop-design.html', 'OOD'], ['programming-languages', 'programming-languages.html', 'Programming Languages'], ['systems-programming', 'systems-programming.html', 'Systems Programming'], ['hci', 'hci.html', 'Human-Computer Interaction'], ['ethics', 'ethics.html', 'Ethics & Society'], ['numerical-computing', 'numerical-computing.html', 'Numerical Computing'], ['cloud-computing', 'cloud-computing.html', 'Cloud Computing']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

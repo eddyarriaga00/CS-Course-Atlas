@@ -20731,5 +20731,609 @@
     ]
    ]
   }
+ ],
+ "cl-foundations": [
+  {
+   "id": "cl-iam-evaluate",
+   "title": {
+    "en": "Evaluate an IAM policy",
+    "es": "Evaluar una política de IAM"
+   },
+   "prompt": {
+    "en": "Write `evaluate(statements, action, resource)` returning `'Allow'` or `'Deny'`. Each statement is a dict with `Effect` (`'Allow'` or `'Deny'`), `Action` and `Resource` (each a string or a list of strings, `*` is a wildcard). Rules: any matching Deny wins; otherwise any matching Allow allows; otherwise the answer is an implicit `'Deny'`. Use `fnmatch.fnmatchcase` for wildcards.",
+    "es": "Escribe `evaluate(statements, action, resource)` que devuelva `'Allow'` o `'Deny'`. Cada declaración es un diccionario con `Effect` (`'Allow'` o `'Deny'`), `Action` y `Resource` (cada uno es una cadena o una lista de cadenas, y `*` es un comodín). Reglas: cualquier Deny que coincida gana; si no, cualquier Allow que coincida permite; si no, la respuesta es un `'Deny'` implícito. Usa `fnmatch.fnmatchcase` para los comodines."
+   },
+   "starter": "from fnmatch import fnmatchcase\n\ndef evaluate(statements, action, resource):\n    # TODO: an explicit Deny must win over an Allow\n    for st in statements:\n        acts = st['Action'] if isinstance(st['Action'], list) else [st['Action']]\n        if any(fnmatchcase(action, a) for a in acts):\n            return st['Effect']\n    return 'Deny'\n",
+   "solution": "from fnmatch import fnmatchcase\n\ndef as_list(v):\n    return v if isinstance(v, list) else [v]\n\ndef evaluate(statements, action, resource):\n    allowed = False\n    for st in statements:\n        if (any(fnmatchcase(action, a) for a in as_list(st['Action'])) and\n                any(fnmatchcase(resource, r) for r in as_list(st['Resource']))):\n            if st['Effect'] == 'Deny':\n                return 'Deny'\n            allowed = True\n    return 'Allow' if allowed else 'Deny'\n",
+   "hint": {
+    "en": "Loop over every statement. A statement matches when some action pattern AND some resource pattern match. Return `'Deny'` immediately on a matching Deny; remember a matching Allow in a flag and decide after the loop.",
+    "es": "Recorre todas las declaraciones. Una declaración coincide cuando algún patrón de acción Y algún patrón de recurso coinciden. Devuelve `'Deny'` de inmediato si coincide un Deny; guarda en una bandera si coincidió un Allow y decide después del ciclo."
+   },
+   "tests": [
+    [
+     "evaluate([{'Effect': 'Allow', 'Action': 's3:*', 'Resource': '*'}], 's3:GetObject', 'arn:aws:s3:::b/k')",
+     "'Allow'"
+    ],
+    [
+     "evaluate([{'Effect': 'Allow', 'Action': 's3:*', 'Resource': '*'}, {'Effect': 'Deny', 'Action': 's3:DeleteObject', 'Resource': '*'}], 's3:DeleteObject', 'arn:aws:s3:::b/k')",
+     "'Deny'"
+    ],
+    [
+     "evaluate([{'Effect': 'Deny', 'Action': 'ec2:*', 'Resource': '*'}, {'Effect': 'Allow', 'Action': ['s3:GetObject'], 'Resource': ['arn:aws:s3:::b/*']}], 's3:GetObject', 'arn:aws:s3:::b/k')",
+     "'Allow'"
+    ],
+    [
+     "evaluate([{'Effect': 'Allow', 'Action': 's3:GetObject', 'Resource': 'arn:aws:s3:::b/public/*'}], 's3:GetObject', 'arn:aws:s3:::b/private/k')",
+     "'Deny'"
+    ],
+    [
+     "evaluate([], 'iam:CreateUser', '*')",
+     "'Deny'"
+    ]
+   ]
+  },
+  {
+   "id": "cl-responsibility",
+   "title": {
+    "en": "Shared responsibility",
+    "es": "Responsabilidad compartida"
+   },
+   "prompt": {
+    "en": "Layers from top to bottom are `['data', 'application', 'runtime', 'os', 'virtualisation', 'servers', 'network', 'datacentre']`. In IaaS the provider manages the bottom 3 layers, in PaaS the bottom 6, in SaaS the bottom 7, and on `'on-premises'` none. Write `who_manages(model, layer)` returning `'provider'` or `'customer'`.",
+    "es": "Las capas, de arriba hacia abajo, son `['data', 'application', 'runtime', 'os', 'virtualisation', 'servers', 'network', 'datacentre']`. En IaaS el proveedor administra las 3 capas de abajo, en PaaS las 6 de abajo, en SaaS las 7 de abajo y en `'on-premises'` ninguna. Escribe `who_manages(model, layer)` que devuelva `'provider'` o `'customer'`."
+   },
+   "starter": "LAYERS = ['data', 'application', 'runtime', 'os', 'virtualisation', 'servers', 'network', 'datacentre']\nMANAGED = {'on-premises': 0, 'IaaS': 3, 'PaaS': 6, 'SaaS': 7}\n\ndef who_manages(model, layer):\n    # TODO: count from the bottom of the stack, not the top\n    return 'provider' if LAYERS.index(layer) < MANAGED[model] else 'customer'\n",
+   "solution": "LAYERS = ['data', 'application', 'runtime', 'os', 'virtualisation', 'servers', 'network', 'datacentre']\nMANAGED = {'on-premises': 0, 'IaaS': 3, 'PaaS': 6, 'SaaS': 7}\n\ndef who_manages(model, layer):\n    from_bottom = len(LAYERS) - LAYERS.index(layer)\n    return 'provider' if from_bottom <= MANAGED[model] else 'customer'\n",
+   "hint": {
+    "en": "The position from the bottom is `len(LAYERS) - LAYERS.index(layer)` (datacentre is 1). The provider manages the layer when that number is at most the model's count.",
+    "es": "La posición desde abajo es `len(LAYERS) - LAYERS.index(layer)` (datacentre es 1). El proveedor administra la capa cuando ese número es a lo sumo el conteo del modelo."
+   },
+   "tests": [
+    [
+     "who_manages('IaaS', 'os')",
+     "'customer'"
+    ],
+    [
+     "who_manages('IaaS', 'servers')",
+     "'provider'"
+    ],
+    [
+     "who_manages('PaaS', 'runtime')",
+     "'provider'"
+    ],
+    [
+     "who_manages('SaaS', 'data')",
+     "'customer'"
+    ],
+    [
+     "who_manages('SaaS', 'application')",
+     "'provider'"
+    ],
+    [
+     "who_manages('on-premises', 'datacentre')",
+     "'customer'"
+    ]
+   ]
+  },
+  {
+   "id": "cl-multi-az",
+   "title": {
+    "en": "Availability across zones",
+    "es": "Disponibilidad entre zonas"
+   },
+   "prompt": {
+    "en": "A copy of a service runs in each of `n` independent availability zones, each available with probability `a`. The service is up while at least one copy is up. Write `availability(a, n)` returning the overall availability rounded to 6 decimal places, and `downtime_hours(a, n)` returning the expected hours down per year (8760 hours) rounded to 2 decimals.",
+    "es": "Una copia de un servicio corre en cada una de `n` zonas de disponibilidad independientes, cada una disponible con probabilidad `a`. El servicio funciona mientras al menos una copia funcione. Escribe `availability(a, n)` que devuelva la disponibilidad total redondeada a 6 decimales, y `downtime_hours(a, n)` que devuelva las horas esperadas de caída por año (8760 horas) redondeadas a 2 decimales."
+   },
+   "starter": "def availability(a, n):\n    # TODO: this is the chance that ALL copies are up, not at least one\n    return round(a ** n, 6)\n\ndef downtime_hours(a, n):\n    return round((1 - availability(a, n)) * 8760, 2)\n",
+   "solution": "def availability(a, n):\n    return round(1 - (1 - a) ** n, 6)\n\ndef downtime_hours(a, n):\n    return round((1 - a) ** n * 8760, 2)\n",
+   "hint": {
+    "en": "The service is down only if every zone is down at once: probability `(1 - a) ** n`. Availability is one minus that.",
+    "es": "El servicio cae solo si todas las zonas caen a la vez: probabilidad `(1 - a) ** n`. La disponibilidad es uno menos eso."
+   },
+   "tests": [
+    [
+     "availability(0.99, 1)",
+     "0.99"
+    ],
+    [
+     "availability(0.99, 2)",
+     "0.9999"
+    ],
+    [
+     "availability(0.995, 3)",
+     "1.0"
+    ],
+    [
+     "downtime_hours(0.99, 1)",
+     "87.6"
+    ],
+    [
+     "downtime_hours(0.99, 2)",
+     "0.88"
+    ]
+   ]
+  },
+  {
+   "id": "cl-cheapest-plan",
+   "title": {
+    "en": "Cheapest pricing option",
+    "es": "Opción de precio más barata"
+   },
+   "prompt": {
+    "en": "A server is needed `hours` hours in a 730-hour month. On-demand costs `od` per hour used; a reservation costs `reserved` per hour for all 730 hours whether used or not. Write `cheapest(hours, od, reserved)` returning a tuple `(option, monthly_cost)` where option is `'on-demand'` or `'reserved'` and the cost is rounded to 2 decimals. On a tie choose `'on-demand'` (no commitment).",
+    "es": "Se necesita un servidor `hours` horas en un mes de 730 horas. Bajo demanda cuesta `od` por hora usada; una reserva cuesta `reserved` por hora durante las 730 horas, se use o no. Escribe `cheapest(hours, od, reserved)` que devuelva una tupla `(option, monthly_cost)` donde option es `'on-demand'` o `'reserved'` y el costo está redondeado a 2 decimales. En caso de empate elige `'on-demand'` (sin compromiso)."
+   },
+   "starter": "def cheapest(hours, od, reserved):\n    on_demand = od * hours\n    # TODO: a reservation is paid for every hour of the month\n    res = reserved * hours\n    if res < on_demand:\n        return ('reserved', round(res, 2))\n    return ('on-demand', round(on_demand, 2))\n",
+   "solution": "def cheapest(hours, od, reserved):\n    on_demand = round(od * hours, 2)\n    res = round(reserved * 730, 2)\n    if res < on_demand:\n        return ('reserved', res)\n    return ('on-demand', on_demand)\n",
+   "hint": {
+    "en": "Compare `od * hours` with `reserved * 730`. Round both before comparing so a tie is detected reliably.",
+    "es": "Compara `od * hours` con `reserved * 730`. Redondea ambos antes de comparar para detectar bien un empate."
+   },
+   "tests": [
+    [
+     "cheapest(730, 0.1, 0.06)",
+     "('reserved', 43.8)"
+    ],
+    [
+     "cheapest(200, 0.1, 0.06)",
+     "('on-demand', 20.0)"
+    ],
+    [
+     "cheapest(438, 0.1, 0.06)",
+     "('on-demand', 43.8)"
+    ],
+    [
+     "cheapest(0, 0.5, 0.3)",
+     "('on-demand', 0.0)"
+    ]
+   ]
+  }
+ ],
+ "cl-infrastructure": [
+  {
+   "id": "cl-split-cidr",
+   "title": {
+    "en": "Split a CIDR block",
+    "es": "Dividir un bloque CIDR"
+   },
+   "prompt": {
+    "en": "Write `split(cidr, count)` that divides the network `cidr` into the smallest number of equal subnets that is a power of two and at least `count`, and returns the first `count` of them as strings. Use the `ipaddress` module. Example: `split('10.0.0.0/16', 3)` gives four /18 blocks and returns the first three.",
+    "es": "Escribe `split(cidr, count)` que divida la red `cidr` en la menor cantidad de subredes iguales que sea potencia de dos y al menos `count`, y devuelva las primeras `count` como cadenas. Usa el módulo `ipaddress`. Ejemplo: `split('10.0.0.0/16', 3)` genera cuatro bloques /18 y devuelve los primeros tres."
+   },
+   "starter": "import ipaddress\n\ndef split(cidr, count):\n    net = ipaddress.ip_network(cidr)\n    # TODO: the prefix grows by the number of extra bits needed\n    new_prefix = net.prefixlen + count\n    return [str(s) for s in net.subnets(new_prefix=new_prefix)][:count]\n",
+   "solution": "import ipaddress\n\ndef split(cidr, count):\n    net = ipaddress.ip_network(cidr)\n    bits = 0\n    while 2 ** bits < count:\n        bits += 1\n    return [str(s) for s in net.subnets(prefixlen_diff=bits)][:count]\n",
+   "hint": {
+    "en": "Find the smallest `bits` with `2 ** bits >= count`, then use `net.subnets(prefixlen_diff=bits)`.",
+    "es": "Encuentra el menor `bits` con `2 ** bits >= count` y luego usa `net.subnets(prefixlen_diff=bits)`."
+   },
+   "tests": [
+    [
+     "split('10.0.0.0/16', 3)",
+     "['10.0.0.0/18', '10.0.64.0/18', '10.0.128.0/18']"
+    ],
+    [
+     "split('10.0.0.0/16', 4)",
+     "['10.0.0.0/18', '10.0.64.0/18', '10.0.128.0/18', '10.0.192.0/18']"
+    ],
+    [
+     "split('192.168.1.0/24', 2)",
+     "['192.168.1.0/25', '192.168.1.128/25']"
+    ],
+    [
+     "split('172.16.0.0/20', 1)",
+     "['172.16.0.0/20']"
+    ],
+    [
+     "len(split('10.0.0.0/8', 5))",
+     "5"
+    ]
+   ]
+  },
+  {
+   "id": "cl-route-lookup",
+   "title": {
+    "en": "Route table lookup",
+    "es": "Búsqueda en la tabla de rutas"
+   },
+   "prompt": {
+    "en": "A route table is a list of `(cidr, target)` pairs. Write `next_hop(routes, ip)` returning the target of the most specific route (longest prefix) that contains `ip`, or `None` if no route matches.",
+    "es": "Una tabla de rutas es una lista de pares `(cidr, target)`. Escribe `next_hop(routes, ip)` que devuelva el destino de la ruta más específica (prefijo más largo) que contenga `ip`, o `None` si ninguna ruta coincide."
+   },
+   "starter": "import ipaddress\n\ndef next_hop(routes, ip):\n    addr = ipaddress.ip_address(ip)\n    for cidr, target in routes:\n        # TODO: the first match is not necessarily the most specific\n        if addr in ipaddress.ip_network(cidr):\n            return target\n    return None\n",
+   "solution": "import ipaddress\n\ndef next_hop(routes, ip):\n    addr = ipaddress.ip_address(ip)\n    best = None\n    for cidr, target in routes:\n        net = ipaddress.ip_network(cidr)\n        if addr in net and (best is None or net.prefixlen > best[0]):\n            best = (net.prefixlen, target)\n    return best[1] if best else None\n",
+   "hint": {
+    "en": "Keep the best match seen so far and replace it when a matching network has a larger `prefixlen`.",
+    "es": "Guarda la mejor coincidencia vista hasta ahora y reemplázala cuando una red que coincida tenga un `prefixlen` mayor."
+   },
+   "tests": [
+    [
+     "next_hop([('0.0.0.0/0', 'nat'), ('10.0.0.0/16', 'local')], '10.0.3.4')",
+     "'local'"
+    ],
+    [
+     "next_hop([('0.0.0.0/0', 'nat'), ('10.0.0.0/16', 'local')], '8.8.8.8')",
+     "'nat'"
+    ],
+    [
+     "next_hop([('10.0.0.0/8', 'vpn'), ('10.1.0.0/16', 'peer'), ('10.1.2.0/24', 'fw')], '10.1.2.9')",
+     "'fw'"
+    ],
+    [
+     "next_hop([('10.0.0.0/16', 'local')], '192.168.0.1')",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "cl-sg-check",
+   "title": {
+    "en": "Security group rule checker",
+    "es": "Verificador de reglas de grupo de seguridad"
+   },
+   "prompt": {
+    "en": "A security group is a list of inbound rules, each `(protocol, from_port, to_port, cidr)`. Write `allows(rules, protocol, port, source_ip)` that returns `True` if any rule matches the protocol, has `from_port <= port <= to_port` and contains `source_ip`. Protocol `'all'` in a rule matches any protocol. Anything else is dropped.",
+    "es": "Un grupo de seguridad es una lista de reglas de entrada, cada una `(protocol, from_port, to_port, cidr)`. Escribe `allows(rules, protocol, port, source_ip)` que devuelva `True` si alguna regla coincide con el protocolo, cumple `from_port <= port <= to_port` y contiene `source_ip`. El protocolo `'all'` en una regla coincide con cualquier protocolo. Todo lo demás se descarta."
+   },
+   "starter": "import ipaddress\n\ndef allows(rules, protocol, port, source_ip):\n    for proto, lo, hi, cidr in rules:\n        # TODO: also check the protocol and the source address\n        if lo <= port <= hi:\n            return True\n    return False\n",
+   "solution": "import ipaddress\n\ndef allows(rules, protocol, port, source_ip):\n    ip = ipaddress.ip_address(source_ip)\n    for proto, lo, hi, cidr in rules:\n        if proto in (protocol, 'all') and lo <= port <= hi and ip in ipaddress.ip_network(cidr):\n            return True\n    return False\n",
+   "hint": {
+    "en": "All three conditions must hold for the same rule: protocol (or `'all'`), port range, and `ipaddress.ip_address(source_ip) in ipaddress.ip_network(cidr)`.",
+    "es": "Las tres condiciones deben cumplirse en la misma regla: protocolo (o `'all'`), rango de puertos e `ipaddress.ip_address(source_ip) in ipaddress.ip_network(cidr)`."
+   },
+   "tests": [
+    [
+     "allows([('tcp', 443, 443, '0.0.0.0/0')], 'tcp', 443, '198.51.100.7')",
+     "True"
+    ],
+    [
+     "allows([('tcp', 22, 22, '203.0.113.0/24')], 'tcp', 22, '198.51.100.7')",
+     "False"
+    ],
+    [
+     "allows([('tcp', 22, 22, '203.0.113.0/24')], 'tcp', 22, '203.0.113.99')",
+     "True"
+    ],
+    [
+     "allows([('tcp', 1024, 65535, '10.0.0.0/16')], 'udp', 5000, '10.0.1.1')",
+     "False"
+    ],
+    [
+     "allows([('all', 0, 65535, '10.0.0.0/16')], 'udp', 53, '10.0.9.9')",
+     "True"
+    ],
+    [
+     "allows([], 'tcp', 80, '10.0.0.1')",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "cl-health-checks",
+   "title": {
+    "en": "Load balancer health checks",
+    "es": "Chequeos de salud del balanceador"
+   },
+   "prompt": {
+    "en": "A target starts healthy. Given a string of check results (`'1'` pass, `'0'` fail), it becomes unhealthy after `unhealthy` consecutive failures and healthy again after `healthy` consecutive passes. Write `health_states(results, healthy, unhealthy)` returning a string with `'H'` or `'U'` for the state after each check.",
+    "es": "Un destino empieza sano. Dada una cadena de resultados de chequeo (`'1'` pasa, `'0'` falla), se vuelve no sano tras `unhealthy` fallas consecutivas y vuelve a estar sano tras `healthy` éxitos consecutivos. Escribe `health_states(results, healthy, unhealthy)` que devuelva una cadena con `'H'` o `'U'` para el estado después de cada chequeo."
+   },
+   "starter": "def health_states(results, healthy, unhealthy):\n    # TODO: one failure should not take the target out of service\n    return ''.join('H' if r == '1' else 'U' for r in results)\n",
+   "solution": "def health_states(results, healthy, unhealthy):\n    state, fails, passes, out = 'H', 0, 0, []\n    for r in results:\n        if r == '1':\n            passes, fails = passes + 1, 0\n            if state == 'U' and passes >= healthy:\n                state = 'H'\n        else:\n            fails, passes = fails + 1, 0\n            if state == 'H' and fails >= unhealthy:\n                state = 'U'\n        out.append(state)\n    return ''.join(out)\n",
+   "hint": {
+    "en": "Keep two counters of consecutive passes and failures; reset the other one on each result, and only flip the state when a counter reaches its threshold.",
+    "es": "Lleva dos contadores de éxitos y fallas consecutivos; reinicia el otro en cada resultado y cambia el estado solo cuando un contador llega a su umbral."
+   },
+   "tests": [
+    [
+     "health_states('1111', 2, 3)",
+     "'HHHH'"
+    ],
+    [
+     "health_states('1001000', 2, 3)",
+     "'HHHHHHU'"
+    ],
+    [
+     "health_states('000011', 2, 3)",
+     "'HHUUUH'"
+    ],
+    [
+     "health_states('0001010110', 2, 2)",
+     "'HUUUUUUUHH'"
+    ]
+   ]
+  }
+ ],
+ "cl-scaling": [
+  {
+   "id": "cl-target-tracking",
+   "title": {
+    "en": "Target tracking autoscaler",
+    "es": "Autoescalado por seguimiento de objetivo"
+   },
+   "prompt": {
+    "en": "Write `capacities(demand, target, start, lo, hi, cooldown)`. `demand[t]` is total CPU demand in percent of one instance. Each period compute `desired = ceil(demand[t] / target)` clamped to `[lo, hi]`. If it differs from the current capacity and at least `cooldown` periods have passed since the last change (the first change is always allowed), set the capacity to it. Return the list of capacities after each period.",
+    "es": "Escribe `capacities(demand, target, start, lo, hi, cooldown)`. `demand[t]` es la demanda total de CPU en porcentaje de una instancia. En cada periodo calcula `desired = ceil(demand[t] / target)` limitado a `[lo, hi]`. Si es distinto de la capacidad actual y han pasado al menos `cooldown` periodos desde el último cambio (el primer cambio siempre se permite), fija la capacidad en ese valor. Devuelve la lista de capacidades después de cada periodo."
+   },
+   "starter": "import math\n\ndef capacities(demand, target, start, lo, hi, cooldown):\n    cap, out = start, []\n    for d in demand:\n        # TODO: clamp to [lo, hi] and respect the cooldown\n        cap = math.ceil(d / target)\n        out.append(cap)\n    return out\n",
+   "solution": "import math\n\ndef capacities(demand, target, start, lo, hi, cooldown):\n    cap, last, out = start, None, []\n    for t, d in enumerate(demand):\n        desired = max(lo, min(hi, math.ceil(d / target)))\n        if desired != cap and (last is None or t - last >= cooldown):\n            cap, last = desired, t\n        out.append(cap)\n    return out\n",
+   "hint": {
+    "en": "Keep `last`, the period of the last change (start with `None`). Clamp with `max(lo, min(hi, x))`.",
+    "es": "Guarda `last`, el periodo del último cambio (empieza con `None`). Limita con `max(lo, min(hi, x))`."
+   },
+   "tests": [
+    [
+     "capacities([100, 300, 300, 100], 50, 2, 1, 10, 0)",
+     "[2, 6, 6, 2]"
+    ],
+    [
+     "capacities([100, 300, 300, 100, 100], 50, 2, 1, 10, 2)",
+     "[2, 6, 6, 2, 2]"
+    ],
+    [
+     "capacities([100, 300, 100, 100], 50, 2, 1, 10, 2)",
+     "[2, 6, 6, 2]"
+    ],
+    [
+     "capacities([1000, 10], 50, 4, 2, 8, 0)",
+     "[8, 2]"
+    ],
+    [
+     "capacities([], 50, 3, 1, 5, 1)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "cl-cold-starts",
+   "title": {
+    "en": "Count cold starts",
+    "es": "Contar arranques en frío"
+   },
+   "prompt": {
+    "en": "A function has one execution environment at a time (concurrency 1) and requests never overlap. The environment is reclaimed if idle for more than `keep_warm` seconds. Given sorted arrival times in seconds, write `cold_starts(times, keep_warm)` returning how many requests hit a cold start. The first request is always cold.",
+    "es": "Una función tiene un solo entorno de ejecución a la vez (concurrencia 1) y las solicitudes nunca se traslapan. El entorno se recicla si queda inactivo más de `keep_warm` segundos. Dados los tiempos de llegada ordenados en segundos, escribe `cold_starts(times, keep_warm)` que devuelva cuántas solicitudes tuvieron arranque en frío. La primera solicitud siempre es en frío."
+   },
+   "starter": "def cold_starts(times, keep_warm):\n    # TODO: compare each gap with keep_warm\n    return 1 if times else 0\n",
+   "solution": "def cold_starts(times, keep_warm):\n    count, last = 0, None\n    for t in times:\n        if last is None or t - last > keep_warm:\n            count += 1\n        last = t\n    return count\n",
+   "hint": {
+    "en": "Walk the times keeping the previous one; a gap strictly greater than `keep_warm` means the environment was reclaimed.",
+    "es": "Recorre los tiempos guardando el anterior; un hueco estrictamente mayor que `keep_warm` significa que el entorno se recicló."
+   },
+   "tests": [
+    [
+     "cold_starts([0, 60, 120], 300)",
+     "1"
+    ],
+    [
+     "cold_starts([0, 900, 1800], 300)",
+     "3"
+    ],
+    [
+     "cold_starts([0, 300, 601], 300)",
+     "2"
+    ],
+    [
+     "cold_starts([], 300)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "cl-lru-hits",
+   "title": {
+    "en": "Cache hit ratio",
+    "es": "Tasa de aciertos de la caché"
+   },
+   "prompt": {
+    "en": "Simulate a cache-aside LRU cache of size `capacity` (at least 1) in front of a database. Write `hit_ratio(requests, capacity)` that returns the fraction of requests served from the cache, rounded to 2 decimals (0.0 for no requests). On a miss the key is loaded and inserted; when full, the least recently used key is evicted.",
+    "es": "Simula una caché LRU de tipo cache-aside de tamaño `capacity` (al menos 1) frente a una base de datos. Escribe `hit_ratio(requests, capacity)` que devuelva la fracción de solicitudes servidas desde la caché, redondeada a 2 decimales (0.0 si no hay solicitudes). En un fallo la clave se carga y se inserta; cuando está llena, se expulsa la clave usada menos recientemente."
+   },
+   "starter": "def hit_ratio(requests, capacity):\n    cache, hits = [], 0\n    for k in requests:\n        if k in cache:\n            hits += 1\n            # TODO: a hit must refresh the key's position\n        else:\n            cache.append(k)\n            if len(cache) > capacity:\n                cache.pop(0)\n    return round(hits / len(requests), 2) if requests else 0.0\n",
+   "solution": "from collections import OrderedDict\n\ndef hit_ratio(requests, capacity):\n    cache, hits = OrderedDict(), 0\n    for k in requests:\n        if k in cache:\n            hits += 1\n            cache.move_to_end(k)\n        else:\n            cache[k] = True\n            if len(cache) > capacity:\n                cache.popitem(last=False)\n    return round(hits / len(requests), 2) if requests else 0.0\n",
+   "hint": {
+    "en": "Use `collections.OrderedDict`: `move_to_end(k)` on a hit, `popitem(last=False)` to evict the oldest.",
+    "es": "Usa `collections.OrderedDict`: `move_to_end(k)` en un acierto y `popitem(last=False)` para expulsar la más antigua."
+   },
+   "tests": [
+    [
+     "hit_ratio(['a', 'b', 'a', 'c', 'a'], 2)",
+     "0.4"
+    ],
+    [
+     "hit_ratio(['a', 'b', 'c', 'a'], 2)",
+     "0.0"
+    ],
+    [
+     "hit_ratio(['a', 'a', 'a', 'a'], 1)",
+     "0.75"
+    ],
+    [
+     "hit_ratio([], 3)",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "cl-concurrency",
+   "title": {
+    "en": "Serverless concurrency and throttling",
+    "es": "Concurrencia y limitación en serverless"
+   },
+   "prompt": {
+    "en": "By Little's law a function needs `ceil(rps * duration_ms / 1000)` concurrent environments. Write `plan(rps, duration_ms, limit)` returning a tuple `(needed, throttled_rps)` where `throttled_rps` is the requests per second that cannot be served with at most `limit` environments, rounded to 1 decimal: each environment serves `1000 / duration_ms` requests per second.",
+    "es": "Por la ley de Little una función necesita `ceil(rps * duration_ms / 1000)` entornos concurrentes. Escribe `plan(rps, duration_ms, limit)` que devuelva una tupla `(needed, throttled_rps)`, donde `throttled_rps` son las solicitudes por segundo que no se pueden atender con a lo sumo `limit` entornos, redondeadas a 1 decimal: cada entorno atiende `1000 / duration_ms` solicitudes por segundo."
+   },
+   "starter": "import math\n\ndef plan(rps, duration_ms, limit):\n    # TODO: duration is in milliseconds\n    needed = math.ceil(rps * duration_ms)\n    return (needed, 0.0)\n",
+   "solution": "import math\n\ndef plan(rps, duration_ms, limit):\n    needed = math.ceil(rps * duration_ms / 1000)\n    served = min(rps, limit * 1000 / duration_ms)\n    return (needed, round(rps - served, 1))\n",
+   "hint": {
+    "en": "Capacity with the limit is `limit * 1000 / duration_ms` requests per second; anything above that is throttled.",
+    "es": "La capacidad con el límite es `limit * 1000 / duration_ms` solicitudes por segundo; todo lo que la supere se limita."
+   },
+   "tests": [
+    [
+     "plan(100, 200, 50)",
+     "(20, 0.0)"
+    ],
+    [
+     "plan(1000, 200, 100)",
+     "(200, 500.0)"
+    ],
+    [
+     "plan(5, 1000, 1)",
+     "(5, 4.0)"
+    ],
+    [
+     "plan(3, 250, 10)",
+     "(1, 0.0)"
+    ]
+   ]
+  }
+ ],
+ "cl-operations": [
+  {
+   "id": "cl-plan-diff",
+   "title": {
+    "en": "Terraform-style plan",
+    "es": "Plan al estilo Terraform"
+   },
+   "prompt": {
+    "en": "`desired` and `actual` map resource addresses to attribute dicts. Write `plan(desired, actual)` returning a dict with keys `'create'`, `'update'` and `'destroy'`, each a sorted list of addresses: in desired but not actual, in both with different attributes, and in actual but not desired.",
+    "es": "`desired` y `actual` asocian direcciones de recursos con diccionarios de atributos. Escribe `plan(desired, actual)` que devuelva un diccionario con las claves `'create'`, `'update'` y `'destroy'`, cada una con una lista ordenada de direcciones: en desired pero no en actual, en ambos con atributos distintos, y en actual pero no en desired."
+   },
+   "starter": "def plan(desired, actual):\n    # TODO: also detect changed attributes and removed resources\n    return {'create': sorted(k for k in desired if k not in actual), 'update': [], 'destroy': []}\n",
+   "solution": "def plan(desired, actual):\n    return {\n        'create': sorted(k for k in desired if k not in actual),\n        'update': sorted(k for k in desired if k in actual and desired[k] != actual[k]),\n        'destroy': sorted(k for k in actual if k not in desired),\n    }\n",
+   "hint": {
+    "en": "Three comprehensions: keys only in `desired`, keys in both whose dicts differ (`!=` compares dicts by content), keys only in `actual`.",
+    "es": "Tres comprensiones: claves solo en `desired`, claves en ambos cuyos diccionarios difieren (`!=` compara diccionarios por contenido) y claves solo en `actual`."
+   },
+   "tests": [
+    [
+     "plan({'vm.a': {'size': 's'}}, {})",
+     "{'create': ['vm.a'], 'update': [], 'destroy': []}"
+    ],
+    [
+     "plan({'vm.a': {'size': 'm'}}, {'vm.a': {'size': 's'}})",
+     "{'create': [], 'update': ['vm.a'], 'destroy': []}"
+    ],
+    [
+     "plan({'b': {}, 'a': {'x': 1}}, {'a': {'x': 1}, 'c': {}, 'd': {}})",
+     "{'create': ['b'], 'update': [], 'destroy': ['c', 'd']}"
+    ],
+    [
+     "plan({}, {})",
+     "{'create': [], 'update': [], 'destroy': []}"
+    ]
+   ]
+  },
+  {
+   "id": "cl-error-budget",
+   "title": {
+    "en": "SLO error budget",
+    "es": "Presupuesto de errores de un SLO"
+   },
+   "prompt": {
+    "en": "Write `error_budget(slo_percent, days, downtime_min)` that returns a tuple `(budget_min, remaining_min)`: the allowed downtime in minutes for an availability SLO over `days` days, and how much of it is left after `downtime_min` minutes of outage (may be negative). Round both to 1 decimal.",
+    "es": "Escribe `error_budget(slo_percent, days, downtime_min)` que devuelva una tupla `(budget_min, remaining_min)`: los minutos de caída permitidos por un SLO de disponibilidad durante `days` días, y cuánto queda después de `downtime_min` minutos de caída (puede ser negativo). Redondea ambos a 1 decimal."
+   },
+   "starter": "def error_budget(slo_percent, days, downtime_min):\n    # TODO: the budget is the part of the period that is NOT covered by the SLO\n    budget = days * 24 * 60 * slo_percent / 100\n    return (round(budget, 1), round(budget - downtime_min, 1))\n",
+   "solution": "def error_budget(slo_percent, days, downtime_min):\n    budget = days * 24 * 60 * (100 - slo_percent) / 100\n    return (round(budget, 1), round(budget - downtime_min, 1))\n",
+   "hint": {
+    "en": "A 99.9% SLO allows 0.1% of the minutes in the period to be bad: `minutes * (100 - slo) / 100`.",
+    "es": "Un SLO de 99.9% permite que el 0.1% de los minutos del periodo sean malos: `minutes * (100 - slo) / 100`."
+   },
+   "tests": [
+    [
+     "error_budget(99.9, 30, 0)",
+     "(43.2, 43.2)"
+    ],
+    [
+     "error_budget(99.9, 30, 50)",
+     "(43.2, -6.8)"
+    ],
+    [
+     "error_budget(99.0, 7, 30)",
+     "(100.8, 70.8)"
+    ],
+    [
+     "error_budget(99.99, 365, 10)",
+     "(52.6, 42.6)"
+    ]
+   ]
+  },
+  {
+   "id": "cl-dr-choice",
+   "title": {
+    "en": "Choose a disaster-recovery strategy",
+    "es": "Elegir una estrategia de recuperación ante desastres"
+   },
+   "prompt": {
+    "en": "Each strategy is `(name, rto_min, rpo_min, cost)`. Write `choose(strategies, max_rto, max_rpo)` returning the name of the cheapest strategy whose RTO and RPO are both within the limits (ties: the earlier one in the list), or `None` if none qualifies.",
+    "es": "Cada estrategia es `(name, rto_min, rpo_min, cost)`. Escribe `choose(strategies, max_rto, max_rpo)` que devuelva el nombre de la estrategia más barata cuyo RTO y RPO estén ambos dentro de los límites (en empate, la que aparece primero en la lista), o `None` si ninguna califica."
+   },
+   "starter": "def choose(strategies, max_rto, max_rpo):\n    # TODO: RPO matters too, and the cheapest must win\n    for name, rto, rpo, cost in strategies:\n        if rto <= max_rto:\n            return name\n    return None\n",
+   "solution": "def choose(strategies, max_rto, max_rpo):\n    best = None\n    for name, rto, rpo, cost in strategies:\n        if rto <= max_rto and rpo <= max_rpo and (best is None or cost < best[0]):\n            best = (cost, name)\n    return best[1] if best else None\n",
+   "hint": {
+    "en": "Filter by both limits, then keep the one with the strictly smallest cost seen so far.",
+    "es": "Filtra por ambos límites y luego quédate con la de menor costo estricto vista hasta ahora."
+   },
+   "tests": [
+    [
+     "choose([('backup', 480, 1440, 1.0), ('pilot', 60, 15, 1.2), ('warm', 10, 1, 1.5), ('active', 1, 0, 2.0)], 30, 5)",
+     "'warm'"
+    ],
+    [
+     "choose([('backup', 480, 1440, 1.0), ('pilot', 60, 15, 1.2)], 120, 30)",
+     "'pilot'"
+    ],
+    [
+     "choose([('backup', 480, 1440, 1.0)], 30, 5)",
+     "None"
+    ],
+    [
+     "choose([('a', 5, 1, 2.0), ('b', 5, 1, 2.0), ('c', 50, 1, 1.0)], 10, 5)",
+     "'a'"
+    ],
+    [
+     "choose([('fast-lossy', 5, 60, 1.0), ('safe', 20, 1, 3.0), ('mid', 25, 2, 2.0)], 30, 5)",
+     "'mid'"
+    ]
+   ]
+  },
+  {
+   "id": "cl-rightsize",
+   "title": {
+    "en": "Right-size a VM",
+    "es": "Ajustar el tamaño de una VM"
+   },
+   "prompt": {
+    "en": "`sizes` is a list of `(name, vcpus)` from smallest to largest. A VM of `current` size shows `p95` percent CPU. Write `right_size(sizes, current, p95, max_util)` returning the name of the smallest size on which the same absolute load would be at most `max_util` percent. If none fits, return the largest size.",
+    "es": "`sizes` es una lista de `(name, vcpus)` de menor a mayor. Una VM de tamaño `current` muestra un `p95` de CPU en porcentaje. Escribe `right_size(sizes, current, p95, max_util)` que devuelva el nombre del tamaño más pequeño en el que la misma carga absoluta quedaría a lo sumo en `max_util` por ciento. Si ninguno alcanza, devuelve el tamaño más grande."
+   },
+   "starter": "def right_size(sizes, current, p95, max_util):\n    # TODO: convert the percentage into vCPUs actually used first\n    for name, vcpus in sizes:\n        if p95 <= max_util:\n            return name\n    return sizes[-1][0]\n",
+   "solution": "def right_size(sizes, current, p95, max_util):\n    cur = dict(sizes)[current]\n    used = cur * p95 / 100\n    for name, vcpus in sizes:\n        if used / vcpus * 100 <= max_util:\n            return name\n    return sizes[-1][0]\n",
+   "hint": {
+    "en": "Used vCPUs = current vCPUs x p95 / 100. On a candidate size the utilisation is `used / vcpus * 100`.",
+    "es": "Los vCPU usados = vCPU actuales x p95 / 100. En un tamaño candidato la utilización es `used / vcpus * 100`."
+   },
+   "tests": [
+    [
+     "right_size([('s', 2), ('m', 4), ('l', 8)], 'l', 20, 60)",
+     "'m'"
+    ],
+    [
+     "right_size([('s', 2), ('m', 4), ('l', 8)], 'l', 10, 60)",
+     "'s'"
+    ],
+    [
+     "right_size([('s', 2), ('m', 4), ('l', 8)], 's', 90, 60)",
+     "'m'"
+    ],
+    [
+     "right_size([('s', 2), ('m', 4), ('l', 8)], 'l', 95, 60)",
+     "'l'"
+    ]
+   ]
+  }
  ]
 }

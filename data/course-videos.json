@@ -226,6 +226,12 @@
    "type": "video",
    "title": "Floating Point Numbers - Computerphile",
    "channel": "Computerphile"
+  },
+  "cloud-computing": {
+   "id": "JIbIYCM48to",
+   "type": "video",
+   "title": "Top 50+ AWS Services Explained in 10 Minutes",
+   "channel": "Fireship"
   }
  },
  "modules": {
@@ -7168,6 +7174,142 @@
      "type": "video",
      "title": "Stability of Forward Euler and Backward Euler Integration Schemes for Differential Equations",
      "channel": "Steve Brunton"
+    }
+   }
+  },
+  "cl-foundations": {
+   "topics": {
+    "What the Cloud Is": {
+     "id": "XRdmfo4M_YA",
+     "type": "video",
+     "title": "IaaS Explained",
+     "channel": "IBM Technology"
+    },
+    "Regions and Availability Zones": {
+     "id": "Fi1KaVrWYTE",
+     "type": "video",
+     "title": "AWS Global Infrastructure Explained in 3 Minutes: Regions, Availability Zones and Edge Locations",
+     "channel": "Tiny Technical Tutorials"
+    },
+    "Identity and Access Management": {
+     "id": "aNj36g7fSsU",
+     "type": "video",
+     "title": "Identity & Access Management (IAM)",
+     "channel": "IBM Technology"
+    },
+    "Core Services Across Providers": {
+     "id": "JIbIYCM48to",
+     "type": "video",
+     "title": "Top 50+ AWS Services Explained in 10 Minutes",
+     "channel": "Fireship"
+    },
+    "Pricing Models and Cost Basics": {
+     "id": "a9__D53WsUs",
+     "type": "video",
+     "title": "What is AWS? | Amazon Web Services",
+     "channel": "Amazon Web Services"
+    }
+   }
+  },
+  "cl-infrastructure": {
+   "topics": {
+    "Virtual Machines and Instance Types": {
+     "id": "cjXI-yxqGTI",
+     "type": "video",
+     "title": "Containers vs VMs: What's the difference?",
+     "channel": "IBM Technology"
+    },
+    "Object, Block and File Storage": {
+     "id": "PmxWTTpXNLI",
+     "type": "video",
+     "title": "Block vs. File Storage",
+     "channel": "IBM Technology"
+    },
+    "Virtual Networks: VPC, Subnets and Routing": {
+     "id": "g2JOHLHh4rI",
+     "type": "video",
+     "title": "AWS VPC Beginner to Pro - Virtual Private Cloud Tutorial",
+     "channel": "freeCodeCamp.org"
+    },
+    "Security Groups and Firewalls": {
+     "id": "MOpm_5xtkjk",
+     "type": "video",
+     "title": "AWS Security Groups vs Network ACLs: Trace the Request and Reply",
+     "channel": "From Bytes Up"
+    },
+    "Load Balancers and DNS": {
+     "id": "RqfaTIWc3LQ",
+     "type": "video",
+     "title": "Reverse Proxy vs API Gateway vs Load Balancer",
+     "channel": "ByteByteGo"
+    }
+   }
+  },
+  "cl-scaling": {
+   "topics": {
+    "Autoscaling": {
+     "id": "8Psq6zmFohk",
+     "type": "video",
+     "title": "Auto Scaling Group - Horizontal scaling using AWS",
+     "channel": "AWS Training by Gaurav Agrawal"
+    },
+    "Serverless Functions": {
+     "id": "W_VV2Fx32_Y",
+     "type": "video",
+     "title": "Serverless Computing in 100 Seconds",
+     "channel": "Fireship"
+    },
+    "Managed Databases and Caching": {
+     "id": "G1rOthIU-uo",
+     "type": "video",
+     "title": "Redis in 100 Seconds",
+     "channel": "Fireship"
+    },
+    "Queues, Pub/Sub and Event-Driven Design": {
+     "id": "DXTHb9TqJOs",
+     "type": "video",
+     "title": "Publish-Subscribe Pattern vs Message Queues vs Request Response (Detailed Discussions with Examples)",
+     "channel": "Hussein Nasser"
+    },
+    "Containers and Kubernetes": {
+     "id": "PziYflu8cB8",
+     "type": "video",
+     "title": "Kubernetes Explained in 100 Seconds",
+     "channel": "Fireship"
+    }
+   }
+  },
+  "cl-operations": {
+   "topics": {
+    "Infrastructure as Code": {
+     "id": "l5k1ai_GBDE",
+     "type": "video",
+     "title": "Terraform explained in 15 mins | Terraform Tutorial for Beginners",
+     "channel": "TechWorld with Nana"
+    },
+    "Observability": {
+     "id": "AV8chz4TOgU",
+     "type": "video",
+     "title": "Observability Explained in 5 minutes",
+     "channel": "Connected Cookie"
+    },
+    "Security and Compliance": {
+     "id": "3MsX2dFN2nE",
+     "type": "video",
+     "title": "Encryption in Transit vs Encryption at Rest: What's the Difference?",
+     "channel": "TS4U"
+    },
+    "Reliability: Multi-AZ, Multi-Region and Backups": {
+     "id": "rD3nBaS3OG4",
+     "type": "video",
+     "title": "RPO and RTO Explained",
+     "channel": "Amazon Web Services"
+    },
+    "Cost Optimisation": {
+     "id": "4PKjaCjMYFo",
+     "type": "video",
+     "title": "Cloud Optimization for Elasticity and Performance at the Lowest Cost with IBM Turbonomic",
+     "channel": "FinOps Foundation"
     }
    }
   }

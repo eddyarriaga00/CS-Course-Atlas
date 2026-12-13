@@ -1150,6 +1150,30 @@ window.COURSE_CURRICULUM = {
           "nc-calculus-odes"
         ]
       }
+    ],
+    "cloud-computing": [
+      {
+        "id": "cl-building-blocks",
+        "title": {
+          "en": "Cloud Building Blocks",
+          "es": "Bloques básicos de la nube"
+        },
+        "modules": [
+          "cl-foundations",
+          "cl-infrastructure"
+        ]
+      },
+      {
+        "id": "cl-scale-operations",
+        "title": {
+          "en": "Scale and Operations",
+          "es": "Escala y operación"
+        },
+        "modules": [
+          "cl-scaling",
+          "cl-operations"
+        ]
+      }
     ]
   },
   "modules": {
@@ -54345,6 +54369,1327 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Each step multiplies y by (1 - 1000h), and |1 - 1000h| <= 1 requires h <= 0.002. Backward Euler multiplies by 1 / (1 + 1000h), which is below 1 for every h > 0.",
             "es": "Cada paso multiplica y por (1 - 1000h), y |1 - 1000h| <= 1 exige h <= 0.002. Euler hacia atrás multiplica por 1 / (1 + 1000h), que es menor que 1 con cualquier h > 0."
+          }
+        }
+      ]
+    },
+    "cl-foundations": {
+      "minutes": 100,
+      "prerequisites": [
+        "dk-deploying",
+        "net-ip"
+      ],
+      "whyItMatters": {
+        "en": "You already know how to package an app in a container and ship it through a pipeline, and how packets find their way across networks. The cloud is where most of that software now runs, but it is not just \"someone else's computer\": it is a set of programmable services billed by the second, spread over regions you choose, and guarded by an identity system that decides every single API call. Teams lose money by renting capacity for the peak, lose data by assuming the provider backs everything up, and leak data through a single overly broad policy. This module builds the mental model that the rest of the course depends on: who is responsible for which layer, why you spread over availability zones, how a policy evaluator reaches Allow or Deny, how services map across AWS, Google Cloud and Azure, and how the main pricing models compare. Every example is a small deterministic Python model, so you can reason about the cloud without an account or a credit card.",
+        "es": "Ya sabes empaquetar una aplicación en un contenedor y llevarla a producción con un pipeline, y entiendes cómo viajan los paquetes por las redes. La nube es donde hoy corre la mayor parte de ese software, pero no es solo \"la computadora de otra persona\": es un conjunto de servicios programables que se cobran por segundo, repartidos en regiones que tú eliges y protegidos por un sistema de identidades que decide cada llamada a la API. Los equipos pierden dinero al rentar capacidad para el pico, pierden datos al suponer que el proveedor respalda todo y filtran información por una sola política demasiado amplia. Este módulo construye el modelo mental del que depende el resto del curso: quién se encarga de cada capa, por qué conviene repartirse entre zonas de disponibilidad, cómo un evaluador de políticas llega a Allow o Deny, cómo se corresponden los servicios entre AWS, Google Cloud y Azure, y cómo se comparan los principales modelos de precios. Cada ejemplo es un pequeño modelo determinista en Python, así que puedes razonar sobre la nube sin cuenta ni tarjeta de crédito."
+      },
+      "objectives": {
+        "en": [
+          "Explain on-demand, elastic, pay-as-you-go computing and place a service in IaaS, PaaS or SaaS using the shared responsibility model.",
+          "Choose a region from latency, data-residency and service constraints, and compute the availability gained by spreading over zones.",
+          "Read real JSON IAM policies and evaluate a request with explicit deny > allow > implicit deny, including wildcards.",
+          "Translate an architecture between AWS, Google Cloud and Azure by service category.",
+          "Estimate a monthly bill and find the break-even utilisation between on-demand and reserved capacity, using clearly illustrative rates."
+        ],
+        "es": [
+          "Explicar el cómputo bajo demanda, elástico y de pago por uso, y ubicar un servicio en IaaS, PaaS o SaaS con el modelo de responsabilidad compartida.",
+          "Elegir una región según latencia, residencia de datos y servicios disponibles, y calcular la disponibilidad que se gana al repartirse entre zonas.",
+          "Leer políticas IAM reales en JSON y evaluar una solicitud con deny explícito > allow > deny implícito, incluidos los comodines.",
+          "Traducir una arquitectura entre AWS, Google Cloud y Azure por categoría de servicio.",
+          "Estimar una factura mensual y encontrar la utilización de equilibrio entre capacidad bajo demanda y reservada, con tarifas claramente ilustrativas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Containers and deployment pipelines at the level of Docker & Deployment",
+          "IP addresses, CIDR and routing from Computer Networks",
+          "Python dictionaries, loops and f-strings"
+        ],
+        "es": [
+          "Contenedores y pipelines de despliegue al nivel de Docker y despliegue",
+          "Direcciones IP, CIDR y enrutamiento de Redes de computadoras",
+          "Diccionarios, ciclos y f-strings de Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The cloud trades capital expense for operating expense: you rent capacity on demand and release it, so elastic workloads pay for roughly the area under their demand curve instead of for the peak.",
+          "Under shared responsibility the provider secures the cloud (hardware, facilities, hypervisor) and you secure what you put in it; your data, identities and configuration are always yours.",
+          "A region holds several isolated availability zones; independent copies multiply downtime probabilities, so two or three zones turn hours of yearly downtime into minutes.",
+          "IAM decides every API call: an explicit Deny always wins, otherwise a matching Allow permits, otherwise the request is implicitly denied. Grant the least privilege and prune unused permissions.",
+          "Reserved or committed capacity pays off only above a break-even utilisation; spot is cheapest but interruptible; data transfer out is a frequently forgotten line on the bill."
+        ],
+        "es": [
+          "La nube cambia gasto de capital por gasto operativo: rentas capacidad bajo demanda y la liberas, así que una carga elástica paga más o menos el área bajo su curva de demanda en lugar de pagar por el pico.",
+          "Con la responsabilidad compartida, el proveedor protege la nube (hardware, instalaciones, hipervisor) y tú proteges lo que pones en ella; tus datos, identidades y configuración siempre son tuyos.",
+          "Una región contiene varias zonas de disponibilidad aisladas; las copias independientes multiplican las probabilidades de caída, así que dos o tres zonas convierten horas de caída al año en minutos.",
+          "IAM decide cada llamada a la API: un Deny explícito siempre gana; si no, un Allow que coincida permite; si no, la solicitud se niega de forma implícita. Otorga el mínimo privilegio y elimina los permisos sin uso.",
+          "La capacidad reservada o comprometida conviene solo por encima de una utilización de equilibrio; spot es lo más barato pero se puede interrumpir; la transferencia de datos de salida es una línea de la factura que se olvida a menudo."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Assuming the provider backs up your databases and buckets by default; durability of the service is not the same as a backup of your data.",
+          "Granting `\"Action\": \"*\"` on `\"Resource\": \"*\"` to make an error go away, or handing out long-lived access keys instead of roles.",
+          "Deploying everything in a single availability zone (or a single region) and calling it highly available.",
+          "Comparing only per-hour VM prices and forgetting storage, managed services and, above all, data transfer out to the internet or between regions."
+        ],
+        "es": [
+          "Suponer que el proveedor respalda tus bases de datos y buckets por defecto; la durabilidad del servicio no es lo mismo que un respaldo de tus datos.",
+          "Otorgar `\"Action\": \"*\"` sobre `\"Resource\": \"*\"` para que desaparezca un error, o repartir llaves de acceso de larga duración en lugar de roles.",
+          "Desplegar todo en una sola zona de disponibilidad (o en una sola región) y decir que es de alta disponibilidad.",
+          "Comparar solo el precio por hora de las VM y olvidar el almacenamiento, los servicios administrados y, sobre todo, la transferencia de datos hacia internet o entre regiones."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: classify five services you use (a hosted email, a managed database, a VM, a PaaS such as Render, a spreadsheet app) as IaaS, PaaS or SaaS and list two layers you still own in each.",
+          "Core: extend the IAM evaluator with a `Condition` that only allows requests whose source IP is inside a CIDR (use `ipaddress`), and test it with three requests.",
+          "Core: for a demand trace of 24 hourly values, compute the cost of a fixed fleet sized for the peak versus an elastic fleet, with an hourly rate you choose and label as illustrative.",
+          "Stretch: write `translate(architecture, provider)` that converts a list of service names from one provider to another and reports any service with no equivalent in the table."
+        ],
+        "es": [
+          "Calentamiento: clasifica cinco servicios que uses (un correo alojado, una base de datos administrada, una VM, un PaaS como Render, una hoja de cálculo en línea) como IaaS, PaaS o SaaS y anota dos capas que sigan siendo tuyas en cada uno.",
+          "Núcleo: amplía el evaluador de IAM con una `Condition` que solo permita solicitudes cuya IP de origen esté dentro de un CIDR (usa `ipaddress`) y pruébalo con tres solicitudes.",
+          "Núcleo: para una traza de demanda de 24 valores por hora, calcula el costo de una flota fija dimensionada para el pico frente a una flota elástica, con una tarifa por hora que elijas y marques como ilustrativa.",
+          "Reto: escribe `translate(architecture, provider)` que convierta una lista de nombres de servicios de un proveedor a otro e informe cualquier servicio sin equivalente en la tabla."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A policy allows `s3:*` on a bucket and another statement denies `s3:DeleteObject` on the same bucket. What happens to a delete request, and why does the order of the statements not matter?",
+          "Why do two availability zones with 99.5% availability each give far more than 99.5%, and what assumption makes that calculation valid?",
+          "Your managed PostgreSQL instance is encrypted and patched by the provider. Name two things that are still your responsibility.",
+          "At what utilisation does a reservation priced at 62% of the on-demand hourly rate start saving money, and why?"
+        ],
+        "es": [
+          "Una política permite `s3:*` sobre un bucket y otra declaración niega `s3:DeleteObject` sobre el mismo bucket. ¿Qué pasa con una solicitud de borrado y por qué no importa el orden de las declaraciones?",
+          "¿Por qué dos zonas de disponibilidad con 99.5% de disponibilidad cada una dan mucho más que 99.5%, y qué supuesto hace válido ese cálculo?",
+          "Tu instancia administrada de PostgreSQL está cifrada y el proveedor le aplica los parches. Menciona dos cosas que siguen siendo tu responsabilidad.",
+          "¿A partir de qué utilización empieza a ahorrar una reserva que cuesta el 62% de la tarifa por hora bajo demanda, y por qué?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "What the Cloud Is",
+            "es": "On-demand, self-service access to shared computing resources over the network, provisioned in minutes, scaled elastically and billed by use. Service models (IaaS, PaaS, SaaS) differ in how many layers the provider manages; the shared responsibility model splits security duties accordingly."
+          },
+          "definition": {
+            "en": "Qué es la nube",
+            "es": "Acceso bajo demanda y de autoservicio a recursos de cómputo compartidos por la red, aprovisionados en minutos, escalados de forma elástica y cobrados por uso. Los modelos de servicio (IaaS, PaaS, SaaS) se distinguen por cuántas capas administra el proveedor; el modelo de responsabilidad compartida reparte las tareas de seguridad en consecuencia."
+          }
+        },
+        {
+          "term": {
+            "en": "Regions and Availability Zones",
+            "es": "A region is a geographic area with its own set of services; an availability zone is one or more isolated data centres inside a region with independent power, cooling and network. Edge locations are smaller sites near users that cache content and terminate connections."
+          },
+          "definition": {
+            "en": "Regiones y zonas de disponibilidad",
+            "es": "Una región es un área geográfica con su propio conjunto de servicios; una zona de disponibilidad es uno o más centros de datos aislados dentro de una región, con energía, enfriamiento y red independientes. Las ubicaciones de borde son sitios más pequeños cerca de los usuarios que guardan contenido en caché y terminan conexiones."
+          }
+        },
+        {
+          "term": {
+            "en": "Identity and Access Management",
+            "es": "The service that authenticates principals (users, groups, roles, service accounts) and authorises each API call by evaluating policies: an explicit deny wins, then an explicit allow, otherwise the call is implicitly denied. Least privilege means granting only what is needed."
+          },
+          "definition": {
+            "en": "Gestión de identidades y accesos",
+            "es": "El servicio que autentica a las entidades (usuarios, grupos, roles, cuentas de servicio) y autoriza cada llamada a la API evaluando políticas: gana un deny explícito, luego un allow explícito y, si no hay ninguno, la llamada se niega de forma implícita. Mínimo privilegio significa otorgar solo lo necesario."
+          }
+        },
+        {
+          "term": {
+            "en": "Core Services Across Providers",
+            "es": "The common building blocks every major cloud offers under different names: virtual machines (EC2, Compute Engine, Azure Virtual Machines), object storage (S3, Cloud Storage, Blob Storage), managed databases, networking, serverless functions, queues and Kubernetes."
+          },
+          "definition": {
+            "en": "Servicios principales entre proveedores",
+            "es": "Los bloques comunes que ofrece cada nube importante con nombres distintos: máquinas virtuales (EC2, Compute Engine, Azure Virtual Machines), almacenamiento de objetos (S3, Cloud Storage, Blob Storage), bases de datos administradas, redes, funciones serverless, colas y Kubernetes."
+          }
+        },
+        {
+          "term": {
+            "en": "Pricing Models and Cost Basics",
+            "es": "On-demand (pay per second or hour, no commitment), reserved or committed use (discount for a 1-3 year commitment), spot or preemptible (deep discount, can be reclaimed) and per-request serverless pricing; bills also include storage per GB-month and data transfer out."
+          },
+          "definition": {
+            "en": "Modelos de precios y costos básicos",
+            "es": "Bajo demanda (pago por segundo u hora, sin compromiso), reservado o de uso comprometido (descuento a cambio de 1 a 3 años de compromiso), spot o interrumpible (gran descuento, puede ser recuperado) y precio por solicitud en serverless; las facturas también incluyen almacenamiento por GB-mes y transferencia de datos de salida."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "NIST SP 800-145: The NIST Definition of Cloud Computing",
+            "es": "NIST SP 800-145: la definición de cómputo en la nube del NIST (en inglés)"
+          },
+          "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
+        },
+        {
+          "label": {
+            "en": "AWS IAM: Policy evaluation logic",
+            "es": "AWS IAM: lógica de evaluación de políticas (en inglés)"
+          },
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+        },
+        {
+          "label": {
+            "en": "Google Cloud: Compare AWS and Azure services to Google Cloud",
+            "es": "Google Cloud: comparación de servicios de AWS y Azure con Google Cloud"
+          },
+          "url": "https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison"
+        },
+        {
+          "label": {
+            "en": "Microsoft Learn: Shared responsibility in the cloud",
+            "es": "Microsoft Learn: responsabilidad compartida en la nube"
+          },
+          "url": "https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Under the shared responsibility model for IaaS virtual machines, who patches the guest operating system?",
+            "es": "Con el modelo de responsabilidad compartida para máquinas virtuales IaaS, ¿quién aplica parches al sistema operativo invitado?"
+          },
+          "options": {
+            "en": [
+              "The provider",
+              "The customer",
+              "Nobody: VMs are immutable",
+              "The hardware vendor"
+            ],
+            "es": [
+              "El proveedor",
+              "El cliente",
+              "Nadie: las VM son inmutables",
+              "El fabricante del hardware"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In IaaS the provider runs the hardware, network and hypervisor; everything from the guest OS up, including patches, is the customer's job. PaaS moves the OS to the provider.",
+            "es": "En IaaS el proveedor opera el hardware, la red y el hipervisor; todo desde el sistema operativo invitado hacia arriba, incluidos los parches, le toca al cliente. PaaS pasa el sistema operativo al proveedor."
+          }
+        },
+        {
+          "question": {
+            "en": "A request matches one Allow statement and one Deny statement. What is the result?",
+            "es": "Una solicitud coincide con una declaración Allow y con una Deny. ¿Cuál es el resultado?"
+          },
+          "options": {
+            "en": [
+              "Allow, because Allow appears first",
+              "Deny, because an explicit Deny always wins",
+              "It depends on which policy is newer",
+              "Allow, because there are more Allows"
+            ],
+            "es": [
+              "Allow, porque Allow aparece primero",
+              "Deny, porque un Deny explícito siempre gana",
+              "Depende de cuál política es más reciente",
+              "Allow, porque hay más Allow"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Policy evaluation is order-independent: any matching explicit Deny overrides all Allows. With no matching statement at all the result is an implicit Deny.",
+            "es": "La evaluación de políticas no depende del orden: cualquier Deny explícito que coincida anula todos los Allow. Si ninguna declaración coincide, el resultado es un Deny implícito."
+          }
+        },
+        {
+          "question": {
+            "en": "What is an availability zone?",
+            "es": "¿Qué es una zona de disponibilidad?"
+          },
+          "options": {
+            "en": [
+              "A country where the provider sells services",
+              "An isolated data-centre location inside a region with independent power and networking",
+              "A CDN cache close to users",
+              "A billing account boundary"
+            ],
+            "es": [
+              "Un país donde el proveedor vende servicios",
+              "Una ubicación de centro de datos aislada dentro de una región, con energía y red independientes",
+              "Una caché de CDN cerca de los usuarios",
+              "Un límite de cuenta de facturación"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Regions contain several zones linked by low-latency links; zones fail independently, which is why spreading copies across them raises availability. CDN caches are edge locations.",
+            "es": "Las regiones contienen varias zonas unidas por enlaces de baja latencia; las zonas fallan de forma independiente, y por eso repartir copias entre ellas aumenta la disponibilidad. Las cachés de CDN son ubicaciones de borde."
+          }
+        },
+        {
+          "question": {
+            "en": "Which trio names the same kind of service on AWS, Google Cloud and Azure?",
+            "es": "¿Qué trío nombra el mismo tipo de servicio en AWS, Google Cloud y Azure?"
+          },
+          "options": {
+            "en": [
+              "S3, Cloud Storage, Blob Storage",
+              "EC2, Cloud SQL, Functions",
+              "Lambda, GKE, Blob Storage",
+              "Route 53, Pub/Sub, AKS"
+            ],
+            "es": [
+              "S3, Cloud Storage, Blob Storage",
+              "EC2, Cloud SQL, Functions",
+              "Lambda, GKE, Blob Storage",
+              "Route 53, Pub/Sub, AKS"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "All three are object storage. The other options mix categories: VMs with managed SQL and functions, functions with Kubernetes, DNS with messaging and Kubernetes.",
+            "es": "Los tres son almacenamiento de objetos. Las otras opciones mezclan categorías: VM con SQL administrado y funciones, funciones con Kubernetes, DNS con mensajería y Kubernetes."
+          }
+        },
+        {
+          "question": {
+            "en": "A batch job can restart from checkpoints and runs a few hours each night. Which pricing model usually fits best?",
+            "es": "Un trabajo por lotes puede reiniciar desde puntos de control y corre unas horas cada noche. ¿Qué modelo de precios suele convenir más?"
+          },
+          "options": {
+            "en": [
+              "A 3-year reservation",
+              "Spot / preemptible capacity",
+              "A dedicated host",
+              "On-demand for a VM left running all month"
+            ],
+            "es": [
+              "Una reserva de 3 años",
+              "Capacidad spot / interrumpible",
+              "Un host dedicado",
+              "Bajo demanda con una VM encendida todo el mes"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Spot is the cheapest capacity and interruptions are tolerable when work is checkpointed. A reservation would be paid all day for a few hours of use.",
+            "es": "Spot es la capacidad más barata y las interrupciones son tolerables cuando el trabajo guarda puntos de control. Una reserva se pagaría todo el día por unas pocas horas de uso."
+          }
+        },
+        {
+          "question": {
+            "en": "Which cost is most often forgotten when estimating a cloud bill?",
+            "es": "¿Qué costo se olvida con más frecuencia al estimar una factura de nube?"
+          },
+          "options": {
+            "en": [
+              "Data transfer out to the internet",
+              "Incoming data from users",
+              "The price of the console",
+              "IAM users"
+            ],
+            "es": [
+              "La transferencia de datos de salida hacia internet",
+              "Los datos entrantes de los usuarios",
+              "El precio de la consola",
+              "Los usuarios de IAM"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Ingress is usually free and IAM has no charge, but egress is billed per GB and can dominate for media-heavy apps or cross-region replication.",
+            "es": "La entrada suele ser gratuita e IAM no tiene costo, pero la salida se cobra por GB y puede dominar en aplicaciones con mucho contenido multimedia o replicación entre regiones."
+          }
+        }
+      ]
+    },
+    "cl-infrastructure": {
+      "minutes": 115,
+      "prerequisites": [
+        "cl-foundations"
+      ],
+      "whyItMatters": {
+        "en": "Serverless platforms and Kubernetes are built on the same three primitives: machines that compute, disks and buckets that store, and virtual networks that connect them. When a deploy cannot reach its database, when a bucket is accidentally public, when a subnet runs out of addresses or a load balancer keeps sending traffic to a dead server, the cause is almost always in this layer. You already know subnetting and routing from Computer Networks; here you apply them to a VPC you design yourself, choose an instance type from measured needs instead of guessing, understand why object storage has no real folders and how a presigned URL grants temporary access, and see how security groups, network ACLs, health checks and DNS work together. The examples are deterministic models with the real artefacts (CIDR blocks, route tables, rules, URLs) shown as data, so you can reason about a network before you click anything.",
+        "es": "Las plataformas serverless y Kubernetes se construyen sobre las mismas tres primitivas: máquinas que calculan, discos y buckets que guardan, y redes virtuales que los conectan. Cuando un despliegue no alcanza su base de datos, cuando un bucket queda público por accidente, cuando una subred se queda sin direcciones o un balanceador sigue mandando tráfico a un servidor caído, la causa casi siempre está en esta capa. Ya conoces las subredes y el enrutamiento de Redes de computadoras; aquí los aplicas a una VPC que diseñas tú, eliges un tipo de instancia a partir de necesidades medidas en lugar de adivinar, entiendes por qué el almacenamiento de objetos no tiene carpetas reales y cómo una URL prefirmada da acceso temporal, y ves cómo trabajan juntos los grupos de seguridad, las ACL de red, los chequeos de salud y el DNS. Los ejemplos son modelos deterministas con los artefactos reales (bloques CIDR, tablas de rutas, reglas, URL) mostrados como datos, para que puedas razonar sobre una red antes de hacer clic en algo."
+      },
+      "objectives": {
+        "en": [
+          "Pick an instance family and size from measured vCPU and memory needs, and compare vertical with horizontal scaling.",
+          "Choose between object, block and file storage, and model versioning, lifecycle rules and presigned-URL expiry.",
+          "Plan non-overlapping subnets for a VPC with `ipaddress`, and resolve destinations through a route table with longest-prefix match, an internet gateway and NAT.",
+          "Write and check security group and network ACL rules, explaining stateful versus stateless filtering.",
+          "Model load balancer health checks with thresholds and explain how DNS TTLs bound failover time."
+        ],
+        "es": [
+          "Elegir una familia y un tamaño de instancia a partir de las necesidades medidas de vCPU y memoria, y comparar el escalado vertical con el horizontal.",
+          "Elegir entre almacenamiento de objetos, de bloques y de archivos, y modelar el versionado, las reglas de ciclo de vida y la expiración de URL prefirmadas.",
+          "Planear subredes sin traslapes para una VPC con `ipaddress` y resolver destinos con una tabla de rutas por coincidencia del prefijo más largo, un internet gateway y NAT.",
+          "Escribir y verificar reglas de grupos de seguridad y ACL de red, explicando el filtrado con estado frente al filtrado sin estado.",
+          "Modelar los chequeos de salud de un balanceador con umbrales y explicar cómo el TTL del DNS limita el tiempo de conmutación."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Cloud Foundations: regions, zones, IAM and pricing models",
+          "CIDR notation, subnet masks and longest-prefix match from Computer Networks",
+          "Python classes and the standard library modules `ipaddress` and `hashlib`"
+        ],
+        "es": [
+          "Fundamentos de la nube: regiones, zonas, IAM y modelos de precios",
+          "Notación CIDR, máscaras de subred y coincidencia del prefijo más largo de Redes de computadoras",
+          "Clases de Python y los módulos estándar `ipaddress` y `hashlib`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Instance types are shapes (general purpose, compute, memory optimised); size from measurements plus headroom, and prefer several smaller machines behind a load balancer over one big one.",
+          "Object storage is a flat key-value store reached over HTTP, ideal for files and backups; block storage is a disk for one VM; file storage is a shared POSIX file system. Versioning and lifecycle rules protect and age data automatically.",
+          "A VPC is a private address range you split into subnets per tier and zone; the route table (longest prefix wins) decides whether traffic stays local, goes to an internet gateway, or leaves privately through NAT.",
+          "Security groups are stateful allow-lists on instances that can reference other groups; network ACLs are stateless, ordered allow/deny rules on subnets, so return traffic needs its own rule.",
+          "Load balancers only send traffic to targets that pass health checks; DNS failover switches records, but clients cache answers for the TTL, so detection time plus TTL bounds recovery."
+        ],
+        "es": [
+          "Los tipos de instancia son formas (propósito general, optimizadas para cómputo o para memoria); dimensiona a partir de mediciones más un margen, y prefiere varias máquinas pequeñas detrás de un balanceador a una sola grande.",
+          "El almacenamiento de objetos es un almacén plano de clave-valor al que se accede por HTTP, ideal para archivos y respaldos; el de bloques es un disco para una VM; el de archivos es un sistema de archivos POSIX compartido. El versionado y las reglas de ciclo de vida protegen y envejecen los datos de forma automática.",
+          "Una VPC es un rango de direcciones privado que divides en subredes por nivel y por zona; la tabla de rutas (gana el prefijo más largo) decide si el tráfico se queda local, va a un internet gateway o sale de forma privada por NAT.",
+          "Los grupos de seguridad son listas de permitidos con estado sobre instancias y pueden referirse a otros grupos; las ACL de red no tienen estado y aplican reglas ordenadas de permitir/negar sobre subredes, así que el tráfico de respuesta necesita su propia regla.",
+          "Los balanceadores solo mandan tráfico a destinos que pasan los chequeos de salud; la conmutación por DNS cambia registros, pero los clientes guardan las respuestas durante el TTL, así que el tiempo de detección más el TTL limita la recuperación."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Choosing a VPC range that overlaps the office network or another VPC, which makes peering and VPN routing impossible later.",
+          "Putting databases in public subnets or opening port 22 or 5432 to `0.0.0.0/0` \"just for testing\".",
+          "Storing user uploads on the local disk of an autoscaled VM, where they vanish when the instance is replaced; use object storage.",
+          "Pointing a health check at `/` that returns 200 even when the database is down, so the load balancer never removes a broken target."
+        ],
+        "es": [
+          "Elegir un rango de VPC que se traslapa con la red de la oficina o con otra VPC, lo que después hace imposible el peering y el enrutamiento por VPN.",
+          "Poner bases de datos en subredes públicas o abrir el puerto 22 o el 5432 a `0.0.0.0/0` \"solo para probar\".",
+          "Guardar los archivos que suben los usuarios en el disco local de una VM con autoescalado, donde desaparecen cuando se reemplaza la instancia; usa almacenamiento de objetos.",
+          "Apuntar un chequeo de salud a `/` que responde 200 aunque la base de datos esté caída, de modo que el balanceador nunca retira un destino roto."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: with `ipaddress`, list how many /24 subnets fit in 10.0.0.0/20 and print the first and last usable address of each.",
+          "Core: add a `restore(key, version)` method to the bucket model that makes an old version current again, and a lifecycle rule that deletes non-current versions after 30 days.",
+          "Core: add an outbound rule list to the security group checker and show why a stateful group needs no rule for replies while the NACL does.",
+          "Stretch: extend the load balancer model with least-connections balancing and connection draining: a target leaving service finishes its in-flight requests for 30 s before removal."
+        ],
+        "es": [
+          "Calentamiento: con `ipaddress`, cuenta cuántas subredes /24 caben en 10.0.0.0/20 e imprime la primera y la última dirección utilizable de cada una.",
+          "Núcleo: agrega al modelo de bucket un método `restore(key, version)` que vuelva actual una versión antigua, y una regla de ciclo de vida que borre las versiones no actuales después de 30 días.",
+          "Núcleo: agrega una lista de reglas de salida al verificador de grupos de seguridad y muestra por qué un grupo con estado no necesita regla para las respuestas mientras que la ACL sí.",
+          "Reto: amplía el modelo del balanceador con balanceo por menor número de conexiones y drenado de conexiones: un destino que sale de servicio termina sus solicitudes en curso durante 30 s antes de retirarse."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A private subnet's route table has `10.0.0.0/16 -> local` and `0.0.0.0/0 -> nat`. Where does a packet to 10.0.4.2 go, and where does one to 151.101.1.69 go? Can the internet start a connection to an instance in that subnet?",
+          "Why can a security group rule use another security group as its source, and why is that better than listing the IP addresses of the app servers?",
+          "A presigned URL was generated with a 15-minute expiry. What exactly does the storage service check when someone uses it, and what happens if they change the key in the URL?",
+          "A target fails one health check out of ten. With an unhealthy threshold of 3, does the load balancer remove it? Why do thresholds exist at all?"
+        ],
+        "es": [
+          "La tabla de rutas de una subred privada tiene `10.0.0.0/16 -> local` y `0.0.0.0/0 -> nat`. ¿A dónde va un paquete para 10.0.4.2 y a dónde va uno para 151.101.1.69? ¿Puede internet iniciar una conexión hacia una instancia de esa subred?",
+          "¿Por qué una regla de grupo de seguridad puede usar otro grupo de seguridad como origen, y por qué es mejor que listar las direcciones IP de los servidores de aplicación?",
+          "Se generó una URL prefirmada que expira en 15 minutos. ¿Qué revisa exactamente el servicio de almacenamiento cuando alguien la usa y qué pasa si cambian la clave en la URL?",
+          "Un destino falla un chequeo de salud de cada diez. Con un umbral de no sano de 3, ¿lo retira el balanceador? ¿Para qué existen los umbrales?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Virtual Machines and Instance Types",
+            "es": "A virtual machine is an isolated computer carved out of a physical host by a hypervisor. Providers sell it in fixed shapes called instance or machine types (EC2 instance types, Compute Engine machine types, Azure VM sizes), grouped into families tuned for general, compute-heavy or memory-heavy work."
+          },
+          "definition": {
+            "en": "Máquinas virtuales y tipos de instancia",
+            "es": "Una máquina virtual es una computadora aislada que un hipervisor obtiene de un host físico. Los proveedores la venden en formas fijas llamadas tipos de instancia o de máquina (tipos de instancia de EC2, tipos de máquina de Compute Engine, tamaños de VM de Azure), agrupadas en familias pensadas para trabajo general, de cómputo intensivo o de memoria intensiva."
+          }
+        },
+        {
+          "term": {
+            "en": "Object, Block and File Storage",
+            "es": "Object storage keeps whole objects under flat keys in buckets, accessed over HTTP (S3, Cloud Storage, Blob Storage). Block storage is a network disk attached to one VM (EBS, Persistent Disk, Managed Disks). File storage is a shared network file system (EFS, Filestore, Azure Files)."
+          },
+          "definition": {
+            "en": "Almacenamiento de objetos, bloques y archivos",
+            "es": "El almacenamiento de objetos guarda objetos completos bajo claves planas en buckets y se accede por HTTP (S3, Cloud Storage, Blob Storage). El de bloques es un disco de red conectado a una VM (EBS, Persistent Disk, Managed Disks). El de archivos es un sistema de archivos de red compartido (EFS, Filestore, Azure Files)."
+          }
+        },
+        {
+          "term": {
+            "en": "Virtual Networks: VPC, Subnets and Routing",
+            "es": "A virtual private cloud (VPC, or VNet on Azure) is a private IP range in the cloud, split into subnets (zonal on AWS, regional on Google Cloud and Azure). Route tables send traffic by longest-prefix match to local targets, an internet gateway, a NAT gateway for outbound-only access, peering links or VPNs."
+          },
+          "definition": {
+            "en": "Redes virtuales: VPC, subredes y enrutamiento",
+            "es": "Una nube privada virtual (VPC, o VNet en Azure) es un rango de IP privado en la nube, dividido en subredes (por zona en AWS, regionales en Google Cloud y Azure). Las tablas de rutas envían el tráfico por coincidencia del prefijo más largo a destinos locales, a un internet gateway, a un NAT gateway para acceso solo de salida, a enlaces de peering o a VPN."
+          }
+        },
+        {
+          "term": {
+            "en": "Security Groups and Firewalls",
+            "es": "Virtual firewalls. Security groups (and Azure NSGs or Google Cloud firewall rules applied by tag) filter traffic to instances with stateful allow rules; network ACLs filter at the subnet edge with stateless, numbered allow and deny rules evaluated in order."
+          },
+          "definition": {
+            "en": "Grupos de seguridad y firewalls",
+            "es": "Firewalls virtuales. Los grupos de seguridad (y los NSG de Azure o las reglas de firewall de Google Cloud aplicadas por etiqueta) filtran el tráfico hacia las instancias con reglas de permiso con estado; las ACL de red filtran en el borde de la subred con reglas numeradas de permitir y negar, sin estado y evaluadas en orden."
+          }
+        },
+        {
+          "term": {
+            "en": "Load Balancers and DNS",
+            "es": "A load balancer spreads requests over a pool of healthy targets, using health checks with pass and fail thresholds to add or remove them. DNS maps names to the balancer; health-checked failover records switch to a standby, limited by the record's TTL."
+          },
+          "definition": {
+            "en": "Balanceadores de carga y DNS",
+            "es": "Un balanceador de carga reparte las solicitudes entre un grupo de destinos sanos y usa chequeos de salud con umbrales de éxito y falla para agregarlos o retirarlos. El DNS asocia nombres con el balanceador; los registros de conmutación con chequeo de salud cambian a un respaldo, limitados por el TTL del registro."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Python docs: ipaddress, IPv4/IPv6 manipulation library",
+            "es": "Documentación de Python: ipaddress, biblioteca para manipular IPv4/IPv6"
+          },
+          "url": "https://docs.python.org/3/library/ipaddress.html"
+        },
+        {
+          "label": {
+            "en": "AWS: How Amazon VPC works",
+            "es": "AWS: cómo funciona Amazon VPC (en inglés)"
+          },
+          "url": "https://docs.aws.amazon.com/vpc/latest/userguide/how-it-works.html"
+        },
+        {
+          "label": {
+            "en": "Google Cloud: VPC network overview",
+            "es": "Google Cloud: descripción general de las redes de VPC"
+          },
+          "url": "https://cloud.google.com/vpc/docs/vpc"
+        },
+        {
+          "label": {
+            "en": "Microsoft Learn: Azure Load Balancer health probes",
+            "es": "Microsoft Learn: sondeos de estado de Azure Load Balancer"
+          },
+          "url": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-custom-probe-overview"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "How many /20 subnets fit in a 10.20.0.0/16 VPC?",
+            "es": "¿Cuántas subredes /20 caben en una VPC 10.20.0.0/16?"
+          },
+          "options": {
+            "en": [
+              "4",
+              "16",
+              "20",
+              "4,096"
+            ],
+            "es": [
+              "4",
+              "16",
+              "20",
+              "4,096"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Going from /16 to /20 adds 4 bits, so 2^4 = 16 subnets of 4,096 addresses each. 4,096 is the size of one subnet, not the count.",
+            "es": "Pasar de /16 a /20 agrega 4 bits, así que caben 2^4 = 16 subredes de 4,096 direcciones cada una. 4,096 es el tamaño de una subred, no la cantidad."
+          }
+        },
+        {
+          "question": {
+            "en": "Which storage type should hold images uploaded by users of an autoscaled web app?",
+            "es": "¿Qué tipo de almacenamiento debe guardar las imágenes que suben los usuarios de una aplicación web con autoescalado?"
+          },
+          "options": {
+            "en": [
+              "The VM's local disk",
+              "Object storage",
+              "The load balancer's cache",
+              "An environment variable"
+            ],
+            "es": [
+              "El disco local de la VM",
+              "Almacenamiento de objetos",
+              "La caché del balanceador",
+              "Una variable de entorno"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Object storage is durable, shared by all instances and reachable over HTTP. Local disks disappear when instances are replaced and are not shared between them.",
+            "es": "El almacenamiento de objetos es durable, lo comparten todas las instancias y se alcanza por HTTP. Los discos locales desaparecen al reemplazar instancias y no se comparten entre ellas."
+          }
+        },
+        {
+          "question": {
+            "en": "A route table has 10.1.0.0/16 -> peer and 10.1.5.0/24 -> vpn. Where does traffic to 10.1.5.20 go?",
+            "es": "Una tabla de rutas tiene 10.1.0.0/16 -> peer y 10.1.5.0/24 -> vpn. ¿A dónde va el tráfico para 10.1.5.20?"
+          },
+          "options": {
+            "en": [
+              "peer, because it is listed first",
+              "vpn, because the /24 is the longest matching prefix",
+              "Both, traffic is duplicated",
+              "Nowhere, the routes conflict"
+            ],
+            "es": [
+              "peer, porque aparece primero",
+              "vpn, porque la /24 es el prefijo más largo que coincide",
+              "A ambos, el tráfico se duplica",
+              "A ningún lado, las rutas chocan"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Routing chooses the most specific matching route regardless of order. Overlapping routes are normal and intentional.",
+            "es": "El enrutamiento elige la ruta más específica que coincide, sin importar el orden. Las rutas que se traslapan son normales e intencionales."
+          }
+        },
+        {
+          "question": {
+            "en": "What does \"stateful\" mean for a security group?",
+            "es": "¿Qué significa que un grupo de seguridad sea \"con estado\"?"
+          },
+          "options": {
+            "en": [
+              "It remembers connections, so replies to allowed traffic are allowed automatically",
+              "It stores logs of every packet",
+              "Its rules are evaluated in numeric order",
+              "It can only be attached to one instance"
+            ],
+            "es": [
+              "Recuerda las conexiones, así que las respuestas al tráfico permitido se permiten automáticamente",
+              "Guarda registros de cada paquete",
+              "Sus reglas se evalúan en orden numérico",
+              "Solo se puede asociar a una instancia"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Connection tracking lets return traffic through. Network ACLs are stateless and ordered, which is why they need explicit rules for ephemeral return ports.",
+            "es": "El seguimiento de conexiones deja pasar el tráfico de respuesta. Las ACL de red no tienen estado y son ordenadas, y por eso necesitan reglas explícitas para los puertos efímeros de respuesta."
+          }
+        },
+        {
+          "question": {
+            "en": "A NAT gateway in a public subnet lets instances in private subnets...",
+            "es": "Un NAT gateway en una subred pública permite que las instancias de subredes privadas..."
+          },
+          "options": {
+            "en": [
+              "receive connections from the internet",
+              "start outbound connections to the internet without public IPs",
+              "talk to each other",
+              "skip security groups"
+            ],
+            "es": [
+              "reciban conexiones desde internet",
+              "inicien conexiones de salida a internet sin IP públicas",
+              "hablen entre sí",
+              "se salten los grupos de seguridad"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "NAT translates private source addresses to its public IP for outbound traffic and maps replies back. Inbound connections still cannot reach the private instances.",
+            "es": "NAT traduce las direcciones privadas de origen a su IP pública para el tráfico de salida y regresa las respuestas. Las conexiones entrantes siguen sin poder llegar a las instancias privadas."
+          }
+        },
+        {
+          "question": {
+            "en": "DNS failover is configured with a TTL of 300 s and health checks that need 30 s to detect an outage. What is the worst-case time some clients keep using the dead address?",
+            "es": "La conmutación por DNS está configurada con un TTL de 300 s y chequeos de salud que tardan 30 s en detectar una caída. ¿Cuál es el peor tiempo en que algunos clientes siguen usando la dirección caída?"
+          },
+          "options": {
+            "en": [
+              "30 s",
+              "300 s",
+              "About 330 s",
+              "0 s, DNS changes are instant"
+            ],
+            "es": [
+              "30 s",
+              "300 s",
+              "Unos 330 s",
+              "0 s, los cambios de DNS son instantáneos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Detection takes 30 s, and a client that resolved the name just before the switch keeps the cached answer for up to the full TTL.",
+            "es": "La detección tarda 30 s, y un cliente que resolvió el nombre justo antes del cambio conserva la respuesta en caché hasta por todo el TTL."
+          }
+        }
+      ]
+    },
+    "cl-scaling": {
+      "minutes": 120,
+      "prerequisites": [
+        "cl-infrastructure"
+      ],
+      "whyItMatters": {
+        "en": "Renting machines by the hour only pays off if the number of machines follows the load. This module is about the managed building blocks that make that happen: autoscaling groups that add and remove instances, functions that scale to zero, managed databases and caches that absorb read traffic, queues that turn a traffic spike into a backlog workers can drain, and Kubernetes, which keeps a declared number of containers running across a cluster. Each one has a characteristic failure mode that shows up only under load: scaling too late because new machines take minutes to boot, cold starts on the first request of the morning, stale reads from a replica, a poison message retried forever, a pod that is running but not ready. Distributed Systems covered partitioning and delivery guarantees in the abstract; here you see how the cloud packages them as services and simulate each one with a fixed trace so you can see the numbers.",
+        "es": "Rentar máquinas por hora solo conviene si el número de máquinas sigue a la carga. Este módulo trata de los bloques administrados que lo hacen posible: grupos de autoescalado que agregan y quitan instancias, funciones que escalan a cero, bases de datos y cachés administradas que absorben el tráfico de lectura, colas que convierten un pico de tráfico en un rezago que los workers pueden vaciar, y Kubernetes, que mantiene corriendo una cantidad declarada de contenedores en un clúster. Cada uno tiene una falla característica que aparece solo bajo carga: escalar demasiado tarde porque las máquinas nuevas tardan minutos en arrancar, arranques en frío en la primera solicitud de la mañana, lecturas desactualizadas desde una réplica, un mensaje envenenado que se reintenta para siempre, un pod que corre pero no está listo. Sistemas distribuidos cubrió la partición y las garantías de entrega en abstracto; aquí ves cómo la nube los empaqueta como servicios y simulas cada uno con una traza fija para ver los números."
+      },
+      "objectives": {
+        "en": [
+          "Simulate target-tracking autoscaling with min/max bounds, cooldowns and boot delay, and explain why scale-in is deliberately slower than scale-out.",
+          "Predict cold starts, concurrency and throttling for a serverless function from an arrival trace and Little's law.",
+          "Route reads to replicas and writes to the primary, recognise stale reads from replication lag, and measure an LRU cache's hit ratio.",
+          "Design queue consumers with visibility timeouts, idempotent processing and a dead-letter queue, and use pub/sub to fan events out.",
+          "Describe how a Kubernetes Deployment, its Pods and a Service relate, and reconcile desired with actual replicas."
+        ],
+        "es": [
+          "Simular el autoescalado por seguimiento de objetivo con límites mínimo y máximo, periodos de enfriamiento y retraso de arranque, y explicar por qué reducir es deliberadamente más lento que crecer.",
+          "Predecir arranques en frío, concurrencia y limitación de una función serverless a partir de una traza de llegadas y la ley de Little.",
+          "Enviar las lecturas a réplicas y las escrituras al primario, reconocer lecturas desactualizadas por el retraso de replicación y medir la tasa de aciertos de una caché LRU.",
+          "Diseñar consumidores de colas con tiempo de visibilidad, procesamiento idempotente y una cola de mensajes fallidos, y usar pub/sub para difundir eventos.",
+          "Describir cómo se relacionan un Deployment de Kubernetes, sus Pods y un Service, y reconciliar las réplicas deseadas con las reales."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Compute, Storage and Networking: instances, load balancers and health checks",
+          "Queues and delivery guarantees at the level of Distributed Systems",
+          "Python loops, dictionaries and `collections`"
+        ],
+        "es": [
+          "Cómputo, almacenamiento y redes: instancias, balanceadores y chequeos de salud",
+          "Colas y garantías de entrega al nivel de Sistemas distribuidos",
+          "Ciclos, diccionarios y `collections` de Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Target tracking sets capacity to roughly `ceil(current x metric / target)` within bounds; boot time means you must scale out early, and cooldowns stop the group from flapping.",
+          "Serverless functions bill per request and duration and scale to zero, at the cost of cold starts, run-time and payload limits and a concurrency cap; concurrency ≈ requests per second x duration.",
+          "Managed databases take over patching, backups and failover; read replicas scale reads but lag behind the primary, and a cache-aside layer serves hot keys from memory.",
+          "Queues decouple producers from consumers and absorb spikes; delivery is at-least-once, so consumers must be idempotent, and repeatedly failing messages belong in a dead-letter queue. Pub/sub copies each event to every subscription.",
+          "Kubernetes is declarative: a Deployment states the desired Pods, controllers reconcile reality towards it, and a Service routes only to Ready Pods."
+        ],
+        "es": [
+          "El seguimiento de objetivo fija la capacidad en aproximadamente `ceil(actual x métrica / objetivo)` dentro de los límites; el tiempo de arranque obliga a crecer temprano y los periodos de enfriamiento evitan que el grupo oscile.",
+          "Las funciones serverless cobran por solicitud y duración y escalan a cero, a cambio de arranques en frío, límites de tiempo de ejecución y de tamaño de datos, y un tope de concurrencia; la concurrencia ≈ solicitudes por segundo x duración.",
+          "Las bases de datos administradas se encargan de parches, respaldos y conmutación; las réplicas de lectura escalan las lecturas pero van detrás del primario, y una capa cache-aside sirve las claves populares desde memoria.",
+          "Las colas desacoplan a productores y consumidores y absorben picos; la entrega es al menos una vez, así que los consumidores deben ser idempotentes, y los mensajes que fallan una y otra vez van a una cola de mensajes fallidos. Pub/sub copia cada evento a cada suscripción.",
+          "Kubernetes es declarativo: un Deployment indica los Pods deseados, los controladores acercan la realidad a ese estado y un Service enruta solo a Pods listos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Scaling on CPU for a workload limited by a queue or a database, so the metric never moves while users wait.",
+          "Keeping state (sessions, uploads, counters) in a function's memory or a container's filesystem and losing it on the next cold start or reschedule.",
+          "Sending a read immediately after a write to a replica and showing the user stale data.",
+          "Processing queue messages with side effects (charging a card, sending an email) without an idempotency key, so redeliveries repeat them."
+        ],
+        "es": [
+          "Escalar por CPU una carga que está limitada por una cola o una base de datos, de modo que la métrica nunca se mueve mientras los usuarios esperan.",
+          "Guardar estado (sesiones, archivos subidos, contadores) en la memoria de una función o en el sistema de archivos de un contenedor y perderlo en el siguiente arranque en frío o replanificación.",
+          "Mandar una lectura a una réplica justo después de una escritura y mostrarle al usuario datos desactualizados.",
+          "Procesar mensajes de una cola con efectos secundarios (cobrar una tarjeta, enviar un correo) sin una clave de idempotencia, de modo que las reentregas los repitan."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: change `COOLDOWN` and `BOOT` in the flash-sale model and record the longest drain time and the worker-minutes used for each combination.",
+          "Core: add a step-scaling policy to the autoscaling example (add 1 above 70% CPU, add 3 above 90%) and compare its actions with target tracking on the same trace.",
+          "Core: give the queue model a per-message idempotency key stored in a `processed` set and show that redelivered `order-2` is skipped.",
+          "Stretch: add a rolling update to the Kubernetes model: replace Pods of image 1.4 with 1.5 one at a time, never dropping below `replicas - 1` Ready Pods."
+        ],
+        "es": [
+          "Calentamiento: cambia `COOLDOWN` y `BOOT` en el modelo de la venta relámpago y anota el mayor tiempo de vaciado y los minutos-worker usados en cada combinación.",
+          "Núcleo: agrega una política de escalado por pasos al ejemplo de autoescalado (sumar 1 arriba de 70% de CPU, sumar 3 arriba de 90%) y compara sus acciones con el seguimiento de objetivo en la misma traza.",
+          "Núcleo: da al modelo de cola una clave de idempotencia por mensaje guardada en un conjunto `processed` y muestra que el `order-2` reentregado se omite.",
+          "Reto: agrega una actualización progresiva al modelo de Kubernetes: reemplaza los Pods de la imagen 1.4 por la 1.5 uno por uno, sin bajar nunca de `replicas - 1` Pods listos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Average CPU is 90% on 4 instances and the target is 60%. What capacity does target tracking ask for, and why might users still see slow responses for a few minutes after the decision?",
+          "A function averages 200 ms per request and receives 300 requests per second. How many concurrent environments does it need, and what happens if its reserved concurrency is 40?",
+          "Why does a queue consumer need a visibility timeout longer than its processing time, and what goes wrong if it is shorter?",
+          "A Pod is Running but its readiness probe fails. Does the Deployment replace it? Does the Service send it traffic?"
+        ],
+        "es": [
+          "La CPU promedio es 90% en 4 instancias y el objetivo es 60%. ¿Qué capacidad pide el seguimiento de objetivo y por qué los usuarios podrían seguir viendo respuestas lentas unos minutos después de la decisión?",
+          "Una función tarda en promedio 200 ms por solicitud y recibe 300 solicitudes por segundo. ¿Cuántos entornos concurrentes necesita y qué pasa si su concurrencia reservada es 40?",
+          "¿Por qué un consumidor de cola necesita un tiempo de visibilidad mayor que su tiempo de procesamiento y qué sale mal si es menor?",
+          "Un Pod está en Running pero su sonda de disponibilidad (readiness) falla. ¿Lo reemplaza el Deployment? ¿Le manda tráfico el Service?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Autoscaling",
+            "es": "Automatically changing the number of instances (or containers) to follow a metric. Target tracking keeps a metric such as average CPU near a set value; step and scheduled policies are alternatives. Groups have min and max sizes, warm-up time and cooldowns (AWS Auto Scaling groups, Google Cloud managed instance groups, Azure virtual machine scale sets)."
+          },
+          "definition": {
+            "en": "Autoescalado",
+            "es": "Cambiar de forma automática el número de instancias (o contenedores) para seguir una métrica. El seguimiento de objetivo mantiene una métrica, como la CPU promedio, cerca de un valor fijo; las políticas por pasos y programadas son alternativas. Los grupos tienen tamaño mínimo y máximo, tiempo de calentamiento y periodos de enfriamiento (grupos de Auto Scaling de AWS, grupos de instancias administrados de Google Cloud, conjuntos de escalado de VM de Azure)."
+          }
+        },
+        {
+          "term": {
+            "en": "Serverless Functions",
+            "es": "Code run by the platform in response to events (HTTP requests, queue messages, file uploads, schedules) without managing servers, billed per invocation and duration (AWS Lambda, Cloud Run functions, Azure Functions). New execution environments incur cold starts; concurrency and run time are limited."
+          },
+          "definition": {
+            "en": "Funciones serverless",
+            "es": "Código que la plataforma ejecuta en respuesta a eventos (solicitudes HTTP, mensajes de cola, archivos subidos, horarios) sin administrar servidores, cobrado por invocación y duración (AWS Lambda, Cloud Run functions, Azure Functions). Los entornos de ejecución nuevos tienen arranques en frío; la concurrencia y el tiempo de ejecución están limitados."
+          }
+        },
+        {
+          "term": {
+            "en": "Managed Databases and Caching",
+            "es": "Database engines operated by the provider, with automated patching, backups, failover and read replicas (Amazon RDS and Aurora, Cloud SQL, Azure SQL Database and Azure Database for PostgreSQL), often paired with a managed in-memory cache such as ElastiCache, Memorystore or Azure Cache for Redis."
+          },
+          "definition": {
+            "en": "Bases de datos administradas y caché",
+            "es": "Motores de bases de datos operados por el proveedor, con parches, respaldos, conmutación por falla y réplicas de lectura automatizados (Amazon RDS y Aurora, Cloud SQL, Azure SQL Database y Azure Database for PostgreSQL), a menudo combinados con una caché en memoria administrada como ElastiCache, Memorystore o Azure Cache for Redis."
+          }
+        },
+        {
+          "term": {
+            "en": "Queues, Pub/Sub and Event-Driven Design",
+            "es": "A queue (SQS, Cloud Tasks, Azure Queue Storage or Service Bus queues) holds messages until one consumer processes and deletes them; pub/sub (SNS, Pub/Sub, Event Grid or Service Bus topics) copies each event to every subscription. Event-driven systems react to these messages instead of calling each other directly."
+          },
+          "definition": {
+            "en": "Colas, pub/sub y diseño orientado a eventos",
+            "es": "Una cola (SQS, Cloud Tasks, Azure Queue Storage o colas de Service Bus) guarda mensajes hasta que un consumidor los procesa y los borra; pub/sub (SNS, Pub/Sub, Event Grid o temas de Service Bus) copia cada evento a cada suscripción. Los sistemas orientados a eventos reaccionan a estos mensajes en lugar de llamarse entre sí directamente."
+          }
+        },
+        {
+          "term": {
+            "en": "Containers and Kubernetes",
+            "es": "Kubernetes runs containers in Pods on a cluster of nodes. A Deployment declares the image and replica count, controllers reconcile actual Pods to match, and a Service gives a stable name and load-balances across Ready Pods. Managed offerings are EKS, GKE and AKS."
+          },
+          "definition": {
+            "en": "Contenedores y Kubernetes",
+            "es": "Kubernetes ejecuta contenedores en Pods sobre un clúster de nodos. Un Deployment declara la imagen y el número de réplicas, los controladores reconcilian los Pods reales para que coincidan y un Service da un nombre estable y balancea entre los Pods listos. Las ofertas administradas son EKS, GKE y AKS."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "AWS: Target tracking scaling policies for Amazon EC2 Auto Scaling",
+            "es": "AWS: políticas de escalado por seguimiento de objetivo de EC2 Auto Scaling (en inglés)"
+          },
+          "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
+        },
+        {
+          "label": {
+            "en": "Kubernetes documentation: Concepts",
+            "es": "Documentación de Kubernetes: conceptos"
+          },
+          "url": "https://kubernetes.io/docs/concepts/"
+        },
+        {
+          "label": {
+            "en": "Google Cloud: Pub/Sub overview",
+            "es": "Google Cloud: descripción general de Pub/Sub"
+          },
+          "url": "https://cloud.google.com/pubsub/docs/overview"
+        },
+        {
+          "label": {
+            "en": "Microsoft Learn: Azure Functions scale and hosting",
+            "es": "Microsoft Learn: escalado y hospedaje de Azure Functions"
+          },
+          "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-scale"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Why is a cooldown configured on an autoscaling group?",
+            "es": "¿Para qué se configura un periodo de enfriamiento en un grupo de autoescalado?"
+          },
+          "options": {
+            "en": [
+              "To let the effect of the last change show up before acting again, avoiding flapping",
+              "To cool the CPUs physically",
+              "To delay billing",
+              "To keep the minimum size at zero"
+            ],
+            "es": [
+              "Para que el efecto del último cambio se vea antes de volver a actuar, evitando oscilaciones",
+              "Para enfriar físicamente las CPU",
+              "Para retrasar el cobro",
+              "Para mantener el tamaño mínimo en cero"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "New instances take time to boot and absorb load. Without a cooldown the group reacts to stale metrics and scales out and in repeatedly.",
+            "es": "Las instancias nuevas tardan en arrancar y absorber carga. Sin un periodo de enfriamiento el grupo reacciona a métricas viejas y crece y se reduce una y otra vez."
+          }
+        },
+        {
+          "question": {
+            "en": "What causes a cold start in a serverless function?",
+            "es": "¿Qué causa un arranque en frío en una función serverless?"
+          },
+          "options": {
+            "en": [
+              "A request arrives when no idle execution environment exists",
+              "The function code has a bug",
+              "The region is in winter",
+              "The function returns too much data"
+            ],
+            "es": [
+              "Llega una solicitud cuando no hay un entorno de ejecución inactivo",
+              "El código de la función tiene un error",
+              "La región está en invierno",
+              "La función devuelve demasiados datos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The platform must create an environment, load the runtime and your code and run initialisation. Warm environments are reused until they are reclaimed after idling.",
+            "es": "La plataforma debe crear un entorno, cargar el runtime y tu código y ejecutar la inicialización. Los entornos calientes se reutilizan hasta que se reciclan tras quedar inactivos."
+          }
+        },
+        {
+          "question": {
+            "en": "A user updates their profile and the next page, read from a replica, shows the old name. What is the cause?",
+            "es": "Un usuario actualiza su perfil y la siguiente página, leída desde una réplica, muestra el nombre anterior. ¿Cuál es la causa?"
+          },
+          "options": {
+            "en": [
+              "Replication lag",
+              "A cache stampede",
+              "A cold start",
+              "A NAT timeout"
+            ],
+            "es": [
+              "El retraso de replicación",
+              "Una avalancha de caché",
+              "Un arranque en frío",
+              "Un tiempo de espera de NAT"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Replicas apply changes asynchronously, a few milliseconds to seconds behind the primary. Read your own recent writes from the primary.",
+            "es": "Las réplicas aplican los cambios de forma asíncrona, de milisegundos a segundos detrás del primario. Lee tus propias escrituras recientes desde el primario."
+          }
+        },
+        {
+          "question": {
+            "en": "Why must queue consumers be idempotent?",
+            "es": "¿Por qué los consumidores de una cola deben ser idempotentes?"
+          },
+          "options": {
+            "en": [
+              "Because most cloud queues deliver at least once, so a message can arrive twice",
+              "Because queues reorder bytes inside messages",
+              "Because idempotent code runs faster",
+              "Because dead-letter queues require it"
+            ],
+            "es": [
+              "Porque la mayoría de las colas en la nube entregan al menos una vez, así que un mensaje puede llegar dos veces",
+              "Porque las colas reordenan los bytes dentro de los mensajes",
+              "Porque el código idempotente corre más rápido",
+              "Porque las colas de mensajes fallidos lo exigen"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A consumer can crash after doing the work but before deleting the message, or the visibility timeout can expire, so the message is redelivered.",
+            "es": "Un consumidor puede caerse después de hacer el trabajo pero antes de borrar el mensaje, o el tiempo de visibilidad puede vencer, así que el mensaje se vuelve a entregar."
+          }
+        },
+        {
+          "question": {
+            "en": "An OrderPlaced event must reach the email, inventory and analytics services. Which pattern fits?",
+            "es": "Un evento OrderPlaced debe llegar a los servicios de correo, inventario y analítica. ¿Qué patrón conviene?"
+          },
+          "options": {
+            "en": [
+              "One queue that all three poll",
+              "A pub/sub topic with one subscription per service",
+              "Three synchronous HTTP calls from the checkout",
+              "Writing the event to a log file"
+            ],
+            "es": [
+              "Una sola cola que consultan los tres",
+              "Un tema pub/sub con una suscripción por servicio",
+              "Tres llamadas HTTP síncronas desde el checkout",
+              "Escribir el evento en un archivo de registro"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With one shared queue each message goes to only one consumer. A topic copies every event to each subscription, and new subscribers can be added without touching the publisher.",
+            "es": "Con una sola cola compartida cada mensaje va a un solo consumidor. Un tema copia cada evento a cada suscripción, y se pueden agregar suscriptores nuevos sin tocar al publicador."
+          }
+        },
+        {
+          "question": {
+            "en": "In Kubernetes, what keeps the number of running Pods equal to `replicas` after a node fails?",
+            "es": "En Kubernetes, ¿qué mantiene el número de Pods en ejecución igual a `replicas` después de que falla un nodo?"
+          },
+          "options": {
+            "en": [
+              "The Service",
+              "The Deployment's controller reconciling desired and actual state",
+              "The container image",
+              "The load balancer health check"
+            ],
+            "es": [
+              "El Service",
+              "El controlador del Deployment al reconciliar el estado deseado con el real",
+              "La imagen del contenedor",
+              "El chequeo de salud del balanceador"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Controllers continuously compare the declared state with what exists and create or delete Pods to close the gap. Services only route traffic.",
+            "es": "Los controladores comparan de forma continua el estado declarado con lo que existe y crean o borran Pods para cerrar la diferencia. Los Services solo enrutan tráfico."
+          }
+        }
+      ]
+    },
+    "cl-operations": {
+      "minutes": 125,
+      "prerequisites": [
+        "cl-scaling"
+      ],
+      "whyItMatters": {
+        "en": "Building a cloud architecture once is the easy part. Keeping it correct, secure, observable, recoverable and affordable for years, while many people change it, is the actual job. Clicking in a console does not scale to that: infrastructure as code makes every change reviewable and repeatable, and a plan shows exactly what will be created, changed or destroyed before anything happens. Once it runs you need to know how it behaves (metrics, logs, traces and alerts that fire on symptoms users feel), who did what (audit logs), that data is protected at rest and in transit and that secrets never sit in a repository. You also need a tested answer to \"what if the region goes down?\" expressed as RTO and RPO, and a bill that tracks value rather than forgotten resources. Docker & Deployment introduced CI/CD and health checks; this module adds the cloud-wide operating practices on top, each as a small deterministic model.",
+        "es": "Construir una arquitectura en la nube una vez es la parte fácil. Mantenerla correcta, segura, observable, recuperable y costeable durante años, mientras muchas personas la cambian, es el trabajo real. Hacer clic en una consola no escala a eso: la infraestructura como código vuelve cada cambio revisable y repetible, y un plan muestra exactamente qué se creará, cambiará o destruirá antes de que pase algo. Cuando ya corre, necesitas saber cómo se comporta (métricas, registros, trazas y alertas que se disparan con síntomas que sienten los usuarios), quién hizo qué (registros de auditoría), que los datos estén protegidos en reposo y en tránsito y que los secretos nunca estén en un repositorio. También necesitas una respuesta probada a \"¿y si se cae la región?\" expresada como RTO y RPO, y una factura que siga al valor y no a recursos olvidados. Docker y despliegue introdujo CI/CD y chequeos de salud; este módulo agrega encima las prácticas de operación para toda la nube, cada una como un pequeño modelo determinista."
+      },
+      "objectives": {
+        "en": [
+          "Compute a Terraform-style plan (create, update, replace, destroy) from desired and actual state, apply it in dependency order and detect drift.",
+          "Instrument a service with percentile metrics, structured logs and traces, and write an alert that fires on a sustained symptom.",
+          "Explain envelope encryption with a key-management service, TLS in transit, secret managers and tamper-evident audit logs.",
+          "Choose a disaster-recovery strategy from RTO and RPO requirements, and test zone loss with a simple chaos experiment.",
+          "Cut cost by right-sizing from utilisation, mixing reserved, on-demand and spot capacity, and alerting on budget forecasts."
+        ],
+        "es": [
+          "Calcular un plan al estilo Terraform (crear, actualizar, reemplazar, destruir) a partir del estado deseado y el real, aplicarlo en orden de dependencias y detectar deriva.",
+          "Instrumentar un servicio con métricas por percentiles, registros estructurados y trazas, y escribir una alerta que se dispare ante un síntoma sostenido.",
+          "Explicar el cifrado de sobre con un servicio de administración de llaves, TLS en tránsito, los gestores de secretos y los registros de auditoría a prueba de alteraciones.",
+          "Elegir una estrategia de recuperación ante desastres según los requisitos de RTO y RPO, y probar la pérdida de una zona con un experimento de caos sencillo.",
+          "Reducir costos ajustando tamaños según la utilización, combinando capacidad reservada, bajo demanda y spot, y alertando con pronósticos de presupuesto."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Scalable and Serverless Architectures: autoscaling, managed databases and queues",
+          "CI/CD pipelines, health checks and monitoring basics from Docker & Deployment",
+          "Python dictionaries, sets, `json` and `hashlib`"
+        ],
+        "es": [
+          "Arquitecturas escalables y serverless: autoescalado, bases de datos administradas y colas",
+          "Pipelines de CI/CD, chequeos de salud y nociones de monitoreo de Docker y despliegue",
+          "Diccionarios, conjuntos, `json` y `hashlib` de Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Infrastructure as code compares desired configuration with recorded state: plan shows creates, in-place updates, replacements and destroys; apply runs them in dependency order; manual console changes appear as drift.",
+          "Alert on symptoms users feel (error rate, latency percentiles) sustained over a window, not on averages or single spikes; logs explain what happened and traces show where the time went.",
+          "Encrypt data at rest with keys held in a KMS (envelope encryption) and in transit with TLS; keep secrets in a secret manager and keep append-only audit logs of every control-plane action.",
+          "RTO is how long recovery takes and RPO how much data you can lose; backup-and-restore, pilot light, warm standby and active-active trade cost for smaller RTO and RPO, and only tested recovery counts.",
+          "Most savings come from deleting idle resources, right-sizing from real utilisation, committing to the steady baseline and running interruptible work on spot, guarded by budgets with forecast alerts."
+        ],
+        "es": [
+          "La infraestructura como código compara la configuración deseada con el estado registrado: el plan muestra creaciones, actualizaciones en sitio, reemplazos y destrucciones; apply los ejecuta en orden de dependencias; los cambios manuales en la consola aparecen como deriva.",
+          "Alerta sobre síntomas que sienten los usuarios (tasa de errores, percentiles de latencia) sostenidos durante una ventana, no sobre promedios ni picos aislados; los registros explican qué pasó y las trazas muestran en dónde se fue el tiempo.",
+          "Cifra los datos en reposo con llaves guardadas en un KMS (cifrado de sobre) y en tránsito con TLS; guarda los secretos en un gestor de secretos y conserva registros de auditoría de solo anexado de cada acción del plano de control.",
+          "El RTO es cuánto tarda la recuperación y el RPO cuántos datos puedes perder; respaldo y restauración, pilot light, warm standby y activo-activo cambian costo por RTO y RPO más pequeños, y solo cuenta la recuperación probada.",
+          "La mayor parte del ahorro viene de borrar recursos inactivos, ajustar tamaños según la utilización real, comprometerse con la base constante y correr el trabajo interrumpible en spot, protegido con presupuestos y alertas de pronóstico."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Applying a plan without reading it, and missing a `-/+` replacement that destroys a production database.",
+          "Fixing an incident by hand in the console and never putting the change back into code, so the next apply reverts it.",
+          "Keeping backups in the same account and region as the data, and never testing a restore.",
+          "Alerting on every metric so on-call engineers learn to ignore pages."
+        ],
+        "es": [
+          "Aplicar un plan sin leerlo y pasar por alto un reemplazo `-/+` que destruye una base de datos de producción.",
+          "Arreglar un incidente a mano en la consola y nunca regresar el cambio al código, de modo que el siguiente apply lo revierte.",
+          "Guardar los respaldos en la misma cuenta y región que los datos y nunca probar una restauración.",
+          "Alertar sobre cada métrica, de modo que las personas de guardia aprenden a ignorar los avisos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the plan example, add `\"aws_bucket.assets\": {\"versioning\": False}` to the actual state and predict the plan line before running it.",
+          "Core: give the observability example a second alert on p95 latency above 500 ms for 2 minutes, using a per-minute list of p95 values you invent.",
+          "Core: compute the error budget for a 99.9% monthly SLO and how many 10-minute incidents it allows; then decide whether a risky deploy should go out after two incidents.",
+          "Stretch: extend the cost model to recommend, for each hour, how many instances to run on spot given that up to 20% of spot capacity can be reclaimed at once."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo del plan, agrega `\"aws_bucket.assets\": {\"versioning\": False}` al estado real y predice la línea del plan antes de ejecutarlo.",
+          "Núcleo: agrega al ejemplo de observabilidad una segunda alerta por latencia p95 arriba de 500 ms durante 2 minutos, usando una lista por minuto de valores p95 que inventes.",
+          "Núcleo: calcula el presupuesto de errores de un SLO mensual de 99.9% y cuántos incidentes de 10 minutos permite; luego decide si un despliegue arriesgado debe salir después de dos incidentes.",
+          "Reto: amplía el modelo de costos para recomendar, en cada hora, cuántas instancias correr en spot sabiendo que hasta el 20% de la capacidad spot se puede recuperar de golpe."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In a plan, what is the difference between `~ update in-place` and `-/+ replace`, and why does it matter for a database?",
+          "Why is p99 latency a better alert signal than mean latency, and why should the alert require several consecutive bad minutes?",
+          "In envelope encryption, what is stored next to the data, and why does the master key never leave the key-management service?",
+          "A business asks for RTO 30 minutes and RPO 5 minutes. Why does nightly backup-and-restore fail both, and what is the cheapest strategy in the module's table that meets them?"
+        ],
+        "es": [
+          "En un plan, ¿cuál es la diferencia entre `~ update in-place` y `-/+ replace`, y por qué importa para una base de datos?",
+          "¿Por qué la latencia p99 es mejor señal de alerta que la latencia promedio, y por qué la alerta debe exigir varios minutos malos consecutivos?",
+          "En el cifrado de sobre, ¿qué se guarda junto a los datos y por qué la llave maestra nunca sale del servicio de administración de llaves?",
+          "Un negocio pide RTO de 30 minutos y RPO de 5 minutos. ¿Por qué el respaldo nocturno con restauración no cumple ninguno de los dos y cuál es la estrategia más barata de la tabla del módulo que sí los cumple?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Infrastructure as Code",
+            "es": "Declaring cloud resources in versioned files (Terraform/OpenTofu HCL, AWS CloudFormation, Google Cloud Infrastructure Manager, Azure Bicep) that a tool compares with recorded state to produce a plan of creates, updates, replacements and destroys, then applies in dependency order."
+          },
+          "definition": {
+            "en": "Infraestructura como código",
+            "es": "Declarar recursos de nube en archivos versionados (HCL de Terraform/OpenTofu, AWS CloudFormation, Google Cloud Infrastructure Manager, Azure Bicep) que una herramienta compara con el estado registrado para producir un plan de creaciones, actualizaciones, reemplazos y destrucciones, y luego aplicarlo en orden de dependencias."
+          }
+        },
+        {
+          "term": {
+            "en": "Observability",
+            "es": "The ability to understand a system from its outputs: metrics (numbers over time), logs (structured events) and traces (the path of one request across services), collected by services such as CloudWatch, Cloud Monitoring and Logging, or Azure Monitor, often via OpenTelemetry, with alerts on symptoms."
+          },
+          "definition": {
+            "en": "Observabilidad",
+            "es": "La capacidad de entender un sistema a partir de lo que emite: métricas (números en el tiempo), registros (eventos estructurados) y trazas (el recorrido de una solicitud entre servicios), recopilados por servicios como CloudWatch, Cloud Monitoring y Logging o Azure Monitor, a menudo mediante OpenTelemetry, con alertas sobre síntomas."
+          }
+        },
+        {
+          "term": {
+            "en": "Security and Compliance",
+            "es": "Protecting data and proving it: encryption at rest with keys in a key-management service (AWS KMS, Cloud KMS, Azure Key Vault), TLS in transit, secrets in a secret manager instead of code, least-privilege IAM and immutable audit logs (CloudTrail, Cloud Audit Logs, Azure Activity Log)."
+          },
+          "definition": {
+            "en": "Seguridad y cumplimiento",
+            "es": "Proteger los datos y poder demostrarlo: cifrado en reposo con llaves en un servicio de administración de llaves (AWS KMS, Cloud KMS, Azure Key Vault), TLS en tránsito, secretos en un gestor de secretos en lugar del código, IAM con mínimo privilegio y registros de auditoría inmutables (CloudTrail, Cloud Audit Logs, Azure Activity Log)."
+          }
+        },
+        {
+          "term": {
+            "en": "Reliability: Multi-AZ, Multi-Region and Backups",
+            "es": "Designing to survive failures: spreading across availability zones, replicating to another region, keeping backups off-site, and choosing a disaster-recovery strategy by its recovery time objective (RTO) and recovery point objective (RPO), verified with restore drills and chaos experiments."
+          },
+          "definition": {
+            "en": "Confiabilidad: multi-AZ, multirregión y respaldos",
+            "es": "Diseñar para sobrevivir a las fallas: repartirse entre zonas de disponibilidad, replicar a otra región, guardar respaldos fuera del sitio y elegir una estrategia de recuperación ante desastres por su objetivo de tiempo de recuperación (RTO) y su objetivo de punto de recuperación (RPO), verificados con simulacros de restauración y experimentos de caos."
+          }
+        },
+        {
+          "term": {
+            "en": "Cost Optimisation",
+            "es": "Continuously matching spend to value: removing idle resources, right-sizing from utilisation, committing to the steady baseline (reservations, savings plans, committed use discounts), using spot for interruptible work, and tracking spend with tags, budgets and forecast alerts."
+          },
+          "definition": {
+            "en": "Optimización de costos",
+            "es": "Ajustar el gasto al valor de forma continua: quitar recursos inactivos, ajustar tamaños según la utilización, comprometerse con la base constante (reservas, savings plans, descuentos por uso comprometido), usar spot para el trabajo interrumpible y seguir el gasto con etiquetas, presupuestos y alertas de pronóstico."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Terraform documentation: The core Terraform workflow",
+            "es": "Documentación de Terraform: el flujo de trabajo principal (en inglés)"
+          },
+          "url": "https://developer.hashicorp.com/terraform/intro/core-workflow"
+        },
+        {
+          "label": {
+            "en": "Google SRE book: Monitoring Distributed Systems",
+            "es": "Libro de SRE de Google: monitoreo de sistemas distribuidos (en inglés)"
+          },
+          "url": "https://sre.google/sre-book/monitoring-distributed-systems/"
+        },
+        {
+          "label": {
+            "en": "AWS Whitepaper: Disaster Recovery of Workloads on AWS",
+            "es": "Documento técnico de AWS: recuperación ante desastres de cargas de trabajo (en inglés)"
+          },
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+        },
+        {
+          "label": {
+            "en": "Microsoft Azure Well-Architected Framework: Cost Optimization",
+            "es": "Azure Well-Architected Framework: optimización de costos"
+          },
+          "url": "https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does `terraform plan` do?",
+            "es": "¿Qué hace `terraform plan`?"
+          },
+          "options": {
+            "en": [
+              "Shows the changes needed to make real infrastructure match the configuration, without making them",
+              "Creates every resource immediately",
+              "Deletes the state file",
+              "Downloads the provider's price list"
+            ],
+            "es": [
+              "Muestra los cambios necesarios para que la infraestructura real coincida con la configuración, sin hacerlos",
+              "Crea todos los recursos de inmediato",
+              "Borra el archivo de estado",
+              "Descarga la lista de precios del proveedor"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Plan compares configuration with state (refreshed from the provider) and prints creates, updates, replacements and destroys. `apply` performs them.",
+            "es": "Plan compara la configuración con el estado (actualizado desde el proveedor) e imprime creaciones, actualizaciones, reemplazos y destrucciones. `apply` los ejecuta."
+          }
+        },
+        {
+          "question": {
+            "en": "Someone resized a VM in the console. What will the next plan show?",
+            "es": "Alguien cambió el tamaño de una VM en la consola. ¿Qué mostrará el siguiente plan?"
+          },
+          "options": {
+            "en": [
+              "Nothing, consoles and code are separate",
+              "An update to bring the size back to the value in code (drift)",
+              "An error that stops all plans forever",
+              "A new duplicate VM"
+            ],
+            "es": [
+              "Nada, la consola y el código son independientes",
+              "Una actualización para regresar el tamaño al valor del código (deriva)",
+              "Un error que detiene todos los planes para siempre",
+              "Una VM nueva duplicada"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Manual changes are drift: the code is the source of truth, so apply reverts them unless the code is updated too.",
+            "es": "Los cambios manuales son deriva: el código es la fuente de verdad, así que apply los revierte a menos que también se actualice el código."
+          }
+        },
+        {
+          "question": {
+            "en": "Latencies are mostly ~45 ms with two requests over 900 ms out of 20. Which statistic exposes the problem?",
+            "es": "Las latencias rondan los 45 ms, con dos solicitudes de más de 900 ms de cada 20. ¿Qué estadística revela el problema?"
+          },
+          "options": {
+            "en": [
+              "The median",
+              "The p95",
+              "The minimum",
+              "The count"
+            ],
+            "es": [
+              "La mediana",
+              "El p95",
+              "El mínimo",
+              "El conteo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The median stays at 44 ms; the p95 (and p99) land on the slow requests, which is what affected users experience.",
+            "es": "La mediana se queda en 44 ms; el p95 (y el p99) caen en las solicitudes lentas, que es lo que viven los usuarios afectados."
+          }
+        },
+        {
+          "question": {
+            "en": "Where should a database password used by an application live?",
+            "es": "¿Dónde debe estar la contraseña de base de datos que usa una aplicación?"
+          },
+          "options": {
+            "en": [
+              "In the Git repository so the team can see it",
+              "In a secret manager, injected at runtime through the app's identity",
+              "In the container image",
+              "In a public bucket"
+            ],
+            "es": [
+              "En el repositorio Git para que el equipo la vea",
+              "En un gestor de secretos, inyectada en tiempo de ejecución mediante la identidad de la aplicación",
+              "En la imagen del contenedor",
+              "En un bucket público"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Secret managers (AWS Secrets Manager, Secret Manager, Key Vault) control access with IAM, log every read and support rotation; repositories and images get copied everywhere.",
+            "es": "Los gestores de secretos (AWS Secrets Manager, Secret Manager, Key Vault) controlan el acceso con IAM, registran cada lectura y permiten la rotación; los repositorios y las imágenes se copian a todos lados."
+          }
+        },
+        {
+          "question": {
+            "en": "Snapshots are taken every hour and replication is off. What is the worst-case RPO?",
+            "es": "Se toman snapshots cada hora y la replicación está apagada. ¿Cuál es el RPO en el peor caso?"
+          },
+          "options": {
+            "en": [
+              "0 minutes",
+              "60 minutes",
+              "The time a restore takes",
+              "24 hours"
+            ],
+            "es": [
+              "0 minutos",
+              "60 minutos",
+              "El tiempo que tarda una restauración",
+              "24 horas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Anything written since the last snapshot is lost, up to one hour. The restore duration affects RTO, not RPO.",
+            "es": "Todo lo escrito desde el último snapshot se pierde, hasta una hora. La duración de la restauración afecta al RTO, no al RPO."
+          }
+        },
+        {
+          "question": {
+            "en": "A VM shows 20% p95 CPU on 8 vCPUs for a month. What is the usual first optimisation?",
+            "es": "Una VM muestra un p95 de CPU de 20% en 8 vCPU durante un mes. ¿Cuál suele ser la primera optimización?"
+          },
+          "options": {
+            "en": [
+              "Buy a 3-year reservation for it as is",
+              "Right-size to a smaller instance, then consider commitments",
+              "Move it to spot immediately",
+              "Add a second identical VM"
+            ],
+            "es": [
+              "Comprarle una reserva de 3 años tal como está",
+              "Ajustarla a una instancia más chica y luego considerar compromisos",
+              "Pasarla a spot de inmediato",
+              "Agregar una segunda VM idéntica"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Committing first would lock in waste. Right-size from real utilisation, then reserve the steady baseline; spot only suits interruptible work.",
+            "es": "Comprometerse primero fijaría el desperdicio. Ajusta el tamaño según la utilización real y luego reserva la base constante; spot solo sirve para trabajo interrumpible."
           }
         }
       ]
