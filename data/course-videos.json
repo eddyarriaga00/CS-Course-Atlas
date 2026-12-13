@@ -357,6 +357,12 @@
    "type": "video",
    "title": "Modern Robotics, Chapters 2 and 3:  Foundations of Robot Motion",
    "channel": "Northwestern Robotics"
+  },
+  "bioinformatics": {
+   "id": "PL2mpR0RYFQsBiCWVJSvVAO3OJ2t7DzoHA",
+   "type": "playlist",
+   "title": "Algorithms for DNA Sequencing",
+   "channel": "Ben Langmead"
   }
  },
  "modules": {
@@ -10595,6 +10601,142 @@
      "type": "video",
      "title": "Why Asimov's Laws of Robotics Don't Work - Computerphile",
      "channel": "Computerphile"
+    }
+   }
+  },
+  "bio-sequences": {
+   "topics": {
+    "DNA, RNA and the Central Dogma": {
+     "id": "6gUY5NoX1Lk",
+     "type": "video",
+     "title": "DNA replication and RNA transcription and translation | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "Reverse Complements, GC Content and Skew": {
+     "id": "s1j-DuYJFr0",
+     "type": "video",
+     "title": "ADS1: DNA: the molecule, the string",
+     "channel": "Ben Langmead"
+    },
+    "K-mers, Clumps and Frequent Words": {
+     "id": "M6qVRaNjcY0",
+     "type": "video",
+     "title": "The Search for Hidden Messages in the Replication Origin (Part 1)",
+     "channel": "Bioinformatics Algorithms: An Active Learning Approach"
+    },
+    "Transcription, Translation and Reading Frames": {
+     "id": "ocAAkB32Hqs",
+     "type": "video",
+     "title": "Translation (mRNA to protein) | Biomolecules | MCAT | Khan Academy",
+     "channel": "Khan Academy"
+    },
+    "Motifs and Motif Finding": {
+     "id": "sUXe2G2I9IA",
+     "type": "video",
+     "title": "How Rolling Dice Helps Us Find Regulatory Motifs (Part 1)",
+     "channel": "Bioinformatics Algorithms: An Active Learning Approach"
+    }
+   }
+  },
+  "bio-alignment": {
+   "topics": {
+    "Edit Distance and Alignment Scoring": {
+     "id": "eAVGRWSryGo",
+     "type": "video",
+     "title": "ADS1: Using dynamic programming for edit distance",
+     "channel": "Ben Langmead"
+    },
+    "Global Alignment: Needleman–Wunsch": {
+     "id": "-bjSPP2v6_Q",
+     "type": "video",
+     "title": "ADS1: Meet the family: global and local alignment",
+     "channel": "Ben Langmead"
+    },
+    "Local Alignment and Scoring Matrices": {
+     "id": "PdyARRNwi7I",
+     "type": "video",
+     "title": "3. Global Alignment of Protein Sequences (NW, SW, PAM, BLOSUM)",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Affine Gaps and Multiple Alignment": {
+     "id": "CTPiYiTQcuA",
+     "type": "video",
+     "title": "Multiple Sequence Alignment",
+     "channel": "Bioinformatics Algorithms: An Active Learning Approach"
+    },
+    "Seed-and-Extend Search: BLAST": {
+     "id": "6Udqou3vmng",
+     "type": "video",
+     "title": "2. Local Alignment (BLAST) and Statistics",
+     "channel": "MIT OpenCourseWare"
+    }
+   }
+  },
+  "bio-genomes": {
+   "topics": {
+    "Sequencing Reads, Errors and Coverage": {
+     "id": "U4QnpciIJhM",
+     "type": "video",
+     "title": "ADS1: Base calling and sequencing errors",
+     "channel": "Ben Langmead"
+    },
+    "Overlap Graphs and the Assembly Problem": {
+     "id": "yPJ7yHRk2OI",
+     "type": "video",
+     "title": "ADS1: Overlap graphs",
+     "channel": "Ben Langmead"
+    },
+    "De Bruijn Graphs and Eulerian Paths": {
+     "id": "TNYZZKrjCSk",
+     "type": "video",
+     "title": "ADS1: De Bruijn graphs and Eulerian walks",
+     "channel": "Ben Langmead"
+    },
+    "Suffix Arrays and the Burrows–Wheeler Transform": {
+     "id": "4n7NPk5lwbI",
+     "type": "video",
+     "title": "Burrows-Wheeler Transform",
+     "channel": "Ben Langmead"
+    },
+    "Read Mapping with the FM-Index": {
+     "id": "kvVGj5V65io",
+     "type": "video",
+     "title": "FM Index",
+     "channel": "Ben Langmead"
+    }
+   }
+  },
+  "bio-evolution": {
+   "topics": {
+    "Evolutionary Distance and Distance Matrices": {
+     "id": "TSIkxBoaykA",
+     "type": "video",
+     "title": "Toward an Algorithm for Distance-Based Phylogeny Construction",
+     "channel": "Bioinformatics Algorithms: An Active Learning Approach"
+    },
+    "Building Trees: UPGMA and Neighbour Joining": {
+     "id": "Y0QWFFWQzds",
+     "type": "video",
+     "title": "The Neighbor-Joining Algorithm",
+     "channel": "Bioinformatics Algorithms: An Active Learning Approach"
+    },
+    "Parsimony and Character-Based Trees": {
+     "id": "h515dSZWEyM",
+     "type": "video",
+     "title": "The Small Parsimony Problem",
+     "channel": "Bioinformatics Algorithms: An Active Learning Approach"
+    },
+    "Hidden Markov Models for Biology": {
+     "id": "xi9c7J-E2C0",
+     "type": "video",
+     "title": "Sequence modeling: Applying HMMs to CpG island finding",
+     "channel": "Ben Langmead"
+    },
+    "Variants, GWAS and Genetic Privacy": {
+     "id": "HHvdupHgeFg",
+     "type": "video",
+     "title": "Genome-Wide Association Studies - Karen Mohlke (2012)",
+     "channel": "National Human Genome Research Institute"
     }
    }
   }

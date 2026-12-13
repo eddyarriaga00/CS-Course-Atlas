@@ -1672,6 +1672,30 @@ window.COURSE_CURRICULUM = {
           "rob-planning"
         ]
       }
+    ],
+    "bioinformatics": [
+      {
+        "id": "bio-strings",
+        "title": {
+          "en": "Sequences and Alignment",
+          "es": "Secuencias y alineación"
+        },
+        "modules": [
+          "bio-sequences",
+          "bio-alignment"
+        ]
+      },
+      {
+        "id": "bio-genomes-evolution",
+        "title": {
+          "en": "Genomes, Evolution and Statistics",
+          "es": "Genomas, evolución y estadística"
+        },
+        "modules": [
+          "bio-genomes",
+          "bio-evolution"
+        ]
+      }
     ]
   },
   "modules": {
@@ -85846,6 +85870,1321 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Missing data must be treated as dangerous, not as \"nothing changed\". In the example a 200 ms watchdog braked the robot to 0 m/s during the outage and let it accelerate again only at 1.51 s, once heartbeats returned.",
             "es": "La falta de datos debe tratarse como peligrosa, no como \"nada cambió\". En el ejemplo un watchdog de 200 ms frenó el robot a 0 m/s durante la falla y solo lo dejó acelerar de nuevo en 1.51 s, cuando volvieron los latidos."
+          }
+        }
+      ]
+    },
+    "bio-sequences": {
+      "minutes": 110,
+      "prerequisites": [
+        "string-algorithms",
+        "dynamic-programming"
+      ],
+      "whyItMatters": {
+        "en": "Every living cell stores its instructions as a long molecule that, for a programmer, is simply a string over the alphabet A, C, G and T. A bacterium carries a few million of these letters and a human cell about three billion per copy of the genome, and modern sequencers read them faster than anyone can look at them. That is why biology became a data science, and why the string algorithms you already know (hashing, counting, pattern matching, dynamic programming) are the everyday tools of a bioinformatician. This module teaches just enough biology to make the questions meaningful, accurately and without jargon: what DNA, RNA and proteins are, how a gene becomes a protein through transcription and translation, and how small changes in the letters (mutations) change the protein or not. Then you turn real biological questions into code: where does a bacterium start copying its chromosome, which short words appear surprisingly often, where are the genes, and which hidden pattern do several sequences share. Every later module, from alignment to genome assembly and evolutionary trees, builds on these representations.",
+        "es": "Toda célula viva guarda sus instrucciones en una molécula larga que, para quien programa, es simplemente una cadena sobre el alfabeto A, C, G y T. Una bacteria tiene unos pocos millones de estas letras y una célula humana unos tres mil millones por cada copia del genoma, y los secuenciadores modernos las leen más rápido de lo que alguien podría mirarlas. Por eso la biología se volvió una ciencia de datos, y por eso los algoritmos de cadenas que ya conoces (hashing, conteo, búsqueda de patrones, programación dinámica) son las herramientas de todos los días en bioinformática. Este módulo enseña solo la biología necesaria para que las preguntas tengan sentido, con precisión y sin jerga: qué son el ADN, el ARN y las proteínas, cómo un gen se convierte en proteína mediante la transcripción y la traducción, y cómo pequeños cambios en las letras (mutaciones) cambian o no la proteína. Después conviertes preguntas biológicas reales en código: dónde empieza una bacteria a copiar su cromosoma, qué palabras cortas aparecen sorprendentemente seguido, dónde están los genes y qué patrón oculto comparten varias secuencias. Todos los módulos siguientes, de la alineación al ensamblaje de genomas y los árboles evolutivos, se apoyan en estas representaciones."
+      },
+      "objectives": {
+        "en": [
+          "Explain DNA, RNA and proteins, base pairing (A-T, C-G), strand direction (5' to 3') and the central dogma, and translate a coding sequence into a protein with the standard genetic code.",
+          "Classify point mutations as silent, missense or nonsense, and explain why inserting or deleting a number of bases that is not a multiple of 3 shifts the reading frame.",
+          "Compute reverse complements, GC content and the cumulative GC skew, and use the skew minimum as a hint for a bacterial replication origin.",
+          "Count k-mers with a dictionary, find the most frequent words, clumps and approximate occurrences with up to d mismatches on both strands, and reason about how often a pattern appears by chance.",
+          "Find open reading frames in all six frames, and find implanted motifs with profiles, pseudocounts, greedy search and seeded randomized search."
+        ],
+        "es": [
+          "Explicar el ADN, el ARN y las proteínas, el apareamiento de bases (A-T, C-G), la dirección de las hebras (5' a 3') y el dogma central, y traducir una secuencia codificante a proteína con el código genético estándar.",
+          "Clasificar mutaciones puntuales como silenciosas, de sentido erróneo o sin sentido, y explicar por qué insertar o borrar una cantidad de bases que no es múltiplo de 3 corre el marco de lectura.",
+          "Calcular complementos inversos, el contenido GC y el sesgo GC acumulado, y usar el mínimo del sesgo como pista del origen de replicación bacteriano.",
+          "Contar k-meros con un diccionario, encontrar las palabras más frecuentes, los cúmulos y las apariciones aproximadas con hasta d discrepancias en ambas hebras, y razonar sobre cuán seguido aparece un patrón por azar.",
+          "Encontrar marcos abiertos de lectura en los seis marcos, y encontrar motivos implantados con perfiles, pseudoconteos, búsqueda voraz y búsqueda aleatorizada con semilla."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Strings, dictionaries, sets and sorting in Python",
+          "String algorithms (pattern matching, hashing) and dynamic programming from Data Structures & Algorithms",
+          "Basic probability: independent events, expected counts"
+        ],
+        "es": [
+          "Cadenas, diccionarios, conjuntos y ordenamiento en Python",
+          "Algoritmos de cadenas (búsqueda de patrones, hashing) y programación dinámica de Estructuras de datos y algoritmos",
+          "Probabilidad básica: eventos independientes, conteos esperados"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "DNA is two antiparallel strands of A, C, G, T paired A-T and C-G; each strand is read 5' to 3', so the partner strand of a sequence is its reverse complement, not just its complement.",
+          "The central dogma: a gene's DNA is transcribed into RNA (U replaces T) and the messenger RNA is translated three bases (one codon) at a time into a protein; 61 codons code for 20 amino acids and 3 are stops.",
+          "Mutations matter through the code: synonymous changes leave the protein unchanged, missense changes one amino acid, nonsense creates an early stop, and indels that are not multiples of 3 garble everything downstream.",
+          "Biological signals often show up as statistics on strings: a skew minimum near the replication origin, k-mers that occur far more often than chance, clumps, and open reading frames that are much longer than random.",
+          "Motif finding is an optimisation over many start positions; greedy and randomized searches with pseudocounts find good motifs fast but give no guarantee of the best one."
+        ],
+        "es": [
+          "El ADN son dos hebras antiparalelas de A, C, G, T apareadas A-T y C-G; cada hebra se lee de 5' a 3', así que la hebra pareja de una secuencia es su complemento inverso, no solo su complemento.",
+          "El dogma central: el ADN de un gen se transcribe a ARN (la U sustituye a la T) y el ARN mensajero se traduce de tres en tres bases (un codón) a una proteína; 61 codones codifican 20 aminoácidos y 3 son de paro.",
+          "Las mutaciones importan a través del código: los cambios sinónimos dejan igual la proteína, los de sentido erróneo cambian un aminoácido, los sin sentido crean un paro temprano, y las inserciones o deleciones que no son múltiplo de 3 desordenan todo lo que sigue.",
+          "Las señales biológicas suelen aparecer como estadísticas sobre cadenas: un mínimo del sesgo cerca del origen de replicación, k-meros que aparecen mucho más de lo esperado por azar, cúmulos y marcos abiertos de lectura mucho más largos que los aleatorios.",
+          "Buscar motivos es optimizar sobre muchas posiciones de inicio; las búsquedas voraz y aleatorizada con pseudoconteos encuentran buenos motivos rápido, pero no garantizan el mejor."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Taking the complement without reversing it: the other strand runs in the opposite direction, so read 5' to 3' it is the reverse complement.",
+          "Translating from the wrong position: a protein depends on the reading frame, and an off-by-one start gives a completely different (usually meaningless) sequence; check all six frames when the gene's position is unknown.",
+          "Counting only non-overlapping occurrences: 'ATA' occurs 4 times in GATATATGCATATACTT because occurrences may overlap, and biological counts usually want overlaps.",
+          "Reading a statistical hint as proof: the skew minimum, a frequent 9-mer or a long ORF are clues that experiments must confirm, and short patterns appear by chance in long sequences all the time."
+        ],
+        "es": [
+          "Tomar el complemento sin invertirlo: la otra hebra corre en sentido opuesto, así que leída de 5' a 3' es el complemento inverso.",
+          "Traducir desde la posición equivocada: la proteína depende del marco de lectura, y un inicio corrido en uno da una secuencia completamente distinta (casi siempre sin sentido); revisa los seis marcos cuando no sabes dónde está el gen.",
+          "Contar solo apariciones que no se traslapan: 'ATA' aparece 4 veces en GATATATGCATATACTT porque las apariciones pueden traslaparse, y los conteos biológicos suelen querer los traslapes.",
+          "Tomar una pista estadística como prueba: el mínimo del sesgo, un 9-mero frecuente o un ORF largo son indicios que los experimentos deben confirmar, y los patrones cortos aparecen por azar en secuencias largas todo el tiempo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: extend the dogma example with an insertion of three bases and check that the protein gains one amino acid but keeps its frame.",
+          "Core: compute the skew of the synthetic genome in windows of 50 bases and print the window where the sign of G - C changes; compare it with the global minimum.",
+          "Core: write `frequent_words_with_rc(text, k, d)` that returns the k-mers maximising the count of approximate occurrences of the pattern plus its reverse complement, and test it on the Rosalind BA1J sample.",
+          "Stretch: implement Gibbs sampling for motif finding (replace one motif at a time with a profile-weighted random choice) using a seeded `random.Random`, and compare its scores with randomized motif search over 20 seeds."
+        ],
+        "es": [
+          "Calentamiento: extiende el ejemplo del dogma con una inserción de tres bases y comprueba que la proteína gana un aminoácido pero conserva su marco.",
+          "Núcleo: calcula el sesgo del genoma sintético en ventanas de 50 bases e imprime la ventana donde cambia el signo de G - C; compárala con el mínimo global.",
+          "Núcleo: escribe `frequent_words_with_rc(text, k, d)` que devuelva los k-meros que maximizan el conteo de apariciones aproximadas del patrón más su complemento inverso, y pruébala con el ejemplo del problema BA1J de Rosalind.",
+          "Reto: implementa el muestreo de Gibbs para buscar motivos (reemplaza un motivo a la vez con una elección aleatoria ponderada por el perfil) usando un `random.Random` con semilla, y compara sus puntajes con la búsqueda aleatorizada en 20 semillas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A strand reads 5'-ATGCGGTTAC-3'. Write its partner strand 5' to 3', and explain why simply complementing each letter is not enough.",
+          "A single base change turns the codon GAA into GTA in the coding strand. What happens to the protein, and what would happen instead if one base were deleted?",
+          "Why does the GC skew of a bacterial genome tend to reach its minimum near the replication origin, and why is that only a hint?",
+          "Randomized motif search found a motif with a lower score than the motifs that were actually planted. How is that possible, and what does it tell you about the scoring function?"
+        ],
+        "es": [
+          "Una hebra se lee 5'-ATGCGGTTAC-3'. Escribe su hebra pareja de 5' a 3', y explica por qué no basta con complementar cada letra.",
+          "Un cambio de una sola base convierte el codón GAA en GTA en la hebra codificante. ¿Qué le pasa a la proteína, y qué pasaría en cambio si se borrara una base?",
+          "¿Por qué el sesgo GC de un genoma bacteriano tiende a alcanzar su mínimo cerca del origen de replicación, y por qué eso es solo una pista?",
+          "La búsqueda aleatorizada de motivos encontró un motivo con un puntaje menor que el de los motivos que realmente se implantaron. ¿Cómo es posible y qué te dice sobre la función de puntaje?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "DNA, RNA and the Central Dogma",
+            "es": "ADN, ARN y el dogma central"
+          },
+          "definition": {
+            "en": "DNA is a double-stranded molecule of four bases (A, C, G, T) where A pairs with T and C with G; RNA is usually single-stranded and uses U instead of T. The central dogma describes the usual flow of genetic information: DNA is transcribed into RNA, and messenger RNA is translated into protein, a chain of amino acids.",
+            "es": "El ADN es una molécula de doble hebra con cuatro bases (A, C, G, T) en la que la A se aparea con la T y la C con la G; el ARN suele ser de una sola hebra y usa U en lugar de T. El dogma central describe el flujo habitual de la información genética: el ADN se transcribe a ARN, y el ARN mensajero se traduce a proteína, una cadena de aminoácidos."
+          }
+        },
+        {
+          "term": {
+            "en": "Reverse Complements, GC Content and Skew",
+            "es": "Complementos inversos, contenido GC y sesgo"
+          },
+          "definition": {
+            "en": "The reverse complement of a strand is its partner read 5' to 3': complement every base and reverse the order. GC content is the fraction of G and C bases. The GC skew is the running total of (#G - #C) along a genome; in many bacteria it decreases towards the replication origin and increases after it, so its minimum hints at the origin.",
+            "es": "El complemento inverso de una hebra es su pareja leída de 5' a 3': se complementa cada base y se invierte el orden. El contenido GC es la fracción de bases G y C. El sesgo GC es el total acumulado de (#G - #C) a lo largo de un genoma; en muchas bacterias disminuye hacia el origen de replicación y aumenta después, así que su mínimo sugiere dónde está el origen."
+          }
+        },
+        {
+          "term": {
+            "en": "K-mers, Clumps and Frequent Words",
+            "es": "K-meros, cúmulos y palabras frecuentes"
+          },
+          "definition": {
+            "en": "A k-mer is a substring of length k. Counting k-mers with a dictionary reveals words that occur more often than chance; an (L, t)-clump is a k-mer appearing at least t times inside a window of length L. Approximate occurrences allow up to d mismatches (Hamming distance), and both strands are searched by adding reverse complements.",
+            "es": "Un k-mero es una subcadena de longitud k. Contar k-meros con un diccionario revela palabras que aparecen más de lo esperado por azar; un cúmulo (L, t) es un k-mero que aparece al menos t veces dentro de una ventana de longitud L. Las apariciones aproximadas permiten hasta d discrepancias (distancia de Hamming), y se buscan ambas hebras agregando los complementos inversos."
+          }
+        },
+        {
+          "term": {
+            "en": "Transcription, Translation and Reading Frames",
+            "es": "Transcripción, traducción y marcos de lectura"
+          },
+          "definition": {
+            "en": "Transcription copies a gene into messenger RNA with the coding strand's sequence (T becomes U); translation reads the mRNA in codons of three bases using the genetic code, from a start codon (AUG, methionine) to a stop codon (UAA, UAG, UGA). A DNA sequence has six reading frames, three per strand; an open reading frame is a start-to-stop stretch with no stop in between.",
+            "es": "La transcripción copia un gen en ARN mensajero con la secuencia de la hebra codificante (la T se vuelve U); la traducción lee el ARNm en codones de tres bases con el código genético, desde un codón de inicio (AUG, metionina) hasta uno de paro (UAA, UAG, UGA). Una secuencia de ADN tiene seis marcos de lectura, tres por hebra; un marco abierto de lectura es un tramo de inicio a paro sin paros intermedios."
+          }
+        },
+        {
+          "term": {
+            "en": "Motifs and Motif Finding",
+            "es": "Motivos y búsqueda de motivos"
+          },
+          "definition": {
+            "en": "A motif is a short, variable pattern shared by several sequences, such as a protein binding site. Motif finding picks one k-mer per sequence to minimise the score (mismatches against the consensus). A profile gives each base's frequency per column, pseudocounts avoid zero probabilities, and greedy or randomized searches explore start positions quickly.",
+            "es": "Un motivo es un patrón corto y variable que comparten varias secuencias, como un sitio de unión de una proteína. Buscar motivos consiste en elegir un k-mero por secuencia que minimice el puntaje (discrepancias frente al consenso). Un perfil da la frecuencia de cada base por columna, los pseudoconteos evitan probabilidades cero y las búsquedas voraz o aleatorizada exploran posiciones de inicio rápidamente."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Bioinformatics Algorithms (Compeau and Pevzner): book site with chapters, lectures and code challenges",
+            "es": "Bioinformatics Algorithms (Compeau y Pevzner): sitio del libro con capítulos, clases y retos de código (en inglés)"
+          },
+          "url": "https://www.bioinformaticsalgorithms.org/"
+        },
+        {
+          "label": {
+            "en": "Rosalind: bioinformatics problems with automatic grading (start with the Bioinformatics Stronghold)",
+            "es": "Rosalind: problemas de bioinformática con calificación automática (empieza por Bioinformatics Stronghold) (en inglés)"
+          },
+          "url": "https://rosalind.info/problems/list-view/"
+        },
+        {
+          "label": {
+            "en": "NHGRI fact sheet: Deoxyribonucleic acid (DNA)",
+            "es": "Ficha del NHGRI: el ácido desoxirribonucleico (ADN) (en inglés)"
+          },
+          "url": "https://www.genome.gov/about-genomics/fact-sheets/Deoxyribonucleic-Acid-Fact-Sheet"
+        },
+        {
+          "label": {
+            "en": "NCBI: The Genetic Codes (translation table 1 is the standard code used here)",
+            "es": "NCBI: The Genetic Codes (la tabla de traducción 1 es el código estándar que se usa aquí) (en inglés)"
+          },
+          "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Utils/wprintgc.cgi"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A strand reads 5'-AACG-3'. What is its partner strand, written 5' to 3'?",
+            "es": "Una hebra se lee 5'-AACG-3'. ¿Cuál es su hebra pareja, escrita de 5' a 3'?"
+          },
+          "options": {
+            "en": [
+              "TTGC",
+              "CGTT",
+              "GCAA",
+              "AACG"
+            ],
+            "es": [
+              "TTGC",
+              "CGTT",
+              "GCAA",
+              "AACG"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Complementing gives TTGC, but that string runs 3' to 5' alongside the original. Reversing it to read 5' to 3' gives CGTT, the reverse complement. TTGC is the classic mistake of complementing without reversing.",
+            "es": "Complementar da TTGC, pero esa cadena corre de 3' a 5' junto a la original. Invertirla para leerla de 5' a 3' da CGTT, el complemento inverso. TTGC es el error clásico de complementar sin invertir."
+          }
+        },
+        {
+          "question": {
+            "en": "The coding strand of a gene contains ATG GCT TGG. What is the mRNA, and what does it encode?",
+            "es": "La hebra codificante de un gen contiene ATG GCT TGG. ¿Cuál es el ARNm y qué codifica?"
+          },
+          "options": {
+            "en": [
+              "UAC CGA ACC, encoding Y R T",
+              "AUG GCU UGG, encoding M A W",
+              "AUG GCU UGG, encoding a stop codon",
+              "TAC CGA ACC, encoding M A W"
+            ],
+            "es": [
+              "UAC CGA ACC, que codifica Y R T",
+              "AUG GCU UGG, que codifica M A W",
+              "AUG GCU UGG, que codifica un codón de paro",
+              "TAC CGA ACC, que codifica M A W"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The mRNA is built complementary to the template strand, so it has the same sequence as the coding strand with U instead of T: AUG GCU UGG. With the standard code that is methionine, alanine, tryptophan. UGG is tryptophan, not a stop; the stops are UAA, UAG and UGA.",
+            "es": "El ARNm se construye complementario a la hebra molde, así que tiene la misma secuencia que la hebra codificante con U en lugar de T: AUG GCU UGG. Con el código estándar eso es metionina, alanina, triptófano. UGG es triptófano, no un paro; los paros son UAA, UAG y UGA."
+          }
+        },
+        {
+          "question": {
+            "en": "Which mutation is most likely to destroy the whole protein downstream of the change?",
+            "es": "¿Qué mutación es más probable que destruya toda la proteína a partir del cambio?"
+          },
+          "options": {
+            "en": [
+              "A silent substitution in the third base of a codon",
+              "A deletion of three consecutive bases",
+              "A deletion of a single base in the middle of the gene",
+              "A missense substitution"
+            ],
+            "es": [
+              "Una sustitución silenciosa en la tercera base de un codón",
+              "Una deleción de tres bases consecutivas",
+              "Una deleción de una sola base a la mitad del gen",
+              "Una sustitución de sentido erróneo"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Deleting one base shifts the reading frame, so every codon after it is read in a different frame; in the example the protein MAWKRGSEL became MLGNVVLNC. Deleting three bases removes one amino acid but keeps the frame, a missense change alters one amino acid and a silent change none.",
+            "es": "Borrar una base corre el marco de lectura, así que cada codón posterior se lee en otro marco; en el ejemplo la proteína MAWKRGSEL se volvió MLGNVVLNC. Borrar tres bases quita un aminoácido pero conserva el marco, un cambio de sentido erróneo altera un aminoácido y uno silencioso ninguno."
+          }
+        },
+        {
+          "question": {
+            "en": "In a random DNA sequence with equal base frequencies, about how many times would you expect a given 9-mer to occur in a 500-base window?",
+            "es": "En una secuencia de ADN aleatoria con frecuencias de bases iguales, ¿cuántas veces esperarías que apareciera un 9-mero dado en una ventana de 500 bases?"
+          },
+          "options": {
+            "en": [
+              "About 0.002 times",
+              "About 2 times",
+              "About 55 times",
+              "Exactly once"
+            ],
+            "es": [
+              "Unas 0.002 veces",
+              "Unas 2 veces",
+              "Unas 55 veces",
+              "Exactamente una vez"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "There are 492 positions and each matches with probability (1/4)^9 = 1/262144, so the expectation is about 0.0019. Seeing a 9-mer six times (counting near-matches on both strands, as the main example does) is therefore a strong statistical signal worth investigating.",
+            "es": "Hay 492 posiciones y cada una coincide con probabilidad (1/4)^9 = 1/262144, así que la esperanza es de unas 0.0019. Ver un 9-mero seis veces (contando casi coincidencias en ambas hebras, como hace el ejemplo principal) es por eso una señal estadística fuerte que vale la pena investigar."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do motif-finding algorithms add pseudocounts to the profile?",
+            "es": "¿Por qué los algoritmos de búsqueda de motivos agregan pseudoconteos al perfil?"
+          },
+          "options": {
+            "en": [
+              "To make the algorithm run faster",
+              "So that a single unseen base in one column does not make a k-mer's probability exactly zero",
+              "To guarantee the optimal motif is found",
+              "Because DNA has four bases"
+            ],
+            "es": [
+              "Para que el algoritmo corra más rápido",
+              "Para que una sola base no vista en una columna no haga que la probabilidad de un k-mero sea exactamente cero",
+              "Para garantizar que se encuentre el motivo óptimo",
+              "Porque el ADN tiene cuatro bases"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The probability of a k-mer is a product over columns, so one zero frequency wipes out an otherwise excellent candidate. Adding 1 to every count (Laplace's rule) keeps probabilities small but positive. Pseudocounts do not speed anything up or guarantee optimality.",
+            "es": "La probabilidad de un k-mero es un producto sobre columnas, así que una sola frecuencia cero elimina a un candidato que por lo demás es excelente. Sumar 1 a cada conteo (regla de Laplace) mantiene las probabilidades pequeñas pero positivas. Los pseudoconteos no aceleran nada ni garantizan optimalidad."
+          }
+        },
+        {
+          "question": {
+            "en": "A protein-coding gene could lie on either strand of a DNA sequence, starting anywhere. How many reading frames must you check?",
+            "es": "Un gen que codifica una proteína podría estar en cualquiera de las dos hebras de una secuencia de ADN, empezando en cualquier lugar. ¿Cuántos marcos de lectura debes revisar?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "3",
+              "6",
+              "64"
+            ],
+            "es": [
+              "1",
+              "3",
+              "6",
+              "64"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Each strand can be read starting at offset 0, 1 or 2, and the reverse strand is the reverse complement, giving 3 + 3 = 6 frames. 64 is the number of codons, not frames.",
+            "es": "Cada hebra puede leerse empezando en el desplazamiento 0, 1 o 2, y la hebra inversa es el complemento inverso, lo que da 3 + 3 = 6 marcos. 64 es el número de codones, no de marcos."
+          }
+        }
+      ]
+    },
+    "bio-alignment": {
+      "minutes": 120,
+      "prerequisites": [
+        "bio-sequences"
+      ],
+      "whyItMatters": {
+        "en": "Alignment is the most used computation in biology. When a lab sequences a new gene, the first question is what it resembles, and the answer comes from aligning it against millions of known sequences. Similar sequences usually mean shared ancestry and often shared function, so an alignment turns a string of letters into a hypothesis about what a gene does. Mutations do three things to a sequence: substitute a letter, insert letters or delete them. An alignment writes two sequences one above the other, with gaps, to explain their differences with as few and as likely events as possible. Finding the best one among an astronomically large number of possibilities is a textbook dynamic programming problem, the same table-filling you learned in Data Structures & Algorithms, but the details carry the biology: which substitutions are likely (scoring matrices built from real proteins), whether to align whole sequences or only their best-matching parts (global versus local), and how to price a gap. Finally, real databases are too large for exact dynamic programming against every entry, so BLAST-style heuristics trade a little sensitivity for enormous speed, and statistics tell you whether a hit could have happened by chance.",
+        "es": "La alineación es el cálculo más usado en biología. Cuando un laboratorio secuencia un gen nuevo, la primera pregunta es a qué se parece, y la respuesta sale de alinearlo contra millones de secuencias conocidas. Secuencias parecidas suelen indicar un ancestro común y muchas veces una función compartida, así que una alineación convierte una cadena de letras en una hipótesis sobre lo que hace un gen. Las mutaciones hacen tres cosas a una secuencia: sustituyen una letra, insertan letras o las borran. Una alineación escribe dos secuencias una sobre otra, con huecos, para explicar sus diferencias con tan pocos y tan probables eventos como sea posible. Encontrar la mejor entre una cantidad astronómica de posibilidades es un problema clásico de programación dinámica, el mismo llenado de tablas que aprendiste en Estructuras de datos y algoritmos, pero los detalles llevan la biología: qué sustituciones son probables (matrices de puntaje construidas con proteínas reales), si se alinean secuencias completas o solo sus partes más parecidas (global frente a local) y cuánto cuesta un hueco. Por último, las bases de datos reales son demasiado grandes para hacer programación dinámica exacta contra cada entrada, así que las heurísticas estilo BLAST cambian un poco de sensibilidad por muchísima velocidad, y la estadística te dice si un resultado pudo haber salido por azar."
+      },
+      "objectives": {
+        "en": [
+          "Fill and trace back an edit-distance table, explain the recurrence from substitutions, insertions and deletions, and compare its O(nm) cost with exponential recursion.",
+          "Implement Needleman-Wunsch global alignment with a match, mismatch and gap scheme, reconstruct the alignment, compute the score in linear memory and explain how the scores change the result.",
+          "Implement Smith-Waterman local alignment, use the BLOSUM62 matrix for proteins, and distinguish identity from similarity.",
+          "Explain and implement affine gap penalties with three DP tables, and build a small progressive multiple alignment from pairwise distances.",
+          "Describe BLAST's seed-and-extend strategy (word index, seeds, X-drop extension), and interpret E-values and bit scores cautiously, including how they depend on database size."
+        ],
+        "es": [
+          "Llenar y rastrear hacia atrás una tabla de distancia de edición, explicar la recurrencia a partir de sustituciones, inserciones y deleciones, y comparar su costo O(nm) con la recursión exponencial.",
+          "Implementar la alineación global de Needleman-Wunsch con un esquema de coincidencia, discrepancia y hueco, reconstruir la alineación, calcular el puntaje con memoria lineal y explicar cómo cambian el resultado los puntajes.",
+          "Implementar la alineación local de Smith-Waterman, usar la matriz BLOSUM62 para proteínas y distinguir identidad de similitud.",
+          "Explicar e implementar penalizaciones de huecos afines con tres tablas de programación dinámica, y construir una pequeña alineación múltiple progresiva a partir de distancias por pares.",
+          "Describir la estrategia de semilla y extensión de BLAST (índice de palabras, semillas, extensión con caída X) e interpretar con cautela los valores E y los puntajes en bits, incluido cómo dependen del tamaño de la base de datos."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Dynamic programming on 2D tables (edit distance, LCS) from Data Structures & Algorithms",
+          "DNA, codons and proteins from DNA as Data",
+          "Logarithms and exponentials; expected counts from basic probability"
+        ],
+        "es": [
+          "Programación dinámica en tablas 2D (distancia de edición, LCS) de Estructuras de datos y algoritmos",
+          "ADN, codones y proteínas de El ADN como datos",
+          "Logaritmos y exponenciales; conteos esperados de probabilidad básica"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "An alignment explains two sequences by substitutions, insertions and deletions; dynamic programming finds the best one in O(nm) time although the number of alignments grows exponentially (about 10^75 for two 100-mers).",
+          "Global alignment (Needleman-Wunsch) uses every letter of both sequences; local alignment (Smith-Waterman) adds a 0 to the maximum so it can start and stop anywhere, and finds the best shared region.",
+          "Scores encode biology: BLOSUM62 rewards substitutions seen often between related proteins (I-V +3) and penalises rare ones (P-F -4); the alignment you get depends on the scoring scheme you choose.",
+          "Affine gaps (open cost plus extension cost) model one indel event covering several bases and need three DP tables; progressive multiple alignment joins the closest sequences first and is fast but cannot undo early mistakes.",
+          "BLAST finds short exact word seeds through an index, extends them without gaps and stops with an X-drop rule; the E-value estimates how many hits that good you would expect by chance, and grows with database size."
+        ],
+        "es": [
+          "Una alineación explica dos secuencias mediante sustituciones, inserciones y deleciones; la programación dinámica encuentra la mejor en tiempo O(nm) aunque el número de alineaciones crece exponencialmente (unas 10^75 para dos 100-meros).",
+          "La alineación global (Needleman-Wunsch) usa todas las letras de ambas secuencias; la local (Smith-Waterman) agrega un 0 al máximo para poder empezar y terminar en cualquier lugar, y encuentra la mejor región compartida.",
+          "Los puntajes codifican biología: BLOSUM62 premia sustituciones vistas con frecuencia entre proteínas emparentadas (I-V +3) y castiga las raras (P-F -4); la alineación que obtienes depende del esquema de puntaje que elijas.",
+          "Los huecos afines (costo de apertura más costo de extensión) modelan un evento de inserción o deleción que abarca varias bases y requieren tres tablas; la alineación múltiple progresiva une primero las secuencias más cercanas y es rápida, pero no puede deshacer errores tempranos.",
+          "BLAST encuentra semillas de palabras exactas cortas con un índice, las extiende sin huecos y se detiene con una regla de caída X; el valor E estima cuántos resultados así de buenos esperarías por azar, y crece con el tamaño de la base de datos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Forgetting to initialise the first row and column with gap costs in global alignment (they must be i*gap and j*gap), which silently turns it into a semi-global alignment that lets end gaps go free.",
+          "Returning the bottom-right cell in local alignment: the answer is the maximum anywhere in the table, and the traceback stops at the first 0.",
+          "Comparing scores computed with different scoring schemes or reading percent identity as similarity: a 59% identical protein alignment can still be a strong, highly similar match under BLOSUM62.",
+          "Treating an E-value as a probability that the hit is real, or comparing E-values from searches against databases of very different sizes: E depends on the search space and is only meaningful under the model's assumptions."
+        ],
+        "es": [
+          "Olvidar inicializar la primera fila y la primera columna con los costos de hueco en la alineación global (deben ser i*hueco y j*hueco), lo que la convierte en silencio en una alineación semiglobal que deja gratis los huecos de los extremos.",
+          "Devolver la celda inferior derecha en la alineación local: la respuesta es el máximo en cualquier parte de la tabla, y el rastreo se detiene en el primer 0.",
+          "Comparar puntajes calculados con esquemas distintos o leer el porcentaje de identidad como similitud: una alineación de proteínas con 59% de identidad puede ser una coincidencia fuerte y muy similar según BLOSUM62.",
+          "Tratar un valor E como la probabilidad de que el resultado sea real, o comparar valores E de búsquedas en bases de datos de tamaños muy distintos: E depende del espacio de búsqueda y solo tiene sentido bajo los supuestos del modelo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: modify the edit-distance traceback so that it prefers insertions and deletions over substitutions when there is a tie, and see how the printed alignment changes.",
+          "Core: implement semi-global (fitting) alignment, where a short read must align completely but end gaps in the long sequence are free, and use it to place a read inside a gene.",
+          "Core: rerun the protein local alignment with gap penalties -4, -8 and -12 and record how the aligned region and the identity change.",
+          "Stretch: add a two-hit rule to the BLAST example (extend only when two seeds lie on the same diagonal within 40 bases) and measure how many extensions it saves on a larger random database with several planted homologs."
+        ],
+        "es": [
+          "Calentamiento: modifica el rastreo de la distancia de edición para que prefiera inserciones y deleciones sobre sustituciones cuando haya empate, y observa cómo cambia la alineación impresa.",
+          "Núcleo: implementa la alineación semiglobal (de ajuste), donde una lectura corta debe alinearse completa pero los huecos de los extremos en la secuencia larga son gratis, y úsala para ubicar una lectura dentro de un gen.",
+          "Núcleo: vuelve a correr la alineación local de proteínas con penalizaciones de hueco de -4, -8 y -12, y anota cómo cambian la región alineada y la identidad.",
+          "Reto: agrega la regla de dos golpes al ejemplo de BLAST (extender solo cuando dos semillas caen en la misma diagonal a menos de 40 bases) y mide cuántas extensiones ahorra en una base de datos aleatoria más grande con varios homólogos implantados."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Write the edit-distance recurrence for D[i][j] and explain what each of its three terms means biologically.",
+          "Two DNA sequences share a 12-base region but are otherwise unrelated. Why does global alignment give a poor, negative score while local alignment finds the region with score 12?",
+          "Why does BLOSUM62 give I-V a positive score and P-F a negative one, and why would a pure identity score (match +1, mismatch -1) be worse for proteins?",
+          "A BLAST hit has E-value 1e-3 against a small database. Is it still as convincing after the database grows a thousand times, and what does the bit score add?"
+        ],
+        "es": [
+          "Escribe la recurrencia de la distancia de edición para D[i][j] y explica qué significa biológicamente cada uno de sus tres términos.",
+          "Dos secuencias de ADN comparten una región de 12 bases pero por lo demás no se parecen. ¿Por qué la alineación global da un puntaje pobre y negativo mientras que la local encuentra la región con puntaje 12?",
+          "¿Por qué BLOSUM62 da a I-V un puntaje positivo y a P-F uno negativo, y por qué un puntaje de pura identidad (coincidencia +1, discrepancia -1) sería peor para proteínas?",
+          "Un resultado de BLAST tiene valor E de 1e-3 contra una base de datos pequeña. ¿Sigue siendo igual de convincente cuando la base crece mil veces, y qué aporta el puntaje en bits?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Edit Distance and Alignment Scoring",
+            "es": "Distancia de edición y puntaje de alineaciones"
+          },
+          "definition": {
+            "en": "The edit distance between two strings is the minimum number of substitutions, insertions and deletions turning one into the other. Dynamic programming fills D[i][j] = min(D[i-1][j-1] + (a_i != b_j), D[i-1][j] + 1, D[i][j-1] + 1) in O(nm) time, and the traceback through the table spells out an optimal alignment.",
+            "es": "La distancia de edición entre dos cadenas es el mínimo número de sustituciones, inserciones y deleciones que convierte una en la otra. La programación dinámica llena D[i][j] = min(D[i-1][j-1] + (a_i != b_j), D[i-1][j] + 1, D[i][j-1] + 1) en tiempo O(nm), y el rastreo hacia atrás por la tabla escribe una alineación óptima."
+          }
+        },
+        {
+          "term": {
+            "en": "Global Alignment: Needleman–Wunsch",
+            "es": "Alineación global: Needleman–Wunsch"
+          },
+          "definition": {
+            "en": "Global alignment aligns two sequences end to end, maximising the total score of match, mismatch and gap columns. Needleman-Wunsch fills S[i][j] = max(S[i-1][j-1] + s(a_i, b_j), S[i-1][j] + gap, S[i][j-1] + gap) with first row and column j*gap and i*gap, and traces back from the bottom-right corner.",
+            "es": "La alineación global alinea dos secuencias de extremo a extremo, maximizando el puntaje total de columnas de coincidencia, discrepancia y hueco. Needleman-Wunsch llena S[i][j] = max(S[i-1][j-1] + s(a_i, b_j), S[i-1][j] + hueco, S[i][j-1] + hueco) con la primera fila y columna en j*hueco e i*hueco, y rastrea desde la esquina inferior derecha."
+          }
+        },
+        {
+          "term": {
+            "en": "Local Alignment and Scoring Matrices",
+            "es": "Alineación local y matrices de puntaje"
+          },
+          "definition": {
+            "en": "Local alignment finds the highest-scoring pair of substrings. Smith-Waterman adds 0 as a fourth option in the recurrence, takes the maximum over the whole table and traces back until a 0. Substitution matrices such as BLOSUM62 (log-odds scores from aligned blocks of related proteins) and PAM score amino acid pairs by how often they replace each other.",
+            "es": "La alineación local encuentra el par de subcadenas con mayor puntaje. Smith-Waterman agrega 0 como cuarta opción en la recurrencia, toma el máximo de toda la tabla y rastrea hasta encontrar un 0. Las matrices de sustitución como BLOSUM62 (puntajes log-odds obtenidos de bloques alineados de proteínas emparentadas) y PAM puntúan pares de aminoácidos según la frecuencia con que se reemplazan."
+          }
+        },
+        {
+          "term": {
+            "en": "Affine Gaps and Multiple Alignment",
+            "es": "Huecos afines y alineación múltiple"
+          },
+          "definition": {
+            "en": "An affine gap of length L costs open + L x extend, so one long gap is cheaper than many short ones; Gotoh's algorithm tracks three tables (match, gap in one sequence, gap in the other). A multiple alignment lines up three or more sequences; progressive methods align the closest pair first and add sequences to the growing profile along a guide order.",
+            "es": "Un hueco afín de longitud L cuesta apertura + L x extensión, así que un hueco largo es más barato que muchos cortos; el algoritmo de Gotoh lleva tres tablas (coincidencia, hueco en una secuencia, hueco en la otra). Una alineación múltiple alinea tres o más secuencias; los métodos progresivos alinean primero el par más cercano y agregan secuencias al perfil que va creciendo según un orden guía."
+          }
+        },
+        {
+          "term": {
+            "en": "Seed-and-Extend Search: BLAST",
+            "es": "Búsqueda de semilla y extensión: BLAST"
+          },
+          "definition": {
+            "en": "BLAST indexes short words, finds exact or high-scoring word hits (seeds) between the query and the database, extends each seed without gaps until the score drops X below its best (X-drop), and then refines with gapped alignment. The E-value, E = K m n e^(-lambda S), estimates how many hits of score S or better are expected by chance in a search space of size m x n.",
+            "es": "BLAST indexa palabras cortas, encuentra coincidencias exactas o de alto puntaje (semillas) entre la consulta y la base de datos, extiende cada semilla sin huecos hasta que el puntaje cae X por debajo de su mejor valor (caída X) y luego refina con alineación con huecos. El valor E, E = K m n e^(-lambda S), estima cuántos resultados con puntaje S o mejor se esperan por azar en un espacio de búsqueda de tamaño m x n."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Ben Langmead: Algorithms for DNA Sequencing course page with slides and notebooks",
+            "es": "Ben Langmead: página del curso Algorithms for DNA Sequencing con diapositivas y cuadernos (en inglés)"
+          },
+          "url": "https://www.langmead-lab.org/teaching.html"
+        },
+        {
+          "label": {
+            "en": "NCBI: The Statistics of Sequence Similarity Scores (Altschul), on E-values and bit scores",
+            "es": "NCBI: The Statistics of Sequence Similarity Scores (Altschul), sobre valores E y puntajes en bits (en inglés)"
+          },
+          "url": "https://www.ncbi.nlm.nih.gov/BLAST/tutorial/Altschul-1.html"
+        },
+        {
+          "label": {
+            "en": "NCBI BLAST help and documentation",
+            "es": "Ayuda y documentación de BLAST del NCBI (en inglés)"
+          },
+          "url": "https://blast.ncbi.nlm.nih.gov/doc/blast-help/"
+        },
+        {
+          "label": {
+            "en": "MIT OpenCourseWare 7.91J: Foundations of Computational and Systems Biology",
+            "es": "MIT OpenCourseWare 7.91J: Foundations of Computational and Systems Biology (en inglés)"
+          },
+          "url": "https://ocw.mit.edu/courses/7-91j-foundations-of-computational-and-systems-biology-spring-2014/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What is the edit distance between GATTACA and GTTACCA?",
+            "es": "¿Cuál es la distancia de edición entre GATTACA y GTTACCA?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "es": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Delete the A after the first G and insert a C before the last A: GATTA-CA over G-TTACCA, two operations, as the example's table shows in its bottom-right cell. Comparing position by position without gaps finds 3 mismatches, which is not the minimum.",
+            "es": "Se borra la A después de la primera G y se inserta una C antes de la última A: GATTA-CA sobre G-TTACCA, dos operaciones, como muestra la celda inferior derecha de la tabla del ejemplo. Comparar posición por posición sin huecos da 3 discrepancias, que no es el mínimo."
+          }
+        },
+        {
+          "question": {
+            "en": "What single change to the Needleman-Wunsch recurrence turns it into Smith-Waterman local alignment (together with taking the maximum over the table)?",
+            "es": "¿Qué cambio en la recurrencia de Needleman-Wunsch la convierte en la alineación local de Smith-Waterman (junto con tomar el máximo de la tabla)?"
+          },
+          "options": {
+            "en": [
+              "Using a substitution matrix",
+              "Adding 0 as an option in the max",
+              "Making gaps free",
+              "Filling the table from the bottom-right corner"
+            ],
+            "es": [
+              "Usar una matriz de sustitución",
+              "Agregar 0 como opción en el máximo",
+              "Hacer gratis los huecos",
+              "Llenar la tabla desde la esquina inferior derecha"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The 0 lets an alignment start fresh anywhere instead of carrying a negative prefix, so the best-scoring shared region can begin and end anywhere. Substitution matrices are used by both algorithms, and free gaps would make every alignment meaningless.",
+            "es": "El 0 permite que una alineación empiece de nuevo en cualquier lugar en vez de arrastrar un prefijo negativo, así que la región compartida con mejor puntaje puede empezar y terminar en cualquier parte. Ambos algoritmos usan matrices de sustitución, y los huecos gratis harían que toda alineación careciera de sentido."
+          }
+        },
+        {
+          "question": {
+            "en": "In BLOSUM62, I-V scores +3 while W-G scores -2. What does that mean?",
+            "es": "En BLOSUM62, I-V vale +3 mientras que W-G vale -2. ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "Isoleucine and valine are chemically identical",
+              "In blocks of aligned related proteins, I and V replace each other more often than chance, and W and G less often",
+              "Positive scores mark mutations that cause disease",
+              "The scores are distances, so W and G are closer"
+            ],
+            "es": [
+              "La isoleucina y la valina son químicamente idénticas",
+              "En bloques de proteínas emparentadas alineadas, I y V se reemplazan más seguido que por azar, y W y G menos",
+              "Los puntajes positivos marcan mutaciones que causan enfermedades",
+              "Los puntajes son distancias, así que W y G están más cerca"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "BLOSUM scores are log-odds: log of (observed pair frequency in conserved blocks) / (frequency expected by chance), scaled to half-bits and rounded. I and V are similar hydrophobic amino acids and swap often without breaking proteins; W to G is rarely tolerated. Higher means more similar, not more distant.",
+            "es": "Los puntajes BLOSUM son log-odds: el logaritmo de (frecuencia observada del par en bloques conservados) / (frecuencia esperada por azar), escalado a medios bits y redondeado. I y V son aminoácidos hidrofóbicos parecidos y se intercambian seguido sin romper proteínas; W por G casi nunca se tolera. Más alto significa más parecido, no más lejano."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are affine gap penalties (open + extend x length) usually preferred over linear ones for biological sequences?",
+            "es": "¿Por qué suelen preferirse las penalizaciones de hueco afines (apertura + extensión x longitud) sobre las lineales en secuencias biológicas?"
+          },
+          "options": {
+            "en": [
+              "They make the algorithm faster than O(nm)",
+              "A single insertion or deletion event often spans several bases, so one long gap should cost less than many separate short ones",
+              "They forbid gaps longer than 3",
+              "They are required for local alignment"
+            ],
+            "es": [
+              "Hacen el algoritmo más rápido que O(nm)",
+              "Un solo evento de inserción o deleción suele abarcar varias bases, así que un hueco largo debe costar menos que muchos huecos cortos separados",
+              "Prohíben huecos de más de 3",
+              "Son obligatorios para la alineación local"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In the example the linear scheme scattered five gaps around two substitutions, while the affine scheme explained the read with one 5-base deletion. Affine gaps keep the O(nm) time but need three tables instead of one; they work for global and local alignment alike.",
+            "es": "En el ejemplo, el esquema lineal repartió cinco huecos alrededor de dos sustituciones, mientras que el afín explicó la lectura con una sola deleción de 5 bases. Los huecos afines mantienen el tiempo O(nm) pero necesitan tres tablas en lugar de una; sirven igual para alineación global y local."
+          }
+        },
+        {
+          "question": {
+            "en": "A BLAST search reports a hit with E-value 0.5. What is the best interpretation?",
+            "es": "Una búsqueda de BLAST reporta un resultado con valor E de 0.5. ¿Cuál es la mejor interpretación?"
+          },
+          "options": {
+            "en": [
+              "There is a 50% chance the hit is a true homolog",
+              "In a search of this size you would expect about half a hit this good by chance alone, so this hit is not convincing",
+              "The query and the hit are 50% identical",
+              "The hit is significant because E < 1"
+            ],
+            "es": [
+              "Hay un 50% de probabilidad de que el resultado sea un homólogo verdadero",
+              "En una búsqueda de este tamaño esperarías alrededor de medio resultado así de bueno solo por azar, así que no es convincente",
+              "La consulta y el resultado son 50% idénticos",
+              "El resultado es significativo porque E < 1"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The E-value is an expected number of chance hits with at least this score in the search space, not a probability that the hit is real. With E = 0.5 random sequences produce such hits routinely; people typically look for E-values far smaller (for example below 1e-5), and remember that E grows with database size.",
+            "es": "El valor E es un número esperado de resultados por azar con al menos ese puntaje en el espacio de búsqueda, no la probabilidad de que el resultado sea real. Con E = 0.5, secuencias aleatorias producen resultados así de forma rutinaria; normalmente se buscan valores E mucho menores (por ejemplo, por debajo de 1e-5), y hay que recordar que E crece con el tamaño de la base de datos."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does BLAST use short exact seeds instead of running Smith-Waterman against every database sequence?",
+            "es": "¿Por qué BLAST usa semillas exactas cortas en lugar de correr Smith-Waterman contra cada secuencia de la base de datos?"
+          },
+          "options": {
+            "en": [
+              "Smith-Waterman cannot align DNA",
+              "Seeds find every possible alignment, so they are more sensitive",
+              "Indexed seeds skip most of the database almost for free, while full dynamic programming costs m x n cells for every query; the price is missing some weak similarities",
+              "Seeds make E-values unnecessary"
+            ],
+            "es": [
+              "Smith-Waterman no puede alinear ADN",
+              "Las semillas encuentran todas las alineaciones posibles, así que son más sensibles",
+              "Las semillas indexadas se saltan casi gratis la mayor parte de la base de datos, mientras que la programación dinámica completa cuesta m x n celdas por consulta; el precio es perder algunas similitudes débiles",
+              "Las semillas hacen innecesarios los valores E"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "In the example, 18 seed hits on one diagonal led to a single extension, against 120,000 Smith-Waterman cells for a tiny database; real databases have billions of letters. Seeds are a heuristic: two related sequences with no exact shared word of length W are missed, which is why the word size and the scoring are tunable.",
+            "es": "En el ejemplo, 18 semillas en una diagonal llevaron a una sola extensión, frente a 120 000 celdas de Smith-Waterman para una base de datos diminuta; las bases reales tienen miles de millones de letras. Las semillas son una heurística: dos secuencias emparentadas que no comparten ninguna palabra exacta de longitud W se pierden, por eso el tamaño de palabra y el puntaje se pueden ajustar."
+          }
+        }
+      ]
+    },
+    "bio-genomes": {
+      "minutes": 125,
+      "prerequisites": [
+        "bio-alignment"
+      ],
+      "whyItMatters": {
+        "en": "No machine reads a chromosome from end to end. Sequencers break DNA into fragments and read short pieces, typically from about a hundred bases to tens of thousands depending on the technology, with errors, from random positions, many times over. Two computational problems follow, and both are graph and string problems you can solve with what you learned in Data Structures & Algorithms. Assembly rebuilds an unknown genome from its reads, like reconstructing a book from millions of overlapping shredded strips; it was central to the Human Genome Project and is still how new species are sequenced. The surprising insight, due to Pevzner and colleagues, is that turning k-mers into the edges of a de Bruijn graph converts assembly into finding an Eulerian path, a problem solvable in linear time, while the more obvious overlap formulation leads to Hamiltonian paths, which are NP-hard. Read mapping goes the other way: given a reference genome, place each new read where it came from, which is how clinical labs look for variants in a patient. Doing that for hundreds of millions of reads requires an index, and the Burrows-Wheeler transform with the FM-index, used inside tools such as Bowtie and BWA, finds matches in time proportional to the read length while storing the genome compactly.",
+        "es": "Ninguna máquina lee un cromosoma de punta a punta. Los secuenciadores rompen el ADN en fragmentos y leen trozos cortos, típicamente de unas cien bases a decenas de miles según la tecnología, con errores, desde posiciones aleatorias y muchas veces. De ahí salen dos problemas computacionales, y ambos son problemas de grafos y cadenas que puedes resolver con lo que aprendiste en Estructuras de datos y algoritmos. El ensamblaje reconstruye un genoma desconocido a partir de sus lecturas, como rearmar un libro con millones de tiras trituradas que se traslapan; fue central en el Proyecto Genoma Humano y sigue siendo la forma de secuenciar especies nuevas. La idea sorprendente, de Pevzner y sus colegas, es que convertir los k-meros en las aristas de un grafo de De Bruijn transforma el ensamblaje en encontrar un camino euleriano, que se resuelve en tiempo lineal, mientras que la formulación más obvia con traslapes lleva a caminos hamiltonianos, un problema NP-difícil. El mapeo de lecturas va en sentido contrario: dado un genoma de referencia, ubicar cada lectura nueva en el lugar de donde vino, que es como los laboratorios clínicos buscan variantes en un paciente. Hacerlo para cientos de millones de lecturas requiere un índice, y la transformada de Burrows-Wheeler con el índice FM, que usan herramientas como Bowtie y BWA, encuentra coincidencias en un tiempo proporcional a la longitud de la lectura mientras guarda el genoma de forma compacta."
+      },
+      "objectives": {
+        "en": [
+          "Simulate reads from a genome, compute depth and coverage, compare the uncovered fraction with the Lander-Waterman estimate e^(-c), and convert between Phred qualities and error rates.",
+          "Use the k-mer spectrum to separate sequencing errors (rare k-mers) from genuine k-mers, and explain the trade-off in choosing a threshold and k.",
+          "Build an overlap graph, assemble reads with greedy shortest common superstring, and explain why repeats longer than the reads make assembly ambiguous.",
+          "Build a de Bruijn graph from k-mers, find an Eulerian path with Hierholzer's algorithm, spell the genome, and explain why a larger k resolves repeats.",
+          "Build a suffix array and the BWT, invert the BWT by LF mapping, and implement FM-index backward search with rank checkpoints and a sampled suffix array to count and locate exact matches."
+        ],
+        "es": [
+          "Simular lecturas de un genoma, calcular profundidad y cobertura, comparar la fracción sin cubrir con la estimación de Lander-Waterman e^(-c), y convertir entre calidades Phred y tasas de error.",
+          "Usar el espectro de k-meros para separar errores de secuenciación (k-meros raros) de k-meros genuinos, y explicar el compromiso al elegir un umbral y el valor de k.",
+          "Construir un grafo de traslapes, ensamblar lecturas con la supercadena común más corta voraz, y explicar por qué las repeticiones más largas que las lecturas hacen ambiguo el ensamblaje.",
+          "Construir un grafo de De Bruijn a partir de k-meros, encontrar un camino euleriano con el algoritmo de Hierholzer, deletrear el genoma y explicar por qué un k mayor resuelve repeticiones.",
+          "Construir un arreglo de sufijos y la BWT, invertir la BWT con el mapeo LF, e implementar la búsqueda hacia atrás del índice FM con puntos de control de rango y un arreglo de sufijos muestreado para contar y ubicar coincidencias exactas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Graphs, adjacency lists, degrees and Eulerian paths from Data Structures & Algorithms (graph-algorithms)",
+          "Sorting, binary search and string matching (KMP or Z-algorithm) from string-algorithms",
+          "k-mers and reverse complements from DNA as Data; exponentials and expected values"
+        ],
+        "es": [
+          "Grafos, listas de adyacencia, grados y caminos eulerianos de Estructuras de datos y algoritmos (graph-algorithms)",
+          "Ordenamiento, búsqueda binaria y búsqueda de cadenas (KMP o algoritmo Z) de string-algorithms",
+          "k-meros y complementos inversos de El ADN como datos; exponenciales y valores esperados"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Coverage c = N L / G is the average number of reads covering a base; with random reads the uncovered fraction is about e^(-c), so assemblies need tens of times coverage, and errors (Phred Q30 = 1 error in 1000) are filtered by k-mer counts.",
+          "In an overlap graph reads are nodes and assembly is a Hamiltonian-path problem (NP-hard); greedy superstring merging works on easy data but collapses or fragments repeats longer than the reads.",
+          "In a de Bruijn graph (k-1)-mers are nodes and k-mers are edges, so the genome is an Eulerian path, found in linear time; repeats still allow several valid paths, and larger k (or longer reads, paired reads) resolves them.",
+          "The suffix array lists suffixes in sorted order, so all occurrences of a pattern form one block found by binary search; the BWT is the character before each sorted suffix, is reversible by LF mapping and compresses repetitive DNA into runs.",
+          "The FM-index answers 'where does this read occur?' with backward search: one rank lookup per read character, independent of genome length, plus a sampled suffix array to recover positions."
+        ],
+        "es": [
+          "La cobertura c = N L / G es el número promedio de lecturas que cubren una base; con lecturas aleatorias la fracción sin cubrir es de alrededor de e^(-c), así que los ensamblajes necesitan decenas de veces de cobertura, y los errores (Phred Q30 = 1 error en 1000) se filtran con conteos de k-meros.",
+          "En un grafo de traslapes las lecturas son nodos y el ensamblaje es un problema de camino hamiltoniano (NP-difícil); la fusión voraz de supercadenas funciona con datos fáciles pero colapsa o fragmenta las repeticiones más largas que las lecturas.",
+          "En un grafo de De Bruijn los (k-1)-meros son nodos y los k-meros son aristas, así que el genoma es un camino euleriano, que se encuentra en tiempo lineal; las repeticiones todavía permiten varios caminos válidos, y un k mayor (o lecturas más largas, lecturas pareadas) las resuelve.",
+          "El arreglo de sufijos lista los sufijos en orden, así que todas las apariciones de un patrón forman un bloque que se encuentra con búsqueda binaria; la BWT es el carácter anterior a cada sufijo ordenado, se invierte con el mapeo LF y comprime el ADN repetitivo en rachas.",
+          "El índice FM responde '¿dónde aparece esta lectura?' con búsqueda hacia atrás: una consulta de rango por carácter de la lectura, independiente de la longitud del genoma, más un arreglo de sufijos muestreado para recuperar posiciones."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Deduplicating k-mers when repeats matter: in a de Bruijn graph a k-mer occurring twice in the genome is two edges, and collapsing it into one makes the Eulerian path impossible or wrong.",
+          "Starting an Eulerian path at an arbitrary node: a path (not a cycle) must start at the node whose out-degree exceeds its in-degree by one, or it gets stuck before using every edge.",
+          "Forgetting the '$' terminator (smaller than every letter) when building a suffix array or BWT, which makes the transform impossible to invert and the backward search ill-defined.",
+          "Expecting exact matching to find reads with errors or variants: one mismatch gives zero FM-index hits, so real mappers split reads into seeds (pigeonhole principle) and verify candidates with alignment."
+        ],
+        "es": [
+          "Eliminar k-meros duplicados cuando las repeticiones importan: en un grafo de De Bruijn un k-mero que aparece dos veces en el genoma son dos aristas, y colapsarlo en una hace que el camino euleriano sea imposible o incorrecto.",
+          "Empezar un camino euleriano en un nodo cualquiera: un camino (no un ciclo) debe empezar en el nodo cuyo grado de salida supera en uno a su grado de entrada, o se atora antes de usar todas las aristas.",
+          "Olvidar el terminador '$' (menor que cualquier letra) al construir un arreglo de sufijos o la BWT, lo que impide invertir la transformada y deja mal definida la búsqueda hacia atrás.",
+          "Esperar que la búsqueda exacta encuentre lecturas con errores o variantes: una sola discrepancia da cero resultados en el índice FM, así que los mapeadores reales dividen las lecturas en semillas (principio del palomar) y verifican los candidatos con alineación."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the coverage example, measure the uncovered fraction only in the middle 2,000 bases and check that it now follows e^(-c) more closely; explain the end effect.",
+          "Core: add 1% errors to the de Bruijn example's reads, drop k-mers seen fewer than 3 times, and test for which coverages the assembly still equals the genome.",
+          "Core: implement inverse BWT for a string of 10,000 random bases and confirm that it round-trips; then count how many runs the BWT has compared with the text.",
+          "Stretch: extend the FM-index to approximate matching with one mismatch by backtracking over the four possible letters at each step, and compare its results with naive Hamming-distance scanning."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de cobertura, mide la fracción sin cubrir solo en las 2000 bases centrales y comprueba que ahora sigue más de cerca a e^(-c); explica el efecto de los extremos.",
+          "Núcleo: agrega 1% de errores a las lecturas del ejemplo de De Bruijn, descarta los k-meros vistos menos de 3 veces y prueba con qué coberturas el ensamblaje sigue siendo igual al genoma.",
+          "Núcleo: implementa la BWT inversa para una cadena de 10 000 bases aleatorias y confirma que regresa al original; luego cuenta cuántas rachas tiene la BWT comparada con el texto.",
+          "Reto: extiende el índice FM a búsqueda aproximada con una discrepancia retrocediendo sobre las cuatro letras posibles en cada paso, y compara sus resultados con un barrido ingenuo por distancia de Hamming."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A 3,000-base genome is sequenced with 180 reads of 50 bases. What is the coverage, and what fraction of the genome do you expect to be left uncovered?",
+          "Why is assembling with an overlap graph harder, in principle, than assembling with a de Bruijn graph, even though both use the same reads?",
+          "The k=3 de Bruijn graph of TAATGCCATGGGATGTT allows two different genome strings. Where does the ambiguity come from, and why does k=5 remove it?",
+          "Explain the LF mapping in your own words, and why backward search needs only len(pattern) steps no matter how long the genome is."
+        ],
+        "es": [
+          "Un genoma de 3000 bases se secuencia con 180 lecturas de 50 bases. ¿Cuál es la cobertura y qué fracción del genoma esperas que quede sin cubrir?",
+          "¿Por qué ensamblar con un grafo de traslapes es, en principio, más difícil que ensamblar con un grafo de De Bruijn, aunque ambos usen las mismas lecturas?",
+          "El grafo de De Bruijn con k=3 de TAATGCCATGGGATGTT admite dos cadenas de genoma distintas. ¿De dónde viene la ambigüedad y por qué k=5 la elimina?",
+          "Explica con tus palabras el mapeo LF, y por qué la búsqueda hacia atrás necesita solo len(pattern) pasos sin importar qué tan largo sea el genoma."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Sequencing Reads, Errors and Coverage",
+            "es": "Lecturas de secuenciación, errores y cobertura"
+          },
+          "definition": {
+            "en": "A read is a short sequenced fragment of the genome. Coverage (depth) is the average number of reads covering each base, c = N L / G for N reads of length L on a genome of length G; with random reads about e^(-c) of the genome stays uncovered (Lander-Waterman). Phred quality Q = -10 log10(error probability), so Q30 means 1 error in 1000.",
+            "es": "Una lectura es un fragmento corto secuenciado del genoma. La cobertura (profundidad) es el número promedio de lecturas que cubren cada base, c = N L / G para N lecturas de longitud L en un genoma de longitud G; con lecturas aleatorias queda sin cubrir alrededor de e^(-c) del genoma (Lander-Waterman). La calidad Phred es Q = -10 log10(probabilidad de error), así que Q30 significa 1 error en 1000."
+          }
+        },
+        {
+          "term": {
+            "en": "Overlap Graphs and the Assembly Problem",
+            "es": "Grafos de traslape y el problema del ensamblaje"
+          },
+          "definition": {
+            "en": "Genome assembly reconstructs a genome from its reads. In an overlap graph each read is a node and an edge a -> b means a suffix of a equals a prefix of b; the genome corresponds to a path visiting every node once (Hamiltonian, NP-hard in general). Greedy shortest common superstring merges the most-overlapping reads first, and repeats longer than reads make the answer ambiguous.",
+            "es": "El ensamblaje de genomas reconstruye un genoma a partir de sus lecturas. En un grafo de traslapes cada lectura es un nodo y una arista a -> b significa que un sufijo de a es igual a un prefijo de b; el genoma corresponde a un camino que visita cada nodo una vez (hamiltoniano, NP-difícil en general). La supercadena común más corta voraz fusiona primero las lecturas que más se traslapan, y las repeticiones más largas que las lecturas hacen ambigua la respuesta."
+          }
+        },
+        {
+          "term": {
+            "en": "De Bruijn Graphs and Eulerian Paths",
+            "es": "Grafos de De Bruijn y caminos eulerianos"
+          },
+          "definition": {
+            "en": "A de Bruijn graph of a set of k-mers has the (k-1)-mers as nodes and one edge prefix -> suffix per k-mer. A genome is spelled by a path that uses every edge exactly once, an Eulerian path, which exists when in- and out-degrees balance (except at the start and end) and is found in linear time by Hierholzer's algorithm.",
+            "es": "Un grafo de De Bruijn de un conjunto de k-meros tiene como nodos los (k-1)-meros y una arista prefijo -> sufijo por cada k-mero. Un genoma se deletrea con un camino que usa cada arista exactamente una vez, un camino euleriano, que existe cuando los grados de entrada y salida están balanceados (salvo en el inicio y el final) y se encuentra en tiempo lineal con el algoritmo de Hierholzer."
+          }
+        },
+        {
+          "term": {
+            "en": "Suffix Arrays and the Burrows–Wheeler Transform",
+            "es": "Arreglos de sufijos y la transformada de Burrows–Wheeler"
+          },
+          "definition": {
+            "en": "The suffix array of text$ lists the starting positions of its suffixes in lexicographic order; all occurrences of a pattern are a contiguous block found by binary search. The Burrows-Wheeler transform is the last column of the sorted rotations, the character preceding each sorted suffix; it is invertible and groups repeated contexts into runs that compress well.",
+            "es": "El arreglo de sufijos de texto$ lista las posiciones de inicio de sus sufijos en orden lexicográfico; todas las apariciones de un patrón forman un bloque contiguo que se encuentra con búsqueda binaria. La transformada de Burrows-Wheeler es la última columna de las rotaciones ordenadas, el carácter anterior a cada sufijo ordenado; es invertible y agrupa contextos repetidos en rachas que se comprimen bien."
+          }
+        },
+        {
+          "term": {
+            "en": "Read Mapping with the FM-Index",
+            "es": "Mapeo de lecturas con el índice FM"
+          },
+          "definition": {
+            "en": "Read mapping finds where each read occurs in a reference genome. The FM-index stores the BWT, the first-column offsets and rank checkpoints; backward search processes the read from its last character, updating a range of rows with rank queries, so counting matches takes O(len(read)) steps. A sampled suffix array converts rows into genome positions.",
+            "es": "El mapeo de lecturas encuentra dónde aparece cada lectura en un genoma de referencia. El índice FM guarda la BWT, los desplazamientos de la primera columna y puntos de control de rango; la búsqueda hacia atrás procesa la lectura desde su último carácter, actualizando un rango de filas con consultas de rango, así que contar coincidencias toma O(len(lectura)) pasos. Un arreglo de sufijos muestreado convierte las filas en posiciones del genoma."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Ben Langmead: teaching materials (Algorithms for DNA Sequencing lectures, slides and notebooks)",
+            "es": "Ben Langmead: materiales de enseñanza (clases, diapositivas y cuadernos de Algorithms for DNA Sequencing) (en inglés)"
+          },
+          "url": "https://www.langmead-lab.org/teaching.html"
+        },
+        {
+          "label": {
+            "en": "Coursera: Algorithms for DNA Sequencing (Johns Hopkins University, Ben Langmead and Jacob Pritt)",
+            "es": "Coursera: Algorithms for DNA Sequencing (Universidad Johns Hopkins, Ben Langmead y Jacob Pritt) (en inglés)"
+          },
+          "url": "https://www.coursera.org/learn/dna-sequencing"
+        },
+        {
+          "label": {
+            "en": "Rosalind: Bioinformatics Textbook Track problems on assembly and BWT (for example BA3D to BA3J and BA9)",
+            "es": "Rosalind: problemas del Bioinformatics Textbook Track sobre ensamblaje y BWT (por ejemplo BA3D a BA3J y BA9) (en inglés)"
+          },
+          "url": "https://rosalind.info/problems/list-view/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "You sequence a 3 Mb bacterial genome to 8x coverage with random reads. Roughly what fraction of bases does Lander-Waterman predict will be uncovered?",
+            "es": "Secuencias un genoma bacteriano de 3 Mb con cobertura de 8x y lecturas aleatorias. ¿Qué fracción de bases predice aproximadamente Lander-Waterman que quedará sin cubrir?"
+          },
+          "options": {
+            "en": [
+              "About 12.5%",
+              "About 0.03%",
+              "Exactly 0",
+              "About 8%"
+            ],
+            "es": [
+              "Alrededor de 12.5%",
+              "Alrededor de 0.03%",
+              "Exactamente 0",
+              "Alrededor de 8%"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The uncovered fraction is about e^(-c) = e^(-8), roughly 0.0003, which is still about 1,000 bases of a 3 Mb genome, enough to leave gaps. 1/8 confuses coverage with a fraction. Real data also has biases and end effects, so labs aim well above the minimum.",
+            "es": "La fracción sin cubrir es de alrededor de e^(-c) = e^(-8), unos 0.0003, que siguen siendo cerca de 1000 bases de un genoma de 3 Mb, suficientes para dejar huecos. 1/8 confunde la cobertura con una fracción. Los datos reales además tienen sesgos y efectos de los extremos, así que los laboratorios apuntan muy por encima del mínimo."
+          }
+        },
+        {
+          "question": {
+            "en": "In a de Bruijn graph built from the k-mers of a genome, what are the nodes and the edges?",
+            "es": "En un grafo de De Bruijn construido con los k-meros de un genoma, ¿qué son los nodos y las aristas?"
+          },
+          "options": {
+            "en": [
+              "Nodes are reads, edges are overlaps",
+              "Nodes are (k-1)-mers, and each k-mer is an edge from its prefix to its suffix",
+              "Nodes are k-mers, edges join k-mers that share k-1 letters",
+              "Nodes are bases, edges are base pairs"
+            ],
+            "es": [
+              "Los nodos son lecturas y las aristas son traslapes",
+              "Los nodos son (k-1)-meros, y cada k-mero es una arista de su prefijo a su sufijo",
+              "Los nodos son k-meros y las aristas unen k-meros que comparten k-1 letras",
+              "Los nodos son bases y las aristas son pares de bases"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Putting k-mers on edges makes the genome a walk using every edge once (Eulerian), solvable in linear time. Option 1 is the overlap graph, and option 3 puts k-mers on nodes, which turns the problem back into a Hamiltonian path.",
+            "es": "Poner los k-meros en las aristas hace que el genoma sea un recorrido que usa cada arista una vez (euleriano), que se resuelve en tiempo lineal. La opción 1 es el grafo de traslapes, y la opción 3 pone los k-meros en los nodos, lo que vuelve a convertir el problema en un camino hamiltoniano."
+          }
+        },
+        {
+          "question": {
+            "en": "Where must Hierholzer's algorithm start to find an Eulerian path (not a cycle)?",
+            "es": "¿Dónde debe empezar el algoritmo de Hierholzer para encontrar un camino euleriano (no un ciclo)?"
+          },
+          "options": {
+            "en": [
+              "At the lexicographically smallest node",
+              "At the node whose out-degree is one more than its in-degree",
+              "At the node with the most edges",
+              "Anywhere; the result is the same"
+            ],
+            "es": [
+              "En el nodo lexicográficamente menor",
+              "En el nodo cuyo grado de salida es uno más que su grado de entrada",
+              "En el nodo con más aristas",
+              "En cualquier lugar; el resultado es el mismo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A path enters and leaves every middle node equally often, so only the start has one extra outgoing edge and only the end one extra incoming edge. In the example that is TA (in 0, out 1) and TT (in 1, out 0). Starting elsewhere leaves edges unused.",
+            "es": "Un camino entra y sale de cada nodo intermedio el mismo número de veces, así que solo el inicio tiene una arista de salida de más y solo el final una de entrada de más. En el ejemplo son TA (entrada 0, salida 1) y TT (entrada 1, salida 0). Empezar en otro lado deja aristas sin usar."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the BWT of 'GATTACAGATTACA$' as computed in the example, and what is special about it?",
+            "es": "¿Cuál es la BWT de 'GATTACAGATTACA$' calculada en el ejemplo, y qué tiene de especial?"
+          },
+          "options": {
+            "en": [
+              "$ACAATTAGACATTG, it is the text reversed",
+              "ACTTCGGAAA$TTAA, the same letters regrouped by their right context, so it tends to form runs and can be inverted",
+              "AAAAACCGGTTTT$, the sorted text",
+              "ACTTCGGAAA$TTAA, which cannot be inverted"
+            ],
+            "es": [
+              "$ACAATTAGACATTG, es el texto invertido",
+              "ACTTCGGAAA$TTAA, las mismas letras reagrupadas según su contexto a la derecha, así que tiende a formar rachas y se puede invertir",
+              "AAAAACCGGTTTT$, el texto ordenado",
+              "ACTTCGGAAA$TTAA, que no se puede invertir"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The BWT is a permutation of the text: the character preceding each sorted suffix. Characters followed by similar contexts end up next to each other (AAA, TT), which is why repetitive DNA compresses well, and the LF mapping inverts it exactly, as the example checks.",
+            "es": "La BWT es una permutación del texto: el carácter anterior a cada sufijo ordenado. Los caracteres seguidos por contextos parecidos quedan juntos (AAA, TT), y por eso el ADN repetitivo se comprime bien, y el mapeo LF la invierte exactamente, como comprueba el ejemplo."
+          }
+        },
+        {
+          "question": {
+            "en": "How many rank-update steps does FM-index backward search need to count the occurrences of a 30-base read in a 3-billion-base genome?",
+            "es": "¿Cuántos pasos de actualización con rangos necesita la búsqueda hacia atrás del índice FM para contar las apariciones de una lectura de 30 bases en un genoma de 3 mil millones de bases?"
+          },
+          "options": {
+            "en": [
+              "About 3 billion",
+              "About 30 (one per read character), or fewer if the range empties early",
+              "About log2(3 billion), roughly 32, regardless of the read",
+              "30 times 3 billion"
+            ],
+            "es": [
+              "Unos 3 mil millones",
+              "Unos 30 (uno por carácter de la lectura), o menos si el rango se vacía antes",
+              "Alrededor de log2(3 mil millones), unos 32, sin importar la lectura",
+              "30 por 3 mil millones"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each step processes one read character from right to left and updates the row range with two rank queries, which checkpoints make constant-time on average. The example shows 30 steps for matching reads and 15 for a read whose range became empty. Binary search on a suffix array needs about log2(n) comparisons of whole strings.",
+            "es": "Cada paso procesa un carácter de la lectura de derecha a izquierda y actualiza el rango de filas con dos consultas de rango, que los puntos de control vuelven de tiempo constante en promedio. El ejemplo muestra 30 pasos para lecturas que coinciden y 15 para una lectura cuyo rango quedó vacío. La búsqueda binaria en un arreglo de sufijos necesita unas log2(n) comparaciones de cadenas completas."
+          }
+        },
+        {
+          "question": {
+            "en": "In a k-mer spectrum from 20x data with 1% errors, most k-mers seen exactly once are...",
+            "es": "En un espectro de k-meros de datos con 20x y 1% de errores, la mayoría de los k-meros vistos exactamente una vez son..."
+          },
+          "options": {
+            "en": [
+              "Rare but genuine parts of the genome",
+              "Created by sequencing errors, since a genuine k-mer is expected to appear many times",
+              "Repeats",
+              "The most reliable k-mers"
+            ],
+            "es": [
+              "Partes raras pero genuinas del genoma",
+              "Creados por errores de secuenciación, ya que se espera que un k-mero genuino aparezca muchas veces",
+              "Repeticiones",
+              "Los k-meros más confiables"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "One error creates up to k wrong k-mers, each seen once, while genuine k-mers appear near the k-mer coverage (about 14 here). In the example 5,771 k-mers were seen once and only 4 of them were real; keeping k-mers seen at least 3 times kept only real ones. Repeats appear more often, not less.",
+            "es": "Un error crea hasta k k-meros equivocados, cada uno visto una vez, mientras que los k-meros genuinos aparecen cerca de la cobertura de k-meros (unas 14 aquí). En el ejemplo, 5771 k-meros se vieron una vez y solo 4 de ellos eran reales; conservar los k-meros vistos al menos 3 veces dejó solo reales. Las repeticiones aparecen más seguido, no menos."
+          }
+        }
+      ]
+    },
+    "bio-evolution": {
+      "minutes": 125,
+      "prerequisites": [
+        "bio-genomes",
+        "st-probability"
+      ],
+      "whyItMatters": {
+        "en": "Nothing in biology makes sense except in the light of evolution, and sequences are the most detailed record of evolution we have. Comparing the same gene across species lets you reconstruct who is related to whom, date when lineages split, track how a virus spreads through a population during an outbreak, and spot the parts of a genome that natural selection has kept unchanged because they matter. Turning sequences into trees is an algorithmic problem with real pitfalls: observed differences undercount real mutations, simple clustering assumes every lineage evolves at the same speed, and the number of possible trees grows faster than exponentially, so even scoring every tree is impossible beyond a few dozen species. Statistics is the other half of modern bioinformatics. Hidden Markov models, the same Viterbi and forward algorithms you may know from speech or language processing, label genomes into regions such as genes or CpG islands. At population scale, sequencing thousands of people raises new questions: how to call a genotype from noisy reads, how to find variants linked to disease without drowning in false positives, and how to protect people when a genome is one of the most identifying pieces of data there is.",
+        "es": "Nada en biología tiene sentido si no es a la luz de la evolución, y las secuencias son el registro más detallado de la evolución que tenemos. Comparar el mismo gen entre especies permite reconstruir quién está emparentado con quién, fechar cuándo se separaron los linajes, seguir cómo se propaga un virus en una población durante un brote y detectar las partes del genoma que la selección natural ha mantenido sin cambios porque importan. Convertir secuencias en árboles es un problema algorítmico con trampas reales: las diferencias observadas subestiman las mutaciones reales, el agrupamiento simple supone que todos los linajes evolucionan a la misma velocidad, y el número de árboles posibles crece más rápido que exponencialmente, así que ni siquiera puntuar todos los árboles es posible más allá de unas cuantas decenas de especies. La estadística es la otra mitad de la bioinformática moderna. Los modelos ocultos de Markov, los mismos algoritmos de Viterbi y forward que quizá conoces del habla o del procesamiento del lenguaje, etiquetan genomas en regiones como genes o islas CpG. A escala poblacional, secuenciar a miles de personas abre preguntas nuevas: cómo determinar un genotipo a partir de lecturas ruidosas, cómo encontrar variantes ligadas a enfermedades sin ahogarse en falsos positivos y cómo proteger a las personas cuando un genoma es uno de los datos más identificadores que existen."
+      },
+      "objectives": {
+        "en": [
+          "Simulate substitutions along a tree, compute p-distances and Jukes-Cantor distances, and explain saturation and why the correction grows without bound as p approaches 0.75.",
+          "Build trees from a distance matrix with UPGMA and neighbour joining, explain the molecular-clock assumption behind UPGMA, and check the four-point condition.",
+          "Score a tree with Fitch's small parsimony algorithm, identify parsimony-informative sites, and compare topologies, knowing how fast tree space grows.",
+          "Define a hidden Markov model with start, transition and emission probabilities, decode the most likely state path with Viterbi in log space, and compute the sequence likelihood with the forward algorithm.",
+          "Explain genotype likelihoods, Hardy-Weinberg proportions, case-control association tests with multiple-testing correction, and the privacy risks and ethical safeguards of genomic data, accurately and without overstatement."
+        ],
+        "es": [
+          "Simular sustituciones a lo largo de un árbol, calcular distancias p y de Jukes-Cantor, y explicar la saturación y por qué la corrección crece sin límite cuando p se acerca a 0.75.",
+          "Construir árboles a partir de una matriz de distancias con UPGMA y neighbour joining, explicar el supuesto de reloj molecular detrás de UPGMA y comprobar la condición de los cuatro puntos.",
+          "Puntuar un árbol con el algoritmo de parsimonia pequeña de Fitch, identificar sitios informativos para la parsimonia y comparar topologías, sabiendo qué tan rápido crece el espacio de árboles.",
+          "Definir un modelo oculto de Markov con probabilidades iniciales, de transición y de emisión, decodificar el camino de estados más probable con Viterbi en espacio logarítmico y calcular la verosimilitud de la secuencia con el algoritmo forward.",
+          "Explicar las verosimilitudes de genotipos, las proporciones de Hardy-Weinberg, las pruebas de asociación de casos y controles con corrección por pruebas múltiples, y los riesgos de privacidad y las salvaguardas éticas de los datos genómicos, con precisión y sin exagerar."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Probability, independence, the Poisson and binomial distributions and chi-square tests from Statistics (st-probability)",
+          "Trees, recursion and dynamic programming from Data Structures & Algorithms; Viterbi ideas from NLP help",
+          "Alignment and sequencing reads from the previous modules"
+        ],
+        "es": [
+          "Probabilidad, independencia, las distribuciones de Poisson y binomial y pruebas chi cuadrada de Estadística (st-probability)",
+          "Árboles, recursión y programación dinámica de Estructuras de datos y algoritmos; ayudan las ideas de Viterbi de NLP",
+          "Alineación y lecturas de secuenciación de los módulos anteriores"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Observed differences (p) undercount substitutions because sites change more than once; the Jukes-Cantor distance d = -3/4 ln(1 - 4p/3) corrects this on average but becomes noisy and infinite as p nears 0.75.",
+          "UPGMA builds a rooted tree assuming a molecular clock and fails when lineages evolve at different rates; neighbour joining corrects for each taxon's total divergence and recovers the true tree exactly from additive distances.",
+          "Parsimony prefers the tree needing the fewest mutations; Fitch's algorithm scores one tree in linear time, but the number of unrooted trees, 3 x 5 x ... x (2n - 5), makes exhaustive search impossible for more than a handful of species.",
+          "An HMM explains an observed sequence by hidden states; Viterbi finds the single best state path and the forward algorithm sums over all paths, both by dynamic programming in O(n k^2) with log probabilities to avoid underflow.",
+          "Population genomics is statistics with consequences: genotype calls carry uncertainty, association tests need strict multiple-testing thresholds (about 5e-8 genome-wide), associations are not causation, and a few dozen SNPs can identify a person, so consent and privacy protection are essential."
+        ],
+        "es": [
+          "Las diferencias observadas (p) subestiman las sustituciones porque los sitios cambian más de una vez; la distancia de Jukes-Cantor d = -3/4 ln(1 - 4p/3) lo corrige en promedio, pero se vuelve ruidosa e infinita cuando p se acerca a 0.75.",
+          "UPGMA construye un árbol con raíz suponiendo un reloj molecular y falla cuando los linajes evolucionan a ritmos distintos; neighbour joining corrige por la divergencia total de cada taxón y recupera exactamente el árbol verdadero a partir de distancias aditivas.",
+          "La parsimonia prefiere el árbol que necesita menos mutaciones; el algoritmo de Fitch puntúa un árbol en tiempo lineal, pero el número de árboles sin raíz, 3 x 5 x ... x (2n - 5), hace imposible la búsqueda exhaustiva con más de un puñado de especies.",
+          "Un HMM explica una secuencia observada mediante estados ocultos; Viterbi encuentra el mejor camino de estados y el algoritmo forward suma sobre todos los caminos, ambos con programación dinámica en O(n k^2) y probabilidades logarítmicas para evitar el desbordamiento por abajo.",
+          "La genómica de poblaciones es estadística con consecuencias: las determinaciones de genotipo tienen incertidumbre, las pruebas de asociación necesitan umbrales estrictos por pruebas múltiples (alrededor de 5e-8 en todo el genoma), una asociación no es causalidad, y unas cuantas decenas de SNP pueden identificar a una persona, así que el consentimiento y la protección de la privacidad son esenciales."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using raw p-distances for divergent sequences: they saturate below 0.75 and compress long branches, so distant taxa look closer than they are.",
+          "Reading a UPGMA tree as true evolutionary history when rates differ between lineages: in the example it joins A with C although A's sister is B.",
+          "Multiplying many small probabilities in Viterbi or forward: the product underflows to 0.0 after a few hundred positions; work with log probabilities and log-sum-exp.",
+          "Treating a GWAS hit as a cause or a diagnosis: associated variants usually have small effects, are often just correlated with the causal one, and results from one ancestry group may not transfer to others."
+        ],
+        "es": [
+          "Usar distancias p crudas con secuencias divergentes: se saturan por debajo de 0.75 y comprimen las ramas largas, así que los taxones lejanos parecen más cercanos de lo que son.",
+          "Leer un árbol UPGMA como la historia evolutiva real cuando los ritmos difieren entre linajes: en el ejemplo une A con C aunque la hermana de A es B.",
+          "Multiplicar muchas probabilidades pequeñas en Viterbi o forward: el producto se desborda por abajo a 0.0 tras unos cientos de posiciones; trabaja con probabilidades logarítmicas y log-sum-exp.",
+          "Tratar un resultado de GWAS como una causa o un diagnóstico: las variantes asociadas suelen tener efectos pequeños, muchas veces solo están correlacionadas con la causal, y los resultados de un grupo de ascendencia pueden no aplicarse a otros."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the distance example, add the Kimura two-parameter idea by simulating transitions (A<->G, C<->T) twice as often as transversions, and see how much Jukes-Cantor underestimates.",
+          "Core: bootstrap the main pipeline: resample the 1,500 alignment columns with replacement 50 times (seeded), rebuild the NJ tree each time and report how often each split appears.",
+          "Core: add posterior decoding to the HMM example with a backward pass, and compare the positions where posterior decoding and Viterbi disagree.",
+          "Stretch: implement Sankoff's weighted parsimony with a cost matrix where transitions cost 1 and transversions 2, and compare the best tree with Fitch's result on simulated data."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de distancias, agrega la idea de Kimura de dos parámetros simulando transiciones (A<->G, C<->T) el doble de seguido que las transversiones, y observa cuánto subestima Jukes-Cantor.",
+          "Núcleo: aplica bootstrap al flujo principal: remuestrea con reemplazo las 1500 columnas de la alineación 50 veces (con semilla), reconstruye el árbol NJ cada vez y reporta con qué frecuencia aparece cada partición.",
+          "Núcleo: agrega la decodificación posterior al ejemplo del HMM con un paso backward, y compara las posiciones donde la decodificación posterior y Viterbi no coinciden.",
+          "Reto: implementa la parsimonia ponderada de Sankoff con una matriz de costos donde las transiciones cuestan 1 y las transversiones 2, y compara el mejor árbol con el resultado de Fitch en datos simulados."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Two sequences differ at 37% of aligned sites. Why is the true number of substitutions per site larger than 0.37, and roughly what does Jukes-Cantor estimate?",
+          "Why does UPGMA put A and C together in the example's matrix, and which quantity lets neighbour joining avoid that mistake?",
+          "What is the difference between the Viterbi path probability and the forward probability of a sequence, and why is the forward value always at least as large?",
+          "A study finds a SNP with p = 0.03 associated with a disease after testing 500,000 SNPs. How should you interpret it, and what privacy questions should the study have addressed?"
+        ],
+        "es": [
+          "Dos secuencias difieren en el 37% de los sitios alineados. ¿Por qué el número real de sustituciones por sitio es mayor que 0.37, y cuánto estima aproximadamente Jukes-Cantor?",
+          "¿Por qué UPGMA junta a A y C con la matriz del ejemplo, y qué cantidad permite que neighbour joining evite ese error?",
+          "¿Cuál es la diferencia entre la probabilidad del camino de Viterbi y la probabilidad forward de una secuencia, y por qué el valor forward siempre es al menos igual de grande?",
+          "Un estudio encuentra un SNP con p = 0.03 asociado a una enfermedad después de probar 500 000 SNP. ¿Cómo debes interpretarlo y qué preguntas de privacidad debió atender el estudio?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Evolutionary Distance and Distance Matrices",
+            "es": "Distancia evolutiva y matrices de distancias"
+          },
+          "definition": {
+            "en": "The p-distance is the fraction of aligned sites that differ. Because sites can change several times or revert, p underestimates the number of substitutions per site; under the Jukes-Cantor model (all changes equally likely) the corrected distance is d = -3/4 ln(1 - 4p/3). A distance matrix holds these values for every pair of sequences.",
+            "es": "La distancia p es la fracción de sitios alineados que difieren. Como un sitio puede cambiar varias veces o revertirse, p subestima el número de sustituciones por sitio; con el modelo de Jukes-Cantor (todos los cambios igual de probables) la distancia corregida es d = -3/4 ln(1 - 4p/3). Una matriz de distancias guarda estos valores para cada par de secuencias."
+          }
+        },
+        {
+          "term": {
+            "en": "Building Trees: UPGMA and Neighbour Joining",
+            "es": "Construcción de árboles: UPGMA y neighbour joining"
+          },
+          "definition": {
+            "en": "UPGMA repeatedly merges the two closest clusters and averages distances weighted by cluster size, producing a rooted, ultrametric tree that is correct only under a molecular clock. Neighbour joining picks the pair minimising Q(i, j) = (n - 2) d(i, j) - R_i - R_j, which corrects for each taxon's total divergence, and it reconstructs the true unrooted tree whenever distances are additive.",
+            "es": "UPGMA fusiona una y otra vez los dos grupos más cercanos y promedia las distancias ponderando por el tamaño del grupo, lo que produce un árbol con raíz y ultramétrico que solo es correcto bajo un reloj molecular. Neighbour joining elige el par que minimiza Q(i, j) = (n - 2) d(i, j) - R_i - R_j, lo que corrige por la divergencia total de cada taxón, y reconstruye el árbol verdadero sin raíz siempre que las distancias sean aditivas."
+          }
+        },
+        {
+          "term": {
+            "en": "Parsimony and Character-Based Trees",
+            "es": "Parsimonia y árboles basados en caracteres"
+          },
+          "definition": {
+            "en": "Maximum parsimony chooses the tree that explains aligned characters with the fewest changes. Fitch's algorithm computes the minimum changes for one site on a fixed tree: at each internal node take the intersection of the children's state sets if non-empty, otherwise their union and add one change. Only sites with at least two states each present twice are parsimony-informative.",
+            "es": "La máxima parsimonia elige el árbol que explica los caracteres alineados con el menor número de cambios. El algoritmo de Fitch calcula el mínimo de cambios de un sitio en un árbol fijo: en cada nodo interno toma la intersección de los conjuntos de estados de los hijos si no es vacía, y si no su unión, sumando un cambio. Solo los sitios con al menos dos estados presentes dos veces cada uno son informativos para la parsimonia."
+          }
+        },
+        {
+          "term": {
+            "en": "Hidden Markov Models for Biology",
+            "es": "Modelos ocultos de Markov en biología"
+          },
+          "definition": {
+            "en": "A hidden Markov model generates a sequence by moving between hidden states (for example island and background) with transition probabilities and emitting a symbol from each state with emission probabilities. The Viterbi algorithm finds the most probable state path and the forward algorithm the total probability of the sequence, both by dynamic programming over positions and states.",
+            "es": "Un modelo oculto de Markov genera una secuencia moviéndose entre estados ocultos (por ejemplo, isla y fondo) con probabilidades de transición y emitiendo un símbolo desde cada estado con probabilidades de emisión. El algoritmo de Viterbi encuentra el camino de estados más probable y el algoritmo forward la probabilidad total de la secuencia, ambos con programación dinámica sobre posiciones y estados."
+          }
+        },
+        {
+          "term": {
+            "en": "Variants, GWAS and Genetic Privacy",
+            "es": "Variantes, GWAS y privacidad genética"
+          },
+          "definition": {
+            "en": "A variant is a position where individuals differ from a reference, such as a single-nucleotide polymorphism (SNP). Variant calling estimates genotypes from read pileups using likelihoods. A genome-wide association study (GWAS) tests many variants for differences in frequency between cases and controls, with strict multiple-testing thresholds. Genomes identify people and their relatives, so genomic data needs consent, security and careful sharing.",
+            "es": "Una variante es una posición donde los individuos difieren de una referencia, como un polimorfismo de un solo nucleótido (SNP). La determinación de variantes estima genotipos a partir de apilamientos de lecturas usando verosimilitudes. Un estudio de asociación del genoma completo (GWAS) prueba muchas variantes buscando diferencias de frecuencia entre casos y controles, con umbrales estrictos por pruebas múltiples. Los genomas identifican a las personas y a sus familiares, así que los datos genómicos necesitan consentimiento, seguridad y un intercambio cuidadoso."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Bioinformatics Algorithms (Compeau and Pevzner): chapters on evolutionary trees and hidden Markov models",
+            "es": "Bioinformatics Algorithms (Compeau y Pevzner): capítulos sobre árboles evolutivos y modelos ocultos de Markov (en inglés)"
+          },
+          "url": "https://www.bioinformaticsalgorithms.org/"
+        },
+        {
+          "label": {
+            "en": "MIT 6.047/6.878 Computational Biology (Manolis Kellis): lecture notes and materials",
+            "es": "MIT 6.047/6.878 Computational Biology (Manolis Kellis): notas de clase y materiales (en inglés)"
+          },
+          "url": "https://compbio.mit.edu/6.047/"
+        },
+        {
+          "label": {
+            "en": "NHGRI glossary: Genome-Wide Association Studies (GWAS)",
+            "es": "Glosario del NHGRI: estudios de asociación del genoma completo (GWAS) (en inglés)"
+          },
+          "url": "https://www.genome.gov/genetics-glossary/Genome-Wide-Association-Studies"
+        },
+        {
+          "label": {
+            "en": "NHGRI: Privacy in Genomics (policy issues)",
+            "es": "NHGRI: privacidad en genómica (temas de política pública) (en inglés)"
+          },
+          "url": "https://www.genome.gov/about-genomics/policy-issues/Privacy"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Two aligned sequences differ at 37.1% of sites. Under Jukes-Cantor, about how many substitutions per site separate them?",
+            "es": "Dos secuencias alineadas difieren en el 37.1% de los sitios. Con Jukes-Cantor, ¿cuántas sustituciones por sitio las separan aproximadamente?"
+          },
+          "options": {
+            "en": [
+              "0.371",
+              "About 0.51",
+              "About 0.25",
+              "Infinitely many"
+            ],
+            "es": [
+              "0.371",
+              "Alrededor de 0.51",
+              "Alrededor de 0.25",
+              "Infinitas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "d = -3/4 ln(1 - 4 x 0.371 / 3) = -3/4 ln(0.505), about 0.51, matching the simulation's row for a true distance of 0.50. The extra 0.14 accounts for sites that changed more than once. The distance only becomes infinite at p = 0.75.",
+            "es": "d = -3/4 ln(1 - 4 x 0.371 / 3) = -3/4 ln(0.505), alrededor de 0.51, igual que la fila de la simulación con distancia real 0.50. El 0.14 extra corresponde a sitios que cambiaron más de una vez. La distancia solo se vuelve infinita con p = 0.75."
+          }
+        },
+        {
+          "question": {
+            "en": "Which assumption makes UPGMA build the wrong tree when some lineages evolve faster than others?",
+            "es": "¿Qué supuesto hace que UPGMA construya el árbol equivocado cuando algunos linajes evolucionan más rápido que otros?"
+          },
+          "options": {
+            "en": [
+              "That sequences have equal length",
+              "A molecular clock: all leaves are equally distant from the root, so the closest pair must be sisters",
+              "That distances are integers",
+              "That the tree is unrooted"
+            ],
+            "es": [
+              "Que las secuencias tienen la misma longitud",
+              "Un reloj molecular: todas las hojas están a la misma distancia de la raíz, así que el par más cercano debe ser hermano",
+              "Que las distancias son enteras",
+              "Que el árbol no tiene raíz"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "UPGMA always merges the globally closest pair. When B and D evolve fast, A and C (both slow) end up closest although they are not sisters, which is exactly what the example shows. Neighbour joining corrects for each taxon's total distance and recovers the right tree.",
+            "es": "UPGMA siempre fusiona el par más cercano de todos. Cuando B y D evolucionan rápido, A y C (ambos lentos) quedan más cerca aunque no sean hermanos, que es justo lo que muestra el ejemplo. Neighbour joining corrige por la distancia total de cada taxón y recupera el árbol correcto."
+          }
+        },
+        {
+          "question": {
+            "en": "In Fitch's algorithm, a node's children have state sets {A, G} and {G, T}. What set does the node get, and does the change count increase?",
+            "es": "En el algoritmo de Fitch, los hijos de un nodo tienen los conjuntos de estados {A, G} y {G, T}. ¿Qué conjunto recibe el nodo y aumenta el conteo de cambios?"
+          },
+          "options": {
+            "en": [
+              "{A, G, T}, and the count increases by 1",
+              "{G}, and the count does not increase",
+              "{A, T}, and the count increases by 2",
+              "{G}, and the count increases by 1"
+            ],
+            "es": [
+              "{A, G, T}, y el conteo aumenta en 1",
+              "{G}, y el conteo no aumenta",
+              "{A, T}, y el conteo aumenta en 2",
+              "{G}, y el conteo aumenta en 1"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The intersection {G} is non-empty, so assigning G to this node explains both subtrees without an extra change here. Only when the intersection is empty does Fitch take the union and add one change.",
+            "es": "La intersección {G} no es vacía, así que asignar G a este nodo explica ambos subárboles sin un cambio extra aquí. Solo cuando la intersección es vacía Fitch toma la unión y suma un cambio."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do Viterbi and forward implementations work with log probabilities?",
+            "es": "¿Por qué las implementaciones de Viterbi y forward trabajan con probabilidades logarítmicas?"
+          },
+          "options": {
+            "en": [
+              "Logs make the algorithm exact",
+              "Products of hundreds of probabilities below 1 underflow to 0.0 in floating point; sums of logs stay in range",
+              "Because emission probabilities can be negative",
+              "Logs turn O(n k^2) into O(n)"
+            ],
+            "es": [
+              "Los logaritmos hacen exacto el algoritmo",
+              "Los productos de cientos de probabilidades menores que 1 se desbordan por abajo a 0.0 en punto flotante; las sumas de logaritmos se mantienen en rango",
+              "Porque las probabilidades de emisión pueden ser negativas",
+              "Los logaritmos convierten O(n k^2) en O(n)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The example's 240-base sequence already has log P around -330, i.e. a probability near 1e-143; a few thousand bases would go below the smallest double. Viterbi then adds logs, and forward uses log-sum-exp to add probabilities safely. The complexity is unchanged.",
+            "es": "La secuencia de 240 bases del ejemplo ya tiene log P cercano a -330, es decir, una probabilidad cerca de 1e-143; unas cuantas miles de bases bajarían del double más pequeño. Viterbi entonces suma logaritmos, y forward usa log-sum-exp para sumar probabilidades sin riesgo. La complejidad no cambia."
+          }
+        },
+        {
+          "question": {
+            "en": "A GWAS tests 1,000,000 SNPs. Why is p < 0.05 not an acceptable significance threshold?",
+            "es": "Un GWAS prueba 1 000 000 de SNP. ¿Por qué p < 0.05 no es un umbral de significancia aceptable?"
+          },
+          "options": {
+            "en": [
+              "Because p-values cannot be computed for SNPs",
+              "With a million tests you would expect about 50,000 false positives at 0.05, so a much stricter threshold such as 5e-8 is used",
+              "Because 0.05 is too strict",
+              "Because GWAS use effect sizes, not p-values"
+            ],
+            "es": [
+              "Porque no se pueden calcular valores p para los SNP",
+              "Con un millón de pruebas esperarías unos 50 000 falsos positivos con 0.05, así que se usa un umbral mucho más estricto como 5e-8",
+              "Porque 0.05 es demasiado estricto",
+              "Porque los GWAS usan tamaños de efecto, no valores p"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Under the null hypothesis 5% of tests pass p < 0.05 by chance. The conventional genome-wide threshold 5e-8 is roughly a Bonferroni correction for about a million independent tests. In the example two SNPs with no real effect had p around 0.03, and only the true one passed the corrected threshold.",
+            "es": "Bajo la hipótesis nula, el 5% de las pruebas pasa p < 0.05 por azar. El umbral convencional de 5e-8 para todo el genoma es aproximadamente una corrección de Bonferroni para cerca de un millón de pruebas independientes. En el ejemplo, dos SNP sin efecto real tuvieron p cercano a 0.03, y solo el verdadero pasó el umbral corregido."
+          }
+        },
+        {
+          "question": {
+            "en": "Which statement about genetic privacy is accurate?",
+            "es": "¿Qué afirmación sobre la privacidad genética es correcta?"
+          },
+          "options": {
+            "en": [
+              "Removing names from genomic data makes it anonymous",
+              "A few dozen common SNPs can single out an individual, and a genome also reveals information about blood relatives",
+              "Genetic data reveals nothing about family members",
+              "Only rare disease variants can identify a person"
+            ],
+            "es": [
+              "Quitar los nombres de los datos genómicos los vuelve anónimos",
+              "Unas cuantas decenas de SNP comunes pueden singularizar a un individuo, y un genoma además revela información sobre parientes consanguíneos",
+              "Los datos genéticos no revelan nada sobre los familiares",
+              "Solo las variantes raras de enfermedades pueden identificar a una persona"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In the simulation, 20 common SNPs made all 1,000 people unique. Because relatives share DNA, one person's data also says something about people who never consented, which is why genomic studies rely on informed consent, controlled access and security, not just removing names.",
+            "es": "En la simulación, 20 SNP comunes hicieron únicas a las 1000 personas. Como los parientes comparten ADN, los datos de una persona también dicen algo sobre gente que nunca dio su consentimiento, y por eso los estudios genómicos se apoyan en el consentimiento informado, el acceso controlado y la seguridad, no solo en quitar los nombres."
           }
         }
       ]

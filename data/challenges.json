@@ -35302,5 +35302,597 @@
     ]
    ]
   }
+ ],
+ "bio-sequences": [
+  {
+   "id": "bio-reverse-complement",
+   "title": {
+    "en": "Reverse complement",
+    "es": "Complemento inverso"
+   },
+   "prompt": {
+    "en": "Write `reverse_complement(dna)` that returns the partner strand of a DNA string, read 5' to 3': replace A<->T and C<->G, and reverse the result. The empty string returns the empty string.",
+    "es": "Escribe `reverse_complement(dna)` que devuelva la hebra pareja de una cadena de ADN, leída de 5' a 3': cambia A<->T y C<->G, e invierte el resultado. La cadena vacía devuelve la cadena vacía."
+   },
+   "starter": "def reverse_complement(dna):\n    pair = {\"A\": \"T\", \"T\": \"A\", \"C\": \"G\", \"G\": \"C\"}\n    # TODO: the partner strand runs in the opposite direction\n    return \"\".join(pair[b] for b in dna)\n",
+   "solution": "def reverse_complement(dna):\n    pair = {\"A\": \"T\", \"T\": \"A\", \"C\": \"G\", \"G\": \"C\"}\n    return \"\".join(pair[b] for b in reversed(dna))\n",
+   "hint": {
+    "en": "Complement every base with a dictionary, then reverse: `reversed(dna)` or slicing with `[::-1]`. Applying the function twice should give back the input.",
+    "es": "Complementa cada base con un diccionario y luego invierte: `reversed(dna)` o el corte `[::-1]`. Aplicar la función dos veces debe devolver la entrada."
+   },
+   "tests": [
+    [
+     "reverse_complement('AAAACCCGGT')",
+     "'ACCGGGTTTT'"
+    ],
+    [
+     "reverse_complement('ATGC')",
+     "'GCAT'"
+    ],
+    [
+     "reverse_complement('GATTACA')",
+     "'TGTAATC'"
+    ],
+    [
+     "reverse_complement('')",
+     "''"
+    ],
+    [
+     "reverse_complement(reverse_complement('CCGTA'))",
+     "'CCGTA'"
+    ]
+   ]
+  },
+  {
+   "id": "bio-skew-minima",
+   "title": {
+    "en": "Where is the skew lowest?",
+    "es": "¿Dónde es mínimo el sesgo?"
+   },
+   "prompt": {
+    "en": "Write `skew_minima(genome)` that returns, in increasing order, every i (0 <= i <= len(genome)) where skew_i is minimal. skew_0 = 0, and skew_i is (#G - #C) in the first i bases genome[:i].",
+    "es": "Escribe `skew_minima(genome)` que devuelva, en orden creciente, cada i (0 <= i <= len(genome)) donde skew_i es mínimo. skew_0 = 0, y skew_i es (#G - #C) en las primeras i bases genome[:i]."
+   },
+   "starter": "def skew_minima(genome):\n    skew = []\n    total = 0\n    for b in genome:\n        total += (b == \"G\") - (b == \"C\")\n        skew.append(total)\n    # TODO: skew_0 = 0 is missing, so every index is off by one\n    low = min(skew)\n    return [i for i, v in enumerate(skew) if v == low]\n",
+   "solution": "def skew_minima(genome):\n    skew = [0]\n    for b in genome:\n        skew.append(skew[-1] + (b == \"G\") - (b == \"C\"))\n    low = min(skew)\n    return [i for i, v in enumerate(skew) if v == low]\n",
+   "hint": {
+    "en": "Start the list with 0 for the empty prefix, add +1 for G and -1 for C, then return every index whose value equals the minimum. The list has len(genome) + 1 entries.",
+    "es": "Empieza la lista con 0 para el prefijo vacío, suma +1 por G y -1 por C, y devuelve cada índice cuyo valor sea el mínimo. La lista tiene len(genome) + 1 elementos."
+   },
+   "tests": [
+    [
+     "skew_minima('TAAAGACTGCCGAGAGGCCAACACGAGTGCTAGAACGAGGGGCGTAAACGCGGGTCCGAT')",
+     "[11, 24]"
+    ],
+    [
+     "skew_minima('CCTATCGGTGGATTAGCATGTCCCTGTACGTTTCGCCGCGAACTAGTTCACACGGCTTGATGGCAAATGGTTTTTCCGGCGACCGTAATCGTCCACCGAG')",
+     "[53, 97]"
+    ],
+    [
+     "skew_minima('GGGG')",
+     "[0]"
+    ],
+    [
+     "skew_minima('CATG')",
+     "[1, 2, 3]"
+    ],
+    [
+     "skew_minima('')",
+     "[0]"
+    ]
+   ]
+  },
+  {
+   "id": "bio-translate-rna",
+   "title": {
+    "en": "Translate an mRNA",
+    "es": "Traducir un ARNm"
+   },
+   "prompt": {
+    "en": "Write `translate(rna)` that reads the RNA string codon by codon from its first base and returns the protein as one-letter amino acid codes, stopping at (and not including) the first stop codon. The standard genetic code is given as the dictionary `CODON` (stops map to '*').",
+    "es": "Escribe `translate(rna)` que lea la cadena de ARN codón por codón desde su primera base y devuelva la proteína en códigos de una letra, deteniéndose en el primer codón de paro (sin incluirlo). El código genético estándar viene en el diccionario `CODON` (los paros corresponden a '*')."
+   },
+   "starter": "B = \"UCAG\"\nA = \"FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG\"\nCODON = {x + y + z: A[16 * i + 4 * j + k]\n         for i, x in enumerate(B) for j, y in enumerate(B)\n         for k, z in enumerate(B)}\n\ndef translate(rna):\n    protein = \"\"\n    for i in range(0, len(rna) - 2, 3):\n        # TODO: translation must end at the first stop codon\n        protein += CODON[rna[i:i + 3]]\n    return protein\n",
+   "solution": "B = \"UCAG\"\nA = \"FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG\"\nCODON = {x + y + z: A[16 * i + 4 * j + k]\n         for i, x in enumerate(B) for j, y in enumerate(B)\n         for k, z in enumerate(B)}\n\ndef translate(rna):\n    protein = \"\"\n    for i in range(0, len(rna) - 2, 3):\n        aa = CODON[rna[i:i + 3]]\n        if aa == \"*\":\n            break\n        protein += aa\n    return protein\n",
+   "hint": {
+    "en": "Step through the string 3 bases at a time with `range(0, len(rna) - 2, 3)`, look each codon up in `CODON`, and `break` as soon as you see '*'.",
+    "es": "Recorre la cadena de 3 en 3 bases con `range(0, len(rna) - 2, 3)`, busca cada codón en `CODON` y usa `break` en cuanto veas '*'."
+   },
+   "tests": [
+    [
+     "translate('AUGGCCAUGGCGCCCAGAACUGAGAUCAAUAGUACCCGUAUUAACGGGUGA')",
+     "'MAMAPRTEINSTRING'"
+    ],
+    [
+     "translate('AUGGCUUGGAAACGUGGUUCUGAACUGUAA')",
+     "'MAWKRGSEL'"
+    ],
+    [
+     "translate('AUGUGGUAGAAA')",
+     "'MW'"
+    ],
+    [
+     "translate('UUUCCC')",
+     "'FP'"
+    ]
+   ]
+  },
+  {
+   "id": "bio-approx-count",
+   "title": {
+    "en": "Approximate pattern count",
+    "es": "Conteo aproximado de un patrón"
+   },
+   "prompt": {
+    "en": "Write `approximate_count(pattern, text, d)` that returns how many positions of `text` start a substring of the same length as `pattern` with at most `d` mismatches (Hamming distance <= d). Overlapping occurrences count.",
+    "es": "Escribe `approximate_count(pattern, text, d)` que devuelva cuántas posiciones de `text` inician una subcadena de la misma longitud que `pattern` con a lo más `d` discrepancias (distancia de Hamming <= d). Las apariciones traslapadas cuentan."
+   },
+   "starter": "def approximate_count(pattern, text, d):\n    k = len(pattern)\n    count = 0\n    for i in range(len(text) - k + 1):\n        mismatches = sum(a != b for a, b in zip(pattern, text[i:i + k]))\n        if mismatches < d:  # TODO: check the condition\n            count += 1\n    return count\n",
+   "solution": "def approximate_count(pattern, text, d):\n    k = len(pattern)\n    count = 0\n    for i in range(len(text) - k + 1):\n        mismatches = sum(a != b for a, b in zip(pattern, text[i:i + k]))\n        if mismatches <= d:\n            count += 1\n    return count\n",
+   "hint": {
+    "en": "Slide a window of len(pattern) over the text, count positions where the letters differ, and accept the window when that count is at most d (including d itself).",
+    "es": "Desliza una ventana de len(pattern) sobre el texto, cuenta las posiciones donde las letras difieren y acepta la ventana cuando ese conteo sea a lo más d (incluido d)."
+   },
+   "tests": [
+    [
+     "approximate_count('GAGG', 'TTTAGAGCCTTCAGAGG', 2)",
+     "4"
+    ],
+    [
+     "approximate_count('ATA', 'GATATATGCATATACTT', 0)",
+     "4"
+    ],
+    [
+     "approximate_count('AAA', 'AACAAGCTGATAAACATTTAAAGAG', 1)",
+     "13"
+    ],
+    [
+     "approximate_count('ACGT', 'ACG', 1)",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "bio-alignment": [
+  {
+   "id": "bio-edit-distance",
+   "title": {
+    "en": "Edit distance",
+    "es": "Distancia de edición"
+   },
+   "prompt": {
+    "en": "Write `edit_distance(a, b)` that returns the minimum number of substitutions, insertions and deletions that turn string `a` into string `b`.",
+    "es": "Escribe `edit_distance(a, b)` que devuelva el mínimo número de sustituciones, inserciones y deleciones que convierten la cadena `a` en la cadena `b`."
+   },
+   "starter": "def edit_distance(a, b):\n    D = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\n    # TODO: the first row and column are still all zeros\n    for i in range(1, len(a) + 1):\n        for j in range(1, len(b) + 1):\n            D[i][j] = min(D[i - 1][j - 1] + (a[i - 1] != b[j - 1]),\n                          D[i - 1][j] + 1, D[i][j - 1] + 1)\n    return D[len(a)][len(b)]\n",
+   "solution": "def edit_distance(a, b):\n    D = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\n    for i in range(len(a) + 1):\n        D[i][0] = i\n    for j in range(len(b) + 1):\n        D[0][j] = j\n    for i in range(1, len(a) + 1):\n        for j in range(1, len(b) + 1):\n            D[i][j] = min(D[i - 1][j - 1] + (a[i - 1] != b[j - 1]),\n                          D[i - 1][j] + 1, D[i][j - 1] + 1)\n    return D[len(a)][len(b)]\n",
+   "hint": {
+    "en": "D[i][0] = i (delete i letters) and D[0][j] = j (insert j letters). Without that, a prefix could be matched against nothing for free.",
+    "es": "D[i][0] = i (borrar i letras) y D[0][j] = j (insertar j letras). Sin eso, un prefijo podría emparejarse gratis con nada."
+   },
+   "tests": [
+    [
+     "edit_distance('PLEASANTLY', 'MEANLY')",
+     "5"
+    ],
+    [
+     "edit_distance('GATTACA', 'GTTACCA')",
+     "2"
+    ],
+    [
+     "edit_distance('', 'ACGT')",
+     "4"
+    ],
+    [
+     "edit_distance('ACGTACGT', 'TACGTACG')",
+     "2"
+    ],
+    [
+     "edit_distance('KITTEN', 'SITTING')",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "bio-global-score",
+   "title": {
+    "en": "Global alignment score",
+    "es": "Puntaje de alineación global"
+   },
+   "prompt": {
+    "en": "Write `global_score(a, b, match, mismatch, gap)` that returns the Needleman-Wunsch score of the best global alignment of `a` and `b`, where an aligned equal pair scores `match`, an unequal pair `mismatch` and every gap character `gap` (mismatch and gap are negative).",
+    "es": "Escribe `global_score(a, b, match, mismatch, gap)` que devuelva el puntaje Needleman-Wunsch de la mejor alineación global de `a` y `b`, donde un par alineado igual suma `match`, un par distinto `mismatch` y cada carácter de hueco `gap` (mismatch y gap son negativos)."
+   },
+   "starter": "def global_score(a, b, match, mismatch, gap):\n    n, m = len(a), len(b)\n    S = [[0] * (m + 1) for _ in range(n + 1)]\n    # TODO: end gaps are free here, but global alignment must pay for them\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            s = match if a[i - 1] == b[j - 1] else mismatch\n            S[i][j] = max(S[i - 1][j - 1] + s, S[i - 1][j] + gap, S[i][j - 1] + gap)\n    return S[n][m]\n",
+   "solution": "def global_score(a, b, match, mismatch, gap):\n    n, m = len(a), len(b)\n    S = [[0] * (m + 1) for _ in range(n + 1)]\n    for i in range(1, n + 1):\n        S[i][0] = i * gap\n    for j in range(1, m + 1):\n        S[0][j] = j * gap\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            s = match if a[i - 1] == b[j - 1] else mismatch\n            S[i][j] = max(S[i - 1][j - 1] + s, S[i - 1][j] + gap, S[i][j - 1] + gap)\n    return S[n][m]\n",
+   "hint": {
+    "en": "Same recurrence as edit distance with max instead of min. Initialise S[i][0] = i * gap and S[0][j] = j * gap so leading gaps cost something.",
+    "es": "La misma recurrencia que la distancia de edición con max en lugar de min. Inicializa S[i][0] = i * gap y S[0][j] = j * gap para que los huecos iniciales cuesten algo."
+   },
+   "tests": [
+    [
+     "global_score('GATTACA', 'GCATGCA', 1, -1, -2)",
+     "1"
+    ],
+    [
+     "global_score('ACGT', 'ACGT', 1, -1, -2)",
+     "4"
+    ],
+    [
+     "global_score('TTACGT', 'ACGT', 2, -3, -2)",
+     "4"
+    ],
+    [
+     "global_score('TCCCAGTTATGTCAGGGGACACGAGCATGCAGAGAC', 'AATTGCCGCCGTCGTTTTCAGCAGTTATGTCAGATC', 1, -1, -1)",
+     "2"
+    ],
+    [
+     "global_score('', 'AC', 1, -1, -3)",
+     "-6"
+    ]
+   ]
+  },
+  {
+   "id": "bio-local-score",
+   "title": {
+    "en": "Local alignment score",
+    "es": "Puntaje de alineación local"
+   },
+   "prompt": {
+    "en": "Write `local_score(a, b, match, mismatch, gap)` that returns the Smith-Waterman score: the best score of aligning any substring of `a` with any substring of `b` (0 if nothing scores above 0).",
+    "es": "Escribe `local_score(a, b, match, mismatch, gap)` que devuelva el puntaje de Smith-Waterman: el mejor puntaje de alinear cualquier subcadena de `a` con cualquier subcadena de `b` (0 si nada supera 0)."
+   },
+   "starter": "def local_score(a, b, match, mismatch, gap):\n    n, m = len(a), len(b)\n    H = [[0] * (m + 1) for _ in range(n + 1)]\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            s = match if a[i - 1] == b[j - 1] else mismatch\n            H[i][j] = max(0, H[i - 1][j - 1] + s, H[i - 1][j] + gap, H[i][j - 1] + gap)\n    # TODO: the best local alignment can end anywhere\n    return H[n][m]\n",
+   "solution": "def local_score(a, b, match, mismatch, gap):\n    n, m = len(a), len(b)\n    H = [[0] * (m + 1) for _ in range(n + 1)]\n    best = 0\n    for i in range(1, n + 1):\n        for j in range(1, m + 1):\n            s = match if a[i - 1] == b[j - 1] else mismatch\n            H[i][j] = max(0, H[i - 1][j - 1] + s, H[i - 1][j] + gap, H[i][j - 1] + gap)\n            best = max(best, H[i][j])\n    return best\n",
+   "hint": {
+    "en": "Keep the 0 in the max, and track the largest value in the whole table instead of returning the bottom-right cell.",
+    "es": "Conserva el 0 en el máximo y lleva el valor más grande de toda la tabla en lugar de devolver la celda inferior derecha."
+   },
+   "tests": [
+    [
+     "local_score('TCCCAGTTATGTCAGGGGACACGAGCATGCAGAGAC', 'AATTGCCGCCGTCGTTTTCAGCAGTTATGTCAGATC', 1, -1, -2)",
+     "12"
+    ],
+    [
+     "local_score('AAAACGTACGTTTT', 'GGACGTACGGG', 2, -1, -2)",
+     "14"
+    ],
+    [
+     "local_score('AAAA', 'TTTT', 1, -1, -1)",
+     "0"
+    ],
+    [
+     "local_score('GATTACA', 'TTAC', 1, -1, -1)",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": "bio-seed-hits",
+   "title": {
+    "en": "Seed hits",
+    "es": "Semillas"
+   },
+   "prompt": {
+    "en": "Write `seed_hits(query, subject, k)` that returns a sorted list of `(qi, si)` pairs such that `query[qi:qi + k] == subject[si:si + k]`. Build a dictionary from each k-mer of `subject` to ALL its positions, so that repeated words are reported every time.",
+    "es": "Escribe `seed_hits(query, subject, k)` que devuelva una lista ordenada de pares `(qi, si)` tales que `query[qi:qi + k] == subject[si:si + k]`. Construye un diccionario de cada k-mero de `subject` a TODAS sus posiciones, para que las palabras repetidas se reporten cada vez."
+   },
+   "starter": "def seed_hits(query, subject, k):\n    index = {}\n    for si in range(len(subject) - k + 1):\n        index[subject[si:si + k]] = si  # TODO: keeps only the last position\n    hits = []\n    for qi in range(len(query) - k + 1):\n        word = query[qi:qi + k]\n        if word in index:\n            hits.append((qi, index[word]))\n    return sorted(hits)\n",
+   "solution": "def seed_hits(query, subject, k):\n    index = {}\n    for si in range(len(subject) - k + 1):\n        index.setdefault(subject[si:si + k], []).append(si)\n    hits = []\n    for qi in range(len(query) - k + 1):\n        for si in index.get(query[qi:qi + k], []):\n            hits.append((qi, si))\n    return sorted(hits)\n",
+   "hint": {
+    "en": "Use `index.setdefault(word, []).append(si)` to keep every position, then loop over `index.get(word, [])` for each query word.",
+    "es": "Usa `index.setdefault(word, []).append(si)` para guardar cada posición y luego recorre `index.get(word, [])` para cada palabra de la consulta."
+   },
+   "tests": [
+    [
+     "seed_hits('ACGTAC', 'TTACGTACGT', 4)",
+     "[(0, 2), (0, 6), (1, 3), (2, 4)]"
+    ],
+    [
+     "seed_hits('AAAA', 'AAAAA', 3)",
+     "[(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)]"
+    ],
+    [
+     "seed_hits('GGGG', 'ACGT', 2)",
+     "[]"
+    ],
+    [
+     "seed_hits('CATCAT', 'CATGCATCA', 3)",
+     "[(0, 0), (0, 4), (1, 5), (2, 6), (3, 0), (3, 4)]"
+    ]
+   ]
+  }
+ ],
+ "bio-genomes": [
+  {
+   "id": "bio-debruijn-edges",
+   "title": {
+    "en": "De Bruijn edges",
+    "es": "Aristas de De Bruijn"
+   },
+   "prompt": {
+    "en": "Write `debruijn_edges(kmers)` that returns the sorted list of edges `(prefix, suffix)` of the de Bruijn graph: one edge from `kmer[:-1]` to `kmer[1:]` for EVERY k-mer in the input, keeping duplicates.",
+    "es": "Escribe `debruijn_edges(kmers)` que devuelva la lista ordenada de aristas `(prefix, suffix)` del grafo de De Bruijn: una arista de `kmer[:-1]` a `kmer[1:]` por CADA k-mero de la entrada, conservando los duplicados."
+   },
+   "starter": "def debruijn_edges(kmers):\n    edges = {(km[:-1], km[1:]) for km in kmers}\n    # TODO: a set silently merges repeated k-mers\n    return sorted(edges)\n",
+   "solution": "def debruijn_edges(kmers):\n    return sorted((km[:-1], km[1:]) for km in kmers)\n",
+   "hint": {
+    "en": "Each k-mer gives the edge (km[:-1], km[1:]). Build a list, not a set: a k-mer that occurs twice in the genome must appear as two parallel edges.",
+    "es": "Cada k-mero da la arista (km[:-1], km[1:]). Construye una lista, no un conjunto: un k-mero que aparece dos veces en el genoma debe quedar como dos aristas paralelas."
+   },
+   "tests": [
+    [
+     "debruijn_edges(['GAGG', 'CAGG', 'GGGG', 'GGGA', 'CAGG', 'AGGG', 'GGAG'])",
+     "[('AGG', 'GGG'), ('CAG', 'AGG'), ('CAG', 'AGG'), ('GAG', 'AGG'), ('GGA', 'GAG'), ('GGG', 'GGA'), ('GGG', 'GGG')]"
+    ],
+    [
+     "debruijn_edges(['ATG', 'ATG', 'TGC'])",
+     "[('AT', 'TG'), ('AT', 'TG'), ('TG', 'GC')]"
+    ],
+    [
+     "debruijn_edges(['AC'])",
+     "[('A', 'C')]"
+    ],
+    [
+     "debruijn_edges([])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "bio-reconstruct",
+   "title": {
+    "en": "Reconstruct a string from k-mers",
+    "es": "Reconstruir una cadena a partir de k-meros"
+   },
+   "prompt": {
+    "en": "Write `reconstruct(kmers)` that returns the string spelled by an Eulerian path through the de Bruijn graph of the given k-mers (in any order). Start at the node whose out-degree exceeds its in-degree by one. The test inputs have exactly one possible answer.",
+    "es": "Escribe `reconstruct(kmers)` que devuelva la cadena que deletrea un camino euleriano por el grafo de De Bruijn de los k-meros dados (en cualquier orden). Empieza en el nodo cuyo grado de salida supera en uno a su grado de entrada. Las entradas de prueba tienen exactamente una respuesta posible."
+   },
+   "starter": "def reconstruct(kmers):\n    graph, indeg = {}, {}\n    for km in kmers:\n        graph.setdefault(km[:-1], []).append(km[1:])\n        indeg[km[1:]] = indeg.get(km[1:], 0) + 1\n    start = kmers[0][:-1]  # TODO: the path must start at the unbalanced node\n    stack, path = [start], []\n    while stack:\n        v = stack[-1]\n        if graph.get(v):\n            stack.append(graph[v].pop())\n        else:\n            path.append(stack.pop())\n    path.reverse()\n    return path[0] + \"\".join(v[-1] for v in path[1:])\n",
+   "solution": "def reconstruct(kmers):\n    graph, indeg = {}, {}\n    for km in kmers:\n        graph.setdefault(km[:-1], []).append(km[1:])\n        indeg[km[1:]] = indeg.get(km[1:], 0) + 1\n    start = kmers[0][:-1]\n    for v, outs in graph.items():\n        if len(outs) - indeg.get(v, 0) == 1:\n            start = v\n    stack, path = [start], []\n    while stack:\n        v = stack[-1]\n        if graph.get(v):\n            stack.append(graph[v].pop())\n        else:\n            path.append(stack.pop())\n    path.reverse()\n    return path[0] + \"\".join(v[-1] for v in path[1:])\n",
+   "hint": {
+    "en": "Count in-degrees while building the adjacency lists; the start node has len(graph[v]) - indeg[v] == 1. Hierholzer's stack loop then produces the node path in reverse.",
+    "es": "Cuenta los grados de entrada mientras construyes las listas de adyacencia; el nodo inicial cumple len(graph[v]) - indeg[v] == 1. Luego el ciclo con pila de Hierholzer produce el camino de nodos al revés."
+   },
+   "tests": [
+    [
+     "reconstruct(['CTTA', 'ACCA', 'TACC', 'GGCT', 'GCTT', 'TTAC'])",
+     "'GGCTTACCA'"
+    ],
+    [
+     "reconstruct(['TCA', 'ATC', 'CAT', 'GAT'])",
+     "'GATCAT'"
+    ],
+    [
+     "reconstruct(['GTA', 'CGT', 'ACG', 'TAA'])",
+     "'ACGTAA'"
+    ],
+    [
+     "reconstruct(['AAT', 'CAA', 'GCA', 'TGC', 'GTG'])",
+     "'GTGCAAT'"
+    ]
+   ]
+  },
+  {
+   "id": "bio-bwt",
+   "title": {
+    "en": "Burrows–Wheeler transform",
+    "es": "Transformada de Burrows–Wheeler"
+   },
+   "prompt": {
+    "en": "Write `bwt(text)` for a string that already ends with '$' (which sorts before A, C, G, T): sort all rotations of the text and return the string formed by their last characters.",
+    "es": "Escribe `bwt(text)` para una cadena que ya termina en '$' (que se ordena antes que A, C, G, T): ordena todas las rotaciones del texto y devuelve la cadena formada por sus últimos caracteres."
+   },
+   "starter": "def bwt(text):\n    rotations = [text[i:] + text[:i] for i in range(len(text))]\n    # TODO: the rotations must be sorted first\n    return \"\".join(r[-1] for r in rotations)\n",
+   "solution": "def bwt(text):\n    rotations = sorted(text[i:] + text[:i] for i in range(len(text)))\n    return \"\".join(r[-1] for r in rotations)\n",
+   "hint": {
+    "en": "Build every rotation text[i:] + text[:i], sort them (Python's string order puts '$' first), and join the last character of each.",
+    "es": "Construye cada rotación text[i:] + text[:i], ordénalas (el orden de cadenas de Python pone '$' primero) y une el último carácter de cada una."
+   },
+   "tests": [
+    [
+     "bwt('GATTACAGATTACA$')",
+     "'ACTTCGGAAA$TTAA'"
+    ],
+    [
+     "bwt('GCGTGCCTGGTCA$')",
+     "'ACTGGCT$TGCGGC'"
+    ],
+    [
+     "bwt('AAAA$')",
+     "'AAAA$'"
+    ],
+    [
+     "bwt('$')",
+     "'$'"
+    ]
+   ]
+  },
+  {
+   "id": "bio-bwt-count",
+   "title": {
+    "en": "Count matches with backward search",
+    "es": "Contar coincidencias con búsqueda hacia atrás"
+   },
+   "prompt": {
+    "en": "Write `count_matches(bwt, pattern)` that returns how many times `pattern` occurs in the original text, using only the BWT string (which contains one '$'). Use backward search: keep a range of rows [lo, hi) and, for each pattern character c from right to left, set lo = first[c] + rank(c, lo) and hi = first[c] + rank(c, hi), where rank(c, r) counts c in bwt[:r].",
+    "es": "Escribe `count_matches(bwt, pattern)` que devuelva cuántas veces aparece `pattern` en el texto original, usando solo la cadena BWT (que contiene un '$'). Usa búsqueda hacia atrás: mantén un rango de filas [lo, hi) y, para cada carácter c del patrón de derecha a izquierda, haz lo = first[c] + rank(c, lo) y hi = first[c] + rank(c, hi), donde rank(c, r) cuenta las c en bwt[:r]."
+   },
+   "starter": "def count_matches(bwt, pattern):\n    first, total = {}, 0\n    for c in sorted(set(bwt)):\n        first[c] = total\n        total += bwt.count(c)\n    lo, hi = 0, len(bwt)\n    for c in reversed(pattern):\n        if c not in first:\n            return 0\n        # TODO: rank must count c in bwt[:r], excluding row r itself\n        lo = first[c] + bwt[:lo + 1].count(c)\n        hi = first[c] + bwt[:hi + 1].count(c)\n        if lo >= hi:\n            return 0\n    return hi - lo\n",
+   "solution": "def count_matches(bwt, pattern):\n    first, total = {}, 0\n    for c in sorted(set(bwt)):\n        first[c] = total\n        total += bwt.count(c)\n    lo, hi = 0, len(bwt)\n    for c in reversed(pattern):\n        if c not in first:\n            return 0\n        lo = first[c] + bwt[:lo].count(c)\n        hi = first[c] + bwt[:hi].count(c)\n        if lo >= hi:\n            return 0\n    return hi - lo\n",
+   "hint": {
+    "en": "first[c] is the number of characters smaller than c in the text. rank(c, r) is `bwt[:r].count(c)`, with r excluded; using r + 1 shifts every range by one row.",
+    "es": "first[c] es el número de caracteres menores que c en el texto. rank(c, r) es `bwt[:r].count(c)`, sin incluir r; usar r + 1 corre cada rango una fila."
+   },
+   "tests": [
+    [
+     "count_matches('ACTTCGGAAA$TTAA', 'ATTA')",
+     "2"
+    ],
+    [
+     "count_matches('ACTTCGGAAA$TTAA', 'A')",
+     "6"
+    ],
+    [
+     "count_matches('ACTTCGGAAA$TTAA', 'CAT')",
+     "0"
+    ],
+    [
+     "count_matches('ACTTCGGAAA$TTAA', 'GATTACA')",
+     "2"
+    ],
+    [
+     "count_matches('TCCTCTATGAGATCCTATTCTATGAAACCTTCA$GACCAAAATTCTCCGGC', 'CCT')",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "bio-evolution": [
+  {
+   "id": "bio-jukes-cantor",
+   "title": {
+    "en": "Jukes–Cantor distance",
+    "es": "Distancia de Jukes–Cantor"
+   },
+   "prompt": {
+    "en": "Write `jc_distance(a, b)` for two aligned DNA strings of equal length: compute the p-distance (fraction of differing positions) and return the Jukes-Cantor distance -3/4 * ln(1 - 4p/3), rounded to 4 decimals. Assume p < 0.75.",
+    "es": "Escribe `jc_distance(a, b)` para dos cadenas de ADN alineadas de igual longitud: calcula la distancia p (fracción de posiciones distintas) y devuelve la distancia de Jukes-Cantor -3/4 * ln(1 - 4p/3), redondeada a 4 decimales. Supón que p < 0.75."
+   },
+   "starter": "import math\n\ndef jc_distance(a, b):\n    p = sum(x != y for x, y in zip(a, b)) / len(a)\n    # TODO: p undercounts substitutions; apply the Jukes-Cantor correction\n    return round(p, 4)\n",
+   "solution": "import math\n\ndef jc_distance(a, b):\n    p = sum(x != y for x, y in zip(a, b)) / len(a)\n    return round(-0.75 * math.log(1 - 4 * p / 3), 4)\n",
+   "hint": {
+    "en": "First p = differences / length. Then d = -0.75 * math.log(1 - 4 * p / 3). For identical sequences p = 0 and d = 0.",
+    "es": "Primero p = diferencias / longitud. Luego d = -0.75 * math.log(1 - 4 * p / 3). Para secuencias idénticas p = 0 y d = 0."
+   },
+   "tests": [
+    [
+     "jc_distance('ACGTACGTAC', 'ACGTACGTAA')",
+     "0.1073"
+    ],
+    [
+     "jc_distance('AAAAAAAAAA', 'AAAAAAAAAA')",
+     "0.0"
+    ],
+    [
+     "jc_distance('ACGTACGTACGTACGTACGT', 'ACGAACGTTCGTACGAACGT')",
+     "0.1674"
+    ],
+    [
+     "jc_distance('ACGTACGT', 'ACGTTGCA')",
+     "0.824"
+    ]
+   ]
+  },
+  {
+   "id": "bio-upgma-order",
+   "title": {
+    "en": "UPGMA merge order",
+    "es": "Orden de fusiones de UPGMA"
+   },
+   "prompt": {
+    "en": "Write `upgma_order(D, names)` where `D[(x, y)]` gives the distance between leaves x and y (both orders present). Repeatedly merge the two closest clusters; the distance from the merged cluster to another cluster is the average of the leaf-to-leaf distances, i.e. weighted by cluster size. Name each new cluster by its leaf names sorted and joined (e.g. 'ACE') and return the list of these names in merge order. Test matrices have no ties.",
+    "es": "Escribe `upgma_order(D, names)` donde `D[(x, y)]` da la distancia entre las hojas x e y (están ambos órdenes). Fusiona una y otra vez los dos grupos más cercanos; la distancia del grupo fusionado a otro grupo es el promedio de las distancias entre hojas, es decir, ponderado por el tamaño de los grupos. Nombra cada grupo nuevo con los nombres de sus hojas ordenados y unidos (por ejemplo 'ACE') y devuelve la lista de esos nombres en orden de fusión. Las matrices de prueba no tienen empates."
+   },
+   "starter": "def upgma_order(D, names):\n    D = dict(D)\n    active, order = list(names), []\n    while len(active) > 1:\n        d, a, b = min((D[x, y], x, y) for i, x in enumerate(active)\n                      for y in active[i + 1:])\n        new = \"\".join(sorted(a + b))\n        order.append(new)\n        for c in active:\n            if c not in (a, b):\n                # TODO: a plain average ignores how many leaves each cluster has\n                D[new, c] = D[c, new] = (D[a, c] + D[b, c]) / 2\n        active = [c for c in active if c not in (a, b)] + [new]\n    return order\n",
+   "solution": "def upgma_order(D, names):\n    D = dict(D)\n    active, order = list(names), []\n    while len(active) > 1:\n        d, a, b = min((D[x, y], x, y) for i, x in enumerate(active)\n                      for y in active[i + 1:])\n        new = \"\".join(sorted(a + b))\n        order.append(new)\n        for c in active:\n            if c not in (a, b):\n                D[new, c] = D[c, new] = (len(a) * D[a, c] + len(b) * D[b, c]) / (len(a) + len(b))\n        active = [c for c in active if c not in (a, b)] + [new]\n    return order\n",
+   "hint": {
+    "en": "Because each cluster's name holds its leaves, len(a) is the cluster size. The new distance is (len(a) * D[a, c] + len(b) * D[b, c]) / (len(a) + len(b)).",
+    "es": "Como el nombre de cada grupo contiene sus hojas, len(a) es el tamaño del grupo. La nueva distancia es (len(a) * D[a, c] + len(b) * D[b, c]) / (len(a) + len(b))."
+   },
+   "tests": [
+    [
+     "upgma_order({(x, y): [[0, 11, 20, 19, 5], [11, 0, 16, 10, 5], [20, 16, 0, 3, 11], [19, 10, 3, 0, 2], [5, 5, 11, 2, 0]]['ABCDE'.index(x)]['ABCDE'.index(y)] for x in 'ABCDE' for y in 'ABCDE'}, list('ABCDE'))",
+     "['DE', 'CDE', 'BCDE', 'ABCDE']"
+    ],
+    [
+     "upgma_order({(x, y): [[0, 9, 4, 11, 5], [9, 0, 11, 18, 12], [4, 11, 0, 9, 5], [11, 18, 9, 0, 12], [5, 12, 5, 12, 0]]['ABCDE'.index(x)]['ABCDE'.index(y)] for x in 'ABCDE' for y in 'ABCDE'}, list('ABCDE'))",
+     "['AC', 'ACE', 'ABCE', 'ABCDE']"
+    ],
+    [
+     "upgma_order({(x, y): [[0, 2, 6], [2, 0, 6], [6, 6, 0]]['XYZ'.index(x)]['XYZ'.index(y)] for x in 'XYZ' for y in 'XYZ'}, list('XYZ'))",
+     "['XY', 'XYZ']"
+    ]
+   ]
+  },
+  {
+   "id": "bio-viterbi",
+   "title": {
+    "en": "Viterbi path for a tiny HMM",
+    "es": "Camino de Viterbi para un HMM pequeño"
+   },
+   "prompt": {
+    "en": "Write `viterbi(seq)` that returns the most probable hidden state path (a string of '+' and '-') for the DNA string `seq` under the two-state HMM given in `START`, `TRANS` and `EMIT`. Use log probabilities, and break ties in favour of '+'.",
+    "es": "Escribe `viterbi(seq)` que devuelva el camino de estados ocultos más probable (una cadena de '+' y '-') para la cadena de ADN `seq` bajo el HMM de dos estados dado en `START`, `TRANS` y `EMIT`. Usa probabilidades logarítmicas y desempata a favor de '+'."
+   },
+   "starter": "import math\n\nSTATES = \"+-\"\nSTART = {\"+\": 0.5, \"-\": 0.5}\nTRANS = {\"+\": {\"+\": 0.9, \"-\": 0.1}, \"-\": {\"+\": 0.1, \"-\": 0.9}}\nEMIT = {\"+\": {\"A\": 0.1, \"C\": 0.4, \"G\": 0.4, \"T\": 0.1},\n        \"-\": {\"A\": 0.3, \"C\": 0.2, \"G\": 0.2, \"T\": 0.3}}\n\ndef viterbi(seq):\n    # TODO: this picks the best state for each base on its own and\n    # ignores the transition probabilities between neighbours\n    return \"\".join(max(STATES, key=lambda s: EMIT[s][x]) for x in seq)\n",
+   "solution": "import math\n\nSTATES = \"+-\"\nSTART = {\"+\": 0.5, \"-\": 0.5}\nTRANS = {\"+\": {\"+\": 0.9, \"-\": 0.1}, \"-\": {\"+\": 0.1, \"-\": 0.9}}\nEMIT = {\"+\": {\"A\": 0.1, \"C\": 0.4, \"G\": 0.4, \"T\": 0.1},\n        \"-\": {\"A\": 0.3, \"C\": 0.2, \"G\": 0.2, \"T\": 0.3}}\n\ndef viterbi(seq):\n    V = [{s: math.log(START[s]) + math.log(EMIT[s][seq[0]]) for s in STATES}]\n    back = []\n    for x in seq[1:]:\n        row, ptr = {}, {}\n        for s in STATES:\n            best = max(STATES, key=lambda r: V[-1][r] + math.log(TRANS[r][s]))\n            row[s] = V[-1][best] + math.log(TRANS[best][s]) + math.log(EMIT[s][x])\n            ptr[s] = best\n        V.append(row)\n        back.append(ptr)\n    state = max(STATES, key=lambda s: V[-1][s])\n    path = [state]\n    for ptr in reversed(back):\n        state = ptr[state]\n        path.append(state)\n    return \"\".join(reversed(path))\n",
+   "hint": {
+    "en": "Keep, for every position and state, the best log-probability of a path ending there plus a back pointer: V[i][s] = max_r(V[i-1][r] + log TRANS[r][s]) + log EMIT[s][x_i]. Then trace the pointers back from the best final state. `max` over the string '+-' returns '+' on ties.",
+    "es": "Guarda, para cada posición y estado, la mejor log-probabilidad de un camino que termine ahí más un apuntador hacia atrás: V[i][s] = max_r(V[i-1][r] + log TRANS[r][s]) + log EMIT[s][x_i]. Luego sigue los apuntadores hacia atrás desde el mejor estado final. `max` sobre la cadena '+-' devuelve '+' en los empates."
+   },
+   "tests": [
+    [
+     "viterbi('CGCGATCGCG')",
+     "'++++++++++'"
+    ],
+    [
+     "viterbi('ATATGATATA')",
+     "'----------'"
+    ],
+    [
+     "viterbi('CGCGCGTATATATATA')",
+     "'++++++----------'"
+    ],
+    [
+     "viterbi('G')",
+     "'+'"
+    ]
+   ]
+  },
+  {
+   "id": "bio-fitch",
+   "title": {
+    "en": "Fitch parsimony score",
+    "es": "Puntaje de parsimonia de Fitch"
+   },
+   "prompt": {
+    "en": "Write `fitch_score(tree, states)` that returns the minimum number of changes needed to explain one site on a rooted binary tree. `tree` is a leaf name (string) or a pair `(left, right)`; `states` maps each leaf to its letter. At each internal node, use the intersection of the children's sets if it is non-empty, otherwise their union plus one change.",
+    "es": "Escribe `fitch_score(tree, states)` que devuelva el mínimo número de cambios necesarios para explicar un sitio en un árbol binario con raíz. `tree` es el nombre de una hoja (cadena) o un par `(left, right)`; `states` asigna a cada hoja su letra. En cada nodo interno usa la intersección de los conjuntos de los hijos si no es vacía, y si no su unión más un cambio."
+   },
+   "starter": "def fitch_score(tree, states):\n    def walk(t):\n        if isinstance(t, str):\n            return {states[t]}, 0\n        (s1, c1), (s2, c2) = walk(t[0]), walk(t[1])\n        changes = c1 + c2 + (0 if s1 & s2 else 1)\n        return s1 | s2, changes  # TODO: which set should the node keep?\n    return walk(tree)[1]\n",
+   "solution": "def fitch_score(tree, states):\n    def walk(t):\n        if isinstance(t, str):\n            return {states[t]}, 0\n        (s1, c1), (s2, c2) = walk(t[0]), walk(t[1])\n        common = s1 & s2\n        if common:\n            return common, c1 + c2\n        return s1 | s2, c1 + c2 + 1\n    return walk(tree)[1]\n",
+   "hint": {
+    "en": "The node keeps the intersection when the children share a state (no change) and the union only when they share none (one change). Keeping the union every time makes later intersections too easy and undercounts.",
+    "es": "El nodo conserva la intersección cuando los hijos comparten un estado (sin cambio) y la unión solo cuando no comparten ninguno (un cambio). Conservar siempre la unión hace demasiado fáciles las intersecciones posteriores y cuenta de menos."
+   },
+   "tests": [
+    [
+     "fitch_score((('a', 'b'), ('c', 'd')), {'a': 'C', 'b': 'C', 'c': 'T', 'd': 'T'})",
+     "1"
+    ],
+    [
+     "fitch_score((('a', 'c'), ('b', 'd')), {'a': 'C', 'b': 'C', 'c': 'T', 'd': 'T'})",
+     "2"
+    ],
+    [
+     "fitch_score(((('a', 'b'), 'c'), ('d', 'e')), {'a': 'A', 'b': 'G', 'c': 'T', 'd': 'A', 'e': 'G'})",
+     "3"
+    ],
+    [
+     "fitch_score((('a', 'b'), (('c', 'd'), ('e', 'f'))), {'a': 'A', 'b': 'C', 'c': 'C', 'd': 'G', 'e': 'C', 'f': 'G'})",
+     "3"
+    ],
+    [
+     "fitch_score(((('a', 'b'), ('c', 'd')), 'e'), {'a': 'A', 'b': 'C', 'c': 'C', 'd': 'G', 'e': 'A'})",
+     "3"
+    ],
+    [
+     "fitch_score('a', {'a': 'A'})",
+     "0"
+    ]
+   ]
+  }
  ]
 }

@@ -58,7 +58,8 @@
   "information-retrieval",
   "formal-methods",
   "quantum-computing",
-  "robotics"
+  "robotics",
+  "bioinformatics"
  ],
  "sequence": [
   "python-first-programs",
@@ -323,7 +324,11 @@
   "rob-kinematics",
   "rob-control",
   "rob-estimation",
-  "rob-planning"
+  "rob-planning",
+  "bio-sequences",
+  "bio-alignment",
+  "bio-genomes",
+  "bio-evolution"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -588,7 +593,11 @@
   "rob-kinematics": "robotics",
   "rob-control": "robotics",
   "rob-estimation": "robotics",
-  "rob-planning": "robotics"
+  "rob-planning": "robotics",
+  "bio-sequences": "bioinformatics",
+  "bio-alignment": "bioinformatics",
+  "bio-genomes": "bioinformatics",
+  "bio-evolution": "bioinformatics"
  },
  "modules": [
   {
@@ -5055,6 +5064,74 @@
    "es": {
     "title": "Planificación y autonomía",
     "description": "Cómo decide un robot adónde ir y qué hacer, y cómo lo hace de forma segura: espacio de configuraciones para un robot circular inflando los obstáculos, A* con costos de terreno sobre una cuadrícula de ocupación, planificadores basados en muestreo (un mapa de rutas probabilístico y un RRT con muestreo de semilla fija, avance limitado y atajos), seguimiento de caminos con persecución pura y el compromiso de la distancia de anticipación, misiones como máquinas de estados y árboles de comportamiento que publican en tópicos al estilo de ROS 2, y robots entre personas: monitoreo de velocidad y separación, watchdogs, interacción humano-robot, ética y una mirada prudente al estado del arte, todo simulado en páginas con canvas en vivo."
+   }
+  },
+  {
+   "id": "bio-sequences",
+   "title": "DNA as Data",
+   "description": "The biology you need and the string algorithms it inspires, in plain standard-library Python on synthetic sequences: DNA, RNA and proteins, base pairing and strand direction, the central dogma and the standard genetic code, silent, missense, nonsense and frameshift mutations, reverse complements, GC content and the GC skew that points to a bacterial replication origin, k-mer counting, clumps and frequent words with mismatches on both strands, the six reading frames and open reading frames, and motif finding with profiles, pseudocounts, greedy search and seeded randomized search, at the level of Compeau and Pevzner and the Rosalind problems.",
+   "difficulty": "intermediate",
+   "topics": [
+    "DNA, RNA and the Central Dogma",
+    "Reverse Complements, GC Content and Skew",
+    "K-mers, Clumps and Frequent Words",
+    "Transcription, Translation and Reading Frames",
+    "Motifs and Motif Finding"
+   ],
+   "es": {
+    "title": "El ADN como datos",
+    "description": "La biología que necesitas y los algoritmos de cadenas que inspira, en Python puro con la biblioteca estándar y secuencias sintéticas: ADN, ARN y proteínas, el apareamiento de bases y la dirección de las hebras, el dogma central y el código genético estándar, las mutaciones silenciosas, de sentido erróneo, sin sentido y de corrimiento del marco, el complemento inverso, el contenido GC y el sesgo GC que señala el origen de replicación bacteriano, el conteo de k-meros, los cúmulos y las palabras frecuentes con discrepancias en ambas hebras, los seis marcos de lectura y los marcos abiertos de lectura, y la búsqueda de motivos con perfiles, pseudoconteos, búsqueda voraz y búsqueda aleatorizada con semilla, al nivel de Compeau y Pevzner y de los problemas de Rosalind."
+   }
+  },
+  {
+   "id": "bio-alignment",
+   "title": "Sequence Alignment",
+   "description": "How biologists compare sequences, built from scratch in standard-library Python: edit distance as dynamic programming with the full table and traceback, why plain recursion explodes, global alignment with Needleman-Wunsch and the effect of the scoring scheme, the count of possible alignments, linear-memory scoring, local alignment with Smith-Waterman on DNA and on proteins with the real BLOSUM62 matrix, identity versus similarity, affine gap penalties with Gotoh's three tables, a small progressive multiple alignment, and BLAST-style seed-and-extend search with a word index, X-drop extension and cautiously explained Karlin-Altschul E-values and bit scores.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Edit Distance and Alignment Scoring",
+    "Global Alignment: Needleman–Wunsch",
+    "Local Alignment and Scoring Matrices",
+    "Affine Gaps and Multiple Alignment",
+    "Seed-and-Extend Search: BLAST"
+   ],
+   "es": {
+    "title": "Alineación de secuencias",
+    "description": "Cómo comparan secuencias los biólogos, construido desde cero en Python con la biblioteca estándar: la distancia de edición como programación dinámica con la tabla completa y el rastreo hacia atrás, por qué la recursión simple explota, la alineación global con Needleman-Wunsch y el efecto del esquema de puntaje, el número de alineaciones posibles, el puntaje con memoria lineal, la alineación local con Smith-Waterman en ADN y en proteínas con la matriz BLOSUM62 real, identidad frente a similitud, penalizaciones de huecos afines con las tres tablas de Gotoh, una pequeña alineación múltiple progresiva y la búsqueda estilo BLAST de semilla y extensión con un índice de palabras, extensión con caída X y valores E y puntajes en bits de Karlin-Altschul explicados con cautela."
+   }
+  },
+  {
+   "id": "bio-genomes",
+   "title": "Genome Assembly and Fast Search",
+   "description": "How a genome is rebuilt from millions of short reads and how reads are mapped back to it, in standard-library Python on seeded synthetic data: simulated sequencing with coverage, the Lander-Waterman prediction of uncovered bases, Phred qualities and the k-mer spectrum that separates errors from real k-mers, overlap graphs and greedy shortest-superstring assembly and why repeats break it, de Bruijn graphs, Hierholzer's Eulerian path and why larger k removes ambiguity, suffix arrays with binary search, the Burrows-Wheeler transform and its inversion by LF mapping, and an FM-index with rank checkpoints, backward search and a sampled suffix array, compared with naive and Z-algorithm matching.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Sequencing Reads, Errors and Coverage",
+    "Overlap Graphs and the Assembly Problem",
+    "De Bruijn Graphs and Eulerian Paths",
+    "Suffix Arrays and the Burrows–Wheeler Transform",
+    "Read Mapping with the FM-Index"
+   ],
+   "es": {
+    "title": "Ensamblaje de genomas y búsqueda rápida",
+    "description": "Cómo se reconstruye un genoma a partir de millones de lecturas cortas y cómo se mapean las lecturas de vuelta, en Python con la biblioteca estándar y datos sintéticos con semilla: secuenciación simulada con cobertura, la predicción de Lander-Waterman de bases sin cubrir, calidades Phred y el espectro de k-meros que separa errores de k-meros reales, grafos de traslape y ensamblaje voraz de la supercadena más corta y por qué las repeticiones lo rompen, grafos de De Bruijn, el camino euleriano de Hierholzer y por qué un k mayor elimina la ambigüedad, arreglos de sufijos con búsqueda binaria, la transformada de Burrows-Wheeler y su inversión con el mapeo LF, y un índice FM con puntos de control de rango, búsqueda hacia atrás y un arreglo de sufijos muestreado, comparado con la búsqueda ingenua y el algoritmo Z."
+   }
+  },
+  {
+   "id": "bio-evolution",
+   "title": "Evolution, Phylogenetics and Statistical Models",
+   "description": "How sequences reveal evolutionary history and how statistics finds structure in genomes, in standard-library Python on simulated data: substitutions simulated along a known tree, p-distance versus the Jukes-Cantor correction and saturation, distance matrices and the four-point condition, UPGMA and why its molecular-clock assumption fails, neighbour joining with exact branch lengths on additive data, Fitch small parsimony, informative sites and the explosion of tree space, a two-state hidden Markov model for CpG-island-like regions decoded with Viterbi and scored with the forward algorithm, and a balanced look at genomics at scale: genotype likelihoods from read pileups, Hardy-Weinberg proportions, a toy case-control association test with multiple-testing correction, and how few SNPs identify a person.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Evolutionary Distance and Distance Matrices",
+    "Building Trees: UPGMA and Neighbour Joining",
+    "Parsimony and Character-Based Trees",
+    "Hidden Markov Models for Biology",
+    "Variants, GWAS and Genetic Privacy"
+   ],
+   "es": {
+    "title": "Evolución, filogenética y modelos estadísticos",
+    "description": "Cómo las secuencias revelan la historia evolutiva y cómo la estadística encuentra estructura en los genomas, en Python con la biblioteca estándar y datos simulados: sustituciones simuladas a lo largo de un árbol conocido, la distancia p frente a la corrección de Jukes-Cantor y la saturación, matrices de distancias y la condición de los cuatro puntos, UPGMA y por qué falla su supuesto de reloj molecular, neighbour joining con longitudes de rama exactas en datos aditivos, la parsimonia pequeña de Fitch, los sitios informativos y la explosión del espacio de árboles, un modelo oculto de Markov de dos estados para regiones tipo islas CpG decodificado con Viterbi y evaluado con el algoritmo forward, y una mirada equilibrada a la genómica a gran escala: verosimilitudes de genotipos a partir de apilamientos de lecturas, proporciones de Hardy-Weinberg, una prueba de asociación de casos y controles de juguete con corrección por pruebas múltiples, y cuán pocos SNP identifican a una persona."
    }
   }
  ]

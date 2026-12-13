@@ -90,7 +90,8 @@ const CATEGORY_ROUTE_MAP = {
     'information-retrieval': '/information-retrieval',
     'formal-methods': '/formal-methods',
     'quantum-computing': '/quantum-computing',
-    'robotics': '/robotics'
+    'robotics': '/robotics',
+    'bioinformatics': '/bioinformatics'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -152,7 +153,8 @@ const CATEGORY_LABEL_MAP = {
     'information-retrieval': 'Information Retrieval & Search Engines',
     'formal-methods': 'Formal Methods & Verification',
     'quantum-computing': 'Quantum Computing',
-    'robotics': 'Robotics'
+    'robotics': 'Robotics',
+    'bioinformatics': 'Bioinformatics'
 };
 
 const ROUTE_PAGES = [
@@ -704,6 +706,15 @@ const ROUTE_PAGES = [
         heading: 'Robotics',
         lead: 'Make machines move, sense and decide: kinematics and feedback control, Kalman and particle filters, mapping, motion planning and behaviour, all simulated in live canvas pages.',
         moduleCategory: 'robotics'
+    },
+    {
+        route: '/bioinformatics',
+        filename: 'bioinformatics.html',
+        title: 'Bioinformatics | CS Course Atlas',
+        description: 'Learn bioinformatics algorithms from scratch in Python, with the biology explained from zero: DNA, RNA, proteins, the central dogma and the genetic code, mutations, GC skew and replication origins, k-mers and motif finding, open reading frames, edit distance, Needleman-Wunsch and Smith-Waterman alignment with BLOSUM62, affine gaps, multiple alignment and BLAST-style search, sequencing coverage, overlap and de Bruijn graph assembly with Eulerian paths, suffix arrays, the Burrows-Wheeler transform and FM-index read mapping, Jukes-Cantor distances, UPGMA and neighbour joining, parsimony, hidden Markov models for CpG islands, variant calling, GWAS and genetic privacy.',
+        heading: 'Bioinformatics',
+        lead: 'The algorithms behind modern biology: DNA as data, sequence alignment, genome assembly and read mapping, evolutionary trees and hidden Markov models, built from scratch in Python.',
+        moduleCategory: 'bioinformatics'
     },
     {
         route: '/flashcards',
