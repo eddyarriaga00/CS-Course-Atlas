@@ -49,7 +49,8 @@
   "nlp",
   "computer-vision",
   "capstone",
-  "game-design"
+  "game-design",
+  "game-math"
  ],
  "sequence": [
   "python-first-programs",
@@ -281,7 +282,11 @@
   "gdes-foundations",
   "gdes-mechanics",
   "gdes-levels",
-  "gdes-testing"
+  "gdes-testing",
+  "gm-vectors-trig",
+  "gm-physics",
+  "gm-collision",
+  "gm-curves-procedural"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -513,7 +518,11 @@
   "gdes-foundations": "game-design",
   "gdes-mechanics": "game-design",
   "gdes-levels": "game-design",
-  "gdes-testing": "game-design"
+  "gdes-testing": "game-design",
+  "gm-vectors-trig": "game-math",
+  "gm-physics": "game-math",
+  "gm-collision": "game-math",
+  "gm-curves-procedural": "game-math"
  },
  "modules": [
   {
@@ -4419,6 +4428,74 @@
    "es": {
     "title": "Pruebas con jugadores y producción",
     "description": "Convertir un diseño en un juego terminado con jugadores reales y fechas reales, con cada número resuelto a mano: planear pruebas con preguntas claras, observación con pensamiento en voz alta y métricas, analizar resultados (embudos de finalización, mapas de calor de muertes dibujados como cuadrículas, medianas, promedios de encuestas), priorizar comentarios por impacto y esfuerzo, alcance y producción (hitos, rebanada vertical, estimaciones con margen, recortar funciones) y una mirada equilibrada y basada en hechos a la ética: patrones oscuros, cajas de botín y mecánicas parecidas al juego de apuestas, y monetización justa."
+   }
+  },
+  {
+   "id": "gm-vectors-trig",
+   "title": "Vectors and Trigonometry for Games",
+   "description": "The everyday math of game code, past the basics of moving with vectors: dot products for field-of-view and facing checks, cross products for left or right and polygon winding, atan2 for aiming, shortest-way turning, rotating points, polar movement and orbits, projection and reflection for sliding along walls and bouncing, lerp, smoothstep and slerp, frame-rate-independent smoothing with exponential decay, and local versus world space with parent transforms. Every page draws the vectors and checks the numbers.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Vector Operations in Practice",
+    "Angles and Trigonometry",
+    "Projection and Reflection",
+    "Interpolation and Smoothing",
+    "Coordinate Spaces"
+   ],
+   "es": {
+    "title": "Vectores y trigonometría para videojuegos",
+    "description": "Las matemáticas de todos los días en el código de un juego, más allá de lo básico de moverse con vectores: el producto punto para campos de visión y comprobar hacia dónde mira algo, el producto cruz para saber izquierda o derecha y el sentido de un polígono, atan2 para apuntar, girar por el camino más corto, rotar puntos, movimiento polar y órbitas, proyección y reflexión para deslizarse por paredes y rebotar, lerp, smoothstep y slerp, suavizado independiente de la tasa de cuadros con decaimiento exponencial, y espacio local frente a espacio del mundo con transformaciones padre-hijo. Cada página dibuja los vectores y comprueba los números."
+   }
+  },
+  {
+   "id": "gm-physics",
+   "title": "Game Physics",
+   "description": "How a game simulates motion and contact well enough to feel right and stay stable: explicit Euler, semi-implicit Euler and Verlet integration with their energy drift measured, forces, mass and impulses (springs, damping, drag, knockback), projectile motion and solving for the launch angles that hit a target, impulse-based collision response between circles with restitution, friction and positional correction, and stability with fixed timesteps, sub-stepping, tunnelling and continuous collision detection.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Integration Methods",
+    "Forces, Mass and Impulses",
+    "Projectile Motion and Aiming",
+    "Rigid-Body Collision Response",
+    "Stable Simulation"
+   ],
+   "es": {
+    "title": "Física para videojuegos",
+    "description": "Cómo un juego simula el movimiento y el contacto lo bastante bien como para que se sienta correcto y se mantenga estable: integración con Euler explícito, Euler semiimplícito y Verlet midiendo su deriva de energía, fuerzas, masa e impulsos (resortes, amortiguamiento, resistencia del aire, retroceso), movimiento de proyectiles y cómo calcular los ángulos de lanzamiento que dan en un blanco, respuesta a colisiones entre círculos basada en impulsos con restitución, fricción y corrección de posición, y estabilidad con paso de tiempo fijo, subpasos, efecto túnel y detección continua de colisiones."
+   }
+  },
+  {
+   "id": "gm-collision",
+   "title": "Collision Detection in Depth",
+   "description": "The collision machinery behind physics engines and character movement: the separating axis theorem for rotated boxes and convex polygons with the minimum translation vector, raycasting against circles, boxes and segments for line of sight and lasers, grid traversal with DDA, broad phases (uniform grid, spatial hash, sweep and prune) that cut thousands of pair tests to a few hundred, swept tests and time of impact with sliding, and a character controller that climbs steps and slopes and snaps to the ground.",
+   "difficulty": "intermediate",
+   "topics": [
+    "The Separating Axis Theorem",
+    "Raycasting",
+    "Broad Phase",
+    "Swept Collisions and Time of Impact",
+    "Character Controllers"
+   ],
+   "es": {
+    "title": "Detección de colisiones a fondo",
+    "description": "La maquinaria de colisiones detrás de los motores de física y del movimiento de personajes: el teorema del eje separador para cajas rotadas y polígonos convexos con el vector mínimo de traslación, lanzamiento de rayos contra círculos, cajas y segmentos para línea de visión y láseres, recorrido de cuadrículas con DDA, fases amplias (cuadrícula uniforme, hash espacial, barrido y poda) que reducen miles de pruebas por pares a unos cientos, pruebas de barrido y tiempo de impacto con deslizamiento, y un controlador de personaje que sube escalones y pendientes y se pega al suelo."
+   }
+  },
+  {
+   "id": "gm-curves-procedural",
+   "title": "Curves, Randomness and Procedural Math",
+   "description": "The math behind smooth motion and generated worlds: Bézier curves with de Casteljau, Catmull-Rom splines through waypoints and moving along them at constant speed with an arc-length table, easing functions and tweens, seeded random number generators, dice distributions, Fisher-Yates shuffles, shuffle bags, weighted loot tables and pity timers, value and gradient noise with octaves for terrain, and procedural generation with cellular-automaton caves, random walks and evenly spaced points, all reproducible from a seed.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Bézier and Catmull-Rom Curves",
+    "Easing and Tweening",
+    "Randomness for Games",
+    "Noise",
+    "Procedural Generation"
+   ],
+   "es": {
+    "title": "Curvas, aleatoriedad y matemáticas procedurales",
+    "description": "Las matemáticas detrás del movimiento suave y de los mundos generados: curvas de Bézier con de Casteljau, splines de Catmull-Rom que pasan por puntos de ruta y cómo recorrerlas a rapidez constante con una tabla de longitud de arco, funciones de suavizado e interpolaciones animadas (tweens), generadores de números aleatorios con semilla, distribuciones de dados, mezclas de Fisher-Yates, bolsas de mezcla, tablas de botín ponderadas y contadores de lástima, ruido de valor y de gradiente con octavas para terrenos, y generación procedural con cuevas de autómatas celulares, caminatas aleatorias y puntos espaciados de forma pareja, todo reproducible a partir de una semilla."
    }
   }
  ]

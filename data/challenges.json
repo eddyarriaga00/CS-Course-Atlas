@@ -29761,5 +29761,669 @@
     "es": "= cajas = 1 / 0.02 = 50\n---\n= costo = 50 × $1.50 = $75\n∴ $75"
    }
   }
+ ],
+ "gm-vectors-trig": [
+  {
+   "id": "gm-can-see",
+   "lang": "js",
+   "title": {
+    "en": "Field-of-view check",
+    "es": "Comprobar el campo de visión"
+   },
+   "prompt": {
+    "en": "Write `canSee(guard, facing, target, fovDeg, range)`. Points and directions are `{x, y}`; `facing` may have any length. Return true when the target is within `range` of the guard (inclusive) and the angle between `facing` and the direction to the target is at most `fovDeg / 2`. Use the dot product of normalised vectors, not angles.",
+    "es": "Escribe `canSee(guard, facing, target, fovDeg, range)`. Los puntos y direcciones son `{x, y}`; `facing` puede tener cualquier longitud. Devuelve true cuando el objetivo está a `range` o menos del guardia y el ángulo entre `facing` y la dirección hacia el objetivo es como mucho `fovDeg / 2`. Usa el producto punto de vectores normalizados, no ángulos."
+   },
+   "starter": "function canSee(guard, facing, target, fovDeg, range) {\n  const dx = target.x - guard.x, dy = target.y - guard.y;\n  return dx * facing.x + dy * facing.y > 0;\n}\n",
+   "solution": "function canSee(guard, facing, target, fovDeg, range) {\n  const dx = target.x - guard.x, dy = target.y - guard.y;\n  const dist = Math.hypot(dx, dy), flen = Math.hypot(facing.x, facing.y);\n  if (dist > range) return false;\n  const cos = (dx * facing.x + dy * facing.y) / (dist * flen);\n  return cos >= Math.cos(fovDeg / 2 * Math.PI / 180);\n}\n",
+   "hint": {
+    "en": "Compute the distance first and reject targets beyond `range`. Then divide the dot product by both lengths to get the cosine of the angle, and compare it with `Math.cos(fovDeg / 2 * Math.PI / 180)`.",
+    "es": "Calcula primero la distancia y descarta los objetivos más allá de `range`. Luego divide el producto punto entre ambas longitudes para obtener el coseno del ángulo, y compáralo con `Math.cos(fovDeg / 2 * Math.PI / 180)`."
+   },
+   "tests": [
+    [
+     "canSee({x:0,y:0},{x:1,y:0},{x:10,y:2},90,50)",
+     "true"
+    ],
+    [
+     "canSee({x:0,y:0},{x:1,y:0},{x:5,y:10},90,50)",
+     "false"
+    ],
+    [
+     "canSee({x:0,y:0},{x:3,y:0},{x:60,y:0},90,50)",
+     "false"
+    ],
+    [
+     "canSee({x:10,y:10},{x:0,y:-5},{x:13,y:2},60,20)",
+     "true"
+    ],
+    [
+     "canSee({x:0,y:0},{x:1,y:1},{x:0,y:20},100,30)",
+     "true"
+    ]
+   ]
+  },
+  {
+   "id": "gm-reflect",
+   "lang": "js",
+   "title": {
+    "en": "Reflect a velocity",
+    "es": "Reflejar una velocidad"
+   },
+   "prompt": {
+    "en": "Write `reflect(v, n, e)` that returns the velocity `{x, y}` after `v` bounces off a surface with unit normal `n`, with restitution `e` (1 = perfect bounce, 0 = no bounce). If `v` is not moving into the surface (`v.n >= 0`) return `v` unchanged.",
+    "es": "Escribe `reflect(v, n, e)` que devuelva la velocidad `{x, y}` después de que `v` rebota en una superficie de normal unitaria `n`, con restitución `e` (1 = rebote perfecto, 0 = sin rebote). Si `v` no se mueve hacia la superficie (`v.n >= 0`) devuelve `v` sin cambios."
+   },
+   "starter": "function reflect(v, n, e) {\n  return { x: -v.x * e, y: -v.y * e };\n}\n",
+   "solution": "function reflect(v, n, e) {\n  const d = v.x * n.x + v.y * n.y;\n  if (d >= 0) return { x: v.x, y: v.y };\n  return { x: v.x - (1 + e) * d * n.x, y: v.y - (1 + e) * d * n.y };\n}\n",
+   "hint": {
+    "en": "Compute `d = v.n`. The normal part of the velocity is `d * n`; subtract it `(1 + e)` times: `v - (1 + e) * d * n`, for x and y.",
+    "es": "Calcula `d = v.n`. La parte normal de la velocidad es `d * n`; réstala `(1 + e)` veces: `v - (1 + e) * d * n`, para x y para y."
+   },
+   "tests": [
+    [
+     "(r => [r.x, r.y])(reflect({x:3,y:4},{x:0,y:-1},1))",
+     "[3,-4]"
+    ],
+    [
+     "(r => [r.x, r.y])(reflect({x:3,y:4},{x:0,y:-1},0.5))",
+     "[3,-2]"
+    ],
+    [
+     "(r => [r.x, r.y])(reflect({x:3,y:4},{x:0,y:-1},0))",
+     "[3,0]"
+    ],
+    [
+     "(r => [+r.x.toFixed(3), +r.y.toFixed(3)])(reflect({x:120,y:0},{x:-Math.SQRT1_2,y:-Math.SQRT1_2},1))",
+     "[0,-120]"
+    ],
+    [
+     "(r => [r.x, r.y])(reflect({x:3,y:-4},{x:0,y:-1},1))",
+     "[3,-4]"
+    ]
+   ]
+  },
+  {
+   "id": "gm-angle-to",
+   "lang": "js",
+   "title": {
+    "en": "Angle to a target",
+    "es": "Ángulo hacia un objetivo"
+   },
+   "prompt": {
+    "en": "Write `turnToward(from, angleDeg, to)` for a turret at `from` currently pointing at `angleDeg`. Return the signed number of degrees it must turn to face `to` the short way, in the range [-180, 180). Use `Math.atan2` (canvas convention: y points down).",
+    "es": "Escribe `turnToward(from, angleDeg, to)` para una torreta en `from` que apunta a `angleDeg`. Devuelve cuántos grados con signo debe girar para mirar hacia `to` por el camino corto, en el rango [-180, 180). Usa `Math.atan2` (convención del canvas: la y apunta hacia abajo)."
+   },
+   "starter": "function turnToward(from, angleDeg, to) {\n  const want = Math.atan((to.y - from.y) / (to.x - from.x)) * 180 / Math.PI;\n  return want - angleDeg;\n}\n",
+   "solution": "function turnToward(from, angleDeg, to) {\n  const want = Math.atan2(to.y - from.y, to.x - from.x) * 180 / Math.PI;\n  const d = want - angleDeg;\n  return ((d + 180) % 360 + 360) % 360 - 180;\n}\n",
+   "hint": {
+    "en": "The wanted angle is `Math.atan2(dy, dx) * 180 / Math.PI`. Wrap the difference with `((d + 180) % 360 + 360) % 360 - 180`; the extra `+ 360` handles negative remainders.",
+    "es": "El ángulo deseado es `Math.atan2(dy, dx) * 180 / Math.PI`. Ajusta la diferencia con `((d + 180) % 360 + 360) % 360 - 180`; el `+ 360` extra resuelve los residuos negativos."
+   },
+   "tests": [
+    [
+     "+turnToward({x:0,y:0},0,{x:0,y:10}).toFixed(1)",
+     "90"
+    ],
+    [
+     "+turnToward({x:0,y:0},170,{x:-10,y:-1.763}).toFixed(1)",
+     "20"
+    ],
+    [
+     "+turnToward({x:5,y:5},-90,{x:-5,y:-5}).toFixed(1)",
+     "-45"
+    ],
+    [
+     "+turnToward({x:0,y:0},350,{x:10,y:0}).toFixed(1)",
+     "10"
+    ],
+    [
+     "+turnToward({x:0,y:0},0,{x:-10,y:0}).toFixed(1)",
+     "-180"
+    ]
+   ]
+  },
+  {
+   "id": "gm-damp",
+   "lang": "js",
+   "title": {
+    "en": "Frame-rate-independent smoothing",
+    "es": "Suavizado independiente de los cuadros"
+   },
+   "prompt": {
+    "en": "Write `damp(current, target, k, dt)` that moves `current` towards `target` with exponential smoothing at rate `k` per second over a time step `dt`, so that two steps of `dt / 2` give the same result as one step of `dt`.",
+    "es": "Escribe `damp(current, target, k, dt)` que acerque `current` a `target` con suavizado exponencial a una tasa `k` por segundo durante un paso de tiempo `dt`, de modo que dos pasos de `dt / 2` den el mismo resultado que un paso de `dt`."
+   },
+   "starter": "function damp(current, target, k, dt) {\n  return current + (target - current) * k * dt;\n}\n",
+   "solution": "function damp(current, target, k, dt) {\n  return target + (current - target) * Math.exp(-k * dt);\n}\n",
+   "hint": {
+    "en": "After `dt` seconds the remaining gap is multiplied by `Math.exp(-k * dt)`. So return `target + (current - target) * Math.exp(-k * dt)`, which is the same as `lerp(current, target, 1 - Math.exp(-k * dt))`.",
+    "es": "Después de `dt` segundos la distancia que falta se multiplica por `Math.exp(-k * dt)`. Así que devuelve `target + (current - target) * Math.exp(-k * dt)`, que es lo mismo que `lerp(current, target, 1 - Math.exp(-k * dt))`."
+   },
+   "tests": [
+    [
+     "+damp(0, 100, 5, 0.1).toFixed(3)",
+     "39.347"
+    ],
+    [
+     "+damp(damp(0, 100, 5, 0.05), 100, 5, 0.05).toFixed(3)",
+     "39.347"
+    ],
+    [
+     "+damp(50, 50, 8, 0.016).toFixed(3)",
+     "50"
+    ],
+    [
+     "+damp(10, -10, 2, 1).toFixed(3)",
+     "-7.293"
+    ],
+    [
+     "+damp(0, 1, 30, 0.1).toFixed(3)",
+     "0.95"
+    ]
+   ]
+  }
+ ],
+ "gm-physics": [
+  {
+   "id": "gm-semi-implicit",
+   "lang": "js",
+   "title": {
+    "en": "Semi-implicit Euler step",
+    "es": "Paso de Euler semiimplícito"
+   },
+   "prompt": {
+    "en": "Write `step(state, accel, dt)` where `state` is `{x, v}` (one dimension) and `accel(x, v)` returns the acceleration. Return a NEW object `{x, v}` after one semi-implicit Euler step: update the velocity first, then move with the new velocity.",
+    "es": "Escribe `step(state, accel, dt)` donde `state` es `{x, v}` (una dimensión) y `accel(x, v)` devuelve la aceleración. Devuelve un objeto NUEVO `{x, v}` después de un paso de Euler semiimplícito: primero actualiza la velocidad y luego avanza con la velocidad nueva."
+   },
+   "starter": "function step(state, accel, dt) {\n  const a = accel(state.x, state.v);\n  return { x: state.x + state.v * dt, v: state.v + a * dt };\n}\n",
+   "solution": "function step(state, accel, dt) {\n  const v = state.v + accel(state.x, state.v) * dt;\n  return { x: state.x + v * dt, v };\n}\n",
+   "hint": {
+    "en": "Compute the new velocity `v = state.v + accel(state.x, state.v) * dt` first, then use that `v` (not `state.v`) to move: `x = state.x + v * dt`.",
+    "es": "Calcula primero la velocidad nueva `v = state.v + accel(state.x, state.v) * dt` y luego usa esa `v` (no `state.v`) para avanzar: `x = state.x + v * dt`."
+   },
+   "tests": [
+    [
+     "(s => [s.x, s.v])(step({x: 0, v: 0}, () => 10, 0.5))",
+     "[2.5,5]"
+    ],
+    [
+     "(s => [s.x, s.v])(step({x: 10, v: 2}, () => 0, 1))",
+     "[12,2]"
+    ],
+    [
+     "(s => [+s.x.toFixed(4), +s.v.toFixed(4)])(step({x: 1, v: 0}, (x) => -40 * x, 0.1))",
+     "[0.6,-4]"
+    ],
+    [
+     "(() => { let s = {x: 0, v: 0}; for (let i = 0; i < 60; i++) s = step(s, () => 980, 1 / 60); return +s.x.toFixed(2); })()",
+     "498.17"
+    ],
+    [
+     "(() => { const s = {x: 3, v: 1}; step(s, () => 5, 1); return [s.x, s.v]; })()",
+     "[3,1]"
+    ]
+   ]
+  },
+  {
+   "id": "gm-collide-1d",
+   "lang": "js",
+   "title": {
+    "en": "Head-on collision with restitution",
+    "es": "Choque frontal con restitución"
+   },
+   "prompt": {
+    "en": "Write `collide(m1, v1, m2, v2, e)` for two bodies on a line (body 1 on the left, body 2 on the right). If they are approaching, apply the impulse `j = -(1 + e)(v2 - v1) / (1/m1 + 1/m2)` and return `[newV1, newV2]`; if they are not approaching (`v2 - v1 >= 0`) return `[v1, v2]` unchanged.",
+    "es": "Escribe `collide(m1, v1, m2, v2, e)` para dos cuerpos sobre una recta (el cuerpo 1 a la izquierda y el 2 a la derecha). Si se están acercando, aplica el impulso `j = -(1 + e)(v2 - v1) / (1/m1 + 1/m2)` y devuelve `[nuevaV1, nuevaV2]`; si no se acercan (`v2 - v1 >= 0`) devuelve `[v1, v2]` sin cambios."
+   },
+   "starter": "function collide(m1, v1, m2, v2, e) {\n  return [-v1 * e, -v2 * e];\n}\n",
+   "solution": "function collide(m1, v1, m2, v2, e) {\n  const vrel = v2 - v1;\n  if (vrel >= 0) return [v1, v2];\n  const j = -(1 + e) * vrel / (1 / m1 + 1 / m2);\n  return [v1 - j / m1, v2 + j / m2];\n}\n",
+   "hint": {
+    "en": "The normal points from body 1 to body 2 (+1), so body 1 receives `-j` and body 2 receives `+j`: `v1 - j / m1` and `v2 + j / m2`.",
+    "es": "La normal apunta del cuerpo 1 al cuerpo 2 (+1), así que el cuerpo 1 recibe `-j` y el cuerpo 2 recibe `+j`: `v1 - j / m1` y `v2 + j / m2`."
+   },
+   "tests": [
+    [
+     "collide(1, 120, 3, 0, 1)",
+     "[-60,60]"
+    ],
+    [
+     "collide(1, 120, 3, 0, 0)",
+     "[30,30]"
+    ],
+    [
+     "collide(1, 120, 3, 0, 0.5)",
+     "[-15,45]"
+    ],
+    [
+     "collide(2, 10, 2, -10, 1)",
+     "[-10,10]"
+    ],
+    [
+     "collide(1, -5, 1, 5, 1)",
+     "[-5,5]"
+    ]
+   ]
+  },
+  {
+   "id": "gm-launch-angle",
+   "lang": "js",
+   "title": {
+    "en": "Launch angle to hit a target",
+    "es": "Ángulo de lanzamiento para dar en el blanco"
+   },
+   "prompt": {
+    "en": "Write `launchAngle(v, g, dx, dy)` that returns the LOW launch angle in degrees that sends a projectile with speed `v` under gravity `g` through a target `dx > 0` away horizontally and `dy` higher (y up). Return `null` when the target is out of reach.",
+    "es": "Escribe `launchAngle(v, g, dx, dy)` que devuelva el ángulo de lanzamiento BAJO, en grados, que hace pasar un proyectil con rapidez `v` y gravedad `g` por un blanco a `dx > 0` de distancia horizontal y `dy` más arriba (y hacia arriba). Devuelve `null` cuando el blanco está fuera de alcance."
+   },
+   "starter": "function launchAngle(v, g, dx, dy) {\n  return 45;\n}\n",
+   "solution": "function launchAngle(v, g, dx, dy) {\n  const v2 = v * v;\n  const disc = v2 * v2 - g * (g * dx * dx + 2 * dy * v2);\n  if (disc < 0) return null;\n  return Math.atan((v2 - Math.sqrt(disc)) / (g * dx)) * 180 / Math.PI;\n}\n",
+   "hint": {
+    "en": "Compute the discriminant `v^4 - g(g dx^2 + 2 dy v^2)`. If it is negative return null; otherwise the low angle is `atan((v^2 - sqrt(disc)) / (g dx))`, converted to degrees.",
+    "es": "Calcula el discriminante `v^4 - g(g dx^2 + 2 dy v^2)`. Si es negativo devuelve null; si no, el ángulo bajo es `atan((v^2 - sqrt(disc)) / (g dx))`, convertido a grados."
+   },
+   "tests": [
+    [
+     "+launchAngle(400, 500, 240, 60).toFixed(2)",
+     "45"
+    ],
+    [
+     "launchAngle(380, 500, 240, 60)",
+     "null"
+    ],
+    [
+     "+launchAngle(400, 500, 320, 0).toFixed(2)",
+     "45"
+    ],
+    [
+     "+launchAngle(400, 500, 277.128, 0).toFixed(2)",
+     "30"
+    ],
+    [
+     "+launchAngle(300, 980, 50, -40).toFixed(2)",
+     "-25.09"
+    ]
+   ]
+  },
+  {
+   "id": "gm-substeps",
+   "lang": "js",
+   "title": {
+    "en": "Sub-steps against tunnelling",
+    "es": "Subpasos contra el efecto túnel"
+   },
+   "prompt": {
+    "en": "Write `substepsNeeded(speed, dt, thickness)` that returns the smallest whole number of sub-steps (at least 1) so that an object moving at `speed` (px/s) never moves more than `thickness` px in one sub-step of a `dt`-second tick.",
+    "es": "Escribe `substepsNeeded(speed, dt, thickness)` que devuelva el menor número entero de subpasos (al menos 1) para que un objeto que se mueve a `speed` (px/s) nunca avance más de `thickness` px en un subpaso de un tick de `dt` segundos."
+   },
+   "starter": "function substepsNeeded(speed, dt, thickness) {\n  return Math.round(speed * dt / thickness);\n}\n",
+   "solution": "function substepsNeeded(speed, dt, thickness) {\n  return Math.max(1, Math.ceil(speed * dt / thickness - 1e-9));\n}\n",
+   "hint": {
+    "en": "The distance per tick is `speed * dt`; divide by the thickness and round UP with `Math.ceil`, then make sure the result is at least 1. A tiny tolerance avoids an extra step from floating-point noise.",
+    "es": "La distancia por tick es `speed * dt`; divídela entre el grosor y redondea HACIA ARRIBA con `Math.ceil`, y luego asegúrate de que el resultado sea al menos 1. Una tolerancia muy pequeña evita un paso extra por el ruido del punto flotante."
+   },
+   "tests": [
+    [
+     "substepsNeeded(1500, 1/60, 8)",
+     "4"
+    ],
+    [
+     "substepsNeeded(1200, 1/60, 6)",
+     "4"
+    ],
+    [
+     "substepsNeeded(100, 1/60, 8)",
+     "1"
+    ],
+    [
+     "substepsNeeded(0, 1/60, 8)",
+     "1"
+    ],
+    [
+     "substepsNeeded(3000, 1/60, 7)",
+     "8"
+    ]
+   ]
+  }
+ ],
+ "gm-collision": [
+  {
+   "id": "gm-sat-boxes",
+   "lang": "js",
+   "title": {
+    "en": "SAT for two rotated boxes",
+    "es": "SAT para dos cajas rotadas"
+   },
+   "prompt": {
+    "en": "Write `boxesOverlap(a, b)` for rotated rectangles given as `{x, y, w, h, angle}` where `(x, y)` is the CENTRE and `angle` is in degrees. Return true when they overlap (projections overlap by more than 0 on every axis) and false when they only touch or are apart. Use the separating axis theorem on the boxes' edge normals.",
+    "es": "Escribe `boxesOverlap(a, b)` para rectángulos rotados dados como `{x, y, w, h, angle}`, donde `(x, y)` es el CENTRO y `angle` está en grados. Devuelve true cuando se superponen (las proyecciones se superponen en más de 0 en todos los ejes) y false cuando solo se tocan o están separados. Usa el teorema del eje separador con las normales de las aristas de las cajas."
+   },
+   "starter": "function boxesOverlap(a, b) {\n  // only correct when both angles are 0\n  return Math.abs(a.x - b.x) * 2 < a.w + b.w && Math.abs(a.y - b.y) * 2 < a.h + b.h;\n}\n",
+   "solution": "function boxesOverlap(a, b) {\n  const corners = (r) => {\n    const t = r.angle * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);\n    return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => {\n      const x = i * r.w / 2, y = j * r.h / 2;\n      return { x: r.x + x * c - y * s, y: r.y + x * s + y * c };\n    });\n  };\n  const A = corners(a), B = corners(b);\n  const axes = [a, b].flatMap((r) => {\n    const t = r.angle * Math.PI / 180;\n    return [{ x: Math.cos(t), y: Math.sin(t) }, { x: -Math.sin(t), y: Math.cos(t) }];\n  });\n  for (const ax of axes) {\n    const pa = A.map((p) => p.x * ax.x + p.y * ax.y), pb = B.map((p) => p.x * ax.x + p.y * ax.y);\n    const overlap = Math.min(Math.max(...pa), Math.max(...pb)) - Math.max(Math.min(...pa), Math.min(...pb));\n    if (overlap <= 1e-9) return false;\n  }\n  return true;\n}\n",
+   "hint": {
+    "en": "Build the 4 corners of each box by rotating (±w/2, ±h/2) and adding the centre. The axes are each box's own x and y directions, (cos, sin) and (-sin, cos). Project all corners on each axis (dot product); if the intervals do not overlap on any axis, return false.",
+    "es": "Construye las 4 esquinas de cada caja rotando (±w/2, ±h/2) y sumando el centro. Los ejes son las direcciones x e y propias de cada caja, (cos, sen) y (-sen, cos). Proyecta todas las esquinas sobre cada eje (producto punto); si los intervalos no se superponen en algún eje, devuelve false."
+   },
+   "tests": [
+    [
+     "boxesOverlap({x:0,y:0,w:10,h:10,angle:0},{x:8,y:0,w:10,h:10,angle:0})",
+     "true"
+    ],
+    [
+     "boxesOverlap({x:0,y:0,w:10,h:10,angle:0},{x:10,y:0,w:10,h:10,angle:0})",
+     "false"
+    ],
+    [
+     "boxesOverlap({x:0,y:0,w:10,h:10,angle:0},{x:11.5,y:0,w:10,h:10,angle:45})",
+     "true"
+    ],
+    [
+     "boxesOverlap({x:0,y:0,w:10,h:10,angle:0},{x:9,y:9,w:10,h:10,angle:45})",
+     "false"
+    ],
+    [
+     "boxesOverlap({x:0,y:0,w:40,h:4,angle:30},{x:15,y:6,w:4,h:4,angle:0})",
+     "true"
+    ],
+    [
+     "boxesOverlap({x:0,y:0,w:40,h:4,angle:30},{x:10,y:-6,w:4,h:4,angle:0})",
+     "false"
+    ]
+   ]
+  },
+  {
+   "id": "gm-ray-aabb",
+   "lang": "js",
+   "title": {
+    "en": "Ray against a box",
+    "es": "Rayo contra una caja"
+   },
+   "prompt": {
+    "en": "Write `rayBox(o, d, box)` that returns the smallest `t >= 0` where the ray `o + t d` enters the axis-aligned box `{x, y, w, h}` (top-left corner and size), `0` if `o` is already inside, or `null` if the ray misses. `d` may have zero components.",
+    "es": "Escribe `rayBox(o, d, box)` que devuelva el menor `t >= 0` en el que el rayo `o + t d` entra en la caja alineada a los ejes `{x, y, w, h}` (esquina superior izquierda y tamaño), `0` si `o` ya está dentro, o `null` si el rayo no la toca. `d` puede tener componentes en cero."
+   },
+   "starter": "function rayBox(o, d, box) {\n  return (box.x - o.x) / d.x;\n}\n",
+   "solution": "function rayBox(o, d, box) {\n  let t0 = 0, t1 = Infinity;\n  for (const [oa, da, lo, hi] of [[o.x, d.x, box.x, box.x + box.w], [o.y, d.y, box.y, box.y + box.h]]) {\n    if (da === 0) { if (oa < lo || oa > hi) return null; continue; }\n    let a = (lo - oa) / da, b = (hi - oa) / da;\n    if (a > b) [a, b] = [b, a];\n    t0 = Math.max(t0, a); t1 = Math.min(t1, b);\n    if (t0 > t1) return null;\n  }\n  return t0;\n}\n",
+   "hint": {
+    "en": "Slab method: start with `t0 = 0, t1 = Infinity`. For each axis compute the t where the ray crosses the two sides, swap them if needed, then `t0 = max(t0, near)` and `t1 = min(t1, far)`. If `t0 > t1` it misses. A zero direction component misses unless the origin is between the sides.",
+    "es": "Método de franjas: empieza con `t0 = 0, t1 = Infinity`. Para cada eje calcula los t donde el rayo cruza los dos lados, intercámbialos si hace falta y luego `t0 = max(t0, cercano)` y `t1 = min(t1, lejano)`. Si `t0 > t1` no la toca. Una componente de dirección en cero no la toca salvo que el origen esté entre los lados."
+   },
+   "tests": [
+    [
+     "rayBox({x:0,y:0},{x:1,y:0},{x:10,y:-5,w:10,h:10})",
+     "10"
+    ],
+    [
+     "rayBox({x:0,y:0},{x:1,y:0},{x:10,y:5,w:10,h:10})",
+     "null"
+    ],
+    [
+     "rayBox({x:0,y:0},{x:-1,y:0},{x:10,y:-5,w:10,h:10})",
+     "null"
+    ],
+    [
+     "rayBox({x:15,y:0},{x:1,y:0},{x:10,y:-5,w:10,h:10})",
+     "0"
+    ],
+    [
+     "+rayBox({x:0,y:0},{x:0.6,y:0.8},{x:6,y:10,w:10,h:10}).toFixed(3)",
+     "12.5"
+    ],
+    [
+     "rayBox({x:0,y:30},{x:0,y:-1},{x:-2,y:0,w:4,h:4})",
+     "26"
+    ]
+   ]
+  },
+  {
+   "id": "gm-grid-cell",
+   "lang": "js",
+   "title": {
+    "en": "Grid cell for a point",
+    "es": "Celda de la cuadrícula de un punto"
+   },
+   "prompt": {
+    "en": "Write `cellKey(x, y, size)` that returns the spatial-hash key `\"cx,cy\"` of the grid cell containing the point, with cells of `size` pixels and cell (0, 0) covering 0 <= x < size and 0 <= y < size. It must work for negative coordinates too (x = -1 is in cell -1).",
+    "es": "Escribe `cellKey(x, y, size)` que devuelva la clave de hash espacial `\"cx,cy\"` de la celda que contiene el punto, con celdas de `size` píxeles y la celda (0, 0) cubriendo 0 <= x < size y 0 <= y < size. Debe funcionar también con coordenadas negativas (x = -1 está en la celda -1)."
+   },
+   "starter": "function cellKey(x, y, size) {\n  return ((x / size) | 0) + ',' + ((y / size) | 0);\n}\n",
+   "solution": "function cellKey(x, y, size) {\n  return Math.floor(x / size) + ',' + Math.floor(y / size);\n}\n",
+   "hint": {
+    "en": "`| 0` and `Math.trunc` round towards zero, so -1 / 32 becomes 0. `Math.floor` rounds down, giving -1.",
+    "es": "`| 0` y `Math.trunc` redondean hacia cero, así que -1 / 32 se vuelve 0. `Math.floor` redondea hacia abajo y da -1."
+   },
+   "tests": [
+    [
+     "cellKey(40, 70, 32)",
+     "\"1,2\""
+    ],
+    [
+     "cellKey(0, 0, 16)",
+     "\"0,0\""
+    ],
+    [
+     "cellKey(-1, 5, 32)",
+     "\"-1,0\""
+    ],
+    [
+     "cellKey(-32, -33, 32)",
+     "\"-1,-2\""
+    ],
+    [
+     "cellKey(31.99, 32, 32)",
+     "\"0,1\""
+    ]
+   ]
+  },
+  {
+   "id": "gm-circle-toi",
+   "lang": "js",
+   "title": {
+    "en": "Time of impact of a moving circle",
+    "es": "Tiempo de impacto de un círculo en movimiento"
+   },
+   "prompt": {
+    "en": "Write `timeOfImpact(p, r, m, c, R)`: a circle of radius `r` at `p` moves by the vector `m` during one tick; a static circle of radius `R` sits at `c`. Return the fraction `t` in [0, 1] of the move at which they first touch, `0` if they already overlap, or `null` if they do not touch during this move.",
+    "es": "Escribe `timeOfImpact(p, r, m, c, R)`: un círculo de radio `r` en `p` se mueve según el vector `m` durante un tick; un círculo estático de radio `R` está en `c`. Devuelve la fracción `t` en [0, 1] del movimiento en la que se tocan por primera vez, `0` si ya se superponen, o `null` si no se tocan durante este movimiento."
+   },
+   "starter": "function timeOfImpact(p, r, m, c, R) {\n  const ex = p.x + m.x - c.x, ey = p.y + m.y - c.y;\n  return Math.hypot(ex, ey) < r + R ? 1 : null;\n}\n",
+   "solution": "function timeOfImpact(p, r, m, c, R) {\n  const sx = p.x - c.x, sy = p.y - c.y, rr = r + R;\n  const C = sx * sx + sy * sy - rr * rr;\n  if (C < 0) return 0;\n  const A = m.x * m.x + m.y * m.y, B = 2 * (sx * m.x + sy * m.y);\n  const disc = B * B - 4 * A * C;\n  if (A === 0 || disc < 0) return null;\n  const t = (-B - Math.sqrt(disc)) / (2 * A);\n  return t >= 0 && t <= 1 ? t : null;\n}\n",
+   "hint": {
+    "en": "Let `s = p - c`. Touching means `|s + t m| = r + R`, i.e. `A t^2 + B t + C = 0` with `A = m.m`, `B = 2 s.m`, `C = s.s - (r + R)^2`. If `C < 0` they already overlap. Otherwise take the smaller root and accept it only if it is in [0, 1].",
+    "es": "Sea `s = p - c`. Tocarse significa `|s + t m| = r + R`, es decir `A t^2 + B t + C = 0` con `A = m.m`, `B = 2 s.m`, `C = s.s - (r + R)^2`. Si `C < 0` ya se superponen. Si no, toma la raíz menor y acéptala solo si está en [0, 1]."
+   },
+   "tests": [
+    [
+     "timeOfImpact({x:0,y:0},5,{x:100,y:0},{x:50,y:0},5)",
+     "0.4"
+    ],
+    [
+     "timeOfImpact({x:0,y:0},5,{x:30,y:0},{x:50,y:0},5)",
+     "null"
+    ],
+    [
+     "timeOfImpact({x:0,y:0},5,{x:100,y:0},{x:50,y:20},5)",
+     "null"
+    ],
+    [
+     "timeOfImpact({x:0,y:0},5,{x:100,y:0},{x:6,y:0},5)",
+     "0"
+    ],
+    [
+     "+timeOfImpact({x:20,y:100},6,{x:300,y:10},{x:200,y:112},14).toFixed(4)",
+     "0.5371"
+    ]
+   ]
+  }
+ ],
+ "gm-curves-procedural": [
+  {
+   "id": "gm-catmull-rom",
+   "lang": "js",
+   "title": {
+    "en": "A point on a Catmull-Rom segment",
+    "es": "Un punto en un tramo de Catmull-Rom"
+   },
+   "prompt": {
+    "en": "Write `catmullRom(p0, p1, p2, p3, t)` that returns the point `{x, y}` on the uniform Catmull-Rom segment between `p1` (t = 0) and `p2` (t = 1), using `p0` and `p3` as neighbours: for each coordinate, `0.5 * (2b + (-a + c) t + (2a - 5b + 4c - d) t^2 + (-a + 3b - 3c + d) t^3)` with a, b, c, d the values of p0..p3.",
+    "es": "Escribe `catmullRom(p0, p1, p2, p3, t)` que devuelva el punto `{x, y}` del tramo uniforme de Catmull-Rom entre `p1` (t = 0) y `p2` (t = 1), usando `p0` y `p3` como vecinos: para cada coordenada, `0.5 * (2b + (-a + c) t + (2a - 5b + 4c - d) t^2 + (-a + 3b - 3c + d) t^3)` con a, b, c, d los valores de p0..p3."
+   },
+   "starter": "function catmullRom(p0, p1, p2, p3, t) {\n  // a straight lerp: right at the ends, wrong in between\n  return { x: p1.x + (p2.x - p1.x) * t, y: p1.y + (p2.y - p1.y) * t };\n}\n",
+   "solution": "function catmullRom(p0, p1, p2, p3, t) {\n  const t2 = t * t, t3 = t2 * t;\n  const f = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);\n  return { x: f(p0.x, p1.x, p2.x, p3.x), y: f(p0.y, p1.y, p2.y, p3.y) };\n}\n",
+   "hint": {
+    "en": "Write one helper `f(a, b, c, d)` that evaluates the formula for a single coordinate, then call it once with the four x values and once with the four y values.",
+    "es": "Escribe una función auxiliar `f(a, b, c, d)` que evalúe la fórmula para una sola coordenada, y luego llámala una vez con los cuatro valores de x y otra con los cuatro de y."
+   },
+   "tests": [
+    [
+     "(p => [p.x, p.y])(catmullRom({x:0,y:0},{x:10,y:0},{x:20,y:10},{x:30,y:10},0))",
+     "[10,0]"
+    ],
+    [
+     "(p => [p.x, p.y])(catmullRom({x:0,y:0},{x:10,y:0},{x:20,y:10},{x:30,y:10},1))",
+     "[20,10]"
+    ],
+    [
+     "(p => [p.x, p.y])(catmullRom({x:0,y:0},{x:10,y:0},{x:20,y:10},{x:30,y:10},0.5))",
+     "[15,5]"
+    ],
+    [
+     "(p => [+p.x.toFixed(3), +p.y.toFixed(3)])(catmullRom({x:0,y:0},{x:10,y:0},{x:20,y:10},{x:30,y:10},0.25))",
+     "[12.5,2.031]"
+    ],
+    [
+     "(p => [p.x, p.y])(catmullRom({x:20,y:150},{x:90,y:60},{x:160,y:140},{x:230,y:50},0.5))",
+     "[125,100]"
+    ],
+    [
+     "(p => [+p.x.toFixed(3), +p.y.toFixed(3)])(catmullRom({x:0,y:0},{x:0,y:10},{x:10,y:10},{x:10,y:0},0.25))",
+     "[2.031,10.938]"
+    ]
+   ]
+  },
+  {
+   "id": "gm-ease-in-out",
+   "lang": "js",
+   "title": {
+    "en": "Ease in and out",
+    "es": "Suavizar la entrada y la salida"
+   },
+   "prompt": {
+    "en": "Write `easeInOutCubic(t)`: `4t^3` for t < 0.5 and `1 - (-2t + 2)^3 / 2` otherwise. Clamp `t` to [0, 1] first, so values outside the range return 0 or 1.",
+    "es": "Escribe `easeInOutCubic(t)`: `4t^3` para t < 0.5 y `1 - (-2t + 2)^3 / 2` en otro caso. Primero limita `t` a [0, 1], para que los valores fuera del rango devuelvan 0 o 1."
+   },
+   "starter": "function easeInOutCubic(t) {\n  return t * t * t;\n}\n",
+   "solution": "function easeInOutCubic(t) {\n  t = Math.min(1, Math.max(0, t));\n  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;\n}\n",
+   "hint": {
+    "en": "Clamp with `Math.min(1, Math.max(0, t))`, then use the two halves: the first is a cubic ease-in squeezed into [0, 0.5], the second its mirror image.",
+    "es": "Limita con `Math.min(1, Math.max(0, t))` y luego usa las dos mitades: la primera es un ease-in cúbico comprimido en [0, 0.5] y la segunda su reflejo."
+   },
+   "tests": [
+    [
+     "easeInOutCubic(0.5)",
+     "0.5"
+    ],
+    [
+     "easeInOutCubic(0.25)",
+     "0.0625"
+    ],
+    [
+     "easeInOutCubic(0.75)",
+     "0.9375"
+    ],
+    [
+     "easeInOutCubic(1.5)",
+     "1"
+    ],
+    [
+     "easeInOutCubic(-0.2)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "gm-weighted-pick",
+   "lang": "js",
+   "title": {
+    "en": "Weighted pick",
+    "es": "Elección ponderada"
+   },
+   "prompt": {
+    "en": "Write `pick(table, r)` where `table` is a list of `[item, weight]` pairs (positive weights) and `r` is a random number in [0, 1). Return the item whose slice of the cumulative weights contains `r * totalWeight`. For example with weights 60, 30, 9, 1, `r = 0.95` falls in the third item's slice (90 to 99).",
+    "es": "Escribe `pick(table, r)` donde `table` es una lista de pares `[objeto, peso]` (pesos positivos) y `r` es un número aleatorio en [0, 1). Devuelve el objeto cuya franja de pesos acumulados contiene `r * pesoTotal`. Por ejemplo, con pesos 60, 30, 9, 1, `r = 0.95` cae en la franja del tercer objeto (de 90 a 99)."
+   },
+   "starter": "function pick(table, r) {\n  return table[Math.floor(r * table.length)][0];\n}\n",
+   "solution": "function pick(table, r) {\n  const total = table.reduce((s, [, w]) => s + w, 0);\n  let x = r * total;\n  for (const [item, w] of table) {\n    if (x < w) return item;\n    x -= w;\n  }\n  return table[table.length - 1][0];\n}\n",
+   "hint": {
+    "en": "Add up the weights, scale `r` by the total, then walk the table subtracting each weight until the remainder is smaller than the current weight. Return the last item as a safety net for rounding.",
+    "es": "Suma los pesos, escala `r` por el total y luego recorre la tabla restando cada peso hasta que lo que queda sea menor que el peso actual. Devuelve el último objeto como red de seguridad por el redondeo."
+   },
+   "tests": [
+    [
+     "pick([[\"common\",60],[\"rare\",30],[\"epic\",9],[\"legendary\",1]], 0.10)",
+     "\"common\""
+    ],
+    [
+     "pick([[\"common\",60],[\"rare\",30],[\"epic\",9],[\"legendary\",1]], 0.65)",
+     "\"rare\""
+    ],
+    [
+     "pick([[\"common\",60],[\"rare\",30],[\"epic\",9],[\"legendary\",1]], 0.95)",
+     "\"epic\""
+    ],
+    [
+     "pick([[\"common\",60],[\"rare\",30],[\"epic\",9],[\"legendary\",1]], 0.995)",
+     "\"legendary\""
+    ],
+    [
+     "pick([[\"a\",1],[\"b\",3]], 0.25)",
+     "\"b\""
+    ],
+    [
+     "pick([[\"a\",1],[\"b\",3]], 0.2)",
+     "\"a\""
+    ]
+   ]
+  },
+  {
+   "id": "gm-cave-step",
+   "lang": "js",
+   "title": {
+    "en": "One cave smoothing step",
+    "es": "Un paso de suavizado de cuevas"
+   },
+   "prompt": {
+    "en": "Write `caveStep(grid)` for a grid of rows of 0 (floor) and 1 (wall). Return a NEW grid where each cell counts its 8 neighbours that are walls (cells outside the grid count as walls): 5 or more makes it a wall, 3 or fewer makes it floor, exactly 4 leaves it unchanged. Read only from the old grid.",
+    "es": "Escribe `caveStep(grid)` para una cuadrícula de filas con 0 (suelo) y 1 (pared). Devuelve una cuadrícula NUEVA en la que cada celda cuenta cuántos de sus 8 vecinos son pared (las celdas fuera de la cuadrícula cuentan como pared): 5 o más la vuelven pared, 3 o menos la vuelven suelo y exactamente 4 la dejan igual. Lee solo de la cuadrícula vieja."
+   },
+   "starter": "function caveStep(grid) {\n  for (let y = 0; y < grid.length; y++) {\n    for (let x = 0; x < grid[0].length; x++) {\n      let walls = 0;\n      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {\n        if ((dx || dy) && grid[y + dy] && grid[y + dy][x + dx] === 1) walls++;\n      }\n      grid[y][x] = walls >= 5 ? 1 : walls <= 3 ? 0 : grid[y][x];\n    }\n  }\n  return grid;\n}\n",
+   "solution": "function caveStep(grid) {\n  const h = grid.length, w = grid[0].length;\n  return grid.map((row, y) => row.map((cell, x) => {\n    let walls = 0;\n    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {\n      if (!dx && !dy) continue;\n      const yy = y + dy, xx = x + dx;\n      walls += yy < 0 || xx < 0 || yy >= h || xx >= w ? 1 : grid[yy][xx];\n    }\n    return walls >= 5 ? 1 : walls <= 3 ? 0 : cell;\n  }));\n}\n",
+   "hint": {
+    "en": "Build the result with `grid.map((row, y) => row.map((cell, x) => ...))` so the old grid is never modified. Count out-of-bounds neighbours as walls; that keeps caves closed at the edges.",
+    "es": "Construye el resultado con `grid.map((row, y) => row.map((cell, x) => ...))` para no modificar nunca la cuadrícula vieja. Cuenta como pared a los vecinos fuera de los límites; así las cuevas quedan cerradas en los bordes."
+   },
+   "tests": [
+    [
+     "caveStep([[0,0,0],[0,1,0],[0,0,0]])",
+     "[[1,0,1],[0,0,0],[1,0,1]]"
+    ],
+    [
+     "caveStep([[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]])",
+     "[[1,0,0,1],[0,0,0,0],[0,0,0,0],[1,0,0,1]]"
+    ],
+    [
+     "caveStep([[1,1,1],[1,0,1],[1,1,1]])",
+     "[[1,1,1],[1,1,1],[1,1,1]]"
+    ],
+    [
+     "caveStep([[0,1,0,0],[1,0,0,0],[0,0,0,1],[0,0,1,1]])",
+     "[[1,1,0,1],[1,0,0,0],[0,0,0,1],[1,0,1,1]]"
+    ],
+    [
+     "(() => { const g = [[0,0,0],[0,1,0],[0,0,0]]; caveStep(g); return g; })()",
+     "[[0,0,0],[0,1,0],[0,0,0]]"
+    ]
+   ]
+  }
  ]
 }

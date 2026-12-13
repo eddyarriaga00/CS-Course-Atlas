@@ -310,6 +310,12 @@
    "type": "video",
    "title": "10 Game Design Lessons from 10 Years of GMTK",
    "channel": "Game Maker's Toolkit"
+  },
+  "game-math": {
+   "id": "MOYiVLEnhrw",
+   "type": "video",
+   "title": "Vectors & Dot Product • Math for Game Devs [Part 1]",
+   "channel": "Freya Holmér"
   }
  },
  "modules": {
@@ -9276,6 +9282,142 @@
      "type": "video",
      "title": "The Loot Box Question - Designing Ethical Lootboxes: I - Extra Credits",
      "channel": "Extra Credits"
+    }
+   }
+  },
+  "gm-vectors-trig": {
+   "topics": {
+    "Vector Operations in Practice": {
+     "id": "LyGKycYT2v0",
+     "type": "video",
+     "title": "Dot products and duality | Chapter 9, Essence of linear algebra",
+     "channel": "3Blue1Brown"
+    },
+    "Angles and Trigonometry": {
+     "id": "1NLekEd770w",
+     "type": "video",
+     "title": "Trigonometry • Math for Game Devs [Part 3]",
+     "channel": "Freya Holmér"
+    },
+    "Projection and Reflection": {
+     "id": "2PrSUK1VrKA",
+     "type": "video",
+     "title": "The Dot Product - A Visual Explanation",
+     "channel": "Freya Holmér"
+    },
+    "Interpolation and Smoothing": {
+     "id": "LSNQuFEDOyQ",
+     "type": "video",
+     "title": "Lerp smoothing is broken",
+     "channel": "Freya Holmér"
+    },
+    "Coordinate Spaces": {
+     "id": "XiwEyopOMqg",
+     "type": "video",
+     "title": "Spaces & Cross Product • Math for Game Devs [Part 2]",
+     "channel": "Freya Holmér"
+    }
+   }
+  },
+  "gm-physics": {
+   "topics": {
+    "Integration Methods": {
+     "id": "lS_qeBy3aQI",
+     "type": "video",
+     "title": "Writing a Physics Engine from scratch",
+     "channel": "Pezzza's Work"
+    },
+    "Forces, Mass and Impulses": {
+     "id": "cluKQOY92Dw",
+     "type": "video",
+     "title": "3.5: Springs - The Nature of Code",
+     "channel": "The Coding Train"
+    },
+    "Projectile Motion and Aiming": {
+     "id": "IvT8hjy6q4o",
+     "type": "video",
+     "title": "Kinematic Equations (E03: ball problem)",
+     "channel": "Sebastian Lague"
+    },
+    "Rigid-Body Collision Response": {
+     "id": "LPzyNOHY3A4",
+     "type": "video",
+     "title": "Programming Balls #1 Circle Vs Circle Collisions C++",
+     "channel": "javidx9"
+    },
+    "Stable Simulation": {
+     "id": "yGhfUcPjXuE",
+     "type": "video",
+     "title": "Dear Game Developers, Stop Messing This Up!",
+     "channel": "Jonas Tyroller"
+    }
+   }
+  },
+  "gm-collision": {
+   "topics": {
+    "The Separating Axis Theorem": {
+     "id": "7Ik2vowGcU0",
+     "type": "video",
+     "title": "Convex Polygon Collisions #1",
+     "channel": "javidx9"
+    },
+    "Raycasting": {
+     "id": "NbSee-XM7WA",
+     "type": "video",
+     "title": "Super Fast Ray Casting in Tiled Worlds using DDA",
+     "channel": "javidx9"
+    },
+    "Broad Phase": {
+     "id": "sx4IIQL0x7c",
+     "type": "video",
+     "title": "Spatial Hash Grids & Tales from Game Development",
+     "channel": "SimonDev"
+    },
+    "Swept Collisions and Time of Impact": {
+     "id": "8JJ-4JgR7Dg",
+     "type": "video",
+     "title": "Arbitrary Rectangle Collision Detection & Resolution - Complete!",
+     "channel": "javidx9"
+    },
+    "Character Controllers": {
+     "id": "YR6Q7dUz2uk",
+     "type": "video",
+     "title": "Collide And Slide - *Actually Decent* Character Collision From Scratch",
+     "channel": "Poke Dev"
+    }
+   }
+  },
+  "gm-curves-procedural": {
+   "topics": {
+    "Bézier and Catmull-Rom Curves": {
+     "id": "aVwxzDHniEw",
+     "type": "video",
+     "title": "The Beauty of Bézier Curves",
+     "channel": "Freya Holmér"
+    },
+    "Easing and Tweening": {
+     "id": "mr5xkf6zSzk",
+     "type": "video",
+     "title": "Math for Game Programmers: Fast and Funky 1D Nonlinear Transformations",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Randomness for Games": {
+     "id": "J5qnnxFoBss",
+     "type": "video",
+     "title": "Math for Game Programmers: Dark Secrets of the RNG",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Noise": {
+     "id": "MRNFcywkUSA",
+     "type": "video",
+     "title": "Procedural Landmass Generation (E03: Octaves)",
+     "channel": "Sebastian Lague"
+    },
+    "Procedural Generation": {
+     "id": "v7yyZZjF1z4",
+     "type": "video",
+     "title": "[Unity] Procedural Cave Generation (E01. Cellular Automata)",
+     "channel": "Sebastian Lague"
     }
    }
   }
