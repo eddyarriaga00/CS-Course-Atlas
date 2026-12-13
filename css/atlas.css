@@ -1436,3 +1436,38 @@ a.card:hover, .start-grid .start-card:hover, .hub-card:hover, a.course:hover { b
 .sort-chart li { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sort-chart li:not(.placed) { background: color-mix(in srgb, var(--accent) 45%, var(--surface)); } }
 :root[data-theme="dark"] .sort-chart li:not(.placed) { background: color-mix(in srgb, var(--accent) 45%, var(--surface)); }
+
+/* Paper courses: worked problems on a ruled notepad, and a notepad for the learner's own working. */
+.paper { --rule: color-mix(in srgb, var(--accent) 14%, transparent); --margin: color-mix(in srgb, #ff3b30 45%, transparent); margin: 4px 0 18px; }
+.paper-sheet { position: relative; padding: 18px 22px 18px 64px; border-radius: 18px; background-color: var(--surface); box-shadow: var(--shadow);
+  background-image: linear-gradient(90deg, transparent 47px, var(--margin) 47px, var(--margin) 49px, transparent 49px), repeating-linear-gradient(to bottom, transparent 0 29px, var(--rule) 29px 30px);
+  background-position: 0 14px; font: 17px/30px ui-serif, "New York", Georgia, "Times New Roman", serif; color: var(--text); }
+.paper-step { position: relative; display: block; }
+.paper-step + .paper-step { margin-top: 30px; }
+.paper-no { position: absolute; left: -48px; top: 3px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 600 12px var(--font-ui); color: var(--accent-text); background: var(--accent-soft); }
+.pl { min-height: 30px; }
+.pl.gap { min-height: 15px; }
+.pl.eq { padding-left: 28px; }
+.pl.note { font: italic 15px/30px var(--font-ui); color: var(--text-3); }
+.pl.result { display: inline-block; margin: 2px 0; padding: 0 12px; border: 2px solid var(--accent); border-radius: 8px; font-weight: 600; }
+.paper .ic, .paper :not(pre) > code { font-size: .82em; }
+.paper-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.paper-bar .muted { margin-right: auto; font-size: 13px; }
+.paper-scratch { margin-top: 12px; }
+.paper-scratch summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--accent-text); }
+.paper-notes { display: block; width: 100%; min-height: 210px; margin-top: 10px; padding: 4px 16px 4px 56px; border: 0; border-radius: 16px; resize: vertical; color: var(--text); background-color: var(--surface); box-shadow: var(--shadow);
+  background-image: linear-gradient(90deg, transparent 39px, color-mix(in srgb, #ff3b30 45%, transparent) 39px, color-mix(in srgb, #ff3b30 45%, transparent) 41px, transparent 41px), repeating-linear-gradient(to bottom, transparent 0 29px, color-mix(in srgb, var(--accent) 14%, transparent) 29px 30px);
+  background-attachment: local; font: 17px/30px ui-serif, "New York", Georgia, serif; }
+.paper-notes:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.paper-pad { margin-top: 12px; }
+.paper-pad-label { display: block; font-weight: 600; font-size: 13px; color: var(--text-3); margin-bottom: 2px; }
+.paper-answer { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.paper-answer label { font-weight: 600; font-size: 14px; }
+.paper-ans { flex: 1 1 180px; min-width: 0; height: 36px; padding: 0 14px; border: 0; border-radius: 10px; background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text); font: 16px ui-serif, Georgia, serif; }
+.paper-ans:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ch-help .paper { margin-top: 10px; }
+@media (max-width: 600px) {
+  .paper-sheet { padding: 14px 14px 14px 46px; background-image: linear-gradient(90deg, transparent 33px, var(--margin) 33px, var(--margin) 35px, transparent 35px), repeating-linear-gradient(to bottom, transparent 0 29px, var(--rule) 29px 30px); font-size: 16px; }
+  .paper-no { left: -38px; width: 22px; height: 22px; }
+  .paper-notes { padding-left: 46px; }
+}
