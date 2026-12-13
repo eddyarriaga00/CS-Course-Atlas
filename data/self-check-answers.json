@@ -1655,5 +1655,45 @@
       "es": "Épico. Multiplica por el peso total: 0.95 * 100 = 95. Recorre los pesos acumulados: común cubre de 0 a 60, raro de 60 a 90, épico de 90 a 99 y legendario de 99 a 100. 95 cae en el rango de épico." },
     { "en": "Each octave doubles the frequency to add finer detail and halves the amplitude so the detail does not drown the large shapes (gain 0.5). Their maximum total is 1.875, so dividing by it keeps the result within the range of a single octave and the thresholds for water, grass and rock keep working.",
       "es": "Cada octava duplica la frecuencia para agregar detalle más fino y reduce la amplitud a la mitad para que el detalle no tape las formas grandes (ganancia 0.5). Su máximo total es 1.875, así que dividir entre ese número mantiene el resultado dentro del rango de una sola octava y los umbrales para agua, pasto y roca siguen funcionando." }
+  ],
+  "godot-basics": [
+    { "en": "Sprite2D, Player, HUD, Main. _ready is called children first (post-order): Player waits for Sprite2D, Main waits for both Player and HUD, so Main is last and can safely use all of them.",
+      "es": "Sprite2D, Player, HUD, Main. _ready se llama primero en los hijos (en postorden): Player espera a Sprite2D y Main espera a Player y a HUD, así que Main es el último y puede usarlos a todos sin riesgo." },
+    { "en": "A plain initialiser runs when the script instance is created, before the node and its children have entered the tree, so $Label finds nothing. @onready delays the assignment until just before _ready, when the children are guaranteed to be there.",
+      "es": "Un inicializador normal se ejecuta cuando se crea la instancia del script, antes de que el nodo y sus hijos entren al árbol, así que $Label no encuentra nada. @onready retrasa la asignación hasta justo antes de _ready, cuando los hijos ya están garantizados." },
+    { "en": "Yes. emit() calls every connected handler immediately, while the coin is fully alive. queue_free() only marks it; Godot deletes it at the end of the current frame, after all callbacks of that frame.",
+      "es": "Sí. emit() llama de inmediato a cada manejador conectado, mientras la moneda sigue completamente viva. queue_free() solo la marca; Godot la elimina al final del cuadro actual, después de todas las llamadas de ese cuadro." },
+    { "en": "About 2 times, because 1/30 s holds two 1/60 s physics steps. Each call gets delta = 1/60 (0.0167 s); _process then runs once with delta of about 0.0333 s.",
+      "es": "Unas 2 veces, porque 1/30 s contiene dos pasos de física de 1/60 s. Cada llamada recibe delta = 1/60 (0.0167 s); después _process se ejecuta una vez con un delta de unos 0.0333 s." }
+  ],
+  "godot-2d": [
+    { "en": "Frame 1. The effective rate is 10 x 2 = 20 frames per second, so 0.35 s is 7 frames in; 7 mod 6 = 1 because \"run\" loops.",
+      "es": "El fotograma 1. La tasa efectiva es 10 x 2 = 20 fotogramas por segundo, así que 0.35 s equivalen a 7 fotogramas; 7 mod 6 = 1 porque \"run\" está en bucle." },
+    { "en": "The coin's mask scans layer 1 (the world), not layer 2. The Area2D only reports bodies whose layer is in its mask, so set the coin's mask to layer 2 (bit value 2). The coin's own layer does not matter for detecting the player.",
+      "es": "La máscara de la moneda revisa la capa 1 (el mundo), no la 2. El Area2D solo reporta cuerpos cuya capa está en su máscara, así que pon la máscara de la moneda en la capa 2 (valor de bit 2). La capa propia de la moneda no importa para detectar al jugador." },
+    { "en": "The floor blocks the downward motion, so move_and_slide() removes that part of the velocity. Without that, gravity would keep adding to a large velocity.y and the character would push into the floor harder every frame, and a jump would start from that leftover speed.",
+      "es": "El piso bloquea el movimiento hacia abajo, así que move_and_slide() quita esa parte de la velocidad. Sin eso, la gravedad seguiría sumando a una velocity.y grande, el personaje empujaría cada vez más contra el piso y un salto empezaría desde esa velocidad sobrante." },
+    { "en": "x = 160. The visible width is 640 / 2 = 320 px, so the centre must stay at least 160 px right of the left limit for the view not to show anything beyond x = 0.",
+      "es": "x = 160. El ancho visible es 640 / 2 = 320 px, así que el centro debe quedar al menos 160 px a la derecha del límite izquierdo para que la vista no muestre nada más allá de x = 0." }
+  ],
+  "godot-systems": [
+    { "en": "Left = 1 * 1920 - 136 = 1784, right = 1920 - 16 = 1904, top 16, bottom 40: a 120 x 24 label 16 px from the top-right corner, the same distance from the corner at any window size.",
+      "es": "Izquierda = 1 * 1920 - 136 = 1784, derecha = 1920 - 16 = 1904, arriba 16, abajo 40: un Label de 120 x 24 a 16 px de la esquina superior derecha, a la misma distancia de la esquina con cualquier tamaño de ventana." },
+    { "en": "Ignore it. Only the current state may ask for a change; a request from Run is stale because Run is no longer running. Accepting it would interrupt the attack in the middle of its animation and could call Run.exit() on a state that never entered.",
+      "es": "Ignorarla. Solo el estado actual puede pedir un cambio; una petición de Run es obsoleta porque Run ya no está corriendo. Aceptarla interrumpiría el ataque a mitad de su animación y podría llamar a Run.exit() en un estado que nunca entró." },
+    { "en": "A float (42.0): JSON has a single number type and Godot parses all numbers as float. Use int(data.coins), or convert while merging the loaded data into your typed defaults.",
+      "es": "Un float (42.0): JSON tiene un solo tipo de número y Godot interpreta todos los números como float. Usa int(data.coins), o conviértelo al combinar los datos cargados con tus valores por defecto tipados." },
+    { "en": "Bus volumes are in decibels, a logarithmic scale where 0 dB is full volume and -6 dB is about half the amplitude. Passing 0.5 directly would mean +0.5 dB, louder than full. linear_to_db(0.5) is about -6 dB, which matches what the slider suggests.",
+      "es": "Los volúmenes de los buses están en decibeles, una escala logarítmica donde 0 dB es el volumen completo y -6 dB es más o menos la mitad de la amplitud. Pasar 0.5 directo significaría +0.5 dB, más fuerte que el máximo. linear_to_db(0.5) es unos -6 dB, que coincide con lo que sugiere el control." }
+  ],
+  "godot-ship": [
+    { "en": "The agent only computes a path and gives you the next point to head for; it never moves the body. Each physics frame the script turns get_next_path_position() into a velocity and calls move_and_slide(), which also handles collisions on the way.",
+      "es": "El agente solo calcula un camino y te da el siguiente punto al que dirigirte; nunca mueve el cuerpo. En cada cuadro de física el script convierte get_next_path_position() en una velocidad y llama a move_and_slide(), que además resuelve las colisiones en el camino." },
+    { "en": "A RigidBody2D, so the solver moves it with gravity, impulses and collisions. The CharacterBody2D player loops over get_slide_collision() after move_and_slide() and calls apply_central_impulse(-collision.get_normal() * push_force) on rigid bodies it touched.",
+      "es": "Un RigidBody2D, para que el simulador lo mueva con la gravedad, los impulsos y las colisiones. El jugador CharacterBody2D recorre get_slide_collision() después de move_and_slide() y llama a apply_central_impulse(-collision.get_normal() * push_force) sobre los cuerpos rígidos que tocó." },
+    { "en": "(0, 0) for the stick, because its length 0.15 is inside the dead zone. (0.707, -0.707) for D and W: the raw vector (1, -1) has length 1.41, and get_vector scales anything longer than 1 back to length 1, so diagonals are not faster.",
+      "es": "(0, 0) para el stick, porque su longitud 0.15 está dentro de la zona muerta. (0.707, -0.707) para D y W: el vector crudo (1, -1) mide 1.41 y get_vector reduce cualquier cosa más larga que 1 a longitud 1, así que las diagonales no son más rápidas." },
+    { "en": "Objects are created and never freed, typically bullets or effects that leave the screen. Free them with queue_free() when they leave (VisibleOnScreenNotifier2D.screen_exited) or after a lifetime, or reuse them from a pool; then the count goes flat.",
+      "es": "Se crean objetos que nunca se liberan, por lo general balas o efectos que salen de la pantalla. Libéralos con queue_free() cuando salen (VisibleOnScreenNotifier2D.screen_exited) o después de un tiempo de vida, o reutilízalos desde un pool; entonces la cantidad se mantiene plana." }
   ]
 }

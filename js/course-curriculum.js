@@ -1503,6 +1503,30 @@ window.COURSE_CURRICULUM = {
           "gm-curves-procedural"
         ]
       }
+    ],
+    "game-engines": [
+      {
+        "id": "ge-foundations",
+        "title": {
+          "en": "Godot Foundations",
+          "es": "Bases de Godot"
+        },
+        "modules": [
+          "godot-basics",
+          "godot-2d"
+        ]
+      },
+      {
+        "id": "ge-complete",
+        "title": {
+          "en": "From Systems to Release",
+          "es": "De los sistemas a la publicación"
+        },
+        "modules": [
+          "godot-systems",
+          "godot-ship"
+        ]
+      }
     ]
   },
   "modules": {
@@ -75741,6 +75765,1344 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Smoothing stabilises after a few steps (the example stays at 5 regions from step 3 on), so it will not connect them. The largest cave holds 93.3% of the open space; connecting or filling the rest guarantees every area is reachable.",
             "es": "El suavizado se estabiliza tras unos pocos pasos (en el ejemplo se queda en 5 regiones desde el paso 3), así que no las conectará. La cueva más grande tiene el 93.3% del espacio abierto; conectar o rellenar el resto garantiza que todas las zonas sean alcanzables."
+          }
+        }
+      ]
+    },
+    "godot-basics": {
+      "minutes": 110,
+      "prerequisites": [
+        "gd-systems",
+        "gm-vectors-trig"
+      ],
+      "whyItMatters": {
+        "en": "In Game Development you wrote the loop, the entity list, the collision checks and the drawing yourself. An engine like Godot already has all of that; your job changes from writing the machinery to arranging it. That only feels easy once you know where things live and in what order they run: which file holds the main scene, why a node's children are ready before the node, why movement belongs in _physics_process, why a coin that calls queue_free() is still there for the rest of the frame, and how a coin can tell the HUD about the score without either knowing the other exists. Godot's answers are scenes made of nodes, a tree with a strict lifecycle, a small typed scripting language and signals. Learn those four ideas well and the rest of the engine is a large but predictable toolbox.",
+        "es": "En Desarrollo de videojuegos escribiste tú mismo el ciclo principal, la lista de entidades, las colisiones y el dibujo. Un motor como Godot ya trae todo eso; tu trabajo pasa de escribir la maquinaria a organizarla. Eso solo se siente fácil cuando sabes dónde vive cada cosa y en qué orden se ejecuta: qué archivo contiene la escena principal, por qué los hijos de un nodo están listos antes que el nodo, por qué el movimiento va en _physics_process, por qué una moneda que llama a queue_free() sigue ahí el resto del cuadro y cómo una moneda puede avisarle el puntaje al HUD sin que ninguno sepa que el otro existe. Las respuestas de Godot son escenas hechas de nodos, un árbol con un ciclo de vida estricto, un lenguaje de scripts pequeño y tipado, y las señales. Domina esas cuatro ideas y el resto del motor es una caja de herramientas grande pero predecible."
+      },
+      "objectives": {
+        "en": [
+          "Find your way around the Godot 4 editor (Scene, FileSystem, Inspector and Node docks, bottom panel, Project Settings) and explain what project.godot, .tscn, .gd, .tres and .import files are and which ones go into version control.",
+          "Build objects by composing nodes into scenes, instance a scene many times from the editor and from code, and predict which properties follow the scene file and which are overridden.",
+          "Write node paths, and predict the order of _enter_tree, _ready, _process, _physics_process and _exit_tree for any tree, including nodes added and freed at runtime.",
+          "Write typed GDScript with @export and @onready variables, property setters, enums, match and formatted strings.",
+          "Connect signals in the editor and in code, use one-shot connections, groups and call_group, and decouple systems with an autoload event bus."
+        ],
+        "es": [
+          "Orientarte en el editor de Godot 4 (paneles Escena, Sistema de archivos, Inspector y Nodo, panel inferior, Configuración del proyecto) y explicar qué son los archivos project.godot, .tscn, .gd, .tres e .import y cuáles van al control de versiones.",
+          "Construir objetos componiendo nodos en escenas, instanciar una escena muchas veces desde el editor y desde código, y predecir qué propiedades siguen al archivo de la escena y cuáles se sobrescriben.",
+          "Escribir rutas de nodos y predecir el orden de _enter_tree, _ready, _process, _physics_process y _exit_tree en cualquier árbol, incluidos los nodos que se agregan y se liberan durante el juego.",
+          "Escribir GDScript tipado con variables @export y @onready, setters de propiedades, enums, match y cadenas con formato.",
+          "Conectar señales en el editor y en código, usar conexiones de un solo uso, grupos y call_group, y desacoplar sistemas con un bus de eventos en un autoload."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Structure a game into entities, systems, states and events on a canvas (Game Development: Game Systems)",
+          "Use vectors for positions, directions and velocities (Math and Physics for Games: Vectors and Trigonometry)"
+        ],
+        "es": [
+          "Estructurar un juego en entidades, sistemas, estados y eventos sobre un canvas (Desarrollo de videojuegos: Sistemas de juego)",
+          "Usar vectores para posiciones, direcciones y velocidades (Matemáticas y física para videojuegos: Vectores y trigonometría)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A project is a folder with project.godot at its root; res:// is that folder (read-only once exported) and user:// is a per-user writable folder for saves. Commit scenes, scripts, resources, assets and their .import files; ignore .godot/.",
+          "A scene is a saved tree of nodes; instancing it builds a fresh copy. Instances follow the scene file except for the properties they override.",
+          "_enter_tree runs parent first, _ready runs children first, _process and _physics_process run in tree order. queue_free() removes the node at the end of the frame, not immediately.",
+          "_physics_process runs at a fixed rate (60 per second by default) with a constant delta; _process runs once per rendered frame with a varying delta.",
+          "Signals call every connected function immediately, in connection order. An autoload event bus lets emitters and listeners stay unaware of each other."
+        ],
+        "es": [
+          "Un proyecto es una carpeta con project.godot en la raíz; res:// es esa carpeta (de solo lectura una vez exportado) y user:// es una carpeta escribible por usuario para guardar partidas. Versiona escenas, scripts, recursos, assets y sus archivos .import; ignora .godot/.",
+          "Una escena es un árbol de nodos guardado; instanciarla construye una copia nueva. Las instancias siguen al archivo de la escena salvo en las propiedades que sobrescriben.",
+          "_enter_tree se ejecuta primero en el padre, _ready primero en los hijos, y _process y _physics_process en el orden del árbol. queue_free() quita el nodo al final del cuadro, no de inmediato.",
+          "_physics_process corre a una tasa fija (60 por segundo por defecto) con un delta constante; _process corre una vez por cuadro dibujado con un delta variable.",
+          "Las señales llaman de inmediato a cada función conectada, en el orden en que se conectaron. Un bus de eventos en un autoload permite que emisores y oyentes no sepan nada unos de otros."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using get_node(\"Child\") or $Child in a variable initialiser instead of @onready: when the script is created the children are not in the tree yet, so the reference is null.",
+          "Moving a CharacterBody2D in _process: the speed then depends on the frame rate and collisions are checked at uneven steps. Move bodies in _physics_process.",
+          "Assuming queue_free() removes the node at once and reading it again later in the same frame, or calling free() on a node that a signal is still using.",
+          "Connecting the same signal in the editor (Node dock) and again in code, so the handler runs twice or Godot reports that it is already connected."
+        ],
+        "es": [
+          "Usar get_node(\"Hijo\") o $Hijo en el inicializador de una variable en lugar de @onready: cuando se crea el script, los hijos todavía no están en el árbol y la referencia queda en null.",
+          "Mover un CharacterBody2D en _process: la velocidad pasa a depender de la tasa de cuadros y las colisiones se revisan a pasos desiguales. Mueve los cuerpos en _physics_process.",
+          "Suponer que queue_free() quita el nodo al instante y volver a leerlo más tarde en el mismo cuadro, o llamar a free() sobre un nodo que una señal todavía está usando.",
+          "Conectar la misma señal en el editor (panel Nodo) y otra vez en código, de modo que el manejador se ejecuta dos veces o Godot avisa que ya estaba conectada."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: create a new Godot 4 project, add a Node2D as the main scene, attach a script that prints in _enter_tree and _ready, add two children with the same script and predict the printed order before pressing F6.",
+          "Core: build coin.tscn (Area2D, Sprite2D, CollisionShape2D) with an @export var value, place three instances, override the value on one, then change the default in the scene file and check which instances follow.",
+          "Core: add a GameEvents autoload with a score_changed signal and rebuild Coin Rush so the HUD never references the main scene; then add a sound player that also listens.",
+          "Stretch: give the Health component an invulnerability window after each hit (a Timer child, one_shot) and a healed signal, and test it from a small test scene."
+        ],
+        "es": [
+          "Calentamiento: crea un proyecto nuevo de Godot 4, pon un Node2D como escena principal, adjunta un script que imprima en _enter_tree y en _ready, agrega dos hijos con el mismo script y predice el orden antes de presionar F6.",
+          "Núcleo: crea coin.tscn (Area2D, Sprite2D, CollisionShape2D) con un @export var value, coloca tres instancias, sobrescribe el valor en una y luego cambia el valor por defecto en el archivo de la escena y revisa cuáles lo siguen.",
+          "Núcleo: agrega un autoload GameEvents con una señal score_changed y rehace Coin Rush para que el HUD nunca haga referencia a la escena principal; después agrega un reproductor de sonido que también escuche.",
+          "Desafío: dale al componente Health una ventana de invulnerabilidad después de cada golpe (un Timer hijo con one_shot) y una señal healed, y pruébalo desde una escena de prueba pequeña."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A tree is Main > (Player > Sprite2D), HUD. In what order do the _ready functions run?",
+          "Why is @onready var label: Label = $Label safe while var label: Label = $Label is not?",
+          "A coin calls collected.emit(1) and then queue_free(). The main scene's handler reads the coin's position. Does that work, and when does the coin disappear?",
+          "A game renders at 30 fps. How many times per rendered frame does _physics_process run with the default settings, and with what delta?"
+        ],
+        "es": [
+          "Un árbol es Main > (Player > Sprite2D), HUD. ¿En qué orden se ejecutan las funciones _ready?",
+          "¿Por qué @onready var label: Label = $Label es seguro y var label: Label = $Label no lo es?",
+          "Una moneda llama a collected.emit(1) y luego a queue_free(). El manejador de la escena principal lee la posición de la moneda. ¿Funciona, y cuándo desaparece la moneda?",
+          "Un juego se dibuja a 30 fps. ¿Cuántas veces por cuadro dibujado se ejecuta _physics_process con la configuración por defecto, y con qué delta?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "The Editor and Project Structure",
+            "es": "El editor y la estructura del proyecto"
+          },
+          "definition": {
+            "en": "A Godot project is a folder containing project.godot, a ConfigFile with the project settings (main scene, autoloads, input map, window size). res:// is the project folder; user:// is a writable per-user folder for saves. Scenes are .tscn files, scripts .gd, resources .tres, and imported assets get a .import file next to them; the .godot/ folder is a rebuildable cache.",
+            "es": "Un proyecto de Godot es una carpeta que contiene project.godot, un ConfigFile con la configuración del proyecto (escena principal, autoloads, mapa de entradas, tamaño de ventana). res:// es la carpeta del proyecto; user:// es una carpeta escribible por usuario para guardar partidas. Las escenas son archivos .tscn, los scripts .gd, los recursos .tres, y los assets importados tienen un archivo .import al lado; la carpeta .godot/ es una caché que se puede reconstruir."
+          }
+        },
+        {
+          "term": {
+            "en": "Nodes and Scenes",
+            "es": "Nodos y escenas"
+          },
+          "definition": {
+            "en": "A node is the smallest building block, with a type (Sprite2D, Area2D, Timer...), properties and an optional script. A scene is a tree of nodes saved to a file. Instancing a scene creates a new copy of its nodes; instances follow later edits to the scene except for the properties they override. Bigger scenes are composed from smaller ones.",
+            "es": "Un nodo es el bloque más pequeño, con un tipo (Sprite2D, Area2D, Timer...), propiedades y un script opcional. Una escena es un árbol de nodos guardado en un archivo. Instanciar una escena crea una copia nueva de sus nodos; las instancias siguen los cambios posteriores de la escena salvo en las propiedades que sobrescriben. Las escenas grandes se componen de otras más pequeñas."
+          }
+        },
+        {
+          "term": {
+            "en": "The Scene Tree and Node Lifecycle",
+            "es": "El árbol de escena y el ciclo de vida de los nodos"
+          },
+          "definition": {
+            "en": "While a game runs, every active node lives in one tree under /root, with a path such as /root/Main/Player. Nodes entering the tree receive _enter_tree from the top down and then _ready from the bottom up; each frame Godot runs fixed-rate _physics_process steps and one _process call in tree order; queue_free() removes a node at the end of the frame, calling _exit_tree.",
+            "es": "Mientras el juego corre, cada nodo activo vive en un único árbol bajo /root, con una ruta como /root/Main/Player. Los nodos que entran al árbol reciben _enter_tree de arriba hacia abajo y luego _ready de abajo hacia arriba; en cada cuadro Godot ejecuta pasos de _physics_process a tasa fija y una llamada a _process en el orden del árbol; queue_free() quita un nodo al final del cuadro y llama a _exit_tree."
+          }
+        },
+        {
+          "term": {
+            "en": "GDScript Essentials",
+            "es": "Lo esencial de GDScript"
+          },
+          "definition": {
+            "en": "Godot's Python-like scripting language. A script extends a node type and can declare a class_name. GDScript 2.0 (Godot 4) adds optional static types with : and inferred types with :=, annotations such as @export (show in the Inspector) and @onready (assign just before _ready), property setters and getters, typed arrays, lambdas, and signals as first-class values with emit() and connect().",
+            "es": "El lenguaje de scripts de Godot, parecido a Python. Un script extiende un tipo de nodo y puede declarar un class_name. GDScript 2.0 (Godot 4) agrega tipos estáticos opcionales con : y tipos inferidos con :=, anotaciones como @export (mostrar en el Inspector) y @onready (asignar justo antes de _ready), setters y getters de propiedades, arreglos tipados, lambdas y señales como valores con emit() y connect()."
+          }
+        },
+        {
+          "term": {
+            "en": "Signals, Groups and Autoloads",
+            "es": "Señales, grupos y autoloads"
+          },
+          "definition": {
+            "en": "A signal is a named event a node emits; connected callables run immediately, in connection order, and the emitter does not need to know who listens. Groups tag nodes so code can find or call all of them (get_nodes_in_group, call_group). An autoload is a scene or script Godot adds under /root before the main scene and keeps across scene changes, often used as a global event bus.",
+            "es": "Una señal es un evento con nombre que emite un nodo; los callables conectados se ejecutan de inmediato, en el orden de conexión, y el emisor no necesita saber quién escucha. Los grupos etiquetan nodos para que el código pueda encontrarlos o llamarlos a todos (get_nodes_in_group, call_group). Un autoload es una escena o script que Godot agrega bajo /root antes de la escena principal y que se conserva entre cambios de escena; se usa a menudo como bus de eventos global."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Godot Docs: Nodes and Scenes",
+            "es": "Documentación de Godot: Nodos y escenas (en inglés)"
+          },
+          "url": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/nodes_and_scenes.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: GDScript reference",
+            "es": "Documentación de Godot: Referencia de GDScript (en inglés)"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Using signals",
+            "es": "Documentación de Godot: Usar señales (en inglés)"
+          },
+          "url": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html"
+        },
+        {
+          "label": {
+            "en": "GDQuest: Learn GDScript From Zero (free, in the browser)",
+            "es": "GDQuest: Aprende GDScript desde cero (gratis, en el navegador, en inglés)"
+          },
+          "url": "https://gdquest.github.io/learn-gdscript/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which of these should NOT be committed to version control in a Godot 4 project?",
+            "es": "¿Cuál de estos NO debería subirse al control de versiones en un proyecto de Godot 4?"
+          },
+          "options": {
+            "en": [
+              "The .godot/ folder",
+              "project.godot",
+              "knight.png.import",
+              "player.tscn"
+            ],
+            "es": [
+              "La carpeta .godot/",
+              "project.godot",
+              "knight.png.import",
+              "player.tscn"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": ".godot/ is the editor's import cache and is rebuilt from the assets and their .import files. project.godot holds the settings, .import files hold the import options, and .tscn files are your scenes, so all three belong in the repository.",
+            "es": ".godot/ es la caché de importación del editor y se reconstruye a partir de los assets y sus archivos .import. project.godot guarda la configuración, los .import guardan las opciones de importación y los .tscn son tus escenas, así que los tres van en el repositorio."
+          }
+        },
+        {
+          "question": {
+            "en": "You instance coin.tscn three times and set value = 5 on the second instance in the Inspector. Later you change the default value in coin.tscn from 1 to 2. What are the three values now?",
+            "es": "Instancias coin.tscn tres veces y pones value = 5 en la segunda instancia desde el Inspector. Después cambias el valor por defecto en coin.tscn de 1 a 2. ¿Cuáles son ahora los tres valores?"
+          },
+          "options": {
+            "en": [
+              "2, 5, 2",
+              "2, 2, 2",
+              "1, 5, 1",
+              "5, 5, 5"
+            ],
+            "es": [
+              "2, 5, 2",
+              "2, 2, 2",
+              "1, 5, 1",
+              "5, 5, 5"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Instances read unchanged properties from the scene file, so the first and third follow it to 2. The second overrides value (the Inspector shows a revert arrow), so it keeps 5.",
+            "es": "Las instancias leen del archivo de la escena las propiedades que no cambiaron, así que la primera y la tercera pasan a 2. La segunda sobrescribe value (el Inspector muestra una flecha para revertir), así que conserva 5."
+          }
+        },
+        {
+          "question": {
+            "en": "Main has children Level and HUD; Level has a child Player. Which node's _ready runs first?",
+            "es": "Main tiene como hijos a Level y HUD; Level tiene un hijo Player. ¿El _ready de qué nodo se ejecuta primero?"
+          },
+          "options": {
+            "en": [
+              "Player",
+              "Main",
+              "Level",
+              "HUD"
+            ],
+            "es": [
+              "Player",
+              "Main",
+              "Level",
+              "HUD"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "_ready runs bottom-up: a node is ready only after all its children are. The first leaf in tree order, Player, goes first, then Level, HUD and finally Main. _enter_tree is the one that starts at Main.",
+            "es": "_ready va de abajo hacia arriba: un nodo está listo solo cuando todos sus hijos lo están. La primera hoja en el orden del árbol, Player, va primero, luego Level, HUD y por último Main. El que empieza en Main es _enter_tree."
+          }
+        },
+        {
+          "question": {
+            "en": "Where should a CharacterBody2D call move_and_slide()?",
+            "es": "¿Dónde debería llamar un CharacterBody2D a move_and_slide()?"
+          },
+          "options": {
+            "en": [
+              "In _physics_process(delta), which runs at a fixed rate",
+              "In _process(delta), so it runs as often as possible",
+              "In _ready(), once",
+              "In _input(event), whenever a key is pressed"
+            ],
+            "es": [
+              "En _physics_process(delta), que corre a una tasa fija",
+              "En _process(delta), para que corra lo más seguido posible",
+              "En _ready(), una sola vez",
+              "En _input(event), cada vez que se presiona una tecla"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Physics bodies are simulated in fixed steps; moving them in _physics_process keeps speed and collisions independent of the frame rate. _process runs once per rendered frame with a varying delta; _input only runs when events arrive.",
+            "es": "Los cuerpos físicos se simulan en pasos fijos; moverlos en _physics_process hace que la velocidad y las colisiones no dependan de la tasa de cuadros. _process corre una vez por cuadro dibujado con un delta variable; _input solo corre cuando llegan eventos."
+          }
+        },
+        {
+          "question": {
+            "en": "What does @onready var sprite: Sprite2D = $Sprite2D do?",
+            "es": "¿Qué hace @onready var sprite: Sprite2D = $Sprite2D?"
+          },
+          "options": {
+            "en": [
+              "Assigns the child node just before _ready runs, when it is guaranteed to be in the tree",
+              "Creates a new Sprite2D child",
+              "Shows the variable in the Inspector",
+              "Makes the variable constant after _ready"
+            ],
+            "es": [
+              "Asigna el nodo hijo justo antes de que corra _ready, cuando ya está garantizado en el árbol",
+              "Crea un hijo Sprite2D nuevo",
+              "Muestra la variable en el Inspector",
+              "Vuelve constante la variable después de _ready"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "$Sprite2D is shorthand for get_node(\"Sprite2D\"); @onready runs that lookup at the right moment. Showing a variable in the Inspector is @export, and neither annotation creates nodes or makes a variable constant.",
+            "es": "$Sprite2D es una forma corta de get_node(\"Sprite2D\"); @onready hace esa búsqueda en el momento correcto. Mostrar una variable en el Inspector es @export, y ninguna de las dos anotaciones crea nodos ni vuelve constante una variable."
+          }
+        },
+        {
+          "question": {
+            "en": "Three listeners are connected to Events.enemy_died: ScoreKeeper, Achievements (CONNECT_ONE_SHOT) and HUD. Two enemies die. How many times does each run?",
+            "es": "Hay tres oyentes conectados a Events.enemy_died: ScoreKeeper, Achievements (CONNECT_ONE_SHOT) y HUD. Mueren dos enemigos. ¿Cuántas veces se ejecuta cada uno?"
+          },
+          "options": {
+            "en": [
+              "ScoreKeeper 2, Achievements 1, HUD 2",
+              "All three run 2 times",
+              "ScoreKeeper 1, Achievements 1, HUD 1",
+              "ScoreKeeper 2, Achievements 0, HUD 2"
+            ],
+            "es": [
+              "ScoreKeeper 2, Achievements 1, HUD 2",
+              "Los tres se ejecutan 2 veces",
+              "ScoreKeeper 1, Achievements 1, HUD 1",
+              "ScoreKeeper 2, Achievements 0, HUD 2"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A one-shot connection is removed when it fires, so Achievements only hears the first death. Ordinary connections run on every emit. The emitter does not change: it calls emit the same way twice.",
+            "es": "Una conexión de un solo uso se elimina cuando se dispara, así que Achievements solo escucha la primera muerte. Las conexiones normales corren en cada emit. El emisor no cambia nada: llama a emit igual las dos veces."
+          }
+        },
+        {
+          "question": {
+            "en": "Why put signals like score_changed on an autoload instead of on the main scene?",
+            "es": "¿Por qué poner señales como score_changed en un autoload en lugar de en la escena principal?"
+          },
+          "options": {
+            "en": [
+              "The autoload is always at /root/Name and survives scene changes, so any scene can emit or listen without paths to other scenes",
+              "Signals on autoloads run faster",
+              "Only autoloads are allowed to declare signals",
+              "Autoloads run their _ready after every other node"
+            ],
+            "es": [
+              "El autoload siempre está en /root/Nombre y sobrevive a los cambios de escena, así que cualquier escena puede emitir o escuchar sin rutas hacia otras escenas",
+              "Las señales en autoloads corren más rápido",
+              "Solo los autoloads pueden declarar señales",
+              "Los autoloads ejecutan su _ready después de todos los demás nodos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Any node can declare signals, and they are no faster on an autoload. The benefit is a stable, global place: the coin and the HUD both know GameEvents, never each other. Autoloads are added before the main scene, so they are ready first.",
+            "es": "Cualquier nodo puede declarar señales, y no son más rápidas en un autoload. La ventaja es tener un lugar estable y global: la moneda y el HUD conocen a GameEvents, nunca uno al otro. Los autoloads se agregan antes de la escena principal, así que están listos primero."
+          }
+        }
+      ]
+    },
+    "godot-2d": {
+      "minutes": 120,
+      "prerequisites": [
+        "godot-basics"
+      ],
+      "whyItMatters": {
+        "en": "A first Godot game usually stalls on one of five things: the animation that never stops or never starts, the character that sticks to walls or floats above the floor, the coin the enemy also picks up, the level that takes hours to place by hand, and the camera that shows the grey void outside the map. Each has a precise cause in how the engine works. AnimatedSprite2D counts frames at its own FPS; move_and_slide() moves by velocity times the physics delta and rewrites velocity when it hits something; an object only detects layers that are in its mask; a TileMapLayer turns cells into positions with map_to_local; a Camera2D clamps its view to limits and smooths toward its target. Knowing these mechanisms, rather than tweaking numbers until it looks right, is what makes the difference between fighting the engine and using it.",
+        "es": "Un primer juego en Godot suele trabarse en una de cinco cosas: la animación que nunca se detiene o nunca arranca, el personaje que se pega a las paredes o flota sobre el piso, la moneda que también recoge el enemigo, el nivel que toma horas colocar a mano y la cámara que muestra el vacío gris fuera del mapa. Cada una tiene una causa precisa en cómo funciona el motor. AnimatedSprite2D cuenta fotogramas a su propio FPS; move_and_slide() mueve según velocity por el delta de física y reescribe velocity cuando choca con algo; un objeto solo detecta las capas que están en su máscara; un TileMapLayer convierte celdas en posiciones con map_to_local; una Camera2D limita su vista a los límites y se suaviza hacia su objetivo. Conocer estos mecanismos, en lugar de ajustar números hasta que se vea bien, es la diferencia entre pelear con el motor y usarlo."
+      },
+      "objectives": {
+        "en": [
+          "Animate characters with AnimatedSprite2D (SpriteFrames, FPS, loop, speed_scale, animation_finished) and with AnimationPlayer tracks, and choose between them.",
+          "Write a CharacterBody2D platformer controller with gravity, acceleration, jumping and move_and_slide(), and read is_on_floor(), is_on_wall() and slide collisions.",
+          "Assign collision layers and masks, compute their bit values, predict who detects whom, and use Area2D signals for pickups, hazards and triggers.",
+          "Build levels with TileMapLayer and a TileSet (physics layers, terrains), convert between map and local coordinates, and change cells at runtime.",
+          "Set up a Camera2D that follows the player with smoothing, stays inside limits and zooms, and compute what part of the world is on screen."
+        ],
+        "es": [
+          "Animar personajes con AnimatedSprite2D (SpriteFrames, FPS, bucle, speed_scale, animation_finished) y con pistas de AnimationPlayer, y elegir entre ellos.",
+          "Escribir un controlador de plataformas con CharacterBody2D que tenga gravedad, aceleración, salto y move_and_slide(), y leer is_on_floor(), is_on_wall() y las colisiones del deslizamiento.",
+          "Asignar capas y máscaras de colisión, calcular sus valores en bits, predecir quién detecta a quién y usar las señales de Area2D para objetos, peligros y disparadores.",
+          "Construir niveles con TileMapLayer y un TileSet (capas de física, terrenos), convertir entre coordenadas de mapa y locales, y cambiar celdas durante el juego.",
+          "Configurar una Camera2D que siga al jugador con suavizado, se mantenga dentro de los límites y haga zoom, y calcular qué parte del mundo aparece en pantalla."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Use scenes, the node lifecycle, GDScript and signals (Building Games with Godot: Godot Fundamentals)",
+          "Integrate velocity and gravity with a fixed timestep and resolve box collisions (Game Development; Math and Physics for Games)"
+        ],
+        "es": [
+          "Usar escenas, el ciclo de vida de los nodos, GDScript y señales (Crear videojuegos con Godot: Fundamentos de Godot)",
+          "Integrar velocidad y gravedad con paso de tiempo fijo y resolver colisiones entre cajas (Desarrollo de videojuegos; Matemáticas y física para videojuegos)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "AnimatedSprite2D shows frame floor(t * fps * speed_scale); non-looping animations emit animation_finished after the last frame. AnimationPlayer interpolates any property and can call methods at set times.",
+          "move_and_slide() takes no arguments: it moves by velocity * delta, slides along what it hits, removes the blocked part of velocity and updates is_on_floor(), is_on_wall() and is_on_ceiling().",
+          "Layer n is bit n - 1 (layer 4 = 8). An object detects another when its collision_mask shares a bit with the other's collision_layer. Areas detect; bodies block.",
+          "A TileMapLayer stores cells; local_to_map floors a position into a cell and map_to_local returns the cell centre. Collision and navigation come from the TileSet.",
+          "A Camera2D keeps its visible rectangle (viewport size / zoom) inside its limits, and smoothing moves it part of the way to its target each frame. In Godot 4, zoom > 1 magnifies."
+        ],
+        "es": [
+          "AnimatedSprite2D muestra el fotograma floor(t * fps * speed_scale); las animaciones sin bucle emiten animation_finished después del último fotograma. AnimationPlayer interpola cualquier propiedad y puede llamar métodos en momentos fijos.",
+          "move_and_slide() no recibe argumentos: mueve según velocity * delta, se desliza sobre lo que toca, quita la parte bloqueada de velocity y actualiza is_on_floor(), is_on_wall() e is_on_ceiling().",
+          "La capa n es el bit n - 1 (capa 4 = 8). Un objeto detecta a otro cuando su collision_mask comparte un bit con el collision_layer del otro. Las áreas detectan; los cuerpos bloquean.",
+          "Un TileMapLayer guarda celdas; local_to_map lleva una posición a su celda redondeando hacia abajo y map_to_local devuelve el centro de la celda. La colisión y la navegación vienen del TileSet.",
+          "Una Camera2D mantiene su rectángulo visible (tamaño del viewport / zoom) dentro de sus límites, y el suavizado la acerca una parte del camino a su objetivo en cada cuadro. En Godot 4, un zoom mayor que 1 acerca la imagen."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Multiplying velocity by delta before move_and_slide() (as you would with position): move_and_slide() already applies the physics delta, so the character crawls.",
+          "Calling sprite.play(\"run\") every frame and expecting animation_finished, or calling play() with the current non-looping animation and wondering why it does not restart.",
+          "Putting an object on the right layer but forgetting the watcher's mask (or the reverse), so a coin never fires body_entered for the player.",
+          "Using map_to_local and forgetting that it returns the cell centre, or forgetting to_local() when the TileMapLayer is not at the origin."
+        ],
+        "es": [
+          "Multiplicar velocity por delta antes de move_and_slide() (como harías con position): move_and_slide() ya aplica el delta de física, así que el personaje se arrastra.",
+          "Llamar a sprite.play(\"run\") en cada cuadro y esperar animation_finished, o llamar a play() con la animación sin bucle que ya está activa y preguntarse por qué no se reinicia.",
+          "Poner un objeto en la capa correcta pero olvidar la máscara de quien lo vigila (o al revés), de modo que una moneda nunca dispara body_entered para el jugador.",
+          "Usar map_to_local y olvidar que devuelve el centro de la celda, u olvidar to_local() cuando el TileMapLayer no está en el origen."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the animation example, set the attack animation to 15 FPS and predict the game frame on which animation_finished fires before running it.",
+          "Core: add coyote time (0.1 s) and jump buffering (0.1 s) to the Moss Cave controller with two Timer nodes or float countdowns, and check that the run still collects every coin.",
+          "Core: add an enemy on layer 3 that patrols between two cells; give the spikes mask 2 and 3 and confirm in the report that both the player and the enemy can be hurt but coins ignore the enemy.",
+          "Stretch: paint a second TileMapLayer for one-way platforms (one_way_collision on the tile's collision polygon) and let the player drop through with down + jump."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de animación, pon la animación attack a 15 FPS y predice en qué cuadro del juego se dispara animation_finished antes de ejecutarlo.",
+          "Núcleo: agrega tiempo coyote (0.1 s) y búfer de salto (0.1 s) al controlador de Moss Cave con dos nodos Timer o con contadores de tipo float, y comprueba que el recorrido siga recogiendo todas las monedas.",
+          "Núcleo: agrega un enemigo en la capa 3 que patrulle entre dos celdas; dale a las espinas la máscara 2 y 3 y confirma en el reporte que tanto el jugador como el enemigo pueden lastimarse pero las monedas ignoran al enemigo.",
+          "Desafío: pinta un segundo TileMapLayer para plataformas de un solo sentido (one_way_collision en el polígono de colisión del tile) y deja que el jugador las atraviese hacia abajo con abajo + salto."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "An AnimatedSprite2D plays a 6-frame \"run\" at 10 FPS with speed_scale 2. Which frame shows 0.35 s after play()?",
+          "Your player falls through the coin without collecting it. The coin is on layer 4 with mask 1; the player is on layer 2. What is wrong?",
+          "Why does move_and_slide() set velocity.y to 0 when the character lands, and why does that matter for the next frame?",
+          "A camera with zoom (2, 2) in a 640 x 360 viewport has limit_left = 0. What is the smallest x its centre can have?"
+        ],
+        "es": [
+          "Un AnimatedSprite2D reproduce una animación \"run\" de 6 fotogramas a 10 FPS con speed_scale 2. ¿Qué fotograma se ve 0.35 s después de play()?",
+          "Tu jugador cruza la moneda sin recogerla. La moneda está en la capa 4 con máscara 1; el jugador está en la capa 2. ¿Qué está mal?",
+          "¿Por qué move_and_slide() pone velocity.y en 0 cuando el personaje aterriza, y por qué importa para el cuadro siguiente?",
+          "Una cámara con zoom (2, 2) en un viewport de 640 x 360 tiene limit_left = 0. ¿Cuál es la x más pequeña que puede tener su centro?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Sprites and Animation",
+            "es": "Sprites y animación"
+          },
+          "definition": {
+            "en": "Sprite2D draws one texture (or a region of a sprite sheet with hframes and vframes). AnimatedSprite2D plays named animations from a SpriteFrames resource, each with its own FPS and loop flag, scaled by speed_scale. AnimationPlayer keyframes any property (position, modulate, a sprite's frame, a collision shape's disabled flag) and can call methods at given times.",
+            "es": "Sprite2D dibuja una textura (o una región de una hoja de sprites con hframes y vframes). AnimatedSprite2D reproduce animaciones con nombre de un recurso SpriteFrames, cada una con su propio FPS y su bandera de bucle, escaladas por speed_scale. AnimationPlayer pone fotogramas clave en cualquier propiedad (position, modulate, el frame de un sprite, la bandera disabled de una forma de colisión) y puede llamar métodos en momentos dados."
+          }
+        },
+        {
+          "term": {
+            "en": "CharacterBody2D Movement",
+            "es": "Movimiento con CharacterBody2D"
+          },
+          "definition": {
+            "en": "A physics body moved by your code. You set its velocity property and call move_and_slide(), which moves it by velocity times the physics delta, stops and slides along collisions, updates velocity, and reports contacts with is_on_floor(), is_on_wall(), is_on_ceiling() and get_slide_collision(). up_direction, floor_max_angle and floor_snap_length decide what counts as a floor.",
+            "es": "Un cuerpo físico que mueve tu código. Asignas su propiedad velocity y llamas a move_and_slide(), que lo mueve según velocity por el delta de física, se detiene y se desliza en las colisiones, actualiza velocity y reporta los contactos con is_on_floor(), is_on_wall(), is_on_ceiling() y get_slide_collision(). up_direction, floor_max_angle y floor_snap_length deciden qué cuenta como piso."
+          }
+        },
+        {
+          "term": {
+            "en": "Collision Layers, Masks and Areas",
+            "es": "Capas, máscaras de colisión y áreas"
+          },
+          "definition": {
+            "en": "Every collision object has a collision_layer (the layers it is on) and a collision_mask (the layers it scans), both 32-bit fields where layer n is bit n - 1. An object detects another when its mask shares a bit with the other's layer. Layers can be named in Project Settings > Layer Names. Area2D detects overlaps and emits body_entered, body_exited, area_entered and area_exited without blocking movement.",
+            "es": "Cada objeto de colisión tiene un collision_layer (las capas en las que está) y un collision_mask (las capas que revisa), ambos campos de 32 bits donde la capa n es el bit n - 1. Un objeto detecta a otro cuando su máscara comparte un bit con la capa del otro. Las capas se pueden nombrar en Configuración del proyecto > Layer Names. Area2D detecta superposiciones y emite body_entered, body_exited, area_entered y area_exited sin bloquear el movimiento."
+          }
+        },
+        {
+          "term": {
+            "en": "Tilemaps and Level Building",
+            "es": "Mapas de tiles y construcción de niveles"
+          },
+          "definition": {
+            "en": "The Godot 4.3+ node for grid levels: one layer of cells, each pointing to a tile in a TileSet (source id, atlas coordinates, alternative). The TileSet defines tile size, physics layers, navigation layers and terrains (auto-tiling rules). local_to_map and map_to_local convert between positions and cells; set_cell, erase_cell and get_cell_source_id edit and read cells at runtime.",
+            "es": "El nodo de Godot 4.3+ para niveles en cuadrícula: una capa de celdas, cada una apuntando a un tile de un TileSet (id de la fuente, coordenadas en el atlas, alternativa). El TileSet define el tamaño de los tiles, las capas de física, las capas de navegación y los terrenos (reglas de autotile). local_to_map y map_to_local convierten entre posiciones y celdas; set_cell, erase_cell y get_cell_source_id editan y leen celdas durante el juego."
+          }
+        },
+        {
+          "term": {
+            "en": "Camera2D",
+            "es": "Camera2D"
+          },
+          "definition": {
+            "en": "Decides which part of the 2D world the viewport shows. The enabled camera nearest to the viewport becomes current. Position smoothing moves it gradually toward its target; limit_left, limit_top, limit_right and limit_bottom keep the visible rectangle inside the level; drag margins let the target move a little before the camera follows; zoom scales the view (greater than 1 magnifies in Godot 4); offset is handy for screen shake.",
+            "es": "Decide qué parte del mundo 2D muestra el viewport. La cámara habilitada más cercana al viewport se vuelve la actual. El suavizado de posición la mueve poco a poco hacia su objetivo; limit_left, limit_top, limit_right y limit_bottom mantienen el rectángulo visible dentro del nivel; los márgenes de arrastre dejan que el objetivo se mueva un poco antes de que la cámara lo siga; zoom escala la vista (mayor que 1 acerca en Godot 4); offset sirve para sacudir la pantalla."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Godot Docs: Your first 2D game",
+            "es": "Documentación de Godot: Tu primer juego 2D (en inglés)"
+          },
+          "url": "https://docs.godotengine.org/en/stable/getting_started/first_2d_game/index.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Using CharacterBody2D/3D",
+            "es": "Documentación de Godot: Usar CharacterBody2D/3D (en inglés)"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Physics introduction (layers and masks)",
+            "es": "Documentación de Godot: Introducción a la física (capas y máscaras, en inglés)"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Using TileMaps",
+            "es": "Documentación de Godot: Usar TileMaps (en inglés)"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/2d/using_tilemaps.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A non-looping 5-frame \"attack\" plays at 12 FPS. When does animation_finished fire?",
+            "es": "Una animación \"attack\" de 5 fotogramas sin bucle se reproduce a 12 FPS. ¿Cuándo se dispara animation_finished?"
+          },
+          "options": {
+            "en": [
+              "After about 0.417 s, when the last frame's time is over",
+              "Immediately after play()",
+              "After 5 game frames",
+              "Never, because only AnimationPlayer has that signal"
+            ],
+            "es": [
+              "Después de unos 0.417 s, cuando termina el tiempo del último fotograma",
+              "Inmediatamente después de play()",
+              "Después de 5 cuadros del juego",
+              "Nunca, porque solo AnimationPlayer tiene esa señal"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each frame lasts 1/12 s, so five frames take 5/12 = 0.417 s; at 60 fps that is game frame 25. AnimatedSprite2D does have animation_finished (with no arguments); it fires only for non-looping animations.",
+            "es": "Cada fotograma dura 1/12 s, así que cinco fotogramas tardan 5/12 = 0.417 s; a 60 fps es el cuadro 25 del juego. AnimatedSprite2D sí tiene animation_finished (sin argumentos); solo se dispara en animaciones sin bucle."
+          }
+        },
+        {
+          "question": {
+            "en": "Which line belongs in a Godot 4 CharacterBody2D _physics_process?",
+            "es": "¿Qué línea va en el _physics_process de un CharacterBody2D en Godot 4?"
+          },
+          "options": {
+            "en": [
+              "velocity.y += gravity * delta, then move_and_slide()",
+              "move_and_slide(velocity * delta)",
+              "position += velocity, then move_and_slide()",
+              "velocity = move_and_slide(velocity, Vector2.UP)"
+            ],
+            "es": [
+              "velocity.y += gravity * delta, y luego move_and_slide()",
+              "move_and_slide(velocity * delta)",
+              "position += velocity, y luego move_and_slide()",
+              "velocity = move_and_slide(velocity, Vector2.UP)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "In Godot 4 move_and_slide() takes no arguments and uses the velocity property and up_direction; the Godot 3 form with arguments no longer exists. Gravity is an acceleration, so it is multiplied by delta when added to velocity, but velocity itself is not.",
+            "es": "En Godot 4 move_and_slide() no recibe argumentos y usa la propiedad velocity y up_direction; la forma de Godot 3 con argumentos ya no existe. La gravedad es una aceleración, así que se multiplica por delta al sumarla a velocity, pero velocity en sí no."
+          }
+        },
+        {
+          "question": {
+            "en": "The player is on layer 2. A coin Area2D has collision_layer = 8 and collision_mask = 2. A slime is on layer 3. Who triggers the coin's body_entered?",
+            "es": "El jugador está en la capa 2. Un Area2D de moneda tiene collision_layer = 8 y collision_mask = 2. Un slime está en la capa 3. ¿Quién dispara body_entered de la moneda?"
+          },
+          "options": {
+            "en": [
+              "Only the player",
+              "Only the slime",
+              "Both",
+              "Neither, because the coin is on layer 4"
+            ],
+            "es": [
+              "Solo el jugador",
+              "Solo el slime",
+              "Ambos",
+              "Ninguno, porque la moneda está en la capa 4"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Mask 2 is the bit for layer 2, the player's layer. The slime is on layer 3 (bit value 4), which the mask does not include. The coin's own layer (8 = layer 4) only matters to things that scan for pickups.",
+            "es": "La máscara 2 es el bit de la capa 2, la del jugador. El slime está en la capa 3 (valor de bit 4), que la máscara no incluye. La capa propia de la moneda (8 = capa 4) solo importa para quien busca objetos recogibles."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the difference between an Area2D and a StaticBody2D for a spike pit?",
+            "es": "¿Cuál es la diferencia entre un Area2D y un StaticBody2D para un foso de espinas?"
+          },
+          "options": {
+            "en": [
+              "The Area2D reports the overlap with a signal and lets the player pass; the StaticBody2D blocks the player like a floor",
+              "They are the same, the Area2D is just lighter",
+              "The StaticBody2D emits body_entered and the Area2D does not",
+              "Only the Area2D can be placed with a TileMapLayer"
+            ],
+            "es": [
+              "El Area2D reporta la superposición con una señal y deja pasar al jugador; el StaticBody2D bloquea al jugador como un piso",
+              "Son iguales, el Area2D solo es más liviano",
+              "El StaticBody2D emite body_entered y el Area2D no",
+              "Solo el Area2D se puede colocar con un TileMapLayer"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Areas detect, bodies block. For a hazard you want the overlap signal (body_entered) so you can hurt and respawn the player. A StaticBody2D has no body_entered signal; the player would simply stand on the spikes.",
+            "es": "Las áreas detectan, los cuerpos bloquean. Para un peligro quieres la señal de superposición (body_entered) para lastimar y reaparecer al jugador. Un StaticBody2D no tiene la señal body_entered; el jugador simplemente se pararía sobre las espinas."
+          }
+        },
+        {
+          "question": {
+            "en": "A TileMapLayer at the origin uses 16 x 16 tiles. What does local_to_map(Vector2(47.9, 120)) return, and what does map_to_local(Vector2i(2, 7)) return?",
+            "es": "Un TileMapLayer en el origen usa tiles de 16 x 16. ¿Qué devuelve local_to_map(Vector2(47.9, 120)) y qué devuelve map_to_local(Vector2i(2, 7))?"
+          },
+          "options": {
+            "en": [
+              "(2, 7) and (40, 120)",
+              "(3, 8) and (32, 112)",
+              "(2, 7) and (32, 112)",
+              "(2.99, 7.5) and (40, 120)"
+            ],
+            "es": [
+              "(2, 7) y (40, 120)",
+              "(3, 8) y (32, 112)",
+              "(2, 7) y (32, 112)",
+              "(2.99, 7.5) y (40, 120)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "local_to_map divides by the tile size and floors: 47.9 / 16 = 2.99 becomes 2, 120 / 16 = 7.5 becomes 7. map_to_local returns the centre of the cell, (2 * 16 + 8, 7 * 16 + 8) = (40, 120), not its corner (32, 112).",
+            "es": "local_to_map divide entre el tamaño del tile y redondea hacia abajo: 47.9 / 16 = 2.99 se vuelve 2 y 120 / 16 = 7.5 se vuelve 7. map_to_local devuelve el centro de la celda, (2 * 16 + 8, 7 * 16 + 8) = (40, 120), no su esquina (32, 112)."
+          }
+        },
+        {
+          "question": {
+            "en": "Your Camera2D shows grey space beyond the right edge of a 640 px wide level. What fixes it?",
+            "es": "Tu Camera2D muestra espacio gris más allá del borde derecho de un nivel de 640 px de ancho. ¿Qué lo arregla?"
+          },
+          "options": {
+            "en": [
+              "Set limit_right = 640 (and the other limits) on the camera",
+              "Turn on position smoothing",
+              "Set zoom to (0.5, 0.5)",
+              "Move the camera to _physics_process"
+            ],
+            "es": [
+              "Poner limit_right = 640 (y los demás límites) en la cámara",
+              "Activar el suavizado de posición",
+              "Poner el zoom en (0.5, 0.5)",
+              "Mover la cámara a _physics_process"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Limits keep the visible rectangle inside the level, so the centre stops at 640 minus half the visible width. Smoothing only delays the camera, and zoom (0.5, 0.5) in Godot 4 shows more of the world, making the problem worse.",
+            "es": "Los límites mantienen el rectángulo visible dentro del nivel, así que el centro se detiene en 640 menos la mitad del ancho visible. El suavizado solo retrasa la cámara, y un zoom (0.5, 0.5) en Godot 4 muestra más del mundo, lo que empeora el problema."
+          }
+        }
+      ]
+    },
+    "godot-systems": {
+      "minutes": 120,
+      "prerequisites": [
+        "godot-2d"
+      ],
+      "whyItMatters": {
+        "en": "Movement and collisions make a toy; menus, states, saves and feedback make a game people finish. These systems are also where projects rot: a player script that grows to 600 lines of nested ifs, a HUD that breaks on a different screen size, a scene change that loses the score, a save file that crashes the game after an update, a coin pickup that feels dead. Godot has a tool for each problem, the node tree for states, Control nodes with anchors and containers for layouts that adapt, autoloads for data that outlives a scene, FileAccess and JSON for saves, and tweens, audio buses and particles for feel, but each one has rules you need to know: a state must own its exits, an anchor is a fraction of the parent, a scene change is deferred to the end of the frame, JSON brings numbers back as floats, and decibels are logarithmic.",
+        "es": "El movimiento y las colisiones hacen un juguete; los menús, los estados, el guardado y la retroalimentación hacen un juego que la gente termina. Estos sistemas también son donde los proyectos se echan a perder: un script de jugador que crece a 600 líneas de ifs anidados, un HUD que se rompe con otro tamaño de pantalla, un cambio de escena que pierde el puntaje, una partida guardada que hace fallar el juego después de una actualización, una moneda que se siente muerta al recogerla. Godot tiene una herramienta para cada problema: el árbol de nodos para los estados, los nodos Control con anclas y contenedores para diseños que se adaptan, los autoloads para datos que sobreviven a una escena, FileAccess y JSON para guardar, y los tweens, los buses de audio y las partículas para la sensación de juego. Pero cada una tiene reglas que debes conocer: un estado debe decidir sus propias salidas, un ancla es una fracción del padre, un cambio de escena se aplaza al final del cuadro, JSON devuelve los números como float y los decibeles son logarítmicos."
+      },
+      "objectives": {
+        "en": [
+          "Structure player and enemy behaviour as a state machine with one node per state (enter, exit, physics_update, a transitioned signal), and reject illegal or stale transitions.",
+          "Lay out a HUD and menus with Control nodes: compute rectangles from anchors and offsets, predict HBoxContainer and VBoxContainer sizes from minimum sizes, size flags and stretch ratios, and keep it working at any window size.",
+          "Change scenes with get_tree().change_scene_to_file behind a fade from a transition autoload, keep data in an autoload, and pause the game while menus keep running.",
+          "Save and load with FileAccess and JSON in user://, merge loaded data over defaults, migrate old versions, survive missing or corrupt files, and know when to use ConfigFile or ResourceSaver instead.",
+          "Add feedback with create_tween() (chained, parallel, eased), AudioStreamPlayer nodes on buses with volumes in decibels and varied pitch, and one-shot particle bursts."
+        ],
+        "es": [
+          "Estructurar el comportamiento del jugador y de los enemigos como una máquina de estados con un nodo por estado (enter, exit, physics_update, una señal transitioned) y rechazar transiciones ilegales u obsoletas.",
+          "Diseñar un HUD y menús con nodos Control: calcular rectángulos a partir de anclas y offsets, predecir los tamaños de HBoxContainer y VBoxContainer a partir de tamaños mínimos, size flags y stretch ratios, y mantenerlo funcionando con cualquier tamaño de ventana.",
+          "Cambiar de escena con get_tree().change_scene_to_file detrás de un fundido desde un autoload de transición, guardar datos en un autoload y pausar el juego mientras los menús siguen funcionando.",
+          "Guardar y cargar con FileAccess y JSON en user://, combinar los datos cargados con valores por defecto, migrar versiones viejas, sobrevivir a archivos faltantes o dañados, y saber cuándo usar ConfigFile o ResourceSaver.",
+          "Agregar retroalimentación con create_tween() (encadenado, en paralelo, con suavizado), nodos AudioStreamPlayer en buses con volúmenes en decibeles y tono variado, y ráfagas de partículas de un solo disparo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Build a 2D level with CharacterBody2D, Area2D, TileMapLayer and Camera2D (Building Games with Godot: Making a 2D Game)",
+          "Use signals and autoloads to connect systems (Building Games with Godot: Godot Fundamentals)"
+        ],
+        "es": [
+          "Construir un nivel 2D con CharacterBody2D, Area2D, TileMapLayer y Camera2D (Crear videojuegos con Godot: Crear un juego 2D)",
+          "Usar señales y autoloads para conectar sistemas (Crear videojuegos con Godot: Fundamentos de Godot)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "One state is active at a time; each state decides its own exits and asks the machine to switch. The machine ignores requests from states that are no longer current.",
+          "Each Control edge is anchor * parent size + offset. Containers then override their children's positions: fixed children keep their minimum size and Expand children share the rest by stretch_ratio.",
+          "change_scene_to_file removes the old scene and adds the new one at the end of the frame; autoloads survive, so keep cross-scene data and the fade layer there.",
+          "Save with FileAccess and JSON.stringify to user://; load with JSON.parse_string, check the result is a Dictionary, merge it over defaults and convert numbers with int().",
+          "Juice is timing: tweens with easing over a tenth of a second, a pitch varied by a few percent, volumes in decibels (-6 dB is about half the amplitude) and a short particle burst."
+        ],
+        "es": [
+          "Hay un solo estado activo a la vez; cada estado decide sus propias salidas y le pide a la máquina el cambio. La máquina ignora las peticiones de estados que ya no son el actual.",
+          "Cada borde de un Control es ancla * tamaño del padre + offset. Luego los contenedores reemplazan la posición de sus hijos: los hijos fijos conservan su tamaño mínimo y los que tienen Expand se reparten el resto según stretch_ratio.",
+          "change_scene_to_file quita la escena vieja y agrega la nueva al final del cuadro; los autoloads sobreviven, así que guarda ahí los datos entre escenas y la capa del fundido.",
+          "Guarda con FileAccess y JSON.stringify en user://; carga con JSON.parse_string, verifica que el resultado sea un Dictionary, combínalo con los valores por defecto y convierte los números con int().",
+          "El juice es cuestión de tiempos: tweens con suavizado de una décima de segundo, un tono que varía unos pocos por ciento, volúmenes en decibeles (-6 dB es más o menos la mitad de la amplitud) y una ráfaga corta de partículas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Letting every state reach into every other state, or switching states from outside the machine, so two transitions in one frame leave the player half in Attack and half in Jump.",
+          "Positioning UI with fixed pixel positions instead of anchors and containers, so the HUD drifts off screen at another resolution or aspect ratio.",
+          "Calling change_scene_to_file and then using get_tree().current_scene in the same frame (it is null until the new scene is added), or storing the score in the level scene that is about to be freed.",
+          "Trusting JSON.parse_string blindly: a missing key, an old version or a half-written file then crashes the game at startup instead of falling back to defaults."
+        ],
+        "es": [
+          "Dejar que cada estado manipule a todos los demás, o cambiar de estado desde fuera de la máquina, de modo que dos transiciones en un mismo cuadro dejan al jugador mitad en Attack y mitad en Jump.",
+          "Colocar la interfaz con posiciones fijas en píxeles en lugar de anclas y contenedores, así el HUD se sale de la pantalla con otra resolución o proporción.",
+          "Llamar a change_scene_to_file y luego usar get_tree().current_scene en el mismo cuadro (es null hasta que se agrega la escena nueva), o guardar el puntaje en la escena del nivel que está por liberarse.",
+          "Confiar ciegamente en JSON.parse_string: una clave faltante, una versión vieja o un archivo escrito a medias hacen que el juego falle al iniciar en lugar de volver a los valores por defecto."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the UI example, change the CoinLabel to the Bottom Right preset with 16 px margins and predict its rectangle at 1152 x 648 before running it.",
+          "Core: add a Dash state to the player state machine that can only be entered from Run, lasts 12 ticks and has a 0.5 s cooldown tracked by the machine, not by the state.",
+          "Core: add a \"best_time\" entry to the save data and a version 3 migration that renames \"level\" to \"chapter\"; test it on a version 1 file, a version 2 file and a corrupt file.",
+          "Stretch: build an options menu (HSlider for music and SFX, CheckButton for fullscreen) that writes to user://settings.cfg with ConfigFile and applies the bus volumes with linear_to_db."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de interfaz, cambia el CoinLabel al preset Bottom Right con márgenes de 16 px y predice su rectángulo a 1152 x 648 antes de ejecutarlo.",
+          "Núcleo: agrega a la máquina de estados del jugador un estado Dash al que solo se pueda entrar desde Run, que dure 12 pasos y tenga un enfriamiento de 0.5 s que lleve la máquina y no el estado.",
+          "Núcleo: agrega una entrada \"best_time\" a los datos guardados y una migración a la versión 3 que renombre \"level\" a \"chapter\"; pruébala con un archivo de la versión 1, uno de la versión 2 y uno dañado.",
+          "Desafío: construye un menú de opciones (HSlider para música y efectos, CheckButton para pantalla completa) que escriba en user://settings.cfg con ConfigFile y aplique los volúmenes de los buses con linear_to_db."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A Label has anchors (1, 0, 1, 0) and offsets (-136, 16, -16, 40). Where is it in a 1920 x 1080 window?",
+          "The player's Attack state is current. The Run state, still connected, emits transitioned(self, \"jump\") from an old timer. What should the machine do, and why?",
+          "You save {\"coins\": 42} with JSON.stringify and load it back with JSON.parse_string. What type is data.coins, and how do you get an int?",
+          "An options slider goes from 0 to 1. Why do you pass linear_to_db(value) to AudioServer.set_bus_volume_db instead of the slider value itself?"
+        ],
+        "es": [
+          "Un Label tiene anclas (1, 0, 1, 0) y offsets (-136, 16, -16, 40). ¿Dónde queda en una ventana de 1920 x 1080?",
+          "El estado Attack del jugador es el actual. El estado Run, todavía conectado, emite transitioned(self, \"jump\") desde un temporizador viejo. ¿Qué debe hacer la máquina y por qué?",
+          "Guardas {\"coins\": 42} con JSON.stringify y lo vuelves a cargar con JSON.parse_string. ¿De qué tipo es data.coins y cómo obtienes un int?",
+          "Un control deslizante de opciones va de 0 a 1. ¿Por qué pasas linear_to_db(valor) a AudioServer.set_bus_volume_db en lugar del valor del control?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "State Machines",
+            "es": "Máquinas de estados"
+          },
+          "definition": {
+            "en": "A way to organise behaviour into named states (Idle, Run, Attack...) where exactly one is active. In Godot a common shape is a StateMachine node with one child node per state; each state has enter(), exit() and physics_update() and emits a transitioned signal to ask for a change, and the machine only accepts requests from the current state.",
+            "es": "Una forma de organizar el comportamiento en estados con nombre (Idle, Run, Attack...) donde hay exactamente uno activo. En Godot una forma común es un nodo StateMachine con un nodo hijo por estado; cada estado tiene enter(), exit() y physics_update() y emite una señal transitioned para pedir un cambio, y la máquina solo acepta peticiones del estado actual."
+          }
+        },
+        {
+          "term": {
+            "en": "UI with Control Nodes",
+            "es": "Interfaz con nodos Control"
+          },
+          "definition": {
+            "en": "The UI branch of Godot's nodes (Label, Button, TextureRect, ProgressBar, PanelContainer...). Each Control is placed by four anchors (fractions of the parent rectangle) plus four offsets in pixels. Containers such as HBoxContainer, VBoxContainer, GridContainer and MarginContainer arrange their children automatically using minimum sizes, size flags (Fill, Expand) and stretch ratios. A Theme sets fonts, colours and constants for a whole UI.",
+            "es": "La rama de nodos de interfaz de Godot (Label, Button, TextureRect, ProgressBar, PanelContainer...). Cada Control se coloca con cuatro anclas (fracciones del rectángulo del padre) más cuatro offsets en píxeles. Los contenedores como HBoxContainer, VBoxContainer, GridContainer y MarginContainer acomodan a sus hijos automáticamente usando tamaños mínimos, size flags (Fill, Expand) y stretch ratios. Un Theme define fuentes, colores y constantes para toda una interfaz."
+          }
+        },
+        {
+          "term": {
+            "en": "Scene Management and Transitions",
+            "es": "Manejo de escenas y transiciones"
+          },
+          "definition": {
+            "en": "Moving between the main menu, levels and end screens. get_tree().change_scene_to_file(path) (or change_scene_to_packed) removes the current scene and adds the new one at the end of the frame. Autoloads stay alive across changes, so they hold game state and transition effects. get_tree().paused stops nodes whose process_mode is Inherit or Pausable, while Always and When Paused nodes keep running.",
+            "es": "Pasar entre el menú principal, los niveles y las pantallas finales. get_tree().change_scene_to_file(ruta) (o change_scene_to_packed) quita la escena actual y agrega la nueva al final del cuadro. Los autoloads siguen vivos entre cambios, así que guardan el estado del juego y los efectos de transición. get_tree().paused detiene los nodos cuyo process_mode es Inherit o Pausable, mientras que los nodos Always y When Paused siguen funcionando."
+          }
+        },
+        {
+          "term": {
+            "en": "Saving and Loading",
+            "es": "Guardar y cargar"
+          },
+          "definition": {
+            "en": "Persisting progress between sessions. FileAccess opens files in user:// for reading or writing; JSON.stringify and JSON.parse_string convert Dictionaries to text and back (numbers return as float, Godot types such as Vector2 need converting by hand). ConfigFile suits settings; ResourceSaver and ResourceLoader save custom Resource classes with Godot types intact but should never load files from untrusted sources.",
+            "es": "Conservar el progreso entre sesiones. FileAccess abre archivos en user:// para leer o escribir; JSON.stringify y JSON.parse_string convierten Dictionaries en texto y de vuelta (los números regresan como float y los tipos de Godot como Vector2 hay que convertirlos a mano). ConfigFile sirve para opciones; ResourceSaver y ResourceLoader guardan clases Resource propias con los tipos de Godot intactos, pero nunca deben cargar archivos de fuentes no confiables."
+          }
+        },
+        {
+          "term": {
+            "en": "Audio and Juice",
+            "es": "Audio y juice"
+          },
+          "definition": {
+            "en": "Feedback that makes actions feel good. Tweens (create_tween()) animate properties from code with easing and transitions, chained or in parallel. AudioStreamPlayer, AudioStreamPlayer2D and 3D play sounds on audio buses whose volume is in decibels; varying pitch_scale slightly avoids repetition. GPUParticles2D and CPUParticles2D emit bursts (one_shot, explosiveness). Screen shake, hit-stop and flashes complete the toolbox.",
+            "es": "La retroalimentación que hace que las acciones se sientan bien. Los tweens (create_tween()) animan propiedades desde código con suavizado y transiciones, encadenados o en paralelo. AudioStreamPlayer, AudioStreamPlayer2D y 3D reproducen sonidos en buses de audio cuyo volumen está en decibeles; variar un poco pitch_scale evita la repetición. GPUParticles2D y CPUParticles2D emiten ráfagas (one_shot, explosiveness). La sacudida de pantalla, la pausa de impacto y los destellos completan la caja de herramientas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Godot Docs: Size and anchors",
+            "es": "Documentación de Godot: Tamaño y anclas (en inglés)"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/ui/size_and_anchors.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Using Containers",
+            "es": "Documentación de Godot: Usar contenedores (en inglés)"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/ui/gui_containers.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Saving games",
+            "es": "Documentación de Godot: Guardar partidas (en inglés)"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Tween class reference",
+            "es": "Documentación de Godot: Referencia de la clase Tween (en inglés)"
+          },
+          "url": "https://docs.godotengine.org/en/stable/classes/class_tween.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In a node-based state machine, who should decide that the player goes from Run to Jump?",
+            "es": "En una máquina de estados basada en nodos, ¿quién debe decidir que el jugador pasa de Run a Jump?"
+          },
+          "options": {
+            "en": [
+              "The Run state, by emitting transitioned(self, \"jump\"); the machine then calls Run.exit() and Jump.enter()",
+              "The Jump state, by checking every frame whether it should take over",
+              "The HUD, because it knows which buttons were pressed",
+              "Any script, by setting current_state directly"
+            ],
+            "es": [
+              "El estado Run, emitiendo transitioned(self, \"jump\"); la máquina luego llama a Run.exit() y a Jump.enter()",
+              "El estado Jump, revisando en cada cuadro si debe tomar el control",
+              "El HUD, porque sabe qué botones se presionaron",
+              "Cualquier script, asignando current_state directamente"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each state owns its exits, which keeps the rules for leaving Run in one place. Inactive states do not run, and setting current_state from outside skips exit() and enter(), leaving hitboxes or animations in the wrong state.",
+            "es": "Cada estado decide sus salidas, lo que mantiene en un solo lugar las reglas para salir de Run. Los estados inactivos no corren, y asignar current_state desde fuera se salta exit() y enter(), dejando hitboxes o animaciones en el estado equivocado."
+          }
+        },
+        {
+          "question": {
+            "en": "A PauseMenu has anchors 0.5 on all four sides and offsets (-150, -100, 150, 100). What happens when the window grows?",
+            "es": "Un PauseMenu tiene anclas 0.5 en los cuatro lados y offsets (-150, -100, 150, 100). ¿Qué pasa cuando la ventana crece?"
+          },
+          "options": {
+            "en": [
+              "It stays 300 x 200 and stays centred",
+              "It grows with the window",
+              "It stays at the same pixel position, drifting off centre",
+              "It shrinks to its minimum size"
+            ],
+            "es": [
+              "Se queda en 300 x 200 y centrado",
+              "Crece con la ventana",
+              "Se queda en la misma posición en píxeles y se descentra",
+              "Se encoge a su tamaño mínimo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "All four edges are anchored to the centre, so both left and right move with the centre and their distance is always 300 px. To grow with the window you would spread the anchors apart (for example 0.25 and 0.75).",
+            "es": "Los cuatro bordes están anclados al centro, así que izquierda y derecha se mueven con el centro y su distancia siempre es 300 px. Para que crezca con la ventana separarías las anclas (por ejemplo 0.25 y 0.75)."
+          }
+        },
+        {
+          "question": {
+            "en": "An HBoxContainer 608 px wide with separation 8 holds two fixed 48 px slots, a bar with Expand and stretch_ratio 2, and a spacer with Expand and stretch_ratio 1. How wide is the bar?",
+            "es": "Un HBoxContainer de 608 px de ancho con separación 8 contiene dos casillas fijas de 48 px, una barra con Expand y stretch_ratio 2, y un espaciador con Expand y stretch_ratio 1. ¿Qué ancho tiene la barra?"
+          },
+          "options": {
+            "en": [
+              "About 325.3 px",
+              "304 px",
+              "488 px",
+              "202.7 px"
+            ],
+            "es": [
+              "Unos 325.3 px",
+              "304 px",
+              "488 px",
+              "202.7 px"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Separations take 3 x 8 = 24 px and the fixed slots 96 px, leaving 488 px for the expanding children, split 2 : 1. The bar gets 488 x 2/3 = 325.3 px and the spacer 162.7 px.",
+            "es": "Las separaciones ocupan 3 x 8 = 24 px y las casillas fijas 96 px, así que quedan 488 px para los hijos que se expanden, repartidos 2 : 1. La barra recibe 488 x 2/3 = 325.3 px y el espaciador 162.7 px."
+          }
+        },
+        {
+          "question": {
+            "en": "Why keep the score in an autoload instead of in the level scene?",
+            "es": "¿Por qué guardar el puntaje en un autoload y no en la escena del nivel?"
+          },
+          "options": {
+            "en": [
+              "change_scene_to_file frees the level, but autoloads stay alive across scene changes",
+              "Autoloads save themselves to disk automatically",
+              "Variables in scenes cannot hold integers",
+              "The level scene is paused during transitions"
+            ],
+            "es": [
+              "change_scene_to_file libera el nivel, pero los autoloads siguen vivos entre cambios de escena",
+              "Los autoloads se guardan solos en disco",
+              "Las variables de las escenas no pueden guardar enteros",
+              "La escena del nivel se pausa durante las transiciones"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The current scene is removed and freed when you change scenes, along with every variable in it. Autoloads live under /root beside the scene and are never freed by a scene change. Nothing is saved to disk unless you do it.",
+            "es": "La escena actual se quita y se libera al cambiar de escena, junto con todas sus variables. Los autoloads viven bajo /root junto a la escena y un cambio de escena nunca los libera. Nada se guarda en disco a menos que lo hagas tú."
+          }
+        },
+        {
+          "question": {
+            "en": "Your game loads a save from version 1 that is missing the \"settings\" key. What should load_game do?",
+            "es": "Tu juego carga una partida de la versión 1 a la que le falta la clave \"settings\". ¿Qué debería hacer load_game?"
+          },
+          "options": {
+            "en": [
+              "Migrate the old fields, then merge the data over a copy of the defaults so the missing settings come from DEFAULTS",
+              "Delete the file and start over",
+              "Crash with an error so the player reports the bug",
+              "Use the file as is and check for missing keys every time settings are read"
+            ],
+            "es": [
+              "Migrar los campos viejos y luego combinar los datos sobre una copia de los valores por defecto para que los ajustes faltantes salgan de DEFAULTS",
+              "Borrar el archivo y empezar de nuevo",
+              "Fallar con un error para que el jugador reporte el problema",
+              "Usar el archivo tal cual y revisar en cada lectura si faltan claves"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Merging over defaults turns any incomplete or older save into a complete, current one in one place. Deleting progress or crashing punishes the player for updating; scattering checks through the code is fragile.",
+            "es": "Combinar sobre los valores por defecto convierte cualquier partida incompleta o vieja en una completa y actual, en un solo lugar. Borrar el progreso o fallar castiga al jugador por actualizar; repartir revisiones por todo el código es frágil."
+          }
+        },
+        {
+          "question": {
+            "en": "A tween uses TRANS_BACK with EASE_OUT to scale a coin from 1 to 1.4. What does the scale do?",
+            "es": "Un tween usa TRANS_BACK con EASE_OUT para escalar una moneda de 1 a 1.4. ¿Qué hace la escala?"
+          },
+          "options": {
+            "en": [
+              "Rises quickly, overshoots slightly above 1.4, then settles at 1.4",
+              "Rises at a constant speed",
+              "Starts slowly and speeds up into 1.4",
+              "Bounces several times before stopping"
+            ],
+            "es": [
+              "Sube rápido, se pasa un poco de 1.4 y luego se asienta en 1.4",
+              "Sube a velocidad constante",
+              "Empieza lento y acelera hasta 1.4",
+              "Rebota varias veces antes de detenerse"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Back easing overshoots the target and comes back, which reads as a springy pop (1.436 in the example). Constant speed is TRANS_LINEAR, slow-then-fast is EASE_IN, and several bounces is TRANS_BOUNCE.",
+            "es": "El suavizado Back se pasa del objetivo y regresa, lo que se percibe como un rebote elástico (1.436 en el ejemplo). La velocidad constante es TRANS_LINEAR, lento y luego rápido es EASE_IN, y varios rebotes es TRANS_BOUNCE."
+          }
+        }
+      ]
+    },
+    "godot-ship": {
+      "minutes": 120,
+      "prerequisites": [
+        "godot-systems"
+      ],
+      "whyItMatters": {
+        "en": "The last stretch of a game is where most projects die. Enemies that walk into walls, a crate that jitters because a script fights the physics engine, a game that ignores the gamepad, a frame rate that sinks after five minutes, and an export that works on your machine but shows a black screen on itch.io are all finishing problems, and Godot has specific tools for each: navigation agents that path around the level, the right body type for each object, input actions that hide the device, a debugger that charts node counts and finds the slow function, and export presets that make a release repeatable. This module walks through each of them with the same model-and-report approach, then puts everything together in a small complete game so you can see how the scene structure of a finished Godot project fits together.",
+        "es": "El último tramo de un juego es donde muere la mayoría de los proyectos. Enemigos que caminan contra las paredes, una caja que tiembla porque un script pelea con el motor de física, un juego que ignora el gamepad, una tasa de cuadros que se hunde después de cinco minutos y una exportación que funciona en tu máquina pero muestra una pantalla negra en itch.io son problemas de cierre, y Godot tiene herramientas específicas para cada uno: agentes de navegación que encuentran el camino por el nivel, el tipo de cuerpo adecuado para cada objeto, acciones de entrada que ocultan el dispositivo, un depurador que grafica la cantidad de nodos y encuentra la función lenta, y presets de exportación que vuelven repetible una publicación. Este módulo recorre cada una con el mismo enfoque de modelo y reporte y luego lo junta todo en un juego pequeño y completo, para que veas cómo encaja la estructura de escenas de un proyecto de Godot terminado."
+      },
+      "objectives": {
+        "en": [
+          "Give enemies patrol, chase and search behaviour with a NavigationAgent2D (target_position, get_next_path_position, is_navigation_finished) and line-of-sight checks with RayCast2D.",
+          "Choose between StaticBody2D, AnimatableBody2D, RigidBody2D and CharacterBody2D, drive rigid bodies with impulses and _integrate_forces, and let a character push them.",
+          "Define input actions for keyboard and gamepad in the Input Map, read them with is_action_just_pressed and Input.get_vector, explain dead zones, and rebind actions at runtime with InputMap.",
+          "Find performance problems with the Monitors, Profiler and remote scene tree, recognise leaks and orphan nodes, and fix them with queue_free, VisibleOnScreenNotifier2D and object pools.",
+          "Create export presets, install matching export templates, include non-resource files, and publish web and desktop builds on itch.io with a release checklist."
+        ],
+        "es": [
+          "Darles a los enemigos patrulla, persecución y búsqueda con un NavigationAgent2D (target_position, get_next_path_position, is_navigation_finished) y comprobaciones de línea de visión con RayCast2D.",
+          "Elegir entre StaticBody2D, AnimatableBody2D, RigidBody2D y CharacterBody2D, mover cuerpos rígidos con impulsos y _integrate_forces, y dejar que un personaje los empuje.",
+          "Definir acciones de entrada para teclado y gamepad en el Input Map, leerlas con is_action_just_pressed e Input.get_vector, explicar las zonas muertas y reasignar acciones durante el juego con InputMap.",
+          "Encontrar problemas de rendimiento con Monitores, Profiler y el árbol de escena remoto, reconocer fugas y nodos huérfanos, y corregirlos con queue_free, VisibleOnScreenNotifier2D y pools de objetos.",
+          "Crear presets de exportación, instalar las plantillas de exportación de la misma versión, incluir archivos que no son recursos y publicar versiones web y de escritorio en itch.io con una lista de verificación."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Use state machines, UI, scene changes and saving in Godot (Building Games with Godot: Game Systems in Godot)",
+          "Know BFS and A* pathfinding on a grid and the fixed-timestep physics loop (Game Development; Math and Physics for Games)"
+        ],
+        "es": [
+          "Usar máquinas de estados, interfaz, cambios de escena y guardado en Godot (Crear videojuegos con Godot: Sistemas de juego en Godot)",
+          "Conocer la búsqueda de caminos con BFS y A* en una cuadrícula y el ciclo de física de paso fijo (Desarrollo de videojuegos; Matemáticas y física para videojuegos)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A NavigationAgent2D plans the path; your script still moves the body toward get_next_path_position() each physics frame. Update target_position on a timer, not every frame, and wait one physics frame before the first query.",
+          "Static for scenery, Animatable for platforms you animate, Rigid for objects the solver should move (use impulses), Character for anything your code controls.",
+          "Actions decouple game code from devices: bind keys and gamepad events to the same action, read get_vector for movement (normalised, with a dead zone) and just_pressed for one-frame events.",
+          "A node count that climbs in a straight line is a leak. The Monitors tab shows it, the Profiler shows which function is slow, and queue_free, screen-exit notifiers and pools fix the usual causes.",
+          "Exports need templates for the exact engine version, a preset per platform, include filters for non-resource files, and a test of the exported build itself; for itch.io web builds, turn thread support off or enable SharedArrayBuffer support."
+        ],
+        "es": [
+          "Un NavigationAgent2D planea el camino; tu script todavía mueve el cuerpo hacia get_next_path_position() en cada cuadro de física. Actualiza target_position con un temporizador, no en cada cuadro, y espera un cuadro de física antes de la primera consulta.",
+          "Static para el escenario, Animatable para plataformas que animas, Rigid para objetos que debe mover el simulador (usa impulsos), Character para todo lo que controla tu código.",
+          "Las acciones separan el código del juego de los dispositivos: asigna teclas y eventos del gamepad a la misma acción, lee get_vector para el movimiento (normalizado, con zona muerta) y just_pressed para eventos de un solo cuadro.",
+          "Una cantidad de nodos que sube en línea recta es una fuga. La pestaña Monitores la muestra, el Profiler indica qué función es lenta, y queue_free, los avisos de salida de pantalla y los pools corrigen las causas habituales.",
+          "Las exportaciones necesitan plantillas de la misma versión del motor, un preset por plataforma, filtros de inclusión para los archivos que no son recursos y una prueba de la versión exportada misma; para versiones web en itch.io, desactiva el soporte de hilos o activa el soporte de SharedArrayBuffer."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Setting target_position in _ready before the navigation map has synced, or every single frame, so the agent returns empty paths or wastes time replanning.",
+          "Moving a RigidBody2D by writing its position each frame, which fights the solver and makes it jitter or tunnel; use forces, impulses, _integrate_forces or freeze.",
+          "Reading raw keys with Input.is_key_pressed(KEY_A) throughout the code, which makes gamepad support and key remapping a rewrite.",
+          "Testing only with F5 in the editor and shipping an export that is missing data files, uses mismatched templates or needs SharedArrayBuffer the host does not provide."
+        ],
+        "es": [
+          "Asignar target_position en _ready antes de que se sincronice el mapa de navegación, o en cada cuadro, de modo que el agente devuelve caminos vacíos o pierde tiempo recalculando.",
+          "Mover un RigidBody2D escribiendo su posición en cada cuadro, lo que pelea con el simulador y lo hace temblar o atravesar paredes; usa fuerzas, impulsos, _integrate_forces o freeze.",
+          "Leer teclas directas con Input.is_key_pressed(KEY_A) por todo el código, lo que convierte el soporte de gamepad y la reasignación de teclas en una reescritura.",
+          "Probar solo con F5 en el editor y publicar una exportación a la que le faltan archivos de datos, que usa plantillas de otra versión o que necesita SharedArrayBuffer y el sitio no lo ofrece."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the guard example, raise the spotting range to 160 px and predict whether the guard notices the player earlier, and whether the player still escapes.",
+          "Core: give the Lantern Keeper wisp a second state: when the player holds the lantern still for 2 seconds near a shrine, the wisp flees to its lair; log the transitions.",
+          "Core: add a controller remap screen with three buttons (\"press a key for jump...\"): wait in _unhandled_input for the next InputEventKey or InputEventJoypadButton, rebind the action and save the bindings with ConfigFile.",
+          "Stretch: export your own small Godot game for the Web with thread support off, upload it to itch.io as a draft, and write the release checklist you actually needed."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo del guardia, sube el rango de detección a 160 px y predice si el guardia nota antes al jugador y si el jugador todavía escapa.",
+          "Núcleo: dale al espectro de Lantern Keeper un segundo estado: cuando el jugador mantiene la linterna quieta 2 segundos cerca de un santuario, el espectro huye a su guarida; registra las transiciones.",
+          "Núcleo: agrega una pantalla para reasignar controles con tres botones (\"presiona una tecla para saltar...\"): espera en _unhandled_input el siguiente InputEventKey o InputEventJoypadButton, reasigna la acción y guarda las asignaciones con ConfigFile.",
+          "Desafío: exporta tu propio juego pequeño de Godot para la Web con el soporte de hilos desactivado, súbelo a itch.io como borrador y escribe la lista de verificación que de verdad necesitaste."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a NavigationAgent2D enemy still need velocity and move_and_slide() in its script?",
+          "A crate should be pushed around by explosions and by the player. Which body type do you use, and how does the player push it?",
+          "With a dead zone of 0.2, what does Input.get_vector return for a stick at (0.15, 0) and for the D and W keys held together?",
+          "Your game's node count in the Monitors tab rises by about 1440 every 2 seconds and never drops. What is the likely cause and the fix?"
+        ],
+        "es": [
+          "¿Por qué un enemigo con NavigationAgent2D todavía necesita velocity y move_and_slide() en su script?",
+          "Una caja debe moverse con explosiones y con el empuje del jugador. ¿Qué tipo de cuerpo usas y cómo la empuja el jugador?",
+          "Con una zona muerta de 0.2, ¿qué devuelve Input.get_vector para un stick en (0.15, 0) y para las teclas D y W presionadas juntas?",
+          "La cantidad de nodos de tu juego en la pestaña Monitores sube unos 1440 cada 2 segundos y nunca baja. ¿Cuál es la causa probable y cómo se corrige?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Enemies and Navigation",
+            "es": "Enemigos y navegación"
+          },
+          "definition": {
+            "en": "Godot's pathfinding system. A navigation mesh (baked by a NavigationRegion2D, or provided by TileMapLayer tiles with navigation polygons) describes where agents can walk. A NavigationAgent2D on an enemy takes a target_position, plans a path on the map, and returns the next point with get_next_path_position() until is_navigation_finished(); it can also do local avoidance between agents.",
+            "es": "El sistema de búsqueda de caminos de Godot. Una malla de navegación (generada por un NavigationRegion2D, o aportada por tiles de un TileMapLayer con polígonos de navegación) describe por dónde pueden caminar los agentes. Un NavigationAgent2D en un enemigo recibe un target_position, planea un camino en el mapa y devuelve el siguiente punto con get_next_path_position() hasta que is_navigation_finished(); también puede evitar choques entre agentes."
+          }
+        },
+        {
+          "term": {
+            "en": "Physics Bodies",
+            "es": "Cuerpos físicos"
+          },
+          "definition": {
+            "en": "The 2D collision objects that take part in physics. StaticBody2D never moves; AnimatableBody2D is moved by code or animation and pushes and carries what touches it; RigidBody2D is simulated by the physics engine with mass, gravity, friction and bounce and is driven by forces and impulses; CharacterBody2D is moved by your script with move_and_slide().",
+            "es": "Los objetos de colisión 2D que participan en la física. StaticBody2D nunca se mueve; AnimatableBody2D se mueve por código o animación y empuja y carga lo que lo toca; RigidBody2D lo simula el motor de física con masa, gravedad, fricción y rebote y se mueve con fuerzas e impulsos; CharacterBody2D lo mueve tu script con move_and_slide()."
+          }
+        },
+        {
+          "term": {
+            "en": "Input Maps and Controllers",
+            "es": "Mapas de entrada y controles"
+          },
+          "definition": {
+            "en": "The list of named actions in Project Settings > Input Map. Each action has a dead zone and any number of events: keys, mouse buttons, gamepad buttons and gamepad axis directions. Game code asks about actions (is_action_pressed, is_action_just_pressed, get_action_strength, get_axis, get_vector), so supporting a new device or rebinding a key never touches gameplay code. InputMap changes bindings at runtime.",
+            "es": "La lista de acciones con nombre en Configuración del proyecto > Input Map. Cada acción tiene una zona muerta y cualquier cantidad de eventos: teclas, botones del mouse, botones del gamepad y direcciones de ejes del gamepad. El código del juego pregunta por acciones (is_action_pressed, is_action_just_pressed, get_action_strength, get_axis, get_vector), así que soportar un dispositivo nuevo o reasignar una tecla nunca toca el código del juego. InputMap cambia las asignaciones durante el juego."
+          }
+        },
+        {
+          "term": {
+            "en": "Performance and Debugging",
+            "es": "Rendimiento y depuración"
+          },
+          "definition": {
+            "en": "Godot's debugger in the bottom panel shows errors with stack traces, breakpoints and variables, the Profiler (time per function and per frame), the Visual Profiler (CPU and GPU time per rendering step) and Monitors (FPS, node and orphan counts, memory, physics objects). While the game runs, the Scene dock's Remote tab shows the live tree and lets you edit properties. Performance.get_monitor reads the same numbers from code.",
+            "es": "El depurador de Godot en el panel inferior muestra errores con su pila de llamadas, puntos de interrupción y variables, el Profiler (tiempo por función y por cuadro), el Visual Profiler (tiempo de CPU y GPU por etapa de dibujo) y Monitores (FPS, cantidad de nodos y de huérfanos, memoria, objetos físicos). Mientras el juego corre, la pestaña Remoto del panel Escena muestra el árbol en vivo y deja editar propiedades. Performance.get_monitor lee los mismos números desde código."
+          }
+        },
+        {
+          "term": {
+            "en": "Exporting and Publishing",
+            "es": "Exportar y publicar"
+          },
+          "definition": {
+            "en": "Turning a project into something players can run. Project > Export holds presets per platform (Web, Windows Desktop, Linux, macOS, Android...), saved in export_presets.cfg. Each needs export templates for the exact engine version. A preset chooses resources and include filters, options such as embedding the PCK or web thread support, and an output path; exports can also run from the command line with --export-release.",
+            "es": "Convertir un proyecto en algo que los jugadores puedan ejecutar. Proyecto > Exportar guarda presets por plataforma (Web, Windows Desktop, Linux, macOS, Android...) en export_presets.cfg. Cada uno necesita plantillas de exportación de la misma versión exacta del motor. Un preset elige los recursos y los filtros de inclusión, opciones como incrustar el PCK o el soporte de hilos en la web, y una ruta de salida; las exportaciones también se pueden ejecutar desde la línea de comandos con --export-release."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Godot Docs: 2D navigation overview",
+            "es": "Documentación de Godot: Introducción a la navegación 2D (en inglés)"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/navigation/navigation_introduction_2d.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Controllers, gamepads and joysticks",
+            "es": "Documentación de Godot: Controles, gamepads y joysticks (en inglés)"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/inputs/controllers_gamepads_joysticks.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Debugger panel",
+            "es": "Documentación de Godot: Panel del depurador (en inglés)"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/debugger_panel.html"
+        },
+        {
+          "label": {
+            "en": "Godot Docs: Exporting for the Web",
+            "es": "Documentación de Godot: Exportar para la Web (en inglés)"
+          },
+          "url": "https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "An enemy uses a NavigationAgent2D. Which loop moves it along the path?",
+            "es": "Un enemigo usa un NavigationAgent2D. ¿Qué ciclo lo mueve por el camino?"
+          },
+          "options": {
+            "en": [
+              "Each physics frame: if not finished, velocity = direction_to(agent.get_next_path_position()) * speed, then move_and_slide()",
+              "Set agent.target_position once; the agent moves the body by itself",
+              "Call agent.get_next_path_position() once in _ready and tween the position there",
+              "Set position = agent.target_position every frame"
+            ],
+            "es": [
+              "En cada cuadro de física: si no terminó, velocity = direction_to(agent.get_next_path_position()) * speed y luego move_and_slide()",
+              "Asignar agent.target_position una vez; el agente mueve el cuerpo por sí solo",
+              "Llamar a agent.get_next_path_position() una vez en _ready y hacer un tween de la posición hasta ahí",
+              "Asignar position = agent.target_position en cada cuadro"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The agent plans and hands out waypoints; it never moves the body. The next point changes as the body advances, so it must be queried every physics frame, and teleporting to the target skips walls and collisions.",
+            "es": "El agente planea y entrega puntos de paso; nunca mueve el cuerpo. El siguiente punto cambia a medida que el cuerpo avanza, así que hay que consultarlo en cada cuadro de física, y teletransportarse al objetivo se salta paredes y colisiones."
+          }
+        },
+        {
+          "question": {
+            "en": "Which body type suits a lift that moves up and down on an AnimationPlayer track and carries the player?",
+            "es": "¿Qué tipo de cuerpo conviene para un elevador que sube y baja con una pista de AnimationPlayer y lleva al jugador?"
+          },
+          "options": {
+            "en": [
+              "AnimatableBody2D",
+              "RigidBody2D",
+              "StaticBody2D",
+              "Area2D"
+            ],
+            "es": [
+              "AnimatableBody2D",
+              "RigidBody2D",
+              "StaticBody2D",
+              "Area2D"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "AnimatableBody2D is made for bodies you move yourself; it reports its motion so characters standing on it ride along. A RigidBody2D would be pushed around by the solver, a StaticBody2D is not meant to move, and an Area2D does not block anything.",
+            "es": "AnimatableBody2D está hecho para cuerpos que mueves tú; informa su movimiento para que los personajes que están encima viajen con él. Un RigidBody2D lo empujaría el simulador, un StaticBody2D no está pensado para moverse y un Area2D no bloquea nada."
+          }
+        },
+        {
+          "question": {
+            "en": "apply_central_impulse(Vector2(240, 0)) is called on a resting RigidBody2D with mass 2. What is its velocity right after?",
+            "es": "Se llama a apply_central_impulse(Vector2(240, 0)) sobre un RigidBody2D en reposo de masa 2. ¿Cuál es su velocidad justo después?"
+          },
+          "options": {
+            "en": [
+              "(120, 0)",
+              "(240, 0)",
+              "(480, 0)",
+              "It depends on the frame rate"
+            ],
+            "es": [
+              "(120, 0)",
+              "(240, 0)",
+              "(480, 0)",
+              "Depende de la tasa de cuadros"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "An impulse changes velocity instantly by impulse / mass = 240 / 2 = 120. It does not depend on delta, unlike a force applied over time with apply_central_force.",
+            "es": "Un impulso cambia la velocidad de inmediato en impulso / masa = 240 / 2 = 120. No depende de delta, a diferencia de una fuerza aplicada en el tiempo con apply_central_force."
+          }
+        },
+        {
+          "question": {
+            "en": "A player holds the jump button for 30 frames. How many frames does Input.is_action_just_pressed(\"jump\") return true?",
+            "es": "Un jugador mantiene presionado el botón de salto durante 30 cuadros. ¿En cuántos cuadros devuelve true Input.is_action_just_pressed(\"jump\")?"
+          },
+          "options": {
+            "en": [
+              "1, the frame the press started",
+              "30",
+              "0, because buttons are not actions",
+              "It alternates every frame"
+            ],
+            "es": [
+              "1, el cuadro en que empezó la presión",
+              "30",
+              "0, porque los botones no son acciones",
+              "Alterna en cada cuadro"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "just_pressed is true only on the frame the action goes from released to pressed; is_action_pressed stays true for all 30 frames. Gamepad buttons bound in the Input Map are part of the action just like keys.",
+            "es": "just_pressed es true solo en el cuadro en que la acción pasa de suelta a presionada; is_action_pressed sigue en true los 30 cuadros. Los botones del gamepad asignados en el Input Map forman parte de la acción igual que las teclas."
+          }
+        },
+        {
+          "question": {
+            "en": "Which Debugger tab tells you that the node count keeps climbing during play?",
+            "es": "¿Qué pestaña del Depurador te dice que la cantidad de nodos sigue subiendo durante el juego?"
+          },
+          "options": {
+            "en": [
+              "Monitors (Object > Nodes, and Orphan Nodes)",
+              "Errors",
+              "Network Profiler",
+              "Video RAM"
+            ],
+            "es": [
+              "Monitores (Object > Nodes y Orphan Nodes)",
+              "Errores",
+              "Profiler de red",
+              "Video RAM"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The Monitors tab graphs engine counters over time, including the node and orphan-node counts, so a leak shows up as a rising line. The Profiler then helps find which function is slow; Errors lists warnings and errors, not counts.",
+            "es": "La pestaña Monitores grafica contadores del motor a lo largo del tiempo, incluidos los de nodos y nodos huérfanos, así que una fuga aparece como una línea que sube. Después el Profiler ayuda a encontrar qué función es lenta; Errores lista advertencias y errores, no conteos."
+          }
+        },
+        {
+          "question": {
+            "en": "A web export works locally but shows an error about SharedArrayBuffer on itch.io. What is the simplest fix in Godot 4.3+?",
+            "es": "Una exportación web funciona en local pero en itch.io muestra un error sobre SharedArrayBuffer. ¿Cuál es la solución más simple en Godot 4.3+?"
+          },
+          "options": {
+            "en": [
+              "Export with thread support turned off in the Web preset (or enable SharedArrayBuffer support on the itch.io page)",
+              "Rename index.html to game.html",
+              "Export with the Windows Desktop preset instead",
+              "Install export templates for an older version"
+            ],
+            "es": [
+              "Exportar con el soporte de hilos desactivado en el preset Web (o activar el soporte de SharedArrayBuffer en la página de itch.io)",
+              "Renombrar index.html a game.html",
+              "Exportar con el preset Windows Desktop",
+              "Instalar plantillas de exportación de una versión anterior"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Threaded web builds need SharedArrayBuffer, which browsers only allow on cross-origin isolated pages. A single-threaded build avoids the requirement; itch.io also has a checkbox for it. Renaming files breaks the upload, and templates must match your engine version.",
+            "es": "Las versiones web con hilos necesitan SharedArrayBuffer, que los navegadores solo permiten en páginas aisladas entre orígenes. Una versión de un solo hilo evita el requisito; itch.io también tiene una casilla para ello. Renombrar archivos rompe la subida, y las plantillas deben ser de tu misma versión del motor."
           }
         }
       ]

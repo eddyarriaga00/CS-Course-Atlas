@@ -50,7 +50,8 @@
   "computer-vision",
   "capstone",
   "game-design",
-  "game-math"
+  "game-math",
+  "game-engines"
  ],
  "sequence": [
   "python-first-programs",
@@ -286,7 +287,11 @@
   "gm-vectors-trig",
   "gm-physics",
   "gm-collision",
-  "gm-curves-procedural"
+  "gm-curves-procedural",
+  "godot-basics",
+  "godot-2d",
+  "godot-systems",
+  "godot-ship"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -522,7 +527,11 @@
   "gm-vectors-trig": "game-math",
   "gm-physics": "game-math",
   "gm-collision": "game-math",
-  "gm-curves-procedural": "game-math"
+  "gm-curves-procedural": "game-math",
+  "godot-basics": "game-engines",
+  "godot-2d": "game-engines",
+  "godot-systems": "game-engines",
+  "godot-ship": "game-engines"
  },
  "modules": [
   {
@@ -4496,6 +4505,74 @@
    "es": {
     "title": "Curvas, aleatoriedad y matemáticas procedurales",
     "description": "Las matemáticas detrás del movimiento suave y de los mundos generados: curvas de Bézier con de Casteljau, splines de Catmull-Rom que pasan por puntos de ruta y cómo recorrerlas a rapidez constante con una tabla de longitud de arco, funciones de suavizado e interpolaciones animadas (tweens), generadores de números aleatorios con semilla, distribuciones de dados, mezclas de Fisher-Yates, bolsas de mezcla, tablas de botín ponderadas y contadores de lástima, ruido de valor y de gradiente con octavas para terrenos, y generación procedural con cuevas de autómatas celulares, caminatas aleatorias y puntos espaciados de forma pareja, todo reproducible a partir de una semilla."
+   }
+  },
+  {
+   "id": "godot-basics",
+   "title": "Godot Fundamentals",
+   "description": "Move from hand-written canvas games to the Godot 4 editor: how a project is laid out on disk (res://, user://, project.godot, .tscn and .gd files), nodes and scenes as the unit of composition, instancing and property overrides, the scene tree with its node paths and lifecycle (_enter_tree, _ready, _process and _physics_process and their order), the essentials of GDScript 2.0 (static types, @export, @onready, setters, enums, match, signals), and how nodes talk to each other with signals, groups and an autoload event bus. Every page shows the real scene tree and GDScript and runs a JavaScript model of the same engine behaviour.",
+   "difficulty": "intermediate",
+   "topics": [
+    "The Editor and Project Structure",
+    "Nodes and Scenes",
+    "The Scene Tree and Node Lifecycle",
+    "GDScript Essentials",
+    "Signals, Groups and Autoloads"
+   ],
+   "es": {
+    "title": "Fundamentos de Godot",
+    "description": "Pasa de los juegos escritos a mano sobre un canvas al editor de Godot 4: cómo se organiza un proyecto en disco (res://, user://, project.godot, archivos .tscn y .gd), los nodos y las escenas como unidad de composición, instanciar escenas y sobrescribir propiedades, el árbol de escena con sus rutas de nodos y su ciclo de vida (_enter_tree, _ready, _process y _physics_process y su orden), lo esencial de GDScript 2.0 (tipos estáticos, @export, @onready, setters, enums, match, señales) y cómo se comunican los nodos con señales, grupos y un bus de eventos en un autoload. Cada página muestra el árbol de escena y el GDScript reales y ejecuta un modelo en JavaScript del mismo comportamiento del motor."
+   }
+  },
+  {
+   "id": "godot-2d",
+   "title": "Making a 2D Game",
+   "description": "The pieces of a 2D game in Godot 4: AnimatedSprite2D with SpriteFrames and AnimationPlayer tracks (values, easing and method calls), a platformer controller on CharacterBody2D with velocity, gravity and move_and_slide(), collision layers and masks as bits, Area2D triggers with body_entered and body_exited, levels painted with TileMapLayer (map and local coordinates, terrains, editing cells at runtime), and a Camera2D with smoothing, limits and zoom. The module ends with a complete small platformer level run headless with scripted input.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Sprites and Animation",
+    "CharacterBody2D Movement",
+    "Collision Layers, Masks and Areas",
+    "Tilemaps and Level Building",
+    "Camera2D"
+   ],
+   "es": {
+    "title": "Crear un juego 2D",
+    "description": "Las piezas de un juego 2D en Godot 4: AnimatedSprite2D con SpriteFrames y pistas de AnimationPlayer (valores, suavizado y llamadas a métodos), un controlador de plataformas sobre CharacterBody2D con velocity, gravedad y move_and_slide(), capas y máscaras de colisión como bits, disparadores con Area2D y sus señales body_entered y body_exited, niveles pintados con TileMapLayer (coordenadas de mapa y locales, terrenos, editar celdas durante el juego) y una Camera2D con suavizado, límites y zoom. El módulo termina con un nivel de plataformas completo ejecutado sin ventana con entrada programada."
+   }
+  },
+  {
+   "id": "godot-systems",
+   "title": "Game Systems in Godot",
+   "description": "The systems around the moment-to-moment play: node-based state machines for players and enemies, user interfaces with Control nodes (anchors, offsets, containers, size flags and themes) and a HUD driven by signals, changing scenes with a fade through a transition autoload while game state survives, saving and loading with FileAccess and JSON (defaults, versions, corrupt files, ResourceSaver), and juice: tweens with easing, audio buses and decibels, pitch variation and particle bursts. The main example runs all of them together in one scripted session.",
+   "difficulty": "intermediate",
+   "topics": [
+    "State Machines",
+    "UI with Control Nodes",
+    "Scene Management and Transitions",
+    "Saving and Loading",
+    "Audio and Juice"
+   ],
+   "es": {
+    "title": "Sistemas de juego en Godot",
+    "description": "Los sistemas que rodean el juego momento a momento: máquinas de estados basadas en nodos para jugadores y enemigos, interfaces con nodos Control (anclas, offsets, contenedores, size flags y temas) y un HUD movido por señales, cambiar de escena con un fundido a través de un autoload de transición mientras el estado del juego sobrevive, guardar y cargar con FileAccess y JSON (valores por defecto, versiones, archivos dañados, ResourceSaver) y el \"juice\": tweens con suavizado, buses de audio y decibeles, variación de tono y ráfagas de partículas. El ejemplo principal los ejecuta todos juntos en una sesión programada."
+   }
+  },
+  {
+   "id": "godot-ship",
+   "title": "Polish and Shipping",
+   "description": "Finish a game and get it into players' hands: enemies that patrol, spot the player with a raycast, chase with a NavigationAgent2D and give up, the four 2D physics bodies (StaticBody2D, AnimatableBody2D, RigidBody2D, CharacterBody2D) and when to use each, the Input Map with keyboard and gamepad events, Input.get_vector and dead zones and runtime rebinding, performance and debugging with the Monitors, Profiler and remote scene tree (leaks, orphans, pooling), and export presets, templates and a release checklist for web and desktop builds on itch.io. The main example is a complete small original game, Lantern Keeper, played headless.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Enemies and Navigation",
+    "Physics Bodies",
+    "Input Maps and Controllers",
+    "Performance and Debugging",
+    "Exporting and Publishing"
+   ],
+   "es": {
+    "title": "Pulir y publicar",
+    "description": "Termina un juego y ponlo en manos de los jugadores: enemigos que patrullan, detectan al jugador con un rayo, lo persiguen con un NavigationAgent2D y se rinden, los cuatro cuerpos físicos 2D (StaticBody2D, AnimatableBody2D, RigidBody2D, CharacterBody2D) y cuándo usar cada uno, el Input Map con eventos de teclado y gamepad, Input.get_vector con zonas muertas y la reasignación de controles durante el juego, rendimiento y depuración con Monitores, Profiler y el árbol de escena remoto (fugas, nodos huérfanos, pools), y presets de exportación, plantillas y una lista de verificación para publicar versiones web y de escritorio en itch.io. El ejemplo principal es un juego original pequeño y completo, Lantern Keeper, jugado sin ventana."
    }
   }
  ]

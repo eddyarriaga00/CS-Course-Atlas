@@ -30425,5 +30425,641 @@
     ]
    ]
   }
+ ],
+ "godot-basics": [
+  {
+   "id": "godot-lifecycle-order",
+   "lang": "js",
+   "title": {
+    "en": "Lifecycle call order",
+    "es": "Orden de llamadas del ciclo de vida"
+   },
+   "prompt": {
+    "en": "Write `lifecycleOrder(node)` for a tree given as `{ name, children: [...] }` (children may be missing). Return the calls Godot makes when the tree enters the scene tree: first every `\"enter Name\"` from the top down (parent before children, children in order), then every `\"ready Name\"` from the bottom up (all children before their parent).",
+    "es": "Escribe `lifecycleOrder(node)` para un árbol dado como `{ name, children: [...] }` (children puede faltar). Devuelve las llamadas que hace Godot cuando el árbol entra al árbol de escena: primero cada `\"enter Nombre\"` de arriba hacia abajo (el padre antes que los hijos, los hijos en orden) y después cada `\"ready Nombre\"` de abajo hacia arriba (todos los hijos antes que su padre)."
+   },
+   "starter": "function lifecycleOrder(node) {\n  const calls = [];\n  function visit(n) {\n    calls.push(\"enter \" + n.name);\n    calls.push(\"ready \" + n.name);\n    for (const c of n.children || []) visit(c);\n  }\n  visit(node);\n  return calls;\n}\n",
+   "solution": "function lifecycleOrder(node) {\n  const enter = [], ready = [];\n  (function down(n) {\n    enter.push(\"enter \" + n.name);\n    for (const c of n.children || []) down(c);\n  })(node);\n  (function up(n) {\n    for (const c of n.children || []) up(c);\n    ready.push(\"ready \" + n.name);\n  })(node);\n  return enter.concat(ready);\n}\n",
+   "hint": {
+    "en": "Make two passes. A pre-order walk (push, then visit children) gives the enter calls; a post-order walk (visit children, then push) gives the ready calls. Concatenate them.",
+    "es": "Haz dos recorridos. Uno en preorden (agregar y luego visitar a los hijos) da las llamadas enter; uno en postorden (visitar a los hijos y luego agregar) da las llamadas ready. Concaténalos."
+   },
+   "tests": [
+    [
+     "lifecycleOrder({name:\"Main\"})",
+     "[\"enter Main\",\"ready Main\"]"
+    ],
+    [
+     "lifecycleOrder({name:\"Main\",children:[{name:\"Player\",children:[{name:\"Sprite\"}]},{name:\"HUD\"}]})",
+     "[\"enter Main\",\"enter Player\",\"enter Sprite\",\"enter HUD\",\"ready Sprite\",\"ready Player\",\"ready HUD\",\"ready Main\"]"
+    ],
+    [
+     "lifecycleOrder({name:\"A\",children:[{name:\"B\",children:[{name:\"C\",children:[{name:\"D\"}]}]}]}).slice(4)",
+     "[\"ready D\",\"ready C\",\"ready B\",\"ready A\"]"
+    ],
+    [
+     "lifecycleOrder({name:\"L\",children:[{name:\"E1\"},{name:\"E2\"},{name:\"E3\"}]}).join(\",\")",
+     "\"enter L,enter E1,enter E2,enter E3,ready E1,ready E2,ready E3,ready L\""
+    ]
+   ]
+  },
+  {
+   "id": "godot-node-path",
+   "lang": "js",
+   "title": {
+    "en": "Resolve a node path",
+    "es": "Resolver una ruta de nodo"
+   },
+   "prompt": {
+    "en": "Write `resolvePath(tree, from, path)`. `tree` is the root node `{ name: \"root\", children: [...] }`; `from` is the absolute path of the calling node, like `\"/root/Main/Player\"`; `path` is what you would pass to `get_node()`: either absolute (starting with `/root`) or relative, with parts separated by `/`, where `..` means the parent and `.` the node itself. Return the absolute path of the node found, or `null` if any part does not exist.",
+    "es": "Escribe `resolvePath(tree, from, path)`. `tree` es el nodo raíz `{ name: \"root\", children: [...] }`; `from` es la ruta absoluta del nodo que llama, como `\"/root/Main/Player\"`; `path` es lo que pasarías a `get_node()`: absoluta (empieza con `/root`) o relativa, con partes separadas por `/`, donde `..` es el padre y `.` el propio nodo. Devuelve la ruta absoluta del nodo encontrado, o `null` si alguna parte no existe."
+   },
+   "starter": "function resolvePath(tree, from, path) {\n  return from + \"/\" + path;\n}\n",
+   "solution": "function resolvePath(tree, from, path) {\n  const find = (parts) => {\n    let n = tree;\n    for (const p of parts) { n = (n.children || []).find((c) => c.name === p); if (!n) return false; }\n    return true;\n  };\n  const stack = path.startsWith(\"/\") ? [] : from.split(\"/\").filter(Boolean).slice(1);\n  const parts = path.split(\"/\").filter(Boolean);\n  if (path.startsWith(\"/\")) { if (parts[0] !== \"root\") return null; parts.shift(); }\n  for (const p of parts) {\n    if (p === \".\") continue;\n    if (p === \"..\") { if (!stack.length) return null; stack.pop(); continue; }\n    stack.push(p);\n    if (!find(stack)) return null;\n  }\n  return \"/root\" + stack.map((s) => \"/\" + s).join(\"\");\n}\n",
+   "hint": {
+    "en": "Turn `from` into a list of names below root (drop \"root\"), then walk the parts of `path`: `..` pops, `.` does nothing, a name pushes and must exist as a child at that point. For an absolute path start from an empty list.",
+    "es": "Convierte `from` en una lista de nombres debajo de root (quita \"root\") y recorre las partes de `path`: `..` quita el último, `.` no hace nada y un nombre se agrega y debe existir como hijo en ese punto. Para una ruta absoluta empieza con una lista vacía."
+   },
+   "tests": [
+    [
+     "resolvePath({name:\"root\",children:[{name:\"Main\",children:[{name:\"Player\",children:[{name:\"Sprite2D\"}]},{name:\"HUD\",children:[{name:\"Label\"}]}]}]}, \"/root/Main/Player\", \"Sprite2D\")",
+     "\"/root/Main/Player/Sprite2D\""
+    ],
+    [
+     "resolvePath({name:\"root\",children:[{name:\"Main\",children:[{name:\"Player\",children:[{name:\"Sprite2D\"}]},{name:\"HUD\",children:[{name:\"Label\"}]}]}]}, \"/root/Main/Player\", \"../HUD/Label\")",
+     "\"/root/Main/HUD/Label\""
+    ],
+    [
+     "resolvePath({name:\"root\",children:[{name:\"Main\",children:[{name:\"Player\",children:[{name:\"Sprite2D\"}]},{name:\"HUD\",children:[{name:\"Label\"}]}]}]}, \"/root/Main/HUD/Label\", \"/root/Main/Player\")",
+     "\"/root/Main/Player\""
+    ],
+    [
+     "resolvePath({name:\"root\",children:[{name:\"Main\",children:[{name:\"Player\",children:[{name:\"Sprite2D\"}]},{name:\"HUD\",children:[{name:\"Label\"}]}]}]}, \"/root/Main/Player\", \"../Enemy\")",
+     "null"
+    ],
+    [
+     "resolvePath({name:\"root\",children:[{name:\"Main\",children:[{name:\"Player\",children:[{name:\"Sprite2D\"}]},{name:\"HUD\",children:[{name:\"Label\"}]}]}]}, \"/root/Main/Player/Sprite2D\", \"./../../HUD\")",
+     "\"/root/Main/HUD\""
+    ]
+   ]
+  },
+  {
+   "id": "godot-signal-dispatch",
+   "lang": "js",
+   "title": {
+    "en": "Signal dispatch order",
+    "es": "Orden de despacho de una señal"
+   },
+   "prompt": {
+    "en": "Write `runSignal(ops)` that models one signal. `ops` is a list of operations: `[\"connect\", name]`, `[\"connect\", name, true]` (one-shot), `[\"disconnect\", name]` and `[\"emit\"]`. Connecting a name that is already connected does nothing. Each emit calls the connected names in connection order; a one-shot connection is removed when it is called. Return the list of names called, across all emits.",
+    "es": "Escribe `runSignal(ops)` que modele una señal. `ops` es una lista de operaciones: `[\"connect\", nombre]`, `[\"connect\", nombre, true]` (de un solo uso), `[\"disconnect\", nombre]` y `[\"emit\"]`. Conectar un nombre que ya está conectado no hace nada. Cada emit llama a los nombres conectados en el orden de conexión; una conexión de un solo uso se elimina cuando se llama. Devuelve la lista de nombres llamados en todos los emit."
+   },
+   "starter": "function runSignal(ops) {\n  const conns = [], calls = [];\n  for (const op of ops) {\n    if (op[0] === \"connect\") conns.push(op[1]);\n    if (op[0] === \"emit\") calls.push(...conns);\n  }\n  return calls;\n}\n",
+   "solution": "function runSignal(ops) {\n  let conns = [];\n  const calls = [];\n  for (const op of ops) {\n    if (op[0] === \"connect\" && !conns.some((c) => c.name === op[1])) conns.push({ name: op[1], once: !!op[2] });\n    if (op[0] === \"disconnect\") conns = conns.filter((c) => c.name !== op[1]);\n    if (op[0] === \"emit\") {\n      for (const c of conns.slice()) calls.push(c.name);\n      conns = conns.filter((c) => !c.once);\n    }\n  }\n  return calls;\n}\n",
+   "hint": {
+    "en": "Store connections as objects `{ name, once }` in an array. On emit, record every name (in order), then filter out the one-shot ones. Ignore a connect whose name is already in the list, and filter the list on disconnect.",
+    "es": "Guarda las conexiones como objetos `{ name, once }` en un arreglo. En cada emit registra todos los nombres (en orden) y luego quita los de un solo uso. Ignora un connect cuyo nombre ya está en la lista y filtra la lista en un disconnect."
+   },
+   "tests": [
+    [
+     "runSignal([[\"connect\",\"Score\"],[\"connect\",\"HUD\"],[\"emit\"]])",
+     "[\"Score\",\"HUD\"]"
+    ],
+    [
+     "runSignal([[\"connect\",\"Score\"],[\"connect\",\"Badge\",true],[\"connect\",\"HUD\"],[\"emit\"],[\"emit\"]])",
+     "[\"Score\",\"Badge\",\"HUD\",\"Score\",\"HUD\"]"
+    ],
+    [
+     "runSignal([[\"connect\",\"A\"],[\"connect\",\"A\"],[\"emit\"]])",
+     "[\"A\"]"
+    ],
+    [
+     "runSignal([[\"connect\",\"A\"],[\"connect\",\"B\"],[\"emit\"],[\"disconnect\",\"A\"],[\"emit\"],[\"connect\",\"A\"],[\"emit\"]])",
+     "[\"A\",\"B\",\"B\",\"B\",\"A\"]"
+    ],
+    [
+     "runSignal([[\"emit\"],[\"connect\",\"X\",true],[\"disconnect\",\"X\"],[\"emit\"]])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "godot-physics-steps",
+   "lang": "js",
+   "title": {
+    "en": "Physics steps per frame",
+    "es": "Pasos de física por cuadro"
+   },
+   "prompt": {
+    "en": "Write `physicsSteps(frameDeltas, ticksPerSecond, maxSteps)` that models Godot's main loop. Keep an accumulator of time. For each rendered frame, add its delta, then run fixed physics steps of `1 / ticksPerSecond` while the accumulator holds at least one step (use a tolerance of `1e-9`) and fewer than `maxSteps` have run this frame; subtract each step from the accumulator. If a frame hits `maxSteps`, reset the accumulator to 0 (the backlog is dropped). Return the number of steps for each frame.",
+    "es": "Escribe `physicsSteps(frameDeltas, ticksPerSecond, maxSteps)` que modele el ciclo principal de Godot. Mantén un acumulador de tiempo. En cada cuadro dibujado suma su delta y ejecuta pasos de física fijos de `1 / ticksPerSecond` mientras el acumulador tenga al menos un paso (usa una tolerancia de `1e-9`) y se hayan ejecutado menos de `maxSteps` en ese cuadro; resta cada paso del acumulador. Si un cuadro llega a `maxSteps`, reinicia el acumulador en 0 (se descarta el atraso). Devuelve el número de pasos de cada cuadro."
+   },
+   "starter": "function physicsSteps(frameDeltas, ticksPerSecond, maxSteps) {\n  return frameDeltas.map((dt) => Math.round(dt * ticksPerSecond));\n}\n",
+   "solution": "function physicsSteps(frameDeltas, ticksPerSecond, maxSteps) {\n  const tick = 1 / ticksPerSecond;\n  let acc = 0;\n  return frameDeltas.map((dt) => {\n    acc += dt;\n    let steps = 0;\n    while (acc >= tick - 1e-9 && steps < maxSteps) { acc -= tick; steps++; }\n    if (steps === maxSteps) acc = 0;\n    return steps;\n  });\n}\n",
+   "hint": {
+    "en": "The accumulator carries leftovers between frames: two 1/120 s frames at 60 ticks per second give 0 steps and then 1. Use `while (acc >= tick - 1e-9 && steps < maxSteps)` and reset `acc` when the cap is reached.",
+    "es": "El acumulador conserva lo que sobra entre cuadros: dos cuadros de 1/120 s a 60 pasos por segundo dan 0 pasos y luego 1. Usa `while (acc >= tick - 1e-9 && steps < maxSteps)` y reinicia `acc` cuando se alcanza el límite."
+   },
+   "tests": [
+    [
+     "physicsSteps([1/60, 1/60, 1/60], 60, 8)",
+     "[1,1,1]"
+    ],
+    [
+     "physicsSteps([1/30, 1/30], 60, 8)",
+     "[2,2]"
+    ],
+    [
+     "physicsSteps([1/120, 1/120, 1/120, 1/120], 60, 8)",
+     "[0,1,0,1]"
+    ],
+    [
+     "physicsSteps([0.25, 1/60], 60, 8)",
+     "[8,1]"
+    ],
+    [
+     "physicsSteps([0.05, 0.05], 50, 4)",
+     "[2,3]"
+    ]
+   ]
+  }
+ ],
+ "godot-2d": [
+  {
+   "id": "godot-layer-mask",
+   "lang": "js",
+   "title": {
+    "en": "Who does this object detect?",
+    "es": "¿A quién detecta este objeto?"
+   },
+   "prompt": {
+    "en": "Write `detected(watcher, others)`. `watcher` has `mask`, an array of layer numbers (1 to 32); each object in `others` has `name` and `layers`, an array of layer numbers. Build the bit fields (layer n is bit n - 1) and return the names of the objects whose layer bits share at least one bit with the watcher's mask, in the original order.",
+    "es": "Escribe `detected(watcher, others)`. `watcher` tiene `mask`, un arreglo de números de capa (1 a 32); cada objeto de `others` tiene `name` y `layers`, un arreglo de números de capa. Arma los campos de bits (la capa n es el bit n - 1) y devuelve los nombres de los objetos cuyos bits de capa comparten al menos un bit con la máscara del vigilante, en el orden original."
+   },
+   "starter": "function detected(watcher, others) {\n  return others.filter((o) => o.layers.length > 0).map((o) => o.name);\n}\n",
+   "solution": "function detected(watcher, others) {\n  const bits = (layers) => layers.reduce((b, n) => (b | (1 << (n - 1))) >>> 0, 0);\n  const mask = bits(watcher.mask);\n  return others.filter((o) => (bits(o.layers) & mask) !== 0).map((o) => o.name);\n}\n",
+   "hint": {
+    "en": "Turn a list of layers into a number with `layers.reduce((b, n) => b | (1 << (n - 1)), 0)`. Two objects interact when `(layerBits & maskBits) !== 0`. Use `>>> 0` if you want layer 32 to stay positive.",
+    "es": "Convierte una lista de capas en un número con `layers.reduce((b, n) => b | (1 << (n - 1)), 0)`. Dos objetos interactúan cuando `(bitsCapa & bitsMascara) !== 0`. Usa `>>> 0` si quieres que la capa 32 siga siendo positiva."
+   },
+   "tests": [
+    [
+     "detected({mask:[2]}, [{name:\"Player\",layers:[2]},{name:\"Slime\",layers:[3]}])",
+     "[\"Player\"]"
+    ],
+    [
+     "detected({mask:[2,3]}, [{name:\"Player\",layers:[2]},{name:\"Slime\",layers:[3]},{name:\"Coin\",layers:[4]}])",
+     "[\"Player\",\"Slime\"]"
+    ],
+    [
+     "detected({mask:[1]}, [{name:\"Trigger\",layers:[]},{name:\"Ground\",layers:[1]}])",
+     "[\"Ground\"]"
+    ],
+    [
+     "detected({mask:[]}, [{name:\"Ground\",layers:[1]}])",
+     "[]"
+    ],
+    [
+     "detected({mask:[32]}, [{name:\"Far\",layers:[31,32]},{name:\"Near\",layers:[31]}])",
+     "[\"Far\"]"
+    ]
+   ]
+  },
+  {
+   "id": "godot-slide-step",
+   "lang": "js",
+   "title": {
+    "en": "One move_and_slide step on a grid",
+    "es": "Un paso de move_and_slide en una cuadrícula"
+   },
+   "prompt": {
+    "en": "Write `slideStep(body, rows, delta)` for a box body `{ x, y, w, h, vx, vy }` (x, y = top-left) and a level `rows` of strings where `#` is a solid 16 x 16 tile (outside the rows counts as solid). Move x by `vx * delta`; if the box now overlaps a solid tile, push it back against that tile and set `vx` to 0 and `onWall` to true. Then do the same for y (`onFloor` when moving down, `onCeiling` when moving up, and `vy` = 0). Return `{ x, y, vx, vy, onFloor, onWall, onCeiling }`. A box overlaps a tile when it covers any part of it: use `Math.floor(x / 16)` to `Math.floor((x + w - 0.001) / 16)`.",
+    "es": "Escribe `slideStep(body, rows, delta)` para un cuerpo caja `{ x, y, w, h, vx, vy }` (x, y = esquina superior izquierda) y un nivel `rows` de cadenas donde `#` es un tile sólido de 16 x 16 (fuera de las filas cuenta como sólido). Mueve x según `vx * delta`; si la caja ahora se superpone con un tile sólido, empújala de vuelta contra ese tile y pon `vx` en 0 y `onWall` en true. Luego haz lo mismo con y (`onFloor` al bajar, `onCeiling` al subir, y `vy` = 0). Devuelve `{ x, y, vx, vy, onFloor, onWall, onCeiling }`. Una caja se superpone con un tile cuando cubre cualquier parte de él: usa de `Math.floor(x / 16)` a `Math.floor((x + w - 0.001) / 16)`."
+   },
+   "starter": "function slideStep(body, rows, delta) {\n  return { x: body.x + body.vx * delta, y: body.y + body.vy * delta, vx: body.vx, vy: body.vy, onFloor: false, onWall: false, onCeiling: false };\n}\n",
+   "solution": "function slideStep(body, rows, delta) {\n  const T = 16;\n  const solid = (cx, cy) => cy < 0 || cy >= rows.length || cx < 0 || cx >= rows[0].length || rows[cy][cx] === \"#\";\n  const hits = (x, y) => {\n    for (let cy = Math.floor(y / T); cy <= Math.floor((y + body.h - 0.001) / T); cy++)\n      for (let cx = Math.floor(x / T); cx <= Math.floor((x + body.w - 0.001) / T); cx++) if (solid(cx, cy)) return true;\n    return false;\n  };\n  let { x, y, vx, vy } = body, onFloor = false, onWall = false, onCeiling = false;\n  x += vx * delta;\n  if (hits(x, y)) { x = vx > 0 ? Math.floor((x + body.w) / T) * T - body.w : (Math.floor(x / T) + 1) * T; vx = 0; onWall = true; }\n  y += vy * delta;\n  if (hits(x, y)) {\n    if (vy > 0) { y = Math.floor((y + body.h) / T) * T - body.h; onFloor = true; } else { y = (Math.floor(y / T) + 1) * T; onCeiling = true; }\n    vy = 0;\n  }\n  return { x, y, vx, vy, onFloor, onWall, onCeiling };\n}\n",
+   "hint": {
+    "en": "Write a `hits(x, y)` helper that loops over the tiles the box covers. After moving right into a wall, the box's right edge must sit on the tile's left edge: `x = Math.floor((x + w) / 16) * 16 - w`. Moving left, its left edge sits on the tile's right edge: `x = (Math.floor(x / 16) + 1) * 16`. The same formulas work for y.",
+    "es": "Escribe una función `hits(x, y)` que recorra los tiles que cubre la caja. Después de moverse a la derecha contra una pared, el borde derecho de la caja debe quedar sobre el borde izquierdo del tile: `x = Math.floor((x + w) / 16) * 16 - w`. Hacia la izquierda, su borde izquierdo queda sobre el borde derecho del tile: `x = (Math.floor(x / 16) + 1) * 16`. Las mismas fórmulas sirven para y."
+   },
+   "tests": [
+    [
+     "slideStep({x:20,y:10,w:12,h:14,vx:60,vy:0}, [\"......\",\"......\",\"......\"], 0.1)",
+     "{\"x\":26,\"y\":10,\"vx\":60,\"vy\":0,\"onFloor\":false,\"onWall\":false,\"onCeiling\":false}"
+    ],
+    [
+     "slideStep({x:20,y:4,w:12,h:14,vx:0,vy:200}, [\"....\",\"....\",\"####\"], 0.1)",
+     "{\"x\":20,\"y\":18,\"vx\":0,\"vy\":0,\"onFloor\":true,\"onWall\":false,\"onCeiling\":false}"
+    ],
+    [
+     "slideStep({x:20,y:10,w:12,h:12,vx:100,vy:30}, [\"..#.\",\"..#.\",\"....\"], 0.1)",
+     "{\"x\":20,\"y\":13,\"vx\":0,\"vy\":30,\"onFloor\":false,\"onWall\":true,\"onCeiling\":false}"
+    ],
+    [
+     "slideStep({x:20,y:20,w:12,h:12,vx:0,vy:-100}, [\"####\",\"....\",\"....\"], 0.1)",
+     "{\"x\":20,\"y\":16,\"vx\":0,\"vy\":0,\"onFloor\":false,\"onWall\":false,\"onCeiling\":true}"
+    ],
+    [
+     "slideStep({x:4,y:4,w:8,h:8,vx:-100,vy:0}, [\"....\"], 0.1)",
+     "{\"x\":0,\"y\":4,\"vx\":0,\"vy\":0,\"onFloor\":false,\"onWall\":true,\"onCeiling\":false}"
+    ]
+   ]
+  },
+  {
+   "id": "godot-camera-limits",
+   "lang": "js",
+   "title": {
+    "en": "Clamp a camera to its limits",
+    "es": "Limitar una cámara a sus límites"
+   },
+   "prompt": {
+    "en": "Write `cameraCenter(target, view, zoom, limits)`. `target` is `{ x, y }`, `view` the viewport size `{ w, h }`, `zoom` a number (Godot 4: greater than 1 magnifies), and `limits` `{ left, top, right, bottom }`. The visible rectangle is `view / zoom`. Return the camera centre `{ x, y }` closest to the target that keeps the whole visible rectangle inside the limits. You can assume the limits are at least as large as the visible rectangle.",
+    "es": "Escribe `cameraCenter(target, view, zoom, limits)`. `target` es `{ x, y }`, `view` el tamaño del viewport `{ w, h }`, `zoom` un número (en Godot 4, mayor que 1 acerca) y `limits` `{ left, top, right, bottom }`. El rectángulo visible es `view / zoom`. Devuelve el centro de la cámara `{ x, y }` más cercano al objetivo que mantenga todo el rectángulo visible dentro de los límites. Puedes suponer que los límites son al menos tan grandes como el rectángulo visible."
+   },
+   "starter": "function cameraCenter(target, view, zoom, limits) {\n  return { x: Math.max(limits.left, Math.min(limits.right, target.x)), y: Math.max(limits.top, Math.min(limits.bottom, target.y)) };\n}\n",
+   "solution": "function cameraCenter(target, view, zoom, limits) {\n  const hw = view.w / zoom / 2, hh = view.h / zoom / 2;\n  return {\n    x: Math.max(limits.left + hw, Math.min(limits.right - hw, target.x)),\n    y: Math.max(limits.top + hh, Math.min(limits.bottom - hh, target.y))\n  };\n}\n",
+   "hint": {
+    "en": "Half the visible width is `view.w / zoom / 2`. The centre must stay between `left + halfWidth` and `right - halfWidth`, and the same for y. Clamp the target into that range.",
+    "es": "La mitad del ancho visible es `view.w / zoom / 2`. El centro debe quedar entre `left + mitadAncho` y `right - mitadAncho`, y lo mismo para y. Limita el objetivo a ese rango."
+   },
+   "tests": [
+    [
+     "cameraCenter({x:40,y:60}, {w:320,h:180}, 1, {left:0,top:0,right:640,bottom:400})",
+     "{\"x\":160,\"y\":90}"
+    ],
+    [
+     "cameraCenter({x:300,y:200}, {w:320,h:180}, 1, {left:0,top:0,right:640,bottom:400})",
+     "{\"x\":300,\"y\":200}"
+    ],
+    [
+     "cameraCenter({x:630,y:390}, {w:320,h:180}, 1, {left:0,top:0,right:640,bottom:400})",
+     "{\"x\":480,\"y\":310}"
+    ],
+    [
+     "cameraCenter({x:40,y:60}, {w:320,h:180}, 2, {left:0,top:0,right:640,bottom:400})",
+     "{\"x\":80,\"y\":60}"
+    ],
+    [
+     "cameraCenter({x:-500,y:0}, {w:640,h:360}, 0.5, {left:-1000,top:-1000,right:1000,bottom:1000})",
+     "{\"x\":-360,\"y\":0}"
+    ]
+   ]
+  },
+  {
+   "id": "godot-sprite-frame",
+   "lang": "js",
+   "title": {
+    "en": "Which frame is showing?",
+    "es": "¿Qué fotograma se muestra?"
+   },
+   "prompt": {
+    "en": "Write `spriteFrame(t, fps, frameCount, loop, speedScale)` for an AnimatedSprite2D: `t` seconds after `play()`, with the animation's `fps`, `frameCount` frames, a `loop` flag and a `speedScale` (default 1). The frame index is `floor(t * fps * speedScale)`, wrapped with modulo for looping animations and held at the last frame otherwise. Add `1e-9` before flooring so values like 0.3 * 10 land on 3.",
+    "es": "Escribe `spriteFrame(t, fps, frameCount, loop, speedScale)` para un AnimatedSprite2D: `t` segundos después de `play()`, con el `fps` de la animación, `frameCount` fotogramas, una bandera `loop` y un `speedScale` (1 por defecto). El índice es `floor(t * fps * speedScale)`, con módulo para las animaciones en bucle y fijo en el último fotograma en las demás. Suma `1e-9` antes de redondear para que valores como 0.3 * 10 caigan en 3."
+   },
+   "starter": "function spriteFrame(t, fps, frameCount, loop, speedScale = 1) {\n  return Math.floor(t * fps) % frameCount;\n}\n",
+   "solution": "function spriteFrame(t, fps, frameCount, loop, speedScale = 1) {\n  const k = Math.floor(t * fps * speedScale + 1e-9);\n  return loop ? k % frameCount : Math.min(k, frameCount - 1);\n}\n",
+   "hint": {
+    "en": "Compute `k = Math.floor(t * fps * speedScale + 1e-9)`. Looping: `k % frameCount`. Not looping: `Math.min(k, frameCount - 1)`.",
+    "es": "Calcula `k = Math.floor(t * fps * speedScale + 1e-9)`. Con bucle: `k % frameCount`. Sin bucle: `Math.min(k, frameCount - 1)`."
+   },
+   "tests": [
+    [
+     "spriteFrame(0.35, 10, 6, true)",
+     "3"
+    ],
+    [
+     "spriteFrame(0.35, 10, 6, true, 2)",
+     "1"
+    ],
+    [
+     "spriteFrame(1.0, 12, 5, false)",
+     "4"
+    ],
+    [
+     "spriteFrame(0.3, 10, 4, false)",
+     "3"
+    ],
+    [
+     "[0, 0.1, 0.2, 0.3, 0.4, 0.5].map((t) => spriteFrame(t, 6, 4, true)).join(\"\")",
+     "\"001123\""
+    ]
+   ]
+  }
+ ],
+ "godot-systems": [
+  {
+   "id": "godot-next-state",
+   "lang": "js",
+   "title": {
+    "en": "Player state transitions",
+    "es": "Transiciones de estado del jugador"
+   },
+   "prompt": {
+    "en": "Write `nextState(state, input, ticksInState)` for a player machine with states `\"idle\"`, `\"run\"`, `\"jump\"` and `\"attack\"`. `input` is `{ axis, jump, attack }` (axis is -1, 0 or 1). Rules: `\"attack\"` ignores input and returns `\"idle\"` once `ticksInState >= 15`; `\"jump\"` ignores input until `ticksInState >= 36`, then returns `\"run\"` if axis is not 0, else `\"idle\"`; from `\"idle\"` or `\"run\"`, attack wins over jump, jump wins over movement, and otherwise the state is `\"run\"` when axis is not 0 and `\"idle\"` when it is 0. Return the next state (which may be the same one).",
+    "es": "Escribe `nextState(state, input, ticksInState)` para una máquina del jugador con los estados `\"idle\"`, `\"run\"`, `\"jump\"` y `\"attack\"`. `input` es `{ axis, jump, attack }` (axis es -1, 0 o 1). Reglas: `\"attack\"` ignora la entrada y devuelve `\"idle\"` cuando `ticksInState >= 15`; `\"jump\"` ignora la entrada hasta que `ticksInState >= 36` y entonces devuelve `\"run\"` si axis no es 0, si no `\"idle\"`; desde `\"idle\"` o `\"run\"`, el ataque gana al salto, el salto gana al movimiento, y si no el estado es `\"run\"` cuando axis no es 0 e `\"idle\"` cuando es 0. Devuelve el siguiente estado (que puede ser el mismo)."
+   },
+   "starter": "function nextState(state, input, ticksInState) {\n  if (input.attack) return \"attack\";\n  if (state === \"jump\") return \"jump\";\n  if (input.jump) return \"jump\";\n  return input.axis ? \"run\" : \"idle\";\n}\n",
+   "solution": "function nextState(state, input, ticksInState) {\n  if (state === \"attack\") return ticksInState >= 15 ? \"idle\" : \"attack\";\n  if (state === \"jump\") return ticksInState >= 36 ? (input.axis ? \"run\" : \"idle\") : \"jump\";\n  if (input.attack) return \"attack\";\n  if (input.jump) return \"jump\";\n  return input.axis ? \"run\" : \"idle\";\n}\n",
+   "hint": {
+    "en": "Handle the locked states first: return early for `\"attack\"` and `\"jump\"` based on `ticksInState`. Only then look at `input` for `\"idle\"` and `\"run\"`, in the order attack, jump, axis.",
+    "es": "Atiende primero los estados bloqueados: regresa antes para `\"attack\"` y `\"jump\"` según `ticksInState`. Solo después mira `input` para `\"idle\"` y `\"run\"`, en el orden ataque, salto, eje."
+   },
+   "tests": [
+    [
+     "nextState(\"idle\", {axis:1,jump:false,attack:false}, 3)",
+     "\"run\""
+    ],
+    [
+     "nextState(\"run\", {axis:1,jump:true,attack:true}, 3)",
+     "\"attack\""
+    ],
+    [
+     "nextState(\"attack\", {axis:1,jump:false,attack:true}, 10)",
+     "\"attack\""
+    ],
+    [
+     "nextState(\"attack\", {axis:1,jump:false,attack:false}, 15)",
+     "\"idle\""
+    ],
+    [
+     "[nextState(\"jump\", {axis:-1,jump:true,attack:false}, 20), nextState(\"jump\", {axis:-1,jump:false,attack:false}, 36), nextState(\"jump\", {axis:0,jump:false,attack:false}, 40)]",
+     "[\"jump\",\"run\",\"idle\"]"
+    ]
+   ]
+  },
+  {
+   "id": "godot-anchor-rect",
+   "lang": "js",
+   "title": {
+    "en": "Anchor layout math",
+    "es": "Cálculo de anclas"
+   },
+   "prompt": {
+    "en": "Write `anchorRect(parent, anchors, offsets)` for a Control. `parent` is `{ w, h }`; `anchors` and `offsets` are arrays `[left, top, right, bottom]`. Each edge is `anchor * parent size + offset` (left and right use the width, top and bottom the height). Return `{ x, y, w, h }`.",
+    "es": "Escribe `anchorRect(parent, anchors, offsets)` para un Control. `parent` es `{ w, h }`; `anchors` y `offsets` son arreglos `[left, top, right, bottom]`. Cada borde es `ancla * tamaño del padre + offset` (left y right usan el ancho, top y bottom el alto). Devuelve `{ x, y, w, h }`."
+   },
+   "starter": "function anchorRect(parent, anchors, offsets) {\n  return { x: offsets[0], y: offsets[1], w: offsets[2] - offsets[0], h: offsets[3] - offsets[1] };\n}\n",
+   "solution": "function anchorRect(parent, anchors, offsets) {\n  const l = anchors[0] * parent.w + offsets[0], t = anchors[1] * parent.h + offsets[1];\n  const r = anchors[2] * parent.w + offsets[2], b = anchors[3] * parent.h + offsets[3];\n  return { x: l, y: t, w: r - l, h: b - t };\n}\n",
+   "hint": {
+    "en": "Compute the four edges first: `left = anchors[0] * parent.w + offsets[0]`, `right = anchors[2] * parent.w + offsets[2]`, and likewise top and bottom with `parent.h`. Then width is right - left and height is bottom - top.",
+    "es": "Calcula primero los cuatro bordes: `left = anchors[0] * parent.w + offsets[0]`, `right = anchors[2] * parent.w + offsets[2]`, y lo mismo arriba y abajo con `parent.h`. Luego el ancho es right - left y el alto bottom - top."
+   },
+   "tests": [
+    [
+     "anchorRect({w:1152,h:648}, [1,0,1,0], [-136,16,-16,40])",
+     "{\"x\":1016,\"y\":16,\"w\":120,\"h\":24}"
+    ],
+    [
+     "anchorRect({w:1920,h:1080}, [0.5,0.5,0.5,0.5], [-150,-100,150,100])",
+     "{\"x\":810,\"y\":440,\"w\":300,\"h\":200}"
+    ],
+    [
+     "anchorRect({w:640,h:360}, [0,1,1,1], [16,-56,-16,-16])",
+     "{\"x\":16,\"y\":304,\"w\":608,\"h\":40}"
+    ],
+    [
+     "anchorRect({w:800,h:600}, [0,0,1,1], [0,0,0,0])",
+     "{\"x\":0,\"y\":0,\"w\":800,\"h\":600}"
+    ],
+    [
+     "anchorRect({w:1000,h:500}, [0.25,0,0.75,0.5], [0,10,0,-10])",
+     "{\"x\":250,\"y\":10,\"w\":500,\"h\":230}"
+    ]
+   ]
+  },
+  {
+   "id": "godot-hbox-layout",
+   "lang": "js",
+   "title": {
+    "en": "HBoxContainer widths",
+    "es": "Anchos de un HBoxContainer"
+   },
+   "prompt": {
+    "en": "Write `hboxLayout(width, separation, children)` returning the width of each child, like an HBoxContainer. Each child is `{ min, expand, ratio }`. Subtract the separations (one between each pair of children) and the minimum widths of the non-expanding children; share what is left among the expanding children in proportion to `ratio`. If an expanding child's share would be below its `min`, give it exactly `min`, remove it from the sharing and share the rest again. Round each width to 1 decimal with `Math.round(x * 10) / 10`.",
+    "es": "Escribe `hboxLayout(width, separation, children)` que devuelva el ancho de cada hijo, como un HBoxContainer. Cada hijo es `{ min, expand, ratio }`. Resta las separaciones (una entre cada par de hijos) y los anchos mínimos de los hijos que no se expanden; reparte lo que queda entre los hijos que se expanden en proporción a `ratio`. Si a un hijo que se expande le tocaría menos que su `min`, dale exactamente `min`, sácalo del reparto y reparte de nuevo el resto. Redondea cada ancho a 1 decimal con `Math.round(x * 10) / 10`."
+   },
+   "starter": "function hboxLayout(width, separation, children) {\n  const each = width / children.length;\n  return children.map(() => Math.round(each * 10) / 10);\n}\n",
+   "solution": "function hboxLayout(width, separation, children) {\n  const sizes = children.map((c) => c.min);\n  let budget = width - separation * (children.length - 1) - children.reduce((s, c) => s + (c.expand ? 0 : c.min), 0);\n  let flex = children.map((c, i) => (c.expand ? i : -1)).filter((i) => i >= 0);\n  while (flex.length) {\n    const total = flex.reduce((s, i) => s + children[i].ratio, 0);\n    const small = flex.filter((i) => budget * children[i].ratio / total < children[i].min);\n    if (!small.length) { flex.forEach((i) => { sizes[i] = budget * children[i].ratio / total; }); break; }\n    small.forEach((i) => { budget -= children[i].min; });\n    flex = flex.filter((i) => !small.includes(i));\n  }\n  return sizes.map((w) => Math.round(w * 10) / 10);\n}\n",
+   "hint": {
+    "en": "Start every child at its `min`. Compute the budget, then loop: find expanding children whose proportional share is below their minimum, lock them at the minimum and take their minimum out of the budget; when none are too small, give each remaining one `budget * ratio / totalRatio`.",
+    "es": "Empieza con cada hijo en su `min`. Calcula el presupuesto y luego repite: busca a los hijos que se expanden cuya parte proporcional queda por debajo de su mínimo, fíjalos en el mínimo y quita ese mínimo del presupuesto; cuando ninguno quede corto, dale a cada uno de los restantes `presupuesto * ratio / ratioTotal`."
+   },
+   "tests": [
+    [
+     "hboxLayout(608, 8, [{min:48},{min:48},{min:120,expand:true,ratio:2},{min:0,expand:true,ratio:1}])",
+     "[48,48,325.3,162.7]"
+    ],
+    [
+     "hboxLayout(268, 8, [{min:48},{min:48},{min:120,expand:true,ratio:2},{min:0,expand:true,ratio:1}])",
+     "[48,48,120,28]"
+    ],
+    [
+     "hboxLayout(300, 0, [{min:0,expand:true,ratio:1},{min:0,expand:true,ratio:1},{min:0,expand:true,ratio:1}])",
+     "[100,100,100]"
+    ],
+    [
+     "hboxLayout(200, 10, [{min:50},{min:30,expand:true,ratio:1}])",
+     "[50,140]"
+    ],
+    [
+     "hboxLayout(100, 4, [{min:40},{min:20},{min:10}])",
+     "[40,20,10]"
+    ]
+   ]
+  },
+  {
+   "id": "godot-merge-save",
+   "lang": "js",
+   "title": {
+    "en": "Merge a save over defaults",
+    "es": "Combinar una partida con los valores por defecto"
+   },
+   "prompt": {
+    "en": "Write `mergeSave(defaults, loaded)` that returns a new object: start from a deep copy of `defaults`; for each key in `loaded` that also exists in `defaults`, use the loaded value, except that when both values are plain objects (not arrays, not null) you merge them recursively the same way. Keys in `loaded` that are not in `defaults` are dropped. Do not modify either argument.",
+    "es": "Escribe `mergeSave(defaults, loaded)` que devuelva un objeto nuevo: parte de una copia profunda de `defaults`; para cada clave de `loaded` que también exista en `defaults`, usa el valor cargado, salvo que cuando ambos valores sean objetos simples (no arreglos, no null) los combines de forma recursiva de la misma manera. Las claves de `loaded` que no están en `defaults` se descartan. No modifiques ninguno de los argumentos."
+   },
+   "starter": "function mergeSave(defaults, loaded) {\n  return Object.assign(defaults, loaded);\n}\n",
+   "solution": "function mergeSave(defaults, loaded) {\n  const isObj = (v) => v !== null && typeof v === \"object\" && !Array.isArray(v);\n  const result = JSON.parse(JSON.stringify(defaults));\n  for (const key of Object.keys(loaded)) {\n    if (!(key in result)) continue;\n    result[key] = isObj(result[key]) && isObj(loaded[key]) ? mergeSave(result[key], loaded[key]) : loaded[key];\n  }\n  return result;\n}\n",
+   "hint": {
+    "en": "Copy the defaults with `JSON.parse(JSON.stringify(defaults))`. Loop over `Object.keys(loaded)`, skip keys not in the copy, and call `mergeSave` again when both sides are plain objects.",
+    "es": "Copia los valores por defecto con `JSON.parse(JSON.stringify(defaults))`. Recorre `Object.keys(loaded)`, salta las claves que no están en la copia y vuelve a llamar a `mergeSave` cuando ambos lados son objetos simples."
+   },
+   "tests": [
+    [
+     "mergeSave({level:1,coins:0}, {coins:42})",
+     "{\"level\":1,\"coins\":42}"
+    ],
+    [
+     "mergeSave({level:1,settings:{music:-6,sfx:0}}, {settings:{music:-12}})",
+     "{\"level\":1,\"settings\":{\"music\":-12,\"sfx\":0}}"
+    ],
+    [
+     "mergeSave({level:1}, {level:3,cheats:true})",
+     "{\"level\":3}"
+    ],
+    [
+     "mergeSave({unlocked:[]}, {unlocked:[\"dash\"]})",
+     "{\"unlocked\":[\"dash\"]}"
+    ],
+    [
+     "(() => { const d = {a:{b:1}}; mergeSave(d, {a:{b:2}}); return d; })()",
+     "{\"a\":{\"b\":1}}"
+    ]
+   ]
+  }
+ ],
+ "godot-ship": [
+  {
+   "id": "godot-get-vector",
+   "lang": "js",
+   "title": {
+    "en": "Input.get_vector with a dead zone",
+    "es": "Input.get_vector con zona muerta"
+   },
+   "prompt": {
+    "en": "Write `getVector(s, deadzone)` where `s` is `{ left, right, up, down }`, the raw strengths (0 to 1) of four actions. Build `v = (right - left, down - up)`. If its length is at most `deadzone`, return `{ x: 0, y: 0 }`. If the length is above 1, scale it to length 1. Otherwise rescale it so its length becomes `(length - deadzone) / (1 - deadzone)`. Round x and y to 3 decimals with `Math.round(n * 1000) / 1000` (and turn -0 into 0).",
+    "es": "Escribe `getVector(s, deadzone)` donde `s` es `{ left, right, up, down }`, las intensidades crudas (0 a 1) de cuatro acciones. Arma `v = (right - left, down - up)`. Si su longitud es como máximo `deadzone`, devuelve `{ x: 0, y: 0 }`. Si la longitud es mayor que 1, escálalo a longitud 1. Si no, reescálalo para que su longitud sea `(longitud - deadzone) / (1 - deadzone)`. Redondea x e y a 3 decimales con `Math.round(n * 1000) / 1000` (y convierte -0 en 0)."
+   },
+   "starter": "function getVector(s, deadzone) {\n  return { x: s.right - s.left, y: s.down - s.up };\n}\n",
+   "solution": "function getVector(s, deadzone) {\n  let x = s.right - s.left, y = s.down - s.up;\n  const len = Math.hypot(x, y);\n  if (len <= deadzone) return { x: 0, y: 0 };\n  const k = len > 1 ? 1 / len : (len - deadzone) / (1 - deadzone) / len;\n  const r = (n) => Math.round(n * k * 1000) / 1000 || 0;\n  return { x: r(x), y: r(y) };\n}\n",
+   "hint": {
+    "en": "Compute the length with `Math.hypot`. Pick a scale factor: `1 / len` when `len > 1`, otherwise `(len - deadzone) / (1 - deadzone) / len`. Multiply both components by it. `value || 0` turns -0 into 0.",
+    "es": "Calcula la longitud con `Math.hypot`. Elige un factor de escala: `1 / len` cuando `len > 1`, y si no `(len - deadzone) / (1 - deadzone) / len`. Multiplica ambos componentes por él. `valor || 0` convierte -0 en 0."
+   },
+   "tests": [
+    [
+     "getVector({left:0,right:1,up:1,down:0}, 0.2)",
+     "{\"x\":0.707,\"y\":-0.707}"
+    ],
+    [
+     "getVector({left:0,right:0.15,up:0,down:0}, 0.2)",
+     "{\"x\":0,\"y\":0}"
+    ],
+    [
+     "getVector({left:0,right:0.6,up:0,down:0}, 0.2)",
+     "{\"x\":0.5,\"y\":0}"
+    ],
+    [
+     "getVector({left:1,right:1,up:0,down:1}, 0.2)",
+     "{\"x\":0,\"y\":1}"
+    ],
+    [
+     "getVector({left:0,right:0.45,up:0.1,down:0}, 0.2)",
+     "{\"x\":0.318,\"y\":-0.071}"
+    ]
+   ]
+  },
+  {
+   "id": "godot-path-length",
+   "lang": "js",
+   "title": {
+    "en": "Shortest path length on a nav grid",
+    "es": "Longitud del camino más corto en una cuadrícula de navegación"
+   },
+   "prompt": {
+    "en": "Write `pathLength(rows, from, to)` for a grid given as strings where `#` is blocked and anything else is walkable. `from` and `to` are `[x, y]` cells. Moving one cell up, down, left or right costs 1. Return the number of moves on a shortest path, 0 if `from` equals `to`, or -1 if `to` cannot be reached (or either cell is blocked or outside the grid).",
+    "es": "Escribe `pathLength(rows, from, to)` para una cuadrícula dada como cadenas donde `#` está bloqueado y cualquier otra cosa se puede recorrer. `from` y `to` son celdas `[x, y]`. Moverse una celda arriba, abajo, a la izquierda o a la derecha cuesta 1. Devuelve la cantidad de movimientos en un camino más corto, 0 si `from` es igual a `to`, o -1 si no se puede llegar a `to` (o alguna de las celdas está bloqueada o fuera de la cuadrícula)."
+   },
+   "starter": "function pathLength(rows, from, to) {\n  return Math.abs(to[0] - from[0]) + Math.abs(to[1] - from[1]);\n}\n",
+   "solution": "function pathLength(rows, from, to) {\n  const open = (x, y) => y >= 0 && y < rows.length && x >= 0 && x < rows[y].length && rows[y][x] !== \"#\";\n  if (!open(from[0], from[1]) || !open(to[0], to[1])) return -1;\n  const dist = { [from[0] + \",\" + from[1]]: 0 };\n  const queue = [from];\n  while (queue.length) {\n    const [x, y] = queue.shift();\n    const d = dist[x + \",\" + y];\n    if (x === to[0] && y === to[1]) return d;\n    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n      const nx = x + dx, ny = y + dy, k = nx + \",\" + ny;\n      if (open(nx, ny) && !(k in dist)) { dist[k] = d + 1; queue.push([nx, ny]); }\n    }\n  }\n  return -1;\n}\n",
+   "hint": {
+    "en": "Breadth-first search: a queue starting at `from`, a map of distances, and for each cell the four neighbours that are open and not yet visited. The first time you take `to` out of the queue, its distance is the answer.",
+    "es": "Búsqueda en anchura: una cola que empieza en `from`, un mapa de distancias y, para cada celda, los cuatro vecinos abiertos que aún no visitaste. La primera vez que sacas `to` de la cola, su distancia es la respuesta."
+   },
+   "tests": [
+    [
+     "pathLength([\"....\",\"....\",\"....\"], [0,0], [3,2])",
+     "5"
+    ],
+    [
+     "pathLength([\".#..\",\".#..\",\"....\"], [0,0], [2,0])",
+     "6"
+    ],
+    [
+     "pathLength([\".#.\",\".#.\",\".#.\"], [0,0], [2,2])",
+     "-1"
+    ],
+    [
+     "pathLength([\"....\"], [2,0], [2,0])",
+     "0"
+    ],
+    [
+     "pathLength([\"#...\"], [0,0], [3,0])",
+     "-1"
+    ]
+   ]
+  },
+  {
+   "id": "godot-export-check",
+   "lang": "js",
+   "title": {
+    "en": "Export preset checklist",
+    "es": "Lista de verificación de un preset de exportación"
+   },
+   "prompt": {
+    "en": "Write `exportIssues(project, preset)` that returns the codes of the failed checks, in this order: `\"templates\"` if `project.templates` does not include `project.version`; `\"main_scene\"` if `project.mainScene` is empty; `\"export_path\"` if `preset.path` is empty; `\"data_files\"` if some file in `project.dataFiles` matches none of the comma-separated patterns in `preset.include` (a `*` matches any characters except `/`); `\"icon\"` if `preset.icon` is empty; and, only when `preset.platform` is `\"Web\"`, `\"threads\"` if `preset.threads` is true.",
+    "es": "Escribe `exportIssues(project, preset)` que devuelva los códigos de las comprobaciones fallidas, en este orden: `\"templates\"` si `project.templates` no incluye `project.version`; `\"main_scene\"` si `project.mainScene` está vacío; `\"export_path\"` si `preset.path` está vacío; `\"data_files\"` si algún archivo de `project.dataFiles` no coincide con ninguno de los patrones separados por comas de `preset.include` (un `*` coincide con cualquier carácter salvo `/`); `\"icon\"` si `preset.icon` está vacío; y, solo cuando `preset.platform` es `\"Web\"`, `\"threads\"` si `preset.threads` es true."
+   },
+   "starter": "function exportIssues(project, preset) {\n  const issues = [];\n  if (!preset.path) issues.push(\"export_path\");\n  return issues;\n}\n",
+   "solution": "function exportIssues(project, preset) {\n  const issues = [];\n  const glob = (pattern, file) => new RegExp(\"^\" + pattern.split(\"*\").map((s) => s.replace(/[.+?^$()|[\\]\\\\{}]/g, \"\\\\$&\")).join(\"[^/]*\") + \"$\").test(file);\n  const patterns = (preset.include || \"\").split(\",\").map((p) => p.trim()).filter(Boolean);\n  if (!project.templates.includes(project.version)) issues.push(\"templates\");\n  if (!project.mainScene) issues.push(\"main_scene\");\n  if (!preset.path) issues.push(\"export_path\");\n  if (!project.dataFiles.every((f) => patterns.some((p) => glob(p, f)))) issues.push(\"data_files\");\n  if (!preset.icon) issues.push(\"icon\");\n  if (preset.platform === \"Web\" && preset.threads) issues.push(\"threads\");\n  return issues;\n}\n",
+   "hint": {
+    "en": "Turn a pattern like `levels/*.txt` into a regular expression: escape the other characters, replace `*` with `[^/]*` and anchor it with `^` and `$`. Then run the checks in the listed order, pushing each failed code.",
+    "es": "Convierte un patrón como `levels/*.txt` en una expresión regular: escapa los demás caracteres, reemplaza `*` por `[^/]*` y fíjala con `^` y `$`. Luego haz las comprobaciones en el orden indicado y agrega cada código que falle."
+   },
+   "tests": [
+    [
+     "exportIssues({version:\"4.3.stable\",templates:[\"4.3.stable\"],mainScene:\"res://main.tscn\",dataFiles:[\"levels/1.txt\"]}, {platform:\"Web\",path:\"build/web/index.html\",include:\"levels/*.txt\",icon:\"res://icon.svg\",threads:false})",
+     "[]"
+    ],
+    [
+     "exportIssues({version:\"4.3.stable\",templates:[\"4.2.stable\"],mainScene:\"\",dataFiles:[]}, {platform:\"Linux\",path:\"build/linux/game.x86_64\",include:\"\",icon:\"res://icon.svg\"})",
+     "[\"templates\",\"main_scene\"]"
+    ],
+    [
+     "exportIssues({version:\"4.3.stable\",templates:[\"4.3.stable\"],mainScene:\"res://main.tscn\",dataFiles:[\"levels/1.txt\",\"levels/extra/2.txt\"]}, {platform:\"Web\",path:\"\",include:\"levels/*.txt\",icon:\"\",threads:true})",
+     "[\"export_path\",\"data_files\",\"icon\",\"threads\"]"
+    ],
+    [
+     "exportIssues({version:\"4.3.stable\",templates:[\"4.3.stable\"],mainScene:\"res://main.tscn\",dataFiles:[\"levels/1.txt\",\"notes.md\"]}, {platform:\"Windows Desktop\",path:\"build/win/game.exe\",include:\"levels/*.txt, *.md\",icon:\"res://icon.ico\",threads:true})",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "godot-bullet-pool",
+   "lang": "js",
+   "title": {
+    "en": "Object pool versus instantiate",
+    "es": "Pool de objetos frente a instantiate"
+   },
+   "prompt": {
+    "en": "Write `simulateBullets(frames, perFrame, life, usePool)`. On each frame f = 1..frames: first spawn `perFrame` bullets born on frame f (when `usePool` is true and the pool has a bullet, take it from the pool; otherwise create a new one); then every live bullet with `f - born >= life` is retired: put back in the pool when `usePool` is true, or freed otherwise. Return `{ created, alive, pooled }` after the last frame: how many bullets were ever created, how many are live, and how many wait in the pool.",
+    "es": "Escribe `simulateBullets(frames, perFrame, life, usePool)`. En cada cuadro f = 1..frames: primero aparecen `perFrame` balas nacidas en el cuadro f (si `usePool` es true y el pool tiene una bala, se toma del pool; si no, se crea una nueva); después cada bala viva con `f - born >= life` se retira: vuelve al pool si `usePool` es true o se libera en caso contrario. Devuelve `{ created, alive, pooled }` después del último cuadro: cuántas balas se crearon en total, cuántas están vivas y cuántas esperan en el pool."
+   },
+   "starter": "function simulateBullets(frames, perFrame, life, usePool) {\n  return { created: frames * perFrame, alive: frames * perFrame, pooled: 0 };\n}\n",
+   "solution": "function simulateBullets(frames, perFrame, life, usePool) {\n  let alive = [], pooled = 0, created = 0;\n  for (let f = 1; f <= frames; f++) {\n    for (let i = 0; i < perFrame; i++) {\n      if (usePool && pooled > 0) pooled--; else created++;\n      alive.push(f);\n    }\n    const keep = [];\n    for (const born of alive) {\n      if (f - born >= life) { if (usePool) pooled++; } else keep.push(born);\n    }\n    alive = keep;\n  }\n  return { created, alive: alive.length, pooled };\n}\n",
+   "hint": {
+    "en": "Keep an array of birth frames for the live bullets and a counter for the pool. Spawn first, then retire, exactly in that order each frame; with a pool, a spawn decrements the pool counter when it is above zero instead of creating.",
+    "es": "Guarda un arreglo con el cuadro de nacimiento de las balas vivas y un contador para el pool. Primero aparecen y después se retiran, exactamente en ese orden en cada cuadro; con pool, una aparición resta del contador del pool cuando es mayor que cero en lugar de crear."
+   },
+   "tests": [
+    [
+     "simulateBullets(10, 2, 3, false)",
+     "{\"created\":20,\"alive\":6,\"pooled\":0}"
+    ],
+    [
+     "simulateBullets(10, 2, 3, true)",
+     "{\"created\":8,\"alive\":6,\"pooled\":2}"
+    ],
+    [
+     "simulateBullets(600, 6, 54, true).created",
+     "330"
+    ],
+    [
+     "simulateBullets(2, 5, 10, true)",
+     "{\"created\":10,\"alive\":10,\"pooled\":0}"
+    ]
+   ]
+  }
  ]
 }

@@ -316,6 +316,12 @@
    "type": "video",
    "title": "Vectors & Dot Product • Math for Game Devs [Part 1]",
    "channel": "Freya Holmér"
+  },
+  "game-engines": {
+   "id": "LOhfqjmasi0",
+   "type": "video",
+   "title": "How to make a Video Game - Godot Beginner Tutorial",
+   "channel": "Brackeys"
   }
  },
  "modules": {
@@ -9418,6 +9424,142 @@
      "type": "video",
      "title": "[Unity] Procedural Cave Generation (E01. Cellular Automata)",
      "channel": "Sebastian Lague"
+    }
+   }
+  },
+  "godot-basics": {
+   "topics": {
+    "The Editor and Project Structure": {
+     "id": "nAh_Kx5Zh5Q",
+     "type": "video",
+     "title": "The ultimate introduction to Godot 4",
+     "channel": "Clear Code"
+    },
+    "Nodes and Scenes": {
+     "id": "y0QAvyv9Wbw",
+     "type": "video",
+     "title": "All There Is To Know About Godot's Scenes and Nodes",
+     "channel": "GDQuest"
+    },
+    "The Scene Tree and Node Lifecycle": {
+     "id": "lGZ4RaC4O2w",
+     "type": "video",
+     "title": "The 4 Essential Building Blocks of Every Godot Game",
+     "channel": "GDQuest"
+    },
+    "GDScript Essentials": {
+     "id": "e1zJS31tr88",
+     "type": "video",
+     "title": "How to program in Godot - GDScript Tutorial",
+     "channel": "Brackeys"
+    },
+    "Signals, Groups and Autoloads": {
+     "id": "Qlq8pBB2htg",
+     "type": "video",
+     "title": "How to Use Signals in Godot 4 - Editor vs. Code",
+     "channel": "GDQuest"
+    }
+   }
+  },
+  "godot-2d": {
+   "topics": {
+    "Sprites and Animation": {
+     "id": "ErrcHkmx4O8",
+     "type": "video",
+     "title": "Make an Action RPG - Animate Your Character",
+     "channel": "Heartbeast"
+    },
+    "CharacterBody2D Movement": {
+     "id": "mHeh-8xZvBo",
+     "type": "video",
+     "title": "2D Movement in Godot in Only 4 Minutes",
+     "channel": "GDQuest"
+    },
+    "Collision Layers, Masks and Areas": {
+     "id": "GiZuWjXmvcc",
+     "type": "video",
+     "title": "Full Guide To 2D Collisions in Godot 4",
+     "channel": "DevWorm"
+    },
+    "Tilemaps and Level Building": {
+     "id": "ZutpG0_CYrQ",
+     "type": "video",
+     "title": "In Depth TILEMAP Tutorial For Godot 4.3+",
+     "channel": "DevWorm"
+    },
+    "Camera2D": {
+     "id": "RlSpjIb7TLo",
+     "type": "video",
+     "title": "Everything to Know about the CAMERA2D in Godot 4 (Full Guide)",
+     "channel": "DevWorm"
+    }
+   }
+  },
+  "godot-systems": {
+   "topics": {
+    "State Machines": {
+     "id": "ow_Lum-Agbs",
+     "type": "video",
+     "title": "Finite State Machines in Godot 4 in Under 10 Minutes",
+     "channel": "Bitlytic"
+    },
+    "UI with Control Nodes": {
+     "id": "Ny4JDxwlrbo",
+     "type": "video",
+     "title": "The ultimate introduction to Godot's Control nodes [ + creating Zelda menus ]",
+     "channel": "Clear Code"
+    },
+    "Scene Management and Transitions": {
+     "id": "m4PfHg3hmSo",
+     "type": "video",
+     "title": "*correct* way to Load and Switch Scenes in Godot!",
+     "channel": "Queble"
+    },
+    "Saving and Loading": {
+     "id": "43BZsLZheA4",
+     "type": "video",
+     "title": "Saving and loading games with Godot",
+     "channel": "Godotneers"
+    },
+    "Audio and Juice": {
+     "id": "yKoGuBGZatY",
+     "type": "video",
+     "title": "Particle Systems in Godot  - Part 1: Getting started in 2D",
+     "channel": "Godotneers"
+    }
+   }
+  },
+  "godot-ship": {
+   "topics": {
+    "Enemies and Navigation": {
+     "id": "rUV6-8LMURs",
+     "type": "video",
+     "title": "Make an Action RPG - Smarter Enemies with Nav Regions and Agents",
+     "channel": "Heartbeast"
+    },
+    "Physics Bodies": {
+     "id": "SJuScDavstM",
+     "type": "video",
+     "title": "Godot 4: Character to Rigid Body Interaction",
+     "channel": "KidsCanCode"
+    },
+    "Input Maps and Controllers": {
+     "id": "g4Ps6GjGfCI",
+     "type": "video",
+     "title": "How To Set Up Gamepad Input In Godot 4",
+     "channel": "Chaff Games"
+    },
+    "Performance and Debugging": {
+     "id": "P7AQLUU3xKk",
+     "type": "video",
+     "title": "Godot Debugging Techniques EVERY Dev Should Know",
+     "channel": "Bacon and Games"
+    },
+    "Exporting and Publishing": {
+     "id": "RiQcnVgBhFE",
+     "type": "video",
+     "title": "Godot 4 Export to HTML and Run on itch.io Beginner Tutorial",
+     "channel": "Gwizz"
     }
    }
   }
