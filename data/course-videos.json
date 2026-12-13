@@ -322,6 +322,12 @@
    "type": "video",
    "title": "How to make a Video Game - Godot Beginner Tutorial",
    "channel": "Brackeys"
+  },
+  "game-ai": {
+   "id": "j3LW5no-5Ao",
+   "type": "video",
+   "title": "How AI is Actually Used in the Video Games Industry | AI 101",
+   "channel": "AI and Games"
   }
  },
  "modules": {
@@ -9560,6 +9566,142 @@
      "type": "video",
      "title": "Godot 4 Export to HTML and Run on itch.io Beginner Tutorial",
      "channel": "Gwizz"
+    }
+   }
+  },
+  "gai-decisions": {
+   "topics": {
+    "What Game AI Is": {
+     "id": "9bbhJi0NBkk",
+     "type": "video",
+     "title": "What Makes Good AI?",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Finite State Machines": {
+     "id": "JyF0oyarz4U",
+     "type": "video",
+     "title": "The AI of Half-Life: Finite State Machines | AI 101",
+     "channel": "AI and Games"
+    },
+    "Behaviour Trees": {
+     "id": "6VBCXvfNlCM",
+     "type": "video",
+     "title": "Behaviour Trees: The Cornerstone of Modern Game AI | AI 101",
+     "channel": "AI and Games"
+    },
+    "Utility AI": {
+     "id": "p3Jbp2cZg3Q",
+     "type": "video",
+     "title": "How Utility AI Helps NPCs Decide What To Do Next | AI 101",
+     "channel": "AI and Games"
+    },
+    "Goal-Oriented Action Planning": {
+     "id": "PaOLBOuyswI",
+     "type": "video",
+     "title": "Building the AI of F.E.A.R. with Goal Oriented Action Planning | AI 101",
+     "channel": "AI and Games"
+    }
+   }
+  },
+  "gai-movement": {
+   "topics": {
+    "Steering Behaviours": {
+     "id": "4zhJlkGQTvU",
+     "type": "video",
+     "title": "6.2: Steering Behaviors: Seek - The Nature of Code",
+     "channel": "The Coding Train"
+    },
+    "Pursuit and Evasion": {
+     "id": "Q4MU7pkDYmQ",
+     "type": "video",
+     "title": "5.3 Flee, Pursue, Evade - The Nature of Code",
+     "channel": "The Coding Train"
+    },
+    "Flocking": {
+     "id": "mhjuuHl6qHM",
+     "type": "video",
+     "title": "Coding Challenge 124: Flocking Simulation",
+     "channel": "The Coding Train"
+    },
+    "Obstacle and Wall Avoidance": {
+     "id": "bqtqltqcQhw",
+     "type": "video",
+     "title": "Coding Adventure: Boids",
+     "channel": "Sebastian Lague"
+    },
+    "Formations and Group Movement": {
+     "id": "fWqOdLI944M",
+     "type": "video",
+     "title": "6.7: Group Steering Behaviors - The Nature of Code",
+     "channel": "The Coding Train"
+    }
+   }
+  },
+  "gai-pathfinding": {
+   "topics": {
+    "Graphs for Game Worlds": {
+     "id": "U5MTIh_KyBc",
+     "type": "video",
+     "title": "How A Navigation Mesh Works in 3D Games | AI 101",
+     "channel": "AI and Games"
+    },
+    "Dijkstra and A*": {
+     "id": "-L-WgKMFuhE",
+     "type": "video",
+     "title": "A* Pathfinding (E01: algorithm explanation)",
+     "channel": "Sebastian Lague"
+    },
+    "Path Smoothing and String Pulling": {
+     "id": "NjQjl-ZBXoY",
+     "type": "video",
+     "title": "A* Pathfinding (E08: path smoothing 1/2)",
+     "channel": "Sebastian Lague"
+    },
+    "Hierarchical Pathfinding and Flow Fields": {
+     "id": "fGikLWjkE3A",
+     "type": "video",
+     "title": "RTS Pathfinding Explained (and Why It Feels So Good When It Works)",
+     "channel": "PlayZeroSpace"
+    },
+    "Dynamic Worlds": {
+     "id": "vU6fCMC_IXA",
+     "type": "video",
+     "title": "AI Navigation 2.0 - NavMesh links and obstacles",
+     "channel": "Unity"
+    }
+   }
+  },
+  "gai-advanced": {
+   "topics": {
+    "Perception Systems": {
+     "id": "uF6c8KJuuEk",
+     "type": "video",
+     "title": "How do Stealth Games Deal with Detection? - School of Stealth Part 3",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Influence Maps and Tactical Analysis": {
+     "id": "Z6oZnDIgio4",
+     "type": "video",
+     "title": "Knowledge is Power: An Overview of Knowledge Representation in Game AI",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Adversarial Search": {
+     "id": "l-hh51ncgDI",
+     "type": "video",
+     "title": "Algorithms Explained – minimax and alpha-beta pruning",
+     "channel": "Sebastian Lague"
+    },
+    "Monte Carlo Tree Search": {
+     "id": "BEFY7IHs0HM",
+     "type": "video",
+     "title": "Monte Carlo Tree Search - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Learning and Difficulty": {
+     "id": "Mnt5zxb8W0Y",
+     "type": "video",
+     "title": "Director AI for Balancing In-Game Experiences | AI 101",
+     "channel": "AI and Games"
     }
    }
   }

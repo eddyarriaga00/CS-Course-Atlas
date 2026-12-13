@@ -84,7 +84,8 @@ const CATEGORY_ROUTE_MAP = {
     capstone: '/capstone',
     'game-design': '/game-design',
     'game-math': '/game-math',
-    'game-engines': '/game-engines'
+    'game-engines': '/game-engines',
+    'game-ai': '/game-ai'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -140,7 +141,8 @@ const CATEGORY_LABEL_MAP = {
     capstone: 'Senior Capstone Project',
     'game-design': 'Game Design Fundamentals',
     'game-math': 'Math and Physics for Games',
-    'game-engines': 'Building Games with Godot'
+    'game-engines': 'Building Games with Godot',
+    'game-ai': 'AI for Games'
 };
 
 const ROUTE_PAGES = [
@@ -640,6 +642,15 @@ const ROUTE_PAGES = [
         moduleCategory: 'game-engines'
     },
     {
+        route: '/game-ai',
+        filename: 'game-ai.html',
+        title: 'AI for Games | CS Course Atlas',
+        description: 'Learn how game characters decide, move, find paths and outwit players in JavaScript with live canvas pages: perception, decision and action loops built for fun, finite and hierarchical state machines, behaviour trees with a blackboard, utility AI with response curves, goal-oriented action planning, seek, flee, arrive and wander, pursuit and evasion, flocking, obstacle avoidance and formations, grids, waypoint graphs and navigation meshes, Dijkstra and A* with admissible heuristics, path smoothing and the funnel algorithm, hierarchical pathfinding, flow fields, replanning, vision cones and hearing, influence maps, minimax with alpha-beta pruning, Monte Carlo tree search, Q-learning and dynamic difficulty adjustment.',
+        heading: 'AI for Games',
+        lead: 'Make game characters feel alive: decisions, steering and flocking, pathfinding that scales, and perception, strategy and learning.',
+        moduleCategory: 'game-ai'
+    },
+    {
         route: '/flashcards',
         filename: 'flashcards.html',
         title: 'Flashcards | CS Course Atlas',
@@ -904,7 +915,7 @@ let publishedTrackSet = null;
 function trackNavLinks() {
     return [['dsa', 'dsa.html', 'DSA'], ['java', 'java.html', 'Java'], ['git', 'git.html', 'Git'],
         ['assembly', 'assembly.html', 'Assembly'], ['discrete', 'discrete-math.html', 'Discrete Math'],
-        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic'], ['oop-design', 'oop-design.html', 'OOD'], ['programming-languages', 'programming-languages.html', 'Programming Languages'], ['systems-programming', 'systems-programming.html', 'Systems Programming'], ['hci', 'hci.html', 'Human-Computer Interaction'], ['ethics', 'ethics.html', 'Ethics & Society'], ['numerical-computing', 'numerical-computing.html', 'Numerical Computing'], ['cloud-computing', 'cloud-computing.html', 'Cloud Computing'], ['computer-graphics', 'computer-graphics.html', 'Computer Graphics'], ['mobile-dev', 'mobile-dev.html', 'Mobile App Development'], ['game-dev', 'game-dev.html', 'Game Development'], ['game-design', 'game-design.html', 'Game Design'], ['game-math', 'game-math.html', 'Math and Physics for Games'], ['game-engines', 'game-engines.html', 'Building Games with Godot'], ['embedded-systems', 'embedded-systems.html', 'Embedded Systems'], ['algorithms', 'algorithms.html', 'Algorithms'], ['database-systems', 'database-systems.html', 'Database Systems'], ['parallel-programming', 'parallel-programming.html', 'Parallel & Concurrent Programming'], ['cryptography', 'cryptography.html', 'Cryptography'], ['deep-learning', 'deep-learning.html', 'Deep Learning'], ['nlp', 'nlp.html', 'Natural Language Processing'], ['computer-vision', 'computer-vision.html', 'Computer Vision'], ['capstone', 'capstone.html', 'Senior Capstone Project']]
+        ['python', 'python.html', 'Python'], ['cli', 'command-line.html', 'Command Line'], ['web', 'web.html', 'Web Basics'], ['sql', 'sql.html', 'SQL'], ['how-computers-work', 'how-computers-work.html', 'How Computers Work'], ['cybersecurity', 'cybersecurity.html', 'Cybersecurity'], ['ai', 'ai.html', 'AI'], ['networks', 'networks.html', 'Networks'], ['javascript', 'javascript.html', 'JavaScript'], ['data-analysis', 'data-analysis.html', 'Data Analysis'], ['c', 'c.html', 'C'], ['cpp', 'cpp.html', 'C++'], ['backend', 'backend.html', 'Backend'], ['software-engineering', 'software-engineering.html', 'Software Engineering'], ['docker', 'docker.html', 'Docker'], ['machine-learning', 'machine-learning.html', 'Machine Learning'], ['interview-prep', 'interview-prep.html', 'Interview Prep'], ['os', 'operating-systems.html', 'Operating Systems'], ['architecture', 'computer-architecture.html', 'Computer Architecture'], ['linear-algebra', 'linear-algebra.html', 'Linear Algebra'], ['statistics', 'statistics.html', 'Statistics'], ['compilers', 'compilers.html', 'Compilers'], ['distributed-systems', 'distributed-systems.html', 'Distributed Systems'], ['theory', 'theory.html', 'Theory of Computation'], ['calculus', 'calculus.html', 'Calculus'], ['digital-logic', 'digital-logic.html', 'Digital Logic'], ['oop-design', 'oop-design.html', 'OOD'], ['programming-languages', 'programming-languages.html', 'Programming Languages'], ['systems-programming', 'systems-programming.html', 'Systems Programming'], ['hci', 'hci.html', 'Human-Computer Interaction'], ['ethics', 'ethics.html', 'Ethics & Society'], ['numerical-computing', 'numerical-computing.html', 'Numerical Computing'], ['cloud-computing', 'cloud-computing.html', 'Cloud Computing'], ['computer-graphics', 'computer-graphics.html', 'Computer Graphics'], ['mobile-dev', 'mobile-dev.html', 'Mobile App Development'], ['game-dev', 'game-dev.html', 'Game Development'], ['game-design', 'game-design.html', 'Game Design'], ['game-math', 'game-math.html', 'Math and Physics for Games'], ['game-engines', 'game-engines.html', 'Building Games with Godot'], ['game-ai', 'game-ai.html', 'AI for Games'], ['embedded-systems', 'embedded-systems.html', 'Embedded Systems'], ['algorithms', 'algorithms.html', 'Algorithms'], ['database-systems', 'database-systems.html', 'Database Systems'], ['parallel-programming', 'parallel-programming.html', 'Parallel & Concurrent Programming'], ['cryptography', 'cryptography.html', 'Cryptography'], ['deep-learning', 'deep-learning.html', 'Deep Learning'], ['nlp', 'nlp.html', 'Natural Language Processing'], ['computer-vision', 'computer-vision.html', 'Computer Vision'], ['capstone', 'capstone.html', 'Senior Capstone Project']]
         .filter(([category]) => !publishedTrackSet || publishedTrackSet.has(category))
         .map(([, href, label]) => `<a href="${href}">${label}</a>`)
         .join('\n                    ');

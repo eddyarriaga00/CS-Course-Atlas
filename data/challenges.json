@@ -31061,5 +31061,673 @@
     ]
    ]
   }
+ ],
+ "gai-decisions": [
+  {
+   "id": "gai-guard-fsm",
+   "lang": "js",
+   "title": {
+    "en": "Guard state transition",
+    "es": "Transición de estado de un guardia"
+   },
+   "prompt": {
+    "en": "Write `nextState(state, s)` for a guard with states `\"patrol\"`, `\"investigate\"`, `\"chase\"`, `\"return\"` and `\"flee\"`. `s` has `sees`, `heard` (booleans), `lostFor`, `searched` (seconds), `atPost` (boolean) and `health`. Rules, in priority order: health below 30 sends any state except flee to `\"flee\"`; flee never leaves on its own; from patrol, investigate or return, seeing the player gives `\"chase\"`; patrol plus a noise gives `\"investigate\"`; chase with `lostFor >= 2` gives `\"investigate\"`; investigate with `searched >= 3` gives `\"return\"`; return with `atPost` gives `\"patrol\"`. Otherwise keep the state.",
+    "es": "Escribe `nextState(state, s)` para un guardia con los estados `\"patrol\"`, `\"investigate\"`, `\"chase\"`, `\"return\"` y `\"flee\"`. `s` tiene `sees`, `heard` (booleanos), `lostFor`, `searched` (segundos), `atPost` (booleano) y `health`. Reglas, en orden de prioridad: salud por debajo de 30 manda cualquier estado salvo flee a `\"flee\"`; flee nunca sale por sí solo; desde patrol, investigate o return, ver al jugador da `\"chase\"`; patrol más un ruido da `\"investigate\"`; chase con `lostFor >= 2` da `\"investigate\"`; investigate con `searched >= 3` da `\"return\"`; return con `atPost` da `\"patrol\"`. En otro caso conserva el estado."
+   },
+   "starter": "function nextState(state, s) {\n  if (s.sees) return \"chase\";\n  if (s.heard) return \"investigate\";\n  return state;\n}\n",
+   "solution": "function nextState(state, s) {\n  if (state === \"flee\") return \"flee\";\n  if (s.health < 30) return \"flee\";\n  if (state !== \"chase\" && s.sees) return \"chase\";\n  if (state === \"patrol\" && s.heard) return \"investigate\";\n  if (state === \"chase\" && s.lostFor >= 2) return \"investigate\";\n  if (state === \"investigate\" && s.searched >= 3) return \"return\";\n  if (state === \"return\" && s.atPost) return \"patrol\";\n  return state;\n}\n",
+   "hint": {
+    "en": "Handle flee first, then the global health rule, then the per-state rules. Remember that chase only leaves after `lostFor >= 2`, even if `sees` is false for a moment.",
+    "es": "Resuelve flee primero, luego la regla global de salud y después las reglas de cada estado. Recuerda que chase solo sale con `lostFor >= 2`, aunque `sees` sea falso por un momento."
+   },
+   "tests": [
+    [
+     "nextState(\"patrol\", {sees:false, heard:true, lostFor:0, searched:0, atPost:false, health:100})",
+     "\"investigate\""
+    ],
+    [
+     "nextState(\"investigate\", {sees:true, heard:false, lostFor:0, searched:1, atPost:false, health:100})",
+     "\"chase\""
+    ],
+    [
+     "nextState(\"chase\", {sees:false, heard:true, lostFor:1, searched:0, atPost:false, health:100})",
+     "\"chase\""
+    ],
+    [
+     "nextState(\"chase\", {sees:false, heard:false, lostFor:2, searched:0, atPost:false, health:100})",
+     "\"investigate\""
+    ],
+    [
+     "nextState(\"investigate\", {sees:false, heard:false, lostFor:3, searched:3, atPost:false, health:80})",
+     "\"return\""
+    ],
+    [
+     "nextState(\"return\", {sees:false, heard:false, lostFor:0, searched:0, atPost:true, health:80})",
+     "\"patrol\""
+    ],
+    [
+     "nextState(\"chase\", {sees:true, heard:false, lostFor:0, searched:0, atPost:false, health:20})",
+     "\"flee\""
+    ],
+    [
+     "nextState(\"flee\", {sees:true, heard:true, lostFor:0, searched:0, atPost:true, health:90})",
+     "\"flee\""
+    ]
+   ]
+  },
+  {
+   "id": "gai-bt-tick",
+   "lang": "js",
+   "title": {
+    "en": "Tick a behaviour tree",
+    "es": "Recorrer un árbol de comportamiento"
+   },
+   "prompt": {
+    "en": "Write `tick(node, bb)` that returns `\"SUCCESS\"`, `\"FAILURE\"` or `\"RUNNING\"`. Node types: `{type: \"selector\", children}` returns the first child result that is not FAILURE (FAILURE if all fail); `{type: \"sequence\", children}` returns the first child result that is not SUCCESS (SUCCESS if all succeed); `{type: \"condition\", key}` is SUCCESS when `bb[key]` is truthy, else FAILURE; `{type: \"action\", result}` returns `result`; `{type: \"inverter\", child}` swaps SUCCESS and FAILURE and leaves RUNNING alone. Stop at the first deciding child.",
+    "es": "Escribe `tick(node, bb)` que devuelva `\"SUCCESS\"`, `\"FAILURE\"` o `\"RUNNING\"`. Tipos de nodo: `{type: \"selector\", children}` devuelve el primer resultado de un hijo que no sea FAILURE (FAILURE si todos fallan); `{type: \"sequence\", children}` devuelve el primer resultado que no sea SUCCESS (SUCCESS si todos tienen éxito); `{type: \"condition\", key}` es SUCCESS cuando `bb[key]` es verdadero y FAILURE si no; `{type: \"action\", result}` devuelve `result`; `{type: \"inverter\", child}` intercambia SUCCESS y FAILURE y deja RUNNING igual. Detente en el primer hijo que decide."
+   },
+   "starter": "function tick(node, bb) {\n  if (node.type === \"action\") return node.result;\n  if (node.type === \"condition\") return bb[node.key] ? \"SUCCESS\" : \"FAILURE\";\n  return \"SUCCESS\";\n}\n",
+   "solution": "function tick(node, bb) {\n  switch (node.type) {\n    case \"selector\":\n      for (const c of node.children) { const r = tick(c, bb); if (r !== \"FAILURE\") return r; }\n      return \"FAILURE\";\n    case \"sequence\":\n      for (const c of node.children) { const r = tick(c, bb); if (r !== \"SUCCESS\") return r; }\n      return \"SUCCESS\";\n    case \"condition\":\n      return bb[node.key] ? \"SUCCESS\" : \"FAILURE\";\n    case \"action\":\n      return node.result;\n    case \"inverter\": {\n      const r = tick(node.child, bb);\n      return r === \"SUCCESS\" ? \"FAILURE\" : r === \"FAILURE\" ? \"SUCCESS\" : r;\n    }\n  }\n}\n",
+   "hint": {
+    "en": "Recurse on the children. A selector loops until a child is not FAILURE and returns that result; a sequence loops until a child is not SUCCESS. Only after the loop finishes do you return FAILURE (selector) or SUCCESS (sequence).",
+    "es": "Usa recursión sobre los hijos. Un selector recorre hasta que un hijo no sea FAILURE y devuelve ese resultado; una secuencia recorre hasta que un hijo no sea SUCCESS. Solo cuando termina el ciclo devuelves FAILURE (selector) o SUCCESS (secuencia)."
+   },
+   "tests": [
+    [
+     "tick({type:\"selector\", children:[{type:\"action\", result:\"FAILURE\"}, {type:\"action\", result:\"RUNNING\"}, {type:\"action\", result:\"SUCCESS\"}]}, {})",
+     "\"RUNNING\""
+    ],
+    [
+     "tick({type:\"sequence\", children:[{type:\"condition\", key:\"hungry\"}, {type:\"action\", result:\"RUNNING\"}]}, {hungry:true})",
+     "\"RUNNING\""
+    ],
+    [
+     "tick({type:\"sequence\", children:[{type:\"condition\", key:\"hungry\"}, {type:\"action\", result:\"RUNNING\"}]}, {hungry:false})",
+     "\"FAILURE\""
+    ],
+    [
+     "tick({type:\"selector\", children:[{type:\"sequence\", children:[{type:\"condition\", key:\"wolf\"}, {type:\"action\", result:\"RUNNING\"}]}, {type:\"action\", result:\"SUCCESS\"}]}, {wolf:false})",
+     "\"SUCCESS\""
+    ],
+    [
+     "tick({type:\"inverter\", child:{type:\"condition\", key:\"wolf\"}}, {wolf:true})",
+     "\"FAILURE\""
+    ],
+    [
+     "tick({type:\"inverter\", child:{type:\"action\", result:\"RUNNING\"}}, {})",
+     "\"RUNNING\""
+    ],
+    [
+     "tick({type:\"selector\", children:[]}, {})",
+     "\"FAILURE\""
+    ]
+   ]
+  },
+  {
+   "id": "gai-utility-score",
+   "lang": "js",
+   "title": {
+    "en": "Utility score with response curves",
+    "es": "Puntuación de utilidad con curvas de respuesta"
+   },
+   "prompt": {
+    "en": "Write `score(considerations)` where each consideration is `{value, curve}`. Clamp `value` to [0, 1], map it through its curve and multiply all the results (an empty list scores 1). Curves: `\"linear\"` x, `\"quadratic\"` x squared, `\"inverse\"` 1 - x, `\"logistic\"` 1 / (1 + e^(-10 (x - 0.5))).",
+    "es": "Escribe `score(considerations)` donde cada consideración es `{value, curve}`. Limita `value` a [0, 1], pásalo por su curva y multiplica todos los resultados (una lista vacía puntúa 1). Curvas: `\"linear\"` x, `\"quadratic\"` x al cuadrado, `\"inverse\"` 1 - x, `\"logistic\"` 1 / (1 + e^(-10 (x - 0.5)))."
+   },
+   "starter": "function score(considerations) {\n  let s = 0;\n  for (const c of considerations) s += c.value;\n  return s;\n}\n",
+   "solution": "function score(considerations) {\n  const curves = {\n    linear: (x) => x,\n    quadratic: (x) => x * x,\n    inverse: (x) => 1 - x,\n    logistic: (x) => 1 / (1 + Math.exp(-10 * (x - 0.5)))\n  };\n  let s = 1;\n  for (const c of considerations) {\n    const x = Math.max(0, Math.min(1, c.value));\n    s *= curves[c.curve](x);\n  }\n  return s;\n}\n",
+   "hint": {
+    "en": "Start from 1, not 0, because you multiply. Clamp first with `Math.max(0, Math.min(1, value))`, then look the curve up in an object of small functions.",
+    "es": "Empieza en 1, no en 0, porque multiplicas. Primero limita con `Math.max(0, Math.min(1, value))` y luego busca la curva en un objeto de funciones pequeñas."
+   },
+   "tests": [
+    [
+     "+score([{value:0.5, curve:\"linear\"}]).toFixed(3)",
+     "0.5"
+    ],
+    [
+     "+score([{value:0.5, curve:\"quadratic\"}, {value:0.2, curve:\"inverse\"}]).toFixed(3)",
+     "0.2"
+    ],
+    [
+     "+score([{value:0.7, curve:\"logistic\"}]).toFixed(3)",
+     "0.881"
+    ],
+    [
+     "+score([{value:1.4, curve:\"linear\"}, {value:-0.3, curve:\"inverse\"}]).toFixed(3)",
+     "1"
+    ],
+    [
+     "+score([{value:0.9, curve:\"linear\"}, {value:1, curve:\"inverse\"}]).toFixed(3)",
+     "0"
+    ],
+    [
+     "score([])",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "gai-goap-apply",
+   "lang": "js",
+   "title": {
+    "en": "Check and apply a plan",
+    "es": "Comprobar y aplicar un plan"
+   },
+   "prompt": {
+    "en": "Write `applyPlan(facts, plan, actions)`. `facts` is an array of fact names that are true, `plan` an array of action names, and `actions` maps each name to `{pre: [...], eff: [...]}`. Apply the actions in order: if any precondition of an action is not true at that moment, return `null`; otherwise add its effects. Return the final facts sorted alphabetically, without duplicates.",
+    "es": "Escribe `applyPlan(facts, plan, actions)`. `facts` es un arreglo con los nombres de los hechos verdaderos, `plan` un arreglo de nombres de acciones y `actions` asocia cada nombre con `{pre: [...], eff: [...]}`. Aplica las acciones en orden: si alguna precondición de una acción no es verdadera en ese momento, devuelve `null`; si no, agrega sus efectos. Devuelve los hechos finales ordenados alfabéticamente y sin duplicados."
+   },
+   "starter": "function applyPlan(facts, plan, actions) {\n  const out = facts.slice();\n  for (const name of plan) out.push(...actions[name].eff);\n  return out;\n}\n",
+   "solution": "function applyPlan(facts, plan, actions) {\n  const state = new Set(facts);\n  for (const name of plan) {\n    const a = actions[name];\n    if (!a.pre.every((f) => state.has(f))) return null;\n    for (const f of a.eff) state.add(f);\n  }\n  return [...state].sort();\n}\n",
+   "hint": {
+    "en": "Keep the facts in a `Set`. For each action check `a.pre.every((f) => state.has(f))` before adding its effects, and finish with `[...state].sort()`.",
+    "es": "Guarda los hechos en un `Set`. Para cada acción comprueba `a.pre.every((f) => state.has(f))` antes de agregar sus efectos, y termina con `[...state].sort()`."
+   },
+   "tests": [
+    [
+     "applyPlan([], [\"PickUpBow\",\"GrabArrows\",\"LoadBow\"], {PickUpBow:{pre:[],eff:[\"hasBow\"]}, GrabArrows:{pre:[],eff:[\"hasArrows\"]}, LoadBow:{pre:[\"hasBow\",\"hasArrows\"],eff:[\"bowLoaded\"]}})",
+     "[\"bowLoaded\",\"hasArrows\",\"hasBow\"]"
+    ],
+    [
+     "applyPlan([], [\"LoadBow\"], {LoadBow:{pre:[\"hasBow\",\"hasArrows\"],eff:[\"bowLoaded\"]}})",
+     "null"
+    ],
+    [
+     "applyPlan([\"inCover\"], [\"Peek\",\"Peek\"], {Peek:{pre:[\"inCover\"],eff:[\"targetVisible\"]}})",
+     "[\"inCover\",\"targetVisible\"]"
+    ],
+    [
+     "applyPlan([\"b\",\"a\"], [], {})",
+     "[\"a\",\"b\"]"
+    ],
+    [
+     "applyPlan([], [\"DrawKnife\",\"Stab\"], {DrawKnife:{pre:[],eff:[\"hasKnife\"]}, Stab:{pre:[\"hasKnife\",\"nearTarget\"],eff:[\"targetDown\"]}})",
+     "null"
+    ]
+   ]
+  }
+ ],
+ "gai-movement": [
+  {
+   "id": "gai-seek",
+   "lang": "js",
+   "title": {
+    "en": "Seek steering vector",
+    "es": "Vector de dirección para buscar"
+   },
+   "prompt": {
+    "en": "Write `seek(pos, vel, target, maxSpeed)` that returns the steering vector `{x, y}`: the desired velocity (pointing from `pos` to `target` with length `maxSpeed`) minus the current velocity `vel`. If `pos` equals `target`, the desired velocity is `{x: 0, y: 0}`.",
+    "es": "Escribe `seek(pos, vel, target, maxSpeed)` que devuelva el vector de dirección `{x, y}`: la velocidad deseada (que apunta de `pos` a `target` con longitud `maxSpeed`) menos la velocidad actual `vel`. Si `pos` es igual a `target`, la velocidad deseada es `{x: 0, y: 0}`."
+   },
+   "starter": "function seek(pos, vel, target, maxSpeed) {\n  return { x: target.x - pos.x, y: target.y - pos.y };\n}\n",
+   "solution": "function seek(pos, vel, target, maxSpeed) {\n  const dx = target.x - pos.x, dy = target.y - pos.y;\n  const d = Math.hypot(dx, dy);\n  const desired = d ? { x: dx / d * maxSpeed, y: dy / d * maxSpeed } : { x: 0, y: 0 };\n  return { x: desired.x - vel.x, y: desired.y - vel.y };\n}\n",
+   "hint": {
+    "en": "Normalise `target - pos` (divide by its length, guarding against 0), multiply by `maxSpeed`, then subtract `vel` component by component.",
+    "es": "Normaliza `target - pos` (divide por su longitud, cuidando el caso 0), multiplica por `maxSpeed` y después resta `vel` componente a componente."
+   },
+   "tests": [
+    [
+     "(r => [r.x, r.y])(seek({x:0,y:0}, {x:0,y:-40}, {x:100,y:0}, 80))",
+     "[80,40]"
+    ],
+    [
+     "(r => [r.x, r.y])(seek({x:10,y:10}, {x:0,y:0}, {x:10,y:40}, 50))",
+     "[0,50]"
+    ],
+    [
+     "(r => [+r.x.toFixed(2), +r.y.toFixed(2)])(seek({x:0,y:0}, {x:10,y:0}, {x:30,y:40}, 25))",
+     "[5,20]"
+    ],
+    [
+     "(r => [r.x, r.y])(seek({x:5,y:5}, {x:3,y:4}, {x:5,y:5}, 60))",
+     "[-3,-4]"
+    ]
+   ]
+  },
+  {
+   "id": "gai-arrive-speed",
+   "lang": "js",
+   "title": {
+    "en": "Arrive speed",
+    "es": "Rapidez al llegar"
+   },
+   "prompt": {
+    "en": "Write `arriveSpeed(distance, maxSpeed, slowRadius)` that returns the desired speed of the arrive behaviour: `maxSpeed` when `distance` is at least `slowRadius`, and `maxSpeed * distance / slowRadius` inside it (0 at the target).",
+    "es": "Escribe `arriveSpeed(distance, maxSpeed, slowRadius)` que devuelva la rapidez deseada del comportamiento llegar: `maxSpeed` cuando `distance` es al menos `slowRadius`, y `maxSpeed * distance / slowRadius` dentro de él (0 en el objetivo)."
+   },
+   "starter": "function arriveSpeed(distance, maxSpeed, slowRadius) {\n  return maxSpeed;\n}\n",
+   "solution": "function arriveSpeed(distance, maxSpeed, slowRadius) {\n  if (distance >= slowRadius) return maxSpeed;\n  return maxSpeed * distance / slowRadius;\n}\n",
+   "hint": {
+    "en": "One comparison: outside the radius return the top speed, inside scale it by `distance / slowRadius`.",
+    "es": "Una sola comparación: fuera del radio devuelve la rapidez máxima, dentro escálala por `distance / slowRadius`."
+   },
+   "tests": [
+    [
+     "arriveSpeed(35, 80, 70)",
+     "40"
+    ],
+    [
+     "arriveSpeed(120, 80, 70)",
+     "80"
+    ],
+    [
+     "arriveSpeed(70, 80, 70)",
+     "80"
+    ],
+    [
+     "arriveSpeed(0, 80, 70)",
+     "0"
+    ],
+    [
+     "+arriveSpeed(10, 55, 30).toFixed(3)",
+     "18.333"
+    ]
+   ]
+  },
+  {
+   "id": "gai-pursuit-target",
+   "lang": "js",
+   "title": {
+    "en": "Where to aim when pursuing",
+    "es": "A dónde apuntar al perseguir"
+   },
+   "prompt": {
+    "en": "Write `predictTarget(pursuerPos, pursuerSpeed, targetPos, targetVel, maxT)` for the pursuit behaviour. The look-ahead time is `T = distance / pursuerSpeed` (distance between the two positions), capped at `maxT`. Return the predicted point `targetPos + targetVel * T` as `{x, y}`.",
+    "es": "Escribe `predictTarget(pursuerPos, pursuerSpeed, targetPos, targetVel, maxT)` para el comportamiento perseguir. El tiempo de anticipación es `T = distancia / pursuerSpeed` (distancia entre las dos posiciones), con tope `maxT`. Devuelve el punto predicho `targetPos + targetVel * T` como `{x, y}`."
+   },
+   "starter": "function predictTarget(pursuerPos, pursuerSpeed, targetPos, targetVel, maxT) {\n  return { x: targetPos.x, y: targetPos.y };\n}\n",
+   "solution": "function predictTarget(pursuerPos, pursuerSpeed, targetPos, targetVel, maxT) {\n  const d = Math.hypot(targetPos.x - pursuerPos.x, targetPos.y - pursuerPos.y);\n  const T = Math.min(maxT, d / pursuerSpeed);\n  return { x: targetPos.x + targetVel.x * T, y: targetPos.y + targetVel.y * T };\n}\n",
+   "hint": {
+    "en": "Use `Math.hypot` for the distance, `Math.min(maxT, d / pursuerSpeed)` for T, then move the target position along its velocity for T seconds.",
+    "es": "Usa `Math.hypot` para la distancia, `Math.min(maxT, d / pursuerSpeed)` para T, y después mueve la posición del objetivo según su velocidad durante T segundos."
+   },
+   "tests": [
+    [
+     "(r => [r.x, r.y])(predictTarget({x:0,y:0}, 50, {x:30,y:40}, {x:10,y:0}, 5))",
+     "[40,40]"
+    ],
+    [
+     "(r => [r.x, r.y])(predictTarget({x:20,y:40}, 85, {x:110,y:150}, {x:60,y:0}, 1))",
+     "[170,150]"
+    ],
+    [
+     "(r => [r.x, r.y])(predictTarget({x:0,y:0}, 10, {x:0,y:30}, {x:0,y:-4}, 2))",
+     "[0,22]"
+    ],
+    [
+     "(r => [r.x, r.y])(predictTarget({x:5,y:5}, 20, {x:5,y:5}, {x:7,y:7}, 1))",
+     "[5,5]"
+    ]
+   ]
+  },
+  {
+   "id": "gai-separation",
+   "lang": "js",
+   "title": {
+    "en": "Separation force",
+    "es": "Fuerza de separación"
+   },
+   "prompt": {
+    "en": "Write `separation(pos, neighbours, radius)` for flocking. For every neighbour strictly closer than `radius` (and not at distance 0), add a vector pointing from the neighbour to `pos`, of length `(radius - d) / radius`. Return the sum as `{x, y}` (`{x: 0, y: 0}` if none are close).",
+    "es": "Escribe `separation(pos, neighbours, radius)` para una bandada. Por cada vecino estrictamente más cerca que `radius` (y no a distancia 0), suma un vector que apunte del vecino hacia `pos`, de longitud `(radius - d) / radius`. Devuelve la suma como `{x, y}` (`{x: 0, y: 0}` si ninguno está cerca)."
+   },
+   "starter": "function separation(pos, neighbours, radius) {\n  let x = 0, y = 0;\n  for (const n of neighbours) { x += n.x - pos.x; y += n.y - pos.y; }\n  return { x, y };\n}\n",
+   "solution": "function separation(pos, neighbours, radius) {\n  let x = 0, y = 0;\n  for (const n of neighbours) {\n    const dx = pos.x - n.x, dy = pos.y - n.y, d = Math.hypot(dx, dy);\n    if (d > 0 && d < radius) {\n      const k = (radius - d) / radius / d;\n      x += dx * k; y += dy * k;\n    }\n  }\n  return { x, y };\n}\n",
+   "hint": {
+    "en": "The direction is `pos - neighbour` divided by its length `d`; scale it by `(radius - d) / radius`. Skip neighbours at `d === 0` or `d >= radius`.",
+    "es": "La dirección es `pos - vecino` dividida por su longitud `d`; escálala por `(radius - d) / radius`. Omite los vecinos con `d === 0` o `d >= radius`."
+   },
+   "tests": [
+    [
+     "(r => [r.x, r.y])(separation({x:0,y:0}, [{x:7,y:0}], 14))",
+     "[-0.5,0]"
+    ],
+    [
+     "(r => [r.x, r.y])(separation({x:0,y:0}, [{x:7,y:0}, {x:-7,y:0}], 14))",
+     "[0,0]"
+    ],
+    [
+     "(r => [+r.x.toFixed(3), +r.y.toFixed(3)])(separation({x:10,y:10}, [{x:10,y:20}, {x:13,y:14}, {x:40,y:40}], 14))",
+     "[-0.386,-0.8]"
+    ],
+    [
+     "(r => [r.x, r.y])(separation({x:0,y:0}, [{x:0,y:0}, {x:20,y:0}], 14))",
+     "[0,0]"
+    ]
+   ]
+  }
+ ],
+ "gai-pathfinding": [
+  {
+   "id": "gai-grid-path-cost",
+   "lang": "js",
+   "title": {
+    "en": "Cheapest path on a small grid",
+    "es": "Camino más barato en una cuadrícula pequeña"
+   },
+   "prompt": {
+    "en": "Write `pathCost(rows, start, goal)`. `rows` is an array of equal-length strings: `\"#\"` is a wall, `\".\"` costs 1 to enter and `\"~\"` (mud) costs 3 to enter. Moves are 4-way (up, down, left, right). `start` and `goal` are `[col, row]`. Return the cost of the cheapest path (the start cell costs nothing), or -1 if the goal cannot be reached.",
+    "es": "Escribe `pathCost(rows, start, goal)`. `rows` es un arreglo de cadenas del mismo largo: `\"#\"` es una pared, `\".\"` cuesta 1 al entrar y `\"~\"` (barro) cuesta 3 al entrar. Los movimientos son en 4 direcciones (arriba, abajo, izquierda, derecha). `start` y `goal` son `[col, row]`. Devuelve el costo del camino más barato (la celda de inicio no cuesta nada), o -1 si no se puede llegar al objetivo."
+   },
+   "starter": "function pathCost(rows, start, goal) {\n  // Breadth-first search counts moves but ignores mud.\n  const key = (c, r) => c + \",\" + r;\n  const dist = new Map([[key(...start), 0]]), queue = [start];\n  while (queue.length) {\n    const [c, r] = queue.shift();\n    for (const [dc, dr] of [[1,0],[-1,0],[0,1],[0,-1]]) {\n      const nc = c + dc, nr = r + dr;\n      if (!rows[nr] || !rows[nr][nc] || rows[nr][nc] === \"#\" || dist.has(key(nc, nr))) continue;\n      dist.set(key(nc, nr), dist.get(key(c, r)) + 1);\n      queue.push([nc, nr]);\n    }\n  }\n  return dist.has(key(...goal)) ? dist.get(key(...goal)) : -1;\n}\n",
+   "solution": "function pathCost(rows, start, goal) {\n  const cost = { \".\": 1, \"~\": 3 };\n  const key = (c, r) => c + \",\" + r;\n  const dist = new Map([[key(...start), 0]]);\n  const open = [[0, start[0], start[1]]];\n  const done = new Set();\n  while (open.length) {\n    open.sort((a, b) => a[0] - b[0]);\n    const [d, c, r] = open.shift();\n    const k = key(c, r);\n    if (done.has(k)) continue;\n    done.add(k);\n    if (c === goal[0] && r === goal[1]) return d;\n    for (const [dc, dr] of [[1,0],[-1,0],[0,1],[0,-1]]) {\n      const nc = c + dc, nr = r + dr;\n      const ch = rows[nr] && rows[nr][nc];\n      if (!ch || ch === \"#\") continue;\n      const nd = d + cost[ch];\n      if (!dist.has(key(nc, nr)) || nd < dist.get(key(nc, nr))) { dist.set(key(nc, nr), nd); open.push([nd, nc, nr]); }\n    }\n  }\n  return -1;\n}\n",
+   "hint": {
+    "en": "Replace the queue with Dijkstra: keep `[cost, col, row]` entries, always take the cheapest one (sorting a small array is fine), and add the cost of the cell you enter, 1 or 3. Return as soon as you take the goal off the list.",
+    "es": "Reemplaza la cola por Dijkstra: guarda entradas `[costo, col, fila]`, toma siempre la más barata (ordenar un arreglo pequeño está bien) y suma el costo de la celda a la que entras, 1 o 3. Devuelve en cuanto saques el objetivo de la lista."
+   },
+   "tests": [
+    [
+     "pathCost([\"....\", \"....\", \"....\"], [0,0], [3,2])",
+     "5"
+    ],
+    [
+     "pathCost([\".~~.\", \".#..\", \"....\"], [0,0], [3,0])",
+     "7"
+    ],
+    [
+     "pathCost([\"..~..\", \".#~#.\", \".....\"], [0,0], [4,0])",
+     "6"
+    ],
+    [
+     "pathCost([\".#.\", \".#.\", \".#.\"], [0,0], [2,2])",
+     "-1"
+    ],
+    [
+     "pathCost([\"~~~\", \"~.~\", \"~~~\"], [1,1], [1,1])",
+     "0"
+    ],
+    [
+     "pathCost([\".~.\", \"...\", \"...\"], [0,0], [2,0])",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": "gai-admissible",
+   "lang": "js",
+   "title": {
+    "en": "Is the heuristic admissible?",
+    "es": "¿Es admisible la heurística?"
+   },
+   "prompt": {
+    "en": "Write `admissible(name, goal, cells)`. `name` is `\"manhattan\"`, `\"euclidean\"` or `\"octile\"` (dx + dy + (sqrt(2) - 2) * min(dx, dy)). `goal` is `{x, y}` and `cells` is a list of `{x, y, cost}` where `cost` is the true cost from that cell to the goal. Return `true` if the heuristic never exceeds the true cost at any of the cells (allow 1e-9 for rounding), otherwise `false`.",
+    "es": "Escribe `admissible(name, goal, cells)`. `name` es `\"manhattan\"`, `\"euclidean\"` u `\"octile\"` (dx + dy + (raíz(2) - 2) * min(dx, dy)). `goal` es `{x, y}` y `cells` es una lista de `{x, y, cost}` donde `cost` es el costo real desde esa celda hasta el objetivo. Devuelve `true` si la heurística nunca supera el costo real en ninguna celda (permite 1e-9 de redondeo), y `false` si no."
+   },
+   "starter": "function admissible(name, goal, cells) {\n  return true;\n}\n",
+   "solution": "function admissible(name, goal, cells) {\n  const h = (c) => {\n    const dx = Math.abs(c.x - goal.x), dy = Math.abs(c.y - goal.y);\n    if (name === \"manhattan\") return dx + dy;\n    if (name === \"euclidean\") return Math.hypot(dx, dy);\n    return dx + dy + (Math.SQRT2 - 2) * Math.min(dx, dy);\n  };\n  return cells.every((c) => h(c) <= c.cost + 1e-9);\n}\n",
+   "hint": {
+    "en": "Compute `dx` and `dy` as absolute differences, implement the three formulas, and use `cells.every(...)` to check `h(cell) <= cell.cost + 1e-9`.",
+    "es": "Calcula `dx` y `dy` como diferencias absolutas, implementa las tres fórmulas y usa `cells.every(...)` para comprobar `h(celda) <= celda.cost + 1e-9`."
+   },
+   "tests": [
+    [
+     "admissible(\"manhattan\", {x:0,y:0}, [{x:5,y:2,cost:7}, {x:1,y:1,cost:2}])",
+     "true"
+    ],
+    [
+     "admissible(\"manhattan\", {x:0,y:0}, [{x:5,y:2,cost:5.83}])",
+     "false"
+    ],
+    [
+     "admissible(\"octile\", {x:0,y:0}, [{x:5,y:2,cost:5.83}, {x:3,y:3,cost:4.25}])",
+     "true"
+    ],
+    [
+     "admissible(\"octile\", {x:2,y:2}, [{x:2,y:9,cost:6.5}])",
+     "false"
+    ],
+    [
+     "admissible(\"euclidean\", {x:0,y:0}, [{x:3,y:4,cost:5}, {x:6,y:8,cost:10.5}])",
+     "true"
+    ],
+    [
+     "admissible(\"euclidean\", {x:0,y:0}, [{x:3,y:4,cost:4.9}])",
+     "false"
+    ]
+   ]
+  },
+  {
+   "id": "gai-flow-direction",
+   "lang": "js",
+   "title": {
+    "en": "Read a flow field",
+    "es": "Leer un campo de flujo"
+   },
+   "prompt": {
+    "en": "Write `flowDirection(field, col, row)`. `field[row][col]` is the integration cost to the goal (`Infinity` for walls). Look at the 8 neighbours in this order: `[1,0], [-1,0], [0,1], [0,-1], [1,1], [1,-1], [-1,1], [-1,-1]` (as `[dCol, dRow]`), skipping ones outside the field. Return the `[dCol, dRow]` of the neighbour with the lowest cost (the first one wins ties), or `null` if no neighbour is cheaper than the cell itself.",
+    "es": "Escribe `flowDirection(field, col, row)`. `field[row][col]` es el costo de integración hasta el objetivo (`Infinity` en las paredes). Revisa los 8 vecinos en este orden: `[1,0], [-1,0], [0,1], [0,-1], [1,1], [1,-1], [-1,1], [-1,-1]` (como `[dCol, dRow]`), omitiendo los que quedan fuera del campo. Devuelve el `[dCol, dRow]` del vecino con el menor costo (en caso de empate gana el primero), o `null` si ningún vecino es más barato que la propia celda."
+   },
+   "starter": "function flowDirection(field, col, row) {\n  return [1, 0];\n}\n",
+   "solution": "function flowDirection(field, col, row) {\n  const dirs = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];\n  let best = null, bestCost = field[row][col];\n  for (const [dc, dr] of dirs) {\n    const r = row + dr, c = col + dc;\n    if (r < 0 || r >= field.length || c < 0 || c >= field[r].length) continue;\n    if (field[r][c] < bestCost) { bestCost = field[r][c]; best = [dc, dr]; }\n  }\n  return best;\n}\n",
+   "hint": {
+    "en": "Start with `bestCost` equal to the cell's own cost and `best = null`. Only replace them when a neighbour is strictly cheaper, which also gives the first neighbour the win on ties.",
+    "es": "Empieza con `bestCost` igual al costo de la propia celda y `best = null`. Solo reemplázalos cuando un vecino sea estrictamente más barato, lo que además le da el empate al primer vecino."
+   },
+   "tests": [
+    [
+     "flowDirection([[2,1,2],[1,0,1],[2,1,2]], 0, 0)",
+     "[1,1]"
+    ],
+    [
+     "flowDirection([[3,2,1],[3,2,1],[3,2,0]], 0, 0)",
+     "[1,0]"
+    ],
+    [
+     "flowDirection([[2,1,2],[1,0,1],[2,1,2]], 1, 1)",
+     "null"
+    ],
+    [
+     "flowDirection([[5,Infinity,1],[4,3,2]], 0, 0)",
+     "[1,1]"
+    ],
+    [
+     "flowDirection([[0,1],[1,1.41]], 1, 1)",
+     "[-1,-1]"
+    ]
+   ]
+  },
+  {
+   "id": "gai-smooth-path",
+   "lang": "js",
+   "title": {
+    "en": "Greedy path smoothing",
+    "es": "Suavizado voraz de un camino"
+   },
+   "prompt": {
+    "en": "Write `smooth(path, visible)`. `path` is a list of points and `visible(a, b)` tells whether there is a clear line between two points. Starting from the first point, repeatedly jump to the farthest later point that is visible from the current one (the next point is always reachable) and keep it. Return the kept points, first and last included.",
+    "es": "Escribe `smooth(path, visible)`. `path` es una lista de puntos y `visible(a, b)` indica si hay una línea despejada entre dos puntos. Empezando por el primer punto, salta una y otra vez al punto posterior más lejano que sea visible desde el actual (el punto siguiente siempre se puede alcanzar) y consérvalo. Devuelve los puntos conservados, incluidos el primero y el último."
+   },
+   "starter": "function smooth(path, visible) {\n  return [path[0], path[path.length - 1]];\n}\n",
+   "solution": "function smooth(path, visible) {\n  if (path.length <= 2) return path.slice();\n  const out = [path[0]];\n  let i = 0;\n  while (i < path.length - 1) {\n    let j = path.length - 1;\n    while (j > i + 1 && !visible(path[i], path[j])) j--;\n    out.push(path[j]);\n    i = j;\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "From index `i`, start `j` at the last index and move it down while `visible(path[i], path[j])` is false, but never below `i + 1`. Push `path[j]`, set `i = j` and repeat until `i` is the last index.",
+    "es": "Desde el índice `i`, empieza `j` en el último índice y bájalo mientras `visible(path[i], path[j])` sea falso, pero nunca por debajo de `i + 1`. Agrega `path[j]`, asigna `i = j` y repite hasta que `i` sea el último índice."
+   },
+   "tests": [
+    [
+     "smooth([[0,0],[1,0],[2,0],[3,0]], () => true)",
+     "[[0,0],[3,0]]"
+    ],
+    [
+     "smooth([[0,0],[1,0],[2,0],[3,0]], () => false)",
+     "[[0,0],[1,0],[2,0],[3,0]]"
+    ],
+    [
+     "smooth([[0,0],[1,0],[2,1],[3,2],[4,2]], (a, b) => !(a[0] < 2 && b[0] > 2))",
+     "[[0,0],[2,1],[4,2]]"
+    ],
+    [
+     "smooth([[5,5]], () => true)",
+     "[[5,5]]"
+    ],
+    [
+     "smooth([[0,0],[0,1],[0,2],[1,2],[2,2]], (a, b) => a[0] === b[0] || a[1] === b[1])",
+     "[[0,0],[0,2],[2,2]]"
+    ]
+   ]
+  }
+ ],
+ "gai-advanced": [
+  {
+   "id": "gai-vision-cone",
+   "lang": "js",
+   "title": {
+    "en": "Inside the vision cone?",
+    "es": "¿Dentro del cono de visión?"
+   },
+   "prompt": {
+    "en": "Write `inCone(guard, facingDeg, fovDeg, range, target)`. `guard` and `target` are `{x, y}` (canvas coordinates), `facingDeg` is the direction the guard faces in degrees (0 = +x, 90 = +y) and `fovDeg` the full cone angle. Return `true` when the target is within `range` and the angle between the facing direction and the direction to the target is at most `fovDeg / 2`. A target at the guard's own position counts as seen.",
+    "es": "Escribe `inCone(guard, facingDeg, fovDeg, range, target)`. `guard` y `target` son `{x, y}` (coordenadas del canvas), `facingDeg` es la dirección en la que mira el guardia en grados (0 = +x, 90 = +y) y `fovDeg` el ángulo completo del cono. Devuelve `true` cuando el objetivo está dentro de `range` y el ángulo entre la dirección en que mira y la dirección hacia el objetivo es como máximo `fovDeg / 2`. Un objetivo en la misma posición del guardia cuenta como visto."
+   },
+   "starter": "function inCone(guard, facingDeg, fovDeg, range, target) {\n  const d = Math.hypot(target.x - guard.x, target.y - guard.y);\n  return d <= range;\n}\n",
+   "solution": "function inCone(guard, facingDeg, fovDeg, range, target) {\n  const dx = target.x - guard.x, dy = target.y - guard.y, d = Math.hypot(dx, dy);\n  if (d > range) return false;\n  if (d === 0) return true;\n  const angle = Math.atan2(dy, dx) * 180 / Math.PI;\n  const diff = Math.abs(((angle - facingDeg) % 360 + 540) % 360 - 180);\n  return diff <= fovDeg / 2 + 1e-9;\n}\n",
+   "hint": {
+    "en": "Get the target's angle with `Math.atan2(dy, dx)` in degrees, subtract `facingDeg` and wrap the difference into [-180, 180) before taking its absolute value; otherwise a guard facing 350 degrees misses a target at 10 degrees.",
+    "es": "Obtén el ángulo del objetivo con `Math.atan2(dy, dx)` en grados, réstale `facingDeg` y ajusta la diferencia al rango [-180, 180) antes de tomar su valor absoluto; si no, un guardia que mira a 350 grados no ve un objetivo a 10 grados."
+   },
+   "tests": [
+    [
+     "inCone({x:0,y:0}, 0, 60, 110, {x:72.5,y:33.8})",
+     "true"
+    ],
+    [
+     "inCone({x:0,y:0}, 0, 60, 110, {x:60,y:60})",
+     "false"
+    ],
+    [
+     "inCone({x:0,y:0}, 0, 60, 50, {x:72.5,y:33.8})",
+     "false"
+    ],
+    [
+     "inCone({x:10,y:10}, 350, 40, 100, {x:60,y:18})",
+     "true"
+    ],
+    [
+     "inCone({x:0,y:0}, 180, 90, 100, {x:-50,y:-49})",
+     "true"
+    ],
+    [
+     "inCone({x:0,y:0}, 90, 90, 100, {x:0,y:-50})",
+     "false"
+    ]
+   ]
+  },
+  {
+   "id": "gai-minimax",
+   "lang": "js",
+   "title": {
+    "en": "Minimax value of a tree",
+    "es": "Valor minimax de un árbol"
+   },
+   "prompt": {
+    "en": "Write `minimax(node, maximizing)`. A node is either a number (a leaf, its value) or an array of child nodes. When `maximizing` is true the node takes the largest child value, otherwise the smallest, and the turn alternates at each level. Return the value of `node`.",
+    "es": "Escribe `minimax(node, maximizing)`. Un nodo es un número (una hoja, su valor) o un arreglo de nodos hijos. Cuando `maximizing` es verdadero el nodo toma el mayor valor de sus hijos y si no el menor, y el turno se alterna en cada nivel. Devuelve el valor de `node`."
+   },
+   "starter": "function minimax(node, maximizing) {\n  if (typeof node === \"number\") return node;\n  return Math.max(...node.map((c) => minimax(c, maximizing)));\n}\n",
+   "solution": "function minimax(node, maximizing) {\n  if (typeof node === \"number\") return node;\n  const values = node.map((c) => minimax(c, !maximizing));\n  return maximizing ? Math.max(...values) : Math.min(...values);\n}\n",
+   "hint": {
+    "en": "Recurse with `!maximizing` for the children, then take `Math.max` or `Math.min` of their values depending on whose turn it is at this node.",
+    "es": "Usa recursión con `!maximizing` para los hijos y después toma `Math.max` o `Math.min` de sus valores según a quién le toque en este nodo."
+   },
+   "tests": [
+    [
+     "minimax([[3, 5], [2, 9]], true)",
+     "3"
+    ],
+    [
+     "minimax([[3, 5], [2, 9]], false)",
+     "5"
+    ],
+    [
+     "minimax([[[1, 4], [6, 2]], [[7, 0], [3, 8]]], true)",
+     "7"
+    ],
+    [
+     "minimax(7, true)",
+     "7"
+    ],
+    [
+     "minimax([[-1, -3], [-2], [-5, 10]], true)",
+     "-2"
+    ]
+   ]
+  },
+  {
+   "id": "gai-ucb1",
+   "lang": "js",
+   "title": {
+    "en": "UCB1 score",
+    "es": "Puntuación UCB1"
+   },
+   "prompt": {
+    "en": "Write `ucb1(wins, visits, parentVisits, c)` for MCTS selection: `wins / visits + c * sqrt(ln(parentVisits) / visits)`. A child that has never been visited (`visits === 0`) must return `Infinity` so it is tried first.",
+    "es": "Escribe `ucb1(wins, visits, parentVisits, c)` para la selección de MCTS: `wins / visits + c * raíz(ln(parentVisits) / visits)`. Un hijo que nunca se visitó (`visits === 0`) debe devolver `Infinity` para que se pruebe primero."
+   },
+   "starter": "function ucb1(wins, visits, parentVisits, c) {\n  return wins / visits;\n}\n",
+   "solution": "function ucb1(wins, visits, parentVisits, c) {\n  if (visits === 0) return Infinity;\n  return wins / visits + c * Math.sqrt(Math.log(parentVisits) / visits);\n}\n",
+   "hint": {
+    "en": "Handle `visits === 0` first. `Math.log` is the natural logarithm, which is what UCB1 uses.",
+    "es": "Resuelve primero `visits === 0`. `Math.log` es el logaritmo natural, que es el que usa UCB1."
+   },
+   "tests": [
+    [
+     "+ucb1(30, 50, 200, 1.414).toFixed(3)",
+     "1.06"
+    ],
+    [
+     "ucb1(0, 0, 10, 1.414) === Infinity",
+     "true"
+    ],
+    [
+     "+ucb1(5, 10, 10, 0).toFixed(3)",
+     "0.5"
+    ],
+    [
+     "+ucb1(1838, 1974, 2000, 1.414).toFixed(3)",
+     "1.019"
+    ],
+    [
+     "ucb1(3, 4, 12, 2) > ucb1(8, 10, 12, 2)",
+     "true"
+    ]
+   ]
+  },
+  {
+   "id": "gai-q-update",
+   "lang": "js",
+   "title": {
+    "en": "One Q-learning update",
+    "es": "Una actualización de Q-learning"
+   },
+   "prompt": {
+    "en": "Write `qUpdate(q, s, a, reward, next, done, alpha, gamma)`. `q` is an object mapping each state to an array of action values. Compute the target `reward + gamma * max(q[next])`, or just `reward` when `done` is true, move `q[s][a]` towards it by `alpha * (target - q[s][a])`, store it in `q` and return the new value.",
+    "es": "Escribe `qUpdate(q, s, a, reward, next, done, alpha, gamma)`. `q` es un objeto que asocia cada estado con un arreglo de valores por acción. Calcula el objetivo `reward + gamma * max(q[next])`, o solo `reward` cuando `done` es verdadero, acerca `q[s][a]` a él en `alpha * (target - q[s][a])`, guárdalo en `q` y devuelve el nuevo valor."
+   },
+   "starter": "function qUpdate(q, s, a, reward, next, done, alpha, gamma) {\n  q[s][a] = reward;\n  return q[s][a];\n}\n",
+   "solution": "function qUpdate(q, s, a, reward, next, done, alpha, gamma) {\n  const target = done ? reward : reward + gamma * Math.max(...q[next]);\n  q[s][a] += alpha * (target - q[s][a]);\n  return q[s][a];\n}\n",
+   "hint": {
+    "en": "The target ignores the next state when the episode ended. Then apply `q[s][a] += alpha * (target - q[s][a])` and return `q[s][a]`.",
+    "es": "El objetivo ignora el estado siguiente cuando el episodio terminó. Después aplica `q[s][a] += alpha * (target - q[s][a])` y devuelve `q[s][a]`."
+   },
+   "tests": [
+    [
+     "+qUpdate({A:[2,0], B:[6,1]}, \"A\", 0, -1, \"B\", false, 0.5, 0.9).toFixed(3)",
+     "3.2"
+    ],
+    [
+     "qUpdate({A:[0,0], F:[0,0]}, \"A\", 1, 10, \"F\", true, 0.5, 0.9)",
+     "5"
+    ],
+    [
+     "(q => { qUpdate(q, \"A\", 0, -1, \"B\", false, 1, 0.5); return q.A[0]; })({A:[4,4], B:[2,8]})",
+     "3"
+    ],
+    [
+     "+qUpdate({S:[1,1,1,1], T:[-2,-3,-1,-4]}, \"S\", 2, -1, \"T\", false, 0.1, 0.9).toFixed(3)",
+     "0.71"
+    ]
+   ]
+  }
  ]
 }

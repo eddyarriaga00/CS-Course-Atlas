@@ -1527,6 +1527,30 @@ window.COURSE_CURRICULUM = {
           "godot-ship"
         ]
       }
+    ],
+    "game-ai": [
+      {
+        "id": "gai-agents",
+        "title": {
+          "en": "Agents That Decide and Move",
+          "es": "Agentes que deciden y se mueven"
+        },
+        "modules": [
+          "gai-decisions",
+          "gai-movement"
+        ]
+      },
+      {
+        "id": "gai-worlds",
+        "title": {
+          "en": "Paths, Senses and Strategy",
+          "es": "Caminos, sentidos y estrategia"
+        },
+        "modules": [
+          "gai-pathfinding",
+          "gai-advanced"
+        ]
+      }
     ]
   },
   "modules": {
@@ -77103,6 +77127,1312 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Threaded web builds need SharedArrayBuffer, which browsers only allow on cross-origin isolated pages. A single-threaded build avoids the requirement; itch.io also has a checkbox for it. Renaming files breaks the upload, and templates must match your engine version.",
             "es": "Las versiones web con hilos necesitan SharedArrayBuffer, que los navegadores solo permiten en páginas aisladas entre orígenes. Una versión de un solo hilo evita el requisito; itch.io también tiene una casilla para ello. Renombrar archivos rompe la subida, y las plantillas deben ser de tu misma versión del motor."
+          }
+        }
+      ]
+    },
+    "gai-decisions": {
+      "minutes": 125,
+      "prerequisites": [
+        "gd-ship",
+        "graph-algorithms"
+      ],
+      "whyItMatters": {
+        "en": "In Game Development you gave an enemy a small state machine and it chased the player. That works for one enemy with four states, but real games need guards that react to noises, give up believably, flee when hurt and share what they know, plus villagers with daily routines and bosses that plan. The way you structure decisions decides whether adding the tenth behaviour takes five minutes or breaks the other nine. It also decides whether designers can read and tune the AI. And the goal is rarely to win: an enemy that always hits is no fun, so good game AI is built to be readable, beatable and surprising. This module builds the four architectures used in shipped games, finite and hierarchical state machines, behaviour trees, utility AI and goal-oriented planning, each traced tick by tick so you can see exactly why a character did what it did.",
+        "es": "En Desarrollo de videojuegos le diste a un enemigo una pequeña máquina de estados y persiguió al jugador. Eso funciona para un enemigo con cuatro estados, pero los juegos reales necesitan guardias que reaccionen a ruidos, se rindan de forma creíble, huyan cuando están heridos y compartan lo que saben, además de aldeanos con rutinas diarias y jefes que planifican. La forma en que estructuras las decisiones define si agregar el décimo comportamiento toma cinco minutos o rompe los otros nueve. También define si quienes diseñan pueden leer y ajustar la IA. Y casi nunca el objetivo es ganar: un enemigo que siempre acierta no es divertido, así que una buena IA de juego se construye para ser legible, vencible y sorprendente. Este módulo construye las cuatro arquitecturas que se usan en juegos publicados, máquinas de estados finitos y jerárquicas, árboles de comportamiento, IA de utilidad y planificación orientada a objetivos, cada una seguida tick a tick para que veas exactamente por qué un personaje hizo lo que hizo."
+      },
+      "objectives": {
+        "en": [
+          "Explain the sense, think and act loop and design an AI for fun rather than optimal play, with reaction delays, telegraphs and deliberate misses.",
+          "Build finite and hierarchical state machines with transition tables, superstate rules and hysteresis.",
+          "Implement a behaviour tree with selectors, sequences, conditions, actions, decorators and a blackboard, and read its tick traces.",
+          "Score actions with utility AI using response curves, multiplied considerations, fallbacks and inertia against dithering.",
+          "Write a small goal-oriented action planner that runs A* over world states and replans when an action fails."
+        ],
+        "es": [
+          "Explicar el ciclo de percibir, pensar y actuar, y diseñar una IA para que sea divertida y no óptima, con retrasos de reacción, avisos previos y fallos deliberados.",
+          "Construir máquinas de estados finitos y jerárquicas con tablas de transiciones, reglas de superestado e histéresis.",
+          "Implementar un árbol de comportamiento con selectores, secuencias, condiciones, acciones, decoradores y una pizarra, y leer sus trazas de ticks.",
+          "Puntuar acciones con IA de utilidad usando curvas de respuesta, consideraciones multiplicadas, acciones por defecto e inercia contra la indecisión.",
+          "Escribir un pequeño planificador de acciones orientado a objetivos que ejecute A* sobre estados del mundo y vuelva a planificar cuando una acción falla."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Write enemy state machines and fixed-timestep game loops on a canvas (Game Development: Shipping a Game)",
+          "Run BFS and Dijkstra with a priority queue on a graph (Data Structures & Algorithms: Graph Algorithms)"
+        ],
+        "es": [
+          "Escribir máquinas de estados para enemigos y ciclos de juego con paso de tiempo fijo en un canvas (Desarrollo de videojuegos: Publicar un juego)",
+          "Ejecutar BFS y Dijkstra con una cola de prioridad sobre un grafo (Estructuras de datos y algoritmos: Algoritmos de grafos)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Game AI is judged by the player's experience: limited perception, reaction time, telegraphs and readable states matter more than optimal play.",
+          "A state machine is a current state plus a transition table; superstates let one rule cover many states, and hysteresis (different enter and exit thresholds) stops flickering.",
+          "A behaviour tree is re-evaluated from the root every tick: selectors try children until one does not fail, sequences run children until one does not succeed, and RUNNING carries long actions across ticks.",
+          "Utility AI scores every option from normalised inputs passed through response curves; multiply considerations so any zero vetoes, add a fallback and inertia so the choice does not dither.",
+          "GOAP describes actions by preconditions, effects and costs and lets A* find the cheapest sequence to a goal, so new actions combine without hand-written transitions, and replanning handles surprises."
+        ],
+        "es": [
+          "La IA de un juego se juzga por la experiencia del jugador: la percepción limitada, el tiempo de reacción, los avisos previos y los estados legibles importan más que jugar de forma óptima.",
+          "Una máquina de estados es un estado actual más una tabla de transiciones; los superestados permiten que una regla cubra muchos estados, y la histéresis (umbrales distintos para entrar y salir) evita los parpadeos.",
+          "Un árbol de comportamiento se reevalúa desde la raíz en cada tick: los selectores prueban hijos hasta que uno no falla, las secuencias ejecutan hijos hasta que uno no tiene éxito, y RUNNING mantiene las acciones largas entre ticks.",
+          "La IA de utilidad puntúa cada opción a partir de entradas normalizadas que pasan por curvas de respuesta; multiplica las consideraciones para que cualquier cero vete la opción, y agrega una acción por defecto e inercia para que la elección no titubee.",
+          "GOAP describe las acciones con precondiciones, efectos y costos y deja que A* encuentre la secuencia más barata hacia un objetivo, así que las acciones nuevas se combinan sin transiciones escritas a mano, y volver a planificar resuelve las sorpresas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Building the AI to win: perfect aim and instant reactions feel like cheating, so add delays, telegraphs and error on purpose.",
+          "Using the same threshold to enter and leave a state (attack when closer than 14 px, stop at 14 px), so the character flickers between states every tick.",
+          "Forgetting that a behaviour tree restarts from the root: a lower-priority action that is RUNNING is interrupted as soon as a higher branch succeeds, which is usually what you want but must be designed for.",
+          "Adding utility scores instead of multiplying them, so a hungry villager with no food in reach still picks Eat because the other terms are high."
+        ],
+        "es": [
+          "Construir la IA para ganar: una puntería perfecta y reacciones instantáneas se sienten como trampa, así que agrega retrasos, avisos previos y error a propósito.",
+          "Usar el mismo umbral para entrar y salir de un estado (atacar a menos de 14 px y dejar de atacar a 14 px), con lo que el personaje parpadea entre estados en cada tick.",
+          "Olvidar que un árbol de comportamiento vuelve a empezar desde la raíz: una acción de menor prioridad que está en RUNNING se interrumpe en cuanto una rama superior tiene éxito, lo que suele ser lo deseado pero hay que diseñarlo.",
+          "Sumar las puntuaciones de utilidad en lugar de multiplicarlas, de modo que una aldeana con hambre y sin comida al alcance igual elige Comer porque los otros términos son altos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the golem example change the fun golem's reaction delay from 0.25 s to 0.5 s and predict whether its hit rate goes up or down before running it.",
+          "Core: add a Search substate to the guard's Alert superstate that visits three points around the last known position before giving up, and print the new trace.",
+          "Core: give the fox a Sleep branch that only runs at night (a blackboard flag) and place it so that fleeing still interrupts it.",
+          "Stretch: add a ThrowTorch action to the bandit planner (needs a torch and cover, burns the target out of hiding) and find a world state where the planner prefers it."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo del gólem cambia el retraso de reacción del gólem divertido de 0.25 s a 0.5 s y predice si su porcentaje de aciertos sube o baja antes de ejecutarlo.",
+          "Núcleo: agrega un subestado Search al superestado Alert del guardia que visite tres puntos alrededor de la última posición conocida antes de rendirse, e imprime la nueva traza.",
+          "Núcleo: dale al zorro una rama Sleep que solo se ejecute de noche (una bandera en la pizarra) y colócala de manera que huir la siga interrumpiendo.",
+          "Desafío: agrega una acción ThrowTorch al planificador del bandido (necesita una antorcha y estar a cubierto, y saca al objetivo de su escondite) y encuentra un estado del mundo en el que el planificador la prefiera."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does the omniscient golem hit 26 of 26 throws, and why is that a design problem rather than a success?",
+          "A guard attacks when the player is closer than 14 px and goes back to chasing at 24 px or more. What would happen with a single threshold of 14 px?",
+          "A selector has three children that return FAILURE, RUNNING and SUCCESS. What does the selector return, and is the third child ticked?",
+          "Why does the bandit planner choose the bow plan (cost 9) when it has a quiver, but the knife plan (cost 11) when it does not?"
+        ],
+        "es": [
+          "¿Por qué el gólem omnisciente acierta 26 de 26 lanzamientos, y por qué eso es un problema de diseño y no un éxito?",
+          "Un guardia ataca cuando el jugador está a menos de 14 px y vuelve a perseguir a 24 px o más. ¿Qué pasaría con un único umbral de 14 px?",
+          "Un selector tiene tres hijos que devuelven FAILURE, RUNNING y SUCCESS. ¿Qué devuelve el selector, y se llega a ejecutar el tercer hijo?",
+          "¿Por qué el planificador del bandido elige el plan del arco (costo 9) cuando tiene un carcaj, pero el plan del cuchillo (costo 11) cuando no lo tiene?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "What Game AI Is",
+            "es": "Qué es la IA de videojuegos"
+          },
+          "definition": {
+            "en": "The code that makes non-player characters appear to perceive, decide and act, judged by the experience it creates rather than by how well it plays. Each tick an agent senses the world (often deliberately limited), decides what to do and acts through the same movement and animation systems as the player. Designers add reaction delays, telegraphs and errors so the AI is readable, fair and beatable.",
+            "es": "El código que hace que los personajes no jugadores parezcan percibir, decidir y actuar, juzgado por la experiencia que crea y no por lo bien que juega. En cada tick un agente percibe el mundo (a menudo de forma limitada a propósito), decide qué hacer y actúa a través de los mismos sistemas de movimiento y animación que el jugador. Quienes diseñan agregan retrasos de reacción, avisos previos y errores para que la IA sea legible, justa y vencible."
+          }
+        },
+        {
+          "term": {
+            "en": "Finite State Machines",
+            "es": "Máquinas de estados finitos"
+          },
+          "definition": {
+            "en": "A model where an agent is in exactly one state at a time (Patrol, Chase) and a table of transitions says which condition moves it to which state. A hierarchical state machine groups states into superstates so a single rule (lost sight, health below 30) applies to all the states inside, which removes duplicated transitions as the machine grows.",
+            "es": "Un modelo en el que un agente está en exactamente un estado a la vez (Patrol, Chase) y una tabla de transiciones indica qué condición lo lleva a qué estado. Una máquina de estados jerárquica agrupa estados en superestados para que una sola regla (perdió de vista al jugador, salud por debajo de 30) se aplique a todos los estados que contiene, lo que elimina transiciones duplicadas a medida que la máquina crece."
+          }
+        },
+        {
+          "term": {
+            "en": "Behaviour Trees",
+            "es": "Árboles de comportamiento"
+          },
+          "definition": {
+            "en": "A tree of small nodes ticked from the root, where each node returns SUCCESS, FAILURE or RUNNING. Selectors try their children in priority order until one does not fail; sequences run them in order until one does not succeed; decorators (inverter, cooldown, repeat) modify a single child; leaves are conditions and actions that read and write a shared blackboard.",
+            "es": "Un árbol de nodos pequeños que se recorre desde la raíz en cada tick, donde cada nodo devuelve SUCCESS, FAILURE o RUNNING. Los selectores prueban a sus hijos en orden de prioridad hasta que uno no falla; las secuencias los ejecutan en orden hasta que uno no tiene éxito; los decoradores (inversor, enfriamiento, repetición) modifican a un único hijo; las hojas son condiciones y acciones que leen y escriben en una pizarra compartida."
+          }
+        },
+        {
+          "term": {
+            "en": "Utility AI",
+            "es": "IA de utilidad"
+          },
+          "definition": {
+            "en": "A decision method that scores every available action from the current situation and picks the best. Each consideration maps a normalised input (hunger, distance, health) through a response curve (linear, quadratic, logistic) to a value in [0, 1], and the considerations are multiplied. Fallback actions and a bonus for the current action (inertia) keep the choice stable.",
+            "es": "Un método de decisión que puntúa todas las acciones disponibles según la situación actual y elige la mejor. Cada consideración convierte una entrada normalizada (hambre, distancia, salud) mediante una curva de respuesta (lineal, cuadrática, logística) en un valor en [0, 1], y las consideraciones se multiplican. Las acciones por defecto y un bono para la acción actual (inercia) mantienen estable la elección."
+          }
+        },
+        {
+          "term": {
+            "en": "Goal-Oriented Action Planning",
+            "es": "Planificación de acciones orientada a objetivos"
+          },
+          "definition": {
+            "en": "GOAP, popularised by F.E.A.R.: the agent has goals expressed as world-state facts and actions with preconditions, effects and costs. A planner searches the space of world states, usually with A*, for the cheapest sequence of actions that reaches the goal, then executes it step by step and replans when an action fails or the world changes.",
+            "es": "GOAP, popularizada por F.E.A.R.: el agente tiene objetivos expresados como hechos del estado del mundo y acciones con precondiciones, efectos y costos. Un planificador busca en el espacio de estados del mundo, normalmente con A*, la secuencia de acciones más barata que alcanza el objetivo; después la ejecuta paso a paso y vuelve a planificar cuando una acción falla o el mundo cambia."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Game AI Pro: free online chapters",
+            "es": "Game AI Pro: capítulos gratuitos en línea (en inglés)"
+          },
+          "url": "https://www.gameaipro.com/"
+        },
+        {
+          "label": {
+            "en": "Game Programming Patterns: State",
+            "es": "Game Programming Patterns: el patrón State (en inglés)"
+          },
+          "url": "https://gameprogrammingpatterns.com/state.html"
+        },
+        {
+          "label": {
+            "en": "Game AI Pro: The Behavior Tree Starter Kit (PDF)",
+            "es": "Game AI Pro: The Behavior Tree Starter Kit (PDF, en inglés)"
+          },
+          "url": "https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter06_The_Behavior_Tree_Starter_Kit.pdf"
+        },
+        {
+          "label": {
+            "en": "Jeff Orkin: Three States and a Plan, the AI of F.E.A.R. (PDF)",
+            "es": "Jeff Orkin: Three States and a Plan, la IA de F.E.A.R. (PDF, en inglés)"
+          },
+          "url": "https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which change makes an enemy more fun to fight without making it smarter?",
+            "es": "¿Qué cambio hace que pelear contra un enemigo sea más divertido sin hacerlo más inteligente?"
+          },
+          "options": {
+            "en": [
+              "A visible wind-up before each attack so the player can react",
+              "Perfect knowledge of the player's future position",
+              "Removing its reaction delay",
+              "Letting it see through walls"
+            ],
+            "es": [
+              "Una preparación visible antes de cada ataque para que el jugador pueda reaccionar",
+              "Conocimiento perfecto de la posición futura del jugador",
+              "Quitarle el retraso de reacción",
+              "Dejar que vea a través de las paredes"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A telegraph gives the player information and a chance to respond, which is what makes a fight readable and fair. The other three make the AI play better and feel like cheating, like the omniscient golem that hit 26 of 26.",
+            "es": "Un aviso previo le da información al jugador y la oportunidad de responder, que es lo que hace que una pelea sea legible y justa. Las otras tres hacen que la IA juegue mejor y se sienta tramposa, como el gólem omnisciente que acertó 26 de 26."
+          }
+        },
+        {
+          "question": {
+            "en": "In a hierarchical state machine, why put the rule 'lost sight for 2 s -> Investigate' on the Combat superstate?",
+            "es": "En una máquina de estados jerárquica, ¿por qué poner la regla 'perdió de vista 2 s -> Investigate' en el superestado Combat?"
+          },
+          "options": {
+            "en": [
+              "It then applies to Chase and Attack without writing it twice",
+              "Superstate rules run faster",
+              "Substates cannot have transitions",
+              "It prevents the guard from ever leaving Combat"
+            ],
+            "es": [
+              "Así se aplica a Chase y a Attack sin escribirla dos veces",
+              "Las reglas de superestado se ejecutan más rápido",
+              "Los subestados no pueden tener transiciones",
+              "Evita que el guardia salga alguna vez de Combat"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A superstate rule is inherited by every substate. In the example 10 rules replace the 16 arrows a flat machine would need, and adding a new combat substate gets the rule for free.",
+            "es": "Una regla de superestado la heredan todos sus subestados. En el ejemplo 10 reglas reemplazan las 16 flechas que necesitaría una máquina plana, y un nuevo subestado de combate recibe la regla sin escribir nada."
+          }
+        },
+        {
+          "question": {
+            "en": "A sequence's children return SUCCESS, then RUNNING. What does the sequence return this tick?",
+            "es": "Los hijos de una secuencia devuelven SUCCESS y luego RUNNING. ¿Qué devuelve la secuencia en este tick?"
+          },
+          "options": {
+            "en": [
+              "RUNNING, and later children are not ticked",
+              "SUCCESS, because the first child succeeded",
+              "FAILURE, because not every child succeeded",
+              "RUNNING, after ticking all remaining children"
+            ],
+            "es": [
+              "RUNNING, y los hijos siguientes no se ejecutan",
+              "SUCCESS, porque el primer hijo tuvo éxito",
+              "FAILURE, porque no todos los hijos tuvieron éxito",
+              "RUNNING, después de ejecutar todos los hijos restantes"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A sequence stops at the first child that does not succeed and returns its result. The fox's eat sequence returns RUNNING while moveTo is still walking, so chew is only ticked once moveTo returns SUCCESS.",
+            "es": "Una secuencia se detiene en el primer hijo que no tiene éxito y devuelve su resultado. La secuencia de comer del zorro devuelve RUNNING mientras moveTo sigue caminando, así que chew solo se ejecuta cuando moveTo devuelve SUCCESS."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the utility example multiply considerations instead of adding them?",
+            "es": "¿Por qué el ejemplo de utilidad multiplica las consideraciones en lugar de sumarlas?"
+          },
+          "options": {
+            "en": [
+              "So one consideration near zero can veto an action",
+              "Multiplication is cheaper to compute",
+              "Adding would give scores above 1, which is not allowed",
+              "Response curves only work with multiplication"
+            ],
+            "es": [
+              "Para que una consideración cercana a cero pueda vetar una acción",
+              "Multiplicar es más barato de calcular",
+              "Sumar daría puntuaciones mayores que 1, lo que no está permitido",
+              "Las curvas de respuesta solo funcionan con multiplicación"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With a product, work at night (factor 0.05) or chatting while starving (inverse-quadratic hunger near 0) scores near zero whatever the other terms are. With a sum, a high term could carry an action that makes no sense.",
+            "es": "Con un producto, trabajar de noche (factor 0.05) o conversar con mucha hambre (hambre cuadrática inversa cerca de 0) puntúa casi cero sin importar los otros términos. Con una suma, un término alto podría sostener una acción que no tiene sentido."
+          }
+        },
+        {
+          "question": {
+            "en": "What problem does the 25% inertia bonus in the utility example solve?",
+            "es": "¿Qué problema resuelve el bono de inercia del 25% en el ejemplo de utilidad?"
+          },
+          "options": {
+            "en": [
+              "Dithering: switching back and forth when two scores are close",
+              "Choosing actions with a score of zero",
+              "Response curves that leave [0, 1]",
+              "Running out of actions at night"
+            ],
+            "es": [
+              "La indecisión: cambiar de un lado a otro cuando dos puntuaciones están cerca",
+              "Elegir acciones con puntuación cero",
+              "Curvas de respuesta que salen de [0, 1]",
+              "Quedarse sin acciones de noche"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The current action's score is multiplied by 1.25, so a rival must be clearly better to take over. In the example the day has 17 switches with inertia and 20 without; the flat relax score, not inertia, is what covers quiet hours.",
+            "es": "La puntuación de la acción actual se multiplica por 1.25, así que una rival tiene que ser claramente mejor para reemplazarla. En el ejemplo el día tiene 17 cambios con inercia y 20 sin ella; lo que cubre las horas tranquilas es la puntuación fija de relax, no la inercia."
+          }
+        },
+        {
+          "question": {
+            "en": "In GOAP, what is a node of the A* search?",
+            "es": "En GOAP, ¿qué es un nodo de la búsqueda A*?"
+          },
+          "options": {
+            "en": [
+              "A world state: the set of facts that are true",
+              "A tile of the level map",
+              "One action with its cost",
+              "A state of a finite state machine"
+            ],
+            "es": [
+              "Un estado del mundo: el conjunto de hechos que son verdaderos",
+              "Una casilla del mapa del nivel",
+              "Una acción con su costo",
+              "Un estado de una máquina de estados finitos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Nodes are world states (a bitmask of facts in the example) and edges are actions whose preconditions hold, weighted by their cost. A* finds the cheapest path from the current state to any state where the goal facts are true.",
+            "es": "Los nodos son estados del mundo (una máscara de bits de hechos en el ejemplo) y las aristas son acciones cuyas precondiciones se cumplen, con su costo como peso. A* encuentra el camino más barato desde el estado actual hasta cualquier estado en el que se cumplan los hechos del objetivo."
+          }
+        }
+      ]
+    },
+    "gai-movement": {
+      "minutes": 120,
+      "prerequisites": [
+        "gai-decisions"
+      ],
+      "whyItMatters": {
+        "en": "A decision like 'chase the player' or 'go to the well' is only half of an NPC; the other half is moving there in a way that looks alive. Teleporting to the next waypoint or sliding at constant speed reads as robotic, while agents that accelerate, turn with momentum, slow down as they arrive, lead a moving target, keep their distance from each other and swerve round rocks read as creatures. Steering behaviours, introduced by Craig Reynolds, give you that with a few lines each, and they compose: a sheep is just flocking plus fleeing plus wander plus fence avoidance, added together. They are also the layer underneath pathfinding, which only gives a list of points; something still has to walk the path. This module builds the classic behaviours on a tiny agent model and measures each one, so you can tune them with numbers instead of guesswork.",
+        "es": "Una decisión como 'perseguir al jugador' o 'ir al pozo' es solo la mitad de un PNJ; la otra mitad es moverse hasta ahí de forma que parezca vivo. Teletransportarse al siguiente punto de ruta o deslizarse a velocidad constante se ve robótico, mientras que los agentes que aceleran, giran con inercia, frenan al llegar, se adelantan a un objetivo en movimiento, mantienen distancia entre sí y esquivan rocas se ven como criaturas. Los comportamientos de dirección, presentados por Craig Reynolds, te dan eso con unas pocas líneas cada uno, y se combinan: una oveja es simplemente bandada más huida más deambular más esquivar la cerca, sumados. También son la capa que está debajo de la búsqueda de caminos, que solo entrega una lista de puntos; algo tiene que recorrer ese camino. Este módulo construye los comportamientos clásicos sobre un modelo de agente muy pequeño y mide cada uno, para que puedas ajustarlos con números en lugar de a ojo."
+      },
+      "objectives": {
+        "en": [
+          "Model an agent with position, velocity, maximum speed and maximum force, and steer it with desired velocity minus current velocity.",
+          "Implement seek, flee, arrive with a slowing radius, and a smooth seeded wander.",
+          "Predict a target's future position for pursuit and evasion, with a capped look-ahead time.",
+          "Combine separation, alignment and cohesion into a flock and measure alignment, spacing and grouping.",
+          "Avoid obstacles and walls with feelers, and move groups in formations using local-space slots and trail following."
+        ],
+        "es": [
+          "Modelar un agente con posición, velocidad, rapidez máxima y fuerza máxima, y dirigirlo con la velocidad deseada menos la velocidad actual.",
+          "Implementar buscar, huir, llegar con un radio de frenado y un deambular suave con semilla.",
+          "Predecir la posición futura de un objetivo para perseguir y evadir, con un tiempo de anticipación limitado.",
+          "Combinar separación, alineación y cohesión en una bandada y medir la alineación, el espaciado y los grupos.",
+          "Esquivar obstáculos y paredes con antenas, y mover grupos en formación usando puestos en espacio local y seguimiento de rastro."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Normalise vectors, use dot products and convert between local and world space (Math and Physics for Games, or Game Development's movement module)",
+          "Write state machines and behaviour trees that choose where an agent should go (Decision Making)"
+        ],
+        "es": [
+          "Normalizar vectores, usar productos punto y convertir entre espacio local y del mundo (Matemáticas y física para videojuegos, o el módulo de movimiento de Desarrollo de videojuegos)",
+          "Escribir máquinas de estados y árboles de comportamiento que elijan a dónde debe ir un agente (Toma de decisiones)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Steering = desired velocity - current velocity, clamped to a maximum force. Each behaviour only chooses the desired velocity; the clamp gives inertia and smooth turns.",
+          "Seek overshoots and circles; arrive scales the desired speed by distance inside a slowing radius and stops cleanly. Wander moves a target on a circle ahead with small seeded jitter.",
+          "Pursuit seeks position + velocity * T with T about distance / speed, capped; evasion flees from the pursuer's predicted position, which steps out of its line instead of running ahead of it.",
+          "Flocking is three local rules weighted and summed; each rule has a visible job, and the cost is O(n^2) neighbour checks unless you use a spatial grid.",
+          "Feelers turn collision avoidance into raycasts ahead of the agent; formations place slots in the leader's frame and use offset pursuit, and columns follow the leader's trail so they bend round corners."
+        ],
+        "es": [
+          "Dirección = velocidad deseada - velocidad actual, limitada a una fuerza máxima. Cada comportamiento solo elige la velocidad deseada; el límite da inercia y giros suaves.",
+          "Buscar se pasa de largo y da vueltas; llegar escala la rapidez deseada según la distancia dentro de un radio de frenado y se detiene limpiamente. Deambular mueve un objetivo sobre un círculo adelante con un pequeño temblor con semilla.",
+          "Perseguir busca posición + velocidad * T con T cercano a distancia / rapidez, con un tope; evadir huye de la posición predicha del perseguidor, lo que lo saca de su línea en lugar de correr delante de él.",
+          "Una bandada son tres reglas locales ponderadas y sumadas; cada regla tiene un trabajo visible, y el costo es O(n^2) comprobaciones de vecinos salvo que uses una cuadrícula espacial.",
+          "Las antenas convierten esquivar colisiones en lanzamientos de rayos delante del agente; las formaciones ubican puestos en el marco del líder y usan persecución con desfase, y las columnas siguen el rastro del líder para doblar las esquinas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Setting the velocity straight to the desired velocity, which removes inertia and makes agents snap and jitter instead of steering.",
+          "Using seek to reach a stopping point, so the agent overshoots and orbits the target forever; use arrive.",
+          "Forgetting the wrap-around or the distance check in flocking, so boids react to the whole world or to neighbours on the far side of the screen.",
+          "Giving rigid formation slots to a column that turns a corner, so the back of the line swings wide like a stick; follow the leader's trail instead."
+        ],
+        "es": [
+          "Asignar la velocidad directamente a la velocidad deseada, lo que quita la inercia y hace que los agentes salten y tiemblen en lugar de dirigirse.",
+          "Usar buscar para llegar a un punto de parada, con lo que el agente se pasa y orbita el objetivo para siempre; usa llegar.",
+          "Olvidar el mundo envolvente o la comprobación de distancia en la bandada, de modo que los boids reaccionan al mundo entero o a vecinos del otro lado de la pantalla.",
+          "Darle puestos rígidos de formación a una columna que dobla una esquina, de modo que el final de la fila se abre como un palo; sigue el rastro del líder."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the steering example change the arrive slowing radius from 70 to 20 px and predict whether it still settles without overshooting before you run it.",
+          "Core: give the hawk an evasive hare that uses evade when the hawk is within 80 px, and compare the catch times of seek and pursuit again.",
+          "Core: add a uniform grid (cells of 40 px) to the flock so each boid only checks its own and neighbouring cells, and print the neighbour checks per tick.",
+          "Stretch: let the sheepdog use feelers so it runs round the flock instead of through it, and measure whether fewer sheep scatter."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de dirección cambia el radio de frenado de llegar de 70 a 20 px y predice si sigue deteniéndose sin pasarse antes de ejecutarlo.",
+          "Núcleo: dale al halcón una liebre que use evadir cuando el halcón esté a menos de 80 px, y vuelve a comparar los tiempos de captura de buscar y perseguir.",
+          "Núcleo: agrega a la bandada una cuadrícula uniforme (celdas de 40 px) para que cada boid solo revise su celda y las vecinas, e imprime las comprobaciones de vecinos por tick.",
+          "Desafío: haz que el perro pastor use antenas para rodear el rebaño en lugar de atravesarlo, y mide si se dispersan menos ovejas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "An agent at (0, 0) moves at (0, -40) with a maximum speed of 80 and wants to seek (100, 0). What is its steering vector before clamping?",
+          "With a maximum speed of 80 px/s and a slowing radius of 70 px, what desired speed does arrive ask for at 35 px from the target?",
+          "Why does the hawk catch the hare sooner with pursuit than with seek, even though both fly at the same top speed?",
+          "In the flocking example, what goes wrong with each rule removed: separation, alignment, cohesion?"
+        ],
+        "es": [
+          "Un agente en (0, 0) se mueve a (0, -40) con una rapidez máxima de 80 y quiere buscar (100, 0). ¿Cuál es su vector de dirección antes de limitarlo?",
+          "Con una rapidez máxima de 80 px/s y un radio de frenado de 70 px, ¿qué rapidez deseada pide llegar a 35 px del objetivo?",
+          "¿Por qué el halcón atrapa antes a la liebre persiguiendo que buscando, si los dos vuelan con la misma rapidez máxima?",
+          "En el ejemplo de la bandada, ¿qué falla al quitar cada regla: separación, alineación, cohesión?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Steering Behaviours",
+            "es": "Comportamientos de dirección"
+          },
+          "definition": {
+            "en": "A family of simple movement rules, after Craig Reynolds, in which each behaviour computes a desired velocity and steers with desired minus current velocity, limited by a maximum force and speed. Seek heads for a point at full speed, flee heads away, arrive slows down inside a radius to stop on the target, and wander moves a target on a circle ahead with small random changes.",
+            "es": "Una familia de reglas de movimiento simples, según Craig Reynolds, en la que cada comportamiento calcula una velocidad deseada y se dirige con la deseada menos la actual, limitada por una fuerza y una rapidez máximas. Buscar va hacia un punto a toda velocidad, huir se aleja, llegar frena dentro de un radio para detenerse sobre el objetivo y deambular mueve un objetivo sobre un círculo adelante con pequeños cambios aleatorios."
+          }
+        },
+        {
+          "term": {
+            "en": "Pursuit and Evasion",
+            "es": "Persecución y evasión"
+          },
+          "definition": {
+            "en": "Pursuit seeks a moving target's predicted position, its position plus its velocity times a look-ahead time that grows with distance and is capped; evasion flees from the pursuer's predicted position. Prediction lets a chaser cut corners instead of tail-chasing and lets prey step out of a charging enemy's path instead of running ahead of it.",
+            "es": "Perseguir busca la posición predicha de un objetivo en movimiento, su posición más su velocidad por un tiempo de anticipación que crece con la distancia y tiene un tope; evadir huye de la posición predicha del perseguidor. La predicción permite que quien persigue corte camino en lugar de ir detrás, y que la presa se salga del camino de un enemigo que embiste en lugar de correr delante de él."
+          }
+        },
+        {
+          "term": {
+            "en": "Flocking",
+            "es": "Bandadas"
+          },
+          "definition": {
+            "en": "Group motion from three local rules applied by every member using only neighbours within a radius: separation steers away from members that are too close, alignment matches their average heading and cohesion moves towards their average position. Weighted and summed, they produce flocks, schools and herds (Reynolds' boids) without any leader.",
+            "es": "Movimiento de grupo a partir de tres reglas locales que aplica cada miembro usando solo los vecinos dentro de un radio: la separación se aleja de los miembros demasiado cercanos, la alineación iguala su dirección promedio y la cohesión se acerca a su posición promedio. Ponderadas y sumadas, producen bandadas, cardúmenes y rebaños (los boids de Reynolds) sin ningún líder."
+          }
+        },
+        {
+          "term": {
+            "en": "Obstacle and Wall Avoidance",
+            "es": "Esquivar obstáculos y paredes"
+          },
+          "definition": {
+            "en": "Steering that keeps agents from bumping into the world. Feelers are short rays cast ahead and to the sides of the agent, the front one longer at higher speed; when a feeler hits an obstacle or wall, the agent is pushed along the surface normal in proportion to how deep the feeler went, so it curves away before touching it.",
+            "es": "Dirección que evita que los agentes choquen con el mundo. Las antenas son rayos cortos lanzados delante y a los lados del agente, el frontal más largo a mayor velocidad; cuando una antena toca un obstáculo o una pared, el agente recibe un empuje en la dirección de la normal de la superficie proporcional a cuánto penetró la antena, así que se curva antes de tocarlo."
+          }
+        },
+        {
+          "term": {
+            "en": "Formations and Group Movement",
+            "es": "Formaciones y movimiento en grupo"
+          },
+          "definition": {
+            "en": "Moving several agents as a unit. Slots are offsets in the leader's local space, converted to world positions with its heading every tick; each member steers to its slot with offset pursuit (the leader's velocity plus a correction). Formations change shape for narrow passages, and columns follow the leader's trail so they bend round corners.",
+            "es": "Mover varios agentes como una unidad. Los puestos son desfases en el espacio local del líder, que se convierten a posiciones del mundo con su orientación en cada tick; cada miembro se dirige a su puesto con persecución con desfase (la velocidad del líder más una corrección). Las formaciones cambian de forma en pasos angostos, y las columnas siguen el rastro del líder para doblar las esquinas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Craig Reynolds: Steering Behaviors For Autonomous Characters",
+            "es": "Craig Reynolds: Steering Behaviors For Autonomous Characters (en inglés)"
+          },
+          "url": "https://www.red3d.com/cwr/steer/"
+        },
+        {
+          "label": {
+            "en": "Craig Reynolds: Boids",
+            "es": "Craig Reynolds: Boids (en inglés)"
+          },
+          "url": "https://www.red3d.com/cwr/boids/"
+        },
+        {
+          "label": {
+            "en": "The Nature of Code: Autonomous Agents",
+            "es": "The Nature of Code: Agentes autónomos (en inglés)"
+          },
+          "url": "https://natureofcode.com/autonomous-agents/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "An agent moves at (30, 0) and its desired velocity is (0, 50). What is the steering vector?",
+            "es": "Un agente se mueve a (30, 0) y su velocidad deseada es (0, 50). ¿Cuál es el vector de dirección?"
+          },
+          "options": {
+            "en": [
+              "(-30, 50)",
+              "(30, 50)",
+              "(0, 50)",
+              "(30, -50)"
+            ],
+            "es": [
+              "(-30, 50)",
+              "(30, 50)",
+              "(0, 50)",
+              "(30, -50)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Steering is desired minus current: (0, 50) - (30, 0) = (-30, 50). It cancels the sideways motion and adds the new direction; the force clamp then limits how fast that change happens.",
+            "es": "La dirección es la deseada menos la actual: (0, 50) - (30, 0) = (-30, 50). Cancela el movimiento lateral y agrega la nueva dirección; el límite de fuerza define qué tan rápido ocurre ese cambio."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does seek overshoot the flag by up to 26.7 px while arrive stops on it?",
+            "es": "¿Por qué buscar se pasa de la bandera hasta 26.7 px mientras que llegar se detiene sobre ella?"
+          },
+          "options": {
+            "en": [
+              "Seek always asks for full speed, so it is still fast when it reaches the flag",
+              "Seek has a lower maximum force",
+              "Arrive uses a different integration method",
+              "Seek ignores the target after reaching it once"
+            ],
+            "es": [
+              "Buscar siempre pide la rapidez máxima, así que sigue rápido al llegar a la bandera",
+              "Buscar tiene una fuerza máxima menor",
+              "Llegar usa otro método de integración",
+              "Buscar ignora el objetivo después de alcanzarlo una vez"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Seek's desired speed is always the maximum, so it arrives at speed, overshoots and turns back. Arrive ramps the desired speed down to 0 inside the 70 px radius, so it brakes in time and settles at 4.93 s.",
+            "es": "La rapidez deseada de buscar siempre es la máxima, así que llega rápido, se pasa y da la vuelta. Llegar reduce la rapidez deseada hasta 0 dentro del radio de 70 px, así que frena a tiempo y se detiene a los 4.93 s."
+          }
+        },
+        {
+          "question": {
+            "en": "A charging boar runs along a straight line. Why does evade keep the mouse safe when flee does not?",
+            "es": "Un jabalí embiste en línea recta. ¿Por qué evadir mantiene a salvo al ratón y huir no?"
+          },
+          "options": {
+            "en": [
+              "Fleeing from the predicted position pushes the mouse sideways out of the line",
+              "Evade gives the mouse a higher top speed",
+              "Flee ignores the boar until it is very close",
+              "Evade makes the boar slow down"
+            ],
+            "es": [
+              "Huir de la posición predicha empuja al ratón hacia un costado, fuera de la línea",
+              "Evadir le da al ratón una rapidez máxima mayor",
+              "Huir ignora al jabalí hasta que está muy cerca",
+              "Evadir hace que el jabalí frene"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Fleeing the boar's current position points the mouse straight down the boar's path, so it is overtaken (closest 7.0 px). Fleeing the predicted position, which is past the mouse, points it across the line: closest 18.8 px.",
+            "es": "Huir de la posición actual del jabalí apunta al ratón justo por el camino del jabalí, así que lo alcanza (lo más cerca, 7.0 px). Huir de la posición predicha, que queda más allá del ratón, lo manda a través de la línea: lo más cerca, 18.8 px."
+          }
+        },
+        {
+          "question": {
+            "en": "Which flocking rule makes neighbours point the same way?",
+            "es": "¿Qué regla de la bandada hace que los vecinos apunten hacia el mismo lado?"
+          },
+          "options": {
+            "en": [
+              "Alignment",
+              "Separation",
+              "Cohesion",
+              "Wander"
+            ],
+            "es": [
+              "Alineación",
+              "Separación",
+              "Cohesión",
+              "Deambular"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Alignment steers each boid towards the average velocity of its neighbours. In the example the alignment measure rises from 0.13 to 1.00 within 5 s.",
+            "es": "La alineación dirige a cada boid hacia la velocidad promedio de sus vecinos. En el ejemplo la medida de alineación sube de 0.13 a 1.00 en 5 s."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is the beetle's front feeler longer at higher speed?",
+            "es": "¿Por qué la antena frontal del escarabajo es más larga a mayor velocidad?"
+          },
+          "options": {
+            "en": [
+              "A faster agent needs to notice obstacles earlier to have time to turn",
+              "Longer rays are cheaper to test",
+              "It makes the agent go faster",
+              "The side feelers need it to be longer"
+            ],
+            "es": [
+              "Un agente más rápido necesita notar los obstáculos antes para tener tiempo de girar",
+              "Los rayos largos son más baratos de probar",
+              "Hace que el agente vaya más rápido",
+              "Las antenas laterales lo necesitan"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With a limited turning force, the distance needed to swerve grows with speed. A feeler of 20 + 0.6 * speed (53 px at 55 px/s) gives the beetle room to curve round the rock with 12.8 px to spare.",
+            "es": "Con una fuerza de giro limitada, la distancia necesaria para desviarse crece con la velocidad. Una antena de 20 + 0.6 * rapidez (53 px a 55 px/s) le da al escarabajo espacio para rodear la roca con 12.8 px de margen."
+          }
+        },
+        {
+          "question": {
+            "en": "What fixes the guards missing the narrow gate?",
+            "es": "¿Qué evita que los guardias se salgan de la puerta angosta?"
+          },
+          "options": {
+            "en": [
+              "Switching to a column that follows the captain's trail near the gate",
+              "Making every guard seek the captain directly",
+              "Making the wedge wider",
+              "Slowing the captain down"
+            ],
+            "es": [
+              "Cambiar a una columna que sigue el rastro del capitán cerca de la puerta",
+              "Hacer que cada guardia busque directamente al capitán",
+              "Hacer la cuña más ancha",
+              "Hacer más lento al capitán"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A wedge is wider than the 36 px gap, so 2 of 5 guards miss it. A column that follows the captain's trail passes with 0 misses. Seeking the captain also fits through, but the guards pile up on top of each other (0.0 px apart).",
+            "es": "Una cuña es más ancha que el hueco de 36 px, así que 2 de 5 guardias no pasan por él. Una columna que sigue el rastro del capitán pasa sin fallos. Buscar al capitán también cabe, pero los guardias quedan uno encima del otro (a 0.0 px)."
+          }
+        }
+      ]
+    },
+    "gai-pathfinding": {
+      "minutes": 130,
+      "prerequisites": [
+        "gai-movement"
+      ],
+      "whyItMatters": {
+        "en": "Nothing breaks the illusion of an intelligent character faster than watching it walk into a wall, take a ridiculous detour or zigzag across an open field. Pathfinding is the most visible piece of game AI and also one of the most expensive, so games care about both quality and cost: a strategy game may need paths for hundreds of units in the same frame, and an open world has far more ground than any grid can hold. You already know BFS and Dijkstra from Data Structures & Algorithms; this module turns them into what shipped games actually use. You will compare world representations on the same level, measure how heuristics change the work A* does (and when they quietly make paths worse), turn jagged grid paths into natural ones, scale up with hierarchy and flow fields, and keep paths valid when the world changes under the agent's feet.",
+        "es": "Nada rompe más rápido la ilusión de un personaje inteligente que verlo caminar contra una pared, dar un rodeo absurdo o zigzaguear por un campo abierto. La búsqueda de caminos es la parte más visible de la IA de un juego y también una de las más costosas, así que a los juegos les importan tanto la calidad como el costo: un juego de estrategia puede necesitar caminos para cientos de unidades en el mismo cuadro, y un mundo abierto tiene mucho más terreno del que cabe en cualquier cuadrícula. Ya conoces BFS y Dijkstra de Estructuras de datos y algoritmos; este módulo los convierte en lo que usan los juegos publicados. Vas a comparar representaciones del mundo sobre el mismo nivel, medir cómo cambian las heurísticas el trabajo de A* (y cuándo empeoran los caminos sin avisar), convertir caminos de cuadrícula dentados en caminos naturales, escalar con jerarquías y campos de flujo, y mantener los caminos válidos cuando el mundo cambia bajo los pies del agente."
+      },
+      "objectives": {
+        "en": [
+          "Represent the same level as a 4-way grid, an 8-way grid, a waypoint graph and a navigation mesh, and compare their size and search cost.",
+          "Implement A* with a binary heap on a weighted 8-way grid without corner cutting, and choose admissible, consistent heuristics.",
+          "Smooth grid paths with line-of-sight checks and pull a string through navmesh portals with the funnel algorithm.",
+          "Scale pathfinding with hierarchical clusters and entrances, and with a flow field built from one search from the goal.",
+          "Keep agents moving in a changing world by checking the path ahead, replanning, reasoning about incremental repair (D* Lite) and local avoidance."
+        ],
+        "es": [
+          "Representar el mismo nivel como cuadrícula de 4 direcciones, cuadrícula de 8 direcciones, grafo de puntos de ruta y malla de navegación, y comparar su tamaño y su costo de búsqueda.",
+          "Implementar A* con un montículo binario sobre una cuadrícula ponderada de 8 direcciones sin cortar esquinas, y elegir heurísticas admisibles y consistentes.",
+          "Suavizar caminos de cuadrícula con comprobaciones de línea de visión y tensar un hilo a través de los portales de una malla de navegación con el algoritmo del embudo.",
+          "Escalar la búsqueda de caminos con clústeres jerárquicos y entradas, y con un campo de flujo construido a partir de una sola búsqueda desde el objetivo.",
+          "Mantener a los agentes en movimiento en un mundo cambiante comprobando el camino que tienen delante, volviendo a planificar, razonando sobre la reparación incremental (D* Lite) y esquivándose localmente."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Run BFS and Dijkstra with a priority queue, and reconstruct a path from parent links (Data Structures & Algorithms: Graph Algorithms)",
+          "Steer an agent along a list of waypoints with seek and arrive (Movement and Steering)"
+        ],
+        "es": [
+          "Ejecutar BFS y Dijkstra con una cola de prioridad y reconstruir un camino a partir de enlaces a padres (Estructuras de datos y algoritmos: Algoritmos de grafos)",
+          "Dirigir un agente a lo largo de una lista de puntos de ruta con buscar y llegar (Movimiento y comportamientos de dirección)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The representation decides the cost: the same level is 465 grid cells but 47 navmesh rectangles, and fewer, larger nodes mean less search and smoother paths.",
+          "A* orders nodes by g + h. With h = 0 it is Dijkstra; an admissible h (never above the true cost) keeps paths optimal, and a tighter one expands fewer nodes. On 8-way grids use octile distance.",
+          "Manhattan distance overestimates diagonal moves, so on an 8-way grid it is inadmissible: fast, but the paths can be longer. Weighting h trades optimality for speed on purpose.",
+          "Grid paths need post-processing: greedy line-of-sight smoothing removes most zigzags, and the funnel algorithm finds the shortest path through a corridor of portals.",
+          "For many agents, search once from the goal (a flow field) or search a small abstract graph (hierarchical); in a changing world, check the path ahead and replan, and let local avoidance handle other moving agents."
+        ],
+        "es": [
+          "La representación decide el costo: el mismo nivel tiene 465 celdas de cuadrícula pero 47 rectángulos de malla de navegación, y menos nodos más grandes significan menos búsqueda y caminos más suaves.",
+          "A* ordena los nodos por g + h. Con h = 0 es Dijkstra; una h admisible (nunca mayor que el costo real) mantiene óptimos los caminos, y una más ajustada expande menos nodos. En cuadrículas de 8 direcciones usa la distancia octil.",
+          "La distancia Manhattan sobreestima los movimientos diagonales, así que en una cuadrícula de 8 direcciones no es admisible: rápida, pero los caminos pueden ser más largos. Ponderar h cambia optimalidad por velocidad a propósito.",
+          "Los caminos de cuadrícula necesitan un posprocesado: el suavizado voraz por línea de visión quita la mayoría de los zigzags, y el algoritmo del embudo encuentra el camino más corto a través de un corredor de portales.",
+          "Para muchos agentes, busca una vez desde el objetivo (un campo de flujo) o busca en un grafo abstracto pequeño (jerárquico); en un mundo cambiante, revisa el camino que viene y vuelve a planificar, y deja que la evasión local se ocupe de los otros agentes en movimiento."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Allowing diagonal moves that cut wall corners, so agents clip through the edge of walls; only allow a diagonal when both orthogonal neighbours are open.",
+          "Using Manhattan distance with diagonal moves, or a heuristic in the wrong units (pixels when costs are in cells), which silently breaks optimality.",
+          "Running a full A* per agent per frame for a crowd heading to the same place, instead of one flow field or cached paths.",
+          "Planning once and walking blindly, so an agent keeps walking into a door that closed after it planned; check the path ahead every few steps."
+        ],
+        "es": [
+          "Permitir movimientos diagonales que cortan las esquinas de las paredes, de modo que los agentes atraviesan el borde de los muros; solo permite una diagonal cuando los dos vecinos ortogonales están libres.",
+          "Usar la distancia Manhattan con movimientos diagonales, o una heurística en las unidades equivocadas (píxeles cuando los costos están en celdas), lo que rompe la optimalidad sin avisar.",
+          "Ejecutar un A* completo por agente y por cuadro para una multitud que va al mismo lugar, en lugar de un campo de flujo o caminos en caché.",
+          "Planificar una vez y caminar a ciegas, de modo que un agente sigue chocando con una puerta que se cerró después de planificar; revisa el camino que viene cada pocos pasos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the A* example add a heuristic of 1.2 x octile and predict, before running it, whether it expands more or fewer cells than octile and whether the path stays optimal.",
+          "Core: add tie-breaking to A* (prefer the larger g when f is equal) and measure how many fewer cells it expands on the open right half of the level.",
+          "Core: let the delivery cart prefer roads by adding a road terrain with cost 0.5, and fix the heuristic so it stays admissible.",
+          "Stretch: implement a simple incremental repair: after the gate closes, re-run Dijkstra only from the cells whose cost-to-goal went through the gate, and check you get the same field as a full recompute."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de A* agrega una heurística de 1.2 x octil y predice, antes de ejecutarlo, si expande más o menos celdas que la octil y si el camino sigue siendo óptimo.",
+          "Núcleo: agrega desempate a A* (preferir el g mayor cuando f es igual) y mide cuántas celdas menos expande en la mitad derecha del nivel, que está despejada.",
+          "Núcleo: haz que el carrito de reparto prefiera los caminos agregando un terreno de camino con costo 0.5, y corrige la heurística para que siga siendo admisible.",
+          "Desafío: implementa una reparación incremental simple: después de que se cierra la puerta, vuelve a ejecutar Dijkstra solo desde las celdas cuyo costo hasta el objetivo pasaba por la puerta, y comprueba que obtienes el mismo campo que con un recálculo completo."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "On an 8-way grid with unit costs, what is the octile distance from (0, 0) to (5, 2), and what does Manhattan distance give?",
+          "Why does A* with Manhattan distance expand only 65 cells but return a path 4.0% longer than optimal?",
+          "Why is the funnel path (318.6 px) shorter than the greedy smoothed path (324.2 px), even though both have 5 points?",
+          "Forty villagers walk to the same well. Why is one flow field cheaper than forty A* searches?"
+        ],
+        "es": [
+          "En una cuadrícula de 8 direcciones con costos unitarios, ¿cuál es la distancia octil de (0, 0) a (5, 2), y cuánto da la distancia Manhattan?",
+          "¿Por qué A* con distancia Manhattan expande solo 65 celdas pero devuelve un camino 4.0% más largo que el óptimo?",
+          "¿Por qué el camino del embudo (318.6 px) es más corto que el camino suavizado de forma voraz (324.2 px), si los dos tienen 5 puntos?",
+          "Cuarenta aldeanos caminan hacia el mismo pozo. ¿Por qué un campo de flujo es más barato que cuarenta búsquedas A*?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Graphs for Game Worlds",
+            "es": "Grafos para mundos de juego"
+          },
+          "definition": {
+            "en": "Pathfinding searches a graph built from the level. Grids use cells as nodes (4 or 8 neighbours) and are easy to edit and update; waypoint graphs use designer-placed points joined by line of sight; navigation meshes cover walkable space with convex polygons joined by portals, giving few nodes, any-angle movement and room for the agent's width.",
+            "es": "La búsqueda de caminos recorre un grafo construido a partir del nivel. Las cuadrículas usan celdas como nodos (4 u 8 vecinos) y son fáciles de editar y actualizar; los grafos de puntos de ruta usan puntos colocados por quien diseña unidos por línea de visión; las mallas de navegación cubren el espacio caminable con polígonos convexos unidos por portales, lo que da pocos nodos, movimiento en cualquier ángulo y lugar para el ancho del agente."
+          }
+        },
+        {
+          "term": {
+            "en": "Dijkstra and A*",
+            "es": "Dijkstra y A*"
+          },
+          "definition": {
+            "en": "Dijkstra expands nodes in order of their cost from the start, g. A* adds a heuristic estimate h of the remaining cost and expands by g + h. If h never overestimates (admissible) A* returns optimal paths; if it also never drops by more than an edge's cost (consistent) no node needs reopening. On 8-way grids octile distance is the natural choice.",
+            "es": "Dijkstra expande los nodos en orden de su costo desde el inicio, g. A* agrega una estimación heurística h del costo restante y expande por g + h. Si h nunca sobreestima (admisible), A* devuelve caminos óptimos; si además nunca baja más que el costo de una arista (consistente), ningún nodo necesita reabrirse. En cuadrículas de 8 direcciones la distancia octil es la elección natural."
+          }
+        },
+        {
+          "term": {
+            "en": "Path Smoothing and String Pulling",
+            "es": "Suavizado de caminos y técnica del hilo tenso"
+          },
+          "definition": {
+            "en": "Post-processing that turns a path along graph nodes into a natural one. Greedy smoothing walks the path and skips to the farthest later point still in line of sight. String pulling, for example the funnel algorithm on a navmesh corridor, narrows a funnel through successive portals and adds a corner only where the path must bend, giving the shortest path through the corridor.",
+            "es": "Un posprocesado que convierte un camino que pasa por nodos del grafo en uno natural. El suavizado voraz recorre el camino y salta al punto posterior más lejano que siga en línea de visión. La técnica del hilo tenso, por ejemplo el algoritmo del embudo sobre un corredor de malla de navegación, estrecha un embudo a través de los portales sucesivos y agrega una esquina solo donde el camino debe doblar, lo que da el camino más corto por el corredor."
+          }
+        },
+        {
+          "term": {
+            "en": "Hierarchical Pathfinding and Flow Fields",
+            "es": "Búsqueda jerárquica y campos de flujo"
+          },
+          "definition": {
+            "en": "Two ways to scale. Hierarchical pathfinding (such as HPA*) divides the map into clusters, links them through entrance nodes with precomputed in-cluster costs and searches that small abstract graph first, accepting slightly longer paths. A flow field runs one Dijkstra from the goal to get every cell's cost (the integration field) and stores at each cell the direction to its cheapest neighbour, so any number of agents can follow it.",
+            "es": "Dos maneras de escalar. La búsqueda jerárquica (como HPA*) divide el mapa en clústeres, los une mediante nodos de entrada con costos internos precalculados y busca primero en ese grafo abstracto pequeño, aceptando caminos un poco más largos. Un campo de flujo ejecuta un Dijkstra desde el objetivo para obtener el costo de cada celda (el campo de integración) y guarda en cada celda la dirección hacia su vecino más barato, así que cualquier cantidad de agentes puede seguirlo."
+          }
+        },
+        {
+          "term": {
+            "en": "Dynamic Worlds",
+            "es": "Mundos dinámicos"
+          },
+          "definition": {
+            "en": "Levels that change while agents move: doors close, bridges fall, other characters block the way. Agents check the next part of their path and replan when it becomes invalid; incremental planners such as D* Lite reuse the previous search and repair only the costs that changed; and local avoidance steers around other moving agents without replanning.",
+            "es": "Niveles que cambian mientras los agentes se mueven: se cierran puertas, caen puentes, otros personajes bloquean el paso. Los agentes revisan la siguiente parte de su camino y vuelven a planificar cuando deja de ser válida; los planificadores incrementales como D* Lite reutilizan la búsqueda anterior y reparan solo los costos que cambiaron; y la evasión local esquiva a otros agentes en movimiento sin volver a planificar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Red Blob Games: Introduction to the A* Algorithm",
+            "es": "Red Blob Games: Introducción al algoritmo A* (en inglés)"
+          },
+          "url": "https://www.redblobgames.com/pathfinding/a-star/introduction.html"
+        },
+        {
+          "label": {
+            "en": "Amit Patel: Heuristics for grid pathfinding",
+            "es": "Amit Patel: Heurísticas para búsqueda en cuadrículas (en inglés)"
+          },
+          "url": "https://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html"
+        },
+        {
+          "label": {
+            "en": "Red Blob Games: Flow field pathfinding for tower defense",
+            "es": "Red Blob Games: Campos de flujo para juegos de defensa de torres (en inglés)"
+          },
+          "url": "https://www.redblobgames.com/pathfinding/tower-defense/"
+        },
+        {
+          "label": {
+            "en": "Mikko Mononen: Simple Stupid Funnel Algorithm",
+            "es": "Mikko Mononen: Simple Stupid Funnel Algorithm (en inglés)"
+          },
+          "url": "https://digestingduck.blogspot.com/2010/03/simple-stupid-funnel-algorithm.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which representation gives the fewest nodes for the example level?",
+            "es": "¿Qué representación da la menor cantidad de nodos para el nivel del ejemplo?"
+          },
+          "options": {
+            "en": [
+              "The navigation mesh (47 rectangles)",
+              "The 8-way grid (465 cells)",
+              "The 4-way grid (465 cells)",
+              "They all have the same number of nodes"
+            ],
+            "es": [
+              "La malla de navegación (47 rectángulos)",
+              "La cuadrícula de 8 direcciones (465 celdas)",
+              "La cuadrícula de 4 direcciones (465 celdas)",
+              "Todas tienen la misma cantidad de nodos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Both grids have one node per walkable cell (465); they only differ in edges (804 and 1472). Merging cells into convex rectangles leaves 47 nodes, so Dijkstra touches 47 nodes instead of 456. The hand-placed waypoint graph is even smaller but only covers what the designer placed.",
+            "es": "Las dos cuadrículas tienen un nodo por celda caminable (465); solo cambian las aristas (804 y 1472). Unir celdas en rectángulos convexos deja 47 nodos, así que Dijkstra toca 47 nodos en lugar de 456. El grafo de puntos de ruta colocado a mano es aún más chico, pero solo cubre lo que se colocó."
+          }
+        },
+        {
+          "question": {
+            "en": "What makes a heuristic admissible?",
+            "es": "¿Qué hace que una heurística sea admisible?"
+          },
+          "options": {
+            "en": [
+              "It never overestimates the true remaining cost",
+              "It always equals the true remaining cost",
+              "It is always larger than the true cost",
+              "It only uses integers"
+            ],
+            "es": [
+              "Nunca sobreestima el costo restante real",
+              "Siempre es igual al costo restante real",
+              "Siempre es mayor que el costo real",
+              "Solo usa enteros"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Admissible means h(n) <= true cost from n to the goal for every n; that guarantees A* returns an optimal path. A perfect h would expand only the path, but any underestimate is allowed; Euclidean and octile both pass the check at all 465 cells.",
+            "es": "Admisible significa h(n) <= costo real de n al objetivo para todo n; eso garantiza que A* devuelva un camino óptimo. Una h perfecta expandiría solo el camino, pero cualquier subestimación está permitida; la euclidiana y la octil pasan la comprobación en las 465 celdas."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does octile expand fewer cells (194) than Euclidean (228) while both stay optimal?",
+            "es": "¿Por qué la octil expande menos celdas (194) que la euclidiana (228) si las dos siguen siendo óptimas?"
+          },
+          "options": {
+            "en": [
+              "Octile is closer to the true cost on an 8-way grid while still never overestimating",
+              "Euclidean is inadmissible",
+              "Octile ignores the mud",
+              "Euclidean is slower to compute"
+            ],
+            "es": [
+              "La octil está más cerca del costo real en una cuadrícula de 8 direcciones y aun así nunca sobreestima",
+              "La euclidiana no es admisible",
+              "La octil ignora el barro",
+              "La euclidiana es más lenta de calcular"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Agents can only move in 8 directions, so the straight-line distance underestimates more than octile, which counts exactly the diagonal and straight moves needed. A tighter admissible heuristic prunes more nodes.",
+            "es": "Los agentes solo pueden moverse en 8 direcciones, así que la distancia en línea recta subestima más que la octil, que cuenta exactamente los movimientos diagonales y rectos necesarios. Una heurística admisible más ajustada poda más nodos."
+          }
+        },
+        {
+          "question": {
+            "en": "When may a grid path move diagonally from (3, 3) to (4, 4)?",
+            "es": "¿Cuándo puede un camino de cuadrícula moverse en diagonal de (3, 3) a (4, 4)?"
+          },
+          "options": {
+            "en": [
+              "When (4, 4), (4, 3) and (3, 4) are all open",
+              "When (4, 4) is open",
+              "When either (4, 3) or (3, 4) is open",
+              "Never on an 8-way grid"
+            ],
+            "es": [
+              "Cuando (4, 4), (4, 3) y (3, 4) están libres",
+              "Cuando (4, 4) está libre",
+              "Cuando (4, 3) o (3, 4) está libre",
+              "Nunca en una cuadrícula de 8 direcciones"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Requiring both orthogonal neighbours to be open stops agents from squeezing between two diagonal walls or clipping a wall corner. The example's neighbours function only adds a diagonal under that rule.",
+            "es": "Exigir que los dos vecinos ortogonales estén libres evita que los agentes se cuelen entre dos paredes en diagonal o atraviesen la esquina de una pared. La función de vecinos del ejemplo solo agrega una diagonal con esa regla."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the main trade-off of the hierarchical search in the example?",
+            "es": "¿Cuál es la principal contrapartida de la búsqueda jerárquica del ejemplo?"
+          },
+          "options": {
+            "en": [
+              "Much less search per query, but paths can be slightly longer (3.3%)",
+              "It always finds shorter paths than A*",
+              "It needs no precomputation",
+              "It only works with 4-way grids"
+            ],
+            "es": [
+              "Mucha menos búsqueda por consulta, pero los caminos pueden ser un poco más largos (3.3%)",
+              "Siempre encuentra caminos más cortos que A*",
+              "No necesita ningún cálculo previo",
+              "Solo funciona con cuadrículas de 4 direcciones"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The abstract search expands 23 entrance nodes instead of 194 cells, after a one-off precomputation of 853 expansions. Because paths must cross cluster borders at fixed entrances, the cost is 36.73 instead of 35.56. On a small map, connecting start and goal (145 expansions) eats most of the saving; it pays off on large maps.",
+            "es": "La búsqueda abstracta expande 23 nodos de entrada en lugar de 194 celdas, después de un cálculo previo único de 853 expansiones. Como los caminos deben cruzar los bordes de los clústeres por entradas fijas, el costo es 36.73 en lugar de 35.56. En un mapa chico, conectar el inicio y el objetivo (145 expansiones) se come casi todo el ahorro; vale la pena en mapas grandes."
+          }
+        },
+        {
+          "question": {
+            "en": "The gate closes after the courier planned its route. What does the example do?",
+            "es": "La puerta se cierra después de que el mensajero planificó su ruta. ¿Qué hace el ejemplo?"
+          },
+          "options": {
+            "en": [
+              "It checks the next 8 cells every step and replans from where it is when one is blocked",
+              "It replans from the start of the level",
+              "It walks to the gate and waits for it to open",
+              "It ignores the gate because the plan is already made"
+            ],
+            "es": [
+              "Revisa las siguientes 8 celdas en cada paso y vuelve a planificar desde donde está cuando una está bloqueada",
+              "Vuelve a planificar desde el inicio del nivel",
+              "Camina hasta la puerta y espera a que se abra",
+              "Ignora la puerta porque el plan ya está hecho"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Checking a short window ahead is cheap and catches the change at step 7, with the gate 8 cells away; the replan from (8, 14) expands 65 cells. An incremental planner such as D* Lite would go further and repair only the 168 cells whose cost-to-goal changed.",
+            "es": "Revisar una ventana corta por delante es barato y detecta el cambio en el paso 7, con la puerta a 8 celdas; la nueva planificación desde (8, 14) expande 65 celdas. Un planificador incremental como D* Lite iría más allá y repararía solo las 168 celdas cuyo costo hasta el objetivo cambió."
+          }
+        }
+      ]
+    },
+    "gai-advanced": {
+      "minutes": 130,
+      "prerequisites": [
+        "gai-pathfinding"
+      ],
+      "whyItMatters": {
+        "en": "The first three modules gave characters decisions, movement and paths; this one gives them the information those decisions run on and the reasoning that makes them look smart. Stealth games live or die by perception: a guard that sees through walls or notices you instantly is unfair, while one with cones, line of sight, a growing awareness meter and a fading memory creates tension you can play with. Strategy games need to read the map as territory, safety and fronts, which influence maps provide cheaply. Turn-based games, from board games to tactics RPGs, rely on search: minimax with alpha-beta and, when the tree is too big or uncertain, Monte Carlo tree search. Finally, machine learning and difficulty adjustment change the AI over time, which is powerful and risky, because players notice when the game bends the rules. Each idea here is built small, traced and measured.",
+        "es": "Los tres primeros módulos les dieron a los personajes decisiones, movimiento y caminos; este les da la información sobre la que trabajan esas decisiones y el razonamiento que los hace parecer listos. Los juegos de sigilo dependen de la percepción: un guardia que ve a través de las paredes o te nota al instante es injusto, mientras que uno con conos, línea de visión, un medidor de alerta que crece y una memoria que se desvanece crea una tensión con la que se puede jugar. Los juegos de estrategia necesitan leer el mapa como territorio, seguridad y frentes, y los mapas de influencia lo dan de forma barata. Los juegos por turnos, desde los de mesa hasta los RPG tácticos, dependen de la búsqueda: minimax con alfa-beta y, cuando el árbol es demasiado grande o incierto, la búsqueda de árbol Monte Carlo. Por último, el aprendizaje automático y el ajuste de dificultad cambian la IA con el tiempo, algo poderoso y arriesgado, porque los jugadores notan cuando el juego dobla las reglas. Cada idea se construye aquí en pequeño, se sigue paso a paso y se mide."
+      },
+      "objectives": {
+        "en": [
+          "Build a perception system with vision cones, line of sight, hearing along walkable distance, an awareness meter with hysteresis and a decaying memory.",
+          "Compute influence maps for two sides and derive control, tension, vulnerability and tactical positions from them.",
+          "Implement minimax and alpha-beta pruning, measure the effect of move ordering, and use depth-limited search with an evaluation function.",
+          "Implement Monte Carlo tree search with UCB1 selection, expansion, seeded random rollouts and backpropagation, and tune its exploration constant.",
+          "Train a tabular Q-learning agent with epsilon-greedy exploration, and design dynamic difficulty adjustment with limits that keep it fair."
+        ],
+        "es": [
+          "Construir un sistema de percepción con conos de visión, línea de visión, oído según la distancia caminable, un medidor de alerta con histéresis y una memoria que se desvanece.",
+          "Calcular mapas de influencia para dos bandos y obtener de ellos control, tensión, vulnerabilidad y posiciones tácticas.",
+          "Implementar minimax y la poda alfa-beta, medir el efecto del ordenamiento de jugadas y usar búsqueda con profundidad limitada y una función de evaluación.",
+          "Implementar la búsqueda de árbol Monte Carlo con selección UCB1, expansión, simulaciones aleatorias con semilla y retropropagación, y ajustar su constante de exploración.",
+          "Entrenar un agente de Q-learning tabular con exploración épsilon-voraz, y diseñar un ajuste dinámico de dificultad con límites que lo mantengan justo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Raycast and test line of sight on a grid (Math and Physics for Games: Collision Detection in Depth)",
+          "Run BFS and A* on grids and write decision logic with state machines (Pathfinding and Decision Making)"
+        ],
+        "es": [
+          "Lanzar rayos y comprobar la línea de visión en una cuadrícula (Matemáticas y física para videojuegos: Detección de colisiones a fondo)",
+          "Ejecutar BFS y A* en cuadrículas y escribir lógica de decisión con máquinas de estados (Búsqueda de caminos y Toma de decisiones)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Perception should be limited and gradual: cones plus line of sight, slower peripheral vision, sound measured along walkable paths, an awareness meter with thresholds, and a memory that expires.",
+          "An influence map spreads each unit's strength with distance; per-side sums give control (difference), tension (sum) and vulnerability (tension minus |control|), which answer tactical questions cheaply.",
+          "Minimax assumes both sides play their best; alpha-beta returns the same value while skipping branches that cannot matter, and good move ordering makes the cuts happen early.",
+          "MCTS needs no evaluation function: it balances exploiting good moves and exploring uncertain ones with UCB1, and its answer improves with more iterations.",
+          "Q-learning updates Q(s, a) towards reward + gamma * max Q(next) from experience alone; difficulty adjustment should stay within small, hidden limits so players still feel their result is earned."
+        ],
+        "es": [
+          "La percepción debe ser limitada y gradual: conos más línea de visión, visión periférica más lenta, sonido medido según los caminos transitables, un medidor de alerta con umbrales y una memoria que caduca.",
+          "Un mapa de influencia reparte la fuerza de cada unidad según la distancia; las sumas por bando dan el control (diferencia), la tensión (suma) y la vulnerabilidad (tensión menos |control|), que responden preguntas tácticas de forma barata.",
+          "Minimax supone que los dos bandos juegan lo mejor posible; alfa-beta devuelve el mismo valor saltándose ramas que no pueden importar, y un buen ordenamiento de jugadas hace que los cortes ocurran temprano.",
+          "MCTS no necesita una función de evaluación: equilibra explotar las buenas jugadas y explorar las inciertas con UCB1, y su respuesta mejora con más iteraciones.",
+          "Q-learning acerca Q(s, a) a recompensa + gamma * max Q(siguiente) solo a partir de la experiencia; el ajuste de dificultad debe quedarse dentro de límites pequeños y ocultos para que los jugadores sigan sintiendo que su resultado es merecido."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Letting the AI read the player's true position (sensing through walls or after it has been lost), which players quickly perceive as cheating.",
+          "Measuring sound with straight-line distance, so guards hear noises through thick walls that the sound could never get round.",
+          "Running minimax without a depth limit or alpha-beta on a real game, or ordering moves badly so alpha-beta prunes almost nothing.",
+          "Making rubber-banding strong and visible, so a player who drives perfectly is caught anyway and a player who crashes is waited for."
+        ],
+        "es": [
+          "Dejar que la IA lea la posición real del jugador (percibir a través de las paredes o después de haberlo perdido), algo que los jugadores notan rápido como trampa.",
+          "Medir el sonido con distancia en línea recta, de modo que los guardias oyen ruidos a través de paredes gruesas que el sonido nunca podría rodear.",
+          "Ejecutar minimax sin límite de profundidad ni alfa-beta en un juego real, u ordenar mal las jugadas para que alfa-beta casi no pode nada.",
+          "Hacer que el efecto goma sea fuerte y visible, de modo que a un jugador que maneja perfecto lo alcanzan igual y a uno que choca lo esperan."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the perception example move the coin drop 30 px further from the guard and predict whether it is still heard before running it.",
+          "Core: give the influence map a decay so the raiders' influence fades by 20% per second after a unit is last seen, and print how the front line moves.",
+          "Core: add iterative deepening to the treasure-game search (depth 1, 2, 3, ...) and use the best move of each depth to order the next one; count the nodes saved.",
+          "Stretch: let the Q-learning beetle face a moving pit that shifts one column every 50 episodes, and compare a fixed epsilon of 0.1 with the decaying schedule."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de percepción aleja 30 px del guardia el lugar donde cae la moneda y predice si todavía se oye antes de ejecutarlo.",
+          "Núcleo: dale al mapa de influencia un decaimiento para que la influencia de los asaltantes baje un 20% por segundo después de la última vez que se vio a una unidad, e imprime cómo se mueve la línea de frente.",
+          "Núcleo: agrega profundización iterativa a la búsqueda del juego de tesoros (profundidad 1, 2, 3, ...) y usa la mejor jugada de cada profundidad para ordenar la siguiente; cuenta los nodos ahorrados.",
+          "Desafío: haz que el escarabajo de Q-learning enfrente un pozo que se mueve una columna cada 50 episodios, y compara un épsilon fijo de 0.1 con el esquema que decrece."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A guard faces east (0 degrees) with a 60-degree focused cone of range 110 px. Is a target 80 px away at 25 degrees seen, if nothing blocks the line?",
+          "In the treasure game, why does alpha-beta with bigger-pile-first ordering visit 296 nodes while plain alpha-beta visits 697, when both return 5?",
+          "A node has 30 wins in 50 visits and its parent has 200 visits. What is its UCB1 score with c = 1.414?",
+          "Q(s, a) = 2, the reward is -1, gamma = 0.9, alpha = 0.5 and the best Q in the next state is 6. What is the new Q(s, a)?"
+        ],
+        "es": [
+          "Un guardia mira al este (0 grados) con un cono enfocado de 60 grados y 110 px de alcance. ¿Ve a un objetivo a 80 px y 25 grados, si nada bloquea la línea?",
+          "En el juego de tesoros, ¿por qué alfa-beta con orden de la pila mayor primero visita 296 nodos y alfa-beta simple visita 697, si los dos devuelven 5?",
+          "Un nodo tiene 30 victorias en 50 visitas y su padre tiene 200 visitas. ¿Cuál es su puntuación UCB1 con c = 1.414?",
+          "Q(s, a) = 2, la recompensa es -1, gamma = 0.9, alfa = 0.5 y el mejor Q del estado siguiente es 6. ¿Cuál es el nuevo Q(s, a)?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Perception Systems",
+            "es": "Sistemas de percepción"
+          },
+          "definition": {
+            "en": "The part of game AI that decides what an agent knows. Vision usually combines a range, a cone around the facing direction and a line-of-sight test, often with a wider, slower peripheral cone; hearing uses loudness and the walkable distance sound must travel. Detection builds gradually in an awareness meter, and agents act on a remembered last known position that expires.",
+            "es": "La parte de la IA de un juego que decide qué sabe un agente. La visión suele combinar un alcance, un cono alrededor de la dirección en que mira y una prueba de línea de visión, a menudo con un cono periférico más ancho y lento; el oído usa el volumen y la distancia caminable que el sonido debe recorrer. La detección crece de a poco en un medidor de alerta, y los agentes actúan según una última posición conocida que recuerdan y que caduca."
+          }
+        },
+        {
+          "term": {
+            "en": "Influence Maps and Tactical Analysis",
+            "es": "Mapas de influencia y análisis táctico"
+          },
+          "definition": {
+            "en": "A grid where each unit spreads a value that fades with distance, summed per side. Control (one side minus the other) shows territory, tension (the sum) shows where forces meet, and vulnerability (tension minus absolute control) marks contested ground. AI queries these maps to choose cover, flanking routes, front lines and where to attack or defend.",
+            "es": "Una cuadrícula en la que cada unidad reparte un valor que se debilita con la distancia, sumado por bando. El control (un bando menos el otro) muestra el territorio, la tensión (la suma) muestra dónde se encuentran las fuerzas, y la vulnerabilidad (tensión menos el control absoluto) marca el terreno disputado. La IA consulta estos mapas para elegir coberturas, rutas de flanqueo, líneas de frente y dónde atacar o defender."
+          }
+        },
+        {
+          "term": {
+            "en": "Adversarial Search",
+            "es": "Búsqueda adversarial"
+          },
+          "definition": {
+            "en": "Search for two-player, turn-based games. Minimax assumes each player picks the move best for them, alternating max and min (or negamax, negating the value each turn). Alpha-beta pruning keeps the best value each side can already guarantee and skips branches that cannot change the result; ordering promising moves first makes it prune far more. Real games add depth limits and an evaluation function.",
+            "es": "Búsqueda para juegos de dos jugadores por turnos. Minimax supone que cada jugador elige la jugada que más le conviene, alternando máximo y mínimo (o negamax, negando el valor en cada turno). La poda alfa-beta guarda el mejor valor que cada bando ya puede garantizar y se salta las ramas que no pueden cambiar el resultado; ordenar primero las jugadas prometedoras hace que pode mucho más. Los juegos reales agregan límites de profundidad y una función de evaluación."
+          }
+        },
+        {
+          "term": {
+            "en": "Monte Carlo Tree Search",
+            "es": "Búsqueda de árbol Monte Carlo"
+          },
+          "definition": {
+            "en": "MCTS grows a game tree by repeating four steps: select a path from the root using UCB1, which balances average result and uncertainty; expand one new node; simulate the rest of the game with random (or lightly guided) moves; and backpropagate the result to every node on the path. The most visited move at the root is played.",
+            "es": "MCTS hace crecer un árbol de juego repitiendo cuatro pasos: seleccionar un camino desde la raíz con UCB1, que equilibra el resultado promedio y la incertidumbre; expandir un nodo nuevo; simular el resto del juego con jugadas aleatorias (o apenas guiadas); y retropropagar el resultado a todos los nodos del camino. Se juega la jugada más visitada de la raíz."
+          }
+        },
+        {
+          "term": {
+            "en": "Learning and Difficulty",
+            "es": "Aprendizaje y dificultad"
+          },
+          "definition": {
+            "en": "Ways for game AI to change with experience. Reinforcement learning learns from rewards; tabular Q-learning keeps a value for every state and action and updates it towards the reward plus the discounted best next value, exploring with epsilon-greedy choices. Dynamic difficulty adjustment tunes the challenge to the player's performance, within limits that keep it fair and unobtrusive.",
+            "es": "Formas en que la IA de un juego cambia con la experiencia. El aprendizaje por refuerzo aprende de las recompensas; el Q-learning tabular guarda un valor para cada estado y acción y lo actualiza hacia la recompensa más el mejor valor siguiente descontado, explorando con elecciones épsilon-voraces. El ajuste dinámico de dificultad adapta el desafío al desempeño del jugador, dentro de límites que lo mantienen justo y discreto."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Game AI Pro 2: Modular Tactical Influence Maps (PDF)",
+            "es": "Game AI Pro 2: Modular Tactical Influence Maps (PDF, en inglés)"
+          },
+          "url": "https://www.gameaipro.com/GameAIPro2/GameAIPro2_Chapter30_Modular_Tactical_Influence_Maps.pdf"
+        },
+        {
+          "label": {
+            "en": "Chess Programming Wiki: Alpha-Beta",
+            "es": "Chess Programming Wiki: Alfa-beta (en inglés)"
+          },
+          "url": "https://www.chessprogramming.org/Alpha-Beta"
+        },
+        {
+          "label": {
+            "en": "Chess Programming Wiki: Monte-Carlo Tree Search",
+            "es": "Chess Programming Wiki: Búsqueda de árbol Monte Carlo (en inglés)"
+          },
+          "url": "https://www.chessprogramming.org/Monte-Carlo_Tree_Search"
+        },
+        {
+          "label": {
+            "en": "OpenAI Spinning Up: Key Concepts in Reinforcement Learning",
+            "es": "OpenAI Spinning Up: Conceptos clave del aprendizaje por refuerzo (en inglés)"
+          },
+          "url": "https://spinningup.openai.com/en/latest/spinningup/rl_intro.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Why does the guard not hear the bucket 106 px away when the coin 79 px away is heard?",
+            "es": "¿Por qué el guardia no oye el balde a 106 px y sí oye la moneda a 79 px?"
+          },
+          "options": {
+            "en": [
+              "Sound is measured along the walkable path: 150 px round the walls for the bucket, beyond its 140 px loudness",
+              "Buckets are always quieter than coins",
+              "The guard only hears noises inside its vision cone",
+              "Hearing only works when the guard is already suspicious"
+            ],
+            "es": [
+              "El sonido se mide por el camino transitable: 150 px rodeando las paredes para el balde, más que sus 140 px de volumen",
+              "Los baldes siempre suenan menos que las monedas",
+              "El guardia solo oye ruidos dentro de su cono de visión",
+              "El oído solo funciona cuando el guardia ya sospecha"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The example finds the walkable distance with a BFS round the walls. The bucket is louder (140 px) but the sound would have to travel 150 px; the coin travels 100 px of its 120. Straight-line distance would have let the bucket through the wall.",
+            "es": "El ejemplo calcula la distancia transitable con un BFS alrededor de las paredes. El balde suena más (140 px), pero el sonido tendría que recorrer 150 px; la moneda recorre 100 px de sus 120. Con distancia en línea recta, el balde se habría oído a través de la pared."
+          }
+        },
+        {
+          "question": {
+            "en": "On an influence map, what does high tension with control near zero indicate?",
+            "es": "En un mapa de influencia, ¿qué indica una tensión alta con un control cercano a cero?"
+          },
+          "options": {
+            "en": [
+              "A contested front line where both sides are strong",
+              "Territory firmly held by one side",
+              "An empty area nobody can reach",
+              "A wall cell"
+            ],
+            "es": [
+              "Una línea de frente disputada donde los dos bandos son fuertes",
+              "Territorio firmemente en manos de un bando",
+              "Una zona vacía a la que nadie llega",
+              "Una celda de pared"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Tension is the sum of both influences and control their difference. Both high and nearly equal means both sides project force there: the 5 front-line cells in the example, such as (15, 13) with blue 0.83 and red 0.67.",
+            "es": "La tensión es la suma de las dos influencias y el control su diferencia. Que ambas sean altas y casi iguales significa que los dos bandos proyectan fuerza ahí: las 5 celdas de la línea de frente del ejemplo, como (15, 13) con azul 0.83 y rojo 0.67."
+          }
+        },
+        {
+          "question": {
+            "en": "What does alpha-beta pruning change compared with plain minimax?",
+            "es": "¿Qué cambia la poda alfa-beta respecto de minimax simple?"
+          },
+          "options": {
+            "en": [
+              "The number of nodes visited, never the value returned",
+              "The value returned, to make it faster",
+              "The rules of the game",
+              "Nothing unless the tree is deeper than 10"
+            ],
+            "es": [
+              "La cantidad de nodos visitados, nunca el valor devuelto",
+              "El valor devuelto, para que sea más rápido",
+              "Las reglas del juego",
+              "Nada, salvo que el árbol tenga más de 10 niveles"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Alpha-beta only skips branches that provably cannot affect the result, so the value stays 5 while the nodes drop from 2047 to 697, or 296 with good move ordering.",
+            "es": "Alfa-beta solo se salta ramas que de forma demostrable no pueden afectar el resultado, así que el valor sigue siendo 5 mientras los nodos bajan de 2047 a 697, o a 296 con un buen orden de jugadas."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the depth-1 search pick LEFT in the treasure game while full search picks RIGHT?",
+            "es": "¿Por qué la búsqueda de profundidad 1 elige LEFT en el juego de tesoros y la búsqueda completa elige RIGHT?"
+          },
+          "options": {
+            "en": [
+              "Depth 1 only sees the pile it takes now (3 vs 2), not what it gives the opponent next",
+              "Depth-1 search has a bug",
+              "Full search assumes the opponent plays badly",
+              "LEFT and RIGHT have the same value"
+            ],
+            "es": [
+              "La profundidad 1 solo ve la pila que toma ahora (3 contra 2), no lo que le deja al rival",
+              "La búsqueda de profundidad 1 tiene un error",
+              "La búsqueda completa supone que el rival juega mal",
+              "LEFT y RIGHT valen lo mismo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With an evaluation that treats the rest as an even split, depth 1 is just greedy. Taking the 3 exposes the 9 to the opponent; full search sees this and values LEFT at -5 and RIGHT at +5.",
+            "es": "Con una evaluación que trata el resto como un reparto parejo, la profundidad 1 es simplemente voraz. Tomar el 3 deja el 9 al alcance del rival; la búsqueda completa lo ve y valora LEFT en -5 y RIGHT en +5."
+          }
+        },
+        {
+          "question": {
+            "en": "In MCTS, what does a very small exploration constant (c = 0.1) risk?",
+            "es": "En MCTS, ¿qué riesgo tiene una constante de exploración muy pequeña (c = 0.1)?"
+          },
+          "options": {
+            "en": [
+              "Locking onto the first move that looks good and rarely testing the others",
+              "Visiting every move equally forever",
+              "Making rollouts non-random",
+              "Making the tree deeper than the game"
+            ],
+            "es": [
+              "Quedarse con la primera jugada que parece buena y casi no probar las demás",
+              "Visitar todas las jugadas por igual para siempre",
+              "Hacer que las simulaciones dejen de ser aleatorias",
+              "Hacer el árbol más profundo que el juego"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With c = 0.1 the example gives LEFT 1998 visits and RIGHT just 1: right here, but only by luck of the early rollouts. With c = 3 it keeps testing RIGHT (129 visits). The usual starting point is about 1.41 (sqrt 2).",
+            "es": "Con c = 0.1 el ejemplo le da a LEFT 1998 visitas y a RIGHT solo 1: aquí acierta, pero solo por la suerte de las primeras simulaciones. Con c = 3 sigue probando RIGHT (129 visitas). El punto de partida habitual es alrededor de 1.41 (raíz de 2)."
+          }
+        },
+        {
+          "question": {
+            "en": "Which rubber-band design is most likely to feel fair?",
+            "es": "¿Qué diseño de efecto goma tiene más probabilidades de sentirse justo?"
+          },
+          "options": {
+            "en": [
+              "Small, capped speed changes (here at most 8%) based on the gap",
+              "Teleporting the rival next to the player",
+              "Doubling the rival's speed whenever the player leads",
+              "Changing the player's own speed without telling them"
+            ],
+            "es": [
+              "Cambios de velocidad pequeños y con tope (aquí como máximo 8%) según la distancia",
+              "Teletransportar al rival junto al jugador",
+              "Duplicar la velocidad del rival cada vez que el jugador va adelante",
+              "Cambiar la velocidad del propio jugador sin avisarle"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A capped adjustment keeps the race close (largest gap 12.5 s instead of 23.0 s) while the player's improvement still decides the result. Big, visible corrections tell players their driving does not matter.",
+            "es": "Un ajuste con tope mantiene pareja la carrera (mayor distancia 12.5 s en lugar de 23.0 s) mientras la mejora del jugador sigue decidiendo el resultado. Las correcciones grandes y visibles les dicen a los jugadores que su manejo no importa."
           }
         }
       ]

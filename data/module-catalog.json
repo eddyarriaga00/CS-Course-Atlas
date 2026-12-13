@@ -51,7 +51,8 @@
   "capstone",
   "game-design",
   "game-math",
-  "game-engines"
+  "game-engines",
+  "game-ai"
  ],
  "sequence": [
   "python-first-programs",
@@ -291,7 +292,11 @@
   "godot-basics",
   "godot-2d",
   "godot-systems",
-  "godot-ship"
+  "godot-ship",
+  "gai-decisions",
+  "gai-movement",
+  "gai-pathfinding",
+  "gai-advanced"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -531,7 +536,11 @@
   "godot-basics": "game-engines",
   "godot-2d": "game-engines",
   "godot-systems": "game-engines",
-  "godot-ship": "game-engines"
+  "godot-ship": "game-engines",
+  "gai-decisions": "game-ai",
+  "gai-movement": "game-ai",
+  "gai-pathfinding": "game-ai",
+  "gai-advanced": "game-ai"
  },
  "modules": [
   {
@@ -4573,6 +4582,74 @@
    "es": {
     "title": "Pulir y publicar",
     "description": "Termina un juego y ponlo en manos de los jugadores: enemigos que patrullan, detectan al jugador con un rayo, lo persiguen con un NavigationAgent2D y se rinden, los cuatro cuerpos físicos 2D (StaticBody2D, AnimatableBody2D, RigidBody2D, CharacterBody2D) y cuándo usar cada uno, el Input Map con eventos de teclado y gamepad, Input.get_vector con zonas muertas y la reasignación de controles durante el juego, rendimiento y depuración con Monitores, Profiler y el árbol de escena remoto (fugas, nodos huérfanos, pools), y presets de exportación, plantillas y una lista de verificación para publicar versiones web y de escritorio en itch.io. El ejemplo principal es un juego original pequeño y completo, Lantern Keeper, jugado sin ventana."
+   }
+  },
+  {
+   "id": "gai-decisions",
+   "title": "Decision Making",
+   "description": "How game characters decide what to do, and how to keep that fun rather than merely optimal: the perception, decision and action loop, finite and hierarchical state machines for a guard that patrols, investigates, chases and returns, behaviour trees with selectors, sequences, decorators and a blackboard traced tick by tick, utility AI that scores actions with response curves, and goal-oriented action planning, where A* searches over world states to build a plan and replans when the world changes.",
+   "difficulty": "intermediate",
+   "topics": [
+    "What Game AI Is",
+    "Finite State Machines",
+    "Behaviour Trees",
+    "Utility AI",
+    "Goal-Oriented Action Planning"
+   ],
+   "es": {
+    "title": "Toma de decisiones",
+    "description": "Cómo deciden qué hacer los personajes de un juego, y cómo lograr que eso sea divertido y no solo óptimo: el ciclo de percepción, decisión y acción, máquinas de estados finitos y jerárquicas para un guardia que patrulla, investiga, persigue y regresa, árboles de comportamiento con selectores, secuencias, decoradores y una pizarra compartida seguidos tick a tick, IA de utilidad que puntúa acciones con curvas de respuesta, y planificación de acciones orientada a objetivos, donde A* busca sobre estados del mundo para armar un plan y vuelve a planificar cuando el mundo cambia."
+   }
+  },
+  {
+   "id": "gai-movement",
+   "title": "Movement and Steering",
+   "description": "How game characters move once they have decided where to go: steering behaviours that turn a desired velocity into a clamped force (seek, flee, arrive and a seeded wander), pursuit and evasion that aim at a predicted future position, flocking with separation, alignment and cohesion, feelers that avoid rocks and walls, and formations with slots in a leader's local space and trail-following columns, ending with a sheepdog that drives a flock into a pen.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Steering Behaviours",
+    "Pursuit and Evasion",
+    "Flocking",
+    "Obstacle and Wall Avoidance",
+    "Formations and Group Movement"
+   ],
+   "es": {
+    "title": "Movimiento y comportamientos de dirección",
+    "description": "Cómo se mueven los personajes de un juego una vez que decidieron a dónde ir: comportamientos de dirección que convierten una velocidad deseada en una fuerza limitada (buscar, huir, llegar y deambular con semilla), persecución y evasión que apuntan a una posición futura predicha, bandadas con separación, alineación y cohesión, antenas que esquivan rocas y paredes, y formaciones con puestos en el espacio local de un líder y columnas que siguen su rastro, para terminar con un perro pastor que lleva un rebaño a un corral."
+   }
+  },
+  {
+   "id": "gai-pathfinding",
+   "title": "Pathfinding",
+   "description": "How game characters find their way through a level: representing the world as grids, waypoint graphs and navigation meshes, Dijkstra and A* on weighted 8-way grids with admissible and consistent heuristics (octile, Euclidean, and why Manhattan breaks on diagonals), path smoothing and string pulling with the funnel algorithm, hierarchical pathfinding with clusters and entrances, flow fields that serve many agents with one search, and dynamic worlds where gates close, bridges collapse and agents replan and avoid each other.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Graphs for Game Worlds",
+    "Dijkstra and A*",
+    "Path Smoothing and String Pulling",
+    "Hierarchical Pathfinding and Flow Fields",
+    "Dynamic Worlds"
+   ],
+   "es": {
+    "title": "Búsqueda de caminos",
+    "description": "Cómo encuentran su camino los personajes de un juego a través de un nivel: representar el mundo como cuadrículas, grafos de puntos de ruta y mallas de navegación, Dijkstra y A* en cuadrículas ponderadas de 8 direcciones con heurísticas admisibles y consistentes (octil, euclidiana, y por qué Manhattan falla con diagonales), suavizado de caminos y técnica del hilo tenso con el algoritmo del embudo, búsqueda jerárquica con clústeres y entradas, campos de flujo que sirven a muchos agentes con una sola búsqueda, y mundos dinámicos donde se cierran puertas, se caen puentes y los agentes vuelven a planificar y se esquivan entre sí."
+   }
+  },
+  {
+   "id": "gai-advanced",
+   "title": "Perception, Strategy and Learning",
+   "description": "How game AI senses, reasons about space, plays turn-based games and adapts: perception with focused and peripheral vision cones, line of sight, hearing that travels round walls, awareness meters and memory of the last known position, search maps for lost targets, influence maps for control, tension and front lines, minimax with alpha-beta pruning and move ordering on an original treasure game, Monte Carlo tree search with UCB1 and seeded rollouts, tabular Q-learning, and dynamic difficulty adjustment that keeps races close without feeling unfair.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Perception Systems",
+    "Influence Maps and Tactical Analysis",
+    "Adversarial Search",
+    "Monte Carlo Tree Search",
+    "Learning and Difficulty"
+   ],
+   "es": {
+    "title": "Percepción, estrategia y aprendizaje",
+    "description": "Cómo la IA de un juego percibe, razona sobre el espacio, juega juegos por turnos y se adapta: percepción con conos de visión enfocada y periférica, línea de visión, oído que rodea las paredes, medidores de alerta y memoria de la última posición conocida, mapas de búsqueda para objetivos perdidos, mapas de influencia para control, tensión y líneas de frente, minimax con poda alfa-beta y ordenamiento de jugadas en un juego original de tesoros, búsqueda de árbol Monte Carlo con UCB1 y simulaciones con semilla, Q-learning tabular y ajuste dinámico de dificultad que mantiene las carreras parejas sin sentirse injusto."
    }
   }
  ]
