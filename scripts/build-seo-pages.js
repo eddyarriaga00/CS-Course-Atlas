@@ -174,9 +174,9 @@ const ROUTE_PAGES = [
         route: '/discrete-math',
         filename: 'discrete-math.html',
         title: 'Discrete Math Track | CS Course Atlas',
-        description: 'Learn discrete math topics for CS, including logic, proofs, sets, relations, and combinatorics.',
+        description: 'A full college discrete math course worked by hand on paper, step by step: logic and proofs, sets, relations and functions, induction and recursion, number theory and RSA, graph theory, counting and probability.',
         heading: 'Discrete Math Track',
-        lead: 'Math foundations that support algorithms and systems courses.',
+        lead: 'Math foundations for algorithms and systems, worked on paper like a notebook.',
         moduleCategory: 'discrete'
     },
     {

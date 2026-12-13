@@ -2820,414 +2820,928 @@
  ],
  "propositional-logic-proofs": [
   {
-   "id": "implies",
+   "id": "dm-true-rows",
+   "lang": "paper",
    "title": {
-    "en": "Implication",
-    "es": "Implicación"
+    "en": "Counting true rows",
+    "es": "Contar filas verdaderas"
    },
    "prompt": {
-    "en": "Write `implies(p, q)` that returns the truth value of **p → q**. It is only `False` when `p` is `True` and `q` is `False`.",
-    "es": "Escribe `implies(p, q)` que devuelva el valor de verdad de **p → q**. Solo es `False` cuando `p` es `True` y `q` es `False`."
+    "en": "Build (on your notepad) the truth table of **(p ∨ q) → r**. In how many of its 8 rows is the formula **true**?",
+    "es": "Construye (en tu libreta) la tabla de verdad de **(p ∨ q) → r**. ¿En cuántas de sus 8 filas es **verdadera** la fórmula?"
    },
-   "starter": "def implies(p, q):\n    pass\n",
-   "solution": "def implies(p, q):\n    return (not p) or q\n",
    "hint": {
-    "en": "p → q has the same truth table as `(not p) or q`.",
-    "es": "p → q tiene la misma tabla de verdad que `(not p) or q`."
+    "en": "An implication is false only when its left side is true and its right side is false. Count those rows first.",
+    "es": "Una implicación es falsa solo cuando su lado izquierdo es verdadero y el derecho falso. Cuenta primero esas filas."
    },
-   "tests": [
-    [
-     "implies(True, True)",
-     "True"
-    ],
-    [
-     "implies(True, False)",
-     "False"
-    ],
-    [
-     "implies(False, True)",
-     "True"
-    ],
-    [
-     "implies(False, False)",
-     "True"
-    ]
-   ]
+   "answer": [
+    "5",
+    "five",
+    "cinco"
+   ],
+   "answerLabel": {
+    "en": "Number of true rows",
+    "es": "Número de filas verdaderas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "The formula is false only when p ∨ q is T and r is F.\np ∨ q is T in 3 of the 4 (p, q) combinations: TT, TF, FT.\n= false rows = 3 (those three, each with r = F)\n---\nAll other rows are true.\n= true rows = 8 − 3 = 5\n∴ 5",
+    "es": "La fórmula es falsa solo cuando p ∨ q es V y r es F.\np ∨ q es V en 3 de las 4 combinaciones (p, q): VV, VF, FV.\n= filas falsas = 3 (esas tres, cada una con r = F)\n---\nTodas las demás filas son verdaderas.\n= filas verdaderas = 8 − 3 = 5\n∴ 5"
+   }
   },
   {
-   "id": "tautology",
+   "id": "dm-tautology",
+   "lang": "paper",
    "title": {
-    "en": "Is it a tautology?",
-    "es": "¿Es una tautología?"
+    "en": "Tautology or not?",
+    "es": "¿Tautología o no?"
    },
    "prompt": {
-    "en": "Write `is_tautology(f)` where `f` takes two booleans `(p, q)`. Return `True` if `f` is `True` for all four combinations of `p` and `q`.",
-    "es": "Escribe `is_tautology(f)` donde `f` recibe dos booleanos `(p, q)`. Devuelve `True` si `f` es `True` en las cuatro combinaciones de `p` y `q`."
+    "en": "Is **(p → q) → (¬q → ¬p)** a tautology (true in every row)? Answer **yes** or **no**.",
+    "es": "¿Es **(p → q) → (¬q → ¬p)** una tautología (verdadera en todas las filas)? Responde **sí** o **no**."
    },
-   "starter": "def is_tautology(f):\n    # try every row of the truth table\n    pass\n",
-   "solution": "def is_tautology(f):\n    for p in (True, False):\n        for q in (True, False):\n            if not f(p, q):\n                return False\n    return True\n",
    "hint": {
-    "en": "Two nested loops over `(True, False)` cover every row; return `False` as soon as one row fails.",
-    "es": "Dos ciclos anidados sobre `(True, False)` cubren cada fila; devuelve `False` en cuanto una fila falle."
+    "en": "Compare p → q with its contrapositive. If A ≡ B, what can you say about A → B?",
+    "es": "Compara p → q con su contrarrecíproca. Si A ≡ B, ¿qué puedes decir de A → B?"
    },
-   "tests": [
-    [
-     "is_tautology(lambda p, q: p or not p)",
-     "True"
-    ],
-    [
-     "is_tautology(lambda p, q: p and q)",
-     "False"
-    ],
-    [
-     "is_tautology(lambda p, q: (not (p and q)) == ((not p) or (not q)))",
-     "True"
-    ],
-    [
-     "is_tautology(lambda p, q: p or q)",
-     "False"
-    ]
-   ]
+   "answer": [
+    "yes",
+    "sí",
+    "si",
+    "y",
+    "true",
+    "verdadero",
+    "tautology",
+    "tautología"
+   ],
+   "answerLabel": {
+    "en": "yes / no",
+    "es": "sí / no"
+   },
+   "starter": "",
+   "solution": {
+    "en": "p → q and ¬q → ¬p are equivalent: they have the same value in every row (contrapositive law).\n---\nSo in every row the formula reads T → T or F → F, and both are true.\n∴ yes, it is a tautology",
+    "es": "p → q y ¬q → ¬p son equivalentes: tienen el mismo valor en todas las filas (ley de la contrarrecíproca).\n---\nAsí que en cada fila la fórmula queda V → V o F → F, y ambas son verdaderas.\n∴ sí, es una tautología"
+   }
   },
   {
-   "id": "truth-table",
+   "id": "dm-contrapositive",
+   "lang": "paper",
    "title": {
-    "en": "Build a truth table",
-    "es": "Construye una tabla de verdad"
+    "en": "Which one is equivalent?",
+    "es": "¿Cuál es equivalente?"
    },
    "prompt": {
-    "en": "Write `truth_table(f)` for a function of two booleans that returns the list of rows `(p, q, f(p, q))` in the usual order: `TT, TF, FT, FF`.",
-    "es": "Escribe `truth_table(f)` para una función de dos booleanos que devuelva la lista de filas `(p, q, f(p, q))` en el orden usual: `TT, TF, FT, FF`."
+    "en": "Statement: \"If it is a weekday, then the lab is open.\" Which one is logically equivalent to it?\n\nA. If the lab is open, then it is a weekday.\nB. If it is not a weekday, then the lab is not open.\nC. If the lab is not open, then it is not a weekday.\nD. It is a weekday and the lab is not open.\n\nAnswer with the letter.",
+    "es": "Enunciado: \"Si es día hábil, entonces el laboratorio está abierto.\" ¿Cuál es lógicamente equivalente?\n\nA. Si el laboratorio está abierto, entonces es día hábil.\nB. Si no es día hábil, entonces el laboratorio no está abierto.\nC. Si el laboratorio no está abierto, entonces no es día hábil.\nD. Es día hábil y el laboratorio no está abierto.\n\nResponde con la letra."
    },
-   "starter": "def truth_table(f):\n    pass\n",
-   "solution": "def truth_table(f):\n    return [(p, q, f(p, q)) for p in (True, False) for q in (True, False)]\n",
    "hint": {
-    "en": "A list comprehension with two `for` parts, `p` first and then `q`, both over `(True, False)`.",
-    "es": "Una comprensión de listas con dos partes `for`, primero `p` y luego `q`, ambas sobre `(True, False)`."
+    "en": "Name each option: converse, inverse, contrapositive or negation. Only one of those is equivalent to p → q.",
+    "es": "Nombra cada opción: recíproca, inversa, contrarrecíproca o negación. Solo una de ellas es equivalente a p → q."
    },
-   "tests": [
-    [
-     "truth_table(lambda p, q: p and q)",
-     "[(True, True, True), (True, False, False), (False, True, False), (False, False, False)]"
-    ],
-    [
-     "[row[2] for row in truth_table(lambda p, q: p or q)]",
-     "[True, True, True, False]"
-    ],
-    [
-     "len(truth_table(lambda p, q: not p))",
-     "4"
-    ],
-    [
-     "truth_table(lambda p, q: p == q)[1]",
-     "(True, False, False)"
-    ]
-   ]
+   "answer": [
+    "C",
+    "c)",
+    "(c)"
+   ],
+   "answerLabel": {
+    "en": "Letter",
+    "es": "Letra"
+   },
+   "starter": "",
+   "solution": {
+    "en": "With p = weekday and q = lab open:\n= A: q → p (converse)\n= B: ¬p → ¬q (inverse)\n= C: ¬q → ¬p (contrapositive)\n= D: p ∧ ¬q (negation)\n---\nOnly the contrapositive has the same truth table as p → q.\n∴ C",
+    "es": "Con p = día hábil y q = laboratorio abierto:\n= A: q → p (recíproca)\n= B: ¬p → ¬q (inversa)\n= C: ¬q → ¬p (contrarrecíproca)\n= D: p ∧ ¬q (negación)\n---\nSolo la contrarrecíproca tiene la misma tabla de verdad que p → q.\n∴ C"
+   }
+  },
+  {
+   "id": "dm-quantifier-domain",
+   "lang": "paper",
+   "title": {
+    "en": "Quantifiers over a small domain",
+    "es": "Cuantificadores en un dominio pequeño"
+   },
+   "prompt": {
+    "en": "Let the domain be D = {1, 2, 3, 4}. For how many values of x ∈ D is the statement **∀y ∈ D (x·y ≤ 8)** true?",
+    "es": "Sea el dominio D = {1, 2, 3, 4}. ¿Para cuántos valores de x ∈ D es verdadera la afirmación **∀y ∈ D (x·y ≤ 8)**?"
+   },
+   "hint": {
+    "en": "For a fixed x, the worst case is the largest y. Check x·4 ≤ 8 for each x.",
+    "es": "Para un x fijo, el peor caso es el y más grande. Revisa x·4 ≤ 8 para cada x."
+   },
+   "answer": [
+    "2",
+    "two",
+    "dos"
+   ],
+   "answerLabel": {
+    "en": "How many x",
+    "es": "Cuántos x"
+   },
+   "starter": "",
+   "solution": {
+    "en": "For a fixed x, \"∀y (x·y ≤ 8)\" holds exactly when the largest product x·4 is ≤ 8.\n= x = 1: 4 ≤ 8 ✓   x = 2: 8 ≤ 8 ✓\n= x = 3: 12 > 8 ✗  x = 4: 16 > 8 ✗\n---\nTwo values (x = 1 and x = 2) work.\n∴ 2",
+    "es": "Para un x fijo, \"∀y (x·y ≤ 8)\" vale exactamente cuando el producto mayor x·4 es ≤ 8.\n= x = 1: 4 ≤ 8 ✓   x = 2: 8 ≤ 8 ✓\n= x = 3: 12 > 8 ✗  x = 4: 16 > 8 ✗\n---\nDos valores (x = 1 y x = 2) funcionan.\n∴ 2"
+   }
+  },
+  {
+   "id": "dm-bad-proof",
+   "lang": "paper",
+   "title": {
+    "en": "Find the broken line",
+    "es": "Encuentra la línea rota"
+   },
+   "prompt": {
+    "en": "This \"proof\" that 2 = 1 has exactly one invalid step. Which line number is it?\n\n1. Let a = b (both nonzero).\n2. Then a² = ab.\n3. So a² − b² = ab − b².\n4. So (a + b)(a − b) = b(a − b).\n5. So a + b = b.\n6. So 2b = b.\n7. So 2 = 1.",
+    "es": "Esta \"demostración\" de que 2 = 1 tiene exactamente un paso inválido. ¿Qué número de línea es?\n\n1. Sea a = b (ambos distintos de cero).\n2. Entonces a² = ab.\n3. Así que a² − b² = ab − b².\n4. Así que (a + b)(a − b) = b(a − b).\n5. Así que a + b = b.\n6. Así que 2b = b.\n7. Así que 2 = 1."
+   },
+   "hint": {
+    "en": "Every line is ordinary algebra except one operation that is only allowed when a certain quantity is not zero. What is a − b here?",
+    "es": "Cada línea es álgebra común salvo una operación que solo se permite cuando cierta cantidad no es cero. ¿Cuánto vale a − b aquí?"
+   },
+   "answer": [
+    "5",
+    "line 5",
+    "línea 5",
+    "linea 5"
+   ],
+   "answerLabel": {
+    "en": "Line number",
+    "es": "Número de línea"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Lines 2–4 multiply, subtract and factor: all valid.\nLine 5 divides both sides by (a − b).\n---\nBut a = b, so a − b = 0, and dividing by zero is not allowed.\nLine 4 is true (0 = 0); line 5 does not follow from it.\n∴ Line 5",
+    "es": "Las líneas 2–4 multiplican, restan y factorizan: todo válido.\nLa línea 5 divide ambos lados entre (a − b).\n---\nPero a = b, así que a − b = 0, y no se permite dividir entre cero.\nLa línea 4 es verdadera (0 = 0); la línea 5 no se deduce de ella.\n∴ Línea 5"
+   }
   }
  ],
  "sets-relations-functions": [
   {
-   "id": "set-ops",
+   "id": "dm-div-2-or-5",
+   "lang": "paper",
    "title": {
-    "en": "Union, intersection, difference",
-    "es": "Unión, intersección, diferencia"
+    "en": "Divisible by 2 or 5",
+    "es": "Divisibles entre 2 o 5"
    },
    "prompt": {
-    "en": "Write `set_summary(a, b)` that returns a tuple of three **sorted lists**: the union, the intersection, and `a` minus `b`.",
-    "es": "Escribe `set_summary(a, b)` que devuelva una tupla de tres **listas ordenadas**: la unión, la intersección y `a` menos `b`."
+    "en": "Let U = {1, 2, …, 20}, A = the multiples of 2 in U and B = the multiples of 5 in U. What is **|A ∪ B|**?",
+    "es": "Sea U = {1, 2, …, 20}, A = los múltiplos de 2 en U y B = los múltiplos de 5 en U. ¿Cuánto vale **|A ∪ B|**?"
    },
-   "starter": "def set_summary(a, b):\n    pass\n",
-   "solution": "def set_summary(a, b):\n    a, b = set(a), set(b)\n    return (sorted(a | b), sorted(a & b), sorted(a - b))\n",
    "hint": {
-    "en": "Python sets have `|` (union), `&` (intersection) and `-` (difference); wrap each in `sorted()`.",
-    "es": "Los conjuntos de Python tienen `|` (unión), `&` (intersección) y `-` (diferencia); envuelve cada uno en `sorted()`."
+    "en": "Use |A ∪ B| = |A| + |B| − |A ∩ B|. Which numbers are in both?",
+    "es": "Usa |A ∪ B| = |A| + |B| − |A ∩ B|. ¿Qué números están en ambos?"
    },
-   "tests": [
-    [
-     "set_summary({1, 2, 3}, {2, 3, 4})",
-     "([1, 2, 3, 4], [2, 3], [1])"
-    ],
-    [
-     "set_summary(set(), {5})",
-     "([5], [], [])"
-    ],
-    [
-     "set_summary({7, 8}, {7, 8})",
-     "([7, 8], [7, 8], [])"
-    ]
-   ]
+   "answer": [
+    "12",
+    "twelve",
+    "doce"
+   ],
+   "answerLabel": {
+    "en": "|A ∪ B|",
+    "es": "|A ∪ B|"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= |A| = 20/2 = 10, |B| = 20/5 = 4\nA ∩ B = multiples of 10 = {10, 20}, so |A ∩ B| = 2.\n---\n= |A ∪ B| = 10 + 4 − 2 = 12\n∴ 12",
+    "es": "= |A| = 20/2 = 10, |B| = 20/5 = 4\nA ∩ B = múltiplos de 10 = {10, 20}, así que |A ∩ B| = 2.\n---\n= |A ∪ B| = 10 + 4 − 2 = 12\n∴ 12"
+   }
   },
   {
-   "id": "is-function",
+   "id": "dm-power-of-product",
+   "lang": "paper",
    "title": {
-    "en": "Is it a function?",
-    "es": "¿Es una función?"
+    "en": "Subsets of a product",
+    "es": "Subconjuntos de un producto"
    },
    "prompt": {
-    "en": "A relation is a list of `(x, y)` pairs. Write `is_function(pairs, domain)` that returns `True` when every element of `domain` is paired with **exactly one** `y`.",
-    "es": "Una relación es una lista de pares `(x, y)`. Escribe `is_function(pairs, domain)` que devuelva `True` cuando cada elemento de `domain` está emparejado con **exactamente un** `y`."
+    "en": "If |A| = 2 and |B| = 3, how many elements does **P(A × B)** have?",
+    "es": "Si |A| = 2 y |B| = 3, ¿cuántos elementos tiene **P(A × B)**?"
    },
-   "starter": "def is_function(pairs, domain):\n    pass\n",
-   "solution": "def is_function(pairs, domain):\n    outputs = {}\n    for x, y in pairs:\n        outputs.setdefault(x, set()).add(y)\n    return all(len(outputs.get(x, ())) == 1 for x in domain)\n",
    "hint": {
-    "en": "Collect the set of outputs for each `x` in a dictionary, then check that every `x` in the domain has exactly one.",
-    "es": "Reúne el conjunto de salidas de cada `x` en un diccionario y luego revisa que cada `x` del dominio tenga exactamente una."
+    "en": "First find |A × B|, then use |P(X)| = 2^|X|.",
+    "es": "Primero halla |A × B| y luego usa |P(X)| = 2^|X|."
    },
-   "tests": [
-    [
-     "is_function([(1, 'a'), (2, 'b')], {1, 2})",
-     "True"
-    ],
-    [
-     "is_function([(1, 'a'), (1, 'b'), (2, 'c')], {1, 2})",
-     "False"
-    ],
-    [
-     "is_function([(1, 'a')], {1, 2})",
-     "False"
-    ],
-    [
-     "is_function([(1, 'a'), (1, 'a'), (2, 'a')], {1, 2})",
-     "True"
-    ]
-   ]
+   "answer": [
+    "64",
+    "2^6",
+    "2⁶"
+   ],
+   "answerLabel": {
+    "en": "Number of subsets",
+    "es": "Número de subconjuntos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= |A × B| = 2 · 3 = 6\n---\n= |P(A × B)| = 2⁶ = 64\n∴ 64",
+    "es": "= |A × B| = 2 · 3 = 6\n---\n= |P(A × B)| = 2⁶ = 64\n∴ 64"
+   }
   },
   {
-   "id": "symmetric",
+   "id": "dm-refl-sym-count",
+   "lang": "paper",
    "title": {
-    "en": "Is the relation symmetric?",
-    "es": "¿La relación es simétrica?"
+    "en": "Reflexive and symmetric relations",
+    "es": "Relaciones reflexivas y simétricas"
    },
    "prompt": {
-    "en": "A relation is a set of pairs. Write `is_symmetric(rel)` that returns `True` when every pair `(a, b)` has its mirror `(b, a)` in the set too.",
-    "es": "Una relación es un conjunto de pares. Escribe `is_symmetric(rel)` que devuelva `True` cuando cada par `(a, b)` también tiene su espejo `(b, a)` en el conjunto."
+    "en": "How many relations on the set {1, 2, 3} are **both reflexive and symmetric**?",
+    "es": "¿Cuántas relaciones en el conjunto {1, 2, 3} son **reflexivas y simétricas a la vez**?"
    },
-   "starter": "def is_symmetric(rel):\n    pass\n",
-   "solution": "def is_symmetric(rel):\n    return all((b, a) in rel for a, b in rel)\n",
    "hint": {
-    "en": "`all((b, a) in rel for a, b in rel)` checks every pair in one line.",
-    "es": "`all((b, a) in rel for a, b in rel)` revisa cada par en una línea."
+    "en": "The 3 loops are forced. The other 6 pairs come in 3 mirror pairs {(a,b), (b,a)}, and each mirror pair is either fully in or fully out.",
+    "es": "Los 3 lazos son obligatorios. Los otros 6 pares vienen en 3 parejas espejo {(a,b), (b,a)}, y cada pareja está completa adentro o completa afuera."
    },
-   "tests": [
-    [
-     "is_symmetric({(1, 2), (2, 1), (3, 3)})",
-     "True"
-    ],
-    [
-     "is_symmetric({(1, 2)})",
-     "False"
-    ],
-    [
-     "is_symmetric(set())",
-     "True"
-    ]
-   ]
+   "answer": [
+    "8",
+    "2^3",
+    "2³",
+    "eight",
+    "ocho"
+   ],
+   "answerLabel": {
+    "en": "Number of relations",
+    "es": "Número de relaciones"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Reflexive: (1,1), (2,2), (3,3) must all be in, so no choice there.\nSymmetric: the off-diagonal pairs come in mirror pairs:\n= {(1,2),(2,1)}, {(1,3),(3,1)}, {(2,3),(3,2)}\n---\nEach mirror pair is in or out: 2 choices, 3 times.\n= 2 · 2 · 2 = 8\n∴ 8",
+    "es": "Reflexiva: (1,1), (2,2), (3,3) deben estar, así que ahí no hay elección.\nSimétrica: los pares fuera de la diagonal vienen en parejas espejo:\n= {(1,2),(2,1)}, {(1,3),(3,1)}, {(2,3),(3,2)}\n---\nCada pareja está o no está: 2 opciones, 3 veces.\n= 2 · 2 · 2 = 8\n∴ 8"
+   }
+  },
+  {
+   "id": "dm-hasse-30",
+   "lang": "paper",
+   "title": {
+    "en": "Edges in a Hasse diagram",
+    "es": "Aristas de un diagrama de Hasse"
+   },
+   "prompt": {
+    "en": "Draw the Hasse diagram of the divisors of 30 ordered by \"divides\". How many **edges** does it have?",
+    "es": "Dibuja el diagrama de Hasse de los divisores de 30 ordenados por \"divide a\". ¿Cuántas **aristas** tiene?"
+   },
+   "hint": {
+    "en": "30 = 2·3·5. An edge goes from d up to d·p for a prime p, as long as d·p still divides 30.",
+    "es": "30 = 2·3·5. Una arista va de d hacia d·p para un primo p, mientras d·p siga dividiendo a 30."
+   },
+   "answer": [
+    "12",
+    "twelve",
+    "doce"
+   ],
+   "answerLabel": {
+    "en": "Number of edges",
+    "es": "Número de aristas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Divisors: 1, 2, 3, 5, 6, 10, 15, 30. b covers a when b = a·p for a prime p.\n= from 1: 2, 3, 5   (3 edges)\n= from 2: 6, 10  from 3: 6, 15  from 5: 10, 15   (6 edges)\n= from 6, 10, 15: 30   (3 edges)\n---\nThe diagram is a cube: 8 corners, 12 edges.\n= 3 + 6 + 3 = 12\n∴ 12",
+    "es": "Divisores: 1, 2, 3, 5, 6, 10, 15, 30. b cubre a a cuando b = a·p con p primo.\n= desde 1: 2, 3, 5   (3 aristas)\n= desde 2: 6, 10  desde 3: 6, 15  desde 5: 10, 15   (6 aristas)\n= desde 6, 10, 15: 30   (3 aristas)\n---\nEl diagrama es un cubo: 8 vértices, 12 aristas.\n= 3 + 6 + 3 = 12\n∴ 12"
+   }
+  },
+  {
+   "id": "dm-onto-count",
+   "lang": "paper",
+   "title": {
+    "en": "Counting onto functions",
+    "es": "Contar funciones sobreyectivas"
+   },
+   "prompt": {
+    "en": "How many functions from {1, 2, 3, 4} to {a, b} are **surjective** (onto)?",
+    "es": "¿Cuántas funciones de {1, 2, 3, 4} a {a, b} son **sobreyectivas**?"
+   },
+   "hint": {
+    "en": "Count all functions, then remove the ones that miss a or miss b.",
+    "es": "Cuenta todas las funciones y luego quita las que no alcanzan a o no alcanzan b."
+   },
+   "answer": [
+    "14",
+    "fourteen",
+    "catorce"
+   ],
+   "answerLabel": {
+    "en": "Number of functions",
+    "es": "Número de funciones"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Each of the 4 inputs has 2 possible outputs:\n= all functions = 2⁴ = 16\n---\nNot onto means everything goes to a, or everything goes to b: 2 functions.\n= 16 − 2 = 14\n∴ 14",
+    "es": "Cada una de las 4 entradas tiene 2 salidas posibles:\n= todas las funciones = 2⁴ = 16\n---\nNo sobreyectiva significa que todo va a a, o todo va a b: 2 funciones.\n= 16 − 2 = 14\n∴ 14"
+   }
+  }
+ ],
+ "discrete-induction-recursion": [
+  {
+   "id": "dm-odd-sum-step",
+   "lang": "paper",
+   "title": {
+    "en": "The term the step adds",
+    "es": "El término que agrega el paso"
+   },
+   "prompt": {
+    "en": "You are proving 1 + 3 + 5 + … + (2n − 1) = n² by induction. In the inductive step you assume the sum of the first k odd numbers is k². Which term do you add to that sum to get the sum of the first k + 1 odd numbers? (Write it in terms of k.)",
+    "es": "Estás demostrando 1 + 3 + 5 + … + (2n − 1) = n² por inducción. En el paso inductivo supones que la suma de los primeros k impares es k². ¿Qué término sumas a esa suma para obtener la de los primeros k + 1 impares? (Escríbelo en términos de k.)"
+   },
+   "hint": {
+    "en": "The n-th odd number is 2n − 1. Substitute n = k + 1.",
+    "es": "El n-ésimo impar es 2n − 1. Sustituye n = k + 1."
+   },
+   "answer": [
+    "2k+1",
+    "1+2k",
+    "2(k+1)-1",
+    "2*k+1"
+   ],
+   "answerLabel": {
+    "en": "Term (in k)",
+    "es": "Término (en k)"
+   },
+   "starter": "",
+   "solution": {
+    "en": "The (k + 1)-th odd number is 2(k + 1) − 1 = 2k + 1.\n---\nThen the step closes:\n= k² + (2k + 1) = (k + 1)² ✓\n∴ 2k + 1",
+    "es": "El (k + 1)-ésimo impar es 2(k + 1) − 1 = 2k + 1.\n---\nEntonces el paso cierra:\n= k² + (2k + 1) = (k + 1)² ✓\n∴ 2k + 1"
+   }
+  },
+  {
+   "id": "dm-frobenius-3-5",
+   "lang": "paper",
+   "title": {
+    "en": "The last amount you cannot pay",
+    "es": "El último monto que no puedes pagar"
+   },
+   "prompt": {
+    "en": "With unlimited 3-cent and 5-cent stamps, what is the **largest** amount (in cents) that **cannot** be paid exactly?",
+    "es": "Con estampillas ilimitadas de 3 y 5 centavos, ¿cuál es el monto **más grande** (en centavos) que **no** se puede pagar exactamente?"
+   },
+   "hint": {
+    "en": "List which of 1, 2, 3, … can be made. Once three consecutive amounts work, adding 3s covers everything after them (strong induction with 3 base cases).",
+    "es": "Lista cuáles de 1, 2, 3, … se pueden formar. Cuando tres montos consecutivos funcionan, sumar 3 cubre todo lo que sigue (inducción fuerte con 3 casos base)."
+   },
+   "answer": [
+    "7",
+    "seven",
+    "siete"
+   ],
+   "answerLabel": {
+    "en": "Amount in cents",
+    "es": "Monto en centavos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Check small amounts:\n= 1, 2 ✗   3 ✓   4 ✗   5 ✓   6 = 3+3 ✓   7 ✗\n= 8 = 3+5 ✓   9 = 3+3+3 ✓   10 = 5+5 ✓\n---\n8, 9, 10 are three consecutive payable amounts; any n ≥ 11 is (n − 3) + 3, so by strong induction everything from 8 on can be paid.\n∴ 7",
+    "es": "Revisa montos pequeños:\n= 1, 2 ✗   3 ✓   4 ✗   5 ✓   6 = 3+3 ✓   7 ✗\n= 8 = 3+5 ✓   9 = 3+3+3 ✓   10 = 5+5 ✓\n---\n8, 9, 10 son tres montos consecutivos pagables; todo n ≥ 11 es (n − 3) + 3, así que por inducción fuerte todo desde 8 se puede pagar.\n∴ 7"
+   }
+  },
+  {
+   "id": "dm-char-eq-term",
+   "lang": "paper",
+   "title": {
+    "en": "Solve, then evaluate",
+    "es": "Resuelve y luego evalúa"
+   },
+   "prompt": {
+    "en": "Let a₀ = 2, a₁ = 5 and aₙ = 5aₙ₋₁ − 6aₙ₋₂ for n ≥ 2. Find a closed form and use it to compute **a₅**.",
+    "es": "Sean a₀ = 2, a₁ = 5 y aₙ = 5aₙ₋₁ − 6aₙ₋₂ para n ≥ 2. Halla una forma cerrada y úsala para calcular **a₅**."
+   },
+   "hint": {
+    "en": "The characteristic roots are 2 and 3. Fit α + β = 2 and 2α + 3β = 5.",
+    "es": "Las raíces características son 2 y 3. Ajusta α + β = 2 y 2α + 3β = 5."
+   },
+   "answer": [
+    "275",
+    "a5=275"
+   ],
+   "answerLabel": {
+    "en": "a₅",
+    "es": "a₅"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= r² − 5r + 6 = 0 ⟹ r = 2, 3, so aₙ = α·2ⁿ + β·3ⁿ\n= α + β = 2,  2α + 3β = 5 ⟹ β = 1, α = 1\n---\n= aₙ = 2ⁿ + 3ⁿ   (check: a₂ = 25 − 12 = 13 = 4 + 9 ✓)\n= a₅ = 32 + 243 = 275\n∴ 275",
+    "es": "= r² − 5r + 6 = 0 ⟹ r = 2, 3, así que aₙ = α·2ⁿ + β·3ⁿ\n= α + β = 2,  2α + 3β = 5 ⟹ β = 1, α = 1\n---\n= aₙ = 2ⁿ + 3ⁿ   (comprueba: a₂ = 25 − 12 = 13 = 4 + 9 ✓)\n= a₅ = 32 + 243 = 275\n∴ 275"
+   }
+  },
+  {
+   "id": "dm-full-binary-tree",
+   "lang": "paper",
+   "title": {
+    "en": "Leaves and internal nodes",
+    "es": "Hojas y nodos internos"
+   },
+   "prompt": {
+    "en": "Full binary trees are defined recursively: a single node is a full binary tree; and if T₁, T₂ are full binary trees, a new root with T₁ and T₂ as its two subtrees is one. A full binary tree has **10 leaves**. How many **internal** (non-leaf) nodes does it have?",
+    "es": "Los árboles binarios llenos se definen recursivamente: un solo nodo es un árbol binario lleno; y si T₁, T₂ son árboles binarios llenos, una nueva raíz con T₁ y T₂ como sus dos subárboles también lo es. Un árbol binario lleno tiene **10 hojas**. ¿Cuántos nodos **internos** (no hojas) tiene?"
+   },
+   "hint": {
+    "en": "Prove by structural induction that leaves = internal nodes + 1. Check it on the single node and on a root with two leaves.",
+    "es": "Demuestra por inducción estructural que hojas = nodos internos + 1. Compruébalo con un solo nodo y con una raíz con dos hojas."
+   },
+   "answer": [
+    "9",
+    "nine",
+    "nueve",
+    "i=9"
+   ],
+   "answerLabel": {
+    "en": "Internal nodes",
+    "es": "Nodos internos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Claim: ℓ(T) = i(T) + 1 for every full binary tree.\n= Base (one node): ℓ = 1, i = 0 ✓\n= Rule: ℓ = ℓ₁ + ℓ₂ = (i₁ + 1) + (i₂ + 1) = (i₁ + i₂ + 1) + 1 = i + 1 ✓\n> The new root adds one internal node: i = i₁ + i₂ + 1.\n---\n= 10 = i + 1 ⟹ i = 9\n∴ 9",
+    "es": "Afirmación: ℓ(T) = i(T) + 1 para todo árbol binario lleno.\n= Base (un nodo): ℓ = 1, i = 0 ✓\n= Regla: ℓ = ℓ₁ + ℓ₂ = (i₁ + 1) + (i₂ + 1) = (i₁ + i₂ + 1) + 1 = i + 1 ✓\n> La nueva raíz agrega un nodo interno: i = i₁ + i₂ + 1.\n---\n= 10 = i + 1 ⟹ i = 9\n∴ 9"
+   }
+  },
+  {
+   "id": "dm-master-exponent",
+   "lang": "paper",
+   "title": {
+    "en": "Master theorem exponent",
+    "es": "Exponente con el teorema maestro"
+   },
+   "prompt": {
+    "en": "T(n) = 4T(n/2) + n. By the Master theorem, T(n) = Θ(nᵏ). What is k?",
+    "es": "T(n) = 4T(n/2) + n. Por el teorema maestro, T(n) = Θ(nᵏ). ¿Cuánto vale k?"
+   },
+   "hint": {
+    "en": "Compare d = 1 with log₂ 4.",
+    "es": "Compara d = 1 con log₂ 4."
+   },
+   "answer": [
+    "2",
+    "two",
+    "dos",
+    "k=2"
+   ],
+   "answerLabel": {
+    "en": "k",
+    "es": "k"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= a = 4, b = 2, d = 1\n= log_b a = log₂ 4 = 2 > d = 1   (leaves dominate)\n---\n= T(n) = Θ(n^(log₂ 4)) = Θ(n²)\n∴ k = 2",
+    "es": "= a = 4, b = 2, d = 1\n= log_b a = log₂ 4 = 2 > d = 1   (dominan las hojas)\n---\n= T(n) = Θ(n^(log₂ 4)) = Θ(n²)\n∴ k = 2"
+   }
+  }
+ ],
+ "discrete-number-theory": [
+  {
+   "id": "dm-negative-remainder",
+   "lang": "paper",
+   "title": {
+    "en": "A negative dividend",
+    "es": "Un dividendo negativo"
+   },
+   "prompt": {
+    "en": "Write −17 = 5q + r with integers q and r and **0 ≤ r < 5**. What is **r**?",
+    "es": "Escribe −17 = 5q + r con q y r enteros y **0 ≤ r < 5**. ¿Cuánto vale **r**?"
+   },
+   "hint": {
+    "en": "Pick q so that 5q is the largest multiple of 5 that is ≤ −17.",
+    "es": "Elige q para que 5q sea el mayor múltiplo de 5 que sea ≤ −17."
+   },
+   "answer": [
+    "3",
+    "three",
+    "tres",
+    "r=3"
+   ],
+   "answerLabel": {
+    "en": "r",
+    "es": "r"
+   },
+   "starter": "",
+   "solution": {
+    "en": "The multiples of 5 near −17 are −15 and −20. −15 > −17, so take −20 = 5·(−4).\n---\n= −17 = 5·(−4) + 3, and 0 ≤ 3 < 5 ✓\n∴ r = 3",
+    "es": "Los múltiplos de 5 cerca de −17 son −15 y −20. −15 > −17, así que toma −20 = 5·(−4).\n---\n= −17 = 5·(−4) + 3, y 0 ≤ 3 < 5 ✓\n∴ r = 3"
+   }
+  },
+  {
+   "id": "dm-euclid-gcd",
+   "lang": "paper",
+   "title": {
+    "en": "Euclid by hand",
+    "es": "Euclides a mano"
+   },
+   "prompt": {
+    "en": "Use the Euclidean algorithm to compute **gcd(1071, 462)**.",
+    "es": "Usa el algoritmo de Euclides para calcular **mcd(1071, 462)**."
+   },
+   "hint": {
+    "en": "Start with 1071 = 2·462 + 147 and keep dividing the previous divisor by the remainder.",
+    "es": "Empieza con 1071 = 2·462 + 147 y sigue dividiendo el divisor anterior entre el residuo."
+   },
+   "answer": [
+    "21",
+    "twenty-one",
+    "veintiuno",
+    "gcd=21",
+    "mcd=21"
+   ],
+   "answerLabel": {
+    "en": "gcd",
+    "es": "mcd"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= 1071 = 2·462 + 147\n= 462 = 3·147 + 21\n= 147 = 7·21 + 0\n---\nThe last nonzero remainder is 21.\n∴ 21",
+    "es": "= 1071 = 2·462 + 147\n= 462 = 3·147 + 21\n= 147 = 7·21 + 0\n---\nEl último residuo distinto de cero es 21.\n∴ 21"
+   }
+  },
+  {
+   "id": "dm-inverse-11-26",
+   "lang": "paper",
+   "title": {
+    "en": "A modular inverse",
+    "es": "Un inverso modular"
+   },
+   "prompt": {
+    "en": "Find the inverse of 11 modulo 26: the number x with 0 ≤ x < 26 and **11x ≡ 1 (mod 26)**.",
+    "es": "Halla el inverso de 11 módulo 26: el número x con 0 ≤ x < 26 y **11x ≡ 1 (mód 26)**."
+   },
+   "hint": {
+    "en": "Run Euclid on 26 and 11, then substitute backwards to write 1 = 26s + 11t. The answer is t reduced modulo 26.",
+    "es": "Aplica Euclides a 26 y 11 y sustituye hacia atrás para escribir 1 = 26s + 11t. La respuesta es t reducido módulo 26."
+   },
+   "answer": [
+    "19",
+    "nineteen",
+    "diecinueve",
+    "x=19"
+   ],
+   "answerLabel": {
+    "en": "x",
+    "es": "x"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= 26 = 2·11 + 4\n= 11 = 2·4 + 3\n= 4 = 1·3 + 1\n---\n= 1 = 4 − 3 = 4 − (11 − 2·4) = 3·4 − 11\n= = 3(26 − 2·11) − 11 = 3·26 − 7·11\nSo 11·(−7) ≡ 1 and −7 ≡ 19 (mod 26).\n= check: 11·19 = 209 = 8·26 + 1 ✓\n∴ 19",
+    "es": "= 26 = 2·11 + 4\n= 11 = 2·4 + 3\n= 4 = 1·3 + 1\n---\n= 1 = 4 − 3 = 4 − (11 − 2·4) = 3·4 − 11\n= = 3(26 − 2·11) − 11 = 3·26 − 7·11\nAsí que 11·(−7) ≡ 1 y −7 ≡ 19 (mód 26).\n= comprobación: 11·19 = 209 = 8·26 + 1 ✓\n∴ 19"
+   }
+  },
+  {
+   "id": "dm-fermat-power",
+   "lang": "paper",
+   "title": {
+    "en": "A power with Fermat",
+    "es": "Una potencia con Fermat"
+   },
+   "prompt": {
+    "en": "Compute **2¹⁰⁰ mod 13** (a number from 0 to 12).",
+    "es": "Calcula **2¹⁰⁰ mód 13** (un número de 0 a 12)."
+   },
+   "hint": {
+    "en": "13 is prime, so 2¹² ≡ 1 (mod 13). Write 100 = 12q + r.",
+    "es": "13 es primo, así que 2¹² ≡ 1 (mód 13). Escribe 100 = 12q + r."
+   },
+   "answer": [
+    "3",
+    "three",
+    "tres"
+   ],
+   "answerLabel": {
+    "en": "2¹⁰⁰ mod 13",
+    "es": "2¹⁰⁰ mód 13"
+   },
+   "starter": "",
+   "solution": {
+    "en": "By Fermat, 2¹² ≡ 1 (mod 13). 100 = 8·12 + 4.\n---\n= 2¹⁰⁰ = (2¹²)⁸·2⁴ ≡ 1·16 ≡ 3 (mod 13)\n∴ 3",
+    "es": "Por Fermat, 2¹² ≡ 1 (mód 13). 100 = 8·12 + 4.\n---\n= 2¹⁰⁰ = (2¹²)⁸·2⁴ ≡ 1·16 ≡ 3 (mód 13)\n∴ 3"
+   }
+  },
+  {
+   "id": "dm-rsa-d",
+   "lang": "paper",
+   "title": {
+    "en": "The private exponent",
+    "es": "El exponente privado"
+   },
+   "prompt": {
+    "en": "An RSA key uses p = 3, q = 11 and public exponent e = 3. Find the private exponent **d**, the number with 0 < d < φ(n) and e·d ≡ 1 (mod φ(n)).",
+    "es": "Una clave RSA usa p = 3, q = 11 y exponente público e = 3. Halla el exponente privado **d**, el número con 0 < d < φ(n) y e·d ≡ 1 (mód φ(n))."
+   },
+   "hint": {
+    "en": "φ(n) = (p − 1)(q − 1). Which multiple of 3 is one more than a multiple of φ(n)?",
+    "es": "φ(n) = (p − 1)(q − 1). ¿Qué múltiplo de 3 es uno más que un múltiplo de φ(n)?"
+   },
+   "answer": [
+    "7",
+    "seven",
+    "siete",
+    "d=7"
+   ],
+   "answerLabel": {
+    "en": "d",
+    "es": "d"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= n = 33,  φ(n) = 2·10 = 20\nWe need 3d ≡ 1 (mod 20).\n---\n= 20 = 6·3 + 2,  3 = 1·2 + 1 ⟹ 1 = 3 − 2 = 3 − (20 − 6·3) = 7·3 − 20\n= check: 3·7 = 21 = 20 + 1 ✓\n∴ d = 7",
+    "es": "= n = 33,  φ(n) = 2·10 = 20\nNecesitamos 3d ≡ 1 (mód 20).\n---\n= 20 = 6·3 + 2,  3 = 1·2 + 1 ⟹ 1 = 3 − 2 = 3 − (20 − 6·3) = 7·3 − 20\n= comprobación: 3·7 = 21 = 20 + 1 ✓\n∴ d = 7"
+   }
   }
  ],
  "discrete-graph-theory": [
   {
-   "id": "degrees",
+   "id": "dm-cubic-edges",
+   "lang": "paper",
    "title": {
-    "en": "Vertex degrees",
-    "es": "Grados de los vértices"
+    "en": "Edges from degrees",
+    "es": "Aristas a partir de grados"
    },
    "prompt": {
-    "en": "An undirected graph is a list of edges `(u, v)`. Write `degrees(edges)` that returns a dictionary from each vertex to its degree (number of edges touching it).",
-    "es": "Un grafo no dirigido es una lista de aristas `(u, v)`. Escribe `degrees(edges)` que devuelva un diccionario de cada vértice a su grado (número de aristas que lo tocan)."
+    "en": "A graph has 10 vertices and every vertex has degree 3. How many **edges** does it have?",
+    "es": "Un grafo tiene 10 vértices y cada vértice tiene grado 3. ¿Cuántas **aristas** tiene?"
    },
-   "starter": "def degrees(edges):\n    pass\n",
-   "solution": "def degrees(edges):\n    deg = {}\n    for u, v in edges:\n        deg[u] = deg.get(u, 0) + 1\n        deg[v] = deg.get(v, 0) + 1\n    return deg\n",
    "hint": {
-    "en": "Each edge adds 1 to both of its ends. Use `deg.get(x, 0) + 1`.",
-    "es": "Cada arista suma 1 a sus dos extremos. Usa `deg.get(x, 0) + 1`."
+    "en": "Handshake lemma: the degrees add up to twice the number of edges.",
+    "es": "Lema del apretón de manos: los grados suman el doble del número de aristas."
    },
-   "tests": [
-    [
-     "degrees([('A', 'B'), ('B', 'C'), ('A', 'C'), ('C', 'D')])",
-     "{'A': 2, 'B': 2, 'C': 3, 'D': 1}"
-    ],
-    [
-     "degrees([])",
-     "{}"
-    ],
-    [
-     "sum(degrees([(1, 2), (2, 3), (3, 1)]).values())",
-     "6"
-    ]
-   ]
+   "answer": [
+    "15",
+    "fifteen",
+    "quince"
+   ],
+   "answerLabel": {
+    "en": "Number of edges",
+    "es": "Número de aristas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= Σ deg(v) = 10·3 = 30\n---\n= 2|E| = 30 ⟹ |E| = 15\n∴ 15   (the Petersen graph is one such graph)",
+    "es": "= Σ grad(v) = 10·3 = 30\n---\n= 2|E| = 30 ⟹ |E| = 15\n∴ 15   (el grafo de Petersen es uno de ellos)"
+   }
   },
   {
-   "id": "connected",
+   "id": "dm-k5-spanning",
+   "lang": "paper",
    "title": {
-    "en": "Is it connected?",
-    "es": "¿Es conexo?"
+    "en": "From K₅ to a spanning tree",
+    "es": "De K₅ a un árbol generador"
    },
    "prompt": {
-    "en": "Write `is_connected(vertices, edges)` that returns `True` when every vertex can reach every other one by following edges (undirected).",
-    "es": "Escribe `is_connected(vertices, edges)` que devuelva `True` cuando cada vértice puede llegar a todos los demás siguiendo aristas (no dirigidas)."
+    "en": "How many edges must you delete from the complete graph K₅ to leave a spanning tree?",
+    "es": "¿Cuántas aristas debes borrar del grafo completo K₅ para que quede un árbol generador?"
    },
-   "starter": "def is_connected(vertices, edges):\n    # build neighbours, then explore from one vertex\n    pass\n",
-   "solution": "def is_connected(vertices, edges):\n    vertices = list(vertices)\n    if not vertices:\n        return True\n    nbrs = {v: [] for v in vertices}\n    for u, v in edges:\n        nbrs[u].append(v)\n        nbrs[v].append(u)\n    seen, stack = {vertices[0]}, [vertices[0]]\n    while stack:\n        for w in nbrs[stack.pop()]:\n            if w not in seen:\n                seen.add(w)\n                stack.append(w)\n    return len(seen) == len(vertices)\n",
    "hint": {
-    "en": "Start from any vertex, visit neighbours with a stack (or queue) and a `seen` set, then compare how many you reached with the total.",
-    "es": "Empieza en cualquier vértice, visita vecinos con una pila (o cola) y un conjunto `seen`, y compara cuántos alcanzaste con el total."
+    "en": "Count the edges of K₅, then the edges of any tree on 5 vertices.",
+    "es": "Cuenta las aristas de K₅ y luego las de cualquier árbol con 5 vértices."
    },
-   "tests": [
-    [
-     "is_connected(['A', 'B', 'C'], [('A', 'B'), ('B', 'C')])",
-     "True"
-    ],
-    [
-     "is_connected(['A', 'B', 'C', 'D'], [('A', 'B'), ('C', 'D')])",
-     "False"
-    ],
-    [
-     "is_connected([1], [])",
-     "True"
-    ],
-    [
-     "is_connected([1, 2], [])",
-     "False"
-    ]
-   ]
+   "answer": [
+    "6",
+    "six",
+    "seis"
+   ],
+   "answerLabel": {
+    "en": "Edges to delete",
+    "es": "Aristas a borrar"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= |E(K₅)| = 5·4/2 = 10\n= a spanning tree on 5 vertices has 5 − 1 = 4 edges\n---\n= 10 − 4 = 6\n∴ 6",
+    "es": "= |E(K₅)| = 5·4/2 = 10\n= un árbol generador con 5 vértices tiene 5 − 1 = 4 aristas\n---\n= 10 − 4 = 6\n∴ 6"
+   }
   },
   {
-   "id": "shortest-hops",
+   "id": "dm-konigsberg-fix",
+   "lang": "paper",
    "title": {
-    "en": "Fewest hops",
-    "es": "Menos saltos"
+    "en": "Fixing Königsberg",
+    "es": "Arreglar Königsberg"
    },
    "prompt": {
-    "en": "Write `hops(edges, start, goal)` for an undirected graph that returns the fewest edges needed to get from `start` to `goal`, or `-1` if it cannot be reached. Use breadth-first search.",
-    "es": "Escribe `hops(edges, start, goal)` para un grafo no dirigido que devuelva la menor cantidad de aristas para ir de `start` a `goal`, o `-1` si no se puede llegar. Usa búsqueda en anchura."
+    "en": "The Königsberg graph has 4 land masses with degrees 5, 3, 3, 3. What is the **smallest number of new bridges** (edges, parallel ones allowed) to add so that an **Euler circuit** exists?",
+    "es": "El grafo de Königsberg tiene 4 zonas con grados 5, 3, 3, 3. ¿Cuál es el **menor número de puentes nuevos** (aristas, se permiten paralelas) que hay que agregar para que exista un **circuito de Euler**?"
    },
-   "starter": "from collections import deque\n\ndef hops(edges, start, goal):\n    pass\n",
-   "solution": "from collections import deque\n\ndef hops(edges, start, goal):\n    nbrs = {}\n    for u, v in edges:\n        nbrs.setdefault(u, []).append(v)\n        nbrs.setdefault(v, []).append(u)\n    dist, queue = {start: 0}, deque([start])\n    while queue:\n        x = queue.popleft()\n        if x == goal:\n            return dist[x]\n        for y in nbrs.get(x, []):\n            if y not in dist:\n                dist[y] = dist[x] + 1\n                queue.append(y)\n    return -1\n",
    "hint": {
-    "en": "BFS visits vertices in order of distance: keep `dist` for each vertex you reach and a `deque` of vertices to explore.",
-    "es": "BFS visita los vértices en orden de distancia: guarda `dist` de cada vértice que alcanzas y una `deque` de vértices por explorar."
+    "en": "Every degree must become even, and one new edge changes the degree of exactly two vertices by 1.",
+    "es": "Todo grado debe volverse par, y una arista nueva cambia en 1 el grado de exactamente dos vértices."
    },
-   "tests": [
-    [
-     "hops([('A', 'B'), ('B', 'C'), ('C', 'D'), ('A', 'D')], 'A', 'C')",
-     "2"
-    ],
-    [
-     "hops([('A', 'B')], 'A', 'A')",
-     "0"
-    ],
-    [
-     "hops([('A', 'B'), ('C', 'D')], 'A', 'D')",
-     "-1"
-    ]
-   ]
+   "answer": [
+    "2",
+    "two",
+    "dos"
+   ],
+   "answerLabel": {
+    "en": "New bridges",
+    "es": "Puentes nuevos"
+   },
+   "starter": "",
+   "solution": {
+    "en": "All 4 vertices have odd degree. Each new edge fixes at most 2 of them, so at least 4/2 = 2 edges are needed.\n---\n2 edges suffice: pair the odd vertices (A with B, C with D). All degrees become even (6, 4, 4, 4) and the graph stays connected.\n∴ 2",
+    "es": "Los 4 vértices tienen grado impar. Cada arista nueva arregla a lo más 2, así que se necesitan al menos 4/2 = 2.\n---\n2 aristas bastan: empareja los impares (A con B, C con D). Todos los grados quedan pares (6, 4, 4, 4) y el grafo sigue conexo.\n∴ 2"
+   }
+  },
+  {
+   "id": "dm-tree-leaves",
+   "lang": "paper",
+   "title": {
+    "en": "Counting leaves",
+    "es": "Contar hojas"
+   },
+   "prompt": {
+    "en": "A tree has exactly 4 vertices of degree 3, exactly 2 vertices of degree 2, and every other vertex is a leaf (degree 1). How many **leaves** does it have?",
+    "es": "Un árbol tiene exactamente 4 vértices de grado 3, exactamente 2 de grado 2, y todos los demás son hojas (grado 1). ¿Cuántas **hojas** tiene?"
+   },
+   "hint": {
+    "en": "Call the number of leaves L. Write the number of vertices and edges in terms of L and use the handshake lemma.",
+    "es": "Llama L al número de hojas. Escribe el número de vértices y de aristas en términos de L y usa el lema del apretón de manos."
+   },
+   "answer": [
+    "6",
+    "six",
+    "seis",
+    "l=6"
+   ],
+   "answerLabel": {
+    "en": "Number of leaves",
+    "es": "Número de hojas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= vertices n = 4 + 2 + L = 6 + L\n= edges = n − 1 = 5 + L\n---\n= Σ deg = 4·3 + 2·2 + L = 16 + L = 2(5 + L)\n= 16 + L = 10 + 2L ⟹ L = 6\n∴ 6",
+    "es": "= vértices n = 4 + 2 + L = 6 + L\n= aristas = n − 1 = 5 + L\n---\n= Σ grad = 4·3 + 2·2 + L = 16 + L = 2(5 + L)\n= 16 + L = 10 + 2L ⟹ L = 6\n∴ 6"
+   }
+  },
+  {
+   "id": "dm-planar-faces",
+   "lang": "paper",
+   "title": {
+    "en": "Faces of a planar graph",
+    "es": "Caras de un grafo plano"
+   },
+   "prompt": {
+    "en": "A connected planar graph has 10 vertices and 15 edges. How many **faces** (including the outer face) does any planar drawing of it have?",
+    "es": "Un grafo plano conexo tiene 10 vértices y 15 aristas. ¿Cuántas **caras** (incluida la exterior) tiene cualquier dibujo plano de él?"
+   },
+   "hint": {
+    "en": "Euler's formula: v − e + f = 2.",
+    "es": "Fórmula de Euler: v − e + f = 2."
+   },
+   "answer": [
+    "7",
+    "seven",
+    "siete",
+    "f=7"
+   ],
+   "answerLabel": {
+    "en": "Number of faces",
+    "es": "Número de caras"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= v − e + f = 2\n= 10 − 15 + f = 2\n---\n= f = 7\n∴ 7",
+    "es": "= v − e + f = 2\n= 10 − 15 + f = 2\n---\n= f = 7\n∴ 7"
+   }
   }
  ],
  "combinatorics-discrete-probability": [
   {
-   "id": "choose",
+   "id": "dm-bitstring-ie",
+   "lang": "paper",
    "title": {
-    "en": "n choose k",
-    "es": "n en k (combinaciones)"
+    "en": "Starts with 1 or ends with 00",
+    "es": "Empieza con 1 o termina en 00"
    },
    "prompt": {
-    "en": "Write `choose(n, k)` that returns how many ways there are to pick `k` items from `n` (order does not matter), without `math.comb`. Return `0` when `k > n`.",
-    "es": "Escribe `choose(n, k)` que devuelva de cuántas formas se pueden elegir `k` elementos de `n` (sin importar el orden), sin `math.comb`. Devuelve `0` cuando `k > n`."
+    "en": "How many bit strings of length 8 **start with 1 or end with 00** (or both)?",
+    "es": "¿Cuántas cadenas de bits de longitud 8 **empiezan con 1 o terminan en 00** (o ambas cosas)?"
    },
-   "starter": "def choose(n, k):\n    pass\n",
-   "solution": "def choose(n, k):\n    if k < 0 or k > n:\n        return 0\n    result = 1\n    for i in range(1, k + 1):\n        result = result * (n - k + i) // i\n    return result\n",
    "hint": {
-    "en": "C(n, k) = n! / (k! (n − k)!). Multiply and divide step by step to keep every value a whole number.",
-    "es": "C(n, k) = n! / (k! (n − k)!). Multiplica y divide paso a paso para que cada valor sea entero."
+    "en": "Count each condition with the product rule, then subtract the strings that satisfy both.",
+    "es": "Cuenta cada condición con la regla del producto y luego resta las cadenas que cumplen ambas."
    },
-   "tests": [
-    [
-     "choose(5, 2)",
-     "10"
-    ],
-    [
-     "choose(10, 0)",
-     "1"
-    ],
-    [
-     "choose(3, 5)",
-     "0"
-    ],
-    [
-     "choose(52, 5)",
-     "2598960"
-    ]
-   ]
+   "answer": [
+    "160"
+   ],
+   "answerLabel": {
+    "en": "Number of strings",
+    "es": "Número de cadenas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "= start with 1: the other 7 bits are free, 2⁷ = 128\n= end with 00: the first 6 bits are free, 2⁶ = 64\n= both: 1 _ _ _ _ _ 0 0, five free bits, 2⁵ = 32\n---\n= 128 + 64 − 32 = 160\n∴ 160",
+    "es": "= empiezan con 1: los otros 7 bits son libres, 2⁷ = 128\n= terminan en 00: los primeros 6 bits son libres, 2⁶ = 64\n= ambas: 1 _ _ _ _ _ 0 0, cinco bits libres, 2⁵ = 32\n---\n= 128 + 64 − 32 = 160\n∴ 160"
+   }
   },
   {
-   "id": "dice-sum",
+   "id": "dm-stars-bars",
+   "lang": "paper",
    "title": {
-    "en": "Chance of a dice total",
-    "es": "Probabilidad de una suma de dados"
+    "en": "Sharing identical candies",
+    "es": "Repartir dulces idénticos"
    },
    "prompt": {
-    "en": "Two fair six-sided dice are rolled. Write `p_sum(total)` that returns the probability that they add up to `total`, rounded to 4 decimals.",
-    "es": "Se lanzan dos dados justos de seis caras. Escribe `p_sum(total)` que devuelva la probabilidad de que sumen `total`, redondeada a 4 decimales."
+    "en": "In how many ways can **10 identical candies** be given to **4 children** (a child may get none)?",
+    "es": "¿De cuántas formas se pueden dar **10 dulces idénticos** a **4 niños** (un niño puede no recibir ninguno)?"
    },
-   "starter": "def p_sum(total):\n    # count the favourable outcomes out of 36\n    pass\n",
-   "solution": "def p_sum(total):\n    hits = sum(1 for a in range(1, 7) for b in range(1, 7) if a + b == total)\n    return round(hits / 36, 4)\n",
    "hint": {
-    "en": "List all 36 pairs `(a, b)`, count those with `a + b == total`, divide by 36 and `round(..., 4)`.",
-    "es": "Recorre los 36 pares `(a, b)`, cuenta los que cumplen `a + b == total`, divide entre 36 y usa `round(..., 4)`."
+    "en": "Stars and bars: 10 stars and 3 bars in a row.",
+    "es": "Estrellas y barras: 10 estrellas y 3 barras en fila."
    },
-   "tests": [
-    [
-     "p_sum(7)",
-     "0.1667"
-    ],
-    [
-     "p_sum(2)",
-     "0.0278"
-    ],
-    [
-     "p_sum(12)",
-     "0.0278"
-    ],
-    [
-     "p_sum(13)",
-     "0.0"
-    ]
-   ]
+   "answer": [
+    "286",
+    "C(13,3)",
+    "C(13,10)"
+   ],
+   "answerLabel": {
+    "en": "Number of ways",
+    "es": "Número de formas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "A distribution is a row of 10 stars and 3 bars (4 groups need 3 dividers): 13 positions.\n---\n= choose the 3 bar positions: C(13, 3) = 13·12·11/6 = 286\n∴ 286",
+    "es": "Un reparto es una fila de 10 estrellas y 3 barras (4 grupos necesitan 3 divisiones): 13 posiciones.\n---\n= elige las 3 posiciones de barra: C(13, 3) = 13·12·11/6 = 286\n∴ 286"
+   }
   },
   {
-   "id": "birthday",
+   "id": "dm-binomial-coef",
+   "lang": "paper",
    "title": {
-    "en": "The birthday problem",
-    "es": "El problema del cumpleaños"
+    "en": "One binomial coefficient",
+    "es": "Un coeficiente binomial"
    },
    "prompt": {
-    "en": "Write `shared_birthday(n)` that returns the probability that at least two of `n` people share a birthday (365 equally likely days), rounded to 3 decimals.",
-    "es": "Escribe `shared_birthday(n)` que devuelva la probabilidad de que al menos dos de `n` personas compartan cumpleaños (365 días igual de probables), redondeada a 3 decimales."
+    "en": "What is the coefficient of **x²y⁴** in the expansion of **(x + 2y)⁶**?",
+    "es": "¿Cuál es el coeficiente de **x²y⁴** en el desarrollo de **(x + 2y)⁶**?"
    },
-   "starter": "def shared_birthday(n):\n    pass\n",
-   "solution": "def shared_birthday(n):\n    all_different = 1.0\n    for i in range(n):\n        all_different *= (365 - i) / 365\n    return round(1 - all_different, 3)\n",
    "hint": {
-    "en": "Compute the chance that everyone is different, (365/365)·(364/365)·…, and subtract it from 1.",
-    "es": "Calcula la probabilidad de que todos sean distintos, (365/365)·(364/365)·…, y réstala de 1."
+    "en": "The term is C(6, 2)·x²·(2y)⁴. Do not forget the 2⁴.",
+    "es": "El término es C(6, 2)·x²·(2y)⁴. No olvides el 2⁴."
    },
-   "tests": [
-    [
-     "shared_birthday(23)",
-     "0.507"
-    ],
-    [
-     "shared_birthday(1)",
-     "0.0"
-    ],
-    [
-     "shared_birthday(50)",
-     "0.97"
-    ],
-    [
-     "shared_birthday(366)",
-     "1.0"
-    ]
-   ]
+   "answer": [
+    "240"
+   ],
+   "answerLabel": {
+    "en": "Coefficient",
+    "es": "Coeficiente"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Choose which 2 of the 6 factors give x; the other 4 give 2y.\n= C(6, 2)·x²·(2y)⁴ = 15·16·x²y⁴\n---\n= 15·16 = 240\n∴ 240",
+    "es": "Elige cuáles 2 de los 6 factores dan x; los otros 4 dan 2y.\n= C(6, 2)·x²·(2y)⁴ = 15·16·x²y⁴\n---\n= 15·16 = 240\n∴ 240"
+   }
+  },
+  {
+   "id": "dm-pigeon-cards",
+   "lang": "paper",
+   "title": {
+    "en": "Three of a suit",
+    "es": "Tres del mismo palo"
+   },
+   "prompt": {
+    "en": "Cards are drawn from a standard 52-card deck (4 suits). What is the **smallest number** of cards you must draw to be **certain** of having 3 cards of the same suit?",
+    "es": "Se sacan cartas de una baraja estándar de 52 (4 palos). ¿Cuál es el **menor número** de cartas que debes sacar para tener la **certeza** de tener 3 del mismo palo?"
+   },
+   "hint": {
+    "en": "What is the largest hand with at most 2 cards of each suit?",
+    "es": "¿Cuál es la mano más grande con a lo más 2 cartas de cada palo?"
+   },
+   "answer": [
+    "9",
+    "nine",
+    "nueve"
+   ],
+   "answerLabel": {
+    "en": "Number of cards",
+    "es": "Número de cartas"
+   },
+   "starter": "",
+   "solution": {
+    "en": "With 8 cards you can still have exactly 2 of each suit, so 8 is not enough.\n---\nWith 9 cards in 4 suits, some suit has at least ⌈9/4⌉ = 3 cards (pigeonhole).\n∴ 9",
+    "es": "Con 8 cartas todavía puedes tener exactamente 2 de cada palo, así que 8 no basta.\n---\nCon 9 cartas en 4 palos, algún palo tiene al menos ⌈9/4⌉ = 3 cartas (palomar).\n∴ 9"
+   }
+  },
+  {
+   "id": "dm-bayes-test",
+   "lang": "paper",
+   "title": {
+    "en": "What a positive test means",
+    "es": "Qué significa un positivo"
+   },
+   "prompt": {
+    "en": "10% of a population has a condition. A test is positive for 90% of people who have it and for 10% of people who do not. A person tests positive. What is the probability they have the condition? (Give a fraction or decimal.)",
+    "es": "El 10% de una población tiene una condición. Una prueba da positivo en el 90% de quienes la tienen y en el 10% de quienes no. Una persona da positivo. ¿Qué probabilidad hay de que tenga la condición? (Da una fracción o un decimal.)"
+   },
+   "hint": {
+    "en": "Imagine 100 people: how many true positives and how many false positives are there?",
+    "es": "Imagina 100 personas: ¿cuántos positivos verdaderos y cuántos falsos positivos hay?"
+   },
+   "answer": [
+    "1/2",
+    "0.5",
+    "50%",
+    ".5"
+   ],
+   "answerLabel": {
+    "en": "P(condition | positive)",
+    "es": "P(condición | positivo)"
+   },
+   "starter": "",
+   "solution": {
+    "en": "Out of 100 people:\n= with the condition: 10, of whom 90% test positive: 9\n= without it: 90, of whom 10% test positive: 9\n---\n= P(condition | +) = 9/(9 + 9) = 1/2\n∴ 1/2",
+    "es": "De 100 personas:\n= con la condición: 10, de las cuales el 90% da positivo: 9\n= sin ella: 90, de las cuales el 10% da positivo: 9\n---\n= P(condición | +) = 9/(9 + 9) = 1/2\n∴ 1/2"
+   }
   }
  ],
  "arrays-strings": [

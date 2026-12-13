@@ -62,6 +62,8 @@
   "sorting-algorithms",
   "generics",
   "sets-relations-functions",
+  "discrete-induction-recursion",
+  "discrete-number-theory",
   "matrix-grid-problems",
   "backtracking-patterns",
   "collections-framework",
@@ -239,6 +241,8 @@
   "jdbc-basics": "java",
   "propositional-logic-proofs": "discrete",
   "sets-relations-functions": "discrete",
+  "discrete-induction-recursion": "discrete",
+  "discrete-number-theory": "discrete",
   "combinatorics-discrete-probability": "discrete",
   "discrete-graph-theory": "discrete",
   "assembly-registers-memory": "assembly",
@@ -608,53 +612,87 @@
   },
   {
    "id": "propositional-logic-proofs",
-   "title": "Propositional Logic and Proofs",
-   "description": "Truth tables, implication and logical equivalence, each checked by brute force in code, and how they turn into a direct proof.",
+   "title": "Logic and Proofs",
+   "description": "Propositions and connectives, truth tables and logical equivalence, conditionals and their contrapositives, predicates and quantifiers, and the four classic proof techniques, all worked by hand.",
    "difficulty": "beginner",
    "topics": [
-    "Propositions",
-    "Truth Tables",
-    "Implication",
-    "Logical Equivalence",
-    "Direct Proof"
+    "Propositions and Connectives",
+    "Truth Tables and Equivalence",
+    "Conditional Statements",
+    "Predicates and Quantifiers",
+    "Proof Techniques"
    ],
    "es": {
-    "title": "Lógica proposicional y demostraciones",
-    "description": "Tablas de verdad, implicación y equivalencia lógica, cada una comprobada por fuerza bruta en código, y cómo se convierten en una demostración directa."
+    "title": "Lógica y demostraciones",
+    "description": "Proposiciones y conectivos, tablas de verdad y equivalencia lógica, condicionales y sus contrarrecíprocas, predicados y cuantificadores, y las cuatro técnicas clásicas de demostración, todo resuelto a mano."
    }
   },
   {
    "id": "sets-relations-functions",
    "title": "Sets, Relations and Functions",
-   "description": "Set operations and their sizes, Cartesian products, the properties of a relation, and when a function is one-to-one or onto.",
+   "description": "Set operations and identity proofs, Cartesian products and power sets, the properties of relations, equivalence relations and partial orders with Hasse diagrams, and functions from one-to-one and onto to countability and diagonalisation.",
    "difficulty": "beginner",
    "topics": [
-    "Set Operations",
-    "Cartesian Product",
-    "Relations",
-    "Injective Functions",
-    "Surjective Functions"
+    "Sets and Set Operations",
+    "Cartesian Products and Power Sets",
+    "Relations and Their Properties",
+    "Equivalence Relations and Partial Orders",
+    "Functions and Cardinality"
    ],
    "es": {
     "title": "Conjuntos, relaciones y funciones",
-    "description": "Operaciones con conjuntos y sus tamaños, productos cartesianos, las propiedades de una relación, y cuándo una función es inyectiva o sobreyectiva."
+    "description": "Operaciones con conjuntos y demostración de identidades, productos cartesianos y conjuntos potencia, propiedades de las relaciones, relaciones de equivalencia y órdenes parciales con diagramas de Hasse, y funciones desde inyectivas y sobreyectivas hasta la numerabilidad y la diagonalización."
+   }
+  },
+  {
+   "id": "discrete-induction-recursion",
+   "title": "Induction and Recursion",
+   "description": "Prove statements about every natural number with ordinary and strong induction, define sets and functions recursively and prove things about them by structural induction, and solve recurrences, from unrolling and characteristic equations to the Master theorem for divide-and-conquer algorithms.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Mathematical Induction",
+    "Strong Induction",
+    "Recursive Definitions and Structural Induction",
+    "Recurrence Relations",
+    "Divide-and-Conquer Recurrences"
+   ],
+   "es": {
+    "title": "Inducción y recursión",
+    "description": "Demuestra enunciados sobre todos los naturales con inducción ordinaria y fuerte, define conjuntos y funciones de forma recursiva y demuestra cosas sobre ellos por inducción estructural, y resuelve recurrencias, desde desenrollarlas y la ecuación característica hasta el teorema maestro para algoritmos de divide y vencerás."
+   }
+  },
+  {
+   "id": "discrete-number-theory",
+   "title": "Number Theory",
+   "description": "Divisibility and the division algorithm, primes and unique factorisation, gcd with the Euclidean and extended Euclidean algorithms, modular arithmetic and linear congruences, and Fermat's little theorem leading to RSA encryption worked by hand with small numbers.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Divisibility and the Division Algorithm",
+    "Primes and Factorization",
+    "GCD and the Euclidean Algorithm",
+    "Modular Arithmetic",
+    "Fermat's Little Theorem and RSA"
+   ],
+   "es": {
+    "title": "Teoría de números",
+    "description": "Divisibilidad y el algoritmo de la división, primos y factorización única, mcd con los algoritmos de Euclides y de Euclides extendido, aritmética modular y congruencias lineales, y el pequeño teorema de Fermat hasta el cifrado RSA resuelto a mano con números pequeños."
    }
   },
   {
    "id": "combinatorics-discrete-probability",
-   "title": "Combinatorics and Discrete Probability",
-   "description": "Count without listing: factorials, permutations, combinations and binomial coefficients, then use those counts to compute the probability of an event.",
+   "title": "Counting and Probability",
+   "description": "Count without listing: the sum and product rules, permutations and combinations with and without repetition (stars and bars), the binomial theorem and combinatorial proofs, the pigeonhole principle and inclusion–exclusion, then discrete probability with conditional probability, Bayes' rule and expected value.",
    "difficulty": "intermediate",
    "topics": [
-    "Factorials",
-    "Permutations",
-    "Combinations",
-    "Binomial Coefficients",
-    "Event Probability"
+    "Sum and Product Rules",
+    "Permutations and Combinations",
+    "Binomial Theorem and Pascal's Identity",
+    "Pigeonhole and Inclusion-Exclusion",
+    "Discrete Probability"
    ],
    "es": {
-    "title": "Combinatoria y probabilidad discreta",
-    "description": "Contar sin enumerar: factoriales, permutaciones, combinaciones y coeficientes binomiales, y usar esos conteos para calcular la probabilidad de un evento."
+    "title": "Conteo y probabilidad",
+    "description": "Contar sin enumerar: las reglas de la suma y del producto, permutaciones y combinaciones con y sin repetición (estrellas y barras), el teorema del binomio y las demostraciones combinatorias, el principio del palomar e inclusión–exclusión, y luego probabilidad discreta con probabilidad condicional, la regla de Bayes y el valor esperado."
    }
   },
   {
@@ -1082,18 +1120,18 @@
   {
    "id": "discrete-graph-theory",
    "title": "Graph Theory",
-   "description": "Model real situations as graphs, then reason about them: degrees and the handshake lemma, paths and cycles, connected components and bridges, BFS and DFS, and what makes a graph a tree.",
+   "description": "Vertices, edges, degrees and the handshake lemma; adjacency matrices and lists and graph isomorphism; connectivity with Euler and Hamilton paths; trees and why a tree on n vertices has n − 1 edges; and planarity, colouring and matchings, all reasoned on paper.",
    "difficulty": "intermediate",
    "topics": [
-    "Graph Models",
-    "Paths and Cycles",
-    "Connectivity",
-    "BFS/DFS Intuition",
-    "Tree vs General Graph"
+    "Graph Terminology and Degrees",
+    "Representations and Isomorphism",
+    "Connectivity, Euler and Hamilton Paths",
+    "Trees",
+    "Planarity, Coloring and Matchings"
    ],
    "es": {
     "title": "Teoría de grafos",
-    "description": "Modela situaciones reales como grafos y razona sobre ellos: grados y el lema del apretón de manos, caminos y ciclos, componentes conexas y puentes, BFS y DFS, y qué hace que un grafo sea un árbol."
+    "description": "Vértices, aristas, grados y el lema del apretón de manos; matrices y listas de adyacencia e isomorfismo de grafos; conexidad con caminos de Euler y de Hamilton; árboles y por qué un árbol con n vértices tiene n − 1 aristas; y planaridad, coloración y emparejamientos, todo razonado en papel."
    }
   },
   {

@@ -1450,6 +1450,7 @@ a.card:hover, .start-grid .start-card:hover, .hub-card:hover, a.course:hover { b
 .pl.eq { padding-left: 28px; }
 .pl.note { font: italic 15px/30px var(--font-ui); color: var(--text-3); }
 .pl.result { display: inline-block; margin: 2px 0; padding: 0 12px; border: 2px solid var(--accent); border-radius: 8px; font-weight: 600; }
+.pl.tbl { font: 14px/30px ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; white-space: pre; overflow-x: auto; }
 .paper .ic, .paper :not(pre) > code { font-size: .82em; }
 .paper-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 .paper-bar .muted { margin-right: auto; font-size: 13px; }
@@ -1470,4 +1471,5 @@ a.card:hover, .start-grid .start-card:hover, .hub-card:hover, a.course:hover { b
   .paper-sheet { padding: 14px 14px 14px 46px; background-image: linear-gradient(90deg, transparent 33px, var(--margin) 33px, var(--margin) 35px, transparent 35px), repeating-linear-gradient(to bottom, transparent 0 29px, var(--rule) 29px 30px); font-size: 16px; }
   .paper-no { left: -38px; width: 22px; height: 22px; }
   .paper-notes { padding-left: 46px; }
+  .pl.tbl { font-size: 13px; }
 }

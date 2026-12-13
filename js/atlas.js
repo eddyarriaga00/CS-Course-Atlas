@@ -1515,10 +1515,12 @@ const chKey = (id, ch) => `${id}/${ch.id}`;
 const chDraft = (id, ch) => (store.get('chDrafts', {})[chKey(id, ch)] ?? ch.starter);
 // Paper courses (math and theory): worked problems written out step by step on a ruled notepad.
 // Steps are separated by a line of three dashes. A step's lines are prose with `code` and **bold**;
-// a line starting with "= " is a derivation line, "> " a margin note, and "∴ " a boxed result.
+// a line starting with "= " is a derivation line, "> " a margin note, "∴ " a boxed result, and "| " a row of a
+// small table or diagram, kept in monospace with its spacing.
 function paperLines(text) {
   return text.split('\n').map((line) => {
     if (!line.trim()) return '<div class="pl gap"></div>';
+    if (line.startsWith('| ')) return `<div class="pl tbl">${esc(line)}</div>`;
     if (line.startsWith('= ')) return `<div class="pl eq">${fmt(line.slice(2))}</div>`;
     if (line.startsWith('> ')) return `<div class="pl note">${fmt(line.slice(2))}</div>`;
     if (line.startsWith('∴ ')) return `<div class="pl result">${fmt(line)}</div>`;
@@ -1869,7 +1871,7 @@ const ROADMAP = [
   ['live', 'java', { en: 'Full Java course', es: 'Curso completo de Java' }, { en: '13 modules with lessons, examples in 4 languages, practice and quizzes.', es: '13 módulos con lecciones, ejemplos en 4 lenguajes, práctica y cuestionarios.' }, ['Courses']],
   ['live', 'beginner-path', { en: 'The complete beginner path', es: 'La ruta completa para principiantes' }, { en: 'Nine courses from zero: Python, Command Line, Git, Web Basics, SQL, How Computers Work, Cybersecurity, AI Fundamentals and Discrete Math, each with lessons, runnable examples, quizzes and videos.', es: 'Nueve cursos desde cero: Python, Línea de comandos, Git, Web básica, SQL, Cómo funcionan las computadoras, Ciberseguridad, Fundamentos de IA y Matemáticas discretas, cada uno con lecciones, ejemplos ejecutables, cuestionarios y videos.' }, ['Courses']],
   ['live', 'git', { en: 'Git course', es: 'Curso de Git' }, { en: '2 modules taught through real terminal sessions, each one run with real Git to record its output.', es: '2 módulos enseñados con sesiones reales de terminal, cada una ejecutada con Git real para grabar su salida.' }, ['Courses']],
-  ['live', 'discrete', { en: 'Discrete Math course', es: 'Curso de Matemáticas discretas' }, { en: 'Logic, sets, counting and graph theory, with every idea checked by code in 4 languages.', es: 'Lógica, conjuntos, conteo y teoría de grafos, con cada idea comprobada con código en 4 lenguajes.' }, ['Courses']],
+  ['live', 'discrete', { en: 'Discrete Math course', es: 'Curso de Matemáticas discretas' }, { en: 'A full college discrete math course worked by hand on paper: logic and proofs, sets and relations, induction and recursion, number theory and RSA, graph theory, counting and probability.', es: 'Un curso universitario completo de matemáticas discretas resuelto a mano en papel: lógica y demostraciones, conjuntos y relaciones, inducción y recursión, teoría de números y RSA, teoría de grafos, conteo y probabilidad.' }, ['Courses']],
   ['live', 'networks', { en: 'Computer Networks course', es: 'Curso de Redes de computadoras' }, { en: '4 modules from packets to the web: IP and routing, TCP and UDP, DNS, HTTP and HTTPS, each simulated in runnable Python.', es: '4 módulos de los paquetes a la web: IP y enrutamiento, TCP y UDP, DNS, HTTP y HTTPS, cada uno simulado en Python ejecutable.' }, ['Courses']],
   ['live', 'javascript', { en: 'JavaScript in Depth course', es: 'Curso de JavaScript a fondo' }, { en: '4 modules on the language itself, run with Node: types and equality, arrays, objects and JSON, closures, this and classes, and the event loop with promises and async/await.', es: '4 módulos sobre el lenguaje en sí, ejecutado con Node: tipos e igualdad, arreglos, objetos y JSON, closures, this y clases, y el ciclo de eventos con promesas y async/await.' }, ['Courses']],
   ['live', 'data-analysis', { en: 'Data Analysis with Python course', es: 'Curso de Análisis de datos con Python' }, { en: '4 modules in plain, runnable Python: loading CSV and JSON, cleaning messy data, statistics and group-by, text charts, correlation and writing up findings.', es: '4 módulos en Python puro y ejecutable: cargar CSV y JSON, limpiar datos desordenados, estadística y agrupación, gráficas de texto, correlación y redactar conclusiones.' }, ['Courses']],

@@ -30,7 +30,7 @@ const TRACK_META = {
   dsa: { title: { en: 'Data Structures & Algorithms', es: 'Estructuras de datos y algoritmos' }, icon: 'A', level: 'intermediate',
     blurb: { en: 'Arrays to graphs, sorting to dynamic programming, with complexity analysis throughout.', es: 'De arreglos a grafos, de ordenamiento a programación dinámica, con análisis de complejidad.' } },
   discrete: { title: { en: 'Discrete Math', es: 'Matemáticas discretas' }, icon: '∑', level: 'beginner',
-    blurb: { en: 'Logic and proofs, sets and relations, counting, probability and graph theory.', es: 'Lógica y demostraciones, conjuntos y relaciones, conteo, probabilidad y teoría de grafos.' } },
+    blurb: { en: 'Worked by hand on paper, step by step: logic and proofs, sets, relations and functions, induction and recursion, number theory and RSA, graph theory, counting and probability.', es: 'Resuelto a mano en papel, paso a paso: lógica y demostraciones, conjuntos, relaciones y funciones, inducción y recursión, teoría de números y RSA, teoría de grafos, conteo y probabilidad.' } },
   git: { title: { en: 'Git', es: 'Git' }, icon: 'G', level: 'beginner',
     blurb: { en: 'How Git really stores your work, and the branching workflow teams use every day.', es: 'Cómo Git guarda realmente tu trabajo y el flujo de ramas que los equipos usan a diario.' } },
   networks: { title: { en: 'Computer Networks', es: 'Redes de computadoras' }, icon: '⇄', level: 'intermediate',
@@ -125,7 +125,7 @@ const PATH = [
   S('how-computers-work', 'What is really going on underneath: bits, memory and the CPU.', 'Lo que pasa realmente por debajo: bits, memoria y la CPU.'),
   S('cybersecurity', 'Keep yourself and the things you build safe.', 'Mantén seguros a ti y a lo que construyes.'),
   S('ai', 'Understand the AI tools you use every day, and build a tiny model yourself.', 'Entiende las herramientas de IA que usas cada día y construye tú mismo un modelo pequeño.'),
-  S('discrete', 'The math of computer science: logic, counting and graphs, ready for algorithms.', 'Las matemáticas de la computación: lógica, conteo y grafos, listas para algoritmos.')
+  S('discrete', 'The math of computer science, on paper: logic, proofs, counting and graphs, ready for algorithms.', 'Las matemáticas de la computación, en papel: lógica, demostraciones, conteo y grafos, listas para algoritmos.')
 ];
 // After the beginner path: the courses that build on it, in order.
 const NEXT = ['java', 'dsa', 'networks', 'javascript', 'data-analysis', 'c', 'cpp', 'backend', 'software-engineering', 'docker', 'machine-learning', 'interview-prep', 'os', 'assembly', 'architecture', 'linear-algebra', 'statistics', 'compilers', 'distributed-systems', 'theory', 'calculus', 'digital-logic', 'oop-design', 'programming-languages', 'systems-programming', 'hci', 'ethics', 'numerical-computing', 'cloud-computing', 'computer-graphics', 'mobile-dev', 'game-dev', 'embedded-systems', 'algorithms', 'database-systems', 'parallel-programming', 'cryptography', 'deep-learning', 'nlp', 'computer-vision', 'capstone', 'game-design', 'game-math', 'game-engines', 'game-ai', 'multiplayer-games'];

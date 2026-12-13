@@ -241,36 +241,64 @@
       "es": "Nunca pegues contraseñas o claves de API, ni datos privados como números de identificación, historias clínicas o datos de clientes de una empresa. Revisa las respuestas confirmando los datos en fuentes confiables, ejecutando y probando el código, y abriendo cada fuente citada para ver que existe y dice eso." }
   ],
   "propositional-logic-proofs": [
-    { "en": "When p is true and q is false. A promise \"if p then q\" is only broken when p happens and q does not.",
-      "es": "Cuando p es verdadero y q es falso. Una promesa \"si p entonces q\" solo se rompe cuando p ocurre y q no." },
-    { "en": "Converse: q → p. Contrapositive: ¬q → ¬p. The contrapositive is equivalent to p → q; the converse is not.",
-      "es": "Recíproca: q → p. Contrapositiva: ¬q → ¬p. La contrapositiva es equivalente a p → q; la recíproca no." },
-    { "en": "2⁵ = 32 rows: each variable doubles the number of combinations.",
-      "es": "2⁵ = 32 filas: cada variable duplica la cantidad de combinaciones." }
+    { "en": "Only when p is true and q is false. \"2 + 2 = 5\" is false, so the conditional is vacuously true: a promise with an unmet condition cannot be broken.",
+      "es": "Solo cuando p es verdadera y q es falsa. \"2 + 2 = 5\" es falsa, así que el condicional es verdadero por vacuidad: una promesa cuya condición no se cumple no puede romperse." },
+    { "en": "Converse: q → p. Contrapositive: ¬q → ¬p. The contrapositive is equivalent to p → q (same truth table); the converse is not.",
+      "es": "Recíproca: q → p. Contrarrecíproca: ¬q → ¬p. La contrarrecíproca es equivalente a p → q (misma tabla de verdad); la recíproca no." },
+    { "en": "∃x ∀y (x + y ≠ 0). Each quantifier flips as ¬ moves past it, and ¬(x + y = 0) becomes x + y ≠ 0.",
+      "es": "∃x ∀y (x + y ≠ 0). Cada cuantificador cambia cuando el ¬ pasa por él, y ¬(x + y = 0) se vuelve x + y ≠ 0." },
+    { "en": "Contrapositive: prove \"if n is even, then n² is even\". Assume n is even, so n = 2k for some integer k; then n² = 4k² = 2(2k²) is even.",
+      "es": "Contrarrecíproca: demuestra \"si n es par, entonces n² es par\". Supón que n es par, así que n = 2k para algún entero k; entonces n² = 4k² = 2(2k²) es par." }
   ],
   "sets-relations-functions": [
-    { "en": "|A × B| = 4 × 6 = 24. A relation is any subset of A × B, so there are 2²⁴ = 16,777,216 relations.",
-      "es": "|A × B| = 4 × 6 = 24. Una relación es cualquier subconjunto de A × B, así que hay 2²⁴ = 16 777 216 relaciones." },
-    { "en": "Reflexive, symmetric and transitive. It splits the set into disjoint equivalence classes (a partition).",
-      "es": "Reflexiva, simétrica y transitiva. Divide el conjunto en clases de equivalencia disjuntas (una partición)." },
-    { "en": "Pigeonhole principle: 10 inputs land on only 9 outputs, so at least two inputs share an output.",
-      "es": "Principio del palomar: 10 entradas caen en solo 9 salidas, así que al menos dos entradas comparten una salida." }
+    { "en": "No: the elements of {1, 2} are 1 and 2. Yes: ∅ is a subset of every set. P({1, 2}) = {∅, {1}, {2}, {1, 2}} has 4 elements.",
+      "es": "No: los elementos de {1, 2} son 1 y 2. Sí: ∅ es subconjunto de todo conjunto. P({1, 2}) = {∅, {1}, {2}, {1, 2}} tiene 4 elementos." },
+    { "en": "Equivalence relation: reflexive, symmetric, transitive. Partial order: reflexive, antisymmetric, transitive. They differ only in symmetric vs antisymmetric.",
+      "es": "Equivalencia: reflexiva, simétrica, transitiva. Orden parcial: reflexiva, antisimétrica, transitiva. Solo difieren en simétrica vs antisimétrica." },
+    { "en": "Injective: 2a + 1 = 2b + 1 gives a = b. Not surjective onto ℤ: every output is odd, so for example 2 is never hit.",
+      "es": "Inyectiva: 2a + 1 = 2b + 1 da a = b. No es sobreyectiva sobre ℤ: toda salida es impar, así que por ejemplo el 2 nunca se alcanza." },
+    { "en": "Any list of real numbers (or of infinite 0/1 sequences) misses at least one: change the n-th digit of the n-th entry to build a number that differs from every entry, so ℝ is uncountable.",
+      "es": "Toda lista de reales (o de sucesiones infinitas de 0 y 1) omite al menos uno: cambia el n-ésimo dígito de la n-ésima entrada para construir un número distinto de todas, así que ℝ es no numerable." }
+  ],
+  "discrete-induction-recursion": [
+    { "en": "The base case P(n₀), and the inductive step P(k) → P(k + 1). In the step you assume P(k) for one fixed but arbitrary k ≥ n₀ (the inductive hypothesis) and must derive P(k + 1) from it.",
+      "es": "El caso base P(n₀) y el paso inductivo P(k) → P(k + 1). En el paso supones P(k) para un k ≥ n₀ fijo pero arbitrario (la hipótesis inductiva) y debes deducir P(k + 1) a partir de ella." },
+    { "en": "The step makes n from n − 4 by adding one 4-cent stamp, so it reaches back 4. The amounts 12, 13, 14 and 15 have no amount ≥ 12 four below them and must be checked directly.",
+      "es": "El paso forma n a partir de n − 4 agregando una estampilla de 4, así que mira 4 hacia atrás. Los montos 12, 13, 14 y 15 no tienen un monto ≥ 12 cuatro lugares abajo y deben revisarse directamente." },
+    { "en": "The characteristic equation r² − 5r + 6 = 0 has roots 2 and 3, so a_n = α·2ⁿ + β·3ⁿ, with α and β fixed by the two initial values.",
+      "es": "La ecuación característica r² − 5r + 6 = 0 tiene raíces 2 y 3, así que a_n = α·2ⁿ + β·3ⁿ, con α y β determinados por los dos valores iniciales." },
+    { "en": "a = 2, b = 2, d = 1, and log₂ 2 = 1 = d, so Θ(n log n). It is merge sort: two halves sorted recursively, then a linear-time merge.",
+      "es": "a = 2, b = 2, d = 1, y log₂ 2 = 1 = d, así que Θ(n log n). Es merge sort: dos mitades ordenadas recursivamente y luego una mezcla en tiempo lineal." }
+  ],
+  "discrete-number-theory": [
+    { "en": "−17 = 5·(−4) + 3, so q = −4 and r = 3. The division algorithm requires 0 ≤ r < 5; −2 is a valid \"remainder\" in some programming languages but not in mathematics.",
+      "es": "−17 = 5·(−4) + 3, así que q = −4 y r = 3. El algoritmo de la división exige 0 ≤ r < 5; −2 es un \"residuo\" válido en algunos lenguajes de programación, pero no en matemáticas." },
+    { "en": "Integers x and y with ax + by = gcd(a, b). If gcd(a, n) = 1, then ax + ny = 1, so ax ≡ 1 (mod n) and x is the inverse of a modulo n.",
+      "es": "Enteros x e y con ax + by = mcd(a, b). Si mcd(a, n) = 1, entonces ax + ny = 1, así que ax ≡ 1 (mód n) y x es el inverso de a módulo n." },
+    { "en": "No: gcd(4, 10) = 2, and 4x is always even mod 10, never 1. Yes: gcd(3, 10) = 1, and 3·7 = 21 ≡ 1 (mod 10).",
+      "es": "No: mcd(4, 10) = 2, y 4x siempre es par mód 10, nunca 1. Sí: mcd(3, 10) = 1, y 3·7 = 21 ≡ 1 (mód 10)." },
+    { "en": "Public: n = pq and e. Secret: p, q, (p−1)(q−1) and d. They satisfy e·d ≡ 1 (mod (p−1)(q−1)), so decrypting undoes encrypting.",
+      "es": "Públicos: n = pq y e. Secretos: p, q, (p−1)(q−1) y d. Cumplen e·d ≡ 1 (mód (p−1)(q−1)), así que descifrar deshace el cifrado." }
   ],
   "discrete-graph-theory": [
-    { "en": "The degrees add up to 2 × (number of edges), which is even (handshake lemma). The even degrees add to an even number, so the odd degrees must too, and that needs an even count of them.",
-      "es": "Los grados suman 2 × (número de aristas), que es par (lema del apretón de manos). Los grados pares suman un número par, así que los impares también deben hacerlo, y eso exige que haya una cantidad par de ellos." },
-    { "en": "49 edges (n − 1). One more edge creates exactly one cycle, so it is no longer a tree.",
-      "es": "49 aristas (n − 1). Una arista más crea exactamente un ciclo, así que deja de ser un árbol." },
-    { "en": "BFS visits vertices layer by layer in order of distance, so the first time it reaches a vertex it came by a shortest path. DFS dives deep first and may reach a vertex along a long route.",
-      "es": "BFS visita los vértices capa por capa en orden de distancia, así que la primera vez que llega a un vértice lo hizo por un camino más corto. DFS se adentra primero y puede llegar a un vértice por una ruta larga." }
+    { "en": "The degrees would add up to 9·3 = 27, an odd number, but the handshake lemma says the sum is 2|E|, which is even.",
+      "es": "Los grados sumarían 9·3 = 27, un número impar, pero el lema del apretón de manos dice que la suma es 2|E|, que es par." },
+    { "en": "Every vertex must have even degree. The four land masses of Königsberg have degrees 5, 3, 3 and 3, all odd, so there is no Euler circuit (not even an open trail, which allows only two odd vertices).",
+      "es": "Todo vértice debe tener grado par. Las cuatro zonas de Königsberg tienen grados 5, 3, 3 y 3, todos impares, así que no hay circuito de Euler (ni siquiera un recorrido abierto, que permite solo dos impares)." },
+    { "en": "49 edges. Adding any edge between two vertices creates exactly one cycle, because they were already joined by a unique path; the graph is no longer a tree.",
+      "es": "49 aristas. Agregar cualquier arista entre dos vértices crea exactamente un ciclo, porque ya estaban unidos por un único camino; el grafo deja de ser árbol." },
+    { "en": "A connected planar simple graph with v ≥ 3 has e ≤ 3v − 6 (each face has at least 3 edges, each edge borders at most 2 faces, then use v − e + f = 2). K₅ has v = 5 and e = 10 > 3·5 − 6 = 9.",
+      "es": "Un grafo plano simple conexo con v ≥ 3 cumple e ≤ 3v − 6 (cada cara tiene al menos 3 aristas, cada arista bordea a lo más 2 caras, y luego v − e + f = 2). K₅ tiene v = 5 y e = 10 > 3·5 − 6 = 9." }
   ],
   "combinatorics-discrete-probability": [
-    { "en": "Ask whether order matters and whether items can repeat. Order matters, no repeats: P(n, k). Order does not matter, no repeats: C(n, k). Each of k positions can be any of n choices, repeats allowed: nᵏ.",
-      "es": "Pregúntate si importa el orden y si se pueden repetir elementos. Importa el orden, sin repetir: P(n, k). No importa el orden, sin repetir: C(n, k). Cada una de k posiciones puede ser cualquiera de n opciones, con repetición: nᵏ." },
-    { "en": "Choosing the k items you take is the same as choosing the n − k items you leave behind; each choice matches exactly one of the other.",
-      "es": "Elegir los k elementos que tomas es lo mismo que elegir los n − k que dejas; cada elección corresponde exactamente a una de la otra." },
-    { "en": "Use the complement: P(at least one) = 1 − P(none) = 1 − (1 − p)ⁿ.",
-      "es": "Usa el complemento: P(al menos uno) = 1 − P(ninguno) = 1 − (1 − p)ⁿ." }
+    { "en": "C(n, k) when order does not matter, P(n, k) when it does. A 3-person committee from 10: C(10, 3) = 120. Gold, silver and bronze among 10 runners: P(10, 3) = 720.",
+      "es": "C(n, k) cuando el orden no importa y P(n, k) cuando sí. Un comité de 3 entre 10: C(10, 3) = 120. Oro, plata y bronce entre 10 corredores: P(10, 3) = 720." },
+    { "en": "C(12, 2) = 66. A solution is a row of 10 stars and 2 bars (the bars split the stars into x₁, x₂, x₃), so you choose 2 of the 12 positions for the bars.",
+      "es": "C(12, 2) = 66. Una solución es una fila de 10 estrellas y 2 barras (las barras separan las estrellas en x₁, x₂, x₃), así que eliges 2 de las 12 posiciones para las barras." },
+    { "en": "There are 12 months (boxes) and 13 people (objects); if every month had at most one person there would be at most 12 people, so some month has at least two.",
+      "es": "Hay 12 meses (cajas) y 13 personas (objetos); si cada mes tuviera a lo más una persona habría a lo más 12 personas, así que algún mes tiene al menos dos." },
+    { "en": "E[X + Y] = E[X] + E[Y] (and E[cX] = cE[X]). No: it holds for any random variables, which is what makes indicator-variable arguments work.",
+      "es": "E[X + Y] = E[X] + E[Y] (y E[cX] = cE[X]). No: vale para cualesquiera variables aleatorias, y por eso funcionan los argumentos con variables indicadoras." }
   ],
   "js-foundations": [
     { "en": "`+` is both addition and string joining: if either side is a string, JavaScript converts the other side to a string and joins them, so you get `'53'`. `-` only means subtraction, so both sides are converted to numbers and the result is `2`.",
