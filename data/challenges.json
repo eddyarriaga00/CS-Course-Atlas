@@ -34034,5 +34034,657 @@
     "es": "| k   0  1  2  3  4  5\n| xₖ  1  4  7  2  5  0\n---\nPara k ≤ 4 ningún estado es 0 (unsat); con k = 5, x₅ = 0 (sat).\n∴ k = 5"
    }
   }
+ ],
+ "qc-qubits": [
+  {
+   "id": "qc-hadamard-probs",
+   "title": {
+    "en": "Hadamard, then measure",
+    "es": "Hadamard y luego medir"
+   },
+   "prompt": {
+    "en": "Write `hadamard_probs(state)` that takes a one-qubit state `[a, b]` (complex or real amplitudes), applies the Hadamard gate H = (1/sqrt2)[[1, 1], [1, -1]] and returns `[P(0), P(1)]` for the result, each rounded to 4 decimals.",
+    "es": "Escribe `hadamard_probs(state)` que reciba un estado de un qubit `[a, b]` (amplitudes complejas o reales), aplique la compuerta Hadamard H = (1/sqrt2)[[1, 1], [1, -1]] y devuelva `[P(0), P(1)]` del resultado, cada una redondeada a 4 decimales."
+   },
+   "starter": "import math\n\ndef hadamard_probs(state):\n    a, b = state\n    s = 1 / math.sqrt(2)\n    new0 = s * (a + b)\n    new1 = s * (a - b)\n    # TODO: these are amplitudes, not probabilities (Born rule)\n    return [round(abs(new0), 4), round(abs(new1), 4)]\n",
+   "solution": "import math\n\ndef hadamard_probs(state):\n    a, b = state\n    s = 1 / math.sqrt(2)\n    new0 = s * (a + b)\n    new1 = s * (a - b)\n    return [round(abs(new0) ** 2, 4), round(abs(new1) ** 2, 4)]\n",
+   "hint": {
+    "en": "The new amplitudes are (a + b)/sqrt2 and (a - b)/sqrt2. The Born rule squares their magnitudes: |z|^2 = z.real**2 + z.imag**2 (or `abs(z) ** 2`).",
+    "es": "Las nuevas amplitudes son (a + b)/sqrt2 y (a - b)/sqrt2. La regla de Born eleva al cuadrado sus magnitudes: |z|^2 = z.real**2 + z.imag**2 (o `abs(z) ** 2`)."
+   },
+   "tests": [
+    [
+     "hadamard_probs([1, 0])",
+     "[0.5, 0.5]"
+    ],
+    [
+     "hadamard_probs([0, 1])",
+     "[0.5, 0.5]"
+    ],
+    [
+     "hadamard_probs([0.7071067811865476, 0.7071067811865476])",
+     "[1.0, 0.0]"
+    ],
+    [
+     "hadamard_probs([0.6, 0.8j])",
+     "[0.5, 0.5]"
+    ],
+    [
+     "hadamard_probs([0.8, 0.6])",
+     "[0.98, 0.02]"
+    ]
+   ]
+  },
+  {
+   "id": "qc-born-probability",
+   "title": {
+    "en": "Born rule for a bitstring",
+    "es": "Regla de Born para una cadena de bits"
+   },
+   "prompt": {
+    "en": "Write `born_probability(state, bits)` where `state` is a list of 2**n amplitudes (index = the bitstring read as a binary number, qubit 0 on the left) and `bits` is a string such as '01'. Return the probability of measuring exactly that bitstring, rounded to 4 decimals.",
+    "es": "Escribe `born_probability(state, bits)` donde `state` es una lista de 2**n amplitudes (índice = la cadena de bits leída como número binario, con el qubit 0 a la izquierda) y `bits` es una cadena como '01'. Devuelve la probabilidad de medir exactamente esa cadena, redondeada a 4 decimales."
+   },
+   "starter": "def born_probability(state, bits):\n    amp = state[int(bits, 2)]\n    # TODO: wrong for complex amplitudes such as 0.5j\n    return round(complex(amp).real ** 2, 4)\n",
+   "solution": "def born_probability(state, bits):\n    amp = complex(state[int(bits, 2)])\n    return round(amp.real ** 2 + amp.imag ** 2, 4)\n",
+   "hint": {
+    "en": "Find the amplitude with `int(bits, 2)`. Its probability is the squared magnitude, real part squared plus imaginary part squared, not just the real part squared.",
+    "es": "Encuentra la amplitud con `int(bits, 2)`. Su probabilidad es la magnitud al cuadrado, la parte real al cuadrado más la imaginaria al cuadrado, no solo la parte real al cuadrado."
+   },
+   "tests": [
+    [
+     "born_probability([0.5, 0.5j, -0.5, 0.5], '01')",
+     "0.25"
+    ],
+    [
+     "born_probability([0.6, 0.8j], '1')",
+     "0.64"
+    ],
+    [
+     "born_probability([0.6, 0.8j], '0')",
+     "0.36"
+    ],
+    [
+     "born_probability([0, 0, 0, 0, 0, 0.6j, 0.8, 0], '101')",
+     "0.36"
+    ],
+    [
+     "born_probability([0.7071067811865476, 0, 0, -0.7071067811865476j], '11')",
+     "0.5"
+    ]
+   ]
+  },
+  {
+   "id": "qc-bloch-vector",
+   "title": {
+    "en": "Bloch vector of a qubit",
+    "es": "Vector de Bloch de un qubit"
+   },
+   "prompt": {
+    "en": "Write `bloch_vector(a, b)` that returns the Bloch coordinates `(x, y, z)` of the normalised state a|0> + b|1>, each rounded to 4 decimals: x = 2 Re(conj(a) b), y = 2 Im(conj(a) b), z = |a|^2 - |b|^2.",
+    "es": "Escribe `bloch_vector(a, b)` que devuelva las coordenadas de Bloch `(x, y, z)` del estado normalizado a|0> + b|1>, cada una redondeada a 4 decimales: x = 2 Re(conj(a) b), y = 2 Im(conj(a) b), z = |a|^2 - |b|^2."
+   },
+   "starter": "def bloch_vector(a, b):\n    a, b = complex(a), complex(b)\n    # TODO: the conjugate is on the wrong amplitude, so y has the wrong sign\n    cross = a * b.conjugate()\n    x = 2 * cross.real\n    y = 2 * cross.imag\n    z = abs(a) ** 2 - abs(b) ** 2\n    return (round(x, 4), round(y, 4), round(z, 4))\n",
+   "solution": "def bloch_vector(a, b):\n    a, b = complex(a), complex(b)\n    cross = a.conjugate() * b\n    x = 2 * cross.real\n    y = 2 * cross.imag\n    z = abs(a) ** 2 - abs(b) ** 2\n    return (round(x, 4), round(y, 4), round(z, 4))\n",
+   "hint": {
+    "en": "Compute `cross = a.conjugate() * b` once. Its real and imaginary parts give x and y; z compares the two probabilities. Rounding -0.0 is fine: -0.0 == 0.0 in Python.",
+    "es": "Calcula `cross = a.conjugate() * b` una vez. Sus partes real e imaginaria dan x e y; z compara las dos probabilidades. Redondear -0.0 no es problema: -0.0 == 0.0 en Python."
+   },
+   "tests": [
+    [
+     "bloch_vector(1, 0)",
+     "(0.0, 0.0, 1.0)"
+    ],
+    [
+     "bloch_vector(0.7071067811865476, 0.7071067811865476)",
+     "(1.0, 0.0, 0.0)"
+    ],
+    [
+     "bloch_vector(0.7071067811865476, 0.7071067811865476j)",
+     "(0.0, 1.0, 0.0)"
+    ],
+    [
+     "bloch_vector(0.6, 0.8j)",
+     "(0.0, 0.96, -0.28)"
+    ],
+    [
+     "bloch_vector(0.8, -0.6j)",
+     "(0.0, -0.96, 0.28)"
+    ]
+   ]
+  },
+  {
+   "id": "qc-is-unitary",
+   "title": {
+    "en": "Is this gate unitary?",
+    "es": "¿Esta compuerta es unitaria?"
+   },
+   "prompt": {
+    "en": "Write `is_unitary(m)` for a 2x2 matrix given as a list of rows (real or complex entries). Return True if m^dagger m equals the identity within 1e-9 in every entry, otherwise False. Remember that m^dagger is the conjugate transpose.",
+    "es": "Escribe `is_unitary(m)` para una matriz de 2x2 dada como lista de filas (entradas reales o complejas). Devuelve True si m^dagger m es igual a la identidad con tolerancia 1e-9 en cada entrada, y False si no. Recuerda que m^dagger es la transpuesta conjugada."
+   },
+   "starter": "def is_unitary(m):\n    # TODO: only checks that each column has length 1, not that columns are orthogonal\n    for j in range(2):\n        length = abs(m[0][j]) ** 2 + abs(m[1][j]) ** 2\n        if abs(length - 1) > 1e-9:\n            return False\n    return True\n",
+   "solution": "def is_unitary(m):\n    for i in range(2):\n        for j in range(2):\n            entry = 0j\n            for k in range(2):\n                entry += complex(m[k][i]).conjugate() * m[k][j]\n            target = 1 if i == j else 0\n            if abs(entry - target) > 1e-9:\n                return False\n    return True\n",
+   "hint": {
+    "en": "Entry (i, j) of m^dagger m is the inner product of column i with column j: sum over k of conj(m[k][i]) * m[k][j]. It must be 1 on the diagonal and 0 off it.",
+    "es": "La entrada (i, j) de m^dagger m es el producto interno de la columna i con la columna j: la suma sobre k de conj(m[k][i]) * m[k][j]. Debe ser 1 en la diagonal y 0 fuera de ella."
+   },
+   "tests": [
+    [
+     "is_unitary([[0.7071067811865476, 0.7071067811865476], [0.7071067811865476, -0.7071067811865476]])",
+     "True"
+    ],
+    [
+     "is_unitary([[1, 0], [0, 1j]])",
+     "True"
+    ],
+    [
+     "is_unitary([[0, -1j], [1j, 0]])",
+     "True"
+    ],
+    [
+     "is_unitary([[1, 1], [0, 1]])",
+     "False"
+    ],
+    [
+     "is_unitary([[0.6, 0.8], [0.8, 0.6]])",
+     "False"
+    ]
+   ]
+  }
+ ],
+ "qc-entanglement": [
+  {
+   "id": "qc-tensor",
+   "title": {
+    "en": "Tensor product of two states",
+    "es": "Producto tensorial de dos estados"
+   },
+   "prompt": {
+    "en": "Write `tensor(a, b)` that returns the Kronecker product of two state vectors (lists of numbers): the amplitude of |i j> is a[i] * b[j], and the first vector's index is the most significant (qubit 0 on the left). For example tensor([1, 0], [0, 1]) is |01> = [0, 1, 0, 0].",
+    "es": "Escribe `tensor(a, b)` que devuelva el producto de Kronecker de dos vectores de estado (listas de números): la amplitud de |i j> es a[i] * b[j], y el índice del primer vector es el más significativo (qubit 0 a la izquierda). Por ejemplo, tensor([1, 0], [0, 1]) es |01> = [0, 1, 0, 0]."
+   },
+   "starter": "def tensor(a, b):\n    # TODO: the loops are nested the wrong way round (b ends up as qubit 0)\n    return [x * y for y in b for x in a]\n",
+   "solution": "def tensor(a, b):\n    return [x * y for x in a for y in b]\n",
+   "hint": {
+    "en": "The outer loop must run over the first vector, so that consecutive entries share the same a[i]: [a0*b0, a0*b1, ..., a1*b0, ...].",
+    "es": "El ciclo exterior debe recorrer el primer vector, para que las entradas consecutivas compartan el mismo a[i]: [a0*b0, a0*b1, ..., a1*b0, ...]."
+   },
+   "tests": [
+    [
+     "tensor([1, 0], [0, 1])",
+     "[0, 1, 0, 0]"
+    ],
+    [
+     "tensor([0, 1], [1, 0])",
+     "[0, 0, 1, 0]"
+    ],
+    [
+     "tensor([0.6, 0.8], [1, 0])",
+     "[0.6, 0.0, 0.8, 0.0]"
+    ],
+    [
+     "tensor([1, 0], [0, 1, 0, 0])",
+     "[0, 1, 0, 0, 0, 0, 0, 0]"
+    ],
+    [
+     "tensor([0, 1j], [0.5, 0.5])",
+     "[0, 0, 0.5j, 0.5j]"
+    ]
+   ]
+  },
+  {
+   "id": "qc-apply-cnot",
+   "title": {
+    "en": "Apply a CNOT",
+    "es": "Aplicar una CNOT"
+   },
+   "prompt": {
+    "en": "Write `apply_cnot(state)` for a two-qubit state `[a00, a01, a10, a11]` (qubit 0 on the left). Apply CNOT with qubit 0 as control and qubit 1 as target and return the new list of four amplitudes.",
+    "es": "Escribe `apply_cnot(state)` para un estado de dos qubits `[a00, a01, a10, a11]` (qubit 0 a la izquierda). Aplica una CNOT con el qubit 0 como control y el qubit 1 como objetivo y devuelve la nueva lista de cuatro amplitudes."
+   },
+   "starter": "def apply_cnot(state):\n    a00, a01, a10, a11 = state\n    # TODO: this flips qubit 0 when qubit 1 is 1 (control and target swapped)\n    return [a00, a11, a10, a01]\n",
+   "solution": "def apply_cnot(state):\n    a00, a01, a10, a11 = state\n    return [a00, a01, a11, a10]\n",
+   "hint": {
+    "en": "The target flips only where the control (left bit) is 1, so |10> and |11> exchange their amplitudes while |00> and |01> stay put.",
+    "es": "El objetivo se invierte solo donde el control (bit izquierdo) es 1, así que |10> y |11> intercambian sus amplitudes mientras que |00> y |01> se quedan igual."
+   },
+   "tests": [
+    [
+     "apply_cnot([0, 0, 1, 0])",
+     "[0, 0, 0, 1]"
+    ],
+    [
+     "apply_cnot([0, 1, 0, 0])",
+     "[0, 1, 0, 0]"
+    ],
+    [
+     "apply_cnot([0.7071, 0, 0.7071, 0])",
+     "[0.7071, 0, 0, 0.7071]"
+    ],
+    [
+     "apply_cnot([0.5, 0.5, 0.5, -0.5])",
+     "[0.5, 0.5, -0.5, 0.5]"
+    ],
+    [
+     "apply_cnot([0.1, 0.2, 0.3, 0.4])",
+     "[0.1, 0.2, 0.4, 0.3]"
+    ]
+   ]
+  },
+  {
+   "id": "qc-is-entangled",
+   "title": {
+    "en": "Is the pair entangled?",
+    "es": "¿El par está entrelazado?"
+   },
+   "prompt": {
+    "en": "Write `is_entangled(state)` for a normalised two-qubit pure state `[a00, a01, a10, a11]`. Return True if it is entangled (it cannot be written as a product of two one-qubit states), using the test |a00 * a11 - a01 * a10| > 1e-9.",
+    "es": "Escribe `is_entangled(state)` para un estado puro normalizado de dos qubits `[a00, a01, a10, a11]`. Devuelve True si está entrelazado (no se puede escribir como producto de dos estados de un qubit), usando la prueba |a00 * a11 - a01 * a10| > 1e-9."
+   },
+   "starter": "def is_entangled(state):\n    # TODO: counting nonzero amplitudes is not a test for entanglement\n    nonzero = [a for a in state if abs(a) > 1e-9]\n    return len(nonzero) > 1\n",
+   "solution": "def is_entangled(state):\n    a00, a01, a10, a11 = state\n    return abs(a00 * a11 - a01 * a10) > 1e-9\n",
+   "hint": {
+    "en": "A product (p0|0> + p1|1>)(q0|0> + q1|1>) has a00 a11 = p0 q0 p1 q1 = a01 a10. So the state is entangled exactly when that difference is not zero.",
+    "es": "Un producto (p0|0> + p1|1>)(q0|0> + q1|1>) tiene a00 a11 = p0 q0 p1 q1 = a01 a10. Así que el estado está entrelazado exactamente cuando esa diferencia no es cero."
+   },
+   "tests": [
+    [
+     "is_entangled([0.7071, 0, 0, 0.7071])",
+     "True"
+    ],
+    [
+     "is_entangled([0.5, 0.5, 0.5, 0.5])",
+     "False"
+    ],
+    [
+     "is_entangled([0.5, 0.5, 0.5, -0.5])",
+     "True"
+    ],
+    [
+     "is_entangled([0, 0.7071, 0, 0.7071j])",
+     "False"
+    ],
+    [
+     "is_entangled([0, 0.6, 0.8, 0])",
+     "True"
+    ],
+    [
+     "is_entangled([1, 0, 0, 0])",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "qc-measure-first",
+   "title": {
+    "en": "Measure the first qubit",
+    "es": "Medir el primer qubit"
+   },
+   "prompt": {
+    "en": "Write `measure_first(state, outcome)` for a two-qubit state `[a00, a01, a10, a11]`. Return a pair `(p, rest)`: the probability that measuring qubit 0 gives `outcome` (0 or 1), and the normalised state `[c0, c1]` of qubit 1 afterwards. If p is 0, return `(0, [0, 0])`.",
+    "es": "Escribe `measure_first(state, outcome)` para un estado de dos qubits `[a00, a01, a10, a11]`. Devuelve un par `(p, rest)`: la probabilidad de que medir el qubit 0 dé `outcome` (0 o 1), y el estado normalizado `[c0, c1]` del qubit 1 después. Si p es 0, devuelve `(0, [0, 0])`."
+   },
+   "starter": "import math\n\ndef measure_first(state, outcome):\n    c0, c1 = state[2 * outcome], state[2 * outcome + 1]\n    p = abs(c0) ** 2 + abs(c1) ** 2\n    if p == 0:\n        return (0, [0, 0])\n    # TODO: dividing by p instead of sqrt(p) does not normalise the state\n    return (p, [c0 / p, c1 / p])\n",
+   "solution": "import math\n\ndef measure_first(state, outcome):\n    c0, c1 = state[2 * outcome], state[2 * outcome + 1]\n    p = abs(c0) ** 2 + abs(c1) ** 2\n    if p == 0:\n        return (0, [0, 0])\n    n = math.sqrt(p)\n    return (p, [c0 / n, c1 / n])\n",
+   "hint": {
+    "en": "Outcome m keeps the slice [a_m0, a_m1]. Its probability is the sum of their squared magnitudes, and the surviving amplitudes are divided by the square root of that probability so the new state has length 1.",
+    "es": "El resultado m conserva la rebanada [a_m0, a_m1]. Su probabilidad es la suma de sus magnitudes al cuadrado, y las amplitudes que sobreviven se dividen entre la raíz cuadrada de esa probabilidad para que el nuevo estado tenga longitud 1."
+   },
+   "tests": [
+    [
+     "round(measure_first([0.5, 0.5, 0.5, -0.5], 1)[0], 4)",
+     "0.5"
+    ],
+    [
+     "[round(x, 4) for x in measure_first([0.5, 0.5, 0.5, -0.5], 1)[1]]",
+     "[0.7071, -0.7071]"
+    ],
+    [
+     "[round(x, 4) for x in measure_first([0.6, 0, 0, 0.8], 0)[1]]",
+     "[1.0, 0.0]"
+    ],
+    [
+     "round(measure_first([0.6, 0, 0, 0.8], 1)[0], 4)",
+     "0.64"
+    ],
+    [
+     "[round(x, 4) for x in measure_first([0, 0.3, 0.4, 0.866], 0)[1]]",
+     "[0.0, 1.0]"
+    ],
+    [
+     "measure_first([1, 0, 0, 0], 1)",
+     "(0, [0, 0])"
+    ]
+   ]
+  }
+ ],
+ "qc-algorithms": [
+  {
+   "id": "qc-grover-iterations",
+   "title": {
+    "en": "Optimal Grover rounds",
+    "es": "Rondas óptimas de Grover"
+   },
+   "prompt": {
+    "en": "Write `grover_iterations(N, M=1)` that returns the optimal number of Grover rounds for N items with M marked ones: floor(pi / (4 * theta)) where theta = asin(sqrt(M / N)).",
+    "es": "Escribe `grover_iterations(N, M=1)` que devuelva el número óptimo de rondas de Grover para N elementos con M marcados: floor(pi / (4 * theta)) donde theta = asin(sqrt(M / N))."
+   },
+   "starter": "import math\n\ndef grover_iterations(N, M=1):\n    # TODO: sqrt(N) rounds overshoot; the rotation angle per round is 2*theta\n    return round(math.sqrt(N / M))\n",
+   "solution": "import math\n\ndef grover_iterations(N, M=1):\n    theta = math.asin(math.sqrt(M / N))\n    return math.floor(math.pi / (4 * theta))\n",
+   "hint": {
+    "en": "Each round rotates by 2 theta and the start is at angle theta, so after k rounds the angle is (2k+1)theta. Stop at the largest k with (2k+1)theta at most about pi/2.",
+    "es": "Cada ronda gira 2 theta y el inicio está en el ángulo theta, así que tras k rondas el ángulo es (2k+1)theta. Detente en el mayor k con (2k+1)theta a lo más cerca de pi/2."
+   },
+   "tests": [
+    [
+     "grover_iterations(4)",
+     "1"
+    ],
+    [
+     "grover_iterations(8)",
+     "2"
+    ],
+    [
+     "grover_iterations(16)",
+     "3"
+    ],
+    [
+     "grover_iterations(256)",
+     "12"
+    ],
+    [
+     "grover_iterations(256, 4)",
+     "6"
+    ],
+    [
+     "grover_iterations(2 ** 20)",
+     "804"
+    ]
+   ]
+  },
+  {
+   "id": "qc-amplitude-formula",
+   "title": {
+    "en": "Amplitude after H, oracle, H",
+    "es": "Amplitud tras H, oráculo, H"
+   },
+   "prompt": {
+    "en": "Write `final_amplitude(f_values, y)` where `f_values` is the list [f(0), ..., f(2^n - 1)] of 0/1 values. Return the amplitude of outcome y after H^n, the phase oracle (-1)^f(x) and H^n again, rounded to 4 decimals: (1 / 2^n) * sum over x of (-1)^(f(x) + x.y), where x.y is the parity of the bits of x AND y.",
+    "es": "Escribe `final_amplitude(f_values, y)` donde `f_values` es la lista [f(0), ..., f(2^n - 1)] de valores 0/1. Devuelve la amplitud del resultado y tras H^n, el oráculo de fase (-1)^f(x) y otra vez H^n, redondeada a 4 decimales: (1 / 2^n) * suma sobre x de (-1)^(f(x) + x.y), donde x.y es la paridad de los bits de x AND y."
+   },
+   "starter": "def final_amplitude(f_values, y):\n    total = 0\n    for x, fx in enumerate(f_values):\n        # TODO: the second Hadamard layer adds the phase (-1)^(x.y)\n        total += (-1) ** fx\n    return round(total / len(f_values), 4)\n",
+   "solution": "def final_amplitude(f_values, y):\n    total = 0\n    for x, fx in enumerate(f_values):\n        dot = bin(x & y).count('1') % 2\n        total += (-1) ** (fx + dot)\n    return round(total / len(f_values), 4)\n",
+   "hint": {
+    "en": "Compute x.y as `bin(x & y).count('1') % 2`. Only y = 0 can ignore that term, which is why the starter works for Deutsch-Jozsa's all-zeros outcome but not for Bernstein-Vazirani.",
+    "es": "Calcula x.y como `bin(x & y).count('1') % 2`. Solo y = 0 puede ignorar ese término, por eso el código inicial funciona para el resultado todo ceros de Deutsch-Jozsa pero no para Bernstein-Vazirani."
+   },
+   "tests": [
+    [
+     "final_amplitude([0, 0, 0, 0], 0)",
+     "1.0"
+    ],
+    [
+     "final_amplitude([1, 1, 1, 1, 1, 1, 1, 1], 0)",
+     "-1.0"
+    ],
+    [
+     "final_amplitude([0, 1, 1, 0], 0)",
+     "0.0"
+    ],
+    [
+     "final_amplitude([bin(x & 5).count('1') % 2 for x in range(8)], 5)",
+     "1.0"
+    ],
+    [
+     "final_amplitude([bin(x & 5).count('1') % 2 for x in range(8)], 3)",
+     "0.0"
+    ],
+    [
+     "final_amplitude([0, 0, 0, 1], 3)",
+     "-0.5"
+    ]
+   ]
+  },
+  {
+   "id": "qc-shor-classical",
+   "title": {
+    "en": "Shor's classical post-processing",
+    "es": "El posprocesamiento clásico de Shor"
+   },
+   "prompt": {
+    "en": "Write `shor_factors(N, a, r)` that, given the order r of a modulo N, returns the two factors `(p, q)` with p < q from gcd(a^(r/2) - 1, N) and gcd(a^(r/2) + 1, N), or `None` when this a fails: r is odd, or a^(r/2) = -1 mod N.",
+    "es": "Escribe `shor_factors(N, a, r)` que, dado el orden r de a módulo N, devuelva los dos factores `(p, q)` con p < q a partir de mcd(a^(r/2) - 1, N) y mcd(a^(r/2) + 1, N), o `None` cuando este a falla: r es impar, o a^(r/2) = -1 mod N."
+   },
+   "starter": "import math\n\ndef shor_factors(N, a, r):\n    if r % 2:\n        return None\n    half = pow(a, r // 2, N)\n    # TODO: when half == N - 1 the gcds are only 1 and N\n    p, q = math.gcd(half - 1, N), math.gcd(half + 1, N)\n    return (min(p, q), max(p, q))\n",
+   "solution": "import math\n\ndef shor_factors(N, a, r):\n    if r % 2:\n        return None\n    half = pow(a, r // 2, N)\n    if half == N - 1:\n        return None\n    p, q = math.gcd(half - 1, N), math.gcd(half + 1, N)\n    return (min(p, q), max(p, q))\n",
+   "hint": {
+    "en": "Use `pow(a, r // 2, N)`. If it equals N - 1 (that is, -1 mod N), a^r - 1 = (a^(r/2) - 1)(a^(r/2) + 1) splits only trivially, so report failure and let the caller pick a new a.",
+    "es": "Usa `pow(a, r // 2, N)`. Si es igual a N - 1 (es decir, -1 mod N), a^r - 1 = (a^(r/2) - 1)(a^(r/2) + 1) solo se separa de forma trivial, así que reporta el fallo y deja que quien llama elija otro a."
+   },
+   "tests": [
+    [
+     "shor_factors(15, 7, 4)",
+     "(3, 5)"
+    ],
+    [
+     "shor_factors(15, 11, 2)",
+     "(3, 5)"
+    ],
+    [
+     "shor_factors(15, 14, 2)",
+     "None"
+    ],
+    [
+     "shor_factors(21, 2, 6)",
+     "(3, 7)"
+    ],
+    [
+     "shor_factors(21, 5, 6)",
+     "None"
+    ],
+    [
+     "shor_factors(35, 2, 12)",
+     "(5, 7)"
+    ],
+    [
+     "shor_factors(21, 4, 3)",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "qc-continued-fraction",
+   "title": {
+    "en": "From a measurement to a period",
+    "es": "De una medición a un periodo"
+   },
+   "prompt": {
+    "en": "Write `period_guess(y, Q, N)` that expands y/Q as a continued fraction, computes its convergents p/q, and returns the largest denominator q that is less than N (return 1 if y is 0). This is how Shor's algorithm turns a measured y from a 2^t-sized register into a candidate order.",
+    "es": "Escribe `period_guess(y, Q, N)` que desarrolle y/Q como fracción continua, calcule sus convergentes p/q y devuelva el mayor denominador q que sea menor que N (devuelve 1 si y es 0). Así es como el algoritmo de Shor convierte un y medido en un registro de tamaño 2^t en un orden candidato."
+   },
+   "starter": "def period_guess(y, Q, N):\n    # TODO: y/Q reduced to lowest terms is not enough when Q/r is not an integer\n    from math import gcd\n    if y == 0:\n        return 1\n    return Q // gcd(y, Q)\n",
+   "solution": "def period_guess(y, Q, N):\n    best = 1\n    num, den = y, Q\n    p0, q0, p1, q1 = 0, 1, 1, 0\n    while den:\n        a = num // den\n        num, den = den, num - a * den\n        p0, q0, p1, q1 = p1, q1, a * p1 + p0, a * q1 + q0\n        if q1 < N:\n            best = max(best, q1)\n    return best\n",
+   "hint": {
+    "en": "Repeat a = num // den, (num, den) = (den, num - a * den). Convergent denominators follow q_k = a_k q_(k-1) + q_(k-2), starting from q_(-2) = 1 and q_(-1) = 0. Keep the largest one below N.",
+    "es": "Repite a = num // den, (num, den) = (den, num - a * den). Los denominadores de los convergentes siguen q_k = a_k q_(k-1) + q_(k-2), empezando con q_(-2) = 1 y q_(-1) = 0. Quédate con el mayor que sea menor que N."
+   },
+   "tests": [
+    [
+     "period_guess(192, 256, 15)",
+     "4"
+    ],
+    [
+     "period_guess(64, 256, 15)",
+     "4"
+    ],
+    [
+     "period_guess(427, 512, 21)",
+     "6"
+    ],
+    [
+     "period_guess(341, 512, 21)",
+     "3"
+    ],
+    [
+     "period_guess(85, 512, 21)",
+     "6"
+    ],
+    [
+     "period_guess(0, 512, 21)",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "qc-reality": [
+  {
+   "id": "qc-syndrome-lookup",
+   "title": {
+    "en": "Syndrome to correction",
+    "es": "Del síndrome a la corrección"
+   },
+   "prompt": {
+    "en": "In the 3-qubit bit-flip code the syndrome is the pair (s01, s12) = (parity of qubits 0 and 1, parity of qubits 1 and 2). Write `correction(s01, s12)` that returns the index of the qubit to flip (0, 1 or 2), or None when the syndrome is (0, 0).",
+    "es": "En el código de inversión de bit de 3 qubits el síndrome es el par (s01, s12) = (paridad de los qubits 0 y 1, paridad de los qubits 1 y 2). Escribe `correction(s01, s12)` que devuelva el índice del qubit a invertir (0, 1 o 2), o None cuando el síndrome es (0, 0)."
+   },
+   "starter": "def correction(s01, s12):\n    if (s01, s12) == (0, 0):\n        return None\n    # TODO: qubit 1 is the one shared by both parity checks\n    return {(1, 0): 0, (0, 1): 1, (1, 1): 2}[(s01, s12)]\n",
+   "solution": "def correction(s01, s12):\n    if (s01, s12) == (0, 0):\n        return None\n    return {(1, 0): 0, (1, 1): 1, (0, 1): 2}[(s01, s12)]\n",
+   "hint": {
+    "en": "An error on qubit 0 breaks only the first check, on qubit 2 only the second, and on qubit 1 (which both checks share) breaks both.",
+    "es": "Un error en el qubit 0 rompe solo la primera comprobación, en el qubit 2 solo la segunda, y en el qubit 1 (que comparten ambas comprobaciones) rompe las dos."
+   },
+   "tests": [
+    [
+     "correction(0, 0)",
+     "None"
+    ],
+    [
+     "correction(1, 0)",
+     "0"
+    ],
+    [
+     "correction(1, 1)",
+     "1"
+    ],
+    [
+     "correction(0, 1)",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "qc-logical-error",
+   "title": {
+    "en": "Logical error rate of the repetition code",
+    "es": "Tasa de error lógica del código de repetición"
+   },
+   "prompt": {
+    "en": "Write `logical_error(p, rounds=1)` for the 3-qubit repetition code with perfect syndromes: per round the code fails with p_L = 3p^2 - 2p^3, and after `rounds` independent rounds the logical qubit is flipped if an odd number of rounds failed, with probability (1 - (1 - 2 p_L)^rounds) / 2. Return it rounded to 6 decimals.",
+    "es": "Escribe `logical_error(p, rounds=1)` para el código de repetición de 3 qubits con síndromes perfectos: en cada ronda el código falla con p_L = 3p^2 - 2p^3, y tras `rounds` rondas independientes el qubit lógico queda invertido si falló un número impar de rondas, con probabilidad (1 - (1 - 2 p_L)^rounds) / 2. Devuélvela redondeada a 6 decimales."
+   },
+   "starter": "def logical_error(p, rounds=1):\n    # TODO: majority vote fails with 2 OR 3 flips, and p_L must be combined over rounds\n    p_l = 3 * p * p\n    return round(p_l * rounds, 6)\n",
+   "solution": "def logical_error(p, rounds=1):\n    p_l = 3 * p * p - 2 * p * p * p\n    return round((1 - (1 - 2 * p_l) ** rounds) / 2, 6)\n",
+   "hint": {
+    "en": "Two flips happen in 3 ways with probability p^2(1-p) each, three flips with p^3: 3p^2(1-p) + p^3 = 3p^2 - 2p^3. Over many rounds, two failures cancel, which is why the parity formula (1 - (1 - 2q)^R)/2 appears.",
+    "es": "Dos inversiones ocurren de 3 maneras con probabilidad p^2(1-p) cada una, tres inversiones con p^3: 3p^2(1-p) + p^3 = 3p^2 - 2p^3. A lo largo de muchas rondas, dos fallos se cancelan, por eso aparece la fórmula de paridad (1 - (1 - 2q)^R)/2."
+   },
+   "tests": [
+    [
+     "logical_error(0.1)",
+     "0.028"
+    ],
+    [
+     "logical_error(0.01)",
+     "0.000298"
+    ],
+    [
+     "logical_error(0.5)",
+     "0.5"
+    ],
+    [
+     "logical_error(0.1, 2)",
+     "0.054432"
+    ],
+    [
+     "logical_error(0.05, 20)",
+     "0.126662"
+    ]
+   ]
+  },
+  {
+   "id": "qc-bit-flip-channel",
+   "title": {
+    "en": "Apply a bit-flip channel",
+    "es": "Aplicar un canal de inversión de bit"
+   },
+   "prompt": {
+    "en": "Write `bit_flip(rho, p)` that applies the bit-flip channel to a 2x2 density matrix `rho` (list of rows): rho -> (1 - p) rho + p X rho X, where X rho X swaps both the rows and the columns of rho. Return the new matrix as a list of rows.",
+    "es": "Escribe `bit_flip(rho, p)` que aplique el canal de inversión de bit a una matriz de densidad de 2x2 `rho` (lista de filas): rho -> (1 - p) rho + p X rho X, donde X rho X intercambia tanto las filas como las columnas de rho. Devuelve la nueva matriz como lista de filas."
+   },
+   "starter": "def bit_flip(rho, p):\n    # TODO: X rho alone only swaps the rows; X rho X must also swap the columns\n    flipped = [rho[1], rho[0]]\n    return [[(1 - p) * rho[i][j] + p * flipped[i][j] for j in range(2)] for i in range(2)]\n",
+   "solution": "def bit_flip(rho, p):\n    flipped = [[rho[1][1], rho[1][0]], [rho[0][1], rho[0][0]]]\n    return [[(1 - p) * rho[i][j] + p * flipped[i][j] for j in range(2)] for i in range(2)]\n",
+   "hint": {
+    "en": "(X rho X)[i][j] = rho[1 - i][1 - j]. The diagonal (populations) swaps, and so do the two off-diagonal coherences.",
+    "es": "(X rho X)[i][j] = rho[1 - i][1 - j]. La diagonal (poblaciones) se intercambia, y también las dos coherencias fuera de la diagonal."
+   },
+   "tests": [
+    [
+     "[[round(complex(z).real, 4) for z in row] for row in bit_flip([[1, 0], [0, 0]], 0.1)]",
+     "[[0.9, 0.0], [0.0, 0.1]]"
+    ],
+    [
+     "[[round(complex(z).real, 4) for z in row] for row in bit_flip([[0.5, 0.5], [0.5, 0.5]], 0.3)]",
+     "[[0.5, 0.5], [0.5, 0.5]]"
+    ],
+    [
+     "[[round(complex(z).real, 4) for z in row] for row in bit_flip([[0.36, 0.48], [0.48, 0.64]], 0.25)]",
+     "[[0.43, 0.48], [0.48, 0.57]]"
+    ],
+    [
+     "[[round(complex(z).imag, 4) for z in row] for row in bit_flip([[0.5, -0.5j], [0.5j, 0.5]], 0.1)]",
+     "[[0.0, -0.4], [0.4, 0.0]]"
+    ]
+   ]
+  },
+  {
+   "id": "qc-fidelity",
+   "title": {
+    "en": "Fidelity with the intended state",
+    "es": "Fidelidad con el estado buscado"
+   },
+   "prompt": {
+    "en": "Write `fidelity(psi, rho)` that returns <psi|rho|psi> for a one-qubit pure state `psi = [a, b]` and a 2x2 density matrix `rho`, as a real number rounded to 4 decimals. Remember to conjugate the bra: the sum over i, j of conj(psi[i]) * rho[i][j] * psi[j].",
+    "es": "Escribe `fidelity(psi, rho)` que devuelva <psi|rho|psi> para un estado puro de un qubit `psi = [a, b]` y una matriz de densidad de 2x2 `rho`, como número real redondeado a 4 decimales. Recuerda conjugar el bra: la suma sobre i, j de conj(psi[i]) * rho[i][j] * psi[j]."
+   },
+   "starter": "def fidelity(psi, rho):\n    total = 0j\n    for i in range(2):\n        for j in range(2):\n            # TODO: the bra <psi| needs the complex conjugate of psi[i]\n            total += psi[i] * rho[i][j] * psi[j]\n    return round(total.real, 4)\n",
+   "solution": "def fidelity(psi, rho):\n    total = 0j\n    for i in range(2):\n        for j in range(2):\n            total += complex(psi[i]).conjugate() * rho[i][j] * psi[j]\n    return round(total.real, 4)\n",
+   "hint": {
+    "en": "With real amplitudes the conjugate changes nothing, which is why the starter passes some tests. For |+i> = (|0> + i|1>)/sqrt2 it matters: without it the i*i = -1 terms flip signs.",
+    "es": "Con amplitudes reales el conjugado no cambia nada, por eso el código inicial pasa algunas pruebas. Para |+i> = (|0> + i|1>)/sqrt2 sí importa: sin él, los términos i*i = -1 cambian de signo."
+   },
+   "tests": [
+    [
+     "fidelity([1, 0], [[0.9, 0], [0, 0.1]])",
+     "0.9"
+    ],
+    [
+     "fidelity([0.7071067811865476, 0.7071067811865476], [[0.5, 0.4], [0.4, 0.5]])",
+     "0.9"
+    ],
+    [
+     "fidelity([0.7071067811865476, 0.7071067811865476j], [[0.5, -0.5j], [0.5j, 0.5]])",
+     "1.0"
+    ],
+    [
+     "fidelity([0.7071067811865476, 0.7071067811865476j], [[0.5, 0], [0, 0.5]])",
+     "0.5"
+    ],
+    [
+     "fidelity([0.6, 0.8j], [[0.36, -0.48j], [0.48j, 0.64]])",
+     "1.0"
+    ]
+   ]
+  }
  ]
 }

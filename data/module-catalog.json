@@ -56,7 +56,8 @@
   "multiplayer-games",
   "assembly",
   "information-retrieval",
-  "formal-methods"
+  "formal-methods",
+  "quantum-computing"
  ],
  "sequence": [
   "python-first-programs",
@@ -313,7 +314,11 @@
   "fm-specification",
   "fm-hoare",
   "fm-model-checking",
-  "fm-solvers"
+  "fm-solvers",
+  "qc-qubits",
+  "qc-entanglement",
+  "qc-algorithms",
+  "qc-reality"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -570,7 +575,11 @@
   "fm-specification": "formal-methods",
   "fm-hoare": "formal-methods",
   "fm-model-checking": "formal-methods",
-  "fm-solvers": "formal-methods"
+  "fm-solvers": "formal-methods",
+  "qc-qubits": "quantum-computing",
+  "qc-entanglement": "quantum-computing",
+  "qc-algorithms": "quantum-computing",
+  "qc-reality": "quantum-computing"
  },
  "modules": [
   {
@@ -4901,6 +4910,74 @@
    "es": {
     "title": "SAT, SMT y razonamiento automático",
     "description": "Los motores debajo de las herramientas de verificación modernas: SAT y codificaciones en CNF con la transformación de Tseitin, DPLL y CDCL (propagación unitaria, análisis de conflictos y aprendizaje de cláusulas trazados a mano), solucionadores SMT y sus teorías (aritmética lineal, vectores de bits con un desbordamiento encontrado, arreglos), verificación de modelos acotada y ejecución simbólica con condiciones de camino, y los límites de la automatización: el teorema de Rice, la abstracción y las falsas alarmas, y dónde rinden los métodos formales frente a las pruebas."
+   }
+  },
+  {
+   "id": "qc-qubits",
+   "title": "Qubits and Measurement",
+   "description": "What a qubit really is, built from scratch with Python complex numbers: probabilistic bits versus qubits, interference and why amplitudes must be complex (no real matrix squares to NOT), Dirac notation with kets, bras and inner products, global versus relative phase, measurement and the Born rule simulated with a seeded generator and checked against standard errors, collapse and measuring in other bases, the Bloch sphere with its angles and coordinates, and the single-qubit gates X, Y, Z, H, S, T and rotations as unitary matrices, with the Qiskit and Cirq equivalents in comments.",
+   "difficulty": "advanced",
+   "topics": [
+    "Bits, Qubits and Complex Amplitudes",
+    "Dirac Notation and State Vectors",
+    "Measurement and the Born Rule",
+    "The Bloch Sphere",
+    "Single-Qubit Gates"
+   ],
+   "es": {
+    "title": "Qubits y medición",
+    "description": "Qué es realmente un qubit, construido desde cero con números complejos de Python: bits probabilísticos frente a qubits, interferencia y por qué las amplitudes deben ser complejas (ninguna matriz real elevada al cuadrado da NOT), notación de Dirac con kets, bras y productos internos, fase global frente a fase relativa, la medición y la regla de Born simuladas con un generador con semilla y comparadas con errores estándar, el colapso y la medición en otras bases, la esfera de Bloch con sus ángulos y coordenadas, y las compuertas de un qubit X, Y, Z, H, S, T y las rotaciones como matrices unitarias, con los equivalentes en Qiskit y Cirq en comentarios."
+   }
+  },
+  {
+   "id": "qc-entanglement",
+   "title": "Multiple Qubits and Entanglement",
+   "description": "How qubits combine and why entanglement is a resource, on a from-scratch state-vector simulator in standard-library Python: tensor products and the 2^n-amplitude state, applying a gate to qubit k of n, qubit-ordering conventions (Cirq versus Qiskit), CNOT, CZ and SWAP as matrices and the identities compilers use, the four Bell states and a product-state test, perfect correlations that still cannot send a signal, the CHSH game beating the classical limit, quantum teleportation and superdense coding traced branch by branch, the no-cloning theorem, partial measurement of GHZ and W states and the reduced state of half a Bell pair.",
+   "difficulty": "advanced",
+   "topics": [
+    "Tensor Products and Multi-Qubit States",
+    "Two-Qubit Gates and Circuits",
+    "Entanglement and Bell States",
+    "Teleportation and Superdense Coding",
+    "No-Cloning and Partial Measurement"
+   ],
+   "es": {
+    "title": "Varios qubits y entrelazamiento",
+    "description": "Cómo se combinan los qubits y por qué el entrelazamiento es un recurso, sobre un simulador de vector de estado construido desde cero en Python con la biblioteca estándar: productos tensoriales y el estado de 2^n amplitudes, aplicar una compuerta al qubit k de n, convenciones de orden de qubits (Cirq frente a Qiskit), CNOT, CZ y SWAP como matrices y las identidades que usan los compiladores, los cuatro estados de Bell y una prueba de estado producto, correlaciones perfectas que aun así no permiten enviar señales, el juego CHSH superando el límite clásico, la teleportación cuántica y la codificación superdensa seguidas rama por rama, el teorema de no clonación, la medición parcial de estados GHZ y W y el estado reducido de la mitad de un par de Bell."
+   }
+  },
+  {
+   "id": "qc-algorithms",
+   "title": "Quantum Algorithms",
+   "description": "The algorithms that define the field, simulated exactly on the from-scratch state-vector simulator: reversible oracles and the Toffoli gate, phase kickback with |-> targets and controlled gates on eigenvectors, Deutsch's algorithm, Deutsch-Jozsa and Bernstein-Vazirani with honest classical comparisons, Grover's search with oracle and diffuser built from gates, the sin^2((2k+1)theta) curve, the optimal iteration count and the quadratic speedup, the quantum Fourier transform from Hadamards and controlled phases checked against the DFT matrix, and Shor's algorithm: the classical reduction from factoring to order finding, period finding by a simulated QFT for N = 15, 21 and 35, and continued fractions.",
+   "difficulty": "advanced",
+   "topics": [
+    "The Circuit Model and Phase Kickback",
+    "Deutsch–Jozsa and Bernstein–Vazirani",
+    "Grover's Search and Amplitude Amplification",
+    "The Quantum Fourier Transform",
+    "Shor's Algorithm and Period Finding"
+   ],
+   "es": {
+    "title": "Algoritmos cuánticos",
+    "description": "Los algoritmos que definen el campo, simulados exactamente sobre el simulador de vector de estado construido desde cero: oráculos reversibles y la compuerta de Toffoli, el retroceso de fase con objetivos en |-> y compuertas controladas sobre vectores propios, el algoritmo de Deutsch, Deutsch-Jozsa y Bernstein-Vazirani con comparaciones clásicas honestas, la búsqueda de Grover con oráculo y difusor hechos de compuertas, la curva sin^2((2k+1)theta), el número óptimo de iteraciones y la aceleración cuadrática, la transformada cuántica de Fourier con Hadamards y fases controladas comparada con la matriz de la DFT, y el algoritmo de Shor: la reducción clásica de factorizar a encontrar el orden, la búsqueda del periodo con una QFT simulada para N = 15, 21 y 35, y las fracciones continuas."
+   }
+  },
+  {
+   "id": "qc-reality",
+   "title": "Quantum Computing in Practice",
+   "description": "What it takes to run quantum algorithms on real, noisy machines and what they will and will not change, simulated in standard-library Python: density matrices and Kraus channels (bit flip, phase flip, depolarising, amplitude damping), T1 and T2 decoherence and fidelity, the 3-qubit bit-flip code with syndrome measurement and its logical error rate, error-frame Monte Carlo and the surface-code scaling rule, hardware platforms and NISQ limits with cautiously dated figures and a noisy GHZ simulation, VQE with the parameter-shift rule and QAOA for MaxCut, and an honest look at cryptography and post-quantum migration, Grover against AES, BQP versus NP, and quantum advantage claims.",
+   "difficulty": "advanced",
+   "topics": [
+    "Noise, Decoherence and Fidelity",
+    "Quantum Error Correction",
+    "Real Hardware and the NISQ Era",
+    "Variational Algorithms: VQE and QAOA",
+    "Impact and Limits of Quantum Computing"
+   ],
+   "es": {
+    "title": "La computación cuántica en la práctica",
+    "description": "Lo que hace falta para ejecutar algoritmos cuánticos en máquinas reales y ruidosas, y lo que cambiarán y no cambiarán, simulado en Python con la biblioteca estándar: matrices de densidad y canales de Kraus (inversión de bit, inversión de fase, despolarizante, amortiguamiento de amplitud), decoherencia T1 y T2 y fidelidad, el código de inversión de bit de 3 qubits con medición del síndrome y su tasa de error lógica, Monte Carlo con marco de errores y la regla de escalamiento del código de superficie, plataformas de hardware y límites de la era NISQ con cifras fechadas con cautela y una simulación de GHZ ruidoso, VQE con la regla de desplazamiento de parámetros y QAOA para MaxCut, y una mirada honesta a la criptografía y la migración poscuántica, Grover contra AES, BQP frente a NP y las afirmaciones de ventaja cuántica."
    }
   }
  ]

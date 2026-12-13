@@ -345,6 +345,12 @@
    "type": "playlist",
    "title": "Leslie Lamport's The TLA+ Video Course",
    "channel": "TLA+ Video Course"
+  },
+  "quantum-computing": {
+   "id": "PLOFEBzvs-VvqKKMXX4vbi4EB1uaErFMSO",
+   "type": "playlist",
+   "title": "Understanding Quantum Information & Computation With John Watrous",
+   "channel": "Qiskit"
   }
  },
  "modules": {
@@ -10311,6 +10317,142 @@
      "type": "video",
      "title": "Keynote Fifteen years of formal methods at AWS    Marc Brooker, Amazon AWS",
      "channel": "TLA+ - The Temporal Logic of Actions"
+    }
+   }
+  },
+  "qc-qubits": {
+   "topics": {
+    "Bits, Qubits and Complex Amplitudes": {
+     "id": "3-c4xJa7Flk",
+     "type": "video",
+     "title": "Single Systems | Understanding Quantum Information & Computation | Lesson 01",
+     "channel": "Qiskit"
+    },
+    "Dirac Notation and State Vectors": {
+     "id": "NZD9APb7ZtY",
+     "type": "video",
+     "title": "1. Qubits and Quantum States, Quantum Circuits, Measurements - Part 1",
+     "channel": "Qiskit"
+    },
+    "Measurement and the Born Rule": {
+     "id": "SlZoTjkPy7o",
+     "type": "video",
+     "title": "2. Qubits and Quantum States, Quantum Circuits, Measurements - Part 2",
+     "channel": "Qiskit"
+    },
+    "The Bloch Sphere": {
+     "id": "WjjUfEpej-0",
+     "type": "video",
+     "title": "Visualizing Qubits on the Bloch Sphere",
+     "channel": "Qiskit"
+    },
+    "Single-Qubit Gates": {
+     "id": "9MpSQglnqI0",
+     "type": "video",
+     "title": "3. Qubits and Quantum States, Quantum Circuits, Measurements - Part 3",
+     "channel": "Qiskit"
+    }
+   }
+  },
+  "qc-entanglement": {
+   "topics": {
+    "Tensor Products and Multi-Qubit States": {
+     "id": "DfZZS8Spe7U",
+     "type": "video",
+     "title": "Multiple Systems | Understanding Quantum Information & Computation | Lesson 02",
+     "channel": "Qiskit"
+    },
+    "Two-Qubit Gates and Circuits": {
+     "id": "zsfcPf6adBA",
+     "type": "video",
+     "title": "Creating a Bell State in Qiskit",
+     "channel": "Qiskit"
+    },
+    "Entanglement and Bell States": {
+     "id": "rGRUFzPeJI4",
+     "type": "video",
+     "title": "Entanglement Explained Simply",
+     "channel": "Qiskit"
+    },
+    "Teleportation and Superdense Coding": {
+     "id": "GSsElSQgMbU",
+     "type": "video",
+     "title": "Entanglement in Action |Understanding Quantum Information & Computation | Lesson 04",
+     "channel": "Qiskit"
+    },
+    "No-Cloning and Partial Measurement": {
+     "id": "30U2DTfIrOU",
+     "type": "video",
+     "title": "Quantum Circuits | Understanding Quantum Information & Computation | Lesson 03",
+     "channel": "Qiskit"
+    }
+   }
+  },
+  "qc-algorithms": {
+   "topics": {
+    "The Circuit Model and Phase Kickback": {
+     "id": "sP28GSmwzRA",
+     "type": "video",
+     "title": "The Phase Kickback mechanism explained",
+     "channel": "Qiskit"
+    },
+    "Deutsch–Jozsa and Bernstein–Vazirani": {
+     "id": "2wticzHE1vs",
+     "type": "video",
+     "title": "Quantum Query Algorithms | Understanding Quantum Information & Computation | Lesson 05",
+     "channel": "Qiskit"
+    },
+    "Grover's Search and Amplitude Amplification": {
+     "id": "RQWpF2Gb-gU",
+     "type": "video",
+     "title": "But what is quantum computing?  (Grover's Algorithm)",
+     "channel": "3Blue1Brown"
+    },
+    "The Quantum Fourier Transform": {
+     "id": "mAHC1dWKNYE",
+     "type": "video",
+     "title": "7. Shor's Algorithm I: Understanding Quantum Fourier Transform, Quantum Phase Estimation - Part 1",
+     "channel": "Qiskit"
+    },
+    "Shor's Algorithm and Period Finding": {
+     "id": "4nT0BTUxhJY",
+     "type": "video",
+     "title": "Phase Estimation and Factoring | Understanding Quantum Information & Computation | Lesson 07",
+     "channel": "Qiskit"
+    }
+   }
+  },
+  "qc-reality": {
+   "topics": {
+    "Noise, Decoherence and Fidelity": {
+     "id": "cMl-xIDSmXI",
+     "type": "video",
+     "title": "Quantum Channels | Understanding Quantum Information & Computation | Lesson 10",
+     "channel": "Qiskit"
+    },
+    "Quantum Error Correction": {
+     "id": "OoQSdcKAIZc",
+     "type": "video",
+     "title": "Correcting Quantum Errors | Understanding Quantum Information & Computation | Lesson 13",
+     "channel": "Qiskit"
+    },
+    "Real Hardware and the NISQ Era": {
+     "id": "eZJjQGu85Ps",
+     "type": "video",
+     "title": "16. Superconducting Qubits I: Quantizing a Harmonic Oscillator, Josephson Junctions - Part 1",
+     "channel": "Qiskit"
+    },
+    "Variational Algorithms: VQE and QAOA": {
+     "id": "DUq-0r-Prw0",
+     "type": "video",
+     "title": "What Is the Variational Quantum Eigensolver? | VQE Explained",
+     "channel": "Qiskit"
+    },
+    "Impact and Limits of Quantum Computing": {
+     "id": "fuSZoh7EURI",
+     "type": "video",
+     "title": "Prof. Scott Aaronson - Quantum Computing and the Limits of the Efficiently Computable",
+     "channel": "The University of Edinburgh"
     }
    }
   }

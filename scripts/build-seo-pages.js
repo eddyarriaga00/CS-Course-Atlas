@@ -88,7 +88,8 @@ const CATEGORY_ROUTE_MAP = {
     'game-ai': '/game-ai',
     'multiplayer-games': '/multiplayer-games',
     'information-retrieval': '/information-retrieval',
-    'formal-methods': '/formal-methods'
+    'formal-methods': '/formal-methods',
+    'quantum-computing': '/quantum-computing'
 };
 
 const CATEGORY_LABEL_MAP = {
@@ -148,7 +149,8 @@ const CATEGORY_LABEL_MAP = {
     'game-ai': 'AI for Games',
     'multiplayer-games': 'Multiplayer Game Networking',
     'information-retrieval': 'Information Retrieval & Search Engines',
-    'formal-methods': 'Formal Methods & Verification'
+    'formal-methods': 'Formal Methods & Verification',
+    'quantum-computing': 'Quantum Computing'
 };
 
 const ROUTE_PAGES = [
@@ -682,6 +684,15 @@ const ROUTE_PAGES = [
         heading: 'Formal Methods & Verification',
         lead: 'Specify what software must do and prove that it does it: Hoare logic and invariants, model checking with temporal logic, and SAT and SMT solvers.',
         moduleCategory: 'formal-methods'
+    },
+    {
+        route: '/quantum-computing',
+        filename: 'quantum-computing.html',
+        title: 'Quantum Computing | CS Course Atlas',
+        description: 'Learn quantum computing by building a state-vector simulator from scratch in Python: qubits and Dirac notation, measurement and the Born rule, the Bloch sphere and single-qubit gates, tensor products, CNOT and Bell states, the CHSH game, teleportation, superdense coding and no-cloning, phase kickback, Deutsch-Jozsa, Bernstein-Vazirani, Grover search, the quantum Fourier transform and Shor factoring 15 and 21, then noise and decoherence, quantum error correction, NISQ hardware, VQE and QAOA, post-quantum cryptography and the honest limits of quantum advantage.',
+        heading: 'Quantum Computing',
+        lead: 'What quantum computers can and cannot do: qubits, entanglement, Grover and Shor on a simulator you build yourself, then noise, error correction and an honest look at today\'s hardware.',
+        moduleCategory: 'quantum-computing'
     },
     {
         route: '/flashcards',
