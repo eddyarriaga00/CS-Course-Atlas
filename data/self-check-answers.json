@@ -1109,5 +1109,45 @@
       "es": "El texto cifrado y la llave de datos cifrada (envuelta). Para leer, la aplicación pide al KMS que descifre la llave de datos, la usa en memoria y la descarta. La llave maestra se queda dentro del KMS (a menudo en módulos de seguridad de hardware), así que el acceso a ella lo controla IAM, queda en el registro de auditoría y se puede revocar; robar los datos guardados y la llave envuelta no sirve sin permiso para llamar al KMS." },
     { "en": "A nightly backup can lose up to 24 hours of writes (RPO 1440 min), and restoring a whole environment from backups typically takes hours (RTO 480 min in the table). Pilot light still misses both targets (60 and 15 min). Warm standby, with continuously replicated data and a scaled-down copy running in another region, meets them at about 1.5 times the single-region cost; active-active also meets them but costs more.",
       "es": "Un respaldo nocturno puede perder hasta 24 horas de escrituras (RPO de 1440 min), y restaurar todo un entorno desde respaldos suele tardar horas (RTO de 480 min en la tabla). Pilot light tampoco alcanza ninguno de los dos objetivos (60 y 15 min). Warm standby, con datos replicados de forma continua y una copia reducida corriendo en otra región, los cumple con un costo de alrededor de 1.5 veces el de una sola región; activo-activo también los cumple pero cuesta más." }
+  ],
+  "cg-raster": [
+    { "en": "(3 * 640 + 10) * 4 = 7720. Rows come one after another, each 640 * 4 bytes long.",
+      "es": "(3 * 640 + 10) * 4 = 7720. Las filas van una tras otra, cada una de 640 * 4 bytes." },
+    { "en": "Eight: dx = 7 and dy = 3, so x is the major axis and the line gets one pixel per x step, max(7, 3) + 1 = 8.",
+      "es": "Ocho: dx = 7 y dy = 3, así que x es el eje principal y la línea recibe un píxel por cada paso en x, max(7, 3) + 1 = 8." },
+    { "en": "Pixels whose centres lie exactly on the shared edge pass the test for both triangles, so they are blended twice and show up as a darker line. The top-left rule gives each of those pixels to exactly one triangle.",
+      "es": "Los píxeles cuyo centro cae justo sobre la arista compartida pasan la prueba en ambos triángulos, así que se mezclan dos veces y aparecen como una línea más oscura. La regla superior-izquierda le asigna cada uno de esos píxeles a un solo triángulo." },
+    { "en": "Its weights add up to 0 (for example -1 0 1 / -2 0 2 / -1 0 1), so if all nine neighbours have the same value the weighted sum cancels out. Only a change in brightness across the kernel gives a non-zero result.",
+      "es": "Sus pesos suman 0 (por ejemplo -1 0 1 / -2 0 2 / -1 0 1), así que si los nueve vecinos tienen el mismo valor la suma ponderada se cancela. Solo un cambio de brillo a lo ancho del kernel da un resultado distinto de cero." }
+  ],
+  "cg-transforms": [
+    { "en": "A 2x2 matrix can rotate, scale and shear but never translate, because it always maps (0, 0) to (0, 0). Adding a third coordinate w = 1 lets translation sit in the last column, so every transform is a matrix and they all compose by multiplication.",
+      "es": "Una matriz de 2x2 puede rotar, escalar e inclinar, pero nunca trasladar, porque siempre manda (0, 0) a (0, 0). Agregar una tercera coordenada w = 1 permite poner la traslación en la última columna, así que toda transformación es una matriz y todas se componen multiplicando." },
+    { "en": "Divide by w = 4: (0.5, -0.25, 0.75). All three are within [-1, 1], so it is inside the view volume.",
+      "es": "Se divide entre w = 4: (0.5, -0.25, 0.75). Las tres están dentro de [-1, 1], así que está dentro del volumen de vista." },
+    { "en": "20 pixels. Screen size is proportional to 1 / distance, so doubling the distance halves the size.",
+      "es": "20 píxeles. El tamaño en pantalla es proporcional a 1 / distancia, así que duplicar la distancia reduce el tamaño a la mitad." },
+    { "en": "The moon orbits the earth, so its transform must be relative to the earth. As a child of the earth it inherits the earth's orbit automatically and only needs its own small rotation and offset.",
+      "es": "La luna orbita la Tierra, así que su transformación debe ser relativa a la Tierra. Como hija de la Tierra hereda automáticamente la órbita de esta y solo necesita su propia rotación y desplazamiento pequeños." }
+  ],
+  "cg-3d": [
+    { "en": "Each triangle has 3 edges and each edge is shared by 2 triangles, so E = 20 * 3 / 2 = 30. Euler checks it: 12 - 30 + 20 = 2.",
+      "es": "Cada triángulo tiene 3 aristas y cada arista la comparten 2 triángulos, así que A = 20 * 3 / 2 = 30. Euler lo confirma: 12 - 30 + 20 = 2." },
+    { "en": "Each triangle is in front of the other in part of the image, so no single order is right: whichever is drawn last covers the other everywhere. A z-buffer decides per pixel instead of per triangle.",
+      "es": "Cada triángulo está delante del otro en una parte de la imagen, así que ningún orden único es correcto: el que se dibuja al final tapa al otro en todas partes. Un z-buffer decide por píxel en lugar de por triángulo." },
+    { "en": "max(0, N·L) = 0 * 0 + 1 * 0.6 + 0 * 0.8 = 0.6.",
+      "es": "max(0, N·L) = 0 * 0 + 1 * 0.6 + 0 * 0.8 = 0.6." },
+    { "en": "Lighting is computed only at the vertices and colours are blended across the triangle. If the highlight falls between vertices it is missed or smeared over the whole triangle; Phong shading evaluates the light at every pixel.",
+      "es": "La iluminación se calcula solo en los vértices y los colores se mezclan a lo largo del triángulo. Si el brillo cae entre vértices se pierde o se reparte por todo el triángulo; el sombreado de Phong evalúa la luz en cada píxel." }
+  ],
+  "cg-advanced": [
+    { "en": "t = 4: the ray reaches the near surface of the sphere at z = -4 (the second root, t = 6, is the far side).",
+      "es": "t = 4: el rayo llega a la superficie cercana de la esfera en z = -4 (la segunda raíz, t = 6, es el lado de atrás)." },
+    { "en": "Because of floating-point rounding, a ray starting exactly on the surface can hit that same surface at a tiny t, so the point shadows itself and the image gets random dark speckles (shadow acne). Offsetting along the normal, or ignoring hits with t < ε, avoids it.",
+      "es": "Por el redondeo de punto flotante, un rayo que sale justo de la superficie puede volver a golpearla en un t diminuto, así que el punto se hace sombra a sí mismo y la imagen se llena de puntos oscuros al azar (acné de sombras). Desplazarlo según la normal, o ignorar impactos con t < ε, lo evita." },
+    { "en": "B(0) = P0 and B(1) = P3: the curve passes through its first and last control points, while P1 and P2 only pull it towards them.",
+      "es": "B(0) = P0 y B(1) = P3: la curva pasa por el primer y el último punto de control, mientras que P1 y P2 solo la jalan hacia ellos." },
+    { "en": "120 px/s at 60 fps and 288 px/s at 144 fps. Store a speed in pixels per second and move by speed * dt, where dt is the time since the last frame.",
+      "es": "120 px/s a 60 fps y 288 px/s a 144 fps. Guarda una velocidad en píxeles por segundo y avanza velocidad * dt, donde dt es el tiempo desde el cuadro anterior." }
   ]
 }

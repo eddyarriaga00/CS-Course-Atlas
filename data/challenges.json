@@ -21335,5 +21335,613 @@
     ]
    ]
   }
+ ],
+ "cg-raster": [
+  {
+   "id": "cg-bresenham",
+   "lang": "js",
+   "title": {
+    "en": "Bresenham line",
+    "es": "Línea de Bresenham"
+   },
+   "prompt": {
+    "en": "Write `bresenham(x0, y0, x1, y1)` that returns the list of `[x, y]` pixels on the line, from the first point to the last, using only integers. It must work in every direction (steep, backwards, vertical).",
+    "es": "Escribe `bresenham(x0, y0, x1, y1)` que devuelva la lista de píxeles `[x, y]` de la línea, del primer punto al último, usando solo enteros. Debe funcionar en cualquier dirección (empinada, hacia atrás, vertical)."
+   },
+   "starter": "function bresenham(x0, y0, x1, y1) {\n  const points = [];\n  // keep an integer error term and step in x, y or both\n  return points;\n}\n",
+   "solution": "function bresenham(x0, y0, x1, y1) {\n  const points = [];\n  const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0);\n  const sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;\n  let err = dx + dy;\n  for (;;) {\n    points.push([x0, y0]);\n    if (x0 === x1 && y0 === y1) return points;\n    const e2 = 2 * err;\n    if (e2 >= dy) { err += dy; x0 += sx; }\n    if (e2 <= dx) { err += dx; y0 += sy; }\n  }\n}\n",
+   "hint": {
+    "en": "Use `dx = |x1 - x0|`, `dy = -|y1 - y0|`, steps `sx`, `sy` of +1 or -1 and `err = dx + dy`. Each loop: push the point, stop at the end, then `e2 = 2 * err`; if `e2 >= dy` step x, if `e2 <= dx` step y.",
+    "es": "Usa `dx = |x1 - x0|`, `dy = -|y1 - y0|`, pasos `sx` y `sy` de +1 o -1 y `err = dx + dy`. En cada vuelta: agrega el punto, termina al llegar al final y luego `e2 = 2 * err`; si `e2 >= dy` avanza en x, si `e2 <= dx` avanza en y."
+   },
+   "tests": [
+    [
+     "bresenham(0, 0, 4, 0)",
+     "[[0,0],[1,0],[2,0],[3,0],[4,0]]"
+    ],
+    [
+     "bresenham(0, 0, 7, 3)",
+     "[[0,0],[1,0],[2,1],[3,1],[4,2],[5,2],[6,3],[7,3]]"
+    ],
+    [
+     "bresenham(6, 5, 2, 0)",
+     "[[6,5],[5,4],[4,3],[4,2],[3,1],[2,0]]"
+    ],
+    [
+     "bresenham(3, 3, 3, 3)",
+     "[[3,3]]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-point-in-triangle",
+   "lang": "js",
+   "title": {
+    "en": "Inside the triangle?",
+    "es": "¿Dentro del triángulo?"
+   },
+   "prompt": {
+    "en": "Write `edge(a, b, p)` returning `(b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)` for points given as `[x, y]`, and `inside(a, b, c, p)` that returns `true` when `p` is inside or on the triangle, whichever way the vertices are wound.",
+    "es": "Escribe `edge(a, b, p)` que devuelva `(b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)` para puntos dados como `[x, y]`, e `inside(a, b, c, p)` que devuelva `true` cuando `p` esté dentro o sobre el triángulo, sin importar el orden de los vértices."
+   },
+   "starter": "function edge(a, b, p) {\n  return 0;\n}\nfunction inside(a, b, c, p) {\n  return false;\n}\n",
+   "solution": "function edge(a, b, p) {\n  return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);\n}\nfunction inside(a, b, c, p) {\n  const w0 = edge(a, b, p), w1 = edge(b, c, p), w2 = edge(c, a, p);\n  return (w0 >= 0 && w1 >= 0 && w2 >= 0) || (w0 <= 0 && w1 <= 0 && w2 <= 0);\n}\n",
+   "hint": {
+    "en": "Compute the three edge values. The point is inside when all three have the same sign: all `>= 0` (one winding) or all `<= 0` (the other).",
+    "es": "Calcula los tres valores de arista. El punto está dentro cuando los tres tienen el mismo signo: todos `>= 0` (un sentido) o todos `<= 0` (el otro)."
+   },
+   "tests": [
+    [
+     "edge([2, 2], [20, 2], [10, 9])",
+     "126"
+    ],
+    [
+     "inside([0, 0], [10, 0], [0, 10], [2, 3])",
+     "true"
+    ],
+    [
+     "inside([0, 0], [0, 10], [10, 0], [2, 3])",
+     "true"
+    ],
+    [
+     "inside([0, 0], [10, 0], [0, 10], [8, 8])",
+     "false"
+    ],
+    [
+     "inside([0, 0], [10, 0], [0, 10], [5, 5])",
+     "true"
+    ]
+   ]
+  },
+  {
+   "id": "cg-blend-over",
+   "lang": "js",
+   "title": {
+    "en": "Alpha blending",
+    "es": "Mezcla alfa"
+   },
+   "prompt": {
+    "en": "Write `over(src, dst, alpha)` that composites colour `src` over `dst` (both `[r, g, b]` arrays of 0..255) with `out = src * alpha + dst * (1 - alpha)` per channel, rounded to the nearest integer.",
+    "es": "Escribe `over(src, dst, alpha)` que componga el color `src` sobre `dst` (ambos arreglos `[r, g, b]` de 0..255) con `resultado = src * alpha + dst * (1 - alpha)` por canal, redondeado al entero más cercano."
+   },
+   "starter": "function over(src, dst, alpha) {\n  return src;\n}\n",
+   "solution": "function over(src, dst, alpha) {\n  return src.map((v, i) => Math.round(v * alpha + dst[i] * (1 - alpha)));\n}\n",
+   "hint": {
+    "en": "Map over the three channels with their index: `src.map((v, i) => Math.round(v * alpha + dst[i] * (1 - alpha)))`.",
+    "es": "Recorre los tres canales con su índice: `src.map((v, i) => Math.round(v * alpha + dst[i] * (1 - alpha)))`."
+   },
+   "tests": [
+    [
+     "over([255, 0, 0], [0, 0, 255], 0.25)",
+     "[64,0,191]"
+    ],
+    [
+     "over([10, 20, 30], [200, 200, 200], 1)",
+     "[10,20,30]"
+    ],
+    [
+     "over([10, 20, 30], [200, 200, 200], 0)",
+     "[200,200,200]"
+    ],
+    [
+     "over([255, 255, 255], [0, 0, 0], 0.5)",
+     "[128,128,128]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-box-blur",
+   "lang": "js",
+   "title": {
+    "en": "Box blur one pixel",
+    "es": "Desenfoque de caja de un píxel"
+   },
+   "prompt": {
+    "en": "Write `boxBlurAt(img, x, y)` for a greyscale image given as an array of rows (`img[y][x]`). Return the average of the 3x3 neighbourhood around `(x, y)`, rounded. Clamp coordinates at the borders (use the nearest pixel inside the image).",
+    "es": "Escribe `boxBlurAt(img, x, y)` para una imagen en escala de grises dada como arreglo de filas (`img[y][x]`). Devuelve el promedio del vecindario de 3x3 alrededor de `(x, y)`, redondeado. Limita las coordenadas en los bordes (usa el píxel más cercano dentro de la imagen)."
+   },
+   "starter": "function boxBlurAt(img, x, y) {\n  return img[y][x];\n}\n",
+   "solution": "function boxBlurAt(img, x, y) {\n  const h = img.length, w = img[0].length;\n  const clamp = (v, max) => Math.min(max - 1, Math.max(0, v));\n  let sum = 0;\n  for (let j = -1; j <= 1; j++) {\n    for (let i = -1; i <= 1; i++) sum += img[clamp(y + j, h)][clamp(x + i, w)];\n  }\n  return Math.round(sum / 9);\n}\n",
+   "hint": {
+    "en": "Two loops from -1 to 1. Clamp each coordinate with `Math.min(size - 1, Math.max(0, v))` before reading, add the 9 values and divide by 9.",
+    "es": "Dos ciclos de -1 a 1. Limita cada coordenada con `Math.min(tamaño - 1, Math.max(0, v))` antes de leer, suma los 9 valores y divide entre 9."
+   },
+   "tests": [
+    [
+     "boxBlurAt([[0,0,0],[0,90,0],[0,0,0]], 1, 1)",
+     "10"
+    ],
+    [
+     "boxBlurAt([[9,9,9],[9,9,9],[9,9,9]], 1, 1)",
+     "9"
+    ],
+    [
+     "boxBlurAt([[90,0],[0,0]], 0, 0)",
+     "40"
+    ],
+    [
+     "boxBlurAt([[0,0,0,0],[0,0,255,255],[0,0,255,255]], 2, 1)",
+     "113"
+    ]
+   ]
+  }
+ ],
+ "cg-transforms": [
+  {
+   "id": "cg-mat3-mul",
+   "lang": "js",
+   "title": {
+    "en": "Compose two 2D transforms",
+    "es": "Compón dos transformaciones 2D"
+   },
+   "prompt": {
+    "en": "Write `mat3Mul(a, b)` that multiplies two 3x3 matrices given as arrays of rows and returns the product `a * b` (also as rows).",
+    "es": "Escribe `mat3Mul(a, b)` que multiplique dos matrices de 3x3 dadas como arreglos de filas y devuelva el producto `a * b` (también como filas)."
+   },
+   "starter": "function mat3Mul(a, b) {\n  return a;\n}\n",
+   "solution": "function mat3Mul(a, b) {\n  const out = [];\n  for (let i = 0; i < 3; i++) {\n    out.push([]);\n    for (let j = 0; j < 3; j++) {\n      let s = 0;\n      for (let k = 0; k < 3; k++) s += a[i][k] * b[k][j];\n      out[i].push(s);\n    }\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Entry (i, j) of the product is the dot product of row i of `a` with column j of `b`: sum over k of `a[i][k] * b[k][j]`.",
+    "es": "La entrada (i, j) del producto es el producto punto de la fila i de `a` con la columna j de `b`: la suma sobre k de `a[i][k] * b[k][j]`."
+   },
+   "tests": [
+    [
+     "mat3Mul([[1,0,5],[0,1,7],[0,0,1]], [[2,0,0],[0,3,0],[0,0,1]])",
+     "[[2,0,5],[0,3,7],[0,0,1]]"
+    ],
+    [
+     "mat3Mul([[2,0,0],[0,3,0],[0,0,1]], [[1,0,5],[0,1,7],[0,0,1]])",
+     "[[2,0,10],[0,3,21],[0,0,1]]"
+    ],
+    [
+     "mat3Mul([[0,-1,0],[1,0,0],[0,0,1]], [[0,-1,0],[1,0,0],[0,0,1]])",
+     "[[-1,0,0],[0,-1,0],[0,0,1]]"
+    ],
+    [
+     "mat3Mul([[1,2,3],[4,5,6],[7,8,9]], [[1,0,0],[0,1,0],[0,0,1]])",
+     "[[1,2,3],[4,5,6],[7,8,9]]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-perspective-divide",
+   "lang": "js",
+   "title": {
+    "en": "Perspective divide",
+    "es": "División de perspectiva"
+   },
+   "prompt": {
+    "en": "Write `toNdc([x, y, z, w])` that returns the normalised device coordinates `[x / w, y / w, z / w]`, or `null` when `w <= 0` (the point is behind the camera and must be clipped first).",
+    "es": "Escribe `toNdc([x, y, z, w])` que devuelva las coordenadas normalizadas de dispositivo `[x / w, y / w, z / w]`, o `null` cuando `w <= 0` (el punto está detrás de la cámara y hay que recortarlo antes)."
+   },
+   "starter": "function toNdc(clip) {\n  return clip.slice(0, 3);\n}\n",
+   "solution": "function toNdc([x, y, z, w]) {\n  if (w <= 0) return null;\n  return [x / w, y / w, z / w];\n}\n",
+   "hint": {
+    "en": "Destructure the four values, return `null` if `w <= 0`, otherwise divide the first three by `w`.",
+    "es": "Desestructura los cuatro valores, devuelve `null` si `w <= 0` y si no divide los tres primeros entre `w`."
+   },
+   "tests": [
+    [
+     "toNdc([2, -1, 3, 4])",
+     "[0.5,-0.25,0.75]"
+    ],
+    [
+     "toNdc([3, 6, 0, 6])",
+     "[0.5,1,0]"
+    ],
+    [
+     "toNdc([1, 1, 1, -2])",
+     "null"
+    ],
+    [
+     "toNdc([5, 5, 5, 1])",
+     "[5,5,5]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-viewport",
+   "lang": "js",
+   "title": {
+    "en": "NDC to pixels",
+    "es": "De NDC a píxeles"
+   },
+   "prompt": {
+    "en": "Write `toPixel(x, y, width, height)` that maps NDC `x, y` in [-1, 1] to canvas pixels: x from -1..1 to 0..width, and y from 1..-1 to 0..height (canvas y grows downwards). Return `[px, py]`.",
+    "es": "Escribe `toPixel(x, y, width, height)` que lleve `x, y` en NDC dentro de [-1, 1] a píxeles del canvas: x de -1..1 a 0..width, e y de 1..-1 a 0..height (la y del canvas crece hacia abajo). Devuelve `[px, py]`."
+   },
+   "starter": "function toPixel(x, y, width, height) {\n  return [(x + 1) / 2 * width, (y + 1) / 2 * height];\n}\n",
+   "solution": "function toPixel(x, y, width, height) {\n  return [(x + 1) / 2 * width, (1 - y) / 2 * height];\n}\n",
+   "hint": {
+    "en": "x is fine as `(x + 1) / 2 * width`. For y, NDC +1 is the top row, so use `(1 - y) / 2 * height`.",
+    "es": "x está bien como `(x + 1) / 2 * width`. Para y, el +1 de NDC es la fila de arriba, así que usa `(1 - y) / 2 * height`."
+   },
+   "tests": [
+    [
+     "toPixel(0, 0, 800, 600)",
+     "[400,300]"
+    ],
+    [
+     "toPixel(-1, 1, 800, 600)",
+     "[0,0]"
+    ],
+    [
+     "toPixel(1, -1, 800, 600)",
+     "[800,600]"
+    ],
+    [
+     "toPixel(0.5, 0.5, 200, 100)",
+     "[150,25]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-outcode",
+   "lang": "js",
+   "title": {
+    "en": "Cohen–Sutherland outcode",
+    "es": "Código de región de Cohen–Sutherland"
+   },
+   "prompt": {
+    "en": "Write `outcode(x, y, xmin, ymin, xmax, ymax)` returning a 4-bit number: add 1 if `x < xmin` (left), 2 if `x > xmax` (right), 4 if `y < ymin` (bottom), 8 if `y > ymax` (top). Then write `trivialReject(c0, c1)` that returns `true` when the two codes share a bit.",
+    "es": "Escribe `outcode(x, y, xmin, ymin, xmax, ymax)` que devuelva un número de 4 bits: suma 1 si `x < xmin` (izquierda), 2 si `x > xmax` (derecha), 4 si `y < ymin` (abajo) y 8 si `y > ymax` (arriba). Luego escribe `trivialReject(c0, c1)` que devuelva `true` cuando los dos códigos compartan un bit."
+   },
+   "starter": "function outcode(x, y, xmin, ymin, xmax, ymax) {\n  return 0;\n}\nfunction trivialReject(c0, c1) {\n  return false;\n}\n",
+   "solution": "function outcode(x, y, xmin, ymin, xmax, ymax) {\n  let code = 0;\n  if (x < xmin) code |= 1;\n  else if (x > xmax) code |= 2;\n  if (y < ymin) code |= 4;\n  else if (y > ymax) code |= 8;\n  return code;\n}\nfunction trivialReject(c0, c1) {\n  return (c0 & c1) !== 0;\n}\n",
+   "hint": {
+    "en": "Build the code with `|=` for each side. Two points beyond the same side have that bit in both codes, so `(c0 & c1) !== 0`.",
+    "es": "Arma el código con `|=` para cada lado. Dos puntos más allá del mismo lado tienen ese bit en ambos códigos, así que `(c0 & c1) !== 0`."
+   },
+   "tests": [
+    [
+     "outcode(0, 0, -1, -1, 1, 1)",
+     "0"
+    ],
+    [
+     "outcode(-2, 3, -1, -1, 1, 1)",
+     "9"
+    ],
+    [
+     "outcode(5, -5, -1, -1, 1, 1)",
+     "6"
+    ],
+    [
+     "trivialReject(outcode(2, 2, -1, -1, 1, 1), outcode(0, 3, -1, -1, 1, 1))",
+     "true"
+    ],
+    [
+     "trivialReject(outcode(-2, 0, -1, -1, 1, 1), outcode(2, 0, -1, -1, 1, 1))",
+     "false"
+    ]
+   ]
+  }
+ ],
+ "cg-3d": [
+  {
+   "id": "cg-face-normal",
+   "lang": "js",
+   "title": {
+    "en": "Face normal",
+    "es": "Normal de una cara"
+   },
+   "prompt": {
+    "en": "Write `faceNormal(a, b, c)` for three points `[x, y, z]`: return the unit normal `normalize(cross(b - a, c - a))`, with every component rounded to 3 decimals.",
+    "es": "Escribe `faceNormal(a, b, c)` para tres puntos `[x, y, z]`: devuelve la normal unitaria `normalize(cross(b - a, c - a))`, con cada componente redondeada a 3 decimales."
+   },
+   "starter": "function faceNormal(a, b, c) {\n  return [0, 0, 1];\n}\n",
+   "solution": "function faceNormal(a, b, c) {\n  const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];\n  const v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];\n  const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];\n  const len = Math.hypot(n[0], n[1], n[2]);\n  return n.map((x) => Math.round((x / len) * 1000) / 1000);\n}\n",
+   "hint": {
+    "en": "Edges `u = b - a` and `v = c - a`; cross product `[u.y v.z - u.z v.y, u.z v.x - u.x v.z, u.x v.y - u.y v.x]`; divide by its length and round with `Math.round(x * 1000) / 1000`.",
+    "es": "Aristas `u = b - a` y `v = c - a`; producto cruz `[u.y v.z - u.z v.y, u.z v.x - u.x v.z, u.x v.y - u.y v.x]`; divide entre su longitud y redondea con `Math.round(x * 1000) / 1000`."
+   },
+   "tests": [
+    [
+     "faceNormal([0, 0, 0], [1, 0, 0], [0, 1, 0])",
+     "[0,0,1]"
+    ],
+    [
+     "faceNormal([0, 0, 0], [0, 1, 0], [1, 0, 0])",
+     "[0,0,-1]"
+    ],
+    [
+     "faceNormal([0, 0, 0], [0, 0, 2], [3, 0, 0])",
+     "[0,1,0]"
+    ],
+    [
+     "faceNormal([1, 0, 0], [0, 1, 0], [0, 0, 1])",
+     "[0.577,0.577,0.577]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-back-face",
+   "lang": "js",
+   "title": {
+    "en": "Back-face test",
+    "es": "Prueba de cara trasera"
+   },
+   "prompt": {
+    "en": "The camera is at `eye`. Write `isBackFace(normal, point, eye)` that returns `true` when the triangle with this `normal`, containing `point`, faces away from the camera: `dot(normal, point - eye) >= 0`.",
+    "es": "La cámara está en `eye`. Escribe `isBackFace(normal, point, eye)` que devuelva `true` cuando el triángulo con esa `normal`, que contiene a `point`, mira en dirección contraria a la cámara: `dot(normal, point - eye) >= 0`."
+   },
+   "starter": "function isBackFace(normal, point, eye) {\n  return false;\n}\n",
+   "solution": "function isBackFace(normal, point, eye) {\n  const d = [point[0] - eye[0], point[1] - eye[1], point[2] - eye[2]];\n  return normal[0] * d[0] + normal[1] * d[1] + normal[2] * d[2] >= 0;\n}\n",
+   "hint": {
+    "en": "Compute the view vector `d = point - eye` and the dot product with the normal. Facing the camera means the normal points back against `d`, so the dot product is negative.",
+    "es": "Calcula el vector de vista `d = point - eye` y su producto punto con la normal. Mirar a la cámara significa que la normal apunta en contra de `d`, así que el producto punto es negativo."
+   },
+   "tests": [
+    [
+     "isBackFace([0, 0, 1], [0, 0, -5], [0, 0, 0])",
+     "false"
+    ],
+    [
+     "isBackFace([0, 0, -1], [0, 0, -5], [0, 0, 0])",
+     "true"
+    ],
+    [
+     "isBackFace([1, 0, 0], [2, 0, 0], [5, 0, 0])",
+     "false"
+    ],
+    [
+     "isBackFace([1, 0, 0], [2, 0, 0], [-5, 0, 0])",
+     "true"
+    ]
+   ]
+  },
+  {
+   "id": "cg-lambert",
+   "lang": "js",
+   "title": {
+    "en": "Lambert diffuse light",
+    "es": "Luz difusa de Lambert"
+   },
+   "prompt": {
+    "en": "Write `lambert(n, l)` that normalises both vectors and returns `max(0, dot(n, l))` rounded to 3 decimals.",
+    "es": "Escribe `lambert(n, l)` que normalice ambos vectores y devuelva `max(0, dot(n, l))` redondeado a 3 decimales."
+   },
+   "starter": "function lambert(n, l) {\n  return n[0] * l[0] + n[1] * l[1] + n[2] * l[2];\n}\n",
+   "solution": "function lambert(n, l) {\n  const ln = Math.hypot(n[0], n[1], n[2]), ll = Math.hypot(l[0], l[1], l[2]);\n  const d = (n[0] * l[0] + n[1] * l[1] + n[2] * l[2]) / (ln * ll);\n  return Math.round(Math.max(0, d) * 1000) / 1000;\n}\n",
+   "hint": {
+    "en": "Divide the dot product by both lengths (that is the same as normalising first), clamp negatives to 0 with `Math.max`, then round.",
+    "es": "Divide el producto punto entre ambas longitudes (equivale a normalizar antes), limita los negativos a 0 con `Math.max` y luego redondea."
+   },
+   "tests": [
+    [
+     "lambert([0, 1, 0], [0, 0.6, 0.8])",
+     "0.6"
+    ],
+    [
+     "lambert([0, 2, 0], [0, 5, 0])",
+     "1"
+    ],
+    [
+     "lambert([0, 1, 0], [0, -1, 0])",
+     "0"
+    ],
+    [
+     "lambert([0, 0, 1], [1, 0, 1])",
+     "0.707"
+    ]
+   ]
+  },
+  {
+   "id": "cg-checker",
+   "lang": "js",
+   "title": {
+    "en": "Procedural checker texture",
+    "es": "Textura de tablero procedimental"
+   },
+   "prompt": {
+    "en": "Write `checker(u, v, n)` for UVs in [0, 1]: split the texture into `n x n` cells and return `1` for cells where `(cellX + cellY)` is even and `0` otherwise. Clamp so that `u = 1` or `v = 1` uses the last cell.",
+    "es": "Escribe `checker(u, v, n)` para UV en [0, 1]: divide la textura en `n x n` celdas y devuelve `1` en las celdas donde `(celdaX + celdaY)` es par y `0` en las demás. Limita para que `u = 1` o `v = 1` use la última celda."
+   },
+   "starter": "function checker(u, v, n) {\n  return 1;\n}\n",
+   "solution": "function checker(u, v, n) {\n  const x = Math.min(n - 1, Math.floor(u * n));\n  const y = Math.min(n - 1, Math.floor(v * n));\n  return (x + y) % 2 === 0 ? 1 : 0;\n}\n",
+   "hint": {
+    "en": "The cell index is `Math.floor(u * n)`, clamped with `Math.min(n - 1, ...)`. Even sums give 1.",
+    "es": "El índice de celda es `Math.floor(u * n)`, limitado con `Math.min(n - 1, ...)`. Las sumas pares dan 1."
+   },
+   "tests": [
+    [
+     "checker(0.1, 0.1, 8)",
+     "1"
+    ],
+    [
+     "checker(0.2, 0.1, 8)",
+     "0"
+    ],
+    [
+     "checker(1, 1, 8)",
+     "1"
+    ],
+    [
+     "checker(0.99, 0, 4)",
+     "0"
+    ],
+    [
+     "checker(0.5, 0.5, 2)",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "cg-advanced": [
+  {
+   "id": "cg-ray-sphere",
+   "lang": "js",
+   "title": {
+    "en": "Ray–sphere hit distance",
+    "es": "Distancia de impacto rayo–esfera"
+   },
+   "prompt": {
+    "en": "Write `raySphere(o, d, c, r)` for a ray with origin `o` and unit direction `d` and a sphere with centre `c` and radius `r` (all vectors `[x, y, z]`). Return the smallest `t > 0` where the ray hits the sphere, or `-1` if it misses.",
+    "es": "Escribe `raySphere(o, d, c, r)` para un rayo con origen `o` y dirección unitaria `d`, y una esfera con centro `c` y radio `r` (todos los vectores `[x, y, z]`). Devuelve el menor `t > 0` donde el rayo golpea la esfera, o `-1` si no la toca."
+   },
+   "starter": "function raySphere(o, d, c, r) {\n  return -1;\n}\n",
+   "solution": "function raySphere(o, d, c, r) {\n  const oc = [o[0] - c[0], o[1] - c[1], o[2] - c[2]];\n  const b = oc[0] * d[0] + oc[1] * d[1] + oc[2] * d[2];\n  const k = oc[0] * oc[0] + oc[1] * oc[1] + oc[2] * oc[2] - r * r;\n  const disc = b * b - k;\n  if (disc < 0) return -1;\n  const s = Math.sqrt(disc);\n  if (-b - s > 0) return -b - s;\n  if (-b + s > 0) return -b + s;\n  return -1;\n}\n",
+   "hint": {
+    "en": "With `oc = o - c`, `b = dot(oc, d)` and `k = dot(oc, oc) - r²`, the roots are `-b ± sqrt(b² - k)`. Try the smaller root first, then the larger one, and only accept positive values.",
+    "es": "Con `oc = o - c`, `b = dot(oc, d)` y `k = dot(oc, oc) - r²`, las raíces son `-b ± sqrt(b² - k)`. Prueba primero la raíz menor, luego la mayor, y acepta solo valores positivos."
+   },
+   "tests": [
+    [
+     "raySphere([0, 0, 0], [0, 0, -1], [0, 0, -5], 1)",
+     "4"
+    ],
+    [
+     "raySphere([0, 0, 0], [0, 1, 0], [0, 0, -5], 1)",
+     "-1"
+    ],
+    [
+     "raySphere([0, 0, -5], [0, 0, -1], [0, 0, -5], 1)",
+     "1"
+    ],
+    [
+     "raySphere([0, 0, 0], [0, 0, 1], [0, 0, -5], 1)",
+     "-1"
+    ],
+    [
+     "raySphere([3, 0, 0], [-1, 0, 0], [0, 0, 0], 2)",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "cg-reflect",
+   "lang": "js",
+   "title": {
+    "en": "Mirror reflection",
+    "es": "Reflejo de espejo"
+   },
+   "prompt": {
+    "en": "Write `reflect(d, n)` that returns the mirror direction `d - 2 * dot(d, n) * n` for a direction `d` and a unit normal `n` (both `[x, y, z]`).",
+    "es": "Escribe `reflect(d, n)` que devuelva la dirección de espejo `d - 2 * dot(d, n) * n` para una dirección `d` y una normal unitaria `n` (ambas `[x, y, z]`)."
+   },
+   "starter": "function reflect(d, n) {\n  return [-d[0], -d[1], -d[2]];\n}\n",
+   "solution": "function reflect(d, n) {\n  const k = 2 * (d[0] * n[0] + d[1] * n[1] + d[2] * n[2]);\n  return [d[0] - k * n[0], d[1] - k * n[1], d[2] - k * n[2]];\n}\n",
+   "hint": {
+    "en": "Compute `k = 2 * dot(d, n)` once and subtract `k * n` component by component.",
+    "es": "Calcula `k = 2 * dot(d, n)` una vez y resta `k * n` componente a componente."
+   },
+   "tests": [
+    [
+     "reflect([1, -1, 0], [0, 1, 0])",
+     "[1,1,0]"
+    ],
+    [
+     "reflect([0, 0, -1], [0, 0, 1])",
+     "[0,0,1]"
+    ],
+    [
+     "reflect([1, 0, 0], [0, 1, 0])",
+     "[1,0,0]"
+    ],
+    [
+     "reflect([2, -3, 4], [0, 1, 0])",
+     "[2,3,4]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-de-casteljau",
+   "lang": "js",
+   "title": {
+    "en": "de Casteljau point",
+    "es": "Punto de de Casteljau"
+   },
+   "prompt": {
+    "en": "Write `deCasteljau(points, t)` for any number of 2D control points `[x, y]`: repeatedly replace the list by the lerps of neighbouring points at `t` until one point remains, and return it.",
+    "es": "Escribe `deCasteljau(points, t)` para cualquier cantidad de puntos de control 2D `[x, y]`: reemplaza una y otra vez la lista por los lerps de puntos vecinos en `t` hasta que quede un solo punto, y devuélvelo."
+   },
+   "starter": "function deCasteljau(points, t) {\n  return points[0];\n}\n",
+   "solution": "function deCasteljau(points, t) {\n  let pts = points;\n  while (pts.length > 1) {\n    const next = [];\n    for (let i = 0; i < pts.length - 1; i++) {\n      const a = pts[i], b = pts[i + 1];\n      next.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);\n    }\n    pts = next;\n  }\n  return pts[0];\n}\n",
+   "hint": {
+    "en": "Loop while there is more than one point. Each pass builds a list one shorter, with `a + (b - a) * t` for every neighbouring pair `a, b`.",
+    "es": "Repite mientras haya más de un punto. Cada pasada arma una lista un elemento más corta, con `a + (b - a) * t` para cada par vecino `a, b`."
+   },
+   "tests": [
+    [
+     "deCasteljau([[0, 0], [10, 0]], 0.25)",
+     "[2.5,0]"
+    ],
+    [
+     "deCasteljau([[0, 0], [4, 8], [8, 0]], 0.5)",
+     "[4,4]"
+    ],
+    [
+     "deCasteljau([[0, 0], [0, 4], [4, 4], [4, 0]], 0.5)",
+     "[2,3]"
+    ],
+    [
+     "deCasteljau([[0, 0], [0, 4], [4, 4], [4, 0]], 1)",
+     "[4,0]"
+    ]
+   ]
+  },
+  {
+   "id": "cg-mandelbrot",
+   "lang": "js",
+   "title": {
+    "en": "Mandelbrot escape count",
+    "es": "Pasos de escape de Mandelbrot"
+   },
+   "prompt": {
+    "en": "Write `escapeCount(cx, cy, max)`: start with z = 0 and repeat `z = z² + c` (with c = cx + cy·i) while `|z|² <= 4` and fewer than `max` steps have been done. Return the number of steps taken.",
+    "es": "Escribe `escapeCount(cx, cy, max)`: empieza con z = 0 y repite `z = z² + c` (con c = cx + cy·i) mientras `|z|² <= 4` y se hayan hecho menos de `max` pasos. Devuelve la cantidad de pasos realizados."
+   },
+   "starter": "function escapeCount(cx, cy, max) {\n  return 0;\n}\n",
+   "solution": "function escapeCount(cx, cy, max) {\n  let x = 0, y = 0, i = 0;\n  while (i < max && x * x + y * y <= 4) {\n    const nx = x * x - y * y + cx;\n    y = 2 * x * y + cy;\n    x = nx;\n    i++;\n  }\n  return i;\n}\n",
+   "hint": {
+    "en": "With z = x + yi, z² + c is `(x² - y² + cx) + (2xy + cy)i`. Compute the new x into a temporary before updating y.",
+    "es": "Con z = x + yi, z² + c es `(x² - y² + cx) + (2xy + cy)i`. Calcula la nueva x en una variable temporal antes de actualizar y."
+   },
+   "tests": [
+    [
+     "escapeCount(0, 0, 50)",
+     "50"
+    ],
+    [
+     "escapeCount(-1, 0, 50)",
+     "50"
+    ],
+    [
+     "escapeCount(1, 0, 50)",
+     "3"
+    ],
+    [
+     "escapeCount(2, 2, 50)",
+     "1"
+    ],
+    [
+     "escapeCount(0.3, 0.6, 50)",
+     "15"
+    ],
+    [
+     "escapeCount(0.26, 0, 50)",
+     "30"
+    ]
+   ]
+  }
  ]
 }

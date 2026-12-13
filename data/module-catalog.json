@@ -36,7 +36,8 @@
   "hci",
   "ethics",
   "numerical-computing",
-  "cloud-computing"
+  "cloud-computing",
+  "computer-graphics"
  ],
  "sequence": [
   "python-first-programs",
@@ -214,7 +215,11 @@
   "cl-foundations",
   "cl-infrastructure",
   "cl-scaling",
-  "cl-operations"
+  "cl-operations",
+  "cg-raster",
+  "cg-transforms",
+  "cg-3d",
+  "cg-advanced"
  ],
  "categoryById": {
   "git-basics-workflow": "git",
@@ -392,7 +397,11 @@
   "cl-foundations": "cloud-computing",
   "cl-infrastructure": "cloud-computing",
   "cl-scaling": "cloud-computing",
-  "cl-operations": "cloud-computing"
+  "cl-operations": "cloud-computing",
+  "cg-raster": "computer-graphics",
+  "cg-transforms": "computer-graphics",
+  "cg-3d": "computer-graphics",
+  "cg-advanced": "computer-graphics"
  },
  "modules": [
   {
@@ -3380,6 +3389,74 @@
    "es": {
     "title": "Operar en la nube",
     "description": "Operar sistemas en la nube día tras día: infraestructura como código con un motor de plan/apply al estilo Terraform sobre el estado deseado frente al real (dependencias, deriva, reemplazos), observabilidad con percentiles, registros estructurados, trazas y reglas de alerta, seguridad y cumplimiento (cifrado de sobre en reposo, TLS en tránsito, secretos fuera del código, registros de auditoría a prueba de alteraciones), confiabilidad con diseños multi-AZ y multirregión, respaldos, RTO y RPO y experimentos de caos, y optimización de costos con ajuste de tamaño, combinaciones de compromisos y spot y pronósticos de presupuesto."
+   }
+  },
+  {
+   "id": "cg-raster",
+   "title": "Pixels and Rasterisation",
+   "description": "How a picture becomes numbers and how shapes become pixels: framebuffers and colour models (RGB, alpha, HSL), line drawing with DDA and Bresenham, filling triangles with edge functions and the top-left rule, anti-aliasing by supersampling, and image processing with convolution kernels, all software-rendered into a live canvas.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Pixels and Colour Models",
+    "Drawing Lines",
+    "Filling Triangles",
+    "Anti-Aliasing",
+    "Image Convolution"
+   ],
+   "es": {
+    "title": "Píxeles y rasterización",
+    "description": "Cómo una imagen se convierte en números y cómo las figuras se convierten en píxeles: framebuffers y modelos de color (RGB, alfa, HSL), trazado de líneas con DDA y Bresenham, relleno de triángulos con funciones de arista y la regla superior-izquierda, antialiasing por supermuestreo y procesamiento de imágenes con kernels de convolución, todo renderizado por software en un canvas en vivo."
+   }
+  },
+  {
+   "id": "cg-transforms",
+   "title": "Transformations and Cameras",
+   "description": "Moving, turning and viewing things with matrices: 2D transforms in homogeneous coordinates and why composition order matters, the model, view and projection chain in 3D, perspective projection and the camera, clipping and viewport mapping, and hierarchical scenes with scene graphs such as a solar system and a robot arm.",
+   "difficulty": "intermediate",
+   "topics": [
+    "2D Transformations",
+    "The Model-View-Projection Chain",
+    "Perspective Projection and Cameras",
+    "Clipping and Viewport Mapping",
+    "Scene Graphs"
+   ],
+   "es": {
+    "title": "Transformaciones y cámaras",
+    "description": "Mover, girar y mirar cosas con matrices: transformaciones 2D en coordenadas homogéneas y por qué importa el orden de composición, la cadena modelo, vista y proyección en 3D, la proyección en perspectiva y la cámara, el recorte y el mapeo al viewport, y escenas jerárquicas con grafos de escena como un sistema solar y un brazo robótico."
+   }
+  },
+  {
+   "id": "cg-3d",
+   "title": "Rendering 3D Scenes",
+   "description": "Turning 3D models into lit, textured pixels with a software rasteriser: meshes, vertices and normals, back-face culling and the z-buffer, shading models (flat, Gouraud and Phong with ambient, diffuse and specular light), textures and perspective-correct UV mapping, and the GPU pipeline with vertex and fragment shaders explained in GLSL.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Meshes and Vertices",
+    "Back-Face Culling and the Z-Buffer",
+    "Shading Models",
+    "Textures and UV Mapping",
+    "The GPU Pipeline and Shaders"
+   ],
+   "es": {
+    "title": "Renderizar escenas 3D",
+    "description": "Convertir modelos 3D en píxeles iluminados y con textura con un rasterizador por software: mallas, vértices y normales, eliminación de caras traseras y el z-buffer, modelos de sombreado (plano, Gouraud y Phong con luz ambiental, difusa y especular), texturas y mapeo UV con corrección de perspectiva, y el pipeline de la GPU con vertex y fragment shaders explicados en GLSL."
+   }
+  },
+  {
+   "id": "cg-advanced",
+   "title": "Ray Tracing and Animation",
+   "description": "Beyond the rasteriser: ray tracing with ray–sphere intersection, shadow rays and mirror reflections, smooth curves with Bézier and de Casteljau, animation with lerp, easing, keyframes and frame-rate independent motion, and procedural graphics with seeded value noise and the Mandelbrot set, all rendered live in a canvas.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Ray Tracing Basics",
+    "Shadows and Reflections",
+    "Bézier Curves",
+    "Animation and Interpolation",
+    "Procedural Graphics"
+   ],
+   "es": {
+    "title": "Trazado de rayos y animación",
+    "description": "Más allá del rasterizador: trazado de rayos con intersección rayo–esfera, rayos de sombra y reflejos de espejo, curvas suaves con Bézier y de Casteljau, animación con lerp, funciones de suavizado, fotogramas clave y movimiento independiente de la tasa de cuadros, y gráficos procedimentales con ruido de valores con semilla y el conjunto de Mandelbrot, todo renderizado en vivo en un canvas."
    }
   }
  ]

@@ -1174,6 +1174,30 @@ window.COURSE_CURRICULUM = {
           "cl-operations"
         ]
       }
+    ],
+    "computer-graphics": [
+      {
+        "id": "cg-foundations",
+        "title": {
+          "en": "Pixels and Geometry",
+          "es": "Píxeles y geometría"
+        },
+        "modules": [
+          "cg-raster",
+          "cg-transforms"
+        ]
+      },
+      {
+        "id": "cg-rendering",
+        "title": {
+          "en": "Rendering in 3D and Beyond",
+          "es": "Renderizado en 3D y más allá"
+        },
+        "modules": [
+          "cg-3d",
+          "cg-advanced"
+        ]
+      }
     ]
   },
   "modules": {
@@ -55690,6 +55714,1308 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Committing first would lock in waste. Right-size from real utilisation, then reserve the steady baseline; spot only suits interruptible work.",
             "es": "Comprometerse primero fijaría el desperdicio. Ajusta el tamaño según la utilización real y luego reserva la base constante; spot solo sirve para trabajo interrumpible."
+          }
+        }
+      ]
+    },
+    "cg-raster": {
+      "minutes": 120,
+      "prerequisites": [
+        "js-data",
+        "la-matrices"
+      ],
+      "whyItMatters": {
+        "en": "Every image you see on a screen, from a game to a web page, ends up as a grid of coloured pixels written into memory. Graphics libraries and GPUs hide this, but they all solve the same small problems: which pixels does a line touch, which pixels are inside a triangle, how do you avoid jagged edges and how do you combine neighbouring pixels to blur or sharpen. Writing these by hand once makes the rest of graphics (3D, shaders, ray tracing) far less magical, and explains bugs like seams between triangles, flickering edges and blurry text.",
+        "es": "Toda imagen que ves en una pantalla, de un videojuego a una página web, termina siendo una cuadrícula de píxeles de colores escritos en memoria. Las bibliotecas gráficas y las GPU lo ocultan, pero todas resuelven los mismos problemas pequeños: qué píxeles toca una línea, qué píxeles están dentro de un triángulo, cómo evitar bordes dentados y cómo combinar píxeles vecinos para desenfocar o enfocar. Escribir esto a mano una vez hace que el resto de los gráficos (3D, shaders, trazado de rayos) sea mucho menos mágico, y explica errores como las costuras entre triángulos, los bordes que parpadean y el texto borroso."
+      },
+      "objectives": {
+        "en": [
+          "Store an image in an RGBA buffer, find the bytes of any pixel, and convert between RGB, HSL and greyscale, compositing with alpha.",
+          "Rasterise lines with DDA and with integer-only Bresenham in all octants.",
+          "Fill triangles with edge functions over a bounding box, using the top-left rule so shared edges are drawn exactly once.",
+          "Explain aliasing and reduce it with supersampling, relating coverage to blended colour.",
+          "Apply 3x3 convolution kernels (box blur, Gaussian, Sobel) with sensible border handling."
+        ],
+        "es": [
+          "Guardar una imagen en un búfer RGBA, encontrar los bytes de cualquier píxel y convertir entre RGB, HSL y escala de grises, componiendo con alfa.",
+          "Rasterizar líneas con DDA y con Bresenham, que solo usa enteros, en todos los octantes.",
+          "Rellenar triángulos con funciones de arista sobre un rectángulo delimitador, usando la regla superior-izquierda para que las aristas compartidas se dibujen una sola vez.",
+          "Explicar el aliasing y reducirlo con supermuestreo, relacionando la cobertura con el color mezclado.",
+          "Aplicar kernels de convolución de 3x3 (desenfoque de caja, gaussiano, Sobel) con un manejo razonable de los bordes."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Write JavaScript loops, functions and arrays, and manipulate the DOM (JavaScript course)",
+          "Use vectors, dot products and 2D cross products (Linear Algebra for CS)"
+        ],
+        "es": [
+          "Escribir ciclos, funciones y arreglos en JavaScript, y manipular el DOM (curso de JavaScript)",
+          "Usar vectores, productos punto y productos cruz en 2D (Álgebra lineal para computación)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "An image is a flat array: pixel (x, y) starts at byte (y * width + x) * 4 in an RGBA buffer.",
+          "Bresenham draws a line with one integer comparison per pixel; it touches max(|dx|, |dy|) + 1 pixels.",
+          "A pixel is inside a triangle when its centre is on the inside of all three edge functions; a tie-break rule keeps shared edges seamless.",
+          "Aliasing comes from taking one sample per pixel; more samples turn coverage into smooth partial colours.",
+          "Convolution replaces each pixel with a weighted sum of its neighbours: weights that sum to 1 blur, weights that sum to 0 find edges."
+        ],
+        "es": [
+          "Una imagen es un arreglo plano: el píxel (x, y) empieza en el byte (y * ancho + x) * 4 de un búfer RGBA.",
+          "Bresenham traza una línea con una comparación entera por píxel; toca max(|dx|, |dy|) + 1 píxeles.",
+          "Un píxel está dentro de un triángulo cuando su centro queda del lado interior de las tres funciones de arista; una regla de desempate evita costuras en las aristas compartidas.",
+          "El aliasing viene de tomar una sola muestra por píxel; más muestras convierten la cobertura en colores parciales suaves.",
+          "La convolución reemplaza cada píxel por una suma ponderada de sus vecinos: pesos que suman 1 desenfocan, pesos que suman 0 detectan bordes."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Mixing up x and y (or width and height) in the index formula, which shears or scrambles the image.",
+          "Sampling at the pixel corner (x, y) instead of its centre (x + 0.5, y + 0.5), which shifts shapes by half a pixel.",
+          "Using >= 0 on every edge, so pixels on a shared edge are drawn twice (visible with transparency) or using > 0 so they are missed (cracks).",
+          "Convolving in place, so already-blurred pixels feed into their neighbours; always write to a new buffer."
+        ],
+        "es": [
+          "Confundir x con y (o ancho con alto) en la fórmula del índice, lo que inclina o revuelve la imagen.",
+          "Muestrear en la esquina del píxel (x, y) en lugar de su centro (x + 0.5, y + 0.5), lo que desplaza las figuras medio píxel.",
+          "Usar >= 0 en todas las aristas, de modo que los píxeles de una arista compartida se dibujan dos veces (se nota con transparencia), o usar > 0 y que se pierdan (grietas).",
+          "Convolucionar sobre la misma imagen, de modo que píxeles ya desenfocados alimentan a sus vecinos; escribe siempre en un búfer nuevo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: change the main example so the sky goes from orange at the top to purple at the bottom.",
+          "Core: add a filled circle to the framebuffer using the test dx*dx + dy*dy <= r*r at pixel centres, then add 4x4 supersampling to it.",
+          "Core: extend the Bresenham function to draw a triangle outline, and check that its pixels match the edges of the filled version.",
+          "Stretch: implement a sharpen kernel (0 -1 0 / -1 5 -1 / 0 -1 0) and clamp the results to 0..255."
+        ],
+        "es": [
+          "Calentamiento: cambia el ejemplo principal para que el cielo vaya de naranja arriba a morado abajo.",
+          "Núcleo: agrega un círculo relleno al framebuffer con la prueba dx*dx + dy*dy <= r*r en los centros de los píxeles, y luego agrégale supermuestreo de 4x4.",
+          "Núcleo: extiende la función de Bresenham para dibujar el contorno de un triángulo y comprueba que sus píxeles coinciden con las aristas de la versión rellena.",
+          "Desafío: implementa un kernel de enfoque (0 -1 0 / -1 5 -1 / 0 -1 0) y limita los resultados a 0..255."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In a 640-pixel-wide RGBA buffer, at which byte does pixel (10, 3) start?",
+          "How many pixels does Bresenham plot for a line from (2, 1) to (9, 4), and why?",
+          "Two triangles share an edge and are drawn at 50% opacity. What goes wrong with the test w >= 0 on every edge?",
+          "Why does a 3x3 Sobel kernel give 0 in the middle of a flat region?"
+        ],
+        "es": [
+          "En un búfer RGBA de 640 píxeles de ancho, ¿en qué byte empieza el píxel (10, 3)?",
+          "¿Cuántos píxeles dibuja Bresenham para una línea de (2, 1) a (9, 4), y por qué?",
+          "Dos triángulos comparten una arista y se dibujan con 50% de opacidad. ¿Qué sale mal con la prueba w >= 0 en todas las aristas?",
+          "¿Por qué un kernel Sobel de 3x3 da 0 en medio de una región plana?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Pixels and Colour Models",
+            "es": "Píxeles y modelos de color"
+          },
+          "definition": {
+            "en": "A raster image is a grid of pixels stored row by row; in an RGBA buffer each pixel has four bytes (red, green, blue, alpha). RGB mixes light, HSL describes the same colours by hue, saturation and lightness, and alpha says how much a colour covers what is behind it when compositing.",
+            "es": "Una imagen rasterizada es una cuadrícula de píxeles guardada fila por fila; en un búfer RGBA cada píxel tiene cuatro bytes (rojo, verde, azul, alfa). RGB mezcla luz, HSL describe los mismos colores por tono, saturación y luminosidad, y alfa indica cuánto cubre un color lo que hay detrás al componer."
+          }
+        },
+        {
+          "term": {
+            "en": "Drawing Lines",
+            "es": "Trazado de líneas"
+          },
+          "definition": {
+            "en": "Line rasterisation picks the pixels that best approximate a segment. DDA steps along the longer axis adding a fractional slope; Bresenham does the same with an integer error term, so it needs only additions and comparisons and works in all eight octants.",
+            "es": "La rasterización de líneas elige los píxeles que mejor aproximan un segmento. DDA avanza por el eje más largo sumando una pendiente fraccionaria; Bresenham hace lo mismo con un término de error entero, así que solo necesita sumas y comparaciones y funciona en los ocho octantes."
+          }
+        },
+        {
+          "term": {
+            "en": "Filling Triangles",
+            "es": "Relleno de triángulos"
+          },
+          "definition": {
+            "en": "A triangle is filled by testing pixel centres inside its bounding box against three edge functions, each a 2D cross product that is positive on the inside of an edge. A fill rule such as the top-left rule decides which triangle owns pixels that fall exactly on a shared edge.",
+            "es": "Un triángulo se rellena probando los centros de los píxeles dentro de su rectángulo delimitador con tres funciones de arista, cada una un producto cruz en 2D que es positivo del lado interior de la arista. Una regla de relleno, como la superior-izquierda, decide qué triángulo se queda con los píxeles que caen justo sobre una arista compartida."
+          }
+        },
+        {
+          "term": {
+            "en": "Anti-Aliasing",
+            "es": "Antialiasing"
+          },
+          "definition": {
+            "en": "Aliasing is the staircase and shimmering that appear when a continuous shape is sampled once per pixel. Anti-aliasing estimates how much of each pixel a shape covers (for example with several samples per pixel, as in supersampling or MSAA) and blends the colour by that coverage.",
+            "es": "El aliasing es la escalera y el parpadeo que aparecen cuando una figura continua se muestrea una vez por píxel. El antialiasing estima qué parte de cada píxel cubre la figura (por ejemplo con varias muestras por píxel, como en el supermuestreo o MSAA) y mezcla el color según esa cobertura."
+          }
+        },
+        {
+          "term": {
+            "en": "Image Convolution",
+            "es": "Convolución de imágenes"
+          },
+          "definition": {
+            "en": "Convolution slides a small grid of weights (a kernel) over an image and replaces each pixel with the weighted sum of its neighbourhood. Kernels whose weights sum to 1 (box, Gaussian) blur; kernels whose weights sum to 0 (Sobel, Laplacian) respond to changes in brightness, which finds edges.",
+            "es": "La convolución desliza una pequeña cuadrícula de pesos (un kernel) sobre una imagen y reemplaza cada píxel por la suma ponderada de su vecindario. Los kernels cuyos pesos suman 1 (caja, gaussiano) desenfocan; los kernels cuyos pesos suman 0 (Sobel, laplaciano) responden a cambios de brillo, lo que detecta bordes."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MDN: Pixel manipulation with canvas",
+            "es": "MDN: Manipulación de píxeles con canvas (en inglés)"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Pixel_manipulation_with_canvas"
+        },
+        {
+          "label": {
+            "en": "Scratchapixel: Rasterization",
+            "es": "Scratchapixel: Rasterización (en inglés)"
+          },
+          "url": "https://www.scratchapixel.com/lessons/3d-basic-rendering/rasterization-practical-implementation/overview-rasterization-algorithm.html"
+        },
+        {
+          "label": {
+            "en": "Setosa: Image Kernels explained visually",
+            "es": "Setosa: Kernels de imagen explicados visualmente (en inglés)"
+          },
+          "url": "https://setosa.io/ev/image-kernels/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In an RGBA buffer that is 100 pixels wide, where does pixel (4, 2) start?",
+            "es": "En un búfer RGBA de 100 píxeles de ancho, ¿dónde empieza el píxel (4, 2)?"
+          },
+          "options": {
+            "en": [
+              "Byte 816",
+              "Byte 204",
+              "Byte 24",
+              "Byte 408"
+            ],
+            "es": [
+              "Byte 816",
+              "Byte 204",
+              "Byte 24",
+              "Byte 408"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "(2 * 100 + 4) * 4 = 816: skip two whole rows, then four pixels, and every pixel takes 4 bytes. 204 forgets the 4 bytes per pixel.",
+            "es": "(2 * 100 + 4) * 4 = 816: se saltan dos filas completas y luego cuatro píxeles, y cada píxel ocupa 4 bytes. 204 olvida los 4 bytes por píxel."
+          }
+        },
+        {
+          "question": {
+            "en": "What makes Bresenham's algorithm attractive compared with DDA?",
+            "es": "¿Qué hace atractivo al algoritmo de Bresenham frente a DDA?"
+          },
+          "options": {
+            "en": [
+              "It uses only integer additions and comparisons",
+              "It draws anti-aliased lines",
+              "It draws fewer pixels for the same line",
+              "It only works for horizontal lines"
+            ],
+            "es": [
+              "Usa solo sumas y comparaciones enteras",
+              "Dibuja líneas con antialiasing",
+              "Dibuja menos píxeles para la misma línea",
+              "Solo funciona con líneas horizontales"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Bresenham replaces the fractional slope with an integer error term. Both algorithms plot the same number of pixels (one per step on the major axis), and neither anti-aliases.",
+            "es": "Bresenham reemplaza la pendiente fraccionaria por un término de error entero. Ambos algoritmos dibujan la misma cantidad de píxeles (uno por paso en el eje principal) y ninguno aplica antialiasing."
+          }
+        },
+        {
+          "question": {
+            "en": "An edge function for edge a->b evaluated at point p is 0. What does that mean?",
+            "es": "Una función de arista para la arista a->b evaluada en el punto p da 0. ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "p lies exactly on the line through a and b",
+              "p is the centre of the triangle",
+              "p is outside the bounding box",
+              "The triangle has zero area"
+            ],
+            "es": [
+              "p está justo sobre la recta que pasa por a y b",
+              "p es el centro del triángulo",
+              "p está fuera del rectángulo delimitador",
+              "El triángulo tiene área cero"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The edge function is a 2D cross product: its sign says which side of the line p is on, and 0 means on the line. That is exactly the case fill rules like top-left must decide.",
+            "es": "La función de arista es un producto cruz en 2D: su signo dice de qué lado de la recta está p, y 0 significa sobre la recta. Justo ese es el caso que deben decidir reglas de relleno como la superior-izquierda."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does 4x4 supersampling smooth the edges of a triangle?",
+            "es": "¿Por qué el supermuestreo de 4x4 suaviza los bordes de un triángulo?"
+          },
+          "options": {
+            "en": [
+              "Edge pixels get a partial colour proportional to how many of their 16 samples are inside",
+              "It blurs the whole image after rendering",
+              "It moves the triangle to whole-pixel coordinates",
+              "It draws the triangle 16 times larger"
+            ],
+            "es": [
+              "Los píxeles del borde reciben un color parcial proporcional a cuántas de sus 16 muestras quedan dentro",
+              "Desenfoca toda la imagen después de renderizar",
+              "Mueve el triángulo a coordenadas de píxel enteras",
+              "Dibuja el triángulo 16 veces más grande"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Coverage is estimated per pixel and used as a blend weight, so the inside stays sharp and only the edges get intermediate shades. A blur would soften everything.",
+            "es": "La cobertura se estima por píxel y se usa como peso de mezcla, así que el interior sigue nítido y solo los bordes reciben tonos intermedios. Un desenfoque suavizaría todo."
+          }
+        },
+        {
+          "question": {
+            "en": "Which 3x3 kernel blurs an image without changing its overall brightness?",
+            "es": "¿Qué kernel de 3x3 desenfoca una imagen sin cambiar su brillo general?"
+          },
+          "options": {
+            "en": [
+              "1 2 1 / 2 4 2 / 1 2 1, divided by 16",
+              "-1 0 1 / -2 0 2 / -1 0 1",
+              "0 -1 0 / -1 5 -1 / 0 -1 0",
+              "1 1 1 / 1 1 1 / 1 1 1, not divided"
+            ],
+            "es": [
+              "1 2 1 / 2 4 2 / 1 2 1, dividido entre 16",
+              "-1 0 1 / -2 0 2 / -1 0 1",
+              "0 -1 0 / -1 5 -1 / 0 -1 0",
+              "1 1 1 / 1 1 1 / 1 1 1, sin dividir"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The Gaussian weights sum to 16, so dividing by 16 keeps brightness. Sobel sums to 0 (edges), the sharpen kernel sums to 1 but sharpens, and an undivided box makes the image 9 times brighter.",
+            "es": "Los pesos gaussianos suman 16, así que dividir entre 16 conserva el brillo. Sobel suma 0 (bordes), el kernel de enfoque suma 1 pero enfoca, y una caja sin dividir hace la imagen 9 veces más brillante."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the colour of red (255, 0, 0) drawn at alpha 0.25 over blue (0, 0, 255)?",
+            "es": "¿De qué color queda el rojo (255, 0, 0) dibujado con alfa 0.25 sobre azul (0, 0, 255)?"
+          },
+          "options": {
+            "en": [
+              "(64, 0, 191)",
+              "(191, 0, 64)",
+              "(128, 0, 128)",
+              "(255, 0, 255)"
+            ],
+            "es": [
+              "(64, 0, 191)",
+              "(191, 0, 64)",
+              "(128, 0, 128)",
+              "(255, 0, 255)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "out = src * 0.25 + dst * 0.75 per channel: red 255 * 0.25 ≈ 64 and blue 255 * 0.75 ≈ 191. Swapping the weights gives (191, 0, 64).",
+            "es": "resultado = origen * 0.25 + destino * 0.75 por canal: rojo 255 * 0.25 ≈ 64 y azul 255 * 0.75 ≈ 191. Invertir los pesos da (191, 0, 64)."
+          }
+        }
+      ]
+    },
+    "cg-transforms": {
+      "minutes": 120,
+      "prerequisites": [
+        "cg-raster",
+        "la-applications"
+      ],
+      "whyItMatters": {
+        "en": "A 3D model is a list of points in its own little coordinate system. To see it on screen, every point goes through a chain of matrices: place it in the world, look at it from a camera, squeeze it with perspective, cut away what is off screen and stretch it to pixels. Every engine, from a phone game to a film renderer, does exactly this millions of times per frame, and almost every \"my object is invisible, upside down or orbiting the wrong thing\" bug is a mistake in this chain. Understanding it turns those bugs into a quick check of one matrix.",
+        "es": "Un modelo 3D es una lista de puntos en su propio sistema de coordenadas. Para verlo en pantalla, cada punto pasa por una cadena de matrices: se coloca en el mundo, se mira desde una cámara, se comprime con perspectiva, se recorta lo que queda fuera de la pantalla y se estira a píxeles. Todo motor, de un juego para teléfono a un renderizador de películas, hace exactamente esto millones de veces por cuadro, y casi todo error del tipo \"mi objeto no se ve, sale de cabeza o gira alrededor de lo que no es\" es un error en esta cadena. Entenderla convierte esos errores en una revisión rápida de una matriz."
+      },
+      "objectives": {
+        "en": [
+          "Write translation, rotation and scaling as 3x3 homogeneous matrices and predict the effect of composition order.",
+          "Follow a vertex from object space through world, view, clip and normalised device coordinates to pixels.",
+          "Build a perspective projection and a lookAt camera, and explain the perspective divide and non-linear depth.",
+          "Clip segments against the view window with outcodes and map NDC to a viewport with a y flip.",
+          "Model hierarchical objects with a scene graph and compute world transforms by traversal."
+        ],
+        "es": [
+          "Escribir traslación, rotación y escalado como matrices homogéneas de 3x3 y predecir el efecto del orden de composición.",
+          "Seguir un vértice desde el espacio del objeto por el mundo, la vista, el espacio de recorte y las coordenadas normalizadas de dispositivo hasta los píxeles.",
+          "Construir una proyección en perspectiva y una cámara lookAt, y explicar la división de perspectiva y la profundidad no lineal.",
+          "Recortar segmentos contra la ventana de vista con códigos de región y mapear NDC a un viewport invirtiendo y.",
+          "Modelar objetos jerárquicos con un grafo de escena y calcular transformaciones de mundo recorriéndolo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Multiply matrices and vectors and compose transformations (Linear Algebra for CS)",
+          "Rasterise and draw on a canvas (module 1)"
+        ],
+        "es": [
+          "Multiplicar matrices y vectores y componer transformaciones (Álgebra lineal para computación)",
+          "Rasterizar y dibujar en un canvas (módulo 1)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Homogeneous coordinates add a 1 to every point so translation becomes a matrix and every transform composes by multiplication.",
+          "M = A * B applies B first: \"translate * rotate\" spins the object in place, then moves it.",
+          "The chain is clip = P * V * M * local; after it, divide by w to get NDC in [-1, 1], then map to pixels.",
+          "Perspective is a division by depth: twice as far looks half as big, and depth precision is concentrated near the camera.",
+          "In a scene graph each node stores a transform relative to its parent, so moving the parent moves everything below it."
+        ],
+        "es": [
+          "Las coordenadas homogéneas agregan un 1 a cada punto para que la traslación sea una matriz y toda transformación se componga multiplicando.",
+          "M = A * B aplica B primero: \"trasladar * rotar\" gira el objeto en su lugar y luego lo mueve.",
+          "La cadena es recorte = P * V * M * local; después se divide entre w para obtener NDC en [-1, 1] y luego se mapea a píxeles.",
+          "La perspectiva es una división entre la profundidad: el doble de lejos se ve la mitad de grande, y la precisión de profundidad se concentra cerca de la cámara.",
+          "En un grafo de escena cada nodo guarda una transformación relativa a su padre, así que mover al padre mueve todo lo que cuelga de él."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Multiplying matrices in the wrong order, so the object orbits the origin instead of turning in place.",
+          "Forgetting the y flip between NDC (y up) and canvas pixels (y down), giving an upside-down image.",
+          "Skipping the perspective divide, or dividing points behind the camera (w <= 0), which mirrors them onto the screen; clip against the near plane first.",
+          "Choosing a tiny near plane such as 0.0001, which wastes depth precision and causes z-fighting far away."
+        ],
+        "es": [
+          "Multiplicar las matrices en el orden equivocado, de modo que el objeto orbita el origen en lugar de girar en su lugar.",
+          "Olvidar invertir y entre NDC (y hacia arriba) y los píxeles del canvas (y hacia abajo), lo que da una imagen de cabeza.",
+          "Saltarse la división de perspectiva, o dividir puntos detrás de la cámara (w <= 0), lo que los refleja en la pantalla; primero hay que recortar contra el plano cercano.",
+          "Elegir un plano cercano diminuto como 0.0001, que desperdicia precisión de profundidad y causa z-fighting a lo lejos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the 2D example, add a scale of 0.5 and predict where the roof tip lands for both orders before running it.",
+          "Core: in the main example, move the camera to (3, 2, 5) with lookAt and check that the cube stays centred.",
+          "Core: change the field of view from 60 to 90 degrees and explain what happens to the post heights.",
+          "Stretch: add a third joint to the robot arm and compute the hand position for angles (30, 30, 30) by hand, then check it."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo 2D agrega un escalado de 0.5 y predice dónde queda la punta del techo en ambos órdenes antes de ejecutarlo.",
+          "Núcleo: en el ejemplo principal mueve la cámara a (3, 2, 5) con lookAt y comprueba que el cubo sigue centrado.",
+          "Núcleo: cambia el campo de visión de 60 a 90 grados y explica qué pasa con la altura de los postes.",
+          "Desafío: agrega una tercera articulación al brazo robótico y calcula a mano la posición de la mano para los ángulos (30, 30, 30), y luego compruébala."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why do 2D graphics use 3x3 matrices instead of 2x2?",
+          "A point in clip space is (2, -1, 3, 4). What are its NDC coordinates, and is it inside the view volume?",
+          "A post 1 unit tall looks 40 pixels tall at distance 5. How tall does it look at distance 10?",
+          "In a solar-system scene graph, why does the moon's node hang below the earth's node instead of directly below the sun?"
+        ],
+        "es": [
+          "¿Por qué los gráficos 2D usan matrices de 3x3 en lugar de 2x2?",
+          "Un punto en espacio de recorte es (2, -1, 3, 4). ¿Cuáles son sus coordenadas NDC y está dentro del volumen de vista?",
+          "Un poste de 1 unidad se ve de 40 píxeles de alto a distancia 5. ¿Qué tan alto se ve a distancia 10?",
+          "En el grafo de escena de un sistema solar, ¿por qué el nodo de la luna cuelga del nodo de la Tierra y no directamente del sol?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "2D Transformations",
+            "es": "Transformaciones 2D"
+          },
+          "definition": {
+            "en": "Translation, rotation, scaling and shearing of 2D points. In homogeneous coordinates a point is (x, y, 1) and each transform is a 3x3 matrix, so a sequence of transforms is a single matrix product; the order matters because matrix multiplication is not commutative.",
+            "es": "Traslación, rotación, escalado e inclinación de puntos 2D. En coordenadas homogéneas un punto es (x, y, 1) y cada transformación es una matriz de 3x3, así que una secuencia de transformaciones es un único producto de matrices; el orden importa porque la multiplicación de matrices no es conmutativa."
+          }
+        },
+        {
+          "term": {
+            "en": "The Model-View-Projection Chain",
+            "es": "La cadena modelo-vista-proyección"
+          },
+          "definition": {
+            "en": "The sequence of 4x4 matrices that takes a vertex from object space to clip space: the model matrix places the object in the world, the view matrix expresses the world relative to the camera, and the projection matrix maps the visible volume to clip space. Combined as P * V * M.",
+            "es": "La secuencia de matrices de 4x4 que lleva un vértice del espacio del objeto al espacio de recorte: la matriz de modelo coloca el objeto en el mundo, la de vista expresa el mundo relativo a la cámara y la de proyección lleva el volumen visible al espacio de recorte. Combinadas como P * V * M."
+          }
+        },
+        {
+          "term": {
+            "en": "Perspective Projection and Cameras",
+            "es": "Proyección en perspectiva y cámaras"
+          },
+          "definition": {
+            "en": "Perspective projection makes distant objects smaller by dividing x and y by depth, controlled by the field of view, aspect ratio and near and far planes. The camera is described by a view matrix, often built with lookAt from an eye position, a target and an up direction.",
+            "es": "La proyección en perspectiva hace más pequeños los objetos lejanos dividiendo x e y entre la profundidad, y se controla con el campo de visión, la relación de aspecto y los planos cercano y lejano. La cámara se describe con una matriz de vista, a menudo construida con lookAt a partir de una posición del ojo, un objetivo y una dirección hacia arriba."
+          }
+        },
+        {
+          "term": {
+            "en": "Clipping and Viewport Mapping",
+            "es": "Recorte y mapeo al viewport"
+          },
+          "definition": {
+            "en": "Clipping removes the parts of primitives outside the view volume (in NDC, outside [-1, 1]), for example with Cohen–Sutherland outcodes for lines. The viewport transform then maps NDC to pixel coordinates in the target rectangle, flipping y because screens count rows downwards.",
+            "es": "El recorte elimina las partes de las primitivas que quedan fuera del volumen de vista (en NDC, fuera de [-1, 1]), por ejemplo con los códigos de región de Cohen–Sutherland para líneas. Luego la transformación de viewport lleva NDC a coordenadas de píxel en el rectángulo destino, invirtiendo y porque las pantallas cuentan las filas hacia abajo."
+          }
+        },
+        {
+          "term": {
+            "en": "Scene Graphs",
+            "es": "Grafos de escena"
+          },
+          "definition": {
+            "en": "A tree of nodes where each node holds a transform relative to its parent and possibly something to draw. A node's world transform is its parent's world transform times its local one, so articulated or orbiting objects (arms, wheels, moons) are modelled naturally.",
+            "es": "Un árbol de nodos donde cada nodo guarda una transformación relativa a su padre y quizá algo que dibujar. La transformación de mundo de un nodo es la de su padre por la suya local, así que los objetos articulados u orbitales (brazos, ruedas, lunas) se modelan de forma natural."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "LearnOpenGL: Coordinate Systems",
+            "es": "LearnOpenGL: Sistemas de coordenadas (en inglés)"
+          },
+          "url": "https://learnopengl.com/Getting-started/Coordinate-Systems"
+        },
+        {
+          "label": {
+            "en": "Scratchapixel: The Perspective and Orthographic Projection Matrix",
+            "es": "Scratchapixel: La matriz de proyección en perspectiva y ortográfica (en inglés)"
+          },
+          "url": "https://www.scratchapixel.com/lessons/3d-basic-rendering/perspective-and-orthographic-projection-matrix/building-basic-perspective-projection-matrix.html"
+        },
+        {
+          "label": {
+            "en": "MDN: DOMMatrix",
+            "es": "MDN: DOMMatrix (en inglés)"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/DOMMatrix"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "With column vectors, what does the matrix T * R do to a point?",
+            "es": "Con vectores columna, ¿qué le hace la matriz T * R a un punto?"
+          },
+          "options": {
+            "en": [
+              "Rotates it about the origin, then translates it",
+              "Translates it, then rotates it about the origin",
+              "Rotates and translates at the same time, order does not matter",
+              "Only translates it"
+            ],
+            "es": [
+              "Lo rota alrededor del origen y luego lo traslada",
+              "Lo traslada y luego lo rota alrededor del origen",
+              "Lo rota y traslada a la vez, el orden no importa",
+              "Solo lo traslada"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "(T * R) p = T (R p): the matrix nearest the point acts first. The reverse order would swing the translated object around the origin.",
+            "es": "(T * R) p = T (R p): la matriz más cercana al punto actúa primero. El orden inverso haría girar el objeto ya trasladado alrededor del origen."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the view matrix do?",
+            "es": "¿Qué hace la matriz de vista?"
+          },
+          "options": {
+            "en": [
+              "Moves the whole world so the camera sits at the origin looking down its axis",
+              "Places one object in the world",
+              "Divides by depth",
+              "Maps NDC to pixels"
+            ],
+            "es": [
+              "Mueve todo el mundo para que la cámara quede en el origen mirando a lo largo de su eje",
+              "Coloca un objeto en el mundo",
+              "Divide entre la profundidad",
+              "Lleva NDC a píxeles"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The view matrix is the inverse of the camera's own placement. Placing objects is the model matrix, dividing by depth is the perspective divide and pixels come from the viewport transform.",
+            "es": "La matriz de vista es la inversa de la colocación de la cámara. Colocar objetos es tarea de la matriz de modelo, dividir entre la profundidad es la división de perspectiva y los píxeles salen de la transformación de viewport."
+          }
+        },
+        {
+          "question": {
+            "en": "Clip coordinates are (3, 6, 0, 6). What are the NDC coordinates?",
+            "es": "Las coordenadas de recorte son (3, 6, 0, 6). ¿Cuáles son las coordenadas NDC?"
+          },
+          "options": {
+            "en": [
+              "(0.5, 1, 0)",
+              "(3, 6, 0)",
+              "(18, 36, 0)",
+              "(2, 1, 0)"
+            ],
+            "es": [
+              "(0.5, 1, 0)",
+              "(3, 6, 0)",
+              "(18, 36, 0)",
+              "(2, 1, 0)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Divide x, y and z by w = 6. The result lies on the top border of the view volume (y = 1).",
+            "es": "Se dividen x, y y z entre w = 6. El resultado queda sobre el borde superior del volumen de vista (y = 1)."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does depth precision get worse far from the camera with a perspective projection?",
+            "es": "¿Por qué la precisión de profundidad empeora lejos de la cámara con una proyección en perspectiva?"
+          },
+          "options": {
+            "en": [
+              "Stored depth is proportional to 1/z, which changes very little between distant values",
+              "GPUs use fewer bits for far objects",
+              "The far plane is always at infinity",
+              "Clipping removes far fragments"
+            ],
+            "es": [
+              "La profundidad guardada es proporcional a 1/z, que cambia muy poco entre valores lejanos",
+              "Las GPU usan menos bits para los objetos lejanos",
+              "El plano lejano siempre está en el infinito",
+              "El recorte elimina los fragmentos lejanos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "After the divide, NDC depth is a + b / z. Most of the [-1, 1] range is used up close to the near plane, so far surfaces get nearly equal depths and can z-fight.",
+            "es": "Después de dividir, la profundidad NDC es a + b / z. Casi todo el rango [-1, 1] se gasta cerca del plano cercano, así que las superficies lejanas reciben profundidades casi iguales y pueden pelearse (z-fighting)."
+          }
+        },
+        {
+          "question": {
+            "en": "In Cohen–Sutherland, both endpoints have outcode bit TOP set. What happens?",
+            "es": "En Cohen–Sutherland, ambos extremos tienen activado el bit TOP. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "The segment is rejected immediately",
+              "The segment is accepted immediately",
+              "Both endpoints are moved to the top border",
+              "The segment is split in two"
+            ],
+            "es": [
+              "El segmento se rechaza de inmediato",
+              "El segmento se acepta de inmediato",
+              "Ambos extremos se mueven al borde superior",
+              "El segmento se divide en dos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "If c0 & c1 is non-zero, both points are beyond the same edge, so no part of the segment can be visible. Trivial accept needs both codes to be 0.",
+            "es": "Si c0 & c1 no es cero, ambos puntos están más allá del mismo borde, así que ninguna parte del segmento puede verse. La aceptación trivial necesita que ambos códigos sean 0."
+          }
+        },
+        {
+          "question": {
+            "en": "In a scene graph, a node's world matrix is computed as...",
+            "es": "En un grafo de escena, la matriz de mundo de un nodo se calcula como..."
+          },
+          "options": {
+            "en": [
+              "parent world matrix * node local matrix",
+              "node local matrix * parent world matrix",
+              "the sum of all ancestors' matrices",
+              "the node local matrix only"
+            ],
+            "es": [
+              "matriz de mundo del padre * matriz local del nodo",
+              "matriz local del nodo * matriz de mundo del padre",
+              "la suma de las matrices de todos los ancestros",
+              "solo la matriz local del nodo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The local transform is applied first (in the parent's space), then everything the parent does. Reversing it would apply the parent's transforms inside the child's space.",
+            "es": "La transformación local se aplica primero (en el espacio del padre) y luego todo lo que hace el padre. Invertirlo aplicaría las transformaciones del padre dentro del espacio del hijo."
+          }
+        }
+      ]
+    },
+    "cg-3d": {
+      "minutes": 130,
+      "prerequisites": [
+        "cg-transforms"
+      ],
+      "whyItMatters": {
+        "en": "Projection gives you points on the screen; this module fills the space between them. Deciding which surface is in front, how bright each pixel should be and which texel of an image lands on it is what makes a 3D scene look solid. GPUs do it in hardware, but the steps are the same ones you will write here in a few dozen lines of JavaScript, and knowing them explains everyday rendering bugs: faces that vanish (wrong winding), surfaces that flicker (z-fighting), plastic-looking lighting and textures that wobble or warp.",
+        "es": "La proyección te da puntos en la pantalla; este módulo rellena el espacio entre ellos. Decidir qué superficie queda al frente, qué tan brillante debe ser cada píxel y qué texel de una imagen le toca es lo que hace que una escena 3D se vea sólida. Las GPU lo hacen en hardware, pero los pasos son los mismos que escribirás aquí en unas pocas decenas de líneas de JavaScript, y conocerlos explica errores de renderizado cotidianos: caras que desaparecen (orden de vértices equivocado), superficies que parpadean (z-fighting), una iluminación que parece de plástico y texturas que tiemblan o se deforman."
+      },
+      "objectives": {
+        "en": [
+          "Represent a mesh with a vertex array and an index array, and compute face normals and Euler's V - E + F.",
+          "Cull back faces with a normal test and resolve visibility per pixel with a z-buffer instead of sorting.",
+          "Implement the Phong reflection model and compare flat, Gouraud and Phong shading.",
+          "Map a procedural texture with UV coordinates and explain why interpolation must be perspective-correct.",
+          "Describe the stages of the GPU pipeline and read simple GLSL vertex and fragment shaders."
+        ],
+        "es": [
+          "Representar una malla con un arreglo de vértices y uno de índices, y calcular normales de cara y la fórmula de Euler V - A + C.",
+          "Eliminar caras traseras con una prueba de normales y resolver la visibilidad por píxel con un z-buffer en lugar de ordenar.",
+          "Implementar el modelo de reflexión de Phong y comparar el sombreado plano, de Gouraud y de Phong.",
+          "Mapear una textura procedimental con coordenadas UV y explicar por qué la interpolación debe corregir la perspectiva.",
+          "Describir las etapas del pipeline de la GPU y leer vertex y fragment shaders sencillos en GLSL."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Fill triangles with edge functions (module 1)",
+          "Project 3D points to the screen with a camera (module 2)",
+          "Use dot and cross products and normalise vectors (Linear Algebra for CS)"
+        ],
+        "es": [
+          "Rellenar triángulos con funciones de arista (módulo 1)",
+          "Proyectar puntos 3D a la pantalla con una cámara (módulo 2)",
+          "Usar productos punto y cruz y normalizar vectores (Álgebra lineal para computación)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Meshes share vertices through an index buffer; the winding order of each triangle defines which side is the front.",
+          "A triangle whose normal points away from the camera can be skipped: on a closed mesh that removes about half the work.",
+          "The z-buffer keeps the nearest depth per pixel, so draw order no longer matters for opaque surfaces.",
+          "Phong lighting = ambient + diffuse max(0, N·L) + specular max(0, R·V)^shininess; where you evaluate it (face, vertex or pixel) is the shading model.",
+          "Attributes such as UVs must be interpolated with 1/z weights, otherwise textures warp on surfaces seen at an angle."
+        ],
+        "es": [
+          "Las mallas comparten vértices mediante un búfer de índices; el orden de los vértices de cada triángulo define cuál es el lado de enfrente.",
+          "Un triángulo cuya normal apunta lejos de la cámara se puede saltar: en una malla cerrada eso elimina cerca de la mitad del trabajo.",
+          "El z-buffer guarda la profundidad más cercana por píxel, así que el orden de dibujo ya no importa para superficies opacas.",
+          "La iluminación de Phong = ambiental + difusa max(0, N·L) + especular max(0, R·V)^brillo; dónde la evalúas (cara, vértice o píxel) es el modelo de sombreado.",
+          "Los atributos como las UV deben interpolarse con pesos 1/z; si no, las texturas se deforman en superficies vistas en ángulo."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Mixing clockwise and counter-clockwise triangles in one mesh, so culling removes some front faces and the model has holes.",
+          "Forgetting to normalise the interpolated normal in Phong shading, which makes the highlight too dim between vertices.",
+          "Clearing the colour buffer but not the depth buffer between frames, so new geometry fails the depth test.",
+          "Interpolating UVs linearly in screen space (affine mapping), which bends straight texture lines on floors and walls."
+        ],
+        "es": [
+          "Mezclar triángulos en sentido horario y antihorario en una malla, de modo que la eliminación quita algunas caras frontales y el modelo queda con hoyos.",
+          "Olvidar normalizar la normal interpolada en el sombreado de Phong, lo que hace el brillo demasiado tenue entre vértices.",
+          "Limpiar el búfer de color pero no el de profundidad entre cuadros, así que la geometría nueva no pasa la prueba de profundidad.",
+          "Interpolar las UV linealmente en el espacio de pantalla (mapeo afín), lo que dobla las líneas rectas de la textura en pisos y paredes."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the main example, reverse the vertex order of one quad and explain what disappears.",
+          "Core: add a point light to the shading example (direction computed per pixel from the light position) and compare the three models again.",
+          "Core: change the floor texture to 16x16 and find the rows where the affine version is most wrong.",
+          "Stretch: add a second cube that intersects the first in the main example and check that the z-buffer handles the intersection."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo principal invierte el orden de los vértices de un cuadrilátero y explica qué desaparece.",
+          "Núcleo: agrega una luz puntual al ejemplo de sombreado (con la dirección calculada por píxel a partir de la posición de la luz) y vuelve a comparar los tres modelos.",
+          "Núcleo: cambia la textura del piso a 16x16 y encuentra las filas donde la versión afín se equivoca más.",
+          "Desafío: agrega un segundo cubo que atraviese al primero en el ejemplo principal y comprueba que el z-buffer resuelve la intersección."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A closed mesh has 12 vertices and 20 triangles. How many edges does it have?",
+          "Why can two triangles that pass through each other not be drawn correctly by sorting them by depth?",
+          "A surface normal is (0, 1, 0) and the light direction is (0, 0.6, 0.8). What is the Lambert diffuse factor?",
+          "Why is Gouraud shading bad at showing a small, sharp specular highlight?"
+        ],
+        "es": [
+          "Una malla cerrada tiene 12 vértices y 20 triángulos. ¿Cuántas aristas tiene?",
+          "¿Por qué dos triángulos que se atraviesan no se pueden dibujar bien ordenándolos por profundidad?",
+          "La normal de una superficie es (0, 1, 0) y la dirección de la luz es (0, 0.6, 0.8). ¿Cuál es el factor difuso de Lambert?",
+          "¿Por qué el sombreado de Gouraud muestra mal un brillo especular pequeño y nítido?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Meshes and Vertices",
+            "es": "Mallas y vértices"
+          },
+          "definition": {
+            "en": "A polygon mesh approximates a surface with triangles. It is usually stored as a vertex array (positions, plus normals, UVs or colours) and an index array where every three indices form a triangle; the order of those indices (the winding) tells which side faces outwards.",
+            "es": "Una malla poligonal aproxima una superficie con triángulos. Normalmente se guarda como un arreglo de vértices (posiciones, además de normales, UV o colores) y un arreglo de índices donde cada tres índices forman un triángulo; el orden de esos índices (el sentido de giro) indica qué lado mira hacia afuera."
+          }
+        },
+        {
+          "term": {
+            "en": "Back-Face Culling and the Z-Buffer",
+            "es": "Eliminación de caras traseras y z-buffer"
+          },
+          "definition": {
+            "en": "Back-face culling skips triangles whose normal points away from the viewer, since on a closed object they are hidden. The z-buffer (depth buffer) stores the nearest depth seen at each pixel and only lets a new fragment through if it is closer, solving visibility per pixel.",
+            "es": "La eliminación de caras traseras omite los triángulos cuya normal apunta lejos del observador, porque en un objeto cerrado quedan ocultos. El z-buffer (búfer de profundidad) guarda la profundidad más cercana vista en cada píxel y solo deja pasar un fragmento nuevo si está más cerca, resolviendo la visibilidad por píxel."
+          }
+        },
+        {
+          "term": {
+            "en": "Shading Models",
+            "es": "Modelos de sombreado"
+          },
+          "definition": {
+            "en": "A lighting model computes a colour from the normal, light and view directions; the Phong model adds ambient, diffuse (Lambert, N·L) and specular (R·V to a power) terms. Flat shading evaluates it once per triangle, Gouraud per vertex with interpolated colours, and Phong per pixel with interpolated normals.",
+            "es": "Un modelo de iluminación calcula un color a partir de la normal y de las direcciones de la luz y de la vista; el modelo de Phong suma términos ambiental, difuso (Lambert, N·L) y especular (R·V elevado a una potencia). El sombreado plano lo evalúa una vez por triángulo, el de Gouraud por vértice interpolando colores y el de Phong por píxel interpolando normales."
+          }
+        },
+        {
+          "term": {
+            "en": "Textures and UV Mapping",
+            "es": "Texturas y mapeo UV"
+          },
+          "definition": {
+            "en": "UV mapping gives every vertex a coordinate (u, v) in a texture image; each pixel interpolates its UV and looks up (samples) the texture, with nearest or bilinear filtering. Because of perspective, UVs must be interpolated with 1/z weights (perspective-correct) rather than linearly on screen.",
+            "es": "El mapeo UV le da a cada vértice una coordenada (u, v) en una imagen de textura; cada píxel interpola su UV y consulta (muestrea) la textura, con filtrado por vecino más cercano o bilineal. Por la perspectiva, las UV deben interpolarse con pesos 1/z (con corrección de perspectiva) y no linealmente en pantalla."
+          }
+        },
+        {
+          "term": {
+            "en": "The GPU Pipeline and Shaders",
+            "es": "El pipeline de la GPU y los shaders"
+          },
+          "definition": {
+            "en": "The fixed sequence a GPU runs for each draw call: input assembly, the vertex shader (one run per vertex, outputs clip-space positions), primitive assembly, clipping and rasterisation, the fragment shader (one run per covered pixel, outputs a colour) and the output merger (depth test and blending). Shaders are small programs, often in GLSL, that run in parallel on thousands of cores.",
+            "es": "La secuencia fija que ejecuta una GPU en cada llamada de dibujo: ensamblado de entrada, el vertex shader (una ejecución por vértice, produce posiciones en espacio de recorte), ensamblado de primitivas, recorte y rasterización, el fragment shader (una ejecución por píxel cubierto, produce un color) y la fusión de salida (prueba de profundidad y mezcla). Los shaders son programas pequeños, a menudo en GLSL, que corren en paralelo en miles de núcleos."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "LearnOpenGL: Basic Lighting",
+            "es": "LearnOpenGL: Iluminación básica (en inglés)"
+          },
+          "url": "https://learnopengl.com/Lighting/Basic-Lighting"
+        },
+        {
+          "label": {
+            "en": "Scratchapixel: Perspective-correct interpolation and the depth buffer",
+            "es": "Scratchapixel: Interpolación con corrección de perspectiva y búfer de profundidad (en inglés)"
+          },
+          "url": "https://www.scratchapixel.com/lessons/3d-basic-rendering/rasterization-practical-implementation/visibility-problem-depth-buffer-depth-interpolation.html"
+        },
+        {
+          "label": {
+            "en": "The Book of Shaders",
+            "es": "The Book of Shaders (en español)"
+          },
+          "url": "https://thebookofshaders.com/?lan=es"
+        },
+        {
+          "label": {
+            "en": "MDN: WebGL tutorial",
+            "es": "MDN: Tutorial de WebGL (en inglés)"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/Tutorial"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "How many vertices does an indexed cube need if every face shares its corners?",
+            "es": "¿Cuántos vértices necesita un cubo indexado si todas las caras comparten sus esquinas?"
+          },
+          "options": {
+            "en": [
+              "8",
+              "12",
+              "24",
+              "36"
+            ],
+            "es": [
+              "8",
+              "12",
+              "24",
+              "36"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Eight corners shared through the index buffer; 36 is the unindexed count (12 triangles * 3). Real models often use 24 because each face needs its own normals and UVs.",
+            "es": "Ocho esquinas compartidas mediante el búfer de índices; 36 es la cuenta sin índices (12 triángulos * 3). Los modelos reales suelen usar 24 porque cada cara necesita sus propias normales y UV."
+          }
+        },
+        {
+          "question": {
+            "en": "When is a triangle back-facing for a camera at the origin?",
+            "es": "¿Cuándo un triángulo es una cara trasera para una cámara en el origen?"
+          },
+          "options": {
+            "en": [
+              "When dot(normal, vertex position) >= 0",
+              "When its area is larger than a pixel",
+              "When it is farther than the far plane",
+              "When its z coordinate is positive"
+            ],
+            "es": [
+              "Cuando dot(normal, posición del vértice) >= 0",
+              "Cuando su área es mayor que un píxel",
+              "Cuando está más lejos que el plano lejano",
+              "Cuando su coordenada z es positiva"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The vector from the eye to the triangle is its position; if the normal points the same way, we see the back. Distance and size do not decide facing.",
+            "es": "El vector del ojo al triángulo es su posición; si la normal apunta en la misma dirección, vemos la parte de atrás. La distancia y el tamaño no deciden hacia dónde mira."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the z-buffer store per pixel?",
+            "es": "¿Qué guarda el z-buffer por cada píxel?"
+          },
+          "options": {
+            "en": [
+              "The depth of the nearest surface drawn there so far",
+              "The number of triangles covering the pixel",
+              "The surface normal",
+              "The texture coordinate"
+            ],
+            "es": [
+              "La profundidad de la superficie más cercana dibujada ahí hasta el momento",
+              "La cantidad de triángulos que cubren el píxel",
+              "La normal de la superficie",
+              "La coordenada de textura"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each new fragment is compared with the stored depth and only written if it is closer, which makes draw order irrelevant for opaque geometry.",
+            "es": "Cada fragmento nuevo se compara con la profundidad guardada y solo se escribe si está más cerca, lo que vuelve irrelevante el orden de dibujo para la geometría opaca."
+          }
+        },
+        {
+          "question": {
+            "en": "Which term of the Phong model creates the shiny highlight?",
+            "es": "¿Qué término del modelo de Phong crea el brillo especular?"
+          },
+          "options": {
+            "en": [
+              "Specular: max(0, R·V)^shininess",
+              "Diffuse: max(0, N·L)",
+              "Ambient: a constant",
+              "Emissive: the object's own glow"
+            ],
+            "es": [
+              "Especular: max(0, R·V)^brillo",
+              "Difuso: max(0, N·L)",
+              "Ambiental: una constante",
+              "Emisivo: el brillo propio del objeto"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The specular term depends on the viewer: it peaks when the reflected light points at the eye, and a higher exponent makes the spot smaller and sharper. Diffuse light looks the same from every angle.",
+            "es": "El término especular depende del observador: es máximo cuando la luz reflejada apunta al ojo, y un exponente mayor hace el punto más pequeño y nítido. La luz difusa se ve igual desde cualquier ángulo."
+          }
+        },
+        {
+          "question": {
+            "en": "What goes wrong with affine (screen-linear) texture interpolation on a floor?",
+            "es": "¿Qué sale mal con la interpolación afín (lineal en pantalla) de texturas en un piso?"
+          },
+          "options": {
+            "en": [
+              "Texture lines bend because equal screen steps are not equal steps on the surface",
+              "The texture becomes blurry",
+              "The colours get darker in the distance",
+              "Nothing, it is the standard method"
+            ],
+            "es": [
+              "Las líneas de la textura se doblan porque pasos iguales en pantalla no son pasos iguales sobre la superficie",
+              "La textura se ve borrosa",
+              "Los colores se oscurecen a lo lejos",
+              "Nada, es el método estándar"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Perspective compresses distant parts of the surface, so UVs change faster near the horizon. Interpolating u/z, v/z and 1/z and dividing fixes it; GPUs do this automatically.",
+            "es": "La perspectiva comprime las partes lejanas de la superficie, así que las UV cambian más rápido cerca del horizonte. Interpolar u/z, v/z y 1/z y luego dividir lo arregla; las GPU lo hacen automáticamente."
+          }
+        },
+        {
+          "question": {
+            "en": "In the GPU pipeline, how often does the fragment shader run?",
+            "es": "En el pipeline de la GPU, ¿cada cuánto se ejecuta el fragment shader?"
+          },
+          "options": {
+            "en": [
+              "Once per pixel (fragment) a primitive covers",
+              "Once per vertex",
+              "Once per triangle",
+              "Once per frame"
+            ],
+            "es": [
+              "Una vez por píxel (fragmento) que cubre una primitiva",
+              "Una vez por vértice",
+              "Una vez por triángulo",
+              "Una vez por cuadro"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The rasteriser produces one fragment per covered pixel (or sample), and the fragment shader computes its colour. The vertex shader is the one that runs per vertex.",
+            "es": "El rasterizador produce un fragmento por píxel (o muestra) cubierto, y el fragment shader calcula su color. El que se ejecuta por vértice es el vertex shader."
+          }
+        }
+      ]
+    },
+    "cg-advanced": {
+      "minutes": 130,
+      "prerequisites": [
+        "cg-3d"
+      ],
+      "whyItMatters": {
+        "en": "Rasterisation answers \"which pixels does this triangle cover?\"; ray tracing asks the opposite question, \"what does this pixel see?\", and that makes shadows, mirrors and glass almost free to express. Film renderers and modern games with RTX use it. The other half of this module is about change and variety: curves that designers can control with a few points, motion that feels natural and runs the same on a 30 Hz phone and a 144 Hz monitor, and endless detail generated by a seeded formula instead of drawn by hand.",
+        "es": "La rasterización responde \"¿qué píxeles cubre este triángulo?\"; el trazado de rayos hace la pregunta contraria, \"¿qué ve este píxel?\", y eso hace que las sombras, los espejos y el vidrio sean casi gratis de expresar. Lo usan los renderizadores de cine y los juegos modernos con RTX. La otra mitad del módulo trata del cambio y la variedad: curvas que se controlan con unos pocos puntos, movimiento que se siente natural y corre igual en un teléfono a 30 Hz que en un monitor a 144 Hz, y detalle infinito generado por una fórmula con semilla en lugar de dibujado a mano."
+      },
+      "objectives": {
+        "en": [
+          "Generate a ray per pixel and intersect it with spheres and planes by solving a quadratic.",
+          "Add shadow rays and recursive mirror reflections, and avoid shadow acne with an offset.",
+          "Evaluate Bézier curves with de Casteljau's algorithm and Bernstein polynomials, and approximate their length.",
+          "Animate with lerp, easing functions and keyframes, using delta time so motion is frame-rate independent.",
+          "Generate deterministic procedural images with a seeded LCG, value noise, fBm and the Mandelbrot iteration."
+        ],
+        "es": [
+          "Generar un rayo por píxel e intersecarlo con esferas y planos resolviendo una ecuación cuadrática.",
+          "Agregar rayos de sombra y reflejos de espejo recursivos, y evitar el acné de sombras con un desplazamiento.",
+          "Evaluar curvas de Bézier con el algoritmo de de Casteljau y con polinomios de Bernstein, y aproximar su longitud.",
+          "Animar con lerp, funciones de suavizado y fotogramas clave, usando el tiempo entre cuadros para que el movimiento no dependa de la tasa de cuadros.",
+          "Generar imágenes procedimentales deterministas con un LCG con semilla, ruido de valores, fBm y la iteración de Mandelbrot."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Use vectors, normals and the Phong lighting terms (module 3)",
+          "Solve a quadratic equation and work with dot products (Linear Algebra for CS)"
+        ],
+        "es": [
+          "Usar vectores, normales y los términos de iluminación de Phong (módulo 3)",
+          "Resolver una ecuación cuadrática y trabajar con productos punto (Álgebra lineal para computación)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Ray–sphere intersection is a quadratic in t: a negative discriminant is a miss, and the smaller positive root is the visible hit.",
+          "Shadows are one extra ray towards the light; reflections are one extra ray in the mirror direction r = d - 2(d·n)n.",
+          "A Bézier curve is nested lerps (de Casteljau); it starts and ends at the end points and stays inside the control polygon.",
+          "Animate with time, not frames: multiply speeds by dt and use 1 - exp(-k·dt) for smoothing.",
+          "Seeded generators make procedural content reproducible: the same seed always gives the same world."
+        ],
+        "es": [
+          "La intersección rayo–esfera es una cuadrática en t: un discriminante negativo es un fallo y la raíz positiva más pequeña es el impacto visible.",
+          "Las sombras son un rayo extra hacia la luz; los reflejos son un rayo extra en la dirección de espejo r = d - 2(d·n)n.",
+          "Una curva de Bézier son lerps anidados (de Casteljau); empieza y termina en los puntos extremos y queda dentro del polígono de control.",
+          "Anima con tiempo, no con cuadros: multiplica las velocidades por dt y usa 1 - exp(-k·dt) para suavizar.",
+          "Los generadores con semilla hacen reproducible el contenido procedimental: la misma semilla siempre da el mismo mundo."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Starting shadow and reflection rays exactly on the surface, so they hit it again and speckle the image (shadow acne).",
+          "Taking the larger root of the quadratic, or accepting negative t, which shows surfaces behind the camera.",
+          "Moving objects by a fixed amount per frame, so the game runs twice as fast on a 120 Hz screen.",
+          "Using Math.random for procedural content, so a level or texture can never be reproduced or tested."
+        ],
+        "es": [
+          "Empezar los rayos de sombra y de reflejo justo sobre la superficie, de modo que la vuelven a golpear y la imagen se llena de puntitos (acné de sombras).",
+          "Tomar la raíz mayor de la cuadrática, o aceptar t negativo, lo que muestra superficies que están detrás de la cámara.",
+          "Mover los objetos una cantidad fija por cuadro, de modo que el juego corre el doble de rápido en una pantalla de 120 Hz.",
+          "Usar Math.random para contenido procedimental, de modo que un nivel o una textura nunca se puede reproducir ni probar."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the main ray tracer, move the light and predict where the shadows will go before running it.",
+          "Core: add a second light to the ray tracer (one shadow ray per light) and add their diffuse contributions.",
+          "Core: animate the Bézier curve's control points with smoothstep keyframes, keeping the printed report independent of time.",
+          "Stretch: zoom the Mandelbrot view into the region around (-0.75, 0.1) and raise the iteration limit; explain why more iterations are needed."
+        ],
+        "es": [
+          "Calentamiento: en el trazador de rayos principal mueve la luz y predice dónde quedarán las sombras antes de ejecutarlo.",
+          "Núcleo: agrega una segunda luz al trazador (un rayo de sombra por luz) y suma sus aportes difusos.",
+          "Núcleo: anima los puntos de control de la curva de Bézier con fotogramas clave en smoothstep, manteniendo el informe impreso independiente del tiempo.",
+          "Desafío: acerca la vista de Mandelbrot a la región alrededor de (-0.75, 0.1) y sube el límite de iteraciones; explica por qué hacen falta más."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A ray starts at the origin with direction (0, 0, -1). A sphere of radius 1 is centred at (0, 0, -5). At what t does the ray hit it?",
+          "Why do shadow rays start at p + n·ε instead of at the hit point p?",
+          "For a cubic Bézier with control points P0..P3, what is B(0) and what is B(1)?",
+          "An object moves 2 pixels per frame. How fast does it move at 60 fps and at 144 fps, and how do you fix it?"
+        ],
+        "es": [
+          "Un rayo sale del origen con dirección (0, 0, -1). Una esfera de radio 1 está centrada en (0, 0, -5). ¿En qué t la golpea?",
+          "¿Por qué los rayos de sombra salen de p + n·ε en lugar del punto de impacto p?",
+          "Para una Bézier cúbica con puntos de control P0..P3, ¿cuánto vale B(0) y cuánto B(1)?",
+          "Un objeto avanza 2 píxeles por cuadro. ¿Qué tan rápido se mueve a 60 fps y a 144 fps, y cómo se arregla?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Ray Tracing Basics",
+            "es": "Fundamentos del trazado de rayos"
+          },
+          "definition": {
+            "en": "Ray tracing renders an image by shooting a ray from the camera through each pixel and finding the nearest surface it hits. For a sphere, substituting the ray o + t·d into |p - c|² = r² gives a quadratic in t; the smallest positive root is the visible intersection, and the normal there drives the shading.",
+            "es": "El trazado de rayos genera una imagen lanzando un rayo desde la cámara a través de cada píxel y buscando la superficie más cercana que golpea. Para una esfera, sustituir el rayo o + t·d en |p - c|² = r² da una cuadrática en t; la menor raíz positiva es la intersección visible y la normal en ese punto guía el sombreado."
+          }
+        },
+        {
+          "term": {
+            "en": "Shadows and Reflections",
+            "es": "Sombras y reflejos"
+          },
+          "definition": {
+            "en": "At each hit, a shadow ray towards the light tells whether the point is lit, and a reflected ray r = d - 2(d·n)n, traced recursively up to a depth limit, gives mirror reflections. Secondary rays must start slightly off the surface to avoid self-intersection (shadow acne).",
+            "es": "En cada impacto, un rayo de sombra hacia la luz dice si el punto está iluminado, y un rayo reflejado r = d - 2(d·n)n, trazado de forma recursiva hasta un límite de profundidad, produce reflejos de espejo. Los rayos secundarios deben salir un poco fuera de la superficie para evitar la autointersección (acné de sombras)."
+          }
+        },
+        {
+          "term": {
+            "en": "Bézier Curves",
+            "es": "Curvas de Bézier"
+          },
+          "definition": {
+            "en": "A Bézier curve is defined by control points; a cubic one uses four and is B(t) = (1-t)³P0 + 3(1-t)²tP1 + 3(1-t)t²P2 + t³P3. De Casteljau's algorithm evaluates it by repeated linear interpolation, is numerically stable and also splits the curve in two at t.",
+            "es": "Una curva de Bézier se define con puntos de control; una cúbica usa cuatro y es B(t) = (1-t)³P0 + 3(1-t)²tP1 + 3(1-t)t²P2 + t³P3. El algoritmo de de Casteljau la evalúa con interpolaciones lineales repetidas, es numéricamente estable y además divide la curva en dos en t."
+          }
+        },
+        {
+          "term": {
+            "en": "Animation and Interpolation",
+            "es": "Animación e interpolación"
+          },
+          "definition": {
+            "en": "Animation computes values from time: lerp blends between two values, easing functions reshape t to speed up or slow down, and keyframes store values at chosen times and interpolate between them. Using the elapsed time dt (not the frame count) keeps motion identical at any frame rate.",
+            "es": "La animación calcula valores a partir del tiempo: lerp mezcla entre dos valores, las funciones de suavizado deforman t para acelerar o frenar, y los fotogramas clave guardan valores en tiempos elegidos e interpolan entre ellos. Usar el tiempo transcurrido dt (no la cuenta de cuadros) mantiene el movimiento idéntico a cualquier tasa de cuadros."
+          }
+        },
+        {
+          "term": {
+            "en": "Procedural Graphics",
+            "es": "Gráficos procedimentales"
+          },
+          "definition": {
+            "en": "Procedural graphics generate images from algorithms instead of stored data: noise functions such as value or Perlin noise (often summed in octaves as fBm) for terrain, clouds and textures, and fractals such as the Mandelbrot set from simple iterated formulas. A seeded pseudo-random generator keeps the results reproducible.",
+            "es": "Los gráficos procedimentales generan imágenes con algoritmos en lugar de datos guardados: funciones de ruido como el ruido de valores o de Perlin (a menudo sumadas en octavas como fBm) para terrenos, nubes y texturas, y fractales como el conjunto de Mandelbrot a partir de fórmulas iteradas sencillas. Un generador pseudoaleatorio con semilla mantiene los resultados reproducibles."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Ray Tracing in One Weekend (free online book)",
+            "es": "Ray Tracing in One Weekend (libro gratuito en línea, en inglés)"
+          },
+          "url": "https://raytracing.github.io/books/RayTracingInOneWeekend.html"
+        },
+        {
+          "label": {
+            "en": "A Primer on Bézier Curves",
+            "es": "A Primer on Bézier Curves (en español)"
+          },
+          "url": "https://pomax.github.io/bezierinfo/es-ES/index.html"
+        },
+        {
+          "label": {
+            "en": "Red Blob Games: Making maps with noise functions",
+            "es": "Red Blob Games: Mapas con funciones de ruido (en inglés)"
+          },
+          "url": "https://www.redblobgames.com/maps/terrain-from-noise/"
+        },
+        {
+          "label": {
+            "en": "MDN: window.requestAnimationFrame()",
+            "es": "MDN: window.requestAnimationFrame() (en inglés)"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In ray–sphere intersection, what does a negative discriminant mean?",
+            "es": "En la intersección rayo–esfera, ¿qué significa un discriminante negativo?"
+          },
+          "options": {
+            "en": [
+              "The ray misses the sphere",
+              "The ray starts inside the sphere",
+              "The sphere is behind the camera",
+              "The ray touches the sphere at exactly one point"
+            ],
+            "es": [
+              "El rayo no toca la esfera",
+              "El rayo sale desde dentro de la esfera",
+              "La esfera está detrás de la cámara",
+              "El rayo toca la esfera en exactamente un punto"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "No real roots means the line never meets the sphere. A zero discriminant is the tangent case; starting inside gives one negative and one positive root.",
+            "es": "Sin raíces reales, la recta nunca toca la esfera. Un discriminante cero es el caso tangente; salir desde dentro da una raíz negativa y una positiva."
+          }
+        },
+        {
+          "question": {
+            "en": "What causes shadow acne?",
+            "es": "¿Qué causa el acné de sombras?"
+          },
+          "options": {
+            "en": [
+              "Shadow rays hitting their own surface because of rounding error",
+              "Too few pixels in the image",
+              "A light source that is too bright",
+              "Missing anti-aliasing"
+            ],
+            "es": [
+              "Rayos de sombra que golpean su propia superficie por errores de redondeo",
+              "Muy pocos píxeles en la imagen",
+              "Una fuente de luz demasiado brillante",
+              "La falta de antialiasing"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The computed hit point can lie a hair below the surface, so the shadow ray finds the same surface at t ≈ 0. A small offset or a minimum t fixes it.",
+            "es": "El punto de impacto calculado puede quedar un pelo por debajo de la superficie, así que el rayo de sombra encuentra la misma superficie en t ≈ 0. Un pequeño desplazamiento o un t mínimo lo arregla."
+          }
+        },
+        {
+          "question": {
+            "en": "A ray with direction (1, -1, 0)/√2 hits a floor with normal (0, 1, 0). What is the mirror direction?",
+            "es": "Un rayo con dirección (1, -1, 0)/√2 golpea un piso con normal (0, 1, 0). ¿Cuál es la dirección de espejo?"
+          },
+          "options": {
+            "en": [
+              "(1, 1, 0)/√2",
+              "(-1, 1, 0)/√2",
+              "(-1, -1, 0)/√2",
+              "(0, 1, 0)"
+            ],
+            "es": [
+              "(1, 1, 0)/√2",
+              "(-1, 1, 0)/√2",
+              "(-1, -1, 0)/√2",
+              "(0, 1, 0)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "r = d - 2(d·n)n flips only the component along the normal: the horizontal part keeps going right and the downward part turns upward.",
+            "es": "r = d - 2(d·n)n invierte solo la componente a lo largo de la normal: la parte horizontal sigue hacia la derecha y la parte hacia abajo se vuelve hacia arriba."
+          }
+        },
+        {
+          "question": {
+            "en": "How does de Casteljau's algorithm compute a point on a Bézier curve?",
+            "es": "¿Cómo calcula un punto de una curva de Bézier el algoritmo de de Casteljau?"
+          },
+          "options": {
+            "en": [
+              "By repeatedly lerping between neighbouring points until one point is left",
+              "By averaging all the control points",
+              "By solving a quadratic equation",
+              "By drawing straight lines between the control points"
+            ],
+            "es": [
+              "Interpolando linealmente entre puntos vecinos una y otra vez hasta que queda un solo punto",
+              "Promediando todos los puntos de control",
+              "Resolviendo una ecuación cuadrática",
+              "Dibujando rectas entre los puntos de control"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Four points give three lerps, then two, then one: that last point is B(t). The average of the control points is only B(0.5) by coincidence for some shapes.",
+            "es": "Cuatro puntos dan tres lerps, luego dos y luego uno: ese último punto es B(t). El promedio de los puntos de control solo coincide con B(0.5) por casualidad en algunas formas."
+          }
+        },
+        {
+          "question": {
+            "en": "Which smoothing update gives the same result after one second at 30 fps and at 144 fps?",
+            "es": "¿Qué actualización de suavizado da el mismo resultado después de un segundo a 30 fps y a 144 fps?"
+          },
+          "options": {
+            "en": [
+              "x += (target - x) * (1 - exp(-k * dt))",
+              "x += (target - x) * 0.1",
+              "x += (target - x) * dt * 100",
+              "x = target"
+            ],
+            "es": [
+              "x += (objetivo - x) * (1 - exp(-k * dt))",
+              "x += (objetivo - x) * 0.1",
+              "x += (objetivo - x) * dt * 100",
+              "x = objetivo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "After n frames the remaining distance is multiplied by exp(-k·dt)^n = exp(-k·t), which depends only on elapsed time. A fixed 0.1 per frame converges faster at higher frame rates, and a large factor times dt can overshoot.",
+            "es": "Después de n cuadros la distancia restante se multiplica por exp(-k·dt)^n = exp(-k·t), que solo depende del tiempo transcurrido. Un 0.1 fijo por cuadro converge más rápido a mayor tasa de cuadros, y un factor grande por dt puede pasarse."
+          }
+        },
+        {
+          "question": {
+            "en": "Why seed the random number generator in procedural generation?",
+            "es": "¿Por qué usar una semilla en el generador de números aleatorios en la generación procedimental?"
+          },
+          "options": {
+            "en": [
+              "So the same seed always produces the same terrain or texture",
+              "To make the numbers more random",
+              "Because Math.random is too slow",
+              "So the noise has no visible pattern"
+            ],
+            "es": [
+              "Para que la misma semilla siempre produzca el mismo terreno o textura",
+              "Para que los números sean más aleatorios",
+              "Porque Math.random es demasiado lento",
+              "Para que el ruido no tenga un patrón visible"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Reproducibility lets you share worlds by seed, test generators and debug them. A seed does not make numbers more random; it makes them repeatable.",
+            "es": "La reproducibilidad permite compartir mundos por su semilla, probar los generadores y depurarlos. Una semilla no hace los números más aleatorios; los hace repetibles."
           }
         }
       ]

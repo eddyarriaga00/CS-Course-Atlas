@@ -232,6 +232,12 @@
    "type": "video",
    "title": "Top 50+ AWS Services Explained in 10 Minutes",
    "channel": "Fireship"
+  },
+  "computer-graphics": {
+   "id": "C8YtdC8mxTU",
+   "type": "video",
+   "title": "How do Video Game Graphics Work?",
+   "channel": "Branch Education"
   }
  },
  "modules": {
@@ -7310,6 +7316,142 @@
      "type": "video",
      "title": "Cloud Optimization for Elasticity and Performance at the Lowest Cost with IBM Turbonomic",
      "channel": "FinOps Foundation"
+    }
+   }
+  },
+  "cg-raster": {
+   "topics": {
+    "Pixels and Colour Models": {
+     "id": "LFXN9PiOGtY",
+     "type": "video",
+     "title": "Colourspaces (JPEG Pt0)- Computerphile",
+     "channel": "Computerphile"
+    },
+    "Drawing Lines": {
+     "id": "RGB-wlatStc",
+     "type": "video",
+     "title": "Bresenham's Line Drawing Algorithm",
+     "channel": "Abdul Bari"
+    },
+    "Filling Triangles": {
+     "id": "aweqeMxDnu4",
+     "type": "video",
+     "title": "Triangles to Pixels - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Anti-Aliasing": {
+     "id": "GvLEAHRmPl0",
+     "type": "video",
+     "title": "Antialiasing - Interactive 3D Graphics",
+     "channel": "Udacity"
+    },
+    "Image Convolution": {
+     "id": "C_zFhWdM4ic",
+     "type": "video",
+     "title": "How Blurs & Filters Work - Computerphile",
+     "channel": "Computerphile"
+    }
+   }
+  },
+  "cg-transforms": {
+   "topics": {
+    "2D Transformations": {
+     "id": "kYB8IZa5AuE",
+     "type": "video",
+     "title": "Linear transformations and matrices | Chapter 3, Essence of linear algebra",
+     "channel": "3Blue1Brown"
+    },
+    "The Model-View-Projection Chain": {
+     "id": "vQ60rFwh2ig",
+     "type": "video",
+     "title": "The True Power of the Matrix (Transformations in Graphics) - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Perspective Projection and Cameras": {
+     "id": "ih20l3pJoeU",
+     "type": "video",
+     "title": "Code-It-Yourself! 3D Graphics Engine Part #1 - Triangles & Projection",
+     "channel": "javidx9"
+    },
+    "Clipping and Viewport Mapping": {
+     "id": "HXSuNxpCzdM",
+     "type": "video",
+     "title": "Code-It-Yourself! 3D Graphics Engine Part #3 - Cameras & Clipping",
+     "channel": "javidx9"
+    },
+    "Scene Graphs": {
+     "id": "JdhpViedm0g",
+     "type": "video",
+     "title": "Introduction to Computer Graphics (Lecture 5): Hierarchical modeling and scene graphs",
+     "channel": "Justin Solomon"
+    }
+   }
+  },
+  "cg-3d": {
+   "topics": {
+    "Meshes and Vertices": {
+     "id": "yyJ-hdISgnw",
+     "type": "video",
+     "title": "Coding Adventure: Software Rasterizer",
+     "channel": "Sebastian Lague"
+    },
+    "Back-Face Culling and the Z-Buffer": {
+     "id": "XgMWc6LumG4",
+     "type": "video",
+     "title": "Code-It-Yourself! 3D Graphics Engine Part#2 - Normals, Culling, Lighting & Object Files",
+     "channel": "javidx9"
+    },
+    "Shading Models": {
+     "id": "LUjXAoP5GG0",
+     "type": "video",
+     "title": "Lights and Shadows in Graphics - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Textures and UV Mapping": {
+     "id": "nBzCS-Y0FcY",
+     "type": "video",
+     "title": "Code-It-Yourself! 3D Graphics Engine Part #4 - Texturing & Depth Buffers",
+     "channel": "javidx9"
+    },
+    "The GPU Pipeline and Shaders": {
+     "id": "C8YtdC8mxTU",
+     "type": "video",
+     "title": "How do Video Game Graphics Work?",
+     "channel": "Branch Education"
+    }
+   }
+  },
+  "cg-advanced": {
+   "topics": {
+    "Ray Tracing Basics": {
+     "id": "Qz0KTGYJtUk",
+     "type": "video",
+     "title": "Coding Adventure: Ray Tracing",
+     "channel": "Sebastian Lague"
+    },
+    "Shadows and Reflections": {
+     "id": "nOCPpT-Sn0A",
+     "type": "video",
+     "title": "Recursive Ray Tracing - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Bézier Curves": {
+     "id": "aVwxzDHniEw",
+     "type": "video",
+     "title": "The Beauty of Bézier Curves",
+     "channel": "Freya Holmér"
+    },
+    "Animation and Interpolation": {
+     "id": "-Ii3MrJFBkQ",
+     "type": "video",
+     "title": "Interpolation & Velocity • Math for Game Devs [Part 4]",
+     "channel": "Freya Holmér"
+    },
+    "Procedural Graphics": {
+     "id": "6z7GQewK-Ks",
+     "type": "video",
+     "title": "Coding Challenge 21: Mandelbrot Set",
+     "channel": "The Coding Train"
     }
    }
   }
