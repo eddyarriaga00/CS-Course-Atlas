@@ -337,6 +337,10 @@
   "pl-functional",
   "pl-types",
   "pl-features",
+  "pl-interpreters",
+  "pl-lambda-calculus",
+  "pl-type-systems",
+  "pl-semantics-control",
   "sp-tooling",
   "sp-memory",
   "sp-io",
@@ -685,6 +689,10 @@
   "pl-functional": "programming-languages",
   "pl-types": "programming-languages",
   "pl-features": "programming-languages",
+  "pl-interpreters": "programming-languages",
+  "pl-lambda-calculus": "programming-languages",
+  "pl-type-systems": "programming-languages",
+  "pl-semantics-control": "programming-languages",
   "sp-tooling": "systems-programming",
   "sp-memory": "systems-programming",
   "sp-io": "systems-programming",
@@ -5500,6 +5508,74 @@
    "es": {
     "title": "Memoria, concurrencia y diseño de lenguajes",
     "description": "Las características que definen cómo se siente un lenguaje en la práctica: memoria manual, conteo de referencias, recolección de basura por rastreo y propiedad y préstamos al estilo de Rust, alcance léxico frente a dinámico, concurrencia con hilos y candados, async/await y actores o canales, programación lógica con unificación y vuelta atrás, y cómo elegir un lenguaje o diseñar uno pequeño de dominio específico."
+   }
+  },
+  {
+   "id": "pl-interpreters",
+   "title": "Building an Interpreter",
+   "description": "Build a small Scheme the way a programming-languages course does: environments as chains of frames, closures as code plus the frame they were born in, lexical and dynamic scope implemented side by side in one interpreter, recursion through letrec, tail calls that run in constant stack space, and special forms, desugaring and macros (with the hygiene problem they bring).",
+   "difficulty": "advanced",
+   "topics": [
+    "Environments and Frames",
+    "Closures and First-Class Functions",
+    "Implementing Lexical and Dynamic Scope",
+    "Recursion, letrec and Tail Calls",
+    "Special Forms, Desugaring and Macros"
+   ],
+   "es": {
+    "title": "Construir un intérprete",
+    "description": "Construye un Scheme pequeño como se hace en un curso de lenguajes de programación: entornos como cadenas de marcos, closures como código más el marco donde nacieron, alcance léxico y dinámico implementados lado a lado en un mismo intérprete, recursión con letrec, llamadas de cola que corren con pila constante, y formas especiales, azúcar sintáctico y macros (con el problema de higiene que traen)."
+   }
+  },
+  {
+   "id": "pl-lambda-calculus",
+   "title": "The Lambda Calculus",
+   "description": "The smallest real programming language, and the core of every functional one: lambda terms, free and bound variables and de Bruijn indices, alpha conversion and capture-avoiding substitution, beta reduction traced step by step, normal-order, applicative-order, call-by-name, call-by-value and call-by-need evaluation, Church encodings of booleans, numbers, pairs and lists, and recursion through fixed points with the Y and Z combinators.",
+   "difficulty": "advanced",
+   "topics": [
+    "Lambda Terms and Free Variables",
+    "Alpha Conversion and Beta Reduction",
+    "Evaluation Strategies",
+    "Church Encodings",
+    "Fixed Points and the Y Combinator"
+   ],
+   "es": {
+    "title": "El cálculo lambda",
+    "description": "El lenguaje de programación real más pequeño, y el núcleo de todos los funcionales: términos lambda, variables libres y ligadas e índices de de Bruijn, conversión alfa y sustitución que evita capturas, reducción beta seguida paso a paso, evaluación en orden normal, en orden aplicativo, por nombre, por valor y por necesidad, codificaciones de Church de booleanos, números, pares y listas, y recursión mediante puntos fijos con los combinadores Y y Z."
+   }
+  },
+  {
+   "id": "pl-type-systems",
+   "title": "Type Checking and Type Inference",
+   "description": "Build the type systems of real languages from their rules: a checker for the simply typed lambda calculus that prints its typing derivations, constraint-based inference with unification, let-polymorphism and the full Hindley-Milner algorithm with the value restriction, parametric, ad-hoc (type classes as dictionaries) and subtype polymorphism with variance, and type soundness checked as progress and preservation over thousands of programs.",
+   "difficulty": "advanced",
+   "topics": [
+    "Typing Rules and Type Checkers",
+    "Constraint-Based Type Inference",
+    "Let-Polymorphism and Hindley-Milner",
+    "Parametric, Ad-hoc and Subtype Polymorphism",
+    "Type Soundness"
+   ],
+   "es": {
+    "title": "Verificación e inferencia de tipos",
+    "description": "Construye los sistemas de tipos de los lenguajes reales a partir de sus reglas: un verificador para el cálculo lambda simplemente tipado que imprime sus derivaciones de tipos, inferencia basada en restricciones con unificación, polimorfismo de let y el algoritmo Hindley-Milner completo con la restricción de valores, polimorfismo paramétrico, ad hoc (clases de tipos como diccionarios) y de subtipos con varianza, y la solidez de tipos comprobada como progreso y preservación sobre miles de programas."
+   }
+  },
+  {
+   "id": "pl-semantics-control",
+   "title": "Semantics, Continuations and Control",
+   "description": "Say exactly what programs mean and how control moves: small-step and big-step operational semantics for an imperative language, continuations and continuation-passing style with trampolines and a CPS transform, exceptions, generators and coroutines built from continuations, memory-management strategies (escape analysis, regions, incremental tri-colour collection with write barriers), concurrency models across languages (green threads, CSP channels, software transactional memory), and a capstone that extends the Scheme interpreter with first-class continuations.",
+   "difficulty": "advanced",
+   "topics": [
+    "Operational Semantics",
+    "Continuations and CPS",
+    "Exceptions, Generators and Coroutines",
+    "Memory Management Strategies",
+    "Concurrency Models Across Languages"
+   ],
+   "es": {
+    "title": "Semántica, continuaciones y control",
+    "description": "Di con exactitud qué significan los programas y cómo se mueve el control: semántica operacional de paso pequeño y de paso grande para un lenguaje imperativo, continuaciones y estilo de paso de continuaciones con trampolines y una transformación CPS, excepciones, generadores y corrutinas construidos con continuaciones, estrategias de gestión de memoria (análisis de escape, regiones, recolección incremental tricolor con barreras de escritura), modelos de concurrencia en distintos lenguajes (hilos verdes, canales CSP, memoria transaccional por software) y un proyecto final que extiende el intérprete de Scheme con continuaciones de primera clase."
    }
   },
   {

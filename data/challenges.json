@@ -49103,6 +49103,72 @@
      "[]"
     ]
    ]
+  },
+  {
+   "id": "pl-rpn",
+   "title": {
+    "en": "Evaluate postfix notation",
+    "es": "Evaluar notación posfija"
+   },
+   "prompt": {
+    "en": "Write `rpn(tokens)` that evaluates a postfix (Reverse Polish) expression given as a list of strings, such as `['1', '2', '3', '*', '+']`. Numbers are integers; the operators are `+`, `-` and `*`. Use a stack: push numbers; for an operator pop the right operand first, then the left. Return the single value left on the stack.",
+    "es": "Escribe `rpn(tokens)` que evalúe una expresión posfija (notación polaca inversa) dada como lista de cadenas, como `['1', '2', '3', '*', '+']`. Los números son enteros; los operadores son `+`, `-` y `*`. Usa una pila: apila los números; para un operador desapila primero el operando derecho y luego el izquierdo. Devuelve el único valor que queda en la pila."
+   },
+   "starter": "def rpn(tokens):\n    stack = []\n    for t in tokens:\n        if t in '+-*':\n            a = stack.pop()          # TODO: which operand is popped first?\n            b = stack.pop()\n            stack.append(a + b if t == '+' else a - b if t == '-' else a * b)\n        else:\n            stack.append(int(t))\n    return stack[-1]\n",
+   "solution": "def rpn(tokens):\n    stack = []\n    for t in tokens:\n        if t in ('+', '-', '*'):\n            right = stack.pop()\n            left = stack.pop()\n            stack.append(left + right if t == '+' else left - right if t == '-' else left * right)\n        else:\n            stack.append(int(t))\n    return stack[-1]\n",
+   "hint": {
+    "en": "The operand pushed last is the RIGHT one: pop it into `right`, then pop `left`, and compute `left op right`. Order matters for `-`.",
+    "es": "El operando apilado al final es el DERECHO: desapílalo en `right`, luego desapila `left` y calcula `left op right`. El orden importa para `-`."
+   },
+   "tests": [
+    [
+     "rpn(['1', '2', '3', '*', '+'])",
+     "7"
+    ],
+    [
+     "rpn(['10', '4', '-'])",
+     "6"
+    ],
+    [
+     "rpn(['2', '3', '+', '4', '*'])",
+     "20"
+    ],
+    [
+     "rpn(['5', '1', '2', '+', '4', '*', '+', '3', '-'])",
+     "14"
+    ]
+   ]
+  },
+  {
+   "id": "pl-need-thunk",
+   "title": {
+    "en": "A call-by-need thunk",
+    "es": "Un thunk de llamada por necesidad"
+   },
+   "prompt": {
+    "en": "Write `delay(f)` that returns a zero-argument function `force`. The first call to `force()` runs `f()` and remembers the result; later calls return the remembered result without running `f` again. This is how lazy languages implement call-by-need.",
+    "es": "Escribe `delay(f)` que devuelva una función sin argumentos `force`. La primera llamada a `force()` ejecuta `f()` y recuerda el resultado; las llamadas siguientes devuelven el resultado recordado sin volver a ejecutar `f`. Así implementan la llamada por necesidad los lenguajes perezosos."
+   },
+   "starter": "def delay(f):\n    def force():\n        return f()          # TODO: remember the result (call-by-name runs f every time)\n    return force\n",
+   "solution": "def delay(f):\n    cache = []\n    def force():\n        if not cache:\n            cache.append(f())\n        return cache[0]\n    return force\n",
+   "hint": {
+    "en": "Keep the result in a variable the inner function can see (a list or a `nonlocal`), plus a flag or emptiness check so `f` runs only on the first `force()`. Do not use `None` as the \"not computed\" marker, because `f` may return `None`.",
+    "es": "Guarda el resultado en una variable que la función interna pueda ver (una lista o un `nonlocal`), más una bandera o una comprobación de vacío para que `f` solo se ejecute en el primer `force()`. No uses `None` como marca de \"no calculado\", porque `f` puede devolver `None`."
+   },
+   "tests": [
+    [
+     "(lambda log: (lambda t: (t(), t(), t(), len(log)))(delay(lambda: log.append(1) or 42)))([])",
+     "(42, 42, 42, 1)"
+    ],
+    [
+     "(lambda log: (delay(lambda: log.append(1) or 7), len(log))[1])([])",
+     "0"
+    ],
+    [
+     "(lambda log: (lambda t: (t(), t(), len(log)))(delay(lambda: log.append(1))))([])",
+     "(None, None, 1)"
+    ]
+   ]
   }
  ],
  "pl-functional": [
@@ -49255,6 +49321,76 @@
     [
      "trampoline(lambda x: x * 2, 21)",
      "42"
+    ]
+   ]
+  },
+  {
+   "id": "pl-curry",
+   "title": {
+    "en": "Curry any function",
+    "es": "Currificar cualquier función"
+   },
+   "prompt": {
+    "en": "Write `curry(f, n)` that turns an `n`-argument function into a chain of one-argument functions: `curry(f, 3)(a)(b)(c) == f(a, b, c)`. For `n == 1` it behaves like `f` with one argument.",
+    "es": "Escribe `curry(f, n)` que convierta una función de `n` argumentos en una cadena de funciones de un argumento: `curry(f, 3)(a)(b)(c) == f(a, b, c)`. Para `n == 1` se comporta como `f` con un argumento."
+   },
+   "starter": "def curry(f, n):\n    return lambda a: lambda b: f(a, b)     # TODO: any n\n",
+   "solution": "def curry(f, n, args=()):\n    if n == 0:\n        return f(*args)\n    return lambda a: curry(f, n - 1, args + (a,))\n",
+   "hint": {
+    "en": "Collect arguments in a tuple: each call returns a new function that adds one argument, and when no arguments are missing call `f(*args)`.",
+    "es": "Reúne los argumentos en una tupla: cada llamada devuelve una función nueva que agrega un argumento, y cuando no falta ninguno llama a `f(*args)`."
+   },
+   "tests": [
+    [
+     "curry(lambda a, b, c: a + b + c, 3)(1)(2)(3)",
+     "6"
+    ],
+    [
+     "curry(lambda a, b: a - b, 2)(10)(4)",
+     "6"
+    ],
+    [
+     "curry(lambda s: s.upper(), 1)('hi')",
+     "'HI'"
+    ],
+    [
+     "curry(lambda a, b, c, d: [a, b, c, d], 4)(1)(2)(3)(4)",
+     "[1, 2, 3, 4]"
+    ]
+   ]
+  },
+  {
+   "id": "pl-scanl",
+   "title": {
+    "en": "Every step of a fold",
+    "es": "Cada paso de un fold"
+   },
+   "prompt": {
+    "en": "Write `scanl(f, init, xs)` that returns the list of every accumulator value of a left fold, starting with `init`: `scanl(add, 0, [1, 2, 3]) == [0, 1, 3, 6]`. Do not mutate `xs`.",
+    "es": "Escribe `scanl(f, init, xs)` que devuelva la lista de todos los valores del acumulador de un fold por la izquierda, empezando por `init`: `scanl(add, 0, [1, 2, 3]) == [0, 1, 3, 6]`. No modifiques `xs`."
+   },
+   "starter": "def scanl(f, init, xs):\n    acc = init\n    for x in xs:\n        acc = f(acc, x)\n    return [acc]            # TODO: keep every intermediate value\n",
+   "solution": "def scanl(f, init, xs):\n    out = [init]\n    for x in xs:\n        out.append(f(out[-1], x))\n    return out\n",
+   "hint": {
+    "en": "Start the result with `[init]` and append `f(last, x)` for each element, where `last` is the previous accumulator.",
+    "es": "Empieza el resultado con `[init]` y agrega `f(last, x)` por cada elemento, donde `last` es el acumulador anterior."
+   },
+   "tests": [
+    [
+     "scanl(lambda a, b: a + b, 0, [1, 2, 3])",
+     "[0, 1, 3, 6]"
+    ],
+    [
+     "scanl(lambda a, b: a * b, 1, [1, 2, 3, 4])",
+     "[1, 1, 2, 6, 24]"
+    ],
+    [
+     "scanl(max, 0, [3, 1, 4, 1, 5])",
+     "[0, 3, 3, 4, 4, 5]"
+    ],
+    [
+     "scanl(lambda a, b: a + b, 'x', [])",
+     "['x']"
     ]
    ]
   }
@@ -49447,6 +49583,88 @@
      "\"\""
     ]
    ]
+  },
+  {
+   "id": "pl-occurs",
+   "title": {
+    "en": "The occurs check",
+    "es": "La comprobación de ocurrencia"
+   },
+   "prompt": {
+    "en": "Type variables are lowercase strings, base types are capitalised strings, and constructed types are tuples such as `('->', a, b)` or `('List', a)`. Write `occurs(v, t)` that returns True if the variable `v` appears anywhere inside type `t`. Unification must refuse to bind `v` to such a `t`.",
+    "es": "Las variables de tipo son cadenas en minúscula, los tipos base son cadenas con mayúscula inicial y los tipos construidos son tuplas como `('->', a, b)` o `('List', a)`. Escribe `occurs(v, t)` que devuelva True si la variable `v` aparece en cualquier lugar dentro del tipo `t`. La unificación debe negarse a ligar `v` a un `t` así."
+   },
+   "starter": "def occurs(v, t):\n    return t == v            # TODO: look inside constructed types\n",
+   "solution": "def occurs(v, t):\n    if isinstance(t, str):\n        return t == v\n    return any(occurs(v, x) for x in t[1:])\n",
+   "hint": {
+    "en": "A string is a match only if it equals `v`; for a tuple, skip the constructor name at index 0 and check the arguments recursively with `any`.",
+    "es": "Una cadena coincide solo si es igual a `v`; para una tupla, sáltate el nombre del constructor en el índice 0 y revisa los argumentos de forma recursiva con `any`."
+   },
+   "tests": [
+    [
+     "occurs('a', 'a')",
+     "True"
+    ],
+    [
+     "occurs('a', ('->', 'a', 'b'))",
+     "True"
+    ],
+    [
+     "occurs('a', ('List', ('->', 'Int', ('List', 'a'))))",
+     "True"
+    ],
+    [
+     "occurs('a', ('->', 'b', 'Int'))",
+     "False"
+    ],
+    [
+     "occurs('List', ('List', 'b'))",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "pl-type-of-value",
+   "title": {
+    "en": "Infer the type of a literal",
+    "es": "Inferir el tipo de un literal"
+   },
+   "prompt": {
+    "en": "Write `type_of(v)` that returns a type string for a Python value: `'int'`, `'bool'` (check bool before int), `'str'`; a list as `'list[T]'` when all elements have type T, `'list[?]'` when empty, and `None` when elements disagree; a tuple as `'tuple[A, B, ...]'`. Return `None` if any part is ill typed.",
+    "es": "Escribe `type_of(v)` que devuelva una cadena de tipo para un valor de Python: `'int'`, `'bool'` (revisa bool antes que int), `'str'`; una lista como `'list[T]'` cuando todos sus elementos tienen tipo T, `'list[?]'` cuando está vacía y `None` cuando los elementos no coinciden; una tupla como `'tuple[A, B, ...]'`. Devuelve `None` si alguna parte está mal tipada."
+   },
+   "starter": "def type_of(v):\n    if isinstance(v, int):\n        return 'int'          # TODO: bool is a subclass of int\n    if isinstance(v, str):\n        return 'str'\n    if isinstance(v, list):\n        return 'list[' + type_of(v[0]) + ']'\n    return None\n",
+   "solution": "def type_of(v):\n    if isinstance(v, bool):\n        return 'bool'\n    if isinstance(v, int):\n        return 'int'\n    if isinstance(v, str):\n        return 'str'\n    if isinstance(v, list):\n        if not v:\n            return 'list[?]'\n        ts = [type_of(x) for x in v]\n        if None in ts or len(set(ts)) != 1:\n            return None\n        return 'list[' + ts[0] + ']'\n    if isinstance(v, tuple):\n        ts = [type_of(x) for x in v]\n        return None if None in ts else 'tuple[' + ', '.join(ts) + ']'\n    return None\n",
+   "hint": {
+    "en": "Test `bool` first because `isinstance(True, int)` is True. For lists, compute the element types, reject `None` or more than one distinct type, and handle the empty list separately.",
+    "es": "Prueba `bool` primero, porque `isinstance(True, int)` es True. Para las listas, calcula los tipos de los elementos, rechaza `None` o más de un tipo distinto, y maneja aparte la lista vacía."
+   },
+   "tests": [
+    [
+     "type_of(True)",
+     "'bool'"
+    ],
+    [
+     "type_of([1, 2, 3])",
+     "'list[int]'"
+    ],
+    [
+     "type_of([[1], [2, 3]])",
+     "'list[list[int]]'"
+    ],
+    [
+     "type_of([1, 'a'])",
+     "None"
+    ],
+    [
+     "type_of((1, 'x', [True]))",
+     "'tuple[int, str, list[bool]]'"
+    ],
+    [
+     "type_of([])",
+     "'list[?]'"
+    ]
+   ]
   }
  ],
  "pl-features": [
@@ -49611,6 +49829,988 @@
     [
      "query([(\"parent\", \"tom\", \"bob\")], (\"age\", \"tom\", \"A\"))",
      "[]"
+    ]
+   ]
+  },
+  {
+   "id": "pl-rc-cascade",
+   "title": {
+    "en": "Reference counting, with cascades",
+    "es": "Conteo de referencias en cascada"
+   },
+   "prompt": {
+    "en": "`edges` maps each object to the list of objects it points to, and `counts` maps each object to its current reference count. Write `drop(edges, counts, obj)` that decrements `obj`'s count; whenever a count reaches 0 that object is freed and each object it points to is decremented in turn. Return the sorted list of freed objects. Cycles are never freed.",
+    "es": "`edges` asocia cada objeto con la lista de objetos a los que apunta, y `counts` asocia cada objeto con su conteo de referencias actual. Escribe `drop(edges, counts, obj)` que reste uno al conteo de `obj`; cada vez que un conteo llegue a 0 ese objeto se libera y a su vez se resta uno a cada objeto al que apunta. Devuelve la lista ordenada de objetos liberados. Los ciclos nunca se liberan."
+   },
+   "starter": "def drop(edges, counts, obj):\n    counts[obj] -= 1\n    return [obj] if counts[obj] == 0 else []   # TODO: cascade to children\n",
+   "solution": "def drop(edges, counts, obj):\n    freed, work = [], [obj]\n    while work:\n        o = work.pop()\n        counts[o] -= 1\n        if counts[o] == 0:\n            freed.append(o)\n            work.extend(edges.get(o, []))\n    return sorted(freed)\n",
+   "hint": {
+    "en": "Use a work list of pending decrements: pop one, decrement, and if it hits 0 record it as freed and push every object it points to.",
+    "es": "Usa una lista de trabajo con las restas pendientes: saca una, resta uno y, si llega a 0, regístralo como liberado y agrega cada objeto al que apunta."
+   },
+   "tests": [
+    [
+     "drop({'root': ['a'], 'a': ['b'], 'b': []}, {'root': 1, 'a': 1, 'b': 1}, 'root')",
+     "['a', 'b', 'root']"
+    ],
+    [
+     "drop({'root': ['a'], 'a': ['b'], 'b': ['a']}, {'root': 1, 'a': 2, 'b': 1}, 'root')",
+     "['root']"
+    ],
+    [
+     "drop({'x': ['s'], 'y': ['s'], 's': []}, {'x': 1, 'y': 1, 's': 2}, 'x')",
+     "['x']"
+    ],
+    [
+     "drop({'p': ['c1', 'c2'], 'c1': [], 'c2': []}, {'p': 2, 'c1': 1, 'c2': 1}, 'p')",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "pl-lost-update",
+   "title": {
+    "en": "Replay a race",
+    "es": "Reproducir una carrera"
+   },
+   "prompt": {
+    "en": "Two or more threads each run `tmp = counter; counter = tmp + 1` once. A `schedule` lists which thread performs its next step, e.g. `['A', 'B', 'A', 'B']` means A reads, B reads, A writes, B writes. Write `final_counter(schedule)` returning the counter value (starting at 0) after replaying the schedule. Each thread's first appearance is its read and its second is its write.",
+    "es": "Dos o más hilos ejecutan una vez `tmp = counter; counter = tmp + 1`. Un `schedule` indica qué hilo hace su siguiente paso, por ejemplo `['A', 'B', 'A', 'B']` significa que A lee, B lee, A escribe y B escribe. Escribe `final_counter(schedule)` que devuelva el valor del contador (que empieza en 0) después de reproducir la planificación. La primera aparición de cada hilo es su lectura y la segunda, su escritura."
+   },
+   "starter": "def final_counter(schedule):\n    return len(schedule) // 2     # TODO: assumes no update is ever lost\n",
+   "solution": "def final_counter(schedule):\n    counter, tmp = 0, {}\n    for t in schedule:\n        if t not in tmp:\n            tmp[t] = counter\n        else:\n            counter = tmp[t] + 1\n    return counter\n",
+   "hint": {
+    "en": "Keep a dict of each thread's private `tmp`. On a thread's first step store the current counter in its `tmp`; on its second step set the counter to its `tmp + 1`, overwriting whatever another thread wrote in between.",
+    "es": "Lleva un diccionario con el `tmp` privado de cada hilo. En el primer paso de un hilo guarda el contador actual en su `tmp`; en su segundo paso fija el contador en su `tmp + 1`, sobrescribiendo lo que otro hilo haya escrito entre medio."
+   },
+   "tests": [
+    [
+     "final_counter(['A', 'A', 'B', 'B'])",
+     "2"
+    ],
+    [
+     "final_counter(['A', 'B', 'A', 'B'])",
+     "1"
+    ],
+    [
+     "final_counter(['A', 'B', 'C', 'A', 'B', 'C'])",
+     "1"
+    ],
+    [
+     "final_counter(['A', 'B', 'B', 'C', 'C', 'A'])",
+     "1"
+    ],
+    [
+     "final_counter(['A', 'A', 'B', 'C', 'B', 'C'])",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "pl-interpreters": [
+  {
+   "id": "pl-env-lookup",
+   "title": {
+    "en": "Look a name up in a frame chain",
+    "es": "Buscar un nombre en una cadena de marcos"
+   },
+   "prompt": {
+    "en": "An environment is a list of frames (dicts), innermost first: `[{\"z\": 3}, {\"y\": 2}, {\"x\": 1, \"y\": 0}]`. Write `lookup(env, name)` that returns a pair `(value, depth)` where `depth` is the index of the frame where the name was found, or `None` if no frame binds it. The innermost binding wins.",
+    "es": "Un entorno es una lista de marcos (diccionarios), del más interno al más externo: `[{\"z\": 3}, {\"y\": 2}, {\"x\": 1, \"y\": 0}]`. Escribe `lookup(env, name)` que devuelva un par `(value, depth)`, donde `depth` es el índice del marco donde se encontró el nombre, o `None` si ningún marco lo liga. Gana la ligadura más interna."
+   },
+   "starter": "def lookup(env, name):\n    # TODO: search every frame, not just the first\n    if name in env[0]:\n        return (env[0][name], 0)\n    return None\n",
+   "solution": "def lookup(env, name):\n    for depth, frame in enumerate(env):\n        if name in frame:\n            return (frame[name], depth)\n    return None\n",
+   "hint": {
+    "en": "Loop over `enumerate(env)` from the start (the innermost frame) and return as soon as a frame contains the name.",
+    "es": "Recorre `enumerate(env)` desde el principio (el marco más interno) y devuelve apenas un marco contenga el nombre."
+   },
+   "tests": [
+    [
+     "lookup([{'z': 3}, {'y': 2}, {'x': 1, 'y': 0}], 'z')",
+     "(3, 0)"
+    ],
+    [
+     "lookup([{'z': 3}, {'y': 2}, {'x': 1, 'y': 0}], 'y')",
+     "(2, 1)"
+    ],
+    [
+     "lookup([{'z': 3}, {'y': 2}, {'x': 1, 'y': 0}], 'x')",
+     "(1, 2)"
+    ],
+    [
+     "lookup([{'z': 3}, {'y': 2}, {'x': 1, 'y': 0}], 'w')",
+     "None"
+    ],
+    [
+     "lookup([{}], 'a')",
+     "None"
+    ]
+   ]
+  },
+  {
+   "id": "pl-set-bang",
+   "title": {
+    "en": "Implement set!",
+    "es": "Implementar set!"
+   },
+   "prompt": {
+    "en": "With the same frame-list environment (innermost first), write `set_var(env, name, value)` that implements `set!`: change the binding in the nearest frame that already has `name` and return that frame's index; if no frame has it, change nothing and return `-1` (`set!` never creates a binding).",
+    "es": "Con el mismo entorno de lista de marcos (el más interno primero), escribe `set_var(env, name, value)` que implemente `set!`: cambia la ligadura en el marco más cercano que ya tenga `name` y devuelve el índice de ese marco; si ningún marco lo tiene, no cambies nada y devuelve `-1` (`set!` nunca crea una ligadura)."
+   },
+   "starter": "def set_var(env, name, value):\n    env[0][name] = value      # this is define, not set!\n    return 0\n",
+   "solution": "def set_var(env, name, value):\n    for i, frame in enumerate(env):\n        if name in frame:\n            frame[name] = value\n            return i\n    return -1\n",
+   "hint": {
+    "en": "Search like `lookup`, assign in the first frame that contains the name, and return `-1` without assigning if the loop finishes.",
+    "es": "Busca igual que en `lookup`, asigna en el primer marco que contenga el nombre y devuelve `-1` sin asignar si el bucle termina."
+   },
+   "tests": [
+    [
+     "(lambda e: (set_var(e, 'y', 9), e))([{'z': 3}, {'y': 2}, {'y': 0}])",
+     "(1, [{'z': 3}, {'y': 9}, {'y': 0}])"
+    ],
+    [
+     "(lambda e: (set_var(e, 'z', 4), e))([{'z': 3}, {'z': 1}])",
+     "(0, [{'z': 4}, {'z': 1}])"
+    ],
+    [
+     "(lambda e: (set_var(e, 'w', 1), e))([{'z': 3}, {'y': 2}])",
+     "(-1, [{'z': 3}, {'y': 2}])"
+    ],
+    [
+     "(lambda e: (set_var(e, 'x', 7), e))([{}, {}, {'x': 1}])",
+     "(2, [{}, {}, {'x': 7}])"
+    ]
+   ]
+  },
+  {
+   "id": "pl-free-vars",
+   "title": {
+    "en": "What does a closure capture?",
+    "es": "¿Qué captura un closure?"
+   },
+   "prompt": {
+    "en": "Expressions are numbers, symbol strings, or lists. `[\"lambda\", [params...], body]` binds its parameters in `body`; `[\"if\", c, a, b]` has no bindings; any other list is a call whose items are all expressions. Write `free_vars(expr)` returning the sorted list of distinct symbols that occur free (ignore the keywords `lambda` and `if` themselves).",
+    "es": "Las expresiones son números, cadenas de símbolo o listas. `[\"lambda\", [params...], body]` liga sus parámetros en `body`; `[\"if\", c, a, b]` no tiene ligaduras; cualquier otra lista es una llamada cuyos elementos son todos expresiones. Escribe `free_vars(expr)` que devuelva la lista ordenada de los símbolos distintos que aparecen libres (ignora las palabras clave `lambda` e `if`)."
+   },
+   "starter": "def free_vars(expr):\n    # TODO: parameters of a lambda are not free\n    if isinstance(expr, str):\n        return [expr]\n    if isinstance(expr, list):\n        out = set()\n        for e in expr:\n            if e not in ('lambda', 'if'):\n                out |= set(free_vars(e))\n        return sorted(out)\n    return []\n",
+   "solution": "def free_vars(expr):\n    def go(e):\n        if isinstance(e, str):\n            return {e}\n        if not isinstance(e, list) or not e:\n            return set()\n        if e[0] == 'lambda':\n            return go(e[2]) - set(e[1])\n        if e[0] == 'if':\n            return go(e[1]) | go(e[2]) | go(e[3])\n        out = set()\n        for x in e:\n            out |= go(x)\n        return out\n    return sorted(go(expr))\n",
+   "hint": {
+    "en": "Work with sets in a helper: a symbol gives `{name}`, a lambda gives the free variables of its body minus its parameters, and other lists give the union over their parts. Sort only at the end.",
+    "es": "Trabaja con conjuntos en una función auxiliar: un símbolo da `{name}`, una lambda da las variables libres de su cuerpo menos sus parámetros, y las demás listas dan la unión de sus partes. Ordena solo al final."
+   },
+   "tests": [
+    [
+     "free_vars(['lambda', ['x'], ['+', 'x', 'n']])",
+     "['+', 'n']"
+    ],
+    [
+     "free_vars(['lambda', ['f', 'x'], ['f', ['f', 'x']]])",
+     "[]"
+    ],
+    [
+     "free_vars(['if', ['<', 'a', 0], ['lambda', ['a'], 'a'], 'b'])",
+     "['<', 'a', 'b']"
+    ],
+    [
+     "free_vars(['lambda', ['x'], ['lambda', ['y'], ['g', 'x', 'y', 'z']]])",
+     "['g', 'z']"
+    ],
+    [
+     "free_vars(42)",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "pl-desugar-let",
+   "title": {
+    "en": "Desugar let into lambda",
+    "es": "Traducir let a lambda"
+   },
+   "prompt": {
+    "en": "Write `desugar(expr)` that rewrites every `[\"let\", [[name, value], ...], body]` into `[[\"lambda\", [names...], body], values...]`, everywhere in the expression (including inside values and bodies). Other lists are rebuilt with their parts desugared; numbers and symbols stay as they are.",
+    "es": "Escribe `desugar(expr)` que reescriba cada `[\"let\", [[name, value], ...], body]` como `[[\"lambda\", [names...], body], values...]`, en cualquier parte de la expresión (incluso dentro de los valores y los cuerpos). Las demás listas se reconstruyen con sus partes traducidas; los números y los símbolos quedan como están."
+   },
+   "starter": "def desugar(expr):\n    if isinstance(expr, list) and expr and expr[0] == 'let':\n        names = [b[0] for b in expr[1]]\n        values = [b[1] for b in expr[1]]\n        return [['lambda', names, expr[2]]] + values   # TODO: nested lets\n    return expr\n",
+   "solution": "def desugar(expr):\n    if not isinstance(expr, list):\n        return expr\n    if expr and expr[0] == 'let':\n        names = [b[0] for b in expr[1]]\n        values = [desugar(b[1]) for b in expr[1]]\n        return [['lambda', names, desugar(expr[2])]] + values\n    return [desugar(e) for e in expr]\n",
+   "hint": {
+    "en": "Recurse first: desugar each value and the body before building the lambda application, and rebuild any other list with `[desugar(e) for e in expr]`.",
+    "es": "Haz la recursión primero: traduce cada valor y el cuerpo antes de armar la aplicación de la lambda, y reconstruye cualquier otra lista con `[desugar(e) for e in expr]`."
+   },
+   "tests": [
+    [
+     "desugar(['let', [['x', 1]], ['+', 'x', 1]])",
+     "[['lambda', ['x'], ['+', 'x', 1]], 1]"
+    ],
+    [
+     "desugar(['let', [['a', 1], ['b', 2]], ['*', 'a', 'b']])",
+     "[['lambda', ['a', 'b'], ['*', 'a', 'b']], 1, 2]"
+    ],
+    [
+     "desugar(['let', [['x', 1]], ['let', [['y', 'x']], 'y']])",
+     "[['lambda', ['x'], [['lambda', ['y'], 'y'], 'x']], 1]"
+    ],
+    [
+     "desugar(['f', ['let', [['z', 3]], 'z'], 4])",
+     "['f', [['lambda', ['z'], 'z'], 3], 4]"
+    ],
+    [
+     "desugar('x')",
+     "'x'"
+    ]
+   ]
+  },
+  {
+   "id": "pl-desugar-cond",
+   "title": {
+    "en": "Desugar cond into if",
+    "es": "Traducir cond a if"
+   },
+   "prompt": {
+    "en": "Write `desugar_cond(expr)` for `[\"cond\", [test1, value1], [test2, value2], ...]` (no nesting needed). Produce nested `[\"if\", test, value, rest]`. A clause whose test is `\"else\"` becomes just its value; if the clauses run out with no `else`, the final rest is `False`.",
+    "es": "Escribe `desugar_cond(expr)` para `[\"cond\", [test1, value1], [test2, value2], ...]` (no hace falta manejar anidamiento). Produce `[\"if\", test, value, rest]` anidados. Una cláusula cuya prueba es `\"else\"` se convierte solo en su valor; si se acaban las cláusulas sin `else`, el resto final es `False`."
+   },
+   "starter": "def desugar_cond(expr):\n    clauses = expr[1:]\n    test, value = clauses[0]\n    return ['if', test, value, False]   # TODO: the other clauses\n",
+   "solution": "def desugar_cond(expr):\n    def build(clauses):\n        if not clauses:\n            return False\n        test, value = clauses[0]\n        if test == 'else':\n            return value\n        return ['if', test, value, build(clauses[1:])]\n    return build(expr[1:])\n",
+   "hint": {
+    "en": "Write a recursive helper over the list of clauses: empty gives `False`, an `else` clause gives its value, otherwise build an `if` whose else part is the helper applied to the remaining clauses.",
+    "es": "Escribe una función auxiliar recursiva sobre la lista de cláusulas: vacía da `False`, una cláusula `else` da su valor, y en otro caso arma un `if` cuya parte else es la auxiliar aplicada a las cláusulas restantes."
+   },
+   "tests": [
+    [
+     "desugar_cond(['cond', [['<', 'n', 0], 'neg'], ['else', 'pos']])",
+     "['if', ['<', 'n', 0], 'neg', 'pos']"
+    ],
+    [
+     "desugar_cond(['cond', ['a', 1], ['b', 2], ['else', 3]])",
+     "['if', 'a', 1, ['if', 'b', 2, 3]]"
+    ],
+    [
+     "desugar_cond(['cond', ['a', 1], ['b', 2]])",
+     "['if', 'a', 1, ['if', 'b', 2, False]]"
+    ],
+    [
+     "desugar_cond(['cond', ['else', 7]])",
+     "7"
+    ]
+   ]
+  },
+  {
+   "id": "pl-tail-calls",
+   "title": {
+    "en": "Find the tail calls",
+    "es": "Encontrar las llamadas de cola"
+   },
+   "prompt": {
+    "en": "A function body is an expression made of symbols, numbers and lists: `[\"if\", c, a, b]`, `[\"begin\", e1, ..., en]`, or a call `[f, args...]` where `f` is a symbol. Write `tail_calls(body)` returning the list (in left-to-right order) of the operator names of calls in TAIL position: the body itself, both branches of an `if`, and the last expression of a `begin`. Calls inside arguments, `if` tests or non-final `begin` expressions are not tail calls.",
+    "es": "El cuerpo de una función es una expresión hecha de símbolos, números y listas: `[\"if\", c, a, b]`, `[\"begin\", e1, ..., en]` o una llamada `[f, args...]` donde `f` es un símbolo. Escribe `tail_calls(body)` que devuelva la lista (de izquierda a derecha) de los nombres de operador de las llamadas en posición de COLA: el cuerpo mismo, ambas ramas de un `if` y la última expresión de un `begin`. Las llamadas dentro de argumentos, de pruebas de `if` o de expresiones de `begin` que no son la última no son llamadas de cola."
+   },
+   "starter": "def tail_calls(body):\n    # TODO: this collects every call, tail or not\n    out = []\n    def walk(e):\n        if isinstance(e, list):\n            if e[0] not in ('if', 'begin'):\n                out.append(e[0])\n            for x in e[1:]:\n                walk(x)\n    walk(body)\n    return out\n",
+   "solution": "def tail_calls(body):\n    if not isinstance(body, list):\n        return []\n    if body[0] == 'if':\n        return tail_calls(body[2]) + tail_calls(body[3])\n    if body[0] == 'begin':\n        return tail_calls(body[-1])\n    return [body[0]]\n",
+   "hint": {
+    "en": "Only follow tail positions: for `if` combine the results of the two branches, for `begin` look only at the last expression, and for a call return its operator without looking inside the arguments.",
+    "es": "Sigue solo las posiciones de cola: para `if` combina los resultados de las dos ramas, para `begin` mira solo la última expresión, y para una llamada devuelve su operador sin mirar dentro de los argumentos."
+   },
+   "tests": [
+    [
+     "tail_calls(['if', ['=', 'n', 0], 'acc', ['loop', ['-', 'n', 1], ['+', 'acc', 'n']]])",
+     "['loop']"
+    ],
+    [
+     "tail_calls(['if', ['=', 'n', 0], 1, ['*', 'n', ['fact', ['-', 'n', 1]]]])",
+     "['*']"
+    ],
+    [
+     "tail_calls(['begin', ['log', 'x'], ['if', 'p', ['f', 'x'], ['g', 'x']]])",
+     "['f', 'g']"
+    ],
+    [
+     "tail_calls('x')",
+     "[]"
+    ],
+    [
+     "tail_calls(['h', ['k', 1]])",
+     "['h']"
+    ]
+   ]
+  }
+ ],
+ "pl-lambda-calculus": [
+  {
+   "id": "pl-lc-free",
+   "title": {
+    "en": "Free variables of a lambda term",
+    "es": "Variables libres de un término lambda"
+   },
+   "prompt": {
+    "en": "Terms are tuples: `('var', x)`, `('lam', x, body)` and `('app', f, a)`. Write `free_vars(t)` returning the sorted list of distinct free variable names.",
+    "es": "Los términos son tuplas: `('var', x)`, `('lam', x, body)` y `('app', f, a)`. Escribe `free_vars(t)` que devuelva la lista ordenada de los nombres distintos de variables libres."
+   },
+   "starter": "def free_vars(t):\n    # TODO: a lambda binds its variable\n    if t[0] == 'var':\n        return [t[1]]\n    if t[0] == 'lam':\n        return free_vars(t[2])\n    return sorted(set(free_vars(t[1]) + free_vars(t[2])))\n",
+   "solution": "def free_vars(t):\n    def go(t):\n        if t[0] == 'var':\n            return {t[1]}\n        if t[0] == 'lam':\n            return go(t[2]) - {t[1]}\n        return go(t[1]) | go(t[2])\n    return sorted(go(t))\n",
+   "hint": {
+    "en": "Use sets internally: a variable gives `{x}`, a λ removes its own variable from the free set of its body, and an application takes the union. Sort at the end.",
+    "es": "Usa conjuntos internamente: una variable da `{x}`, una λ quita su propia variable del conjunto libre de su cuerpo y una aplicación toma la unión. Ordena al final."
+   },
+   "tests": [
+    [
+     "free_vars(('lam', 'x', ('app', ('var', 'x'), ('var', 'y'))))",
+     "['y']"
+    ],
+    [
+     "free_vars(('app', ('lam', 'x', ('var', 'x')), ('var', 'x')))",
+     "['x']"
+    ],
+    [
+     "free_vars(('lam', 'f', ('lam', 'x', ('app', ('var', 'f'), ('var', 'x')))))",
+     "[]"
+    ],
+    [
+     "free_vars(('lam', 'x', ('lam', 'y', ('app', ('var', 'z'), ('app', ('var', 'x'), ('var', 'w'))))))",
+     "['w', 'z']"
+    ]
+   ]
+  },
+  {
+   "id": "pl-lc-subst",
+   "title": {
+    "en": "Capture-avoiding substitution",
+    "es": "Sustitución que evita capturas"
+   },
+   "prompt": {
+    "en": "Write `subst(t, x, s)` computing `t[x := s]` on tuple terms. Replace free occurrences of `x`; stop at a λ that rebinds `x`; and when a binder `y` occurs free in `s` (and `x` occurs free in the body), rename it first to `y` followed by as many `'` as needed so the new name is free in neither `s` nor the body. A helper `free(t)` returning a set is provided.",
+    "es": "Escribe `subst(t, x, s)` que calcule `t[x := s]` sobre términos de tuplas. Reemplaza las apariciones libres de `x`; detente en una λ que vuelva a ligar `x`; y cuando un ligador `y` aparezca libre en `s` (y `x` aparezca libre en el cuerpo), renómbralo primero como `y` seguido de tantas `'` como haga falta para que el nombre nuevo no sea libre ni en `s` ni en el cuerpo. Se incluye una función auxiliar `free(t)` que devuelve un conjunto."
+   },
+   "starter": "def free(t):\n    if t[0] == 'var':\n        return {t[1]}\n    if t[0] == 'lam':\n        return free(t[2]) - {t[1]}\n    return free(t[1]) | free(t[2])\n\ndef subst(t, x, s):\n    # TODO: naive version, it captures variables\n    if t[0] == 'var':\n        return s if t[1] == x else t\n    if t[0] == 'app':\n        return ('app', subst(t[1], x, s), subst(t[2], x, s))\n    if t[1] == x:\n        return t\n    return ('lam', t[1], subst(t[2], x, s))\n",
+   "solution": "def free(t):\n    if t[0] == 'var':\n        return {t[1]}\n    if t[0] == 'lam':\n        return free(t[2]) - {t[1]}\n    return free(t[1]) | free(t[2])\n\ndef subst(t, x, s):\n    if t[0] == 'var':\n        return s if t[1] == x else t\n    if t[0] == 'app':\n        return ('app', subst(t[1], x, s), subst(t[2], x, s))\n    y, body = t[1], t[2]\n    if y == x or x not in free(body):\n        return t\n    if y in free(s):\n        z = y\n        while z in free(s) | free(body):\n            z += \"'\"\n        body, y = subst(body, y, ('var', z)), z\n    return ('lam', y, subst(body, x, s))\n\n",
+   "hint": {
+    "en": "Three λ cases: the binder equals `x` (return t unchanged), the binder is free in `s` (pick a fresh name by appending `'`, substitute it into the body, then continue), otherwise substitute into the body. Use the given `free`.",
+    "es": "Tres casos para λ: el ligador es igual a `x` (devuelve t sin cambios), el ligador es libre en `s` (elige un nombre nuevo agregando `'`, sustitúyelo en el cuerpo y continúa), y en otro caso sustituye dentro del cuerpo. Usa la función `free` que se incluye."
+   },
+   "tests": [
+    [
+     "subst(('lam', 'y', ('var', 'x')), 'x', ('var', 'y'))",
+     "('lam', \"y'\", ('var', 'y'))"
+    ],
+    [
+     "subst(('lam', 'x', ('var', 'x')), 'x', ('var', 'z'))",
+     "('lam', 'x', ('var', 'x'))"
+    ],
+    [
+     "subst(('app', ('var', 'x'), ('var', 'x')), 'x', ('var', 'a'))",
+     "('app', ('var', 'a'), ('var', 'a'))"
+    ],
+    [
+     "subst(('lam', 'y', ('app', ('var', 'x'), ('var', \"y'\"))), 'x', ('var', 'y'))",
+     "('lam', \"y''\", ('app', ('var', 'y'), ('var', \"y'\")))"
+    ],
+    [
+     "subst(('lam', 'z', ('app', ('var', 'x'), ('var', 'z'))), 'x', ('var', 'y'))",
+     "('lam', 'z', ('app', ('var', 'y'), ('var', 'z')))"
+    ]
+   ]
+  },
+  {
+   "id": "pl-lc-debruijn",
+   "title": {
+    "en": "Convert to de Bruijn indices",
+    "es": "Convertir a índices de de Bruijn"
+   },
+   "prompt": {
+    "en": "Write `to_db(t)` converting a tuple term to nameless form: `('lam', body)`, `('app', f, a)`, a bound variable becomes `('idx', n)` where n counts the λs between it and its binder (the nearest λ is 0), and a free variable stays `('var', name)`.",
+    "es": "Escribe `to_db(t)` que convierta un término de tuplas a la forma sin nombres: `('lam', body)`, `('app', f, a)`, una variable ligada pasa a `('idx', n)` donde n cuenta las λ entre ella y su ligador (la λ más cercana es 0), y una variable libre queda `('var', name)`."
+   },
+   "starter": "def to_db(t, scope=()):\n    if t[0] == 'var':\n        return ('idx', 0) if t[1] in scope else t   # TODO: the real distance\n    if t[0] == 'lam':\n        return ('lam', to_db(t[2], scope + (t[1],)))\n    return ('app', to_db(t[1], scope), to_db(t[2], scope))\n",
+   "solution": "def to_db(t, scope=()):\n    if t[0] == 'var':\n        return ('idx', scope.index(t[1])) if t[1] in scope else t\n    if t[0] == 'lam':\n        return ('lam', to_db(t[2], (t[1],) + scope))\n    return ('app', to_db(t[1], scope), to_db(t[2], scope))\n",
+   "hint": {
+    "en": "Keep a tuple of the binders in scope with the innermost FIRST, so `scope.index(name)` is the distance to the nearest binder with that name (this also handles shadowing).",
+    "es": "Mantén una tupla con los ligadores en alcance, con el más interno PRIMERO, así `scope.index(name)` es la distancia al ligador más cercano con ese nombre (eso también maneja el ocultamiento)."
+   },
+   "tests": [
+    [
+     "to_db(('lam', 'x', ('lam', 'y', ('var', 'x'))))",
+     "('lam', ('lam', ('idx', 1)))"
+    ],
+    [
+     "to_db(('lam', 'a', ('lam', 'b', ('var', 'a'))))",
+     "('lam', ('lam', ('idx', 1)))"
+    ],
+    [
+     "to_db(('lam', 'x', ('lam', 'x', ('var', 'x'))))",
+     "('lam', ('lam', ('idx', 0)))"
+    ],
+    [
+     "to_db(('lam', 'f', ('lam', 'x', ('app', ('var', 'f'), ('app', ('var', 'f'), ('var', 'x'))))))",
+     "('lam', ('lam', ('app', ('idx', 1), ('app', ('idx', 1), ('idx', 0)))))"
+    ],
+    [
+     "to_db(('lam', 'x', ('app', ('var', 'x'), ('var', 'z'))))",
+     "('lam', ('app', ('idx', 0), ('var', 'z')))"
+    ]
+   ]
+  },
+  {
+   "id": "pl-lc-step",
+   "title": {
+    "en": "One normal-order step",
+    "es": "Un paso en orden normal"
+   },
+   "prompt": {
+    "en": "Write `step(t)` that performs one normal-order (leftmost-outermost) beta step on a tuple term, or returns `None` if `t` is in normal form. For an application: if the function part is a λ, contract it with the provided `subst`; otherwise try to step the function part, then the argument. For a λ, step inside its body.",
+    "es": "Escribe `step(t)` que realice un paso beta en orden normal (el redex más a la izquierda y más externo) sobre un término de tuplas, o devuelva `None` si `t` está en forma normal. Para una aplicación: si la parte de función es una λ, contráela con la `subst` que se incluye; si no, intenta dar un paso en la parte de función y luego en el argumento. Para una λ, da el paso dentro de su cuerpo."
+   },
+   "starter": "def free(t):\n    if t[0] == 'var':\n        return {t[1]}\n    if t[0] == 'lam':\n        return free(t[2]) - {t[1]}\n    return free(t[1]) | free(t[2])\n\ndef subst(t, x, s):\n    if t[0] == 'var':\n        return s if t[1] == x else t\n    if t[0] == 'app':\n        return ('app', subst(t[1], x, s), subst(t[2], x, s))\n    y, body = t[1], t[2]\n    if y == x or x not in free(body):\n        return t\n    if y in free(s):\n        z = y\n        while z in free(s) | free(body):\n            z += \"'\"\n        body, y = subst(body, y, ('var', z)), z\n    return ('lam', y, subst(body, x, s))\n\ndef step(t):\n    # TODO: this reduces the argument first (applicative order)\n    if t[0] == 'app':\n        a = step(t[2])\n        if a is not None:\n            return ('app', t[1], a)\n        if t[1][0] == 'lam':\n            return subst(t[1][2], t[1][1], t[2])\n    return None\n",
+   "solution": "def free(t):\n    if t[0] == 'var':\n        return {t[1]}\n    if t[0] == 'lam':\n        return free(t[2]) - {t[1]}\n    return free(t[1]) | free(t[2])\n\ndef subst(t, x, s):\n    if t[0] == 'var':\n        return s if t[1] == x else t\n    if t[0] == 'app':\n        return ('app', subst(t[1], x, s), subst(t[2], x, s))\n    y, body = t[1], t[2]\n    if y == x or x not in free(body):\n        return t\n    if y in free(s):\n        z = y\n        while z in free(s) | free(body):\n            z += \"'\"\n        body, y = subst(body, y, ('var', z)), z\n    return ('lam', y, subst(body, x, s))\n\ndef step(t):\n    if t[0] == 'app':\n        if t[1][0] == 'lam':\n            return subst(t[1][2], t[1][1], t[2])\n        f = step(t[1])\n        if f is not None:\n            return ('app', f, t[2])\n        a = step(t[2])\n        return None if a is None else ('app', t[1], a)\n    if t[0] == 'lam':\n        b = step(t[2])\n        return None if b is None else ('lam', t[1], b)\n    return None\n",
+   "hint": {
+    "en": "Check for a redex at the top first; only if there is none, recurse into the function part, then the argument, and for a λ into its body. Return `None` when nothing can step.",
+    "es": "Revisa primero si hay un redex en la raíz; solo si no lo hay, entra recursivamente en la parte de función, luego en el argumento, y en una λ en su cuerpo. Devuelve `None` cuando nada puede dar un paso."
+   },
+   "tests": [
+    [
+     "step(('app', ('lam', 'x', ('var', 'y')), ('app', ('lam', 'z', ('app', ('var', 'z'), ('var', 'z'))), ('lam', 'z', ('app', ('var', 'z'), ('var', 'z'))))))",
+     "('var', 'y')"
+    ],
+    [
+     "step(('lam', 'x', ('app', ('lam', 'y', ('var', 'y')), ('var', 'x'))))",
+     "('lam', 'x', ('var', 'x'))"
+    ],
+    [
+     "step(('app', ('var', 'f'), ('app', ('lam', 'y', ('var', 'y')), ('var', 'a'))))",
+     "('app', ('var', 'f'), ('var', 'a'))"
+    ],
+    [
+     "step(('app', ('var', 'f'), ('var', 'a')))",
+     "None"
+    ],
+    [
+     "step(('app', ('app', ('lam', 'x', ('lam', 'y', ('var', 'x'))), ('var', 'a')), ('app', ('lam', 'z', ('var', 'z')), ('var', 'b'))))",
+     "('app', ('lam', 'y', ('var', 'a')), ('app', ('lam', 'z', ('var', 'z')), ('var', 'b')))"
+    ]
+   ]
+  },
+  {
+   "id": "pl-church-even",
+   "title": {
+    "en": "A Church-encoded IS_EVEN",
+    "es": "IS_EVEN codificado con Church"
+   },
+   "prompt": {
+    "en": "Using only the given Church booleans and numerals (no Python `if`, `%` or integers inside), define `IS_EVEN` so that `IS_EVEN(n)` returns `TRUE` for even Church numerals and `FALSE` for odd ones. Hint at the idea: a numeral applies a function n times.",
+    "es": "Usando solo los booleanos y numerales de Church que se incluyen (sin `if`, `%` ni enteros de Python adentro), define `IS_EVEN` para que `IS_EVEN(n)` devuelva `TRUE` para los numerales de Church pares y `FALSE` para los impares. Pista sobre la idea: un numeral aplica una función n veces."
+   },
+   "starter": "TRUE = lambda t: lambda f: t\nFALSE = lambda t: lambda f: f\nNOT = lambda b: b(FALSE)(TRUE)\nZERO = lambda f: lambda x: x\nSUCC = lambda n: lambda f: lambda x: f(n(f)(x))\nto_bool = lambda b: b(True)(False)\ndef num(k):\n    n = ZERO\n    for _ in range(k):\n        n = SUCC(n)\n    return n\n\nIS_EVEN = lambda n: TRUE   # TODO\n",
+   "solution": "TRUE = lambda t: lambda f: t\nFALSE = lambda t: lambda f: f\nNOT = lambda b: b(FALSE)(TRUE)\nZERO = lambda f: lambda x: x\nSUCC = lambda n: lambda f: lambda x: f(n(f)(x))\nto_bool = lambda b: b(True)(False)\ndef num(k):\n    n = ZERO\n    for _ in range(k):\n        n = SUCC(n)\n    return n\n\nIS_EVEN = lambda n: n(NOT)(TRUE)\n",
+   "hint": {
+    "en": "Start from `TRUE` (zero is even) and flip it once per step: apply `NOT` n times, which is exactly `n(NOT)(TRUE)`.",
+    "es": "Empieza en `TRUE` (cero es par) y dale la vuelta una vez por paso: aplica `NOT` n veces, que es exactamente `n(NOT)(TRUE)`."
+   },
+   "tests": [
+    [
+     "to_bool(IS_EVEN(num(0)))",
+     "True"
+    ],
+    [
+     "to_bool(IS_EVEN(num(1)))",
+     "False"
+    ],
+    [
+     "to_bool(IS_EVEN(num(6)))",
+     "True"
+    ],
+    [
+     "to_bool(IS_EVEN(num(7)))",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "pl-fix-memo",
+   "title": {
+    "en": "A memoising fixed point",
+    "es": "Un punto fijo con memoria"
+   },
+   "prompt": {
+    "en": "Recursive functions are written in open style: `FIB = lambda self: lambda n: n if n < 2 else self(n - 1) + self(n - 2)`. Write `fix_memo(F)` that returns a one-argument function `g` such that `g = F(g)` and each distinct argument is computed only once (cache results in a dict). The tests count how often the body runs.",
+    "es": "Las funciones recursivas se escriben en estilo abierto: `FIB = lambda self: lambda n: n if n < 2 else self(n - 1) + self(n - 2)`. Escribe `fix_memo(F)` que devuelva una función de un argumento `g` tal que `g = F(g)` y cada argumento distinto se calcule una sola vez (guarda los resultados en un diccionario). Las pruebas cuentan cuántas veces se ejecuta el cuerpo."
+   },
+   "starter": "def fix_memo(F):\n    def g(n):\n        return F(g)(n)       # correct fixed point, but no cache\n    return g\n",
+   "solution": "def fix_memo(F):\n    table = {}\n    def g(n):\n        if n not in table:\n            table[n] = F(g)(n)\n        return table[n]\n    return g\n",
+   "hint": {
+    "en": "Define an inner `g(n)` that looks `n` up in a dict and only on a miss computes `F(g)(n)` and stores it. Because F calls `g` for its recursive calls, every recursive call also goes through the cache.",
+    "es": "Define una `g(n)` interna que busque `n` en un diccionario y solo si no está calcule `F(g)(n)` y lo guarde. Como F llama a `g` para sus llamadas recursivas, cada llamada recursiva también pasa por la caché."
+   },
+   "tests": [
+    [
+     "(lambda c: (fix_memo(lambda self: lambda n: (c.append(n), n if n < 2 else self(n - 1) + self(n - 2))[1])(20), len(c)))([])",
+     "(6765, 21)"
+    ],
+    [
+     "(lambda c: (fix_memo(lambda self: lambda n: (c.append(n), 1 if n == 0 else n * self(n - 1))[1])(10), len(c)))([])",
+     "(3628800, 11)"
+    ],
+    [
+     "(lambda c: (fix_memo(lambda self: lambda n: (c.append(n), n if n < 2 else self(n - 1) + self(n - 2))[1])(15), len(c)))([])",
+     "(610, 16)"
+    ],
+    [
+     "fix_memo(lambda self: lambda n: 0 if n == 0 else 2 + self(n - 1))(30)",
+     "60"
+    ]
+   ]
+  }
+ ],
+ "pl-type-systems": [
+  {
+   "id": "pl-tc-stlc",
+   "title": {
+    "en": "A simply typed checker",
+    "es": "Un verificador simplemente tipado"
+   },
+   "prompt": {
+    "en": "Expressions: `('int', n)`, `('bool', b)`, `('var', x)`, `('add', a, b)`, `('if', c, a, b)`, `('lam', x, T, body)` and `('app', f, a)`. Types: `'int'`, `'bool'` and `('->', A, B)`. Write `typeof(e, ctx)` returning the type of `e` under the dict `ctx`, or `None` if it is ill typed (unbound variable, non-int operand, non-bool condition, branches that differ, applying a non-function, or an argument of the wrong type).",
+    "es": "Expresiones: `('int', n)`, `('bool', b)`, `('var', x)`, `('add', a, b)`, `('if', c, a, b)`, `('lam', x, T, body)` y `('app', f, a)`. Tipos: `'int'`, `'bool'` y `('->', A, B)`. Escribe `typeof(e, ctx)` que devuelva el tipo de `e` con el diccionario `ctx`, o `None` si está mal tipada (variable no ligada, operando que no es int, condición que no es bool, ramas distintas, aplicar algo que no es función o argumento de tipo equivocado)."
+   },
+   "starter": "def typeof(e, ctx):\n    k = e[0]\n    if k == 'int':\n        return 'int'\n    if k == 'bool':\n        return 'bool'\n    if k == 'var':\n        return ctx.get(e[1])\n    if k == 'add':\n        return 'int'                      # TODO: check the operands\n    if k == 'if':\n        return typeof(e[2], ctx)          # TODO: check condition and else\n    if k == 'lam':\n        body = typeof(e[3], {**ctx, e[1]: e[2]})\n        return None if body is None else ('->', e[2], body)\n    f = typeof(e[1], ctx)\n    return f[2] if isinstance(f, tuple) else None   # TODO: check the argument\n",
+   "solution": "def typeof(e, ctx):\n    k = e[0]\n    if k == 'int':\n        return 'int'\n    if k == 'bool':\n        return 'bool'\n    if k == 'var':\n        return ctx.get(e[1])\n    if k == 'add':\n        ok = typeof(e[1], ctx) == 'int' and typeof(e[2], ctx) == 'int'\n        return 'int' if ok else None\n    if k == 'if':\n        if typeof(e[1], ctx) != 'bool':\n            return None\n        a, b = typeof(e[2], ctx), typeof(e[3], ctx)\n        return a if a is not None and a == b else None\n    if k == 'lam':\n        body = typeof(e[3], {**ctx, e[1]: e[2]})\n        return None if body is None else ('->', e[2], body)\n    f, a = typeof(e[1], ctx), typeof(e[2], ctx)\n    if isinstance(f, tuple) and a is not None and f[1] == a:\n        return f[2]\n    return None\n",
+   "hint": {
+    "en": "Follow the rules: T-Add needs both operands `int`; T-If needs a `bool` condition and equal branch types; T-App needs a function type whose argument type equals the argument's type. Return `None` as soon as a premise fails.",
+    "es": "Sigue las reglas: T-Add necesita ambos operandos `int`; T-If necesita una condición `bool` y ramas del mismo tipo; T-App necesita un tipo función cuyo tipo de argumento sea igual al del argumento. Devuelve `None` apenas falle una premisa."
+   },
+   "tests": [
+    [
+     "typeof(('app', ('lam', 'x', 'int', ('add', ('var', 'x'), ('int', 1))), ('int', 41)), {})",
+     "'int'"
+    ],
+    [
+     "typeof(('lam', 'f', ('->', 'int', 'int'), ('lam', 'x', 'int', ('app', ('var', 'f'), ('app', ('var', 'f'), ('var', 'x'))))), {})",
+     "('->', ('->', 'int', 'int'), ('->', 'int', 'int'))"
+    ],
+    [
+     "typeof(('if', ('bool', True), ('int', 1), ('bool', False)), {})",
+     "None"
+    ],
+    [
+     "typeof(('add', ('int', 1), ('bool', True)), {})",
+     "None"
+    ],
+    [
+     "typeof(('app', ('lam', 'x', 'bool', ('var', 'x')), ('int', 5)), {})",
+     "None"
+    ],
+    [
+     "typeof(('if', ('var', 'c'), ('var', 'n'), ('int', 0)), {'c': 'bool', 'n': 'int'})",
+     "'int'"
+    ]
+   ]
+  },
+  {
+   "id": "pl-tc-resolve",
+   "title": {
+    "en": "Apply a substitution",
+    "es": "Aplicar una sustitución"
+   },
+   "prompt": {
+    "en": "Type variables are lowercase strings (`'a'`, `'t1'`), base types are capitalised strings (`'Int'`), and constructed types are tuples like `('->', a, b)` or `('List', a)`. A substitution is a dict from variables to types whose values may themselves mention bound variables. Write `resolve(t, s)` that returns `t` with every bound variable replaced, repeatedly, until no bound variable is left.",
+    "es": "Las variables de tipo son cadenas en minúscula (`'a'`, `'t1'`), los tipos base son cadenas con mayúscula inicial (`'Int'`) y los tipos construidos son tuplas como `('->', a, b)` o `('List', a)`. Una sustitución es un diccionario de variables a tipos cuyos valores pueden mencionar a su vez variables ligadas. Escribe `resolve(t, s)` que devuelva `t` con cada variable ligada reemplazada, de forma repetida, hasta que no quede ninguna variable ligada."
+   },
+   "starter": "def resolve(t, s):\n    # TODO: one level only, and tuples are not entered\n    if isinstance(t, str) and t in s:\n        return s[t]\n    return t\n",
+   "solution": "def resolve(t, s):\n    if isinstance(t, str):\n        return resolve(s[t], s) if t in s else t\n    return (t[0],) + tuple(resolve(x, s) for x in t[1:])\n",
+   "hint": {
+    "en": "Recurse in two places: a bound variable resolves to `resolve(s[t], s)` (its value may contain more bound variables), and a tuple keeps its constructor and resolves each argument.",
+    "es": "Haz recursión en dos lugares: una variable ligada se resuelve a `resolve(s[t], s)` (su valor puede contener más variables ligadas), y una tupla conserva su constructor y resuelve cada argumento."
+   },
+   "tests": [
+    [
+     "resolve('a', {'a': 'Int'})",
+     "'Int'"
+    ],
+    [
+     "resolve('a', {'a': 'b', 'b': 'Bool'})",
+     "'Bool'"
+    ],
+    [
+     "resolve(('->', 't1', 't2'), {'t1': ('List', 't3'), 't3': 'Int'})",
+     "('->', ('List', 'Int'), 't2')"
+    ],
+    [
+     "resolve(('List', ('->', 'a', 'a')), {'a': 'c'})",
+     "('List', ('->', 'c', 'c'))"
+    ],
+    [
+     "resolve('Int', {})",
+     "'Int'"
+    ]
+   ]
+  },
+  {
+   "id": "pl-tc-generalize",
+   "title": {
+    "en": "Generalise a type",
+    "es": "Generalizar un tipo"
+   },
+   "prompt": {
+    "en": "With the same type representation (lowercase strings are variables), write `generalize(t, env_vars)` returning the list of type variables of `t` that are NOT in the set `env_vars`, each once, in order of first appearance from left to right. These are the variables a Hindley-Milner `let` may quantify.",
+    "es": "Con la misma representación de tipos (las cadenas en minúscula son variables), escribe `generalize(t, env_vars)` que devuelva la lista de variables de tipo de `t` que NO están en el conjunto `env_vars`, cada una una sola vez, en orden de primera aparición de izquierda a derecha. Son las variables que un `let` de Hindley-Milner puede cuantificar."
+   },
+   "starter": "def generalize(t, env_vars):\n    # TODO: ignores the environment and repeats variables\n    if isinstance(t, str):\n        return [t] if t.islower() else []\n    out = []\n    for x in t[1:]:\n        out += generalize(x, env_vars)\n    return out\n",
+   "solution": "def generalize(t, env_vars):\n    out = []\n    def walk(t):\n        if isinstance(t, str):\n            if t.islower() and t not in env_vars and t not in out:\n                out.append(t)\n        else:\n            for x in t[1:]:\n                walk(x)\n    walk(t)\n    return out\n",
+   "hint": {
+    "en": "Walk the type left to right with a helper that appends a variable only if it is lowercase, not in `env_vars` and not already collected; for a tuple, skip the constructor name at index 0.",
+    "es": "Recorre el tipo de izquierda a derecha con una función auxiliar que agregue una variable solo si está en minúscula, no está en `env_vars` y no fue reunida antes; en una tupla, sáltate el nombre del constructor en el índice 0."
+   },
+   "tests": [
+    [
+     "generalize(('->', 'a', 'a'), set())",
+     "['a']"
+    ],
+    [
+     "generalize(('->', 'a', 'b'), {'b'})",
+     "['a']"
+    ],
+    [
+     "generalize(('->', ('->', 'b', 'c'), ('->', ('->', 'a', 'b'), ('->', 'a', 'c'))), set())",
+     "['b', 'c', 'a']"
+    ],
+    [
+     "generalize(('List', 'Int'), set())",
+     "[]"
+    ],
+    [
+     "generalize(('->', 't1', ('List', 't2')), {'t1', 't2'})",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "pl-subtype",
+   "title": {
+    "en": "Structural subtyping with variance",
+    "es": "Subtipado estructural con varianza"
+   },
+   "prompt": {
+    "en": "Types are `'int'`, `'float'` (with `int <: float`), records as dicts `{field: type}`, and function types `('->', arg, result)`. Write `is_subtype(a, b)`: equal types are subtypes; a record is a subtype of another if it has every field of the other with a subtype at that field (width and depth); functions are contravariant in the argument and covariant in the result. Anything else is False.",
+    "es": "Los tipos son `'int'`, `'float'` (con `int <: float`), registros como diccionarios `{campo: tipo}` y tipos función `('->', arg, result)`. Escribe `is_subtype(a, b)`: los tipos iguales son subtipos; un registro es subtipo de otro si tiene todos los campos del otro con un subtipo en cada uno (ancho y profundidad); las funciones son contravariantes en el argumento y covariantes en el resultado. Todo lo demás es False."
+   },
+   "starter": "def is_subtype(a, b):\n    if a == b or (a, b) == ('int', 'float'):\n        return True\n    if isinstance(a, dict) and isinstance(b, dict):\n        return all(k in a and is_subtype(a[k], b[k]) for k in b)\n    if isinstance(a, tuple) and isinstance(b, tuple):\n        return is_subtype(a[1], b[1]) and is_subtype(a[2], b[2])   # TODO: variance\n    return False\n",
+   "solution": "def is_subtype(a, b):\n    if a == b or (a, b) == ('int', 'float'):\n        return True\n    if isinstance(a, dict) and isinstance(b, dict):\n        return all(k in a and is_subtype(a[k], b[k]) for k in b)\n    if isinstance(a, tuple) and isinstance(b, tuple):\n        return is_subtype(b[1], a[1]) and is_subtype(a[2], b[2])\n    return False\n",
+   "hint": {
+    "en": "Only the function case needs care: swap the arguments for the parameter types (`is_subtype(b[1], a[1])`) and keep the order for the results.",
+    "es": "Solo el caso de las funciones requiere cuidado: invierte los argumentos para los tipos de parámetro (`is_subtype(b[1], a[1])`) y conserva el orden para los resultados."
+   },
+   "tests": [
+    [
+     "is_subtype({'x': 'int', 'y': 'int'}, {'x': 'int'})",
+     "True"
+    ],
+    [
+     "is_subtype({'x': 'int'}, {'x': 'float'})",
+     "True"
+    ],
+    [
+     "is_subtype(('->', 'float', 'int'), ('->', 'int', 'float'))",
+     "True"
+    ],
+    [
+     "is_subtype(('->', 'int', 'int'), ('->', 'float', 'int'))",
+     "False"
+    ],
+    [
+     "is_subtype(('->', {'x': 'int'}, 'int'), ('->', {'x': 'int', 'y': 'int'}, 'float'))",
+     "True"
+    ],
+    [
+     "is_subtype({'x': 'int'}, {'x': 'int', 'y': 'int'})",
+     "False"
+    ]
+   ]
+  },
+  {
+   "id": "pl-show-dict",
+   "title": {
+    "en": "Type classes by dictionary passing",
+    "es": "Clases de tipos pasando diccionarios"
+   },
+   "prompt": {
+    "en": "Write `show_for(t)` that returns a show FUNCTION for the type `t`, built from smaller ones as a type-class instance would be: `'int'` shows with `str`, `'bool'` as `True`/`False`, `('list', a)` as `[x, y]` (comma and space), and `('pair', a, b)` as `(x, y)`.",
+    "es": "Escribe `show_for(t)` que devuelva una FUNCIÓN de mostrado para el tipo `t`, construida a partir de otras más chicas como se construiría una instancia de clase de tipos: `'int'` se muestra con `str`, `'bool'` como `True`/`False`, `('list', a)` como `[x, y]` (coma y espacio) y `('pair', a, b)` como `(x, y)`."
+   },
+   "starter": "def show_for(t):\n    if t == 'int':\n        return str\n    return lambda v: '?'      # TODO: bool, list and pair instances\n",
+   "solution": "def show_for(t):\n    if t == 'int':\n        return str\n    if t == 'bool':\n        return lambda b: 'True' if b else 'False'\n    if t[0] == 'list':\n        elem = show_for(t[1])\n        return lambda xs: '[' + ', '.join(elem(x) for x in xs) + ']'\n    first, second = show_for(t[1]), show_for(t[2])\n    return lambda p: '(' + first(p[0]) + ', ' + second(p[1]) + ')'\n",
+   "hint": {
+    "en": "Resolve the instances for the parts first (recursively), then return a lambda that uses them. Build the element's show function once, outside the returned lambda.",
+    "es": "Resuelve primero las instancias de las partes (de forma recursiva) y luego devuelve una lambda que las use. Arma la función de mostrado del elemento una sola vez, fuera de la lambda que devuelves."
+   },
+   "tests": [
+    [
+     "show_for('int')(42)",
+     "'42'"
+    ],
+    [
+     "show_for(('list', 'bool'))([True, False])",
+     "'[True, False]'"
+    ],
+    [
+     "show_for(('list', ('pair', 'int', 'bool')))([(1, True), (2, False)])",
+     "'[(1, True), (2, False)]'"
+    ],
+    [
+     "show_for(('pair', ('list', 'int'), 'int'))(([], 3))",
+     "'([], 3)'"
+    ]
+   ]
+  },
+  {
+   "id": "pl-arith-step",
+   "title": {
+    "en": "Small-step evaluation that can get stuck",
+    "es": "Evaluación de paso pequeño que puede atascarse"
+   },
+   "prompt": {
+    "en": "Terms: `('true',)`, `('false',)`, `('zero',)`, `('succ', t)`, `('pred', t)`, `('iszero', t)` and `('if', c, a, b)`. Write `step(t)` returning the term after ONE step, or `None` if `t` is a value or stuck. Rules: `if true/false` picks a branch, otherwise step the condition; `pred 0 -> 0`, `pred (succ nv) -> nv`, `iszero 0 -> true`, `iszero (succ nv) -> false` (nv a numeric value), otherwise `succ`/`pred`/`iszero` step their argument. `is_num` is provided.",
+    "es": "Términos: `('true',)`, `('false',)`, `('zero',)`, `('succ', t)`, `('pred', t)`, `('iszero', t)` e `('if', c, a, b)`. Escribe `step(t)` que devuelva el término después de UN paso, o `None` si `t` es un valor o está atascado. Reglas: `if true/false` elige una rama y si no, da un paso en la condición; `pred 0 -> 0`, `pred (succ nv) -> nv`, `iszero 0 -> true`, `iszero (succ nv) -> false` (nv un valor numérico), y si no, `succ`/`pred`/`iszero` dan un paso en su argumento. Se incluye `is_num`."
+   },
+   "starter": "def is_num(t):\n    return t[0] == 'zero' or (t[0] == 'succ' and is_num(t[1]))\n\ndef step(t):\n    k = t[0]\n    if k == 'if':\n        if t[1] == ('true',):\n            return t[2]\n        if t[1] == ('false',):\n            return t[3]\n        return None                       # TODO: step the condition\n    if k == 'pred' and t[1] == ('zero',):\n        return ('zero',)\n    if k == 'iszero' and t[1] == ('zero',):\n        return ('true',)\n    return None                           # TODO: the other rules\n",
+   "solution": "def is_num(t):\n    return t[0] == 'zero' or (t[0] == 'succ' and is_num(t[1]))\n\ndef step(t):\n    k = t[0]\n    if k == 'if':\n        if t[1] == ('true',):\n            return t[2]\n        if t[1] == ('false',):\n            return t[3]\n        s = step(t[1])\n        return None if s is None else ('if', s, t[2], t[3])\n    if k in ('succ', 'pred', 'iszero'):\n        a = t[1]\n        if k == 'pred' and a == ('zero',):\n            return ('zero',)\n        if k == 'pred' and a[0] == 'succ' and is_num(a[1]):\n            return a[1]\n        if k == 'iszero' and a == ('zero',):\n            return ('true',)\n        if k == 'iszero' and a[0] == 'succ' and is_num(a[1]):\n            return ('false',)\n        s = step(a)\n        return None if s is None else (k, s)\n    return None\n",
+   "hint": {
+    "en": "Write the computation rules first, then the congruence rules: if no computation rule applies, try `step` on the sub-term and rebuild the same constructor around the result, returning `None` if the sub-term cannot step.",
+    "es": "Escribe primero las reglas de cómputo y después las de congruencia: si no se aplica ninguna regla de cómputo, intenta `step` sobre el subtérmino y reconstruye el mismo constructor alrededor del resultado, devolviendo `None` si el subtérmino no puede dar un paso."
+   },
+   "tests": [
+    [
+     "step(('if', ('iszero', ('zero',)), ('zero',), ('true',)))",
+     "('if', ('true',), ('zero',), ('true',))"
+    ],
+    [
+     "step(('pred', ('succ', ('succ', ('zero',)))))",
+     "('succ', ('zero',))"
+    ],
+    [
+     "step(('succ', ('pred', ('zero',))))",
+     "('succ', ('zero',))"
+    ],
+    [
+     "step(('iszero', ('succ', ('zero',))))",
+     "('false',)"
+    ],
+    [
+     "step(('succ', ('true',)))",
+     "None"
+    ],
+    [
+     "step(('succ', ('succ', ('zero',))))",
+     "None"
+    ]
+   ]
+  }
+ ],
+ "pl-semantics-control": [
+  {
+   "id": "pl-imp-step",
+   "title": {
+    "en": "Small-step IMP",
+    "es": "IMP de paso pequeño"
+   },
+   "prompt": {
+    "en": "Statements: `('skip',)`, `('assign', x, e)`, `('seq', s1, s2)`, `('if', b, s1, s2)` and `('while', b, s)`; `aeval(e, store)` is provided. Write `step(s, store)` returning the next `(statement, store)` pair: assignment becomes `skip` with an updated COPY of the store; `skip; s2` steps to `s2`; otherwise a sequence steps its first part; `if` picks a branch; `while b do s` unfolds to `if b then (s; while b do s) else skip`.",
+    "es": "Instrucciones: `('skip',)`, `('assign', x, e)`, `('seq', s1, s2)`, `('if', b, s1, s2)` y `('while', b, s)`; se incluye `aeval(e, store)`. Escribe `step(s, store)` que devuelva el siguiente par `(instrucción, memoria)`: la asignación se convierte en `skip` con una COPIA actualizada de la memoria; `skip; s2` da un paso a `s2`; si no, una secuencia da un paso en su primera parte; `if` elige una rama; `while b do s` se despliega como `if b then (s; while b do s) else skip`."
+   },
+   "starter": "OPS = {'+': lambda a, b: a + b, '-': lambda a, b: a - b, '*': lambda a, b: a * b,\n       '<': lambda a, b: a < b}\n\ndef aeval(e, store):\n    if e[0] == 'num':\n        return e[1]\n    if e[0] == 'var':\n        return store[e[1]]\n    return OPS[e[0]](aeval(e[1], store), aeval(e[2], store))\n\ndef step(s, store):\n    k = s[0]\n    if k == 'assign':\n        return ('skip',), {**store, s[1]: aeval(s[2], store)}\n    if k == 'seq':\n        if s[1] == ('skip',):\n            return s[2], store\n        s1, st = step(s[1], store)\n        return ('seq', s1, s[2]), st\n    if k == 'if':\n        return (s[2] if aeval(s[1], store) else s[3]), store\n    return ('skip',), store          # TODO: while must unfold one iteration\n",
+   "solution": "OPS = {'+': lambda a, b: a + b, '-': lambda a, b: a - b, '*': lambda a, b: a * b,\n       '<': lambda a, b: a < b}\n\ndef aeval(e, store):\n    if e[0] == 'num':\n        return e[1]\n    if e[0] == 'var':\n        return store[e[1]]\n    return OPS[e[0]](aeval(e[1], store), aeval(e[2], store))\n\ndef step(s, store):\n    k = s[0]\n    if k == 'assign':\n        return ('skip',), {**store, s[1]: aeval(s[2], store)}\n    if k == 'seq':\n        if s[1] == ('skip',):\n            return s[2], store\n        s1, st = step(s[1], store)\n        return ('seq', s1, s[2]), st\n    if k == 'if':\n        return (s[2] if aeval(s[1], store) else s[3]), store\n    if k == 'while':\n        return ('if', s[1], ('seq', s[2], s), ('skip',)), store\n    return None\n",
+   "hint": {
+    "en": "Only the `while` case is missing: return the `if` statement whose then-branch is the body followed by the same `while` statement, and whose else-branch is `skip`, with the store unchanged.",
+    "es": "Solo falta el caso `while`: devuelve la instrucción `if` cuya rama then es el cuerpo seguido de la misma instrucción `while`, y cuya rama else es `skip`, con la memoria sin cambios."
+   },
+   "tests": [
+    [
+     "step(('assign', 'x', ('num', 3)), {})",
+     "(('skip',), {'x': 3})"
+    ],
+    [
+     "step(('while', ('<', ('var', 'x'), ('num', 3)), ('assign', 'x', ('num', 9))), {'x': 0})",
+     "(('if', ('<', ('var', 'x'), ('num', 3)), ('seq', ('assign', 'x', ('num', 9)), ('while', ('<', ('var', 'x'), ('num', 3)), ('assign', 'x', ('num', 9)))), ('skip',)), {'x': 0})"
+    ],
+    [
+     "__import__('functools').reduce(lambda c, _: step(*c), range(7), (('while', ('<', ('var', 'x'), ('num', 2)), ('assign', 'x', ('+', ('var', 'x'), ('num', 1)))), {'x': 0}))",
+     "(('seq', ('skip',), ('while', ('<', ('var', 'x'), ('num', 2)), ('assign', 'x', ('+', ('var', 'x'), ('num', 1))))), {'x': 2})"
+    ],
+    [
+     "step(('seq', ('skip',), ('assign', 'y', ('num', 1))), {'y': 0})",
+     "(('assign', 'y', ('num', 1)), {'y': 0})"
+    ]
+   ]
+  },
+  {
+   "id": "pl-cps-escape",
+   "title": {
+    "en": "Escape with a continuation",
+    "es": "Escapar con una continuación"
+   },
+   "prompt": {
+    "en": "Write `product_cps(xs, k, abort)` in continuation-passing style. Normally it must return `k(product of xs)` (the empty product is 1). But as soon as it meets a 0 it must return `abort(0)` without ever calling `k`, abandoning all pending multiplications.",
+    "es": "Escribe `product_cps(xs, k, abort)` en estilo de paso de continuaciones. Normalmente debe devolver `k(producto de xs)` (el producto vacío es 1). Pero apenas encuentre un 0 debe devolver `abort(0)` sin llamar nunca a `k`, abandonando todas las multiplicaciones pendientes."
+   },
+   "starter": "def product_cps(xs, k, abort):\n    result = 1\n    for x in xs:\n        result *= x\n    return k(result)              # TODO: escape on 0 through abort\n",
+   "solution": "def product_cps(xs, k, abort):\n    if not xs:\n        return k(1)\n    if xs[0] == 0:\n        return abort(0)\n    return product_cps(xs[1:], lambda r: k(xs[0] * r), abort)\n",
+   "hint": {
+    "en": "Recurse on the tail with a new continuation `lambda r: k(xs[0] * r)`; on an empty list call `k(1)`; on a 0 call `abort(0)` and ignore `k`.",
+    "es": "Haz recursión sobre la cola con una continuación nueva `lambda r: k(xs[0] * r)`; con una lista vacía llama a `k(1)`; con un 0 llama a `abort(0)` e ignora `k`."
+   },
+   "tests": [
+    [
+     "product_cps([1, 2, 3, 4], lambda v: ('done', v), lambda v: ('abort', v))",
+     "('done', 24)"
+    ],
+    [
+     "product_cps([5, 6, 0, 7], lambda v: ('done', v), lambda v: ('abort', v))",
+     "('abort', 0)"
+    ],
+    [
+     "product_cps([], lambda v: ('done', v), lambda v: ('abort', v))",
+     "('done', 1)"
+    ],
+    [
+     "(lambda log: (product_cps([2, 0, 3], lambda v: log.append('k') or v, lambda v: log.append('abort') or v), log))([])",
+     "(0, ['abort'])"
+    ]
+   ]
+  },
+  {
+   "id": "pl-linearize",
+   "title": {
+    "en": "Name every intermediate result",
+    "es": "Nombrar cada resultado intermedio"
+   },
+   "prompt": {
+    "en": "An expression is a number, a variable name, or `(op, a, b)`. Write `linearize(e)` returning `(instructions, result)`: evaluate left operand, then right operand, then the operation, and give each operation's result a fresh name `v1`, `v2`, ... in that order. Each instruction is `(name, op, a, b)` where `a` and `b` are numbers, variable names or earlier names. For a number or variable, there are no instructions and the result is the expression itself. This is the A-normal form a CPS compiler produces.",
+    "es": "Una expresión es un número, un nombre de variable o `(op, a, b)`. Escribe `linearize(e)` que devuelva `(instructions, result)`: evalúa el operando izquierdo, luego el derecho y luego la operación, y dale al resultado de cada operación un nombre nuevo `v1`, `v2`, ... en ese orden. Cada instrucción es `(name, op, a, b)`, donde `a` y `b` son números, nombres de variable o nombres anteriores. Para un número o una variable no hay instrucciones y el resultado es la propia expresión. Es la forma normal A que produce un compilador CPS."
+   },
+   "starter": "def linearize(e):\n    # TODO: nested operands must be linearized first\n    if not isinstance(e, tuple):\n        return [], e\n    return [('v1', e[0], e[1], e[2])], 'v1'\n",
+   "solution": "def linearize(e):\n    out = []\n    def go(e):\n        if not isinstance(e, tuple):\n            return e\n        a = go(e[1])\n        b = go(e[2])\n        name = 'v' + str(len(out) + 1)\n        out.append((name, e[0], a, b))\n        return name\n    result = go(e)\n    return out, result\n",
+   "hint": {
+    "en": "Use a helper that returns the \"atom\" for a sub-expression: numbers and names return themselves; for an operation, linearize the left then the right operand, append a new instruction named after the current length of the list, and return that name.",
+    "es": "Usa una función auxiliar que devuelva el \"átomo\" de una subexpresión: los números y nombres se devuelven a sí mismos; para una operación, linealiza primero el operando izquierdo y luego el derecho, agrega una instrucción nueva cuyo nombre depende del largo actual de la lista y devuelve ese nombre."
+   },
+   "tests": [
+    [
+     "linearize(('+', 1, 2))",
+     "([('v1', '+', 1, 2)], 'v1')"
+    ],
+    [
+     "linearize(('+', ('*', 2, 3), ('-', 'x', 1)))",
+     "([('v1', '*', 2, 3), ('v2', '-', 'x', 1), ('v3', '+', 'v1', 'v2')], 'v3')"
+    ],
+    [
+     "linearize(('-', ('+', 'a', 'b'), ('*', 'c', ('+', 'd', 1))))",
+     "([('v1', '+', 'a', 'b'), ('v2', '+', 'd', 1), ('v3', '*', 'c', 'v2'), ('v4', '-', 'v1', 'v3')], 'v4')"
+    ],
+    [
+     "linearize(7)",
+     "([], 7)"
+    ]
+   ]
+  },
+  {
+   "id": "pl-round-robin",
+   "title": {
+    "en": "A cooperative scheduler",
+    "es": "Un planificador cooperativo"
+   },
+   "prompt": {
+    "en": "Write `round_robin(tasks)`: `tasks` is a list of iterators (generators). Repeatedly take the first task, advance it with `next` and record the value it yields, then put it at the back of the queue; a task that is finished (`StopIteration`) is dropped. Return the list of all values in the order they were produced.",
+    "es": "Escribe `round_robin(tasks)`: `tasks` es una lista de iteradores (generadores). Toma una y otra vez la primera tarea, avánzala con `next` y registra el valor que produce, y luego ponla al final de la cola; una tarea que terminó (`StopIteration`) se descarta. Devuelve la lista de todos los valores en el orden en que se produjeron."
+   },
+   "starter": "def round_robin(tasks):\n    out = []\n    for t in tasks:          # TODO: this runs each task to completion\n        out.extend(t)\n    return out\n",
+   "solution": "def round_robin(tasks):\n    queue, out = list(tasks), []\n    while queue:\n        t = queue.pop(0)\n        try:\n            out.append(next(t))\n        except StopIteration:\n            continue\n        queue.append(t)\n    return out\n",
+   "hint": {
+    "en": "Use a list as a queue: `pop(0)` the next task, try `next(t)`; on success append the value and the task (at the back); on `StopIteration` just continue without re-adding it.",
+    "es": "Usa una lista como cola: `pop(0)` saca la siguiente tarea, intenta `next(t)`; si funciona agrega el valor y vuelve a poner la tarea (al final); ante `StopIteration` simplemente continúa sin volver a agregarla."
+   },
+   "tests": [
+    [
+     "round_robin([iter([1, 2, 3]), iter(['a', 'b'])])",
+     "[1, 'a', 2, 'b', 3]"
+    ],
+    [
+     "round_robin([iter('xy'), iter([]), iter('pqr')])",
+     "['x', 'p', 'y', 'q', 'r']"
+    ],
+    [
+     "round_robin([])",
+     "[]"
+    ],
+    [
+     "round_robin([(n * 10 for n in range(3)), iter([7])])",
+     "[0, 7, 10, 20]"
+    ]
+   ]
+  },
+  {
+   "id": "pl-escape-analysis",
+   "title": {
+    "en": "Which variables escape?",
+    "es": "¿Qué variables escapan?"
+   },
+   "prompt": {
+    "en": "A function body is a list of statements: `('local', v)` declares a variable, `('closure', c, [vars])` creates closure `c` capturing those variables, `('call', c)` calls `c` locally, `('return', c)`, `('store_global', c)` and `('call_with', f, c)` (passing `c` to unknown code) make `c` escape. Write `heap_vars(body)` returning the sorted list of local variables captured by at least one escaping closure (they must live on the heap).",
+    "es": "El cuerpo de una función es una lista de instrucciones: `('local', v)` declara una variable, `('closure', c, [vars])` crea el closure `c` que captura esas variables, `('call', c)` llama a `c` localmente, y `('return', c)`, `('store_global', c)` y `('call_with', f, c)` (pasar `c` a código desconocido) hacen que `c` escape. Escribe `heap_vars(body)` que devuelva la lista ordenada de variables locales capturadas por al menos un closure que escapa (deben vivir en el heap)."
+   },
+   "starter": "def heap_vars(body):\n    # TODO: every captured variable is sent to the heap, even if nothing escapes\n    out = set()\n    for stmt in body:\n        if stmt[0] == 'closure':\n            out |= set(stmt[2])\n    return sorted(out)\n",
+   "solution": "def heap_vars(body):\n    captures, escaping = {}, set()\n    for stmt in body:\n        if stmt[0] == 'closure':\n            captures[stmt[1]] = stmt[2]\n        elif stmt[0] in ('return', 'store_global'):\n            escaping.add(stmt[1])\n        elif stmt[0] == 'call_with':\n            escaping.add(stmt[2])\n    locals_ = {s[1] for s in body if s[0] == 'local'}\n    out = set()\n    for c in escaping:\n        out |= set(captures.get(c, [])) & locals_\n    return sorted(out)\n",
+   "hint": {
+    "en": "Make two passes: first collect what each closure captures and which closures escape (for `call_with` the closure is the third element), then take the union of the captures of escaping closures, restricted to declared locals.",
+    "es": "Haz dos pasadas: primero reúne qué captura cada closure y qué closures escapan (en `call_with` el closure es el tercer elemento), y luego toma la unión de lo capturado por los closures que escapan, restringida a las variables locales declaradas."
+   },
+   "tests": [
+    [
+     "heap_vars([('local', 'n'), ('closure', 'inc', ['n']), ('return', 'inc')])",
+     "['n']"
+    ],
+    [
+     "heap_vars([('local', 't'), ('closure', 'add', ['t']), ('call', 'add')])",
+     "[]"
+    ],
+    [
+     "heap_vars([('local', 'a'), ('local', 'b'), ('closure', 'f', ['a']), ('closure', 'g', ['b']), ('call', 'f'), ('call_with', 'map', 'g')])",
+     "['b']"
+    ],
+    [
+     "heap_vars([('local', 'x'), ('local', 'y'), ('closure', 'h', ['y', 'x', 'glob']), ('store_global', 'h')])",
+     "['x', 'y']"
+    ]
+   ]
+  },
+  {
+   "id": "pl-stm-commit",
+   "title": {
+    "en": "Validate and commit a transaction",
+    "es": "Validar y confirmar una transacción"
+   },
+   "prompt": {
+    "en": "The store maps each key to `[value, version]`. A transaction recorded `reads` (key -> version it saw) and wants to apply `writes` (key -> new value). Write `try_commit(store, reads, writes)`: if every read version still matches the store, apply all writes, increase each written key's version by 1 and return True; otherwise change nothing and return False (the transaction will retry).",
+    "es": "La memoria asocia cada clave con `[value, version]`. Una transacción registró `reads` (clave -> versión que vio) y quiere aplicar `writes` (clave -> valor nuevo). Escribe `try_commit(store, reads, writes)`: si todas las versiones leídas siguen coincidiendo con la memoria, aplica todas las escrituras, aumenta en 1 la versión de cada clave escrita y devuelve True; si no, no cambies nada y devuelve False (la transacción reintentará)."
+   },
+   "starter": "def try_commit(store, reads, writes):\n    # TODO: validate the read set first\n    for k, v in writes.items():\n        store[k] = [v, store[k][1] + 1]\n    return True\n",
+   "solution": "def try_commit(store, reads, writes):\n    if any(store[k][1] != v for k, v in reads.items()):\n        return False\n    for k, v in writes.items():\n        store[k] = [v, store[k][1] + 1]\n    return True\n",
+   "hint": {
+    "en": "Check `store[k][1] == version` for every entry of `reads` before touching anything; only if all match, perform the writes with bumped versions.",
+    "es": "Comprueba `store[k][1] == version` para cada entrada de `reads` antes de tocar nada; solo si todas coinciden, haz las escrituras con las versiones incrementadas."
+   },
+   "tests": [
+    [
+     "(lambda s: (try_commit(s, {'a': 0, 'b': 0}, {'a': 70, 'b': 80}), s))({'a': [100, 0], 'b': [50, 0]})",
+     "(True, {'a': [70, 1], 'b': [80, 1]})"
+    ],
+    [
+     "(lambda s: (try_commit(s, {'a': 0, 'b': 0}, {'a': 70, 'b': 80}), s))({'a': [100, 1], 'b': [50, 0]})",
+     "(False, {'a': [100, 1], 'b': [50, 0]})"
+    ],
+    [
+     "(lambda s: (try_commit(s, {'a': 3}, {'b': 1}), s))({'a': [5, 3], 'b': [0, 7]})",
+     "(True, {'a': [5, 3], 'b': [1, 8]})"
+    ],
+    [
+     "(lambda s: (try_commit(s, {}, {}), s))({'a': [1, 0]})",
+     "(True, {'a': [1, 0]})"
     ]
    ]
   }

@@ -11188,6 +11188,18 @@
      "title": "Lecture 1 | Programming Paradigms (Stanford)",
      "channel": "Stanford"
     },
+    "Syntax and Semantics": {
+     "id": "vP-mn62EF0o",
+     "type": "video",
+     "title": "Syntax Vs Semantics - Programming Languages",
+     "channel": "Udacity"
+    },
+    "Expressions and Statements": {
+     "id": "WVyCrI1cHi8",
+     "type": "video",
+     "title": "Expressions vs. Statements in JS / Intro to JavaScript ES6 programming, lesson 14",
+     "channel": "Codexpanse with Rakhim"
+    },
     "Evaluation Strategies": {
      "id": "5jwV3zxXc8E",
      "type": "video",
@@ -11319,6 +11331,166 @@
      "type": "video",
      "title": "Domain-Specific Languages with Martin Fowler",
      "channel": "OnSoftware"
+    }
+   }
+  },
+  "pl-interpreters": {
+   "series": {
+    "id": "aAlR3cezPJg",
+    "type": "video",
+    "title": "Lecture 7A: Metacircular Evaluator, Part 1",
+    "channel": "MIT OpenCourseWare"
+   },
+   "topics": {
+    "Environments and Frames": {
+     "id": "dO1aqPBJCPg",
+     "type": "video",
+     "title": "Lecture 5A: Assignment, State, and Side-effects",
+     "channel": "MIT OpenCourseWare"
+    },
+    "Closures and First-Class Functions": {
+     "id": "Y0V_92x5J-Q",
+     "type": "video",
+     "title": "Closures | OCaml Programming | Chapter 9 Video 27",
+     "channel": "Michael Ryan Clarkson"
+    },
+    "Implementing Lexical and Dynamic Scope": {
+     "id": "s9kiXx0cSb4",
+     "type": "video",
+     "title": "Lexical vs Dynamic Scope | OCaml Programming | Chapter 9 Video 28",
+     "channel": "Michael Ryan Clarkson"
+    },
+    "Recursion, letrec and Tail Calls": {
+     "id": "ejtvtyTxAjA",
+     "type": "video",
+     "title": "Plait Letrec 5 - recursion via boxes",
+     "channel": "Matthew Flatt"
+    },
+    "Special Forms, Desugaring and Macros": {
+     "id": "Or_yKiI3Ha4",
+     "type": "video",
+     "title": "\"Let's Build a Hygienic Macro Expander\" by Matthew Flatt",
+     "channel": "Strange Loop Conference"
+    }
+   }
+  },
+  "pl-lambda-calculus": {
+   "series": {
+    "id": "pkCLMl0e_0k",
+    "type": "video",
+    "title": "David Beazley - Lambda Calculus from the Ground Up - PyCon 2019",
+    "channel": "PyCon 2019"
+   },
+   "topics": {
+    "Lambda Terms and Free Variables": {
+     "id": "eis11j_iGMs",
+     "type": "video",
+     "title": "Lambda Calculus - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Alpha Conversion and Beta Reduction": {
+     "id": "VS_GK-9xUO4",
+     "type": "video",
+     "title": "Lambda (λ) calculus evaluation rules (δ, β, α, η conversion/reduction)",
+     "channel": "LigerLearn"
+    },
+    "Evaluation Strategies": {
+     "id": "kGii0sdcd28",
+     "type": "video",
+     "title": "[BYOPL:L19b] Lazy evaluation   Introduction to call-by-name",
+     "channel": "David Furcy"
+    },
+    "Church Encodings": {
+     "id": "VSnZzunIELs",
+     "type": "video",
+     "title": "Church Encoding: Programming in the Lambda Calculus",
+     "channel": "Kristopher Micinski"
+    },
+    "Fixed Points and the Y Combinator": {
+     "id": "9T8A89jgeTI",
+     "type": "video",
+     "title": "Essentials: Functional Programming's Y Combinator - Computerphile",
+     "channel": "Computerphile"
+    }
+   }
+  },
+  "pl-type-systems": {
+   "series": {
+    "id": "-TJGhGa04F8",
+    "type": "video",
+    "title": "Type inference as constraint solving: how GHC’s type inference engine actually works - SPJ",
+    "channel": "LambdAle"
+   },
+   "topics": {
+    "Typing Rules and Type Checkers": {
+     "id": "_whuqDIWiO0",
+     "type": "video",
+     "title": "Type Checking | OCaml Programming | Chapter 9 Video 31",
+     "channel": "Michael Ryan Clarkson"
+    },
+    "Constraint-Based Type Inference": {
+     "id": "trmq3wYcUxU",
+     "type": "video",
+     "title": "A Worked Example of Type Inference | OCaml Programming | Chapter 9 Video 45",
+     "channel": "Michael Ryan Clarkson"
+    },
+    "Let-Polymorphism and Hindley-Milner": {
+     "id": "me-Ll7mjNh8",
+     "type": "video",
+     "title": "Let Polymorphism | OCaml Programming | Chapter 9 Video 48",
+     "channel": "Michael Ryan Clarkson"
+    },
+    "Parametric, Ad-hoc and Subtype Polymorphism": {
+     "id": "bKueqOcMBt8",
+     "type": "video",
+     "title": "Parametric Polymorphism vs. Ad-hoc Polymorphism in Haskell",
+     "channel": "LigerLearn"
+    },
+    "Type Soundness": {
+     "id": "5n3v3Bohv38",
+     "type": "video",
+     "title": "Type Soundness",
+     "channel": "Shriram Krishnamurthi"
+    }
+   }
+  },
+  "pl-semantics-control": {
+   "series": {
+    "id": "2GfFlfToBCo",
+    "type": "video",
+    "title": "Tutorial Tuesday #1: Intro to continuations, call/cc, and CPS",
+    "channel": "William Byrd"
+   },
+   "topics": {
+    "Operational Semantics": {
+     "id": "wm55iQl1b9E",
+     "type": "video",
+     "title": "Small-step operational semantics (An introduction)",
+     "channel": "Ralf Laemmel"
+    },
+    "Continuations and CPS": {
+     "id": "0-h8bwNXaTc",
+     "type": "video",
+     "title": "11. Continuation-Passing Style | CMU Principles of Functional Programming M23",
+     "channel": "Brandon Wu"
+    },
+    "Exceptions, Generators and Coroutines": {
+     "id": "GSiZkP7cI80",
+     "type": "video",
+     "title": "\"What is a Coroutine Anyway?\" - John Reese (North Bay Python 2019)",
+     "channel": "North Bay Python"
+    },
+    "Memory Management Strategies": {
+     "id": "q4HoWwdZUHs",
+     "type": "video",
+     "title": "Garbage Collection Semantics - GopherCon SG 2019",
+     "channel": "Singapore Gophers"
+    },
+    "Concurrency Models Across Languages": {
+     "id": "lIQCQKPRNCI",
+     "type": "video",
+     "title": "Comparing the Actor model & CSP concurrency with Elixir & Clojure | Xiang Ji | ElixirConf EU 2022",
+     "channel": "Code Sync"
     }
    }
   },

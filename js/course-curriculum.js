@@ -1712,6 +1712,28 @@ window.COURSE_CURRICULUM = {
           "pl-types",
           "pl-features"
         ]
+      },
+      {
+        "id": "pl-implementation",
+        "title": {
+          "en": "Interpreters and the Lambda Calculus",
+          "es": "Intérpretes y cálculo lambda"
+        },
+        "modules": [
+          "pl-interpreters",
+          "pl-lambda-calculus"
+        ]
+      },
+      {
+        "id": "pl-semantics",
+        "title": {
+          "en": "Type Inference, Semantics and Control",
+          "es": "Inferencia de tipos, semántica y control"
+        },
+        "modules": [
+          "pl-type-systems",
+          "pl-semantics-control"
+        ]
       }
     ],
     "systems-programming": [
@@ -95573,12 +95595,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write \"the average length of the words longer than 3 letters\" in imperative, OO and functional style, and check that all three agree.",
           "Core: extend the expression parser in the syntax example with a postfix `!` (factorial) and make sure infix, prefix and postfix still build the same tree.",
           "Core: add `let` to the tiny Lisp, as `(let ((x 2) (y 3)) (* x y))`, by rewriting it into a `lambda` call in `expand`.",
+          "Core: add `and` and `or` to the tiny Lisp as macros in `expand` (rewriting them into `if`), and show with a side-effecting argument such as `(show 1)` that `(and 0 (show 1))` never evaluates the second operand.",
           "Stretch: write a lazy `primes()` generator with the sieve idea and use it to print the first 15 primes and the first prime above 1000."
         ],
         "es": [
           "Calentamiento: escribe «el largo promedio de las palabras con más de 3 letras» en estilo imperativo, OO y funcional, y comprueba que los tres coinciden.",
           "Básico: amplía el analizador de expresiones del ejemplo de sintaxis con un `!` posfijo (factorial) y asegúrate de que las notaciones infija, prefija y posfija sigan construyendo el mismo árbol.",
           "Básico: agrega `let` al Lisp diminuto, como `(let ((x 2) (y 3)) (* x y))`, reescribiéndolo en `expand` como una llamada a `lambda`.",
+          "Básico: agrega `and` y `or` al Lisp diminuto como macros en `expand` (reescribiéndolos como `if`), y muestra con un argumento con efecto secundario como `(show 1)` que `(and 0 (show 1))` nunca evalúa el segundo operando.",
           "Reto: escribe un generador perezoso `primes()` con la idea de la criba y úsalo para imprimir los primeros 15 primos y el primer primo mayor que 1000."
         ]
       },
@@ -95586,12 +95610,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Python, JavaScript and Java are all called multi-paradigm. What does that mean in practice, and which paradigm does each one push you towards by default?",
           "Why does `first(value(\"a\", 1), value(\"b\", 2))` evaluate both arguments in Python, while `x and y` may skip `y`? How would a lazy language differ?",
-          "What does it buy a language to represent programs as ordinary lists, as Lisp does?"
+          "What does it buy a language to represent programs as ordinary lists, as Lisp does?",
+          "`1 + 2 * 3`, `(+ 1 (* 2 3))` and `1 2 3 * +` are three different texts. Why do they mean the same thing, and what does that say about syntax versus semantics?"
         ],
         "es": [
           "Python, JavaScript y Java se consideran multiparadigma. ¿Qué significa eso en la práctica y hacia qué paradigma te empuja cada uno por defecto?",
           "¿Por qué `first(value(\"a\", 1), value(\"b\", 2))` evalúa ambos argumentos en Python, mientras que `x and y` puede saltarse `y`? ¿En qué se diferenciaría un lenguaje perezoso?",
-          "¿Qué gana un lenguaje al representar los programas como listas comunes, como hace Lisp?"
+          "¿Qué gana un lenguaje al representar los programas como listas comunes, como hace Lisp?",
+          "`1 + 2 * 3`, `(+ 1 (* 2 3))` y `1 2 3 * +` son tres textos distintos. ¿Por qué significan lo mismo, y qué dice eso sobre la sintaxis frente a la semántica?"
         ]
       },
       "definitions": [
@@ -95819,6 +95845,56 @@ window.COURSE_CURRICULUM = {
             "en": "`quote` is a special form that returns its argument as data instead of evaluating it. That is how a Lisp program gets hold of code as a value.",
             "es": "`quote` es una forma especial que devuelve su argumento como dato en lugar de evaluarlo. Así un programa en Lisp obtiene código como un valor."
           }
+        },
+        {
+          "question": {
+            "en": "In Python, in what order are the calls in `f(g(), h())` made?",
+            "es": "En Python, ¿en qué orden se hacen las llamadas de `f(g(), h())`?"
+          },
+          "options": {
+            "en": [
+              "`f`, then `g`, then `h`",
+              "`g`, then `h`, then `f`",
+              "`h`, then `g`, then `f`",
+              "It is unspecified and may change between runs"
+            ],
+            "es": [
+              "`f`, luego `g`, luego `h`",
+              "`g`, luego `h`, luego `f`",
+              "`h`, luego `g`, luego `f`",
+              "No está especificado y puede cambiar entre ejecuciones"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Python evaluates arguments left to right and only then calls the function (eager, applicative order). C and C++ leave the order of argument evaluation unspecified.",
+            "es": "Python evalúa los argumentos de izquierda a derecha y recién entonces llama a la función (evaluación ansiosa, en orden aplicativo). C y C++ dejan sin especificar el orden de evaluación de los argumentos."
+          }
+        },
+        {
+          "question": {
+            "en": "What does it mean that Lisp is homoiconic?",
+            "es": "¿Qué significa que Lisp sea homoicónico?"
+          },
+          "options": {
+            "en": [
+              "It has only one data type",
+              "Programs are written using the language's own data structures (lists), so code can be built and transformed as data",
+              "It compiles to the same machine code on every platform",
+              "Every function has exactly one argument"
+            ],
+            "es": [
+              "Tiene un solo tipo de datos",
+              "Los programas se escriben con las propias estructuras de datos del lenguaje (listas), así que el código se puede construir y transformar como datos",
+              "Compila al mismo código de máquina en todas las plataformas",
+              "Toda función tiene exactamente un argumento"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "That is why the tiny Lisp's `read` returns ordinary lists and why its macro `expand` is plain list manipulation. Lisp macros, Clojure and Julia's metaprogramming rely on it.",
+            "es": "Por eso el `read` del Lisp diminuto devuelve listas comunes y por eso su macro `expand` es simple manipulación de listas. Las macros de Lisp, Clojure y la metaprogramación de Julia se basan en esto."
+          }
         }
       ]
     },
@@ -95894,12 +95970,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write `flip(f)` that returns a function taking its two arguments in reverse order, and use it with `pow` and with `foldl`.",
           "Core: rewrite a recursive `length`, `reverse` and `max` for lists as folds, and check each against the built-in versions on 20 lists.",
           "Core: add a `Neg` variant and a `Pow` variant to the expression ADT in the main example, with simplification rules `-(-x) = x` and `x ** 1 = x`.",
+          "Core: write `pipe(*fs)` (left-to-right composition), express a three-step text clean-up as a pipeline of pure functions, then add logging around every step with a decorator without editing any step.",
           "Stretch: implement a persistent (immutable) binary search tree with `insert` returning a new tree, and show that the old version is unchanged and shares untouched subtrees."
         ],
         "es": [
           "Calentamiento: escribe `flip(f)` que devuelva una función que recibe sus dos argumentos en orden inverso, y úsala con `pow` y con `foldl`.",
           "Básico: reescribe como folds las versiones recursivas de `length`, `reverse` y `max` para listas, y compara cada una con las funciones integradas en 20 listas.",
           "Básico: agrega una variante `Neg` y una variante `Pow` al ADT de expresiones del ejemplo principal, con las reglas de simplificación `-(-x) = x` y `x ** 1 = x`.",
+          "Básico: escribe `pipe(*fs)` (composición de izquierda a derecha), expresa una limpieza de texto de tres pasos como una tubería de funciones puras y luego agrega registro alrededor de cada paso con un decorador sin modificar ningún paso.",
           "Reto: implementa un árbol binario de búsqueda persistente (inmutable) cuyo `insert` devuelva un árbol nuevo, y muestra que la versión anterior no cambia y comparte los subárboles que no se tocaron."
         ]
       },
@@ -95907,12 +95985,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why can the result of a pure function be cached safely, while caching an impure function can change what a program does?",
           "`sum_to_acc` is tail-recursive, yet `sum_to_acc(100000)` still raises `RecursionError` in Python. Why, and what would Scheme do?",
-          "What does it mean that an algebraic data type is a 'sum of products', and what does exhaustiveness checking protect you from?"
+          "What does it mean that an algebraic data type is a 'sum of products', and what does exhaustiveness checking protect you from?",
+          "Why is a pure function easier to test, cache and run in parallel than one that reads and updates a global counter?"
         ],
         "es": [
           "¿Por qué se puede guardar en caché con seguridad el resultado de una función pura, mientras que hacerlo con una función impura puede cambiar lo que hace un programa?",
           "`sum_to_acc` es recursiva de cola y aun así `sum_to_acc(100000)` lanza `RecursionError` en Python. ¿Por qué, y qué haría Scheme?",
-          "¿Qué significa que un tipo de datos algebraico sea una «suma de productos», y de qué te protege la comprobación de exhaustividad?"
+          "¿Qué significa que un tipo de datos algebraico sea una «suma de productos», y de qué te protege la comprobación de exhaustividad?",
+          "¿Por qué una función pura es más fácil de probar, guardar en caché y ejecutar en paralelo que una que lee y actualiza un contador global?"
         ]
       },
       "definitions": [
@@ -96140,6 +96220,56 @@ window.COURSE_CURRICULUM = {
             "en": "Rust's enums are closed, so the compiler checks exhaustiveness (error E0004). Python's `match` has no such check; add `case _: raise ...` to fail loudly.",
             "es": "Los enums de Rust son cerrados, así que el compilador comprueba la exhaustividad (error E0004). El `match` de Python no tiene esa comprobación; agrega `case _: raise ...` para que falle de forma visible."
           }
+        },
+        {
+          "question": {
+            "en": "What does `functools.reduce(lambda acc, d: acc * 10 + d, [1, 2, 3], 0)` return?",
+            "es": "¿Qué devuelve `functools.reduce(lambda acc, d: acc * 10 + d, [1, 2, 3], 0)`?"
+          },
+          "options": {
+            "en": [
+              "6",
+              "123",
+              "321",
+              "60"
+            ],
+            "es": [
+              "6",
+              "123",
+              "321",
+              "60"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`reduce` is a left fold: ((0 * 10 + 1) * 10 + 2) * 10 + 3 = 123. A right fold with the same function would combine from the other end.",
+            "es": "`reduce` es un fold por la izquierda: ((0 * 10 + 1) * 10 + 2) * 10 + 3 = 123. Un fold por la derecha con la misma función combinaría desde el otro extremo."
+          }
+        },
+        {
+          "question": {
+            "en": "Immutable (persistent) lists and trees return a new version on every update. Why is that not as slow as copying everything?",
+            "es": "Las listas y los árboles inmutables (persistentes) devuelven una versión nueva en cada actualización. ¿Por qué eso no es tan lento como copiarlo todo?"
+          },
+          "options": {
+            "en": [
+              "The language secretly mutates them",
+              "New versions share every unchanged part with the old one (structural sharing), so an update copies only the path to the change",
+              "They are stored on disk",
+              "Updates are delayed until the program ends"
+            ],
+            "es": [
+              "El lenguaje las modifica en secreto",
+              "Las versiones nuevas comparten con la vieja todas las partes que no cambiaron (compartición estructural), así que una actualización solo copia el camino hasta el cambio",
+              "Se guardan en disco",
+              "Las actualizaciones se postergan hasta que termina el programa"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Inserting into a persistent balanced tree copies O(log n) nodes. Clojure's vectors, Scala's immutable collections and Haskell's `Data.Map` work this way.",
+            "es": "Insertar en un árbol balanceado persistente copia O(log n) nodos. Los vectores de Clojure, las colecciones inmutables de Scala y `Data.Map` de Haskell funcionan así."
+          }
         }
       ]
     },
@@ -96215,12 +96345,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: for ten expressions such as `[] + {}`, `'2' * '3'` and `None + 1`, predict the result in Python and JavaScript, then check the Python ones.",
           "Core: add pairs to the type inferencer, with `(\"pair\", a, b)`, `(\"fst\", p)` and `(\"snd\", p)`, and infer `\\p -> fst p` as `(a, b) -> a`.",
           "Core: extend the subtype checker with a `Dict` constructor that is invariant in its key and value types, and justify the rule with a broken example.",
+          "Core: run mypy (or pyright) on a small file with a generic `Stack[T]`, a function taking `Sequence[float]` and one taking `list[float]`, pass them a `list[int]`, and explain each error the checker reports using variance.",
           "Stretch: add let-polymorphism to the inferencer (generalise the type of a `let`-bound value), so that `let id = \\x -> x in id id` type-checks."
         ],
         "es": [
           "Calentamiento: para diez expresiones como `[] + {}`, `'2' * '3'` y `None + 1`, predice el resultado en Python y en JavaScript, y luego comprueba las de Python.",
           "Básico: agrega pares al inferidor de tipos, con `(\"pair\", a, b)`, `(\"fst\", p)` y `(\"snd\", p)`, e infiere `\\p -> fst p` como `(a, b) -> a`.",
           "Básico: amplía el verificador de subtipos con un constructor `Dict` invariante en sus tipos de clave y de valor, y justifica la regla con un ejemplo que falle.",
+          "Básico: ejecuta mypy (o pyright) sobre un archivo pequeño con un `Stack[T]` genérico, una función que recibe `Sequence[float]` y otra que recibe `list[float]`, pásales una `list[int]` y explica con la varianza cada error que informe el verificador.",
           "Reto: agrega polimorfismo de let al inferidor (generaliza el tipo de un valor ligado con `let`), para que `let id = \\x -> x in id id` pase la verificación."
         ]
       },
@@ -96228,12 +96360,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "A Python function has a type error on a branch that your tests never reach. Why does it ship anyway, and how would Java or Rust have behaved?",
           "Explain in your own words how the inferencer concludes that `\\f -> \\x -> f (f x)` has type `(a -> a) -> a -> a`.",
-          "Why must a mutable list be invariant, while a read-only sequence can safely be covariant?"
+          "Why must a mutable list be invariant, while a read-only sequence can safely be covariant?",
+          "Why does Java's type erasure prevent `new T()` and `x instanceof List<String>`, while C# and Rust allow equivalent code?"
         ],
         "es": [
           "Una función de Python tiene un error de tipos en una rama que tus pruebas nunca alcanzan. ¿Por qué llega a producción de todos modos, y cómo se habrían comportado Java o Rust?",
           "Explica con tus palabras cómo concluye el inferidor que `\\f -> \\x -> f (f x)` tiene tipo `(a -> a) -> a -> a`.",
-          "¿Por qué una lista mutable debe ser invariante, mientras que una secuencia de solo lectura puede ser covariante sin peligro?"
+          "¿Por qué una lista mutable debe ser invariante, mientras que una secuencia de solo lectura puede ser covariante sin peligro?",
+          "¿Por qué el borrado de tipos de Java impide `new T()` y `x instanceof List<String>`, mientras que C# y Rust permiten código equivalente?"
         ]
       },
       "definitions": [
@@ -96468,6 +96602,56 @@ window.COURSE_CURRICULUM = {
             "en": "Functions are contravariant in the argument (accepting more is fine) and covariant in the result (returning something more specific is fine).",
             "es": "Las funciones son contravariantes en el argumento (aceptar más está bien) y covariantes en el resultado (devolver algo más específico está bien)."
           }
+        },
+        {
+          "question": {
+            "en": "In Python, `def f(x: int) -> int: return x * 2` is called as `f('ab')`. What happens at run time?",
+            "es": "En Python, `def f(x: int) -> int: return x * 2` se llama como `f('ab')`. ¿Qué pasa en tiempo de ejecución?"
+          },
+          "options": {
+            "en": [
+              "A TypeError, because the annotation says int",
+              "It returns 'abab': annotations are not checked at run time, only by tools such as mypy",
+              "It returns 0",
+              "Python converts 'ab' to an int first"
+            ],
+            "es": [
+              "Un TypeError, porque la anotación dice int",
+              "Devuelve 'abab': las anotaciones no se comprueban en tiempo de ejecución, solo con herramientas como mypy",
+              "Devuelve 0",
+              "Python convierte 'ab' a int primero"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Python's type hints are gradual and optional: the interpreter ignores them, and a separate static checker reports the mismatch before the program runs.",
+            "es": "Las anotaciones de tipos de Python son graduales y opcionales: el intérprete las ignora, y un verificador estático aparte informa la discrepancia antes de ejecutar el programa."
+          }
+        },
+        {
+          "question": {
+            "en": "How does Rust compile a generic `fn largest<T: PartialOrd>(xs: &[T]) -> &T` used with `i32` and `f64`?",
+            "es": "¿Cómo compila Rust una función genérica `fn largest<T: PartialOrd>(xs: &[T]) -> &T` usada con `i32` y `f64`?"
+          },
+          "options": {
+            "en": [
+              "With one copy that checks types at run time",
+              "By monomorphisation: it generates a specialised copy for `i32` and another for `f64`",
+              "By erasing T to a pointer type, like Java",
+              "It cannot: generics need a garbage collector"
+            ],
+            "es": [
+              "Con una sola copia que comprueba tipos en tiempo de ejecución",
+              "Por monomorfización: genera una copia especializada para `i32` y otra para `f64`",
+              "Borrando T a un tipo puntero, como Java",
+              "No puede: los genéricos necesitan un recolector de basura"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Monomorphisation gives fast, inlinable code at the cost of compile time and binary size; C++ templates work the same way.",
+            "es": "La monomorfización da código rápido y que se puede insertar en línea, a costa de tiempo de compilación y tamaño del binario; las plantillas de C++ funcionan igual."
+          }
         }
       ]
     },
@@ -96543,12 +96727,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: extend the manual heap so `report()` lists leaked blocks with the line that allocated them, as Valgrind does.",
           "Core: add two-phase borrows to the borrow checker: a `&mut` that has not been used yet may coexist with a shared borrow that ends before its first use.",
           "Core: add a `sibling(X, Y)` rule to the mini-Prolog that excludes `X = Y` with a built-in `neq` goal, and query all sibling pairs.",
+          "Core: add weak references to the reference-counting simulator (a weak edge does not increase the count), use one for the child-to-parent pointer of a tree, and confirm that dropping the root now frees every node.",
           "Stretch: extend the discount DSL with `or`, parentheses and `<=`, and write an error message that points to the column of the first bad token."
         ],
         "es": [
           "Calentamiento: amplía el montículo manual para que `report()` liste los bloques con fuga junto con la línea que los reservó, como hace Valgrind.",
           "Básico: agrega préstamos en dos fases al verificador: un `&mut` que todavía no se ha usado puede coexistir con un préstamo compartido que termina antes de su primer uso.",
           "Básico: agrega una regla `sibling(X, Y)` al mini-Prolog que excluya `X = Y` con un objetivo integrado `neq`, y consulta todos los pares de hermanos.",
+          "Básico: agrega referencias débiles al simulador de conteo de referencias (una arista débil no aumenta el conteo), usa una para el puntero de hijo a padre de un árbol y confirma que ahora, al soltar la raíz, se liberan todos los nodos.",
           "Reto: amplía el DSL de descuentos con `or`, paréntesis y `<=`, y escribe un mensaje de error que señale la columna del primer token incorrecto."
         ]
       },
@@ -96556,12 +96742,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Reference counting frees `x` immediately but never frees the `y` and `z` cycle, while mark and sweep frees all three. Why the difference?",
           "Why does the lost update happen in the unsynchronised deposit simulation, and why can the async event loop not lose updates in the same way?",
-          "How does the mini-Prolog find a second answer to `grandparent(tom, W)` after it has returned the first one?"
+          "How does the mini-Prolog find a second answer to `grandparent(tom, W)` after it has returned the first one?",
+          "Rust rejects a program that pushes to a vector while holding a reference to one of its elements. What bug would the same code have in C++, and how do the borrow rules catch it at compile time?"
         ],
         "es": [
           "El conteo de referencias libera `x` de inmediato, pero nunca libera el ciclo entre `y` y `z`, mientras que marcar y barrer libera los tres. ¿A qué se debe la diferencia?",
           "¿Por qué ocurre la actualización perdida en la simulación de depósitos sin sincronizar, y por qué el ciclo de eventos async no puede perder actualizaciones de la misma manera?",
-          "¿Cómo encuentra el mini-Prolog una segunda respuesta para `grandparent(tom, W)` después de devolver la primera?"
+          "¿Cómo encuentra el mini-Prolog una segunda respuesta para `grandparent(tom, W)` después de devolver la primera?",
+          "Rust rechaza un programa que agrega elementos a un vector mientras guarda una referencia a uno de ellos. ¿Qué error tendría el mismo código en C++, y cómo lo detectan las reglas de préstamo en tiempo de compilación?"
         ]
       },
       "definitions": [
@@ -96795,6 +96983,1659 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "The first argument binds X to a; the second then requires a = b, which fails. A variable has one value within a substitution.",
             "es": "El primer argumento liga X con a; el segundo exige entonces que a = b, lo cual falla. Una variable tiene un solo valor dentro de una sustitución."
+          }
+        },
+        {
+          "question": {
+            "en": "What problem do weak references solve in reference-counted languages such as Swift and Python?",
+            "es": "¿Qué problema resuelven las referencias débiles en lenguajes con conteo de referencias como Swift y Python?"
+          },
+          "options": {
+            "en": [
+              "They make objects immutable",
+              "They let one object point to another without keeping it alive, which breaks reference cycles (for example a child's pointer to its parent)",
+              "They speed up method calls",
+              "They move objects to the stack"
+            ],
+            "es": [
+              "Hacen inmutables los objetos",
+              "Permiten que un objeto apunte a otro sin mantenerlo vivo, lo que rompe los ciclos de referencias (por ejemplo, el puntero de un hijo a su padre)",
+              "Aceleran las llamadas a métodos",
+              "Mueven los objetos a la pila"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A weak reference does not increase the count, so a cycle closed by a weak edge can still reach zero. Swift's `weak` and `unowned`, Python's `weakref` and Rust's `Weak<T>` exist for this.",
+            "es": "Una referencia débil no aumenta el conteo, así que un ciclo cerrado por una arista débil todavía puede llegar a cero. Para eso existen `weak` y `unowned` de Swift, `weakref` de Python y `Weak<T>` de Rust."
+          }
+        },
+        {
+          "question": {
+            "en": "Which situation is a data race?",
+            "es": "¿Qué situación es una condición de carrera de datos (data race)?"
+          },
+          "options": {
+            "en": [
+              "Two threads read the same variable at the same time",
+              "Two threads access the same memory location concurrently, at least one access is a write, and nothing orders them",
+              "A thread waits for a lock held by another thread",
+              "Two processes write to different files"
+            ],
+            "es": [
+              "Dos hilos leen la misma variable al mismo tiempo",
+              "Dos hilos acceden a la misma posición de memoria de forma concurrente, al menos un acceso es una escritura y nada los ordena",
+              "Un hilo espera un candado que tiene otro hilo",
+              "Dos procesos escriben en archivos distintos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Concurrent reads are harmless; a write without synchronisation is what loses updates. In C, C++ and Rust's unsafe code a data race is undefined behaviour; safe Rust rules it out at compile time.",
+            "es": "Las lecturas concurrentes son inofensivas; una escritura sin sincronización es lo que pierde actualizaciones. En C, C++ y el código unsafe de Rust una condición de carrera de datos es comportamiento indefinido; el Rust seguro la descarta en tiempo de compilación."
+          }
+        }
+      ]
+    },
+    "pl-interpreters": {
+      "minutes": 125,
+      "prerequisites": [
+        "pl-features"
+      ],
+      "whyItMatters": {
+        "en": "An interpreter is the most precise explanation of a language you can write: every question about scope, closures, recursion or evaluation order has to be answered by a line of code. The earlier modules described these ideas from the outside; here you implement them, and the answers stop being rules to memorise. Why does a JavaScript callback still see a variable after the function that created it returned? Because the closure keeps a pointer to the frame. Why did early Lisps behave strangely with free variables? Because they looked names up in the caller's frame. Why does Scheme guarantee tail calls but Python does not? Because one evaluator loops where the other recurses. The same skills build configuration languages, template engines, query languages, rule engines and the scripting layer of games and editors.",
+        "es": "Un intérprete es la explicación más precisa que puedes escribir de un lenguaje: cada pregunta sobre alcance, closures, recursión u orden de evaluación tiene que responderse con una línea de código. Los módulos anteriores describieron estas ideas desde afuera; aquí las implementas, y las respuestas dejan de ser reglas para memorizar. ¿Por qué un callback de JavaScript sigue viendo una variable después de que retornó la función que lo creó? Porque el closure guarda un puntero al marco. ¿Por qué los primeros Lisp se comportaban raro con las variables libres? Porque buscaban los nombres en el marco de quien llamaba. ¿Por qué Scheme garantiza las llamadas de cola y Python no? Porque un evaluador hace un bucle donde el otro hace recursión. Estas mismas habilidades sirven para construir lenguajes de configuración, motores de plantillas, lenguajes de consulta, motores de reglas y la capa de scripting de juegos y editores."
+      },
+      "objectives": {
+        "en": [
+          "Represent environments as chains of frames and implement lookup, `define` and `set!` with the correct frame for each.",
+          "Represent closures as data (parameters, body, defining environment) and trace which frame each call creates and which frames stay alive.",
+          "Implement lexical and dynamic scope in one evaluator and predict where their answers differ, including the funarg problem.",
+          "Explain why `let` cannot define a recursive function, desugar `letrec`, and make tail calls run in constant stack space.",
+          "Decide which constructs must be special forms, desugar derived forms into a small core, and explain and fix variable capture in macros."
+        ],
+        "es": [
+          "Representar los entornos como cadenas de marcos e implementar la búsqueda, `define` y `set!` con el marco correcto para cada uno.",
+          "Representar los closures como datos (parámetros, cuerpo, entorno de definición) y rastrear qué marco crea cada llamada y qué marcos siguen vivos.",
+          "Implementar alcance léxico y dinámico en un mismo evaluador y predecir dónde difieren sus respuestas, incluido el problema funarg.",
+          "Explicar por qué `let` no puede definir una función recursiva, traducir `letrec` a formas básicas y hacer que las llamadas de cola corran con pila constante.",
+          "Decidir qué construcciones deben ser formas especiales, traducir las formas derivadas a un núcleo pequeño, y explicar y corregir la captura de variables en las macros."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Recursion over nested lists and dictionaries in Python",
+          "Closures, scope and the tiny Lisp from Paradigms and Evaluation",
+          "Reading and writing s-expressions such as `(+ 1 (* 2 3))`"
+        ],
+        "es": [
+          "Recursión sobre listas anidadas y diccionarios en Python",
+          "Closures, alcance y el Lisp diminuto de Paradigmas y evaluación",
+          "Leer y escribir expresiones S como `(+ 1 (* 2 3))`"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "An environment is a chain of frames. Lookup walks outwards from the innermost frame; `define` always binds in the current frame; `set!` changes the nearest existing binding and fails if there is none.",
+          "A closure is (parameters, body, defining environment). A call creates a new frame whose parent is the closure's environment, which is why closures remember variables and why frames can outlive the call that created them.",
+          "Lexical and dynamic scope differ in one line: the parent of a call's frame is the closure's environment (lexical) or the caller's environment (dynamic). Dynamic scope breaks returned closures and lets callers capture a callee's free variables by accident.",
+          "`let` evaluates its values outside the new frame, so a recursive lambda cannot see its own name; `letrec` creates the frame first and assigns into it. An evaluator that loops on tail positions runs tail calls in constant Python stack space.",
+          "`if`, `define`, `lambda`, `quote` and `set!` must be special forms because they control evaluation; `let`, `cond`, `and` and `or` are derived and can be rewritten into the core. Naive macros capture names, so real macro systems rename (hygiene)."
+        ],
+        "es": [
+          "Un entorno es una cadena de marcos. La búsqueda recorre hacia afuera desde el marco más interno; `define` siempre liga en el marco actual; `set!` cambia la ligadura existente más cercana y falla si no hay ninguna.",
+          "Un closure es (parámetros, cuerpo, entorno de definición). Una llamada crea un marco nuevo cuyo padre es el entorno del closure; por eso los closures recuerdan variables y por eso los marcos pueden sobrevivir a la llamada que los creó.",
+          "El alcance léxico y el dinámico difieren en una línea: el padre del marco de una llamada es el entorno del closure (léxico) o el entorno de quien llama (dinámico). El alcance dinámico rompe los closures que se devuelven y permite que quien llama capture por accidente las variables libres de la función llamada.",
+          "`let` evalúa sus valores fuera del marco nuevo, así que una lambda recursiva no puede ver su propio nombre; `letrec` crea primero el marco y luego asigna dentro de él. Un evaluador que hace un bucle en las posiciones de cola ejecuta las llamadas de cola con pila de Python constante.",
+          "`if`, `define`, `lambda`, `quote` y `set!` deben ser formas especiales porque controlan la evaluación; `let`, `cond`, `and` y `or` son derivadas y se pueden reescribir en el núcleo. Las macros ingenuas capturan nombres, por eso los sistemas de macros reales renombran (higiene)."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Copying the environment into a closure (a snapshot) instead of keeping a reference: later `set!` calls and recursive definitions then become invisible to the closure.",
+          "Making a call's frame a child of the caller's frame by accident: that silently implements dynamic scope, and returned closures fail with unbound variables.",
+          "Evaluating all arguments before checking for special forms: `if` then runs both branches, and a recursive function never stops.",
+          "Expanding macros by pasting user code next to a temporary name such as `tmp` without renaming it: a user variable with the same name is captured."
+        ],
+        "es": [
+          "Copiar el entorno dentro de un closure (una instantánea) en lugar de guardar una referencia: los `set!` posteriores y las definiciones recursivas se vuelven invisibles para el closure.",
+          "Hacer por accidente que el marco de una llamada sea hijo del marco de quien llama: eso implementa en silencio el alcance dinámico, y los closures que se devuelven fallan con variables no ligadas.",
+          "Evaluar todos los argumentos antes de revisar si es una forma especial: entonces `if` ejecuta ambas ramas y una función recursiva nunca termina.",
+          "Expandir macros pegando el código del usuario junto a un nombre temporal como `tmp` sin renombrarlo: una variable del usuario con el mismo nombre queda capturada."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: draw the environment diagram (frames, bindings, parent arrows, closures) after `(define c1 (make-counter))` and two calls `(c1)`, then check it against the frame printer.",
+          "Core: add `let*` and `when` to the main interpreter's `desugar` and test that `(let* ((a 1) (b (+ a 1))) (* a b))` gives 2.",
+          "Core: add proper error messages with the call stack to the main interpreter: when a lookup fails, print the chain of procedure names being applied.",
+          "Core: implement `define-syntax-rule`-style pattern macros in the main interpreter, then make them hygienic by renaming every binder the template introduces.",
+          "Stretch: separate analysis from execution (SICP 4.1.7): turn each expression once into a Python closure that only needs an environment, run those closures, and measure the speed-up on `(sum-to 20000 0)`."
+        ],
+        "es": [
+          "Calentamiento: dibuja el diagrama de entornos (marcos, ligaduras, flechas al padre, closures) después de `(define c1 (make-counter))` y dos llamadas `(c1)`, y compáralo con lo que imprime el programa de marcos.",
+          "Básico: agrega `let*` y `when` al `desugar` del intérprete principal y comprueba que `(let* ((a 1) (b (+ a 1))) (* a b))` da 2.",
+          "Básico: agrega al intérprete principal mensajes de error con la pila de llamadas: cuando una búsqueda falle, imprime la cadena de nombres de procedimientos que se estaban aplicando.",
+          "Básico: implementa macros de patrones al estilo `define-syntax-rule` en el intérprete principal y luego hazlas higiénicas renombrando cada nombre que introduce la plantilla.",
+          "Reto: separa el análisis de la ejecución (SICP 4.1.7): convierte cada expresión una sola vez en un closure de Python que solo necesita un entorno, ejecuta esos closures y mide la mejora en `(sum-to 20000 0)`."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "After `(define x 99)` inside a nested frame, the global `x` is still 1, but after `(set! y 21)` the outer `y` changed. Explain both results.",
+          "Two accounts made by `make-account` do not share a balance, yet both closures inside one account do. Which frames make that true?",
+          "In the scope comparison table, why does `with-x` return 1 under lexical scope and 2 under dynamic scope?",
+          "Why does `(let ((f (lambda (n) ... (f ...)))) (f 5))` fail with an unbound `f`, and how does the `letrec` desugaring fix it?"
+        ],
+        "es": [
+          "Después de `(define x 99)` dentro de un marco anidado, la `x` global sigue en 1, pero después de `(set! y 21)` la `y` exterior cambió. Explica ambos resultados.",
+          "Dos cuentas creadas con `make-account` no comparten saldo, pero los dos closures dentro de una misma cuenta sí. ¿Qué marcos hacen que eso sea cierto?",
+          "En la tabla de comparación de alcances, ¿por qué `with-x` devuelve 1 con alcance léxico y 2 con alcance dinámico?",
+          "¿Por qué `(let ((f (lambda (n) ... (f ...)))) (f 5))` falla con `f` no ligada, y cómo lo arregla la traducción de `letrec`?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Environments and Frames",
+            "es": "Entornos y marcos"
+          },
+          "definition": {
+            "en": "An environment maps names to values and is represented as a chain of frames. Each frame holds the bindings made in one scope (a call, a let) and points to its parent frame; lookup searches from the innermost frame outwards to the global frame, and a name found nowhere is unbound.",
+            "es": "Un entorno asocia nombres con valores y se representa como una cadena de marcos. Cada marco guarda las ligaduras hechas en un alcance (una llamada, un let) y apunta a su marco padre; la búsqueda va desde el marco más interno hacia afuera hasta el marco global, y un nombre que no está en ninguno está no ligado."
+          }
+        },
+        {
+          "term": {
+            "en": "Closures and First-Class Functions",
+            "es": "Closures y funciones de primera clase"
+          },
+          "definition": {
+            "en": "A first-class function can be passed, returned and stored like any value. An interpreter represents it as a closure: the parameter list, the body and a reference to the environment where the lambda was evaluated, so free variables in the body are resolved in that defining environment.",
+            "es": "Una función de primera clase se puede pasar, devolver y guardar como cualquier valor. Un intérprete la representa como un closure: la lista de parámetros, el cuerpo y una referencia al entorno donde se evaluó la lambda, de modo que las variables libres del cuerpo se resuelven en ese entorno de definición."
+          }
+        },
+        {
+          "term": {
+            "en": "Implementing Lexical and Dynamic Scope",
+            "es": "Implementar alcance léxico y dinámico"
+          },
+          "definition": {
+            "en": "Under lexical (static) scope, a call's new frame extends the closure's defining environment, so a free variable means the binding visible where the function was written. Under dynamic scope it extends the caller's environment, so the meaning depends on the call chain at run time. Emacs Lisp and shell variables are dynamic by default; Racket parameters and Python contextvars give opt-in dynamic binding.",
+            "es": "Con alcance léxico (estático), el marco nuevo de una llamada extiende el entorno de definición del closure, así que una variable libre significa la ligadura visible donde se escribió la función. Con alcance dinámico extiende el entorno de quien llama, así que el significado depende de la cadena de llamadas en tiempo de ejecución. Emacs Lisp y las variables del shell son dinámicas por defecto; los parámetros de Racket y los contextvars de Python ofrecen ligadura dinámica a pedido."
+          }
+        },
+        {
+          "term": {
+            "en": "Recursion, letrec and Tail Calls",
+            "es": "Recursión, letrec y llamadas de cola"
+          },
+          "definition": {
+            "en": "`letrec` binds names whose values may refer to themselves or to each other: it creates the frame first and evaluates the values inside it. A tail call is a call whose result is returned directly; an evaluator that replaces the current expression and environment instead of recursing runs tail calls, including mutual recursion, without growing the stack.",
+            "es": "`letrec` liga nombres cuyos valores pueden referirse a sí mismos o entre sí: crea primero el marco y evalúa los valores dentro de él. Una llamada de cola es una llamada cuyo resultado se devuelve directamente; un evaluador que reemplaza la expresión y el entorno actuales en lugar de hacer recursión ejecuta las llamadas de cola, incluida la recursión mutua, sin que crezca la pila."
+          }
+        },
+        {
+          "term": {
+            "en": "Special Forms, Desugaring and Macros",
+            "es": "Formas especiales, azúcar sintáctico y macros"
+          },
+          "definition": {
+            "en": "A special form is syntax the evaluator handles itself because its parts must not all be evaluated first (`if`, `lambda`, `quote`, `define`, `set!`). Derived forms such as `let`, `cond`, `and` and `or` are desugared into that core. A macro is a user-defined rewrite rule; it is hygienic when names it introduces cannot capture or be captured by the user's names.",
+            "es": "Una forma especial es sintaxis que el evaluador maneja por sí mismo porque no se deben evaluar primero todas sus partes (`if`, `lambda`, `quote`, `define`, `set!`). Las formas derivadas como `let`, `cond`, `and` y `or` se traducen a ese núcleo. Una macro es una regla de reescritura definida por el usuario; es higiénica cuando los nombres que introduce no pueden capturar ni ser capturados por los nombres del usuario."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Structure and Interpretation of Computer Programs, 4.1: The Metacircular Evaluator",
+            "es": "Structure and Interpretation of Computer Programs, 4.1: el evaluador metacircular (en inglés)"
+          },
+          "url": "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/full-text/book/book-Z-H-26.html"
+        },
+        {
+          "label": {
+            "en": "Peter Norvig: (How to Write a (Lisp) Interpreter (in Python))",
+            "es": "Peter Norvig: cómo escribir un intérprete de Lisp en Python (en inglés)"
+          },
+          "url": "https://norvig.com/lispy.html"
+        },
+        {
+          "label": {
+            "en": "Crafting Interpreters: Closures",
+            "es": "Crafting Interpreters: closures (en inglés)"
+          },
+          "url": "https://craftinginterpreters.com/closures.html"
+        },
+        {
+          "label": {
+            "en": "Racket Guide: pattern-based macros and hygiene",
+            "es": "Guía de Racket: macros basadas en patrones e higiene (en inglés)"
+          },
+          "url": "https://docs.racket-lang.org/guide/pattern-macros.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In an environment chain `F2 -> F1 -> global`, F1 binds `y` and the global frame binds `x` and `y`. What does `(set! y 5)` evaluated in F2 change?",
+            "es": "En una cadena de entornos `F2 -> F1 -> global`, F1 liga `y` y el marco global liga `x` e `y`. ¿Qué cambia `(set! y 5)` evaluado en F2?"
+          },
+          "options": {
+            "en": [
+              "It creates a new `y` in F2",
+              "It changes the `y` in F1, the nearest frame that has one",
+              "It changes the global `y`",
+              "It changes every `y` in the chain"
+            ],
+            "es": [
+              "Crea una nueva `y` en F2",
+              "Cambia la `y` de F1, el marco más cercano que la tiene",
+              "Cambia la `y` global",
+              "Cambia todas las `y` de la cadena"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`set!` walks outwards like lookup and modifies the first frame that already binds the name. Only `define` creates a binding in the current frame.",
+            "es": "`set!` recorre hacia afuera igual que la búsqueda y modifica el primer marco que ya liga el nombre. Solo `define` crea una ligadura en el marco actual."
+          }
+        },
+        {
+          "question": {
+            "en": "Which three things does an interpreter need to store in a closure value?",
+            "es": "¿Qué tres cosas necesita guardar un intérprete en un valor closure?"
+          },
+          "options": {
+            "en": [
+              "Parameters, body and the defining environment",
+              "Parameters, body and the caller's environment",
+              "The body, the return value and a stack pointer",
+              "The name of the function, its arity and its source line"
+            ],
+            "es": [
+              "Parámetros, cuerpo y el entorno de definición",
+              "Parámetros, cuerpo y el entorno de quien llama",
+              "El cuerpo, el valor de retorno y un puntero a la pila",
+              "El nombre de la función, su aridad y su línea en el código fuente"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The defining environment is what makes free variables lexically scoped. Anonymous lambdas have no name at all, and the caller's environment is only known at call time.",
+            "es": "El entorno de definición es lo que hace que las variables libres tengan alcance léxico. Las lambdas anónimas no tienen nombre, y el entorno de quien llama solo se conoce al momento de la llamada."
+          }
+        },
+        {
+          "question": {
+            "en": "An interpreter makes each call's frame a child of the CALLER's frame. What happens to `((make-adder 3) 10)` where `make-adder` returns `(lambda (y) (+ y n))`?",
+            "es": "Un intérprete hace que el marco de cada llamada sea hijo del marco de QUIEN LLAMA. ¿Qué pasa con `((make-adder 3) 10)` si `make-adder` devuelve `(lambda (y) (+ y n))`?"
+          },
+          "options": {
+            "en": [
+              "It returns 13 as usual",
+              "It fails: `n` is unbound, because the frame holding `n = 3` is not on the caller's chain",
+              "It returns 10, because `n` defaults to 0",
+              "It loops forever"
+            ],
+            "es": [
+              "Devuelve 13 como siempre",
+              "Falla: `n` no está ligada, porque el marco con `n = 3` no está en la cadena de quien llama",
+              "Devuelve 10, porque `n` vale 0 por defecto",
+              "Se queda en un bucle infinito"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "That interpreter implements dynamic scope. The returned closure is called from the global frame, which has no `n`; this is the upward funarg problem that lexical closures solve.",
+            "es": "Ese intérprete implementa alcance dinámico. El closure devuelto se llama desde el marco global, que no tiene `n`; es el problema funarg ascendente que resuelven los closures léxicos."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a recursive function defined with plain `let` fail, while the same one with `letrec` works?",
+            "es": "¿Por qué falla una función recursiva definida con un `let` simple, mientras que la misma con `letrec` funciona?"
+          },
+          "options": {
+            "en": [
+              "`let` evaluates the lambda before the frame binding its name exists, so the closure's environment lacks the name",
+              "`let` does not allow lambdas as values",
+              "`let` copies the closure, losing its body",
+              "`letrec` turns recursion into a loop"
+            ],
+            "es": [
+              "`let` evalúa la lambda antes de que exista el marco que liga su nombre, así que el entorno del closure no tiene ese nombre",
+              "`let` no admite lambdas como valores",
+              "`let` copia el closure y pierde su cuerpo",
+              "`letrec` convierte la recursión en un bucle"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`let` is `((lambda (f) body) value)`: the value is evaluated in the outer environment. `letrec` creates the frame, evaluates the lambda inside it and assigns, so the closure can see itself.",
+            "es": "`let` equivale a `((lambda (f) body) value)`: el valor se evalúa en el entorno exterior. `letrec` crea el marco, evalúa la lambda dentro de él y asigna, así que el closure puede verse a sí mismo."
+          }
+        },
+        {
+          "question": {
+            "en": "The main interpreter computes `(sum-to 20000 0)` without exceeding Python's recursion limit. What makes that possible?",
+            "es": "El intérprete principal calcula `(sum-to 20000 0)` sin superar el límite de recursión de Python. ¿Qué lo hace posible?"
+          },
+          "options": {
+            "en": [
+              "It raises the recursion limit to 100000",
+              "For a call in tail position it replaces the current expression and environment and continues its `while` loop instead of calling `evaluate` again",
+              "It memoises `sum-to`",
+              "It converts the program to bytecode first"
+            ],
+            "es": [
+              "Sube el límite de recursión a 100000",
+              "Para una llamada en posición de cola reemplaza la expresión y el entorno actuales y sigue con su bucle `while` en lugar de llamar otra vez a `evaluate`",
+              "Memoriza `sum-to`",
+              "Primero convierte el programa a bytecode"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Tail positions (the last body expression, both branches of `if`, the last form of `begin`) loop instead of recursing, so the Python stack stays flat. `(* n (fact ...))` is not a tail call and still grows the stack.",
+            "es": "Las posiciones de cola (la última expresión del cuerpo, ambas ramas de `if`, la última forma de `begin`) hacen un bucle en lugar de recursión, así que la pila de Python no crece. `(* n (fact ...))` no es una llamada de cola y sigue haciendo crecer la pila."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these cannot be an ordinary function in a strict (call-by-value) language and must be a special form?",
+            "es": "¿Cuál de estas no puede ser una función común en un lenguaje estricto (llamada por valor) y debe ser una forma especial?"
+          },
+          "options": {
+            "en": [
+              "`+`",
+              "`car`",
+              "`if`",
+              "`list`"
+            ],
+            "es": [
+              "`+`",
+              "`car`",
+              "`if`",
+              "`list`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A function's arguments are all evaluated before the call, so a function `if` would evaluate both branches. `+`, `car` and `list` need all their arguments anyway.",
+            "es": "Los argumentos de una función se evalúan todos antes de la llamada, así que un `if` función evaluaría ambas ramas. `+`, `car` y `list` necesitan todos sus argumentos de todos modos."
+          }
+        },
+        {
+          "question": {
+            "en": "`(or p q)` is desugared to `(let ((t p)) (if t t q))`. What goes wrong with `(or #f t)` when the user has a variable named `t` bound to 5?",
+            "es": "`(or p q)` se traduce a `(let ((t p)) (if t t q))`. ¿Qué sale mal con `(or #f t)` si el usuario tiene una variable `t` ligada a 5?"
+          },
+          "options": {
+            "en": [
+              "Nothing: it returns 5",
+              "It returns #f, because the user's `t` is captured by the expansion's own `t`",
+              "It is a syntax error",
+              "It evaluates `p` twice"
+            ],
+            "es": [
+              "Nada: devuelve 5",
+              "Devuelve #f, porque la `t` del usuario queda capturada por la `t` propia de la expansión",
+              "Es un error de sintaxis",
+              "Evalúa `p` dos veces"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The expansion is `(let ((t #f)) (if t t t))`: the last `t` was meant to be the user's but now refers to the inner binding, #f. Hygienic expanders rename introduced binders to avoid this.",
+            "es": "La expansión es `(let ((t #f)) (if t t t))`: la última `t` debía ser la del usuario, pero ahora se refiere a la ligadura interna, #f. Los expansores higiénicos renombran los nombres introducidos para evitarlo."
+          }
+        },
+        {
+          "question": {
+            "en": "Racket's `parameterize` and Python's `contextvars` are described as opt-in dynamic binding. What property do they keep that full dynamic scope loses?",
+            "es": "El `parameterize` de Racket y los `contextvars` de Python se describen como ligadura dinámica a pedido. ¿Qué propiedad conservan que el alcance dinámico completo pierde?"
+          },
+          "options": {
+            "en": [
+              "Ordinary variables stay lexically scoped; only explicitly declared parameters are looked up along the call chain",
+              "They make every variable global",
+              "They avoid creating frames",
+              "They are faster than lexical lookup"
+            ],
+            "es": [
+              "Las variables comunes siguen con alcance léxico; solo los parámetros declarados explícitamente se buscan a lo largo de la cadena de llamadas",
+              "Hacen globales todas las variables",
+              "Evitan crear marcos",
+              "Son más rápidos que la búsqueda léxica"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Only the parameter object is dynamic, and its binding is restored when the extent ends (the `finally` in the example). Every other name keeps its predictable lexical meaning.",
+            "es": "Solo el objeto parámetro es dinámico, y su ligadura se restaura cuando termina la extensión (el `finally` del ejemplo). Todos los demás nombres conservan su significado léxico predecible."
+          }
+        },
+        {
+          "question": {
+            "en": "When can the frame created by a call be discarded after the call returns?",
+            "es": "¿Cuándo se puede descartar el marco creado por una llamada después de que esta retorna?"
+          },
+          "options": {
+            "en": [
+              "Always, frames live on the stack",
+              "Only when no closure created during the call (and still reachable) refers to it",
+              "Never, frames are kept for debugging",
+              "Only if the function had no parameters"
+            ],
+            "es": [
+              "Siempre, los marcos viven en la pila",
+              "Solo cuando ningún closure creado durante la llamada (y todavía alcanzable) se refiere a él",
+              "Nunca, los marcos se guardan para depurar",
+              "Solo si la función no tenía parámetros"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A returned or stored closure keeps its defining frame alive, which is why languages with closures allocate captured frames (or captured variables) on the heap.",
+            "es": "Un closure devuelto o guardado mantiene vivo su marco de definición; por eso los lenguajes con closures reservan en el heap los marcos capturados (o las variables capturadas)."
+          }
+        }
+      ]
+    },
+    "pl-lambda-calculus": {
+      "minutes": 120,
+      "prerequisites": [
+        "pl-interpreters"
+      ],
+      "whyItMatters": {
+        "en": "Alonzo Church's lambda calculus (1936) has only variables, one-argument functions and application, yet it can express every computable function. That makes it the laboratory of programming-language research: a new feature such as types, effects or laziness is first defined as an extension of the lambda calculus, and proofs about it are done there. It is also practical. Python's `lambda`, JavaScript arrow functions, Java lambdas and C++ lambdas are named after it; compilers for Haskell, OCaml and Scala use lambda-calculus intermediate languages; and the questions it makes precise (what does substitution mean, which argument is evaluated when, how does recursion work without names) are exactly the bugs you meet in closures, macros, lazy streams and callbacks.",
+        "es": "El cálculo lambda de Alonzo Church (1936) solo tiene variables, funciones de un argumento y aplicación, y aun así puede expresar toda función computable. Eso lo convierte en el laboratorio de la investigación en lenguajes de programación: una característica nueva, como los tipos, los efectos o la evaluación perezosa, se define primero como una extensión del cálculo lambda, y las demostraciones sobre ella se hacen ahí. También es práctico. El `lambda` de Python, las funciones flecha de JavaScript y las lambdas de Java y C++ llevan su nombre; los compiladores de Haskell, OCaml y Scala usan lenguajes intermedios basados en el cálculo lambda; y las preguntas que precisa (qué significa sustituir, qué argumento se evalúa y cuándo, cómo funciona la recursión sin nombres) son justo los errores que encuentras en closures, macros, flujos perezosos y callbacks."
+      },
+      "objectives": {
+        "en": [
+          "Parse lambda terms with the standard conventions, find their free and bound variables and convert them to de Bruijn indices.",
+          "Perform capture-avoiding substitution and beta reduction by hand and in code, renaming bound variables when needed.",
+          "Compare normal-order, applicative-order, call-by-name, call-by-value and call-by-need reduction, including which terminate and how much work each does.",
+          "Encode booleans, natural numbers, arithmetic, pairs and lists as pure functions and decode the results.",
+          "Explain how the Y combinator achieves recursion, why it diverges under call-by-value, and use the Z combinator and open recursion in Python."
+        ],
+        "es": [
+          "Analizar términos lambda con las convenciones estándar, encontrar sus variables libres y ligadas y convertirlos a índices de de Bruijn.",
+          "Realizar a mano y en código la sustitución que evita capturas y la reducción beta, renombrando variables ligadas cuando haga falta.",
+          "Comparar la reducción en orden normal, en orden aplicativo, por nombre, por valor y por necesidad, incluyendo cuáles terminan y cuánto trabajo hace cada una.",
+          "Codificar booleanos, números naturales, aritmética, pares y listas como funciones puras y decodificar los resultados.",
+          "Explicar cómo el combinador Y logra la recursión, por qué diverge con llamada por valor, y usar el combinador Z y la recursión abierta en Python."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Closures, currying and higher-order functions (Functional Programming)",
+          "Environments, closures and evaluation order (Building an Interpreter)",
+          "Recursion over nested tuples in Python"
+        ],
+        "es": [
+          "Closures, currificación y funciones de orden superior (Programación funcional)",
+          "Entornos, closures y orden de evaluación (Construir un intérprete)",
+          "Recursión sobre tuplas anidadas en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A lambda term is a variable, an abstraction `λx. M` or an application `M N`. The body of a λ extends as far right as possible and application associates to the left; a variable is free if no enclosing λ binds it.",
+          "Beta reduction `(λx. M) N -> M[x := N]` is the only computation rule. Substitution must avoid capture: if a binder in M would capture a free variable of N, rename the binder first (alpha conversion). De Bruijn indices remove names, so alpha-equivalent terms become identical.",
+          "Normal order (leftmost-outermost) finds a normal form whenever one exists; applicative order and call-by-value may loop on an argument that is never used. Call-by-name may repeat work; call-by-need (lazy evaluation) evaluates each argument at most once. By Church-Rosser, all orders that terminate reach the same normal form.",
+          "Church encodings represent data by behaviour: a boolean chooses between two arguments, the numeral n applies a function n times, a pair waits for a selector, and a list is its own right fold. Predecessor is the awkward case, linear in n.",
+          "`Y = λg. (λx. g (x x)) (λx. g (x x))` satisfies `Y g = g (Y g)`, which gives recursion without names. Under call-by-value it diverges; the eta-expanded Z combinator delays the self-application and works in strict languages such as Python."
+        ],
+        "es": [
+          "Un término lambda es una variable, una abstracción `λx. M` o una aplicación `M N`. El cuerpo de una λ se extiende lo más a la derecha posible y la aplicación asocia a la izquierda; una variable es libre si ninguna λ que la rodea la liga.",
+          "La reducción beta `(λx. M) N -> M[x := N]` es la única regla de cómputo. La sustitución debe evitar capturas: si un ligador de M capturaría una variable libre de N, primero se renombra el ligador (conversión alfa). Los índices de de Bruijn eliminan los nombres, así que los términos alfa-equivalentes quedan idénticos.",
+          "El orden normal (el más a la izquierda y más externo) encuentra una forma normal siempre que exista; el orden aplicativo y la llamada por valor pueden quedar en un bucle con un argumento que nunca se usa. La llamada por nombre puede repetir trabajo; la llamada por necesidad (evaluación perezosa) evalúa cada argumento como mucho una vez. Por Church-Rosser, todos los órdenes que terminan llegan a la misma forma normal.",
+          "Las codificaciones de Church representan los datos por su comportamiento: un booleano elige entre dos argumentos, el numeral n aplica una función n veces, un par espera un selector y una lista es su propio fold por la derecha. El predecesor es el caso incómodo, lineal en n.",
+          "`Y = λg. (λx. g (x x)) (λx. g (x x))` cumple `Y g = g (Y g)`, lo que da recursión sin nombres. Con llamada por valor diverge; el combinador Z, con expansión eta, retrasa la autoaplicación y funciona en lenguajes estrictos como Python."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Substituting naively under a binder: `(λy. x)[x := y]` must become `λy'. y`, not `λy. y`, which is a different function.",
+          "Reading `λx. x y` as `(λx. x) y`: the body extends to the right, so it is `λx. (x y)`.",
+          "Calling Y in Python, JavaScript or any strict language and getting infinite recursion: use Z (eta-expand the self-application) or real named recursion.",
+          "Assuming call-by-name is always cheaper because it skips unused arguments: an argument used three times is evaluated three times, unless it is memoised (call-by-need)."
+        ],
+        "es": [
+          "Sustituir ingenuamente bajo un ligador: `(λy. x)[x := y]` debe quedar `λy'. y`, no `λy. y`, que es otra función.",
+          "Leer `λx. x y` como `(λx. x) y`: el cuerpo se extiende a la derecha, así que es `λx. (x y)`.",
+          "Llamar a Y en Python, JavaScript o cualquier lenguaje estricto y obtener una recursión infinita: usa Z (con expansión eta de la autoaplicación) o recursión con nombre de verdad.",
+          "Suponer que la llamada por nombre siempre es más barata porque se salta los argumentos que no usa: un argumento usado tres veces se evalúa tres veces, salvo que se memorice (llamada por necesidad)."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: reduce `(λx. λy. y x) a (λz. z)` to normal form by hand, writing each redex, then check with the beta-reduction tracer.",
+          "Core: add `EXP`, `SUB`, `LEQ` and a Church-encoded `MAX` to the workbench (as terms, not Python lambdas) and decode `MAX 2 3`.",
+          "Core: implement call-by-need on lambda terms by representing arguments as shared, updatable thunks, and count beta steps for `(λx. x x x) ((λy. y) (λz. z))` under name and need.",
+          "Core: write a de Bruijn based reducer (shifting and substitution on indices) and check that it gives the same normal forms as the named reducer for the Church arithmetic tests.",
+          "Stretch: encode `FIB` with the Y combinator and Church numerals in the workbench, find the number of normal-order steps for `FIB 5`, and explain why it grows so fast."
+        ],
+        "es": [
+          "Calentamiento: reduce a mano `(λx. λy. y x) a (λz. z)` hasta su forma normal, escribiendo cada redex, y compruébalo con el trazador de reducción beta.",
+          "Básico: agrega `EXP`, `SUB`, `LEQ` y un `MAX` codificado con Church al banco de trabajo (como términos, no lambdas de Python) y decodifica `MAX 2 3`.",
+          "Básico: implementa la llamada por necesidad sobre términos lambda representando los argumentos como thunks compartidos y actualizables, y cuenta los pasos beta de `(λx. x x x) ((λy. y) (λz. z))` con nombre y con necesidad.",
+          "Básico: escribe un reductor basado en de Bruijn (desplazamiento y sustitución sobre índices) y comprueba que da las mismas formas normales que el reductor con nombres en las pruebas de aritmética de Church.",
+          "Reto: codifica `FIB` con el combinador Y y numerales de Church en el banco de trabajo, averigua cuántos pasos en orden normal necesita `FIB 5` y explica por qué crece tan rápido."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is `λx. λy. x` alpha-equivalent to `λa. λb. a` but not to `λx. λy. y`, and how do de Bruijn indices show it at a glance?",
+          "In `(λy. λy'. x y y')[x := y]` the result renames both binders. Explain why renaming only the outer one is not enough.",
+          "`(λx. y) Ω` reaches `y` in one step under normal order but never under call-by-value. Which redex does each strategy pick first?",
+          "Why does `Y F` loop forever in Python while `Z(F)` computes a factorial?"
+        ],
+        "es": [
+          "¿Por qué `λx. λy. x` es alfa-equivalente a `λa. λb. a` pero no a `λx. λy. y`, y cómo lo muestran de un vistazo los índices de de Bruijn?",
+          "En `(λy. λy'. x y y')[x := y]` el resultado renombra ambos ligadores. Explica por qué no basta con renombrar solo el externo.",
+          "`(λx. y) Ω` llega a `y` en un paso con orden normal, pero nunca con llamada por valor. ¿Qué redex elige primero cada estrategia?",
+          "¿Por qué `Y F` queda en un bucle infinito en Python, mientras que `Z(F)` calcula un factorial?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Lambda Terms and Free Variables",
+            "es": "Términos lambda y variables libres"
+          },
+          "definition": {
+            "en": "Lambda terms are built from variables `x`, abstractions `λx. M` (a function with parameter x and body M) and applications `M N`. An occurrence of x is bound if it is inside some `λx.` and free otherwise; a term with no free variables is closed (a combinator). De Bruijn indices replace each bound variable with the number of binders between it and its own.",
+            "es": "Los términos lambda se construyen con variables `x`, abstracciones `λx. M` (una función con parámetro x y cuerpo M) y aplicaciones `M N`. Una aparición de x está ligada si está dentro de algún `λx.`, y libre en caso contrario; un término sin variables libres es cerrado (un combinador). Los índices de de Bruijn reemplazan cada variable ligada por la cantidad de ligadores que hay entre ella y el suyo."
+          }
+        },
+        {
+          "term": {
+            "en": "Alpha Conversion and Beta Reduction",
+            "es": "Conversión alfa y reducción beta"
+          },
+          "definition": {
+            "en": "Alpha conversion renames a bound variable consistently, which never changes meaning. Beta reduction replaces a redex `(λx. M) N` with `M[x := N]`, the body with N substituted for the free occurrences of x. Substitution is capture-avoiding: binders in M that would capture free variables of N are alpha-renamed first. Eta conversion relates `λx. f x` and `f` when x is not free in f.",
+            "es": "La conversión alfa renombra una variable ligada de manera consistente, lo que nunca cambia el significado. La reducción beta reemplaza un redex `(λx. M) N` por `M[x := N]`, el cuerpo con N en lugar de las apariciones libres de x. La sustitución evita capturas: los ligadores de M que capturarían variables libres de N se renombran antes con conversión alfa. La conversión eta relaciona `λx. f x` y `f` cuando x no es libre en f."
+          }
+        },
+        {
+          "term": {
+            "en": "Evaluation Strategies",
+            "es": "Estrategias de evaluación"
+          },
+          "definition": {
+            "en": "An evaluation strategy chooses which redex to reduce next. Normal order picks the leftmost-outermost redex and finds a normal form if one exists; applicative order reduces arguments first. Call-by-value and call-by-name are their weak versions used by real languages (no reduction under λ); call-by-need is call-by-name with each argument evaluated at most once and shared, as in Haskell.",
+            "es": "Una estrategia de evaluación elige qué redex reducir a continuación. El orden normal toma el redex más a la izquierda y más externo, y encuentra una forma normal si existe; el orden aplicativo reduce primero los argumentos. La llamada por valor y la llamada por nombre son sus versiones débiles que usan los lenguajes reales (sin reducir dentro de λ); la llamada por necesidad es llamada por nombre con cada argumento evaluado como mucho una vez y compartido, como en Haskell."
+          }
+        },
+        {
+          "term": {
+            "en": "Church Encodings",
+            "es": "Codificaciones de Church"
+          },
+          "definition": {
+            "en": "Church encodings represent data as functions: `TRUE = λt f. t`, `FALSE = λt f. f`; the numeral n is `λf x. f (f ... (f x))` with n applications; `PLUS`, `MULT` and `POW` combine iterations; a pair is `λs. s a b`; and a list is its own right fold. They show that functions alone are enough to compute.",
+            "es": "Las codificaciones de Church representan los datos como funciones: `TRUE = λt f. t`, `FALSE = λt f. f`; el numeral n es `λf x. f (f ... (f x))` con n aplicaciones; `PLUS`, `MULT` y `POW` combinan iteraciones; un par es `λs. s a b`; y una lista es su propio fold por la derecha. Muestran que las funciones bastan para computar."
+          }
+        },
+        {
+          "term": {
+            "en": "Fixed Points and the Y Combinator",
+            "es": "Puntos fijos y el combinador Y"
+          },
+          "definition": {
+            "en": "A fixed point of F is a value v with `F v = v`. A fixed-point combinator such as `Y = λg. (λx. g (x x)) (λx. g (x x))` returns one for any F, so a recursive function is the fixed point of a non-recursive functional that takes \"itself\" as a parameter. The Z combinator `λf. (λx. f (λv. x x v)) (λx. f (λv. x x v))` is the version that terminates under call-by-value.",
+            "es": "Un punto fijo de F es un valor v con `F v = v`. Un combinador de punto fijo como `Y = λg. (λx. g (x x)) (λx. g (x x))` devuelve uno para cualquier F, así que una función recursiva es el punto fijo de un funcional no recursivo que recibe \"a sí mismo\" como parámetro. El combinador Z `λf. (λx. f (λv. x x v)) (λx. f (λv. x x v))` es la versión que termina con llamada por valor."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Stanford Encyclopedia of Philosophy: The Lambda Calculus",
+            "es": "Stanford Encyclopedia of Philosophy: el cálculo lambda (en inglés)"
+          },
+          "url": "https://plato.stanford.edu/entries/lambda-calculus/"
+        },
+        {
+          "label": {
+            "en": "Raúl Rojas: A Tutorial Introduction to the Lambda Calculus (arXiv)",
+            "es": "Raúl Rojas: introducción tutorial al cálculo lambda (arXiv) (en inglés)"
+          },
+          "url": "https://arxiv.org/abs/1503.09060"
+        },
+        {
+          "label": {
+            "en": "OCaml Programming (Cornell CS 3110): Substitution and the lambda calculus",
+            "es": "OCaml Programming (Cornell CS 3110): sustitución y cálculo lambda (en inglés)"
+          },
+          "url": "https://cs3110.github.io/textbook/chapters/interp/substitution.html"
+        },
+        {
+          "label": {
+            "en": "Wikipedia: Fixed-point combinator (Y, Z and friends)",
+            "es": "Wikipedia: combinador de punto fijo (Y, Z y otros) (en inglés)"
+          },
+          "url": "https://en.wikipedia.org/wiki/Fixed-point_combinator"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "How is `λx. x y z` parsed?",
+            "es": "¿Cómo se analiza `λx. x y z`?"
+          },
+          "options": {
+            "en": [
+              "`λx. ((x y) z)`",
+              "`((λx. x) y) z`",
+              "`λx. (x (y z))`",
+              "`(λx. x) (y z)`"
+            ],
+            "es": [
+              "`λx. ((x y) z)`",
+              "`((λx. x) y) z`",
+              "`λx. (x (y z))`",
+              "`(λx. x) (y z)`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The body of a λ extends as far right as possible, and application associates to the left.",
+            "es": "El cuerpo de una λ se extiende lo más a la derecha posible, y la aplicación asocia a la izquierda."
+          }
+        },
+        {
+          "question": {
+            "en": "Which variables are free in `λx. (λy. y x) z y`?",
+            "es": "¿Qué variables son libres en `λx. (λy. y x) z y`?"
+          },
+          "options": {
+            "en": [
+              "Only `z`",
+              "`z` and `y` (the last one)",
+              "`x`, `y` and `z`",
+              "None: the term is closed"
+            ],
+            "es": [
+              "Solo `z`",
+              "`z` e `y` (la última)",
+              "`x`, `y` y `z`",
+              "Ninguna: el término es cerrado"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The `y` inside `λy. y x` is bound, but the final `y` is outside that λ and nothing binds it; `x` is bound by the outer λ.",
+            "es": "La `y` dentro de `λy. y x` está ligada, pero la `y` final está fuera de esa λ y nada la liga; `x` está ligada por la λ externa."
+          }
+        },
+        {
+          "question": {
+            "en": "What is `(λy. x y)[x := y]` with capture-avoiding substitution?",
+            "es": "¿Cuánto es `(λy. x y)[x := y]` con sustitución que evita capturas?"
+          },
+          "options": {
+            "en": [
+              "`λy. y y`",
+              "`λy'. y y'`",
+              "`λy. x y`",
+              "`y y`"
+            ],
+            "es": [
+              "`λy. y y`",
+              "`λy'. y y'`",
+              "`λy. x y`",
+              "`y y`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The free `y` being substituted in would be captured by `λy`, so the binder is renamed first. `λy. y y` is the naive, wrong answer: it applies its argument to itself.",
+            "es": "La `y` libre que se sustituye quedaría capturada por `λy`, así que primero se renombra el ligador. `λy. y y` es la respuesta ingenua e incorrecta: aplica su argumento a sí mismo."
+          }
+        },
+        {
+          "question": {
+            "en": "Which strategy reaches a normal form whenever the term has one?",
+            "es": "¿Qué estrategia llega a una forma normal siempre que el término tenga una?"
+          },
+          "options": {
+            "en": [
+              "Applicative order",
+              "Call-by-value",
+              "Normal order (leftmost-outermost)",
+              "Innermost-rightmost"
+            ],
+            "es": [
+              "Orden aplicativo",
+              "Llamada por valor",
+              "Orden normal (más a la izquierda y más externo)",
+              "Más interno y más a la derecha"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "This is the standardisation theorem. Strategies that evaluate arguments first can loop on an argument (such as Ω) that the function would have discarded.",
+            "es": "Es el teorema de estandarización. Las estrategias que evalúan primero los argumentos pueden quedar en un bucle con un argumento (como Ω) que la función habría descartado."
+          }
+        },
+        {
+          "question": {
+            "en": "A function uses its argument three times; the argument is expensive. How many times is it evaluated under call-by-value, call-by-name and call-by-need?",
+            "es": "Una función usa su argumento tres veces y el argumento es costoso. ¿Cuántas veces se evalúa con llamada por valor, por nombre y por necesidad?"
+          },
+          "options": {
+            "en": [
+              "1, 3, 1",
+              "1, 1, 1",
+              "3, 3, 1",
+              "1, 3, 3"
+            ],
+            "es": [
+              "1, 3, 1",
+              "1, 1, 1",
+              "3, 3, 1",
+              "1, 3, 3"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "By value evaluates once before the call; by name re-evaluates the unevaluated expression at each use; by need evaluates at the first use and caches the result (a memoised thunk).",
+            "es": "Por valor se evalúa una vez antes de la llamada; por nombre se vuelve a evaluar la expresión en cada uso; por necesidad se evalúa en el primer uso y se guarda el resultado (un thunk memorizado)."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the Church numeral 3 do when applied to a function f and a value x?",
+            "es": "¿Qué hace el numeral de Church 3 cuando se aplica a una función f y a un valor x?"
+          },
+          "options": {
+            "en": [
+              "Returns the pair (f, x) three times",
+              "Computes `f (f (f x))`",
+              "Computes `f x + 3`",
+              "Returns 3 regardless of f and x"
+            ],
+            "es": [
+              "Devuelve el par (f, x) tres veces",
+              "Calcula `f (f (f x))`",
+              "Calcula `f x + 3`",
+              "Devuelve 3 sin importar f y x"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A Church numeral is an iterator. That is why applying 3 to `s + '!'` on `'hi'` gives `hi!!!`, and why `MULT m n = λf. m (n f)` works.",
+            "es": "Un numeral de Church es un iterador. Por eso aplicar 3 a `s + '!'` sobre `'hi'` da `hi!!!`, y por eso funciona `MULT m n = λf. m (n f)`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which property does the Y combinator have?",
+            "es": "¿Qué propiedad tiene el combinador Y?"
+          },
+          "options": {
+            "en": [
+              "`Y g` reduces to a value that g ignores",
+              "`Y g` is beta-equivalent to `g (Y g)`",
+              "`Y g` is always in normal form",
+              "`Y` only works on Church numerals"
+            ],
+            "es": [
+              "`Y g` se reduce a un valor que g ignora",
+              "`Y g` es beta-equivalente a `g (Y g)`",
+              "`Y g` siempre está en forma normal",
+              "`Y` solo funciona con numerales de Church"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Unfolding `Y g` exposes another `g` applied to a copy of the self-application; that is exactly the equation of a fixed point, and it lets g call itself through its argument.",
+            "es": "Desplegar `Y g` expone otra `g` aplicada a una copia de la autoaplicación; esa es justamente la ecuación de un punto fijo, y permite que g se llame a sí misma a través de su argumento."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the `fix_memo` operator in the fixed-point example cut `fib(20)` from 21891 body evaluations to 21 without changing `FIB`?",
+            "es": "¿Por qué el operador `fix_memo` del ejemplo de puntos fijos reduce `fib(20)` de 21891 evaluaciones del cuerpo a 21 sin cambiar `FIB`?"
+          },
+          "options": {
+            "en": [
+              "It rewrites FIB into a loop",
+              "FIB makes its recursive calls through the function it is given, so the fixed-point operator can hand it a caching version",
+              "It runs FIB on several threads",
+              "It uses Church numerals, which are faster"
+            ],
+            "es": [
+              "Reescribe FIB como un bucle",
+              "FIB hace sus llamadas recursivas a través de la función que recibe, así que el operador de punto fijo le puede pasar una versión con caché",
+              "Ejecuta FIB en varios hilos",
+              "Usa numerales de Church, que son más rápidos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "This is open recursion: the recursive knot is tied outside the function, so tracing, memoisation or logging can be inserted between a function and its own calls.",
+            "es": "Esto es recursión abierta: el nudo recursivo se ata fuera de la función, así que se puede insertar trazado, memorización o registro entre una función y sus propias llamadas."
+          }
+        }
+      ]
+    },
+    "pl-type-systems": {
+      "minutes": 130,
+      "prerequisites": [
+        "pl-lambda-calculus"
+      ],
+      "whyItMatters": {
+        "en": "The Type Systems module showed what types promise and traced a unification; this one builds the machinery. Typing rules are how language specifications (Java, Rust, TypeScript, WebAssembly) define which programs are legal, and reading them is a basic skill for anyone who works on compilers, linters or static analysers. Hindley-Milner inference is why you can write OCaml, Haskell, F# or Elm with almost no annotations, and its ideas (unification, generalisation, the value restriction) explain the error messages of Rust, Swift, TypeScript and Kotlin too. Finally, soundness is what makes types worth having: a sound type system guarantees that a whole class of crashes cannot happen, and one wrong rule silently removes that guarantee, as the covariant arrays of Java and the bivariant parameters of early TypeScript show.",
+        "es": "El módulo de sistemas de tipos mostró qué prometen los tipos y siguió paso a paso una unificación; este construye la maquinaria. Las reglas de tipado son la forma en que las especificaciones de los lenguajes (Java, Rust, TypeScript, WebAssembly) definen qué programas son válidos, y saber leerlas es una habilidad básica para quien trabaja en compiladores, linters o analizadores estáticos. La inferencia Hindley-Milner es la razón por la que puedes escribir OCaml, Haskell, F# o Elm casi sin anotaciones, y sus ideas (unificación, generalización, restricción de valores) también explican los mensajes de error de Rust, Swift, TypeScript y Kotlin. Por último, la solidez es lo que hace que valga la pena tener tipos: un sistema de tipos sólido garantiza que toda una clase de fallas no puede ocurrir, y una sola regla equivocada elimina esa garantía en silencio, como muestran los arreglos covariantes de Java y los parámetros bivariantes de las primeras versiones de TypeScript."
+      },
+      "objectives": {
+        "en": [
+          "Read typing rules written as judgments `Γ ⊢ e : T` and implement them as a checker that produces a derivation tree and precise errors.",
+          "Infer types without annotations by generating equality constraints and solving them with unification, including the occurs check and error locations.",
+          "Explain and implement let-polymorphism (generalisation and instantiation of type schemes) and the value restriction that keeps mutable references sound.",
+          "Distinguish parametric, ad-hoc and subtype polymorphism, implement type classes by dictionary passing, and decide subtyping for records, functions and generic types with variance.",
+          "State type soundness as progress plus preservation, test it exhaustively on a small language, and find the counterexample introduced by an unsound rule."
+        ],
+        "es": [
+          "Leer reglas de tipado escritas como juicios `Γ ⊢ e : T` e implementarlas como un verificador que produce un árbol de derivación y errores precisos.",
+          "Inferir tipos sin anotaciones generando restricciones de igualdad y resolviéndolas con unificación, incluida la comprobación de ocurrencia y la ubicación de los errores.",
+          "Explicar e implementar el polimorfismo de let (generalización e instanciación de esquemas de tipos) y la restricción de valores que mantiene sólidas las referencias mutables.",
+          "Distinguir el polimorfismo paramétrico, el ad hoc y el de subtipos, implementar clases de tipos pasando diccionarios, y decidir el subtipado de registros, funciones y tipos genéricos con varianza.",
+          "Enunciar la solidez de tipos como progreso más preservación, comprobarla de forma exhaustiva en un lenguaje pequeño y encontrar el contraejemplo que introduce una regla no sólida."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Unification and generics from Type Systems",
+          "Lambda terms, substitution and reduction (The Lambda Calculus)",
+          "Recursive functions over nested tuples and dictionaries in Python"
+        ],
+        "es": [
+          "Unificación y genéricos de Sistemas de tipos",
+          "Términos lambda, sustitución y reducción (El cálculo lambda)",
+          "Funciones recursivas sobre tuplas y diccionarios anidados en Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A type system is a set of inference rules; a checker is a recursive function with one case per rule (T-Var, T-Abs, T-App, T-If...). The derivation tree it builds is a proof that the program is well typed.",
+          "Inference turns a program into equations between type variables and solves them by unification. The occurs check rejects infinite types such as `t1 = t1 -> t2`, and recording where each constraint came from produces useful error messages.",
+          "Hindley-Milner generalises the type of a `let`-bound value into a scheme `forall a. ...` and instantiates it with fresh variables at each use; lambda-bound variables stay monomorphic. Variables still mentioned in the environment must not be generalised, and the value restriction generalises only syntactic values.",
+          "Parametric polymorphism uses one code for all types, so it cannot inspect values (and obeys free theorems); ad-hoc polymorphism picks code by type, as type classes do through dictionaries; subtype polymorphism accepts any subtype, with functions contravariant in arguments and covariant in results.",
+          "Soundness = progress (a well-typed term is a value or can step) + preservation (a step keeps the type). Type checking is conservative: some safe programs are rejected, but no accepted program gets stuck."
+        ],
+        "es": [
+          "Un sistema de tipos es un conjunto de reglas de inferencia; un verificador es una función recursiva con un caso por regla (T-Var, T-Abs, T-App, T-If...). El árbol de derivación que construye es una demostración de que el programa está bien tipado.",
+          "La inferencia convierte un programa en ecuaciones entre variables de tipo y las resuelve por unificación. La comprobación de ocurrencia rechaza tipos infinitos como `t1 = t1 -> t2`, y registrar de dónde vino cada restricción produce mensajes de error útiles.",
+          "Hindley-Milner generaliza el tipo de un valor ligado con `let` en un esquema `forall a. ...` y lo instancia con variables nuevas en cada uso; las variables ligadas por lambda siguen siendo monomórficas. Las variables que todavía aparecen en el entorno no se deben generalizar, y la restricción de valores solo generaliza valores sintácticos.",
+          "El polimorfismo paramétrico usa un mismo código para todos los tipos, así que no puede inspeccionar los valores (y cumple teoremas gratuitos); el ad hoc elige el código según el tipo, como hacen las clases de tipos mediante diccionarios; el de subtipos acepta cualquier subtipo, con funciones contravariantes en los argumentos y covariantes en los resultados.",
+          "Solidez = progreso (un término bien tipado es un valor o puede dar un paso) + preservación (un paso mantiene el tipo). La verificación de tipos es conservadora: rechaza algunos programas seguros, pero ningún programa aceptado se atasca."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Generalising type variables that also appear in the environment: in `fun y -> let f = fun x -> y in ...`, the type of `y` must stay shared, or `f` could return a value of any type.",
+          "Forgetting the occurs check: unifying `a` with `a -> b` then builds an infinite type and the inferencer loops or accepts `fun x -> x x`.",
+          "Making function subtyping covariant in the argument: a function that accepts only `Cat` is not a safe replacement for one that must accept any `Animal`.",
+          "Trusting a type system because the checker accepts your examples: one unsound rule (like Java's covariant arrays) only shows up on the program nobody tested, which is why soundness is proved, or at least tested exhaustively."
+        ],
+        "es": [
+          "Generalizar variables de tipo que también aparecen en el entorno: en `fun y -> let f = fun x -> y in ...`, el tipo de `y` debe seguir compartido, o `f` podría devolver un valor de cualquier tipo.",
+          "Olvidar la comprobación de ocurrencia: unificar `a` con `a -> b` construye un tipo infinito y el inferidor queda en un bucle o acepta `fun x -> x x`.",
+          "Hacer covariante en el argumento el subtipado de funciones: una función que solo acepta `Cat` no es un reemplazo seguro de una que debe aceptar cualquier `Animal`.",
+          "Confiar en un sistema de tipos porque el verificador acepta tus ejemplos: una regla no sólida (como los arreglos covariantes de Java) solo aparece en el programa que nadie probó, y por eso la solidez se demuestra, o al menos se prueba de forma exhaustiva."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write the derivation tree for `λf:(int -> int). f (f 1)` by hand, rule by rule, then compare it with the checker's output.",
+          "Core: add pairs and `let` to the STLC checker (rules T-Pair, T-Fst, T-Snd and T-Let) and print derivations for a program that uses them.",
+          "Core: make the constraint solver report BOTH expressions involved in a clash (where the first type came from and where the conflicting one came from), and compare the message for `λf. f 1 + f true` with OCaml's.",
+          "Core: add a type class `Ord` with instances for `int`, lists (lexicographic) and pairs to the dictionary-passing example, and sort a list of pairs with it.",
+          "Stretch: add references (`ref`, `!`, `:=`) and a store to the soundness checker's language, find the counterexample produced by generalising `ref []` without the value restriction, and confirm that the restriction removes it."
+        ],
+        "es": [
+          "Calentamiento: escribe a mano el árbol de derivación de `λf:(int -> int). f (f 1)`, regla por regla, y compáralo con la salida del verificador.",
+          "Básico: agrega pares y `let` al verificador del STLC (reglas T-Pair, T-Fst, T-Snd y T-Let) e imprime las derivaciones de un programa que los use.",
+          "Básico: haz que el resolvedor de restricciones informe AMBAS expresiones involucradas en un choque (de dónde vino el primer tipo y de dónde vino el que choca), y compara el mensaje de `λf. f 1 + f true` con el de OCaml.",
+          "Básico: agrega una clase de tipos `Ord` con instancias para `int`, listas (orden lexicográfico) y pares al ejemplo de paso de diccionarios, y ordena con ella una lista de pares.",
+          "Reto: agrega referencias (`ref`, `!`, `:=`) y una memoria al lenguaje del verificador de solidez, encuentra el contraejemplo que produce generalizar `ref []` sin la restricción de valores y confirma que la restricción lo elimina."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Read the derivation for `(λx:int. x + 1) 41` from the leaves up: which rule justifies each line, and why does T-App need two premises?",
+          "Why does `λf. f 1 + f true` fail to type-check, while `let f = fun x -> x in (f 1, f true)` succeeds in the Hindley-Milner inferencer?",
+          "Why is `(float -> int) <: (int -> float)` true but `(int -> int) <: (float -> int)` false?",
+          "The buggy `if` rule accepts `succ (if false then 0 else true)` as `Nat`. Which half of soundness fails first, and what does the program do when run?"
+        ],
+        "es": [
+          "Lee la derivación de `(λx:int. x + 1) 41` desde las hojas hacia arriba: ¿qué regla justifica cada línea, y por qué T-App necesita dos premisas?",
+          "¿Por qué `λf. f 1 + f true` no pasa la verificación de tipos, mientras que `let f = fun x -> x in (f 1, f true)` sí pasa en el inferidor Hindley-Milner?",
+          "¿Por qué `(float -> int) <: (int -> float)` es verdadero pero `(int -> int) <: (float -> int)` es falso?",
+          "La regla de `if` con error acepta `succ (if false then 0 else true)` como `Nat`. ¿Qué mitad de la solidez falla primero, y qué hace el programa al ejecutarse?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Typing Rules and Type Checkers",
+            "es": "Reglas de tipado y verificadores de tipos"
+          },
+          "definition": {
+            "en": "Typing rules are inference rules for judgments `Γ ⊢ e : T` (\"in context Γ, expression e has type T\"), with premises above a line and a conclusion below. A type checker implements them as a recursive function with one case per syntactic form; for annotated languages such as the simply typed lambda calculus, checking is syntax-directed and needs no search.",
+            "es": "Las reglas de tipado son reglas de inferencia para juicios `Γ ⊢ e : T` (\"en el contexto Γ, la expresión e tiene tipo T\"), con las premisas arriba de una línea y la conclusión abajo. Un verificador de tipos las implementa como una función recursiva con un caso por cada forma sintáctica; en lenguajes anotados como el cálculo lambda simplemente tipado, la verificación está dirigida por la sintaxis y no necesita búsqueda."
+          }
+        },
+        {
+          "term": {
+            "en": "Constraint-Based Type Inference",
+            "es": "Inferencia de tipos basada en restricciones"
+          },
+          "definition": {
+            "en": "Constraint-based inference assigns a fresh type variable to every unknown, walks the program once to collect equations such as `t1 = int -> t2`, and then solves them with unification, which binds variables, decomposes matching constructors and fails on mismatches or on the occurs check. The solution, applied to the program's type, is its most general type.",
+            "es": "La inferencia basada en restricciones asigna una variable de tipo nueva a cada incógnita, recorre el programa una vez para reunir ecuaciones como `t1 = int -> t2` y luego las resuelve con unificación, que liga variables, descompone constructores que coinciden y falla ante discrepancias o en la comprobación de ocurrencia. La solución, aplicada al tipo del programa, es su tipo más general."
+          }
+        },
+        {
+          "term": {
+            "en": "Let-Polymorphism and Hindley-Milner",
+            "es": "Polimorfismo de let y Hindley-Milner"
+          },
+          "definition": {
+            "en": "Hindley-Milner (Algorithm W) is inference for the lambda calculus with `let`: after inferring the type of a let-bound value it generalises the variables not free in the environment into a type scheme `forall a. T`, and instantiates the scheme with fresh variables at every use. It always finds the principal (most general) type. The value restriction generalises only syntactic values, which keeps mutable references sound.",
+            "es": "Hindley-Milner (el algoritmo W) es la inferencia para el cálculo lambda con `let`: después de inferir el tipo de un valor ligado con let, generaliza las variables que no son libres en el entorno en un esquema de tipo `forall a. T`, y en cada uso instancia el esquema con variables nuevas. Siempre encuentra el tipo principal (el más general). La restricción de valores solo generaliza valores sintácticos, lo que mantiene sólidas las referencias mutables."
+          }
+        },
+        {
+          "term": {
+            "en": "Parametric, Ad-hoc and Subtype Polymorphism",
+            "es": "Polimorfismo paramétrico, ad hoc y de subtipos"
+          },
+          "definition": {
+            "en": "Parametric polymorphism: one definition works uniformly for every type (`'a list -> int`). Ad-hoc polymorphism: the same name has type-specific implementations (overloading, Haskell type classes, Rust traits), selected by type, often by passing a dictionary of methods. Subtype polymorphism: a value of type S can be used where T is expected when `S <: T`, governed by width, depth and variance rules.",
+            "es": "Polimorfismo paramétrico: una definición funciona igual para todos los tipos (`'a list -> int`). Polimorfismo ad hoc: el mismo nombre tiene implementaciones específicas por tipo (sobrecarga, clases de tipos de Haskell, traits de Rust), elegidas según el tipo, a menudo pasando un diccionario de métodos. Polimorfismo de subtipos: un valor de tipo S se puede usar donde se espera T cuando `S <: T`, según reglas de ancho, profundidad y varianza."
+          }
+        },
+        {
+          "term": {
+            "en": "Type Soundness",
+            "es": "Solidez de tipos"
+          },
+          "definition": {
+            "en": "A type system is sound if well-typed programs cannot go wrong: they never reach a stuck state that no evaluation rule handles. It is usually proved as progress (a well-typed closed term is a value or can take a step) and preservation (if `e : T` and `e -> e'`, then `e' : T`). Soundness is relative to what \"going wrong\" means: exceptions such as division by zero may still be allowed.",
+            "es": "Un sistema de tipos es sólido si los programas bien tipados no pueden fallar: nunca llegan a un estado atascado que ninguna regla de evaluación maneje. Suele demostrarse como progreso (un término cerrado bien tipado es un valor o puede dar un paso) y preservación (si `e : T` y `e -> e'`, entonces `e' : T`). La solidez es relativa a qué significa \"fallar\": excepciones como la división por cero pueden seguir permitidas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "OCaml Programming (Cornell CS 3110): Type checking",
+            "es": "OCaml Programming (Cornell CS 3110): verificación de tipos (en inglés)"
+          },
+          "url": "https://cs3110.github.io/textbook/chapters/interp/typecheck.html"
+        },
+        {
+          "label": {
+            "en": "Benjamin Pierce: Types and Programming Languages (book site, with chapter samples)",
+            "es": "Benjamin Pierce: Types and Programming Languages (sitio del libro, con capítulos de muestra) (en inglés)"
+          },
+          "url": "https://www.cis.upenn.edu/~bcpierce/tapl/"
+        },
+        {
+          "label": {
+            "en": "Wikipedia: Hindley-Milner type system (Algorithm W, let-polymorphism)",
+            "es": "Wikipedia: sistema de tipos Hindley-Milner (algoritmo W, polimorfismo de let) (en inglés)"
+          },
+          "url": "https://en.wikipedia.org/wiki/Hindley%E2%80%93Milner_type_system"
+        },
+        {
+          "label": {
+            "en": "Philip Wadler: parametricity and Theorems for Free!",
+            "es": "Philip Wadler: parametricidad y Theorems for Free! (en inglés)"
+          },
+          "url": "https://homepages.inf.ed.ac.uk/wadler/topics/parametricity.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In the judgment `x:int ⊢ x + 1 : int`, what does the part before `⊢` mean?",
+            "es": "En el juicio `x:int ⊢ x + 1 : int`, ¿qué significa la parte antes de `⊢`?"
+          },
+          "options": {
+            "en": [
+              "The value of x at run time",
+              "The typing context: assumptions about the types of free variables",
+              "The return type of the program",
+              "A comment ignored by the checker"
+            ],
+            "es": [
+              "El valor de x en tiempo de ejecución",
+              "El contexto de tipado: suposiciones sobre los tipos de las variables libres",
+              "El tipo de retorno del programa",
+              "Un comentario que el verificador ignora"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Γ records the types assumed for free variables; T-Abs adds `x:T` to it while checking a function body, and T-Var reads from it.",
+            "es": "Γ registra los tipos supuestos para las variables libres; T-Abs le agrega `x:T` mientras verifica el cuerpo de una función, y T-Var lee de él."
+          }
+        },
+        {
+          "question": {
+            "en": "The STLC checker rejects `if false then 1 + true else 0`, although running it returns 0. What does this show?",
+            "es": "El verificador del STLC rechaza `if false then 1 + true else 0`, aunque ejecutarlo devuelve 0. ¿Qué muestra esto?"
+          },
+          "options": {
+            "en": [
+              "The checker has a bug",
+              "Static type checking is conservative: it checks every branch without knowing which one runs",
+              "The evaluator is wrong",
+              "Booleans should be numbers"
+            ],
+            "es": [
+              "El verificador tiene un error",
+              "La verificación estática de tipos es conservadora: revisa todas las ramas sin saber cuál se ejecuta",
+              "El evaluador está mal",
+              "Los booleanos deberían ser números"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Deciding exactly which programs go wrong is undecidable in general (Rice's theorem), so sound checkers over-approximate and reject some safe programs.",
+            "es": "Decidir exactamente qué programas fallan es indecidible en general (teorema de Rice), así que los verificadores sólidos sobreaproximan y rechazan algunos programas seguros."
+          }
+        },
+        {
+          "question": {
+            "en": "Constraint generation for `λx. x x` produces `t1 = t1 -> t2`. What should unification do?",
+            "es": "La generación de restricciones para `λx. x x` produce `t1 = t1 -> t2`. ¿Qué debe hacer la unificación?"
+          },
+          "options": {
+            "en": [
+              "Bind t1 to t1 -> t2",
+              "Fail: the occurs check finds t1 inside t1 -> t2, so the type would be infinite",
+              "Bind t2 to t1",
+              "Ignore the constraint"
+            ],
+            "es": [
+              "Ligar t1 a t1 -> t2",
+              "Fallar: la comprobación de ocurrencia encuentra t1 dentro de t1 -> t2, así que el tipo sería infinito",
+              "Ligar t2 a t1",
+              "Ignorar la restricción"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "No finite type satisfies the equation. Self-application is untypable in simple types and in Hindley-Milner, which is why the Y combinator cannot be written directly in OCaml or Haskell without a recursive type.",
+            "es": "Ningún tipo finito satisface la ecuación. La autoaplicación no se puede tipar con tipos simples ni con Hindley-Milner, y por eso el combinador Y no se puede escribir directamente en OCaml o Haskell sin un tipo recursivo."
+          }
+        },
+        {
+          "question": {
+            "en": "In `fun y -> let f = fun x -> y in (f 1, f true)`, the scheme for `f` is `forall 'a. 'a -> 'b`. Why is `'b` not quantified?",
+            "es": "En `fun y -> let f = fun x -> y in (f 1, f true)`, el esquema de `f` es `forall 'a. 'a -> 'b`. ¿Por qué `'b` no está cuantificada?"
+          },
+          "options": {
+            "en": [
+              "It is a bug in the inferencer",
+              "`'b` is the type of `y`, which is free in the environment; generalising it would let `f` return any type",
+              "Only the first variable can be quantified",
+              "Because `y` is never used"
+            ],
+            "es": [
+              "Es un error del inferidor",
+              "`'b` es el tipo de `y`, que es libre en el entorno; generalizarla permitiría que `f` devuelva cualquier tipo",
+              "Solo se puede cuantificar la primera variable",
+              "Porque `y` nunca se usa"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Generalisation may only quantify variables that do not occur free in the environment. Both uses of `f` return the same `y`, so the result type is `'a -> 'a * 'a`.",
+            "es": "La generalización solo puede cuantificar variables que no aparecen libres en el entorno. Los dos usos de `f` devuelven la misma `y`, así que el tipo resultante es `'a -> 'a * 'a`."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do ML languages have the value restriction?",
+            "es": "¿Por qué los lenguajes ML tienen la restricción de valores?"
+          },
+          "options": {
+            "en": [
+              "To make inference faster",
+              "Without it, `let r = ref []` would get the scheme `forall a. a list ref`, so one use could store ints and another read them as bools",
+              "To forbid lambdas inside let",
+              "Because references cannot be typed at all"
+            ],
+            "es": [
+              "Para que la inferencia sea más rápida",
+              "Sin ella, `let r = ref []` recibiría el esquema `forall a. a list ref`, así que un uso podría guardar enteros y otro leerlos como booleanos",
+              "Para prohibir lambdas dentro de let",
+              "Porque las referencias no se pueden tipar en absoluto"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A mutable cell must have one type for its whole life. Generalising only syntactic values (lambdas, constants, variables) avoids generalising the result of `ref`, at the price of also not generalising harmless applications like `pair 1`.",
+            "es": "Una celda mutable debe tener un solo tipo durante toda su vida. Generalizar solo valores sintácticos (lambdas, constantes, variables) evita generalizar el resultado de `ref`, al precio de tampoco generalizar aplicaciones inofensivas como `pair 1`."
+          }
+        },
+        {
+          "question": {
+            "en": "A function has type `forall a. [a] -> [a]` in a language without reflection. What can it NOT do?",
+            "es": "Una función tiene tipo `forall a. [a] -> [a]` en un lenguaje sin reflexión. ¿Qué NO puede hacer?"
+          },
+          "options": {
+            "en": [
+              "Reverse the list",
+              "Drop every other element",
+              "Sort the elements by value",
+              "Duplicate the first element"
+            ],
+            "es": [
+              "Invertir la lista",
+              "Descartar un elemento de por medio",
+              "Ordenar los elementos por valor",
+              "Duplicar el primer elemento"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Sorting needs to compare elements, which requires knowing something about `a` (an `Ord` constraint). A parametric function can only rearrange, drop or copy elements, which is why it commutes with `map`.",
+            "es": "Ordenar requiere comparar elementos, y eso exige saber algo sobre `a` (una restricción `Ord`). Una función paramétrica solo puede reordenar, descartar o copiar elementos, y por eso conmuta con `map`."
+          }
+        },
+        {
+          "question": {
+            "en": "How does a Haskell compiler typically implement a function with a type-class constraint, such as `show :: Show a => a -> String` used on `[(Int, Bool)]`?",
+            "es": "¿Cómo implementa típicamente un compilador de Haskell una función con una restricción de clase de tipos, como `show :: Show a => a -> String` usada sobre `[(Int, Bool)]`?"
+          },
+          "options": {
+            "en": [
+              "By checking types at run time with reflection",
+              "By passing a dictionary of methods built from the instances for Int, Bool, pairs and lists",
+              "By generating one global show function with a big switch",
+              "By converting all values to strings beforehand"
+            ],
+            "es": [
+              "Comprobando tipos en tiempo de ejecución con reflexión",
+              "Pasando un diccionario de métodos construido a partir de las instancias de Int, Bool, pares y listas",
+              "Generando una única función show global con un switch enorme",
+              "Convirtiendo todos los valores a cadenas de antemano"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Instance resolution builds the dictionary for `[(Int, Bool)]` from smaller dictionaries, exactly as the example's trace shows. Rust traits use monomorphisation instead, generating specialised code per type.",
+            "es": "La resolución de instancias arma el diccionario de `[(Int, Bool)]` a partir de diccionarios más chicos, tal como muestra la traza del ejemplo. Los traits de Rust usan en cambio monomorfización, generando código especializado para cada tipo."
+          }
+        },
+        {
+          "question": {
+            "en": "Which pair is in the subtype relation `S <: T` under the usual rules?",
+            "es": "¿Qué par está en la relación de subtipo `S <: T` según las reglas habituales?"
+          },
+          "options": {
+            "en": [
+              "`{x: int} <: {x: int, y: int}`",
+              "`Ref[int] <: Ref[float]`",
+              "`Sink[float] <: Sink[int]` for a write-only sink",
+              "`(int -> int) <: (float -> int)`"
+            ],
+            "es": [
+              "`{x: int} <: {x: int, y: int}`",
+              "`Ref[int] <: Ref[float]`",
+              "`Sink[float] <: Sink[int]` para un sumidero de solo escritura",
+              "`(int -> int) <: (float -> int)`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A sink that accepts any float can be used where a sink of ints is expected (contravariance). Records need MORE fields to be subtypes, read-write references are invariant, and function arguments are contravariant.",
+            "es": "Un sumidero que acepta cualquier float se puede usar donde se espera un sumidero de enteros (contravarianza). Los registros necesitan MÁS campos para ser subtipos, las referencias de lectura y escritura son invariantes y los argumentos de las funciones son contravariantes."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the preservation half of soundness state?",
+            "es": "¿Qué afirma la mitad de preservación de la solidez?"
+          },
+          "options": {
+            "en": [
+              "Well-typed programs terminate",
+              "If `e : T` and e takes a step to e', then `e' : T`",
+              "Every value has exactly one type",
+              "Type checking never changes the program"
+            ],
+            "es": [
+              "Los programas bien tipados terminan",
+              "Si `e : T` y e da un paso a e', entonces `e' : T`",
+              "Todo valor tiene exactamente un tipo",
+              "La verificación de tipos nunca cambia el programa"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Combined with progress (a well-typed term is a value or can step), preservation implies by induction that evaluation never gets stuck. Neither half says anything about termination.",
+            "es": "Junto con el progreso (un término bien tipado es un valor o puede dar un paso), la preservación implica por inducción que la evaluación nunca se atasca. Ninguna de las dos mitades dice nada sobre la terminación."
+          }
+        }
+      ]
+    },
+    "pl-semantics-control": {
+      "minutes": 135,
+      "prerequisites": [
+        "pl-type-systems"
+      ],
+      "whyItMatters": {
+        "en": "Every feature that makes control jump (return, break, exceptions, generators, async/await, coroutines, threads) is easy to use and hard to get exactly right, and the bugs live in the corners: a `finally` that does not run, a generator resumed twice, a callback that fires after its state was freed, a lost update between threads. Operational semantics gives you a precise way to say what a program does, step by step, which is how language standards and verified compilers (CompCert, WebAssembly's spec) are written. Continuations then explain all the jumping features with one idea, \"the rest of the computation\", and continuation-passing style is what compilers for Scheme, Kotlin coroutines, C# async and JavaScript generators actually produce. The memory and concurrency parts show the trade-offs runtimes make so that these features stay fast and safe, and the capstone ties it together by adding `call/cc` to the interpreter you built.",
+        "es": "Toda característica que hace saltar el control (return, break, excepciones, generadores, async/await, corrutinas, hilos) es fácil de usar y difícil de dejar exactamente bien, y los errores viven en los rincones: un `finally` que no se ejecuta, un generador reanudado dos veces, un callback que se dispara después de que se liberó su estado, una actualización perdida entre hilos. La semántica operacional da una forma precisa de decir qué hace un programa, paso a paso, y así se escriben los estándares de los lenguajes y los compiladores verificados (CompCert, la especificación de WebAssembly). Las continuaciones explican después todas esas características con una sola idea, \"el resto del cómputo\", y el estilo de paso de continuaciones es lo que producen de verdad los compiladores de Scheme, las corrutinas de Kotlin, el async de C# y los generadores de JavaScript. Las partes de memoria y concurrencia muestran las concesiones que hacen los entornos de ejecución para que estas características sigan siendo rápidas y seguras, y el proyecto final lo une todo agregando `call/cc` al intérprete que construiste."
+      },
+      "objectives": {
+        "en": [
+          "Define a small imperative language with small-step and big-step operational semantics, trace a program rule by rule, and explain how semantics fixes (or leaves undefined) evaluation order.",
+          "Convert functions and expressions to continuation-passing style, defunctionalise continuations into a stack, and use a trampoline to run deep recursion in constant stack space.",
+          "Implement exceptions as a second continuation, generators as paused continuations or compiled state machines, and coroutines that exchange values in both directions.",
+          "Compare memory-management strategies: escape analysis for closures, region allocation, and incremental tri-colour marking with the write barrier that keeps it correct.",
+          "Contrast green threads, CSP channels, actors and software transactional memory, and extend an interpreter with first-class continuations (`call/cc`) to build escapes, re-entry and exceptions."
+        ],
+        "es": [
+          "Definir un lenguaje imperativo pequeño con semántica operacional de paso pequeño y de paso grande, seguir un programa regla por regla y explicar cómo la semántica fija (o deja indefinido) el orden de evaluación.",
+          "Convertir funciones y expresiones al estilo de paso de continuaciones, desfuncionalizar las continuaciones en una pila y usar un trampolín para ejecutar recursión profunda con pila constante.",
+          "Implementar excepciones como una segunda continuación, generadores como continuaciones pausadas o máquinas de estados compiladas, y corrutinas que intercambian valores en ambas direcciones.",
+          "Comparar estrategias de gestión de memoria: análisis de escape para closures, asignación por regiones y marcado incremental tricolor con la barrera de escritura que lo mantiene correcto.",
+          "Contrastar hilos verdes, canales CSP, actores y memoria transaccional por software, y extender un intérprete con continuaciones de primera clase (`call/cc`) para construir escapes, reentradas y excepciones."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The Scheme interpreter, environments and tail calls (Building an Interpreter)",
+          "Higher-order functions and closures in Python",
+          "Python generators (`yield`, `send`) and basic concurrency vocabulary"
+        ],
+        "es": [
+          "El intérprete de Scheme, los entornos y las llamadas de cola (Construir un intérprete)",
+          "Funciones de orden superior y closures en Python",
+          "Generadores de Python (`yield`, `send`) y vocabulario básico de concurrencia"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Small-step semantics rewrites a configuration `<statement, store>` one rule at a time (good for interleaving, non-termination and stuck states); big-step semantics relates a program directly to its result (closer to an interpreter). For a deterministic language they agree, as the trace and `⇓` do on the factorial program.",
+          "A continuation is the rest of the computation. In CPS every function takes it as an extra argument and every call is a tail call, so evaluation order is explicit, the stack can be replaced by heap closures or by a data structure, and a trampoline runs any depth.",
+          "Exceptions are a second continuation that skips the normal one; a generator is a continuation saved at `yield` and resumed later, which compilers turn into a state machine of resume points and saved locals; coroutines pass values both ways with `send`.",
+          "Memory strategies trade work at compile time, run time and in the programmer's head: escape analysis keeps non-escaping captured variables on the stack, regions free many objects at once but forbid escaping references, and incremental or concurrent collectors need write barriers so the mutator cannot hide a live object from the marker.",
+          "Concurrency models differ in what is shared: threads share memory and need locks; CSP processes share nothing and meet on channels (Go); actors own state and exchange messages (Erlang); STM runs transactions optimistically and retries on conflict (Clojure, Haskell)."
+        ],
+        "es": [
+          "La semántica de paso pequeño reescribe una configuración `<instrucción, memoria>` una regla a la vez (útil para intercalaciones, no terminación y estados atascados); la de paso grande relaciona un programa directamente con su resultado (más parecida a un intérprete). En un lenguaje determinista coinciden, como coinciden la traza y `⇓` en el programa del factorial.",
+          "Una continuación es el resto del cómputo. En CPS cada función la recibe como argumento extra y cada llamada es una llamada de cola, así que el orden de evaluación queda explícito, la pila se puede reemplazar por closures en el heap o por una estructura de datos, y un trampolín ejecuta cualquier profundidad.",
+          "Las excepciones son una segunda continuación que se salta la normal; un generador es una continuación guardada en el `yield` y reanudada después, que los compiladores convierten en una máquina de estados con puntos de reanudación y variables locales guardadas; las corrutinas pasan valores en ambas direcciones con `send`.",
+          "Las estrategias de memoria reparten el trabajo entre el tiempo de compilación, el de ejecución y la cabeza de quien programa: el análisis de escape deja en la pila las variables capturadas que no escapan, las regiones liberan muchos objetos de una vez pero prohíben referencias que escapen, y los recolectores incrementales o concurrentes necesitan barreras de escritura para que el programa no le esconda al marcador un objeto vivo.",
+          "Los modelos de concurrencia difieren en qué se comparte: los hilos comparten memoria y necesitan candados; los procesos CSP no comparten nada y se encuentran en canales (Go); los actores son dueños de su estado e intercambian mensajes (Erlang); STM ejecuta transacciones de forma optimista y reintenta ante un conflicto (Clojure, Haskell)."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing CPS code whose continuations are called with ordinary (non-tail) calls in a language without tail-call optimisation: the stack still grows; return thunks to a trampoline instead.",
+          "Assuming evaluation order is the same everywhere: `f() + g()` is left-to-right in Java and Python, unspecified in C and C++, and `i++ + i` is undefined behaviour in C.",
+          "Forgetting to pop the handler stack when an exception escapes through a `try` built from continuations, so a later `throw` jumps into a handler that is no longer active (the capstone pops it in both paths).",
+          "Running an incremental collector without a write barrier, or an STM transaction with side effects such as printing: the first frees live objects, the second repeats the effect on every retry."
+        ],
+        "es": [
+          "Escribir código CPS cuyas continuaciones se llaman con llamadas comunes (que no son de cola) en un lenguaje sin optimización de llamadas de cola: la pila sigue creciendo; devuelve thunks a un trampolín.",
+          "Suponer que el orden de evaluación es el mismo en todas partes: `f() + g()` es de izquierda a derecha en Java y Python, no está especificado en C y C++, e `i++ + i` es comportamiento indefinido en C.",
+          "Olvidar sacar el manejador de la pila cuando una excepción escapa a través de un `try` construido con continuaciones, de modo que un `throw` posterior salta a un manejador que ya no está activo (el proyecto final lo saca en ambos caminos).",
+          "Ejecutar un recolector incremental sin barrera de escritura, o una transacción STM con efectos secundarios como imprimir: lo primero libera objetos vivos, lo segundo repite el efecto en cada reintento."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: extend the IMP small-step semantics with `repeat s until b`, define it by a rule that unfolds into `while`, and trace `x := 0; repeat x := x + 1 until 3 < x`.",
+          "Core: write `fib_cps` and a defunctionalised version whose continuation is a list of frames such as `('add-left', n)`, and print the stack while computing `fib(5)`.",
+          "Core: add `finally` to the CPS exception evaluator, making sure the cleanup runs on the normal path, on a throw, and when the handler itself throws.",
+          "Core: add buffered channels of capacity n to the CSP scheduler and show a pipeline that would deadlock with unbuffered channels but completes with capacity 1.",
+          "Stretch: add generators to the capstone interpreter with `call/cc` (a `make-generator` that yields the leaves of a tree), and use two of them to solve the same-fringe problem."
+        ],
+        "es": [
+          "Calentamiento: extiende la semántica de paso pequeño de IMP con `repeat s until b`, defínela con una regla que se despliegue en `while` y sigue paso a paso `x := 0; repeat x := x + 1 until 3 < x`.",
+          "Básico: escribe `fib_cps` y una versión desfuncionalizada cuya continuación sea una lista de marcos como `('add-left', n)`, e imprime la pila mientras calcula `fib(5)`.",
+          "Básico: agrega `finally` al evaluador de excepciones en CPS, asegurándote de que la limpieza se ejecute en el camino normal, ante un throw y cuando el propio manejador lanza una excepción.",
+          "Básico: agrega canales con búfer de capacidad n al planificador CSP y muestra una tubería que se interbloquearía con canales sin búfer pero termina con capacidad 1.",
+          "Reto: agrega generadores al intérprete del proyecto final con `call/cc` (un `make-generator` que produzca las hojas de un árbol) y usa dos de ellos para resolver el problema de las mismas hojas (same fringe)."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "The small-step trace of the factorial program has 24 steps but the big-step evaluator gives the result in one judgment. What does each style make easy, and why do they agree here?",
+          "In the CPS `sum_list_cps`, where are the pending additions stored, and why does the trampoline keep Python's stack flat?",
+          "In the capstone, `(product '(5 6 0 7 8))` returns 0 while only two multiplications were counted. What happens to the pending `(* 5 ...)` and `(* 6 ...)`?",
+          "Why did the incremental collector without a barrier free `C`, although `C` was reachable from `A` when the collection finished?"
+        ],
+        "es": [
+          "La traza de paso pequeño del programa del factorial tiene 24 pasos, pero el evaluador de paso grande da el resultado en un solo juicio. ¿Qué facilita cada estilo, y por qué aquí coinciden?",
+          "En `sum_list_cps` con CPS, ¿dónde se guardan las sumas pendientes, y por qué el trampolín mantiene plana la pila de Python?",
+          "En el proyecto final, `(product '(5 6 0 7 8))` devuelve 0 aunque solo se contaron dos multiplicaciones. ¿Qué pasa con los `(* 5 ...)` y `(* 6 ...)` pendientes?",
+          "¿Por qué el recolector incremental sin barrera liberó `C`, si `C` era alcanzable desde `A` cuando terminó la recolección?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Operational Semantics",
+            "es": "Semántica operacional"
+          },
+          "definition": {
+            "en": "Operational semantics defines a language by how its programs execute on an abstract machine. Small-step (structural) semantics gives rules for single transitions `<s, σ> -> <s', σ'>`; big-step (natural) semantics gives rules for complete evaluations `<s, σ> ⇓ σ'`. Rules such as S-Assign or B-WhileTrue are written with premises and conclusions, like typing rules.",
+            "es": "La semántica operacional define un lenguaje según cómo se ejecutan sus programas en una máquina abstracta. La semántica de paso pequeño (estructural) da reglas para transiciones individuales `<s, σ> -> <s', σ'>`; la de paso grande (natural) da reglas para evaluaciones completas `<s, σ> ⇓ σ'`. Las reglas como S-Assign o B-WhileTrue se escriben con premisas y conclusiones, igual que las reglas de tipado."
+          }
+        },
+        {
+          "term": {
+            "en": "Continuations and CPS",
+            "es": "Continuaciones y CPS"
+          },
+          "definition": {
+            "en": "A continuation represents the rest of a computation from some point: what will be done with the value being computed. In continuation-passing style every function takes an extra argument k and \"returns\" by calling k with its result, making every call a tail call. Scheme's `call/cc` captures the current continuation as a first-class value that can be called later to jump back.",
+            "es": "Una continuación representa el resto de un cómputo a partir de cierto punto: qué se hará con el valor que se está calculando. En el estilo de paso de continuaciones cada función recibe un argumento extra k y \"retorna\" llamando a k con su resultado, lo que convierte cada llamada en una llamada de cola. El `call/cc` de Scheme captura la continuación actual como un valor de primera clase que se puede llamar después para volver a ese punto."
+          }
+        },
+        {
+          "term": {
+            "en": "Exceptions, Generators and Coroutines",
+            "es": "Excepciones, generadores y corrutinas"
+          },
+          "definition": {
+            "en": "Non-local control constructs: an exception transfers control to the nearest dynamically enclosing handler, discarding the normal continuation; a generator produces values lazily by suspending at each `yield` and resuming on the next request; a coroutine is a generalised routine that can suspend and resume, exchanging values with its caller in both directions (Python's `send`, Lua coroutines, Kotlin suspend functions).",
+            "es": "Construcciones de control no local: una excepción transfiere el control al manejador más cercano que la rodea dinámicamente, descartando la continuación normal; un generador produce valores de forma perezosa suspendiéndose en cada `yield` y reanudándose en el siguiente pedido; una corrutina es una rutina generalizada que puede suspenderse y reanudarse, intercambiando valores con quien la llama en ambas direcciones (`send` de Python, corrutinas de Lua, funciones suspend de Kotlin)."
+          }
+        },
+        {
+          "term": {
+            "en": "Memory Management Strategies",
+            "es": "Estrategias de gestión de memoria"
+          },
+          "definition": {
+            "en": "The ways a language decides when storage is reclaimed: stack allocation (helped by escape analysis, which proves an object or captured variable never outlives its frame), region or arena allocation (free a whole group at once), reference counting, tracing collection (mark-sweep, copying, generational), incremental or concurrent tracing with tri-colour marking and write barriers, and compile-time ownership.",
+            "es": "Las formas en que un lenguaje decide cuándo se recupera la memoria: asignación en la pila (ayudada por el análisis de escape, que demuestra que un objeto o variable capturada nunca sobrevive a su marco), asignación por regiones o arenas (liberar un grupo entero de una vez), conteo de referencias, recolección por rastreo (marcar y barrer, copia, generacional), rastreo incremental o concurrente con marcado tricolor y barreras de escritura, y propiedad verificada en tiempo de compilación."
+          }
+        },
+        {
+          "term": {
+            "en": "Concurrency Models Across Languages",
+            "es": "Modelos de concurrencia en distintos lenguajes"
+          },
+          "definition": {
+            "en": "A concurrency model fixes how independent activities are expressed and how they interact: preemptive threads with shared memory and locks (Java, C++), cooperative green threads or async tasks on an event loop (Python asyncio, JavaScript), CSP processes communicating over channels (Go, Clojure core.async), actors with private state and mailboxes (Erlang, Akka), and software transactional memory with atomic, retryable transactions (Clojure refs, Haskell STM).",
+            "es": "Un modelo de concurrencia fija cómo se expresan las actividades independientes y cómo interactúan: hilos expropiativos con memoria compartida y candados (Java, C++), hilos verdes cooperativos o tareas asíncronas sobre un bucle de eventos (asyncio de Python, JavaScript), procesos CSP que se comunican por canales (Go, core.async de Clojure), actores con estado privado y buzones (Erlang, Akka), y memoria transaccional por software con transacciones atómicas que se pueden reintentar (refs de Clojure, STM de Haskell)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Matt Might: By example: Continuation-passing style in JavaScript",
+            "es": "Matt Might: estilo de paso de continuaciones en JavaScript con ejemplos (en inglés)"
+          },
+          "url": "https://matt.might.net/articles/by-example-continuation-passing-style/"
+        },
+        {
+          "label": {
+            "en": "Racket Reference: Continuations (call/cc and friends)",
+            "es": "Referencia de Racket: continuaciones (call/cc y relacionadas) (en inglés)"
+          },
+          "url": "https://docs.racket-lang.org/reference/cont.html"
+        },
+        {
+          "label": {
+            "en": "PEP 342: Coroutines via Enhanced Generators",
+            "es": "PEP 342: corrutinas mediante generadores mejorados (en inglés)"
+          },
+          "url": "https://peps.python.org/pep-0342/"
+        },
+        {
+          "label": {
+            "en": "A Guide to the Go Garbage Collector (escape analysis, write barriers)",
+            "es": "Guía del recolector de basura de Go (análisis de escape, barreras de escritura) (en inglés)"
+          },
+          "url": "https://go.dev/doc/gc-guide"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which semantic style can directly describe a program that runs forever or two threads whose steps interleave?",
+            "es": "¿Qué estilo semántico puede describir directamente un programa que se ejecuta para siempre o dos hilos cuyos pasos se intercalan?"
+          },
+          "options": {
+            "en": [
+              "Big-step, because it is shorter",
+              "Small-step, because it describes every intermediate configuration",
+              "Neither: semantics only covers terminating programs",
+              "Denotational semantics only"
+            ],
+            "es": [
+              "Paso grande, porque es más corta",
+              "Paso pequeño, porque describe cada configuración intermedia",
+              "Ninguna: la semántica solo cubre programas que terminan",
+              "Solo la semántica denotacional"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A non-terminating program has no big-step derivation at all, so it is indistinguishable from a stuck one; small-step gives it an infinite sequence of transitions, and interleaving is just choosing which thread steps next.",
+            "es": "Un programa que no termina no tiene ninguna derivación de paso grande, así que no se distingue de uno atascado; el paso pequeño le da una secuencia infinita de transiciones, y la intercalación es simplemente elegir qué hilo da el siguiente paso."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the small-step rule S-While do with `while b do s`?",
+            "es": "¿Qué hace la regla de paso pequeño S-While con `while b do s`?"
+          },
+          "options": {
+            "en": [
+              "Runs the whole loop at once",
+              "Rewrites it to `if b then (s; while b do s) else skip`",
+              "Evaluates b and stops if it is false, otherwise errors",
+              "Replaces it with s"
+            ],
+            "es": [
+              "Ejecuta todo el bucle de una vez",
+              "Lo reescribe como `if b then (s; while b do s) else skip`",
+              "Evalúa b y se detiene si es falso; si no, da error",
+              "Lo reemplaza por s"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Unfolding one iteration keeps every rule simple and local; the trace shows S-While followed by S-IfTrue or S-IfFalse.",
+            "es": "Desplegar una iteración mantiene cada regla simple y local; la traza muestra S-While seguida de S-IfTrue o S-IfFalse."
+          }
+        },
+        {
+          "question": {
+            "en": "In continuation-passing style, how does a function deliver its result?",
+            "es": "En el estilo de paso de continuaciones, ¿cómo entrega una función su resultado?"
+          },
+          "options": {
+            "en": [
+              "With an ordinary `return`",
+              "By calling the continuation it received with the result, as a tail call",
+              "By storing it in a global variable",
+              "By raising an exception"
+            ],
+            "es": [
+              "Con un `return` común",
+              "Llamando con el resultado a la continuación que recibió, como llamada de cola",
+              "Guardándolo en una variable global",
+              "Lanzando una excepción"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Because every call is in tail position, the call stack no longer encodes the pending work: the continuation does. That is what makes trampolines, `call/cc` and async transformations possible.",
+            "es": "Como cada llamada está en posición de cola, la pila de llamadas ya no codifica el trabajo pendiente: lo hace la continuación. Eso es lo que hace posibles los trampolines, `call/cc` y las transformaciones de async."
+          }
+        },
+        {
+          "question": {
+            "en": "What is a trampoline?",
+            "es": "¿Qué es un trampolín?"
+          },
+          "options": {
+            "en": [
+              "A loop that repeatedly calls the thunk returned by the previous step until a final value appears",
+              "A garbage-collection technique",
+              "A way to jump between threads",
+              "A compiler optimisation that inlines functions"
+            ],
+            "es": [
+              "Un bucle que llama una y otra vez al thunk devuelto por el paso anterior hasta que aparece un valor final",
+              "Una técnica de recolección de basura",
+              "Una forma de saltar entre hilos",
+              "Una optimización del compilador que inserta funciones en línea"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Functions return \"what to do next\" instead of doing it, so the Python stack unwinds between steps. It is how CPS code runs in languages without tail-call optimisation (Python, JavaScript, the JVM).",
+            "es": "Las funciones devuelven \"lo que hay que hacer a continuación\" en lugar de hacerlo, así que la pila de Python se desarma entre un paso y otro. Así se ejecuta el código CPS en lenguajes sin optimización de llamadas de cola (Python, JavaScript, la JVM)."
+          }
+        },
+        {
+          "question": {
+            "en": "In the CPS evaluator with two continuations `k` and `h`, what does `throw v` do?",
+            "es": "En el evaluador CPS con dos continuaciones `k` y `h`, ¿qué hace `throw v`?"
+          },
+          "options": {
+            "en": [
+              "Calls `k(v)`",
+              "Evaluates v and passes it to the handler continuation `h`, skipping `k` entirely",
+              "Stops the whole program",
+              "Restarts the current function"
+            ],
+            "es": [
+              "Llama a `k(v)`",
+              "Evalúa v y se lo pasa a la continuación manejadora `h`, saltándose `k` por completo",
+              "Detiene todo el programa",
+              "Reinicia la función actual"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The normal continuation (the pending `2 + _` in the example) is simply never called. `try` installs a new `h` that runs the handler and then continues with the `k` of the `try` expression, giving 42.",
+            "es": "La continuación normal (el `2 + _` pendiente del ejemplo) simplemente nunca se llama. `try` instala un nuevo `h` que ejecuta el manejador y luego continúa con la `k` de la expresión `try`, dando 42."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a compiler keep when it turns a generator function into a state machine?",
+            "es": "¿Qué conserva un compilador cuando convierte una función generadora en una máquina de estados?"
+          },
+          "options": {
+            "en": [
+              "Nothing: generators are re-run from the start each time",
+              "The resume point (which `yield` it stopped at) and the local variables, in an object",
+              "A copy of the whole call stack",
+              "Only the last yielded value"
+            ],
+            "es": [
+              "Nada: los generadores se vuelven a ejecutar desde el principio cada vez",
+              "El punto de reanudación (en qué `yield` se detuvo) y las variables locales, en un objeto",
+              "Una copia de toda la pila de llamadas",
+              "Solo el último valor producido"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`CountdownMachine` stores `n` and `state`; each `__next__` jumps to the code after the last yield. C# iterators, JavaScript generators and Kotlin coroutines are compiled this way.",
+            "es": "`CountdownMachine` guarda `n` y `state`; cada `__next__` salta al código que sigue al último yield. Los iteradores de C#, los generadores de JavaScript y las corrutinas de Kotlin se compilan así."
+          }
+        },
+        {
+          "question": {
+            "en": "Escape analysis decides that a captured local variable can stay on the stack. What must be true?",
+            "es": "El análisis de escape decide que una variable local capturada puede quedarse en la pila. ¿Qué debe cumplirse?"
+          },
+          "options": {
+            "en": [
+              "The variable is an integer",
+              "No closure that captures it can outlive the function call (it is not returned, stored globally or passed to unknown code)",
+              "The function is recursive",
+              "The variable is never read"
+            ],
+            "es": [
+              "La variable es un entero",
+              "Ningún closure que la capture puede sobrevivir a la llamada (no se devuelve, no se guarda en una global ni se pasa a código desconocido)",
+              "La función es recursiva",
+              "La variable nunca se lee"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`sum_with_helper` only calls its closure locally, so `total` stays on the stack; returning, registering or passing the closure to `map` (unknown code) forces the variable onto the heap. Go and the JVM's JIT perform this analysis.",
+            "es": "`sum_with_helper` solo llama a su closure localmente, así que `total` se queda en la pila; devolver, registrar o pasar el closure a `map` (código desconocido) obliga a llevar la variable al heap. Go y el JIT de la JVM hacen este análisis."
+          }
+        },
+        {
+          "question": {
+            "en": "In the CSP example, why does the program with a single goroutine `main` that receives on channel `never` report a deadlock?",
+            "es": "En el ejemplo de CSP, ¿por qué el programa con una sola goroutine `main` que recibe del canal `never` informa un interbloqueo?"
+          },
+          "options": {
+            "en": [
+              "Channels have a timeout of zero",
+              "An unbuffered receive waits for a matching send, no other process can ever send, and every process is blocked",
+              "Receiving from a channel is not allowed in main",
+              "The scheduler ran out of memory"
+            ],
+            "es": [
+              "Los canales tienen un tiempo de espera de cero",
+              "Una recepción sin búfer espera un envío que coincida, ningún otro proceso puede enviar jamás, y todos los procesos están bloqueados",
+              "No se permite recibir de un canal en main",
+              "Al planificador se le acabó la memoria"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "When the ready queue is empty but processes are still blocked, nothing can ever wake them; Go's runtime detects exactly this and aborts with \"all goroutines are asleep - deadlock!\".",
+            "es": "Cuando la cola de listos está vacía pero todavía hay procesos bloqueados, nada podrá despertarlos nunca; el runtime de Go detecta exactamente esto y aborta con \"all goroutines are asleep - deadlock!\"."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `call/cc` pass to the function it is given?",
+            "es": "¿Qué le pasa `call/cc` a la función que recibe?"
+          },
+          "options": {
+            "en": [
+              "A copy of the current environment",
+              "The current continuation, as a procedure that, when called with v, makes the `call/cc` expression return v",
+              "The number of pending calls",
+              "A new thread"
+            ],
+            "es": [
+              "Una copia del entorno actual",
+              "La continuación actual, como un procedimiento que, al llamarlo con v, hace que la expresión `call/cc` devuelva v",
+              "La cantidad de llamadas pendientes",
+              "Un hilo nuevo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In the capstone, `saved` holds the continuation of `(+ 100 [])` inside the `begin`; calling `(saved count)` re-enters it, so `r` is redefined and displayed again (100, 101, 102).",
+            "es": "En el proyecto final, `saved` guarda la continuación de `(+ 100 [])` dentro del `begin`; llamar `(saved count)` vuelve a entrar en ella, así que `r` se redefine y se muestra otra vez (100, 101, 102)."
           }
         }
       ]

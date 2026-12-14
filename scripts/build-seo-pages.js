@@ -468,9 +468,9 @@ const ROUTE_PAGES = [
         route: '/programming-languages',
         filename: 'programming-languages.html',
         title: 'Programming Languages | CS Course Atlas',
-        description: 'Compare how programming languages work, modelled in runnable Python: imperative, object-oriented, functional and logic paradigms, syntax and semantics, eager and lazy evaluation, a tiny Lisp, higher-order functions, tail calls, folds and pattern matching, static and dynamic typing, Hindley-Milner type inference, generics, variance, null safety, garbage collection and Rust ownership, lexical and dynamic scope, concurrency models and a mini-Prolog.',
+        description: 'Compare how programming languages work, modelled in runnable Python: imperative, object-oriented, functional and logic paradigms, syntax and semantics, eager and lazy evaluation, a tiny Lisp, higher-order functions, tail calls, folds and pattern matching, static and dynamic typing, Hindley-Milner type inference, generics, variance, null safety, garbage collection and Rust ownership, lexical and dynamic scope, concurrency models and a mini-Prolog, then a Scheme interpreter with environments, closures, lexical and dynamic scope, letrec, tail calls and hygienic macros, the lambda calculus with capture-avoiding substitution, call-by-value, call-by-name and call-by-need, Church encodings and the Y combinator, type checkers, Hindley-Milner inference, parametric, ad-hoc and subtype polymorphism and type soundness, operational semantics, continuations and CPS, exceptions, generators and coroutines, escape analysis, regions and write barriers, CSP channels and software transactional memory.',
         heading: 'Programming Languages',
-        lead: 'Why languages differ, and what each design choice buys you.',
+        lead: 'Why languages differ, and what each design choice buys you, from paradigms to interpreters, the lambda calculus and continuations.',
         moduleCategory: 'programming-languages'
     },
     {
