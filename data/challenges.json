@@ -51956,6 +51956,79 @@
      "0.1"
     ]
    ]
+  },
+  {
+   "id": "hci-hick-time",
+   "lang": "js",
+   "title": {
+    "en": "Hick's law calculator",
+    "es": "Calculadora de la ley de Hick"
+   },
+   "prompt": {
+    "en": "Write `hickTime(n)` that returns the decision time in seconds for `n` equally likely choices, `0.2 * Math.log2(n + 1)`, rounded to 2 decimal places (as a number).",
+    "es": "Escribe `hickTime(n)` que devuelva el tiempo de decisión en segundos para `n` opciones igual de probables, `0.2 * Math.log2(n + 1)`, redondeado a 2 decimales (como número)."
+   },
+   "starter": "function hickTime(n) {\n  // your code\n}\n",
+   "solution": "function hickTime(n) {\n  return Math.round(0.2 * Math.log2(n + 1) * 100) / 100;\n}\n",
+   "hint": {
+    "en": "Compute `0.2 * Math.log2(n + 1)` and round with `Math.round(t * 100) / 100`.",
+    "es": "Calcula `0.2 * Math.log2(n + 1)` y redondea con `Math.round(t * 100) / 100`."
+   },
+   "tests": [
+    [
+     "hickTime(3)",
+     "0.4"
+    ],
+    [
+     "hickTime(7)",
+     "0.6"
+    ],
+    [
+     "hickTime(15)",
+     "0.8"
+    ],
+    [
+     "hickTime(0)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "hci-undo-toast",
+   "lang": "html",
+   "title": {
+    "en": "Undo, not \"Are you sure?\"",
+    "es": "Deshacer, no \"¿Estás seguro?\""
+   },
+   "prompt": {
+    "en": "After deleting, the page shows a plain message. Turn `.toast` into a status message (`role=\"status\"`) and add a `<button type=\"button\" class=\"undo\">Undo</button>` inside it, so people can recover from slips.",
+    "es": "Después de borrar, la página muestra un mensaje simple. Convierte `.toast` en un mensaje de estado (`role=\"status\"`) y agrega un `<button type=\"button\" class=\"undo\">Undo</button>` dentro, para que la gente pueda recuperarse de un desliz."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Files</title>\n</head>\n<body>\n  <ul><li>Budget.xlsx</li><li>Report.pdf</li></ul>\n  <div class=\"toast\">Photo.png deleted.</div>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Files</title>\n</head>\n<body>\n  <ul><li>Budget.xlsx</li><li>Report.pdf</li></ul>\n  <div class=\"toast\" role=\"status\">Photo.png deleted. <button type=\"button\" class=\"undo\">Undo</button></div>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`<div class=\"toast\" role=\"status\">Photo.png deleted. <button type=\"button\" class=\"undo\">Undo</button></div>`",
+    "es": "`<div class=\"toast\" role=\"status\">Photo.png deleted. <button type=\"button\" class=\"undo\">Undo</button></div>`"
+   },
+   "checks": [
+    {
+     "sel": ".toast[role='status']",
+     "count": 1,
+     "label": {
+      "en": "the toast has role=\"status\"",
+      "es": "el aviso tiene role=\"status\""
+     }
+    },
+    {
+     "sel": ".toast button.undo",
+     "count": 1,
+     "text": "Undo",
+     "label": {
+      "en": "an Undo button inside the toast",
+      "es": "un botón Undo dentro del aviso"
+     }
+    }
+   ]
   }
  ],
  "hci-design": [
@@ -52134,6 +52207,75 @@
      "2.32"
     ]
    ]
+  },
+  {
+   "id": "hci-type-scale",
+   "lang": "js",
+   "title": {
+    "en": "A modular type scale",
+    "es": "Una escala tipográfica modular"
+   },
+   "prompt": {
+    "en": "Write `typeScale(base, ratio, steps)` that returns an array of `steps` font sizes starting at `base`, each one `ratio` times the previous, rounded to 1 decimal place.",
+    "es": "Escribe `typeScale(base, ratio, steps)` que devuelva un arreglo de `steps` tamaños de letra empezando en `base`, cada uno `ratio` veces el anterior, redondeados a 1 decimal."
+   },
+   "starter": "function typeScale(base, ratio, steps) {\n  // your code\n}\n",
+   "solution": "function typeScale(base, ratio, steps) {\n  const sizes = [];\n  for (let i = 0; i < steps; i++) sizes.push(Math.round(base * ratio ** i * 10) / 10);\n  return sizes;\n}\n",
+   "hint": {
+    "en": "Step `i` is `base * ratio ** i`; round each with `Math.round(x * 10) / 10`.",
+    "es": "El paso `i` es `base * ratio ** i`; redondea cada uno con `Math.round(x * 10) / 10`."
+   },
+   "tests": [
+    [
+     "typeScale(16, 1.25, 4)",
+     "[16,20,25,31.3]"
+    ],
+    [
+     "typeScale(16, 1.5, 3)",
+     "[16,24,36]"
+    ],
+    [
+     "typeScale(14, 1.2, 1)",
+     "[14]"
+    ]
+   ]
+  },
+  {
+   "id": "hci-loading-state",
+   "lang": "html",
+   "title": {
+    "en": "An announced loading state",
+    "es": "Un estado de carga anunciado"
+   },
+   "prompt": {
+    "en": "The order list is loading but nothing says so. Mark `#orders` with `aria-busy=\"true\"` and add a `<p role=\"status\">Loading orders…</p>` inside it.",
+    "es": "La lista de pedidos se está cargando pero nada lo indica. Marca `#orders` con `aria-busy=\"true\"` y agrega un `<p role=\"status\">Loading orders…</p>` dentro."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Orders</title>\n</head>\n<body>\n  <h1>Your orders</h1>\n  <section id=\"orders\"></section>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Orders</title>\n</head>\n<body>\n  <h1>Your orders</h1>\n  <section id=\"orders\" aria-busy=\"true\">\n    <p role=\"status\">Loading orders…</p>\n  </section>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`<section id=\"orders\" aria-busy=\"true\"><p role=\"status\">Loading orders…</p></section>`",
+    "es": "`<section id=\"orders\" aria-busy=\"true\"><p role=\"status\">Loading orders…</p></section>`"
+   },
+   "checks": [
+    {
+     "sel": "#orders[aria-busy='true']",
+     "count": 1,
+     "label": {
+      "en": "the list is marked aria-busy=\"true\"",
+      "es": "la lista está marcada con aria-busy=\"true\""
+     }
+    },
+    {
+     "sel": "#orders [role='status']",
+     "count": 1,
+     "text": "Loading",
+     "label": {
+      "en": "a status message says it is loading",
+      "es": "un mensaje de estado dice que está cargando"
+     }
+    }
+   ]
   }
  ],
  "hci-accessibility": [
@@ -52280,6 +52422,79 @@
      "label": {
       "en": "no role=\"button\" left",
       "es": "no queda ningún role=\"button\""
+     }
+    }
+   ]
+  },
+  {
+   "id": "hci-fieldset-legend",
+   "lang": "html",
+   "title": {
+    "en": "Group radio buttons",
+    "es": "Agrupa botones de opción"
+   },
+   "prompt": {
+    "en": "The three delivery options float without a group name, so a screen reader announces \"Standard, radio button\" with no context. Wrap them in a `<fieldset>` whose first child is `<legend>Delivery speed</legend>`.",
+    "es": "Las tres opciones de envío están sueltas sin nombre de grupo, así que un lector de pantalla anuncia \"Standard, botón de opción\" sin contexto. Envuélvelas en un `<fieldset>` cuyo primer hijo sea `<legend>Delivery speed</legend>`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Checkout</title>\n</head>\n<body>\n  <p>Delivery speed</p>\n  <label><input type=\"radio\" name=\"speed\" value=\"standard\"> Standard</label>\n  <label><input type=\"radio\" name=\"speed\" value=\"express\"> Express</label>\n  <label><input type=\"radio\" name=\"speed\" value=\"pickup\"> Pickup</label>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Checkout</title>\n</head>\n<body>\n  <fieldset>\n    <legend>Delivery speed</legend>\n    <label><input type=\"radio\" name=\"speed\" value=\"standard\"> Standard</label>\n    <label><input type=\"radio\" name=\"speed\" value=\"express\"> Express</label>\n    <label><input type=\"radio\" name=\"speed\" value=\"pickup\"> Pickup</label>\n  </fieldset>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Replace the `<p>` with `<fieldset><legend>Delivery speed</legend> ...labels... </fieldset>`.",
+    "es": "Reemplaza el `<p>` por `<fieldset><legend>Delivery speed</legend> ...labels... </fieldset>`."
+   },
+   "checks": [
+    {
+     "sel": "fieldset > legend:first-child",
+     "count": 1,
+     "text": "Delivery speed",
+     "label": {
+      "en": "a fieldset starts with the legend \"Delivery speed\"",
+      "es": "un fieldset empieza con el legend \"Delivery speed\""
+     }
+    },
+    {
+     "sel": "fieldset input[type='radio'][name='speed']",
+     "count": 3,
+     "label": {
+      "en": "all three radio buttons are inside the fieldset",
+      "es": "los tres botones de opción están dentro del fieldset"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hci-lang-attr",
+   "lang": "html",
+   "title": {
+    "en": "Declare the language",
+    "es": "Declara el idioma"
+   },
+   "prompt": {
+    "en": "Screen readers pick a voice from the page language. Add `lang=\"en\"` to `<html>`, and `lang=\"es\"` to the Spanish `<blockquote>` so it is pronounced correctly.",
+    "es": "Los lectores de pantalla eligen la voz según el idioma de la página. Agrega `lang=\"en\"` a `<html>` y `lang=\"es\"` al `<blockquote>` en español para que se pronuncie bien."
+   },
+   "starter": "<!doctype html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <title>Quote of the day</title>\n</head>\n<body>\n  <p>Today's quote, from Antonio Machado:</p>\n  <blockquote>Caminante, no hay camino, se hace camino al andar.</blockquote>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Quote of the day</title>\n</head>\n<body>\n  <p>Today's quote, from Antonio Machado:</p>\n  <blockquote lang=\"es\">Caminante, no hay camino, se hace camino al andar.</blockquote>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`<html lang=\"en\">` and `<blockquote lang=\"es\">`.",
+    "es": "`<html lang=\"en\">` y `<blockquote lang=\"es\">`."
+   },
+   "checks": [
+    {
+     "sel": "html[lang='en']",
+     "count": 1,
+     "label": {
+      "en": "the page language is English",
+      "es": "el idioma de la página es inglés"
+     }
+    },
+    {
+     "sel": "blockquote[lang='es']",
+     "count": 1,
+     "label": {
+      "en": "the quote is marked as Spanish",
+      "es": "la cita está marcada como español"
      }
     }
    ]
@@ -52439,6 +52654,978 @@
      "label": {
       "en": "the current link is bold",
       "es": "el enlace actual está en negrita"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hci-geo-mean-time",
+   "lang": "js",
+   "title": {
+    "en": "Typical time on task",
+    "es": "Tiempo típico por tarea"
+   },
+   "prompt": {
+    "en": "Write `geoMeanTime(times)` where `times` contains seconds or `null` for failed attempts. Ignore the nulls and return the geometric mean of the rest, `Math.exp(mean of Math.log(t))`, rounded to 1 decimal place. Return `null` if nobody succeeded.",
+    "es": "Escribe `geoMeanTime(times)` donde `times` contiene segundos o `null` para los intentos fallidos. Ignora los null y devuelve la media geométrica del resto, `Math.exp(media de Math.log(t))`, redondeada a 1 decimal. Devuelve `null` si nadie lo logró."
+   },
+   "starter": "function geoMeanTime(times) {\n  // your code\n}\n",
+   "solution": "function geoMeanTime(times) {\n  const ok = times.filter((t) => t !== null);\n  if (!ok.length) return null;\n  const meanLog = ok.reduce((s, t) => s + Math.log(t), 0) / ok.length;\n  return Math.round(Math.exp(meanLog) * 10) / 10;\n}\n",
+   "hint": {
+    "en": "Filter out `null`, average `Math.log(t)`, then `Math.exp` and round.",
+    "es": "Quita los `null`, promedia `Math.log(t)`, luego aplica `Math.exp` y redondea."
+   },
+   "tests": [
+    [
+     "geoMeanTime([10, 40])",
+     "20"
+    ],
+    [
+     "geoMeanTime([12, 15, null, 11, 60])",
+     "18.6"
+    ],
+    [
+     "geoMeanTime([null, null])",
+     "null"
+    ],
+    [
+     "geoMeanTime([30])",
+     "30"
+    ]
+   ]
+  },
+  {
+   "id": "hci-breadcrumb",
+   "lang": "html",
+   "title": {
+    "en": "Breadcrumb navigation",
+    "es": "Migas de pan"
+   },
+   "prompt": {
+    "en": "Show people where they are. Build `<nav aria-label=\"Breadcrumb\">` containing an `<ol>` with three `<li>`: links to `Home` and `Books`, and a last item `Klara and the Sun` marked `aria-current=\"page\"`.",
+    "es": "Muestra a la gente dónde está. Arma un `<nav aria-label=\"Breadcrumb\">` con un `<ol>` de tres `<li>`: enlaces a `Home` y `Books`, y un último elemento `Klara and the Sun` marcado con `aria-current=\"page\"`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Klara and the Sun</title>\n</head>\n<body>\n  <div class=\"crumbs\">Home > Books > Klara and the Sun</div>\n  <h1>Klara and the Sun</h1>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Klara and the Sun</title>\n</head>\n<body>\n  <nav aria-label=\"Breadcrumb\">\n    <ol>\n      <li><a href=\"/\">Home</a></li>\n      <li><a href=\"/books\">Books</a></li>\n      <li><a href=\"/books/klara\" aria-current=\"page\">Klara and the Sun</a></li>\n    </ol>\n  </nav>\n  <h1>Klara and the Sun</h1>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`<nav aria-label=\"Breadcrumb\"><ol><li><a href=\"/\">Home</a></li> ... <li><a href=\"...\" aria-current=\"page\">Klara and the Sun</a></li></ol></nav>`",
+    "es": "`<nav aria-label=\"Breadcrumb\"><ol><li><a href=\"/\">Home</a></li> ... <li><a href=\"...\" aria-current=\"page\">Klara and the Sun</a></li></ol></nav>`"
+   },
+   "checks": [
+    {
+     "sel": "nav[aria-label='Breadcrumb'] ol > li",
+     "count": 3,
+     "label": {
+      "en": "a breadcrumb nav with three list items",
+      "es": "una navegación de migas con tres elementos de lista"
+     }
+    },
+    {
+     "sel": "nav[aria-label='Breadcrumb'] [aria-current='page']",
+     "count": 1,
+     "text": "Klara and the Sun",
+     "label": {
+      "en": "the current page is marked aria-current=\"page\"",
+      "es": "la página actual está marcada con aria-current=\"page\""
+     }
+    }
+   ]
+  }
+ ],
+ "hci-cognition-perception": [
+  {
+   "id": "hci-chunk-count",
+   "lang": "js",
+   "title": {
+    "en": "Count the chunks",
+    "es": "Cuenta los chunks"
+   },
+   "prompt": {
+    "en": "Write `chunkCount(text)`. Split `text` on spaces and dashes (ignore empty pieces). A piece of up to 4 characters counts as 1 chunk; a longer piece counts as one chunk per character. Return the total.",
+    "es": "Escribe `chunkCount(text)`. Divide `text` por espacios y guiones (ignora los pedazos vacíos). Un pedazo de hasta 4 caracteres cuenta como 1 chunk; uno más largo cuenta un chunk por carácter. Devuelve el total."
+   },
+   "starter": "function chunkCount(text) {\n  // your code\n}\n",
+   "solution": "function chunkCount(text) {\n  return text.split(/[\\s-]+/).filter(Boolean)\n    .reduce((n, piece) => n + (piece.length <= 4 ? 1 : piece.length), 0);\n}\n",
+   "hint": {
+    "en": "`text.split(/[\\s-]+/).filter(Boolean)` gives the pieces; add 1 or `piece.length` for each with `reduce`.",
+    "es": "`text.split(/[\\s-]+/).filter(Boolean)` da los pedazos; suma 1 o `piece.length` por cada uno con `reduce`."
+   },
+   "tests": [
+    [
+     "chunkCount(\"4F7K2Q9M3X\")",
+     "10"
+    ],
+    [
+     "chunkCount(\"4F7-K2Q-9M3X\")",
+     "3"
+    ],
+    [
+     "chunkCount(\"55 1234 5678\")",
+     "3"
+    ],
+    [
+     "chunkCount(\"4242 4242 4242 4242\")",
+     "4"
+    ],
+    [
+     "chunkCount(\" AB12-345678 \")",
+     "7"
+    ]
+   ]
+  },
+  {
+   "id": "hci-fit-line",
+   "lang": "js",
+   "title": {
+    "en": "Fit a law to data",
+    "es": "Ajusta una ley a los datos"
+   },
+   "prompt": {
+    "en": "Write `fitLine(xs, ys)` that fits `y = a + b·x` by least squares and returns `[a, b]`, each rounded to 3 decimals. Use `b = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)²` and `a = ȳ − b·x̄`.",
+    "es": "Escribe `fitLine(xs, ys)` que ajuste `y = a + b·x` por mínimos cuadrados y devuelva `[a, b]`, cada uno redondeado a 3 decimales. Usa `b = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)²` y `a = ȳ − b·x̄`."
+   },
+   "starter": "function fitLine(xs, ys) {\n  // your code\n}\n",
+   "solution": "function fitLine(xs, ys) {\n  const n = xs.length;\n  const mx = xs.reduce((s, x) => s + x, 0) / n;\n  const my = ys.reduce((s, y) => s + y, 0) / n;\n  let sxy = 0, sxx = 0;\n  for (let i = 0; i < n; i++) {\n    sxy += (xs[i] - mx) * (ys[i] - my);\n    sxx += (xs[i] - mx) ** 2;\n  }\n  const b = sxy / sxx;\n  const round = (v) => Math.round(v * 1000) / 1000;\n  return [round(my - b * mx), round(b)];\n}\n",
+   "hint": {
+    "en": "Compute both means first, then accumulate `sxy` and `sxx` in one loop. Round with `Math.round(v * 1000) / 1000`.",
+    "es": "Calcula primero las dos medias y luego acumula `sxy` y `sxx` en un ciclo. Redondea con `Math.round(v * 1000) / 1000`."
+   },
+   "tests": [
+    [
+     "fitLine([1, 2, 3], [0.3, 0.45, 0.6])",
+     "[0.15,0.15]"
+    ],
+    [
+     "fitLine([1, 2, 3, 4], [2, 4, 6, 8])",
+     "[0,2]"
+    ],
+    [
+     "fitLine([1.58, 2.32, 3.17, 4.09], [0.35, 0.44, 0.57, 0.69])",
+     "[0.129,0.137]"
+    ]
+   ]
+  },
+  {
+   "id": "hci-flesch",
+   "lang": "js",
+   "title": {
+    "en": "Flesch reading ease",
+    "es": "Facilidad de lectura de Flesch"
+   },
+   "prompt": {
+    "en": "Write `fleschEase(words, sentences, syllables)` that returns `206.835 - 1.015 * (words / sentences) - 84.6 * (syllables / words)` rounded to 1 decimal place (as a number).",
+    "es": "Escribe `fleschEase(words, sentences, syllables)` que devuelva `206.835 - 1.015 * (words / sentences) - 84.6 * (syllables / words)` redondeado a 1 decimal (como número)."
+   },
+   "starter": "function fleschEase(words, sentences, syllables) {\n  // your code\n}\n",
+   "solution": "function fleschEase(words, sentences, syllables) {\n  const score = 206.835 - 1.015 * (words / sentences) - 84.6 * (syllables / words);\n  return Math.round(score * 10) / 10;\n}\n",
+   "hint": {
+    "en": "Compute the formula, then `Math.round(score * 10) / 10`.",
+    "es": "Calcula la fórmula y luego `Math.round(score * 10) / 10`."
+   },
+   "tests": [
+    [
+     "fleschEase(100, 5, 130)",
+     "76.6"
+    ],
+    [
+     "fleschEase(60, 2, 110)",
+     "21.3"
+    ],
+    [
+     "fleschEase(12, 3, 12)",
+     "118.2"
+    ]
+   ]
+  },
+  {
+   "id": "hci-proximity-gaps",
+   "lang": "css",
+   "title": {
+    "en": "Spacing that groups",
+    "es": "Un espaciado que agrupa"
+   },
+   "prompt": {
+    "en": "Every row has the same 12px gap, so the two sections blur together. Make the gap between rows inside a group `4px` (`.group .row + .row { margin-top: 4px; }`) and the gap between groups `24px` (`.group + .group { margin-top: 24px; }`).",
+    "es": "Todas las filas tienen el mismo espacio de 12px, así que las dos secciones se mezclan. Haz que el espacio entre filas dentro de un grupo sea de `4px` (`.group .row + .row { margin-top: 4px; }`) y el espacio entre grupos de `24px` (`.group + .group { margin-top: 24px; }`)."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Settings</title>\n  <style>\n    .row { padding: 6px; border: 1px solid #ddd; }\n    .group .row + .row { margin-top: 12px; }\n    .group + .group { margin-top: 12px; }\n  </style>\n</head>\n<body>\n  <div class=\"group\"><div class=\"row\">Name</div><div class=\"row\">Photo</div></div>\n  <div class=\"group\"><div class=\"row\">Password</div><div class=\"row\">Two-step login</div></div>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Settings</title>\n  <style>\n    .row { padding: 6px; border: 1px solid #ddd; }\n    .group .row + .row { margin-top: 4px; }\n    .group + .group { margin-top: 24px; }\n  </style>\n</head>\n<body>\n  <div class=\"group\"><div class=\"row\">Name</div><div class=\"row\">Photo</div></div>\n  <div class=\"group\"><div class=\"row\">Password</div><div class=\"row\">Two-step login</div></div>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Change the two `margin-top` values: `4px` inside groups, `24px` between groups.",
+    "es": "Cambia los dos valores de `margin-top`: `4px` dentro de los grupos y `24px` entre grupos."
+   },
+   "checks": [
+    {
+     "sel": ".group .row + .row",
+     "min": 2,
+     "style": {
+      "marginTop": "4px"
+     },
+     "label": {
+      "en": "rows inside a group are 4px apart",
+      "es": "las filas de un grupo están a 4px"
+     }
+    },
+    {
+     "sel": ".group + .group",
+     "count": 1,
+     "style": {
+      "marginTop": "24px"
+     },
+     "label": {
+      "en": "groups are 24px apart",
+      "es": "los grupos están a 24px"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hci-not-colour-only",
+   "lang": "html",
+   "title": {
+    "en": "Not by colour alone",
+    "es": "No solo con color"
+   },
+   "prompt": {
+    "en": "The two status badges are empty coloured dots. Put the words in them so meaning does not depend on colour: `.status.failed` must contain `Failed` and `.status.passed` must contain `Passed`.",
+    "es": "Las dos insignias de estado son puntos de color vacíos. Escribe las palabras dentro para que el significado no dependa del color: `.status.failed` debe contener `Failed` y `.status.passed` debe contener `Passed`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Builds</title>\n  <style>\n    .status { display: inline-block; min-width: 14px; min-height: 14px; border-radius: 999px; padding: 2px 8px; color: #fff; }\n    .failed { background: #b35900; }\n    .passed { background: #0063a6; }\n  </style>\n</head>\n<body>\n  <p>Build 41 <span class=\"status failed\"></span></p>\n  <p>Build 42 <span class=\"status passed\"></span></p>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Builds</title>\n  <style>\n    .status { display: inline-block; min-width: 14px; min-height: 14px; border-radius: 999px; padding: 2px 8px; color: #fff; }\n    .failed { background: #b35900; }\n    .passed { background: #0063a6; }\n  </style>\n</head>\n<body>\n  <p>Build 41 <span class=\"status failed\">✕ Failed</span></p>\n  <p>Build 42 <span class=\"status passed\">✓ Passed</span></p>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Write the text inside each span, for example `<span class=\"status failed\">✕ Failed</span>`.",
+    "es": "Escribe el texto dentro de cada span, por ejemplo `<span class=\"status failed\">✕ Failed</span>`."
+   },
+   "checks": [
+    {
+     "sel": ".status.failed",
+     "count": 1,
+     "text": "Failed",
+     "label": {
+      "en": "the failed badge says \"Failed\"",
+      "es": "la insignia de error dice \"Failed\""
+     }
+    },
+    {
+     "sel": ".status.passed",
+     "count": 1,
+     "text": "Passed",
+     "label": {
+      "en": "the passed badge says \"Passed\"",
+      "es": "la insignia de éxito dice \"Passed\""
+     }
+    }
+   ]
+  },
+  {
+   "id": "hci-front-load",
+   "lang": "html",
+   "title": {
+    "en": "Front-loaded headings",
+    "es": "Títulos con lo importante primero"
+   },
+   "prompt": {
+    "en": "Scanners only read the first words. Add an `<h2>` before each paragraph in the `<article>`, in this order: `Reset your password`, `Change your email`, `Delete your account`.",
+    "es": "Quien escanea solo lee las primeras palabras. Agrega un `<h2>` antes de cada párrafo del `<article>`, en este orden: `Reset your password`, `Change your email`, `Delete your account`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Help</title>\n</head>\n<body>\n  <article>\n    <p>Open Settings, then Security, then choose a new password.</p>\n    <p>Open Settings, then Profile, and type the new address.</p>\n    <p>Open Settings, then Delete. This cannot be undone.</p>\n  </article>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Help</title>\n</head>\n<body>\n  <article>\n    <h2>Reset your password</h2>\n    <p>Open Settings, then Security, then choose a new password.</p>\n    <h2>Change your email</h2>\n    <p>Open Settings, then Profile, and type the new address.</p>\n    <h2>Delete your account</h2>\n    <p>Open Settings, then Delete. This cannot be undone.</p>\n  </article>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Insert `<h2>Reset your password</h2>` above the first `<p>`, and so on.",
+    "es": "Inserta `<h2>Reset your password</h2>` arriba del primer `<p>`, y así con los demás."
+   },
+   "checks": [
+    {
+     "sel": "article h2",
+     "count": 3,
+     "label": {
+      "en": "three <h2> headings in the article",
+      "es": "tres títulos <h2> en el artículo"
+     }
+    },
+    {
+     "sel": "article h2:first-child",
+     "count": 1,
+     "text": "Reset your password",
+     "label": {
+      "en": "the first heading is \"Reset your password\"",
+      "es": "el primer título es \"Reset your password\""
+     }
+    },
+    {
+     "sel": "article h2 + p + h2 + p + h2",
+     "count": 1,
+     "text": "Delete your account",
+     "label": {
+      "en": "headings alternate with paragraphs, ending with \"Delete your account\"",
+      "es": "los títulos se alternan con párrafos y terminan con \"Delete your account\""
+     }
+    }
+   ]
+  }
+ ],
+ "hci-interaction-design": [
+  {
+   "id": "hci-feedback-for",
+   "lang": "js",
+   "title": {
+    "en": "Pick the feedback",
+    "es": "Elige la retroalimentación"
+   },
+   "prompt": {
+    "en": "Write `feedbackFor(ms)` that returns `\"none\"` below 100 ms, `\"busy\"` below 1000 ms, `\"spinner\"` up to and including 10000 ms, and `\"progress\"` above that.",
+    "es": "Escribe `feedbackFor(ms)` que devuelva `\"none\"` por debajo de 100 ms, `\"busy\"` por debajo de 1000 ms, `\"spinner\"` hasta 10000 ms inclusive y `\"progress\"` por encima."
+   },
+   "starter": "function feedbackFor(ms) {\n  // your code\n}\n",
+   "solution": "function feedbackFor(ms) {\n  if (ms < 100) return \"none\";\n  if (ms < 1000) return \"busy\";\n  if (ms <= 10000) return \"spinner\";\n  return \"progress\";\n}\n",
+   "hint": {
+    "en": "Check the thresholds from smallest to largest with `if` statements; note `<=` for 10000.",
+    "es": "Revisa los umbrales de menor a mayor con `if`; ojo con el `<=` en 10000."
+   },
+   "tests": [
+    [
+     "feedbackFor(80)",
+     "\"none\""
+    ],
+    [
+     "feedbackFor(100)",
+     "\"busy\""
+    ],
+    [
+     "feedbackFor(999)",
+     "\"busy\""
+    ],
+    [
+     "feedbackFor(10000)",
+     "\"spinner\""
+    ],
+    [
+     "feedbackFor(42000)",
+     "\"progress\""
+    ]
+   ]
+  },
+  {
+   "id": "hci-normalize-phone",
+   "lang": "js",
+   "title": {
+    "en": "A forgiving phone field",
+    "es": "Un campo de teléfono flexible"
+   },
+   "prompt": {
+    "en": "Write `normalizePhone(text)`: keep only digits, drop a leading `1` when 11 digits remain, and if exactly 10 digits are left return them as `\"(555) 123-4567\"`; otherwise return `null`.",
+    "es": "Escribe `normalizePhone(text)`: conserva solo los dígitos, quita un `1` inicial cuando quedan 11 dígitos y, si quedan exactamente 10, devuélvelos como `\"(555) 123-4567\"`; si no, devuelve `null`."
+   },
+   "starter": "function normalizePhone(text) {\n  // your code\n}\n",
+   "solution": "function normalizePhone(text) {\n  let d = text.replace(/\\D/g, \"\");\n  if (d.length === 11 && d[0] === \"1\") d = d.slice(1);\n  if (d.length !== 10) return null;\n  return \"(\" + d.slice(0, 3) + \") \" + d.slice(3, 6) + \"-\" + d.slice(6);\n}\n",
+   "hint": {
+    "en": "`text.replace(/\\D/g, \"\")` keeps the digits; then use `slice` to build the groups.",
+    "es": "`text.replace(/\\D/g, \"\")` deja los dígitos; después usa `slice` para armar los grupos."
+   },
+   "tests": [
+    [
+     "normalizePhone(\"555.123.4567\")",
+     "\"(555) 123-4567\""
+    ],
+    [
+     "normalizePhone(\"+1 (555) 123 4567\")",
+     "\"(555) 123-4567\""
+    ],
+    [
+     "normalizePhone(\"555-1234\")",
+     "null"
+    ],
+    [
+     "normalizePhone(\"21 555 123 4567\")",
+     "null"
+    ]
+   ]
+  },
+  {
+   "id": "hci-undo-stack",
+   "lang": "js",
+   "title": {
+    "en": "An undo stack",
+    "es": "Una pila de deshacer"
+   },
+   "prompt": {
+    "en": "Write `applyActions(items, actions)`. `items` is the starting array of names; each action is `\"delete NAME\"` or `\"undo\"`. A delete removes the name and remembers its position; undo puts the most recent deleted name back at that position (and does nothing if nothing was deleted). Return the final array.",
+    "es": "Escribe `applyActions(items, actions)`. `items` es el arreglo inicial de nombres; cada acción es `\"delete NAME\"` o `\"undo\"`. Un borrado quita el nombre y recuerda su posición; undo vuelve a poner el último nombre borrado en esa posición (y no hace nada si no hay borrados). Devuelve el arreglo final."
+   },
+   "starter": "function applyActions(items, actions) {\n  // your code\n}\n",
+   "solution": "function applyActions(items, actions) {\n  const list = items.slice();\n  const stack = [];\n  for (const action of actions) {\n    if (action.startsWith(\"delete \")) {\n      const name = action.slice(7);\n      const at = list.indexOf(name);\n      if (at >= 0) { list.splice(at, 1); stack.push({ name, at }); }\n    } else if (action === \"undo\" && stack.length) {\n      const last = stack.pop();\n      list.splice(last.at, 0, last.name);\n    }\n  }\n  return list;\n}\n",
+   "hint": {
+    "en": "Copy the array, push `{ name, at }` on delete, and `splice(last.at, 0, last.name)` on undo.",
+    "es": "Copia el arreglo, guarda `{ name, at }` al borrar y usa `splice(last.at, 0, last.name)` al deshacer."
+   },
+   "tests": [
+    [
+     "applyActions([\"a\", \"b\", \"c\"], [\"delete b\"])",
+     "[\"a\",\"c\"]"
+    ],
+    [
+     "applyActions([\"a\", \"b\", \"c\"], [\"delete b\", \"delete a\", \"undo\"])",
+     "[\"a\",\"c\"]"
+    ],
+    [
+     "applyActions([\"a\", \"b\", \"c\"], [\"delete a\", \"delete c\", \"undo\", \"undo\"])",
+     "[\"a\",\"b\",\"c\"]"
+    ],
+    [
+     "applyActions([\"a\"], [\"undo\"])",
+     "[\"a\"]"
+    ]
+   ]
+  },
+  {
+   "id": "hci-pair-similarity",
+   "lang": "js",
+   "title": {
+    "en": "Card-sort similarity",
+    "es": "Similitud en la clasificación de tarjetas"
+   },
+   "prompt": {
+    "en": "Write `similarity(sorts, a, b)`. `sorts` is an array of participants; each participant is an array of groups (arrays of card names). Return the percentage of participants (rounded to a whole number) who put cards `a` and `b` in the same group.",
+    "es": "Escribe `similarity(sorts, a, b)`. `sorts` es un arreglo de participantes; cada participante es un arreglo de grupos (arreglos de nombres de tarjetas). Devuelve el porcentaje de participantes (redondeado a entero) que pusieron las tarjetas `a` y `b` en el mismo grupo."
+   },
+   "starter": "function similarity(sorts, a, b) {\n  // your code\n}\n",
+   "solution": "function similarity(sorts, a, b) {\n  const together = sorts.filter((groups) => groups.some((g) => g.includes(a) && g.includes(b))).length;\n  return Math.round(100 * together / sorts.length);\n}\n",
+   "hint": {
+    "en": "For each participant, `groups.some((g) => g.includes(a) && g.includes(b))`; count with `filter(...).length`.",
+    "es": "Para cada participante, `groups.some((g) => g.includes(a) && g.includes(b))`; cuenta con `filter(...).length`."
+   },
+   "tests": [
+    [
+     "similarity([[[\"x\", \"y\"], [\"z\"]], [[\"x\"], [\"y\", \"z\"]], [[\"x\", \"y\", \"z\"]]], \"x\", \"y\")",
+     "67"
+    ],
+    [
+     "similarity([[[\"x\", \"y\"], [\"z\"]], [[\"x\"], [\"y\", \"z\"]], [[\"x\", \"y\", \"z\"]]], \"x\", \"z\")",
+     "33"
+    ],
+    [
+     "similarity([[[\"p\"], [\"q\"]]], \"p\", \"q\")",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "hci-autocomplete",
+   "lang": "html",
+   "title": {
+    "en": "Inputs that help on phones",
+    "es": "Campos que ayudan en el teléfono"
+   },
+   "prompt": {
+    "en": "Both inputs are plain text boxes. Make `#email` `type=\"email\"` with `autocomplete=\"email\"`, and `#phone` `type=\"tel\"` with `autocomplete=\"tel\"`, so phones show the right keyboard and browsers can fill them in.",
+    "es": "Los dos campos son cajas de texto comunes. Haz que `#email` sea `type=\"email\"` con `autocomplete=\"email\"`, y `#phone` `type=\"tel\"` con `autocomplete=\"tel\"`, para que los teléfonos muestren el teclado correcto y los navegadores puedan autocompletarlos."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Contact</title>\n</head>\n<body>\n  <label for=\"email\">Email</label>\n  <input id=\"email\" type=\"text\">\n  <label for=\"phone\">Phone</label>\n  <input id=\"phone\" type=\"text\">\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Contact</title>\n</head>\n<body>\n  <label for=\"email\">Email</label>\n  <input id=\"email\" type=\"email\" autocomplete=\"email\">\n  <label for=\"phone\">Phone</label>\n  <input id=\"phone\" type=\"tel\" autocomplete=\"tel\">\n</body>\n</html>\n",
+   "hint": {
+    "en": "`<input id=\"email\" type=\"email\" autocomplete=\"email\">` and `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">`.",
+    "es": "`<input id=\"email\" type=\"email\" autocomplete=\"email\">` y `<input id=\"phone\" type=\"tel\" autocomplete=\"tel\">`."
+   },
+   "checks": [
+    {
+     "sel": "input#email[type='email'][autocomplete='email']",
+     "count": 1,
+     "label": {
+      "en": "the email input has type and autocomplete \"email\"",
+      "es": "el campo de email tiene type y autocomplete \"email\""
+     }
+    },
+    {
+     "sel": "input#phone[type='tel'][autocomplete='tel']",
+     "count": 1,
+     "label": {
+      "en": "the phone input has type and autocomplete \"tel\"",
+      "es": "el campo de teléfono tiene type y autocomplete \"tel\""
+     }
+    }
+   ]
+  },
+  {
+   "id": "hci-motion-timing",
+   "lang": "css",
+   "title": {
+    "en": "Quick, eased motion",
+    "es": "Movimiento breve y suave"
+   },
+   "prompt": {
+    "en": "The toast fades in over a sluggish 1.2 s with `linear` timing. Change `.toast` to `transition: opacity 200ms ease-out;`.",
+    "es": "El aviso aparece en un lento 1,2 s con temporización `linear`. Cambia `.toast` a `transition: opacity 200ms ease-out;`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Toast</title>\n  <style>\n    .toast { padding: 10px 14px; background: #1d1d24; color: #fff; border-radius: 8px; transition: opacity 1.2s linear; }\n  </style>\n</head>\n<body>\n  <div class=\"toast\" role=\"status\">Saved</div>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Toast</title>\n  <style>\n    .toast { padding: 10px 14px; background: #1d1d24; color: #fff; border-radius: 8px; transition: opacity 200ms ease-out; }\n  </style>\n</head>\n<body>\n  <div class=\"toast\" role=\"status\">Saved</div>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Replace `1.2s linear` with `200ms ease-out` in the `transition` declaration.",
+    "es": "Reemplaza `1.2s linear` por `200ms ease-out` en la declaración `transition`."
+   },
+   "checks": [
+    {
+     "sel": ".toast",
+     "count": 1,
+     "style": {
+      "transitionDuration": "0.2s"
+     },
+     "label": {
+      "en": "the transition lasts 200ms",
+      "es": "la transición dura 200ms"
+     }
+    },
+    {
+     "sel": ".toast",
+     "count": 1,
+     "style": {
+      "transitionTimingFunction": "ease-out"
+     },
+     "label": {
+      "en": "the transition eases out",
+      "es": "la transición usa ease-out"
+     }
+    }
+   ]
+  }
+ ],
+ "hci-evaluation-methods": [
+  {
+   "id": "hci-problems-found",
+   "lang": "js",
+   "title": {
+    "en": "Problem discovery",
+    "es": "Descubrimiento de problemas"
+   },
+   "prompt": {
+    "en": "Write `problemsFound(p, n)` that returns the expected percentage of problems found by `n` users (or evaluators) when each finds a problem with probability `p`: `100 * (1 - (1 - p) ** n)`, rounded to a whole number.",
+    "es": "Escribe `problemsFound(p, n)` que devuelva el porcentaje esperado de problemas encontrados por `n` usuarios (o evaluadores) cuando cada uno encuentra un problema con probabilidad `p`: `100 * (1 - (1 - p) ** n)`, redondeado a entero."
+   },
+   "starter": "function problemsFound(p, n) {\n  // your code\n}\n",
+   "solution": "function problemsFound(p, n) {\n  return Math.round(100 * (1 - (1 - p) ** n));\n}\n",
+   "hint": {
+    "en": "Use `**` for the power and `Math.round` at the end.",
+    "es": "Usa `**` para la potencia y `Math.round` al final."
+   },
+   "tests": [
+    [
+     "problemsFound(0.31, 5)",
+     "84"
+    ],
+    [
+     "problemsFound(0.31, 1)",
+     "31"
+    ],
+    [
+     "problemsFound(0.1, 5)",
+     "41"
+    ],
+    [
+     "problemsFound(0.5, 0)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "hci-adjusted-wald",
+   "lang": "js",
+   "title": {
+    "en": "Adjusted-Wald interval",
+    "es": "Intervalo de Wald ajustado"
+   },
+   "prompt": {
+    "en": "Write `adjustedWald(x, n)` for `x` successes out of `n`, with `z = 1.96`: `p = (x + z*z/2) / (n + z*z)`, `half = z * Math.sqrt(p * (1 - p) / (n + z*z))`. Return `[low, high]` as whole percentages (rounded), clipped to 0 and 100.",
+    "es": "Escribe `adjustedWald(x, n)` para `x` éxitos de `n`, con `z = 1.96`: `p = (x + z*z/2) / (n + z*z)`, `half = z * Math.sqrt(p * (1 - p) / (n + z*z))`. Devuelve `[low, high]` como porcentajes enteros (redondeados), limitados entre 0 y 100."
+   },
+   "starter": "function adjustedWald(x, n) {\n  // your code\n}\n",
+   "solution": "function adjustedWald(x, n) {\n  const z = 1.96;\n  const p = (x + z * z / 2) / (n + z * z);\n  const half = z * Math.sqrt(p * (1 - p) / (n + z * z));\n  return [Math.max(0, p - half), Math.min(1, p + half)].map((v) => Math.round(v * 100));\n}\n",
+   "hint": {
+    "en": "Compute `p` and `half`, clip with `Math.max(0, ...)` and `Math.min(1, ...)`, then multiply by 100 and round.",
+    "es": "Calcula `p` y `half`, limita con `Math.max(0, ...)` y `Math.min(1, ...)`, y luego multiplica por 100 y redondea."
+   },
+   "tests": [
+    [
+     "adjustedWald(7, 10)",
+     "[39,90]"
+    ],
+    [
+     "adjustedWald(4, 5)",
+     "[36,98]"
+    ],
+    [
+     "adjustedWald(5, 5)",
+     "[51,100]"
+    ],
+    [
+     "adjustedWald(80, 100)",
+     "[71,87]"
+    ]
+   ]
+  },
+  {
+   "id": "hci-sus-grade",
+   "lang": "js",
+   "title": {
+    "en": "SUS letter grade",
+    "es": "Calificación SUS con letra"
+   },
+   "prompt": {
+    "en": "Write `susGrade(score)` using the main Sauro–Lewis cut-offs: `\"A\"` for 80.8 or more, `\"B\"` for 74.1 or more, `\"C\"` for 65 or more, `\"D\"` for 51.7 or more, otherwise `\"F\"`.",
+    "es": "Escribe `susGrade(score)` con los cortes principales de Sauro y Lewis: `\"A\"` para 80,8 o más, `\"B\"` para 74,1 o más, `\"C\"` para 65 o más, `\"D\"` para 51,7 o más, y `\"F\"` en otro caso."
+   },
+   "starter": "function susGrade(score) {\n  // your code\n}\n",
+   "solution": "function susGrade(score) {\n  if (score >= 80.8) return \"A\";\n  if (score >= 74.1) return \"B\";\n  if (score >= 65) return \"C\";\n  if (score >= 51.7) return \"D\";\n  return \"F\";\n}\n",
+   "hint": {
+    "en": "Check from the highest cut-off down and return at the first match.",
+    "es": "Revisa desde el corte más alto hacia abajo y devuelve en la primera coincidencia."
+   },
+   "tests": [
+    [
+     "susGrade(85)",
+     "\"A\""
+    ],
+    [
+     "susGrade(68)",
+     "\"C\""
+    ],
+    [
+     "susGrade(74.1)",
+     "\"B\""
+    ],
+    [
+     "susGrade(51.6)",
+     "\"F\""
+    ],
+    [
+     "susGrade(60)",
+     "\"D\""
+    ]
+   ]
+  },
+  {
+   "id": "hci-two-proportion-z",
+   "lang": "js",
+   "title": {
+    "en": "Two-proportion z",
+    "es": "z de dos proporciones"
+   },
+   "prompt": {
+    "en": "Write `abZ(convA, nA, convB, nB)` returning the z statistic, rounded to 2 decimals: `pool = (convA + convB) / (nA + nB)`, `z = (convB/nB - convA/nA) / Math.sqrt(pool * (1 - pool) * (1/nA + 1/nB))`.",
+    "es": "Escribe `abZ(convA, nA, convB, nB)` que devuelva el estadístico z, redondeado a 2 decimales: `pool = (convA + convB) / (nA + nB)`, `z = (convB/nB - convA/nA) / Math.sqrt(pool * (1 - pool) * (1/nA + 1/nB))`."
+   },
+   "starter": "function abZ(convA, nA, convB, nB) {\n  // your code\n}\n",
+   "solution": "function abZ(convA, nA, convB, nB) {\n  const pool = (convA + convB) / (nA + nB);\n  const z = (convB / nB - convA / nA) / Math.sqrt(pool * (1 - pool) * (1 / nA + 1 / nB));\n  return Math.round(z * 100) / 100;\n}\n",
+   "hint": {
+    "en": "Compute the pooled rate first, then the difference of the two rates divided by the standard error.",
+    "es": "Calcula primero la tasa combinada y luego la diferencia de las dos tasas dividida por el error estándar."
+   },
+   "tests": [
+    [
+     "abZ(120, 2400, 156, 2400)",
+     "2.23"
+    ],
+    [
+     "abZ(30, 600, 42, 600)",
+     "1.46"
+    ],
+    [
+     "abZ(50, 1000, 50, 1000)",
+     "0"
+    ],
+    [
+     "abZ(60, 1000, 40, 1000)",
+     "-2.05"
+    ]
+   ]
+  },
+  {
+   "id": "hci-biggest-drop",
+   "lang": "js",
+   "title": {
+    "en": "Find the funnel leak",
+    "es": "Encuentra la fuga del embudo"
+   },
+   "prompt": {
+    "en": "Write `biggestDrop(steps)` where `steps` is an array of `[name, users]` pairs in funnel order. Return the name of the step whose conversion from the previous step (`users / previousUsers`) is lowest. Ignore the first step.",
+    "es": "Escribe `biggestDrop(steps)` donde `steps` es un arreglo de pares `[name, users]` en el orden del embudo. Devuelve el nombre del paso cuya conversión desde el paso anterior (`users / previousUsers`) es la más baja. Ignora el primer paso."
+   },
+   "starter": "function biggestDrop(steps) {\n  // your code\n}\n",
+   "solution": "function biggestDrop(steps) {\n  let worst = null, worstRate = Infinity;\n  for (let i = 1; i < steps.length; i++) {\n    const rate = steps[i][1] / steps[i - 1][1];\n    if (rate < worstRate) { worstRate = rate; worst = steps[i][0]; }\n  }\n  return worst;\n}\n",
+   "hint": {
+    "en": "Loop from index 1, compare `steps[i][1] / steps[i - 1][1]` with the lowest rate so far.",
+    "es": "Recorre desde el índice 1 y compara `steps[i][1] / steps[i - 1][1]` con la tasa más baja hasta ahora."
+   },
+   "tests": [
+    [
+     "biggestDrop([[\"Product\", 10000], [\"Cart\", 4200], [\"Shipping\", 1300], [\"Paid\", 610]])",
+     "\"Shipping\""
+    ],
+    [
+     "biggestDrop([[\"Visit\", 1000], [\"Sign up\", 100], [\"Verify\", 90]])",
+     "\"Sign up\""
+    ],
+    [
+     "biggestDrop([[\"A\", 100], [\"B\", 90], [\"C\", 45]])",
+     "\"C\""
+    ]
+   ]
+  },
+  {
+   "id": "hci-seq-question",
+   "lang": "html",
+   "title": {
+    "en": "A Single Ease Question",
+    "es": "Una Single Ease Question"
+   },
+   "prompt": {
+    "en": "Build the post-task question: a `<fieldset>` whose `<legend>` reads `Overall, how difficult or easy was the task to complete?`, containing seven radio buttons with `name=\"seq\"` (values 1 to 7), each with a `<label>`.",
+    "es": "Arma la pregunta posterior a la tarea: un `<fieldset>` cuyo `<legend>` diga `Overall, how difficult or easy was the task to complete?`, con siete botones de opción con `name=\"seq\"` (valores 1 a 7), cada uno con su `<label>`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>After the task</title>\n</head>\n<body>\n  <form>\n    <p>How was it?</p>\n    <input type=\"text\" name=\"seq\">\n    <button>Next</button>\n  </form>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>After the task</title>\n</head>\n<body>\n  <form>\n    <fieldset>\n      <legend>Overall, how difficult or easy was the task to complete?</legend>\n      <label><input type=\"radio\" name=\"seq\" value=\"1\"> 1 Very difficult</label>\n      <label><input type=\"radio\" name=\"seq\" value=\"2\"> 2</label>\n      <label><input type=\"radio\" name=\"seq\" value=\"3\"> 3</label>\n      <label><input type=\"radio\" name=\"seq\" value=\"4\"> 4</label>\n      <label><input type=\"radio\" name=\"seq\" value=\"5\"> 5</label>\n      <label><input type=\"radio\" name=\"seq\" value=\"6\"> 6</label>\n      <label><input type=\"radio\" name=\"seq\" value=\"7\"> 7 Very easy</label>\n    </fieldset>\n    <button>Next</button>\n  </form>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Wrap each `<input type=\"radio\" name=\"seq\" value=\"1\">` in a `<label>` with its text, inside a `<fieldset>` with the `<legend>` first.",
+    "es": "Envuelve cada `<input type=\"radio\" name=\"seq\" value=\"1\">` en un `<label>` con su texto, dentro de un `<fieldset>` con el `<legend>` primero."
+   },
+   "checks": [
+    {
+     "sel": "fieldset legend",
+     "count": 1,
+     "text": "how difficult or easy was the task",
+     "label": {
+      "en": "a legend asks the SEQ question",
+      "es": "un legend hace la pregunta SEQ"
+     }
+    },
+    {
+     "sel": "fieldset input[type='radio'][name='seq']",
+     "count": 7,
+     "attr": "value",
+     "label": {
+      "en": "seven radio buttons named \"seq\" with values",
+      "es": "siete botones de opción llamados \"seq\" con valores"
+     }
+    },
+    {
+     "sel": "fieldset label input[type='radio']",
+     "count": 7,
+     "label": {
+      "en": "every radio button has a label",
+      "es": "cada botón de opción tiene su label"
+     }
+    }
+   ]
+  }
+ ],
+ "hci-emerging-ethical": [
+  {
+   "id": "hci-visual-angle",
+   "lang": "js",
+   "title": {
+    "en": "Visual angle",
+    "es": "Ángulo visual"
+   },
+   "prompt": {
+    "en": "Write `visualAngle(size, distance)` that returns `2 * atan(size / (2 * distance))` in degrees, rounded to 2 decimals. Both arguments are in metres.",
+    "es": "Escribe `visualAngle(size, distance)` que devuelva `2 * atan(size / (2 * distance))` en grados, redondeado a 2 decimales. Ambos argumentos están en metros."
+   },
+   "starter": "function visualAngle(size, distance) {\n  // your code\n}\n",
+   "solution": "function visualAngle(size, distance) {\n  const deg = 2 * Math.atan(size / (2 * distance)) * 180 / Math.PI;\n  return Math.round(deg * 100) / 100;\n}\n",
+   "hint": {
+    "en": "`Math.atan` returns radians; multiply by `180 / Math.PI`.",
+    "es": "`Math.atan` devuelve radianes; multiplica por `180 / Math.PI`."
+   },
+   "tests": [
+    [
+     "visualAngle(0.02, 2)",
+     "0.57"
+    ],
+    [
+     "visualAngle(0.06, 2)",
+     "1.72"
+    ],
+    [
+     "visualAngle(1, 0.5)",
+     "90"
+    ],
+    [
+     "visualAngle(0.035, 0.45)",
+     "4.45"
+    ]
+   ]
+  },
+  {
+   "id": "hci-ai-mode",
+   "lang": "js",
+   "title": {
+    "en": "Act on confidence",
+    "es": "Actuar según la confianza"
+   },
+   "prompt": {
+    "en": "Write `aiMode(confidence, threshold)` where `threshold` is an object `{ auto, suggest }`. Return `\"auto\"` if confidence ≥ `threshold.auto`, `\"suggest\"` if ≥ `threshold.suggest`, else `\"silent\"`.",
+    "es": "Escribe `aiMode(confidence, threshold)` donde `threshold` es un objeto `{ auto, suggest }`. Devuelve `\"auto\"` si la confianza es ≥ `threshold.auto`, `\"suggest\"` si es ≥ `threshold.suggest`, y `\"silent\"` en otro caso."
+   },
+   "starter": "function aiMode(confidence, threshold) {\n  // your code\n}\n",
+   "solution": "function aiMode(confidence, threshold) {\n  if (confidence >= threshold.auto) return \"auto\";\n  if (confidence >= threshold.suggest) return \"suggest\";\n  return \"silent\";\n}\n",
+   "hint": {
+    "en": "Two `if` checks from the highest threshold down.",
+    "es": "Dos `if`, desde el umbral más alto hacia abajo."
+   },
+   "tests": [
+    [
+     "aiMode(0.97, { auto: 0.9, suggest: 0.6 })",
+     "\"auto\""
+    ],
+    [
+     "aiMode(0.71, { auto: 0.9, suggest: 0.6 })",
+     "\"suggest\""
+    ],
+    [
+     "aiMode(0.41, { auto: 0.9, suggest: 0.6 })",
+     "\"silent\""
+    ],
+    [
+     "aiMode(0.9, { auto: 0.95, suggest: 0.9 })",
+     "\"suggest\""
+    ]
+   ]
+  },
+  {
+   "id": "hci-no-match",
+   "lang": "js",
+   "title": {
+    "en": "Escalating re-prompts",
+    "es": "Reindicaciones escalonadas"
+   },
+   "prompt": {
+    "en": "Write `noMatchPrompt(misses, question, examples)` for a voice app. After 1 miss return `\"Sorry, \" + question`; after 2 misses return `\"You can say \" + examples.join(\" or \") + \".\"`; after 3 or more return `\"Let me get someone to help.\"`.",
+    "es": "Escribe `noMatchPrompt(misses, question, examples)` para una app de voz. Tras 1 fallo devuelve `\"Sorry, \" + question`; tras 2 fallos devuelve `\"You can say \" + examples.join(\" or \") + \".\"`; tras 3 o más devuelve `\"Let me get someone to help.\"`."
+   },
+   "starter": "function noMatchPrompt(misses, question, examples) {\n  // your code\n}\n",
+   "solution": "function noMatchPrompt(misses, question, examples) {\n  if (misses <= 1) return \"Sorry, \" + question;\n  if (misses === 2) return \"You can say \" + examples.join(\" or \") + \".\";\n  return \"Let me get someone to help.\";\n}\n",
+   "hint": {
+    "en": "Branch on `misses`; use `examples.join(\" or \")` for the second prompt.",
+    "es": "Ramifica según `misses`; usa `examples.join(\" or \")` para la segunda indicación."
+   },
+   "tests": [
+    [
+     "noMatchPrompt(1, \"how many people?\", [\"two people\", \"four of us\"])",
+     "\"Sorry, how many people?\""
+    ],
+    [
+     "noMatchPrompt(2, \"how many people?\", [\"two people\", \"four of us\"])",
+     "\"You can say two people or four of us.\""
+    ],
+    [
+     "noMatchPrompt(3, \"what time?\", [\"7 pm\"])",
+     "\"Let me get someone to help.\""
+    ]
+   ]
+  },
+  {
+   "id": "hci-cancel-symmetry",
+   "lang": "js",
+   "title": {
+    "en": "Cancel as easily as you join",
+    "es": "Cancelar tan fácil como suscribirse"
+   },
+   "prompt": {
+    "en": "Write `cancelAudit(joinSteps, cancelSteps)`. Return `\"fair\"` if cancelling takes no more steps than joining; otherwise return `\"obstruction: +N steps\"` where N is the difference.",
+    "es": "Escribe `cancelAudit(joinSteps, cancelSteps)`. Devuelve `\"fair\"` si cancelar no lleva más pasos que suscribirse; si no, devuelve `\"obstruction: +N steps\"`, donde N es la diferencia."
+   },
+   "starter": "function cancelAudit(joinSteps, cancelSteps) {\n  // your code\n}\n",
+   "solution": "function cancelAudit(joinSteps, cancelSteps) {\n  if (cancelSteps <= joinSteps) return \"fair\";\n  return \"obstruction: +\" + (cancelSteps - joinSteps) + \" steps\";\n}\n",
+   "hint": {
+    "en": "Compare the two numbers and build the string with `+`.",
+    "es": "Compara los dos números y arma la cadena con `+`."
+   },
+   "tests": [
+    [
+     "cancelAudit(2, 6)",
+     "\"obstruction: +4 steps\""
+    ],
+    [
+     "cancelAudit(2, 2)",
+     "\"fair\""
+    ],
+    [
+     "cancelAudit(3, 1)",
+     "\"fair\""
+    ]
+   ]
+  },
+  {
+   "id": "hci-rtl-markup",
+   "lang": "html",
+   "title": {
+    "en": "Right-to-left done right",
+    "es": "De derecha a izquierda, bien hecho"
+   },
+   "prompt": {
+    "en": "The Arabic greeting is right-aligned with CSS only. Mark the paragraph `p.ar` with `dir=\"rtl\"` and `lang=\"ar\"` so the browser and screen readers handle it properly.",
+    "es": "El saludo en árabe está alineado a la derecha solo con CSS. Marca el párrafo `p.ar` con `dir=\"rtl\"` y `lang=\"ar\"` para que el navegador y los lectores de pantalla lo manejen bien."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Welcome</title>\n  <style>\n    .ar { text-align: right; }\n  </style>\n</head>\n<body>\n  <p>Welcome to the shop!</p>\n  <p class=\"ar\">مرحبا بك في المتجر!</p>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Welcome</title>\n</head>\n<body>\n  <p>Welcome to the shop!</p>\n  <p class=\"ar\" dir=\"rtl\" lang=\"ar\">مرحبا بك في المتجر!</p>\n</body>\n</html>\n",
+   "hint": {
+    "en": "`<p class=\"ar\" dir=\"rtl\" lang=\"ar\">...</p>`; the CSS rule is no longer needed.",
+    "es": "`<p class=\"ar\" dir=\"rtl\" lang=\"ar\">...</p>`; la regla de CSS ya no hace falta."
+   },
+   "checks": [
+    {
+     "sel": "p.ar[lang='ar']",
+     "count": 1,
+     "label": {
+      "en": "the paragraph has lang=\"ar\"",
+      "es": "el párrafo tiene lang=\"ar\""
+     }
+    },
+    {
+     "sel": "p.ar",
+     "count": 1,
+     "style": {
+      "direction": "rtl"
+     },
+     "label": {
+      "en": "the paragraph runs right to left (dir=\"rtl\")",
+      "es": "el párrafo va de derecha a izquierda (dir=\"rtl\")"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hci-ai-controls",
+   "lang": "html",
+   "title": {
+    "en": "An AI suggestion with controls",
+    "es": "Una sugerencia de IA con controles"
+   },
+   "prompt": {
+    "en": "The AI summary is shown with no way to question or reverse it. Inside `.suggestion`, add two `<button type=\"button\">` elements: one labelled `Why this summary?` and one labelled `Undo`.",
+    "es": "El resumen de la IA se muestra sin forma de cuestionarlo ni revertirlo. Dentro de `.suggestion`, agrega dos elementos `<button type=\"button\">`: uno con el texto `Why this summary?` y otro con `Undo`."
+   },
+   "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Inbox</title>\n</head>\n<body>\n  <div class=\"suggestion\">\n    <p><strong>AI summary:</strong> Your landlord asks to move the inspection to Friday.</p>\n  </div>\n</body>\n</html>\n",
+   "solution": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Inbox</title>\n</head>\n<body>\n  <div class=\"suggestion\">\n    <p><strong>AI summary:</strong> Your landlord asks to move the inspection to Friday.</p>\n    <button type=\"button\">Why this summary?</button>\n    <button type=\"button\">Undo</button>\n  </div>\n</body>\n</html>\n",
+   "hint": {
+    "en": "Add `<button type=\"button\">Why this summary?</button>` and `<button type=\"button\">Undo</button>` after the paragraph.",
+    "es": "Agrega `<button type=\"button\">Why this summary?</button>` y `<button type=\"button\">Undo</button>` después del párrafo."
+   },
+   "checks": [
+    {
+     "sel": ".suggestion button[type='button']",
+     "min": 2,
+     "text": "Why",
+     "label": {
+      "en": "a \"Why this summary?\" button",
+      "es": "un botón \"Why this summary?\""
+     }
+    },
+    {
+     "sel": ".suggestion button[type='button']",
+     "min": 2,
+     "text": "Undo",
+     "label": {
+      "en": "an \"Undo\" button",
+      "es": "un botón \"Undo\""
      }
     }
    ]

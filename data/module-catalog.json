@@ -353,6 +353,10 @@
   "hci-design",
   "hci-accessibility",
   "hci-research",
+  "hci-cognition-perception",
+  "hci-interaction-design",
+  "hci-evaluation-methods",
+  "hci-emerging-ethical",
   "eth-foundations",
   "eth-privacy",
   "eth-ai-fairness",
@@ -845,7 +849,11 @@
   "sp-allocators": "systems-programming",
   "sp-signals-ipc": "systems-programming",
   "sp-threads-sync": "systems-programming",
-  "sp-debugging-performance": "systems-programming"
+  "sp-debugging-performance": "systems-programming",
+  "hci-cognition-perception": "hci",
+  "hci-interaction-design": "hci",
+  "hci-evaluation-methods": "hci",
+  "hci-emerging-ethical": "hci"
  },
  "modules": [
   {
@@ -5788,6 +5796,74 @@
    "es": {
     "title": "Investigación, prototipos y pruebas",
     "description": "El lado de la evidencia en el diseño: investigación de usuarios con entrevistas, encuestas y personas, arquitectura de la información con clasificación de tarjetas y un mapa del sitio, prototipos del papel al wireframe y al interactivo, pruebas de usabilidad con tareas, pensamiento en voz alta, tasa de éxito, tiempo por tarea y SUS, y la ética de los patrones oscuros."
+   }
+  },
+  {
+   "id": "hci-cognition-perception",
+   "title": "Perception and Cognition",
+   "description": "The human side of the interface, measured: working-memory limits and chunking, fitting Fitts's and Hick's laws to trial data with regression and throughput, Gestalt grouping computed from spacing, colour-vision deficiency simulated in CIELAB, and reading patterns with readability scores, ending in a cognitive audit of a checkout.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Memory, Attention and Chunking",
+    "Measuring Fitts's and Hick's Laws",
+    "Gestalt Principles in Depth",
+    "Colour Perception and Colour-Vision Deficiency",
+    "Reading Patterns and Scannable Text"
+   ],
+   "es": {
+    "title": "Percepción y cognición",
+    "description": "El lado humano de la interfaz, medido: los límites de la memoria de trabajo y la agrupación en chunks, el ajuste de las leyes de Fitts y de Hick a datos de ensayos con regresión y throughput, la agrupación Gestalt calculada a partir del espaciado, la deficiencia en la visión del color simulada en CIELAB y los patrones de lectura con índices de legibilidad, cerrando con una auditoría cognitiva de un proceso de pago."
+   }
+  },
+  {
+   "id": "hci-interaction-design",
+   "title": "Interaction Design in Depth",
+   "description": "How an interface behaves moment to moment: feedback matched to Nielsen's response-time limits, microinteractions and easing curves with reduced motion, error prevention with forgiving formats and undo stacks, the Constraint Validation API and validation timing, and card-sort clustering with tree testing, ending in a send-money flow that prevents, explains and undoes.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Feedback and Response Time Limits",
+    "Microinteractions and Motion",
+    "Error Prevention and Recovery",
+    "Forms and Input Design in Depth",
+    "Card Sort Analysis and Tree Testing"
+   ],
+   "es": {
+    "title": "Diseño de interacción a fondo",
+    "description": "Cómo se comporta una interfaz momento a momento: la retroalimentación según los límites de tiempo de respuesta de Nielsen, las microinteracciones y las curvas de aceleración con movimiento reducido, la prevención de errores con formatos flexibles y pilas de deshacer, la Constraint Validation API y el momento de validar, y el agrupamiento de clasificaciones de tarjetas con pruebas de árbol, cerrando con un flujo para enviar dinero que previene, explica y deshace."
+   }
+  },
+  {
+   "id": "hci-evaluation-methods",
+   "title": "Evaluation Methods",
+   "description": "Evaluating designs with rigour: heuristic evaluation with several evaluators and severity ratings, the cognitive walkthrough, test protocols and how many participants you need, SUS scoring with confidence intervals, grades and SEQ, and A/B tests with significance, sample size and funnel analytics, ending in one prioritised report triangulated from four methods.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Heuristic Evaluation in Depth",
+    "Cognitive Walkthrough",
+    "Test Protocols and Sample Size",
+    "SUS and Standard Questionnaires",
+    "A/B Testing, Analytics and Funnels"
+   ],
+   "es": {
+    "title": "Métodos de evaluación",
+    "description": "Evaluar diseños con rigor: la evaluación heurística con varios evaluadores y escalas de gravedad, el recorrido cognitivo, los protocolos de prueba y cuántos participantes necesitas, el puntaje SUS con intervalos de confianza, calificaciones y SEQ, y las pruebas A/B con significancia, tamaño de muestra y analítica de embudos, cerrando con un informe priorizado que triangula cuatro métodos."
+   }
+  },
+  {
+   "id": "hci-emerging-ethical",
+   "title": "Emerging Interfaces and Ethical Design",
+   "description": "Interaction beyond the screen and design with responsibility: voice dialogue with slot filling, confirmations and no-match escalation, spatial UI measured in visual angle, AI features that act on confidence, explain themselves and stay calibrated, a dark-pattern audit with a research taxonomy, and inclusive, international design with Intl, plurals and RTL, ending in a capstone redesign of a cancel flow.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Voice and Conversational Interfaces",
+    "AR, VR and Spatial Interaction",
+    "Designing AI Features: Explainability, Trust and Control",
+    "Auditing Dark Patterns and Ethical Design",
+    "Inclusive and Cross-Cultural Design"
+   ],
+   "es": {
+    "title": "Interfaces emergentes y diseño ético",
+    "description": "La interacción más allá de la pantalla y el diseño con responsabilidad: diálogo por voz con llenado de datos, confirmaciones y escalamiento cuando no se entiende, interfaces espaciales medidas en ángulo visual, funciones de IA que actúan según su confianza, se explican y están calibradas, una auditoría de patrones oscuros con una taxonomía de investigación, y diseño inclusivo e internacional con Intl, plurales y RTL, cerrando con un proyecto final de rediseño de un flujo de cancelación."
    }
   },
   {

@@ -486,7 +486,7 @@ const ROUTE_PAGES = [
         route: '/hci',
         filename: 'hci.html',
         title: 'Human-Computer Interaction | CS Course Atlas',
-        description: 'Learn human-computer interaction and evidence-based UX design with live web pages: usability and how to measure it, mental models, affordances and signifiers, Nielsen\'s 10 heuristics, Hick\'s and Fitts\'s laws, visual hierarchy and Gestalt, typography, WCAG colour contrast, forms and error messages, loading and empty states, semantic HTML, screen readers, keyboard focus, ARIA, accessibility testing, user research, card sorting, prototyping, usability testing and dark patterns.',
+        description: 'Learn human-computer interaction and evidence-based UX design with live web pages: usability, mental models, Nielsen\'s heuristics, Hick\'s and Fitts\'s laws, visual hierarchy, WCAG contrast, forms, semantic HTML, keyboard focus, ARIA, user research, card sorting and usability testing, then working memory, Gestalt and colour-vision deficiency, microinteractions, validation and tree testing, heuristic evaluation, cognitive walkthroughs, SUS and A/B statistics, voice, VR and AI interfaces, dark-pattern audits and inclusive design.',
         heading: 'Human-Computer Interaction',
         lead: 'Design interfaces people can actually use, and test that they can.',
         moduleCategory: 'hci'

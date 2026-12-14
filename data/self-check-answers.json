@@ -2472,6 +2472,46 @@
     { "en": "(1 + 1 + 0 + 0.5 + 1) / 5 = 3.5 / 5 = 70%.",
       "es": "(1 + 1 + 0 + 0.5 + 1) / 5 = 3.5 / 5 = 70%." }
   ],
+  "hci-cognition-perception": [
+    { "en": "Unbroken, the code is ten separate characters to hold, far above the roughly four chunks working memory keeps. Split into three short groups it becomes three chunks, so people can glance once per group and type it without losing their place.",
+      "es": "Sin separar, el código son diez caracteres sueltos que retener, muy por encima de los cuatro chunks que guarda la memoria de trabajo. Dividido en tres grupos cortos se vuelven tres chunks, así la persona mira una vez por grupo y lo escribe sin perderse." },
+    { "en": "ID = log2(256/32 + 1) = log2(9) ≈ 3.17 bits, so MT ≈ 0.12 + 0.14 × 3.17 ≈ 0.56 s.",
+      "es": "ID = log2(256/32 + 1) = log2(9) ≈ 3,17 bits, así que MT ≈ 0,12 + 0,14 × 3,17 ≈ 0,56 s." },
+    { "en": "With equal gaps, proximity gives no boundary, so people see one long list (or group by accident). Make gaps inside a section small and gaps between sections at least twice as large, and add a shared region such as a card or a heading.",
+      "es": "Con espacios iguales la proximidad no marca ningún límite, así que la gente ve una sola lista larga (o agrupa por accidente). Haz pequeños los espacios dentro de una sección y al menos el doble de grandes entre secciones, y agrega una región compartida como una tarjeta o un título." },
+    { "en": "Contrast measures the lightness difference with the background, not the difference between the two colours. Red and green of similar lightness collapse to nearly the same yellowish tone for a deuteranope, so add text, icons or patterns, or choose colours that differ in lightness and in blue–orange.",
+      "es": "El contraste mide la diferencia de luminosidad con el fondo, no la diferencia entre los dos colores. Un rojo y un verde de luminosidad parecida se vuelven casi el mismo tono amarillento para una persona con deuteranopía, así que agrega texto, íconos o patrones, o elige colores que difieran en luminosidad y en el eje azul–naranja." }
+  ],
+  "hci-interaction-design": [
+    { "en": "Over 10 seconds, so a determinate progress bar with a percentage and an estimate of time left, plus a Cancel button and ideally the option to continue in the background and be notified.",
+      "es": "Supera los 10 segundos, así que corresponde una barra de progreso determinada con porcentaje y una estimación del tiempo restante, más un botón Cancelar e idealmente la opción de seguir en segundo plano y avisar al terminar." },
+    { "en": "Trigger: the click or tap on the button. Rules: toggle liked/unliked and add or subtract one. Feedback: filled heart, new count, a short scale animation and a status announcement. Loops and modes: what happens on repeat taps or offline (for example, queue the like and sync later).",
+      "es": "Disparador: el clic o toque en el botón. Reglas: alternar entre me gusta y no, y sumar o restar uno. Retroalimentación: el corazón relleno, el nuevo número, una breve animación de escala y un anuncio de estado. Ciclos y modos: qué pasa con toques repetidos o sin conexión (por ejemplo, encolar el me gusta y sincronizar después)." },
+    { "en": "When the action truly cannot be undone or reversed later (sending a payment that cannot be recalled, permanently wiping data), and it is rare enough that people read the dialog. Make the dialog specific, naming the object and the consequence.",
+      "es": "Cuando la acción realmente no se puede deshacer ni revertir después (enviar un pago que no se puede recuperar, borrar datos para siempre), y es lo bastante rara como para que la gente lea el diálogo. Haz el diálogo específico, nombrando el objeto y la consecuencia." },
+    { "en": "Success is 5/6 ≈ 83% and directness is 3/6 = 50%. People eventually find the page, but half first look in the wrong branch, so a label or the grouping is misleading: check where they went first and consider renaming or cross-linking.",
+      "es": "El éxito es 5/6 ≈ 83% y la franqueza 3/6 = 50%. La gente termina encontrando la página, pero la mitad busca primero en la rama equivocada, así que una etiqueta o la agrupación confunde: revisa adónde fueron primero y considera renombrar o agregar enlaces cruzados." }
+  ],
+  "hci-evaluation-methods": [
+    { "en": "1 − (1 − 0.31)³ = 1 − 0.69³ ≈ 1 − 0.33 = 0.67, so about two thirds of the problems.",
+      "es": "1 − (1 − 0,31)³ = 1 − 0,69³ ≈ 1 − 0,33 = 0,67, así que más o menos dos tercios de los problemas." },
+    { "en": "Will users try to achieve the right effect? Will they notice the correct action is available? Will they connect that action with the effect they want? After acting, will they see progress toward their goal?",
+      "es": "¿Intentará la persona lograr el efecto correcto? ¿Notará que la acción correcta está disponible? ¿Asociará esa acción con el efecto que busca? Después de actuar, ¿verá que avanza hacia su objetivo?" },
+    { "en": "About 48% to 95%. The observed 80% is compatible with anything from \"half fail\" to \"almost everyone succeeds\", so ten users show the task mostly works but cannot support a precise claim or a comparison with a close competitor.",
+      "es": "Más o menos del 48% al 95%. El 80% observado es compatible con cualquier cosa entre \"la mitad falla\" y \"casi todos lo logran\", así que diez usuarios muestran que la tarea funciona en general pero no sostienen una afirmación precisa ni una comparación con un competidor parecido." },
+    { "en": "Repeated peeking with a stop-at-significance rule gives many chances for random noise to cross 0.05, so the real false-positive rate is much higher than 5%. Fix the sample size in advance (about 8,000 per arm for 5% → 6%) or use a sequential method designed for repeated looks.",
+      "es": "Mirar una y otra vez con la regla de detenerse al ser significativo da muchas oportunidades para que el ruido aleatorio cruce 0,05, así que la tasa real de falsos positivos es mucho mayor al 5%. Fija el tamaño de muestra de antemano (unos 8.000 por grupo para pasar de 5% a 6%) o usa un método secuencial pensado para mirar varias veces." }
+  ],
+  "hci-emerging-ethical": [
+    { "en": "Implicitly while gathering low-risk details (repeat what was understood inside the next question, \"A table for 4, tomorrow. What time?\"), so mistakes can be corrected without extra turns. Explicitly before an action with consequences, such as committing the booking or a payment, with a yes/no question.",
+      "es": "De forma implícita mientras se recolectan datos de bajo riesgo (repitiendo lo entendido dentro de la siguiente pregunta, \"Una mesa para 4, mañana. ¿A qué hora?\"), así los errores se corrigen sin turnos extra. De forma explícita antes de una acción con consecuencias, como confirmar la reserva o un pago, con una pregunta de sí o no." },
+    { "en": "2 × atan(0.02 / 4) ≈ 0.57°, below the 1° minimum (and far below the 2° ideal) for ray pointing. Make it about 6–7 cm, or bring it closer.",
+      "es": "2 × atan(0,02 / 4) ≈ 0,57°, por debajo del mínimo de 1° (y lejos del ideal de 2°) para apuntar con rayo. Hazlo de unos 6–7 cm o acércalo." },
+    { "en": "Suggest it rather than apply it: show \"dog?\" as a suggestion the user can confirm or dismiss. At that confidence it is wrong often enough that applying it silently would erode trust and pollute search results.",
+      "es": "Sugerirla en lugar de aplicarla: mostrar \"¿perro?\" como sugerencia que la persona puede confirmar o descartar. Con esa confianza se equivoca lo bastante seguido como para que aplicarla en silencio erosione la confianza y ensucie los resultados de búsqueda." },
+    { "en": "Languages have different plural categories: English has one and other, Arabic six, Polish and Russian use few and many, and some languages have no plural at all. Use Intl.PluralRules (or a message format such as ICU MessageFormat) to choose the right translated string for each count.",
+      "es": "Los idiomas tienen categorías de plural distintas: el inglés tiene one y other, el árabe seis, el polaco y el ruso usan few y many, y algunos idiomas no tienen plural. Usa Intl.PluralRules (o un formato de mensajes como ICU MessageFormat) para elegir la cadena traducida correcta según la cantidad." }
+  ],
   "eth-foundations": [
     { "en": "Because the bugs became deadly only through other decisions: the hardware interlocks of earlier models were removed and safety was left to software, code was reused without new analysis, error messages were cryptic, and early incident reports were dismissed. Fixing the race condition alone would not have fixed the process that let it hurt people.",
       "es": "Porque los errores solo se volvieron mortales por otras decisiones: se quitaron los bloqueos de hardware de modelos anteriores y la seguridad quedó en manos del software, se reutilizó código sin un nuevo análisis, los mensajes de error eran crípticos y se descartaron los primeros reportes de incidentes. Corregir solo la condición de carrera no habría corregido el proceso que permitió que dañara a personas." },

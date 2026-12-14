@@ -1804,6 +1804,28 @@ window.COURSE_CURRICULUM = {
           "hci-accessibility",
           "hci-research"
         ]
+      },
+      {
+        "id": "hci-human-interaction",
+        "title": {
+          "en": "Human Abilities and Interaction",
+          "es": "Capacidades humanas e interacción"
+        },
+        "modules": [
+          "hci-cognition-perception",
+          "hci-interaction-design"
+        ]
+      },
+      {
+        "id": "hci-evaluation-responsibility",
+        "title": {
+          "en": "Evaluation and Responsible Design",
+          "es": "Evaluación y diseño responsable"
+        },
+        "modules": [
+          "hci-evaluation-methods",
+          "hci-emerging-ethical"
+        ]
       }
     ],
     "ethics": [
@@ -101773,12 +101795,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: pick an app you use daily and write down one moment where it did not do what you expected. What was your mental model?",
           "Core: evaluate a sign-up page of a real site against all 10 heuristics; list at least five findings with a severity from 0 to 4.",
           "Core: find a menu or dropdown with more than 15 options and redesign it with groups, defaults or search.",
+          "Core: open a page you built, list every action that cannot be undone, and replace one \"Are you sure?\" dialog with an undo toast.",
           "Stretch: measure every button on one of your Web Basics pages with DevTools and enlarge any smaller than 44 px on touch layouts."
         ],
         "es": [
           "Calentamiento: elige una app que uses a diario y anota un momento en que no hizo lo que esperabas. ¿Cuál era tu modelo mental?",
           "Núcleo: evalúa la página de registro de un sitio real con las 10 heurísticas; anota al menos cinco hallazgos con una gravedad de 0 a 4.",
           "Núcleo: busca un menú o lista desplegable con más de 15 opciones y rediséñalo con grupos, valores por defecto o búsqueda.",
+          "Central: abre una página que hayas hecho, anota cada acción que no se pueda deshacer y reemplaza un diálogo de \"¿Estás seguro?\" por un aviso con deshacer.",
           "Extensión: mide cada botón de una de tus páginas de Fundamentos de la web con DevTools y agranda los que midan menos de 44 px en diseños táctiles."
         ]
       },
@@ -102028,6 +102052,56 @@ window.COURSE_CURRICULUM = {
             "en": "Success criterion 2.5.8 sets 24×24 CSS pixels (or enough spacing). Touch guidelines from Apple and Google go further, to about 44–48 px.",
             "es": "El criterio 2.5.8 fija 24×24 píxeles de CSS (o suficiente espacio alrededor). Las guías táctiles de Apple y Google van más allá, a unos 44–48 px."
           }
+        },
+        {
+          "question": {
+            "en": "A thermostat dial is turned far past the target temperature \"so the room heats faster\". This shows...",
+            "es": "Alguien gira el termostato mucho más allá de la temperatura deseada \"para que el cuarto se caliente más rápido\". Esto muestra..."
+          },
+          "options": {
+            "en": [
+              "a correct mental model of the device",
+              "a mismatched mental model: the dial sets a target, not a speed",
+              "a Fitts's law problem",
+              "a lack of affordance"
+            ],
+            "es": [
+              "un modelo mental correcto del aparato",
+              "un modelo mental equivocado: la perilla fija un objetivo, no una velocidad",
+              "un problema de la ley de Fitts",
+              "la falta de una affordance"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "People act on how they believe a system works. When the conceptual model is not visible, they invent one, often a wrong one; feedback such as \"Heating to 21°\" corrects it.",
+            "es": "La gente actúa según cómo cree que funciona un sistema. Cuando el modelo conceptual no se ve, inventa uno, muchas veces equivocado; una retroalimentación como \"Calentando a 21°\" lo corrige."
+          }
+        },
+        {
+          "question": {
+            "en": "In Nielsen's severity scale, which rating calls for fixing a problem before release?",
+            "es": "En la escala de gravedad de Nielsen, ¿qué calificación exige arreglar un problema antes de publicar?"
+          },
+          "options": {
+            "en": [
+              "1 (cosmetic)",
+              "2 (minor)",
+              "4 (usability catastrophe)",
+              "0 (not a problem)"
+            ],
+            "es": [
+              "1 (cosmético)",
+              "2 (menor)",
+              "4 (catástrofe de usabilidad)",
+              "0 (no es un problema)"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "0 none, 1 cosmetic, 2 minor, 3 major (high priority), 4 catastrophe (must fix before release). Ratings combine frequency, impact and persistence.",
+            "es": "0 ninguno, 1 cosmético, 2 menor, 3 mayor (prioridad alta), 4 catástrofe (hay que arreglarlo antes de publicar). La calificación combina frecuencia, impacto y persistencia."
+          }
         }
       ]
     },
@@ -102101,12 +102175,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: squint at a page you built (or blur a screenshot). What stands out first? Is it the most important thing?",
           "Core: check every text colour on one of your pages with the contrast function from this module and fix any pair below 4.5:1.",
           "Core: rewrite three bad error messages from real sites so each says what happened and how to fix it, in plain words.",
+          "Core: build a modular type scale (base 16 px, ratio 1.25) for one of your pages and replace every ad-hoc font size with a step from the scale.",
           "Stretch: take a list view in a project and design its loading, empty, error and success states, each with a clear next step."
         ],
         "es": [
           "Calentamiento: entrecierra los ojos frente a una página que hiciste (o desenfoca una captura). ¿Qué resalta primero? ¿Es lo más importante?",
           "Núcleo: revisa cada color de texto de una de tus páginas con la función de contraste de este módulo y arregla cualquier par por debajo de 4.5:1.",
           "Núcleo: reescribe tres mensajes de error malos de sitios reales para que cada uno diga qué pasó y cómo arreglarlo, con palabras simples.",
+          "Central: arma una escala tipográfica modular (base de 16 px, razón 1,25) para una de tus páginas y reemplaza cada tamaño de letra improvisado por un paso de la escala.",
           "Extensión: toma una vista de lista de un proyecto y diseña sus estados de carga, vacío, error y éxito, cada uno con un próximo paso claro."
         ]
       },
@@ -102356,6 +102432,56 @@ window.COURSE_CURRICULUM = {
             "en": "Colour alone fails WCAG 1.4.1. Add a text message, an icon and `aria-invalid=\"true\"` linked to the message with `aria-describedby`.",
             "es": "El color solo no cumple WCAG 1.4.1. Agrega un mensaje de texto, un ícono y `aria-invalid=\"true\"` vinculado al mensaje con `aria-describedby`."
           }
+        },
+        {
+          "question": {
+            "en": "A modular type scale has base 16 px and ratio 1.25. What is the next size up?",
+            "es": "Una escala tipográfica modular tiene base de 16 px y razón 1,25. ¿Cuál es el siguiente tamaño hacia arriba?"
+          },
+          "options": {
+            "en": [
+              "17 px",
+              "20 px",
+              "24 px",
+              "32 px"
+            ],
+            "es": [
+              "17 px",
+              "20 px",
+              "24 px",
+              "32 px"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each step multiplies by the ratio: 16 × 1.25 = 20, then 25, 31.25... A consistent scale makes hierarchy clear with few sizes.",
+            "es": "Cada paso multiplica por la razón: 16 × 1,25 = 20, luego 25, 31,25... Una escala coherente deja clara la jerarquía con pocos tamaños."
+          }
+        },
+        {
+          "question": {
+            "en": "Where should the error message for a single invalid field appear?",
+            "es": "¿Dónde debería aparecer el mensaje de error de un solo campo inválido?"
+          },
+          "options": {
+            "en": [
+              "Only in a toast at the top of the page",
+              "Next to the field, linked with aria-describedby, and the field marked aria-invalid",
+              "In the browser console",
+              "Only in the page title"
+            ],
+            "es": [
+              "Solo en un aviso en la parte superior de la página",
+              "Junto al campo, vinculado con aria-describedby, y el campo marcado con aria-invalid",
+              "En la consola del navegador",
+              "Solo en el título de la página"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Placing the message at the field keeps cause and fix together; aria-describedby makes screen readers read it when the field gets focus.",
+            "es": "Poner el mensaje junto al campo mantiene juntos la causa y la solución; aria-describedby hace que los lectores de pantalla lo lean cuando el campo recibe el foco."
+          }
         }
       ]
     },
@@ -102429,12 +102555,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: put your mouse away and use one of your Web Basics pages with Tab, Shift+Tab, Enter and Space only. Note every place you get stuck.",
           "Core: turn on a screen reader (VoiceOver on Mac with Cmd+F5, Narrator on Windows with Ctrl+Win+Enter, or NVDA) and listen to your page. Fix unlabeled controls.",
           "Core: replace every clickable `<div>` in a project with a `<button>` or `<a>`, and add a visible `:focus-visible` style.",
+          "Core: find every group of radio buttons or checkboxes in a project and wrap each in a `<fieldset>` with a `<legend>`; listen to the result with a screen reader.",
           "Stretch: run Lighthouse or axe DevTools on your page, fix what it reports, then write down three problems it could not detect."
         ],
         "es": [
           "Calentamiento: deja el ratón a un lado y usa una de tus páginas de Fundamentos de la web solo con Tab, Shift+Tab, Enter y Espacio. Anota cada lugar donde te trabas.",
           "Núcleo: activa un lector de pantalla (VoiceOver en Mac con Cmd+F5, Narrador en Windows con Ctrl+Win+Enter, o NVDA) y escucha tu página. Arregla los controles sin etiqueta.",
           "Núcleo: reemplaza cada `<div>` clicable de un proyecto por un `<button>` o un `<a>`, y agrega un estilo `:focus-visible` visible.",
+          "Central: busca cada grupo de botones de opción o casillas en un proyecto y envuélvelo en un `<fieldset>` con un `<legend>`; escucha el resultado con un lector de pantalla.",
           "Extensión: ejecuta Lighthouse o axe DevTools en tu página, arregla lo que informe y luego anota tres problemas que no pudo detectar."
         ]
       },
@@ -102684,6 +102812,56 @@ window.COURSE_CURRICULUM = {
             "en": "Live regions (`role=\"status\"` or `aria-live=\"polite\"`) are announced when their content changes. The region should exist in the page before the text is inserted.",
             "es": "Las regiones vivas (`role=\"status\"` o `aria-live=\"polite\"`) se anuncian cuando cambia su contenido. La región debe existir en la página antes de insertar el texto."
           }
+        },
+        {
+          "question": {
+            "en": "WCAG organises its guidelines under four principles, often abbreviated POUR. They are...",
+            "es": "WCAG organiza sus pautas en cuatro principios, abreviados como POUR. Son..."
+          },
+          "options": {
+            "en": [
+              "Perceivable, Operable, Understandable, Robust",
+              "Pretty, Open, Usable, Responsive",
+              "Perceivable, Optional, Universal, Readable",
+              "Private, Operable, Useful, Reliable"
+            ],
+            "es": [
+              "Perceptible, Operable, Comprensible, Robusto",
+              "Bonito, Abierto, Usable, Adaptable",
+              "Perceptible, Opcional, Universal, Legible",
+              "Privado, Operable, Útil, Confiable"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Every success criterion sits under one of these: people must be able to perceive the content, operate the controls, understand both, and the code must work with assistive technologies.",
+            "es": "Cada criterio de conformidad cae bajo uno de ellos: la gente debe poder percibir el contenido, operar los controles, entender ambos, y el código debe funcionar con las tecnologías de apoyo."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `alt=\"\"` (empty alt) tell a screen reader?",
+            "es": "¿Qué le dice `alt=\"\"` (alt vacío) a un lector de pantalla?"
+          },
+          "options": {
+            "en": [
+              "The image failed to load",
+              "The image is decorative; skip it",
+              "Read the file name instead",
+              "The alt text is still being written"
+            ],
+            "es": [
+              "Que la imagen no cargó",
+              "Que la imagen es decorativa; hay que saltarla",
+              "Que lea el nombre del archivo",
+              "Que el texto alternativo todavía se está escribiendo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An empty alt marks decoration so it is ignored. A missing alt attribute is different: many screen readers then read the file name.",
+            "es": "Un alt vacío marca la decoración para que se ignore. Que falte el atributo alt es distinto: muchos lectores de pantalla leen entonces el nombre del archivo."
+          }
         }
       ]
     },
@@ -102757,12 +102935,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write five interview questions about how classmates plan their study week. Rewrite any that are leading or yes/no.",
           "Core: run an open card sort with 15 cards from a site you know and three friends (paper is fine), then draw a sitemap.",
           "Core: sketch three different paper versions of one screen in 15 minutes, pick one and make a clickable version.",
+          "Core: after a usability test, compute the geometric mean of the task times for successful attempts and compare it with the arithmetic mean; explain the difference to a teammate.",
           "Stretch: run a usability test with five people on one of your projects: three tasks, think-aloud, success rate, time on task and SUS. Fix the top problem and test again."
         ],
         "es": [
           "Calentamiento: escribe cinco preguntas de entrevista sobre cómo tus compañeros planean su semana de estudio. Reescribe las que induzcan la respuesta o sean de sí/no.",
           "Núcleo: haz una clasificación de tarjetas abierta con 15 tarjetas de un sitio que conozcas y tres amigos (en papel está bien), y luego dibuja un mapa del sitio.",
           "Núcleo: bosqueja en papel tres versiones distintas de una pantalla en 15 minutos, elige una y haz una versión clicable.",
+          "Central: después de una prueba de usabilidad, calcula la media geométrica de los tiempos de las tareas exitosas y compárala con la media aritmética; explícale la diferencia a alguien del equipo.",
           "Extensión: haz una prueba de usabilidad con cinco personas en uno de tus proyectos: tres tareas, pensamiento en voz alta, tasa de éxito, tiempo por tarea y SUS. Arregla el problema principal y vuelve a probar."
         ]
       },
@@ -103011,6 +103191,56 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Both pressure people into something they did not choose. Under GDPR, consent must be an active opt-in; neutral wording respects the decision.",
             "es": "Ambos presionan a la gente hacia algo que no eligió. Según el RGPD, el consentimiento debe ser una aceptación activa; un texto neutral respeta la decisión."
+          }
+        },
+        {
+          "question": {
+            "en": "Task times in a small usability test are skewed by a few very slow participants. Which average is recommended?",
+            "es": "Los tiempos de tarea de una prueba de usabilidad pequeña están sesgados por unos pocos participantes muy lentos. ¿Qué promedio se recomienda?"
+          },
+          "options": {
+            "en": [
+              "The arithmetic mean",
+              "The geometric mean (or the median)",
+              "The maximum",
+              "The sum"
+            ],
+            "es": [
+              "La media aritmética",
+              "La media geométrica (o la mediana)",
+              "El máximo",
+              "La suma"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Times are positively skewed; for small samples the geometric mean estimates the typical time better than the arithmetic mean, which outliers pull upward.",
+            "es": "Los tiempos tienen sesgo positivo; con muestras pequeñas la media geométrica estima mejor el tiempo típico que la media aritmética, que los valores extremos tiran hacia arriba."
+          }
+        },
+        {
+          "question": {
+            "en": "In user research, \"triangulation\" means...",
+            "es": "En investigación de usuarios, \"triangulación\" significa..."
+          },
+          "options": {
+            "en": [
+              "testing with exactly three users",
+              "combining different methods or data sources to check a finding",
+              "drawing a three-level sitemap",
+              "asking each question three times"
+            ],
+            "es": [
+              "probar con exactamente tres usuarios",
+              "combinar distintos métodos o fuentes de datos para comprobar un hallazgo",
+              "dibujar un mapa del sitio de tres niveles",
+              "hacer cada pregunta tres veces"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A finding supported by analytics, interviews and a usability test is far more credible than one from a single source, because each method has different blind spots.",
+            "es": "Un hallazgo respaldado por analítica, entrevistas y una prueba de usabilidad es mucho más creíble que uno de una sola fuente, porque cada método tiene puntos ciegos distintos."
           }
         }
       ]
@@ -142741,6 +142971,1526 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Each user's bucket never changes, so raising the threshold only adds users. That consistency is the reason to hash instead of using Math.random().",
             "es": "La cubeta de cada usuario nunca cambia, así que subir el umbral solo agrega usuarios. Esa consistencia es la razón para usar un hash en vez de Math.random()."
+          }
+        }
+      ]
+    },
+    "hci-cognition-perception": {
+      "minutes": 115,
+      "prerequisites": [
+        "hci-research"
+      ],
+      "whyItMatters": {
+        "en": "Every interface is used by a brain with hard limits: it holds only a handful of things at once, it needs time to choose and to point, it groups what it sees by rules it never learned consciously, and about one man in twelve sees colour differently. Designers who know these limits stop guessing. This module turns the classic findings of cognitive psychology into numbers you can compute from a page: chunks to remember, seconds to decide and point, groups people will perceive, colour differences a colour-blind user can still see, and how hard a paragraph is to read.",
+        "es": "Toda interfaz la usa un cerebro con límites duros: retiene solo un puñado de cosas a la vez, necesita tiempo para elegir y para apuntar, agrupa lo que ve según reglas que nunca aprendió de forma consciente, y aproximadamente uno de cada doce hombres ve los colores de otra manera. Quien diseña conociendo estos límites deja de adivinar. Este módulo convierte los hallazgos clásicos de la psicología cognitiva en números que puedes calcular desde una página: chunks que recordar, segundos para decidir y apuntar, grupos que la gente va a percibir, diferencias de color que una persona daltónica todavía distingue y qué tan difícil es leer un párrafo."
+      },
+      "objectives": {
+        "en": [
+          "Explain working-memory limits (about four chunks) and redesign screens so people recognise instead of recall.",
+          "Fit Fitts's and Hick's laws to measured trial data with least-squares regression and report a, b, R² and throughput.",
+          "Predict which groups people will perceive from spacing, regions and similarity, and check them against the intended structure.",
+          "Simulate protanopia, deuteranopia and tritanopia and measure colour differences in CIELAB to avoid colour-only cues.",
+          "Write scannable, front-loaded text and estimate its difficulty with the Flesch reading-ease score."
+        ],
+        "es": [
+          "Explicar los límites de la memoria de trabajo (unos cuatro chunks) y rediseñar pantallas para que la gente reconozca en lugar de recordar.",
+          "Ajustar las leyes de Fitts y de Hick a datos medidos con regresión por mínimos cuadrados y reportar a, b, R² y throughput.",
+          "Predecir qué grupos va a percibir la gente a partir del espaciado, las regiones y la similitud, y compararlos con la estructura buscada.",
+          "Simular protanopía, deuteranopía y tritanopía y medir diferencias de color en CIELAB para no depender solo del color.",
+          "Escribir textos escaneables con lo importante al principio y estimar su dificultad con el índice de facilidad de lectura de Flesch."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Hick's and Fitts's laws, Gestalt and WCAG contrast at the level of Thinking About Users and Designing Interfaces",
+          "Read and write JavaScript functions, loops and arrays"
+        ],
+        "es": [
+          "Las leyes de Hick y de Fitts, la Gestalt y el contraste WCAG al nivel de Pensar en las personas usuarias y Diseñar interfaces",
+          "Leer y escribir funciones, ciclos y arreglos en JavaScript"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Working memory holds about four chunks: group long strings and keep needed information on screen.",
+          "Fitts's and Hick's laws are empirical models: their constants come from fitting real trials, and throughput lets you compare devices.",
+          "Perceived groups follow spacing, shared regions and similar styling, so measure gaps instead of trusting your eye.",
+          "Red and green that look very different to you can be almost identical for a deuteranope: pair colour with words or icons.",
+          "People scan in F- and layer-cake patterns: front-load headings and links, and keep sentences short."
+        ],
+        "es": [
+          "La memoria de trabajo retiene unos cuatro chunks: agrupa las cadenas largas y deja en pantalla la información necesaria.",
+          "Las leyes de Fitts y de Hick son modelos empíricos: sus constantes salen de ajustar ensayos reales, y el throughput permite comparar dispositivos.",
+          "Los grupos percibidos siguen el espaciado, las regiones compartidas y el estilo similar, así que mide los espacios en lugar de confiar en tu ojo.",
+          "Un rojo y un verde que a ti te parecen muy distintos pueden ser casi idénticos para una persona con deuteranopía: acompaña el color con palabras o íconos.",
+          "La gente escanea en patrones en F y de pastel en capas: pon al principio lo importante de títulos y enlaces, y usa oraciones cortas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Quoting \"seven plus or minus two\" as a design rule: it was about lists of digits in a lab, and modern estimates for chunks are closer to four.",
+          "Reusing someone else's Fitts constants for your device: a and b depend on the input method, so measure or treat predictions as relative.",
+          "Spacing everything evenly, so the eye invents groups (or sees none) that do not match the content.",
+          "Testing colour only with your own eyes or only with a contrast checker: contrast against the background says nothing about telling two colours apart."
+        ],
+        "es": [
+          "Citar el \"siete más o menos dos\" como regla de diseño: se refería a listas de dígitos en un laboratorio, y las estimaciones modernas para chunks rondan los cuatro.",
+          "Reusar las constantes de Fitts de otra persona para tu dispositivo: a y b dependen del método de entrada, así que mide o toma las predicciones como relativas.",
+          "Espaciar todo de forma pareja, así el ojo inventa grupos (o no ve ninguno) que no coinciden con el contenido.",
+          "Probar el color solo con tus ojos o solo con un verificador de contraste: el contraste contra el fondo no dice nada sobre distinguir dos colores entre sí."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: find three places in apps you use where you must remember something from a previous screen. Redesign one so the information is shown again.",
+          "Core: run the Fitts arena in this module twenty times with a mouse and twenty with a touchpad, fit a and b for each and compare the throughput.",
+          "Core: take a settings page you built, list the intended groups, then measure the vertical gaps with DevTools. Fix every place where proximity contradicts the structure.",
+          "Core: run your charts or status badges through a colour-blindness simulator (Chrome DevTools > Rendering > Emulate vision deficiencies) and fix every colour-only cue.",
+          "Stretch: rewrite a long help article as front-loaded headings and short paragraphs, and report the Flesch score and reading time before and after."
+        ],
+        "es": [
+          "Calentamiento: encuentra tres lugares en apps que uses donde debas recordar algo de una pantalla anterior. Rediseña uno para que la información se vuelva a mostrar.",
+          "Central: usa la zona de Fitts de este módulo veinte veces con ratón y veinte con touchpad, ajusta a y b para cada uno y compara el throughput.",
+          "Central: toma una página de configuración que hayas hecho, anota los grupos buscados y luego mide los espacios verticales con DevTools. Corrige cada lugar donde la proximidad contradiga la estructura.",
+          "Central: pasa tus gráficos o insignias de estado por un simulador de daltonismo (Chrome DevTools > Rendering > Emulate vision deficiencies) y corrige cada indicación que dependa solo del color.",
+          "Desafío: reescribe un artículo de ayuda largo como títulos con lo importante al principio y párrafos cortos, y reporta el índice de Flesch y el tiempo de lectura antes y después."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is \"4F7-K2Q-9M3X\" easier to copy than \"4F7K2Q9M3X\", in terms of working memory?",
+          "A Fitts fit gives a = 0.12 s and b = 0.14 s/bit. What is the predicted time for a target 256 px away and 32 px wide?",
+          "Two settings rows are 12 px apart and so are the next two, but they belong to different sections. What will people perceive, and how do you fix it?",
+          "Why can two colours with good contrast against white still be confused by a colour-blind user?"
+        ],
+        "es": [
+          "¿Por qué \"4F7-K2Q-9M3X\" es más fácil de copiar que \"4F7K2Q9M3X\", en términos de memoria de trabajo?",
+          "Un ajuste de Fitts da a = 0,12 s y b = 0,14 s/bit. ¿Cuál es el tiempo estimado para un objetivo a 256 px de distancia y 32 px de ancho?",
+          "Dos filas de configuración están a 12 px y las dos siguientes también, pero pertenecen a secciones distintas. ¿Qué va a percibir la gente y cómo lo arreglas?",
+          "¿Por qué dos colores con buen contraste contra el blanco pueden confundirse igual para una persona daltónica?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Memory, Attention and Chunking",
+            "es": "Memoria, atención y chunks"
+          },
+          "definition": {
+            "en": "Working memory is the short-lived mental workspace that holds what you are using right now, about four meaningful chunks (a chunk is a group such as \"4F7\" remembered as one unit); attention decides what gets in, and anything that pulls it away can wipe what was held.",
+            "es": "La memoria de trabajo es el espacio mental de corta duración que retiene lo que estás usando en este momento, unos cuatro chunks significativos (un chunk es un grupo como \"4F7\" que se recuerda como una unidad); la atención decide qué entra, y cualquier cosa que la desvíe puede borrar lo que se retenía."
+          }
+        },
+        {
+          "term": {
+            "en": "Measuring Fitts's and Hick's Laws",
+            "es": "Medir las leyes de Fitts y de Hick"
+          },
+          "definition": {
+            "en": "Fitting MT = a + b·ID (ID = log2(D/W + 1)) or RT = a + b·log2(n + 1) to timed trials by least squares. Throughput, ID divided by movement time in bits per second, compares pointing devices independently of target sizes (ISO 9241-9).",
+            "es": "Ajustar MT = a + b·ID (ID = log2(D/W + 1)) o RT = a + b·log2(n + 1) a ensayos cronometrados por mínimos cuadrados. El throughput, el ID dividido por el tiempo de movimiento en bits por segundo, compara dispositivos de apuntado sin depender del tamaño de los objetivos (ISO 9241-9)."
+          }
+        },
+        {
+          "term": {
+            "en": "Gestalt Principles in Depth",
+            "es": "Principios Gestalt a fondo"
+          },
+          "definition": {
+            "en": "The rules by which vision groups elements before conscious thought: proximity, similarity, common region (elements inside one bounded area), continuity and closure. When cues disagree, proximity and common region usually win, so spacing must match the intended structure.",
+            "es": "Las reglas con las que la vista agrupa elementos antes de pensarlo: proximidad, similitud, región común (elementos dentro de un área delimitada), continuidad y cierre. Cuando las señales chocan, suelen ganar la proximidad y la región común, así que el espaciado debe coincidir con la estructura buscada."
+          }
+        },
+        {
+          "term": {
+            "en": "Colour Perception and Colour-Vision Deficiency",
+            "es": "Percepción del color y deficiencias en la visión del color"
+          },
+          "definition": {
+            "en": "Colour vision relies on three cone types. In dichromacy only two work: protanopia (no long-wavelength cones), deuteranopia (no medium) or tritanopia (no short); milder forms are anomalous trichromacy. Pairs such as red and green can then become indistinguishable.",
+            "es": "La visión del color depende de tres tipos de conos. En la dicromacia solo funcionan dos: protanopía (sin conos de onda larga), deuteranopía (sin los de onda media) o tritanopía (sin los de onda corta); las formas más leves son tricromacias anómalas. Pares como rojo y verde pueden volverse indistinguibles."
+          }
+        },
+        {
+          "term": {
+            "en": "Reading Patterns and Scannable Text",
+            "es": "Patrones de lectura y texto escaneable"
+          },
+          "definition": {
+            "en": "On screens people scan before reading: unstructured text produces the F-pattern (two horizontal sweeps, then down the left edge), good headings produce a layer-cake pattern. Scannable text front-loads key words, uses one idea per block and short sentences.",
+            "es": "En pantalla la gente escanea antes de leer: el texto sin estructura produce el patrón en F (dos barridos horizontales y luego hacia abajo por el borde izquierdo), y los buenos títulos producen un patrón de pastel en capas. El texto escaneable pone primero las palabras clave, usa una idea por bloque y oraciones cortas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Laws of UX (Jon Yablonski)",
+            "es": "Laws of UX (Jon Yablonski, en inglés)"
+          },
+          "url": "https://lawsofux.com/"
+        },
+        {
+          "label": {
+            "en": "NN/g: Short-Term Memory and Web Usability",
+            "es": "NN/g: Memoria de corto plazo y usabilidad web (en inglés)"
+          },
+          "url": "https://www.nngroup.com/articles/short-term-memory-and-web-usability/"
+        },
+        {
+          "label": {
+            "en": "W3C: Understanding WCAG 1.4.1 Use of Color",
+            "es": "W3C: Entender WCAG 1.4.1 Uso del color (en inglés)"
+          },
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+        },
+        {
+          "label": {
+            "en": "NN/g: F-Shaped Pattern of Reading on the Web",
+            "es": "NN/g: El patrón de lectura en F en la web (en inglés)"
+          },
+          "url": "https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Current research puts the capacity of working memory at about...",
+            "es": "La investigación actual estima la capacidad de la memoria de trabajo en unos..."
+          },
+          "options": {
+            "en": [
+              "4 chunks",
+              "7 single characters, always",
+              "20 items",
+              "unlimited, if people concentrate"
+            ],
+            "es": [
+              "4 chunks",
+              "7 caracteres sueltos, siempre",
+              "20 elementos",
+              "ilimitada, si la gente se concentra"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Cowan's review (2001) estimates about four chunks. Miller's \"seven plus or minus two\" came from lists of digits and is often over-applied to interfaces.",
+            "es": "La revisión de Cowan (2001) estima unos cuatro chunks. El \"siete más o menos dos\" de Miller salió de listas de dígitos y se aplica de más a las interfaces."
+          }
+        },
+        {
+          "question": {
+            "en": "Which design best follows \"recognition rather than recall\"?",
+            "es": "¿Qué diseño sigue mejor el principio de \"reconocer antes que recordar\"?"
+          },
+          "options": {
+            "en": [
+              "Asking for the order number typed earlier",
+              "Showing recent searches as tappable suggestions",
+              "Hiding the menu behind a gesture",
+              "Using codes instead of names"
+            ],
+            "es": [
+              "Pedir el número de pedido escrito antes",
+              "Mostrar las búsquedas recientes como sugerencias tocables",
+              "Esconder el menú detrás de un gesto",
+              "Usar códigos en lugar de nombres"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Seeing an option and recognising it is far easier than retrieving it from memory. Visible suggestions turn recall into recognition.",
+            "es": "Ver una opción y reconocerla es mucho más fácil que sacarla de la memoria. Las sugerencias visibles convierten el recuerdo en reconocimiento."
+          }
+        },
+        {
+          "question": {
+            "en": "You fit Fitts's law to trials and get MT = 0.12 + 0.14·ID. What is b?",
+            "es": "Ajustas la ley de Fitts a unos ensayos y obtienes MT = 0,12 + 0,14·ID. ¿Qué es b?"
+          },
+          "options": {
+            "en": [
+              "The time to start moving, 0.12 s",
+              "Seconds added per bit of difficulty, 0.14 s",
+              "The target width",
+              "The R² of the fit"
+            ],
+            "es": [
+              "El tiempo para empezar a moverse, 0,12 s",
+              "Los segundos que se suman por cada bit de dificultad, 0,14 s",
+              "El ancho del objetivo",
+              "El R² del ajuste"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The slope b is the cost of each bit of index of difficulty; the intercept a covers reaction and click time. Both depend on the device and the person.",
+            "es": "La pendiente b es el costo de cada bit del índice de dificultad; la ordenada a cubre el tiempo de reacción y de clic. Ambas dependen del dispositivo y de la persona."
+          }
+        },
+        {
+          "question": {
+            "en": "Which target has the higher index of difficulty?",
+            "es": "¿Qué objetivo tiene mayor índice de dificultad?"
+          },
+          "options": {
+            "en": [
+              "256 px away, 64 px wide",
+              "512 px away, 128 px wide",
+              "512 px away, 16 px wide",
+              "All are the same"
+            ],
+            "es": [
+              "A 256 px, de 64 px de ancho",
+              "A 512 px, de 128 px de ancho",
+              "A 512 px, de 16 px de ancho",
+              "Todos son iguales"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "ID = log2(D/W + 1). The first two both give log2(5) ≈ 2.32 bits; 512/16 gives log2(33) ≈ 5.04 bits.",
+            "es": "ID = log2(D/W + 1). Los dos primeros dan log2(5) ≈ 2,32 bits; 512/16 da log2(33) ≈ 5,04 bits."
+          }
+        },
+        {
+          "question": {
+            "en": "Five rows sit inside one shaded card, with even spacing. Which principle makes them read as one group?",
+            "es": "Cinco filas están dentro de una tarjeta sombreada, con espaciado parejo. ¿Qué principio hace que se lean como un grupo?"
+          },
+          "options": {
+            "en": [
+              "Closure",
+              "Common region",
+              "Continuity",
+              "Figure-ground reversal"
+            ],
+            "es": [
+              "Cierre",
+              "Región común",
+              "Continuidad",
+              "Inversión figura-fondo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A shared bounded area groups its contents. Common region is strong enough to override equal spacing.",
+            "es": "Un área delimitada compartida agrupa lo que contiene. La región común es lo bastante fuerte como para imponerse al espaciado parejo."
+          }
+        },
+        {
+          "question": {
+            "en": "The most common kind of colour-vision deficiency involves confusing...",
+            "es": "El tipo más común de deficiencia en la visión del color hace confundir..."
+          },
+          "options": {
+            "en": [
+              "blue and yellow",
+              "red and green",
+              "black and white",
+              "all colours equally"
+            ],
+            "es": [
+              "azul y amarillo",
+              "rojo y verde",
+              "blanco y negro",
+              "todos los colores por igual"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Red–green deficiencies (protan and deutan) affect about 8% of men of Northern European descent and about 0.5% of women. Blue–yellow (tritan) is rare.",
+            "es": "Las deficiencias rojo–verde (protan y deutan) afectan a cerca del 8% de los hombres de ascendencia del norte de Europa y a cerca del 0,5% de las mujeres. La azul–amarilla (tritan) es rara."
+          }
+        },
+        {
+          "question": {
+            "en": "Eye-tracking on text-heavy pages often shows an F-pattern. What should you do about it?",
+            "es": "El seguimiento ocular en páginas con mucho texto suele mostrar un patrón en F. ¿Qué conviene hacer?"
+          },
+          "options": {
+            "en": [
+              "Put key words at the start of headings, links and bullets",
+              "Center all text",
+              "Make paragraphs longer so people read more",
+              "Remove headings"
+            ],
+            "es": [
+              "Poner las palabras clave al principio de títulos, enlaces y viñetas",
+              "Centrar todo el texto",
+              "Alargar los párrafos para que la gente lea más",
+              "Quitar los títulos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The F-pattern is a symptom of unstructured text. Front-loaded headings and lists let scanners find what they need from the first words.",
+            "es": "El patrón en F es un síntoma de texto sin estructura. Los títulos y listas con lo importante al principio permiten que quien escanea encuentre lo que busca en las primeras palabras."
+          }
+        },
+        {
+          "question": {
+            "en": "A paragraph has a Flesch reading-ease score of 25. What does that suggest?",
+            "es": "Un párrafo tiene un índice de facilidad de lectura de Flesch de 25. ¿Qué sugiere?"
+          },
+          "options": {
+            "en": [
+              "Very easy, suitable for children",
+              "Plain English",
+              "Very hard: long sentences and long words",
+              "The score is invalid below 50"
+            ],
+            "es": [
+              "Muy fácil, apto para niños",
+              "Lenguaje sencillo",
+              "Muy difícil: oraciones largas y palabras largas",
+              "El puntaje no es válido por debajo de 50"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Higher is easier: 60–70 is plain English, below 30 is academic. Shorter sentences and shorter words raise the score.",
+            "es": "Más alto es más fácil: 60–70 es lenguaje sencillo, por debajo de 30 es académico. Las oraciones y palabras más cortas suben el puntaje."
+          }
+        }
+      ]
+    },
+    "hci-interaction-design": {
+      "minutes": 120,
+      "prerequisites": [
+        "hci-cognition-perception"
+      ],
+      "whyItMatters": {
+        "en": "Visual design decides what a screen looks like; interaction design decides how it behaves when someone acts. That is where most frustration comes from: a click that seems to do nothing, a form that scolds you while you type, an irreversible delete, a menu where nothing is where you expect. This module goes beyond \"show feedback\" and \"write good errors\" to the mechanics behind them: timing thresholds, the anatomy of a microinteraction, easing and duration, the validity model browsers already provide, when to show an error, and how to turn card-sort data into a navigation tree and prove it works.",
+        "es": "El diseño visual decide cómo se ve una pantalla; el diseño de interacción decide cómo se comporta cuando alguien actúa. Ahí nace casi toda la frustración: un clic que parece no hacer nada, un formulario que te regaña mientras escribes, un borrado irreversible, un menú donde nada está donde lo esperas. Este módulo va más allá de \"muestra retroalimentación\" y \"escribe buenos errores\" para ver la mecánica detrás: umbrales de tiempo, la anatomía de una microinteracción, la aceleración y la duración, el modelo de validez que los navegadores ya traen, cuándo mostrar un error, y cómo convertir los datos de una clasificación de tarjetas en un árbol de navegación y demostrar que funciona."
+      },
+      "objectives": {
+        "en": [
+          "Choose feedback (none, busy state, spinner, progress bar) from Nielsen's 0.1 s, 1 s and 10 s limits, and design cancel and background options for long tasks.",
+          "Describe a microinteraction with Saffer's trigger, rules, feedback and loops, and pick easing and durations that respect prefers-reduced-motion.",
+          "Prevent errors with constraints and forgiving formats, and recover from them with undo instead of confirmation dialogs.",
+          "Use the Constraint Validation API with your own messages, the right autocomplete tokens, and the reward-early, punish-late timing.",
+          "Turn open card-sort data into a dendrogram with average linkage, cut it into groups and evaluate the result with tree-test success and directness."
+        ],
+        "es": [
+          "Elegir la retroalimentación (ninguna, estado ocupado, indicador giratorio, barra de progreso) según los límites de 0,1 s, 1 s y 10 s de Nielsen, y diseñar opciones para cancelar o seguir en segundo plano en tareas largas.",
+          "Describir una microinteracción con el disparador, las reglas, la retroalimentación y los ciclos de Saffer, y elegir curvas y duraciones que respeten prefers-reduced-motion.",
+          "Prevenir errores con restricciones y formatos flexibles, y recuperarse de ellos con deshacer en lugar de diálogos de confirmación.",
+          "Usar la Constraint Validation API con mensajes propios, los tokens de autocomplete correctos y el criterio de \"premiar pronto, castigar tarde\".",
+          "Convertir los datos de una clasificación de tarjetas abierta en un dendrograma con enlace promedio, cortarlo en grupos y evaluar el resultado con el éxito y la ruta directa de una prueba de árbol."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Forms, feedback states and card sorting at the level of Designing Interfaces and Research, Prototyping and Testing",
+          "JavaScript events, objects and DOM updates"
+        ],
+        "es": [
+          "Formularios, estados de retroalimentación y clasificación de tarjetas al nivel de Diseñar interfaces e Investigación, prototipos y pruebas",
+          "Eventos, objetos y actualización del DOM en JavaScript"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Under 0.1 s feels instant, under 1 s keeps flow, beyond 10 s people need a progress bar and a way out.",
+          "Good motion is short (about 150–400 ms), eases out when things enter, explains change, and disappears under prefers-reduced-motion.",
+          "Prevent slips with constraints and forgiving input; make mistakes cheap with undo; save confirmation for the truly irreversible.",
+          "Let the browser detect problems (ValidityState) but write the messages yourself, and show them after blur, removing them as soon as the input is fixed.",
+          "Card-sort similarity plus clustering suggests a structure; a tree test tells you whether people can actually find things in it."
+        ],
+        "es": [
+          "Menos de 0,1 s se siente instantáneo, menos de 1 s mantiene el flujo, más de 10 s la gente necesita una barra de progreso y una salida.",
+          "El buen movimiento es corto (unos 150–400 ms), desacelera al entrar, explica el cambio y desaparece con prefers-reduced-motion.",
+          "Previene los deslices con restricciones y entradas flexibles; abarata las equivocaciones con deshacer; guarda la confirmación para lo realmente irreversible.",
+          "Deja que el navegador detecte los problemas (ValidityState) pero escribe tú los mensajes, y muéstralos al salir del campo, quitándolos en cuanto se corrige.",
+          "La similitud de una clasificación de tarjetas y el agrupamiento sugieren una estructura; una prueba de árbol te dice si la gente realmente encuentra cosas en ella."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Showing a spinner for everything: for waits under a second it flashes and feels slower; for long tasks it gives no sense of progress.",
+          "Decorative animation that delays the user, or motion that ignores prefers-reduced-motion and triggers vestibular discomfort.",
+          "\"Are you sure?\" dialogs for routine actions: people learn to click Yes without reading, so the dialog prevents nothing.",
+          "Validating on every keystroke from the first character, so people are told they are wrong before they had a chance to be right."
+        ],
+        "es": [
+          "Mostrar un indicador giratorio para todo: en esperas de menos de un segundo parpadea y se siente más lento; en tareas largas no da idea de avance.",
+          "Animaciones decorativas que demoran a la persona, o movimiento que ignora prefers-reduced-motion y provoca malestar vestibular.",
+          "Diálogos de \"¿Estás seguro?\" para acciones rutinarias: la gente aprende a hacer clic en Sí sin leer, así que el diálogo no previene nada.",
+          "Validar en cada tecla desde el primer carácter, así se le dice a la gente que se equivocó antes de que tuviera la oportunidad de hacerlo bien."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: time five actions in an app you use (a stopwatch is fine) and decide which feedback each one deserves under the 0.1/1/10 s limits.",
+          "Core: pick a microinteraction you like (a toggle, pull-to-refresh, a like) and describe its trigger, rules, feedback and loops; then build it with aria-pressed and a reduced-motion fallback.",
+          "Core: find a form on a real site that rejects reasonable input (phone, card or date formats) and write a normaliser that accepts it.",
+          "Core: rebuild a sign-up form with correct input types and autocomplete tokens, custom messages from ValidityState and reward-early, punish-late timing.",
+          "Stretch: run an open card sort with 20 cards and at least five people, cluster the similarity matrix, propose a menu and tree-test it with three tasks."
+        ],
+        "es": [
+          "Calentamiento: cronometra cinco acciones en una app que uses (un cronómetro alcanza) y decide qué retroalimentación merece cada una según los límites de 0,1/1/10 s.",
+          "Central: elige una microinteracción que te guste (un interruptor, deslizar para actualizar, un me gusta) y describe su disparador, reglas, retroalimentación y ciclos; luego constrúyela con aria-pressed y una alternativa para movimiento reducido.",
+          "Central: encuentra un formulario en un sitio real que rechace entradas razonables (formatos de teléfono, tarjeta o fecha) y escribe un normalizador que las acepte.",
+          "Central: rehaz un formulario de registro con los tipos de entrada y tokens de autocomplete correctos, mensajes propios a partir de ValidityState y el criterio de premiar pronto y castigar tarde.",
+          "Desafío: haz una clasificación de tarjetas abierta con 20 tarjetas y al menos cinco personas, agrupa la matriz de similitud, propone un menú y ponlo a prueba con una prueba de árbol de tres tareas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "An export takes about 40 seconds. What feedback should the interface give, and what control should it offer?",
+          "Name the four parts of a microinteraction in Saffer's model for a \"like\" button.",
+          "When is a confirmation dialog better than undo?",
+          "In a tree test, 5 of 6 people found the right page but only 3 went there without backtracking. What are the success rate and directness, and what does the gap suggest?"
+        ],
+        "es": [
+          "Una exportación tarda unos 40 segundos. ¿Qué retroalimentación debería dar la interfaz y qué control debería ofrecer?",
+          "Nombra las cuatro partes de una microinteracción según el modelo de Saffer para un botón de \"me gusta\".",
+          "¿Cuándo conviene un diálogo de confirmación en lugar de deshacer?",
+          "En una prueba de árbol, 5 de 6 personas encontraron la página correcta pero solo 3 llegaron sin retroceder. ¿Cuál es la tasa de éxito y la de ruta directa, y qué sugiere la diferencia?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Feedback and Response Time Limits",
+            "es": "Retroalimentación y límites de tiempo de respuesta"
+          },
+          "definition": {
+            "en": "Nielsen's three thresholds: about 0.1 s feels instantaneous, about 1 s keeps the user's flow of thought, and about 10 s is the limit for keeping attention; each range calls for a different kind of feedback, from none to a progress bar with a way out.",
+            "es": "Los tres umbrales de Nielsen: unos 0,1 s se sienten instantáneos, alrededor de 1 s mantiene el hilo de pensamiento y unos 10 s son el límite para mantener la atención; cada rango pide un tipo distinto de retroalimentación, desde ninguna hasta una barra de progreso con salida."
+          }
+        },
+        {
+          "term": {
+            "en": "Microinteractions and Motion",
+            "es": "Microinteracciones y movimiento"
+          },
+          "definition": {
+            "en": "A microinteraction is a contained moment around one task (a toggle, a like) made of a trigger, rules, feedback, and loops and modes (Dan Saffer). Its motion should be short, eased and explanatory, and removed when the user prefers reduced motion.",
+            "es": "Una microinteracción es un momento acotado alrededor de una tarea (un interruptor, un me gusta) formado por un disparador, reglas, retroalimentación, y ciclos y modos (Dan Saffer). Su movimiento debe ser corto, suave y explicativo, y desaparecer cuando la persona prefiere movimiento reducido."
+          }
+        },
+        {
+          "term": {
+            "en": "Error Prevention and Recovery",
+            "es": "Prevención y recuperación de errores"
+          },
+          "definition": {
+            "en": "Designing so errors cannot happen or cost little: constraints and forgiving formats prevent slips (right goal, wrong action), clear models prevent mistakes (wrong goal), and undo lets people recover after the fact, as in Don Norman's distinction.",
+            "es": "Diseñar para que los errores no puedan ocurrir o cuesten poco: las restricciones y los formatos flexibles previenen los deslices (objetivo correcto, acción equivocada), los modelos claros previenen las equivocaciones (objetivo equivocado) y deshacer permite recuperarse después, según la distinción de Don Norman."
+          }
+        },
+        {
+          "term": {
+            "en": "Forms and Input Design in Depth",
+            "es": "Formularios y diseño de entradas a fondo"
+          },
+          "definition": {
+            "en": "Choosing input types, inputmode and autocomplete tokens so devices help people, reading the browser's ValidityState flags (valueMissing, typeMismatch, tooShort, patternMismatch) to write your own messages, and timing them: reward early, punish late.",
+            "es": "Elegir los tipos de entrada, inputmode y los tokens de autocomplete para que los dispositivos ayuden, leer los indicadores de ValidityState del navegador (valueMissing, typeMismatch, tooShort, patternMismatch) para escribir mensajes propios, y elegir cuándo mostrarlos: premiar pronto, castigar tarde."
+          }
+        },
+        {
+          "term": {
+            "en": "Card Sort Analysis and Tree Testing",
+            "es": "Análisis de clasificación de tarjetas y pruebas de árbol"
+          },
+          "definition": {
+            "en": "Turning card-sort data into a similarity matrix and a dendrogram by hierarchical clustering, cutting it into proposed groups, then tree testing the resulting text-only menu with tasks and measuring success and directness.",
+            "es": "Convertir los datos de una clasificación de tarjetas en una matriz de similitud y un dendrograma con agrupamiento jerárquico, cortarlo en grupos propuestos y luego poner a prueba el menú resultante, solo con texto, mediante tareas, midiendo el éxito y la ruta directa."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "NN/g: Response Times, the 3 Important Limits",
+            "es": "NN/g: Tiempos de respuesta, los 3 límites importantes (en inglés)"
+          },
+          "url": "https://www.nngroup.com/articles/response-times-3-important-limits/"
+        },
+        {
+          "label": {
+            "en": "MDN: Client-side form validation",
+            "es": "MDN: Validación de formularios en el cliente"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation"
+        },
+        {
+          "label": {
+            "en": "MDN: prefers-reduced-motion",
+            "es": "MDN: prefers-reduced-motion"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+        },
+        {
+          "label": {
+            "en": "NN/g: Tree Testing",
+            "es": "NN/g: Pruebas de árbol (en inglés)"
+          },
+          "url": "https://www.nngroup.com/articles/tree-testing/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Opening a folder takes about 600 ms. What feedback fits best?",
+            "es": "Abrir una carpeta tarda unos 600 ms. ¿Qué retroalimentación conviene más?"
+          },
+          "options": {
+            "en": [
+              "A full-screen spinner",
+              "A busy state on the control (for example a pressed look), no spinner",
+              "A progress bar with percentage",
+              "Nothing at all, ever"
+            ],
+            "es": [
+              "Un indicador giratorio a pantalla completa",
+              "Un estado ocupado en el control (por ejemplo, aspecto presionado), sin indicador giratorio",
+              "Una barra de progreso con porcentaje",
+              "Nada, nunca"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Between 0.1 s and 1 s people notice the delay but keep their flow; a spinner would just flash. Acknowledge the action on the control itself.",
+            "es": "Entre 0,1 s y 1 s la gente nota la demora pero mantiene el flujo; un indicador giratorio solo parpadearía. Reconoce la acción en el propio control."
+          }
+        },
+        {
+          "question": {
+            "en": "Which easing usually suits an element entering the screen?",
+            "es": "¿Qué curva de aceleración suele convenir para un elemento que entra en pantalla?"
+          },
+          "options": {
+            "en": [
+              "ease-in (slow start, fast end)",
+              "ease-out (fast start, gentle stop)",
+              "linear",
+              "A 2-second bounce"
+            ],
+            "es": [
+              "ease-in (inicio lento, final rápido)",
+              "ease-out (inicio rápido, frenado suave)",
+              "linear",
+              "Un rebote de 2 segundos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Ease-out responds immediately and settles softly, which feels responsive. Ease-in suits elements leaving; long bounces delay the user.",
+            "es": "Ease-out responde de inmediato y se asienta suave, lo que se siente ágil. Ease-in conviene para elementos que salen; los rebotes largos demoran a la persona."
+          }
+        },
+        {
+          "question": {
+            "en": "What should happen when the user has prefers-reduced-motion: reduce?",
+            "es": "¿Qué debería pasar cuando la persona tiene prefers-reduced-motion: reduce?"
+          },
+          "options": {
+            "en": [
+              "Nothing; motion is part of the brand",
+              "Remove or replace large movement (for example with a fade or an instant change)",
+              "Make animations faster but keep them",
+              "Disable all colours"
+            ],
+            "es": [
+              "Nada; el movimiento es parte de la marca",
+              "Quitar o reemplazar el movimiento grande (por ejemplo, con un fundido o un cambio instantáneo)",
+              "Hacer las animaciones más rápidas pero mantenerlas",
+              "Desactivar todos los colores"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "People with vestibular disorders can get dizzy or nauseous from motion. Respect the setting by removing parallax, zooms and slides.",
+            "es": "Las personas con trastornos vestibulares pueden marearse o sentir náuseas por el movimiento. Respeta la preferencia quitando paralaje, zooms y deslizamientos."
+          }
+        },
+        {
+          "question": {
+            "en": "Someone meant to archive an email but clicked Delete next to it. In Norman's terms this is...",
+            "es": "Alguien quería archivar un correo pero hizo clic en Eliminar al lado. En términos de Norman esto es..."
+          },
+          "options": {
+            "en": [
+              "a mistake",
+              "a slip",
+              "a dark pattern",
+              "a mental model"
+            ],
+            "es": [
+              "una equivocación",
+              "un desliz",
+              "un patrón oscuro",
+              "un modelo mental"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The goal was right, the action was wrong: a slip. Spacing destructive actions apart and offering undo are the fixes.",
+            "es": "El objetivo era correcto, la acción no: un desliz. Separar las acciones destructivas y ofrecer deshacer son las soluciones."
+          }
+        },
+        {
+          "question": {
+            "en": "Why write your own messages instead of showing `input.validationMessage`?",
+            "es": "¿Por qué escribir mensajes propios en lugar de mostrar `input.validationMessage`?"
+          },
+          "options": {
+            "en": [
+              "validationMessage is always empty",
+              "The browser's text is generic and depends on the browser and its language, not your page",
+              "Custom messages are required by WCAG",
+              "ValidityState does not exist in modern browsers"
+            ],
+            "es": [
+              "validationMessage siempre está vacío",
+              "El texto del navegador es genérico y depende del navegador y su idioma, no de tu página",
+              "WCAG exige mensajes personalizados",
+              "ValidityState no existe en los navegadores modernos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The flags tell you exactly what is wrong; your own message can then say how to fix it, in the voice and language of your product.",
+            "es": "Los indicadores te dicen exactamente qué está mal; tu propio mensaje puede decir cómo arreglarlo, con la voz y el idioma de tu producto."
+          }
+        },
+        {
+          "question": {
+            "en": "\"Reward early, punish late\" means...",
+            "es": "\"Premiar pronto, castigar tarde\" significa..."
+          },
+          "options": {
+            "en": [
+              "show errors on every keystroke",
+              "show an error only after the user leaves the field, and remove it as soon as the value becomes valid",
+              "never show errors",
+              "show all errors only after submit"
+            ],
+            "es": [
+              "mostrar errores en cada tecla",
+              "mostrar un error solo después de que la persona sale del campo, y quitarlo en cuanto el valor es válido",
+              "nunca mostrar errores",
+              "mostrar todos los errores solo al enviar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "People are not scolded mid-typing, but once an error is visible they get instant confirmation when they fix it.",
+            "es": "No se regaña a la gente mientras escribe, pero una vez que el error está visible recibe confirmación inmediata cuando lo corrige."
+          }
+        },
+        {
+          "question": {
+            "en": "Which `autocomplete` value should a new-password field use?",
+            "es": "¿Qué valor de `autocomplete` debería usar un campo de contraseña nueva?"
+          },
+          "options": {
+            "en": [
+              "off",
+              "password",
+              "new-password",
+              "current-password"
+            ],
+            "es": [
+              "off",
+              "password",
+              "new-password",
+              "current-password"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`new-password` lets password managers suggest a strong password; `current-password` is for sign-in. `off` blocks helpful tools.",
+            "es": "`new-password` permite que los gestores de contraseñas sugieran una contraseña segura; `current-password` es para iniciar sesión. `off` bloquea herramientas útiles."
+          }
+        },
+        {
+          "question": {
+            "en": "In a card-sort dendrogram, two cards merge at 83%. That means...",
+            "es": "En un dendrograma de clasificación de tarjetas, dos tarjetas se unen al 83%. Eso significa..."
+          },
+          "options": {
+            "en": [
+              "83% of cards are in that group",
+              "5 of 6 participants put those two cards in the same group",
+              "the tree test succeeded 83% of the time",
+              "the cards are 83% similar in wording"
+            ],
+            "es": [
+              "que el 83% de las tarjetas está en ese grupo",
+              "que 5 de 6 participantes pusieron esas dos tarjetas en el mismo grupo",
+              "que la prueba de árbol tuvo éxito el 83% de las veces",
+              "que las tarjetas se parecen un 83% en su redacción"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The merge height is the (average) pairwise agreement. High merges are strong groups; low merges are weak and worth testing.",
+            "es": "La altura de unión es el acuerdo (promedio) entre pares. Las uniones altas son grupos fuertes; las bajas son débiles y conviene probarlas."
+          }
+        }
+      ]
+    },
+    "hci-evaluation-methods": {
+      "minutes": 125,
+      "prerequisites": [
+        "hci-interaction-design"
+      ],
+      "whyItMatters": {
+        "en": "\"We tested it with five people and they liked it\" is not evidence. Different questions need different methods: inspection methods find problems cheaply without users, qualitative tests explain why people struggle, and quantitative methods tell you how much and whether a change really helped. Each method has its own numbers, and each number has uncertainty. This module teaches the methods UX researchers use every week, how to run them properly, how to compute and report their results honestly, and how to combine them so the team fixes the right things first.",
+        "es": "\"Lo probamos con cinco personas y les gustó\" no es evidencia. Distintas preguntas necesitan distintos métodos: los métodos de inspección encuentran problemas de forma barata sin usuarios, las pruebas cualitativas explican por qué la gente tiene dificultades, y los métodos cuantitativos dicen cuánto y si un cambio realmente ayudó. Cada método tiene sus números, y cada número tiene incertidumbre. Este módulo enseña los métodos que quienes investigan UX usan cada semana, cómo aplicarlos bien, cómo calcular y reportar sus resultados con honestidad, y cómo combinarlos para que el equipo arregle primero lo correcto."
+      },
+      "objectives": {
+        "en": [
+          "Run a heuristic evaluation with several independent evaluators, merge findings and rank them by mean severity.",
+          "Perform a cognitive walkthrough with the four standard questions and write failure stories for each \"no\".",
+          "Write a test protocol and choose a sample size for finding problems (1 − (1 − p)^n) versus measuring a rate (adjusted-Wald interval).",
+          "Score SUS, report its mean with a confidence interval and curved grade, and use SEQ after tasks.",
+          "Analyse an A/B test with a two-proportion z-test, plan its sample size, and find the leak in a conversion funnel."
+        ],
+        "es": [
+          "Hacer una evaluación heurística con varios evaluadores independientes, unir los hallazgos y ordenarlos por gravedad media.",
+          "Aplicar un recorrido cognitivo con las cuatro preguntas estándar y escribir historias de falla para cada \"no\".",
+          "Redactar un protocolo de prueba y elegir el tamaño de muestra para encontrar problemas (1 − (1 − p)^n) frente a medir una tasa (intervalo de Wald ajustado).",
+          "Calcular el SUS, reportar su media con un intervalo de confianza y su calificación curva, y usar el SEQ después de cada tarea.",
+          "Analizar una prueba A/B con una prueba z de dos proporciones, planificar su tamaño de muestra y encontrar la fuga en un embudo de conversión."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Usability testing, success rate and SUS at the level of Research, Prototyping and Testing",
+          "Basic statistics: mean, standard deviation, proportions (Statistics for CS helps)"
+        ],
+        "es": [
+          "Pruebas de usabilidad, tasa de éxito y SUS al nivel de Investigación, prototipos y pruebas",
+          "Estadística básica: media, desviación estándar y proporciones (Estadística para computación ayuda)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A single evaluator finds roughly a third of the problems; three to five independent evaluators find most of them.",
+          "The cognitive walkthrough targets learnability: at every step, will a first-time user know what to do and see that it worked?",
+          "Five users are enough to find frequent problems, not to measure; report rates with confidence intervals.",
+          "SUS is a 0–100 score, not a percentage; about 68 is average, and a grade without its interval overstates certainty.",
+          "Decide the A/B sample size in advance, do not stop when p dips below 0.05, and use funnels to see where, then tests to see why."
+        ],
+        "es": [
+          "Un solo evaluador encuentra más o menos un tercio de los problemas; entre tres y cinco evaluadores independientes encuentran la mayoría.",
+          "El recorrido cognitivo apunta a la facilidad de aprendizaje: en cada paso, ¿una persona nueva sabrá qué hacer y verá que funcionó?",
+          "Cinco usuarios alcanzan para encontrar los problemas frecuentes, no para medir; reporta las tasas con intervalos de confianza.",
+          "El SUS es un puntaje de 0 a 100, no un porcentaje; alrededor de 68 es el promedio, y una calificación sin su intervalo exagera la certeza.",
+          "Decide de antemano el tamaño de muestra de una prueba A/B, no la detengas cuando p baja de 0,05, y usa los embudos para ver dónde y las pruebas para ver por qué."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Letting evaluators discuss before rating: findings converge on the loudest voice and fewer distinct problems are found.",
+          "Reporting \"80% success\" from five users without saying the 95% interval runs from about 36% to 98%.",
+          "Computing SUS on raw answers or treating it as a percentage, or comparing products with overlapping intervals as if one clearly won.",
+          "Peeking at an A/B test daily and stopping at the first p < 0.05, which inflates false positives far beyond 5%."
+        ],
+        "es": [
+          "Dejar que los evaluadores conversen antes de calificar: los hallazgos convergen hacia la voz más fuerte y se encuentran menos problemas distintos.",
+          "Reportar \"80% de éxito\" con cinco usuarios sin decir que el intervalo del 95% va más o menos del 36% al 98%.",
+          "Calcular el SUS sobre las respuestas crudas o tratarlo como porcentaje, o comparar productos con intervalos que se superponen como si uno ganara con claridad.",
+          "Mirar una prueba A/B todos los días y detenerla en el primer p < 0,05, lo que infla los falsos positivos muy por encima del 5%."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write a usability test task for a library or shopping app that states a goal and a reason, without naming any interface element.",
+          "Core: with two classmates, run independent heuristic evaluations of the same site, merge the lists and compute how many problems each of you found alone.",
+          "Core: do a cognitive walkthrough of \"change your notification settings\" in an app you use, answering the four questions at each step.",
+          "Core: collect SUS from at least six people for one of your projects and report the mean, the 95% confidence interval and the grade range.",
+          "Stretch: take public A/B results from a case study (or simulate two variants with a seeded generator), test significance, compute the planned sample size and say whether the test was underpowered."
+        ],
+        "es": [
+          "Calentamiento: escribe una tarea de prueba de usabilidad para una app de biblioteca o de compras que plantee un objetivo y un motivo, sin nombrar ningún elemento de la interfaz.",
+          "Central: con dos compañeros, hagan evaluaciones heurísticas independientes del mismo sitio, unan las listas y calculen cuántos problemas encontró cada uno por su cuenta.",
+          "Central: haz un recorrido cognitivo de \"cambiar la configuración de notificaciones\" en una app que uses, respondiendo las cuatro preguntas en cada paso.",
+          "Central: junta el SUS de al menos seis personas para uno de tus proyectos y reporta la media, el intervalo de confianza del 95% y el rango de calificaciones.",
+          "Desafío: toma resultados A/B publicados en algún caso de estudio (o simula dos variantes con un generador con semilla), prueba la significancia, calcula el tamaño de muestra planificado y di si la prueba tenía poca potencia."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Each evaluator finds about 31% of problems. What share do three independent evaluators find together, on average?",
+          "What are the four questions of a cognitive walkthrough, in short?",
+          "Eight of ten participants complete a task. Roughly what is the 95% adjusted-Wald interval, and what does it tell you?",
+          "Version B converts at 6.5% vs 5.0% for A, with p = 0.026, but the team checked results every day and stopped as soon as p < 0.05. What is the problem?"
+        ],
+        "es": [
+          "Cada evaluador encuentra alrededor del 31% de los problemas. ¿Qué proporción encuentran juntos tres evaluadores independientes, en promedio?",
+          "¿Cuáles son las cuatro preguntas de un recorrido cognitivo, en resumen?",
+          "Ocho de diez participantes completan una tarea. ¿Cuál es, más o menos, el intervalo de Wald ajustado del 95% y qué te dice?",
+          "La versión B convierte al 6,5% frente al 5,0% de A, con p = 0,026, pero el equipo miró los resultados todos los días y la detuvo en cuanto p < 0,05. ¿Cuál es el problema?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Heuristic Evaluation in Depth",
+            "es": "Evaluación heurística a fondo"
+          },
+          "definition": {
+            "en": "Several evaluators inspect an interface independently against usability heuristics, merge their findings and rate each on Nielsen's 0–4 severity scale (0 not a problem, 4 catastrophe); averaging independent ratings gives a prioritised list.",
+            "es": "Varios evaluadores inspeccionan una interfaz por separado con heurísticas de usabilidad, unen sus hallazgos y califican cada uno en la escala de gravedad de 0 a 4 de Nielsen (0 no es problema, 4 catástrofe); promediar las calificaciones independientes da una lista priorizada."
+          }
+        },
+        {
+          "term": {
+            "en": "Cognitive Walkthrough",
+            "es": "Recorrido cognitivo"
+          },
+          "definition": {
+            "en": "An inspection method in which evaluators step through a task as a specific first-time user and answer four questions at each action (right effect, action noticed, action connected to effect, progress visible) to find learnability problems.",
+            "es": "Un método de inspección en el que los evaluadores recorren una tarea como una persona nueva concreta y responden cuatro preguntas en cada acción (efecto correcto, acción visible, acción asociada al efecto, avance visible) para encontrar problemas de aprendizaje."
+          }
+        },
+        {
+          "term": {
+            "en": "Test Protocols and Sample Size",
+            "es": "Protocolos de prueba y tamaño de muestra"
+          },
+          "definition": {
+            "en": "The written plan for a usability session (consent, tasks, think-aloud, questionnaires, debrief) plus the choice of participants: about five to find frequent problems (1 − (1 − p)^n), many more to measure a rate, reported with an adjusted-Wald interval.",
+            "es": "El plan escrito de una sesión de usabilidad (consentimiento, tareas, pensar en voz alta, cuestionarios, cierre) más la elección de participantes: unos cinco para encontrar problemas frecuentes (1 − (1 − p)^n), muchos más para medir una tasa, reportada con un intervalo de Wald ajustado."
+          }
+        },
+        {
+          "term": {
+            "en": "SUS and Standard Questionnaires",
+            "es": "SUS y cuestionarios estándar"
+          },
+          "definition": {
+            "en": "Validated instruments with published benchmarks: the ten-item System Usability Scale (0–100, average about 68, curved grades by Sauro and Lewis) after a session, and the one-item Single Ease Question (1–7, average about 5.5) after each task.",
+            "es": "Instrumentos validados con valores de referencia publicados: la System Usability Scale de diez ítems (0 a 100, promedio cercano a 68, calificaciones curvas de Sauro y Lewis) al final de la sesión, y la Single Ease Question de un ítem (1 a 7, promedio cercano a 5,5) después de cada tarea."
+          }
+        },
+        {
+          "term": {
+            "en": "A/B Testing, Analytics and Funnels",
+            "es": "Pruebas A/B, analítica y embudos"
+          },
+          "definition": {
+            "en": "Quantitative evaluation of real behaviour: A/B tests randomly split traffic between variants and test the difference for statistical significance with a planned sample size; funnels show the share of users who complete each step and where they drop off.",
+            "es": "La evaluación cuantitativa del comportamiento real: las pruebas A/B reparten el tráfico al azar entre variantes y prueban la diferencia con significancia estadística y un tamaño de muestra planificado; los embudos muestran qué parte de los usuarios completa cada paso y dónde abandona."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "NN/g: How to Conduct a Heuristic Evaluation",
+            "es": "NN/g: Cómo hacer una evaluación heurística (en inglés)"
+          },
+          "url": "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/"
+        },
+        {
+          "label": {
+            "en": "NN/g: Evaluate Interface Learnability with Cognitive Walkthroughs",
+            "es": "NN/g: Evaluar la facilidad de aprendizaje con recorridos cognitivos (en inglés)"
+          },
+          "url": "https://www.nngroup.com/articles/cognitive-walkthroughs/"
+        },
+        {
+          "label": {
+            "en": "NN/g: Measuring Perceived Usability with SUS, NASA-TLX and SEQ",
+            "es": "NN/g: Medir la usabilidad percibida con SUS, NASA-TLX y SEQ (en inglés)"
+          },
+          "url": "https://www.nngroup.com/articles/measuring-perceived-usability/"
+        },
+        {
+          "label": {
+            "en": "Evan Miller: How Not To Run an A/B Test",
+            "es": "Evan Miller: Cómo no hacer una prueba A/B (en inglés)"
+          },
+          "url": "https://www.evanmiller.org/how-not-to-run-an-ab-test.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Why should heuristic evaluators work independently before merging?",
+            "es": "¿Por qué los evaluadores heurísticos deben trabajar por separado antes de unir resultados?"
+          },
+          "options": {
+            "en": [
+              "It is faster to type alone",
+              "Each finds different problems; discussing early makes findings converge and lowers coverage",
+              "The heuristics forbid teamwork",
+              "So nobody sees the severity ratings"
+            ],
+            "es": [
+              "Es más rápido escribir solo",
+              "Cada uno encuentra problemas distintos; conversar antes hace que los hallazgos converjan y baja la cobertura",
+              "Las heurísticas prohíben el trabajo en equipo",
+              "Para que nadie vea las escalas de gravedad"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Coverage comes from different eyes. Merge after individual passes, then rate severity independently and average.",
+            "es": "La cobertura sale de miradas distintas. Une después de las pasadas individuales, y luego califica la gravedad por separado y promedia."
+          }
+        },
+        {
+          "question": {
+            "en": "A severity rating of 4 on Nielsen's scale means...",
+            "es": "Una gravedad de 4 en la escala de Nielsen significa..."
+          },
+          "options": {
+            "en": [
+              "cosmetic, fix if time allows",
+              "minor problem",
+              "major problem",
+              "usability catastrophe, must fix before release"
+            ],
+            "es": [
+              "cosmético, se arregla si hay tiempo",
+              "problema menor",
+              "problema mayor",
+              "catástrofe de usabilidad, hay que arreglarlo antes de publicar"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "0 not a problem, 1 cosmetic, 2 minor, 3 major, 4 catastrophe. Ratings combine frequency, impact and persistence.",
+            "es": "0 no es problema, 1 cosmético, 2 menor, 3 mayor, 4 catástrofe. La calificación combina frecuencia, impacto y persistencia."
+          }
+        },
+        {
+          "question": {
+            "en": "A cognitive walkthrough mainly evaluates...",
+            "es": "Un recorrido cognitivo evalúa sobre todo..."
+          },
+          "options": {
+            "en": [
+              "visual appeal",
+              "learnability for first-time users",
+              "server performance",
+              "long-term satisfaction"
+            ],
+            "es": [
+              "el atractivo visual",
+              "la facilidad de aprendizaje para quien usa por primera vez",
+              "el rendimiento del servidor",
+              "la satisfacción a largo plazo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It asks, step by step, whether a new user will know what to do and recognise progress, so it finds discoverability and labelling problems.",
+            "es": "Pregunta, paso a paso, si una persona nueva sabrá qué hacer y reconocerá el avance, así que encuentra problemas de descubrimiento y de etiquetas."
+          }
+        },
+        {
+          "question": {
+            "en": "Five users are often \"enough\" in usability testing. For what?",
+            "es": "A menudo se dice que cinco usuarios \"alcanzan\" en una prueba de usabilidad. ¿Para qué?"
+          },
+          "options": {
+            "en": [
+              "Estimating the exact completion rate",
+              "Finding most of the frequent problems in an iterative qualitative test",
+              "Proving one design beats another",
+              "Computing a reliable SUS benchmark"
+            ],
+            "es": [
+              "Estimar la tasa exacta de finalización",
+              "Encontrar la mayoría de los problemas frecuentes en una prueba cualitativa iterativa",
+              "Demostrar que un diseño le gana a otro",
+              "Calcular un SUS de referencia confiable"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With p ≈ 0.31, five users find about 84% of problems that frequent. Measuring and comparing need larger samples.",
+            "es": "Con p ≈ 0,31, cinco usuarios encuentran cerca del 84% de los problemas así de frecuentes. Medir y comparar requiere muestras más grandes."
+          }
+        },
+        {
+          "question": {
+            "en": "All ten SUS answers are 3 (neutral). What is the SUS score?",
+            "es": "Las diez respuestas del SUS son 3 (neutral). ¿Cuál es el puntaje SUS?"
+          },
+          "options": {
+            "en": [
+              "30",
+              "50",
+              "60",
+              "75"
+            ],
+            "es": [
+              "30",
+              "50",
+              "60",
+              "75"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Each item contributes 2 (3 − 1 or 5 − 3), so the sum is 20 and 20 × 2.5 = 50.",
+            "es": "Cada ítem aporta 2 (3 − 1 o 5 − 3), así que la suma es 20 y 20 × 2,5 = 50."
+          }
+        },
+        {
+          "question": {
+            "en": "The Single Ease Question (SEQ) is asked...",
+            "es": "La Single Ease Question (SEQ) se pregunta..."
+          },
+          "options": {
+            "en": [
+              "once, at the end of the study",
+              "after each task, on a 7-point scale from very difficult to very easy",
+              "before the study, to screen participants",
+              "only in A/B tests"
+            ],
+            "es": [
+              "una vez, al final del estudio",
+              "después de cada tarea, en una escala de 7 puntos de muy difícil a muy fácil",
+              "antes del estudio, para seleccionar participantes",
+              "solo en pruebas A/B"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "SEQ is a one-question post-task measure; the average across tasks is about 5.5, so lower scores flag hard tasks.",
+            "es": "La SEQ es una medida de una sola pregunta después de cada tarea; el promedio entre tareas ronda 5,5, así que los puntajes más bajos señalan tareas difíciles."
+          }
+        },
+        {
+          "question": {
+            "en": "An A/B test gives p = 0.03. Which statement is correct?",
+            "es": "Una prueba A/B da p = 0,03. ¿Qué afirmación es correcta?"
+          },
+          "options": {
+            "en": [
+              "There is a 97% chance B is better",
+              "If there were no real difference, a gap this large would appear about 3% of the time",
+              "B is 3% better than A",
+              "The effect is large and important"
+            ],
+            "es": [
+              "Hay un 97% de probabilidad de que B sea mejor",
+              "Si no hubiera ninguna diferencia real, una brecha así de grande aparecería más o menos el 3% de las veces",
+              "B es un 3% mejor que A",
+              "El efecto es grande e importante"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A p-value is about the data under the null hypothesis, not the probability that B is better, and it says nothing about effect size; report the interval of the difference too.",
+            "es": "El valor p trata sobre los datos bajo la hipótesis nula, no sobre la probabilidad de que B sea mejor, y no dice nada del tamaño del efecto; reporta también el intervalo de la diferencia."
+          }
+        },
+        {
+          "question": {
+            "en": "A funnel shows 4,200 users reach the cart but only 1,300 reach shipping. What should you do next?",
+            "es": "Un embudo muestra que 4.200 usuarios llegan al carrito pero solo 1.300 llegan al envío. ¿Qué conviene hacer?"
+          },
+          "options": {
+            "en": [
+              "Redesign the home page",
+              "Observe people at the cart step (testing, session recordings) to learn why they leave",
+              "Nothing; funnels always drop",
+              "Add more products"
+            ],
+            "es": [
+              "Rediseñar la página de inicio",
+              "Observar a la gente en el paso del carrito (pruebas, grabaciones de sesión) para saber por qué se va",
+              "Nada; los embudos siempre caen",
+              "Agregar más productos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Analytics locates the leak; qualitative methods explain it. Surprise costs, forced sign-up and unclear buttons are common causes.",
+            "es": "La analítica ubica la fuga; los métodos cualitativos la explican. Costos sorpresa, registro obligatorio y botones poco claros son causas comunes."
+          }
+        }
+      ]
+    },
+    "hci-emerging-ethical": {
+      "minutes": 130,
+      "prerequisites": [
+        "hci-evaluation-methods"
+      ],
+      "whyItMatters": {
+        "en": "Interfaces no longer live only on rectangles: people talk to assistants, wear headsets and rely on AI that is sometimes wrong. The same human limits from the rest of this course apply, but the old rules of thumb do not transfer directly: there is no screen to scan in a voice app, no pixels in a headset, and no fixed behaviour in a model. At the same time, the techniques that make products usable can be turned against users, and a product designed for one language and one kind of name quietly excludes billions. This module applies HCI to these new contexts and to the responsibility that comes with influence, and finishes with a capstone that pulls the whole course together.",
+        "es": "Las interfaces ya no viven solo en rectángulos: la gente habla con asistentes, usa visores y depende de una IA que a veces se equivoca. Los mismos límites humanos del resto del curso siguen valiendo, pero las viejas reglas prácticas no se trasladan sin más: en una app de voz no hay pantalla que escanear, en un visor no hay píxeles, y un modelo no tiene un comportamiento fijo. Al mismo tiempo, las técnicas que hacen usable un producto se pueden usar en contra de la gente, y un producto pensado para un solo idioma y un solo tipo de nombre excluye en silencio a miles de millones. Este módulo aplica la IHC a estos contextos nuevos y a la responsabilidad que viene con la influencia, y termina con un proyecto final que integra todo el curso."
+      },
+      "objectives": {
+        "en": [
+          "Design a voice dialogue with slot filling, implicit and explicit confirmation, corrections and escalating no-match handling.",
+          "Size and place spatial UI with visual angle, comfort distances and head-turn limits, and apply Fitts's law in degrees.",
+          "Design AI features that choose between acting, suggesting and staying silent by confidence, explain decisions, give control and check calibration.",
+          "Audit a flow for dark patterns using the Mathur et al. categories and propose an ethical, legally safer redesign.",
+          "Build interfaces that work across locales (Intl formatting, plural rules, text expansion, RTL, names) and complete a full redesign capstone."
+        ],
+        "es": [
+          "Diseñar un diálogo por voz con llenado de datos, confirmación implícita y explícita, correcciones y un manejo escalonado de lo que no se entiende.",
+          "Dimensionar y ubicar interfaces espaciales con el ángulo visual, distancias cómodas y límites de giro de cabeza, y aplicar la ley de Fitts en grados.",
+          "Diseñar funciones de IA que elijan entre actuar, sugerir o callar según su confianza, expliquen sus decisiones, den control y verifiquen su calibración.",
+          "Auditar un flujo en busca de patrones oscuros con las categorías de Mathur y colegas, y proponer un rediseño ético y más seguro legalmente.",
+          "Construir interfaces que funcionen en distintas configuraciones regionales (formato con Intl, reglas de plural, expansión del texto, RTL, nombres) y completar un proyecto final de rediseño."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Everything from the earlier HCI modules, especially heuristics, accessibility and evaluation",
+          "JavaScript regular expressions, objects and the DOM"
+        ],
+        "es": [
+          "Todo lo de los módulos anteriores de IHC, sobre todo heurísticas, accesibilidad y evaluación",
+          "Expresiones regulares, objetos y el DOM en JavaScript"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Voice is linear and invisible: keep prompts short, confirm implicitly while gathering and explicitly before committing, and always offer a way out.",
+          "In spatial UI, size is visual angle, not pixels: about 1° minimum and 2° ideal for ray targets, content 1.25–5 m away, little head turning.",
+          "AI features should act only when confident, suggest when unsure, explain why, let people undo and correct, and say what they cannot do.",
+          "Dark patterns fall into recognisable categories; audit flows systematically and make leaving as easy as joining.",
+          "Use Intl for dates, numbers and plurals, leave room for longer translations, support RTL with dir, and never assume a name has two parts."
+        ],
+        "es": [
+          "La voz es lineal e invisible: usa indicaciones cortas, confirma de forma implícita mientras recolectas datos y de forma explícita antes de comprometerte, y ofrece siempre una salida.",
+          "En una interfaz espacial el tamaño es ángulo visual, no píxeles: unos 1° como mínimo y 2° como ideal para objetivos con rayo, contenido a 1,25–5 m y poco giro de cabeza.",
+          "Las funciones de IA deberían actuar solo cuando tienen confianza, sugerir cuando dudan, explicar por qué, dejar deshacer y corregir, y decir qué no pueden hacer.",
+          "Los patrones oscuros caen en categorías reconocibles; audita los flujos de forma sistemática y haz que salir sea tan fácil como entrar.",
+          "Usa Intl para fechas, números y plurales, deja espacio para traducciones más largas, soporta RTL con dir y nunca supongas que un nombre tiene dos partes."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing voice prompts like screen text: long menus of options that nobody can hold in memory, and no help when the system does not understand.",
+          "Porting flat-screen layouts into VR: tiny buttons, panels pinned to the head, and text placed too close or high above the eye-line.",
+          "Showing AI output with the same certainty whatever the confidence, or hiding that a feature is automated at all.",
+          "Hard-coding \"MM/DD/YYYY\", \"1 item(s)\" and First/Last name fields, which break for most of the world."
+        ],
+        "es": [
+          "Escribir indicaciones de voz como texto de pantalla: menús largos de opciones que nadie puede retener, y ninguna ayuda cuando el sistema no entiende.",
+          "Trasladar diseños de pantalla plana a la realidad virtual: botones diminutos, paneles pegados a la cabeza y texto demasiado cerca o muy por encima de la línea de los ojos.",
+          "Mostrar el resultado de una IA con la misma certeza sin importar la confianza, o esconder que una función es automática.",
+          "Fijar en el código \"MM/DD/AAAA\", \"1 elemento(s)\" y campos de nombre y apellido, que fallan para la mayor parte del mundo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: use a voice assistant for a multi-step task (a timer with a name, a reminder with a time) and write down every prompt, confirmation and recovery it used.",
+          "Core: extend the voice booking example with a new slot (seating area) and a correction phrase (\"actually, five people\"), keeping every prompt under 20 words.",
+          "Core: pick an AI feature you use (autocomplete, photo search, spam filter) and evaluate it against the Microsoft Guidelines for Human-AI Interaction; list three violations and fixes.",
+          "Core: audit the checkout or cancel flow of a real subscription with the seven dark-pattern categories, counting steps to join and to leave.",
+          "Capstone: choose a flow from one of your projects and run the whole course on it: heuristic review, accessibility audit, cognitive walkthrough, a five-person test with SUS, a redesign, and a before/after scorecard like the one in this module."
+        ],
+        "es": [
+          "Calentamiento: usa un asistente de voz para una tarea de varios pasos (un temporizador con nombre, un recordatorio con hora) y anota cada indicación, confirmación y recuperación que usó.",
+          "Central: amplía el ejemplo de reserva por voz con un dato nuevo (zona de mesas) y una frase de corrección (\"en realidad, cinco personas\"), manteniendo cada indicación por debajo de 20 palabras.",
+          "Central: elige una función de IA que uses (autocompletado, búsqueda de fotos, filtro de spam) y evalúala con las Guidelines for Human-AI Interaction de Microsoft; anota tres incumplimientos y sus soluciones.",
+          "Central: audita el proceso de compra o de cancelación de una suscripción real con las siete categorías de patrones oscuros, contando los pasos para entrar y para salir.",
+          "Proyecto final: elige un flujo de uno de tus proyectos y aplícale todo el curso: revisión heurística, auditoría de accesibilidad, recorrido cognitivo, una prueba con cinco personas y SUS, un rediseño y una tabla de antes y después como la de este módulo."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In a voice booking, when should the system confirm implicitly and when explicitly?",
+          "A close button 2 cm wide floats 2 m away and is selected with a hand ray. What is its visual angle, and is it big enough?",
+          "A photo tagger is 71% confident that a photo contains a dog. What should the interface do, and why?",
+          "Why does \"1 items\" or \"item(s)\" break in many languages, and what should you use instead?"
+        ],
+        "es": [
+          "En una reserva por voz, ¿cuándo debería el sistema confirmar de forma implícita y cuándo de forma explícita?",
+          "Un botón de cerrar de 2 cm de ancho flota a 2 m y se selecciona con un rayo de la mano. ¿Cuál es su ángulo visual y alcanza?",
+          "Un etiquetador de fotos tiene un 71% de confianza en que una foto contiene un perro. ¿Qué debería hacer la interfaz y por qué?",
+          "¿Por qué \"1 elementos\" o \"elemento(s)\" falla en muchos idiomas y qué conviene usar en su lugar?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Voice and Conversational Interfaces",
+            "es": "Interfaces de voz y conversacionales"
+          },
+          "definition": {
+            "en": "Interfaces driven by turns of speech or chat. Their design covers slot filling, implicit confirmation (repeating what was understood in the next prompt) and explicit confirmation (a yes/no question before a consequential action), corrections and escalating no-match handling.",
+            "es": "Interfaces que funcionan por turnos de habla o chat. Su diseño abarca el llenado de datos, la confirmación implícita (repetir lo entendido en la siguiente indicación) y la explícita (una pregunta de sí o no antes de una acción con consecuencias), las correcciones y el manejo escalonado de lo que no se entiende."
+          }
+        },
+        {
+          "term": {
+            "en": "AR, VR and Spatial Interaction",
+            "es": "RA, RV e interacción espacial"
+          },
+          "definition": {
+            "en": "Interaction with content placed in 3D space around the user. Sizes are measured in visual angle, 2·atan(size / (2·distance)), and placement must respect comfortable viewing distances, reach, head turning and eye level.",
+            "es": "La interacción con contenido ubicado en el espacio 3D alrededor de la persona. Los tamaños se miden en ángulo visual, 2·atan(tamaño / (2·distancia)), y la ubicación debe respetar las distancias de visión cómodas, el alcance, el giro de cabeza y la altura de los ojos."
+          }
+        },
+        {
+          "term": {
+            "en": "Designing AI Features: Explainability, Trust and Control",
+            "es": "Diseñar funciones de IA: explicabilidad, confianza y control"
+          },
+          "definition": {
+            "en": "Designing probabilistic features so people can rely on them appropriately: behaviour matched to confidence, short explanations of why, easy correction and undo, and calibration, meaning stated confidence matches actual accuracy.",
+            "es": "Diseñar funciones probabilísticas para que la gente confíe en ellas en la medida justa: comportamiento según la confianza, explicaciones breves del porqué, corrección y deshacer fáciles, y calibración, es decir, que la confianza declarada coincida con la precisión real."
+          }
+        },
+        {
+          "term": {
+            "en": "Auditing Dark Patterns and Ethical Design",
+            "es": "Auditar patrones oscuros y diseño ético"
+          },
+          "definition": {
+            "en": "Systematically checking a flow for designs that steer people against their interest, using categories such as sneaking, urgency, misdirection, social proof, scarcity, obstruction and forced action (Mathur et al., 2019), then redesigning so leaving is as easy as joining.",
+            "es": "Revisar un flujo de forma sistemática en busca de diseños que empujan a la gente en contra de su interés, con categorías como sneaking, urgencia, desvío, prueba social, escasez, obstrucción y acción forzada (Mathur y colegas, 2019), y luego rediseñar para que salir sea tan fácil como entrar."
+          }
+        },
+        {
+          "term": {
+            "en": "Inclusive and Cross-Cultural Design",
+            "es": "Diseño inclusivo e intercultural"
+          },
+          "definition": {
+            "en": "Designing for the full range of people and places: locale-aware dates, numbers and plurals (Intl), room for longer translations, right-to-left text with dir and lang, and flexible name and address fields, so nobody is excluded by one country's defaults.",
+            "es": "Diseñar para toda la variedad de personas y lugares: fechas, números y plurales según la configuración regional (Intl), espacio para traducciones más largas, texto de derecha a izquierda con dir y lang, y campos de nombre y dirección flexibles, para que nadie quede afuera por los valores por defecto de un solo país."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Google: People + AI Guidebook",
+            "es": "Google: People + AI Guidebook (en inglés)"
+          },
+          "url": "https://pair.withgoogle.com/guidebook/"
+        },
+        {
+          "label": {
+            "en": "Microsoft: Guidelines for Human-AI Interaction",
+            "es": "Microsoft: Guidelines for Human-AI Interaction (en inglés)"
+          },
+          "url": "https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/"
+        },
+        {
+          "label": {
+            "en": "Deceptive Patterns (Harry Brignull)",
+            "es": "Deceptive Patterns (Harry Brignull, en inglés)"
+          },
+          "url": "https://www.deceptive.design/"
+        },
+        {
+          "label": {
+            "en": "MDN: Intl",
+            "es": "MDN: Intl"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A voice app does not understand the user twice in a row. What is the best third response?",
+            "es": "Una app de voz no entiende a la persona dos veces seguidas. ¿Cuál es la mejor tercera respuesta?"
+          },
+          "options": {
+            "en": [
+              "Repeat the same prompt word for word",
+              "Offer a way out, such as a human, a different input or a menu",
+              "Read all possible options aloud",
+              "End the conversation silently"
+            ],
+            "es": [
+              "Repetir la misma indicación palabra por palabra",
+              "Ofrecer una salida, como una persona, otra forma de entrada o un menú",
+              "Leer en voz alta todas las opciones posibles",
+              "Terminar la conversación en silencio"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Escalate: a short re-prompt first, then examples, then an exit. Repeating the same words traps people.",
+            "es": "Escala: primero una reindicación corta, después ejemplos, después una salida. Repetir las mismas palabras atrapa a la gente."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should spoken prompts be short and offer few options?",
+            "es": "¿Por qué las indicaciones habladas deben ser cortas y ofrecer pocas opciones?"
+          },
+          "options": {
+            "en": [
+              "Speech synthesis is expensive",
+              "Speech is linear and transient, so everything must be held in working memory",
+              "Microphones cut off after 5 seconds",
+              "Short prompts are required by law"
+            ],
+            "es": [
+              "La síntesis de voz es cara",
+              "El habla es lineal y fugaz, así que todo debe retenerse en la memoria de trabajo",
+              "Los micrófonos se cortan después de 5 segundos",
+              "La ley exige indicaciones cortas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "There is nothing to scan or re-read. The working-memory limits from the perception module apply even more strongly.",
+            "es": "No hay nada que escanear ni releer. Los límites de la memoria de trabajo del módulo de percepción pesan todavía más."
+          }
+        },
+        {
+          "question": {
+            "en": "In VR, a button's size is best described in...",
+            "es": "En realidad virtual, el tamaño de un botón se describe mejor en..."
+          },
+          "options": {
+            "en": [
+              "pixels",
+              "degrees of visual angle",
+              "points",
+              "percent of the screen"
+            ],
+            "es": [
+              "píxeles",
+              "grados de ángulo visual",
+              "puntos",
+              "porcentaje de la pantalla"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The same object looks bigger when closer. Visual angle captures both size and distance, independent of the headset's resolution.",
+            "es": "El mismo objeto se ve más grande cuando está más cerca. El ángulo visual capta el tamaño y la distancia a la vez, sin depender de la resolución del visor."
+          }
+        },
+        {
+          "question": {
+            "en": "Which placement is most comfortable for a reading panel in a headset?",
+            "es": "¿Qué ubicación es más cómoda para un panel de lectura en un visor?"
+          },
+          "options": {
+            "en": [
+              "30 cm in front of the eyes",
+              "About 2 m away, slightly below eye level, near straight ahead",
+              "20 m away, high above the horizon",
+              "Directly behind the user"
+            ],
+            "es": [
+              "A 30 cm de los ojos",
+              "A unos 2 m, un poco por debajo de la línea de los ojos, casi de frente",
+              "A 20 m, muy por encima del horizonte",
+              "Justo detrás de la persona"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Very close content strains the eyes (vergence–accommodation conflict); high or far-to-the-side content strains the neck.",
+            "es": "El contenido muy cercano cansa la vista (conflicto de vergencia y acomodación); el contenido alto o muy lateral cansa el cuello."
+          }
+        },
+        {
+          "question": {
+            "en": "A model says \"90% sure\" but is right only 60% of the time at that confidence. The model is...",
+            "es": "Un modelo dice \"90% seguro\" pero acierta solo el 60% de las veces con esa confianza. El modelo está..."
+          },
+          "options": {
+            "en": [
+              "well calibrated",
+              "overconfident (poorly calibrated)",
+              "underconfident",
+              "explainable"
+            ],
+            "es": [
+              "bien calibrado",
+              "sobreconfiado (mal calibrado)",
+              "subconfiado",
+              "explicable"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Calibration compares stated confidence with accuracy. UI thresholds built on overconfident scores will auto-apply too many wrong results.",
+            "es": "La calibración compara la confianza declarada con la precisión. Los umbrales de interfaz construidos sobre puntajes sobreconfiados aplicarán automáticamente demasiados resultados erróneos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which is NOT one of the Mathur et al. dark-pattern categories?",
+            "es": "¿Cuál NO es una de las categorías de patrones oscuros de Mathur y colegas?"
+          },
+          "options": {
+            "en": [
+              "Sneaking",
+              "Urgency",
+              "Progressive disclosure",
+              "Obstruction"
+            ],
+            "es": [
+              "Sneaking (a escondidas)",
+              "Urgencia",
+              "Divulgación progresiva",
+              "Obstrucción"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Progressive disclosure is a legitimate technique for reducing complexity. The seven categories are sneaking, urgency, misdirection, social proof, scarcity, obstruction and forced action.",
+            "es": "La divulgación progresiva es una técnica legítima para reducir la complejidad. Las siete categorías son sneaking, urgencia, desvío, prueba social, escasez, obstrucción y acción forzada."
+          }
+        },
+        {
+          "question": {
+            "en": "Under GDPR Article 7(3), withdrawing consent must be...",
+            "es": "Según el artículo 7(3) del RGPD, retirar el consentimiento debe ser..."
+          },
+          "options": {
+            "en": [
+              "possible only by post",
+              "as easy as giving it",
+              "confirmed by phone",
+              "free only in the first month"
+            ],
+            "es": [
+              "posible solo por correo postal",
+              "tan fácil como darlo",
+              "confirmado por teléfono",
+              "gratis solo el primer mes"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The same symmetry is a good ethical test for subscriptions: count the steps to join and to leave.",
+            "es": "La misma simetría es una buena prueba ética para las suscripciones: cuenta los pasos para entrar y para salir."
+          }
+        },
+        {
+          "question": {
+            "en": "How should a page mark a paragraph of Arabic text?",
+            "es": "¿Cómo debería una página marcar un párrafo de texto en árabe?"
+          },
+          "options": {
+            "en": [
+              "Use text-align: right only",
+              "Add dir=\"rtl\" and lang=\"ar\" on the element",
+              "Reverse the characters in JavaScript",
+              "Put it in an image"
+            ],
+            "es": [
+              "Usar solo text-align: right",
+              "Agregar dir=\"rtl\" y lang=\"ar\" al elemento",
+              "Invertir los caracteres con JavaScript",
+              "Ponerlo en una imagen"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "dir sets the base direction for the bidirectional algorithm, punctuation and layout; lang lets screen readers and fonts behave correctly.",
+            "es": "dir fija la dirección base para el algoritmo bidireccional, la puntuación y el diseño; lang permite que los lectores de pantalla y las fuentes se comporten bien."
           }
         }
       ]

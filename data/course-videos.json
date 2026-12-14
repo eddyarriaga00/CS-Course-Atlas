@@ -11932,6 +11932,142 @@
     }
    }
   },
+  "hci-cognition-perception": {
+   "topics": {
+    "Memory, Attention and Chunking": {
+     "id": "AsSAOr4L73E",
+     "type": "video",
+     "title": "Short-Term Memory Limitations Impact User Interface Design",
+     "channel": "NNgroup"
+    },
+    "Measuring Fitts's and Hick's Laws": {
+     "id": "E3gS9tjACwU",
+     "type": "video",
+     "title": "Mouse Pointers & Fitts's Law - Computerphile",
+     "channel": "Computerphile"
+    },
+    "Gestalt Principles in Depth": {
+     "id": "clqzTQ-nTig",
+     "type": "video",
+     "title": "Common Region: Gestalt Principle for User Interface Design",
+     "channel": "NNgroup"
+    },
+    "Colour Perception and Colour-Vision Deficiency": {
+     "id": "l8_fZPHasdo",
+     "type": "video",
+     "title": "How we see color - Colm Kelleher",
+     "channel": "TED-Ed"
+    },
+    "Reading Patterns and Scannable Text": {
+     "id": "XU1-Rz2Q7-E",
+     "type": "video",
+     "title": "F-Pattern in Reading Digital Content",
+     "channel": "NNgroup"
+    }
+   }
+  },
+  "hci-interaction-design": {
+   "topics": {
+    "Feedback and Response Time Limits": {
+     "id": "rDOVYO5aMSg",
+     "type": "video",
+     "title": "The 3 Response Time Limits in Interaction Design",
+     "channel": "NNgroup"
+    },
+    "Microinteractions and Motion": {
+     "id": "ZBLRzsmLy5w",
+     "type": "video",
+     "title": "Why Microinteractions are Important for UX",
+     "channel": "NNgroup"
+    },
+    "Error Prevention and Recovery": {
+     "id": "imS9s1DUY-I",
+     "type": "video",
+     "title": "Usability Heuristic 5: Error Prevention",
+     "channel": "NNgroup"
+    },
+    "Forms and Input Design in Depth": {
+     "id": "nA7ildepUJU",
+     "type": "video",
+     "title": "Better Forms Through Visual Organization",
+     "channel": "NNgroup"
+    },
+    "Card Sort Analysis and Tree Testing": {
+     "id": "zmxW1c0DYmM",
+     "type": "video",
+     "title": "How to Interpret Dendrograms from Card Sorting to Improve Information Architecture",
+     "channel": "NNgroup"
+    }
+   }
+  },
+  "hci-evaluation-methods": {
+   "topics": {
+    "Heuristic Evaluation in Depth": {
+     "id": "sqi0-Lz_ZTY",
+     "type": "video",
+     "title": "How to Conduct a Heuristic Evaluation",
+     "channel": "NNgroup"
+    },
+    "Cognitive Walkthrough": {
+     "id": "IQ7WNs6STcQ",
+     "type": "video",
+     "title": "Cognitive Walkthroughs Help Assess Interface Learnability",
+     "channel": "NNgroup"
+    },
+    "Test Protocols and Sample Size": {
+     "id": "xM2AMQvL6PE",
+     "type": "video",
+     "title": "5 Users: Okay for Qual, Wrong for Quant",
+     "channel": "NNgroup"
+    },
+    "SUS and Standard Questionnaires": {
+     "id": "UMv_OW9__qY",
+     "type": "video",
+     "title": "The System Usability Scale (SUS)",
+     "channel": "NNgroup"
+    },
+    "A/B Testing, Analytics and Funnels": {
+     "id": "Yh72ybPwgv0",
+     "type": "video",
+     "title": "A/B Testing Roadmap",
+     "channel": "NNgroup"
+    }
+   }
+  },
+  "hci-emerging-ethical": {
+   "topics": {
+    "Voice and Conversational Interfaces": {
+     "id": "wuDP_eygsvs",
+     "type": "video",
+     "title": "Applying Built-in Hacks of Conversation to Your Voice UI (Google I/O '17)",
+     "channel": "Google for Developers"
+    },
+    "AR, VR and Spatial Interaction": {
+     "id": "f4GVG4C2BcE",
+     "type": "video",
+     "title": "Virtual Reality and User Experience",
+     "channel": "NNgroup"
+    },
+    "Designing AI Features: Explainability, Trust and Control": {
+     "id": "n3HsvqBJrlY",
+     "type": "video",
+     "title": "Getting Started with the People + AI Guidebook",
+     "channel": "Google Design"
+    },
+    "Auditing Dark Patterns and Ethical Design": {
+     "id": "kxkrdLI6e6M",
+     "type": "video",
+     "title": "How Dark Patterns Trick You Online",
+     "channel": "Nerdwriter1"
+    },
+    "Inclusive and Cross-Cultural Design": {
+     "id": "J7ODeZK8TDI",
+     "type": "video",
+     "title": "Translation and Localization",
+     "channel": "NNgroup"
+    }
+   }
+  },
   "eth-foundations": {
    "topics": {
     "Why Ethics Matters in Computing": {
