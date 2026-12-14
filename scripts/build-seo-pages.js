@@ -414,9 +414,9 @@ const ROUTE_PAGES = [
         route: '/compilers',
         filename: 'compilers.html',
         title: 'Compilers & Interpreters | CS Course Atlas',
-        description: 'Build a small programming language step by step in runnable Python: lexers with line and column positions, regular expressions and finite automata, grammars and BNF, recursive-descent and Pratt parsing, abstract syntax trees, tree-walking interpreters, environments and closures, type checking, three-address code, stack bytecode and virtual machines, constant folding, register allocation and garbage collection.',
+        description: 'Build a small programming language step by step in runnable Python: lexers with line and column positions, regular expressions and finite automata, grammars and BNF, recursive-descent and Pratt parsing, abstract syntax trees, tree-walking interpreters, environments and closures, type checking, three-address code, stack bytecode and virtual machines, constant folding, register allocation and garbage collection, then FIRST and FOLLOW sets, LL(1) tables, LR(0), SLR, LALR(1) and canonical LR(1) parsing, precedence and error recovery, basic blocks and control-flow graphs, dominators, dominance frontiers and SSA with phi functions, dataflow analysis (liveness, reaching definitions, available expressions), sparse conditional constant propagation, value numbering, loop-invariant code motion and strength reduction, instruction selection by tree tiling, graph-colouring register allocation, calling conventions and stack frames, copying and generational garbage collection, JIT compilation and an end-to-end compiler to a stack VM.',
         heading: 'Compilers & Interpreters',
-        lead: 'Build your own language, from tokens to bytecode.',
+        lead: 'Build your own language, from tokens to bytecode, SSA and register allocation.',
         moduleCategory: 'compilers'
     },
     {

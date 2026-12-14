@@ -9277,16 +9277,16 @@
    },
    "topics": {
     "The Compiler Pipeline": {
-     "id": "d7KHAVaX_Rs",
+     "id": "TApMNhQPaCM",
      "type": "video",
-     "title": "Just In Time (JIT) Compilers - Computerphile",
-     "channel": "Computerphile"
+     "title": "Different Phases of Compiler",
+     "channel": "Neso Academy"
     },
     "Tokens and Lexemes": {
-     "id": "cxNlb2GTKIc",
+     "id": "MZ9NZdZteG4",
      "type": "video",
-     "title": "Compilation – Why learn about compilers?",
-     "channel": "Computer Science Lessons"
+     "title": "Lexical Analyzer – Tokenization",
+     "channel": "Neso Academy"
     },
     "Writing a Lexer by Hand": {
      "id": "eF9qWbuQLuw",
@@ -9299,6 +9299,12 @@
      "type": "video",
      "title": "Regular Expressions - Computerphile",
      "channel": "Computerphile"
+    },
+    "Lexical Errors": {
+     "id": "J8cFZCUdfj8",
+     "type": "video",
+     "title": "Errors and Error Recovery in Lexical Analysis",
+     "channel": "Neso Academy"
     }
    }
   },
@@ -9323,10 +9329,10 @@
      "channel": "Tsoding Daily"
     },
     "Recursive Descent and ASTs": {
-     "id": "8nBoVjEOCMI",
+     "id": "d2waaEyi91E",
      "type": "video",
-     "title": "Compilation - Part Three: Syntax Analysis",
-     "channel": "Computer Science Lessons"
+     "title": "Writing a recursive descent parser: one function per rule | Ep. 14",
+     "channel": "Compute Illustrated"
     },
     "Pratt Parsing": {
      "id": "0c8b7YfsBKs",
@@ -9356,6 +9362,12 @@
      "title": "Closures Explained in 100 Seconds // Tricky JavaScript Interview Prep",
      "channel": "Fireship"
     },
+    "Symbol Tables and Name Resolution": {
+     "id": "Dd3DWRpqI40",
+     "type": "video",
+     "title": "Symbol Table",
+     "channel": "Neso Academy"
+    },
     "Type Checking": {
      "id": "9gbZ_DlG7CY",
      "type": "video",
@@ -9372,6 +9384,12 @@
     "channel": "CourseraVideos"
    },
    "topics": {
+    "Intermediate Representations": {
+     "id": "SiYxGP0O68s",
+     "type": "video",
+     "title": "Intermediate Code Generation | Chapter-6 | Compiler Design | nesoacademy.org",
+     "channel": "Neso Academy"
+    },
     "Constant Folding and Dead Code": {
      "id": "-14t6_yu-7w",
      "type": "video",
@@ -9388,6 +9406,166 @@
      "id": "c32zXYAK7CI",
      "type": "video",
      "title": "Garbage Collection (Mark & Sweep) - Computerphile",
+     "channel": "Computerphile"
+    }
+   }
+  },
+  "cmp-parser-generators": {
+   "series": {
+    "id": "tH5AOX9929g",
+    "type": "video",
+    "title": "Parsing Bottom Up - Computerphile",
+    "channel": "Computerphile"
+   },
+   "topics": {
+    "FIRST and FOLLOW Sets": {
+     "id": "oOCromcWnfc",
+     "type": "video",
+     "title": "FIRST() and FOLLOW() Functions",
+     "channel": "Neso Academy"
+    },
+    "LL(1) Parse Tables": {
+     "id": "JMVKkjTlwlI",
+     "type": "video",
+     "title": "How a table-driven LL(1) parser works: parse table and stack | Ep. 13",
+     "channel": "Compute Illustrated"
+    },
+    "LR(0) and SLR Parsing": {
+     "id": "4BZ-ABsiLvs",
+     "type": "video",
+     "title": "How a bottom-up parser works: shift, reduce and the handle | Ep. 15",
+     "channel": "Compute Illustrated"
+    },
+    "LR(1) and LALR(1)": {
+     "id": "GOlsYofJjyQ",
+     "type": "video",
+     "title": "Lec-14: LALR Parsing Table | LALR vs CLR | Compiler Design",
+     "channel": "Gate Smashers"
+    },
+    "Conflicts, Precedence and Error Recovery": {
+     "id": "PGRnk-bzTdU",
+     "type": "video",
+     "title": "Don't Panic! Better, Fewer, Syntax Errors for LR Parsers",
+     "channel": "ACM SIGPLAN"
+    }
+   }
+  },
+  "cmp-ir-ssa": {
+   "series": {
+    "id": "m8G_S5LwlTo",
+    "type": "video",
+    "title": "2019 EuroLLVM Developers’ Meeting: V. Bridgers & F. Piovezan “LLVM IR Tutorial - Phis, GEPs ...”",
+    "channel": "LLVM"
+   },
+   "topics": {
+    "Three-Address Code and Lowering": {
+     "id": "_dSio-b3cUY",
+     "type": "video",
+     "title": "Lecture 8 - Intermediate Code Generation - Part 1",
+     "channel": "Izzat El Hajj"
+    },
+    "Basic Blocks and Control-Flow Graphs": {
+     "id": "tKnNqiU4gCI",
+     "type": "video",
+     "title": "Lec-28: What is Control Flow Graph | Basic Blocks",
+     "channel": "Gate Smashers"
+    },
+    "Dominators and Dominator Trees": {
+     "id": "d1Y4EZOFfkQ",
+     "type": "video",
+     "title": "F12 / 1: The dominator tree (level 4)",
+     "channel": "Jonas Skeppstedt"
+    },
+    "Dominance Frontiers and Phi Placement": {
+     "id": "E1afi4VsnzI",
+     "type": "video",
+     "title": "Compiler Design Module 124 6: Placing phi nodes during SSA conversion",
+     "channel": "compilerai"
+    },
+    "SSA Renaming and Leaving SSA": {
+     "id": "uqTT3gI7KU8",
+     "type": "video",
+     "title": "Compiler Design Module 70 : Static Single Assignment IR",
+     "channel": "compilerai"
+    }
+   }
+  },
+  "cmp-optimization": {
+   "series": {
+    "id": "ObMkn_RTvI0",
+    "type": "video",
+    "title": "Lecture 18 - Analysis and Optimization in Action",
+    "channel": "Izzat El Hajj"
+   },
+   "topics": {
+    "The Dataflow Framework": {
+     "id": "8tj0oV1PIwk",
+     "type": "video",
+     "title": "Lecture 12 - Analysis and Optimization Fundamentals",
+     "channel": "Izzat El Hajj"
+    },
+    "Liveness Analysis": {
+     "id": "nSVtYg4LfU4",
+     "type": "video",
+     "title": "Lecture 14 - Dataflow Analysis (Available Expressions, Live Variables)",
+     "channel": "Izzat El Hajj"
+    },
+    "Reaching Definitions and Available Expressions": {
+     "id": "eufNnP4or58",
+     "type": "video",
+     "title": "Lecture 13 - Dataflow Analysis (Reaching Definitions)",
+     "channel": "Izzat El Hajj"
+    },
+    "Constant Propagation and Dead Code Elimination": {
+     "id": "NLhLHCa3rTg",
+     "type": "video",
+     "title": "Lecture 16 - Sparse Conditional Constant Propagation",
+     "channel": "Izzat El Hajj"
+    },
+    "Common Subexpressions and Loop Optimisations": {
+     "id": "TeyxKb_Y72M",
+     "type": "video",
+     "title": "Lecture 17 - Redundancy Elimination",
+     "channel": "Izzat El Hajj"
+    }
+   }
+  },
+  "cmp-backend-runtime": {
+   "series": {
+    "id": "tYFljFUaAw0",
+    "type": "video",
+    "title": "Writing a compiler from scratch - Erik Schierboom - NDC Oslo 2026",
+    "channel": "NDC Conferences"
+   },
+   "topics": {
+    "Instruction Selection": {
+     "id": "5qM7G1G40XI",
+     "type": "video",
+     "title": "Lecture 19 - Instruction Selection",
+     "channel": "Izzat El Hajj"
+    },
+    "Register Allocation by Graph Colouring": {
+     "id": "eWp_-XCwN1A",
+     "type": "video",
+     "title": "Register Allocation using Graph Coloring",
+     "channel": "David Broman"
+    },
+    "Calling Conventions and Stack Frames": {
+     "id": "aCPkszeKRa4",
+     "type": "video",
+     "title": "Call Stacks - CS50 Shorts",
+     "channel": "CS50"
+    },
+    "Copying and Generational Collection": {
+     "id": "3Kqal7QaCCM",
+     "type": "video",
+     "title": "How the Garbage Collector Works in Java, Python, and Go!",
+     "channel": "ByteByteGo"
+    },
+    "JIT Compilation": {
+     "id": "d7KHAVaX_Rs",
+     "type": "video",
+     "title": "Just In Time (JIT) Compilers - Computerphile",
      "channel": "Computerphile"
     }
    }

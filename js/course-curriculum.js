@@ -1436,6 +1436,28 @@ window.COURSE_CURRICULUM = {
           "cmp-semantics",
           "cmp-codegen"
         ]
+      },
+      {
+        "id": "cmp-parsing-ssa",
+        "title": {
+          "en": "Parser Generators and SSA",
+          "es": "Generadores de analizadores y SSA"
+        },
+        "modules": [
+          "cmp-parser-generators",
+          "cmp-ir-ssa"
+        ]
+      },
+      {
+        "id": "cmp-optimizing-backend",
+        "title": {
+          "en": "Optimisation, Back End and Runtime",
+          "es": "Optimización, back end y tiempo de ejecución"
+        },
+        "modules": [
+          "cmp-optimization",
+          "cmp-backend-runtime"
+        ]
       }
     ],
     "distributed-systems": [
@@ -77154,12 +77176,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: run Python's `tokenize` module on a line of your own code and match every token to the rule that produced it.",
           "Core: extend the Mini lexer with string literals in double quotes, including the escape `\\\"`, and report unterminated strings with their starting position.",
           "Core: add the operators `+=`, `-=` and `->` and check with tests that maximal munch still splits `a- >b` and `a->b` differently.",
+          "Core: lex nested block comments `/* a /* b */ c */` with a depth counter, report an unterminated comment with its starting line, and explain why no single regular expression can match them.",
           "Stretch: replace the hand-written number scanner with a table-driven DFA that also accepts exponents such as `6.02e23`."
         ],
         "es": [
           "Calentamiento: ejecuta el módulo `tokenize` de Python sobre una línea de tu propio código y relaciona cada token con la regla que lo produjo.",
           "Básico: amplía el analizador léxico de Mini con cadenas entre comillas dobles, incluido el escape `\\\"`, e informa las cadenas sin cerrar con su posición inicial.",
           "Básico: agrega los operadores `+=`, `-=` y `->` y comprueba con pruebas que el emparejamiento más largo sigue separando `a- >b` y `a->b` de forma distinta.",
+          "Núcleo: analiza comentarios de bloque anidados `/* a /* b */ c */` con un contador de profundidad, informa un comentario sin cerrar con su línea de inicio y explica por qué ninguna expresión regular sola puede reconocerlos.",
           "Reto: reemplaza el reconocedor de números escrito a mano por un AFD dirigido por tabla que también acepte exponentes como `6.02e23`."
         ]
       },
@@ -77167,12 +77191,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "What is the difference between a compiler, an interpreter and a JIT compiler, and where does each spend its time?",
           "Why does a lexer need lookahead, and what does the maximal-munch rule decide?",
-          "Why is it worth tracking line and column in every token even though the parser never looks at them?"
+          "Why is it worth tracking line and column in every token even though the parser never looks at them?",
+          "Why can a regular expression not recognise nested comments, and how do real lexers for languages such as Rust, Swift or Haskell handle them?"
         ],
         "es": [
           "¿Cuál es la diferencia entre un compilador, un intérprete y un compilador JIT, y en qué gasta su tiempo cada uno?",
           "¿Por qué un analizador léxico necesita mirar por adelantado, y qué decide la regla del emparejamiento más largo?",
-          "¿Por qué vale la pena guardar la línea y la columna en cada token aunque el analizador sintáctico nunca las mire?"
+          "¿Por qué vale la pena guardar la línea y la columna en cada token aunque el analizador sintáctico nunca las mire?",
+          "¿Por qué una expresión regular no puede reconocer comentarios anidados, y cómo los manejan los analizadores léxicos reales de lenguajes como Rust, Swift o Haskell?"
         ]
       },
       "definitions": [
@@ -77400,6 +77426,56 @@ window.COURSE_CURRICULUM = {
             "en": "Recovering by skipping lets one run report every lexical problem, while the recorded error still makes the compilation fail.",
             "es": "Recuperarse saltando el carácter permite informar todos los problemas léxicos en una sola ejecución, y el error registrado sigue haciendo que la compilación falle."
           }
+        },
+        {
+          "question": {
+            "en": "A lexer for a language with the keyword `if` reads `iffy = 1`. What should the first token be?",
+            "es": "Un analizador léxico para un lenguaje con la palabra clave `if` lee `iffy = 1`. ¿Cuál debe ser el primer token?"
+          },
+          "options": {
+            "en": [
+              "The keyword `if`, followed by the identifier `fy`",
+              "The identifier `iffy`",
+              "A lexical error",
+              "The keyword `if`, then an error"
+            ],
+            "es": [
+              "La palabra clave `if`, seguida del identificador `fy`",
+              "El identificador `iffy`",
+              "Un error léxico",
+              "La palabra clave `if` y luego un error"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Maximal munch scans the longest identifier first, `iffy`, and only then checks the keyword table. Keywords are identifiers that happen to be reserved, so `if` must be a whole word to count.",
+            "es": "El maximal munch lee primero el identificador más largo, `iffy`, y solo después revisa la tabla de palabras clave. Las palabras clave son identificadores reservados, así que `if` debe ser una palabra completa para contar."
+          }
+        },
+        {
+          "question": {
+            "en": "Why can no regular expression match every correctly nested `/* ... */` comment?",
+            "es": "¿Por qué ninguna expresión regular puede reconocer todo comentario `/* ... */` correctamente anidado?"
+          },
+          "options": {
+            "en": [
+              "Because `*` is a special character in regular expressions",
+              "Because matching nesting needs an unbounded counter, and finite automata have finitely many states",
+              "Because comments may contain newlines",
+              "Because comments are removed before lexing"
+            ],
+            "es": [
+              "Porque `*` es un carácter especial en las expresiones regulares",
+              "Porque emparejar el anidamiento necesita un contador sin límite, y los autómatas finitos tienen una cantidad finita de estados",
+              "Porque los comentarios pueden contener saltos de línea",
+              "Porque los comentarios se eliminan antes del análisis léxico"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Nested comments are as hard as balanced parentheses, a classic non-regular language. Lexers handle them with a small depth counter outside the regular-expression machinery.",
+            "es": "Los comentarios anidados son tan difíciles como los paréntesis balanceados, un lenguaje no regular clásico. Los analizadores léxicos los manejan con un pequeño contador de profundidad fuera de la maquinaria de expresiones regulares."
+          }
         }
       ]
     },
@@ -77473,12 +77549,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write the EBNF for Mini's `if` statement with an optional `else` and derive `if (x) { print 1; }` by hand.",
           "Core: add a right-associative power operator `**` to the recursive-descent parser above `*` and below unary minus, and test `2 ** 3 ** 2` and `-2 ** 2`.",
           "Core: add function calls `f(a, b)` as a postfix operation to the Pratt parser by giving `(` a left binding power.",
+          "Core: remove the left recursion from `E -> E + T | E - T | T` by hand, write the resulting loop-based recursive-descent function, and confirm that `8 - 3 - 2` still evaluates to 3, not 7.",
           "Stretch: improve the panic-mode parser so a missing `;` is reported at the end of the previous token, and count how many cascading errors your change removes on a broken file."
         ],
         "es": [
           "Calentamiento: escribe la EBNF de la instrucción `if` de Mini con un `else` opcional y deriva a mano `if (x) { print 1; }`.",
           "Básico: agrega al analizador de descenso recursivo un operador de potencia `**` asociativo por la derecha, por encima de `*` y por debajo del menos unario, y prueba `2 ** 3 ** 2` y `-2 ** 2`.",
           "Básico: agrega llamadas a funciones `f(a, b)` como operación posfija al analizador de Pratt, dándole a `(` un poder de enlace por la izquierda.",
+          "Núcleo: elimina a mano la recursión por la izquierda de `E -> E + T | E - T | T`, escribe la función de descenso recursivo con un bucle que resulta y confirma que `8 - 3 - 2` sigue dando 3 y no 7.",
           "Reto: mejora el analizador en modo pánico para que un `;` faltante se informe al final del token anterior, y cuenta cuántos errores en cascada elimina tu cambio en un archivo con fallas."
         ]
       },
@@ -77486,12 +77564,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "How would you prove that the grammar `E -> E \"-\" E | NUMBER` is ambiguous, and why does that matter for an interpreter?",
           "In a recursive-descent parser, where exactly do precedence and associativity come from?",
-          "What is a synchronisation point in panic-mode recovery, and what happens if you choose a bad one?"
+          "What is a synchronisation point in panic-mode recovery, and what happens if you choose a bad one?",
+          "How does the shunting-yard algorithm decide between pushing an operator and first popping the ones on its stack, and why is that the same decision a Pratt parser makes with binding powers?"
         ],
         "es": [
           "¿Cómo demostrarías que la gramática `E -> E \"-\" E | NUMBER` es ambigua, y por qué eso importa para un intérprete?",
           "En un analizador de descenso recursivo, ¿de dónde salen exactamente la precedencia y la asociatividad?",
-          "¿Qué es un punto de sincronización en la recuperación en modo pánico, y qué pasa si eliges uno malo?"
+          "¿Qué es un punto de sincronización en la recuperación en modo pánico, y qué pasa si eliges uno malo?",
+          "¿Cómo decide el algoritmo shunting-yard entre apilar un operador y primero sacar los que están en su pila, y por qué es la misma decisión que toma un analizador de Pratt con las potencias de enlace?"
         ]
       },
       "definitions": [
@@ -77719,6 +77799,56 @@ window.COURSE_CURRICULUM = {
             "en": "Skipping to a known restart point keeps the parser in a consistent state so later errors are real ones, not echoes of the first.",
             "es": "Saltar hasta un punto de reinicio conocido mantiene al analizador en un estado coherente, así que los errores siguientes son reales y no ecos del primero."
           }
+        },
+        {
+          "question": {
+            "en": "In C and Java, how is `if (a) if (b) x(); else y();` parsed?",
+            "es": "En C y Java, ¿cómo se analiza `if (a) if (b) x(); else y();`?"
+          },
+          "options": {
+            "en": [
+              "The else belongs to the outer `if (a)`",
+              "The else belongs to the nearest `if (b)`",
+              "It is a syntax error",
+              "It depends on the indentation"
+            ],
+            "es": [
+              "El else pertenece al `if (a)` exterior",
+              "El else pertenece al `if (b)` más cercano",
+              "Es un error de sintaxis",
+              "Depende de la sangría"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The grammar is ambiguous (the dangling else), and the language rule resolves it by attaching else to the closest unmatched if. Indentation never matters in C or Java, which is why braces are recommended.",
+            "es": "La gramática es ambigua (el else colgante) y la regla del lenguaje lo resuelve asociando el else al if sin pareja más cercano. La sangría nunca importa en C ni en Java, por eso se recomiendan las llaves."
+          }
+        },
+        {
+          "question": {
+            "en": "Removing immediate left recursion from `A -> A x | y` gives which grammar?",
+            "es": "Al eliminar la recursión por la izquierda inmediata de `A -> A x | y`, ¿qué gramática se obtiene?"
+          },
+          "options": {
+            "en": [
+              "`A -> x A | y`",
+              "`A -> y A'`, `A' -> x A' | ε`",
+              "`A -> y x`",
+              "`A -> A' y`, `A' -> x`"
+            ],
+            "es": [
+              "`A -> x A | y`",
+              "`A -> y A'`, `A' -> x A' | ε`",
+              "`A -> y x`",
+              "`A -> A' y`, `A' -> x`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A derives y followed by any number of x. The new nonterminal A' generates the repeated tail. The language is unchanged, though the parse trees now lean right, so the parser must rebuild left associativity (for example with a loop).",
+            "es": "A deriva y seguida de cualquier cantidad de x. El nuevo no terminal A' genera la cola repetida. El lenguaje no cambia, aunque ahora los árboles se inclinan a la derecha, así que el analizador debe reconstruir la asociatividad por la izquierda (por ejemplo con un bucle)."
+          }
         }
       ]
     },
@@ -77794,12 +77924,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: add a `%` remainder operator and an `abs(x)` built-in function to the Mini interpreter.",
           "Core: add `for (let i = 0; i < n; i = i + 1) { ... }` by desugaring it into a block with `let` and `while` in the parser, without touching the evaluator.",
           "Core: extend the resolver so it reports a variable used in its own initialiser, such as `let x = x + 1;` in a new scope.",
+          "Core: add function declarations with parameters to the resolver and report, before running anything, every call whose number of arguments differs from the function's parameter count, with the line of the call.",
           "Stretch: combine the type checker with the Mini parser so `let` infers a variable's type from its initialiser and every later use is checked."
         ],
         "es": [
           "Calentamiento: agrega al intérprete de Mini un operador de residuo `%` y una función integrada `abs(x)`.",
           "Básico: agrega `for (let i = 0; i < n; i = i + 1) { ... }` convirtiéndolo en el analizador en un bloque con `let` y `while`, sin tocar el evaluador.",
           "Básico: amplía el resolvedor para que informe una variable usada en su propio inicializador, como `let x = x + 1;` en un alcance nuevo.",
+          "Núcleo: agrega declaraciones de funciones con parámetros al resolvedor e informa, antes de ejecutar nada, cada llamada cuyo número de argumentos difiera del número de parámetros de la función, con la línea de la llamada.",
           "Reto: combina el verificador de tipos con el analizador de Mini para que `let` infiera el tipo de una variable a partir de su inicializador y se revise cada uso posterior."
         ]
       },
@@ -77807,12 +77939,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "After `let a = make_counter(1);` returns, the local variable `count` is still alive. Where does it live, and why is it not garbage?",
           "What can a resolver pass catch that a tree-walking interpreter would only discover while running?",
-          "Why does a static type checker sometimes reject programs that would never fail at run time?"
+          "Why does a static type checker sometimes reject programs that would never fail at run time?",
+          "Why does a resolver record, for each variable use, how many scopes away its declaration is, and what does that buy the interpreter at run time?"
         ],
         "es": [
           "Después de que `let a = make_counter(1);` termina, la variable local `count` sigue viva. ¿Dónde vive y por qué no es basura?",
           "¿Qué puede detectar una pasada de resolución que un intérprete que recorre el árbol solo descubriría al ejecutar?",
-          "¿Por qué un verificador de tipos estático a veces rechaza programas que nunca fallarían en tiempo de ejecución?"
+          "¿Por qué un verificador de tipos estático a veces rechaza programas que nunca fallarían en tiempo de ejecución?",
+          "¿Por qué un resolvedor registra, para cada uso de una variable, a cuántos ámbitos de distancia está su declaración, y qué gana con eso el intérprete en tiempo de ejecución?"
         ]
       },
       "definitions": [
@@ -78040,6 +78174,56 @@ window.COURSE_CURRICULUM = {
             "en": "Static checking looks at every expression in the source, which is why it catches errors in code paths your tests never exercise.",
             "es": "La verificación estática mira cada expresión del código fuente, y por eso detecta errores en partes del código que tus pruebas nunca ejecutan."
           }
+        },
+        {
+          "question": {
+            "en": "`let x = 1; fun show() { print x; } fun test() { let x = 2; show(); } test();` What does it print with static (lexical) scoping, and with dynamic scoping?",
+            "es": "`let x = 1; fun show() { print x; } fun test() { let x = 2; show(); } test();` ¿Qué imprime con alcance estático (léxico) y con alcance dinámico?"
+          },
+          "options": {
+            "en": [
+              "1 and 1",
+              "1 and 2",
+              "2 and 1",
+              "2 and 2"
+            ],
+            "es": [
+              "1 y 1",
+              "1 y 2",
+              "2 y 1",
+              "2 y 2"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Static scoping resolves x where `show` is written, which sees the global x = 1. Dynamic scoping looks up the most recent active binding at run time, which is test's local x = 2. Almost every modern language uses static scoping because it can be checked from the text.",
+            "es": "El alcance estático resuelve x donde está escrita `show`, que ve la x global = 1. El alcance dinámico busca en tiempo de ejecución el enlace activo más reciente, que es la x local de test = 2. Casi todos los lenguajes modernos usan alcance estático porque puede verificarse a partir del texto."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a resolver typically store for each variable use?",
+            "es": "¿Qué guarda típicamente un resolvedor para cada uso de una variable?"
+          },
+          "options": {
+            "en": [
+              "The variable's current value",
+              "How many scopes out its declaration is (or that it is global)",
+              "The variable's type only",
+              "The line where it was last assigned"
+            ],
+            "es": [
+              "El valor actual de la variable",
+              "A cuántos ámbitos de distancia está su declaración (o que es global)",
+              "Solo el tipo de la variable",
+              "La línea donde se asignó por última vez"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Values only exist at run time; the resolver works on the text. Storing the scope distance lets the interpreter (or a compiler choosing stack slots) find the right binding without searching by name.",
+            "es": "Los valores solo existen en tiempo de ejecución; el resolvedor trabaja sobre el texto. Guardar la distancia de ámbitos permite que el intérprete (o un compilador que elige espacios de pila) encuentre el enlace correcto sin buscar por nombre."
+          }
         }
       ]
     },
@@ -78115,12 +78299,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: add a `NEG` instruction to the bytecode VM and compile unary minus to it.",
           "Core: write a peephole pass for the Mini bytecode that removes `JUMP` instructions whose target is the next instruction and `PUSH x` immediately followed by a discard.",
           "Core: add constant propagation to the Mini compiler so `let debug = 2 > 3; if (debug) { ... }` loses its dead branch, and measure the instruction counts before and after.",
+          "Core: add short-circuit `&&` and `||` to the Mini bytecode compiler with `JUMP_IF_FALSE` and a new `JUMP_IF_TRUE`, and check that `0 && (1 / 0)` runs without a division error.",
           "Stretch: extend the RISC-V generator to spill to the stack when it runs out of registers, and test it by allowing only two registers on a larger expression."
         ],
         "es": [
           "Calentamiento: agrega una instrucción `NEG` a la máquina virtual de bytecode y compila el menos unario hacia ella.",
           "Básico: escribe una pasada de mirilla (peephole) para el bytecode de Mini que elimine las instrucciones `JUMP` cuyo destino es la instrucción siguiente y un `PUSH x` seguido inmediatamente de un descarte.",
           "Básico: agrega propagación de constantes al compilador de Mini para que `let debug = 2 > 3; if (debug) { ... }` pierda su rama muerta, y mide la cantidad de instrucciones antes y después.",
+          "Núcleo: agrega `&&` y `||` con cortocircuito al compilador de bytecode de Mini usando `JUMP_IF_FALSE` y una nueva instrucción `JUMP_IF_TRUE`, y verifica que `0 && (1 / 0)` se ejecute sin error de división.",
           "Reto: amplía el generador RISC-V para que guarde valores en la pila cuando se quede sin registros, y pruébalo permitiendo solo dos registros en una expresión más grande."
         ]
       },
@@ -78128,12 +78314,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why do many language implementations compile to bytecode for a virtual machine instead of interpreting the AST directly or generating native code?",
           "How does a compiler know that it may reuse the register holding `a` for another value?",
-          "Why does reference counting alone leak a pair of objects that point to each other, and how does mark-and-sweep avoid that?"
+          "Why does reference counting alone leak a pair of objects that point to each other, and how does mark-and-sweep avoid that?",
+          "Why do register-based virtual machines such as Lua 5 or Dalvik execute fewer instructions than stack-based ones like the JVM or CPython, and what do they pay for it?"
         ],
         "es": [
           "¿Por qué muchas implementaciones de lenguajes compilan a bytecode para una máquina virtual en lugar de interpretar el AST directamente o generar código nativo?",
           "¿Cómo sabe un compilador que puede reutilizar el registro que guarda `a` para otro valor?",
-          "¿Por qué el conteo de referencias por sí solo deja sin liberar un par de objetos que se apuntan entre sí, y cómo lo evita el marcado y barrido?"
+          "¿Por qué el conteo de referencias por sí solo deja sin liberar un par de objetos que se apuntan entre sí, y cómo lo evita el marcado y barrido?",
+          "¿Por qué las máquinas virtuales basadas en registros, como Lua 5 o Dalvik, ejecutan menos instrucciones que las basadas en pila, como la JVM o CPython, y qué pagan a cambio?"
         ]
       },
       "definitions": [
@@ -78367,6 +78555,1579 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Their reference counts stay at 1, but they are unreachable from the roots, so a tracing collector frees them.",
             "es": "Sus conteos de referencias se quedan en 1, pero no son alcanzables desde las raíces, así que un recolector por rastreo los libera."
+          }
+        },
+        {
+          "question": {
+            "en": "What does a peephole optimiser do?",
+            "es": "¿Qué hace un optimizador de mirilla (peephole)?"
+          },
+          "options": {
+            "en": [
+              "Analyses the whole program's call graph",
+              "Looks at a small sliding window of consecutive instructions and replaces wasteful patterns",
+              "Chooses registers for variables",
+              "Removes unused functions"
+            ],
+            "es": [
+              "Analiza el grafo de llamadas de todo el programa",
+              "Mira una ventana pequeña y deslizante de instrucciones consecutivas y reemplaza patrones derrochadores",
+              "Elige registros para las variables",
+              "Elimina funciones sin usar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Patterns like `PUSH x; POP`, `JUMP` to the next instruction or `x * 1` are easy to spot in two or three neighbouring instructions. Peephole passes are cheap and often run after other optimisations have left such leftovers.",
+            "es": "Patrones como `PUSH x; POP`, un `JUMP` a la instrucción siguiente o `x * 1` son fáciles de detectar en dos o tres instrucciones vecinas. Las pasadas de mirilla son baratas y suelen ejecutarse después de otras optimizaciones que dejan esos restos."
+          }
+        },
+        {
+          "question": {
+            "en": "A stack VM runs `PUSH 2, PUSH 3, PUSH 4, MUL, ADD`. What is the largest number of values on the stack at any moment?",
+            "es": "Una VM de pila ejecuta `PUSH 2, PUSH 3, PUSH 4, MUL, ADD`. ¿Cuál es la mayor cantidad de valores en la pila en algún momento?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "2",
+              "3",
+              "5"
+            ],
+            "es": [
+              "1",
+              "2",
+              "3",
+              "5"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "After the three pushes the stack holds 2, 3 and 4; MUL leaves 2 and 12, and ADD leaves 14. The JVM's verifier requires each method to declare this maximum (`max_stack`) so frames can be allocated with a fixed size.",
+            "es": "Después de los tres PUSH la pila tiene 2, 3 y 4; MUL deja 2 y 12, y ADD deja 14. El verificador de la JVM exige que cada método declare este máximo (`max_stack`) para que los marcos puedan reservarse con un tamaño fijo."
+          }
+        }
+      ]
+    },
+    "cmp-parser-generators": {
+      "minutes": 130,
+      "prerequisites": [
+        "cmp-parsing"
+      ],
+      "whyItMatters": {
+        "en": "Hand-written recursive descent and Pratt parsers are great for small languages, but most of the grammars you will meet in industry (SQL dialects, configuration languages, the grammars of C, Ruby, PHP and Go's old toolchain) are processed by parser generators. When Bison prints `1 shift/reduce conflict` or ANTLR complains that a rule is not LL(*), you need to know what the tables are and why the grammar does not fit them. This module rebuilds those tables from first principles. FIRST and FOLLOW explain when one token of lookahead is enough to choose a rule; LR items explain how a bottom-up parser keeps several rules alive at once and why it accepts left recursion; and lookahead sets explain the difference between SLR, LALR and canonical LR that every compiler textbook and exam asks about. You will also see how precedence declarations quietly resolve dozens of conflicts in an expression grammar and how the `error` token keeps a parser going after the first mistake.",
+        "es": "Los analizadores escritos a mano por descenso recursivo o con Pratt son excelentes para lenguajes pequeños, pero la mayoría de las gramáticas que encontrarás en la industria (dialectos de SQL, lenguajes de configuración, las gramáticas de C, Ruby, PHP o la antigua cadena de herramientas de Go) se procesan con generadores de analizadores. Cuando Bison imprime `1 shift/reduce conflict` o ANTLR se queja de que una regla no es LL(*), necesitas saber qué son esas tablas y por qué la gramática no encaja en ellas. Este módulo reconstruye esas tablas desde cero. FIRST y FOLLOW explican cuándo basta un token de anticipación para elegir una regla; los ítems LR explican cómo un analizador ascendente mantiene vivas varias reglas a la vez y por qué acepta la recursión por la izquierda; y los conjuntos de anticipación explican la diferencia entre SLR, LALR y LR canónico que aparece en todo libro y examen de compiladores. También verás cómo las declaraciones de precedencia resuelven en silencio decenas de conflictos en una gramática de expresiones y cómo el token `error` mantiene vivo al analizador después del primer error."
+      },
+      "objectives": {
+        "en": [
+          "Compute FIRST and FOLLOW sets for a grammar with ε-productions by fixed-point iteration and use them to predict productions.",
+          "Build an LL(1) table, run a table-driven predictive parser on it, and repair a grammar with left recursion or common prefixes.",
+          "Construct the canonical collection of LR(0) items with closure and goto, and fill SLR(1) action and goto tables.",
+          "Explain the difference between SLR(1), LALR(1) and canonical LR(1) lookaheads and recognise grammars that separate them.",
+          "Resolve shift/reduce conflicts with precedence and associativity declarations, and recover from syntax errors with yacc-style error rules."
+        ],
+        "es": [
+          "Calcular los conjuntos FIRST y FOLLOW de una gramática con producciones ε por iteración de punto fijo y usarlos para predecir producciones.",
+          "Construir una tabla LL(1), ejecutar sobre ella un analizador predictivo guiado por tabla y reparar una gramática con recursión por la izquierda o prefijos comunes.",
+          "Construir la colección canónica de ítems LR(0) con clausura y goto, y llenar las tablas de acción y de goto SLR(1).",
+          "Explicar la diferencia entre la anticipación de SLR(1), LALR(1) y LR(1) canónico, y reconocer gramáticas que las distinguen.",
+          "Resolver conflictos de desplazamiento/reducción con declaraciones de precedencia y asociatividad, y recuperarse de errores de sintaxis con reglas de error al estilo yacc."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Grammars, BNF, ambiguity, precedence and recursive descent (Parsing and Syntax Trees)",
+          "Sets and fixed-point iteration in Python (Python: Collections)"
+        ],
+        "es": [
+          "Gramáticas, BNF, ambigüedad, precedencia y descenso recursivo (Análisis sintáctico y árboles)",
+          "Conjuntos e iteración de punto fijo en Python (Python: colecciones)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "FIRST(α) is the set of terminals that can begin a string derived from α (plus ε if α can vanish); FOLLOW(A) is the set of terminals that can appear right after A. Both are computed by repeating simple rules until nothing changes.",
+          "A grammar is LL(1) when every table cell holds at most one production. Left recursion and common prefixes always break this; left factoring and rewriting left recursion as iteration usually fix it.",
+          "An LR parser shifts tokens onto a stack of states and reduces when the top of the stack matches a whole right-hand side. Its states are sets of items, productions with a dot that marks how much has been seen.",
+          "SLR reduces on all of FOLLOW(A); canonical LR(1) carries the exact lookahead in every item; LALR(1) merges LR(1) states with the same core, which keeps the LR(0) number of states and almost all of LR(1)'s power.",
+          "Generators resolve shift/reduce conflicts by precedence: compare the rule's precedence with the lookahead token's; equal levels use associativity. Unresolved conflicts default to shift, which is exactly what the dangling else needs."
+        ],
+        "es": [
+          "FIRST(α) es el conjunto de terminales que pueden iniciar una cadena derivada de α (más ε si α puede desaparecer); FOLLOW(A) es el conjunto de terminales que pueden aparecer justo después de A. Ambos se calculan repitiendo reglas simples hasta que nada cambie.",
+          "Una gramática es LL(1) cuando cada celda de la tabla tiene como máximo una producción. La recursión por la izquierda y los prefijos comunes siempre lo rompen; factorizar por la izquierda y reescribir la recursión como iteración suelen arreglarlo.",
+          "Un analizador LR desplaza tokens a una pila de estados y reduce cuando el tope de la pila coincide con un lado derecho completo. Sus estados son conjuntos de ítems: producciones con un punto que marca cuánto se ha visto.",
+          "SLR reduce con todo FOLLOW(A); el LR(1) canónico lleva la anticipación exacta en cada ítem; LALR(1) fusiona estados LR(1) con el mismo núcleo, lo que conserva el número de estados de LR(0) y casi todo el poder de LR(1).",
+          "Los generadores resuelven los conflictos de desplazamiento/reducción con precedencia: comparan la precedencia de la regla con la del token de anticipación; en niveles iguales deciden por asociatividad. Los conflictos sin resolver se resuelven por defecto desplazando, que es justo lo que necesita el else colgante."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Forgetting the ε case: if every symbol of a right-hand side can derive ε, FOLLOW of the head must flow into FOLLOW of the last symbols and the production is predicted on FOLLOW(head).",
+          "Treating every reported conflict as a bug. Bison's shift default handles the dangling else correctly, but a reduce/reduce conflict almost always means the grammar is ambiguous or needs restructuring.",
+          "Assuming LALR(1) and LR(1) accept the same grammars. Merging states can create reduce/reduce conflicts (never new shift/reduce ones) that canonical LR(1) does not have.",
+          "Using precedence declarations to silence conflicts you do not understand. Each one changes which trees the parser builds; check the result on tests such as `a - b - c` and `-a ^ b`."
+        ],
+        "es": [
+          "Olvidar el caso ε: si todos los símbolos de un lado derecho pueden derivar ε, el FOLLOW de la cabeza debe pasar al FOLLOW de los últimos símbolos, y la producción se predice con FOLLOW(cabeza).",
+          "Tratar todo conflicto reportado como un error. El desplazamiento por defecto de Bison maneja bien el else colgante, pero un conflicto de reducción/reducción casi siempre significa que la gramática es ambigua o hay que reestructurarla.",
+          "Suponer que LALR(1) y LR(1) aceptan las mismas gramáticas. Fusionar estados puede crear conflictos de reducción/reducción (nunca nuevos de desplazamiento/reducción) que el LR(1) canónico no tiene.",
+          "Usar declaraciones de precedencia para silenciar conflictos que no entiendes. Cada una cambia los árboles que construye el analizador; verifica el resultado con pruebas como `a - b - c` y `-a ^ b`."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: compute FIRST and FOLLOW by hand for `S -> A B; A -> a A | ε; B -> b | ε`, then check your sets by plugging the grammar into the first example.",
+          "Core: add a unary minus rule `F -> - F` to the LL(1) expression grammar, rebuild the table and parse `- id * id` with the predictive parser.",
+          "Core: run the SLR builder on `S -> a S b | ε` (balanced a's and b's). How many states are there, and which state reduces the empty production on which lookaheads?",
+          "Core: give the mini yacc a `%nonassoc` level for `==` and `<` and make `a < b < c` a syntax error while `a < b == c` still parses.",
+          "Stretch: extend the error-recovery parser so it reports at most one error until three tokens have been shifted successfully, as yacc does, and measure how many messages a badly broken input produces before and after."
+        ],
+        "es": [
+          "Calentamiento: calcula a mano FIRST y FOLLOW para `S -> A B; A -> a A | ε; B -> b | ε` y luego verifica tus conjuntos poniendo la gramática en el primer ejemplo.",
+          "Núcleo: agrega una regla de menos unario `F -> - F` a la gramática de expresiones LL(1), reconstruye la tabla y analiza `- id * id` con el analizador predictivo.",
+          "Núcleo: ejecuta el constructor SLR con `S -> a S b | ε` (a y b balanceadas). ¿Cuántos estados hay y qué estado reduce la producción vacía con qué anticipaciones?",
+          "Núcleo: dale al mini yacc un nivel `%nonassoc` para `==` y `<`, de modo que `a < b < c` sea un error de sintaxis mientras `a < b == c` todavía se analice.",
+          "Desafío: extiende el analizador con recuperación de errores para que informe como máximo un error hasta que se hayan desplazado con éxito tres tokens, como hace yacc, y mide cuántos mensajes produce una entrada muy rota antes y después."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does the production `E' -> ε` go in the LL(1) table under `)` and `$`, and what would go wrong if it were placed under every terminal instead?",
+          "An LR(0) state contains `E -> T .` and `T -> T . * F`. What decision does the parser face there, and how does SLR make it?",
+          "Why can merging LR(1) states into LALR(1) states create reduce/reduce conflicts but never new shift/reduce conflicts?",
+          "How does a yacc-generated parser use the rule `stmt -> error ;` to recover from `x = = 2 ;`?"
+        ],
+        "es": [
+          "¿Por qué la producción `E' -> ε` va en la tabla LL(1) bajo `)` y `$`, y qué fallaría si se pusiera bajo todos los terminales?",
+          "Un estado LR(0) contiene `E -> T .` y `T -> T . * F`. ¿Qué decisión enfrenta ahí el analizador y cómo la toma SLR?",
+          "¿Por qué fusionar estados LR(1) en estados LALR(1) puede crear conflictos de reducción/reducción pero nunca nuevos conflictos de desplazamiento/reducción?",
+          "¿Cómo usa un analizador generado por yacc la regla `stmt -> error ;` para recuperarse de `x = = 2 ;`?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "FIRST and FOLLOW Sets",
+            "es": "Conjuntos FIRST y FOLLOW"
+          },
+          "definition": {
+            "en": "FIRST(α) is the set of terminals that can start some string derived from α, including ε when α can derive the empty string. FOLLOW(A) is the set of terminals that can appear immediately after nonterminal A in some sentential form, with `$` for end of input after the start symbol. Both are least fixed points of simple inclusion rules.",
+            "es": "FIRST(α) es el conjunto de terminales que pueden iniciar alguna cadena derivada de α, incluyendo ε cuando α puede derivar la cadena vacía. FOLLOW(A) es el conjunto de terminales que pueden aparecer justo después del no terminal A en alguna forma sentencial, con `$` como fin de la entrada después del símbolo inicial. Ambos son puntos fijos mínimos de reglas de inclusión simples."
+          }
+        },
+        {
+          "term": {
+            "en": "LL(1) Parse Tables",
+            "es": "Tablas de análisis LL(1)"
+          },
+          "definition": {
+            "en": "An LL(1) table M[A, a] names the production to use when nonterminal A is on top of the stack and a is the next token: A -> α goes under every terminal in FIRST(α), and also under FOLLOW(A) if α can derive ε. A grammar is LL(1) exactly when no cell needs two productions.",
+            "es": "Una tabla LL(1) M[A, a] indica la producción que se usa cuando el no terminal A está en el tope de la pila y a es el siguiente token: A -> α va bajo cada terminal de FIRST(α) y también bajo FOLLOW(A) si α puede derivar ε. Una gramática es LL(1) exactamente cuando ninguna celda necesita dos producciones."
+          }
+        },
+        {
+          "term": {
+            "en": "LR(0) and SLR Parsing",
+            "es": "Análisis LR(0) y SLR"
+          },
+          "definition": {
+            "en": "An LR(0) item is a production with a dot marking how much of it has been recognised, such as `E -> E + . T`. States are sets of items closed under prediction (closure) and connected by goto on each grammar symbol. SLR(1) uses this automaton and reduces A -> α only when the lookahead is in FOLLOW(A).",
+            "es": "Un ítem LR(0) es una producción con un punto que marca cuánto de ella se ha reconocido, por ejemplo `E -> E + . T`. Los estados son conjuntos de ítems cerrados bajo predicción (clausura) y conectados por goto con cada símbolo de la gramática. SLR(1) usa este autómata y reduce A -> α solo cuando la anticipación está en FOLLOW(A)."
+          }
+        },
+        {
+          "term": {
+            "en": "LR(1) and LALR(1)",
+            "es": "LR(1) y LALR(1)"
+          },
+          "definition": {
+            "en": "An LR(1) item carries the exact terminal that may follow once the production is reduced, so reductions happen only on lookaheads that are possible in that state. LALR(1) merges LR(1) states with identical cores and unions their lookaheads: it has as many states as LR(0) and is what yacc and Bison build by default.",
+            "es": "Un ítem LR(1) lleva el terminal exacto que puede seguir una vez que se reduce la producción, así que las reducciones ocurren solo con anticipaciones posibles en ese estado. LALR(1) fusiona estados LR(1) con núcleos idénticos y une sus anticipaciones: tiene tantos estados como LR(0) y es lo que yacc y Bison construyen por defecto."
+          }
+        },
+        {
+          "term": {
+            "en": "Conflicts, Precedence and Error Recovery",
+            "es": "Conflictos, precedencia y recuperación de errores"
+          },
+          "definition": {
+            "en": "A conflict is a table cell with two actions: shift/reduce or reduce/reduce. Precedence and associativity declarations resolve shift/reduce conflicts by comparing the rule's precedence with the lookahead's. Error recovery in LR parsers pops states until one can shift a special `error` token, then skips input until parsing can resume.",
+            "es": "Un conflicto es una celda de la tabla con dos acciones: desplazamiento/reducción o reducción/reducción. Las declaraciones de precedencia y asociatividad resuelven los conflictos de desplazamiento/reducción comparando la precedencia de la regla con la de la anticipación. La recuperación de errores en analizadores LR saca estados hasta que uno pueda desplazar un token especial `error` y luego salta entrada hasta poder continuar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "GNU Bison manual (LR tables, precedence, error recovery)",
+            "es": "Manual de GNU Bison (tablas LR, precedencia, recuperación de errores)"
+          },
+          "url": "https://www.gnu.org/software/bison/manual/"
+        },
+        {
+          "label": {
+            "en": "Grune and Jacobs: Parsing Techniques, first edition (free PDF)",
+            "es": "Grune y Jacobs: Parsing Techniques, primera edición (PDF gratuito)"
+          },
+          "url": "https://dickgrune.com/Books/PTAPG_1st_Edition/"
+        },
+        {
+          "label": {
+            "en": "LALR parser (overview and history)",
+            "es": "Analizador LALR (panorama e historia)"
+          },
+          "url": "https://en.wikipedia.org/wiki/LALR_parser"
+        },
+        {
+          "label": {
+            "en": "LL parser (table construction and conflicts)",
+            "es": "Analizador LL (construcción de tablas y conflictos)"
+          },
+          "url": "https://en.wikipedia.org/wiki/LL_parser"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "For the grammar `S -> A b`, `A -> a | ε`, what is FIRST(S)?",
+            "es": "Para la gramática `S -> A b`, `A -> a | ε`, ¿cuál es FIRST(S)?"
+          },
+          "options": {
+            "en": [
+              "{a}",
+              "{a, b}",
+              "{a, ε}",
+              "{b}"
+            ],
+            "es": [
+              "{a}",
+              "{a, b}",
+              "{a, ε}",
+              "{b}"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A can start with a, and because A can derive ε, S can also start with the b that follows it. ε is not in FIRST(S) because b is always present.",
+            "es": "A puede empezar con a, y como A puede derivar ε, S también puede empezar con la b que le sigue. ε no está en FIRST(S) porque b siempre aparece."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is the grammar `E -> E + T | T` never LL(1)?",
+            "es": "¿Por qué la gramática `E -> E + T | T` nunca es LL(1)?"
+          },
+          "options": {
+            "en": [
+              "Because + is left-associative",
+              "Because both productions have the same FIRST set, so cells such as M[E, id] get two entries",
+              "Because it has no ε-production",
+              "Because LL(1) parsers cannot handle terminals"
+            ],
+            "es": [
+              "Porque + es asociativo por la izquierda",
+              "Porque ambas producciones tienen el mismo conjunto FIRST, así que celdas como M[E, id] reciben dos entradas",
+              "Porque no tiene producción ε",
+              "Porque los analizadores LL(1) no manejan terminales"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Every string derived from `E + T` starts with whatever starts T, so FIRST(E + T) = FIRST(T). One token can never tell the two productions apart; a recursive-descent parser would also recurse forever.",
+            "es": "Toda cadena derivada de `E + T` empieza con lo que empieza T, así que FIRST(E + T) = FIRST(T). Un solo token nunca puede distinguir las dos producciones; un analizador de descenso recursivo además entraría en recursión infinita."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the dot in the LR item `T -> T * . F` mean?",
+            "es": "¿Qué significa el punto en el ítem LR `T -> T * . F`?"
+          },
+          "options": {
+            "en": [
+              "F has already been reduced",
+              "The parser has recognised `T *` and now expects something derived from F",
+              "The item is complete and ready to reduce",
+              "The parser must backtrack to T"
+            ],
+            "es": [
+              "F ya fue reducido",
+              "El analizador reconoció `T *` y ahora espera algo derivado de F",
+              "El ítem está completo y listo para reducir",
+              "El analizador debe retroceder a T"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Everything left of the dot is already on the stack. Because the dot sits before the nonterminal F, closure adds all F-productions with the dot at the start.",
+            "es": "Todo lo que está a la izquierda del punto ya está en la pila. Como el punto está antes del no terminal F, la clausura agrega todas las producciones de F con el punto al inicio."
+          }
+        },
+        {
+          "question": {
+            "en": "In SLR(1), on which lookaheads does a state reduce by `A -> α`?",
+            "es": "En SLR(1), ¿con qué anticipaciones reduce un estado por `A -> α`?"
+          },
+          "options": {
+            "en": [
+              "On every terminal",
+              "On the terminals in FIRST(α)",
+              "On the terminals in FOLLOW(A)",
+              "Only on `$`"
+            ],
+            "es": [
+              "Con todos los terminales",
+              "Con los terminales de FIRST(α)",
+              "Con los terminales de FOLLOW(A)",
+              "Solo con `$`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "LR(0) would reduce on every terminal. SLR narrows that to FOLLOW(A), the tokens that could legally come after an A anywhere in the grammar. LR(1) narrows it further to what can follow A in this particular state.",
+            "es": "LR(0) reduciría con todos los terminales. SLR lo restringe a FOLLOW(A), los tokens que podrían venir legalmente después de una A en cualquier parte de la gramática. LR(1) lo restringe todavía más a lo que puede seguir a A en este estado en particular."
+          }
+        },
+        {
+          "question": {
+            "en": "Which statement about LALR(1) compared with canonical LR(1) is true?",
+            "es": "¿Qué afirmación sobre LALR(1) frente a LR(1) canónico es verdadera?"
+          },
+          "options": {
+            "en": [
+              "LALR(1) has more states and accepts more grammars",
+              "LALR(1) has the same number of states as LR(0) and may introduce reduce/reduce conflicts",
+              "LALR(1) cannot handle left recursion",
+              "LALR(1) and LR(1) always produce identical tables"
+            ],
+            "es": [
+              "LALR(1) tiene más estados y acepta más gramáticas",
+              "LALR(1) tiene el mismo número de estados que LR(0) y puede introducir conflictos de reducción/reducción",
+              "LALR(1) no maneja la recursión por la izquierda",
+              "LALR(1) y LR(1) siempre producen tablas idénticas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Merging LR(1) states with the same core shrinks the table to the LR(0) size, which is why yacc chose it in the 1970s. The cost is that unioned lookaheads can collide in a reduce/reduce conflict.",
+            "es": "Fusionar estados LR(1) con el mismo núcleo reduce la tabla al tamaño de LR(0), por eso yacc lo eligió en los años setenta. El costo es que las anticipaciones unidas pueden chocar en un conflicto de reducción/reducción."
+          }
+        },
+        {
+          "question": {
+            "en": "With `%left '+'` and `%left '*'` declared in that order, the parser has `E + E` on the stack and sees `*`. What happens?",
+            "es": "Con `%left '+'` y `%left '*'` declarados en ese orden, el analizador tiene `E + E` en la pila y ve `*`. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "Reduce, because + is left-associative",
+              "Shift, because * has higher precedence than the rule `E -> E + E`",
+              "Report a syntax error",
+              "Reduce, because + was declared first"
+            ],
+            "es": [
+              "Reduce, porque + es asociativo por la izquierda",
+              "Desplaza, porque * tiene mayor precedencia que la regla `E -> E + E`",
+              "Informa un error de sintaxis",
+              "Reduce, porque + se declaró primero"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Later declarations bind tighter. The rule's precedence is that of its last terminal, +, which is lower than *, so the parser shifts and the multiplication is grouped first: `1 + 2 * 3` = 7. Associativity only matters when the levels are equal.",
+            "es": "Las declaraciones posteriores agrupan con más fuerza. La precedencia de la regla es la de su último terminal, +, que es menor que la de *, así que el analizador desplaza y la multiplicación se agrupa primero: `1 + 2 * 3` = 7. La asociatividad solo importa cuando los niveles son iguales."
+          }
+        },
+        {
+          "question": {
+            "en": "How does Bison resolve the dangling-else shift/reduce conflict if you declare nothing?",
+            "es": "¿Cómo resuelve Bison el conflicto de desplazamiento/reducción del else colgante si no declaras nada?"
+          },
+          "options": {
+            "en": [
+              "It reduces, attaching else to the outer if",
+              "It shifts, attaching else to the nearest if, and reports the conflict as a warning",
+              "It refuses to generate a parser",
+              "It picks randomly at run time"
+            ],
+            "es": [
+              "Reduce, asociando el else al if exterior",
+              "Desplaza, asociando el else al if más cercano, e informa el conflicto como advertencia",
+              "Se niega a generar el analizador",
+              "Elige al azar en tiempo de ejecución"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The default for an unresolved shift/reduce conflict is shift, which gives the usual rule that an else belongs to the closest unmatched if. Bison still counts it; `%expect 1` documents that the conflict is intended.",
+            "es": "La opción por defecto para un conflicto de desplazamiento/reducción sin resolver es desplazar, lo que da la regla habitual de que el else pertenece al if sin pareja más cercano. Bison igual lo cuenta; `%expect 1` documenta que el conflicto es intencional."
+          }
+        },
+        {
+          "question": {
+            "en": "Which grammar property can an LR parser handle but an LL(1) parser cannot?",
+            "es": "¿Qué propiedad de una gramática puede manejar un analizador LR pero no uno LL(1)?"
+          },
+          "options": {
+            "en": [
+              "Ambiguity",
+              "Left recursion such as `L -> L , x | x`",
+              "Unbounded lookahead",
+              "Context-sensitive rules"
+            ],
+            "es": [
+              "La ambigüedad",
+              "La recursión por la izquierda, como `L -> L , x | x`",
+              "Una anticipación ilimitada",
+              "Reglas dependientes del contexto"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A bottom-up parser decides only after seeing a whole right-hand side, so left recursion is natural (and even keeps the stack small). Neither LL(1) nor LR(1) accepts ambiguous grammars without extra rules such as precedence.",
+            "es": "Un analizador ascendente decide solo después de ver un lado derecho completo, así que la recursión por la izquierda es natural (y hasta mantiene la pila pequeña). Ni LL(1) ni LR(1) aceptan gramáticas ambiguas sin reglas extra como la precedencia."
+          }
+        }
+      ]
+    },
+    "cmp-ir-ssa": {
+      "minutes": 130,
+      "prerequisites": [
+        "cmp-codegen"
+      ],
+      "whyItMatters": {
+        "en": "Every serious compiler built in the last thirty years, from GCC and LLVM to the JVM's HotSpot, V8, Go and Rust, optimises a graph of basic blocks in SSA form. SSA is why a modern optimiser can answer \"where was this value defined?\" in one step instead of a dataflow analysis, why constant propagation and dead-code elimination become simple worklist algorithms, and why register allocation got easier. Reading LLVM IR, a JIT's debug dump or a paper on optimisation all assume you know what a basic block, a dominator and a phi are. This module takes you from the three-address code of the previous unit to real SSA, with the same algorithms production compilers use: the leaders algorithm for blocks, iterative and Cooper-Harvey-Kennedy dominators, Cytron's dominance-frontier phi placement and stack-based renaming. It also shows the two classic traps when leaving SSA, critical edges and the lost swap, so the code you generate stays correct.",
+        "es": "Todo compilador serio construido en los últimos treinta años, desde GCC y LLVM hasta HotSpot de la JVM, V8, Go y Rust, optimiza un grafo de bloques básicos en forma SSA. SSA es la razón por la que un optimizador moderno puede responder \"¿dónde se definió este valor?\" en un paso en lugar de con un análisis de flujo de datos, por la que la propagación de constantes y la eliminación de código muerto se vuelven algoritmos simples de lista de trabajo, y por la que la asignación de registros se volvió más fácil. Leer LLVM IR, el volcado de depuración de un JIT o un artículo sobre optimización supone que sabes qué son un bloque básico, un dominador y una phi. Este módulo te lleva del código de tres direcciones de la unidad anterior a SSA real, con los mismos algoritmos que usan los compiladores de producción: el algoritmo de líderes para los bloques, dominadores iterativos y de Cooper-Harvey-Kennedy, la colocación de phi por fronteras de dominancia de Cytron y el renombrado con pilas. También muestra las dos trampas clásicas al salir de SSA, las aristas críticas y el intercambio perdido, para que el código que generes siga siendo correcto."
+      },
+      "objectives": {
+        "en": [
+          "Lower expressions, assignments, loops and short-circuit conditions to three-address code with temporaries and labels.",
+          "Partition three-address code into basic blocks, build the control-flow graph, remove unreachable blocks and identify critical edges.",
+          "Compute dominators, immediate dominators and the dominator tree, and use back edges to find natural loops.",
+          "Compute dominance frontiers and place phi functions for minimal and pruned SSA.",
+          "Rename variables into SSA with per-variable stacks and translate phis back into correct parallel copies."
+        ],
+        "es": [
+          "Bajar expresiones, asignaciones, bucles y condiciones de cortocircuito a código de tres direcciones con temporales y etiquetas.",
+          "Dividir el código de tres direcciones en bloques básicos, construir el grafo de flujo de control, eliminar bloques inalcanzables e identificar aristas críticas.",
+          "Calcular dominadores, dominadores inmediatos y el árbol de dominadores, y usar las aristas de retroceso para encontrar bucles naturales.",
+          "Calcular fronteras de dominancia y colocar funciones phi para SSA mínima y podada.",
+          "Renombrar variables a SSA con una pila por variable y traducir las phi de vuelta a copias paralelas correctas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Three-address code, bytecode and constant folding (Code Generation and Optimisation)",
+          "Graphs, depth-first search and set operations (Data Structures & Algorithms)"
+        ],
+        "es": [
+          "Código de tres direcciones, bytecode y plegado de constantes (Generación de código y optimización)",
+          "Grafos, búsqueda en profundidad y operaciones con conjuntos (Estructuras de datos y algoritmos)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Three-address code gives every intermediate value a name and turns structured control flow into labels and conditional jumps; `&&` and `||` become jumps, not values.",
+          "A basic block is a maximal straight-line run with one entry and one exit. Leaders are the first instruction, every jump target and every instruction after a jump.",
+          "Block d dominates b if every path from entry to b passes through d. Immediate dominators form a tree, and an edge whose target dominates its source is a back edge that defines a natural loop.",
+          "The dominance frontier of b holds the first blocks where b's dominance ends; a definition in b needs a phi exactly there, and phis are themselves definitions, so placement iterates.",
+          "SSA renaming walks the dominator tree with one stack of names per variable. Leaving SSA turns each phi into copies on incoming edges, which must be split if critical and sequentialised as a parallel copy."
+        ],
+        "es": [
+          "El código de tres direcciones le da nombre a cada valor intermedio y convierte el flujo de control estructurado en etiquetas y saltos condicionales; `&&` y `||` se vuelven saltos, no valores.",
+          "Un bloque básico es una secuencia recta maximal con una entrada y una salida. Los líderes son la primera instrucción, cada destino de salto y cada instrucción que sigue a un salto.",
+          "El bloque d domina a b si todo camino desde la entrada hasta b pasa por d. Los dominadores inmediatos forman un árbol, y una arista cuyo destino domina a su origen es una arista de retroceso que define un bucle natural.",
+          "La frontera de dominancia de b contiene los primeros bloques donde termina la dominancia de b; una definición en b necesita una phi exactamente ahí, y como las phi también son definiciones, la colocación se itera.",
+          "El renombrado SSA recorre el árbol de dominadores con una pila de nombres por variable. Salir de SSA convierte cada phi en copias sobre las aristas entrantes, que deben dividirse si son críticas y secuencializarse como una copia paralela."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Evaluating both sides of `&&` before testing: the lowering must jump over the right operand when the left one is false, or side effects and errors such as division by zero appear.",
+          "Computing the dominance frontier as \"successors of the block\". A join block is in DF(b) only if b dominates a predecessor of the join but does not strictly dominate the join.",
+          "Placing a phi for every variable at every join. It is correct but bloated, and many of those phis are dead; minimal SSA uses the iterated frontier, pruned SSA also checks liveness.",
+          "Replacing a phi by copies executed one after another. Phis on one edge read their inputs simultaneously, so `a2 = phi(b2)` and `b2 = phi(a2)` must become a parallel copy with a temporary."
+        ],
+        "es": [
+          "Evaluar los dos lados de `&&` antes de probar: la traducción debe saltar sobre el operando derecho cuando el izquierdo es falso, o aparecen efectos secundarios y errores como la división por cero.",
+          "Calcular la frontera de dominancia como \"los sucesores del bloque\". Un bloque de unión está en DF(b) solo si b domina a un predecesor de la unión pero no domina estrictamente a la unión.",
+          "Poner una phi para cada variable en cada unión. Es correcto pero inflado, y muchas de esas phi están muertas; la SSA mínima usa la frontera iterada, y la podada además revisa la vida de las variables.",
+          "Reemplazar una phi por copias ejecutadas una tras otra. Las phi de una misma arista leen sus entradas a la vez, así que `a2 = phi(b2)` y `b2 = phi(a2)` deben convertirse en una copia paralela con un temporal."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: extend the lowering example with `||` and `!` by jumping, and lower `if (a < b || !(c == d)) { x = 1; }` by hand before running it.",
+          "Core: add a `break` statement to the lowering example. Which label does it jump to, and how many basic blocks does a loop with one `break` produce?",
+          "Core: run the dominator example on a CFG where two different blocks jump into the middle of a loop (an irreducible loop). Which edge is no longer a back edge, and why?",
+          "Core: add a variable that is defined in both branches of an if/else but only used inside each branch, and check that pruned SSA places no phi for it while minimal SSA does.",
+          "Stretch: extend the SSA pipeline with out-of-SSA translation: split critical edges, insert parallel copies for the phis, sequentialise them, and check that the result still returns the same values as the original code."
+        ],
+        "es": [
+          "Calentamiento: extiende el ejemplo de traducción con `||` y `!` mediante saltos, y traduce a mano `if (a < b || !(c == d)) { x = 1; }` antes de ejecutarlo.",
+          "Núcleo: agrega una sentencia `break` al ejemplo de traducción. ¿A qué etiqueta salta y cuántos bloques básicos produce un bucle con un `break`?",
+          "Núcleo: ejecuta el ejemplo de dominadores sobre un CFG donde dos bloques distintos saltan al medio de un bucle (un bucle irreducible). ¿Qué arista deja de ser de retroceso y por qué?",
+          "Núcleo: agrega una variable que se defina en las dos ramas de un if/else pero solo se use dentro de cada rama, y verifica que la SSA podada no le pone ninguna phi mientras la mínima sí.",
+          "Desafío: extiende el pipeline SSA con la salida de SSA: divide las aristas críticas, inserta copias paralelas para las phi, secuencialízalas y verifica que el resultado siga devolviendo los mismos valores que el código original."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does lowering `if (i % 3 == 0 && i != 6)` produce two conditional jumps and no temporary holding the value of the `&&`?",
+          "In a CFG, why is an edge t -> h with h dominating t called a back edge, and what is the natural loop it defines?",
+          "Why do phi functions go in the dominance frontier of a definition rather than in every successor block?",
+          "What goes wrong if the phis `a2 = phi(entry: a1, loop: b2)` and `b2 = phi(entry: b1, loop: a2)` are lowered to two ordinary copies at the end of the loop?"
+        ],
+        "es": [
+          "¿Por qué la traducción de `if (i % 3 == 0 && i != 6)` produce dos saltos condicionales y ningún temporal con el valor del `&&`?",
+          "En un CFG, ¿por qué una arista t -> h en la que h domina a t se llama arista de retroceso, y cuál es el bucle natural que define?",
+          "¿Por qué las funciones phi van en la frontera de dominancia de una definición y no en todos los bloques sucesores?",
+          "¿Qué falla si las phi `a2 = phi(entry: a1, loop: b2)` y `b2 = phi(entry: b1, loop: a2)` se traducen como dos copias comunes al final del bucle?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Three-Address Code and Lowering",
+            "es": "Código de tres direcciones y traducción"
+          },
+          "definition": {
+            "en": "Three-address code is a linear IR where each instruction has at most one operator, such as `t1 = a * b`, plus labels, `goto` and conditional jumps. Lowering translates nested expressions into a sequence of such instructions with fresh temporaries, and structured statements into labels and jumps.",
+            "es": "El código de tres direcciones es una representación intermedia lineal donde cada instrucción tiene como máximo un operador, como `t1 = a * b`, más etiquetas, `goto` y saltos condicionales. La traducción (lowering) convierte expresiones anidadas en una secuencia de esas instrucciones con temporales nuevos, y las sentencias estructuradas en etiquetas y saltos."
+          }
+        },
+        {
+          "term": {
+            "en": "Basic Blocks and Control-Flow Graphs",
+            "es": "Bloques básicos y grafos de flujo de control"
+          },
+          "definition": {
+            "en": "A basic block is a maximal sequence of instructions entered only at the top and left only at the bottom. The control-flow graph (CFG) has one node per block and an edge for every possible transfer of control, by jump or by falling through to the next block.",
+            "es": "Un bloque básico es una secuencia maximal de instrucciones a la que solo se entra por arriba y de la que solo se sale por abajo. El grafo de flujo de control (CFG) tiene un nodo por bloque y una arista por cada posible transferencia de control, por salto o por continuar al bloque siguiente."
+          }
+        },
+        {
+          "term": {
+            "en": "Dominators and Dominator Trees",
+            "es": "Dominadores y árboles de dominadores"
+          },
+          "definition": {
+            "en": "Block d dominates block b if every path from the entry to b passes through d. The immediate dominator of b is its closest strict dominator; linking each block to its immediate dominator gives the dominator tree, which SSA construction, loop detection and many optimisations walk.",
+            "es": "El bloque d domina al bloque b si todo camino desde la entrada hasta b pasa por d. El dominador inmediato de b es su dominador estricto más cercano; unir cada bloque con su dominador inmediato da el árbol de dominadores, que recorren la construcción de SSA, la detección de bucles y muchas optimizaciones."
+          }
+        },
+        {
+          "term": {
+            "en": "Dominance Frontiers and Phi Placement",
+            "es": "Fronteras de dominancia y colocación de phi"
+          },
+          "definition": {
+            "en": "The dominance frontier of b is the set of blocks y such that b dominates a predecessor of y but does not strictly dominate y. A variable defined in b needs a phi in DF(b); because a phi is a new definition, phis are placed on the iterated dominance frontier of all definition sites.",
+            "es": "La frontera de dominancia de b es el conjunto de bloques y tales que b domina a un predecesor de y pero no domina estrictamente a y. Una variable definida en b necesita una phi en DF(b); como una phi es una definición nueva, las phi se colocan en la frontera de dominancia iterada de todos los sitios de definición."
+          }
+        },
+        {
+          "term": {
+            "en": "SSA Renaming and Leaving SSA",
+            "es": "Renombrado SSA y salida de SSA"
+          },
+          "definition": {
+            "en": "In static single assignment form every variable is assigned exactly once. Renaming walks the dominator tree, giving each definition a fresh version and replacing each use by the version on top of that variable's stack. Leaving SSA replaces phis by copies on incoming edges, splitting critical edges and sequentialising parallel copies.",
+            "es": "En la forma de asignación única estática cada variable se asigna exactamente una vez. El renombrado recorre el árbol de dominadores, dando a cada definición una versión nueva y reemplazando cada uso por la versión en el tope de la pila de esa variable. Salir de SSA reemplaza las phi por copias en las aristas entrantes, dividiendo las aristas críticas y secuencializando las copias paralelas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Cornell CS 6120: Representing Programs (CFGs and basic blocks)",
+            "es": "Cornell CS 6120: representar programas (CFG y bloques básicos)"
+          },
+          "url": "https://www.cs.cornell.edu/courses/cs6120/2023fa/lesson/2/"
+        },
+        {
+          "label": {
+            "en": "Cornell CS 6120: Global Analysis (dominators, loops)",
+            "es": "Cornell CS 6120: análisis global (dominadores, bucles)"
+          },
+          "url": "https://www.cs.cornell.edu/courses/cs6120/2023fa/lesson/5/"
+        },
+        {
+          "label": {
+            "en": "Cornell CS 6120: Static Single Assignment",
+            "es": "Cornell CS 6120: asignación única estática"
+          },
+          "url": "https://www.cs.cornell.edu/courses/cs6120/2023fa/lesson/6/"
+        },
+        {
+          "label": {
+            "en": "SSA-based Compiler Design (the SSA book, free PDF)",
+            "es": "SSA-based Compiler Design (el libro de SSA, PDF gratuito)"
+          },
+          "url": "https://pfalcon.github.io/ssabook/latest/book-full.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "How many three-address instructions does `x = (a + b) * (a - c)` need if each instruction has at most one operator?",
+            "es": "¿Cuántas instrucciones de tres direcciones necesita `x = (a + b) * (a - c)` si cada instrucción tiene como máximo un operador?"
+          },
+          "options": {
+            "en": [
+              "1",
+              "2",
+              "3",
+              "5"
+            ],
+            "es": [
+              "1",
+              "2",
+              "3",
+              "5"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`t1 = a + b`, `t2 = a - c`, `x = t1 * t2`: one instruction per operator, with the last result written straight to x.",
+            "es": "`t1 = a + b`, `t2 = a - c`, `x = t1 * t2`: una instrucción por operador, con el último resultado escrito directamente en x."
+          }
+        },
+        {
+          "question": {
+            "en": "Which instruction is NOT a leader when splitting code into basic blocks?",
+            "es": "¿Qué instrucción NO es un líder al dividir el código en bloques básicos?"
+          },
+          "options": {
+            "en": [
+              "The first instruction of the function",
+              "The target of a jump",
+              "The instruction right after a conditional jump",
+              "The instruction right after an ordinary assignment"
+            ],
+            "es": [
+              "La primera instrucción de la función",
+              "El destino de un salto",
+              "La instrucción justo después de un salto condicional",
+              "La instrucción justo después de una asignación común"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Control can only enter a block at its first instruction and leave at its last. An assignment does not transfer control, so the next instruction continues the same block.",
+            "es": "El control solo puede entrar a un bloque por su primera instrucción y salir por la última. Una asignación no transfiere el control, así que la instrucción siguiente continúa el mismo bloque."
+          }
+        },
+        {
+          "question": {
+            "en": "What is a critical edge?",
+            "es": "¿Qué es una arista crítica?"
+          },
+          "options": {
+            "en": [
+              "An edge inside a loop",
+              "An edge from a block with several successors to a block with several predecessors",
+              "An edge that is never executed",
+              "An edge into the entry block"
+            ],
+            "es": [
+              "Una arista dentro de un bucle",
+              "Una arista desde un bloque con varios sucesores hacia un bloque con varios predecesores",
+              "Una arista que nunca se ejecuta",
+              "Una arista hacia el bloque de entrada"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Code placed at the end of the source would run on its other edges too, and code at the start of the target would run for its other predecessors. Leaving SSA needs a new block on such edges.",
+            "es": "El código puesto al final del origen también se ejecutaría por sus otras aristas, y el código al inicio del destino se ejecutaría para sus otros predecesores. Salir de SSA necesita un bloque nuevo en esas aristas."
+          }
+        },
+        {
+          "question": {
+            "en": "In a CFG entry -> A, A -> B, A -> C, B -> D, C -> D, what is the immediate dominator of D?",
+            "es": "En un CFG entry -> A, A -> B, A -> C, B -> D, C -> D, ¿cuál es el dominador inmediato de D?"
+          },
+          "options": {
+            "en": [
+              "B",
+              "C",
+              "A",
+              "D itself"
+            ],
+            "es": [
+              "B",
+              "C",
+              "A",
+              "El propio D"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "D can be reached through B or through C, so neither dominates it. Every path passes through A, and A is the closest such block.",
+            "es": "Se puede llegar a D por B o por C, así que ninguno lo domina. Todo camino pasa por A, y A es el más cercano de esos bloques."
+          }
+        },
+        {
+          "question": {
+            "en": "In the same diamond (entry -> A -> B, C -> D), what is the dominance frontier of B?",
+            "es": "En el mismo diamante (entry -> A -> B, C -> D), ¿cuál es la frontera de dominancia de B?"
+          },
+          "options": {
+            "en": [
+              "{}",
+              "{D}",
+              "{A}",
+              "{C, D}"
+            ],
+            "es": [
+              "{}",
+              "{D}",
+              "{A}",
+              "{C, D}"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "B dominates itself, a predecessor of D, but does not strictly dominate D because the path through C avoids B. So a definition in B needs a phi at D.",
+            "es": "B se domina a sí mismo, que es predecesor de D, pero no domina estrictamente a D porque el camino por C evita a B. Así que una definición en B necesita una phi en D."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are phi placements computed on the ITERATED dominance frontier?",
+            "es": "¿Por qué la colocación de phi se calcula sobre la frontera de dominancia ITERADA?"
+          },
+          "options": {
+            "en": [
+              "Because the dominance frontier changes every time it is computed",
+              "Because each phi is itself a new definition of the variable, which may need phis further on",
+              "Because loops must be unrolled first",
+              "Because renaming happens before placement"
+            ],
+            "es": [
+              "Porque la frontera de dominancia cambia cada vez que se calcula",
+              "Porque cada phi es a su vez una nueva definición de la variable, que puede necesitar más phi adelante",
+              "Porque primero hay que desenrollar los bucles",
+              "Porque el renombrado ocurre antes de la colocación"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "In the loop example, s is defined in L4, so a phi goes to L5 = DF(L4); that phi is a definition in L5, whose frontier is L1, so L1 needs a phi too.",
+            "es": "En el ejemplo del bucle, s se define en L4, así que va una phi en L5 = DF(L4); esa phi es una definición en L5, cuya frontera es L1, así que L1 también necesita una phi."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the difference between minimal and pruned SSA?",
+            "es": "¿Cuál es la diferencia entre la SSA mínima y la podada?"
+          },
+          "options": {
+            "en": [
+              "Pruned SSA has no phis",
+              "Pruned SSA only keeps phis for variables that are live at the start of the block",
+              "Minimal SSA does not use dominance frontiers",
+              "Pruned SSA renames fewer variables"
+            ],
+            "es": [
+              "La SSA podada no tiene phi",
+              "La SSA podada solo conserva las phi de variables que están vivas al inicio del bloque",
+              "La SSA mínima no usa fronteras de dominancia",
+              "La SSA podada renombra menos variables"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Minimal SSA places a phi wherever definitions meet, even if the merged value is never read again. Pruned SSA adds a liveness check, which removed the dead phis for t1 and t2 in the example.",
+            "es": "La SSA mínima pone una phi donde se encuentran definiciones, aunque el valor mezclado nunca vuelva a leerse. La SSA podada agrega un chequeo de vida, que eliminó las phi muertas de t1 y t2 en el ejemplo."
+          }
+        },
+        {
+          "question": {
+            "en": "During SSA renaming, why is each variable's stack popped when the walk leaves a block's dominator subtree?",
+            "es": "Durante el renombrado SSA, ¿por qué se saca de la pila de cada variable al salir del subárbol de dominadores de un bloque?"
+          },
+          "options": {
+            "en": [
+              "To free memory",
+              "Because versions defined in that block are not visible in blocks it does not dominate",
+              "Because phis must be renamed last",
+              "Because SSA forbids nested scopes"
+            ],
+            "es": [
+              "Para liberar memoria",
+              "Porque las versiones definidas en ese bloque no son visibles en los bloques que no domina",
+              "Porque las phi deben renombrarse al final",
+              "Porque SSA prohíbe los ámbitos anidados"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A use in block u sees the definition that dominates u and is closest to it. When renaming moves to a sibling subtree, the names pushed in the finished subtree do not dominate it and must be forgotten.",
+            "es": "Un uso en el bloque u ve la definición que domina a u y está más cerca de él. Cuando el renombrado pasa a un subárbol hermano, los nombres apilados en el subárbol terminado no lo dominan y deben olvidarse."
+          }
+        }
+      ]
+    },
+    "cmp-optimization": {
+      "minutes": 130,
+      "prerequisites": [
+        "cmp-ir-ssa"
+      ],
+      "whyItMatters": {
+        "en": "The difference between `-O0` and `-O2` is often a factor of three to ten in speed, and nearly all of it comes from a few dozen passes that each prove a fact about the program and then exploit it: this variable is dead, this expression was already computed, this branch can never be taken, this multiplication does not change inside the loop. Every one of those proofs is a dataflow analysis, and they all share one framework: a lattice of facts, a transfer function per block, a meet at join points and a worklist that iterates to a fixed point. Once you can write that solver, liveness, reaching definitions and available expressions are just different parameters. The same analyses power more than optimisers: \"variable may be used uninitialised\" warnings, unused-variable lints, taint analysis in security tools and register allocation all run on them. This module builds the framework, the classic analyses and the optimisations they enable, and measures each pass by running the code.",
+        "es": "La diferencia entre `-O0` y `-O2` suele ser un factor de tres a diez en velocidad, y casi toda viene de unas pocas decenas de pasadas que demuestran un hecho sobre el programa y luego lo aprovechan: esta variable está muerta, esta expresión ya se calculó, esta rama nunca se toma, esta multiplicación no cambia dentro del bucle. Cada una de esas demostraciones es un análisis de flujo de datos, y todas comparten un marco: un retículo de hechos, una función de transferencia por bloque, un encuentro en los puntos de unión y una lista de trabajo que itera hasta un punto fijo. Cuando sabes escribir ese resolvedor, la vida de las variables, las definiciones que alcanzan y las expresiones disponibles son solo parámetros distintos. Los mismos análisis sirven para más que optimizar: las advertencias de \"variable posiblemente sin inicializar\", los linters de variables sin usar, el análisis de contaminación en herramientas de seguridad y la asignación de registros se apoyan en ellos. Este módulo construye el marco, los análisis clásicos y las optimizaciones que permiten, y mide cada pasada ejecutando el código."
+      },
+      "objectives": {
+        "en": [
+          "Write a generic worklist dataflow solver and instantiate it for forward and backward, may and must analyses.",
+          "Compute liveness per block and per instruction, find dead stores and estimate register pressure.",
+          "Compute reaching definitions to build use-def chains and detect possibly uninitialised variables, and available expressions to find redundant computations.",
+          "Explain the constant-propagation lattice and show why sparse conditional constant propagation finds more constants than plain propagation.",
+          "Apply local value numbering, loop-invariant code motion and strength reduction, and verify each transformation by execution."
+        ],
+        "es": [
+          "Escribir un resolvedor genérico de flujo de datos con lista de trabajo e instanciarlo para análisis hacia adelante y hacia atrás, de tipo \"puede\" y \"debe\".",
+          "Calcular la vida de las variables por bloque y por instrucción, encontrar almacenamientos muertos y estimar la presión sobre los registros.",
+          "Calcular las definiciones que alcanzan para construir cadenas uso-definición y detectar variables posiblemente sin inicializar, y las expresiones disponibles para encontrar cálculos redundantes.",
+          "Explicar el retículo de la propagación de constantes y mostrar por qué la propagación condicional dispersa encuentra más constantes que la simple.",
+          "Aplicar numeración de valores local, extracción de código invariante de bucles y reducción de fuerza, y verificar cada transformación ejecutando el código."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Basic blocks, CFGs, dominators and SSA (Intermediate Representations and SSA)",
+          "Set operations and fixed-point loops in Python (Python: Collections)"
+        ],
+        "es": [
+          "Bloques básicos, CFG, dominadores y SSA (Representaciones intermedias y SSA)",
+          "Operaciones con conjuntos y bucles de punto fijo en Python (Python: colecciones)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A dataflow analysis is defined by a direction, a meet (union for \"on some path\", intersection for \"on every path\"), a boundary value and transfer functions OUT = gen ∪ (IN − kill). Monotone transfers on a finite lattice guarantee termination.",
+          "Liveness is backward and may: a variable is live if some path reads it before writing it. Assignments to dead variables can be deleted, and deleting them can make more variables dead, so DCE iterates.",
+          "Reaching definitions is forward and may; available expressions is forward and must, initialised to \"all expressions\" so loops do not lose facts.",
+          "Constant propagation uses the lattice TOP > constants > NOT-A-CONSTANT. SCCP also tracks which edges can execute, so values from impossible branches never pollute a phi.",
+          "Value numbering finds repeated computations inside a block, even through commutativity; loop-invariant code motion hoists computations that cannot change; strength reduction turns `i * 8` into a running `+ 8`."
+        ],
+        "es": [
+          "Un análisis de flujo de datos se define por una dirección, un encuentro (unión para \"en algún camino\", intersección para \"en todos los caminos\"), un valor de frontera y funciones de transferencia OUT = gen ∪ (IN − kill). Las transferencias monótonas sobre un retículo finito garantizan que termina.",
+          "La vida de las variables es hacia atrás y de tipo \"puede\": una variable está viva si algún camino la lee antes de escribirla. Las asignaciones a variables muertas pueden borrarse, y borrarlas puede matar a otras variables, así que la DCE se itera.",
+          "Las definiciones que alcanzan son hacia adelante y de tipo \"puede\"; las expresiones disponibles son hacia adelante y de tipo \"debe\", inicializadas con \"todas las expresiones\" para que los bucles no pierdan hechos.",
+          "La propagación de constantes usa el retículo TOP > constantes > NO-CONSTANTE. SCCP además registra qué aristas pueden ejecutarse, así que los valores de ramas imposibles nunca contaminan una phi.",
+          "La numeración de valores encuentra cálculos repetidos dentro de un bloque, incluso a través de la conmutatividad; la extracción de invariantes saca de los bucles los cálculos que no pueden cambiar; la reducción de fuerza convierte `i * 8` en un `+ 8` acumulado."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Initialising a must-analysis (available expressions) to the empty set everywhere. It is sound but loses every fact that flows around a loop's back edge.",
+          "Deleting an \"unused\" assignment whose right-hand side has side effects, such as a call or a load that may fault. DCE may only remove pure computations.",
+          "Hoisting a loop-invariant computation that can trap, such as a division, out of a loop that might run zero times: the original program never executed it.",
+          "Forgetting to invalidate value numbers when a variable is reassigned: after `x = 5`, the old `x + y` is no longer available even if the text is identical."
+        ],
+        "es": [
+          "Inicializar un análisis de tipo \"debe\" (expresiones disponibles) con el conjunto vacío en todas partes. Es correcto pero pierde todo hecho que circula por la arista de retroceso de un bucle.",
+          "Borrar una asignación \"sin usar\" cuyo lado derecho tiene efectos secundarios, como una llamada o una carga que puede fallar. La DCE solo puede eliminar cálculos puros.",
+          "Sacar de un bucle un cálculo invariante que puede fallar, como una división, cuando el bucle podría ejecutarse cero veces: el programa original nunca lo ejecutaba.",
+          "Olvidar invalidar los números de valor cuando se reasigna una variable: después de `x = 5`, el viejo `x + y` ya no está disponible aunque el texto sea idéntico."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: by hand, compute live-in and live-out for each block of the liveness example, then compare with the program's output.",
+          "Core: add \"very busy expressions\" (backward, must: expressions computed on every path before any operand changes) to the dataflow framework by choosing direction, meet, boundary and gen/kill.",
+          "Core: extend the SCCP example with a second constant-only branch inside the loop and check that both dead blocks disappear while plain constant propagation keeps them.",
+          "Core: give the value-numbering example an `x - y` and a `y - x` and confirm that subtraction is not treated as commutative.",
+          "Stretch: add loop-invariant code motion as a pass of the optimiser pipeline: find the loop with dominators and back edges, create a preheader, and hoist only invariant, side-effect-free instructions whose block dominates every loop exit."
+        ],
+        "es": [
+          "Calentamiento: calcula a mano la vida a la entrada y a la salida de cada bloque del ejemplo de liveness y luego compárala con la salida del programa.",
+          "Núcleo: agrega \"expresiones muy ocupadas\" (hacia atrás, de tipo \"debe\": expresiones calculadas en todo camino antes de que cambie algún operando) al marco de flujo de datos eligiendo dirección, encuentro, frontera y gen/kill.",
+          "Núcleo: extiende el ejemplo de SCCP con una segunda rama que solo depende de constantes dentro del bucle y verifica que ambos bloques muertos desaparecen mientras la propagación simple los conserva.",
+          "Núcleo: dale al ejemplo de numeración de valores un `x - y` y un `y - x` y confirma que la resta no se trata como conmutativa.",
+          "Desafío: agrega la extracción de código invariante como pasada del pipeline del optimizador: encuentra el bucle con dominadores y aristas de retroceso, crea una pre-cabecera y saca solo instrucciones invariantes y sin efectos secundarios cuyo bloque domine todas las salidas del bucle."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is liveness a backward analysis with union as its meet, while available expressions is forward with intersection?",
+          "Dead-code elimination removed `v = t + r` in its first round and `t = i * 8` in its second. Why could it not remove both at once?",
+          "In the SCCP example, why does plain constant propagation conclude that k2 is not a constant while SCCP proves k2 = 7?",
+          "Why is strength reduction of `t3 = i * 8` safe only when i is a basic induction variable, changed by the same constant on every iteration?"
+        ],
+        "es": [
+          "¿Por qué la vida de las variables es un análisis hacia atrás con la unión como encuentro, mientras que las expresiones disponibles van hacia adelante con la intersección?",
+          "La eliminación de código muerto quitó `v = t + r` en su primera ronda y `t = i * 8` en la segunda. ¿Por qué no pudo quitar las dos a la vez?",
+          "En el ejemplo de SCCP, ¿por qué la propagación de constantes simple concluye que k2 no es constante mientras SCCP demuestra que k2 = 7?",
+          "¿Por qué la reducción de fuerza de `t3 = i * 8` es segura solo cuando i es una variable de inducción básica, que cambia en la misma constante en cada iteración?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "The Dataflow Framework",
+            "es": "El marco de flujo de datos"
+          },
+          "definition": {
+            "en": "A dataflow analysis computes a fact for every program point by solving equations over the CFG: each block has a transfer function (often OUT = gen ∪ (IN − kill)), facts from several edges are combined with a meet operator, and a worklist re-evaluates blocks until a fixed point is reached. Direction, meet, boundary value and initial value define the analysis.",
+            "es": "Un análisis de flujo de datos calcula un hecho para cada punto del programa resolviendo ecuaciones sobre el CFG: cada bloque tiene una función de transferencia (a menudo OUT = gen ∪ (IN − kill)), los hechos de varias aristas se combinan con un operador de encuentro, y una lista de trabajo vuelve a evaluar los bloques hasta llegar a un punto fijo. La dirección, el encuentro, el valor de frontera y el valor inicial definen el análisis."
+          }
+        },
+        {
+          "term": {
+            "en": "Liveness Analysis",
+            "es": "Análisis de vida de las variables"
+          },
+          "definition": {
+            "en": "A variable is live at a point if some path from that point reads it before any write to it. Liveness is a backward analysis with union as meet: live-in = uses ∪ (live-out − defs). It drives dead-code elimination, register allocation and \"unused variable\" warnings.",
+            "es": "Una variable está viva en un punto si algún camino desde ese punto la lee antes de escribirla. La vida de las variables es un análisis hacia atrás con la unión como encuentro: vivas a la entrada = usos ∪ (vivas a la salida − definiciones). Impulsa la eliminación de código muerto, la asignación de registros y las advertencias de \"variable sin usar\"."
+          }
+        },
+        {
+          "term": {
+            "en": "Reaching Definitions and Available Expressions",
+            "es": "Definiciones que alcanzan y expresiones disponibles"
+          },
+          "definition": {
+            "en": "A definition reaches a point if some path from it to the point does not redefine the variable (forward, union); the result gives use-def chains. An expression is available at a point if every path to it computes the expression with no later change to its operands (forward, intersection); available expressions enable global common-subexpression elimination.",
+            "es": "Una definición alcanza un punto si algún camino desde ella hasta ese punto no redefine la variable (hacia adelante, unión); el resultado da las cadenas uso-definición. Una expresión está disponible en un punto si todo camino hasta él la calcula sin cambiar después sus operandos (hacia adelante, intersección); las expresiones disponibles permiten eliminar subexpresiones comunes globales."
+          }
+        },
+        {
+          "term": {
+            "en": "Constant Propagation and Dead Code Elimination",
+            "es": "Propagación de constantes y eliminación de código muerto"
+          },
+          "definition": {
+            "en": "Constant propagation tracks, for each variable, a value in the lattice TOP (no information yet), a specific constant, or NOT-A-CONSTANT, and folds expressions and branches whose inputs are constants. Sparse conditional constant propagation works on SSA and also tracks executable edges. Dead-code elimination then deletes pure instructions whose results are never used and blocks that are unreachable.",
+            "es": "La propagación de constantes registra para cada variable un valor del retículo: TOP (todavía sin información), una constante concreta o NO-CONSTANTE, y pliega las expresiones y ramas cuyas entradas son constantes. La propagación condicional dispersa de constantes trabaja sobre SSA y además registra qué aristas son ejecutables. Después, la eliminación de código muerto borra las instrucciones puras cuyos resultados nunca se usan y los bloques inalcanzables."
+          }
+        },
+        {
+          "term": {
+            "en": "Common Subexpressions and Loop Optimisations",
+            "es": "Subexpresiones comunes y optimizaciones de bucles"
+          },
+          "definition": {
+            "en": "Common-subexpression elimination reuses a value already computed instead of computing it again; local value numbering does it inside a block by giving equal values the same number. Loop-invariant code motion moves computations whose operands do not change in a loop to a preheader, and strength reduction replaces multiplications of induction variables by additions.",
+            "es": "La eliminación de subexpresiones comunes reutiliza un valor ya calculado en lugar de volver a calcularlo; la numeración de valores local lo hace dentro de un bloque dando el mismo número a valores iguales. La extracción de código invariante mueve a una pre-cabecera los cálculos cuyos operandos no cambian en el bucle, y la reducción de fuerza reemplaza las multiplicaciones de variables de inducción por sumas."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Cornell CS 6120: Local Analysis and Optimization (value numbering)",
+            "es": "Cornell CS 6120: análisis y optimización local (numeración de valores)"
+          },
+          "url": "https://www.cs.cornell.edu/courses/cs6120/2023fa/lesson/3/"
+        },
+        {
+          "label": {
+            "en": "Cornell CS 6120: Data Flow",
+            "es": "Cornell CS 6120: flujo de datos"
+          },
+          "url": "https://www.cs.cornell.edu/courses/cs6120/2023fa/lesson/4/"
+        },
+        {
+          "label": {
+            "en": "Cornell CS 6120: Loop Optimization",
+            "es": "Cornell CS 6120: optimización de bucles"
+          },
+          "url": "https://www.cs.cornell.edu/courses/cs6120/2023fa/lesson/8/"
+        },
+        {
+          "label": {
+            "en": "Møller and Schwartzbach: Static Program Analysis (free lecture notes)",
+            "es": "Møller y Schwartzbach: Static Program Analysis (apuntes gratuitos)"
+          },
+          "url": "https://cs.au.dk/~amoeller/spa/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which combination describes liveness analysis?",
+            "es": "¿Qué combinación describe el análisis de vida de las variables?"
+          },
+          "options": {
+            "en": [
+              "Forward, intersection",
+              "Forward, union",
+              "Backward, union",
+              "Backward, intersection"
+            ],
+            "es": [
+              "Hacia adelante, intersección",
+              "Hacia adelante, unión",
+              "Hacia atrás, unión",
+              "Hacia atrás, intersección"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A variable is live if it may be read later on SOME path, so facts flow backward from uses and successors are merged with union.",
+            "es": "Una variable está viva si puede leerse más adelante en ALGÚN camino, así que los hechos fluyen hacia atrás desde los usos y los sucesores se combinan con la unión."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a worklist dataflow solver always terminate on bit-vector problems such as reaching definitions?",
+            "es": "¿Por qué un resolvedor de flujo de datos con lista de trabajo siempre termina en problemas de vectores de bits como las definiciones que alcanzan?"
+          },
+          "options": {
+            "en": [
+              "Because the CFG has no cycles",
+              "Because transfer functions are monotone and each set can only grow (or shrink) a bounded number of times",
+              "Because it visits each block exactly once",
+              "Because it stops after a fixed number of rounds"
+            ],
+            "es": [
+              "Porque el CFG no tiene ciclos",
+              "Porque las funciones de transferencia son monótonas y cada conjunto solo puede crecer (o achicarse) una cantidad acotada de veces",
+              "Porque visita cada bloque exactamente una vez",
+              "Porque se detiene después de un número fijo de rondas"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Facts move in one direction in a finite lattice. Each re-visit happens only when some input changed, and inputs can change only finitely often, so the worklist eventually empties, even with loops.",
+            "es": "Los hechos se mueven en una sola dirección dentro de un retículo finito. Cada nueva visita ocurre solo cuando cambió alguna entrada, y las entradas pueden cambiar solo una cantidad finita de veces, así que la lista de trabajo termina vaciándose, incluso con bucles."
+          }
+        },
+        {
+          "question": {
+            "en": "After `x = a + b; a = 1; y = a + b`, is `a + b` available at the third instruction?",
+            "es": "Después de `x = a + b; a = 1; y = a + b`, ¿está disponible `a + b` en la tercera instrucción?"
+          },
+          "options": {
+            "en": [
+              "Yes, it was computed into x",
+              "No, assigning a kills every expression that uses a",
+              "Yes, if a was already 1",
+              "Only in SSA form"
+            ],
+            "es": [
+              "Sí, se calculó en x",
+              "No, asignar a mata toda expresión que use a",
+              "Sí, si a ya valía 1",
+              "Solo en forma SSA"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The gen/kill transfer removes every expression mentioning a variable when that variable is written. x holds the old a + b, which may differ from the new one.",
+            "es": "La transferencia gen/kill elimina toda expresión que mencione una variable cuando esa variable se escribe. x guarda el a + b viejo, que puede ser distinto del nuevo."
+          }
+        },
+        {
+          "question": {
+            "en": "In the constant-propagation lattice, what is meet(3, TOP)? And meet(3, 4)?",
+            "es": "En el retículo de propagación de constantes, ¿cuánto vale meet(3, TOP)? ¿Y meet(3, 4)?"
+          },
+          "options": {
+            "en": [
+              "TOP and 7",
+              "3 and NOT-A-CONSTANT",
+              "NOT-A-CONSTANT and NOT-A-CONSTANT",
+              "3 and 3"
+            ],
+            "es": [
+              "TOP y 7",
+              "3 y NO-CONSTANTE",
+              "NO-CONSTANTE y NO-CONSTANTE",
+              "3 y 3"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "TOP means \"no information yet\", so it does not disagree with anything. Two different constants on two paths mean the value is not a single constant.",
+            "es": "TOP significa \"todavía sin información\", así que no contradice nada. Dos constantes distintas en dos caminos significan que el valor no es una única constante."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these instructions may dead-code elimination remove if its result is never used?",
+            "es": "¿Cuál de estas instrucciones puede eliminar la eliminación de código muerto si su resultado nunca se usa?"
+          },
+          "options": {
+            "en": [
+              "`t = f(x)` where f prints a message",
+              "`t = a * b` on integers",
+              "`t = load [p]` where p may be invalid",
+              "`t = a / b` in a language where division by zero must raise an error"
+            ],
+            "es": [
+              "`t = f(x)` donde f imprime un mensaje",
+              "`t = a * b` con enteros",
+              "`t = load [p]` donde p puede ser inválido",
+              "`t = a / b` en un lenguaje donde la división por cero debe lanzar un error"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Only pure, non-trapping computations can disappear. Removing the call would drop its output, and removing the load or the division would remove a fault the program is required to raise.",
+            "es": "Solo pueden desaparecer los cálculos puros que no fallan. Quitar la llamada eliminaría su salida, y quitar la carga o la división eliminaría un fallo que el programa debe producir."
+          }
+        },
+        {
+          "question": {
+            "en": "Local value numbering sees `a = x + y` and later `b = y + x` with no assignment to x or y in between. What does it do?",
+            "es": "La numeración de valores local ve `a = x + y` y más adelante `b = y + x` sin asignaciones a x ni a y en medio. ¿Qué hace?"
+          },
+          "options": {
+            "en": [
+              "Nothing: the text is different",
+              "Rewrites `b = a`, because + is commutative and the operands have the same value numbers",
+              "Deletes a",
+              "Moves both before the block"
+            ],
+            "es": [
+              "Nada: el texto es distinto",
+              "Reescribe `b = a`, porque + es conmutativo y los operandos tienen los mismos números de valor",
+              "Borra a",
+              "Mueve ambas antes del bloque"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The key (+, vn(x), vn(y)) is sorted for commutative operators, so both instructions map to the same entry and the second one reuses a.",
+            "es": "La clave (+, vn(x), vn(y)) se ordena para los operadores conmutativos, así que ambas instrucciones caen en la misma entrada y la segunda reutiliza a."
+          }
+        },
+        {
+          "question": {
+            "en": "When is `t = n * 4` loop-invariant?",
+            "es": "¿Cuándo es invariante en el bucle `t = n * 4`?"
+          },
+          "options": {
+            "en": [
+              "Always, because 4 is a constant",
+              "When n is not assigned anywhere inside the loop",
+              "When the loop runs at least 4 times",
+              "When t is used after the loop"
+            ],
+            "es": [
+              "Siempre, porque 4 es una constante",
+              "Cuando n no se asigna en ninguna parte dentro del bucle",
+              "Cuando el bucle se ejecuta al menos 4 veces",
+              "Cuando t se usa después del bucle"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "An instruction is invariant when every operand is a constant, defined outside the loop, or defined by another invariant instruction. Then every iteration computes the same value.",
+            "es": "Una instrucción es invariante cuando cada operando es una constante, está definido fuera del bucle o lo define otra instrucción invariante. Así, cada iteración calcula el mismo valor."
+          }
+        },
+        {
+          "question": {
+            "en": "What does strength reduction turn `t = i * 8` into, where i starts at 0 and increases by 1 each iteration?",
+            "es": "¿En qué convierte la reducción de fuerza `t = i * 8`, si i empieza en 0 y aumenta en 1 en cada iteración?"
+          },
+          "options": {
+            "en": [
+              "`t = i << 3` inside the loop, nothing more",
+              "`t = 0` before the loop and `t = t + 8` next to `i = i + 1`",
+              "`t = 8` before the loop",
+              "`t = i + 8` inside the loop"
+            ],
+            "es": [
+              "`t = i << 3` dentro del bucle, nada más",
+              "`t = 0` antes del bucle y `t = t + 8` junto a `i = i + 1`",
+              "`t = 8` antes del bucle",
+              "`t = i + 8` dentro del bucle"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The derived induction variable is initialised once and then updated with an addition whenever i changes, replacing a multiplication per iteration by an addition. A shift is a cheaper multiply but still recomputes from i every time.",
+            "es": "La variable de inducción derivada se inicializa una vez y luego se actualiza con una suma cada vez que cambia i, reemplazando una multiplicación por iteración por una suma. Un desplazamiento es una multiplicación más barata, pero igual recalcula desde i cada vez."
+          }
+        }
+      ]
+    },
+    "cmp-backend-runtime": {
+      "minutes": 130,
+      "prerequisites": [
+        "cmp-optimization",
+        "assembly-addressing-modes"
+      ],
+      "whyItMatters": {
+        "en": "The back end is where a compiler meets a real machine and a real runtime, and it is where performance and correctness bugs are hardest to see. Instruction selection decides whether `a[i]` costs one load or four instructions; the register allocator decides whether a hot loop lives in registers or spills to memory on every iteration; the calling convention is the contract that lets your code call C libraries, the operating system and code from other compilers; and the garbage collector and JIT decide how fast Java, JavaScript, C# and Python programs really run. Debugging a crash in mixed C and Rust code, reading a profiler's disassembly, tuning a JVM's GC or understanding why V8 suddenly got slower after a type changed all need these ideas. This module builds simplified but faithful versions of each piece, then closes the course with a capstone that compiles a small language with functions, recursion and loops all the way to a stack virtual machine.",
+        "es": "El back end es donde un compilador se encuentra con una máquina real y un tiempo de ejecución real, y donde los errores de rendimiento y de corrección son más difíciles de ver. La selección de instrucciones decide si `a[i]` cuesta una carga o cuatro instrucciones; el asignador de registros decide si un bucle caliente vive en registros o se derrama a memoria en cada iteración; la convención de llamadas es el contrato que permite que tu código llame a bibliotecas de C, al sistema operativo y a código de otros compiladores; y el recolector de basura y el JIT deciden qué tan rápido corren de verdad los programas en Java, JavaScript, C# y Python. Depurar una caída en código mixto de C y Rust, leer el desensamblado de un perfilador, ajustar el GC de una JVM o entender por qué V8 se volvió más lento después de que cambió un tipo necesitan estas ideas. Este módulo construye versiones simplificadas pero fieles de cada pieza, y cierra el curso con un proyecto final que compila un lenguaje pequeño con funciones, recursión y bucles hasta una máquina virtual de pila."
+      },
+      "objectives": {
+        "en": [
+          "Cover IR trees with instruction tiles using maximal munch and optimal dynamic programming, and explain when greedy selection loses.",
+          "Build an interference graph from liveness, colour it with K registers by simplify and select, and spill when colouring fails.",
+          "Lay out a stack frame that follows a calling convention, saving the return address and callee-saved registers, and diagnose what breaks when a rule is skipped.",
+          "Implement Cheney's copying collector and a generational minor collection with a remembered set maintained by a write barrier.",
+          "Explain tiered execution, type guards and deoptimisation in a JIT, and compile a small language with functions end to end to a stack VM."
+        ],
+        "es": [
+          "Cubrir árboles de la representación intermedia con patrones de instrucciones usando maximal munch y programación dinámica óptima, y explicar cuándo pierde la selección voraz.",
+          "Construir un grafo de interferencia a partir de la vida de las variables, colorearlo con K registros mediante simplificación y selección, y derramar a memoria cuando el coloreo falla.",
+          "Organizar un marco de pila que respete una convención de llamadas, guardando la dirección de retorno y los registros preservados por el llamado, y diagnosticar qué se rompe cuando se omite una regla.",
+          "Implementar el recolector de copia de Cheney y una recolección menor generacional con un conjunto recordado mantenido por una barrera de escritura.",
+          "Explicar la ejecución por niveles, las guardas de tipo y la desoptimización en un JIT, y compilar de punta a punta un lenguaje pequeño con funciones hacia una VM de pila."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Liveness and dataflow analysis (Dataflow Analysis and Optimisation)",
+          "Registers, the stack, call and ret (Assembly: Addressing Modes and Stack Frames)",
+          "Bytecode, stack VMs, reference counting and mark-and-sweep (Code Generation and Optimisation)"
+        ],
+        "es": [
+          "Vida de las variables y análisis de flujo de datos (Análisis de flujo de datos y optimización)",
+          "Registros, la pila, call y ret (Ensamblador: modos de direccionamiento y marcos de pila)",
+          "Bytecode, VM de pila, conteo de referencias y marcado y barrido (Generación de código y optimización)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Instruction selection is tree tiling. Maximal munch picks the biggest tile at each node and is fast; dynamic programming over tile costs finds the cheapest cover, which matters when big tiles hide cheaper combinations.",
+          "Two values interfere if one is defined while the other is live. Colouring the interference graph with K colours assigns K registers; nodes of degree below K can always be coloured, and when none is left a cheap value is chosen to spill.",
+          "A calling convention fixes where arguments and results go, which registers a callee must preserve, how the stack is aligned and who saves the return address. Breaking any rule corrupts the caller, often far from the bug.",
+          "Copying collectors move live objects to a fresh space in breadth-first order, leaving forwarding addresses; their cost is proportional to live data only. Generational collectors exploit that most objects die young, but need a write barrier to remember old-to-young pointers.",
+          "A JIT interprets first, profiles, compiles hot code specialised for the types it saw, protects it with cheap guards and deoptimises when a guard fails."
+        ],
+        "es": [
+          "La selección de instrucciones es un cubrimiento de árboles. Maximal munch elige el patrón más grande en cada nodo y es rápido; la programación dinámica sobre los costos de los patrones encuentra la cobertura más barata, lo que importa cuando los patrones grandes ocultan combinaciones más baratas.",
+          "Dos valores interfieren si uno se define mientras el otro está vivo. Colorear el grafo de interferencia con K colores asigna K registros; los nodos de grado menor que K siempre pueden colorearse, y cuando no queda ninguno se elige un valor barato para derramar.",
+          "Una convención de llamadas fija dónde van los argumentos y resultados, qué registros debe preservar el llamado, cómo se alinea la pila y quién guarda la dirección de retorno. Romper cualquier regla corrompe al llamador, a menudo lejos del error.",
+          "Los recolectores de copia mueven los objetos vivos a un espacio nuevo en orden de anchura, dejando direcciones de reenvío; su costo es proporcional solo a los datos vivos. Los recolectores generacionales aprovechan que la mayoría de los objetos mueren jóvenes, pero necesitan una barrera de escritura que recuerde los punteros de viejos a jóvenes.",
+          "Un JIT primero interpreta, perfila, compila el código caliente especializado para los tipos que vio, lo protege con guardas baratas y desoptimiza cuando una guarda falla."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Spilling a reload temporary. Its live range is already as short as possible, so spilling it again only adds memory traffic and can make the allocator loop forever; give such names an infinite spill cost.",
+          "Forgetting to save `ra` (or the frame pointer) in a non-leaf function. The first nested call overwrites it and the function returns into itself.",
+          "Omitting the write barrier for a single store path in a generational collector: an object reachable only from the old generation is freed during a minor collection and the program later reads garbage.",
+          "Assuming JIT-compiled code is always valid. Specialised code depends on assumptions (types, shapes, no redefinition); without guards and deoptimisation it silently computes wrong results."
+        ],
+        "es": [
+          "Derramar un temporal de recarga. Su rango de vida ya es lo más corto posible, así que derramarlo otra vez solo agrega tráfico a memoria y puede hacer que el asignador entre en un bucle infinito; dale a esos nombres un costo de derrame infinito.",
+          "Olvidar guardar `ra` (o el puntero de marco) en una función que llama a otras. La primera llamada anidada lo sobrescribe y la función retorna a sí misma.",
+          "Omitir la barrera de escritura en un solo camino de almacenamiento de un recolector generacional: un objeto alcanzable solo desde la generación vieja se libera durante una recolección menor y el programa después lee basura.",
+          "Suponer que el código compilado por el JIT siempre es válido. El código especializado depende de supuestos (tipos, formas de objetos, que nada se redefina); sin guardas ni desoptimización calcula resultados incorrectos en silencio."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: add a `sub` tile and an `addi` with a negative immediate for `e - CONST` to the instruction selector, and check both choosers on `(i * 4) - 8`.",
+          "Core: add move coalescing to the register allocator: when a copy `a = b` has no interference between a and b, merge their nodes (Briggs test) and count how many moves disappear.",
+          "Core: give the RISC-V `fact` a second callee-saved register s1 holding a running product and update the prologue, epilogue and frame layout. How large is the frame now?",
+          "Core: add a third generation (or an \"aging\" counter) to the generational collector so objects are promoted only after surviving two minor collections, and show which temporaries no longer reach the old generation.",
+          "Stretch: extend the capstone compiler with arrays (`new(n)`, `a[i]`, `a[i] = v`) backed by a heap, then add a mark-and-sweep or copying collector to the VM that finds roots on the operand stack and in the frames."
+        ],
+        "es": [
+          "Calentamiento: agrega al selector de instrucciones un patrón `sub` y un `addi` con inmediato negativo para `e - CONST`, y prueba los dos selectores con `(i * 4) - 8`.",
+          "Núcleo: agrega la fusión de movimientos al asignador de registros: cuando una copia `a = b` no tiene interferencia entre a y b, une sus nodos (prueba de Briggs) y cuenta cuántos movimientos desaparecen.",
+          "Núcleo: dale al `fact` de RISC-V un segundo registro preservado s1 con un producto acumulado y actualiza el prólogo, el epílogo y la organización del marco. ¿Qué tamaño tiene ahora el marco?",
+          "Núcleo: agrega una tercera generación (o un contador de \"edad\") al recolector generacional para que los objetos se promuevan solo después de sobrevivir dos recolecciones menores, y muestra qué temporales ya no llegan a la generación vieja.",
+          "Desafío: extiende el compilador del proyecto final con arreglos (`new(n)`, `a[i]`, `a[i] = v`) respaldados por un heap, y luego agrega a la VM un recolector de marcado y barrido o de copia que encuentre las raíces en la pila de operandos y en los marcos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does maximal munch produce worse code than dynamic programming for `i * 4 + c` when a multiply-add tile exists?",
+          "When colouring with K = 3 fails, why does the allocator spill a variable instead of simply using a fourth register, and what does spilling change in the code?",
+          "In the RISC-V `fact`, why must `ra` and `s0` be saved on the stack while `t0` need not be?",
+          "Why does a minor collection in a generational collector need a remembered set, and what keeps that set up to date?"
+        ],
+        "es": [
+          "¿Por qué maximal munch produce peor código que la programación dinámica para `i * 4 + c` cuando existe un patrón de multiplicación y suma?",
+          "Cuando falla el coloreo con K = 3, ¿por qué el asignador derrama una variable en lugar de usar simplemente un cuarto registro, y qué cambia el derrame en el código?",
+          "En el `fact` de RISC-V, ¿por qué hay que guardar `ra` y `s0` en la pila y `t0` no?",
+          "¿Por qué una recolección menor en un recolector generacional necesita un conjunto recordado, y qué lo mantiene al día?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Instruction Selection",
+            "es": "Selección de instrucciones"
+          },
+          "definition": {
+            "en": "Instruction selection maps IR operations to target instructions. Viewing the IR as trees and each instruction as a tile (a tree pattern with a cost), code generation becomes covering the tree with tiles. Maximal munch greedily takes the largest tile at each node; dynamic programming computes the cheapest cover bottom-up.",
+            "es": "La selección de instrucciones traduce las operaciones de la representación intermedia a instrucciones de la máquina destino. Si se ve la IR como árboles y cada instrucción como un patrón (un patrón de árbol con un costo), generar código consiste en cubrir el árbol con patrones. Maximal munch toma con avidez el patrón más grande en cada nodo; la programación dinámica calcula la cobertura más barata de abajo hacia arriba."
+          }
+        },
+        {
+          "term": {
+            "en": "Register Allocation by Graph Colouring",
+            "es": "Asignación de registros por coloreo de grafos"
+          },
+          "definition": {
+            "en": "Register allocation maps the unlimited temporaries of the IR to the few physical registers. The interference graph has a node per value and an edge between values live at the same time; a K-colouring is a valid assignment to K registers. Chaitin-Briggs allocation simplifies low-degree nodes, selects colours in reverse, and spills values to memory when it must.",
+            "es": "La asignación de registros reparte los temporales ilimitados de la IR entre los pocos registros físicos. El grafo de interferencia tiene un nodo por valor y una arista entre valores vivos al mismo tiempo; un coloreo con K colores es una asignación válida a K registros. La asignación de Chaitin-Briggs simplifica los nodos de grado bajo, elige colores en orden inverso y derrama valores a memoria cuando no queda otra."
+          }
+        },
+        {
+          "term": {
+            "en": "Calling Conventions and Stack Frames",
+            "es": "Convenciones de llamada y marcos de pila"
+          },
+          "definition": {
+            "en": "A calling convention (part of an ABI) specifies how arguments and return values are passed, which registers are caller-saved and which callee-saved, how the stack pointer is aligned, and how the return address is kept. Each call creates a stack frame holding saved registers, spilled values and locals, built by the prologue and removed by the epilogue.",
+            "es": "Una convención de llamadas (parte de una ABI) especifica cómo se pasan los argumentos y los valores de retorno, qué registros preserva el llamador y cuáles el llamado, cómo se alinea el puntero de pila y cómo se conserva la dirección de retorno. Cada llamada crea un marco de pila con registros guardados, valores derramados y variables locales, que construye el prólogo y quita el epílogo."
+          }
+        },
+        {
+          "term": {
+            "en": "Copying and Generational Collection",
+            "es": "Recolección por copia y generacional"
+          },
+          "definition": {
+            "en": "A copying collector moves every reachable object from from-space to to-space, leaving a forwarding address behind; Cheney's algorithm uses to-space itself as the breadth-first queue, so it needs no extra stack and compacts memory as a side effect. A generational collector allocates in a young generation, collects it often, promotes survivors, and uses a write barrier to track old-to-young pointers.",
+            "es": "Un recolector de copia mueve cada objeto alcanzable del espacio origen al espacio destino, dejando una dirección de reenvío; el algoritmo de Cheney usa el propio espacio destino como cola de la búsqueda en anchura, así que no necesita una pila extra y compacta la memoria como efecto secundario. Un recolector generacional asigna en una generación joven, la recolecta seguido, promueve a los sobrevivientes y usa una barrera de escritura para registrar los punteros de viejo a joven."
+          }
+        },
+        {
+          "term": {
+            "en": "JIT Compilation",
+            "es": "Compilación JIT"
+          },
+          "definition": {
+            "en": "Just-in-time compilation translates code to a faster form while the program runs. Engines start by interpreting, count how often functions and loops run, compile the hot ones using the types and values observed so far, guard those assumptions with cheap checks, and deoptimise back to the interpreter when an assumption breaks.",
+            "es": "La compilación justo a tiempo traduce código a una forma más rápida mientras el programa se ejecuta. Los motores empiezan interpretando, cuentan cuántas veces se ejecutan las funciones y los bucles, compilan los calientes usando los tipos y valores observados hasta entonces, protegen esos supuestos con chequeos baratos y desoptimizan volviendo al intérprete cuando un supuesto se rompe."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Cornell CS 4120: Register allocation lecture notes",
+            "es": "Cornell CS 4120: apuntes de asignación de registros"
+          },
+          "url": "https://www.cs.cornell.edu/courses/cs4120/2022sp/notes/regalloc/"
+        },
+        {
+          "label": {
+            "en": "Cornell CS 6120: Memory Management",
+            "es": "Cornell CS 6120: gestión de memoria"
+          },
+          "url": "https://www.cs.cornell.edu/courses/cs6120/2023fa/lesson/11/"
+        },
+        {
+          "label": {
+            "en": "Cornell CS 6120: Dynamic Compilers (JITs)",
+            "es": "Cornell CS 6120: compiladores dinámicos (JIT)"
+          },
+          "url": "https://www.cs.cornell.edu/courses/cs6120/2023fa/lesson/12/"
+        },
+        {
+          "label": {
+            "en": "V8 blog: Trash talk, the Orinoco garbage collector",
+            "es": "Blog de V8: Trash talk, el recolector de basura Orinoco"
+          },
+          "url": "https://v8.dev/blog/trash-talk"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What does maximal munch do at each node of an IR tree?",
+            "es": "¿Qué hace maximal munch en cada nodo de un árbol de la IR?"
+          },
+          "options": {
+            "en": [
+              "Chooses the cheapest tile after trying all covers",
+              "Chooses the largest tile that matches and recurses into its leaves",
+              "Emits one instruction per tree node",
+              "Chooses tiles at random"
+            ],
+            "es": [
+              "Elige el patrón más barato después de probar todas las coberturas",
+              "Elige el patrón más grande que coincide y sigue recursivamente por sus hojas",
+              "Emite una instrucción por nodo del árbol",
+              "Elige patrones al azar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Munch is top-down and greedy: biggest tile first. It is simple and usually good, but not always optimal; dynamic programming considers every tile at every node and keeps the cheapest total.",
+            "es": "Munch es descendente y voraz: primero el patrón más grande. Es simple y suele dar buen código, pero no siempre óptimo; la programación dinámica considera todos los patrones en cada nodo y se queda con el total más barato."
+          }
+        },
+        {
+          "question": {
+            "en": "When do two temporaries interfere?",
+            "es": "¿Cuándo interfieren dos temporales?"
+          },
+          "options": {
+            "en": [
+              "When they appear in the same instruction",
+              "When one is defined at a point where the other is live",
+              "When they have the same type",
+              "When they are both used in a loop"
+            ],
+            "es": [
+              "Cuando aparecen en la misma instrucción",
+              "Cuando uno se define en un punto donde el otro está vivo",
+              "Cuando tienen el mismo tipo",
+              "Cuando ambos se usan en un bucle"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If b is still needed when a is written, putting both in one register would destroy b. In `e = a + b` the operands may share a register with e if they die there, which is why the edges come from liveness.",
+            "es": "Si b todavía se necesita cuando se escribe a, ponerlos en un mismo registro destruiría b. En `e = a + b` los operandos pueden compartir registro con e si mueren ahí; por eso las aristas salen de la vida de las variables."
+          }
+        },
+        {
+          "question": {
+            "en": "During simplify, why can a node with fewer than K neighbours be removed safely?",
+            "es": "Durante la simplificación, ¿por qué se puede quitar sin riesgo un nodo con menos de K vecinos?"
+          },
+          "options": {
+            "en": [
+              "Because it will be spilled anyway",
+              "Because whatever colours its neighbours get, at least one of the K colours remains free for it",
+              "Because it has no uses",
+              "Because low-degree nodes never interfere"
+            ],
+            "es": [
+              "Porque igual se va a derramar",
+              "Porque sean cuales sean los colores de sus vecinos, al menos uno de los K colores queda libre para él",
+              "Porque no tiene usos",
+              "Porque los nodos de grado bajo nunca interfieren"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With at most K - 1 neighbours, at most K - 1 colours are taken. Removing it and colouring the rest first is therefore always safe, which is the heart of Chaitin's algorithm.",
+            "es": "Con a lo sumo K - 1 vecinos, a lo sumo K - 1 colores están ocupados. Por eso quitarlo y colorear primero el resto siempre es seguro, y esa es la idea central del algoritmo de Chaitin."
+          }
+        },
+        {
+          "question": {
+            "en": "In the RISC-V calling convention, which registers must a function restore before returning if it modified them?",
+            "es": "En la convención de llamadas de RISC-V, ¿qué registros debe restaurar una función antes de retornar si los modificó?"
+          },
+          "options": {
+            "en": [
+              "t0-t6 (temporaries)",
+              "a0-a7 (arguments)",
+              "s0-s11 (saved registers) and sp",
+              "All registers"
+            ],
+            "es": [
+              "t0-t6 (temporales)",
+              "a0-a7 (argumentos)",
+              "s0-s11 (registros guardados) y sp",
+              "Todos los registros"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The s registers are callee-saved: callers rely on them surviving calls. Temporaries and argument registers are caller-saved, so a caller that needs them after a call must save them itself.",
+            "es": "Los registros s son preservados por el llamado: los llamadores confían en que sobrevivan a las llamadas. Los temporales y los registros de argumentos los preserva el llamador, así que si los necesita después de una llamada debe guardarlos él mismo."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do many ABIs require the stack pointer to be a multiple of 16 at a call?",
+            "es": "¿Por qué muchas ABI exigen que el puntero de pila sea múltiplo de 16 en una llamada?"
+          },
+          "options": {
+            "en": [
+              "To save memory",
+              "So that callees can use aligned 16-byte loads and stores (for example vector registers) on stack data",
+              "Because return addresses are 16 bytes long",
+              "To detect stack overflow"
+            ],
+            "es": [
+              "Para ahorrar memoria",
+              "Para que los llamados puedan usar cargas y almacenamientos alineados de 16 bytes (por ejemplo con registros vectoriales) sobre datos de la pila",
+              "Porque las direcciones de retorno miden 16 bytes",
+              "Para detectar desbordamientos de pila"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Every function can then assume alignment without checking. That is why the fact frame is 16 bytes even though it stores only 8: the rest is padding.",
+            "es": "Así cada función puede suponer la alineación sin verificarla. Por eso el marco de fact mide 16 bytes aunque solo guarda 8: el resto es relleno."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the cost of a copying (Cheney) collection proportional to?",
+            "es": "¿A qué es proporcional el costo de una recolección por copia (Cheney)?"
+          },
+          "options": {
+            "en": [
+              "The size of the whole heap",
+              "The amount of live (reachable) data",
+              "The number of garbage objects",
+              "The number of pointer writes since the last collection"
+            ],
+            "es": [
+              "El tamaño de todo el heap",
+              "La cantidad de datos vivos (alcanzables)",
+              "La cantidad de objetos basura",
+              "La cantidad de escrituras de punteros desde la última recolección"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Garbage is never touched: the collector only copies what it can reach from the roots. That is why copying works so well for a young generation where most objects are already dead.",
+            "es": "La basura nunca se toca: el recolector solo copia lo que puede alcanzar desde las raíces. Por eso la copia funciona tan bien para una generación joven, donde la mayoría de los objetos ya están muertos."
+          }
+        },
+        {
+          "question": {
+            "en": "Which pointer store must a generational write barrier record?",
+            "es": "¿Qué almacenamiento de puntero debe registrar una barrera de escritura generacional?"
+          },
+          "options": {
+            "en": [
+              "Young object pointing to an old object",
+              "Old object pointing to a young object",
+              "Any store into a local variable",
+              "Young object pointing to another young object"
+            ],
+            "es": [
+              "Un objeto joven que apunta a uno viejo",
+              "Un objeto viejo que apunta a uno joven",
+              "Cualquier almacenamiento en una variable local",
+              "Un objeto joven que apunta a otro joven"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Minor collections already trace all young objects and treat old ones as alive, so only pointers from the untraced old generation into the young one can be missed.",
+            "es": "Las recolecciones menores ya recorren todos los objetos jóvenes y consideran vivos a los viejos, así que solo pueden perderse los punteros desde la generación vieja, que no se recorre, hacia la joven."
+          }
+        },
+        {
+          "question": {
+            "en": "A JIT compiled `add(a, b)` assuming both arguments are small integers. What happens when it is called with a string?",
+            "es": "Un JIT compiló `add(a, b)` suponiendo que ambos argumentos son enteros pequeños. ¿Qué pasa cuando se la llama con una cadena?"
+          },
+          "options": {
+            "en": [
+              "The program crashes",
+              "The integer code runs anyway and returns garbage",
+              "A type guard fails and execution deoptimises to the interpreter or more generic code",
+              "The JIT refuses to run the function ever again"
+            ],
+            "es": [
+              "El programa se cae",
+              "El código para enteros se ejecuta igual y devuelve basura",
+              "Una guarda de tipo falla y la ejecución se desoptimiza hacia el intérprete o a código más genérico",
+              "El JIT se niega a volver a ejecutar la función"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Specialised code is only valid under its assumptions, so the JIT checks them cheaply at entry (or wherever they could change). On failure it reconstructs the interpreter's state and continues there, and may later recompile with the new types.",
+            "es": "El código especializado solo es válido bajo sus supuestos, así que el JIT los verifica de forma barata a la entrada (o donde podrían cambiar). Si fallan, reconstruye el estado del intérprete y continúa ahí, y más tarde puede recompilar con los tipos nuevos."
           }
         }
       ]

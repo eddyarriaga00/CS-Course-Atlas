@@ -289,6 +289,10 @@
   "cmp-parsing",
   "cmp-semantics",
   "cmp-codegen",
+  "cmp-parser-generators",
+  "cmp-ir-ssa",
+  "cmp-optimization",
+  "cmp-backend-runtime",
   "ds-foundations",
   "ds-replication",
   "ds-consensus",
@@ -613,6 +617,10 @@
   "cmp-parsing": "compilers",
   "cmp-semantics": "compilers",
   "cmp-codegen": "compilers",
+  "cmp-parser-generators": "compilers",
+  "cmp-ir-ssa": "compilers",
+  "cmp-optimization": "compilers",
+  "cmp-backend-runtime": "compilers",
   "ds-foundations": "distributed-systems",
   "ds-replication": "distributed-systems",
   "ds-consensus": "distributed-systems",
@@ -4636,6 +4644,74 @@
    "es": {
     "title": "Generación de código y optimización",
     "description": "Compila en lugar de interpretar: código de tres direcciones como representación intermedia, un bytecode basado en pila con su máquina virtual, plegado de constantes y eliminación de código muerto, asignación de registros y salida al estilo RISC-V para máquinas reales, y recolección de basura con conteo de referencias y marcado y barrido."
+   }
+  },
+  {
+   "id": "cmp-parser-generators",
+   "title": "Parser Generators: LL(1) and LR Parsing",
+   "description": "Learn what yacc, Bison, ANTLR and their relatives do for you by building their algorithms yourself: FIRST and FOLLOW sets by fixed-point iteration, LL(1) parse tables and a table-driven predictive parser, LR(0) items with closure and goto, SLR(1), canonical LR(1) and LALR(1) tables, and how real generators resolve shift/reduce conflicts with precedence declarations and recover from syntax errors with an error token.",
+   "difficulty": "advanced",
+   "topics": [
+    "FIRST and FOLLOW Sets",
+    "LL(1) Parse Tables",
+    "LR(0) and SLR Parsing",
+    "LR(1) and LALR(1)",
+    "Conflicts, Precedence and Error Recovery"
+   ],
+   "es": {
+    "title": "Generadores de analizadores: LL(1) y LR",
+    "description": "Aprende lo que hacen por ti yacc, Bison, ANTLR y sus parientes construyendo tú mismo sus algoritmos: conjuntos FIRST y FOLLOW por iteración de punto fijo, tablas LL(1) y un analizador predictivo guiado por tabla, ítems LR(0) con clausura y goto, tablas SLR(1), LR(1) canónicas y LALR(1), y cómo los generadores reales resuelven los conflictos de desplazamiento/reducción con declaraciones de precedencia y se recuperan de los errores de sintaxis con un token de error."
+   }
+  },
+  {
+   "id": "cmp-ir-ssa",
+   "title": "Intermediate Representations and SSA",
+   "description": "Build the middle of a modern compiler: lower ASTs to three-address code with short-circuit jumps, split it into basic blocks and a control-flow graph, compute dominators and the dominator tree with two algorithms, find loops from back edges, place phi functions on iterated dominance frontiers (minimal and pruned SSA), rename variables into static single assignment form, and translate out of SSA without falling into the swap problem.",
+   "difficulty": "advanced",
+   "topics": [
+    "Three-Address Code and Lowering",
+    "Basic Blocks and Control-Flow Graphs",
+    "Dominators and Dominator Trees",
+    "Dominance Frontiers and Phi Placement",
+    "SSA Renaming and Leaving SSA"
+   ],
+   "es": {
+    "title": "Representaciones intermedias y SSA",
+    "description": "Construye la parte central de un compilador moderno: baja los AST a código de tres direcciones con saltos de cortocircuito, divídelo en bloques básicos y un grafo de flujo de control, calcula dominadores y el árbol de dominadores con dos algoritmos, encuentra bucles a partir de aristas de retroceso, coloca funciones phi en las fronteras de dominancia iteradas (SSA mínima y podada), renombra las variables a la forma de asignación única estática y sal de SSA sin caer en el problema del intercambio."
+   }
+  },
+  {
+   "id": "cmp-optimization",
+   "title": "Dataflow Analysis and Optimisation",
+   "description": "Learn the framework behind almost every compiler optimisation: a worklist solver parameterised by direction, meet operator and transfer functions, applied to liveness, reaching definitions and available expressions. Then use the facts to optimise: dead-code elimination, sparse conditional constant propagation on SSA, local value numbering for common subexpressions, loop-invariant code motion and strength reduction, all checked by running the code before and after.",
+   "difficulty": "advanced",
+   "topics": [
+    "The Dataflow Framework",
+    "Liveness Analysis",
+    "Reaching Definitions and Available Expressions",
+    "Constant Propagation and Dead Code Elimination",
+    "Common Subexpressions and Loop Optimisations"
+   ],
+   "es": {
+    "title": "Análisis de flujo de datos y optimización",
+    "description": "Aprende el marco que está detrás de casi toda optimización de un compilador: un resolvedor de lista de trabajo parametrizado por dirección, operador de encuentro y funciones de transferencia, aplicado a la vida de las variables, las definiciones que alcanzan y las expresiones disponibles. Después usa esos hechos para optimizar: eliminación de código muerto, propagación condicional dispersa de constantes sobre SSA, numeración de valores local para subexpresiones comunes, extracción de código invariante de los bucles y reducción de fuerza, todo verificado ejecutando el código antes y después."
+   }
+  },
+  {
+   "id": "cmp-backend-runtime",
+   "title": "Back End and Runtime Systems",
+   "description": "Finish the journey from source to machine: select instructions by tiling IR trees (greedy maximal munch versus optimal dynamic programming), allocate registers by graph colouring with spilling, lay out stack frames under a RISC-V calling convention, collect garbage with Cheney's copying collector and a generational collector with a write barrier, see how a JIT tiers up and deoptimises, and compile a small language with functions end to end to a stack virtual machine.",
+   "difficulty": "advanced",
+   "topics": [
+    "Instruction Selection",
+    "Register Allocation by Graph Colouring",
+    "Calling Conventions and Stack Frames",
+    "Copying and Generational Collection",
+    "JIT Compilation"
+   ],
+   "es": {
+    "title": "Back end y sistemas de tiempo de ejecución",
+    "description": "Termina el recorrido desde el código fuente hasta la máquina: selecciona instrucciones cubriendo árboles de la representación intermedia (maximal munch voraz frente a programación dinámica óptima), asigna registros por coloreo de grafos con derrame a memoria, organiza marcos de pila bajo una convención de llamadas RISC-V, recolecta basura con el recolector de copia de Cheney y uno generacional con barrera de escritura, mira cómo un JIT sube de nivel y desoptimiza, y compila de punta a punta un lenguaje pequeño con funciones hacia una máquina virtual de pila."
    }
   },
   {

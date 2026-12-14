@@ -38779,6 +38779,84 @@
      "\"ERROR\""
     ]
    ]
+  },
+  {
+   "id": "cmp-keyword-or-ident",
+   "title": {
+    "en": "Keywords versus identifiers",
+    "es": "Palabras clave frente a identificadores"
+   },
+   "prompt": {
+    "en": "Write `classify(src)` that splits `src` into words made of letters, digits and `_` (starting with a letter or `_`), skipping everything else, and returns a list of `(kind, text)` where kind is `\"KW\"` if the whole word is one of `if`, `else`, `while`, `return`, and `\"IDENT\"` otherwise. `iffy` and `_if` are identifiers.",
+    "es": "Escribe `classify(src)` que divida `src` en palabras formadas por letras, dígitos y `_` (que empiezan con una letra o `_`), saltando todo lo demás, y devuelva una lista de `(kind, text)` donde kind es `\"KW\"` si la palabra completa es una de `if`, `else`, `while`, `return`, y `\"IDENT\"` en otro caso. `iffy` y `_if` son identificadores."
+   },
+   "starter": "KEYWORDS = {\"if\", \"else\", \"while\", \"return\"}\n\n\ndef classify(src):\n    out = []\n    for word in src.split():\n        if any(word.startswith(k) for k in KEYWORDS):\n            out.append((\"KW\", word))\n        else:\n            out.append((\"IDENT\", word))\n    return out\n",
+   "solution": "import re\n\nKEYWORDS = {\"if\", \"else\", \"while\", \"return\"}\n\n\ndef classify(src):\n    out = []\n    for word in re.findall(r\"[A-Za-z_]\\w*\", src):\n        out.append((\"KW\" if word in KEYWORDS else \"IDENT\", word))\n    return out\n",
+   "hint": {
+    "en": "Scan the longest possible identifier first (maximal munch), then look the complete word up in the keyword set. A prefix match such as `startswith` is the classic bug.",
+    "es": "Lee primero el identificador más largo posible (maximal munch) y después busca la palabra completa en el conjunto de palabras clave. Comparar prefijos, como con `startswith`, es el error clásico."
+   },
+   "tests": [
+    [
+     "classify('if iffy')",
+     "[('KW', 'if'), ('IDENT', 'iffy')]"
+    ],
+    [
+     "classify('while(x){return x;}')",
+     "[('KW', 'while'), ('IDENT', 'x'), ('KW', 'return'), ('IDENT', 'x')]"
+    ],
+    [
+     "classify('_if else2 else')",
+     "[('IDENT', '_if'), ('IDENT', 'else2'), ('KW', 'else')]"
+    ],
+    [
+     "classify('returned = 3 + elsewhere')",
+     "[('IDENT', 'returned'), ('IDENT', 'elsewhere')]"
+    ],
+    [
+     "classify('')",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-nested-comments",
+   "title": {
+    "en": "Strip nested comments",
+    "es": "Quitar comentarios anidados"
+   },
+   "prompt": {
+    "en": "Write `strip_comments(src)` that removes block comments `/* ... */`, which may nest: `/* a /* b */ c */` is one comment. Return the remaining text, or the string `\"unterminated comment\"` if a comment is still open at the end. A `*/` outside any comment is ordinary text.",
+    "es": "Escribe `strip_comments(src)` que quite los comentarios de bloque `/* ... */`, que pueden anidarse: `/* a /* b */ c */` es un solo comentario. Devuelve el texto restante, o la cadena `\"unterminated comment\"` si al final queda un comentario abierto. Un `*/` fuera de todo comentario es texto común."
+   },
+   "starter": "import re\n\n\ndef strip_comments(src):\n    return re.sub(r\"/\\*.*?\\*/\", \"\", src)\n",
+   "solution": "def strip_comments(src):\n    out, depth, i = [], 0, 0\n    while i < len(src):\n        two = src[i:i + 2]\n        if two == \"/*\":\n            depth += 1\n            i += 2\n        elif two == \"*/\" and depth > 0:\n            depth -= 1\n            i += 2\n        else:\n            if depth == 0:\n                out.append(src[i])\n            i += 1\n    return \"unterminated comment\" if depth else \"\".join(out)\n",
+   "hint": {
+    "en": "Walk the text with an index and a depth counter. Check two-character sequences first, and only copy characters while the depth is 0.",
+    "es": "Recorre el texto con un índice y un contador de profundidad. Revisa primero las secuencias de dos caracteres, y copia caracteres solo mientras la profundidad sea 0."
+   },
+   "tests": [
+    [
+     "strip_comments('a /* x */ b')",
+     "'a  b'"
+    ],
+    [
+     "strip_comments('a/* 1 /* 2 */ 3 */b')",
+     "'ab'"
+    ],
+    [
+     "strip_comments('x = 1; /* open /* deeper */')",
+     "'unterminated comment'"
+    ],
+    [
+     "strip_comments('no comments */ here')",
+     "'no comments */ here'"
+    ],
+    [
+     "strip_comments('/**/c/*/**/*/')",
+     "'c'"
+    ]
+   ]
   }
  ],
  "cmp-parsing": [
@@ -38935,6 +39013,80 @@
     [
      "first_error([\"(\", \"(\", \")\", \")\", \")\"])",
      "4"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-shunting-yard",
+   "title": {
+    "en": "Shunting-yard to postfix",
+    "es": "Shunting-yard a notación posfija"
+   },
+   "prompt": {
+    "en": "Write `to_postfix(tokens)` using Dijkstra's shunting-yard algorithm. Tokens are ints, `\"(\"`, `\")\"` and the operators `+ - * / ^`. `*` and `/` bind tighter than `+` and `-`; `^` binds tightest and is right-associative; the others are left-associative. Return the postfix (RPN) list. Example: `[1, \"+\", 2, \"*\", 3]` gives `[1, 2, 3, \"*\", \"+\"]`.",
+    "es": "Escribe `to_postfix(tokens)` usando el algoritmo shunting-yard de Dijkstra. Los tokens son enteros, `\"(\"`, `\")\"` y los operadores `+ - * / ^`. `*` y `/` agrupan con más fuerza que `+` y `-`; `^` agrupa con la mayor fuerza y es asociativo por la derecha; los demás son asociativos por la izquierda. Devuelve la lista posfija (RPN). Ejemplo: `[1, \"+\", 2, \"*\", 3]` da `[1, 2, 3, \"*\", \"+\"]`."
+   },
+   "starter": "PREC = {\"+\": 1, \"-\": 1, \"*\": 2, \"/\": 2, \"^\": 3}\n\n\ndef to_postfix(tokens):\n    out, ops = [], []\n    for t in tokens:\n        if isinstance(t, int):\n            out.append(t)\n        elif t in PREC:\n            ops.append(t)\n    return out + ops[::-1]\n",
+   "solution": "PREC = {\"+\": 1, \"-\": 1, \"*\": 2, \"/\": 2, \"^\": 3}\n\n\ndef to_postfix(tokens):\n    out, ops = [], []\n    for t in tokens:\n        if isinstance(t, int):\n            out.append(t)\n        elif t == \"(\":\n            ops.append(t)\n        elif t == \")\":\n            while ops[-1] != \"(\":\n                out.append(ops.pop())\n            ops.pop()\n        else:\n            while ops and ops[-1] != \"(\" and (PREC[ops[-1]] > PREC[t] or (PREC[ops[-1]] == PREC[t] and t != \"^\")):\n                out.append(ops.pop())\n            ops.append(t)\n    while ops:\n        out.append(ops.pop())\n    return out\n",
+   "hint": {
+    "en": "Before pushing an operator, pop the stacked operators that bind tighter, or equally tight when the new one is left-associative. `(` stops the popping; `)` pops back to its `(` and discards both.",
+    "es": "Antes de apilar un operador, saca los operadores apilados que agrupan con más fuerza, o con la misma fuerza si el nuevo es asociativo por la izquierda. `(` detiene la extracción; `)` saca hasta su `(` y descarta ambos."
+   },
+   "tests": [
+    [
+     "to_postfix([1, '+', 2, '*', 3])",
+     "[1, 2, 3, '*', '+']"
+    ],
+    [
+     "to_postfix([8, '-', 3, '-', 2])",
+     "[8, 3, '-', 2, '-']"
+    ],
+    [
+     "to_postfix([2, '^', 3, '^', 2])",
+     "[2, 3, 2, '^', '^']"
+    ],
+    [
+     "to_postfix(['(', 1, '+', 2, ')', '*', 3])",
+     "[1, 2, '+', 3, '*']"
+    ],
+    [
+     "to_postfix([4, '/', '(', 1, '-', 3, ')', '^', 2])",
+     "[4, 1, 3, '-', 2, '^', '/']"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-left-recursion",
+   "title": {
+    "en": "Remove immediate left recursion",
+    "es": "Eliminar la recursión por la izquierda inmediata"
+   },
+   "prompt": {
+    "en": "Write `remove_left_recursion(head, bodies)` where `bodies` is a list of right-hand sides (lists of symbols) for `head`. Split them into left-recursive ones `head α` and the rest `β`. If there are none of the first kind, return `[(head, b) for b in bodies]`. Otherwise return `[(head, β + [head + \"'\"]) for each β]` followed by `[(head + \"'\", α + [head + \"'\"]) for each α]` and finally `(head + \"'\", [])`, keeping the original order within each group.",
+    "es": "Escribe `remove_left_recursion(head, bodies)` donde `bodies` es una lista de lados derechos (listas de símbolos) para `head`. Sepáralos en los recursivos por la izquierda `head α` y el resto `β`. Si no hay del primer tipo, devuelve `[(head, b) for b in bodies]`. Si no, devuelve `[(head, β + [head + \"'\"]) para cada β]`, seguido de `[(head + \"'\", α + [head + \"'\"]) para cada α]` y por último `(head + \"'\", [])`, conservando el orden original dentro de cada grupo."
+   },
+   "starter": "def remove_left_recursion(head, bodies):\n    return [(head, b[1:] if b and b[0] == head else b) for b in bodies]\n",
+   "solution": "def remove_left_recursion(head, bodies):\n    alphas = [b[1:] for b in bodies if b and b[0] == head]\n    betas = [b for b in bodies if not (b and b[0] == head)]\n    if not alphas:\n        return [(head, b) for b in bodies]\n    new = head + \"'\"\n    return ([(head, b + [new]) for b in betas]\n            + [(new, a + [new]) for a in alphas]\n            + [(new, [])])\n",
+   "hint": {
+    "en": "`E -> E + T | T` becomes `E -> T E'`, `E' -> + T E' | ε`: every non-recursive body starts the derivation and the new nonterminal repeats the recursive tails any number of times.",
+    "es": "`E -> E + T | T` se convierte en `E -> T E'`, `E' -> + T E' | ε`: cada cuerpo no recursivo inicia la derivación y el nuevo no terminal repite las colas recursivas cualquier cantidad de veces."
+   },
+   "tests": [
+    [
+     "remove_left_recursion('E', [['E', '+', 'T'], ['T']])",
+     "[('E', ['T', \"E'\"]), (\"E'\", ['+', 'T', \"E'\"]), (\"E'\", [])]"
+    ],
+    [
+     "remove_left_recursion('E', [['E', '+', 'T'], ['E', '-', 'T'], ['T']])",
+     "[('E', ['T', \"E'\"]), (\"E'\", ['+', 'T', \"E'\"]), (\"E'\", ['-', 'T', \"E'\"]), (\"E'\", [])]"
+    ],
+    [
+     "remove_left_recursion('F', [['(', 'E', ')'], ['id']])",
+     "[('F', ['(', 'E', ')']), ('F', ['id'])]"
+    ],
+    [
+     "remove_left_recursion('L', [['L', ',', 'x'], ['x'], ['y']])",
+     "[('L', ['x', \"L'\"]), ('L', ['y', \"L'\"]), (\"L'\", [',', 'x', \"L'\"]), (\"L'\", [])]"
     ]
    ]
   }
@@ -39095,6 +39247,84 @@
      "(-2, 0)"
     ]
    ]
+  },
+  {
+   "id": "cmp-scope-distance",
+   "title": {
+    "en": "Resolve scope distances",
+    "es": "Resolver distancias de ámbito"
+   },
+   "prompt": {
+    "en": "A program is a list of events: `(\"begin\",)` opens a scope, `(\"end\",)` closes it, `(\"declare\", name)` declares in the current scope and `(\"use\", name)` reads a variable. The outermost (global) scope is open from the start. Write `resolve(events)` returning, for each use in order, the number of scopes between the use and its declaration (0 = current scope), or `\"undefined\"` if no open scope declares it.",
+    "es": "Un programa es una lista de eventos: `(\"begin\",)` abre un ámbito, `(\"end\",)` lo cierra, `(\"declare\", name)` declara en el ámbito actual y `(\"use\", name)` lee una variable. El ámbito más externo (global) está abierto desde el inicio. Escribe `resolve(events)` que devuelva, para cada uso en orden, la cantidad de ámbitos entre el uso y su declaración (0 = ámbito actual), o `\"undefined\"` si ningún ámbito abierto la declara."
+   },
+   "starter": "def resolve(events):\n    declared, out = set(), []\n    for ev in events:\n        if ev[0] == \"declare\":\n            declared.add(ev[1])\n        elif ev[0] == \"use\":\n            out.append(0 if ev[1] in declared else \"undefined\")\n    return out\n",
+   "solution": "def resolve(events):\n    scopes, out = [set()], []\n    for ev in events:\n        if ev[0] == \"begin\":\n            scopes.append(set())\n        elif ev[0] == \"end\":\n            scopes.pop()\n        elif ev[0] == \"declare\":\n            scopes[-1].add(ev[1])\n        else:\n            for depth, scope in enumerate(reversed(scopes)):\n                if ev[1] in scope:\n                    out.append(depth)\n                    break\n            else:\n                out.append(\"undefined\")\n    return out\n",
+   "hint": {
+    "en": "Keep a stack of sets, one per open scope. For a use, search from the innermost scope outward and count how many you skipped. Closing a scope must forget its declarations.",
+    "es": "Mantén una pila de conjuntos, uno por ámbito abierto. Para un uso, busca desde el ámbito más interno hacia afuera y cuenta cuántos saltaste. Cerrar un ámbito debe olvidar sus declaraciones."
+   },
+   "tests": [
+    [
+     "resolve([('declare', 'x'), ('use', 'x')])",
+     "[0]"
+    ],
+    [
+     "resolve([('declare', 'x'), ('begin',), ('begin',), ('use', 'x')])",
+     "[2]"
+    ],
+    [
+     "resolve([('declare', 'x'), ('begin',), ('declare', 'x'), ('use', 'x'), ('end',), ('use', 'x')])",
+     "[0, 0]"
+    ],
+    [
+     "resolve([('begin',), ('declare', 'y'), ('end',), ('use', 'y')])",
+     "['undefined']"
+    ],
+    [
+     "resolve([('declare', 'a'), ('begin',), ('declare', 'b'), ('begin',), ('use', 'a'), ('use', 'b'), ('use', 'c')])",
+     "[2, 1, 'undefined']"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-unused-locals",
+   "title": {
+    "en": "Report unused locals",
+    "es": "Informar variables locales sin usar"
+   },
+   "prompt": {
+    "en": "Using the same events as the previous challenge (`begin`, `end`, `declare`, `use`), write `unused(events)` returning the list of local names declared inside a `begin`/`end` block and never used before that block ends, in the order their scopes close (within one scope, in declaration order). Globals are never reported. A use counts for the innermost visible declaration only.",
+    "es": "Con los mismos eventos del desafío anterior (`begin`, `end`, `declare`, `use`), escribe `unused(events)` que devuelva la lista de nombres locales declarados dentro de un bloque `begin`/`end` y nunca usados antes de que ese bloque termine, en el orden en que se cierran sus ámbitos (dentro de un ámbito, en orden de declaración). Las globales nunca se informan. Un uso cuenta solo para la declaración visible más interna."
+   },
+   "starter": "def unused(events):\n    declared, used = [], set()\n    for ev in events:\n        if ev[0] == \"declare\":\n            declared.append(ev[1])\n        elif ev[0] == \"use\":\n            used.add(ev[1])\n    return [d for d in declared if d not in used]\n",
+   "solution": "def unused(events):\n    scopes, out = [{}], []\n    for ev in events:\n        if ev[0] == \"begin\":\n            scopes.append({})\n        elif ev[0] == \"end\":\n            out += [name for name, seen in scopes.pop().items() if not seen]\n        elif ev[0] == \"declare\":\n            scopes[-1][ev[1]] = False\n        else:\n            for scope in reversed(scopes):\n                if ev[1] in scope:\n                    scope[ev[1]] = True\n                    break\n    return out\n",
+   "hint": {
+    "en": "Give each scope a dict from name to \"used yet?\". A use marks only the innermost scope that declares the name. When a scope ends, report its unmarked names; never report the global scope.",
+    "es": "Dale a cada ámbito un diccionario de nombre a \"¿ya se usó?\". Un uso marca solo el ámbito más interno que declara el nombre. Cuando un ámbito termina, informa sus nombres sin marcar; nunca informes el ámbito global."
+   },
+   "tests": [
+    [
+     "unused([('begin',), ('declare', 'a'), ('declare', 'b'), ('use', 'a'), ('end',)])",
+     "['b']"
+    ],
+    [
+     "unused([('declare', 'g'), ('begin',), ('declare', 't'), ('end',)])",
+     "['t']"
+    ],
+    [
+     "unused([('begin',), ('declare', 'x'), ('begin',), ('declare', 'x'), ('use', 'x'), ('end',), ('end',)])",
+     "['x']"
+    ],
+    [
+     "unused([('begin',), ('declare', 'x'), ('begin',), ('use', 'x'), ('declare', 'y'), ('end',), ('end',)])",
+     "['y']"
+    ],
+    [
+     "unused([('declare', 'only_global')])",
+     "[]"
+    ]
+   ]
   }
  ],
  "cmp-codegen": [
@@ -39243,6 +39473,1032 @@
     [
      "garbage([\"a\", \"d\"], {\"a\": [], \"b\": [\"a\"], \"c\": [], \"d\": [\"c\"]})",
      "[\"b\"]"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-peephole",
+   "title": {
+    "en": "A peephole pass",
+    "es": "Una pasada de mirilla"
+   },
+   "prompt": {
+    "en": "Bytecode is a list of tuples such as `(\"PUSH\", 3)`, `(\"LOAD\", \"x\")`, `(\"ADD\",)`, `(\"MUL\",)`, `(\"POP\",)`. Write `peephole(code)` that repeatedly applies these rewrites until none applies, and returns the result: `PUSH k, POP` -> nothing; `LOAD v, POP` -> nothing; `PUSH 0, ADD` -> nothing; `PUSH 1, MUL` -> nothing.",
+    "es": "El bytecode es una lista de tuplas como `(\"PUSH\", 3)`, `(\"LOAD\", \"x\")`, `(\"ADD\",)`, `(\"MUL\",)`, `(\"POP\",)`. Escribe `peephole(code)` que aplique repetidamente estas reescrituras hasta que ninguna aplique, y devuelva el resultado: `PUSH k, POP` -> nada; `LOAD v, POP` -> nada; `PUSH 0, ADD` -> nada; `PUSH 1, MUL` -> nada."
+   },
+   "starter": "def peephole(code):\n    out = []\n    for ins in code:\n        if ins == (\"POP\",) and out and out[-1][0] == \"PUSH\":\n            out.pop()\n        else:\n            out.append(ins)\n    return out\n",
+   "solution": "def peephole(code):\n    out = []\n    for ins in code:\n        prev = out[-1] if out else None\n        if prev and ((ins == (\"POP\",) and prev[0] in (\"PUSH\", \"LOAD\"))\n                     or (ins == (\"ADD\",) and prev == (\"PUSH\", 0))\n                     or (ins == (\"MUL\",) and prev == (\"PUSH\", 1))):\n            out.pop()\n        else:\n            out.append(ins)\n    return out\n",
+   "hint": {
+    "en": "Build the output like a stack: when the incoming instruction cancels the last one kept, pop it instead of appending. That also handles chains, because the newly exposed instruction can cancel with the next one.",
+    "es": "Construye la salida como una pila: cuando la instrucción que llega cancela la última conservada, sácala en lugar de agregar. Eso también resuelve las cadenas, porque la instrucción que queda expuesta puede cancelarse con la siguiente."
+   },
+   "tests": [
+    [
+     "peephole([('PUSH', 3), ('POP',)])",
+     "[]"
+    ],
+    [
+     "peephole([('LOAD', 'x'), ('PUSH', 0), ('ADD',), ('PUSH', 1), ('MUL',)])",
+     "[('LOAD', 'x')]"
+    ],
+    [
+     "peephole([('LOAD', 'x'), ('LOAD', 'y'), ('POP',), ('POP',)])",
+     "[]"
+    ],
+    [
+     "peephole([('LOAD', 'x'), ('PUSH', 2), ('MUL',)])",
+     "[('LOAD', 'x'), ('PUSH', 2), ('MUL',)]"
+    ],
+    [
+     "peephole([('LOAD', 'a'), ('PUSH', 1), ('PUSH', 0), ('ADD',), ('MUL',), ('POP',)])",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-max-stack",
+   "title": {
+    "en": "Compute max_stack",
+    "es": "Calcular max_stack"
+   },
+   "prompt": {
+    "en": "Write `max_stack(code)` for straight-line stack bytecode: `PUSH` and `LOAD` push one value; `ADD`, `SUB`, `MUL` pop two and push one; `STORE`, `PRINT` and `POP` pop one; `DUP` pushes a copy of the top. Return the largest stack depth reached, or `\"underflow\"` if an instruction needs more values than the stack holds.",
+    "es": "Escribe `max_stack(code)` para bytecode de pila en línea recta: `PUSH` y `LOAD` apilan un valor; `ADD`, `SUB` y `MUL` sacan dos y apilan uno; `STORE`, `PRINT` y `POP` sacan uno; `DUP` apila una copia del tope. Devuelve la mayor profundidad de pila alcanzada, o `\"underflow\"` si una instrucción necesita más valores de los que tiene la pila."
+   },
+   "starter": "def max_stack(code):\n    return sum(1 for ins in code if ins[0] in (\"PUSH\", \"LOAD\"))\n",
+   "solution": "def max_stack(code):\n    effect = {\"PUSH\": (0, 1), \"LOAD\": (0, 1), \"ADD\": (2, 1), \"SUB\": (2, 1), \"MUL\": (2, 1),\n              \"STORE\": (1, 0), \"PRINT\": (1, 0), \"POP\": (1, 0), \"DUP\": (1, 2)}\n    depth = best = 0\n    for ins in code:\n        need, give = effect[ins[0]]\n        if depth < need:\n            return \"underflow\"\n        depth += give - need\n        best = max(best, depth)\n    return best\n",
+   "hint": {
+    "en": "Give each opcode a (pops, pushes) pair, check that enough values are present before applying it, and track the maximum depth after every instruction.",
+    "es": "Dale a cada código de operación un par (saca, apila), verifica que haya suficientes valores antes de aplicarlo y lleva el registro de la profundidad máxima después de cada instrucción."
+   },
+   "tests": [
+    [
+     "max_stack([('PUSH', 2), ('PUSH', 3), ('PUSH', 4), ('MUL',), ('ADD',)])",
+     "3"
+    ],
+    [
+     "max_stack([('PUSH', 2), ('PUSH', 3), ('MUL',), ('PUSH', 4), ('ADD',), ('PRINT',)])",
+     "2"
+    ],
+    [
+     "max_stack([('LOAD', 'x'), ('DUP',), ('MUL',), ('STORE', 'y')])",
+     "2"
+    ],
+    [
+     "max_stack([('PUSH', 1), ('ADD',)])",
+     "'underflow'"
+    ],
+    [
+     "max_stack([])",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "cmp-parser-generators": [
+  {
+   "id": "cmp-nullable",
+   "title": {
+    "en": "Which nonterminals are nullable?",
+    "es": "¿Qué no terminales son anulables?"
+   },
+   "prompt": {
+    "en": "A grammar is a list of `(head, body)` pairs where `body` is a list of symbols; an empty body is an ε-production. A nonterminal is nullable if some production for it has a body made only of nullable nonterminals (an empty body counts). Write `nullable(grammar)` returning the set of nullable nonterminals. Repeat until nothing changes: one pass is not enough.",
+    "es": "Una gramática es una lista de pares `(head, body)` donde `body` es una lista de símbolos; un cuerpo vacío es una producción ε. Un no terminal es anulable si alguna de sus producciones tiene un cuerpo formado solo por no terminales anulables (un cuerpo vacío cuenta). Escribe `nullable(grammar)` que devuelva el conjunto de no terminales anulables. Repite hasta que nada cambie: una pasada no basta."
+   },
+   "starter": "def nullable(grammar):\n    found = set()\n    for head, body in grammar:\n        if body == []:\n            found.add(head)\n    return found\n",
+   "solution": "def nullable(grammar):\n    found = set()\n    changed = True\n    while changed:\n        changed = False\n        for head, body in grammar:\n            if head not in found and all(s in found for s in body):\n                found.add(head)\n                changed = True\n    return found\n",
+   "hint": {
+    "en": "`all(s in found for s in body)` is True for an empty body and becomes True for longer bodies once their symbols are known to be nullable. Terminals are never in `found`, so they block the rule.",
+    "es": "`all(s in found for s in body)` es True para un cuerpo vacío y se vuelve True para cuerpos más largos cuando ya se sabe que sus símbolos son anulables. Los terminales nunca están en `found`, así que bloquean la regla."
+   },
+   "tests": [
+    [
+     "nullable([('S', ['A', 'B']), ('A', []), ('B', ['b']), ('B', [])])",
+     "{'S', 'A', 'B'}"
+    ],
+    [
+     "nullable([('S', ['A', 'b']), ('A', [])])",
+     "{'A'}"
+    ],
+    [
+     "nullable([('S', ['T']), ('T', ['U']), ('U', ['V']), ('V', [])])",
+     "{'S', 'T', 'U', 'V'}"
+    ],
+    [
+     "nullable([('E', ['E', '+', 'T']), ('E', ['T']), ('T', ['id'])])",
+     "set()"
+    ],
+    [
+     "nullable([('A', ['B', 'C']), ('B', ['C']), ('C', ['B']), ('C', [])])",
+     "{'A', 'B', 'C'}"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-first-sets",
+   "title": {
+    "en": "Compute FIRST sets",
+    "es": "Calcular conjuntos FIRST"
+   },
+   "prompt": {
+    "en": "Write `first_sets(grammar)` for a grammar given as `(head, body)` pairs (see the previous challenge; nonterminals are exactly the heads). Return a dict mapping every nonterminal to its FIRST set, using the string `'ε'` for the empty string. Walk each body left to right, adding FIRST of each symbol minus ε while the symbols so far can vanish; add ε only if the whole body can vanish.",
+    "es": "Escribe `first_sets(grammar)` para una gramática dada como pares `(head, body)` (ver el desafío anterior; los no terminales son exactamente las cabezas). Devuelve un diccionario que asocie cada no terminal con su conjunto FIRST, usando la cadena `'ε'` para la cadena vacía. Recorre cada cuerpo de izquierda a derecha, agregando FIRST de cada símbolo sin ε mientras los símbolos anteriores puedan desaparecer; agrega ε solo si todo el cuerpo puede desaparecer."
+   },
+   "starter": "def first_sets(grammar):\n    heads = {h for h, _ in grammar}\n    first = {h: set() for h in heads}\n    for head, body in grammar:\n        if body:\n            s = body[0]\n            first[head] |= first[s] if s in heads else {s}\n        else:\n            first[head].add('ε')\n    return first\n",
+   "solution": "def first_sets(grammar):\n    heads = {h for h, _ in grammar}\n    first = {h: set() for h in heads}\n    changed = True\n    while changed:\n        changed = False\n        for head, body in grammar:\n            new = set()\n            for s in body:\n                f = first[s] if s in heads else {s}\n                new |= f - {'ε'}\n                if 'ε' not in f:\n                    break\n            else:\n                new.add('ε')\n            if not new <= first[head]:\n                first[head] |= new\n                changed = True\n    return first\n",
+   "hint": {
+    "en": "Use a `for ... else`: the `else` branch runs only when the loop did not `break`, which is exactly when every symbol of the body could derive ε. Keep looping over the whole grammar until no set grows.",
+    "es": "Usa un `for ... else`: la rama `else` se ejecuta solo cuando el bucle no hizo `break`, que es justo cuando todos los símbolos del cuerpo podían derivar ε. Sigue recorriendo toda la gramática hasta que ningún conjunto crezca."
+   },
+   "tests": [
+    [
+     "first_sets([('S', ['A', 'b']), ('A', ['a']), ('A', [])])",
+     "{'S': {'a', 'b'}, 'A': {'a', 'ε'}}"
+    ],
+    [
+     "first_sets([('E', ['T', 'X']), ('X', ['+', 'T', 'X']), ('X', []), ('T', ['(', 'E', ')']), ('T', ['id'])])",
+     "{'E': {'(', 'id'}, 'X': {'+', 'ε'}, 'T': {'(', 'id'}}"
+    ],
+    [
+     "first_sets([('S', ['A', 'B']), ('A', []), ('B', [])])",
+     "{'S': {'ε'}, 'A': {'ε'}, 'B': {'ε'}}"
+    ],
+    [
+     "first_sets([('S', ['B']), ('B', ['C']), ('C', ['c'])])",
+     "{'S': {'c'}, 'B': {'c'}, 'C': {'c'}}"
+    ],
+    [
+     "first_sets([('S', ['A', 'B', 'c']), ('A', ['a']), ('A', []), ('B', ['b']), ('B', [])])",
+     "{'S': {'a', 'b', 'c'}, 'A': {'a', 'ε'}, 'B': {'b', 'ε'}}"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-ll1-conflicts",
+   "title": {
+    "en": "Find the LL(1) conflicts",
+    "es": "Encontrar los conflictos LL(1)"
+   },
+   "prompt": {
+    "en": "You get a grammar as `(head, body)` pairs plus precomputed `first` and `follow` dicts (FIRST sets may contain `'ε'`; terminals are symbols that are not heads). Write `ll1_conflicts(grammar, first, follow)` that fills the LL(1) table and returns a sorted list of `(nonterminal, terminal)` cells that receive more than one production. Remember: a production whose body can derive ε also goes under every terminal in FOLLOW(head).",
+    "es": "Recibes una gramática como pares `(head, body)` y los diccionarios `first` y `follow` ya calculados (los conjuntos FIRST pueden contener `'ε'`; los terminales son los símbolos que no son cabezas). Escribe `ll1_conflicts(grammar, first, follow)` que llene la tabla LL(1) y devuelva una lista ordenada de las celdas `(no_terminal, terminal)` que reciben más de una producción. Recuerda: una producción cuyo cuerpo puede derivar ε también va bajo cada terminal de FOLLOW(cabeza)."
+   },
+   "starter": "def ll1_conflicts(grammar, first, follow):\n    cells = {}\n    for head, body in grammar:\n        if body:\n            s = body[0]\n            for t in (first[s] if s in first else {s}):\n                cells.setdefault((head, t), []).append(body)\n    return sorted(k for k, v in cells.items() if len(v) > 1)\n",
+   "solution": "def ll1_conflicts(grammar, first, follow):\n    cells = {}\n    for head, body in grammar:\n        look = set()\n        for s in body:\n            f = first[s] if s in first else {s}\n            look |= f - {'ε'}\n            if 'ε' not in f:\n                break\n        else:\n            look |= follow[head]\n        for t in look:\n            cells.setdefault((head, t), []).append(body)\n    return sorted(k for k, v in cells.items() if len(v) > 1)\n",
+   "hint": {
+    "en": "Compute the lookahead set of each production: FIRST of its body without ε, plus FOLLOW(head) when the whole body can vanish (an empty body included). Then count productions per cell.",
+    "es": "Calcula el conjunto de anticipación de cada producción: FIRST de su cuerpo sin ε, más FOLLOW(cabeza) cuando todo el cuerpo puede desaparecer (incluido un cuerpo vacío). Después cuenta las producciones por celda."
+   },
+   "tests": [
+    [
+     "ll1_conflicts([('S', ['a', 'S']), ('S', ['a'])], {'S': {'a'}}, {'S': {'$'}})",
+     "[('S', 'a')]"
+    ],
+    [
+     "ll1_conflicts([('S', ['A', 'a']), ('A', ['a']), ('A', [])], {'S': {'a'}, 'A': {'a', 'ε'}}, {'S': {'$'}, 'A': {'a'}})",
+     "[('A', 'a')]"
+    ],
+    [
+     "ll1_conflicts([('S', ['A', 'b']), ('A', ['a']), ('A', [])], {'S': {'a', 'b'}, 'A': {'a', 'ε'}}, {'S': {'$'}, 'A': {'b'}})",
+     "[]"
+    ],
+    [
+     "ll1_conflicts([('T', ['x', 'R']), ('R', ['+', 'x', 'R']), ('R', [])], {'T': {'x'}, 'R': {'+', 'ε'}}, {'T': {'$'}, 'R': {'$'}})",
+     "[]"
+    ],
+    [
+     "ll1_conflicts([('S', ['i', 'S', 'E']), ('S', ['x']), ('E', ['e', 'S']), ('E', [])], {'S': {'i', 'x'}, 'E': {'e', 'ε'}}, {'S': {'e', '$'}, 'E': {'e', '$'}})",
+     "[('E', 'e')]"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-lr0-closure",
+   "title": {
+    "en": "LR(0) closure",
+    "es": "Clausura LR(0)"
+   },
+   "prompt": {
+    "en": "Items are `(head, body, dot)` with `body` a tuple and `dot` an int. Write `closure(items, grammar)` where `grammar` is a list of `(head, body_tuple)`: whenever the dot is right before a nonterminal B, add `(B, body, 0)` for every production of B, and repeat for the new items. Return the closure as a `set`.",
+    "es": "Los ítems son `(head, body, dot)` con `body` una tupla y `dot` un entero. Escribe `closure(items, grammar)` donde `grammar` es una lista de `(head, body_tupla)`: cada vez que el punto está justo antes de un no terminal B, agrega `(B, body, 0)` para cada producción de B, y repite con los ítems nuevos. Devuelve la clausura como `set`."
+   },
+   "starter": "def closure(items, grammar):\n    heads = {h for h, _ in grammar}\n    result = set(items)\n    for head, body, dot in items:\n        if dot < len(body) and body[dot] in heads:\n            for h, b in grammar:\n                if h == body[dot]:\n                    result.add((h, b, 0))\n    return result\n",
+   "solution": "def closure(items, grammar):\n    heads = {h for h, _ in grammar}\n    result, todo = set(items), list(items)\n    while todo:\n        head, body, dot = todo.pop()\n        if dot < len(body) and body[dot] in heads:\n            for h, b in grammar:\n                if h == body[dot] and (h, b, 0) not in result:\n                    result.add((h, b, 0))\n                    todo.append((h, b, 0))\n    return result\n",
+   "hint": {
+    "en": "Use a work list: every item you add may itself have its dot before a nonterminal. The starter only expands the original items, so `E -> . T` never brings in `T -> . F`.",
+    "es": "Usa una lista de trabajo: cada ítem que agregas puede tener a su vez el punto antes de un no terminal. El código inicial solo expande los ítems originales, así que `E -> . T` nunca trae `T -> . F`."
+   },
+   "tests": [
+    [
+     "len(closure({(\"S'\", ('E',), 0)}, [(\"S'\", ('E',)), ('E', ('E', '+', 'T')), ('E', ('T',)), ('T', ('T', '*', 'F')), ('T', ('F',)), ('F', ('(', 'E', ')')), ('F', ('id',))]))",
+     "7"
+    ],
+    [
+     "closure({('E', ('E', '+', 'T'), 2)}, [('E', ('E', '+', 'T')), ('E', ('T',)), ('T', ('id',))])",
+     "{('E', ('E', '+', 'T'), 2), ('T', ('id',), 0)}"
+    ],
+    [
+     "closure({('E', ('T',), 1)}, [('E', ('T',)), ('T', ('id',))])",
+     "{('E', ('T',), 1)}"
+    ],
+    [
+     "len(closure({('S', ('A',), 0)}, [('S', ('A',)), ('A', ('B',)), ('B', ('C',)), ('C', ('c',))]))",
+     "4"
+    ],
+    [
+     "closure({('L', ('(', 'L', ')'), 1)}, [('L', ('(', 'L', ')')), ('L', ('x',))])",
+     "{('L', ('(', 'L', ')'), 1), ('L', ('(', 'L', ')'), 0), ('L', ('x',), 0)}"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-shift-reduce-run",
+   "title": {
+    "en": "Drive an SLR table",
+    "es": "Ejecutar una tabla SLR"
+   },
+   "prompt": {
+    "en": "The SLR table for `E -> E + n | n` is given as `ACTION` (keys `(state, token)`, values `('s', state)`, `('r', rule)` or `('acc',)`) and `GOTO` (keys `(state, 'E')`). `RULES[r]` is `(head, body_length)`. Write `parse(tokens)` that runs the LR algorithm on the token list (append `'$'` yourself) and returns the list of rule numbers reduced, in order, or the string `'error'` when a cell is missing.",
+    "es": "La tabla SLR de `E -> E + n | n` viene dada como `ACTION` (claves `(estado, token)`, valores `('s', estado)`, `('r', regla)` o `('acc',)`) y `GOTO` (claves `(estado, 'E')`). `RULES[r]` es `(cabeza, largo_del_cuerpo)`. Escribe `parse(tokens)` que ejecute el algoritmo LR sobre la lista de tokens (agrega tú el `'$'`) y devuelva la lista de números de regla reducidos, en orden, o la cadena `'error'` cuando falte una celda."
+   },
+   "starter": "RULES = {1: ('E', 3), 2: ('E', 1)}\nACTION = {(0, 'n'): ('s', 2), (1, '+'): ('s', 3), (1, '$'): ('acc',), (2, '+'): ('r', 2), (2, '$'): ('r', 2),\n          (3, 'n'): ('s', 4), (4, '+'): ('r', 1), (4, '$'): ('r', 1)}\nGOTO = {(0, 'E'): 1}\n\n\ndef parse(tokens):\n    stack, tokens, out = [0], tokens + ['$'], []\n    for tok in tokens:\n        act = ACTION.get((stack[-1], tok))\n        if act is None:\n            return 'error'\n        if act[0] == 's':\n            stack.append(act[1])\n        elif act[0] == 'r':\n            out.append(act[1])\n    return out\n",
+   "solution": "RULES = {1: ('E', 3), 2: ('E', 1)}\nACTION = {(0, 'n'): ('s', 2), (1, '+'): ('s', 3), (1, '$'): ('acc',), (2, '+'): ('r', 2), (2, '$'): ('r', 2),\n          (3, 'n'): ('s', 4), (4, '+'): ('r', 1), (4, '$'): ('r', 1)}\nGOTO = {(0, 'E'): 1}\n\n\ndef parse(tokens):\n    stack, tokens, i, out = [0], tokens + ['$'], 0, []\n    while True:\n        act = ACTION.get((stack[-1], tokens[i]))\n        if act is None:\n            return 'error'\n        if act[0] == 'acc':\n            return out\n        if act[0] == 's':\n            stack.append(act[1])\n            i += 1\n        else:\n            head, n = RULES[act[1]]\n            del stack[len(stack) - n:]\n            stack.append(GOTO[(stack[-1], head)])\n            out.append(act[1])\n",
+   "hint": {
+    "en": "A reduce does not consume the token: pop as many states as the body is long, push GOTO[(exposed state, head)] and look at the same token again. Only a shift advances the input.",
+    "es": "Una reducción no consume el token: saca tantos estados como el largo del cuerpo, apila GOTO[(estado expuesto, cabeza)] y vuelve a mirar el mismo token. Solo un desplazamiento avanza en la entrada."
+   },
+   "tests": [
+    [
+     "parse(['n'])",
+     "[2]"
+    ],
+    [
+     "parse(['n', '+', 'n'])",
+     "[2, 1]"
+    ],
+    [
+     "parse(['n', '+', 'n', '+', 'n'])",
+     "[2, 1, 1]"
+    ],
+    [
+     "parse(['n', '+'])",
+     "'error'"
+    ],
+    [
+     "parse(['+', 'n'])",
+     "'error'"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-resolve-conflict",
+   "title": {
+    "en": "Resolve a conflict like yacc",
+    "es": "Resolver un conflicto como yacc"
+   },
+   "prompt": {
+    "en": "Write `resolve(rule_op, token, prec)` for a shift/reduce conflict between reducing a rule whose precedence comes from operator `rule_op` and shifting `token`. `prec` maps an operator to `(level, assoc)` with `assoc` in `'left'`, `'right'`, `'nonassoc'`. Return `'reduce'` if the rule's level is higher, `'shift'` if the token's is higher; on equal levels return `'reduce'` for left, `'shift'` for right and `'error'` for nonassoc. If either operator has no precedence, return `'shift'` (yacc's default).",
+    "es": "Escribe `resolve(rule_op, token, prec)` para un conflicto de desplazamiento/reducción entre reducir una regla cuya precedencia viene del operador `rule_op` y desplazar `token`. `prec` asocia cada operador con `(nivel, asociatividad)`, con la asociatividad en `'left'`, `'right'` o `'nonassoc'`. Devuelve `'reduce'` si el nivel de la regla es mayor y `'shift'` si el del token es mayor; con niveles iguales devuelve `'reduce'` para left, `'shift'` para right y `'error'` para nonassoc. Si alguno de los dos no tiene precedencia, devuelve `'shift'` (la opción por defecto de yacc)."
+   },
+   "starter": "def resolve(rule_op, token, prec):\n    if prec[rule_op][0] >= prec[token][0]:\n        return 'reduce'\n    return 'shift'\n",
+   "solution": "def resolve(rule_op, token, prec):\n    if rule_op not in prec or token not in prec:\n        return 'shift'\n    (rl, assoc), (tl, _) = prec[rule_op], prec[token]\n    if rl != tl:\n        return 'reduce' if rl > tl else 'shift'\n    return {'left': 'reduce', 'right': 'shift', 'nonassoc': 'error'}[assoc]\n",
+   "hint": {
+    "en": "Check for missing precedence first, then compare levels, and only on a tie look at the associativity of that level.",
+    "es": "Primero revisa si falta la precedencia, después compara niveles, y solo en caso de empate mira la asociatividad de ese nivel."
+   },
+   "tests": [
+    [
+     "resolve('+', '*', {'+': (1, 'left'), '*': (2, 'left')})",
+     "'shift'"
+    ],
+    [
+     "resolve('*', '+', {'+': (1, 'left'), '*': (2, 'left')})",
+     "'reduce'"
+    ],
+    [
+     "resolve('-', '-', {'-': (1, 'left')})",
+     "'reduce'"
+    ],
+    [
+     "resolve('^', '^', {'^': (3, 'right')})",
+     "'shift'"
+    ],
+    [
+     "resolve('<', '<', {'<': (0, 'nonassoc')})",
+     "'error'"
+    ],
+    [
+     "resolve('else', 'else', {'+': (1, 'left')})",
+     "'shift'"
+    ]
+   ]
+  }
+ ],
+ "cmp-ir-ssa": [
+  {
+   "id": "cmp-lower-expr",
+   "title": {
+    "en": "Lower an expression to TAC",
+    "es": "Traducir una expresión a TAC"
+   },
+   "prompt": {
+    "en": "An expression is an `int`, a variable name (`str`) or `(op, left, right)`. Write `lower(expr)` returning the list of three-address instructions as strings `\"tN = a op b\"`, numbering temporaries t1, t2, ... in the order the instructions are emitted (left subtree first). A bare int or name produces no instructions. Example: `lower(('+', 'a', ('*', 'b', 2)))` is `['t1 = b * 2', 't2 = a + t1']`.",
+    "es": "Una expresión es un `int`, un nombre de variable (`str`) o `(op, izquierda, derecha)`. Escribe `lower(expr)` que devuelva la lista de instrucciones de tres direcciones como cadenas `\"tN = a op b\"`, numerando los temporales t1, t2, ... en el orden en que se emiten las instrucciones (primero el subárbol izquierdo). Un int o un nombre solos no producen instrucciones. Ejemplo: `lower(('+', 'a', ('*', 'b', 2)))` es `['t1 = b * 2', 't2 = a + t1']`."
+   },
+   "starter": "def lower(expr):\n    code = []\n    if isinstance(expr, tuple):\n        op, a, b = expr\n        code.append(f't1 = {a} {op} {b}')\n    return code\n",
+   "solution": "def lower(expr):\n    code = []\n\n    def go(e):\n        if not isinstance(e, tuple):\n            return str(e)\n        op, a, b = e\n        left = go(a)\n        right = go(b)\n        t = f't{len(code) + 1}'\n        code.append(f'{t} = {left} {op} {right}')\n        return t\n\n    go(expr)\n    return code\n",
+   "hint": {
+    "en": "Write a helper that returns the operand holding a subexpression's value: the literal or name itself for a leaf, or the temporary it just emitted for an operator node. Emit after both children.",
+    "es": "Escribe una función auxiliar que devuelva el operando que guarda el valor de una subexpresión: el literal o nombre mismo para una hoja, o el temporal que acaba de emitir para un nodo operador. Emite después de los dos hijos."
+   },
+   "tests": [
+    [
+     "lower(('+', 'a', ('*', 'b', 2)))",
+     "['t1 = b * 2', 't2 = a + t1']"
+    ],
+    [
+     "lower(('*', ('+', 'a', 'b'), ('-', 'a', 'c')))",
+     "['t1 = a + b', 't2 = a - c', 't3 = t1 * t2']"
+    ],
+    [
+     "lower('x')",
+     "[]"
+    ],
+    [
+     "lower(('-', ('-', ('-', 'a', 1), 2), 3))",
+     "['t1 = a - 1', 't2 = t1 - 2', 't3 = t2 - 3']"
+    ],
+    [
+     "lower(('/', 7, 'y'))",
+     "['t1 = 7 / y']"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-find-leaders",
+   "title": {
+    "en": "Find the leaders",
+    "es": "Encontrar los líderes"
+   },
+   "prompt": {
+    "en": "Code is a list of strings. A label line looks like `\"L2:\"`; jumps look like `\"goto L2\"` or `\"if x < y goto L2\"`. Write `leaders(code)` returning the sorted list of indices that start a basic block: index 0, every label line that some jump targets, and every instruction right after a jump (if it exists).",
+    "es": "El código es una lista de cadenas. Una línea de etiqueta se ve como `\"L2:\"`; los saltos se ven como `\"goto L2\"` o `\"if x < y goto L2\"`. Escribe `leaders(code)` que devuelva la lista ordenada de índices que inician un bloque básico: el índice 0, cada línea de etiqueta a la que apunta algún salto, y cada instrucción que sigue a un salto (si existe)."
+   },
+   "starter": "def leaders(code):\n    found = {0}\n    for i, line in enumerate(code):\n        if line.endswith(':'):\n            found.add(i)\n    return sorted(found)\n",
+   "solution": "def leaders(code):\n    where = {line[:-1]: i for i, line in enumerate(code) if line.endswith(':')}\n    found = {0}\n    for i, line in enumerate(code):\n        if 'goto ' in line:\n            found.add(where[line.split('goto ')[1]])\n            if i + 1 < len(code):\n                found.add(i + 1)\n    return sorted(found)\n",
+   "hint": {
+    "en": "First map each label name to its line index. Then, for every jump, add the index of its target label and the index right after the jump. A label that nobody jumps to does not start a block by itself.",
+    "es": "Primero asocia cada nombre de etiqueta con el índice de su línea. Después, para cada salto, agrega el índice de la etiqueta destino y el índice justo después del salto. Una etiqueta a la que nadie salta no inicia un bloque por sí sola."
+   },
+   "tests": [
+    [
+     "leaders(['a = 1', 'b = 2', 'return a'])",
+     "[0]"
+    ],
+    [
+     "leaders(['i = 0', 'L1:', 'if i < n goto L2', 'goto L3', 'L2:', 'i = i + 1', 'goto L1', 'L3:', 'return i'])",
+     "[0, 1, 3, 4, 7]"
+    ],
+    [
+     "leaders(['x = 1', 'L9:', 'y = 2', 'return y'])",
+     "[0]"
+    ],
+    [
+     "leaders(['if a < b goto L1', 'x = 1', 'L1:', 'y = x'])",
+     "[0, 1, 2]"
+    ],
+    [
+     "leaders(['goto L1', 'dead = 1', 'L1:', 'return 0'])",
+     "[0, 1, 2]"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-dominator-sets",
+   "title": {
+    "en": "Compute dominator sets",
+    "es": "Calcular conjuntos de dominadores"
+   },
+   "prompt": {
+    "en": "A CFG is a dict `succ` from block name to a list of successors; `entry` is the entry block and every block is reachable. Write `dominators(succ, entry)` returning a dict from each block to its set of dominators, using Dom(entry) = {entry} and Dom(b) = {b} ∪ the intersection of Dom(p) over all predecessors p, iterated until nothing changes.",
+    "es": "Un CFG es un diccionario `succ` de nombre de bloque a lista de sucesores; `entry` es el bloque de entrada y todos los bloques son alcanzables. Escribe `dominators(succ, entry)` que devuelva un diccionario de cada bloque a su conjunto de dominadores, usando Dom(entry) = {entry} y Dom(b) = {b} ∪ la intersección de Dom(p) sobre todos los predecesores p, iterando hasta que nada cambie."
+   },
+   "starter": "def dominators(succ, entry):\n    pred = {b: [p for p in succ if b in succ[p]] for b in succ}\n    dom = {b: {b} for b in succ}\n    for b in succ:\n        for p in pred[b]:\n            dom[b] |= dom[p]\n    return dom\n",
+   "solution": "def dominators(succ, entry):\n    pred = {b: [p for p in succ if b in succ[p]] for b in succ}\n    dom = {b: set(succ) for b in succ}\n    dom[entry] = {entry}\n    changed = True\n    while changed:\n        changed = False\n        for b in succ:\n            if b == entry:\n                continue\n            new = {b} | set.intersection(*(dom[p] for p in pred[b]))\n            if new != dom[b]:\n                dom[b] = new\n                changed = True\n    return dom\n",
+   "hint": {
+    "en": "Start every non-entry block with ALL blocks (the top of the lattice) and shrink by intersection. Starting from small sets and taking unions gives \"blocks on some path\", not \"blocks on every path\".",
+    "es": "Empieza cada bloque que no sea la entrada con TODOS los bloques (el tope del retículo) y achica con la intersección. Empezar con conjuntos pequeños y hacer uniones da \"bloques en algún camino\", no \"bloques en todos los caminos\"."
+   },
+   "tests": [
+    [
+     "dominators({'e': ['a'], 'a': ['b', 'c'], 'b': ['d'], 'c': ['d'], 'd': []}, 'e')",
+     "{'e': {'e'}, 'a': {'e', 'a'}, 'b': {'e', 'a', 'b'}, 'c': {'e', 'a', 'c'}, 'd': {'e', 'a', 'd'}}"
+    ],
+    [
+     "dominators({'e': ['h'], 'h': ['b', 'x'], 'b': ['h'], 'x': []}, 'e')",
+     "{'e': {'e'}, 'h': {'e', 'h'}, 'b': {'e', 'h', 'b'}, 'x': {'e', 'h', 'x'}}"
+    ],
+    [
+     "dominators({'e': ['a', 'b'], 'a': ['b'], 'b': []}, 'e')",
+     "{'e': {'e'}, 'a': {'e', 'a'}, 'b': {'e', 'b'}}"
+    ],
+    [
+     "dominators({'e': []}, 'e')",
+     "{'e': {'e'}}"
+    ],
+    [
+     "dominators({'e': ['a'], 'a': ['b'], 'b': ['c', 'a'], 'c': []}, 'e')['c']",
+     "{'e', 'a', 'b', 'c'}"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-dominance-frontier",
+   "title": {
+    "en": "Dominance frontiers",
+    "es": "Fronteras de dominancia"
+   },
+   "prompt": {
+    "en": "Given `succ` (block -> successors) and `idom` (block -> immediate dominator; the entry block has no key), write `frontiers(succ, idom)` returning a dict from every block to its dominance frontier set. Use the runner algorithm: for each block j with at least two predecessors, start at each predecessor and walk up the idom chain, adding j to the frontier of each block visited, until you reach idom[j].",
+    "es": "Dados `succ` (bloque -> sucesores) e `idom` (bloque -> dominador inmediato; el bloque de entrada no tiene clave), escribe `frontiers(succ, idom)` que devuelva un diccionario de cada bloque a su conjunto frontera de dominancia. Usa el algoritmo del corredor: para cada bloque j con al menos dos predecesores, empieza en cada predecesor y sube por la cadena de idom, agregando j a la frontera de cada bloque visitado, hasta llegar a idom[j]."
+   },
+   "starter": "def frontiers(succ, idom):\n    df = {b: set() for b in succ}\n    for b in succ:\n        for s in succ[b]:\n            df[b].add(s)\n    return df\n",
+   "solution": "def frontiers(succ, idom):\n    pred = {b: [p for p in succ if b in succ[p]] for b in succ}\n    df = {b: set() for b in succ}\n    for j in succ:\n        if len(pred[j]) >= 2:\n            for p in pred[j]:\n                runner = p\n                while runner != idom[j]:\n                    df[runner].add(j)\n                    runner = idom[runner]\n    return df\n",
+   "hint": {
+    "en": "Only join points (two or more predecessors) can be in anyone's frontier. The walk stops at idom[j] because that block, and everything above it, strictly dominates j.",
+    "es": "Solo los puntos de unión (dos o más predecesores) pueden estar en alguna frontera. La caminata se detiene en idom[j] porque ese bloque, y todo lo que está arriba, domina estrictamente a j."
+   },
+   "tests": [
+    [
+     "frontiers({'e': ['a'], 'a': ['b', 'c'], 'b': ['d'], 'c': ['d'], 'd': []}, {'a': 'e', 'b': 'a', 'c': 'a', 'd': 'a'})",
+     "{'e': set(), 'a': set(), 'b': {'d'}, 'c': {'d'}, 'd': set()}"
+    ],
+    [
+     "frontiers({'e': ['h'], 'h': ['b', 'x'], 'b': ['h'], 'x': []}, {'h': 'e', 'b': 'h', 'x': 'h'})",
+     "{'e': set(), 'h': {'h'}, 'b': {'h'}, 'x': set()}"
+    ],
+    [
+     "frontiers({'e': ['a', 'b'], 'a': ['b'], 'b': []}, {'a': 'e', 'b': 'e'})",
+     "{'e': set(), 'a': {'b'}, 'b': set()}"
+    ],
+    [
+     "frontiers({'e': ['a'], 'a': ['b'], 'b': []}, {'a': 'e', 'b': 'a'})",
+     "{'e': set(), 'a': set(), 'b': set()}"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-phi-sites",
+   "title": {
+    "en": "Where do the phis go?",
+    "es": "¿Dónde van las phi?"
+   },
+   "prompt": {
+    "en": "Write `phi_blocks(df, def_blocks)` that returns the set of blocks needing a phi for one variable: the iterated dominance frontier of the blocks in `def_blocks`. `df` maps every block to its dominance frontier set. A block that receives a phi counts as a new definition site.",
+    "es": "Escribe `phi_blocks(df, def_blocks)` que devuelva el conjunto de bloques que necesitan una phi para una variable: la frontera de dominancia iterada de los bloques en `def_blocks`. `df` asocia cada bloque con su conjunto frontera de dominancia. Un bloque que recibe una phi cuenta como un nuevo sitio de definición."
+   },
+   "starter": "def phi_blocks(df, def_blocks):\n    out = set()\n    for b in def_blocks:\n        out |= df[b]\n    return out\n",
+   "solution": "def phi_blocks(df, def_blocks):\n    out, work = set(), list(def_blocks)\n    while work:\n        b = work.pop()\n        for f in df[b]:\n            if f not in out:\n                out.add(f)\n                work.append(f)\n    return out\n",
+   "hint": {
+    "en": "Keep a work list of definition sites. Each time you add a phi to a new block, push that block too, because its own frontier may need phis.",
+    "es": "Mantén una lista de trabajo con los sitios de definición. Cada vez que agregues una phi a un bloque nuevo, agrega también ese bloque, porque su propia frontera puede necesitar phi."
+   },
+   "tests": [
+    [
+     "phi_blocks({'B0': set(), 'L1': {'L1'}, 'L2': {'L1'}, 'L6': {'L5'}, 'L4': {'L5'}, 'L5': {'L1'}, 'L3': set()}, ['B0', 'L4'])",
+     "{'L1', 'L5'}"
+    ],
+    [
+     "phi_blocks({'e': set(), 'a': set(), 'b': {'d'}, 'c': {'d'}, 'd': set()}, ['b'])",
+     "{'d'}"
+    ],
+    [
+     "phi_blocks({'e': set(), 'a': set(), 'b': {'d'}, 'c': {'d'}, 'd': set()}, ['e'])",
+     "set()"
+    ],
+    [
+     "phi_blocks({'x': {'y'}, 'y': {'z'}, 'z': {'w'}, 'w': set()}, ['x'])",
+     "{'y', 'z', 'w'}"
+    ],
+    [
+     "phi_blocks({'h': {'h'}, 'b': {'h'}, 'e': set()}, ['b'])",
+     "{'h'}"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-ssa-local",
+   "title": {
+    "en": "SSA for a straight-line block",
+    "es": "SSA para un bloque recto"
+   },
+   "prompt": {
+    "en": "Instructions are `(dst, [operands])`. Write `to_ssa(code)` that renames a straight-line block into SSA: each definition of `x` gets the next version `x1`, `x2`, ...; each operand that is a variable is replaced by its current version, and operands not yet defined in the block (parameters) or ints stay as they are. Return the new list of `(dst, [operands])`.",
+    "es": "Las instrucciones son `(dst, [operandos])`. Escribe `to_ssa(code)` que renombre un bloque recto a SSA: cada definición de `x` recibe la siguiente versión `x1`, `x2`, ...; cada operando que sea una variable se reemplaza por su versión actual, y los operandos todavía no definidos en el bloque (parámetros) o los enteros quedan como están. Devuelve la nueva lista de `(dst, [operandos])`."
+   },
+   "starter": "def to_ssa(code):\n    count, out = {}, []\n    for dst, ops in code:\n        count[dst] = count.get(dst, 0) + 1\n        out.append((f'{dst}{count[dst]}', ops))\n    return out\n",
+   "solution": "def to_ssa(code):\n    count, current, out = {}, {}, []\n    for dst, ops in code:\n        new_ops = [current.get(o, o) if isinstance(o, str) else o for o in ops]\n        count[dst] = count.get(dst, 0) + 1\n        current[dst] = f'{dst}{count[dst]}'\n        out.append((current[dst], new_ops))\n    return out\n",
+   "hint": {
+    "en": "Rename the operands BEFORE recording the new version of the destination: in `x = x + 1` the right-hand x is the old version.",
+    "es": "Renombra los operandos ANTES de registrar la nueva versión del destino: en `x = x + 1` la x de la derecha es la versión vieja."
+   },
+   "tests": [
+    [
+     "to_ssa([('x', [1]), ('x', ['x', 2]), ('y', ['x', 'x'])])",
+     "[('x1', [1]), ('x2', ['x1', 2]), ('y1', ['x2', 'x2'])]"
+    ],
+    [
+     "to_ssa([('s', ['s', 'n']), ('n', ['n', 1]), ('s', ['s', 'n'])])",
+     "[('s1', ['s', 'n']), ('n1', ['n', 1]), ('s2', ['s1', 'n1'])]"
+    ],
+    [
+     "to_ssa([])",
+     "[]"
+    ],
+    [
+     "to_ssa([('a', ['b']), ('b', ['a']), ('a', ['b'])])",
+     "[('a1', ['b']), ('b1', ['a1']), ('a2', ['b1'])]"
+    ],
+    [
+     "to_ssa([('t', [3, 4])])",
+     "[('t1', [3, 4])]"
+    ]
+   ]
+  }
+ ],
+ "cmp-optimization": [
+  {
+   "id": "cmp-live-after",
+   "title": {
+    "en": "Live variables after each instruction",
+    "es": "Variables vivas después de cada instrucción"
+   },
+   "prompt": {
+    "en": "Straight-line code is a list of `(dst, [used_vars])`. Write `live_after(code, live_out)` returning a list with, for each instruction, the set of variables live right after it. Walk backward: start from `live_out`, record it for the last instruction, then live-before = (live-after − {dst}) ∪ uses.",
+    "es": "El código recto es una lista de `(dst, [variables_usadas])`. Escribe `live_after(code, live_out)` que devuelva una lista con, para cada instrucción, el conjunto de variables vivas justo después de ella. Recorre hacia atrás: empieza con `live_out`, regístralo para la última instrucción y luego vivas-antes = (vivas-después − {dst}) ∪ usos."
+   },
+   "starter": "def live_after(code, live_out):\n    out, live = [], set(live_out)\n    for dst, uses in code:\n        live = live | set(uses)\n        out.append(set(live))\n    return out\n",
+   "solution": "def live_after(code, live_out):\n    out, live = [], set(live_out)\n    for dst, uses in reversed(code):\n        out.append(set(live))\n        live = (live - {dst}) | set(uses)\n    return out[::-1]\n",
+   "hint": {
+    "en": "Liveness flows backward, so iterate over `reversed(code)`, append the current set BEFORE applying the instruction, and reverse the result at the end.",
+    "es": "La vida fluye hacia atrás, así que recorre `reversed(code)`, agrega el conjunto actual ANTES de aplicar la instrucción e invierte el resultado al final."
+   },
+   "tests": [
+    [
+     "live_after([('a', ['x']), ('b', ['a', 'y']), ('c', ['b'])], {'c'})",
+     "[{'a', 'y'}, {'b'}, {'c'}]"
+    ],
+    [
+     "live_after([('t', ['a', 'b']), ('u', ['t']), ('v', ['t', 'u'])], {'v'})",
+     "[{'t'}, {'t', 'u'}, {'v'}]"
+    ],
+    [
+     "live_after([('x', []), ('x', ['x'])], {'x'})",
+     "[{'x'}, {'x'}]"
+    ],
+    [
+     "live_after([('d', ['a']), ('e', ['b'])], set())",
+     "[{'b'}, set()]"
+    ],
+    [
+     "live_after([], {'r'})",
+     "[]"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-dce-fixpoint",
+   "title": {
+    "en": "Dead-code elimination to a fixed point",
+    "es": "Eliminación de código muerto hasta un punto fijo"
+   },
+   "prompt": {
+    "en": "Write `dce(code, live_out)` for straight-line code of pure instructions `(dst, [uses])`: delete every instruction whose `dst` is not live right after it, and repeat until nothing more can be deleted. Return the remaining instructions in order.",
+    "es": "Escribe `dce(code, live_out)` para código recto de instrucciones puras `(dst, [usos])`: borra cada instrucción cuyo `dst` no esté vivo justo después de ella, y repite hasta que no se pueda borrar nada más. Devuelve las instrucciones restantes en orden."
+   },
+   "starter": "def dce(code, live_out):\n    used = set(live_out)\n    for dst, uses in code:\n        used |= set(uses)\n    return [ins for ins in code if ins[0] in used]\n",
+   "solution": "def dce(code, live_out):\n    code = list(code)\n    while True:\n        live, keep = set(live_out), []\n        for dst, uses in reversed(code):\n            if dst in live:\n                keep.append((dst, uses))\n                live = (live - {dst}) | set(uses)\n        keep.reverse()\n        if keep == code:\n            return code\n        code = keep\n",
+   "hint": {
+    "en": "Walking backward, an instruction is kept only if its destination is live; only kept instructions add their uses to the live set. That single backward walk already catches chains; the outer loop is a safety net that stops when nothing changes.",
+    "es": "Al recorrer hacia atrás, una instrucción se conserva solo si su destino está vivo; solo las instrucciones conservadas agregan sus usos al conjunto de vivas. Ese único recorrido hacia atrás ya atrapa las cadenas; el bucle exterior es una red de seguridad que se detiene cuando nada cambia."
+   },
+   "tests": [
+    [
+     "dce([('t', ['i']), ('v', ['t', 'r']), ('s', ['s', 'i'])], {'s'})",
+     "[('s', ['s', 'i'])]"
+    ],
+    [
+     "dce([('a', ['x']), ('b', ['a']), ('c', ['b'])], {'c'})",
+     "[('a', ['x']), ('b', ['a']), ('c', ['b'])]"
+    ],
+    [
+     "dce([('x', ['p']), ('x', ['q']), ('y', ['x'])], {'y'})",
+     "[('x', ['q']), ('y', ['x'])]"
+    ],
+    [
+     "dce([('a', ['b']), ('b', ['a'])], set())",
+     "[]"
+    ],
+    [
+     "dce([('u', ['w']), ('w', ['z'])], {'w', 'u'})",
+     "[('u', ['w']), ('w', ['z'])]"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-reaching-in",
+   "title": {
+    "en": "Reaching definitions over a CFG",
+    "es": "Definiciones que alcanzan sobre un CFG"
+   },
+   "prompt": {
+    "en": "Write `reaching(succ, gen, kill, entry)`: `succ` maps each block to its successors; `gen[b]` and `kill[b]` are sets of definition names. Return a dict of IN sets, where IN[entry] is empty, IN[b] is the union of OUT[p] over predecessors, and OUT[b] = gen[b] ∪ (IN[b] − kill[b]). Iterate until nothing changes.",
+    "es": "Escribe `reaching(succ, gen, kill, entry)`: `succ` asocia cada bloque con sus sucesores; `gen[b]` y `kill[b]` son conjuntos de nombres de definiciones. Devuelve un diccionario con los conjuntos IN, donde IN[entry] es vacío, IN[b] es la unión de OUT[p] sobre los predecesores, y OUT[b] = gen[b] ∪ (IN[b] − kill[b]). Itera hasta que nada cambie."
+   },
+   "starter": "def reaching(succ, gen, kill, entry):\n    pred = {b: [p for p in succ if b in succ[p]] for b in succ}\n    IN = {b: set() for b in succ}\n    for b in succ:\n        for p in pred[b]:\n            IN[b] |= gen[p]\n    return IN\n",
+   "solution": "def reaching(succ, gen, kill, entry):\n    pred = {b: [p for p in succ if b in succ[p]] for b in succ}\n    IN = {b: set() for b in succ}\n    OUT = {b: set(gen[b]) for b in succ}\n    changed = True\n    while changed:\n        changed = False\n        for b in succ:\n            IN[b] = set() if b == entry else set().union(*(OUT[p] for p in pred[b]))\n            new = gen[b] | (IN[b] - kill[b])\n            if new != OUT[b]:\n                OUT[b] = new\n                changed = True\n    return IN\n",
+   "hint": {
+    "en": "The starter only looks one block back. Definitions travel through blocks that do not kill them, and around loops, so you need OUT sets and a loop that repeats until they stabilise.",
+    "es": "El código inicial solo mira un bloque hacia atrás. Las definiciones viajan a través de bloques que no las matan, y alrededor de los bucles, así que necesitas conjuntos OUT y un bucle que se repita hasta que se estabilicen."
+   },
+   "tests": [
+    [
+     "reaching({'e': ['a'], 'a': ['b'], 'b': []}, {'e': {'d1'}, 'a': set(), 'b': set()}, {'e': set(), 'a': set(), 'b': set()}, 'e')",
+     "{'e': set(), 'a': {'d1'}, 'b': {'d1'}}"
+    ],
+    [
+     "reaching({'e': ['a'], 'a': ['b'], 'b': []}, {'e': {'d1'}, 'a': {'d2'}, 'b': set()}, {'e': {'d2'}, 'a': {'d1'}, 'b': set()}, 'e')",
+     "{'e': set(), 'a': {'d1'}, 'b': {'d2'}}"
+    ],
+    [
+     "reaching({'e': ['h'], 'h': ['b', 'x'], 'b': ['h'], 'x': []}, {'e': {'d1'}, 'h': set(), 'b': {'d2'}, 'x': set()}, {'e': {'d2'}, 'h': set(), 'b': {'d1'}, 'x': set()}, 'e')",
+     "{'e': set(), 'h': {'d1', 'd2'}, 'b': {'d1', 'd2'}, 'x': {'d1', 'd2'}}"
+    ],
+    [
+     "reaching({'e': ['a', 'b'], 'a': ['j'], 'b': ['j'], 'j': []}, {'e': set(), 'a': {'d1'}, 'b': {'d2'}, 'j': set()}, {'e': set(), 'a': {'d2'}, 'b': {'d1'}, 'j': set()}, 'e')['j']",
+     "{'d1', 'd2'}"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-available-in",
+   "title": {
+    "en": "Available expressions (a must analysis)",
+    "es": "Expresiones disponibles (un análisis de tipo debe)"
+   },
+   "prompt": {
+    "en": "Write `available(succ, gen, kill, entry, universe)`: like reaching definitions, but an expression must arrive on EVERY path. IN[entry] is empty, IN[b] is the intersection of OUT[p] over predecessors, OUT[b] = gen[b] ∪ (IN[b] − kill[b]), and every OUT starts as the full `universe` so that loops do not lose facts. Return the IN dict.",
+    "es": "Escribe `available(succ, gen, kill, entry, universe)`: como las definiciones que alcanzan, pero una expresión debe llegar por TODOS los caminos. IN[entry] es vacío, IN[b] es la intersección de OUT[p] sobre los predecesores, OUT[b] = gen[b] ∪ (IN[b] − kill[b]), y todo OUT empieza con el `universe` completo para que los bucles no pierdan hechos. Devuelve el diccionario IN."
+   },
+   "starter": "def available(succ, gen, kill, entry, universe):\n    pred = {b: [p for p in succ if b in succ[p]] for b in succ}\n    IN = {b: set() for b in succ}\n    OUT = {b: set() for b in succ}\n    changed = True\n    while changed:\n        changed = False\n        for b in succ:\n            IN[b] = set() if b == entry else set.intersection(*(OUT[p] for p in pred[b]))\n            new = gen[b] | (IN[b] - kill[b])\n            if new != OUT[b]:\n                OUT[b] = new\n                changed = True\n    return IN\n",
+   "solution": "def available(succ, gen, kill, entry, universe):\n    pred = {b: [p for p in succ if b in succ[p]] for b in succ}\n    IN = {b: set() for b in succ}\n    OUT = {b: set(universe) for b in succ}\n    changed = True\n    while changed:\n        changed = False\n        for b in succ:\n            IN[b] = set() if b == entry else set.intersection(*(OUT[p] for p in pred[b]))\n            new = gen[b] | (IN[b] - kill[b])\n            if new != OUT[b]:\n                OUT[b] = new\n                changed = True\n    return IN\n",
+   "hint": {
+    "en": "The only bug in the starter is the initial value. With intersection, starting from the empty set makes every loop header see nothing from its back edge on the first round, and the facts can never come back.",
+    "es": "El único error del código inicial es el valor inicial. Con la intersección, empezar con el conjunto vacío hace que toda cabecera de bucle no vea nada por su arista de retroceso en la primera ronda, y los hechos ya no pueden volver."
+   },
+   "tests": [
+    [
+     "available({'e': ['h'], 'h': ['b', 'x'], 'b': ['h'], 'x': []}, {'e': {'x+y'}, 'h': set(), 'b': set(), 'x': set()}, {'e': set(), 'h': set(), 'b': set(), 'x': set()}, 'e', {'x+y'})['x']",
+     "{'x+y'}"
+    ],
+    [
+     "available({'e': ['h'], 'h': ['b', 'x'], 'b': ['h'], 'x': []}, {'e': {'x+y'}, 'h': set(), 'b': set(), 'x': set()}, {'e': set(), 'h': set(), 'b': {'x+y'}, 'x': set()}, 'e', {'x+y'})['x']",
+     "set()"
+    ],
+    [
+     "available({'e': ['a', 'b'], 'a': ['j'], 'b': ['j'], 'j': []}, {'e': set(), 'a': {'a*b'}, 'b': {'a*b'}, 'j': set()}, {'e': set(), 'a': set(), 'b': set(), 'j': set()}, 'e', {'a*b'})['j']",
+     "{'a*b'}"
+    ],
+    [
+     "available({'e': ['a', 'b'], 'a': ['j'], 'b': ['j'], 'j': []}, {'e': set(), 'a': {'a*b'}, 'b': set(), 'j': set()}, {'e': set(), 'a': set(), 'b': set(), 'j': set()}, 'e', {'a*b'})['j']",
+     "set()"
+    ],
+    [
+     "available({'e': ['a'], 'a': []}, {'e': {'p'}, 'a': set()}, {'e': set(), 'a': set()}, 'e', {'p', 'q'})",
+     "{'e': set(), 'a': {'p'}}"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-value-numbering",
+   "title": {
+    "en": "Local value numbering",
+    "es": "Numeración de valores local"
+   },
+   "prompt": {
+    "en": "Instructions are strings `\"d = a op b\"` (one operator, single spaces). Write `lvn(block)` returning the rewritten block: when an instruction recomputes a value that a variable still holds, replace it by the copy `\"d = holder\"`. `+` and `*` are commutative. A variable keeps its value number until it is reassigned. Copies are not produced in the input.",
+    "es": "Las instrucciones son cadenas `\"d = a op b\"` (un operador, espacios simples). Escribe `lvn(block)` que devuelva el bloque reescrito: cuando una instrucción vuelve a calcular un valor que una variable todavía guarda, reemplázala por la copia `\"d = holder\"`. `+` y `*` son conmutativos. Una variable conserva su número de valor hasta que se reasigna. La entrada no contiene copias."
+   },
+   "starter": "def lvn(block):\n    seen, out = {}, []\n    for ins in block:\n        d, rhs = ins.split(' = ')\n        if rhs in seen:\n            out.append(f'{d} = {seen[rhs]}')\n        else:\n            seen[rhs] = d\n            out.append(ins)\n    return out\n",
+   "solution": "def lvn(block):\n    vn, table, out, counter = {}, {}, [], [0]\n\n    def number(x):\n        if x not in vn:\n            counter[0] += 1\n            vn[x] = counter[0]\n        return vn[x]\n\n    for ins in block:\n        d, rhs = ins.split(' = ')\n        a, op, b = rhs.split()\n        na, nb = number(a), number(b)\n        key = (op,) + (tuple(sorted((na, nb))) if op in '+*' else (na, nb))\n        holder = table.get(key)\n        if holder is not None and vn.get(holder[0]) == holder[1]:\n            vn[d] = holder[1]\n            out.append(f'{d} = {holder[0]}')\n        else:\n            counter[0] += 1\n            vn[d] = counter[0]\n            table[key] = (d, vn[d])\n            out.append(ins)\n    return out\n",
+   "hint": {
+    "en": "Key the table by value numbers, not by text, sort the two numbers for + and *, and remember which variable holds the value together with its number, so you can check it was not overwritten since.",
+    "es": "Indexa la tabla por números de valor, no por texto; ordena los dos números para + y *, y guarda qué variable tiene el valor junto con su número, para poder comprobar que no fue sobrescrita desde entonces."
+   },
+   "tests": [
+    [
+     "lvn(['a = x + y', 'b = y + x'])",
+     "['a = x + y', 'b = a']"
+    ],
+    [
+     "lvn(['a = x - y', 'b = y - x'])",
+     "['a = x - y', 'b = y - x']"
+    ],
+    [
+     "lvn(['a = x + y', 'x = a * 2', 'b = x + y'])",
+     "['a = x + y', 'x = a * 2', 'b = x + y']"
+    ],
+    [
+     "lvn(['a = x + y', 'a = a * 2', 'b = x + y'])",
+     "['a = x + y', 'a = a * 2', 'b = x + y']"
+    ],
+    [
+     "lvn(['a = x * y', 'b = y * x', 'c = a + b', 'd = b + a'])",
+     "['a = x * y', 'b = a', 'c = a + b', 'd = c']"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-loop-invariant",
+   "title": {
+    "en": "Find loop-invariant instructions",
+    "es": "Encontrar instrucciones invariantes del bucle"
+   },
+   "prompt": {
+    "en": "A loop body is a list of `(dst, [operands])` where operands are ints or variable names. Write `invariant(body)` returning the list of destinations of invariant instructions, in body order. An instruction is invariant if its `dst` is assigned only once in the loop and every operand is an int, a variable never assigned in the loop, or the destination of an invariant instruction that comes EARLIER in the body (otherwise the first iteration would read the value from before the loop). Repeat until no new instruction qualifies.",
+    "es": "El cuerpo de un bucle es una lista de `(dst, [operandos])` donde los operandos son enteros o nombres de variables. Escribe `invariant(body)` que devuelva la lista de destinos de las instrucciones invariantes, en el orden del cuerpo. Una instrucción es invariante si su `dst` se asigna una sola vez en el bucle y cada operando es un entero, una variable que nunca se asigna en el bucle, o el destino de una instrucción invariante que aparece ANTES en el cuerpo (si no, la primera iteración leería el valor de antes del bucle). Repite hasta que ninguna instrucción nueva califique."
+   },
+   "starter": "def invariant(body):\n    assigned = {d for d, _ in body}\n    return [d for d, ops in body if all(isinstance(o, int) or o not in assigned for o in ops)]\n",
+   "solution": "def invariant(body):\n    assigned = [d for d, _ in body]\n    inv = set()\n    changed = True\n    while changed:\n        changed = False\n        for k, (d, ops) in enumerate(body):\n            if d in inv or assigned.count(d) != 1:\n                continue\n            if all(isinstance(o, int) or o not in assigned or (o in inv and assigned.index(o) < k) for o in ops):\n                inv.add(d)\n                changed = True\n    return [d for d, _ in body if d in inv]\n",
+   "hint": {
+    "en": "Invariance propagates: `t2 = t1 + base` becomes invariant once `t1 = n * 4` is. Also refuse a destination assigned twice in the loop, and an operand whose invariant definition comes later in the body.",
+    "es": "La invariancia se propaga: `t2 = t1 + base` se vuelve invariante en cuanto lo es `t1 = n * 4`. Además rechaza un destino asignado dos veces en el bucle, y un operando cuya definición invariante aparece más adelante en el cuerpo."
+   },
+   "tests": [
+    [
+     "invariant([('t1', ['n', 4]), ('t2', ['t1', 'base']), ('t3', ['i', 8]), ('i', ['i', 1])])",
+     "['t1', 't2']"
+    ],
+    [
+     "invariant([('a', [1, 2]), ('b', ['a', 'a']), ('c', ['b', 'k'])])",
+     "['a', 'b', 'c']"
+    ],
+    [
+     "invariant([('s', ['s', 'x'])])",
+     "[]"
+    ],
+    [
+     "invariant([('t', ['n', 1]), ('t', ['t', 2]), ('u', ['t', 3])])",
+     "[]"
+    ],
+    [
+     "invariant([('u', ['v', 1]), ('v', ['w', 2])])",
+     "['v']"
+    ]
+   ]
+  }
+ ],
+ "cmp-backend-runtime": [
+  {
+   "id": "cmp-tile-cost",
+   "title": {
+    "en": "Cheapest tiling by dynamic programming",
+    "es": "La cobertura más barata con programación dinámica"
+   },
+   "prompt": {
+    "en": "Trees are `('REG', name)`, `('CONST', n)`, `('+', a, b)`, `('*', a, b)` and `('MEM', addr)`. Tiles and costs: REG costs 0 (already in a register); CONST alone `li` 1; `('+', e, CONST)` `addi` 1; `('+', e, e)` `add` 1; `('*', e, e)` `mul` 3; `('*', e, CONST)` with a power of two above 1 `slli` 1; `('MEM', ('+', e, CONST))` `lw` with offset 2; `('MEM', e)` `lw` 2. Write `best_cost(tree)` returning the minimum total cost of covering the tree.",
+    "es": "Los árboles son `('REG', nombre)`, `('CONST', n)`, `('+', a, b)`, `('*', a, b)` y `('MEM', dir)`. Patrones y costos: REG cuesta 0 (ya está en un registro); CONST sola `li` 1; `('+', e, CONST)` `addi` 1; `('+', e, e)` `add` 1; `('*', e, e)` `mul` 3; `('*', e, CONST)` con una potencia de dos mayor que 1 `slli` 1; `('MEM', ('+', e, CONST))` `lw` con desplazamiento 2; `('MEM', e)` `lw` 2. Escribe `best_cost(tree)` que devuelva el costo total mínimo de cubrir el árbol."
+   },
+   "starter": "def best_cost(tree):\n    kind = tree[0]\n    if kind == 'REG':\n        return 0\n    if kind == 'CONST':\n        return 1\n    if kind == 'MEM':\n        return 2 + best_cost(tree[1])\n    cost = 1 if kind == '+' else 3\n    return cost + best_cost(tree[1]) + best_cost(tree[2])\n",
+   "solution": "def best_cost(tree):\n    kind = tree[0]\n    if kind == 'REG':\n        return 0\n    if kind == 'CONST':\n        return 1\n    if kind == 'MEM':\n        addr = tree[1]\n        options = [2 + best_cost(addr)]\n        if addr[0] == '+' and addr[2][0] == 'CONST':\n            options.append(2 + best_cost(addr[1]))\n        return min(options)\n    a, b = tree[1], tree[2]\n    if kind == '+':\n        options = [1 + best_cost(a) + best_cost(b)]\n        if b[0] == 'CONST':\n            options.append(1 + best_cost(a))\n    else:\n        options = [3 + best_cost(a) + best_cost(b)]\n        n = b[1] if b[0] == 'CONST' else 0\n        if n > 1 and n & (n - 1) == 0:\n            options.append(1 + best_cost(a))\n    return min(options)\n",
+   "hint": {
+    "en": "At each node list every tile that matches, add the best costs of the subtrees the tile leaves uncovered, and return the minimum. A tile that absorbs a CONST leaf saves that leaf's `li`.",
+    "es": "En cada nodo lista todos los patrones que coinciden, suma los mejores costos de los subárboles que el patrón deja sin cubrir y devuelve el mínimo. Un patrón que absorbe una hoja CONST se ahorra el `li` de esa hoja."
+   },
+   "tests": [
+    [
+     "best_cost(('+', ('REG', 'a'), ('CONST', 1)))",
+     "1"
+    ],
+    [
+     "best_cost(('+', ('*', ('REG', 'i'), ('CONST', 4)), ('REG', 'c')))",
+     "2"
+    ],
+    [
+     "best_cost(('*', ('REG', 'i'), ('CONST', 3)))",
+     "4"
+    ],
+    [
+     "best_cost(('MEM', ('+', ('REG', 'fp'), ('CONST', 8))))",
+     "2"
+    ],
+    [
+     "best_cost(('+', ('MEM', ('+', ('MEM', ('+', ('REG', 'fp'), ('CONST', 8))), ('*', ('REG', 'i'), ('CONST', 4)))), ('CONST', 1)))",
+     "7"
+    ],
+    [
+     "best_cost(('CONST', 5))",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-interference-edges",
+   "title": {
+    "en": "Build the interference graph",
+    "es": "Construir el grafo de interferencia"
+   },
+   "prompt": {
+    "en": "Straight-line code is a list of `(dst, [uses])`. Write `interference(code, live_out)` returning the set of edges as sorted 2-tuples. Walk backward from `live_out`; at each instruction, `dst` interferes with every variable live after it except itself; then live = (live − {dst}) ∪ uses. Finally, all variables live at the very start interfere pairwise.",
+    "es": "El código recto es una lista de `(dst, [usos])`. Escribe `interference(code, live_out)` que devuelva el conjunto de aristas como tuplas de 2 elementos ordenadas. Recorre hacia atrás desde `live_out`; en cada instrucción, `dst` interfiere con cada variable viva después de ella excepto consigo misma; luego vivas = (vivas − {dst}) ∪ usos. Al final, todas las variables vivas al comienzo interfieren de a pares."
+   },
+   "starter": "def interference(code, live_out):\n    edges = set()\n    for dst, uses in code:\n        for u in uses:\n            if u != dst:\n                edges.add(tuple(sorted((dst, u))))\n    return edges\n",
+   "solution": "def interference(code, live_out):\n    live, edges = set(live_out), set()\n    for dst, uses in reversed(code):\n        for v in live - {dst}:\n            edges.add(tuple(sorted((dst, v))))\n        live = (live - {dst}) | set(uses)\n    start = sorted(live)\n    for i, a in enumerate(start):\n        for b in start[i + 1:]:\n            edges.add((a, b))\n    return edges\n",
+   "hint": {
+    "en": "Interference is about overlapping lifetimes, not about appearing in the same instruction: in `e = a + b`, a and b may die right there and can share e's register. Use liveness to decide.",
+    "es": "La interferencia trata de vidas que se superponen, no de aparecer en la misma instrucción: en `e = a + b`, a y b pueden morir justo ahí y compartir el registro de e. Usa la vida de las variables para decidir."
+   },
+   "tests": [
+    [
+     "interference([('c', ['a', 'b'])], {'c'})",
+     "{('a', 'b')}"
+    ],
+    [
+     "interference([('t', ['a']), ('u', ['a', 't'])], {'u'})",
+     "{('a', 't')}"
+    ],
+    [
+     "interference([('x', ['p']), ('y', ['x']), ('z', ['x', 'y'])], {'z', 'x'})",
+     "{('x', 'y'), ('x', 'z')}"
+    ],
+    [
+     "interference([('d', ['a'])], {'d', 'a'})",
+     "{('a', 'd')}"
+    ],
+    [
+     "len(interference([('e', ['a', 'b']), ('f', ['e', 'c']), ('g', ['a', 'f']), ('h', ['b', 'g']), ('k', ['e', 'h']), ('d', ['k', 'f'])], {'d'}))",
+     "15"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-k-colour",
+   "title": {
+    "en": "Colour with K registers",
+    "es": "Colorear con K registros"
+   },
+   "prompt": {
+    "en": "`graph` maps each node to the set of its neighbours. Write `colour(graph, k)` using Chaitin's simplify/select: repeatedly remove a node with fewer than k remaining neighbours (pick the smallest name among them) and push it on a stack; if no such node exists, return `None` (a spill would be needed). Then pop nodes and give each the lowest colour in 0..k-1 not used by an already-coloured neighbour. Return the dict of colours.",
+    "es": "`graph` asocia cada nodo con el conjunto de sus vecinos. Escribe `colour(graph, k)` usando la simplificación y selección de Chaitin: quita una y otra vez un nodo con menos de k vecinos restantes (elige el de nombre más pequeño entre ellos) y apílalo; si no existe ninguno, devuelve `None` (haría falta derramar). Después desapila los nodos y dale a cada uno el color más bajo de 0..k-1 que no use un vecino ya coloreado. Devuelve el diccionario de colores."
+   },
+   "starter": "def colour(graph, k):\n    colours = {}\n    for n in sorted(graph):\n        used = {colours[m] for m in graph[n] if m in colours}\n        free = [c for c in range(k) if c not in used]\n        if not free:\n            return None\n        colours[n] = free[0]\n    return colours\n",
+   "solution": "def colour(graph, k):\n    left, stack = set(graph), []\n    while left:\n        easy = sorted(n for n in left if len(graph[n] & left) < k)\n        if not easy:\n            return None\n        stack.append(easy[0])\n        left.remove(easy[0])\n    colours = {}\n    for n in reversed(stack):\n        used = {colours[m] for m in graph[n] if m in colours}\n        colours[n] = min(c for c in range(k) if c not in used)\n    return colours\n",
+   "hint": {
+    "en": "Count only neighbours that are still in the graph (`graph[n] & left`). Colour in the reverse order of removal: each node then sees at most k - 1 coloured neighbours. Note that this pessimistic test gives up on a 4-cycle with k = 2 even though it is 2-colourable; Briggs' optimistic variant would try anyway.",
+    "es": "Cuenta solo los vecinos que siguen en el grafo (`graph[n] & left`). Colorea en el orden inverso al de remoción: así cada nodo ve como mucho k - 1 vecinos coloreados. Fíjate que esta prueba pesimista se rinde con un ciclo de 4 nodos y k = 2 aunque sea 2-coloreable; la variante optimista de Briggs lo intentaría igual."
+   },
+   "tests": [
+    [
+     "colour({'a': {'b'}, 'b': {'a'}}, 2)",
+     "{'b': 0, 'a': 1}"
+    ],
+    [
+     "colour({'a': {'b', 'c'}, 'b': {'a', 'c'}, 'c': {'a', 'b'}}, 2)",
+     "None"
+    ],
+    [
+     "(lambda g, c: c is not None and all(c[x] != c[y] for x in g for y in g[x]))({'a': {'b', 'd'}, 'b': {'a', 'c'}, 'c': {'b', 'd'}, 'd': {'a', 'c'}}, colour({'a': {'b', 'd'}, 'b': {'a', 'c'}, 'c': {'b', 'd'}, 'd': {'a', 'c'}}, 3))",
+     "True"
+    ],
+    [
+     "colour({'a': {'b', 'd'}, 'b': {'a', 'c'}, 'c': {'b', 'd'}, 'd': {'a', 'c'}}, 2)",
+     "None"
+    ],
+    [
+     "colour({'s': {'a', 'b', 'c'}, 'a': {'s'}, 'b': {'s'}, 'c': {'s'}}, 2)",
+     "{'s': 0, 'a': 1, 'b': 1, 'c': 1}"
+    ],
+    [
+     "colour({'x': set()}, 1)",
+     "{'x': 0}"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-frame-offsets",
+   "title": {
+    "en": "Lay out a stack frame",
+    "es": "Organizar un marco de pila"
+   },
+   "prompt": {
+    "en": "Write `frame(saved, locals_)` for a RISC-V style frame. `saved` is a list of register names saved at the top of the frame, 8 bytes each, the first one highest. `locals_` is a list of `(name, size)` placed below the saved registers in order, each aligned to its own size (sizes are 1, 2, 4 or 8). The total frame size is rounded up to a multiple of 16. Return `(size, offsets)` where `offsets` maps every name to its offset from the new `sp` (the bottom of the frame).",
+    "es": "Escribe `frame(saved, locals_)` para un marco al estilo RISC-V. `saved` es una lista de nombres de registros guardados en la parte superior del marco, de 8 bytes cada uno, el primero en la posición más alta. `locals_` es una lista de `(nombre, tamaño)` ubicados debajo de los registros guardados en orden, cada uno alineado a su propio tamaño (los tamaños son 1, 2, 4 u 8). El tamaño total del marco se redondea hacia arriba a un múltiplo de 16. Devuelve `(size, offsets)` donde `offsets` asocia cada nombre con su desplazamiento desde el nuevo `sp` (el fondo del marco)."
+   },
+   "starter": "def frame(saved, locals_):\n    used = 8 * len(saved) + sum(s for _, s in locals_)\n    size = used\n    offsets, top = {}, size\n    for r in saved:\n        top -= 8\n        offsets[r] = top\n    for name, s in locals_:\n        top -= s\n        offsets[name] = top\n    return size, offsets\n",
+   "solution": "def frame(saved, locals_):\n    depth, below_top = 0, {}\n    for r in saved:\n        depth += 8\n        below_top[r] = depth\n    for name, s in locals_:\n        depth += s\n        depth = (depth + s - 1) // s * s\n        below_top[name] = depth\n    size = (depth + 15) // 16 * 16\n    return size, {name: size - d for name, d in below_top.items()}\n",
+   "hint": {
+    "en": "Measure how far below the top of the frame each item ends (round that depth up to the item's size for alignment), then compute the total size rounded to 16 and convert each depth to an offset from sp: offset = size - depth.",
+    "es": "Mide qué tan abajo del tope del marco termina cada elemento (redondea esa profundidad al tamaño del elemento para alinearlo), después calcula el tamaño total redondeado a 16 y convierte cada profundidad en un desplazamiento desde sp: desplazamiento = tamaño - profundidad."
+   },
+   "tests": [
+    [
+     "frame(['ra', 's0'], [])",
+     "(16, {'ra': 8, 's0': 0})"
+    ],
+    [
+     "frame(['ra'], [('x', 4)])",
+     "(16, {'ra': 8, 'x': 4})"
+    ],
+    [
+     "frame(['ra', 's0'], [('c', 1), ('n', 4)])",
+     "(32, {'ra': 24, 's0': 16, 'c': 15, 'n': 8})"
+    ],
+    [
+     "frame([], [('buf', 8), ('flag', 1)])",
+     "(16, {'buf': 8, 'flag': 7})"
+    ],
+    [
+     "frame(['ra', 's0', 's1'], [('p', 8)])",
+     "(32, {'ra': 24, 's0': 16, 's1': 8, 'p': 0})"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-cheney-order",
+   "title": {
+    "en": "Cheney's copy order",
+    "es": "El orden de copia de Cheney"
+   },
+   "prompt": {
+    "en": "`heap` maps each object name to the list of names it points to. Write `cheney(heap, roots)` returning the list of object names in the order a Cheney copying collector places them in to-space: first each root in order (skipping ones already copied), then scan to-space from the start, copying each scanned object's children in field order when they have not been copied yet.",
+    "es": "`heap` asocia el nombre de cada objeto con la lista de nombres a los que apunta. Escribe `cheney(heap, roots)` que devuelva la lista de nombres de objetos en el orden en que un recolector de copia de Cheney los coloca en el espacio destino: primero cada raíz en orden (saltando las ya copiadas), y luego recorre el espacio destino desde el inicio, copiando los hijos de cada objeto recorrido en el orden de sus campos si todavía no se copiaron."
+   },
+   "starter": "def cheney(heap, roots):\n    out = []\n\n    def visit(o):\n        if o not in out:\n            out.append(o)\n            for c in heap[o]:\n                visit(c)\n\n    for r in roots:\n        visit(r)\n    return out\n",
+   "solution": "def cheney(heap, roots):\n    to_space = []\n    for r in roots:\n        if r not in to_space:\n            to_space.append(r)\n    scan = 0\n    while scan < len(to_space):\n        for child in heap[to_space[scan]]:\n            if child not in to_space:\n                to_space.append(child)\n        scan += 1\n    return to_space\n",
+   "hint": {
+    "en": "The starter copies depth-first. Cheney never recurses: to-space is the queue, and the `scan` index walks it while new copies are appended at the end, which gives breadth-first order.",
+    "es": "El código inicial copia en profundidad. Cheney nunca usa recursión: el espacio destino es la cola, y el índice `scan` la recorre mientras las copias nuevas se agregan al final, lo que da un orden en anchura."
+   },
+   "tests": [
+    [
+     "cheney({'A': ['C'], 'B': [], 'C': ['F', 'A'], 'D': ['B'], 'E': ['H'], 'F': [], 'G': ['E'], 'H': ['G']}, ['D', 'C'])",
+     "['D', 'C', 'B', 'F', 'A']"
+    ],
+    [
+     "cheney({'r': ['a', 'b'], 'a': ['c'], 'b': ['d'], 'c': [], 'd': []}, ['r'])",
+     "['r', 'a', 'b', 'c', 'd']"
+    ],
+    [
+     "cheney({'x': ['x']}, ['x', 'x'])",
+     "['x']"
+    ],
+    [
+     "cheney({'p': [], 'q': []}, [])",
+     "[]"
+    ],
+    [
+     "cheney({'a': ['b'], 'b': ['c'], 'c': ['a']}, ['b'])",
+     "['b', 'c', 'a']"
+    ]
+   ]
+  },
+  {
+   "id": "cmp-minor-gc",
+   "title": {
+    "en": "A minor collection with a remembered set",
+    "es": "Una recolección menor con conjunto recordado"
+   },
+   "prompt": {
+    "en": "Write `minor_gc(objects, young, roots, remembered)`. `objects` maps every object to the list of objects it points to, `young` is the set of young objects, `roots` the list of root objects, and `remembered` the set of old objects recorded by the write barrier. Trace only young objects, starting from the young roots and from the young targets of remembered objects. Return the sorted list of young objects that survive.",
+    "es": "Escribe `minor_gc(objects, young, roots, remembered)`. `objects` asocia cada objeto con la lista de objetos a los que apunta, `young` es el conjunto de objetos jóvenes, `roots` la lista de objetos raíz y `remembered` el conjunto de objetos viejos registrados por la barrera de escritura. Recorre solo los objetos jóvenes, empezando por las raíces jóvenes y por los destinos jóvenes de los objetos recordados. Devuelve la lista ordenada de los objetos jóvenes que sobreviven."
+   },
+   "starter": "def minor_gc(objects, young, roots, remembered):\n    live, stack = set(), [r for r in roots if r in young]\n    while stack:\n        o = stack.pop()\n        if o not in live:\n            live.add(o)\n            stack += [t for t in objects[o] if t in young]\n    return sorted(live)\n",
+   "solution": "def minor_gc(objects, young, roots, remembered):\n    stack = [r for r in roots if r in young]\n    for old in remembered:\n        stack += [t for t in objects[old] if t in young]\n    live = set()\n    while stack:\n        o = stack.pop()\n        if o not in live:\n            live.add(o)\n            stack += [t for t in objects[o] if t in young]\n    return sorted(live)\n",
+   "hint": {
+    "en": "The remembered set is the reason minor collections are correct: treat the young objects pointed to by remembered old objects as additional roots.",
+    "es": "El conjunto recordado es lo que hace correctas a las recolecciones menores: trata a los objetos jóvenes apuntados por objetos viejos recordados como raíces adicionales."
+   },
+   "tests": [
+    [
+     "minor_gc({'config': ['cache'], 'cache': [], 't0': []}, {'cache', 't0'}, ['config'], {'config'})",
+     "['cache']"
+    ],
+    [
+     "minor_gc({'config': ['cache'], 'cache': [], 't0': []}, {'cache', 't0'}, ['config'], set())",
+     "[]"
+    ],
+    [
+     "minor_gc({'r': ['a'], 'a': ['b'], 'b': [], 'c': []}, {'r', 'a', 'b', 'c'}, ['r'], set())",
+     "['a', 'b', 'r']"
+    ],
+    [
+     "minor_gc({'old': ['y1'], 'y1': ['y2'], 'y2': [], 'y3': ['y1']}, {'y1', 'y2', 'y3'}, [], {'old'})",
+     "['y1', 'y2']"
+    ],
+    [
+     "minor_gc({'o1': ['o2'], 'o2': ['y'], 'y': []}, {'y'}, ['o1'], set())",
+     "[]"
     ]
    ]
   }
