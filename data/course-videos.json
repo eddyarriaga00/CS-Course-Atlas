@@ -12476,6 +12476,142 @@
     }
    }
   },
+  "nc-conditioning-stability": {
+   "topics": {
+    "Condition Numbers of Problems": {
+     "id": "a5oQktSURoE",
+     "type": "video",
+     "title": "FNC 1.2: Condition numbers",
+     "channel": "Toby Driscoll"
+    },
+    "Forward and Backward Error": {
+     "id": "bLcu6VVunDA",
+     "type": "video",
+     "title": "Forward vs. backward error analysis",
+     "channel": "Melvin Leok"
+    },
+    "Stable and Unstable Algorithms": {
+     "id": "GgEPL3_wlDo",
+     "type": "video",
+     "title": "FNC 1.3: Stability",
+     "channel": "Toby Driscoll"
+    },
+    "Error-Free Transformations and Compensated Sums": {
+     "id": "VlNr4aqL2bM",
+     "type": "video",
+     "title": "Lecture 2023-1 Session 04: Numerical Methods: Computer Arithmetics (4/4): Summation",
+     "channel": "finmath"
+    },
+    "Interval Arithmetic": {
+     "id": "1ADzfsVp4OI",
+     "type": "video",
+     "title": "David Sanders: Validated numerics in Julia",
+     "channel": "The Julia Programming Language"
+    }
+   }
+  },
+  "nc-iterative-solvers": {
+   "topics": {
+    "Sparse Matrix Formats": {
+     "id": "a2LXVFmGH_Q",
+     "type": "video",
+     "title": "Compressed Sparse Row (CSR) | Sparse Matrices | with implementation in C",
+     "channel": "Machine Learning & Simulation"
+    },
+    "Convergence of Stationary Methods": {
+     "id": "CEOfbK7v81s",
+     "type": "video",
+     "title": "Rate of Convergence of Iterative Methods - Jacobi & Gauss-Seidal | Spectral Radius",
+     "channel": "The Learning Field"
+    },
+    "Successive Over-Relaxation": {
+     "id": "QpzOttega9s",
+     "type": "video",
+     "title": "Jacobi, Gauss-Seidel and SOR Methods | Lecture 66 | Numerical Methods for Engineers",
+     "channel": "Jeffrey Chasnov"
+    },
+    "The Conjugate Gradient Method": {
+     "id": "nHoDQTtC2AU",
+     "type": "video",
+     "title": "Numerical Algorithms for Computing & ML, fall 2025 (lecture 18): Conjugate gradient algorithm",
+     "channel": "Justin Solomon"
+    },
+    "Preconditioning": {
+     "id": "UCXqn3QpqB0",
+     "type": "video",
+     "title": "Conjugate gradients preconditioning (part 1)",
+     "channel": "Elias Jarlebring"
+    }
+   }
+  },
+  "nc-optimization": {
+   "topics": {
+    "Golden-Section Search and Brent's Method": {
+     "id": "BQm7uTYC0sg",
+     "type": "video",
+     "title": "Brent's Minimization Method",
+     "channel": "Oscar Veliz"
+    },
+    "Gradient Descent and Line Search": {
+     "id": "Jxh2kqVz6lk",
+     "type": "video",
+     "title": "The Armijo and Wolfe conditions (DS4DS 3.07)",
+     "channel": "Data Science for Dynamical Systems (DS4DS)"
+    },
+    "Newton and Quasi-Newton Methods": {
+     "id": "mRo-NUGYZ9w",
+     "type": "video",
+     "title": "Harvard AM205 video 4.9 - Quasi-Newton methods",
+     "channel": "Chris Rycroft"
+    },
+    "The Nelder–Mead Method": {
+     "id": "vOYlVvT3W80",
+     "type": "video",
+     "title": "Stats 102A Lesson 8-2 Nelder Mead Method / Algorithm",
+     "channel": "Miles Chen"
+    },
+    "Constrained Optimization": {
+     "id": "RTEpONXUJyE",
+     "type": "video",
+     "title": "Converting Constrained Optimization to Unconstrained Optimization Using the Penalty Method",
+     "channel": "Christopher Lum"
+    }
+   }
+  },
+  "nc-fft-monte-carlo": {
+   "topics": {
+    "The Discrete Fourier Transform": {
+     "id": "nl9TZanwbBk",
+     "type": "video",
+     "title": "The Discrete Fourier Transform (DFT)",
+     "channel": "Steve Brunton"
+    },
+    "The Fast Fourier Transform": {
+     "id": "h7apO7q16V0",
+     "type": "video",
+     "title": "The Fast Fourier Transform (FFT): Most Ingenious Algorithm Ever?",
+     "channel": "Reducible"
+    },
+    "Convolution and Spectral Methods": {
+     "id": "KuXjwB4LzSA",
+     "type": "video",
+     "title": "But what is a convolution?",
+     "channel": "3Blue1Brown"
+    },
+    "Monte Carlo and Variance Reduction": {
+     "id": "C3p2wI4RAi8",
+     "type": "video",
+     "title": "Importance Sampling",
+     "channel": "Mutual Information"
+    },
+    "Finite Differences for the Heat Equation": {
+     "id": "QUiUGNwNNmo",
+     "type": "video",
+     "title": "Von Neumann Stability Analysis of the FTCS Scheme | Lecture 70 | Numerical Methods for Engineers",
+     "channel": "Jeffrey Chasnov"
+    }
+   }
+  },
   "cl-foundations": {
    "topics": {
     "What the Cloud Is": {

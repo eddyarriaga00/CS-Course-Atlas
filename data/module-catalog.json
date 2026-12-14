@@ -369,6 +369,10 @@
   "nc-roots-interp",
   "nc-linear",
   "nc-calculus-odes",
+  "nc-conditioning-stability",
+  "nc-iterative-solvers",
+  "nc-optimization",
+  "nc-fft-monte-carlo",
   "cl-foundations",
   "cl-infrastructure",
   "cl-scaling",
@@ -725,6 +729,10 @@
   "nc-roots-interp": "numerical-computing",
   "nc-linear": "numerical-computing",
   "nc-calculus-odes": "numerical-computing",
+  "nc-conditioning-stability": "numerical-computing",
+  "nc-iterative-solvers": "numerical-computing",
+  "nc-optimization": "numerical-computing",
+  "nc-fft-monte-carlo": "numerical-computing",
   "cl-foundations": "cloud-computing",
   "cl-infrastructure": "cloud-computing",
   "cl-scaling": "cloud-computing",
@@ -6076,6 +6084,74 @@
    "es": {
     "title": "Integración y ecuaciones diferenciales",
     "description": "El cálculo hecho por computadoras: el compromiso entre truncamiento y redondeo en la derivación numérica y el tamaño de paso óptimo, la cuadratura adaptativa de Simpson y la de Gauss-Legendre, la integración de Monte Carlo con semilla y su error 1/sqrt(n), Euler y Runge-Kutta de cuarto orden para EDO con su error medido frente al tamaño de paso, y la estabilidad y la rigidez, donde Euler explícito explota y Euler implícito no."
+   }
+  },
+  {
+   "id": "nc-conditioning-stability",
+   "title": "Conditioning and Stability",
+   "description": "Why some answers cannot be trusted and whose fault it is: the condition number of a problem, forward versus backward error and the rule forward ≤ condition × backward, stable and unstable algorithms for the same problem (recurrences, one-pass variance), error-free transformations with TwoSum and TwoProduct, Neumaier and pairwise summation and compensated dot products, and interval arithmetic with outward rounding, the dependency problem and Rump's example.",
+   "difficulty": "advanced",
+   "topics": [
+    "Condition Numbers of Problems",
+    "Forward and Backward Error",
+    "Stable and Unstable Algorithms",
+    "Error-Free Transformations and Compensated Sums",
+    "Interval Arithmetic"
+   ],
+   "es": {
+    "title": "Condicionamiento y estabilidad",
+    "description": "Por qué no se puede confiar en algunas respuestas y de quién es la culpa: el número de condición de un problema, el error hacia adelante frente al error hacia atrás y la regla adelante ≤ condición × atrás, algoritmos estables e inestables para el mismo problema (recurrencias, varianza en una pasada), transformaciones sin error con TwoSum y TwoProduct, suma de Neumaier y por pares y productos punto compensados, y aritmética de intervalos con redondeo hacia afuera, el problema de la dependencia y el ejemplo de Rump."
+   }
+  },
+  {
+   "id": "nc-iterative-solvers",
+   "title": "Sparse and Iterative Solvers",
+   "description": "Solving the huge sparse systems that come from grids and networks: COO, CSR and CSC storage with matrix-vector products and transposes, Jacobi and Gauss-Seidel analysed through the spectral radius of the iteration matrix, successive over-relaxation with the optimal omega, the conjugate gradient method with A-orthogonal directions and its sqrt(cond) iteration count, and preconditioning with Jacobi scaling and incomplete Cholesky IC(0).",
+   "difficulty": "advanced",
+   "topics": [
+    "Sparse Matrix Formats",
+    "Convergence of Stationary Methods",
+    "Successive Over-Relaxation",
+    "The Conjugate Gradient Method",
+    "Preconditioning"
+   ],
+   "es": {
+    "title": "Solucionadores dispersos e iterativos",
+    "description": "Resolver los enormes sistemas dispersos que salen de mallas y redes: almacenamiento COO, CSR y CSC con productos matriz-vector y transpuestas, Jacobi y Gauss-Seidel analizados con el radio espectral de la matriz de iteración, la sobrerrelajación sucesiva con el omega óptimo, el método del gradiente conjugado con direcciones A-ortogonales y su número de iteraciones proporcional a sqrt(cond), y el precondicionamiento con escalado de Jacobi y Cholesky incompleto IC(0)."
+   }
+  },
+  {
+   "id": "nc-optimization",
+   "title": "Numerical Optimization",
+   "description": "Finding minima the way optimisation libraries do: golden-section search and Brent's method in one dimension, gradient descent with Armijo backtracking and its (κ-1)/(κ+1) zigzag rate, Newton's method and BFGS on Rosenbrock's banana with quadratic and superlinear convergence, the derivative-free Nelder–Mead simplex, and constrained problems with quadratic penalties, augmented Lagrangians, projected gradients and KKT checks.",
+   "difficulty": "advanced",
+   "topics": [
+    "Golden-Section Search and Brent's Method",
+    "Gradient Descent and Line Search",
+    "Newton and Quasi-Newton Methods",
+    "The Nelder–Mead Method",
+    "Constrained Optimization"
+   ],
+   "es": {
+    "title": "Optimización numérica",
+    "description": "Encontrar mínimos como lo hacen las bibliotecas de optimización: la búsqueda de la sección áurea y el método de Brent en una dimensión, el descenso por gradiente con retroceso de Armijo y su tasa en zigzag (κ-1)/(κ+1), el método de Newton y BFGS sobre la banana de Rosenbrock con convergencia cuadrática y superlineal, el símplex de Nelder–Mead sin derivadas, y problemas con restricciones mediante penalizaciones cuadráticas, lagrangianos aumentados, gradientes proyectados y comprobaciones KKT."
+   }
+  },
+  {
+   "id": "nc-fft-monte-carlo",
+   "title": "Fourier, Monte Carlo and PDE Simulation",
+   "description": "Three pillars of scientific computing and a capstone that combines them: the discrete Fourier transform with frequencies, phases, aliasing and Parseval, the radix-2 fast Fourier transform and its n log n cost, convolution by FFT for polynomial and big-integer products and spectral differentiation, Monte Carlo with antithetic, control-variate, importance and stratified sampling, and finite differences for the heat equation with the r ≤ 1/2 stability limit, implicit and Crank–Nicolson schemes; the capstone simulates heat on a ring spectrally, by finite differences and with random walkers.",
+   "difficulty": "advanced",
+   "topics": [
+    "The Discrete Fourier Transform",
+    "The Fast Fourier Transform",
+    "Convolution and Spectral Methods",
+    "Monte Carlo and Variance Reduction",
+    "Finite Differences for the Heat Equation"
+   ],
+   "es": {
+    "title": "Fourier, Monte Carlo y simulación de EDP",
+    "description": "Tres pilares del cómputo científico y un proyecto final que los combina: la transformada discreta de Fourier con frecuencias, fases, aliasing y Parseval, la transformada rápida de Fourier de base 2 y su costo n log n, la convolución con FFT para productos de polinomios y de enteros grandes y la derivación espectral, Monte Carlo con muestreo antitético, variables de control, muestreo por importancia y estratificado, y diferencias finitas para la ecuación del calor con el límite de estabilidad r ≤ 1/2 y los esquemas implícito y de Crank–Nicolson; el proyecto final simula el calor en un anillo de forma espectral, con diferencias finitas y con caminantes aleatorios."
    }
   },
   {

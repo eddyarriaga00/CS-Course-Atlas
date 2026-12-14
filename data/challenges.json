@@ -55459,6 +55459,84 @@
      "False"
     ]
    ]
+  },
+  {
+   "id": "nc-ulp-distance",
+   "title": {
+    "en": "Distance in ulps",
+    "es": "Distancia en ulps"
+   },
+   "prompt": {
+    "en": "Write `ulps_between(a, b)` for two non-negative finite doubles: reinterpret each as a 64-bit integer with `struct` (`'<d'` packed, `'<q'` unpacked) and return how many representable doubles you step through to go from one to the other.",
+    "es": "Escribe `ulps_between(a, b)` para dos doubles finitos no negativos: reinterpreta cada uno como entero de 64 bits con `struct` (empaquetado con `'<d'`, desempaquetado con `'<q'`) y devuelve cuántos doubles representables recorres para ir de uno al otro."
+   },
+   "starter": "import struct\n\ndef ulps_between(a, b):\n    # TODO: compare bit patterns, not values\n    return int(abs(b - a) / 2.220446049250313e-16)\n",
+   "solution": "import struct\n\ndef ulps_between(a, b):\n    ia = struct.unpack('<q', struct.pack('<d', a))[0]\n    ib = struct.unpack('<q', struct.pack('<d', b))[0]\n    return abs(ib - ia)\n",
+   "hint": {
+    "en": "For non-negative doubles the bit patterns, read as integers, are ordered like the values and consecutive doubles differ by 1, so the distance in ulps is just the difference of the two integers.",
+    "es": "Para doubles no negativos, los patrones de bits leídos como enteros están ordenados igual que los valores y los doubles consecutivos difieren en 1, así que la distancia en ulps es simplemente la diferencia de los dos enteros."
+   },
+   "tests": [
+    [
+     "ulps_between(1.0, 1.0000000000000002)",
+     "1"
+    ],
+    [
+     "ulps_between(1.0, 2.0)",
+     "2 ** 52"
+    ],
+    [
+     "ulps_between(0.0, 5e-324)",
+     "1"
+    ],
+    [
+     "ulps_between(0.1, 0.1)",
+     "0"
+    ],
+    [
+     "ulps_between(0.1, 0.30000000000000004 - 0.2)",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "nc-pairwise-sum",
+   "title": {
+    "en": "Pairwise summation",
+    "es": "Suma por pares"
+   },
+   "prompt": {
+    "en": "Write `pairwise(xs)` that sums a list of floats by recursive halving: lists of length 0, 1 or 2 are summed with a plain loop starting at 0.0; longer lists return `pairwise(left half) + pairwise(right half)` with the split at `len(xs) // 2`.",
+    "es": "Escribe `pairwise(xs)` que sume una lista de flotantes partiéndola a la mitad de forma recursiva: las listas de largo 0, 1 o 2 se suman con un ciclo simple que empieza en 0.0; las más largas devuelven `pairwise(mitad izquierda) + pairwise(mitad derecha)`, partiendo en `len(xs) // 2`."
+   },
+   "starter": "def pairwise(xs):\n    # TODO: recursive halving; this is the naive loop\n    t = 0.0\n    for x in xs:\n        t += x\n    return t\n",
+   "solution": "def pairwise(xs):\n    if len(xs) <= 2:\n        t = 0.0\n        for x in xs:\n            t += x\n        return t\n    m = len(xs) // 2\n    return pairwise(xs[:m]) + pairwise(xs[m:])\n",
+   "hint": {
+    "en": "The recursion depth is log2(n), and every addition combines two partial sums of similar size, so the error bound grows like log n instead of n. Keep the base case exactly as specified so the rounding matches.",
+    "es": "La profundidad de la recursión es log2(n), y cada suma combina dos sumas parciales de tamaño parecido, así que la cota del error crece como log n en lugar de n. Respeta el caso base tal como se especifica para que el redondeo coincida."
+   },
+   "tests": [
+    [
+     "pairwise([0.1] * 1000)",
+     "100.0"
+    ],
+    [
+     "pairwise([0.1] * 10)",
+     "1.0"
+    ],
+    [
+     "pairwise([])",
+     "0.0"
+    ],
+    [
+     "pairwise([0.5, 0.25])",
+     "0.75"
+    ],
+    [
+     "pairwise([0.1] * 1024)",
+     "102.4"
+    ]
+   ]
   }
  ],
  "nc-roots-interp": [
@@ -55593,6 +55671,76 @@
      "None"
     ]
    ]
+  },
+  {
+   "id": "nc-chebyshev-nodes",
+   "title": {
+    "en": "Chebyshev nodes",
+    "es": "Nodos de Chebyshev"
+   },
+   "prompt": {
+    "en": "Write `chebyshev(n, a, b)` that returns the n Chebyshev points of the first kind mapped to `[a, b]`: `(a + b)/2 + (b - a)/2 * cos((2k + 1) * pi / (2n))` for k = 0..n-1, sorted ascending and rounded to 6 decimals (add `0.0` after rounding so -0.0 becomes 0.0).",
+    "es": "Escribe `chebyshev(n, a, b)` que devuelva los n puntos de Chebyshev de primera especie llevados a `[a, b]`: `(a + b)/2 + (b - a)/2 * cos((2k + 1) * pi / (2n))` para k = 0..n-1, ordenados de menor a mayor y redondeados a 6 decimales (suma `0.0` después de redondear para que -0.0 se vuelva 0.0)."
+   },
+   "starter": "import math\n\ndef chebyshev(n, a, b):\n    # TODO: these are equally spaced, the cause of Runge's phenomenon\n    return [round(a + (b - a) * k / (n - 1), 6) for k in range(n)]\n",
+   "solution": "import math\n\ndef chebyshev(n, a, b):\n    pts = [(a + b) / 2 + (b - a) / 2 * math.cos((2 * k + 1) * math.pi / (2 * n)) for k in range(n)]\n    return sorted(round(p, 6) + 0.0 for p in pts)\n",
+   "hint": {
+    "en": "The cosine gives points in decreasing order on [-1, 1]; scale by (b - a)/2, shift by the midpoint and sort. The points crowd toward the ends, which is what tames the interpolation error there.",
+    "es": "El coseno da puntos en orden decreciente en [-1, 1]; escala por (b - a)/2, desplaza por el punto medio y ordena. Los puntos se amontonan hacia los extremos, y eso es lo que doma el error de interpolación ahí."
+   },
+   "tests": [
+    [
+     "chebyshev(2, -1.0, 1.0)",
+     "[-0.707107, 0.707107]"
+    ],
+    [
+     "chebyshev(3, -1.0, 1.0)",
+     "[-0.866025, 0.0, 0.866025]"
+    ],
+    [
+     "chebyshev(1, 0.0, 4.0)",
+     "[2.0]"
+    ],
+    [
+     "chebyshev(4, 0.0, 2.0)",
+     "[0.076120, 0.617317, 1.382683, 1.92388]"
+    ]
+   ]
+  },
+  {
+   "id": "nc-divided-diff",
+   "title": {
+    "en": "Divided differences",
+    "es": "Diferencias divididas"
+   },
+   "prompt": {
+    "en": "Write `divided_differences(xs, ys)` that returns the Newton coefficients `[f[x0], f[x0,x1], f[x0,x1,x2], ...]` of the interpolating polynomial, each rounded to 6 decimals.",
+    "es": "Escribe `divided_differences(xs, ys)` que devuelva los coeficientes de Newton `[f[x0], f[x0,x1], f[x0,x1,x2], ...]` del polinomio interpolante, cada uno redondeado a 6 decimales."
+   },
+   "starter": "def divided_differences(xs, ys):\n    # TODO: build the table column by column\n    return [round(y, 6) for y in ys]\n",
+   "solution": "def divided_differences(xs, ys):\n    n = len(xs)\n    col = [float(y) for y in ys]\n    coef = [col[0]]\n    for level in range(1, n):\n        col = [(col[i + 1] - col[i]) / (xs[i + level] - xs[i]) for i in range(n - level)]\n        coef.append(col[0])\n    return [round(c, 6) for c in coef]\n",
+   "hint": {
+    "en": "Each new column divides differences of the previous column by `xs[i + level] - xs[i]`; the first entry of every column is the next Newton coefficient.",
+    "es": "Cada columna nueva divide diferencias de la columna anterior entre `xs[i + level] - xs[i]`; la primera entrada de cada columna es el siguiente coeficiente de Newton."
+   },
+   "tests": [
+    [
+     "divided_differences([0, 1, 2], [1, 3, 7])",
+     "[1.0, 2.0, 1.0]"
+    ],
+    [
+     "divided_differences([1, 2, 4], [1, 4, 16])",
+     "[1.0, 3.0, 1.0]"
+    ],
+    [
+     "divided_differences([0, 1, 2, 3], [0, 1, 8, 27])",
+     "[0.0, 1.0, 3.0, 1.0]"
+    ],
+    [
+     "divided_differences([0, 2], [5, 5])",
+     "[5.0, 0.0]"
+    ]
+   ]
   }
  ],
  "nc-linear": [
@@ -55725,6 +55873,76 @@
     [
      "cond_inf([[1e-17, 1], [1, 1]])",
      "4.0"
+    ]
+   ]
+  },
+  {
+   "id": "nc-thomas",
+   "title": {
+    "en": "The Thomas algorithm",
+    "es": "El algoritmo de Thomas"
+   },
+   "prompt": {
+    "en": "Write `thomas(a, b, c, d)` that solves a tridiagonal system with sub-diagonal `a` (a[0] unused), diagonal `b`, super-diagonal `c` (c[-1] unused) and right-hand side `d`, all lists of length n, and returns x rounded to 6 decimals.",
+    "es": "Escribe `thomas(a, b, c, d)` que resuelva un sistema tridiagonal con subdiagonal `a` (a[0] no se usa), diagonal `b`, superdiagonal `c` (c[-1] no se usa) y lado derecho `d`, todas listas de largo n, y devuelva x redondeado a 6 decimales."
+   },
+   "starter": "def thomas(a, b, c, d):\n    # TODO: forward sweep, then back substitution\n    return [round(di / bi, 6) for di, bi in zip(d, b)]\n",
+   "solution": "def thomas(a, b, c, d):\n    n = len(d)\n    cp, dp = [0.0] * n, [0.0] * n\n    for i in range(n):\n        m = b[i] - (a[i] * cp[i - 1] if i else 0.0)\n        cp[i] = c[i] / m if i + 1 < n else 0.0\n        dp[i] = (d[i] - (a[i] * dp[i - 1] if i else 0.0)) / m\n    x = [0.0] * n\n    for i in reversed(range(n)):\n        x[i] = dp[i] - (cp[i] * x[i + 1] if i + 1 < n else 0.0)\n    return [round(v, 6) for v in x]\n",
+   "hint": {
+    "en": "Forward sweep: `m = b[i] - a[i] * c'[i-1]`, `c'[i] = c[i] / m`, `d'[i] = (d[i] - a[i] * d'[i-1]) / m`. Back substitution: `x[n-1] = d'[n-1]`, then `x[i] = d'[i] - c'[i] * x[i+1]`.",
+    "es": "Barrido hacia adelante: `m = b[i] - a[i] * c'[i-1]`, `c'[i] = c[i] / m`, `d'[i] = (d[i] - a[i] * d'[i-1]) / m`. Sustitución hacia atrás: `x[n-1] = d'[n-1]`, luego `x[i] = d'[i] - c'[i] * x[i+1]`."
+   },
+   "tests": [
+    [
+     "thomas([0, -1, -1], [2, 2, 2], [-1, -1, 0], [1, 0, 1])",
+     "[1.0, 1.0, 1.0]"
+    ],
+    [
+     "thomas([0, 1], [4, 4], [1, 0], [5, 5])",
+     "[1.0, 1.0]"
+    ],
+    [
+     "thomas([0, -1, -1, -1], [2, 2, 2, 2], [-1, -1, -1, 0], [1, 1, 1, 1])",
+     "[2.0, 3.0, 3.0, 2.0]"
+    ],
+    [
+     "thomas([0], [5], [0], [10])",
+     "[2.0]"
+    ]
+   ]
+  },
+  {
+   "id": "nc-cholesky",
+   "title": {
+    "en": "Cholesky factorisation",
+    "es": "Factorización de Cholesky"
+   },
+   "prompt": {
+    "en": "Write `cholesky(A)` for a symmetric matrix (list of lists): return the lower-triangular L with `A = L Lᵀ`, entries rounded to 6 decimals, or `None` if a diagonal value under the square root is not positive (A is not positive definite).",
+    "es": "Escribe `cholesky(A)` para una matriz simétrica (lista de listas): devuelve la L triangular inferior con `A = L Lᵀ`, con entradas redondeadas a 6 decimales, o `None` si un valor diagonal bajo la raíz cuadrada no es positivo (A no es definida positiva)."
+   },
+   "starter": "import math\n\ndef cholesky(A):\n    # TODO: column by column, with a square root on the diagonal\n    n = len(A)\n    return [[round(math.sqrt(abs(A[i][j])), 6) if j <= i else 0.0 for j in range(n)] for i in range(n)]\n",
+   "solution": "import math\n\ndef cholesky(A):\n    n = len(A)\n    L = [[0.0] * n for _ in range(n)]\n    for j in range(n):\n        s = A[j][j] - sum(L[j][k] * L[j][k] for k in range(j))\n        if s <= 0:\n            return None\n        L[j][j] = math.sqrt(s)\n        for i in range(j + 1, n):\n            L[i][j] = (A[i][j] - sum(L[i][k] * L[j][k] for k in range(j))) / L[j][j]\n    return [[round(v, 6) for v in row] for row in L]\n",
+   "hint": {
+    "en": "For each column j: `L[j][j] = sqrt(A[j][j] - Σ_k L[j][k]²)`, then for rows below `L[i][j] = (A[i][j] - Σ_k L[i][k] L[j][k]) / L[j][j]`, with k < j.",
+    "es": "Para cada columna j: `L[j][j] = sqrt(A[j][j] - Σ_k L[j][k]²)`, y para las filas de abajo `L[i][j] = (A[i][j] - Σ_k L[i][k] L[j][k]) / L[j][j]`, con k < j."
+   },
+   "tests": [
+    [
+     "cholesky([[4.0, 2.0], [2.0, 5.0]])",
+     "[[2.0, 0.0], [1.0, 2.0]]"
+    ],
+    [
+     "cholesky([[1.0, 2.0], [2.0, 1.0]])",
+     "None"
+    ],
+    [
+     "cholesky([[9.0, 3.0, 3.0], [3.0, 5.0, 1.0], [3.0, 1.0, 6.0]])",
+     "[[3.0, 0.0, 0.0], [1.0, 2.0, 0.0], [1.0, 0.0, 2.236068]]"
+    ],
+    [
+     "cholesky([[2.0, 0.0], [0.0, 8.0]])",
+     "[[1.414214, 0.0], [0.0, 2.828427]]"
     ]
    ]
   }
@@ -55867,6 +56085,944 @@
     [
      "euler_after(-10, 0.05, 3)",
      "0.125"
+    ]
+   ]
+  },
+  {
+   "id": "nc-richardson",
+   "title": {
+    "en": "Richardson extrapolation",
+    "es": "Extrapolación de Richardson"
+   },
+   "prompt": {
+    "en": "Write `trap(f, a, b, n)` (composite trapezoid rule with n panels) and `richardson(f, a, b, n)` that returns `(4 * trap(f, a, b, 2n) - trap(f, a, b, n)) / 3`, both rounded to 10 decimals.",
+    "es": "Escribe `trap(f, a, b, n)` (regla del trapecio compuesta con n paneles) y `richardson(f, a, b, n)` que devuelva `(4 * trap(f, a, b, 2n) - trap(f, a, b, n)) / 3`, ambas redondeadas a 10 decimales."
+   },
+   "starter": "def trap(f, a, b, n):\n    h = (b - a) / n\n    s = (f(a) + f(b)) / 2\n    for i in range(1, n):\n        s += f(a + i * h)\n    return round(s * h, 10)\n\ndef richardson(f, a, b, n):\n    # TODO: combine two trapezoid estimates to cancel the h^2 error\n    return trap(f, a, b, 2 * n)\n",
+   "solution": "def trap_raw(f, a, b, n):\n    h = (b - a) / n\n    s = (f(a) + f(b)) / 2\n    for i in range(1, n):\n        s += f(a + i * h)\n    return s * h\n\ndef trap(f, a, b, n):\n    return round(trap_raw(f, a, b, n), 10)\n\ndef richardson(f, a, b, n):\n    return round((4 * trap_raw(f, a, b, 2 * n) - trap_raw(f, a, b, n)) / 3, 10)\n",
+   "hint": {
+    "en": "Compute the two trapezoid values unrounded, combine them, and round only the final answer. For cubics the result is exact, since Richardson-extrapolated trapezoid is Simpson's rule.",
+    "es": "Calcula los dos valores del trapecio sin redondear, combínalos y redondea solo la respuesta final. Para cúbicas el resultado es exacto, porque el trapecio extrapolado con Richardson es la regla de Simpson."
+   },
+   "tests": [
+    [
+     "trap(lambda x: x * x, 0.0, 1.0, 2)",
+     "0.375"
+    ],
+    [
+     "richardson(lambda x: x * x, 0.0, 1.0, 1)",
+     "0.3333333333"
+    ],
+    [
+     "richardson(lambda x: x * x * x, 0.0, 2.0, 1)",
+     "4.0"
+    ],
+    [
+     "richardson(lambda x: 1 / (1 + x), 0.0, 1.0, 4)",
+     "0.6931545307"
+    ]
+   ]
+  },
+  {
+   "id": "nc-heun-step",
+   "title": {
+    "en": "Heun's method",
+    "es": "El método de Heun"
+   },
+   "prompt": {
+    "en": "Write `heun_step(f, t, y, h)` for a scalar ODE y' = f(t, y): predict with Euler, `k1 = f(t, y)`, `k2 = f(t + h, y + h k1)`, and return `y + h (k1 + k2) / 2` rounded to 10 decimals. Also write `heun(f, t0, y0, h, steps)` that applies it repeatedly and returns the final y rounded to 10 decimals.",
+    "es": "Escribe `heun_step(f, t, y, h)` para una EDO escalar y' = f(t, y): predice con Euler, `k1 = f(t, y)`, `k2 = f(t + h, y + h k1)`, y devuelve `y + h (k1 + k2) / 2` redondeado a 10 decimales. Escribe también `heun(f, t0, y0, h, steps)` que lo aplique repetidamente y devuelva el y final redondeado a 10 decimales."
+   },
+   "starter": "def heun_step(f, t, y, h):\n    # TODO: average the slopes at both ends\n    return round(y + h * f(t, y), 10)\n\ndef heun(f, t0, y0, h, steps):\n    y = y0\n    for i in range(steps):\n        y = heun_step(f, t0 + i * h, y, h)\n    return y\n",
+   "solution": "def heun_raw(f, t, y, h):\n    k1 = f(t, y)\n    k2 = f(t + h, y + h * k1)\n    return y + h * (k1 + k2) / 2\n\ndef heun_step(f, t, y, h):\n    return round(heun_raw(f, t, y, h), 10)\n\ndef heun(f, t0, y0, h, steps):\n    y = y0\n    for i in range(steps):\n        y = heun_raw(f, t0 + i * h, y, h)\n    return round(y, 10)\n",
+   "hint": {
+    "en": "Heun's method (explicit trapezoid, RK2) uses the slope at the start and the slope at the Euler-predicted end, and averages them. Do not round inside the loop of `heun`; only round what you return.",
+    "es": "El método de Heun (trapecio explícito, RK2) usa la pendiente al inicio y la pendiente en el final predicho por Euler, y las promedia. No redondees dentro del ciclo de `heun`; redondea solo lo que devuelves."
+   },
+   "tests": [
+    [
+     "heun_step(lambda t, y: y, 0.0, 1.0, 0.1)",
+     "1.105"
+    ],
+    [
+     "heun_step(lambda t, y: 2 * t, 0.0, 0.0, 1.0)",
+     "1.0"
+    ],
+    [
+     "heun(lambda t, y: -y, 0.0, 1.0, 0.5, 2)",
+     "0.390625"
+    ],
+    [
+     "heun(lambda t, y: t * t, 0.0, 0.0, 0.5, 2)",
+     "0.375"
+    ]
+   ]
+  }
+ ],
+ "nc-conditioning-stability": [
+  {
+   "id": "nc-cond-number",
+   "title": {
+    "en": "Condition number of a function",
+    "es": "Número de condición de una función"
+   },
+   "prompt": {
+    "en": "Write `cond(f, df, x)` that returns the relative condition number `|x * df(x) / f(x)|` rounded to 6 significant digits (use `float(f'{v:.6g}')`). Return `float('inf')` when `f(x) == 0`.",
+    "es": "Escribe `cond(f, df, x)` que devuelva el número de condición relativo `|x * df(x) / f(x)|` redondeado a 6 cifras significativas (usa `float(f'{v:.6g}')`). Devuelve `float('inf')` cuando `f(x) == 0`."
+   },
+   "starter": "def cond(f, df, x):\n    # TODO: relative condition number\n    return abs(df(x))\n",
+   "solution": "def cond(f, df, x):\n    fx = f(x)\n    if fx == 0:\n        return float('inf')\n    return float(f'{abs(x * df(x) / fx):.6g}')\n",
+   "hint": {
+    "en": "Multiply the derivative by `x` and divide by `f(x)`, then take the absolute value. Check for a zero `f(x)` first, because a function that vanishes has infinite relative condition there.",
+    "es": "Multiplica la derivada por `x` y divide entre `f(x)`, luego toma el valor absoluto. Revisa primero si `f(x)` es cero, porque una función que se anula tiene ahí condición relativa infinita."
+   },
+   "tests": [
+    [
+     "cond(lambda x: x * x, lambda x: 2 * x, 3.0)",
+     "2.0"
+    ],
+    [
+     "cond(lambda x: x - 1, lambda x: 1.0, 1.001)",
+     "1001.0"
+    ],
+    [
+     "cond(lambda x: 1 / x, lambda x: -1 / (x * x), 7.0)",
+     "1.0"
+    ],
+    [
+     "cond(lambda x: x - 2, lambda x: 1.0, 2.0)",
+     "float('inf')"
+    ],
+    [
+     "cond(lambda x: x * x * x - 8, lambda x: 3 * x * x, 2.01)",
+     "202.003"
+    ]
+   ]
+  },
+  {
+   "id": "nc-backward-error",
+   "title": {
+    "en": "Backward error of a solve",
+    "es": "Error hacia atrás de una solución"
+   },
+   "prompt": {
+    "en": "Write `backward_error(A, x, b)` for a square system given as lists of floats: return `max_i |b_i - (A x)_i|` divided by `(max_i Σ_j |A_ij|) * max_j |x_j|`, computed EXACTLY with `fractions.Fraction` and converted to `float` at the end.",
+    "es": "Escribe `backward_error(A, x, b)` para un sistema cuadrado dado como listas de flotantes: devuelve `max_i |b_i - (A x)_i|` dividido entre `(max_i Σ_j |A_ij|) * max_j |x_j|`, calculado EXACTAMENTE con `fractions.Fraction` y convertido a `float` al final."
+   },
+   "starter": "from fractions import Fraction\n\ndef backward_error(A, x, b):\n    # TODO: exact residual, infinity norms\n    r = [bi - sum(a * xj for a, xj in zip(row, x)) for row, bi in zip(A, b)]\n    return max(abs(t) for t in r)\n",
+   "solution": "from fractions import Fraction\n\ndef backward_error(A, x, b):\n    F = [[Fraction(t) for t in row] for row in A]\n    X = [Fraction(t) for t in x]\n    r = [Fraction(bi) - sum(a * xj for a, xj in zip(row, X)) for row, bi in zip(F, b)]\n    nA = max(sum(abs(a) for a in row) for row in F)\n    nx = max(abs(t) for t in X)\n    return float(max(abs(t) for t in r) / (nA * nx))\n",
+   "hint": {
+    "en": "Convert every entry with `Fraction(t)` before multiplying, so the residual has no rounding. The infinity norm of a matrix is the largest absolute row sum; of a vector, the largest absolute entry.",
+    "es": "Convierte cada entrada con `Fraction(t)` antes de multiplicar, para que el residuo no tenga redondeo. La norma infinito de una matriz es la mayor suma absoluta por filas; la de un vector, la mayor entrada en valor absoluto."
+   },
+   "tests": [
+    [
+     "backward_error([[2.0, 0.0], [0.0, 4.0]], [1.0, 1.0], [2.0, 4.0])",
+     "0.0"
+    ],
+    [
+     "backward_error([[1.0, 1.0], [0.0, 1.0]], [1.0, 1.0], [2.5, 1.0])",
+     "0.25"
+    ],
+    [
+     "backward_error([[1.0, 0.0], [0.0, 1.0]], [0.1, 0.2], [0.1, 0.2])",
+     "0.0"
+    ],
+    [
+     "backward_error([[3.0, 1.0], [1.0, 2.0]], [1.0, 2.0], [5.0, 5.5])",
+     "0.0625"
+    ]
+   ]
+  },
+  {
+   "id": "nc-stable-recurrence",
+   "title": {
+    "en": "A stable backward recurrence",
+    "es": "Una recurrencia estable hacia atrás"
+   },
+   "prompt": {
+    "en": "The integrals `I_n = ∫₀¹ xⁿ e^(x-1) dx` satisfy `I_n = 1 - n I_(n-1)`. Write `integral(n)` that returns `I_n` rounded to 10 decimals by running the recurrence BACKWARD, `I_(k-1) = (1 - I_k) / k`, from `I_(n+30) = 0`.",
+    "es": "Las integrales `I_n = ∫₀¹ xⁿ e^(x-1) dx` cumplen `I_n = 1 - n I_(n-1)`. Escribe `integral(n)` que devuelva `I_n` redondeado a 10 decimales corriendo la recurrencia HACIA ATRÁS, `I_(k-1) = (1 - I_k) / k`, desde `I_(n+30) = 0`."
+   },
+   "starter": "import math\n\ndef integral(n):\n    # TODO: this forward recurrence is unstable\n    I = 1 - 1 / math.e\n    for k in range(1, n + 1):\n        I = 1 - k * I\n    return round(I, 10)\n",
+   "solution": "def integral(n):\n    I = 0.0\n    for k in range(n + 30, n, -1):\n        I = (1 - I) / k\n    return round(I, 10)\n",
+   "hint": {
+    "en": "Start with `I = 0.0` standing for `I_(n+30)` and loop `k` from `n + 30` down to `n + 1`, each time computing `I_(k-1)`. Every step divides the error of the starting guess by `k`, so thirty steps wipe it out.",
+    "es": "Empieza con `I = 0.0` como `I_(n+30)` y recorre `k` desde `n + 30` hasta `n + 1`, calculando cada vez `I_(k-1)`. Cada paso divide entre `k` el error de la suposición inicial, así que treinta pasos lo borran."
+   },
+   "tests": [
+    [
+     "integral(0)",
+     "0.6321205588"
+    ],
+    [
+     "integral(1)",
+     "0.3678794412"
+    ],
+    [
+     "integral(10)",
+     "0.0838770701"
+    ],
+    [
+     "integral(20)",
+     "0.0455448841"
+    ],
+    [
+     "integral(25)",
+     "0.0370862144"
+    ]
+   ]
+  },
+  {
+   "id": "nc-two-sum",
+   "title": {
+    "en": "TwoSum and an exact pair",
+    "es": "TwoSum y un par exacto"
+   },
+   "prompt": {
+    "en": "Write `two_sum(a, b)` returning `(s, e)` where `s = a + b` in floating point and `e` is its exact rounding error (Knuth's six-operation algorithm, no branches), and `neumaier(xs)` that sums a list with compensation using `two_sum`.",
+    "es": "Escribe `two_sum(a, b)` que devuelva `(s, e)` donde `s = a + b` en punto flotante y `e` es su error de redondeo exacto (el algoritmo de seis operaciones de Knuth, sin ramas), y `neumaier(xs)` que sume una lista con compensación usando `two_sum`."
+   },
+   "starter": "def two_sum(a, b):\n    s = a + b\n    return s, 0.0\n\ndef neumaier(xs):\n    t = 0.0\n    for x in xs:\n        t += x\n    return t\n",
+   "solution": "def two_sum(a, b):\n    s = a + b\n    bb = s - a\n    e = (a - (s - bb)) + (b - bb)\n    return s, e\n\ndef neumaier(xs):\n    t = c = 0.0\n    for x in xs:\n        t, e = two_sum(t, x)\n        c += e\n    return t + c\n",
+   "hint": {
+    "en": "`bb = s - a` is the part of b that made it into s, and `s - bb` the part of a; subtract each from the original operand and add the two leftovers. In `neumaier`, keep a running total and a separate sum of the errors.",
+    "es": "`bb = s - a` es la parte de b que entró en s, y `s - bb` la parte de a; resta cada una de su operando original y suma los dos restos. En `neumaier`, lleva un total acumulado y una suma aparte de los errores."
+   },
+   "tests": [
+    [
+     "two_sum(1e16, 1.0)",
+     "(1e16, 1.0)"
+    ],
+    [
+     "two_sum(1.0, 1e16)",
+     "(1e16, 1.0)"
+    ],
+    [
+     "two_sum(0.1, 0.2)",
+     "(0.30000000000000004, -2.7755575615628914e-17)"
+    ],
+    [
+     "neumaier([1.0, 1e100, 1.0, -1e100])",
+     "2.0"
+    ],
+    [
+     "neumaier([0.1] * 10)",
+     "1.0"
+    ]
+   ]
+  },
+  {
+   "id": "nc-welford",
+   "title": {
+    "en": "Welford's variance",
+    "es": "La varianza de Welford"
+   },
+   "prompt": {
+    "en": "Write `welford(xs)` that returns the sample variance (divide by n - 1) of a list of floats using Welford's one-pass update: `d = x - mean; mean += d / k; m2 += d * (x - mean)`. Round the result to 6 decimals.",
+    "es": "Escribe `welford(xs)` que devuelva la varianza muestral (dividiendo entre n - 1) de una lista de flotantes usando la actualización de una pasada de Welford: `d = x - mean; mean += d / k; m2 += d * (x - mean)`. Redondea el resultado a 6 decimales."
+   },
+   "starter": "def welford(xs):\n    # TODO: the textbook formula cancels for large values\n    n = len(xs)\n    s = s2 = 0.0\n    for x in xs:\n        s += x\n        s2 += x * x\n    return round((s2 - s * s / n) / (n - 1), 6)\n",
+   "solution": "def welford(xs):\n    mean = m2 = 0.0\n    for k, x in enumerate(xs, 1):\n        d = x - mean\n        mean += d / k\n        m2 += d * (x - mean)\n    return round(m2 / (len(xs) - 1), 6)\n",
+   "hint": {
+    "en": "Use `enumerate(xs, 1)` so `k` counts from 1. Note that the second factor uses the UPDATED mean: `d * (x - mean)` after `mean` has moved.",
+    "es": "Usa `enumerate(xs, 1)` para que `k` cuente desde 1. Observa que el segundo factor usa la media ACTUALIZADA: `d * (x - mean)` después de mover `mean`."
+   },
+   "tests": [
+    [
+     "welford([4.0, 7.0, 13.0, 16.0])",
+     "30.0"
+    ],
+    [
+     "welford([1e9 + 4, 1e9 + 7, 1e9 + 13, 1e9 + 16])",
+     "30.0"
+    ],
+    [
+     "welford([2.0, 2.0, 2.0])",
+     "0.0"
+    ],
+    [
+     "welford([1.5, 2.5])",
+     "0.5"
+    ]
+   ]
+  },
+  {
+   "id": "nc-interval-mul",
+   "title": {
+    "en": "Interval multiplication",
+    "es": "Multiplicación de intervalos"
+   },
+   "prompt": {
+    "en": "Intervals are tuples `(lo, hi)`. Write `imul(a, b)` that returns the product interval with outward rounding: the min and max of the four endpoint products, then `math.nextafter(lo, -math.inf)` and `math.nextafter(hi, math.inf)`. Also write `contains(iv, x)`.",
+    "es": "Los intervalos son tuplas `(lo, hi)`. Escribe `imul(a, b)` que devuelva el intervalo producto con redondeo hacia afuera: el mínimo y el máximo de los cuatro productos de extremos, y luego `math.nextafter(lo, -math.inf)` y `math.nextafter(hi, math.inf)`. Escribe también `contains(iv, x)`."
+   },
+   "starter": "import math\n\ndef imul(a, b):\n    # TODO: all four products, then round outward\n    return (a[0] * b[0], a[1] * b[1])\n\ndef contains(iv, x):\n    return iv[0] <= x <= iv[1]\n",
+   "solution": "import math\n\ndef imul(a, b):\n    ps = [a[0] * b[0], a[0] * b[1], a[1] * b[0], a[1] * b[1]]\n    return (math.nextafter(min(ps), -math.inf), math.nextafter(max(ps), math.inf))\n\ndef contains(iv, x):\n    return iv[0] <= x <= iv[1]\n",
+   "hint": {
+    "en": "With negative numbers the smallest product can come from any pair of endpoints, for example `(-2) * 3` with `[-2, 1] × [1, 3]`, so compute all four and take min and max before rounding outward.",
+    "es": "Con números negativos el producto más pequeño puede salir de cualquier par de extremos, por ejemplo `(-2) * 3` con `[-2, 1] × [1, 3]`, así que calcula los cuatro y toma el mínimo y el máximo antes de redondear hacia afuera."
+   },
+   "tests": [
+    [
+     "imul((1.0, 2.0), (3.0, 4.0)) == (math.nextafter(3.0, 0), math.nextafter(8.0, 9))",
+     "True"
+    ],
+    [
+     "imul((-2.0, 1.0), (1.0, 3.0)) == (math.nextafter(-6.0, -7), math.nextafter(3.0, 4))",
+     "True"
+    ],
+    [
+     "contains(imul((0.1, 0.1), (10.0, 10.0)), 1.0)",
+     "True"
+    ],
+    [
+     "imul((-1.0, 2.0), (-3.0, 5.0))[1] > 10.0",
+     "True"
+    ],
+    [
+     "contains(imul((-1.0, 2.0), (-3.0, 5.0)), -5.0)",
+     "True"
+    ]
+   ]
+  }
+ ],
+ "nc-iterative-solvers": [
+  {
+   "id": "nc-coo-to-csr",
+   "title": {
+    "en": "COO to CSR",
+    "es": "De COO a CSR"
+   },
+   "prompt": {
+    "en": "Write `to_csr(n, triples)` that converts a list of `(row, col, value)` triples for an n-row matrix into a tuple `(indptr, indices, data)` in CSR form, with each row's entries sorted by column.",
+    "es": "Escribe `to_csr(n, triples)` que convierta una lista de triples `(fila, col, valor)` de una matriz de n filas en una tupla `(indptr, indices, data)` en forma CSR, con las entradas de cada fila ordenadas por columna."
+   },
+   "starter": "def to_csr(n, triples):\n    # TODO: indptr must have n + 1 entries\n    indices = [c for r, c, v in triples]\n    data = [v for r, c, v in triples]\n    return ([0, len(data)], indices, data)\n",
+   "solution": "def to_csr(n, triples):\n    indptr = [0] * (n + 1)\n    indices, data = [], []\n    for r, c, v in sorted(triples):\n        indptr[r + 1] += 1\n        indices.append(c)\n        data.append(v)\n    for r in range(n):\n        indptr[r + 1] += indptr[r]\n    return (indptr, indices, data)\n",
+   "hint": {
+    "en": "Sort the triples (by row, then column), count entries per row into `indptr[r + 1]`, then turn the counts into running totals so `indptr[r]` is where row r starts.",
+    "es": "Ordena los triples (por fila y luego columna), cuenta las entradas de cada fila en `indptr[r + 1]` y luego convierte las cuentas en totales acumulados para que `indptr[r]` sea donde empieza la fila r."
+   },
+   "tests": [
+    [
+     "to_csr(2, [(0, 0, 1.0), (1, 1, 2.0)])",
+     "([0, 1, 2], [0, 1], [1.0, 2.0])"
+    ],
+    [
+     "to_csr(3, [(2, 0, 5.0), (0, 2, 3.0), (0, 0, 1.0)])",
+     "([0, 2, 2, 3], [0, 2, 0], [1.0, 3.0, 5.0])"
+    ],
+    [
+     "to_csr(2, [])",
+     "([0, 0, 0], [], [])"
+    ],
+    [
+     "to_csr(2, [(1, 1, 4.0), (1, 0, -1.0), (0, 1, -1.0), (0, 0, 4.0)])",
+     "([0, 2, 4], [0, 1, 0, 1], [4.0, -1.0, -1.0, 4.0])"
+    ]
+   ]
+  },
+  {
+   "id": "nc-csr-matvec",
+   "title": {
+    "en": "CSR matrix-vector product",
+    "es": "Producto matriz-vector en CSR"
+   },
+   "prompt": {
+    "en": "Write `csr_matvec(indptr, indices, data, x)` that returns `A x` as a list of floats, touching only the stored entries.",
+    "es": "Escribe `csr_matvec(indptr, indices, data, x)` que devuelva `A x` como lista de flotantes, tocando solo las entradas guardadas."
+   },
+   "starter": "def csr_matvec(indptr, indices, data, x):\n    # TODO: loop over each row's slice\n    return [0.0] * (len(indptr) - 1)\n",
+   "solution": "def csr_matvec(indptr, indices, data, x):\n    y = []\n    for r in range(len(indptr) - 1):\n        s = 0.0\n        for p in range(indptr[r], indptr[r + 1]):\n            s += data[p] * x[indices[p]]\n        y.append(s)\n    return y\n",
+   "hint": {
+    "en": "Row r's entries are at positions `indptr[r]` up to (not including) `indptr[r + 1]`; each contributes `data[p] * x[indices[p]]`.",
+    "es": "Las entradas de la fila r están en las posiciones desde `indptr[r]` hasta `indptr[r + 1]` (sin incluirla); cada una aporta `data[p] * x[indices[p]]`."
+   },
+   "tests": [
+    [
+     "csr_matvec([0, 1, 2], [0, 1], [2.0, 3.0], [1.0, 1.0])",
+     "[2.0, 3.0]"
+    ],
+    [
+     "csr_matvec([0, 2, 4], [0, 1, 0, 1], [4.0, -1.0, -1.0, 4.0], [1.0, 2.0])",
+     "[2.0, 7.0]"
+    ],
+    [
+     "csr_matvec([0, 0, 1], [1], [5.0], [3.0, 2.0])",
+     "[0.0, 10.0]"
+    ],
+    [
+     "csr_matvec([0, 3], [0, 1, 2], [1.0, 1.0, 1.0], [1.0, 2.0, 3.0])",
+     "[6.0]"
+    ]
+   ]
+  },
+  {
+   "id": "nc-sweeps-needed",
+   "title": {
+    "en": "Predict the sweeps",
+    "es": "Predice los barridos"
+   },
+   "prompt": {
+    "en": "Write `sweeps(rho, reduction)` that returns the smallest integer k with `rho**k <= reduction` for 0 < rho < 1 and 0 < reduction < 1, using a loop that multiplies (not logarithms, to avoid rounding at the boundary).",
+    "es": "Escribe `sweeps(rho, reduction)` que devuelva el menor entero k con `rho**k <= reduction` para 0 < rho < 1 y 0 < reduction < 1, usando un ciclo que multiplique (sin logaritmos, para evitar redondeos en el límite)."
+   },
+   "starter": "def sweeps(rho, reduction):\n    # TODO: count multiplications until the error is small enough\n    return int(1 / (1 - rho))\n",
+   "solution": "def sweeps(rho, reduction):\n    k, e = 0, 1.0\n    while e > reduction:\n        e *= rho\n        k += 1\n    return k\n",
+   "hint": {
+    "en": "Start with an error of 1.0 and multiply by `rho` until it is at most `reduction`, counting the steps.",
+    "es": "Empieza con un error de 1.0 y multiplica por `rho` hasta que sea como mucho `reduction`, contando los pasos."
+   },
+   "tests": [
+    [
+     "sweeps(0.5, 0.001)",
+     "10"
+    ],
+    [
+     "sweeps(0.9, 1e-6)",
+     "132"
+    ],
+    [
+     "sweeps(0.99, 0.01)",
+     "459"
+    ],
+    [
+     "sweeps(0.1, 0.5)",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "nc-sor-sweep",
+   "title": {
+    "en": "One SOR sweep",
+    "es": "Un barrido de SOR"
+   },
+   "prompt": {
+    "en": "Write `sor_sweep(A, b, x, omega)` for a dense matrix (list of lists): update `x` in place row by row with `x[i] = (1 - omega) * x[i] + omega * (b[i] - sum_{j != i} A[i][j] * x[j]) / A[i][i]`, using new values as soon as they are computed, and return `x` rounded to 6 decimals per entry.",
+    "es": "Escribe `sor_sweep(A, b, x, omega)` para una matriz densa (lista de listas): actualiza `x` en su lugar fila por fila con `x[i] = (1 - omega) * x[i] + omega * (b[i] - sum_{j != i} A[i][j] * x[j]) / A[i][i]`, usando los valores nuevos en cuanto se calculan, y devuelve `x` redondeado a 6 decimales por entrada."
+   },
+   "starter": "def sor_sweep(A, b, x, omega):\n    # TODO: this is a Jacobi sweep without relaxation\n    old = x[:]\n    for i in range(len(x)):\n        s = sum(A[i][j] * old[j] for j in range(len(x)) if j != i)\n        x[i] = (b[i] - s) / A[i][i]\n    return [round(v, 6) for v in x]\n",
+   "solution": "def sor_sweep(A, b, x, omega):\n    for i in range(len(x)):\n        s = 0.0\n        for j in range(len(x)):\n            if j != i:\n                s += A[i][j] * x[j]\n        gs = (b[i] - s) / A[i][i]\n        x[i] = (1 - omega) * x[i] + omega * gs\n    return [round(v, 6) for v in x]\n",
+   "hint": {
+    "en": "Do not copy `x` first: Gauss-Seidel (and SOR) read `x[j]` for j < i AFTER it was updated in the same sweep. Compute the Gauss-Seidel value, then blend it with the old `x[i]`.",
+    "es": "No copies `x` primero: Gauss-Seidel (y SOR) leen `x[j]` para j < i DESPUÉS de actualizarlo en el mismo barrido. Calcula el valor de Gauss-Seidel y luego mézclalo con el `x[i]` anterior."
+   },
+   "tests": [
+    [
+     "sor_sweep([[4.0, -1.0], [-1.0, 4.0]], [3.0, 3.0], [0.0, 0.0], 1.0)",
+     "[0.75, 0.9375]"
+    ],
+    [
+     "sor_sweep([[4.0, -1.0], [-1.0, 4.0]], [3.0, 3.0], [0.0, 0.0], 1.5)",
+     "[1.125, 1.546875]"
+    ],
+    [
+     "sor_sweep([[2.0, 0.0], [0.0, 2.0]], [2.0, 4.0], [0.0, 0.0], 0.5)",
+     "[0.5, 1.0]"
+    ],
+    [
+     "sor_sweep([[4.0, -1.0, 0.0], [-1.0, 4.0, -1.0], [0.0, -1.0, 4.0]], [2.0, 4.0, 10.0], [0.0, 0.0, 0.0], 1.0)",
+     "[0.5, 1.125, 2.78125]"
+    ]
+   ]
+  },
+  {
+   "id": "nc-cg-solve",
+   "title": {
+    "en": "Conjugate gradient",
+    "es": "Gradiente conjugado"
+   },
+   "prompt": {
+    "en": "Write `cg(A, b, tol=1e-10)` for a dense symmetric positive definite matrix: start from x = 0, iterate CG until the residual norm is below `tol` times the norm of b (at most 10 * n iterations), and return `(x_rounded, iterations)` with x rounded to 6 decimals.",
+    "es": "Escribe `cg(A, b, tol=1e-10)` para una matriz densa simétrica definida positiva: empieza desde x = 0, itera CG hasta que la norma del residuo sea menor que `tol` por la norma de b (como mucho 10 * n iteraciones) y devuelve `(x_redondeado, iteraciones)` con x redondeado a 6 decimales."
+   },
+   "starter": "def cg(A, b, tol=1e-10):\n    # TODO: conjugate directions; this is plain Richardson iteration\n    n = len(b)\n    x = [0.0] * n\n    for k in range(1, 10 * n + 1):\n        r = [b[i] - sum(A[i][j] * x[j] for j in range(n)) for i in range(n)]\n        x = [x[i] + 0.1 * r[i] for i in range(n)]\n    return [round(v, 6) for v in x], k\n",
+   "solution": "import math\n\ndef cg(A, b, tol=1e-10):\n    n = len(b)\n    x = [0.0] * n\n    r = b[:]\n    p = r[:]\n    rr = sum(v * v for v in r)\n    stop = tol * math.sqrt(sum(v * v for v in b))\n    k = 0\n    while math.sqrt(rr) >= stop and k < 10 * n:\n        Ap = [sum(A[i][j] * p[j] for j in range(n)) for i in range(n)]\n        alpha = rr / sum(p[i] * Ap[i] for i in range(n))\n        x = [x[i] + alpha * p[i] for i in range(n)]\n        r = [r[i] - alpha * Ap[i] for i in range(n)]\n        rr_new = sum(v * v for v in r)\n        p = [r[i] + rr_new / rr * p[i] for i in range(n)]\n        rr = rr_new\n        k += 1\n    return [round(v, 6) for v in x], k\n",
+   "hint": {
+    "en": "Keep `r`, `p` and `rr = r·r`. Each step: `alpha = rr / (p·Ap)`, update x and r, then `beta = rr_new / rr` and `p = r + beta p`. For an n × n system expect at most n iterations.",
+    "es": "Lleva `r`, `p` y `rr = r·r`. En cada paso: `alpha = rr / (p·Ap)`, actualiza x y r, luego `beta = rr_new / rr` y `p = r + beta p`. Para un sistema de n × n espera como mucho n iteraciones."
+   },
+   "tests": [
+    [
+     "cg([[4.0, 1.0], [1.0, 3.0]], [1.0, 2.0])",
+     "([0.090909, 0.636364], 2)"
+    ],
+    [
+     "cg([[2.0, 0.0], [0.0, 2.0]], [2.0, 4.0])",
+     "([1.0, 2.0], 1)"
+    ],
+    [
+     "cg([[2.0, -1.0, 0.0], [-1.0, 2.0, -1.0], [0.0, -1.0, 2.0]], [1.0, 0.0, 1.0])",
+     "([1.0, 1.0, 1.0], 2)"
+    ],
+    [
+     "cg([[2.0, -1.0, 0.0], [-1.0, 2.0, -1.0], [0.0, -1.0, 2.0]], [1.0, 2.0, 3.0])[0]",
+     "[2.5, 4.0, 3.5]"
+    ]
+   ]
+  },
+  {
+   "id": "nc-jacobi-precond",
+   "title": {
+    "en": "Does scaling help?",
+    "es": "¿Ayuda el escalado?"
+   },
+   "prompt": {
+    "en": "Write `scale_sym(A)` that returns the symmetrically Jacobi-scaled matrix `D^(-1/2) A D^(-1/2)` (entry `A[i][j] / sqrt(A[i][i] * A[j][j])`) rounded to 6 decimals, and `diag_ratio(A)` that returns `max(diag) / min(diag)` of A, a quick indicator of bad scaling.",
+    "es": "Escribe `scale_sym(A)` que devuelva la matriz escalada simétricamente con Jacobi `D^(-1/2) A D^(-1/2)` (la entrada `A[i][j] / sqrt(A[i][i] * A[j][j])`) redondeada a 6 decimales, y `diag_ratio(A)` que devuelva `max(diag) / min(diag)` de A, un indicador rápido de mal escalado."
+   },
+   "starter": "import math\n\ndef scale_sym(A):\n    # TODO: divide by sqrt of both diagonal entries\n    return [[round(A[i][j] / A[i][i], 6) for j in range(len(A))] for i in range(len(A))]\n\ndef diag_ratio(A):\n    return 1.0\n",
+   "solution": "import math\n\ndef scale_sym(A):\n    n = len(A)\n    return [[round(A[i][j] / math.sqrt(A[i][i] * A[j][j]), 6) for j in range(n)] for i in range(n)]\n\ndef diag_ratio(A):\n    d = [A[i][i] for i in range(len(A))]\n    return max(d) / min(d)\n",
+   "hint": {
+    "en": "Use `math.sqrt(A[i][i] * A[j][j])` so the result stays symmetric. After scaling, every diagonal entry is exactly 1.",
+    "es": "Usa `math.sqrt(A[i][i] * A[j][j])` para que el resultado siga siendo simétrico. Después del escalado, cada entrada diagonal es exactamente 1."
+   },
+   "tests": [
+    [
+     "scale_sym([[4.0, 2.0], [2.0, 9.0]])",
+     "[[1.0, 0.333333], [0.333333, 1.0]]"
+    ],
+    [
+     "scale_sym([[100.0, -10.0], [-10.0, 4.0]])",
+     "[[1.0, -0.5], [-0.5, 1.0]]"
+    ],
+    [
+     "diag_ratio([[4.0, 1.0], [1.0, 400.0]])",
+     "100.0"
+    ],
+    [
+     "diag_ratio([[2.0, 0.0, 0.0], [0.0, 8.0, 0.0], [0.0, 0.0, 4.0]])",
+     "4.0"
+    ]
+   ]
+  }
+ ],
+ "nc-optimization": [
+  {
+   "id": "nc-golden-section",
+   "title": {
+    "en": "Golden-section search",
+    "es": "Búsqueda de la sección áurea"
+   },
+   "prompt": {
+    "en": "Write `golden(f, a, b, tol)` that minimises a unimodal `f` on `[a, b]` by golden-section search (reusing one interior point per step) until `b - a <= tol`, and returns `round((a + b) / 2, 6)`.",
+    "es": "Escribe `golden(f, a, b, tol)` que minimice una `f` unimodal en `[a, b]` con la búsqueda de la sección áurea (reutilizando un punto interior por paso) hasta que `b - a <= tol`, y devuelva `round((a + b) / 2, 6)`."
+   },
+   "starter": "import math\n\ndef golden(f, a, b, tol):\n    # TODO: this ternary search is correct but wasteful; use the golden ratio\n    while b - a > tol:\n        c, d = a + (b - a) / 3, b - (b - a) / 3\n        if f(c) < f(d):\n            b = d\n        else:\n            a = c\n    return round((a + b) / 2, 3)\n",
+   "solution": "import math\n\ndef golden(f, a, b, tol):\n    r = (math.sqrt(5) - 1) / 2\n    c, d = b - r * (b - a), a + r * (b - a)\n    fc, fd = f(c), f(d)\n    while b - a > tol:\n        if fc < fd:\n            b, d, fd = d, c, fc\n            c = b - r * (b - a)\n            fc = f(c)\n        else:\n            a, c, fc = c, d, fd\n            d = a + r * (b - a)\n            fd = f(d)\n    return round((a + b) / 2, 6)\n",
+   "hint": {
+    "en": "With `r = (sqrt(5) - 1)/2`, put `c = b - r(b - a)` and `d = a + r(b - a)`. If `f(c) < f(d)` the minimum is in `[a, d]` and the old `c` becomes the new `d`; otherwise it is in `[c, b]` and the old `d` becomes the new `c`.",
+    "es": "Con `r = (sqrt(5) - 1)/2`, pon `c = b - r(b - a)` y `d = a + r(b - a)`. Si `f(c) < f(d)` el mínimo está en `[a, d]` y la `c` vieja pasa a ser la nueva `d`; si no, está en `[c, b]` y la `d` vieja pasa a ser la nueva `c`."
+   },
+   "tests": [
+    [
+     "golden(lambda x: (x - 2) * (x - 2), 0.0, 5.0, 1e-9)",
+     "2.0"
+    ],
+    [
+     "golden(lambda x: abs(x - 0.3), 0.0, 1.0, 1e-9)",
+     "0.3"
+    ],
+    [
+     "golden(lambda x: x * x * x * x - 3 * x * x * x - 2 * x + 5, 0.0, 4.0, 1e-9)",
+     "2.341219"
+    ],
+    [
+     "golden(lambda x: (x + 1.25) * (x + 1.25) + 7, -4.0, 4.0, 1e-9)",
+     "-1.25"
+    ]
+   ]
+  },
+  {
+   "id": "nc-armijo",
+   "title": {
+    "en": "Armijo backtracking",
+    "es": "Retroceso de Armijo"
+   },
+   "prompt": {
+    "en": "Write `armijo_step(f, x, g, t0=1.0, c=1e-4)` for a function of a list `x` with gradient list `g`: starting from `t = t0`, halve `t` until `f(x - t g) <= f(x) - c t |g|²`, and return `t`.",
+    "es": "Escribe `armijo_step(f, x, g, t0=1.0, c=1e-4)` para una función de una lista `x` con lista gradiente `g`: empezando con `t = t0`, divide `t` a la mitad hasta que `f(x - t g) <= f(x) - c t |g|²`, y devuelve `t`."
+   },
+   "starter": "def armijo_step(f, x, g, t0=1.0, c=1e-4):\n    # TODO: accept t only if f decreases enough\n    return t0\n",
+   "solution": "def armijo_step(f, x, g, t0=1.0, c=1e-4):\n    fx = f(x)\n    g2 = sum(v * v for v in g)\n    t = t0\n    while f([xi - t * gi for xi, gi in zip(x, g)]) > fx - c * t * g2:\n        t /= 2\n    return t\n",
+   "hint": {
+    "en": "Compute `f(x)` and `|g|²` once. In the loop build the trial point `[xi - t*gi ...]` and compare its value with the Armijo bound; halve `t` while the bound is violated.",
+    "es": "Calcula `f(x)` y `|g|²` una sola vez. En el ciclo construye el punto de prueba `[xi - t*gi ...]` y compara su valor con la cota de Armijo; divide `t` a la mitad mientras la cota no se cumpla."
+   },
+   "tests": [
+    [
+     "armijo_step(lambda v: v[0] * v[0], [1.0], [2.0])",
+     "0.5"
+    ],
+    [
+     "armijo_step(lambda v: v[0] * v[0] + 10 * v[1] * v[1], [1.0, 1.0], [2.0, 20.0])",
+     "0.0625"
+    ],
+    [
+     "armijo_step(lambda v: 0.5 * v[0] * v[0], [3.0], [3.0])",
+     "1.0"
+    ],
+    [
+     "armijo_step(lambda v: 50 * v[0] * v[0], [1.0], [100.0], t0=1.0)",
+     "0.015625"
+    ]
+   ]
+  },
+  {
+   "id": "nc-newton-2d",
+   "title": {
+    "en": "A Newton step in 2D",
+    "es": "Un paso de Newton en 2D"
+   },
+   "prompt": {
+    "en": "Write `newton_step(g, H)` that returns the Newton step `s` solving `H s = -g` for a 2-vector `g` and a 2 × 2 Hessian `H` (lists), with each entry rounded to 6 decimals.",
+    "es": "Escribe `newton_step(g, H)` que devuelva el paso de Newton `s` que resuelve `H s = -g` para un vector `g` de 2 entradas y una hessiana `H` de 2 × 2 (listas), con cada entrada redondeada a 6 decimales."
+   },
+   "starter": "def newton_step(g, H):\n    # TODO: use the Hessian, not just the gradient\n    return [round(-g[0], 6), round(-g[1], 6)]\n",
+   "solution": "def newton_step(g, H):\n    (a, b), (c, d) = H\n    det = a * d - b * c\n    s0 = -(d * g[0] - b * g[1]) / det\n    s1 = -(a * g[1] - c * g[0]) / det\n    return [round(s0, 6), round(s1, 6)]\n",
+   "hint": {
+    "en": "For `[[a, b], [c, d]]` the inverse is `[[d, -b], [-c, a]] / (ad - bc)`, so `s = -H⁻¹ g`.",
+    "es": "Para `[[a, b], [c, d]]` la inversa es `[[d, -b], [-c, a]] / (ad - bc)`, así que `s = -H⁻¹ g`."
+   },
+   "tests": [
+    [
+     "newton_step([2.0, 4.0], [[2.0, 0.0], [0.0, 4.0]])",
+     "[-1.0, -1.0]"
+    ],
+    [
+     "newton_step([1.0, 1.0], [[2.0, 1.0], [1.0, 2.0]])",
+     "[-0.333333, -0.333333]"
+    ],
+    [
+     "newton_step([-215.6, -88.0], [[1330.0, 480.0], [480.0, 200.0]])",
+     "[0.024719, 0.380674]"
+    ],
+    [
+     "newton_step([0.0, 3.0], [[1.0, 0.0], [0.0, 3.0]])",
+     "[0.0, -1.0]"
+    ]
+   ]
+  },
+  {
+   "id": "nc-bfgs-update",
+   "title": {
+    "en": "The BFGS update",
+    "es": "La actualización de BFGS"
+   },
+   "prompt": {
+    "en": "Write `bfgs_update(H, s, y)` for 2 × 2 lists: if `sᵀy <= 0` return `H` unchanged; otherwise return `(I - ρ s yᵀ) H (I - ρ y sᵀ) + ρ s sᵀ` with `ρ = 1 / sᵀy`, each entry rounded to 6 decimals.",
+    "es": "Escribe `bfgs_update(H, s, y)` para listas de 2 × 2: si `sᵀy <= 0` devuelve `H` sin cambios; si no, devuelve `(I - ρ s yᵀ) H (I - ρ y sᵀ) + ρ s sᵀ` con `ρ = 1 / sᵀy`, con cada entrada redondeada a 6 decimales."
+   },
+   "starter": "def bfgs_update(H, s, y):\n    # TODO: the BFGS inverse-Hessian update\n    return [[round(v, 6) for v in row] for row in H]\n",
+   "solution": "def bfgs_update(H, s, y):\n    sy = s[0] * y[0] + s[1] * y[1]\n    if sy <= 0:\n        return H\n    rho = 1 / sy\n    I = [[1.0, 0.0], [0.0, 1.0]]\n    A = [[I[i][j] - rho * s[i] * y[j] for j in range(2)] for i in range(2)]\n    B = [[I[i][j] - rho * y[i] * s[j] for j in range(2)] for i in range(2)]\n    AH = [[sum(A[i][k] * H[k][j] for k in range(2)) for j in range(2)] for i in range(2)]\n    AHB = [[sum(AH[i][k] * B[k][j] for k in range(2)) for j in range(2)] for i in range(2)]\n    return [[round(AHB[i][j] + rho * s[i] * s[j], 6) for j in range(2)] for i in range(2)]\n",
+   "hint": {
+    "en": "Build `A = I - ρ s yᵀ` and `B = I - ρ y sᵀ` (B is A transposed), multiply `A H B` with explicit loops and add `ρ s sᵀ`. A good check: the result satisfies the secant equation `H_new y = s`.",
+    "es": "Construye `A = I - ρ s yᵀ` y `B = I - ρ y sᵀ` (B es A transpuesta), multiplica `A H B` con ciclos explícitos y suma `ρ s sᵀ`. Una buena comprobación: el resultado cumple la ecuación secante `H_new y = s`."
+   },
+   "tests": [
+    [
+     "bfgs_update([[1.0, 0.0], [0.0, 1.0]], [1.0, 0.0], [2.0, 0.0])",
+     "[[0.5, 0.0], [0.0, 1.0]]"
+    ],
+    [
+     "bfgs_update([[1.0, 0.0], [0.0, 1.0]], [1.0, 1.0], [2.0, 4.0])",
+     "[[1.055556, -0.277778], [-0.277778, 0.388889]]"
+    ],
+    [
+     "bfgs_update([[1.0, 0.0], [0.0, 1.0]], [1.0, 0.0], [-1.0, 0.0])",
+     "[[1.0, 0.0], [0.0, 1.0]]"
+    ],
+    [
+     "bfgs_update([[2.0, 0.0], [0.0, 2.0]], [0.0, 1.0], [0.0, 4.0])",
+     "[[2.0, 0.0], [0.0, 0.25]]"
+    ]
+   ]
+  },
+  {
+   "id": "nc-reflect",
+   "title": {
+    "en": "Nelder–Mead reflection",
+    "es": "Reflexión de Nelder–Mead"
+   },
+   "prompt": {
+    "en": "Write `reflect(points, f, t=1.0)` for a simplex given as a list of n + 1 points (lists): sort the points by `f`, compute the centroid `c` of all but the worst, and return the point `c + t (c - worst)` with entries rounded to 6 decimals.",
+    "es": "Escribe `reflect(points, f, t=1.0)` para un símplex dado como lista de n + 1 puntos (listas): ordena los puntos por `f`, calcula el centroide `c` de todos menos el peor y devuelve el punto `c + t (c - peor)` con entradas redondeadas a 6 decimales."
+   },
+   "starter": "def reflect(points, f, t=1.0):\n    # TODO: reflect the WORST point through the centroid of the others\n    worst = points[-1]\n    return [round(-v, 6) for v in worst]\n",
+   "solution": "def reflect(points, f, t=1.0):\n    pts = sorted(points, key=f)\n    worst, rest = pts[-1], pts[:-1]\n    n = len(worst)\n    c = [sum(p[j] for p in rest) / len(rest) for j in range(n)]\n    return [round(c[j] + t * (c[j] - worst[j]), 6) for j in range(n)]\n",
+   "hint": {
+    "en": "Sort with `key=f` so the last point is the worst. The centroid is the average of the remaining n points, coordinate by coordinate; `t = 2` gives the expansion and `t = -0.5` the inside contraction.",
+    "es": "Ordena con `key=f` para que el último punto sea el peor. El centroide es el promedio de los n puntos restantes, coordenada por coordenada; `t = 2` da la expansión y `t = -0.5` la contracción interior."
+   },
+   "tests": [
+    [
+     "reflect([[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]], lambda p: p[0] + 2 * p[1])",
+     "[1.0, -1.0]"
+    ],
+    [
+     "reflect([[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]], lambda p: -p[0] - 2 * p[1])",
+     "[1.0, 1.0]"
+    ],
+    [
+     "reflect([[2.0, 2.0], [0.0, 0.0], [2.0, 0.0]], lambda p: (p[0] - 3) * (p[0] - 3) + (p[1] - 3) * (p[1] - 3), 2.0)",
+     "[6.0, 3.0]"
+    ],
+    [
+     "reflect([[0.0], [4.0]], lambda p: (p[0] - 1) * (p[0] - 1), -0.5)",
+     "[2.0]"
+    ]
+   ]
+  },
+  {
+   "id": "nc-project-box",
+   "title": {
+    "en": "Projected gradient in a box",
+    "es": "Gradiente proyectado en una caja"
+   },
+   "prompt": {
+    "en": "Write `projected_gd(grad, x, lo, hi, t, steps)` that repeats `steps` times: take `x - t * grad(x)` and clip each coordinate into `[lo[i], hi[i]]`. Return the final point rounded to 6 decimals.",
+    "es": "Escribe `projected_gd(grad, x, lo, hi, t, steps)` que repita `steps` veces: calcular `x - t * grad(x)` y recortar cada coordenada dentro de `[lo[i], hi[i]]`. Devuelve el punto final redondeado a 6 decimales."
+   },
+   "starter": "def projected_gd(grad, x, lo, hi, t, steps):\n    # TODO: clip into the box after every step\n    for _ in range(steps):\n        g = grad(x)\n        x = [xi - t * gi for xi, gi in zip(x, g)]\n    return [round(v, 6) for v in x]\n",
+   "solution": "def projected_gd(grad, x, lo, hi, t, steps):\n    for _ in range(steps):\n        g = grad(x)\n        x = [min(h, max(l, xi - t * gi)) for xi, gi, l, h in zip(x, g, lo, hi)]\n    return [round(v, 6) for v in x]\n",
+   "hint": {
+    "en": "Projection onto a box is coordinate-wise clipping: `min(hi, max(lo, value))`. Apply it after every gradient step, not only at the end.",
+    "es": "La proyección sobre una caja es un recorte coordenada por coordenada: `min(hi, max(lo, valor))`. Aplícala después de cada paso de gradiente, no solo al final."
+   },
+   "tests": [
+    [
+     "projected_gd(lambda v: [2 * (v[0] - 3), 2 * (v[1] - 2)], [0.0, 0.0], [0.0, 0.0], [1.0, 4.0], 0.25, 50)",
+     "[1.0, 2.0]"
+    ],
+    [
+     "projected_gd(lambda v: [2 * (v[0] + 1)], [0.5], [0.0], [1.0], 0.1, 100)",
+     "[0.0]"
+    ],
+    [
+     "projected_gd(lambda v: [2 * (v[0] - 3) + v[1], 2 * (v[1] - 2) + v[0]], [0.0, 0.0], [0.0, 0.0], [1.0, 4.0], 0.2, 200)",
+     "[1.0, 1.5]"
+    ],
+    [
+     "projected_gd(lambda v: [2 * (v[0] - 0.5)], [0.9], [0.0], [1.0], 0.25, 60)",
+     "[0.5]"
+    ]
+   ]
+  }
+ ],
+ "nc-fft-monte-carlo": [
+  {
+   "id": "nc-dft-bin",
+   "title": {
+    "en": "Amplitude of a frequency",
+    "es": "Amplitud de una frecuencia"
+   },
+   "prompt": {
+    "en": "Write `amplitude(x, k)` that returns the amplitude of frequency bin k (0 < k < n/2) in the real samples `x`: `2 * |X_k| / n` with `X_k = Σ_j x_j e^(-2πi jk/n)`, rounded to 6 decimals.",
+    "es": "Escribe `amplitude(x, k)` que devuelva la amplitud del bin de frecuencia k (0 < k < n/2) en las muestras reales `x`: `2 * |X_k| / n` con `X_k = Σ_j x_j e^(-2πi jk/n)`, redondeada a 6 decimales."
+   },
+   "starter": "import cmath\nimport math\n\ndef amplitude(x, k):\n    # TODO: one DFT coefficient, then scale\n    return round(max(x), 6)\n",
+   "solution": "import cmath\nimport math\n\ndef amplitude(x, k):\n    n = len(x)\n    X = sum(x[j] * cmath.exp(-2j * math.pi * j * k / n) for j in range(n))\n    return round(2 * abs(X) / n, 6)\n",
+   "hint": {
+    "en": "Compute only the coefficient you need with a single sum over j. The factor 2 accounts for the mirror bin n - k that carries the other half of a real sinusoid.",
+    "es": "Calcula solo el coeficiente que necesitas con una suma sobre j. El factor 2 da cuenta del bin espejo n - k, que lleva la otra mitad de una sinusoide real."
+   },
+   "tests": [
+    [
+     "amplitude([math.cos(2 * math.pi * 3 * j / 16) for j in range(16)], 3)",
+     "1.0"
+    ],
+    [
+     "amplitude([2.5 * math.sin(2 * math.pi * 2 * j / 32) for j in range(32)], 2)",
+     "2.5"
+    ],
+    [
+     "amplitude([1.0, 0.0, -1.0, 0.0] * 4, 4)",
+     "1.0"
+    ],
+    [
+     "amplitude([5.0] * 8, 1)",
+     "0.0"
+    ]
+   ]
+  },
+  {
+   "id": "nc-fft-recursive",
+   "title": {
+    "en": "A radix-2 FFT",
+    "es": "Una FFT de base 2"
+   },
+   "prompt": {
+    "en": "Write `fft(x)` (recursive radix-2 Cooley–Tukey for a list of complex numbers whose length is a power of 2) and `spectrum(x)` that returns `[round(abs(v), 6) for v in fft(x)]`.",
+    "es": "Escribe `fft(x)` (Cooley–Tukey recursiva de base 2 para una lista de números complejos cuyo largo es potencia de 2) y `spectrum(x)` que devuelva `[round(abs(v), 6) for v in fft(x)]`."
+   },
+   "starter": "import cmath\nimport math\n\ndef fft(x):\n    # TODO: split into even and odd halves and combine\n    return list(x)\n\ndef spectrum(x):\n    return [round(abs(v), 6) for v in fft(x)]\n",
+   "solution": "import cmath\nimport math\n\ndef fft(x):\n    n = len(x)\n    if n == 1:\n        return list(x)\n    E, O = fft(x[0::2]), fft(x[1::2])\n    out = [0j] * n\n    for k in range(n // 2):\n        t = cmath.exp(-2j * math.pi * k / n) * O[k]\n        out[k], out[k + n // 2] = E[k] + t, E[k] - t\n    return out\n\ndef spectrum(x):\n    return [round(abs(v), 6) for v in fft(x)]\n",
+   "hint": {
+    "en": "Base case n == 1 returns the list. Otherwise transform `x[0::2]` and `x[1::2]`, then for k < n/2 set `out[k] = E[k] + t` and `out[k + n/2] = E[k] - t` with `t = e^(-2πik/n) O[k]`.",
+    "es": "El caso base n == 1 devuelve la lista. Si no, transforma `x[0::2]` y `x[1::2]`, y para k < n/2 pon `out[k] = E[k] + t` y `out[k + n/2] = E[k] - t` con `t = e^(-2πik/n) O[k]`."
+   },
+   "tests": [
+    [
+     "spectrum([1, 1, 1, 1])",
+     "[4.0, 0.0, 0.0, 0.0]"
+    ],
+    [
+     "spectrum([1, 0, 0, 0, 0, 0, 0, 0])",
+     "[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]"
+    ],
+    [
+     "spectrum([0, 1, 0, -1])",
+     "[0.0, 2.0, 0.0, 2.0]"
+    ],
+    [
+     "spectrum([1, 2, 3, 4, 5, 6, 7, 8])[:3]",
+     "[36.0, 10.452504, 5.656854]"
+    ]
+   ]
+  },
+  {
+   "id": "nc-poly-mul-fft",
+   "title": {
+    "en": "Polynomial product by FFT",
+    "es": "Producto de polinomios con FFT"
+   },
+   "prompt": {
+    "en": "Write `poly_mul(a, b)` that multiplies two integer coefficient lists (lowest degree first) using an FFT of length the next power of two ≥ `len(a) + len(b) - 1`, and returns the integer coefficients of the product (exactly `len(a) + len(b) - 1` of them).",
+    "es": "Escribe `poly_mul(a, b)` que multiplique dos listas de coeficientes enteros (del grado menor al mayor) usando una FFT de largo igual a la siguiente potencia de dos ≥ `len(a) + len(b) - 1`, y devuelva los coeficientes enteros del producto (exactamente `len(a) + len(b) - 1`)."
+   },
+   "starter": "import cmath\nimport math\n\ndef fft(x, sign=-1):\n    n = len(x)\n    if n == 1:\n        return list(x)\n    E, O = fft(x[0::2], sign), fft(x[1::2], sign)\n    out = [0j] * n\n    for k in range(n // 2):\n        t = cmath.exp(sign * 2j * math.pi * k / n) * O[k]\n        out[k], out[k + n // 2] = E[k] + t, E[k] - t\n    return out\n\ndef poly_mul(a, b):\n    # TODO: no zero padding, so this is a circular convolution\n    n = max(len(a), len(b))\n    A = fft([complex(v) for v in a] + [0j] * (n - len(a)))\n    B = fft([complex(v) for v in b] + [0j] * (n - len(b)))\n    c = fft([p * q for p, q in zip(A, B)], +1)\n    return [round(v.real / n) for v in c]\n",
+   "solution": "import cmath\nimport math\n\ndef fft(x, sign=-1):\n    n = len(x)\n    if n == 1:\n        return list(x)\n    E, O = fft(x[0::2], sign), fft(x[1::2], sign)\n    out = [0j] * n\n    for k in range(n // 2):\n        t = cmath.exp(sign * 2j * math.pi * k / n) * O[k]\n        out[k], out[k + n // 2] = E[k] + t, E[k] - t\n    return out\n\ndef poly_mul(a, b):\n    m = len(a) + len(b) - 1\n    n = 1\n    while n < m:\n        n *= 2\n    A = fft([complex(v) for v in a] + [0j] * (n - len(a)))\n    B = fft([complex(v) for v in b] + [0j] * (n - len(b)))\n    c = fft([p * q for p, q in zip(A, B)], +1)\n    return [round(v.real / n) for v in c[:m]]\n",
+   "hint": {
+    "en": "The product has `len(a) + len(b) - 1` coefficients; pad both lists with zeros to a power of two at least that long, multiply the transforms, invert (the `sign=+1` transform divided by n) and keep the first m rounded real parts.",
+    "es": "El producto tiene `len(a) + len(b) - 1` coeficientes; rellena ambas listas con ceros hasta una potencia de dos al menos así de larga, multiplica las transformadas, invierte (la transformada con `sign=+1` dividida entre n) y quédate con las primeras m partes reales redondeadas."
+   },
+   "tests": [
+    [
+     "poly_mul([1, 2, 3], [4, 5, 6, 7])",
+     "[4, 13, 28, 34, 32, 21]"
+    ],
+    [
+     "poly_mul([1, 1], [1, 1])",
+     "[1, 2, 1]"
+    ],
+    [
+     "poly_mul([1, -1], [1, 1, 1, 1])",
+     "[1, 0, 0, 0, -1]"
+    ],
+    [
+     "poly_mul([3], [2, 0, 5])",
+     "[6, 0, 15]"
+    ]
+   ]
+  },
+  {
+   "id": "nc-antithetic",
+   "title": {
+    "en": "Antithetic Monte Carlo",
+    "es": "Monte Carlo antitético"
+   },
+   "prompt": {
+    "en": "Write `antithetic(f, pairs, seed)` that estimates `∫₀¹ f(x) dx` with `pairs` antithetic pairs: draw `u = rng.random()` from `random.Random(seed)` and average `(f(u) + f(1 - u)) / 2` over the pairs. Return the estimate rounded to 4 decimals.",
+    "es": "Escribe `antithetic(f, pairs, seed)` que estime `∫₀¹ f(x) dx` con `pairs` pares antitéticos: saca `u = rng.random()` de `random.Random(seed)` y promedia `(f(u) + f(1 - u)) / 2` sobre los pares. Devuelve la estimación redondeada a 4 decimales."
+   },
+   "starter": "import random\n\ndef antithetic(f, pairs, seed):\n    # TODO: pair each u with 1 - u\n    rng = random.Random(seed)\n    total = 0.0\n    for _ in range(pairs):\n        total += f(rng.random())\n    return round(total / pairs, 4)\n",
+   "solution": "import random\n\ndef antithetic(f, pairs, seed):\n    rng = random.Random(seed)\n    total = 0.0\n    for _ in range(pairs):\n        u = rng.random()\n        total += (f(u) + f(1 - u)) / 2\n    return round(total / pairs, 4)\n",
+   "hint": {
+    "en": "Draw ONE random number per pair and evaluate f at both `u` and `1 - u`. For a linear f the pair average is exact, a good first test.",
+    "es": "Saca UN número aleatorio por par y evalúa f tanto en `u` como en `1 - u`. Para una f lineal el promedio del par es exacto, una buena primera prueba."
+   },
+   "tests": [
+    [
+     "antithetic(lambda x: 3 * x + 1, 10, 1)",
+     "2.5"
+    ],
+    [
+     "antithetic(lambda x: x * x, 20000, 5)",
+     "0.3333"
+    ],
+    [
+     "antithetic(lambda x: 2.0, 3, 9)",
+     "2.0"
+    ],
+    [
+     "abs(antithetic(lambda x: x * x * x, 20000, 2) - 0.25) < 0.002",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "nc-ftcs-step",
+   "title": {
+    "en": "One FTCS step",
+    "es": "Un paso de FTCS"
+   },
+   "prompt": {
+    "en": "Write `ftcs_step(u, r)` for the heat equation with fixed (Dirichlet) ends: keep `u[0]` and `u[-1]`, and set every interior value to `u[j] + r * (u[j-1] - 2*u[j] + u[j+1])` using the OLD values. Return the new list rounded to 6 decimals.",
+    "es": "Escribe `ftcs_step(u, r)` para la ecuación del calor con extremos fijos (Dirichlet): conserva `u[0]` y `u[-1]`, y pon cada valor interior en `u[j] + r * (u[j-1] - 2*u[j] + u[j+1])` usando los valores VIEJOS. Devuelve la nueva lista redondeada a 6 decimales."
+   },
+   "starter": "def ftcs_step(u, r):\n    # TODO: this updates in place, so it mixes old and new values\n    u = u[:]\n    for j in range(1, len(u) - 1):\n        u[j] = u[j] + r * (u[j - 1] - 2 * u[j] + u[j + 1])\n    return [round(v, 6) for v in u]\n",
+   "solution": "def ftcs_step(u, r):\n    new = u[:]\n    for j in range(1, len(u) - 1):\n        new[j] = u[j] + r * (u[j - 1] - 2 * u[j] + u[j + 1])\n    return [round(v, 6) for v in new]\n",
+   "hint": {
+    "en": "Write into a NEW list and read only from the old one; updating in place would turn the scheme into a Gauss-Seidel-like hybrid with different stability.",
+    "es": "Escribe en una lista NUEVA y lee solo de la vieja; actualizar en el lugar convertiría el esquema en un híbrido tipo Gauss-Seidel con otra estabilidad."
+   },
+   "tests": [
+    [
+     "ftcs_step([0.0, 1.0, 0.0], 0.25)",
+     "[0.0, 0.5, 0.0]"
+    ],
+    [
+     "ftcs_step([0.0, 0.0, 1.0, 0.0, 0.0], 0.5)",
+     "[0.0, 0.5, 0.0, 0.5, 0.0]"
+    ],
+    [
+     "ftcs_step([0.0, 1.0, 1.0, 1.0, 0.0], 0.4)",
+     "[0.0, 0.6, 1.0, 0.6, 0.0]"
+    ],
+    [
+     "ftcs_step([1.0, 1.0, 1.0], 0.3)",
+     "[1.0, 1.0, 1.0]"
+    ]
+   ]
+  },
+  {
+   "id": "nc-stable-dt",
+   "title": {
+    "en": "Largest stable time step",
+    "es": "El mayor paso de tiempo estable"
+   },
+   "prompt": {
+    "en": "Write `max_dt(alpha, dx)` returning the largest stable FTCS time step `dx² / (2 alpha)` for `u_t = alpha u_xx`, and `growth(r)` returning the amplification factor `|1 - 4r|` of the highest-frequency mode, both rounded to 10 decimals.",
+    "es": "Escribe `max_dt(alpha, dx)` que devuelva el mayor paso de tiempo estable de FTCS `dx² / (2 alpha)` para `u_t = alpha u_xx`, y `growth(r)` que devuelva el factor de amplificación `|1 - 4r|` del modo de mayor frecuencia, ambos redondeados a 10 decimales."
+   },
+   "starter": "def max_dt(alpha, dx):\n    # TODO: the limit is r = alpha dt / dx^2 <= 1/2\n    return round(dx / alpha, 10)\n\ndef growth(r):\n    return round(1 - 2 * r, 10)\n",
+   "solution": "def max_dt(alpha, dx):\n    return round(dx * dx / (2 * alpha), 10)\n\ndef growth(r):\n    return round(abs(1 - 4 * r), 10)\n",
+   "hint": {
+    "en": "With `r = alpha dt / dx²` the highest mode is multiplied by `1 - 4r`, so stability needs `|1 - 4r| <= 1`, i.e. `r <= 1/2`, i.e. `dt <= dx² / (2 alpha)`.",
+    "es": "Con `r = alpha dt / dx²` el modo más alto se multiplica por `1 - 4r`, así que la estabilidad exige `|1 - 4r| <= 1`, es decir `r <= 1/2`, es decir `dt <= dx² / (2 alpha)`."
+   },
+   "tests": [
+    [
+     "max_dt(1.0, 0.01)",
+     "5e-05"
+    ],
+    [
+     "max_dt(0.001, 1 / 64)",
+     "0.1220703125"
+    ],
+    [
+     "growth(0.6)",
+     "1.4"
+    ],
+    [
+     "growth(0.25)",
+     "0.0"
+    ],
+    [
+     "growth(0.5)",
+     "1.0"
     ]
    ]
   }

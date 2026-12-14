@@ -504,7 +504,7 @@ const ROUTE_PAGES = [
         route: '/numerical-computing',
         filename: 'numerical-computing.html',
         title: 'Numerical Computing | CS Course Atlas',
-        description: 'Learn numerical computing with runnable Python: IEEE 754 floating point, machine epsilon, catastrophic cancellation, Kahan summation, bisection, Newton and secant methods, fixed-point iteration, Lagrange and Newton interpolation, Runge\'s phenomenon, cubic splines, Gaussian elimination with pivoting, LU decomposition, condition numbers, Jacobi and Gauss-Seidel, QR and least squares, adaptive and Gaussian quadrature, Monte Carlo integration, Euler and Runge-Kutta methods and stiff ODEs.',
+        description: 'Learn numerical computing with runnable Python: IEEE 754 floating point, machine epsilon, catastrophic cancellation, Kahan summation, bisection, Newton and secant methods, fixed-point iteration, Lagrange and Newton interpolation, Runge\'s phenomenon, cubic splines, Gaussian elimination with pivoting, LU decomposition, condition numbers, Jacobi and Gauss-Seidel, QR and least squares, adaptive and Gaussian quadrature, Monte Carlo integration, Runge-Kutta methods and stiff ODEs, then backward error and stability, compensated summation, interval arithmetic, sparse CSR matrices, SOR, conjugate gradients, preconditioning, golden-section search, BFGS, Nelder-Mead, constrained optimization, the FFT, variance reduction and the heat equation.',
         heading: 'Numerical Computing',
         lead: 'How computers do math with real numbers, and how to trust the answers.',
         moduleCategory: 'numerical-computing'

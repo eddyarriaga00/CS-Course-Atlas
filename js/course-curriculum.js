@@ -1896,6 +1896,28 @@ window.COURSE_CURRICULUM = {
           "nc-linear",
           "nc-calculus-odes"
         ]
+      },
+      {
+        "id": "nc-accuracy-solvers",
+        "title": {
+          "en": "Accuracy and Large Linear Systems",
+          "es": "Precisión y grandes sistemas lineales"
+        },
+        "modules": [
+          "nc-conditioning-stability",
+          "nc-iterative-solvers"
+        ]
+      },
+      {
+        "id": "nc-optimization-simulation",
+        "title": {
+          "en": "Optimization, Fourier and Simulation",
+          "es": "Optimización, Fourier y simulación"
+        },
+        "modules": [
+          "nc-optimization",
+          "nc-fft-monte-carlo"
+        ]
       }
     ],
     "cloud-computing": [
@@ -106383,12 +106405,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: print `float.hex` for 0.5, 0.1, 1/3 and 10.0 and explain each exponent and mantissa.",
           "Core: write `next_up(x)` with `struct` (add 1 to the 64-bit integer pattern) and check it against `math.nextafter(x, math.inf)` for five values.",
           "Core: evaluate `(1 - math.cos(x)) / x**2` for x = 1e-1 ... 1e-8 and compare with the stable form `2 * math.sin(x / 2)**2 / x**2`.",
+          "Core: for x = 1e-1 ... 1e-12 compare `math.exp(x) - 1` with `math.expm1(x)` and `math.log(1 + x)` with `math.log1p(x)`, measuring relative errors against reference values from their Taylor series, and explain the results with the condition number of `x ↦ 1 + x`.",
           "Stretch: implement pairwise (recursive halving) summation and measure its error against naive and Kahan summation for 10**5 copies of 0.1."
         ],
         "es": [
           "Calentamiento: imprime `float.hex` de 0.5, 0.1, 1/3 y 10.0 y explica cada exponente y cada mantisa.",
           "Núcleo: escribe `next_up(x)` con `struct` (sumando 1 al patrón entero de 64 bits) y compruébalo contra `math.nextafter(x, math.inf)` con cinco valores.",
           "Núcleo: evalúa `(1 - math.cos(x)) / x**2` para x = 1e-1 ... 1e-8 y compáralo con la forma estable `2 * math.sin(x / 2)**2 / x**2`.",
+          "Núcleo: para x = 1e-1 ... 1e-12 compara `math.exp(x) - 1` con `math.expm1(x)` y `math.log(1 + x)` con `math.log1p(x)`, midiendo los errores relativos frente a referencias calculadas con series de Taylor, y explica los resultados con el número de condición de `x ↦ 1 + x`.",
           "Extensión: implementa la suma por pares (dividiendo a la mitad de forma recursiva) y mide su error frente a la suma ingenua y la de Kahan con 10**5 copias de 0.1."
         ]
       },
@@ -106396,12 +106420,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why is `0.1 + 0.2 == 0.3` False in Python, and which of the three numbers is stored exactly?",
           "The subtraction `a - b` of two doubles is exact when a and b are within a factor of 2 of each other. Why, then, is it called catastrophic cancellation?",
-          "What does the variable `c` hold in Kahan summation, and why does the algorithm break if a compiler rewrites `(t - total) - y` as 0?"
+          "What does the variable `c` hold in Kahan summation, and why does the algorithm break if a compiler rewrites `(t - total) - y` as 0?",
+          "Why does `2.0**53 + 1.0` round back to `2.0**53`, and what does that imply for storing 64-bit integer IDs in doubles (for example in JSON read by JavaScript)?"
         ],
         "es": [
           "¿Por qué `0.1 + 0.2 == 0.3` da False en Python y cuál de los tres números se guarda exactamente?",
           "La resta `a - b` de dos doubles es exacta cuando a y b están a menos de un factor 2 uno del otro. Entonces, ¿por qué se le llama cancelación catastrófica?",
-          "¿Qué guarda la variable `c` en la suma de Kahan y por qué el algoritmo se rompe si un compilador reescribe `(t - total) - y` como 0?"
+          "¿Qué guarda la variable `c` en la suma de Kahan y por qué el algoritmo se rompe si un compilador reescribe `(t - total) - y` como 0?",
+          "¿Por qué `2.0**53 + 1.0` se redondea de vuelta a `2.0**53`, y qué implica eso para guardar identificadores enteros de 64 bits en doubles (por ejemplo, en JSON leído por JavaScript)?"
         ]
       },
       "definitions": [
@@ -106636,6 +106662,56 @@ window.COURSE_CURRICULUM = {
             "en": "IEEE 754 makes every comparison with NaN false except `!=`, so NaN is the only value not equal to itself. Infinity equals itself. In real code prefer `math.isnan(x)`.",
             "es": "IEEE 754 hace que toda comparación con NaN sea falsa salvo `!=`, así que NaN es el único valor distinto de sí mismo. Infinito es igual a sí mismo. En código real es mejor `math.isnan(x)`."
           }
+        },
+        {
+          "question": {
+            "en": "What does `2.0**53 + 1.0 == 2.0**53` evaluate to in Python?",
+            "es": "¿Qué devuelve `2.0**53 + 1.0 == 2.0**53` en Python?"
+          },
+          "options": {
+            "en": [
+              "`False`",
+              "`True`",
+              "`OverflowError`",
+              "It depends on the CPU"
+            ],
+            "es": [
+              "`False`",
+              "`True`",
+              "`OverflowError`",
+              "It depends on the CPU"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Between 2^53 and 2^54 the spacing of doubles is 2, so 2^53 + 1 lies exactly halfway between 2^53 and 2^53 + 2 and rounds to the neighbour with an even significand, 2^53. Integers above 2^53 are no longer all representable, which is why JavaScript's `Number.MAX_SAFE_INTEGER` is 2^53 - 1.",
+            "es": "Entre 2^53 y 2^54 la separación entre doubles es 2, así que 2^53 + 1 queda exactamente a la mitad entre 2^53 y 2^53 + 2 y se redondea al vecino con significando par, 2^53. Los enteros por encima de 2^53 ya no son todos representables, y por eso `Number.MAX_SAFE_INTEGER` de JavaScript es 2^53 - 1."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the smallest positive double, and what kind of number is it?",
+            "es": "¿Cuál es el double positivo más pequeño y qué tipo de número es?"
+          },
+          "options": {
+            "en": [
+              "About 2.2e-16, machine epsilon",
+              "About 2.2e-308, the smallest normal number",
+              "About 4.9e-324 = 2^-1074, a subnormal number with only 1 significant bit",
+              "0.0, since doubles have a signed zero"
+            ],
+            "es": [
+              "Cerca de 2.2e-16, el épsilon de máquina",
+              "Cerca de 2.2e-308, el normal más pequeño",
+              "Cerca de 4.9e-324 = 2^-1074, un número subnormal con un solo bit significativo",
+              "0.0, porque los doubles tienen cero con signo"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Below 2^-1022 (about 2.2e-308) the exponent is fixed and the hidden bit becomes 0, so precision drops gradually: these subnormals fill the gap down to 2^-1074 = `math.nextafter(0, 1)`. Gradual underflow keeps `x - y == 0` equivalent to `x == y`, but subnormal arithmetic can be much slower on some CPUs.",
+            "es": "Por debajo de 2^-1022 (cerca de 2.2e-308) el exponente queda fijo y el bit oculto pasa a ser 0, así que la precisión baja de forma gradual: estos subnormales llenan el hueco hasta 2^-1074 = `math.nextafter(0, 1)`. El subdesbordamiento gradual hace que `x - y == 0` siga siendo equivalente a `x == y`, pero la aritmética con subnormales puede ser mucho más lenta en algunas CPU."
+          }
         }
       ]
     },
@@ -106711,12 +106787,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: predict how many bisection steps are needed to find sqrt(2) in [1, 2] to 1e-12, then check.",
           "Core: run Newton on f(x) = x³ - 2x + 2 from x0 = 0 and explain the cycle you see; find a starting point that works.",
           "Core: estimate the convergence order of Newton on f(x) = (x - 1)² (a double root) and explain why it is no longer 2.",
+          "Core: interpolate Runge's function 1/(1 + 25x²) at 11 and 21 Chebyshev points with the barycentric formula and compare the maximum error with that of equally spaced points.",
           "Stretch: add a new data point to a Newton divided-difference table without recomputing the old coefficients, and evaluate with Horner-style nesting."
         ],
         "es": [
           "Calentamiento: predice cuántos pasos de bisección hacen falta para hallar sqrt(2) en [1, 2] con 1e-12 y compruébalo.",
           "Núcleo: ejecuta Newton con f(x) = x³ - 2x + 2 desde x0 = 0 y explica el ciclo que aparece; busca un punto de partida que funcione.",
           "Núcleo: estima el orden de convergencia de Newton con f(x) = (x - 1)² (una raíz doble) y explica por qué ya no es 2.",
+          "Núcleo: interpola la función de Runge 1/(1 + 25x²) en 11 y 21 puntos de Chebyshev con la fórmula baricéntrica y compara el error máximo con el de puntos equiespaciados.",
           "Extensión: agrega un punto nuevo a una tabla de diferencias divididas de Newton sin recalcular los coeficientes anteriores, y evalúa con anidamiento al estilo de Horner."
         ]
       },
@@ -106724,12 +106802,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why is bisection guaranteed to converge while Newton's method is not, and what does each need from f?",
           "For g(x) = cos(x), the fixed point is about 0.739 and |g'(x*)| ≈ 0.67. Roughly how many iterations gain one decimal digit?",
-          "Why does a degree-10 polynomial through 11 equally spaced points of 1/(1 + 25x²) do so badly near x = ±1, and why does a cubic spline not?"
+          "Why does a degree-10 polynomial through 11 equally spaced points of 1/(1 + 25x²) do so badly near x = ±1, and why does a cubic spline not?",
+          "Why does Newton's method converge only linearly at a double root, and what two changes restore quadratic convergence?"
         ],
         "es": [
           "¿Por qué la bisección converge siempre y el método de Newton no, y qué necesita cada uno de f?",
           "Con g(x) = cos(x), el punto fijo está cerca de 0.739 y |g'(x*)| ≈ 0.67. ¿Cuántas iteraciones hacen falta, más o menos, para ganar un dígito decimal?",
-          "¿Por qué un polinomio de grado 10 por 11 puntos equiespaciados de 1/(1 + 25x²) funciona tan mal cerca de x = ±1, y por qué un spline cúbico no?"
+          "¿Por qué un polinomio de grado 10 por 11 puntos equiespaciados de 1/(1 + 25x²) funciona tan mal cerca de x = ±1, y por qué un spline cúbico no?",
+          "¿Por qué el método de Newton converge solo linealmente en una raíz doble, y qué dos cambios recuperan la convergencia cuadrática?"
         ]
       },
       "definitions": [
@@ -106805,6 +106885,13 @@ window.COURSE_CURRICULUM = {
             "es": "Documentación de SciPy: búsqueda de raíces con scipy.optimize (brentq, newton), para comparar"
           },
           "url": "https://docs.scipy.org/doc/scipy/reference/optimize.html"
+        },
+        {
+          "label": {
+            "en": "Berrut & Trefethen, Barycentric Lagrange Interpolation (SIAM Review, 2004)",
+            "es": "Berrut y Trefethen, Barycentric Lagrange Interpolation (SIAM Review, 2004)"
+          },
+          "url": "https://people.maths.ox.ac.uk/trefethen/barycentric.pdf"
         }
       ],
       "quiz": [
@@ -106957,6 +107044,56 @@ window.COURSE_CURRICULUM = {
             "en": "Matching values, slopes and curvature at interior knots leaves two free conditions; the natural spline sets S'' = 0 at both ends (like a thin flexible ruler). Fixing the end slopes instead gives a clamped spline.",
             "es": "Hacer coincidir valores, pendientes y curvaturas en los nodos interiores deja dos condiciones libres; el spline natural fija S'' = 0 en ambos extremos (como una regla delgada y flexible). Fijar las pendientes en los extremos da un spline sujeto."
           }
+        },
+        {
+          "question": {
+            "en": "Which interpolation nodes on [-1, 1] avoid Runge's phenomenon for smooth functions?",
+            "es": "¿Qué nodos de interpolación en [-1, 1] evitan el fenómeno de Runge para funciones suaves?"
+          },
+          "options": {
+            "en": [
+              "Equally spaced points with more of them",
+              "Chebyshev points xₖ = cos((2k + 1)π / (2n + 2)), clustered near the ends",
+              "Random points drawn uniformly",
+              "Points clustered near the centre"
+            ],
+            "es": [
+              "Puntos equiespaciados, pero más",
+              "Los puntos de Chebyshev xₖ = cos((2k + 1)π / (2n + 2)), agrupados cerca de los extremos",
+              "Puntos aleatorios con distribución uniforme",
+              "Puntos agrupados cerca del centro"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Chebyshev points minimise the maximum of |(x - x₀)...(x - xₙ)| on the interval, the factor that blows up near the ends with equal spacing. With them the interpolant of any smooth function converges as n grows.",
+            "es": "Los puntos de Chebyshev minimizan el máximo de |(x - x₀)...(x - xₙ)| en el intervalo, el factor que explota cerca de los extremos con espaciado uniforme. Con ellos el interpolante de cualquier función suave converge al crecer n."
+          }
+        },
+        {
+          "question": {
+            "en": "Newton's method on f(x) = (x - 1)² g(x) with g(1) ≠ 0 (a double root) converges how?",
+            "es": "El método de Newton sobre f(x) = (x - 1)² g(x) con g(1) ≠ 0 (una raíz doble) converge ¿cómo?"
+          },
+          "options": {
+            "en": [
+              "It does not converge",
+              "Quadratically, as usual",
+              "Linearly, halving the error each step",
+              "Cubically"
+            ],
+            "es": [
+              "No converge",
+              "Cuadráticamente, como siempre",
+              "Linealmente, reduciendo el error a la mitad en cada paso",
+              "Cúbicamente"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Near a root of multiplicity m, Newton's error shrinks by (m - 1)/m per step, here 1/2. Using the step x - m f/f' or applying Newton to f/f' restores quadratic convergence.",
+            "es": "Cerca de una raíz de multiplicidad m, el error de Newton se reduce por (m - 1)/m en cada paso, aquí 1/2. Usar el paso x - m f/f' o aplicar Newton a f/f' recupera la convergencia cuadrática."
+          }
         }
       ]
     },
@@ -107032,12 +107169,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: solve [[1e-17, 1], [1, 1]] x = [1, 2] by hand with and without swapping rows, keeping 16 significant digits.",
           "Core: count the floating-point operations of your LU and of one forward/back substitution for n = 10, 20, 40 and confirm the n³ and n² growth.",
           "Core: perturb b of a Hilbert system by 1e-10 in one entry and measure how much x changes; compare with κ x 1e-10.",
+          "Core: implement the Thomas algorithm for tridiagonal systems, check it against your LU solver on tridiag(-1, 2, -1) with n = 50, and compare operation counts for n = 1000.",
           "Stretch: implement successive over-relaxation (SOR) on top of Gauss-Seidel and find the best ω for the 1D heat matrix."
         ],
         "es": [
           "Calentamiento: resuelve a mano [[1e-17, 1], [1, 1]] x = [1, 2] con y sin intercambiar filas, conservando 16 cifras significativas.",
           "Núcleo: cuenta las operaciones de punto flotante de tu LU y de una sustitución hacia adelante y hacia atrás para n = 10, 20, 40 y confirma el crecimiento n³ y n².",
           "Núcleo: perturba en 1e-10 una entrada de b en un sistema de Hilbert y mide cuánto cambia x; compáralo con κ x 1e-10.",
+          "Núcleo: implementa el algoritmo de Thomas para sistemas tridiagonales, compáralo con tu solucionador LU en tridiag(-1, 2, -1) con n = 50, y compara el número de operaciones para n = 1000.",
           "Extensión: implementa la sobrerrelajación sucesiva (SOR) a partir de Gauss-Seidel y encuentra el mejor ω para la matriz del calor en 1D."
         ]
       },
@@ -107045,12 +107184,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "In elimination without pivoting on [[1e-17, 1], [1, 1]], where exactly is information lost?",
           "You need to solve Ax = b for 100 different b vectors. Why is LU better than calling a full elimination 100 times, and better than computing A⁻¹?",
-          "A solver reports a residual of 1e-15 for a system with κ(A) = 1e12. What can you say about the error in x?"
+          "A solver reports a residual of 1e-15 for a system with κ(A) = 1e12. What can you say about the error in x?",
+          "Why can a tridiagonal system be solved in O(n) operations while a dense one needs O(n³), and what property of elimination makes this possible?"
         ],
         "es": [
           "En la eliminación sin pivoteo sobre [[1e-17, 1], [1, 1]], ¿dónde exactamente se pierde información?",
           "Necesitas resolver Ax = b para 100 vectores b distintos. ¿Por qué LU es mejor que llamar 100 veces a una eliminación completa, y mejor que calcular A⁻¹?",
-          "Un solucionador informa un residuo de 1e-15 para un sistema con κ(A) = 1e12. ¿Qué puedes decir del error en x?"
+          "Un solucionador informa un residuo de 1e-15 para un sistema con κ(A) = 1e12. ¿Qué puedes decir del error en x?",
+          "¿Por qué un sistema tridiagonal se puede resolver en O(n) operaciones mientras que uno denso necesita O(n³), y qué propiedad de la eliminación lo hace posible?"
         ]
       },
       "definitions": [
@@ -107126,6 +107267,13 @@ window.COURSE_CURRICULUM = {
             "es": "Documentación de NumPy: numpy.linalg (solve, lstsq, cond, qr)"
           },
           "url": "https://numpy.org/doc/stable/reference/routines.linalg.html"
+        },
+        {
+          "label": {
+            "en": "LAPACK Users' Guide (the routines behind numpy.linalg and MATLAB)",
+            "es": "LAPACK Users' Guide (las rutinas detrás de numpy.linalg y MATLAB)"
+          },
+          "url": "https://netlib.org/lapack/lug/"
         }
       ],
       "quiz": [
@@ -107278,6 +107426,56 @@ window.COURSE_CURRICULUM = {
             "en": "Both are identical in exact arithmetic. In floating point, MGS removes components from the partially orthogonalised vector, so errors in earlier q's are corrected as it goes; CGS can lose orthogonality completely on nearly dependent columns.",
             "es": "Ambos son idénticos en aritmética exacta. En punto flotante, MGS quita componentes del vector parcialmente ortogonalizado, así que corrige sobre la marcha los errores de los q anteriores; CGS puede perder la ortogonalidad por completo con columnas casi dependientes."
           }
+        },
+        {
+          "question": {
+            "en": "How many operations does the Thomas algorithm need to solve an n × n tridiagonal system?",
+            "es": "¿Cuántas operaciones necesita el algoritmo de Thomas para resolver un sistema tridiagonal de n × n?"
+          },
+          "options": {
+            "en": [
+              "O(n²)",
+              "O(n)",
+              "O(n³)",
+              "O(n log n)"
+            ],
+            "es": [
+              "O(n²)",
+              "O(n)",
+              "O(n³)",
+              "O(n log n)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Elimination on a tridiagonal matrix touches only the one entry below each pivot and creates no fill-in, so each of the n steps costs a constant number of operations, and back substitution likewise. Banded and sparse structure is the key to the large systems of the later modules.",
+            "es": "La eliminación en una matriz tridiagonal solo toca la entrada debajo de cada pivote y no crea relleno, así que cada uno de los n pasos cuesta un número constante de operaciones, y la sustitución hacia atrás igual. La estructura de banda y dispersa es la clave de los grandes sistemas de los módulos posteriores."
+          }
+        },
+        {
+          "question": {
+            "en": "For a symmetric positive definite matrix, which factorisation needs no pivoting and about half the work of LU?",
+            "es": "Para una matriz simétrica definida positiva, ¿qué factorización no necesita pivoteo y cuesta cerca de la mitad que LU?"
+          },
+          "options": {
+            "en": [
+              "The SVD",
+              "QR with Householder reflections",
+              "Cholesky, A = LLᵀ",
+              "LU with complete pivoting"
+            ],
+            "es": [
+              "La SVD",
+              "QR con reflexiones de Householder",
+              "Cholesky, A = LLᵀ",
+              "LU con pivoteo completo"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Cholesky exploits symmetry to compute only one triangular factor, about n³/3 operations, and positive definiteness guarantees positive pivots, so it is backward stable without row swaps. A failed square root is a cheap test that A is NOT positive definite.",
+            "es": "Cholesky aprovecha la simetría para calcular un solo factor triangular, unas n³/3 operaciones, y la definitud positiva garantiza pivotes positivos, así que es estable hacia atrás sin intercambiar filas. Una raíz cuadrada fallida es una prueba barata de que A NO es definida positiva."
+          }
         }
       ]
     },
@@ -107353,12 +107551,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: predict the best h for a second-derivative finite difference (error h² plus eps/h²), then verify on f(x) = 1/(1 + x²).",
           "Core: add a counter of function evaluations to adaptive Simpson and compare it with fixed composite Simpson reaching the same tolerance on sqrt(x) over [0, 1].",
           "Core: integrate the volume of a 6-dimensional unit ball by Monte Carlo and compare with the exact value π³/6.",
+          "Core: implement Romberg integration (repeated Richardson extrapolation of the trapezoid rule) and compare the number of function evaluations it needs for 1e-10 accuracy on ∫₀¹ e^x dx with composite Simpson.",
           "Stretch: implement RK4 for the pendulum θ'' = -sin θ and check energy conservation over 1000 periods; compare with a symplectic (semi-implicit) Euler method."
         ],
         "es": [
           "Calentamiento: predice el mejor h para una diferencia finita de la segunda derivada (error h² más eps/h²) y compruébalo con f(x) = 1/(1 + x²).",
           "Núcleo: agrega un contador de evaluaciones de la función a Simpson adaptativo y compáralo con Simpson compuesto fijo que alcance la misma tolerancia con sqrt(x) en [0, 1].",
           "Núcleo: integra por Monte Carlo el volumen de la bola unitaria de 6 dimensiones y compáralo con el valor exacto π³/6.",
+          "Núcleo: implementa la integración de Romberg (extrapolación de Richardson repetida de la regla del trapecio) y compara cuántas evaluaciones de la función necesita para una precisión de 1e-10 en ∫₀¹ e^x dx con Simpson compuesto.",
           "Extensión: implementa RK4 para el péndulo θ'' = -sin θ y revisa la conservación de la energía durante 1000 periodos; compáralo con un método de Euler simpléctico (semiimplícito)."
         ]
       },
@@ -107366,12 +107566,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why does the error of a forward difference first decrease and then increase as h shrinks, and where is the minimum roughly?",
           "Monte Carlo with 10,000 samples gives an error of about 0.01. How many samples do you need for 0.001, and why is that still attractive for a 20-dimensional integral?",
-          "For y' = -1000 y, explicit Euler with h = 0.01 explodes although the true solution decays to 0. Why, and what does backward Euler do differently?"
+          "For y' = -1000 y, explicit Euler with h = 0.01 explodes although the true solution decays to 0. Why, and what does backward Euler do differently?",
+          "How does an adaptive solver like RK45 decide to shrink or grow its step, and why does it still struggle on stiff problems?"
         ],
         "es": [
           "¿Por qué el error de una diferencia hacia adelante primero baja y luego sube a medida que h se achica, y dónde está el mínimo más o menos?",
           "Monte Carlo con 10,000 muestras da un error de unos 0.01. ¿Cuántas muestras necesitas para 0.001 y por qué igual resulta atractivo para una integral de 20 dimensiones?",
-          "Para y' = -1000 y, Euler explícito con h = 0.01 explota aunque la solución verdadera decae a 0. ¿Por qué, y qué hace distinto Euler hacia atrás?"
+          "Para y' = -1000 y, Euler explícito con h = 0.01 explota aunque la solución verdadera decae a 0. ¿Por qué, y qué hace distinto Euler hacia atrás?",
+          "¿Cómo decide un solucionador adaptativo como RK45 reducir o aumentar su paso, y por qué igual sufre con problemas rígidos?"
         ]
       },
       "definitions": [
@@ -107447,6 +107649,13 @@ window.COURSE_CURRICULUM = {
             "es": "Jeffrey Chasnov, Numerical Methods for Engineers (apuntes gratuitos de HKUST, en inglés)"
           },
           "url": "https://www.math.hkust.edu.hk/~machas/numerical-methods-for-engineers.pdf"
+        },
+        {
+          "label": {
+            "en": "SciML docs: choosing an ODE solver (stiff vs non-stiff, tolerances)",
+            "es": "Documentación de SciML: cómo elegir un solucionador de EDO (rígido o no, tolerancias)"
+          },
+          "url": "https://docs.sciml.ai/DiffEqDocs/stable/solvers/ode_solve/"
         }
       ],
       "quiz": [
@@ -107598,6 +107807,1586 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Each step multiplies y by (1 - 1000h), and |1 - 1000h| <= 1 requires h <= 0.002. Backward Euler multiplies by 1 / (1 + 1000h), which is below 1 for every h > 0.",
             "es": "Cada paso multiplica y por (1 - 1000h), y |1 - 1000h| <= 1 exige h <= 0.002. Euler hacia atrás multiplica por 1 / (1 + 1000h), que es menor que 1 con cualquier h > 0."
+          }
+        },
+        {
+          "question": {
+            "en": "The trapezoid rule T(h) has error ≈ C h². Which combination of T(h) and T(h/2) cancels that term?",
+            "es": "La regla del trapecio T(h) tiene error ≈ C h². ¿Qué combinación de T(h) y T(h/2) cancela ese término?"
+          },
+          "options": {
+            "en": [
+              "(T(h) + T(h/2)) / 2",
+              "(4 T(h/2) - T(h)) / 3",
+              "2 T(h/2) - T(h)",
+              "(T(h/2) - T(h)) / 3"
+            ],
+            "es": [
+              "(T(h) + T(h/2)) / 2",
+              "(4 T(h/2) - T(h)) / 3",
+              "2 T(h/2) - T(h)",
+              "(T(h/2) - T(h)) / 3"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "T(h) ≈ I + Ch² and T(h/2) ≈ I + Ch²/4, so 4T(h/2) - T(h) ≈ 3I and dividing by 3 removes the h² term. This Richardson extrapolation of the trapezoid rule is exactly Simpson's rule, and repeating it gives Romberg integration.",
+            "es": "T(h) ≈ I + Ch² y T(h/2) ≈ I + Ch²/4, así que 4T(h/2) - T(h) ≈ 3I y al dividir entre 3 desaparece el término h². Esta extrapolación de Richardson de la regla del trapecio es exactamente la regla de Simpson, y repetirla da la integración de Romberg."
+          }
+        },
+        {
+          "question": {
+            "en": "How does an adaptive ODE solver such as RK45 (`solve_ivp`'s default) choose its step size?",
+            "es": "¿Cómo elige su tamaño de paso un solucionador adaptativo de EDO como RK45 (el predeterminado de `solve_ivp`)?"
+          },
+          "options": {
+            "en": [
+              "It uses the same h as the previous problem",
+              "It always halves h until two steps agree exactly",
+              "It compares embedded 4th- and 5th-order solutions to estimate the local error and grows or shrinks h to meet the tolerance",
+              "It picks h = sqrt(eps) like a finite difference"
+            ],
+            "es": [
+              "Usa el mismo h del problema anterior",
+              "Siempre divide h a la mitad hasta que dos pasos coincidan exactamente",
+              "Compara soluciones integradas de 4.º y 5.º orden para estimar el error local y aumenta o reduce h para cumplir la tolerancia",
+              "Elige h = sqrt(eps) como una diferencia finita"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Dormand–Prince evaluations produce two solutions of different order almost for free; their difference estimates the local error, and the next h is scaled by about (tol/err)^(1/5). Steps are rejected and retried when the error is too large.",
+            "es": "Las evaluaciones de Dormand–Prince producen dos soluciones de distinto orden casi gratis; su diferencia estima el error local, y el siguiente h se escala por aproximadamente (tol/err)^(1/5). Los pasos se rechazan y se repiten cuando el error es demasiado grande."
+          }
+        }
+      ]
+    },
+    "nc-conditioning-stability": {
+      "minutes": 125,
+      "prerequisites": [
+        "nc-calculus-odes"
+      ],
+      "whyItMatters": {
+        "en": "The first four modules met rounding error one algorithm at a time: cancellation in the quadratic formula, a tiny pivot in elimination, a stiff ODE. This module gives you the vocabulary numerical analysts use to reason about ALL of them at once. When a computed answer is wrong, there are exactly two suspects: the problem may be ill-conditioned (any tiny change in the data, including the rounding of the input itself, moves the answer a lot), or the algorithm may be unstable (it adds more error than the data deserves). The condition number measures the first, backward error measures the second, and the rule forward error ≲ condition × backward error ties them together. With that lens you can read a library's documentation, decide whether a 'wrong' answer is a bug or physics, reformulate a problem so it becomes well conditioned (subtract the mean before computing a variance), and reach for the right tools when accuracy really matters: compensated sums, error-free transformations, and interval arithmetic that returns a guaranteed enclosure instead of a hopeful number.",
+        "es": "Los primeros cuatro módulos se encontraron con el error de redondeo un algoritmo a la vez: la cancelación en la fórmula cuadrática, un pivote diminuto en la eliminación, una EDO rígida. Este módulo te da el vocabulario que usan los analistas numéricos para razonar sobre TODOS ellos a la vez. Cuando una respuesta calculada está mal hay exactamente dos sospechosos: el problema puede estar mal condicionado (cualquier cambio diminuto en los datos, incluido el redondeo de la propia entrada, mueve mucho la respuesta) o el algoritmo puede ser inestable (agrega más error del que los datos merecen). El número de condición mide lo primero, el error hacia atrás mide lo segundo, y la regla error hacia adelante ≲ condición × error hacia atrás los une. Con ese lente puedes leer la documentación de una biblioteca, decidir si una respuesta 'equivocada' es un bug o es física, reformular un problema para que quede bien condicionado (restar la media antes de calcular una varianza) y elegir las herramientas correctas cuando la precisión importa de verdad: sumas compensadas, transformaciones sin error y aritmética de intervalos que devuelve un encierro garantizado en lugar de un número esperanzador."
+      },
+      "objectives": {
+        "en": [
+          "Compute the relative condition number `|x f'(x) / f(x)|` of a function evaluation and of a root, measure it by perturbing the input, and translate it into digits lost.",
+          "Define forward and backward error, compute both exactly for a linear solve with `Fraction`, and use forward ≲ κ × backward to explain a large error without blaming the algorithm.",
+          "Recognise unstable algorithms (forward recurrences that multiply errors, the one-pass variance formula) and replace them with stable ones (backward recurrence, two-pass, Welford).",
+          "Implement TwoSum, Dekker's TwoProduct, Neumaier and pairwise summation and a compensated dot product, and compare them with `math.fsum` against exact rational sums.",
+          "Build a small interval class with outward rounding via `math.nextafter`, explain the dependency problem, and use intervals to certify a result or expose a wrong one (Rump's example)."
+        ],
+        "es": [
+          "Calcular el número de condición relativo `|x f'(x) / f(x)|` de la evaluación de una función y de una raíz, medirlo perturbando la entrada y traducirlo a dígitos perdidos.",
+          "Definir el error hacia adelante y hacia atrás, calcular ambos exactamente para un sistema lineal con `Fraction` y usar adelante ≲ κ × atrás para explicar un error grande sin culpar al algoritmo.",
+          "Reconocer algoritmos inestables (recurrencias hacia adelante que multiplican errores, la fórmula de varianza en una pasada) y reemplazarlos por estables (recurrencia hacia atrás, dos pasadas, Welford).",
+          "Implementar TwoSum, TwoProduct de Dekker, la suma de Neumaier y por pares y un producto punto compensado, y compararlos con `math.fsum` frente a sumas racionales exactas.",
+          "Construir una pequeña clase de intervalos con redondeo hacia afuera mediante `math.nextafter`, explicar el problema de la dependencia y usar intervalos para certificar un resultado o desenmascarar uno falso (el ejemplo de Rump)."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Machine epsilon, ulps, cancellation and Kahan summation (Floating-Point Numbers module)",
+          "Gaussian elimination, condition numbers of matrices and the Hilbert matrix (Numerical Linear Algebra module)",
+          "Derivatives and Taylor expansions; Python's `fractions.Fraction` and `math.nextafter`"
+        ],
+        "es": [
+          "Épsilon de máquina, ulps, cancelación y suma de Kahan (módulo de números de punto flotante)",
+          "Eliminación gaussiana, números de condición de matrices y la matriz de Hilbert (módulo de álgebra lineal numérica)",
+          "Derivadas y expansiones de Taylor; `fractions.Fraction` y `math.nextafter` de Python"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Conditioning belongs to the PROBLEM: κ = |x f'(x)/f(x)| says how a relative input change is magnified. About log10(κ) of your 16 digits are lost before any algorithm runs, because the input itself was rounded.",
+          "Backward error asks 'for which nearby input is my answer exact?'. An algorithm is backward stable if that nearby input is within a few ulps. Then forward error ≲ κ × backward error, and a large forward error means an ill-conditioned problem, not a bug.",
+          "Two algorithms for the same well-conditioned problem can behave completely differently: a recurrence that multiplies the error by n each step turns 1e-16 into 1e+2 by n = 20, and the one-pass variance formula can return a negative variance.",
+          "The rounding error of `a + b` and `a * b` is itself an exactly representable float (TwoSum, TwoProduct). Carrying it along gives Neumaier/fsum-quality sums and dot products as if computed in double the precision.",
+          "Interval arithmetic rounds lower bounds down and upper bounds up, so the true result is always enclosed. Wide intervals are honest warnings; the dependency problem (`x - x ≠ [0, 0]`) means rewriting formulas matters."
+        ],
+        "es": [
+          "El condicionamiento pertenece al PROBLEMA: κ = |x f'(x)/f(x)| dice cuánto se amplifica un cambio relativo en la entrada. Se pierden unos log10(κ) de tus 16 dígitos antes de que corra cualquier algoritmo, porque la propia entrada ya se redondeó.",
+          "El error hacia atrás pregunta '¿para qué entrada cercana mi respuesta es exacta?'. Un algoritmo es estable hacia atrás si esa entrada cercana está a pocos ulps. Entonces error hacia adelante ≲ κ × error hacia atrás, y un error hacia adelante grande significa un problema mal condicionado, no un bug.",
+          "Dos algoritmos para el mismo problema bien condicionado pueden comportarse de forma totalmente distinta: una recurrencia que multiplica el error por n en cada paso convierte 1e-16 en 1e+2 para n = 20, y la fórmula de varianza en una pasada puede devolver una varianza negativa.",
+          "El error de redondeo de `a + b` y de `a * b` es a su vez un flotante representable exactamente (TwoSum, TwoProduct). Arrastrarlo da sumas y productos punto con calidad de Neumaier/fsum, como si se calcularan con el doble de precisión.",
+          "La aritmética de intervalos redondea las cotas inferiores hacia abajo y las superiores hacia arriba, así que el resultado verdadero siempre queda encerrado. Los intervalos anchos son advertencias honestas; el problema de la dependencia (`x - x ≠ [0, 0]`) hace que importe cómo reescribes las fórmulas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Blaming the algorithm (or the language) for an ill-conditioned problem. If κ ≈ 1e12, no method in double precision can give more than about 4 correct digits; check the residual and κ before rewriting code.",
+          "Judging a solution by its residual alone. A tiny residual means a tiny backward error, but the forward error can still be κ times larger.",
+          "Trusting a recurrence or update formula because it is mathematically exact. Ask what it does to an error already present: multiply it (unstable) or divide it (stable)?",
+          "Treating interval arithmetic as free accuracy. Each variable occurrence widens the result independently, so `x * (1 - x)` encloses far more than its true range; rearrange formulas or split the input interval."
+        ],
+        "es": [
+          "Culpar al algoritmo (o al lenguaje) por un problema mal condicionado. Si κ ≈ 1e12, ningún método en doble precisión puede dar más de unos 4 dígitos correctos; revisa el residuo y κ antes de reescribir el código.",
+          "Juzgar una solución solo por su residuo. Un residuo diminuto significa un error hacia atrás diminuto, pero el error hacia adelante todavía puede ser κ veces mayor.",
+          "Confiar en una recurrencia o una fórmula de actualización porque es matemáticamente exacta. Pregúntate qué le hace a un error que ya existe: ¿lo multiplica (inestable) o lo divide (estable)?",
+          "Tratar la aritmética de intervalos como precisión gratis. Cada aparición de una variable ensancha el resultado de forma independiente, así que `x * (1 - x)` encierra mucho más que su rango verdadero; reordena las fórmulas o divide el intervalo de entrada."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: compute κ for `f(x) = x - sin(x)` near x = 1e-3 with the formula and by perturbation, and explain why evaluating it as written is inaccurate while its Taylor series `x³/6 - x⁵/120` is not.",
+          "Core: for the Hilbert systems of the example, replace Gaussian elimination with Cramer's rule in floats and compute both errors exactly; is Cramer's rule backward stable?",
+          "Core: the integrals `E_n = ∫₀¹ xⁿ/(x + 5) dx` satisfy `E_n = 1/n - 5 E_(n-1)`. Show the forward recurrence is unstable, design a stable backward version, and predict from the factor 5 how many digits are lost per step.",
+          "Core: implement `sum_k(xs, k)`, the K-fold compensated sum (apply TwoSum cascades k - 1 times), and measure how its error on ill-conditioned sums of 1000 terms falls with k, using `Fraction` as the reference.",
+          "Stretch: extend the interval class with `sqrt`, `exp` (widening the libm result by one ulp each side) and integer powers that know `x²` is never negative, then enclose `∫₀¹ e^(-x²) dx` rigorously with interval Riemann sums."
+        ],
+        "es": [
+          "Calentamiento: calcula κ para `f(x) = x - sin(x)` cerca de x = 1e-3 con la fórmula y por perturbación, y explica por qué evaluarla tal como está escrita es impreciso mientras que su serie de Taylor `x³/6 - x⁵/120` no lo es.",
+          "Núcleo: en los sistemas de Hilbert del ejemplo, reemplaza la eliminación gaussiana por la regla de Cramer en flotantes y calcula ambos errores exactamente; ¿la regla de Cramer es estable hacia atrás?",
+          "Núcleo: las integrales `E_n = ∫₀¹ xⁿ/(x + 5) dx` cumplen `E_n = 1/n - 5 E_(n-1)`. Muestra que la recurrencia hacia adelante es inestable, diseña una versión estable hacia atrás y predice, a partir del factor 5, cuántos dígitos se pierden por paso.",
+          "Núcleo: implementa `sum_k(xs, k)`, la suma compensada de K pliegues (aplica cascadas de TwoSum k - 1 veces), y mide cómo baja su error en sumas mal condicionadas de 1000 términos al aumentar k, usando `Fraction` como referencia.",
+          "Reto: extiende la clase de intervalos con `sqrt`, `exp` (ensanchando el resultado de libm un ulp por lado) y potencias enteras que sepan que `x²` nunca es negativo, y luego encierra `∫₀¹ e^(-x²) dx` de forma rigurosa con sumas de Riemann de intervalos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A colleague's linear solver returns x with a residual of 1e-16 but x is wrong in the 5th digit. Is the solver broken? What two numbers would you look at?",
+          "Why is computing the variance of timestamps near 1.7e9 with `E[x²] - E[x]²` hopeless, while subtracting the first timestamp first makes even that formula work?",
+          "TwoSum returns `s` and `e` with `s + e == a + b` exactly. Why can `e` always be stored exactly as a float, and how does Neumaier's sum use it?",
+          "An interval computation of a quantity returns `[-3.2e22, 2.9e22]`. What does that tell you, and what does it NOT tell you?"
+        ],
+        "es": [
+          "El solucionador lineal de un colega devuelve x con un residuo de 1e-16, pero x está mal en el 5.º dígito. ¿Está roto el solucionador? ¿Qué dos números mirarías?",
+          "¿Por qué calcular la varianza de marcas de tiempo cercanas a 1.7e9 con `E[x²] - E[x]²` es inútil, mientras que restar primero la primera marca de tiempo hace que incluso esa fórmula funcione?",
+          "TwoSum devuelve `s` y `e` con `s + e == a + b` exactamente. ¿Por qué `e` siempre se puede guardar exactamente como flotante, y cómo lo usa la suma de Neumaier?",
+          "Un cálculo con intervalos de una cantidad devuelve `[-3.2e22, 2.9e22]`. ¿Qué te dice eso y qué NO te dice?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Condition Numbers of Problems",
+            "es": "Números de condición de problemas"
+          },
+          "definition": {
+            "en": "The relative condition number of a problem measures how much a small relative change in the input can change the output, independently of any algorithm. For evaluating f at x it is |x f'(x) / f(x)|; for a linear system it is ‖A‖‖A⁻¹‖. A problem with κ ≈ 10^k loses about k decimal digits even when computed perfectly from rounded data.",
+            "es": "El número de condición relativo de un problema mide cuánto puede cambiar la salida ante un cambio relativo pequeño de la entrada, independientemente de cualquier algoritmo. Para evaluar f en x es |x f'(x) / f(x)|; para un sistema lineal es ‖A‖‖A⁻¹‖. Un problema con κ ≈ 10^k pierde unos k dígitos decimales aunque se calcule perfectamente a partir de datos redondeados."
+          }
+        },
+        {
+          "term": {
+            "en": "Forward and Backward Error",
+            "es": "Error hacia adelante y hacia atrás"
+          },
+          "definition": {
+            "en": "Forward error is the distance between the computed and the true output. Backward error is the size of the smallest input perturbation for which the computed output is exactly correct (for Ax = b, ‖r‖ / (‖A‖‖x̂‖)). An algorithm is backward stable when its backward error is a modest multiple of machine epsilon; then forward error ≲ condition number × backward error.",
+            "es": "El error hacia adelante es la distancia entre la salida calculada y la verdadera. El error hacia atrás es el tamaño de la perturbación más pequeña de la entrada para la que la salida calculada es exactamente correcta (para Ax = b, ‖r‖ / (‖A‖‖x̂‖)). Un algoritmo es estable hacia atrás cuando su error hacia atrás es un múltiplo modesto del épsilon de máquina; entonces error hacia adelante ≲ número de condición × error hacia atrás."
+          }
+        },
+        {
+          "term": {
+            "en": "Stable and Unstable Algorithms",
+            "es": "Algoritmos estables e inestables"
+          },
+          "definition": {
+            "en": "A numerically stable algorithm does not amplify rounding errors beyond what the problem's conditioning implies; an unstable one does, so it can fail on perfectly well-conditioned problems. Typical culprits are recurrences whose error is multiplied at every step, subtractions of nearly equal accumulated quantities, and formulas such as E[x²] - E[x]².",
+            "es": "Un algoritmo numéricamente estable no amplifica los errores de redondeo más allá de lo que implica el condicionamiento del problema; uno inestable sí, así que puede fallar en problemas perfectamente bien condicionados. Los culpables típicos son recurrencias cuyo error se multiplica en cada paso, restas de cantidades acumuladas casi iguales y fórmulas como E[x²] - E[x]²."
+          }
+        },
+        {
+          "term": {
+            "en": "Error-Free Transformations and Compensated Sums",
+            "es": "Transformaciones sin error y sumas compensadas"
+          },
+          "definition": {
+            "en": "An error-free transformation rewrites the result of a floating-point operation as an exact sum of two floats: TwoSum gives s + e = a + b, TwoProduct gives p + e = a × b. Compensated algorithms (Kahan, Neumaier, pairwise, Dot2, math.fsum) carry these error terms along so that sums and dot products are as accurate as if computed in roughly twice the precision.",
+            "es": "Una transformación sin error reescribe el resultado de una operación de punto flotante como una suma exacta de dos flotantes: TwoSum da s + e = a + b, TwoProduct da p + e = a × b. Los algoritmos compensados (Kahan, Neumaier, por pares, Dot2, math.fsum) arrastran esos términos de error para que las sumas y productos punto sean tan precisos como si se calcularan con aproximadamente el doble de precisión."
+          }
+        },
+        {
+          "term": {
+            "en": "Interval Arithmetic",
+            "es": "Aritmética de intervalos"
+          },
+          "definition": {
+            "en": "Interval arithmetic represents each quantity by a pair [lo, hi] guaranteed to contain the true value, and implements each operation so that the result interval contains every possible result, rounding lo down and hi up. It yields rigorous error bounds automatically, at the cost of overestimation from the dependency problem and wrapping.",
+            "es": "La aritmética de intervalos representa cada cantidad con un par [lo, hi] que garantiza contener el valor verdadero, e implementa cada operación de modo que el intervalo resultante contenga todos los resultados posibles, redondeando lo hacia abajo y hi hacia arriba. Da cotas de error rigurosas de forma automática, a costa de una sobreestimación por el problema de la dependencia y el efecto envolvente."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Nicholas Higham, Accuracy and Stability of Numerical Algorithms (SIAM, author's page)",
+            "es": "Nicholas Higham, Accuracy and Stability of Numerical Algorithms (SIAM, página del autor)"
+          },
+          "url": "https://nhigham.com/accuracy-and-stability-of-numerical-algorithms/"
+        },
+        {
+          "label": {
+            "en": "Driscoll & Braun, Fundamentals of Numerical Computation: conditioning and stability (free online book)",
+            "es": "Driscoll y Braun, Fundamentals of Numerical Computation: condicionamiento y estabilidad (libro libre en línea)"
+          },
+          "url": "https://fncbook.com/"
+        },
+        {
+          "label": {
+            "en": "Python docs: math.fsum, math.nextafter and math.ulp",
+            "es": "Documentación de Python: math.fsum, math.nextafter y math.ulp"
+          },
+          "url": "https://docs.python.org/3/library/math.html"
+        },
+        {
+          "label": {
+            "en": "Nick Higham, What Is Backward Error? (short explainer)",
+            "es": "Nick Higham, What Is Backward Error? (explicación breve)"
+          },
+          "url": "https://nhigham.com/2020/03/25/what-is-backward-error/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What is the relative condition number of evaluating `f(x) = x - 1` at `x = 1.000001`?",
+            "es": "¿Cuál es el número de condición relativo de evaluar `f(x) = x - 1` en `x = 1.000001`?"
+          },
+          "options": {
+            "en": [
+              "About 1e6",
+              "Exactly 1",
+              "About 1e-6",
+              "0, because subtraction is exact here"
+            ],
+            "es": [
+              "Cerca de 1e6",
+              "Exactamente 1",
+              "Cerca de 1e-6",
+              "0, porque aquí la resta es exacta"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "κ = |x f'(x) / f(x)| = 1.000001 × 1 / 0.000001 ≈ 1e6. Subtracting nearby numbers is itself exact (Sterbenz), but it is ill-conditioned: the rounding already in x becomes a relative error a million times larger in x - 1.",
+            "es": "κ = |x f'(x) / f(x)| = 1.000001 × 1 / 0.000001 ≈ 1e6. Restar números cercanos es exacto en sí (Sterbenz), pero está mal condicionado: el redondeo que ya tiene x se convierte en un error relativo un millón de veces mayor en x - 1."
+          }
+        },
+        {
+          "question": {
+            "en": "A backward-stable solver is applied to a system with κ(A) = 1e10 in double precision. What relative forward error should you expect?",
+            "es": "Se aplica un solucionador estable hacia atrás a un sistema con κ(A) = 1e10 en doble precisión. ¿Qué error relativo hacia adelante deberías esperar?"
+          },
+          "options": {
+            "en": [
+              "About 1e-26",
+              "About 1e-16, because the solver is stable",
+              "Up to about 1e-6",
+              "Unbounded: the answer is meaningless"
+            ],
+            "es": [
+              "Cerca de 1e-26",
+              "Cerca de 1e-16, porque el solucionador es estable",
+              "Hasta cerca de 1e-6",
+              "No acotado: la respuesta no tiene sentido"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Forward ≲ κ × backward ≈ 1e10 × 1e-16 = 1e-6, so expect around 6 correct digits. Stability keeps the backward error small; it cannot undo the sensitivity of the problem.",
+            "es": "Adelante ≲ κ × atrás ≈ 1e10 × 1e-16 = 1e-6, así que espera unos 6 dígitos correctos. La estabilidad mantiene pequeño el error hacia atrás; no puede deshacer la sensibilidad del problema."
+          }
+        },
+        {
+          "question": {
+            "en": "The recurrence `I_n = 1 - n I_(n-1)` is exact in real arithmetic. Why does running it forward from a rounded `I_0` give garbage by n = 20?",
+            "es": "La recurrencia `I_n = 1 - n I_(n-1)` es exacta en aritmética real. ¿Por qué al correrla hacia adelante desde un `I_0` redondeado da basura para n = 20?"
+          },
+          "options": {
+            "en": [
+              "Python integers overflow at 20!",
+              "Each step adds a new rounding error that accumulates linearly",
+              "The integrals themselves grow like n!",
+              "Each step multiplies the inherited error by n, so it grows like n!"
+            ],
+            "es": [
+              "Los enteros de Python se desbordan en 20!",
+              "Cada paso agrega un nuevo error de redondeo que se acumula linealmente",
+              "Las integrales mismas crecen como n!",
+              "Cada paso multiplica el error heredado por n, así que crece como n!"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "If `I_(n-1)` carries error δ, then `I_n` carries `-n δ`; after 20 steps the initial 1e-17 has become 20! × 1e-17 ≈ 24. Running the recurrence backward divides the error by n instead, which is stable.",
+            "es": "Si `I_(n-1)` lleva un error δ, entonces `I_n` lleva `-n δ`; después de 20 pasos el 1e-17 inicial se volvió 20! × 1e-17 ≈ 24. Correr la recurrencia hacia atrás divide el error entre n en lugar de multiplicarlo, y eso es estable."
+          }
+        },
+        {
+          "question": {
+            "en": "Which summation returns 2.0 for `[1.0, 1e100, 1.0, -1e100]`?",
+            "es": "¿Qué suma devuelve 2.0 para `[1.0, 1e100, 1.0, -1e100]`?"
+          },
+          "options": {
+            "en": [
+              "Kahan's",
+              "Neumaier's (and `math.fsum`)",
+              "Pairwise",
+              "A naive loop if you sort the list first"
+            ],
+            "es": [
+              "La de Kahan",
+              "La de Neumaier (y `math.fsum`)",
+              "La suma por pares",
+              "Un ciclo ingenuo si primero ordenas la lista"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "When an addend is larger than the running total, Kahan's correction loses the small part; Neumaier's variant computes the exact error of each addition with TwoSum whichever operand is bigger, so the two 1.0s survive. Sorting ascending gives `[-1e100, 1, 1, 1e100]`, which still loses them.",
+            "es": "Cuando un sumando es mayor que el total acumulado, la corrección de Kahan pierde la parte pequeña; la variante de Neumaier calcula el error exacto de cada suma con TwoSum, sea cual sea el operando mayor, así que los dos 1.0 sobreviven. Ordenar de menor a mayor da `[-1e100, 1, 1, 1e100]`, que igual los pierde."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is the rounding error `e` in `s = fl(a + b)` always representable exactly as a double (barring overflow)?",
+            "es": "¿Por qué el error de redondeo `e` en `s = fl(a + b)` siempre se puede representar exactamente como double (salvo desbordamiento)?"
+          },
+          "options": {
+            "en": [
+              "Because `e` is always 0 or a power of two",
+              "Because Python stores floats in 80 bits internally",
+              "It is smaller than half an ulp of s and lies on the grid of the smaller operand, so it fits in 53 bits",
+              "It is not; TwoSum only approximates it"
+            ],
+            "es": [
+              "Porque `e` siempre es 0 o una potencia de dos",
+              "Porque Python guarda los flotantes en 80 bits internamente",
+              "Es menor que medio ulp de s y está en la rejilla del operando menor, así que cabe en 53 bits",
+              "No lo es; TwoSum solo lo aproxima"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`a + b - s` is a multiple of the ulp of the smaller operand and at most half an ulp of `s` in size, so it needs no more significant bits than a double has. That is why TwoSum's `e` is exact, the basis of all compensated algorithms.",
+            "es": "`a + b - s` es un múltiplo del ulp del operando menor y como mucho mide medio ulp de `s`, así que no necesita más bits significativos de los que tiene un double. Por eso el `e` de TwoSum es exacto, la base de todos los algoritmos compensados."
+          }
+        },
+        {
+          "question": {
+            "en": "For `x = [1, 2]`, what does naive interval arithmetic return for `x - x`?",
+            "es": "Para `x = [1, 2]`, ¿qué devuelve la aritmética de intervalos ingenua para `x - x`?"
+          },
+          "options": {
+            "en": [
+              "`[-1, 1]`",
+              "`[0, 0]`",
+              "`[1, 2]`",
+              "`[0, 1]`"
+            ],
+            "es": [
+              "`[-1, 1]`",
+              "`[0, 0]`",
+              "`[1, 2]`",
+              "`[0, 1]`"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Interval subtraction gives `[lo1 - hi2, hi1 - lo2] = [1 - 2, 2 - 1]`, treating the two occurrences as independent. This dependency problem is why rewriting `x(1 - x)` as `1/4 - (x - 1/2)²` gives tighter enclosures.",
+            "es": "La resta de intervalos da `[lo1 - hi2, hi1 - lo2] = [1 - 2, 2 - 1]`, tratando las dos apariciones como independientes. Por este problema de la dependencia, reescribir `x(1 - x)` como `1/4 - (x - 1/2)²` da encierros más ajustados."
+          }
+        },
+        {
+          "question": {
+            "en": "The one-pass formula `(Σx² - (Σx)²/n)/(n - 1)` returns a negative variance on data near 1e9. What is the best fix?",
+            "es": "La fórmula de una pasada `(Σx² - (Σx)²/n)/(n - 1)` devuelve una varianza negativa con datos cercanos a 1e9. ¿Cuál es la mejor solución?"
+          },
+          "options": {
+            "en": [
+              "Divide by n instead of n - 1",
+              "Use `abs()` on the result",
+              "Sum with `math.fsum` instead of a loop",
+              "Use a two-pass or Welford algorithm, or shift the data by one sample first"
+            ],
+            "es": [
+              "Dividir entre n en lugar de n - 1",
+              "Aplicar `abs()` al resultado",
+              "Sumar con `math.fsum` en lugar de un ciclo",
+              "Usar un algoritmo de dos pasadas o de Welford, o desplazar primero los datos restando una muestra"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The two sums are about 1e18·n and nearly equal, so their difference cancels catastrophically. Even exact summation leaves the cancellation in the final subtraction; centring the data (two-pass, Welford, or subtracting any sample) removes the large mean and with it the problem.",
+            "es": "Las dos sumas valen cerca de 1e18·n y son casi iguales, así que su diferencia se cancela catastróficamente. Incluso una suma exacta deja la cancelación en la resta final; centrar los datos (dos pasadas, Welford o restar cualquier muestra) elimina la media grande y con ella el problema."
+          }
+        },
+        {
+          "question": {
+            "en": "`x² - 2x + c` has a double root at `c = 1`. If `c` is perturbed by 1e-12, roughly how far do the roots move?",
+            "es": "`x² - 2x + c` tiene una raíz doble en `c = 1`. Si `c` se perturba en 1e-12, ¿más o menos cuánto se mueven las raíces?"
+          },
+          "options": {
+            "en": [
+              "About 1e-12",
+              "About 1e-6",
+              "About 1e-24",
+              "They do not move"
+            ],
+            "es": [
+              "Cerca de 1e-12",
+              "Cerca de 1e-6",
+              "Cerca de 1e-24",
+              "No se mueven"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The roots are `1 ± sqrt(1 - c)`, so a change δ in c moves them by sqrt(δ) = 1e-6. Multiple roots are infinitely ill-conditioned: the derivative of the root with respect to c blows up.",
+            "es": "Las raíces son `1 ± sqrt(1 - c)`, así que un cambio δ en c las mueve sqrt(δ) = 1e-6. Las raíces múltiples están infinitamente mal condicionadas: la derivada de la raíz respecto a c se dispara."
+          }
+        }
+      ]
+    },
+    "nc-iterative-solvers": {
+      "minutes": 130,
+      "prerequisites": [
+        "nc-conditioning-stability"
+      ],
+      "whyItMatters": {
+        "en": "The Numerical Linear Algebra module solved dense systems with LU, which costs about (2/3)n³ operations and n² memory. That is fine for n = 1000 and hopeless for the systems that matter in engineering and data science: a 1000 × 1000 temperature grid has a million unknowns, so a dense matrix would need 8 terabytes, while only five entries per row are nonzero. Finite element and finite volume solvers, circuit simulators, PageRank, graph Laplacians in machine learning and the pressure solve in every fluid or game physics engine all produce matrices like that. Production codes store only the nonzeros (CSR is the lingua franca of SciPy, cuSPARSE and PETSc) and solve with iterative methods that need nothing but matrix-vector products. This module explains why plain Jacobi and Gauss-Seidel slow to a crawl as grids get finer, how one parameter (SOR's omega) or one idea (conjugate directions) changes O(n) sweeps into O(sqrt(n)), and why a good preconditioner is usually worth more than a clever solver.",
+        "es": "El módulo de álgebra lineal numérica resolvió sistemas densos con LU, que cuesta unas (2/3)n³ operaciones y n² de memoria. Eso está bien para n = 1000 y es imposible para los sistemas que importan en ingeniería y ciencia de datos: una malla de temperaturas de 1000 × 1000 tiene un millón de incógnitas, así que una matriz densa necesitaría 8 terabytes, cuando solo cinco entradas por fila son distintas de cero. Los solucionadores de elementos finitos y volúmenes finitos, los simuladores de circuitos, PageRank, los laplacianos de grafos en aprendizaje automático y el cálculo de presión de cualquier motor de fluidos o de física de videojuegos producen matrices así. El código de producción guarda solo los valores distintos de cero (CSR es la lengua franca de SciPy, cuSPARSE y PETSc) y resuelve con métodos iterativos que solo necesitan productos matriz-vector. Este módulo explica por qué Jacobi y Gauss-Seidel simples se vuelven lentísimos cuando la malla se refina, cómo un parámetro (el omega de SOR) o una idea (las direcciones conjugadas) convierte O(n) barridos en O(sqrt(n)), y por qué un buen precondicionador suele valer más que un solucionador ingenioso."
+      },
+      "objectives": {
+        "en": [
+          "Build COO and CSR representations of a sparse matrix, multiply by a vector in O(nnz), transpose via CSC, and estimate the memory saved for grid problems.",
+          "Write Jacobi and Gauss-Seidel as x ← Gx + c, measure the error reduction per sweep, compare it with the spectral radius ρ(G), and predict the number of sweeps for a tolerance.",
+          "Implement SOR, find the optimal relaxation parameter 2/(1 + sin(πh)) experimentally and theoretically, and explain why a small change per sweep is not a small error.",
+          "Implement the conjugate gradient method, verify finite termination and A-orthogonality of its directions, and relate its iteration count to sqrt(κ(A)).",
+          "Precondition CG with Jacobi scaling and incomplete Cholesky IC(0), and explain when each helps by looking at the matrix."
+        ],
+        "es": [
+          "Construir representaciones COO y CSR de una matriz dispersa, multiplicarla por un vector en O(nnz), trasponerla vía CSC y estimar la memoria ahorrada en problemas de mallas.",
+          "Escribir Jacobi y Gauss-Seidel como x ← Gx + c, medir la reducción del error por barrido, compararla con el radio espectral ρ(G) y predecir el número de barridos para una tolerancia.",
+          "Implementar SOR, encontrar el parámetro de relajación óptimo 2/(1 + sin(πh)) de forma experimental y teórica, y explicar por qué un cambio pequeño por barrido no es un error pequeño.",
+          "Implementar el método del gradiente conjugado, verificar su terminación finita y la A-ortogonalidad de sus direcciones, y relacionar su número de iteraciones con sqrt(κ(A)).",
+          "Precondicionar CG con escalado de Jacobi y Cholesky incompleto IC(0), y explicar cuándo ayuda cada uno mirando la matriz."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "LU, condition numbers and Jacobi/Gauss-Seidel basics (Numerical Linear Algebra module)",
+          "Eigenvalues, symmetric positive definite matrices and Cholesky (Linear Algebra for CS)",
+          "Forward vs backward error and stopping tests (Conditioning and Stability module)"
+        ],
+        "es": [
+          "LU, números de condición y lo básico de Jacobi/Gauss-Seidel (módulo de álgebra lineal numérica)",
+          "Valores propios, matrices simétricas definidas positivas y Cholesky (Álgebra lineal para computación)",
+          "Error hacia adelante y hacia atrás y criterios de parada (módulo de condicionamiento y estabilidad)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "CSR stores a sparse matrix in three arrays (row pointers, column indices, values) and multiplies by a vector in O(nnz). A 2D grid of n unknowns has about 5n nonzeros, so memory and work grow like n instead of n².",
+          "A stationary method x ← Gx + c shrinks the error by about ρ(G) per sweep. For the Poisson matrix ρ = 1 - O(h²), so halving the grid spacing quadruples the sweeps; Gauss-Seidel squares Jacobi's ρ and halves the sweeps.",
+          "SOR with the optimal ω = 2/(1 + sin(πh)) turns ρ into about 1 - 2πh: O(sqrt(n)) sweeps instead of O(n). Too small or too large an ω is much slower, and ω ≥ 2 diverges.",
+          "CG minimises the A-norm of the error over a growing Krylov space with one matvec per step, using A-orthogonal search directions. It needs about sqrt(κ) iterations, and in exact arithmetic at most n.",
+          "Preconditioning solves M⁻¹Ax = M⁻¹b with M ≈ A cheap to invert. Jacobi (diagonal) scaling fixes badly scaled rows for free; IC(0) captures the coupling and cuts iterations further at the cost of two triangular solves per step."
+        ],
+        "es": [
+          "CSR guarda una matriz dispersa en tres arreglos (punteros de fila, índices de columna, valores) y la multiplica por un vector en O(nnz). Una malla 2D de n incógnitas tiene unos 5n valores distintos de cero, así que la memoria y el trabajo crecen como n en lugar de n².",
+          "Un método estacionario x ← Gx + c reduce el error por un factor de cerca de ρ(G) en cada barrido. Para la matriz de Poisson ρ = 1 - O(h²), así que reducir a la mitad el espaciado de la malla cuadruplica los barridos; Gauss-Seidel eleva al cuadrado el ρ de Jacobi y reduce los barridos a la mitad.",
+          "SOR con el ω óptimo = 2/(1 + sin(πh)) convierte ρ en cerca de 1 - 2πh: O(sqrt(n)) barridos en lugar de O(n). Un ω demasiado pequeño o demasiado grande es mucho más lento, y ω ≥ 2 diverge.",
+          "CG minimiza la norma A del error sobre un espacio de Krylov creciente con un producto matriz-vector por paso, usando direcciones de búsqueda A-ortogonales. Necesita unas sqrt(κ) iteraciones, y en aritmética exacta como mucho n.",
+          "Precondicionar es resolver M⁻¹Ax = M⁻¹b con M ≈ A barata de invertir. El escalado de Jacobi (diagonal) arregla filas mal escaladas gratis; IC(0) captura el acoplamiento y reduce más las iteraciones a costa de dos resoluciones triangulares por paso."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Building a sparse matrix by inserting into CSR one entry at a time: every insertion shifts arrays. Collect COO triples first, then convert once.",
+          "Stopping when the change between sweeps is tiny. With ρ close to 1 the error is about change / (1 - ρ), which can be thousands of times larger; use the residual relative to b.",
+          "Running CG on a matrix that is not symmetric positive definite. It can stall or diverge silently; use GMRES or BiCGSTAB for general matrices, or CG on the normal equations with care.",
+          "Expecting CG to finish in n steps in floating point. Rounding destroys exact A-orthogonality, so CG behaves as an iterative method: judge it by the residual, not by the step count."
+        ],
+        "es": [
+          "Construir una matriz dispersa insertando en CSR una entrada a la vez: cada inserción desplaza los arreglos. Junta primero triples COO y luego convierte una sola vez.",
+          "Parar cuando el cambio entre barridos es diminuto. Con ρ cerca de 1 el error es aproximadamente cambio / (1 - ρ), que puede ser miles de veces mayor; usa el residuo relativo a b.",
+          "Correr CG con una matriz que no es simétrica definida positiva. Puede estancarse o diverger en silencio; usa GMRES o BiCGSTAB para matrices generales, o CG sobre las ecuaciones normales con cuidado.",
+          "Esperar que CG termine en n pasos en punto flotante. El redondeo destruye la A-ortogonalidad exacta, así que CG se comporta como un método iterativo: júzgalo por el residuo, no por el número de pasos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write the CSR arrays of the 4 × 4 matrix tridiag(-1, 2, -1) by hand, then check them with `coo_to_csr` and multiply by `[1, 2, 3, 4]`.",
+          "Core: estimate ρ for Jacobi and Gauss-Seidel on the 2D Poisson problem for m = 9, 19 and 39 from the error ratios, and confirm that the sweep count grows like m².",
+          "Core: for SOR on the 1D Poisson matrix with n = 50, plot (as a text table) sweeps against ω from 1.0 to 1.98 in steps of 0.02, and compare the best ω with 2/(1 + sin(π/(n + 1))).",
+          "Core: count the floating-point operations of one CG iteration on a CSR matrix (one matvec, two dot products, three vector updates) and compare the total cost to solve the 39 × 39 grid with that of a dense LU.",
+          "Stretch: implement the symmetric Gauss-Seidel (SSOR with ω = 1) preconditioner for CG on the 2D Poisson grid and compare iteration counts with Jacobi-PCG and IC(0)-PCG."
+        ],
+        "es": [
+          "Calentamiento: escribe a mano los arreglos CSR de la matriz de 4 × 4 tridiag(-1, 2, -1), luego compruébalos con `coo_to_csr` y multiplícala por `[1, 2, 3, 4]`.",
+          "Núcleo: estima ρ para Jacobi y Gauss-Seidel en el problema de Poisson 2D con m = 9, 19 y 39 a partir de los cocientes de error, y confirma que el número de barridos crece como m².",
+          "Núcleo: para SOR con la matriz de Poisson 1D de n = 50, haz una tabla de texto de barridos contra ω desde 1.0 hasta 1.98 en pasos de 0.02, y compara el mejor ω con 2/(1 + sin(π/(n + 1))).",
+          "Núcleo: cuenta las operaciones de punto flotante de una iteración de CG sobre una matriz CSR (un producto matriz-vector, dos productos punto, tres actualizaciones de vectores) y compara el costo total de resolver la malla de 39 × 39 con el de una LU densa.",
+          "Reto: implementa el precondicionador de Gauss-Seidel simétrico (SSOR con ω = 1) para CG en la malla de Poisson 2D y compara el número de iteraciones con Jacobi-PCG e IC(0)-PCG."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A 2D grid has 1000 × 1000 unknowns. Roughly how much memory does the dense matrix need, and how much does CSR need?",
+          "Jacobi on a problem has ρ(G) = 0.999. About how many sweeps reduce the error by a factor of 1e6, and what does that say about stopping when the change per sweep is below 1e-6?",
+          "Why does CG need only one matrix-vector product per iteration and yet converge much faster than Gauss-Seidel on the Poisson problem?",
+          "Jacobi-preconditioned CG cut the iterations from 194 to 18 on the scaled tridiagonal system but did nothing for the Poisson grid. Why?"
+        ],
+        "es": [
+          "Una malla 2D tiene 1000 × 1000 incógnitas. ¿Más o menos cuánta memoria necesita la matriz densa y cuánta necesita CSR?",
+          "Jacobi en un problema tiene ρ(G) = 0.999. ¿Unos cuántos barridos reducen el error en un factor de 1e6, y qué dice eso de parar cuando el cambio por barrido baja de 1e-6?",
+          "¿Por qué CG necesita solo un producto matriz-vector por iteración y aun así converge mucho más rápido que Gauss-Seidel en el problema de Poisson?",
+          "CG precondicionado con Jacobi bajó las iteraciones de 194 a 18 en el sistema tridiagonal escalado, pero no hizo nada en la malla de Poisson. ¿Por qué?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Sparse Matrix Formats",
+            "es": "Formatos de matrices dispersas"
+          },
+          "definition": {
+            "en": "Ways of storing only the nonzero entries of a matrix. COO keeps (row, column, value) triples and is easy to build; CSR (compressed sparse row) keeps the values and column indices row by row plus an array of row start positions, which makes matrix-vector products fast; CSC is the same by columns, which is also the CSR of the transpose.",
+            "es": "Formas de guardar solo las entradas distintas de cero de una matriz. COO guarda triples (fila, columna, valor) y es fácil de construir; CSR (fila dispersa comprimida) guarda los valores y los índices de columna fila por fila más un arreglo con la posición donde empieza cada fila, lo que hace rápidos los productos matriz-vector; CSC es lo mismo por columnas, que además es el CSR de la transpuesta."
+          }
+        },
+        {
+          "term": {
+            "en": "Convergence of Stationary Methods",
+            "es": "Convergencia de los métodos estacionarios"
+          },
+          "definition": {
+            "en": "A stationary iterative method updates x ← Gx + c with a fixed iteration matrix G (for Jacobi G = I - D⁻¹A). It converges from every starting vector exactly when the spectral radius ρ(G), the largest eigenvalue magnitude, is below 1, and asymptotically each sweep multiplies the error by about ρ(G).",
+            "es": "Un método iterativo estacionario actualiza x ← Gx + c con una matriz de iteración fija G (para Jacobi G = I - D⁻¹A). Converge desde cualquier vector inicial exactamente cuando el radio espectral ρ(G), la mayor magnitud de sus valores propios, es menor que 1, y asintóticamente cada barrido multiplica el error por cerca de ρ(G)."
+          }
+        },
+        {
+          "term": {
+            "en": "Successive Over-Relaxation",
+            "es": "Sobrerrelajación sucesiva"
+          },
+          "definition": {
+            "en": "SOR blends each Gauss-Seidel update with the old value: x_i ← (1 - ω) x_i + ω x_i(GS). For 1 < ω < 2 it over-relaxes, stepping further along the correction; for model problems the optimal ω = 2/(1 + sin(πh)) reduces the spectral radius from 1 - O(h²) to 1 - O(h).",
+            "es": "SOR mezcla cada actualización de Gauss-Seidel con el valor anterior: x_i ← (1 - ω) x_i + ω x_i(GS). Para 1 < ω < 2 sobrerrelaja, avanzando más a lo largo de la corrección; en problemas modelo el ω óptimo = 2/(1 + sin(πh)) reduce el radio espectral de 1 - O(h²) a 1 - O(h)."
+          }
+        },
+        {
+          "term": {
+            "en": "The Conjugate Gradient Method",
+            "es": "El método del gradiente conjugado"
+          },
+          "definition": {
+            "en": "CG solves Ax = b for symmetric positive definite A by moving along search directions that are mutually A-orthogonal (pᵢᵀ A pⱼ = 0), each step minimising the A-norm of the error over a growing Krylov subspace. It needs one matrix-vector product per iteration, terminates in at most n steps in exact arithmetic, and in practice needs about sqrt(κ(A)) iterations.",
+            "es": "CG resuelve Ax = b para A simétrica definida positiva moviéndose por direcciones de búsqueda mutuamente A-ortogonales (pᵢᵀ A pⱼ = 0), y en cada paso minimiza la norma A del error sobre un subespacio de Krylov creciente. Necesita un producto matriz-vector por iteración, termina en como mucho n pasos en aritmética exacta y en la práctica necesita unas sqrt(κ(A)) iteraciones."
+          }
+        },
+        {
+          "term": {
+            "en": "Preconditioning",
+            "es": "Precondicionamiento"
+          },
+          "definition": {
+            "en": "Preconditioning transforms Ax = b into an equivalent system such as M⁻¹Ax = M⁻¹b, where M approximates A but is cheap to apply as M⁻¹, so that the new matrix has a smaller condition number or clustered eigenvalues. Common choices are Jacobi (M = diag(A)), SSOR, incomplete Cholesky or LU, and multigrid.",
+            "es": "Precondicionar transforma Ax = b en un sistema equivalente como M⁻¹Ax = M⁻¹b, donde M aproxima a A pero es barata de aplicar como M⁻¹, para que la nueva matriz tenga un número de condición menor o valores propios agrupados. Las opciones comunes son Jacobi (M = diag(A)), SSOR, Cholesky o LU incompletos y multimalla."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Saad, Iterative Methods for Sparse Linear Systems, 2nd ed. (free from the author)",
+            "es": "Saad, Iterative Methods for Sparse Linear Systems, 2.ª ed. (gratis del autor)"
+          },
+          "url": "https://www-users.cse.umn.edu/~saad/IterMethBook_2ndEd.pdf"
+        },
+        {
+          "label": {
+            "en": "Shewchuk, An Introduction to the Conjugate Gradient Method Without the Agonizing Pain",
+            "es": "Shewchuk, An Introduction to the Conjugate Gradient Method Without the Agonizing Pain"
+          },
+          "url": "https://www.cs.cmu.edu/~quake-papers/painless-conjugate-gradient.pdf"
+        },
+        {
+          "label": {
+            "en": "SciPy docs: sparse matrices (CSR, CSC, COO) and scipy.sparse.linalg.cg",
+            "es": "Documentación de SciPy: matrices dispersas (CSR, CSC, COO) y scipy.sparse.linalg.cg"
+          },
+          "url": "https://docs.scipy.org/doc/scipy/reference/sparse.html"
+        },
+        {
+          "label": {
+            "en": "Barrett et al., Templates for the Solution of Linear Systems (Netlib)",
+            "es": "Barrett et al., Templates for the Solution of Linear Systems (Netlib)"
+          },
+          "url": "https://www.netlib.org/templates/templates.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "In CSR, `indptr = [0, 2, 3, 5]`. How many nonzeros does row 2 (0-based) have?",
+            "es": "En CSR, `indptr = [0, 2, 3, 5]`. ¿Cuántos valores distintos de cero tiene la fila 2 (contando desde 0)?"
+          },
+          "options": {
+            "en": [
+              "2",
+              "3",
+              "5",
+              "1"
+            ],
+            "es": [
+              "2",
+              "3",
+              "5",
+              "1"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Row r occupies positions `indptr[r]` to `indptr[r + 1] - 1`, so row 2 has `5 - 3 = 2` entries. `indptr` always has one more element than there are rows, and its last value is the total number of nonzeros.",
+            "es": "La fila r ocupa las posiciones `indptr[r]` a `indptr[r + 1] - 1`, así que la fila 2 tiene `5 - 3 = 2` entradas. `indptr` siempre tiene un elemento más que filas, y su último valor es el total de valores distintos de cero."
+          }
+        },
+        {
+          "question": {
+            "en": "Jacobi on a problem has spectral radius 0.9. Roughly how many sweeps reduce the error by 1e-6?",
+            "es": "Jacobi en un problema tiene radio espectral 0.9. ¿Más o menos cuántos barridos reducen el error en un factor de 1e-6?"
+          },
+          "options": {
+            "en": [
+              "About 13",
+              "About 6",
+              "About 1e6",
+              "About 130"
+            ],
+            "es": [
+              "Cerca de 13",
+              "Cerca de 6",
+              "Cerca de 1e6",
+              "Cerca de 130"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "We need 0.9^k ≈ 1e-6, so k ≈ ln(1e-6)/ln(0.9) ≈ 131. Each sweep only removes 10% of the error, which is why ρ close to 1 is so costly.",
+            "es": "Necesitamos 0.9^k ≈ 1e-6, así que k ≈ ln(1e-6)/ln(0.9) ≈ 131. Cada barrido solo elimina el 10% del error, y por eso un ρ cercano a 1 sale tan caro."
+          }
+        },
+        {
+          "question": {
+            "en": "For the 1D Poisson matrix, ρ(Jacobi) = cos(π/(n+1)). What is ρ(Gauss-Seidel)?",
+            "es": "Para la matriz de Poisson 1D, ρ(Jacobi) = cos(π/(n+1)). ¿Cuánto vale ρ(Gauss-Seidel)?"
+          },
+          "options": {
+            "en": [
+              "The same as Jacobi",
+              "cos²(π/(n+1)), so it needs half the sweeps",
+              "sqrt(cos(π/(n+1)))",
+              "sin(π/(n+1))"
+            ],
+            "es": [
+              "Lo mismo que Jacobi",
+              "cos²(π/(n+1)), así que necesita la mitad de barridos",
+              "sqrt(cos(π/(n+1)))",
+              "sin(π/(n+1))"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "For consistently ordered matrices like this one, ρ(GS) = ρ(Jacobi)². Since ln(ρ²) = 2 ln ρ, Gauss-Seidel needs half as many sweeps, as the example measured: 447 vs 224 for n = 10.",
+            "es": "En matrices con ordenamiento consistente como esta, ρ(GS) = ρ(Jacobi)². Como ln(ρ²) = 2 ln ρ, Gauss-Seidel necesita la mitad de barridos, tal como midió el ejemplo: 447 contra 224 para n = 10."
+          }
+        },
+        {
+          "question": {
+            "en": "What happens to SOR when ω ≥ 2?",
+            "es": "¿Qué le pasa a SOR cuando ω ≥ 2?"
+          },
+          "options": {
+            "en": [
+              "It converges faster than the optimal ω",
+              "It diverges for every matrix",
+              "It becomes Jacobi",
+              "It becomes exact in one sweep"
+            ],
+            "es": [
+              "Converge más rápido que con el ω óptimo",
+              "Diverge para cualquier matriz",
+              "Se convierte en Jacobi",
+              "Se vuelve exacto en un barrido"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Kahan's theorem: ρ(G_SOR) ≥ |ω - 1|, so ω outside (0, 2) gives ρ ≥ 1 and the iteration cannot converge. For SPD matrices every ω in (0, 2) converges (Ostrowski–Reich).",
+            "es": "Teorema de Kahan: ρ(G_SOR) ≥ |ω - 1|, así que un ω fuera de (0, 2) da ρ ≥ 1 y la iteración no puede converger. Para matrices simétricas definidas positivas, todo ω en (0, 2) converge (Ostrowski–Reich)."
+          }
+        },
+        {
+          "question": {
+            "en": "Which property of the CG search directions makes the method terminate in at most n steps in exact arithmetic?",
+            "es": "¿Qué propiedad de las direcciones de búsqueda de CG hace que el método termine en como mucho n pasos en aritmética exacta?"
+          },
+          "options": {
+            "en": [
+              "They are eigenvectors of A",
+              "They are the coordinate axes",
+              "They are A-orthogonal: pᵢᵀ A pⱼ = 0 for i ≠ j",
+              "Each is the negative gradient"
+            ],
+            "es": [
+              "Son vectores propios de A",
+              "Son los ejes coordenados",
+              "Son A-ortogonales: pᵢᵀ A pⱼ = 0 para i ≠ j",
+              "Cada una es el gradiente negativo"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "n mutually A-orthogonal nonzero vectors are linearly independent, so they span Rⁿ, and minimising along each one never undoes the previous minimisations. Plain steepest descent uses the gradient and keeps undoing its own progress.",
+            "es": "n vectores no nulos mutuamente A-ortogonales son linealmente independientes, así que generan Rⁿ, y minimizar a lo largo de cada uno nunca deshace las minimizaciones anteriores. El descenso más pronunciado usa el gradiente y deshace una y otra vez su propio avance."
+          }
+        },
+        {
+          "question": {
+            "en": "The condition number of a grid matrix grows by 4 when the grid spacing halves. How does CG's iteration count change?",
+            "es": "El número de condición de una matriz de malla crece 4 veces cuando el espaciado de la malla se reduce a la mitad. ¿Cómo cambia el número de iteraciones de CG?"
+          },
+          "options": {
+            "en": [
+              "It roughly doubles",
+              "It roughly quadruples",
+              "It stays the same",
+              "It grows 16 times"
+            ],
+            "es": [
+              "Más o menos se duplica",
+              "Más o menos se cuadruplica",
+              "Se queda igual",
+              "Crece 16 veces"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "CG needs about sqrt(κ) iterations, and sqrt(4) = 2. The example shows 13, 35, 73 iterations for m = 9, 19, 39, roughly doubling each time, while Gauss-Seidel's sweeps quadruple.",
+            "es": "CG necesita unas sqrt(κ) iteraciones, y sqrt(4) = 2. El ejemplo muestra 13, 35 y 73 iteraciones para m = 9, 19 y 39, que más o menos se duplican cada vez, mientras los barridos de Gauss-Seidel se cuadruplican."
+          }
+        },
+        {
+          "question": {
+            "en": "What makes a good preconditioner M?",
+            "es": "¿Qué hace bueno a un precondicionador M?"
+          },
+          "options": {
+            "en": [
+              "M is dense, to capture all couplings",
+              "M = A exactly",
+              "M is the identity",
+              "M⁻¹A is well conditioned AND applying M⁻¹ is cheap"
+            ],
+            "es": [
+              "M es densa, para capturar todos los acoplamientos",
+              "M = A exactamente",
+              "M es la identidad",
+              "M⁻¹A está bien condicionada Y aplicar M⁻¹ es barato"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "M = A would make CG converge in one step but applying A⁻¹ is the original problem; M = I changes nothing. Good preconditioners such as IC(0) or multigrid sit in between: close to A, cheap to invert.",
+            "es": "M = A haría que CG converja en un paso, pero aplicar A⁻¹ es el problema original; M = I no cambia nada. Los buenos precondicionadores como IC(0) o multimalla están en medio: cerca de A y baratos de invertir."
+          }
+        },
+        {
+          "question": {
+            "en": "Gauss-Seidel stops when the largest change in a sweep is below 1e-8, with ρ = 0.99. How large can the remaining error be?",
+            "es": "Gauss-Seidel se detiene cuando el mayor cambio en un barrido baja de 1e-8, con ρ = 0.99. ¿Qué tan grande puede ser el error que queda?"
+          },
+          "options": {
+            "en": [
+              "About 1e-6",
+              "Below 1e-8",
+              "About 1e-10",
+              "Exactly 0"
+            ],
+            "es": [
+              "Cerca de 1e-6",
+              "Menos de 1e-8",
+              "Cerca de 1e-10",
+              "Exactamente 0"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The remaining error is a geometric tail: change × (ρ + ρ² + ...) ≈ change × ρ/(1 - ρ) ≈ 1e-8 × 99 ≈ 1e-6. That is why the SOR example shows slow ω values still wrong in the 6th digit.",
+            "es": "El error que queda es una cola geométrica: cambio × (ρ + ρ² + ...) ≈ cambio × ρ/(1 - ρ) ≈ 1e-8 × 99 ≈ 1e-6. Por eso el ejemplo de SOR muestra que los ω lentos siguen mal en el 6.º dígito."
+          }
+        }
+      ]
+    },
+    "nc-optimization": {
+      "minutes": 130,
+      "prerequisites": [
+        "nc-iterative-solvers",
+        "calc-optimisation"
+      ],
+      "whyItMatters": {
+        "en": "Training a model, fitting a curve to data, calibrating a simulation, planning a robot's path, pricing an option and choosing where to put a warehouse are all optimisation problems, and almost none of them has a formula for the answer. Calculus for CS showed gradient descent with a fixed step and Lagrange multipliers on paper; real optimisers such as `scipy.optimize.minimize`, the solvers inside Excel, R's `optim` or the L-BFGS used to fit logistic regressions are built from a handful of ideas this module implements from scratch. You will see why a fixed learning rate either diverges or crawls, how a line search picks the step automatically, why Newton's method finishes in a few steps while gradient descent needs thousands on the same function, how BFGS gets most of Newton's speed without second derivatives, what to do when you have no derivatives at all, and how constraints are turned into a sequence of easier problems. Knowing these mechanisms lets you read an optimiser's options, diagnose a run that stalls, and choose a method instead of guessing.",
+        "es": "Entrenar un modelo, ajustar una curva a datos, calibrar una simulación, planear la trayectoria de un robot, valuar una opción financiera y decidir dónde poner un almacén son problemas de optimización, y casi ninguno tiene una fórmula para la respuesta. Cálculo para computación mostró el descenso por gradiente con paso fijo y los multiplicadores de Lagrange en papel; los optimizadores reales como `scipy.optimize.minimize`, los solucionadores dentro de Excel, el `optim` de R o el L-BFGS que se usa para ajustar regresiones logísticas están construidos con un puñado de ideas que este módulo implementa desde cero. Verás por qué una tasa de aprendizaje fija diverge o avanza a paso de tortuga, cómo una búsqueda en línea elige el paso automáticamente, por qué el método de Newton termina en pocos pasos mientras el descenso por gradiente necesita miles en la misma función, cómo BFGS obtiene casi toda la velocidad de Newton sin segundas derivadas, qué hacer cuando no tienes ninguna derivada y cómo se convierten las restricciones en una secuencia de problemas más fáciles. Conocer estos mecanismos te permite leer las opciones de un optimizador, diagnosticar una corrida que se estanca y elegir un método en lugar de adivinar."
+      },
+      "objectives": {
+        "en": [
+          "Minimise a unimodal function of one variable with golden-section search and Brent's method, count function evaluations, and explain why minimisers are accurate only to about sqrt(eps).",
+          "Implement gradient descent with an Armijo backtracking line search and predict its zigzag rate (κ - 1)/(κ + 1) on ill-conditioned quadratics.",
+          "Implement damped Newton and BFGS, and recognise quadratic versus superlinear convergence from the sequence of gradient norms.",
+          "Implement the Nelder–Mead simplex method and decide when a derivative-free method is the right tool.",
+          "Solve equality- and bound-constrained problems with quadratic penalties, an augmented Lagrangian and projected gradient, and verify the KKT conditions at the answer."
+        ],
+        "es": [
+          "Minimizar una función unimodal de una variable con la búsqueda de la sección áurea y el método de Brent, contar evaluaciones de la función y explicar por qué los minimizadores solo son precisos hasta cerca de sqrt(eps).",
+          "Implementar el descenso por gradiente con búsqueda en línea con retroceso de Armijo y predecir su tasa en zigzag (κ - 1)/(κ + 1) en cuadráticas mal condicionadas.",
+          "Implementar Newton amortiguado y BFGS, y reconocer la convergencia cuadrática frente a la superlineal a partir de la secuencia de normas del gradiente.",
+          "Implementar el método símplex de Nelder–Mead y decidir cuándo un método sin derivadas es la herramienta correcta.",
+          "Resolver problemas con restricciones de igualdad y de cotas mediante penalizaciones cuadráticas, un lagrangiano aumentado y el gradiente proyectado, y verificar las condiciones KKT en la respuesta."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Gradients, Hessians, gradient descent and Lagrange multipliers (Calculus for CS)",
+          "Newton's method, convergence orders and bisection (Root Finding and Interpolation module)",
+          "Condition numbers and 2 × 2 linear solves (Numerical Linear Algebra and Conditioning modules)"
+        ],
+        "es": [
+          "Gradientes, hessianas, descenso por gradiente y multiplicadores de Lagrange (Cálculo para computación)",
+          "Método de Newton, órdenes de convergencia y bisección (módulo de búsqueda de raíces e interpolación)",
+          "Números de condición y sistemas lineales de 2 × 2 (módulos de álgebra lineal numérica y de condicionamiento)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Golden-section search shrinks a bracket by 0.618 per evaluation, guaranteed; Brent's method adds parabolic steps that converge superlinearly near a smooth minimum and falls back to golden steps when they misbehave.",
+          "Near a minimum f changes quadratically, so f(x* + d) equals f(x*) to rounding once |d| < sqrt(eps)·|x*|: a minimiser is accurate to about 8 digits, not 16.",
+          "Gradient descent converges linearly with rate about (κ - 1)/(κ + 1) on a quadratic with condition number κ; a backtracking line search with the Armijo condition removes the need to tune the step size but not the zigzag.",
+          "Newton's method uses the Hessian and converges quadratically near the minimum; BFGS updates an inverse-Hessian approximation from gradient differences and converges superlinearly with no second derivatives.",
+          "Constraints are handled by changing the problem: penalties (simple but ill-conditioned as μ grows), augmented Lagrangians (accurate with moderate μ), projections onto simple sets, all checked with the KKT conditions."
+        ],
+        "es": [
+          "La búsqueda de la sección áurea reduce un intervalo por un factor de 0.618 por evaluación, con garantía; el método de Brent agrega pasos parabólicos que convergen de forma superlineal cerca de un mínimo suave y vuelve a pasos áureos cuando se portan mal.",
+          "Cerca de un mínimo f cambia de forma cuadrática, así que f(x* + d) es igual a f(x*) hasta el redondeo cuando |d| < sqrt(eps)·|x*|: un minimizador es preciso en unos 8 dígitos, no 16.",
+          "El descenso por gradiente converge linealmente con tasa cercana a (κ - 1)/(κ + 1) en una cuadrática con número de condición κ; una búsqueda en línea con retroceso y la condición de Armijo elimina la necesidad de ajustar el paso, pero no el zigzag.",
+          "El método de Newton usa la hessiana y converge cuadráticamente cerca del mínimo; BFGS actualiza una aproximación de la inversa de la hessiana a partir de diferencias de gradientes y converge de forma superlineal sin segundas derivadas.",
+          "Las restricciones se manejan cambiando el problema: penalizaciones (simples pero mal condicionadas cuando μ crece), lagrangianos aumentados (precisos con μ moderado), proyecciones sobre conjuntos simples, y todo se verifica con las condiciones KKT."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Using a fixed step size taken from a tutorial. On Rosenbrock t = 0.01 diverges in 8 steps and t = 0.001 is still not converged after 20000; use a line search or an adaptive method.",
+          "Asking a minimiser for a tolerance of 1e-15 in x. Below about sqrt(eps) the function values cannot tell points apart, so the extra iterations just chase rounding noise.",
+          "Taking a raw Newton step without checking that it is a descent direction. Far from the minimum the Hessian can be indefinite and the step goes uphill; damp it with a line search or fall back to the gradient.",
+          "Pushing a penalty parameter to 1e12 for accuracy. The subproblem's condition number grows like μ, so the inner solver loses digits; switch to an augmented Lagrangian instead."
+        ],
+        "es": [
+          "Usar un tamaño de paso fijo sacado de un tutorial. En Rosenbrock t = 0.01 diverge en 8 pasos y t = 0.001 todavía no converge después de 20000; usa una búsqueda en línea o un método adaptativo.",
+          "Pedirle a un minimizador una tolerancia de 1e-15 en x. Por debajo de cerca de sqrt(eps) los valores de la función no pueden distinguir los puntos, así que las iteraciones extra solo persiguen ruido de redondeo.",
+          "Dar un paso de Newton crudo sin comprobar que sea una dirección de descenso. Lejos del mínimo la hessiana puede ser indefinida y el paso va cuesta arriba; amortígualo con una búsqueda en línea o vuelve al gradiente.",
+          "Subir un parámetro de penalización hasta 1e12 para ganar precisión. El número de condición del subproblema crece como μ, así que el solucionador interno pierde dígitos; mejor cambia a un lagrangiano aumentado."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: run golden-section search on `f(x) = |x - 0.3|` (not differentiable) and on `f(x) = (x - 0.3)⁴` (very flat) and explain how the achievable accuracy differs.",
+          "Core: replace Armijo backtracking with a line search satisfying the strong Wolfe conditions (sufficient decrease plus curvature) and compare iterations of gradient descent and BFGS on Rosenbrock.",
+          "Core: implement Newton's method for a 1D minimisation using finite-difference first and second derivatives, and measure how the step size h of the differences limits the final accuracy.",
+          "Core: run Nelder–Mead on Rosenbrock from ten deterministic starting points on a circle of radius 2 around (1, 1) and report how often it reaches the minimum to 1e-4 and the median number of evaluations.",
+          "Stretch: implement L-BFGS with memory m = 5 (the two-loop recursion) for the n-dimensional Rosenbrock function with n = 10 and compare its iterations and memory with full BFGS."
+        ],
+        "es": [
+          "Calentamiento: corre la búsqueda de la sección áurea sobre `f(x) = |x - 0.3|` (no diferenciable) y sobre `f(x) = (x - 0.3)⁴` (muy plana) y explica cómo cambia la precisión alcanzable.",
+          "Núcleo: reemplaza el retroceso de Armijo por una búsqueda en línea que cumpla las condiciones fuertes de Wolfe (descenso suficiente más curvatura) y compara las iteraciones del descenso por gradiente y de BFGS en Rosenbrock.",
+          "Núcleo: implementa el método de Newton para una minimización en 1D usando primeras y segundas derivadas por diferencias finitas, y mide cómo el paso h de las diferencias limita la precisión final.",
+          "Núcleo: corre Nelder–Mead en Rosenbrock desde diez puntos iniciales deterministas sobre un círculo de radio 2 alrededor de (1, 1) y reporta con qué frecuencia llega al mínimo con precisión 1e-4 y la mediana del número de evaluaciones.",
+          "Reto: implementa L-BFGS con memoria m = 5 (la recursión de dos ciclos) para la función de Rosenbrock en n dimensiones con n = 10 y compara sus iteraciones y su memoria con BFGS completo."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why can golden-section search reuse one of its two interior points at every step, and what would go wrong with points at 1/3 and 2/3?",
+          "On a quadratic with condition number 1000, gradient descent with exact line search needed 9211 steps. Why does Newton's method need exactly one step there?",
+          "What does the curvature condition `sᵀy > 0` protect in BFGS, and what happens to the update if it fails?",
+          "In the quadratic penalty table, `μ × violation` approached 3. Why is that an estimate of the Lagrange multiplier, and why did the augmented Lagrangian get there with μ = 10?"
+        ],
+        "es": [
+          "¿Por qué la búsqueda de la sección áurea puede reutilizar uno de sus dos puntos interiores en cada paso, y qué fallaría con puntos en 1/3 y 2/3?",
+          "En una cuadrática con número de condición 1000, el descenso por gradiente con búsqueda exacta necesitó 9211 pasos. ¿Por qué el método de Newton necesita exactamente un paso ahí?",
+          "¿Qué protege la condición de curvatura `sᵀy > 0` en BFGS, y qué le pasa a la actualización si no se cumple?",
+          "En la tabla de penalización cuadrática, `μ × violación` se acercó a 3. ¿Por qué eso estima el multiplicador de Lagrange, y por qué el lagrangiano aumentado llegó ahí con μ = 10?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Golden-Section Search and Brent's Method",
+            "es": "Búsqueda de la sección áurea y método de Brent"
+          },
+          "definition": {
+            "en": "Golden-section search minimises a unimodal function on [a, b] by comparing f at two interior points placed at the golden ratio, discarding the part that cannot contain the minimum; the bracket shrinks by 0.618 per evaluation. Brent's method combines it with parabolic interpolation through the three best points, accepting parabolic steps only when they stay inside the bracket and shrink fast enough.",
+            "es": "La búsqueda de la sección áurea minimiza una función unimodal en [a, b] comparando f en dos puntos interiores colocados según la razón áurea y descartando la parte que no puede contener el mínimo; el intervalo se reduce por 0.618 en cada evaluación. El método de Brent la combina con interpolación parabólica por los tres mejores puntos, y acepta los pasos parabólicos solo cuando quedan dentro del intervalo y lo reducen lo suficientemente rápido."
+          }
+        },
+        {
+          "term": {
+            "en": "Gradient Descent and Line Search",
+            "es": "Descenso por gradiente y búsqueda en línea"
+          },
+          "definition": {
+            "en": "Gradient descent moves against the gradient, x ← x - t ∇f(x). A line search chooses t at every step: exact line search minimises f along the ray, while backtracking starts from t = 1 and halves t until the Armijo sufficient-decrease condition f(x - t g) ≤ f(x) - c t ‖g‖² holds.",
+            "es": "El descenso por gradiente se mueve en contra del gradiente, x ← x - t ∇f(x). Una búsqueda en línea elige t en cada paso: la búsqueda exacta minimiza f a lo largo del rayo, mientras que el retroceso empieza con t = 1 y divide t a la mitad hasta que se cumple la condición de descenso suficiente de Armijo f(x - t g) ≤ f(x) - c t ‖g‖²."
+          }
+        },
+        {
+          "term": {
+            "en": "Newton and Quasi-Newton Methods",
+            "es": "Métodos de Newton y cuasi-Newton"
+          },
+          "definition": {
+            "en": "Newton's method for minimisation solves H(x) s = -∇f(x) with the Hessian H and steps to x + s, converging quadratically near a minimum with positive definite Hessian. Quasi-Newton methods such as BFGS replace H⁻¹ by a matrix updated from the step s and the gradient change y at each iteration, keeping it positive definite when sᵀy > 0.",
+            "es": "El método de Newton para minimizar resuelve H(x) s = -∇f(x) con la hessiana H y avanza a x + s, convergiendo cuadráticamente cerca de un mínimo con hessiana definida positiva. Los métodos cuasi-Newton como BFGS reemplazan H⁻¹ por una matriz que se actualiza en cada iteración con el paso s y el cambio de gradiente y, y que se mantiene definida positiva cuando sᵀy > 0."
+          }
+        },
+        {
+          "term": {
+            "en": "The Nelder–Mead Method",
+            "es": "El método de Nelder–Mead"
+          },
+          "definition": {
+            "en": "Nelder–Mead is a derivative-free method that keeps a simplex of n + 1 points in n dimensions and replaces the worst point by reflecting it through the centroid of the others, expanding, contracting or shrinking the simplex depending on the function values found. It is robust and simple but has no general convergence guarantee and slows down in high dimensions.",
+            "es": "Nelder–Mead es un método sin derivadas que mantiene un símplex de n + 1 puntos en n dimensiones y reemplaza el peor punto reflejándolo a través del centroide de los demás, expandiendo, contrayendo o encogiendo el símplex según los valores de la función que encuentra. Es robusto y simple, pero no tiene garantía general de convergencia y se vuelve lento en dimensiones altas."
+          }
+        },
+        {
+          "term": {
+            "en": "Constrained Optimization",
+            "es": "Optimización con restricciones"
+          },
+          "definition": {
+            "en": "Constrained optimisation minimises f(x) subject to equalities g(x) = 0 or inequalities h(x) ≤ 0. Numerical methods turn it into unconstrained subproblems (quadratic penalty, augmented Lagrangian, barrier methods) or project iterates onto the feasible set; a solution must satisfy the Karush–Kuhn–Tucker (KKT) conditions: stationarity of the Lagrangian, feasibility, nonnegative multipliers for inequalities and complementary slackness.",
+            "es": "La optimización con restricciones minimiza f(x) sujeto a igualdades g(x) = 0 o desigualdades h(x) ≤ 0. Los métodos numéricos la convierten en subproblemas sin restricciones (penalización cuadrática, lagrangiano aumentado, métodos de barrera) o proyectan las iteraciones sobre el conjunto factible; una solución debe cumplir las condiciones de Karush–Kuhn–Tucker (KKT): estacionariedad del lagrangiano, factibilidad, multiplicadores no negativos para las desigualdades y holgura complementaria."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Nocedal & Wright, Numerical Optimization (2nd ed., Springer)",
+            "es": "Nocedal y Wright, Numerical Optimization (2.ª ed., Springer)"
+          },
+          "url": "https://link.springer.com/book/10.1007/978-0-387-40065-5"
+        },
+        {
+          "label": {
+            "en": "SciPy docs: optimization tutorial (minimize_scalar, BFGS, Nelder-Mead, constraints)",
+            "es": "Documentación de SciPy: tutorial de optimización (minimize_scalar, BFGS, Nelder-Mead, restricciones)"
+          },
+          "url": "https://docs.scipy.org/doc/scipy/tutorial/optimize.html"
+        },
+        {
+          "label": {
+            "en": "Boyd & Vandenberghe, Convex Optimization (free PDF)",
+            "es": "Boyd y Vandenberghe, Convex Optimization (PDF gratuito)"
+          },
+          "url": "https://web.stanford.edu/~boyd/cvxbook/"
+        },
+        {
+          "label": {
+            "en": "Kochenderfer & Wheeler, Algorithms for Optimization (free PDF, MIT Press)",
+            "es": "Kochenderfer y Wheeler, Algorithms for Optimization (PDF gratuito, MIT Press)"
+          },
+          "url": "https://algorithmsbook.com/optimization/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Golden-section search starts with a bracket of width 1. About how many function evaluations shrink it below 1e-6?",
+            "es": "La búsqueda de la sección áurea empieza con un intervalo de ancho 1. ¿Más o menos cuántas evaluaciones de la función lo reducen por debajo de 1e-6?"
+          },
+          "options": {
+            "en": [
+              "About 30",
+              "About 20",
+              "About 1e6",
+              "About 6"
+            ],
+            "es": [
+              "Cerca de 30",
+              "Cerca de 20",
+              "Cerca de 1e6",
+              "Cerca de 6"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each evaluation multiplies the width by 0.618, so we need 0.618^k < 1e-6, k > ln(1e-6)/ln(0.618) ≈ 28.7, plus the two starting points. Bisection on f' would be faster per step but needs derivatives.",
+            "es": "Cada evaluación multiplica el ancho por 0.618, así que necesitamos 0.618^k < 1e-6, k > ln(1e-6)/ln(0.618) ≈ 28.7, más los dos puntos iniciales. La bisección sobre f' sería más rápida por paso, pero necesita derivadas."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is a computed minimiser x* typically accurate only to about 8 significant digits in double precision?",
+            "es": "¿Por qué un minimizador calculado x* suele ser preciso solo en unos 8 dígitos significativos en doble precisión?"
+          },
+          "options": {
+            "en": [
+              "Because the gradient is zero there",
+              "Because golden section stops after 8 digits",
+              "Because doubles store only 8 digits",
+              "Near a minimum f changes like d², so points closer than sqrt(eps) give the same f to rounding"
+            ],
+            "es": [
+              "Porque el gradiente ahí es cero",
+              "Porque la sección áurea se detiene tras 8 dígitos",
+              "Porque los double guardan solo 8 dígitos",
+              "Cerca de un mínimo f cambia como d², así que puntos más cercanos que sqrt(eps) dan el mismo f hasta el redondeo"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "f(x* + d) ≈ f(x*) + f''(x*) d²/2. Once that change is below eps·|f|, comparisons of f values are decided by rounding, which happens for |d| around sqrt(eps) ≈ 1e-8 relative. Root finding on f' avoids this limit because f' changes linearly.",
+            "es": "f(x* + d) ≈ f(x*) + f''(x*) d²/2. Cuando ese cambio baja de eps·|f|, las comparaciones de valores de f las decide el redondeo, lo que ocurre para |d| cerca de sqrt(eps) ≈ 1e-8 relativo. Buscar la raíz de f' evita este límite porque f' cambia de forma lineal."
+          }
+        },
+        {
+          "question": {
+            "en": "Gradient descent with exact line search on `(x² + κ y²)/2` from the worst start reduces the error per step by:",
+            "es": "El descenso por gradiente con búsqueda exacta sobre `(x² + κ y²)/2` desde el peor punto inicial reduce el error en cada paso por un factor de:"
+          },
+          "options": {
+            "en": [
+              "(κ - 1)/(κ + 1)",
+              "1/κ",
+              "1/2",
+              "(κ - 1)/κ²"
+            ],
+            "es": [
+              "(κ - 1)/(κ + 1)",
+              "1/κ",
+              "1/2",
+              "(κ - 1)/κ²"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "This is Kantorovich's bound, attained from the worst start: for κ = 100 the rate is 0.98, so about 920 steps per 8 digits, exactly what the example measured. Ill-conditioning is what makes steepest descent zigzag.",
+            "es": "Es la cota de Kantorovich, que se alcanza desde el peor punto inicial: para κ = 100 la tasa es 0.98, así que unos 920 pasos por 8 dígitos, justo lo que midió el ejemplo. El mal condicionamiento es lo que hace zigzaguear al descenso más pronunciado."
+          }
+        },
+        {
+          "question": {
+            "en": "What does the Armijo condition `f(x - t g) ≤ f(x) - c t ‖g‖²` (with small c like 1e-4) require?",
+            "es": "¿Qué exige la condición de Armijo `f(x - t g) ≤ f(x) - c t ‖g‖²` (con c pequeño como 1e-4)?"
+          },
+          "options": {
+            "en": [
+              "That the gradient at the new point is zero",
+              "That t is the exact minimiser along the line",
+              "That the step decreases f by at least a fraction of what the linear model predicts",
+              "That t is below 1/L, where L is the Lipschitz constant"
+            ],
+            "es": [
+              "Que el gradiente en el nuevo punto sea cero",
+              "Que t sea el minimizador exacto a lo largo de la recta",
+              "Que el paso disminuya f al menos una fracción de lo que predice el modelo lineal",
+              "Que t sea menor que 1/L, donde L es la constante de Lipschitz"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The linear model predicts a decrease of t‖g‖²; Armijo accepts any t that achieves at least the fraction c of it. That rules out steps too long to help while staying cheap: backtracking needs no knowledge of L.",
+            "es": "El modelo lineal predice una disminución de t‖g‖²; Armijo acepta cualquier t que logre al menos la fracción c de ella. Eso descarta pasos demasiado largos para ayudar y sigue siendo barato: el retroceso no necesita conocer L."
+          }
+        },
+        {
+          "question": {
+            "en": "Near the minimum, Newton's gradient norms go 4e-3, 1e-4, 4e-10. What convergence is that?",
+            "es": "Cerca del mínimo, las normas del gradiente de Newton van 4e-3, 1e-4, 4e-10. ¿Qué convergencia es esa?"
+          },
+          "options": {
+            "en": [
+              "Sublinear",
+              "Linear with rate 0.1",
+              "Superlinear but not quadratic",
+              "Quadratic: the exponent roughly doubles each step"
+            ],
+            "es": [
+              "Sublineal",
+              "Lineal con tasa 0.1",
+              "Superlineal pero no cuadrática",
+              "Cuadrática: el exponente más o menos se duplica en cada paso"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Quadratic convergence means e_(k+1) ≈ C e_k², so 1e-4 becomes about 1e-8 to 1e-10 next. Linear convergence would subtract a fixed number of digits per step instead of doubling them.",
+            "es": "La convergencia cuadrática significa e_(k+1) ≈ C e_k², así que 1e-4 se vuelve algo entre 1e-8 y 1e-10 en el siguiente paso. La convergencia lineal restaría un número fijo de dígitos por paso en lugar de duplicarlos."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the main saving of BFGS compared with Newton's method?",
+            "es": "¿Cuál es el principal ahorro de BFGS frente al método de Newton?"
+          },
+          "options": {
+            "en": [
+              "BFGS needs the Hessian but avoids gradients",
+              "BFGS needs only gradients; it avoids computing and factoring the Hessian",
+              "BFGS needs no line search",
+              "BFGS needs the exact minimiser of each line"
+            ],
+            "es": [
+              "BFGS necesita la hessiana pero evita los gradientes",
+              "BFGS solo necesita gradientes; evita calcular y factorizar la hessiana",
+              "BFGS no necesita búsqueda en línea",
+              "BFGS necesita el minimizador exacto de cada recta"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "BFGS builds an approximation of the inverse Hessian from s = x_(k+1) - x_k and y = g_(k+1) - g_k, a rank-two update costing O(n²) instead of O(n³). It still uses a line search, which also keeps sᵀy > 0.",
+            "es": "BFGS construye una aproximación de la inversa de la hessiana a partir de s = x_(k+1) - x_k y y = g_(k+1) - g_k, una actualización de rango dos que cuesta O(n²) en lugar de O(n³). Sigue usando una búsqueda en línea, que además mantiene sᵀy > 0."
+          }
+        },
+        {
+          "question": {
+            "en": "When is Nelder–Mead a sensible choice?",
+            "es": "¿Cuándo es razonable elegir Nelder–Mead?"
+          },
+          "options": {
+            "en": [
+              "A smooth convex quadratic with known gradient",
+              "Training a neural network with a million weights",
+              "A few parameters and only noisy or black-box function values, no gradients",
+              "A linear program with thousands of constraints"
+            ],
+            "es": [
+              "Una cuadrática convexa suave con gradiente conocido",
+              "Entrenar una red neuronal con un millón de pesos",
+              "Pocos parámetros y solo valores de la función, ruidosos o de caja negra, sin gradientes",
+              "Un programa lineal con miles de restricciones"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Nelder–Mead needs only function values and tolerates kinks and mild noise, but it scales poorly with dimension and has no convergence guarantee. With gradients available, BFGS or L-BFGS is far faster.",
+            "es": "Nelder–Mead solo necesita valores de la función y tolera quiebres y ruido moderado, pero escala mal con la dimensión y no tiene garantía de convergencia. Si hay gradientes disponibles, BFGS o L-BFGS son mucho más rápidos."
+          }
+        },
+        {
+          "question": {
+            "en": "At the solution of a bound-constrained minimisation, x sits on its lower bound. What must the partial derivative ∂f/∂x satisfy (KKT)?",
+            "es": "En la solución de una minimización con cotas, x está en su cota inferior. ¿Qué debe cumplir la derivada parcial ∂f/∂x (KKT)?"
+          },
+          "options": {
+            "en": [
+              "∂f/∂x ≥ 0: decreasing f would require leaving the box",
+              "∂f/∂x = 0",
+              "∂f/∂x ≤ 0",
+              "Nothing: bounds have no multipliers"
+            ],
+            "es": [
+              "∂f/∂x ≥ 0: disminuir f exigiría salir de la caja",
+              "∂f/∂x = 0",
+              "∂f/∂x ≤ 0",
+              "Nada: las cotas no tienen multiplicadores"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "If ∂f/∂x were negative, increasing x (moving into the box) would lower f, so the point would not be optimal. A nonnegative derivative means the descent direction points out of the feasible set; its size is the bound's Lagrange multiplier.",
+            "es": "Si ∂f/∂x fuera negativa, aumentar x (entrar en la caja) bajaría f, así que el punto no sería óptimo. Una derivada no negativa significa que la dirección de descenso apunta fuera del conjunto factible; su tamaño es el multiplicador de Lagrange de la cota."
+          }
+        }
+      ]
+    },
+    "nc-fft-monte-carlo": {
+      "minutes": 130,
+      "prerequisites": [
+        "nc-optimization",
+        "nc-calculus-odes"
+      ],
+      "whyItMatters": {
+        "en": "Audio and image compression, Wi-Fi and 5G modulation, MRI reconstruction, fast polynomial and big-integer multiplication, convolution layers and the fastest PDE solvers all run on the fast Fourier transform, which Gilbert Strang called the most important numerical algorithm of our lifetime. Monte Carlo methods price options, render photorealistic images with path tracing, estimate radiation doses and quantify uncertainty in climate models, and they are only practical because variance-reduction tricks make them tens or thousands of times cheaper. Partial differential equations such as the heat equation describe diffusion of heat, pollutants, prices and probabilities, and the first question any simulation code must answer is whether its time step is stable. This last module brings the course together: conditioning and stability decide whether a time-stepping scheme explodes, the iterative solvers solve its implicit steps, and the capstone solves one physical problem three independent ways, the habit that lets you trust a simulation.",
+        "es": "La compresión de audio e imágenes, la modulación de Wi-Fi y 5G, la reconstrucción de resonancias magnéticas, la multiplicación rápida de polinomios y de enteros grandes, las capas de convolución y los solucionadores de EDP más rápidos dependen de la transformada rápida de Fourier, a la que Gilbert Strang llamó el algoritmo numérico más importante de nuestra vida. Los métodos de Monte Carlo valúan opciones financieras, generan imágenes fotorrealistas con trazado de caminos, estiman dosis de radiación y cuantifican la incertidumbre en modelos climáticos, y solo son prácticos porque los trucos de reducción de varianza los hacen decenas o miles de veces más baratos. Las ecuaciones en derivadas parciales como la del calor describen la difusión de calor, contaminantes, precios y probabilidades, y la primera pregunta que debe responder cualquier código de simulación es si su paso de tiempo es estable. Este último módulo une el curso: el condicionamiento y la estabilidad deciden si un esquema de pasos de tiempo explota, los solucionadores iterativos resuelven sus pasos implícitos, y el proyecto final resuelve un mismo problema físico de tres maneras independientes, el hábito que te permite confiar en una simulación."
+      },
+      "objectives": {
+        "en": [
+          "Compute the DFT of a sampled signal, read amplitudes and phases from it, and explain conjugate symmetry, aliasing and Parseval's identity.",
+          "Implement the recursive radix-2 FFT and its inverse, verify them against the O(n²) DFT, and quantify the n log n speed-up.",
+          "Use the convolution theorem to multiply polynomials and big integers with zero padding, and differentiate periodic functions spectrally.",
+          "Estimate integrals by Monte Carlo with standard errors and reduce the variance with antithetic variates, control variates, importance sampling and stratification.",
+          "Discretise the heat equation with FTCS, backward Euler and Crank–Nicolson, derive and observe the stability limit r = Δt/Δx² ≤ 1/2, and measure second-order convergence in space."
+        ],
+        "es": [
+          "Calcular la DFT de una señal muestreada, leer en ella amplitudes y fases, y explicar la simetría conjugada, el aliasing y la identidad de Parseval.",
+          "Implementar la FFT recursiva de base 2 y su inversa, verificarlas contra la DFT de costo O(n²) y cuantificar la aceleración n log n.",
+          "Usar el teorema de convolución para multiplicar polinomios y enteros grandes con relleno de ceros, y derivar funciones periódicas de forma espectral.",
+          "Estimar integrales con Monte Carlo y sus errores estándar, y reducir la varianza con variables antitéticas, variables de control, muestreo por importancia y estratificación.",
+          "Discretizar la ecuación del calor con FTCS, Euler hacia atrás y Crank–Nicolson, deducir y observar el límite de estabilidad r = Δt/Δx² ≤ 1/2, y medir la convergencia de segundo orden en el espacio."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Complex numbers and `cmath`, sums of sines and cosines (Calculus for CS)",
+          "Monte Carlo integration and the 1/sqrt(n) law, Euler steps and stiffness (Integration and Differential Equations module)",
+          "Tridiagonal solves, iterative solvers and stability (Sparse and Iterative Solvers, Conditioning modules)"
+        ],
+        "es": [
+          "Números complejos y `cmath`, sumas de senos y cosenos (Cálculo para computación)",
+          "Integración de Monte Carlo y la ley 1/sqrt(n), pasos de Euler y rigidez (módulo de integración y ecuaciones diferenciales)",
+          "Sistemas tridiagonales, solucionadores iterativos y estabilidad (módulos de solucionadores dispersos e iterativos y de condicionamiento)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The DFT writes n samples as n complex sinusoids; for real data X_(n-k) = conj(X_k), so frequencies above n/2 are mirror images, and a frequency above the Nyquist limit aliases onto a lower one.",
+          "The FFT computes the same numbers in O(n log n) by splitting even and odd samples recursively: a million-point transform becomes about 100000 times cheaper.",
+          "Convolution becomes pointwise multiplication after an FFT. Zero-pad to at least len(a) + len(b) - 1 or the result wraps around (circular convolution). For smooth periodic functions, spectral derivatives are accurate to rounding level.",
+          "Monte Carlo error is σ/sqrt(N). Variance reduction shrinks σ: antithetic pairs and control variates exploit correlation, importance sampling matches the integrand's shape, stratification forces even coverage.",
+          "Explicit FTCS for u_t = u_xx is stable only for r = Δt/Δx² ≤ 1/2, because its highest mode is multiplied by 1 - 4r per step; implicit schemes are unconditionally stable, and Crank–Nicolson is also second order in time."
+        ],
+        "es": [
+          "La DFT escribe n muestras como n sinusoides complejas; para datos reales X_(n-k) = conj(X_k), así que las frecuencias por encima de n/2 son imágenes espejo, y una frecuencia por encima del límite de Nyquist se dobla (aliasing) sobre una más baja.",
+          "La FFT calcula los mismos números en O(n log n) separando recursivamente las muestras pares e impares: una transformada de un millón de puntos se vuelve unas 100000 veces más barata.",
+          "La convolución se vuelve un producto punto a punto después de una FFT. Rellena con ceros hasta al menos len(a) + len(b) - 1 o el resultado da la vuelta (convolución circular). Para funciones periódicas suaves, las derivadas espectrales son precisas hasta el nivel del redondeo.",
+          "El error de Monte Carlo es σ/sqrt(N). La reducción de varianza encoge σ: los pares antitéticos y las variables de control aprovechan la correlación, el muestreo por importancia imita la forma del integrando y la estratificación obliga a una cobertura pareja.",
+          "FTCS explícito para u_t = u_xx solo es estable para r = Δt/Δx² ≤ 1/2, porque su modo más alto se multiplica por 1 - 4r en cada paso; los esquemas implícitos son incondicionalmente estables, y Crank–Nicolson además es de segundo orden en el tiempo."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reading the bins of a DFT as Hz without the sampling rate. Bin k means k cycles per window of n samples; multiply by fs/n to get Hz, and remember that bins above n/2 are negative frequencies.",
+          "Multiplying FFTs of unpadded sequences to get a linear convolution. Without zero padding the tail wraps onto the start, as the circular example shows.",
+          "Reporting a Monte Carlo estimate without its standard error, or comparing variance-reduction methods at different numbers of function evaluations.",
+          "Refining the grid of an explicit scheme without shrinking the time step. Halving Δx at fixed Δt quadruples r and can cross the stability limit; explicit diffusion needs Δt ∝ Δx²."
+        ],
+        "es": [
+          "Leer los bins de una DFT como Hz sin la frecuencia de muestreo. El bin k significa k ciclos por ventana de n muestras; multiplica por fs/n para obtener Hz, y recuerda que los bins por encima de n/2 son frecuencias negativas.",
+          "Multiplicar FFT de secuencias sin relleno para obtener una convolución lineal. Sin relleno de ceros la cola da la vuelta sobre el inicio, como muestra el ejemplo circular.",
+          "Reportar una estimación de Monte Carlo sin su error estándar, o comparar métodos de reducción de varianza con distinto número de evaluaciones de la función.",
+          "Refinar la malla de un esquema explícito sin reducir el paso de tiempo. Reducir Δx a la mitad con Δt fijo cuadruplica r y puede cruzar el límite de estabilidad; la difusión explícita necesita Δt ∝ Δx²."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: sample `cos(2π·5.5 j/32)` (a non-integer number of cycles) for j = 0..31, take its DFT and describe the spectral leakage; then multiply by a Hann window `0.5 - 0.5 cos(2πj/n)` and compare.",
+          "Core: write an iterative, in-place radix-2 FFT with a bit-reversal permutation and check it against the recursive version on n = 1024.",
+          "Core: implement a moving-average and a Gaussian blur of a 1D signal both directly and by FFT, and find the kernel length at which the FFT version needs fewer multiplications.",
+          "Core: estimate the price of a European call option `E[max(S_T - K, 0)]` with S_T = S_0 exp((r - σ²/2)T + σ sqrt(T) Z), using plain, antithetic and control-variate (S_T itself) Monte Carlo with a seeded Box–Muller generator.",
+          "Stretch: solve the 2D heat equation on a square with backward Euler, solving each implicit step with the conjugate gradient method from the Sparse and Iterative Solvers module, and compare the cost per unit of simulated time with explicit FTCS at its stability limit."
+        ],
+        "es": [
+          "Calentamiento: muestrea `cos(2π·5.5 j/32)` (un número no entero de ciclos) para j = 0..31, calcula su DFT y describe la fuga espectral; luego multiplica por una ventana de Hann `0.5 - 0.5 cos(2πj/n)` y compara.",
+          "Núcleo: escribe una FFT de base 2 iterativa y en el lugar, con permutación de inversión de bits, y compárala con la versión recursiva para n = 1024.",
+          "Núcleo: implementa una media móvil y un desenfoque gaussiano de una señal 1D directamente y con FFT, y encuentra el largo de núcleo a partir del cual la versión con FFT necesita menos multiplicaciones.",
+          "Núcleo: estima el precio de una opción de compra europea `E[max(S_T - K, 0)]` con S_T = S_0 exp((r - σ²/2)T + σ sqrt(T) Z), usando Monte Carlo simple, antitético y con variable de control (el propio S_T), con un generador de Box–Muller con semilla.",
+          "Reto: resuelve la ecuación del calor 2D en un cuadrado con Euler hacia atrás, resolviendo cada paso implícito con el gradiente conjugado del módulo de solucionadores dispersos e iterativos, y compara el costo por unidad de tiempo simulado con FTCS explícito en su límite de estabilidad."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A real signal of 32 samples has a peak at bin 3. Why does an equally large peak appear at bin 29, and what would a 29-cycle cosine look like if sampled 32 times?",
+          "Why does multiplying the FFTs of [1, 2, 3, 0] and [4, 5, 6, 7] not give the coefficients of the product polynomial, and how much padding fixes it?",
+          "Antithetic sampling divided the variance by about 31 for e^x on [0, 1]. Why does it help so much here, and for which integrands would it make things worse?",
+          "FTCS with r = 0.6 turned a 1e-6 zigzag into values near 4000. Explain the growth factor and why backward Euler with r = 4 stays bounded."
+        ],
+        "es": [
+          "Una señal real de 32 muestras tiene un pico en el bin 3. ¿Por qué aparece un pico igual de grande en el bin 29, y cómo se vería un coseno de 29 ciclos muestreado 32 veces?",
+          "¿Por qué multiplicar las FFT de [1, 2, 3, 0] y [4, 5, 6, 7] no da los coeficientes del polinomio producto, y cuánto relleno lo arregla?",
+          "El muestreo antitético dividió la varianza por unos 31 para e^x en [0, 1]. ¿Por qué ayuda tanto aquí, y con qué integrandos empeoraría las cosas?",
+          "FTCS con r = 0.6 convirtió un zigzag de 1e-6 en valores cercanos a 4000. Explica el factor de crecimiento y por qué Euler hacia atrás con r = 4 se mantiene acotado."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "The Discrete Fourier Transform",
+            "es": "La transformada discreta de Fourier"
+          },
+          "definition": {
+            "en": "The DFT maps n samples x_0..x_(n-1) to n complex coefficients X_k = Σ_j x_j e^(-2πi jk/n). |X_k|/n measures how much of the frequency 'k cycles per window' the signal contains and arg X_k its phase; the inverse transform rebuilds the samples exactly. Computed directly it costs O(n²) operations.",
+            "es": "La DFT transforma n muestras x_0..x_(n-1) en n coeficientes complejos X_k = Σ_j x_j e^(-2πi jk/n). |X_k|/n mide cuánto contiene la señal de la frecuencia 'k ciclos por ventana' y arg X_k su fase; la transformada inversa reconstruye las muestras exactamente. Calculada directamente cuesta O(n²) operaciones."
+          }
+        },
+        {
+          "term": {
+            "en": "The Fast Fourier Transform",
+            "es": "La transformada rápida de Fourier"
+          },
+          "definition": {
+            "en": "The FFT is any O(n log n) algorithm for the DFT. The Cooley–Tukey radix-2 version splits the samples into even and odd positions, transforms each half recursively and combines them with twiddle factors: X_k = E_k + w^k O_k and X_(k+n/2) = E_k - w^k O_k, with w = e^(-2πi/n).",
+            "es": "La FFT es cualquier algoritmo O(n log n) para la DFT. La versión de Cooley–Tukey de base 2 separa las muestras en posiciones pares e impares, transforma cada mitad de forma recursiva y las combina con factores de giro: X_k = E_k + w^k O_k y X_(k+n/2) = E_k - w^k O_k, con w = e^(-2πi/n)."
+          }
+        },
+        {
+          "term": {
+            "en": "Convolution and Spectral Methods",
+            "es": "Convolución y métodos espectrales"
+          },
+          "definition": {
+            "en": "The convolution theorem says that the DFT of a circular convolution is the pointwise product of the DFTs, so convolutions (polynomial products, filters, big-integer multiplication) cost O(n log n) via the FFT, with zero padding for linear convolution. Spectral methods represent a function by its Fourier coefficients and differentiate by multiplying coefficient k by ik, with exponential accuracy for smooth periodic functions.",
+            "es": "El teorema de convolución dice que la DFT de una convolución circular es el producto punto a punto de las DFT, así que las convoluciones (productos de polinomios, filtros, multiplicación de enteros grandes) cuestan O(n log n) mediante la FFT, con relleno de ceros para la convolución lineal. Los métodos espectrales representan una función por sus coeficientes de Fourier y derivan multiplicando el coeficiente k por ik, con precisión exponencial para funciones periódicas suaves."
+          }
+        },
+        {
+          "term": {
+            "en": "Monte Carlo and Variance Reduction",
+            "es": "Monte Carlo y reducción de varianza"
+          },
+          "definition": {
+            "en": "Monte Carlo estimates an expectation by the average of random samples, with standard error σ/sqrt(N). Variance-reduction techniques lower σ at the same cost: antithetic variates pair negatively correlated samples, control variates subtract a correlated quantity with known mean, importance sampling draws from a density shaped like the integrand, and stratified sampling places samples evenly across subregions.",
+            "es": "Monte Carlo estima una esperanza con el promedio de muestras aleatorias, con error estándar σ/sqrt(N). Las técnicas de reducción de varianza bajan σ con el mismo costo: las variables antitéticas emparejan muestras con correlación negativa, las variables de control restan una cantidad correlacionada de media conocida, el muestreo por importancia saca muestras de una densidad con la forma del integrando y el muestreo estratificado reparte las muestras de forma pareja entre subregiones."
+          }
+        },
+        {
+          "term": {
+            "en": "Finite Differences for the Heat Equation",
+            "es": "Diferencias finitas para la ecuación del calor"
+          },
+          "definition": {
+            "en": "Finite differences replace u_xx by (u_(j-1) - 2u_j + u_(j+1))/Δx² on a grid and step in time. The explicit FTCS scheme is stable only when r = Δt/Δx² ≤ 1/2 (a von Neumann analysis shows the highest mode is multiplied by 1 - 4r); backward Euler and Crank–Nicolson solve a tridiagonal system per step and are stable for any r.",
+            "es": "Las diferencias finitas reemplazan u_xx por (u_(j-1) - 2u_j + u_(j+1))/Δx² en una malla y avanzan en el tiempo. El esquema explícito FTCS solo es estable cuando r = Δt/Δx² ≤ 1/2 (un análisis de von Neumann muestra que el modo más alto se multiplica por 1 - 4r); Euler hacia atrás y Crank–Nicolson resuelven un sistema tridiagonal por paso y son estables para cualquier r."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Cooley & Tukey's FFT explained: Smith, The Scientist and Engineer's Guide to DSP, ch. 12 (free online)",
+            "es": "La FFT de Cooley y Tukey explicada: Smith, The Scientist and Engineer's Guide to DSP, cap. 12 (libre en línea)"
+          },
+          "url": "https://www.dspguide.com/ch12.htm"
+        },
+        {
+          "label": {
+            "en": "Owen, Monte Carlo Theory, Methods and Examples (free online book, Stanford)",
+            "es": "Owen, Monte Carlo Theory, Methods and Examples (libro libre en línea, Stanford)"
+          },
+          "url": "https://artowen.su.domains/mc/"
+        },
+        {
+          "label": {
+            "en": "LeVeque, Finite Difference Methods for Ordinary and Partial Differential Equations (SIAM, author's page)",
+            "es": "LeVeque, Finite Difference Methods for Ordinary and Partial Differential Equations (SIAM, página del autor)"
+          },
+          "url": "https://faculty.washington.edu/rjl/fdmbook/"
+        },
+        {
+          "label": {
+            "en": "Trefethen, Spectral Methods in MATLAB (author's page with programs)",
+            "es": "Trefethen, Spectral Methods in MATLAB (página del autor con programas)"
+          },
+          "url": "https://people.maths.ox.ac.uk/trefethen/spectral.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A real signal of n = 64 samples has a peak at bin 10. At which other bin must an equal peak appear?",
+            "es": "Una señal real de n = 64 muestras tiene un pico en el bin 10. ¿En qué otro bin debe aparecer un pico igual?"
+          },
+          "options": {
+            "en": [
+              "32",
+              "54",
+              "10 only, real signals have no mirror",
+              "20"
+            ],
+            "es": [
+              "32",
+              "54",
+              "Solo en el 10, las señales reales no tienen espejo",
+              "20"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "For real input X_(n-k) = conj(X_k), so |X_54| = |X_10|. Bin 54 represents the frequency -10; a real cosine is the sum of a positive and a negative complex frequency.",
+            "es": "Para entradas reales X_(n-k) = conj(X_k), así que |X_54| = |X_10|. El bin 54 representa la frecuencia -10; un coseno real es la suma de una frecuencia compleja positiva y una negativa."
+          }
+        },
+        {
+          "question": {
+            "en": "A signal is sampled 1000 times per second. Which frequency is indistinguishable from 100 Hz?",
+            "es": "Una señal se muestrea 1000 veces por segundo. ¿Qué frecuencia no se puede distinguir de 100 Hz?"
+          },
+          "options": {
+            "en": [
+              "500 Hz",
+              "200 Hz",
+              "900 Hz",
+              "1100.5 Hz"
+            ],
+            "es": [
+              "500 Hz",
+              "200 Hz",
+              "900 Hz",
+              "1100.5 Hz"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Frequencies f and fs - f (and f + k·fs) give identical samples of a cosine: cos(2π·900 t) at t = j/1000 equals cos(2π·100 t). Anything above fs/2 = 500 Hz aliases, which is why audio is low-pass filtered before sampling.",
+            "es": "Las frecuencias f y fs - f (y f + k·fs) dan las mismas muestras de un coseno: cos(2π·900 t) en t = j/1000 es igual a cos(2π·100 t). Todo lo que está por encima de fs/2 = 500 Hz se dobla, y por eso el audio se filtra con un pasa bajos antes de muestrearlo."
+          }
+        },
+        {
+          "question": {
+            "en": "How many complex multiplications does a radix-2 FFT of n = 2^20 points need, roughly?",
+            "es": "¿Más o menos cuántas multiplicaciones complejas necesita una FFT de base 2 de n = 2^20 puntos?"
+          },
+          "options": {
+            "en": [
+              "About 10 million ((n/2) log2 n)",
+              "About a trillion (n²)",
+              "About a million (n)",
+              "About 20 (log2 n)"
+            ],
+            "es": [
+              "Unos 10 millones ((n/2) log2 n)",
+              "Cerca de un billón (n²)",
+              "Cerca de un millón (n)",
+              "Unas 20 (log2 n)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each of the log2 n = 20 levels does n/2 twiddle multiplications: 2^19 × 20 ≈ 1.05e7, against 1.1e12 for the direct DFT, a speed-up of about 100000.",
+            "es": "Cada uno de los log2 n = 20 niveles hace n/2 multiplicaciones por factores de giro: 2^19 × 20 ≈ 1.05e7, contra 1.1e12 de la DFT directa, una aceleración de unas 100000 veces."
+          }
+        },
+        {
+          "question": {
+            "en": "You multiply two polynomials of degrees 3 and 4 with FFTs. What is the minimum transform length to avoid wrap-around?",
+            "es": "Multiplicas dos polinomios de grados 3 y 4 con FFT. ¿Cuál es el largo mínimo de transformada para evitar la vuelta circular?"
+          },
+          "options": {
+            "en": [
+              "12",
+              "5",
+              "4",
+              "8 (the product has 8 coefficients)"
+            ],
+            "es": [
+              "12",
+              "5",
+              "4",
+              "8 (el producto tiene 8 coeficientes)"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The product has degree 7, so 4 + 5 - 1 = 8 coefficients; the DFT computes a circular convolution of length n, which equals the linear one only when n ≥ 8. Radix-2 code would round up to the next power of two, here exactly 8.",
+            "es": "El producto tiene grado 7, así que 4 + 5 - 1 = 8 coeficientes; la DFT calcula una convolución circular de largo n, que coincide con la lineal solo cuando n ≥ 8. Un código de base 2 redondearía a la siguiente potencia de dos, que aquí es justo 8."
+          }
+        },
+        {
+          "question": {
+            "en": "Plain Monte Carlo with N = 10000 gives a standard error of 5e-3. With the same N, a control variate gives 6.3e-4. How many plain samples would match it?",
+            "es": "Monte Carlo simple con N = 10000 da un error estándar de 5e-3. Con el mismo N, una variable de control da 6.3e-4. ¿Cuántas muestras simples harían falta para igualarlo?"
+          },
+          "options": {
+            "en": [
+              "About 80000",
+              "About 630000",
+              "About 10000",
+              "About 1.6 million"
+            ],
+            "es": [
+              "Cerca de 80000",
+              "Cerca de 630000",
+              "Cerca de 10000",
+              "Cerca de 1.6 millones"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Error scales like 1/sqrt(N), so matching a (5e-3/6.3e-4)² ≈ 63 times smaller variance needs 63 × 10000 ≈ 630000 plain samples. Variance reduction factors translate directly into saved samples.",
+            "es": "El error escala como 1/sqrt(N), así que igualar una varianza (5e-3/6.3e-4)² ≈ 63 veces menor exige 63 × 10000 ≈ 630000 muestras simples. Los factores de reducción de varianza se traducen directamente en muestras ahorradas."
+          }
+        },
+        {
+          "question": {
+            "en": "In importance sampling for ∫₀¹ f(x) dx with samples X drawn from density p, what do you average?",
+            "es": "En el muestreo por importancia para ∫₀¹ f(x) dx con muestras X sacadas de la densidad p, ¿qué promedias?"
+          },
+          "options": {
+            "en": [
+              "f(X) · p(X)",
+              "f(X) / p(X)",
+              "f(X)",
+              "p(X) / f(X)"
+            ],
+            "es": [
+              "f(X) · p(X)",
+              "f(X) / p(X)",
+              "f(X)",
+              "p(X) / f(X)"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "E_p[f(X)/p(X)] = ∫ f(x)/p(x) · p(x) dx = ∫ f(x) dx. The closer p is to proportional to |f|, the more constant f/p is and the smaller the variance; a p that is tiny where f is large makes the variance explode.",
+            "es": "E_p[f(X)/p(X)] = ∫ f(x)/p(x) · p(x) dx = ∫ f(x) dx. Cuanto más proporcional sea p a |f|, más constante es f/p y menor la varianza; una p diminuta donde f es grande hace explotar la varianza."
+          }
+        },
+        {
+          "question": {
+            "en": "FTCS for u_t = u_xx uses Δx = 0.01. What is the largest stable time step?",
+            "es": "FTCS para u_t = u_xx usa Δx = 0.01. ¿Cuál es el mayor paso de tiempo estable?"
+          },
+          "options": {
+            "en": [
+              "0.01",
+              "5e-3",
+              "5e-5",
+              "1e-4"
+            ],
+            "es": [
+              "0.01",
+              "5e-3",
+              "5e-5",
+              "1e-4"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Stability needs r = Δt/Δx² ≤ 1/2, so Δt ≤ 0.5 × 1e-4 = 5e-5. Halving Δx would cut the allowed Δt by four, which is why explicit diffusion solvers get expensive on fine grids.",
+            "es": "La estabilidad exige r = Δt/Δx² ≤ 1/2, así que Δt ≤ 0.5 × 1e-4 = 5e-5. Reducir Δx a la mitad dividiría entre cuatro el Δt permitido, y por eso los solucionadores explícitos de difusión se encarecen en mallas finas."
+          }
+        },
+        {
+          "question": {
+            "en": "Backward Euler and Crank–Nicolson were both run with r = 4. Why was Crank–Nicolson far more accurate?",
+            "es": "Euler hacia atrás y Crank–Nicolson se corrieron ambos con r = 4. ¿Por qué Crank–Nicolson fue mucho más preciso?"
+          },
+          "options": {
+            "en": [
+              "It is second order in time, averaging the explicit and implicit steps",
+              "It is explicit, so it has no solver error",
+              "It uses a finer spatial grid",
+              "It is stable while backward Euler is not"
+            ],
+            "es": [
+              "Es de segundo orden en el tiempo, porque promedia el paso explícito y el implícito",
+              "Es explícito, así que no tiene error de solucionador",
+              "Usa una malla espacial más fina",
+              "Es estable y Euler hacia atrás no"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Both are unconditionally stable, but backward Euler has O(Δt) error while Crank–Nicolson (θ = 1/2) has O(Δt²). With only 10 large steps that is the difference between 1.8e-2 and 4.6e-4.",
+            "es": "Ambos son incondicionalmente estables, pero Euler hacia atrás tiene error O(Δt) mientras Crank–Nicolson (θ = 1/2) tiene O(Δt²). Con solo 10 pasos grandes esa es la diferencia entre 1.8e-2 y 4.6e-4."
           }
         }
       ]
