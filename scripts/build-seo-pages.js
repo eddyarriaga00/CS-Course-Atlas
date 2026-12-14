@@ -315,7 +315,7 @@ const ROUTE_PAGES = [
         route: '/c',
         filename: 'c.html',
         title: 'C Programming | CS Course Atlas',
-        description: 'Learn C from the ground up in strict, warning-free C17: printf and types, integer division, arrays and null-terminated strings, pointers and pointer arithmetic, malloc, realloc and free, memory bugs, structs, qsort and a linked list.',
+        description: 'Learn C from the ground up in strict, warning-free C17: types, arrays and strings, pointers, malloc and free, structs, growable arrays and ownership, linked lists, hash tables and trees, macros, headers and linkage, undefined behaviour, bit masks, unions, function pointers, qsort, bsearch and safe text parsing.',
         heading: 'C Programming',
         lead: 'The language underneath everything.',
         moduleCategory: 'c'

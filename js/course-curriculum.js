@@ -930,6 +930,28 @@ window.COURSE_CURRICULUM = {
           "c-pointers",
           "c-structs-files"
         ]
+      },
+      {
+        "id": "c-structures",
+        "title": {
+          "en": "Memory Management and Data Structures",
+          "es": "Gestión de memoria y estructuras de datos"
+        },
+        "modules": [
+          "c-dynamic-memory",
+          "c-data-structures"
+        ]
+      },
+      {
+        "id": "c-real-programs",
+        "title": {
+          "en": "Building Real C Programs",
+          "es": "Construir programas reales en C"
+        },
+        "modules": [
+          "c-preprocessor-build",
+          "c-bits-and-io"
+        ]
       }
     ],
     "cpp": [
@@ -44982,25 +45004,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write `hello.c` that prints your name, your age with `%d` and your height in metres with `%.2f`. Compile it with `gcc -Wall -Wextra -std=c17 hello.c -o hello` and run it.",
           "Write a temperature table from 0 to 100 °C in steps of 10, printing Fahrenheit with one decimal (`F = C * 9 / 5 + 32`). First write it with only ints and see what goes wrong with `9 / 5`, then fix it.",
           "Write `int digit_sum(int n)` and `int count_digits(int n)` with prototypes above `main`. Test them on 0, 7, 1234 and 90210.",
-          "Challenge: write a program that prints `UINT_MAX`, then adds 1 and prints the result. Then explain in a comment why doing the same with `INT_MAX` is not allowed, and how you would check before adding."
+          "Challenge: write a program that prints `UINT_MAX`, then adds 1 and prints the result. Then explain in a comment why doing the same with `INT_MAX` is not allowed, and how you would check before adding.",
+          "Write `char grade(int score)` that returns `'A'` to `'F'` using `if`/`else if`, and `int is_leap(int year)` using `&&`, `||` and `%`. Print a table for the years 1900, 2000, 2023 and 2024 and explain in a comment why 1900 is not a leap year."
         ],
         "es": [
           "Calentamiento: escribe `hola.c` que imprima tu nombre, tu edad con `%d` y tu estatura en metros con `%.2f`. Compílalo con `gcc -Wall -Wextra -std=c17 hola.c -o hola` y ejecútalo.",
           "Escribe una tabla de temperaturas de 0 a 100 °C en pasos de 10, imprimiendo Fahrenheit con un decimal (`F = C * 9 / 5 + 32`). Primero escríbela solo con ints y observa qué falla con `9 / 5`; luego corrígela.",
           "Escribe `int digit_sum(int n)` e `int count_digits(int n)` con prototipos arriba de `main`. Pruébalas con 0, 7, 1234 y 90210.",
-          "Reto: escribe un programa que imprima `UINT_MAX`, luego le sume 1 e imprima el resultado. Después explica en un comentario por qué no se permite hacer lo mismo con `INT_MAX` y cómo lo revisarías antes de sumar."
+          "Reto: escribe un programa que imprima `UINT_MAX`, luego le sume 1 e imprima el resultado. Después explica en un comentario por qué no se permite hacer lo mismo con `INT_MAX` y cómo lo revisarías antes de sumar.",
+          "Escribe `char grade(int score)` que devuelva de `'A'` a `'F'` usando `if`/`else if`, e `int is_leap(int year)` usando `&&`, `||` y `%`. Imprime una tabla para los años 1900, 2000, 2023 y 2024 y explica en un comentario por qué 1900 no es bisiesto."
         ]
       },
       "selfCheck": {
         "en": [
           "What do `7 / 2`, `7 / 2.0`, `(double) 7 / 2` and `(double) (7 / 2)` evaluate to, and why are the last two different?",
           "Why is `UINT_MAX + 1` a well-defined 0 while `INT_MAX + 1` is a bug?",
-          "A function `void reset(int n) { n = 0; }` is called as `reset(count);`. What is `count` afterwards, and why?"
+          "A function `void reset(int n) { n = 0; }` is called as `reset(count);`. What is `count` afterwards, and why?",
+          "In `if (n != 0 && total / n > 10)`, why can the division never divide by zero, and what would change if the operands of `&&` were swapped?"
         ],
         "es": [
           "¿Qué dan `7 / 2`, `7 / 2.0`, `(double) 7 / 2` y `(double) (7 / 2)`, y por qué las dos últimas son distintas?",
           "¿Por qué `UINT_MAX + 1` es un 0 bien definido mientras que `INT_MAX + 1` es un error?",
-          "Una función `void reset(int n) { n = 0; }` se llama como `reset(count);`. ¿Cuánto vale `count` después y por qué?"
+          "Una función `void reset(int n) { n = 0; }` se llama como `reset(count);`. ¿Cuánto vale `count` después y por qué?",
+          "En `if (n != 0 && total / n > 10)`, ¿por qué la división nunca puede dividir entre cero, y qué cambiaría si se intercambiaran los operandos de `&&`?"
         ]
       },
       "definitions": [
@@ -45235,6 +45261,56 @@ window.COURSE_CURRICULUM = {
             "en": "A prototype tells the compiler the return and parameter types so it can check the call and convert the arguments. Without it, C17 compilers reject or warn about the call.",
             "es": "Un prototipo le dice al compilador los tipos de retorno y de parámetros para que revise la llamada y convierta los argumentos. Sin él, los compiladores de C17 rechazan la llamada o avisan."
           }
+        },
+        {
+          "question": {
+            "en": "What do `-7 / 2` and `-7 % 2` evaluate to in C99 and later?",
+            "es": "¿Cuánto valen `-7 / 2` y `-7 % 2` en C99 y posteriores?"
+          },
+          "options": {
+            "en": [
+              "-4 and 1",
+              "-3 and 1",
+              "-3 and -1",
+              "-4 and -1"
+            ],
+            "es": [
+              "-4 y 1",
+              "-3 y 1",
+              "-3 y -1",
+              "-4 y -1"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Integer division truncates toward zero, so `-7 / 2` is -3, and `%` keeps `(a / b) * b + a % b == a`, so the remainder is -1. Python's `//` and `%` round toward negative infinity instead and give -4 and 1.",
+            "es": "La división entera trunca hacia cero, así que `-7 / 2` es -3, y `%` mantiene `(a / b) * b + a % b == a`, así que el residuo es -1. En Python, `//` y `%` redondean hacia menos infinito y dan -4 y 1."
+          }
+        },
+        {
+          "question": {
+            "en": "In `if (p != NULL && p->count > 0)`, what happens when `p` is `NULL`?",
+            "es": "En `if (p != NULL && p->count > 0)`, ¿qué pasa cuando `p` es `NULL`?"
+          },
+          "options": {
+            "en": [
+              "The program crashes reading `p->count`",
+              "The condition is false and `p->count` is never evaluated",
+              "Both sides are evaluated and the result is 0",
+              "It is a compile error"
+            ],
+            "es": [
+              "El programa falla al leer `p->count`",
+              "La condición es falsa y `p->count` nunca se evalúa",
+              "Se evalúan ambos lados y el resultado es 0",
+              "Es un error de compilación"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`&&` short-circuits: if the left side is false, the right side is skipped. That is why the null check must come first.",
+            "es": "`&&` hace cortocircuito: si el lado izquierdo es falso, el derecho se omite. Por eso la revisión de nulo debe ir primero."
+          }
         }
       ]
     },
@@ -45308,25 +45384,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: declare `int marks[] = {...}` with 8 values, compute its length with `sizeof`, and print the minimum, maximum and how many are above the average.",
           "Write `int my_strlen(const char *s)` and `void my_reverse(char s[])` without using `<string.h>`, and test them on `\"\"`, `\"a\"` and `\"stressed\"`.",
           "Write `void initials(const char *full, char out[], size_t size)` that turns `\"Grace Brewster Hopper\"` into `\"GBH\"` using `snprintf` or careful indexing, and never writes past `size` bytes.",
-          "Challenge: store a 5x5 grid of 0s and 1s and print, for each cell, how many of its 8 neighbours are 1 (one step of Conway's Game of Life). Be careful at the edges."
+          "Challenge: store a 5x5 grid of 0s and 1s and print, for each cell, how many of its 8 neighbours are 1 (one step of Conway's Game of Life). Be careful at the edges.",
+          "Write `int count_words(const char *s)` that counts words separated by any amount of spaces, and `void capitalize(char *s)` that upper-cases the first letter of each word with `toupper((unsigned char) c)`. Test both on `\"\"`, `\"  two   words \"` and `\"a b c\"`."
         ],
         "es": [
           "Calentamiento: declara `int marks[] = {...}` con 8 valores, calcula su longitud con `sizeof` e imprime el mínimo, el máximo y cuántos están por encima del promedio.",
           "Escribe `int my_strlen(const char *s)` y `void my_reverse(char s[])` sin usar `<string.h>`, y pruébalas con `\"\"`, `\"a\"` y `\"stressed\"`.",
           "Escribe `void initials(const char *full, char out[], size_t size)` que convierta `\"Grace Brewster Hopper\"` en `\"GBH\"` usando `snprintf` o índices con cuidado, y que nunca escriba más de `size` bytes.",
-          "Reto: guarda una cuadrícula de 5x5 de ceros y unos e imprime, para cada celda, cuántos de sus 8 vecinos valen 1 (un paso del Juego de la vida de Conway). Ten cuidado en los bordes."
+          "Reto: guarda una cuadrícula de 5x5 de ceros y unos e imprime, para cada celda, cuántos de sus 8 vecinos valen 1 (un paso del Juego de la vida de Conway). Ten cuidado en los bordes.",
+          "Escribe `int count_words(const char *s)` que cuente las palabras separadas por cualquier cantidad de espacios, y `void capitalize(char *s)` que ponga en mayúscula la primera letra de cada palabra con `toupper((unsigned char) c)`. Prueba ambas con `\"\"`, `\"  dos   palabras \"` y `\"a b c\"`."
         ]
       },
       "selfCheck": {
         "en": [
           "For `char s[20] = \"hi\";`, what are `sizeof s` and `strlen(s)`, and why do they differ?",
           "Why does `strncpy(dest, src, sizeof dest)` sometimes leave `dest` without a terminator, and how do you fix it?",
-          "A function `int total(int a[])` computes `sizeof a / sizeof a[0]` to get the length. Why is this wrong, and what should it do instead?"
+          "A function `int total(int a[])` computes `sizeof a / sizeof a[0]` to get the length. Why is this wrong, and what should it do instead?",
+          "What is the difference between `char s[] = \"hi\";` and `char *s = \"hi\";`, and which of the two may you modify with `s[0] = 'H'`?"
         ],
         "es": [
           "Para `char s[20] = \"hi\";`, ¿cuánto valen `sizeof s` y `strlen(s)`, y por qué son distintos?",
           "¿Por qué `strncpy(dest, src, sizeof dest)` a veces deja `dest` sin terminador, y cómo lo arreglas?",
-          "Una función `int total(int a[])` calcula `sizeof a / sizeof a[0]` para obtener la longitud. ¿Por qué está mal y qué debería hacer en su lugar?"
+          "Una función `int total(int a[])` calcula `sizeof a / sizeof a[0]` para obtener la longitud. ¿Por qué está mal y qué debería hacer en su lugar?",
+          "¿Cuál es la diferencia entre `char s[] = \"hi\";` y `char *s = \"hi\";`, y cuál de los dos puedes modificar con `s[0] = 'H'`?"
         ]
       },
       "definitions": [
@@ -45561,6 +45641,56 @@ window.COURSE_CURRICULUM = {
             "en": "The array decays to a pointer to its first element, and the pointer is copied, not the array. Writing `a[i]` writes into the caller's memory.",
             "es": "El arreglo decae a un puntero a su primer elemento, y lo que se copia es el puntero, no el arreglo. Escribir `a[i]` escribe en la memoria de quien llama."
           }
+        },
+        {
+          "question": {
+            "en": "Given `char *p = \"hello\";`, what does `p[0] = 'H';` do?",
+            "es": "Dado `char *p = \"hello\";`, ¿qué hace `p[0] = 'H';`?"
+          },
+          "options": {
+            "en": [
+              "Changes the string to \"Hello\"",
+              "Creates a copy of the string and changes the copy",
+              "It is undefined behaviour: string literals must not be modified",
+              "It is a compile error in every compiler"
+            ],
+            "es": [
+              "Cambia la cadena a \"Hello\"",
+              "Crea una copia de la cadena y cambia la copia",
+              "Es comportamiento indefinido: las literales de cadena no deben modificarse",
+              "Es un error de compilación en todos los compiladores"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "String literals may be stored in read-only memory and shared. Use `char s[] = \"hello\";` for a modifiable copy, and `const char *` for pointers to literals.",
+            "es": "Las literales de cadena pueden guardarse en memoria de solo lectura y compartirse. Usa `char s[] = \"hello\";` para una copia modificable y `const char *` para punteros a literales."
+          }
+        },
+        {
+          "question": {
+            "en": "What sign does `strcmp(\"Zebra\", \"apple\")` return in ASCII?",
+            "es": "¿Qué signo devuelve `strcmp(\"Zebra\", \"apple\")` en ASCII?"
+          },
+          "options": {
+            "en": [
+              "Positive, because Z comes after a in the alphabet",
+              "Zero, because the comparison ignores case",
+              "It depends on the string lengths",
+              "Negative, because 'Z' (90) is less than 'a' (97)"
+            ],
+            "es": [
+              "Positivo, porque la Z va después de la a en el alfabeto",
+              "Cero, porque la comparación ignora mayúsculas",
+              "Depende de la longitud de las cadenas",
+              "Negativo, porque 'Z' (90) es menor que 'a' (97)"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "`strcmp` compares character codes, and all upper-case ASCII letters come before all lower-case ones. Only the sign of the result is specified, not its size.",
+            "es": "`strcmp` compara códigos de caracteres, y en ASCII todas las mayúsculas van antes que todas las minúsculas. Solo está especificado el signo del resultado, no su magnitud."
+          }
         }
       ]
     },
@@ -45634,25 +45764,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: declare `int a = 1, b = 2, *p = &a;`. Predict, then check, the values after `*p = 10; p = &b; *p += a;`.",
           "Write `void min_max(const int *a, int n, int *min, int *max)` and `void rotate_left(int *a, int n)` using only pointer arithmetic (no `[]`).",
           "Write `char *repeat(const char *s, int times)` that returns a new heap string with `s` repeated, and a `main` that prints and frees it. Run it under `-fsanitize=address` to confirm there are no errors or leaks.",
-          "Challenge: write a growable array of doubles (`push`, `get`, `free`) that doubles its capacity with `realloc`, handles allocation failure without leaking, and passes a test that pushes 1000 values."
+          "Challenge: write a growable array of doubles (`push`, `get`, `free`) that doubles its capacity with `realloc`, handles allocation failure without leaking, and passes a test that pushes 1000 values.",
+          "Write `void split_name(const char *full, const char **first, size_t *first_len, const char **last)` that finds the first space with pointer arithmetic and reports the parts through pointer-to-pointer out-parameters, without copying any characters. Print the parts with `%.*s`."
         ],
         "es": [
           "Calentamiento: declara `int a = 1, b = 2, *p = &a;`. Predice y luego comprueba los valores después de `*p = 10; p = &b; *p += a;`.",
           "Escribe `void min_max(const int *a, int n, int *min, int *max)` y `void rotate_left(int *a, int n)` usando solo aritmética de punteros (sin `[]`).",
           "Escribe `char *repeat(const char *s, int times)` que devuelva una cadena nueva en el heap con `s` repetida, y un `main` que la imprima y la libere. Ejecútalo con `-fsanitize=address` para confirmar que no hay errores ni fugas.",
-          "Reto: escribe un arreglo creciente de doubles (`push`, `get`, `free`) que duplique su capacidad con `realloc`, maneje la falla de reserva sin fugas y pase una prueba que agregue 1000 valores."
+          "Reto: escribe un arreglo creciente de doubles (`push`, `get`, `free`) que duplique su capacidad con `realloc`, maneje la falla de reserva sin fugas y pase una prueba que agregue 1000 valores.",
+          "Escribe `void split_name(const char *full, const char **first, size_t *first_len, const char **last)` que encuentre el primer espacio con aritmética de punteros e informe las partes mediante parámetros de salida de tipo puntero a puntero, sin copiar ningún carácter. Imprime las partes con `%.*s`."
         ]
       },
       "selfCheck": {
         "en": [
           "Why does `void swap(int a, int b)` fail to swap the caller's variables, and what has to change in the function and in the call?",
           "If `int *p` points to `arr[1]` in `int arr[5]`, what is `p + 2` and how many bytes further on is it than `p`?",
-          "Why should you write `int *tmp = realloc(p, n); if (tmp) p = tmp;` instead of `p = realloc(p, n);`?"
+          "Why should you write `int *tmp = realloc(p, n); if (tmp) p = tmp;` instead of `p = realloc(p, n);`?",
+          "What is the difference between `const int *p`, `int *const p` and `const int *const p`?"
         ],
         "es": [
           "¿Por qué `void swap(int a, int b)` no intercambia las variables de quien la llama, y qué debe cambiar en la función y en la llamada?",
           "Si `int *p` apunta a `arr[1]` en `int arr[5]`, ¿qué es `p + 2` y cuántos bytes más adelante está que `p`?",
-          "¿Por qué conviene escribir `int *tmp = realloc(p, n); if (tmp) p = tmp;` en vez de `p = realloc(p, n);`?"
+          "¿Por qué conviene escribir `int *tmp = realloc(p, n); if (tmp) p = tmp;` en vez de `p = realloc(p, n);`?",
+          "¿Cuál es la diferencia entre `const int *p`, `int *const p` y `const int *const p`?"
         ]
       },
       "definitions": [
@@ -45887,6 +46021,56 @@ window.COURSE_CURRICULUM = {
             "en": "AddressSanitizer instruments every memory access and reports the faulting line plus where the memory was allocated and freed. Valgrind finds similar errors without recompiling.",
             "es": "AddressSanitizer instrumenta cada acceso a memoria y reporta la línea del error, además de dónde se reservó y liberó la memoria. Valgrind encuentra errores parecidos sin recompilar."
           }
+        },
+        {
+          "question": {
+            "en": "Given `const int *p = &x;`, which statement does NOT compile?",
+            "es": "Dado `const int *p = &x;`, ¿qué sentencia NO compila?"
+          },
+          "options": {
+            "en": [
+              "`p = &y;`",
+              "`int v = *p;`",
+              "`p++;`",
+              "`*p = 5;`"
+            ],
+            "es": [
+              "`p = &y;`",
+              "`int v = *p;`",
+              "`p++;`",
+              "`*p = 5;`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "`const` before the `*` protects the pointed-to value, so writing through `p` is rejected. The pointer itself can still be moved or re-pointed.",
+            "es": "El `const` antes del `*` protege el valor apuntado, así que se rechaza escribir a través de `p`. El puntero en sí todavía puede moverse o apuntar a otra cosa."
+          }
+        },
+        {
+          "question": {
+            "en": "With `int a = 1; int *p = &a; int **pp = &p;`, which expression changes `a` to 7?",
+            "es": "Con `int a = 1; int *p = &a; int **pp = &p;`, ¿qué expresión cambia `a` a 7?"
+          },
+          "options": {
+            "en": [
+              "`*pp = 7;`",
+              "`**pp = 7;`",
+              "`pp = 7;`",
+              "`&pp = 7;`"
+            ],
+            "es": [
+              "`*pp = 7;`",
+              "`**pp = 7;`",
+              "`pp = 7;`",
+              "`&pp = 7;`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`*pp` is `p` (the pointer) and `**pp` is `*p`, which is `a`. Assigning to `*pp` would try to store 7 as an address in `p`.",
+            "es": "`*pp` es `p` (el puntero) y `**pp` es `*p`, que es `a`. Asignar a `*pp` intentaría guardar 7 como dirección en `p`."
+          }
         }
       ]
     },
@@ -45960,25 +46144,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: define `typedef struct { char name[20]; int age; } Person;`, fill an array of 4, and print the oldest using a function that takes `const Person *` and a count.",
           "Sort the `Person` array by age and then by name for equal ages with one `qsort` comparator. Test it with two people of the same age.",
           "Add `int list_insert_sorted(Node **head, int value)` and `void list_reverse(Node **head)` to the linked list example, and check with `-fsanitize=address` that `free_list` still frees everything.",
-          "Challenge: write a gradebook that parses lines like `\"ana 92 88 95\"` with `sscanf`, rejects bad lines with a reason, sorts by average, and writes the report to a `FILE *`. Call it with `stdout`, then, on your own machine, with a file from `fopen`."
+          "Challenge: write a gradebook that parses lines like `\"ana 92 88 95\"` with `sscanf`, rejects bad lines with a reason, sorts by average, and writes the report to a `FILE *`. Call it with `stdout`, then, on your own machine, with a file from `fopen`.",
+          "Write `typedef struct { char title[32]; int year; } Book;` and two functions: `void print_book(const Book *b)` and `int read_book(const char *line, Book *out)` that parses `\"1984;1949\"` with `sscanf(\"%31[^;];%d\")`. Explain in a comment why both take a pointer instead of a `Book`."
         ],
         "es": [
           "Calentamiento: define `typedef struct { char name[20]; int age; } Person;`, llena un arreglo de 4 e imprime a la persona de mayor edad con una función que reciba `const Person *` y una cantidad.",
           "Ordena el arreglo de `Person` por edad y luego por nombre cuando las edades sean iguales, con un solo comparador para `qsort`. Pruébalo con dos personas de la misma edad.",
           "Agrega `int list_insert_sorted(Node **head, int value)` y `void list_reverse(Node **head)` al ejemplo de la lista enlazada, y comprueba con `-fsanitize=address` que `free_list` todavía libera todo.",
-          "Reto: escribe un registro de calificaciones que interprete líneas como `\"ana 92 88 95\"` con `sscanf`, rechace las líneas inválidas con una razón, ordene por promedio y escriba el reporte en un `FILE *`. Llámalo con `stdout` y luego, en tu propia máquina, con un archivo de `fopen`."
+          "Reto: escribe un registro de calificaciones que interprete líneas como `\"ana 92 88 95\"` con `sscanf`, rechace las líneas inválidas con una razón, ordene por promedio y escriba el reporte en un `FILE *`. Llámalo con `stdout` y luego, en tu propia máquina, con un archivo de `fopen`.",
+          "Escribe `typedef struct { char title[32]; int year; } Book;` y dos funciones: `void print_book(const Book *b)` e `int read_book(const char *line, Book *out)` que analice `\"1984;1949\"` con `sscanf(\"%31[^;];%d\")`. Explica en un comentario por qué ambas reciben un puntero en lugar de un `Book`."
         ]
       },
       "selfCheck": {
         "en": [
           "Why does a function `void rename(Movie m, const char *t)` not change the caller's movie, and what is the fix?",
           "Why is `return *(const int *) a - *(const int *) b;` a risky `qsort` comparator, and what should you write instead?",
-          "Why do `push_front` and `remove_value` take `Node **head` instead of `Node *head`?"
+          "Why do `push_front` and `remove_value` take `Node **head` instead of `Node *head`?",
+          "What does `fgets(buf, sizeof buf, f)` keep at the end of the line that `gets` and `scanf(\"%s\")` do not, and how do you remove it?"
         ],
         "es": [
           "¿Por qué una función `void rename(Movie m, const char *t)` no cambia la película de quien la llama, y cómo se arregla?",
           "¿Por qué `return *(const int *) a - *(const int *) b;` es un comparador arriesgado para `qsort`, y qué deberías escribir en su lugar?",
-          "¿Por qué `push_front` y `remove_value` reciben `Node **head` en lugar de `Node *head`?"
+          "¿Por qué `push_front` y `remove_value` reciben `Node **head` en lugar de `Node *head`?",
+          "¿Qué conserva `fgets(buf, sizeof buf, f)` al final de la línea que `gets` y `scanf(\"%s\")` no conservan, y cómo lo quitas?"
         ]
       },
       "definitions": [
@@ -46212,6 +46400,1576 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "`sscanf` returns how many conversions succeeded. `%7s` reads `A1`, then `%d` fails on `x`, so it returns 1 and `q` and `p` are left unchanged. Always compare the result with the number you expected.",
             "es": "`sscanf` devuelve cuántas conversiones tuvieron éxito. `%7s` lee `A1`, luego `%d` falla con `x`, así que devuelve 1 y `q` y `p` quedan sin cambios. Compara siempre el resultado con el número que esperabas."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `fopen(\"data.txt\", \"r\")` return when the file does not exist?",
+            "es": "¿Qué devuelve `fopen(\"data.txt\", \"r\")` cuando el archivo no existe?"
+          },
+          "options": {
+            "en": [
+              "An empty file",
+              "`NULL`, with `errno` set; `perror` prints the reason",
+              "A pointer to `stdin`",
+              "It creates the file"
+            ],
+            "es": [
+              "Un archivo vacío",
+              "`NULL`, con `errno` asignado; `perror` imprime el motivo",
+              "Un puntero a `stdin`",
+              "Crea el archivo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Mode `\"r\"` never creates a file. Always check for `NULL` before using the `FILE *`; mode `\"w\"` creates or truncates instead.",
+            "es": "El modo `\"r\"` nunca crea un archivo. Revisa siempre `NULL` antes de usar el `FILE *`; el modo `\"w\"`, en cambio, crea o trunca."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do functions often take `const Movie *m` instead of `Movie m`?",
+            "es": "¿Por qué las funciones suelen recibir `const Movie *m` en lugar de `Movie m`?"
+          },
+          "options": {
+            "en": [
+              "To avoid copying the whole struct while promising not to modify it",
+              "Because structs cannot be passed by value in C",
+              "So the function can change the caller's struct",
+              "Because `const` makes the code run in parallel"
+            ],
+            "es": [
+              "Para no copiar toda la struct y a la vez prometer que no se modificará",
+              "Porque en C las structs no se pueden pasar por valor",
+              "Para que la función pueda cambiar la struct de quien llama",
+              "Porque `const` hace que el código corra en paralelo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Passing by value copies every field, which is wasteful for large structs. A `const` pointer passes only an address, and the compiler rejects writes through it.",
+            "es": "Pasar por valor copia cada campo, lo cual es un desperdicio con structs grandes. Un puntero `const` pasa solo una dirección, y el compilador rechaza las escrituras a través de él."
+          }
+        }
+      ]
+    },
+    "c-dynamic-memory": {
+      "minutes": 125,
+      "prerequisites": [
+        "c-structs-files"
+      ],
+      "whyItMatters": {
+        "en": "Memory-safety bugs (overflows, use-after-free, double frees, leaks) are behind most serious security vulnerabilities in software written in C and C++, according to studies by Microsoft and Google. Yet C remains the language of operating systems, databases, embedded firmware and language runtimes, and the code that survives in those places follows a small set of disciplined patterns: careful sizing, growth strategies, explicit ownership and a single cleanup path. This module turns `malloc` and `free` from two functions you know into habits you can rely on, and shows you how professionals catch the bugs that slip through anyway.",
+        "es": "Los errores de seguridad de memoria (desbordamientos, uso después de liberar, liberaciones dobles, fugas) están detrás de la mayoría de las vulnerabilidades graves del software escrito en C y C++, según estudios de Microsoft y Google. Aun así, C sigue siendo el lenguaje de los sistemas operativos, las bases de datos, el firmware embebido y los entornos de ejecución, y el código que sobrevive ahí sigue un pequeño conjunto de patrones disciplinados: calcular bien los tamaños, estrategias de crecimiento, propiedad explícita y un solo camino de limpieza. Este módulo convierte `malloc` y `free` de dos funciones que conoces en hábitos en los que puedes confiar, y te muestra cómo los profesionales atrapan los errores que se cuelan de todos modos."
+      },
+      "objectives": {
+        "en": [
+          "Write allocations with the `sizeof *p` idiom, check for `NULL` and guard size multiplications against overflow.",
+          "Implement a growable array with `realloc`, a temporary pointer and capacity doubling, and explain amortised O(1) push.",
+          "Document and follow ownership rules: owned versus borrowed returns, create/destroy pairs and transfer of ownership.",
+          "Structure functions that acquire several resources with a single cleanup path and test every failure path with fault injection.",
+          "Read AddressSanitizer and Valgrind reports and explain how guard bytes, quarantine and leak tracking detect memory bugs."
+        ],
+        "es": [
+          "Escribir reservas con el modismo `sizeof *p`, revisar `NULL` y proteger las multiplicaciones de tamaños contra desbordamientos.",
+          "Implementar un arreglo creciente con `realloc`, un puntero temporal y duplicación de capacidad, y explicar el push O(1) amortizado.",
+          "Documentar y seguir reglas de propiedad: retornos propios frente a prestados, pares crear/destruir y transferencia de propiedad.",
+          "Estructurar funciones que adquieren varios recursos con un solo camino de limpieza y probar cada camino de falla con inyección de fallas.",
+          "Leer reportes de AddressSanitizer y Valgrind y explicar cómo los bytes de guarda, la cuarentena y el rastreo de fugas detectan errores de memoria."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Pointers, malloc and free (module 3)",
+          "Structs, typedef and linked lists (module 4)"
+        ],
+        "es": [
+          "Punteros, malloc y free (módulo 3)",
+          "Structs, typedef y listas enlazadas (módulo 4)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Size allocations from the pointer (`n * sizeof *p`), check every result for `NULL`, and check `count * size` for overflow (or use `calloc`).",
+          "Grow arrays by doubling through a temporary pointer: `realloc` failure leaves the old block valid, and doubling makes push amortised O(1).",
+          "Every block has exactly one owner. Say in the function's name or comment whether a returned pointer is owned or borrowed.",
+          "Start resource pointers at `NULL` and release them in one cleanup section in reverse order; `free(NULL)` is a no-op.",
+          "Memory bugs rarely crash where they happen. Develop with `-fsanitize=address,undefined` and check leaks with Valgrind."
+        ],
+        "es": [
+          "Calcula el tamaño de las reservas desde el puntero (`n * sizeof *p`), revisa cada resultado contra `NULL` y revisa `cantidad * tamaño` contra desbordamientos (o usa `calloc`).",
+          "Haz crecer los arreglos duplicando a través de un puntero temporal: si `realloc` falla, el bloque viejo sigue válido, y duplicar hace que push sea O(1) amortizado.",
+          "Cada bloque tiene exactamente un dueño. Indica en el nombre o el comentario de la función si un puntero devuelto es propio o prestado.",
+          "Inicia los punteros a recursos en `NULL` y libéralos en una sola sección de limpieza en orden inverso; `free(NULL)` no hace nada.",
+          "Los errores de memoria rara vez fallan donde ocurren. Desarrolla con `-fsanitize=address,undefined` y revisa fugas con Valgrind."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Allocating `strlen(s)` bytes for a copy of `s` and forgetting the byte for `'\\0'`.",
+          "Writing `p = realloc(p, n)` (losing the block on failure) or keeping pointers into a block after `realloc` moved it.",
+          "Returning early from the middle of a function that has already allocated something, skipping the cleanup.",
+          "Freeing a struct before the memory it owns, or giving two parts of the program ownership of the same block."
+        ],
+        "es": [
+          "Reservar `strlen(s)` bytes para copiar `s` y olvidar el byte del `'\\0'`.",
+          "Escribir `p = realloc(p, n)` (perdiendo el bloque si falla) o conservar punteros a un bloque después de que `realloc` lo movió.",
+          "Regresar antes de tiempo a mitad de una función que ya reservó algo, saltándose la limpieza.",
+          "Liberar una struct antes que la memoria que posee, o dar a dos partes del programa la propiedad del mismo bloque."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write `char *join(const char *a, const char *sep, const char *b)` that returns a new heap string, computing the exact size first. Free it in `main` and run under `-fsanitize=address`.",
+          "Write `int *read_ints(const char *text, size_t *count)` that parses all integers in a string into a growable array, returns it (caller frees) and reports the count through the out-parameter.",
+          "Give the `IntVec` from the examples `vec_insert(v, index, x)` and `vec_remove(v, index)` using `memmove`, and test inserting at the front, middle and end.",
+          "Write a `Matrix` type with `matrix_create(rows, cols)` using one block and `matrix_destroy`, and make `matrix_create` reject sizes whose `rows * cols * sizeof(double)` would overflow.",
+          "Challenge: add failure injection to one of your own programs (fail the Nth allocation, for N = 1, 2, 3, ...) and fix every leak or crash it reveals until all runs end with zero live blocks."
+        ],
+        "es": [
+          "Calentamiento: escribe `char *join(const char *a, const char *sep, const char *b)` que devuelva una cadena nueva en el heap, calculando primero el tamaño exacto. Libérala en `main` y ejecuta con `-fsanitize=address`.",
+          "Escribe `int *read_ints(const char *text, size_t *count)` que convierta todos los enteros de una cadena en un arreglo creciente, lo devuelva (quien llama lo libera) e informe la cantidad por el parámetro de salida.",
+          "Agrega al `IntVec` de los ejemplos `vec_insert(v, index, x)` y `vec_remove(v, index)` usando `memmove`, y prueba insertar al inicio, en medio y al final.",
+          "Escribe un tipo `Matrix` con `matrix_create(rows, cols)` que use un solo bloque y `matrix_destroy`, y haz que `matrix_create` rechace tamaños en los que `rows * cols * sizeof(double)` se desbordaría.",
+          "Reto: agrega inyección de fallas a uno de tus propios programas (que falle la reserva N, para N = 1, 2, 3, ...) y corrige cada fuga o fallo que aparezca hasta que todas las ejecuciones terminen con cero bloques vivos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is `malloc(count * size)` dangerous when `count` comes from user input, and how do `calloc` or a `SIZE_MAX / size` check help?",
+          "Why does doubling the capacity make `push` O(1) amortised, while growing by a fixed 10 elements does not?",
+          "A function returns `const char *`. What two very different ownership rules could apply, and how should the function tell its callers which one it uses?",
+          "In a function that allocates `a`, `b` and `c`, why do we start all three at `NULL` and free all three at a single `fail:` label?"
+        ],
+        "es": [
+          "¿Por qué `malloc(cantidad * tamaño)` es peligroso cuando `cantidad` viene de la entrada del usuario, y cómo ayudan `calloc` o una revisión con `SIZE_MAX / tamaño`?",
+          "¿Por qué duplicar la capacidad hace que `push` sea O(1) amortizado, mientras que crecer de 10 en 10 elementos no?",
+          "Una función devuelve `const char *`. ¿Qué dos reglas de propiedad muy distintas podrían aplicar, y cómo debería la función indicar a quienes la llaman cuál usa?",
+          "En una función que reserva `a`, `b` y `c`, ¿por qué iniciamos los tres en `NULL` y liberamos los tres en una sola etiqueta `fail:`?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Allocation Patterns",
+            "es": "Patrones de reserva"
+          },
+          "definition": {
+            "en": "Idioms for requesting heap memory safely: size from the pointer (`n * sizeof *p`), check for `NULL`, guard `count * size` against overflow (or use `calloc`), allocate 2D data as one block, and use a flexible array member for a header plus variable-length data.",
+            "es": "Modismos para pedir memoria del heap con seguridad: tamaño desde el puntero (`n * sizeof *p`), revisar `NULL`, proteger `cantidad * tamaño` contra desbordamientos (o usar `calloc`), reservar datos 2D en un solo bloque y usar un miembro de arreglo flexible para un encabezado con datos de longitud variable."
+          }
+        },
+        {
+          "term": {
+            "en": "realloc and Growable Arrays",
+            "es": "realloc y arreglos crecientes"
+          },
+          "definition": {
+            "en": "Resizing a heap block with `realloc`, which keeps its contents and may move it. A growable array stores data, length and capacity and doubles the capacity when full, so appending is amortised O(1).",
+            "es": "Cambiar el tamaño de un bloque del heap con `realloc`, que conserva su contenido y puede moverlo. Un arreglo creciente guarda datos, longitud y capacidad y duplica la capacidad cuando se llena, así que agregar al final es O(1) amortizado."
+          }
+        },
+        {
+          "term": {
+            "en": "Ownership and Lifetimes",
+            "es": "Propiedad y tiempo de vida"
+          },
+          "definition": {
+            "en": "The rule that each heap block has exactly one owner responsible for freeing it. Functions document whether they return owned or borrowed pointers, constructors pair with destructors, and containers may take ownership of what is added to them.",
+            "es": "La regla de que cada bloque del heap tiene exactamente un dueño responsable de liberarlo. Las funciones documentan si devuelven punteros propios o prestados, los constructores van en pareja con destructores y los contenedores pueden tomar la propiedad de lo que se les agrega."
+          }
+        },
+        {
+          "term": {
+            "en": "Error Handling and Cleanup",
+            "es": "Manejo de errores y limpieza"
+          },
+          "definition": {
+            "en": "Releasing every resource on every exit path. In C this is usually a single cleanup label reached with `goto`, with pointers initialised to `NULL` and freed in reverse order; failure injection tests each path.",
+            "es": "Liberar cada recurso en cada camino de salida. En C normalmente es una sola etiqueta de limpieza a la que se llega con `goto`, con los punteros inicializados en `NULL` y liberados en orden inverso; la inyección de fallas prueba cada camino."
+          }
+        },
+        {
+          "term": {
+            "en": "Debug Allocators and Sanitizer Reports",
+            "es": "Asignadores de depuración y reportes de sanitizadores"
+          },
+          "definition": {
+            "en": "Tools that detect memory bugs at run time. A debug allocator adds guard bytes, a block registry and a quarantine; AddressSanitizer (`-fsanitize=address`) instruments every access and reports overflows and use-after-free with stack traces; Valgrind reports leaks and invalid accesses without recompiling.",
+            "es": "Herramientas que detectan errores de memoria en tiempo de ejecución. Un asignador de depuración agrega bytes de guarda, un registro de bloques y una cuarentena; AddressSanitizer (`-fsanitize=address`) instrumenta cada acceso y reporta desbordamientos y usos después de liberar con trazas de pila; Valgrind reporta fugas y accesos inválidos sin recompilar."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "cppreference: realloc",
+            "es": "cppreference: realloc"
+          },
+          "url": "https://en.cppreference.com/w/c/memory/realloc"
+        },
+        {
+          "label": {
+            "en": "cppreference: Struct declaration (flexible array members)",
+            "es": "cppreference: Declaración de struct (miembros de arreglo flexible)"
+          },
+          "url": "https://en.cppreference.com/w/c/language/struct"
+        },
+        {
+          "label": {
+            "en": "GCC: Program instrumentation options (sanitizers)",
+            "es": "GCC: Opciones de instrumentación (sanitizadores, en inglés)"
+          },
+          "url": "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html"
+        },
+        {
+          "label": {
+            "en": "Valgrind Memcheck manual",
+            "es": "Manual de Memcheck de Valgrind (en inglés)"
+          },
+          "url": "https://valgrind.org/docs/manual/mc-manual.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Why is `int *a = malloc(n * sizeof *a);` preferred over `malloc(n * sizeof(int))`?",
+            "es": "¿Por qué se prefiere `int *a = malloc(n * sizeof *a);` sobre `malloc(n * sizeof(int))`?"
+          },
+          "options": {
+            "en": [
+              "It is faster at run time",
+              "It stays correct if the type of `a` changes later",
+              "It zeroes the memory",
+              "It checks for overflow automatically"
+            ],
+            "es": [
+              "Es más rápido en tiempo de ejecución",
+              "Sigue siendo correcto si después cambia el tipo de `a`",
+              "Pone la memoria en cero",
+              "Revisa el desbordamiento automáticamente"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "`sizeof *a` is computed from the pointer's own type, so changing `int *a` to `long *a` updates the size too. Both forms compile to the same code.",
+            "es": "`sizeof *a` se calcula a partir del tipo del propio puntero, así que cambiar `int *a` a `long *a` también actualiza el tamaño. Ambas formas generan el mismo código."
+          }
+        },
+        {
+          "question": {
+            "en": "What happens to the original block when `realloc(p, bigger)` returns `NULL`?",
+            "es": "¿Qué le pasa al bloque original cuando `realloc(p, mayor)` devuelve `NULL`?"
+          },
+          "options": {
+            "en": [
+              "It is freed automatically",
+              "Its contents are cleared",
+              "It stays allocated and unchanged; `p` is still valid",
+              "It becomes a dangling pointer"
+            ],
+            "es": [
+              "Se libera automáticamente",
+              "Su contenido se borra",
+              "Sigue reservado y sin cambios; `p` sigue siendo válido",
+              "Se convierte en un puntero colgante"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A failed `realloc` leaves the old block alone. That is why the result goes into a temporary: assigning it straight to `p` would lose the only pointer to a block that still has to be freed.",
+            "es": "Un `realloc` fallido deja intacto el bloque viejo. Por eso el resultado va a una variable temporal: asignarlo directo a `p` perdería el único puntero a un bloque que todavía hay que liberar."
+          }
+        },
+        {
+          "question": {
+            "en": "A growable array doubles its capacity when full. Roughly how many element copies do 1024 pushes cause in total, starting from capacity 1?",
+            "es": "Un arreglo creciente duplica su capacidad cuando se llena. ¿Aproximadamente cuántas copias de elementos causan en total 1024 inserciones, empezando con capacidad 1?"
+          },
+          "options": {
+            "en": [
+              "About 1024 (fewer than 2 per push)",
+              "About 524,000",
+              "Exactly 10",
+              "About 1024 × 1024"
+            ],
+            "es": [
+              "Unas 1024 (menos de 2 por inserción)",
+              "Unas 524,000",
+              "Exactamente 10",
+              "Unas 1024 × 1024"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The reallocations copy 1 + 2 + 4 + ... + 512 = 1023 elements. Spread over 1024 pushes that is under one copy each: amortised O(1).",
+            "es": "Las reasignaciones copian 1 + 2 + 4 + ... + 512 = 1023 elementos. Repartido entre 1024 inserciones es menos de una copia por cada una: O(1) amortizado."
+          }
+        },
+        {
+          "question": {
+            "en": "Which line correctly allocates a `struct Msg { size_t len; char text[]; }` that can hold a string of `n` characters plus its terminator?",
+            "es": "¿Qué línea reserva correctamente una `struct Msg { size_t len; char text[]; }` que pueda guardar una cadena de `n` caracteres más su terminador?"
+          },
+          "options": {
+            "en": [
+              "`malloc(sizeof(struct Msg))`",
+              "`malloc(n + 1)`",
+              "`malloc(sizeof(struct Msg) * (n + 1))`",
+              "`malloc(sizeof(struct Msg) + n + 1)`"
+            ],
+            "es": [
+              "`malloc(sizeof(struct Msg))`",
+              "`malloc(n + 1)`",
+              "`malloc(sizeof(struct Msg) * (n + 1))`",
+              "`malloc(sizeof(struct Msg) + n + 1)`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A flexible array member adds no size of its own: allocate the header plus the bytes the array needs. Multiplying would allocate n + 1 whole headers.",
+            "es": "Un miembro de arreglo flexible no aporta tamaño propio: reserva el encabezado más los bytes que necesita el arreglo. Multiplicar reservaría n + 1 encabezados completos."
+          }
+        },
+        {
+          "question": {
+            "en": "`const char *strerror(int errnum)` returns a message. Who frees it?",
+            "es": "`const char *strerror(int errnum)` devuelve un mensaje. ¿Quién lo libera?"
+          },
+          "options": {
+            "en": [
+              "The caller, with `free`",
+              "Nobody: the caller only borrows it, and freeing it is an error",
+              "The caller, with `fclose`",
+              "It frees itself after the next `printf`"
+            ],
+            "es": [
+              "Quien llama, con `free`",
+              "Nadie: quien llama solo lo toma prestado, y liberarlo es un error",
+              "Quien llama, con `fclose`",
+              "Se libera solo después del siguiente `printf`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The C library documents that `strerror` returns a pointer to internal storage. Borrowed pointers must never be passed to `free`; the documentation, not the type, tells you.",
+            "es": "La biblioteca de C documenta que `strerror` devuelve un puntero a almacenamiento interno. Los punteros prestados nunca deben pasarse a `free`; te lo dice la documentación, no el tipo."
+          }
+        },
+        {
+          "question": {
+            "en": "In the `goto fail` cleanup pattern, why is it safe to call `free` on all three pointers even if only the first allocation happened?",
+            "es": "En el patrón de limpieza con `goto fail`, ¿por qué es seguro llamar a `free` con los tres punteros aunque solo se haya hecho la primera reserva?"
+          },
+          "options": {
+            "en": [
+              "Because `free` ignores pointers it does not recognise",
+              "Because the operating system frees memory at exit anyway",
+              "Because the pointers start as `NULL` and `free(NULL)` does nothing",
+              "Because `goto` resets the pointers"
+            ],
+            "es": [
+              "Porque `free` ignora los punteros que no reconoce",
+              "Porque el sistema operativo libera la memoria al salir de todos modos",
+              "Porque los punteros empiezan en `NULL` y `free(NULL)` no hace nada",
+              "Porque `goto` reinicia los punteros"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The pattern depends on initialising every resource pointer to `NULL`. Freeing a pointer that was never returned by `malloc` (for example an uninitialised one) is undefined behaviour.",
+            "es": "El patrón depende de inicializar cada puntero a recurso en `NULL`. Liberar un puntero que nunca devolvió `malloc` (por ejemplo, uno sin inicializar) es comportamiento indefinido."
+          }
+        },
+        {
+          "question": {
+            "en": "An AddressSanitizer report says `heap-use-after-free`. What does that mean?",
+            "es": "Un reporte de AddressSanitizer dice `heap-use-after-free`. ¿Qué significa?"
+          },
+          "options": {
+            "en": [
+              "The program read or wrote a heap block after it had been freed",
+              "The program ran out of heap memory",
+              "The program freed memory that was on the stack",
+              "The program forgot to free a block"
+            ],
+            "es": [
+              "El programa leyó o escribió un bloque del heap después de liberarlo",
+              "El programa se quedó sin memoria en el heap",
+              "El programa liberó memoria que estaba en la pila",
+              "El programa olvidó liberar un bloque"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "ASan quarantines freed blocks and poisons them, so any access is caught. The report shows three stacks: the bad access, where the block was freed and where it was allocated.",
+            "es": "ASan pone en cuarentena los bloques liberados y los marca como envenenados, así que atrapa cualquier acceso. El reporte muestra tres pilas: el acceso indebido, dónde se liberó el bloque y dónde se reservó."
+          }
+        },
+        {
+          "question": {
+            "en": "Valgrind reports \"definitely lost: 40 bytes in 1 blocks\". What is the most likely cause?",
+            "es": "Valgrind reporta \"definitely lost: 40 bytes in 1 blocks\". ¿Cuál es la causa más probable?"
+          },
+          "options": {
+            "en": [
+              "A buffer overflow of 40 bytes",
+              "Using 40 bytes of uninitialised memory",
+              "Freeing a 40-byte block twice",
+              "The last pointer to a 40-byte block was overwritten or went out of scope before `free`"
+            ],
+            "es": [
+              "Un desbordamiento de búfer de 40 bytes",
+              "Usar 40 bytes de memoria sin inicializar",
+              "Liberar dos veces un bloque de 40 bytes",
+              "El último puntero a un bloque de 40 bytes se sobrescribió o salió de alcance antes de `free`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "\"Definitely lost\" means no pointer to the block exists any more, so it can never be freed: a leak. Run with `--leak-check=full` to see where it was allocated.",
+            "es": "\"Definitely lost\" significa que ya no existe ningún puntero al bloque, así que nunca podrá liberarse: una fuga. Ejecuta con `--leak-check=full` para ver dónde se reservó."
+          }
+        }
+      ]
+    },
+    "c-data-structures": {
+      "minutes": 130,
+      "prerequisites": [
+        "c-dynamic-memory"
+      ],
+      "whyItMatters": {
+        "en": "Every higher-level language hides its data structures inside a runtime written in C: CPython's dict is a C hash table, the Linux kernel is full of hand-written linked lists and red-black trees, and Redis, SQLite and Git are built from the same pieces you write in this module. Building them yourself shows what \"O(1) average\" and \"O(log n)\" really cost, why a bad hash or sorted input can ruin performance, and how to manage memory for structures made of many small nodes. It is also the most common kind of C interview question.",
+        "es": "Todo lenguaje de alto nivel esconde sus estructuras de datos dentro de un entorno de ejecución escrito en C: el dict de CPython es una tabla hash en C, el kernel de Linux está lleno de listas enlazadas y árboles rojo-negro escritos a mano, y Redis, SQLite y Git están hechos de las mismas piezas que escribes en este módulo. Construirlas tú mismo muestra cuánto cuestan de verdad \"O(1) en promedio\" y \"O(log n)\", por qué un mal hash o una entrada ordenada pueden arruinar el rendimiento, y cómo manejar la memoria de estructuras hechas de muchos nodos pequeños. También es el tipo de pregunta de entrevista de C más común."
+      },
+      "objectives": {
+        "en": [
+          "Insert into, remove from and reverse singly linked lists using pointers to pointers, without special cases for the head.",
+          "Implement an array stack and a circular-buffer queue that report overflow and underflow instead of corrupting memory.",
+          "Build a chained hash table with a fixed-width hash, update-or-insert, deletion, a load-factor limit and rehashing.",
+          "Implement BST insertion, search, the three depth-first traversals, deletion of a node with two children and post-order freeing.",
+          "Write generic containers that store any element type with `void *`, `memcpy` and caller-supplied callbacks."
+        ],
+        "es": [
+          "Insertar, eliminar e invertir listas simplemente enlazadas usando punteros a punteros, sin casos especiales para la cabeza.",
+          "Implementar una pila sobre arreglo y una cola en búfer circular que informen desbordamiento y subdesbordamiento en vez de corromper la memoria.",
+          "Construir una tabla hash con encadenamiento, un hash de ancho fijo, insertar-o-actualizar, eliminación, un límite de factor de carga y rehash.",
+          "Implementar en un BST la inserción, la búsqueda, los tres recorridos en profundidad, la eliminación de un nodo con dos hijos y la liberación en postorden.",
+          "Escribir contenedores genéricos que guarden cualquier tipo de elemento con `void *`, `memcpy` y callbacks proporcionados por quien llama."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Dynamic memory, ownership and cleanup (module 5)",
+          "Structs and a basic linked list (module 4)"
+        ],
+        "es": [
+          "Memoria dinámica, propiedad y limpieza (módulo 5)",
+          "Structs y una lista enlazada básica (módulo 4)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A `Node **link` that walks from `&head` through each `&node->next` lets one piece of code change the head or any later link.",
+          "Stacks and ring-buffer queues need only an array and one or two integers; always check full and empty.",
+          "Hash tables need a good hash computed in fixed-width integers, collision handling and resizing at a load-factor limit.",
+          "A BST is only as fast as it is short: random input gives O(log n) height, sorted input gives O(n). In-order traversal yields sorted keys.",
+          "Generic C containers store bytes plus an element size and get type-specific behaviour from function pointers."
+        ],
+        "es": [
+          "Un `Node **link` que avanza desde `&head` por cada `&node->next` permite que un solo fragmento de código cambie la cabeza o cualquier enlace posterior.",
+          "Las pilas y las colas en búfer circular solo necesitan un arreglo y uno o dos enteros; revisa siempre si están llenas o vacías.",
+          "Las tablas hash necesitan un buen hash calculado con enteros de ancho fijo, manejo de colisiones y redimensionar al llegar a un límite de factor de carga.",
+          "Un BST solo es rápido si es bajo: una entrada aleatoria da altura O(log n), una entrada ordenada da O(n). El recorrido en orden da las claves ordenadas.",
+          "Los contenedores genéricos de C guardan bytes más un tamaño de elemento y obtienen el comportamiento específico del tipo mediante punteros a función."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Reading `node->next` after `free(node)`; save the next pointer before freeing.",
+          "Hashing with `unsigned long` or another type whose size differs between platforms, so slots and output change from machine to machine.",
+          "Freeing a tree parent before its children (losing them), or ignoring the new root returned by a recursive insert.",
+          "Keeping a pointer from `vec_at` or into a hash table across an operation that reallocates or deletes."
+        ],
+        "es": [
+          "Leer `node->next` después de `free(node)`; guarda el puntero siguiente antes de liberar.",
+          "Calcular el hash con `unsigned long` u otro tipo cuyo tamaño cambia entre plataformas, de modo que las casillas y la salida cambian de una máquina a otra.",
+          "Liberar el padre de un árbol antes que sus hijos (perdiéndolos), o ignorar la nueva raíz que devuelve una inserción recursiva.",
+          "Conservar un puntero de `vec_at` o hacia una tabla hash a través de una operación que reasigna memoria o elimina."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: add `int list_length(const Node *head)` and `int list_nth(const Node *head, int n, int *out)` to the list example, and test them on an empty list.",
+          "Write a doubly linked list with `push_front`, `push_back`, `remove(node)` and a reverse walk from the tail, and check with a sanitizer that removing the only node leaves both head and tail `NULL`.",
+          "Turn the circular queue into a growable one: when it is full, allocate a buffer twice as large and copy the items in order starting at `head`.",
+          "Extend the hash table to shrink when the load factor drops below 0.25, and add an iterator function `map_each(map, callback, ctx)`.",
+          "Challenge: implement an AVL tree (store heights, rotate left and right) and show that inserting 1..1000 in order gives a height of at most 15 instead of 1000."
+        ],
+        "es": [
+          "Calentamiento: agrega `int list_length(const Node *head)` e `int list_nth(const Node *head, int n, int *out)` al ejemplo de listas, y pruébalas con una lista vacía.",
+          "Escribe una lista doblemente enlazada con `push_front`, `push_back`, `remove(node)` y un recorrido inverso desde la cola, y revisa con un sanitizador que eliminar el único nodo deje la cabeza y la cola en `NULL`.",
+          "Convierte la cola circular en una creciente: cuando esté llena, reserva un búfer del doble de tamaño y copia los elementos en orden empezando en `head`.",
+          "Extiende la tabla hash para que se encoja cuando el factor de carga baje de 0.25, y agrega una función iteradora `map_each(map, callback, ctx)`.",
+          "Reto: implementa un árbol AVL (guarda alturas, rota a la izquierda y a la derecha) y muestra que insertar 1..1000 en orden da una altura de a lo más 15 en lugar de 1000."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In `remove_value(Node **link, int value)`, what does `link` point to on the first iteration and on later ones, and why does that remove the need for a special case when deleting the head?",
+          "A circular queue of capacity 4 has `head = 3` and `count = 2`. Which slots hold the items, and which slot will the next enqueue use?",
+          "Why must a hash table rehash every entry when it grows, instead of simply allocating more slots?",
+          "What is the in-order successor of a BST node with two children, and why is it safe to move its key into the node being deleted?"
+        ],
+        "es": [
+          "En `remove_value(Node **link, int value)`, ¿a qué apunta `link` en la primera iteración y en las siguientes, y por qué eso elimina la necesidad de un caso especial al borrar la cabeza?",
+          "Una cola circular de capacidad 4 tiene `head = 3` y `count = 2`. ¿Qué casillas tienen los elementos y qué casilla usará la siguiente inserción?",
+          "¿Por qué una tabla hash debe recalcular el hash de cada entrada cuando crece, en lugar de simplemente reservar más casillas?",
+          "¿Cuál es el sucesor en orden de un nodo de un BST con dos hijos, y por qué es seguro mover su clave al nodo que se está eliminando?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Linked Lists with Pointers to Pointers",
+            "es": "Listas enlazadas con punteros a punteros"
+          },
+          "definition": {
+            "en": "Linked-list code that walks a `Node **` from `&head` through each node's `&next`, so inserting or removing rewires `*link` the same way whether it is the head or a later link.",
+            "es": "Código de listas enlazadas que recorre un `Node **` desde `&head` por el `&next` de cada nodo, de modo que insertar o eliminar reconecta `*link` igual sea la cabeza o un enlace posterior."
+          }
+        },
+        {
+          "term": {
+            "en": "Stacks and Queues",
+            "es": "Pilas y colas"
+          },
+          "definition": {
+            "en": "A stack returns the most recently added item first (LIFO); a queue returns the oldest first (FIFO). In C they are often an array with a top index, or a circular buffer with a head index and a count that wrap with `%`.",
+            "es": "Una pila devuelve primero el elemento agregado más recientemente (LIFO); una cola devuelve primero el más antiguo (FIFO). En C suelen ser un arreglo con un índice de tope, o un búfer circular con un índice de cabeza y un contador que dan la vuelta con `%`."
+          }
+        },
+        {
+          "term": {
+            "en": "Hash Tables",
+            "es": "Tablas hash"
+          },
+          "definition": {
+            "en": "An array of slots indexed by `hash(key) % capacity`, with collisions handled by chaining (a list per slot) or probing. Keeping the load factor (items / slots) bounded by resizing and rehashing gives O(1) average operations.",
+            "es": "Un arreglo de casillas indexado por `hash(clave) % capacidad`, con las colisiones resueltas por encadenamiento (una lista por casilla) o por sondeo. Mantener acotado el factor de carga (elementos / casillas) redimensionando y recalculando el hash da operaciones O(1) en promedio."
+          }
+        },
+        {
+          "term": {
+            "en": "Binary Search Trees",
+            "es": "Árboles binarios de búsqueda"
+          },
+          "definition": {
+            "en": "A binary tree where left-subtree keys are smaller and right-subtree keys are larger than each node. Operations cost O(height); in-order traversal visits keys in sorted order; deleting a node with two children uses its in-order successor.",
+            "es": "Un árbol binario en el que las claves del subárbol izquierdo son menores y las del derecho mayores que cada nodo. Las operaciones cuestan O(altura); el recorrido en orden visita las claves ordenadas; eliminar un nodo con dos hijos usa su sucesor en orden."
+          }
+        },
+        {
+          "term": {
+            "en": "Generic Containers with void *",
+            "es": "Contenedores genéricos con void *"
+          },
+          "definition": {
+            "en": "Data structures that store elements as raw bytes with a known element size, copy them with `memcpy`, and receive type-specific operations (compare, print, free) as function pointers taking `void *`.",
+            "es": "Estructuras de datos que guardan los elementos como bytes crudos con un tamaño de elemento conocido, los copian con `memcpy` y reciben las operaciones específicas del tipo (comparar, imprimir, liberar) como punteros a función que reciben `void *`."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Open Data Structures (free textbook)",
+            "es": "Open Data Structures (libro gratuito, en inglés)"
+          },
+          "url": "https://opendatastructures.org/"
+        },
+        {
+          "label": {
+            "en": "Beej's Guide to C Programming",
+            "es": "Guía de Beej para programar en C (en inglés)"
+          },
+          "url": "https://beej.us/guide/bgc/"
+        },
+        {
+          "label": {
+            "en": "cppreference: memcpy",
+            "es": "cppreference: memcpy"
+          },
+          "url": "https://en.cppreference.com/w/c/string/byte/memcpy"
+        },
+        {
+          "label": {
+            "en": "Wikipedia: Hash table",
+            "es": "Wikipedia: Tabla hash"
+          },
+          "url": "https://en.wikipedia.org/wiki/Hash_table"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Why does `insert_sorted(Node **link, int value)` take a pointer to a pointer?",
+            "es": "¿Por qué `insert_sorted(Node **link, int value)` recibe un puntero a puntero?"
+          },
+          "options": {
+            "en": [
+              "To make the function faster",
+              "Because C cannot pass structs",
+              "So it can change whichever pointer must point to the new node, including the caller's `head`",
+              "So the list becomes doubly linked"
+            ],
+            "es": [
+              "Para que la función sea más rápida",
+              "Porque C no puede pasar structs",
+              "Para poder cambiar el puntero que deba apuntar al nodo nuevo, incluida la `head` de quien llama",
+              "Para que la lista sea doblemente enlazada"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Inserting at the front must change `head` itself. Passing `&head` (and then `&node->next`) lets one assignment `*link = n` handle every position.",
+            "es": "Insertar al frente debe cambiar la propia `head`. Pasar `&head` (y luego `&node->next`) permite que una sola asignación `*link = n` maneje cualquier posición."
+          }
+        },
+        {
+          "question": {
+            "en": "What is wrong with `for (Node *n = head; n; n = n->next) free(n);`?",
+            "es": "¿Qué está mal en `for (Node *n = head; n; n = n->next) free(n);`?"
+          },
+          "options": {
+            "en": [
+              "Nothing; it frees every node",
+              "It reads `n->next` after `n` has been freed",
+              "It frees the nodes in the wrong order",
+              "It only frees the head"
+            ],
+            "es": [
+              "Nada; libera todos los nodos",
+              "Lee `n->next` después de liberar `n`",
+              "Libera los nodos en el orden equivocado",
+              "Solo libera la cabeza"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The update expression `n = n->next` runs after the body has freed `n`: a use-after-free. Save `next` in a variable before calling `free`.",
+            "es": "La expresión de actualización `n = n->next` se ejecuta después de que el cuerpo liberó `n`: un uso después de liberar. Guarda `next` en una variable antes de llamar a `free`."
+          }
+        },
+        {
+          "question": {
+            "en": "In a circular queue with capacity 8, `head = 6` and `count = 3`. At which index is the next item enqueued?",
+            "es": "En una cola circular de capacidad 8, `head = 6` y `count = 3`. ¿En qué índice se inserta el siguiente elemento?"
+          },
+          "options": {
+            "en": [
+              "9",
+              "3",
+              "0",
+              "1"
+            ],
+            "es": [
+              "9",
+              "3",
+              "0",
+              "1"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The next free slot is `(head + count) % capacity = (6 + 3) % 8 = 1`. The items occupy slots 6, 7 and 0.",
+            "es": "La siguiente casilla libre es `(head + count) % capacidad = (6 + 3) % 8 = 1`. Los elementos ocupan las casillas 6, 7 y 0."
+          }
+        },
+        {
+          "question": {
+            "en": "Which structure checks whether `{[()]}` is balanced most naturally?",
+            "es": "¿Qué estructura revisa de forma más natural si `{[()]}` está balanceado?"
+          },
+          "options": {
+            "en": [
+              "A stack",
+              "A queue",
+              "A hash table",
+              "A binary search tree"
+            ],
+            "es": [
+              "Una pila",
+              "Una cola",
+              "Una tabla hash",
+              "Un árbol binario de búsqueda"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The most recently opened bracket must close first, which is exactly last-in, first-out.",
+            "es": "El paréntesis abierto más recientemente debe cerrarse primero, que es exactamente \"último en entrar, primero en salir\"."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the example hash with `uint32_t` instead of `unsigned long`?",
+            "es": "¿Por qué el ejemplo calcula el hash con `uint32_t` en vez de `unsigned long`?"
+          },
+          "options": {
+            "en": [
+              "`unsigned long` cannot hold a hash",
+              "`uint32_t` is faster on every CPU",
+              "`unsigned long` is 64 bits on Linux but 32 bits on Windows and WebAssembly, so the hashes and slots would differ",
+              "The `%` operator only works on `uint32_t`"
+            ],
+            "es": [
+              "`unsigned long` no puede guardar un hash",
+              "`uint32_t` es más rápido en cualquier CPU",
+              "`unsigned long` tiene 64 bits en Linux pero 32 en Windows y WebAssembly, así que los hashes y las casillas serían distintos",
+              "El operador `%` solo funciona con `uint32_t`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "With a fixed-width type the multiply-and-wrap arithmetic gives identical results everywhere, so the same keys land in the same slots on every platform.",
+            "es": "Con un tipo de ancho fijo, la aritmética de multiplicar y dar la vuelta da resultados idénticos en todas partes, así que las mismas claves caen en las mismas casillas en cualquier plataforma."
+          }
+        },
+        {
+          "question": {
+            "en": "A chained hash table has 8 slots and 6 entries. What is its load factor, and what happens with a 0.75 limit when a 7th distinct key is added?",
+            "es": "Una tabla hash con encadenamiento tiene 8 casillas y 6 entradas. ¿Cuál es su factor de carga, y qué pasa con un límite de 0.75 al agregar una 7.ª clave distinta?"
+          },
+          "options": {
+            "en": [
+              "0.75; the table grows and rehashes before inserting",
+              "6; nothing happens",
+              "0.75; the new key is rejected",
+              "1.33; the oldest key is evicted"
+            ],
+            "es": [
+              "0.75; la tabla crece y recalcula los hashes antes de insertar",
+              "6; no pasa nada",
+              "0.75; la clave nueva se rechaza",
+              "1.33; se expulsa la clave más antigua"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "6 / 8 = 0.75. A 7th entry would make it 0.875, above the limit, so the table doubles to 16 slots, moves every entry to `hash % 16`, then inserts.",
+            "es": "6 / 8 = 0.75. Una 7.ª entrada lo llevaría a 0.875, por encima del límite, así que la tabla se duplica a 16 casillas, mueve cada entrada a `hash % 16` y luego inserta."
+          }
+        },
+        {
+          "question": {
+            "en": "Keys 5, 3, 8, 1, 4 are inserted into an empty BST. What does a pre-order traversal print?",
+            "es": "Se insertan las claves 5, 3, 8, 1, 4 en un BST vacío. ¿Qué imprime un recorrido en preorden?"
+          },
+          "options": {
+            "en": [
+              "1 3 4 5 8",
+              "5 3 8 1 4",
+              "1 4 3 8 5",
+              "5 3 1 4 8"
+            ],
+            "es": [
+              "1 3 4 5 8",
+              "5 3 8 1 4",
+              "1 4 3 8 5",
+              "5 3 1 4 8"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "5 is the root, 3 and 8 its children, 1 and 4 under 3. Pre-order visits node, left subtree, right subtree: 5, 3, 1, 4, 8. In-order would print 1 3 4 5 8; post-order 1 4 3 8 5.",
+            "es": "5 es la raíz, 3 y 8 sus hijos, 1 y 4 debajo de 3. El preorden visita nodo, subárbol izquierdo, subárbol derecho: 5, 3, 1, 4, 8. En orden imprimiría 1 3 4 5 8; en postorden 1 4 3 8 5."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the generic vector use `unsigned char *data` rather than `void *data` for its storage?",
+            "es": "¿Por qué el vector genérico usa `unsigned char *data` en vez de `void *data` para su almacenamiento?"
+          },
+          "options": {
+            "en": [
+              "`void *` cannot be passed to `free`",
+              "Standard C does not allow arithmetic on `void *`, and `data + i * elem_size` needs byte arithmetic",
+              "`unsigned char` stores numbers more compactly",
+              "`memcpy` only accepts `unsigned char *`"
+            ],
+            "es": [
+              "`void *` no se puede pasar a `free`",
+              "C estándar no permite aritmética sobre `void *`, y `data + i * elem_size` necesita aritmética de bytes",
+              "`unsigned char` guarda los números de forma más compacta",
+              "`memcpy` solo acepta `unsigned char *`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Pointer arithmetic needs the size of the pointed-to type, and `void` has none (GCC allows it only as an extension). `unsigned char` is one byte by definition and may alias any object.",
+            "es": "La aritmética de punteros necesita el tamaño del tipo apuntado, y `void` no tiene (GCC la permite solo como extensión). `unsigned char` mide un byte por definición y puede acceder a cualquier objeto."
+          }
+        }
+      ]
+    },
+    "c-preprocessor-build": {
+      "minutes": 120,
+      "prerequisites": [
+        "c-data-structures"
+      ],
+      "whyItMatters": {
+        "en": "Single-file programs are where you learn C; real C lives in projects with hundreds of files, build systems and configuration switches. Reading the source of SQLite, Redis, curl or the Linux kernel means reading macros, include guards, `static` helpers and `#ifdef` blocks on every page. Knowing how translation units, linkage and the preprocessor fit together lets you split your own programs sensibly, decode confusing link errors, and avoid the undefined behaviour that makes C code work today and break with the next compiler upgrade.",
+        "es": "Los programas de un solo archivo son donde aprendes C; el C real vive en proyectos con cientos de archivos, sistemas de compilación y opciones de configuración. Leer el código de SQLite, Redis, curl o el kernel de Linux significa leer macros, guardas de inclusión, funciones auxiliares `static` y bloques `#ifdef` en cada página. Saber cómo encajan las unidades de traducción, el enlace y el preprocesador te permite dividir tus propios programas con sensatez, descifrar errores de enlace confusos y evitar el comportamiento indefinido que hace que el código C funcione hoy y se rompa con la siguiente actualización del compilador."
+      },
+      "objectives": {
+        "en": [
+          "Write function-like macros that are safe (parenthesised, single-statement) and recognise when a `static inline` function or `enum` constant is better.",
+          "Use `#if`, `#ifdef`, predefined macros, `#`, `##` and X-macros to configure builds and generate repetitive code.",
+          "Split a program into headers and source files with include guards and opaque types, and build it with a Makefile.",
+          "Explain storage duration and linkage, and use `static` and `extern` correctly at file and block scope.",
+          "Identify common undefined behaviour and write portable code with pre-checks, unsigned arithmetic where wrapping is intended, and fixed-width types."
+        ],
+        "es": [
+          "Escribir macros con parámetros seguras (con paréntesis, de una sola sentencia) y reconocer cuándo es mejor una función `static inline` o una constante de `enum`.",
+          "Usar `#if`, `#ifdef`, macros predefinidas, `#`, `##` y X-macros para configurar compilaciones y generar código repetitivo.",
+          "Dividir un programa en cabeceras y archivos fuente con guardas de inclusión y tipos opacos, y compilarlo con un Makefile.",
+          "Explicar la duración de almacenamiento y el enlace, y usar correctamente `static` y `extern` a nivel de archivo y de bloque.",
+          "Identificar el comportamiento indefinido común y escribir código portable con revisiones previas, aritmética sin signo cuando se quiere la vuelta, y tipos de ancho fijo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Functions, prototypes and structs (modules 1 and 4)",
+          "Data structures with ownership rules (modules 5 and 6)"
+        ],
+        "es": [
+          "Funciones, prototipos y structs (módulos 1 y 4)",
+          "Estructuras de datos con reglas de propiedad (módulos 5 y 6)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Macros substitute text: parenthesise parameters and the whole body, wrap statements in `do { } while (0)`, and prefer `static inline` and `enum` when you can.",
+          "The preprocessor can remove code (`#if`), stringize (`#`), paste tokens (`##`) and expand one list many ways (X-macros).",
+          "Headers declare, source files define. Guard every header, keep definitions out of headers, and hide struct fields with opaque types.",
+          "`static` at file scope means internal linkage; `static` inside a function means the variable lives for the whole program. `extern` declares without defining.",
+          "Undefined behaviour has no rules: check before overflowing, shifting or dividing, and use `<stdint.h>` types when sizes matter."
+        ],
+        "es": [
+          "Las macros sustituyen texto: pon entre paréntesis los parámetros y todo el cuerpo, envuelve las sentencias en `do { } while (0)` y prefiere `static inline` y `enum` cuando puedas.",
+          "El preprocesador puede quitar código (`#if`), convertir a cadena (`#`), pegar tokens (`##`) y expandir una lista de muchas formas (X-macros).",
+          "Las cabeceras declaran y los archivos fuente definen. Protege cada cabecera, deja las definiciones fuera de las cabeceras y oculta los campos de las structs con tipos opacos.",
+          "`static` a nivel de archivo significa enlace interno; `static` dentro de una función significa que la variable vive todo el programa. `extern` declara sin definir.",
+          "El comportamiento indefinido no tiene reglas: revisa antes de desbordar, desplazar o dividir, y usa los tipos de `<stdint.h>` cuando los tamaños importan."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Passing an argument with side effects (`i++`, a function call) to a macro that uses its parameter more than once.",
+          "Defining variables or non-inline functions in a header, which causes \"multiple definition\" link errors.",
+          "Forgetting `static` on helpers, so two files with a function of the same name fail to link.",
+          "Testing for signed overflow after it happens (`if (a + b < a)`), which the compiler may legally remove."
+        ],
+        "es": [
+          "Pasar un argumento con efectos secundarios (`i++`, una llamada a función) a una macro que usa su parámetro más de una vez.",
+          "Definir variables o funciones no inline en una cabecera, lo que causa errores de enlace de \"multiple definition\".",
+          "Olvidar `static` en las funciones auxiliares, de modo que dos archivos con una función del mismo nombre no enlazan.",
+          "Revisar el desbordamiento con signo después de que ocurre (`if (a + b < a)`), algo que el compilador puede eliminar legalmente."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: run `gcc -E` on a small file with a few macros and read the preprocessed output. Find where your `#include <stdio.h>` went and how each macro expanded.",
+          "Split the hash table from module 6 into `map.h`, `map.c` and `main.c` with an opaque `Map` type, an include guard and `static` helpers, and write a Makefile with `all`, `clean` and correct dependencies.",
+          "Use an X-macro list of HTTP status codes to generate an `enum`, a function that returns each code's reason phrase and a table of numeric values, so adding a status means editing one line.",
+          "Write `int safe_atoi(const char *s, int *out)` and `int checked_sub(int a, int b, int *out)` that never invoke undefined behaviour, and test them with `-fsanitize=undefined` on edge values such as `INT_MIN`.",
+          "Challenge: add a `DEBUG` build to one of your programs where an `ASSERT(expr)` macro prints the expression text, file, line and function on failure, and compiles to nothing when `NDEBUG` is defined."
+        ],
+        "es": [
+          "Calentamiento: ejecuta `gcc -E` sobre un archivo pequeño con unas cuantas macros y lee la salida preprocesada. Encuentra a dónde fue tu `#include <stdio.h>` y cómo se expandió cada macro.",
+          "Divide la tabla hash del módulo 6 en `map.h`, `map.c` y `main.c` con un tipo opaco `Map`, una guarda de inclusión y funciones auxiliares `static`, y escribe un Makefile con `all`, `clean` y dependencias correctas.",
+          "Usa una lista X-macro de códigos de estado HTTP para generar un `enum`, una función que devuelva la frase de cada código y una tabla de valores numéricos, de modo que agregar un estado signifique editar una línea.",
+          "Escribe `int safe_atoi(const char *s, int *out)` e `int checked_sub(int a, int b, int *out)` que nunca provoquen comportamiento indefinido, y pruébalas con `-fsanitize=undefined` en valores límite como `INT_MIN`.",
+          "Reto: agrega a uno de tus programas una versión `DEBUG` en la que una macro `ASSERT(expr)` imprima el texto de la expresión, el archivo, la línea y la función cuando falle, y que no genere nada cuando `NDEBUG` esté definido."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does `#define MAX(a, b) ((a) > (b) ? (a) : (b))` still misbehave with `MAX(x++, y)`, even though it is fully parenthesised?",
+          "What problem does an include guard solve, and what problem does it NOT solve?",
+          "What is the difference between `static int n;` written at file scope and `static int n;` written inside a function?",
+          "Why might `if (x + 1 < x) { /* overflow */ }` with a signed `int x` be removed by an optimising compiler, and how should the check be written?"
+        ],
+        "es": [
+          "¿Por qué `#define MAX(a, b) ((a) > (b) ? (a) : (b))` sigue fallando con `MAX(x++, y)`, aunque tenga todos los paréntesis?",
+          "¿Qué problema resuelve una guarda de inclusión y qué problema NO resuelve?",
+          "¿Cuál es la diferencia entre `static int n;` escrito a nivel de archivo y `static int n;` escrito dentro de una función?",
+          "¿Por qué un compilador con optimizaciones podría eliminar `if (x + 1 < x) { /* desbordamiento */ }` con un `int x` con signo, y cómo debería escribirse la revisión?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Macros and Their Pitfalls",
+            "es": "Las macros y sus trampas"
+          },
+          "definition": {
+            "en": "Function-like macros are expanded as text, so they need parentheses around each parameter and the whole body, `do { } while (0)` for statements, and care with arguments that have side effects; `static inline` functions avoid these problems.",
+            "es": "Las macros con parámetros se expanden como texto, así que necesitan paréntesis alrededor de cada parámetro y de todo el cuerpo, `do { } while (0)` para las sentencias, y cuidado con los argumentos con efectos secundarios; las funciones `static inline` evitan estos problemas."
+          }
+        },
+        {
+          "term": {
+            "en": "Conditional Compilation, # and ##",
+            "es": "Compilación condicional, # y ##"
+          },
+          "definition": {
+            "en": "`#if`, `#ifdef`, `#ifndef`, `#elif` and `#else` choose which lines are compiled; `#` turns a macro argument into a string literal and `##` joins two tokens into one; X-macros expand a single list in several ways.",
+            "es": "`#if`, `#ifdef`, `#ifndef`, `#elif` y `#else` eligen qué líneas se compilan; `#` convierte un argumento de macro en una cadena literal y `##` une dos tokens en uno; las X-macros expanden una sola lista de varias formas."
+          }
+        },
+        {
+          "term": {
+            "en": "Headers, Include Guards and make",
+            "es": "Cabeceras, guardas de inclusión y make"
+          },
+          "definition": {
+            "en": "Headers hold declarations shared between translation units, protected by `#ifndef NAME_H` include guards; source files hold the definitions; `make` rebuilds only the object files whose sources or headers changed.",
+            "es": "Las cabeceras guardan las declaraciones compartidas entre unidades de traducción, protegidas con guardas de inclusión `#ifndef NOMBRE_H`; los archivos fuente guardan las definiciones; `make` recompila solo los archivos objeto cuyas fuentes o cabeceras cambiaron."
+          }
+        },
+        {
+          "term": {
+            "en": "Storage Duration and Linkage",
+            "es": "Duración de almacenamiento y enlace"
+          },
+          "definition": {
+            "en": "Storage duration says how long an object lives (automatic, static, allocated); linkage says which translation units can use its name (external, internal with file-scope `static`, or none). `extern` declares an object defined elsewhere.",
+            "es": "La duración de almacenamiento indica cuánto vive un objeto (automática, estática, reservada); el enlace indica qué unidades de traducción pueden usar su nombre (externo, interno con `static` a nivel de archivo, o ninguno). `extern` declara un objeto definido en otro lugar."
+          }
+        },
+        {
+          "term": {
+            "en": "Undefined Behavior and Portable Code",
+            "es": "Comportamiento indefinido y código portable"
+          },
+          "definition": {
+            "en": "Operations the C standard gives no meaning to, such as signed overflow, out-of-range shifts, division by zero and out-of-bounds access. Portable code checks before such operations, uses unsigned types for intended wraparound and fixed-width `<stdint.h>` types for exact sizes.",
+            "es": "Operaciones a las que el estándar de C no da ningún significado, como el desbordamiento con signo, los desplazamientos fuera de rango, la división entre cero y el acceso fuera de límites. El código portable revisa antes de esas operaciones, usa tipos sin signo cuando quiere la vuelta y tipos de ancho fijo de `<stdint.h>` para tamaños exactos."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "The GNU C Preprocessor manual",
+            "es": "Manual del preprocesador de GNU C (en inglés)"
+          },
+          "url": "https://gcc.gnu.org/onlinedocs/cpp/"
+        },
+        {
+          "label": {
+            "en": "GNU make manual",
+            "es": "Manual de GNU make (en inglés)"
+          },
+          "url": "https://www.gnu.org/software/make/manual/make.html"
+        },
+        {
+          "label": {
+            "en": "cppreference: Storage-class specifiers",
+            "es": "cppreference: Especificadores de clase de almacenamiento"
+          },
+          "url": "https://en.cppreference.com/w/c/language/storage_duration"
+        },
+        {
+          "label": {
+            "en": "LLVM blog: What Every C Programmer Should Know About Undefined Behavior",
+            "es": "Blog de LLVM: Lo que todo programador de C debería saber sobre el comportamiento indefinido (en inglés)"
+          },
+          "url": "https://blog.llvm.org/2011/05/what-every-c-programmer-should-know.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "With `#define TRIPLE(x) x * 3`, what is `TRIPLE(1 + 1)`?",
+            "es": "Con `#define TRIPLE(x) x * 3`, ¿cuánto vale `TRIPLE(1 + 1)`?"
+          },
+          "options": {
+            "en": [
+              "6",
+              "4",
+              "9",
+              "It does not compile"
+            ],
+            "es": [
+              "6",
+              "4",
+              "9",
+              "No compila"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The text expands to `1 + 1 * 3`, which is 4. Writing `((x) * 3)` gives 6.",
+            "es": "El texto se expande a `1 + 1 * 3`, que es 4. Escribir `((x) * 3)` da 6."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are multi-statement macros wrapped in `do { ... } while (0)`?",
+            "es": "¿Por qué las macros de varias sentencias se envuelven en `do { ... } while (0)`?"
+          },
+          "options": {
+            "en": [
+              "To make the code run once more",
+              "To make the expansion a single statement that works after `if` and before `else`",
+              "To stop the compiler from inlining them",
+              "Because `#define` requires a loop"
+            ],
+            "es": [
+              "Para que el código se ejecute una vez más",
+              "Para que la expansión sea una sola sentencia que funcione después de `if` y antes de `else`",
+              "Para impedir que el compilador las haga inline",
+              "Porque `#define` requiere un ciclo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Without it, `if (c) MACRO(x); else ...` puts only the first statement under the `if` and leaves the `else` without a matching `if`. The loop body runs exactly once and the trailing `;` completes it.",
+            "es": "Sin él, `if (c) MACRO(x); else ...` deja solo la primera sentencia bajo el `if` y el `else` queda sin `if` correspondiente. El cuerpo del ciclo se ejecuta exactamente una vez y el `;` final lo completa."
+          }
+        },
+        {
+          "question": {
+            "en": "Given `#define NAME(x) #x` and `#define N 10`, what does `NAME(N)` produce?",
+            "es": "Dado `#define NAME(x) #x` y `#define N 10`, ¿qué produce `NAME(N)`?"
+          },
+          "options": {
+            "en": [
+              "`\"10\"`",
+              "`10`",
+              "`\"N\"`",
+              "`N10`"
+            ],
+            "es": [
+              "`\"10\"`",
+              "`10`",
+              "`\"N\"`",
+              "`N10`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`#` stringizes the argument as written, before it is macro-expanded. To get `\"10\"`, pass through a second macro: `#define STR(x) NAME(x)`.",
+            "es": "`#` convierte el argumento en cadena tal como está escrito, antes de expandirlo. Para obtener `\"10\"`, pasa por una segunda macro: `#define STR(x) NAME(x)`."
+          }
+        },
+        {
+          "question": {
+            "en": "A header `config.h` contains `int verbose = 0;` and is included by `a.c` and `b.c`. What happens when you link them?",
+            "es": "Una cabecera `config.h` contiene `int verbose = 0;` y la incluyen `a.c` y `b.c`. ¿Qué pasa al enlazarlos?"
+          },
+          "options": {
+            "en": [
+              "It links fine because of the include guard",
+              "Each file silently gets a separate `verbose`",
+              "The preprocessor rejects the header",
+              "The linker reports a multiple definition of `verbose`"
+            ],
+            "es": [
+              "Enlaza bien gracias a la guarda de inclusión",
+              "Cada archivo recibe en silencio su propia `verbose`",
+              "El preprocesador rechaza la cabecera",
+              "El enlazador reporta una definición múltiple de `verbose`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Include guards work within one translation unit only. Put `extern int verbose;` in the header and `int verbose = 0;` in exactly one `.c` file.",
+            "es": "Las guardas de inclusión solo funcionan dentro de una unidad de traducción. Pon `extern int verbose;` en la cabecera e `int verbose = 0;` en exactamente un `.c`."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `typedef struct Stack Stack;` in a header, with the struct's fields only in `stack.c`, achieve?",
+            "es": "¿Qué logra `typedef struct Stack Stack;` en una cabecera, con los campos de la struct solo en `stack.c`?"
+          },
+          "options": {
+            "en": [
+              "An opaque type: other files can use `Stack *` but cannot access or depend on the fields",
+              "A compile error, because the struct is incomplete",
+              "A faster struct",
+              "A copy of the struct in every file"
+            ],
+            "es": [
+              "Un tipo opaco: otros archivos pueden usar `Stack *` pero no acceder a los campos ni depender de ellos",
+              "Un error de compilación, porque la struct está incompleta",
+              "Una struct más rápida",
+              "Una copia de la struct en cada archivo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Pointers to incomplete types are allowed, so users hold `Stack *` and call the API. The implementation can change its fields without recompiling users. `FILE` is the classic example.",
+            "es": "Los punteros a tipos incompletos están permitidos, así que los usuarios tienen `Stack *` y llaman a la API. La implementación puede cambiar sus campos sin recompilar a los usuarios. `FILE` es el ejemplo clásico."
+          }
+        },
+        {
+          "question": {
+            "en": "What does this print? `int f(void) { static int n = 0; return ++n; }` called as `f(); f(); printf(\"%d\", f());`",
+            "es": "¿Qué imprime esto? `int f(void) { static int n = 0; return ++n; }` llamada como `f(); f(); printf(\"%d\", f());`"
+          },
+          "options": {
+            "en": [
+              "1",
+              "0",
+              "3",
+              "2"
+            ],
+            "es": [
+              "1",
+              "0",
+              "3",
+              "2"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A static local is initialised once and keeps its value between calls: 1, 2, then 3.",
+            "es": "Una local estática se inicializa una vez y conserva su valor entre llamadas: 1, 2 y luego 3."
+          }
+        },
+        {
+          "question": {
+            "en": "Which of these is defined behaviour in C?",
+            "es": "¿Cuál de estas tiene comportamiento definido en C?"
+          },
+          "options": {
+            "en": [
+              "`INT_MAX + 1` with `int`",
+              "`UINT_MAX + 1u` with `unsigned int`",
+              "`1 << 32` with a 32-bit `int`",
+              "`x = x++ + 1;`"
+            ],
+            "es": [
+              "`INT_MAX + 1` con `int`",
+              "`UINT_MAX + 1u` con `unsigned int`",
+              "`1 << 32` con un `int` de 32 bits",
+              "`x = x++ + 1;`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Unsigned arithmetic wraps modulo 2^N, so the result is 0. The others are undefined: signed overflow, a shift by the full width, and two unsequenced writes to `x`.",
+            "es": "La aritmética sin signo da la vuelta módulo 2^N, así que el resultado es 0. Las demás son indefinidas: desbordamiento con signo, un desplazamiento por el ancho completo y dos escrituras sin secuencia sobre `x`."
+          }
+        },
+        {
+          "question": {
+            "en": "Why print an `int64_t` with `\"%\" PRId64` instead of `\"%ld\"`?",
+            "es": "¿Por qué imprimir un `int64_t` con `\"%\" PRId64` en vez de `\"%ld\"`?"
+          },
+          "options": {
+            "en": [
+              "`PRId64` prints faster",
+              "`%ld` cannot print negative numbers",
+              "`int64_t` is `long` on some platforms and `long long` on others; `PRId64` expands to the right format for each",
+              "`PRId64` adds thousands separators"
+            ],
+            "es": [
+              "`PRId64` imprime más rápido",
+              "`%ld` no puede imprimir números negativos",
+              "`int64_t` es `long` en algunas plataformas y `long long` en otras; `PRId64` se expande al formato correcto en cada una",
+              "`PRId64` agrega separadores de miles"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "On 64-bit Linux `int64_t` is `long`, but on Windows and 32-bit targets it is `long long`. A mismatched format is undefined behaviour; `<inttypes.h>` picks the right one.",
+            "es": "En Linux de 64 bits `int64_t` es `long`, pero en Windows y en plataformas de 32 bits es `long long`. Un formato que no coincide es comportamiento indefinido; `<inttypes.h>` elige el correcto."
+          }
+        }
+      ]
+    },
+    "c-bits-and-io": {
+      "minutes": 130,
+      "prerequisites": [
+        "c-preprocessor-build"
+      ],
+      "whyItMatters": {
+        "en": "These are the features that make C code look like C: permission bits and protocol headers packed with masks, interpreters built on tagged unions, plugin systems and event loops built on function pointers, and every command-line tool parsing and printing text. They are also where subtle bugs hide, from precedence mistakes in bit tests to unchecked `sscanf` results and comparators that overflow. The module ends with a small project that puts everything from the course together, the kind of program you can extend into a real tool.",
+        "es": "Estas son las características que hacen que el código C se vea como C: bits de permisos y cabeceras de protocolos empaquetados con máscaras, intérpretes construidos sobre uniones etiquetadas, sistemas de plugins y ciclos de eventos construidos sobre punteros a función, y cada herramienta de línea de comandos analizando e imprimiendo texto. También es donde se esconden errores sutiles, desde fallas de precedencia al probar bits hasta resultados de `sscanf` sin revisar y comparadores que se desbordan. El módulo termina con un pequeño proyecto que une todo el curso, el tipo de programa que puedes ampliar hasta convertirlo en una herramienta real."
+      },
+      "objectives": {
+        "en": [
+          "Set, clear, toggle and test bits with masks, and pack and unpack several fields in one unsigned integer.",
+          "Represent values of several types with tagged unions, and use bit fields knowing their layout is implementation-defined.",
+          "Declare and use function pointers for dispatch tables, callbacks with a context pointer and state machines.",
+          "Sort and search arrays of any type with `qsort` and `bsearch` using correct, total-order comparators.",
+          "Format output with printf flags, width and precision, build strings with `snprintf`, and parse input safely with `sscanf` and `strtoll`."
+        ],
+        "es": [
+          "Activar, desactivar, invertir y probar bits con máscaras, y empaquetar y desempaquetar varios campos en un entero sin signo.",
+          "Representar valores de varios tipos con uniones etiquetadas, y usar campos de bits sabiendo que su disposición depende de la implementación.",
+          "Declarar y usar punteros a función para tablas de despacho, callbacks con puntero de contexto y máquinas de estados.",
+          "Ordenar y buscar arreglos de cualquier tipo con `qsort` y `bsearch` usando comparadores correctos y de orden total.",
+          "Dar formato a la salida con las banderas, el ancho y la precisión de printf, construir cadenas con `snprintf` y analizar la entrada con seguridad usando `sscanf` y `strtoll`."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Structs, enums and qsort basics (module 4)",
+          "Macros, headers and undefined behaviour (module 7)"
+        ],
+        "es": [
+          "Structs, enums y lo básico de qsort (módulo 4)",
+          "Macros, cabeceras y comportamiento indefinido (módulo 7)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Use unsigned types for bit work: `x |= m` sets, `x &= ~m` clears, `x ^= m` toggles, `(x & m) != 0` tests. Parenthesise bit tests.",
+          "A union holds one member at a time; pair it with a tag and always read the member the tag names.",
+          "Function pointers turn behaviour into data: tables of handlers, callbacks with `void *ctx`, and states that return the next state.",
+          "Comparators must be consistent and should define a total order; never return `a - b` for values that can overflow.",
+          "Check every return value: `snprintf` reports truncation, `sscanf` reports how many fields it read, `strtoll` reports where it stopped and overflow."
+        ],
+        "es": [
+          "Usa tipos sin signo para trabajar con bits: `x |= m` activa, `x &= ~m` desactiva, `x ^= m` invierte, `(x & m) != 0` prueba. Pon entre paréntesis las pruebas de bits.",
+          "Una unión guarda un miembro a la vez; acompáñala de una etiqueta y lee siempre el miembro que indica la etiqueta.",
+          "Los punteros a función convierten el comportamiento en datos: tablas de manejadores, callbacks con `void *ctx` y estados que devuelven el siguiente estado.",
+          "Los comparadores deben ser consistentes y conviene que definan un orden total; nunca devuelvas `a - b` con valores que puedan desbordarse.",
+          "Revisa cada valor de retorno: `snprintf` informa truncamiento, `sscanf` informa cuántos campos leyó, `strtoll` informa dónde se detuvo y si hubo desbordamiento."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing `x & MASK == 0`, which tests `x & (MASK == 0)` because `==` binds tighter than `&`.",
+          "Shifting signed values or shifting by the full width of the type, both undefined behaviour.",
+          "Passing an array of `char *` to `qsort` with a comparator that calls `strcmp(a, b)` directly instead of dereferencing the pointers.",
+          "Using `atoi`, `scanf(\"%s\")` without a width, or `sscanf` without checking its return value."
+        ],
+        "es": [
+          "Escribir `x & MASK == 0`, que prueba `x & (MASK == 0)` porque `==` tiene más prioridad que `&`.",
+          "Desplazar valores con signo o desplazar por el ancho completo del tipo, ambos comportamiento indefinido.",
+          "Pasar a `qsort` un arreglo de `char *` con un comparador que llama directamente a `strcmp(a, b)` en vez de desreferenciar los punteros.",
+          "Usar `atoi`, `scanf(\"%s\")` sin ancho, o `sscanf` sin revisar su valor de retorno."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write `unsigned set_bit(unsigned x, int n)`, `clear_bit`, `toggle_bit` and `int test_bit(unsigned x, int n)`, and print the binary form of a value after each call.",
+          "Write a function that turns Unix permission bits (for example `0754`) into the string `rwxr-xr--`, and the reverse function that parses such a string back into an octal number.",
+          "Write a tiny calculator for expressions like `12 * 3` that looks the operator up with `bsearch` in a sorted table of `{ symbol, function }` and reports division by zero and unknown operators.",
+          "Write `int parse_csv_line(const char *line, char fields[][32], int max)` using `strtoll`/`strtod` and `snprintf` for a line such as `\"ana,34,1.75\"`, rejecting fields that are too long or not numeric.",
+          "Project: extend the inventory program with `remove <name>`, `restock <name> <n>`, `filter <flag>` and `report` sorted by any column, keeping commands in the sorted dispatch table and adding a test script of commands with the expected output."
+        ],
+        "es": [
+          "Calentamiento: escribe `unsigned set_bit(unsigned x, int n)`, `clear_bit`, `toggle_bit` e `int test_bit(unsigned x, int n)`, e imprime la forma binaria de un valor después de cada llamada.",
+          "Escribe una función que convierta los bits de permisos de Unix (por ejemplo `0754`) en la cadena `rwxr-xr--`, y la función inversa que convierta esa cadena de vuelta en un número octal.",
+          "Escribe una calculadora pequeña para expresiones como `12 * 3` que busque el operador con `bsearch` en una tabla ordenada de `{ símbolo, función }` y reporte la división entre cero y los operadores desconocidos.",
+          "Escribe `int parse_csv_line(const char *line, char fields[][32], int max)` usando `strtoll`/`strtod` y `snprintf` para una línea como `\"ana,34,1.75\"`, rechazando los campos demasiado largos o que no sean numéricos.",
+          "Proyecto: amplía el programa de inventario con `remove <nombre>`, `restock <nombre> <n>`, `filter <bandera>` y un `report` ordenado por cualquier columna, manteniendo los comandos en la tabla de despacho ordenada y agregando un guion de prueba con comandos y la salida esperada."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Given `unsigned f = 0x5;`, what are `f | 0x2`, `f & ~0x4u`, `f ^ 0x7` and `(f >> 1) & 1`?",
+          "Why does a union need a separate tag, and what goes wrong if code reads `v.as.d` when the last member written was `v.as.i`?",
+          "Why does C code that takes a callback usually also take a `void *` context argument?",
+          "Why should a comparator passed to `qsort` define a total order when the output must be the same on different systems?"
+        ],
+        "es": [
+          "Dado `unsigned f = 0x5;`, ¿cuánto valen `f | 0x2`, `f & ~0x4u`, `f ^ 0x7` y `(f >> 1) & 1`?",
+          "¿Por qué una unión necesita una etiqueta aparte, y qué sale mal si el código lee `v.as.d` cuando el último miembro escrito fue `v.as.i`?",
+          "¿Por qué el código C que recibe un callback suele recibir también un argumento de contexto `void *`?",
+          "¿Por qué un comparador que se pasa a `qsort` debería definir un orden total cuando la salida tiene que ser la misma en sistemas distintos?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Bitwise Operators and Masks",
+            "es": "Operadores a nivel de bits y máscaras"
+          },
+          "definition": {
+            "en": "Operators that act on individual bits: `&` (and), `|` (or), `^` (xor), `~` (not), `<<` and `>>` (shifts). A mask selects bits, so flags can be set, cleared, toggled and tested, and several fields can be packed into one unsigned integer.",
+            "es": "Operadores que actúan sobre bits individuales: `&` (y), `|` (o), `^` (o exclusivo), `~` (negación), `<<` y `>>` (desplazamientos). Una máscara selecciona bits, de modo que las banderas se pueden activar, desactivar, invertir y probar, y varios campos se pueden empaquetar en un entero sin signo."
+          }
+        },
+        {
+          "term": {
+            "en": "Unions and Bit Fields",
+            "es": "Uniones y campos de bits"
+          },
+          "definition": {
+            "en": "A union stores one of its members at a time in shared memory; a tag field records which one is valid (a tagged union). Bit fields give names to groups of bits in a struct, with an implementation-defined layout.",
+            "es": "Una unión guarda uno de sus miembros a la vez en memoria compartida; un campo de etiqueta registra cuál es válido (una unión etiquetada). Los campos de bits dan nombre a grupos de bits dentro de una struct, con una disposición que depende de la implementación."
+          }
+        },
+        {
+          "term": {
+            "en": "Function Pointers and Callbacks",
+            "es": "Punteros a función y callbacks"
+          },
+          "definition": {
+            "en": "A pointer holding a function's address, declared like `int (*fn)(int, int)` and called like `fn(a, b)`. Used for dispatch tables, callbacks (often with a `void *` context) and state machines.",
+            "es": "Un puntero que guarda la dirección de una función, declarado como `int (*fn)(int, int)` y llamado como `fn(a, b)`. Se usa para tablas de despacho, callbacks (a menudo con un contexto `void *`) y máquinas de estados."
+          }
+        },
+        {
+          "term": {
+            "en": "qsort and bsearch",
+            "es": "qsort y bsearch"
+          },
+          "definition": {
+            "en": "The standard library's generic sort and binary search over arrays of any element type, driven by a comparator returning negative, zero or positive. `qsort` is not stable; `bsearch` needs an array sorted by the same order and passes the key first.",
+            "es": "El ordenamiento y la búsqueda binaria genéricos de la biblioteca estándar sobre arreglos de cualquier tipo, guiados por un comparador que devuelve negativo, cero o positivo. `qsort` no es estable; `bsearch` necesita un arreglo ordenado con el mismo criterio y pasa la clave primero."
+          }
+        },
+        {
+          "term": {
+            "en": "Formatted I/O and Parsing",
+            "es": "E/S con formato y análisis de texto"
+          },
+          "definition": {
+            "en": "Producing and reading text with format strings: printf flags, width and precision; `snprintf` for bounded strings with truncation detection; `sscanf` with checked return values and `%n`; `strtol`/`strtoll` for validated number parsing with `errno`.",
+            "es": "Producir y leer texto con cadenas de formato: banderas, ancho y precisión de printf; `snprintf` para cadenas acotadas con detección de truncamiento; `sscanf` revisando el valor de retorno y con `%n`; `strtol`/`strtoll` para convertir números con validación y `errno`."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "cppreference: printf, fprintf, snprintf",
+            "es": "cppreference: printf, fprintf, snprintf"
+          },
+          "url": "https://en.cppreference.com/w/c/io/fprintf"
+        },
+        {
+          "label": {
+            "en": "cppreference: strtol, strtoll",
+            "es": "cppreference: strtol, strtoll"
+          },
+          "url": "https://en.cppreference.com/w/c/string/byte/strtol"
+        },
+        {
+          "label": {
+            "en": "cppreference: Union declaration",
+            "es": "cppreference: Declaración de uniones"
+          },
+          "url": "https://en.cppreference.com/w/c/language/union"
+        },
+        {
+          "label": {
+            "en": "cppreference: bsearch",
+            "es": "cppreference: bsearch"
+          },
+          "url": "https://en.cppreference.com/w/c/algorithm/bsearch"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which expression clears bit 3 of `unsigned x` and leaves the other bits unchanged?",
+            "es": "¿Qué expresión apaga el bit 3 de `unsigned x` y deja los demás bits sin cambios?"
+          },
+          "options": {
+            "en": [
+              "`x | (1u << 3)`",
+              "`x ^ (1u << 3)`",
+              "`x & ~(1u << 3)`",
+              "`x & (1u << 3)`"
+            ],
+            "es": [
+              "`x | (1u << 3)`",
+              "`x ^ (1u << 3)`",
+              "`x & ~(1u << 3)`",
+              "`x & (1u << 3)`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`~(1u << 3)` has every bit set except bit 3, so `&` keeps everything else and forces bit 3 to 0. `|` sets it, `^` toggles it, and `&` with the plain mask keeps only bit 3.",
+            "es": "`~(1u << 3)` tiene todos los bits encendidos excepto el 3, así que `&` conserva lo demás y fuerza el bit 3 a 0. `|` lo enciende, `^` lo invierte y `&` con la máscara simple conserva solo el bit 3."
+          }
+        },
+        {
+          "question": {
+            "en": "What does `if (flags & MASK == 0)` actually test?",
+            "es": "¿Qué prueba realmente `if (flags & MASK == 0)`?"
+          },
+          "options": {
+            "en": [
+              "Whether no bit of MASK is set in flags",
+              "`flags & (MASK == 0)`, because `==` binds tighter than `&`",
+              "Whether flags equals MASK",
+              "It does not compile"
+            ],
+            "es": [
+              "Si ningún bit de MASK está encendido en flags",
+              "`flags & (MASK == 0)`, porque `==` tiene más prioridad que `&`",
+              "Si flags es igual a MASK",
+              "No compila"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "With a nonzero MASK, `MASK == 0` is 0 and the condition is always false. Write `(flags & MASK) == 0`; GCC's `-Wparentheses` (part of `-Wall`) warns about this.",
+            "es": "Con un MASK distinto de cero, `MASK == 0` vale 0 y la condición siempre es falsa. Escribe `(flags & MASK) == 0`; la opción `-Wparentheses` de GCC (incluida en `-Wall`) avisa de esto."
+          }
+        },
+        {
+          "question": {
+            "en": "What is `x & (x - 1)` for `x = 12` (binary 1100)?",
+            "es": "¿Cuánto vale `x & (x - 1)` para `x = 12` (1100 en binario)?"
+          },
+          "options": {
+            "en": [
+              "8 (1000): the lowest set bit is cleared",
+              "11 (1011)",
+              "4 (0100)",
+              "0"
+            ],
+            "es": [
+              "8 (1000): se apaga el bit encendido más bajo",
+              "11 (1011)",
+              "4 (0100)",
+              "0"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`x - 1` = 1011 flips the lowest set bit and everything below it, so the AND clears exactly that bit. A result of 0 means x had a single bit set: a power of two.",
+            "es": "`x - 1` = 1011 invierte el bit encendido más bajo y todo lo que está debajo, así que el AND apaga exactamente ese bit. Un resultado de 0 significa que x tenía un solo bit encendido: una potencia de dos."
+          }
+        },
+        {
+          "question": {
+            "en": "A `union { int i; double d; char s[16]; }` is as large as...",
+            "es": "Una `union { int i; double d; char s[16]; }` mide..."
+          },
+          "options": {
+            "en": [
+              "The sum of its members",
+              "Its first member",
+              "Exactly 8 bytes on every machine",
+              "Its largest member (plus any padding for alignment)"
+            ],
+            "es": [
+              "La suma de sus miembros",
+              "Su primer miembro",
+              "Exactamente 8 bytes en cualquier máquina",
+              "Su miembro más grande (más el relleno necesario para la alineación)"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "All members start at the same address and overlap, so the union needs room only for the biggest one, rounded up to satisfy the strictest alignment.",
+            "es": "Todos los miembros empiezan en la misma dirección y se superponen, así que la unión solo necesita espacio para el más grande, redondeado para cumplir la alineación más estricta."
+          }
+        },
+        {
+          "question": {
+            "en": "How do you declare `op` as a pointer to a function that takes two `double`s and returns a `double`?",
+            "es": "¿Cómo declaras `op` como un puntero a una función que recibe dos `double` y devuelve un `double`?"
+          },
+          "options": {
+            "en": [
+              "`double *op(double, double);`",
+              "`double (*op)(double, double);`",
+              "`double op*(double, double);`",
+              "`(double *)op(double, double);`"
+            ],
+            "es": [
+              "`double *op(double, double);`",
+              "`double (*op)(double, double);`",
+              "`double op*(double, double);`",
+              "`(double *)op(double, double);`"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The parentheses around `*op` make `op` the pointer. Without them, `double *op(double, double);` declares a function returning `double *`. A typedef keeps this readable.",
+            "es": "Los paréntesis alrededor de `*op` hacen que `op` sea el puntero. Sin ellos, `double *op(double, double);` declara una función que devuelve `double *`. Un typedef lo mantiene legible."
+          }
+        },
+        {
+          "question": {
+            "en": "An array is `const char *names[] = {...}`. What does the `qsort` comparator receive?",
+            "es": "Un arreglo es `const char *names[] = {...}`. ¿Qué recibe el comparador de `qsort`?"
+          },
+          "options": {
+            "en": [
+              "Pointers to the elements, i.e. pointers to `const char *`, so it must dereference them before calling `strcmp`",
+              "The strings themselves as `const char *`",
+              "The indexes of the two elements",
+              "Copies of the characters"
+            ],
+            "es": [
+              "Punteros a los elementos, es decir, punteros a `const char *`, así que debe desreferenciarlos antes de llamar a `strcmp`",
+              "Las cadenas mismas como `const char *`",
+              "Los índices de los dos elementos",
+              "Copias de los caracteres"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "`qsort` always passes the addresses of two elements. Here each element is a `const char *`, so the comparator gets `const char *const *` and calls `strcmp(*(const char *const *) a, *(const char *const *) b)`.",
+            "es": "`qsort` siempre pasa las direcciones de dos elementos. Aquí cada elemento es un `const char *`, así que el comparador recibe `const char *const *` y llama a `strcmp(*(const char *const *) a, *(const char *const *) b)`."
+          }
+        },
+        {
+          "question": {
+            "en": "`char buf[8]; int n = snprintf(buf, sizeof buf, \"%s\", \"overflowing\");` What are `n` and `buf`?",
+            "es": "`char buf[8]; int n = snprintf(buf, sizeof buf, \"%s\", \"overflowing\");` ¿Cuánto valen `n` y `buf`?"
+          },
+          "options": {
+            "en": [
+              "`n` is 7 and `buf` is `\"overflo\"`",
+              "`n` is 8 and `buf` is `\"overflow\"`",
+              "`n` is 11 and `buf` is `\"overflo\"`",
+              "It is undefined behaviour"
+            ],
+            "es": [
+              "`n` vale 7 y `buf` es `\"overflo\"`",
+              "`n` vale 8 y `buf` es `\"overflow\"`",
+              "`n` vale 11 y `buf` es `\"overflo\"`",
+              "Es comportamiento indefinido"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "`snprintf` writes at most 7 characters plus `'\\0'` and returns the length the full text needed (11). `n >= sizeof buf` tells you the output was truncated.",
+            "es": "`snprintf` escribe a lo más 7 caracteres más el `'\\0'` y devuelve la longitud que necesitaba el texto completo (11). `n >= sizeof buf` te indica que la salida se truncó."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is `strtol` (or `strtoll`) preferred over `atoi` for user input?",
+            "es": "¿Por qué se prefiere `strtol` (o `strtoll`) sobre `atoi` para la entrada del usuario?"
+          },
+          "options": {
+            "en": [
+              "It is faster",
+              "It accepts more number formats like `\"1e3\"`",
+              "`atoi` only works on positive numbers",
+              "It reports where parsing stopped and signals overflow through `errno`, so junk, empty input and out-of-range values can be rejected"
+            ],
+            "es": [
+              "Es más rápido",
+              "Acepta más formatos de número, como `\"1e3\"`",
+              "`atoi` solo funciona con números positivos",
+              "Informa dónde se detuvo y señala el desbordamiento con `errno`, así que se pueden rechazar la basura, la entrada vacía y los valores fuera de rango"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "`atoi(\"12abc\")` returns 12 and `atoi(\"\")` returns 0 with no way to tell, and an out-of-range value is undefined behaviour. The `end` pointer and `ERANGE` make every case detectable.",
+            "es": "`atoi(\"12abc\")` devuelve 12 y `atoi(\"\")` devuelve 0 sin forma de saberlo, y un valor fuera de rango es comportamiento indefinido. El puntero `end` y `ERANGE` permiten detectar cada caso."
           }
         }
       ]

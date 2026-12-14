@@ -196,6 +196,10 @@
   "c-arrays-strings",
   "c-pointers",
   "c-structs-files",
+  "c-dynamic-memory",
+  "c-data-structures",
+  "c-preprocessor-build",
+  "c-bits-and-io",
   "cpp-basics",
   "cpp-classes",
   "cpp-memory",
@@ -693,7 +697,11 @@
   "da-reshaping-joining": "data-analysis",
   "da-time-series": "data-analysis",
   "da-statistics-for-analysts": "data-analysis",
-  "da-visualization-reporting": "data-analysis"
+  "da-visualization-reporting": "data-analysis",
+  "c-dynamic-memory": "c",
+  "c-data-structures": "c",
+  "c-preprocessor-build": "c",
+  "c-bits-and-io": "c"
  },
  "modules": [
   {
@@ -3052,6 +3060,74 @@
    "es": {
     "title": "Structs y programas reales",
     "description": "Todo junto: structs y typedef para modelar registros, arreglos de structs ordenados con qsort y buscados con bsearch, una lista enlazada construida con nodos reservados con malloc, enums con switch para estados y comandos, y un programa completo que interpreta texto con sscanf, lo valida y escribe un reporte a través de un FILE *."
+   }
+  },
+  {
+   "id": "c-dynamic-memory",
+   "title": "Dynamic Memory in Depth",
+   "description": "Heap memory the way professional C code handles it: allocation idioms and overflow checks, flexible array members, growable arrays with realloc and amortised doubling, clear ownership rules with create/destroy pairs, single-exit cleanup with goto and failure injection, and a debug allocator that reports overflows, double frees and leaks the way AddressSanitizer and Valgrind do.",
+   "difficulty": "advanced",
+   "topics": [
+    "Allocation Patterns",
+    "realloc and Growable Arrays",
+    "Ownership and Lifetimes",
+    "Error Handling and Cleanup",
+    "Debug Allocators and Sanitizer Reports"
+   ],
+   "es": {
+    "title": "Memoria dinámica a fondo",
+    "description": "La memoria del heap como la maneja el código C profesional: modismos de reserva y comprobaciones de desbordamiento, miembros de arreglo flexible, arreglos crecientes con realloc y duplicación amortizada, reglas claras de propiedad con pares crear/destruir, limpieza con una sola salida usando goto e inyección de fallas, y un asignador de depuración que reporta desbordamientos, liberaciones dobles y fugas como lo hacen AddressSanitizer y Valgrind."
+   }
+  },
+  {
+   "id": "c-data-structures",
+   "title": "Data Structures in C",
+   "description": "The classic data structures built by hand, the way C libraries and kernels build them: linked-list surgery with pointers to pointers, array stacks and circular-buffer queues, hash tables with chaining, load factors and rehashing, binary search trees with insertion, deletion and traversals, and generic containers that store any type through void pointers and callbacks.",
+   "difficulty": "advanced",
+   "topics": [
+    "Linked Lists with Pointers to Pointers",
+    "Stacks and Queues",
+    "Hash Tables",
+    "Binary Search Trees",
+    "Generic Containers with void *"
+   ],
+   "es": {
+    "title": "Estructuras de datos en C",
+    "description": "Las estructuras de datos clásicas construidas a mano, como las construyen las bibliotecas y los kernels de C: cirugía de listas enlazadas con punteros a punteros, pilas sobre arreglos y colas en búferes circulares, tablas hash con encadenamiento, factor de carga y rehash, árboles binarios de búsqueda con inserción, eliminación y recorridos, y contenedores genéricos que guardan cualquier tipo mediante punteros void y callbacks."
+   }
+  },
+  {
+   "id": "c-preprocessor-build",
+   "title": "The Preprocessor and Multi-File Programs",
+   "description": "How real C projects are put together: function-like macros and their classic bugs, conditional compilation, stringizing, token pasting and X-macros, header files with include guards and opaque types, a Makefile for separate compilation, storage duration and linkage with static and extern, and the undefined behaviour that portable code must avoid, with checked arithmetic and fixed-width integer types.",
+   "difficulty": "advanced",
+   "topics": [
+    "Macros and Their Pitfalls",
+    "Conditional Compilation, # and ##",
+    "Headers, Include Guards and make",
+    "Storage Duration and Linkage",
+    "Undefined Behavior and Portable Code"
+   ],
+   "es": {
+    "title": "El preprocesador y los programas de varios archivos",
+    "description": "Cómo se arman los proyectos reales de C: macros con parámetros y sus errores clásicos, compilación condicional, conversión a cadena, pegado de tokens y X-macros, archivos de cabecera con guardas de inclusión y tipos opacos, un Makefile para la compilación por separado, duración de almacenamiento y enlace con static y extern, y el comportamiento indefinido que el código portable debe evitar, con aritmética comprobada y tipos enteros de ancho fijo."
+   }
+  },
+  {
+   "id": "c-bits-and-io",
+   "title": "Bits, Function Pointers and Formatted I/O",
+   "description": "The tools that make C programs compact and flexible, ending in a project: bitwise operators, masks and packed fields, tagged unions and bit fields, function pointers for dispatch tables, callbacks and state machines, qsort and bsearch with multi-key comparators, and formatted text with printf, snprintf, sscanf and strtoll, all combined in a command-driven inventory program.",
+   "difficulty": "advanced",
+   "topics": [
+    "Bitwise Operators and Masks",
+    "Unions and Bit Fields",
+    "Function Pointers and Callbacks",
+    "qsort and bsearch",
+    "Formatted I/O and Parsing"
+   ],
+   "es": {
+    "title": "Bits, punteros a función y E/S con formato",
+    "description": "Las herramientas que hacen a los programas de C compactos y flexibles, terminando en un proyecto: operadores a nivel de bits, máscaras y campos empaquetados, uniones etiquetadas y campos de bits, punteros a función para tablas de despacho, callbacks y máquinas de estados, qsort y bsearch con comparadores de varias claves, y texto con formato con printf, snprintf, sscanf y strtoll, todo combinado en un programa de inventario manejado por comandos."
    }
   },
   {

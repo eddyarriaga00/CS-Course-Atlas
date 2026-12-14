@@ -5781,9 +5781,9 @@
      "channel": "Portfolio Courses"
     },
     "Functions and Prototypes": {
-     "id": "2YfM-HxQd_8",
+     "id": "jxW7iwCtBZk",
      "type": "video",
-     "title": "Compiling C programs with Multiple Files",
+     "title": "What is a function prototype in C",
      "channel": "Jacob Sorber"
     }
    }
@@ -5905,6 +5905,166 @@
      "type": "video",
      "title": "File Access Basics | C Programming Tutorial",
      "channel": "Portfolio Courses"
+    }
+   }
+  },
+  "c-dynamic-memory": {
+   "series": {
+    "id": "PL9IEJIKnBJjHGWPN_S9NS_Ky1-tC8ZrUI",
+    "type": "playlist",
+    "title": "Debugging C Programs",
+    "channel": "Jacob Sorber"
+   },
+   "topics": {
+    "Allocation Patterns": {
+     "id": "Fq9chEBQMFE",
+     "type": "video",
+     "title": "What if I try to malloc WAY too much memory?",
+     "channel": "Jacob Sorber"
+    },
+    "realloc and Growable Arrays": {
+     "id": "skqCnhhA0ZY",
+     "type": "video",
+     "title": "How To Safely Handle realloc() Failure | C Programming Example",
+     "channel": "Portfolio Courses"
+    },
+    "Ownership and Lifetimes": {
+     "id": "lQCLAKfcYI4",
+     "type": "video",
+     "title": "Memory Leaks And How To Prevent Them | C Programming Tutorial",
+     "channel": "Portfolio Courses"
+    },
+    "Error Handling and Cleanup": {
+     "id": "AKJhThyTmQw",
+     "type": "video",
+     "title": "why is it illegal to use \"goto\"?",
+     "channel": "Low Level"
+    },
+    "Debug Allocators and Sanitizer Reports": {
+     "id": "tEbV21aPSKw",
+     "type": "video",
+     "title": "find memory errors quickly. (-fsanitize, addresssanitizer)",
+     "channel": "Jacob Sorber"
+    }
+   }
+  },
+  "c-data-structures": {
+   "series": {
+    "id": "PL2_aWCzGMAwI3W_JlcBbtYTwiQSsOTa6P",
+    "type": "playlist",
+    "title": "Data structures",
+    "channel": "mycodeschool"
+   },
+   "topics": {
+    "Linked Lists with Pointers to Pointers": {
+     "id": "k6ESk9zafHM",
+     "type": "video",
+     "title": "Making Peace with Double Pointers",
+     "channel": "Jacob Sorber"
+    },
+    "Stacks and Queues": {
+     "id": "oyX30WVuEos",
+     "type": "video",
+     "title": "Implementing a Circular Queue in C",
+     "channel": "Jacob Sorber"
+    },
+    "Hash Tables": {
+     "id": "2Ti5yvumFTU",
+     "type": "video",
+     "title": "Understanding and implementing a Hash Table (in C)",
+     "channel": "Jacob Sorber"
+    },
+    "Binary Search Trees": {
+     "id": "hfwwaNNJ-0A",
+     "type": "video",
+     "title": "Understand and Implement a Binary Search Tree in C",
+     "channel": "Jacob Sorber"
+    },
+    "Generic Containers with void *": {
+     "id": "Vd-4eGnBAK8",
+     "type": "video",
+     "title": "The What, How, and Why of Void Pointers in C and C++?",
+     "channel": "Jacob Sorber"
+    }
+   }
+  },
+  "c-preprocessor-build": {
+   "series": {
+    "id": "PL9IEJIKnBJjGsttQusXPNuEknLQ6leUfS",
+    "type": "playlist",
+    "title": "Programming Videos",
+    "channel": "Jacob Sorber"
+   },
+   "topics": {
+    "Macros and Their Pitfalls": {
+     "id": "w3iXBUbq4NY",
+     "type": "video",
+     "title": "How to Write Function-Like Preprocessor Macros (C example)",
+     "channel": "Jacob Sorber"
+    },
+    "Conditional Compilation, # and ##": {
+     "id": "rTNDAMyRpUs",
+     "type": "video",
+     "title": "#ifdef #ifndef Conditional Compilation Directives | C Programming Tutorial",
+     "channel": "Portfolio Courses"
+    },
+    "Headers, Include Guards and make": {
+     "id": "2YfM-HxQd_8",
+     "type": "video",
+     "title": "Compiling C programs with Multiple Files",
+     "channel": "Jacob Sorber"
+    },
+    "Storage Duration and Linkage": {
+     "id": "3E-r4GfvWOI",
+     "type": "video",
+     "title": "The Static Keyword in C",
+     "channel": "Jacob Sorber"
+    },
+    "Undefined Behavior and Portable Code": {
+     "id": "yG1OZ69H_-o",
+     "type": "video",
+     "title": "CppCon 2016: Chandler Carruth “Garbage In, Garbage Out: Arguing about Undefined Behavior...\"",
+     "channel": "CppCon"
+    }
+   }
+  },
+  "c-bits-and-io": {
+   "series": {
+    "id": "PL2_aWCzGMAwLZp6LMUKI3cc7pgGsasm2_",
+    "type": "playlist",
+    "title": "Pointers in C/C++",
+    "channel": "mycodeschool"
+   },
+   "topics": {
+    "Bitwise Operators and Masks": {
+     "id": "Ew2QnDeTCCE",
+     "type": "video",
+     "title": "What are Bit Masks, and how do I use them? (examples in C)",
+     "channel": "Jacob Sorber"
+    },
+    "Unions and Bit Fields": {
+     "id": "b9_0bqrm2G8",
+     "type": "video",
+     "title": "When do I use a union in C or C++, instead of a struct?",
+     "channel": "Jacob Sorber"
+    },
+    "Function Pointers and Callbacks": {
+     "id": "axngwDJ79GY",
+     "type": "video",
+     "title": "Understanding and Using Function Pointers in C",
+     "channel": "Jacob Sorber"
+    },
+    "qsort and bsearch": {
+     "id": "X-mSc_xZXOE",
+     "type": "video",
+     "title": "Sorting in C: Why the double pointers when sorting pointers? (qsort)",
+     "channel": "Jacob Sorber"
+    },
+    "Formatted I/O and Parsing": {
+     "id": "-7cSmcdMryo",
+     "type": "video",
+     "title": "How to parse a string in C (sscanf)",
+     "channel": "CodeVault"
     }
    }
   },

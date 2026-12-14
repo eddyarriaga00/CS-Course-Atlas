@@ -20639,6 +20639,46 @@
     "en": "Case 1 has no `break`, so after printing `one` it continues into case 2. Values with no matching case go to `default`.",
     "es": "El caso 1 no tiene `break`, así que después de imprimir `one` continúa en el caso 2. Los valores sin caso que coincida van a `default`."
    }
+  },
+  {
+   "id": "char-arithmetic",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Characters are small integers",
+    "es": "Los caracteres son enteros pequeños"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nint main(void) {\n    char c = 'A';\n    printf(\"%d\\n\", c);\n    printf(\"%c\\n\", c + 2);\n    printf(\"%c\\n\", 'a' + ('Z' - 'A'));\n    printf(\"%d\\n\", '7' - '0');\n    int digit = 4;\n    printf(\"%c%c\\n\", '0' + digit, c + 25);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "65\nC\nz\n7\n4Z\n",
+   "hint": {
+    "en": "'A' is 65 and letters are consecutive. `%d` prints the number, `%c` the character. `'7' - '0'` is the digit's value; `'0' + digit` goes the other way.",
+    "es": "'A' vale 65 y las letras son consecutivas. `%d` imprime el número y `%c` el carácter. `'7' - '0'` es el valor del dígito; `'0' + digit` hace lo contrario."
+   }
+  },
+  {
+   "id": "short-circuit",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Short-circuit evaluation",
+    "es": "Evaluación en cortocircuito"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nint calls = 0;\nint check(int v) { calls++; return v; }\n\nint main(void) {\n    if (check(0) && check(1)) printf(\"both\\n\");\n    printf(\"calls %d\\n\", calls);\n    if (check(1) || check(0)) printf(\"either\\n\");\n    printf(\"calls %d\\n\", calls);\n    int x = 0;\n    int ok = x != 0 && 10 / x > 1;\n    printf(\"ok %d\\n\", ok);\n    printf(\"%d %d\\n\", -7 / 2, -7 % 2);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "calls 1\neither\ncalls 2\nok 0\n-3 -1\n",
+   "hint": {
+    "en": "`&&` stops at the first false operand and `||` at the first true one, so `check` is not always called twice. Division truncates toward zero.",
+    "es": "`&&` se detiene en el primer operando falso y `||` en el primero verdadero, así que `check` no siempre se llama dos veces. La división trunca hacia cero."
+   }
   }
  ],
  "c-arrays-strings": [
@@ -20720,6 +20760,46 @@
    "hint": {
     "en": "The function changes the caller's array. The second call starts at `data + 2`, so its index 0 is `data[2]` and its index 1 is `data[3]`.",
     "es": "La función cambia el arreglo de quien llama. La segunda llamada empieza en `data + 2`, así que su índice 0 es `data[2]` y su índice 1 es `data[3]`."
+   }
+  },
+  {
+   "id": "strcmp-sign",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "The sign of strcmp",
+    "es": "El signo de strcmp"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <string.h>\n\nint sign(int x) { return (x > 0) - (x < 0); }\n\nint main(void) {\n    printf(\"%d\\n\", sign(strcmp(\"apple\", \"apricot\")));\n    printf(\"%d\\n\", sign(strcmp(\"Zebra\", \"apple\")));\n    printf(\"%d\\n\", sign(strcmp(\"car\", \"carpet\")));\n    printf(\"%d\\n\", sign(strcmp(\"same\", \"same\")));\n    printf(\"%d\\n\", sign(strncmp(\"carpet\", \"card\", 3)));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "-1\n-1\n-1\n0\n0\n",
+   "hint": {
+    "en": "`strcmp` compares character codes until they differ; upper-case letters have smaller codes than lower-case ones. A prefix is smaller than the longer string. `strncmp` compares at most n characters.",
+    "es": "`strcmp` compara códigos de caracteres hasta que difieren; las mayúsculas tienen códigos menores que las minúsculas. Un prefijo es menor que la cadena más larga. `strncmp` compara a lo más n caracteres."
+   }
+  },
+  {
+   "id": "string-walk",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Walking and cutting a string",
+    "es": "Recorrer y cortar una cadena"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <ctype.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"Hello, C World 17\";\n    int upper = 0, digits = 0, spaces = 0;\n    for (size_t i = 0; s[i] != '\\0'; i++) {\n        if (isupper((unsigned char) s[i])) upper++;\n        if (isdigit((unsigned char) s[i])) digits++;\n        if (s[i] == ' ') spaces++;\n        s[i] = (char) toupper((unsigned char) s[i]);\n    }\n    printf(\"%d %d %d\\n\", upper, digits, spaces);\n    printf(\"%s\\n\", s);\n    s[5] = '\\0';\n    printf(\"%s %zu\\n\", s, strlen(s));\n    printf(\"%s\\n\", s + 7);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "3 2 3\nHELLO, C WORLD 17\nHELLO 5\nC WORLD 17\n",
+   "hint": {
+    "en": "Count before converting to upper case. Writing `'\\0'` at index 5 ends the string there for `printf` and `strlen`, but the characters after it are still in the array.",
+    "es": "Cuenta antes de convertir a mayúsculas. Escribir `'\\0'` en el índice 5 termina la cadena ahí para `printf` y `strlen`, pero los caracteres siguientes siguen en el arreglo."
    }
   }
  ],
@@ -20803,6 +20883,46 @@
     "en": "`*p++` reads and then moves the pointer. `(*p)++` changes the value. `*++p` moves first and then reads.",
     "es": "`*p++` lee y luego mueve el puntero. `(*p)++` cambia el valor. `*++p` primero mueve y luego lee."
    }
+  },
+  {
+   "id": "pointer-to-pointer",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "A pointer to a pointer",
+    "es": "Un puntero a puntero"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nvoid reset(int **pp, int *target) {\n    **pp = 0;\n    *pp = target;\n}\n\nint main(void) {\n    int a = 5, b = 9;\n    int *p = &a;\n    int **pp = &p;\n    **pp += 1;\n    printf(\"%d %d\\n\", a, *p);\n    reset(pp, &b);\n    printf(\"%d %d %d\\n\", a, b, *p);\n    *p *= 2;\n    printf(\"%d %d\\n\", b, **pp);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "6 6\n0 9 9\n18 18\n",
+   "hint": {
+    "en": "`**pp` is `a` while `p` points to `a`. `reset` zeroes the value `p` currently points to, then makes `p` point to `b`.",
+    "es": "`**pp` es `a` mientras `p` apunta a `a`. `reset` pone en cero el valor al que apunta `p` en ese momento y luego hace que `p` apunte a `b`."
+   }
+  },
+  {
+   "id": "pointer-difference",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Subtracting pointers",
+    "es": "Restar punteros"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    const char *s = \"key=value;id=42\";\n    const char *eq = strchr(s, '=');\n    const char *semi = strchr(s, ';');\n    printf(\"%td %td\\n\", eq - s, semi - eq);\n    printf(\"%.*s\\n\", (int) (semi - eq - 1), eq + 1);\n    int a[6] = {10, 20, 30, 40, 50, 60};\n    int *first = &a[1], *last = &a[5];\n    printf(\"%td\\n\", last - first);\n    printf(\"%d\\n\", *(first + (last - first) / 2));\n    printf(\"%d\\n\", strchr(s, '#') == NULL);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "3 6\nvalue\n4\n40\n1\n",
+   "hint": {
+    "en": "Subtracting two pointers into the same array gives the distance in elements. `%.*s` prints exactly the given number of characters. `strchr` returns `NULL` when the character is missing.",
+    "es": "Restar dos punteros a un mismo arreglo da la distancia en elementos. `%.*s` imprime exactamente la cantidad de caracteres indicada. `strchr` devuelve `NULL` cuando el carácter no está."
+   }
   }
  ],
  "c-structs-files": [
@@ -20884,6 +21004,534 @@
    "hint": {
     "en": "Numbering starts at 0, an explicit value resets it, and each later name is the previous value plus 1. `LARGE` has no case of its own, so it goes to `default`.",
     "es": "La numeración empieza en 0, un valor explícito la reinicia y cada nombre posterior es el valor anterior más 1. `LARGE` no tiene caso propio, así que va a `default`."
+   }
+  },
+  {
+   "id": "struct-by-pointer",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Structs by value and by pointer",
+    "es": "Structs por valor y por puntero"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\ntypedef struct { int x, y; } Point;\n\nvoid move_copy(Point p) { p.x += 10; }\nvoid move_ptr(Point *p) { p->x += 10; (*p).y += 1; }\nPoint mirrored(Point p) { Point m = {p.y, p.x}; return m; }\n\nint main(void) {\n    Point a = {1, 2};\n    move_copy(a);\n    printf(\"%d %d\\n\", a.x, a.y);\n    move_ptr(&a);\n    printf(\"%d %d\\n\", a.x, a.y);\n    Point b = mirrored(a);\n    Point *pb = &b;\n    pb->x *= 2;\n    printf(\"%d %d\\n\", b.x, b.y);\n    Point c = b;\n    c.y = 0;\n    printf(\"%d %d\\n\", b.y, c.y);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "1 2\n11 3\n6 11\n11 0\n",
+   "hint": {
+    "en": "`move_copy` changes only its copy. `move_ptr` changes the caller's struct (`p->x` and `(*p).y` mean the same thing). Assigning a struct copies all of its fields.",
+    "es": "`move_copy` solo cambia su copia. `move_ptr` cambia la struct de quien llama (`p->x` y `(*p).y` significan lo mismo). Asignar una struct copia todos sus campos."
+   }
+  },
+  {
+   "id": "nested-structs",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Arrays of structs inside a struct",
+    "es": "Arreglos de structs dentro de una struct"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\ntypedef struct { char name[8]; int grade; } Student;\ntypedef struct { char title[8]; Student students[3]; int count; } Course;\n\ndouble average(const Course *c) {\n    int sum = 0;\n    for (int i = 0; i < c->count; i++) sum += c->students[i].grade;\n    return c->count ? (double) sum / c->count : 0.0;\n}\n\nint main(void) {\n    Course c = {\"C17\", {{\"ana\", 90}, {\"ben\", 75}}, 2};\n    printf(\"%s %d %.1f\\n\", c.title, c.count, average(&c));\n    c.students[c.count++] = (Student){\"cai\", 84};\n    printf(\"%d %.1f\\n\", c.count, average(&c));\n    Student *best = &c.students[0];\n    for (int i = 1; i < c.count; i++)\n        if (c.students[i].grade > best->grade) best = &c.students[i];\n    printf(\"%s %c\\n\", best->name, c.students[1].name[0]);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "C17 2 82.5\n3 83.0\nana b\n",
+   "hint": {
+    "en": "The average divides the sum by `count`, which grows from 2 to 3 when the compound literal is added. `best` ends up pointing at the student with the highest grade.",
+    "es": "El promedio divide la suma entre `count`, que crece de 2 a 3 al agregar la literal compuesta. `best` termina apuntando al estudiante con la calificación más alta."
+   }
+  }
+ ],
+ "c-dynamic-memory": [
+  {
+   "id": "realloc-growth",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Watching capacity double",
+    "es": "Ver cómo se duplica la capacidad"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *a = NULL;\n    size_t len = 0, cap = 0;\n    for (int i = 1; i <= 9; i++) {\n        if (len == cap) {\n            size_t new_cap = cap == 0 ? 2 : cap * 2;\n            int *tmp = realloc(a, new_cap * sizeof *tmp);\n            if (tmp == NULL) { free(a); return 1; }\n            a = tmp;\n            cap = new_cap;\n            printf(\"grow to %zu at i=%d\\n\", cap, i);\n        }\n        a[len++] = i * 10;\n    }\n    printf(\"len %zu cap %zu last %d\\n\", len, cap, a[len - 1]);\n    free(a);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "grow to 2 at i=1\ngrow to 4 at i=3\ngrow to 8 at i=5\ngrow to 16 at i=9\nlen 9 cap 16 last 90\n",
+   "hint": {
+    "en": "Growth happens only when `len == cap`, before storing element `i`. Capacity goes 0 → 2 → 4 → 8 → 16. Which `i` finds the array full each time?",
+    "es": "Crece solo cuando `len == cap`, antes de guardar el elemento `i`. La capacidad va 0 → 2 → 4 → 8 → 16. ¿Qué `i` encuentra el arreglo lleno cada vez?"
+   }
+  },
+  {
+   "id": "calloc-counters",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "calloc counters and realloc",
+    "es": "Contadores con calloc y realloc"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *hits = calloc(5, sizeof *hits);\n    if (hits == NULL) return 1;\n    int rolls[] = {3, 1, 3, 4, 3, 1};\n    for (int i = 0; i < 6; i++) hits[rolls[i]]++;\n    for (int i = 0; i < 5; i++) printf(\"%d:%d\\n\", i, hits[i]);\n    int *more = realloc(hits, 7 * sizeof *more);\n    if (more == NULL) { free(hits); return 1; }\n    more[5] = more[6] = 0;\n    more[6] += more[3];\n    printf(\"6:%d\\n\", more[6]);\n    free(more);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0:0\n1:2\n2:0\n3:3\n4:1\n6:3\n",
+   "hint": {
+    "en": "`calloc` starts all five counters at 0. Count how many times each roll appears. After `realloc`, slots 5 and 6 are new and set to 0 explicitly before `more[6] += more[3]`.",
+    "es": "`calloc` inicia los cinco contadores en 0. Cuenta cuántas veces aparece cada tirada. Después de `realloc`, las casillas 5 y 6 son nuevas y se ponen en 0 explícitamente antes de `more[6] += more[3]`."
+   }
+  },
+  {
+   "id": "ownership-count",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Counting live blocks",
+    "es": "Contar bloques vivos"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nstatic int live = 0;\n\nchar *dup_str(const char *s) {\n    char *c = malloc(strlen(s) + 1);\n    if (c) { strcpy(c, s); live++; }\n    return c;\n}\n\nvoid release(char *s) {\n    if (s) live--;\n    free(s);\n}\n\nint main(void) {\n    char *box[2] = {NULL, NULL};\n    const char *names[] = {\"ann\", \"bo\", \"cy\"};\n    for (int i = 0; i < 3; i++) {\n        char *s = dup_str(names[i]);\n        if (s == NULL) return 1;\n        if (i < 2) box[i] = s;\n        else release(s);\n        printf(\"after %s: live %d\\n\", names[i], live);\n    }\n    release(box[0]);\n    box[0] = NULL;\n    release(box[0]);\n    printf(\"live %d\\n\", live);\n    release(box[1]);\n    printf(\"live %d\\n\", live);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "after ann: live 1\nafter bo: live 2\nafter cy: live 2\nlive 1\nlive 0\n",
+   "hint": {
+    "en": "\"cy\" is copied and immediately released. `release(NULL)` changes nothing, because `box[0]` was set to `NULL` after the first release.",
+    "es": "\"cy\" se copia y se libera de inmediato. `release(NULL)` no cambia nada, porque `box[0]` se puso en `NULL` después de la primera liberación."
+   }
+  },
+  {
+   "id": "goto-cleanup",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "One cleanup label",
+    "es": "Una sola etiqueta de limpieza"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nstatic int call = 0, fail_at = 0;\n\nvoid *try_alloc(size_t n) {\n    call++;\n    return call == fail_at ? NULL : malloc(n);\n}\n\nint setup(void) {\n    char *a = NULL, *b = NULL, *c = NULL;\n    int ok = 0;\n    a = try_alloc(10);\n    if (a == NULL) goto out;\n    b = try_alloc(20);\n    if (b == NULL) goto out;\n    c = try_alloc(30);\n    if (c == NULL) goto out;\n    ok = 1;\nout:\n    printf(\"a=%s b=%s c=%s\\n\", a ? \"yes\" : \"no\", b ? \"yes\" : \"no\", c ? \"yes\" : \"no\");\n    free(c);\n    free(b);\n    free(a);\n    return ok;\n}\n\nint main(void) {\n    int plan[] = {2, 0};\n    for (int i = 0; i < 2; i++) {\n        fail_at = plan[i];\n        call = 0;\n        printf(\"fail_at %d -> %s\\n\", fail_at, setup() ? \"ok\" : \"error\");\n    }\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "a=yes b=no c=no\nfail_at 2 -> error\na=yes b=yes c=yes\nfail_at 0 -> ok\n",
+   "hint": {
+    "en": "`setup()` runs (and prints its line) before the `printf` in `main` that calls it. With `fail_at = 2`, the second allocation fails, so only `a` exists. `fail_at = 0` never matches a call number.",
+    "es": "`setup()` se ejecuta (e imprime su línea) antes del `printf` de `main` que la llama. Con `fail_at = 2` falla la segunda reserva, así que solo existe `a`. `fail_at = 0` nunca coincide con un número de llamada."
+   }
+  },
+  {
+   "id": "realloc-keeps-data",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "What realloc keeps",
+    "es": "Lo que realloc conserva"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\nvoid show(const char *label, const int *a, size_t n) {\n    printf(\"%s:\", label);\n    for (size_t i = 0; i < n; i++) printf(\" %d\", a[i]);\n    printf(\"\\n\");\n}\n\nint main(void) {\n    int *a = malloc(3 * sizeof *a);\n    if (a == NULL) return 1;\n    for (int i = 0; i < 3; i++) a[i] = (i + 1) * 7;\n    show(\"start\", a, 3);\n    int *tmp = realloc(a, 5 * sizeof *tmp);\n    if (tmp == NULL) { free(a); return 1; }\n    a = tmp;\n    a[3] = a[0] + a[2];\n    a[4] = a[3] - a[1];\n    show(\"grown\", a, 5);\n    tmp = realloc(a, 2 * sizeof *tmp);\n    if (tmp == NULL) { free(a); return 1; }\n    a = tmp;\n    show(\"shrunk\", a, 2);\n    free(a);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "start: 7 14 21\ngrown: 7 14 21 28 14\nshrunk: 7 14\n",
+   "hint": {
+    "en": "`realloc` keeps the existing elements when it grows the block, and keeps only the first ones when it shrinks it. Compute `a[3]` before `a[4]` uses it.",
+    "es": "`realloc` conserva los elementos existentes cuando crece el bloque, y solo los primeros cuando lo encoge. Calcula `a[3]` antes de que `a[4]` lo use."
+   }
+  },
+  {
+   "id": "flexible-array",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "A flexible array member",
+    "es": "Un miembro de arreglo flexible"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct {\n    int count;\n    int values[];\n} Bag;\n\nBag *bag_new(int count) {\n    Bag *b = malloc(sizeof *b + (size_t) count * sizeof b->values[0]);\n    if (b == NULL) return NULL;\n    b->count = count;\n    for (int i = 0; i < count; i++) b->values[i] = count - i;\n    return b;\n}\n\nint main(void) {\n    Bag *b = bag_new(4);\n    if (b == NULL) return 1;\n    int sum = 0;\n    for (int i = 0; i < b->count; i++) sum += b->values[i] * i;\n    printf(\"count %d first %d last %d\\n\", b->count, b->values[0], b->values[b->count - 1]);\n    printf(\"weighted sum %d\\n\", sum);\n    free(b);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "count 4 first 4 last 1\nweighted sum 10\n",
+   "hint": {
+    "en": "`values[i] = count - i` gives 4, 3, 2, 1. The weighted sum multiplies each value by its index: 4·0 + 3·1 + 2·2 + 1·3.",
+    "es": "`values[i] = count - i` da 4, 3, 2, 1. La suma ponderada multiplica cada valor por su índice: 4·0 + 3·1 + 2·2 + 1·3."
+   }
+  }
+ ],
+ "c-data-structures": [
+  {
+   "id": "queue-wrap",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "A queue that wraps around",
+    "es": "Una cola que da la vuelta"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n#define CAP 3\nint items[CAP], head = 0, count = 0;\n\nint enqueue(int x) {\n    if (count == CAP) return 0;\n    items[(head + count) % CAP] = x;\n    count++;\n    return 1;\n}\n\nint dequeue(void) {\n    int x = items[head];\n    head = (head + 1) % CAP;\n    count--;\n    return x;\n}\n\nint main(void) {\n    for (int i = 1; i <= 4; i++) printf(\"enqueue %d: %d\\n\", i, enqueue(i));\n    printf(\"dequeue %d\\n\", dequeue());\n    enqueue(5);\n    printf(\"head %d, slots %d %d %d\\n\", head, items[0], items[1], items[2]);\n    while (count > 0) printf(\"out %d\\n\", dequeue());\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "enqueue 1: 1\nenqueue 2: 1\nenqueue 3: 1\nenqueue 4: 0\ndequeue 1\nhead 1, slots 5 2 3\nout 2\nout 3\nout 5\n",
+   "hint": {
+    "en": "Capacity is 3, so the 4th enqueue fails (prints 0). After one dequeue, `head` is 1 and 5 goes to slot (1 + 2) % 3 = 0. Items come out oldest first.",
+    "es": "La capacidad es 3, así que la 4.ª inserción falla (imprime 0). Tras una extracción, `head` vale 1 y el 5 va a la casilla (1 + 2) % 3 = 0. Los elementos salen del más antiguo al más nuevo."
+   }
+  },
+  {
+   "id": "stack-rpn",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Evaluating postfix with a stack",
+    "es": "Evaluar notación posfija con una pila"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <ctype.h>\n\nint stack[16], top = 0;\nvoid push(int x) { stack[top++] = x; }\nint pop(void) { return stack[--top]; }\n\nint eval(const char *rpn) {\n    top = 0;\n    for (const char *p = rpn; *p; p++) {\n        if (isdigit((unsigned char) *p)) push(*p - '0');\n        else if (*p != ' ') {\n            int b = pop(), a = pop();\n            push(*p == '+' ? a + b : *p == '-' ? a - b : a * b);\n        }\n    }\n    return pop();\n}\n\nint main(void) {\n    printf(\"%d\\n\", eval(\"3 4 + 2 *\"));\n    printf(\"%d\\n\", eval(\"3 4 2 * +\"));\n    printf(\"%d\\n\", eval(\"9 5 - 2 -\"));\n    printf(\"%d\\n\", eval(\"9 5 2 - -\"));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "14\n11\n2\n6\n",
+   "hint": {
+    "en": "Digits are pushed; an operator pops `b` first, then `a`, and pushes `a op b`. Order matters for `-`: \"9 5 2 - -\" is 9 - (5 - 2).",
+    "es": "Los dígitos se insertan; un operador extrae primero `b`, luego `a`, e inserta `a op b`. El orden importa con `-`: \"9 5 2 - -\" es 9 - (5 - 2)."
+   }
+  },
+  {
+   "id": "bst-traversals",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Pre-order and post-order",
+    "es": "Preorden y postorden"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct T { int k; struct T *l, *r; } T;\n\nT *ins(T *t, int k) {\n    if (!t) {\n        t = malloc(sizeof *t);\n        if (!t) exit(1);\n        t->k = k;\n        t->l = t->r = NULL;\n    } else if (k < t->k) t->l = ins(t->l, k);\n    else t->r = ins(t->r, k);\n    return t;\n}\n\nvoid pre(const T *t) { if (t) { printf(\" %d\", t->k); pre(t->l); pre(t->r); } }\nvoid post(const T *t) { if (t) { post(t->l); post(t->r); printf(\" %d\", t->k); } }\nint height(const T *t) { if (!t) return 0; int a = height(t->l), b = height(t->r); return 1 + (a > b ? a : b); }\nvoid drop(T *t) { if (t) { drop(t->l); drop(t->r); free(t); } }\n\nint main(void) {\n    int keys[] = {8, 3, 10, 1, 6, 14, 4};\n    T *root = NULL;\n    for (int i = 0; i < 7; i++) root = ins(root, keys[i]);\n    printf(\"pre:\"); pre(root); printf(\"\\n\");\n    printf(\"post:\"); post(root); printf(\"\\n\");\n    printf(\"height %d\\n\", height(root));\n    drop(root);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "pre: 8 3 1 6 4 10 14\npost: 1 4 6 3 14 10 8\nheight 4\n",
+   "hint": {
+    "en": "Draw the tree: 8 at the root, 3 left (with 1 and 6, and 4 under 6), 10 right (with 14). Pre-order prints a node before its subtrees; post-order after.",
+    "es": "Dibuja el árbol: 8 en la raíz, 3 a la izquierda (con 1 y 6, y 4 debajo de 6), 10 a la derecha (con 14). El preorden imprime un nodo antes que sus subárboles; el postorden, después."
+   }
+  },
+  {
+   "id": "hash-slots",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Collisions in a weak hash",
+    "es": "Colisiones con un hash débil"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nunsigned slot_of(const char *s) {\n    unsigned sum = 0;\n    for (; *s; s++) sum += (unsigned char) *s;\n    return sum % 5;\n}\n\nint main(void) {\n    const char *words[] = {\"ab\", \"ba\", \"c\", \"dd\", \"e\"};\n    const char *chains[5][5] = {{0}};\n    int len[5] = {0};\n    for (int i = 0; i < 5; i++) {\n        unsigned s = slot_of(words[i]);\n        for (int j = len[s]; j > 0; j--) chains[s][j] = chains[s][j - 1];\n        chains[s][0] = words[i];\n        len[s]++;\n    }\n    for (int s = 0; s < 5; s++) {\n        printf(\"slot %d:\", s);\n        for (int j = 0; j < len[s]; j++) printf(\" %s\", chains[s][j]);\n        printf(\"\\n\");\n    }\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "slot 0: dd ba ab\nslot 1: e\nslot 2:\nslot 3:\nslot 4: c\n",
+   "hint": {
+    "en": "Add the ASCII codes (a = 97, b = 98, c = 99, d = 100, e = 101) and take `% 5`. New words go to the FRONT of their chain.",
+    "es": "Suma los códigos ASCII (a = 97, b = 98, c = 99, d = 100, e = 101) y toma `% 5`. Las palabras nuevas van al FRENTE de su cadena."
+   }
+  },
+  {
+   "id": "list-surgery",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Remove all, then reverse",
+    "es": "Eliminar todos y luego invertir"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct N { int v; struct N *next; } N;\n\nN *push_front(N *head, int v) {\n    N *n = malloc(sizeof *n);\n    if (!n) exit(1);\n    n->v = v;\n    n->next = head;\n    return n;\n}\n\nvoid remove_all(N **link, int v) {\n    while (*link) {\n        if ((*link)->v == v) { N *d = *link; *link = d->next; free(d); }\n        else link = &(*link)->next;\n    }\n}\n\nN *reverse(N *h) {\n    N *prev = NULL;\n    while (h) { N *next = h->next; h->next = prev; prev = h; h = next; }\n    return prev;\n}\n\nvoid show(const N *h) { for (; h; h = h->next) printf(\"%d%s\", h->v, h->next ? \" \" : \"\\n\"); }\n\nint main(void) {\n    N *h = NULL;\n    int vals[] = {2, 5, 2, 7, 2, 9};\n    for (int i = 0; i < 6; i++) h = push_front(h, vals[i]);\n    show(h);\n    remove_all(&h, 2);\n    show(h);\n    h = reverse(h);\n    show(h);\n    while (h) { N *n = h->next; free(h); h = n; }\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "9 2 7 2 5 2\n9 7 5\n5 7 9\n",
+   "hint": {
+    "en": "`push_front` reverses the input order. `remove_all` advances `link` only when it keeps a node, so consecutive matches are all removed.",
+    "es": "`push_front` invierte el orden de entrada. `remove_all` solo avanza `link` cuando conserva un nodo, así que se eliminan todas las coincidencias, incluso seguidas."
+   }
+  },
+  {
+   "id": "void-generic",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Swapping bytes of any type",
+    "es": "Intercambiar bytes de cualquier tipo"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <string.h>\n\nvoid swap_any(void *a, void *b, size_t size) {\n    unsigned char tmp[32];\n    if (size > sizeof tmp) return;\n    memcpy(tmp, a, size);\n    memcpy(a, b, size);\n    memcpy(b, tmp, size);\n}\n\nvoid reverse_any(void *base, size_t n, size_t size) {\n    unsigned char *p = base;\n    for (size_t i = 0; i < n / 2; i++) swap_any(p + i * size, p + (n - 1 - i) * size, size);\n}\n\ntypedef struct { char tag; int score; } Rec;\n\nint main(void) {\n    int nums[] = {1, 2, 3, 4, 5};\n    reverse_any(nums, 5, sizeof nums[0]);\n    for (int i = 0; i < 5; i++) printf(\"%d%s\", nums[i], i < 4 ? \",\" : \"\\n\");\n    Rec r[] = {{'a', 10}, {'b', 20}, {'c', 30}, {'d', 40}};\n    reverse_any(r, 4, sizeof r[0]);\n    swap_any(&r[0], &r[1], sizeof r[0]);\n    for (int i = 0; i < 4; i++) printf(\"%c%d%s\", r[i].tag, r[i].score, i < 3 ? \" \" : \"\\n\");\n    double x = 1.5, y = -2.5;\n    swap_any(&x, &y, sizeof x);\n    printf(\"%.1f %.1f\\n\", x, y);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "5,4,3,2,1\nc30 d40 b20 a10\n-2.5 1.5\n",
+   "hint": {
+    "en": "`reverse_any` swaps element 0 with n-1, 1 with n-2, and so on. For the records, reverse first, then swap the first two.",
+    "es": "`reverse_any` intercambia el elemento 0 con n-1, el 1 con n-2, y así. Para los registros, primero se invierten y luego se intercambian los dos primeros."
+   }
+  }
+ ],
+ "c-preprocessor-build": [
+  {
+   "id": "macro-parens",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Macros without parentheses",
+    "es": "Macros sin paréntesis"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n#define SQ(x) x * x\n#define SQ_OK(x) ((x) * (x))\n#define HALF(x) x / 2\n#define ADD1(x) (x) + 1\n\nint main(void) {\n    printf(\"%d\\n\", SQ(3));\n    printf(\"%d\\n\", SQ(1 + 2));\n    printf(\"%d\\n\", SQ_OK(1 + 2));\n    printf(\"%d\\n\", HALF(10 + 4));\n    printf(\"%d\\n\", 2 * ADD1(5));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "9\n5\n9\n12\n11\n",
+   "hint": {
+    "en": "Expand each macro as text first, then evaluate: `SQ(1 + 2)` is `1 + 2 * 1 + 2`, `HALF(10 + 4)` is `10 + 4 / 2`, and `2 * ADD1(5)` is `2 * (5) + 1`.",
+    "es": "Primero expande cada macro como texto y luego evalúa: `SQ(1 + 2)` es `1 + 2 * 1 + 2`, `HALF(10 + 4)` es `10 + 4 / 2` y `2 * ADD1(5)` es `2 * (5) + 1`."
+   }
+  },
+  {
+   "id": "double-evaluation",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "How many times did it run?",
+    "es": "¿Cuántas veces se ejecutó?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n#define MIN(a, b) ((a) < (b) ? (a) : (b))\n\nstatic int n = 0;\nint tick(void) { return ++n; }\n\nstatic inline int min_fn(int a, int b) { return a < b ? a : b; }\n\nint main(void) {\n    int r = MIN(tick(), 10);\n    printf(\"r=%d n=%d\\n\", r, n);\n    n = 0;\n    r = MIN(10, tick());\n    printf(\"r=%d n=%d\\n\", r, n);\n    n = 0;\n    r = min_fn(tick(), 10);\n    printf(\"r=%d n=%d\\n\", r, n);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "r=2 n=2\nr=2 n=2\nr=1 n=1\n",
+   "hint": {
+    "en": "`MIN(a, b)` expands to `((a) < (b) ? (a) : (b))`. Whichever argument is chosen is evaluated a second time. The inline function evaluates each argument once.",
+    "es": "`MIN(a, b)` se expande a `((a) < (b) ? (a) : (b))`. El argumento que se elige se evalúa una segunda vez. La función inline evalúa cada argumento una vez."
+   }
+  },
+  {
+   "id": "static-local",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "static locals and shadowing",
+    "es": "Locales estáticas y ocultamiento"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nint counter(void) {\n    static int calls = 0;\n    int local = 0;\n    calls++;\n    local++;\n    return calls * 10 + local;\n}\n\nstatic int total = 100;\n\nint add_total(int x) {\n    total += x;\n    return total;\n}\n\nint main(void) {\n    printf(\"%d\\n\", counter());\n    printf(\"%d\\n\", counter());\n    printf(\"%d\\n\", counter());\n    printf(\"%d\\n\", add_total(5));\n    {\n        int total = 1;\n        printf(\"%d\\n\", total + add_total(5));\n    }\n    printf(\"%d\\n\", total);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "11\n21\n31\n105\n111\n110\n",
+   "hint": {
+    "en": "`calls` survives between calls; `local` is reset to 0 every time. Inside the block, `total` means the local 1, but `add_total` still changes the file-scope `total`.",
+    "es": "`calls` sobrevive entre llamadas; `local` vuelve a 0 cada vez. Dentro del bloque, `total` es la local que vale 1, pero `add_total` sigue cambiando la `total` del archivo."
+   }
+  },
+  {
+   "id": "stringize-paste",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "# and ##",
+    "es": "# y ##"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n#define SHOW(e) printf(#e \" = %d\\n\", (e))\n#define NAME(a, b) a##b\n#define RAW(x) #x\n#define TEXT(x) RAW(x)\n#define LIMIT 2 * 50\n\nint main(void) {\n    int width = 4, height = 7;\n    int NAME(area, 1) = width * height;\n    SHOW(width + height);\n    SHOW(area1);\n    printf(\"%s\\n\", RAW(LIMIT));\n    printf(\"%s\\n\", TEXT(LIMIT));\n    SHOW(LIMIT);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "width + height = 11\narea1 = 28\nLIMIT\n2 * 50\nLIMIT = 100\n",
+   "hint": {
+    "en": "`NAME(area, 1)` creates the identifier `area1`. `RAW(LIMIT)` stringizes the word itself; `TEXT(LIMIT)` expands it first. `SHOW(LIMIT)` prints the text `LIMIT` and the value of `2 * 50`.",
+    "es": "`NAME(area, 1)` crea el identificador `area1`. `RAW(LIMIT)` convierte en cadena la palabra misma; `TEXT(LIMIT)` la expande primero. `SHOW(LIMIT)` imprime el texto `LIMIT` y el valor de `2 * 50`."
+   }
+  },
+  {
+   "id": "conditional-compilation",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Which branches survive?",
+    "es": "¿Qué ramas sobreviven?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n#define LEVEL 2\n#define FAST\n\nint main(void) {\n#if LEVEL > 2\n    printf(\"high\\n\");\n#elif LEVEL == 2\n    printf(\"medium\\n\");\n#else\n    printf(\"low\\n\");\n#endif\n\n#ifdef FAST\n    printf(\"fast\\n\");\n#endif\n#undef FAST\n#ifdef FAST\n    printf(\"still fast\\n\");\n#else\n    printf(\"not fast\\n\");\n#endif\n\n#if defined(SLOW) || LEVEL >= 2\n    printf(\"checks on\\n\");\n#endif\n#ifndef SLOW\n#define SLOW 0\n#endif\n    printf(\"SLOW=%d\\n\", SLOW);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "medium\nfast\nnot fast\nchecks on\nSLOW=0\n",
+   "hint": {
+    "en": "Walk the directives top to bottom. After `#undef FAST`, `FAST` is no longer defined. `SLOW` is undefined until the `#ifndef SLOW` block defines it as 0.",
+    "es": "Recorre las directivas de arriba abajo. Después de `#undef FAST`, `FAST` ya no está definida. `SLOW` no está definida hasta que el bloque `#ifndef SLOW` la define como 0."
+   }
+  },
+  {
+   "id": "fixed-width",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Wraparound and checked addition",
+    "es": "Vuelta y suma comprobada"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <limits.h>\n\nint fits_add(int a, int b) {\n    return !((b > 0 && a > INT_MAX - b) || (b < 0 && a < INT_MIN - b));\n}\n\nint main(void) {\n    uint8_t a = 200;\n    a = (uint8_t) (a + 100);\n    printf(\"%u\\n\", (unsigned) a);\n    uint16_t b = 0;\n    b = (uint16_t) (b - 1);\n    printf(\"%\" PRIu16 \"\\n\", b);\n    int8_t c = INT8_MAX;\n    printf(\"%d\\n\", c + 1);\n    printf(\"%d %d\\n\", fits_add(INT_MAX, 0), fits_add(INT_MAX, 1));\n    printf(\"%d\\n\", fits_add(INT_MIN, -1));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "44\n65535\n128\n1 0\n0\n",
+   "hint": {
+    "en": "Unsigned types wrap: 300 mod 256 and 0 − 1 mod 65536. `c + 1` is computed as `int` (integer promotion), so it does not wrap. `fits_add` returns 0 when the sum would overflow.",
+    "es": "Los tipos sin signo dan la vuelta: 300 mod 256 y 0 − 1 mod 65536. `c + 1` se calcula como `int` (promoción de enteros), así que no da la vuelta. `fits_add` devuelve 0 cuando la suma se desbordaría."
+   }
+  }
+ ],
+ "c-bits-and-io": [
+  {
+   "id": "flag-masks",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Setting, toggling and clearing flags",
+    "es": "Activar, invertir y desactivar banderas"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nenum { A = 1u << 0, B = 1u << 1, C = 1u << 2, D = 1u << 3 };\n\nint main(void) {\n    unsigned f = 0;\n    f |= A | C;\n    printf(\"%u\\n\", f);\n    f ^= A | B;\n    printf(\"%u\\n\", f);\n    f &= ~(unsigned) C;\n    printf(\"%u\\n\", f);\n    f |= D;\n    printf(\"%#x %d\\n\", f, (f & B) != 0);\n    printf(\"%u\\n\", f >> 1);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "5\n6\n2\n0xa 1\n5\n",
+   "hint": {
+    "en": "A=1, B=2, C=4, D=8. Track the value in binary: 0101, then `^ 0011`, then clear C, then set D. `%#x` prints hex with a `0x` prefix.",
+    "es": "A=1, B=2, C=4, D=8. Sigue el valor en binario: 0101, luego `^ 0011`, luego apaga C y después enciende D. `%#x` imprime en hexadecimal con prefijo `0x`."
+   }
+  },
+  {
+   "id": "bit-tricks",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "XOR swap and other tricks",
+    "es": "Intercambio con XOR y otros trucos"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nint ones(unsigned x) { int n = 0; while (x) { x &= x - 1; n++; } return n; }\n\nint main(void) {\n    unsigned x = 5, y = 9;\n    x ^= y;\n    y ^= x;\n    x ^= y;\n    printf(\"%u %u\\n\", x, y);\n    printf(\"%d %d %d\\n\", ones(0), ones(7), ones(0xF0u));\n    printf(\"%u\\n\", 40u & -40u);\n    printf(\"%u\\n\", 1u << 4 | 1u);\n    printf(\"%u\\n\", (0xABu >> 4) & 0xFu);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "9 5\n0 3 4\n8\n17\n10\n",
+   "hint": {
+    "en": "Three XORs swap two values. `ones` counts set bits. `40u & -40u` keeps only the lowest set bit of 40 (101000). `<<` binds tighter than `|`.",
+    "es": "Tres XOR intercambian dos valores. `ones` cuenta bits encendidos. `40u & -40u` conserva solo el bit encendido más bajo de 40 (101000). `<<` tiene más prioridad que `|`."
+   }
+  },
+  {
+   "id": "tagged-union",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Shapes in a tagged union",
+    "es": "Figuras en una unión etiquetada"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\ntypedef enum { CIRCLE, RECT, SQUARE } ShapeKind;\n\ntypedef struct {\n    ShapeKind kind;\n    union {\n        struct { int r; } circle;\n        struct { int w, h; } rect;\n        int side;\n    } u;\n} Shape;\n\nint area_x(const Shape *s) {\n    switch (s->kind) {\n        case CIRCLE: return 3 * s->u.circle.r * s->u.circle.r;\n        case RECT: return s->u.rect.w * s->u.rect.h;\n        case SQUARE: return s->u.side * s->u.side;\n    }\n    return -1;\n}\n\nint main(void) {\n    Shape shapes[3];\n    shapes[0].kind = RECT;   shapes[0].u.rect.w = 4; shapes[0].u.rect.h = 5;\n    shapes[1].kind = CIRCLE; shapes[1].u.circle.r = 2;\n    shapes[2].kind = SQUARE; shapes[2].u.side = 6;\n    int total = 0;\n    for (int i = 0; i < 3; i++) {\n        int a = area_x(&shapes[i]);\n        total += a;\n        printf(\"shape %d kind %d area %d\\n\", i, (int) shapes[i].kind, a);\n    }\n    printf(\"total %d\\n\", total);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "shape 0 kind 1 area 20\nshape 1 kind 0 area 12\nshape 2 kind 2 area 36\ntotal 68\n",
+   "hint": {
+    "en": "Enum values count from 0: CIRCLE = 0, RECT = 1, SQUARE = 2. The circle's \"area\" here is 3·r².",
+    "es": "Los valores del enum cuentan desde 0: CIRCLE = 0, RECT = 1, SQUARE = 2. Aquí el \"área\" del círculo es 3·r²."
+   }
+  },
+  {
+   "id": "function-pointers",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Calling through a table",
+    "es": "Llamar a través de una tabla"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nint twice(int x) { return 2 * x; }\nint square(int x) { return x * x; }\nint negate(int x) { return -x; }\n\nint apply(int (*f)(int), int x, int times) {\n    for (int i = 0; i < times; i++) x = f(x);\n    return x;\n}\n\nint main(void) {\n    int (*table[])(int) = {twice, square, negate};\n    printf(\"%d\\n\", table[1](table[0](3)));\n    printf(\"%d\\n\", apply(twice, 1, 5));\n    printf(\"%d\\n\", apply(negate, 7, 3));\n    int (*f)(int) = square;\n    f = f == square ? twice : negate;\n    printf(\"%d\\n\", apply(f, 3, 2));\n    int x = 2;\n    for (int i = 2; i >= 0; i--) x = table[i](x);\n    printf(\"%d\\n\", x);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "36\n32\n-7\n12\n8\n",
+   "hint": {
+    "en": "`table[1](table[0](3))` is square(twice(3)). `apply` repeats the function `times` times. The last loop runs negate, then square, then twice.",
+    "es": "`table[1](table[0](3))` es square(twice(3)). `apply` repite la función `times` veces. El último ciclo ejecuta negate, luego square y luego twice."
+   }
+  },
+  {
+   "id": "qsort-keys",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Sorting by three keys",
+    "es": "Ordenar por tres claves"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\ntypedef struct { char name[8]; int team; int points; } P;\n\nint cmp(const void *a, const void *b) {\n    const P *x = a, *y = b;\n    if (x->team != y->team) return x->team - y->team;\n    if (x->points != y->points) return y->points - x->points;\n    return strcmp(x->name, y->name);\n}\n\nint main(void) {\n    P ps[] = {{\"zoe\", 2, 10}, {\"al\", 1, 7}, {\"bo\", 2, 12}, {\"cy\", 1, 7}, {\"di\", 1, 9}, {\"ed\", 2, 10}};\n    qsort(ps, 6, sizeof ps[0], cmp);\n    for (int i = 0; i < 6; i++) printf(\"%d %s %d\\n\", ps[i].team, ps[i].name, ps[i].points);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "1 di 9\n1 al 7\n1 cy 7\n2 bo 12\n2 ed 10\n2 zoe 10\n",
+   "hint": {
+    "en": "Team ascending first, then points descending, then name alphabetically. Ties on team and points are broken by name, so the order is fully determined.",
+    "es": "Primero equipo ascendente, luego puntos descendentes y después nombre en orden alfabético. Los empates en equipo y puntos se rompen por nombre, así que el orden queda completamente determinado."
+   }
+  },
+  {
+   "id": "printf-format",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Width, precision and flags",
+    "es": "Ancho, precisión y banderas"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"[%5d]\\n\", 42);\n    printf(\"[%-5d]\\n\", 42);\n    printf(\"[%05d]\\n\", -42);\n    printf(\"[%.2f]\\n\", 2.0 / 3.0);\n    printf(\"[%7.1f]\\n\", 9.96);\n    printf(\"[%x %#o]\\n\", 31u, 9u);\n    printf(\"[%.2s|%4s]\\n\", \"abcdef\", \"ab\");\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "[   42]\n[42   ]\n[-0042]\n[0.67]\n[   10.0]\n[1f 011]\n[ab|  ab]\n",
+   "hint": {
+    "en": "Width is a minimum, filled with spaces (or zeros with `0`, after the sign). `%.2f` rounds; `%7.1f` of 9.96 rounds to 10.0. `%.2s` prints at most 2 characters; `%#o` adds a leading 0.",
+    "es": "El ancho es un mínimo y se rellena con espacios (o con ceros con `0`, después del signo). `%.2f` redondea; `%7.1f` de 9.96 redondea a 10.0. `%.2s` imprime a lo más 2 caracteres; `%#o` agrega un 0 al inicio."
    }
   }
  ],
