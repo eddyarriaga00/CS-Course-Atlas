@@ -64603,6 +64603,46 @@
     "en": "Flash holds `.text`, `.rodata` and the initial values of `.data`. RAM holds `.data`, `.bss` and the stack. The startup code copies `.data` and zeroes `.bss`.",
     "es": "La flash guarda `.text`, `.rodata` y los valores iniciales de `.data`. La RAM guarda `.data`, `.bss` y la pila. El código de arranque copia `.data` y pone en cero `.bss`."
    }
+  },
+  {
+   "id": "emb-bsrr-writes",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Set/reset register",
+    "es": "Registro de encendido y apagado"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\nstatic uint32_t odr = 0x00F0;            /* output data register, pins 4..7 high */\n\n/* BSRR: bits 0-15 set pins, bits 16-31 reset pins; set wins if both */\nstatic void bsrr_write(uint32_t v) {\n    odr &= ~(v >> 16);\n    odr |= v & 0xFFFFu;\n    odr &= 0xFFFFu;\n}\n\nint main(void) {\n    bsrr_write(0x00000001u);             /* set pin 0 */\n    printf(\"0x%04X\\n\", (unsigned) odr);\n    bsrr_write(0x00300000u);             /* reset pins 4 and 5 */\n    printf(\"0x%04X\\n\", (unsigned) odr);\n    bsrr_write(0x01000100u);             /* reset AND set pin 8 */\n    printf(\"0x%04X\\n\", (unsigned) odr);\n    bsrr_write(0x00C10000u | 0x0002u);   /* reset 0, 6, 7; set 1 */\n    printf(\"0x%04X\\n\", (unsigned) odr);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0x00F1\n0x00C1\n0x01C1\n0x0102\n",
+   "hint": {
+    "en": "Bits 0-15 set pins, bits 16-31 reset them, and set wins when both are given. 0x00F0 | 0x0001 = 0x00F1; resetting pins 4 and 5 gives 0x00C1; pin 8 ends up set; finally pins 0, 6, 7 are reset and pin 1 set.",
+    "es": "Los bits 0-15 encienden pines, los bits 16-31 los apagan, y gana el encendido cuando se dan ambos. 0x00F0 | 0x0001 = 0x00F1; apagar los pines 4 y 5 da 0x00C1; el pin 8 queda encendido; al final se apagan los pines 0, 6 y 7 y se enciende el 1."
+   }
+  },
+  {
+   "id": "emb-int-promotion",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Integer promotion on registers",
+    "es": "Promoción entera en registros"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\nint main(void) {\n    uint8_t reg = 0x0F;\n    printf(\"%X\\n\", (unsigned) ~reg);            /* reg is promoted to int first */\n    printf(\"%X\\n\", (unsigned) (uint8_t) ~reg);\n    int promoted = ~reg;\n    printf(\"%d\\n\", promoted == 0xF0);\n    printf(\"%X\\n\", (unsigned) (reg << 5));      /* also computed in int: no bits lost */\n    printf(\"%X\\n\", (unsigned) (uint8_t) (reg << 5));\n    printf(\"%d\\n\", (reg & 0x04) == 4);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "FFFFFFF0\nF0\n0\n1E0\nE0\n1\n",
+   "hint": {
+    "en": "uint8_t is promoted to int before ~ and <<. ~0x0F as int is 0xFFFFFFF0; cast back to uint8_t it is 0xF0. 0x0F << 5 is 0x1E0 in int, and 0xE0 once truncated to 8 bits.",
+    "es": "uint8_t se promueve a int antes de ~ y <<. ~0x0F como int es 0xFFFFFFF0; convertido a uint8_t es 0xF0. 0x0F << 5 es 0x1E0 en int, y 0xE0 al truncarlo a 8 bits."
+   }
   }
  ],
  "emb-io": [
@@ -64684,6 +64724,46 @@
    "hint": {
     "en": "Pending at the start: TIMER (2), ADC (3), BUTTON (1). Lowest number wins each pass. UART (0) becomes pending at the start of pass 1.",
     "es": "Pendientes al inicio: TIMER (2), ADC (3), BUTTON (1). En cada pasada gana el número más bajo. UART (0) queda pendiente al empezar la pasada 1."
+   }
+  },
+  {
+   "id": "emb-adc-rounding",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Truncate or round?",
+    "es": "¿Truncar o redondear?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\n/* 12-bit ADC, 3300 mV reference */\nint main(void) {\n    const uint32_t counts[] = {1, 2047, 4095};\n    for (int i = 0; i < 3; i++) {\n        uint32_t trunc = counts[i] * 3300u / 4095u;\n        uint32_t round = (counts[i] * 3300u + 2047u) / 4095u;\n        printf(\"%u %u %u\\n\", (unsigned) counts[i], (unsigned) trunc, (unsigned) round);\n    }\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "1 0 1\n2047 1649 1650\n4095 3300 3300\n",
+   "hint": {
+    "en": "1 x 3300 / 4095 truncates to 0 but (3300 + 2047) / 4095 is 1. 2047 x 3300 / 4095 = 1649.6: truncated 1649, rounded 1650. Full scale is exactly 3300 both ways.",
+    "es": "1 x 3300 / 4095 se trunca a 0 pero (3300 + 2047) / 4095 da 1. 2047 x 3300 / 4095 = 1649.6: truncado 1649, redondeado 1650. La escala completa da exactamente 3300 de ambas formas."
+   }
+  },
+  {
+   "id": "emb-integrator-debounce",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "An integrator debouncer",
+    "es": "Un antirrebote integrador"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* integrator debouncer: count up on 1, down on 0, clamp to 0..3;\n   output goes high at 3 and low at 0 */\nint main(void) {\n    const char *raw = \"1101110001000\";\n    int count = 0, out = 0;\n    for (int i = 0; raw[i]; i++) {\n        if (raw[i] == '1' && count < 3) count++;\n        if (raw[i] == '0' && count > 0) count--;\n        if (count == 3) out = 1;\n        if (count == 0) out = 0;\n        printf(\"%d\", out);\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0000111100000\n",
+   "hint": {
+    "en": "Track the count: 1, 2, 1, 2, 3 (output goes high), 3, 2, 1, 0 (output goes low), 1, 0, 0, 0. The output only changes at 3 and at 0.",
+    "es": "Sigue la cuenta: 1, 2, 1, 2, 3 (la salida sube), 3, 2, 1, 0 (la salida baja), 1, 0, 0, 0. La salida solo cambia en 3 y en 0."
    }
   }
  ],
@@ -64767,6 +64847,46 @@
     "en": "Each clock moves the top bit of each register into the bottom of the other. After 8 clocks the bytes have swapped. After 4, each keeps its low nibble moved up and receives the other's high nibble.",
     "es": "Cada pulso mueve el bit más alto de cada registro a la parte baja del otro. Tras 8 pulsos los bytes se intercambiaron. Tras 4, cada uno conserva su nibble bajo movido hacia arriba y recibe el nibble alto del otro."
    }
+  },
+  {
+   "id": "emb-i2c-addr-byte",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "The I2C address byte",
+    "es": "El byte de dirección I2C"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\n/* the first byte after START: 7-bit address shifted left, R/W in bit 0 */\nstatic uint8_t addr_byte(uint8_t addr7, int read) { return (uint8_t) (addr7 << 1 | (read ? 1 : 0)); }\n\nint main(void) {\n    printf(\"0x%02X\\n\", (unsigned) addr_byte(0x48, 0));\n    printf(\"0x%02X\\n\", (unsigned) addr_byte(0x48, 1));\n    printf(\"0x%02X\\n\", (unsigned) addr_byte(0x68, 1));\n    /* a datasheet that says \"address 0xD0\" already includes the shift */\n    printf(\"0x%02X\\n\", (unsigned) (0xD0 >> 1));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0x90\n0x91\n0xD1\n0x68\n",
+   "hint": {
+    "en": "0x48 << 1 = 0x90, plus 1 for a read is 0x91. 0x68 << 1 = 0xD0, read gives 0xD1. Going back, 0xD0 >> 1 = 0x68.",
+    "es": "0x48 << 1 = 0x90, y sumando 1 para lectura da 0x91. 0x68 << 1 = 0xD0, la lectura da 0xD1. De vuelta, 0xD0 >> 1 = 0x68."
+   }
+  },
+  {
+   "id": "emb-slip-frame",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Escape a SLIP frame",
+    "es": "Escapa una trama SLIP"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\n#define END 0xC0\n#define ESC 0xDB\n\n/* SLIP (RFC 1055): END marks frame boundaries; END and ESC inside the\n   data become ESC 0xDC and ESC 0xDD */\nint main(void) {\n    const uint8_t data[] = {0x01, 0xC0, 0x02, 0xDB, 0x03};\n    int n = 0;\n    printf(\"%02X\", END); n++;\n    for (int i = 0; i < 5; i++) {\n        if (data[i] == END) { printf(\" %02X %02X\", ESC, 0xDC); n += 2; }\n        else if (data[i] == ESC) { printf(\" %02X %02X\", ESC, 0xDD); n += 2; }\n        else { printf(\" %02X\", (unsigned) data[i]); n++; }\n    }\n    printf(\" %02X\\n\", END); n++;\n    printf(\"%d bytes\\n\", n);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "C0 01 DB DC 02 DB DD 03 C0\n9 bytes\n",
+   "hint": {
+    "en": "Start and end with C0. 0xC0 in the data becomes DB DC and 0xDB becomes DB DD; other bytes pass through. Count: 1 + 1 + 2 + 1 + 2 + 1 + 1 bytes.",
+    "es": "Empieza y termina con C0. 0xC0 en los datos se vuelve DB DC y 0xDB se vuelve DB DD; los demás bytes pasan igual. Cuenta: 1 + 1 + 2 + 1 + 2 + 1 + 1 bytes."
+   }
   }
  ],
  "emb-systems": [
@@ -64848,6 +64968,534 @@
    "hint": {
     "en": "Until t = 4 every pass reloads 4 and then decrements to 3. From t = 5 nothing reloads: 2, 1, 0 at t = 7. After the reset the code is healthy again, so each pass ends at 3.",
     "es": "Hasta t = 4 cada pasada recarga 4 y luego decrementa a 3. Desde t = 5 nadie recarga: 2, 1, 0 en t = 7. Después del reinicio el código vuelve a estar sano, así que cada pasada termina en 3."
+   }
+  },
+  {
+   "id": "emb-hyperperiod-jobs",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Hyperperiod and jobs",
+    "es": "Hiperperiodo y trabajos"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nstatic int gcd(int a, int b) { while (b) { int r = a % b; a = b; b = r; } return a; }\n\nint main(void) {\n    const int period[] = {4, 6, 10};\n    int h = 1;\n    for (int i = 0; i < 3; i++) h = h / gcd(h, period[i]) * period[i];\n    printf(\"%d\\n\", h);\n    for (int i = 0; i < 3; i++) printf(i ? \" %d\" : \"%d\", h / period[i]);\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "60\n15 10 6\n",
+   "hint": {
+    "en": "lcm(4, 6) = 12 and lcm(12, 10) = 60. Then divide 60 by each period.",
+    "es": "mcm(4, 6) = 12 y mcm(12, 10) = 60. Luego divide 60 entre cada periodo."
+   }
+  },
+  {
+   "id": "emb-reset-streak",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Counting watchdog resets",
+    "es": "Contar reinicios por watchdog"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* reset causes, oldest first: W = watchdog, P = power-on, B = brown-out */\nint main(void) {\n    const char *causes = \"PWWBWWWP\";\n    int streak = 0;\n    for (int i = 0; causes[i]; i++) {\n        if (causes[i] == 'W') streak++;\n        else if (causes[i] == 'P') streak = 0;   /* a clean power-up resets the count */\n        printf(\"%d\", streak);\n        if (streak >= 3) printf(\"S\");             /* 3 in a row: safe mode */\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "01223S4S5S0\n",
+   "hint": {
+    "en": "Only P resets the streak and B leaves it unchanged. The streak goes 0, 1, 2, 2, 3, 4, 5, 0, and an S is printed right after every value of 3 or more.",
+    "es": "Solo P reinicia la racha y B la deja igual. La racha va 0, 1, 2, 2, 3, 4, 5, 0, y se imprime una S justo después de cada valor de 3 o más."
+   }
+  }
+ ],
+ "emb-interrupts-timing": [
+  {
+   "id": "emb-nvic-prigroup",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Preempt or wait?",
+    "es": "¿Expropia o espera?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\n/* 4 priority bits in the top nibble; PRIGROUP gives 1 preempt bit and 3 sub bits */\nstatic int preempt(uint8_t field) { return (field >> 4) >> 3; }\nstatic int sub(uint8_t field) { return (field >> 4) & 7; }\n\nint main(void) {\n    const uint8_t a = 0x30, b = 0x90, c = 0x10;\n    printf(\"%d %d\\n\", preempt(a), sub(a));\n    printf(\"%d %d\\n\", preempt(b), sub(b));\n    /* can x interrupt a running y? only with a smaller preempt number */\n    printf(\"%d\\n\", preempt(b) < preempt(a));   /* b while a runs */\n    printf(\"%d\\n\", preempt(c) < preempt(a));   /* c while a runs */\n    printf(\"%d\\n\", preempt(a) < preempt(b));   /* a while b runs */\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0 3\n1 1\n0\n0\n1\n",
+   "hint": {
+    "en": "Shift the byte right by 4 to get the 4-bit value, then its top bit is the preempt priority and the low 3 bits the sub-priority. 0x30 is 0011: preempt 0, sub 3. Only a smaller preempt number interrupts.",
+    "es": "Desplaza el byte 4 bits a la derecha para obtener el valor de 4 bits; su bit alto es la expropiación y los 3 bits bajos la subprioridad. 0x30 es 0011: expropiación 0, subprioridad 3. Solo un número de expropiación menor interrumpe."
+   }
+  },
+  {
+   "id": "emb-vector-address",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Where is the vector?",
+    "es": "¿Dónde está el vector?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\nint main(void) {\n    uint32_t vtor = 0x08000000u;\n    const int irqn[] = {0, 6, 37};\n    for (int i = 0; i < 3; i++)\n        printf(\"IRQ %d -> exception %d at 0x%08X\\n\", irqn[i], 16 + irqn[i],\n               (unsigned) (vtor + 4u * (uint32_t) (16 + irqn[i])));\n    vtor = 0x08004000u;                   /* the application after a 16 KB bootloader */\n    printf(\"SysTick (exception 15) at 0x%08X\\n\", (unsigned) (vtor + 4u * 15u));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "IRQ 0 -> exception 16 at 0x08000040\nIRQ 6 -> exception 22 at 0x08000058\nIRQ 37 -> exception 53 at 0x080000D4\nSysTick (exception 15) at 0x0800403C\n",
+   "hint": {
+    "en": "Exception number = 16 + IRQn and each entry is 4 bytes: 0x08000000 + 4 x 16 = 0x08000040. For the relocated table add 4 x 15 = 60 = 0x3C to 0x08004000.",
+    "es": "Número de excepción = 16 + IRQn y cada entrada mide 4 bytes: 0x08000000 + 4 x 16 = 0x08000040. Para la tabla reubicada suma 4 x 15 = 60 = 0x3C a 0x08004000."
+   }
+  },
+  {
+   "id": "emb-lost-update",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Which bits survive?",
+    "es": "¿Qué bits sobreviven?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\nstatic volatile uint32_t events;\nstatic void isr(void) { events |= 0x4u; }\n\nint main(void) {\n    uint32_t r;\n    events = 0x1u;\n    r = events;            /* main: LDR */\n    isr();                 /* interrupt lands here */\n    r |= 0x2u;             /* ORR */\n    events = r;            /* STR */\n    printf(\"0x%X\\n\", (unsigned) events);\n\n    events = 0x1u;\n    isr();                 /* interrupt before the load */\n    r = events;\n    r |= 0x2u;\n    events = r;\n    printf(\"0x%X\\n\", (unsigned) events);\n\n    events = 0x3u;\n    r = events;            /* main clears bit 0: events &= ~1 */\n    isr();\n    r &= ~0x1u;\n    events = r;\n    printf(\"0x%X\\n\", (unsigned) events);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0x3\n0x7\n0x2\n",
+   "hint": {
+    "en": "main works on its copy r. If the ISR runs after the load, main stores r and overwrites what the ISR wrote. If it runs before the load, main sees the ISR bit and keeps it.",
+    "es": "main trabaja con su copia r. Si la ISR se ejecuta después de la carga, main guarda r y sobrescribe lo que escribió la ISR. Si se ejecuta antes de la carga, main ve el bit de la ISR y lo conserva."
+   }
+  },
+  {
+   "id": "emb-capture-wrap",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Capture arithmetic",
+    "es": "Aritmética de captura"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\nint main(void) {\n    /* a 16-bit timer at 1 MHz captured three rising edges */\n    uint16_t c1 = 64000, c2 = 3000, c3 = 7000;\n    uint16_t p1 = (uint16_t) (c2 - c1);\n    uint16_t p2 = (uint16_t) (c3 - c2);\n    printf(\"%u %u\\n\", (unsigned) p1, (unsigned) p2);\n    printf(\"%u Hz\\n\", (unsigned) (1000000u / p1));\n    /* a slow signal: 2 overflows between captures 100 and 50 */\n    uint32_t period = 2u * 65536u + 50u - 100u;\n    printf(\"%u us\\n\", (unsigned) period);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "4536 4000\n220 Hz\n131022 us\n",
+   "hint": {
+    "en": "(uint16_t)(3000 - 64000) = 3000 + 65536 - 64000. 1 MHz divided by that period gives Hz (integer). With overflows, period = 2 x 65536 + 50 - 100.",
+    "es": "(uint16_t)(3000 - 64000) = 3000 + 65536 - 64000. 1 MHz dividido entre ese periodo da los Hz (entero). Con desbordes, periodo = 2 x 65536 + 50 - 100."
+   }
+  },
+  {
+   "id": "emb-tick-compare",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Expired yet?",
+    "es": "¿Ya venció?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\nstatic int naive(uint16_t now, uint16_t dl) { return now >= dl; }\nstatic int safe(uint16_t now, uint16_t dl) { return (uint16_t) (now - dl) < 0x8000u; }\n\nint main(void) {\n    uint16_t deadline = (uint16_t) (65000u + 1000u);\n    printf(\"%u\\n\", (unsigned) deadline);\n    const uint16_t now[] = {65100, 400, 464, 500};\n    for (int i = 0; i < 4; i++)\n        printf(\"%u %d %d\\n\", (unsigned) now[i], naive(now[i], deadline), safe(now[i], deadline));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "464\n65100 1 0\n400 0 0\n464 1 1\n500 1 1\n",
+   "hint": {
+    "en": "65000 + 1000 = 66000, which wraps to 464. The naive test compares raw values; the safe one checks whether (uint16_t)(now - 464) is below 0x8000.",
+    "es": "65000 + 1000 = 66000, que da la vuelta a 464. La prueba ingenua compara valores crudos; la segura revisa si (uint16_t)(now - 464) es menor que 0x8000."
+   }
+  },
+  {
+   "id": "emb-delta-list",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Build a delta list",
+    "es": "Construye una lista delta"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* timers kept in expiry order; each stores ticks AFTER the previous one */\nstatic char name[8];\nstatic int delta[8], n = 0;\n\nstatic void start(char id, int ticks) {\n    int i = 0;\n    while (i < n && delta[i] <= ticks) ticks -= delta[i++];\n    for (int k = n; k > i; k--) { name[k] = name[k - 1]; delta[k] = delta[k - 1]; }\n    name[i] = id; delta[i] = ticks; n++;\n    if (i + 1 < n) delta[i + 1] -= ticks;\n}\n\nint main(void) {\n    start('A', 40);\n    start('B', 10);\n    start('C', 25);\n    start('D', 40);\n    for (int i = 0; i < n; i++) printf(i ? \" %c:%d\" : \"%c:%d\", name[i], delta[i]);\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "B:10 C:15 A:15 D:0\n",
+   "hint": {
+    "en": "Absolute expiries are A 40, B 10, C 25, D 40. Sort them (D goes after A because equal deltas insert after) and store each one minus the previous: 10, 15, 15, 0.",
+    "es": "Los vencimientos absolutos son A 40, B 10, C 25, D 40. Ordénalos (D va después de A porque con deltas iguales se inserta después) y guarda cada uno menos el anterior: 10, 15, 15, 0."
+   }
+  }
+ ],
+ "emb-rtos": [
+  {
+   "id": "emb-ready-bitmap",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Highest ready priority",
+    "es": "Mayor prioridad lista"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\n/* bit p set = a task of priority p is ready; the highest set bit runs */\nstatic int highest(uint32_t ready) {\n    int p = 31;\n    while (p >= 0 && !(ready & (1u << p))) p--;\n    return p;\n}\n\nint main(void) {\n    uint32_t ready = 0x00000001u;          /* only idle (priority 0) */\n    printf(\"%d\\n\", highest(ready));\n    ready |= 1u << 5;                      /* a priority-5 task wakes */\n    ready |= 1u << 3;\n    printf(\"%d 0x%X\\n\", highest(ready), (unsigned) ready);\n    ready &= ~(1u << 5);                   /* it blocks again */\n    printf(\"%d 0x%X\\n\", highest(ready), (unsigned) ready);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0\n5 0x29\n3 0x9\n",
+   "hint": {
+    "en": "Find the highest set bit. 0x01 | 0x20 | 0x08 = 0x29, highest bit 5. Clearing bit 5 leaves 0x09, highest bit 3.",
+    "es": "Busca el bit encendido más alto. 0x01 | 0x20 | 0x08 = 0x29, bit más alto 5. Al apagar el bit 5 queda 0x09, bit más alto 3."
+   }
+  },
+  {
+   "id": "emb-rta-iterate",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Response-time analysis",
+    "es": "Análisis del tiempo de respuesta"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* tasks in rate-monotonic priority order: C and T in ms */\nstatic const int C[] = {1, 2, 3}, T[] = {4, 6, 12};\n\nint main(void) {\n    int u = 0;\n    for (int i = 0; i < 3; i++) u += C[i] * 1000 / T[i];\n    printf(\"U = %d permille\\n\", u);\n    /* response time of the lowest-priority task */\n    int r = C[2], prev = 0;\n    while (r != prev) {\n        prev = r;\n        r = C[2];\n        for (int j = 0; j < 2; j++) r += (prev + T[j] - 1) / T[j] * C[j];\n        printf(\"%d\\n\", r);\n    }\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "U = 833 permille\n6\n7\n9\n10\n10\n",
+   "hint": {
+    "en": "U in permille: 1000/4 + 2000/6 + 3000/12 with integer division. Then iterate R = 3 + ceil(R/4) x 1 + ceil(R/6) x 2 starting from R = 3 until it stops changing; the loop prints every new value, including the repeated last one.",
+    "es": "U en por mil: 1000/4 + 2000/6 + 3000/12 con división entera. Luego itera R = 3 + techo(R/4) x 1 + techo(R/6) x 2 desde R = 3 hasta que deje de cambiar; el bucle imprime cada valor nuevo, incluido el último repetido."
+   }
+  },
+  {
+   "id": "emb-rta-blocking",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Blocking in the analysis",
+    "es": "El bloqueo en el análisis"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nint main(void) {\n    /* H: C=2, T=10. One higher task: C=1, T=5. A lower task holds a mutex\n       H needs for up to B=3 ms (priority inheritance bounds it to one section). */\n    const int c = 2, b = 3, ch = 1, th = 5;\n    int r = c + b, prev = 0;\n    while (r != prev) {\n        prev = r;\n        r = c + b + (prev + th - 1) / th * ch;\n        printf(\"%d\\n\", r);\n    }\n    printf(\"%s\\n\", r <= 10 ? \"meets 10\" : \"misses 10\");\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "6\n7\n7\nmeets 10\n",
+   "hint": {
+    "en": "Start from R = C + B = 5. Each step: R = 2 + 3 + ceil(R/5) x 1. ceil(5/5) = 1 gives 6, ceil(6/5) = 2 gives 7, ceil(7/5) = 2 gives 7 again.",
+    "es": "Empieza en R = C + B = 5. Cada paso: R = 2 + 3 + techo(R/5) x 1. techo(5/5) = 1 da 6, techo(6/5) = 2 da 7, techo(7/5) = 2 vuelve a dar 7."
+   }
+  },
+  {
+   "id": "emb-sem-count",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Binary or counting?",
+    "es": "¿Binario o contador?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\ntypedef struct { int count, max; } Sem;\nstatic void give(Sem *s) { if (s->count < s->max) s->count++; }\nstatic int take(Sem *s) { if (s->count == 0) return 0; s->count--; return 1; }\n\nint main(void) {\n    Sem bin = {0, 1}, cnt = {0, 5};\n    give(&bin); give(&bin); give(&cnt); give(&cnt);\n    printf(\"%d %d\\n\", bin.count, cnt.count);\n    int a = take(&bin), b = take(&bin);\n    printf(\"%d %d\\n\", a, b);\n    for (int i = 0; i < 7; i++) give(&cnt);\n    printf(\"%d\\n\", cnt.count);\n    int n = 0;\n    while (take(&cnt)) n++;\n    printf(\"%d\\n\", n);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "1 2\n1 0\n5\n5\n",
+   "hint": {
+    "en": "The binary semaphore saturates at 1, the counting one at 5. After two gives: 1 and 2. Two takes on the binary: the first succeeds, the second fails. Seven more gives on a count of 2 stop at 5.",
+    "es": "El semáforo binario se satura en 1 y el contador en 5. Tras dos entregas: 1 y 2. Dos tomas en el binario: la primera funciona y la segunda falla. Siete entregas más sobre una cuenta de 2 se detienen en 5."
+   }
+  },
+  {
+   "id": "emb-pi-chain",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Who lends priority?",
+    "es": "¿Quién presta prioridad?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* L (base 1) holds the mutex; tasks that block on it lend their priority */\nstatic int l_eff = 1;\nstatic void blocks(const char *who, int prio) {\n    if (prio > l_eff) l_eff = prio;\n    printf(\"%s waits, L runs at %d\\n\", who, l_eff);\n}\n\nint main(void) {\n    blocks(\"M\", 2);\n    blocks(\"H\", 5);\n    blocks(\"X\", 3);\n    l_eff = 1;                       /* L unlocks: back to its base priority */\n    printf(\"unlock, L at %d, mutex goes to %s\\n\", l_eff, \"H\");\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "M waits, L runs at 2\nH waits, L runs at 5\nX waits, L runs at 5\nunlock, L at 1, mutex goes to H\n",
+   "hint": {
+    "en": "The holder runs at the highest priority among itself and all tasks blocked on its mutex. 2, then 5, and 3 does not lower it. Unlocking returns to the base priority, and the mutex goes to the highest-priority waiter.",
+    "es": "El dueño corre con la mayor prioridad entre la suya y la de todas las tareas bloqueadas en su mutex. 2, luego 5, y 3 no la baja. Al soltarlo vuelve a su prioridad base, y el mutex pasa a quien espera con mayor prioridad."
+   }
+  },
+  {
+   "id": "emb-stack-paint",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Read the high-water mark",
+    "es": "Lee la marca de agua alta"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\n#define N 16\nstatic uint32_t stack[N];          /* grows down: stack[N-1] is used first */\n\nstatic int unused(void) {\n    int n = 0;\n    while (n < N && stack[n] == 0xA5A5A5A5u) n++;\n    return n;\n}\n\nint main(void) {\n    for (int i = 0; i < N; i++) stack[i] = 0xA5A5A5A5u;\n    for (int i = 0; i < 6; i++) stack[N - 1 - i] = 0;      /* a call 6 words deep */\n    printf(\"%d\\n\", unused());\n    for (int i = 0; i < 11; i++) stack[N - 1 - i] = 7;     /* an interrupt on top: 11 deep */\n    printf(\"%d\\n\", unused());\n    for (int i = 0; i < 3; i++) stack[N - 1 - i] = 1;      /* later, only 3 deep */\n    printf(\"%d\\n\", unused());\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "10\n5\n5\n",
+   "hint": {
+    "en": "Count untouched words from index 0 up. 16 - 6 = 10, then 16 - 11 = 5. A later shallow call cannot repaint the stack, so the mark stays at 5.",
+    "es": "Cuenta las palabras sin tocar desde el índice 0. 16 - 6 = 10, luego 16 - 11 = 5. Una llamada posterior menos profunda no vuelve a pintar la pila, así que la marca se queda en 5."
+   }
+  }
+ ],
+ "emb-signals-control": [
+  {
+   "id": "emb-alias-fold",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Where does it fold?",
+    "es": "¿Dónde se pliega?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nstatic unsigned alias_of(unsigned f, unsigned fs) {\n    unsigned r = f % fs;\n    return r <= fs / 2 ? r : fs - r;\n}\n\nint main(void) {\n    const unsigned fs = 8000;          /* 8 kHz sampling */\n    const unsigned f[] = {1000, 3900, 4100, 7000, 9000};\n    for (int i = 0; i < 5; i++) printf(\"%u -> %u\\n\", f[i], alias_of(f[i], fs));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "1000 -> 1000\n3900 -> 3900\n4100 -> 3900\n7000 -> 1000\n9000 -> 1000\n",
+   "hint": {
+    "en": "Take f mod 8000; if the remainder is above 4000, use 8000 minus it. 4100 -> 3900, 7000 -> 1000, 9000 mod 8000 = 1000.",
+    "es": "Calcula f mod 8000; si el resto supera 4000, usa 8000 menos ese resto. 4100 -> 3900, 7000 -> 1000, 9000 mod 8000 = 1000."
+   }
+  },
+  {
+   "id": "emb-q15-ops",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Q15 operations",
+    "es": "Operaciones en Q15"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\nstatic int16_t sat(int32_t x) { return (int16_t) (x > 32767 ? 32767 : x < -32768 ? -32768 : x); }\nstatic int16_t mul(int16_t a, int16_t b) {          /* inputs here keep the product >= 0 */\n    return sat(((int32_t) a * b + 16384) / 32768);\n}\n\nint main(void) {\n    int16_t half = 0x4000, quarter = 0x2000;\n    printf(\"0x%04X\\n\", (unsigned) (uint16_t) mul(half, quarter));\n    printf(\"0x%04X\\n\", (unsigned) (uint16_t) sat((int32_t) half + half));\n    printf(\"0x%04X\\n\", (unsigned) (uint16_t) sat((int32_t) half + quarter));\n    printf(\"0x%04X\\n\", (unsigned) (uint16_t) mul(-32768, -32768));\n    printf(\"0x%04X\\n\", (unsigned) (uint16_t) (int16_t) -quarter);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0x1000\n0x7FFF\n0x6000\n0x7FFF\n0xE000\n",
+   "hint": {
+    "en": "0.5 x 0.25 = 0.125 = 0x1000. 0.5 + 0.5 = 1.0 saturates to 0x7FFF. 0.5 + 0.25 = 0x6000. -1 x -1 saturates. -0.25 is 0xE000 in two's complement.",
+    "es": "0.5 x 0.25 = 0.125 = 0x1000. 0.5 + 0.5 = 1.0 se satura a 0x7FFF. 0.5 + 0.25 = 0x6000. -1 x -1 se satura. -0.25 es 0xE000 en complemento a dos."
+   }
+  },
+  {
+   "id": "emb-fir-taps",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Run a 3-tap FIR",
+    "es": "Ejecuta un FIR de 3 coeficientes"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* 3-tap FIR: y[n] = (x[n] + 2 x[n-1] + x[n-2]) / 4 */\nint main(void) {\n    const int x[] = {0, 8, 8, 8, 0, 0, 4};\n    int x1 = 0, x2 = 0;\n    for (int n = 0; n < 7; n++) {\n        int y = (x[n] + 2 * x1 + x2) / 4;\n        printf(n ? \" %d\" : \"%d\", y);\n        x2 = x1; x1 = x[n];\n    }\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0 2 6 8 6 2 1\n",
+   "hint": {
+    "en": "y = (x[n] + 2 x[n-1] + x[n-2]) / 4 with integer division. At n = 1: (8 + 0 + 0) / 4 = 2. At n = 6: (4 + 0 + 0) / 4 = 1.",
+    "es": "y = (x[n] + 2 x[n-1] + x[n-2]) / 4 con división entera. En n = 1: (8 + 0 + 0) / 4 = 2. En n = 6: (4 + 0 + 0) / 4 = 1."
+   }
+  },
+  {
+   "id": "emb-ema-stall",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Where does the average stop?",
+    "es": "¿Dónde se detiene el promedio?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nint main(void) {\n    int y = 0;\n    for (int n = 1; n <= 4; n++) {\n        y += (100 - y) >> 2;           /* (100 - y) is never negative here */\n        printf(\"%d\\n\", y);\n    }\n    for (int n = 0; n < 100; n++) y += (100 - y) >> 2;\n    printf(\"%d\\n\", y);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "25\n43\n57\n67\n97\n",
+   "hint": {
+    "en": "Each step adds floor((100 - y) / 4): 25, 43, 57, 67, ... The update becomes 0 once 100 - y < 4, so y stops at 97.",
+    "es": "Cada paso suma piso((100 - y) / 4): 25, 43, 57, 67, ... La actualización vale 0 cuando 100 - y < 4, así que y se detiene en 97."
+   }
+  },
+  {
+   "id": "emb-pi-windup",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "PI with anti-windup",
+    "es": "PI con anti-windup"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* PI with output limits and conditional integration (anti-windup) */\nint main(void) {\n    const int meas[] = {0, 20, 60, 90, 100};\n    int integ = 0;\n    for (int k = 0; k < 5; k++) {\n        int e = 100 - meas[k];\n        int u_try = 2 * e + (integ + e) / 2;\n        if (u_try <= 200) integ += e;            /* stop integrating when saturated */\n        int u = 2 * e + integ / 2;\n        if (u > 200) u = 200;\n        printf(\"e=%d integ=%d u=%d\\n\", e, integ, u);\n    }\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "e=100 integ=0 u=200\ne=80 integ=80 u=200\ne=40 integ=120 u=140\ne=10 integ=130 u=85\ne=0 integ=130 u=65\n",
+   "hint": {
+    "en": "Step 0: u_try = 200 + 50 = 250 > 200, so the integral stays 0 and u is clamped to 200. Step 1: u_try = 160 + 40 = 200, allowed, integ = 80. Then 120 and 130.",
+    "es": "Paso 0: u_try = 200 + 50 = 250 > 200, así que la integral sigue en 0 y u se limita a 200. Paso 1: u_try = 160 + 40 = 200, permitido, integ = 80. Luego 120 y 130."
+   }
+  },
+  {
+   "id": "emb-turnstile-fsm",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "A turnstile state machine",
+    "es": "Una máquina de estados de torniquete"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\ntypedef enum { LOCKED, UNLOCKED, ALARM } State;\ntypedef enum { COIN, PUSH, FORCE, RESET } Event;\nstatic const char *name[] = {\"LOCKED\", \"UNLOCKED\", \"ALARM\"};\n\n/* next[state][event] */\nstatic const State next[3][4] = {\n    /* LOCKED   */ {UNLOCKED, LOCKED, ALARM, LOCKED},\n    /* UNLOCKED */ {UNLOCKED, LOCKED, UNLOCKED, UNLOCKED},\n    /* ALARM    */ {ALARM, ALARM, ALARM, LOCKED},\n};\n\nint main(void) {\n    const Event ev[] = {PUSH, COIN, COIN, PUSH, FORCE, COIN, RESET};\n    State s = LOCKED;\n    for (int i = 0; i < 7; i++) s = next[s][ev[i]];\n    printf(\"%s\\n\", name[s]);\n    s = LOCKED;\n    int wasted = 0, alarms = 0;\n    for (int i = 0; i < 7; i++) {\n        if (ev[i] == COIN && s == UNLOCKED) wasted++;\n        if (next[s][ev[i]] == ALARM && s != ALARM) alarms++;\n        s = next[s][ev[i]];\n    }\n    printf(\"wasted %d, alarms %d\\n\", wasted, alarms);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "LOCKED\nwasted 1, alarms 1\n",
+   "hint": {
+    "en": "Walk the table: PUSH in LOCKED stays LOCKED, COIN unlocks, a second COIN is wasted, PUSH locks, FORCE raises the alarm, COIN is ignored in ALARM, RESET locks again.",
+    "es": "Recorre la tabla: PUSH en LOCKED sigue en LOCKED, COIN desbloquea, una segunda COIN se desperdicia, PUSH bloquea, FORCE activa la alarma, COIN se ignora en ALARM y RESET vuelve a bloquear."
+   }
+  }
+ ],
+ "emb-low-power-reliability": [
+  {
+   "id": "emb-break-even",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Is stop mode worth it?",
+    "es": "¿Conviene el modo stop?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nint main(void) {\n    /* sleep 800 uA; stop 2 uA but waking costs 25 us at 3000 uA */\n    const unsigned sleep_ua = 800, stop_ua = 2, run_ua = 3000, wake_us = 25;\n    unsigned cost = run_ua * wake_us;                 /* uA*us spent waking */\n    unsigned save = sleep_ua - stop_ua;               /* uA saved per us asleep */\n    printf(\"%u %u\\n\", cost, save);\n    printf(\"%u\\n\", (cost + save - 1) / save);         /* break-even, rounded up */\n    const unsigned gaps[] = {50, 100, 1000};\n    for (int i = 0; i < 3; i++)\n        printf(\"%u %s\\n\", gaps[i], stop_ua * gaps[i] + cost < sleep_ua * gaps[i] ? \"stop\" : \"sleep\");\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "75000 798\n94\n50 sleep\n100 stop\n1000 stop\n",
+   "hint": {
+    "en": "cost = 3000 x 25 = 75000 and save = 800 - 2 = 798. Round 75000 / 798 up. For each gap compare 2 x gap + 75000 with 800 x gap.",
+    "es": "costo = 3000 x 25 = 75000 y ahorro = 800 - 2 = 798. Redondea hacia arriba 75000 / 798. Para cada intervalo compara 2 x intervalo + 75000 con 800 x intervalo."
+   }
+  },
+  {
+   "id": "emb-ab-boot",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Which slot boots?",
+    "es": "¿Qué ranura arranca?"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\n/* active image A is confirmed; B was just installed and is pending */\nint main(void) {\n    char active = 'A';\n    char pending = 'B';\n    int trials = 0;\n    const int healthy[] = {0, 0, 1, 1};          /* does the image that booted confirm itself? */\n    for (int boot = 0; boot < 4; boot++) {\n        char run;\n        if (pending && trials < 2) { trials++; run = pending; }\n        else { pending = 0; run = active; }\n        if (run == pending && healthy[boot]) { active = run; pending = 0; }\n        printf(\"%c\", run);\n    }\n    printf(\" %c\\n\", active);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "BBAA A\n",
+   "hint": {
+    "en": "B is pending and gets 2 trials; it is unhealthy in both, so it never confirms. On the third boot the trials are used up: pending is cleared and A boots from then on.",
+    "es": "B está pendiente y tiene 2 intentos; falla en ambos, así que nunca se confirma. En el tercer arranque los intentos se acabaron: se borra la marca de pendiente y desde entonces arranca A."
+   }
+  },
+  {
+   "id": "emb-nor-program",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Programming NOR flash",
+    "es": "Programar flash NOR"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\nint main(void) {\n    uint8_t cell = 0xFF;                 /* erased */\n    cell &= 0xA5;                         /* program */\n    printf(\"0x%02X\\n\", (unsigned) cell);\n    cell &= 0x0F;                         /* program again without erasing */\n    printf(\"0x%02X\\n\", (unsigned) cell);\n    cell &= 0xF0;\n    printf(\"0x%02X\\n\", (unsigned) cell);\n    cell = 0xFF;                          /* sector erase */\n    cell &= 0x3C;\n    printf(\"0x%02X %d\\n\", (unsigned) cell, cell == 0x3C);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "0xA5\n0x05\n0x00\n0x3C 1\n",
+   "hint": {
+    "en": "Each program is AND: 0xFF & 0xA5 = 0xA5, then & 0x0F = 0x05, then & 0xF0 = 0x00. After an erase the cell is 0xFF again.",
+    "es": "Cada programación es un AND: 0xFF & 0xA5 = 0xA5, luego & 0x0F = 0x05, luego & 0xF0 = 0x00. Tras un borrado la celda vuelve a 0xFF."
+   }
+  },
+  {
+   "id": "emb-kv-log",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Read the settings log",
+    "es": "Lee la bitácora de ajustes"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\n/* records of key, value, check = key ^ value ^ 0x5A; 0xFF key = empty */\nstatic const uint8_t log_[][3] = {\n    {1, 10, 0x51}, {2, 50, 0x6A}, {1, 11, 0x50},   /* checks are correct */\n    {1, 12, 0x00},                                  /* power cut: wrong check */\n    {2, 51, 0x6B}, {0xFF, 0xFF, 0xFF},\n};\n\nint main(void) {\n    int val[3] = {-1, -1, -1}, used = 0;\n    for (int i = 0; i < 6; i++) {\n        if (log_[i][0] == 0xFF) break;\n        used++;\n        if ((log_[i][0] ^ log_[i][1] ^ 0x5A) != log_[i][2]) continue;\n        val[log_[i][0]] = log_[i][1];\n    }\n    printf(\"%d %d %d\\n\", val[0], val[1], val[2]);\n    printf(\"%d\\n\", used);\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "-1 11 51\n5\n",
+   "hint": {
+    "en": "Scan until the empty record. The record with check 0x00 is invalid and skipped; the newest valid record for each key wins. Key 0 never appears. Five records are used.",
+    "es": "Recorre hasta el registro vacío. El registro con comprobación 0x00 es inválido y se salta; gana el registro válido más reciente de cada clave. La clave 0 nunca aparece. Hay cinco registros usados."
+   }
+  },
+  {
+   "id": "emb-cfsr-bits",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Decode the CFSR",
+    "es": "Decodifica el CFSR"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdint.h>\n#include <stdio.h>\n\nint main(void) {\n    const uint32_t cfsr = 0x02008200u;\n    const char *name[32] = {0};\n    name[1] = \"DACCVIOL\"; name[9] = \"PRECISERR\"; name[15] = \"BFARVALID\";\n    name[16] = \"UNDEFINSTR\"; name[25] = \"DIVBYZERO\";\n    for (int b = 0; b < 32; b++)\n        if ((cfsr >> b) & 1u) printf(\"%d %s\\n\", b, name[b] ? name[b] : \"?\");\n    printf(\"MMFSR=0x%02X BFSR=0x%02X UFSR=0x%04X\\n\", (unsigned) (cfsr & 0xFFu),\n           (unsigned) ((cfsr >> 8) & 0xFFu), (unsigned) (cfsr >> 16));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "9 PRECISERR\n15 BFARVALID\n25 DIVBYZERO\nMMFSR=0x00 BFSR=0x82 UFSR=0x0200\n",
+   "hint": {
+    "en": "0x02008200: bit 9 (0x200), bit 15 (0x8000) and bit 25 (0x02000000). The low byte is MMFSR, the next byte BFSR and the top half UFSR.",
+    "es": "0x02008200: bit 9 (0x200), bit 15 (0x8000) y bit 25 (0x02000000). El byte bajo es MMFSR, el siguiente BFSR y la mitad alta UFSR."
+   }
+  },
+  {
+   "id": "emb-vote-2oo3",
+   "lang": "predict",
+   "codeLang": "c",
+   "title": {
+    "en": "Two out of three",
+    "es": "Dos de tres"
+   },
+   "prompt": {
+    "en": "What does this program print? Type the output exactly, one line per line.",
+    "es": "¿Qué imprime este programa? Escribe la salida exacta, una línea por renglón."
+   },
+   "code": "#include <stdio.h>\n\nstatic int near(int a, int b) { return a - b <= 2 && b - a <= 2; }\n\n/* 2-out-of-3: average of an agreeing pair, -1 if no two agree */\nstatic int vote(int a, int b, int c) {\n    if (near(a, b)) return (a + b) / 2;\n    if (near(a, c)) return (a + c) / 2;\n    if (near(b, c)) return (b + c) / 2;\n    return -1;\n}\n\nint main(void) {\n    printf(\"%d\\n\", vote(50, 51, 90));\n    printf(\"%d\\n\", vote(10, 70, 12));\n    printf(\"%d\\n\", vote(0, 40, 41));\n    printf(\"%d\\n\", vote(5, 30, 60));\n    return 0;\n}\n",
+   "starter": "",
+   "solution": "50\n11\n40\n-1\n",
+   "hint": {
+    "en": "Check the pairs in order a-b, a-c, b-c with a tolerance of 2 and average the first pair that agrees (integer division). 5, 30, 60 have no agreeing pair.",
+    "es": "Revisa los pares en orden a-b, a-c, b-c con tolerancia 2 y promedia el primer par que coincida (división entera). 5, 30, 60 no tienen ningún par que coincida."
    }
   }
  ],

@@ -13836,6 +13836,142 @@
     }
    }
   },
+  "emb-interrupts-timing": {
+   "topics": {
+    "Vector Tables and NVIC Priorities": {
+     "id": "O0Z1D6p7J5A",
+     "type": "video",
+     "title": "#18 interrupts Part-3: How interrupts work on ARM Cortex-M?",
+     "channel": "Quantum Leaps, LLC"
+    },
+    "Shared Data, Atomicity and Critical Sections": {
+     "id": "3ha72Y8pyD4",
+     "type": "video",
+     "title": "#20 Race Conditions: What are they and how to avoid them?",
+     "channel": "Quantum Leaps, LLC"
+    },
+    "Input Capture and Frequency Measurement": {
+     "id": "rh4pdNWKLJY",
+     "type": "video",
+     "title": "STM32 Timer Input Capture – Measure Frequency & Pulse Width using HAL | Part 4",
+     "channel": "ControllersTech"
+    },
+    "Software Timers and Tick Wraparound": {
+     "id": "b1f1Iex0Tso",
+     "type": "video",
+     "title": "Introduction to RTOS Part 8 - Software Timer | Digi-Key Electronics",
+     "channel": "DigiKey"
+    },
+    "Latency, Jitter and Deferred Work": {
+     "id": "qsflCf6ahXU",
+     "type": "video",
+     "title": "Introduction to RTOS Part 9 - Hardware Interrupts | Digi-Key Electronics",
+     "channel": "DigiKey"
+    }
+   }
+  },
+  "emb-rtos": {
+   "topics": {
+    "Tasks, TCBs and Context Switching": {
+     "id": "PKml9ki3178",
+     "type": "video",
+     "title": "#23 RTOS Part-2: Automating the context switch",
+     "channel": "Quantum Leaps, LLC"
+    },
+    "Rate-Monotonic vs EDF Schedulability": {
+     "id": "kLxxXNCrY60",
+     "type": "video",
+     "title": "#26 RTOS Part-5: What is \"real-time\"? Preemptive, priority-based scheduling",
+     "channel": "Quantum Leaps, LLC"
+    },
+    "Queues, Semaphores and Event Groups": {
+     "id": "IrDcBZX0AdY",
+     "type": "video",
+     "title": "#27 RTOS Part-6: Synchronization and communication among concurrent threads",
+     "channel": "Quantum Leaps, LLC"
+    },
+    "Priority Inversion and Inheritance": {
+     "id": "C2xKhxROmhA",
+     "type": "video",
+     "title": "Introduction to RTOS Part 11 - Priority Inversion | Digi-Key Electronics",
+     "channel": "DigiKey"
+    },
+    "Stacks, Deadlock and RTOS Pitfalls": {
+     "id": "Gv7YxOUBXMg",
+     "type": "video",
+     "title": "L10 Stack Overflow",
+     "channel": "Phil Koopman"
+    }
+   }
+  },
+  "emb-signals-control": {
+   "topics": {
+    "Sampling, Aliasing and Quantization": {
+     "id": "Jv5FU8oUWEY",
+     "type": "video",
+     "title": "The intuition behind the Nyquist-Shannon Sampling Theorem",
+     "channel": "Zach Star"
+    },
+    "Fixed-Point Arithmetic and Q Formats": {
+     "id": "gdI34n5YNIQ",
+     "type": "video",
+     "title": "Fixed Point Decimal Numbers - Including Fixed Point Arithmetic",
+     "channel": "Gary Explains"
+    },
+    "FIR and IIR Digital Filters": {
+     "id": "1e_ZB8p5n6s",
+     "type": "video",
+     "title": "The Simplest Digital Filter (STM32 Implementation) - Phil's Lab #92",
+     "channel": "Phil’s Lab"
+    },
+    "PID Control of a Simulated Plant": {
+     "id": "zOByx3Izf5U",
+     "type": "video",
+     "title": "PID Controller Implementation in Software - Phil's Lab #6",
+     "channel": "Phil’s Lab"
+    },
+    "Event-Driven State Machines": {
+     "id": "EBSxZKjgBXI",
+     "type": "video",
+     "title": "#35 State Machines Part-1: What is a state machine?",
+     "channel": "Quantum Leaps, LLC"
+    }
+   }
+  },
+  "emb-low-power-reliability": {
+   "topics": {
+    "Power Modes and Energy Budgets": {
+     "id": "DYIlM0nRLT0",
+     "type": "video",
+     "title": "ESP32 Low Power Modes Explained: Active vs Deep Sleep vs Hibernate",
+     "channel": "DroneBot Workshop"
+    },
+    "Bootloaders and Safe Firmware Updates": {
+     "id": "_hd6FITV_Hw",
+     "type": "video",
+     "title": "Bootloader Firmware Update Mechanism :: Bare Metal Programming Series 10",
+     "channel": "Low Byte Productions"
+    },
+    "Flash Storage and Memory-Constrained Design": {
+     "id": "ls5eMv4NggE",
+     "type": "video",
+     "title": "AOE | Memory: What is wear-leveling for EEPROM and NOR Flash memory?",
+     "channel": "Microchip Technology, Inc."
+    },
+    "Fault Handling and Functional Safety": {
+     "id": "EeuO87J9k6E",
+     "type": "video",
+     "title": "L26 Embedded Software Safety Overview",
+     "channel": "Phil Koopman"
+    },
+    "Capstone: A Sensor Node Tested on the Host": {
+     "id": "AfWKHK0yoq0",
+     "type": "video",
+     "title": "Test-Driven Development Guided by ZOMBIES",
+     "channel": "James Grenning"
+    }
+   }
+  },
   "alg-analysis": {
    "series": null,
    "topics": {

@@ -409,6 +409,10 @@
   "emb-io",
   "emb-comms",
   "emb-systems",
+  "emb-interrupts-timing",
+  "emb-rtos",
+  "emb-signals-control",
+  "emb-low-power-reliability",
   "alg-analysis",
   "alg-greedy-dp",
   "alg-graphs-flows",
@@ -901,7 +905,11 @@
   "hci-cognition-perception": "hci",
   "hci-interaction-design": "hci",
   "hci-evaluation-methods": "hci",
-  "hci-emerging-ethical": "hci"
+  "hci-emerging-ethical": "hci",
+  "emb-interrupts-timing": "embedded-systems",
+  "emb-rtos": "embedded-systems",
+  "emb-signals-control": "embedded-systems",
+  "emb-low-power-reliability": "embedded-systems"
  },
  "modules": [
   {
@@ -6796,6 +6804,74 @@
    "es": {
     "title": "Sistemas de tiempo real y confiables",
     "description": "Convertir un firmware que funciona en un producto que cumple sus plazos, dura con una batería y se recupera de las fallas: super-loops frente a planificadores cooperativos y tareas de un RTOS expropiativo, plazos de tiempo real con tiempo de ejecución en el peor caso, prioridades monotónicas por tasa y análisis del tiempo de respuesta, modos de bajo consumo, ciclos de trabajo y estimación de la duración de la batería, temporizadores watchdog, detección de caída de voltaje, causas de reinicio y programación defensiva al estilo de MISRA C, y pruebas del firmware en la computadora con dobles antes de las pruebas con hardware en el lazo."
+   }
+  },
+  {
+   "id": "emb-interrupts-timing",
+   "title": "Interrupts, Concurrency and Precise Timing",
+   "description": "The interrupt machinery of a Cortex-M class microcontroller in depth, simulated cycle by cycle in portable C: the vector table and NVIC with preempt and sub-priorities, tail-chaining and late arrival, data shared between ISRs and main (lost read-modify-write updates, nested critical sections, LDREX/STREX retry loops, torn multi-word reads), input capture with overflow counting and PWM input, software timers in a delta list with wraparound-safe comparisons, and interrupt latency, jitter, overruns and deferred work with DMA. The main program is a fan-speed monitor built from all of it.",
+   "difficulty": "advanced",
+   "topics": [
+    "Vector Tables and NVIC Priorities",
+    "Shared Data, Atomicity and Critical Sections",
+    "Input Capture and Frequency Measurement",
+    "Software Timers and Tick Wraparound",
+    "Latency, Jitter and Deferred Work"
+   ],
+   "es": {
+    "title": "Interrupciones, concurrencia y temporización precisa",
+    "description": "La maquinaria de interrupciones de un microcontrolador tipo Cortex-M a fondo, simulada ciclo a ciclo en C portable: la tabla de vectores y el NVIC con prioridades de expropiación y subprioridades, el encadenamiento de colas (tail-chaining) y la llegada tardía, los datos compartidos entre ISR y main (actualizaciones perdidas en lectura-modificación-escritura, secciones críticas anidadas, bucles de reintento con LDREX/STREX, lecturas partidas de varias palabras), la captura de entrada con conteo de desbordes y la entrada PWM, temporizadores de software en una lista delta con comparaciones seguras ante el desborde, y la latencia, el jitter, los desbordes de recepción y el trabajo diferido con DMA. El programa principal es un monitor de velocidad de ventilador construido con todo eso."
+   }
+  },
+  {
+   "id": "emb-rtos",
+   "title": "RTOS Internals and Real-Time Scheduling",
+   "description": "What a real-time kernel does underneath FreeRTOS or Zephyr, rebuilt as deterministic C models: task control blocks, ready bitmaps, time slicing and the PendSV context switch, rate-monotonic versus earliest-deadline-first scheduling with utilisation bounds and exact response-time analysis, queues, counting and binary semaphores and event groups, priority inversion with priority inheritance and priority ceiling, and the failures that ship in real products: stack overflows, unmeasured worst-case stacks and deadlocks from lock ordering. The main program is a tiny preemptive kernel running a data logger with and without priority inheritance.",
+   "difficulty": "advanced",
+   "topics": [
+    "Tasks, TCBs and Context Switching",
+    "Rate-Monotonic vs EDF Schedulability",
+    "Queues, Semaphores and Event Groups",
+    "Priority Inversion and Inheritance",
+    "Stacks, Deadlock and RTOS Pitfalls"
+   ],
+   "es": {
+    "title": "Funcionamiento interno de un RTOS y planificación de tiempo real",
+    "description": "Lo que hace un núcleo de tiempo real por debajo de FreeRTOS o Zephyr, reconstruido como modelos deterministas en C: bloques de control de tarea, mapas de bits de tareas listas, reparto de tiempo y el cambio de contexto con PendSV, planificación monotónica por tasa frente a primero el plazo más cercano (EDF) con cotas de utilización y análisis exacto del tiempo de respuesta, colas, semáforos contadores y binarios y grupos de eventos, la inversión de prioridad con herencia de prioridad y techo de prioridad, y las fallas que llegan a productos reales: desbordes de pila, pilas en el peor caso que nadie midió e interbloqueos por el orden de los candados. El programa principal es un pequeño núcleo expropiativo que ejecuta un registrador de datos con y sin herencia de prioridad."
+   }
+  },
+  {
+   "id": "emb-signals-control",
+   "title": "Signal Processing and Control in Fixed Point",
+   "description": "How firmware turns noisy sensor readings into decisions and actuator commands with integer math only: sampling theory, aliasing and ADC quantization with a numerically controlled oscillator, oversampling for extra bits, Q15 and Q16.16 fixed-point arithmetic with rounding, saturation and portable shifts, FIR, exponential and biquad IIR low-pass filters compared on impulses, steps and sine waves, P, PI and PID control of a simulated motor with dead time, integrator windup and anti-windup, and table-driven event-driven state machines. The main program is a sous-vide controller that samples, filters, controls and handles faults.",
+   "difficulty": "advanced",
+   "topics": [
+    "Sampling, Aliasing and Quantization",
+    "Fixed-Point Arithmetic and Q Formats",
+    "FIR and IIR Digital Filters",
+    "PID Control of a Simulated Plant",
+    "Event-Driven State Machines"
+   ],
+   "es": {
+    "title": "Procesamiento de señales y control en punto fijo",
+    "description": "Cómo el firmware convierte lecturas ruidosas de sensores en decisiones y comandos para actuadores usando solo aritmética entera: teoría de muestreo, aliasing y cuantización del ADC con un oscilador controlado numéricamente, sobremuestreo para ganar bits, aritmética de punto fijo Q15 y Q16.16 con redondeo, saturación y desplazamientos portables, filtros pasa bajas FIR, exponencial y bicuadrático IIR comparados con impulsos, escalones y senoidales, control P, PI y PID de un motor simulado con tiempo muerto, saturación del integrador y anti-windup, y máquinas de estados dirigidas por eventos basadas en tablas. El programa principal es un controlador de sous-vide que muestrea, filtra, controla y maneja fallas."
+   }
+  },
+  {
+   "id": "emb-low-power-reliability",
+   "title": "Low Power, Updates and Reliable Products",
+   "description": "What separates a prototype from a product that runs for years in the field: energy budgets with race-to-idle and break-even times for deep sleep modes, a LoRa node's daily charge and battery life, A/B bootloaders with CRC-32 verification, trial boots, rollback and anti-rollback, NOR flash rules, a power-loss-safe log-structured key/value store with wear levelling and a fixed-block pool, HardFault decoding and crash records, complement copies and 2-out-of-3 voting, and host-side tests of the node logic with fakes. The capstone simulates one full day of a battery-powered sensor node, including an over-the-air update and a watchdog reset.",
+   "difficulty": "advanced",
+   "topics": [
+    "Power Modes and Energy Budgets",
+    "Bootloaders and Safe Firmware Updates",
+    "Flash Storage and Memory-Constrained Design",
+    "Fault Handling and Functional Safety",
+    "Capstone: A Sensor Node Tested on the Host"
+   ],
+   "es": {
+    "title": "Bajo consumo, actualizaciones y productos confiables",
+    "description": "Lo que separa un prototipo de un producto que funciona durante años en campo: presupuestos de energía con correr para dormir y tiempos de equilibrio de los modos de sueño profundo, la carga diaria de un nodo LoRa y la duración de su batería, cargadores de arranque A/B con verificación CRC-32, arranques de prueba, reversión y protección contra versiones viejas, las reglas de la flash NOR, un almacén clave/valor tipo bitácora que sobrevive a cortes de energía, con nivelación de desgaste y un pool de bloques fijos, la decodificación de HardFault y los registros de fallas, copias complementadas y votación 2 de 3, y pruebas de la lógica del nodo en la computadora con dobles. El proyecto final simula un día completo de un nodo sensor a batería, con una actualización inalámbrica y un reinicio por watchdog."
    }
   },
   {

@@ -2126,6 +2126,28 @@ window.COURSE_CURRICULUM = {
           "emb-comms",
           "emb-systems"
         ]
+      },
+      {
+        "id": "emb-realtime",
+        "title": {
+          "en": "Interrupts, RTOS Internals and Real-Time Design",
+          "es": "Interrupciones, funcionamiento interno de un RTOS y diseño de tiempo real"
+        },
+        "modules": [
+          "emb-interrupts-timing",
+          "emb-rtos"
+        ]
+      },
+      {
+        "id": "emb-field-ready",
+        "title": {
+          "en": "Control, Power and Field-Ready Products",
+          "es": "Control, energía y productos listos para el campo"
+        },
+        "modules": [
+          "emb-signals-control",
+          "emb-low-power-reliability"
+        ]
       }
     ],
     "algorithms": [
@@ -121802,25 +121824,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write `BIT`, `SET_BIT`, `CLEAR_BIT`, `TOGGLE_BIT` and `READ_BIT` macros and print a byte in binary after each operation.",
           "Download the datasheet or reference manual of a board you know (Arduino Uno, Raspberry Pi Pico, an STM32 Nucleo) and find the GPIO register addresses and the reset value of the mode register.",
           "Extend the light-bar program with a fourth pattern and a second button that reverses direction, keeping every LED change to a single `BSRR` write.",
-          "Challenge: write a tiny `Reset_Handler` simulation with three globals in `.data` and two in `.bss`, and print a memory map like `arm-none-eabi-size -A` would."
+          "Challenge: write a tiny `Reset_Handler` simulation with three globals in `.data` and two in `.bss`, and print a memory map like `arm-none-eabi-size -A` would.",
+          "Write a `gpio_write_atomic(port, pin, level)` helper that uses BSRR instead of a read-modify-write of ODR, then explain in two sentences why it stays correct when an ISR drives another pin of the same port."
         ],
         "es": [
           "Calentamiento: escribe las macros `BIT`, `SET_BIT`, `CLEAR_BIT`, `TOGGLE_BIT` y `READ_BIT` e imprime un byte en binario después de cada operación.",
           "Descarga la hoja de datos o el manual de referencia de una placa que conozcas (Arduino Uno, Raspberry Pi Pico, una STM32 Nucleo) y encuentra las direcciones de los registros GPIO y el valor de reinicio del registro de modo.",
           "Amplía el programa de la barra de luces con un cuarto patrón y un segundo botón que invierta la dirección, haciendo cada cambio de LED con una sola escritura a `BSRR`.",
-          "Reto: escribe una pequeña simulación de `Reset_Handler` con tres globales en `.data` y dos en `.bss`, e imprime un mapa de memoria como lo haría `arm-none-eabi-size -A`."
+          "Reto: escribe una pequeña simulación de `Reset_Handler` con tres globales en `.data` y dos en `.bss`, e imprime un mapa de memoria como lo haría `arm-none-eabi-size -A`.",
+          "Escribe un ayudante `gpio_write_atomic(port, pin, level)` que use BSRR en lugar de una lectura-modificación-escritura de ODR, y luego explica en dos oraciones por qué sigue siendo correcto cuando una ISR maneja otro pin del mismo puerto."
         ]
       },
       "selfCheck": {
         "en": [
           "Why does `while (!(UART->SR & RXNE)) {}` hang forever when `SR` is not declared `volatile`, even though the hardware sets the bit?",
           "A pin's 2-bit mode field holds `11` and you want `01`. Why does `MODER |= 1u << (2 * pin)` not work, and what is the correct code?",
-          "Your global `int counter = 5;` reads as garbage inside `main()` on a new board bring-up. Which part of the startup code is probably missing?"
+          "Your global `int counter = 5;` reads as garbage inside `main()` on a new board bring-up. Which part of the startup code is probably missing?",
+          "`uint8_t reg = 0x0F;` Why is `~reg == 0xF0` false, and how do you write the comparison you meant?"
         ],
         "es": [
           "¿Por qué `while (!(UART->SR & RXNE)) {}` se queda colgado para siempre cuando `SR` no está declarado `volatile`, aunque el hardware ponga el bit en 1?",
           "El campo de modo de 2 bits de un pin vale `11` y quieres `01`. ¿Por qué no funciona `MODER |= 1u << (2 * pin)` y cuál es el código correcto?",
-          "Tu global `int counter = 5;` se lee como basura dentro de `main()` al poner en marcha una placa nueva. ¿Qué parte del código de arranque probablemente falta?"
+          "Tu global `int counter = 5;` se lee como basura dentro de `main()` al poner en marcha una placa nueva. ¿Qué parte del código de arranque probablemente falta?",
+          "`uint8_t reg = 0x0F;` ¿Por qué `~reg == 0xF0` es falso, y cómo escribes la comparación que querías?"
         ]
       },
       "definitions": [
@@ -122055,6 +122081,56 @@ window.COURSE_CURRICULUM = {
             "en": "`ODR |= mask` is read, modify, write: an ISR changing the same port between the read and the write loses its change. A single `BSRR` store cannot be interrupted halfway.",
             "es": "`ODR |= mask` es leer, modificar y escribir: si una ISR cambia el mismo puerto entre la lectura y la escritura, su cambio se pierde. Una sola escritura a `BSRR` no se puede interrumpir a la mitad."
           }
+        },
+        {
+          "question": {
+            "en": "An STM32 port has ODR = 0x0011. Firmware writes BSRR = 0x00100002. What is ODR afterwards?",
+            "es": "Un puerto de STM32 tiene ODR = 0x0011. El firmware escribe BSRR = 0x00100002. ¿Cuánto vale ODR después?"
+          },
+          "options": {
+            "en": [
+              "0x0003",
+              "0x0001",
+              "0x0012",
+              "0x0013"
+            ],
+            "es": [
+              "0x0003",
+              "0x0001",
+              "0x0012",
+              "0x0013"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The low half sets pin 1 (0x0002); the high half 0x0010 resets pin 4. 0x0011 with pin 4 cleared and pin 1 set is 0x0003, in one atomic write.",
+            "es": "La mitad baja enciende el pin 1 (0x0002); la mitad alta 0x0010 apaga el pin 4. 0x0011 con el pin 4 apagado y el pin 1 encendido es 0x0003, en una sola escritura atómica."
+          }
+        },
+        {
+          "question": {
+            "en": "In the linker script, where does the initial value of an initialised global variable live, and where does the variable itself live at run time?",
+            "es": "En el script del enlazador, ¿dónde vive el valor inicial de una variable global inicializada, y dónde vive la variable en tiempo de ejecución?"
+          },
+          "options": {
+            "en": [
+              "The value in RAM, the variable in flash",
+              "Both in RAM",
+              "Both in flash",
+              "The value in flash (load address), the variable in RAM (run address); startup code copies it"
+            ],
+            "es": [
+              "El valor en RAM y la variable en flash",
+              "Ambos en RAM",
+              "Ambos en flash",
+              "El valor en flash (dirección de carga) y la variable en RAM (dirección de ejecución); el código de arranque lo copia"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": ".data has a load address in flash (AT> FLASH) and a run address in RAM (> RAM). Reset_Handler copies it before main(), which is why a missing copy loop makes globals read as garbage.",
+            "es": ".data tiene una dirección de carga en flash (AT> FLASH) y una de ejecución en RAM (> RAM). Reset_Handler la copia antes de main(), por eso si falta el bucle de copia las variables globales se leen como basura."
+          }
         }
       ]
     },
@@ -122128,25 +122204,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: for a 48 MHz clock, find PSC and ARR for 1 kHz, 50 Hz and 2 Hz. Which ones need a prescaler greater than 0?",
           "Change the debouncer threshold from 5 to 2 and to 15 samples. What breaks at each extreme with the same input trace?",
           "Add a \"hold for 1 second\" action to the fan controller: a long press enters a boost mode that runs the fan at 100% for 5 seconds.",
-          "Challenge: write a 32-bit tick counter that an ISR increments, and a `get_ticks()` for an 8-bit CPU that reads it safely without disabling interrupts (hint: read twice until two reads agree)."
+          "Challenge: write a 32-bit tick counter that an ISR increments, and a `get_ticks()` for an 8-bit CPU that reads it safely without disabling interrupts (hint: read twice until two reads agree).",
+          "Replace the fan controller's 4-sample moving average with an integrator debouncer for the button and an EMA with 4 extra fraction bits for the temperature, and compare how quickly each reacts to a 1 C step."
         ],
         "es": [
           "Calentamiento: para un reloj de 48 MHz, encuentra PSC y ARR para 1 kHz, 50 Hz y 2 Hz. ¿Cuáles necesitan un preescalador mayor que 0?",
           "Cambia el umbral del filtro antirrebote de 5 a 2 y a 15 muestras. ¿Qué se rompe en cada extremo con la misma traza de entrada?",
           "Agrega al controlador del ventilador una acción de \"mantener 1 segundo\": una pulsación larga entra a un modo turbo que pone el ventilador al 100% durante 5 segundos.",
-          "Reto: escribe un contador de ticks de 32 bits que incremente una ISR y una función `get_ticks()` para una CPU de 8 bits que lo lea de forma segura sin desactivar interrupciones (pista: lee dos veces hasta que dos lecturas coincidan)."
+          "Reto: escribe un contador de ticks de 32 bits que incremente una ISR y una función `get_ticks()` para una CPU de 8 bits que lo lea de forma segura sin desactivar interrupciones (pista: lee dos veces hasta que dos lecturas coincidan).",
+          "Reemplaza en el controlador del ventilador el promedio móvil de 4 muestras por un antirrebote integrador para el botón y un EMA con 4 bits de fracción extra para la temperatura, y compara qué tan rápido reacciona cada uno a un escalón de 1 C."
         ]
       },
       "selfCheck": {
         "en": [
           "A 72 MHz timer must overflow every 20 ms. Why can you not just set ARR = 1,439,999, and what do you do instead?",
           "An ISR sets `data_ready = 1` and the main loop spins on `while (!data_ready) {}`. It works at -O0 and hangs at -O2. Why, and what is the fix?",
-          "Why does a debounced button respond about 5 ms after the press instead of instantly, and why is that acceptable?"
+          "Why does a debounced button respond about 5 ms after the press instead of instantly, and why is that acceptable?",
+          "Converting 12-bit ADC counts to millivolts with `counts * 3300 / 4095` gives 0 mV for a reading of 1. Why, and how do you round correctly?"
         ],
         "es": [
           "Un temporizador a 72 MHz debe desbordarse cada 20 ms. ¿Por qué no puedes simplemente poner ARR = 1,439,999 y qué haces en su lugar?",
           "Una ISR pone `data_ready = 1` y el ciclo principal espera con `while (!data_ready) {}`. Funciona con -O0 y se cuelga con -O2. ¿Por qué y cómo se arregla?",
-          "¿Por qué un botón sin rebote responde unos 5 ms después de la pulsación en lugar de al instante, y por qué eso es aceptable?"
+          "¿Por qué un botón sin rebote responde unos 5 ms después de la pulsación en lugar de al instante, y por qué eso es aceptable?",
+          "Convertir cuentas de un ADC de 12 bits a milivoltios con `counts * 3300 / 4095` da 0 mV para una lectura de 1. ¿Por qué, y cómo se redondea correctamente?"
         ]
       },
       "definitions": [
@@ -122381,6 +122461,56 @@ window.COURSE_CURRICULUM = {
             "en": "A 10-bit ADC spans 0..1023, so 512 is about half of VREF: 512 x 5.0 / 1023 = 2.50 V.",
             "es": "Un ADC de 10 bits abarca 0..1023, así que 512 es aproximadamente la mitad de VREF: 512 x 5.0 / 1023 = 2.50 V."
           }
+        },
+        {
+          "question": {
+            "en": "An integrator debouncer counts up on 1 and down on 0, clamped to 0..3, and switches its output at 3 and 0. Why does it reject a single-sample glitch?",
+            "es": "Un antirrebote integrador cuenta hacia arriba con 1 y hacia abajo con 0, limitado a 0..3, y cambia su salida en 3 y en 0. ¿Por qué rechaza una falla de una sola muestra?"
+          },
+          "options": {
+            "en": [
+              "One opposite sample only moves the count by one step, far from the opposite threshold",
+              "It samples only on rising edges",
+              "It uses an interrupt per edge",
+              "It ignores all inputs for 3 ms after a change"
+            ],
+            "es": [
+              "Una sola muestra opuesta solo mueve la cuenta un paso, lejos del umbral opuesto",
+              "Muestrea solo en los flancos de subida",
+              "Usa una interrupción por flanco",
+              "Ignora todas las entradas durante 3 ms después de un cambio"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The output only changes when the count reaches the far end, which needs several samples in a row (or a clear majority) of the new level. Hysteresis between 0 and 3 does the filtering.",
+            "es": "La salida solo cambia cuando la cuenta llega al extremo opuesto, lo que necesita varias muestras seguidas (o una clara mayoría) del nuevo nivel. La histéresis entre 0 y 3 hace el filtrado."
+          }
+        },
+        {
+          "question": {
+            "en": "A 16-bit timer runs at 1 MHz. What is the longest interval it can measure without counting overflows?",
+            "es": "Un temporizador de 16 bits corre a 1 MHz. ¿Cuál es el intervalo más largo que puede medir sin contar desbordes?"
+          },
+          "options": {
+            "en": [
+              "About 4295 s",
+              "65.535 us",
+              "1 ms",
+              "About 65.5 ms"
+            ],
+            "es": [
+              "Unos 4295 s",
+              "65.535 us",
+              "1 ms",
+              "Unos 65.5 ms"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "65536 ticks of 1 us is 65.536 ms. Longer intervals need an overflow counter or a slower timer clock (larger prescaler) at the cost of resolution.",
+            "es": "65536 ticks de 1 us son 65.536 ms. Intervalos más largos necesitan un contador de desbordes o un reloj de temporizador más lento (un preescalador mayor), a costa de resolución."
+          }
         }
       ]
     },
@@ -122454,25 +122584,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write out the 8N1 frame for the bytes `H` and `i`, and work out how long \"Hi\\r\\n\" takes at 9600 and at 115200 baud.",
           "Make the ring buffer report its high-water mark (the maximum count ever reached) and use it to choose a buffer size for a 115200-baud stream read every 5 ms.",
           "Add a `READ_REG <reg>` command to the sensor node that returns any TMP102 register, and a host-side function that builds frames with the right CRC.",
-          "Challenge: implement a CRC-8 lookup table (256 entries generated at start-up) and check that it gives the same results as the bitwise version for every byte of a test message."
+          "Challenge: implement a CRC-8 lookup table (256 entries generated at start-up) and check that it gives the same results as the bitwise version for every byte of a test message.",
+          "Wrap the framed protocol from this module in SLIP: escape END and ESC bytes on transmit, undo the escaping in the parser, and test it with a payload that contains 0xC0 and 0xDB."
         ],
         "es": [
           "Calentamiento: escribe la trama 8N1 de los bytes `H` e `i`, y calcula cuánto tarda \"Hi\\r\\n\" a 9600 y a 115200 baudios.",
           "Haz que el búfer circular reporte su nivel máximo (la mayor cantidad alcanzada) y úsalo para elegir el tamaño del búfer para un flujo a 115200 baudios que se lee cada 5 ms.",
           "Agrega al nodo sensor un comando `READ_REG <reg>` que devuelva cualquier registro del TMP102, y una función del lado del host que arme tramas con el CRC correcto.",
-          "Reto: implementa una tabla de consulta para CRC-8 (256 entradas generadas al arrancar) y comprueba que da los mismos resultados que la versión bit a bit para cada byte de un mensaje de prueba."
+          "Reto: implementa una tabla de consulta para CRC-8 (256 entradas generadas al arrancar) y comprueba que da los mismos resultados que la versión bit a bit para cada byte de un mensaje de prueba.",
+          "Envuelve el protocolo con tramas de este módulo en SLIP: escapa los bytes END y ESC al transmitir, deshaz el escape en el analizador y pruébalo con una carga útil que contenga 0xC0 y 0xDB."
         ]
       },
       "selfCheck": {
         "en": [
           "Why does a 16 MHz AVR talk reliably at 9600 baud but produce occasional garbage at 115200, and what are two ways to fix it?",
           "Your I2C read always returns NACK right after the address byte. List three likely causes.",
-          "Why does the parser go back to waiting for the sync byte after a bad CRC instead of trying to use the bytes it already has?"
+          "Why does the parser go back to waiting for the sync byte after a bad CRC instead of trying to use the bytes it already has?",
+          "A sensor datasheet says its I2C address is 0x90 for writing and 0x91 for reading, but your HAL wants a 7-bit address. Which value do you pass, and why do both conventions exist?"
         ],
         "es": [
           "¿Por qué un AVR a 16 MHz se comunica de forma confiable a 9600 baudios pero produce basura de vez en cuando a 115200, y cuáles son dos formas de arreglarlo?",
           "Tu lectura I2C siempre devuelve NACK justo después del byte de dirección. Enumera tres causas probables.",
-          "¿Por qué el analizador vuelve a esperar el byte de sincronía después de un CRC incorrecto en lugar de intentar usar los bytes que ya tiene?"
+          "¿Por qué el analizador vuelve a esperar el byte de sincronía después de un CRC incorrecto en lugar de intentar usar los bytes que ya tiene?",
+          "La hoja de datos de un sensor dice que su dirección I2C es 0x90 para escribir y 0x91 para leer, pero tu HAL quiere una dirección de 7 bits. ¿Qué valor pasas, y por qué existen ambas convenciones?"
         ]
       },
       "definitions": [
@@ -122707,6 +122841,56 @@ window.COURSE_CURRICULUM = {
             "en": "0xAA can occur in a payload, so a receiver joining mid-stream may lock onto a false start, and bit errors change values silently. The CRC rejects both cases with very high probability.",
             "es": "0xAA puede aparecer en una carga útil, así que un receptor que se une a mitad del flujo puede engancharse a un inicio falso, y los errores de bits cambian valores sin avisar. El CRC rechaza ambos casos con una probabilidad muy alta."
           }
+        },
+        {
+          "question": {
+            "en": "In SLIP framing, how is a data byte 0xC0 (END) sent?",
+            "es": "En el entramado SLIP, ¿cómo se envía un byte de datos 0xC0 (END)?"
+          },
+          "options": {
+            "en": [
+              "As 0xDB 0xDC",
+              "It cannot be sent",
+              "As 0xDB 0xDD",
+              "As 0xC0 0xC0"
+            ],
+            "es": [
+              "Como 0xDB 0xDC",
+              "No se puede enviar",
+              "Como 0xDB 0xDD",
+              "Como 0xC0 0xC0"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "END inside the data becomes ESC followed by 0xDC, and ESC itself becomes ESC 0xDD, so a raw 0xC0 always means a frame boundary.",
+            "es": "END dentro de los datos se convierte en ESC seguido de 0xDC, y el propio ESC se convierte en ESC 0xDD, así que un 0xC0 suelto siempre significa un límite de trama."
+          }
+        },
+        {
+          "question": {
+            "en": "Two devices with the same fixed I2C address must share one bus. What is a common solution?",
+            "es": "Dos dispositivos con la misma dirección I2C fija deben compartir un bus. ¿Cuál es una solución común?"
+          },
+          "options": {
+            "en": [
+              "Send each command twice",
+              "Remove the pull-up resistors from one of them",
+              "Run them at different clock speeds",
+              "Use an address-select pin if the part has one, or an I2C multiplexer, or put them on separate buses"
+            ],
+            "es": [
+              "Enviar cada comando dos veces",
+              "Quitar las resistencias pull-up de uno de ellos",
+              "Hacerlos funcionar a velocidades de reloj distintas",
+              "Usar un pin de selección de dirección si el chip lo tiene, o un multiplexor I2C, o ponerlos en buses separados"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Both would ACK and drive SDA at the same time. Many parts offer address pins (A0, A1); otherwise a mux such as the TCA9548A or a second bus separates them.",
+            "es": "Ambos responderían con ACK y manejarían SDA al mismo tiempo. Muchos chips ofrecen pines de dirección (A0, A1); si no, un multiplexor como el TCA9548A o un segundo bus los separa."
+          }
         }
       ]
     },
@@ -122782,25 +122966,29 @@ window.COURSE_CURRICULUM = {
           "Warm-up: add a fourth task to the cooperative scheduler that runs every 70 ms and print how many times each task ran in 1 second.",
           "Take three tasks with C = 1, 2, 4 ms and T = 5, 10, 20 ms. Compute U, compare with the RM bound, run response-time analysis and check the result with the simulator.",
           "Measure (or look up) the run and sleep currents of a board you own and estimate its life on two AA cells when it wakes every 10 seconds.",
-          "Challenge: add a test to the door-alarm suite that fails if the alarm triggers at 29.999 s, then deliberately break the comparison with `>` and watch the suite catch it."
+          "Challenge: add a test to the door-alarm suite that fails if the alarm triggers at 29.999 s, then deliberately break the comparison with `>` and watch the suite catch it.",
+          "Add a reset-cause history to the watchdog example: keep the last 8 causes in .noinit RAM with a checksum, enter a safe mode after 3 watchdog resets in a row, and leave it after one clean power-on."
         ],
         "es": [
           "Calentamiento: agrega al planificador cooperativo una cuarta tarea que se ejecute cada 70 ms e imprime cuántas veces se ejecutó cada tarea en 1 segundo.",
           "Toma tres tareas con C = 1, 2, 4 ms y T = 5, 10, 20 ms. Calcula U, compárala con la cota RM, haz el análisis de tiempo de respuesta y comprueba el resultado con el simulador.",
           "Mide (o busca) las corrientes en ejecución y en sueño de una placa que tengas y estima cuánto dura con dos pilas AA si despierta cada 10 segundos.",
-          "Reto: agrega a las pruebas de la alarma de puerta una que falle si la alarma se activa a los 29.999 s, luego rompe a propósito la comparación con `>` y mira cómo las pruebas lo detectan."
+          "Reto: agrega a las pruebas de la alarma de puerta una que falle si la alarma se activa a los 29.999 s, luego rompe a propósito la comparación con `>` y mira cómo las pruebas lo detectan.",
+          "Agrega al ejemplo del watchdog un historial de causas de reinicio: guarda las últimas 8 causas en RAM .noinit con una suma de verificación, entra en modo seguro tras 3 reinicios seguidos por watchdog y sal de él tras un encendido limpio."
         ]
       },
       "selfCheck": {
         "en": [
           "Two tasks have C = 2 ms, T = 5 ms and C = 5 ms, T = 10 ms. U = 0.9 is above the RM bound of 0.828. Is the set schedulable under rate-monotonic priorities?",
           "A sensor wakes every 60 s and is active for 27 ms at about 4 mA, and sleeps at 1.2 uA. Which part dominates the average current?",
-          "Why should a watchdog be kicked from the main loop rather than from a 1 ms timer interrupt?"
+          "Why should a watchdog be kicked from the main loop rather than from a 1 ms timer interrupt?",
+          "Three periodic tasks have periods of 4, 6 and 10 ms. Over what interval must you simulate the schedule to see every possible pattern, and how many jobs of each task does it contain?"
         ],
         "es": [
           "Dos tareas tienen C = 2 ms, T = 5 ms y C = 5 ms, T = 10 ms. U = 0.9 supera la cota RM de 0.828. ¿El conjunto es planificable con prioridades monotónicas por tasa?",
           "Un sensor despierta cada 60 s y está activo 27 ms a unos 4 mA, y duerme a 1.2 uA. ¿Qué parte domina la corriente promedio?",
-          "¿Por qué hay que recargar un watchdog desde el ciclo principal y no desde una interrupción de temporizador de 1 ms?"
+          "¿Por qué hay que recargar un watchdog desde el ciclo principal y no desde una interrupción de temporizador de 1 ms?",
+          "Tres tareas periódicas tienen periodos de 4, 6 y 10 ms. ¿Durante qué intervalo hay que simular el plan para ver todos los patrones posibles, y cuántos trabajos de cada tarea contiene?"
         ]
       },
       "definitions": [
@@ -123034,6 +123222,1578 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "A fake clock can jump 49 days to test counter wrap-around in microseconds. What fakes cannot show (real timing, noise, peripheral quirks) is covered by hardware-in-the-loop tests.",
             "es": "Un reloj falso puede saltar 49 días para probar el desbordamiento del contador en microsegundos. Lo que los dobles no pueden mostrar (tiempos reales, ruido, peculiaridades de los periféricos) se cubre con pruebas de hardware en el lazo."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the hyperperiod of tasks with periods 5, 10 and 20 ms?",
+            "es": "¿Cuál es el hiperperiodo de tareas con periodos de 5, 10 y 20 ms?"
+          },
+          "options": {
+            "en": [
+              "20 ms",
+              "35 ms",
+              "1000 ms",
+              "5 ms"
+            ],
+            "es": [
+              "20 ms",
+              "35 ms",
+              "1000 ms",
+              "5 ms"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The periods are harmonic (each divides the next), so the least common multiple is simply the largest, 20 ms.",
+            "es": "Los periodos son armónicos (cada uno divide al siguiente), así que el mínimo común múltiplo es simplemente el mayor, 20 ms."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should a battery-powered product count consecutive watchdog resets?",
+            "es": "¿Por qué un producto a batería debe contar los reinicios seguidos por watchdog?"
+          },
+          "options": {
+            "en": [
+              "Because the watchdog stops after three resets",
+              "To measure the battery voltage",
+              "To calibrate the watchdog clock",
+              "To detect a crash loop and fall back to a safe or degraded mode instead of draining the battery rebooting"
+            ],
+            "es": [
+              "Porque el watchdog se detiene tras tres reinicios",
+              "Para medir el voltaje de la batería",
+              "Para calibrar el reloj del watchdog",
+              "Para detectar un bucle de fallas y pasar a un modo seguro o degradado en lugar de agotar la batería reiniciándose"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "One watchdog reset recovers from a transient hang. Repeated ones mean the fault is persistent; booting into a minimal safe mode keeps the device reachable for diagnosis or an update.",
+            "es": "Un reinicio por watchdog recupera de un bloqueo pasajero. Varios seguidos significan que la falla es persistente; arrancar en un modo seguro mínimo mantiene el equipo accesible para diagnosticarlo o actualizarlo."
+          }
+        }
+      ]
+    },
+    "emb-interrupts-timing": {
+      "minutes": 130,
+      "prerequisites": [
+        "emb-systems"
+      ],
+      "whyItMatters": {
+        "en": "Most hard embedded bugs are timing bugs: a flag lost once a week, a timeout that fires 49 days after boot, a UART that drops bytes only when the motor is running. They come from how interrupts preempt each other and from data shared across that boundary. This module takes the interrupt controller, shared-data rules and hardware timers to the depth you need to write interrupt-driven firmware that is correct by design instead of correct by luck.",
+        "es": "La mayoría de los errores embebidos difíciles son errores de tiempo: una bandera que se pierde una vez por semana, un plazo que se dispara 49 días después del arranque, una UART que pierde bytes solo cuando el motor está funcionando. Vienen de cómo se expropian las interrupciones entre sí y de los datos compartidos a través de esa frontera. Este módulo lleva el controlador de interrupciones, las reglas de datos compartidos y los temporizadores de hardware a la profundidad que necesitas para escribir firmware dirigido por interrupciones que sea correcto por diseño y no por suerte."
+      },
+      "objectives": {
+        "en": [
+          "Configure NVIC priorities with a priority grouping and predict preemption, tail-chaining and late-arrival behaviour.",
+          "Identify read-modify-write and multi-word races and fix them with nested critical sections, exclusive access or double reads.",
+          "Measure frequency, period and duty cycle with input capture, including periods longer than one timer overflow.",
+          "Implement software timers in a delta list with wraparound-safe comparisons and drift-free periodic re-arming.",
+          "Budget worst-case interrupt latency and jitter and move work out of ISRs with deferred processing and DMA."
+        ],
+        "es": [
+          "Configurar las prioridades del NVIC con un agrupamiento de prioridades y predecir la expropiación, el tail-chaining y la llegada tardía.",
+          "Identificar condiciones de carrera de lectura-modificación-escritura y de varias palabras, y corregirlas con secciones críticas anidadas, acceso exclusivo o lecturas dobles.",
+          "Medir frecuencia, periodo y ciclo de trabajo con captura de entrada, incluso periodos más largos que un desborde del temporizador.",
+          "Implementar temporizadores de software en una lista delta con comparaciones seguras ante el desborde y rearme periódico sin deriva.",
+          "Presupuestar la latencia y el jitter de interrupción en el peor caso, y sacar trabajo de las ISR con procesamiento diferido y DMA."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Timers, ISRs and volatile from Timers, Interrupts and Peripherals",
+          "Schedulers and timing analysis from Real-Time and Reliable Systems"
+        ],
+        "es": [
+          "Temporizadores, ISR y volatile de Temporizadores, interrupciones y periféricos",
+          "Planificadores y análisis de tiempos de Sistemas de tiempo real y confiables"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Preempt priority decides who can interrupt whom; sub-priority only orders pending interrupts. Lower numbers are more urgent.",
+          "volatile is not atomic: protect read-modify-write and multi-word data with save/restore critical sections, LDREX/STREX or double reads.",
+          "Keep timer values in the counter's width and compare differences, never raw values, so wraparound is handled by modular arithmetic.",
+          "Re-arm periodic work from its deadline, not from when it ran, to turn lateness into jitter instead of drift.",
+          "Latency is set by your longest critical section and higher-priority handlers: keep ISRs short and defer work to tasks or DMA."
+        ],
+        "es": [
+          "La prioridad de expropiación decide quién puede interrumpir a quién; la subprioridad solo ordena las interrupciones pendientes. Los números más bajos son más urgentes.",
+          "volatile no es atómico: protege la lectura-modificación-escritura y los datos de varias palabras con secciones críticas que guardan y restauran, LDREX/STREX o lecturas dobles.",
+          "Guarda los valores de temporizador en el ancho del contador y compara diferencias, nunca valores crudos, para que la aritmética modular resuelva el desborde.",
+          "Rearma el trabajo periódico desde su plazo, no desde cuando se ejecutó, para que el retraso se vuelva jitter y no deriva.",
+          "La latencia la fijan tu sección crítica más larga y los manejadores de mayor prioridad: mantén cortas las ISR y difiere el trabajo a tareas o al DMA."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Writing raw priority numbers into unimplemented low bits of the NVIC priority registers, so every interrupt silently gets priority 0.",
+          "Using __disable_irq()/__enable_irq() pairs inside functions that may be called from an already-protected region.",
+          "Comparing tick counts or capture values directly instead of their unsigned difference, which breaks at wraparound.",
+          "Printing, logging or doing floating-point math inside an ISR, which stretches latency for every lower-priority interrupt."
+        ],
+        "es": [
+          "Escribir números de prioridad crudos en los bits bajos no implementados de los registros de prioridad del NVIC, de modo que todas las interrupciones reciben en silencio prioridad 0.",
+          "Usar pares __disable_irq()/__enable_irq() dentro de funciones que pueden llamarse desde una región ya protegida.",
+          "Comparar directamente conteos de ticks o valores de captura en lugar de su diferencia sin signo, lo que falla en el desborde.",
+          "Imprimir, registrar o hacer cálculos de punto flotante dentro de una ISR, lo que alarga la latencia de todas las interrupciones de menor prioridad."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: with 3 preempt bits and 1 sub-priority bit, decode the priority bytes 0x20, 0x30, 0x80 and 0xF0 and list which pairs can preempt each other.",
+          "Change the NVIC example to PRIGROUP with 4 preempt bits and 0 sub bits, predict the new timeline, then run it and compare.",
+          "Add a second capture channel to the main program for a second fan and make the report print both speeds from one consistent snapshot.",
+          "Extend the delta list with timer_stop() for a timer in the middle of the list and test it by stopping D before it fires.",
+          "Challenge: measure latency on real hardware (or in a simulator such as Renode): toggle a GPIO at the start of a timer ISR, add a 10 us critical section to main, and record best, worst and jitter on a logic analyser."
+        ],
+        "es": [
+          "Calentamiento: con 3 bits de expropiación y 1 de subprioridad, decodifica los bytes de prioridad 0x20, 0x30, 0x80 y 0xF0 y enumera qué pares pueden expropiarse entre sí.",
+          "Cambia el ejemplo del NVIC a un PRIGROUP con 4 bits de expropiación y 0 de subprioridad, predice la nueva línea de tiempo, y luego ejecútalo y compara.",
+          "Agrega al programa principal un segundo canal de captura para un segundo ventilador y haz que el reporte imprima ambas velocidades a partir de una misma copia consistente.",
+          "Extiende la lista delta con timer_stop() para un temporizador en medio de la lista y pruébalo deteniendo D antes de que se dispare.",
+          "Reto: mide la latencia en hardware real (o en un simulador como Renode): conmuta un GPIO al inicio de una ISR de temporizador, agrega a main una sección crítica de 10 us y registra el mejor caso, el peor y el jitter con un analizador lógico."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "TIM2 has preempt priority 1, sub-priority 0 and USART1 has preempt 1, sub-priority 2. USART1 is running when TIM2 becomes pending. What happens, and what changes if both are pending while main runs?",
+          "Why is `volatile uint32_t flags` not enough to make `flags |= 1` safe against an ISR that also modifies flags?",
+          "A 16-bit timer at 1 MHz captured 62000 and then 2000. What is the period, and what extra information do you need when the real period might be longer than 65.536 ms?",
+          "Why does re-arming a periodic software timer from its deadline avoid drift, and when could it cause a burst of back-to-back runs?"
+        ],
+        "es": [
+          "TIM2 tiene prioridad de expropiación 1 y subprioridad 0, y USART1 tiene expropiación 1 y subprioridad 2. USART1 se está ejecutando cuando TIM2 queda pendiente. ¿Qué pasa, y qué cambia si ambas están pendientes mientras corre main?",
+          "¿Por qué `volatile uint32_t flags` no basta para que `flags |= 1` sea seguro frente a una ISR que también modifica flags?",
+          "Un temporizador de 16 bits a 1 MHz capturó 62000 y luego 2000. ¿Cuál es el periodo, y qué información adicional necesitas cuando el periodo real podría ser mayor que 65.536 ms?",
+          "¿Por qué rearmar un temporizador de software periódico desde su plazo evita la deriva, y cuándo podría causar una ráfaga de ejecuciones seguidas?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Vector Tables and NVIC Priorities",
+            "es": "Tablas de vectores y prioridades del NVIC"
+          },
+          "definition": {
+            "en": "The vector table holds the address of each exception handler (IRQ n at entry 16 + n, relocatable with VTOR). The Nested Vectored Interrupt Controller keeps pending and active bits and a priority per interrupt; PRIGROUP splits each priority into a preempt part, which decides nesting, and a sub-priority, which only orders pending requests.",
+            "es": "La tabla de vectores guarda la dirección de cada manejador de excepción (la IRQ n en la entrada 16 + n, reubicable con VTOR). El controlador de interrupciones vectorizado anidado (NVIC) lleva bits de pendiente y activa y una prioridad por interrupción; PRIGROUP divide cada prioridad en una parte de expropiación, que decide el anidamiento, y una subprioridad, que solo ordena las solicitudes pendientes."
+          }
+        },
+        {
+          "term": {
+            "en": "Shared Data, Atomicity and Critical Sections",
+            "es": "Datos compartidos, atomicidad y secciones críticas"
+          },
+          "definition": {
+            "en": "Data accessed by both an ISR and other code must be read and written atomically. Read-modify-write sequences and values wider than one bus access need a critical section (save PRIMASK, disable, restore), an exclusive-access retry loop (LDREX/STREX, C11 atomics) or a lock-free pattern such as reading twice until consistent.",
+            "es": "Los datos a los que acceden una ISR y otro código deben leerse y escribirse de forma atómica. Las secuencias de lectura-modificación-escritura y los valores más anchos que un acceso al bus necesitan una sección crítica (guardar PRIMASK, deshabilitar, restaurar), un bucle de reintento con acceso exclusivo (LDREX/STREX, atómicos de C11) o un patrón sin bloqueo como leer dos veces hasta obtener un valor consistente."
+          }
+        },
+        {
+          "term": {
+            "en": "Input Capture and Frequency Measurement",
+            "es": "Captura de entrada y medición de frecuencia"
+          },
+          "definition": {
+            "en": "A timer mode in which a signal edge copies the running counter into a capture register in hardware. The difference between successive captures, taken modulo the counter width and extended by counted overflows, gives the period; PWM input mode captures both edges to give period and duty cycle directly.",
+            "es": "Un modo del temporizador en el que un flanco de la señal copia por hardware el contador en marcha a un registro de captura. La diferencia entre capturas sucesivas, tomada módulo el ancho del contador y extendida con los desbordes contados, da el periodo; el modo de entrada PWM captura ambos flancos para dar directamente el periodo y el ciclo de trabajo."
+          }
+        },
+        {
+          "term": {
+            "en": "Software Timers and Tick Wraparound",
+            "es": "Temporizadores de software y desborde del tick"
+          },
+          "definition": {
+            "en": "Timeouts implemented in software on top of one hardware tick, typically kept in a sorted or delta list so the tick handler only checks the head. Because the tick counter wraps, expiry is tested on the unsigned difference between now and the deadline, which is valid for timeouts shorter than half the counter range.",
+            "es": "Plazos implementados por software sobre un único tick de hardware, normalmente guardados en una lista ordenada o delta para que el manejador del tick solo revise la cabeza. Como el contador de ticks da la vuelta, el vencimiento se prueba sobre la diferencia sin signo entre ahora y el plazo, lo que es válido para plazos menores que la mitad del rango del contador."
+          }
+        },
+        {
+          "term": {
+            "en": "Latency, Jitter and Deferred Work",
+            "es": "Latencia, jitter y trabajo diferido"
+          },
+          "definition": {
+            "en": "Interrupt latency is the delay from a hardware event to the first handler instruction; jitter is its variation. Both grow with critical sections and higher-priority handlers, so ISRs only capture data and signal, and the processing is deferred to the main loop, a task or a DMA-fed block handler.",
+            "es": "La latencia de interrupción es el retraso desde un evento de hardware hasta la primera instrucción del manejador; el jitter es su variación. Ambos crecen con las secciones críticas y los manejadores de mayor prioridad, así que las ISR solo capturan datos y avisan, y el procesamiento se difiere al bucle principal, a una tarea o a un manejador de bloques alimentado por DMA."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Memfault Interrupt: A Practical Guide to ARM Cortex-M Exception Handling",
+            "es": "Memfault Interrupt: guía práctica del manejo de excepciones en ARM Cortex-M (en inglés)"
+          },
+          "url": "https://interrupt.memfault.com/blog/arm-cortex-m-exceptions-and-nvic"
+        },
+        {
+          "label": {
+            "en": "Arm Cortex-M4 Devices Generic User Guide: Nested Vectored Interrupt Controller",
+            "es": "Guía de usuario genérica de los dispositivos Arm Cortex-M4: NVIC (en inglés)"
+          },
+          "url": "https://developer.arm.com/documentation/dui0553/latest/"
+        },
+        {
+          "label": {
+            "en": "ST AN4776: General-purpose timer cookbook for STM32 (input capture, PWM input)",
+            "es": "ST AN4776: recetario de temporizadores de propósito general para STM32 (captura de entrada, entrada PWM; en inglés)"
+          },
+          "url": "https://www.st.com/resource/en/application_note/an4776-generalpurpose-timer-cookbook-for-stm32-microcontrollers-stmicroelectronics.pdf"
+        },
+        {
+          "label": {
+            "en": "FreeRTOS: Software timers",
+            "es": "FreeRTOS: temporizadores de software (en inglés)"
+          },
+          "url": "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/05-Software-timers/01-Software-timers"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "With 4 implemented priority bits split 2 preempt / 2 sub, what are the preempt and sub-priority of the byte 0x90?",
+            "es": "Con 4 bits de prioridad implementados divididos en 2 de expropiación y 2 de subprioridad, ¿cuáles son la expropiación y la subprioridad del byte 0x90?"
+          },
+          "options": {
+            "en": [
+              "Preempt 9, sub 0",
+              "Preempt 2, sub 1",
+              "Preempt 1, sub 2",
+              "Preempt 0, sub 9"
+            ],
+            "es": [
+              "Expropiación 9, subprioridad 0",
+              "Expropiación 2, subprioridad 1",
+              "Expropiación 1, subprioridad 2",
+              "Expropiación 0, subprioridad 9"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The top nibble is 9 = 0b1001. Its upper two bits (10) give preempt 2 and its lower two bits (01) give sub-priority 1. The low nibble of the byte is not implemented.",
+            "es": "El nibble alto es 9 = 0b1001. Sus dos bits altos (10) dan expropiación 2 y sus dos bits bajos (01) dan subprioridad 1. El nibble bajo del byte no está implementado."
+          }
+        },
+        {
+          "question": {
+            "en": "What is tail-chaining on a Cortex-M?",
+            "es": "¿Qué es el tail-chaining en un Cortex-M?"
+          },
+          "options": {
+            "en": [
+              "Chaining DMA transfers so the CPU never wakes",
+              "Letting a lower-priority interrupt finish before a higher one starts",
+              "Running two handlers at the same time on two cores",
+              "Going from one handler straight into the next pending one without unstacking and restacking the registers"
+            ],
+            "es": [
+              "Encadenar transferencias DMA para que la CPU nunca despierte",
+              "Dejar que una interrupción de menor prioridad termine antes de que empiece una de mayor prioridad",
+              "Ejecutar dos manejadores a la vez en dos núcleos",
+              "Pasar de un manejador directamente al siguiente pendiente sin desapilar y volver a apilar los registros"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "When a handler returns and another interrupt that may run at the returning level is pending, the core reuses the stacked frame and only fetches the new vector, which takes about 6 cycles instead of 10 + 12.",
+            "es": "Cuando un manejador retorna y hay pendiente otra interrupción que puede ejecutarse en el nivel al que se regresa, el núcleo reutiliza el marco apilado y solo busca el nuevo vector, lo que toma unos 6 ciclos en lugar de 10 + 12."
+          }
+        },
+        {
+          "question": {
+            "en": "main does `count++` on a `volatile uint32_t count` that an ISR also increments. What can go wrong?",
+            "es": "main hace `count++` sobre un `volatile uint32_t count` que una ISR también incrementa. ¿Qué puede salir mal?"
+          },
+          "options": {
+            "en": [
+              "An ISR increment between main's load and store is lost",
+              "The counter wraps at 65535",
+              "Nothing, volatile makes it atomic",
+              "The compiler removes the increment"
+            ],
+            "es": [
+              "Un incremento de la ISR entre la carga y la escritura de main se pierde",
+              "El contador da la vuelta en 65535",
+              "Nada, volatile lo vuelve atómico",
+              "El compilador elimina el incremento"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "count++ is a read-modify-write. volatile forces the memory accesses but does not prevent an interrupt between them, so one update can be overwritten.",
+            "es": "count++ es una lectura-modificación-escritura. volatile obliga a hacer los accesos a memoria pero no impide una interrupción entre ellos, así que una actualización puede quedar sobrescrita."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is saving and restoring PRIMASK better than calling __enable_irq() at the end of a critical section?",
+            "es": "¿Por qué guardar y restaurar PRIMASK es mejor que llamar a __enable_irq() al final de una sección crítica?"
+          },
+          "options": {
+            "en": [
+              "It clears pending interrupts",
+              "It is faster by several cycles",
+              "It nests: an inner section does not re-enable interrupts inside an outer one",
+              "It also stops the DMA"
+            ],
+            "es": [
+              "Borra las interrupciones pendientes",
+              "Es varios ciclos más rápido",
+              "Se anida: una sección interna no vuelve a habilitar las interrupciones dentro de una externa",
+              "También detiene el DMA"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Restoring the saved state leaves interrupts disabled if they were disabled on entry, so a helper with its own critical section can safely be called from inside another one.",
+            "es": "Restaurar el estado guardado deja las interrupciones deshabilitadas si ya lo estaban al entrar, así que un ayudante con su propia sección crítica puede llamarse con seguridad desde dentro de otra."
+          }
+        },
+        {
+          "question": {
+            "en": "A 16-bit timer captured 65000 and then 1000 on consecutive edges. Assuming one wrap, what does `(uint16_t)(1000 - 65000)` give?",
+            "es": "Un temporizador de 16 bits capturó 65000 y luego 1000 en flancos consecutivos. Suponiendo una sola vuelta, ¿qué da `(uint16_t)(1000 - 65000)`?"
+          },
+          "options": {
+            "en": [
+              "536",
+              "-64000",
+              "1536",
+              "64000"
+            ],
+            "es": [
+              "536",
+              "-64000",
+              "1536",
+              "64000"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "1000 - 65000 = -64000, and -64000 mod 65536 = 1536: 536 ticks to the wrap plus 1000 after it.",
+            "es": "1000 - 65000 = -64000, y -64000 mod 65536 = 1536: 536 ticks hasta la vuelta más 1000 después."
+          }
+        },
+        {
+          "question": {
+            "en": "With a 32-bit millisecond tick, which expiry test keeps working after 49.7 days?",
+            "es": "Con un tick de milisegundos de 32 bits, ¿qué prueba de vencimiento sigue funcionando después de 49.7 días?"
+          },
+          "options": {
+            "en": [
+              "now - start >= timeout (all uint32_t)",
+              "deadline - now > 0 with signed ints",
+              "now > deadline || now < start",
+              "now >= deadline"
+            ],
+            "es": [
+              "now - start >= timeout (todo uint32_t)",
+              "deadline - now > 0 con enteros con signo",
+              "now > deadline || now < start",
+              "now >= deadline"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The unsigned elapsed time now - start is correct across the wrap as long as timeouts are shorter than 2^31 ms. Comparing absolute values breaks at the wrap.",
+            "es": "El tiempo transcurrido sin signo now - start es correcto a través de la vuelta mientras los plazos sean menores que 2^31 ms. Comparar valores absolutos falla en la vuelta."
+          }
+        },
+        {
+          "question": {
+            "en": "A UART receives at 115200 baud (8N1) into a one-byte data register. What is the longest a higher-priority ISR may block the UART ISR without risking an overrun?",
+            "es": "Una UART recibe a 115200 baudios (8N1) en un registro de datos de un byte. ¿Cuánto tiempo como máximo puede una ISR de mayor prioridad bloquear a la ISR de la UART sin arriesgar un desborde?"
+          },
+          "options": {
+            "en": [
+              "About 1 ms",
+              "Any time, the UART has a 16-byte FIFO on every MCU",
+              "About 8.7 us",
+              "About 87 us, one character time"
+            ],
+            "es": [
+              "Alrededor de 1 ms",
+              "Cualquier tiempo, la UART tiene una FIFO de 16 bytes en todos los MCU",
+              "Unos 8.7 us",
+              "Unos 87 us, el tiempo de un carácter"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A frame is 10 bits, so a byte arrives every 10 / 115200 = 86.8 us. If the previous byte is still unread when the next one completes, it is lost.",
+            "es": "Una trama son 10 bits, así que llega un byte cada 10 / 115200 = 86.8 us. Si el byte anterior sigue sin leerse cuando el siguiente se completa, se pierde."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a DMA ping-pong buffer reduce CPU load for a fast ADC?",
+            "es": "¿Por qué un búfer ping-pong con DMA reduce la carga de la CPU con un ADC rápido?"
+          },
+          "options": {
+            "en": [
+              "DMA converts faster than the ADC",
+              "The CPU is interrupted once per half-buffer instead of once per sample, and processes one half while DMA fills the other",
+              "It disables interrupts permanently",
+              "It lowers the sampling rate"
+            ],
+            "es": [
+              "El DMA convierte más rápido que el ADC",
+              "La CPU se interrumpe una vez por medio búfer en lugar de una por muestra, y procesa una mitad mientras el DMA llena la otra",
+              "Deshabilita las interrupciones de forma permanente",
+              "Baja la frecuencia de muestreo"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Entry and exit overhead is paid per interrupt. With half-transfer and transfer-complete interrupts, the overhead is divided by the block size and the CPU always works on the half that DMA is not writing.",
+            "es": "El costo de entrar y salir se paga por cada interrupción. Con las interrupciones de media transferencia y transferencia completa, ese costo se divide entre el tamaño del bloque y la CPU siempre trabaja con la mitad que el DMA no está escribiendo."
+          }
+        }
+      ]
+    },
+    "emb-rtos": {
+      "minutes": 130,
+      "prerequisites": [
+        "emb-interrupts-timing"
+      ],
+      "whyItMatters": {
+        "en": "Most connected embedded products run an RTOS such as FreeRTOS, Zephyr or ThreadX, and most RTOS bugs come from not knowing what the kernel actually does: a task that never blocks, a semaphore where a mutex was needed, a stack sized by guesswork, a schedule that was never analysed. Knowing the internals and the scheduling theory lets you prove that deadlines are met and design task structures that cannot deadlock or invert priorities.",
+        "es": "La mayoría de los productos embebidos conectados ejecutan un RTOS como FreeRTOS, Zephyr o ThreadX, y la mayoría de los errores con RTOS vienen de no saber qué hace realmente el núcleo: una tarea que nunca se bloquea, un semáforo donde hacía falta un mutex, una pila dimensionada al tanteo, un plan que nunca se analizó. Conocer el funcionamiento interno y la teoría de planificación te permite demostrar que se cumplen los plazos y diseñar estructuras de tareas que no puedan interbloquearse ni invertir prioridades."
+      },
+      "objectives": {
+        "en": [
+          "Explain how a kernel represents tasks, selects the next one in O(1) and performs a context switch.",
+          "Decide schedulability under rate-monotonic and EDF scheduling using utilisation bounds and exact response-time analysis.",
+          "Choose between binary and counting semaphores, queues and event groups for a given communication pattern.",
+          "Recognise priority inversion and bound it with priority inheritance or a priority ceiling, adding the blocking term to the analysis.",
+          "Size task stacks from measurement and call-graph analysis, and prevent deadlock with a global lock order."
+        ],
+        "es": [
+          "Explicar cómo un núcleo representa las tareas, elige la siguiente en O(1) y realiza un cambio de contexto.",
+          "Decidir la planificabilidad con planificación monotónica por tasa y EDF usando cotas de utilización y el análisis exacto del tiempo de respuesta.",
+          "Elegir entre semáforos binarios y contadores, colas y grupos de eventos para un patrón de comunicación dado.",
+          "Reconocer la inversión de prioridad y acotarla con herencia de prioridad o un techo de prioridad, sumando el término de bloqueo al análisis.",
+          "Dimensionar las pilas de las tareas con mediciones y análisis del grafo de llamadas, y prevenir el interbloqueo con un orden global de candados."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Interrupt priorities and critical sections (Interrupts, Concurrency and Precise Timing)",
+          "Response-time analysis basics (Real-Time and Reliable Systems)"
+        ],
+        "es": [
+          "Prioridades de interrupción y secciones críticas (Interrupciones, concurrencia y temporización precisa)",
+          "Fundamentos del análisis del tiempo de respuesta (Sistemas de tiempo real y confiables)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A context switch saves the outgoing task's registers on its own stack and restores the incoming one's; a ready bitmap makes selection O(1).",
+          "Utilisation bounds are sufficient tests; response-time analysis is exact for fixed priorities, and EDF reaches 100% at the price of complexity and worse overload behaviour.",
+          "Counting semaphores and queues keep every event; binary semaphores and event bits only remember that something happened.",
+          "Use mutexes with priority inheritance (or a ceiling) for shared resources, never binary semaphores, and keep critical sections short.",
+          "Measure stack high-water marks, analyse the worst call path, and take locks in one global order."
+        ],
+        "es": [
+          "Un cambio de contexto guarda los registros de la tarea que sale en su propia pila y restaura los de la que entra; un mapa de bits de listas hace la selección O(1).",
+          "Las cotas de utilización son pruebas suficientes; el análisis del tiempo de respuesta es exacto con prioridades fijas, y EDF llega al 100% a cambio de complejidad y peor comportamiento con sobrecarga.",
+          "Los semáforos contadores y las colas conservan cada evento; los semáforos binarios y los bits de eventos solo recuerdan que algo pasó.",
+          "Usa mutex con herencia de prioridad (o un techo) para los recursos compartidos, nunca semáforos binarios, y mantén cortas las secciones críticas.",
+          "Mide las marcas de agua de las pilas, analiza el peor camino de llamadas y toma los candados en un orden global."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "A high-priority task that polls or busy-waits instead of blocking, starving every lower-priority task.",
+          "Using average instead of worst-case execution times in schedulability analysis.",
+          "Calling blocking or mutex APIs from an ISR instead of the FromISR variants that only give or send.",
+          "Sizing stacks by trial and error and leaving stack-overflow checking disabled in production builds."
+        ],
+        "es": [
+          "Una tarea de alta prioridad que sondea o espera activamente en lugar de bloquearse, dejando sin CPU a todas las de menor prioridad.",
+          "Usar tiempos de ejecución promedio en lugar de los del peor caso en el análisis de planificabilidad.",
+          "Llamar desde una ISR a funciones que bloquean o a funciones de mutex en lugar de las variantes FromISR que solo entregan o envían.",
+          "Dimensionar las pilas a prueba y error y dejar desactivada la verificación de desborde de pila en las compilaciones de producción."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: for tasks (C, T) = (1, 5), (2, 8), (3, 20), compute U, compare with the RM bound for n = 3, and run response-time analysis by hand.",
+          "Add a fourth task to the RM/EDF example that pushes set B to exactly 100% and check which policy still meets every deadline.",
+          "Extend the event-group example with a timeout: the uplink task gives up after 3 events without RADIO and reports which bit was missing.",
+          "Add the priority ceiling protocol to the main kernel and compare its timeline and context-switch count with inheritance.",
+          "Challenge: port the main program's task set to real FreeRTOS (on hardware, QEMU or the FreeRTOS POSIX port), use a mutex and then a binary semaphore for the bus, and measure the ctrl task's worst response time with xTaskGetTickCount."
+        ],
+        "es": [
+          "Calentamiento: para las tareas (C, T) = (1, 5), (2, 8), (3, 20), calcula U, compárala con la cota de RM para n = 3 y haz a mano el análisis del tiempo de respuesta.",
+          "Agrega al ejemplo de RM/EDF una cuarta tarea que lleve el conjunto B exactamente al 100% y revisa qué política sigue cumpliendo todos los plazos.",
+          "Extiende el ejemplo del grupo de eventos con un tiempo de espera: la tarea uplink se rinde tras 3 eventos sin RADIO e informa qué bit faltó.",
+          "Agrega el protocolo de techo de prioridad al núcleo del programa principal y compara su línea de tiempo y su número de cambios de contexto con la herencia.",
+          "Reto: lleva el conjunto de tareas del programa principal a FreeRTOS real (en hardware, QEMU o el puerto POSIX de FreeRTOS), usa primero un mutex y luego un semáforo binario para el bus, y mide el peor tiempo de respuesta de la tarea ctrl con xTaskGetTickCount."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Two tasks have (C, T) = (2, 5) and (4, 7). Why does the RM utilisation bound say nothing about them, and what does response-time analysis say?",
+          "An ISR gives a binary semaphore three times before the handler task runs. How many events does the task see, and what would you use instead?",
+          "In the priority-inversion example, why does M's 6 ticks of work disappear from H's response time once inheritance is enabled?",
+          "Two tasks each need the SPI bus and the flash log. How do you make a deadlock between them impossible?"
+        ],
+        "es": [
+          "Dos tareas tienen (C, T) = (2, 5) y (4, 7). ¿Por qué la cota de utilización de RM no dice nada sobre ellas, y qué dice el análisis del tiempo de respuesta?",
+          "Una ISR entrega un semáforo binario tres veces antes de que corra la tarea que lo atiende. ¿Cuántos eventos ve la tarea, y qué usarías en su lugar?",
+          "En el ejemplo de inversión de prioridad, ¿por qué los 6 ticks de trabajo de M desaparecen del tiempo de respuesta de H cuando se activa la herencia?",
+          "Dos tareas necesitan cada una el bus SPI y el registro en flash. ¿Cómo haces imposible un interbloqueo entre ellas?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Tasks, TCBs and Context Switching",
+            "es": "Tareas, TCB y cambio de contexto"
+          },
+          "definition": {
+            "en": "A task is an independent thread of execution with its own stack and a task control block holding its priority, state (ready, running, blocked, suspended) and saved stack pointer. A context switch saves the running task's registers on its stack and restores another task's; on Cortex-M it is done in the lowest-priority PendSV exception.",
+            "es": "Una tarea es un hilo de ejecución independiente con su propia pila y un bloque de control de tarea que guarda su prioridad, su estado (lista, en ejecución, bloqueada, suspendida) y el puntero de pila guardado. Un cambio de contexto guarda los registros de la tarea en ejecución en su pila y restaura los de otra; en Cortex-M se hace en la excepción PendSV de menor prioridad."
+          }
+        },
+        {
+          "term": {
+            "en": "Rate-Monotonic vs EDF Schedulability",
+            "es": "Planificabilidad con RM frente a EDF"
+          },
+          "definition": {
+            "en": "Rate-monotonic scheduling assigns fixed priorities by period (shorter period, higher priority); EDF always runs the job with the nearest absolute deadline. A task set is schedulable if every job meets its deadline in the worst case, checked with utilisation bounds (sufficient) or response-time analysis (exact for fixed priorities).",
+            "es": "La planificación monotónica por tasa asigna prioridades fijas por periodo (periodo más corto, mayor prioridad); EDF siempre ejecuta el trabajo con el plazo absoluto más cercano. Un conjunto de tareas es planificable si cada trabajo cumple su plazo en el peor caso, lo que se verifica con cotas de utilización (suficientes) o con el análisis del tiempo de respuesta (exacto con prioridades fijas)."
+          }
+        },
+        {
+          "term": {
+            "en": "Queues, Semaphores and Event Groups",
+            "es": "Colas, semáforos y grupos de eventos"
+          },
+          "definition": {
+            "en": "Kernel objects that let tasks block until something happens. Queues copy messages between tasks or from ISRs; counting semaphores count events or free resources; binary semaphores signal that at least one event occurred; event groups let a task wait for any or all of several flag bits.",
+            "es": "Objetos del núcleo que permiten a las tareas bloquearse hasta que algo ocurre. Las colas copian mensajes entre tareas o desde ISR; los semáforos contadores cuentan eventos o recursos libres; los semáforos binarios avisan que ocurrió al menos un evento; los grupos de eventos permiten que una tarea espere a uno o a todos de varios bits de bandera."
+          }
+        },
+        {
+          "term": {
+            "en": "Priority Inversion and Inheritance",
+            "es": "Inversión de prioridad y herencia"
+          },
+          "definition": {
+            "en": "Priority inversion happens when a high-priority task waits for a resource held by a lower-priority task that is itself preempted by medium-priority work. Priority inheritance temporarily raises the holder to the waiter's priority; the priority ceiling protocol raises it to the resource's ceiling on locking. Both bound the blocking to one critical section.",
+            "es": "La inversión de prioridad ocurre cuando una tarea de alta prioridad espera un recurso que tiene una tarea de menor prioridad, a la que a su vez expropia trabajo de prioridad media. La herencia de prioridad eleva temporalmente al dueño a la prioridad de quien espera; el protocolo de techo de prioridad lo eleva al techo del recurso al tomarlo. Ambos acotan el bloqueo a una sección crítica."
+          }
+        },
+        {
+          "term": {
+            "en": "Stacks, Deadlock and RTOS Pitfalls",
+            "es": "Pilas, interbloqueo y errores comunes de un RTOS"
+          },
+          "definition": {
+            "en": "Each task stack must cover its deepest call path plus interrupt frames; overflow silently corrupts neighbouring memory, so stacks are painted, measured and guarded. Deadlock is a cycle of tasks each waiting for a lock another holds, prevented by acquiring locks in one global order.",
+            "es": "Cada pila de tarea debe cubrir su camino de llamadas más profundo más los marcos de interrupción; un desborde corrompe en silencio la memoria vecina, así que las pilas se pintan, se miden y se protegen. El interbloqueo es un ciclo de tareas en el que cada una espera un candado que tiene otra, y se previene tomando los candados en un orden global."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Memfault Interrupt: Cortex-M RTOS context switching",
+            "es": "Memfault Interrupt: el cambio de contexto de un RTOS en Cortex-M (en inglés)"
+          },
+          "url": "https://interrupt.memfault.com/blog/cortex-m-rtos-context-switching"
+        },
+        {
+          "label": {
+            "en": "FreeRTOS: Mutexes and priority inheritance",
+            "es": "FreeRTOS: mutex y herencia de prioridad (en inglés)"
+          },
+          "url": "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/02-Queues-mutexes-and-semaphores/04-Mutexes"
+        },
+        {
+          "label": {
+            "en": "FreeRTOS: Stack usage and stack overflow checking",
+            "es": "FreeRTOS: uso de la pila y verificación de desbordes (en inglés)"
+          },
+          "url": "https://www.freertos.org/Documentation/02-Kernel/02-Kernel-features/09-Memory-management/02-Stack-usage-and-stack-overflow-checking"
+        },
+        {
+          "label": {
+            "en": "Wikipedia: Rate-monotonic scheduling (Liu-Layland bound, harmonic sets, inversion)",
+            "es": "Wikipedia: planificación monotónica por tasa (cota de Liu-Layland, conjuntos armónicos, inversión; en inglés)"
+          },
+          "url": "https://en.wikipedia.org/wiki/Rate-monotonic_scheduling"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A ready bitmap holds 0x00000029. Which priority does the scheduler run (higher number = higher priority)?",
+            "es": "Un mapa de bits de listas vale 0x00000029. ¿Qué prioridad ejecuta el planificador (número mayor = mayor prioridad)?"
+          },
+          "options": {
+            "en": [
+              "3",
+              "5",
+              "29",
+              "0"
+            ],
+            "es": [
+              "3",
+              "5",
+              "29",
+              "0"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "0x29 = 0b101001: bits 0, 3 and 5 are set. The highest set bit, 5, is the highest ready priority.",
+            "es": "0x29 = 0b101001: están encendidos los bits 0, 3 y 5. El bit más alto, 5, es la mayor prioridad lista."
+          }
+        },
+        {
+          "question": {
+            "en": "On a Cortex-M, why is the context switch done in PendSV at the lowest exception priority?",
+            "es": "En un Cortex-M, ¿por qué el cambio de contexto se hace en PendSV con la menor prioridad de excepción?"
+          },
+          "options": {
+            "en": [
+              "Because it is faster than SysTick",
+              "Because the MPU requires it",
+              "PendSV is the only exception that can access the stack",
+              "So that it runs only after every other pending interrupt has finished, never switching tasks in the middle of an ISR"
+            ],
+            "es": [
+              "Porque es más rápida que SysTick",
+              "Porque la MPU lo exige",
+              "PendSV es la única excepción que puede acceder a la pila",
+              "Para que se ejecute solo después de que terminen todas las demás interrupciones pendientes, sin cambiar de tarea en medio de una ISR"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "SysTick or any ISR just sets PendSV pending. Because it has the lowest priority, it tail-chains after all other handlers, and the switch happens with no ISR frames in progress.",
+            "es": "SysTick o cualquier ISR solo deja PendSV pendiente. Como tiene la menor prioridad, se encadena después de todos los demás manejadores, y el cambio ocurre sin marcos de ISR en curso."
+          }
+        },
+        {
+          "question": {
+            "en": "Which statement about the Liu-Layland bound n(2^(1/n) - 1) is true?",
+            "es": "¿Qué afirmación sobre la cota de Liu-Layland n(2^(1/n) - 1) es verdadera?"
+          },
+          "options": {
+            "en": [
+              "If U is at or below it, the set is schedulable under RM; above it, you must check further",
+              "It applies to EDF only",
+              "It grows toward 100% as n grows",
+              "If U is above it, the set always misses deadlines under RM"
+            ],
+            "es": [
+              "Si U está en ella o por debajo, el conjunto es planificable con RM; por encima, hay que revisar más",
+              "Solo se aplica a EDF",
+              "Crece hacia el 100% a medida que crece n",
+              "Si U la supera, el conjunto siempre pierde plazos con RM"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The bound is sufficient, not necessary, and it falls toward ln 2 = 69.3% as n grows. Harmonic task sets can be RM-schedulable up to 100%.",
+            "es": "La cota es suficiente, no necesaria, y baja hacia ln 2 = 69.3% cuando n crece. Los conjuntos armónicos pueden ser planificables con RM hasta el 100%."
+          }
+        },
+        {
+          "question": {
+            "en": "Under EDF with deadlines equal to periods, a task set is schedulable exactly when:",
+            "es": "Con EDF y plazos iguales a los periodos, un conjunto de tareas es planificable exactamente cuando:"
+          },
+          "options": {
+            "en": [
+              "U <= 0.693",
+              "U <= the Liu-Layland bound",
+              "U <= 1",
+              "All periods are harmonic"
+            ],
+            "es": [
+              "U <= 0.693",
+              "U <= la cota de Liu-Layland",
+              "U <= 1",
+              "Todos los periodos son armónicos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "For independent preemptive tasks with implicit deadlines, EDF is optimal: any set with total utilisation up to 100% meets every deadline.",
+            "es": "Para tareas expropiables independientes con plazos implícitos, EDF es óptimo: cualquier conjunto con utilización total de hasta el 100% cumple todos los plazos."
+          }
+        },
+        {
+          "question": {
+            "en": "An ISR must tell a task that a buffer is ready, and bursts of up to 4 buffers can arrive before the task runs. What fits best?",
+            "es": "Una ISR debe avisarle a una tarea que un búfer está listo, y pueden llegar ráfagas de hasta 4 búferes antes de que la tarea corra. ¿Qué conviene más?"
+          },
+          "options": {
+            "en": [
+              "A mutex given from the ISR",
+              "A binary semaphore",
+              "A queue (or counting semaphore) with room for at least 4 items",
+              "A global flag polled by the task"
+            ],
+            "es": [
+              "Un mutex entregado desde la ISR",
+              "Un semáforo binario",
+              "Una cola (o un semáforo contador) con lugar para al menos 4 elementos",
+              "Una bandera global que la tarea sondea"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A binary semaphore would merge the burst into one event, and mutexes cannot be given from ISRs. A queue also carries which buffer is ready.",
+            "es": "Un semáforo binario juntaría la ráfaga en un solo evento, y los mutex no pueden entregarse desde una ISR. Una cola además indica qué búfer está listo."
+          }
+        },
+        {
+          "question": {
+            "en": "What made Mars Pathfinder reset repeatedly in 1997?",
+            "es": "¿Qué hizo que Mars Pathfinder se reiniciara repetidamente en 1997?"
+          },
+          "options": {
+            "en": [
+              "Unbounded priority inversion on a mutex whose priority inheritance was disabled",
+              "A divide-by-zero in the radio driver",
+              "An EDF overload",
+              "A stack overflow in the camera task"
+            ],
+            "es": [
+              "Una inversión de prioridad sin cota en un mutex con la herencia de prioridad desactivada",
+              "Una división entre cero en el controlador de radio",
+              "Una sobrecarga de EDF",
+              "Un desborde de pila en la tarea de la cámara"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A low-priority task held a bus mutex, medium tasks preempted it, and the high-priority bus task missed its deadline, so the watchdog reset the system. Enabling inheritance on that mutex (by remote patch) fixed it.",
+            "es": "Una tarea de baja prioridad tenía un mutex del bus, las tareas medias la expropiaban y la tarea del bus de alta prioridad perdía su plazo, así que el watchdog reiniciaba el sistema. Activar la herencia en ese mutex (con un parche remoto) lo arregló."
+          }
+        },
+        {
+          "question": {
+            "en": "A stack painted with 0xA5 shows a high-water mark of 3 free words after a long test. What should you do?",
+            "es": "Una pila pintada con 0xA5 muestra una marca de agua alta de 3 palabras libres tras una prueba larga. ¿Qué deberías hacer?"
+          },
+          "options": {
+            "en": [
+              "Reduce the stack by 3 words to save RAM",
+              "Lower the task's priority",
+              "Nothing, it did not overflow",
+              "Increase the stack: untested paths or interrupts may need more than 3 words"
+            ],
+            "es": [
+              "Reducir la pila 3 palabras para ahorrar RAM",
+              "Bajar la prioridad de la tarea",
+              "Nada, no se desbordó",
+              "Aumentar la pila: caminos no probados o interrupciones pueden necesitar más de 3 palabras"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The mark only reflects the paths exercised so far. A 3-word margin is far too thin; add margin based on call-graph analysis and nested interrupt frames.",
+            "es": "La marca solo refleja los caminos ejercitados hasta ahora. Un margen de 3 palabras es demasiado pequeño; agrega margen según el análisis del grafo de llamadas y los marcos de interrupciones anidadas."
+          }
+        },
+        {
+          "question": {
+            "en": "Task A locks the SPI mutex then the log mutex; task B locks the log mutex then the SPI mutex. What is the risk and the simplest fix?",
+            "es": "La tarea A toma el mutex del SPI y luego el del registro; la tarea B toma el del registro y luego el del SPI. ¿Cuál es el riesgo y la solución más simple?"
+          },
+          "options": {
+            "en": [
+              "Priority inversion; use a binary semaphore",
+              "Deadlock; make both take the locks in the same order",
+              "Stack overflow; increase both stacks",
+              "Starvation; give both the same priority"
+            ],
+            "es": [
+              "Inversión de prioridad; usar un semáforo binario",
+              "Interbloqueo; hacer que ambas tomen los candados en el mismo orden",
+              "Desborde de pila; aumentar ambas pilas",
+              "Inanición; darles la misma prioridad"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "If each grabs its first lock before the other grabs its second, they wait for each other forever. A single global lock order prevents the cycle.",
+            "es": "Si cada una toma su primer candado antes de que la otra tome el segundo, se esperan mutuamente para siempre. Un orden global único de candados impide el ciclo."
+          }
+        }
+      ]
+    },
+    "emb-signals-control": {
+      "minutes": 125,
+      "prerequisites": [
+        "emb-rtos"
+      ],
+      "whyItMatters": {
+        "en": "Almost every embedded product closes a loop: it samples a sensor, cleans up the signal, decides, and drives an actuator, from thermostats and motor drives to drones and insulin pumps. Doing that well on a small MCU means understanding what sampling destroys, doing math in fixed point without overflow or bias, choosing filters by their real behaviour, protecting controllers from saturation, and structuring the logic as state machines that can be reviewed and tested.",
+        "es": "Casi todo producto embebido cierra un lazo: muestrea un sensor, limpia la señal, decide y mueve un actuador, desde termostatos y variadores de motor hasta drones y bombas de insulina. Hacerlo bien en un MCU pequeño significa entender qué destruye el muestreo, hacer cálculos en punto fijo sin desbordes ni sesgos, elegir filtros por su comportamiento real, proteger los controladores de la saturación y organizar la lógica como máquinas de estados que se puedan revisar y probar."
+      },
+      "objectives": {
+        "en": [
+          "Predict aliased frequencies, quantization error and ideal SNR, and use oversampling to gain resolution.",
+          "Implement Q15 and Q16.16 arithmetic with correct rounding, saturation and portable shifts.",
+          "Implement and compare FIR, exponential and biquad IIR filters on impulse, step and frequency response.",
+          "Implement P, PI and PID controllers with output limits, anti-windup and derivative on measurement, and judge them by overshoot, settling and steady-state error.",
+          "Design table-driven, event-driven state machines with guards, entry/exit actions and run-to-completion dispatch."
+        ],
+        "es": [
+          "Predecir frecuencias con aliasing, error de cuantización y SNR ideal, y usar el sobremuestreo para ganar resolución.",
+          "Implementar aritmética Q15 y Q16.16 con redondeo, saturación y desplazamientos portables correctos.",
+          "Implementar y comparar filtros FIR, exponencial y bicuadrático IIR por su respuesta al impulso, al escalón y en frecuencia.",
+          "Implementar controladores P, PI y PID con límites de salida, anti-windup y derivada de la medición, y juzgarlos por sobrepaso, asentamiento y error en estado estable.",
+          "Diseñar máquinas de estados dirigidas por eventos y basadas en tablas, con guardas, acciones de entrada y salida y despacho hasta completar."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "ADC readings, PWM and integer scaling (Timers, Interrupts and Peripherals)",
+          "Tasks and queues for periodic work (RTOS Internals and Real-Time Scheduling)"
+        ],
+        "es": [
+          "Lecturas del ADC, PWM y escalado entero (Temporizadores, interrupciones y periféricos)",
+          "Tareas y colas para trabajo periódico (Funcionamiento interno de un RTOS y planificación de tiempo real)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Frequencies above fs/2 alias irreversibly: filter in analog before the ADC and choose fs from the signal bandwidth.",
+          "Fixed point is integers plus a convention: round products, saturate instead of wrapping, and never right-shift negatives without a portable helper.",
+          "FIR filters are simple and always stable; IIR filters are cheap and sharp but need care with rounding, ringing and stability. Keep extra fraction bits in filter state.",
+          "Every real controller needs output limits and anti-windup; take the derivative of the measurement, and run the loop at a fixed rate.",
+          "Post events from ISRs, dispatch them from one place, and keep actuator control in entry and exit actions."
+        ],
+        "es": [
+          "Las frecuencias por encima de fs/2 se pliegan sin remedio: filtra en analógico antes del ADC y elige fs según el ancho de banda de la señal.",
+          "El punto fijo son enteros más una convención: redondea los productos, satura en lugar de desbordar y nunca desplaces negativos a la derecha sin un ayudante portable.",
+          "Los filtros FIR son simples y siempre estables; los IIR son baratos y abruptos pero exigen cuidado con el redondeo, las oscilaciones y la estabilidad. Guarda bits de fracción extra en el estado del filtro.",
+          "Todo controlador real necesita límites de salida y anti-windup; deriva la medición y ejecuta el lazo a una frecuencia fija.",
+          "Publica eventos desde las ISR, despáchalos desde un solo lugar y deja el control de los actuadores en las acciones de entrada y salida."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Sampling without an anti-aliasing filter, or at a multiple of the mains frequency, and trying to fix the result in software.",
+          "Truncating every fixed-point product, which biases results and makes integer filters stall short of their target.",
+          "Letting the integral term run while the actuator is saturated, causing large overshoot when the system recovers.",
+          "Spreading actuator on/off calls over many transitions instead of entry and exit actions, so one path leaves a heater or motor on."
+        ],
+        "es": [
+          "Muestrear sin filtro anti-aliasing, o a un múltiplo de la frecuencia de la red, e intentar arreglar el resultado por software.",
+          "Truncar cada producto en punto fijo, lo que sesga los resultados y hace que los filtros enteros se estanquen antes de su objetivo.",
+          "Dejar que el término integral siga sumando mientras el actuador está saturado, lo que causa un gran sobrepaso cuando el sistema se recupera.",
+          "Repartir las llamadas para encender y apagar actuadores entre muchas transiciones en lugar de las acciones de entrada y salida, de modo que algún camino deja encendido un calentador o un motor."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: at fs = 8 kHz, compute by hand where 3 kHz, 5 kHz, 7.5 kHz and 12 kHz tones appear, then check with the first example.",
+          "Write `q15_mac(acc, a, b)` that accumulates products in 64 bits and saturates only once at the end, and use it to rewrite the FIR.",
+          "Design a 9-tap moving-average FIR and a one-pole EMA with the same -3 dB frequency, and compare their step responses and gain at fs/4.",
+          "Add derivative filtering to the PID (low-pass the derivative term with an EMA) and inject sensor noise into the motor example to see why it is needed.",
+          "Challenge: run the sous-vide main program with a heater twice as strong and a 30-second sensor lag, retune Kp and Ki for less than 0.5 C of overshoot, and add a timeout transition that faults if PREHEAT lasts longer than 20 minutes."
+        ],
+        "es": [
+          "Calentamiento: con fs = 8 kHz, calcula a mano dónde aparecen tonos de 3 kHz, 5 kHz, 7.5 kHz y 12 kHz, y luego compruébalo con el primer ejemplo.",
+          "Escribe `q15_mac(acc, a, b)`, que acumula productos en 64 bits y satura una sola vez al final, y úsala para reescribir el FIR.",
+          "Diseña un FIR de promedio móvil de 9 coeficientes y un EMA de un polo con la misma frecuencia de -3 dB, y compara sus respuestas al escalón y su ganancia en fs/4.",
+          "Agrega filtrado de la derivada al PID (pasa el término derivativo por un EMA) e inyecta ruido del sensor en el ejemplo del motor para ver por qué hace falta.",
+          "Reto: ejecuta el programa principal de sous-vide con un calentador el doble de potente y un retraso del sensor de 30 segundos, reajusta Kp y Ki para tener menos de 0.5 C de sobrepaso, y agrega una transición por tiempo que pase a falla si PREHEAT dura más de 20 minutos."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A vibration sensor is sampled at 1 kHz and shows a strong 50 Hz component, but the machine is known to vibrate at 950 Hz. What is going on, and how do you fix it?",
+          "Why does `y += (x - y) >> 2` stop 3 counts short of a constant input of 10000, and what is the usual fix?",
+          "What is integrator windup, and why did the PI controller in the motor example overshoot by almost 1000 rpm?",
+          "Why is the heater switched in the entry and exit actions of HEATING rather than in the transitions that lead into and out of it?"
+        ],
+        "es": [
+          "Un sensor de vibración se muestrea a 1 kHz y muestra una fuerte componente de 50 Hz, pero se sabe que la máquina vibra a 950 Hz. ¿Qué está pasando y cómo se arregla?",
+          "¿Por qué `y += (x - y) >> 2` se detiene 3 cuentas antes de una entrada constante de 10000, y cuál es la solución habitual?",
+          "¿Qué es la saturación del integrador (windup), y por qué el controlador PI del ejemplo del motor sobrepasó casi 1000 rpm?",
+          "¿Por qué el calentador se conmuta en las acciones de entrada y salida de HEATING y no en las transiciones que entran y salen de ese estado?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Sampling, Aliasing and Quantization",
+            "es": "Muestreo, aliasing y cuantización"
+          },
+          "definition": {
+            "en": "Sampling measures a signal at a fixed rate fs; components above fs/2 fold back to lower frequencies (aliasing) and cannot be separated afterwards. Quantization rounds each sample to one of 2^N levels, adding error of at most half an LSB and limiting the ideal SNR to about 6.02 N + 1.76 dB.",
+            "es": "Muestrear es medir una señal a una frecuencia fija fs; las componentes por encima de fs/2 se pliegan a frecuencias más bajas (aliasing) y después no se pueden separar. La cuantización redondea cada muestra a uno de 2^N niveles, lo que agrega un error de como mucho medio LSB y limita la SNR ideal a unos 6.02 N + 1.76 dB."
+          }
+        },
+        {
+          "term": {
+            "en": "Fixed-Point Arithmetic and Q Formats",
+            "es": "Aritmética de punto fijo y formatos Q"
+          },
+          "definition": {
+            "en": "Representing fractional values as integers with an implied binary point: a Qm.n value equals its raw integer divided by 2^n. Q15 holds [-1, 1) in 16 bits. Products double the fraction bits and must be rounded and shifted back; sums and conversions must saturate instead of wrapping.",
+            "es": "Representar valores fraccionarios como enteros con un punto binario implícito: un valor Qm.n es su entero crudo dividido entre 2^n. Q15 guarda [-1, 1) en 16 bits. Los productos duplican los bits de fracción y deben redondearse y desplazarse de vuelta; las sumas y conversiones deben saturar en lugar de desbordar."
+          }
+        },
+        {
+          "term": {
+            "en": "FIR and IIR Digital Filters",
+            "es": "Filtros digitales FIR e IIR"
+          },
+          "definition": {
+            "en": "An FIR filter outputs a weighted sum of the last N inputs; it is always stable and can have linear phase. An IIR filter also uses its previous outputs, achieving a sharper response with fewer operations; it is usually built from first-order sections or second-order biquads to stay stable in fixed point.",
+            "es": "Un filtro FIR produce una suma ponderada de las últimas N entradas; siempre es estable y puede tener fase lineal. Un filtro IIR también usa sus salidas anteriores y logra una respuesta más abrupta con menos operaciones; suele construirse con secciones de primer orden o bicuadráticos de segundo orden para mantenerse estable en punto fijo."
+          }
+        },
+        {
+          "term": {
+            "en": "PID Control of a Simulated Plant",
+            "es": "Control PID de una planta simulada"
+          },
+          "definition": {
+            "en": "A feedback controller whose output is Kp e + Ki sum(e) + Kd de/dt, where e is the setpoint minus the measurement. In firmware it runs at a fixed period with output limits, anti-windup that stops or clamps integration during saturation, and a derivative taken on the measurement to avoid kicks on setpoint changes.",
+            "es": "Un controlador realimentado cuya salida es Kp e + Ki suma(e) + Kd de/dt, donde e es el valor deseado menos la medición. En firmware corre con un periodo fijo, con límites de salida, anti-windup que detiene o limita la integración durante la saturación, y una derivada tomada de la medición para evitar golpes al cambiar el valor deseado."
+          }
+        },
+        {
+          "term": {
+            "en": "Event-Driven State Machines",
+            "es": "Máquinas de estados dirigidas por eventos"
+          },
+          "definition": {
+            "en": "A design in which interrupts and timers post events to a queue and a dispatcher processes each event to completion according to the current state, using a transition table of state, event, guard, action and next state, with entry and exit actions per state.",
+            "es": "Un diseño en el que las interrupciones y los temporizadores publican eventos en una cola y un despachador procesa cada evento hasta completarlo según el estado actual, usando una tabla de transiciones con estado, evento, guarda, acción y estado siguiente, y acciones de entrada y salida por estado."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "The Scientist and Engineer's Guide to DSP: ADC and DAC (ch. 3)",
+            "es": "The Scientist and Engineer's Guide to DSP: ADC y DAC (cap. 3, en inglés)"
+          },
+          "url": "https://www.dspguide.com/ch3.htm"
+        },
+        {
+          "label": {
+            "en": "The Scientist and Engineer's Guide to DSP: Introduction to digital filters (ch. 14)",
+            "es": "The Scientist and Engineer's Guide to DSP: introducción a los filtros digitales (cap. 14, en inglés)"
+          },
+          "url": "https://www.dspguide.com/ch14.htm"
+        },
+        {
+          "label": {
+            "en": "Tim Wescott: PID Without a PhD (PDF)",
+            "es": "Tim Wescott: PID sin doctorado (PDF, en inglés)"
+          },
+          "url": "https://www.wescottdesign.com/articles/pid/pidWithoutAPhd.pdf"
+        },
+        {
+          "label": {
+            "en": "Quantum Leaps: A Crash Course in UML State Machines (PDF)",
+            "es": "Quantum Leaps: curso rápido de máquinas de estados UML (PDF, en inglés)"
+          },
+          "url": "https://www.state-machine.com/doc/AN_Crash_Course_in_UML_State_Machines.pdf"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A 1.3 kHz tone is sampled at 1 kHz. At what frequency does it appear?",
+            "es": "Un tono de 1.3 kHz se muestrea a 1 kHz. ¿En qué frecuencia aparece?"
+          },
+          "options": {
+            "en": [
+              "700 Hz",
+              "300 Hz",
+              "500 Hz",
+              "1300 Hz"
+            ],
+            "es": [
+              "700 Hz",
+              "300 Hz",
+              "500 Hz",
+              "1300 Hz"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "1300 mod 1000 = 300, which is below fs/2 = 500, so the tone aliases to 300 Hz.",
+            "es": "1300 mod 1000 = 300, que está por debajo de fs/2 = 500, así que el tono se pliega a 300 Hz."
+          }
+        },
+        {
+          "question": {
+            "en": "How many samples must you average (with some noise present) to gain 2 extra bits of resolution?",
+            "es": "¿Cuántas muestras hay que promediar (con algo de ruido presente) para ganar 2 bits extra de resolución?"
+          },
+          "options": {
+            "en": [
+              "256",
+              "2",
+              "4",
+              "16"
+            ],
+            "es": [
+              "256",
+              "2",
+              "4",
+              "16"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Each extra bit needs 4x oversampling, so 2 bits need 4^2 = 16 samples, summed and shifted right by 2.",
+            "es": "Cada bit extra necesita sobremuestrear 4 veces, así que 2 bits necesitan 4^2 = 16 muestras, sumadas y desplazadas 2 a la derecha."
+          }
+        },
+        {
+          "question": {
+            "en": "What is 0x6000 in Q15?",
+            "es": "¿Cuánto vale 0x6000 en Q15?"
+          },
+          "options": {
+            "en": [
+              "0.75",
+              "0.6",
+              "24576",
+              "0.375"
+            ],
+            "es": [
+              "0.75",
+              "0.6",
+              "24576",
+              "0.375"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "0x6000 = 24576 and 24576 / 32768 = 0.75.",
+            "es": "0x6000 = 24576 y 24576 / 32768 = 0.75."
+          }
+        },
+        {
+          "question": {
+            "en": "Why must Q15 addition usually saturate instead of wrapping?",
+            "es": "¿Por qué la suma en Q15 normalmente debe saturar en lugar de desbordar?"
+          },
+          "options": {
+            "en": [
+              "Saturation improves resolution",
+              "Saturation is faster",
+              "Wrapping turns a large positive result into a large negative one, a sign flip that is far worse than clipping",
+              "C forbids wrapping of int16_t"
+            ],
+            "es": [
+              "Saturar mejora la resolución",
+              "Saturar es más rápido",
+              "Desbordar convierte un resultado positivo grande en uno negativo grande, un cambio de signo mucho peor que recortar",
+              "C prohíbe que int16_t desborde"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "0.75 + 0.5 wraps to -0.75 in 16 bits. Clipping to 0.99997 is a small error; a sign flip can drive an actuator to the wrong extreme.",
+            "es": "0.75 + 0.5 se desborda a -0.75 en 16 bits. Recortar a 0.99997 es un error pequeño; un cambio de signo puede mandar un actuador al extremo equivocado."
+          }
+        },
+        {
+          "question": {
+            "en": "Which statement about FIR filters is true?",
+            "es": "¿Qué afirmación sobre los filtros FIR es verdadera?"
+          },
+          "options": {
+            "en": [
+              "They cannot have linear phase",
+              "They can become unstable with bad coefficients",
+              "Their impulse response is their coefficient list and they are always stable",
+              "They need fewer operations than an IIR for the same sharpness"
+            ],
+            "es": [
+              "No pueden tener fase lineal",
+              "Pueden volverse inestables con coeficientes malos",
+              "Su respuesta al impulso es su lista de coeficientes y siempre son estables",
+              "Necesitan menos operaciones que un IIR para el mismo corte"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "With no feedback an FIR cannot blow up, and symmetric coefficients give linear phase. The price is many more taps than an IIR for a sharp cutoff.",
+            "es": "Sin realimentación un FIR no puede divergir, y los coeficientes simétricos dan fase lineal. El precio es necesitar muchos más coeficientes que un IIR para un corte abrupto."
+          }
+        },
+        {
+          "question": {
+            "en": "A P-only speed controller settles 300 rpm below the setpoint. What removes this steady-state error?",
+            "es": "Un controlador de velocidad solo P se asienta 300 rpm por debajo del valor deseado. ¿Qué elimina este error en estado estable?"
+          },
+          "options": {
+            "en": [
+              "An integral term",
+              "A faster sampling rate",
+              "A median filter on the measurement",
+              "A larger derivative gain"
+            ],
+            "es": [
+              "Un término integral",
+              "Una frecuencia de muestreo mayor",
+              "Un filtro de mediana en la medición",
+              "Una ganancia derivativa mayor"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A proportional term needs a non-zero error to produce output. The integral keeps growing while any error remains, until the output is exactly what holds the setpoint.",
+            "es": "Un término proporcional necesita un error distinto de cero para producir salida. La integral sigue creciendo mientras quede error, hasta que la salida es exactamente la que mantiene el valor deseado."
+          }
+        },
+        {
+          "question": {
+            "en": "Why take the PID derivative of the measurement instead of the error?",
+            "es": "¿Por qué tomar la derivada del PID sobre la medición en lugar del error?"
+          },
+          "options": {
+            "en": [
+              "It makes the integral unnecessary",
+              "It halves the CPU load",
+              "It removes steady-state error",
+              "A step in the setpoint would make de/dt huge for one sample (derivative kick)"
+            ],
+            "es": [
+              "Hace innecesaria la integral",
+              "Reduce a la mitad la carga de la CPU",
+              "Elimina el error en estado estable",
+              "Un escalón en el valor deseado haría enorme de/dt durante una muestra (golpe derivativo)"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "While the setpoint is constant both derivatives are equal up to sign; when it jumps, only the error derivative spikes. Using -d(measurement)/dt avoids the kick.",
+            "es": "Mientras el valor deseado es constante ambas derivadas son iguales salvo el signo; cuando salta, solo la derivada del error se dispara. Usar -d(medición)/dt evita el golpe."
+          }
+        },
+        {
+          "question": {
+            "en": "In an event-driven state machine, what should an ISR do when a button is pressed?",
+            "es": "En una máquina de estados dirigida por eventos, ¿qué debe hacer una ISR cuando se pulsa un botón?"
+          },
+          "options": {
+            "en": [
+              "Change the state variable directly",
+              "Post a BUTTON event to the queue and return",
+              "Disable all other interrupts until the state changes",
+              "Call dispatch() immediately"
+            ],
+            "es": [
+              "Cambiar directamente la variable de estado",
+              "Publicar un evento BUTTON en la cola y retornar",
+              "Deshabilitar todas las demás interrupciones hasta que cambie el estado",
+              "Llamar a dispatch() de inmediato"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Posting keeps the ISR short and lets the dispatcher handle events one at a time to completion, so the machine never sees a half-finished transition.",
+            "es": "Publicar mantiene corta la ISR y deja que el despachador atienda los eventos de uno en uno hasta completarlos, así que la máquina nunca ve una transición a medias."
+          }
+        }
+      ]
+    },
+    "emb-low-power-reliability": {
+      "minutes": 130,
+      "prerequisites": [
+        "emb-signals-control"
+      ],
+      "whyItMatters": {
+        "en": "A product is judged by what happens after it ships: whether the battery lasts as long as the box says, whether an update can brick ten thousand devices, whether settings survive a power cut, and whether a fault leads to a safe state and a useful crash report or to a fire and a mystery. These skills are what teams building medical, industrial, automotive and IoT devices look for, and the capstone puts them together on one realistic node.",
+        "es": "Un producto se juzga por lo que pasa después de entregarlo: si la batería dura lo que dice la caja, si una actualización puede inutilizar diez mil equipos, si los ajustes sobreviven a un corte de energía, y si una falla lleva a un estado seguro y a un informe útil o a un incendio y un misterio. Estas habilidades son las que buscan los equipos que construyen dispositivos médicos, industriales, automotrices y de IoT, y el proyecto final las junta en un nodo realista."
+      },
+      "objectives": {
+        "en": [
+          "Build an energy budget from mode currents and duty cycles, and choose sleep modes using break-even times.",
+          "Design an A/B firmware update flow with CRC or signature checks, trial boots, confirmation, rollback and anti-rollback.",
+          "Store data in NOR flash with append-only records, power-loss checks and wear levelling, and replace malloc with fixed pools.",
+          "Decode Cortex-M fault status, keep crash records across resets, and apply redundancy, voting and safe states.",
+          "Test embedded logic on the host through a hardware abstraction with fakes, covering failures and boundaries."
+        ],
+        "es": [
+          "Armar un presupuesto de energía con las corrientes de cada modo y sus ciclos de trabajo, y elegir modos de sueño con los tiempos de equilibrio.",
+          "Diseñar un flujo de actualización de firmware A/B con verificación por CRC o firma, arranques de prueba, confirmación, reversión y protección contra versiones viejas.",
+          "Guardar datos en flash NOR con registros que solo se agregan, verificaciones ante cortes de energía y nivelación de desgaste, y reemplazar malloc por pools fijos.",
+          "Decodificar el estado de fallas de Cortex-M, conservar registros de fallas entre reinicios y aplicar redundancia, votación y estados seguros.",
+          "Probar la lógica embebida en la computadora mediante una abstracción del hardware con dobles, cubriendo fallas y límites."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Watchdogs, sleep modes and host tests (Real-Time and Reliable Systems)",
+          "CRC, drivers and HAL interfaces (Communication Protocols)",
+          "Fixed-point math and state machines (Signal Processing and Control in Fixed Point)"
+        ],
+        "es": [
+          "Watchdogs, modos de sueño y pruebas en la computadora (Sistemas de tiempo real y confiables)",
+          "CRC, controladores e interfaces HAL (Protocolos de comunicación)",
+          "Matemática de punto fijo y máquinas de estados (Procesamiento de señales y control en punto fijo)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Average current = sum of (current x time) over all states; finish work fast and sleep in the deepest mode whose break-even time is shorter than the idle gap.",
+          "Never overwrite the running image: write to the inactive slot, verify, boot on trial, confirm, and roll back automatically.",
+          "Flash is erase-by-sector, program-by-clearing-bits: append records with checks, compact rarely, and spread wear across sectors.",
+          "A fault handler should save what happened and reset; redundancy and plausibility checks should lead to a defined safe state.",
+          "Put hardware behind an interface and test failures, boundaries and every watchdog path on the host."
+        ],
+        "es": [
+          "Corriente promedio = suma de (corriente x tiempo) en todos los estados; termina el trabajo rápido y duerme en el modo más profundo cuyo tiempo de equilibrio sea menor que el intervalo inactivo.",
+          "Nunca sobrescribas la imagen en ejecución: escribe en la ranura inactiva, verifica, arranca a prueba, confirma y revierte automáticamente.",
+          "La flash se borra por sector y se programa apagando bits: agrega registros con verificación, compacta pocas veces y reparte el desgaste entre sectores.",
+          "Un manejador de fallas debe guardar lo que pasó y reiniciar; la redundancia y las verificaciones de plausibilidad deben llevar a un estado seguro definido.",
+          "Pon el hardware detrás de una interfaz y prueba en la computadora las fallas, los límites y todos los caminos del watchdog."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Trusting the MCU's datasheet sleep current while regulators, pull-ups and sensors on the board draw more.",
+          "Updating firmware in place, or protecting images only with a CRC when attackers can send updates.",
+          "Rewriting the same flash sector on every change, or treating a half-written record as valid after a power cut.",
+          "Ending HardFault_Handler with an infinite loop and no crash record, so field failures leave no evidence."
+        ],
+        "es": [
+          "Confiar en la corriente de sueño de la hoja de datos del MCU mientras los reguladores, las pull-up y los sensores de la placa consumen más.",
+          "Actualizar el firmware en su lugar, o proteger las imágenes solo con un CRC cuando un atacante puede enviar actualizaciones.",
+          "Reescribir el mismo sector de flash en cada cambio, o tomar como válido un registro escrito a medias tras un corte de energía.",
+          "Terminar HardFault_Handler con un bucle infinito y sin registro de la falla, de modo que las fallas en campo no dejan evidencia."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: a node draws 12 mA for 40 ms every 10 s and 4 uA otherwise. Compute its average current and its life on a 1000 mAh cell using 80% of the capacity.",
+          "Add a power-loss test to the bootloader example: cut power after half of the new image is written and show that the device still boots the old slot.",
+          "Replace the check byte in the flash log with CRC-8 and add a sequence number per record so compaction can be interrupted safely at any point.",
+          "Extend the crash record with the BFAR address and the reset reason, and make the boot report print the three most recent crashes from a small ring buffer.",
+          "Challenge: extend the capstone so the battery voltage falls during the day, the node halves its radio duty below 2.4 V, and a host test proves that the watchdog is still kicked and readings are still logged in that mode."
+        ],
+        "es": [
+          "Calentamiento: un nodo consume 12 mA durante 40 ms cada 10 s y 4 uA el resto del tiempo. Calcula su corriente promedio y su duración con una celda de 1000 mAh usando el 80% de la capacidad.",
+          "Agrega al ejemplo del cargador de arranque una prueba de corte de energía: corta la energía cuando se escribió la mitad de la imagen nueva y muestra que el equipo sigue arrancando la ranura vieja.",
+          "Reemplaza el byte de comprobación de la bitácora en flash por un CRC-8 y agrega un número de secuencia por registro para que la compactación pueda interrumpirse con seguridad en cualquier punto.",
+          "Extiende el registro de fallas con la dirección BFAR y la causa del reinicio, y haz que el informe al arrancar imprima las tres fallas más recientes desde un pequeño búfer circular.",
+          "Reto: extiende el proyecto final para que el voltaje de la batería baje durante el día, el nodo reduzca a la mitad el uso de la radio por debajo de 2.4 V, y una prueba en la computadora demuestre que en ese modo se sigue alimentando el watchdog y se siguen guardando las lecturas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why can running a job slowly at a low clock use more energy than running it fast and sleeping?",
+          "A new firmware image passes its CRC check but crashes on every boot. Walk through what the A/B bootloader in this module does.",
+          "Why is an append-only log with a check byte safer against power cuts than rewriting a settings struct in place?",
+          "A HardFault shows CFSR = 0x00008200. What happened, and what would you save before resetting?"
+        ],
+        "es": [
+          "¿Por qué ejecutar una tarea lentamente con un reloj bajo puede gastar más energía que ejecutarla rápido y dormir?",
+          "Una imagen de firmware nueva pasa su verificación CRC pero falla en cada arranque. Explica paso a paso qué hace el cargador de arranque A/B de este módulo.",
+          "¿Por qué una bitácora que solo agrega registros con un byte de comprobación es más segura ante cortes de energía que reescribir en su lugar una struct de ajustes?",
+          "Un HardFault muestra CFSR = 0x00008200. ¿Qué pasó y qué guardarías antes de reiniciar?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Power Modes and Energy Budgets",
+            "es": "Modos de energía y presupuestos de energía"
+          },
+          "definition": {
+            "en": "MCUs offer run, sleep, stop and standby modes that trade current for wake-up time and retained state. An energy budget sums current multiplied by time for every activity per day to give the average current and the battery life after derating for temperature and self-discharge.",
+            "es": "Los MCU ofrecen modos de ejecución, sueño, stop y standby que intercambian corriente por tiempo de despertar y estado conservado. Un presupuesto de energía suma la corriente multiplicada por el tiempo de cada actividad por día para obtener la corriente promedio y la duración de la batería tras descontar la temperatura y la autodescarga."
+          }
+        },
+        {
+          "term": {
+            "en": "Bootloaders and Safe Firmware Updates",
+            "es": "Cargadores de arranque y actualizaciones seguras de firmware"
+          },
+          "definition": {
+            "en": "A bootloader is the first code to run after reset; it checks the application images and jumps to one. Safe updates write new firmware to an inactive slot, verify its integrity (CRC) and authenticity (signature), boot it on trial and keep the previous image for automatic rollback.",
+            "es": "Un cargador de arranque es el primer código que se ejecuta tras un reinicio; revisa las imágenes de la aplicación y salta a una de ellas. Las actualizaciones seguras escriben el firmware nuevo en una ranura inactiva, verifican su integridad (CRC) y autenticidad (firma), lo arrancan a prueba y conservan la imagen anterior para revertir automáticamente."
+          }
+        },
+        {
+          "term": {
+            "en": "Flash Storage and Memory-Constrained Design",
+            "es": "Almacenamiento en flash y diseño con memoria limitada"
+          },
+          "definition": {
+            "en": "NOR flash is erased by sector to all ones and programmed by clearing bits, with limited erase endurance. Robust storage appends checked records and compacts into a second sector to level wear and survive power loss; memory-constrained firmware prefers static allocation and fixed-block pools over a general heap.",
+            "es": "La flash NOR se borra por sectores dejando todo en unos y se programa apagando bits, con una resistencia limitada a los borrados. Un almacenamiento robusto agrega registros verificados y compacta en un segundo sector para nivelar el desgaste y sobrevivir a cortes de energía; el firmware con memoria limitada prefiere la asignación estática y los pools de bloques fijos a un heap general."
+          }
+        },
+        {
+          "term": {
+            "en": "Fault Handling and Functional Safety",
+            "es": "Manejo de fallas y seguridad funcional"
+          },
+          "definition": {
+            "en": "Detecting and containing faults so that a system fails safe: fault handlers that record status registers and the stacked PC before resetting, redundancy such as complement copies and 2-out-of-3 voting, plausibility checks, and defined safe states, as required by standards like IEC 61508 and ISO 26262.",
+            "es": "Detectar y contener las fallas para que un sistema falle de forma segura: manejadores de fallas que registran los registros de estado y el PC apilado antes de reiniciar, redundancia como copias complementadas y votación 2 de 3, verificaciones de plausibilidad y estados seguros definidos, como exigen normas como IEC 61508 e ISO 26262."
+          }
+        },
+        {
+          "term": {
+            "en": "Capstone: A Sensor Node Tested on the Host",
+            "es": "Proyecto final: un nodo sensor probado en la computadora"
+          },
+          "definition": {
+            "en": "A complete battery-powered node whose logic reaches hardware only through a small interface, so it can be unit-tested on a PC with fakes for sensors, radio, battery and watchdog, and simulated over a full day of operation before running on the target.",
+            "es": "Un nodo completo a batería cuya lógica solo llega al hardware a través de una pequeña interfaz, para poder probarlo en una PC con dobles del sensor, la radio, la batería y el watchdog, y simularlo durante un día completo de funcionamiento antes de ejecutarlo en el hardware real."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MCUboot: Bootloader design (A/B slots, swap, rollback)",
+            "es": "MCUboot: diseño del cargador de arranque (ranuras A/B, intercambio, reversión; en inglés)"
+          },
+          "url": "https://docs.mcuboot.com/design.html"
+        },
+        {
+          "label": {
+            "en": "Memfault Interrupt: How to debug a HardFault on an ARM Cortex-M MCU",
+            "es": "Memfault Interrupt: cómo depurar un HardFault en un MCU ARM Cortex-M (en inglés)"
+          },
+          "url": "https://interrupt.memfault.com/blog/cortex-m-hardfault-debug"
+        },
+        {
+          "label": {
+            "en": "Memfault Interrupt: MCUboot overview",
+            "es": "Memfault Interrupt: panorama de MCUboot (en inglés)"
+          },
+          "url": "https://interrupt.memfault.com/blog/mcuboot-overview"
+        },
+        {
+          "label": {
+            "en": "Memfault Interrupt: Fix bugs and secure firmware with the MPU",
+            "es": "Memfault Interrupt: corrige errores y protege el firmware con la MPU (en inglés)"
+          },
+          "url": "https://interrupt.memfault.com/blog/fix-bugs-and-secure-firmware-with-the-mpu"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A LoRa node transmits for 60 ms at 44 mA every 5 minutes. What does that add to its average current?",
+            "es": "Un nodo LoRa transmite durante 60 ms a 44 mA cada 5 minutos. ¿Cuánto suma eso a su corriente promedio?"
+          },
+          "options": {
+            "en": [
+              "0.88 uA",
+              "8.8 uA",
+              "88 uA",
+              "2.6 mA"
+            ],
+            "es": [
+              "0.88 uA",
+              "8.8 uA",
+              "88 uA",
+              "2.6 mA"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "44000 uA x 0.06 s = 2640 uA*s per transmission, spread over 300 s: 2640 / 300 = 8.8 uA. That is more than a typical 5 uA sleep floor, so the radio dominates.",
+            "es": "44000 uA x 0.06 s = 2640 uA*s por transmisión, repartidos en 300 s: 2640 / 300 = 8.8 uA. Es más que un piso de sueño típico de 5 uA, así que domina la radio."
+          }
+        },
+        {
+          "question": {
+            "en": "Waking from stop mode costs 25 us at 3 mA; sleep draws 800 uA and stop 2 uA. Roughly from what idle gap is stop worth it?",
+            "es": "Despertar del modo stop cuesta 25 us a 3 mA; el sueño consume 800 uA y stop 2 uA. ¿Aproximadamente a partir de qué intervalo inactivo conviene stop?"
+          },
+          "options": {
+            "en": [
+              "About 25 ms",
+              "Never",
+              "About 1 us",
+              "About 94 us"
+            ],
+            "es": [
+              "Alrededor de 25 ms",
+              "Nunca",
+              "Alrededor de 1 us",
+              "Alrededor de 94 us"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The wake costs 3000 x 25 = 75,000 uA*us; each us in stop instead of sleep saves 798 uA*us, so the break-even is about 94 us.",
+            "es": "Despertar cuesta 3000 x 25 = 75,000 uA*us; cada us en stop en lugar de sueño ahorra 798 uA*us, así que el equilibrio está en unos 94 us."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a CRC alone not make firmware updates secure?",
+            "es": "¿Por qué un CRC por sí solo no hace seguras las actualizaciones de firmware?"
+          },
+          "options": {
+            "en": [
+              "Anyone can compute a valid CRC for a malicious image; authenticity needs a cryptographic signature",
+              "CRC-32 is too slow for MCUs",
+              "CRCs only work on text",
+              "CRCs cannot detect single-bit errors"
+            ],
+            "es": [
+              "Cualquiera puede calcular un CRC válido para una imagen maliciosa; la autenticidad necesita una firma criptográfica",
+              "CRC-32 es demasiado lento para un MCU",
+              "Los CRC solo sirven para texto",
+              "Los CRC no detectan errores de un bit"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A CRC detects accidental corruption. A signature verified with a public key in the bootloader proves the image came from you.",
+            "es": "Un CRC detecta corrupción accidental. Una firma verificada con una clave pública dentro del cargador de arranque demuestra que la imagen viene de ti."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the purpose of the trial boot and confirmation in an A/B update?",
+            "es": "¿Para qué sirven el arranque de prueba y la confirmación en una actualización A/B?"
+          },
+          "options": {
+            "en": [
+              "To encrypt the image",
+              "To make the update download faster",
+              "To fall back automatically to the previous image if the new one cannot prove it works",
+              "To erase the old image as soon as possible"
+            ],
+            "es": [
+              "Para cifrar la imagen",
+              "Para que la descarga sea más rápida",
+              "Para volver automáticamente a la imagen anterior si la nueva no puede demostrar que funciona",
+              "Para borrar la imagen vieja lo antes posible"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "A correct CRC does not mean the firmware works on this device. Only after a self-test does the app confirm itself; otherwise the bootloader rolls back after a few tries.",
+            "es": "Un CRC correcto no significa que el firmware funcione en este equipo. Solo después de una autoprueba la aplicación se confirma; si no, el cargador revierte tras algunos intentos."
+          }
+        },
+        {
+          "question": {
+            "en": "A NOR flash byte holds 0xA5. You program 0x5A into it without erasing. What does it read?",
+            "es": "Un byte de flash NOR vale 0xA5. Programas 0x5A sin borrar. ¿Qué se lee?"
+          },
+          "options": {
+            "en": [
+              "0x5A",
+              "0xFF",
+              "0x00",
+              "0xA5"
+            ],
+            "es": [
+              "0x5A",
+              "0xFF",
+              "0x00",
+              "0xA5"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Programming can only clear bits: 0xA5 AND 0x5A = 0x00. You must erase the sector (to 0xFF) before writing a value that needs 1s.",
+            "es": "Programar solo puede apagar bits: 0xA5 AND 0x5A = 0x00. Hay que borrar el sector (a 0xFF) antes de escribir un valor que necesite unos."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do safety standards discourage malloc and free after initialisation?",
+            "es": "¿Por qué las normas de seguridad desaconsejan malloc y free después de la inicialización?"
+          },
+          "options": {
+            "en": [
+              "Fragmentation and unbounded allocation time can make a long-running system fail unpredictably",
+              "They use too much flash",
+              "They disable interrupts",
+              "They are not available in C17"
+            ],
+            "es": [
+              "La fragmentación y un tiempo de reserva no acotado pueden hacer fallar de forma impredecible a un sistema que corre mucho tiempo",
+              "Usan demasiada flash",
+              "Deshabilitan las interrupciones",
+              "No existen en C17"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "After weeks of uptime a fragmented heap can fail an allocation that worked in testing, at an unpredictable moment. Static allocation and fixed-block pools fail predictably or not at all.",
+            "es": "Tras semanas encendido, un heap fragmentado puede fallar una reserva que funcionaba en las pruebas, en un momento imprevisible. La asignación estática y los pools de bloques fijos fallan de forma predecible o no fallan."
+          }
+        },
+        {
+          "question": {
+            "en": "In a HardFault handler, which stacked value tells you where the crash happened?",
+            "es": "En un manejador de HardFault, ¿qué valor apilado te dice dónde ocurrió la falla?"
+          },
+          "options": {
+            "en": [
+              "The current SP value",
+              "r0",
+              "xPSR",
+              "The stacked PC"
+            ],
+            "es": [
+              "El valor actual de SP",
+              "r0",
+              "xPSR",
+              "El PC apilado"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "On exception entry the core pushes r0-r3, r12, LR, PC and xPSR. The stacked PC is the faulting (or next) instruction; the stacked LR usually points into the caller.",
+            "es": "Al entrar a la excepción el núcleo apila r0-r3, r12, LR, PC y xPSR. El PC apilado es la instrucción que falló (o la siguiente); el LR apilado normalmente apunta a quien llamó."
+          }
+        },
+        {
+          "question": {
+            "en": "Three redundant sensors read 21.0, 21.3 and 85.0 C. A 2-out-of-3 voter with 1 C tolerance outputs:",
+            "es": "Tres sensores redundantes leen 21.0, 21.3 y 85.0 C. Un votador 2 de 3 con tolerancia de 1 C entrega:"
+          },
+          "options": {
+            "en": [
+              "42.4 C, the average of all three",
+              "About 21.15 C, from the agreeing pair",
+              "85.0 C, the maximum",
+              "No value: safe state"
+            ],
+            "es": [
+              "42.4 C, el promedio de los tres",
+              "Unos 21.15 C, del par que coincide",
+              "85.0 C, el máximo",
+              "Ningún valor: estado seguro"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The first two agree within 1 C, so the faulty 85.0 reading is outvoted. Only when no two agree does the system fall back to the safe state.",
+            "es": "Los dos primeros coinciden dentro de 1 C, así que la lectura defectuosa de 85.0 queda fuera por votación. Solo cuando no coinciden dos el sistema pasa al estado seguro."
           }
         }
       ]
