@@ -2034,6 +2034,28 @@ window.COURSE_CURRICULUM = {
           "mob-data",
           "mob-shipping"
         ]
+      },
+      {
+        "id": "mob-robust-unit",
+        "title": {
+          "en": "Architecture and Offline Sync",
+          "es": "Arquitectura y sincronización offline"
+        },
+        "modules": [
+          "mob-architecture-state",
+          "mob-offline-sync"
+        ]
+      },
+      {
+        "id": "mob-polish-unit",
+        "title": {
+          "en": "Performance, Device Features and Capstone",
+          "es": "Rendimiento, funciones del dispositivo y proyecto final"
+        },
+        "modules": [
+          "mob-performance-battery",
+          "mob-platform-features"
+        ]
       }
     ],
     "game-dev": [
@@ -115594,12 +115616,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the lifecycle example, add an \"interrupt\" right after the relaunch and predict the new log before running it.",
           "Core: add a fourth project to the stack picker (a fitness tracker that reads step counts in the background) and check whether the scores match your intuition.",
           "Core: extend the gesture recogniser with a \"double-tap\" (two taps less than 300ms apart) and make it star a mail.",
+          "Core: in the layout example, compute the physical pixel size of a 360dp-wide screen at 1x, 2x, 2.625x and 3x density, and explain why the layout code does not change.",
           "Stretch: rewrite the imperative half of the cart example so it is driven by a single render(state) function, and count the DOM operations again."
         ],
         "es": [
           "Calentamiento: en el ejemplo del ciclo de vida, agrega un \"interrupt\" justo después del nuevo lanzamiento y predice el registro antes de ejecutarlo.",
           "Núcleo: agrega un cuarto proyecto al selector de tecnología (una app de ejercicio que lee los pasos en segundo plano) y revisa si los puntajes coinciden con tu intuición.",
           "Núcleo: amplía el reconocedor de gestos con un \"doble toque\" (dos toques con menos de 300ms entre sí) y haz que marque un correo con estrella.",
+          "Núcleo: en el ejemplo de diseño, calcula el tamaño en píxeles físicos de una pantalla de 360dp de ancho con densidad 1x, 2x, 2,625x y 3x, y explica por qué el código del diseño no cambia.",
           "Desafío: reescribe la mitad imperativa del ejemplo del carrito para que la controle una sola función render(state), y vuelve a contar las operaciones del DOM."
         ]
       },
@@ -115849,6 +115873,56 @@ window.COURSE_CURRICULUM = {
             "en": "Apple's Human Interface Guidelines ask for 44x44 points and Material Design for 48x48dp. The icon can be smaller than the target; padding or hit slop makes up the rest.",
             "es": "Las Human Interface Guidelines de Apple piden 44x44 puntos y Material Design 48x48dp. El ícono puede ser más chico que la zona; el relleno o el margen de toque completan el resto."
           }
+        },
+        {
+          "question": {
+            "en": "A phone has a density of 2.75 (about 440 dpi). How many physical pixels wide is a 48dp button?",
+            "es": "Un teléfono tiene una densidad de 2,75 (unos 440 dpi). ¿Cuántos píxeles físicos de ancho tiene un botón de 48dp?"
+          },
+          "options": {
+            "en": [
+              "132",
+              "48",
+              "440",
+              "17"
+            ],
+            "es": [
+              "132",
+              "48",
+              "440",
+              "17"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "px = dp x density = 48 x 2.75 = 132. The dp value stays 48 in code on every phone; the system multiplies by the density, so the button has the same physical size everywhere.",
+            "es": "px = dp x densidad = 48 x 2,75 = 132. En el código el valor sigue siendo 48dp en todos los teléfonos; el sistema multiplica por la densidad, así que el botón tiene el mismo tamaño físico en todas partes."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should an app draw its content inside the safe area?",
+            "es": "¿Por qué una app debería dibujar su contenido dentro del área segura?"
+          },
+          "options": {
+            "en": [
+              "So notches, rounded corners, the status bar and gesture areas do not cover buttons or text",
+              "Because the safe area is faster to render",
+              "To save battery on OLED screens",
+              "Because app stores reject apps that use the full screen"
+            ],
+            "es": [
+              "Para que las muescas, las esquinas redondeadas, la barra de estado y las zonas de gestos no tapen botones ni texto",
+              "Porque el área segura se dibuja más rápido",
+              "Para ahorrar batería en pantallas OLED",
+              "Porque las tiendas rechazan las apps que usan toda la pantalla"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Backgrounds may extend edge to edge, but interactive content must stay inside the insets the system reports (for example safe-area insets on iOS, window insets on Android, env(safe-area-inset-*) on the web). It is about reachability and visibility, not speed.",
+            "es": "Los fondos pueden llegar de borde a borde, pero el contenido interactivo debe quedar dentro de los márgenes que informa el sistema (por ejemplo los safe-area insets en iOS, los window insets en Android y env(safe-area-inset-*) en la web). Se trata de alcance y visibilidad, no de velocidad."
+          }
         }
       ]
     },
@@ -115922,12 +115996,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the stacks example, open the deep link myapp://orders/77 (no /track) and predict the stack before running it.",
           "Core: add a \"Remove\" action to the shop app reducer and a button on each cart row that dispatches it.",
           "Core: change the virtualised list so rows have two heights (64dp and 96dp for messages with photos) and recompute the visible range from cumulative offsets.",
+          "Core: add an Android-style system Back rule to the stacks example: Back on the root of a non-home tab switches to the Home tab, and only Back on Home's root leaves the app.",
           "Stretch: turn on VoiceOver or TalkBack on your own phone, use one of your favourite apps for five minutes with your eyes closed, and write down three problems."
         ],
         "es": [
           "Calentamiento: en el ejemplo de pilas, abre el enlace profundo myapp://orders/77 (sin /track) y predice la pila antes de ejecutarlo.",
           "Núcleo: agrega una acción \"Remove\" al reducer de la app de compras y un botón en cada fila del carrito que la despache.",
           "Núcleo: cambia la lista virtualizada para que las filas tengan dos alturas (64dp y 96dp para mensajes con foto) y recalcula el rango visible con desplazamientos acumulados.",
+          "Núcleo: agrega al ejemplo de pilas una regla de Atrás del sistema al estilo Android: Atrás en la raíz de una pestaña que no es Inicio cambia a la pestaña Inicio, y solo Atrás en la raíz de Inicio sale de la app.",
           "Desafío: activa VoiceOver o TalkBack en tu teléfono, usa una de tus apps favoritas cinco minutos con los ojos cerrados y anota tres problemas."
         ]
       },
@@ -116177,6 +116253,56 @@ window.COURSE_CURRICULUM = {
             "en": "type=\"email\" (or inputmode=\"email\") shows a keyboard with @ and ., and autocomplete=\"email\" lets the OS offer the saved address. The native equivalents are keyboardType plus textContentType or autofillHints.",
             "es": "type=\"email\" (o inputmode=\"email\") muestra un teclado con @ y ., y autocomplete=\"email\" permite que el sistema ofrezca la dirección guardada. Los equivalentes nativos son keyboardType junto con textContentType o autofillHints."
           }
+        },
+        {
+          "question": {
+            "en": "A list row shows a product and its \"favourite\" star. Where should the favourite flag live if three screens show it?",
+            "es": "Una fila de una lista muestra un producto y su estrella de \"favorito\". ¿Dónde debería vivir la marca de favorito si tres pantallas la muestran?"
+          },
+          "options": {
+            "en": [
+              "In shared state (a store or repository) that all three screens observe",
+              "In each row component's local state",
+              "In a global variable each screen copies on open",
+              "In the URL of each screen"
+            ],
+            "es": [
+              "En un estado compartido (un store o repositorio) que observan las tres pantallas",
+              "En el estado local de cada componente de fila",
+              "En una variable global que cada pantalla copia al abrirse",
+              "En la URL de cada pantalla"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Data shown in several places needs one owner, so a change on one screen appears everywhere. Local row state is lost when the row is recycled, and copies drift apart.",
+            "es": "Los datos que se muestran en varios lugares necesitan un único dueño, para que un cambio en una pantalla aparezca en todas. El estado local de la fila se pierde cuando la fila se recicla, y las copias se desincronizan."
+          }
+        },
+        {
+          "question": {
+            "en": "What should a keyboard's return key do on the last field of a sign-up form?",
+            "es": "¿Qué debería hacer la tecla de retorno del teclado en el último campo de un formulario de registro?"
+          },
+          "options": {
+            "en": [
+              "Submit the form (label it \"Go\", \"Done\" or \"Send\")",
+              "Insert a new line",
+              "Close the app",
+              "Move focus back to the first field"
+            ],
+            "es": [
+              "Enviar el formulario (con la etiqueta \"Ir\", \"Listo\" o \"Enviar\")",
+              "Insertar una línea nueva",
+              "Cerrar la app",
+              "Volver el foco al primer campo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each field's return key should move forward: \"Next\" until the last field, then submit. On the web, enterkeyhint sets the label; natively, the IME action or return key type does.",
+            "es": "La tecla de retorno de cada campo debería avanzar: \"Siguiente\" hasta el último campo y luego enviar. En la web, enterkeyhint define la etiqueta; en nativo lo hace la acción del IME o el tipo de tecla de retorno."
+          }
         }
       ]
     },
@@ -116250,12 +116376,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the retries example, change the seed of the jitter and check that only the waiting times change, not the states.",
           "Core: add a \"pull to refresh\" read to the caching example that always goes to the network but still shows the cached value while it waits.",
           "Core: extend the field-level merge so that a conflict on a list field (items) merges both lists instead of picking one.",
+          "Core: add cursor-based pagination to the feed in the main example: load 3 posts at a time with `?after=<id>`, merge pages without duplicates, and stop when the server returns an empty page.",
           "Stretch: draw the sequence diagram of the main example (app, outbox, server) and mark where the user would see \"sending...\" and where it disappears."
         ],
         "es": [
           "Calentamiento: en el ejemplo de reintentos, cambia la semilla del jitter y comprueba que solo cambian los tiempos de espera, no los estados.",
           "Núcleo: agrega al ejemplo de caché una lectura \"deslizar para actualizar\" que siempre vaya a la red pero siga mostrando el valor guardado mientras espera.",
           "Núcleo: amplía la fusión por campo para que un conflicto en un campo de lista (items) combine ambas listas en lugar de elegir una.",
+          "Núcleo: agrega paginación por cursor al feed del ejemplo principal: carga 3 publicaciones por vez con `?after=<id>`, une las páginas sin duplicados y detente cuando el servidor devuelva una página vacía.",
           "Desafío: dibuja el diagrama de secuencia del ejemplo principal (app, bandeja de salida, servidor) y marca dónde el usuario vería \"sending...\" y dónde desaparece."
         ]
       },
@@ -116505,6 +116633,56 @@ window.COURSE_CURRICULUM = {
             "en": "With rotating refresh tokens, two parallel refreshes would invalidate each other. Sharing one in-flight refresh is the standard fix in OkHttp authenticators, interceptors and similar layers.",
             "es": "Con tokens de actualización rotativos, dos renovaciones en paralelo se invalidarían entre sí. Compartir una sola renovación en curso es la solución estándar en los authenticators de OkHttp, los interceptores y capas similares."
           }
+        },
+        {
+          "question": {
+            "en": "A feed loads more items as the user scrolls, and new posts keep arriving on the server. Which pagination avoids duplicates and gaps?",
+            "es": "Un feed carga más elementos a medida que el usuario baja, y siguen llegando publicaciones nuevas al servidor. ¿Qué paginación evita duplicados y huecos?"
+          },
+          "options": {
+            "en": [
+              "Cursor-based: \"items after id X\"",
+              "Offset-based: \"page 3 of 20 per page\"",
+              "Loading everything at once",
+              "Random sampling"
+            ],
+            "es": [
+              "Por cursor: \"elementos después del id X\"",
+              "Por desplazamiento: \"página 3 de 20 por página\"",
+              "Cargar todo de una vez",
+              "Muestreo aleatorio"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With offsets, a post inserted at the top shifts every page by one, so the next page repeats an item (or skips one after a delete). A cursor names the last item seen, so the next page starts exactly after it.",
+            "es": "Con desplazamientos, una publicación insertada arriba corre todas las páginas en uno, así que la siguiente página repite un elemento (o se salta uno después de un borrado). Un cursor nombra el último elemento visto, así que la siguiente página empieza justo después."
+          }
+        },
+        {
+          "question": {
+            "en": "Which HTTP responses should a mobile client retry automatically (with backoff)?",
+            "es": "¿Qué respuestas HTTP debería reintentar automáticamente un cliente móvil (con espera progresiva)?"
+          },
+          "options": {
+            "en": [
+              "Timeouts, 429 and 5xx errors such as 503",
+              "Every error, immediately",
+              "400 and 404",
+              "Only 200 responses that look empty"
+            ],
+            "es": [
+              "Los tiempos de espera agotados, 429 y errores 5xx como 503",
+              "Todos los errores, de inmediato",
+              "400 y 404",
+              "Solo las respuestas 200 que parecen vacías"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Timeouts, rate limits and server errors are often temporary, so a later retry can succeed (respect Retry-After when present). 400 and 404 will fail the same way again; retrying immediately and forever overloads a struggling server.",
+            "es": "Los tiempos de espera agotados, los límites de frecuencia y los errores del servidor suelen ser temporales, así que un reintento posterior puede funcionar (respeta Retry-After cuando venga). 400 y 404 volverán a fallar igual; reintentar de inmediato y para siempre sobrecarga a un servidor que ya tiene problemas."
+          }
         }
       ]
     },
@@ -116578,12 +116756,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in the rollout example, change the crash-free rate on day 4 to 99.6% and predict how far the rollout gets.",
           "Core: add a \"camera for scanning receipts\" permission to the permissions example with its own pre-prompt and fallback (manual entry).",
           "Core: add a notification type with a \"quiet hours\" rule (no sound between 22:00 and 7:00 on the fake clock) to the push router.",
+          "Core: add stable rollout buckets to the rollout example: hash each of 1,000 fake user ids into 0-99 and check that the users in the 5% step are still included at 10% and 20%.",
           "Stretch: profile one of your own web pages on a mid-range phone with remote debugging and write down its cold-load time, its longest frame and its transfer size against a budget."
         ],
         "es": [
           "Calentamiento: en el ejemplo del lanzamiento, cambia la tasa sin fallos del día 4 a 99.6% y predice hasta dónde llega el lanzamiento.",
           "Núcleo: agrega al ejemplo de permisos un permiso de \"cámara para escanear recibos\" con su propia explicación previa y su alternativa (ingreso manual).",
           "Núcleo: agrega al enrutador de push un tipo de notificación con una regla de \"horas de silencio\" (sin sonido entre las 22:00 y las 7:00 en el reloj falso).",
+          "Núcleo: agrega grupos estables de despliegue al ejemplo de despliegue: calcula el hash de 1.000 ids de usuarios ficticios en 0-99 y comprueba que los usuarios del paso del 5 % sigan incluidos al 10 % y al 20 %.",
           "Desafío: perfila una de tus propias páginas web en un teléfono de gama media con depuración remota y anota su tiempo de carga en frío, su cuadro más largo y su tamaño de transferencia frente a un presupuesto."
         ]
       },
@@ -116832,6 +117012,1579 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Both stores reject a build number that is not higher than the last uploaded one (versionCode on Android, CFBundleVersion on iOS). The marketing version is separate.",
             "es": "Ambas tiendas rechazan un número de compilación que no sea mayor que el último subido (versionCode en Android, CFBundleVersion en iOS). La versión comercial es aparte."
+          }
+        },
+        {
+          "question": {
+            "en": "A staged rollout goes from 5% to 20%. Why should the same users who had the update at 5% still have it at 20%?",
+            "es": "Un despliegue escalonado pasa del 5 % al 20 %. ¿Por qué los mismos usuarios que tenían la actualización al 5 % deberían seguir teniéndola al 20 %?"
+          },
+          "options": {
+            "en": [
+              "So nobody flips between versions; buckets come from a stable hash of the user or device id",
+              "Because stores charge per new user",
+              "So crash rates are always zero",
+              "Because the 5% group must be paid testers"
+            ],
+            "es": [
+              "Para que nadie salte entre versiones; los grupos salen de un hash estable del id del usuario o del dispositivo",
+              "Porque las tiendas cobran por cada usuario nuevo",
+              "Para que las tasas de fallos siempre sean cero",
+              "Porque el grupo del 5 % debe ser de testers pagados"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Assigning each user a fixed bucket (for example hash(id) mod 100) means raising the percentage only adds users. Random assignment at each step would move people back and forth and mix up the crash data.",
+            "es": "Asignar a cada usuario un grupo fijo (por ejemplo hash(id) mod 100) hace que subir el porcentaje solo agregue usuarios. Una asignación aleatoria en cada paso movería a la gente de un lado a otro y mezclaría los datos de fallos."
+          }
+        },
+        {
+          "question": {
+            "en": "A serious bug is found in a feature that is already in users' hands. What lets you turn it off without waiting for an app store review?",
+            "es": "Se encuentra un error grave en una función que ya está en manos de los usuarios. ¿Qué te permite apagarla sin esperar una revisión de la tienda?"
+          },
+          "options": {
+            "en": [
+              "A remote feature flag checked by the app at run time",
+              "Uploading the same build again",
+              "Increasing the version number",
+              "Asking users to clear the cache"
+            ],
+            "es": [
+              "Un feature flag remoto que la app consulta en tiempo de ejecución",
+              "Volver a subir la misma compilación",
+              "Aumentar el número de versión",
+              "Pedir a los usuarios que borren la caché"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A flag fetched from your server (with a safe default when offline) can disable a code path in minutes. Any change to the binary needs a new build and review, and older versions stay installed for months.",
+            "es": "Un flag que se obtiene de tu servidor (con un valor por defecto seguro sin conexión) puede desactivar un camino del código en minutos. Cualquier cambio en el binario necesita una nueva compilación y revisión, y las versiones viejas siguen instaladas durante meses."
+          }
+        }
+      ]
+    },
+    "mob-architecture-state": {
+      "minutes": 120,
+      "prerequisites": [
+        "mob-ui-navigation",
+        "mob-data"
+      ],
+      "whyItMatters": {
+        "en": "The first version of an app usually works. The tenth version breaks in ways that are hard to see: a screen shows stale data because it kept its own copy, a form loses what the user typed when the phone rotates, a checkout resets after the OS kills the app in the background, and tests need a real server because classes create their own network clients. Mobile platforms add pressures that web pages rarely face: screens are destroyed and rebuilt all the time, processes die without warning, and the same data is shown in many places at once. App architecture is the set of habits that keeps this under control. This module turns the official guidance from Android, Apple and Flutter into small runnable models you can reason about.",
+        "es": "La primera versión de una app casi siempre funciona. La décima se rompe de maneras difíciles de ver: una pantalla muestra datos viejos porque guardó su propia copia, un formulario pierde lo que el usuario escribió cuando el teléfono gira, un pago se reinicia después de que el sistema mata la app en segundo plano, y las pruebas necesitan un servidor real porque las clases crean sus propios clientes de red. Las plataformas móviles agregan presiones que las páginas web casi no tienen: las pantallas se destruyen y se reconstruyen todo el tiempo, los procesos mueren sin aviso y los mismos datos se muestran en muchos lugares a la vez. La arquitectura de una app es el conjunto de hábitos que mantiene esto bajo control. Este módulo convierte las guías oficiales de Android, Apple y Flutter en modelos pequeños y ejecutables sobre los que puedes razonar."
+      },
+      "objectives": {
+        "en": [
+          "Split an app into UI, domain and data layers and enforce the dependency rule so the UI never talks to the network directly.",
+          "Build a repository that exposes the local store as the single source of truth and uses the network only to update it.",
+          "Expose screen state from a ViewModel as an observable value that survives configuration changes and skips duplicate emissions.",
+          "Model a screen with intents, a pure reducer and one-off effects, and replay the intent journal to reproduce a bug.",
+          "Decide where each piece of state lives (view, ViewModel, saved state, database) and wire the object graph with dependency injection and scopes."
+        ],
+        "es": [
+          "Dividir una app en capas de UI, dominio y datos y hacer cumplir la regla de dependencias para que la UI nunca hable directamente con la red.",
+          "Construir un repositorio que exponga el almacenamiento local como única fuente de verdad y use la red solo para actualizarlo.",
+          "Exponer el estado de una pantalla desde un ViewModel como un valor observable que sobrevive a los cambios de configuración y omite emisiones duplicadas.",
+          "Modelar una pantalla con intenciones, un reductor puro y efectos de una sola vez, y reproducir el diario de intenciones para reproducir un error.",
+          "Decidir dónde vive cada parte del estado (vista, ViewModel, estado guardado, base de datos) y armar el grafo de objetos con inyección de dependencias y alcances."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Components, navigation stacks and reducers (Screens, Navigation and State)",
+          "Caching, local storage and offline-first reads (Data, Networking and Storage)"
+        ],
+        "es": [
+          "Componentes, pilas de navegación y reductores (Pantallas, navegación y estado)",
+          "Caché, almacenamiento local y lecturas offline-first (Datos, redes y almacenamiento)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Dependencies point one way: UI -> domain -> data. The UI observes state and sends events; it never owns data or calls the API.",
+          "A repository makes the local store the single source of truth: the screen reads the database, and the network only writes to it.",
+          "A ViewModel or state holder outlives the View, always has a current state, and gives it to every new subscriber at once.",
+          "Keep state and one-off effects apart: a toast or a navigation event is consumed once, while state is rendered again after every rebuild.",
+          "Saved state is for small UI facts (ids, step, query, scroll); real data reloads from the database by id after process death."
+        ],
+        "es": [
+          "Las dependencias apuntan en un solo sentido: UI -> dominio -> datos. La UI observa el estado y envía eventos; nunca es dueña de los datos ni llama a la API.",
+          "Un repositorio convierte el almacenamiento local en la única fuente de verdad: la pantalla lee la base de datos y la red solo escribe en ella.",
+          "Un ViewModel o contenedor de estado vive más que la vista, siempre tiene un estado actual y se lo entrega de inmediato a cada nuevo suscriptor.",
+          "Separa el estado de los efectos de una sola vez: un toast o un evento de navegación se consume una vez, mientras que el estado se vuelve a dibujar después de cada reconstrucción.",
+          "El estado guardado es para datos pequeños de la UI (ids, paso, búsqueda, desplazamiento); los datos reales se recargan desde la base de datos por id después de la muerte del proceso."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Starting network requests from the View (for example in onAppear or a composable body) so every rotation or recomposition fetches again.",
+          "Keeping a second copy of the same list in two ViewModels, then fixing the bugs that appear when they disagree.",
+          "Modelling a one-off event (a toast, a navigation) as a boolean in state, so it fires again after a rotation or when the user comes back.",
+          "Testing only rotation: an app that survives rotation can still lose everything when the OS kills its process in the background."
+        ],
+        "es": [
+          "Iniciar peticiones de red desde la vista (por ejemplo en onAppear o en el cuerpo de un composable), de modo que cada rotación o recomposición vuelve a pedir los datos.",
+          "Mantener una segunda copia de la misma lista en dos ViewModels y luego corregir los errores que aparecen cuando no coinciden.",
+          "Modelar un evento de una sola vez (un toast, una navegación) como un booleano en el estado, de modo que se dispara otra vez después de una rotación o cuando el usuario vuelve.",
+          "Probar solo la rotación: una app que sobrevive a la rotación todavía puede perderlo todo cuando el sistema mata su proceso en segundo plano."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the main example, kill the process right after \"type \\\"g\\\", select note 2\" instead of later, and predict the restored query and selection before running it.",
+          "Core: in the repository example, add a `lastUpdated` timestamp to the database and show \"Updated 3 min ago\" in the banner when a refresh fails.",
+          "Core: add an \"undo\" intent to the MVI example that restores the state before the last `clearDone`, without breaking the journal replay.",
+          "Core: move the unit-conversion logic of the MVVM example into a domain \"use case\" class and inject it into the ViewModel through the container from the DI example.",
+          "Stretch: on a real Android phone, turn on \"Don't keep activities\" (Developer options) or on iOS stop the app from Xcode while it is in the background, and check whether one of your own screens restores correctly."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo principal, mata el proceso justo después de \"type \\\"g\\\", select note 2\" en lugar de más tarde, y predice la búsqueda y la selección restauradas antes de ejecutarlo.",
+          "Núcleo: en el ejemplo del repositorio, agrega una marca de tiempo `lastUpdated` a la base de datos y muestra \"Actualizado hace 3 min\" en el aviso cuando falle una actualización.",
+          "Núcleo: agrega una intención \"deshacer\" al ejemplo de MVI que restaure el estado anterior al último `clearDone`, sin romper la reproducción del diario.",
+          "Núcleo: mueve la lógica de conversión de unidades del ejemplo de MVVM a una clase de dominio (\"caso de uso\") e inyéctala en el ViewModel con el contenedor del ejemplo de inyección de dependencias.",
+          "Desafío: en un teléfono Android real activa \"No conservar actividades\" (Opciones para desarrolladores), o en iOS detén la app desde Xcode mientras está en segundo plano, y comprueba si una de tus propias pantallas se restaura bien."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "In the repository pattern, which component may call the network, and which component may the screen read from?",
+          "A ViewModel survives a rotation. Does it survive the OS killing the app in the background? What does?",
+          "Why should \"show a Saved toast\" be an effect and not a `showToast: true` field in the state?",
+          "Name one thing you would put in saved instance state and one you would not, and say why."
+        ],
+        "es": [
+          "En el patrón repositorio, ¿qué componente puede llamar a la red y de qué componente puede leer la pantalla?",
+          "Un ViewModel sobrevive a una rotación. ¿Sobrevive a que el sistema mate la app en segundo plano? ¿Qué sí sobrevive?",
+          "¿Por qué \"mostrar un toast de Guardado\" debería ser un efecto y no un campo `showToast: true` en el estado?",
+          "Nombra algo que pondrías en el estado guardado de la instancia y algo que no, y explica por qué."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Layers and the Repository Pattern",
+            "es": "Capas y el patrón repositorio"
+          },
+          "definition": {
+            "en": "Splitting an app into a UI layer (draws state, forwards events), an optional domain layer (reusable business rules) and a data layer whose repositories hide where data comes from and expose the local store as the single source of truth, with dependencies pointing only downwards.",
+            "es": "Dividir una app en una capa de UI (dibuja el estado y reenvía eventos), una capa de dominio opcional (reglas de negocio reutilizables) y una capa de datos cuyos repositorios ocultan de dónde vienen los datos y exponen el almacenamiento local como única fuente de verdad, con dependencias que solo apuntan hacia abajo."
+          }
+        },
+        {
+          "term": {
+            "en": "MVVM and Observable State",
+            "es": "MVVM y estado observable"
+          },
+          "definition": {
+            "en": "A pattern where a passive View renders a UiState and forwards events to a ViewModel (state holder) that owns the state, outlives the View across configuration changes and exposes the state as an observable value that new subscribers receive immediately.",
+            "es": "Un patrón en el que una vista pasiva dibuja un UiState y reenvía eventos a un ViewModel (contenedor de estado) que es dueño del estado, vive más que la vista durante los cambios de configuración y expone el estado como un valor observable que los nuevos suscriptores reciben de inmediato."
+          }
+        },
+        {
+          "term": {
+            "en": "MVI and Unidirectional Data Flow",
+            "es": "MVI y flujo de datos unidireccional"
+          },
+          "definition": {
+            "en": "Model-View-Intent: every user action becomes an intent, a pure reducer turns (state, intent) into the next state, and one-off effects such as toasts or navigation travel on a separate channel and are consumed once (as in Redux, Bloc or The Composable Architecture).",
+            "es": "Modelo-Vista-Intención: cada acción del usuario se convierte en una intención, un reductor puro transforma (estado, intención) en el siguiente estado, y los efectos de una sola vez como toasts o navegación viajan por un canal aparte y se consumen una vez (como en Redux, Bloc o The Composable Architecture)."
+          }
+        },
+        {
+          "term": {
+            "en": "Process Death and State Restoration",
+            "es": "Muerte del proceso y restauración del estado"
+          },
+          "definition": {
+            "en": "The OS ending a backgrounded app's process to reclaim memory. In-memory objects such as ViewModels are lost, while the navigation stack and small saved instance state are restored when the user returns, so the app must rebuild the screen from saved state and storage.",
+            "es": "Cuando el sistema termina el proceso de una app en segundo plano para recuperar memoria. Los objetos en memoria, como los ViewModels, se pierden, mientras que la pila de navegación y el pequeño estado guardado de la instancia se restauran cuando el usuario vuelve, así que la app debe reconstruir la pantalla desde el estado guardado y el almacenamiento."
+          }
+        },
+        {
+          "term": {
+            "en": "Dependency Injection on Mobile",
+            "es": "Inyección de dependencias en móviles"
+          },
+          "definition": {
+            "en": "Giving objects the collaborators they need (usually as constructor parameters) from a container that knows how to build each type and how long each instance lives (singleton, screen-scoped, factory), so dependencies are explicit, shared correctly and replaceable in tests (for example Hilt, Koin or Riverpod).",
+            "es": "Entregarles a los objetos los colaboradores que necesitan (normalmente como parámetros del constructor) desde un contenedor que sabe construir cada tipo y cuánto vive cada instancia (singleton, con alcance de pantalla, fábrica), para que las dependencias sean explícitas, se compartan bien y se puedan reemplazar en las pruebas (por ejemplo Hilt, Koin o Riverpod)."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Android Developers: Guide to app architecture",
+            "es": "Android Developers: Guía de arquitectura de apps (en inglés)"
+          },
+          "url": "https://developer.android.com/topic/architecture"
+        },
+        {
+          "label": {
+            "en": "Android Developers: Save UI states",
+            "es": "Android Developers: Guardar estados de la UI (en inglés)"
+          },
+          "url": "https://developer.android.com/topic/libraries/architecture/saving-states"
+        },
+        {
+          "label": {
+            "en": "Flutter docs: Guide to app architecture",
+            "es": "Documentación de Flutter: Guía de arquitectura de apps (en inglés)"
+          },
+          "url": "https://docs.flutter.dev/app-architecture"
+        },
+        {
+          "label": {
+            "en": "Android Developers: Dependency injection in Android",
+            "es": "Android Developers: Inyección de dependencias en Android (en inglés)"
+          },
+          "url": "https://developer.android.com/training/dependency-injection"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A screen needs a list of orders that also comes from the server. Where should the screen read it from?",
+            "es": "Una pantalla necesita una lista de pedidos que también viene del servidor. ¿De dónde debería leerla?"
+          },
+          "options": {
+            "en": [
+              "From the repository, which exposes the local database; the network only updates that database",
+              "Straight from the API on every visit, so it is always fresh",
+              "From a copy kept in the screen's own fields",
+              "From whichever answers first, the cache or the network"
+            ],
+            "es": [
+              "Del repositorio, que expone la base de datos local; la red solo actualiza esa base de datos",
+              "Directamente de la API en cada visita, para que siempre esté al día",
+              "De una copia guardada en los campos de la propia pantalla",
+              "De lo que responda primero, la caché o la red"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With one source of truth every screen sees the same data, the UI works offline, and a refresh updates every observer at once. Reading the API directly fails offline and racing two sources makes the UI flicker between versions.",
+            "es": "Con una sola fuente de verdad todas las pantallas ven los mismos datos, la UI funciona sin conexión y una actualización llega a todos los observadores a la vez. Leer la API directamente falla sin conexión, y hacer competir dos fuentes hace que la UI parpadee entre versiones."
+          }
+        },
+        {
+          "question": {
+            "en": "Which import breaks the dependency rule UI -> domain -> data?",
+            "es": "¿Qué importación rompe la regla de dependencias UI -> dominio -> datos?"
+          },
+          "options": {
+            "en": [
+              "A repository class importing a screen to tell it to refresh",
+              "A screen importing its ViewModel",
+              "A use case importing a repository interface",
+              "A repository importing a database DAO"
+            ],
+            "es": [
+              "Una clase repositorio que importa una pantalla para decirle que se actualice",
+              "Una pantalla que importa su ViewModel",
+              "Un caso de uso que importa la interfaz de un repositorio",
+              "Un repositorio que importa un DAO de la base de datos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The data layer must not know about the UI. Instead, the repository exposes observable data and the UI subscribes to it. The other three imports point downwards, which is allowed.",
+            "es": "La capa de datos no debe conocer la UI. En su lugar, el repositorio expone datos observables y la UI se suscribe. Las otras tres importaciones apuntan hacia abajo, lo cual está permitido."
+          }
+        },
+        {
+          "question": {
+            "en": "The phone rotates while a weather screen is open. With MVVM done right, how many network requests does the rotation cause?",
+            "es": "El teléfono gira mientras una pantalla del clima está abierta. Con MVVM bien hecho, ¿cuántas peticiones de red causa la rotación?"
+          },
+          "options": {
+            "en": [
+              "None: the ViewModel survives and the new View receives its current state immediately",
+              "One, because the new View must load its data",
+              "Two: one for the old View and one for the new View",
+              "It depends on whether the screen is in landscape"
+            ],
+            "es": [
+              "Ninguna: el ViewModel sobrevive y la nueva vista recibe de inmediato su estado actual",
+              "Una, porque la nueva vista debe cargar sus datos",
+              "Dos: una para la vista vieja y otra para la nueva",
+              "Depende de si la pantalla está en horizontal"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Loading belongs to the ViewModel, which is created once and kept across configuration changes. A state holder replays its current value to each new subscriber, so the rebuilt View draws immediately with no request.",
+            "es": "La carga le corresponde al ViewModel, que se crea una vez y se conserva durante los cambios de configuración. Un contenedor de estado le entrega su valor actual a cada nuevo suscriptor, así que la vista reconstruida se dibuja de inmediato sin ninguna petición."
+          }
+        },
+        {
+          "question": {
+            "en": "In MVI, what must the reducer `reduce(state, intent)` NOT do?",
+            "es": "En MVI, ¿qué NO debe hacer el reductor `reduce(state, intent)`?"
+          },
+          "options": {
+            "en": [
+              "Start a network request or show a toast directly",
+              "Return a new state object",
+              "Return the same state when nothing changes",
+              "Read fields of the intent"
+            ],
+            "es": [
+              "Iniciar una petición de red o mostrar un toast directamente",
+              "Devolver un nuevo objeto de estado",
+              "Devolver el mismo estado cuando nada cambia",
+              "Leer campos de la intención"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A reducer is a pure function: same state and intent, same result, no side effects. Side effects are described as effects and run elsewhere. That purity is what makes replaying the journal and unit testing trivial.",
+            "es": "Un reductor es una función pura: mismo estado e intención, mismo resultado, sin efectos secundarios. Los efectos secundarios se describen como efectos y se ejecutan en otro lugar. Esa pureza es lo que vuelve triviales la reproducción del diario y las pruebas unitarias."
+          }
+        },
+        {
+          "question": {
+            "en": "After a successful save the app should show \"Saved\" once. The user then rotates the phone. What should happen?",
+            "es": "Después de guardar con éxito la app debe mostrar \"Guardado\" una vez. Luego el usuario gira el teléfono. ¿Qué debería pasar?"
+          },
+          "options": {
+            "en": [
+              "Nothing: the toast was a one-off effect that has already been consumed",
+              "The toast appears again because the state still says so",
+              "The save runs again",
+              "The app shows an error because the toast was interrupted"
+            ],
+            "es": [
+              "Nada: el toast fue un efecto de una sola vez que ya se consumió",
+              "El toast aparece de nuevo porque el estado todavía lo indica",
+              "El guardado se ejecuta otra vez",
+              "La app muestra un error porque el toast se interrumpió"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "One-off events travel on a separate channel and are consumed once. If they were state flags, every rebuild would replay them. Saving again would be a serious bug: rotation must never repeat actions.",
+            "es": "Los eventos de una sola vez viajan por un canal aparte y se consumen una vez. Si fueran banderas en el estado, cada reconstrucción los repetiría. Guardar otra vez sería un error grave: una rotación nunca debe repetir acciones."
+          }
+        },
+        {
+          "question": {
+            "en": "A user fills in step 2 of a checkout, switches to another app, and the OS kills your process. What does the user see when they come back to a well-built app?",
+            "es": "Un usuario completa el paso 2 de un pago, cambia a otra app y el sistema mata tu proceso. ¿Qué ve el usuario al volver a una app bien hecha?"
+          },
+          "options": {
+            "en": [
+              "Step 2 with what they typed, restored from saved state, with the cart reloaded from the database",
+              "The home screen, because the process was restarted",
+              "Step 1, because ViewModels start from scratch",
+              "A crash report"
+            ],
+            "es": [
+              "El paso 2 con lo que escribió, restaurado desde el estado guardado, y el carrito recargado desde la base de datos",
+              "La pantalla de inicio, porque el proceso se reinició",
+              "El paso 1, porque los ViewModels empiezan de cero",
+              "Un reporte de fallo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The system restores the back stack and the saved instance state for the user, so the app must rebuild the same screen: small facts (step, typed text) from saved state, large data from storage. Falling back to home or step 1 feels like data loss.",
+            "es": "El sistema restaura la pila de navegación y el estado guardado de la instancia para el usuario, así que la app debe reconstruir la misma pantalla: los datos pequeños (paso, texto escrito) desde el estado guardado y los datos grandes desde el almacenamiento. Volver al inicio o al paso 1 se siente como pérdida de datos."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should a ViewModel receive its repository as a constructor parameter instead of creating it?",
+            "es": "¿Por qué un ViewModel debería recibir su repositorio como parámetro del constructor en lugar de crearlo?"
+          },
+          "options": {
+            "en": [
+              "So a test can pass a fake repository and the app can share one instance with the right lifetime",
+              "Because constructors run faster than other methods",
+              "Because platforms forbid creating objects inside a ViewModel",
+              "So the repository is recreated on every rotation"
+            ],
+            "es": [
+              "Para que una prueba pueda pasar un repositorio falso y la app pueda compartir una instancia con la duración correcta",
+              "Porque los constructores se ejecutan más rápido que otros métodos",
+              "Porque las plataformas prohíben crear objetos dentro de un ViewModel",
+              "Para que el repositorio se vuelva a crear en cada rotación"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Injection separates using an object from building it. The container decides scope (one HttpClient for the app, one ViewModel per screen) and tests replace a single binding. Nothing about speed or platform rules is involved.",
+            "es": "La inyección separa usar un objeto de construirlo. El contenedor decide el alcance (un HttpClient para toda la app, un ViewModel por pantalla) y las pruebas reemplazan una sola dependencia. No tiene que ver con velocidad ni con reglas de la plataforma."
+          }
+        },
+        {
+          "question": {
+            "en": "In a DI container, which scope fits an HTTP client with a connection pool?",
+            "es": "En un contenedor de inyección de dependencias, ¿qué alcance le corresponde a un cliente HTTP con un pool de conexiones?"
+          },
+          "options": {
+            "en": [
+              "Singleton (one per app process)",
+              "Factory (a new one on every request)",
+              "Scoped to each screen",
+              "Scoped to each list row"
+            ],
+            "es": [
+              "Singleton (uno por proceso de la app)",
+              "Fábrica (uno nuevo en cada solicitud)",
+              "Con alcance de cada pantalla",
+              "Con alcance de cada fila de la lista"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A connection pool is only useful when shared: one client reuses connections and caches across the whole app. A new client per request or per screen wastes sockets, memory and handshakes.",
+            "es": "Un pool de conexiones solo sirve si se comparte: un único cliente reutiliza conexiones y cachés en toda la app. Un cliente nuevo por solicitud o por pantalla desperdicia sockets, memoria y negociaciones de conexión."
+          }
+        }
+      ]
+    },
+    "mob-offline-sync": {
+      "minutes": 125,
+      "prerequisites": [
+        "mob-architecture-state"
+      ],
+      "whyItMatters": {
+        "en": "Field workers, travellers, people on the subway and most of the world outside big cities use apps on connections that come and go. An app that only caches reads shows old data but cannot accept work offline; an app that queues writes naively duplicates orders, loses edits made on two devices, or breaks the day a schema changes. The apps people trust for notes, tasks, messages and inspections are built around a local database and a sync engine. This module builds each part of that engine as a small deterministic model: how the database evolves across releases, how operations are queued and replayed safely, how concurrent edits merge, when the OS lets you run, and how to download only what changed.",
+        "es": "Los trabajadores de campo, los viajeros, la gente en el metro y buena parte del mundo fuera de las grandes ciudades usan apps con conexiones que van y vienen. Una app que solo guarda lecturas en caché muestra datos viejos, pero no puede aceptar trabajo sin conexión; una app que encola escrituras de forma ingenua duplica pedidos, pierde ediciones hechas en dos dispositivos o se rompe el día que cambia un esquema. Las apps en las que la gente confía para notas, tareas, mensajes e inspecciones se construyen alrededor de una base de datos local y un motor de sincronización. Este módulo construye cada parte de ese motor como un modelo pequeño y determinista: cómo evoluciona la base de datos entre versiones, cómo se encolan y se reenvían operaciones de forma segura, cómo se combinan ediciones concurrentes, cuándo te deja ejecutar el sistema y cómo descargar solo lo que cambió."
+      },
+      "objectives": {
+        "en": [
+          "Version a local database schema and write ordered, transactional migrations that upgrade any shipped version to the latest.",
+          "Record local edits and their outbox operations atomically, compact the queue, and replay it safely with idempotency keys and temporary-id remapping.",
+          "Choose a conflict strategy per field: last-writer-wins registers, counters and add-wins sets, and check that merges are commutative and idempotent.",
+          "Declare background jobs with constraints, backoff and periodic limits, and predict when the OS will actually run them.",
+          "Implement delta sync with a server change log, a client cursor, tombstones, push tickles and a full-resync fallback."
+        ],
+        "es": [
+          "Versionar el esquema de una base de datos local y escribir migraciones ordenadas y transaccionales que lleven cualquier versión publicada a la más reciente.",
+          "Registrar las ediciones locales y sus operaciones en el outbox de forma atómica, compactar la cola y reenviarla con seguridad usando claves de idempotencia y reasignación de ids temporales.",
+          "Elegir una estrategia de conflicto por campo: registros de último-escritor-gana, contadores y conjuntos donde gana la inserción, y comprobar que las fusiones sean conmutativas e idempotentes.",
+          "Declarar trabajos en segundo plano con restricciones, espera progresiva y límites periódicos, y predecir cuándo el sistema los ejecutará de verdad.",
+          "Implementar sincronización delta con un registro de cambios en el servidor, un cursor en el cliente, lápidas, avisos push y una resincronización completa como respaldo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Offline-first reads, outboxes, retries and three-way merges (Data, Networking and Storage)",
+          "Repositories and layers in an app (App Architecture and State)"
+        ],
+        "es": [
+          "Lecturas offline-first, outbox, reintentos y fusiones de tres vías (Datos, redes y almacenamiento)",
+          "Repositorios y capas en una app (Arquitectura de apps y estado)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Every shipped schema version must migrate to the latest, in order and inside a transaction; never edit a released migration.",
+          "Write the local change and its outbox entry in one transaction, and give every operation a unique id so replays are harmless.",
+          "Compact the outbox before sending, and remap temporary ids (including references inside other rows) when the server assigns real ones.",
+          "Pick conflict rules per field: last-writer-wins for a title, a counter for likes, an add-wins set for tags. Merges must give the same answer in any order.",
+          "Sync deltas with a cursor and tombstones, treat push as a hint, sync on foreground too, and keep a full-resync path for cursors that are too old."
+        ],
+        "es": [
+          "Cada versión de esquema publicada debe migrar a la más reciente, en orden y dentro de una transacción; nunca edites una migración ya publicada.",
+          "Escribe el cambio local y su entrada en el outbox en una sola transacción, y dale a cada operación un id único para que los reenvíos no hagan daño.",
+          "Compacta el outbox antes de enviar y reasigna los ids temporales (incluidas las referencias dentro de otras filas) cuando el servidor asigne los ids reales.",
+          "Elige las reglas de conflicto por campo: último-escritor-gana para un título, un contador para los \"me gusta\", un conjunto donde gana la inserción para las etiquetas. Las fusiones deben dar el mismo resultado en cualquier orden.",
+          "Sincroniza deltas con un cursor y lápidas, trata el push como una pista, sincroniza también al pasar a primer plano y mantén un camino de resincronización completa para cursores demasiado viejos."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Testing migrations only from the previous version, so users who skipped two releases crash on launch.",
+          "Generating the idempotency key at send time instead of when the operation is created, so a retry after a lost reply looks like a new operation.",
+          "Overwriting the whole object on sync, so an edit to one field silently discards a concurrent edit to another.",
+          "Putting the data in the push message, or relying on every push arriving: pushes are collapsed, delayed and dropped."
+        ],
+        "es": [
+          "Probar las migraciones solo desde la versión anterior, de modo que los usuarios que se saltaron dos versiones sufren un cierre al abrir la app.",
+          "Generar la clave de idempotencia al enviar en lugar de al crear la operación, de modo que un reintento después de una respuesta perdida parece una operación nueva.",
+          "Sobrescribir el objeto completo al sincronizar, de modo que la edición de un campo descarta en silencio una edición concurrente de otro.",
+          "Poner los datos en el mensaje push o confiar en que llegarán todos los push: los push se agrupan, se retrasan y se pierden."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the migrations example, add Ella who installed v3, and predict her log line and row before running it.",
+          "Core: add a v5 migration that renames `text` to `title` and check all five users, including the one whose migration rolls back.",
+          "Core: extend the outbox compaction so that two consecutive deletes of the same server row become one, and an update after a delete is rejected with a log line.",
+          "Core: add a \"tags\" field to the CRDT example as an OR-set and a \"rating\" as a last-writer-wins register, edit both on two phones, and check that merge order does not matter.",
+          "Stretch: design the sync protocol for a shared grocery list used by a family of four (schema, outbox ops, conflict rule per field, change log, push and background triggers) and write it up as a one-page spec."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de migraciones, agrega a Ella, que instaló la v3, y predice su línea del registro y su fila antes de ejecutarlo.",
+          "Núcleo: agrega una migración v5 que renombre `text` a `title` y comprueba a los cinco usuarios, incluida la que tiene una migración revertida.",
+          "Núcleo: amplía la compactación del outbox para que dos borrados seguidos de la misma fila del servidor se conviertan en uno, y para que una actualización después de un borrado se rechace con una línea en el registro.",
+          "Núcleo: agrega al ejemplo de CRDT un campo \"tags\" como OR-set y una \"rating\" como registro de último-escritor-gana, edita ambos en dos teléfonos y comprueba que el orden de fusión no importa.",
+          "Desafío: diseña el protocolo de sincronización de una lista de compras compartida por una familia de cuatro personas (esquema, operaciones del outbox, regla de conflicto por campo, registro de cambios, disparadores push y en segundo plano) y escríbelo como una especificación de una página."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A user updates from v1 straight to v4 of your app. Which migrations run, in what order, and what happens if the second one fails?",
+          "Why must the outbox entry and the local change be written in the same transaction?",
+          "Two phones edit a note offline: one changes the title, the other adds a like. Which strategies keep both edits, and which loses one?",
+          "Your server keeps 30 days of change log. A phone comes back after 90 days. What should the sync do?"
+        ],
+        "es": [
+          "Un usuario actualiza tu app de la v1 directamente a la v4. ¿Qué migraciones se ejecutan, en qué orden, y qué pasa si falla la segunda?",
+          "¿Por qué la entrada del outbox y el cambio local deben escribirse en la misma transacción?",
+          "Dos teléfonos editan una nota sin conexión: uno cambia el título y el otro agrega un \"me gusta\". ¿Qué estrategias conservan ambas ediciones y cuál pierde una?",
+          "Tu servidor guarda 30 días de registro de cambios. Un teléfono vuelve después de 90 días. ¿Qué debería hacer la sincronización?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Local Databases, Schemas and Migrations",
+            "es": "Bases de datos locales, esquemas y migraciones"
+          },
+          "definition": {
+            "en": "Keeping structured data in an on-device database (usually SQLite underneath) whose schema has a version number; ordered migrations run inside a transaction on launch to upgrade any shipped version to the latest without losing data.",
+            "es": "Guardar datos estructurados en una base de datos en el dispositivo (normalmente SQLite por debajo) cuyo esquema tiene un número de versión; al iniciar, migraciones ordenadas se ejecutan dentro de una transacción para llevar cualquier versión publicada a la más reciente sin perder datos."
+          }
+        },
+        {
+          "term": {
+            "en": "Sync Queues and the Outbox Pattern",
+            "es": "Colas de sincronización y el patrón outbox"
+          },
+          "definition": {
+            "en": "A local table of pending operations written in the same transaction as the change it describes, compacted before sending, replayed in order with client-generated ids so retries are idempotent, and removed only after the server confirms; temporary ids are remapped to server ids.",
+            "es": "Una tabla local de operaciones pendientes escrita en la misma transacción que el cambio que describe, compactada antes de enviar, reenviada en orden con ids generados por el cliente para que los reintentos sean idempotentes, y eliminada solo cuando el servidor confirma; los ids temporales se reasignan a los ids del servidor."
+          }
+        },
+        {
+          "term": {
+            "en": "Conflict Resolution and CRDTs",
+            "es": "Resolución de conflictos y CRDT"
+          },
+          "definition": {
+            "en": "Deciding the result when replicas changed the same data concurrently: per-field last-writer-wins registers, or conflict-free replicated data types (counters, add-wins sets) whose merge is commutative, associative and idempotent so every replica converges in any order.",
+            "es": "Decidir el resultado cuando varias réplicas cambiaron los mismos datos a la vez: registros de último-escritor-gana por campo, o tipos de datos replicados libres de conflictos (contadores, conjuntos donde gana la inserción) cuya fusión es conmutativa, asociativa e idempotente para que todas las réplicas converjan en cualquier orden."
+          }
+        },
+        {
+          "term": {
+            "en": "Background Work and Scheduling Constraints",
+            "es": "Trabajo en segundo plano y restricciones de planificación"
+          },
+          "definition": {
+            "en": "Work the app declares to the OS scheduler with constraints (network type, charging, battery not low, idle), backoff policies and minimum periodic intervals; the system runs it when conditions hold, batched with other apps (for example WorkManager or BGTaskScheduler).",
+            "es": "Trabajo que la app declara al planificador del sistema con restricciones (tipo de red, carga, batería no baja, inactividad), políticas de espera y intervalos periódicos mínimos; el sistema lo ejecuta cuando se cumplen las condiciones, agrupado con el de otras apps (por ejemplo WorkManager o BGTaskScheduler)."
+          }
+        },
+        {
+          "term": {
+            "en": "Push-Triggered and Delta Sync",
+            "es": "Sincronización delta y disparada por push"
+          },
+          "definition": {
+            "en": "Downloading only the changes since a client cursor from a server change log, with tombstones for deletes; a push message only hints that something changed, foreground syncs catch lost pushes, and a too-old cursor triggers a full resync.",
+            "es": "Descargar solo los cambios posteriores al cursor del cliente desde un registro de cambios del servidor, con lápidas para los borrados; un mensaje push solo avisa que algo cambió, las sincronizaciones al pasar a primer plano recuperan los push perdidos y un cursor demasiado viejo provoca una resincronización completa."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Android Developers: Migrate your Room database",
+            "es": "Android Developers: Migrar tu base de datos Room (en inglés)"
+          },
+          "url": "https://developer.android.com/training/data-storage/room/migrating-db-versions"
+        },
+        {
+          "label": {
+            "en": "Android Developers: Persistent background work",
+            "es": "Android Developers: Trabajo persistente en segundo plano (en inglés)"
+          },
+          "url": "https://developer.android.com/develop/background-work/background-tasks/persistent"
+        },
+        {
+          "label": {
+            "en": "Ink & Switch: Local-first software",
+            "es": "Ink & Switch: Software local-first (en inglés)"
+          },
+          "url": "https://www.inkandswitch.com/local-first/"
+        },
+        {
+          "label": {
+            "en": "crdt.tech: Conflict-free replicated data types",
+            "es": "crdt.tech: Tipos de datos replicados libres de conflictos (en inglés)"
+          },
+          "url": "https://crdt.tech/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Version 3 of your app has a bug in its v2 -> v3 migration that already reached users. How do you fix it?",
+            "es": "La versión 3 de tu app tiene un error en su migración v2 -> v3 que ya llegó a los usuarios. ¿Cómo lo corriges?"
+          },
+          "options": {
+            "en": [
+              "Ship a new v3 -> v4 migration that repairs the data, and leave the shipped migration unchanged",
+              "Edit the v2 -> v3 migration and ship the app again",
+              "Delete the database on launch so everyone starts clean",
+              "Ask users to reinstall the app"
+            ],
+            "es": [
+              "Publicar una nueva migración v3 -> v4 que repare los datos y dejar sin cambios la migración publicada",
+              "Editar la migración v2 -> v3 y volver a publicar la app",
+              "Borrar la base de datos al iniciar para que todos empiecen de cero",
+              "Pedir a los usuarios que reinstalen la app"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Users already on v3 never run the v2 -> v3 step again, so editing it fixes nobody who has it and makes devices disagree about what v3 means. A new forward migration reaches everyone. Deleting data destroys unsynced work.",
+            "es": "Los usuarios que ya están en la v3 nunca vuelven a ejecutar el paso v2 -> v3, así que editarlo no arregla a nadie que ya lo tenga y hace que los dispositivos no coincidan en qué significa la v3. Una nueva migración hacia adelante llega a todos. Borrar los datos destruye trabajo sin sincronizar."
+          }
+        },
+        {
+          "question": {
+            "en": "The app sends an outbox operation, the server applies it, and the reply is lost. What prevents a duplicate when the app retries?",
+            "es": "La app envía una operación del outbox, el servidor la aplica y la respuesta se pierde. ¿Qué evita un duplicado cuando la app reintenta?"
+          },
+          "options": {
+            "en": [
+              "The operation's unique id, created with the operation, which the server remembers and answers again",
+              "Waiting longer before retrying",
+              "Sending the retry over Wi-Fi",
+              "Deleting the operation after the first send"
+            ],
+            "es": [
+              "El id único de la operación, creado junto con ella, que el servidor recuerda y vuelve a responder",
+              "Esperar más antes de reintentar",
+              "Enviar el reintento por Wi-Fi",
+              "Borrar la operación después del primer envío"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The client cannot know whether the lost request was applied, so it must retry, and only an idempotency key makes that retry safe. Deleting after the first send would lose the operation when the request never arrived.",
+            "es": "El cliente no puede saber si la petición perdida se aplicó, así que debe reintentar, y solo una clave de idempotencia hace que ese reintento sea seguro. Borrarla después del primer envío perdería la operación cuando la petición nunca llegó."
+          }
+        },
+        {
+          "question": {
+            "en": "The outbox holds: create tmp-5, update tmp-5 {title}, delete tmp-5. What should be sent after compaction?",
+            "es": "El outbox contiene: create tmp-5, update tmp-5 {title}, delete tmp-5. ¿Qué se debe enviar después de compactar?"
+          },
+          "options": {
+            "en": [
+              "Nothing: the row was created and deleted before the server ever saw it",
+              "Only the delete",
+              "The create with the new title, then the delete",
+              "All three operations, in order"
+            ],
+            "es": [
+              "Nada: la fila se creó y se borró antes de que el servidor la viera",
+              "Solo el borrado",
+              "La creación con el nuevo título y luego el borrado",
+              "Las tres operaciones, en orden"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The update folds into the create, and a delete of a row that only exists locally cancels the create. Sending a delete for tmp-5 would fail because the server has no such row.",
+            "es": "La actualización se integra en la creación, y el borrado de una fila que solo existe localmente cancela la creación. Enviar un borrado de tmp-5 fallaría porque el servidor no tiene esa fila."
+          }
+        },
+        {
+          "question": {
+            "en": "Which property must a CRDT merge have so replicas converge however syncs are ordered?",
+            "es": "¿Qué propiedad debe tener la fusión de un CRDT para que las réplicas converjan sin importar el orden de las sincronizaciones?"
+          },
+          "options": {
+            "en": [
+              "Commutative, associative and idempotent",
+              "Fast and lock-free",
+              "Based on the server's clock",
+              "Applied only on the server"
+            ],
+            "es": [
+              "Conmutativa, asociativa e idempotente",
+              "Rápida y sin bloqueos",
+              "Basada en el reloj del servidor",
+              "Aplicada solo en el servidor"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "merge(a, b) = merge(b, a), grouping does not matter, and merging the same state twice changes nothing. Then any delivery order, including duplicates, gives the same result. Speed and clocks are separate concerns.",
+            "es": "merge(a, b) = merge(b, a), la agrupación no importa y fusionar el mismo estado dos veces no cambia nada. Así cualquier orden de entrega, incluidos los duplicados, da el mismo resultado. La velocidad y los relojes son otro asunto."
+          }
+        },
+        {
+          "question": {
+            "en": "Phone A removes \"milk\" from a shared list while phone B, offline, adds \"milk\" again. With an add-wins OR-set, what is the merged list?",
+            "es": "El teléfono A quita \"milk\" de una lista compartida mientras el teléfono B, sin conexión, vuelve a agregar \"milk\". Con un OR-set donde gana la inserción, ¿cuál es la lista fusionada?"
+          },
+          "options": {
+            "en": [
+              "\"milk\" is in the list, because the remove only deleted the tags A had seen",
+              "\"milk\" is not in the list, because removes always win",
+              "It depends on which phone synced last",
+              "The merge fails and asks the user"
+            ],
+            "es": [
+              "\"milk\" está en la lista, porque el borrado solo eliminó las etiquetas que A había visto",
+              "\"milk\" no está en la lista, porque los borrados siempre ganan",
+              "Depende de qué teléfono sincronizó al final",
+              "La fusión falla y le pregunta al usuario"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each add carries a unique tag; a remove records the tags it observed. B's new tag was not observed by A, so it survives. The result does not depend on sync order, which is the point of a CRDT.",
+            "es": "Cada inserción lleva una etiqueta única; un borrado registra las etiquetas que observó. A no observó la nueva etiqueta de B, así que sobrevive. El resultado no depende del orden de sincronización, que es justamente la idea de un CRDT."
+          }
+        },
+        {
+          "question": {
+            "en": "You schedule a video upload with the constraints \"unmetered network\" and \"charging\". The user is on mobile data all afternoon. When does it run?",
+            "es": "Programas una subida de video con las restricciones \"red sin límite de datos\" y \"cargando\". El usuario está con datos móviles toda la tarde. ¿Cuándo se ejecuta?"
+          },
+          "options": {
+            "en": [
+              "Later, when the phone is on Wi-Fi and charging, at a time the OS chooses",
+              "Immediately, because uploads have priority",
+              "Exactly 15 minutes after scheduling",
+              "Never, because the job expires"
+            ],
+            "es": [
+              "Más tarde, cuando el teléfono esté en Wi-Fi y cargando, en un momento que elige el sistema",
+              "De inmediato, porque las subidas tienen prioridad",
+              "Exactamente 15 minutos después de programarla",
+              "Nunca, porque el trabajo vence"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Constraints are hard conditions; the OS holds the job until all of them hold and then runs it inside a batching window. Periodic intervals are minimums, not exact times, and constrained one-off jobs do not expire just because they wait.",
+            "es": "Las restricciones son condiciones obligatorias; el sistema retiene el trabajo hasta que todas se cumplen y luego lo ejecuta dentro de una ventana de agrupación. Los intervalos periódicos son mínimos, no horas exactas, y los trabajos únicos con restricciones no vencen solo por esperar."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should a sync push message carry only a hint (\"board 12 changed\") and not the changed data?",
+            "es": "¿Por qué un mensaje push de sincronización debería llevar solo una pista (\"el tablero 12 cambió\") y no los datos cambiados?"
+          },
+          "options": {
+            "en": [
+              "Pushes can be collapsed, delayed or lost and have small size limits; the app fetches the real data with its cursor",
+              "Because push messages are always public",
+              "Because the app cannot read push payloads",
+              "To make the notification look nicer"
+            ],
+            "es": [
+              "Los push se pueden agrupar, retrasar o perder y tienen límites de tamaño pequeños; la app trae los datos reales con su cursor",
+              "Porque los mensajes push siempre son públicos",
+              "Porque la app no puede leer el contenido de un push",
+              "Para que la notificación se vea mejor"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A tickle only says \"sync now\". The delta request with the cursor gets everything since the last sync, including changes whose pushes never arrived. Data inside pushes would be lost whenever a push is dropped or collapsed.",
+            "es": "Un aviso solo dice \"sincroniza ahora\". La petición delta con el cursor trae todo desde la última sincronización, incluidos los cambios cuyos push nunca llegaron. Los datos dentro de los push se perderían cada vez que un push se descarta o se agrupa."
+          }
+        },
+        {
+          "question": {
+            "en": "How does a delta sync tell the phone that a row was deleted on the server?",
+            "es": "¿Cómo le indica una sincronización delta al teléfono que una fila se borró en el servidor?"
+          },
+          "options": {
+            "en": [
+              "With a tombstone entry in the change log (op \"delete\", id), so the phone removes its copy",
+              "It does not; the phone notices the row is missing from the next delta",
+              "By sending the whole table again",
+              "By changing the cursor to a negative number"
+            ],
+            "es": [
+              "Con una entrada lápida en el registro de cambios (op \"delete\", id), para que el teléfono borre su copia",
+              "No lo hace; el teléfono nota que la fila falta en el siguiente delta",
+              "Enviando la tabla completa otra vez",
+              "Cambiando el cursor a un número negativo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A delta only lists changes, so an absent row means \"unchanged\", not \"deleted\". Deletes must appear explicitly as tombstones, kept at least as long as the change log, or old clients would keep deleted rows forever.",
+            "es": "Un delta solo lista cambios, así que una fila ausente significa \"sin cambios\", no \"borrada\". Los borrados deben aparecer de forma explícita como lápidas, guardadas al menos mientras dure el registro de cambios, o los clientes viejos conservarían para siempre filas borradas."
+          }
+        }
+      ]
+    },
+    "mob-performance-battery": {
+      "minutes": 120,
+      "prerequisites": [
+        "mob-shipping",
+        "mob-architecture-state"
+      ],
+      "whyItMatters": {
+        "en": "Users judge an app in the first second and the first scroll. Slow starts, stuttering lists and a hot phone that dies by mid-afternoon are among the top reasons people uninstall apps and leave one-star reviews, and app stores surface performance and battery problems to users and developers. Phones vary enormously: the device in your pocket may be five times faster than the median phone of your users. Performance work is therefore not about clever tricks but about budgets and measurement: knowing how many milliseconds a frame may take, how many bytes an image really costs, how long the radio stays awake after a request, and what runs before the first frame. This module gives you those numbers and the standard fixes, each as a model you can run.",
+        "es": "Los usuarios juzgan una app en el primer segundo y en el primer desplazamiento. Los arranques lentos, las listas que se traban y un teléfono caliente que se apaga a media tarde están entre los principales motivos por los que la gente desinstala apps y deja reseñas de una estrella, y las tiendas de apps muestran los problemas de rendimiento y batería a usuarios y desarrolladores. Los teléfonos varían muchísimo: el que llevas en el bolsillo puede ser cinco veces más rápido que el teléfono típico de tus usuarios. Por eso el trabajo de rendimiento no se trata de trucos ingeniosos sino de presupuestos y medición: saber cuántos milisegundos puede durar un cuadro, cuántos bytes cuesta de verdad una imagen, cuánto tiempo sigue despierta la radio después de una petición y qué se ejecuta antes del primer cuadro. Este módulo te da esos números y las soluciones habituales, cada una como un modelo que puedes ejecutar."
+      },
+      "objectives": {
+        "en": [
+          "Compute the frame budget for a refresh rate, count janky and dropped frames from frame times, and fix long frames by moving or splitting work.",
+          "Explain how a recycler reuses row views per view type, and why stable keys make list diffs small and animations correct.",
+          "Calculate the memory cost of a decoded bitmap, pick a power-of-two sample size for a target size, and size an LRU memory cache.",
+          "Model the cellular radio's ramp and tail and compare polling, per-event sends, batching and push in wakeups and energy.",
+          "Read a cold-start trace, separate time to initial display from fully drawn, and shorten the critical path with lazy init and parallel work."
+        ],
+        "es": [
+          "Calcular el presupuesto de cuadro para una frecuencia de refresco, contar cuadros con jank y cuadros perdidos a partir de sus tiempos, y corregir cuadros largos moviendo o dividiendo el trabajo.",
+          "Explicar cómo un reciclador reutiliza vistas de fila por tipo de vista, y por qué las claves estables hacen pequeñas las diferencias de una lista y correctas sus animaciones.",
+          "Calcular el costo en memoria de un bitmap decodificado, elegir un tamaño de muestreo potencia de dos para un tamaño objetivo y dimensionar una caché LRU en memoria.",
+          "Modelar el arranque y la cola de la radio celular y comparar sondeo, envíos por evento, agrupamiento y push en despertares y energía.",
+          "Leer una traza de arranque en frío, separar el tiempo hasta la primera visualización del tiempo hasta el contenido completo, y acortar el camino crítico con inicialización perezosa y trabajo en paralelo."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Virtualised lists, frame budgets and batching basics (Screens, Navigation and State; Device Features and Shipping)",
+          "Where work and state live in an app (App Architecture and State)"
+        ],
+        "es": [
+          "Listas virtualizadas, presupuestos de cuadro y nociones de agrupamiento (Pantallas, navegación y estado; Funciones del dispositivo y publicación)",
+          "Dónde viven el trabajo y el estado en una app (Arquitectura de apps y estado)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "The frame budget is 1000 / Hz ms (16.7 at 60 Hz, 8.3 at 120 Hz); a frame that overruns holds the old image for whole extra vsyncs.",
+          "Keep the UI thread for input, layout and drawing: decode, parse and query on background threads and hand over results.",
+          "Recyclers create only about a screenful of row views per view type; stable keys let diffs touch only the rows that really changed.",
+          "A decoded image costs width x height x 4 bytes regardless of file size: decode at display size and cache with a byte budget.",
+          "Radio tails and wake-ups dominate network energy: batch, prefetch and push; and keep only critical work before the first frame."
+        ],
+        "es": [
+          "El presupuesto de cuadro es 1000 / Hz ms (16,7 a 60 Hz, 8,3 a 120 Hz); un cuadro que se pasa mantiene la imagen anterior durante vsyncs completos de más.",
+          "Reserva el hilo de UI para la entrada, el diseño y el dibujo: decodifica, analiza y consulta en hilos en segundo plano y entrega los resultados.",
+          "Los recicladores crean solo alrededor de una pantalla de vistas de fila por tipo de vista; las claves estables permiten que las diferencias toquen solo las filas que cambiaron de verdad.",
+          "Una imagen decodificada cuesta ancho x alto x 4 bytes sin importar el tamaño del archivo: decodifica al tamaño en que se muestra y usa una caché con un presupuesto en bytes.",
+          "Las colas de la radio y los despertares dominan la energía de red: agrupa, precarga y usa push; y deja solo el trabajo crítico antes del primer cuadro."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Measuring performance only on a new flagship phone in a debug build, which is both faster and slower than what users run.",
+          "Loading full-resolution photos into small thumbnails, so a gallery of 30 images needs over a gigabyte of memory.",
+          "Initialising every SDK in the app's startup callback \"just in case\", which puts hundreds of milliseconds on every cold start.",
+          "Polling a server every few seconds for updates instead of using push or batching, which keeps the radio awake almost all the time."
+        ],
+        "es": [
+          "Medir el rendimiento solo en un teléfono insignia nuevo con una compilación de depuración, que es a la vez más rápida y más lenta que lo que usan los usuarios.",
+          "Cargar fotos en resolución completa en miniaturas pequeñas, de modo que una galería de 30 imágenes necesita más de un gigabyte de memoria.",
+          "Inicializar cada SDK en el callback de arranque de la app \"por si acaso\", lo que suma cientos de milisegundos a cada arranque en frío.",
+          "Consultar un servidor cada pocos segundos para ver si hay novedades en lugar de usar push o agrupar, lo que mantiene la radio despierta casi todo el tiempo."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the frame example, predict the janky and dropped counts at 144 Hz before adding it to the loop.",
+          "Core: in the recycling example, add a third view type (\"event\" every 7th row) and compare created views and layout rebuilds with and without per-type pools.",
+          "Core: in the images example, find the smallest LRU budget (in whole MB) that gets more than 50% hits for the scroll pattern, and explain the jump.",
+          "Core: add a plan to the battery example that sends analytics only when another request is already going out (\"piggybacking\") and compare its energy.",
+          "Stretch: record a startup trace of a real app on your phone (for example with Android Studio's profiler, Perfetto or Xcode Instruments), list the five longest spans before the first frame, and propose what to defer."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de cuadros, predice cuántos cuadros con jank y cuántos perdidos habrá a 144 Hz antes de agregarlo al bucle.",
+          "Núcleo: en el ejemplo de reciclaje, agrega un tercer tipo de vista (\"event\" cada 7 filas) y compara las vistas creadas y las reconstrucciones de diseño con y sin pools por tipo.",
+          "Núcleo: en el ejemplo de imágenes, encuentra el presupuesto LRU más pequeño (en MB enteros) que logra más del 50 % de aciertos con ese patrón de desplazamiento, y explica el salto.",
+          "Núcleo: agrega al ejemplo de batería un plan que envíe la analítica solo cuando ya sale otra petición (\"a caballito\") y compara su energía.",
+          "Desafío: graba una traza de arranque de una app real en tu teléfono (por ejemplo con el perfilador de Android Studio, Perfetto o Xcode Instruments), lista los cinco tramos más largos antes del primer cuadro y propone qué diferir."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "A frame takes 20 ms on a 120 Hz display. How many vsync intervals does it occupy, and how many frames are dropped?",
+          "Why does a list with two very different row layouts need one recycle pool per view type?",
+          "How much memory does a 4000 x 3000 photo take once decoded, and what does decoding it at 1/4 size save?",
+          "Which runs first on a well-built cold start: the analytics SDK or the first frame? Why?"
+        ],
+        "es": [
+          "Un cuadro tarda 20 ms en una pantalla de 120 Hz. ¿Cuántos intervalos de vsync ocupa y cuántos cuadros se pierden?",
+          "¿Por qué una lista con dos diseños de fila muy distintos necesita un pool de reciclaje por tipo de vista?",
+          "¿Cuánta memoria ocupa una foto de 4000 x 3000 una vez decodificada, y cuánto ahorra decodificarla a 1/4 del tamaño?",
+          "¿Qué se ejecuta primero en un arranque en frío bien hecho: el SDK de analítica o el primer cuadro? ¿Por qué?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Frame Budgets and Jank",
+            "es": "Presupuestos de cuadro y jank"
+          },
+          "definition": {
+            "en": "The display refreshes at a fixed rate, so each frame has 1000 / Hz ms (16.7 at 60 Hz, 8.3 at 120 Hz); work that overruns keeps the previous frame on screen for extra vsyncs, which users see as stutter (jank).",
+            "es": "La pantalla se refresca a una frecuencia fija, así que cada cuadro tiene 1000 / Hz ms (16,7 a 60 Hz, 8,3 a 120 Hz); el trabajo que se pasa mantiene el cuadro anterior en pantalla durante vsyncs de más, lo que los usuarios ven como tirones (jank)."
+          }
+        },
+        {
+          "term": {
+            "en": "List Virtualization and Recycling",
+            "es": "Virtualización y reciclaje de listas"
+          },
+          "definition": {
+            "en": "Building only the rows that are visible and reusing the views of rows that scrolled off screen, from one pool per view type, so a long list keeps about a screenful of views; stable keys let list diffs update only the rows that changed.",
+            "es": "Construir solo las filas visibles y reutilizar las vistas de las filas que salieron de la pantalla, con un pool por tipo de vista, para que una lista larga mantenga alrededor de una pantalla de vistas; las claves estables permiten que las diferencias actualicen solo las filas que cambiaron."
+          }
+        },
+        {
+          "term": {
+            "en": "Images and Memory",
+            "es": "Imágenes y memoria"
+          },
+          "definition": {
+            "en": "A decoded bitmap costs width x height x 4 bytes whatever the file size, so images are decoded at the size they are displayed (power-of-two sampling plus scaling), kept in an LRU memory cache with a byte budget and in a disk cache.",
+            "es": "Un bitmap decodificado cuesta ancho x alto x 4 bytes sin importar el tamaño del archivo, así que las imágenes se decodifican al tamaño en que se muestran (muestreo en potencias de dos más escalado), se guardan en una caché LRU en memoria con un presupuesto en bytes y en una caché en disco."
+          }
+        },
+        {
+          "term": {
+            "en": "Battery and Network Efficiency",
+            "es": "Eficiencia de batería y red"
+          },
+          "definition": {
+            "en": "Using the screen, radio and location hardware sparingly: the cellular radio stays in a high-power tail after each transfer, so batching, prefetching and push cost far less energy than polling or many small requests.",
+            "es": "Usar con moderación la pantalla, la radio y el hardware de ubicación: la radio celular se queda en una cola de alto consumo después de cada transferencia, así que agrupar, precargar y usar push gasta mucha menos energía que consultar seguido o hacer muchas peticiones pequeñas."
+          }
+        },
+        {
+          "term": {
+            "en": "Startup Time and Profiling",
+            "es": "Tiempo de arranque y perfilado"
+          },
+          "definition": {
+            "en": "Measuring cold, warm and hot starts as time to initial display and fully drawn, reading traces of nested spans from a profiler, and shortening the critical path by deferring non-essential initialisation and running I/O on background threads.",
+            "es": "Medir los arranques en frío, tibios y en caliente como tiempo hasta la primera visualización y hasta el contenido completo, leer trazas de tramos anidados de un perfilador, y acortar el camino crítico difiriendo la inicialización no esencial y ejecutando la E/S en hilos en segundo plano."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Android Developers: Slow rendering",
+            "es": "Android Developers: Renderizado lento (en inglés)"
+          },
+          "url": "https://developer.android.com/topic/performance/vitals/render"
+        },
+        {
+          "label": {
+            "en": "Android Developers: App startup time",
+            "es": "Android Developers: Tiempo de inicio de la app (en inglés)"
+          },
+          "url": "https://developer.android.com/topic/performance/vitals/launch-time"
+        },
+        {
+          "label": {
+            "en": "Apple Developer: Improving your app's performance",
+            "es": "Apple Developer: Mejorar el rendimiento de tu app (en inglés)"
+          },
+          "url": "https://developer.apple.com/documentation/xcode/improving-your-app-s-performance"
+        },
+        {
+          "label": {
+            "en": "Android Developers: Optimize network access",
+            "es": "Android Developers: Optimizar el acceso a la red (en inglés)"
+          },
+          "url": "https://developer.android.com/develop/connectivity/network-ops/network-access-optimization"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "What is the frame budget on a 90 Hz display?",
+            "es": "¿Cuál es el presupuesto de cuadro en una pantalla de 90 Hz?"
+          },
+          "options": {
+            "en": [
+              "About 11.1 ms",
+              "16.7 ms",
+              "9 ms",
+              "90 ms"
+            ],
+            "es": [
+              "Unos 11,1 ms",
+              "16,7 ms",
+              "9 ms",
+              "90 ms"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "1000 ms / 90 frames = 11.1 ms per frame. 16.7 ms is the 60 Hz budget, and the budget is not the refresh rate read as milliseconds.",
+            "es": "1000 ms / 90 cuadros = 11,1 ms por cuadro. 16,7 ms es el presupuesto a 60 Hz, y el presupuesto no es la frecuencia de refresco leída como milisegundos."
+          }
+        },
+        {
+          "question": {
+            "en": "A list stutters each time a new photo row appears. The profiler shows 30 ms spent decoding a JPEG on the UI thread. What is the best fix?",
+            "es": "Una lista se traba cada vez que aparece una fila con foto. El perfilador muestra 30 ms decodificando un JPEG en el hilo de UI. ¿Cuál es la mejor solución?"
+          },
+          "options": {
+            "en": [
+              "Decode on a background thread at the displayed size and cache the result",
+              "Lower the refresh rate to 60 Hz",
+              "Add more rows of overscan",
+              "Use PNG instead of JPEG"
+            ],
+            "es": [
+              "Decodificar en un hilo en segundo plano al tamaño mostrado y guardar el resultado en caché",
+              "Bajar la frecuencia de refresco a 60 Hz",
+              "Agregar más filas de sobrebarrido",
+              "Usar PNG en lugar de JPEG"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Decoding is pure work that does not need the UI thread, and decoding at display size makes it many times cheaper. A lower refresh rate only hides some jank, more overscan means more decoding, and PNG photos are larger and not faster to decode.",
+            "es": "Decodificar es trabajo puro que no necesita el hilo de UI, y hacerlo al tamaño mostrado lo vuelve muchas veces más barato. Bajar la frecuencia solo esconde algo del jank, más sobrebarrido significa más decodificación y las fotos en PNG pesan más y no se decodifican más rápido."
+          }
+        },
+        {
+          "question": {
+            "en": "A chat list has 50,000 messages and the screen shows 10. Roughly how many row views does a recycler create while the user scrolls to the end?",
+            "es": "Una lista de chat tiene 50.000 mensajes y la pantalla muestra 10. ¿Aproximadamente cuántas vistas de fila crea un reciclador mientras el usuario baja hasta el final?"
+          },
+          "options": {
+            "en": [
+              "About a screenful per view type, a dozen or so",
+              "50,000",
+              "5,000",
+              "One"
+            ],
+            "es": [
+              "Más o menos una pantalla por tipo de vista, una docena aproximadamente",
+              "50.000",
+              "5.000",
+              "Una"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Views that leave the screen are returned to a pool and rebound for entering rows, so the count depends on what fits on screen (plus a few spares), not on list length. One view cannot show ten rows at once.",
+            "es": "Las vistas que salen de la pantalla vuelven a un pool y se enlazan de nuevo para las filas que entran, así que la cantidad depende de lo que cabe en pantalla (más algunas de repuesto), no del largo de la lista. Una sola vista no puede mostrar diez filas a la vez."
+          }
+        },
+        {
+          "question": {
+            "en": "A new message is inserted at the top of a list. Why should the list use the message id as the key instead of the position?",
+            "es": "Se inserta un mensaje nuevo arriba de una lista. ¿Por qué la lista debería usar el id del mensaje como clave en lugar de la posición?"
+          },
+          "options": {
+            "en": [
+              "With ids, the diff is one insertion; with positions, every row looks changed and is rebound",
+              "Ids are shorter than positions",
+              "Positions are not allowed as keys on mobile",
+              "Ids make the list scroll faster to the top"
+            ],
+            "es": [
+              "Con ids la diferencia es una inserción; con posiciones todas las filas parecen cambiadas y se vuelven a enlazar",
+              "Los ids son más cortos que las posiciones",
+              "En móviles no se permiten posiciones como claves",
+              "Los ids hacen que la lista suba más rápido"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Inserting at index 0 shifts every position by one, so a position-keyed diff sees every row as different: wasted binds, lost row state and wrong animations. Id keys identify each row across updates.",
+            "es": "Insertar en el índice 0 desplaza cada posición en uno, así que una diferencia por posición ve todas las filas como distintas: enlaces desperdiciados, estado de fila perdido y animaciones incorrectas. Las claves por id identifican cada fila entre actualizaciones."
+          }
+        },
+        {
+          "question": {
+            "en": "A 12-megapixel photo is shown in a 100 x 100 px avatar. About how much memory does decoding the full photo waste?",
+            "es": "Una foto de 12 megapíxeles se muestra en un avatar de 100 x 100 px. ¿Aproximadamente cuánta memoria desperdicia decodificar la foto completa?"
+          },
+          "options": {
+            "en": [
+              "About 48 MB instead of about 40 KB",
+              "Nothing: memory depends on the JPEG file size",
+              "About 3 MB",
+              "About 12 MB"
+            ],
+            "es": [
+              "Unos 48 MB en lugar de unos 40 KB",
+              "Nada: la memoria depende del tamaño del archivo JPEG",
+              "Unos 3 MB",
+              "Unos 12 MB"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Decoded memory is pixels x 4 bytes: 12,000,000 x 4 is about 48 MB, while 100 x 100 x 4 is 40,000 bytes. The compressed file size (a few MB) does not matter once the image is decoded.",
+            "es": "La memoria decodificada es píxeles x 4 bytes: 12.000.000 x 4 son unos 48 MB, mientras que 100 x 100 x 4 son 40.000 bytes. El tamaño del archivo comprimido (unos pocos MB) no importa una vez que la imagen está decodificada."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do 20 tiny requests spread over five minutes cost much more battery than one request carrying the same data?",
+            "es": "¿Por qué 20 peticiones pequeñas repartidas en cinco minutos gastan mucha más batería que una sola petición con los mismos datos?"
+          },
+          "options": {
+            "en": [
+              "Each one wakes the radio, which then stays in a high-power tail for seconds",
+              "Small requests use a slower protocol",
+              "The phone encrypts each request twice",
+              "Servers throttle small requests"
+            ],
+            "es": [
+              "Cada una despierta la radio, que luego se queda varios segundos en una cola de alto consumo",
+              "Las peticiones pequeñas usan un protocolo más lento",
+              "El teléfono cifra cada petición dos veces",
+              "Los servidores frenan las peticiones pequeñas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The energy is dominated by ramp-up and tail time, not by bytes. Twenty wake-ups pay twenty tails; one batch pays one. The other options are not why mobile radios behave this way.",
+            "es": "La energía la dominan el arranque y la cola, no los bytes. Veinte despertares pagan veinte colas; un lote paga una. Las otras opciones no explican por qué las radios móviles se comportan así."
+          }
+        },
+        {
+          "question": {
+            "en": "What is a cold start?",
+            "es": "¿Qué es un arranque en frío?"
+          },
+          "options": {
+            "en": [
+              "Launching the app when no process exists, so the OS must create one and the app initialises from scratch",
+              "Opening the app after the phone has been in a cold place",
+              "Bringing a running app back to the front",
+              "Recreating a screen after rotation"
+            ],
+            "es": [
+              "Abrir la app cuando no existe ningún proceso, así que el sistema debe crear uno y la app se inicializa desde cero",
+              "Abrir la app después de que el teléfono estuvo en un lugar frío",
+              "Traer al frente una app que ya se está ejecutando",
+              "Recrear una pantalla después de una rotación"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Cold start is the slowest case and the one to optimise: process creation, app initialisation, first screen and first frame. Bringing a running app to the front is a hot start; recreating the screen in an existing process is a warm start.",
+            "es": "El arranque en frío es el caso más lento y el que conviene optimizar: crear el proceso, inicializar la app, la primera pantalla y el primer cuadro. Traer al frente una app en ejecución es un arranque en caliente; recrear la pantalla en un proceso existente es un arranque tibio."
+          }
+        },
+        {
+          "question": {
+            "en": "Your app's cold start takes 1.4 s and the trace shows three SDKs initialised in the startup callback. What should you try first?",
+            "es": "El arranque en frío de tu app tarda 1,4 s y la traza muestra tres SDK inicializados en el callback de arranque. ¿Qué deberías probar primero?"
+          },
+          "options": {
+            "en": [
+              "Initialise them lazily or after the first frame, unless the first screen truly needs them",
+              "Show a longer splash screen",
+              "Remove the database migration",
+              "Increase the app's memory limit"
+            ],
+            "es": [
+              "Inicializarlos de forma perezosa o después del primer cuadro, salvo que la primera pantalla los necesite de verdad",
+              "Mostrar una pantalla de bienvenida más larga",
+              "Quitar la migración de la base de datos",
+              "Aumentar el límite de memoria de la app"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Moving non-critical work off the critical path shortens every launch. A longer splash hides nothing, migrations are needed for correctness (and run only after updates), and memory limits do not speed up initialisation.",
+            "es": "Sacar el trabajo no crítico del camino crítico acorta cada arranque. Una bienvenida más larga no esconde nada, las migraciones son necesarias para la corrección (y solo corren después de una actualización) y los límites de memoria no aceleran la inicialización."
+          }
+        }
+      ]
+    },
+    "mob-platform-features": {
+      "minutes": 130,
+      "prerequisites": [
+        "mob-offline-sync",
+        "mob-performance-battery"
+      ],
+      "whyItMatters": {
+        "en": "Location, motion sensors, the camera and the photo library are why many apps exist at all, and they are also where apps lose user trust: a fitness app that drains the battery with GPS, a photo shared with the home address hidden in its metadata, a screen that a blind user cannot operate, or a link in an email that opens the wrong screen or a fake app. Platforms keep tightening the rules around these features, so the durable skill is the reasoning: ask for the least access that works, process sensor data so it is trustworthy, make every control perceivable and operable, and route links safely. The module ends with a capstone that combines architecture, offline sync, performance and device features in one small app.",
+        "es": "La ubicación, los sensores de movimiento, la cámara y la galería de fotos son la razón de existir de muchas apps, y también donde las apps pierden la confianza de los usuarios: una app de ejercicio que agota la batería con el GPS, una foto compartida con la dirección de la casa escondida en sus metadatos, una pantalla que una persona ciega no puede usar, o un enlace en un correo que abre la pantalla equivocada o una app falsa. Las plataformas endurecen cada vez más las reglas de estas funciones, así que la habilidad duradera es el razonamiento: pedir el menor acceso que funcione, procesar los datos de los sensores para que sean confiables, hacer que cada control se pueda percibir y operar, y dirigir los enlaces con seguridad. El módulo termina con un proyecto final que combina arquitectura, sincronización offline, rendimiento y funciones del dispositivo en una app pequeña."
+      },
+      "objectives": {
+        "en": [
+          "Filter and smooth simulated location fixes, compute distances with the haversine formula, and count steps from an accelerometer signal with filtering and hysteresis.",
+          "Choose the least location, camera and photo access a feature needs, and explain what approximate access and the system photo picker change.",
+          "Compute camera preview crops, apply EXIF orientation, resize photos for upload and strip location metadata before sharing.",
+          "Audit a mobile screen for accessible names, touch targets, contrast, labels and text scaling, and predict the screen-reader order.",
+          "Route custom-scheme and verified https links to a back stack safely, and compare native and cross-platform approaches with a weighted decision matrix."
+        ],
+        "es": [
+          "Filtrar y suavizar lecturas de ubicación simuladas, calcular distancias con la fórmula del haversine y contar pasos a partir de una señal del acelerómetro con filtrado e histéresis.",
+          "Elegir el menor acceso a la ubicación, la cámara y las fotos que necesita una función, y explicar qué cambian el acceso aproximado y el selector de fotos del sistema.",
+          "Calcular recortes de la vista previa de la cámara, aplicar la orientación EXIF, redimensionar fotos para subirlas y quitar los metadatos de ubicación antes de compartir.",
+          "Auditar una pantalla móvil en busca de nombres accesibles, áreas táctiles, contraste, etiquetas y escalado de texto, y predecir el orden del lector de pantalla.",
+          "Dirigir con seguridad enlaces de esquema propio y enlaces https verificados a una pila de navegación, y comparar enfoques nativos y multiplataforma con una matriz de decisión ponderada."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Permissions, push and shipping basics (Device Features and Shipping)",
+          "State, offline sync and performance budgets (the three previous modules)"
+        ],
+        "es": [
+          "Nociones de permisos, push y publicación (Funciones del dispositivo y publicación)",
+          "Estado, sincronización offline y presupuestos de rendimiento (los tres módulos anteriores)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Sensor data is noisy: drop fixes with poor accuracy, smooth what remains, and filter accelerometer signals before counting events.",
+          "Ask for the least access that works (approximate before precise, while-in-use before always, a picker before library access) and only when the user starts the feature.",
+          "Photos carry hidden data: apply EXIF orientation, resize before upload, and strip GPS metadata before sharing.",
+          "Every control needs an accessible name, a 48dp-class target, enough contrast and room for larger text; check the reading order with a screen reader.",
+          "Verified https links beat custom schemes; validate every path parameter, keep a sensible back stack, and resume the link after sign-in."
+        ],
+        "es": [
+          "Los datos de los sensores tienen ruido: descarta las lecturas con mala precisión, suaviza las que quedan y filtra las señales del acelerómetro antes de contar eventos.",
+          "Pide el menor acceso que funcione (aproximado antes que preciso, mientras se usa antes que siempre, un selector antes que acceso a la galería) y solo cuando el usuario inicia la función.",
+          "Las fotos llevan datos ocultos: aplica la orientación EXIF, redimensiona antes de subir y quita los metadatos GPS antes de compartir.",
+          "Cada control necesita un nombre accesible, un área táctil de unos 48dp, contraste suficiente y espacio para texto más grande; revisa el orden de lectura con un lector de pantalla.",
+          "Los enlaces https verificados son mejores que los esquemas propios; valida cada parámetro de la ruta, arma una pila de navegación razonable y retoma el enlace después de iniciar sesión."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Requesting precise, always-on location at first launch \"because we might need it\", so many users deny it and stores question it.",
+          "Uploading photos at full resolution with their EXIF GPS tags, wasting data and publishing where the user lives.",
+          "Relying on icons, colour or placeholder text alone, so screen-reader users hear \"button, button, button\" and low-vision users cannot read the labels.",
+          "Trusting deep-link parameters: passing an unchecked id or path from a link straight into a query, a web view or a payment screen."
+        ],
+        "es": [
+          "Pedir ubicación precisa y permanente en el primer arranque \"porque quizá la necesitemos\", de modo que muchos usuarios la niegan y las tiendas la cuestionan.",
+          "Subir fotos en resolución completa con sus etiquetas GPS en el EXIF, desperdiciando datos y publicando dónde vive el usuario.",
+          "Depender solo de íconos, colores o textos de ejemplo, de modo que los usuarios de lector de pantalla escuchan \"botón, botón, botón\" y las personas con baja visión no pueden leer las etiquetas.",
+          "Confiar en los parámetros de un enlace profundo: pasar un id o una ruta sin validar directamente a una consulta, una vista web o una pantalla de pago."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in the location example, change the accuracy cut-off from 30 m to 10 m and predict how many fixes remain and how the distance changes.",
+          "Core: add a \"square crop for a profile picture\" case to the camera example: compute the centred square crop of the upright photo and its size at 512 px.",
+          "Core: add a slider control and a toggle to the accessibility example, give each the right role and state, and check the new screen-reader order.",
+          "Core: add a route `/hike/<id>/share?from=<name>` to the deep-link example that validates `from` (letters only, at most 20) and ignores it otherwise.",
+          "Stretch: extend the capstone with one feature of your choice (offline map tiles, a step counter, or photo captions) and write down which earlier module each part of your change relies on."
+        ],
+        "es": [
+          "Calentamiento: en el ejemplo de ubicación, cambia el límite de precisión de 30 m a 10 m y predice cuántas lecturas quedan y cómo cambia la distancia.",
+          "Núcleo: agrega al ejemplo de cámara un caso de \"recorte cuadrado para la foto de perfil\": calcula el recorte cuadrado centrado de la foto derecha y su tamaño a 512 px.",
+          "Núcleo: agrega un control deslizante y un interruptor al ejemplo de accesibilidad, dale a cada uno el rol y el estado correctos, y revisa el nuevo orden del lector de pantalla.",
+          "Núcleo: agrega al ejemplo de enlaces profundos una ruta `/hike/<id>/share?from=<name>` que valide `from` (solo letras, como mucho 20) y lo ignore si no cumple.",
+          "Desafío: amplía el proyecto final con una función que elijas (mapas sin conexión, un contador de pasos o pies de foto) y anota en qué módulo anterior se apoya cada parte de tu cambio."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does summing the distance between raw GPS fixes overestimate the length of a walk, and what two fixes does the example apply?",
+          "A user shares a photo taken at home. Which metadata should the app remove, and what must it do with the orientation tag?",
+          "Name four problems an accessibility audit can find on a screen without running a screen reader.",
+          "What makes an https app link safer than a custom scheme like trails://, and what happens when the app is not installed?"
+        ],
+        "es": [
+          "¿Por qué sumar la distancia entre lecturas GPS crudas sobrestima el largo de una caminata, y qué dos correcciones aplica el ejemplo?",
+          "Un usuario comparte una foto tomada en su casa. ¿Qué metadatos debería quitar la app y qué debe hacer con la etiqueta de orientación?",
+          "Nombra cuatro problemas que una auditoría de accesibilidad puede encontrar en una pantalla sin usar un lector de pantalla.",
+          "¿Qué hace que un enlace https de app sea más seguro que un esquema propio como trails://, y qué pasa cuando la app no está instalada?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Sensors, Location and Privacy",
+            "es": "Sensores, ubicación y privacidad"
+          },
+          "definition": {
+            "en": "Reading location and motion sensors responsibly: dropping fixes with large accuracy radii, smoothing noise, filtering accelerometer signals with hysteresis, and requesting the least access that works (approximate before precise, while in use before always).",
+            "es": "Leer la ubicación y los sensores de movimiento con responsabilidad: descartar lecturas con radios de precisión grandes, suavizar el ruido, filtrar las señales del acelerómetro con histéresis y pedir el menor acceso que funcione (aproximado antes que preciso, mientras se usa antes que siempre)."
+          }
+        },
+        {
+          "term": {
+            "en": "Camera and Media",
+            "es": "Cámara y multimedia"
+          },
+          "definition": {
+            "en": "Capturing and handling photos and video: matching the preview to the screen (fill or fit), applying EXIF orientation, resizing and compressing for upload, stripping location metadata before sharing, and preferring the system photo picker to broad library access.",
+            "es": "Capturar y manejar fotos y video: ajustar la vista previa a la pantalla (llenar o encajar), aplicar la orientación EXIF, redimensionar y comprimir para subir, quitar los metadatos de ubicación antes de compartir y preferir el selector de fotos del sistema al acceso amplio a la galería."
+          }
+        },
+        {
+          "term": {
+            "en": "Accessibility on Mobile",
+            "es": "Accesibilidad en móviles"
+          },
+          "definition": {
+            "en": "Making every screen usable with screen readers (VoiceOver, TalkBack), larger text, switch and voice control: each control has an accessible name, role and state, touch targets of about 48dp, sufficient contrast, real labels, and layouts that let text grow.",
+            "es": "Hacer que cada pantalla se pueda usar con lectores de pantalla (VoiceOver, TalkBack), texto más grande, control por interruptor y por voz: cada control tiene un nombre accesible, un rol y un estado, áreas táctiles de unos 48dp, contraste suficiente, etiquetas reales y diseños que dejan crecer el texto."
+          }
+        },
+        {
+          "term": {
+            "en": "Deep Links and App Links",
+            "es": "Enlaces profundos y enlaces de app"
+          },
+          "definition": {
+            "en": "URLs that open a specific screen of the app with a sensible back stack. Verified https links (for example Android App Links or iOS Universal Links) are tied to the app by a file on the domain and fall back to the website; parameters are validated and links survive sign-in.",
+            "es": "URLs que abren una pantalla específica de la app con una pila de navegación razonable. Los enlaces https verificados (por ejemplo Android App Links o iOS Universal Links) se vinculan a la app con un archivo en el dominio y tienen el sitio web como respaldo; los parámetros se validan y los enlaces sobreviven al inicio de sesión."
+          }
+        },
+        {
+          "term": {
+            "en": "Choosing a Cross-Platform Approach",
+            "es": "Elegir un enfoque multiplataforma"
+          },
+          "definition": {
+            "en": "Weighing two native apps, shared logic with native UI, one cross-platform UI codebase or a web app against a project's priorities (platform feel, device APIs, performance, cost, time, code sharing), for example with a weighted decision matrix and a sensitivity check.",
+            "es": "Comparar dos apps nativas, lógica compartida con UI nativa, un solo código de UI multiplataforma o una app web según las prioridades del proyecto (sensación de la plataforma, APIs del dispositivo, rendimiento, costo, tiempo, código compartido), por ejemplo con una matriz de decisión ponderada y una prueba de sensibilidad."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Android Developers: Build location-aware apps",
+            "es": "Android Developers: Crear apps con ubicación (en inglés)"
+          },
+          "url": "https://developer.android.com/training/location"
+        },
+        {
+          "label": {
+            "en": "Android Developers: CameraX overview",
+            "es": "Android Developers: Descripción general de CameraX (en inglés)"
+          },
+          "url": "https://developer.android.com/media/camera/camerax"
+        },
+        {
+          "label": {
+            "en": "W3C WAI: Mobile accessibility",
+            "es": "W3C WAI: Accesibilidad móvil (en inglés)"
+          },
+          "url": "https://www.w3.org/WAI/standards-guidelines/mobile/"
+        },
+        {
+          "label": {
+            "en": "Apple Developer: Allowing apps and websites to link to your content",
+            "es": "Apple Developer: Permitir que apps y sitios web enlacen a tu contenido (en inglés)"
+          },
+          "url": "https://developer.apple.com/documentation/xcode/allowing-apps-and-websites-to-link-to-your-content"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A running app records a fix with an accuracy of 150 m in a city centre. What should it do?",
+            "es": "Una app para correr registra una lectura con una precisión de 150 m en el centro de una ciudad. ¿Qué debería hacer?"
+          },
+          "options": {
+            "en": [
+              "Leave it out of the track (or down-weight it) and wait for better fixes",
+              "Add it, because every fix is real data",
+              "Stop recording, because GPS has failed",
+              "Ask for background location"
+            ],
+            "es": [
+              "Dejarla fuera del recorrido (o darle menos peso) y esperar lecturas mejores",
+              "Agregarla, porque toda lectura es un dato real",
+              "Dejar de registrar, porque el GPS falló",
+              "Pedir ubicación en segundo plano"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A 150 m radius means the true position could be anywhere in a large circle, so adding it creates a fake jump that inflates distance. Occasional bad fixes are normal among tall buildings; they are filtered, not fatal.",
+            "es": "Un radio de 150 m significa que la posición real podría estar en cualquier punto de un círculo grande, así que agregarla crea un salto falso que infla la distancia. Las lecturas malas ocasionales son normales entre edificios altos; se filtran, no son fatales."
+          }
+        },
+        {
+          "question": {
+            "en": "A weather app needs the user's city. Which location access should it request?",
+            "es": "Una app del clima necesita la ciudad del usuario. ¿Qué acceso a la ubicación debería pedir?"
+          },
+          "options": {
+            "en": [
+              "Approximate location while the app is in use",
+              "Precise location all the time",
+              "Precise location while in use",
+              "No permission: it can read the IP address of the GPS"
+            ],
+            "es": [
+              "Ubicación aproximada mientras se usa la app",
+              "Ubicación precisa todo el tiempo",
+              "Ubicación precisa mientras se usa",
+              "Ningún permiso: puede leer la dirección IP del GPS"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "City-level weather works with a position accurate to a few kilometres, and only while the app is open. Asking for more increases denials and review scrutiny for no benefit. GPS has no IP address.",
+            "es": "El clima a nivel de ciudad funciona con una posición precisa a unos pocos kilómetros, y solo mientras la app está abierta. Pedir más aumenta los rechazos y la revisión de las tiendas sin ningún beneficio. El GPS no tiene dirección IP."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does a step counter low-pass filter the accelerometer and use two thresholds (hysteresis)?",
+            "es": "¿Por qué un contador de pasos filtra el acelerómetro con un pasa bajos y usa dos umbrales (histéresis)?"
+          },
+          "options": {
+            "en": [
+              "So jitter around one threshold is not counted as several steps",
+              "To save battery",
+              "Because accelerometers measure in steps",
+              "To convert m/s² into km/h"
+            ],
+            "es": [
+              "Para que el temblor alrededor de un umbral no se cuente como varios pasos",
+              "Para ahorrar batería",
+              "Porque los acelerómetros miden en pasos",
+              "Para convertir m/s² en km/h"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Noise makes the raw signal cross a single threshold several times per step. Smoothing removes the jitter, and requiring the signal to fall below a lower threshold before counting again turns each real peak into one step.",
+            "es": "El ruido hace que la señal cruda cruce un mismo umbral varias veces por paso. El suavizado quita el temblor, y exigir que la señal baje de un umbral menor antes de volver a contar convierte cada pico real en un solo paso."
+          }
+        },
+        {
+          "question": {
+            "en": "A 4000 x 3000 photo has EXIF orientation 6. What are its dimensions when shown upright?",
+            "es": "Una foto de 4000 x 3000 tiene orientación EXIF 6. ¿Qué dimensiones tiene al mostrarse derecha?"
+          },
+          "options": {
+            "en": [
+              "3000 x 4000, rotated 90 degrees",
+              "4000 x 3000, unchanged",
+              "2000 x 1500",
+              "4000 x 4000"
+            ],
+            "es": [
+              "3000 x 4000, rotada 90 grados",
+              "4000 x 3000, sin cambios",
+              "2000 x 1500",
+              "4000 x 4000"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Orientation 6 means the stored pixels must be rotated 90 degrees clockwise to display, which swaps width and height. Ignoring the tag is the classic \"my portrait photo uploads sideways\" bug.",
+            "es": "La orientación 6 significa que los píxeles guardados deben rotarse 90 grados en sentido horario para mostrarse, lo que intercambia ancho y alto. Ignorar la etiqueta es el error clásico de \"mi foto vertical se sube de costado\"."
+          }
+        },
+        {
+          "question": {
+            "en": "A user wants to attach three photos to a post. What is the most privacy-friendly way to get them?",
+            "es": "Un usuario quiere adjuntar tres fotos a una publicación. ¿Cuál es la forma más respetuosa de la privacidad de obtenerlas?"
+          },
+          "options": {
+            "en": [
+              "The system photo picker, which returns only the chosen photos without library permission",
+              "Full photo library access, then a custom grid",
+              "Camera permission",
+              "Storage permission to read all files"
+            ],
+            "es": [
+              "El selector de fotos del sistema, que devuelve solo las fotos elegidas sin permiso sobre la galería",
+              "Acceso completo a la galería y luego una cuadrícula propia",
+              "Permiso de cámara",
+              "Permiso de almacenamiento para leer todos los archivos"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A system picker runs outside your app and hands back only what the user selected, so no broad permission is needed. Full library access is for features that truly need every photo, such as backup.",
+            "es": "Un selector del sistema se ejecuta fuera de tu app y solo devuelve lo que el usuario eligió, así que no hace falta ningún permiso amplio. El acceso completo a la galería es para funciones que de verdad necesitan todas las fotos, como una copia de seguridad."
+          }
+        },
+        {
+          "question": {
+            "en": "An icon-only play button has no label. What does a screen reader typically announce?",
+            "es": "Un botón de reproducir que solo tiene un ícono no tiene etiqueta. ¿Qué anuncia normalmente un lector de pantalla?"
+          },
+          "options": {
+            "en": [
+              "Just \"button\" or the icon character's name, which does not say what it does",
+              "\"Play\", because the icon is a triangle",
+              "Nothing; the button is skipped",
+              "The file name of the icon"
+            ],
+            "es": [
+              "Solo \"botón\" o el nombre del carácter del ícono, que no dice qué hace",
+              "\"Reproducir\", porque el ícono es un triángulo",
+              "Nada; el botón se salta",
+              "El nombre del archivo del ícono"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Assistive technology announces the accessible name and role; without a name it can only say \"button\" or read a symbol. Add a label such as accessibilityLabel, contentDescription or aria-label.",
+            "es": "La tecnología de asistencia anuncia el nombre accesible y el rol; sin nombre solo puede decir \"botón\" o leer un símbolo. Agrega una etiqueta como accessibilityLabel, contentDescription o aria-label."
+          }
+        },
+        {
+          "question": {
+            "en": "A user taps https://trails.example/invite/AB12cd but is signed out. What should the app do?",
+            "es": "Un usuario toca https://trails.example/invite/AB12cd pero no ha iniciado sesión. ¿Qué debería hacer la app?"
+          },
+          "options": {
+            "en": [
+              "Keep the link, show sign-in, then continue to the invite screen",
+              "Show the home screen and forget the link",
+              "Open the invite screen without signing in",
+              "Open the link in the browser instead"
+            ],
+            "es": [
+              "Guardar el enlace, mostrar el inicio de sesión y luego continuar a la pantalla de la invitación",
+              "Mostrar el inicio y olvidar el enlace",
+              "Abrir la pantalla de la invitación sin iniciar sesión",
+              "Abrir el enlace en el navegador"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A pending deep link survives the sign-in flow, so the user ends up where they meant to go. Dropping it is frustrating, skipping auth is a security bug, and bouncing to the browser breaks the app link.",
+            "es": "Un enlace profundo pendiente sobrevive al flujo de inicio de sesión, así que el usuario termina donde quería ir. Olvidarlo frustra, saltarse la autenticación es un error de seguridad y mandar al navegador rompe el enlace de la app."
+          }
+        },
+        {
+          "question": {
+            "en": "A two-person startup must ship an MVP on iOS and Android in three months, with ordinary screens and forms. Which approach usually fits best?",
+            "es": "Una startup de dos personas debe lanzar un MVP en iOS y Android en tres meses, con pantallas y formularios comunes. ¿Qué enfoque suele encajar mejor?"
+          },
+          "options": {
+            "en": [
+              "One cross-platform UI codebase",
+              "Two fully native apps",
+              "A native app for one platform only, the other later",
+              "Writing a custom rendering engine"
+            ],
+            "es": [
+              "Un solo código de UI multiplataforma",
+              "Dos apps totalmente nativas",
+              "Una app nativa para una sola plataforma y la otra después",
+              "Escribir un motor de renderizado propio"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "With few people, little time and standard UI, sharing one codebase dominates. Two native apps double the work; one platform first can be valid but misses half the requirement. Weights change for camera-heavy or very platform-specific apps.",
+            "es": "Con poca gente, poco tiempo e interfaz estándar, compartir un solo código domina. Dos apps nativas duplican el trabajo; empezar con una plataforma puede ser válido, pero no cumple la mitad del requisito. Los pesos cambian para apps muy centradas en la cámara o muy específicas de una plataforma."
           }
         }
       ]

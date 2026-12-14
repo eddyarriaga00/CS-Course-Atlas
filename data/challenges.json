@@ -60875,6 +60875,90 @@
      }
     }
    ]
+  },
+  {
+   "id": "mob-dp-to-px",
+   "lang": "js",
+   "title": {
+    "en": "Density-independent pixels",
+    "es": "Píxeles independientes de la densidad"
+   },
+   "prompt": {
+    "en": "Android defines 1dp as one pixel on a 160 dpi screen. Write `dpToPx(dp, dpi)` returning `Math.round(dp * dpi / 160)`, and `pxToDp(px, dpi)` returning `px * 160 / dpi` rounded to 1 decimal (as a number).",
+    "es": "Android define 1dp como un píxel en una pantalla de 160 dpi. Escribe `dpToPx(dp, dpi)` que devuelva `Math.round(dp * dpi / 160)`, y `pxToDp(px, dpi)` que devuelva `px * 160 / dpi` redondeado a 1 decimal (como número)."
+   },
+   "starter": "function dpToPx(dp, dpi) {\n  return dp;\n}\nfunction pxToDp(px, dpi) {\n  return px;\n}\n",
+   "solution": "function dpToPx(dp, dpi) {\n  return Math.round(dp * dpi / 160);\n}\nfunction pxToDp(px, dpi) {\n  return Math.round(px * 160 / dpi * 10) / 10;\n}\n",
+   "hint": {
+    "en": "The density factor is `dpi / 160`: multiply to go from dp to px, divide to go back.",
+    "es": "El factor de densidad es `dpi / 160`: multiplica para pasar de dp a px y divide para volver."
+   },
+   "tests": [
+    [
+     "dpToPx(48, 160)",
+     "48"
+    ],
+    [
+     "dpToPx(48, 480)",
+     "144"
+    ],
+    [
+     "dpToPx(48, 440)",
+     "132"
+    ],
+    [
+     "pxToDp(1080, 480)",
+     "360"
+    ],
+    [
+     "pxToDp(1440, 560)",
+     "411.4"
+    ]
+   ]
+  },
+  {
+   "id": "mob-swipe-direction",
+   "lang": "js",
+   "title": {
+    "en": "Which way was the swipe?",
+    "es": "¿Hacia dónde fue el deslizamiento?"
+   },
+   "prompt": {
+    "en": "Write `swipe(dx, dy, slop)` for a finger that moved `dx`, `dy` dp (y grows downwards). If both `|dx|` and `|dy|` are at most `slop`, return `\"none\"`. Otherwise the larger of `|dx|` and `|dy|` decides the axis (ties go to horizontal): return `\"left\"`, `\"right\"`, `\"up\"` or `\"down\"`.",
+    "es": "Escribe `swipe(dx, dy, slop)` para un dedo que se movió `dx`, `dy` dp (y crece hacia abajo). Si `|dx|` y `|dy|` son como mucho `slop`, devuelve `\"none\"`. Si no, el mayor entre `|dx|` y `|dy|` decide el eje (los empates van al horizontal): devuelve `\"left\"`, `\"right\"`, `\"up\"` o `\"down\"`."
+   },
+   "starter": "function swipe(dx, dy, slop) {\n  return dx > 0 ? \"right\" : \"left\";\n}\n",
+   "solution": "function swipe(dx, dy, slop) {\n  if (Math.abs(dx) <= slop && Math.abs(dy) <= slop) return \"none\";\n  if (Math.abs(dx) >= Math.abs(dy)) return dx > 0 ? \"right\" : \"left\";\n  return dy > 0 ? \"down\" : \"up\";\n}\n",
+   "hint": {
+    "en": "Check the slop first, then compare `Math.abs(dx)` with `Math.abs(dy)`. Remember that a negative `dy` is upwards.",
+    "es": "Comprueba primero el margen y luego compara `Math.abs(dx)` con `Math.abs(dy)`. Recuerda que un `dy` negativo es hacia arriba."
+   },
+   "tests": [
+    [
+     "swipe(120, 10, 8)",
+     "\"right\""
+    ],
+    [
+     "swipe(-60, 20, 8)",
+     "\"left\""
+    ],
+    [
+     "swipe(5, -90, 8)",
+     "\"up\""
+    ],
+    [
+     "swipe(3, 40, 8)",
+     "\"down\""
+    ],
+    [
+     "swipe(6, -7, 8)",
+     "\"none\""
+    ],
+    [
+     "swipe(-30, 30, 8)",
+     "\"left\""
+    ]
+   ]
   }
  ],
  "mob-ui-navigation": [
@@ -61093,6 +61177,42 @@
      }
     }
    ]
+  },
+  {
+   "id": "mob-system-back",
+   "lang": "js",
+   "title": {
+    "en": "System Back across tabs",
+    "es": "Atrás del sistema entre pestañas"
+   },
+   "prompt": {
+    "en": "Write `back(nav)` where `nav` is `{tab, stacks}` and `stacks` maps each tab to its list of screens. If the current tab's stack has more than one screen, pop it. Otherwise, if the current tab is not `\"home\"`, switch to `\"home\"`. Otherwise return the string `\"exit\"`. Return a NEW `nav` object and do not change the input.",
+    "es": "Escribe `back(nav)` donde `nav` es `{tab, stacks}` y `stacks` asigna a cada pestaña su lista de pantallas. Si la pila de la pestaña actual tiene más de una pantalla, quita la de arriba. Si no, y la pestaña actual no es `\"home\"`, cambia a `\"home\"`. Si no, devuelve la cadena `\"exit\"`. Devuelve un objeto `nav` NUEVO y no modifiques la entrada."
+   },
+   "starter": "function back(nav) {\n  nav.stacks[nav.tab].pop();\n  return nav;\n}\n",
+   "solution": "function back(nav) {\n  const stack = nav.stacks[nav.tab];\n  if (stack.length > 1) return { tab: nav.tab, stacks: { ...nav.stacks, [nav.tab]: stack.slice(0, -1) } };\n  if (nav.tab !== \"home\") return { tab: \"home\", stacks: nav.stacks };\n  return \"exit\";\n}\n",
+   "hint": {
+    "en": "Three cases in order. Use `stack.slice(0, -1)` and a spread copy of `stacks` so nothing is mutated.",
+    "es": "Tres casos en orden. Usa `stack.slice(0, -1)` y una copia con spread de `stacks` para no modificar nada."
+   },
+   "tests": [
+    [
+     "back({tab: \"orders\", stacks: {home: [\"Home\"], orders: [\"Orders\", \"Order 7\"]}})",
+     "{\"tab\":\"orders\",\"stacks\":{\"home\":[\"Home\"],\"orders\":[\"Orders\"]}}"
+    ],
+    [
+     "back({tab: \"orders\", stacks: {home: [\"Home\", \"Detail\"], orders: [\"Orders\"]}})",
+     "{\"tab\":\"home\",\"stacks\":{\"home\":[\"Home\",\"Detail\"],\"orders\":[\"Orders\"]}}"
+    ],
+    [
+     "back({tab: \"home\", stacks: {home: [\"Home\"], orders: [\"Orders\"]}})",
+     "\"exit\""
+    ],
+    [
+     "(() => { const n = {tab: \"home\", stacks: {home: [\"Home\", \"A\"]}}; back(n); return n.stacks.home.length; })()",
+     "2"
+    ]
+   ]
   }
  ],
  "mob-data": [
@@ -61249,6 +61369,86 @@
     [
      "planRequest({accessExp: null, refreshExp: null}, 0)",
      "\"sign-in\""
+    ]
+   ]
+  },
+  {
+   "id": "mob-merge-page",
+   "lang": "js",
+   "title": {
+    "en": "Merge a page of results",
+    "es": "Unir una página de resultados"
+   },
+   "prompt": {
+    "en": "Write `mergePage(items, page)` for infinite scrolling. `items` are already shown, `page` just arrived; both are lists of `{id, text}`. Append the page items whose id is not already shown (keep the first occurrence), and return `{items, cursor}` where `cursor` is the id of the last item in the merged list, or `null` if it is empty. Do not change the inputs.",
+    "es": "Escribe `mergePage(items, page)` para el desplazamiento infinito. `items` ya se muestran y `page` acaba de llegar; ambos son listas de `{id, text}`. Agrega los elementos de la página cuyo id todavía no se muestra (conserva la primera aparición) y devuelve `{items, cursor}` donde `cursor` es el id del último elemento de la lista unida, o `null` si está vacía. No modifiques las entradas."
+   },
+   "starter": "function mergePage(items, page) {\n  const all = items.concat(page);\n  return { items: all, cursor: all.length };\n}\n",
+   "solution": "function mergePage(items, page) {\n  const seen = new Set(items.map((x) => x.id));\n  const out = items.slice();\n  for (const p of page) if (!seen.has(p.id)) { seen.add(p.id); out.push(p); }\n  return { items: out, cursor: out.length ? out[out.length - 1].id : null };\n}\n",
+   "hint": {
+    "en": "Keep a `Set` of ids already in the result and only push items whose id is new.",
+    "es": "Guarda un `Set` con los ids que ya están en el resultado y agrega solo los elementos con un id nuevo."
+   },
+   "tests": [
+    [
+     "mergePage([{id: 1, text: \"a\"}], [{id: 2, text: \"b\"}, {id: 3, text: \"c\"}])",
+     "{\"items\":[{\"id\":1,\"text\":\"a\"},{\"id\":2,\"text\":\"b\"},{\"id\":3,\"text\":\"c\"}],\"cursor\":3}"
+    ],
+    [
+     "mergePage([{id: 1, text: \"a\"}, {id: 2, text: \"b\"}], [{id: 2, text: \"b\"}, {id: 3, text: \"c\"}])",
+     "{\"items\":[{\"id\":1,\"text\":\"a\"},{\"id\":2,\"text\":\"b\"},{\"id\":3,\"text\":\"c\"}],\"cursor\":3}"
+    ],
+    [
+     "mergePage([], [])",
+     "{\"items\":[],\"cursor\":null}"
+    ],
+    [
+     "mergePage([{id: 5, text: \"e\"}], [])",
+     "{\"items\":[{\"id\":5,\"text\":\"e\"}],\"cursor\":5}"
+    ]
+   ]
+  },
+  {
+   "id": "mob-should-retry",
+   "lang": "js",
+   "title": {
+    "en": "Should this request be retried?",
+    "es": "¿Hay que reintentar esta petición?"
+   },
+   "prompt": {
+    "en": "Write `shouldRetry(status, attempt, maxAttempts)`. `status` is an HTTP status number, or `\"timeout\"`. Return `false` if `attempt >= maxAttempts`. Otherwise return `true` for `\"timeout\"`, `408`, `429` and any status from `500` to `599`, and `false` for everything else.",
+    "es": "Escribe `shouldRetry(status, attempt, maxAttempts)`. `status` es un número de estado HTTP, o `\"timeout\"`. Devuelve `false` si `attempt >= maxAttempts`. Si no, devuelve `true` para `\"timeout\"`, `408`, `429` y cualquier estado de `500` a `599`, y `false` para todo lo demás."
+   },
+   "starter": "function shouldRetry(status, attempt, maxAttempts) {\n  return status !== 200;\n}\n",
+   "solution": "function shouldRetry(status, attempt, maxAttempts) {\n  if (attempt >= maxAttempts) return false;\n  if (status === \"timeout\" || status === 408 || status === 429) return true;\n  return typeof status === \"number\" && status >= 500 && status <= 599;\n}\n",
+   "hint": {
+    "en": "Check the attempt limit first; then list the retryable cases explicitly.",
+    "es": "Comprueba primero el límite de intentos; luego enumera de forma explícita los casos que se pueden reintentar."
+   },
+   "tests": [
+    [
+     "shouldRetry(\"timeout\", 0, 3)",
+     "true"
+    ],
+    [
+     "shouldRetry(503, 1, 3)",
+     "true"
+    ],
+    [
+     "shouldRetry(503, 3, 3)",
+     "false"
+    ],
+    [
+     "shouldRetry(404, 0, 3)",
+     "false"
+    ],
+    [
+     "shouldRetry(429, 2, 3)",
+     "true"
+    ],
+    [
+     "shouldRetry(401, 0, 3)",
+     "false"
     ]
    ]
   }
@@ -61443,6 +61643,966 @@
     [
      "nextRollout(100, 99.9)",
      "100"
+    ]
+   ]
+  },
+  {
+   "id": "mob-rollout-bucket",
+   "lang": "js",
+   "title": {
+    "en": "Stable rollout buckets",
+    "es": "Grupos de despliegue estables"
+   },
+   "prompt": {
+    "en": "Write `inRollout(userId, percent)`. Hash the id string with 32-bit FNV-1a: start with `h = 2166136261`; for each character, `h ^= charCode`, then `h = Math.imul(h, 16777619) >>> 0`. The user's bucket is `h % 100`; return `true` when the bucket is less than `percent`. (Also return the bucket for testing: write `bucket(userId)` too.)",
+    "es": "Escribe `inRollout(userId, percent)`. Calcula el hash del id con FNV-1a de 32 bits: empieza con `h = 2166136261`; para cada carácter, `h ^= charCode` y luego `h = Math.imul(h, 16777619) >>> 0`. El grupo del usuario es `h % 100`; devuelve `true` cuando el grupo sea menor que `percent`. (Escribe también `bucket(userId)` que devuelva el grupo, para las pruebas.)"
+   },
+   "starter": "function bucket(userId) {\n  return userId.length;\n}\nfunction inRollout(userId, percent) {\n  return Math.random() * 100 < percent;\n}\n",
+   "solution": "function bucket(userId) {\n  let h = 2166136261;\n  for (let i = 0; i < userId.length; i++) {\n    h ^= userId.charCodeAt(i);\n    h = Math.imul(h, 16777619) >>> 0;\n  }\n  return h % 100;\n}\nfunction inRollout(userId, percent) {\n  return bucket(userId) < percent;\n}\n",
+   "hint": {
+    "en": "`Math.imul` multiplies as 32-bit integers and `>>> 0` keeps the result unsigned. `inRollout` is just `bucket(userId) < percent`.",
+    "es": "`Math.imul` multiplica como enteros de 32 bits y `>>> 0` deja el resultado sin signo. `inRollout` es simplemente `bucket(userId) < percent`."
+   },
+   "tests": [
+    [
+     "bucket(\"\")",
+     "61"
+    ],
+    [
+     "bucket(\"a\")",
+     "20"
+    ],
+    [
+     "bucket(\"user-42\")",
+     "99"
+    ],
+    [
+     "inRollout(\"a\", 100)",
+     "true"
+    ],
+    [
+     "inRollout(\"a\", 20)",
+     "false"
+    ],
+    [
+     "inRollout(\"a\", 21)",
+     "true"
+    ],
+    [
+     "[\"u1\", \"u2\", \"u3\", \"u4\", \"u5\"].every((u) => !inRollout(u, 5) || inRollout(u, 20))",
+     "true"
+    ]
+   ]
+  }
+ ],
+ "mob-architecture-state": [
+  {
+   "id": "mob-task-reducer",
+   "lang": "js",
+   "title": {
+    "en": "A pure task reducer",
+    "es": "Un reductor de tareas puro"
+   },
+   "prompt": {
+    "en": "Write `reduce(state, intent)` for a task screen. `state` is `{text, items}` where `items` is a list of `{text, done}`. Intents: `{type: \"typed\", text}` sets `text`; `{type: \"add\"}` appends `{text: trimmed text, done: false}` and clears `text`, but returns the SAME `state` object if the trimmed text is empty; `{type: \"toggle\", index}` flips `done` of that item; `{type: \"clearDone\"}` removes done items. Never mutate `state`; return new objects. Unknown intents return `state`.",
+    "es": "Escribe `reduce(state, intent)` para una pantalla de tareas. `state` es `{text, items}` donde `items` es una lista de `{text, done}`. Intenciones: `{type: \"typed\", text}` asigna `text`; `{type: \"add\"}` agrega `{text: texto recortado, done: false}` y vacía `text`, pero devuelve el MISMO objeto `state` si el texto recortado está vacío; `{type: \"toggle\", index}` invierte `done` de ese elemento; `{type: \"clearDone\"}` quita las tareas hechas. Nunca modifiques `state`; devuelve objetos nuevos. Las intenciones desconocidas devuelven `state`."
+   },
+   "starter": "function reduce(state, intent) {\n  if (intent.type === \"add\") state.items.push({ text: state.text, done: false });\n  return state;\n}\n",
+   "solution": "function reduce(state, intent) {\n  switch (intent.type) {\n    case \"typed\": return { ...state, text: intent.text };\n    case \"add\": {\n      const text = state.text.trim();\n      if (!text) return state;\n      return { ...state, text: \"\", items: [...state.items, { text, done: false }] };\n    }\n    case \"toggle\": return { ...state, items: state.items.map((t, i) => (i === intent.index ? { ...t, done: !t.done } : t)) };\n    case \"clearDone\": return { ...state, items: state.items.filter((t) => !t.done) };\n    default: return state;\n  }\n}\n",
+   "hint": {
+    "en": "Use spread copies: `{ ...state, items: [...state.items, item] }`. For \"add\", compare `state.text.trim()` with the empty string first and return `state` itself when it is empty.",
+    "es": "Usa copias con spread: `{ ...state, items: [...state.items, item] }`. En \"add\", compara primero `state.text.trim()` con la cadena vacía y devuelve el propio `state` cuando esté vacía."
+   },
+   "tests": [
+    [
+     "reduce({text: \"\", items: []}, {type: \"typed\", text: \"Milk\"})",
+     "{\"text\":\"Milk\",\"items\":[]}"
+    ],
+    [
+     "reduce({text: \"  Milk \", items: []}, {type: \"add\"})",
+     "{\"text\":\"\",\"items\":[{\"text\":\"Milk\",\"done\":false}]}"
+    ],
+    [
+     "(() => { const s = {text: \"   \", items: []}; return reduce(s, {type: \"add\"}) === s; })()",
+     "true"
+    ],
+    [
+     "(() => { const s = {text: \"x\", items: []}; reduce(s, {type: \"add\"}); return s.items.length; })()",
+     "0"
+    ],
+    [
+     "reduce({text: \"\", items: [{text: \"a\", done: false}, {text: \"b\", done: false}]}, {type: \"toggle\", index: 1})",
+     "{\"text\":\"\",\"items\":[{\"text\":\"a\",\"done\":false},{\"text\":\"b\",\"done\":true}]}"
+    ],
+    [
+     "reduce({text: \"\", items: [{text: \"a\", done: true}, {text: \"b\", done: false}]}, {type: \"clearDone\"})",
+     "{\"text\":\"\",\"items\":[{\"text\":\"b\",\"done\":false}]}"
+    ]
+   ]
+  },
+  {
+   "id": "mob-distinct-states",
+   "lang": "js",
+   "title": {
+    "en": "Skip duplicate states",
+    "es": "Omitir estados duplicados"
+   },
+   "prompt": {
+    "en": "A state holder starts with `initial` and then receives `updates` in order. Like a state flow, it emits its current value to a new subscriber, and then emits each update only if it differs from the last emitted value (compare with `JSON.stringify`). Write `emitted(initial, updates)` that returns the list of values a subscriber sees.",
+    "es": "Un contenedor de estado empieza con `initial` y luego recibe `updates` en orden. Como un flujo de estado, emite su valor actual a un nuevo suscriptor y después emite cada actualización solo si es distinta del último valor emitido (compara con `JSON.stringify`). Escribe `emitted(initial, updates)` que devuelva la lista de valores que ve un suscriptor."
+   },
+   "starter": "function emitted(initial, updates) {\n  return updates;\n}\n",
+   "solution": "function emitted(initial, updates) {\n  const out = [initial];\n  for (const u of updates) {\n    if (JSON.stringify(u) !== JSON.stringify(out[out.length - 1])) out.push(u);\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Start the result with `initial`, then push an update only when `JSON.stringify(update)` differs from the stringified last element.",
+    "es": "Empieza el resultado con `initial` y luego agrega una actualización solo cuando `JSON.stringify(update)` sea distinto del último elemento convertido a texto."
+   },
+   "tests": [
+    [
+     "emitted(0, [1, 1, 2, 2, 2, 1])",
+     "[0,1,2,1]"
+    ],
+    [
+     "emitted(\"loading\", [\"loading\", \"ready\"])",
+     "[\"loading\",\"ready\"]"
+    ],
+    [
+     "emitted({t: 21}, [{t: 21}, {t: 22}, {t: 22}])",
+     "[{\"t\":21},{\"t\":22}]"
+    ],
+    [
+     "emitted(5, [])",
+     "[5]"
+    ]
+   ]
+  },
+  {
+   "id": "mob-survives",
+   "lang": "js",
+   "title": {
+    "en": "Which state survives?",
+    "es": "¿Qué estado sobrevive?"
+   },
+   "prompt": {
+    "en": "Write `survives(place, event)`. `place` is one of `\"view\"`, `\"viewmodel\"`, `\"saved\"`, `\"disk\"`; `event` is one of `\"rotate\"`, `\"process-death\"`, `\"close-from-recents\"`, `\"reboot\"`. Return `true` if a value kept in that place is still there afterwards. A view field survives nothing; a ViewModel survives only rotation; saved state survives rotation and process death; disk survives all four.",
+    "es": "Escribe `survives(place, event)`. `place` es uno de `\"view\"`, `\"viewmodel\"`, `\"saved\"`, `\"disk\"`; `event` es uno de `\"rotate\"`, `\"process-death\"`, `\"close-from-recents\"`, `\"reboot\"`. Devuelve `true` si un valor guardado en ese lugar sigue ahí después. Un campo de la vista no sobrevive a nada; un ViewModel sobrevive solo a la rotación; el estado guardado sobrevive a la rotación y a la muerte del proceso; el disco sobrevive a los cuatro."
+   },
+   "starter": "function survives(place, event) {\n  return place !== \"view\";\n}\n",
+   "solution": "function survives(place, event) {\n  const order = [\"rotate\", \"process-death\", \"close-from-recents\", \"reboot\"];\n  const reach = { view: 0, viewmodel: 1, saved: 2, disk: 4 };\n  return order.indexOf(event) < reach[place];\n}\n",
+   "hint": {
+    "en": "The events are ordered from mildest to harshest. Each place survives the first N of them: view 0, viewmodel 1, saved 2, disk 4.",
+    "es": "Los eventos están ordenados del más leve al más duro. Cada lugar sobrevive a los primeros N: view 0, viewmodel 1, saved 2, disk 4."
+   },
+   "tests": [
+    [
+     "survives(\"view\", \"rotate\")",
+     "false"
+    ],
+    [
+     "survives(\"viewmodel\", \"rotate\")",
+     "true"
+    ],
+    [
+     "survives(\"viewmodel\", \"process-death\")",
+     "false"
+    ],
+    [
+     "survives(\"saved\", \"process-death\")",
+     "true"
+    ],
+    [
+     "survives(\"saved\", \"close-from-recents\")",
+     "false"
+    ],
+    [
+     "survives(\"disk\", \"reboot\")",
+     "true"
+    ]
+   ]
+  },
+  {
+   "id": "mob-saved-state-plan",
+   "lang": "js",
+   "title": {
+    "en": "Plan the saved state",
+    "es": "Planificar el estado guardado"
+   },
+   "prompt": {
+    "en": "Write `plan(fields, budget)`. Each field is `{name, bytes, kind}` with `kind` `\"ui\"` or `\"data\"`. Go through the fields in order: `\"data\"` fields go to `\"disk\"`; a `\"ui\"` field goes to `\"saved\"` if the bytes used so far by saved fields plus its own bytes are at most `budget`, otherwise to `\"drop\"`. Return an object mapping each name to its place, in the same order.",
+    "es": "Escribe `plan(fields, budget)`. Cada campo es `{name, bytes, kind}` con `kind` igual a `\"ui\"` o `\"data\"`. Recorre los campos en orden: los campos `\"data\"` van a `\"disk\"`; un campo `\"ui\"` va a `\"saved\"` si los bytes usados hasta ahora por los campos guardados más los suyos son como mucho `budget`, y si no, a `\"drop\"`. Devuelve un objeto que asigne a cada nombre su lugar, en el mismo orden."
+   },
+   "starter": "function plan(fields, budget) {\n  const out = {};\n  for (const f of fields) out[f.name] = \"saved\";\n  return out;\n}\n",
+   "solution": "function plan(fields, budget) {\n  const out = {};\n  let used = 0;\n  for (const f of fields) {\n    if (f.kind === \"data\") out[f.name] = \"disk\";\n    else if (used + f.bytes <= budget) { used += f.bytes; out[f.name] = \"saved\"; }\n    else out[f.name] = \"drop\";\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Keep a running `used` total that only grows when a field is actually saved.",
+    "es": "Lleva un total `used` que solo crece cuando un campo de verdad se guarda."
+   },
+   "tests": [
+    [
+     "plan([{name: \"step\", bytes: 4, kind: \"ui\"}, {name: \"products\", bytes: 90000, kind: \"data\"}], 100)",
+     "{\"step\":\"saved\",\"products\":\"disk\"}"
+    ],
+    [
+     "plan([{name: \"a\", bytes: 60, kind: \"ui\"}, {name: \"b\", bytes: 60, kind: \"ui\"}, {name: \"c\", bytes: 40, kind: \"ui\"}], 100)",
+     "{\"a\":\"saved\",\"b\":\"drop\",\"c\":\"saved\"}"
+    ],
+    [
+     "plan([{name: \"q\", bytes: 100, kind: \"ui\"}], 100)",
+     "{\"q\":\"saved\"}"
+    ],
+    [
+     "plan([], 10)",
+     "{}"
+    ]
+   ]
+  },
+  {
+   "id": "mob-build-order",
+   "lang": "js",
+   "title": {
+    "en": "Build order of an object graph",
+    "es": "Orden de construcción de un grafo de objetos"
+   },
+   "prompt": {
+    "en": "Write `buildOrder(graph, target)`. `graph` maps a type name to the list of type names its constructor needs. Return the order in which a container builds `target`: build each dependency first (in listed order, depth-first), every type at most once, and the target last. If there is a cycle, return the string `\"cycle\"`.",
+    "es": "Escribe `buildOrder(graph, target)`. `graph` asigna a cada nombre de tipo la lista de nombres de tipo que necesita su constructor. Devuelve el orden en que un contenedor construye `target`: construye primero cada dependencia (en el orden listado, en profundidad), cada tipo como mucho una vez, y el objetivo al final. Si hay un ciclo, devuelve la cadena `\"cycle\"`."
+   },
+   "starter": "function buildOrder(graph, target) {\n  return [target].concat(graph[target]);\n}\n",
+   "solution": "function buildOrder(graph, target) {\n  const done = new Set(), path = new Set(), order = [];\n  function visit(name) {\n    if (done.has(name)) return true;\n    if (path.has(name)) return false;\n    path.add(name);\n    for (const d of graph[name] || []) if (!visit(d)) return false;\n    path.delete(name);\n    done.add(name);\n    order.push(name);\n    return true;\n  }\n  return visit(target) ? order : \"cycle\";\n}\n",
+   "hint": {
+    "en": "Depth-first search with two sets: `done` for finished types and `path` for types on the current path. Meeting a type that is on the path means a cycle.",
+    "es": "Búsqueda en profundidad con dos conjuntos: `done` para los tipos terminados y `path` para los tipos del camino actual. Encontrar un tipo que ya está en el camino significa un ciclo."
+   },
+   "tests": [
+    [
+     "buildOrder({Vm: [\"Repo\"], Repo: [\"Api\", \"Db\"], Api: [\"Http\"], Http: [], Db: []}, \"Vm\")",
+     "[\"Http\",\"Api\",\"Db\",\"Repo\",\"Vm\"]"
+    ],
+    [
+     "buildOrder({Vm: [\"Repo\", \"Clock\"], Repo: [\"Clock\"], Clock: []}, \"Vm\")",
+     "[\"Clock\",\"Repo\",\"Vm\"]"
+    ],
+    [
+     "buildOrder({A: [\"B\"], B: [\"C\"], C: [\"A\"]}, \"A\")",
+     "\"cycle\""
+    ],
+    [
+     "buildOrder({Solo: []}, \"Solo\")",
+     "[\"Solo\"]"
+    ]
+   ]
+  },
+  {
+   "id": "mob-apply-page",
+   "lang": "js",
+   "title": {
+    "en": "Write a server page into the database",
+    "es": "Escribir una página del servidor en la base de datos"
+   },
+   "prompt": {
+    "en": "A repository writes server results into the local database, which is the source of truth. Write `applyPage(db, page)`. `db` is a list of `{id, title}`; `page` is `{items, deleted}` where `items` are new or updated rows and `deleted` is a list of ids to remove. Return a NEW list: updated rows replace the old ones by id, new rows are added, deleted ids are removed, sorted by `id` ascending. Do not change `db`.",
+    "es": "Un repositorio escribe los resultados del servidor en la base de datos local, que es la fuente de verdad. Escribe `applyPage(db, page)`. `db` es una lista de `{id, title}`; `page` es `{items, deleted}` donde `items` son filas nuevas o actualizadas y `deleted` es una lista de ids que hay que borrar. Devuelve una lista NUEVA: las filas actualizadas reemplazan a las viejas por id, las nuevas se agregan, los ids borrados se quitan, ordenada por `id` de menor a mayor. No modifiques `db`."
+   },
+   "starter": "function applyPage(db, page) {\n  return db.concat(page.items);\n}\n",
+   "solution": "function applyPage(db, page) {\n  const byId = new Map(db.map((r) => [r.id, r]));\n  for (const r of page.items) byId.set(r.id, r);\n  for (const id of page.deleted) byId.delete(id);\n  return [...byId.values()].sort((a, b) => a.id - b.id);\n}\n",
+   "hint": {
+    "en": "Load the rows into a `Map` keyed by id, `set` every incoming row, `delete` every deleted id, then sort the values.",
+    "es": "Carga las filas en un `Map` con el id como clave, haz `set` de cada fila que llega, `delete` de cada id borrado y luego ordena los valores."
+   },
+   "tests": [
+    [
+     "applyPage([{id: 1, title: \"a\"}, {id: 2, title: \"b\"}], {items: [{id: 2, title: \"B\"}, {id: 3, title: \"c\"}], deleted: []})",
+     "[{\"id\":1,\"title\":\"a\"},{\"id\":2,\"title\":\"B\"},{\"id\":3,\"title\":\"c\"}]"
+    ],
+    [
+     "applyPage([{id: 1, title: \"a\"}, {id: 2, title: \"b\"}], {items: [], deleted: [1]})",
+     "[{\"id\":2,\"title\":\"b\"}]"
+    ],
+    [
+     "applyPage([], {items: [{id: 9, title: \"z\"}, {id: 4, title: \"y\"}], deleted: [7]})",
+     "[{\"id\":4,\"title\":\"y\"},{\"id\":9,\"title\":\"z\"}]"
+    ],
+    [
+     "(() => { const db = [{id: 1, title: \"a\"}]; applyPage(db, {items: [{id: 2, title: \"b\"}], deleted: [1]}); return db.length; })()",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "mob-offline-sync": [
+  {
+   "id": "mob-migrate-row",
+   "lang": "js",
+   "title": {
+    "en": "Migrate a row across versions",
+    "es": "Migrar una fila entre versiones"
+   },
+   "prompt": {
+    "en": "Write `migrate(row, from, to)` that applies, in order, every migration whose target version is greater than `from` and at most `to`: v2 adds `done: false`; v3 renames `title` to `text` (the key moves to the end); v4 adds `tags: []`. Return a NEW object and do not change `row`.",
+    "es": "Escribe `migrate(row, from, to)` que aplique, en orden, cada migración cuya versión de destino sea mayor que `from` y como mucho `to`: la v2 agrega `done: false`; la v3 renombra `title` a `text` (la clave pasa al final); la v4 agrega `tags: []`. Devuelve un objeto NUEVO y no modifiques `row`."
+   },
+   "starter": "function migrate(row, from, to) {\n  row.done = false;\n  return row;\n}\n",
+   "solution": "function migrate(row, from, to) {\n  const r = { ...row };\n  const steps = {\n    2: (x) => { x.done = false; },\n    3: (x) => { x.text = x.title; delete x.title; },\n    4: (x) => { x.tags = []; }\n  };\n  for (let v = from + 1; v <= to; v++) steps[v](r);\n  return r;\n}\n",
+   "hint": {
+    "en": "Copy the row with `{ ...row }`, keep the steps in an object keyed by target version, and loop `for (let v = from + 1; v <= to; v++)`.",
+    "es": "Copia la fila con `{ ...row }`, guarda los pasos en un objeto indexado por la versión de destino y recorre `for (let v = from + 1; v <= to; v++)`."
+   },
+   "tests": [
+    [
+     "migrate({id: 1, title: \"Milk\"}, 1, 4)",
+     "{\"id\":1,\"done\":false,\"text\":\"Milk\",\"tags\":[]}"
+    ],
+    [
+     "migrate({id: 2, title: \"Eggs\", done: true}, 2, 3)",
+     "{\"id\":2,\"done\":true,\"text\":\"Eggs\"}"
+    ],
+    [
+     "migrate({id: 3, text: \"Tea\", done: false}, 3, 4)",
+     "{\"id\":3,\"text\":\"Tea\",\"done\":false,\"tags\":[]}"
+    ],
+    [
+     "migrate({id: 4, text: \"Jam\", done: true, tags: [\"x\"]}, 4, 4)",
+     "{\"id\":4,\"text\":\"Jam\",\"done\":true,\"tags\":[\"x\"]}"
+    ],
+    [
+     "(() => { const r = {id: 5, title: \"a\"}; migrate(r, 1, 4); return Object.keys(r).join(\",\"); })()",
+     "\"id,title\""
+    ]
+   ]
+  },
+  {
+   "id": "mob-compact-outbox",
+   "lang": "js",
+   "title": {
+    "en": "Compact an outbox",
+    "es": "Compactar un outbox"
+   },
+   "prompt": {
+    "en": "Write `compact(ops)`. Each op is `{type, id, fields}` with `type` `\"create\"`, `\"update\"` or `\"delete\"`. Walk the ops in order, keeping at most one op per id, at the position of its first op: an update merges its fields into the kept op; a delete after a create removes the kept op entirely; a delete after an update turns the kept op into `{type: \"delete\", id, fields: {}}`. Return the new list without changing the input.",
+    "es": "Escribe `compact(ops)`. Cada operación es `{type, id, fields}` con `type` igual a `\"create\"`, `\"update\"` o `\"delete\"`. Recorre las operaciones en orden, conservando como mucho una por id, en la posición de la primera: una actualización integra sus campos en la operación conservada; un borrado después de una creación elimina por completo la operación conservada; un borrado después de una actualización convierte la operación conservada en `{type: \"delete\", id, fields: {}}`. Devuelve la nueva lista sin modificar la entrada."
+   },
+   "starter": "function compact(ops) {\n  return ops;\n}\n",
+   "solution": "function compact(ops) {\n  const out = [];\n  for (const o of ops) {\n    const i = out.findIndex((p) => p.id === o.id);\n    if (i < 0) { out.push({ type: o.type, id: o.id, fields: { ...o.fields } }); continue; }\n    const prev = out[i];\n    if (o.type === \"update\") prev.fields = { ...prev.fields, ...o.fields };\n    else if (o.type === \"delete\" && prev.type === \"create\") out.splice(i, 1);\n    else if (o.type === \"delete\") out[i] = { type: \"delete\", id: o.id, fields: {} };\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Look up the kept op with `findIndex`. Copy objects before merging (`{ ...prev.fields, ...o.fields }`) so the input stays untouched.",
+    "es": "Busca la operación conservada con `findIndex`. Copia los objetos antes de fusionar (`{ ...prev.fields, ...o.fields }`) para no tocar la entrada."
+   },
+   "tests": [
+    [
+     "compact([{type: \"create\", id: \"t1\", fields: {a: 1}}, {type: \"update\", id: \"t1\", fields: {b: 2}}])",
+     "[{\"type\":\"create\",\"id\":\"t1\",\"fields\":{\"a\":1,\"b\":2}}]"
+    ],
+    [
+     "compact([{type: \"create\", id: \"t1\", fields: {}}, {type: \"update\", id: \"s2\", fields: {x: 1}}, {type: \"delete\", id: \"t1\", fields: {}}])",
+     "[{\"type\":\"update\",\"id\":\"s2\",\"fields\":{\"x\":1}}]"
+    ],
+    [
+     "compact([{type: \"update\", id: \"s1\", fields: {a: 1}}, {type: \"update\", id: \"s1\", fields: {a: 2}}, {type: \"delete\", id: \"s1\", fields: {}}])",
+     "[{\"type\":\"delete\",\"id\":\"s1\",\"fields\":{}}]"
+    ],
+    [
+     "(() => { const ops = [{type: \"update\", id: \"s\", fields: {a: 1}}, {type: \"update\", id: \"s\", fields: {b: 1}}]; compact(ops); return JSON.stringify(ops[0].fields); })()",
+     "\"{\\\"a\\\":1}\""
+    ]
+   ]
+  },
+  {
+   "id": "mob-lww-merge",
+   "lang": "js",
+   "title": {
+    "en": "Last-writer-wins register",
+    "es": "Registro de último-escritor-gana"
+   },
+   "prompt": {
+    "en": "Write `lww(a, b)` for registers `{value, ts, device}`. Return the register with the larger `ts`; if the timestamps are equal, return the one whose `device` string is larger (so every replica picks the same winner).",
+    "es": "Escribe `lww(a, b)` para registros `{value, ts, device}`. Devuelve el registro con el `ts` mayor; si las marcas de tiempo son iguales, devuelve aquel cuya cadena `device` sea mayor (así todas las réplicas eligen al mismo ganador)."
+   },
+   "starter": "function lww(a, b) {\n  return b;\n}\n",
+   "solution": "function lww(a, b) {\n  if (a.ts !== b.ts) return a.ts > b.ts ? a : b;\n  return a.device > b.device ? a : b;\n}\n",
+   "hint": {
+    "en": "Compare `ts` first; only on a tie compare the `device` strings with `>`.",
+    "es": "Compara primero `ts`; solo si hay empate compara las cadenas `device` con `>`."
+   },
+   "tests": [
+    [
+     "lww({value: \"x\", ts: 5, device: \"A\"}, {value: \"y\", ts: 3, device: \"B\"}).value",
+     "\"x\""
+    ],
+    [
+     "lww({value: \"x\", ts: 2, device: \"A\"}, {value: \"y\", ts: 3, device: \"B\"}).value",
+     "\"y\""
+    ],
+    [
+     "lww({value: \"x\", ts: 4, device: \"phone-b\"}, {value: \"y\", ts: 4, device: \"phone-a\"}).value",
+     "\"x\""
+    ],
+    [
+     "lww({value: \"x\", ts: 4, device: \"phone-a\"}, {value: \"y\", ts: 4, device: \"phone-b\"}).value",
+     "\"y\""
+    ]
+   ]
+  },
+  {
+   "id": "mob-gcounter",
+   "lang": "js",
+   "title": {
+    "en": "Merge grow-only counters",
+    "es": "Fusionar contadores que solo crecen"
+   },
+   "prompt": {
+    "en": "A G-counter is an object `{deviceId: count}`. Write `mergeCounters(a, b)` returning `{merged, total}`: `merged` has every device from both, with the larger count for each (keys sorted alphabetically), and `total` is the sum of the merged counts.",
+    "es": "Un G-counter es un objeto `{deviceId: count}`. Escribe `mergeCounters(a, b)` que devuelva `{merged, total}`: `merged` tiene todos los dispositivos de ambos, con el conteo mayor de cada uno (claves en orden alfabético), y `total` es la suma de los conteos fusionados."
+   },
+   "starter": "function mergeCounters(a, b) {\n  const merged = { ...a, ...b };\n  return { merged, total: 0 };\n}\n",
+   "solution": "function mergeCounters(a, b) {\n  const keys = [...new Set([...Object.keys(a), ...Object.keys(b)])].sort();\n  const merged = {};\n  let total = 0;\n  for (const k of keys) {\n    merged[k] = Math.max(a[k] || 0, b[k] || 0);\n    total += merged[k];\n  }\n  return { merged, total };\n}\n",
+   "hint": {
+    "en": "Collect the union of keys, sort it, and take `Math.max(a[k] || 0, b[k] || 0)` for each one.",
+    "es": "Junta la unión de las claves, ordénala y toma `Math.max(a[k] || 0, b[k] || 0)` para cada una."
+   },
+   "tests": [
+    [
+     "mergeCounters({A: 2}, {B: 3})",
+     "{\"merged\":{\"A\":2,\"B\":3},\"total\":5}"
+    ],
+    [
+     "mergeCounters({A: 4, B: 1}, {A: 2, B: 5})",
+     "{\"merged\":{\"A\":4,\"B\":5},\"total\":9}"
+    ],
+    [
+     "mergeCounters({C: 1}, {C: 1})",
+     "{\"merged\":{\"C\":1},\"total\":1}"
+    ],
+    [
+     "mergeCounters({}, {})",
+     "{\"merged\":{},\"total\":0}"
+    ]
+   ]
+  },
+  {
+   "id": "mob-can-run",
+   "lang": "js",
+   "title": {
+    "en": "Can this job run now?",
+    "es": "¿Puede ejecutarse este trabajo ahora?"
+   },
+   "prompt": {
+    "en": "Write `canRun(needs, device)`. `needs` may contain `network` (`\"any\"` or `\"unmetered\"`), `charging: true` and `batteryNotLow: true`. `device` is `{network, charging, battery}` with `network` one of `\"none\"`, `\"cellular\"`, `\"wifi\"` and `battery` in percent (below 20 is low). Return `\"run\"` if every need holds, otherwise the first unmet reason in this order: `\"no network\"`, `\"needs unmetered\"`, `\"needs charging\"`, `\"battery low\"`.",
+    "es": "Escribe `canRun(needs, device)`. `needs` puede tener `network` (`\"any\"` o `\"unmetered\"`), `charging: true` y `batteryNotLow: true`. `device` es `{network, charging, battery}` con `network` igual a `\"none\"`, `\"cellular\"` o `\"wifi\"` y `battery` en porcentaje (menos de 20 es baja). Devuelve `\"run\"` si se cumple cada necesidad y, si no, el primer motivo incumplido en este orden: `\"no network\"`, `\"needs unmetered\"`, `\"needs charging\"`, `\"battery low\"`."
+   },
+   "starter": "function canRun(needs, device) {\n  return device.network === \"none\" ? \"no network\" : \"run\";\n}\n",
+   "solution": "function canRun(needs, device) {\n  if (needs.network && device.network === \"none\") return \"no network\";\n  if (needs.network === \"unmetered\" && device.network !== \"wifi\") return \"needs unmetered\";\n  if (needs.charging && !device.charging) return \"needs charging\";\n  if (needs.batteryNotLow && device.battery < 20) return \"battery low\";\n  return \"run\";\n}\n",
+   "hint": {
+    "en": "Four `if` statements in the given order. A job with no `network` need runs even without a network.",
+    "es": "Cuatro `if` en el orden indicado. Un trabajo sin la necesidad `network` se ejecuta incluso sin red."
+   },
+   "tests": [
+    [
+     "canRun({network: \"any\"}, {network: \"cellular\", charging: false, battery: 50})",
+     "\"run\""
+    ],
+    [
+     "canRun({network: \"unmetered\", charging: true}, {network: \"cellular\", charging: true, battery: 90})",
+     "\"needs unmetered\""
+    ],
+    [
+     "canRun({network: \"any\", batteryNotLow: true}, {network: \"wifi\", charging: false, battery: 12})",
+     "\"battery low\""
+    ],
+    [
+     "canRun({charging: true}, {network: \"none\", charging: false, battery: 80})",
+     "\"needs charging\""
+    ],
+    [
+     "canRun({charging: true}, {network: \"none\", charging: true, battery: 80})",
+     "\"run\""
+    ],
+    [
+     "canRun({network: \"any\"}, {network: \"none\", charging: true, battery: 80})",
+     "\"no network\""
+    ]
+   ]
+  },
+  {
+   "id": "mob-apply-changes",
+   "lang": "js",
+   "title": {
+    "en": "Apply a delta with a cursor",
+    "es": "Aplicar un delta con un cursor"
+   },
+   "prompt": {
+    "en": "Write `applyChanges(rows, cursor, changes)`. `rows` is an object `{id: value}`, `changes` a list of `{seq, op, id, value}` with `op` `\"put\"` or `\"delete\"` (a tombstone), possibly out of order and possibly including entries with `seq <= cursor` that were already applied. Apply the new ones in `seq` order and return `{rows: [[id, value], ...] sorted by id, cursor}` where `cursor` is the highest seq applied (or the old cursor). Do not change `rows`.",
+    "es": "Escribe `applyChanges(rows, cursor, changes)`. `rows` es un objeto `{id: value}`, `changes` una lista de `{seq, op, id, value}` con `op` igual a `\"put\"` o `\"delete\"` (una lápida), posiblemente desordenada y posiblemente con entradas de `seq <= cursor` ya aplicadas. Aplica las nuevas en orden de `seq` y devuelve `{rows: [[id, value], ...] ordenadas por id, cursor}` donde `cursor` es el seq más alto aplicado (o el cursor viejo). No modifiques `rows`."
+   },
+   "starter": "function applyChanges(rows, cursor, changes) {\n  const r = { ...rows };\n  for (const c of changes) r[c.id] = c.value;\n  return { rows: Object.entries(r), cursor };\n}\n",
+   "solution": "function applyChanges(rows, cursor, changes) {\n  const r = { ...rows };\n  const fresh = changes.filter((c) => c.seq > cursor).sort((a, b) => a.seq - b.seq);\n  for (const c of fresh) {\n    if (c.op === \"put\") r[c.id] = c.value;\n    else delete r[c.id];\n    cursor = c.seq;\n  }\n  return { rows: Object.entries(r).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)), cursor };\n}\n",
+   "hint": {
+    "en": "Filter `seq > cursor`, sort by `seq`, apply puts and deletes on a copy, and remember the last seq. Sort the entries by id at the end.",
+    "es": "Filtra `seq > cursor`, ordena por `seq`, aplica los put y delete sobre una copia y recuerda el último seq. Al final ordena las entradas por id."
+   },
+   "tests": [
+    [
+     "applyChanges({a: 1}, 3, [{seq: 4, op: \"put\", id: \"b\", value: 2}])",
+     "{\"rows\":[[\"a\",1],[\"b\",2]],\"cursor\":4}"
+    ],
+    [
+     "applyChanges({a: 1, b: 2}, 4, [{seq: 6, op: \"delete\", id: \"a\"}, {seq: 5, op: \"put\", id: \"a\", value: 9}])",
+     "{\"rows\":[[\"b\",2]],\"cursor\":6}"
+    ],
+    [
+     "applyChanges({a: 1}, 7, [{seq: 6, op: \"delete\", id: \"a\"}, {seq: 7, op: \"put\", id: \"z\", value: 0}])",
+     "{\"rows\":[[\"a\",1]],\"cursor\":7}"
+    ],
+    [
+     "applyChanges({}, 0, [{seq: 2, op: \"put\", id: \"c\", value: 3}, {seq: 1, op: \"put\", id: \"c\", value: 1}])",
+     "{\"rows\":[[\"c\",3]],\"cursor\":2}"
+    ],
+    [
+     "(() => { const r = {a: 1}; applyChanges(r, 0, [{seq: 1, op: \"delete\", id: \"a\"}]); return r.a; })()",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "mob-performance-battery": [
+  {
+   "id": "mob-frame-stats",
+   "lang": "js",
+   "title": {
+    "en": "Janky and dropped frames",
+    "es": "Cuadros con jank y cuadros perdidos"
+   },
+   "prompt": {
+    "en": "Write `frameStats(times, hz)` for a list of frame times in ms. Each frame occupies `n = max(1, ceil(time * hz / 1000))` vsync intervals. A frame with `n > 1` is janky and drops `n - 1` frames. Return `{janky, dropped}`.",
+    "es": "Escribe `frameStats(times, hz)` para una lista de tiempos de cuadro en ms. Cada cuadro ocupa `n = max(1, ceil(time * hz / 1000))` intervalos de vsync. Un cuadro con `n > 1` tiene jank y pierde `n - 1` cuadros. Devuelve `{janky, dropped}`."
+   },
+   "starter": "function frameStats(times, hz) {\n  const budget = 1000 / hz;\n  return { janky: times.filter((t) => t > budget).length, dropped: 0 };\n}\n",
+   "solution": "function frameStats(times, hz) {\n  let janky = 0, dropped = 0;\n  for (const t of times) {\n    const n = Math.max(1, Math.ceil(t * hz / 1000));\n    if (n > 1) { janky++; dropped += n - 1; }\n  }\n  return { janky, dropped };\n}\n",
+   "hint": {
+    "en": "`Math.ceil(t * hz / 1000)` gives the number of intervals; everything above 1 is a dropped frame.",
+    "es": "`Math.ceil(t * hz / 1000)` da la cantidad de intervalos; todo lo que pase de 1 es un cuadro perdido."
+   },
+   "tests": [
+    [
+     "frameStats([10, 12, 40], 60)",
+     "{\"janky\":1,\"dropped\":2}"
+    ],
+    [
+     "frameStats([10, 12, 40], 120)",
+     "{\"janky\":3,\"dropped\":6}"
+    ],
+    [
+     "frameStats([5, 6, 7], 120)",
+     "{\"janky\":0,\"dropped\":0}"
+    ],
+    [
+     "frameStats([0, 50], 60)",
+     "{\"janky\":1,\"dropped\":2}"
+    ]
+   ]
+  },
+  {
+   "id": "mob-recycler-count",
+   "lang": "js",
+   "title": {
+    "en": "Count views a recycler creates",
+    "es": "Contar las vistas que crea un reciclador"
+   },
+   "prompt": {
+    "en": "Write `recycler(types, firsts, visible)`. `types[i]` is the view type of item `i`. Each frame shows items `first .. first + visible - 1` for the next value in `firsts`. Start with empty pools (one per type). Each frame, items that left the screen put their view in the pool of their type; then each newly visible item (in increasing index order) takes a view from its type's pool or creates one, and is bound. Return `{created, binds}`.",
+    "es": "Escribe `recycler(types, firsts, visible)`. `types[i]` es el tipo de vista del elemento `i`. Cada cuadro muestra los elementos `first .. first + visible - 1` para el siguiente valor de `firsts`. Empieza con pools vacíos (uno por tipo). En cada cuadro, los elementos que salieron de la pantalla dejan su vista en el pool de su tipo; luego cada elemento recién visible (en orden de índice creciente) toma una vista del pool de su tipo o crea una, y se enlaza. Devuelve `{created, binds}`."
+   },
+   "starter": "function recycler(types, firsts, visible) {\n  return { created: firsts.length * visible, binds: firsts.length * visible };\n}\n",
+   "solution": "function recycler(types, firsts, visible) {\n  const pools = {}, shown = new Set();\n  let created = 0, binds = 0;\n  for (const first of firsts) {\n    const want = new Set();\n    for (let i = first; i < first + visible; i++) want.add(i);\n    for (const i of [...shown]) {\n      if (!want.has(i)) { shown.delete(i); (pools[types[i]] = pools[types[i]] || []).push(1); }\n    }\n    for (let i = first; i < first + visible; i++) {\n      if (shown.has(i)) continue;\n      const pool = pools[types[i]] || [];\n      if (pool.length) pool.pop(); else created++;\n      binds++;\n      shown.add(i);\n    }\n  }\n  return { created, binds };\n}\n",
+   "hint": {
+    "en": "Keep a `Set` of shown indexes and an object of pools keyed by type. Release before you acquire in each frame.",
+    "es": "Guarda un `Set` con los índices mostrados y un objeto de pools indexado por tipo. En cada cuadro, libera antes de tomar."
+   },
+   "tests": [
+    [
+     "recycler([\"t\",\"t\",\"t\",\"t\",\"t\",\"t\"], [0, 1, 2, 3], 3)",
+     "{\"created\":3,\"binds\":6}"
+    ],
+    [
+     "recycler([\"t\",\"p\",\"t\",\"p\",\"t\",\"p\",\"t\",\"p\"], [0, 2, 4], 3)",
+     "{\"created\":3,\"binds\":7}"
+    ],
+    [
+     "recycler([\"a\",\"a\",\"a\",\"a\"], [0, 0, 0], 2)",
+     "{\"created\":2,\"binds\":2}"
+    ],
+    [
+     "recycler([\"a\",\"b\",\"a\",\"b\",\"a\",\"b\"], [0, 3], 3)",
+     "{\"created\":4,\"binds\":6}"
+    ]
+   ]
+  },
+  {
+   "id": "mob-decode-plan",
+   "lang": "js",
+   "title": {
+    "en": "Decode at display size",
+    "es": "Decodificar al tamaño de pantalla"
+   },
+   "prompt": {
+    "en": "Write `decodePlan(w, h, reqW, reqH)`. Start with `s = 1` and keep doubling `s` while BOTH `w / (s * 2) >= reqW` and `h / (s * 2) >= reqH`, so the decoded image is never smaller than requested. Return `{sample: s, width: floor(w / s), height: floor(h / s), bytes}` where `bytes = width * height * 4`.",
+    "es": "Escribe `decodePlan(w, h, reqW, reqH)`. Empieza con `s = 1` y duplica `s` mientras se cumplan AMBAS condiciones `w / (s * 2) >= reqW` y `h / (s * 2) >= reqH`, para que la imagen decodificada nunca sea más chica que lo pedido. Devuelve `{sample: s, width: floor(w / s), height: floor(h / s), bytes}` donde `bytes = width * height * 4`."
+   },
+   "starter": "function decodePlan(w, h, reqW, reqH) {\n  return { sample: 1, width: w, height: h, bytes: w * h };\n}\n",
+   "solution": "function decodePlan(w, h, reqW, reqH) {\n  let s = 1;\n  while (w / (s * 2) >= reqW && h / (s * 2) >= reqH) s *= 2;\n  const width = Math.floor(w / s), height = Math.floor(h / s);\n  return { sample: s, width, height, bytes: width * height * 4 };\n}\n",
+   "hint": {
+    "en": "A `while` loop that doubles `s`, then `Math.floor` for the decoded sides and `* 4` bytes per pixel.",
+    "es": "Un bucle `while` que duplica `s`, luego `Math.floor` para los lados decodificados y `* 4` bytes por píxel."
+   },
+   "tests": [
+    [
+     "decodePlan(4000, 3000, 360, 360)",
+     "{\"sample\":8,\"width\":500,\"height\":375,\"bytes\":750000}"
+    ],
+    [
+     "decodePlan(4000, 3000, 1080, 810)",
+     "{\"sample\":2,\"width\":2000,\"height\":1500,\"bytes\":12000000}"
+    ],
+    [
+     "decodePlan(640, 480, 800, 600)",
+     "{\"sample\":1,\"width\":640,\"height\":480,\"bytes\":1228800}"
+    ],
+    [
+     "decodePlan(3024, 4032, 100, 100)",
+     "{\"sample\":16,\"width\":189,\"height\":252,\"bytes\":190512}"
+    ]
+   ]
+  },
+  {
+   "id": "mob-lru-bytes",
+   "lang": "js",
+   "title": {
+    "en": "An LRU cache with a byte budget",
+    "es": "Una caché LRU con presupuesto en bytes"
+   },
+   "prompt": {
+    "en": "Write `lruRun(budget, requests)`. Each request is `[key, size]`. On a hit, mark the key as most recently used. On a miss, evict least recently used keys until `used + size <= budget` (or the cache is empty), then insert it. Return `{hits, misses, keys}` where `keys` lists the cached keys from least to most recently used.",
+    "es": "Escribe `lruRun(budget, requests)`. Cada petición es `[key, size]`. En un acierto, marca la clave como la usada más recientemente. En un fallo, expulsa las claves usadas hace más tiempo hasta que `used + size <= budget` (o la caché quede vacía), y luego insértala. Devuelve `{hits, misses, keys}` donde `keys` lista las claves guardadas de la usada hace más tiempo a la más reciente."
+   },
+   "starter": "function lruRun(budget, requests) {\n  const keys = [];\n  let hits = 0, misses = 0;\n  for (const [k] of requests) { if (keys.includes(k)) hits++; else { misses++; keys.push(k); } }\n  return { hits, misses, keys };\n}\n",
+   "solution": "function lruRun(budget, requests) {\n  const map = new Map();\n  let used = 0, hits = 0, misses = 0;\n  for (const [k, size] of requests) {\n    if (map.has(k)) { const v = map.get(k); map.delete(k); map.set(k, v); hits++; continue; }\n    misses++;\n    while (map.size && used + size > budget) {\n      const [oldK, oldV] = map.entries().next().value;\n      map.delete(oldK); used -= oldV;\n    }\n    map.set(k, size); used += size;\n  }\n  return { hits, misses, keys: [...map.keys()] };\n}\n",
+   "hint": {
+    "en": "A `Map` keeps insertion order: delete and re-set a key to move it to the end, and evict from `map.keys().next()`.",
+    "es": "Un `Map` conserva el orden de inserción: borra y vuelve a asignar una clave para moverla al final, y expulsa desde `map.keys().next()`."
+   },
+   "tests": [
+    [
+     "lruRun(10, [[\"a\", 4], [\"b\", 4], [\"a\", 4], [\"c\", 4]])",
+     "{\"hits\":1,\"misses\":3,\"keys\":[\"a\",\"c\"]}"
+    ],
+    [
+     "lruRun(8, [[\"a\", 3], [\"b\", 3], [\"c\", 3], [\"a\", 3]])",
+     "{\"hits\":0,\"misses\":4,\"keys\":[\"c\",\"a\"]}"
+    ],
+    [
+     "lruRun(100, [[\"x\", 10], [\"x\", 10], [\"x\", 10]])",
+     "{\"hits\":2,\"misses\":1,\"keys\":[\"x\"]}"
+    ],
+    [
+     "lruRun(5, [[\"big\", 9], [\"s\", 1]])",
+     "{\"hits\":0,\"misses\":2,\"keys\":[\"s\"]}"
+    ]
+   ]
+  },
+  {
+   "id": "mob-radio-on",
+   "lang": "js",
+   "title": {
+    "en": "How long is the radio on?",
+    "es": "¿Cuánto tiempo está encendida la radio?"
+   },
+   "prompt": {
+    "en": "Write `radioOn(times, tail)`. `times` are request start times in seconds, sorted. Each request keeps the radio on from `t` to `t + tail`. Overlapping periods merge. A request that starts when the radio is off (`t` at or after the end of the current on period, or the first request) is a wakeup. Return `{on, wakeups}` where `on` is the total seconds the radio is on.",
+    "es": "Escribe `radioOn(times, tail)`. `times` son los instantes de inicio de las peticiones en segundos, ordenados. Cada petición mantiene la radio encendida de `t` a `t + tail`. Los periodos que se solapan se unen. Una petición que empieza con la radio apagada (`t` igual o posterior al final del periodo encendido actual, o la primera petición) es un despertar. Devuelve `{on, wakeups}` donde `on` es el total de segundos con la radio encendida."
+   },
+   "starter": "function radioOn(times, tail) {\n  return { on: times.length * tail, wakeups: times.length };\n}\n",
+   "solution": "function radioOn(times, tail) {\n  let on = 0, wakeups = 0, end = -Infinity;\n  for (const t of times) {\n    if (t >= end) { wakeups++; on += tail; }\n    else on += t + tail - end;\n    end = t + tail;\n  }\n  return { on, wakeups };\n}\n",
+   "hint": {
+    "en": "Track the end of the current on period. A request before that end only extends it by `t + tail - end`.",
+    "es": "Sigue el final del periodo encendido actual. Una petición antes de ese final solo lo extiende en `t + tail - end`."
+   },
+   "tests": [
+    [
+     "radioOn([0, 30, 60], 10)",
+     "{\"on\":30,\"wakeups\":3}"
+    ],
+    [
+     "radioOn([0, 5, 8], 10)",
+     "{\"on\":18,\"wakeups\":1}"
+    ],
+    [
+     "radioOn([0, 10, 25], 10)",
+     "{\"on\":30,\"wakeups\":3}"
+    ],
+    [
+     "radioOn([], 10)",
+     "{\"on\":0,\"wakeups\":0}"
+    ]
+   ]
+  },
+  {
+   "id": "mob-startup-path",
+   "lang": "js",
+   "title": {
+    "en": "Time to first frame",
+    "es": "Tiempo hasta el primer cuadro"
+   },
+   "prompt": {
+    "en": "Write `startup(tasks)`. Each task is `{name, ms, critical, thread}` with `thread` `\"main\"` or `\"bg\"`. Only critical tasks run before the first frame: main-thread critical tasks run one after another from 0, and background critical tasks run one after another from 0 on one background thread. The first frame is drawn when both are done. Return `{ttid, deferred}` where `deferred` lists the names of non-critical tasks in order.",
+    "es": "Escribe `startup(tasks)`. Cada tarea es `{name, ms, critical, thread}` con `thread` igual a `\"main\"` o `\"bg\"`. Solo las tareas críticas se ejecutan antes del primer cuadro: las tareas críticas del hilo principal corren una tras otra desde 0, y las tareas críticas en segundo plano corren una tras otra desde 0 en un único hilo de fondo. El primer cuadro se dibuja cuando ambos terminan. Devuelve `{ttid, deferred}` donde `deferred` lista los nombres de las tareas no críticas en orden."
+   },
+   "starter": "function startup(tasks) {\n  return { ttid: tasks.reduce((a, t) => a + t.ms, 0), deferred: [] };\n}\n",
+   "solution": "function startup(tasks) {\n  let main = 0, bg = 0;\n  const deferred = [];\n  for (const t of tasks) {\n    if (!t.critical) deferred.push(t.name);\n    else if (t.thread === \"bg\") bg += t.ms;\n    else main += t.ms;\n  }\n  return { ttid: Math.max(main, bg), deferred };\n}\n",
+   "hint": {
+    "en": "Sum critical main-thread time and critical background time separately; the first frame waits for the larger one.",
+    "es": "Suma por separado el tiempo crítico del hilo principal y el tiempo crítico en segundo plano; el primer cuadro espera al mayor."
+   },
+   "tests": [
+    [
+     "startup([{name: \"init\", ms: 200, critical: true, thread: \"main\"}, {name: \"ads\", ms: 300, critical: false, thread: \"main\"}])",
+     "{\"ttid\":200,\"deferred\":[\"ads\"]}"
+    ],
+    [
+     "startup([{name: \"ui\", ms: 150, critical: true, thread: \"main\"}, {name: \"disk\", ms: 90, critical: true, thread: \"bg\"}])",
+     "{\"ttid\":150,\"deferred\":[]}"
+    ],
+    [
+     "startup([{name: \"ui\", ms: 100, critical: true, thread: \"main\"}, {name: \"db\", ms: 80, critical: true, thread: \"bg\"}, {name: \"cfg\", ms: 60, critical: true, thread: \"bg\"}, {name: \"sdk\", ms: 40, critical: false, thread: \"bg\"}])",
+     "{\"ttid\":140,\"deferred\":[\"sdk\"]}"
+    ],
+    [
+     "startup([])",
+     "{\"ttid\":0,\"deferred\":[]}"
+    ]
+   ]
+  }
+ ],
+ "mob-platform-features": [
+  {
+   "id": "mob-haversine",
+   "lang": "js",
+   "title": {
+    "en": "Distance between two fixes",
+    "es": "Distancia entre dos lecturas"
+   },
+   "prompt": {
+    "en": "Write `distanceMeters(a, b)` for points `{lat, lon}` in degrees using the haversine formula with Earth radius `6371000` m: `h = sin²(Δlat/2) + cos(lat1)·cos(lat2)·sin²(Δlon/2)`, `d = 2R·asin(√h)` (angles in radians). Return `d` rounded to the nearest metre.",
+    "es": "Escribe `distanceMeters(a, b)` para puntos `{lat, lon}` en grados usando la fórmula del haversine con radio terrestre `6371000` m: `h = sen²(Δlat/2) + cos(lat1)·cos(lat2)·sen²(Δlon/2)`, `d = 2R·asen(√h)` (ángulos en radianes). Devuelve `d` redondeada al metro más cercano."
+   },
+   "starter": "function distanceMeters(a, b) {\n  const dx = b.lon - a.lon, dy = b.lat - a.lat;\n  return Math.round(Math.sqrt(dx * dx + dy * dy));\n}\n",
+   "solution": "function distanceMeters(a, b) {\n  const rad = (d) => d * Math.PI / 180;\n  const dLat = rad(b.lat - a.lat), dLon = rad(b.lon - a.lon);\n  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;\n  return Math.round(2 * 6371000 * Math.asin(Math.sqrt(h)));\n}\n",
+   "hint": {
+    "en": "Convert degree differences and latitudes to radians with `d * Math.PI / 180` before calling `Math.sin` and `Math.cos`.",
+    "es": "Convierte a radianes las diferencias en grados y las latitudes con `d * Math.PI / 180` antes de llamar a `Math.sin` y `Math.cos`."
+   },
+   "tests": [
+    [
+     "distanceMeters({lat: 0, lon: 0}, {lat: 0, lon: 1})",
+     "111195"
+    ],
+    [
+     "distanceMeters({lat: 40.4168, lon: -3.7038}, {lat: 40.4168, lon: -3.7038})",
+     "0"
+    ],
+    [
+     "distanceMeters({lat: 51.5, lon: 0}, {lat: 51.51, lon: 0})",
+     "1112"
+    ],
+    [
+     "distanceMeters({lat: 60, lon: 10}, {lat: 60, lon: 11})",
+     "55597"
+    ]
+   ]
+  },
+  {
+   "id": "mob-coarse-location",
+   "lang": "js",
+   "title": {
+    "en": "Coarsen a location",
+    "es": "Volver aproximada una ubicación"
+   },
+   "prompt": {
+    "en": "An app with approximate access should only see positions on a grid. Write `coarsen(lat, lon, step)` that snaps each coordinate to the nearest multiple of `step` degrees (`Math.round(x / step) * step`) and returns `[lat, lon]` as numbers rounded to 4 decimals (use `Number(v.toFixed(4))`).",
+    "es": "Una app con acceso aproximado solo debería ver posiciones sobre una cuadrícula. Escribe `coarsen(lat, lon, step)` que lleve cada coordenada al múltiplo de `step` grados más cercano (`Math.round(x / step) * step`) y devuelva `[lat, lon]` como números redondeados a 4 decimales (usa `Number(v.toFixed(4))`)."
+   },
+   "starter": "function coarsen(lat, lon, step) {\n  return [lat, lon];\n}\n",
+   "solution": "function coarsen(lat, lon, step) {\n  const snap = (x) => Number((Math.round(x / step) * step).toFixed(4));\n  return [snap(lat), snap(lon)];\n}\n",
+   "hint": {
+    "en": "Write a small `snap(x)` helper and apply it to both coordinates; `toFixed(4)` hides floating-point noise such as 40.42000000000001.",
+    "es": "Escribe una pequeña función `snap(x)` y aplícala a ambas coordenadas; `toFixed(4)` oculta el ruido de coma flotante como 40.42000000000001."
+   },
+   "tests": [
+    [
+     "coarsen(40.4168, -3.7038, 0.01)",
+     "[40.42,-3.7]"
+    ],
+    [
+     "coarsen(-13.1631, -72.545, 0.05)",
+     "[-13.15,-72.55]"
+    ],
+    [
+     "coarsen(51.5007, -0.1246, 0.1)",
+     "[51.5,-0.1]"
+    ],
+    [
+     "coarsen(35.6586, 139.7454, 0.25)",
+     "[35.75,139.75]"
+    ]
+   ]
+  },
+  {
+   "id": "mob-fill-crop",
+   "lang": "js",
+   "title": {
+    "en": "Crop a camera frame to fill the screen",
+    "es": "Recortar un cuadro de cámara para llenar la pantalla"
+   },
+   "prompt": {
+    "en": "Write `fillCrop(srcW, srcH, dstW, dstH)` returning the centred region `{x, y, w, h}` of the source that has the destination's aspect ratio and is as large as possible. If the source is wider than the target ratio, keep the full height and set `w = round(srcH * dstW / dstH)`; otherwise keep the full width and set `h = round(srcW * dstH / dstW)`. Centre it with `x = round((srcW - w) / 2)`, `y = round((srcH - h) / 2)`.",
+    "es": "Escribe `fillCrop(srcW, srcH, dstW, dstH)` que devuelva la región centrada `{x, y, w, h}` de la fuente con la relación de aspecto del destino y lo más grande posible. Si la fuente es más ancha que la relación objetivo, conserva todo el alto y usa `w = round(srcH * dstW / dstH)`; si no, conserva todo el ancho y usa `h = round(srcW * dstH / dstW)`. Céntrala con `x = round((srcW - w) / 2)`, `y = round((srcH - h) / 2)`."
+   },
+   "starter": "function fillCrop(srcW, srcH, dstW, dstH) {\n  return { x: 0, y: 0, w: srcW, h: srcH };\n}\n",
+   "solution": "function fillCrop(srcW, srcH, dstW, dstH) {\n  let w = srcW, h = srcH;\n  if (srcW / srcH > dstW / dstH) w = Math.round(srcH * dstW / dstH);\n  else h = Math.round(srcW * dstH / dstW);\n  return { x: Math.round((srcW - w) / 2), y: Math.round((srcH - h) / 2), w, h };\n}\n",
+   "hint": {
+    "en": "Compare `srcW / srcH` with `dstW / dstH` to decide which side to shorten, then centre the remaining rectangle.",
+    "es": "Compara `srcW / srcH` con `dstW / dstH` para decidir qué lado acortar y luego centra el rectángulo que queda."
+   },
+   "tests": [
+    [
+     "fillCrop(3000, 4000, 1080, 1920)",
+     "{\"x\":375,\"y\":0,\"w\":2250,\"h\":4000}"
+    ],
+    [
+     "fillCrop(4000, 3000, 1, 1)",
+     "{\"x\":500,\"y\":0,\"w\":3000,\"h\":3000}"
+    ],
+    [
+     "fillCrop(1080, 1920, 4, 3)",
+     "{\"x\":0,\"y\":555,\"w\":1080,\"h\":810}"
+    ],
+    [
+     "fillCrop(1600, 900, 16, 9)",
+     "{\"x\":0,\"y\":0,\"w\":1600,\"h\":900}"
+    ]
+   ]
+  },
+  {
+   "id": "mob-contrast-ratio",
+   "lang": "js",
+   "title": {
+    "en": "Text contrast ratio",
+    "es": "Relación de contraste del texto"
+   },
+   "prompt": {
+    "en": "Write `contrastRatio(a, b)` for colours like `\"#9ca3af\"`. For each channel `c = value / 255`, linearise: `c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4`. Luminance `L = 0.2126 R + 0.7152 G + 0.0722 B`. The ratio is `(Lmax + 0.05) / (Lmin + 0.05)`. Return it rounded to 2 decimals as a number.",
+    "es": "Escribe `contrastRatio(a, b)` para colores como `\"#9ca3af\"`. Para cada canal `c = valor / 255`, linealiza: `c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4`. La luminancia es `L = 0.2126 R + 0.7152 G + 0.0722 B`. La relación es `(Lmax + 0.05) / (Lmin + 0.05)`. Devuélvela redondeada a 2 decimales como número."
+   },
+   "starter": "function contrastRatio(a, b) {\n  return 1;\n}\n",
+   "solution": "function contrastRatio(a, b) {\n  const lum = (hex) => {\n    const [r, g, bl] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)\n      .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));\n    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;\n  };\n  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);\n  return Math.round((hi + 0.05) / (lo + 0.05) * 100) / 100;\n}\n",
+   "hint": {
+    "en": "Parse the hex pairs with `parseInt(hex.slice(i, i + 2), 16)`, compute both luminances, and put the larger one on top.",
+    "es": "Convierte los pares hexadecimales con `parseInt(hex.slice(i, i + 2), 16)`, calcula ambas luminancias y pon la mayor arriba."
+   },
+   "tests": [
+    [
+     "contrastRatio(\"#000000\", \"#ffffff\")",
+     "21"
+    ],
+    [
+     "contrastRatio(\"#ffffff\", \"#ffffff\")",
+     "1"
+    ],
+    [
+     "contrastRatio(\"#9ca3af\", \"#ffffff\")",
+     "2.54"
+    ],
+    [
+     "contrastRatio(\"#ffffff\", \"#4b5563\")",
+     "7.56"
+    ]
+   ]
+  },
+  {
+   "id": "mob-route-link",
+   "lang": "js",
+   "title": {
+    "en": "Route a verified link",
+    "es": "Dirigir un enlace verificado"
+   },
+   "prompt": {
+    "en": "Write `routeLink(url, signedIn)`. Only `https://trails.example` links are handled; any other URL returns `\"browser\"`. Paths: `/hike/<1-6 digits>` -> `[\"home\", \"hike:<id>\"]`; `/hike/<id>/photos` -> `[\"home\", \"hike:<id>\", \"photos:<id>\"]`; `/invite/<6 letters or digits>` needs sign-in: return `[\"login\", \"invite:<code>\"]` when `signedIn` is false, else `[\"home\", \"invite:<code>\"]`. Anything else on the domain returns `[\"home\"]`.",
+    "es": "Escribe `routeLink(url, signedIn)`. Solo se manejan los enlaces `https://trails.example`; cualquier otra URL devuelve `\"browser\"`. Rutas: `/hike/<1-6 dígitos>` -> `[\"home\", \"hike:<id>\"]`; `/hike/<id>/photos` -> `[\"home\", \"hike:<id>\", \"photos:<id>\"]`; `/invite/<6 letras o dígitos>` necesita sesión: devuelve `[\"login\", \"invite:<code>\"]` cuando `signedIn` es false, y si no `[\"home\", \"invite:<code>\"]`. Cualquier otra ruta del dominio devuelve `[\"home\"]`."
+   },
+   "starter": "function routeLink(url, signedIn) {\n  const id = url.split(\"/\").pop();\n  return [\"home\", \"hike:\" + id];\n}\n",
+   "solution": "function routeLink(url, signedIn) {\n  const prefix = \"https://trails.example\";\n  if (!url.startsWith(prefix + \"/\")) return \"browser\";\n  const path = url.slice(prefix.length);\n  let m;\n  if ((m = /^\\/hike\\/(\\d{1,6})$/.exec(path))) return [\"home\", \"hike:\" + m[1]];\n  if ((m = /^\\/hike\\/(\\d{1,6})\\/photos$/.exec(path))) return [\"home\", \"hike:\" + m[1], \"photos:\" + m[1]];\n  if ((m = /^\\/invite\\/([A-Za-z0-9]{6})$/.exec(path))) return [signedIn ? \"home\" : \"login\", \"invite:\" + m[1]];\n  return [\"home\"];\n}\n",
+   "hint": {
+    "en": "Check the prefix first, then match the rest of the path against anchored regular expressions such as `/^\\/hike\\/(\\d{1,6})$/`.",
+    "es": "Comprueba primero el prefijo y luego compara el resto de la ruta con expresiones regulares ancladas como `/^\\/hike\\/(\\d{1,6})$/`."
+   },
+   "tests": [
+    [
+     "routeLink(\"https://trails.example/hike/7\", false)",
+     "[\"home\",\"hike:7\"]"
+    ],
+    [
+     "routeLink(\"https://trails.example/hike/42/photos\", true)",
+     "[\"home\",\"hike:42\",\"photos:42\"]"
+    ],
+    [
+     "routeLink(\"https://trails.example/invite/AB12cd\", false)",
+     "[\"login\",\"invite:AB12cd\"]"
+    ],
+    [
+     "routeLink(\"https://trails.example/invite/AB12cd\", true)",
+     "[\"home\",\"invite:AB12cd\"]"
+    ],
+    [
+     "routeLink(\"https://trails.example/hike/1234567\", true)",
+     "[\"home\"]"
+    ],
+    [
+     "routeLink(\"https://trails.example.evil.com/hike/7\", true)",
+     "\"browser\""
+    ]
+   ]
+  },
+  {
+   "id": "mob-a11y-audit",
+   "lang": "js",
+   "title": {
+    "en": "Audit controls for accessibility",
+    "es": "Auditar la accesibilidad de los controles"
+   },
+   "prompt": {
+    "en": "Write `audit(controls)`. Each control is `{id, label, width, height}` (sizes in dp; `label` may be empty). Return a list of issue strings in control order: `\"<id>: no label\"` when the trimmed label is empty, then `\"<id>: target <width>x<height>\"` when either side is below 48.",
+    "es": "Escribe `audit(controls)`. Cada control es `{id, label, width, height}` (tamaños en dp; `label` puede estar vacío). Devuelve una lista de textos de problemas en el orden de los controles: `\"<id>: no label\"` cuando la etiqueta recortada esté vacía, y luego `\"<id>: target <width>x<height>\"` cuando alguno de los lados sea menor que 48."
+   },
+   "starter": "function audit(controls) {\n  return controls.filter((c) => !c.label).map((c) => c.id + \": no label\");\n}\n",
+   "solution": "function audit(controls) {\n  const issues = [];\n  for (const c of controls) {\n    if (!c.label || !c.label.trim()) issues.push(c.id + \": no label\");\n    if (c.width < 48 || c.height < 48) issues.push(c.id + \": target \" + c.width + \"x\" + c.height);\n  }\n  return issues;\n}\n",
+   "hint": {
+    "en": "One loop, two checks per control, in that order. A label of only spaces counts as empty.",
+    "es": "Un bucle con dos comprobaciones por control, en ese orden. Una etiqueta con solo espacios cuenta como vacía."
+   },
+   "tests": [
+    [
+     "audit([{id: \"play\", label: \"Play\", width: 48, height: 48}])",
+     "[]"
+    ],
+    [
+     "audit([{id: \"prev\", label: \"\", width: 32, height: 32}])",
+     "[\"prev: no label\",\"prev: target 32x32\"]"
+    ],
+    [
+     "audit([{id: \"like\", label: \"  \", width: 48, height: 48}, {id: \"more\", label: \"More\", width: 56, height: 40}])",
+     "[\"like: no label\",\"more: target 56x40\"]"
+    ],
+    [
+     "audit([])",
+     "[]"
     ]
    ]
   }

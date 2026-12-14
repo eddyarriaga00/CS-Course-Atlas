@@ -393,6 +393,10 @@
   "mob-ui-navigation",
   "mob-data",
   "mob-shipping",
+  "mob-architecture-state",
+  "mob-offline-sync",
+  "mob-performance-battery",
+  "mob-platform-features",
   "gd-loop",
   "gd-physics",
   "gd-systems",
@@ -761,6 +765,10 @@
   "mob-ui-navigation": "mobile-dev",
   "mob-data": "mobile-dev",
   "mob-shipping": "mobile-dev",
+  "mob-architecture-state": "mobile-dev",
+  "mob-offline-sync": "mobile-dev",
+  "mob-performance-battery": "mobile-dev",
+  "mob-platform-features": "mobile-dev",
   "gd-loop": "game-dev",
   "gd-physics": "game-dev",
   "gd-systems": "game-dev",
@@ -6508,6 +6516,74 @@
    "es": {
     "title": "Funciones del dispositivo y publicación",
     "description": "Llevar una app de una versión que funciona a los teléfonos de la gente: flujos de permisos en tiempo de ejecución y privacidad en iOS y Android, cómo viajan las notificaciones push por APNs y FCM y cómo se enrutan en el dispositivo, presupuestos de tiempo por cuadro, arranque, batería y tamaño de descarga, pruebas con tests unitarios, pruebas de UI guiadas por etiquetas de accesibilidad y una matriz de dispositivos, y publicación con versiones y números de compilación, canales de prueba y TestFlight, revisión de las tiendas, lanzamientos graduales controlados por los reportes de fallos y actualizaciones obligatorias."
+   }
+  },
+  {
+   "id": "mob-architecture-state",
+   "title": "App Architecture and State",
+   "description": "How real mobile apps are structured so they stay correct as they grow: UI, domain and data layers with a repository as the single source of truth, MVVM with observable state holders, MVI and unidirectional data flow with one-off effects, configuration changes, process death and saved state, and dependency injection with scopes and test fakes.",
+   "difficulty": "advanced",
+   "topics": [
+    "Layers and the Repository Pattern",
+    "MVVM and Observable State",
+    "MVI and Unidirectional Data Flow",
+    "Process Death and State Restoration",
+    "Dependency Injection on Mobile"
+   ],
+   "es": {
+    "title": "Arquitectura de apps y estado",
+    "description": "Cómo se estructuran las apps móviles reales para que sigan siendo correctas a medida que crecen: capas de UI, dominio y datos con un repositorio como única fuente de verdad, MVVM con contenedores de estado observables, MVI y flujo de datos unidireccional con efectos de una sola vez, cambios de configuración, muerte del proceso y estado guardado, e inyección de dependencias con alcances y dobles de prueba."
+   }
+  },
+  {
+   "id": "mob-offline-sync",
+   "title": "Offline-First Sync in Depth",
+   "description": "Going beyond a cache to an app that keeps working for days without a connection: local databases with versioned schemas and safe migrations, the outbox pattern with compaction, idempotent operations and temporary ids, conflict resolution with last-writer-wins and CRDTs (counters and add-wins sets), background work under OS scheduling constraints, and delta sync with cursors, tombstones and push tickles.",
+   "difficulty": "advanced",
+   "topics": [
+    "Local Databases, Schemas and Migrations",
+    "Sync Queues and the Outbox Pattern",
+    "Conflict Resolution and CRDTs",
+    "Background Work and Scheduling Constraints",
+    "Push-Triggered and Delta Sync"
+   ],
+   "es": {
+    "title": "Sincronización offline-first a fondo",
+    "description": "Ir más allá de una caché hacia una app que sigue funcionando días sin conexión: bases de datos locales con esquemas versionados y migraciones seguras, el patrón outbox con compactación, operaciones idempotentes e ids temporales, resolución de conflictos con último-escritor-gana y CRDT (contadores y conjuntos donde gana la inserción), trabajo en segundo plano bajo las restricciones de planificación del sistema, y sincronización delta con cursores, lápidas y avisos push."
+   }
+  },
+  {
+   "id": "mob-performance-battery",
+   "title": "Performance, Memory and Battery",
+   "description": "Making an app feel instant and last all day, measured with deterministic cost models: frame budgets at 60, 90 and 120 Hz and where jank comes from, list virtualization with view recycling, view types and keyed diffing, decoding images at display size with LRU memory caches, the cellular radio tail and batching, and cold-start traces with lazy initialisation and work moved off the main thread.",
+   "difficulty": "advanced",
+   "topics": [
+    "Frame Budgets and Jank",
+    "List Virtualization and Recycling",
+    "Images and Memory",
+    "Battery and Network Efficiency",
+    "Startup Time and Profiling"
+   ],
+   "es": {
+    "title": "Rendimiento, memoria y batería",
+    "description": "Lograr que una app se sienta instantánea y dure todo el día, medido con modelos de costo deterministas: presupuestos de cuadro a 60, 90 y 120 Hz y de dónde viene el jank, virtualización de listas con reciclaje de vistas, tipos de vista y diferencias por clave, decodificar imágenes al tamaño en que se muestran con cachés LRU en memoria, la cola de energía de la radio celular y el agrupamiento de peticiones, y trazas de arranque en frío con inicialización perezosa y trabajo fuera del hilo principal."
+   }
+  },
+  {
+   "id": "mob-platform-features",
+   "title": "Device Features, Accessibility and a Capstone",
+   "description": "Using what makes a phone a phone, responsibly, with simulated hardware: location fixes filtered by accuracy and measured with the haversine formula, accelerometer step counting, approximate versus precise access, camera framing, EXIF orientation and metadata stripping, mobile accessibility audits with screen-reader order and contrast, verified deep links with pending sign-in, a decision matrix for native and cross-platform approaches, and a capstone app built step by step.",
+   "difficulty": "advanced",
+   "topics": [
+    "Sensors, Location and Privacy",
+    "Camera and Media",
+    "Accessibility on Mobile",
+    "Deep Links and App Links",
+    "Choosing a Cross-Platform Approach"
+   ],
+   "es": {
+    "title": "Funciones del dispositivo, accesibilidad y proyecto final",
+    "description": "Usar lo que hace que un teléfono sea un teléfono, con responsabilidad y con hardware simulado: lecturas de ubicación filtradas por precisión y medidas con la fórmula del haversine, conteo de pasos con el acelerómetro, acceso aproximado frente a preciso, encuadre de cámara, orientación EXIF y eliminación de metadatos, auditorías de accesibilidad móvil con orden del lector de pantalla y contraste, enlaces profundos verificados con inicio de sesión pendiente, una matriz de decisión entre enfoques nativos y multiplataforma, y una app final construida paso a paso."
    }
   },
   {

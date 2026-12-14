@@ -13292,6 +13292,142 @@
     }
    }
   },
+  "mob-architecture-state": {
+   "topics": {
+    "Layers and the Repository Pattern": {
+     "id": "r5AseKQh2ZE",
+     "type": "video",
+     "title": "Architecture: The data layer - MAD Skills",
+     "channel": "Android Developers"
+    },
+    "MVVM and Observable State": {
+     "id": "-xTqfilaYow",
+     "type": "video",
+     "title": "MVVM in 100 Seconds",
+     "channel": "Philipp Lackner"
+    },
+    "MVI and Unidirectional Data Flow": {
+     "id": "b2z1jvD4VMQ",
+     "type": "video",
+     "title": "MVVM vs. MVI - Understand the Difference Once and for All",
+     "channel": "Philipp Lackner"
+    },
+    "Process Death and State Restoration": {
+     "id": "xGcZI4oDCtc",
+     "type": "video",
+     "title": "Learn Android Process Death in 6min",
+     "channel": "Philipp Lackner"
+    },
+    "Dependency Injection on Mobile": {
+     "id": "1Zt6aIqZnqU",
+     "type": "video",
+     "title": "Hilt and dependency injection - MAD Skills",
+     "channel": "Android Developers"
+    }
+   }
+  },
+  "mob-offline-sync": {
+   "topics": {
+    "Local Databases, Schemas and Migrations": {
+     "id": "RgCs2LPx3l4",
+     "type": "video",
+     "title": "Practical room migrations",
+     "channel": "Android Developers"
+    },
+    "Sync Queues and the Outbox Pattern": {
+     "id": "5YLpjPmsPCA",
+     "type": "video",
+     "title": "What is the Transactional Outbox Pattern? | Designing Event-Driven Microservices",
+     "channel": "Confluent, an IBM Company"
+    },
+    "Conflict Resolution and CRDTs": {
+     "id": "DEcwa68f-jY",
+     "type": "video",
+     "title": "dotJS 2019 - James Long - CRDTs for Mortals",
+     "channel": "dotconferences"
+    },
+    "Background Work and Scheduling Constraints": {
+     "id": "A2JetouoNSc",
+     "type": "video",
+     "title": "WorkManager - Android Basics 2023",
+     "channel": "Philipp Lackner"
+    },
+    "Push-Triggered and Delta Sync": {
+     "id": "FY9_5H39sYQ",
+     "type": "video",
+     "title": "Best practices when sending FCM messages at scale",
+     "channel": "Firebase"
+    }
+   }
+  },
+  "mob-performance-battery": {
+   "topics": {
+    "Frame Budgets and Jank": {
+     "id": "zdQRIYOST64",
+     "type": "video",
+     "title": "Drawn out: How Android renders (Google I/O '18)",
+     "channel": "Android Developers"
+    },
+    "List Virtualization and Recycling": {
+     "id": "cppys4VYyvA",
+     "type": "video",
+     "title": "DiffUtil - Improve RecyclerView's Performance | Android Studio Tutorial",
+     "channel": "Stevdza-San"
+    },
+    "Images and Memory": {
+     "id": "KD_55WdEYj0",
+     "type": "video",
+     "title": "Actionable strategies for reducing your app's Bitmap memory footprint",
+     "channel": "Android Developers"
+    },
+    "Battery and Network Efficiency": {
+     "id": "cSIB2pDvH3E",
+     "type": "video",
+     "title": "DevBytes: Efficient Data Transfers - Understanding the Cell Radio",
+     "channel": "Android Developers"
+    },
+    "Startup Time and Profiling": {
+     "id": "0adLO2VRJtc",
+     "type": "video",
+     "title": "Measuring Jank and Startup with Macrobenchmark | Session",
+     "channel": "Android Developers"
+    }
+   }
+  },
+  "mob-platform-features": {
+   "topics": {
+    "Sensors, Location and Privacy": {
+     "id": "IU-EAtITRRM",
+     "type": "video",
+     "title": "How to Use Device Sensors the Right Way in Android - Android Studio Tutorial",
+     "channel": "Philipp Lackner"
+    },
+    "Camera and Media": {
+     "id": "I4rDx90Nlus",
+     "type": "video",
+     "title": "CameraX concepts",
+     "channel": "Android Developers"
+    },
+    "Accessibility on Mobile": {
+     "id": "rtyjbUxUmG8",
+     "type": "video",
+     "title": "Introduction to Accessibility on Android",
+     "channel": "Android Developers"
+    },
+    "Deep Links and App Links": {
+     "id": "1qFIg-lz4Ys",
+     "type": "video",
+     "title": "Part 1: Introduction to deep links",
+     "channel": "Android Developers"
+    },
+    "Choosing a Cross-Platform Approach": {
+     "id": "X8ipUgXH6jw",
+     "type": "video",
+     "title": "React Native vs Flutter - I built the same chat app with both",
+     "channel": "Fireship"
+    }
+   }
+  },
   "gd-loop": {
    "topics": {
     "State, Update and Draw": {
