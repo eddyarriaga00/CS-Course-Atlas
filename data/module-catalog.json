@@ -329,6 +329,10 @@
   "ood-principles",
   "ood-patterns",
   "ood-case-studies",
+  "ood-creational-structural",
+  "ood-behavioral-patterns",
+  "ood-domain-modelling",
+  "ood-testable-design",
   "pl-paradigms",
   "pl-functional",
   "pl-types",
@@ -673,6 +677,10 @@
   "ood-principles": "oop-design",
   "ood-patterns": "oop-design",
   "ood-case-studies": "oop-design",
+  "ood-creational-structural": "oop-design",
+  "ood-behavioral-patterns": "oop-design",
+  "ood-domain-modelling": "oop-design",
+  "ood-testable-design": "oop-design",
   "pl-paradigms": "programming-languages",
   "pl-functional": "programming-languages",
   "pl-types": "programming-languages",
@@ -5356,6 +5364,74 @@
    "es": {
     "title": "Diseñar sistemas reales",
     "description": "Junta el modelado, los principios y los patrones en problemas clásicos de entrevistas de diseño orientado a objetos: un estacionamiento con políticas intercambiables para buscar lugar y cobrar, una biblioteca cuyo modelo registra eventos de dominio para multas y listas de espera, diseñar para el cambio con puntos de extensión y enums cerrados, refactorizar paso a paso un método heredado protegido por pruebas de caracterización, y diseñar una API en Java con inmutabilidad, Optional frente a excepciones e interfaces fluidas."
+   }
+  },
+  {
+   "id": "ood-creational-structural",
+   "title": "Creational and Structural Patterns in Depth",
+   "description": "Go past the one-line definitions: Factory Method versus Abstract Factory and registries chosen from configuration, builders that validate and stay immutable, prototypes and the shallow-copy trap, why the Singleton is usually a global variable in disguise and how injection replaces it, and the wrappers that look alike but mean different things (Adapter, Facade, Proxy, Decorator, Composite), each with its trade-offs in runnable Java.",
+   "difficulty": "advanced",
+   "topics": [
+    "Factory Method and Abstract Factory",
+    "Builder and Prototype",
+    "Singleton and Its Problems",
+    "Adapter, Facade and Proxy",
+    "Decorator and Composite in Depth"
+   ],
+   "es": {
+    "title": "Patrones creacionales y estructurales a fondo",
+    "description": "Ve más allá de las definiciones de una línea: Factory Method frente a Abstract Factory y registros elegidos desde la configuración, builders que validan y se mantienen inmutables, prototipos y la trampa de la copia superficial, por qué el Singleton suele ser una variable global disfrazada y cómo la inyección lo reemplaza, y los envoltorios que se parecen pero significan cosas distintas (Adapter, Facade, Proxy, Decorator, Composite), cada uno con sus ventajas y costos en Java ejecutable."
+   }
+  },
+  {
+   "id": "ood-behavioral-patterns",
+   "title": "Behavioral Patterns in Depth",
+   "description": "How objects share work and react to each other: Strategy versus Template Method and when composition wins, Observer done properly (push or pull, unsubscribing during a notification, failing listeners, lapsed listeners), Command with undo, redo, macros and mementos, Visitor and double dispatch for operations over a closed tree, and Iterator and Chain of Responsibility, finished with a help-desk system that also uses the State pattern.",
+   "difficulty": "advanced",
+   "topics": [
+    "Strategy and Template Method",
+    "Observer and Event Notification",
+    "Command, Undo and Memento",
+    "Visitor and Double Dispatch",
+    "Iterator and Chain of Responsibility"
+   ],
+   "es": {
+    "title": "Patrones de comportamiento a fondo",
+    "description": "Cómo los objetos se reparten el trabajo y reaccionan entre sí: Strategy frente a Template Method y cuándo gana la composición, Observer bien hecho (push o pull, desuscribirse durante una notificación, oyentes que fallan, oyentes olvidados), Command con deshacer, rehacer, macros y mementos, Visitor y doble despacho para operaciones sobre un árbol cerrado, e Iterator y Chain of Responsibility, para terminar con un sistema de mesa de ayuda que también usa el patrón State."
+   }
+  },
+  {
+   "id": "ood-domain-modelling",
+   "title": "Domain Modelling and DDD Basics",
+   "description": "Model the business, not the database: value objects with currencies, normalisation and safe arithmetic, entities with stable identity, aggregates whose roots enforce invariants through intention-revealing methods (tell, don't ask) instead of setters, immutability and defensive copies, bounded contexts with an anti-corruption layer, and sequence and state diagrams written as text and checked by code.",
+   "difficulty": "advanced",
+   "topics": [
+    "Entities and Value Objects in Depth",
+    "Aggregates and Invariants",
+    "Immutability and Defensive Copies",
+    "Bounded Contexts and Ubiquitous Language",
+    "Sequence and State Diagrams as Text"
+   ],
+   "es": {
+    "title": "Modelado del dominio y fundamentos de DDD",
+    "description": "Modela el negocio, no la base de datos: objetos valor con monedas, normalización y aritmética segura, entidades con identidad estable, agregados cuya raíz hace cumplir las invariantes mediante métodos que expresan intención (tell, don't ask) en lugar de setters, inmutabilidad y copias defensivas, contextos delimitados con una capa anticorrupción, y diagramas de secuencia y de estados escritos como texto y comprobados con código."
+   }
+  },
+  {
+   "id": "ood-testable-design",
+   "title": "Testable Design and a Capstone",
+   "description": "Design so that tests are easy and change is cheap: constructor injection and a composition root (and what a DI container does underneath), seams for getting legacy code under test, stubs, fakes, spies, mocks and dummies written by hand, measuring god classes and spotting feature envy and anemic models, and a meeting-room booking capstone built step by step from requirements to tested service.",
+   "difficulty": "advanced",
+   "topics": [
+    "Dependency Injection and Composition Roots",
+    "Interfaces and Seams",
+    "Test Doubles: Stubs, Fakes, Spies and Mocks",
+    "God Objects and Other Design Anti-patterns",
+    "Capstone: A Meeting Room Booking System"
+   ],
+   "es": {
+    "title": "Diseño que se puede probar y un proyecto final",
+    "description": "Diseña para que las pruebas sean fáciles y los cambios baratos: inyección por constructor y una raíz de composición (y lo que hace por dentro un contenedor de inyección de dependencias), costuras para poner bajo prueba código heredado, stubs, fakes, espías, mocks y dummies escritos a mano, medir clases dios y detectar la envidia de características y los modelos anémicos, y un proyecto final de reservas de salas de reunión construido paso a paso, desde los requisitos hasta un servicio probado."
    }
   },
   {

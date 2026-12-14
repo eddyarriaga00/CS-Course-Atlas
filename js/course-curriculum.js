@@ -1666,6 +1666,28 @@ window.COURSE_CURRICULUM = {
           "ood-patterns",
           "ood-case-studies"
         ]
+      },
+      {
+        "id": "ood-patterns-depth",
+        "title": {
+          "en": "Patterns in Depth",
+          "es": "Patrones a fondo"
+        },
+        "modules": [
+          "ood-creational-structural",
+          "ood-behavioral-patterns"
+        ]
+      },
+      {
+        "id": "ood-domain-testing",
+        "title": {
+          "en": "Domain Design and Testability",
+          "es": "Diseño del dominio y facilidad de prueba"
+        },
+        "modules": [
+          "ood-domain-modelling",
+          "ood-testable-design"
+        ]
       }
     ],
     "programming-languages": [
@@ -92492,12 +92514,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: take the requirement \"A gym has members who book classes; each class has a trainer, a room and at most 20 places; members on a waitlist get a place when someone cancels\" and write the noun and verb lists, then three CRC cards.",
           "Draw the gym model as a text UML diagram with multiplicities, and label each relationship as association, aggregation or composition with one sentence of justification.",
           "Implement `Money` and `TimeSlot` as records with validation in the compact constructor, and `Member` as an entity with id-based equality; test both in a `HashSet`.",
+          "Model a hotel stay with a `DateRange` value object (validated, half-open, with `nights()` and `overlaps()`) and a `Reservation` entity identified by a reservation number. Write three checks showing that two reservations with identical dates are still different reservations.",
           "Stretch: write a `Booking` class that owns its waitlist (composition), never exposes it, and enforces the 20-place rule; then list every class it depends on and remove one dependency."
         ],
         "es": [
           "Calentamiento: toma el requisito \"Un gimnasio tiene socios que reservan clases; cada clase tiene un entrenador, un salón y a lo más 20 lugares; los socios en lista de espera obtienen lugar cuando alguien cancela\" y escribe las listas de sustantivos y verbos, y luego tres tarjetas CRC.",
           "Dibuja el modelo del gimnasio como un diagrama UML en texto con multiplicidades, y etiqueta cada relación como asociación, agregación o composición con una oración que lo justifique.",
           "Implementa `Money` y `TimeSlot` como records con validación en el constructor compacto, y `Member` como una entidad con igualdad por id; prueba ambos en un `HashSet`.",
+          "Modela una estadía de hotel con un objeto valor `DateRange` (validado, semiabierto, con `nights()` y `overlaps()`) y una entidad `Reservation` identificada por un número de reserva. Escribe tres comprobaciones que muestren que dos reservas con fechas idénticas siguen siendo reservas distintas.",
           "Reto: escribe una clase `Booking` que sea dueña de su lista de espera (composición), nunca la exponga y haga cumplir la regla de 20 lugares; luego lista cada clase de la que depende y elimina una dependencia."
         ]
       },
@@ -92505,12 +92529,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "In a hotel system, is `Room` to `Hotel` aggregation or composition? What question decides it?",
           "Why does the method that decides whether an order can be cancelled belong in `Order` rather than in an `OrderService`?",
-          "Why must a class that overrides `equals` also override `hashCode`, and why are mutable fields a bad choice for both?"
+          "Why must a class that overrides `equals` also override `hashCode`, and why are mutable fields a bad choice for both?",
+          "An object is added to a HashSet and then a field used by its hashCode is changed. Why can the set no longer find it, and how do value objects and entities each avoid this?"
         ],
         "es": [
           "En un sistema de hotel, ¿`Room` respecto de `Hotel` es agregación o composición? ¿Qué pregunta lo decide?",
           "¿Por qué el método que decide si un pedido se puede cancelar va en `Order` y no en un `OrderService`?",
-          "¿Por qué una clase que sobrescribe `equals` también debe sobrescribir `hashCode`, y por qué los campos mutables son una mala elección para ambos?"
+          "¿Por qué una clase que sobrescribe `equals` también debe sobrescribir `hashCode`, y por qué los campos mutables son una mala elección para ambos?",
+          "Se agrega un objeto a un HashSet y luego se cambia un campo que usa su hashCode. ¿Por qué el conjunto ya no puede encontrarlo, y cómo lo evitan los objetos valor y las entidades?"
         ]
       },
       "definitions": [
@@ -92604,18 +92630,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "A `DueDate` class with its own CRC card",
-              "An attribute of `Loan`",
               "A method of `Library`",
+              "An attribute of `Loan`",
               "A subclass of `Copy`"
             ],
             "es": [
               "Una clase `DueDate` con su propia tarjeta CRC",
-              "Un atributo de `Loan`",
               "Un método de `Library`",
+              "Un atributo de `Loan`",
               "Una subclase de `Copy`"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "The due date is data that belongs to a specific loan and has no behaviour of its own, so it is an attribute of `Loan`, not a class.",
             "es": "La fecha de devolución es un dato que pertenece a un préstamo concreto y no tiene comportamiento propio, así que es un atributo de `Loan`, no una clase."
@@ -92628,19 +92654,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "Association",
-              "Aggregation",
               "Composition",
+              "Aggregation",
+              "Association",
               "Realization"
             ],
             "es": [
-              "Asociación",
-              "Agregación",
               "Composición",
+              "Agregación",
+              "Asociación",
               "Realización"
             ]
           },
-          "correct": 2,
+          "correct": 0,
           "explanation": {
             "en": "The whole creates and exclusively owns the parts, and they cannot outlive it: that is composition (filled diamond).",
             "es": "El todo crea las partes y es su dueño exclusivo, y ellas no pueden sobrevivirle: eso es composición (rombo relleno)."
@@ -92654,18 +92680,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "The class has more than ten methods",
-              "The class's methods each use different fields and serve unrelated purposes",
+              "The class has a private helper method",
               "The class implements two interfaces",
-              "The class has a private helper method"
+              "The class's methods each use different fields and serve unrelated purposes"
             ],
             "es": [
               "La clase tiene más de diez métodos",
-              "Cada método de la clase usa campos distintos y sirve a propósitos sin relación",
+              "La clase tiene un método auxiliar privado",
               "La clase implementa dos interfaces",
-              "La clase tiene un método auxiliar privado"
+              "Cada método de la clase usa campos distintos y sirve a propósitos sin relación"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "Cohesion is about how related the members are. Size alone is not the measure; unrelated methods that share no data are.",
             "es": "La cohesión trata de qué tan relacionados están los miembros. El tamaño por sí solo no es la medida; los métodos sin relación que no comparten datos sí lo son."
@@ -92703,19 +92729,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "It returns `true`, because `equals` says they are equal",
               "It almost always returns `false`, because the hash codes differ",
+              "It returns `true`, because `equals` says they are equal",
               "It throws an exception",
               "It does not compile"
             ],
             "es": [
-              "Devuelve `true`, porque `equals` dice que son iguales",
               "Casi siempre devuelve `false`, porque los hash codes difieren",
+              "Devuelve `true`, porque `equals` dice que son iguales",
               "Lanza una excepción",
               "No compila"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "The default `hashCode` is identity-based, so the second object goes to a different bucket and `equals` is never even called.",
             "es": "El `hashCode` por defecto se basa en la identidad, así que el segundo objeto va a otra cubeta y `equals` ni siquiera se llama."
@@ -92730,20 +92756,70 @@ window.COURSE_CURRICULUM = {
             "en": [
               "`Customer`, whose name and address change over time",
               "`ShoppingCart`, which items are added to",
-              "`Money(long cents, String currency)`",
-              "`OrderService`, which talks to a database"
+              "`OrderService`, which talks to a database",
+              "`Money(long cents, String currency)`"
             ],
             "es": [
               "`Customer`, cuyo nombre y dirección cambian con el tiempo",
               "`ShoppingCart`, al que se le agregan artículos",
-              "`Money(long cents, String currency)`",
-              "`OrderService`, que habla con una base de datos"
+              "`OrderService`, que habla con una base de datos",
+              "`Money(long cents, String currency)`"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Money is a value object: immutable and equal by value. Customers and carts are entities with changing state; services are not data at all.",
+            "es": "Money es un objeto valor: inmutable e igual por valor. Los clientes y los carritos son entidades con estado que cambia; los servicios ni siquiera son datos."
+          }
+        },
+        {
+          "question": {
+            "en": "A `Rectangle` record has `width` and `height`. Where should `area()` live?",
+            "es": "Un record `Rectangle` tiene `width` y `height`. ¿Dónde debería vivir `area()`?"
+          },
+          "options": {
+            "en": [
+              "In a separate GeometryUtils class",
+              "In every class that needs an area",
+              "In Rectangle, next to the data it uses",
+              "In the main method"
+            ],
+            "es": [
+              "En una clase aparte GeometryUtils",
+              "En cada clase que necesite un área",
+              "En Rectangle, junto a los datos que usa",
+              "En el método main"
             ]
           },
           "correct": 2,
           "explanation": {
-            "en": "Money is a value object: immutable and equal by value. Customers and carts are entities with changing state; services are not data at all.",
-            "es": "Money es un objeto valor: inmutable e igual por valor. Los clientes y los carritos son entidades con estado que cambia; los servicios ni siquiera son datos."
+            "en": "Behaviour belongs with the data it needs (the Information Expert idea); a utility class would make Rectangle anemic.",
+            "es": "El comportamiento va junto a los datos que necesita (la idea del Experto en Información); una clase utilitaria volvería anémico a Rectangle."
+          }
+        },
+        {
+          "question": {
+            "en": "In a UML class diagram, what does the multiplicity `0..*` next to `Loan` on a `Member` association mean?",
+            "es": "En un diagrama de clases UML, ¿qué significa la multiplicidad `0..*` junto a `Loan` en una asociación con `Member`?"
+          },
+          "options": {
+            "en": [
+              "A member has between zero and many loans",
+              "A member must have at least one loan",
+              "A loan belongs to zero or many members",
+              "Loans are optional fields of Member"
+            ],
+            "es": [
+              "Un socio tiene entre cero y muchos préstamos",
+              "Un socio debe tener al menos un préstamo",
+              "Un préstamo pertenece a cero o muchos socios",
+              "Los préstamos son campos opcionales de Member"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The multiplicity written at the Loan end says how many loans one member can be linked to: none or any number.",
+            "es": "La multiplicidad escrita en el extremo de Loan indica con cuántos préstamos puede estar vinculado un socio: ninguno o cualquier cantidad."
           }
         }
       ]
@@ -92820,12 +92896,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write `InstrumentedList extends ArrayList<String>` that counts additions, find out whether `ArrayList.addAll` calls `add`, and then rewrite it as a forwarding wrapper.",
           "Design `Bird` and `Penguin` so that code that calls `fly()` never receives a penguin. Try it with interfaces (`Flyer`, `Swimmer`) instead of one base class with `fly()`.",
           "Take a class of yours that calls `new` for a database, an HTTP client or `LocalDate.now()` and refactor it to constructor injection; write a test that injects a fake.",
+          "Replace a class of yours that `extends` a collection (or write `Inventory extends HashMap<String, Integer>` first) with a class that wraps one. List the public methods before and after, and explain which invariants the wrapper can now guarantee.",
           "Stretch: find a train wreck (`a.getB().getC().doX()`) in code you wrote and replace it with a tell-style method; count how many classes the caller depends on before and after."
         ],
         "es": [
           "Calentamiento: escribe `InstrumentedList extends ArrayList<String>` que cuente las inserciones, averigua si `ArrayList.addAll` llama a `add` y luego reescríbela como un envoltorio que delega.",
           "Diseña `Bird` y `Penguin` de forma que el código que llama a `fly()` nunca reciba un pingüino. Inténtalo con interfaces (`Flyer`, `Swimmer`) en lugar de una clase base con `fly()`.",
           "Toma una clase tuya que llame a `new` para una base de datos, un cliente HTTP o `LocalDate.now()` y refactorízala a inyección por constructor; escribe una prueba que inyecte un falso.",
+          "Reemplaza una clase tuya que `extends` una colección (o escribe primero `Inventory extends HashMap<String, Integer>`) por una clase que la envuelva. Lista los métodos públicos antes y después, y explica qué invariantes puede garantizar ahora el envoltorio.",
           "Reto: encuentra un choque de trenes (`a.getB().getC().doX()`) en código que hayas escrito y reemplázalo por un método estilo \"di\"; cuenta de cuántas clases depende el cliente antes y después."
         ]
       },
@@ -92833,12 +92911,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "Why did `CountingSet` report 6 additions for 3 elements, and why can the wrapper version never have that bug?",
           "A `ReadOnlyList` subclass of `ArrayList` throws on `add`. Which LSP rule does it break, and what would be a better design?",
-          "What is the difference between dependency inversion and dependency injection?"
+          "What is the difference between dependency inversion and dependency injection?",
+          "Why does the open/closed principle not mean \"never edit a class\", and where should a design be open to extension?"
         ],
         "es": [
           "¿Por qué `CountingSet` reportó 6 inserciones para 3 elementos, y por qué la versión envoltorio nunca puede tener ese error?",
           "Una subclase `ReadOnlyList` de `ArrayList` lanza una excepción en `add`. ¿Qué regla del LSP rompe, y cuál sería un mejor diseño?",
-          "¿Cuál es la diferencia entre la inversión de dependencias y la inyección de dependencias?"
+          "¿Cuál es la diferencia entre la inversión de dependencias y la inyección de dependencias?",
+          "¿Por qué el principio abierto/cerrado no significa \"nunca editar una clase\", y dónde debería un diseño estar abierto a la extensión?"
         ]
       },
       "definitions": [
@@ -92956,19 +93036,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "One that rejects quantities above 100",
               "One that accepts any quantity, including negative ones it treats as zero",
+              "One that rejects quantities above 100",
               "One that throws `UnsupportedOperationException`",
               "One that returns `null` where the base promised a value"
             ],
             "es": [
-              "Una que rechaza cantidades mayores a 100",
               "Una que acepta cualquier cantidad, incluidas las negativas que trata como cero",
+              "Una que rechaza cantidades mayores a 100",
               "Una que lanza `UnsupportedOperationException`",
               "Una que devuelve `null` donde la base prometía un valor"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "Weakening the precondition (accepting more) is allowed. Rejecting valid inputs, throwing, or breaking a promised result all violate the contract.",
             "es": "Relajar la precondición (aceptar más) está permitido. Rechazar entradas válidas, lanzar excepciones o romper un resultado prometido violan el contrato."
@@ -92982,18 +93062,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "It has a default method",
-              "Implementers leave several methods empty or throwing because they do not apply",
+              "It has a single abstract method",
               "It is generic",
-              "It has a single abstract method"
+              "Implementers leave several methods empty or throwing because they do not apply"
             ],
             "es": [
               "Tiene un método default",
-              "Quienes la implementan dejan varios métodos vacíos o lanzando excepciones porque no aplican",
+              "Tiene un solo método abstracto",
               "Es genérica",
-              "Tiene un solo método abstracto"
+              "Quienes la implementan dejan varios métodos vacíos o lanzando excepciones porque no aplican"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "Forced stubs mean different clients need different subsets; split the interface into roles.",
             "es": "Los métodos vacíos forzados significan que clientes distintos necesitan subconjuntos distintos; divide la interfaz en roles."
@@ -93007,18 +93087,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "It makes the code run faster",
-              "Dependencies are explicit and replaceable, so the class can be tested and reused with other implementations",
               "It removes the need for interfaces",
+              "Dependencies are explicit and replaceable, so the class can be tested and reused with other implementations",
               "It lets you skip null checks"
             ],
             "es": [
               "Hace que el código corra más rápido",
-              "Las dependencias son explícitas y reemplazables, así que la clase se puede probar y reutilizar con otras implementaciones",
               "Elimina la necesidad de interfaces",
+              "Las dependencias son explícitas y reemplazables, así que la clase se puede probar y reutilizar con otras implementaciones",
               "Permite omitir las verificaciones de null"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "Whoever builds the object chooses the collaborators: real ones in production, fakes in tests.",
             "es": "Quien construye el objeto elige los colaboradores: los reales en producción y falsos en las pruebas."
@@ -93057,21 +93137,71 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "`order.total()`",
-              "`order.getCustomer().getWallet().withdraw(total)`",
               "`names.stream().filter(n -> n.startsWith(\"A\")).count()`",
+              "`order.getCustomer().getWallet().withdraw(total)`",
               "`this.repository.save(order)`"
             ],
             "es": [
               "`order.total()`",
-              "`order.getCustomer().getWallet().withdraw(total)`",
               "`names.stream().filter(n -> n.startsWith(\"A\")).count()`",
+              "`order.getCustomer().getWallet().withdraw(total)`",
               "`this.repository.save(order)`"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "It reaches through the customer into the wallet, a stranger. Stream chains return the same kind of object and are fine; calls on fields and parameters are allowed.",
+            "es": "Atraviesa al cliente para llegar a la billetera, un extraño. Las cadenas de streams devuelven el mismo tipo de objeto y están bien; las llamadas sobre campos y parámetros están permitidas."
+          }
+        },
+        {
+          "question": {
+            "en": "A class implements two interfaces that both provide a default `name()` method, and neither extends the other. What happens?",
+            "es": "Una clase implementa dos interfaces que proveen un método por defecto `name()`, y ninguna extiende a la otra. ¿Qué pasa?"
+          },
+          "options": {
+            "en": [
+              "The first interface listed wins",
+              "The class must override name() to resolve the conflict",
+              "Both methods run in order",
+              "The JVM picks one at random"
+            ],
+            "es": [
+              "Gana la primera interfaz de la lista",
+              "La clase debe sobrescribir name() para resolver el conflicto",
+              "Los dos métodos se ejecutan en orden",
+              "La JVM elige uno al azar"
             ]
           },
           "correct": 1,
           "explanation": {
-            "en": "It reaches through the customer into the wallet, a stranger. Stream chains return the same kind of object and are fine; calls on fields and parameters are allowed.",
-            "es": "Atraviesa al cliente para llegar a la billetera, un extraño. Las cadenas de streams devuelven el mismo tipo de objeto y están bien; las llamadas sobre campos y parámetros están permitidas."
+            "en": "It does not compile until the class overrides the method; it can call a specific one with `A.super.name()`.",
+            "es": "No compila hasta que la clase sobrescribe el método; puede llamar a uno en particular con `A.super.name()`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which change best follows the open/closed principle when a fourth shipping method is added?",
+            "es": "¿Qué cambio sigue mejor el principio abierto/cerrado cuando se agrega un cuarto método de envío?"
+          },
+          "options": {
+            "en": [
+              "Add another case to the switch in every class that handles shipping",
+              "Copy the ShippingService class and edit the copy",
+              "Add a new ShippingMethod implementation and register it",
+              "Add a boolean parameter to each method"
+            ],
+            "es": [
+              "Agregar otro case al switch en cada clase que maneja envíos",
+              "Copiar la clase ShippingService y editar la copia",
+              "Agregar una nueva implementación de ShippingMethod y registrarla",
+              "Agregar un parámetro booleano a cada método"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The new behaviour arrives as new code behind an existing interface; the code that uses the interface does not change.",
+            "es": "El comportamiento nuevo llega como código nuevo detrás de una interfaz existente; el código que usa la interfaz no cambia."
           }
         }
       ]
@@ -93148,12 +93278,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: write a `Pizza.Builder` whose entry point takes the required size and whose `build()` rejects more than five toppings; make `Pizza` immutable.",
           "Wrap a `java.util.Random`-based \"weather API\" (seeded with `new Random(42)`) in an adapter that returns your own `Forecast` record, then add a caching decorator and count the calls that reach the inner source.",
           "Extend the mini editor with a `Replace` command and a macro \"uppercase the whole text\", and make sure undo restores the exact previous text.",
+          "Rewrite the pricing `if/else` chain of a small shop (regular, student, bundle) as a registry of strategies in a `Map<String, Pricing>`, then add a \"black friday\" plan at run time without touching the lookup code.",
           "Stretch: take a class in your own code with a `switch` on a status field in three or more methods and decide, in writing, whether it should become a State pattern; then implement your decision."
         ],
         "es": [
           "Calentamiento: escribe un `Pizza.Builder` cuyo punto de entrada reciba el tamaño obligatorio y cuyo `build()` rechace más de cinco ingredientes; haz que `Pizza` sea inmutable.",
           "Envuelve una \"API del clima\" basada en `java.util.Random` (con semilla `new Random(42)`) en un adaptador que devuelva tu propio record `Forecast`, luego agrega un decorador de caché y cuenta las llamadas que llegan a la fuente interna.",
           "Extiende el mini editor con un comando `Replace` y una macro \"pasar todo el texto a mayúsculas\", y asegúrate de que deshacer restaure exactamente el texto anterior.",
+          "Reescribe la cadena de `if/else` de precios de una tienda pequeña (regular, estudiante, paquete) como un registro de estrategias en un `Map<String, Pricing>`, y luego agrega un plan \"black friday\" en tiempo de ejecución sin tocar el código de búsqueda.",
           "Reto: toma una clase de tu propio código con un `switch` sobre un campo de estado en tres o más métodos y decide, por escrito, si debería volverse un patrón State; luego implementa tu decisión."
         ]
       },
@@ -93161,12 +93293,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "A teammate proposes a builder for a `Point(int x, int y)` class. What would you suggest instead, and why?",
           "Adapter and decorator both wrap another object. How do you tell which one a class is?",
-          "Why does the observer subject in the example iterate over `List.copyOf(observers)` instead of `observers`?"
+          "Why does the observer subject in the example iterate over `List.copyOf(observers)` instead of `observers`?",
+          "Why is a pattern name in a code review useful, and when is applying a pattern a mistake?"
         ],
         "es": [
           "Un compañero propone un builder para una clase `Point(int x, int y)`. ¿Qué sugerirías en su lugar, y por qué?",
           "Adapter y decorator envuelven otro objeto. ¿Cómo distingues cuál es una clase?",
-          "¿Por qué el sujeto observado del ejemplo recorre `List.copyOf(observers)` en lugar de `observers`?"
+          "¿Por qué el sujeto observado del ejemplo recorre `List.copyOf(observers)` en lugar de `observers`?",
+          "¿Por qué es útil el nombre de un patrón en una revisión de código, y cuándo es un error aplicar un patrón?"
         ]
       },
       "definitions": [
@@ -93242,6 +93376,13 @@ window.COURSE_CURRICULUM = {
             "es": "Documentación de Java: expresiones switch (en inglés)"
           },
           "url": "https://docs.oracle.com/en/java/javase/17/language/switch-expressions.html"
+        },
+        {
+          "label": {
+            "en": "Refactoring.Guru: the Command pattern",
+            "es": "Refactoring.Guru: el patrón Command"
+          },
+          "url": "https://refactoring.guru/design-patterns/command"
         }
       ],
       "quiz": [
@@ -93253,18 +93394,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "When the object has a dozen optional fields",
-              "When there are few parameters but you want a descriptive name or a cached instance",
               "When the object must be mutable",
+              "When there are few parameters but you want a descriptive name or a cached instance",
               "Never; builders are always preferable"
             ],
             "es": [
               "Cuando el objeto tiene una docena de campos opcionales",
-              "Cuando hay pocos parámetros pero quieres un nombre descriptivo o una instancia en caché",
               "Cuando el objeto debe ser mutable",
+              "Cuando hay pocos parámetros pero quieres un nombre descriptivo o una instancia en caché",
               "Nunca; los builders siempre son preferibles"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "Static factories shine for few parameters: `Temperature.ofCelsius(21)` reads well and can reuse instances. Builders pay off with many optional parts.",
             "es": "Las fábricas estáticas brillan con pocos parámetros: `Temperature.ofCelsius(21)` se lee bien y puede reutilizar instancias. Los builders valen la pena con muchas partes opcionales."
@@ -93303,18 +93444,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "A, B, C",
-              "C, B, A",
               "Any order",
+              "C, B, A",
               "Only C"
             ],
             "es": [
               "A, B, C",
-              "C, B, A",
               "En cualquier orden",
+              "C, B, A",
               "Solo C"
             ]
           },
-          "correct": 1,
+          "correct": 2,
           "explanation": {
             "en": "Each step may depend on the state left by the previous one, so they are undone in reverse order, like popping a stack.",
             "es": "Cada paso puede depender del estado que dejó el anterior, así que se deshacen en orden inverso, como sacar elementos de una pila."
@@ -93327,19 +93468,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "It wraps another object",
               "It implements the same interface as the object it wraps",
+              "It wraps another object",
               "It can only wrap final classes",
               "It must be a singleton"
             ],
             "es": [
-              "Envuelve otro objeto",
               "Implementa la misma interfaz que el objeto que envuelve",
+              "Envuelve otro objeto",
               "Solo puede envolver clases final",
               "Debe ser un singleton"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "Both wrap; a decorator keeps the interface (so it can be stacked), an adapter changes it.",
             "es": "Ambos envuelven; un decorador mantiene la interfaz (por eso se puede apilar) y un adaptador la cambia."
@@ -93353,18 +93494,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "Two states and one method",
-              "Seven states, switches on the state repeated in six methods, and states that need their own data",
+              "You want the code to run faster",
               "The enum has a `toString`",
-              "You want the code to run faster"
+              "Seven states, switches on the state repeated in six methods, and states that need their own data"
             ],
             "es": [
               "Dos estados y un método",
-              "Siete estados, switch sobre el estado repetidos en seis métodos y estados que necesitan sus propios datos",
+              "Quieres que el código corra más rápido",
               "El enum tiene un `toString`",
-              "Quieres que el código corra más rápido"
+              "Siete estados, switch sobre el estado repetidos en seis métodos y estados que necesitan sus propios datos"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "Repeated switches and per-state data are the signals. For two states, an enum and a switch expression are clearer.",
             "es": "Los switch repetidos y los datos por estado son las señales. Con dos estados, un enum y una expresión switch son más claros."
@@ -93393,6 +93534,56 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "The data and the rules are separated, so any caller with a setter can bypass the credit rules. Move the rules into `Customer`.",
             "es": "Los datos y las reglas están separados, así que cualquiera con un setter puede saltarse las reglas de crédito. Mueve las reglas a `Customer`."
+          }
+        },
+        {
+          "question": {
+            "en": "A `Map<String, Supplier<Shape>>` maps names like \"circle\" to constructors, and new shapes are added by registering an entry. This is best described as...",
+            "es": "Un `Map<String, Supplier<Shape>>` asocia nombres como \"circle\" con constructores, y se agregan figuras nuevas registrando una entrada. Esto se describe mejor como..."
+          },
+          "options": {
+            "en": [
+              "A singleton",
+              "A registry-based factory",
+              "A decorator",
+              "An observer"
+            ],
+            "es": [
+              "Un singleton",
+              "Una fábrica basada en un registro",
+              "Un decorador",
+              "Un observador"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It creates objects chosen by a key, and new kinds are added without changing the lookup code.",
+            "es": "Crea objetos elegidos por una clave, y se agregan tipos nuevos sin cambiar el código de búsqueda."
+          }
+        },
+        {
+          "question": {
+            "en": "Which pattern lets a `TrafficLight` change behaviour by replacing its current state object, with each state deciding the next one?",
+            "es": "¿Qué patrón permite que un `TrafficLight` cambie de comportamiento reemplazando su objeto de estado actual, y que cada estado decida el siguiente?"
+          },
+          "options": {
+            "en": [
+              "Strategy",
+              "Composite",
+              "Adapter",
+              "State"
+            ],
+            "es": [
+              "Strategy",
+              "Composite",
+              "Adapter",
+              "State"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Strategy is usually chosen from outside; in the State pattern the states themselves trigger the transitions.",
+            "es": "Strategy normalmente se elige desde afuera; en el patrón State los propios estados disparan las transiciones."
           }
         }
       ]
@@ -93469,12 +93660,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: extend the parking lot with an electric-vehicle spot type that only EVs may use, and a `NearestToExit` spot finder; no existing class except the enums should change.",
           "Design an elevator system for a 10-floor building with two elevators: write the clarified requirements, the core classes as a text UML diagram, and the scheduling strategy interface.",
           "Add a `MemberSuspended` domain event to the library when unpaid fines exceed $5, and a handler that emails the member; keep the rule in the model.",
+          "Store a bank account as a list of events (opened, deposited, withdrew, closed) and rebuild its balance by replaying them. Add a rule that rejects withdrawals over the balance, and print which events were rejected during the replay.",
           "Stretch: find a 50-line method in an old project, write a characterization test for it, and refactor it in at least four small committed steps."
         ],
         "es": [
           "Calentamiento: extiende el estacionamiento con un tipo de lugar para vehículos eléctricos que solo ellos pueden usar, y un buscador de lugar `NearestToExit`; ninguna clase existente salvo los enums debería cambiar.",
           "Diseña un sistema de elevadores para un edificio de 10 pisos con dos elevadores: escribe los requisitos aclarados, las clases centrales como diagrama UML en texto y la interfaz de la estrategia de asignación.",
           "Agrega a la biblioteca un evento de dominio `MemberSuspended` cuando las multas sin pagar superen los $5, y un manejador que le envíe un correo al socio; mantén la regla en el modelo.",
+          "Guarda una cuenta bancaria como una lista de eventos (opened, deposited, withdrew, closed) y reconstruye su saldo repitiéndolos. Agrega una regla que rechace los retiros mayores que el saldo e imprime qué eventos se rechazaron durante la repetición.",
           "Reto: encuentra un método de 50 líneas en un proyecto viejo, escribe una prueba de caracterización para él y refactorízalo en al menos cuatro pasos pequeños con un commit cada uno."
         ]
       },
@@ -93482,12 +93675,14 @@ window.COURSE_CURRICULUM = {
         "en": [
           "In the parking lot, why is \"lot full\" an `Optional.empty()` while exiting with an unknown plate throws an exception?",
           "Why does the library publish events after the model method returns, instead of the model calling the email service directly?",
-          "What does a characterization test check, and why is it the first step when refactoring legacy code?"
+          "What does a characterization test check, and why is it the first step when refactoring legacy code?",
+          "In an elevator design, why is the scheduling algorithm a good candidate for a strategy interface while the elevator's door states are better modelled as a closed enum?"
         ],
         "es": [
           "En el estacionamiento, ¿por qué \"estacionamiento lleno\" es un `Optional.empty()` mientras que salir con una placa desconocida lanza una excepción?",
           "¿Por qué la biblioteca publica los eventos después de que regresa el método del modelo, en lugar de que el modelo llame directamente al servicio de correo?",
-          "¿Qué revisa una prueba de caracterización, y por qué es el primer paso al refactorizar código heredado?"
+          "¿Qué revisa una prueba de caracterización, y por qué es el primer paso al refactorizar código heredado?",
+          "En un diseño de elevadores, ¿por qué el algoritmo de asignación es un buen candidato para una interfaz de estrategia mientras que los estados de la puerta se modelan mejor como un enum cerrado?"
         ]
       },
       "definitions": [
@@ -93580,19 +93775,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "Write the `ParkingLot` class",
               "Ask clarifying questions and write down the requirements",
+              "Write the `ParkingLot` class",
               "Choose a database",
               "Draw every design pattern you know"
             ],
             "es": [
-              "Escribir la clase `ParkingLot`",
               "Hacer preguntas para aclarar y anotar los requisitos",
+              "Escribir la clase `ParkingLot`",
               "Elegir una base de datos",
               "Dibujar todos los patrones de diseño que conoces"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "Requirements decide the model (levels? sizes? fees?). Interviewers look for this step before any class appears.",
             "es": "Los requisitos deciden el modelo (¿niveles? ¿tamaños? ¿tarifas?). Quien entrevista busca este paso antes de que aparezca cualquier clase."
@@ -93606,18 +93801,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "`ReturnBook`",
-              "`BookReturned`",
+              "`DoReturn`",
               "`BookReturnHandler`",
-              "`DoReturn`"
+              "`BookReturned`"
             ],
             "es": [
               "`ReturnBook`",
-              "`BookReturned`",
+              "`DoReturn`",
               "`BookReturnHandler`",
-              "`DoReturn`"
+              "`BookReturned`"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "Events are facts that already happened, named in the past tense. `ReturnBook` is a command; a handler is not an event.",
             "es": "Los eventos son hechos que ya ocurrieron, nombrados en pasado. `ReturnBook` es un comando; un manejador no es un evento."
@@ -93655,19 +93850,19 @@ window.COURSE_CURRICULUM = {
           },
           "options": {
             "en": [
-              "When third parties must add new cases without changing your code",
               "When the set of cases is fixed and you want the compiler to flag every switch when one is added",
+              "When third parties must add new cases without changing your code",
               "When each case needs a database connection",
               "Never"
             ],
             "es": [
-              "Cuando terceros deben agregar casos nuevos sin cambiar tu código",
               "Cuando el conjunto de casos es fijo y quieres que el compilador señale cada switch cuando se agregue uno",
+              "Cuando terceros deben agregar casos nuevos sin cambiar tu código",
               "Cuando cada caso necesita una conexión a base de datos",
               "Nunca"
             ]
           },
-          "correct": 1,
+          "correct": 0,
           "explanation": {
             "en": "Closed sets benefit from exhaustiveness checks. Open sets that others extend need an interface (or a registry).",
             "es": "Los conjuntos cerrados se benefician de la revisión de exhaustividad. Los conjuntos abiertos que otros extienden necesitan una interfaz (o un registro)."
@@ -93681,18 +93876,18 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "To prove the legacy code is correct",
-              "To record current behaviour so refactoring can be checked against it",
+              "To replace unit tests permanently",
               "To measure performance",
-              "To replace unit tests permanently"
+              "To record current behaviour so refactoring can be checked against it"
             ],
             "es": [
               "Demostrar que el código heredado es correcto",
-              "Registrar el comportamiento actual para revisar la refactorización contra él",
+              "Reemplazar para siempre las pruebas unitarias",
               "Medir el rendimiento",
-              "Reemplazar para siempre las pruebas unitarias"
+              "Registrar el comportamiento actual para revisar la refactorización contra él"
             ]
           },
-          "correct": 1,
+          "correct": 3,
           "explanation": {
             "en": "It captures what the code does today, right or wrong, so any behavioural change during refactoring is detected.",
             "es": "Captura lo que el código hace hoy, esté bien o mal, para detectar cualquier cambio de comportamiento durante la refactorización."
@@ -93706,21 +93901,1601 @@ window.COURSE_CURRICULUM = {
           "options": {
             "en": [
               "`null` when absent",
-              "`Optional<User>`",
               "A `User` with empty fields",
+              "`Optional<User>`",
               "It should always throw when absent"
             ],
             "es": [
               "`null` si no existe",
-              "`Optional<User>`",
               "Un `User` con campos vacíos",
+              "`Optional<User>`",
               "Siempre debería lanzar una excepción si no existe"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Absence is a normal search result, and `Optional` forces callers to handle it. `null` hides it and empty objects lie about it.",
+            "es": "La ausencia es un resultado normal de una búsqueda, y `Optional` obliga a quien llama a manejarla. `null` la esconde y los objetos vacíos mienten sobre ella."
+          }
+        },
+        {
+          "question": {
+            "en": "In event sourcing, how is an account's current balance obtained?",
+            "es": "En event sourcing, ¿cómo se obtiene el saldo actual de una cuenta?"
+          },
+          "options": {
+            "en": [
+              "It is read from a balance column that every event overwrites",
+              "By replaying the account's events in order",
+              "From the most recent event only",
+              "It cannot be known"
+            ],
+            "es": [
+              "Se lee de una columna de saldo que cada evento sobrescribe",
+              "Repitiendo en orden los eventos de la cuenta",
+              "Solo a partir del evento más reciente",
+              "No se puede saber"
             ]
           },
           "correct": 1,
           "explanation": {
-            "en": "Absence is a normal search result, and `Optional` forces callers to handle it. `null` hides it and empty objects lie about it.",
-            "es": "La ausencia es un resultado normal de una búsqueda, y `Optional` obliga a quien llama a manejarla. `null` la esconde y los objetos vacíos mienten sobre ella."
+            "en": "The events are the source of truth; state is derived by applying them in order (often cached in snapshots for speed).",
+            "es": "Los eventos son la fuente de verdad; el estado se deriva aplicándolos en orden (a menudo se guarda en instantáneas para ganar velocidad)."
+          }
+        },
+        {
+          "question": {
+            "en": "An interviewer asks you to design a vending machine. After clarifying requirements, which first model is most useful?",
+            "es": "Quien te entrevista te pide diseñar una máquina expendedora. Después de aclarar los requisitos, ¿qué primer modelo es más útil?"
+          },
+          "options": {
+            "en": [
+              "The database schema",
+              "A list of design patterns to use",
+              "The REST API endpoints",
+              "The states (idle, has money, dispensing) and the events that move between them"
+            ],
+            "es": [
+              "El esquema de la base de datos",
+              "Una lista de patrones de diseño para usar",
+              "Los endpoints de la API REST",
+              "Los estados (inactiva, con dinero, entregando) y los eventos que la mueven entre ellos"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "A vending machine is a state machine; naming its states and transitions first drives the classes and the edge cases.",
+            "es": "Una máquina expendedora es una máquina de estados; nombrar primero sus estados y transiciones guía las clases y los casos límite."
+          }
+        }
+      ]
+    },
+    "ood-creational-structural": {
+      "minutes": 130,
+      "prerequisites": [
+        "ood-patterns"
+      ],
+      "whyItMatters": {
+        "en": "The earlier patterns module showed what each pattern looks like. Real code reviews ask harder questions: should this be a Factory Method or an Abstract Factory, or just a constructor? Is this singleton the reason our tests fail in a different order? Is that wrapper an adapter, a proxy or a decorator, and does stacking them in this order do what we think? Library code you use every day is built from these patterns (java.io streams are decorators, Collections.unmodifiableList is a proxy, java.util.Calendar.getInstance is a factory, StringBuilder is a builder), so recognising them, and knowing their costs, lets you read, extend and test such code with confidence instead of copying shapes from a catalogue.",
+        "es": "El módulo anterior de patrones mostró cómo se ve cada patrón. Las revisiones de código reales hacen preguntas más difíciles: ¿esto debería ser un Factory Method, un Abstract Factory o simplemente un constructor? ¿Este singleton es la razón por la que nuestras pruebas fallan en otro orden? ¿Ese envoltorio es un adaptador, un proxy o un decorador, y apilarlos en este orden hace lo que creemos? El código de las bibliotecas que usas a diario está construido con estos patrones (los streams de java.io son decoradores, Collections.unmodifiableList es un proxy, java.util.Calendar.getInstance es una fábrica, StringBuilder es un builder), así que reconocerlos, y conocer sus costos, te permite leer, extender y probar ese código con confianza en vez de copiar formas de un catálogo."
+      },
+      "objectives": {
+        "en": [
+          "Choose between a constructor, a static factory, Factory Method and Abstract Factory, and select a factory from configuration with a registry.",
+          "Write builders that take required values up front, validate combinations in build() and produce immutable objects, and copy prototypes without sharing mutable state.",
+          "Explain the costs of the Singleton (global state, hidden dependencies, order-dependent tests) and replace it with a single instance wired by a composition root.",
+          "Tell Adapter, Facade and Proxy apart by what they do to the interface, and use caching, protection and lazy proxies.",
+          "Combine Composite and Decorator, reason about the order of stacked decorators, and recognise when wrapping breaks type checks and equality."
+        ],
+        "es": [
+          "Elegir entre un constructor, una fábrica estática, Factory Method y Abstract Factory, y seleccionar una fábrica desde la configuración con un registro.",
+          "Escribir builders que reciban los valores obligatorios al inicio, validen combinaciones en build() y produzcan objetos inmutables, y copiar prototipos sin compartir estado mutable.",
+          "Explicar los costos del Singleton (estado global, dependencias ocultas, pruebas que dependen del orden) y reemplazarlo por una instancia única cableada por una raíz de composición.",
+          "Distinguir Adapter, Facade y Proxy por lo que le hacen a la interfaz, y usar proxies de caché, de protección y perezosos.",
+          "Combinar Composite y Decorator, razonar sobre el orden de decoradores apilados y reconocer cuándo envolver rompe las comprobaciones de tipo y la igualdad."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "The Design Patterns in Practice module of this course",
+          "Java interfaces, nested classes, records and lambdas",
+          "Maps and lists from java.util"
+        ],
+        "es": [
+          "El módulo Patrones de diseño en la práctica de este curso",
+          "Interfaces, clases anidadas, records y lambdas de Java",
+          "Mapas y listas de java.util"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Factory Method varies one created object by subclass; Abstract Factory creates a consistent family; a registry picks the factory once, at the edge.",
+          "A builder takes required values in its constructor, validates in build() and copies mutable data into an immutable product; prototypes must copy, not share, mutable parts.",
+          "A singleton is global mutable state with a hidden dependency; keep \"one instance\" as a wiring decision in the composition root and inject it.",
+          "Adapter changes an interface, Facade simplifies a subsystem, Proxy keeps the interface and controls access; Decorator keeps it and adds behaviour.",
+          "Stacked wrappers are order-sensitive and hide the concrete type, so program against interfaces, never instanceof checks on decorated objects."
+        ],
+        "es": [
+          "Factory Method varía un objeto creado según la subclase; Abstract Factory crea una familia consistente; un registro elige la fábrica una vez, en el borde.",
+          "Un builder recibe los valores obligatorios en su constructor, valida en build() y copia los datos mutables a un producto inmutable; los prototipos deben copiar, no compartir, sus partes mutables.",
+          "Un singleton es estado global mutable con una dependencia oculta; deja \"una sola instancia\" como decisión de cableado en la raíz de composición e inyéctala.",
+          "Adapter cambia una interfaz, Facade simplifica un subsistema, Proxy mantiene la interfaz y controla el acceso; Decorator la mantiene y agrega comportamiento.",
+          "Los envoltorios apilados dependen del orden y esconden el tipo concreto, así que programa contra interfaces, nunca con instanceof sobre objetos decorados."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Adding an Abstract Factory, a builder and a registry for a class that has one implementation and three fields: patterns have a cost and must pay for it.",
+          "A builder that hands its own mutable list or map to the product, so reusing the builder silently changes objects built earlier.",
+          "Reaching for a singleton because many classes need the same object, then fighting order-dependent tests and impossible-to-replace dependencies.",
+          "Checking instanceof or comparing with equals against objects that may be wrapped by decorators or proxies."
+        ],
+        "es": [
+          "Agregar un Abstract Factory, un builder y un registro para una clase que tiene una sola implementación y tres campos: los patrones tienen un costo y deben justificarlo.",
+          "Un builder que le pasa su propia lista o mapa mutable al producto, de modo que reutilizar el builder cambia en silencio objetos construidos antes.",
+          "Recurrir a un singleton porque muchas clases necesitan el mismo objeto, y luego pelear con pruebas que dependen del orden y dependencias imposibles de reemplazar.",
+          "Usar instanceof o comparar con equals contra objetos que pueden estar envueltos por decoradores o proxies."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: add `AirLogistics` with a `Plane` transport (cost 9 per km) to the factory-method example without changing `Logistics`.",
+          "Add a `Slider` product to the widget families. List every file you had to touch and explain why Abstract Factory makes this kind of change expensive.",
+          "Give the HTTP request builder a `retries(int)` option that is only allowed for idempotent methods (GET, PUT, DELETE), and report it together with the other errors in `build()`.",
+          "Find three Java library classes that use Decorator, Proxy or Factory (hint: `java.io`, `java.util.Collections`, `java.util.List.of`) and write one sentence each on which pattern and why.",
+          "Stretch: write a logging proxy and a timing decorator for the `Catalog` interface, stack them with the caching proxy in two different orders and describe how the log differs."
+        ],
+        "es": [
+          "Calentamiento: agrega `AirLogistics` con un transporte `Plane` (costo 9 por km) al ejemplo de factory method sin cambiar `Logistics`.",
+          "Agrega un producto `Slider` a las familias de widgets. Anota cada archivo que tuviste que tocar y explica por qué Abstract Factory vuelve costoso este tipo de cambio.",
+          "Dale al builder de peticiones HTTP una opción `retries(int)` que solo se permita para métodos idempotentes (GET, PUT, DELETE), y repórtala junto con los demás errores en `build()`.",
+          "Encuentra tres clases de la biblioteca de Java que usen Decorator, Proxy o Factory (pista: `java.io`, `java.util.Collections`, `java.util.List.of`) y escribe una oración sobre cada una indicando qué patrón usa y por qué.",
+          "Reto: escribe un proxy de registro (logging) y un decorador que mida tiempos para la interfaz `Catalog`, apílalos con el proxy de caché en dos órdenes distintos y describe cómo cambia el registro."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "What is the difference between a static factory method like List.of and the Factory Method pattern?",
+          "Why does the builder copy its header map when building, and what would go wrong without the copy?",
+          "Give two concrete problems caused by a global singleton, and how constructor injection fixes them while keeping a single instance.",
+          "A class wraps another object and has exactly the same interface. How do you decide whether it is a proxy or a decorator?"
+        ],
+        "es": [
+          "¿Cuál es la diferencia entre un método de fábrica estático como List.of y el patrón Factory Method?",
+          "¿Por qué el builder copia su mapa de encabezados al construir, y qué saldría mal sin esa copia?",
+          "Da dos problemas concretos causados por un singleton global, y explica cómo la inyección por constructor los resuelve manteniendo una sola instancia.",
+          "Una clase envuelve a otro objeto y tiene exactamente la misma interfaz. ¿Cómo decides si es un proxy o un decorador?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Factory Method and Abstract Factory",
+            "es": "Factory Method y Abstract Factory"
+          },
+          "definition": {
+            "en": "Two creational patterns: Factory Method is an overridable method that lets subclasses choose the concrete product used by a superclass algorithm; Abstract Factory is an object that creates a whole family of related products so they always match.",
+            "es": "Dos patrones creacionales: Factory Method es un método sobrescribible que deja a las subclases elegir el producto concreto que usa un algoritmo de la superclase; Abstract Factory es un objeto que crea toda una familia de productos relacionados para que siempre combinen."
+          }
+        },
+        {
+          "term": {
+            "en": "Builder and Prototype",
+            "es": "Builder y Prototype"
+          },
+          "definition": {
+            "en": "Builder assembles a complex, usually immutable object step by step and validates it in build(); Prototype creates new objects by copying a configured instance, which requires copying (not sharing) its mutable parts.",
+            "es": "Builder arma paso a paso un objeto complejo, normalmente inmutable, y lo valida en build(); Prototype crea objetos nuevos copiando una instancia ya configurada, lo que obliga a copiar (no compartir) sus partes mutables."
+          }
+        },
+        {
+          "term": {
+            "en": "Singleton and Its Problems",
+            "es": "Singleton y sus problemas"
+          },
+          "definition": {
+            "en": "A pattern that guarantees one instance with a global access point; in Java best written as an enum or lazy holder, but usually better replaced by one instance created in the composition root and injected, to avoid global state and hidden dependencies.",
+            "es": "Un patrón que garantiza una sola instancia con un punto de acceso global; en Java se escribe mejor como enum o holder perezoso, pero normalmente conviene reemplazarlo por una instancia creada en la raíz de composición e inyectada, para evitar estado global y dependencias ocultas."
+          }
+        },
+        {
+          "term": {
+            "en": "Adapter, Facade and Proxy",
+            "es": "Adapter, Facade y Proxy"
+          },
+          "definition": {
+            "en": "Structural wrappers distinguished by intent: Adapter converts one interface into another, Facade offers a simpler entry point to a subsystem, and Proxy keeps the same interface while controlling access (caching, protection, lazy creation, remoting).",
+            "es": "Envoltorios estructurales que se distinguen por su intención: Adapter convierte una interfaz en otra, Facade ofrece una entrada más simple a un subsistema y Proxy mantiene la misma interfaz mientras controla el acceso (caché, protección, creación perezosa, acceso remoto)."
+          }
+        },
+        {
+          "term": {
+            "en": "Decorator and Composite in Depth",
+            "es": "Decorator y Composite a fondo"
+          },
+          "definition": {
+            "en": "Decorator wraps exactly one object of the same interface to add behaviour and can be stacked in an order that matters; Composite lets a group be treated like a single item by recursing over its children; both hide the concrete type behind the interface.",
+            "es": "Decorator envuelve exactamente un objeto de la misma interfaz para agregarle comportamiento y se puede apilar en un orden que importa; Composite permite tratar un grupo como un solo elemento recorriendo sus hijos de forma recursiva; ambos esconden el tipo concreto detrás de la interfaz."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Refactoring.Guru: Creational design patterns",
+            "es": "Refactoring.Guru: patrones creacionales"
+          },
+          "url": "https://refactoring.guru/design-patterns/creational-patterns"
+        },
+        {
+          "label": {
+            "en": "Refactoring.Guru: Structural design patterns",
+            "es": "Refactoring.Guru: patrones estructurales"
+          },
+          "url": "https://refactoring.guru/design-patterns/structural-patterns"
+        },
+        {
+          "label": {
+            "en": "Java Language Specification: initialization of classes (why the lazy holder works)",
+            "es": "Especificación del lenguaje Java: inicialización de clases (por qué funciona el holder perezoso, en inglés)"
+          },
+          "url": "https://docs.oracle.com/javase/specs/jls/se17/html/jls-12.html#jls-12.4"
+        },
+        {
+          "label": {
+            "en": "Java API: java.io.FilterInputStream, the decorator base class of java.io",
+            "es": "API de Java: java.io.FilterInputStream, la clase base de los decoradores de java.io (en inglés)"
+          },
+          "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/FilterInputStream.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A superclass method `render()` calls the abstract `createButton()`, and each subclass returns a different button. Which pattern is this?",
+            "es": "Un método `render()` de una superclase llama al abstracto `createButton()`, y cada subclase devuelve un botón distinto. ¿Qué patrón es?"
+          },
+          "options": {
+            "en": [
+              "Abstract Factory",
+              "Factory Method",
+              "Builder",
+              "Prototype"
+            ],
+            "es": [
+              "Abstract Factory",
+              "Factory Method",
+              "Builder",
+              "Prototype"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "A single overridable creation method used by a fixed superclass algorithm is Factory Method. Abstract Factory would be a separate object creating several related products.",
+            "es": "Un solo método de creación sobrescribible que usa un algoritmo fijo de la superclase es Factory Method. Abstract Factory sería un objeto aparte que crea varios productos relacionados."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the main cost of Abstract Factory?",
+            "es": "¿Cuál es el costo principal de Abstract Factory?"
+          },
+          "options": {
+            "en": [
+              "Adding a new product kind changes the factory interface and every concrete factory",
+              "It cannot be used with interfaces",
+              "It forces every product to be a singleton",
+              "It only works with inheritance, never with lambdas"
+            ],
+            "es": [
+              "Agregar un nuevo tipo de producto cambia la interfaz de la fábrica y todas las fábricas concretas",
+              "No se puede usar con interfaces",
+              "Obliga a que cada producto sea un singleton",
+              "Solo funciona con herencia, nunca con lambdas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "New families are cheap (one new factory), but a new product kind touches the interface and all existing factories.",
+            "es": "Las familias nuevas son baratas (una fábrica nueva), pero un nuevo tipo de producto toca la interfaz y todas las fábricas existentes."
+          }
+        },
+        {
+          "question": {
+            "en": "Where should a builder check a rule like \"a GET request cannot have a body\"?",
+            "es": "¿Dónde debería un builder revisar una regla como \"una petición GET no puede tener cuerpo\"?"
+          },
+          "options": {
+            "en": [
+              "In the body() setter",
+              "In the product's toString()",
+              "In build(), where all the values are known",
+              "Nowhere: builders should not validate"
+            ],
+            "es": [
+              "En el setter body()",
+              "En el toString() del producto",
+              "En build(), donde se conocen todos los valores",
+              "En ningún lado: los builders no deben validar"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The rule involves two values that can be set in any order, so only build() sees the final combination.",
+            "es": "La regla involucra dos valores que se pueden asignar en cualquier orden, así que solo build() ve la combinación final."
+          }
+        },
+        {
+          "question": {
+            "en": "`copy()` returns `new Enemy(kind, health, loot)` where `loot` is an `ArrayList`. What happens when the copy gets new loot?",
+            "es": "`copy()` devuelve `new Enemy(kind, health, loot)`, donde `loot` es un `ArrayList`. ¿Qué pasa cuando la copia recibe botín nuevo?"
+          },
+          "options": {
+            "en": [
+              "Only the copy changes",
+              "The original changes too, because both share the same list",
+              "Java throws a ConcurrentModificationException",
+              "The copy cannot be changed"
+            ],
+            "es": [
+              "Solo cambia la copia",
+              "El original también cambia, porque ambos comparten la misma lista",
+              "Java lanza una ConcurrentModificationException",
+              "La copia no se puede modificar"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "This is a shallow copy: the list reference is copied, not the list. Copy with `new ArrayList<>(loot)`.",
+            "es": "Es una copia superficial: se copia la referencia a la lista, no la lista. Copia con `new ArrayList<>(loot)`."
+          }
+        },
+        {
+          "question": {
+            "en": "Which is the strongest argument against a global singleton?",
+            "es": "¿Cuál es el argumento más fuerte contra un singleton global?"
+          },
+          "options": {
+            "en": [
+              "It uses too much memory",
+              "It is slower than a normal object",
+              "It hides a dependency and shares mutable state, so tests depend on each other",
+              "Java does not allow private constructors"
+            ],
+            "es": [
+              "Usa demasiada memoria",
+              "Es más lento que un objeto normal",
+              "Esconde una dependencia y comparte estado mutable, así que las pruebas dependen unas de otras",
+              "Java no permite constructores privados"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Performance is not the issue. Hidden, shared, mutable state makes classes hard to test and impossible to configure differently.",
+            "es": "El rendimiento no es el problema. El estado mutable, oculto y compartido vuelve las clases difíciles de probar e imposibles de configurar de otra manera."
+          }
+        },
+        {
+          "question": {
+            "en": "A class implements our `Storage` interface by translating each call into a cloud SDK's different method names and types. What is it?",
+            "es": "Una clase implementa nuestra interfaz `Storage` traduciendo cada llamada a los nombres de métodos y tipos distintos del SDK de una nube. ¿Qué es?"
+          },
+          "options": {
+            "en": [
+              "A proxy",
+              "A facade",
+              "A decorator",
+              "An adapter"
+            ],
+            "es": [
+              "Un proxy",
+              "Una fachada",
+              "Un decorador",
+              "Un adaptador"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "It converts one interface into the one our code expects, which is the Adapter's job.",
+            "es": "Convierte una interfaz en la que espera nuestro código, que es el trabajo del Adapter."
+          }
+        },
+        {
+          "question": {
+            "en": "`Collections.unmodifiableList(list)` returns an object with the List interface that rejects changes and forwards reads to the real list. Which pattern is closest?",
+            "es": "`Collections.unmodifiableList(list)` devuelve un objeto con la interfaz List que rechaza cambios y reenvía las lecturas a la lista real. ¿Qué patrón se le parece más?"
+          },
+          "options": {
+            "en": [
+              "Protection proxy",
+              "Abstract Factory",
+              "Composite",
+              "Builder"
+            ],
+            "es": [
+              "Proxy de protección",
+              "Abstract Factory",
+              "Composite",
+              "Builder"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Same interface, access controlled: write operations are refused, reads pass through to the real object.",
+            "es": "Misma interfaz y acceso controlado: las operaciones de escritura se rechazan y las lecturas pasan al objeto real."
+          }
+        },
+        {
+          "question": {
+            "en": "A `Bundle` is wrapped in a `GiftWrap` decorator. Which statement is true?",
+            "es": "Un `Bundle` está envuelto en un decorador `GiftWrap`. ¿Qué afirmación es verdadera?"
+          },
+          "options": {
+            "en": [
+              "The wrapped object is still an instance of Bundle",
+              "Code that checks `instanceof Bundle` no longer recognises it",
+              "The decorator must copy all the bundle's parts",
+              "Decorators cannot wrap composites"
+            ],
+            "es": [
+              "El objeto envuelto sigue siendo una instancia de Bundle",
+              "El código que revisa `instanceof Bundle` ya no lo reconoce",
+              "El decorador debe copiar todas las partes del paquete",
+              "Los decoradores no pueden envolver compuestos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The outer object is a GiftWrap; only the interface is shared. Type checks and equals against the original fail.",
+            "es": "El objeto exterior es un GiftWrap; solo se comparte la interfaz. Las comprobaciones de tipo y equals contra el original fallan."
+          }
+        }
+      ]
+    },
+    "ood-behavioral-patterns": {
+      "minutes": 130,
+      "prerequisites": [
+        "ood-creational-structural"
+      ],
+      "whyItMatters": {
+        "en": "Most of the interesting behaviour in real systems is about objects reacting to each other: a UI updating when data changes, an editor undoing the last ten actions, a request passing through authentication and rate-limiting filters, a compiler running a dozen passes over the same syntax tree. Behavioral patterns are the vocabulary for these collaborations. Knowing them in depth means knowing their failure modes too: listeners that leak or crash their neighbours, undo that cannot restore lost information, visitors that break whenever a node type is added, chains that drop requests. This module builds each one carefully in Java so you can recognise them in frameworks and implement them without those bugs.",
+        "es": "La mayor parte del comportamiento interesante en los sistemas reales trata de objetos que reaccionan entre sí: una interfaz que se actualiza cuando cambian los datos, un editor que deshace las últimas diez acciones, una petición que pasa por filtros de autenticación y de límite de tasa, un compilador que hace una docena de pasadas sobre el mismo árbol sintáctico. Los patrones de comportamiento son el vocabulario de estas colaboraciones. Conocerlos a fondo significa conocer también sus modos de falla: oyentes que se fugan o tumban a sus vecinos, un deshacer que no puede recuperar información perdida, visitantes que se rompen cada vez que se agrega un tipo de nodo, cadenas que pierden peticiones. Este módulo construye cada uno con cuidado en Java para que puedas reconocerlos en los frameworks e implementarlos sin esos errores."
+      },
+      "objectives": {
+        "en": [
+          "Implement the same variation with Template Method and with Strategy, and justify which one fits a given change.",
+          "Build an observable subject that supports push and pull, safe unsubscription during notification, failure isolation and explicit unsubscribe handles.",
+          "Implement undo and redo with commands, using inverse operations where possible and mementos where information would be lost, plus composite macro commands.",
+          "Explain single versus double dispatch and use the Visitor pattern, or sealed types, to add operations over a fixed tree of types.",
+          "Write custom iterators and chains of responsibility, and avoid fail-fast iteration errors and silently dropped requests."
+        ],
+        "es": [
+          "Implementar la misma variación con Template Method y con Strategy, y justificar cuál encaja con un cambio dado.",
+          "Construir un sujeto observable que soporte push y pull, desuscripción segura durante la notificación, aislamiento de fallos y manejadores explícitos para desuscribirse.",
+          "Implementar deshacer y rehacer con comandos, usando operaciones inversas cuando se pueda y mementos cuando se perdería información, además de macros como comandos compuestos.",
+          "Explicar el despacho simple frente al doble y usar el patrón Visitor, o tipos sellados, para agregar operaciones sobre un árbol fijo de tipos.",
+          "Escribir iteradores y cadenas de responsabilidad propios, y evitar los errores de iteración de falla rápida y las peticiones descartadas en silencio."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Creational and Structural Patterns in Depth (the previous module)",
+          "Java interfaces, abstract classes, lambdas and functional interfaces",
+          "Stacks and queues with ArrayDeque"
+        ],
+        "es": [
+          "Patrones creacionales y estructurales a fondo (el módulo anterior)",
+          "Interfaces, clases abstractas, lambdas e interfaces funcionales de Java",
+          "Pilas y colas con ArrayDeque"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Template Method varies steps by inheritance inside a final skeleton; Strategy varies behaviour by composition and can change at run time. Prefer Strategy when in doubt.",
+          "A solid Observer iterates over a copy, isolates failing listeners, fires only on real changes and hands out unsubscribe handles to avoid lapsed listeners.",
+          "Every command must carry what it needs to undo itself: an inverse when one exists, a memento snapshot when information is lost; macros undo in reverse.",
+          "Overloads are chosen by static types; Visitor gets double dispatch from two virtual calls and suits stable node types with growing operations.",
+          "Iterators hide storage and allow several traversals; chains of responsibility decouple senders from handlers but must define what happens at the end."
+        ],
+        "es": [
+          "Template Method varía pasos mediante herencia dentro de un esqueleto final; Strategy varía comportamiento mediante composición y puede cambiar en tiempo de ejecución. Ante la duda, prefiere Strategy.",
+          "Un Observer sólido recorre una copia, aísla a los oyentes que fallan, solo notifica cambios reales y entrega manejadores para desuscribirse y evitar oyentes olvidados.",
+          "Cada comando debe llevar lo que necesita para deshacerse: una inversa cuando existe y una instantánea memento cuando se pierde información; las macros se deshacen al revés.",
+          "Las sobrecargas se eligen por tipos estáticos; Visitor consigue doble despacho con dos llamadas virtuales y encaja con tipos de nodo estables y operaciones que crecen.",
+          "Los iteradores esconden el almacenamiento y permiten varios recorridos; las cadenas de responsabilidad desacoplan a quien envía de quien atiende, pero deben definir qué pasa al final."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Looping over the live listener list while listeners subscribe or unsubscribe, causing ConcurrentModificationException or skipped notifications.",
+          "Undo for a lossy operation (clear, overwrite, multiply by 0) implemented as an \"inverse\" that cannot actually restore the old state.",
+          "Adding a new node type to a visitor-based tree and forgetting that every existing visitor now needs a method for it.",
+          "Removing elements from a collection inside a for-each loop instead of using removeIf or the iterator's own remove()."
+        ],
+        "es": [
+          "Recorrer la lista viva de oyentes mientras algunos se suscriben o desuscriben, causando ConcurrentModificationException o notificaciones saltadas.",
+          "Un deshacer para una operación que pierde información (limpiar, sobrescribir, multiplicar por 0) implementado como una \"inversa\" que en realidad no puede restaurar el estado anterior.",
+          "Agregar un tipo de nodo nuevo a un árbol basado en visitantes y olvidar que ahora cada visitante existente necesita un método para él.",
+          "Quitar elementos de una colección dentro de un for-each en lugar de usar removeIf o el propio remove() del iterador."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: add a JSON-lines row format to the strategy exporter as a lambda, then add the same format to the template-method version. Compare how much code each needed.",
+          "Give the ticker a `subscribe(symbol, listener)` overload that only receives events for one symbol, built on top of the existing `subscribe` without changing `set`.",
+          "Add a `Recolor` command to the canvas example and a `History.size()` report. Then make `Clear` store only the shapes it removed instead of a full snapshot and explain the trade-off.",
+          "Add a `Pow` node to the expression tree. Write down which classes had to change, then implement `depth` for it with the sealed-type approach and compare.",
+          "Stretch: implement a web-middleware chain (authentication, rate limit, logging, handler) where each link can stop the request or call `next`, and print the trace for an allowed and a rejected request."
+        ],
+        "es": [
+          "Calentamiento: agrega al exportador con estrategias un formato de fila en JSON lines como lambda, y luego agrega el mismo formato a la versión con template method. Compara cuánto código necesitó cada uno.",
+          "Dale al ticker una sobrecarga `subscribe(symbol, listener)` que solo reciba eventos de un símbolo, construida sobre el `subscribe` existente sin cambiar `set`.",
+          "Agrega un comando `Recolor` al ejemplo del lienzo y un reporte `History.size()`. Luego haz que `Clear` guarde solo las figuras que quitó en vez de una instantánea completa y explica qué ganas y qué pierdes.",
+          "Agrega un nodo `Pow` al árbol de expresiones. Anota qué clases tuviste que cambiar, luego implementa `depth` para él con el enfoque de tipos sellados y compara.",
+          "Reto: implementa una cadena de middleware web (autenticación, límite de tasa, registro, manejador) en la que cada eslabón pueda detener la petición o llamar a `next`, e imprime el recorrido de una petición permitida y de una rechazada."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Name a situation where Template Method is a better fit than Strategy, and one where it is worse.",
+          "Why does the ticker iterate over List.copyOf(listeners) instead of the listeners field itself?",
+          "Which canvas commands can undo with an inverse operation, which need a memento, and why?",
+          "Explain why describe(s) printed \"some shape\" for a Circle, and how accept/visit fixes that."
+        ],
+        "es": [
+          "Nombra una situación en la que Template Method encaja mejor que Strategy, y otra en la que encaja peor.",
+          "¿Por qué el ticker recorre List.copyOf(listeners) en lugar del propio campo listeners?",
+          "¿Qué comandos del lienzo pueden deshacerse con una operación inversa, cuáles necesitan un memento, y por qué?",
+          "Explica por qué describe(s) imprimió \"some shape\" para un Circle, y cómo accept/visit lo resuelve."
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Strategy and Template Method",
+            "es": "Strategy y Template Method"
+          },
+          "definition": {
+            "en": "Two ways to vary part of an algorithm: Template Method fixes the skeleton in a final superclass method and lets subclasses fill in abstract steps and optional hooks; Strategy passes the varying behaviour in as an object (often a lambda) that can be swapped at run time.",
+            "es": "Dos formas de variar una parte de un algoritmo: Template Method fija el esqueleto en un método final de la superclase y deja que las subclases completen pasos abstractos y ganchos opcionales; Strategy recibe el comportamiento que varía como un objeto (a menudo una lambda) que se puede cambiar en tiempo de ejecución."
+          }
+        },
+        {
+          "term": {
+            "en": "Observer and Event Notification",
+            "es": "Observer y notificación de eventos"
+          },
+          "definition": {
+            "en": "A subject keeps a list of listeners and notifies them of changes, either pushing the data in the event or letting listeners pull it; robust versions iterate over a copy, isolate failures and let listeners unsubscribe to avoid leaks.",
+            "es": "Un sujeto mantiene una lista de oyentes y les notifica los cambios, ya sea empujando los datos en el evento o dejando que los oyentes los consulten; las versiones robustas recorren una copia, aíslan los fallos y permiten desuscribirse para evitar fugas."
+          }
+        },
+        {
+          "term": {
+            "en": "Command, Undo and Memento",
+            "es": "Command, deshacer y Memento"
+          },
+          "definition": {
+            "en": "Command wraps a request in an object with execute and undo so it can be stored, replayed and reversed; Memento is an opaque snapshot of an object's state used to restore it when an operation has no exact inverse.",
+            "es": "Command envuelve una petición en un objeto con execute y undo para poder guardarla, repetirla y revertirla; Memento es una instantánea opaca del estado de un objeto que se usa para restaurarlo cuando una operación no tiene una inversa exacta."
+          }
+        },
+        {
+          "term": {
+            "en": "Visitor and Double Dispatch",
+            "es": "Visitor y doble despacho"
+          },
+          "definition": {
+            "en": "Visitor moves operations over a fixed set of node types into separate visitor classes; each node's accept method calls back the visitor method for its own type, so two virtual calls select the code by both node type and operation (double dispatch).",
+            "es": "Visitor saca las operaciones sobre un conjunto fijo de tipos de nodo a clases visitantes separadas; el método accept de cada nodo vuelve a llamar al método del visitante para su propio tipo, así que dos llamadas virtuales eligen el código según el tipo de nodo y la operación (doble despacho)."
+          }
+        },
+        {
+          "term": {
+            "en": "Iterator and Chain of Responsibility",
+            "es": "Iterator y Chain of Responsibility"
+          },
+          "definition": {
+            "en": "Iterator gives sequential access to a collection's elements without exposing its storage and can offer several traversals; Chain of Responsibility passes a request along linked handlers until one handles it.",
+            "es": "Iterator da acceso secuencial a los elementos de una colección sin exponer su almacenamiento y puede ofrecer varios recorridos; Chain of Responsibility pasa una petición por manejadores enlazados hasta que uno la atiende."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Refactoring.Guru: Behavioral design patterns",
+            "es": "Refactoring.Guru: patrones de comportamiento"
+          },
+          "url": "https://refactoring.guru/design-patterns/behavioral-patterns"
+        },
+        {
+          "label": {
+            "en": "Java API: java.util.Iterator",
+            "es": "API de Java: java.util.Iterator (en inglés)"
+          },
+          "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Iterator.html"
+        },
+        {
+          "label": {
+            "en": "Java API: java.nio.file.FileVisitor, a visitor in the JDK",
+            "es": "API de Java: java.nio.file.FileVisitor, un visitante en el JDK (en inglés)"
+          },
+          "url": "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/nio/file/FileVisitor.html"
+        },
+        {
+          "label": {
+            "en": "JEP 409: Sealed Classes",
+            "es": "JEP 409: clases selladas (en inglés)"
+          },
+          "url": "https://openjdk.org/jeps/409"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Why is the template method `export()` declared `final`?",
+            "es": "¿Por qué el método plantilla `export()` se declara `final`?"
+          },
+          "options": {
+            "en": [
+              "So subclasses cannot change the order of the steps",
+              "Because abstract classes require it",
+              "To make it run faster",
+              "So it can be called without an instance"
+            ],
+            "es": [
+              "Para que las subclases no puedan cambiar el orden de los pasos",
+              "Porque las clases abstractas lo exigen",
+              "Para que se ejecute más rápido",
+              "Para que se pueda llamar sin una instancia"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The skeleton is the point of the pattern; subclasses customise the steps and hooks, not the algorithm itself.",
+            "es": "El esqueleto es la razón de ser del patrón; las subclases personalizan los pasos y los ganchos, no el algoritmo en sí."
+          }
+        },
+        {
+          "question": {
+            "en": "You need three output formats and two filters, chosen by the user at run time. Which design needs the fewest classes?",
+            "es": "Necesitas tres formatos de salida y dos filtros, elegidos por el usuario en tiempo de ejecución. ¿Qué diseño necesita menos clases?"
+          },
+          "options": {
+            "en": [
+              "Template Method with one subclass per combination",
+              "Strategy: one exporter holding a format and a filter",
+              "A singleton exporter with a big switch",
+              "Six copies of the exporter"
+            ],
+            "es": [
+              "Template Method con una subclase por combinación",
+              "Strategy: un exportador que guarda un formato y un filtro",
+              "Un exportador singleton con un switch grande",
+              "Seis copias del exportador"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Composition combines 3 formats and 2 filters freely; inheritance would need 3 x 2 = 6 subclasses.",
+            "es": "La composición combina libremente 3 formatos y 2 filtros; la herencia necesitaría 3 x 2 = 6 subclases."
+          }
+        },
+        {
+          "question": {
+            "en": "In a pull-style observer, what does the event contain?",
+            "es": "En un observador de estilo pull, ¿qué contiene el evento?"
+          },
+          "options": {
+            "en": [
+              "All the new data",
+              "A copy of the subject",
+              "Little or nothing: listeners query the subject for what they need",
+              "The list of other listeners"
+            ],
+            "es": [
+              "Todos los datos nuevos",
+              "Una copia del sujeto",
+              "Poco o nada: los oyentes le consultan al sujeto lo que necesitan",
+              "La lista de los demás oyentes"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Pull keeps events minimal but couples listeners to the subject's query methods.",
+            "es": "Pull mantiene los eventos mínimos, pero acopla a los oyentes con los métodos de consulta del sujeto."
+          }
+        },
+        {
+          "question": {
+            "en": "A closed window never unsubscribed from a model and keeps receiving events. What is this called?",
+            "es": "Una ventana cerrada nunca se desuscribió de un modelo y sigue recibiendo eventos. ¿Cómo se llama esto?"
+          },
+          "options": {
+            "en": [
+              "The fragile base class problem",
+              "Double dispatch",
+              "The lapsed listener problem",
+              "A memento"
+            ],
+            "es": [
+              "El problema de la clase base frágil",
+              "Doble despacho",
+              "El problema del oyente olvidado (lapsed listener)",
+              "Un memento"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The subject still references the listener, so it keeps running and cannot be garbage-collected.",
+            "es": "El sujeto todavía tiene una referencia al oyente, así que este sigue ejecutándose y no puede ser recolectado como basura."
+          }
+        },
+        {
+          "question": {
+            "en": "After two undos, the user performs a new edit. What should happen to the redo stack?",
+            "es": "Después de deshacer dos veces, el usuario hace una edición nueva. ¿Qué debe pasar con la pila de rehacer?"
+          },
+          "options": {
+            "en": [
+              "Keep it, so redo still works",
+              "Clear it",
+              "Move it to the undo stack",
+              "Redo everything in it first"
+            ],
+            "es": [
+              "Conservarla, para que rehacer siga funcionando",
+              "Vaciarla",
+              "Pasarla a la pila de deshacer",
+              "Rehacer primero todo lo que contiene"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "The undone commands belonged to a different history; replaying them on top of the new edit would be meaningless or wrong.",
+            "es": "Los comandos deshechos pertenecían a otra historia; repetirlos encima de la edición nueva no tendría sentido o sería incorrecto."
+          }
+        },
+        {
+          "question": {
+            "en": "Which operation needs a memento (a saved snapshot) to be undone?",
+            "es": "¿Qué operación necesita un memento (una instantánea guardada) para poder deshacerse?"
+          },
+          "options": {
+            "en": [
+              "Add 5 to a counter",
+              "Move a shape by (3, 4)",
+              "Rename a file from a.txt to b.txt",
+              "Replace a document's text with an empty string"
+            ],
+            "es": [
+              "Sumar 5 a un contador",
+              "Mover una figura (3, 4)",
+              "Renombrar un archivo de a.txt a b.txt",
+              "Reemplazar el texto de un documento por un texto vacío"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "The others have exact inverses. Erasing the text loses the old content, which only a snapshot can bring back.",
+            "es": "Las demás tienen inversas exactas. Borrar el texto pierde el contenido anterior, que solo una instantánea puede recuperar."
+          }
+        },
+        {
+          "question": {
+            "en": "`Shape s = new Circle(1);` There are overloads `f(Shape)` and `f(Circle)`. Which runs for `f(s)`?",
+            "es": "`Shape s = new Circle(1);` Hay sobrecargas `f(Shape)` y `f(Circle)`. ¿Cuál se ejecuta con `f(s)`?"
+          },
+          "options": {
+            "en": [
+              "f(Circle), chosen at run time",
+              "f(Shape), chosen at compile time from the static type",
+              "It does not compile: the call is ambiguous",
+              "Whichever was declared first"
+            ],
+            "es": [
+              "f(Circle), elegida en tiempo de ejecución",
+              "f(Shape), elegida en tiempo de compilación según el tipo estático",
+              "No compila: la llamada es ambigua",
+              "La que se declaró primero"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Overload resolution only sees the declared type Shape. Visitor uses two overriding calls to get around this.",
+            "es": "La resolución de sobrecargas solo ve el tipo declarado Shape. Visitor usa dos llamadas sobrescritas para darle la vuelta a esto."
+          }
+        },
+        {
+          "question": {
+            "en": "When is the Visitor pattern a poor choice?",
+            "es": "¿Cuándo es mala elección el patrón Visitor?"
+          },
+          "options": {
+            "en": [
+              "When new node types are added often",
+              "When new operations are added often",
+              "When the tree is deep",
+              "When operations return values"
+            ],
+            "es": [
+              "Cuando se agregan tipos de nodo nuevos con frecuencia",
+              "Cuando se agregan operaciones nuevas con frecuencia",
+              "Cuando el árbol es profundo",
+              "Cuando las operaciones devuelven valores"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Every new node type changes the Visitor interface and all visitors. Visitor pays off when the node types are stable.",
+            "es": "Cada tipo de nodo nuevo cambia la interfaz Visitor y todos los visitantes. Visitor conviene cuando los tipos de nodo son estables."
+          }
+        }
+      ]
+    },
+    "ood-domain-modelling": {
+      "minutes": 125,
+      "prerequisites": [
+        "ood-modelling",
+        "ood-behavioral-patterns"
+      ],
+      "whyItMatters": {
+        "en": "Most business software is not hard because of algorithms; it is hard because of rules. A ticket cannot be sold twice, a refund must equal what was paid, a submitted order must not change, a price in euros must never be added to one in dollars. When those rules are scattered across controllers, scripts and SQL, every new feature risks breaking one. Domain-driven design gives you a set of building blocks (value objects, entities, aggregates, domain events, bounded contexts) for putting each rule in exactly one place, in the language the business uses, where the compiler and a handful of unit tests can protect it. It is also the vocabulary senior engineers use in design discussions and system design interviews.",
+        "es": "La mayor parte del software de negocio no es difícil por los algoritmos; es difícil por las reglas. Un boleto no se puede vender dos veces, un reembolso debe ser igual a lo que se pagó, un pedido enviado no debe cambiar, un precio en euros nunca debe sumarse a uno en dólares. Cuando esas reglas están repartidas entre controladores, scripts y SQL, cada funcionalidad nueva corre el riesgo de romper alguna. El diseño guiado por el dominio te da un conjunto de piezas (objetos valor, entidades, agregados, eventos de dominio, contextos delimitados) para poner cada regla en un solo lugar, con el lenguaje que usa el negocio, donde el compilador y unas pocas pruebas unitarias puedan protegerla. Además, es el vocabulario que usan los ingenieros con experiencia en las discusiones de diseño y en las entrevistas de diseño de sistemas."
+      },
+      "objectives": {
+        "en": [
+          "Design value objects that validate, normalise and do their own arithmetic, and entities whose equality rests on a stable identity.",
+          "Model an aggregate whose root enforces invariants through intention-revealing methods, hides its internal entities and references other aggregates by id.",
+          "Make classes immutable for real with defensive copies, unmodifiable results, withers and safe record constructors.",
+          "Identify bounded contexts, keep a ubiquitous language per context and protect a model from legacy data with an anti-corruption layer.",
+          "Write sequence and state diagrams as text, generate them from running code or data, and use a transition table to check and enforce a lifecycle."
+        ],
+        "es": [
+          "Diseñar objetos valor que se validen, se normalicen y hagan su propia aritmética, y entidades cuya igualdad se base en una identidad estable.",
+          "Modelar un agregado cuya raíz haga cumplir las invariantes mediante métodos que expresan intención, esconda sus entidades internas y referencie a otros agregados por id.",
+          "Hacer clases inmutables de verdad con copias defensivas, resultados no modificables, withers y constructores de records seguros.",
+          "Identificar contextos delimitados, mantener un lenguaje ubicuo por contexto y proteger un modelo de datos heredados con una capa anticorrupción.",
+          "Escribir diagramas de secuencia y de estados como texto, generarlos a partir del código en ejecución o de datos, y usar una tabla de transiciones para verificar y hacer cumplir un ciclo de vida."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Modelling with Objects and the behavioral patterns module of this course",
+          "Java records, enums, sealed interfaces and Optional",
+          "java.time.LocalDate basics"
+        ],
+        "es": [
+          "Modelar con objetos y el módulo de patrones de comportamiento de este curso",
+          "Records, enums, interfaces selladas y Optional de Java",
+          "Fundamentos de java.time.LocalDate"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Value objects carry rules (currency, normalisation, splitting, ranges); once you hold one, it is valid. Avoid primitive obsession.",
+          "Aggregate roots are the only door: intention-revealing methods, invariants checked before any change, internals never handed out, other aggregates referenced by id.",
+          "final freezes references, not objects: copy in, return unmodifiable data, replace setters with withers, and copy mutable record components.",
+          "Bounded contexts let the same word mean different things in different models; an anti-corruption layer translates and rejects foreign data at the border.",
+          "Sequence and state diagrams kept as text and generated from, or checked against, code stay accurate; a transition table can print, verify and enforce a lifecycle."
+        ],
+        "es": [
+          "Los objetos valor llevan reglas (moneda, normalización, reparto, rangos); una vez que tienes uno, es válido. Evita la obsesión por los primitivos.",
+          "La raíz del agregado es la única puerta: métodos que expresan intención, invariantes revisadas antes de cualquier cambio, partes internas que nunca se entregan y otros agregados referenciados por id.",
+          "final congela referencias, no objetos: copia al entrar, devuelve datos no modificables, reemplaza los setters por withers y copia los componentes mutables de los records.",
+          "Los contextos delimitados permiten que la misma palabra signifique cosas distintas en modelos distintos; una capa anticorrupción traduce y rechaza los datos externos en la frontera.",
+          "Los diagramas de secuencia y de estados guardados como texto y generados a partir del código, o comprobados contra él, se mantienen exactos; una tabla de transiciones puede imprimir, verificar y hacer cumplir un ciclo de vida."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Anemic domain models: classes with only getters and setters, while the rules live in services and controllers that each re-implement them slightly differently.",
+          "Giant aggregates that load and lock half the database, or aggregates that hold direct references to other aggregates instead of ids.",
+          "Using double for money, or adding amounts without checking the currency.",
+          "Equality on entities based on mutable fields, so they get lost in a HashSet after an update."
+        ],
+        "es": [
+          "Modelos de dominio anémicos: clases con solo getters y setters, mientras las reglas viven en servicios y controladores que las reimplementan cada uno de forma un poco distinta.",
+          "Agregados gigantes que cargan y bloquean media base de datos, o agregados que guardan referencias directas a otros agregados en lugar de ids.",
+          "Usar double para el dinero, o sumar montos sin revisar la moneda.",
+          "Igualdad de entidades basada en campos mutables, de modo que se pierden en un HashSet después de una actualización."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: add `Money.times(int)` and `Money.percent(int)` that round half up to whole cents, and a test that splitting then adding back gives the original amount.",
+          "Extend the `Order` aggregate with a `discount(code)` method: at most one code per order, only before submit, and never making the total negative. List the invariants before you code.",
+          "Make the `Ticketing` main program's `Conference` reject registrations after a `close()` call, and emit a `RegistrationClosed` event. Which class owns the rule and why?",
+          "Draw (as text) a sequence diagram for \"cancel a registration and promote the first person on the waitlist\", then trace the real calls and compare with your drawing.",
+          "Stretch: pick an app you use (a food-delivery or ride-hailing app), name three bounded contexts, and write how the word \"order\" or \"trip\" differs in each."
+        ],
+        "es": [
+          "Calentamiento: agrega `Money.times(int)` y `Money.percent(int)` que redondeen la mitad hacia arriba a centavos enteros, y una prueba de que repartir y volver a sumar da el monto original.",
+          "Extiende el agregado `Order` con un método `discount(code)`: como máximo un código por pedido, solo antes de enviarlo y sin dejar nunca el total en negativo. Anota las invariantes antes de programar.",
+          "Haz que la `Conference` del programa principal `Ticketing` rechace inscripciones después de llamar a `close()`, y que emita un evento `RegistrationClosed`. ¿Qué clase es dueña de la regla y por qué?",
+          "Dibuja (como texto) un diagrama de secuencia para \"cancelar una inscripción y promover a la primera persona de la lista de espera\"; luego traza las llamadas reales y compáralas con tu dibujo.",
+          "Reto: elige una app que uses (de reparto de comida o de viajes), nombra tres contextos delimitados y escribe en qué se diferencia la palabra \"pedido\" o \"viaje\" en cada uno."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does Money keep the currency inside the value instead of storing amounts in cents with a separate currency variable in the caller?",
+          "What makes Order an aggregate root and not just a class with validation? Name three things it does.",
+          "A class has only final fields and no setters. Give two ways it can still change, and the fix for each.",
+          "What is an anti-corruption layer, and what does it do with malformed data from the legacy system?"
+        ],
+        "es": [
+          "¿Por qué Money guarda la moneda dentro del valor en lugar de guardar los montos en centavos con una variable de moneda aparte en el código que lo usa?",
+          "¿Qué convierte a Order en la raíz de un agregado y no solo en una clase con validación? Nombra tres cosas que hace.",
+          "Una clase tiene solo campos final y ningún setter. Da dos formas en que aún puede cambiar, y la solución para cada una.",
+          "¿Qué es una capa anticorrupción y qué hace con los datos mal formados que llegan del sistema heredado?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Entities and Value Objects in Depth",
+            "es": "Entidades y objetos valor a fondo"
+          },
+          "definition": {
+            "en": "Entities are objects defined by a stable identity that persists while their attributes change; value objects are immutable, validated, defined only by their attributes and carry the rules of their concept, such as currency checks or splitting money without losing cents.",
+            "es": "Las entidades son objetos definidos por una identidad estable que persiste mientras cambian sus atributos; los objetos valor son inmutables, están validados, se definen solo por sus atributos y llevan las reglas de su concepto, como revisar la moneda o repartir dinero sin perder centavos."
+          }
+        },
+        {
+          "term": {
+            "en": "Aggregates and Invariants",
+            "es": "Agregados e invariantes"
+          },
+          "definition": {
+            "en": "An aggregate is a cluster of domain objects changed as one unit through a single root, which enforces the invariants (rules that must always hold) with intention-revealing methods and is referenced from other aggregates only by id.",
+            "es": "Un agregado es un grupo de objetos de dominio que se cambia como una unidad a través de una sola raíz, que hace cumplir las invariantes (reglas que siempre deben cumplirse) con métodos que expresan intención y que los demás agregados referencian solo por id."
+          }
+        },
+        {
+          "term": {
+            "en": "Immutability and Defensive Copies",
+            "es": "Inmutabilidad y copias defensivas"
+          },
+          "definition": {
+            "en": "Designing objects whose state cannot change after construction: final fields, copies of mutable inputs taken in the constructor, unmodifiable results, and withers that return new instances instead of setters.",
+            "es": "Diseñar objetos cuyo estado no puede cambiar después de construirse: campos final, copias de las entradas mutables tomadas en el constructor, resultados no modificables y withers que devuelven instancias nuevas en lugar de setters."
+          }
+        },
+        {
+          "term": {
+            "en": "Bounded Contexts and Ubiquitous Language",
+            "es": "Contextos delimitados y lenguaje ubicuo"
+          },
+          "definition": {
+            "en": "A bounded context is an explicit boundary inside which one model and one vocabulary (the ubiquitous language shared by code and domain experts) apply; contexts talk through translated messages, and an anti-corruption layer guards against foreign models.",
+            "es": "Un contexto delimitado es un límite explícito dentro del cual aplican un solo modelo y un solo vocabulario (el lenguaje ubicuo que comparten el código y los expertos del dominio); los contextos se comunican con mensajes traducidos, y una capa anticorrupción los protege de modelos ajenos."
+          }
+        },
+        {
+          "term": {
+            "en": "Sequence and State Diagrams as Text",
+            "es": "Diagramas de secuencia y de estados como texto"
+          },
+          "definition": {
+            "en": "UML behaviour diagrams written in a text notation such as PlantUML: sequence diagrams show the messages between participants in one scenario, state diagrams show an object's states and the events that move it between them.",
+            "es": "Diagramas de comportamiento de UML escritos en una notación de texto como PlantUML: los de secuencia muestran los mensajes entre participantes en un escenario, y los de estados muestran los estados de un objeto y los eventos que lo mueven entre ellos."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Martin Fowler: DDD Aggregate",
+            "es": "Martin Fowler: DDD Aggregate (en inglés)"
+          },
+          "url": "https://martinfowler.com/bliki/DDD_Aggregate.html"
+        },
+        {
+          "label": {
+            "en": "Martin Fowler: Bounded Context",
+            "es": "Martin Fowler: Bounded Context (en inglés)"
+          },
+          "url": "https://martinfowler.com/bliki/BoundedContext.html"
+        },
+        {
+          "label": {
+            "en": "Martin Fowler: Anemic Domain Model",
+            "es": "Martin Fowler: Anemic Domain Model (en inglés)"
+          },
+          "url": "https://martinfowler.com/bliki/AnemicDomainModel.html"
+        },
+        {
+          "label": {
+            "en": "PlantUML: sequence diagram syntax",
+            "es": "PlantUML: sintaxis de diagramas de secuencia (en inglés)"
+          },
+          "url": "https://plantuml.com/sequence-diagram"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which of these is best modelled as a value object?",
+            "es": "¿Cuál de estos se modela mejor como objeto valor?"
+          },
+          "options": {
+            "en": [
+              "A customer account",
+              "A date range for a hotel stay",
+              "A shopping order that moves through statuses",
+              "A user profile"
+            ],
+            "es": [
+              "Una cuenta de cliente",
+              "Un rango de fechas de una estadía de hotel",
+              "Un pedido de compra que pasa por varios estados",
+              "Un perfil de usuario"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Two stays with the same dates are interchangeable and the range never needs to change; the others have identities that persist through changes.",
+            "es": "Dos estadías con las mismas fechas son intercambiables y el rango nunca necesita cambiar; los demás tienen identidades que persisten a través de los cambios."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the Money example store cents in a long instead of a double?",
+            "es": "¿Por qué el ejemplo de Money guarda centavos en un long en lugar de un double?"
+          },
+          "options": {
+            "en": [
+              "long uses less memory",
+              "double cannot store negative numbers",
+              "Binary floating point cannot represent most decimal fractions exactly, so sums drift",
+              "Records cannot have double fields"
+            ],
+            "es": [
+              "long usa menos memoria",
+              "double no puede guardar números negativos",
+              "El punto flotante binario no puede representar exactamente la mayoría de las fracciones decimales, así que las sumas se desvían",
+              "Los records no pueden tener campos double"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Values like 0.10 have no exact binary representation. Whole cents in an integer (or BigDecimal) keep money exact.",
+            "es": "Valores como 0.10 no tienen una representación binaria exacta. Los centavos enteros en un entero (o BigDecimal) mantienen exacto el dinero."
+          }
+        },
+        {
+          "question": {
+            "en": "What does \"tell, don't ask\" recommend?",
+            "es": "¿Qué recomienda \"tell, don't ask\" (di, no preguntes)?"
+          },
+          "options": {
+            "en": [
+              "Read an object's fields, decide outside, and write the result back with setters",
+              "Ask the object to do the work, so the rules stay with the data",
+              "Use only static methods",
+              "Never return values from methods"
+            ],
+            "es": [
+              "Leer los campos de un objeto, decidir afuera y volver a escribir el resultado con setters",
+              "Pedirle al objeto que haga el trabajo, para que las reglas se queden con los datos",
+              "Usar solo métodos estáticos",
+              "Nunca devolver valores desde los métodos"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "order.add(sku, qty) lets the aggregate enforce its invariants; get-decide-set spreads the rules across callers.",
+            "es": "order.add(sku, qty) deja que el agregado haga cumplir sus invariantes; leer-decidir-escribir reparte las reglas entre quienes lo usan."
+          }
+        },
+        {
+          "question": {
+            "en": "How should an Order aggregate refer to the Customer who placed it?",
+            "es": "¿Cómo debería un agregado Order referirse al Customer que lo hizo?"
+          },
+          "options": {
+            "en": [
+              "Hold the Customer object and update it when the order changes",
+              "Copy every Customer field into the Order",
+              "Make Customer an inner class of Order",
+              "By the customer's id"
+            ],
+            "es": [
+              "Guardar el objeto Customer y actualizarlo cuando cambie el pedido",
+              "Copiar todos los campos de Customer en el Order",
+              "Hacer de Customer una clase interna de Order",
+              "Por el id del cliente"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Referencing other aggregates by id keeps boundaries small and lets each be loaded and saved independently.",
+            "es": "Referenciar a otros agregados por id mantiene pequeños los límites y permite cargar y guardar cada uno por separado."
+          }
+        },
+        {
+          "question": {
+            "en": "`List<String> v = Collections.unmodifiableList(src);` Then `src.add(\"x\")`. What does `v` show?",
+            "es": "`List<String> v = Collections.unmodifiableList(src);` Después `src.add(\"x\")`. ¿Qué muestra `v`?"
+          },
+          "options": {
+            "en": [
+              "The new element, because v is a view of src",
+              "The old contents, because v is a copy",
+              "It throws ConcurrentModificationException",
+              "It throws UnsupportedOperationException"
+            ],
+            "es": [
+              "El elemento nuevo, porque v es una vista de src",
+              "El contenido anterior, porque v es una copia",
+              "Lanza ConcurrentModificationException",
+              "Lanza UnsupportedOperationException"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "An unmodifiable view blocks changes through itself but reflects changes to the backing list. Use List.copyOf for a snapshot.",
+            "es": "Una vista no modificable bloquea los cambios hechos a través de ella, pero refleja los cambios de la lista que tiene detrás. Usa List.copyOf para una foto fija."
+          }
+        },
+        {
+          "question": {
+            "en": "A record `Team(String name, List<String> members)` is built from a list the caller keeps. Is the record immutable?",
+            "es": "Un record `Team(String name, List<String> members)` se construye con una lista que quien lo crea conserva. ¿Es inmutable el record?"
+          },
+          "options": {
+            "en": [
+              "Yes, all records are deeply immutable",
+              "Only shallowly: the caller can still change the list unless the compact constructor copies it",
+              "No, records always copy their components",
+              "Only if the class is declared final"
+            ],
+            "es": [
+              "Sí, todos los records son inmutables en profundidad",
+              "Solo de forma superficial: quien lo creó todavía puede cambiar la lista, salvo que el constructor compacto la copie",
+              "No, los records siempre copian sus componentes",
+              "Solo si la clase se declara final"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Record fields are final references. Add `members = List.copyOf(members);` in the compact constructor.",
+            "es": "Los campos de un record son referencias final. Agrega `members = List.copyOf(members);` en el constructor compacto."
+          }
+        },
+        {
+          "question": {
+            "en": "Catalog and Shipping each have their own Product-like class with different fields. In DDD terms this is...",
+            "es": "Catálogo y Envíos tienen cada uno su propia clase parecida a Product, con campos distintos. En términos de DDD esto es..."
+          },
+          "options": {
+            "en": [
+              "Duplication that should be merged into one shared class",
+              "A violation of DRY",
+              "Normal: two bounded contexts with their own models",
+              "An anti-corruption layer"
+            ],
+            "es": [
+              "Duplicación que se debería unir en una sola clase compartida",
+              "Una violación de DRY",
+              "Normal: dos contextos delimitados con sus propios modelos",
+              "Una capa anticorrupción"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "The same real-world thing legitimately needs different models in different contexts; merging them couples the teams.",
+            "es": "La misma cosa del mundo real necesita legítimamente modelos distintos en contextos distintos; unirlos acopla a los equipos."
+          }
+        },
+        {
+          "question": {
+            "en": "In a state diagram, a state has outgoing transitions but no transition leads into it. What does that usually mean?",
+            "es": "En un diagrama de estados, un estado tiene transiciones de salida pero ninguna transición llega a él. ¿Qué suele significar?"
+          },
+          "options": {
+            "en": [
+              "It is the initial state",
+              "It is a final state",
+              "Nothing, this is normal",
+              "A modelling bug: a transition is missing or the state is dead code"
+            ],
+            "es": [
+              "Es el estado inicial",
+              "Es un estado final",
+              "Nada, es normal",
+              "Un error de modelado: falta una transición o el estado es código muerto"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Apart from the initial pseudo-state, every state should be reachable. The example found Refunded this way.",
+            "es": "Salvo el pseudoestado inicial, todo estado debería ser alcanzable. El ejemplo encontró Refunded de esta manera."
+          }
+        }
+      ]
+    },
+    "ood-testable-design": {
+      "minutes": 130,
+      "prerequisites": [
+        "ood-principles",
+        "ood-domain-modelling"
+      ],
+      "whyItMatters": {
+        "en": "Code that is hard to test is almost always hard to change, for the same reasons: hidden dependencies on time, the network or global state, classes that do five things, and rules scattered across callers. Designing for testability is therefore not a testing technique but a design discipline, and it is the one that most clearly separates code that survives years of changes from code that everyone is afraid to touch. This module turns the principles and patterns of the course into daily habits (inject what you depend on, open seams where the outside world leaks in, choose the right test double, measure before you split a god class) and finishes with a capstone you can reuse as a template for design interviews and course projects.",
+        "es": "El código difícil de probar casi siempre es difícil de cambiar, por las mismas razones: dependencias ocultas de la hora, la red o el estado global, clases que hacen cinco cosas y reglas repartidas entre quienes las usan. Por eso diseñar para que se pueda probar no es una técnica de pruebas sino una disciplina de diseño, y es la que más claramente separa el código que sobrevive años de cambios del código que todos temen tocar. Este módulo convierte los principios y patrones del curso en hábitos diarios (inyecta aquello de lo que dependes, abre costuras donde se cuela el mundo exterior, elige el doble de prueba adecuado, mide antes de dividir una clase dios) y termina con un proyecto final que puedes reutilizar como plantilla para entrevistas de diseño y proyectos de curso."
+      },
+      "objectives": {
+        "en": [
+          "Use constructor injection and a single composition root, and explain what a DI container automates and why a service locator hides dependencies.",
+          "Get untestable legacy code under test with parameter, subclass-and-override and object seams, and know when an interface is not worth adding.",
+          "Choose between dummies, stubs, fakes, spies and mocks, write each by hand, and avoid brittle over-specified interaction tests.",
+          "Detect god objects with a method-field table, propose a split along cohesive groups, and recognise feature envy and anemic models.",
+          "Design and test a complete small system from requirements through value objects, an aggregate and an injected application service."
+        ],
+        "es": [
+          "Usar inyección por constructor y una sola raíz de composición, y explicar qué automatiza un contenedor de inyección de dependencias y por qué un localizador de servicios esconde dependencias.",
+          "Poner bajo prueba código heredado imposible de probar con costuras de parámetro, de subclase y sobrescritura y de objeto, y saber cuándo no vale la pena agregar una interfaz.",
+          "Elegir entre dummies, stubs, fakes, espías y mocks, escribir cada uno a mano y evitar pruebas de interacción frágiles y demasiado estrictas.",
+          "Detectar objetos dios con una tabla de métodos y campos, proponer una división según grupos cohesivos y reconocer la envidia de características y los modelos anémicos.",
+          "Diseñar y probar un sistema pequeño completo, desde los requisitos hasta los objetos valor, un agregado y un servicio de aplicación con dependencias inyectadas."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Design Principles in Depth and Domain Modelling from this course",
+          "Java interfaces, lambdas, records and Optional",
+          "Basic unit testing ideas (arrange, act, assert)"
+        ],
+        "es": [
+          "Principios de diseño a fondo y Modelado del dominio de este curso",
+          "Interfaces, lambdas, records y Optional de Java",
+          "Ideas básicas de pruebas unitarias (preparar, actuar, verificar)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Constructor injection makes dependencies visible and replaceable; one composition root knows the concrete classes; containers only automate that wiring.",
+          "Seams let you change behaviour without editing the code there: start with parameter or subclass seams in legacy code, move to injected interfaces for the long term.",
+          "Dummy fills a slot, stub answers, fake works, spy records, mock verifies; prefer state-based tests and keep mocks for interactions that are the requirement.",
+          "Measure god classes by which methods share which fields, split by data and reason to change, and move envious methods to the data they use.",
+          "A good design answer goes requirements, value objects, aggregates and invariants, services with injected effects, then deterministic tests."
+        ],
+        "es": [
+          "La inyección por constructor hace visibles y reemplazables las dependencias; una sola raíz de composición conoce las clases concretas; los contenedores solo automatizan ese cableado.",
+          "Las costuras permiten cambiar el comportamiento sin editar el código en ese lugar: empieza con costuras de parámetro o de subclase en código heredado y pasa a interfaces inyectadas a largo plazo.",
+          "El dummy llena un hueco, el stub responde, el fake funciona, el espía registra y el mock verifica; prefiere las pruebas basadas en estado y deja los mocks para las interacciones que son el requisito.",
+          "Mide las clases dios según qué métodos comparten qué campos, divide por datos y motivo de cambio, y mueve los métodos envidiosos a los datos que usan.",
+          "Una buena respuesta de diseño va de los requisitos a los objetos valor, los agregados y sus invariantes, los servicios con efectos inyectados y, por último, las pruebas deterministas."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Business classes that call new on their collaborators, read static clocks or singletons, or pull dependencies from a container passed around everywhere.",
+          "Adding an interface for every class \"for testability\", including value objects that need no test double.",
+          "Tests full of strict mocks that assert every internal call, so harmless refactorings break them while real bugs pass.",
+          "Splitting a god class by kind of code (validation, formatting) instead of by the data and the reason each part changes."
+        ],
+        "es": [
+          "Clases de negocio que hacen new de sus colaboradores, leen relojes estáticos o singletons, o sacan sus dependencias de un contenedor que se pasa a todas partes.",
+          "Agregar una interfaz para cada clase \"para que se pueda probar\", incluidos objetos valor que no necesitan ningún doble de prueba.",
+          "Pruebas llenas de mocks estrictos que verifican cada llamada interna, de modo que las refactorizaciones inofensivas las rompen mientras los errores reales pasan.",
+          "Dividir una clase dios por tipo de código (validación, formato) en lugar de por los datos y el motivo por el que cambia cada parte."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: write a tiny dice game whose die is an injected `IntSupplier` instead of `new Random()`, and write three deterministic tests for a win, a loss and a draw.",
+          "Extend the tiny `Container` with a \"prototype\" scope that builds a new instance on every `get`, and print which objects are shared.",
+          "Take the legacy late-fee class and add a holiday rule (no fees on listed dates). Add it at the parameter seam first, then expose the holiday list through an injected interface.",
+          "Rewrite the over-specified audit test so that it checks only what matters (a reset-sent entry exists) and survives the harmless lookup line.",
+          "Stretch: extend the meeting-room capstone with recurring weekly bookings and a waitlist that is notified when a slot frees up. Write the requirements and tests first."
+        ],
+        "es": [
+          "Calentamiento: escribe un pequeño juego de dados cuyo dado sea un `IntSupplier` inyectado en lugar de `new Random()`, y escribe tres pruebas deterministas para una victoria, una derrota y un empate.",
+          "Extiende el pequeño `Container` con un alcance \"prototype\" que construya una instancia nueva en cada `get`, e imprime qué objetos se comparten.",
+          "Toma la clase heredada de multas y agrega una regla de feriados (sin multas en las fechas de una lista). Agrégala primero en la costura de parámetro y luego expón la lista de feriados mediante una interfaz inyectada.",
+          "Reescribe la prueba de auditoría demasiado estricta para que revise solo lo que importa (que exista una entrada reset-sent) y sobreviva a la línea lookup inofensiva.",
+          "Reto: extiende el proyecto de salas de reunión con reservas semanales recurrentes y una lista de espera a la que se avisa cuando se libera un horario. Escribe primero los requisitos y las pruebas."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why is a service locator worse than constructor injection even though both let a test substitute a fake?",
+          "What is a seam, and why is subclass-and-override a good first step in legacy code but not the final design?",
+          "What is the difference between a stub and a mock, and between a spy and a fake?",
+          "In the capstone, why is \"no room available\" an Optional.empty() while cancelling someone else's booking throws an exception?"
+        ],
+        "es": [
+          "¿Por qué un localizador de servicios es peor que la inyección por constructor, si los dos permiten que una prueba sustituya un fake?",
+          "¿Qué es una costura, y por qué la de subclase y sobrescritura es un buen primer paso en código heredado pero no el diseño final?",
+          "¿Cuál es la diferencia entre un stub y un mock, y entre un espía y un fake?",
+          "En el proyecto final, ¿por qué \"no hay sala disponible\" es un Optional.empty() mientras que cancelar la reserva de otra persona lanza una excepción?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Dependency Injection and Composition Roots",
+            "es": "Inyección de dependencias y raíces de composición"
+          },
+          "definition": {
+            "en": "Dependency injection means a class receives its collaborators (usually through its constructor) instead of creating or looking them up; the composition root is the one place near program start that creates the concrete objects and wires them together.",
+            "es": "La inyección de dependencias significa que una clase recibe a sus colaboradores (normalmente por su constructor) en lugar de crearlos o buscarlos; la raíz de composición es el único lugar, cerca del inicio del programa, que crea los objetos concretos y los conecta."
+          }
+        },
+        {
+          "term": {
+            "en": "Interfaces and Seams",
+            "es": "Interfaces y costuras"
+          },
+          "definition": {
+            "en": "A seam is a place where behaviour can be changed without editing the code there; parameter, subclass-and-override and object (interface) seams let you substitute time, I/O and other outside effects so that code can be tested.",
+            "es": "Una costura es un lugar donde se puede cambiar el comportamiento sin editar el código ahí; las costuras de parámetro, de subclase y sobrescritura y de objeto (interfaz) permiten sustituir la hora, la entrada/salida y otros efectos externos para que el código se pueda probar."
+          }
+        },
+        {
+          "term": {
+            "en": "Test Doubles: Stubs, Fakes, Spies and Mocks",
+            "es": "Dobles de prueba: stubs, fakes, espías y mocks"
+          },
+          "definition": {
+            "en": "Objects that stand in for real collaborators in tests: dummies fill parameters, stubs return canned answers, fakes are simplified working implementations, spies record calls for later checks, and mocks verify expected interactions.",
+            "es": "Objetos que reemplazan a los colaboradores reales en las pruebas: los dummies llenan parámetros, los stubs devuelven respuestas fijas, los fakes son implementaciones simplificadas que funcionan, los espías registran llamadas para revisarlas después y los mocks verifican las interacciones esperadas."
+          }
+        },
+        {
+          "term": {
+            "en": "God Objects and Other Design Anti-patterns",
+            "es": "Objetos dios y otros antipatrones de diseño"
+          },
+          "definition": {
+            "en": "Recurring designs that cause long-term pain: the god object that owns too many responsibilities, feature envy (a method using another class's data more than its own), and the anemic domain model with data in one place and behaviour in another.",
+            "es": "Diseños recurrentes que causan problemas a largo plazo: el objeto dios que tiene demasiadas responsabilidades, la envidia de características (un método que usa más los datos de otra clase que los propios) y el modelo de dominio anémico, con los datos en un lugar y el comportamiento en otro."
+          }
+        },
+        {
+          "term": {
+            "en": "Capstone: A Meeting Room Booking System",
+            "es": "Proyecto final: un sistema de reservas de salas de reunión"
+          },
+          "definition": {
+            "en": "A complete small design built step by step: agreed requirements, validated value objects, an aggregate per room that forbids overlapping bookings, an application service with injected notifier and ids, and deterministic tests with a spy.",
+            "es": "Un diseño pequeño y completo construido paso a paso: requisitos acordados, objetos valor validados, un agregado por sala que prohíbe reservas superpuestas, un servicio de aplicación con notificador e ids inyectados, y pruebas deterministas con un espía."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Martin Fowler: Mocks Aren't Stubs",
+            "es": "Martin Fowler: Mocks Aren't Stubs (en inglés)"
+          },
+          "url": "https://martinfowler.com/articles/mocksArentStubs.html"
+        },
+        {
+          "label": {
+            "en": "Martin Fowler: Test Double",
+            "es": "Martin Fowler: Test Double (en inglés)"
+          },
+          "url": "https://martinfowler.com/bliki/TestDouble.html"
+        },
+        {
+          "label": {
+            "en": "Martin Fowler: Inversion of Control Containers and the Dependency Injection pattern",
+            "es": "Martin Fowler: contenedores de inversión de control y el patrón de inyección de dependencias (en inglés)"
+          },
+          "url": "https://martinfowler.com/articles/injection.html"
+        },
+        {
+          "label": {
+            "en": "Refactoring.Guru: the Feature Envy code smell",
+            "es": "Refactoring.Guru: el code smell Feature Envy"
+          },
+          "url": "https://refactoring.guru/smells/feature-envy"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Which design makes a class's dependencies visible to its callers and to the compiler?",
+            "es": "¿Qué diseño hace visibles las dependencias de una clase para quienes la usan y para el compilador?"
+          },
+          "options": {
+            "en": [
+              "Calling new inside the methods",
+              "A global service locator",
+              "Constructor injection",
+              "Static utility methods"
+            ],
+            "es": [
+              "Hacer new dentro de los métodos",
+              "Un localizador de servicios global",
+              "Inyección por constructor",
+              "Métodos utilitarios estáticos"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "With constructor injection every dependency is a parameter; you cannot create the object without supplying it.",
+            "es": "Con inyección por constructor cada dependencia es un parámetro; no puedes crear el objeto sin proporcionarla."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the composition root?",
+            "es": "¿Qué es la raíz de composición?"
+          },
+          "options": {
+            "en": [
+              "The single place near startup where concrete classes are created and wired together",
+              "The base class of every service",
+              "The first test in a test suite",
+              "The root node of a Composite tree"
+            ],
+            "es": [
+              "El único lugar, cerca del arranque, donde se crean y conectan las clases concretas",
+              "La clase base de todos los servicios",
+              "La primera prueba de una suite",
+              "El nodo raíz de un árbol Composite"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Only the composition root knows concrete implementations; the rest of the code depends on interfaces.",
+            "es": "Solo la raíz de composición conoce las implementaciones concretas; el resto del código depende de interfaces."
+          }
+        },
+        {
+          "question": {
+            "en": "Legacy code calls `LocalDate.now()` deep inside a 200-line method and there are no tests. What is the safest first step?",
+            "es": "Un código heredado llama a `LocalDate.now()` en lo profundo de un método de 200 líneas y no hay pruebas. ¿Cuál es el primer paso más seguro?"
+          },
+          "options": {
+            "en": [
+              "Rewrite the class from scratch with DI",
+              "Add a mocking framework that patches static methods everywhere",
+              "Delete the call",
+              "Move the call into a small protected method and override it in a test subclass"
+            ],
+            "es": [
+              "Reescribir la clase desde cero con inyección de dependencias",
+              "Agregar un framework de mocks que modifique métodos estáticos en todas partes",
+              "Borrar la llamada",
+              "Mover la llamada a un pequeño método protegido y sobrescribirlo en una subclase de prueba"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "Subclass-and-override needs a tiny, low-risk edit and gives you a test; larger refactorings come after.",
+            "es": "La subclase y sobrescritura necesita un cambio pequeño y de bajo riesgo y te da una prueba; las refactorizaciones grandes vienen después."
+          }
+        },
+        {
+          "question": {
+            "en": "An in-memory repository backed by a HashMap, used instead of the database in tests, is a...",
+            "es": "Un repositorio en memoria respaldado por un HashMap, usado en lugar de la base de datos en las pruebas, es un..."
+          },
+          "options": {
+            "en": [
+              "Dummy",
+              "Fake",
+              "Mock",
+              "Stub"
+            ],
+            "es": [
+              "Dummy",
+              "Fake",
+              "Mock",
+              "Stub"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "It is a real, working implementation with a shortcut (no database), which is the definition of a fake.",
+            "es": "Es una implementación real que funciona, con un atajo (sin base de datos), que es la definición de un fake."
+          }
+        },
+        {
+          "question": {
+            "en": "What is the main risk of tests that mock every collaborator and verify every call?",
+            "es": "¿Cuál es el riesgo principal de las pruebas que hacen mock de cada colaborador y verifican cada llamada?"
+          },
+          "options": {
+            "en": [
+              "They run too slowly",
+              "They cannot be written in Java",
+              "They break on harmless refactorings because they pin the implementation",
+              "They need a real database"
+            ],
+            "es": [
+              "Se ejecutan demasiado lento",
+              "No se pueden escribir en Java",
+              "Se rompen con refactorizaciones inofensivas porque fijan la implementación",
+              "Necesitan una base de datos real"
+            ]
+          },
+          "correct": 2,
+          "explanation": {
+            "en": "Interaction-heavy tests describe how the code works, not what it achieves, so they resist exactly the changes refactoring needs.",
+            "es": "Las pruebas cargadas de interacciones describen cómo funciona el código, no lo que logra, así que se resisten justo a los cambios que necesita una refactorización."
+          }
+        },
+        {
+          "question": {
+            "en": "A method reads five fields of `Customer` and none of its own class. Which smell is this?",
+            "es": "Un método lee cinco campos de `Customer` y ninguno de su propia clase. ¿Qué code smell es?"
+          },
+          "options": {
+            "en": [
+              "Feature envy",
+              "God object",
+              "Primitive obsession",
+              "Lapsed listener"
+            ],
+            "es": [
+              "Envidia de características (feature envy)",
+              "Objeto dios",
+              "Obsesión por los primitivos",
+              "Oyente olvidado"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The method wants to live with the data it uses; move it to Customer.",
+            "es": "El método quiere vivir junto a los datos que usa; muévelo a Customer."
+          }
+        },
+        {
+          "question": {
+            "en": "How should you decide how to split a god class?",
+            "es": "¿Cómo deberías decidir cómo dividir una clase dios?"
+          },
+          "options": {
+            "en": [
+              "Alphabetically by method name",
+              "By grouping methods that use the same fields and change for the same reason",
+              "Into one class per method",
+              "By moving all private methods to a utility class"
+            ],
+            "es": [
+              "Alfabéticamente por nombre de método",
+              "Agrupando los métodos que usan los mismos campos y cambian por el mismo motivo",
+              "En una clase por método",
+              "Moviendo todos los métodos privados a una clase utilitaria"
+            ]
+          },
+          "correct": 1,
+          "explanation": {
+            "en": "Cohesion (shared data, shared reason to change) reveals the classes hiding inside; the method-field table makes it visible.",
+            "es": "La cohesión (datos compartidos, mismo motivo de cambio) revela las clases escondidas adentro; la tabla de métodos y campos la hace visible."
+          }
+        },
+        {
+          "question": {
+            "en": "In the booking capstone, which class owns the rule \"bookings of one room must not overlap\"?",
+            "es": "En el proyecto de reservas, ¿qué clase es dueña de la regla \"las reservas de una sala no deben superponerse\"?"
+          },
+          "options": {
+            "en": [
+              "BookingService",
+              "The spy notifier",
+              "Room",
+              "RoomSchedule"
+            ],
+            "es": [
+              "BookingService",
+              "El notificador espía",
+              "Room",
+              "RoomSchedule"
+            ]
+          },
+          "correct": 3,
+          "explanation": {
+            "en": "RoomSchedule is the aggregate for one room and checks overlaps in add(), its only way in; the service just coordinates.",
+            "es": "RoomSchedule es el agregado de una sala y revisa las superposiciones en add(), su única entrada; el servicio solo coordina."
           }
         }
       ]

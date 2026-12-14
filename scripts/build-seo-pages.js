@@ -459,9 +459,9 @@ const ROUTE_PAGES = [
         route: '/oop-design',
         filename: 'oop-design.html',
         title: 'Object-Oriented Design | CS Course Atlas',
-        description: 'Learn object-oriented design in runnable Java 17: requirements to classes with CRC cards, UML class diagrams, association, aggregation and composition, cohesion and coupling, value objects and entities with records, equals and hashCode, composition over inheritance, the Liskov substitution principle, interface segregation, dependency inversion and injection, the Law of Demeter, builder, factory method, adapter, decorator, composite, strategy, observer, command with undo, the state pattern, anti-patterns, and case studies: a parking lot, domain events, refactoring legacy code and API design.',
+        description: 'Learn object-oriented design in runnable Java 17: CRC cards, UML class diagrams, cohesion and coupling, value objects and entities, composition over inheritance, Liskov, interface segregation, dependency injection and the Law of Demeter, case studies like a parking lot, then factory method, abstract factory, builder, prototype, singleton and its problems, adapter, facade, proxy, decorator and composite, strategy, template method, observer, command with undo and memento, visitor and double dispatch, iterator, chain of responsibility, domain-driven design with aggregates, invariants, immutability and bounded contexts, sequence and state diagrams, seams, test doubles and a meeting-room booking capstone.',
         heading: 'Object-Oriented Design',
-        lead: 'Design Java programs that stay easy to change, from modelling to patterns.',
+        lead: 'Design Java programs that stay easy to change, from modelling and patterns to domain design and testability.',
         moduleCategory: 'oop-design'
     },
     {

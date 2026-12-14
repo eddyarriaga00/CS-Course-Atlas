@@ -11014,6 +11014,166 @@
     }
    }
   },
+  "ood-creational-structural": {
+   "series": {
+    "id": "PLlsmxlJgn1HJpa28yHzkBmUY-Ty71ZUGc",
+    "type": "playlist",
+    "title": "Design Patterns",
+    "channel": "Geekific"
+   },
+   "topics": {
+    "Factory Method and Abstract Factory": {
+     "id": "v-GiuMmsXj4",
+     "type": "video",
+     "title": "Abstract Factory Pattern – Design Patterns (ep 5)",
+     "channel": "Christopher Okhravi"
+    },
+    "Builder and Prototype": {
+     "id": "MaY_MDdWkQw",
+     "type": "video",
+     "title": "The Builder Pattern Explained and Implemented in Java | Creational Design Patterns | Geekific",
+     "channel": "Geekific"
+    },
+    "Singleton and Its Problems": {
+     "id": "hUE_j6q0LTQ",
+     "type": "video",
+     "title": "Singleton Pattern – Design Patterns (ep 6)",
+     "channel": "Christopher Okhravi"
+    },
+    "Adapter, Facade and Proxy": {
+     "id": "hTC3rmRBIxs",
+     "type": "video",
+     "title": "Proxy vs Adapter vs Facade Pattern | Code Walks 012",
+     "channel": "Christopher Okhravi"
+    },
+    "Decorator and Composite in Depth": {
+     "id": "EECfgFQ44Kg",
+     "type": "video",
+     "title": "Difference Between Composite and Decorator Pattern – Design Patterns (ep 15)",
+     "channel": "Christopher Okhravi"
+    }
+   }
+  },
+  "ood-behavioral-patterns": {
+   "series": {
+    "id": "PLrhzvIcii6GNjpARdnO4ueTUAVR9eMBpc",
+    "type": "playlist",
+    "title": "Design Patterns in Object Oriented Programming",
+    "channel": "Christopher Okhravi"
+   },
+   "topics": {
+    "Strategy and Template Method": {
+     "id": "7ocpwK9uesw",
+     "type": "video",
+     "title": "Template Method Pattern – Design Patterns (ep 13)",
+     "channel": "Christopher Okhravi"
+    },
+    "Observer and Event Notification": {
+     "id": "-oLDJ2dbadA",
+     "type": "video",
+     "title": "The Observer Pattern Explained and Implemented in Java | Behavioral Design Patterns | Geekific",
+     "channel": "Geekific"
+    },
+    "Command, Undo and Memento": {
+     "id": "_Q5rXfGuyLQ",
+     "type": "video",
+     "title": "The Memento Pattern Explained and Implemented in Java | Behavioral Design Patterns | Geekific",
+     "channel": "Geekific"
+    },
+    "Visitor and Double Dispatch": {
+     "id": "UQP5XqMqtqQ",
+     "type": "video",
+     "title": "The Visitor Pattern Explained and Implemented in Java | Behavioral Design Patterns | Geekific",
+     "channel": "Geekific"
+    },
+    "Iterator and Chain of Responsibility": {
+     "id": "FafNcoBvVQo",
+     "type": "video",
+     "title": "The Chain of Responsibility Pattern Explained & Implemented | Behavioral Design Patterns | Geekific",
+     "channel": "Geekific"
+    }
+   }
+  },
+  "ood-domain-modelling": {
+   "series": {
+    "id": "PLzYkqgWkHPKDpXETRRsFv2F9ht6XdAF3v",
+    "type": "playlist",
+    "title": "Domain-Driven Design",
+    "channel": "Amichai Mantinband"
+   },
+   "topics": {
+    "Entities and Value Objects in Depth": {
+     "id": "xFl-QQZJFTA",
+     "type": "video",
+     "title": "DDD Building Blocks",
+     "channel": "Drawing Boxes"
+    },
+    "Aggregates and Invariants": {
+     "id": "zlFqjD2LKlE",
+     "type": "video",
+     "title": "The One Question To Haunt Everyone: What is a DDD Aggregate? - Thomas Ploch - DDD Europe 2022",
+     "channel": "Domain-Driven Design Europe"
+    },
+    "Immutability and Defensive Copies": {
+     "id": "qbNMAJvv7qI",
+     "type": "video",
+     "title": "Immutable Classes and Objects in Java",
+     "channel": "Neso Academy"
+    },
+    "Bounded Contexts and Ubiquitous Language": {
+     "id": "am-HXycfalo",
+     "type": "video",
+     "title": "Bounded Contexts - Eric Evans - DDD Europe 2020",
+     "channel": "Domain-Driven Design Europe"
+    },
+    "Sequence and State Diagrams as Text": {
+     "id": "XIQKt5Bs7II",
+     "type": "video",
+     "title": "UML Behavioral Diagrams: Sequence - Georgia Tech - Software Development Process",
+     "channel": "Udacity"
+    }
+   }
+  },
+  "ood-testable-design": {
+   "series": {
+    "id": "PLlsmxlJgn1HIcTv3tsRGhVmCOWGFUm_HQ",
+    "type": "playlist",
+    "title": "Anti-Patterns",
+    "channel": "Geekific"
+   },
+   "topics": {
+    "Dependency Injection and Composition Roots": {
+     "id": "RlfLCWKxHJ0",
+     "type": "video",
+     "title": "The Clean Code Talks - Don't Look For Things!",
+     "channel": "Google TechTalks"
+    },
+    "Interfaces and Seams": {
+     "id": "XcT4yYu_TTs",
+     "type": "video",
+     "title": "How to Write Clean, Testable Code",
+     "channel": "Google TechTalks"
+    },
+    "Test Doubles: Stubs, Fakes, Spies and Mocks": {
+     "id": "oFBkzrwwwW8",
+     "type": "video",
+     "title": "Mocks vs. Fakes vs. Stubs | Mocking in Java | Mock Frameworks | Geekific",
+     "channel": "Geekific"
+    },
+    "God Objects and Other Design Anti-patterns": {
+     "id": "6gwIDiUk2h4",
+     "type": "video",
+     "title": "Is an Anemic Domain Model an Anti-Pattern?",
+     "channel": "Milan Jovanović"
+    },
+    "Capstone: A Meeting Room Booking System": {
+     "id": "MRx40JVmmF4",
+     "type": "video",
+     "title": "Mock Low Level System Design Interview with Qualcomm Sr. Engineer - Design Meeting Scheduler",
+     "channel": "Concept && Coding - by Shrayansh"
+    }
+   }
+  },
   "pl-paradigms": {
    "series": {
     "id": "sqV3pL5x8PI",
