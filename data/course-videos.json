@@ -7828,6 +7828,166 @@
     }
    }
   },
+  "ip-strings-intervals": {
+   "series": {
+    "id": "PLot-Xpze53leOBgcVsJBEGrHPd_7x_koV",
+    "type": "playlist",
+    "title": "Sliding Window",
+    "channel": "NeetCode"
+   },
+   "topics": {
+    "String Patterns": {
+     "id": "XYQecbcd6_c",
+     "type": "video",
+     "title": "Longest Palindromic Substring - Python - Leetcode 5",
+     "channel": "NeetCode"
+    },
+    "Sliding Window in Depth": {
+     "id": "jSto0O4AJbM",
+     "type": "video",
+     "title": "Minimum Window Substring - Airbnb Interview Question - Leetcode 76",
+     "channel": "NeetCode"
+    },
+    "Two Pointers in Depth": {
+     "id": "ZI2z5pq0TqA",
+     "type": "video",
+     "title": "Trapping Rain Water - Google Interview Question - Leetcode 42",
+     "channel": "NeetCode"
+    },
+    "Interval Scheduling": {
+     "id": "FdzJmTCVyJU",
+     "type": "video",
+     "title": "Meeting Rooms II - Leetcode 253 - Python",
+     "channel": "NeetCode"
+    },
+    "Prefix Sums and Hashing Tricks": {
+     "id": "OKcrLfR-8mE",
+     "type": "video",
+     "title": "Continuous Subarray Sum - Leetcode 523 - Python",
+     "channel": "NeetCode"
+    }
+   }
+  },
+  "ip-dynamic-programming": {
+   "series": {
+    "id": "PLot-Xpze53lcvx_tjrr_m2lgD2NsRHlNO",
+    "type": "playlist",
+    "title": "Dynamic Programming",
+    "channel": "NeetCode"
+   },
+   "topics": {
+    "Recognizing and Framing DP": {
+     "id": "aPQY__2H3tE",
+     "type": "video",
+     "title": "5 Simple Steps for Solving Dynamic Programming Problems",
+     "channel": "Reducible"
+    },
+    "Knapsack Patterns": {
+     "id": "IsvocB5BJhw",
+     "type": "video",
+     "title": "Partition Equal Subset Sum - Dynamic Programming - Leetcode 416 - Python",
+     "channel": "NeetCode"
+    },
+    "Longest Increasing Subsequence": {
+     "id": "cjWnW0hdF1Y",
+     "type": "video",
+     "title": "Longest Increasing Subsequence - Dynamic Programming - Leetcode 300",
+     "channel": "NeetCode"
+    },
+    "Interval DP": {
+     "id": "VFskby7lUbw",
+     "type": "video",
+     "title": "Burst Baloons - Dynamic Programming - Leetcode 312 - Python",
+     "channel": "NeetCode"
+    },
+    "Top-Down vs Bottom-Up, Out Loud": {
+     "id": "oBt53YbR9Kk",
+     "type": "video",
+     "title": "Dynamic Programming - Learn to Solve Algorithmic Problems & Coding Challenges",
+     "channel": "freeCodeCamp.org"
+    }
+   }
+  },
+  "ip-system-design": {
+   "series": {
+    "id": "PLCRMIe5FDPseVvwzRiCQBmNOVUIZSSkP8",
+    "type": "playlist",
+    "title": "System Design Interview",
+    "channel": "ByteByteGo"
+   },
+   "topics": {
+    "Requirements and Scope": {
+     "id": "i7twT3x5yv8",
+     "type": "video",
+     "title": "System Design Interview: A Step-By-Step Guide",
+     "channel": "ByteByteGo"
+    },
+    "Back-of-the-Envelope Estimation": {
+     "id": "UC5xf8FbdJc",
+     "type": "video",
+     "title": "Back-Of-The-Envelope Estimation / Capacity Planning",
+     "channel": "ByteByteGo"
+    },
+    "APIs and Data Models": {
+     "id": "_gQaygjm_hg",
+     "type": "video",
+     "title": "Good APIs Vs Bad APIs: 7 Tips for API Design",
+     "channel": "ByteByteGo"
+    },
+    "Scaling and Caching": {
+     "id": "dGAgxozNWFE",
+     "type": "video",
+     "title": "Cache Systems Every Developer Should Know",
+     "channel": "ByteByteGo"
+    },
+    "Designing a URL Shortener and a News Feed": {
+     "id": "qSJAvd5Mgio",
+     "type": "video",
+     "title": "Design a URL Shortener (Bitly) - System Design Interview",
+     "channel": "NeetCodeIO"
+    }
+   }
+  },
+  "ip-behavioral-offers": {
+   "series": {
+    "id": "PLCcteVWYyBtv4QW6AiYbrqcvFOOgIknM3",
+    "type": "playlist",
+    "title": "BEHAVIOURAL INTERVIEW QUESTIONS & ANSWERS - How to ANSWER BEHAVIORAL INTERVIEW QUESTIONS!",
+    "channel": "CareerVidz"
+   },
+   "topics": {
+    "Behavioral Questions and STAR Stories": {
+     "id": "6b6_gnSulmU",
+     "type": "video",
+     "title": "\"TELL ME ABOUT A TIME...\" Interview Questions! (How to ANSWER BEHAVIORAL Interview Questions!)",
+     "channel": "CareerVidz"
+    },
+    "Communicating Trade-offs": {
+     "id": "1nENigGr-a0",
+     "type": "video",
+     "title": "System Design Was HARD - Until You Knew the Trade-Offs",
+     "channel": "ByteByteGo"
+    },
+    "Debugging Under Pressure": {
+     "id": "J8uAiZJMfzQ",
+     "type": "video",
+     "title": "Debugging Like A Pro",
+     "channel": "ByteByteGo"
+    },
+    "A Full Mock Interview": {
+     "id": "1qw5ITr3k9E",
+     "type": "video",
+     "title": "Software Engineering Job Interview – Full Mock Interview",
+     "channel": "freeCodeCamp.org"
+    },
+    "Resumes and Offers": {
+     "id": "J30wmYgzVXM",
+     "type": "video",
+     "title": "How to Negotiate Salary after Job Offer | 5 Practical Tips",
+     "channel": "Jeff Su"
+    }
+   }
+  },
   "os-processes": {
    "series": {
     "id": "PLBlnK6fEyqRiVhbXDGLXDk_OQAeuVcp2O",

@@ -29839,6 +29839,84 @@
      "3"
     ]
    ]
+  },
+  {
+   "id": "ip-longest-consecutive",
+   "title": {
+    "en": "Longest consecutive sequence",
+    "es": "Secuencia consecutiva más larga"
+   },
+   "prompt": {
+    "en": "Write `longest_consecutive(nums)` returning the length of the longest run of consecutive integers that appear in `nums` (in any order; duplicates allowed). Aim for O(n).",
+    "es": "Escribe `longest_consecutive(nums)` que devuelva la longitud de la racha más larga de enteros consecutivos que aparecen en `nums` (en cualquier orden; puede haber duplicados). Busca O(n)."
+   },
+   "starter": "def longest_consecutive(nums):\n    # only counts runs that are adjacent in the list\n    best = run = 0\n    for i, x in enumerate(nums):\n        run = run + 1 if i and x == nums[i - 1] + 1 else 1\n        best = max(best, run)\n    return best\n",
+   "solution": "def longest_consecutive(nums):\n    s = set(nums)\n    best = 0\n    for x in s:\n        if x - 1 not in s:\n            length = 1\n            while x + length in s:\n                length += 1\n            best = max(best, length)\n    return best\n",
+   "hint": {
+    "en": "Pattern: hash set. Start counting only at numbers whose predecessor is missing, and walk up while the next number is in the set.",
+    "es": "Patrón: conjunto hash. Empieza a contar solo en los números cuyo predecesor no está y avanza mientras el siguiente número esté en el conjunto."
+   },
+   "tests": [
+    [
+     "longest_consecutive([100, 4, 200, 1, 3, 2])",
+     "4"
+    ],
+    [
+     "longest_consecutive([0, 3, 7, 2, 5, 8, 4, 6, 0, 1])",
+     "9"
+    ],
+    [
+     "longest_consecutive([])",
+     "0"
+    ],
+    [
+     "longest_consecutive([1, 2, 0, 1])",
+     "3"
+    ],
+    [
+     "longest_consecutive([9, -1, -2, 10])",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "ip-pair-sum-sorted",
+   "title": {
+    "en": "Pair sum in a sorted list",
+    "es": "Suma de un par en una lista ordenada"
+   },
+   "prompt": {
+    "en": "Write `pair_sum_sorted(nums, target)`: `nums` is sorted ascending. Return a tuple `(i, j)` with `i < j` and `nums[i] + nums[j] == target`, choosing the pair found by moving two pointers inward from both ends; return `None` if no pair exists. Use O(1) extra space.",
+    "es": "Escribe `pair_sum_sorted(nums, target)`: `nums` está ordenada de forma ascendente. Devuelve una tupla `(i, j)` con `i < j` y `nums[i] + nums[j] == target`, eligiendo el par que se encuentra moviendo dos punteros hacia adentro desde ambos extremos; devuelve `None` si no existe ningún par. Usa espacio extra O(1)."
+   },
+   "starter": "def pair_sum_sorted(nums, target):\n    # only checks neighbouring pairs\n    for i in range(len(nums) - 1):\n        if nums[i] + nums[i + 1] == target:\n            return (i, i + 1)\n    return None\n",
+   "solution": "def pair_sum_sorted(nums, target):\n    lo, hi = 0, len(nums) - 1\n    while lo < hi:\n        s = nums[lo] + nums[hi]\n        if s == target:\n            return (lo, hi)\n        if s < target:\n            lo += 1\n        else:\n            hi -= 1\n    return None\n",
+   "hint": {
+    "en": "Pattern: two pointers. If the sum is too small move `lo` right; if too big move `hi` left; stop when they meet.",
+    "es": "Patrón: dos punteros. Si la suma es muy pequeña mueve `lo` a la derecha; si es muy grande mueve `hi` a la izquierda; detente cuando se crucen."
+   },
+   "tests": [
+    [
+     "pair_sum_sorted([2, 7, 11, 15], 9)",
+     "(0, 1)"
+    ],
+    [
+     "pair_sum_sorted([1, 3, 4, 6, 8], 10)",
+     "(2, 3)"
+    ],
+    [
+     "pair_sum_sorted([1, 2], 5)",
+     "None"
+    ],
+    [
+     "pair_sum_sorted([-3, -1, 0, 2, 5], 2)",
+     "(0, 4)"
+    ],
+    [
+     "pair_sum_sorted([], 1)",
+     "None"
+    ]
+   ]
   }
  ],
  "ip-patterns": [
@@ -30005,6 +30083,84 @@
      "[[1, 2], [5, 6]]"
     ]
    ]
+  },
+  {
+   "id": "ip-ship-capacity",
+   "title": {
+    "en": "Ship within D days",
+    "es": "Enviar en D días"
+   },
+   "prompt": {
+    "en": "Write `ship_capacity(weights, days)`: packages must ship in the given order, and each day the ship carries consecutive packages whose total is at most its capacity. Return the smallest capacity that ships everything within `days` days.",
+    "es": "Escribe `ship_capacity(weights, days)`: los paquetes deben enviarse en el orden dado y cada día el barco lleva paquetes consecutivos cuyo total no supere su capacidad. Devuelve la menor capacidad que envía todo en `days` días."
+   },
+   "starter": "def ship_capacity(weights, days):\n    # average load, ignores order and the heaviest package\n    return -(-sum(weights) // days)\n",
+   "solution": "def ship_capacity(weights, days):\n    def feasible(cap):\n        used, load = 1, 0\n        for w in weights:\n            if load + w > cap:\n                used += 1\n                load = 0\n            load += w\n        return used <= days\n    lo, hi = max(weights), sum(weights)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if feasible(mid):\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo\n",
+   "hint": {
+    "en": "Pattern: binary search on the answer between `max(weights)` and `sum(weights)`, with a greedy `feasible(cap)` that counts days.",
+    "es": "Patrón: búsqueda binaria sobre la respuesta entre `max(weights)` y `sum(weights)`, con un `feasible(cap)` voraz que cuenta los días."
+   },
+   "tests": [
+    [
+     "ship_capacity([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5)",
+     "15"
+    ],
+    [
+     "ship_capacity([3, 2, 2, 4, 1, 4], 3)",
+     "6"
+    ],
+    [
+     "ship_capacity([1, 2, 3, 1, 1], 4)",
+     "3"
+    ],
+    [
+     "ship_capacity([10, 1, 1], 3)",
+     "10"
+    ],
+    [
+     "ship_capacity([5], 1)",
+     "5"
+    ]
+   ]
+  },
+  {
+   "id": "ip-next-greater",
+   "title": {
+    "en": "Next greater element",
+    "es": "Siguiente elemento mayor"
+   },
+   "prompt": {
+    "en": "Write `next_greater(nums)` returning a list where position i holds the first value to the right of `nums[i]` that is strictly greater, or -1 if there is none. Aim for O(n).",
+    "es": "Escribe `next_greater(nums)` que devuelva una lista donde la posición i tenga el primer valor a la derecha de `nums[i]` que sea estrictamente mayor, o -1 si no hay ninguno. Busca O(n)."
+   },
+   "starter": "def next_greater(nums):\n    # only looks at the immediate neighbour\n    return [nums[i + 1] if i + 1 < len(nums) and nums[i + 1] > nums[i] else -1 for i in range(len(nums))]\n",
+   "solution": "def next_greater(nums):\n    out = [-1] * len(nums)\n    stack = []\n    for i, x in enumerate(nums):\n        while stack and nums[stack[-1]] < x:\n            out[stack.pop()] = x\n        stack.append(i)\n    return out\n",
+   "hint": {
+    "en": "Pattern: monotonic decreasing stack of indices. When a bigger value arrives, pop every smaller index and record the answer for it.",
+    "es": "Patrón: pila monótona decreciente de índices. Cuando llega un valor mayor, saca cada índice menor y registra su respuesta."
+   },
+   "tests": [
+    [
+     "next_greater([2, 1, 2, 4, 3])",
+     "[4, 2, 4, -1, -1]"
+    ],
+    [
+     "next_greater([5, 4, 3])",
+     "[-1, -1, -1]"
+    ],
+    [
+     "next_greater([])",
+     "[]"
+    ],
+    [
+     "next_greater([1, 3, 2, 4])",
+     "[3, 4, 4, -1]"
+    ],
+    [
+     "next_greater([2, 2, 3])",
+     "[3, 3, -1]"
+    ]
+   ]
   }
  ],
  "ip-trees-graphs": [
@@ -30167,6 +30323,84 @@
      "[-1]"
     ]
    ]
+  },
+  {
+   "id": "ip-rotting-oranges",
+   "title": {
+    "en": "Rotting oranges",
+    "es": "Naranjas podridas"
+   },
+   "prompt": {
+    "en": "Write `oranges_rotting(grid)`: `grid` is a list of lists with 0 = empty, 1 = fresh, 2 = rotten. Each minute, fresh oranges next to a rotten one (up, down, left, right) become rotten. Return the minutes until no fresh orange is left, or -1 if that is impossible. Do not assume you may modify the input.",
+    "es": "Escribe `oranges_rotting(grid)`: `grid` es una lista de listas con 0 = vacío, 1 = fresca, 2 = podrida. Cada minuto, las naranjas frescas junto a una podrida (arriba, abajo, izquierda, derecha) se pudren. Devuelve los minutos hasta que no quede ninguna naranja fresca, o -1 si es imposible. No supongas que puedes modificar la entrada."
+   },
+   "starter": "def oranges_rotting(grid):\n    # counts fresh oranges instead of simulating the spread\n    return sum(row.count(1) for row in grid)\n",
+   "solution": "from collections import deque\n\ndef oranges_rotting(grid):\n    g = [row[:] for row in grid]\n    rows, cols = len(g), len(g[0]) if g else 0\n    q = deque()\n    fresh = 0\n    for r in range(rows):\n        for c in range(cols):\n            if g[r][c] == 2:\n                q.append((r, c))\n            elif g[r][c] == 1:\n                fresh += 1\n    minutes = 0\n    while q and fresh:\n        for _ in range(len(q)):\n            r, c = q.popleft()\n            for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n                nr, nc = r + dr, c + dc\n                if 0 <= nr < rows and 0 <= nc < cols and g[nr][nc] == 1:\n                    g[nr][nc] = 2\n                    fresh -= 1\n                    q.append((nr, nc))\n        minutes += 1\n    return minutes if fresh == 0 else -1\n",
+   "hint": {
+    "en": "Pattern: multi-source BFS. Enqueue every rotten orange first, process the queue level by level (one level = one minute), and count fresh oranges to detect the impossible case.",
+    "es": "Patrón: BFS de múltiples orígenes. Encola primero cada naranja podrida, procesa la cola nivel por nivel (un nivel = un minuto) y cuenta las naranjas frescas para detectar el caso imposible."
+   },
+   "tests": [
+    [
+     "oranges_rotting([[2, 1, 1], [1, 1, 0], [0, 1, 1]])",
+     "4"
+    ],
+    [
+     "oranges_rotting([[2, 1, 1], [0, 1, 1], [1, 0, 1]])",
+     "-1"
+    ],
+    [
+     "oranges_rotting([[0, 2]])",
+     "0"
+    ],
+    [
+     "oranges_rotting([[1]])",
+     "-1"
+    ],
+    [
+     "oranges_rotting([[2, 1, 1, 1, 2]])",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "ip-kth-largest",
+   "title": {
+    "en": "Kth largest element",
+    "es": "K-ésimo elemento más grande"
+   },
+   "prompt": {
+    "en": "Write `kth_largest(nums, k)` returning the k-th largest value in `nums` (1 <= k <= len(nums); duplicates count separately). Aim for O(n log k) with a heap.",
+    "es": "Escribe `kth_largest(nums, k)` que devuelva el k-ésimo valor más grande de `nums` (1 <= k <= len(nums); los duplicados cuentan por separado). Busca O(n log k) con un heap."
+   },
+   "starter": "def kth_largest(nums, k):\n    # k-th largest DISTINCT value\n    return sorted(set(nums), reverse=True)[k - 1]\n",
+   "solution": "import heapq\n\ndef kth_largest(nums, k):\n    heap = []\n    for x in nums:\n        heapq.heappush(heap, x)\n        if len(heap) > k:\n            heapq.heappop(heap)\n    return heap[0]\n",
+   "hint": {
+    "en": "Pattern: size-k min-heap. Push each value and pop when the heap exceeds k; the root is then the k-th largest.",
+    "es": "Patrón: min-heap de tamaño k. Agrega cada valor y saca cuando el heap supere k; la raíz es entonces el k-ésimo más grande."
+   },
+   "tests": [
+    [
+     "kth_largest([3, 2, 1, 5, 6, 4], 2)",
+     "5"
+    ],
+    [
+     "kth_largest([3, 2, 3, 1, 2, 4, 5, 5, 6], 4)",
+     "4"
+    ],
+    [
+     "kth_largest([7], 1)",
+     "7"
+    ],
+    [
+     "kth_largest([2, 2, 2], 3)",
+     "2"
+    ],
+    [
+     "kth_largest([-1, -5, 0], 3)",
+     "-5"
+    ]
+   ]
   }
  ],
  "ip-advanced": [
@@ -30327,6 +30561,1024 @@
     [
      "can_jump([1, 0, 1])",
      "False"
+    ]
+   ]
+  },
+  {
+   "id": "ip-house-robber",
+   "title": {
+    "en": "House robber",
+    "es": "House robber"
+   },
+   "prompt": {
+    "en": "Write `rob(houses)` returning the maximum total you can take from a row of houses without taking from two adjacent houses. Use O(1) extra space.",
+    "es": "Escribe `rob(houses)` que devuelva el total máximo que puedes tomar de una fila de casas sin tomar de dos casas adyacentes. Usa espacio extra O(1)."
+   },
+   "starter": "def rob(houses):\n    # takes every other house starting at 0\n    return sum(houses[::2])\n",
+   "solution": "def rob(houses):\n    prev, cur = 0, 0\n    for h in houses:\n        prev, cur = cur, max(cur, prev + h)\n    return cur\n",
+   "hint": {
+    "en": "Pattern: 1D DP with two variables. At each house keep the better of skipping it (`cur`) or robbing it (`prev + h`).",
+    "es": "Patrón: PD 1D con dos variables. En cada casa quédate con lo mejor entre saltarla (`cur`) o robarla (`prev + h`)."
+   },
+   "tests": [
+    [
+     "rob([1, 2, 3, 1])",
+     "4"
+    ],
+    [
+     "rob([2, 7, 9, 3, 1])",
+     "12"
+    ],
+    [
+     "rob([])",
+     "0"
+    ],
+    [
+     "rob([2, 1, 1, 2])",
+     "4"
+    ],
+    [
+     "rob([5])",
+     "5"
+    ]
+   ]
+  },
+  {
+   "id": "ip-subsets",
+   "title": {
+    "en": "Subsets",
+    "es": "Subconjuntos"
+   },
+   "prompt": {
+    "en": "Write `subsets(nums)` for a list of distinct numbers, returning every subset as a sorted list, with the list of subsets itself sorted (so `[]` comes first).",
+    "es": "Escribe `subsets(nums)` para una lista de números distintos, devolviendo cada subconjunto como una lista ordenada, con la lista de subconjuntos también ordenada (así `[]` va primero)."
+   },
+   "starter": "def subsets(nums):\n    # only the empty set and single elements\n    return sorted([[]] + [[x] for x in nums])\n",
+   "solution": "def subsets(nums):\n    nums = sorted(nums)\n    out, path = [], []\n    def go(start):\n        out.append(path[:])\n        for i in range(start, len(nums)):\n            path.append(nums[i])\n            go(i + 1)\n            path.pop()\n    go(0)\n    return sorted(out)\n",
+   "hint": {
+    "en": "Pattern: choose-explore-unchoose with a start index. Record `path[:]` at every call, recurse with `i + 1`, then pop.",
+    "es": "Patrón: elegir-explorar-deshacer con un índice de inicio. Registra `path[:]` en cada llamada, haz la recursión con `i + 1` y luego saca el elemento."
+   },
+   "tests": [
+    [
+     "subsets([1, 2, 3])",
+     "[[], [1], [1, 2], [1, 2, 3], [1, 3], [2], [2, 3], [3]]"
+    ],
+    [
+     "subsets([])",
+     "[[]]"
+    ],
+    [
+     "subsets([5])",
+     "[[], [5]]"
+    ],
+    [
+     "subsets([3, 1])",
+     "[[], [1], [1, 3], [3]]"
+    ]
+   ]
+  }
+ ],
+ "ip-strings-intervals": [
+  {
+   "id": "ip-min-window",
+   "title": {
+    "en": "Minimum window substring",
+    "es": "Ventana mínima de una subcadena"
+   },
+   "prompt": {
+    "en": "Write `min_window(s, t)` returning the shortest substring of `s` that contains every character of `t` (with multiplicity). Return `\"\"` if there is none. If several have the same length, return the leftmost.",
+    "es": "Escribe `min_window(s, t)` que devuelva la subcadena más corta de `s` que contenga cada carácter de `t` (con su multiplicidad). Devuelve `\"\"` si no hay ninguna. Si varias tienen la misma longitud, devuelve la de más a la izquierda."
+   },
+   "starter": "def min_window(s, t):\n    # only checks the whole string\n    from collections import Counter\n    have, need = Counter(s), Counter(t)\n    return s if all(have[c] >= k for c, k in need.items()) else \"\"\n",
+   "solution": "from collections import Counter\n\ndef min_window(s, t):\n    need, missing = Counter(t), len(t)\n    left, best = 0, None\n    for right, ch in enumerate(s):\n        if need[ch] > 0:\n            missing -= 1\n        need[ch] -= 1\n        while missing == 0:\n            if best is None or right - left < best[1] - best[0]:\n                best = (left, right)\n            need[s[left]] += 1\n            if need[s[left]] > 0:\n                missing += 1\n            left += 1\n    return \"\" if best is None else s[best[0]:best[1] + 1]\n",
+   "hint": {
+    "en": "Pattern: variable sliding window. Keep `need` counts and `missing`; grow `right`, and while `missing == 0` record the window and shrink from `left`.",
+    "es": "Patrón: ventana deslizante variable. Mantén los conteos `need` y `missing`; haz crecer `right` y, mientras `missing == 0`, registra la ventana y encoge desde `left`."
+   },
+   "tests": [
+    [
+     "min_window('ADOBECODEBANC', 'ABC')",
+     "'BANC'"
+    ],
+    [
+     "min_window('a', 'a')",
+     "'a'"
+    ],
+    [
+     "min_window('a', 'aa')",
+     "''"
+    ],
+    [
+     "min_window('aaflslflsldkalskaaa', 'aaa')",
+     "'aaa'"
+    ],
+    [
+     "min_window('abcabdebac', 'cda')",
+     "'cabd'"
+    ]
+   ]
+  },
+  {
+   "id": "ip-trap-water",
+   "title": {
+    "en": "Trapping rain water",
+    "es": "Agua de lluvia atrapada"
+   },
+   "prompt": {
+    "en": "Write `trap(heights)` returning how many units of water are trapped between the bars after rain. Aim for O(n) time and O(1) extra space.",
+    "es": "Escribe `trap(heights)` que devuelva cuántas unidades de agua quedan atrapadas entre las barras después de la lluvia. Busca tiempo O(n) y espacio extra O(1)."
+   },
+   "starter": "def trap(heights):\n    # only looks at the left maximum\n    water, lmax = 0, 0\n    for h in heights:\n        lmax = max(lmax, h)\n        water += lmax - h\n    return water\n",
+   "solution": "def trap(heights):\n    lo, hi = 0, len(heights) - 1\n    lmax = rmax = water = 0\n    while lo < hi:\n        if heights[lo] < heights[hi]:\n            lmax = max(lmax, heights[lo])\n            water += lmax - heights[lo]\n            lo += 1\n        else:\n            rmax = max(rmax, heights[hi])\n            water += rmax - heights[hi]\n            hi -= 1\n    return water\n",
+   "hint": {
+    "en": "Pattern: two pointers from both ends. Move the lower side; the water there is its running maximum minus its height.",
+    "es": "Patrón: dos punteros desde los extremos. Mueve el lado más bajo; el agua ahí es su máximo acumulado menos su altura."
+   },
+   "tests": [
+    [
+     "trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1])",
+     "6"
+    ],
+    [
+     "trap([4, 2, 0, 3, 2, 5])",
+     "9"
+    ],
+    [
+     "trap([])",
+     "0"
+    ],
+    [
+     "trap([5, 4, 3])",
+     "0"
+    ],
+    [
+     "trap([2, 0, 2])",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "ip-meeting-rooms",
+   "title": {
+    "en": "Meeting rooms II",
+    "es": "Salas de reuniones II"
+   },
+   "prompt": {
+    "en": "Write `min_rooms(meetings)` where each meeting is `[start, end)` (a meeting ending at t frees its room for one starting at t). Return the minimum number of rooms needed.",
+    "es": "Escribe `min_rooms(meetings)` donde cada reunión es `[inicio, fin)` (una reunión que termina en t libera su sala para una que empieza en t). Devuelve la cantidad mínima de salas necesaria."
+   },
+   "starter": "def min_rooms(meetings):\n    # counts meetings that overlap the first one only\n    if not meetings:\n        return 0\n    s0, e0 = meetings[0]\n    return 1 + sum(1 for s, e in meetings[1:] if s < e0 and s0 < e)\n",
+   "solution": "import heapq\n\ndef min_rooms(meetings):\n    ends = []\n    for start, end in sorted(meetings):\n        if ends and ends[0] <= start:\n            heapq.heapreplace(ends, end)\n        else:\n            heapq.heappush(ends, end)\n    return len(ends)\n",
+   "hint": {
+    "en": "Pattern: sort by start and keep a min-heap of end times (or sweep sorted events with ends before starts). The heap size is the answer.",
+    "es": "Patrón: ordena por inicio y mantén un min-heap de horas de fin (o barre eventos ordenados con los fines antes que los inicios). El tamaño del heap es la respuesta."
+   },
+   "tests": [
+    [
+     "min_rooms([[0, 30], [5, 10], [15, 20]])",
+     "2"
+    ],
+    [
+     "min_rooms([[7, 10], [2, 4]])",
+     "1"
+    ],
+    [
+     "min_rooms([])",
+     "0"
+    ],
+    [
+     "min_rooms([[1, 5], [5, 8], [2, 6], [6, 9]])",
+     "2"
+    ],
+    [
+     "min_rooms([[1, 10], [2, 3], [4, 5], [2, 9]])",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "ip-insert-interval",
+   "title": {
+    "en": "Insert interval",
+    "es": "Insertar un intervalo"
+   },
+   "prompt": {
+    "en": "Write `insert(intervals, new)`: `intervals` is sorted by start and non-overlapping. Insert `new` and merge overlaps (touching intervals like [1, 2] and [2, 3] merge). Return a new list of lists.",
+    "es": "Escribe `insert(intervals, new)`: `intervals` está ordenada por inicio y sin solapamientos. Inserta `new` y une los solapamientos (los intervalos que se tocan, como [1, 2] y [2, 3], se unen). Devuelve una lista nueva de listas."
+   },
+   "starter": "def insert(intervals, new):\n    # appends and sorts, but never merges\n    return sorted(intervals + [new])\n",
+   "solution": "def insert(intervals, new):\n    out, i, n = [], 0, len(intervals)\n    start, end = new\n    while i < n and intervals[i][1] < start:\n        out.append(list(intervals[i]))\n        i += 1\n    while i < n and intervals[i][0] <= end:\n        start = min(start, intervals[i][0])\n        end = max(end, intervals[i][1])\n        i += 1\n    out.append([start, end])\n    out.extend(list(iv) for iv in intervals[i:])\n    return out\n",
+   "hint": {
+    "en": "Pattern: three phases. Copy intervals ending before `new` starts, merge every interval whose start is <= the merged end, then copy the rest.",
+    "es": "Patrón: tres fases. Copia los intervalos que terminan antes de que empiece `new`, une cada intervalo cuyo inicio sea <= el fin unido y luego copia el resto."
+   },
+   "tests": [
+    [
+     "insert([[1, 3], [6, 9]], [2, 5])",
+     "[[1, 5], [6, 9]]"
+    ],
+    [
+     "insert([[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], [4, 8])",
+     "[[1, 2], [3, 10], [12, 16]]"
+    ],
+    [
+     "insert([], [5, 7])",
+     "[[5, 7]]"
+    ],
+    [
+     "insert([[1, 5]], [6, 8])",
+     "[[1, 5], [6, 8]]"
+    ],
+    [
+     "insert([[3, 5]], [1, 2])",
+     "[[1, 2], [3, 5]]"
+    ],
+    [
+     "insert([[1, 2], [3, 4]], [2, 3])",
+     "[[1, 4]]"
+    ]
+   ]
+  },
+  {
+   "id": "ip-subarrays-div-k",
+   "title": {
+    "en": "Subarray sums divisible by k",
+    "es": "Sumas de subarreglos divisibles por k"
+   },
+   "prompt": {
+    "en": "Write `subarrays_div_by_k(nums, k)` returning how many non-empty contiguous subarrays have a sum divisible by `k` (k >= 1; numbers may be negative). Aim for O(n).",
+    "es": "Escribe `subarrays_div_by_k(nums, k)` que devuelva cuántos subarreglos contiguos no vacíos tienen una suma divisible por `k` (k >= 1; puede haber números negativos). Busca O(n)."
+   },
+   "starter": "def subarrays_div_by_k(nums, k):\n    # counts single elements only\n    return sum(1 for x in nums if x % k == 0)\n",
+   "solution": "def subarrays_div_by_k(nums, k):\n    seen = {0: 1}\n    prefix = count = 0\n    for x in nums:\n        prefix = (prefix + x) % k\n        count += seen.get(prefix, 0)\n        seen[prefix] = seen.get(prefix, 0) + 1\n    return count\n",
+   "hint": {
+    "en": "Pattern: prefix remainders in a hash map. Two prefixes with the same remainder bound a valid subarray; start with `{0: 1}`.",
+    "es": "Patrón: residuos prefijos en un mapa hash. Dos prefijos con el mismo residuo delimitan un subarreglo válido; empieza con `{0: 1}`."
+   },
+   "tests": [
+    [
+     "subarrays_div_by_k([4, 5, 0, -2, -3, 1], 5)",
+     "7"
+    ],
+    [
+     "subarrays_div_by_k([5], 9)",
+     "0"
+    ],
+    [
+     "subarrays_div_by_k([], 3)",
+     "0"
+    ],
+    [
+     "subarrays_div_by_k([2, -2, 2, -4], 6)",
+     "2"
+    ],
+    [
+     "subarrays_div_by_k([1, 2, 3], 1)",
+     "6"
+    ]
+   ]
+  },
+  {
+   "id": "ip-longest-palindrome",
+   "title": {
+    "en": "Longest palindromic substring",
+    "es": "Subcadena palíndroma más larga"
+   },
+   "prompt": {
+    "en": "Write `longest_palindrome(s)` returning the longest palindromic substring of `s`. If several have the maximum length, return the one that starts first. Return `\"\"` for an empty string.",
+    "es": "Escribe `longest_palindrome(s)` que devuelva la subcadena palíndroma más larga de `s`. Si varias tienen la longitud máxima, devuelve la que empieza primero. Devuelve `\"\"` para una cadena vacía."
+   },
+   "starter": "def longest_palindrome(s):\n    # only odd-length palindromes\n    best = s[:1]\n    for c in range(len(s)):\n        lo = hi = c\n        while lo >= 0 and hi < len(s) and s[lo] == s[hi]:\n            lo, hi = lo - 1, hi + 1\n        if hi - lo - 1 > len(best):\n            best = s[lo + 1:hi]\n    return best\n",
+   "solution": "def longest_palindrome(s):\n    best = \"\"\n    for center in range(2 * len(s) - 1):\n        lo = center // 2\n        hi = lo + center % 2\n        while lo >= 0 and hi < len(s) and s[lo] == s[hi]:\n            lo, hi = lo - 1, hi + 1\n        if hi - lo - 1 > len(best):\n            best = s[lo + 1:hi]\n    return best\n",
+   "hint": {
+    "en": "Pattern: expand around center. There are 2n - 1 centers (characters and gaps); grow each while the ends match and keep the longest.",
+    "es": "Patrón: expandir desde el centro. Hay 2n - 1 centros (caracteres y huecos); haz crecer cada uno mientras los extremos coincidan y quédate con el más largo."
+   },
+   "tests": [
+    [
+     "longest_palindrome('babad')",
+     "'bab'"
+    ],
+    [
+     "longest_palindrome('cbbd')",
+     "'bb'"
+    ],
+    [
+     "longest_palindrome('')",
+     "''"
+    ],
+    [
+     "longest_palindrome('forgeeksskeegfor')",
+     "'geeksskeeg'"
+    ],
+    [
+     "longest_palindrome('abacdfgdcaba')",
+     "'aba'"
+    ]
+   ]
+  }
+ ],
+ "ip-dynamic-programming": [
+  {
+   "id": "ip-word-break",
+   "title": {
+    "en": "Word break",
+    "es": "Word break"
+   },
+   "prompt": {
+    "en": "Write `word_break(s, words)` returning `True` if `s` can be split into a sequence of one or more words from the list `words` (words may be reused).",
+    "es": "Escribe `word_break(s, words)` que devuelva `True` si `s` se puede dividir en una secuencia de una o más palabras de la lista `words` (las palabras se pueden reutilizar)."
+   },
+   "starter": "def word_break(s, words):\n    # greedy: always takes the shortest matching prefix\n    i = 0\n    while i < len(s):\n        for j in range(i + 1, len(s) + 1):\n            if s[i:j] in words:\n                i = j\n                break\n        else:\n            return False\n    return True\n",
+   "solution": "def word_break(s, words):\n    words = set(words)\n    ok = [True] + [False] * len(s)\n    for i in range(1, len(s) + 1):\n        for j in range(i):\n            if ok[j] and s[j:i] in words:\n                ok[i] = True\n                break\n    return ok[len(s)]\n",
+   "hint": {
+    "en": "Pattern: 1D DP over prefixes. `ok[i]` means `s[:i]` can be split; `ok[i]` is true if some `ok[j]` is true and `s[j:i]` is a word.",
+    "es": "Patrón: PD 1D sobre prefijos. `ok[i]` significa que `s[:i]` se puede dividir; `ok[i]` es verdadero si algún `ok[j]` es verdadero y `s[j:i]` es una palabra."
+   },
+   "tests": [
+    [
+     "word_break('leetcode', ['leet', 'code'])",
+     "True"
+    ],
+    [
+     "word_break('applepenapple', ['apple', 'pen'])",
+     "True"
+    ],
+    [
+     "word_break('catsandog', ['cats', 'dog', 'sand', 'and', 'cat'])",
+     "False"
+    ],
+    [
+     "word_break('aaab', ['a', 'aa'])",
+     "False"
+    ],
+    [
+     "word_break('catsand', ['cat', 'cats', 'and'])",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "ip-lis-length",
+   "title": {
+    "en": "Longest increasing subsequence",
+    "es": "Subsecuencia creciente más larga"
+   },
+   "prompt": {
+    "en": "Write `lis_length(nums)` returning the length of the longest strictly increasing subsequence of `nums` (0 for an empty list). Aim for O(n log n).",
+    "es": "Escribe `lis_length(nums)` que devuelva la longitud de la subsecuencia estrictamente creciente más larga de `nums` (0 para una lista vacía). Busca O(n log n)."
+   },
+   "starter": "def lis_length(nums):\n    # longest increasing CONTIGUOUS run, not a subsequence\n    best = run = 0\n    for i, x in enumerate(nums):\n        run = run + 1 if i and x > nums[i - 1] else 1\n        best = max(best, run)\n    return best\n",
+   "solution": "from bisect import bisect_left\n\ndef lis_length(nums):\n    tails = []\n    for x in nums:\n        k = bisect_left(tails, x)\n        if k == len(tails):\n            tails.append(x)\n        else:\n            tails[k] = x\n    return len(tails)\n",
+   "hint": {
+    "en": "Pattern: patience sorting. Keep `tails[k]` = smallest tail of an increasing subsequence of length k + 1; place each value with `bisect_left`.",
+    "es": "Patrón: patience sorting. Mantén `tails[k]` = la cola más pequeña de una subsecuencia creciente de longitud k + 1; ubica cada valor con `bisect_left`."
+   },
+   "tests": [
+    [
+     "lis_length([10, 9, 2, 5, 3, 7, 101, 18])",
+     "4"
+    ],
+    [
+     "lis_length([0, 1, 0, 3, 2, 3])",
+     "4"
+    ],
+    [
+     "lis_length([7, 7, 7, 7])",
+     "1"
+    ],
+    [
+     "lis_length([])",
+     "0"
+    ],
+    [
+     "lis_length([3, 10, 2, 1, 20, 4, 6, 7])",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": "ip-can-partition",
+   "title": {
+    "en": "Partition equal subset sum",
+    "es": "Partición en subconjuntos de igual suma"
+   },
+   "prompt": {
+    "en": "Write `can_partition(nums)` (positive integers) returning `True` if the list can be split into two groups with equal sums.",
+    "es": "Escribe `can_partition(nums)` (enteros positivos) que devuelva `True` si la lista se puede dividir en dos grupos con sumas iguales."
+   },
+   "starter": "def can_partition(nums):\n    # only checks that the total is even\n    return sum(nums) % 2 == 0\n",
+   "solution": "def can_partition(nums):\n    total = sum(nums)\n    if total % 2:\n        return False\n    target = total // 2\n    reach = [True] + [False] * target\n    for x in nums:\n        for s in range(target, x - 1, -1):\n            if reach[s - x]:\n                reach[s] = True\n    return reach[target]\n",
+   "hint": {
+    "en": "Pattern: 0/1 subset sum to total // 2. Use a boolean row and loop sums downward so each number is used at most once.",
+    "es": "Patrón: suma de subconjuntos 0/1 hasta total // 2. Usa una fila booleana y recorre las sumas hacia abajo para que cada número se use a lo sumo una vez."
+   },
+   "tests": [
+    [
+     "can_partition([1, 5, 11, 5])",
+     "True"
+    ],
+    [
+     "can_partition([1, 2, 3, 5])",
+     "False"
+    ],
+    [
+     "can_partition([2, 2, 3, 5])",
+     "False"
+    ],
+    [
+     "can_partition([1, 1])",
+     "True"
+    ],
+    [
+     "can_partition([3, 3, 3, 4, 5])",
+     "True"
+    ]
+   ]
+  },
+  {
+   "id": "ip-change-ways",
+   "title": {
+    "en": "Coin change II: count the ways",
+    "es": "Cambio de monedas II: contar las formas"
+   },
+   "prompt": {
+    "en": "Write `change_ways(amount, coins)` returning how many different combinations of coins (unlimited supply of each) make `amount`. Order does not matter: 1+2 and 2+1 are the same way. `change_ways(0, coins)` is 1.",
+    "es": "Escribe `change_ways(amount, coins)` que devuelva cuántas combinaciones distintas de monedas (con suministro ilimitado de cada una) forman `amount`. El orden no importa: 1+2 y 2+1 son la misma forma. `change_ways(0, coins)` es 1."
+   },
+   "starter": "def change_ways(amount, coins):\n    # amounts outside: counts ordered sequences, not combinations\n    ways = [1] + [0] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a:\n                ways[a] += ways[a - c]\n    return ways[amount]\n",
+   "solution": "def change_ways(amount, coins):\n    ways = [1] + [0] * amount\n    for c in coins:\n        for a in range(c, amount + 1):\n            ways[a] += ways[a - c]\n    return ways[amount]\n",
+   "hint": {
+    "en": "Pattern: unbounded counting knapsack. Put the coin loop OUTSIDE and the amount loop inside (upward) so each multiset is counted once.",
+    "es": "Patrón: mochila ilimitada de conteo. Pon el ciclo de monedas AFUERA y el de montos adentro (hacia arriba) para que cada multiconjunto se cuente una vez."
+   },
+   "tests": [
+    [
+     "change_ways(5, [1, 2, 5])",
+     "4"
+    ],
+    [
+     "change_ways(3, [2])",
+     "0"
+    ],
+    [
+     "change_ways(10, [10])",
+     "1"
+    ],
+    [
+     "change_ways(0, [3, 4])",
+     "1"
+    ],
+    [
+     "change_ways(4, [1, 2])",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "ip-longest-pal-subseq",
+   "title": {
+    "en": "Longest palindromic subsequence",
+    "es": "Subsecuencia palíndroma más larga"
+   },
+   "prompt": {
+    "en": "Write `longest_pal_subseq(s)` returning the length of the longest subsequence of `s` (characters in order, not necessarily contiguous) that reads the same backwards.",
+    "es": "Escribe `longest_pal_subseq(s)` que devuelva la longitud de la subsecuencia más larga de `s` (caracteres en orden, no necesariamente contiguos) que se lee igual al revés."
+   },
+   "starter": "def longest_pal_subseq(s):\n    # longest palindromic SUBSTRING length (contiguous only)\n    best = 0\n    for i in range(len(s)):\n        for j in range(i, len(s)):\n            if s[i:j + 1] == s[i:j + 1][::-1]:\n                best = max(best, j - i + 1)\n    return best\n",
+   "solution": "def longest_pal_subseq(s):\n    n = len(s)\n    if n == 0:\n        return 0\n    dp = [[0] * n for _ in range(n)]\n    for i in range(n - 1, -1, -1):\n        dp[i][i] = 1\n        for j in range(i + 1, n):\n            if s[i] == s[j]:\n                dp[i][j] = dp[i + 1][j - 1] + 2\n            else:\n                dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])\n    return dp[0][n - 1]\n",
+   "hint": {
+    "en": "Pattern: interval DP. `dp[i][j]` is the answer for `s[i..j]`; equal ends add 2 to `dp[i+1][j-1]`, otherwise take the max of dropping either end. Fill with i going down.",
+    "es": "Patrón: PD de intervalos. `dp[i][j]` es la respuesta para `s[i..j]`; si los extremos son iguales se suma 2 a `dp[i+1][j-1]`, si no se toma el máximo de quitar uno u otro extremo. Llena con i bajando."
+   },
+   "tests": [
+    [
+     "longest_pal_subseq('bbbab')",
+     "4"
+    ],
+    [
+     "longest_pal_subseq('cbbd')",
+     "2"
+    ],
+    [
+     "longest_pal_subseq('')",
+     "0"
+    ],
+    [
+     "longest_pal_subseq('character')",
+     "5"
+    ],
+    [
+     "longest_pal_subseq('a')",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "ip-decode-ways",
+   "title": {
+    "en": "Decode ways",
+    "es": "Formas de decodificar"
+   },
+   "prompt": {
+    "en": "Letters map to numbers A=1 ... Z=26. Write `num_decodings(s)` returning how many ways the digit string `s` can be decoded. A part may not start with 0 (\"06\" is invalid).",
+    "es": "Las letras se asignan a números A=1 ... Z=26. Escribe `num_decodings(s)` que devuelva de cuántas formas se puede decodificar la cadena de dígitos `s`. Una parte no puede empezar con 0 (\"06\" no es válido)."
+   },
+   "starter": "def num_decodings(s):\n    # Fibonacci on the length: ignores zeros and values above 26\n    a, b = 1, 1\n    for _ in range(len(s) - 1):\n        a, b = b, a + b\n    return b\n",
+   "solution": "def num_decodings(s):\n    n = len(s)\n    ways = [0] * (n + 1)\n    ways[n] = 1\n    for i in range(n - 1, -1, -1):\n        if s[i] != '0':\n            ways[i] = ways[i + 1]\n            if i + 1 < n and 10 <= int(s[i:i + 2]) <= 26:\n                ways[i] += ways[i + 2]\n    return ways[0]\n",
+   "hint": {
+    "en": "Pattern: 1D DP from the right. `ways[i]` = decodings of `s[i:]`; a non-zero digit adds `ways[i+1]`, a valid two-digit number 10..26 adds `ways[i+2]`.",
+    "es": "Patrón: PD 1D desde la derecha. `ways[i]` = decodificaciones de `s[i:]`; un dígito distinto de cero suma `ways[i+1]` y un número de dos dígitos válido entre 10 y 26 suma `ways[i+2]`."
+   },
+   "tests": [
+    [
+     "num_decodings('12')",
+     "2"
+    ],
+    [
+     "num_decodings('226')",
+     "3"
+    ],
+    [
+     "num_decodings('06')",
+     "0"
+    ],
+    [
+     "num_decodings('11106')",
+     "2"
+    ],
+    [
+     "num_decodings('27')",
+     "1"
+    ],
+    [
+     "num_decodings('100')",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "ip-system-design": [
+  {
+   "id": "ip-base62",
+   "title": {
+    "en": "Base62 encoding",
+    "es": "Codificación base62"
+   },
+   "prompt": {
+    "en": "Write `to_base62(n)` for a non-negative integer using the alphabet `0-9`, then `a-z`, then `A-Z` (so 10 -> 'a', 36 -> 'A', 61 -> 'Z', 62 -> '10'). `to_base62(0)` is `'0'`.",
+    "es": "Escribe `to_base62(n)` para un entero no negativo usando el alfabeto `0-9`, luego `a-z` y luego `A-Z` (así 10 -> 'a', 36 -> 'A', 61 -> 'Z', 62 -> '10'). `to_base62(0)` es `'0'`."
+   },
+   "starter": "ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'\n\ndef to_base62(n):\n    # digits come out in reverse order\n    out = ''\n    while n:\n        n, r = divmod(n, 62)\n        out += ALPHABET[r]\n    return out or '0'\n",
+   "solution": "ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'\n\ndef to_base62(n):\n    if n == 0:\n        return '0'\n    out = []\n    while n:\n        n, r = divmod(n, 62)\n        out.append(ALPHABET[r])\n    return ''.join(reversed(out))\n",
+   "hint": {
+    "en": "Repeated `divmod(n, 62)` gives digits from least to most significant; collect them and reverse once at the end.",
+    "es": "Aplicar `divmod(n, 62)` repetidamente da los dígitos del menos al más significativo; júntalos e inviértelos una vez al final."
+   },
+   "tests": [
+    [
+     "to_base62(0)",
+     "'0'"
+    ],
+    [
+     "to_base62(61)",
+     "'Z'"
+    ],
+    [
+     "to_base62(62)",
+     "'10'"
+    ],
+    [
+     "to_base62(125)",
+     "'21'"
+    ],
+    [
+     "to_base62(3843)",
+     "'ZZ'"
+    ],
+    [
+     "to_base62(125000000001)",
+     "'2crtgch'"
+    ]
+   ]
+  },
+  {
+   "id": "ip-peak-qps",
+   "title": {
+    "en": "Peak QPS estimate",
+    "es": "Estimación de QPS pico"
+   },
+   "prompt": {
+    "en": "Write `peak_qps(daily_requests, peak_factor)` returning the peak requests per second, rounded UP to a whole number, using 86,400 seconds per day: `ceil(daily_requests / 86400 * peak_factor)`. Use integer arithmetic so the result is exact.",
+    "es": "Escribe `peak_qps(daily_requests, peak_factor)` que devuelva las solicitudes por segundo en el pico, redondeadas HACIA ARRIBA a un número entero, usando 86 400 segundos por día: `ceil(daily_requests / 86400 * peak_factor)`. Usa aritmética entera para que el resultado sea exacto."
+   },
+   "starter": "def peak_qps(daily_requests, peak_factor):\n    # forgets the peak factor and rounds down\n    return daily_requests // 86400\n",
+   "solution": "def peak_qps(daily_requests, peak_factor):\n    total = daily_requests * peak_factor\n    return -(-total // 86400)\n",
+   "hint": {
+    "en": "Multiply first, then do a ceiling division with integers: `-(-a // b)` rounds up without floating point.",
+    "es": "Multiplica primero y luego haz una división con techo usando enteros: `-(-a // b)` redondea hacia arriba sin punto flotante."
+   },
+   "tests": [
+    [
+     "peak_qps(86400, 1)",
+     "1"
+    ],
+    [
+     "peak_qps(1000000000, 3)",
+     "34723"
+    ],
+    [
+     "peak_qps(1, 2)",
+     "1"
+    ],
+    [
+     "peak_qps(864000, 2)",
+     "20"
+    ],
+    [
+     "peak_qps(0, 5)",
+     "0"
+    ]
+   ]
+  },
+  {
+   "id": "ip-lru-trace",
+   "title": {
+    "en": "LRU cache trace",
+    "es": "Seguimiento de una caché LRU"
+   },
+   "prompt": {
+    "en": "Write `lru_hits(capacity, requests)` that simulates an LRU cache of the given capacity over a list of keys and returns the number of hits. On a miss the key is added; if the cache is over capacity, evict the least recently used key. A hit makes the key most recently used.",
+    "es": "Escribe `lru_hits(capacity, requests)` que simule una caché LRU con la capacidad dada sobre una lista de claves y devuelva la cantidad de aciertos. Si no está, la clave se agrega; si la caché supera la capacidad, se desaloja la clave usada hace más tiempo. Un acierto convierte la clave en la usada más recientemente."
+   },
+   "starter": "def lru_hits(capacity, requests):\n    # FIFO: a hit does not refresh the key\n    cache, hits = [], 0\n    for k in requests:\n        if k in cache:\n            hits += 1\n        else:\n            cache.append(k)\n            if len(cache) > capacity:\n                cache.pop(0)\n    return hits\n",
+   "solution": "from collections import OrderedDict\n\ndef lru_hits(capacity, requests):\n    cache, hits = OrderedDict(), 0\n    for k in requests:\n        if k in cache:\n            hits += 1\n            cache.move_to_end(k)\n        else:\n            cache[k] = True\n            if len(cache) > capacity:\n                cache.popitem(last=False)\n    return hits\n",
+   "hint": {
+    "en": "Use an `OrderedDict`: `move_to_end(k)` on a hit, insert on a miss, and `popitem(last=False)` to evict the oldest when over capacity.",
+    "es": "Usa un `OrderedDict`: `move_to_end(k)` en un acierto, insertar si no está y `popitem(last=False)` para desalojar el más antiguo cuando se supera la capacidad."
+   },
+   "tests": [
+    [
+     "lru_hits(2, ['a', 'b', 'a', 'c', 'a', 'b'])",
+     "2"
+    ],
+    [
+     "lru_hits(1, ['x', 'x', 'y', 'x'])",
+     "1"
+    ],
+    [
+     "lru_hits(3, [])",
+     "0"
+    ],
+    [
+     "lru_hits(2, ['a', 'b', 'c', 'a'])",
+     "0"
+    ],
+    [
+     "lru_hits(2, [1, 2, 1, 3, 1, 2, 1])",
+     "3"
+    ]
+   ]
+  },
+  {
+   "id": "ip-cursor-page",
+   "title": {
+    "en": "Cursor pagination",
+    "es": "Paginación por cursor"
+   },
+   "prompt": {
+    "en": "Write `page_after(ids, after, limit)`: `ids` is a sorted list of unique row ids, `after` is the last id the client saw (or `None` for the first page). Return a tuple `(page, next_after)` where `page` holds up to `limit` ids greater than `after`, and `next_after` is the last id of the page if the page is full, else `None`.",
+    "es": "Escribe `page_after(ids, after, limit)`: `ids` es una lista ordenada de identificadores únicos de filas y `after` es el último identificador que vio el cliente (o `None` para la primera página). Devuelve una tupla `(page, next_after)` donde `page` tiene hasta `limit` identificadores mayores que `after` y `next_after` es el último identificador de la página si está llena, o `None` si no."
+   },
+   "starter": "def page_after(ids, after, limit):\n    # treats 'after' as an offset\n    start = after or 0\n    page = ids[start:start + limit]\n    return page, (page[-1] if len(page) == limit else None)\n",
+   "solution": "from bisect import bisect_right\n\ndef page_after(ids, after, limit):\n    start = 0 if after is None else bisect_right(ids, after)\n    page = ids[start:start + limit]\n    return page, (page[-1] if len(page) == limit else None)\n",
+   "hint": {
+    "en": "A cursor names a value, not a position: find the first id greater than `after` (a scan or `bisect_right`), take `limit` items, and return the last one as the next cursor.",
+    "es": "Un cursor nombra un valor, no una posición: busca el primer identificador mayor que `after` (con un recorrido o `bisect_right`), toma `limit` elementos y devuelve el último como el siguiente cursor."
+   },
+   "tests": [
+    [
+     "page_after([1, 3, 4, 5, 6, 7], None, 3)",
+     "([1, 3, 4], 4)"
+    ],
+    [
+     "page_after([1, 3, 4, 5, 6, 7], 3, 3)",
+     "([4, 5, 6], 6)"
+    ],
+    [
+     "page_after([1, 3, 4, 5, 6, 7], 6, 3)",
+     "([7], None)"
+    ],
+    [
+     "page_after([], None, 2)",
+     "([], None)"
+    ],
+    [
+     "page_after([10, 20, 30], 15, 5)",
+     "([20, 30], None)"
+    ]
+   ]
+  },
+  {
+   "id": "ip-fanout-cost",
+   "title": {
+    "en": "Feed fan-out cost",
+    "es": "Costo de distribución del feed"
+   },
+   "prompt": {
+    "en": "Write `fanout_cost(followers, posts, threshold)`: `followers` maps each author to their follower count, `posts` lists the author of each new post. With a hybrid feed, a post by an author with MORE than `threshold` followers is stored once (1 write); any other post is pushed to every follower (one write per follower). Return the total number of writes.",
+    "es": "Escribe `fanout_cost(followers, posts, threshold)`: `followers` asocia cada autor con su cantidad de seguidores y `posts` enumera el autor de cada publicación nueva. Con un feed híbrido, una publicación de un autor con MÁS de `threshold` seguidores se guarda una vez (1 escritura); cualquier otra se envía a cada seguidor (una escritura por seguidor). Devuelve la cantidad total de escrituras."
+   },
+   "starter": "def fanout_cost(followers, posts, threshold):\n    # pure push: ignores the threshold\n    return sum(followers[a] for a in posts)\n",
+   "solution": "def fanout_cost(followers, posts, threshold):\n    total = 0\n    for author in posts:\n        n = followers[author]\n        total += 1 if n > threshold else n\n    return total\n",
+   "hint": {
+    "en": "Loop over posts: large accounts cost 1 write (pulled at read time), everyone else costs one write per follower.",
+    "es": "Recorre las publicaciones: las cuentas grandes cuestan 1 escritura (se leen con pull), todas las demás cuestan una escritura por seguidor."
+   },
+   "tests": [
+    [
+     "fanout_cost({'a': 10, 'b': 5}, ['a', 'b', 'a'], 100)",
+     "25"
+    ],
+    [
+     "fanout_cost({'star': 1000000, 'x': 3}, ['star', 'x'], 1000)",
+     "4"
+    ],
+    [
+     "fanout_cost({'a': 7}, [], 5)",
+     "0"
+    ],
+    [
+     "fanout_cost({'a': 5}, ['a'], 5)",
+     "5"
+    ],
+    [
+     "fanout_cost({'a': 6}, ['a', 'a'], 5)",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "ip-downtime-budget",
+   "title": {
+    "en": "Downtime budget",
+    "es": "Presupuesto de caída"
+   },
+   "prompt": {
+    "en": "Write `downtime_minutes(nines, days)` returning the allowed downtime in whole minutes (rounded down) for an availability of `nines` nines over `days` days. For example 3 nines = 99.9%. Use integer arithmetic: allowed = days * 1440 // 10**nines.",
+    "es": "Escribe `downtime_minutes(nines, days)` que devuelva la caída permitida en minutos enteros (redondeando hacia abajo) para una disponibilidad de `nines` nueves durante `days` días. Por ejemplo, 3 nueves = 99,9%. Usa aritmética entera: permitida = days * 1440 // 10**nines."
+   },
+   "starter": "def downtime_minutes(nines, days):\n    # computes UPtime instead of downtime\n    total = days * 1440\n    return total - total // 10 ** nines\n",
+   "solution": "def downtime_minutes(nines, days):\n    return days * 1440 // 10 ** nines\n",
+   "hint": {
+    "en": "The unavailable fraction for n nines is 1 / 10^n. Minutes in the period are days * 1440; divide with `//`.",
+    "es": "La fracción no disponible para n nueves es 1 / 10^n. Los minutos del período son days * 1440; divide con `//`."
+   },
+   "tests": [
+    [
+     "downtime_minutes(3, 30)",
+     "43"
+    ],
+    [
+     "downtime_minutes(2, 365)",
+     "5256"
+    ],
+    [
+     "downtime_minutes(4, 365)",
+     "52"
+    ],
+    [
+     "downtime_minutes(5, 365)",
+     "5"
+    ],
+    [
+     "downtime_minutes(1, 1)",
+     "144"
+    ]
+   ]
+  }
+ ],
+ "ip-behavioral-offers": [
+  {
+   "id": "ip-story-gaps",
+   "title": {
+    "en": "Story bank gaps",
+    "es": "Huecos en el banco de historias"
+   },
+   "prompt": {
+    "en": "Write `story_gaps(stories, themes)`: `stories` maps a story name to a list of themes it covers. Return a sorted list of the themes in `themes` that no story covers.",
+    "es": "Escribe `story_gaps(stories, themes)`: `stories` asocia el nombre de una historia con una lista de los temas que cubre. Devuelve una lista ordenada de los temas de `themes` que ninguna historia cubre."
+   },
+   "starter": "def story_gaps(stories, themes):\n    # looks only at the first story\n    first = next(iter(stories.values()), [])\n    return sorted(t for t in themes if t not in first)\n",
+   "solution": "def story_gaps(stories, themes):\n    covered = set()\n    for ts in stories.values():\n        covered.update(ts)\n    return sorted(t for t in themes if t not in covered)\n",
+   "hint": {
+    "en": "Collect every covered theme into one set across all stories, then keep the themes not in it, sorted.",
+    "es": "Junta en un solo conjunto cada tema cubierto por todas las historias y luego quédate con los temas que no están en él, ordenados."
+   },
+   "tests": [
+    [
+     "story_gaps({'ci': ['impact', 'leadership'], 'deadline': ['failure']}, ['conflict', 'failure', 'impact'])",
+     "['conflict']"
+    ],
+    [
+     "story_gaps({}, ['b', 'a'])",
+     "['a', 'b']"
+    ],
+    [
+     "story_gaps({'x': ['a'], 'y': ['b']}, ['a', 'b'])",
+     "[]"
+    ],
+    [
+     "story_gaps({'x': ['a'], 'y': ['c']}, ['c', 'b', 'a', 'd'])",
+     "['b', 'd']"
+    ]
+   ]
+  },
+  {
+   "id": "ip-best-option",
+   "title": {
+    "en": "Weighted decision",
+    "es": "Decisión ponderada"
+   },
+   "prompt": {
+    "en": "Write `best_option(options, weights)`: `options` maps an option name to a dict of criterion scores, `weights` maps each criterion to its weight. Return the name with the highest weighted sum; break ties by the alphabetically smallest name.",
+    "es": "Escribe `best_option(options, weights)`: `options` asocia el nombre de una opción con un diccionario de puntajes por criterio y `weights` asocia cada criterio con su peso. Devuelve el nombre con la suma ponderada más alta; en caso de empate, el nombre alfabéticamente menor."
+   },
+   "starter": "def best_option(options, weights):\n    # ignores the weights\n    return max(sorted(options), key=lambda name: sum(options[name].values()))\n",
+   "solution": "def best_option(options, weights):\n    def score(name):\n        return sum(weights[c] * v for c, v in options[name].items())\n    return min(options, key=lambda name: (-score(name), name))\n",
+   "hint": {
+    "en": "Compute each option's sum of weight * score, then pick with a key like `(-score, name)` so ties go to the smaller name.",
+    "es": "Calcula para cada opción la suma de peso * puntaje y luego elige con una clave como `(-puntaje, nombre)` para que los empates vayan al nombre menor."
+   },
+   "tests": [
+    [
+     "best_option({'sql': {'c': 5, 's': 3}, 'kv': {'c': 3, 's': 5}}, {'c': 3, 's': 1})",
+     "'sql'"
+    ],
+    [
+     "best_option({'sql': {'c': 5, 's': 3}, 'kv': {'c': 3, 's': 5}}, {'c': 1, 's': 3})",
+     "'kv'"
+    ],
+    [
+     "best_option({'b': {'x': 2}, 'a': {'x': 2}}, {'x': 1})",
+     "'a'"
+    ],
+    [
+     "best_option({'a': {'x': 1, 'y': 9}, 'b': {'x': 5, 'y': 1}}, {'x': 10, 'y': 1})",
+     "'b'"
+    ]
+   ]
+  },
+  {
+   "id": "ip-fix-lower-bound",
+   "title": {
+    "en": "Fix the binary search",
+    "es": "Corrige la búsqueda binaria"
+   },
+   "prompt": {
+    "en": "The starter `lower_bound(nums, target)` should return the index of the first element >= `target` in the sorted list `nums`, or `len(nums)` if there is none, but it has a bug. Find and fix it.",
+    "es": "La función inicial `lower_bound(nums, target)` debería devolver el índice del primer elemento >= `target` en la lista ordenada `nums`, o `len(nums)` si no hay ninguno, pero tiene un error. Encuéntralo y corrígelo."
+   },
+   "starter": "def lower_bound(nums, target):\n    lo, hi = 0, len(nums) - 1\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if nums[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo\n",
+   "solution": "def lower_bound(nums, target):\n    lo, hi = 0, len(nums)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if nums[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo\n",
+   "hint": {
+    "en": "Trace a small failing case such as `[1, 3, 6]` with target 7. Which value can `hi` never reach? Use a half-open range `[0, len(nums))`.",
+    "es": "Sigue un caso pequeño que falle, como `[1, 3, 6]` con objetivo 7. ¿Qué valor nunca puede alcanzar `hi`? Usa un rango semiabierto `[0, len(nums))`."
+   },
+   "tests": [
+    [
+     "lower_bound([1, 3, 6], 3)",
+     "1"
+    ],
+    [
+     "lower_bound([1, 3, 6], 7)",
+     "3"
+    ],
+    [
+     "lower_bound([], 5)",
+     "0"
+    ],
+    [
+     "lower_bound([2, 2, 2], 2)",
+     "0"
+    ],
+    [
+     "lower_bound([1, 3, 6], 0)",
+     "0"
+    ],
+    [
+     "lower_bound([5], 9)",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "ip-shrink-failure",
+   "title": {
+    "en": "Shrink a failing input",
+    "es": "Reduce una entrada que falla"
+   },
+   "prompt": {
+    "en": "Write `shrink(nums, fails)`: `fails(lst)` returns `True` when a list triggers a bug, and `fails(nums)` is `True`. Repeatedly remove the FIRST element whose removal still makes `fails` return `True`, scanning from the left after each removal, until no single removal keeps it failing. Return the final list.",
+    "es": "Escribe `shrink(nums, fails)`: `fails(lst)` devuelve `True` cuando una lista provoca un error, y `fails(nums)` es `True`. Quita repetidamente el PRIMER elemento cuya eliminación siga haciendo que `fails` devuelva `True`, recorriendo desde la izquierda después de cada eliminación, hasta que ninguna eliminación individual lo mantenga fallando. Devuelve la lista final."
+   },
+   "starter": "def shrink(nums, fails):\n    # stops after one pass instead of repeating\n    nums = list(nums)\n    for i in range(len(nums)):\n        smaller = nums[:i] + nums[i + 1:]\n        if fails(smaller):\n            return smaller\n    return nums\n",
+   "solution": "def shrink(nums, fails):\n    nums = list(nums)\n    changed = True\n    while changed:\n        changed = False\n        for i in range(len(nums)):\n            smaller = nums[:i] + nums[i + 1:]\n            if fails(smaller):\n                nums = smaller\n                changed = True\n                break\n    return nums\n",
+   "hint": {
+    "en": "Loop until a full pass removes nothing: try removing each index from the left, and on the first removal that still fails, keep the smaller list and start the pass again.",
+    "es": "Repite hasta que una pasada completa no quite nada: prueba quitar cada índice desde la izquierda y, en la primera eliminación que siga fallando, quédate con la lista más pequeña y vuelve a empezar la pasada."
+   },
+   "tests": [
+    [
+     "shrink([5, 1, 7, 3], lambda l: 7 in l)",
+     "[7]"
+    ],
+    [
+     "shrink([4, 8, 2, 9], lambda l: sum(l) > 10)",
+     "[2, 9]"
+    ],
+    [
+     "shrink([1, 2, 3], lambda l: len(l) >= 2)",
+     "[2, 3]"
+    ],
+    [
+     "shrink([3, 0, 0, 5], lambda l: 0 in l and 5 in l)",
+     "[0, 5]"
+    ]
+   ]
+  },
+  {
+   "id": "ip-offer-totals",
+   "title": {
+    "en": "Offer totals by year",
+    "es": "Totales de una oferta por año"
+   },
+   "prompt": {
+    "en": "Write `offer_totals(base, equity_total, vesting, sign_on)` returning a list with one integer total per year: `base` every year, plus `equity_total * vesting[y] // 100` (vesting is in whole percents), plus `sign_on` in the first year only. The number of years is `len(vesting)`.",
+    "es": "Escribe `offer_totals(base, equity_total, vesting, sign_on)` que devuelva una lista con un total entero por año: `base` cada año, más `equity_total * vesting[y] // 100` (vesting está en porcentajes enteros), más `sign_on` solo el primer año. La cantidad de años es `len(vesting)`."
+   },
+   "starter": "def offer_totals(base, equity_total, vesting, sign_on):\n    # adds the sign-on bonus every year\n    return [base + equity_total * v // 100 + sign_on for v in vesting]\n",
+   "solution": "def offer_totals(base, equity_total, vesting, sign_on):\n    out = []\n    for y, v in enumerate(vesting):\n        total = base + equity_total * v // 100\n        if y == 0:\n            total += sign_on\n        out.append(total)\n    return out\n",
+   "hint": {
+    "en": "Loop with `enumerate` so you know the year; add the vested slice each year and the sign-on bonus only when `y == 0`.",
+    "es": "Recorre con `enumerate` para saber el año; suma la parte adquirida cada año y el bono de firma solo cuando `y == 0`."
+   },
+   "tests": [
+    [
+     "offer_totals(100, 80, [25, 25, 25, 25], 10)",
+     "[130, 120, 120, 120]"
+    ],
+    [
+     "offer_totals(100, 160, [5, 15, 40, 40], 25)",
+     "[133, 124, 164, 164]"
+    ],
+    [
+     "offer_totals(50, 0, [0, 0], 0)",
+     "[50, 50]"
+    ],
+    [
+     "offer_totals(90, 100, [100], 5)",
+     "[195]"
+    ]
+   ]
+  },
+  {
+   "id": "ip-bullet-issues",
+   "title": {
+    "en": "Resume bullet review",
+    "es": "Revisión de viñetas del currículum"
+   },
+   "prompt": {
+    "en": "Write `bullet_issues(bullet)` returning a list of issues, in this order, for a resume bullet: `'weak verb'` if the first word (lowercased, without trailing punctuation) is one of responsible, worked, helped, assisted; `'no number'` if the bullet contains no digit; `'too long'` if it has more than 25 words. Return `[]` when there are none.",
+    "es": "Escribe `bullet_issues(bullet)` que devuelva una lista de problemas, en este orden, para una viñeta de currículum: `'weak verb'` si la primera palabra (en minúsculas, sin puntuación final) es responsible, worked, helped o assisted; `'no number'` si la viñeta no contiene ningún dígito; `'too long'` si tiene más de 25 palabras. Devuelve `[]` cuando no hay ninguno."
+   },
+   "starter": "def bullet_issues(bullet):\n    # only checks for numbers\n    return [] if any(c.isdigit() for c in bullet) else ['no number']\n",
+   "solution": "def bullet_issues(bullet):\n    words = bullet.split()\n    issues = []\n    first = words[0].lower().strip('.,;:') if words else ''\n    if first in {'responsible', 'worked', 'helped', 'assisted'}:\n        issues.append('weak verb')\n    if not any(c.isdigit() for c in bullet):\n        issues.append('no number')\n    if len(words) > 25:\n        issues.append('too long')\n    return issues\n",
+   "hint": {
+    "en": "Split into words; check the first word against a set of weak openers, `any(c.isdigit() ...)` for numbers, and `len(words) > 25` for length, appending in that order.",
+    "es": "Divide en palabras; revisa la primera palabra contra un conjunto de aperturas débiles, `any(c.isdigit() ...)` para los números y `len(words) > 25` para la longitud, agregando en ese orden."
+   },
+   "tests": [
+    [
+     "bullet_issues('Reduced build time from 40 to 9 minutes.')",
+     "[]"
+    ],
+    [
+     "bullet_issues('Responsible for the test suite.')",
+     "['weak verb', 'no number']"
+    ],
+    [
+     "bullet_issues('Helped migrate 3 services.')",
+     "['weak verb']"
+    ],
+    [
+     "bullet_issues('Built ' + 'very ' * 30 + 'fast tools')",
+     "['no number', 'too long']"
+    ],
+    [
+     "bullet_issues('Worked, mostly, on 2 apps')",
+     "['weak verb']"
     ]
    ]
   }

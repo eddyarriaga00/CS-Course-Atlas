@@ -244,6 +244,10 @@
   "ip-patterns",
   "ip-trees-graphs",
   "ip-advanced",
+  "ip-strings-intervals",
+  "ip-dynamic-programming",
+  "ip-system-design",
+  "ip-behavioral-offers",
   "os-processes",
   "os-scheduling",
   "os-concurrency",
@@ -741,7 +745,11 @@
   "be-databases-orm": "backend",
   "be-caching-queues": "backend",
   "be-api-design": "backend",
-  "be-testing-observability": "backend"
+  "be-testing-observability": "backend",
+  "ip-strings-intervals": "interview-prep",
+  "ip-dynamic-programming": "interview-prep",
+  "ip-system-design": "interview-prep",
+  "ip-behavioral-offers": "interview-prep"
  },
  "modules": [
   {
@@ -3916,6 +3924,74 @@
    "es": {
     "title": "Programación dinámica y la entrevista en sí",
     "description": "Las familias de patrones más difíciles y el lado humano de las entrevistas: backtracking para subconjuntos, permutaciones y combination sum con poda; programación dinámica de una dimensión (subir escaleras, house robber, cambio de monedas); programación dinámica de dos dimensiones (caminos en cuadrícula, subsecuencia común más larga, distancia de edición); decisiones voraces y cómo comprobar si un algoritmo voraz falla; y comunicarse bien, desde pensar en voz alta y el método STAR para preguntas de comportamiento hasta una rúbrica de entrevista simulada y un plan de práctica con tiempo."
+   }
+  },
+  {
+   "id": "ip-strings-intervals",
+   "title": "Strings, Windows and Intervals in Depth",
+   "description": "The pattern families that fill a large share of real interview rounds, taken past the basics: string techniques (count signatures, expand-around-center palindromes, the delete-one check, building output with join), variable sliding windows with counts and the exactly-k = atMost(k) - atMost(k - 1) trick, two-pointer arguments for container and rain-water problems and in-place partitioning, interval scheduling (insert, meeting rooms by heap and by sweep line, fewest removals, intersections), and prefix-sum and hashing tricks with remainders, balances, 2D sums and rolling hashes, all stress-tested against brute force.",
+   "difficulty": "intermediate",
+   "topics": [
+    "String Patterns",
+    "Sliding Window in Depth",
+    "Two Pointers in Depth",
+    "Interval Scheduling",
+    "Prefix Sums and Hashing Tricks"
+   ],
+   "es": {
+    "title": "Cadenas, ventanas e intervalos a fondo",
+    "description": "Las familias de patrones que llenan buena parte de las rondas de entrevista reales, llevadas más allá de lo básico: técnicas de cadenas (firmas de conteo, palíndromos expandiendo desde el centro, la verificación de borrar uno, armar la salida con join), ventanas deslizantes variables con conteos y el truco exactamente-k = alMenos(k) - alMenos(k - 1), argumentos de dos punteros para los problemas del contenedor y del agua de lluvia y particiones en el lugar, programación de intervalos (insertar, salas de reuniones con heap y con barrido, la menor cantidad de eliminaciones, intersecciones) y trucos de sumas prefijas y hashing con residuos, balances, sumas 2D y hashes rodantes, todo comprobado contra fuerza bruta."
+   }
+  },
+  {
+   "id": "ip-dynamic-programming",
+   "title": "Dynamic Programming Patterns for Interviews",
+   "description": "Dynamic programming the way interviews test it: recognizing a DP problem by counting repeated subproblems and framing it as state, choices, recurrence, base cases, order and cost; the knapsack family (0/1 and unbounded, subset sum, partition, target sum, combinations versus ordered sequences); longest increasing subsequence in O(n^2) with reconstruction and in O(n log n) with tails, plus envelope nesting; interval DP over ranges (palindromic subsequence, burst balloons, cutting a stick); and choosing top-down or bottom-up, shrinking memory and explaining the solution aloud.",
+   "difficulty": "advanced",
+   "topics": [
+    "Recognizing and Framing DP",
+    "Knapsack Patterns",
+    "Longest Increasing Subsequence",
+    "Interval DP",
+    "Top-Down vs Bottom-Up, Out Loud"
+   ],
+   "es": {
+    "title": "Patrones de programación dinámica para entrevistas",
+    "description": "La programación dinámica tal como la evalúan las entrevistas: reconocer un problema de PD contando subproblemas repetidos y plantearlo como estado, decisiones, recurrencia, casos base, orden y costo; la familia de la mochila (0/1 e ilimitada, suma de subconjuntos, partición, suma objetivo, combinaciones frente a secuencias ordenadas); la subsecuencia creciente más larga en O(n^2) con reconstrucción y en O(n log n) con colas, más el anidado de sobres; PD de intervalos sobre rangos (subsecuencia palíndroma, reventar globos, cortar una vara); y elegir entre arriba hacia abajo y abajo hacia arriba, reducir la memoria y explicar la solución en voz alta."
+   }
+  },
+  {
+   "id": "ip-system-design",
+   "title": "The System Design Interview",
+   "description": "How to run an open-ended design interview from first question to final trade-off, with every step backed by a small Python calculator or simulation: scoping functional and non-functional requirements and turning availability and latency targets into numbers; back-of-the-envelope estimates of requests per second, storage and bandwidth; API and data-model design with consistent errors, cursor pagination and idempotency keys; scaling with caches, sharding, consistent hashing and read replicas; and two worked designs, a URL shortener and a news feed with push, pull and hybrid fan-out.",
+   "difficulty": "advanced",
+   "topics": [
+    "Requirements and Scope",
+    "Back-of-the-Envelope Estimation",
+    "APIs and Data Models",
+    "Scaling and Caching",
+    "Designing a URL Shortener and a News Feed"
+   ],
+   "es": {
+    "title": "La entrevista de diseño de sistemas",
+    "description": "Cómo conducir una entrevista de diseño abierta desde la primera pregunta hasta el último compromiso, con cada paso respaldado por una pequeña calculadora o simulación en Python: delimitar requisitos funcionales y no funcionales y convertir los objetivos de disponibilidad y latencia en números; estimaciones rápidas de solicitudes por segundo, almacenamiento y ancho de banda; diseño de API y de modelo de datos con errores consistentes, paginación por cursor y claves de idempotencia; escalar con cachés, particionamiento, hashing consistente y réplicas de lectura; y dos diseños resueltos, un acortador de URL y un feed de noticias con distribución push, pull e híbrida."
+   }
+  },
+  {
+   "id": "ip-behavioral-offers",
+   "title": "Behavioral Interviews, Mock Interviews and Offers",
+   "description": "The parts of interviewing that are not an algorithm, practised with the same rigour: a story bank mapped to common behavioral themes with STAR answers checked for balance and ownership; communicating trade-offs with explicit criteria and a sensitivity check; a calm debugging procedure for when your code fails in front of someone; a full mock coding interview replayed with a timeline and an evidence-based rubric as the capstone; and resume bullets with measurable impact plus a year-by-year way to compare offers.",
+   "difficulty": "intermediate",
+   "topics": [
+    "Behavioral Questions and STAR Stories",
+    "Communicating Trade-offs",
+    "Debugging Under Pressure",
+    "A Full Mock Interview",
+    "Resumes and Offers"
+   ],
+   "es": {
+    "title": "Entrevistas de comportamiento, simulacros y ofertas",
+    "description": "Las partes de una entrevista que no son un algoritmo, practicadas con el mismo rigor: un banco de historias asociado a los temas de comportamiento más comunes, con respuestas STAR revisadas en equilibrio y en responsabilidad propia; comunicar compromisos con criterios explícitos y una prueba de sensibilidad; un procedimiento tranquilo de depuración para cuando tu código falla frente a alguien; una entrevista de programación simulada completa, repasada con una línea de tiempo y una rúbrica basada en evidencia como proyecto final; y viñetas de currículum con impacto medible más una forma de comparar ofertas año por año."
    }
   },
   {

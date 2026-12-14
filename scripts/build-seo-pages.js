@@ -369,7 +369,7 @@ const ROUTE_PAGES = [
         route: '/interview-prep',
         filename: 'interview-prep.html',
         title: 'Coding Interview Prep | CS Course Atlas',
-        description: 'Prepare for coding interviews with worked problems in runnable Python: a step-by-step problem-solving framework, Big-O, hashing, two pointers, sliding windows, binary search on answers, prefix sums, monotonic stacks, intervals, linked lists, trees, BFS, DFS, topological sort, heaps, backtracking, dynamic programming, greedy algorithms and behavioural interviews.',
+        description: 'Prepare for coding interviews with worked problems in runnable Python: a step-by-step problem-solving framework, Big-O, hashing, two pointers, sliding windows, binary search on answers, prefix sums, monotonic stacks, intervals, linked lists, trees, BFS, DFS, topological sort, heaps, backtracking, dynamic programming, greedy algorithms, knapsack, longest increasing subsequence and interval DP, minimum window and meeting-room problems, the system design interview with capacity estimates, a URL shortener and a news feed, behavioural interviews with STAR, mock interviews, resumes and offers.',
         heading: 'Coding Interview Prep',
         lead: 'From brute force to the pattern, out loud.',
         moduleCategory: 'interview-prep'
