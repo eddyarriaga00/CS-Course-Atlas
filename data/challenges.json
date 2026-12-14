@@ -62771,6 +62771,78 @@
      "\"title\""
     ]
    ]
+  },
+  {
+   "id": "gd-render-lerp",
+   "lang": "js",
+   "title": {
+    "en": "Interpolate for drawing",
+    "es": "Interpolar para dibujar"
+   },
+   "prompt": {
+    "en": "Write `renderPos(prev, curr, alpha)` where `prev` and `curr` are `{x, y}` states from the last two fixed updates and `alpha` (0..1) is the leftover fraction of a step. Return `{x, y}` at `prev + (curr - prev) * alpha`, each rounded to 2 decimals.",
+    "es": "Escribe `renderPos(prev, curr, alpha)` donde `prev` y `curr` son estados `{x, y}` de las dos últimas actualizaciones fijas y `alpha` (0..1) es la fracción sobrante de un paso. Devuelve `{x, y}` en `prev + (curr - prev) * alpha`, cada uno redondeado a 2 decimales."
+   },
+   "starter": "function renderPos(prev, curr, alpha) {\n  return curr;\n}\n",
+   "solution": "function renderPos(prev, curr, alpha) {\n  const r = (v) => Math.round(v * 100) / 100;\n  return { x: r(prev.x + (curr.x - prev.x) * alpha), y: r(prev.y + (curr.y - prev.y) * alpha) };\n}\n",
+   "hint": {
+    "en": "Interpolate x and y separately with the same alpha and round each with `Math.round(v * 100) / 100`.",
+    "es": "Interpola x e y por separado con el mismo alfa y redondea cada uno con `Math.round(v * 100) / 100`."
+   },
+   "tests": [
+    [
+     "renderPos({x: 0, y: 0}, {x: 10, y: 20}, 0.4)",
+     "{\"x\":4,\"y\":8}"
+    ],
+    [
+     "renderPos({x: 5, y: 5}, {x: 5, y: 5}, 0.9)",
+     "{\"x\":5,\"y\":5}"
+    ],
+    [
+     "renderPos({x: 100, y: 50}, {x: 97.5, y: 52}, 0.25)",
+     "{\"x\":99.38,\"y\":50.5}"
+    ],
+    [
+     "renderPos({x: 1, y: 2}, {x: 3, y: 4}, 0)",
+     "{\"x\":1,\"y\":2}"
+    ]
+   ]
+  },
+  {
+   "id": "gd-time-in-state",
+   "lang": "js",
+   "title": {
+    "en": "Time spent playing",
+    "es": "Tiempo jugado"
+   },
+   "prompt": {
+    "en": "`log` lists state changes as `[tick, state]` in time order, starting at tick 0. The session ends at tick `end`. Write `ticksIn(log, end, state)` returning how many ticks were spent in `state` (a state entered at tick a and left at tick b lasts b - a ticks).",
+    "es": "`log` lista los cambios de estado como `[tick, estado]` en orden temporal, empezando en el tick 0. La sesión termina en el tick `end`. Escribe `ticksIn(log, end, state)` que devuelva cuántos ticks se pasaron en `state` (un estado al que se entra en el tick a y del que se sale en el tick b dura b - a ticks)."
+   },
+   "starter": "function ticksIn(log, end, state) {\n  return log.filter((e) => e[1] === state).length;\n}\n",
+   "solution": "function ticksIn(log, end, state) {\n  let total = 0;\n  log.forEach(([t, s], i) => {\n    const next = i + 1 < log.length ? log[i + 1][0] : end;\n    if (s === state) total += next - t;\n  });\n  return total;\n}\n",
+   "hint": {
+    "en": "Each entry lasts until the next entry's tick, and the last one until `end`. Add the durations of the entries whose state matches.",
+    "es": "Cada entrada dura hasta el tick de la siguiente, y la última hasta `end`. Suma las duraciones de las entradas cuyo estado coincide."
+   },
+   "tests": [
+    [
+     "ticksIn([[0, \"title\"], [10, \"playing\"], [300, \"paused\"], [330, \"playing\"], [500, \"gameover\"]], 560, \"playing\")",
+     "460"
+    ],
+    [
+     "ticksIn([[0, \"title\"], [10, \"playing\"], [300, \"paused\"], [330, \"playing\"], [500, \"gameover\"]], 560, \"paused\")",
+     "30"
+    ],
+    [
+     "ticksIn([[0, \"title\"]], 90, \"title\")",
+     "90"
+    ],
+    [
+     "ticksIn([[0, \"title\"], [5, \"playing\"]], 50, \"gameover\")",
+     "0"
+    ]
+   ]
   }
  ],
  "gd-physics": [
@@ -62933,6 +63005,86 @@
      "0"
     ]
    ]
+  },
+  {
+   "id": "gd-circle-box",
+   "lang": "js",
+   "title": {
+    "en": "Circle against box",
+    "es": "Círculo contra caja"
+   },
+   "prompt": {
+    "en": "Write `circleBox(cx, cy, r, box)` where `box` is `{x, y, w, h}`. Find the point of the box closest to the circle centre by clamping `cx` into `[x, x + w]` and `cy` into `[y, y + h]`, and return true when that point is strictly closer than `r` to the centre.",
+    "es": "Escribe `circleBox(cx, cy, r, box)` donde `box` es `{x, y, w, h}`. Encuentra el punto de la caja más cercano al centro del círculo limitando `cx` a `[x, x + w]` y `cy` a `[y, y + h]`, y devuelve true cuando ese punto está estrictamente a menos de `r` del centro."
+   },
+   "starter": "function circleBox(cx, cy, r, box) {\n  return cx > box.x && cx < box.x + box.w && cy > box.y && cy < box.y + box.h;\n}\n",
+   "solution": "function circleBox(cx, cy, r, box) {\n  const px = Math.max(box.x, Math.min(cx, box.x + box.w));\n  const py = Math.max(box.y, Math.min(cy, box.y + box.h));\n  const dx = cx - px, dy = cy - py;\n  return dx * dx + dy * dy < r * r;\n}\n",
+   "hint": {
+    "en": "Clamp with `Math.max(lo, Math.min(v, hi))`, then compare squared distances so you need no square root.",
+    "es": "Limita con `Math.max(lo, Math.min(v, hi))` y luego compara distancias al cuadrado, así no necesitas raíz cuadrada."
+   },
+   "tests": [
+    [
+     "circleBox(5, 5, 1, {x: 0, y: 0, w: 10, h: 10})",
+     "true"
+    ],
+    [
+     "circleBox(15, 5, 4, {x: 0, y: 0, w: 10, h: 10})",
+     "false"
+    ],
+    [
+     "circleBox(13, 13, 5, {x: 0, y: 0, w: 10, h: 10})",
+     "true"
+    ],
+    [
+     "circleBox(13, 14, 5, {x: 0, y: 0, w: 10, h: 10})",
+     "false"
+    ],
+    [
+     "circleBox(-3, 5, 3, {x: 0, y: 0, w: 10, h: 10})",
+     "false"
+    ]
+   ]
+  },
+  {
+   "id": "gd-move-dir",
+   "lang": "js",
+   "title": {
+    "en": "Normalised movement direction",
+    "es": "Dirección de movimiento normalizada"
+   },
+   "prompt": {
+    "en": "Write `moveDir(left, right, up, down)` taking four booleans and returning `[dx, dy]` with length 1 (or `[0, 0]` when nothing or only opposite keys are held). Right is +x and down is +y. Round each component to 3 decimals.",
+    "es": "Escribe `moveDir(left, right, up, down)` que recibe cuatro booleanos y devuelve `[dx, dy]` con longitud 1 (o `[0, 0]` cuando no hay nada apretado o solo teclas opuestas). Derecha es +x y abajo es +y. Redondea cada componente a 3 decimales."
+   },
+   "starter": "function moveDir(left, right, up, down) {\n  return [(right ? 1 : 0) - (left ? 1 : 0), (down ? 1 : 0) - (up ? 1 : 0)];\n}\n",
+   "solution": "function moveDir(left, right, up, down) {\n  const x = (right ? 1 : 0) - (left ? 1 : 0), y = (down ? 1 : 0) - (up ? 1 : 0);\n  const len = Math.sqrt(x * x + y * y);\n  if (!len) return [0, 0];\n  const r = (v) => Math.round(v / len * 1000) / 1000;\n  return [r(x), r(y)];\n}\n",
+   "hint": {
+    "en": "Build x and y from the keys, then divide both by `Math.sqrt(x*x + y*y)` unless it is 0. Diagonals become about 0.707.",
+    "es": "Arma x e y a partir de las teclas y divide ambos por `Math.sqrt(x*x + y*y)` salvo que sea 0. Las diagonales quedan en alrededor de 0,707."
+   },
+   "tests": [
+    [
+     "moveDir(false, true, false, false)",
+     "[1,0]"
+    ],
+    [
+     "moveDir(false, true, false, true)",
+     "[0.707,0.707]"
+    ],
+    [
+     "moveDir(true, false, true, false)",
+     "[-0.707,-0.707]"
+    ],
+    [
+     "moveDir(true, true, false, false)",
+     "[0,0]"
+    ],
+    [
+     "moveDir(true, true, true, false)",
+     "[0,-1]"
+    ]
+   ]
   }
  ],
  "gd-systems": [
@@ -63085,6 +63237,86 @@
     [
      "(() => { const a = [{x:0,y:0,vx:1,vy:1,life:3}]; stepParticles(a, 2); return a[0].x; })()",
      "0"
+    ]
+   ]
+  },
+  {
+   "id": "gd-weighted-pick",
+   "lang": "js",
+   "title": {
+    "en": "Pick from a weighted table",
+    "es": "Elegir de una tabla con pesos"
+   },
+   "prompt": {
+    "en": "`table` is a list of `[name, weight]` and `r` is a random number in [0, 1). Write `weightedPick(table, r)`: scale `r` by the total weight, then walk the table subtracting weights and return the name of the entry where the value falls.",
+    "es": "`table` es una lista de `[nombre, peso]` y `r` es un número aleatorio en [0, 1). Escribe `weightedPick(table, r)`: escala `r` por el peso total, luego recorre la tabla restando pesos y devuelve el nombre de la entrada donde cae el valor."
+   },
+   "starter": "function weightedPick(table, r) {\n  return table[Math.floor(r * table.length)][0];\n}\n",
+   "solution": "function weightedPick(table, r) {\n  let v = r * table.reduce((sum, [, w]) => sum + w, 0);\n  for (const [name, w] of table) {\n    if (v < w) return name;\n    v -= w;\n  }\n  return table[table.length - 1][0];\n}\n",
+   "hint": {
+    "en": "With weights 6, 3, 1 the ranges are [0, 6), [6, 9) and [9, 10). Compare `v < w` before subtracting.",
+    "es": "Con pesos 6, 3 y 1 los rangos son [0, 6), [6, 9) y [9, 10). Compara `v < w` antes de restar."
+   },
+   "tests": [
+    [
+     "weightedPick([[\"rock\", 6], [\"gem\", 3], [\"bomb\", 1]], 0)",
+     "\"rock\""
+    ],
+    [
+     "weightedPick([[\"rock\", 6], [\"gem\", 3], [\"bomb\", 1]], 0.65)",
+     "\"gem\""
+    ],
+    [
+     "weightedPick([[\"rock\", 6], [\"gem\", 3], [\"bomb\", 1]], 0.95)",
+     "\"bomb\""
+    ],
+    [
+     "weightedPick([[\"rock\", 6], [\"gem\", 3], [\"bomb\", 1]], 0.59)",
+     "\"rock\""
+    ],
+    [
+     "weightedPick([[\"a\", 1], [\"b\", 1]], 0.5)",
+     "\"b\""
+    ]
+   ]
+  },
+  {
+   "id": "gd-safe-load",
+   "lang": "js",
+   "title": {
+    "en": "Load a save safely",
+    "es": "Cargar una partida con seguridad"
+   },
+   "prompt": {
+    "en": "Write `loadSave(text, defaults, version)`. If `text` is null, is not valid JSON, is not an object, or its `version` field differs from `version`, return a copy of `defaults`. Otherwise return `{...defaults, ...data}` so missing fields get default values.",
+    "es": "Escribe `loadSave(text, defaults, version)`. Si `text` es null, no es JSON válido, no es un objeto o su campo `version` es distinto de `version`, devuelve una copia de `defaults`. Si no, devuelve `{...defaults, ...data}` para que los campos que faltan tomen valores por defecto."
+   },
+   "starter": "function loadSave(text, defaults, version) {\n  return JSON.parse(text);\n}\n",
+   "solution": "function loadSave(text, defaults, version) {\n  try {\n    const data = JSON.parse(text);\n    if (!data || typeof data !== \"object\" || data.version !== version) return { ...defaults };\n    return { ...defaults, ...data };\n  } catch (e) {\n    return { ...defaults };\n  }\n}\n",
+   "hint": {
+    "en": "Wrap `JSON.parse` in try/catch. Note that `JSON.parse(null)` returns null, so check `!data` as well as the type and the version.",
+    "es": "Envuelve `JSON.parse` en try/catch. Ten en cuenta que `JSON.parse(null)` devuelve null, así que revisa `!data` además del tipo y la versión."
+   },
+   "tests": [
+    [
+     "loadSave(null, {version: 2, best: 0, level: 1}, 2)",
+     "{\"version\":2,\"best\":0,\"level\":1}"
+    ],
+    [
+     "loadSave(\"{oops\", {version: 2, best: 0, level: 1}, 2)",
+     "{\"version\":2,\"best\":0,\"level\":1}"
+    ],
+    [
+     "loadSave(\"{\\\"version\\\":2,\\\"best\\\":40}\", {version: 2, best: 0, level: 1}, 2)",
+     "{\"version\":2,\"best\":40,\"level\":1}"
+    ],
+    [
+     "loadSave(\"{\\\"version\\\":1,\\\"best\\\":99}\", {version: 2, best: 0, level: 1}, 2)",
+     "{\"version\":2,\"best\":0,\"level\":1}"
+    ],
+    [
+     "loadSave(\"42\", {version: 2, best: 0}, 2)",
+     "{\"version\":2,\"best\":0}"
     ]
    ]
   }
@@ -63259,6 +63491,1034 @@
     [
      "cellsFor({x:-4,y:64,w:8,h:1}, 32)",
      "[\"-1,2\",\"0,2\"]"
+    ]
+   ]
+  },
+  {
+   "id": "gd-hud-anchor",
+   "lang": "js",
+   "title": {
+    "en": "Anchor a HUD element",
+    "es": "Anclar un elemento del HUD"
+   },
+   "prompt": {
+    "en": "Write `anchorPos(anchor, offX, offY, w, h, screenW, screenH)` returning `[x, y]`, the top-left corner of a `w` x `h` element anchored to a screen corner: `\"tl\"` places it at `(offX, offY)`, `\"tr\"` at `(screenW - offX - w, offY)`, `\"bl\"` at `(offX, screenH - offY - h)` and `\"br\"` at `(screenW - offX - w, screenH - offY - h)`.",
+    "es": "Escribe `anchorPos(anchor, offX, offY, w, h, screenW, screenH)` que devuelva `[x, y]`, la esquina superior izquierda de un elemento de `w` x `h` anclado a una esquina de la pantalla: `\"tl\"` lo pone en `(offX, offY)`, `\"tr\"` en `(screenW - offX - w, offY)`, `\"bl\"` en `(offX, screenH - offY - h)` y `\"br\"` en `(screenW - offX - w, screenH - offY - h)`."
+   },
+   "starter": "function anchorPos(anchor, offX, offY, w, h, screenW, screenH) {\n  return [offX, offY];\n}\n",
+   "solution": "function anchorPos(anchor, offX, offY, w, h, screenW, screenH) {\n  const right = anchor === \"tr\" || anchor === \"br\", bottom = anchor === \"bl\" || anchor === \"br\";\n  return [right ? screenW - offX - w : offX, bottom ? screenH - offY - h : offY];\n}\n",
+   "hint": {
+    "en": "Decide separately whether the anchor is on the right and whether it is at the bottom; each axis then uses either the offset or `size - offset - element size`.",
+    "es": "Decide por separado si el ancla está a la derecha y si está abajo; luego cada eje usa el desplazamiento o `tamaño - desplazamiento - tamaño del elemento`."
+   },
+   "tests": [
+    [
+     "anchorPos(\"tl\", 8, 6, 60, 10, 320, 180)",
+     "[8,6]"
+    ],
+    [
+     "anchorPos(\"tr\", 8, 6, 60, 10, 320, 180)",
+     "[252,6]"
+    ],
+    [
+     "anchorPos(\"tr\", 8, 6, 60, 10, 640, 360)",
+     "[572,6]"
+    ],
+    [
+     "anchorPos(\"bl\", 8, 6, 60, 10, 320, 180)",
+     "[8,164]"
+    ],
+    [
+     "anchorPos(\"br\", 0, 0, 20, 20, 320, 180)",
+     "[300,160]"
+    ]
+   ]
+  },
+  {
+   "id": "gd-difficulty-spikes",
+   "lang": "js",
+   "title": {
+    "en": "Find difficulty spikes",
+    "es": "Encontrar picos de dificultad"
+   },
+   "prompt": {
+    "en": "`rates` holds the pass rate in percent of simulated players for levels 1, 2, 3... Write `spikes(rates, maxDrop)` returning the level numbers (1-based) whose pass rate is more than `maxDrop` points lower than the previous level's.",
+    "es": "`rates` tiene el porcentaje de jugadores simulados que pasa los niveles 1, 2, 3... Escribe `spikes(rates, maxDrop)` que devuelva los números de nivel (desde 1) cuyo porcentaje es más de `maxDrop` puntos menor que el del nivel anterior."
+   },
+   "starter": "function spikes(rates, maxDrop) {\n  return rates.map((r, i) => i + 1).filter((lvl) => rates[lvl - 1] < 50);\n}\n",
+   "solution": "function spikes(rates, maxDrop) {\n  const out = [];\n  for (let i = 1; i < rates.length; i++) if (rates[i - 1] - rates[i] > maxDrop) out.push(i + 1);\n  return out;\n}\n",
+   "hint": {
+    "en": "Start at the second level and compare `rates[i - 1] - rates[i]` with `maxDrop`; the level number is `i + 1`.",
+    "es": "Empieza en el segundo nivel y compara `rates[i - 1] - rates[i]` con `maxDrop`; el número de nivel es `i + 1`."
+   },
+   "tests": [
+    [
+     "spikes([95, 90, 85, 20, 15], 30)",
+     "[4]"
+    ],
+    [
+     "spikes([90, 80, 70, 60], 30)",
+     "[]"
+    ],
+    [
+     "spikes([90, 50, 45, 10], 30)",
+     "[2,4]"
+    ],
+    [
+     "spikes([80, 50], 30)",
+     "[]"
+    ],
+    [
+     "spikes([70], 30)",
+     "[]"
+    ]
+   ]
+  }
+ ],
+ "gd-input-camera": [
+  {
+   "id": "gd-action-presses",
+   "lang": "js",
+   "title": {
+    "en": "Presses per action",
+    "es": "Pulsaciones por acción"
+   },
+   "prompt": {
+    "en": "An action is bound to several keys (`codes`). `frames` is a list with, for each tick, the array of keys held during that tick. Write `pressTicks(codes, frames)` returning the indices of the ticks where the action becomes held: held now (any of its codes is down) and not held on the previous tick (before tick 0 nothing was held).",
+    "es": "Una acción está asignada a varias teclas (`codes`). `frames` es una lista con, para cada tick, el arreglo de teclas mantenidas en ese tick. Escribe `pressTicks(codes, frames)` que devuelva los índices de los ticks en que la acción pasa a estar activa: activa ahora (cualquiera de sus teclas está abajo) y no activa en el tick anterior (antes del tick 0 no había nada apretado)."
+   },
+   "starter": "function pressTicks(codes, frames) {\n  const out = [];\n  frames.forEach((keys, t) => { for (const k of keys) if (codes.includes(k)) out.push(t); });\n  return out;\n}\n",
+   "solution": "function pressTicks(codes, frames) {\n  const out = [];\n  let was = false;\n  frames.forEach((keys, t) => {\n    const held = keys.some((k) => codes.includes(k));\n    if (held && !was) out.push(t);\n    was = held;\n  });\n  return out;\n}\n",
+   "hint": {
+    "en": "Keep `was` (held last tick). Each tick compute `held = keys.some(k => codes.includes(k))`, record `t` when `held && !was`, then set `was = held`.",
+    "es": "Guarda `was` (activa en el tick anterior). En cada tick calcula `held = keys.some(k => codes.includes(k))`, registra `t` cuando `held && !was` y luego asigna `was = held`."
+   },
+   "tests": [
+    [
+     "pressTicks([\"Space\", \"KeyW\"], [[\"Space\"], [\"Space\", \"KeyW\"], [\"KeyW\"], [], [\"KeyW\"]])",
+     "[0,4]"
+    ],
+    [
+     "pressTicks([\"Space\"], [[], [\"Space\"], [], [\"Space\"], [\"Space\"]])",
+     "[1,3]"
+    ],
+    [
+     "pressTicks([\"KeyX\"], [[\"Space\"], [\"KeyA\"]])",
+     "[]"
+    ],
+    [
+     "pressTicks([\"a\", \"b\"], [[\"a\"], [\"b\"], [\"a\", \"b\"], [], [\"b\"], [\"c\"], [\"a\"]])",
+     "[0,4,6]"
+    ]
+   ]
+  },
+  {
+   "id": "gd-scaled-deadzone",
+   "lang": "js",
+   "title": {
+    "en": "Scaled radial dead zone",
+    "es": "Zona muerta radial escalada"
+   },
+   "prompt": {
+    "en": "Write `deadZone(x, y, dz)` for an analog stick. Let `m` be the length of (x, y). If `m < dz` return `[0, 0]`. Otherwise keep the direction and give the vector length `min(1, (m - dz) / (1 - dz))`. Round each component to 3 decimals with `Math.round(v * 1000) / 1000`.",
+    "es": "Escribe `deadZone(x, y, dz)` para un stick analógico. Sea `m` la longitud de (x, y). Si `m < dz` devuelve `[0, 0]`. Si no, conserva la dirección y dale al vector la longitud `min(1, (m - dz) / (1 - dz))`. Redondea cada componente a 3 decimales con `Math.round(v * 1000) / 1000`."
+   },
+   "starter": "function deadZone(x, y, dz) {\n  return [Math.abs(x) < dz ? 0 : x, Math.abs(y) < dz ? 0 : y];\n}\n",
+   "solution": "function deadZone(x, y, dz) {\n  const m = Math.sqrt(x * x + y * y);\n  if (m < dz) return [0, 0];\n  const k = Math.min(1, (m - dz) / (1 - dz)) / m;\n  const r = (v) => Math.round(v * 1000) / 1000;\n  return [r(x * k), r(y * k)];\n}\n",
+   "hint": {
+    "en": "Compute `m = Math.sqrt(x*x + y*y)`. The scale factor for both components is `Math.min(1, (m - dz) / (1 - dz)) / m`.",
+    "es": "Calcula `m = Math.sqrt(x*x + y*y)`. El factor de escala para ambos componentes es `Math.min(1, (m - dz) / (1 - dz)) / m`."
+   },
+   "tests": [
+    [
+     "deadZone(0.1, 0.05, 0.2)",
+     "[0,0]"
+    ],
+    [
+     "deadZone(0.6, 0, 0.2)",
+     "[0.5,0]"
+    ],
+    [
+     "deadZone(0.18, 0.17, 0.2)",
+     "[0.043,0.041]"
+    ],
+    [
+     "deadZone(0, -1, 0.25)",
+     "[0,-1]"
+    ],
+    [
+     "deadZone(3, 4, 0.2)",
+     "[0.6,0.8]"
+    ]
+   ]
+  },
+  {
+   "id": "gd-combo-window",
+   "lang": "js",
+   "title": {
+    "en": "A combo inside a window",
+    "es": "Un combo dentro de una ventana"
+   },
+   "prompt": {
+    "en": "`presses` is a list of `[tick, action]` in time order; the last one is the press being checked. Write `comboSpan(presses, combo, window)`: the last press must be the final move of `combo`. Walking backwards, find the earlier moves in reverse order (other presses in between are allowed), using only presses with `lastTick - tick <= window`. Return `lastTick - tick` of the press that matched the first move, or `-1` if the combo is not found.",
+    "es": "`presses` es una lista de `[tick, acción]` en orden temporal; la última es la pulsación que se revisa. Escribe `comboSpan(presses, combo, window)`: la última pulsación debe ser el movimiento final de `combo`. Recorriendo hacia atrás, encuentra los movimientos anteriores en orden inverso (se permiten otras pulsaciones en el medio), usando solo pulsaciones con `ultimoTick - tick <= window`. Devuelve `ultimoTick - tick` de la pulsación que coincidió con el primer movimiento, o `-1` si no se encuentra el combo."
+   },
+   "starter": "function comboSpan(presses, combo, window) {\n  const names = presses.map((p) => p[1]).join(\",\");\n  return names.endsWith(combo.join(\",\")) ? 0 : -1;\n}\n",
+   "solution": "function comboSpan(presses, combo, window) {\n  if (!presses.length) return -1;\n  const last = presses[presses.length - 1];\n  if (last[1] !== combo[combo.length - 1]) return -1;\n  let need = combo.length - 2;\n  if (need < 0) return 0;\n  for (let i = presses.length - 2; i >= 0; i--) {\n    const [t, a] = presses[i];\n    if (last[0] - t > window) break;\n    if (a === combo[need] && --need < 0) return last[0] - t;\n  }\n  return -1;\n}\n",
+   "hint": {
+    "en": "Check the last press first. Then loop `i` from `presses.length - 2` down to 0, stop when the press is older than the window, and move `need` down each time `presses[i][1] === combo[need]`.",
+    "es": "Revisa primero la última pulsación. Luego recorre `i` desde `presses.length - 2` hasta 0, detente cuando la pulsación sea más vieja que la ventana y baja `need` cada vez que `presses[i][1] === combo[need]`."
+   },
+   "tests": [
+    [
+     "comboSpan([[0, \"down\"], [4, \"fwd\"], [8, \"atk\"]], [\"down\", \"fwd\", \"atk\"], 15)",
+     "8"
+    ],
+    [
+     "comboSpan([[0, \"down\"], [3, \"jump\"], [6, \"fwd\"], [9, \"atk\"]], [\"down\", \"fwd\", \"atk\"], 15)",
+     "9"
+    ],
+    [
+     "comboSpan([[0, \"down\"], [9, \"fwd\"], [18, \"atk\"]], [\"down\", \"fwd\", \"atk\"], 15)",
+     "-1"
+    ],
+    [
+     "comboSpan([[0, \"fwd\"], [4, \"down\"], [8, \"atk\"]], [\"down\", \"fwd\", \"atk\"], 15)",
+     "-1"
+    ],
+    [
+     "comboSpan([[0, \"down\"], [20, \"down\"], [24, \"fwd\"], [27, \"atk\"]], [\"down\", \"fwd\", \"atk\"], 15)",
+     "7"
+    ],
+    [
+     "comboSpan([[0, \"down\"], [4, \"fwd\"], [8, \"atk\"], [9, \"jump\"]], [\"down\", \"fwd\", \"atk\"], 15)",
+     "-1"
+    ]
+   ]
+  },
+  {
+   "id": "gd-jump-design",
+   "lang": "js",
+   "title": {
+    "en": "A jump from design numbers",
+    "es": "Un salto a partir de números de diseño"
+   },
+   "prompt": {
+    "en": "Write `jumpPhysics(height, timeToApex)` returning `{gravity, velocity}` for a jump that rises `height` pixels in `timeToApex` seconds, with y pointing down: `gravity = 2h / t^2` (positive) and `velocity = -2h / t` (negative, upwards). Round both to 2 decimals with `Math.round(v * 100) / 100`.",
+    "es": "Escribe `jumpPhysics(height, timeToApex)` que devuelva `{gravity, velocity}` para un salto que sube `height` píxeles en `timeToApex` segundos, con la y apuntando hacia abajo: `gravity = 2h / t^2` (positiva) y `velocity = -2h / t` (negativa, hacia arriba). Redondea ambos a 2 decimales con `Math.round(v * 100) / 100`."
+   },
+   "starter": "function jumpPhysics(height, timeToApex) {\n  return { gravity: 9.8, velocity: -height };\n}\n",
+   "solution": "function jumpPhysics(height, timeToApex) {\n  const r = (v) => Math.round(v * 100) / 100;\n  return { gravity: r(2 * height / (timeToApex * timeToApex)), velocity: r(-2 * height / timeToApex) };\n}\n",
+   "hint": {
+    "en": "From h = v^2 / 2g and t = v / g you get g = 2h / t^2 and v = 2h / t. Make the velocity negative because up is negative y.",
+    "es": "De h = v^2 / 2g y t = v / g se obtiene g = 2h / t^2 y v = 2h / t. Haz negativa la velocidad porque hacia arriba es y negativa."
+   },
+   "tests": [
+    [
+     "jumpPhysics(64, 0.4)",
+     "{\"gravity\":800,\"velocity\":-320}"
+    ],
+    [
+     "jumpPhysics(56, 0.36)",
+     "{\"gravity\":864.2,\"velocity\":-311.11}"
+    ],
+    [
+     "jumpPhysics(100, 0.5)",
+     "{\"gravity\":800,\"velocity\":-400}"
+    ],
+    [
+     "jumpPhysics(30, 0.25)",
+     "{\"gravity\":960,\"velocity\":-240}"
+    ]
+   ]
+  },
+  {
+   "id": "gd-forgiving-jump",
+   "lang": "js",
+   "title": {
+    "en": "Coyote time and a jump buffer",
+    "es": "Tiempo coyote y búfer de salto"
+   },
+   "prompt": {
+    "en": "`ground[t]` says whether the player stands on the ground at tick t. The player presses jump at `press`. The press is remembered for `buffer` ticks after it (ticks press..press+buffer). A jump is allowed at tick t if the player is on the ground, or was on the ground at some tick in t-coyote..t-1. Write `jumpTick(ground, press, coyote, buffer)` returning the first tick at which the jump happens, or -1. Ticks outside the array do not exist.",
+    "es": "`ground[t]` indica si el jugador está en el suelo en el tick t. El jugador pulsa saltar en `press`. La pulsación se recuerda durante `buffer` ticks (ticks press..press+buffer). Se puede saltar en el tick t si el jugador está en el suelo, o estuvo en el suelo en algún tick entre t-coyote y t-1. Escribe `jumpTick(ground, press, coyote, buffer)` que devuelva el primer tick en que ocurre el salto, o -1. Los ticks fuera del arreglo no existen."
+   },
+   "starter": "function jumpTick(ground, press, coyote, buffer) {\n  return ground[press] ? press : -1;\n}\n",
+   "solution": "function jumpTick(ground, press, coyote, buffer) {\n  for (let t = press; t <= press + buffer && t < ground.length; t++) {\n    if (t < 0) continue;\n    if (ground[t]) return t;\n    for (let k = 1; k <= coyote; k++) if (t - k >= 0 && ground[t - k]) return t;\n  }\n  return -1;\n}\n",
+   "hint": {
+    "en": "Loop t from `press` to `press + buffer` (inside the array). Return t if `ground[t]`, or if any `ground[t - k]` is true for k = 1..coyote.",
+    "es": "Recorre t desde `press` hasta `press + buffer` (dentro del arreglo). Devuelve t si `ground[t]`, o si algún `ground[t - k]` es verdadero para k = 1..coyote."
+   },
+   "tests": [
+    [
+     "jumpTick([true, true, false, false, false, false], 3, 0, 0)",
+     "-1"
+    ],
+    [
+     "jumpTick([true, true, false, false, false, false], 3, 2, 0)",
+     "3"
+    ],
+    [
+     "jumpTick([true, true, false, false, false, false], 4, 2, 0)",
+     "-1"
+    ],
+    [
+     "jumpTick([false, false, false, false, true, true], 1, 0, 4)",
+     "4"
+    ],
+    [
+     "jumpTick([false, false, false, false, true, true], 1, 0, 2)",
+     "-1"
+    ],
+    [
+     "jumpTick([false, false, true], 0, 0, 5)",
+     "2"
+    ]
+   ]
+  },
+  {
+   "id": "gd-parallax-wrap",
+   "lang": "js",
+   "title": {
+    "en": "A wrapping parallax layer",
+    "es": "Una capa de parallax que se repite"
+   },
+   "prompt": {
+    "en": "A background strip `width` pixels wide repeats forever and scrolls at `factor` times the camera speed. Write `layerOffset(camX, factor, width)` returning where the first copy starts on screen: `-camX * factor` wrapped into the range [0, width). It must work for negative camera positions too. Round to 2 decimals.",
+    "es": "Una franja de fondo de `width` píxeles de ancho se repite sin fin y se desplaza a `factor` veces la velocidad de la cámara. Escribe `layerOffset(camX, factor, width)` que devuelva dónde empieza la primera copia en pantalla: `-camX * factor` llevado al rango [0, width). Debe funcionar también con posiciones de cámara negativas. Redondea a 2 decimales."
+   },
+   "starter": "function layerOffset(camX, factor, width) {\n  return -camX * factor % width;\n}\n",
+   "solution": "function layerOffset(camX, factor, width) {\n  const o = ((-camX * factor) % width + width) % width;\n  return Math.round(o * 100) / 100;\n}\n",
+   "hint": {
+    "en": "JavaScript `%` keeps the sign of the left side, so `-30 % 100` is `-30`. Add `width` and take `% width` again: `((v % w) + w) % w`.",
+    "es": "En JavaScript `%` conserva el signo del lado izquierdo, así que `-30 % 100` es `-30`. Suma `width` y vuelve a aplicar `% width`: `((v % w) + w) % w`."
+   },
+   "tests": [
+    [
+     "layerOffset(0, 0.5, 200)",
+     "0"
+    ],
+    [
+     "layerOffset(137.5, 0.3, 400)",
+     "358.75"
+    ],
+    [
+     "layerOffset(1000, 1, 160)",
+     "120"
+    ],
+    [
+     "layerOffset(-50, 0.5, 100)",
+     "25"
+    ],
+    [
+     "layerOffset(400, 0.5, 200)",
+     "0"
+    ]
+   ]
+  }
+ ],
+ "gd-tilemaps-levels": [
+  {
+   "id": "gd-slope-surface",
+   "lang": "js",
+   "title": {
+    "en": "Ground height on a slope tile",
+    "es": "Altura del suelo en un tile en pendiente"
+   },
+   "prompt": {
+    "en": "Write `surfaceY(ch, tileTop, localX, size)` returning the world y of the ground surface inside one tile, or `null` if the tile has no ground. `\"#\"` is solid (surface at `tileTop`), `\"/\"` rises to the right (surface `tileTop + size - localX`), `\"\\\\\"` falls to the right (surface `tileTop + localX`), anything else returns `null`.",
+    "es": "Escribe `surfaceY(ch, tileTop, localX, size)` que devuelva la y del mundo de la superficie del suelo dentro de un tile, o `null` si el tile no tiene suelo. `\"#\"` es sólido (superficie en `tileTop`), `\"/\"` sube hacia la derecha (superficie `tileTop + size - localX`), `\"\\\\\"` baja hacia la derecha (superficie `tileTop + localX`) y cualquier otro devuelve `null`."
+   },
+   "starter": "function surfaceY(ch, tileTop, localX, size) {\n  return ch === \"#\" ? tileTop : null;\n}\n",
+   "solution": "function surfaceY(ch, tileTop, localX, size) {\n  if (ch === \"#\") return tileTop;\n  if (ch === \"/\") return tileTop + size - localX;\n  if (ch === \"\\\\\") return tileTop + localX;\n  return null;\n}\n",
+   "hint": {
+    "en": "Handle the three tile characters separately. In a JavaScript string a single backslash is written `\"\\\\\"`.",
+    "es": "Trata por separado los tres caracteres de tile. En una cadena de JavaScript una sola barra invertida se escribe `\"\\\\\"`."
+   },
+   "tests": [
+    [
+     "surfaceY(\"#\", 160, 5, 16)",
+     "160"
+    ],
+    [
+     "surfaceY(\"/\", 128, 0, 16)",
+     "144"
+    ],
+    [
+     "surfaceY(\"/\", 128, 12, 16)",
+     "132"
+    ],
+    [
+     "surfaceY(\"\\\\\", 128, 12, 16)",
+     "140"
+    ],
+    [
+     "surfaceY(\".\", 128, 3, 16)",
+     "null"
+    ],
+    [
+     "surfaceY(\"-\", 64, 3, 16)",
+     "null"
+    ]
+   ]
+  },
+  {
+   "id": "gd-one-way-landing",
+   "lang": "js",
+   "title": {
+    "en": "Landing on a one-way platform",
+    "es": "Aterrizar en una plataforma de un solo sentido"
+   },
+   "prompt": {
+    "en": "Write `landsOn(prevFeet, feet, vy, top, dropTimer)` returning true when a body should land on a one-way platform whose top is at `top` (y grows downwards): it is not dropping through (`dropTimer === 0`), it is not rising (`vy >= 0`), its feet were at or above the top last tick (`prevFeet <= top`) and are at or below it now (`feet >= top`).",
+    "es": "Escribe `landsOn(prevFeet, feet, vy, top, dropTimer)` que devuelva true cuando un cuerpo debe aterrizar en una plataforma de un solo sentido cuyo borde superior está en `top` (la y crece hacia abajo): no la está atravesando (`dropTimer === 0`), no está subiendo (`vy >= 0`), sus pies estaban en el borde o por encima en el tick anterior (`prevFeet <= top`) y ahora están en él o por debajo (`feet >= top`)."
+   },
+   "starter": "function landsOn(prevFeet, feet, vy, top, dropTimer) {\n  return feet >= top;\n}\n",
+   "solution": "function landsOn(prevFeet, feet, vy, top, dropTimer) {\n  return dropTimer === 0 && vy >= 0 && prevFeet <= top && feet >= top;\n}\n",
+   "hint": {
+    "en": "All four conditions must hold at once: combine them with `&&`.",
+    "es": "Las cuatro condiciones deben cumplirse a la vez: combínalas con `&&`."
+   },
+   "tests": [
+    [
+     "landsOn(60, 66, 200, 64, 0)",
+     "true"
+    ],
+    [
+     "landsOn(70, 66, -200, 64, 0)",
+     "false"
+    ],
+    [
+     "landsOn(66, 70, 200, 64, 0)",
+     "false"
+    ],
+    [
+     "landsOn(60, 66, 200, 64, 5)",
+     "false"
+    ],
+    [
+     "landsOn(64, 64, 0, 64, 0)",
+     "true"
+    ],
+    [
+     "landsOn(50, 60, 200, 64, 0)",
+     "false"
+    ]
+   ]
+  },
+  {
+   "id": "gd-autotile-mask",
+   "lang": "js",
+   "title": {
+    "en": "A 4-bit autotile mask",
+    "es": "Una máscara de autotiling de 4 bits"
+   },
+   "prompt": {
+    "en": "`map` is an array of equal-length strings where `\"#\"` is wall. Write `wallMask(map, x, y)` returning the 4-bit mask of wall neighbours of cell (x, y): north 1, east 2, south 4, west 8. Cells outside the map count as wall.",
+    "es": "`map` es un arreglo de cadenas del mismo largo donde `\"#\"` es pared. Escribe `wallMask(map, x, y)` que devuelva la máscara de 4 bits de los vecinos que son pared de la celda (x, y): norte 1, este 2, sur 4, oeste 8. Las celdas fuera del mapa cuentan como pared."
+   },
+   "starter": "function wallMask(map, x, y) {\n  let m = 0;\n  if (map[y - 1][x] === \"#\") m += 1;\n  if (map[y][x + 1] === \"#\") m += 2;\n  return m;\n}\n",
+   "solution": "function wallMask(map, x, y) {\n  const wall = (xx, yy) => yy < 0 || xx < 0 || yy >= map.length || xx >= map[0].length || map[yy][xx] === \"#\";\n  return (wall(x, y - 1) ? 1 : 0) | (wall(x + 1, y) ? 2 : 0) | (wall(x, y + 1) ? 4 : 0) | (wall(x - 1, y) ? 8 : 0);\n}\n",
+   "hint": {
+    "en": "Write a helper `wall(xx, yy)` that returns true outside the map, then OR together 1, 2, 4 and 8 for the four neighbours.",
+    "es": "Escribe una función auxiliar `wall(xx, yy)` que devuelva true fuera del mapa y luego combina con OR 1, 2, 4 y 8 para los cuatro vecinos."
+   },
+   "tests": [
+    [
+     "wallMask([\"###\", \"#.#\", \"###\"], 1, 1)",
+     "15"
+    ],
+    [
+     "wallMask([\"...\", \".#.\", \"...\"], 1, 1)",
+     "0"
+    ],
+    [
+     "wallMask([\".#.\", \".#.\", \".#.\"], 1, 1)",
+     "5"
+    ],
+    [
+     "wallMask([\"...\", \"###\", \"...\"], 1, 1)",
+     "10"
+    ],
+    [
+     "wallMask([\"#.\", \"..\"], 0, 0)",
+     "9"
+    ],
+    [
+     "wallMask([\"..\", \"..\"], 1, 1)",
+     "6"
+    ]
+   ]
+  },
+  {
+   "id": "gd-cave-step",
+   "lang": "js",
+   "title": {
+    "en": "One cellular automaton step",
+    "es": "Un paso del autómata celular"
+   },
+   "prompt": {
+    "en": "`grid` is an array of equal-length strings of `\"#\"` (wall) and `\".\"` (floor). Write `caveStep(grid)` returning a NEW array of strings after one step: count walls among the 8 neighbours (outside the grid counts as wall); 5 or more makes `\"#\"`, 3 or fewer makes `\".\"`, exactly 4 keeps the cell. Every cell must be computed from the old grid.",
+    "es": "`grid` es un arreglo de cadenas del mismo largo con `\"#\"` (pared) y `\".\"` (piso). Escribe `caveStep(grid)` que devuelva un arreglo NUEVO de cadenas después de un paso: cuenta las paredes entre los 8 vecinos (fuera de la cuadrícula cuenta como pared); 5 o más da `\"#\"`, 3 o menos da `\".\"`, exactamente 4 conserva la celda. Cada celda debe calcularse a partir de la cuadrícula anterior."
+   },
+   "starter": "function caveStep(grid) {\n  return grid;\n}\n",
+   "solution": "function caveStep(grid) {\n  const h = grid.length, w = grid[0].length;\n  const wall = (x, y) => (x < 0 || y < 0 || x >= w || y >= h || grid[y][x] === \"#\" ? 1 : 0);\n  return grid.map((row, y) => [...row].map((c, x) => {\n    let n = 0;\n    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (dx || dy) n += wall(x + dx, y + dy);\n    return n >= 5 ? \"#\" : n <= 3 ? \".\" : c;\n  }).join(\"\"));\n}\n",
+   "hint": {
+    "en": "Map over rows and characters of the OLD grid and build new strings with `join(\"\")`. Skip `dx === 0 && dy === 0` when counting.",
+    "es": "Recorre con map las filas y los caracteres de la cuadrícula ANTERIOR y arma cadenas nuevas con `join(\"\")`. Omite `dx === 0 && dy === 0` al contar."
+   },
+   "tests": [
+    [
+     "caveStep([\"...\", \"...\", \"...\"])",
+     "[\"#.#\",\"...\",\"#.#\"]"
+    ],
+    [
+     "caveStep([\"#####\", \"#...#\", \"#.#.#\", \"#...#\", \"#####\"])",
+     "[\"#####\",\"##.##\",\"#...#\",\"##.##\",\"#####\"]"
+    ],
+    [
+     "caveStep([\".....\", \".....\", \".....\", \".....\", \".....\"])",
+     "[\"#...#\",\".....\",\".....\",\".....\",\"#...#\"]"
+    ],
+    [
+     "(() => { const g = [\"##\", \"##\"]; caveStep(g); return g; })()",
+     "[\"##\",\"##\"]"
+    ]
+   ]
+  },
+  {
+   "id": "gd-region-sizes",
+   "lang": "js",
+   "title": {
+    "en": "Flood-fill the regions",
+    "es": "Rellenar las regiones por inundación"
+   },
+   "prompt": {
+    "en": "`map` is an array of strings with `\"#\"` walls and `\".\"` floor. Write `regionSizes(map)` returning the sizes of all 4-connected floor regions, sorted from largest to smallest.",
+    "es": "`map` es un arreglo de cadenas con paredes `\"#\"` y piso `\".\"`. Escribe `regionSizes(map)` que devuelva los tamaños de todas las regiones de piso conectadas en 4 direcciones, ordenados de mayor a menor."
+   },
+   "starter": "function regionSizes(map) {\n  return [map.join(\"\").split(\".\").length - 1];\n}\n",
+   "solution": "function regionSizes(map) {\n  const h = map.length, w = map[0].length, seen = new Set(), sizes = [];\n  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {\n    if (map[y][x] !== \".\" || seen.has(x + \",\" + y)) continue;\n    const stack = [[x, y]]; seen.add(x + \",\" + y); let n = 0;\n    while (stack.length) {\n      const [cx, cy] = stack.pop(); n++;\n      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {\n        const nx = cx + dx, ny = cy + dy, k = nx + \",\" + ny;\n        if (nx >= 0 && ny >= 0 && nx < w && ny < h && map[ny][nx] === \".\" && !seen.has(k)) { seen.add(k); stack.push([nx, ny]); }\n      }\n    }\n    sizes.push(n);\n  }\n  return sizes.sort((a, b) => b - a);\n}\n",
+   "hint": {
+    "en": "For every unvisited floor cell, run a BFS or DFS with a stack, counting cells and marking them visited. Push the count, and sort with `(a, b) => b - a` at the end.",
+    "es": "Para cada celda de piso sin visitar, ejecuta un BFS o un DFS con una pila, contando celdas y marcándolas como visitadas. Agrega la cuenta y ordena con `(a, b) => b - a` al final."
+   },
+   "tests": [
+    [
+     "regionSizes([\"..#..\", \"..#..\", \"#####\", \"....#\"])",
+     "[4,4,4]"
+    ],
+    [
+     "regionSizes([\"...\", \"...\", \"...\"])",
+     "[9]"
+    ],
+    [
+     "regionSizes([\"###\", \"###\"])",
+     "[]"
+    ],
+    [
+     "regionSizes([\".#.#.\", \"#.#.#\", \".#.#.\"])",
+     "[1,1,1,1,1,1,1,1]"
+    ],
+    [
+     "regionSizes([\"......\", \".####.\", \".#..#.\", \".####.\"])",
+     "[12,2]"
+    ]
+   ]
+  },
+  {
+   "id": "gd-hash-buckets",
+   "lang": "js",
+   "title": {
+    "en": "Buckets for a spatial hash",
+    "es": "Cubos para un hash espacial"
+   },
+   "prompt": {
+    "en": "Write `buckets(points, cell)` for a spatial hash. `points` is a list of `[x, y]`. Return an object whose keys are `\"cx,cy\"` with `cx = Math.floor(x / cell)` and `cy = Math.floor(y / cell)`, and whose values are the lists of point indices in that cell, in input order. Keys appear in the order their cell is first used.",
+    "es": "Escribe `buckets(points, cell)` para un hash espacial. `points` es una lista de `[x, y]`. Devuelve un objeto cuyas claves son `\"cx,cy\"` con `cx = Math.floor(x / cell)` y `cy = Math.floor(y / cell)`, y cuyos valores son las listas de índices de los puntos en esa celda, en el orden de entrada. Las claves aparecen en el orden en que se usa cada celda por primera vez."
+   },
+   "starter": "function buckets(points, cell) {\n  const out = {};\n  points.forEach(([x, y], i) => { out[x + \",\" + y] = [i]; });\n  return out;\n}\n",
+   "solution": "function buckets(points, cell) {\n  const out = {};\n  points.forEach(([x, y], i) => {\n    const k = Math.floor(x / cell) + \",\" + Math.floor(y / cell);\n    (out[k] = out[k] || []).push(i);\n  });\n  return out;\n}\n",
+   "hint": {
+    "en": "Build the key from the floored cell coordinates, create the list the first time with `out[k] = out[k] || []`, then push the index.",
+    "es": "Arma la clave con las coordenadas de celda redondeadas hacia abajo, crea la lista la primera vez con `out[k] = out[k] || []` y luego agrega el índice."
+   },
+   "tests": [
+    [
+     "buckets([[5, 5], [20, 5], [10, 12], [33, 40]], 16)",
+     "{\"0,0\":[0,2],\"1,0\":[1],\"2,2\":[3]}"
+    ],
+    [
+     "buckets([[-1, 0], [0, 0]], 10)",
+     "{\"-1,0\":[0],\"0,0\":[1]}"
+    ],
+    [
+     "buckets([], 32)",
+     "{}"
+    ],
+    [
+     "buckets([[100, 100], [101, 99], [128, 128]], 64)",
+     "{\"1,1\":[0,1],\"2,2\":[2]}"
+    ]
+   ]
+  }
+ ],
+ "gd-architecture": [
+  {
+   "id": "gd-sparse-remove",
+   "lang": "js",
+   "title": {
+    "en": "Swap-remove from a sparse set",
+    "es": "Swap-remove en un conjunto disperso"
+   },
+   "prompt": {
+    "en": "A sparse set is `{ids: [], data: [], slot: {}}` where `slot[id]` is the position of `id` in `ids` and `data`. Write `removeId(set, id)`: if `id` is not in the set return `false`. Otherwise move the LAST id and data into the removed position (updating its `slot`), pop both arrays, delete `slot[id]` and return `true`.",
+    "es": "Un conjunto disperso es `{ids: [], data: [], slot: {}}` donde `slot[id]` es la posición de `id` en `ids` y `data`. Escribe `removeId(set, id)`: si `id` no está en el conjunto devuelve `false`. Si está, mueve el ÚLTIMO id y su dato a la posición eliminada (actualizando su `slot`), haz pop en ambos arreglos, borra `slot[id]` y devuelve `true`."
+   },
+   "starter": "function removeId(set, id) {\n  const i = set.slot[id];\n  set.ids.splice(i, 1);\n  set.data.splice(i, 1);\n  return true;\n}\n",
+   "solution": "function removeId(set, id) {\n  if (!(id in set.slot)) return false;\n  const i = set.slot[id], last = set.ids.length - 1;\n  const lastId = set.ids[last];\n  set.ids[i] = lastId; set.data[i] = set.data[last]; set.slot[lastId] = i;\n  set.ids.pop(); set.data.pop();\n  delete set.slot[id];\n  return true;\n}\n",
+   "hint": {
+    "en": "Read `lastId = set.ids[set.ids.length - 1]` first, copy it and its data into position `i`, set `slot[lastId] = i`, then pop and delete. It also works when the removed id is the last one.",
+    "es": "Lee primero `lastId = set.ids[set.ids.length - 1]`, cópialo junto con su dato a la posición `i`, asigna `slot[lastId] = i`, y luego haz pop y delete. También funciona cuando el id eliminado es el último."
+   },
+   "tests": [
+    [
+     "(() => { const s = {ids: [4, 7, 9], data: [\"a\", \"b\", \"c\"], slot: {4: 0, 7: 1, 9: 2}}; removeId(s, 4); return s; })()",
+     "{\"ids\":[9,7],\"data\":[\"c\",\"b\"],\"slot\":{\"7\":1,\"9\":0}}"
+    ],
+    [
+     "(() => { const s = {ids: [4, 7, 9], data: [\"a\", \"b\", \"c\"], slot: {4: 0, 7: 1, 9: 2}}; removeId(s, 9); return s; })()",
+     "{\"ids\":[4,7],\"data\":[\"a\",\"b\"],\"slot\":{\"4\":0,\"7\":1}}"
+    ],
+    [
+     "removeId({ids: [1], data: [\"x\"], slot: {1: 0}}, 5)",
+     "false"
+    ],
+    [
+     "(() => { const s = {ids: [1], data: [\"x\"], slot: {1: 0}}; return [removeId(s, 1), s]; })()",
+     "[true,{\"ids\":[],\"data\":[],\"slot\":{}}]"
+    ]
+   ]
+  },
+  {
+   "id": "gd-ecs-query",
+   "lang": "js",
+   "title": {
+    "en": "Query through the smallest store",
+    "es": "Consultar por el almacén más pequeño"
+   },
+   "prompt": {
+    "en": "`stores` maps a component name to an object `{entityId: component}`. Write `query(stores, names)` returning `{ids, visited}`: walk only the keys of the store (among `names`) with the fewest entries (the first one if tied), keep the ids present in every named store, and return them as numbers sorted ascending, plus how many ids you visited.",
+    "es": "`stores` asocia el nombre de un componente con un objeto `{idEntidad: componente}`. Escribe `query(stores, names)` que devuelva `{ids, visited}`: recorre solo las claves del almacén (entre `names`) con menos entradas (el primero si hay empate), conserva los ids presentes en todos los almacenes nombrados y devuélvelos como números ordenados de menor a mayor, junto con cuántos ids visitaste."
+   },
+   "starter": "function query(stores, names) {\n  const ids = Object.keys(stores[names[0]]).map(Number);\n  return { ids, visited: ids.length };\n}\n",
+   "solution": "function query(stores, names) {\n  const sets = names.map((n) => stores[n]);\n  let small = sets[0];\n  for (const s of sets) if (Object.keys(s).length < Object.keys(small).length) small = s;\n  const keys = Object.keys(small);\n  const ids = keys.filter((k) => sets.every((s) => k in s)).map(Number).sort((a, b) => a - b);\n  return { ids, visited: keys.length };\n}\n",
+   "hint": {
+    "en": "Pick the store with the smallest `Object.keys(...).length`, filter its keys with `sets.every(s => k in s)`, convert with `Number` and sort numerically.",
+    "es": "Elige el almacén con el menor `Object.keys(...).length`, filtra sus claves con `sets.every(s => k in s)`, conviértelas con `Number` y ordénalas numéricamente."
+   },
+   "tests": [
+    [
+     "query({pos: {1: {}, 2: {}, 3: {}, 4: {}}, vel: {2: {}, 4: {}}}, [\"pos\", \"vel\"])",
+     "{\"ids\":[2,4],\"visited\":2}"
+    ],
+    [
+     "query({pos: {1: {}, 2: {}, 3: {}}, vel: {1: {}, 3: {}}, ai: {3: {}}}, [\"pos\", \"vel\", \"ai\"])",
+     "{\"ids\":[3],\"visited\":1}"
+    ],
+    [
+     "query({pos: {10: {}, 2: {}}, hp: {10: {}, 2: {}, 5: {}}}, [\"hp\", \"pos\"])",
+     "{\"ids\":[2,10],\"visited\":2}"
+    ],
+    [
+     "query({pos: {1: {}}, ai: {}}, [\"pos\", \"ai\"])",
+     "{\"ids\":[],\"visited\":0}"
+    ]
+   ]
+  },
+  {
+   "id": "gd-scene-flow",
+   "lang": "js",
+   "title": {
+    "en": "Who updates, who draws",
+    "es": "Quién se actualiza, quién se dibuja"
+   },
+   "prompt": {
+    "en": "`stack` is a list of scenes from bottom to top, each `{name, blocksUpdate, opaque}`. Write `sceneFlow(stack)` returning `{update, draw, input}`: `update` lists names from the top down, stopping after the first scene with `blocksUpdate`; `draw` lists names bottom-up starting from the highest `opaque` scene (or the bottom one if none is opaque); `input` is the top scene's name (or null for an empty stack).",
+    "es": "`stack` es una lista de escenas de abajo hacia arriba, cada una `{name, blocksUpdate, opaque}`. Escribe `sceneFlow(stack)` que devuelva `{update, draw, input}`: `update` lista los nombres de arriba hacia abajo, deteniéndose después de la primera escena con `blocksUpdate`; `draw` lista los nombres de abajo hacia arriba empezando por la escena `opaque` más alta (o la de más abajo si ninguna es opaca); `input` es el nombre de la escena de arriba (o null si la pila está vacía)."
+   },
+   "starter": "function sceneFlow(stack) {\n  const names = stack.map((s) => s.name);\n  return { update: names, draw: names, input: names[0] };\n}\n",
+   "solution": "function sceneFlow(stack) {\n  const update = [];\n  for (let i = stack.length - 1; i >= 0; i--) { update.push(stack[i].name); if (stack[i].blocksUpdate) break; }\n  let first = stack.length - 1;\n  while (first > 0 && !stack[first].opaque) first--;\n  const draw = stack.length ? stack.slice(first).map((s) => s.name) : [];\n  return { update, draw, input: stack.length ? stack[stack.length - 1].name : null };\n}\n",
+   "hint": {
+    "en": "Two loops from the top: one collects update names until a blocker (inclusive); the other moves down to the highest opaque scene, then `slice` from there for drawing.",
+    "es": "Dos bucles desde arriba: uno junta los nombres a actualizar hasta una escena que bloquee (incluida); el otro baja hasta la escena opaca más alta y desde ahí haces `slice` para el dibujo."
+   },
+   "tests": [
+    [
+     "sceneFlow([{name: \"play\", blocksUpdate: true, opaque: true}, {name: \"pause\", blocksUpdate: true, opaque: false}])",
+     "{\"update\":[\"pause\"],\"draw\":[\"play\",\"pause\"],\"input\":\"pause\"}"
+    ],
+    [
+     "sceneFlow([{name: \"play\", blocksUpdate: true, opaque: true}, {name: \"hud\", blocksUpdate: false, opaque: false}])",
+     "{\"update\":[\"hud\",\"play\"],\"draw\":[\"play\",\"hud\"],\"input\":\"hud\"}"
+    ],
+    [
+     "sceneFlow([{name: \"title\", blocksUpdate: true, opaque: true}, {name: \"play\", blocksUpdate: true, opaque: true}])",
+     "{\"update\":[\"play\"],\"draw\":[\"play\"],\"input\":\"play\"}"
+    ],
+    [
+     "sceneFlow([])",
+     "{\"update\":[],\"draw\":[],\"input\":null}"
+    ],
+    [
+     "sceneFlow([{name: \"a\", blocksUpdate: false, opaque: false}, {name: \"b\", blocksUpdate: false, opaque: false}])",
+     "{\"update\":[\"b\",\"a\"],\"draw\":[\"a\",\"b\"],\"input\":\"b\"}"
+    ]
+   ]
+  },
+  {
+   "id": "gd-event-bus",
+   "lang": "js",
+   "title": {
+    "en": "A bus with priorities",
+    "es": "Un bus con prioridades"
+   },
+   "prompt": {
+    "en": "Write `makeBus()` returning an object with `on(type, fn, priority = 0)` and `emit(type, data)`. `emit` calls the listeners of that type with `data`, higher priority first; listeners with the same priority run in the order they were added. `on` returns a function that unsubscribes that listener. Unsubscribing during an emit must not skip other listeners of that emit.",
+    "es": "Escribe `makeBus()` que devuelva un objeto con `on(type, fn, priority = 0)` y `emit(type, data)`. `emit` llama a los oyentes de ese tipo con `data`, primero los de mayor prioridad; los oyentes con la misma prioridad se ejecutan en el orden en que se agregaron. `on` devuelve una función que desuscribe a ese oyente. Desuscribir durante un emit no debe hacer saltear a otros oyentes de ese emit."
+   },
+   "starter": "function makeBus() {\n  const subs = {};\n  return {\n    on(type, fn) { (subs[type] = subs[type] || []).push(fn); return () => {}; },\n    emit(type, data) { for (const fn of subs[type] || []) fn(data); }\n  };\n}\n",
+   "solution": "function makeBus() {\n  const subs = {};\n  let seq = 0;\n  return {\n    on(type, fn, priority = 0) {\n      const entry = { fn, priority, seq: seq++ };\n      const list = (subs[type] = subs[type] || []);\n      list.push(entry);\n      list.sort((a, b) => b.priority - a.priority || a.seq - b.seq);\n      return () => { const i = list.indexOf(entry); if (i >= 0) list.splice(i, 1); };\n    },\n    emit(type, data) { for (const e of [...(subs[type] || [])]) e.fn(data); }\n  };\n}\n",
+   "hint": {
+    "en": "Store `{fn, priority, seq}` entries and sort by priority descending, then by `seq`. In `emit`, loop over a copy (`[...list]`) so removals during the loop are safe.",
+    "es": "Guarda entradas `{fn, priority, seq}` y ordénalas por prioridad descendente y luego por `seq`. En `emit`, recorre una copia (`[...list]`) para que las eliminaciones durante el bucle sean seguras."
+   },
+   "tests": [
+    [
+     "(() => { const b = makeBus(), log = []; b.on(\"hit\", (d) => log.push(\"a\" + d)); b.on(\"hit\", (d) => log.push(\"b\" + d), 5); b.emit(\"hit\", 1); return log; })()",
+     "[\"b1\",\"a1\"]"
+    ],
+    [
+     "(() => { const b = makeBus(), log = []; b.on(\"x\", () => log.push(1)); b.on(\"x\", () => log.push(2)); b.on(\"y\", () => log.push(3)); b.emit(\"x\"); return log; })()",
+     "[1,2]"
+    ],
+    [
+     "(() => { const b = makeBus(), log = []; const off = b.on(\"x\", () => log.push(\"once\")); b.emit(\"x\"); off(); b.emit(\"x\"); return log; })()",
+     "[\"once\"]"
+    ],
+    [
+     "(() => { const b = makeBus(), log = []; let off; off = b.on(\"x\", () => { log.push(\"a\"); off(); }); b.on(\"x\", () => log.push(\"b\")); b.emit(\"x\"); b.emit(\"x\"); return log; })()",
+     "[\"a\",\"b\",\"b\"]"
+    ],
+    [
+     "(() => { const b = makeBus(); b.emit(\"nothing\"); return \"ok\"; })()",
+     "\"ok\""
+    ]
+   ]
+  },
+  {
+   "id": "gd-handles",
+   "lang": "js",
+   "title": {
+    "en": "Generational handles",
+    "es": "Manejadores generacionales"
+   },
+   "prompt": {
+    "en": "Write `newPool(size)` returning `{gen, free}` (generations start at 0; `free` holds indices so that the FIRST acquire returns index 0), `acquire(pool)` returning a handle `{index, gen}` or `null` when full, `release(pool, h)` that returns `false` for an invalid handle and otherwise increments that slot's generation, frees it and returns `true`, and `isValid(pool, h)`.",
+    "es": "Escribe `newPool(size)` que devuelva `{gen, free}` (las generaciones empiezan en 0; `free` guarda índices de modo que el PRIMER acquire devuelva el índice 0), `acquire(pool)` que devuelva un manejador `{index, gen}` o `null` si está lleno, `release(pool, h)` que devuelva `false` con un manejador inválido y si no incremente la generación de ese espacio, lo libere y devuelva `true`, e `isValid(pool, h)`."
+   },
+   "starter": "function newPool(size) { return { gen: [], free: [] }; }\nfunction acquire(pool) { return { index: 0, gen: 0 }; }\nfunction release(pool, h) { return true; }\nfunction isValid(pool, h) { return true; }\n",
+   "solution": "function newPool(size) {\n  const free = [];\n  for (let i = size - 1; i >= 0; i--) free.push(i);\n  return { gen: new Array(size).fill(0), free };\n}\nfunction acquire(pool) {\n  if (!pool.free.length) return null;\n  const index = pool.free.pop();\n  return { index, gen: pool.gen[index] };\n}\nfunction isValid(pool, h) { return !!h && pool.gen[h.index] === h.gen && !pool.free.includes(h.index); }\nfunction release(pool, h) {\n  if (!isValid(pool, h)) return false;\n  pool.gen[h.index]++;\n  pool.free.push(h.index);\n  return true;\n}\n",
+   "hint": {
+    "en": "Push indices into `free` from size-1 down to 0 so `pop()` gives 0 first. A handle is valid when `pool.gen[h.index] === h.gen`; releasing bumps the generation so old handles stop matching.",
+    "es": "Mete los índices en `free` desde size-1 hasta 0 para que `pop()` dé primero el 0. Un manejador es válido cuando `pool.gen[h.index] === h.gen`; liberar incrementa la generación para que los manejadores viejos dejen de coincidir."
+   },
+   "tests": [
+    [
+     "(() => { const p = newPool(2); return [acquire(p), acquire(p), acquire(p)]; })()",
+     "[{\"index\":0,\"gen\":0},{\"index\":1,\"gen\":0},null]"
+    ],
+    [
+     "(() => { const p = newPool(2); const a = acquire(p); release(p, a); return [isValid(p, a), acquire(p)]; })()",
+     "[false,{\"index\":0,\"gen\":1}]"
+    ],
+    [
+     "(() => { const p = newPool(1); const a = acquire(p); return [release(p, a), release(p, a)]; })()",
+     "[true,false]"
+    ],
+    [
+     "(() => { const p = newPool(3); const a = acquire(p), b = acquire(p); release(p, a); const c = acquire(p); return [isValid(p, b), isValid(p, c), c.index]; })()",
+     "[true,true,0]"
+    ]
+   ]
+  },
+  {
+   "id": "gd-save-migrate",
+   "lang": "js",
+   "title": {
+    "en": "Migrating old saves",
+    "es": "Migrar partidas antiguas"
+   },
+   "prompt": {
+    "en": "Saves have a `v` field. Version 1 is `{v: 1, name, gold}`. Version 2 renamed `gold` to `coins`. Version 3 added `inventory` (an array, empty by default). Write `migrate(save)` that accepts a save of version 1, 2 or 3 and returns a NEW object with exactly the keys `v` (3), `name`, `coins`, `inventory`, in that order. Throw an Error for any other version.",
+    "es": "Las partidas tienen un campo `v`. La versión 1 es `{v: 1, name, gold}`. La versión 2 renombró `gold` como `coins`. La versión 3 agregó `inventory` (un arreglo, vacío por defecto). Escribe `migrate(save)` que acepte una partida de la versión 1, 2 o 3 y devuelva un objeto NUEVO con exactamente las claves `v` (3), `name`, `coins` e `inventory`, en ese orden. Lanza un Error para cualquier otra versión."
+   },
+   "starter": "function migrate(save) {\n  save.v = 3;\n  return save;\n}\n",
+   "solution": "function migrate(save) {\n  let d = { ...save };\n  if (![1, 2, 3].includes(d.v)) throw new Error(\"unknown save version \" + d.v);\n  if (d.v === 1) d = { v: 2, name: d.name, coins: d.gold };\n  if (d.v === 2) d = { v: 3, name: d.name, coins: d.coins, inventory: [] };\n  return { v: 3, name: d.name, coins: d.coins, inventory: [...(d.inventory || [])] };\n}\n",
+   "hint": {
+    "en": "Copy first so the input is not changed. Apply the steps in order: if v is 1 turn it into a v2 object, then if v is 2 turn it into a v3 object. Build the final object with the keys in the required order.",
+    "es": "Copia primero para no cambiar la entrada. Aplica los pasos en orden: si v es 1 conviértelo en un objeto v2 y luego, si v es 2, en un objeto v3. Arma el objeto final con las claves en el orden pedido."
+   },
+   "tests": [
+    [
+     "migrate({v: 1, name: \"Ada\", gold: 12})",
+     "{\"v\":3,\"name\":\"Ada\",\"coins\":12,\"inventory\":[]}"
+    ],
+    [
+     "migrate({v: 2, name: \"Bo\", coins: 5})",
+     "{\"v\":3,\"name\":\"Bo\",\"coins\":5,\"inventory\":[]}"
+    ],
+    [
+     "migrate({v: 3, name: \"Cy\", coins: 1, inventory: [\"key\"]})",
+     "{\"v\":3,\"name\":\"Cy\",\"coins\":1,\"inventory\":[\"key\"]}"
+    ],
+    [
+     "(() => { const s = {v: 1, name: \"D\", gold: 2}; migrate(s); return s; })()",
+     "{\"v\":1,\"name\":\"D\",\"gold\":2}"
+    ],
+    [
+     "(() => { try { migrate({v: 9}); return \"no error\"; } catch (e) { return \"error\"; } })()",
+     "\"error\""
+    ]
+   ]
+  }
+ ],
+ "gd-audio-ui-polish": [
+  {
+   "id": "gd-bus-gain",
+   "lang": "js",
+   "title": {
+    "en": "Gain through a bus chain",
+    "es": "Ganancia a través de una cadena de buses"
+   },
+   "prompt": {
+    "en": "`buses` maps a bus name to `{db, parent}` (`parent` is null for the master). Write `busGain(buses, name)` that adds the dB of the bus and all its parents and returns the linear gain `10^(dB/20)` rounded to 3 decimals.",
+    "es": "`buses` asocia el nombre de un bus con `{db, parent}` (`parent` es null para el master). Escribe `busGain(buses, name)` que sume los dB del bus y de todos sus padres y devuelva la ganancia lineal `10^(dB/20)` redondeada a 3 decimales."
+   },
+   "starter": "function busGain(buses, name) {\n  return buses[name].db;\n}\n",
+   "solution": "function busGain(buses, name) {\n  let db = 0;\n  for (let b = name; b; b = buses[b].parent) db += buses[b].db;\n  return Math.round(Math.pow(10, db / 20) * 1000) / 1000;\n}\n",
+   "hint": {
+    "en": "Walk `b = buses[b].parent` until it is null, summing `db`, then convert with `Math.pow(10, db / 20)`.",
+    "es": "Recorre `b = buses[b].parent` hasta que sea null sumando `db`, y luego convierte con `Math.pow(10, db / 20)`."
+   },
+   "tests": [
+    [
+     "busGain({master: {db: 0, parent: null}, music: {db: -6, parent: \"master\"}}, \"music\")",
+     "0.501"
+    ],
+    [
+     "busGain({master: {db: 0, parent: null}, sfx: {db: -3, parent: \"master\"}, ui: {db: -10, parent: \"sfx\"}}, \"ui\")",
+     "0.224"
+    ],
+    [
+     "busGain({master: {db: -6, parent: null}}, \"master\")",
+     "0.501"
+    ],
+    [
+     "busGain({master: {db: 0, parent: null}, voice: {db: 6, parent: \"master\"}}, \"voice\")",
+     "1.995"
+    ]
+   ]
+  },
+  {
+   "id": "gd-voice-steal",
+   "lang": "js",
+   "title": {
+    "en": "Voice stealing",
+    "es": "Robo de voces"
+   },
+   "prompt": {
+    "en": "`voices` is a list of playing voices `{pri, start}`. A new sound with priority `pri` arrives and at most `max` voices may play. Write `allocate(voices, pri, max)`: return `\"free\"` if there is room; otherwise find the voice with the lowest `pri` (the smallest `start` if tied): if its `pri` is greater than the new one return `\"drop\"`, else return its index.",
+    "es": "`voices` es una lista de voces que suenan `{pri, start}`. Llega un sonido nuevo con prioridad `pri` y pueden sonar como máximo `max` voces. Escribe `allocate(voices, pri, max)`: devuelve `\"free\"` si hay lugar; si no, busca la voz con menor `pri` (la de menor `start` si hay empate): si su `pri` es mayor que la del nuevo devuelve `\"drop\"`, y si no devuelve su índice."
+   },
+   "starter": "function allocate(voices, pri, max) {\n  return voices.length < max ? \"free\" : 0;\n}\n",
+   "solution": "function allocate(voices, pri, max) {\n  if (voices.length < max) return \"free\";\n  let v = 0;\n  for (let i = 1; i < voices.length; i++) {\n    const a = voices[i], b = voices[v];\n    if (a.pri < b.pri || (a.pri === b.pri && a.start < b.start)) v = i;\n  }\n  return voices[v].pri > pri ? \"drop\" : v;\n}\n",
+   "hint": {
+    "en": "Scan for the index of the lowest priority, breaking ties with the smaller `start`. Compare that voice's priority with the new one at the end.",
+    "es": "Busca el índice de menor prioridad, desempatando con el `start` más chico. Al final compara la prioridad de esa voz con la del sonido nuevo."
+   },
+   "tests": [
+    [
+     "allocate([{pri: 1, start: 0}], 3, 4)",
+     "\"free\""
+    ],
+    [
+     "allocate([{pri: 3, start: 0}, {pri: 1, start: 5}, {pri: 1, start: 2}], 2, 3)",
+     "2"
+    ],
+    [
+     "allocate([{pri: 5, start: 0}, {pri: 9, start: 1}], 3, 2)",
+     "\"drop\""
+    ],
+    [
+     "allocate([{pri: 4, start: 3}, {pri: 4, start: 1}], 4, 2)",
+     "1"
+    ]
+   ]
+  },
+  {
+   "id": "gd-tween-at",
+   "lang": "js",
+   "title": {
+    "en": "A tween at time t",
+    "es": "Una interpolación en el tiempo t"
+   },
+   "prompt": {
+    "en": "Write `tweenAt(from, to, duration, delay, t, ease)` returning the tweened value at time `t` seconds, rounded to 3 decimals. Before the delay ends it is `from`, after `delay + duration` it is `to`. `ease` is `\"linear\"` (k), `\"outQuad\"` (1 - (1 - k)^2) or `\"inQuad\"` (k^2), where k is the progress from 0 to 1.",
+    "es": "Escribe `tweenAt(from, to, duration, delay, t, ease)` que devuelva el valor interpolado en el tiempo `t` segundos, redondeado a 3 decimales. Antes de que termine el retraso vale `from`, y después de `delay + duration` vale `to`. `ease` es `\"linear\"` (k), `\"outQuad\"` (1 - (1 - k)^2) o `\"inQuad\"` (k^2), donde k es el avance de 0 a 1."
+   },
+   "starter": "function tweenAt(from, to, duration, delay, t, ease) {\n  return from + (to - from) * t / duration;\n}\n",
+   "solution": "function tweenAt(from, to, duration, delay, t, ease) {\n  const k = Math.max(0, Math.min(1, (t - delay) / duration));\n  const e = ease === \"outQuad\" ? 1 - (1 - k) * (1 - k) : ease === \"inQuad\" ? k * k : k;\n  return Math.round((from + (to - from) * e) * 1000) / 1000;\n}\n",
+   "hint": {
+    "en": "Clamp `k = (t - delay) / duration` into 0..1 first, apply the easing to k, then interpolate `from + (to - from) * e`.",
+    "es": "Primero limita `k = (t - delay) / duration` al rango 0..1, aplica el easing a k y luego interpola `from + (to - from) * e`."
+   },
+   "tests": [
+    [
+     "tweenAt(0, 100, 1, 0, 0.5, \"linear\")",
+     "50"
+    ],
+    [
+     "tweenAt(0, 100, 1, 0, 0.5, \"outQuad\")",
+     "75"
+    ],
+    [
+     "tweenAt(0, 100, 1, 0, 0.5, \"inQuad\")",
+     "25"
+    ],
+    [
+     "tweenAt(10, 20, 2, 1, 0.5, \"linear\")",
+     "10"
+    ],
+    [
+     "tweenAt(10, 20, 2, 1, 5, \"outQuad\")",
+     "20"
+    ],
+    [
+     "tweenAt(1, 0.75, 0.12, 0.08, 0.14, \"outQuad\")",
+     "0.813"
+    ]
+   ]
+  },
+  {
+   "id": "gd-emit-accumulator",
+   "lang": "js",
+   "title": {
+    "en": "Emission with an accumulator",
+    "es": "Emisión con un acumulador"
+   },
+   "prompt": {
+    "en": "Write `emitCounts(rate, dt, ticks)` returning an array with how many particles an emitter makes on each of `ticks` ticks. Keep an accumulator: each tick add `rate * dt`, emit one particle for each whole unit and subtract it, carrying the fraction to the next tick.",
+    "es": "Escribe `emitCounts(rate, dt, ticks)` que devuelva un arreglo con cuántas partículas crea un emisor en cada uno de `ticks` ticks. Usa un acumulador: en cada tick suma `rate * dt`, emite una partícula por cada unidad entera y réstala, llevando la fracción al tick siguiente."
+   },
+   "starter": "function emitCounts(rate, dt, ticks) {\n  return Array.from({ length: ticks }, () => Math.floor(rate * dt));\n}\n",
+   "solution": "function emitCounts(rate, dt, ticks) {\n  const out = [];\n  let acc = 0;\n  for (let i = 0; i < ticks; i++) {\n    acc += rate * dt;\n    let n = 0;\n    while (acc >= 1 - 1e-9) { n++; acc -= 1; }\n    out.push(n);\n  }\n  return out;\n}\n",
+   "hint": {
+    "en": "Keep `acc` outside the loop. Inside, add `rate * dt`, then `while (acc >= 1)` count one and subtract 1. A tiny tolerance like `1 - 1e-9` avoids missing a particle to rounding.",
+    "es": "Guarda `acc` fuera del bucle. Adentro suma `rate * dt` y luego `while (acc >= 1)` cuenta una y resta 1. Una tolerancia mínima como `1 - 1e-9` evita perder una partícula por redondeo."
+   },
+   "tests": [
+    [
+     "emitCounts(30, 0.1, 4)",
+     "[3,3,3,3]"
+    ],
+    [
+     "emitCounts(37.5, 1 / 60, 8)",
+     "[0,1,0,1,1,0,1,1]"
+    ],
+    [
+     "emitCounts(5, 0.1, 6)",
+     "[0,1,0,1,0,1]"
+    ],
+    [
+     "emitCounts(37.5, 1 / 60, 120).reduce((a, b) => a + b, 0)",
+     "75"
+    ]
+   ]
+  },
+  {
+   "id": "gd-integer-fit",
+   "lang": "js",
+   "title": {
+    "en": "Integer scaling with bars",
+    "es": "Escalado entero con bandas"
+   },
+   "prompt": {
+    "en": "Write `fitScreen(winW, winH, vw, vh)` for pixel art: `scale` is the largest whole number (at least 1) such that `vw * scale <= winW` and `vh * scale <= winH`; `x` and `y` are the left and top bar sizes that centre the image, rounded down. Return `{scale, x, y}`.",
+    "es": "Escribe `fitScreen(winW, winH, vw, vh)` para pixel art: `scale` es el mayor número entero (como mínimo 1) tal que `vw * scale <= winW` y `vh * scale <= winH`; `x` e `y` son los tamaños de las bandas izquierda y superior que centran la imagen, redondeados hacia abajo. Devuelve `{scale, x, y}`."
+   },
+   "starter": "function fitScreen(winW, winH, vw, vh) {\n  const scale = winW / vw;\n  return { scale, x: 0, y: 0 };\n}\n",
+   "solution": "function fitScreen(winW, winH, vw, vh) {\n  const scale = Math.max(1, Math.floor(Math.min(winW / vw, winH / vh)));\n  return { scale, x: Math.floor((winW - vw * scale) / 2), y: Math.floor((winH - vh * scale) / 2) };\n}\n",
+   "hint": {
+    "en": "Take the smaller of the two ratios, floor it, and keep it at least 1. The bars are half of the leftover space on each axis.",
+    "es": "Toma la menor de las dos proporciones, redondéala hacia abajo y mantenla en al menos 1. Las bandas son la mitad del espacio sobrante en cada eje."
+   },
+   "tests": [
+    [
+     "fitScreen(1920, 1080, 320, 180)",
+     "{\"scale\":6,\"x\":0,\"y\":0}"
+    ],
+    [
+     "fitScreen(1366, 768, 320, 180)",
+     "{\"scale\":4,\"x\":43,\"y\":24}"
+    ],
+    [
+     "fitScreen(2560, 1080, 320, 180)",
+     "{\"scale\":6,\"x\":320,\"y\":0}"
+    ],
+    [
+     "fitScreen(300, 150, 320, 180)",
+     "{\"scale\":1,\"x\":-10,\"y\":-15}"
+    ]
+   ]
+  },
+  {
+   "id": "gd-contrast-ratio",
+   "lang": "js",
+   "title": {
+    "en": "WCAG contrast ratio",
+    "es": "Relación de contraste WCAG"
+   },
+   "prompt": {
+    "en": "Write `contrastRatio(a, b)` for two colours given as `\"#rrggbb\"`. For each channel c in 0..1 the linear value is `c / 12.92` if `c <= 0.04045`, else `((c + 0.055) / 1.055) ^ 2.4`. Luminance is `0.2126 R + 0.7152 G + 0.0722 B`. The ratio is `(lighter + 0.05) / (darker + 0.05)`, rounded to 2 decimals.",
+    "es": "Escribe `contrastRatio(a, b)` para dos colores dados como `\"#rrggbb\"`. Para cada canal c en 0..1 el valor lineal es `c / 12.92` si `c <= 0.04045`, y si no `((c + 0.055) / 1.055) ^ 2.4`. La luminancia es `0.2126 R + 0.7152 G + 0.0722 B`. La relación es `(más clara + 0.05) / (más oscura + 0.05)`, redondeada a 2 decimales."
+   },
+   "starter": "function contrastRatio(a, b) {\n  return parseInt(a.slice(1), 16) / parseInt(b.slice(1), 16);\n}\n",
+   "solution": "function contrastRatio(a, b) {\n  const lum = (h) => {\n    const [r, g, bl] = [1, 3, 5].map((i) => {\n      const c = parseInt(h.slice(i, i + 2), 16) / 255;\n      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);\n    });\n    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;\n  };\n  const x = lum(a), y = lum(b);\n  return Math.round((Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) * 100) / 100;\n}\n",
+   "hint": {
+    "en": "Parse each pair of hex digits with `parseInt(h.slice(i, i + 2), 16) / 255`, linearise, combine into luminance, and put the larger luminance on top.",
+    "es": "Lee cada par de dígitos hexadecimales con `parseInt(h.slice(i, i + 2), 16) / 255`, linealiza, combina en la luminancia y pon arriba la luminancia mayor."
+   },
+   "tests": [
+    [
+     "contrastRatio(\"#000000\", \"#ffffff\")",
+     "21"
+    ],
+    [
+     "contrastRatio(\"#ffffff\", \"#000000\")",
+     "21"
+    ],
+    [
+     "contrastRatio(\"#777777\", \"#ffffff\")",
+     "4.48"
+    ],
+    [
+     "contrastRatio(\"#facc15\", \"#ffffff\")",
+     "1.53"
+    ],
+    [
+     "contrastRatio(\"#336699\", \"#336699\")",
+     "1"
     ]
    ]
   }

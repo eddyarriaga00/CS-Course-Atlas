@@ -2080,6 +2080,28 @@ window.COURSE_CURRICULUM = {
           "gd-systems",
           "gd-ship"
         ]
+      },
+      {
+        "id": "gd-feel-worlds",
+        "title": {
+          "en": "Game Feel and Generated Worlds",
+          "es": "Sensación de juego y mundos generados"
+        },
+        "modules": [
+          "gd-input-camera",
+          "gd-tilemaps-levels"
+        ]
+      },
+      {
+        "id": "gd-structure-polish",
+        "title": {
+          "en": "Architecture, Polish and a Capstone",
+          "es": "Arquitectura, pulido y proyecto final"
+        },
+        "modules": [
+          "gd-architecture",
+          "gd-audio-ui-polish"
+        ]
       }
     ],
     "embedded-systems": [
@@ -118659,12 +118681,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in Meteor Dodge, make the ship 25% faster and predict whether the bot survives longer before you run it.",
           "Core: add a lives counter to Meteor Dodge (3 lives, 1 second of invulnerability after a hit) without touching draw() except for the HUD.",
           "Core: record the player's input in the live game (tick -> keys) and replay it into a fresh newGame() to check you get the same score.",
+          "Core: replace the raw key checks in Meteor Dodge with a small action map (left, right, start, pause) that gives every action two keys, without changing update().",
           "Stretch: add interpolation to Meteor Dodge: keep the previous positions and draw at prev + (current - prev) * alpha."
         ],
         "es": [
           "Calentamiento: en Meteor Dodge, haz la nave un 25% más rápida y predice si el bot sobrevive más tiempo antes de ejecutarlo.",
           "Núcleo: agrega un contador de vidas a Meteor Dodge (3 vidas y 1 segundo de invulnerabilidad después de un golpe) sin tocar draw() salvo para el HUD.",
           "Núcleo: graba la entrada del jugador en el juego en vivo (tick -> teclas) y repítela en un newGame() nuevo para comprobar que obtienes el mismo puntaje.",
+          "Núcleo: reemplaza las comprobaciones de teclas crudas de Meteor Dodge por un pequeño mapa de acciones (left, right, start, pause) que le dé dos teclas a cada acción, sin cambiar update().",
           "Desafío: agrega interpolación a Meteor Dodge: guarda las posiciones anteriores y dibuja en prev + (actual - prev) * alpha."
         ]
       },
@@ -118939,6 +118963,56 @@ window.COURSE_CURRICULUM = {
             "en": "A transition table lists only the moves that make sense. Ignoring the rest prevents impossible states such as 'paused' with no game running.",
             "es": "Una tabla de transiciones solo enumera los movimientos que tienen sentido. Ignorar el resto evita estados imposibles, como 'pausa' sin ningún juego en marcha."
           }
+        },
+        {
+          "question": {
+            "en": "With STEP = 1/60 s, a frame took 40 ms and the accumulator was empty. How many updates run, and what interpolation alpha is left for drawing?",
+            "es": "Con STEP = 1/60 s, un cuadro tardó 40 ms y el acumulador estaba vacío. ¿Cuántas actualizaciones se ejecutan y qué alfa de interpolación queda para dibujar?"
+          },
+          "options": {
+            "en": [
+              "2 updates, alpha 0.4 (6.7 ms left of a 16.7 ms step)",
+              "2 updates, alpha 0",
+              "3 updates, alpha 0.6",
+              "1 update, alpha 1.4"
+            ],
+            "es": [
+              "2 actualizaciones, alfa 0,4 (quedan 6,7 ms de un paso de 16,7 ms)",
+              "2 actualizaciones, alfa 0",
+              "3 actualizaciones, alfa 0,6",
+              "1 actualización, alfa 1,4"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Two steps use 33.3 ms, leaving 6.7 ms in the accumulator. Alpha = leftover / STEP = 0.4, so draw at prev + (current - prev) x 0.4 to hide the uneven step timing.",
+            "es": "Dos pasos usan 33,3 ms y dejan 6,7 ms en el acumulador. Alfa = sobrante / STEP = 0,4, así que dibuja en prev + (actual - prev) x 0,4 para disimular que los pasos no caen parejos."
+          }
+        },
+        {
+          "question": {
+            "en": "Why should draw() never change the game state?",
+            "es": "¿Por qué draw() nunca debería cambiar el estado del juego?"
+          },
+          "options": {
+            "en": [
+              "Draw runs a different number of times per second on different screens, so any change there would make the game depend on the monitor",
+              "Because canvas calls are slow",
+              "Because JavaScript forbids it",
+              "So the game can skip drawing when paused"
+            ],
+            "es": [
+              "draw se ejecuta una cantidad distinta de veces por segundo en distintas pantallas, así que cualquier cambio ahí haría que el juego dependa del monitor",
+              "Porque las llamadas al canvas son lentas",
+              "Porque JavaScript lo prohíbe",
+              "Para que el juego pueda dejar de dibujar en pausa"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "update() runs at a fixed rate, draw() runs whenever the browser paints (60, 120, 144 Hz or not at all in a background tab). Keeping draw read-only is what makes headless tests, replays and identical behaviour on every screen possible.",
+            "es": "update() corre a una tasa fija y draw() corre cada vez que el navegador pinta (60, 120 o 144 Hz, o nunca en una pestaña en segundo plano). Mantener draw de solo lectura es lo que hace posibles las pruebas sin pantalla, las repeticiones y el mismo comportamiento en cualquier pantalla."
+          }
         }
       ]
     },
@@ -119012,12 +119086,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in Lantern Run, change JUMP_V to -420 and predict how many coins the scripted runner collects before you run it.",
           "Core: add a moving platform to the platformer controller example and carry the player with it while grounded on it.",
           "Core: add a second hazard type to the Lantern Run tile map (water that slows the player to half speed) using tileAt().",
+          "Core: give the platformer controller a maximum fall speed (terminal velocity) and measure how long a fall from the top of Lantern Run takes with and without it.",
           "Stretch: replace the bullet sub-steps in the collision example with a swept test of the segment from the old to the new position against the wall."
         ],
         "es": [
           "Calentamiento: en Lantern Run, cambia JUMP_V a -420 y predice cuántas monedas recoge el corredor programado antes de ejecutarlo.",
           "Núcleo: agrega una plataforma móvil al ejemplo del controlador de plataformas y lleva al jugador con ella mientras está parado encima.",
           "Núcleo: agrega un segundo tipo de peligro al mapa de tiles de Lantern Run (agua que reduce la velocidad del jugador a la mitad) usando tileAt().",
+          "Núcleo: dale al controlador de plataformas una velocidad máxima de caída (velocidad terminal) y mide cuánto tarda una caída desde lo alto de Lantern Run con y sin ella.",
           "Desafío: reemplaza los subpasos de la bala del ejemplo de colisiones por una prueba de barrido del segmento entre la posición anterior y la nueva contra la pared."
         ]
       },
@@ -119292,6 +119368,56 @@ window.COURSE_CURRICULUM = {
             "en": "Inside the zone the camera stays put; once the player leaves it the camera follows, usually with smoothing. Clamping to the level is a separate step.",
             "es": "Dentro de la zona la cámara no se mueve; cuando el jugador sale, la cámara lo sigue, normalmente con suavizado. Limitarla al nivel es un paso aparte."
           }
+        },
+        {
+          "question": {
+            "en": "What is jump buffering?",
+            "es": "¿Qué es el búfer de salto?"
+          },
+          "options": {
+            "en": [
+              "Remembering a jump press for a few ticks so it still works if the player pressed just before landing",
+              "Storing the jump height in a buffer to draw it later",
+              "Delaying every jump by a few frames to smooth animation",
+              "Letting the player jump in mid-air once"
+            ],
+            "es": [
+              "Recordar una pulsación de salto durante unos ticks para que funcione aunque el jugador la haya hecho justo antes de aterrizar",
+              "Guardar la altura del salto en un búfer para dibujarla después",
+              "Retrasar cada salto unos cuadros para suavizar la animación",
+              "Dejar que el jugador salte una vez en el aire"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "It is the mirror of coyote time: coyote time forgives pressing late after leaving a ledge, the buffer forgives pressing early before landing. Both are a few ticks long and invisible to players, who just feel the controls are fair.",
+            "es": "Es el espejo del tiempo coyote: el tiempo coyote perdona pulsar tarde después de dejar una cornisa, y el búfer perdona pulsar temprano antes de aterrizar. Ambos duran unos pocos ticks y son invisibles para el jugador, que solo siente que los controles son justos."
+          }
+        },
+        {
+          "question": {
+            "en": "Why do most games update velocity first and then position each tick (semi-implicit Euler)?",
+            "es": "¿Por qué la mayoría de los juegos actualizan primero la velocidad y luego la posición en cada tick (Euler semiimplícito)?"
+          },
+          "options": {
+            "en": [
+              "It is as cheap as the naive order but much more stable: orbits and springs do not gain energy and explode",
+              "Because position must always be an integer",
+              "It gives the exact physical answer for any step size",
+              "It makes collisions unnecessary"
+            ],
+            "es": [
+              "Es tan barato como el orden ingenuo pero mucho más estable: las órbitas y los resortes no ganan energía ni explotan",
+              "Porque la posición siempre debe ser un entero",
+              "Da la respuesta física exacta para cualquier tamaño de paso",
+              "Hace innecesarias las colisiones"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Explicit Euler (position with the old velocity) slowly adds energy, so bouncing and orbiting objects drift outwards. Using the new velocity costs nothing extra and stays stable for game step sizes, although it is still not exact (the jump peaks slightly below v^2/2g).",
+            "es": "Euler explícito (la posición con la velocidad vieja) agrega energía de a poco, así que los objetos que rebotan o giran se van alejando. Usar la velocidad nueva no cuesta nada extra y se mantiene estable con los pasos típicos de un juego, aunque sigue sin ser exacto (el salto llega un poco por debajo de v^2/2g)."
+          }
         }
       ]
     },
@@ -119365,12 +119491,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in Seed Keeper, change the round to 30 seconds and predict how the best score saved after the two runs changes.",
           "Core: add a 'shield' pickup to Seed Keeper as a new tag plus a component, giving 3 seconds of invulnerability, without touching the movement system.",
           "Core: in the spawner example, add a 'gold' rock that only appears from level 3 with weight 1, and check the counts per level in the report.",
+          "Core: add a second save slot to the combos example and a \"continue\" option that loads the most recent valid slot and skips a corrupted one.",
           "Stretch: make particles a component in the ECS example (a lifetime plus a velocity) and emit a burst whenever a pickup is collected."
         ],
         "es": [
           "Calentamiento: en Seed Keeper, cambia la ronda a 30 segundos y predice cómo cambia el mejor puntaje guardado después de las dos partidas.",
           "Núcleo: agrega un objeto 'escudo' a Seed Keeper como una etiqueta nueva más un componente, que dé 3 segundos de invulnerabilidad, sin tocar el sistema de movimiento.",
           "Núcleo: en el ejemplo de generación, agrega una roca 'dorada' que solo aparezca desde el nivel 3 con peso 1, y revisa los conteos por nivel en el informe.",
+          "Núcleo: agrega una segunda ranura de guardado al ejemplo de combos y una opción \"continuar\" que cargue la ranura válida más reciente y se salte una corrupta.",
           "Desafío: convierte las partículas en un componente dentro del ejemplo de ECS (un tiempo de vida más una velocidad) y emite una ráfaga cada vez que se recoge un objeto."
         ]
       },
@@ -119620,6 +119748,56 @@ window.COURSE_CURRICULUM = {
             "en": "Autoplay policies block sound without a user gesture. Create (or resume) the AudioContext in the first click or keydown handler, which a 'click to start' title screen gives you for free.",
             "es": "Las políticas de reproducción automática bloquean el sonido sin un gesto del usuario. Crea (o reanuda) el AudioContext en el primer manejador de clic o de tecla, algo que una pantalla de título con 'haz clic para empezar' te da gratis."
           }
+        },
+        {
+          "question": {
+            "en": "A repeating 0.1 s timer is driven by 1/60 s ticks. Why subtract the interval when it fires (t -= 0.1) instead of resetting it to 0?",
+            "es": "Un temporizador que se repite cada 0,1 s avanza con ticks de 1/60 s. ¿Por qué restar el intervalo cuando se dispara (t -= 0,1) en lugar de volverlo a 0?"
+          },
+          "options": {
+            "en": [
+              "Resetting throws away the overshoot each time, so the timer drifts and fires fewer than 10 times per second",
+              "Subtracting is faster than assigning",
+              "Resetting makes the timer fire twice",
+              "There is no difference"
+            ],
+            "es": [
+              "Volver a 0 tira el sobrante cada vez, así que el temporizador se atrasa y se dispara menos de 10 veces por segundo",
+              "Restar es más rápido que asignar",
+              "Volver a 0 hace que se dispare dos veces",
+              "No hay diferencia"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Ticks rarely land exactly on 0.1 s. Keeping the leftover (t -= interval) means the next firing comes earlier by that amount, so over a minute the count is exactly right.",
+            "es": "Los ticks casi nunca caen justo en 0,1 s. Conservar el sobrante (t -= intervalo) hace que el siguiente disparo llegue antes en esa misma cantidad, así que en un minuto la cuenta es exacta."
+          }
+        },
+        {
+          "question": {
+            "en": "A spawn table has weights rock 6, gem 3, bomb 1. What share of spawns should be gems?",
+            "es": "Una tabla de aparición tiene pesos roca 6, gema 3 y bomba 1. ¿Qué proporción de las apariciones deberían ser gemas?"
+          },
+          "options": {
+            "en": [
+              "30%",
+              "33%",
+              "3%",
+              "50%"
+            ],
+            "es": [
+              "30%",
+              "33%",
+              "3%",
+              "50%"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each weight is divided by the total: 3 / (6 + 3 + 1) = 0.3. Weights make tuning easy: doubling bombs to 2 changes the shares without touching the others' numbers.",
+            "es": "Cada peso se divide por el total: 3 / (6 + 3 + 1) = 0,3. Los pesos facilitan el ajuste: duplicar las bombas a 2 cambia las proporciones sin tocar los números de las demás."
+          }
         }
       ]
     },
@@ -119693,12 +119871,14 @@ window.COURSE_CURRICULUM = {
           "Warm-up: in Glowfly, change CARRY_MAX to 5 and predict whether the scripted bot does better or worse on normal before you run it.",
           "Core: add a fourth level to Glowfly's LEVELS table and check with the bot that the jump in difficulty from level 3 is not a spike.",
           "Core: give the guard in the state-machine example a 'search' state that walks to the last seen position and looks around for 2 seconds before returning.",
+          "Core: add an Options entry to the Glowfly menu with a volume from 0 to 10 that Left and Right change, saved with the best score and shown in the HUD.",
           "Stretch: publish one of your games: put index.html and its files in a folder with relative paths, zip it for itch.io or push it to a GitHub Pages repository, and test it from a phone."
         ],
         "es": [
           "Calentamiento: en Glowfly, cambia CARRY_MAX a 5 y predice si al bot programado le va mejor o peor en normal antes de ejecutarlo.",
           "Núcleo: agrega un cuarto nivel a la tabla LEVELS de Glowfly y comprueba con el bot que el salto de dificultad desde el nivel 3 no sea un pico.",
           "Núcleo: dale al guardia del ejemplo de la máquina de estados un estado 'buscar' que camine a la última posición vista y mire alrededor 2 segundos antes de volver.",
+          "Núcleo: agrega al menú de Glowfly una entrada Opciones con un volumen de 0 a 10 que cambian Izquierda y Derecha, guardado junto al mejor puntaje y mostrado en el HUD.",
           "Desafío: publica uno de tus juegos: pon index.html y sus archivos en una carpeta con rutas relativas, comprime la carpeta para itch.io o súbela a un repositorio de GitHub Pages, y pruébalo desde un teléfono."
         ]
       },
@@ -119972,6 +120152,1579 @@ window.COURSE_CURRICULUM = {
           "explanation": {
             "en": "Hosted games are served from a sub-folder (and GitHub Pages project sites from /repo-name/). Relative paths like game.js work everywhere; the zip also needs index.html at its root.",
             "es": "Los juegos alojados se sirven desde una subcarpeta (y los sitios de proyecto de GitHub Pages desde /nombre-del-repo/). Las rutas relativas como game.js funcionan en todos lados; el zip además necesita index.html en su raíz."
+          }
+        },
+        {
+          "question": {
+            "en": "What is a vertical slice?",
+            "es": "¿Qué es un vertical slice?"
+          },
+          "options": {
+            "en": [
+              "A small part of the game built end to end at final quality: one level with real controls, art, sound, UI and polish",
+              "A prototype that only has the core mechanic",
+              "A list of every feature planned for the game",
+              "The level editor's side view"
+            ],
+            "es": [
+              "Una parte pequeña del juego construida de punta a punta con calidad final: un nivel con controles, arte, sonido, interfaz y pulido reales",
+              "Un prototipo que solo tiene la mecánica central",
+              "Una lista de todas las funciones planeadas del juego",
+              "La vista lateral del editor de niveles"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A prototype answers \"is it fun?\"; a vertical slice answers \"can we make all of it to this standard, and how long does that take?\". It turns estimates for the rest of the game into measurements.",
+            "es": "Un prototipo responde \"¿es divertido?\"; un vertical slice responde \"¿podemos hacerlo todo con este nivel y cuánto tarda?\". Convierte las estimaciones del resto del juego en mediciones."
+          }
+        },
+        {
+          "question": {
+            "en": "Before publishing a web game, why test it on a phone and in a second browser?",
+            "es": "Antes de publicar un juego web, ¿por qué probarlo en un teléfono y en un segundo navegador?"
+          },
+          "options": {
+            "en": [
+              "Touch input, screen size, performance and audio autoplay rules differ, and each can make the game unplayable",
+              "Because app stores require it",
+              "To make the file smaller",
+              "Browsers run JavaScript at different speeds on purpose"
+            ],
+            "es": [
+              "La entrada táctil, el tamaño de pantalla, el rendimiento y las reglas de reproducción automática de audio cambian, y cualquiera puede dejar el juego injugable",
+              "Porque las tiendas de apps lo exigen",
+              "Para que el archivo sea más pequeño",
+              "Los navegadores ejecutan JavaScript a distintas velocidades a propósito"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A game that needs a keyboard has no controls on a phone, a canvas sized in fixed pixels may overflow, and sound may stay silent until a tap. Ten minutes on another device catches what players would report on day one.",
+            "es": "Un juego que necesita teclado no tiene controles en un teléfono, un canvas con tamaño fijo en píxeles puede desbordarse y el sonido puede quedar mudo hasta un toque. Diez minutos en otro dispositivo detectan lo que los jugadores informarían el primer día."
+          }
+        }
+      ]
+    },
+    "gd-input-camera": {
+      "minutes": 120,
+      "prerequisites": [
+        "gd-physics",
+        "gd-ship"
+      ],
+      "whyItMatters": {
+        "en": "Players never see your code; they feel it through their hands. Two games with identical levels can feel completely different because one reads raw keys while the other maps them to actions, forgives presses that are two frames late, shapes its jump arc on purpose and moves its camera so the player sees where they are going. These details are usually called game feel, and they are not magic: each one is a small, testable piece of code with numbers you can measure. This module builds that layer properly, from the input map to the camera, and measures every choice with simulated players so you can tune with evidence instead of guessing.",
+        "es": "Los jugadores nunca ven tu código; lo sienten con las manos. Dos juegos con niveles idénticos pueden sentirse completamente distintos porque uno lee teclas crudas y el otro las convierte en acciones, perdona pulsaciones que llegan dos cuadros tarde, da forma a su arco de salto a propósito y mueve la cámara para que el jugador vea hacia dónde va. Estos detalles suelen llamarse sensación de juego (game feel) y no son magia: cada uno es una pieza de código pequeña y comprobable, con números que puedes medir. Este módulo construye esa capa como corresponde, desde el mapa de entrada hasta la cámara, y mide cada decisión con jugadores simulados para que ajustes con evidencia y no a ojo."
+      },
+      "objectives": {
+        "en": [
+          "Read input through an action map with several bindings per action, edge detection per action, rebinding with conflict handling and saved bindings.",
+          "Apply axial, radial and scaled radial dead zones to analog sticks and explain what each does to small and diagonal inputs.",
+          "Keep a fixed-size input history, detect combos inside a time window, and record input changes to replay a deterministic simulation exactly.",
+          "Derive gravity and jump velocity from a target height and time to apex, add variable height, apex hang and faster falls, and measure coyote time and jump buffering with simulated players.",
+          "Build a camera with frame-rate independent smoothing, look-ahead, platform snapping and two-player framing, then add trauma-based noise shake, recoil kick, pixel-correct rounding and wrapping parallax layers."
+        ],
+        "es": [
+          "Leer la entrada mediante un mapa de acciones con varias teclas por acción, detección de flancos por acción, reasignación con manejo de conflictos y controles guardados.",
+          "Aplicar zonas muertas axiales, radiales y radiales escaladas a sticks analógicos y explicar qué le hace cada una a las entradas pequeñas y diagonales.",
+          "Mantener un historial de entrada de tamaño fijo, detectar combos dentro de una ventana de tiempo y grabar los cambios de entrada para repetir exactamente una simulación determinista.",
+          "Deducir la gravedad y la velocidad de salto a partir de una altura y un tiempo hasta la cima, agregar altura variable, flotación en la cima y caídas más rápidas, y medir el tiempo coyote y el búfer de salto con jugadores simulados.",
+          "Construir una cámara con suavizado independiente de la tasa de cuadros, anticipación, ajuste a plataformas y encuadre de dos jugadores, y luego agregar sacudida con ruido basada en trauma, retroceso, redondeo correcto a píxeles y capas de parallax que se repiten."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "A fixed-timestep loop, held keys versus presses and game states (The Game Loop)",
+          "Platformer physics, tile collisions and a following camera (Movement, Collisions and Physics)"
+        ],
+        "es": [
+          "Un ciclo con paso fijo, teclas mantenidas frente a pulsaciones y estados del juego (El ciclo de juego)",
+          "Física de plataformas, colisiones con tiles y una cámara que sigue (Movimiento, colisiones y física)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Game code asks for actions (jump, dash), never for keys. The action map is where rebinding, gamepads and accessibility live.",
+          "Scaled radial dead zones ignore a worn stick resting off centre without snapping diagonals to the axes or making the first millimetre of movement jump.",
+          "A deterministic simulation can be replayed from its input alone; one unseeded random call or variable dt breaks it, and a per-tick state hash finds the exact tick.",
+          "Design the jump with numbers players feel (height, time to apex), then add forgiveness: coyote time and buffering turn near misses into successes.",
+          "Smoothing must use time (exp(-k dt) or a critically damped spring), not a fixed fraction per frame, or the camera behaves differently at 30, 60 and 144 Hz."
+        ],
+        "es": [
+          "El código del juego pide acciones (saltar, impulso), nunca teclas. En el mapa de acciones viven la reasignación de controles, los gamepads y la accesibilidad.",
+          "Las zonas muertas radiales escaladas ignoran un stick gastado que reposa fuera del centro sin pegar las diagonales a los ejes ni hacer que el primer milímetro de movimiento dé un salto.",
+          "Una simulación determinista se puede repetir solo a partir de su entrada; una sola llamada aleatoria sin semilla o un dt variable la rompen, y un hash del estado por tick encuentra el tick exacto.",
+          "Diseña el salto con números que el jugador siente (altura, tiempo hasta la cima) y luego agrega tolerancia: el tiempo coyote y el búfer convierten casi-fallos en aciertos.",
+          "El suavizado debe usar el tiempo (exp(-k dt) o un resorte críticamente amortiguado), no una fracción fija por cuadro, o la cámara se comporta distinto a 30, 60 y 144 Hz."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Checking `keys.has(\"Space\")` all over the game: the moment you add a gamepad, rebinding or a second key for jump, every check has to change.",
+          "Detecting a press per key instead of per action, so pressing W while Space is still held triggers a second jump.",
+          "Using `cam += (target - cam) * 0.1` every frame: it is twice as fast at 120 Hz as at 60 Hz, and a variable frame rate makes the camera stutter.",
+          "Shaking the camera with a fresh random offset every frame: it reads as noise and jitter rather than an impact, and it cannot be turned down for players who get motion sick."
+        ],
+        "es": [
+          "Revisar `keys.has(\"Space\")` por todo el juego: en cuanto agregas un gamepad, la reasignación de controles o una segunda tecla para saltar, hay que cambiar cada comprobación.",
+          "Detectar la pulsación por tecla en lugar de por acción, de modo que pulsar W mientras Space sigue apretada dispara un segundo salto.",
+          "Usar `cam += (target - cam) * 0.1` en cada cuadro: a 120 Hz es el doble de rápido que a 60 Hz, y una tasa de cuadros variable hace que la cámara tiemble.",
+          "Sacudir la cámara con un desplazamiento aleatorio nuevo en cada cuadro: se percibe como ruido y temblor en vez de un impacto, y no se puede atenuar para jugadores que se marean."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in Cinder Hop, set COYOTE and BUFFER to 0 and predict whether the scripted player still reaches the flag before you run it.",
+          "Core: add a \"dash\" action to Cinder Hop with two default bindings, a rebinding that swaps on conflict, and save the bindings as JSON.",
+          "Core: in the jump-feel example, find the smallest coyote window that gets at least 95% of the 400 simulated players across the gap.",
+          "Core: record ten seconds of your own play in the replay example, then change one line so the rocks use an unseeded wobble and find the first tick where the replay diverges.",
+          "Stretch: give the Cinder Hop camera a second target (a moving lantern) and frame both with the zoom rule from the camera example, keeping the zoom between 0.75 and 1.25."
+        ],
+        "es": [
+          "Calentamiento: en Cinder Hop, pon COYOTE y BUFFER en 0 y predice si el jugador guionizado todavía llega a la bandera antes de ejecutarlo.",
+          "Núcleo: agrega a Cinder Hop una acción \"dash\" con dos teclas por defecto, una reasignación que intercambia en caso de conflicto, y guarda los controles como JSON.",
+          "Núcleo: en el ejemplo de sensación de salto, encuentra la ventana coyote más pequeña con la que al menos el 95% de los 400 jugadores simulados cruza el hueco.",
+          "Núcleo: graba diez segundos de tu propio juego en el ejemplo de repeticiones, luego cambia una línea para que las rocas usen una oscilación sin semilla y encuentra el primer tick en que la repetición se desvía.",
+          "Desafío: dale a la cámara de Cinder Hop un segundo objetivo (un farol que se mueve) y encuadra ambos con la regla de zoom del ejemplo de cámara, manteniendo el zoom entre 0,75 y 1,25."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why should a press be detected per action rather than per physical key?",
+          "What does a scaled radial dead zone fix that an axial dead zone gets wrong?",
+          "A replay recorded only input but plays back differently. Name two likely causes.",
+          "Why is `cam += (target - cam) * 0.1` per frame a problem, and what is the fix?"
+        ],
+        "es": [
+          "¿Por qué una pulsación debe detectarse por acción y no por tecla física?",
+          "¿Qué corrige una zona muerta radial escalada que una zona muerta axial hace mal?",
+          "Una repetición grabó solo la entrada pero se reproduce distinto. Nombra dos causas probables.",
+          "¿Por qué `cam += (target - cam) * 0.1` por cuadro es un problema y cuál es la solución?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Input Actions and Rebinding",
+            "es": "Acciones de entrada y reasignación"
+          },
+          "definition": {
+            "en": "An action map translates physical inputs (keys, buttons, stick directions) into named game actions with held, pressed and released states, so one action can have several bindings, players can rebind them, and the game never mentions a key.",
+            "es": "Un mapa de acciones traduce entradas físicas (teclas, botones, direcciones del stick) en acciones con nombre del juego, con estados de mantenida, pulsada y soltada, de modo que una acción puede tener varias asignaciones, el jugador puede reasignarlas y el juego nunca menciona una tecla."
+          }
+        },
+        {
+          "term": {
+            "en": "Input Buffers, Combos and Replays",
+            "es": "Búferes de entrada, combos y repeticiones"
+          },
+          "definition": {
+            "en": "Keeping a short, fixed-size history of timestamped inputs so the game can honour presses made slightly early, recognise ordered sequences inside a time window (combos), and record input to replay a deterministic simulation exactly.",
+            "es": "Mantener un historial corto y de tamaño fijo de entradas con su tick para que el juego respete pulsaciones hechas un poco antes, reconozca secuencias ordenadas dentro de una ventana de tiempo (combos) y grabe la entrada para repetir exactamente una simulación determinista."
+          }
+        },
+        {
+          "term": {
+            "en": "Jump Feel and Forgiveness",
+            "es": "Sensación de salto y tolerancia"
+          },
+          "definition": {
+            "en": "Shaping a jump from designer numbers (height and time to apex give gravity and take-off speed), adding variable height, apex hang and faster falls, and forgiving imprecise timing with coyote time and jump buffering.",
+            "es": "Dar forma a un salto a partir de números de diseño (la altura y el tiempo hasta la cima dan la gravedad y la velocidad de despegue), agregar altura variable, flotación en la cima y caídas más rápidas, y perdonar la sincronización imprecisa con tiempo coyote y búfer de salto."
+          }
+        },
+        {
+          "term": {
+            "en": "Camera Smoothing and Framing",
+            "es": "Suavizado y encuadre de cámara"
+          },
+          "definition": {
+            "en": "Moving the view towards a target with time-based smoothing or a critically damped spring, leading the player with look-ahead, changing height only on landings (platform snapping), and fitting several targets on screen with a clamped zoom.",
+            "es": "Mover la vista hacia un objetivo con un suavizado basado en el tiempo o un resorte críticamente amortiguado, adelantarse al jugador con anticipación, cambiar la altura solo al aterrizar (ajuste a plataformas) y hacer caber varios objetivos en pantalla con un zoom limitado."
+          }
+        },
+        {
+          "term": {
+            "en": "Screen Shake, Kick and Parallax",
+            "es": "Sacudida, retroceso y parallax"
+          },
+          "definition": {
+            "en": "Camera effects that sell impacts and depth: shake driven by decaying trauma and smooth noise, a directional kick that springs back, consistent pixel rounding, and background layers that scroll at a fraction of the camera speed and wrap to tile forever.",
+            "es": "Efectos de cámara que transmiten impactos y profundidad: una sacudida guiada por un trauma que decae y un ruido suave, un retroceso con dirección que vuelve como un resorte, un redondeo a píxeles coherente y capas de fondo que se desplazan a una fracción de la velocidad de la cámara y se repiten sin fin."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Game Programming Patterns: Command",
+            "es": "Game Programming Patterns: Command (en inglés)"
+          },
+          "url": "https://gameprogrammingpatterns.com/command.html"
+        },
+        {
+          "label": {
+            "en": "MDN: Using the Gamepad API",
+            "es": "MDN: Usar la API Gamepad"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API"
+        },
+        {
+          "label": {
+            "en": "Itay Keren: Scroll Back, the theory and practice of cameras in side-scrollers",
+            "es": "Itay Keren: Scroll Back, teoría y práctica de las cámaras en juegos de desplazamiento lateral (en inglés)"
+          },
+          "url": "https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers"
+        },
+        {
+          "label": {
+            "en": "MDN: Implementing game control mechanisms",
+            "es": "MDN: Implementar mecanismos de control en juegos"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Games/Techniques/Control_mechanisms"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "Jump is bound to Space and W. The player holds Space, then also presses W. With per-action edge detection, what happens?",
+            "es": "Saltar está asignado a Space y W. El jugador mantiene Space y luego también pulsa W. Con detección de flancos por acción, ¿qué pasa?"
+          },
+          "options": {
+            "en": [
+              "Nothing new: jump was already held, so there is no second press",
+              "A second jump starts",
+              "Jump is released and pressed again in the same tick",
+              "The game reports a binding conflict"
+            ],
+            "es": [
+              "Nada nuevo: saltar ya estaba activo, así que no hay una segunda pulsación",
+              "Empieza un segundo salto",
+              "Saltar se suelta y se vuelve a pulsar en el mismo tick",
+              "El juego informa un conflicto de asignación"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The action is held while any of its bindings is down, and \"pressed\" means held now and not held last tick. Holding Space keeps jump held, so W adds nothing until every binding has been released.",
+            "es": "La acción está activa mientras cualquiera de sus teclas esté abajo, y \"pulsada\" significa activa ahora y no activa en el tick anterior. Mantener Space deja saltar activo, así que W no agrega nada hasta que se sueltan todas las teclas."
+          }
+        },
+        {
+          "question": {
+            "en": "A stick reads (0.18, 0.17) and the dead zone is 0.2. What does an axial dead zone return?",
+            "es": "Un stick marca (0.18, 0.17) y la zona muerta es 0.2. ¿Qué devuelve una zona muerta axial?"
+          },
+          "options": {
+            "en": [
+              "(0, 0), although the stick is pushed about 0.25 diagonally",
+              "(0.18, 0.17) unchanged",
+              "(0.04, 0.04)",
+              "(0.25, 0.25)"
+            ],
+            "es": [
+              "(0, 0), aunque el stick está empujado unos 0.25 en diagonal",
+              "(0.18, 0.17) sin cambios",
+              "(0.04, 0.04)",
+              "(0.25, 0.25)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each axis is below 0.2 on its own, so both are zeroed even though the vector length is 0.25. That is why diagonals feel dead with axial zones. A scaled radial zone gives about (0.04, 0.04): small but moving in the right direction.",
+            "es": "Cada eje por sí solo es menor que 0.2, así que ambos se anulan aunque la longitud del vector sea 0.25. Por eso las diagonales se sienten muertas con zonas axiales. Una zona radial escalada da cerca de (0.04, 0.04): poco, pero en la dirección correcta."
+          }
+        },
+        {
+          "question": {
+            "en": "What makes a recorded-input replay reproduce a game exactly?",
+            "es": "¿Qué hace que una repetición basada en la entrada grabada reproduzca un juego exactamente?"
+          },
+          "options": {
+            "en": [
+              "A deterministic simulation: fixed timestep, seeded randomness, and input applied on the same ticks",
+              "Recording the screen at 60 fps",
+              "Saving the whole world state every tick",
+              "Running the replay at a lower frame rate"
+            ],
+            "es": [
+              "Una simulación determinista: paso fijo, aleatoriedad con semilla y la entrada aplicada en los mismos ticks",
+              "Grabar la pantalla a 60 fps",
+              "Guardar todo el estado del mundo en cada tick",
+              "Ejecutar la repetición con una tasa de cuadros menor"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "If the same input on the same ticks always produces the same state, the input alone is enough: here 22 changes replace 600 ticks of state. One unseeded random call breaks it, as the example shows from tick 20 on.",
+            "es": "Si la misma entrada en los mismos ticks siempre produce el mismo estado, basta con la entrada: aquí 22 cambios reemplazan 600 ticks de estado. Una sola llamada aleatoria sin semilla lo rompe, como muestra el ejemplo desde el tick 20."
+          }
+        },
+        {
+          "question": {
+            "en": "A designer wants a jump 64 px high that peaks after 0.4 s. Which gravity does that need?",
+            "es": "Un diseñador quiere un salto de 64 px de alto que llegue a la cima a los 0,4 s. ¿Qué gravedad necesita?"
+          },
+          "options": {
+            "en": [
+              "800 px/s^2 (g = 2h / t^2)",
+              "160 px/s^2 (g = h / t)",
+              "320 px/s^2 (g = 2h / t)",
+              "400 px/s^2 (g = h / t^2)"
+            ],
+            "es": [
+              "800 px/s^2 (g = 2h / t^2)",
+              "160 px/s^2 (g = h / t)",
+              "320 px/s^2 (g = 2h / t)",
+              "400 px/s^2 (g = h / t^2)"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "From h = v0^2 / 2g and t = v0 / g: g = 2h / t^2 = 128 / 0.16 = 800, and v0 = 2h / t = 320 px/s (the take-off speed, option C's number, is a velocity, not a gravity).",
+            "es": "De h = v0^2 / 2g y t = v0 / g: g = 2h / t^2 = 128 / 0,16 = 800, y v0 = 2h / t = 320 px/s (la velocidad de despegue, el número de la opción C, es una velocidad, no una gravedad)."
+          }
+        },
+        {
+          "question": {
+            "en": "In the example, 400 simulated players press jump up to 7 ticks either side of the ledge. What does raising coyote time from 0 to 6 ticks change?",
+            "es": "En el ejemplo, 400 jugadores simulados pulsan saltar hasta 7 ticks antes o después de la cornisa. ¿Qué cambia al subir el tiempo coyote de 0 a 6 ticks?"
+          },
+          "options": {
+            "en": [
+              "Successful gap jumps rise from 46% to 87.5%, with no change to the jump itself",
+              "The jump becomes higher",
+              "Players who press early fail more often",
+              "Nothing, because the presses are random"
+            ],
+            "es": [
+              "Los saltos exitosos suben del 46% al 87,5%, sin cambiar el salto en sí",
+              "El salto se vuelve más alto",
+              "Los jugadores que pulsan antes fallan más",
+              "Nada, porque las pulsaciones son aleatorias"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Coyote time only accepts presses that arrive a few ticks after leaving the ground. Late presses were failing before; with 6 ticks of grace most of them now succeed, and early presses were already fine.",
+            "es": "El tiempo coyote solo acepta pulsaciones que llegan unos ticks después de dejar el suelo. Las pulsaciones tardías antes fallaban; con 6 ticks de margen la mayoría ahora funciona, y las tempranas ya estaban bien."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does the camera example's \"lerp\" row give 57.0 at 30 Hz but 97.7 at 144 Hz after 0.25 s?",
+            "es": "¿Por qué la fila \"lerp\" del ejemplo de cámara da 57,0 a 30 Hz pero 97,7 a 144 Hz después de 0,25 s?"
+          },
+          "options": {
+            "en": [
+              "It moves 10% per frame, and 144 Hz has almost five times as many frames",
+              "Floating-point error grows at low frame rates",
+              "The target moves faster at 144 Hz",
+              "The spring is under-damped"
+            ],
+            "es": [
+              "Avanza un 10% por cuadro, y a 144 Hz hay casi cinco veces más cuadros",
+              "El error de punto flotante crece a tasas bajas",
+              "El objetivo se mueve más rápido a 144 Hz",
+              "El resorte está subamortiguado"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A fixed fraction per frame ties the motion to the frame rate. Using `1 - exp(-k dt)` or a critically damped spring makes 30, 60 and 144 Hz agree, as the \"exp\" and \"spring\" rows show.",
+            "es": "Una fracción fija por cuadro ata el movimiento a la tasa de cuadros. Usar `1 - exp(-k dt)` o un resorte críticamente amortiguado hace que 30, 60 y 144 Hz coincidan, como muestran las filas \"exp\" y \"spring\"."
+          }
+        },
+        {
+          "question": {
+            "en": "What is platform snapping in a 2D camera?",
+            "es": "¿Qué es el ajuste a plataformas en una cámara 2D?"
+          },
+          "options": {
+            "en": [
+              "Changing the camera height only when the player lands on a new floor or leaves a vertical band",
+              "Rounding the camera to whole tiles",
+              "Locking the camera to the nearest platform edge",
+              "Moving the camera only while the player is jumping"
+            ],
+            "es": [
+              "Cambiar la altura de la cámara solo cuando el jugador aterriza en un piso nuevo o sale de una banda vertical",
+              "Redondear la cámara a tiles enteros",
+              "Fijar la cámara al borde de plataforma más cercano",
+              "Mover la cámara solo mientras el jugador salta"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Following every jump makes the view bob (39 px of travel while hopping in the example). Following the floor instead keeps it still (0 px) and moves only when the player really changes height.",
+            "es": "Seguir cada salto hace que la vista suba y baje (39 px de recorrido saltando en el ejemplo). Seguir el piso la mantiene quieta (0 px) y solo se mueve cuando el jugador cambia de altura de verdad."
+          }
+        },
+        {
+          "question": {
+            "en": "Why is screen shake usually computed from trauma squared and smooth noise?",
+            "es": "¿Por qué la sacudida de pantalla suele calcularse con el trauma al cuadrado y un ruido suave?"
+          },
+          "options": {
+            "en": [
+              "Squaring keeps small hits subtle and big hits strong; noise moves smoothly instead of jumping to a new random spot every frame",
+              "Squaring makes the shake last longer",
+              "Noise is faster to compute than random numbers",
+              "It avoids the need to decay the shake"
+            ],
+            "es": [
+              "Elevar al cuadrado mantiene sutiles los golpes pequeños y fuertes los grandes; el ruido se mueve con suavidad en lugar de saltar a un punto aleatorio nuevo en cada cuadro",
+              "Elevar al cuadrado hace que la sacudida dure más",
+              "El ruido se calcula más rápido que los números aleatorios",
+              "Evita tener que hacer decaer la sacudida"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Trauma 0.3 gives only 0.09 of the maximum, 1.0 gives all of it. In the example random jitter moves 0.59 px per frame on average against 0.16 px for noise at similar strength, which reads as buzz rather than impact.",
+            "es": "Un trauma de 0.3 da solo 0.09 del máximo y 1.0 lo da completo. En el ejemplo, el temblor aleatorio se mueve en promedio 0.59 px por cuadro frente a 0.16 px del ruido con fuerza parecida, y se percibe como zumbido en vez de impacto."
+          }
+        }
+      ]
+    },
+    "gd-tilemaps-levels": {
+      "minutes": 125,
+      "prerequisites": [
+        "gd-input-camera"
+      ],
+      "whyItMatters": {
+        "en": "Most 2D games are tile grids underneath, and the grid is where many of the hardest bugs and the biggest wins live. Slopes and one-way platforms are what make a platformer feel modern; level files that are validated before they ship stop the \"the exit is unreachable\" bug from ever reaching players; procedural generation gives a small team endless levels, but only if every generated level is checked for connectivity and fairness; and spatial partitioning is the difference between 50 and 5,000 enemies on screen. This module treats levels as data you can parse, check, generate and query, with every algorithm small enough to read and run in one page.",
+        "es": "La mayoría de los juegos 2D son, por debajo, cuadrículas de tiles, y en la cuadrícula viven muchos de los errores más difíciles y las mejoras más grandes. Las pendientes y las plataformas de un solo sentido hacen que un juego de plataformas se sienta moderno; los archivos de nivel validados antes de publicar evitan que el error \"la salida es inalcanzable\" llegue a los jugadores; la generación procedural le da a un equipo pequeño niveles infinitos, pero solo si cada nivel generado se revisa en conectividad y justicia; y la partición espacial es la diferencia entre 50 y 5.000 enemigos en pantalla. Este módulo trata los niveles como datos que puedes interpretar, revisar, generar y consultar, con cada algoritmo lo bastante pequeño para leerlo y ejecutarlo en una página."
+      },
+      "objectives": {
+        "en": [
+          "Collide with slope tiles through a height function, snap to the ground when walking downhill, and implement one-way platforms with drop-through.",
+          "Parse a text level into a tile layer and an entity list, validate it (sizes, legend, start and exit, keys and doors) and check reachability before saving.",
+          "Compute 4-neighbour autotile masks and explain why the 8-neighbour blob set has 47 tiles, and compress rows with run-length encoding.",
+          "Generate caves with a cellular automaton, label regions with flood fill, keep the largest one, and generate BSP dungeons whose exit is the farthest room by BFS.",
+          "Replace all-pairs collision checks with a uniform grid, a spatial hash or a quadtree, and choose between them for uniform and clustered worlds."
+        ],
+        "es": [
+          "Colisionar con tiles en pendiente mediante una función de altura, pegarse al suelo al bajar una cuesta e implementar plataformas de un solo sentido que se pueden atravesar hacia abajo.",
+          "Interpretar un nivel en texto como una capa de tiles y una lista de entidades, validarlo (tamaños, leyenda, inicio y salida, llaves y puertas) y comprobar la alcanzabilidad antes de guardarlo.",
+          "Calcular máscaras de autotiling de 4 vecinos y explicar por qué el conjunto \"blob\" de 8 vecinos tiene 47 tiles, y comprimir filas con codificación por longitud de racha.",
+          "Generar cuevas con un autómata celular, etiquetar regiones con relleno por inundación, quedarse con la más grande, y generar mazmorras BSP cuya salida es la sala más lejana según BFS.",
+          "Reemplazar las comprobaciones de colisión de todos contra todos por una cuadrícula uniforme, un hash espacial o un quadtree, y elegir entre ellos para mundos uniformes y agrupados."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Tile maps, per-axis collision and cameras (Movement, Collisions and Physics)",
+          "Seeded randomness and breadth-first search (Game Systems; DSA graph algorithms)"
+        ],
+        "es": [
+          "Mapas de tiles, colisión por eje y cámaras (Movimiento, colisiones y física)",
+          "Aleatoriedad con semilla y búsqueda en anchura (Sistemas de juego; algoritmos de grafos de DSA)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "A slope tile is just a height function of the x inside the tile; walking downhill needs a small ground snap or the character skips down the ramp.",
+          "A one-way platform collides only while falling and only if the feet were above its top on the previous tick; dropping through is a short timer that ignores it.",
+          "Levels are data: parse them into layers, validate them automatically, and refuse to save one whose exit or key cannot be reached.",
+          "Procedural generation is generate, then repair, then verify: smooth the noise, keep the largest region, and measure the result (distances, counts) for every seed.",
+          "Spatial partitioning turns n^2 checks into roughly n x neighbours. A fine grid wins when entities are spread out; a quadtree adapts when they cluster."
+        ],
+        "es": [
+          "Un tile en pendiente es solo una función de altura según la x dentro del tile; bajar una cuesta necesita un pequeño ajuste al suelo o el personaje baja la rampa a saltitos.",
+          "Una plataforma de un solo sentido colisiona solo al caer y solo si los pies estaban por encima de su borde en el tick anterior; atravesarla hacia abajo es un temporizador corto que la ignora.",
+          "Los niveles son datos: interprétalos en capas, valídalos automáticamente y niégate a guardar uno cuya salida o llave no se pueda alcanzar.",
+          "La generación procedural es generar, reparar y verificar: suaviza el ruido, quédate con la región más grande y mide el resultado (distancias, cantidades) para cada semilla.",
+          "La partición espacial convierte n^2 comprobaciones en aproximadamente n x vecinos. Una cuadrícula fina gana cuando las entidades están repartidas; un quadtree se adapta cuando se agrupan."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Resolving slopes with the same push-out code as solid boxes: the character gets pushed sideways at the foot of every ramp and jitters on the slope.",
+          "Letting one-way platforms collide while rising, or checking only the current position, so a fast fall tunnels through or a jump snaps the player onto the platform from below.",
+          "Shipping generated levels without checking them: a single isolated pocket can hold the exit, the key or the player spawn.",
+          "Using one big grid cell size for a world where most entities crowd into one area: every check lands in the same few buckets and the grid is barely better than all-pairs."
+        ],
+        "es": [
+          "Resolver las pendientes con el mismo código de expulsión que las cajas sólidas: el personaje es empujado de lado al pie de cada rampa y tiembla sobre la pendiente.",
+          "Dejar que las plataformas de un solo sentido colisionen al subir, o revisar solo la posición actual, de modo que una caída rápida las atraviesa o un salto pega al jugador a la plataforma desde abajo.",
+          "Publicar niveles generados sin revisarlos: un solo bolsillo aislado puede contener la salida, la llave o el punto de aparición del jugador.",
+          "Usar un tamaño de celda grande para un mundo donde casi todas las entidades se amontonan en una zona: cada comprobación cae en los mismos pocos cubos y la cuadrícula apenas mejora a todos contra todos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in Deepglow, change the cave fill from 0.46 to 0.42 and predict whether the exit distance for seed 12 grows or shrinks before you run it.",
+          "Core: add a 22.5-degree slope (two tiles per step up, with heights T - lx / 2 and T / 2 - lx / 2) to the slopes example and check the walker climbs it smoothly.",
+          "Core: extend the level validator with a rule that every slime must be at least 4 tiles from the start, and make the broken copy fail it.",
+          "Core: in the BSP example, place a key in the room with the largest walk distance that is not the exit, and report its distance.",
+          "Stretch: give Deepglow 500 bats and measure ticks per second with all-pairs player checks, the 32 px hash and a quadtree, then pick the cell size that is fastest."
+        ],
+        "es": [
+          "Calentamiento: en Deepglow, cambia el relleno de la cueva de 0.46 a 0.42 y predice si la distancia a la salida de la semilla 12 crece o se achica antes de ejecutarlo.",
+          "Núcleo: agrega al ejemplo de pendientes una cuesta de 22,5 grados (dos tiles por cada escalón, con alturas T - lx / 2 y T / 2 - lx / 2) y comprueba que el caminante la sube con suavidad.",
+          "Núcleo: amplía el validador de niveles con una regla que exija que cada slime esté al menos a 4 tiles del inicio, y haz que la copia rota la incumpla.",
+          "Núcleo: en el ejemplo BSP, coloca una llave en la sala con mayor distancia de caminata que no sea la salida, e informa su distancia.",
+          "Desafío: dale a Deepglow 500 murciélagos y mide los ticks por segundo con comprobaciones del jugador contra todos, con el hash de 32 px y con un quadtree; luego elige el tamaño de celda más rápido."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a character skip down a ramp without ground snapping, and how small should the snap be?",
+          "What two conditions make a one-way platform solid on a given tick?",
+          "After a cellular automaton runs, why keep only the largest floor region?",
+          "When does a quadtree beat a uniform grid, and when does the grid win?"
+        ],
+        "es": [
+          "¿Por qué un personaje baja una rampa a saltitos sin ajuste al suelo, y qué tan pequeño debería ser el ajuste?",
+          "¿Qué dos condiciones hacen sólida a una plataforma de un solo sentido en un tick dado?",
+          "Después de ejecutar un autómata celular, ¿por qué quedarse solo con la región de piso más grande?",
+          "¿Cuándo le gana un quadtree a una cuadrícula uniforme, y cuándo gana la cuadrícula?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Slopes and One-Way Platforms",
+            "es": "Pendientes y plataformas de un solo sentido"
+          },
+          "definition": {
+            "en": "Slope tiles define a ground height as a function of the x position inside the tile, with a small ground snap for walking downhill; one-way (jump-through) platforms are solid only from above, only while falling, and can be dropped through on command.",
+            "es": "Los tiles en pendiente definen una altura del suelo en función de la x dentro del tile, con un pequeño ajuste al suelo para bajar cuestas; las plataformas de un solo sentido (que se atraviesan al saltar) son sólidas solo desde arriba, solo al caer, y se pueden atravesar hacia abajo a pedido."
+          }
+        },
+        {
+          "term": {
+            "en": "Level Data and Autotiling",
+            "es": "Datos de nivel y autotiling"
+          },
+          "definition": {
+            "en": "Storing levels as data (text rows with a legend, or JSON with tile layers and an object list), validating them automatically, and choosing each wall tile's look from a bitmask of which neighbours are also walls.",
+            "es": "Guardar los niveles como datos (filas de texto con una leyenda, o JSON con capas de tiles y una lista de objetos), validarlos automáticamente y elegir el aspecto de cada tile de pared a partir de una máscara de bits que indica qué vecinos también son pared."
+          }
+        },
+        {
+          "term": {
+            "en": "Caves with Cellular Automata",
+            "es": "Cuevas con autómatas celulares"
+          },
+          "definition": {
+            "en": "Generating organic caves by filling a grid with seeded random walls and repeatedly applying a local rule (a cell becomes wall if 5 or more of its 8 neighbours are walls), then using flood fill to find and remove disconnected pockets.",
+            "es": "Generar cuevas orgánicas llenando una cuadrícula con paredes aleatorias con semilla y aplicando varias veces una regla local (una celda se vuelve pared si 5 o más de sus 8 vecinos son pared), y luego usar relleno por inundación para encontrar y eliminar bolsillos desconectados."
+          }
+        },
+        {
+          "term": {
+            "en": "BSP Dungeons and Room Graphs",
+            "es": "Mazmorras BSP y grafos de salas"
+          },
+          "definition": {
+            "en": "Binary space partitioning: recursively cutting a rectangle into smaller ones, placing a room in each leaf and joining sibling subtrees with corridors, which guarantees every room is connected; BFS over the result places the start and exit.",
+            "es": "Partición binaria del espacio: cortar un rectángulo en rectángulos más pequeños de forma recursiva, colocar una sala en cada hoja y unir los subárboles hermanos con pasillos, lo que garantiza que todas las salas estén conectadas; un BFS sobre el resultado ubica el inicio y la salida."
+          }
+        },
+        {
+          "term": {
+            "en": "Spatial Hashing and Quadtrees",
+            "es": "Hash espacial y quadtrees"
+          },
+          "definition": {
+            "en": "Data structures that bucket entities by position so collision and proximity queries only look at nearby candidates: a uniform grid or hash of fixed-size cells, or a quadtree that subdivides a region into four whenever it holds too many entities.",
+            "es": "Estructuras de datos que agrupan las entidades por posición para que las consultas de colisión y cercanía solo miren candidatos cercanos: una cuadrícula uniforme o un hash de celdas de tamaño fijo, o un quadtree que divide una región en cuatro cuando contiene demasiadas entidades."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "RogueBasin: Cellular automata method for generating cave-like levels",
+            "es": "RogueBasin: Método de autómatas celulares para generar niveles tipo cueva (en inglés)"
+          },
+          "url": "https://www.roguebasin.com/index.php/Cellular_Automata_Method_for_Generating_Random_Cave-Like_Levels"
+        },
+        {
+          "label": {
+            "en": "RogueBasin: Basic BSP dungeon generation",
+            "es": "RogueBasin: Generación básica de mazmorras con BSP (en inglés)"
+          },
+          "url": "https://www.roguebasin.com/index.php/Basic_BSP_Dungeon_generation"
+        },
+        {
+          "label": {
+            "en": "Game Programming Patterns: Spatial Partition",
+            "es": "Game Programming Patterns: Spatial Partition (en inglés)"
+          },
+          "url": "https://gameprogrammingpatterns.com/spatial-partition.html"
+        },
+        {
+          "label": {
+            "en": "Tiled documentation: JSON map format",
+            "es": "Documentación de Tiled: formato de mapas JSON (en inglés)"
+          },
+          "url": "https://doc.mapeditor.org/en/stable/reference/json-map-format/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A slope tile \"/\" rises to the right. With tile size T and local x lx (0..T), what is its surface height measured down from the tile top?",
+            "es": "Un tile en pendiente \"/\" sube hacia la derecha. Con tamaño de tile T y x local lx (0..T), ¿cuál es la altura de su superficie medida hacia abajo desde el borde superior del tile?"
+          },
+          "options": {
+            "en": [
+              "T - lx",
+              "lx",
+              "T / 2",
+              "lx - T"
+            ],
+            "es": [
+              "T - lx",
+              "lx",
+              "T / 2",
+              "lx - T"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "At the left edge (lx = 0) the surface is at the bottom of the tile (T down), and at the right edge (lx = T) it reaches the top (0). The opposite slope \"\\\" uses lx.",
+            "es": "En el borde izquierdo (lx = 0) la superficie está abajo del tile (T hacia abajo), y en el borde derecho (lx = T) llega arriba (0). La pendiente opuesta \"\\\" usa lx."
+          }
+        },
+        {
+          "question": {
+            "en": "The player jumps up from below a one-way platform. What should happen?",
+            "es": "El jugador salta desde abajo de una plataforma de un solo sentido. ¿Qué debería pasar?"
+          },
+          "options": {
+            "en": [
+              "They pass through while rising, then land on it if their feet come down onto its top",
+              "They bonk their head and fall back",
+              "They are snapped on top as soon as they touch it",
+              "The platform disappears until they land"
+            ],
+            "es": [
+              "La atraviesa mientras sube y luego aterriza sobre ella si sus pies bajan hasta su borde superior",
+              "Se golpea la cabeza y vuelve a caer",
+              "Se pega arriba apenas la toca",
+              "La plataforma desaparece hasta que aterriza"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "One-way platforms ignore anything moving up. They become solid only for a falling body whose feet were above the top last tick, which is exactly the \"land on it from above\" case (tick 130 in the example).",
+            "es": "Las plataformas de un solo sentido ignoran todo lo que sube. Solo se vuelven sólidas para un cuerpo que cae y cuyos pies estaban por encima del borde en el tick anterior, que es justo el caso de \"aterrizar desde arriba\" (tick 130 en el ejemplo)."
+          }
+        },
+        {
+          "question": {
+            "en": "In a 4-bit autotile mask with N=1, E=2, S=4, W=8, a wall has walls to the north and south only. Which mask is it?",
+            "es": "En una máscara de autotiling de 4 bits con N=1, E=2, S=4, W=8, una pared tiene paredes solo al norte y al sur. ¿Qué máscara es?"
+          },
+          "options": {
+            "en": [
+              "5",
+              "3",
+              "10",
+              "12"
+            ],
+            "es": [
+              "5",
+              "3",
+              "10",
+              "12"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "North (1) + south (4) = 5: a vertical wall segment. 10 would be east + west, a horizontal segment. Each of the 16 masks picks one sprite.",
+            "es": "Norte (1) + sur (4) = 5: un tramo de pared vertical. 10 sería este + oeste, un tramo horizontal. Cada una de las 16 máscaras elige un sprite."
+          }
+        },
+        {
+          "question": {
+            "en": "Why does an 8-neighbour autotile set need 47 tiles rather than 256?",
+            "es": "¿Por qué un conjunto de autotiling de 8 vecinos necesita 47 tiles en lugar de 256?"
+          },
+          "options": {
+            "en": [
+              "A corner neighbour only changes the look when both edges next to it are walls, so many masks look the same",
+              "Artists cannot draw more than 47 tiles",
+              "256 masks do not fit in a byte",
+              "Diagonal neighbours are always ignored"
+            ],
+            "es": [
+              "Un vecino de esquina solo cambia el aspecto cuando los dos bordes junto a él son pared, así que muchas máscaras se ven iguales",
+              "Los artistas no pueden dibujar más de 47 tiles",
+              "256 máscaras no caben en un byte",
+              "Los vecinos diagonales siempre se ignoran"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "If the north or east neighbour is open, the north-east corner is not visible, so its bit is cleared. Reducing all 256 masks this way leaves 47 distinct shapes, the classic \"blob\" tile set.",
+            "es": "Si el vecino norte o el este está abierto, la esquina noreste no se ve, así que su bit se borra. Reducir así las 256 máscaras deja 47 formas distintas, el clásico conjunto de tiles \"blob\"."
+          }
+        },
+        {
+          "question": {
+            "en": "In the cellular automaton, what happens when the starting fill rises from 45% to 50% for seed 3?",
+            "es": "En el autómata celular, ¿qué pasa cuando el relleno inicial sube del 45% al 50% para la semilla 3?"
+          },
+          "options": {
+            "en": [
+              "Walls grow with every step and the floor splits into more, smaller regions (6, the largest 127 cells)",
+              "The cave becomes one big open room",
+              "Nothing changes, the rule decides everything",
+              "The automaton stops converging and flickers"
+            ],
+            "es": [
+              "Las paredes crecen en cada paso y el piso se divide en más regiones pequeñas (6, la mayor de 127 celdas)",
+              "La cueva se vuelve una gran sala abierta",
+              "Nada cambia, la regla lo decide todo",
+              "El autómata deja de converger y parpadea"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The 4-5 rule amplifies the starting density: above about 45% walls win, below it floor wins (40% gave a single 600-cell region). Small changes to fill are the main tuning knob.",
+            "es": "La regla 4-5 amplifica la densidad inicial: por encima de un 45% ganan las paredes y por debajo gana el piso (con 40% salió una sola región de 600 celdas). Los cambios pequeños en el relleno son la perilla principal de ajuste."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are BSP dungeons guaranteed to be connected?",
+            "es": "¿Por qué las mazmorras BSP están garantizadas como conectadas?"
+          },
+          "options": {
+            "en": [
+              "Every split joins its two subtrees with a corridor, so the tree of corridors spans all rooms",
+              "Rooms are placed so that they always overlap",
+              "A flood fill removes unconnected rooms afterwards",
+              "Corridors are dug between every pair of rooms"
+            ],
+            "es": [
+              "Cada corte une sus dos subárboles con un pasillo, así que el árbol de pasillos abarca todas las salas",
+              "Las salas se colocan de modo que siempre se solapan",
+              "Un relleno por inundación elimina después las salas no conectadas",
+              "Se cavan pasillos entre cada par de salas"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Linking happens bottom-up along the same tree that made the splits, so n rooms get n-1 links and form a connected tree. That is why the example can assert \"every room reachable\" for any seed.",
+            "es": "La unión se hace de abajo hacia arriba siguiendo el mismo árbol de los cortes, así que n salas reciben n-1 uniones y forman un árbol conectado. Por eso el ejemplo puede afirmar \"todas las salas alcanzables\" para cualquier semilla."
+          }
+        },
+        {
+          "question": {
+            "en": "How does the example choose the exit room?",
+            "es": "¿Cómo elige el ejemplo la sala de salida?"
+          },
+          "options": {
+            "en": [
+              "BFS from the start room over walkable cells, then the room centre with the largest distance",
+              "The room with the largest area",
+              "The room farthest in a straight line",
+              "A random room other than the start"
+            ],
+            "es": [
+              "Un BFS desde la sala de inicio sobre las celdas transitables, y luego el centro de sala con mayor distancia",
+              "La sala con mayor área",
+              "La sala más lejana en línea recta",
+              "Una sala al azar distinta del inicio"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Straight-line distance ignores walls; walk distance is what the player experiences. BFS gives exact step counts on a grid, so the exit really is the longest trip (49 steps for seed 5).",
+            "es": "La distancia en línea recta ignora las paredes; la distancia caminando es la que vive el jugador. BFS da la cantidad exacta de pasos en una cuadrícula, así que la salida es de verdad el viaje más largo (49 pasos para la semilla 5)."
+          }
+        },
+        {
+          "question": {
+            "en": "With 1,600 clustered entities, a 64 px grid checked 921,171 pairs and a quadtree 18,590. Why is the coarse grid so bad here?",
+            "es": "Con 1.600 entidades agrupadas, una cuadrícula de 64 px revisó 921.171 pares y un quadtree 18.590. ¿Por qué la cuadrícula gruesa es tan mala aquí?"
+          },
+          "options": {
+            "en": [
+              "Most entities sit in a few big cells, so each one is compared with hundreds of neighbours",
+              "Hashing 64 px cells is slow",
+              "The grid misses some collisions",
+              "Quadtrees use less memory"
+            ],
+            "es": [
+              "La mayoría de las entidades queda en pocas celdas grandes, así que cada una se compara con cientos de vecinas",
+              "Calcular el hash de celdas de 64 px es lento",
+              "La cuadrícula se pierde algunas colisiones",
+              "Los quadtrees usan menos memoria"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "All methods found the same 5,364 touching pairs; only the work differs. Cells much bigger than the objects in a dense cluster degrade towards all-pairs, while the quadtree keeps splitting where entities are dense.",
+            "es": "Todos los métodos encontraron los mismos 5.364 pares en contacto; solo cambia el trabajo. Las celdas mucho más grandes que los objetos en un grupo denso se degradan hacia todos contra todos, mientras que el quadtree sigue dividiéndose donde hay densidad."
+          }
+        }
+      ]
+    },
+    "gd-architecture": {
+      "minutes": 125,
+      "prerequisites": [
+        "gd-systems",
+        "gd-tilemaps-levels"
+      ],
+      "whyItMatters": {
+        "en": "Small games survive with everything in one update function. Real games do not: a few months in, adding a new enemy means editing ten files, pausing breaks the music, a homing missile chases an object that was recycled into something else, and loading a save puts the game into a state it could never reach by playing. The cure is not a big engine but a handful of well-understood patterns: entities as data with systems that query them, a stack of scenes, events that decouple systems, pools with safe handles, and content and saves as validated, versioned data. This module builds each pattern from scratch and measures what it buys you, ending with a game that can be saved mid-fight and resumed identically.",
+        "es": "Los juegos pequeños sobreviven con todo dentro de una función de actualización. Los juegos reales no: a los pocos meses, agregar un enemigo nuevo obliga a editar diez archivos, pausar rompe la música, un misil teledirigido persigue un objeto que se recicló como otra cosa, y cargar una partida deja el juego en un estado al que nunca se podría llegar jugando. La cura no es un motor enorme sino un puñado de patrones bien entendidos: entidades como datos con sistemas que las consultan, una pila de escenas, eventos que desacoplan sistemas, pools con manejadores seguros, y contenido y partidas guardadas como datos validados y versionados. Este módulo construye cada patrón desde cero y mide lo que aporta, y termina con un juego que se puede guardar en plena pelea y retomar de forma idéntica."
+      },
+      "objectives": {
+        "en": [
+          "Store components in sparse sets, query by walking the smallest store, and remove entities safely with a command buffer instead of during iteration.",
+          "Manage scenes with a stack that decides which scenes update, draw and receive input, and apply transitions and fades between ticks.",
+          "Decouple systems with an event bus that supports priorities, one-shot listeners, safe unsubscription, queued events and a recursion guard.",
+          "Reuse objects through a fixed pool sized from measured peaks, and refer to pooled objects through generational handles that detect stale references.",
+          "Define content as validated data with inheritance, and save worlds as versioned plain data with references, migrations and a checksum that proves a round trip."
+        ],
+        "es": [
+          "Guardar componentes en conjuntos dispersos, consultar recorriendo el almacén más pequeño y eliminar entidades de forma segura con un búfer de comandos en vez de hacerlo durante la iteración.",
+          "Manejar escenas con una pila que decide qué escenas se actualizan, se dibujan y reciben entrada, y aplicar transiciones y fundidos entre ticks.",
+          "Desacoplar sistemas con un bus de eventos que admite prioridades, oyentes de un solo uso, desuscripción segura, eventos en cola y una protección contra recursión.",
+          "Reutilizar objetos mediante un pool fijo dimensionado según picos medidos, y referirse a los objetos del pool con manejadores generacionales que detectan referencias obsoletas.",
+          "Definir el contenido como datos validados con herencia, y guardar mundos como datos simples versionados con referencias, migraciones y un checksum que demuestra el viaje de ida y vuelta."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Entities, components, saves and particles (Game Systems)",
+          "Enemy state machines, menus and performance basics (Building a Complete Game)"
+        ],
+        "es": [
+          "Entidades, componentes, guardado y partículas (Sistemas de juego)",
+          "Máquinas de estados de enemigos, menús y nociones de rendimiento (Construir un juego completo)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "In an ECS, entities are ids, components are plain data in packed stores, and systems are functions that query stores; iterate the smallest store to keep queries cheap.",
+          "Never change a collection while iterating it: queue structural changes (destroy, scene changes, spawned events) and apply them at a known point in the tick.",
+          "A scene stack answers three questions per scene: does it block updates below, does it hide scenes below, and does it get input. Only the top scene gets input.",
+          "Events decouple who notices something from who reacts to it. Queue them when reactions change the world, and guard against listeners that re-emit forever.",
+          "Saves and content are data with a version. Validate on load, migrate old versions step by step, keep references as ids, and test the round trip with a checksum."
+        ],
+        "es": [
+          "En un ECS, las entidades son ids, los componentes son datos simples en almacenes compactos y los sistemas son funciones que consultan esos almacenes; recorre el almacén más pequeño para que las consultas sean baratas.",
+          "Nunca modifiques una colección mientras la recorres: encola los cambios estructurales (destruir, cambiar de escena, eventos que crean cosas) y aplícalos en un punto conocido del tick.",
+          "Una pila de escenas responde tres preguntas por escena: si bloquea las actualizaciones de abajo, si oculta las escenas de abajo y si recibe la entrada. Solo la escena de arriba recibe la entrada.",
+          "Los eventos separan a quien nota algo de quien reacciona. Ponlos en cola cuando las reacciones cambian el mundo, y protégete de oyentes que vuelven a emitir para siempre.",
+          "Las partidas y el contenido son datos con versión. Valida al cargar, migra las versiones viejas paso a paso, guarda las referencias como ids y prueba el viaje de ida y vuelta con un checksum."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Removing entities from an array inside the loop that walks it: with swap-remove or splice some entities are skipped (53 of 204 survive in the example).",
+          "Keeping a raw index or object reference to a pooled object: when the slot is recycled, the reference silently points at a different object.",
+          "Letting every scene read the keyboard: pressing Escape in an options menu also pauses or quits the game underneath.",
+          "Saving derived state, functions or object identities instead of plain data, and having no version number, so last month's saves crash or load wrong."
+        ],
+        "es": [
+          "Eliminar entidades de un arreglo dentro del bucle que lo recorre: con swap-remove o splice algunas entidades se saltan (53 de 204 sobreviven en el ejemplo).",
+          "Guardar un índice crudo o una referencia directa a un objeto del pool: cuando el espacio se recicla, la referencia apunta en silencio a otro objeto.",
+          "Dejar que todas las escenas lean el teclado: pulsar Escape en un menú de opciones también pausa o sale del juego que está debajo.",
+          "Guardar estado derivado, funciones o identidades de objetos en lugar de datos simples, y sin número de versión, de modo que las partidas del mes pasado fallan o cargan mal."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in Lumen Harvest, change the save point from 20 s to 10 s and predict whether the final hashes still match before you run it.",
+          "Core: add a \"shield\" component to the ECS example and a system that only queries pos + shield; report how many entities it visits with smallest-store iteration.",
+          "Core: add a confirm-quit dialog to the scene stack that blocks updates, keeps the pause menu visible underneath and returns to the title on Enter.",
+          "Core: make the event bus queue support a priority so \"damage\" events are always processed before \"score\" events posted in the same tick.",
+          "Stretch: add a version 4 to the save format of the serialization example (a new \"mood\" field with a default) with a migration, and prove v1, v2 and v3 saves all load."
+        ],
+        "es": [
+          "Calentamiento: en Lumen Harvest, cambia el punto de guardado de 20 s a 10 s y predice si los hashes finales siguen coincidiendo antes de ejecutarlo.",
+          "Núcleo: agrega un componente \"shield\" al ejemplo de ECS y un sistema que consulte solo pos + shield; informa cuántas entidades visita con la iteración por el almacén más pequeño.",
+          "Núcleo: agrega a la pila de escenas un diálogo de confirmar salida que bloquee las actualizaciones, deje visible debajo el menú de pausa y vuelva al título con Enter.",
+          "Núcleo: haz que la cola del bus de eventos admita prioridad, para que los eventos \"damage\" se procesen siempre antes que los \"score\" publicados en el mismo tick.",
+          "Desafío: agrega una versión 4 al formato de guardado del ejemplo de serialización (un campo nuevo \"mood\" con un valor por defecto) con su migración, y demuestra que las partidas v1, v2 y v3 cargan."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "Why does a query iterate the smallest component store instead of all entities?",
+          "Why did the \"remove during the loop\" version leave 53 low-health entities alive?",
+          "What does a generation number in a handle protect against?",
+          "Lumen Harvest saves entity ids and the allocator's free list. What went wrong when it compacted ids instead?"
+        ],
+        "es": [
+          "¿Por qué una consulta recorre el almacén de componentes más pequeño en lugar de todas las entidades?",
+          "¿Por qué la versión que \"elimina durante el bucle\" dejó vivas 53 entidades con poca vida?",
+          "¿De qué protege el número de generación en un manejador?",
+          "Lumen Harvest guarda los ids de las entidades y la lista libre del asignador. ¿Qué salía mal cuando compactaba los ids?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Entity-Component-System in Depth",
+            "es": "Entity-component-system a fondo"
+          },
+          "definition": {
+            "en": "An architecture where entities are just ids, components are plain data kept in packed per-type stores (for example sparse sets), and systems are functions that run every tick over the entities that have a given set of components.",
+            "es": "Una arquitectura en la que las entidades son solo ids, los componentes son datos simples guardados en almacenes compactos por tipo (por ejemplo conjuntos dispersos) y los sistemas son funciones que se ejecutan en cada tick sobre las entidades que tienen cierto conjunto de componentes."
+          }
+        },
+        {
+          "term": {
+            "en": "Scene Stacks and Transitions",
+            "es": "Pilas de escenas y transiciones"
+          },
+          "definition": {
+            "en": "Organising a game into scenes (title, play, pause, options) on a stack, where each scene declares whether it blocks updates and hides scenes below it, only the top scene receives input, and changes are applied between ticks, often behind a fade.",
+            "es": "Organizar un juego en escenas (título, juego, pausa, opciones) sobre una pila, donde cada escena declara si bloquea las actualizaciones y oculta las escenas de abajo, solo la escena de arriba recibe la entrada y los cambios se aplican entre ticks, a menudo detrás de un fundido."
+          }
+        },
+        {
+          "term": {
+            "en": "Event Buses and Messaging",
+            "es": "Buses de eventos y mensajería"
+          },
+          "definition": {
+            "en": "A publish-subscribe channel where systems emit named events and other systems listen, with immediate dispatch or a queue drained at a fixed point, listener priorities, one-shot listeners and guards against unbounded recursion.",
+            "es": "Un canal de publicación y suscripción donde los sistemas emiten eventos con nombre y otros sistemas los escuchan, con despacho inmediato o una cola que se vacía en un punto fijo, prioridades de oyentes, oyentes de un solo uso y protecciones contra la recursión sin límite."
+          }
+        },
+        {
+          "term": {
+            "en": "Object Pools and Handles",
+            "es": "Pools de objetos y manejadores"
+          },
+          "definition": {
+            "en": "Preallocating a fixed set of reusable objects with a free list so creating and destroying them costs no allocation, and referring to them through handles (index plus generation) so a reference to a recycled slot is detected instead of silently followed.",
+            "es": "Reservar de antemano un conjunto fijo de objetos reutilizables con una lista libre para que crearlos y destruirlos no reserve memoria, y referirse a ellos mediante manejadores (índice más generación) para que una referencia a un espacio reciclado se detecte en lugar de seguirse en silencio."
+          }
+        },
+        {
+          "term": {
+            "en": "Serialization and Data-Driven Design",
+            "es": "Serialización y diseño guiado por datos"
+          },
+          "definition": {
+            "en": "Describing content (enemy kinds, items, levels) as validated data that the game loads, and turning world state into versioned plain data that can be saved, migrated from older versions and loaded back to an identical state.",
+            "es": "Describir el contenido (tipos de enemigos, objetos, niveles) como datos validados que el juego carga, y convertir el estado del mundo en datos simples versionados que se pueden guardar, migrar desde versiones anteriores y volver a cargar en un estado idéntico."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "Game Programming Patterns: Data Locality",
+            "es": "Game Programming Patterns: Data Locality (en inglés)"
+          },
+          "url": "https://gameprogrammingpatterns.com/data-locality.html"
+        },
+        {
+          "label": {
+            "en": "Game Programming Patterns: Event Queue",
+            "es": "Game Programming Patterns: Event Queue (en inglés)"
+          },
+          "url": "https://gameprogrammingpatterns.com/event-queue.html"
+        },
+        {
+          "label": {
+            "en": "Game Programming Patterns: Prototype (data modelling with prototypes)",
+            "es": "Game Programming Patterns: Prototype (modelado de datos con prototipos, en inglés)"
+          },
+          "url": "https://gameprogrammingpatterns.com/prototype.html"
+        },
+        {
+          "label": {
+            "en": "skypjack: ECS back and forth (sparse sets and more)",
+            "es": "skypjack: ECS back and forth (conjuntos dispersos y más, en inglés)"
+          },
+          "url": "https://skypjack.github.io/2019-02-14-ecs-baf-part-1/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A query needs pos, vel and ai. The stores hold 2,000, 1,183 and 96 entities. Which store should the query walk?",
+            "es": "Una consulta necesita pos, vel y ai. Los almacenes tienen 2.000, 1.183 y 96 entidades. ¿Qué almacén debería recorrer la consulta?"
+          },
+          "options": {
+            "en": [
+              "ai, the smallest, checking the other two for each entity",
+              "pos, because every entity has a position",
+              "All three, then intersect the lists",
+              "vel, because it changes most often"
+            ],
+            "es": [
+              "ai, el más pequeño, revisando los otros dos para cada entidad",
+              "pos, porque todas las entidades tienen posición",
+              "Los tres, y luego intersecar las listas",
+              "vel, porque es el que más cambia"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Every match must be in the ai store, so walking its 96 entries finds all of them. The example visits 96 entities instead of 2,000 and gets the same 62 matches.",
+            "es": "Toda coincidencia debe estar en el almacén ai, así que recorrer sus 96 entradas las encuentra todas. El ejemplo visita 96 entidades en lugar de 2.000 y obtiene las mismas 62 coincidencias."
+          }
+        },
+        {
+          "question": {
+            "en": "What does swap-remove do in a sparse set, and why is it used?",
+            "es": "¿Qué hace el swap-remove en un conjunto disperso y por qué se usa?"
+          },
+          "options": {
+            "en": [
+              "Moves the last element into the removed slot and pops, keeping the array dense in O(1)",
+              "Swaps two entities' components to sort them",
+              "Marks the slot as empty to be skipped later",
+              "Copies the whole array without the removed element"
+            ],
+            "es": [
+              "Mueve el último elemento al lugar eliminado y hace pop, manteniendo el arreglo compacto en O(1)",
+              "Intercambia los componentes de dos entidades para ordenarlas",
+              "Marca el lugar como vacío para saltearlo después",
+              "Copia todo el arreglo sin el elemento eliminado"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The dense array stays packed with no holes, so systems iterate contiguous data, and the sparse index of the moved entity is updated. The price is that order changes, which is why removal during iteration must be deferred.",
+            "es": "El arreglo compacto queda sin huecos, así que los sistemas recorren datos contiguos, y se actualiza el índice disperso de la entidad movida. El precio es que el orden cambia, y por eso la eliminación durante la iteración debe diferirse."
+          }
+        },
+        {
+          "question": {
+            "en": "The stack is play > pause > options. Which scenes update, which draw, and which gets input?",
+            "es": "La pila es play > pause > options. ¿Qué escenas se actualizan, cuáles se dibujan y cuál recibe la entrada?"
+          },
+          "options": {
+            "en": [
+              "Only options updates and gets input; play, pause and options all draw because the overlays are not opaque",
+              "All three update; only options draws",
+              "play updates, options draws, pause gets input",
+              "Nothing updates while a menu is open"
+            ],
+            "es": [
+              "Solo options se actualiza y recibe la entrada; play, pause y options se dibujan porque las superposiciones no son opacas",
+              "Las tres se actualizan; solo options se dibuja",
+              "play se actualiza, options se dibuja y pause recibe la entrada",
+              "Nada se actualiza mientras hay un menú abierto"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Updates go top-down and stop at the first scene that blocks (options blocks). Drawing starts from the highest opaque scene (play) and goes up. Input goes to the top scene only, so Escape closes options without also unpausing the game.",
+            "es": "Las actualizaciones van de arriba hacia abajo y se detienen en la primera escena que bloquea (options bloquea). El dibujo empieza en la escena opaca más alta (play) y sube. La entrada va solo a la escena de arriba, así que Escape cierra options sin además quitar la pausa."
+          }
+        },
+        {
+          "question": {
+            "en": "Why are scene changes queued and applied between ticks?",
+            "es": "¿Por qué los cambios de escena se encolan y se aplican entre ticks?"
+          },
+          "options": {
+            "en": [
+              "So a scene never removes itself or others while the stack is being iterated, and every tick sees one consistent stack",
+              "Because browsers cannot change scenes mid-frame",
+              "To make transitions slower",
+              "Because the stack can only change once per second"
+            ],
+            "es": [
+              "Para que una escena nunca se quite a sí misma ni a otras mientras se recorre la pila, y cada tick vea una pila coherente",
+              "Porque los navegadores no pueden cambiar de escena en medio de un cuadro",
+              "Para que las transiciones sean más lentas",
+              "Porque la pila solo puede cambiar una vez por segundo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "It is the same rule as deferred entity removal: do not modify what you are iterating. Queued changes also make fades easy: the swap simply happens at the fade's midpoint.",
+            "es": "Es la misma regla que la eliminación diferida de entidades: no modifiques lo que estás recorriendo. Los cambios en cola también facilitan los fundidos: el cambio ocurre en la mitad del fundido."
+          }
+        },
+        {
+          "question": {
+            "en": "A \"popped\" listener posts a \"spawn\" event instead of spawning immediately. What does that buy?",
+            "es": "Un oyente de \"popped\" publica un evento \"spawn\" en lugar de crear globos de inmediato. ¿Qué se gana con eso?"
+          },
+          "options": {
+            "en": [
+              "Other \"popped\" listeners finish first, and the world changes at a known point when the queue is flushed",
+              "The balloons appear faster",
+              "The event can no longer be heard by other systems",
+              "It uses less memory than calling a function"
+            ],
+            "es": [
+              "Los demás oyentes de \"popped\" terminan primero, y el mundo cambia en un punto conocido cuando se vacía la cola",
+              "Los globos aparecen más rápido",
+              "Ningún otro sistema puede escuchar el evento",
+              "Usa menos memoria que llamar a una función"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Immediate dispatch runs nested reactions in the middle of the current one. Queueing keeps each event's listeners together and lets the game drain events at one place in the tick, which makes ordering predictable.",
+            "es": "El despacho inmediato ejecuta reacciones anidadas en medio de la actual. Encolar mantiene juntos los oyentes de cada evento y deja que el juego vacíe los eventos en un solo lugar del tick, lo que hace predecible el orden."
+          }
+        },
+        {
+          "question": {
+            "en": "A dart holds the handle {index: 0, gen: 0}. The target dies and a new object takes slot 0 with generation 1. What does looking up the old handle return?",
+            "es": "Un dardo guarda el manejador {index: 0, gen: 0}. El objetivo muere y un objeto nuevo ocupa el espacio 0 con generación 1. ¿Qué devuelve buscar el manejador viejo?"
+          },
+          "options": {
+            "en": [
+              "Nothing (null): the generations differ, so the dart knows its target is gone",
+              "The new object in slot 0",
+              "An error that crashes the game",
+              "The old object, which the pool keeps forever"
+            ],
+            "es": [
+              "Nada (null): las generaciones difieren, así que el dardo sabe que su objetivo ya no está",
+              "El objeto nuevo del espacio 0",
+              "Un error que cierra el juego",
+              "El objeto viejo, que el pool guarda para siempre"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "That is the whole point of generations: reuse is allowed, but stale handles are detected. A plain index would have returned the friendly lantern.",
+            "es": "Ese es justamente el sentido de las generaciones: se permite reutilizar, pero se detectan los manejadores obsoletos. Un índice simple habría devuelto el farol amigo."
+          }
+        },
+        {
+          "question": {
+            "en": "How should you choose the size of a bullet pool?",
+            "es": "¿Cómo deberías elegir el tamaño de un pool de balas?"
+          },
+          "options": {
+            "en": [
+              "Measure the peak number alive in real play and add headroom; decide what happens when it runs out",
+              "As large as possible, memory is free",
+              "Exactly the number of bullets fired per second",
+              "Start at 1 and let it grow by one each time"
+            ],
+            "es": [
+              "Medir el pico de balas vivas en partidas reales y agregar margen; decidir qué pasa cuando se agota",
+              "Lo más grande posible, la memoria es gratis",
+              "Exactamente la cantidad de balas disparadas por segundo",
+              "Empezar en 1 y que crezca de a uno cada vez"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The example peaks at 40 live bullets: a pool of 64 never refuses, 32 refuses 80 shots and 16 refuses 240. Measuring tells you the size; the exhaustion policy (refuse, recycle the oldest, grow) is a design decision.",
+            "es": "El ejemplo llega a un pico de 40 balas vivas: un pool de 64 nunca rechaza, uno de 32 rechaza 80 disparos y uno de 16 rechaza 240. Medir te dice el tamaño; la política al agotarse (rechazar, reciclar la más vieja, crecer) es una decisión de diseño."
+          }
+        },
+        {
+          "question": {
+            "en": "A player loads a save from an older version of your game. What should the loader do?",
+            "es": "Un jugador carga una partida de una versión anterior de tu juego. ¿Qué debería hacer el cargador?"
+          },
+          "options": {
+            "en": [
+              "Read its version and run each migration in order (v1 to v2 to v3) before building the world",
+              "Refuse every save that is not the current version",
+              "Load it as if it were current and hope the fields match",
+              "Delete it and start a new game"
+            ],
+            "es": [
+              "Leer su versión y ejecutar cada migración en orden (v1 a v2 a v3) antes de construir el mundo",
+              "Rechazar toda partida que no sea de la versión actual",
+              "Cargarla como si fuera actual y esperar que los campos coincidan",
+              "Borrarla y empezar una partida nueva"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Chained migrations mean each format change is written once and every older save still reaches the current version. Unknown content (like a kind that no longer exists) should fail loudly rather than load half a world.",
+            "es": "Encadenar migraciones significa que cada cambio de formato se escribe una sola vez y que toda partida antigua llega a la versión actual. El contenido desconocido (como un tipo que ya no existe) debería fallar de forma visible en lugar de cargar medio mundo."
+          }
+        }
+      ]
+    },
+    "gd-audio-ui-polish": {
+      "minutes": 130,
+      "prerequisites": [
+        "gd-input-camera",
+        "gd-architecture"
+      ],
+      "whyItMatters": {
+        "en": "Players judge a game in the first minute, and much of that judgement comes from layers that do not change the rules: how sounds are mixed, how things move when they appear, whether the menu works with a gamepad, whether the text is readable on a TV, whether someone with colour-blindness can tell enemies from pickups, and whether the frame rate holds when the screen fills up. These layers are where many student games stop short. This module builds each one as a small, testable system, keeps them separate from the simulation so they cannot break it, and finishes with a capstone that assembles an original game in eight steps and measures what each step adds.",
+        "es": "Los jugadores juzgan un juego en el primer minuto, y gran parte de ese juicio viene de capas que no cambian las reglas: cómo se mezclan los sonidos, cómo se mueven las cosas al aparecer, si el menú funciona con un gamepad, si el texto se lee en un televisor, si alguien con daltonismo distingue a los enemigos de los objetos, y si la tasa de cuadros se mantiene cuando la pantalla se llena. En estas capas se quedan cortos muchos juegos de estudiantes. Este módulo construye cada una como un sistema pequeño y comprobable, las mantiene separadas de la simulación para que no puedan romperla, y termina con un proyecto final que arma un juego original en ocho pasos y mide lo que aporta cada paso."
+      },
+      "objectives": {
+        "en": [
+          "Route sounds through buses with gains in decibels, limit voices with priorities and cooldowns, duck music under dialogue, and fade adaptive music layers with bar-quantised transitions.",
+          "Animate values with an owner-aware tween engine (easings, sequences, parallel tweens, kill by owner) and drive particles with a rate accumulator and a reused pool.",
+          "Lay out UI in a virtual resolution with integer scaling, letterboxing, anchors and safe areas, navigate menus spatially with a gamepad, and fit translated labels.",
+          "Check accessibility with measurable tests: colour-vision simulation, WCAG contrast ratios, hold versus toggle inputs, subtitle timing and flash limits.",
+          "Profile systems against a frame budget using averages, percentiles and worst frames, find the real cause of spikes, and assemble a capstone game step by step."
+        ],
+        "es": [
+          "Enrutar los sonidos por buses con ganancias en decibeles, limitar las voces con prioridades y tiempos de espera, bajar la música bajo los diálogos (ducking) y mezclar capas de música adaptativa con transiciones alineadas a compases.",
+          "Animar valores con un motor de interpolaciones que conoce a su dueño (curvas de easing, secuencias, interpolaciones en paralelo, eliminar por dueño) y manejar partículas con un acumulador de tasa y un pool reutilizado.",
+          "Diseñar la interfaz en una resolución virtual con escalado entero, bandas negras, anclajes y áreas seguras, navegar menús espacialmente con un gamepad y hacer caber etiquetas traducidas.",
+          "Revisar la accesibilidad con pruebas medibles: simulación de visión del color, relaciones de contraste WCAG, entradas de mantener frente a alternar, duración de subtítulos y límites de destellos.",
+          "Perfilar los sistemas frente a un presupuesto por cuadro usando promedios, percentiles y peores cuadros, encontrar la causa real de los picos y armar un juego final paso a paso."
+        ]
+      },
+      "skillsNeeded": {
+        "en": [
+          "Synthesised sound, particles and easing basics (Game Systems)",
+          "Scene stacks, event buses and pools (Game Architecture: ECS, Scenes, Events and Data)"
+        ],
+        "es": [
+          "Sonido sintetizado, partículas y nociones de easing (Sistemas de juego)",
+          "Pilas de escenas, buses de eventos y pools (Arquitectura de juegos: ECS, escenas, eventos y datos)"
+        ]
+      },
+      "keyTakeaways": {
+        "en": [
+          "Mix in decibels along a bus tree (master, music, sfx, ui, voice); limit voices with priorities and cooldowns so a busy moment stays clear instead of loud.",
+          "Polish reads the game state and never writes it: juice, audio and UI on top of a deterministic simulation leave scores and replays unchanged.",
+          "Tweens belong to owners and are killed with them; particles come from a pool and a fractional rate accumulator so emission is exact at any frame rate.",
+          "Draw into a virtual resolution, scale by whole numbers when pixels matter, anchor HUD pieces to the safe area, and make every menu usable with directions and confirm alone.",
+          "Accessibility and performance are measured, not assumed: simulate colour vision, compute contrast, and judge frame time by p95, p99 and the worst frame against the budget."
+        ],
+        "es": [
+          "Mezcla en decibeles a lo largo de un árbol de buses (master, música, efectos, interfaz, voz); limita las voces con prioridades y tiempos de espera para que un momento intenso suene claro y no solo fuerte.",
+          "El pulido lee el estado del juego y nunca lo escribe: el juice, el audio y la interfaz encima de una simulación determinista dejan iguales los puntajes y las repeticiones.",
+          "Las interpolaciones pertenecen a un dueño y se eliminan con él; las partículas salen de un pool y de un acumulador de tasa fraccionario, así la emisión es exacta a cualquier tasa de cuadros.",
+          "Dibuja en una resolución virtual, escala por números enteros cuando importan los píxeles, ancla las piezas del HUD al área segura y haz que cada menú se pueda usar solo con direcciones y confirmar.",
+          "La accesibilidad y el rendimiento se miden, no se suponen: simula la visión del color, calcula el contraste y juzga el tiempo por cuadro con p95, p99 y el peor cuadro frente al presupuesto."
+        ]
+      },
+      "pitfalls": {
+        "en": [
+          "Adding volumes as linear numbers or letting every sound play: a big moment becomes a wall of clipping noise and important cues (a hit, a boss) are lost.",
+          "Leaving tweens running on destroyed objects, or emitting `rate * dt` particles rounded down each tick, which emits nothing at low rates or high frame rates.",
+          "Positioning HUD elements in window pixels and scaling by fractional factors: text lands under TV overscan or notches, and pixel art shimmers.",
+          "Optimising what is easy to see instead of what the profiler shows, or reading only the average frame time while a garbage-collection pause blows the budget every few seconds."
+        ],
+        "es": [
+          "Sumar volúmenes como números lineales o dejar que suenen todos los sonidos: un gran momento se vuelve una pared de ruido saturado y se pierden los avisos importantes (un golpe, un jefe).",
+          "Dejar interpolaciones corriendo sobre objetos destruidos, o emitir `rate * dt` partículas redondeadas hacia abajo en cada tick, lo que no emite nada a tasas bajas o con muchos cuadros por segundo.",
+          "Ubicar los elementos del HUD en píxeles de la ventana y escalar por factores fraccionarios: el texto queda bajo el sobrebarrido del televisor o las muescas, y el pixel art titila.",
+          "Optimizar lo que es fácil de ver en lugar de lo que muestra el perfilador, o mirar solo el tiempo promedio por cuadro mientras una pausa de recolección de basura rompe el presupuesto cada pocos segundos."
+        ]
+      },
+      "practice": {
+        "en": [
+          "Warm-up: in Glimmer Run, change the reaction delay of the scripted player from 18 to 30 ticks and predict how many of the 20 seeds survive with and without the 80% speed option.",
+          "Core: add a \"ui\" sound to the mixer example on the ui bus with priority 0 and check it is the first to be dropped when the voices are full.",
+          "Core: add a yoyo option to the tween engine (play forwards, then backwards) and use it for a pulsing \"Press Start\" label.",
+          "Core: give the focus navigation a wrap-around mode (pressing up on the top button goes to the bottom one) and test it on the six-button menu.",
+          "Stretch: profile one of your own games with performance.now() around each system for 600 frames, report avg, p95, p99 and max against 16.67 ms, and fix the biggest spike."
+        ],
+        "es": [
+          "Calentamiento: en Glimmer Run, cambia el retraso de reacción del jugador guionizado de 18 a 30 ticks y predice cuántas de las 20 semillas sobreviven con y sin la opción de velocidad al 80%.",
+          "Núcleo: agrega al ejemplo del mezclador un sonido \"ui\" en el bus de interfaz con prioridad 0 y comprueba que es el primero en descartarse cuando las voces están llenas.",
+          "Núcleo: agrega al motor de interpolaciones una opción yoyo (avanzar y luego retroceder) y úsala para una etiqueta \"Press Start\" que late.",
+          "Núcleo: dale a la navegación de foco un modo circular (pulsar arriba en el botón superior lleva al de abajo) y pruébalo en el menú de seis botones.",
+          "Desafío: perfila uno de tus juegos con performance.now() alrededor de cada sistema durante 600 cuadros, informa promedio, p95, p99 y máximo frente a 16,67 ms, y corrige el pico más grande."
+        ]
+      },
+      "selfCheck": {
+        "en": [
+          "The music bus is -6 dB and the master is 0 dB. Why is the music's linear gain about 0.5, and what happens to the ui bus at -10 dB under sfx at -3 dB?",
+          "Why can polish layers be added to Glimmer Run without changing the score of the scripted run?",
+          "A pixel-art game shows a 320x180 screen in a 1366x768 window. What scale and bars does integer scaling give, and why not just use 4.267?",
+          "The first build averages 9.6 ms per frame against a 16.7 ms budget. Why is that not good enough?"
+        ],
+        "es": [
+          "El bus de música está en -6 dB y el master en 0 dB. ¿Por qué la ganancia lineal de la música es de alrededor de 0,5, y qué pasa con el bus de interfaz a -10 dB debajo de efectos a -3 dB?",
+          "¿Por qué se pueden agregar capas de pulido a Glimmer Run sin cambiar el puntaje de la partida guionizada?",
+          "Un juego de pixel art muestra una pantalla de 320x180 en una ventana de 1366x768. ¿Qué escala y bandas da el escalado entero, y por qué no usar simplemente 4,267?",
+          "La primera versión promedia 9,6 ms por cuadro frente a un presupuesto de 16,7 ms. ¿Por qué eso no alcanza?"
+        ]
+      },
+      "definitions": [
+        {
+          "term": {
+            "en": "Audio Mixing and Adaptive Music",
+            "es": "Mezcla de audio y música adaptativa"
+          },
+          "definition": {
+            "en": "Organising game sound as a tree of buses with gains in decibels, limiting simultaneous voices by priority, lowering music under dialogue (ducking), and changing music with gameplay by fading layers and switching sections on bar boundaries.",
+            "es": "Organizar el sonido del juego como un árbol de buses con ganancias en decibeles, limitar las voces simultáneas por prioridad, bajar la música bajo los diálogos (ducking) y cambiar la música según el juego mezclando capas y pasando de sección en los límites de compás."
+          }
+        },
+        {
+          "term": {
+            "en": "Tweens, Particles and Juice",
+            "es": "Interpolaciones, partículas y juice"
+          },
+          "definition": {
+            "en": "Small animations that make actions feel good: tweens that move a value from A to B over time with an easing curve (often chained into timelines), particle emitters for bursts and trails, and effects such as squash and stretch and score pops.",
+            "es": "Pequeñas animaciones que hacen que las acciones se sientan bien: interpolaciones (tweens) que llevan un valor de A a B en el tiempo con una curva de easing (a menudo encadenadas en líneas de tiempo), emisores de partículas para estallidos y estelas, y efectos como estirar y aplastar o los números de puntaje que saltan."
+          }
+        },
+        {
+          "term": {
+            "en": "Resolution-Independent UI and Focus",
+            "es": "Interfaz independiente de la resolución y foco"
+          },
+          "definition": {
+            "en": "Designing the interface in a fixed virtual resolution scaled to the window (integer scaling with letterboxing for pixel art), placing HUD elements with anchors inside a safe area, and moving focus between controls spatially so menus work with a gamepad.",
+            "es": "Diseñar la interfaz en una resolución virtual fija escalada a la ventana (escalado entero con bandas para el pixel art), ubicar los elementos del HUD con anclajes dentro de un área segura y mover el foco entre controles de forma espacial para que los menús funcionen con un gamepad."
+          }
+        },
+        {
+          "term": {
+            "en": "Accessibility Options",
+            "es": "Opciones de accesibilidad"
+          },
+          "definition": {
+            "en": "Settings and design choices that let more people play: remappable and hold-or-toggle controls, game speed and assist options, subtitles with readable timing, palettes checked for colour-vision deficiencies, sufficient text contrast, and limits on shake and flashing.",
+            "es": "Opciones y decisiones de diseño que permiten jugar a más personas: controles reasignables y de mantener o alternar, velocidad del juego y ayudas, subtítulos con tiempos legibles, paletas revisadas para deficiencias de visión del color, contraste suficiente en los textos y límites a la sacudida y los destellos."
+          }
+        },
+        {
+          "term": {
+            "en": "Profiling and Frame Budgets",
+            "es": "Perfilado y presupuestos por cuadro"
+          },
+          "definition": {
+            "en": "Measuring how long each system takes per frame and comparing it with the time available (16.67 ms at 60 fps), using percentiles and worst frames rather than averages, to find and fix the causes of stutter.",
+            "es": "Medir cuánto tarda cada sistema por cuadro y compararlo con el tiempo disponible (16,67 ms a 60 fps), usando percentiles y peores cuadros en lugar de promedios, para encontrar y corregir las causas de los tirones."
+          }
+        }
+      ],
+      "resources": [
+        {
+          "label": {
+            "en": "MDN: Web Audio API best practices",
+            "es": "MDN: Buenas prácticas de la API Web Audio"
+          },
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices"
+        },
+        {
+          "label": {
+            "en": "Easing functions cheat sheet (easings.net)",
+            "es": "Guía de funciones de easing (easings.net, en inglés)"
+          },
+          "url": "https://easings.net/"
+        },
+        {
+          "label": {
+            "en": "Game Accessibility Guidelines",
+            "es": "Game Accessibility Guidelines (pautas de accesibilidad para juegos, en inglés)"
+          },
+          "url": "https://gameaccessibilityguidelines.com/"
+        },
+        {
+          "label": {
+            "en": "Chrome DevTools: Analyze runtime performance",
+            "es": "Chrome DevTools: Analizar el rendimiento en tiempo de ejecución (en inglés)"
+          },
+          "url": "https://developer.chrome.com/docs/devtools/performance"
+        }
+      ],
+      "quiz": [
+        {
+          "question": {
+            "en": "A sound effect plays through sfx (-3 dB) into master (0 dB) and has its own level of -6 dB. What is its total gain in dB, and roughly in linear terms?",
+            "es": "Un efecto suena por el bus de efectos (-3 dB) hacia el master (0 dB) y tiene su propio nivel de -6 dB. ¿Cuál es su ganancia total en dB y, aproximadamente, en términos lineales?"
+          },
+          "options": {
+            "en": [
+              "-9 dB, about 0.35",
+              "-9 dB, about 0.09",
+              "-3 dB, about 0.5",
+              "+9 dB, about 2.8"
+            ],
+            "es": [
+              "-9 dB, alrededor de 0,35",
+              "-9 dB, alrededor de 0,09",
+              "-3 dB, alrededor de 0,5",
+              "+9 dB, alrededor de 2,8"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Decibels add along the chain: -6 + -3 + 0 = -9 dB, and 10^(-9/20) is about 0.355. Multiplying linear gains gives the same result (0.501 x 0.708), but dB keeps the arithmetic simple.",
+            "es": "Los decibeles se suman a lo largo de la cadena: -6 + -3 + 0 = -9 dB, y 10^(-9/20) es alrededor de 0,355. Multiplicar ganancias lineales da lo mismo (0,501 x 0,708), pero en dB la cuenta es más simple."
+          }
+        },
+        {
+          "question": {
+            "en": "All six voices are busy when a \"hit\" (priority 5) arrives. Which voice should it replace?",
+            "es": "Las seis voces están ocupadas cuando llega un \"hit\" (prioridad 5). ¿Qué voz debería reemplazar?"
+          },
+          "options": {
+            "en": [
+              "The lowest-priority voice (the oldest one if tied), if its priority is not higher than 5",
+              "The newest voice, whatever it is",
+              "The loudest voice",
+              "None: new sounds must wait for a free voice"
+            ],
+            "es": [
+              "La voz de menor prioridad (la más vieja si hay empate), si su prioridad no es mayor que 5",
+              "La voz más nueva, sea cual sea",
+              "La voz más fuerte",
+              "Ninguna: los sonidos nuevos deben esperar una voz libre"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Voice stealing keeps the important cues audible: footsteps give way to hits, hits never to the boss roar. If every busy voice outranks the newcomer, the new sound is dropped instead.",
+            "es": "Robar voces mantiene audibles los avisos importantes: los pasos ceden ante los golpes, y los golpes nunca ante el rugido del jefe. Si todas las voces ocupadas superan en prioridad a la nueva, el sonido nuevo se descarta."
+          }
+        },
+        {
+          "question": {
+            "en": "Music should switch to the boss section when the boss appears at 2.05 s. The track is 120 bpm in 4/4. When should the switch happen?",
+            "es": "La música debe pasar a la sección del jefe cuando el jefe aparece a los 2,05 s. La pista va a 120 bpm en 4/4. ¿Cuándo debería ocurrir el cambio?"
+          },
+          "options": {
+            "en": [
+              "At the next bar line, 4.0 s, so the music changes on the beat",
+              "Immediately at 2.05 s",
+              "At the end of the whole track",
+              "At 2.5 s, half a second later"
+            ],
+            "es": [
+              "En el siguiente inicio de compás, 4,0 s, para que la música cambie a tiempo",
+              "De inmediato a los 2,05 s",
+              "Al final de toda la pista",
+              "A los 2,5 s, medio segundo después"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A bar at 120 bpm in 4/4 lasts 4 x 0.5 s = 2 s, so bar lines are at 0, 2, 4, 6 s. 2.05 s has just missed the one at 2 s, so the switch waits for 4.0 s. Cutting mid-bar sounds like a mistake.",
+            "es": "Un compás a 120 bpm en 4/4 dura 4 x 0,5 s = 2 s, así que los compases empiezan en 0, 2, 4 y 6 s. 2,05 s acaba de perder el de 2 s, así que el cambio espera hasta 4,0 s. Cortar a mitad de compás suena a error."
+          }
+        },
+        {
+          "question": {
+            "en": "An emitter should produce 37.5 particles per second at 60 ticks per second. What goes wrong with `count = Math.floor(rate * dt)` each tick?",
+            "es": "Un emisor debe producir 37,5 partículas por segundo a 60 ticks por segundo. ¿Qué falla con `count = Math.floor(rate * dt)` en cada tick?"
+          },
+          "options": {
+            "en": [
+              "rate x dt is 0.625, which floors to 0, so nothing is ever emitted; keep the fraction in an accumulator instead",
+              "It emits too many particles",
+              "It only works at 30 fps",
+              "Nothing, it is exact"
+            ],
+            "es": [
+              "rate x dt es 0,625, que redondeado hacia abajo da 0, así que nunca se emite nada; en cambio, guarda la fracción en un acumulador",
+              "Emite demasiadas partículas",
+              "Solo funciona a 30 fps",
+              "Nada, es exacto"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "An accumulator adds 0.625 each tick and emits whenever it passes 1, carrying the remainder: exactly 75 particles in 2 seconds, as the example reports.",
+            "es": "Un acumulador suma 0,625 en cada tick y emite cada vez que pasa de 1, conservando el resto: exactamente 75 partículas en 2 segundos, como informa el ejemplo."
+          }
+        },
+        {
+          "question": {
+            "en": "An enemy is destroyed while its hit-flash tween is still running. What should happen?",
+            "es": "Un enemigo se destruye mientras su interpolación de destello por golpe sigue corriendo. ¿Qué debería pasar?"
+          },
+          "options": {
+            "en": [
+              "Its tweens are killed by owner when it is destroyed",
+              "The tween finishes on the destroyed object",
+              "The tween engine crashes, which reveals the bug",
+              "The tween is moved to the next enemy"
+            ],
+            "es": [
+              "Sus interpolaciones se eliminan por dueño cuando se destruye",
+              "La interpolación termina sobre el objeto destruido",
+              "El motor de interpolaciones falla, lo que revela el error",
+              "La interpolación pasa al siguiente enemigo"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "A tween that outlives its object keeps writing to it, which wastes time and can resurrect pooled objects with stale values. Tag tweens with an owner and kill them together.",
+            "es": "Una interpolación que sobrevive a su objeto sigue escribiendo en él, lo que gasta tiempo y puede revivir objetos del pool con valores viejos. Etiqueta las interpolaciones con un dueño y elimínalas juntas."
+          }
+        },
+        {
+          "question": {
+            "en": "On a gamepad, focus is on \"Music\" at the right of the menu and the player presses down. What does spatial navigation pick?",
+            "es": "Con un gamepad, el foco está en \"Music\", a la derecha del menú, y el jugador pulsa abajo. ¿Qué elige la navegación espacial?"
+          },
+          "options": {
+            "en": [
+              "The closest button below, preferring ones straight ahead over ones far to the side",
+              "The next button in the order they were created",
+              "The button under the mouse pointer",
+              "Always the first button of the menu"
+            ],
+            "es": [
+              "El botón más cercano hacia abajo, prefiriendo los que están en línea recta antes que los que están muy al costado",
+              "El siguiente botón en el orden en que se crearon",
+              "El botón bajo el puntero del ratón",
+              "Siempre el primer botón del menú"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Each candidate in the pressed direction is scored by distance along the direction plus twice the sideways offset; the lowest score wins. Creation order breaks as soon as a layout has two columns.",
+            "es": "Cada candidato en la dirección pulsada se puntúa con la distancia en esa dirección más el doble del desvío lateral; gana el puntaje más bajo. El orden de creación falla en cuanto el diseño tiene dos columnas."
+          }
+        },
+        {
+          "question": {
+            "en": "Under simulated deuteranopia, the enemy red and pickup green end up 19 units apart. What is the best fix?",
+            "es": "Con deuteranopía simulada, el rojo del enemigo y el verde del objeto quedan a 19 unidades de distancia. ¿Cuál es la mejor solución?"
+          },
+          "options": {
+            "en": [
+              "Make them differ in shape, icon or brightness too, so colour is never the only cue",
+              "Make the red more saturated",
+              "Add a colour-blind mode that only some players will find",
+              "Nothing, most players are not colour-blind"
+            ],
+            "es": [
+              "Hacer que también se diferencien en forma, ícono o brillo, para que el color nunca sea la única señal",
+              "Hacer el rojo más saturado",
+              "Agregar un modo para daltónicos que solo algunos jugadores encontrarán",
+              "Nada, la mayoría de los jugadores no es daltónica"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "Around 1 in 12 men has a red-green deficiency. A second cue (shape, outline, icon, lightness) helps everyone, including people playing on a bad screen in sunlight; a palette option is a good extra, not a replacement.",
+            "es": "Cerca de 1 de cada 12 hombres tiene una deficiencia rojo-verde. Una segunda señal (forma, contorno, ícono, luminosidad) ayuda a todos, incluso a quien juega en una pantalla mala bajo el sol; una opción de paleta es un buen extra, no un reemplazo."
+          }
+        },
+        {
+          "question": {
+            "en": "Which numbers best describe whether a game feels smooth?",
+            "es": "¿Qué números describen mejor si un juego se siente fluido?"
+          },
+          "options": {
+            "en": [
+              "High percentiles (p95, p99) and the worst frames compared with the budget",
+              "The average frame time",
+              "The number of draw calls",
+              "The total memory used"
+            ],
+            "es": [
+              "Los percentiles altos (p95, p99) y los peores cuadros comparados con el presupuesto",
+              "El tiempo promedio por cuadro",
+              "La cantidad de llamadas de dibujo",
+              "La memoria total usada"
+            ]
+          },
+          "correct": 0,
+          "explanation": {
+            "en": "The first build averages 9.6 ms, comfortably under 16.7 ms, yet hitches whenever garbage collection lands on a heavy frame (21.6 ms). Percentiles and the worst frame show the stutter the average hides.",
+            "es": "La primera versión promedia 9,6 ms, holgadamente bajo 16,7 ms, pero da tirones cada vez que la recolección de basura cae sobre un cuadro pesado (21,6 ms). Los percentiles y el peor cuadro muestran los tirones que el promedio esconde."
           }
         }
       ]

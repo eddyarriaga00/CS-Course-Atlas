@@ -401,6 +401,10 @@
   "gd-physics",
   "gd-systems",
   "gd-ship",
+  "gd-input-camera",
+  "gd-tilemaps-levels",
+  "gd-architecture",
+  "gd-audio-ui-polish",
   "emb-foundations",
   "emb-io",
   "emb-comms",
@@ -773,6 +777,10 @@
   "gd-physics": "game-dev",
   "gd-systems": "game-dev",
   "gd-ship": "game-dev",
+  "gd-input-camera": "game-dev",
+  "gd-tilemaps-levels": "game-dev",
+  "gd-architecture": "game-dev",
+  "gd-audio-ui-polish": "game-dev",
   "emb-foundations": "embedded-systems",
   "emb-io": "embedded-systems",
   "emb-comms": "embedded-systems",
@@ -6652,6 +6660,74 @@
    "es": {
     "title": "Construir un juego completo",
     "description": "Llevar un juego pequeño de la idea a un juego web terminado y publicado: elegir un ciclo principal y recortar el alcance para que quepa en el tiempo disponible, el comportamiento de los enemigos con máquinas de estados finitos (patrullar, alertarse, perseguir, atacar, volver), HUD y menús manejados con teclado y mouse, balance con tablas de dificultad y jugadores simulados, y el pulido, el trabajo de rendimiento y el empaquetado necesarios para publicar en itch.io o GitHub Pages, con un juego completo y original como ejemplo principal."
+   }
+  },
+  {
+   "id": "gd-input-camera",
+   "title": "Input, Game Feel and Cameras",
+   "description": "The layer between the player's hands and the screen, done properly: an action map with rebinding and stick dead zones, input history with combo windows and deterministic replays, jumps tuned from height and time with variable height and measured forgiveness windows, frame-rate independent camera smoothing with look-ahead, platform snapping and multi-target framing, and noise-based screen shake, recoil kick, pixel snapping and parallax.",
+   "difficulty": "advanced",
+   "topics": [
+    "Input Actions and Rebinding",
+    "Input Buffers, Combos and Replays",
+    "Jump Feel and Forgiveness",
+    "Camera Smoothing and Framing",
+    "Screen Shake, Kick and Parallax"
+   ],
+   "es": {
+    "title": "Entrada, sensación de juego y cámaras",
+    "description": "La capa entre las manos del jugador y la pantalla, bien hecha: un mapa de acciones con reasignación de controles y zonas muertas del stick, historial de entrada con ventanas de combo y repeticiones deterministas, saltos ajustados a partir de altura y tiempo con altura variable y ventanas de tolerancia medidas, suavizado de cámara independiente de la tasa de cuadros con anticipación, ajuste a plataformas y encuadre de varios objetivos, y sacudida de pantalla con ruido, retroceso, ajuste a píxeles y parallax."
+   }
+  },
+  {
+   "id": "gd-tilemaps-levels",
+   "title": "Tilemaps, Levels and Procedural Generation",
+   "description": "Worlds built from tiles and data, by hand and by algorithm: slope tiles, one-way platforms and dropping through, level files with layers, validation, reachability checks, run-length encoding and autotiling bitmasks, caves from a cellular automaton cleaned up with flood fill, BSP dungeons with corridors and a farthest-room exit, and spatial hashing and quadtrees to keep thousands of entities cheap.",
+   "difficulty": "advanced",
+   "topics": [
+    "Slopes and One-Way Platforms",
+    "Level Data and Autotiling",
+    "Caves with Cellular Automata",
+    "BSP Dungeons and Room Graphs",
+    "Spatial Hashing and Quadtrees"
+   ],
+   "es": {
+    "title": "Mapas de tiles, niveles y generación procedural",
+    "description": "Mundos hechos de tiles y datos, a mano y con algoritmos: tiles en pendiente, plataformas de un solo sentido y cómo atravesarlas hacia abajo, archivos de nivel con capas, validación, comprobaciones de alcanzabilidad, codificación por longitud de racha y autotiling con máscaras de bits, cuevas generadas con un autómata celular y limpiadas con relleno por inundación, mazmorras BSP con pasillos y una salida en la sala más lejana, y hash espacial y quadtrees para que miles de entidades sigan siendo baratas."
+   }
+  },
+  {
+   "id": "gd-architecture",
+   "title": "Game Architecture: ECS, Scenes, Events and Data",
+   "description": "How a game stays maintainable as it grows: an entity-component-system with sparse-set stores, smallest-store queries and deferred removal, a scene stack with overlays, input routing and fades, an event bus with priorities, queues and recursion guards, object pools with generational handles, and data-driven content with validated inheritance plus versioned save files that restore the exact same game.",
+   "difficulty": "advanced",
+   "topics": [
+    "Entity-Component-System in Depth",
+    "Scene Stacks and Transitions",
+    "Event Buses and Messaging",
+    "Object Pools and Handles",
+    "Serialization and Data-Driven Design"
+   ],
+   "es": {
+    "title": "Arquitectura de juegos: ECS, escenas, eventos y datos",
+    "description": "Cómo un juego sigue siendo mantenible a medida que crece: un entity-component-system con almacenes de conjuntos dispersos, consultas por el almacén más pequeño y eliminación diferida, una pila de escenas con superposiciones, enrutamiento de entrada y fundidos, un bus de eventos con prioridades, colas y protección contra recursión, pools de objetos con manejadores generacionales, y contenido guiado por datos con herencia validada más archivos de guardado versionados que restauran exactamente el mismo juego."
+   }
+  },
+  {
+   "id": "gd-audio-ui-polish",
+   "title": "Audio, UI, Polish and a Capstone Game",
+   "description": "The layers that turn a working game into a finished one, ending in an original capstone built step by step: a mixer with decibel buses, voice limits, ducking and adaptive music, a tween engine with timelines and particle emitters, resolution-independent UI with anchors and gamepad focus navigation, accessibility options checked with colour-vision simulation and contrast ratios, and profiling against a frame budget with percentiles.",
+   "difficulty": "advanced",
+   "topics": [
+    "Audio Mixing and Adaptive Music",
+    "Tweens, Particles and Juice",
+    "Resolution-Independent UI and Focus",
+    "Accessibility Options",
+    "Profiling and Frame Budgets"
+   ],
+   "es": {
+    "title": "Audio, interfaz, pulido y un juego final",
+    "description": "Las capas que convierten un juego que funciona en un juego terminado, y un proyecto final original construido paso a paso: un mezclador con buses en decibeles, límite de voces, ducking y música adaptativa, un motor de interpolaciones con líneas de tiempo y emisores de partículas, interfaz independiente de la resolución con anclajes y navegación de foco con gamepad, opciones de accesibilidad revisadas con simulación de visión del color y relaciones de contraste, y perfilado frente a un presupuesto por cuadro con percentiles."
    }
   },
   {

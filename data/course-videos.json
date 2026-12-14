@@ -13564,6 +13564,142 @@
     }
    }
   },
+  "gd-input-camera": {
+   "topics": {
+    "Input Actions and Rebinding": {
+     "id": "attURV3JWKQ",
+     "type": "video",
+     "title": "Level up your code with game programming patterns: Command pattern | Tutorial",
+     "channel": "Unity"
+    },
+    "Input Buffers, Combos and Replays": {
+     "id": "yorTG9at90g",
+     "type": "video",
+     "title": "Why Does Celeste Feel So Good to Play?",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Jump Feel and Forgiveness": {
+     "id": "hG9SzQxaCm8",
+     "type": "video",
+     "title": "Math for Game Programmers: Building a Better Jump",
+     "channel": "GDC Festival of Gaming"
+    },
+    "Camera Smoothing and Framing": {
+     "id": "TdWFzpgnljs",
+     "type": "video",
+     "title": "How to Make a Good 2D Camera",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Screen Shake, Kick and Parallax": {
+     "id": "tu-Qe66AvtY",
+     "type": "video",
+     "title": "Math for Game Programmers: Juicing Your Cameras With Math",
+     "channel": "GDC Festival of Gaming"
+    }
+   }
+  },
+  "gd-tilemaps-levels": {
+   "topics": {
+    "Slopes and One-Way Platforms": {
+     "id": "ZJZ00LSlvlY",
+     "type": "video",
+     "title": "Tile Based Collision Detection and Response - Part 3 - Slope Tiles",
+     "channel": "PothOnProgramming"
+    },
+    "Level Data and Autotiling": {
+     "id": "kH8-yGsKgKg",
+     "type": "video",
+     "title": "How to make Autotiles in #GodotEngine 4.3: Bitmasks, Terrains, and Tileset Secrets",
+     "channel": "Ludonaut"
+    },
+    "Caves with Cellular Automata": {
+     "id": "v7yyZZjF1z4",
+     "type": "video",
+     "title": "[Unity] Procedural Cave Generation (E01. Cellular Automata)",
+     "channel": "Sebastian Lague"
+    },
+    "BSP Dungeons and Room Graphs": {
+     "id": "Pj4owFPH1Hw",
+     "type": "video",
+     "title": "Procedural Dungeon Generation with Binary Space Partitioning!",
+     "channel": "Programming Chaos"
+    },
+    "Spatial Hashing and Quadtrees": {
+     "id": "D2M8jTtKi44",
+     "type": "video",
+     "title": "11 - Finding collisions among thousands of objects blazing fast",
+     "channel": "Ten Minute Physics"
+    }
+   }
+  },
+  "gd-architecture": {
+   "topics": {
+    "Entity-Component-System in Depth": {
+     "id": "Z-CILn2w9K0",
+     "type": "video",
+     "title": "Entity Component System | Game Engine series",
+     "channel": "The Cherno"
+    },
+    "Scene Stacks and Transitions": {
+     "id": "jKe44NeFzwE",
+     "type": "video",
+     "title": "State Management in Games",
+     "channel": "Franks laboratory"
+    },
+    "Event Buses and Messaging": {
+     "id": "WENOaNP2xXo",
+     "type": "video",
+     "title": "Communicating between game objects with the observer pattern",
+     "channel": "The Shaggy Dev"
+    },
+    "Object Pools and Handles": {
+     "id": "U08ScgT3RVM",
+     "type": "video",
+     "title": "Level up your code with game programming design patterns: Object pool | Tutorial",
+     "channel": "Unity"
+    },
+    "Serialization and Data-Driven Design": {
+     "id": "MotmZgCod9A",
+     "type": "video",
+     "title": "MASSIVE Unity Save System Tutorial!",
+     "channel": "Code Monkey"
+    }
+   }
+  },
+  "gd-audio-ui-polish": {
+   "topics": {
+    "Audio Mixing and Adaptive Music": {
+     "id": "b0gvM4q2hdI",
+     "type": "video",
+     "title": "Adaptive Soundtracks in Games",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Tweens, Particles and Juice": {
+     "id": "216_5nu4aVQ",
+     "type": "video",
+     "title": "Secrets of Game Feel and Juice",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Resolution-Independent UI and Focus": {
+     "id": "pRyGHdjes38",
+     "type": "video",
+     "title": "RESOLUTION guide for game devs & GameMaker",
+     "channel": "Sara Spalding"
+    },
+    "Accessibility Options": {
+     "id": "xrqdU4cZaLw",
+     "type": "video",
+     "title": "Making Games Better for Gamers with Colourblindness & Low Vision | Designing for Disability",
+     "channel": "Game Maker's Toolkit"
+    },
+    "Profiling and Frame Budgets": {
+     "id": "xjsqv8nj0cw",
+     "type": "video",
+     "title": "Unity Profiler Walkthrough & Tutorial | Unity",
+     "channel": "Unity"
+    }
+   }
+  },
   "emb-foundations": {
    "topics": {
     "What Is an Embedded System": {
